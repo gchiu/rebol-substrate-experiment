@@ -1,0 +1,29 @@
+AUDIT_STATE 00 00-process-start
+AUDIT_SELF state=00-process-start working=6844416 private=2334720 pagefile=2334720 peak_working=6844416 peak_pagefile=2342912
+G5p renderer=OpenGL renderer=AMD Radeon(TM) Graphics vendor=ATI Technologies Inc. version=4.6.0 Compatibility Profile Context 25.10.32.04.251216
+audio: loaded Freesound 873687 spaceship interior 1455303 frames (33.000s), 44100-frame crossfade, gain 3.00
+audio: loaded sfx door open 97020 frames (2.200s), gain 1.00
+audio: loaded sfx door close 52920 frames (1.200s), gain 1.00
+audio: loaded sfx alien shriek 93347 frames (2.117s), gain 0.90
+audio: loaded sfx rifle shot 28665 frames (0.650s), gain 0.60
+audio: loaded sfx wall thud 52920 frames (1.200s), gain 0.90
+audio: loaded sfx cargo impact 37044 frames (0.840s), gain 1.00
+audio: ambient started driver=wasapi 44100 Hz 2ch samples=256 volume=60%
+AUDIT_START pid=32096 init_ms=1688.4
+AUDIT_STATE 01 01-init
+AUDIT_SELF state=01-init working=98914304 private=114331648 pagefile=114331648 peak_working=100945920 peak_pagefile=117039104
+AUDIT_FIRST_FRAME first_frame_ms=5054.6
+AUDIT_STATE 02 02-first-playable
+AUDIT_SELF state=02-first-playable working=144101376 private=143560704 pagefile=143560704 peak_working=145686528 peak_pagefile=143560704
+AUDIT_FOUR adult=0 s0=1 s1=1 s2=1
+AUDIT_STATE 03 03-four-active
+AUDIT_SELF state=03-four-active working=145485824 private=143560704 pagefile=143560704 peak_working=145686528 peak_pagefile=143560704
+AUDIT_STATE 04 04-combat-animation
+AUDIT_SELF state=04-combat-animation working=147705856 private=143609856 pagefile=143609856 peak_working=147705856 peak_pagefile=143609856
+AUDIT_STATE 05 05-all-scuttlers-dead
+AUDIT_SELF state=05-all-scuttlers-dead working=143790080 private=137916416 pagefile=137916416 peak_working=147705856 peak_pagefile=143609856
+AUDIT_STATE 06 06-repeated-restarts
+AUDIT_SELF state=06-repeated-restarts working=145965056 private=137846784 pagefile=137846784 peak_working=147705856 peak_pagefile=143609856
+AUDIT_STATE 07 07-peak-observed
+AUDIT_SELF state=07-peak-observed working=146038784 private=137949184 pagefile=137949184 peak_working=147705856 peak_pagefile=143609856
+AUDIT_END

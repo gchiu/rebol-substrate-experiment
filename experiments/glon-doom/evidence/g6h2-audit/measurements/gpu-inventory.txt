@@ -1,0 +1,11 @@
+GPU/OpenGL textures (all GL_RGBA8; no mipmaps; calculated bytes)
+5 x 64x64 small/panel textures: 81920
+2 x 840x1470 doors: 9878400
+4 x 64x96 objects: 98304
+7 adult directional frames (137x192,140x227,135x221,221x218,258x193,143x272,213x253): 1114704
+1 x 128x192 orientation_test (only orientation shot): 98304
+3 x 512x512 corridor art: 3145728
+1 x 768x406 weapon: 1247232
+49 x 64x32 scuttler: 401408
+1 x 512x256 G5Z HUD atlas: 524288
+TOTAL CALCULATED: 16590288 bytes (15.82 MiB)

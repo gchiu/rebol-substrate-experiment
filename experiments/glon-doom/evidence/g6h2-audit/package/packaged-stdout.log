@@ -1,0 +1,15 @@
+G5p renderer=OpenGL renderer=AMD Radeon(TM) Graphics vendor=ATI Technologies Inc. version=4.6.0 Compatibility Profile Context 25.10.32.04.251216
+G5p renderer=OpenGL framebuffer=640x400 interactive=on
+audio: loaded Freesound 873687 spaceship interior 1455303 frames (33.000s), 44100-frame crossfade, gain 3.00
+audio: loaded sfx door open 97020 frames (2.200s), gain 1.00
+audio: loaded sfx door close 52920 frames (1.200s), gain 1.00
+audio: loaded sfx alien shriek 93347 frames (2.117s), gain 0.90
+audio: loaded sfx rifle shot 28665 frames (0.650s), gain 0.60
+audio: loaded sfx wall thud 52920 frames (1.200s), gain 0.90
+audio: loaded sfx cargo impact 37044 frames (0.840s), gain 1.00
+audio: ambient started driver=wasapi 44100 Hz 2ch samples=256 volume=60%
+G5p GL frame=120 fps=6.6 tick=136.70 state=9.72 scene=1.48 finish=0.00 swap=1.51 player=320,320 angle=240 door=0/1 alien=1120,320 state=0
+G5p GL frame=240 fps=14.1 tick=129.18 state=9.34 scene=1.39 finish=0.00 swap=0.08 player=320,320 angle=240 door=0/1 alien=1120,320 state=0
+G5p GL frame=360 fps=21.3 tick=128.39 state=9.24 scene=1.45 finish=0.00 swap=0.07 player=320,320 angle=240 door=0/1 alien=1120,320 state=0
+G5p GL frame=480 fps=28.6 tick=127.95 state=9.19 scene=1.37 finish=0.00 swap=0.07 player=320,320 angle=240 door=0/1 alien=1120,320 state=0
+G5p GL frame=600 fps=36.1 tick=126.76 state=9.00 scene=1.33 finish=0.00 swap=0.07 player=320,320 angle=240 door=0/1 alien=1120,320 state=0

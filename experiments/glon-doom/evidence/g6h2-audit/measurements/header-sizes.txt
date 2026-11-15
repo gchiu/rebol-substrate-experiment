@@ -1,0 +1,6 @@
+   46251 experiments/glon-doom/doom.glon
+ 1213107 experiments/glon-doom/scuttler_sprites_g6h.h
+ 3743377 experiments/glon-doom/weapon_sprites.h
+ 3631370 experiments/glon-doom/alien_sprites_g5s.h
+10486126 experiments/glon-doom/corridor_textures.h
+19120231 total

@@ -1,0 +1,2 @@
+bench frames=60 wall_fps=6.0
+metrics: sim=9.36ms wall=124.34ms texrow=29.34ms raster=0.43ms sprite=0.00ms present=4.14ms frame=167.60ms fps=6.0 heap_high=34080 gc=0 live=0

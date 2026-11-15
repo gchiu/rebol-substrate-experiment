@@ -1,0 +1,13 @@
+doom.exe size 7005184
+.text 634454
+.rdata 6361172
+.data 512
+.pdata 5148
+.tls 16
+.reloc 476
+.buildid 61
+SizeOfImage 7602176
+SizeOfStackReserve 16777216
+SizeOfStackCommit 4096
+SizeOfHeapReserve 1048576
+SizeOfHeapCommit 4096

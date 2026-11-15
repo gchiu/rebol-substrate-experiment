@@ -1,0 +1,4 @@
+state,working_private,private_bytes,working_set,working_set_peak,virtual_bytes,virtual_bytes_peak,gpu_total,gpu_dedicated,gpu_shared
+00 00-process-start,0,2334720,6844416,6844416,4476502016,0,78446592,6160384,72286208
+02 02-first-playable,113090560,143560704,144101376,145686528,4982620160,0,72744960,6144000,66600960
+06 06-repeated-restarts,0,137846784,145965056,147705856,4949065728,0,0,0,0
