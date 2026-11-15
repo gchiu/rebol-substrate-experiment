@@ -37,6 +37,10 @@
 #include <time.h>
 #include <math.h>
 #include <SDL2/SDL_opengl.h>
+#ifdef _WIN32
+#include <windows.h>
+#include <psapi.h>
+#endif
 #ifndef _WIN32
 #include <unistd.h>
 #endif
@@ -7327,6 +7331,74 @@ static int muzzle_anchor_test(void) {
     printf("muzzle-anchor-test: %s\n",fails?"FAILED":"PASSED");
     return fails?1:0;
 }
+#ifdef GLON_MEM_AUDIT
+static void audit_scene(const Status *st) {
+    Obj objs[6]; int n=0;
+    if(objects_mode){ get_objects(objs); n=6; }
+    gl_scene(st,objs,n);
+}
+static void audit_state(const char *dir,const char *name,int index) {
+    char path[4096]; snprintf(path,sizeof path,"%s/state.txt",dir);
+    FILE *f=fopen(path,"w");
+    if(f){fprintf(f,"%02d %s\n",index,name); fclose(f);}
+    printf("AUDIT_STATE %02d %s\n",index,name); fflush(stdout);
+#ifdef _WIN32
+    PROCESS_MEMORY_COUNTERS_EX pmc; memset(&pmc,0,sizeof pmc);
+    if(GetProcessMemoryInfo(GetCurrentProcess(),(PROCESS_MEMORY_COUNTERS*)&pmc,sizeof pmc)){
+        printf("AUDIT_SELF state=%s working=%llu private=%llu pagefile=%llu peak_working=%llu peak_pagefile=%llu\n",
+          name,(unsigned long long)pmc.WorkingSetSize,(unsigned long long)pmc.PrivateUsage,
+          (unsigned long long)pmc.PagefileUsage,(unsigned long long)pmc.PeakWorkingSetSize,
+          (unsigned long long)pmc.PeakPagefileUsage);
+        fflush(stdout);
+    }
+    Sleep(5000);
+#else
+    sleep(1);
+#endif
+}
+static int g6h2_mem_audit(const char *dir,int w,int h) {
+    audit_state(dir,"00-process-start",0);
+    int64_t t0=now_ns();
+    objects_mode=1;
+    if(gl_init(w,h,1)!=0) return 2;
+    gl_active=1; load_session(); build_blocks(); reset(); audio_start();
+    int64_t t_init=now_ns();
+    printf("AUDIT_START pid=%lu init_ms=%.1f\n",(unsigned long)getpid(),(t_init-t0)/1e6);
+    audit_state(dir,"01-init",1);
+    Status st; int px,py,pa;
+    if(get_state(&px,&py,&pa)!=0 || get_status(&st)!=0) return 2;
+    st_current_angle=pa; audit_scene(&st); SDL_GL_SwapWindow(gl_win);
+    int64_t t_first=now_ns();
+    printf("AUDIT_FIRST_FRAME first_frame_ms=%.1f\n",(t_first-t_init)/1e6);
+    audit_state(dir,"02-first-playable",2);
+    for(int i=0;i<6;i++) if(tick(0)!=0) return 2;
+    if(get_state(&px,&py,&pa)!=0 || get_status(&st)!=0) return 2;
+    st_current_angle=pa; audit_scene(&st); SDL_GL_SwapWindow(gl_win);
+    printf("AUDIT_FOUR adult=%d s0=%d s1=%d s2=%d\n",st.state,st.s_state[0],st.s_state[1],st.s_state[2]);
+    audit_state(dir,"03-four-active",3);
+    for(int i=0;i<8;i++) if(tick(FIRE_MASK)!=0) return 2;
+    if(get_state(&px,&py,&pa)!=0 || get_status(&st)!=0) return 2;
+    st_current_angle=pa; audit_scene(&st); SDL_GL_SwapWindow(gl_win);
+    audit_state(dir,"04-combat-animation",4);
+    cell kill=parse_source("[ doom/s0-h: 0 doom/s0-state: 5 doom/s1-h: 0 doom/s1-state: 5 doom/s2-h: 0 doom/s2-state: 5 ]","audit kill all");
+    if(run_block(kill,"audit kill all")!=0) return 2;
+    if(get_state(&px,&py,&pa)!=0 || get_status(&st)!=0) return 2;
+    st_current_angle=pa; audit_scene(&st); SDL_GL_SwapWindow(gl_win);
+    audit_state(dir,"05-all-scuttlers-dead",5);
+    for(int r=0;r<5;r++){
+        if(reset()!=0) return 2;
+        for(int i=0;i<4;i++) if(tick(0)!=0) return 2;
+        if(get_state(&px,&py,&pa)!=0 || get_status(&st)!=0) return 2;
+        st_current_angle=pa; audit_scene(&st); SDL_GL_SwapWindow(gl_win);
+    }
+    audit_state(dir,"06-repeated-restarts",6);
+    audit_state(dir,"07-peak-observed",7);
+    printf("AUDIT_END\n"); fflush(stdout);
+    audio_stop();
+    SDL_GL_DeleteContext(gl_ctx); SDL_DestroyWindow(gl_win); SDL_Quit();
+    return 0;
+}
+#endif
 int main(int argc, char **argv) {
     const char *env = getenv("DOOM_ROOT");
     if (env && *env) root_dir = env;
@@ -7520,6 +7592,12 @@ int main(int argc, char **argv) {
     if (argc > 1 && strcmp(argv[1], "--trace") == 0) return scripted_trace();
     if (argc > 2 && strcmp(argv[1], "--shots") == 0) return shot_walkthrough(argv[2]);
     if (argc > 1 && strcmp(argv[1], "--stationary-test") == 0) return stationary_test();
+#ifdef GLON_MEM_AUDIT
+    if (argc > 2 && strcmp(argv[1], "--mem-audit") == 0) {
+        int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
+        return g6h2_mem_audit(argv[2],w,h);
+    }
+#endif
     if (argc > 1 && strcmp(argv[1], "--loader-report") == 0) return loader_report();
     if (argc > 1 && strcmp(argv[1], "--simple") == 0) simple_mode = 1;
     if (argc > 1 && strcmp(argv[1], "--stationary") == 0) stationary_enabled = 1;

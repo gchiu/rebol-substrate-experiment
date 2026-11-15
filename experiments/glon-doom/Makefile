@@ -24,6 +24,14 @@ all: $(TARGET)
 $(WIN_TARGET): doom-host.c textures.h weapon_sprites.h alien_sprites_g5s.h $(WIN_ROOT)/r0_s1.h $(WIN_ROOT)/m1_layout.h $(WIN_ROOT)/s1.h | $(WIN_BUILD)
 	$(WIN_CC) $(WIN_CFLAGS) $(GAME_CPPFLAGS) -o $@ doom-host.c $(WIN_ROOT)/r0_s1_session.c $(WIN_ROOT)/r0_s1_runtime.c $(WIN_ROOT)/s1.c $(WIN_LIBS)
 
+AUDIT_WIN_BUILD := build-win-audit
+AUDIT_WIN_TARGET := $(AUDIT_WIN_BUILD)/doom-audit.exe
+$(AUDIT_WIN_TARGET): doom-host.c | $(AUDIT_WIN_BUILD)
+	$(WIN_CC) $(WIN_CFLAGS) $(GAME_CPPFLAGS) -DGLON_MEM_AUDIT -o $@ doom-host.c $(WIN_ROOT)/r0_s1_session.c $(WIN_ROOT)/r0_s1_runtime.c $(WIN_ROOT)/s1.c $(WIN_LIBS) -lpsapi
+
+$(AUDIT_WIN_BUILD):
+	@mkdir -p $@
+audit-windows: $(AUDIT_WIN_TARGET)
 windows: $(WIN_TARGET)
 $(BUILD):
 	@mkdir -p $@
