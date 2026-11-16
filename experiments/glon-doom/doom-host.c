@@ -8273,6 +8273,28 @@ static int g6j3_hatching_shots(const char *dir,int w,int h){
     printf("G6J3 hatching shots c2/c1\n");
     SDL_GL_DeleteContext(gl_ctx); SDL_DestroyWindow(gl_win); SDL_Quit(); return 0;
 }
+static int g6j3_hatch7_angles(const char *dir,int w,int h){
+    if(gl_init(w,h,0)!=0) return 2;
+    gl_active=1; gl_hide_weapon=1; objects_mode=1; load_session(); build_blocks(); reset();
+    char src[512];
+    snprintf(src,sizeof src,"[ doom/px: 700 doom/py: 600 doom/angle: 192 doom/aim doom/door-open: 64 doom/door-target: 64 doom/door-blocked: 0 doom/alien-x: 1120 doom/alien-y: 320 doom/alien-state: 5 doom/alien-detected: 0 doom/s0-state: 6 doom/s1-state: 6 doom/s2-state: 6 doom/s-vis: 0 ]");
+    if(run_block(parse_source(src,"hatch7 pose"),"hatch7 pose")!=0) return 2;
+    Status st; int x,y,a;
+    for(int i=0;i<600;i++){
+        if(tick(0)!=0 || get_status(&st)!=0) return 2;
+        if(st.c_state[2]==2 && st.c_timer[2]<=1) break;
+    }
+    for(int ang=0;ang<256;ang+=16){
+        snprintf(src,sizeof src,"[ doom/px: 700 doom/py: 600 doom/angle: %d doom/aim ]",ang);
+        if(run_block(parse_source(src,"hatch7 angle pose"),"hatch7 angle pose")!=0) return 2;
+        if(get_state(&x,&y,&a)!=0 || get_status(&st)!=0) return 2;
+        st_current_angle=a; gl_scene(&st,NULL,0);
+        char name[64]; snprintf(name,sizeof name,"h7-a%03d",ang);
+        gl_save_ppm_fmt(dir,name,w,h);
+    }
+    printf("G6J3 hatch7 c2 state=%d timer=%d angles\n",st.c_state[2],st.c_timer[2]);
+    SDL_GL_DeleteContext(gl_ctx); SDL_DestroyWindow(gl_win); SDL_Quit(); return 0;
+}
 static int g6j3_hatched_angles(const char *dir,int w,int h){
     if(gl_init(w,h,0)!=0) return 2;
     gl_active=1; gl_hide_weapon=1; objects_mode=1; load_session(); build_blocks(); reset();
@@ -8633,6 +8655,10 @@ int main(int argc, char **argv) {
     if (argc > 2 && strcmp(argv[1], "--gl-hatching-shots") == 0) {
         int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
         return g6j3_hatching_shots(argv[2],w,h);
+    }
+    if (argc > 2 && strcmp(argv[1], "--gl-hatch7-angles") == 0) {
+        int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
+        return g6j3_hatch7_angles(argv[2],w,h);
     }
     if (argc > 2 && strcmp(argv[1], "--gl-g6i2-nav") == 0) {
         int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
