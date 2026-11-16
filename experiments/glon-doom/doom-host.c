@@ -8237,6 +8237,42 @@ static int g6j2_cocoon_pose(const char *dir,const char *tag,int px,int py,int an
     printf("G6j2 %s state=%d/%d/%d timer=%d/%d/%d\n",tag,st.c_state[0],st.c_state[1],st.c_state[2],st.c_timer[0],st.c_timer[1],st.c_timer[2]);
     return 0;
 }
+static int g6j3_hatching_shots(const char *dir,int w,int h){
+    if(gl_init(w,h,0)!=0) return 2;
+    gl_active=1; gl_hide_weapon=1; objects_mode=1; load_session(); build_blocks(); reset();
+    const int px[2]={700,620}, py[2]={600,320}, pa[2]={192,192};
+    const int ci[2]={2,1};
+    const char *tag[2]={"c2","c1"};
+    for(int c=0;c<2;c++){
+        reset();
+        char src[512];
+        snprintf(src,sizeof src,"[ doom/px: %d doom/py: %d doom/angle: %d doom/aim doom/door-open: 64 doom/door-target: 64 doom/door-blocked: 0 doom/alien-x: 1120 doom/alien-y: 320 doom/alien-state: 5 doom/alien-detected: 0 doom/s0-state: 6 doom/s1-state: 6 doom/s2-state: 6 doom/s-vis: 0 ]",px[c],py[c],pa[c]);
+        if(run_block(parse_source(src,"hatching pose"),"hatching pose")!=0) return 2;
+        Status st; int x,y,a;
+        for(int i=0;i<600;i++){
+            if(tick(0)!=0) return 2;
+            if(get_status(&st)!=0) return 2;
+            if(st.c_state[ci[c]]==1 && st.c_timer[ci[c]]<=1) break;
+        }
+        if(get_state(&x,&y,&a)!=0) return 2; st_current_angle=a;
+        gl_scene(&st,NULL,0); char name[64]; snprintf(name,sizeof name,"%s-pre-open",tag[c]); gl_save_ppm_fmt(dir,name,w,h);
+        if(tick(0)!=0 || get_status(&st)!=0) return 2;
+        if(get_state(&x,&y,&a)!=0) return 2; st_current_angle=a;
+        gl_scene(&st,NULL,0); snprintf(name,sizeof name,"%s-open00",tag[c]); gl_save_ppm_fmt(dir,name,w,h);
+        printf("G6J3 %s open state=%d timer=%d\n",tag[c],st.c_state[ci[c]],st.c_timer[ci[c]]);
+        for(int f=0;f<8;f++){
+            for(int i=0;i<6;i++) if(tick(0)!=0) return 2;
+            if(get_status(&st)!=0) return 2;
+            if(get_state(&x,&y,&a)!=0) return 2; st_current_angle=a;
+            gl_scene(&st,NULL,0); snprintf(name,sizeof name,"%s-hatch%d",tag[c],f); gl_save_ppm_fmt(dir,name,w,h);
+            printf("G6J3 %s hatch%d state=%d timer=%d\n",tag[c],f,st.c_state[ci[c]],st.c_timer[ci[c]]);
+        }
+        if(get_state(&x,&y,&a)!=0 || get_status(&st)!=0) return 2; st_current_angle=a;
+        gl_scene(&st,NULL,0); snprintf(name,sizeof name,"%s-hatched",tag[c]); gl_save_ppm_fmt(dir,name,w,h);
+    }
+    printf("G6J3 hatching shots c2/c1\n");
+    SDL_GL_DeleteContext(gl_ctx); SDL_DestroyWindow(gl_win); SDL_Quit(); return 0;
+}
 static int g6j3_hatched_angles(const char *dir,int w,int h){
     if(gl_init(w,h,0)!=0) return 2;
     gl_active=1; gl_hide_weapon=1; objects_mode=1; load_session(); build_blocks(); reset();
@@ -8593,6 +8629,10 @@ int main(int argc, char **argv) {
     if (argc > 2 && strcmp(argv[1], "--gl-hatched-angles") == 0) {
         int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
         return g6j3_hatched_angles(argv[2],w,h);
+    }
+    if (argc > 2 && strcmp(argv[1], "--gl-hatching-shots") == 0) {
+        int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
+        return g6j3_hatching_shots(argv[2],w,h);
     }
     if (argc > 2 && strcmp(argv[1], "--gl-g6i2-nav") == 0) {
         int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
