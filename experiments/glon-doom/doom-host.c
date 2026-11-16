@@ -6777,8 +6777,9 @@ static void gl_draw_cocoons(const Status *st){
     if(!gl_active) return;
     static int diag=-1;
     if(diag<0){ const char *e=getenv("G6J3_DIAG"); diag=e?atoi(e):0; }
-    int no_depth=(diag==1 || diag==4), solid=(diag==2 || diag==4), cull=(diag==3), tris=(diag==5);
+    int no_depth=(diag==1 || diag==4), solid=(diag==2 || diag==4), cull=(diag==3), tris=(diag==5), noblend=(diag==6);
     if(no_depth) glDisable(GL_DEPTH_TEST);
+    if(noblend) glDisable(GL_BLEND);
     if(cull){ glEnable(GL_CULL_FACE); glCullFace(GL_BACK); }
     const int cx[3]={480,620,700}, cy[3]={500,250,500};
     for(int i=0;i<3;i++){
@@ -6795,6 +6796,7 @@ static void gl_draw_cocoons(const Status *st){
         else gl_billboard(gl_tex[GT_COCOON0+frame], cx[i], cy[i], ww, hh, 0.0, -0.12, 0, tr,tg,tb,0.0f);
     }
     if(cull) glDisable(GL_CULL_FACE);
+    if(noblend) glEnable(GL_BLEND);
     if(no_depth) glEnable(GL_DEPTH_TEST);
     glDisable(GL_ALPHA_TEST); glDisable(GL_BLEND);
 }
@@ -8273,6 +8275,35 @@ static int g6j3_hatching_shots(const char *dir,int w,int h){
     printf("G6J3 hatching shots c2/c1\n");
     SDL_GL_DeleteContext(gl_ctx); SDL_DestroyWindow(gl_win); SDL_Quit(); return 0;
 }
+static int g6j3_isolated_shots(const char *dir,int w,int h){
+    if(gl_init(w,h,0)!=0) return 2;
+    int mode=0; const char *e=getenv("G6J3_ISO_MODE"); if(e) mode=atoi(e);
+    const char *ae=getenv("G6J3_ISO_ALPHA"); float alpha=ae?strtof(ae,NULL):0.15f;
+    const int frames[3]={11,12,13};
+    const char *names[3]={"f11-hatch6","f12-hatch7","f13-hatched"};
+    glClearColor(0.0f,0.45f,0.85f,1.0f);
+    glDisable(GL_CULL_FACE); glEnable(GL_DEPTH_TEST); glDepthMask(GL_TRUE);
+    glEnable(GL_TEXTURE_2D); glEnable(GL_ALPHA_TEST);
+    glAlphaFunc(GL_GREATER, mode==2?0.0f:alpha);
+    if(mode!=2) glEnable(GL_BLEND); else glDisable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
+    st_current_angle=192;
+    gl_projection(); gl_view(700,600,192,0);
+    for(int i=0;i<3;i++){
+        glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+        GLuint tex=gl_tex[GT_COCOON0+frames[i]];
+        glBindTexture(GL_TEXTURE_2D,tex);
+        glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,mode==1?GL_NEAREST:GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,mode==1?GL_NEAREST:GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,mode==3?GL_CLAMP_TO_EDGE:GL_REPEAT);
+        glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,mode==3?GL_CLAMP_TO_EDGE:GL_REPEAT);
+        float hh=frames[i]==13?0.82f:1.0f;
+        gl_billboard(tex,700,500,0.95,hh,0.0,-0.12,0,1,1,1,0.0f);
+        gl_save_ppm_fmt(dir,names[i],w,h);
+    }
+    printf("G6J3 isolated mode=%d alpha=%.3f\n",mode,alpha);
+    SDL_GL_DeleteContext(gl_ctx); SDL_DestroyWindow(gl_win); SDL_Quit(); return 0;
+}
 static int g6j3_hatch7_angles(const char *dir,int w,int h){
     if(gl_init(w,h,0)!=0) return 2;
     gl_active=1; gl_hide_weapon=1; objects_mode=1; load_session(); build_blocks(); reset();
@@ -8659,6 +8690,10 @@ int main(int argc, char **argv) {
     if (argc > 2 && strcmp(argv[1], "--gl-hatch7-angles") == 0) {
         int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
         return g6j3_hatch7_angles(argv[2],w,h);
+    }
+    if (argc > 2 && strcmp(argv[1], "--gl-cocoon-isolated") == 0) {
+        int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
+        return g6j3_isolated_shots(argv[2],w,h);
     }
     if (argc > 2 && strcmp(argv[1], "--gl-g6i2-nav") == 0) {
         int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
