@@ -4796,6 +4796,55 @@ static void gl_billboard(GLuint tex, double x,double y,double wworld,double hwor
     }
     glEnd();
 }
+static void gl_billboard_tris(GLuint tex,double x,double y,double wworld,double hworld,
+                              double pivot_world,double below_ground,int flip,
+                              float tint_r,float tint_g,float tint_b,float roll){
+    double ca=cos(st_current_angle*2.0*M_PI/256.0), sa=sin(st_current_angle*2.0*M_PI/256.0);
+    double rx=sa, ry=-ca;
+    double cx=x+rx*pivot_world*64.0, cy=y+ry*pivot_world*64.0;
+    double zb=-below_ground*64.0;
+    float u0=flip?1.0f:0.0f,u1=flip?0.0f:1.0f;
+    glEnable(GL_TEXTURE_2D); glBindTexture(GL_TEXTURE_2D,tex); glColor3f(tint_r,tint_g,tint_b);
+    float cr=cosf(roll), sr=sinf(roll);
+    float hw=(float)(wworld*32.0), hh=(float)(hworld*64.0);
+    float lx[4]={-hw,hw,hw,-hw}, lz[4]={0,0,hh,hh};
+    double vx[4],vy[4],vz[4]; float uu[4],vv[4];
+    for(int i=0;i<4;i++){
+        float u=lx[i]*cr-lz[i]*sr, z=(float)zb+lx[i]*sr+lz[i]*cr;
+        vx[i]=cx+rx*u; vy[i]=cy+ry*u; vz[i]=z;
+        uu[i]=(i==0||i==3)?u0:u1; vv[i]=(i<2)?0.0f:1.0f;
+    }
+    glBegin(GL_TRIANGLES);
+    for(int k=0;k<2;k++){
+        int a=k==0?0:0, b=k==0?1:2, c=k==0?2:3;
+        int idx[3]={a,b,c};
+        for(int j=0;j<3;j++){int i=idx[j]; glTexCoord2f(uu[i],vv[i]); gl_gv(vx[i],vy[i],vz[i]);}
+    }
+    glEnd();
+}
+static void gl_billboard_solid(double x,double y,double wworld,double hworld,
+                               double pivot_world,double below_ground,int flip) {
+    double ca=cos(st_current_angle*2.0*M_PI/256.0), sa=sin(st_current_angle*2.0*M_PI/256.0);
+    double rx=sa, ry=-ca;
+    double cx=x+rx*pivot_world*64.0, cy=y+ry*pivot_world*64.0;
+    double zb=-below_ground*64.0, zt=(hworld-below_ground)*64.0;
+    float hw=(float)(wworld*32.0), hh=(float)(hworld*64.0);
+    float lx[4]={-hw,hw,hw,-hw}, lz[4]={0,0,hh,hh};
+    double vx[4],vy[4],vz[4];
+    for(int i=0;i<4;i++){
+        float u=lx[i], z=(float)zb+lz[i];
+        vx[i]=cx+rx*u; vy[i]=cy+ry*u; vz[i]=z;
+    }
+    glDisable(GL_TEXTURE_2D); glDisable(GL_ALPHA_TEST);
+    glBegin(GL_TRIANGLES);
+    glColor3f(1,0,0); glVertex3d(vx[0]/64.0,vz[0]/64.0,-vy[0]/64.0);
+    glVertex3d(vx[1]/64.0,vz[1]/64.0,-vy[1]/64.0);
+    glVertex3d(vx[2]/64.0,vz[2]/64.0,-vy[2]/64.0);
+    glColor3f(0,1,0); glVertex3d(vx[0]/64.0,vz[0]/64.0,-vy[0]/64.0);
+    glVertex3d(vx[2]/64.0,vz[2]/64.0,-vy[2]/64.0);
+    glVertex3d(vx[3]/64.0,vz[3]/64.0,-vy[3]/64.0);
+    glEnd();
+}
 static void gl_ammo_seg(float x,float y,float w,float h) {
     glVertex2f(x,y); glVertex2f(x+w,y);
     glVertex2f(x+w,y+h); glVertex2f(x,y+h);
@@ -6726,6 +6775,11 @@ static void cocoon_visual_metrics(int state,int timer,float *hh,float *ww,int *f
 }
 static void gl_draw_cocoons(const Status *st){
     if(!gl_active) return;
+    static int diag=-1;
+    if(diag<0){ const char *e=getenv("G6J3_DIAG"); diag=e?atoi(e):0; }
+    int no_depth=(diag==1 || diag==4), solid=(diag==2 || diag==4), cull=(diag==3), tris=(diag==5);
+    if(no_depth) glDisable(GL_DEPTH_TEST);
+    if(cull){ glEnable(GL_CULL_FACE); glCullFace(GL_BACK); }
     const int cx[3]={480,620,700}, cy[3]={500,250,500};
     for(int i=0;i<3;i++){
         int state=st->c_state[i];
@@ -6736,8 +6790,12 @@ static void gl_draw_cocoons(const Status *st){
         glEnable(GL_TEXTURE_2D); glEnable(GL_ALPHA_TEST); glAlphaFunc(GL_GREATER,0.15f);
         glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
         glDepthMask(GL_TRUE);
-        gl_billboard(gl_tex[GT_COCOON0+frame], cx[i], cy[i], ww, hh, 0.0, -0.12, 0, tr,tg,tb,0.0f);
+        if(solid) gl_billboard_solid(cx[i],cy[i],ww,hh,0.0,-0.12,0);
+        else if(tris) gl_billboard_tris(gl_tex[GT_COCOON0+frame], cx[i],cy[i],ww,hh,0.0,-0.12,0,tr,tg,tb,0.0f);
+        else gl_billboard(gl_tex[GT_COCOON0+frame], cx[i], cy[i], ww, hh, 0.0, -0.12, 0, tr,tg,tb,0.0f);
     }
+    if(cull) glDisable(GL_CULL_FACE);
+    if(no_depth) glEnable(GL_DEPTH_TEST);
     glDisable(GL_ALPHA_TEST); glDisable(GL_BLEND);
 }
 static void gl_scene(const Status *st, const Obj *objs, int nobj) {
@@ -8179,6 +8237,56 @@ static int g6j2_cocoon_pose(const char *dir,const char *tag,int px,int py,int an
     printf("G6j2 %s state=%d/%d/%d timer=%d/%d/%d\n",tag,st.c_state[0],st.c_state[1],st.c_state[2],st.c_timer[0],st.c_timer[1],st.c_timer[2]);
     return 0;
 }
+static int g6j3_hatched_angles(const char *dir,int w,int h){
+    if(gl_init(w,h,0)!=0) return 2;
+    gl_active=1; gl_hide_weapon=1; objects_mode=1; load_session(); build_blocks(); reset();
+    const int poses[3][2]={{700,600},{620,320},{480,600}};
+    const int cys[3]={500,250,500};
+    const char *ds=getenv("G6J3_DIST"); int dist=ds?atoi(ds):100;
+    Status st; int px,py,pa;
+    for(int c=0;c<3;c++){
+        reset();
+        char src[512];
+        int py=cys[c]+dist;
+        snprintf(src,sizeof src,"[ doom/px: %d doom/py: %d doom/angle: 192 doom/aim doom/door-open: 64 doom/door-target: 64 doom/door-blocked: 0 doom/alien-x: 1120 doom/alien-y: 320 doom/alien-state: 5 doom/alien-detected: 0 doom/s0-state: 6 doom/s1-state: 6 doom/s2-state: 6 doom/s-vis: 0 ]",poses[c][0],py);
+        if(run_block(parse_source(src,"hatch pose"),"hatch pose")!=0) return 2;
+        for(int i=0;i<540;i++) if(tick(0)!=0) return 2;
+        for(int a=0;a<256;a+=16){
+            snprintf(src,sizeof src,"[ doom/px: %d doom/py: %d doom/angle: %d doom/aim ]",poses[c][0],py,a);
+            if(run_block(parse_source(src,"hatched angle pose"),"hatched angle pose")!=0) return 2;
+            Status st; int px,py,pa;
+            if(get_state(&px,&py,&pa)!=0 || get_status(&st)!=0) return 2;
+            st_current_angle=pa; gl_scene(&st,NULL,0);
+            char name[64]; snprintf(name,sizeof name,"h%d-a%03d",c,a);
+            gl_save_ppm_fmt(dir,name,w,h);
+        }
+        printf("G6J3 hatched c%d state=%d/%d/%d\n",c,st.c_state[0],st.c_state[1],st.c_state[2]);
+    }
+    printf("G6J3 hatched cocoon angle sweep c0/c1/c2\n");
+    SDL_GL_DeleteContext(gl_ctx); SDL_DestroyWindow(gl_win); SDL_Quit(); return 0;
+}
+static int g6j3_cocoon_angles(const char *dir,int w,int h){
+    if(gl_init(w,h,0)!=0) return 2;
+    gl_active=1; gl_hide_weapon=1; objects_mode=1; load_session(); build_blocks(); reset();
+    const int poses[3][2]={{700,600},{620,400},{480,600}};
+    const int cxs[3]={700,620,480}, cys[3]={500,250,500};
+    for(int c=0;c<3;c++){
+        reset();
+        for(int a=0;a<256;a+=16){
+            char src[512];
+            snprintf(src,sizeof src,"[ doom/px: %d doom/py: %d doom/angle: %d doom/aim doom/door-open: 64 doom/door-target: 64 doom/door-blocked: 0 doom/alien-x: 1120 doom/alien-y: 320 doom/alien-state: 5 doom/alien-detected: 0 doom/s0-state: 6 doom/s1-state: 6 doom/s2-state: 6 doom/s-vis: 0 ]",
+                poses[c][0],poses[c][1],a);
+            if(run_block(parse_source(src,"cocoon angle pose"),"cocoon angle pose")!=0) return 2;
+            Status st; int px,py,pa;
+            if(get_state(&px,&py,&pa)!=0 || get_status(&st)!=0) return 2;
+            st_current_angle=pa; gl_scene(&st,NULL,0);
+            char name[64]; snprintf(name,sizeof name,"c%d-a%03d",c,a);
+            gl_save_ppm_fmt(dir,name,w,h);
+        }
+    }
+    printf("G6J3 cocoon angle sweep c0/c1/c2\n");
+    SDL_GL_DeleteContext(gl_ctx); SDL_DestroyWindow(gl_win); SDL_Quit(); return 0;
+}
 static int g6j2_state_shots(const char *dir,int w,int h){
     if(gl_init(w,h,0)!=0) return 2;
     gl_active=1; gl_hide_weapon=1; objects_mode=1; load_session(); build_blocks(); reset();
@@ -8477,6 +8585,14 @@ int main(int argc, char **argv) {
     if (argc > 2 && strcmp(argv[1], "--gl-cocoon-states") == 0) {
         int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
         return g6j2_state_shots(argv[2],w,h);
+    }
+    if (argc > 2 && strcmp(argv[1], "--gl-cocoon-angles") == 0) {
+        int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
+        return g6j3_cocoon_angles(argv[2],w,h);
+    }
+    if (argc > 2 && strcmp(argv[1], "--gl-hatched-angles") == 0) {
+        int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
+        return g6j3_hatched_angles(argv[2],w,h);
     }
     if (argc > 2 && strcmp(argv[1], "--gl-g6i2-nav") == 0) {
         int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
