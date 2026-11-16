@@ -6503,8 +6503,75 @@ static void gl_engineering_room(float light)
     gl_glow_wall_x(760.0f,130,638,0,128,0.14f,0.20f,0.28f,0.040f);
 }
 
+static void gl_north_corridor(float light)
+{
+    /* The long north/back corridor had collision but no wall skins, lighting
+     * or trim, leaving black open edges beside the shared floor/ceiling planes.
+     * Add a visual-only treatment using the corridor/room materials already in
+     * use. Geometry, collision, doors and entity state are untouched. */
+    const float x0=768.0f, x1=1152.0f, y0=384.0f, y1=1024.0f;
+    const float tint=0.64f+0.10f*light;
+    const float d=0.12f;
+
+    /* Full side skins and the far bulkhead close the black gaps. */
+    gl_tex_quad_tint(gl_tex[GT_ART_PANEL],x0+d,y0,x0+d,y1,0,128,0,0,6,1,tint);
+    gl_tex_quad_tint(gl_tex[GT_ART_PANEL],x1-d,y1,x1-d,y0,0,128,0,0,6,1,tint);
+    gl_tex_quad_tint(gl_tex[GT_ART_WALL],x0,y1-d,x1,y1-d,0,128,0,0,1,1,0.78f+0.08f*light);
+
+    /* Ceiling panels, structural beams and existing light fixtures. */
+    for(float y=y0+8;y<y1-8;y+=128)
+        gl_tex_plane(gl_tex[GT_CEIL_PANEL],x0+24,y+8,x1-24,y+120,127.25f,
+                     0,0,2,1,0.58f+0.04f*light);
+    for(float y=y0+64;y<y1;y+=160)
+        gl_box(x0,y-3,118,x1,y+3,128,0.075f,0.075f,0.070f);
+    eng_fixture(960,448,light);
+    eng_fixture(960,608,light);
+    eng_fixture(960,768,light);
+    eng_fixture(960,928,light);
+    for(float y=y0+96;y<y1;y+=160)
+        gl_glow_quad(914,y-30,1006,y+30,126.35f,0.30f,0.46f,0.68f,0.10f);
+
+    /* Recessed wall bays, steel ribs and service conduits. */
+    for(float y=y0+24;y<y1-104;y+=112){
+        eng_wall_bay_x(y,y+88,x0,20,112,1,0.94f);
+        eng_wall_bay_x(y,y+88,x1,20,112,0,0.94f);
+    }
+    for(float y=y0+8;y<y1;y+=112){
+        gl_box(x0,y-4,0,x0+10,y+4,128,0.075f,0.075f,0.070f);
+        gl_box(x1-10,y-4,0,x1,y+4,128,0.075f,0.075f,0.070f);
+    }
+    gl_cyl_y_tex_smooth(gl_tex[GT_ART_WALL],y0+10,y1-10,x0+20,96,6,10,
+                        0.62f,0.02f,0.02f,0.52f,0.70f);
+    gl_cyl_y_tex_smooth(gl_tex[GT_ART_WALL],y0+10,y1-10,x1-20,104,4,10,
+                        0.54f,0.30f,0.02f,0.98f,0.30f);
+    for(float y=y0+40;y<y1;y+=80){
+        gl_cyl_y(y,y+3,x0+20,96,7,10,0.12f,0.10f,0.08f);
+        gl_cyl_y(y,y+3,x1-20,104,5,10,0.12f,0.10f,0.08f);
+    }
+
+    /* Wall base, floor guide strip and deck seams. */
+    gl_box(x0,y0+8,0,x0+16,y1-8,10,0.060f,0.060f,0.055f);
+    gl_box(x1-16,y0+8,0,x1,y1-8,10,0.060f,0.060f,0.055f);
+    gl_box(x0+14,y0+8,12,x0+20,y1-8,18,1.00f,0.46f,0.08f);
+    gl_box(x1-20,y0+8,12,x1-14,y1-8,18,1.00f,0.46f,0.08f);
+    gl_glow_wall_x(x0+20.5f,y0+12,y1-12,12,18,1.0f,0.40f,0.06f,0.16f);
+    gl_glow_wall_x(x1-20.5f,y0+12,y1-12,12,18,1.0f,0.40f,0.06f,0.16f);
+    for(float y=y0+16;y<y1;y+=64){
+        gl_box(x0+22,y,2.0f,x1-22,y+3,2.8f,0.070f,0.075f,0.070f);
+        gl_box(x0+8,y+8,2.1f,x0+28,y+10,3.0f,0.12f,0.12f,0.11f);
+        gl_box(x1-28,y+8,2.1f,x1-8,y+10,3.0f,0.12f,0.12f,0.11f);
+    }
+
+    /* Far frame and a visible destination lip. */
+    gl_box(x0,y1-8,0,x0+10,y1,128,0.075f,0.075f,0.070f);
+    gl_box(x1-10,y1-8,0,x1,y1,128,0.075f,0.075f,0.070f);
+    gl_box(x0,y1-8,118,x1,y1,128,0.075f,0.075f,0.070f);
+    gl_box(x0,y1-8,0,x1,y1,10,0.075f,0.075f,0.070f);
+}
+
 static void gl_corridor(float light, int door_open) {
     gl_corridor_static();
+    gl_north_corridor(light);
     /* Dynamic lamp lenses (Glon light pulse). */
     for (int x=820;x<1240;x+=160)
         gl_light_panel(x+13,296,x+67,344,125.7f,light);
@@ -8241,6 +8308,29 @@ static int g6j2_cocoon_pose(const char *dir,const char *tag,int px,int py,int an
     printf("G6j2 %s state=%d/%d/%d timer=%d/%d/%d\n",tag,st.c_state[0],st.c_state[1],st.c_state[2],st.c_timer[0],st.c_timer[1],st.c_timer[2]);
     return 0;
 }
+static int g6k_corridor_shots(const char *dir,int w,int h){
+    if(gl_init(w,h,0)!=0) return 2;
+    gl_active=1; gl_hide_weapon=1; load_session(); build_blocks();
+    struct P { const char *name; int px,py,angle; } poses[]={
+        {"01-east-corridor",800,320,0},
+        {"02-north-entry",900,420,64},
+        {"03-north-mid",900,600,64},
+        {"04-north-deep",900,800,64},
+        {"05-north-lookback",900,800,192},
+        {"06-north-west",800,600,64}
+    };
+    for(size_t i=0;i<sizeof poses/sizeof poses[0];i++){
+        if(gl_apply_pose(poses[i].px,poses[i].py,poses[i].angle,64,0,1120,320,0)!=0) return 2;
+        int px,py,pa; Status st;
+        if(get_state(&px,&py,&pa)!=0 || get_status(&st)!=0) return 2;
+        st_current_angle=pa;
+        gl_scene(&st,NULL,0);
+        char path[4096]; snprintf(path,sizeof path,"%s/%s.ppm",dir,poses[i].name);
+        gl_save_ppm(path,w,h);
+        printf("g6k %s player=%d,%d angle=%d\n",poses[i].name,px,py,pa);
+    }
+    SDL_GL_DeleteContext(gl_ctx); SDL_DestroyWindow(gl_win); SDL_Quit(); return 0;
+}
 static int g6j3_hatching_shots(const char *dir,int w,int h){
     if(gl_init(w,h,0)!=0) return 2;
     gl_active=1; gl_hide_weapon=1; objects_mode=1; load_session(); build_blocks(); reset();
@@ -8692,6 +8782,10 @@ int main(int argc, char **argv) {
     if (argc > 2 && strcmp(argv[1], "--gl-hatching-shots") == 0) {
         int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
         return g6j3_hatching_shots(argv[2],w,h);
+    }
+    if (argc > 2 && strcmp(argv[1], "--gl-g6k-shots") == 0) {
+        int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
+        return g6k_corridor_shots(argv[2],w,h);
     }
     if (argc > 2 && strcmp(argv[1], "--gl-hatch7-angles") == 0) {
         int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
