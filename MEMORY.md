@@ -1198,3 +1198,20 @@ cosmetic limitation and explicitly deferred. This is a development milestone,
 not a release: G6j.2 and all earlier builds are untouched, and no merge, push,
 tag or publication occurred. Report:
 `experiments/glon-doom/G6J3-COCOON-ANIMATION-ACCEPTANCE-REPORT.md`.
+
+## 10ai. AvP G6k north corridor composition (2026-11-17)
+
+G6k, branch `glon-avp-g6k-corridor` from accepted G6j.3 `18d204a`, completes
+the previously unpainted long north corridor (`x=768..1152, y=384..1024`).
+That area had level geometry, collision, floor and ceiling but no wall skins,
+lighting or trim, leaving black voids beside the painted east A-3 corridor.
+The implementation adds a visual-only `gl_north_corridor()` composition using
+the existing corridor steel/panel/floor textures, ceiling panel, room wall-bay
+and fixture helpers, conduit primitives and warm guide strips. It adds no
+bitmap assets, geometry, collision, door, enemy, cocoon, weapon or gameplay
+change. Focused tests, cocoon regression, geometry/collision checks, the frozen
+S1 guard and the generated-header check pass; the east corridor is
+pixel-identical. The full `make test` attempt did not complete within the tool
+timeout while in an unrelated long IDM test. Experimental Windows build
+SHA-256 `b47a4fa8...`; native visual acceptance pending. Report:
+`experiments/glon-doom/G6K-NORTH-CORRIDOR-REPORT.md`.
