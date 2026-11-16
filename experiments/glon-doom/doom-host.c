@@ -6777,6 +6777,8 @@ static void gl_draw_cocoons(const Status *st){
     if(!gl_active) return;
     static int diag=-1;
     if(diag<0){ const char *e=getenv("G6J3_DIAG"); diag=e?atoi(e):0; }
+    static float anchor=-999.0f;
+    if(anchor<-100.0f){ const char *e=getenv("G6J3_COCOON_ANCHOR"); anchor=e?strtof(e,NULL):-0.01f; }
     int no_depth=(diag==1 || diag==4), solid=(diag==2 || diag==4), cull=(diag==3), tris=(diag==5), noblend=(diag==6);
     if(no_depth) glDisable(GL_DEPTH_TEST);
     if(noblend) glDisable(GL_BLEND);
@@ -6791,9 +6793,9 @@ static void gl_draw_cocoons(const Status *st){
         glEnable(GL_TEXTURE_2D); glEnable(GL_ALPHA_TEST); glAlphaFunc(GL_GREATER,0.15f);
         glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
         glDepthMask(GL_TRUE);
-        if(solid) gl_billboard_solid(cx[i],cy[i],ww,hh,0.0,-0.12,0);
-        else if(tris) gl_billboard_tris(gl_tex[GT_COCOON0+frame], cx[i],cy[i],ww,hh,0.0,-0.12,0,tr,tg,tb,0.0f);
-        else gl_billboard(gl_tex[GT_COCOON0+frame], cx[i], cy[i], ww, hh, 0.0, -0.12, 0, tr,tg,tb,0.0f);
+        if(solid) gl_billboard_solid(cx[i],cy[i],ww,hh,0.0,anchor,0);
+        else if(tris) gl_billboard_tris(gl_tex[GT_COCOON0+frame], cx[i],cy[i],ww,hh,0.0,anchor,0,tr,tg,tb,0.0f);
+        else gl_billboard(gl_tex[GT_COCOON0+frame], cx[i], cy[i], ww, hh, 0.0, anchor, 0, tr,tg,tb,0.0f);
     }
     if(cull) glDisable(GL_CULL_FACE);
     if(noblend) glEnable(GL_BLEND);
@@ -8242,9 +8244,13 @@ static int g6j2_cocoon_pose(const char *dir,const char *tag,int px,int py,int an
 static int g6j3_hatching_shots(const char *dir,int w,int h){
     if(gl_init(w,h,0)!=0) return 2;
     gl_active=1; gl_hide_weapon=1; objects_mode=1; load_session(); build_blocks(); reset();
-    const int px[2]={700,620}, py[2]={600,320}, pa[2]={192,192};
-    const int ci[2]={2,1};
+    int px[2]={700,620}, py[2]={600,320}, pa[2]={192,192};
+    int jump[2]={0,0};
     const char *tag[2]={"c2","c1"};
+    const char *ex=getenv("G6J3_CAM_X"), *ey=getenv("G6J3_CAM_Y"), *ea=getenv("G6J3_CAM_ANGLE"), *ej=getenv("G6J3_CAM_JUMP"), *ep=getenv("G6J3_CAM_PITCH");
+    if(ex) px[0]=atoi(ex); if(ey) py[0]=atoi(ey); if(ea) pa[0]=atoi(ea); if(ej) jump[0]=atoi(ej);
+    int pitch=ep?atoi(ep):0;
+    const int ci[2]={2,1};
     for(int c=0;c<2;c++){
         reset();
         char src[512];
@@ -8256,20 +8262,20 @@ static int g6j3_hatching_shots(const char *dir,int w,int h){
             if(get_status(&st)!=0) return 2;
             if(st.c_state[ci[c]]==1 && st.c_timer[ci[c]]<=1) break;
         }
-        if(get_state(&x,&y,&a)!=0) return 2; st_current_angle=a;
+        if(get_state(&x,&y,&a)!=0) return 2; st_current_angle=a; st.jump_z=jump[c]; set_look_pitch(pitch);
         gl_scene(&st,NULL,0); char name[64]; snprintf(name,sizeof name,"%s-pre-open",tag[c]); gl_save_ppm_fmt(dir,name,w,h);
         if(tick(0)!=0 || get_status(&st)!=0) return 2;
-        if(get_state(&x,&y,&a)!=0) return 2; st_current_angle=a;
+        if(get_state(&x,&y,&a)!=0) return 2; st_current_angle=a; st.jump_z=jump[c]; set_look_pitch(pitch);
         gl_scene(&st,NULL,0); snprintf(name,sizeof name,"%s-open00",tag[c]); gl_save_ppm_fmt(dir,name,w,h);
         printf("G6J3 %s open state=%d timer=%d\n",tag[c],st.c_state[ci[c]],st.c_timer[ci[c]]);
         for(int f=0;f<8;f++){
             for(int i=0;i<6;i++) if(tick(0)!=0) return 2;
             if(get_status(&st)!=0) return 2;
-            if(get_state(&x,&y,&a)!=0) return 2; st_current_angle=a;
+            if(get_state(&x,&y,&a)!=0) return 2; st_current_angle=a; st.jump_z=jump[c]; set_look_pitch(pitch);
             gl_scene(&st,NULL,0); snprintf(name,sizeof name,"%s-hatch%d",tag[c],f); gl_save_ppm_fmt(dir,name,w,h);
             printf("G6J3 %s hatch%d state=%d timer=%d\n",tag[c],f,st.c_state[ci[c]],st.c_timer[ci[c]]);
         }
-        if(get_state(&x,&y,&a)!=0 || get_status(&st)!=0) return 2; st_current_angle=a;
+        if(get_state(&x,&y,&a)!=0 || get_status(&st)!=0) return 2; st_current_angle=a; st.jump_z=jump[c]; set_look_pitch(pitch);
         gl_scene(&st,NULL,0); snprintf(name,sizeof name,"%s-hatched",tag[c]); gl_save_ppm_fmt(dir,name,w,h);
     }
     printf("G6J3 hatching shots c2/c1\n");
