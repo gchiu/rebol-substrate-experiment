@@ -1180,3 +1180,21 @@ suppression is tested. The unused runtime `doom/lines` legacy table was removed
 to restore loader headroom (free302); level geometry is hard-coded and unchanged.
 Linux full tests and native Windows door-sync/combat/corpse/audio tests pass.
 Report: `experiments/glon-doom/G6F2-DOOR-SYNC-REPORT.md`.
+
+## 10ah. AvP G6j.3 cocoon animation acceptance (2026-11-17)
+
+G6j.3, branch `glon-avp-g6j3-cocoon-experiment`, based on the G6j.2 line,
+corrects the cocoon opening's disappearing half-shell. Root causes were
+cropped `pulse2`/`pulse3` source frames (right side missing), compressed
+`hatch1`/`hatch3` frames, and a floor anchor that held the sprite roots 7.68
+game units above the floor. The correction rebuilds the pulse silhouettes,
+restores the compressed hatching frames around the fixed root base, and changes
+the cocoon anchor to -0.01 (about 0.64 game units above the floor). Art,
+generated header and correction are in commits `81c28ad` and `728c0b5`.
+`--cocoon-test`, `--self-test`, the frozen S1 check and the generated-header
+check pass. The user inspected the native Windows build and accepted the
+principal fix. A slightly disconnected foot appearance remains, accepted as a
+cosmetic limitation and explicitly deferred. This is a development milestone,
+not a release: G6j.2 and all earlier builds are untouched, and no merge, push,
+tag or publication occurred. Report:
+`experiments/glon-doom/G6J3-COCOON-ANIMATION-ACCEPTANCE-REPORT.md`.
