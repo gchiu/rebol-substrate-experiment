@@ -1233,22 +1233,33 @@ The corrected Windows SHA-256 was `69ecc279...`; the user accepted the corridor
 after native Windows inspection, and G6L starts from `d2a2248`. Report:
 `experiments/glon-doom/G6K-NORTH-CORRIDOR-REPORT.md`.
 
-## 10aj. AvP G6L space-station extension (2026-11-17)
+## 10aj. AvP G6L space-station repair (2026-11-17)
 
-G6L, branch `glon-avp-g6l-station` from accepted G6k `d2a2248`, adds a compact
-west wing in the former `x=768..1152, y=384..1024` companion span: a lower
-machine room, an upper observation room and an east junction hall, linked by
-four 128-unit openings. The route loops through the accepted room, east
-corridor and north corridor, then the hall, lower/upper rooms and the room link;
-no room is isolated. Two recessed visual observation panes in the upper room's
-exterior north and west walls use the existing renderer for a dark star field,
-faint nebula and small planet. The walls at x=768 and y=1024 remain solid and
-collidable; the panes are not apertures. No new bitmap assets, S1/ABI, geometry
-authoring, doors, entities, AI or memory-layout changes. `doom.glon` gains the
-new collision segments; `doom-host.c` extends `gl_walls` to 19, classifies the
-new panel walls, dresses the wing with existing fixtures/trim, and adds framed
-space panes. Code/evidence `f6e0766`, report `d1bd51e`. `--g6l-station-test`,
-self/collision/entrance/gameplay/cocoon/stationary/multi-alien/combat tests,
-frozen S1 and generated-header checks pass. `make test` as a whole was not run
-to completion. Windows exe SHA-256 `d9bc23da...`; native visual acceptance
-pending. Report: `experiments/glon-doom/G6L-STATION-REPORT.md`.
+G6L, branch `glon-avp-g6l-station` from accepted G6k `d2a2248`, was first built
+as `f6e0766`/`d1bd51e` with two 192-wide rooms, an x=960 partition and 128-wide
+openings. Native review rejected it as a cramped maze with paper-thin walls,
+unconvincing procedural windows and an unexplorable route. The old
+`g6l-station-test` passed because it called `doom/check-all` at isolated points,
+bypassing normal `doom/move-x/y`, object collision, door sequencing and a
+contiguous spawn route. A real movement test stops at x≈1016 against a
+foreground object/cocoon until transient actors are cleared.
+
+Repair `5126047` removes the partition maze and uses two large rooms: the south
+observation room `x=128..768, y=640..1024` and west machine hall
+`x=768..1152, y=384..1024`, linked by three 160-wide framed portals at
+`y=640 x=560..720`, `x=768 y=704..864` and `x=1152 y=704..864`. The loop is
+engineering room -> east corridor -> north corridor -> west hall -> south room
+-> engineering room. Thick portal jambs, corner columns, base trim, ceiling
+beams, window reveals and mullions replace the thin-partition look. The supplied
+space.zip source art is under `assets/space/source`; converted raw textures are
+`planet.rgb`, `space-wide.rgb` and `space-dust.rgb` (the last blends nebula and
+deep-field). Three recessed windows use planet, wide-scene and dust
+compositions; walls at x=128/y=1024 remain solid and collidable. No S1/ABI,
+geometry vertex/linedef, door, entity, weapon, AI or memory-layout changes.
+`--g6l-station-test` now has 10 collision probes; new
+`--g6l-traversal-test` walks the full loop using normal movement/collision and
+returns to the original room. Self, collision, entrance, gameplay, cocoon,
+stationary, multi-alien, combat, space-asset, frozen-S1 and generated-header
+checks pass. Full `make test` was not run to completion. Windows exe SHA-256
+`4fb6c79e...`; native visual/gameplay acceptance remains pending. Report:
+`experiments/glon-doom/G6L-STATION-REPORT.md`.
