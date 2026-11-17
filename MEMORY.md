@@ -1212,6 +1212,11 @@ bitmap assets, geometry, collision, door, enemy, cocoon, weapon or gameplay
 change. Focused tests, cocoon regression, geometry/collision checks, the frozen
 S1 guard and the generated-header check pass; the east corridor is
 pixel-identical. The full `make test` attempt did not complete within the tool
-timeout while in an unrelated long IDM test. Experimental Windows build
-SHA-256 `b47a4fa8...`; native visual acceptance pending. Report:
+timeout while in an unrelated long IDM test. The first Windows inspection accepted floor/ceiling but rejected the walls:
+additive `eng_wall_bay_x` boxes made repetitive flat grey slabs and dark lower
+wedges. Correction `2d4967a` replaces them with a clean weathered-steel base
+crop, direct non-additive panel quads on the wall plane, thin flat ribs and no
+deep base boxes; floor/ceiling are unchanged. Focused tests and frozen-S1/header
+checks pass. The corrected Windows build SHA-256 is `f22a31dd...`; native visual
+acceptance remains pending. Report:
 `experiments/glon-doom/G6K-NORTH-CORRIDOR-REPORT.md`.
