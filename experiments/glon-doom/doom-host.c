@@ -4742,15 +4742,25 @@ static void gl_projection(void) {
     glMatrixMode(GL_PROJECTION); glLoadIdentity();
     glFrustum(-right,right,-top,top,near,far);
 }
+static int gl_north_wall(const GlWall *w) {
+    int x0=w->x1<w->x2?w->x1:w->x2, x1=w->x1<w->x2?w->x2:w->x1;
+    int y0=w->y1<w->y2?w->y1:w->y2, y1=w->y1<w->y2?w->y2:w->y1;
+    if(y0<384) return 0;
+    if(x0==1152 && x1==1152) return 1;          /* long east side */
+    if(x0==768 && x1==768) return 1;            /* west side / short return */
+    return 0;
+}
 static void gl_wall(const GlWall *w, int door) {
-    int mat=w->mat; GLuint t = door?GT_DOOR_LEFT:(mat==1||mat==3?GT_SERVICE:GT_PANEL);
+    int mat=w->mat, north=gl_north_wall(w);
+    GLuint t = door?GT_DOOR_LEFT:(north?GT_ART_PANEL:(mat==1||mat==3?GT_SERVICE:GT_PANEL));
     double dx=w->x2-w->x1, dy=w->y2-w->y1, len=sqrt(dx*dx+dy*dy);
+    double us=north?len/80.0:len/256.0;
     glEnable(GL_TEXTURE_2D); glBindTexture(GL_TEXTURE_2D, gl_tex[t]);
-    glColor3f(1,1,1);
+    glColor3f(north?0.84f:1.0f,north?0.82f:1.0f,north?0.78f:1.0f);
     glBegin(GL_QUADS);
     glTexCoord2f(0,0); gl_gv(w->x1,w->y1,0);
-    glTexCoord2f(len/256.0,0); gl_gv(w->x2,w->y2,0);
-    glTexCoord2f(len/256.0,1); gl_gv(w->x2,w->y2,128);
+    glTexCoord2f(us,0); gl_gv(w->x2,w->y2,0);
+    glTexCoord2f(us,1); gl_gv(w->x2,w->y2,128);
     glTexCoord2f(0,1); gl_gv(w->x1,w->y1,128);
     glEnd();
 }
@@ -6513,16 +6523,15 @@ static void gl_north_corridor(float light)
     const float tint=0.64f+0.10f*light;
     const float d=0.12f;
 
-    /* Full side skins and the far bulkhead close the black gaps. Use a clean
-     * crop of the existing weathered bulkhead art so the base wall is steel,
-     * not a repeated grey panel or the A-3 sign. */
-    for(float y=y0;y<y1;y+=80){
-        float yb=y+80>y1?y1:y+80;
-        gl_tex_quad_tint(gl_tex[GT_ART_WALL],x0+d,y,x0+d,yb,0,128,
-                         0.02f,0.02f,0.14f,0.98f,tint);
-        gl_tex_quad_tint(gl_tex[GT_ART_WALL],x1-d,yb,x1-d,y,0,128,
-                         0.02f,0.02f,0.14f,0.98f,tint);
-    }
+    /* The north corridor's west wall had no base quad for y>=640. Add that
+     * visual span here; gl_wall paints it with the same panel art as the base
+     * boundary walls, so there is no base service texture left to show through. */
+    { GlWall west_ext={768,640,768,1024,1}; gl_wall(&west_ext,0); }
+    /* Paint the junction end face on the corridor side, without changing the
+     * east corridor's existing south-wall base. */
+    gl_tex_quad_tint(gl_tex[GT_ART_PANEL],x0,y0+0.1f,x1,y0+0.1f,0,128,
+                     0,0,(x1-x0)/80.0f,1,0.84f);
+    /* Far bulkhead and destination lip. */
     gl_tex_quad_tint(gl_tex[GT_ART_WALL],x0,y1-d,x1,y1-d,0,128,0,0,1,1,0.78f+0.08f*light);
 
     /* Ceiling panels, structural beams and existing light fixtures. */
@@ -6538,18 +6547,6 @@ static void gl_north_corridor(float light)
     for(float y=y0+96;y<y1;y+=160)
         gl_glow_quad(914,y-30,1006,y+30,126.35f,0.30f,0.46f,0.68f,0.10f);
 
-    /* Recessed panels are texture quads on the wall plane, matching the
-     * painted east corridor. Do not put additive grey boxes in front of the
-     * wall: those produced flat slabs and black gaps. */
-    for(float y=y0+8;y<y1-8;y+=80){
-        float yp0=y+4,yp1=y+76;
-        if(yp1>y1-8)yp1=y1-8;
-        if(yp1-yp0<40)continue;
-        gl_tex_quad_tint(gl_tex[GT_ART_PANEL],x0+0.3f,yp0,x0+0.3f,yp1,22,104,
-                         0,0,1,1,0.92f);
-        gl_tex_quad_tint(gl_tex[GT_ART_PANEL],x1-0.3f,yp1,x1-0.3f,yp0,22,104,
-                         0,0,1,1,0.92f);
-    }
     /* Thin painted ribs, flat on the wall, instead of deep grey blocks. */
     for(float y=y0;y<y1;y+=80){
         gl_tex_quad_tint(gl_tex[GT_ART_WALL],x0+0.35f,y-2.0f,x0+0.35f,y+2.0f,0,128,
