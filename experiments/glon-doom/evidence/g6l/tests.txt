@@ -1,0 +1,50 @@
+### /tmp/g6l--self-test.log
+PASS repeated session loader  got=1
+INFO managed heap high=34112 gc=0 live=0
+self-test: PASSED
+
+### /tmp/g6l--collision-probe-test.log
+PASS alien wall occlusion     got=1
+PASS alien clear line of sight got=0
+collision-probe-test: PASSED
+
+### /tmp/g6l--g6l-station-test.log
+PASS hall north clear         got=0
+PASS hall north-east clear    got=0
+g6l-station-test: PASSED
+
+### /tmp/g6l--entrance-test.log
+PASS side entrance traversable got=0
+PASS side corridor traversable got=0
+entrance-test: PASSED
+
+### /tmp/g6l--g6i2-gameplay-test.log
+PASS aim sweep hits at pitch  got=1
+PASS aim sweep hits at pitch  got=1
+g6i2-gameplay-test: PASSED
+
+### /tmp/g6l--cocoon-test.log
+PASS cocoon all three no scuttlers got=18
+PASS cocoon restart dormant   got=0
+cocoon-test: PASSED
+
+### /tmp/g6l--stationary-test.log
+PASS door change alters pixels got=1
+PASS forced uncached frame matches cached path got=2011375040
+stationary-test: PASSED
+
+### /tmp/g6l--multi-alien-test.log
+PASS multi direction side     got=2
+PASS multi direction rear     got=3
+multi-alien-test: PASSED
+
+### /tmp/g6l--combat-test.log
+PASS combat collapse visible  got=1
+PASS combat corpse visible    got=1
+combat-test: PASSED
+
+### frozen
+OK: S1 substrate frozen at f90496c26dc45c7a387d8fc8639cd2781507d3d2; all frozen files unchanged.
+### sprites
+  vals = [f"{(a << 24) | (r << 16) | (g << 8) | b:08x}u" for r, g, b, a in im.getdata()]
+cocoon_sprites.h: OK

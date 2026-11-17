@@ -65,6 +65,7 @@ test: $(TARGET)
 	./$(TARGET) --stationary-test
 	./$(TARGET) --entrance-test
 	./$(TARGET) --collision-probe-test
+	./$(TARGET) --g6l-station-test
 	./$(TARGET) --multi-alien-test
 	./$(TARGET) --cocoon-test
 	./$(TARGET) --gl-cocoon-shots /tmp/glon-g6j-cocoon 960 600 --no-audio
