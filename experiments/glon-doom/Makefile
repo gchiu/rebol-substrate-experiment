@@ -52,6 +52,7 @@ test: $(TARGET)
 	python3 tests/check_g5x_door.py
 	python3 tests/check_g5x2_door.py
 	python3 tests/check_g6a_audio.py
+	python3 tests/check_space_assets.py
 	python3 tests/check_g6b_audio.py
 	./$(TARGET) --self-test
 	./$(TARGET) --projection-test
@@ -66,6 +67,7 @@ test: $(TARGET)
 	./$(TARGET) --entrance-test
 	./$(TARGET) --collision-probe-test
 	./$(TARGET) --g6l-station-test
+	./$(TARGET) --g6l-traversal-test
 	./$(TARGET) --multi-alien-test
 	./$(TARGET) --cocoon-test
 	./$(TARGET) --gl-cocoon-shots /tmp/glon-g6j-cocoon 960 600 --no-audio

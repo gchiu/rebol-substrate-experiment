@@ -1,13 +1,12 @@
-G6L evidence
-============
-after/                          28 Linux OpenGL captures from the extended level.
-station-views.png               entry, hall, lower room and upper loop.
-observation-windows.png         west/north panes and room-link view.
-openings-and-junctions.png      lower/upper openings, room link and entry.
-accepted-corridor-check.png     G6k room/east/north views after extension.
-layout.txt                      exact new coordinates and collision edges.
-tests.txt                       relevant test results and frozen-S1 check.
+G6L repaired-station evidence
+=============================
+after/                          Linux captures 01..50 from the repaired level.
+station-views.png               south room, west hall and both portals.
+observation-windows.png         planet, wide-scene and dust/galaxy panes.
+entrances-and-structure.png     portal depth, wall reveals and opening views.
+accepted-corridor-check.png     G6k room/east/north views after repair.
+layout.txt                      final coordinates and connections.
+traversal.txt                   normal-movement traversal trace and test result.
+tests.txt                       targeted regression and asset/frozen checks.
 
-The windows are solid-wall visual panes with procedural stars and a planet;
-collision at x=768 and y=1024 remains closed. Native Windows acceptance is
-still required.
+Native Windows visual and gameplay acceptance remains mandatory.

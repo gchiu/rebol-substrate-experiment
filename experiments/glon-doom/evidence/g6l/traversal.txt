@@ -1,0 +1,14 @@
+g6l traversal east corridor: 1256,320 angle=0
+PASS traversal reaches east corridor got=1
+g6l traversal north corridor: 1256,760 angle=64
+PASS traversal reaches north corridor got=1
+g6l traversal west hall: 1056,760 angle=128
+PASS traversal enters west hall got=1
+PASS traversal west hall valid got=1
+g6l traversal south room: 656,760 angle=128
+PASS traversal enters south room got=1
+PASS traversal south room valid got=1
+g6l traversal back in engineering room: 656,600 angle=192
+PASS traversal returns to engineering room got=1
+PASS traversal return valid   got=1
+g6l-traversal-test: PASSED

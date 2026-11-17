@@ -1,32 +1,25 @@
-G6L space-station layout (map units, x east, y north)
-======================================================
+G6L repaired station layout (map units, x east, y north)
+=========================================================
 
-Preserved:
-  engineering room       x=128..768,  y=128..640
-  east corridor          x=768..1280, y=256..384
-  north corridor         x=1152..1280, y=384..1024
+Accepted G6k: engineering room x128..768 y128..640; east corridor
+x768..1280 y256..384; north corridor x1152..1280 y384..1024.
 
-New west wing (inside former companion/void span):
-  lower machine room     x=768..960,  y=384..640
-  upper observation room x=768..960,  y=640..1024
-  junction / hall        x=960..1152, y=384..1024
+New, deliberately spacious:
+  south observation room   x128..768  y640..1024  (640 x 384)
+  west machine hall        x768..1152 y384..1024  (384 x 640)
 
-Openings (all 128 units wide):
-  north corridor -> hall      x=1152, y=704..832
-  hall -> lower room          x=960,  y=480..608
-  hall -> upper room          x=960,  y=800..928
-  lower room <-> upper room   y=640,  x=840..936
+Three 160-wide framed portals:
+  engineering -> south room   y=640,  x=560..720
+  south room -> west hall     x=768,  y=704..864
+  west hall -> north corridor x=1152, y=704..864
 
-Solid collision edges:
-  x=960  y=384..480, 608..800, 928..1024
-  y=640  x=768..840, 936..960
-  x=768  y=640..1024
-  y=1024 x=768..1152
-  x=1152 y=384..704, 832..1024
+Loop: engineering room -> east corridor -> north corridor -> west hall ->
+south observation room -> engineering room.
 
-Observation windows (visual pane on solid exterior wall, no hole):
-  north wall y=1024, upper room x=800..920, z=32..96
-  west wall  x=768,  upper room y=760..900, z=32..96
+Observation windows:
+  west wall x=128, y=760..920, z=32..112   planet.rgb        (planet)
+  south wall y=1024, x=300..540, z=32..112 space-wide.rgb    (full scene)
+  north wall y=1024, x=820..1060, z=32..112 space-dust.rgb   (nebula+galaxies)
 
-The loop is room -> east corridor -> north corridor -> hall -> lower/upper
-rooms -> room link -> back to hall. No room is isolated.
+All windows are recessed textured glass in a 16-unit frame/reveal. The wall and
+collision remain closed; they are not passages.

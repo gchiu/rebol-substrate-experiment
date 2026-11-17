@@ -260,7 +260,7 @@ doom/check-all: func [x y r] [
     doom/dx: - x 1152
     doom/dy: - y doom/cy
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
-    doom/cy: either < y 832 [ 832 ] [ either > y 1024 [ 1024 ] [ y ] ]
+    doom/cy: either < y 864 [ 864 ] [ either > y 1024 [ 1024 ] [ y ] ]
     doom/dx: - x 1152
     doom/dy: - y doom/cy
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
@@ -272,7 +272,12 @@ doom/check-all: func [x y r] [
     doom/dx: - x 768
     doom/dy: - y doom/cy
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
-    doom/cx: either < x 128 [ 128 ] [ either > x 768 [ 768 ] [ x ] ]
+    ;; G6L: south observation room / west hall, with three 160-wide links.
+    doom/cx: either < x 128 [ 128 ] [ either > x 560 [ 560 ] [ x ] ]
+    doom/dx: - x doom/cx
+    doom/dy: - y 640
+    either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
+    doom/cx: either < x 720 [ 720 ] [ either > x 768 [ 768 ] [ x ] ]
     doom/dx: - x doom/cx
     doom/dy: - y 640
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
@@ -280,34 +285,25 @@ doom/check-all: func [x y r] [
     doom/dx: - x 128
     doom/dy: - y doom/cy
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
-    ;; G6L west wing: rooms, hall and observation deck.
     doom/cy: either < y 640 [ 640 ] [ either > y 1024 [ 1024 ] [ y ] ]
-    doom/dx: - x 768
+    doom/dx: - x 128
     doom/dy: - y doom/cy
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
-    doom/cx: either < x 768 [ 768 ] [ either > x 1152 [ 1152 ] [ x ] ]
+    doom/cx: either < x 128 [ 128 ] [ either > x 768 [ 768 ] [ x ] ]
     doom/dx: - x doom/cx
     doom/dy: - y 1024
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
-    doom/cy: either < y 384 [ 384 ] [ either > y 480 [ 480 ] [ y ] ]
-    doom/dx: - x 960
+    doom/cy: either < y 640 [ 640 ] [ either > y 704 [ 704 ] [ y ] ]
+    doom/dx: - x 768
     doom/dy: - y doom/cy
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
-    doom/cy: either < y 608 [ 608 ] [ either > y 800 [ 800 ] [ y ] ]
-    doom/dx: - x 960
+    doom/cy: either < y 864 [ 864 ] [ either > y 1024 [ 1024 ] [ y ] ]
+    doom/dx: - x 768
     doom/dy: - y doom/cy
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
-    doom/cy: either < y 928 [ 928 ] [ either > y 1024 [ 1024 ] [ y ] ]
-    doom/dx: - x 960
-    doom/dy: - y doom/cy
-    either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
-    doom/cx: either < x 768 [ 768 ] [ either > x 840 [ 840 ] [ x ] ]
+    doom/cx: either < x 128 [ 128 ] [ either > x 1152 [ 1152 ] [ x ] ]
     doom/dx: - x doom/cx
-    doom/dy: - y 640
-    either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
-    doom/cx: either < x 936 [ 936 ] [ either > x 960 [ 960 ] [ x ] ]
-    doom/dx: - x doom/cx
-    doom/dy: - y 640
+    doom/dy: - y 1024
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
     either = doom/door-blocked 0 [ none ] [
         doom/cy: either < y 256 [ 256 ] [ either > y 384 [ 384 ] [ y ] ]
