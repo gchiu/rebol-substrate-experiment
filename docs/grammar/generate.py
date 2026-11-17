@@ -62,15 +62,16 @@ PRODUCTION_NOTES = {
 }
 
 DOC_LINKS = [
-    ("Language specification", "../../GLON-LANGUAGE-SPEC.md"),
-    ("Alpha language laws (normative)", "../../GLON-ALPHA-LAWS.md"),
-    ("Evaluation model", "../../GLON-EVALUATION-MODEL.md"),
-    ("Syntax diagrams (verified prose)", "../../GLON-SYNTAX-DIAGRAMS.md"),
-    ("Specification verification", "../../GLON-SPEC-VERIFICATION.md"),
-    ("Host ABI", "../../GLON-HOST-ABI.md"),
-    ("Original WASM ABI", "../../GLON-WASM-ABI.md"),
-    ("Implementer reading guide", "../../GLON-IMPLEMENTER-GUIDE.md"),
-    ("AI authoring guide", "../../GLON-AI-AUTHORING.md"),
+    ("Language reference hub", "../language/"),
+    ("Language specification", "../language/spec.md"),
+    ("Alpha language laws (normative)", "../language/laws.md"),
+    ("Evaluation model", "../language/evaluation.md"),
+    ("Syntax diagrams (verified prose)", "../language/syntax-diagrams.md"),
+    ("Specification verification", "../language/verification.md"),
+    ("Host ABI", "../language/host-abi.md"),
+    ("Original WASM ABI", "../language/wasm-abi.md"),
+    ("Implementer reading guide", "../language/implementer-guide.md"),
+    ("AI authoring guide", "../language/ai-authoring.md"),
 ]
 
 
@@ -651,6 +652,7 @@ header {{
 }}
 header h1 {{ margin: 0 0 .4rem; font-size: clamp(1.6rem, 4vw, 2.4rem); }}
 header p {{ max-width: 72ch; margin: .35rem 0; color: var(--muted); }}
+.breadcrumb {{ font-size: .85rem; margin: 0 0 .55rem; }}
 .layout {{
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
@@ -736,6 +738,7 @@ footer {{ border-top: 1px solid var(--line); padding: 1.2rem clamp(1rem, 4vw, 3r
 </head>
 <body>
 <header>
+  <p class="breadcrumb"><a href="../">Glon</a> / <a href="../language/">Language Reference</a> / Grammar</p>
   <h1>Glon Grammar and Railroad Diagrams</h1>
   <p>Generated from the verified reader EBNF in <code>glon-grammar.ebnf</code>. The EBNF is the canonical machine-readable source; the SVG diagrams and this page are deterministic generated outputs.</p>
   <p><span class="status verified">VERIFIED</span> Reader acceptance only. This page does not claim that unresolved semantic behaviour has been verified.</p>
@@ -791,7 +794,7 @@ footer {{ border-top: 1px solid var(--line); padding: 1.2rem clamp(1rem, 4vw, 3r
       <tr><td><code>values [10 20]</code></td><td>one expression yielding multiple results</td><td><code>10 20</code></td></tr>
     </tbody>
   </table>
-  <p>See <a href="../../GLON-EVALUATION-MODEL.md">GLON-EVALUATION-MODEL.md</a> for the evaluation diagrams and <a href="../../GLON-LANGUAGE-SPEC.md">GLON-LANGUAGE-SPEC.md</a> §3 for fixed-arity rules. Non-block <code>do</code>/<code>either</code> and missing arguments are unresolved, not groupable syntax.</p>
+  <p>See <a href="../language/evaluation.md">GLON-EVALUATION-MODEL.md</a> for the evaluation diagrams and <a href="../language/spec.md">GLON-LANGUAGE-SPEC.md</a> §3 for fixed-arity rules. Non-block <code>do</code>/<code>either</code> and missing arguments are unresolved, not groupable syntax.</p>
 </section>
 
 <section class="doc" id="implementation">
@@ -819,7 +822,7 @@ footer {{ border-top: 1px solid var(--line); padding: 1.2rem clamp(1rem, 4vw, 3r
     <li><code>values</code> zero/multi-result forms and first-result collapse in argument position.</li>
     <li>Token-truncation collisions; malformed <code>masm</code> empty blocks; some host/comment boundary cases.</li>
   </ul>
-  <p>See <a href="../../GLON-SPEC-VERIFICATION.md">GLON-SPEC-VERIFICATION.md</a> §7 and <a href="../../GLON-LANGUAGE-SPEC.md">GLON-LANGUAGE-SPEC.md</a> §11.3 for the prioritised list.</p>
+  <p>See <a href="../language/verification.md">GLON-SPEC-VERIFICATION.md</a> §7 and <a href="../language/spec.md">GLON-LANGUAGE-SPEC.md</a> §11.3 for the prioritised list.</p>
 </section>
 
 <section class="doc" id="documents">

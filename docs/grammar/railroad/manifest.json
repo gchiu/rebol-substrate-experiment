@@ -3,8 +3,8 @@
   "generator_version": 1,
   "grammar": "glon-grammar.ebnf",
   "grammar_sha256": "29354e2478832154abe6c418a3a51eafee8cc4fb1b4b3cbe02ef0fbe50621dd9",
-  "index_bytes": 100158,
-  "index_sha256": "3161daa739a7d6b502081cb9730d2357822369a2c390b171c17432ac00eb7f3d",
+  "index_bytes": 100339,
+  "index_sha256": "b2639630f37471214ba7e56039b54ae0f5fd7ae6c22533fa02046fc3eeac13e4",
   "production_count": 20,
   "productions": [
     {

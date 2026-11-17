@@ -88,9 +88,10 @@ the existing Glon site, copy or serve the whole `docs/grammar/` directory at a
 stable path (for example `/grammar/`) and keep `railroad/` beside
 `index.html`. The page has no build-time or runtime dependencies.
 
-Relative links to the repository documents use `../../`. If the directory is
-moved to a different depth, update `DOC_LINKS` in `generate.py` and regenerate;
-the verifier will catch broken links.
+Relative links point to the sibling `../language/` directory, which is where the
+published language reference and Markdown source copies live. Keep that layout
+when publishing `grammar/`; update `DOC_LINKS` in `generate.py` and regenerate
+if the path changes. The verifier catches broken links.
 
 ## Adding or changing a production
 
