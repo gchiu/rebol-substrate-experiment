@@ -6513,9 +6513,16 @@ static void gl_north_corridor(float light)
     const float tint=0.64f+0.10f*light;
     const float d=0.12f;
 
-    /* Full side skins and the far bulkhead close the black gaps. */
-    gl_tex_quad_tint(gl_tex[GT_ART_PANEL],x0+d,y0,x0+d,y1,0,128,0,0,6,1,tint);
-    gl_tex_quad_tint(gl_tex[GT_ART_PANEL],x1-d,y1,x1-d,y0,0,128,0,0,6,1,tint);
+    /* Full side skins and the far bulkhead close the black gaps. Use a clean
+     * crop of the existing weathered bulkhead art so the base wall is steel,
+     * not a repeated grey panel or the A-3 sign. */
+    for(float y=y0;y<y1;y+=80){
+        float yb=y+80>y1?y1:y+80;
+        gl_tex_quad_tint(gl_tex[GT_ART_WALL],x0+d,y,x0+d,yb,0,128,
+                         0.02f,0.02f,0.14f,0.98f,tint);
+        gl_tex_quad_tint(gl_tex[GT_ART_WALL],x1-d,yb,x1-d,y,0,128,
+                         0.02f,0.02f,0.14f,0.98f,tint);
+    }
     gl_tex_quad_tint(gl_tex[GT_ART_WALL],x0,y1-d,x1,y1-d,0,128,0,0,1,1,0.78f+0.08f*light);
 
     /* Ceiling panels, structural beams and existing light fixtures. */
@@ -6531,14 +6538,24 @@ static void gl_north_corridor(float light)
     for(float y=y0+96;y<y1;y+=160)
         gl_glow_quad(914,y-30,1006,y+30,126.35f,0.30f,0.46f,0.68f,0.10f);
 
-    /* Recessed wall bays, steel ribs and service conduits. */
-    for(float y=y0+24;y<y1-104;y+=112){
-        eng_wall_bay_x(y,y+88,x0,20,112,1,0.94f);
-        eng_wall_bay_x(y,y+88,x1,20,112,0,0.94f);
+    /* Recessed panels are texture quads on the wall plane, matching the
+     * painted east corridor. Do not put additive grey boxes in front of the
+     * wall: those produced flat slabs and black gaps. */
+    for(float y=y0+8;y<y1-8;y+=80){
+        float yp0=y+4,yp1=y+76;
+        if(yp1>y1-8)yp1=y1-8;
+        if(yp1-yp0<40)continue;
+        gl_tex_quad_tint(gl_tex[GT_ART_PANEL],x0+0.3f,yp0,x0+0.3f,yp1,22,104,
+                         0,0,1,1,0.92f);
+        gl_tex_quad_tint(gl_tex[GT_ART_PANEL],x1-0.3f,yp1,x1-0.3f,yp0,22,104,
+                         0,0,1,1,0.92f);
     }
-    for(float y=y0+8;y<y1;y+=112){
-        gl_box(x0,y-4,0,x0+10,y+4,128,0.075f,0.075f,0.070f);
-        gl_box(x1-10,y-4,0,x1,y+4,128,0.075f,0.075f,0.070f);
+    /* Thin painted ribs, flat on the wall, instead of deep grey blocks. */
+    for(float y=y0;y<y1;y+=80){
+        gl_tex_quad_tint(gl_tex[GT_ART_WALL],x0+0.35f,y-2.0f,x0+0.35f,y+2.0f,0,128,
+                         0.02f,0.02f,0.14f,0.98f,0.35f);
+        gl_tex_quad_tint(gl_tex[GT_ART_WALL],x1-0.35f,y+2.0f,x1-0.35f,y-2.0f,0,128,
+                         0.02f,0.02f,0.14f,0.98f,0.35f);
     }
     gl_cyl_y_tex_smooth(gl_tex[GT_ART_WALL],y0+10,y1-10,x0+20,96,6,10,
                         0.62f,0.02f,0.02f,0.52f,0.70f);
@@ -6549,11 +6566,15 @@ static void gl_north_corridor(float light)
         gl_cyl_y(y,y+3,x1-20,104,5,10,0.12f,0.10f,0.08f);
     }
 
-    /* Wall base, floor guide strip and deck seams. */
-    gl_box(x0,y0+8,0,x0+16,y1-8,10,0.060f,0.060f,0.055f);
-    gl_box(x1-16,y0+8,0,x1,y1-8,10,0.060f,0.060f,0.055f);
-    gl_box(x0+14,y0+8,12,x0+20,y1-8,18,1.00f,0.46f,0.08f);
-    gl_box(x1-20,y0+8,12,x1-14,y1-8,18,1.00f,0.46f,0.08f);
+    /* Wall base, floor guide strip and deck seams. The guide strip stays;
+     * the old deep base blocks that produced the black lower-wall wedges are
+     * removed. */
+    gl_tex_quad_tint(gl_tex[GT_ART_WALL],x0+0.3f,y0+8,x0+0.3f,y1-8,0,10,
+                     0.02f,0.02f,0.14f,0.10f,0.40f);
+    gl_tex_quad_tint(gl_tex[GT_ART_WALL],x1-0.3f,y1-8,x1-0.3f,y0+8,0,10,
+                     0.02f,0.02f,0.14f,0.10f,0.40f);
+    gl_box(x0+18,y0+8,12,x0+24,y1-8,18,1.00f,0.46f,0.08f);
+    gl_box(x1-24,y0+8,12,x1-18,y1-8,18,1.00f,0.46f,0.08f);
     gl_glow_wall_x(x0+20.5f,y0+12,y1-12,12,18,1.0f,0.40f,0.06f,0.16f);
     gl_glow_wall_x(x1-20.5f,y0+12,y1-12,12,18,1.0f,0.40f,0.06f,0.16f);
     for(float y=y0+16;y<y1;y+=64){
@@ -8311,19 +8332,24 @@ static int g6j2_cocoon_pose(const char *dir,const char *tag,int px,int py,int an
 static int g6k_corridor_shots(const char *dir,int w,int h){
     if(gl_init(w,h,0)!=0) return 2;
     gl_active=1; gl_hide_weapon=1; load_session(); build_blocks();
-    struct P { const char *name; int px,py,angle; } poses[]={
-        {"01-east-corridor",800,320,0},
-        {"02-north-entry",900,420,64},
-        {"03-north-mid",900,600,64},
-        {"04-north-deep",900,800,64},
-        {"05-north-lookback",900,800,192},
-        {"06-north-west",800,600,64}
+    struct P { const char *name; int px,py,angle,pitch; } poses[]={
+        {"01-east-corridor",800,320,0,0},
+        {"02-north-entry",900,420,64,0},
+        {"03-north-mid",900,600,64,0},
+        {"04-north-deep",900,800,64,0},
+        {"05-north-lookback",900,800,192,0},
+        {"06-north-west",800,600,64,0},
+        {"07-east-north-wall",900,320,64,0},
+        {"08-north-west-wall",900,600,128,0},
+        {"09-north-east-wall",900,600,0,0},
+        {"10-north-west-close",820,600,128,0},
+        {"11-north-west-low",900,600,128,12}
     };
     for(size_t i=0;i<sizeof poses/sizeof poses[0];i++){
         if(gl_apply_pose(poses[i].px,poses[i].py,poses[i].angle,64,0,1120,320,0)!=0) return 2;
         int px,py,pa; Status st;
         if(get_state(&px,&py,&pa)!=0 || get_status(&st)!=0) return 2;
-        st_current_angle=pa;
+        st_current_angle=pa; set_look_pitch(poses[i].pitch);
         gl_scene(&st,NULL,0);
         char path[4096]; snprintf(path,sizeof path,"%s/%s.ppm",dir,poses[i].name);
         gl_save_ppm(path,w,h);
