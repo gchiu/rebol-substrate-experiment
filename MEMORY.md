@@ -1229,5 +1229,26 @@ right x=1280 and far y=1024 still used the shared `GT_SERVICE` base wall. Fix
 `486f855` splits the shared x=1280 base wall at y=384 (preserving the accepted
 east-corridor segment), classifies the north right wall and far wall, and adds
 actual-corridor diagnostic views. Focused tests, frozen-S1/header checks pass.
-The corrected Windows SHA-256 is `69ecc279...`; native visual acceptance remains
-pending. Report: `experiments/glon-doom/G6K-NORTH-CORRIDOR-REPORT.md`.
+The corrected Windows SHA-256 was `69ecc279...`; the user accepted the corridor
+after native Windows inspection, and G6L starts from `d2a2248`. Report:
+`experiments/glon-doom/G6K-NORTH-CORRIDOR-REPORT.md`.
+
+## 10aj. AvP G6L space-station extension (2026-11-17)
+
+G6L, branch `glon-avp-g6l-station` from accepted G6k `d2a2248`, adds a compact
+west wing in the former `x=768..1152, y=384..1024` companion span: a lower
+machine room, an upper observation room and an east junction hall, linked by
+four 128-unit openings. The route loops through the accepted room, east
+corridor and north corridor, then the hall, lower/upper rooms and the room link;
+no room is isolated. Two recessed visual observation panes in the upper room's
+exterior north and west walls use the existing renderer for a dark star field,
+faint nebula and small planet. The walls at x=768 and y=1024 remain solid and
+collidable; the panes are not apertures. No new bitmap assets, S1/ABI, geometry
+authoring, doors, entities, AI or memory-layout changes. `doom.glon` gains the
+new collision segments; `doom-host.c` extends `gl_walls` to 19, classifies the
+new panel walls, dresses the wing with existing fixtures/trim, and adds framed
+space panes. Code/evidence `f6e0766`, report `d1bd51e`. `--g6l-station-test`,
+self/collision/entrance/gameplay/cocoon/stationary/multi-alien/combat tests,
+frozen S1 and generated-header checks pass. `make test` as a whole was not run
+to completion. Windows exe SHA-256 `d9bc23da...`; native visual acceptance
+pending. Report: `experiments/glon-doom/G6L-STATION-REPORT.md`.
