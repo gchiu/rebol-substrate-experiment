@@ -10,7 +10,7 @@ WINDOWS VISUAL ACCEPTANCE PENDING.** Experimental branch only; no release.
 - Overlay wall correction: `2d4967ae5395213c627ea7b50c43b25ed3ff0ec6`
 - Base-surface correction: `637aa1ff3af984425d46371c693418a3fcbb59ac`
 - Frozen S1: `f90496c26dc45c7a387d8fc8639cd2781507d3d2`
-- Windows executable: `dist/g6k/windows/doom.exe`, 8,220,672 bytes
+- Windows executable: `dist/g6k/windows/doom.exe`, 8,218,112 bytes
 - SHA-256: `45042466c9f47cf409683dbf91c96c5a96f34332c99031cd5888c3a45afc9fa3`
 - Launcher: `dist/g6k/windows/run-g6k.bat`
 
