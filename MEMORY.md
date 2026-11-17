@@ -1214,9 +1214,15 @@ S1 guard and the generated-header check pass; the east corridor is
 pixel-identical. The full `make test` attempt did not complete within the tool
 timeout while in an unrelated long IDM test. The first Windows inspection accepted floor/ceiling but rejected the walls:
 additive `eng_wall_bay_x` boxes made repetitive flat grey slabs and dark lower
-wedges. Correction `2d4967a` replaces them with a clean weathered-steel base
-crop, direct non-additive panel quads on the wall plane, thin flat ribs and no
-deep base boxes; floor/ceiling are unchanged. Focused tests and frozen-S1/header
-checks pass. The corrected Windows build SHA-256 is `f22a31dd...`; native visual
-acceptance remains pending. Report:
+wedges. Correction `2d4967a` removed the additive boxes but still only overlaid
+art 0.12–0.30 units in front of the base walls; native Windows still showed the
+blue-grey `GT_SERVICE`/`GT_PANEL` base surfaces (white fastener squares and
+yellow rectangles), and the narrow `GT_ART_WALL` crop used for the overlay was
+plain seam steel, not panel art. The second rejection established that the
+visible layer was the base wall, not the overlay. Correction `637aa1f` paints
+the north corridor base boundary walls themselves with the full `GT_ART_PANEL`
+texture (`u=length/80`), adds the previously missing west span, removes the
+redundant overlay skins/panels, and leaves the east corridor pixel-identical.
+Focused tests and frozen-S1/header checks pass. Corrected Windows SHA-256
+`45042466...`; native visual acceptance remains pending. Report:
 `experiments/glon-doom/G6K-NORTH-CORRIDOR-REPORT.md`.
