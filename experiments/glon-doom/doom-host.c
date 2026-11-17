@@ -4389,11 +4389,11 @@ static int objects_test(void) {
  * frame; the GPU performs projection/clipping/raster/depth/texture sampling.
  */
 typedef struct { int x1,y1,x2,y2,mat; } GlWall;
-static const GlWall gl_walls[10] = {
+static const GlWall gl_walls[11] = {
     {128,128,768,128,1},{768,128,768,256,1},{768,256,1280,256,2},
-    {1280,256,1280,1024,3},{1280,1024,1152,1024,3},{1152,1024,1152,384,3},
-    {1152,384,768,384,2},{768,384,768,640,1},{768,640,128,640,1},
-    {128,640,128,128,1}
+    {1280,256,1280,384,3},{1280,384,1280,1024,3},{1280,1024,1152,1024,3},
+    {1152,1024,1152,384,3},{1152,384,768,384,2},{768,384,768,640,1},
+    {768,640,128,640,1},{128,640,128,128,1}
 };
 enum { GT_PANEL, GT_SERVICE, GT_FLOOR, GT_CEIL, GT_CEIL_PANEL,
        GT_DOOR_LEFT, GT_DOOR_RIGHT,
@@ -4746,8 +4746,10 @@ static int gl_north_wall(const GlWall *w) {
     int x0=w->x1<w->x2?w->x1:w->x2, x1=w->x1<w->x2?w->x2:w->x1;
     int y0=w->y1<w->y2?w->y1:w->y2, y1=w->y1<w->y2?w->y2:w->y1;
     if(y0<384) return 0;
-    if(x0==1152 && x1==1152) return 1;          /* long east side */
-    if(x0==768 && x1==768) return 1;            /* west side / short return */
+    if(x0==1152 && x1==1152) return 1;          /* west/left side of north corridor */
+    if(x0==1280 && x1==1280) return 1;          /* east/right side of north corridor */
+    if(y0==1024 && y1==1024) return 1;          /* far end of north corridor */
+    if(x0==768 && x1==768) return 1;            /* west-side companion span */
     return 0;
 }
 static void gl_wall(const GlWall *w, int door) {
@@ -8340,7 +8342,11 @@ static int g6k_corridor_shots(const char *dir,int w,int h){
         {"08-north-west-wall",900,600,128,0},
         {"09-north-east-wall",900,600,0,0},
         {"10-north-west-close",820,600,128,0},
-        {"11-north-west-low",900,600,128,12}
+        {"11-north-west-low",900,600,128,12},
+        {"12-corridor-left",1200,600,128,0},
+        {"13-corridor-right",1200,600,0,0},
+        {"14-corridor-far",1200,700,64,0},
+        {"15-corridor-normal",1200,500,64,0}
     };
     for(size_t i=0;i<sizeof poses/sizeof poses[0];i++){
         if(gl_apply_pose(poses[i].px,poses[i].py,poses[i].angle,64,0,1120,320,0)!=0) return 2;
