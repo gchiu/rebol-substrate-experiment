@@ -1,0 +1,98 @@
+[
+;; Directional activation. Axis-0 doors use their circular approach radius;
+;; axis-1 room doors use a rectangle whose corridor depth is deliberately
+;; smaller than the corridor half-width, so walking down the middle of the
+;; corridor does not open every side room. The room-side depth still covers
+;; the room interior, and the same zone is used for player and main Alien.
+doom/door-in-zone: func [x y i] [
+    doom/d-axis: doom/d-field i 0
+    doom/d-side: doom/d-field i 7
+    doom/d-pos: doom/d-field i 1
+    doom/d-start: doom/d-field i 2
+    doom/d-end: doom/d-field i 3
+    either = doom/d-side 0 [
+        doom/d-prox: doom/d-field i 4
+        doom/d-cx: either = doom/d-axis 0 [ doom/d-pos ] [ / + doom/d-start doom/d-end 2 ]
+        doom/d-cy: either = doom/d-axis 0 [ / + doom/d-start doom/d-end 2 ] [ doom/d-pos ]
+        doom/d-dx: - x doom/d-cx
+        doom/d-dy: - y doom/d-cy
+        either < + * doom/d-dx doom/d-dx * doom/d-dy doom/d-dy * doom/d-prox doom/d-prox [ 1 ] [ 0 ]
+    ] [
+        doom/d-corr: doom/d-field i 8
+        doom/d-room: doom/d-field i 9
+        doom/d-edge: doom/d-field i 10
+        doom/d-near: 0
+        either >= x - doom/d-start doom/d-edge [
+            either <= x + doom/d-end doom/d-edge [
+                either = doom/d-side -1 [
+                    either <= y + doom/d-pos doom/d-corr [
+                        either >= y - doom/d-pos doom/d-room [ doom/d-near: 1 ] [ none ]
+                    ] [ none ]
+                ] [
+                    either >= y - doom/d-pos doom/d-corr [
+                        either <= y + doom/d-pos doom/d-room [ doom/d-near: 1 ] [ none ]
+                    ] [ none ]
+                ]
+            ] [ none ]
+        ] [ none ]
+        doom/d-near
+    ]
+]
+doom/door-near?: func [i] [
+    doom/d-near: doom/door-in-zone doom/px doom/py i
+    either = doom/d-near 0 [
+        either < doom/alien-state 4 [
+            doom/d-near: doom/door-in-zone doom/alien-x doom/alien-y i
+        ] [ none ]
+    ] [ none ]
+    doom/d-near
+]
+
+;; Target/open/timer model. Target 0/64 gives CLOSED/OPENING/OPEN/CLOSING as a
+;; derived state; no separate state field can diverge from the leaf positions.
+doom/update-one-door: func [i] [
+    doom/d-cur: i
+    doom/d-near: doom/door-near? doom/d-cur
+    doom/d-speed: doom/d-field doom/d-cur 5
+    doom/d-delay: doom/d-field doom/d-cur 6
+    either = doom/d-near 1 [
+        either = doom/d-cur 0 [ doom/door-target: 64 ] [
+            doom/bset doom/door-state + * doom/d-cur 3 1 64
+        ]
+        doom/bset doom/door-state + * doom/d-cur 3 2 doom/d-delay
+    ] [
+        doom/d-open: doom/d-open? doom/d-cur
+        doom/d-target: doom/d-target? doom/d-cur
+        either = doom/d-target 64 [
+            either = doom/d-open 64 [
+                doom/d-timer: doom/d-timer? doom/d-cur
+                either > doom/d-timer 0 [
+                    doom/bset doom/door-state + * doom/d-cur 3 2 - doom/d-timer 1
+                ] [
+                    either = doom/d-cur 0 [ doom/door-target: 0 ] [
+                        doom/bset doom/door-state + * doom/d-cur 3 1 0
+                    ]
+                ]
+            ] [ none ]
+        ] [ none ]
+    ]
+    doom/d-open: doom/d-open? doom/d-cur
+    doom/d-target: doom/d-target? doom/d-cur
+    either > doom/d-target doom/d-open [
+        doom/d-open: + doom/d-open doom/d-speed
+        either > doom/d-open doom/d-target [ doom/d-open: doom/d-target ] [ none ]
+        either = doom/d-cur 0 [ doom/door-open: doom/d-open ] [
+            doom/bset doom/door-state * doom/d-cur 3 doom/d-open
+        ]
+    ] [
+        either < doom/d-target doom/d-open [
+            doom/d-open: - doom/d-open doom/d-speed
+            either < doom/d-open doom/d-target [ doom/d-open: doom/d-target ] [ none ]
+            either = doom/d-cur 0 [ doom/door-open: doom/d-open ] [
+                doom/bset doom/door-state * doom/d-cur 3 doom/d-open
+            ]
+        ] [ none ]
+    ]
+]
+
+]

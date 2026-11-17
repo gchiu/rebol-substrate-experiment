@@ -1,0 +1,30 @@
+G6N.1 applicable regression suite
+Date: 2026-11-18
+Configuration: Linux x86-64, 960×600 OpenGL/D3D12 (WSLg), 64K Glon reference
+
+make test: PASSED (exit 0; full log in tests-full.txt)
+
+G6N.1-specific:
+  --g6n-door-test: PASSED
+  --g6n-orientation-test: PASSED
+  --g6n-audio-test: PASSED
+  --gl-g6n-shots: PASSED (17 captures)
+
+New/updated coverage:
+  corridor pass-by leaves all four side-room doors closed
+  intentional side-door approach opens only that door
+  entry from inside keeps the door open
+  exit to the corridor closes it after delay
+  main Alien triggers a side-room door
+  independent side doors remain closed
+  exactly one auto-door open event per opening transition
+  exactly one auto-door close event per closing transition
+  closing-to-opening reversal emits an opening event
+  door open and close assets load
+  opening voice remains active when closing starts
+  opening and closing dispatch through shared host audio
+
+Loader (auto doors off): after game 22,121/25,000 used (2,879 free);
+after host blocks 23,442/25,000 used (1,558 free).
+Loader (auto doors on): after host blocks 23,974/25,000 used (1,026 free).
+Frozen S1: f90496c26dc45c7a387d8fc8639cd2781507d3d2 (unchanged).

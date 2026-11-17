@@ -1,3 +1,28 @@
+## 2026-11-18 — G6N.3 stopped; library-backed host decision
+
+- Stopped bespoke 3D-engine development. Glon will use established rendering,
+  collision, audio and asset-loading libraries through a small host interface.
+- Current stable checkpoint is G6N.2: global union door broadphase, exact
+  deterministic probe equivalence, 90.73 ms/11.0 FPS vs 104.92 ms/9.5 FPS off,
+  G6M-equivalent 59.14 ms/16.9 FPS. Exact per-door narrowphase remains the
+  bottleneck in the central corridor.
+- G6N.3 layout and per-door AABB work are not implemented. Requirements are
+  preserved in `G6N3-EXPANDED-SHIP-DESIGN.md`; checkpoint in `G6N3-STATUS.md`.
+- Per-door/group prototypes inside recursive Glon door checks hit loader/VM
+  limits and were not retained; future host/library collision should own them.
+- No push/merge/tag/release; changes remain uncommitted.
+## 2026-11-18 — G6N.2 door collision/LOS broadphase
+
+- Added and enabled a conservative static union AABB for the seven door portals
+  before the exact leaf narrowphase. Broadphase on/off produces identical
+  deterministic G6N door probe results.
+- GL 180-frame bench: 104.92 ms → 90.73 ms (9.5 → 11.0 FPS), but still short of
+  G6M-equivalent 59.14 ms/16.9 FPS. Headless corridor walk is unchanged because
+  it lies inside the union.
+- Remaining bottleneck: per-door leaf narrowphase in the central corridor.
+  Per-door/group index is the next step and was not implemented.
+- Full `make test` and frozen S1 passed. Windows G6N.2: 8,309,248 bytes,
+  SHA-256 `e81ed0a7...`.
 # GLON / S1 — Project Memory
 
 Canonical transfer-memory document. Compact orientation for a new session; the
@@ -1263,3 +1288,108 @@ stationary, multi-alien, combat, space-asset, frozen-S1 and generated-header
 checks pass. Full `make test` was not run to completion. Windows exe SHA-256
 `4fb6c79e...`; native visual/gameplay acceptance remains pending. Report:
 `experiments/glon-doom/G6L-STATION-REPORT.md`.
+
+## 10ak. AvP G6M forward-section construction kit (2026-11-17)
+
+G6M, branch `glon-avp-g6m-forward` from the G6L repair `cee126a`, extends the
+vessel forward with a central access corridor and five functional spaces:
+bridge/flight deck, communications, crew quarters, medical bay and engineering
+control. Orientation is `+X` bow, `+Y` starboard; the spawn still faces +X.
+World bounds expand to `x=128..2784, y=-192..1024`. The accepted G6k/G6L
+engineering room, east/starboard corridors, observation room, machine hall,
+door, cocoon alien behaviour and observation windows are retained. The old
+east-corridor end is now a 128-wide throat into the 192-wide central access
+corridor; the G6L traversal test was adjusted to turn before the new opening.
+
+The implementation is a reusable construction kit, not five bespoke rooms:
+`g6m_room_shell`, `g6m_corridor`, `gl_portal_x/y`,
+`gl_observation_window_x/y`, `g6m_screen_x/y`, `g6m_console_x/y`,
+`g6m_ceiling_light`, `g6m_bunk`, `g6m_locker`, `g6m_med_bed` and
+`g6m_med_cabinet`. Standard clear room span is 384×416, central corridor
+864×192, portal 160×116 and window glazing z=32..112. Recipes and deck rules
+are in `experiments/glon-doom/G6M-CONSTRUCTION-RECIPES.md`.
+
+Renderer, collision and LOS stay consistent: 20 new segments in `gl_walls[]`
+(materials 4/5), `doom/check-forward` and `doom/los-forward`.
+`tests/check_g6m_layout.py` asserts all three tables are identical and all six
+new portals remain open. The evaluator's 512-form block limit, not loader
+cells, forced the forward tables into separate functions; the top-level scalar
+setup was wrapped in a `do [ ... ]` to free form slots. Loader after game load
+is 20,831/25,000 (4,169 free); after host blocks 22,146/25,000 (2,854 free).
+
+`make test` passed on the final Linux build, including new
+`--g6m-station-test`, `--g6m-traversal-test`, the retained G6L tests, the full
+gameplay/audio suite and the frozen-S1 check. The traversal test starts at the
+original spawn, reaches the central spine and bridge, visits every new room and
+returns to `(320,320)` using normal movement/collision. 28 Linux
+OpenGL/D3D12 captures at 960×600 were inspected against the supplied concept
+references; evidence and the final deck plan are under
+`experiments/glon-doom/evidence/g6m/`. Windows cross-build:
+`dist/g6m/windows/doom.exe`, 8,275,968 bytes, SHA-256 `eb1039bd...`. Native
+Windows visual/gameplay acceptance remains pending; no push, merge, tag or
+release. Report: `experiments/glon-doom/G6M-FORWARD-SECTION-REPORT.md`.
+
+## 10al. AvP G6N automatic blast doors and signage (2026-11-18)
+
+G6N, on the uncommitted G6M branch `glon-avp-g6m-forward`, installs **seven**
+automatic blast doors using one shared component: ENGINEERING, MAIN ACCESS,
+BRIDGE, COMMS, CREW QUARTERS, MED BAY and ENGINEERING CONTROL. The old x=768
+manual blast door is retained through `door-open`/`door-target` compatibility
+aliases and gains the automatic proximity trigger. All doors share the same
+frame/leaf renderer, leaf-span collision and LOS, target/open/timer controller,
+status indicator and open/close SFX.
+
+Door configuration is canonical in `doom-host.c` and injected into Glon as one
+flat block plus a mutable state block. The controller is
+`g6n-auto.glon`, loaded only when automatic doors are enabled; legacy headless
+tests keep the old manual path. Collision and LOS use the two actual leaf spans
+(`start..mid-travel`, `mid+travel..end`), so the visible gap and passable gap
+change together. Player and living main-Alien proximity trigger doors;
+scuttlers do not trigger them. A per-hatchling confinement flag, set by cocoon
+hatching, keeps newly hatched scuttlers in engineering without breaking the
+existing AI test scenes.
+
+The mirrored G6M wall lettering was fixed at the wall orientation layer: G6M
+wall skins draw both faces with depth-selected U order, and door signs use a
+four-direction screen-right axis helper. The bridge north and south A-3 wall
+captures are readable. `--g6n-orientation-test` covers N/S/W/E.
+
+`make test` passed, including new `--g6n-door-test`, `--g6n-orientation-test`,
+17 G6N captures, retained G6L/G6M tests, gameplay, audio and frozen-S1. Loader
+after game (auto off) is 22,121/25,000 used (2,879 free); after host blocks
+23,442/25,000 (1,558 free); auto-on after host blocks 23,702/25,000 (1,298
+free). The binding limit was loader table/cumulative test parsing, not the
+512-form limit; fixes were flat door config, the optional controller file and
+compact test-scene helpers. Windows cross-build:
+`dist/g6n/windows/doom.exe`, 8,293,888 bytes, SHA-256 `668c2525...`. Native
+Windows visual/gameplay acceptance remains pending; no push, merge, tag or
+release. Report: `experiments/glon-doom/G6N-AUTOMATIC-DOORS-REPORT.md`.
+
+## 10am. AvP G6N.1 directional doors and opening audio (2026-11-18)
+
+G6N.1 corrects two native-play issues on the uncommitted G6N work. Side-room
+doors now use configurable directional activation zones instead of one circular
+radius: `side=±1`, `corridor_depth=72`, `room_depth=420`, `edge=8`. The central
+corridor's pass-by lane is outside the 72-unit approach depth, so COMMS,
+CREW QUARTERS, MED BAY and ENGINEERING CONTROL no longer open while walking
+past. Intentional approach, activation from inside rooms, main-Alien
+activation, obstruction protection, reopening and independent state remain.
+Axis-0 corridor doors keep their circular approach radius. No ship geometry
+moved.
+
+The missing opening hiss was a voice-tag interaction: opening and closing shared
+one tag, so the closing sound stopped the still-playing opening sound. G6N.1
+gives each event a distinct per-door tag (`100+i` open, `200+i` close) and a
+16-voice pool, raises opening gain to 1.35, and emits exactly one event per
+state transition via `sfx_auto_door_event`. The door-open asset already loaded
+correctly (97,020 frames, 2.2 s). Reversal stops the pending close tag before
+opening.
+
+Full `make test` passed, including new `--g6n-audio-test` and the expanded
+`--g6n-door-test` pass-by/approach/entry-exit/Alien cases. Loader: auto off
+after game 22,121/25,000 used (2,879 free), after host blocks 23,442/25,000
+(1,558 free); auto on after host blocks 23,974/25,000 (1,026 free). Windows
+cross-build: `dist/g6n1/windows/doom.exe`, 8,303,616 bytes, SHA-256
+`6e60d282...`; launcher `run-g6n1.bat`. Native Windows acceptance remains
+pending; no push, merge, tag or release. Report:
+`experiments/glon-doom/G6N1-DOOR-PROXIMITY-AUDIO-REPORT.md`.

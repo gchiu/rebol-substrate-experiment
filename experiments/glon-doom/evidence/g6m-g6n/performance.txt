@@ -1,0 +1,36 @@
+G6M vs G6N performance decomposition
+Linux WSLg D3D12, 960x600 GL bench; 64K Glon; uncommitted current tree
+The native G6M/G6N comparison is authoritative. This is subsystem isolation.
+
+Headless: 300 stationary ticks, 500 controller updates (when enabled),
+100 forward ticks from (1300,320) in the central corridor.
+Movement distance is always 800 for 100 ticks; per-tick speed is unchanged.
+
+mode                  ctrl ms  tick ms  audio ms  walk ms  dist  units/s
+g6m_equivalent          0.000    9.995    0.0001   1761.4   800    454.2
+g6n_full                4.051   22.451    0.0001   3650.8   800    219.2
+g6n_no_controller       0.000   19.067    0.0000   3287.4   800    243.3
+g6n_no_collision        4.121   14.052    0.0000   2209.2   800    362.1
+g6n_no_check            4.119   14.204    0.0000   2771.5   800    288.7
+g6n_no_los              4.101   22.821    0.0000   3032.2   800    263.9
+g6n_no_audio            4.061   22.911    0.0000   3603.8   800    222.0
+g6n_no_render           4.068   22.841    0.0001   3641.0   800    219.8
+g6n_single_walls        4.098   22.997    0.0000   3571.5   800    224.1
+
+GL frame decomposition (180 frames, 960x600):
+mode                   sim ms  submit ms  total ms    fps
+g6m_equivalent          54.82       2.77     63.80   15.7
+g6n_full               110.09       3.17    119.87    8.3
+g6n_no_collision        61.34       3.16     71.12   14.1
+g6n_no_check            82.03       3.24     91.87   10.9
+g6n_no_los              85.17       3.08     94.69   10.6
+g6n_no_controller      104.42       3.13    113.87    8.8
+g6n_no_audio           107.51       3.10    117.08    8.5
+g6n_no_render          107.21       2.91    116.49    8.6
+g6n_single_walls       106.60       3.12    116.40    8.6
+
+Conclusion: door collision and LOS checks dominate.
+Disabling check-only and LOS-only each recovers roughly half of the loss;
+disabling both restores the G6M-equivalent frame rate. The controller,
+door rendering, two-sided walls and audio dispatch are secondary.
+Movement distance per 100 ticks remains 800 in every mode.

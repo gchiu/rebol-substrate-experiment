@@ -1,0 +1,9 @@
+PASS sign N axis x            got=1
+PASS sign N axis y            got=0
+PASS sign S axis x            got=-1
+PASS sign S axis y            got=0
+PASS sign W axis x            got=0
+PASS sign W axis y            got=-1
+PASS sign E axis x            got=0
+PASS sign E axis y            got=1
+g6n-orientation-test: PASSED

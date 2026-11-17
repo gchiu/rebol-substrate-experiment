@@ -39,6 +39,9 @@ $(TARGET): doom-host.c textures.h weapon_sprites.h alien_sprites_g5s.h $(ROOT)/r
 $(OPCODE_TARGET): doom-host.c textures.h weapon_sprites.h alien_sprites_g5s.h $(ROOT)/r0_s1.h $(ROOT)/m1_layout.h $(ROOT)/s1.h $(ROOT)/s1_prof.h $(ROOT)/s1_prof.c | $(BUILD)
 	$(CC) $(CFLAGS) $(GAME_CPPFLAGS) -DDOOM_S1_PROFILE $(SDL_CFLAGS) -o $@ doom-host.c $(ROOT)/r0_s1_session.c $(ROOT)/r0_s1_runtime.c $(ROOT)/s1_prof.c $(SDL_LIBS) -lm -lpthread
 
+broadphase-test: $(TARGET)
+	python3 tests/compare_g6n2_broadphase.py
+
 bench-tools:
 	$(MAKE) -C bench
 
@@ -53,6 +56,7 @@ test: $(TARGET)
 	python3 tests/check_g5x2_door.py
 	python3 tests/check_g6a_audio.py
 	python3 tests/check_space_assets.py
+	python3 tests/check_g6m_layout.py
 	python3 tests/check_g6b_audio.py
 	./$(TARGET) --self-test
 	./$(TARGET) --projection-test
@@ -68,6 +72,12 @@ test: $(TARGET)
 	./$(TARGET) --collision-probe-test
 	./$(TARGET) --g6l-station-test
 	./$(TARGET) --g6l-traversal-test
+	./$(TARGET) --g6m-station-test
+	./$(TARGET) --g6m-traversal-test
+	./$(TARGET) --g6n-door-test
+	./$(TARGET) --g6n-orientation-test
+	./$(TARGET) --g6n-audio-test
+	./$(TARGET) --gl-g6n-shots /tmp/glon-g6n-shots 960 600 --no-audio
 	./$(TARGET) --multi-alien-test
 	./$(TARGET) --cocoon-test
 	./$(TARGET) --gl-cocoon-shots /tmp/glon-g6j-cocoon 960 600 --no-audio
@@ -99,4 +109,4 @@ bench: $(TARGET)
 
 clean:
 	rm -rf $(BUILD)
-.PHONY: all windows test run bench bench-tools diagnostics clean
+.PHONY: all windows test broadphase-test run bench bench-tools diagnostics clean

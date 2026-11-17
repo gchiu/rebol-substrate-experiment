@@ -1,0 +1,33 @@
+PASS all doors initially closed got=1
+PASS bridge proximity starts opening got=1
+PASS bridge door has begun    got=1
+PASS comms remains independent got=0
+PASS bridge opening progresses got=1
+PASS bridge fully open        got=64
+PASS bridge open state        got=2
+G6N bridge pass x=2240 y=320 state=2 open=64
+PASS player passes bridge door got=1
+PASS bridge closes after delay got=0
+PASS bridge returns closed    got=0
+PASS bridge is closing        got=3
+PASS bridge closing leaves gap got=1
+PASS bridge reopens during closing got=1
+PASS reopen increases gap     got=1
+PASS door does not close through player got=1
+PASS obstructed door keeps gap got=1
+PASS closed bridge blocks movement got=1
+PASS closed bridge blocks LOS got=1
+PASS partial bridge centre gap clear got=0
+PASS partial bridge leaf solid got=1
+PASS partial bridge centre LOS clear got=0
+PASS partial bridge leaf LOS blocked got=1
+PASS open bridge permits movement got=0
+PASS open bridge permits LOS  got=0
+PASS engineering door auto opens got=1
+PASS engineering door auto closes got=0
+PASS alien triggers bridge door got=1
+PASS alien passes open bridge door got=1
+PASS engineering door open for player got=1
+PASS hatchling stays in engineering got=1
+PASS repeated bridge door cycles
+g6n-door-test: PASSED

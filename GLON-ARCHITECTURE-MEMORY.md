@@ -1079,6 +1079,229 @@ WSLg D3D12 AMD Radeon(TM) Graphics]
   strip (the latter is not functional). Full report:
   `experiments/glon-doom/G5X2-DOOR-TEXTURE-REPORT.md`.
 
+### G6M AvP forward-section construction kit [MEASURED]
+
+[MEASURED 2026-11-17, `experiments/glon-avp-g6m-forward`, WSLg D3D12 AMD
+Radeon(TM) Graphics]
+
+- G6M extends the vessel forward from the accepted G6L east-corridor end. The
+  deck is oriented with `+X` as bow, `+Y` starboard, `-Y` port. World bounds
+  expand from `x=128..1280, y=128..1024` to `x=128..2784, y=-192..1024`.
+  New spaces: central access corridor `x=1280..2144, y=224..416`;
+  communications `x=1376..1760, y=-192..224`; crew quarters
+  `x=1760..2144, y=-192..224`; medical `x=1376..1760, y=416..832`;
+  engineering control `x=1760..2144, y=416..832`; bridge
+  `x=2144..2784, y=64..576`. The accepted G6k/G6L spawn, door, rooms, cocoon
+  and alien behaviour are retained.
+- **[DECISION]** Forward rooms are assembled from a reusable construction kit
+  (`g6m_room_shell`, `g6m_corridor`, `gl_portal_x/y`,
+  `gl_observation_window_x/y`, `g6m_screen_x/y`, `g6m_console_x/y`,
+  `g6m_ceiling_light`, `g6m_bunk`, `g6m_locker`, `g6m_med_bed`,
+  `g6m_med_cabinet`) rather than per-room bespoke geometry. Standard clear
+  room span is `384×416`, central corridor `864×192`, portal `160` wide and
+  `116` high, window glazing `z=32..112`. The kit is documented in
+  `experiments/glon-doom/G6M-CONSTRUCTION-RECIPES.md`.
+- **[DECISION]** The renderer, collision and LOS tables are kept in lockstep:
+  20 G6M wall segments in `gl_walls[]` (materials 4/5), `doom/check-forward`
+  and `doom/los-forward`. `tests/check_g6m_layout.py` parses all three and
+  fails on any difference. Collision/LOS use shared ordered axis-aligned
+  segment primitives (`doom/seg`, `doom/los-seg`).
+- **[FINDING]** The evaluator's 512-form block limit was the binding source
+  limit, not the 25,000-cell loader. Adding the G6M tables directly to
+  `doom/check-all` or `doom/los` failed with `parse error (too_large)`.
+  Splitting them into `doom/check-forward` and `doom/los-forward` fixed the
+  function bodies. The top-level block was also at the limit: adding one
+  top-level form failed until the existing scalar setup block was wrapped in
+  a `do [ ... ]`, freeing top-level form slots. Future forward-section work
+  must budget search forms as well as cells.
+- Loader after game load: `used=20831 free=4169`; after host blocks:
+  `used=22146 free=2854`. These are the same 65,536-cell/25,000-loader
+  reference profile; no memory-map or frozen-S1 change.
+- `make test` passed (exit 0) on the final Linux build, including
+  `--g6m-station-test`, `--g6m-traversal-test`, retained G6L tests, full
+  gameplay/audio suite and the frozen-S1 check. `--g6m-traversal-test` walks
+  from the original spawn `(320,320)` through the central spine, bridge and
+  all five rooms and returns to `(320,320)` using normal movement/collision.
+- 28 Linux OpenGL/D3D12 captures at 960×600 were inspected against the
+  supplied references. Evidence is under
+  `experiments/glon-doom/evidence/g6m/`; the deck plan is
+  `evidence/g6m/layout.png`. The rooms are stylised industrial
+  texture-composed interpretations, not photoreal reproductions.
+- Windows cross-build: `dist/g6m/windows/doom.exe`, 8,275,968 bytes,
+  SHA-256 `eb1039bd...`. Native Windows visual/gameplay acceptance remains
+  pending; this is not declared complete.
+
+### G6N AvP automatic doors and signage [MEASURED]
+
+[MEASURED 2026-11-18, `glon-avp-g6m-forward`, WSLg D3D12 AMD Radeon(TM)
+Graphics]
+
+- G6N adds **seven** automatic blast doors using one component: the retained
+  engineering entrance `x=768 y=256..384` (128 wide), main access
+  `x=1280 y=256..384` (128), bridge `x=2144 y=224..416` (192), and the four
+  G6M room doors `y=224/416, x=1488..1648/1872..2032` (160 each). The G6M
+  rooms, layout and portals are otherwise unchanged.
+- **[DECISION]** Door configuration is canonical in `doom-host.c`
+  (`g6n_doors[]`) and is injected into Glon at load as one **flat** config
+  block plus a mutable `open,target,timer` state block. The automatic
+  controller lives in `g6n-auto.glon` and is loaded only when automatic doors
+  are enabled. This is the same mechanism for every door; door 0 keeps the
+  accepted `door-open`/`door-target` compatibility aliases for legacy tests.
+- **[DECISION]** Collision/LOS use the two actual leaf spans:
+  `start..mid-travel` and `mid+travel..end`, with
+  `travel=width*open/128`. Visual panels, movement collision and LOS therefore
+  derive from the same `open` value. Closed leaves cover the full portal; fully
+  open leaves leave no collision segment.
+- **[FINDING]** The G6M mirrored wall lettering was caused by one U direction
+  being used for a wall viewed from both sides. G6M wall skins (materials 4/5)
+  now draw both faces with opposite U order and let depth select the near face.
+  Door signs use the same four-direction screen-right mapping
+  (`g6n_sign_axis`). The bridge north/south wall captures show A-3 readable on
+  both sides.
+- Loader after game load (automatic doors off): `used=22121 free=2879`; after
+  host blocks `used=23442 free=1558`; loader table probe largest 384. With
+  automatic doors on, after host blocks `used=23974 free=1026`. The optional
+  controller costs about 532 cells when loaded.
+- **[FINDING]** The 512-form limit was not the G6N binding limit. Moving the
+  controller into the base file and adding nested door config rows caused
+  loader-table/cumulative test-parse exhaustion in the long navigation test.
+  Fixes: flat door config, optional `g6n-auto.glon`, compact two-call
+  `multi_scene` test helpers, and per-hatchling confinement flags so the
+  existing AI test scenes are not forced into engineering-room bounds.
+- Hatchlings now carry a confinement flag set by cocoon hatching; player and
+  main-Alien proximity triggers doors, scuttlers do not. The engineering
+  doorway remains a hard room-local boundary for newly hatched scuttlers.
+- Full `make test` passed, including `--g6n-door-test`,
+  `--g6n-orientation-test`, 17 G6N captures, retained G6L/G6M tests, audio,
+  gameplay and frozen-S1. Windows cross-build: `dist/g6n/windows/doom.exe`,
+  8,293,888 bytes, SHA-256 `668c2525...`. Native Windows acceptance remains
+  pending.
+
+### G6N.1 directional door proximity and audio [MEASURED]
+
+[MEASURED 2026-11-18, `glon-avp-g6m-forward`, WSLg D3D12 AMD Radeon(TM)
+Graphics]
+
+- **[DECISION]** Side-room door activation is directional, not a single circle
+  centred on the door. Axis-1 doors use a configurable rectangle:
+  `side=±1`, `corridor_depth=72`, `room_depth=420`, `edge=8`. The 192-wide
+  corridor's centre lane (`y≈296..344`) is outside the 72-unit approach
+  depths, so pass-by no longer opens all four side doors. Intentional approach,
+  room-side activation, main-Alien activation, obstruction reversal and
+  independent state are preserved. Axis-0 corridor doors keep their circular
+  `proximity` radius. No room geometry moved.
+- **[DECISION]** Opening and closing sounds use distinct per-door voice tags
+  (`100+i` open, `200+i` close), not one shared tag. Starting a closing sound
+  now leaves the opening hiss alive instead of stopping it. Voice capacity is
+  16, enough for seven independent doors. Door-open gain is 1.35. The
+  transition helper emits exactly one event per CLOSED/OPENING/OPEN/CLOSING
+  change; `OPEN`/`CLOSED` emit none. Reversal stops the pending close tag
+  before the new open sound.
+- The opening asset was already loaded (`door_open.wav`, 97,020 mono frames,
+  2.2 s); the defect was event/tag interaction, not a missing asset.
+- Loader with auto doors off: after game `22121/25000` (`2879` free); after
+  host blocks `23442/25000` (`1558` free). Auto doors on: after host blocks
+  `23974/25000` (`1026` free); the optional controller costs about 532 cells.
+  No new 512-form failure.
+- Full `make test` passed including `--g6n-door-test`,
+  `--g6n-orientation-test`, `--g6n-audio-test`, 17 G6N captures, retained
+  G6L/G6M/gameplay/audio tests and frozen-S1. Windows cross-build:
+  `dist/g6n1/windows/doom.exe`, 8,303,616 bytes, SHA-256 `6e60d282...`.
+  Native Windows acceptance remains pending.
+
+### G6M vs G6N door performance decomposition [MEASURED]
+
+[MEASURED 2026-11-18, `glon-avp-g6m-forward`, Linux WSLg D3D12 AMD Radeon(TM)
+Graphics, 960×600/180-frame GL bench plus headless corridor-walk probes; native
+Windows G6M/G6N comparison remains authoritative]
+
+- G6M-equivalent (G6N controller, door collision/LOS, door rendering, new-door
+  audio and two-sided G6M walls disabled): GL total **63.80 ms/frame**,
+  **15.7 FPS**; headless tick **9.995 ms**, corridor throughput **454.2
+  units/s**, 100-tick distance **800**.
+- G6N full: GL total **119.87 ms/frame**, **8.3 FPS**; headless tick **22.451
+  ms**, corridor throughput **219.2 units/s**, distance still **800**.
+- Disabling door collision+the LOS checks: GL **71.12 ms/frame**, **14.1 FPS**;
+  disabling collision alone: **91.87 ms/10.9 FPS**; disabling LOS alone:
+  **94.69 ms/10.6 FPS**. The door collision/LOS path is therefore the dominant
+  regression, together worth about **49 ms/frame**.
+- Controller: about **4.05 ms** per forced update; disabling it in the rendered
+  bench recovered only about **6 ms/frame** (8.3→8.8 FPS) because it is not
+  active near every queried door each tick. Audio dispatch: **0.0001 ms**;
+  no new-door audio changed GL by under 3 ms in the run. Door render submit
+  was ~3.1 ms and disabling it changed the average by ~0.3 ms; two-sided walls
+  also secondary.
+- Per-tick movement speed is unchanged: 100 forward ticks always move exactly
+  **800 units**. The loss is simulation throughput/frame time; the fixed-step
+  interactive loop consequently processes fewer ticks per real second.
+- No fix was applied. Normal G6N.1 defaults remain active; the perf flags and
+  a default-off broadphase candidate are instrumentation only. Reference
+  binaries under `dist/g6m`, `dist/g6n`, `dist/g6n1` were not overwritten.
+  Report: `experiments/glon-doom/G6M-G6N-PERFORMANCE-INVESTIGATION.md`.
+
+### G6N.2 door collision/LOS broadphase [MEASURED]
+
+[MEASURED 2026-11-18, `glon-avp-g6m-forward`, Linux WSLg D3D12 AMD Radeon(TM)
+Graphics, 960×600/180-frame GL bench plus headless corridor-walk probes; native
+Windows remains authoritative]
+
+- G6N.2 adds a **static union AABB** over the seven door portals, expanded by a
+  32-unit radius pad: `x=736..2176, y=192..448`. `doom/check-forward` rejects
+  the door list when the collision point is outside it; `doom/los-forward`
+  rejects when the LOS segment AABB is outside it.
+- The exact leaf narrowphase is unchanged: `door-leaf` plus the two leaf `seg`
+  tests for collision and the two `los-seg` tests for LOS. Closed, partially
+  open and fully open leaves remain governed by the same leaf spans.
+- Broadphase is enabled by default (`g6n_door_broadphase`); the comparison flag
+  is `--g6n-no-door-broadphase`. The older controller-only broadphase remains
+  default-off and separate.
+- Deterministic G6N door probes are **byte-identical** with broadphase on/off
+  across closed/partial/open leaves, centre/edge collision, centre/leaf LOS,
+  player/Alien triggers and side-door independence.
+- Headless corridor walk from `(1300,320)`: broadphase on **22.522 ms/tick,
+  216.4 units/s**; off **22.269 ms/tick, 219.0 units/s**. The walk is inside
+  the union, so the coarse broadphase cannot reject the side doors; distance
+  remains exactly **800**.
+- GL 180-frame bench: broadphase on **90.73 ms/frame, 11.0 FPS**; off
+  **104.92 ms/frame, 9.5 FPS** (**13.5%** lower frame time); G6M-equivalent
+  **59.14 ms/frame, 16.9 FPS**. The union helps queries outside the door field
+  but does not reach the G6M baseline.
+- **[FINDING]** The remaining measured bottleneck is the exact per-door leaf
+  narrowphase in the central corridor, which lies inside the union. A
+  per-door/group index is the next step; it was not implemented because the
+  task required reporting the remaining bottleneck before further changes.
+- Full `make test`, G6N/G6N.1, G6M/G6L and frozen-S1 passed. Windows G6N.2:
+  `dist/g6n2/windows/doom.exe`, 8,309,248 bytes, SHA-256
+  `e81ed0a7c8f2631eeee2605a0ae53ed21c1306e1c8df36b6bd956dca165dd664`.
+  Reference G6M/G6N/G6N.1 binaries were not overwritten.
+- Report: `experiments/glon-doom/G6N2-BROADPHASE-REPORT.md`; evidence:
+  `experiments/glon-doom/evidence/g6n2/`.
+
+### G6N.3 stopped; move to a library-backed host [DECISION]
+
+[DECISION 2026-11-18] Stop bespoke 3D-engine development. Glon should use
+established rendering, collision, audio and asset-loading libraries through a
+small, stable host interface. Evaluate the library and interface separately.
+
+- **Implemented:** G6L, G6M, G6N, G6N.1 and G6N.2. G6N.2 is a conservative
+  global union AABB over all seven portals before the exact door narrowphase.
+  It is exact-equivalent on the deterministic door probe set and reduces GL
+  frame time from **104.92 ms to 90.73 ms**, but the central corridor remains
+  inside the union and the exact per-door leaf narrowphase remains the
+  bottleneck.
+- **Not implemented:** the G6N.3 expanded layout, per-door AABB rejection,
+  broadphase/narrowphase counters, 95th-percentile benchmark reporting, and
+  the G6N.3 Windows build. The layout/room requirements are preserved in
+  `experiments/glon-doom/G6N3-EXPANDED-SHIP-DESIGN.md`; the checkpoint and
+  findings are in `G6N3-STATUS.md`.
+- **[FINDING]** Per-door/group broadphase prototypes inside the recursive
+  Glon `check-door`/`los-door` path hit the current loader/VM limits
+  (`loader_exhausted` or machine HALT) and were not retained. Hot-loop spatial
+  indexing belongs in the host/library collision layer, not the 64K Glon
+  recursion path.
+- **Preserved:** movement speed, frozen S1, the 64K memory map, audio, door
+  state and all reference binaries. No reference binary was overwritten.
+
 ## 8. Why more memory is a separate scaling experiment
 
 **[DECISION]** A larger memory configuration is **a separate scaling

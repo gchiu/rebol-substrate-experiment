@@ -1,0 +1,32 @@
+G6N.2 door collision/LOS broadphase verification
+Linux WSLg D3D12, 960x600 GL bench; current uncommitted tree
+Deterministic G6N door probes: closed, partial and open leaves,
+player/Alien triggers, door edges, LOS and collision boundaries.
+broadphase_on_rc=0 broadphase_off_rc=0
+probe_streams_identical=1
+
+Headless: 300 stationary ticks, 500 controller updates (when enabled),
+100 forward ticks from (1300,320) in the central corridor.
+mode                     door bp  ctrl ms  tick ms  walk ms  dist  units/s
+g6m_equivalent                 1    0.000    9.402   1697.2   800    471.4
+g6n_broadphase_on              1    5.211   22.522   3696.6   800    216.4
+g6n_broadphase_off             0    5.225   22.269   3652.5   800    219.0
+g6n_no_collision               1    5.239   14.722   2242.4   800    356.8
+
+GL frame times (180 frames, 960x600):
+mode                       sim ms  submit ms  total ms    fps
+g6m_equivalent              48.69       2.54     59.14   16.9
+g6n_broadphase_on           80.95       2.47     90.73   11.0
+g6n_broadphase_off          94.67       2.64    104.92    9.5
+g6n_no_collision            52.55       2.39     61.92   16.1
+
+Broadphase is a static union AABB over all seven door portals, padded
+by 32 units for player/Alien/scuttler radii. It is conservative for
+closed, partially open and fully open leaves because every leaf remains
+inside its portal span. The exact leaf narrowphase is unchanged.
+
+Movement distance is identical on/off; per-tick speed is unchanged.
+The union AABB rejects unrelated queries outside the door field, but the
+central corridor still contains all seven portals, so the remaining
+bottleneck is the per-door leaf narrowphase (two leaf segments for
+collision and two for LOS). A per-door/groups index is the next step.

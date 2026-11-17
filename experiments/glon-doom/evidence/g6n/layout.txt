@@ -1,0 +1,15 @@
+G6N automatic blast doors
+Canonical configuration: g6n_doors[] in doom-host.c, injected into Glon at load.
+
+id  label                 axis  pos   span          width  proximity  speed  delay  initial
+0   ENGINEERING           x     768   y=256..384     128    170        4      90     0 (closed)
+1   MAIN ACCESS           x    1280   y=256..384     128    170        4      90     0
+2   BRIDGE                x    2144   y=224..416     192    200        4      90     0
+3   COMMS                 y     224   x=1488..1648   160    175        4      90     0
+4   CREW QUARTERS         y     224   x=1872..2032   160    175        4      90     0
+5   MED BAY               y     416   x=1488..1648   160    175        4      90     0
+6   ENGINEERING CONTROL   y     416   x=1872..2032   160    175        4      90     0
+
+All doors use the same renderer, leaf collision/LOS, state model and audio.
+Doors open automatically for the player and the living main Alien; scuttlers do
+not trigger doors. Hatchlings spawned by cocoons remain confined to engineering.

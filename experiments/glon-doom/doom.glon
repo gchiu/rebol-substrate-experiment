@@ -7,6 +7,7 @@
 ;;
 ;; World units: 64 subunits per map unit. Map x is east, y is north.
 [
+do [
 doom/scale: 64
 doom/radius2: 400
 doom/speed: 8
@@ -49,6 +50,119 @@ doom/scuttler-health: 50
 doom/scuttler-damage: 25
 doom/alien-start-x: 1120
 doom/alien-start-y: 320
+doom/d-axis: 0 doom/d-pos: 0 doom/d-start: 0 doom/d-end: 0
+doom/d-prox: 0 doom/d-cx: 0 doom/d-cy: 0 doom/d-dx: 0 doom/d-dy: 0
+doom/d-near: 0 doom/d-open: 0 doom/d-speed: 0 doom/d-delay: 0
+doom/d-timer: 0 doom/d-mid: 0 doom/d-travel: 0 doom/d-n0: 0 doom/d-n1: 0
+doom/d-cur: 0 doom/d-sopen: 0 doom/d-starget: 0
+doom/s0-confine: 0 doom/s1-confine: 0 doom/s2-confine: 0 doom/sc-confine: 0
+doom/dl1: 0 doom/dl2: 0
+doom/dl-a1: 0 doom/dl-b1: 0 doom/dl-a2: 0 doom/dl-b2: 0
+doom/dl-a3: 0 doom/dl-b3: 0 doom/dl-a4: 0 doom/dl-b4: 0
+]
+
+
+;; ===== G6N reusable automatic blast doors ================================
+;; The host injects the canonical door table and state block at load time:
+;;   doom/doors       [[axis pos start end prox speed delay] ...]
+;;   doom/door-count  N
+;;   doom/door-state  [open state timer ...] (mutable)
+;;   doom/doors-auto  0/1
+;; One mechanism drives every instance. Door 0 keeps the accepted G5x
+;; door-open/door-target variables as compatibility aliases for existing tests.
+do [
+doom/bset: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
+
+doom/d-field: func [i f] [ block-at doom/doors + * i 11 f ]
+doom/d-open?: func [i] [
+    either = i 0 [ doom/door-open ] [ block-at doom/door-state * i 3 ]
+]
+doom/d-target?: func [i] [
+    either = i 0 [ doom/door-target ] [ block-at doom/door-state + * i 3 1 ]
+]
+doom/d-timer?: func [i] [ block-at doom/door-state + * i 3 2 ]
+doom/reset-door: func [i] [
+    either < i doom/door-count [
+        doom/d-cur: i
+        either = doom/d-cur 0 [
+            doom/door-open: 0
+            doom/door-target: 0
+        ] [
+            doom/bset doom/door-state * doom/d-cur 3 0
+            doom/bset doom/door-state + * doom/d-cur 3 1 0
+        ]
+        doom/bset doom/door-state + * doom/d-cur 3 2 doom/d-field i 6
+        doom/reset-door + i 1
+    ] [ none ]
+]
+doom/reset-doors: func [] [ doom/reset-door 0 ]
+
+;; Shared leaf-span calculation for collision and LOS.
+doom/door-leaf: func [i] [
+    doom/d-axis: doom/d-field i 0
+    doom/d-pos: doom/d-field i 1
+    doom/d-start: doom/d-field i 2
+    doom/d-end: doom/d-field i 3
+    doom/d-open: doom/d-open? i
+    doom/d-mid: / + doom/d-start doom/d-end 2
+    doom/d-travel: / * - doom/d-end doom/d-start doom/d-open 128
+    doom/d-n0: - doom/d-mid doom/d-travel
+    doom/d-n1: + doom/d-mid doom/d-travel
+    doom/dl1: either > doom/d-n0 doom/d-start [ 1 ] [ 0 ]
+    doom/dl2: either < doom/d-n1 doom/d-end [ 1 ] [ 0 ]
+    either = doom/d-axis 0 [
+        doom/dl-a1: doom/d-pos doom/dl-b1: doom/d-start
+        doom/dl-a2: doom/d-pos doom/dl-b2: doom/d-n0
+        doom/dl-a3: doom/d-pos doom/dl-b3: doom/d-n1
+        doom/dl-a4: doom/d-pos doom/dl-b4: doom/d-end
+    ] [
+        doom/dl-a1: doom/d-start doom/dl-b1: doom/d-pos
+        doom/dl-a2: doom/d-n0 doom/dl-b2: doom/d-pos
+        doom/dl-a3: doom/d-n1 doom/dl-b3: doom/d-pos
+        doom/dl-a4: doom/d-end doom/dl-b4: doom/d-pos
+    ]
+]
+
+;; Collision uses the two actual leaf spans, not a binary door-wide wall. The
+;; visible gap and the passable gap therefore change together. The static
+;; portal extent is a conservative broadphase for every leaf position: a
+;; closed leaf spans start..end and an opening leaf retracts inside that span.
+doom/check-door: func [x y r i] [
+    either < i doom/door-count [
+        doom/door-leaf i
+        either = doom/dl1 1 [
+            doom/seg x y r doom/dl-a1 doom/dl-b1 doom/dl-a2 doom/dl-b2
+        ] [ none ]
+        either = doom/dl2 1 [
+            doom/seg x y r doom/dl-a3 doom/dl-b3 doom/dl-a4 doom/dl-b4
+        ] [ none ]
+        doom/check-door x y r + i 1
+    ] [ none ]
+]
+doom/door-status: func [i] [
+    either < i doom/door-count [
+        print + * doom/d-open? i 128 doom/d-target? i
+        doom/door-status + i 1
+    ] [ none ]
+]
+doom/door-status-block: [ doom/door-status 0 ]
+
+;; Compact test scene setup. Two calls keep each function under the 16-slot
+;; context limit while avoiding a fresh 100-cell block per test scene.
+doom/set-scene-a: func [px py angle open target blocked ax ay astate] [
+    doom/px: px doom/py: py doom/angle: angle doom/aim
+    doom/door-open: open doom/door-target: target doom/door-blocked: blocked
+    doom/alien-x: ax doom/alien-y: ay doom/alien-health: 100
+    doom/alien-state: astate doom/alien-detected: 0
+]
+doom/set-scene-b: func [s0x s0y s0state s0timer s1x s1y s1state s1timer s2x s2y s2state s2timer] [
+    doom/s0-x: s0x doom/s0-y: s0y doom/s0-h: 50 doom/s0-state: s0state doom/s0-timer: s0timer
+    doom/s1-x: s1x doom/s1-y: s1y doom/s1-h: 50 doom/s1-state: s1state doom/s1-timer: s1timer
+    doom/s2-x: s2x doom/s2-y: s2y doom/s2-h: 50 doom/s2-state: s2state doom/s2-timer: s2timer
+    doom/s0-confine: 0 doom/s1-confine: 0 doom/s2-confine: 0
+    doom/s-vis: 7
+]
+]
 
 ;; A single sector: floor z, ceiling z, floor colour id, ceiling colour id.
 doom/sector: [ 0 128 6 7 ]
@@ -235,6 +349,47 @@ doom/aim: does [
          doom/planey: / * - 0 doom/dirx 42 64 ]
 ]
 
+;; G6M construction-kit collision primitive: one ordered axis-aligned wall
+;; segment. Callers pass a squared radius, matching the accepted G6L probes.
+doom/seg: func [x y r x0 y0 x1 y1] [
+    doom/cx: either < x x0 [ x0 ] [ either > x x1 [ x1 ] [ x ] ]
+    doom/cy: either < y y0 [ y0 ] [ either > y y1 [ y1 ] [ y ] ]
+    doom/dx: - x doom/cx
+    doom/dy: - y doom/cy
+    either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
+]
+;; G6M forward-section collision table. Kept in its own block so the accepted
+;; check-all body stays below the evaluator's per-block limit.
+doom/check-forward: func [x y r] [
+    ;; G6M forward section: entry throat, central corridor and five rooms.
+    doom/seg x y r 1280 224 1280 256
+    doom/seg x y r 1280 224 1488 224
+    doom/seg x y r 1648 224 1872 224
+    doom/seg x y r 2032 224 2144 224
+    doom/seg x y r 1280 416 1488 416
+    doom/seg x y r 1648 416 1872 416
+    doom/seg x y r 2032 416 2144 416
+    doom/seg x y r 1376 -192 1376 224
+    doom/seg x y r 1376 -192 1760 -192
+    doom/seg x y r 1760 -192 1760 224
+    doom/seg x y r 1760 -192 2144 -192
+    doom/seg x y r 2144 -192 2144 224
+    doom/seg x y r 1376 416 1376 832
+    doom/seg x y r 1376 832 1760 832
+    doom/seg x y r 1760 416 1760 832
+    doom/seg x y r 1760 832 2144 832
+    doom/seg x y r 2144 416 2144 832
+    doom/seg x y r 2144 64 2784 64
+    doom/seg x y r 2144 576 2784 576
+    doom/seg x y r 2784 64 2784 576
+    either = doom/doors-check 1 [
+        either = doom/doors-broad 1 [
+            doom/d-broad: * * - x doom/doors-gx1 - x doom/doors-gx0 * - y doom/doors-gy1 - y doom/doors-gy0
+            either < doom/d-broad 0 [ none ] [ doom/check-door x y r 0 ]
+        ] [ doom/check-door x y r 0 ]
+    ] [ none ]
+]
+
 doom/check-all: func [x y r] [
     doom/cx: either < x 128 [ 128 ] [ either > x 768 [ 768 ] [ x ] ]
     doom/dx: - x doom/cx
@@ -248,7 +403,7 @@ doom/check-all: func [x y r] [
     doom/dx: - x doom/cx
     doom/dy: - y 256
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
-    doom/cy: either < y 256 [ 256 ] [ either > y 1024 [ 1024 ] [ y ] ]
+    doom/cy: either < y 384 [ 384 ] [ either > y 1024 [ 1024 ] [ y ] ]
     doom/dx: - x 1280
     doom/dy: - y doom/cy
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
@@ -305,12 +460,7 @@ doom/check-all: func [x y r] [
     doom/dx: - x doom/cx
     doom/dy: - y 1024
     either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
-    either = doom/door-blocked 0 [ none ] [
-        doom/cy: either < y 256 [ 256 ] [ either > y 384 [ 384 ] [ y ] ]
-        doom/dx: - x 768
-        doom/dy: - y doom/cy
-        either < + * doom/dx doom/dx * doom/dy doom/dy r [ doom/hit: 1 ] [ none ]
-    ]
+    doom/check-forward x y r
     either = doom/objects-on 1 [ doom/check-objects x y r 0 ] [ none ]
 ]
 
@@ -369,18 +519,42 @@ doom/check-scuttlers: func [x y] [
     doom/check-scuttler doom/s1-x doom/s1-y x y
     doom/check-scuttler doom/s2-x doom/s2-y x y
 ]
+;; Hatchlings remain in the engineering room where all three built cocoons
+;; are located. The bounds check is inlined in move-sx/move-sy so the deep
+;; scuttler AI does not gain another call frame.
 doom/move-sx: func [i nx] [
     doom/hit: 0
-    doom/check-all nx doom/sy i doom/scuttler-radius2
-    either = doom/hit 0 [ doom/sx! i nx ] [ none ]
+    doom/scy: doom/sy i
+    doom/check-all nx doom/scy doom/scuttler-radius2
+    either = doom/hit 0 [
+        either = doom/sc-confine 1 [
+            either < nx 128 [ none ] [ either > nx 760 [ none ] [
+                either < doom/scy 128 [ none ] [ either > doom/scy 640 [ none ] [
+                    doom/sx! i nx
+                ] ]
+            ] ]
+        ] [ doom/sx! i nx ]
+    ] [ none ]
 ]
 doom/move-sy: func [i ny] [
     doom/hit: 0
-    doom/check-all doom/sx i ny doom/scuttler-radius2
-    either = doom/hit 0 [ doom/sy! i ny ] [ none ]
+    doom/scx: doom/sx i
+    doom/check-all doom/scx ny doom/scuttler-radius2
+    either = doom/hit 0 [
+        either = doom/sc-confine 1 [
+            either < doom/scx 128 [ none ] [ either > doom/scx 760 [ none ] [
+                either < ny 128 [ none ] [ either > ny 640 [ none ] [
+                    doom/sy! i ny
+                ] ]
+            ] ]
+        ] [ doom/sy! i ny ]
+    ] [ none ]
 ]
 doom/update-scuttler: func [i] [
     doom/ssv: doom/ss i
+    doom/sc-confine: either = i 0 [ doom/s0-confine ] [
+        either = i 1 [ doom/s1-confine ] [ doom/s2-confine ]
+    ]
     either = doom/ssv 6 [ none ] [ either = doom/ssv 5 [ none ] [
         either = doom/ssv 4 [
             doom/stv: - doom/stm i 1
@@ -595,6 +769,9 @@ doom/cocoon-step: func [i] [
                     ]
                     doom/ss! i 1
                     doom/sh! i 50
+                    either = i 0 [ doom/s0-confine: 1 ] [
+                        either = i 1 [ doom/s1-confine: 1 ] [ doom/s2-confine: 1 ]
+                    ]
                 ] [ doom/stv: - doom/stv 1 ]
             ] [ none ]
         ]
@@ -641,14 +818,16 @@ doom/tick: func [fw bk lf rt tl tr fire aimslope] [
     ] [ none ]
     doom/move-x + doom/px doom/mdx
     doom/move-y + doom/py doom/mdy
-    either < doom/door-open doom/door-target [
-        doom/door-open: + doom/door-open doom/door-step
-        either > doom/door-open doom/door-target [ doom/door-open: doom/door-target ] [ none ]
-    ] [
-        either > doom/door-open doom/door-target [
-            doom/door-open: - doom/door-open doom/door-step
-            either < doom/door-open doom/door-target [ doom/door-open: doom/door-target ] [ none ]
-        ] [ none ]
+    either = doom/doors-auto 1 [ none ] [
+        either < doom/door-open doom/door-target [
+            doom/door-open: + doom/door-open doom/door-step
+            either > doom/door-open doom/door-target [ doom/door-open: doom/door-target ] [ none ]
+        ] [
+            either > doom/door-open doom/door-target [
+                doom/door-open: - doom/door-open doom/door-step
+                either < doom/door-open doom/door-target [ doom/door-open: doom/door-target ] [ none ]
+            ] [ none ]
+        ]
     ]
     doom/door-blocked: either < doom/door-open 32 [ 1 ] [ 0 ]
     either = doom/alien-state 4 [
@@ -721,11 +900,13 @@ doom/tick: func [fw bk lf rt tl tr fire aimslope] [
 ]
 
 doom/activate: func [] [
-    doom/adx: - doom/px 768
-    doom/ady: - doom/py 320
-    either < + * doom/adx doom/adx * doom/ady doom/ady 25600 [
-        doom/door-target: either = doom/door-target 0 [ 64 ] [ 0 ]
-    ] [ none ]
+    either = doom/doors-auto 1 [ none ] [
+        doom/adx: - doom/px 768
+        doom/ady: - doom/py 320
+        either < + * doom/adx doom/adx * doom/ady doom/ady 25600 [
+            doom/door-target: either = doom/door-target 0 [ 64 ] [ 0 ]
+        ] [ none ]
+    ]
 ]
 
 doom/move-alien-x: func [nx] [
@@ -794,6 +975,7 @@ doom/reset: does [
     doom/door-open: 0
     doom/door-target: 0
     doom/door-blocked: 1
+    doom/reset-doors
     doom/alien-x: doom/alien-start-x
     doom/alien-y: doom/alien-start-y
     doom/alien-health: 100
@@ -820,6 +1002,7 @@ doom/reset: does [
     doom/s1-x: 620 doom/s1-y: 260 doom/s1-h: 0 doom/s1-state: 6 doom/s1-timer: 0
     doom/s2-x: 700 doom/s2-y: 560 doom/s2-h: 0 doom/s2-state: 6 doom/s2-timer: 0
     doom/s-vis: 0
+    doom/s0-confine: 0 doom/s1-confine: 0 doom/s2-confine: 0
     doom/best: 100000
     doom/target: -1
 ]
@@ -1034,6 +1217,83 @@ doom/render-column-block: [
     print + * doom/bmat 4 doom/shade
 ]
 
+;; G6M LOS segment helper. Uses the same ray/segment test as the accepted
+;; explicit walls, but keeps twenty new bulkheads compact in the loader.
+doom/los-seg: func [x1 y1 x2 y2] [
+    doom/lsx: - x2 x1
+    doom/lsy: - y2 y1
+    doom/lden: - * doom/ldx doom/lsy * doom/ldy doom/lsx
+    either = doom/lden 0 [ none ] [
+      doom/lapx: - x1 doom/px
+      doom/lapy: - y1 doom/py
+      doom/ltn: - * doom/lapx doom/lsy * doom/lapy doom/lsx
+      doom/lun: - * doom/lapx doom/ldy * doom/lapy doom/ldx
+      either > doom/lden 0 [
+        either > doom/ltn 0 [
+          either < doom/ltn doom/lden [
+            either < doom/lun 0 [ none ] [
+              either > doom/lun doom/lden [ none ] [ doom/occluded: 1 ]
+            ]
+          ] [ none ]
+        ] [ none ]
+      ] [
+        either < doom/ltn 0 [
+          either > doom/ltn doom/lden [
+            either > doom/lun 0 [ none ] [
+              either < doom/lun doom/lden [ none ] [ doom/occluded: 1 ]
+            ]
+          ] [ none ]
+        ] [ none ]
+      ]
+    ]
+]
+;; G6M forward-section LOS table. Kept separate so each literal block stays
+;; well below the evaluator's 512-form limit.
+doom/los-door: func [i] [
+    either < i doom/door-count [
+        doom/door-leaf i
+        either = doom/dl1 1 [
+            doom/los-seg doom/dl-a1 doom/dl-b1 doom/dl-a2 doom/dl-b2
+        ] [ none ]
+        either = doom/dl2 1 [
+            doom/los-seg doom/dl-a3 doom/dl-b3 doom/dl-a4 doom/dl-b4
+        ] [ none ]
+        doom/los-door + i 1
+    ] [ none ]
+]
+doom/los-forward: func [] [
+    doom/los-seg 1280 224 1280 256
+    doom/los-seg 1280 224 1488 224
+    doom/los-seg 1648 224 1872 224
+    doom/los-seg 2032 224 2144 224
+    doom/los-seg 1280 416 1488 416
+    doom/los-seg 1648 416 1872 416
+    doom/los-seg 2032 416 2144 416
+    doom/los-seg 1376 -192 1376 224
+    doom/los-seg 1376 -192 1760 -192
+    doom/los-seg 1760 -192 1760 224
+    doom/los-seg 1760 -192 2144 -192
+    doom/los-seg 2144 -192 2144 224
+    doom/los-seg 1376 416 1376 832
+    doom/los-seg 1376 832 1760 832
+    doom/los-seg 1760 416 1760 832
+    doom/los-seg 1760 832 2144 832
+    doom/los-seg 2144 416 2144 832
+    doom/los-seg 2144 64 2784 64
+    doom/los-seg 2144 576 2784 576
+    doom/los-seg 2784 64 2784 576
+    either = doom/doors-los 1 [
+        doom/los-bx0: either < doom/ldx 0 [ + doom/px doom/ldx ] [ doom/px ]
+        doom/los-bx1: either < doom/ldx 0 [ doom/px ] [ + doom/px doom/ldx ]
+        doom/los-by0: either < doom/ldy 0 [ + doom/py doom/ldy ] [ doom/py ]
+        doom/los-by1: either < doom/ldy 0 [ doom/py ] [ + doom/py doom/ldy ]
+        either = doom/doors-broad 1 [
+            doom/d-broad: * * - doom/los-bx0 doom/doors-gx1 - doom/los-bx1 doom/doors-gx0 * - doom/los-by0 doom/doors-gy1 - doom/los-by1 doom/doors-gy0
+            either < doom/d-broad 0 [ none ] [ doom/los-door 0 ]
+        ] [ doom/los-door 0 ]
+    ] [ none ]
+]
+
 doom/los: func [ax ay] [
     doom/occluded: 0
     doom/ldx: - ax doom/px
@@ -1117,11 +1377,11 @@ doom/los: func [ax ay] [
       ]
     ]
     doom/lsx: 0
-    doom/lsy: 768
+    doom/lsy: 640
     doom/lden: - * doom/ldx doom/lsy * doom/ldy doom/lsx
     either = doom/lden 0 [ none ] [
       doom/lapx: - 1280 doom/px
-      doom/lapy: - 256 doom/py
+      doom/lapy: - 384 doom/py
       doom/ltn: - * doom/lapx doom/lsy * doom/lapy doom/lsx
       doom/lun: - * doom/lapx doom/ldy * doom/lapy doom/ldx
       either > doom/lden 0 [
@@ -1298,34 +1558,7 @@ doom/los: func [ax ay] [
         ] [ none ]
       ]
     ]
-    either = doom/door-blocked 0 [ none ] [
-    doom/lsx: 0
-    doom/lsy: 128
-    doom/lden: - * doom/ldx doom/lsy * doom/ldy doom/lsx
-    either = doom/lden 0 [ none ] [
-      doom/lapx: - 768 doom/px
-      doom/lapy: - 256 doom/py
-      doom/ltn: - * doom/lapx doom/lsy * doom/lapy doom/lsx
-      doom/lun: - * doom/lapx doom/ldy * doom/lapy doom/ldx
-      either > doom/lden 0 [
-        either > doom/ltn 0 [
-          either < doom/ltn doom/lden [
-            either < doom/lun 0 [ none ] [
-              either > doom/lun doom/lden [ none ] [ doom/occluded: 1 ]
-            ]
-          ] [ none ]
-        ] [ none ]
-      ] [
-        either < doom/ltn 0 [
-          either > doom/ltn doom/lden [
-            either > doom/lun 0 [ none ] [
-              either < doom/lun doom/lden [ none ] [ doom/occluded: 1 ]
-            ]
-          ] [ none ]
-        ] [ none ]
-      ]
-    ]
-    ]
+    doom/los-forward
 ]
 
 doom/rowdist: [
@@ -1553,6 +1786,7 @@ doom/status-block: [
     print doom/hiy
     print doom/e2sy
     print doom/focal-h
+    do doom/door-status-block
 ]
 
 doom/sector-report: does [

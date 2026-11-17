@@ -90,8 +90,60 @@ typedef struct {
     uint32_t hash;
 } TexRows;
 
+#define G6N_DOOR_COUNT 7
+enum {
+    G6N_DOOR_ENGINEERING = 0,
+    G6N_DOOR_MAIN_ACCESS = 1,
+    G6N_DOOR_BRIDGE = 2,
+    G6N_DOOR_COMMS = 3,
+    G6N_DOOR_CREW = 4,
+    G6N_DOOR_MED = 5,
+    G6N_DOOR_ENG_CONTROL = 6
+};
+/* Single canonical door configuration. The host injects this table into Glon
+ * at load time, so movement, LOS and rendering cannot drift onto separate
+ * hand-maintained door tables. axis 0 = x=pos (leaves slide in y); axis 1 =
+ * y=pos (leaves slide in x). */
+typedef struct {
+    int axis,pos,start,end,prox,speed,delay,initial;
+    int side,corr_depth,room_depth,edge;
+    const char *label;
+} G6nDoorDef;
+/* side 0 = circular/along-path zone (axis 0 doors). side -1 = room is on
+ * the negative side of a horizontal wall; +1 = room is on the positive side.
+ * corr_depth is the deliberate approach depth into the corridor, room_depth
+ * preserves activation from inside the room, and edge is the lateral margin.
+ * These are data, not scattered controller constants. */
+static const G6nDoorDef g6n_doors[G6N_DOOR_COUNT] = {
+    {0, 768, 256, 384,170,4,90,0, 0,  0,  0, 0,"ENGINEERING"},
+    {0,1280, 256, 384,170,4,90,0, 0,  0,  0, 0,"MAIN ACCESS"},
+    {0,2144, 224, 416,200,4,90,0, 0,  0,  0, 0,"BRIDGE"},
+    {1, 224,1488,1648,175,4,90,0,-1, 72,420, 8,"COMMS"},
+    {1, 224,1872,2032,175,4,90,0,-1, 72,420, 8,"CREW QUARTERS"},
+    {1, 416,1488,1648,175,4,90,0, 1, 72,420, 8,"MED BAY"},
+    {1, 416,1872,2032,175,4,90,0, 1, 72,420, 8,"ENGINEERING CONTROL"}
+};
+static int g6n_auto_doors = 0; /* game modes enable; legacy headless tests stay manual */
+static int g6n_simple_proximity = 0; /* performance comparison only: G6N circular zones */
+static int g6n_broadphase = 0; /* controller-only early-out; separate from door spatial broadphase */
+static int g6n_door_broadphase = 1; /* conservative portal/AABB rejection before leaf narrowphase */
+static int g6n_perf_start = 0; /* perf harness only: inject a corridor start without runtime parse */
+static int g6n_door_collision = 1;
+static int g6n_door_check = 1;
+static int g6n_door_los = 1;
+static int g6n_door_render = 1;
+static int g6n_door_audio = 1;
+static int g6n_single_sided_walls = 0;
+static int g6n_cache_valid = 0;
+static int g6n_cache_px, g6n_cache_py;
+static int g6n_cache_ax, g6n_cache_ay, g6n_cache_astate;
+static int g6n_cache_door_state[G6N_DOOR_COUNT];
+static int g6n_controller_runs;
+static void g6n_sign_axis(int face,float *hx,float *hy);
+
 typedef struct {
     int door_open, door_blocked, door_target;
+    int door_n_open[G6N_DOOR_COUNT], door_n_state[G6N_DOOR_COUNT];
     int ax, ay, health, state, detected;
     int ammo;
     int td2, tside, tdepth;
@@ -186,7 +238,7 @@ static int need_texrows(void) { return !simple_mode && !flat_surfaces; }
 static uint32_t sim_tick = 0;
 static double last_sprite_ms = 0.0;
 static cell reset_block, sector_block, report_block, valid_block, collision_block;
-static cell activate_block, status_block, detail_block, texrows_block;
+static cell activate_block, status_block, detail_block, texrows_block, door_update_block;
 static cell floor_line_block, ceil_line_block, objects_block, objects_on_block;
 static cell alien_collision_block, los_wall_block, los_clear_block;
 static cell render_blocks[2];
@@ -256,9 +308,10 @@ static int portal_smoke;
 static volatile long long audio_trace_request_ns;
 static volatile int audio_trace_id = -1;
 
-#define AUDIO_MAX_VOICES 8
+#define AUDIO_MAX_VOICES 16
 #define AUDIO_TAG_ALIEN 2
-#define AUDIO_TAG_DOOR 1
+#define AUDIO_TAG_DOOR0_OPEN 10
+#define AUDIO_TAG_DOOR0_CLOSE 11
 
 enum {
     SFX_NONE=0, SFX_DOOR_OPEN, SFX_DOOR_CLOSE, SFX_ALIEN, SFX_RIFLE,
@@ -294,7 +347,7 @@ static const struct {
     const char *name;
     float gain;
 } audio_sfx_defs[SFX_COUNT] = {
-    [SFX_DOOR_OPEN]    = {"sfx/door_open.wav",    "door open",    1.00f},
+    [SFX_DOOR_OPEN]    = {"sfx/door_open.wav",    "door open",    1.35f},
     [SFX_DOOR_CLOSE]   = {"sfx/door_close.wav",   "door close",   1.00f},
     [SFX_ALIEN]        = {"sfx/alien_shriek.wav", "alien shriek", 0.90f},
     [SFX_RIFLE]        = {"sfx/rifle_shot.wav",   "rifle shot",   0.60f},
@@ -470,6 +523,7 @@ static void audio_play_at(int id,int x,int y,int px,int py,int tag) {
 /* Event state is main-thread only.  Cooldowns prevent per-frame retriggers. */
 typedef struct {
     int door_motion;
+    int door_prev_state[G6N_DOOR_COUNT];
     int prev_alien_state, prev_alien_detected;
     uint64_t last_alien_ms, last_wall_ms, last_cargo_ms;
     int ammo, have_ammo;
@@ -493,6 +547,14 @@ static int sfx_door_event(int open,int target,int *motion) {
         *motion=desired;
     }
     return event;
+}
+static int sfx_auto_door_event(int i,int state,SfxEventState *s) {
+    int prev=s->door_prev_state[i];
+    if(state==prev) return 0;
+    s->door_prev_state[i]=state;
+    if(state==1) return SFX_DOOR_OPEN;
+    if(state==3) return SFX_DOOR_CLOSE;
+    return 0;
 }
 
 static int sfx_alien_event(int detected,int state,uint64_t now,SfxEventState *s) {
@@ -552,7 +614,27 @@ static void audio_sfx_update(const Status *st,int px,int py,int mask) {
     if(ev && getenv("GLON_AUDIO_TRACE"))
         fprintf(stderr,"audio trace: door event=%d open=%d target=%d player=%d,%d\n",
                 ev,st->door_open,st->door_target,px,py);
-    if(ev) audio_play_at(ev,768,320,px,py,AUDIO_TAG_DOOR);
+    if(ev==SFX_DOOR_OPEN){
+        audio_voice_stop_tag(AUDIO_TAG_DOOR0_CLOSE);
+        audio_play_at(ev,768,320,px,py,AUDIO_TAG_DOOR0_OPEN);
+    }else if(ev==SFX_DOOR_CLOSE){
+        audio_play_at(ev,768,320,px,py,AUDIO_TAG_DOOR0_CLOSE);
+    }
+    for(int i=1;g6n_door_audio && i<G6N_DOOR_COUNT;i++){
+        int ds=st->door_n_state[i];
+        int e2=sfx_auto_door_event(i,ds,&sfx_events);
+        if(!e2) continue;
+        int cx=g6n_doors[i].axis==0?g6n_doors[i].pos:(g6n_doors[i].start+g6n_doors[i].end)/2;
+        int cy=g6n_doors[i].axis==0?(g6n_doors[i].start+g6n_doors[i].end)/2:g6n_doors[i].pos;
+        if(e2==SFX_DOOR_OPEN){
+            audio_voice_stop_tag(200+i);
+            audio_play_at(e2,cx,cy,px,py,100+i);
+        }else if(e2==SFX_DOOR_CLOSE){
+            audio_play_at(e2,cx,cy,px,py,200+i);
+        }
+        if(getenv("GLON_AUDIO_TRACE"))
+            fprintf(stderr,"audio trace: auto door %d event=%d state=%d\n",i,e2,ds);
+    }
     ev=sfx_alien_event(st->detected,st->state,now,&sfx_events);
     if(ev) audio_play_at(ev,st->ax,st->ay,px,py,AUDIO_TAG_ALIEN);
     int moving=(mask&15)!=0;
@@ -1108,6 +1190,51 @@ static void init_runtime(void) {
         M[M1_TASK_TABLE + i * M1_TASK_REC_SIZE + TREC_STATE] = TASK_EMPTY;
 }
 
+static void g6n_install_doors(void) {
+    char src[4096];
+    size_t used=0;
+    const int pad=32;
+    int gx0=g6n_doors[0].axis?g6n_doors[0].start:g6n_doors[0].pos;
+    int gx1=g6n_doors[0].axis?g6n_doors[0].end:g6n_doors[0].pos;
+    int gy0=g6n_doors[0].axis?g6n_doors[0].pos:g6n_doors[0].start;
+    int gy1=g6n_doors[0].axis?g6n_doors[0].pos:g6n_doors[0].end;
+    for(int i=1;i<G6N_DOOR_COUNT;i++){
+        const G6nDoorDef *d=&g6n_doors[i];
+        int x0=d->axis?d->start:d->pos, x1=d->axis?d->end:d->pos;
+        int y0=d->axis?d->pos:d->start, y1=d->axis?d->pos:d->end;
+        if(x0<gx0)gx0=x0; if(x1>gx1)gx1=x1;
+        if(y0<gy0)gy0=y0; if(y1>gy1)gy1=y1;
+    }
+    used += (size_t)snprintf(src+used,sizeof src-used,"[ doom/doors: [ ");
+    for(int i=0;i<G6N_DOOR_COUNT;i++){
+        const G6nDoorDef *d=&g6n_doors[i];
+        int side=g6n_simple_proximity?0:d->side;
+        int corr=g6n_simple_proximity?0:d->corr_depth;
+        int room=g6n_simple_proximity?0:d->room_depth;
+        int edge=g6n_simple_proximity?0:d->edge;
+        used += (size_t)snprintf(src+used,sizeof src-used,
+            "%d %d %d %d %d %d %d %d %d %d %d ",d->axis,d->pos,d->start,d->end,
+            d->prox,d->speed,d->delay,side,corr,room,edge);
+    }
+    used += (size_t)snprintf(src+used,sizeof src-used,
+        "] doom/door-count: %d doom/door-state: [ ",G6N_DOOR_COUNT);
+    for(int i=0;i<G6N_DOOR_COUNT;i++)
+        used += (size_t)snprintf(src+used,sizeof src-used,"%d %d %d ",
+                                 g6n_doors[i].initial,g6n_doors[i].initial,g6n_doors[i].delay);
+    used += (size_t)snprintf(src+used,sizeof src-used,
+        "] doom/doors-auto: %d doom/doors-check: %d doom/doors-los: %d "
+        "doom/doors-broad: %d doom/d-broad: 0 "
+        "doom/doors-gx0: %d doom/doors-gy0: %d doom/doors-gx1: %d doom/doors-gy1: %d",
+        g6n_auto_doors?1:0,g6n_door_check?1:0,g6n_door_los?1:0,
+        g6n_door_broadphase?1:0,gx0-pad,gy0-pad,gx1+pad,gy1+pad);
+    if(g6n_perf_start)
+        used += (size_t)snprintf(src+used,sizeof src-used,
+            " doom/start-x: 1300 doom/start-y: 320 doom/objects-on: 0 doom/alien-state: 5");
+    used += (size_t)snprintf(src+used,sizeof src-used," ]");
+    cell b=parse_source(src,"G6N door configuration");
+    if(!b || run_block(b,"G6N door configuration")!=0) fail("G6N door configuration");
+}
+
 static void load_session(void) {
     char path[4096];
     init_runtime();
@@ -1115,6 +1242,10 @@ static void load_session(void) {
     load_file(path);
     snprintf(path, sizeof path, "%s/experiments/glon-doom/doom.glon", root_dir);
     load_file(path);
+    if(g6n_auto_doors){
+        snprintf(path, sizeof path, "%s/experiments/glon-doom/g6n-auto.glon", root_dir);
+        load_file(path);
+    }
     if (objects_mode) {
         snprintf(path, sizeof path, "%s/experiments/glon-doom/objects.glon", root_dir);
         load_file(path);
@@ -1123,6 +1254,7 @@ static void load_session(void) {
         snprintf(path, sizeof path, "%s/experiments/glon-doom/raw-wall.glon", root_dir);
         load_file(path);
     }
+    g6n_install_doors();
 }
 
 static int normalize_move_mask(int m) {
@@ -1138,6 +1270,13 @@ static void build_blocks(void) {
     report_block = parse_source("[ doom/report ]", "report");
     valid_block = parse_source("[ doom/valid ]", "valid");
     activate_block = parse_source("[ doom/activate ]", "activate");
+    if(g6n_auto_doors){
+        char dsrc[512]; size_t du=0; du+=snprintf(dsrc+du,sizeof dsrc-du,"[ ");
+        for(int i=0;i<G6N_DOOR_COUNT;i++)
+            du+=snprintf(dsrc+du,sizeof dsrc-du,"doom/update-one-door %d ",i);
+        snprintf(dsrc+du,sizeof dsrc-du,"]");
+        door_update_block = parse_source(dsrc, "door update");
+    }
     status_block = parse_source("[ do doom/status-block ]", "status");
     objects_block = parse_source("[ do doom/object-report-block ]", "objects");
     objects_on_block = parse_source("[ doom/objects-on: 1 ]", "objects on");
@@ -1196,6 +1335,7 @@ static int get_state(int *x, int *y, int *a) {
     int v[3];
     if (run_capture(report_block, v, 3, "report") != 0) return -1;
     *x = v[0]; *y = v[1]; *a = v[2]; last_px = *x; last_py = *y;
+    g6n_cache_px = *x; g6n_cache_py = *y;
     return 0;
 }
 static int get_sector(int *floor_c, int *ceil_c) {
@@ -1210,11 +1350,11 @@ static int get_valid(void) {
     return v;
 }
 static int get_status(Status *st) {
-    int v[49];
+    int v[49 + G6N_DOOR_COUNT];
 #ifdef DOOM_S1_PROFILE
     prof_begin();
 #endif
-    int grc = run_capture(status_block, v, 49, "status");
+    int grc = run_capture(status_block, v, 49 + G6N_DOOR_COUNT, "status");
 #ifdef DOOM_S1_PROFILE
     prof_collect(&prof_status);
 #endif
@@ -1226,6 +1366,14 @@ static int get_status(Status *st) {
     st->top = v[14]; st->bot = v[15]; st->light = v[16]; st->ammo = v[17];
     st->player_hit = v[18]; st->phase = v[19];
     st->jump_z = v[20];
+    g6n_cache_ax=st->ax; g6n_cache_ay=st->ay; g6n_cache_astate=st->state;
+    for (int i = 0; i < G6N_DOOR_COUNT; i++) {
+        int q = v[49+i], o = q/128, t = q%128;
+        st->door_n_open[i] = o;
+        st->door_n_state[i] = t==64 ? (o==64?2:1) : (o==0?0:3);
+        g6n_cache_door_state[i]=st->door_n_state[i];
+    }
+    g6n_cache_valid=1;
     for (int i = 0; i < 3; i++) {
         st->s_x[i] = v[21+i*5]; st->s_y[i] = v[22+i*5];
         st->s_h[i] = v[23+i*5]; st->s_state[i] = v[24+i*5];
@@ -1366,6 +1514,38 @@ static int ensure_fire_block(void) {
     fire_tick_blocks[look_slope] = parse_source(src, "fire tick");
     return fire_tick_blocks[look_slope] ? 0 : -1;
 }
+static int g6n_zone_contains_c(const G6nDoorDef *d,int x,int y) {
+    const int margin=8;
+    int side=g6n_simple_proximity?0:d->side;
+    if(side==0){
+        int cx=d->axis==0?d->pos:(d->start+d->end)/2;
+        int cy=d->axis==0?(d->start+d->end)/2:d->pos;
+        int dx=x-cx, dy=y-cy, r=d->prox+margin;
+        return dx*dx+dy*dy <= r*r;
+    }
+    int x0=d->start-d->edge-margin, x1=d->end+d->edge+margin;
+    if(x<x0 || x>x1) return 0;
+    int y0,y1;
+    if(side<0){
+        y0=d->pos-d->room_depth-margin;
+        y1=d->pos+d->corr_depth+margin;
+    }else{
+        y0=d->pos-d->corr_depth-margin;
+        y1=d->pos+d->room_depth+margin;
+    }
+    return y>=y0 && y<=y1;
+}
+static int g6n_controller_needed(void) {
+    if(!g6n_cache_valid) return 1;
+    for(int i=0;i<G6N_DOOR_COUNT;i++)
+        if(g6n_cache_door_state[i]!=0) return 1;
+    for(int i=0;i<G6N_DOOR_COUNT;i++){
+        if(g6n_zone_contains_c(&g6n_doors[i],g6n_cache_px,g6n_cache_py)) return 1;
+        if(g6n_cache_astate<4 && g6n_zone_contains_c(&g6n_doors[i],g6n_cache_ax,g6n_cache_ay)) return 1;
+    }
+    return 0;
+}
+
 static int tick(int mask) {
     if (objects_mode && !gl_active && !(mask&FIRE_MASK)) mask &= 15;
     int fire = (mask & FIRE_MASK) != 0;
@@ -1378,7 +1558,14 @@ static int tick(int mask) {
 #ifdef DOOM_S1_PROFILE
     prof_begin();
 #endif
-    int rc = run_block(fire ? fire_tick_blocks[look_slope] : tick_blocks[normalize_move_mask(mask & 63)], fire ? "fire tick" : "tick");
+    int rc = 0;
+    if(g6n_auto_doors && !fire && door_update_block &&
+       (!g6n_broadphase || g6n_controller_needed())){
+        g6n_controller_runs++;
+        rc = run_block(door_update_block, "door update");
+    }
+    if(rc == 0)
+        rc = run_block(fire ? fire_tick_blocks[look_slope] : tick_blocks[normalize_move_mask(mask & 63)], fire ? "fire tick" : "tick");
 #ifdef DOOM_S1_PROFILE
     prof_collect(&prof_tick);
 #endif
@@ -1455,6 +1642,22 @@ static int open_door_near(void) {
     if (approach_closed_door() != 0) return -1;
     if (run_block(activate_block, "activate") != 0) return -1;
     return run_ticks(0, 12);
+}
+
+static int g6n_force_door(int i,int open,int state,int timer) {
+    char src[320];
+    int target=(state==1||state==2)?64:0;
+    if(i==0)
+        snprintf(src,sizeof src,
+          "[ doom/door-open: %d doom/door-target: %d doom/bset doom/door-state 2 %d ]",
+          open,target,timer);
+    else
+        snprintf(src,sizeof src,
+          "[ doom/bset doom/door-state * %d 3 %d "
+          "doom/bset doom/door-state + * %d 3 1 %d "
+          "doom/bset doom/door-state + * %d 3 2 %d ]",
+          i,open,i,target,i,timer);
+    return run_block(parse_source(src,"G6N force door"),"G6N force door");
 }
 
 static int self_test(void) {
@@ -1540,8 +1743,9 @@ static int self_test(void) {
     /* Preserved G5a corridor traversal, now through the open door.  Keep the
      * living alien out of the traversal lane so this remains a geometry test. */
     if (open_door_near() != 0 || run_block(traversal_clear,"traversal clear") != 0) return 2;
+    if (g6n_force_door(G6N_DOOR_MAIN_ACCESS,64,2,90) != 0) return 2;
     run_ticks(1, 100); get_state(&x, &y, &a);
-    fails += expect_near("corridor end", x, 1256, 8);
+    fails += expect_eq("east corridor enters forward spine", x > 1280, 1);
     if (open_door_near() != 0 || run_block(traversal_clear,"traversal clear") != 0) return 2;
     run_ticks(1, 60); run_ticks(16, 64); run_ticks(1, 100);
     get_state(&x, &y, &a);
@@ -3419,7 +3623,7 @@ static int collision_probe_test(void) {
     }
     fails += expect_eq("alien clear space",aprobes[10],0);
     cell lw=parse_source("[ doom/px: 320 doom/py: 440 doom/door-blocked: 0 doom/los 1200 440 print doom/occluded ]","wall los");
-    cell lc=parse_source("[ doom/px: 320 doom/py: 320 doom/door-blocked: 0 doom/los 1120 320 print doom/occluded ]","clear los");
+    cell lc=parse_source("[ doom/px: 320 doom/py: 320 doom/door-open: 64 doom/door-target: 64 doom/door-blocked: 0 doom/los 1120 320 print doom/occluded ]","clear los");
     int los=-1;
     if(run_capture(lw,&los,1,"wall los")!=0) return 2;
     fails += expect_eq("alien wall occlusion",los,1);
@@ -3469,9 +3673,9 @@ static int g6l_traversal_test(void) {
       "traversal clear");
     if(clear && run_block(clear,"traversal clear")!=0) return 2;
     int x=0,y=0,a=0;
-    if(run_ticks(1,100)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    if(run_ticks(1,62)!=0 || get_state(&x,&y,&a)!=0) return 2;
     printf("g6l traversal east corridor: %d,%d angle=%d\n",x,y,a);
-    fails += expect_eq("traversal reaches east corridor",x>1200,1);
+    fails += expect_eq("traversal reaches east corridor",x>1200 && x<1280,1);
     if(run_ticks(16,64)!=0 || run_ticks(1,55)!=0 || get_state(&x,&y,&a)!=0) return 2;
     printf("g6l traversal north corridor: %d,%d angle=%d\n",x,y,a);
     fails += expect_eq("traversal reaches north corridor",y>700,1);
@@ -3488,6 +3692,430 @@ static int g6l_traversal_test(void) {
     fails += expect_eq("traversal returns to engineering room",y<640,1);
     fails += expect_eq("traversal return valid",get_valid(),1);
     printf("g6l-traversal-test: %s\n",fails?"FAILED":"PASSED");
+    return fails?1:0;
+}
+
+
+static int g6m_station_test(void) {
+    int fails=0;
+    load_session(); build_blocks();
+    if(reset()!=0) return 2;
+    for(int i=0;i<G6N_DOOR_COUNT;i++)
+        if(g6n_force_door(i,64,2,90)!=0) return 2;
+    const char *src =
+        "[ "
+        "doom/hit: 0 doom/check-all 1280 320 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1280 240 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1600 320 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1400 224 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1568 224 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1568 0 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1376 0 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1568 -192 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1952 224 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1952 0 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1760 0 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 2144 0 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1568 416 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1568 600 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1568 832 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1952 416 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1952 600 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1760 600 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 2144 600 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 2144 320 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 2400 320 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 2400 64 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 2400 576 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 2784 320 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1050 760 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 656 760 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1400 416 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 2100 224 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1952 -192 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 2140 320 400 print doom/hit "
+        "doom/hit: 0 doom/check-all 1760 320 400 print doom/hit "
+        "]";
+    int expected[31]={0,1,0,1,0,0,1,1,0,0,1,1,0,0,1,0,0,1,1,0,0,1,1,1,0,0,1,1,1,0,0};
+    cell b=parse_source(src,"G6M station collision probes");
+    int got[31];
+    if(run_capture(b,got,31,"G6M station collision probes")!=0) return 2;
+    const char *names[31]={
+        "forward entry open","forward entry north return","central corridor clear",
+        "central north wall","communications portal","communications clear",
+        "communications west wall","communications north wall","crew portal",
+        "crew clear","comms/crew partition","crew east wall","medical portal",
+        "medical clear","medical south wall","engineering-control portal",
+        "engineering-control clear","medical/control partition","control east wall",
+        "bridge entry open","bridge clear","bridge north wall","bridge south wall",
+        "bridge forward wall","G6L west hall still clear","G6L south room still clear",
+        "central south wall","crew south return","crew north wall","bridge threshold clear","corridor west of crew"};
+    for(int i=0;i<31;i++) fails+=expect_eq(names[i],got[i],expected[i]);
+    printf("g6m-station-test: %s\n",fails?"FAILED":"PASSED");
+    return fails?1:0;
+}
+
+static int g6m_face(int angle) {
+    char src[96];
+    snprintf(src,sizeof src,"[ doom/angle: %d doom/aim ]",angle);
+    return run_block(parse_source(src,"G6M traversal face"),"G6M traversal face");
+}
+static int g6m_run_ticks_clear(int mask,int n) {
+    for(int i=0;i<n;i++){
+        if(scuttler_clear_block &&
+           run_block(scuttler_clear_block,"G6M scuttler clear")!=0) return -1;
+        if(tick(mask)!=0) return -1;
+        if(scuttler_clear_block &&
+           run_block(scuttler_clear_block,"G6M scuttler clear")!=0) return -1;
+    }
+    return 0;
+}
+static int g6m_traversal_test(void) {
+    int fails=0;
+    combat_minimal=1;
+    isolate_scuttlers=1;
+    load_session(); build_blocks();
+    if(open_door_near()!=0) return 2;
+    for(int i=G6N_DOOR_MAIN_ACCESS;i<G6N_DOOR_COUNT;i++)
+        if(g6n_force_door(i,64,2,90)!=0) return 2;
+    cell clear=parse_source(
+      "[ doom/objects-on: 0 doom/alien-y: 500 doom/alien-health: 0 doom/alien-state: 5 ]",
+      "G6M traversal clear");
+    if(clear && run_block(clear,"G6M traversal clear")!=0) return 2;
+    int x=0,y=0,a=0;
+    if(g6m_face(0)!=0 || g6m_run_ticks_clear(1,70)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    printf("g6m traversal central corridor: %d,%d angle=%d\n",x,y,a);
+    fails += expect_eq("central corridor reached",x>1280,1);
+    fails += expect_eq("central corridor valid",get_valid(),1);
+    if(g6m_run_ticks_clear(1,130)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    printf("g6m traversal bridge: %d,%d angle=%d\n",x,y,a);
+    fails += expect_eq("bridge reached",x>2200,1);
+    fails += expect_eq("bridge valid",get_valid(),1);
+    if(g6m_face(128)!=0 || g6m_run_ticks_clear(1,97)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    printf("g6m traversal back in central corridor: %d,%d angle=%d\n",x,y,a);
+    fails += expect_eq("back in central corridor",x>1400 && x<1700,1);
+    if(g6m_face(192)!=0 || g6m_run_ticks_clear(1,60)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    printf("g6m traversal communications: %d,%d angle=%d\n",x,y,a);
+    fails += expect_eq("communications entered",y<0,1);
+    fails += expect_eq("communications valid",get_valid(),1);
+    if(g6m_face(64)!=0 || g6m_run_ticks_clear(1,60)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    if(g6m_face(0)!=0 || g6m_run_ticks_clear(1,48)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    if(g6m_face(192)!=0 || g6m_run_ticks_clear(1,60)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    printf("g6m traversal crew quarters: %d,%d angle=%d\n",x,y,a);
+    fails += expect_eq("crew quarters entered",y<0,1);
+    fails += expect_eq("crew quarters valid",get_valid(),1);
+    if(g6m_face(64)!=0 || g6m_run_ticks_clear(1,60)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    if(g6m_face(128)!=0 || g6m_run_ticks_clear(1,48)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    if(g6m_face(64)!=0 || g6m_run_ticks_clear(1,60)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    printf("g6m traversal medical bay: %d,%d angle=%d\n",x,y,a);
+    fails += expect_eq("medical bay entered",y>600,1);
+    fails += expect_eq("medical bay valid",get_valid(),1);
+    if(g6m_face(192)!=0 || g6m_run_ticks_clear(1,60)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    if(g6m_face(0)!=0 || g6m_run_ticks_clear(1,48)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    if(g6m_face(64)!=0 || g6m_run_ticks_clear(1,36)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    printf("g6m traversal engineering control: %d,%d angle=%d\n",x,y,a);
+    fails += expect_eq("engineering control entered",y>600,1);
+    fails += expect_eq("engineering control valid",get_valid(),1);
+    if(g6m_face(192)!=0 || g6m_run_ticks_clear(1,36)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    if(g6m_face(128)!=0 || g6m_run_ticks_clear(1,170)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    printf("g6m traversal engineering room: %d,%d angle=%d\n",x,y,a);
+    fails += expect_eq("engineering room reached",x<768,1);
+    fails += expect_eq("engineering room valid",get_valid(),1);
+    if(g6m_run_ticks_clear(1,34)!=0 || get_state(&x,&y,&a)!=0) return 2;
+    printf("g6m traversal original spawn: %d,%d angle=%d\n",x,y,a);
+    fails += expect_near("original spawn reached",x,320,16);
+    fails += expect_eq("spawn valid",get_valid(),1);
+    printf("g6m-traversal-test: %s\n",fails?"FAILED":"PASSED");
+    return fails?1:0;
+}
+
+static int g6n_quiet_actors(void) {
+    static cell b=0;
+    if(!b) b=parse_source(
+      "[ doom/objects-on: 0 "
+      " doom/alien-x: 0 doom/alien-y: 0 doom/alien-health: 0 doom/alien-state: 5 doom/alien-detected: 0 "
+      " doom/s0-x: 0 doom/s0-y: 0 doom/s0-state: 6 doom/s0-timer: 0 "
+      " doom/s1-x: 0 doom/s1-y: 0 doom/s1-state: 6 doom/s1-timer: 0 "
+      " doom/s2-x: 0 doom/s2-y: 0 doom/s2-state: 6 doom/s2-timer: 0 doom/s-vis: 0 "
+      " doom/s0-confine: 0 doom/s1-confine: 0 doom/s2-confine: 0 "
+      " doom/ax: 4 doom/ay: 0 doom/bx: 0 doom/by: 0 "
+      " doom/dt: 4 doom/dvis: 0 doom/trad: 0 doom/trvalid: 0 "
+      " doom/loy: 4 doom/hiy: 0 doom/e2sy: 0 doom/focal-h: 0 ]",
+      "G6N quiet actors");
+    return run_block(b,"G6N quiet actors");
+}
+static int g6n_set_player(int px,int py,int angle) {
+    char src[160];
+    snprintf(src,sizeof src,"[ doom/px: %d doom/py: %d doom/angle: %d doom/aim ]",px,py,angle);
+    return run_block(parse_source(src,"G6N player"),"G6N player");
+}
+static int g6n_set_alien(int ax,int ay,int state,int health) {
+    char src[192];
+    snprintf(src,sizeof src,
+      "[ doom/alien-x: %d doom/alien-y: %d doom/alien-state: %d doom/alien-health: %d doom/alien-detected: 1 ]",
+      ax,ay,state,health);
+    return run_block(parse_source(src,"G6N alien"),"G6N alien");
+}
+static int g6n_tick_n(int n) {
+    for(int i=0;i<n;i++) if(tick(0)!=0) return -1;
+    return 0;
+}
+
+static int g6n_perf_test(void) {
+    g6n_perf_start=1;
+    load_session(); build_blocks();
+    reset();
+    Status st0; int qx=0,qy=0,qa=0;
+    if(get_status(&st0)!=0 || get_state(&qx,&qy,&qa)!=0) return 2;
+    double ctrl_ms=0.0;
+    if(g6n_auto_doors && door_update_block){
+        for(int i=0;i<20;i++) if(run_block(door_update_block,"perf warm door")!=0) return 2;
+        int64_t t0=now_ns();
+        for(int i=0;i<500;i++) if(run_block(door_update_block,"perf door")!=0) return 2;
+        int64_t t1=now_ns();
+        ctrl_ms=(double)(t1-t0)/1e6/500.0;
+    }
+    g6n_controller_runs=0;
+    int64_t t0=now_ns();
+    for(int i=0;i<300;i++) if(tick(0)!=0) return 2;
+    int64_t t1=now_ns();
+    double tick_ms=(double)(t1-t0)/1e6/300.0;
+    Status st; if(get_status(&st)!=0) return 2;
+    if(g6n_broadphase && g6n_auto_doors){
+        int cx=0,cy=0,ca=0;
+        if(get_state(&cx,&cy,&ca)!=0 || get_status(&st)!=0) return 2;
+    }
+    memset(&sfx_events,0,sizeof sfx_events);
+    int64_t t2=now_ns();
+    for(int i=0;i<1000;i++) audio_sfx_update(&st,1700,320,0);
+    int64_t t3=now_ns();
+    double audio_ms=(double)(t3-t2)/1e6/1000.0;
+    reset();
+    int startx=0,starty=0,starta=0; if(get_state(&startx,&starty,&starta)!=0) return 2;
+    int sx=startx,sy=starty,sa=starta;
+    int64_t t4=now_ns();
+    for(int i=0;i<100;i++){
+        if(tick(1)!=0) return 2;
+        if(get_state(&sx,&sy,&sa)!=0 || get_status(&st)!=0) return 2;
+    }
+    int64_t t5=now_ns();
+    int ex=0,ey=0,ea=0; if(get_state(&ex,&ey,&ea)!=0) return 2;
+    int dist=ex-startx;
+    double walk_ms=(double)(t5-t4)/1e6;
+    double ups=walk_ms>0.0?dist*1000.0/walk_ms:0.0;
+    printf("g6n-perf mode=%s broadphase=%d door_bp=%d coll=%d check=%d los=%d render=%d audio=%d walls=%d controller_ms=%.4f tick_ms=%.4f audio_ms=%.4f walk_ms=%.2f distance=%d units_per_sec=%.1f\n",
+           g6n_simple_proximity?"g6n":(g6n_auto_doors?"g6n1":"manual"),g6n_broadphase,g6n_door_broadphase,
+           g6n_door_collision,g6n_door_check,g6n_door_los,g6n_door_render,g6n_door_audio,g6n_single_sided_walls,
+           ctrl_ms,tick_ms,audio_ms,walk_ms,dist,ups);
+    fprintf(stderr,"g6n-perf controller_runs=%d needed=%d\n",g6n_controller_runs,g6n_controller_needed());
+    return 0;
+}
+
+static int g6n_orientation_test(void) {
+    int fails=0;
+    float hx,hy;
+    g6n_sign_axis(0,&hx,&hy); fails+=expect_eq("sign N axis x",(int)hx,1); fails+=expect_eq("sign N axis y",(int)hy,0);
+    g6n_sign_axis(1,&hx,&hy); fails+=expect_eq("sign S axis x",(int)hx,-1); fails+=expect_eq("sign S axis y",(int)hy,0);
+    g6n_sign_axis(2,&hx,&hy); fails+=expect_eq("sign W axis x",(int)hx,0); fails+=expect_eq("sign W axis y",(int)hy,-1);
+    g6n_sign_axis(3,&hx,&hy); fails+=expect_eq("sign E axis x",(int)hx,0); fails+=expect_eq("sign E axis y",(int)hy,1);
+    printf("g6n-orientation-test: %s\n",fails?"FAILED":"PASSED");
+    return fails?1:0;
+}
+
+
+static int g6n_audio_test(void) {
+    int fails=0;
+    if(audio_start()!=0) return 2;
+    fails += expect_eq("door open asset loaded",
+                       audio_clips[SFX_DOOR_OPEN].samples!=NULL &&
+                       audio_clips[SFX_DOOR_OPEN].frames>0,1);
+    fails += expect_eq("door close asset loaded",
+                       audio_clips[SFX_DOOR_CLOSE].samples!=NULL &&
+                       audio_clips[SFX_DOOR_CLOSE].frames>0,1);
+
+    SfxEventState ev; memset(&ev,0,sizeof ev);
+    fails += expect_eq("auto door open event",sfx_auto_door_event(2,1,&ev),SFX_DOOR_OPEN);
+    fails += expect_eq("auto door open no retrigger",sfx_auto_door_event(2,1,&ev),0);
+    fails += expect_eq("auto door fully open no event",sfx_auto_door_event(2,2,&ev),0);
+    fails += expect_eq("auto door close event",sfx_auto_door_event(2,3,&ev),SFX_DOOR_CLOSE);
+    fails += expect_eq("auto door close no retrigger",sfx_auto_door_event(2,3,&ev),0);
+    fails += expect_eq("auto door reversal event",sfx_auto_door_event(2,1,&ev),SFX_DOOR_OPEN);
+
+    memset(&sfx_events,0,sizeof sfx_events);
+    memset(audio_voices,0,sizeof audio_voices);
+    Status st; memset(&st,0,sizeof st);
+    st.door_n_state[G6N_DOOR_BRIDGE]=1;
+    audio_sfx_update(&st,2000,320,0);
+    fails += expect_eq("auto door opening voice",voice_active_id(SFX_DOOR_OPEN),1);
+    st.door_n_state[G6N_DOOR_BRIDGE]=2;
+    audio_sfx_update(&st,2000,320,0);
+    fails += expect_eq("auto door open voice not retriggered",voice_active_id(SFX_DOOR_OPEN),1);
+    st.door_n_state[G6N_DOOR_BRIDGE]=3;
+    audio_sfx_update(&st,2000,320,0);
+    fails += expect_eq("auto door closing voice",voice_active_id(SFX_DOOR_CLOSE),1);
+    fails += expect_eq("opening hiss survives closing start",voice_active_id(SFX_DOOR_OPEN),1);
+
+    audio_stop();
+    SDL_Quit();
+    printf("g6n-audio-test: %s\n",fails?"FAILED":"PASSED");
+    return fails?1:0;
+}
+
+static int g6n_door_test(void) {
+    int fails=0;
+    Status st;
+    g6n_auto_doors=1;
+    combat_minimal=1;
+    isolate_scuttlers=1;
+    load_session(); build_blocks();
+    if(reset()!=0 || g6n_quiet_actors()!=0) return 2;
+    if(get_status(&st)!=0) return 2;
+
+    int all_closed=1;
+    for(int i=0;i<G6N_DOOR_COUNT;i++)
+        if(st.door_n_open[i]!=0 || st.door_n_state[i]!=0) all_closed=0;
+    fails+=expect_eq("all doors initially closed",all_closed,1);
+
+    /* Corridor pass-by: the player walks down the centre lane; side-room
+     * doors must not open merely because the player is alongside them. */
+    if(reset()!=0 || g6n_quiet_actors()!=0) return 2;
+    if(g6n_set_player(1300,320,0)!=0 || run_ticks(1,100)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("pass-by comms closed",st.door_n_open[G6N_DOOR_COMMS],0);
+    fails+=expect_eq("pass-by crew closed",st.door_n_open[G6N_DOOR_CREW],0);
+    fails+=expect_eq("pass-by medical closed",st.door_n_open[G6N_DOOR_MED],0);
+    fails+=expect_eq("pass-by eng control closed",st.door_n_open[G6N_DOOR_ENG_CONTROL],0);
+
+    /* Intentional approach from the corridor. */
+    if(reset()!=0 || g6n_quiet_actors()!=0) return 2;
+    if(g6n_set_player(1568,290,0)!=0 || g6n_tick_n(2)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("intentional comms approach opens",st.door_n_open[G6N_DOOR_COMMS]>0,1);
+    fails+=expect_eq("intentional comms state opening",st.door_n_state[G6N_DOOR_COMMS],1);
+    fails+=expect_eq("comms approach leaves crew closed",st.door_n_open[G6N_DOOR_CREW],0);
+    fails+=expect_eq("comms approach leaves medical closed",st.door_n_open[G6N_DOOR_MED],0);
+    fails+=expect_eq("comms approach leaves control closed",st.door_n_open[G6N_DOOR_ENG_CONTROL],0);
+
+    /* Entry from inside the room keeps the door open; exit lets it close. */
+    if(reset()!=0 || g6n_quiet_actors()!=0) return 2;
+    if(g6n_set_player(1568,100,0)!=0 || g6n_tick_n(20)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("comms opens from inside",st.door_n_open[G6N_DOOR_COMMS],64);
+    if(g6n_set_player(1568,320,0)!=0 || g6n_tick_n(120)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("comms closes after exit",st.door_n_open[G6N_DOOR_COMMS],0);
+
+    /* Main Alien can still trigger a side-room door. */
+    if(reset()!=0 || g6n_quiet_actors()!=0) return 2;
+    if(g6n_set_player(1200,320,0)!=0 || g6n_set_alien(1568,290,1,100)!=0) return 2;
+    if(g6n_tick_n(20)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("alien triggers side-room comms",st.door_n_open[G6N_DOOR_COMMS]>0,1);
+    fails+=expect_eq("alien side trigger leaves crew closed",st.door_n_open[G6N_DOOR_CREW],0);
+    fails+=expect_eq("alien side trigger leaves medical closed",st.door_n_open[G6N_DOOR_MED],0);
+
+    /* Bridge door: proximity, progressive opening, full open. */
+    if(reset()!=0 || g6n_quiet_actors()!=0) return 2;
+    if(g6n_set_player(2000,320,0)!=0 || g6n_tick_n(2)!=0 || get_status(&st)!=0) return 2;
+    int b_open=st.door_n_open[G6N_DOOR_BRIDGE];
+    fails+=expect_eq("bridge proximity starts opening",st.door_n_state[G6N_DOOR_BRIDGE],1);
+    fails+=expect_eq("bridge door has begun",b_open>0,1);
+    fails+=expect_eq("comms remains independent",st.door_n_open[G6N_DOOR_COMMS],0);
+    if(g6n_tick_n(4)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("bridge opening progresses",st.door_n_open[G6N_DOOR_BRIDGE]>b_open,1);
+    if(g6n_tick_n(20)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("bridge fully open",st.door_n_open[G6N_DOOR_BRIDGE],64);
+    fails+=expect_eq("bridge open state",st.door_n_state[G6N_DOOR_BRIDGE],2);
+
+    /* Complete traversal through the open door. */
+    if(g6n_set_player(2000,320,0)!=0 || run_ticks(1,30)!=0) return 2;
+    { int px,py,pa; if(get_state(&px,&py,&pa)!=0) return 2;
+      printf("G6N bridge pass x=%d y=%d state=%d open=%d\n",px,py,st.door_n_state[G6N_DOOR_BRIDGE],st.door_n_open[G6N_DOOR_BRIDGE]);
+      fails+=expect_eq("player passes bridge door",px>2200,1); }
+
+    /* Closing after the player departs. */
+    if(g6n_set_player(1700,320,0)!=0 || g6n_tick_n(120)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("bridge closes after delay",st.door_n_open[G6N_DOOR_BRIDGE],0);
+    fails+=expect_eq("bridge returns closed",st.door_n_state[G6N_DOOR_BRIDGE],0);
+
+    /* Reopen during closing. */
+    if(g6n_set_player(2000,320,0)!=0 || g6n_tick_n(20)!=0) return 2;
+    if(g6n_set_player(1700,320,0)!=0 || g6n_tick_n(100)!=0 || get_status(&st)!=0) return 2;
+    int closing_open=st.door_n_open[G6N_DOOR_BRIDGE];
+    fails+=expect_eq("bridge is closing",st.door_n_state[G6N_DOOR_BRIDGE],3);
+    fails+=expect_eq("bridge closing leaves gap",closing_open>0,1);
+    if(g6n_set_player(2000,320,0)!=0 || g6n_tick_n(2)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("bridge reopens during closing",st.door_n_state[G6N_DOOR_BRIDGE],1);
+    fails+=expect_eq("reopen increases gap",st.door_n_open[G6N_DOOR_BRIDGE]>closing_open,1);
+
+    /* Obstruction: an actor in the doorway reverses closing. */
+    if(g6n_set_player(1700,320,0)!=0 || g6n_tick_n(100)!=0 || get_status(&st)!=0) return 2;
+    int obstruction_open=st.door_n_open[G6N_DOOR_BRIDGE];
+    if(g6n_set_player(2144,320,0)!=0 || g6n_tick_n(3)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("door does not close through player",st.door_n_state[G6N_DOOR_BRIDGE]!=3,1);
+    fails+=expect_eq("obstructed door keeps gap",st.door_n_open[G6N_DOOR_BRIDGE]>=obstruction_open,1);
+
+    /* Collision/LOS: closed bridge, partial bridge, open bridge. */
+    if(reset()!=0 || g6n_quiet_actors()!=0) return 2;
+    cell closed_probe=parse_source(
+      "[ doom/hit: 0 doom/check-all 2144 320 400 print doom/hit "
+      "doom/px: 2000 doom/py: 320 doom/los 2300 320 print doom/occluded ]",
+      "G6N closed bridge");
+    int cp[2]; if(run_capture(closed_probe,cp,2,"G6N closed bridge")!=0) return 2;
+    fails+=expect_eq("closed bridge blocks movement",cp[0],1);
+    fails+=expect_eq("closed bridge blocks LOS",cp[1],1);
+    if(g6n_force_door(G6N_DOOR_BRIDGE,32,1,90)!=0) return 2;
+    cell partial_probe=parse_source(
+      "[ doom/hit: 0 doom/check-all 2144 320 400 print doom/hit "
+      "doom/hit: 0 doom/check-all 2144 250 400 print doom/hit "
+      "doom/px: 2000 doom/py: 320 doom/los 2300 320 print doom/occluded "
+      "doom/px: 2000 doom/py: 250 doom/los 2300 250 print doom/occluded ]",
+      "G6N partial bridge");
+    int pp[4]; if(run_capture(partial_probe,pp,4,"G6N partial bridge")!=0) return 2;
+    fails+=expect_eq("partial bridge centre gap clear",pp[0],0);
+    fails+=expect_eq("partial bridge leaf solid",pp[1],1);
+    fails+=expect_eq("partial bridge centre LOS clear",pp[2],0);
+    fails+=expect_eq("partial bridge leaf LOS blocked",pp[3],1);
+    if(g6n_force_door(G6N_DOOR_BRIDGE,64,2,90)!=0) return 2;
+    cell open_probe=parse_source(
+      "[ doom/hit: 0 doom/check-all 2144 320 400 print doom/hit "
+      "doom/px: 2000 doom/py: 320 doom/los 2300 320 print doom/occluded ]",
+      "G6N open bridge");
+    int op[2]; if(run_capture(open_probe,op,2,"G6N open bridge")!=0) return 2;
+    fails+=expect_eq("open bridge permits movement",op[0],0);
+    fails+=expect_eq("open bridge permits LOS",op[1],0);
+
+    /* Existing engineering door also opens automatically. */
+    if(reset()!=0 || g6n_quiet_actors()!=0) return 2;
+    if(g6n_set_player(620,320,0)!=0 || g6n_tick_n(20)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("engineering door auto opens",st.door_n_open[G6N_DOOR_ENGINEERING]>0,1);
+    if(g6n_set_player(320,320,0)!=0 || g6n_tick_n(120)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("engineering door auto closes",st.door_n_open[G6N_DOOR_ENGINEERING],0);
+
+    /* Main Alien can trigger and pass through the bridge door. */
+    if(reset()!=0 || g6n_quiet_actors()!=0) return 2;
+    if(g6n_set_player(2400,320,0)!=0 || g6n_set_alien(2000,320,1,100)!=0) return 2;
+    if(g6n_tick_n(20)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("alien triggers bridge door",st.door_n_open[G6N_DOOR_BRIDGE]>0,1);
+    if(g6n_tick_n(120)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("alien passes open bridge door",st.ax>2144,1);
+
+    /* Hatchling remains room-local even with the engineering door open. */
+    if(reset()!=0 || g6n_quiet_actors()!=0) return 2;
+    cell scut=parse_source(
+      "[ doom/s0-x: 700 doom/s0-y: 320 doom/s0-state: 1 doom/s0-h: 50 doom/s0-timer: 16 doom/s0-confine: 1 ]",
+      "G6N hatchling");
+    if(run_block(scut,"G6N hatchling")!=0) return 2;
+    if(g6n_set_player(900,320,0)!=0 || g6n_tick_n(120)!=0 || get_status(&st)!=0) return 2;
+    fails+=expect_eq("engineering door open for player",st.door_n_open[G6N_DOOR_ENGINEERING]>0,1);
+    fails+=expect_eq("hatchling stays in engineering",st.s_x[0]<768,1);
+
+    /* Repeated open/close cycles do not accumulate state. */
+    if(reset()!=0 || g6n_quiet_actors()!=0) return 2;
+    for(int c=0;c<3;c++){
+        if(g6n_set_player(2000,320,0)!=0 || g6n_tick_n(20)!=0 || get_status(&st)!=0) return 2;
+        if(st.door_n_open[G6N_DOOR_BRIDGE]!=64) { fails++; printf("FAIL cycle %d open=%d\n",c,st.door_n_open[G6N_DOOR_BRIDGE]); }
+        if(g6n_set_player(1700,320,0)!=0 || g6n_tick_n(120)!=0 || get_status(&st)!=0) return 2;
+        if(st.door_n_open[G6N_DOOR_BRIDGE]!=0 || st.door_n_state[G6N_DOOR_BRIDGE]!=0) { fails++; printf("FAIL cycle %d close=%d/%d\n",c,st.door_n_open[G6N_DOOR_BRIDGE],st.door_n_state[G6N_DOOR_BRIDGE]); }
+    }
+    if(fails==0) printf("PASS repeated bridge door cycles\n");
+
+    printf("g6n-door-test: %s\n",fails?"FAILED":"PASSED");
     return fails?1:0;
 }
 
@@ -3732,15 +4360,10 @@ static int multi_scene(int px,int py,int angle,int ax,int ay,int astate,int door
                        int s2x,int s2y,int s2state,int s2timer) {
     reset();
     if(disable_cocoons()!=0) return -1;
-    char src[1024];
+    char src[512];
     snprintf(src,sizeof src,
-      "[ doom/px: %d doom/py: %d doom/angle: %d doom/aim "
-      "doom/door-open: %d doom/door-target: %d doom/door-blocked: %d "
-      "doom/alien-x: %d doom/alien-y: %d doom/alien-health: 100 "
-      "doom/alien-state: %d doom/alien-detected: 0 "
-      "doom/s0-x: %d doom/s0-y: %d doom/s0-h: 50 doom/s0-state: %d doom/s0-timer: %d "
-      "doom/s1-x: %d doom/s1-y: %d doom/s1-h: 50 doom/s1-state: %d doom/s1-timer: %d "
-      "doom/s2-x: %d doom/s2-y: %d doom/s2-h: 50 doom/s2-state: %d doom/s2-timer: %d doom/s-vis: 7 ]",
+      "[ doom/set-scene-a %d %d %d %d %d %d %d %d %d "
+      "doom/set-scene-b %d %d %d %d %d %d %d %d %d %d %d %d ]",
       px,py,angle,door?0:64,door?0:64,door?1:0,ax,ay,astate,
       s0x,s0y,s0state,s0timer,s1x,s1y,s1state,s1timer,s2x,s2y,s2state,s2timer);
     cell b=parse_source(src,"multi scene");
@@ -4452,13 +5075,30 @@ static int objects_test(void) {
  * frame; the GPU performs projection/clipping/raster/depth/texture sampling.
  */
 typedef struct { int x1,y1,x2,y2,mat; } GlWall;
-static const GlWall gl_walls[17] = {
+#define WORLD_X0 128.0f
+#define WORLD_Y0 (-192.0f)
+#define WORLD_X1 2784.0f
+#define WORLD_Y1 1024.0f
+/* G6M construction kit wall table. Materials 0..3 are the accepted G6k/G6L
+ * set; 4 is recessed panel artwork and 5 is the heavier bulkhead artwork. */
+static const GlWall gl_walls[] = {
     {128,128,768,128,1},{768,128,768,256,1},{768,256,1280,256,2},
-    {1280,256,1280,384,3},{1280,384,1280,1024,3},{1280,1024,1152,1024,3},
+    {1280,384,1280,1024,3},{1280,1024,1152,1024,3},
     {1152,1024,1152,864,3},{1152,704,1152,384,3},{1152,384,768,384,2},
     {768,384,768,640,1},{768,640,768,704,3},{768,864,768,1024,3},
     {768,1024,128,1024,3},{128,1024,128,640,3},
-    {128,640,560,640,1},{720,640,768,640,1},{128,640,128,128,1}
+    {128,640,560,640,1},{720,640,768,640,1},{128,640,128,128,1},
+    /* G6M forward section: entry throat, central corridor and five rooms. */
+    {1280,224,1280,256,4},
+    {1280,224,1488,224,4},{1648,224,1872,224,4},{2032,224,2144,224,4},
+    {1280,416,1488,416,4},{1648,416,1872,416,4},{2032,416,2144,416,4},
+    {1376,-192,1376,224,4},{1376,-192,1760,-192,4},
+    {1760,-192,1760,224,4},{1760,-192,2144,-192,4},
+    {2144,-192,2144,224,4},
+    {1376,416,1376,832,4},{1376,832,1760,832,4},
+    {1760,416,1760,832,4},{1760,832,2144,832,4},
+    {2144,416,2144,832,4},
+    {2144,64,2784,64,5},{2144,576,2784,576,5},{2784,64,2784,576,5}
 };
 enum { GT_PANEL, GT_SERVICE, GT_FLOOR, GT_CEIL, GT_CEIL_PANEL,
        GT_DOOR_LEFT, GT_DOOR_RIGHT,
@@ -4827,34 +5467,74 @@ static int gl_north_wall(const GlWall *w) {
 }
 static void gl_wall(const GlWall *w, int door) {
     int mat=w->mat, north=gl_north_wall(w);
-    GLuint t = door?GT_DOOR_LEFT:(north?GT_ART_PANEL:(mat==1||mat==3?GT_SERVICE:GT_PANEL));
+    GLuint t = door?GT_DOOR_LEFT:(mat==4?GT_ART_PANEL:mat==5?GT_ART_WALL:
+               (north?GT_ART_PANEL:(mat==1||mat==3?GT_SERVICE:GT_PANEL)));
     double dx=w->x2-w->x1, dy=w->y2-w->y1, len=sqrt(dx*dx+dy*dy);
-    double us=north?len/80.0:len/256.0;
+    int art=(north || mat==4 || mat==5);
+    double us=art?len/80.0:len/256.0;
     glEnable(GL_TEXTURE_2D); glBindTexture(GL_TEXTURE_2D, gl_tex[t]);
-    glColor3f(north?0.84f:1.0f,north?0.82f:1.0f,north?0.78f:1.0f);
-    glBegin(GL_QUADS);
-    glTexCoord2f(0,0); gl_gv(w->x1,w->y1,0);
-    glTexCoord2f(us,0); gl_gv(w->x2,w->y2,0);
-    glTexCoord2f(us,1); gl_gv(w->x2,w->y2,128);
-    glTexCoord2f(0,1); gl_gv(w->x1,w->y1,128);
-    glEnd();
+    glColor3f(art?0.84f:1.0f,art?0.82f:1.0f,art?0.78f:1.0f);
+    if((mat==4 || mat==5) && !g6n_single_sided_walls){
+        /* G6M walls use a generic two-sided orientation rule. The same wall
+         * artwork/text therefore reads correctly from either room side: the
+         * near face is chosen by depth and its U axis follows that side's
+         * screen-right direction. Old G5/G6 walls keep their accepted skin. */
+        float eps=0.035f;
+        if(w->y1==w->y2){
+            float xa=(float)(w->x1<w->x2?w->x1:w->x2);
+            float xb=(float)(w->x1<w->x2?w->x2:w->x1);
+            float y=(float)w->y1;
+            glBegin(GL_QUADS);
+            glTexCoord2f(0,0); gl_gv(xa,y-eps,0);
+            glTexCoord2f(us,0); gl_gv(xb,y-eps,0);
+            glTexCoord2f(us,1); gl_gv(xb,y-eps,128);
+            glTexCoord2f(0,1); gl_gv(xa,y-eps,128);
+            glTexCoord2f(0,0); gl_gv(xb,y+eps,0);
+            glTexCoord2f(us,0); gl_gv(xa,y+eps,0);
+            glTexCoord2f(us,1); gl_gv(xa,y+eps,128);
+            glTexCoord2f(0,1); gl_gv(xb,y+eps,128);
+            glEnd();
+        }else{
+            float ya=(float)(w->y1<w->y2?w->y1:w->y2);
+            float yb=(float)(w->y1<w->y2?w->y2:w->y1);
+            float x=(float)w->x1;
+            glBegin(GL_QUADS);
+            glTexCoord2f(0,0); gl_gv(x-eps,yb,0);
+            glTexCoord2f(us,0); gl_gv(x-eps,ya,0);
+            glTexCoord2f(us,1); gl_gv(x-eps,ya,128);
+            glTexCoord2f(0,1); gl_gv(x-eps,yb,128);
+            glTexCoord2f(0,0); gl_gv(x+eps,ya,0);
+            glTexCoord2f(us,0); gl_gv(x+eps,yb,0);
+            glTexCoord2f(us,1); gl_gv(x+eps,yb,128);
+            glTexCoord2f(0,1); gl_gv(x+eps,ya,128);
+            glEnd();
+        }
+    }else{
+        glBegin(GL_QUADS);
+        glTexCoord2f(0,0); gl_gv(w->x1,w->y1,0);
+        glTexCoord2f(us,0); gl_gv(w->x2,w->y2,0);
+        glTexCoord2f(us,1); gl_gv(w->x2,w->y2,128);
+        glTexCoord2f(0,1); gl_gv(w->x1,w->y1,128);
+        glEnd();
+    }
 }
 static void gl_plane(double z, GLuint tex, double off) {
+    (void)off;
     glEnable(GL_TEXTURE_2D); glBindTexture(GL_TEXTURE_2D, gl_tex[tex]); glColor3f(1,1,1);
     glBegin(GL_QUADS);
-    glTexCoord2f(128/256.0,128/256.0); gl_gv(128,128,z);
-    glTexCoord2f(1280/256.0,128/256.0); gl_gv(1280,128,z);
-    glTexCoord2f(1280/256.0,1024/256.0); gl_gv(1280,1024,z);
-    glTexCoord2f(128/256.0,1024/256.0); gl_gv(128,1024,z);
+    glTexCoord2f(WORLD_X0/256.0,WORLD_Y0/256.0); gl_gv(WORLD_X0,WORLD_Y0,z);
+    glTexCoord2f(WORLD_X1/256.0,WORLD_Y0/256.0); gl_gv(WORLD_X1,WORLD_Y0,z);
+    glTexCoord2f(WORLD_X1/256.0,WORLD_Y1/256.0); gl_gv(WORLD_X1,WORLD_Y1,z);
+    glTexCoord2f(WORLD_X0/256.0,WORLD_Y1/256.0); gl_gv(WORLD_X0,WORLD_Y1,z);
     glEnd();
 }
 static void gl_plane_tint(double z, GLuint tex, float tint) {
     glEnable(GL_TEXTURE_2D); glBindTexture(GL_TEXTURE_2D, gl_tex[tex]); glColor3f(tint,tint,tint);
     glBegin(GL_QUADS);
-    glTexCoord2f(128/256.0f,128/256.0f); gl_gv(128,128,z);
-    glTexCoord2f(1280/256.0f,128/256.0f); gl_gv(1280,128,z);
-    glTexCoord2f(1280/256.0f,1024/256.0f); gl_gv(1280,1024,z);
-    glTexCoord2f(128/256.0f,1024/256.0f); gl_gv(128,1024,z);
+    glTexCoord2f(WORLD_X0/256.0f,WORLD_Y0/256.0f); gl_gv(WORLD_X0,WORLD_Y0,z);
+    glTexCoord2f(WORLD_X1/256.0f,WORLD_Y0/256.0f); gl_gv(WORLD_X1,WORLD_Y0,z);
+    glTexCoord2f(WORLD_X1/256.0f,WORLD_Y1/256.0f); gl_gv(WORLD_X1,WORLD_Y1,z);
+    glTexCoord2f(WORLD_X0/256.0f,WORLD_Y1/256.0f); gl_gv(WORLD_X0,WORLD_Y1,z);
     glEnd();
 }
 static void gl_billboard(GLuint tex, double x,double y,double wworld,double hworld,
@@ -5959,7 +6639,7 @@ static void gl_corridor_static(void) {
     /* base floor uses the existing deck material; ceiling stays a deliberately dark plane */
     gl_plane(0, corridor_art?GT_ART_FLOOR:GT_FLOOR, 0);
     gl_plane_tint(128, GT_PANEL, 0.30f);
-    for(int i=0;i<17;i++) gl_wall(&gl_walls[i],0);
+    for(size_t i=0;i<sizeof gl_walls/sizeof gl_walls[0];i++) gl_wall(&gl_walls[i],0);
     /* recessed side panels, ribs and lower service housings */
     for(int x=780;x<1260;x+=80){
         gl_box(x,258,18,x+64,262,108,darkR*1.3f,darkG*1.2f,darkB*1.1f);
@@ -6041,99 +6721,182 @@ static void gl_corridor_static(void) {
                 gl_tex_quad(gl_tex[GT_ART_PANEL],px0,377.9f,px1,377.9f,22,104,0,0,u1,1);
             }
         }
-        /* prototype bulkhead material on far door face */
-        gl_tex_quad(gl_tex[GT_ART_WALL],1273.4f,256,1273.4f,384,0,128,1,0,0,1);
     }
-    /* visual destination bulkhead at the far end (existing wall remains gameplay boundary) */
-    gl_box(1272,244,0,1280,256,136,0.10f,0.10f,0.09f);
-    gl_box(1272,384,0,1280,396,136,0.10f,0.10f,0.09f);
-    gl_box(1272,244,128,1280,396,136,0.08f,0.08f,0.08f);
-    gl_box(1274,256,0,1278,384,128,0.28f,0.25f,0.16f);
-    for(int z=14;z<60;z+=12) gl_box(1274,264,z,1278,376,z+5,0.55f,0.40f,0.08f);
+    /* G6M opens the former east bulkhead into the forward central corridor.
+     * The passage frame is built by gl_portal_x from the construction kit. */
 }
 
-/* ===== G5x high-resolution sliding blast door ===== */
-#define DOOR_X0 768.0f
-#define DOOR_X1 776.0f
-#define DOOR_Z0 8.0f
-#define DOOR_Z1 120.0f
-
-static void gl_door_leaf(GLuint tex,float y1,float y2,float seam,float tint,int flip_u)
+/* ===== G6N one automatic blast-door component, configured instances ===== */
+static void g6n_sign_axis(int face,float *hx,float *hy)
 {
-    /* Body is 8 world units thick; the supplied leaf art covers both faces.
-     * West (room) faces need U reversed because screen-right is decreasing Y. */
-    float uw0 = flip_u ? 1.0f : 0.0f, uw1 = flip_u ? 0.0f : 1.0f;
-    float ue0 = flip_u ? 0.0f : 1.0f, ue1 = flip_u ? 1.0f : 0.0f;
-    gl_box(DOOR_X0,y1,DOOR_Z0,DOOR_X1,y2,DOOR_Z1,0.22f,0.17f,0.08f);
-    if(last_px < DOOR_X0)
-        gl_tex_quad_tint(tex,DOOR_X0-0.1f,y1,DOOR_X0-0.1f,y2,DOOR_Z0,DOOR_Z1,
-                         uw0,0,uw1,1,tint);
-    else if(last_px > DOOR_X1)
-        gl_tex_quad_tint(tex,DOOR_X1+0.1f,y1,DOOR_X1+0.1f,y2,DOOR_Z0,DOOR_Z1,
-                         ue0,0,ue1,1,tint*0.86f);
-    /* Painted edge returns, inner interlock and outer hinge edges. */
-    float out = (seam > (y1+y2)*0.5f) ? y1 : y2;
-    gl_box(DOOR_X0-0.4f,y1,DOOR_Z0,DOOR_X1+0.4f,y1+1.0f,DOOR_Z1,0.16f,0.13f,0.075f);
-    gl_box(DOOR_X0-0.4f,y2-1.0f,DOOR_Z0,DOOR_X1+0.4f,y2,DOOR_Z1,0.16f,0.13f,0.075f);
-    if (seam > (y1+y2)*0.5f)
-        gl_box(DOOR_X0-0.5f,y2-1.2f,DOOR_Z0,DOOR_X1+0.5f,y2,DOOR_Z1,0.075f,0.070f,0.060f);
-    else
-        gl_box(DOOR_X0-0.5f,y1,DOOR_Z0,DOOR_X1+0.5f,y1+1.2f,DOOR_Z1,0.075f,0.070f,0.060f);
-    gl_box(DOOR_X0-0.7f,out-2.0f,10,DOOR_X1+0.7f,out+2.0f,DOOR_Z1-2,0.13f,0.11f,0.075f);
-    gl_box(DOOR_X0-0.8f,out-4.0f,14,DOOR_X1+0.8f,out+4.0f,28,0.075f,0.070f,0.058f);
-    gl_box(DOOR_X0-0.8f,out-4.0f,100,DOOR_X1+0.8f,out+4.0f,114,0.075f,0.070f,0.058f);
-    gl_box(DOOR_X0-1.4f,out-3.0f,20,DOOR_X0-0.6f,out+3.0f,25,0.30f,0.25f,0.16f);
-    gl_box(DOOR_X0-1.4f,out-3.0f,103,DOOR_X0-0.6f,out+3.0f,108,0.30f,0.25f,0.16f);
+    /* face 0=N viewer, 1=S, 2=W, 3=E. Axis points screen-right for that side. */
+    switch(face){
+    case 0: *hx= 1.0f; *hy= 0.0f; break;
+    case 1: *hx=-1.0f; *hy= 0.0f; break;
+    case 2: *hx= 0.0f; *hy=-1.0f; break;
+    default:*hx= 0.0f; *hy= 1.0f; break;
+    }
 }
 
-static void gl_blast_door(float light,int door_open)
+static void gl_sign_text_3d(const char *s,float ox,float oy,float oz,
+                            float hx,float hy,float sx,float sz,
+                            float r,float g,float b)
 {
-    int raw = door_open < 0 ? 0 : (door_open > 64 ? 64 : door_open);
-    float travel = (float)raw; /* two 64-wide leaves; 64 units parks each in its pocket */
-    float ny1 = 256.0f - travel, ny2 = 320.0f - travel;
-    float sy1 = 320.0f + travel, sy2 = 384.0f + travel;
-    float tint = 0.74f + 0.08f*light;
+    glDisable(GL_TEXTURE_2D); glColor3f(r,g,b); glBegin(GL_QUADS);
+    float cursor=0.0f;
+    for(;*s;s++){
+        char ch=*s;
+        if(ch>='a'&&ch<='z') ch=(char)(ch-'a'+'A');
+        if(ch==' '){ cursor+=6.0f*sx; continue; }
+        int gi=g5z_glyph(ch);
+        if(gi<0){ cursor+=6.0f*sx; continue; }
+        for(int row=0;row<7;row++) for(int col=0;col<5;col++){
+            if(!(g5z_font[gi][row]&(1u<<(4-col)))) continue;
+            float t0=cursor+(float)col*sx, t1=cursor+(float)(col+1)*sx;
+            float x0=ox+hx*t0, y0=oy+hy*t0;
+            float x1=ox+hx*t1, y1=oy+hy*t1;
+            float zt=oz+(float)(7-row)*sz, zb=zt-sz;
+            gl_gv(x0,y0,zb); gl_gv(x1,y1,zb); gl_gv(x1,y1,zt); gl_gv(x0,y0,zt);
+        }
+        cursor+=6.0f*sx;
+    }
+    glEnd();
+}
 
-    /* Deep casing: jambs, header, threshold and side receiving pockets. */
-    gl_box(760,244,0,784,256,136,0.10f,0.10f,0.09f);
-    gl_box(760,384,0,784,396,136,0.10f,0.10f,0.09f);
-    gl_box(760,244,120,784,396,136,0.08f,0.08f,0.08f);
-    gl_box(760,244,0,784,396,8,0.075f,0.070f,0.060f);
-    gl_tex_quad_tint(gl_tex[GT_ART_WALL],759.9f,244,759.9f,256,0,136,
-                     0.02f,0.02f,0.16f,0.98f,0.62f);
-    gl_tex_quad_tint(gl_tex[GT_ART_WALL],759.9f,384,759.9f,396,0,136,
-                     0.84f,0.02f,0.98f,0.98f,0.62f);
-    gl_tex_quad_tint(gl_tex[GT_ART_WALL],759.9f,244,759.9f,396,136,120,
-                     0.02f,0.02f,0.98f,0.20f,0.55f);
-    for(int side=0;side<2;side++){
-        float y0=side?384.0f:192.0f, y1=side?448.0f:256.0f;
-        float yc=side?448.0f:192.0f;
-        /* Receiving pocket: rails plus a front cover the leaf slides behind. */
-        gl_box(760,y0,120,784,y1,136,0.075f,0.075f,0.070f);
-        gl_box(760,y0,0,784,y1,8,0.075f,0.075f,0.070f);
-        gl_box(760,side?y1:y0-6,0,784,side?y1+6:y0,136,0.085f,0.080f,0.070f);
-        if(last_px < DOOR_X0)
-            gl_tex_quad_tint(gl_tex[GT_ART_WALL],759.8f,y0,759.8f,y1,8,120,
-                             0.02f,0.30f,0.20f,0.90f,0.44f);
-        gl_box(760,yc-3,124,784,yc+3,132,0.45f,0.10f,0.035f);
-    }
-    /* Header warning lamps and frame fasteners. */
-    for(int i=0;i<2;i++){
-        float y=272.0f+i*80.0f;
-        gl_box(758.8f,y-7,126,760.0f,y+7,134,0.065f,0.060f,0.050f);
-        gl_glow_wall_x(758.7f,y-6,y+6,128,132,1.0f,0.30f,0.04f,0.58f);
-    }
-    /* Leaves move apart with Glon's authoritative door_open, 0..64.
-     * The concept sheet's right/left leaves face the door from the room side. */
-    gl_door_leaf(gl_tex[GT_DOOR_RIGHT],ny1,ny2,ny2,tint,1);
-    gl_door_leaf(gl_tex[GT_DOOR_LEFT],sy1,sy2,sy1,tint,1);
-    /* South leaf lock housing and status indicator. */
-    gl_box(765.0f,sy1+2,34,DOOR_X0-0.2f,sy1+8,52,0.26f,0.24f,0.20f);
-    gl_box(764.8f,sy1+2.5f,35,DOOR_X0-0.1f,sy1+7.5f,50,0.11f,0.11f,0.10f);
-    gl_box(764.6f,sy1+3,37,DOOR_X0-0.1f,sy1+5,45,0.58f,0.50f,0.34f);
-    gl_glow_wall_x(764.5f,sy1+4.0f,sy1+5.0f,39,42,0.20f,0.90f,0.25f,0.72f);
-    gl_glow_wall_x(764.5f,sy1+4.0f,sy1+5.0f,45,48,0.95f,0.12f,0.04f,0.72f);
+static void g6n_door_sign(const G6nDoorDef *d,float light)
+{
     (void)light;
+    float width=(float)(d->end-d->start)-8.0f;
+    float len=(float)strlen(d->label);
+    if(len<1.0f) len=1.0f;
+    float sx=(width-8.0f)/(len*6.0f);
+    if(sx>1.25f) sx=1.25f;
+    if(sx<0.65f) sx=0.65f;
+    float sz=1.2f;
+    float tw=len*6.0f*sx;
+    float mid=((float)d->start+(float)d->end)*0.5f;
+    float face0,face1,hx,hy;
+    if(d->axis==0){
+        face0=(float)d->pos-8.1f; face1=(float)d->pos+8.1f;
+        gl_box(face0-0.4f,d->start+2.0f,99.8f,face1+0.4f,d->end-2.0f,115.6f,
+               0.035f,0.045f,0.055f);
+        gl_box(face0-0.5f,d->start+2.0f,99.4f,face1+0.5f,d->end-2.0f,100.4f,
+               0.18f,0.19f,0.17f);
+        gl_box(face0-0.5f,d->start+2.0f,114.8f,face1+0.5f,d->end-2.0f,115.8f,
+               0.18f,0.19f,0.17f);
+        g6n_sign_axis(3,&hx,&hy);
+        gl_sign_text_3d(d->label,face1+0.45f,mid-hy*tw*0.5f,101.0f,hx,hy,sx,sz,
+                        0.95f,0.84f,0.48f);
+        g6n_sign_axis(2,&hx,&hy);
+        gl_sign_text_3d(d->label,face0-0.45f,mid-hy*tw*0.5f,101.0f,hx,hy,sx,sz,
+                        0.95f,0.84f,0.48f);
+    }else{
+        face0=(float)d->pos-8.1f; face1=(float)d->pos+8.1f;
+        gl_box(d->start+2.0f,face0-0.4f,99.8f,d->end-2.0f,face1+0.4f,115.6f,
+               0.035f,0.045f,0.055f);
+        gl_box(d->start+2.0f,face0-0.5f,99.4f,d->end-2.0f,face1+0.5f,100.4f,
+               0.18f,0.19f,0.17f);
+        gl_box(d->start+2.0f,face0-0.5f,114.8f,d->end-2.0f,face1+0.5f,115.8f,
+               0.18f,0.19f,0.17f);
+        g6n_sign_axis(0,&hx,&hy);
+        gl_sign_text_3d(d->label,mid-hx*tw*0.5f,face0-0.45f,101.0f,hx,hy,sx,sz,
+                        0.95f,0.84f,0.48f);
+        g6n_sign_axis(1,&hx,&hy);
+        gl_sign_text_3d(d->label,mid-hx*tw*0.5f,face1+0.45f,101.0f,hx,hy,sx,sz,
+                        0.95f,0.84f,0.48f);
+    }
+}
+
+static void g6n_door_leaf(float x0,float y0,float x1,float y1,
+                          int axis,GLuint tex,float tint)
+{
+    gl_box(x0,y0,8.0f,x1,y1,96.0f,0.19f,0.16f,0.105f);
+    if(axis==0){
+        /* West face: U increases toward -Y. East face: U increases toward +Y. */
+        gl_tex_quad_tint(tex,x0-0.06f,y1,x0-0.06f,y0,8.0f,96.0f,0,0,1,1,tint*0.88f);
+        gl_tex_quad_tint(tex,x1+0.06f,y0,x1+0.06f,y1,8.0f,96.0f,0,0,1,1,tint);
+    }else{
+        /* North face: U increases toward +X. South face: U increases toward -X. */
+        gl_tex_quad_tint(tex,x0,y0-0.06f,x1,y0-0.06f,8.0f,96.0f,0,0,1,1,tint);
+        gl_tex_quad_tint(tex,x1,y1+0.06f,x0,y1+0.06f,8.0f,96.0f,0,0,1,1,tint*0.88f);
+    }
+    /* Painted edge returns and meeting-seam strip. */
+    if(axis==0){
+        gl_box(x0-0.4f,y0,8.0f,x1+0.4f,y0+1.2f,96.0f,0.15f,0.12f,0.075f);
+        gl_box(x0-0.4f,y1-1.2f,8.0f,x1+0.4f,y1,96.0f,0.15f,0.12f,0.075f);
+    }else{
+        gl_box(x0,y0-0.4f,8.0f,x0+1.2f,y1+0.4f,96.0f,0.15f,0.12f,0.075f);
+        gl_box(x1-1.2f,y0-0.4f,8.0f,x1,y1+0.4f,96.0f,0.15f,0.12f,0.075f);
+    }
+}
+
+static void g6n_auto_door(const G6nDoorDef *d,const Status *st,int i,float light)
+{
+    int open=st->door_n_open[i];
+    if(open<0) open=0; if(open>64) open=64;
+    int state=st->door_n_state[i];
+    float width=(float)(d->end-d->start);
+    float travel=width*(float)open/128.0f;
+    float mid=((float)d->start+(float)d->end)*0.5f;
+    float tint=0.76f+0.06f*light;
+    float casingR=0.10f,casingG=0.10f,casingB=0.09f;
+    float status_r=0.90f,status_g=0.18f,status_b=0.06f;
+    if(state==1||state==2){ status_r=0.18f; status_g=0.92f; status_b=0.30f; }
+    else if(state==3){ status_r=1.0f; status_g=0.58f; status_b=0.08f; }
+
+    if(d->axis==0){
+        float p=(float)d->pos, a=(float)d->start, b=(float)d->end;
+        /* Heavy bulkhead casing. */
+        gl_box(p-8.0f,a-10.0f,0.0f,p+8.0f,a,128.0f,casingR,casingG,casingB);
+        gl_box(p-8.0f,b,0.0f,p+8.0f,b+10.0f,128.0f,casingR,casingG,casingB);
+        gl_box(p-8.0f,a-10.0f,96.0f,p+8.0f,b+10.0f,128.0f,casingR,casingG,casingB);
+        gl_box(p-8.0f,a-10.0f,0.0f,p+8.0f,b+10.0f,8.0f,0.075f,0.070f,0.060f);
+        gl_box(p-8.2f,a-10.0f,108.0f,p+8.2f,b+10.0f,112.0f,0.18f,0.17f,0.14f);
+        /* Receiving pockets on both wall faces, outside the clear opening. */
+        float half=width*0.5f;
+        gl_box(p-4.35f,a-half,8.0f,p-4.0f,a,96.0f,0.075f,0.075f,0.070f);
+        gl_box(p+4.0f,a-half,8.0f,p+4.35f,a,96.0f,0.075f,0.075f,0.070f);
+        gl_box(p-4.35f,b,8.0f,p-4.0f,b+half,96.0f,0.075f,0.075f,0.070f);
+        gl_box(p+4.0f,b,8.0f,p+4.35f,b+half,96.0f,0.075f,0.075f,0.070f);
+        /* Panels slide apart from the centre and retract behind the pockets. */
+        float ny0=a,ny1=mid-travel;
+        float sy0=mid+travel,sy1=b;
+        if(ny1>ny0) g6n_door_leaf(p-4.0f,ny0,p+4.0f,ny1,0,gl_tex[GT_DOOR_LEFT],tint);
+        if(sy1>sy0) g6n_door_leaf(p-4.0f,sy0,p+4.0f,sy1,0,gl_tex[GT_DOOR_RIGHT],tint);
+        /* Status lamps on both casing faces. */
+        gl_box(p-8.6f,mid-6.0f,90.0f,p-8.0f,mid+6.0f,98.0f,0.05f,0.05f,0.05f);
+        gl_box(p+8.0f,mid-6.0f,90.0f,p+8.6f,mid+6.0f,98.0f,0.05f,0.05f,0.05f);
+        gl_glow_wall_x(p-8.62f,mid-5.0f,mid+5.0f,91.0f,97.0f,status_r,status_g,status_b,0.85f);
+        gl_glow_wall_x(p+8.62f,mid-5.0f,mid+5.0f,91.0f,97.0f,status_r,status_g,status_b,0.85f);
+    }else{
+        float p=(float)d->pos, a=(float)d->start, b=(float)d->end;
+        gl_box(a-10.0f,p-8.0f,0.0f,a,p+8.0f,128.0f,casingR,casingG,casingB);
+        gl_box(b,p-8.0f,0.0f,b+10.0f,p+8.0f,128.0f,casingR,casingG,casingB);
+        gl_box(a-10.0f,p-8.0f,96.0f,b+10.0f,p+8.0f,128.0f,casingR,casingG,casingB);
+        gl_box(a-10.0f,p-8.0f,0.0f,b+10.0f,p+8.0f,8.0f,0.075f,0.070f,0.060f);
+        gl_box(a-10.0f,p-8.2f,108.0f,b+10.0f,p+8.2f,112.0f,0.18f,0.17f,0.14f);
+        float half=width*0.5f;
+        gl_box(a-half,p-4.35f,8.0f,a,p-4.0f,96.0f,0.075f,0.075f,0.070f);
+        gl_box(a-half,p+4.0f,8.0f,a,p+4.35f,96.0f,0.075f,0.075f,0.070f);
+        gl_box(b,p-4.35f,8.0f,b+half,p-4.0f,96.0f,0.075f,0.075f,0.070f);
+        gl_box(b,p+4.0f,8.0f,b+half,p+4.35f,96.0f,0.075f,0.075f,0.070f);
+        float wx0=a,wx1=mid-travel;
+        float ex0=mid+travel,ex1=b;
+        if(wx1>wx0) g6n_door_leaf(wx0,p-4.0f,wx1,p+4.0f,1,gl_tex[GT_DOOR_LEFT],tint);
+        if(ex1>ex0) g6n_door_leaf(ex0,p-4.0f,ex1,p+4.0f,1,gl_tex[GT_DOOR_RIGHT],tint);
+        gl_box(mid-6.0f,p-8.6f,90.0f,mid+6.0f,p-8.0f,98.0f,0.05f,0.05f,0.05f);
+        gl_box(mid-6.0f,p+8.0f,90.0f,mid+6.0f,p+8.6f,98.0f,0.05f,0.05f,0.05f);
+        gl_glow_wall_y(p-8.62f,mid-5.0f,mid+5.0f,91.0f,97.0f,status_r,status_g,status_b,0.85f);
+        gl_glow_wall_y(p+8.62f,mid-5.0f,mid+5.0f,91.0f,97.0f,status_r,status_g,status_b,0.85f);
+    }
+    g6n_door_sign(d,light);
+}
+
+static void gl_auto_doors(const Status *st,float light)
+{
+    if(!g6n_door_render) return;
+    for(int i=0;i<G6N_DOOR_COUNT;i++)
+        g6n_auto_door(&g6n_doors[i],st,i,light);
 }
 
 /* ===== G5t engineering room reusable components ===== */
@@ -6752,15 +7515,383 @@ static void gl_west_wing(float light)
     gl_portal_y(640,560,720,+1);
 }
 
-static void gl_corridor(float light, int door_open) {
+
+/* ===== G6M reusable construction kit =====================================
+ * These helpers are the checked-in recipes used by every forward room. They
+ * deliberately share the G5/G6 industrial material language instead of
+ * introducing a second visual system. Dimensions are in world units.
+ */
+static void g6m_screen_x(float wall,float y1,float y2,float z1,float z2,
+                         int dir,float r,float g,float b)
+{
+    float a=wall,bb=wall+(float)dir*2.6f;
+    float x0=fminf(a,bb),x1=fmaxf(a,bb);
+    gl_box(x0,y1-2.0f,z1-2.0f,x1,y2+2.0f,z2+2.0f,0.045f,0.050f,0.050f);
+    gl_glow_wall_x(wall+(float)dir*2.68f,y1,y2,z1,z2,r,g,b,0.48f);
+    for(float z=z1+5.0f;z<z2-3.0f;z+=8.0f)
+        gl_box(wall+(float)dir*2.72f,y1+3.0f,z,wall+(float)dir*2.78f,y2-3.0f,z+1.2f,
+               r*0.48f,g*0.48f,b*0.48f);
+}
+static void g6m_screen_y(float wall,float x1,float x2,float z1,float z2,
+                         int dir,float r,float g,float b)
+{
+    float a=wall,bb=wall+(float)dir*2.6f;
+    float y0=fminf(a,bb),y1=fmaxf(a,bb);
+    gl_box(x1-2.0f,y0,z1-2.0f,x2+2.0f,y1,z2+2.0f,0.045f,0.050f,0.050f);
+    gl_glow_wall_y(wall+(float)dir*2.68f,x1,x2,z1,z2,r,g,b,0.48f);
+    for(float z=z1+5.0f;z<z2-3.0f;z+=8.0f)
+        gl_box(x1+3.0f,wall+(float)dir*2.72f,z,x2-3.0f,wall+(float)dir*2.78f,z+1.2f,
+               r*0.48f,g*0.48f,b*0.48f);
+}
+static void g6m_console_x(float wall,float y0,float y1,int dir,
+                          float ar,float ag,float ab,float light)
+{
+    float a=wall,bb=wall+(float)dir*30.0f;
+    float x0=fminf(a,bb),x1=fmaxf(a,bb);
+    gl_box(x0,y0,0,x1,y1,29.0f,0.065f,0.075f,0.080f);
+    gl_box(x0+2.0f,y0+3.0f,29.0f,x1-2.0f,y1-3.0f,33.0f,0.11f,0.13f,0.14f);
+    gl_box(x0+4.0f,y0+7.0f,33.0f,x1-4.0f,y1-7.0f,35.0f,0.045f,0.055f,0.065f);
+    gl_box(wall+(float)dir*2.5f,y0+4.0f,35.0f,wall+(float)dir*8.0f,y1-4.0f,37.0f,
+           ar*0.62f,ag*0.62f,ab*0.62f);
+    g6m_screen_x(wall,y0+8.0f,y1-8.0f,43.0f,95.0f,dir,ar,ag,ab);
+    for(float y=y0+12.0f;y<y1-8.0f;y+=14.0f)
+        gl_box(wall+(float)dir*3.0f,y,14.0f,wall+(float)dir*5.0f,y+1.6f,18.0f,
+               0.08f,0.09f,0.10f);
+    gl_glow_quad(x0+3.0f,y0+2.0f,x1-3.0f,y1-2.0f,13.0f,ar*0.20f,ag*0.20f,ab*0.20f,0.24f+0.08f*light);
+}
+static void g6m_console_y(float wall,float x0,float x1,int dir,
+                          float ar,float ag,float ab,float light)
+{
+    float a=wall,bb=wall+(float)dir*30.0f;
+    float y0=fminf(a,bb),y1=fmaxf(a,bb);
+    gl_box(x0,y0,0,x1,y1,29.0f,0.065f,0.075f,0.080f);
+    gl_box(x0+3.0f,y0+2.0f,29.0f,x1-3.0f,y1-2.0f,33.0f,0.11f,0.13f,0.14f);
+    gl_box(x0+7.0f,y0+4.0f,33.0f,x1-7.0f,y1-4.0f,35.0f,0.045f,0.055f,0.065f);
+    gl_box(x0+4.0f,wall+(float)dir*2.5f,35.0f,x1-4.0f,wall+(float)dir*8.0f,37.0f,
+           ar*0.62f,ag*0.62f,ab*0.62f);
+    g6m_screen_y(wall,x0+8.0f,x1-8.0f,43.0f,95.0f,dir,ar,ag,ab);
+    for(float x=x0+12.0f;x<x1-8.0f;x+=14.0f)
+        gl_box(x,wall+(float)dir*3.0f,14.0f,x+1.6f,wall+(float)dir*5.0f,18.0f,
+               0.08f,0.09f,0.10f);
+    gl_glow_quad(x0+3.0f,y0+2.0f,x1-3.0f,y1-2.0f,13.0f,ar*0.20f,ag*0.20f,ab*0.20f,0.24f+0.08f*light);
+}
+static void g6m_chair(float x,float y,float r,float g,float b)
+{
+    gl_box(x-11.0f,y-11.0f,15.0f,x+11.0f,y+11.0f,21.0f,0.095f,0.105f,0.105f);
+    gl_box(x-11.0f,y-11.0f,21.0f,x-6.0f,y+11.0f,43.0f,r*0.72f,g*0.72f,b*0.72f);
+    gl_box(x-9.0f,y-8.0f,21.5f,x-6.0f,y+8.0f,40.0f,r*0.48f,g*0.48f,b*0.48f);
+    gl_box(x-8.0f,y-6.0f,9.0f,x-3.0f,y+6.0f,15.0f,0.06f,0.065f,0.065f);
+    gl_box(x-16.0f,y-12.0f,4.0f,x+12.0f,y+12.0f,8.0f,0.07f,0.075f,0.075f);
+    gl_glow_quad(x-15.0f,y-11.0f,x+11.0f,y+11.0f,8.5f,0.20f,0.32f,0.42f,0.12f);
+}
+static void g6m_bunk(float wall,float y0,float y1,int dir)
+{
+    float a=wall,bb=wall+(float)dir*36.0f;
+    float x0=fminf(a,bb),x1=fmaxf(a,bb);
+    for(int k=0;k<2;k++){
+        float z=18.0f+(float)k*38.0f;
+        gl_box(x0,y0,z,x1,y1,z+5.0f,0.16f,0.17f,0.18f);
+        gl_box(x0+2.0f,y0+2.0f,z+5.0f,x1-2.0f,y1-2.0f,z+10.0f,0.26f,0.38f,0.56f);
+        gl_box(x0+2.0f,y0+2.0f,z+10.0f,x1-2.0f,y1-2.0f,z+12.0f,0.38f,0.56f,0.78f);
+        gl_box(x0-1.0f,y0-2.0f,z,x0+3.0f,y1+2.0f,z+6.0f,0.10f,0.11f,0.11f);
+        gl_box(x0,y0-3.0f,z+5.0f,x1,y1+3.0f,z+7.0f,0.19f,0.16f,0.12f);
+    }
+    for(float y=y0+8.0f;y<y1;y+=16.0f)
+        gl_box(x0-2.0f,y,8.0f,x0-0.5f,y+2.0f,60.0f,0.22f,0.20f,0.17f);
+    gl_glow_quad(x0+3.0f,y0+4.0f,x1-3.0f,y1-4.0f,13.2f,0.40f,0.30f,0.18f,0.18f);
+}
+static void g6m_locker(float wall,float y0,float y1,int dir)
+{
+    float a=wall,bb=wall+(float)dir*20.0f;
+    float x0=fminf(a,bb),x1=fmaxf(a,bb);
+    gl_box(x0,y0,0,x1,y1,92.0f,0.17f,0.16f,0.14f);
+    gl_box(x0+1.0f,y0+2.0f,3.0f,x1-1.0f,y1-2.0f,89.0f,0.21f,0.20f,0.17f);
+    for(float y=y0+12.0f;y<y1;y+=24.0f)
+        gl_box(x0-1.0f,y,45.0f,x0+1.0f,y+2.5f,55.0f,0.42f,0.36f,0.24f);
+    gl_box(x0-0.5f,y0+7.0f,74.0f,x0+1.0f,y1-7.0f,78.0f,0.09f,0.10f,0.10f);
+}
+static void g6m_med_bed(float x,float y)
+{
+    gl_box(x-20.0f,y-38.0f,10.0f,x+20.0f,y+38.0f,18.0f,0.32f,0.34f,0.34f);
+    gl_box(x-18.0f,y-35.0f,18.0f,x+18.0f,y+35.0f,24.0f,0.48f,0.58f,0.62f);
+    gl_box(x-16.0f,y-30.0f,24.0f,x+16.0f,y+30.0f,27.0f,0.72f,0.80f,0.82f);
+    gl_box(x-14.0f,y-24.0f,27.0f,x+14.0f,y-14.0f,30.0f,0.62f,0.70f,0.72f);
+    gl_box(x-18.0f,y-40.0f,0,x-14.0f,y-36.0f,12.0f,0.09f,0.10f,0.10f);
+    gl_box(x+14.0f,y-40.0f,0,x+18.0f,y-36.0f,12.0f,0.09f,0.10f,0.10f);
+    gl_box(x-18.0f,y+36.0f,0,x-14.0f,y+40.0f,12.0f,0.09f,0.10f,0.10f);
+    gl_box(x+14.0f,y+36.0f,0,x+18.0f,y+40.0f,12.0f,0.09f,0.10f,0.10f);
+    gl_box(x-2.0f,y-42.0f,0,x+2.0f,y-28.0f,62.0f,0.16f,0.18f,0.18f);
+    g6m_screen_x(x+1.8f,y-40.0f,y-30.0f,45.0f,58.0f,1,0.20f,0.78f,0.72f);
+    gl_glow_quad(x-19.0f,y-39.0f,x+19.0f,y+39.0f,12.0f,0.20f,0.68f,0.68f,0.12f);
+}
+static void g6m_med_cabinet(float wall,float y0,float y1,int dir)
+{
+    float a=wall,bb=wall+(float)dir*20.0f;
+    float x0=fminf(a,bb),x1=fmaxf(a,bb);
+    gl_box(x0,y0,0,x1,y1,86.0f,0.30f,0.34f,0.35f);
+    for(float z=12.0f;z<80.0f;z+=22.0f){
+        gl_box(x0-0.8f,y0+2.0f,z,x0+5.0f,y1-2.0f,z+2.0f,0.52f,0.60f,0.62f);
+        gl_box(x0-1.2f,y0+7.0f,z+8.0f,x0+1.0f,y0+10.0f,z+10.0f,0.42f,0.80f,0.78f);
+    }
+    gl_box(x0-1.0f,y0+3.0f,84.0f,x0+2.0f,y1-3.0f,90.0f,0.10f,0.12f,0.12f);
+}
+static void g6m_ceiling_light(float x,float y,float r,float g,float b,float light)
+{
+    gl_box(x-22.0f,y-12.0f,121.0f,x+22.0f,y+12.0f,126.0f,0.055f,0.060f,0.060f);
+    gl_box(x-18.0f,y-9.0f,125.6f,x+18.0f,y+9.0f,126.1f,r*0.72f,g*0.72f,b*0.72f);
+    gl_light_panel_c(x-18.0f,y-9.0f,x+18.0f,y+9.0f,126.0f,
+                     r*(0.52f+0.34f*light),g*(0.52f+0.34f*light),b*(0.52f+0.34f*light));
+    gl_glow_quad(x-24.0f,y-14.0f,x+24.0f,y+14.0f,119.5f,r*0.30f,g*0.30f,b*0.30f,0.24f);
+}
+static void g6m_room_shell(float x0,float y0,float x1,float y1,int style,float light)
+{
+    float fr=0.62f,cr=0.52f;
+    float lr=0.56f,lg=0.72f,lb=0.92f;
+    if(style==1){ fr=0.54f; cr=0.48f; lr=0.36f;lg=0.70f;lb=1.0f; }
+    else if(style==2){ fr=0.86f; cr=0.58f; lr=1.0f;lg=0.68f;lb=0.34f; }
+    else if(style==3){ fr=0.86f; cr=0.76f; lr=0.66f;lg=0.92f;lb=0.94f; }
+    else if(style==4){ fr=0.62f; cr=0.48f; lr=1.0f;lg=0.54f;lb=0.16f; }
+    gl_tex_plane(gl_tex[GT_ART_FLOOR],x0+10.0f,y0+10.0f,x1-10.0f,y1-10.0f,3.15f,
+                 0,0,(x1-x0)/128.0f,(y1-y0)/128.0f,fr);
+    for(float x=x0+18.0f;x<x1-18.0f;x+=122.0f)
+        for(float y=y0+18.0f;y<y1-18.0f;y+=122.0f){
+            float xa=x+2.0f,ya=y+2.0f,xb=fminf(x+118.0f,x1-18.0f),yb=fminf(y+118.0f,y1-18.0f);
+            if(xb>xa && yb>ya)
+                gl_tex_plane(gl_tex[GT_CEIL_PANEL],xa,ya,xb,yb,127.26f,0,0,1,1,
+                             cr+0.035f*light);
+        }
+    for(float y=y0+64.0f;y<y1;y+=146.0f)
+        gl_box(x0,y-3.0f,118.0f,x1,y+3.0f,128.0f,0.075f,0.075f,0.070f);
+    gl_box(x0,y0,0,x0+12.0f,y0+12.0f,128.0f,0.16f,0.15f,0.13f);
+    gl_box(x1-12.0f,y0,0,x1,y0+12.0f,128.0f,0.16f,0.15f,0.13f);
+    gl_box(x0,y1-12.0f,0,x0+12.0f,y1,128.0f,0.16f,0.15f,0.13f);
+    gl_box(x1-12.0f,y1-12.0f,0,x1,y1,128.0f,0.16f,0.15f,0.13f);
+    gl_box(x0+8.0f,y0+4.0f,7.0f,x1-8.0f,y0+9.0f,11.0f,0.12f,0.12f,0.11f);
+    gl_box(x0+8.0f,y1-9.0f,7.0f,x1-8.0f,y1-4.0f,11.0f,0.12f,0.12f,0.11f);
+    gl_box(x0+4.0f,y0+8.0f,7.0f,x0+9.0f,y1-8.0f,11.0f,0.12f,0.12f,0.11f);
+    gl_box(x1-9.0f,y0+8.0f,7.0f,x1-4.0f,y1-8.0f,11.0f,0.12f,0.12f,0.11f);
+    for(float x=x0+66.0f;x<x1-30.0f;x+=132.0f)
+        for(float y=y0+66.0f;y<y1-30.0f;y+=132.0f)
+            g6m_ceiling_light(x,y,lr,lg,lb,light);
+    gl_glow_quad(x0+12.0f,y0+12.0f,x1-12.0f,y1-12.0f,2.35f,lr*0.16f,lg*0.16f,lb*0.16f,0.10f);
+}
+static void g6m_corridor(float light)
+{
+    const float x0=1280.0f,x1=2144.0f,y0=224.0f,y1=416.0f;
+    gl_tex_plane(gl_tex[GT_ART_FLOOR],x0+8.0f,y0+8.0f,x1-8.0f,y1-8.0f,3.15f,
+                 0,0,(x1-x0)/128.0f,(y1-y0)/128.0f,0.68f);
+    for(float x=x0+16.0f;x<x1-16.0f;x+=128.0f)
+        gl_tex_plane(gl_tex[GT_CEIL_PANEL],x,y0+20.0f,fminf(x+120.0f,x1-16.0f),y1-20.0f,
+                     127.25f,0,0,2,1,0.58f+0.04f*light);
+    for(float x=x0+64.0f;x<x1;x+=128.0f)
+        gl_box(x-3.0f,y0,118.0f,x+3.0f,y1,128.0f,0.075f,0.075f,0.070f);
+    for(float x=x0+24.0f;x<x1-16.0f;x+=64.0f){
+        gl_box(x,y0+2.0f,2.0f,x+2.0f,y1-2.0f,7.0f,0.07f,0.08f,0.08f);
+        gl_box(x+18.0f,y0+6.0f,2.1f,x+22.0f,y1-6.0f,4.0f,0.26f,0.27f,0.25f);
+    }
+    for(float x=x0+20.0f;x<x1-20.0f;x+=160.0f){
+        g6m_ceiling_light(x+54.0f,(y0+y1)*0.5f,0.56f,0.72f,0.94f,light);
+        gl_box(x+8.0f,y0+10.0f,12.0f,x+12.0f,y0+16.0f,18.0f,1.0f,0.48f,0.08f);
+        gl_box(x+8.0f,y1-16.0f,12.0f,x+12.0f,y1-10.0f,18.0f,1.0f,0.48f,0.08f);
+    }
+    for(float y=y0+40.0f;y<y1-12.0f;y+=64.0f){
+        gl_cyl_x(x0+40.0f,x1-40.0f,y,112.0f,5.0f,10,0.22f,0.20f,0.18f);
+        gl_cyl_x(x0+40.0f,x1-40.0f,y+10.0f,119.0f,3.0f,8,0.14f,0.10f,0.08f);
+    }
+    for(int side=0;side<2;side++){
+        float y=side?y1:y0, d=side?-1.0f:1.0f;
+        float bays[3][2]={{x0+8.0f,1488.0f},{1648.0f,1872.0f},{2032.0f,x1-8.0f}};
+        for(int i=0;i<3;i++){
+            float a=bays[i][0],b=bays[i][1];
+            if(b-a<20.0f) continue;
+            gl_box(a,y+ (side?-3.0f:0.0f),14.0f,b,y+(side?0.0f:3.0f),20.0f,
+                   0.28f,0.25f,0.20f);
+            gl_tex_quad_tint(gl_tex[GT_ART_PANEL],a,y+d*0.35f,b,y+d*0.35f,22.0f,104.0f,
+                             0,0,(b-a)/80.0f,1,0.72f);
+            gl_box(a,y+d*0.6f,100.0f,b,y+d*1.2f,104.0f,0.11f,0.12f,0.11f);
+        }
+    }
+    gl_portal_x(1280.0f,256.0f,384.0f,1);
+    gl_portal_x(2144.0f,y0,y1,1);
+    gl_portal_y(y0,1488.0f,1648.0f,-1);
+    gl_portal_y(y0,1872.0f,2032.0f,-1);
+    gl_portal_y(y1,1488.0f,1648.0f,1);
+    gl_portal_y(y1,1872.0f,2032.0f,1);
+    gl_glow_quad(x0+16.0f,y0+18.0f,x1-16.0f,y1-18.0f,2.4f,0.20f,0.30f,0.42f,0.08f);
+}
+static void g6m_bridge(float light)
+{
+    const float x0=2144.0f,x1=2784.0f,y0=64.0f,y1=576.0f;
+    g6m_room_shell(x0,y0,x1,y1,0,light);
+    gl_observation_window_x(x1,192.0f,432.0f,32.0f,112.0f,-1,gl_tex[GT_SPACE_WIDE]);
+    gl_box(x0+8.0f,150.0f,0,x1-24.0f,490.0f,4.0f,0.11f,0.14f,0.16f);
+    gl_box(x0+16.0f,158.0f,4.0f,x1-32.0f,482.0f,5.0f,0.16f,0.21f,0.24f);
+    for(float x=x0+28.0f;x<x1-32.0f;x+=80.0f)
+        gl_box(x,162.0f,5.1f,x+2.0f,478.0f,5.5f,0.055f,0.070f,0.080f);
+    for(float y=170.0f;y<480.0f;y+=80.0f)
+        gl_box(x0+20.0f,y,5.1f,x1-34.0f,y+2.0f,5.5f,0.055f,0.070f,0.080f);
+    gl_box(x0+16.0f,150.0f,5.0f,x1-32.0f,158.0f,9.0f,0.20f,0.29f,0.36f);
+    gl_box(x0+16.0f,482.0f,5.0f,x1-32.0f,490.0f,9.0f,0.20f,0.29f,0.36f);
+    gl_glow_quad(x0+20.0f,151.0f,x1-34.0f,157.0f,5.3f,0.28f,0.58f,0.82f,0.18f);
+    gl_glow_quad(x0+20.0f,483.0f,x1-34.0f,489.0f,5.3f,0.28f,0.58f,0.82f,0.18f);
+    /* Raked command console directly in front of the three seats. */
+    gl_box(2490.0f,150.0f,5.0f,2542.0f,490.0f,26.0f,0.070f,0.085f,0.095f);
+    gl_box(2492.0f,154.0f,26.0f,2540.0f,486.0f,30.0f,0.11f,0.14f,0.16f);
+    gl_glow_quad(2492.0f,156.0f,2538.0f,484.0f,30.2f,0.18f,0.44f,0.64f,0.28f);
+    for(float y=166.0f;y<480.0f;y+=18.0f)
+        gl_box(2491.0f,y,12.0f,2494.0f,y+2.0f,18.0f,0.08f,0.10f,0.12f);
+    g6m_console_y(y0,2220.0f,2420.0f,1,0.24f,0.62f,0.92f,light);
+    g6m_console_y(y0,2500.0f,2700.0f,1,0.24f,0.62f,0.92f,light);
+    g6m_console_y(y1,2220.0f,2420.0f,-1,1.0f,0.48f,0.12f,light);
+    g6m_console_y(y1,2500.0f,2700.0f,-1,1.0f,0.48f,0.12f,light);
+    /* Low forward console bank below the viewport sill; it must not cover the
+     * bridge window itself. The control surfaces face the chairs. */
+    gl_box(x1-30.0f,140.0f,0,x1,500.0f,29.0f,0.065f,0.075f,0.080f);
+    gl_box(x1-28.0f,144.0f,29.0f,x1-2.0f,496.0f,33.0f,0.11f,0.13f,0.14f);
+    gl_box(x1-26.0f,150.0f,33.0f,x1-4.0f,490.0f,35.0f,0.045f,0.055f,0.065f);
+    for(float y=160.0f;y<488.0f;y+=18.0f)
+        gl_box(x1-29.0f,y,14.0f,x1-25.0f,y+2.0f,18.0f,0.08f,0.09f,0.10f);
+    gl_glow_quad(x1-28.0f,146.0f,x1-2.0f,494.0f,13.0f,0.16f,0.30f,0.44f,0.30f);
+    for(int i=0;i<3;i++){
+        float y=210.0f+(float)i*110.0f;
+        float seat=0.30f+0.04f*(float)(i==1);
+        gl_box(2412.0f,y-17.0f,10.0f,2458.0f,y+17.0f,18.0f,seat,seat+0.12f,seat+0.18f);
+        gl_box(2408.0f,y-19.0f,18.0f,2418.0f,y+19.0f,53.0f,0.14f,0.20f,0.25f);
+        gl_box(2402.0f,y-20.0f,52.0f,2418.0f,y+20.0f,58.0f,0.10f,0.15f,0.20f);
+        gl_box(2412.0f,y-23.0f,25.0f,2458.0f,y-17.0f,30.0f,0.09f,0.11f,0.12f);
+        gl_box(2412.0f,y+17.0f,25.0f,2458.0f,y+23.0f,30.0f,0.09f,0.11f,0.12f);
+        gl_box(2420.0f,y-5.0f,28.0f,2425.0f,y+5.0f,48.0f,0.24f,0.32f,0.38f);
+        gl_box(2432.0f,y-8.0f,8.0f,2438.0f,y+8.0f,14.0f,0.075f,0.080f,0.080f);
+        gl_box(2430.0f,y-12.0f,6.0f,2440.0f,y+12.0f,10.0f,0.10f,0.10f,0.10f);
+    }
+    for(float x=2340.0f;x<2640.0f;x+=60.0f)
+        gl_box(x,y0+14.0f,121.0f,x+8.0f,y1-14.0f,125.0f,0.10f,0.12f,0.13f);
+    for(int i=0;i<2;i++){
+        float y=i?y1-24.0f:y0+10.0f;
+        gl_box(x0+20.0f,y,112.0f,x1-20.0f,y+14.0f,118.0f,0.08f,0.09f,0.10f);
+        gl_glow_quad(x0+24.0f,y+3.0f,x1-24.0f,y+11.0f,116.0f,0.30f,0.50f,0.76f,0.12f);
+    }
+    gl_glow_quad(2220.0f,180.0f,2700.0f,470.0f,2.4f,0.18f,0.28f,0.40f,0.10f);
+}
+static void g6m_communications(float light)
+{
+    const float x0=1376.0f,x1=1760.0f,y0=-192.0f,y1=224.0f;
+    g6m_room_shell(x0,y0,x1,y1,1,light);
+    g6m_console_x(x0,26.0f,116.0f,1,0.20f,0.78f,1.0f,light);
+    g6m_console_x(x0,132.0f,204.0f,1,0.20f,0.78f,1.0f,light);
+    g6m_console_x(x1,-150.0f,-60.0f,-1,0.32f,0.64f,0.94f,light);
+    g6m_screen_y(y0,1408.0f,1570.0f,52.0f,112.0f,1,0.16f,0.58f,0.94f);
+    g6m_screen_y(y0,1590.0f,1730.0f,52.0f,112.0f,1,0.32f,0.48f,0.86f);
+    gl_disc_x(x0+1.2f,88.0f,84.0f,25.0f,24,0.10f,0.42f,0.20f);
+    for(int i=0;i<3;i++)
+        gl_disc_x(x0+1.6f,88.0f,84.0f,10.0f+(float)i*7.0f,24,0.30f,0.74f,0.42f);
+    gl_glow_wall_x(x0+2.4f,60.0f,116.0f,60.0f,108.0f,0.24f,0.72f,0.46f,0.18f);
+    g6m_chair(1500.0f,160.0f,0.28f,0.38f,0.46f);
+    g6m_chair(1620.0f,120.0f,0.28f,0.38f,0.46f);
+    for(float y=y0+20.0f;y<y1-30.0f;y+=80.0f)
+        gl_box(x0+36.0f,y,112.0f,x1-24.0f,y+3.0f,118.0f,0.09f,0.10f,0.11f);
+    gl_glow_quad(x0+16.0f,y0+16.0f,x1-16.0f,y1-16.0f,2.4f,0.14f,0.28f,0.42f,0.07f);
+}
+static void g6m_crew_quarters(float light)
+{
+    const float x0=1760.0f,x1=2144.0f,y0=-192.0f,y1=224.0f;
+    g6m_room_shell(x0,y0,x1,y1,2,light);
+    g6m_bunk(x0,-166.0f,-54.0f,1);
+    g6m_bunk(x0,26.0f,138.0f,1);
+    g6m_locker(x1,-150.0f,-56.0f,-1);
+    g6m_locker(x1,-30.0f,64.0f,-1);
+    g6m_bunk(x1,96.0f,196.0f,-1);
+    gl_observation_window_y(y0,1888.0f,2048.0f,32.0f,112.0f,1,gl_tex[GT_SPACE_DUST]);
+    gl_box(2034.0f,52.0f,0,2092.0f,112.0f,30.0f,0.18f,0.15f,0.11f);
+    gl_box(2038.0f,56.0f,30.0f,2088.0f,108.0f,33.0f,0.30f,0.24f,0.16f);
+    g6m_chair(2020.0f,40.0f,0.42f,0.32f,0.20f);
+    g6m_chair(2020.0f,124.0f,0.42f,0.32f,0.20f);
+    for(float y=y0+18.0f;y<y1-18.0f;y+=72.0f){
+        gl_box(x0+18.0f,y,112.0f,x1-18.0f,y+3.0f,118.0f,0.12f,0.10f,0.08f);
+        gl_glow_quad(x0+20.0f,y+0.5f,x1-20.0f,y+2.5f,117.0f,0.82f,0.48f,0.16f,0.10f);
+    }
+    gl_glow_quad(x0+16.0f,y0+16.0f,x1-16.0f,y1-16.0f,2.4f,0.42f,0.26f,0.12f,0.08f);
+}
+static void g6m_medical(float light)
+{
+    const float x0=1376.0f,x1=1760.0f,y0=416.0f,y1=832.0f;
+    g6m_room_shell(x0,y0,x1,y1,3,light);
+    for(int i=0;i<3;i++){
+        float y=460.0f+(float)i*112.0f;
+        gl_tex_quad_tint(gl_tex[GT_ART_PANEL],x0+0.45f,y,x0+0.45f,y+96.0f,24,108,
+                         0,0,1,1,1.18f);
+        gl_tex_quad_tint(gl_tex[GT_ART_PANEL],x1-0.45f,y,x1-0.45f,y+96.0f,24,108,
+                         0,0,1,1,1.10f);
+        gl_box(x0+0.6f,y,104.0f,x0+1.4f,y+96.0f,108.0f,0.42f,0.82f,0.80f);
+        gl_glow_wall_x(x0+0.8f,y+2.0f,y+94.0f,104.0f,107.0f,0.36f,0.86f,0.82f,0.24f);
+    }
+    gl_box(x1-1.2f,610.0f,55.0f,x1-0.2f,670.0f,64.0f,0.86f,0.94f,0.94f);
+    gl_box(x1-1.2f,628.0f,40.0f,x1-0.2f,652.0f,88.0f,0.86f,0.94f,0.94f);
+    gl_glow_wall_x(x1-1.25f,606.0f,674.0f,48.0f,92.0f,0.30f,0.72f,0.70f,0.18f);
+    g6m_med_bed(1432.0f,520.0f);
+    g6m_med_bed(1432.0f,700.0f);
+    g6m_med_bed(1700.0f,620.0f);
+    g6m_med_cabinet(x1,460.0f,570.0f,-1);
+    g6m_med_cabinet(x0,600.0f,720.0f,1);
+    gl_observation_window_y(y1,1504.0f,1664.0f,32.0f,112.0f,-1,gl_tex[GT_SPACE_PLANET]);
+    g6m_screen_x(x1,700.0f,790.0f,48.0f,92.0f,-1,0.28f,0.82f,0.76f);
+    g6m_screen_y(y1,1600.0f,1720.0f,44.0f,92.0f,-1,0.72f,0.92f,0.92f);
+    gl_box(1500.0f,490.0f,112.0f,1640.0f,500.0f,118.0f,0.18f,0.20f,0.21f);
+    gl_glow_quad(1520.0f,492.0f,1620.0f,498.0f,117.0f,0.80f,0.96f,0.98f,0.20f);
+    for(float y=y0+30.0f;y<y1-30.0f;y+=90.0f)
+        gl_box(x0+16.0f,y,110.0f,x1-16.0f,y+2.0f,116.0f,0.16f,0.18f,0.18f);
+    gl_glow_quad(x0+16.0f,y0+16.0f,x1-16.0f,y1-16.0f,2.4f,0.34f,0.52f,0.54f,0.08f);
+}
+static void g6m_engineering_control(float light)
+{
+    const float x0=1760.0f,x1=2144.0f,y0=416.0f,y1=832.0f;
+    g6m_room_shell(x0,y0,x1,y1,4,light);
+    g6m_console_x(x0,470.0f,570.0f,1,1.0f,0.56f,0.14f,light);
+    g6m_console_x(x0,610.0f,710.0f,1,1.0f,0.56f,0.14f,light);
+    g6m_console_x(x1,470.0f,570.0f,-1,0.96f,0.42f,0.10f,light);
+    g6m_console_x(x1,610.0f,710.0f,-1,0.96f,0.42f,0.10f,light);
+    g6m_screen_y(y1,1810.0f,1930.0f,46.0f,100.0f,-1,1.0f,0.58f,0.18f);
+    g6m_screen_y(y1,1980.0f,2100.0f,46.0f,100.0f,-1,0.92f,0.38f,0.10f);
+    gl_box(1910.0f,690.0f,0,1990.0f,770.0f,14.0f,0.13f,0.13f,0.12f);
+    gl_box(1918.0f,698.0f,14.0f,1982.0f,762.0f,20.0f,0.24f,0.20f,0.14f);
+    gl_cyl_z(1952.0f,730.0f,14.0f,26.0f,36.0f,20,0.16f,0.15f,0.12f);
+    gl_cyl_z(1952.0f,730.0f,26.0f,74.0f,30.0f,20,0.76f,0.30f,0.055f);
+    for(float z=30.0f;z<72.0f;z+=10.0f)
+        gl_cyl_z(1952.0f,730.0f,z,z+3.0f,31.0f,20,0.15f,0.11f,0.075f);
+    gl_cyl_z(1952.0f,730.0f,38.0f,62.0f,25.0f,20,1.0f,0.56f,0.10f);
+    gl_cyl_z(1952.0f,730.0f,74.0f,82.0f,34.0f,20,0.18f,0.15f,0.10f);
+    for(int i=0;i<12;i++){
+        float a=(float)i*6.2831853f/12.0f;
+        gl_box(1952.0f+cosf(a)*31.0f,730.0f+sinf(a)*31.0f,30.0f,
+               1952.0f+cosf(a)*33.0f,730.0f+sinf(a)*33.0f,70.0f,1.0f,0.52f,0.08f);
+    }
+    gl_glow_quad(1900.0f,680.0f,2004.0f,780.0f,21.0f,1.0f,0.38f,0.04f,0.18f);
+    for(float y=y0+26.0f;y<y1-26.0f;y+=72.0f){
+        gl_cyl_x(x0+30.0f,x1-30.0f,y,112.0f,4.0f,8,0.24f,0.16f,0.08f);
+        gl_cyl_x(x0+30.0f,x1-30.0f,y+8.0f,119.0f,3.0f,8,0.12f,0.10f,0.09f);
+    }
+    gl_glow_quad(x0+16.0f,y0+16.0f,x1-16.0f,y1-16.0f,2.4f,0.42f,0.22f,0.08f,0.08f);
+}
+static void g6m_forward_section(float light)
+{
+    g6m_corridor(light);
+    g6m_bridge(light);
+    g6m_communications(light);
+    g6m_crew_quarters(light);
+    g6m_medical(light);
+    g6m_engineering_control(light);
+}
+
+static void gl_corridor(float light, const Status *st) {
     gl_corridor_static();
     gl_north_corridor(light);
     gl_south_room(light);
     gl_west_wing(light);
+    g6m_forward_section(light);
     /* Dynamic lamp lenses (Glon light pulse). */
     for (int x=820;x<1240;x+=160)
         gl_light_panel(x+13,296,x+67,344,125.7f,light);
-    gl_blast_door(light,door_open);
+    gl_auto_doors(st,light);
 }
 static void gl_corpse_planes(const Status *st,float alpha,float height) {
     /* Two world-aligned low planes, not a camera-facing billboard. The corpse
@@ -7029,7 +8160,7 @@ static void gl_draw_cocoons(const Status *st){
     if(!gl_active) return;
     static int diag=-1;
     if(diag<0){ const char *e=getenv("G6J3_DIAG"); diag=e?atoi(e):0; }
-    static float anchor=-999.0f;
+    static float anchor=-990.0f;
     if(anchor<-100.0f){ const char *e=getenv("G6J3_COCOON_ANCHOR"); anchor=e?strtof(e,NULL):-0.01f; }
     int no_depth=(diag==1 || diag==4), solid=(diag==2 || diag==4), cull=(diag==3), tris=(diag==5), noblend=(diag==6);
     if(no_depth) glDisable(GL_DEPTH_TEST);
@@ -7060,7 +8191,7 @@ static void gl_scene(const Status *st, const Obj *objs, int nobj) {
     gl_projection(); gl_view(last_px, last_py, st_current_angle, st->jump_z);
     glDisable(GL_TEXTURE_2D); glDisable(GL_BLEND); glDepthMask(GL_TRUE); glEnable(GL_DEPTH_TEST);
     float l=0.72f + 0.16f*(float)sin((double)st->light*0.09);
-    gl_corridor(l, st->door_open);
+    gl_corridor(l, st);
     gl_engineering_room(l);
     /* depth-tested, alpha-tested billboards */
     glEnable(GL_TEXTURE_2D); glEnable(GL_ALPHA_TEST); glAlphaFunc(GL_GREATER,0.25f);
@@ -7188,6 +8319,7 @@ static void sfx_smoke_step(int frames) {
 static int interactive_gl(int w, int h) {
     if (gl_init(w,h,1)!=0) { fprintf(stderr,"gl: falling back to CPU renderer\n"); return -1; }
     gl_active = 1;
+    g6n_auto_doors=1;
     printf("G5p renderer=OpenGL framebuffer=%dx%d interactive=on\n",w,h);
     load_session(); build_blocks();
     cell spawn_orientation_block=parse_source("[ doom/angle: 240 doom/aim ]", "spawn orientation");
@@ -8560,6 +9692,92 @@ static int g6k_corridor_shots(const char *dir,int w,int h){
     }
     SDL_GL_DeleteContext(gl_ctx); SDL_DestroyWindow(gl_win); SDL_Quit(); return 0;
 }
+
+static int g6m_forward_shots(const char *dir,int w,int h){
+    if(gl_init(w,h,0)!=0) return 2;
+    gl_active=1; gl_hide_weapon=1; load_session(); build_blocks();
+    struct P { const char *name; int px,py,angle,pitch; } poses[]={
+        {"01-forward-entry",1220,320,0,0},
+        {"02-spine-entry",1320,320,0,0},
+        {"03-spine-mid",1680,320,0,0},
+        {"04-spine-lookback",1900,320,128,0},
+        {"05-bridge-threshold",2100,320,0,0},
+        {"06-bridge-command",2260,260,0,0},
+        {"07-bridge-window",2600,320,0,0},
+        {"08-bridge-south-console",2450,420,64,0},
+        {"09-bridge-aft",2500,320,128,0},
+        {"10-comms-portal",1568,260,192,0},
+        {"11-comms-console",1680,120,128,0},
+        {"12-comms-west-screens",1680,190,128,0},
+        {"13-comms-east-wall",1480,20,0,0},
+        {"14-crew-portal",1952,260,192,0},
+        {"15-crew-bunks",2080,100,128,0},
+        {"16-crew-west-bunks",1810,80,0,0},
+        {"17-crew-porthole",1960,60,192,0},
+        {"18-medical-portal",1568,380,64,0},
+        {"19-medical-beds",1710,740,128,0},
+        {"20-medical-window",1580,700,64,0},
+        {"21-eng-portal",1952,380,64,0},
+        {"22-eng-core",1952,560,64,0},
+        {"23-eng-screens",1820,620,0,0},
+        {"24-spine-east",1500,320,0,0},
+        {"25-g6l-east-corridor",900,320,0,0},
+        {"26-g6l-west-hall",1000,760,128,0},
+        {"27-bridge-portrait",2300,220,0,8},
+        {"28-comms-wide",1500,180,192,0}
+    };
+    for(size_t i=0;i<sizeof poses/sizeof poses[0];i++){
+        if(gl_apply_pose(poses[i].px,poses[i].py,poses[i].angle,64,0,0,0,5)!=0) return 2;
+        int px,py,pa; Status st;
+        if(get_state(&px,&py,&pa)!=0 || get_status(&st)!=0) return 2;
+        st_current_angle=pa; set_look_pitch(poses[i].pitch);
+        gl_scene(&st,NULL,0);
+        char path[4096]; snprintf(path,sizeof path,"%s/%s.ppm",dir,poses[i].name);
+        gl_save_ppm(path,w,h);
+        printf("g6m %s player=%d,%d angle=%d\n",poses[i].name,px,py,pa);
+    }
+    SDL_GL_DeleteContext(gl_ctx); SDL_DestroyWindow(gl_win); SDL_Quit(); return 0;
+}
+
+static int g6n_door_shots(const char *dir,int w,int h){
+    if(gl_init(w,h,0)!=0) return 2;
+    gl_active=1; g6n_auto_doors=0; gl_hide_weapon=1;
+    load_session(); build_blocks();
+    struct P { const char *name; int px,py,angle,pitch,door,open,state; } poses[]={
+        {"01-bridge-closed",1930,320,0,0,G6N_DOOR_BRIDGE,0,0},
+        {"02-bridge-partial",1930,320,0,0,G6N_DOOR_BRIDGE,32,1},
+        {"03-bridge-open",1930,320,0,0,G6N_DOOR_BRIDGE,64,2},
+        {"04-bridge-sign-approach",1930,320,0,0,G6N_DOOR_BRIDGE,32,1},
+        {"05-main-access",1080,320,0,0,G6N_DOOR_MAIN_ACCESS,32,1},
+        {"06-comms",1568,400,192,0,G6N_DOOR_COMMS,32,1},
+        {"07-crew",1952,400,192,0,G6N_DOOR_CREW,32,1},
+        {"08-medical",1568,240,64,0,G6N_DOOR_MED,32,1},
+        {"09-eng-control",1952,240,64,0,G6N_DOOR_ENG_CONTROL,32,1},
+        {"10-engineering",900,320,128,0,G6N_DOOR_ENGINEERING,64,2},
+        {"11-wall-lettering-north",2400,220,192,0,-1,0,0},
+        {"12-wall-lettering-south",2400,420,64,0,-1,0,0},
+        {"13-comms-closed",1568,400,192,0,G6N_DOOR_COMMS,0,0},
+        {"14-medical-closed",1568,240,64,0,G6N_DOOR_MED,0,0},
+        {"15-engineering-closed",900,320,128,0,G6N_DOOR_ENGINEERING,0,0},
+        {"16-bridge-closed-close",2050,320,0,0,G6N_DOOR_BRIDGE,0,0},
+        {"17-bridge-panels",1930,320,0,0,G6N_DOOR_BRIDGE,48,1}
+    };
+    for(size_t i=0;i<sizeof poses/sizeof poses[0];i++){
+        if(gl_apply_pose(poses[i].px,poses[i].py,poses[i].angle,64,0,0,0,5)!=0) return 2;
+        if(poses[i].door>=0)
+            if(g6n_force_door(poses[i].door,poses[i].open,poses[i].state,90)!=0) return 2;
+        int px,py,pa; Status st;
+        if(get_state(&px,&py,&pa)!=0 || get_status(&st)!=0) return 2;
+        st_current_angle=pa; set_look_pitch(poses[i].pitch);
+        gl_scene(&st,NULL,0);
+        char path[4096]; snprintf(path,sizeof path,"%s/%s.ppm",dir,poses[i].name);
+        gl_save_ppm(path,w,h);
+        printf("g6n %s player=%d,%d angle=%d door=%d open=%d state=%d\n",
+               poses[i].name,px,py,pa,poses[i].door,poses[i].open,poses[i].state);
+    }
+    SDL_GL_DeleteContext(gl_ctx); SDL_DestroyWindow(gl_win); SDL_Quit(); return 0;
+}
+
 static int g6j3_hatching_shots(const char *dir,int w,int h){
     if(gl_init(w,h,0)!=0) return 2;
     gl_active=1; gl_hide_weapon=1; objects_mode=1; load_session(); build_blocks(); reset();
@@ -8808,6 +10026,19 @@ int main(int argc, char **argv) {
             if(ambient_volume_pct>100)ambient_volume_pct=100;
         }
         if (strcmp(argv[i], "--no-audio") == 0) audio_disabled = 1;
+        if (strcmp(argv[i], "--auto-doors") == 0) g6n_auto_doors = 1;
+        if (strcmp(argv[i], "--manual-doors") == 0) g6n_auto_doors = 0;
+        if (strcmp(argv[i], "--g6n-simple-proximity") == 0) g6n_simple_proximity = 1;
+        if (strcmp(argv[i], "--g6n-broadphase") == 0) g6n_broadphase = 1;
+        if (strcmp(argv[i], "--g6n-no-broadphase") == 0) g6n_broadphase = 0;
+        if (strcmp(argv[i], "--g6n-door-broadphase") == 0) g6n_door_broadphase = 1;
+        if (strcmp(argv[i], "--g6n-no-door-broadphase") == 0) g6n_door_broadphase = 0;
+        if (strcmp(argv[i], "--g6n-disable-door-collision") == 0) { g6n_door_collision = 0; g6n_door_check = 0; g6n_door_los = 0; }
+        if (strcmp(argv[i], "--g6n-disable-door-check") == 0) g6n_door_check = 0;
+        if (strcmp(argv[i], "--g6n-disable-door-los") == 0) g6n_door_los = 0;
+        if (strcmp(argv[i], "--g6n-disable-door-render") == 0) g6n_door_render = 0;
+        if (strcmp(argv[i], "--g6n-disable-door-audio") == 0) g6n_door_audio = 0;
+        if (strcmp(argv[i], "--g6n-single-sided-walls") == 0) g6n_single_sided_walls = 1;
         if (strcmp(argv[i], "--smoke-frames") == 0 && i+1<argc) smoke_frames=atoi(argv[++i]);
         if (strcmp(argv[i], "--sfx-smoke") == 0) sfx_smoke=1;
         if (strcmp(argv[i], "--portal-smoke") == 0) portal_smoke=1;
@@ -8887,6 +10118,12 @@ int main(int argc, char **argv) {
     if (argc > 1 && strcmp(argv[1], "--collision-probe-test") == 0) return collision_probe_test();
     if (argc > 1 && strcmp(argv[1], "--g6l-station-test") == 0) return g6l_station_test();
     if (argc > 1 && strcmp(argv[1], "--g6l-traversal-test") == 0) return g6l_traversal_test();
+    if (argc > 1 && strcmp(argv[1], "--g6m-station-test") == 0) return g6m_station_test();
+    if (argc > 1 && strcmp(argv[1], "--g6m-traversal-test") == 0) return g6m_traversal_test();
+    if (argc > 1 && strcmp(argv[1], "--g6n-door-test") == 0) return g6n_door_test();
+    if (argc > 1 && strcmp(argv[1], "--g6n-orientation-test") == 0) return g6n_orientation_test();
+    if (argc > 1 && strcmp(argv[1], "--g6n-audio-test") == 0) return g6n_audio_test();
+    if (argc > 1 && strcmp(argv[1], "--g6n-perf-test") == 0) return g6n_perf_test();
     if (argc > 1 && strcmp(argv[1], "--cocoon-test") == 0) return cocoon_test();
     if (argc > 1 && strcmp(argv[1], "--multi-alien-test") == 0) return multi_alien_test();
     if (argc > 1 && strcmp(argv[1], "--tracker-multi-test") == 0) return tracker_multi_test();
@@ -9017,6 +10254,14 @@ int main(int argc, char **argv) {
     if (argc > 2 && strcmp(argv[1], "--gl-g6k-shots") == 0) {
         int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
         return g6k_corridor_shots(argv[2],w,h);
+    }
+    if (argc > 2 && strcmp(argv[1], "--gl-g6m-shots") == 0) {
+        int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
+        return g6m_forward_shots(argv[2],w,h);
+    }
+    if (argc > 2 && strcmp(argv[1], "--gl-g6n-shots") == 0) {
+        int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;
+        return g6n_door_shots(argv[2],w,h);
     }
     if (argc > 2 && strcmp(argv[1], "--gl-hatch7-angles") == 0) {
         int w=argc>3?atoi(argv[3]):960, h=argc>4?atoi(argv[4]):600;

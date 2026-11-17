@@ -778,3 +778,58 @@ measured 410 ms offset, aligning the 680 ms impact with the 267 ms closed state.
 Opening audio starts at the asset beginning. `--door-sync-test`,
 `--door-trace`, `--cpu-door-sequence` and `--gl-door-sequence` cover both sides
 and every closing frame. See `G6F2-DOOR-SYNC-REPORT.md`.
+
+### G6M forward-section construction kit
+
+G6M extends the accepted G6L vessel forward through a 192-wide central access
+corridor to a bridge/flight deck, communications room, crew quarters, medical
+bay and engineering control. The deck uses `+X` as bow and `+Y` as starboard;
+the original spawn still faces forward. Existing G6k/G6L geometry, door,
+cocoon and alien gameplay are retained.
+
+The new rooms are assembled from reusable recipes in `doom-host.c`
+(`g6m_room_shell`, `g6m_corridor`, portals, windows, screens, consoles,
+bunks, lockers and medical furniture). Their dimensions and extension rules
+are in `G6M-CONSTRUCTION-RECIPES.md`. Renderer, collision and LOS wall tables
+are checked for exact agreement by `tests/check_g6m_layout.py`.
+
+`make test` includes `check_g6m_layout.py`, `--g6m-station-test` and
+`--g6m-traversal-test`. The traversal starts at the original spawn, reaches
+the bridge, visits every new room and returns to the spawn using normal
+movement/collision. See `G6M-FORWARD-SECTION-REPORT.md` and
+`evidence/g6m/`. Native Windows acceptance remains pending.
+
+### G6N automatic blast doors and signage
+
+G6N installs seven automatic blast doors using one shared component:
+ENGINEERING, MAIN ACCESS, BRIDGE, COMMS, CREW QUARTERS, MED BAY and
+ENGINEERING CONTROL. Doors open on player/Alien proximity, stay open while
+occupied or approached, close after a delay, reverse while obstructed, and use
+their actual leaf spans for collision and line of sight. The old x=768 manual
+blast door is retained through compatibility aliases and gains the automatic
+trigger.
+
+Door configuration is canonical in `doom-host.c` and injected into Glon as one
+flat block plus a mutable state block. The automatic controller is
+`g6n-auto.glon`, loaded only when automatic doors are enabled. Door signs use
+a four-direction wall-axis helper; G6M wall skins now draw both faces with
+depth-selected U order, correcting the mirrored A-3 lettering.
+
+G6N.1 makes side-room activation directional: axis-1 doors use configurable
+`side`, `corridor_depth`, `room_depth` and `edge` values, keeping the centre
+corridor pass-by lane from opening COMMS/CREW/MED/CONTROL. Opening and closing
+use separate per-door audio tags and a 16-voice pool, so the opening hiss is
+not erased when closing starts.
+
+G6N.2 adds a conservative static union AABB over the seven door portals before
+the unchanged exact leaf collision/LOS tests. It is enabled by default and can
+be compared with `--g6n-no-door-broadphase`; `make broadphase-test` verifies
+identical probe results and records performance. The central corridor remains
+inside the union, so the exact per-door leaf narrowphase is the remaining
+measured bottleneck.
+
+`make test` includes `--g6n-door-test`, `--g6n-orientation-test`,
+`--g6n-audio-test` and `--gl-g6n-shots`. See
+`G6N1-DOOR-PROXIMITY-AUDIO-REPORT.md`, `G6N2-BROADPHASE-REPORT.md`,
+`evidence/g6n1/` and `evidence/g6n2/`; door appearance evidence remains under
+`evidence/g6n/`. Native Windows acceptance remains pending.

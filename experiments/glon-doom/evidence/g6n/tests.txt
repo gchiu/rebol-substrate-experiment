@@ -1,0 +1,34 @@
+G6N applicable regression suite
+Date: 2026-11-18
+Configuration: Linux x86-64, 960×600 OpenGL/D3D12 (WSLg), 64K Glon reference
+
+make test: PASSED (exit 0; full log in tests-full.txt)
+
+G6N-specific:
+  --g6n-door-test: PASSED
+  --g6n-orientation-test: PASSED
+  --gl-g6n-shots: 17 captures generated and inspected
+
+Covered by g6n-door-test:
+  all doors initially closed
+  player proximity trigger
+  progressive opening and full open
+  complete bridge traversal
+  closing after departure
+  reopening during closing
+  obstruction reverses closing
+  closed/partial/open collision and LOS
+  engineering door automatic open/close
+  alien proximity trigger and passage
+  hatchling room confinement
+  repeated open/close cycles
+  independent door state
+
+Retained suite: self-test, G6L/G6M tests, gameplay/navigation, combat, cocoon,
+audio/SFX/E2E, frozen-S1, and the rest of make test all pass.
+
+Frozen S1: f90496c26dc45c7a387d8fc8639cd2781507d3d2 (unchanged)
+Loader (auto doors off): after game 22,121/25,000 used (2,879 free);
+after host blocks 23,442/25,000 used (1,558 free).
+Loader (auto doors on): after host blocks 23,974/25,000 used (1,026 free).
+SHA-256: 668c2525146f80b9218e4b3878fddff531b029cdb46f59ca229314af5da8d6e9

@@ -1,0 +1,27 @@
+g6m traversal central corridor: 1304,320 angle=0
+PASS central corridor reached got=1
+PASS central corridor valid   got=1
+g6m traversal bridge: 2344,320 angle=0
+PASS bridge reached           got=1
+PASS bridge valid             got=1
+g6m traversal back in central corridor: 1568,320 angle=128
+PASS back in central corridor got=1
+g6m traversal communications: 1568,-160 angle=192
+PASS communications entered   got=1
+PASS communications valid     got=1
+g6m traversal crew quarters: 1952,-160 angle=192
+PASS crew quarters entered    got=1
+PASS crew quarters valid      got=1
+g6m traversal medical bay: 1568,800 angle=64
+PASS medical bay entered      got=1
+PASS medical bay valid        got=1
+g6m traversal engineering control: 1952,608 angle=64
+PASS engineering control entered got=1
+PASS engineering control valid got=1
+g6m traversal engineering room: 592,320 angle=128
+PASS engineering room reached got=1
+PASS engineering room valid   got=1
+g6m traversal original spawn: 320,320 angle=128
+PASS original spawn reached   got=320
+PASS spawn valid              got=1
+g6m-traversal-test: PASSED

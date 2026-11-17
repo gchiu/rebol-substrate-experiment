@@ -1,0 +1,31 @@
+G6M forward section deck plan
+Orientation: +X forward/bow, +Y starboard, -Y port, +Z up. Spawn faces +X.
+World bounds: x=128..2784, y=-192..1024, z=0..128.
+
+Existing G6L spaces retained:
+  engineering 128..768 x 128..640; east corridor 768..1280 x 256..384
+  starboard corridor 1152..1280 x 384..1024; machine hall 768..1152 x 384..1024
+  observation 128..768 x 640..1024
+
+G6M new spaces:
+  central access corridor x=1280..2144 y=224..416 (864 x 192)
+  communications        x=1376..1760 y=-192..224 (384 x 416)
+  crew quarters         x=1760..2144 y=-192..224 (384 x 416)
+  medical bay           x=1376..1760 y=416..832 (384 x 416)
+  engineering control   x=1760..2144 y=416..832 (384 x 416)
+  bridge / flight deck  x=2144..2784 y=64..576 (640 x 512)
+
+Portals:
+  G6L east -> central spine x=1280 y=256..384
+  central -> communications y=224 x=1488..1648
+  central -> crew quarters y=224 x=1872..2032
+  central -> medical y=416 x=1488..1648
+  central -> engineering control y=416 x=1872..2032
+  central -> bridge x=2144 y=224..416
+
+Observation windows:
+  bridge forward x=2784 y=192..432; crew y=-192 x=1888..2048; medical y=832 x=1504..1664
+  existing G6L windows unchanged at x=128 and y=1024
+
+Route: spawn (320,320) -> east corridor -> central spine -> bridge ->
+communications -> crew -> medical -> engineering control -> engineering -> spawn.

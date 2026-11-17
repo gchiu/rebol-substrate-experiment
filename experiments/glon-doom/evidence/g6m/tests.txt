@@ -1,0 +1,35 @@
+G6M applicable regression suite
+Date: 2026-11-17
+Configuration: Linux x86-64, 960×600 OpenGL/D3D12 (WSLg), 64K Glon reference
+
+make test: PASSED (exit 0; full log in tests-full.txt)
+
+Included and passed:
+  check_g6m_layout.py
+  check_space_assets.py
+  --self-test
+  --g6l-station-test
+  --g6l-traversal-test
+  --g6m-station-test
+  --g6m-traversal-test
+  --entrance-test
+  --collision-probe-test
+  --g6i2-gameplay-test
+  --cocoon-test
+  --stationary-test
+  --multi-alien-test
+  --combat-test
+  --door-sync-test
+  --corpse-stability-test
+  --audio-test
+  --sfx-test
+  --audio-e2e
+  ./check-frozen-s1.sh
+
+Frozen S1: f90496c26dc45c7a387d8fc8639cd2781507d3d2 (unchanged)
+G6M layout check: render, collision and LOS each have the same 20-wall set.
+Traversal: original spawn -> central spine -> bridge -> communications ->
+crew quarters -> medical -> engineering control -> engineering -> spawn.
+Windows cross-build: dist/g6m/windows/doom.exe, 8,275,968 bytes,
+SHA-256 eb1039bd1644a69972d57b36fdbc5410c7232d4b47b251468bd94c74df57ef95.
+Native Windows visual/gameplay acceptance remains pending.
