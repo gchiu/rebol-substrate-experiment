@@ -1223,6 +1223,11 @@ visible layer was the base wall, not the overlay. Correction `637aa1f` paints
 the north corridor base boundary walls themselves with the full `GT_ART_PANEL`
 texture (`u=length/80`), adds the previously missing west span, removes the
 redundant overlay skins/panels, and leaves the east corridor pixel-identical.
-Focused tests and frozen-S1/header checks pass. Corrected Windows SHA-256
-`45042466...`; native visual acceptance remains pending. Report:
-`experiments/glon-doom/G6K-NORTH-CORRIDOR-REPORT.md`.
+A third native inspection showed only the left wall corrected. The actual
+corridor is the x=1152..1280 space: left x=1152 matched the old side test, but
+right x=1280 and far y=1024 still used the shared `GT_SERVICE` base wall. Fix
+`486f855` splits the shared x=1280 base wall at y=384 (preserving the accepted
+east-corridor segment), classifies the north right wall and far wall, and adds
+actual-corridor diagnostic views. Focused tests, frozen-S1/header checks pass.
+The corrected Windows SHA-256 is `69ecc279...`; native visual acceptance remains
+pending. Report: `experiments/glon-doom/G6K-NORTH-CORRIDOR-REPORT.md`.
