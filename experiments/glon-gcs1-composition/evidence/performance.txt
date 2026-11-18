@@ -1,0 +1,19 @@
+GCS-1 component composition performance
+Environment: WSLg D3D12, raylib 5.5 static, GLFW/X11, OpenGL 4.2, 1280x720.
+600-frame scripted camera sweep. Compared with archived structured raylib ABI
+commit 4f85a05, same machine and raylib build.
+
+Seven-door medians of five alternating runs:
+  ABI: avg 11.896 ms, p95 17.672 ms, Glon 1.628 ms, draw 10.278 ms, loader 42708
+  GCS: avg 11.921 ms, p95 17.441 ms, Glon 1.468 ms, draw 10.451 ms, loader 43252
+  GCS events ~0.0098 ms/frame, tick ~1.362 ms, status ~0.096 ms.
+
+One-door medians of three alternating runs:
+  ABI: avg 9.826 ms, p95 15.449 ms, Glon 0.285 ms, draw 9.539 ms
+  GCS: avg 10.095 ms, p95 15.493 ms, Glon 0.482 ms, draw 9.611 ms
+  GCS events ~0.0015 ms/frame, tick ~0.373 ms, status ~0.106 ms.
+
+Interpretation:
+- Frame differences are within host-load noise; no speed improvement claimed.
+- GCS adds switch/light tick and state: +544 loader cells over ABI.
+- Not comparable with G6N.2: different renderer, scene and method.

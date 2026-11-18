@@ -1,0 +1,33 @@
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs1-composition ./build/glon-gcs1 --test
+TEST initial closed
+PASS initial closed
+TEST near open: open=64 target=64
+PASS near open
+PASS native near distance
+PASS native far distance
+PASS closed collision blocked
+PASS closed door blocks movement
+PASS open collision clear
+TEST walk-through z=-5.200
+PASS walk-through
+TEST far close: open=0 target=0 timer=0
+PASS far close
+PASS obstruction reverse
+PASS invalid component id ignored
+PASS invalid component state ignored
+PASS switch controls linked light
+PASS switch toggles light off
+PASS unlinked switch leaves light off
+PASS multiple events ordered in one update
+PASS switch and door independence
+PASS invalid switch id ignored
+PASS save/reload config and composition
+PASS malformed config rejected
+PASS event ordering
+TEST repeated updates loader=43252->43252
+PASS repeated updates loader stable
+PASS seven-door independent activation
+PASS seven-door close all
+BENCH glon-7doors 3.301 ms/update loader=43252
+BENCH glon-1door 0.550 ms/update loader=43252
+RESULT PASSED glon_errors=0

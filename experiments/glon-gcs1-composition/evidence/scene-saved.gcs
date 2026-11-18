@@ -1,0 +1,14 @@
+# GCS-1 medical bay component description
+# type id host-object initial-state
+component door 0 host=door.0 init=0
+component door 1 host=door.1 init=0
+component door 2 host=door.2 init=0
+component door 3 host=door.3 init=0
+component door 4 host=door.4 init=0
+component door 5 host=door.5 init=0
+component door 6 host=door.6 init=0
+component switch 0 host=switch.0 init=0
+component switch 1 host=none init=0
+component light 0 host=light.0 init=0
+component light 1 host=light.1 init=0
+link switch 0 light 0

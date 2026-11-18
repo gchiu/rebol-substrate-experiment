@@ -1,0 +1,6 @@
+Screenshots (1280x720):
+  00-medbay-beds.png          room, door closed, switch/light off
+  01-light-off.png            visible wall switch and unlit main light
+  02-light-on.png             switch 0 toggled; linked light 0 on
+  03-door-open-light-off.png  door open through Glon proximity; light off
+  04-reloaded.png             fresh session reloaded from scene-saved.gcs
