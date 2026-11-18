@@ -8,12 +8,12 @@ commands:
   GCS6: GLON_ROOT=<repo> GCS_CONFIG=scene-openktg.gcs <gcs6>/build/glon-gcs6 --bench 600
   GCS6-MULTI: GCS_CONFIG=scene-openktg-multiroom.gcs ... --bench 600
 
-medians:
-  GCS-3 flat: avg=12.755 ms p95=20.246 draw=12.275 load=21.744 glon=0.490 config=1436
-  GCS-4 fixed: avg=14.039 ms p95=20.716 draw=13.253 load=28.998 glon=0.721 config=1948
-  GCS-5 graphs: avg=13.352 ms p95=20.936 draw=12.789 load=52.920 glon=0.571 config=7716
-  GCS-6 OpenKTG room: avg=13.348 ms p95=20.553 draw=12.782 load=118.817 glon=0.576 config=44172
-  GCS-6 OpenKTG multi: avg=14.233 ms p95=20.910 draw=13.596 load=47.260 glon=0.635 config=44624
+matched final medians (same batch):
+  GCS-3 flat: avg=10.755 ms p95=17.006 draw=10.236 load=13.673 glon=0.518 config=1436
+  GCS-4 fixed: avg=11.207 ms p95=17.616 draw=10.570 load=25.135 glon=0.621 config=1948
+  GCS-5 graphs: avg=11.002 ms p95=16.911 draw=10.483 load=38.689 glon=0.510 config=7716
+  GCS-6 OpenKTG room: avg=11.219 ms p95=17.001 draw=10.697 load=99.867 glon=0.517 config=44172
+  GCS-6 OpenKTG multi: avg=11.644 ms p95=17.600 draw=11.112 load=36.064 glon=0.530 config=44624
 
 OpenKTG scene (6 graphs):
   final CPU bytes=1,572,864

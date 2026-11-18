@@ -1682,13 +1682,14 @@ WSLg D3D12, 1280×720]
   `d5ac0c05`, tile `b49fe605`, relief `e5c06c89`. Main hashes: vent `66a8305e`,
   normal `ee294f9f`, weathered `680ec827`, bulkhead `8ff54004`, floor `1b4539f3`,
   control `a0baeda8`.
-- Performance (600 frames, 5-run medians): GCS-3 flat 12.755/20.246/12.275 draw/
-  21.744 load; GCS-4 fixed 14.039/20.716/13.253/28.998; GCS-5 graphs
-  13.352/20.936/12.789/52.920; GCS-6 room 13.348/20.553/12.782/118.817; GCS-6
-  multi-room 14.233/20.910/13.596/47.260. No frame-rate improvement claimed;
-  generation is startup-only (~112 ms for six graphs). Executable 1,817,880 B
-  vs GCS-5 1,759,112 (+58,768 B, 3.34%); OpenKTG object 38,752 B, adapter
-  24,600 B, upstream static lib 39,664 B; C++ runtime added.
+- Performance (600 frames, matched final batch, 5-run medians): GCS-3 flat
+  10.755/17.006/10.236 draw/13.673 load; GCS-4 fixed 11.207/17.616/10.570/25.135;
+  GCS-5 graphs 11.002/16.911/10.483/38.689; GCS-6 room
+  11.219/17.001/10.697/99.867; GCS-6 multi-room 11.644/17.600/11.112/36.064.
+  No frame-rate improvement claimed; generation is startup-only (~112 ms for six
+  graphs). Executable 1,817,880 B vs GCS-5 1,759,112 (+58,768 B, 3.34%); OpenKTG
+  object 38,752 B, adapter 24,600 B, upstream static lib 39,664 B; C++ runtime
+  added.
 - UV: world-scale box UVs divided by material repeat are retained; same material
   tested across 12×9 and 10×8 rooms. Mipmaps + trilinear filtering reduce
   distance aliasing but not all moiré/seams. Actual normal-map shader lighting

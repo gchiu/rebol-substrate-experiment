@@ -94,10 +94,11 @@ is not implemented; baked Bump lighting is used instead.
 
 | Scene | Avg | p95 | Draw | Scene load | Glon | Config |
 |---|---:|---:|---:|---:|---:|---:|
-| GCS-4 fixed `scene-material-accept` | 14.039 | 20.716 | 13.253 | 28.998 | 0.721 | 1,948 B |
-| GCS-5 3-graph `scene-texture-graph` | 13.352 | 20.936 | 12.789 | 52.920 | 0.571 | 7,716 B |
-| GCS-6 OpenKTG room | 13.348 | 20.553 | 12.782 | 118.817 | 0.576 | 44,172 B |
-| GCS-6 OpenKTG multi-room | 14.233 | 20.910 | 13.596 | 47.260 | 0.635 | 44,624 B |
+| GCS-3 flat matched room | 10.755 | 17.006 | 10.236 | 13.673 | 0.518 | 1,436 B |
+| GCS-4 fixed `scene-material-accept` | 11.207 | 17.616 | 10.570 | 25.135 | 0.621 | 1,948 B |
+| GCS-5 3-graph `scene-texture-graph` | 11.002 | 16.911 | 10.483 | 38.689 | 0.510 | 7,716 B |
+| GCS-6 OpenKTG room | 11.219 | 17.001 | 10.697 | 99.867 | 0.517 | 44,172 B |
+| GCS-6 OpenKTG multi-room | 11.644 | 17.600 | 11.112 | 36.064 | 0.530 | 44,624 B |
 
 Steady-state frame time is essentially unchanged from GCS-5/GCS-4 in this run.
 OpenKTG adds startup generation (~112 ms for six graphs) and a larger recipe
