@@ -1798,8 +1798,9 @@ Linux/WSL, 64K reference map, default managed heap `[32768,40000)`, loader heap
   This is generator code only; no S1/runtime/parser/GC change.
 - **Preservation:** `./check-frozen-s1.sh` passes at
   `f90496c26dc45c7a387d8fc8639cd2781507d3d2`; the GCS-7 material-library test
-  passes all eight material hashes and all four scenes. No tracked file outside
-  the new experiment differs from `4f656ed`.
+  passes all eight material hashes and all four scenes. No GCS-7 source,
+  asset or behaviour file differs from `4f656ed`; only `MEMORY.md`, this
+  architecture record and the new experiment changed.
 - **Not implemented:** host descriptor ingestion, native dynamic structures,
   actual world rendering/navigation, 180 dynamic doors, component state
   scaling, renderer culling/optimisation. Connections are open portals in
