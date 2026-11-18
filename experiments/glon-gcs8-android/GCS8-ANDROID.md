@@ -1,6 +1,8 @@
 # GCS-8 Android checkpoint
 
-Status: resumed after the OpenCode crash; minimal raylib baseline and the GCS-7
+Baseline commit: `55db5d4` on `glon-gcs8-android`.
+
+Status: paused after the OpenCode crash; minimal raylib baseline and the GCS-7
 application both build and run on the existing `emulator-5554` x86_64 device.
 
 ## Device

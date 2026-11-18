@@ -1750,6 +1750,45 @@ frozen GCS-6 executable `d0c02a0f...de805d`, raylib 5.5/WSLg]
   ACQUISITION,TRANSLATIONS,MISSING-OPERATORS}.md`, `materials/catalogue.json`,
   `evidence/`, `references/`.
 
+## 19. GCS-8 Android x86_64 host baseline [MEASURED]
+
+[MEASURED 2026-11-19, branch `glon-gcs8-android`, base `4f656ed`, Android
+emulator `emulator-5554` Medium Phone API 37.0 / Android 17 / x86_64,
+2400×1080, raylib 5.5, NDK 30.0.16248370]
+
+- **Commit `55db5d4`** adds an experimental Android x86_64 host under
+  `experiments/glon-gcs8-android/`. It reuses the GCS-7 raylib/OpenKTG host,
+  the GCS-6 core sources, the GCS-7 scenes and the GCS-7 material catalogue.
+  Glon retains authority over component state, events, timing and links; the
+  Android host owns window/lifecycle/input/rendering.
+- **No core or content change.** Frozen S1 remains
+  `f90496c26dc45c7a387d8fc8639cd2781507d3d2`; `check-frozen-s1.sh` passes.
+  All copied core, scene, prelude, host-component and catalogue hashes match
+  `BASELINE-HASHES.txt`. The only intentional source difference is a platform
+  flag: `android/glon_raylib_host.c` uses `HOST_MSAA_FLAG=0` on Android and
+  retains `FLAG_MSAA_4X_HINT` elsewhere. The emulator returned `EGL_BAD_CONFIG`
+  and then repeated `EGL_BAD_SURFACE` with x4 MSAA.
+- **Verified runtime:** the minimal raylib activity renders; the GCS-7
+  application loads clean, worn and ai-session, each using eight 256² OpenKTG
+  textures. HUD Glon frame times were 0.343 ms, 0.329 ms and 1.389 ms. A
+  20-second ai-session soak remained alive with no `AndroidRuntime` fatal,
+  `EGL_BAD_SURFACE` or `EGL_BAD_CONFIG`.
+- **Packaging finding:** Android rejected the recovered APK because it lacked
+  `classes.dex` and stored the library as `lib\x86_64\libmain.so`. The working
+  manual pipeline adds `classes.dex` and stores `lib/x86_64/libmain.so`.
+  `-u ANativeActivity_onCreate` alone did not extract the glue object from the
+  raylib archive; the build links `android_native_app_glue.o` explicitly.
+- **Regression:** 27 suites/849 checks passed before the documented long IDM
+  simulator exceeded the 180-second timeout; no failure preceded it.
+  `gc-worklist-overflow-test`, `build-primer.py --check` and frozen S1 passed.
+  The full suite is not claimed as complete.
+- **Parked scope:** no touchscreen navigation, in-app scene selector, ARM64 APK,
+  Gradle migration or physical-device verification. Minimum manifest API is 29,
+  inherited from the baseline; the true native dependency floor and the Huawei
+  MatePad Paper HMW-W09 compatibility are unverified. No push/merge/tag/release.
+- Evidence: `experiments/glon-gcs8-android/GCS8-ANDROID.md`,
+  `evidence/android/`, `ADAPTATION-HASHES.txt`.
+
 ## Sources
 
 **Normative and ground truth**

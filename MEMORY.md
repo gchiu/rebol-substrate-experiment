@@ -1,3 +1,24 @@
+## 2026-11-19 — GCS-8 Android x86_64 baseline
+
+- Commit `55db5d4` on `glon-gcs8-android` adds the verified Android x86_64
+  experiment: minimal raylib baseline, GCS-7 raylib/OpenKTG host, JNI
+  NativeActivity bridge, GCS-7 scenes/assets, manual APK pipeline and evidence.
+- The Android host runs the existing GCS-7 environment without changing Glon
+  execution semantics, scene definitions or material recipes. Frozen S1 remains
+  `f90496c26dc45c7a387d8fc8639cd2781507d3d2`; core/scene/material hashes match
+  the baseline. The only host source adaptation is `HOST_MSAA_FLAG=0` on
+  Android, because the emulator rejects the x4 MSAA EGL config.
+- Verified on `emulator-5554` (Medium Phone API 37.0, Android 17, x86_64):
+  minimal baseline renders; clean, worn and ai-session load eight 256² OpenKTG
+  textures and render; HUD Glon times were 0.343/0.329/1.389 ms. A 20-second
+  ai-session soak had no fatal exception or EGL error.
+- Desktop regression: 27 suites/849 checks passed before the known long IDM
+  simulator exceeded the 180-second timeout. `gc-worklist-overflow-test`,
+  `build-primer.py --check` and frozen S1 passed.
+- Parked by design: no touchscreen navigation, in-app scene selector, ARM64 APK,
+  Gradle migration or physical-device claim. Scene selection uses the `scene`
+  intent extra. No push/merge/tag/release.
+
 ## 2026-11-18 — GCS-7 acquired material library
 
 - Commit `e816d1a` on `glon-gcs7-material-library` adds eight provenance-backed
