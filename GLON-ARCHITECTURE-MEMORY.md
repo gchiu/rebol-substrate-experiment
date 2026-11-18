@@ -1546,6 +1546,48 @@ raylib 5.5.0, WSLg D3D12, 1280×720]
   elevators/actors/audio, production collision/navigation, Windows host,
   physical acceptance.
 
+## 15. GCS-4 deterministic procedural materials [MEASURED]
+
+[MEASURED 2026-11-18, branch `glon-gcs4-procedural-materials`, base `0a7597b`,
+raylib 5.5.0, WSLg D3D12, 1280×720]
+
+- **Commit `df7f762839e9048491010f4b06e1e53845c1dd42`** adds host-generated
+  procedural materials to the existing GCS-2/GCS-3 scenes without changing Glon
+  component behaviour, collision or scene semantics.
+- Implemented families: brushed metal, industrial floor plate, illuminated
+  control panel. Recipes are single-line `material` records plus `surface`
+  assignments in `scene.gcs`; see `MATERIAL-FORMAT.md`.
+- Generation is host-only C/raylib: 256×256 RGBA images, integer hash/noise
+  seed, generated once at scene load, uploaded once after the raylib context,
+  bound through `GenMeshCube`/`DrawMesh`. No per-frame generation, shader or
+  new graphics framework. Images are cached by recipe identity (max 8); duplicate
+  recipes share a texture. Materials do not affect Glon updates or collision.
+- Test/memory: `--material-test` materials=4/cache=3/hits=1/misses=3; pixel
+  hashes `a3031153`, `d6cd7614`, `1ab09b52`; 3×262,144 CPU bytes and estimated
+  GPU; prepare ~3.4 ms, generation ~2.5 ms. Different seed/parameters produce
+  different hashes. Invalid refs/duplicate IDs/out-of-range/unsupported/malformed
+  records rejected. Scene reload/cleanup unloads images/textures/mesh.
+- No-code acceptance: frozen executable
+  `665ef1448192c0bdfeb8717342ebc1e4220af40ed77762003057fd2761c9ea67`,
+  host C `11b835ce336a61f856309567d354de61f4e249210d15c26528db5b84399f725b`,
+  Glon source `7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030`.
+  Post-freeze `scene-material-accept.gcs` warm industrial room loaded with
+  hashes `efca6272`, `eecd68f8`, `0a0b7fc4`; all hashes unchanged.
+- Performance (same geometry, medians): GCS-3 medical flat **12.929 ms avg /
+  18.477 p95 / 1.536 ms Glon / 11.391 draw / 17.451 load**; GCS-4 medical
+  **13.641 / 19.804 / 1.863 / 11.752 / 21.939**; GCS-4 multi-room
+  **11.624 / 17.504 / 0.607 / 11.021 / 23.726**. Loader 43,316; no HALT.
+  Executable 1,745,880 vs GCS-3 1,736,600 (+9,280 B, 0.54%). No performance
+  improvement claimed; generation is startup-only.
+- Visual weaknesses recorded: visible repetition/noise, stretched wall UVs,
+  flat lighting/emissive approximation, no normal/parallax maps or repeat-aware
+  UVs. Materials are demonstrated, not declared photorealistic.
+- Windows: generator uses portable C/raylib CPU image/texture APIs, but no
+  x86_64-windows-gnu raylib/DLL or Windows OpenGL/GLFW set exists; no Windows
+  build attempted. No cross-platform pixel identity claimed.
+- Evidence: `experiments/glon-gcs4-procedural-materials/evidence/`,
+  `MATERIAL-FORMAT.md`, `ASSESSMENT.md`.
+
 ## Sources
 
 **Normative and ground truth**

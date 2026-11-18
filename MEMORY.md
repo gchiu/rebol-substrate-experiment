@@ -1,3 +1,16 @@
+## 2026-11-18 — GCS-4 procedural materials
+
+- Commit `df7f762839e9048491010f4b06e1e53845c1dd42` adds three deterministic
+  host-generated material families (brushed metal, floor plate, control panel)
+  to GCS-2/GCS-3 scenes.
+- 256×256 RGBA textures are generated once at scene load, cached, uploaded after
+  the raylib context, and cleaned up on reload/close. No Glon/collision changes.
+- Material tests pass deterministic hashes, duplicate-recipe cache hit,
+  different-seed variation, invalid/duplicate/out-of-range/unsupported rejection,
+  1,000 updates, loader 43,316 and frozen S1.
+- Post-freeze warm-lab scene with new recipes loaded unchanged; hashes stable.
+- GCS-4 medical frame median 13.641 ms vs GCS-3 flat 12.929 ms; no improvement
+  claimed. Windows raylib dependencies unavailable. No push/merge/tag.
 ## 2026-11-18 — GCS-3 multi-room spatial composition
 
 - Commit `2cd372771774716977c482a4c73b628ac8d407d3` on
