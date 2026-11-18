@@ -1,0 +1,21 @@
+material 0 type=brushed-metal seed=101 base=120,110,88 grain=horizontal frequency=5 strength=0.14 scratches=0
+material 1 type=floor-plate seed=77 base=70,64,52 plate=6 seam=0.06 wear=0.1
+material 2 type=control-panel seed=303 base=25,18,12 grid=18 indicator=255,160,40 density=0.15 glow=1.1
+surface wall material=0
+surface floor material=1
+surface ceiling material=1
+surface door material=0
+surface bed material=2
+surface panel material=2
+# GCS-2 no-code acceptance scene C: written after executable/source freeze
+scene third-room-acceptance
+room width=9.0 depth=7.0 height=3.6
+spawn x=0.5 y=1.6 z=2.5 yaw=0
+corridor width=2.5 depth=2.5
+component door 0 host=door.0 init=0
+place door 0 x=-0.5 y=0.0 z=-3.5 rotation=0 width=2.5
+component switch 0 host=switch.0 init=0
+place switch 0 x=2.4 y=1.2 z=-2.9 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=-0.5 y=3.2 z=0.5 rotation=0 width=2.0
+link switch 0 light 0

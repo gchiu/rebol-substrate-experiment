@@ -1,0 +1,42 @@
+material 0 type=brushed-metal seed=42 base=105,112,118 grain=horizontal frequency=6 strength=0.18 scratches=1
+material 1 type=floor-plate seed=17 base=60,66,70 plate=16 seam=0.08 wear=0.15
+material 2 type=control-panel seed=99 base=20,28,32 grid=20 indicator=0,220,180 density=0.18 glow=1.3
+surface wall material=0
+surface floor material=1
+surface ceiling material=1
+surface door material=0
+surface bed material=2
+surface panel material=2
+# GCS-2 scene A: medical bay (preserves the GCS-1 demonstration)
+scene medical-bay
+room width=20.0 depth=14.0 height=4.2
+spawn x=0.0 y=1.7 z=3.5 yaw=0
+corridor width=4.0 depth=5.0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-7.0 rotation=0 width=4.0
+component door 1 host=none init=0
+place door 1 x=-8.0 y=0.0 z=-7.0 rotation=0 width=1.5
+component door 2 host=none init=0
+place door 2 x=-5.2 y=0.0 z=-7.0 rotation=0 width=1.5
+component door 3 host=none init=0
+place door 3 x=-2.6 y=0.0 z=-7.0 rotation=0 width=1.5
+component door 4 host=none init=0
+place door 4 x=2.6 y=0.0 z=-7.0 rotation=0 width=1.5
+component door 5 host=none init=0
+place door 5 x=5.2 y=0.0 z=-7.0 rotation=0 width=1.5
+component door 6 host=none init=0
+place door 6 x=8.0 y=0.0 z=-7.0 rotation=0 width=1.5
+component switch 0 host=switch.0 init=0
+place switch 0 x=3.6 y=1.5 z=-6.35 rotation=0 width=0.4
+component switch 1 host=none init=0
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=4.05 z=-2.0 rotation=0 width=2.6
+component light 1 host=light.1 init=0
+place light 1 x=5.0 y=4.05 z=2.0 rotation=0 width=2.6
+prop bed 0 x=-5.6 y=0.0 z=-3.0 rotation=0
+prop bed 1 x=-5.6 y=0.0 z=0.0 rotation=0
+prop bed 2 x=-5.6 y=0.0 z=3.0 rotation=0
+prop bed 3 x=5.6 y=0.0 z=-3.0 rotation=0
+prop bed 4 x=5.6 y=0.0 z=0.0 rotation=0
+prop bed 5 x=5.6 y=0.0 z=3.0 rotation=0
+link switch 0 light 0

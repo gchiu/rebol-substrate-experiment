@@ -1,0 +1,22 @@
+GCS-4 procedural material performance
+Environment: WSLg D3D12, raylib 5.5, GLFW/X11, OpenGL 4.2, 1280x720,
+600-frame scripted sweep. Five runs; medians.
+
+GCS-3 medical flat:
+  avg 12.929 ms, p95 18.477 ms, Glon 1.536 ms, draw 11.391 ms,
+  scene_load 17.451 ms, loader 43316, config 1436 B.
+GCS-4 medical textured:
+  avg 13.641 ms, p95 19.804 ms, Glon 1.863 ms, draw 11.752 ms,
+  scene_load 21.939 ms, loader 43316, config 1948 B.
+GCS-4 multi-room textured:
+  avg 11.624 ms, p95 17.504 ms, Glon 0.607 ms, draw 11.021 ms,
+  scene_load 23.726 ms, loader 43316, config 2400 B.
+
+Material test scene:
+  prepare 3.389 ms, generation 2.545 ms, 3 textures, 786432 CPU bytes,
+  GPU estimate 786432 bytes, cache hits 1/misses 3, duplicate recipe shared.
+  Post-freeze acceptance: prepare 3.804 ms, generation 2.883 ms,
+  hashes efca6272/eecd68f8/0a0b7fc4.
+Executable: GCS-4 1,745,880 bytes vs GCS-3 1,736,600 (+9,280 B, 0.54%).
+Startup generation is separate from steady-state rendering. No performance
+improvement claimed; not comparable with G6N.2.

@@ -1,0 +1,9 @@
+raylib version: 5.5.0
+Build: source release 5.5, static library, /tmp/glon-raylib-build, no system install
+CMake: 3.22.1
+Compiler: GCC 11.4.0
+Platform backend: DESKTOP (GLFW - X11)
+Graphics: OpenGL 4.2 compatibility, WSLg D3D12 AMD Radeon(TM) Graphics
+Display: Microsoft Corporation, Mesa 23.2.1
+Build options: BUILD_EXAMPLES=OFF, BUILD_SHARED_LIBS=OFF, PLATFORM=Desktop,
+              USE_WAYLAND=OFF

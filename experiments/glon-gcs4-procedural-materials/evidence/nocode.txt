@@ -1,0 +1,10 @@
+GCS-4 post-freeze material acceptance
+Hashes were recorded before scene-material-accept.gcs was written. The new warm
+industrial lab used new brushed-metal/floor/panel recipes and loaded with the
+unchanged executable/source. MATERIAL PASSED, pixel hashes efca6272 / eecd68f8 /
+0a0b7fc4, hashes unchanged.
+
+Before/after:
+  665ef1448192c0bdfeb8717342ebc1e4220af40ed77762003057fd2761c9ea67  build/glon-gcs4
+  7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030  host-components.glon
+  11b835ce336a61f856309567d354de61f4e249210d15c26528db5b84399f725b  glon_raylib_host.c

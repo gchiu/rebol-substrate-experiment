@@ -1,0 +1,8 @@
+MATERIAL scene-material-test-variant.gcs materials=4 cache=4 hits=0 misses=4
+MATERIAL id=0 type=0 hash=1a095f83 bytes=262144
+MATERIAL id=1 type=1 hash=c243ff3e bytes=262144
+MATERIAL id=2 type=2 hash=1ab09b52 bytes=262144
+MATERIAL id=3 type=0 hash=a3031153 bytes=262144
+MATERIAL cpu_bytes=1048576 gpu_estimate=1048576 prepare_ms=4.354 generation_ms=3.224
+MATERIAL repeated_hash=identical hits=0 misses=8
+MATERIAL PASSED

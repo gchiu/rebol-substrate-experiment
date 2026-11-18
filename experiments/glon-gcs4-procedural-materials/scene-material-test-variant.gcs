@@ -1,0 +1,20 @@
+scene material-test-variant
+room width=8.0 depth=6.0 height=3.5
+spawn x=0.0 y=1.6 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-3.0 rotation=0 width=2.5
+component switch 0 host=switch.0 init=0
+place switch 0 x=-2.0 y=1.2 z=-2.9 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.2 z=0.0 rotation=0 width=2.0
+material 0 type=brushed-metal seed=43 base=135,120,90 grain=vertical frequency=12 strength=0.35 scratches=1
+material 1 type=floor-plate seed=18 base=45,50,58 plate=10 seam=0.12 wear=0.30
+material 2 type=control-panel seed=99 base=15,20,25 grid=16 indicator=0,220,180 density=0.2 glow=1.2
+material 3 type=brushed-metal seed=42 base=100,110,120 grain=horizontal frequency=6 strength=0.2 scratches=1
+surface wall material=0
+surface floor material=1
+surface ceiling material=1
+surface door material=0
+surface bed material=2
+surface panel material=2
+link switch 0 light 0

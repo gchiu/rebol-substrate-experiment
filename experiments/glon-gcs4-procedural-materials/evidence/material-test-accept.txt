@@ -1,0 +1,7 @@
+MATERIAL scene-material-accept.gcs materials=3 cache=3 hits=0 misses=3
+MATERIAL id=0 type=0 hash=efca6272 bytes=262144
+MATERIAL id=1 type=1 hash=eecd68f8 bytes=262144
+MATERIAL id=2 type=2 hash=0a0b7fc4 bytes=262144
+MATERIAL cpu_bytes=786432 gpu_estimate=786432 prepare_ms=2.967 generation_ms=2.207
+MATERIAL repeated_hash=identical hits=0 misses=6
+MATERIAL PASSED

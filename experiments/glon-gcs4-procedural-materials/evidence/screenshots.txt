@@ -1,0 +1,32 @@
+Screenshots (1280x720):
+  baseline-gcs3/medical-flat.png   untextured GCS-3 comparison
+  medical/00-initial.png           medical bay, procedural materials
+  medical/01-switch0.png           light on
+  medical/03-door-open.png         door open
+  medical/04-reloaded.png          reloaded material scene
+  medical/10-wall-close.png        brushed-metal wall close-up
+  medical/11-floor-close.png       floor-plate close-up
+  medical/12-panel-close.png       control-panel close-up
+  control/00-initial.png           industrial control room
+  control/01-switch0.png           first light on
+  control/02-switch1.png           second light on
+  control/03-door-open.png         door open
+  control/10-wall-close.png        control-room wall material
+  control/11-floor-close.png       control-room floor
+  control/12-panel-close.png       control-room panel
+  multiroom/00-room-a.png          procedural multi-room scene
+  multiroom/01-door-closed.png
+  multiroom/02-door-open.png
+  multiroom/03-room-b.png
+  multiroom/04-room-b-light.png
+  multiroom/05-reloaded.png
+  multiroom/10-wall-close.png
+  multiroom/11-floor-close.png
+  multiroom/12-panel-close.png
+  acceptance-material/00-initial.png  post-freeze alternate room
+  acceptance-material/01-switch0.png
+  acceptance-material/03-door-open.png
+  acceptance-material/04-reloaded.png
+  acceptance-material/10-wall-close.png
+  acceptance-material/11-floor-close.png
+  acceptance-material/12-panel-close.png
