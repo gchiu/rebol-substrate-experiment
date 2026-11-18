@@ -1,0 +1,22 @@
+OpenKTG build, 2026-11-18
+upstream: https://github.com/farbrausch/fr_public
+commit: 8c8f82c2ae01133370e649bbc05916e7aceecadd
+path: ktg/
+
+cmake -S ktg -B /tmp/opencode/ktg-build -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/opencode/ktg-build -j2
+result: exit 0 (both libOpenKTG.a and demo)
+
+sizes:
+  39,xxx bytes libOpenKTG.a (see ls -l)
+  52,xxx bytes demo
+  44,xxx bytes standalone probe executable
+  library text ~26.7 KiB (size gentexture.cpp.o)
+dependencies (probe ldd): libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6
+no OS/window/image/file dependency in the library itself
+CMake project uses VS2010 solution and Visual Studio projects; Windows build
+is expected from the MSVC project but was not executable here (no Windows
+cross-compiler or MSVC available).
+52344 /tmp/opencode/ktg-build/demo
+39664 /tmp/opencode/ktg-build/libOpenKTG.a
+48368 /tmp/opencode/ktg_test

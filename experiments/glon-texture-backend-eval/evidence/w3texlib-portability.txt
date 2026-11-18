@@ -1,0 +1,29 @@
+W3TEXLIB standalone portability probe, 2026-11-18
+upstream commit: 8c8f82c2ae01133370e649bbc05916e7aceecadd
+path: werkkzeug3/w3texlib
+
+Source/build facts:
+  17,269 lines total (including stb_image.c 3,891 lines)
+  Makefile invokes Microsoft cl.exe/lib.exe only
+  Visual Studio projects (.vcproj/.vcxproj) are supplied
+  _start.cpp includes <windows.h>, <olectl.h>, and links gdi32/user32/ole32/oleaut32
+  _start.cpp implements font rendering through Windows GDI (CreateFont/FontBitmap)
+  _types.cpp contains MSVC inline x86 assembly for the RNG
+  _types.hpp uses __int64, __w64, __forceinline, __declspec
+
+Linux probe with g++ 11.4:
+  command: g++ -std=c++11 -fpermissive -w -D'__declspec(x)=' -D__cdecl= -c ...
+  result: FAILED at _types.hpp:216 (__int64), 220 (__int64), 226 (__w64),
+          266 (__forceinline); _types.cpp also fails on 269ec3h inline assembly.
+  Conclusion: does not compile independently on Linux without a port.
+
+Windows:
+  expected to build under MSVC because MSVC-specific types/asm/GDI are used;
+  not verified: no Windows compiler/toolchain in this environment.
+
+W3 data:
+  werkkzeug3/data is 27 MiB, 114 files, CC-BY 3.0; includes music, game
+  projects, help and multiple .k documents. Recipe/texture names visible in
+  .k strings (examples: materials2, generation1, skybox.stars, roehren,
+  chaos, smoke, kkrieger, debris). W3TextureContext::Load/Calculate is the
+  intended extraction path, but it requires the W3 library build.

@@ -1,0 +1,18 @@
+OpenKTG standalone probe, 2026-11-18
+executable: ktg_test (C++ native API)
+  256x256; external 8x8 R mask -> affine transform -> screen noise ->
+  DeriveNormals -> Bump -> Blur
+  output hash (16-bit FNV over RGBA16): 6dc8e91b
+  repeated generation hash: 6dc8e91b; equal=1
+  /usr/bin/time: elapsed 0.05 s, maxrss 9248 KiB
+
+C ABI probe:
+  adapter: probe/ktg_c_adapter.cpp with extern "C"
+  consumer: probe/probe_main.c compiled by gcc, linked with g++
+  result: 64239656 (8-bit FNV over RGBA8), 256x256 PPM produced
+  image: evidence/openktg-c-adapter.png
+
+Images:
+  evidence/openktg-composite.png - glyph+noise composite
+  evidence/openktg-normals.png    - OpenKTG DeriveNormals output
+  evidence/openktg-sample.png     - Bump + Blur lit result
