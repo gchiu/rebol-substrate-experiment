@@ -1,0 +1,6 @@
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=preview-door-armoured graphs=2 cache=2 hits=0 misses=2
+OKTG graph=door-armoured hash=3c6247ca bytes=262144 peak=1576960 scratch=384
+OKTG graph=door-armoured-normal hash=d805bf15 bytes=262144 peak=1576960 scratch=0
+OKTG memory final_cpu=524288 peak=1576960 scratch=384 prepare_ms=26.721 generation_ms=26.199
+OKTG repeated=identical hits=0 misses=2
+OKTG PASSED

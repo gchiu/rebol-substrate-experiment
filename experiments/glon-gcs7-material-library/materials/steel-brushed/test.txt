@@ -1,0 +1,6 @@
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=preview-steel-brushed graphs=2 cache=2 hits=0 misses=2
+OKTG graph=steel-brushed hash=1bc34c4a bytes=262144 peak=1576960 scratch=4096
+OKTG graph=steel-brushed-normal hash=903d727f bytes=262144 peak=1576960 scratch=512
+OKTG memory final_cpu=524288 peak=1576960 scratch=4096 prepare_ms=43.863 generation_ms=43.093
+OKTG repeated=identical hits=0 misses=2
+OKTG PASSED

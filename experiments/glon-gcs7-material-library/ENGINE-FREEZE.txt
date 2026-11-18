@@ -1,0 +1,21 @@
+GCS-7 engine freeze
+date: 2026-11-18
+base commit: 92eaf84
+branch: glon-gcs6-openktg
+executable: /mnt/d/repos/glon-worktrees/glon-gcs6-openktg/experiments/glon-gcs6-openktg/build/glon-gcs6
+executable sha256: d0c02a0f6e60478089fdf703b0bf7729962e661c5ce6e49839f2c36181de805d
+native host: /mnt/d/repos/glon-worktrees/glon-gcs6-openktg/experiments/glon-gcs6-openktg/glon_raylib_host.c
+native host sha256: 44ecc63ceb95788dad61855a11aa8edddffcf8f9b871560531a480525593e295
+adapter: /mnt/d/repos/glon-worktrees/glon-gcs6-openktg/experiments/glon-gcs6-openktg/oktg_adapter.cpp
+adapter sha256: abe7840dc438e11a38a074782a3076e91c30c08344a103ac87c1b96ea7f3027f
+adapter header sha256: 24b01841216168bb330dc3b28d81fb221674933b59ac60a3e4833d63070885dd
+Glon behaviour: /mnt/d/repos/glon-worktrees/glon-gcs6-openktg/experiments/glon-gcs6-openktg/host-components.glon
+Glon sha256: 7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030
+upstream OpenKTG: 8c8f82c2ae01133370e649bbc05916e7aceecadd
+  gentexture.cpp 7654adfe27a9306baa9f2c807374976eb31035eeedbcafe2b3783da1f1ee76fc
+  gentexture.hpp 4454c5a2ee1f34f2b9eabcdeed717257a40425b0853df5bc1e927c88c8885641
+  types.hpp 1ceb05843e671c463c5c2b94ceb1c63f948078ae72c01424446092d5f5d9fe14
+operation catalogue: /mnt/d/repos/glon-worktrees/glon-gcs6-openktg/experiments/glon-gcs6-openktg/openktg-ops.json
+operation catalogue sha256: 5ee71d17a7b401bb571e86bf55deebb8336fd0a3ae759c7b7c84efbc281b0880
+shaders: none
+frozen Python/OpenKTG access: via existing executable only; no engine source changes permitted.

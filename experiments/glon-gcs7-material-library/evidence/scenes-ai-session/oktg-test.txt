@@ -1,0 +1,12 @@
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=gcs7-ai-session-bay graphs=8 cache=8 hits=0 misses=8
+OKTG graph=bulkhead-recessed hash=9c928645 bytes=262144 peak=1576960 scratch=512
+OKTG graph=bulkhead-recessed-normal hash=46458a18 bytes=262144 peak=1576960 scratch=0
+OKTG graph=floor-industrial hash=5196768c bytes=262144 peak=1576960 scratch=1024
+OKTG graph=floor-industrial-normal hash=04625508 bytes=262144 peak=1576960 scratch=1024
+OKTG graph=door-armoured hash=3c6247ca bytes=262144 peak=1576960 scratch=384
+OKTG graph=door-armoured-normal hash=d805bf15 bytes=262144 peak=1576960 scratch=0
+OKTG graph=paint-worn hash=4ef9a5b1 bytes=262144 peak=2101248 scratch=640
+OKTG graph=vent-grille hash=a9d4f75e bytes=262144 peak=1576960 scratch=0
+OKTG memory final_cpu=2097152 peak=2101248 scratch=1024 prepare_ms=91.302 generation_ms=90.541
+OKTG repeated=identical hits=0 misses=8
+OKTG PASSED

@@ -1,0 +1,55 @@
+{
+  "id": "door-armoured",
+  "graph": "door-armoured",
+  "description": "Armoured mechanical door leaf with vertical reinforcement, seams, wear and shallow plate relief.",
+  "intended_surfaces": [
+    "door"
+  ],
+  "backend": "openktg",
+  "backend_version": "8c8f82c2ae01133370e649bbc05916e7aceecadd",
+  "source_description": "Material Maker example metal_pattern_3.ptex (MIT)",
+  "source_file": "references/material-maker-examples/metal_pattern_3.ptex",
+  "source_preview": null,
+  "translation": "Partial: Pattern/uniform/blend graph -> GlowRect reinforcement + transformed glyph grooves, Noise, Normals/Bump.",
+  "repeat": 2.2,
+  "texture_size": 256,
+  "tileable": "wrap-based; boundary inspect required",
+  "normal_graph": "door-armoured-normal",
+  "node_count": 9,
+  "normal_node_count": 6,
+  "expected_hash": "3c6247ca",
+  "normal_hash": "d805bf15",
+  "generation_ms": 26.199,
+  "peak_intermediate_bytes": 1576960,
+  "retained_bytes": 262144,
+  "preview": "materials/door-armoured/preview.png",
+  "provenance": "materials/door-armoured/provenance.md",
+  "limitations": "Approximate translation; see provenance and missing-operator report.",
+  "operator_scratch_bytes": 384,
+  "recipe_size_bytes": 1749,
+  "adjustable": {
+    "repeat": {
+      "default": 2.2,
+      "min": 0.5,
+      "max": 8.0,
+      "note": "runtime material scale; graph node parameters are recipe edits"
+    }
+  },
+  "approved": true,
+  "quality_status": "approved with documented translation limitations",
+  "tileability": {
+    "status": "edge-close",
+    "left_right_edge_diff": 0.12,
+    "top_bottom_edge_diff": 0.06,
+    "note": "edge metric only; visual seam inspection still required"
+  },
+  "original_author": "RodZill4 / Material Maker contributors",
+  "project": "Material Maker examples",
+  "license": "MIT",
+  "license_url": "https://github.com/RodZill4/material-maker/blob/master/LICENSE.md",
+  "source_revision_or_asset": "7d6daae3c74c09720afe4138ce09699ab3591ce1",
+  "original_output_available": false,
+  "translation_class": "partial",
+  "recipe_file": "materials/door-armoured/recipe.gcs",
+  "parameter_notes": "repeat is the runtime material scale (0.5..8.0); graph node parameters are fixed recipe data and require a recipe variant to change."
+}

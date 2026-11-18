@@ -1,0 +1,35 @@
+scene preview-bulkhead-recessed
+room width=9.0 depth=7.0 height=3.8
+spawn x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-3.5 rotation=0 width=2.4
+component switch 0 host=switch.0 init=0
+place switch 0 x=-2.8 y=1.2 z=-3.4 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.3 z=0.0 rotation=0 width=2.0
+link switch 0 light 0
+openktg bulkhead-recessed size=256
+oktg_node 0 op=flat colour=35,44,53,255
+oktg_node 1 op=glowrect input=0 nx=3 ny=2 size_x=0.88 size_y=0.88 low=65,75,85 high=185,195,205
+oktg_node 2 op=noise freq_x=4 freq_y=4 octaves=5 fadeoff=0.58 seed=7601 mode=bandlimit,normalize low=35,42,50 high=145,155,165
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.45
+oktg_node 4 op=cells count=32 seed=7602 mode=outer low=0,0,0 high=38,32,25
+oktg_node 5 op=blend a=3 b=4 mode=screen amount=0.32
+oktg_node 6 op=colourise input=5 low=45,55,65 high=200,210,218
+oktg_node 7 op=normals input=3 strength=1.2
+oktg_node 8 op=bump input=6 a=7 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=55,65,75 high=235,242,248
+oktg_output node=8
+openktg bulkhead-recessed-normal size=256
+oktg_node 0 op=flat colour=35,44,53,255
+oktg_node 1 op=glowrect input=0 nx=3 ny=2 size_x=0.88 size_y=0.88 low=65,75,85 high=185,195,205
+oktg_node 2 op=noise freq_x=4 freq_y=4 octaves=5 fadeoff=0.58 seed=7601 mode=bandlimit,normalize low=35,42,50 high=145,155,165
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.45
+oktg_node 4 op=normals input=3 strength=1.2
+oktg_output node=4
+material 0 type=openktg graph=bulkhead-recessed normal=bulkhead-recessed-normal repeat=2.5
+surface wall material=0
+surface floor material=0
+surface ceiling material=0
+surface door material=0
+surface bed material=0
+surface panel material=0

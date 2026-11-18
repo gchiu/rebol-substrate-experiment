@@ -1,0 +1,57 @@
+{
+  "id": "paint-worn",
+  "graph": "paint-worn",
+  "description": "Worn blue-grey painted metal with abrasion, chipped patches and exposed substrate.",
+  "intended_surfaces": [
+    "wall",
+    "panel",
+    "door"
+  ],
+  "backend": "openktg",
+  "backend_version": "8c8f82c2ae01133370e649bbc05916e7aceecadd",
+  "source_description": "Freeman's Library: Paint_01 (Material Maker asset 767), CC0",
+  "source_file": "references/freeman/767.ptex",
+  "source_preview": "references/previews/freeman-767.png",
+  "translation": "Approximation: Paint_01 fill/bevel/step graph -> flat paint + noise/cells + glyph abrasion; no bevel.",
+  "repeat": 2.8,
+  "texture_size": 256,
+  "tileable": "wrap-based; boundary inspect required",
+  "normal_graph": "paint-worn-normal",
+  "node_count": 7,
+  "normal_node_count": 6,
+  "expected_hash": "4ef9a5b1",
+  "normal_hash": "ee65f94d",
+  "generation_ms": 19.406,
+  "peak_intermediate_bytes": 2101248,
+  "retained_bytes": 262144,
+  "preview": "materials/paint-worn/preview.png",
+  "provenance": "materials/paint-worn/provenance.md",
+  "limitations": "Approximate translation; see provenance and missing-operator report.",
+  "operator_scratch_bytes": 640,
+  "recipe_size_bytes": 1562,
+  "adjustable": {
+    "repeat": {
+      "default": 2.8,
+      "min": 0.5,
+      "max": 8.0,
+      "note": "runtime material scale; graph node parameters are recipe edits"
+    }
+  },
+  "approved": true,
+  "quality_status": "approved with documented translation limitations",
+  "tileability": {
+    "status": "edge-close",
+    "left_right_edge_diff": 3.01,
+    "top_bottom_edge_diff": 1.64,
+    "note": "edge metric only; visual seam inspection still required"
+  },
+  "original_author": "Yo Soy Freeman",
+  "project": "Freeman's Library for Material Maker",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_revision_or_asset": "Material Maker asset 767",
+  "original_output_available": true,
+  "translation_class": "partial",
+  "recipe_file": "materials/paint-worn/recipe.gcs",
+  "parameter_notes": "repeat is the runtime material scale (0.5..8.0); graph node parameters are fixed recipe data and require a recipe variant to change."
+}

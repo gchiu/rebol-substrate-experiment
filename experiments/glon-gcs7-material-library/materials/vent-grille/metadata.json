@@ -1,0 +1,57 @@
+{
+  "id": "vent-grille",
+  "graph": "vent-grille",
+  "description": "Ventilation grille with repeated transformed glyph slots, depth cues and worn surrounding metal.",
+  "intended_surfaces": [
+    "wall",
+    "ceiling",
+    "panel"
+  ],
+  "backend": "openktg",
+  "backend_version": "8c8f82c2ae01133370e649bbc05916e7aceecadd",
+  "source_description": "Tuxalin procedural tileable patterns (stairsPattern/pattern math), MIT; Farbrausch OpenKTG demo GlowRect reference",
+  "source_file": "references/tuxalin/patterns.glsl",
+  "source_preview": null,
+  "translation": "Approximation: pattern equations -> transformed/tiled glyph mask + Noise; OpenKTG GlowRect/glyph available, no step/threshold.",
+  "repeat": 2.4,
+  "texture_size": 256,
+  "tileable": "wrap-based; boundary inspect required",
+  "normal_graph": "vent-grille-normal",
+  "node_count": 7,
+  "normal_node_count": 6,
+  "expected_hash": "a9d4f75e",
+  "normal_hash": "e2b1a8aa",
+  "generation_ms": 18.908,
+  "peak_intermediate_bytes": 1576960,
+  "retained_bytes": 262144,
+  "preview": "materials/vent-grille/preview.png",
+  "provenance": "materials/vent-grille/provenance.md",
+  "limitations": "Approximate translation; see provenance and missing-operator report.",
+  "operator_scratch_bytes": 0,
+  "recipe_size_bytes": 1603,
+  "adjustable": {
+    "repeat": {
+      "default": 2.4,
+      "min": 0.5,
+      "max": 8.0,
+      "note": "runtime material scale; graph node parameters are recipe edits"
+    }
+  },
+  "approved": true,
+  "quality_status": "approved with documented translation limitations",
+  "tileability": {
+    "status": "edge-close",
+    "left_right_edge_diff": 0.33,
+    "top_bottom_edge_diff": 0.04,
+    "note": "edge metric only; visual seam inspection still required"
+  },
+  "original_author": "Alin / tuxalin",
+  "project": "Procedural Tileable Shaders",
+  "license": "MIT",
+  "license_url": "https://github.com/tuxalin/procedural-tileable-shaders/blob/master/LICENSE",
+  "source_revision_or_asset": "3b867954908418427683f705671b236db0454235",
+  "original_output_available": false,
+  "translation_class": "approximation",
+  "recipe_file": "materials/vent-grille/recipe.gcs",
+  "parameter_notes": "repeat is the runtime material scale (0.5..8.0); graph node parameters are fixed recipe data and require a recipe variant to change."
+}

@@ -1,0 +1,55 @@
+{
+  "id": "floor-industrial",
+  "graph": "floor-industrial",
+  "description": "Industrial plate flooring with bevelled rectangular plates, wear and shallow panel relief.",
+  "intended_surfaces": [
+    "floor"
+  ],
+  "backend": "openktg",
+  "backend_version": "8c8f82c2ae01133370e649bbc05916e7aceecadd",
+  "source_description": "Material Maker example floor2.ptex (MIT)",
+  "source_file": "references/material-maker-examples/floor2.ptex",
+  "source_preview": null,
+  "translation": "Approximation: Bricks/Perlin/Normal graph -> GlowRect plate grid + Noise wear + Normals/Bump.",
+  "repeat": 4.0,
+  "texture_size": 256,
+  "tileable": "wrap-based; boundary inspect required",
+  "normal_graph": "floor-industrial-normal",
+  "node_count": 10,
+  "normal_node_count": 7,
+  "expected_hash": "5196768c",
+  "normal_hash": "04625508",
+  "generation_ms": 24.555,
+  "peak_intermediate_bytes": 1576960,
+  "retained_bytes": 262144,
+  "preview": "materials/floor-industrial/preview.png",
+  "provenance": "materials/floor-industrial/provenance.md",
+  "limitations": "Approximate translation; see provenance and missing-operator report.",
+  "operator_scratch_bytes": 1024,
+  "recipe_size_bytes": 1902,
+  "adjustable": {
+    "repeat": {
+      "default": 4.0,
+      "min": 0.5,
+      "max": 8.0,
+      "note": "runtime material scale; graph node parameters are recipe edits"
+    }
+  },
+  "approved": true,
+  "quality_status": "approved with documented translation limitations",
+  "tileability": {
+    "status": "edge-close",
+    "left_right_edge_diff": 0.38,
+    "top_bottom_edge_diff": 0.39,
+    "note": "edge metric only; visual seam inspection still required"
+  },
+  "original_author": "RodZill4 / Material Maker contributors",
+  "project": "Material Maker examples",
+  "license": "MIT",
+  "license_url": "https://github.com/RodZill4/material-maker/blob/master/LICENSE.md",
+  "source_revision_or_asset": "7d6daae3c74c09720afe4138ce09699ab3591ce1",
+  "original_output_available": false,
+  "translation_class": "approximation",
+  "recipe_file": "materials/floor-industrial/recipe.gcs",
+  "parameter_notes": "repeat is the runtime material scale (0.5..8.0); graph node parameters are fixed recipe data and require a recipe variant to change."
+}

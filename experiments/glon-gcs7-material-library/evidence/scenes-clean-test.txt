@@ -1,0 +1,8 @@
+SCENE gcs7-clean-laboratory room=10.0x8.0x4.0 doors=1 switches=1 lights=1
+PASS closed door collision
+PASS switch0 controls linked light0
+PASS door opens from proximity
+PASS save/reload scene
+SCENE loader=43316->43316
+PASS scene loader stable
+SCENE gcs7-clean-laboratory PASSED

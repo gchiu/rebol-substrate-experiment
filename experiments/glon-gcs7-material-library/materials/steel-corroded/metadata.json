@@ -1,0 +1,57 @@
+{
+  "id": "steel-corroded",
+  "graph": "steel-corroded",
+  "description": "Corroded industrial steel with coarse rust patches, pitting, exposed metal and multi-scale variation.",
+  "intended_surfaces": [
+    "wall",
+    "floor",
+    "door"
+  ],
+  "backend": "openktg",
+  "backend_version": "8c8f82c2ae01133370e649bbc05916e7aceecadd",
+  "source_description": "Freeman's Library: Rust_01 (Material Maker asset 769), CC0",
+  "source_file": "references/freeman/769.ptex",
+  "source_preview": "references/previews/freeman-769.png",
+  "translation": "Partial: multiple fBm graphs -> Noise layers, Cells pitting, CoordRemap warp, Colorize rust.",
+  "repeat": 3.5,
+  "texture_size": 256,
+  "tileable": "wrap-based; boundary inspect required",
+  "normal_graph": "steel-corroded-normal",
+  "node_count": 11,
+  "normal_node_count": 9,
+  "expected_hash": "c4c1c3cc",
+  "normal_hash": "032143ba",
+  "generation_ms": 47.9,
+  "peak_intermediate_bytes": 2101248,
+  "retained_bytes": 262144,
+  "preview": "materials/steel-corroded/preview.png",
+  "provenance": "materials/steel-corroded/provenance.md",
+  "limitations": "Approximate translation; see provenance and missing-operator report.",
+  "operator_scratch_bytes": 1024,
+  "recipe_size_bytes": 2256,
+  "adjustable": {
+    "repeat": {
+      "default": 3.5,
+      "min": 0.5,
+      "max": 8.0,
+      "note": "runtime material scale; graph node parameters are recipe edits"
+    }
+  },
+  "approved": true,
+  "quality_status": "approved with documented translation limitations",
+  "tileability": {
+    "status": "edge-close",
+    "left_right_edge_diff": 1.26,
+    "top_bottom_edge_diff": 1.08,
+    "note": "edge metric only; visual seam inspection still required"
+  },
+  "original_author": "Yo Soy Freeman",
+  "project": "Freeman's Library for Material Maker",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_revision_or_asset": "Material Maker asset 769",
+  "original_output_available": true,
+  "translation_class": "partial",
+  "recipe_file": "materials/steel-corroded/recipe.gcs",
+  "parameter_notes": "repeat is the runtime material scale (0.5..8.0); graph node parameters are fixed recipe data and require a recipe variant to change."
+}

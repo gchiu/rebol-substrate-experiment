@@ -1,0 +1,12 @@
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=gcs7-worn-industrial graphs=8 cache=8 hits=0 misses=8
+OKTG graph=steel-corroded hash=c4c1c3cc bytes=262144 peak=2101248 scratch=1024
+OKTG graph=steel-corroded-normal hash=032143ba bytes=262144 peak=2101248 scratch=1024
+OKTG graph=floor-industrial hash=5196768c bytes=262144 peak=1576960 scratch=1024
+OKTG graph=floor-industrial-normal hash=04625508 bytes=262144 peak=1576960 scratch=1024
+OKTG graph=vent-grille hash=a9d4f75e bytes=262144 peak=1576960 scratch=0
+OKTG graph=vent-grille-normal hash=e2b1a8aa bytes=262144 peak=1576960 scratch=0
+OKTG graph=door-armoured hash=3c6247ca bytes=262144 peak=1576960 scratch=384
+OKTG graph=paint-worn hash=4ef9a5b1 bytes=262144 peak=2101248 scratch=640
+OKTG memory final_cpu=2097152 peak=2101248 scratch=1024 prepare_ms=143.329 generation_ms=141.914
+OKTG repeated=identical hits=0 misses=8
+OKTG PASSED

@@ -1,0 +1,34 @@
+name=1446 label=Graph type=graph
+Material  type=material  params={"albedo_color": {"a": 1, "b": 1, "g": 1, "r": 1, "type": "Color"}, "ao": 1, "depth_scale": 0, "emission_energy": 1, "flags_transparent": true, "metallic": 0, "normal": 1, "roughness": 1, "size": 11, "sss": 1}
+  edge {'from': 'graph', 'from_port': 2, 'to': 'Material', 'to_port': 4}
+  edge {'from': 'graph', 'from_port': 0, 'to': 'Material', 'to_port': 0}
+  edge {'from': 'graph', 'from_port': 1, 'to': 'Material', 'to_port': 2}
+graph  type=graph  params={}
+  uniform_2  type=uniform  params={"color": {"a": 1, "b": 1, "g": 0.415686, "r": 0, "type": "Color"}}
+  fbm2_3  type=fbm2  params={"folds": 0, "iterations": 10, "noise": 0, "offset": 0, "persistence": 0.58, "scale_x": 8, "scale_y": 8}
+  reroute_3  type=reroute  params={}
+  normal_blend  type=normal_blend  params={"amount": 1}
+  normal_map2_3  type=normal_map2  params={"buffer": 1, "param2": 0, "size": 10, "strength": 0.005}
+  colorize  type=colorize  params={"gradient": {"interpolation": 1, "points": [{"a": 1, "b": 0, "g": 0, "pos": 0.566002, "r": 0}, {"a": 1, "b": 1, "g": 1, "pos": 1, "r": 1}], "type": "Gradient"}}
+  normal_map2  type=normal_map2  params={"buffer": 1, "param2": 0, "size": 10, "strength": 0.015}
+  smooth_curvature2  type=smooth_curvature2  params={"param0": 10, "param1": 16, "param2": 2, "param3": 0.24, "param4": 1}
+  reroute  type=reroute  params={}
+  blend2_2  type=blend2  params={"amount1": 1, "blend_type1": 2}
+  fill_to_random_grey  type=fill_to_random_grey2  params={"edgecolor": 1}
+  invert  type=invert  params={}
+  fill  type=fill2  params={"adjust": 0, "remove_edges": 1, "size": 11}
+  bevel  type=bevel  params={"bevel": {"points": [{"ls": 0, "rs": 4, "x": 0, "y": 0}, {"ls": 1, "rs": 1, "x": 0.292893, "y": 0.707107}, {"ls": 0, "rs": 0, "x": 1, "y": 1}], "type": "Curve"}, "distance": 0.01, "size": 10}
+  tones_step  type=tones_step  params={"invert": true, "value": 0.25, "width": 0.01}
+  gaussian_blur_4  type=gaussian_blur  params={"param0": 10, "param1": 2, "param2": 0}
+  fbm2_2  type=fbm2  params={"folds": 0, "iterations": 5, "noise": 1, "offset": 0, "persistence": 0, "scale_x": 128, "scale_y": 128}
+  supersample  type=supersample  params={"count": 2, "size": 10, "width": 1}
+  uniform  type=uniform  params={"color": {"a": 1, "b": 0.588073, "g": 0.588073, "r": 0.588073, "type": "Color"}}
+  blend2  type=blend2  params={"amount1": 0.025, "amount2": 0.0015, "amount3": 0.025, "blend_type1": 13, "blend_type2": 13, "blend_type3": 4}
+  fbm2  type=fbm2  params={"folds": 0, "iterations": 10, "noise": 1, "offset": 0, "persistence": 0.97, "scale_x": 128, "scale_y": 128}
+  colorize_2  type=colorize  params={"gradient": {"interpolation": 1, "points": [{"a": 1, "b": 0.647059, "g": 0.647059, "pos": 0, "r": 0.647059}, {"a": 1, "b": 0.529412, "g": 0.529412, "pos": 1, "r": 0.529412}], "type": "Gradient"}}
+  gen_inputs  type=ios  params={}
+  gen_outputs  type=ios  params={}
+  gen_parameters  type=remote  params={}
+  edge {'from': 'graph', 'from_port': 2, 'to': 'Material', 'to_port': 4}
+  edge {'from': 'graph', 'from_port': 0, 'to': 'Material', 'to_port': 0}
+  edge {'from': 'graph', 'from_port': 1, 'to': 'Material', 'to_port': 2}

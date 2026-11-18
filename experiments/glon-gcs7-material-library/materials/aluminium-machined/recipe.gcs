@@ -1,0 +1,38 @@
+scene preview-aluminium-machined
+room width=9.0 depth=7.0 height=3.8
+spawn x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-3.5 rotation=0 width=2.4
+component switch 0 host=switch.0 init=0
+place switch 0 x=-2.8 y=1.2 z=-3.4 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.3 z=0.0 rotation=0 width=2.0
+link switch 0 light 0
+openktg aluminium-machined size=256
+oktg_node 0 op=noise freq_x=7 freq_y=2 octaves=7 fadeoff=0.60 seed=7201 mode=bandlimit,normalize low=90,98,105 high=220,228,234
+oktg_node 1 op=transform input=0 sx=0.20 sy=2.8 rotation=8 tx=0 ty=0
+oktg_node 2 op=noise freq_x=5 freq_y=5 octaves=4 fadeoff=0.55 seed=7202 mode=bandlimit,normalize low=30,38,46 high=130,140,148
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.20
+oktg_node 4 op=cells count=48 seed=7203 mode=outer low=0,0,0 high=25,28,32
+oktg_node 5 op=blend a=3 b=4 mode=screen amount=0.10
+oktg_node 6 op=blur input=5 size_x=0.001 size_y=0.001 order=1
+oktg_node 7 op=colourise input=6 low=75,85,95 high=225,232,238
+oktg_node 8 op=normals input=5 strength=0.7
+oktg_node 9 op=bump input=7 a=8 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=75,85,95 high=250,252,252
+oktg_output node=9
+openktg aluminium-machined-normal size=256
+oktg_node 0 op=noise freq_x=7 freq_y=2 octaves=7 fadeoff=0.60 seed=7201 mode=bandlimit,normalize low=90,98,105 high=220,228,234
+oktg_node 1 op=transform input=0 sx=0.20 sy=2.8 rotation=8 tx=0 ty=0
+oktg_node 2 op=noise freq_x=5 freq_y=5 octaves=4 fadeoff=0.55 seed=7202 mode=bandlimit,normalize low=30,38,46 high=130,140,148
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.20
+oktg_node 4 op=cells count=48 seed=7203 mode=outer low=0,0,0 high=25,28,32
+oktg_node 5 op=blend a=3 b=4 mode=screen amount=0.10
+oktg_node 6 op=normals input=5 strength=0.7
+oktg_output node=6
+material 0 type=openktg graph=aluminium-machined normal=aluminium-machined-normal repeat=3.0
+surface wall material=0
+surface floor material=0
+surface ceiling material=0
+surface door material=0
+surface bed material=0
+surface panel material=0

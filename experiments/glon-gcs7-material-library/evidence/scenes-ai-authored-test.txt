@@ -1,0 +1,8 @@
+SCENE gcs7-ai-authored-bay room=9.0x7.0x3.8 doors=1 switches=1 lights=1
+PASS closed door collision
+PASS switch0 controls linked light0
+PASS door opens from proximity
+PASS save/reload scene
+SCENE loader=43316->43316
+PASS scene loader stable
+SCENE gcs7-ai-authored-bay PASSED

@@ -1,0 +1,33 @@
+scene preview-paint-worn
+room width=9.0 depth=7.0 height=3.8
+spawn x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-3.5 rotation=0 width=2.4
+component switch 0 host=switch.0 init=0
+place switch 0 x=-2.8 y=1.2 z=-3.4 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.3 z=0.0 rotation=0 width=2.0
+link switch 0 light 0
+openktg paint-worn size=256
+oktg_node 0 op=flat colour=52,86,112,255
+oktg_node 1 op=noise freq_x=6 freq_y=5 octaves=5 fadeoff=0.58 seed=7401 mode=bandlimit,normalize low=30,40,50 high=180,190,200
+oktg_node 2 op=cells count=40 seed=7402 mode=outer low=0,0,0 high=80,65,50
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.20
+oktg_node 4 op=colourise input=3 low=40,62,82 high=185,200,210
+oktg_node 5 op=normals input=3 strength=0.8
+oktg_node 6 op=bump input=4 a=5 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=50,70,85 high=225,235,240
+oktg_output node=6
+openktg paint-worn-normal size=256
+oktg_node 0 op=flat colour=52,86,112,255
+oktg_node 1 op=noise freq_x=6 freq_y=5 octaves=5 fadeoff=0.58 seed=7401 mode=bandlimit,normalize low=30,40,50 high=180,190,200
+oktg_node 2 op=cells count=40 seed=7402 mode=outer low=0,0,0 high=80,65,50
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.20
+oktg_node 4 op=normals input=3 strength=0.8
+oktg_output node=4
+material 0 type=openktg graph=paint-worn normal=paint-worn-normal repeat=2.8
+surface wall material=0
+surface floor material=0
+surface ceiling material=0
+surface door material=0
+surface bed material=0
+surface panel material=0

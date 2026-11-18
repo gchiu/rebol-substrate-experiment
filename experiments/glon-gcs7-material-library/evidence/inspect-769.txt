@@ -1,0 +1,57 @@
+name=284 label=Graph type=graph
+Material  type=material  params={"albedo_color": {"a": 1, "b": 1, "g": 1, "r": 1, "type": "Color"}, "ao": 1, "depth_scale": 0.5, "emission_energy": 1, "flags_transparent": true, "metallic": 1, "normal": 1, "roughness": 1, "size": 11, "sss": 1}
+  edge {'from': 'graph', 'from_port': 0, 'to': 'Material', 'to_port': 0}
+  edge {'from': 'graph', 'from_port': 1, 'to': 'Material', 'to_port': 2}
+  edge {'from': 'graph', 'from_port': 2, 'to': 'Material', 'to_port': 4}
+  edge {'from': 'graph', 'from_port': 3, 'to': 'Material', 'to_port': 1}
+graph  type=graph  params={}
+  reroute_8  type=reroute  params={}
+  reroute_7  type=reroute  params={}
+  normal_map2_3  type=normal_map2  params={"buffer": 1, "param2": 0, "size": 12, "strength": 0.02}
+  colorize_7  type=colorize  params={"gradient": {"interpolation": 2, "points": [{"a": 1, "b": 0.894531, "g": 0.894531, "pos": 0.09303, "r": 0.894531}, {"a": 1, "b": 0.910156, "g": 0.910156, "pos": 0.101799, "r": 0.910156}, {"a": 1, "b": 0.898438, "g": 0.898438, "pos": 0.189481, "r": 0.898438}, {"a": 1, "b": 1, "g": 1, "pos": 0.19825, "r": 1}], "type": "Gradient"}}
+  colorize_4  type=colorize  params={"gradient": {"interpolation": 1, "points": [{"a": 1, "b": 0, "g": 0, "pos": 0, "r": 0}, {"a": 1, "b": 0.570312, "g": 0.570312, "pos": 1, "r": 0.570312}], "type": "Gradient"}}
+  fbm2_10  type=fbm2  params={"folds": 0, "iterations": 10, "noise": 1, "offset": 0, "persistence": 1, "scale_x": 16, "scale_y": 16}
+  blend2_4  type=blend2  params={"amount1": 0.56, "amount2": 0.59, "amount3": 0.25, "blend_type1": 4, "blend_type2": 4, "blend_type3": 4}
+  colorize_3  type=colorize  params={"gradient": {"interpolation": 1, "points": [{"a": 1, "b": 0, "g": 0, "pos": 0.153535, "r": 0}, {"a": 1, "b": 0.570312, "g": 0.570312, "pos": 0.772222, "r": 0.570312}], "type": "Gradient"}}
+  fbm2_4  type=fbm2  params={"folds": 0, "iterations": 10, "noise": 1, "offset": 0, "persistence": 1, "scale_x": 256, "scale_y": 256}
+  gen_inputs  type=ios  params={}
+  gen_outputs  type=ios  params={}
+  gen_parameters  type=remote  params={}
+  colorize  type=colorize  params={"gradient": {"interpolation": 1, "points": [{"a": 1, "b": 1, "g": 1, "pos": 0, "r": 1}, {"a": 1, "b": 0, "g": 0, "pos": 0.369054, "r": 0}], "type": "Gradient"}}
+  uniform  type=uniform  params={"color": {"a": 1, "b": 0.039216, "g": 0.31248, "r": 0.572549, "type": "Color"}}
+  graph  type=graph  params={"param0": 4, "param1": 4, "param2": 10, "param3": 0.9, "param4": 0, "param5": 0}
+    transform  type=transform  params={"repeat": true, "rotate": 0, "scale_x": 1, "scale_y": 1, "translate_x": 0, "translate_y": 0}
+    perlin  type=perlin  params={"iterations": 10, "persistence": 0.9, "scale_x": 4, "scale_y": 4}
+    gen_inputs  type=ios  params={}
+    gen_outputs  type=ios  params={}
+    gen_parameters  type=remote  params={"param0": 4, "param1": 4, "param2": 10, "param3": 0.9, "param4": 0, "param5": 0}
+    transform_2  type=transform  params={"repeat": true, "rotate": 0, "scale_x": 1, "scale_y": 1, "translate_x": 0, "translate_y": 0}
+    edge {'from': 'graph', 'from_port': 0, 'to': 'Material', 'to_port': 0}
+    edge {'from': 'graph', 'from_port': 1, 'to': 'Material', 'to_port': 2}
+    edge {'from': 'graph', 'from_port': 2, 'to': 'Material', 'to_port': 4}
+    edge {'from': 'graph', 'from_port': 3, 'to': 'Material', 'to_port': 1}
+  graph_2  type=graph  params={"param0": 4, "param1": 4, "param2": 10, "param3": 0.8, "param4": 0, "param5": 0}
+    transform  type=transform  params={"repeat": true, "rotate": 0, "scale_x": 1, "scale_y": 1, "translate_x": 0, "translate_y": 0}
+    perlin  type=perlin  params={"iterations": 10, "persistence": 0.8, "scale_x": 4, "scale_y": 4}
+    gen_inputs  type=ios  params={}
+    gen_outputs  type=ios  params={}
+    gen_parameters  type=remote  params={"param0": 4, "param1": 4, "param2": 10, "param3": 0.8, "param4": 0, "param5": 0}
+    transform_2  type=transform  params={"repeat": true, "rotate": 0, "scale_x": 1, "scale_y": 1, "translate_x": 0, "translate_y": 0}
+  graph_3  type=graph  params={"param0": 8, "param1": 8, "param2": 10, "param3": 0.75, "param4": 0, "param5": 0}
+    transform  type=transform  params={"repeat": true, "rotate": 0, "scale_x": 1, "scale_y": 1, "translate_x": 0, "translate_y": 0}
+    perlin  type=perlin  params={"iterations": 10, "persistence": 0.75, "scale_x": 8, "scale_y": 8}
+    gen_inputs  type=ios  params={}
+    gen_outputs  type=ios  params={}
+    gen_parameters  type=remote  params={"param0": 8, "param1": 8, "param2": 10, "param3": 0.75, "param4": 0, "param5": 0}
+    transform_2  type=transform  params={"repeat": true, "rotate": 0, "scale_x": 1, "scale_y": 1, "translate_x": 0, "translate_y": 0}
+  brightness_contrast  type=brightness_contrast  params={"brightness": -0.38, "contrast": 7.93}
+  blend2  type=blend2  params={"amount1": 1, "blend_type1": 0}
+  adjust_hsv  type=adjust_hsv  params={"hue": 0, "saturation": 2, "value": 1}
+  blend2_2  type=blend2  params={"amount1": 1.41, "amount2": 0.81, "blend_type1": 3, "blend_type2": 11}
+  blend2_3  type=blend2  params={"amount1": 1, "blend_type1": 3}
+  supersample  type=supersample  params={"count": 2, "size": 12, "width": 1}
+  auto_tones  type=auto_tones  params={"param0": 10}
+  edge {'from': 'graph', 'from_port': 0, 'to': 'Material', 'to_port': 0}
+  edge {'from': 'graph', 'from_port': 1, 'to': 'Material', 'to_port': 2}
+  edge {'from': 'graph', 'from_port': 2, 'to': 'Material', 'to_port': 4}
+  edge {'from': 'graph', 'from_port': 3, 'to': 'Material', 'to_port': 1}

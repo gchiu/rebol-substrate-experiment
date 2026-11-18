@@ -1,0 +1,56 @@
+name=312 label=Graph type=graph
+perlin_0  type=perlin  params={"iterations": 7, "persistence": 0.85, "scale_x": 4, "scale_y": 4}
+  edge {'from': 'perlin_0', 'from_port': 0, 'to': 'colorize_2', 'to_port': 0}
+colorize_2  type=colorize  params={"gradient": {"interpolation": 1, "points": [{"a": 1, "b": 0.036392, "g": 0.114799, "pos": 0.427273, "r": 0.175781}, {"a": 1, "b": 0, "g": 0.065918, "pos": 1, "r": 0.351563}], "type": "Gradient"}}
+  edge {'from': 'perlin_0', 'from_port': 0, 'to': 'colorize_2', 'to_port': 0}
+  edge {'from': 'colorize_2', 'from_port': 0, 'to': 'blend_2', 'to_port': 0}
+Material  type=material  params={"albedo_color": {"a": 1, "b": 1, "g": 1, "r": 1, "type": "Color"}, "ao": 1, "depth_scale": 1, "emission_energy": 1, "metallic": 1, "normal": 1, "roughness": 1, "size": 11, "sss": 0}
+  edge {'from': 'normal_map_0', 'from_port': 0, 'to': 'Material', 'to_port': 4}
+  edge {'from': 'blend_2', 'from_port': 0, 'to': 'Material', 'to_port': 0}
+  edge {'from': 'colorize_6', 'from_port': 0, 'to': 'Material', 'to_port': 2}
+blend_2  type=blend  params={"amount": 1, "blend_type": 0}
+  edge {'from': 'colorize_2', 'from_port': 0, 'to': 'blend_2', 'to_port': 0}
+  edge {'from': 'blend_2', 'from_port': 0, 'to': 'Material', 'to_port': 0}
+  edge {'from': 'blend', 'from_port': 0, 'to': 'blend_2', 'to_port': 2}
+  edge {'from': 'uniform_0', 'from_port': 0, 'to': 'blend_2', 'to_port': 1}
+colorize_4  type=colorize  params={"gradient": {"interpolation": 1, "points": [{"a": 1, "b": 0, "g": 0, "pos": 0.354545, "r": 0}, {"a": 1, "b": 0.1875, "g": 0.1875, "pos": 0.47396, "r": 0.1875}, {"a": 1, "b": 1, "g": 1, "pos": 0.645455, "r": 1}], "type": "Gradient"}}
+  edge {'from': 'blend_3', 'from_port': 0, 'to': 'colorize_4', 'to_port': 0}
+  edge {'from': 'colorize_4', 'from_port': 0, 'to': 'blend', 'to_port': 0}
+uniform_0  type=uniform  params={"color": {"a": 1, "b": 0.486275, "g": 0.486275, "r": 0.486275, "type": "Color"}}
+  edge {'from': 'uniform_0', 'from_port': 0, 'to': 'blend_2', 'to_port': 1}
+colorize_7  type=colorize  params={"gradient": {"interpolation": 1, "points": [{"a": 1, "b": 0, "g": 0, "pos": 0, "r": 0}, {"a": 1, "b": 1, "g": 1, "pos": 0.181818, "r": 1}], "type": "Gradient"}}
+  edge {'from': 'colorize_7', 'from_port': 0, 'to': 'blend_3', 'to_port': 0}
+  edge {'from': 'graph', 'from_port': 0, 'to': 'colorize_7', 'to_port': 0}
+perlin_1  type=perlin  params={"iterations": 7, "persistence": 0.9, "scale_x": 4, "scale_y": 4}
+  edge {'from': 'perlin_1', 'from_port': 0, 'to': 'blend_3', 'to_port': 1}
+colorize_6  type=colorize  params={"gradient": {"interpolation": 1, "points": [{"a": 1, "b": 0.515625, "g": 0.515625, "pos": 0, "r": 0.515625}, {"a": 1, "b": 1, "g": 1, "pos": 1, "r": 1}], "type": "Gradient"}}
+  edge {'from': 'colorize_6', 'from_port': 0, 'to': 'Material', 'to_port': 2}
+  edge {'from': 'blend', 'from_port': 0, 'to': 'colorize_6', 'to_port': 0}
+colorize_1  type=colorize  params={"gradient": {"interpolation": 1, "points": [{"a": 1, "b": 0, "g": 0, "pos": 0.418182, "r": 0}, {"a": 1, "b": 1, "g": 1, "pos": 1, "r": 1}], "type": "Gradient"}}
+  edge {'from': 'graph', 'from_port': 0, 'to': 'colorize_1', 'to_port': 0}
+  edge {'from': 'colorize_1', 'from_port': 0, 'to': 'normal_map_0', 'to_port': 0}
+  edge {'from': 'colorize_1', 'from_port': 0, 'to': 'blend', 'to_port': 1}
+normal_map_0  type=normal_map  params={"param0": 11, "param1": 0.99, "param2": 0, "param4": 1}
+  edge {'from': 'colorize_1', 'from_port': 0, 'to': 'normal_map_0', 'to_port': 0}
+  edge {'from': 'normal_map_0', 'from_port': 0, 'to': 'Material', 'to_port': 4}
+blend_3  type=blend  params={"amount": 0.2, "blend_type": 2}
+  edge {'from': 'perlin_1', 'from_port': 0, 'to': 'blend_3', 'to_port': 1}
+  edge {'from': 'colorize_7', 'from_port': 0, 'to': 'blend_3', 'to_port': 0}
+  edge {'from': 'blend_3', 'from_port': 0, 'to': 'colorize_4', 'to_port': 0}
+blend  type=blend  params={"amount": 1, "blend_type": 2}
+  edge {'from': 'colorize_4', 'from_port': 0, 'to': 'blend', 'to_port': 0}
+  edge {'from': 'blend', 'from_port': 0, 'to': 'colorize_6', 'to_port': 0}
+  edge {'from': 'blend', 'from_port': 0, 'to': 'blend_2', 'to_port': 2}
+  edge {'from': 'colorize_1', 'from_port': 0, 'to': 'blend', 'to_port': 1}
+graph  type=graph  params={}
+  pattern_0  type=pattern  params={"mix": 5, "x_scale": 8, "x_wave": 0, "y_scale": 8, "y_wave": 0}
+  transform_0  type=transform  params={"repeat": true, "rotate": 0, "scale_x": 1, "scale_y": 1, "translate_x": 0.06, "translate_y": 0.06}
+  colorize_0  type=colorize  params={"gradient": {"interpolation": 1, "points": [{"a": 1, "b": 0, "g": 0, "pos": 0, "r": 0}, {"a": 1, "b": 1, "g": 1, "pos": 0.045455, "r": 1}], "type": "Gradient"}}
+  blend_1  type=blend  params={"amount": 1, "blend_type": 2}
+  blend_0  type=blend  params={"amount": 1, "blend_type": 2}
+  transform_1  type=transform  params={"repeat": true, "rotate": 90, "scale_x": 1, "scale_y": 1, "translate_x": 0.06, "translate_y": 0}
+  gen_inputs  type=ios  params={}
+  gen_outputs  type=ios  params={}
+  gen_parameters  type=remote  params={}
+  edge {'from': 'graph', 'from_port': 0, 'to': 'colorize_1', 'to_port': 0}
+  edge {'from': 'graph', 'from_port': 0, 'to': 'colorize_7', 'to_port': 0}

@@ -1,0 +1,207 @@
+{
+  "material_count": 8,
+  "recipes": [
+    {
+      "id": "aluminium-machined",
+      "nodes": 10,
+      "recipe_bytes": 2086,
+      "hash": "0c3d0e12",
+      "normal_hash": "149e265f",
+      "generation_ms": 39.794,
+      "peak_bytes": 1576960,
+      "retained_bytes": 262144,
+      "repeat": 3.0,
+      "tileability": {
+        "status": "edge-close",
+        "left_right_edge_diff": 7.49,
+        "top_bottom_edge_diff": 7.09,
+        "note": "edge metric only; visual seam inspection still required"
+      }
+    },
+    {
+      "id": "bulkhead-recessed",
+      "nodes": 9,
+      "recipe_bytes": 1769,
+      "hash": "9c928645",
+      "normal_hash": "46458a18",
+      "generation_ms": 26.413,
+      "peak_bytes": 1576960,
+      "retained_bytes": 262144,
+      "repeat": 2.5,
+      "tileability": {
+        "status": "edge-close",
+        "left_right_edge_diff": 0.12,
+        "top_bottom_edge_diff": 0.12,
+        "note": "edge metric only; visual seam inspection still required"
+      }
+    },
+    {
+      "id": "door-armoured",
+      "nodes": 9,
+      "recipe_bytes": 1749,
+      "hash": "3c6247ca",
+      "normal_hash": "d805bf15",
+      "generation_ms": 26.199,
+      "peak_bytes": 1576960,
+      "retained_bytes": 262144,
+      "repeat": 2.2,
+      "tileability": {
+        "status": "edge-close",
+        "left_right_edge_diff": 0.12,
+        "top_bottom_edge_diff": 0.06,
+        "note": "edge metric only; visual seam inspection still required"
+      }
+    },
+    {
+      "id": "floor-industrial",
+      "nodes": 10,
+      "recipe_bytes": 1902,
+      "hash": "5196768c",
+      "normal_hash": "04625508",
+      "generation_ms": 24.555,
+      "peak_bytes": 1576960,
+      "retained_bytes": 262144,
+      "repeat": 4.0,
+      "tileability": {
+        "status": "edge-close",
+        "left_right_edge_diff": 0.38,
+        "top_bottom_edge_diff": 0.39,
+        "note": "edge metric only; visual seam inspection still required"
+      }
+    },
+    {
+      "id": "paint-worn",
+      "nodes": 7,
+      "recipe_bytes": 1562,
+      "hash": "4ef9a5b1",
+      "normal_hash": "ee65f94d",
+      "generation_ms": 19.406,
+      "peak_bytes": 2101248,
+      "retained_bytes": 262144,
+      "repeat": 2.8,
+      "tileability": {
+        "status": "edge-close",
+        "left_right_edge_diff": 3.01,
+        "top_bottom_edge_diff": 1.64,
+        "note": "edge metric only; visual seam inspection still required"
+      }
+    },
+    {
+      "id": "steel-brushed",
+      "nodes": 10,
+      "recipe_bytes": 2061,
+      "hash": "1bc34c4a",
+      "normal_hash": "903d727f",
+      "generation_ms": 43.093,
+      "peak_bytes": 1576960,
+      "retained_bytes": 262144,
+      "repeat": 3.0,
+      "tileability": {
+        "status": "edge-close",
+        "left_right_edge_diff": 9.89,
+        "top_bottom_edge_diff": 8.39,
+        "note": "edge metric only; visual seam inspection still required"
+      }
+    },
+    {
+      "id": "steel-corroded",
+      "nodes": 11,
+      "recipe_bytes": 2256,
+      "hash": "c4c1c3cc",
+      "normal_hash": "032143ba",
+      "generation_ms": 47.9,
+      "peak_bytes": 2101248,
+      "retained_bytes": 262144,
+      "repeat": 3.5,
+      "tileability": {
+        "status": "edge-close",
+        "left_right_edge_diff": 1.26,
+        "top_bottom_edge_diff": 1.08,
+        "note": "edge metric only; visual seam inspection still required"
+      }
+    },
+    {
+      "id": "vent-grille",
+      "nodes": 7,
+      "recipe_bytes": 1603,
+      "hash": "a9d4f75e",
+      "normal_hash": "e2b1a8aa",
+      "generation_ms": 18.908,
+      "peak_bytes": 1576960,
+      "retained_bytes": 262144,
+      "repeat": 2.4,
+      "tileability": {
+        "status": "edge-close",
+        "left_right_edge_diff": 0.33,
+        "top_bottom_edge_diff": 0.04,
+        "note": "edge metric only; visual seam inspection still required"
+      }
+    }
+  ],
+  "scenes": {
+    "clean": {
+      "oktg_test": [
+        "OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=gcs7-clean-laboratory graphs=8 cache=8 hits=0 misses=8",
+        "OKTG graph=steel-brushed hash=1bc34c4a bytes=262144 peak=1576960 scratch=4096",
+        "OKTG graph=steel-brushed-normal hash=903d727f bytes=262144 peak=1576960 scratch=512",
+        "OKTG graph=floor-industrial hash=5196768c bytes=262144 peak=1576960 scratch=1024",
+        "OKTG graph=floor-industrial-normal hash=04625508 bytes=262144 peak=1576960 scratch=1024",
+        "OKTG graph=aluminium-machined hash=0c3d0e12 bytes=262144 peak=1576960 scratch=4096",
+        "OKTG graph=aluminium-machined-normal hash=149e265f bytes=262144 peak=1576960 scratch=768",
+        "OKTG graph=bulkhead-recessed hash=9c928645 bytes=262144 peak=1576960 scratch=512",
+        "OKTG graph=bulkhead-recessed-normal hash=46458a18 bytes=262144 peak=1576960 scratch=0",
+        "OKTG memory final_cpu=2097152 peak=1576960 scratch=4096 prepare_ms=195.424 generation_ms=194.296",
+        "OKTG repeated=identical hits=0 misses=8",
+        "OKTG PASSED"
+      ]
+    },
+    "worn": {
+      "oktg_test": [
+        "OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=gcs7-worn-industrial graphs=8 cache=8 hits=0 misses=8",
+        "OKTG graph=steel-corroded hash=c4c1c3cc bytes=262144 peak=2101248 scratch=1024",
+        "OKTG graph=steel-corroded-normal hash=032143ba bytes=262144 peak=2101248 scratch=1024",
+        "OKTG graph=floor-industrial hash=5196768c bytes=262144 peak=1576960 scratch=1024",
+        "OKTG graph=floor-industrial-normal hash=04625508 bytes=262144 peak=1576960 scratch=1024",
+        "OKTG graph=vent-grille hash=a9d4f75e bytes=262144 peak=1576960 scratch=0",
+        "OKTG graph=vent-grille-normal hash=e2b1a8aa bytes=262144 peak=1576960 scratch=0",
+        "OKTG graph=door-armoured hash=3c6247ca bytes=262144 peak=1576960 scratch=384",
+        "OKTG graph=paint-worn hash=4ef9a5b1 bytes=262144 peak=2101248 scratch=640",
+        "OKTG memory final_cpu=2097152 peak=2101248 scratch=1024 prepare_ms=143.329 generation_ms=141.914",
+        "OKTG repeated=identical hits=0 misses=8",
+        "OKTG PASSED"
+      ]
+    },
+    "ai-authored": {
+      "oktg_test": [
+        "OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=gcs7-ai-authored-bay graphs=8 cache=8 hits=0 misses=8",
+        "OKTG graph=bulkhead-recessed hash=9c928645 bytes=262144 peak=1576960 scratch=512",
+        "OKTG graph=bulkhead-recessed-normal hash=46458a18 bytes=262144 peak=1576960 scratch=0",
+        "OKTG graph=floor-industrial hash=5196768c bytes=262144 peak=1576960 scratch=1024",
+        "OKTG graph=floor-industrial-normal hash=04625508 bytes=262144 peak=1576960 scratch=1024",
+        "OKTG graph=aluminium-machined hash=0c3d0e12 bytes=262144 peak=1576960 scratch=4096",
+        "OKTG graph=aluminium-machined-normal hash=149e265f bytes=262144 peak=1576960 scratch=768",
+        "OKTG graph=door-armoured hash=3c6247ca bytes=262144 peak=1576960 scratch=384",
+        "OKTG graph=steel-brushed hash=1bc34c4a bytes=262144 peak=1576960 scratch=4096",
+        "OKTG memory final_cpu=2097152 peak=1576960 scratch=4096 prepare_ms=101.449 generation_ms=100.661",
+        "OKTG repeated=identical hits=0 misses=8",
+        "OKTG PASSED"
+      ]
+    },
+    "ai-session": {
+      "oktg_test": [
+        "OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=gcs7-ai-session-bay graphs=8 cache=8 hits=0 misses=8",
+        "OKTG graph=bulkhead-recessed hash=9c928645 bytes=262144 peak=1576960 scratch=512",
+        "OKTG graph=bulkhead-recessed-normal hash=46458a18 bytes=262144 peak=1576960 scratch=0",
+        "OKTG graph=floor-industrial hash=5196768c bytes=262144 peak=1576960 scratch=1024",
+        "OKTG graph=floor-industrial-normal hash=04625508 bytes=262144 peak=1576960 scratch=1024",
+        "OKTG graph=door-armoured hash=3c6247ca bytes=262144 peak=1576960 scratch=384",
+        "OKTG graph=door-armoured-normal hash=d805bf15 bytes=262144 peak=1576960 scratch=0",
+        "OKTG graph=paint-worn hash=4ef9a5b1 bytes=262144 peak=2101248 scratch=640",
+        "OKTG graph=vent-grille hash=a9d4f75e bytes=262144 peak=1576960 scratch=0",
+        "OKTG memory final_cpu=2097152 peak=2101248 scratch=1024 prepare_ms=91.302 generation_ms=90.541",
+        "OKTG repeated=identical hits=0 misses=8",
+        "OKTG PASSED"
+      ]
+    }
+  }
+}

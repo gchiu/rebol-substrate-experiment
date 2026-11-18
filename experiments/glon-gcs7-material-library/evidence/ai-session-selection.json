@@ -1,0 +1,114 @@
+{
+  "session": "ai-session",
+  "scene": "scenes/ai-session.gcs",
+  "scene_name": "gcs7-ai-session-bay",
+  "room": {
+    "width_m": 9.0,
+    "depth_m": 7.0,
+    "height_m": 3.8
+  },
+  "selected_ids": [
+    "bulkhead-recessed",
+    "floor-industrial",
+    "door-armoured",
+    "paint-worn",
+    "vent-grille"
+  ],
+  "graph_budget": {
+    "limit": 8,
+    "used": 8,
+    "graphs": [
+      "bulkhead-recessed",
+      "bulkhead-recessed-normal",
+      "floor-industrial",
+      "floor-industrial-normal",
+      "door-armoured",
+      "door-armoured-normal",
+      "paint-worn",
+      "vent-grille"
+    ],
+    "omitted_auxiliary_normals": [
+      "paint-worn-normal",
+      "vent-grille-normal"
+    ]
+  },
+  "materials": [
+    {
+      "index": 0,
+      "id": "bulkhead-recessed",
+      "graph": "bulkhead-recessed",
+      "normal": "bulkhead-recessed-normal",
+      "repeat": 2.5,
+      "surfaces": [
+        "wall"
+      ]
+    },
+    {
+      "index": 1,
+      "id": "floor-industrial",
+      "graph": "floor-industrial",
+      "normal": "floor-industrial-normal",
+      "repeat": 4.0,
+      "surfaces": [
+        "floor"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "door-armoured",
+      "graph": "door-armoured",
+      "normal": "door-armoured-normal",
+      "repeat": 2.2,
+      "surfaces": [
+        "door"
+      ]
+    },
+    {
+      "index": 3,
+      "id": "paint-worn",
+      "graph": "paint-worn",
+      "normal": null,
+      "repeat": 2.8,
+      "surfaces": [
+        "panel"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "vent-grille",
+      "graph": "vent-grille",
+      "normal": null,
+      "repeat": 2.4,
+      "surfaces": [
+        "ceiling"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "paint-worn",
+      "graph": "paint-worn",
+      "normal": null,
+      "repeat": 1.8,
+      "surfaces": [
+        "bed"
+      ]
+    }
+  ],
+  "repeats": {
+    "wall": 2.5,
+    "floor": 4.0,
+    "ceiling": 2.4,
+    "door": 2.2,
+    "panel": 2.8,
+    "bed": 1.8
+  },
+  "assignments": {
+    "wall": "bulkhead-recessed",
+    "floor": "floor-industrial",
+    "ceiling": "vent-grille",
+    "door": "door-armoured",
+    "panel": "paint-worn",
+    "bed": "paint-worn"
+  },
+  "rationale": "Bulkhead-recessed gives the wall large recessed service panels with a strength-1.2 normal for real mechanical relief. Floor-industrial is the catalogue's only floor-intended material and its 4x4 plate grid with normal reads correctly underfoot. Door-armoured is the only door-intended material and its vertical reinforcement plus normal suits the 2.5 m door leaf. Vent-grille slots are intended for ceilings and give the service bay a ventilation read at a low node count. Paint-worn is a restrained blue-grey finish intended for walls and panels; it is reused at a finer 1.8 repeat on the bed, which has no dedicated catalogue material, keeping the palette coherent. All five display graphs are distinct; the three solid-surface materials keep their auxiliary normal graphs, while paint-worn and vent-grille already bake normals/bump into their display outputs, so the 8-graph budget is met without dropping needed relief from the architectural surfaces."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "steel-brushed",
+  "graph": "steel-brushed",
+  "description": "Fine directional stainless-steel grain with restrained tonal variation and fine pitting.",
+  "intended_surfaces": [
+    "wall",
+    "panel",
+    "door"
+  ],
+  "backend": "openktg",
+  "backend_version": "8c8f82c2ae01133370e649bbc05916e7aceecadd",
+  "source_description": "Freeman's Library: Steel_01 (Material Maker asset 770), CC0",
+  "source_file": "references/freeman/770.ptex",
+  "source_preview": "references/previews/freeman-770.png",
+  "translation": "Approximation: fBm2 layers -> OpenKTG Noise, anisotropic transform, Cells pitting, Colorize.",
+  "repeat": 3.0,
+  "texture_size": 256,
+  "tileable": "wrap-based; boundary inspect required",
+  "normal_graph": "steel-brushed-normal",
+  "node_count": 10,
+  "normal_node_count": 8,
+  "expected_hash": "1bc34c4a",
+  "normal_hash": "903d727f",
+  "generation_ms": 43.093,
+  "peak_intermediate_bytes": 1576960,
+  "retained_bytes": 262144,
+  "preview": "materials/steel-brushed/preview.png",
+  "provenance": "materials/steel-brushed/provenance.md",
+  "limitations": "Approximate translation; see provenance and missing-operator report.",
+  "operator_scratch_bytes": 4096,
+  "recipe_size_bytes": 2061,
+  "adjustable": {
+    "repeat": {
+      "default": 3.0,
+      "min": 0.5,
+      "max": 8.0,
+      "note": "runtime material scale; graph node parameters are recipe edits"
+    }
+  },
+  "approved": true,
+  "quality_status": "approved with documented translation limitations",
+  "tileability": {
+    "status": "edge-close",
+    "left_right_edge_diff": 9.89,
+    "top_bottom_edge_diff": 8.39,
+    "note": "edge metric only; visual seam inspection still required"
+  },
+  "original_author": "Yo Soy Freeman",
+  "project": "Freeman's Library for Material Maker",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_revision_or_asset": "Material Maker asset 770",
+  "original_output_available": true,
+  "translation_class": "partial",
+  "recipe_file": "materials/steel-brushed/recipe.gcs",
+  "parameter_notes": "repeat is the runtime material scale (0.5..8.0); graph node parameters are fixed recipe data and require a recipe variant to change."
+}

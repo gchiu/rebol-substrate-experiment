@@ -1,0 +1,33 @@
+scene preview-vent-grille
+room width=9.0 depth=7.0 height=3.8
+spawn x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-3.5 rotation=0 width=2.4
+component switch 0 host=switch.0 init=0
+place switch 0 x=-2.8 y=1.2 z=-3.4 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.3 z=0.0 rotation=0 width=2.0
+link switch 0 light 0
+openktg vent-grille size=256
+oktg_node 0 op=flat colour=32,40,48,255
+oktg_node 1 op=glowrect input=0 nx=8 ny=1 size_x=0.90 size_y=0.94 low=8,12,16 high=95,108,118
+oktg_node 2 op=noise freq_x=6 freq_y=4 octaves=4 fadeoff=0.55 seed=7801 mode=bandlimit,normalize low=30,38,46 high=150,160,170
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.18
+oktg_node 4 op=colourise input=3 low=45,55,65 high=190,200,210
+oktg_node 5 op=normals input=3 strength=1.0
+oktg_node 6 op=bump input=4 a=5 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=50,60,70 high=230,238,245
+oktg_output node=6
+openktg vent-grille-normal size=256
+oktg_node 0 op=flat colour=32,40,48,255
+oktg_node 1 op=glowrect input=0 nx=8 ny=1 size_x=0.90 size_y=0.94 low=8,12,16 high=95,108,118
+oktg_node 2 op=noise freq_x=6 freq_y=4 octaves=4 fadeoff=0.55 seed=7801 mode=bandlimit,normalize low=30,38,46 high=150,160,170
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.18
+oktg_node 4 op=normals input=3 strength=1.0
+oktg_output node=4
+material 0 type=openktg graph=vent-grille normal=vent-grille-normal repeat=2.4
+surface wall material=0
+surface floor material=0
+surface ceiling material=0
+surface door material=0
+surface bed material=0
+surface panel material=0

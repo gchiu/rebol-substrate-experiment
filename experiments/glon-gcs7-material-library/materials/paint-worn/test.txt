@@ -1,0 +1,6 @@
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=preview-paint-worn graphs=2 cache=2 hits=0 misses=2
+OKTG graph=paint-worn hash=4ef9a5b1 bytes=262144 peak=2101248 scratch=640
+OKTG graph=paint-worn-normal hash=ee65f94d bytes=262144 peak=2101248 scratch=640
+OKTG memory final_cpu=524288 peak=2101248 scratch=640 prepare_ms=19.807 generation_ms=19.406
+OKTG repeated=identical hits=0 misses=2
+OKTG PASSED

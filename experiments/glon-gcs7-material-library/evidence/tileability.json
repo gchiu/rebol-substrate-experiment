@@ -1,0 +1,50 @@
+[
+  {
+    "id": "aluminium-machined",
+    "lr_edge_diff": 7.49,
+    "tb_edge_diff": 7.09,
+    "status": "edge-close"
+  },
+  {
+    "id": "bulkhead-recessed",
+    "lr_edge_diff": 0.12,
+    "tb_edge_diff": 0.12,
+    "status": "edge-close"
+  },
+  {
+    "id": "door-armoured",
+    "lr_edge_diff": 0.12,
+    "tb_edge_diff": 0.06,
+    "status": "edge-close"
+  },
+  {
+    "id": "floor-industrial",
+    "lr_edge_diff": 0.38,
+    "tb_edge_diff": 0.39,
+    "status": "edge-close"
+  },
+  {
+    "id": "paint-worn",
+    "lr_edge_diff": 3.01,
+    "tb_edge_diff": 1.64,
+    "status": "edge-close"
+  },
+  {
+    "id": "steel-brushed",
+    "lr_edge_diff": 9.89,
+    "tb_edge_diff": 8.39,
+    "status": "edge-close"
+  },
+  {
+    "id": "steel-corroded",
+    "lr_edge_diff": 1.26,
+    "tb_edge_diff": 1.08,
+    "status": "edge-close"
+  },
+  {
+    "id": "vent-grille",
+    "lr_edge_diff": 0.33,
+    "tb_edge_diff": 0.04,
+    "status": "edge-close"
+  }
+]

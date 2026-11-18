@@ -1,0 +1,97 @@
+# GCS-2 scene description
+scene gcs7-ai-session-bay
+room width=9.000 depth=7.000 height=3.800
+spawn x=0.000 y=1.700 z=0.000 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.000 y=0.000 z=-3.500 rotation=0 width=2.500
+component switch 0 host=switch.0 init=0
+place switch 0 x=-2.700 y=1.200 z=-3.350 rotation=0 width=0.400
+component light 0 host=light.0 init=0
+place light 0 x=0.000 y=3.400 z=0.000 rotation=0 width=2.200
+link switch 0 light 0
+openktg bulkhead-recessed size=256
+oktg_node 0 op=flat colour=35,44,53,255
+oktg_node 1 op=glowrect input=0 nx=3 ny=2 size_x=0.880 size_y=0.880 low=65,75,85 high=185,195,205
+oktg_node 2 op=noise freq_x=4 freq_y=4 octaves=5 fadeoff=0.580 seed=7601 mode=bandlimit,normalize low=35,42,50 high=145,155,165
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.450
+oktg_node 4 op=cells count=32 seed=7602 mode=outer low=0,0,0 high=38,32,25
+oktg_node 5 op=blend a=3 b=4 mode=screen amount=0.320
+oktg_node 6 op=colourise input=5 low=45,55,65 high=200,210,218
+oktg_node 7 op=normals input=3 strength=1.200
+oktg_node 8 op=bump input=6 a=7 px=0.100 py=0.200 pz=0.500 dx=-1.000 dy=0.300 dz=-1.500 low=55,65,75 high=235,242,248
+oktg_output node=8
+openktg bulkhead-recessed-normal size=256
+oktg_node 0 op=flat colour=35,44,53,255
+oktg_node 1 op=glowrect input=0 nx=3 ny=2 size_x=0.880 size_y=0.880 low=65,75,85 high=185,195,205
+oktg_node 2 op=noise freq_x=4 freq_y=4 octaves=5 fadeoff=0.580 seed=7601 mode=bandlimit,normalize low=35,42,50 high=145,155,165
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.450
+oktg_node 4 op=normals input=3 strength=1.200
+oktg_output node=4
+openktg floor-industrial size=256
+oktg_node 0 op=flat colour=45,52,60,255
+oktg_node 1 op=glowrect input=0 nx=4 ny=4 size_x=0.920 size_y=0.920 low=80,90,100 high=220,230,240
+oktg_node 2 op=glowrect input=1 nx=8 ny=8 size_x=0.100 size_y=0.100 low=20,24,28 high=140,150,160
+oktg_node 3 op=cells count=64 seed=7501 mode=outer low=0,0,0 high=50,40,30
+oktg_node 4 op=blend a=2 b=3 mode=screen amount=0.280
+oktg_node 5 op=noise freq_x=6 freq_y=6 octaves=4 fadeoff=0.550 seed=7502 mode=bandlimit,normalize low=35,42,50 high=160,170,180
+oktg_node 6 op=blend a=4 b=5 mode=screen amount=0.200
+oktg_node 7 op=colourise input=6 low=45,54,64 high=185,195,205
+oktg_node 8 op=normals input=4 strength=0.900
+oktg_node 9 op=bump input=7 a=8 px=0.100 py=0.200 pz=0.500 dx=-1.000 dy=0.300 dz=-1.500 low=55,65,75 high=225,235,242
+oktg_output node=9
+openktg floor-industrial-normal size=256
+oktg_node 0 op=flat colour=45,52,60,255
+oktg_node 1 op=glowrect input=0 nx=4 ny=4 size_x=0.920 size_y=0.920 low=80,90,100 high=220,230,240
+oktg_node 2 op=glowrect input=1 nx=8 ny=8 size_x=0.100 size_y=0.100 low=20,24,28 high=140,150,160
+oktg_node 3 op=cells count=64 seed=7501 mode=outer low=0,0,0 high=50,40,30
+oktg_node 4 op=blend a=2 b=3 mode=screen amount=0.280
+oktg_node 5 op=normals input=4 strength=0.900
+oktg_output node=5
+openktg door-armoured size=256
+oktg_node 0 op=flat colour=30,38,46,255
+oktg_node 1 op=glowrect input=0 nx=2 ny=4 size_x=0.880 size_y=0.880 low=55,65,75 high=180,190,200
+oktg_node 2 op=noise freq_x=5 freq_y=4 octaves=5 fadeoff=0.570 seed=7701 mode=bandlimit,normalize low=30,38,46 high=145,155,165
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.450
+oktg_node 4 op=cells count=24 seed=7702 mode=outer low=0,0,0 high=30,26,20
+oktg_node 5 op=blend a=3 b=4 mode=screen amount=0.250
+oktg_node 6 op=colourise input=5 low=40,50,60 high=195,205,214
+oktg_node 7 op=normals input=3 strength=1.100
+oktg_node 8 op=bump input=6 a=7 px=0.100 py=0.200 pz=0.500 dx=-1.000 dy=0.300 dz=-1.500 low=55,65,75 high=235,240,245
+oktg_output node=8
+openktg door-armoured-normal size=256
+oktg_node 0 op=flat colour=30,38,46,255
+oktg_node 1 op=glowrect input=0 nx=2 ny=4 size_x=0.880 size_y=0.880 low=55,65,75 high=180,190,200
+oktg_node 2 op=noise freq_x=5 freq_y=4 octaves=5 fadeoff=0.570 seed=7701 mode=bandlimit,normalize low=30,38,46 high=145,155,165
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.450
+oktg_node 4 op=normals input=3 strength=1.100
+oktg_output node=4
+openktg paint-worn size=256
+oktg_node 0 op=flat colour=52,86,112,255
+oktg_node 1 op=noise freq_x=6 freq_y=5 octaves=5 fadeoff=0.580 seed=7401 mode=bandlimit,normalize low=30,40,50 high=180,190,200
+oktg_node 2 op=cells count=40 seed=7402 mode=outer low=0,0,0 high=80,65,50
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.200
+oktg_node 4 op=colourise input=3 low=40,62,82 high=185,200,210
+oktg_node 5 op=normals input=3 strength=0.800
+oktg_node 6 op=bump input=4 a=5 px=0.100 py=0.200 pz=0.500 dx=-1.000 dy=0.300 dz=-1.500 low=50,70,85 high=225,235,240
+oktg_output node=6
+openktg vent-grille size=256
+oktg_node 0 op=flat colour=32,40,48,255
+oktg_node 1 op=glowrect input=0 nx=8 ny=1 size_x=0.900 size_y=0.940 low=8,12,16 high=95,108,118
+oktg_node 2 op=noise freq_x=6 freq_y=4 octaves=4 fadeoff=0.550 seed=7801 mode=bandlimit,normalize low=30,38,46 high=150,160,170
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.180
+oktg_node 4 op=colourise input=3 low=45,55,65 high=190,200,210
+oktg_node 5 op=normals input=3 strength=1.000
+oktg_node 6 op=bump input=4 a=5 px=0.100 py=0.200 pz=0.500 dx=-1.000 dy=0.300 dz=-1.500 low=50,60,70 high=230,238,245
+oktg_output node=6
+material 0 type=openktg graph=bulkhead-recessed normal=bulkhead-recessed-normal repeat=2.500
+material 1 type=openktg graph=floor-industrial normal=floor-industrial-normal repeat=4.000
+material 2 type=openktg graph=door-armoured normal=door-armoured-normal repeat=2.200
+material 3 type=openktg graph=paint-worn repeat=2.800
+material 4 type=openktg graph=vent-grille repeat=2.400
+material 5 type=openktg graph=paint-worn repeat=1.800
+surface wall material=0
+surface floor material=1
+surface ceiling material=4
+surface door material=2
+surface bed material=5
+surface panel material=3
