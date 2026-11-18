@@ -1401,6 +1401,49 @@ OpenGL 4.2, 1280×720]
   creation; a batched command API; typed state schemas; audio; Windows build.
   G6N.3 remains documented but unimplemented.
 
+## 12. GCS-1 component composition [MEASURED]
+
+[MEASURED 2026-11-18, branch `glon-gcs1-composition`, base `71d2013`,
+raylib 5.5.0, WSLg D3D12, 1280×720]
+
+- **Commit `f8dbeef3cc25612a7ba2b6f39fd2659b0b6b00fa`** demonstrates three
+  reusable Glon component types in one raylib medical bay: seven doors, two
+  switches and two lights.
+- Behavioural ownership stays in Glon: door open/target/timer and obstruction,
+  switch state, light state and the switch→light connection. The host owns
+  input, native distance/collision, camera, rendering and object handles.
+- The switch→light connection is data in `scene.gcs`:
+  `link switch 0 light 0`. Switch 1 and light 1 are unlinked, proving that the
+  connection is not a hardcoded C rule.
+- The fixed-capacity component description (`scene.gcs`) records type, stable
+  per-type ID, host object, initial state, and switch→light links. Host C
+  validates the description, saves it, and reloads it into a fresh session.
+- Existing structured ABI is preserved: G1A live events for `in<door>-<mask>`
+  and `use-s<switch>`; pre-parsed tick and `values` blocks; state read through
+  `r0_s1_run_persistent`/`r0_s1_result`. No stdout state, no per-frame source
+  parsing, no interpreter/frozen-S1/language change, no C fallback state
+  machine.
+- Deterministic tests pass: door closed/open collision, proximity, obstruction,
+  seven independent doors; switch on/off; linked light follows; unlinked light
+  independent; switch/door independence; multiple events before one tick;
+  invalid door/switch IDs and masks; save/reload and malformed config rejection;
+  1,000 updates with loader stable at **43,252** cells and no HALT.
+- Performance vs archived structured ABI `4f85a05` (medians, same environment;
+  five 7-door runs, three 1-door runs):
+  - 1 door: ABI **9.826 ms avg / 15.449 p95 / 0.285 ms Glon**; GCS
+    **10.095 / 15.493 / 0.482 ms**; GCS draw 9.611 ms.
+  - 7 doors: ABI **11.896 / 17.672 / 1.628 ms**; GCS
+    **11.921 / 17.441 / 1.468 ms**; GCS draw 10.451 ms.
+  - Frame differences are within host-load noise; **no speed improvement is
+    claimed**. GCS event processing is ~0.0015 ms (one) / ~0.0098 ms (seven);
+    tick ~0.373 / ~1.362 ms. Loader is +544 cells over the ABI.
+- Evidence: `experiments/glon-gcs1-composition/evidence/`; screenshots show
+  light off/on, door open with light off, and the reloaded configuration.
+- **Proposed/deferred:** dynamic instance registration within a fixed arena,
+  a typed/batched command and state schema, general connection graphs, audio,
+  Windows raylib build, production collision/navigation. G6N.3 remains
+  documented but unimplemented.
+
 ## Sources
 
 **Normative and ground truth**

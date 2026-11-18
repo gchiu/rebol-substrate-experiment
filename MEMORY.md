@@ -1,3 +1,17 @@
+## 2026-11-18 — GCS-1 component composition
+
+- Commit `f8dbeef3cc25612a7ba2b6f39fd2659b0b6b00fa` on
+  `glon-gcs1-composition` demonstrates seven doors, two switches and two lights
+  in one raylib medical bay.
+- Glon owns door, switch, light and the data link `switch 0 -> light 0`; switch 1
+  and light 1 are unlinked. Host supplies input/spatial/camera/render only.
+- `scene.gcs` records components and connections; save/reload into a fresh
+  session preserves IDs, associations and initial state.
+- Tests pass: door behavior, switch/light composition, independence, invalid
+  IDs/masks, multi-event ordering, malformed config rejection, 1,000 updates,
+  loader stable at 43,252, no HALT.
+- Performance is within host noise versus ABI `4f85a05`; no speed claim. Loader
+  +544 cells. No push/merge/tag/release.
 ## 2026-11-18 — raylib host POC and component ABI
 
 - POC `75ffd6fcd19314b9c7bf32b68ca6e4971028e064` demonstrated one
