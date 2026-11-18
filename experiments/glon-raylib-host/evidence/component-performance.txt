@@ -1,0 +1,9 @@
+Component ABI verification run (headless):
+- 1,000 repeated updates: loader 42708 -> 42708.
+- 7-door independent activation: PASS.
+- 7-door close-all: PASS.
+- event ordering: PASS.
+- invalid component id in7-0: ignored; PASS.
+- invalid mask in0-4: ignored; PASS.
+- no HALT; glon_errors=0.
+See component-test.txt.

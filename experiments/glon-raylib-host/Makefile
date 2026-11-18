@@ -5,7 +5,7 @@ RAYLIB_SRC ?= /tmp/glon-raylib-build/raylib-5.5/src
 RAYLIB_LIB ?= /tmp/glon-raylib-build/build/raylib/libraylib.a
 BUILD := build
 TARGET := $(BUILD)/glon-raylib-host
-SRC := glon_raylib_host.c $(ROOT)/r0_s1_session.c $(ROOT)/r0_s1_runtime.c $(ROOT)/s1.c
+SRC := glon_raylib_host.c $(ROOT)/r0_s1_session.c $(ROOT)/r0_s1_runtime.c $(ROOT)/r0_s1_g1a_live.c $(ROOT)/r0_s1_g1a.c $(ROOT)/r0_s1_show.c $(ROOT)/s1.c
 CFLAGS += -I$(ROOT) -I$(RAYLIB_SRC) $(shell pkg-config --cflags x11 2>/dev/null)
 LIBS := $(RAYLIB_LIB) -lGL -lm -lpthread -ldl -lrt -lX11
 

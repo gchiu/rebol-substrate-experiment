@@ -7,6 +7,7 @@
  */
 #define _GNU_SOURCE
 #include "r0_s1.h"
+#include "r0_s1_g1a_live.h"
 #include "m1_layout.h"
 #include "raylib.h"
 #include "raymath.h"
@@ -53,11 +54,13 @@ static int door_open[DOOR_COUNT];
 static int door_target[DOOR_COUNT];
 static int door_timer[DOOR_COUNT];
 static int door_count = 1;
-static cell tick_blocks[DOOR_COUNT * 4];
-static cell status_block, reset_block;
+static cell tick_block1, tick_block7, status_block1, status_block7, reset_block;
+static int last_near[DOOR_COUNT], last_blocked[DOOR_COUNT];
 static const char *root_dir = "../..";
 static int glon_errors = 0;
 static double last_glon_ms = 0.0;
+static double last_event_ms = 0.0, last_tick_ms = 0.0, last_status_ms = 0.0;
+static int last_event_count = 0;
 static long last_loader = 0;
 
 static int64_t now_ns(void) {
@@ -130,34 +133,6 @@ static void load_file(const char *path) {
     if (run_block(b, path) != 0) exit(2);
 }
 
-typedef struct { FILE *saved, *stream; char *buf; size_t len; int saved_fd; } Capture;
-static void capture_begin(Capture *c) {
-    memset(c, 0, sizeof *c);
-    c->saved = stdout;
-    fflush(stdout);
-    c->stream = open_memstream(&c->buf, &c->len);
-    if (!c->stream) fail("capture stream");
-    stdout = c->stream;
-}
-static void capture_end(Capture *c) {
-    fflush(stdout);
-    fclose(c->stream);
-    stdout = c->saved;
-}
-
-static int parse_ints(const Capture *c, int *out, int expected) {
-    char *p = c->buf, *end;
-    int n = 0;
-    while (p && *p && n < expected) {
-        long v = strtol(p, &end, 10);
-        if (end == p) break;
-        out[n++] = (int)v;
-        p = end;
-    }
-    while (p && (*p == '\n' || *p == ' ' || *p == '\t')) p++;
-    return n == expected && (!p || !*p) ? 0 : -1;
-}
-
 static void init_runtime(void) {
     cell main_entry = r0_s1_init();
     M[M1_MAIN_ENTRY_CELL] = main_entry;
@@ -172,36 +147,57 @@ static void load_session(void) {
     init_runtime();
     snprintf(path, sizeof path, "%s/jupyter/prelude.glon", root_dir);
     load_file(path);
-    snprintf(path, sizeof path, "%s/experiments/glon-raylib-host/host-door.glon", root_dir);
+    snprintf(path, sizeof path, "%s/experiments/glon-raylib-host/host-component.glon", root_dir);
     load_file(path);
 
+    tick_block1 = parse_source("[ host/tick-1 ]", "component tick 1");
+    tick_block7 = parse_source("[ host/tick ]", "component tick 7");
+    reset_block = parse_source("[ host/reset ]", "component reset");
+
+    char src[2048];
+    size_t used = 0;
+    used += (size_t)snprintf(src + used, sizeof src - used, "[ values [ ");
+    used += (size_t)snprintf(src + used, sizeof src - used,
+        "block-at host/open 0 block-at host/target 0 block-at host/timer 0 ");
+    used += (size_t)snprintf(src + used, sizeof src - used, "] ]");
+    status_block1 = parse_source(src, "component status 1");
+    used = 0;
+    used += (size_t)snprintf(src + used, sizeof src - used, "[ values [ ");
     for (int i = 0; i < DOOR_COUNT; i++) {
-        for (int f = 0; f < 4; f++) {
-            char src[160];
-            snprintf(src, sizeof src,
-                     "[ host/cur: %d host/near: %d host/blocked: %d host/tick-one ]",
-                     i, f & 1, (f >> 1) & 1);
-            tick_blocks[i * 4 + f] = parse_source(src, "door input");
-        }
+        used += (size_t)snprintf(src + used, sizeof src - used,
+            "block-at host/open %d block-at host/target %d block-at host/timer %d ",
+            i, i, i);
     }
-    status_block = parse_source("[ host/status ]", "door status");
-    reset_block = parse_source("[ host/reset ]", "door reset");
+    used += (size_t)snprintf(src + used, sizeof src - used, "] ]");
+    status_block7 = parse_source(src, "component status 7");
+    for (int i = 0; i < DOOR_COUNT; i++) { last_near[i] = -1; last_blocked[i] = -1; }
 }
 
 static int get_door_status(void) {
-    int vals[DOOR_COUNT * 3];
-    Capture c;
-    capture_begin(&c);
-    int rc = run_block(status_block, "door status");
-    capture_end(&c);
-    if (rc != 0) { free(c.buf); return -1; }
-    rc = parse_ints(&c, vals, DOOR_COUNT * 3);
-    free(c.buf);
-    if (rc != 0) return -1;
-    for (int i = 0; i < DOOR_COUNT; i++) {
-        door_open[i] = vals[i * 3];
-        door_target[i] = vals[i * 3 + 1];
-        door_timer[i] = vals[i * 3 + 2];
+    int expected = door_count == 1 ? 3 : DOOR_COUNT * 3;
+    cell block = door_count == 1 ? status_block1 : status_block7;
+    int n = r0_s1_run_persistent(block);
+    if (!r0_s1_ran_cleanly() || n != expected) {
+        fprintf(stderr, "glon-raylib: component status: n=%d clean=%d halt=%d\n",
+                n, r0_s1_ran_cleanly(), r0_s1_halt_reason());
+        glon_errors++;
+        return -1;
+    }
+    for (int i = 0; i < door_count; i++) {
+        door_open[i] = (int)int_val(r0_s1_result(i * 3, n));
+        door_target[i] = (int)int_val(r0_s1_result(i * 3 + 1, n));
+        door_timer[i] = (int)int_val(r0_s1_result(i * 3 + 2, n));
+    }
+    return 0;
+}
+
+static int dispatch_event(const char *token) {
+    char out[8];
+    int out_len = 0;
+    if (r0_s1_g1a_live_event(token, out, (int)sizeof out, &out_len) != 0) {
+        fprintf(stderr, "glon-raylib: event %s failed\n", token);
+        glon_errors++;
+        return -1;
     }
     return 0;
 }
@@ -219,21 +215,36 @@ static int player_blocks_door(int i) {
 
 static int glon_update(void) {
     int64_t t0 = now_ns();
+    int events = 0;
     for (int i = 0; i < door_count; i++) {
         int near = player_near_door(i);
         int blocked = player_blocks_door(i);
-        int idx = i * 4 + (near ? 1 : 0) + (blocked ? 2 : 0);
-        if (run_block(tick_blocks[idx], "door tick") != 0) return -1;
+        if (near != last_near[i] || blocked != last_blocked[i]) {
+            char token[32];
+            snprintf(token, sizeof token, "in%d-%d", i, (near ? 1 : 0) + (blocked ? 2 : 0));
+            if (dispatch_event(token) != 0) return -1;
+            last_near[i] = near;
+            last_blocked[i] = blocked;
+            events++;
+        }
     }
     int64_t t1 = now_ns();
-    last_glon_ms = (double)(t1 - t0) / 1e6;
-    last_loader = (long)M[GC_LOADER_HP];
+    if (run_block(door_count == 1 ? tick_block1 : tick_block7, "component tick") != 0) return -1;
+    int64_t t2 = now_ns();
     if (get_door_status() != 0) return -1;
+    int64_t t3 = now_ns();
+    last_event_ms = (double)(t1 - t0) / 1e6;
+    last_tick_ms = (double)(t2 - t1) / 1e6;
+    last_status_ms = (double)(t3 - t2) / 1e6;
+    last_glon_ms = (double)(t3 - t0) / 1e6;
+    last_event_count = events;
+    last_loader = (long)M[GC_LOADER_HP];
     return 0;
 }
 
 static int glon_reset(void) {
-    if (run_block(reset_block, "door reset") != 0) return -1;
+    if (run_block(reset_block, "component reset") != 0) return -1;
+    for (int i = 0; i < DOOR_COUNT; i++) { last_near[i] = -1; last_blocked[i] = -1; }
     return get_door_status();
 }
 
@@ -447,6 +458,32 @@ static int host_test(void) {
     if (door_target[0] != OPEN_MAX) { printf("FAIL obstruction target\n"); fails++; }
     else printf("PASS obstruction reverse\n");
 
+    /* Invalid component/state tokens must be ignored, never fall back to C. */
+    if (glon_reset() != 0) return 2;
+    int before = door_open[0];
+    if (dispatch_event("in7-0") != 0) { printf("FAIL invalid id event\n"); fails++; }
+    if (get_door_status() != 0) return 2;
+    if (door_open[0] != before) { printf("FAIL invalid id changed state\n"); fails++; }
+    else printf("PASS invalid component id ignored\n");
+    if (dispatch_event("in0-4") != 0) { printf("FAIL invalid state event\n"); fails++; }
+    if (get_door_status() != 0) return 2;
+    if (door_open[0] != before) { printf("FAIL invalid state changed state\n"); fails++; }
+    else printf("PASS invalid component state ignored\n");
+
+    /* Event ordering: inputs for two instances arrive before one tick. */
+    door_count = 7;
+    if (glon_reset() != 0) return 2;
+    if (dispatch_event("in1-1") != 0 || dispatch_event("in2-1") != 0) return 2;
+    if (run_block(tick_block7, "event-order tick") != 0 || get_door_status() != 0) return 2;
+    if (door_target[1] != OPEN_MAX || door_target[2] != OPEN_MAX ||
+        door_target[0] != 0 || door_target[3] != 0) {
+        printf("FAIL event ordering targets=%d,%d,%d,%d\n",
+               door_target[0], door_target[1], door_target[2], door_target[3]);
+        fails++;
+    } else printf("PASS event ordering\n");
+    door_count = 1;
+    if (glon_reset() != 0) return 2;
+
     /* Repeated operations must not re-parse or grow the loader. */
     long loader0 = (long)M[GC_LOADER_HP];
     for (int i = 0; i < 1000; i++) {
@@ -576,6 +613,9 @@ static int bench_mode(int frames, int n_doors) {
     double *ft = malloc((size_t)frames * sizeof *ft);
     int n = 0;
     double glon_total = 0.0;
+    long total_events = 0;
+    double total_event_ms = 0.0, total_tick_ms = 0.0, total_status_ms = 0.0;
+    double total_draw_ms = 0.0;
     for (int i = 0; i < frames; i++) {
         int64_t a = now_ns();
         /* Scripted deterministic camera sweep through the doorway and back. */
@@ -583,6 +623,7 @@ static int bench_mode(int frames, int n_doors) {
         player.pos.x = sinf(t * 6.2831853f) * 4.0f;
         player.pos.z = (t < 0.5f) ? (4.0f - t * 18.0f) : (-5.0f + (t - 0.5f) * 18.0f);
         if (glon_update() != 0) break;
+        int64_t draw0 = now_ns();
         BeginDrawing();
         ClearBackground((Color){10, 14, 18, 255});
         Camera3D c = camera_from_player(1280.0f / 720.0f);
@@ -591,9 +632,15 @@ static int bench_mode(int frames, int n_doors) {
                             GetFPS(), n_doors, last_glon_ms), 20, 20, 20,
                  (Color){220, 230, 235, 255});
         EndDrawing();
+        int64_t draw1 = now_ns();
+        total_draw_ms += (double)(draw1 - draw0) / 1e6;
         int64_t b = now_ns();
         ft[n++] = (double)(b - a) / 1e6;
         glon_total += last_glon_ms;
+        total_events += last_event_count;
+        total_event_ms += last_event_ms;
+        total_tick_ms += last_tick_ms;
+        total_status_ms += last_status_ms;
     }
     CloseWindow();
     for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if (ft[j] < ft[i]) {
@@ -601,9 +648,12 @@ static int bench_mode(int frames, int n_doors) {
     }
     double sum = 0; for (int i = 0; i < n; i++) sum += ft[i];
     double p95 = n ? ft[(int)(n * 0.95)] : 0;
-    printf("BENCH frame n=%d avg=%.3f ms p95=%.3f ms fps=%.1f glon=%.3f ms loader=%ld\n",
+    printf("BENCH frame n=%d avg=%.3f ms p95=%.3f ms fps=%.1f glon=%.3f ms events=%ld event_avg=%.4f tick_avg=%.4f status_avg=%.4f loader=%ld\n",
            n, n ? sum / n : 0, p95, n && sum > 0 ? 1000.0 * n / sum : 0,
-           n ? glon_total / n : 0, (long)M[GC_LOADER_HP]);
+           n ? glon_total / n : 0, total_events,
+           n ? total_event_ms / n : 0, n ? total_tick_ms / n : 0,
+           n ? total_status_ms / n : 0, (long)M[GC_LOADER_HP]);
+    printf("BENCH draw_avg=%.3f ms\n", n ? total_draw_ms / n : 0);
     free(ft);
     return 0;
 }
@@ -625,6 +675,7 @@ static int interactive(void) {
         if (dt > 0.1f) dt = 0.1f;
         update_camera_input(dt);
         if (glon_update() != 0) break;
+        int64_t draw0 = now_ns();
         BeginDrawing();
         ClearBackground((Color){10, 14, 18, 255});
         Camera3D c = camera_from_player(1280.0f / 720.0f);

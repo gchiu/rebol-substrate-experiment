@@ -1,63 +1,81 @@
-# Glon + raylib architecture assessment
+# Glon + raylib component ABI assessment
 
 ## Result
 
-The POC succeeded at its narrow goal: Glon controls a visible automatic 3D door
-through a stable native interface while raylib performs rendering, camera,
-distance and collision work.
+The component ABI is implemented and verified. One reusable Glon door
+definition controls seven independent 3D doors. Behavioural state remains in
+Glon; the host only supplies native inputs and consumes structured state.
 
-- Deterministic headless tests pass: initial closed, native near/far distance,
-  closed-door collision, Glon opening, open-door passage, delayed close,
-  obstruction reversal, seven-door independence and seven-door close-all.
-- Repeated 1,000-update runs keep the loader at **42,435** cells with no HALT.
-- Glon is authoritative for `open/target/timer`; C only supplies `near` and
-  `blocked`, renders from `open`, and resolves collision.
+- Deterministic tests: PASS (`evidence/component-test.txt`).
+- Independent instances: PASS.
+- Event ordering and invalid ID/mask handling: PASS.
+- Closed-door collision, open passage, delayed close, obstruction reversal:
+  PASS.
+- 1,000 repeated updates: loader stable at **42,708** cells; no HALT.
+- No C door state machine.
+- No duplicated Glon source per door.
+- No application-state stdout capture.
+- No per-frame source parsing.
 
-## Is this suitable for the Game Construction Set?
+## Interface
 
-Promising, with a different interface shape than this POC.
+Input uses the existing G1A live event path (`in<id>-<mask>`, edge-triggered).
+State uses the existing `r0_s1_run_persistent` + `r0_s1_result` APIs through a
+pre-parsed `values` block. See `HOST-ABI.md` and `COMPONENT-ABI.md`.
 
-Positive:
+This is a supported-runtime mechanism, not an interpreter change. The only
+costly path is the existing G1A event wrapper, which runs only on an input
+transition and restores the loader high-water mark. Tick and status blocks are
+pre-parsed.
 
-- raylib is easy to build and run on WSLg/Linux; GLFW/X11/OpenGL 4.2 worked.
-- Procedural 3D geometry, first-person camera and native collision/distance are
-  straightforward.
-- Glon state and native spatial queries separate cleanly.
-- Pre-parsed blocks avoid per-frame loader growth.
+## POC vs component ABI
 
-Constraints found:
+Same scene, raylib 5.5, WSLg D3D12, 1280×720, 600 frames, alternating runs.
+Medians of five runs:
 
-- The POC uses one pre-parsed block per door/input combination (28 blocks) and
-  one stdout status capture per frame. That is acceptable for seven doors but
-  is not a scalable general command ABI.
-- Glon update cost grows roughly linearly with slot count because each door is
-  a separate Glon run. In the frame benchmark, Glon was about **0.24 ms/frame
-  for one door** and **1.24 ms/frame for seven doors**.
-- The host should eventually expose a compact command/event queue and a
-  structured state read, rather than stdout integer capture and one block per
-  combination.
-- Spatial indexing/collision should live in a native library or host subsystem.
-  Do not put per-door broadphase recursion back into Glon.
-- The POC collision is intentionally simple. A production host needs a real
-  collision/navigation library and asset pipeline.
+| Mode | POC avg | ABI avg | POC p95 | ABI p95 | POC Glon | ABI Glon |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 door | 10.907 ms | 10.222 ms | 16.842 ms | 15.998 ms | 0.193 ms | 0.235 ms |
+| 7 doors | 12.161 ms | 11.993 ms | 17.847 ms | 17.766 ms | 1.127 ms | 1.310 ms |
 
-## Measurements
+The frame differences are within host-load noise; this does **not** demonstrate
+that the ABI is faster. Glon update time is slightly higher because of the
+event/state boundary. Communication overhead is small: median event time
+**0.0018 ms/frame** for one door and **0.0102 ms/frame** for seven; status read
+is **0.0176 / 0.0802 ms**. Tick time is **0.216 / 1.220 ms**.
 
-Environment: WSLg, D3D12 AMD Radeon, raylib 5.5 static, GLFW/X11, OpenGL 4.2,
-1280×720, 600-frame scripted benchmark, one visible door vs seven.
+Loader: POC **42,435**; ABI **42,708** (+273). No loader growth across 1,000
+updates. Managed-heap allocation was not separately instrumented.
 
-| Mode | Avg frame | p95 frame | FPS | Glon/frame |
-|---|---:|---:|---:|---:|
-| 1 door | 14.17 ms | 21.02 ms | 70.6 | 0.236 ms |
-| 7 doors | 16.39 ms | 24.41 ms | 61.0 | 1.239 ms |
+Native render time (representative run): **9.96 ms** one-door, **10.48 ms**
+seven-door. These are raylib draw/EndDrawing measurements, not a separate GPU
+timer.
 
-These are medians of seven runs; host load varied materially (1-door FPS
-51.3..87.2, 7-door FPS 48.1..70.5). They are POC numbers only and are not
-comparable with G6N.2: different renderer, scene, resolution/workload, hardware
-state and benchmark method.
+These numbers are not comparable with G6N.2: different renderer, scene,
+resolution/workload, host and method.
 
-## Explicit non-goals
+## Suitability for the Game Construction Set
 
-No audio, no Alien, no LOS, no full ship, no GPU-host production architecture,
-no renderer rewrite and no change to frozen S1 or the archived AVP branch.
+Appropriate direction, with a production interface change:
+
+- Keep Glon as the behaviour/execution substrate.
+- Keep established libraries for graphics/collision/navigation/audio.
+- Keep component identity, input masks, deterministic tick order and structured
+  state separate from rendering.
+- Replace the POC's one-event-per-instance and `values` result walk with a
+  batched input command and typed state schema when scaling beyond seven.
+- Keep the G1A event boundary for transition-driven input only; do not turn it
+  into per-frame parsing.
+- Use an established collision/navigation library in the future host.
+
+No audio, Alien, LOS, full ship or production GPU architecture was added.
 G6N.3 remains documented but unimplemented.
+
+## Known limitations
+
+- Seven fixed slots; no dynamic create/destroy.
+- Only the door component type is implemented.
+- Event dispatch uses the existing G1A live wrapper per input transition.
+- Performance is not improved; it is roughly equivalent in frame time and
+  slightly slower in Glon update time.
+- No Windows build.

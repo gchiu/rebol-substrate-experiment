@@ -1,0 +1,24 @@
+TEST initial closed
+PASS initial closed
+TEST near open: open=64 target=64
+PASS near open
+PASS native near distance
+PASS native far distance
+PASS closed collision blocked
+PASS closed door blocks movement
+PASS open collision clear
+TEST walk-through z=-5.200
+PASS walk-through
+TEST far close: open=0 target=0 timer=0
+PASS far close
+PASS obstruction reverse
+PASS invalid component id ignored
+PASS invalid component state ignored
+PASS event ordering
+TEST repeated updates loader=42708->42708
+PASS repeated updates loader stable
+PASS seven-door independent activation
+PASS seven-door close all
+BENCH glon-7doors 4.005 ms/update loader=42708
+BENCH glon-1door 0.473 ms/update loader=42708
+RESULT PASSED glon_errors=0

@@ -1,0 +1,29 @@
+Structured component ABI vs archived raylib POC
+Environment: WSLg D3D12, raylib 5.5 static, GLFW/X11, OpenGL 4.2, 1280x720,
+600-frame scripted camera sweep. Alternating runs: OLD1, NEW1, OLD7, NEW7 x5.
+Same scene and raylib build. Old binary built from POC commit 75ffd6f.
+
+Medians of five alternating runs:
+
+mode  avg ms   p95 ms   Glon ms   events   event ms   tick ms   status ms   loader
+OLD1  10.907   16.842   0.193     -        -          -         -           42435
+NEW1  10.222   15.998   0.235     3       0.0018     0.2157    0.0176      42708
+OLD7  12.161   17.847   1.127     -        -          -         -           42435
+NEW7  11.993   17.766   1.310     9       0.0102     1.2195    0.0802      42708
+
+Ranges:
+OLD1 avg 10.361..11.950, p95 15.725..17.169, Glon 0.192..0.214
+NEW1 avg 9.931..10.792,  p95 15.723..16.463, Glon 0.226..0.251
+OLD7 avg 11.752..12.647, p95 17.647..19.055, Glon 1.089..1.168
+NEW7 avg 11.526..12.383, p95 16.963..18.249, Glon 1.277..1.354
+
+Representative native draw timing (new ABI):
+  1 door: draw_avg 9.960 ms, total avg 10.252 ms, Glon 0.289 ms
+  7 doors: draw_avg 10.482 ms, total avg 12.143 ms, Glon 1.659 ms
+
+Interpretation:
+- Frame-time differences are within host-load noise; no speed claim.
+- NEW Glon update is slightly slower (+0.042 ms one, +0.183 ms seven).
+- Event communication is edge-triggered and small; tick dominates.
+- Loader is stable but +273 cells over POC.
+- Not comparable with G6N.2 (different renderer/scene/method).

@@ -1,0 +1,129 @@
+[
+;; Reusable 7-slot automatic-door component for the structured host ABI.
+;;
+;; Inputs arrive as G1A live events: in<id>-<state>, where state is
+;; near(bit0) + blocked(bit1). The event table is the only instance
+;; registry. Behavioural state remains in this Glon block.
+;;
+;; State read is structured through the host's r0_s1_result calls on a
+;; pre-parsed status block. There is no stdout integer protocol.
+do [
+host/bset: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
+
+host/open: [ 0 0 0 0 0 0 0 ]
+host/target: [ 0 0 0 0 0 0 0 ]
+host/timer: [ 90 90 90 90 90 90 90 ]
+host/near: [ 0 0 0 0 0 0 0 ]
+host/blocked: [ 0 0 0 0 0 0 0 ]
+host/cur: 0
+host/speed: 4
+host/delay: 90
+host/count: 7
+host/empty: []
+
+;; token -> id, near, blocked
+host/event-table: [
+[ in0-0 0 0 0 ]
+[ in0-1 0 1 0 ]
+[ in0-2 0 0 1 ]
+[ in0-3 0 1 1 ]
+[ in1-0 1 0 0 ]
+[ in1-1 1 1 0 ]
+[ in1-2 1 0 1 ]
+[ in1-3 1 1 1 ]
+[ in2-0 2 0 0 ]
+[ in2-1 2 1 0 ]
+[ in2-2 2 0 1 ]
+[ in2-3 2 1 1 ]
+[ in3-0 3 0 0 ]
+[ in3-1 3 1 0 ]
+[ in3-2 3 0 1 ]
+[ in3-3 3 1 1 ]
+[ in4-0 4 0 0 ]
+[ in4-1 4 1 0 ]
+[ in4-2 4 0 1 ]
+[ in4-3 4 1 1 ]
+[ in5-0 5 0 0 ]
+[ in5-1 5 1 0 ]
+[ in5-2 5 0 1 ]
+[ in5-3 5 1 1 ]
+[ in6-0 6 0 0 ]
+[ in6-1 6 1 0 ]
+[ in6-2 6 0 1 ]
+[ in6-3 6 1 1 ]
+]
+
+host/apply-event: func [] [
+    host/row: select host/event-table current-event
+    either = host/row none [ none ] [
+        host/cur: block-at host/row 1
+        host/bset host/near host/cur block-at host/row 2
+        host/bset host/blocked host/cur block-at host/row 3
+    ]
+    host/empty
+]
+do-event: [ host/apply-event ]
+
+host/update-one: func [i] [
+    host/cur: i
+    host/o: block-at host/open host/cur
+    host/t: block-at host/target host/cur
+    host/tm: block-at host/timer host/cur
+    host/n: block-at host/near host/cur
+    host/b: block-at host/blocked host/cur
+    either = host/n 1 [
+        host/t: 64
+        host/tm: host/delay
+    ] [
+        either = host/t 64 [
+            either = host/o 64 [
+                either > host/tm 0 [
+                    host/tm: - host/tm 1
+                ] [
+                    host/t: 0
+                ]
+            ] [ none ]
+        ] [ none ]
+    ]
+    either = host/b 1 [
+        host/t: 64
+        host/tm: host/delay
+    ] [ none ]
+    either > host/t host/o [
+        host/o: + host/o host/speed
+        either > host/o host/t [ host/o: host/t ] [ none ]
+    ] [
+        either < host/t host/o [
+            host/o: - host/o host/speed
+            either < host/o host/t [ host/o: host/t ] [ none ]
+        ] [ none ]
+    ]
+    host/bset host/open host/cur host/o
+    host/bset host/target host/cur host/t
+    host/bset host/timer host/cur host/tm
+]
+
+host/tick-1: func [] [ host/update-one 0 ]
+host/tick: func [] [
+    host/update-one 0
+    host/update-one 1
+    host/update-one 2
+    host/update-one 3
+    host/update-one 4
+    host/update-one 5
+    host/update-one 6
+]
+
+host/reset-one: func [i] [
+    either < i host/count [
+        host/bset host/open i 0
+        host/bset host/target i 0
+        host/bset host/timer i host/delay
+        host/bset host/near i 0
+        host/bset host/blocked i 0
+        host/reset-one + i 1
+    ] [ none ]
+]
+host/reset: func [] [ host/reset-one 0 ]
+]
+]

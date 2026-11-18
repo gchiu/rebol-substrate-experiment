@@ -1,24 +1,26 @@
-# Glon + raylib first 3D host POC
+# Glon + raylib component ABI POC
 
-This is an isolated architectural proof, branched from the archived AVP G6N.2
-checkpoint `ee106b7`. It does not modify the archived branch, frozen S1, the
-interpreter or the production website.
+This worktree continues the archived raylib POC (`75ffd6f`) with a structured
+component ABI. It is isolated on `glon-raylib-host-poc` from base `ee106b7`.
+The archived AVP branch stays untouched.
 
 ## What it demonstrates
 
-- raylib 5.5 renders a procedural 3D medical bay: room, six treatment beds,
-  first-person camera, simple lighting, one automatic sliding door and a short
-  corridor.
-- Glon owns the automatic door state machine: near/blocked inputs, target,
-  aperture, delay, closing and obstruction reversal.
-- The native host owns input, camera, rendering, native distance queries,
-  collision and door mesh positions.
-- There is no C copy of the Glon door state machine.
+- raylib 5.5.0 renders a procedural medical bay: room, six beds, first-person
+  camera, simple lighting, one automatic sliding door and a short corridor.
+- One reusable Glon door definition drives seven independent instances.
+- Glon owns `open`, `target`, `timer`, proximity timing, closing and obstruction
+  reversal.
+- The native host supplies `near`/`blocked` (raylib distance and collision),
+  renders geometry and positions the door mesh.
+- Input uses edge-triggered G1A live events; state is read with
+  `r0_s1_result`. No stdout application protocol and no 28 input blocks.
+- No C door state machine and no duplicated Glon source per door.
 
 ## Raylib
 
-Raylib was not installed on the host. It was built from the pinned 5.5 source
-release in `/tmp` (not vendored, no system package changes):
+Raylib was not installed. The POC builds a pinned **5.5.0** source release in
+`/tmp` (not vendored, no system package changes):
 
 ```sh
 mkdir -p /tmp/glon-raylib-build && cd /tmp/glon-raylib-build
@@ -31,13 +33,9 @@ cmake -S raylib-5.5 -B build -DCMAKE_BUILD_TYPE=Release \
 cmake --build build -j2
 ```
 
-Environment used: raylib `5.5.0`, GCC 11.4, CMake 3.22, X11, OpenGL 4.2
-compatibility via WSLg D3D12 (AMD Radeon). Raylib reported GLFW/X11 and desktop
-OpenGL 4.2.
+Environment: GCC 11.4, CMake 3.22, X11, GLFW/X11, OpenGL 4.2 via WSLg D3D12.
 
 ## Build and run
-
-From the repository root:
 
 ```sh
 make -C experiments/glon-raylib-host -j2
@@ -45,34 +43,35 @@ cd experiments/glon-raylib-host
 GLON_ROOT=$(cd ../.. && pwd) ./build/glon-raylib-host
 ```
 
-The binary default is one visible automatic door. Use `GLON_DOORS=7` for the
-seven-door benchmark/visual mode.
-
-Other modes:
+`GLON_DOORS=7` selects seven visual/benchmark instances. Controls: WASD, mouse,
+Escape.
 
 ```sh
-# deterministic headless test (no window)
-GLON_ROOT=$(cd ../.. && pwd) ./build/glon-raylib-host --test
+# deterministic headless component tests
+make test
 
-# screenshots (writes 00..03 to evidence/)
-GLON_ROOT=$(cd ../.. && pwd) ./build/glon-raylib-host --shots evidence
+# screenshots into evidence/
+make shots
 
-# frame benchmark: one visible door / seven doors
-GLON_ROOT=$(cd ../.. && pwd) ./build/glon-raylib-host --bench 600
-GLON_ROOT=$(cd ../.. && pwd) ./build/glon-raylib-host --bench7 600
+# frame benchmarks, one and seven doors
+make bench
+make bench7
 ```
 
-`make test`, `make shots`, `make bench` and `make bench7` wrap those commands.
-The Makefile defaults to the `/tmp` raylib build; override `RAYLIB_SRC` and
-`RAYLIB_LIB` if built elsewhere.
+The Makefile uses `/tmp` raylib by default; override `RAYLIB_SRC`/`RAYLIB_LIB`.
 
 ## Files
 
-- `host-door.glon` — Glon-authoritative 7-slot door behaviour.
-- `glon_raylib_host.c` — raylib camera/input/render/native collision host and
-  pre-parsed Glon input/status blocks.
-- `HOST-ABI.md` — narrow host interface contract.
-- `ASSESSMENT.md` — suitability assessment and measured limitations.
-- `evidence/` — screenshots, tests and performance records.
+- `host-component.glon` — reusable seven-slot Glon door component and event
+  table. This is the implemented ABI source.
+- `host-door.glon` — archived POC source from commit `75ffd6f`; the current host
+  does not load it.
+- `glon_raylib_host.c` — raylib host, native spatial layer, G1A live events and
+  structured `r0_s1_result` state reads.
+- `HOST-ABI.md` — implemented host/Glon contract.
+- `COMPONENT-ABI.md` — general component interface, current door type and
+  proposed future types.
+- `ASSESSMENT.md` — results, performance comparison and architectural judgment.
+- `evidence/` — screenshots, test output, POC and ABI performance records.
 
-No audio is implemented in this first POC. No Windows build is provided yet.
+No audio is implemented. No Windows build is provided.
