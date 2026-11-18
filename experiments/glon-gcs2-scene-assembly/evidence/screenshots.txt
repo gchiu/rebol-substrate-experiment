@@ -1,0 +1,15 @@
+Screenshots (1280x720), same executable:
+  medical/00-initial.png      medical bay loaded from scene.gcs
+  medical/01-switch0.png      linked light 0 on
+  medical/03-door-open.png    door open, light off
+  medical/04-reloaded.png     reloaded medical config
+  control/00-initial.png      control room, both lights off
+  control/01-switch0.png      switch 0 / light 0 on
+  control/02-switch1.png      switch 1 / light 1 on
+  control/03-door-open.png    control-room door open
+  control/04-reloaded.png     reloaded control config
+  third/00-initial.png        config-only third scene
+  third/01-switch0.png        third scene switch/light on
+  third/03-door-open.png      third scene door open
+  third/04-reloaded.png       third scene reloaded
+  third-acceptance/*.png      post-freeze no-code scene

@@ -1,0 +1,33 @@
+# GCS-2 scene description
+scene medical-bay
+room width=20.000 depth=14.000 height=4.200
+spawn x=0.000 y=1.700 z=3.500 yaw=0
+corridor width=4.000 depth=5.000
+component door 0 host=door.0 init=0
+place door 0 x=0.000 y=0.000 z=-7.000 rotation=0 width=4.000
+component door 1 host=none init=0
+place door 1 x=-8.000 y=0.000 z=-7.000 rotation=0 width=1.500
+component door 2 host=none init=0
+place door 2 x=-5.200 y=0.000 z=-7.000 rotation=0 width=1.500
+component door 3 host=none init=0
+place door 3 x=-2.600 y=0.000 z=-7.000 rotation=0 width=1.500
+component door 4 host=none init=0
+place door 4 x=2.600 y=0.000 z=-7.000 rotation=0 width=1.500
+component door 5 host=none init=0
+place door 5 x=5.200 y=0.000 z=-7.000 rotation=0 width=1.500
+component door 6 host=none init=0
+place door 6 x=8.000 y=0.000 z=-7.000 rotation=0 width=1.500
+component switch 0 host=switch.0 init=0
+place switch 0 x=3.600 y=1.500 z=-6.350 rotation=0 width=0.400
+component switch 1 host=none init=0
+component light 0 host=light.0 init=0
+place light 0 x=0.000 y=4.050 z=-2.000 rotation=0 width=2.600
+component light 1 host=light.1 init=0
+place light 1 x=5.000 y=4.050 z=2.000 rotation=0 width=2.600
+prop bed 0 x=-5.600 y=0.000 z=-3.000 rotation=0
+prop bed 1 x=-5.600 y=0.000 z=0.000 rotation=0
+prop bed 2 x=-5.600 y=0.000 z=3.000 rotation=0
+prop bed 3 x=5.600 y=0.000 z=-3.000 rotation=0
+prop bed 4 x=5.600 y=0.000 z=0.000 rotation=0
+prop bed 5 x=5.600 y=0.000 z=3.000 rotation=0
+link switch 0 light 0

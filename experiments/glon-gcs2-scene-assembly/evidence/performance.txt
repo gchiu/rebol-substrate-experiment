@@ -1,0 +1,26 @@
+GCS-2 scene assembly performance
+Environment: WSLg D3D12, raylib 5.5 static, GLFW/X11, OpenGL 4.2, 1280x720.
+600-frame scripted sweep. Medical GCS-1 vs GCS-2: five alternating runs.
+Control and third: five runs each. Medians.
+
+Medical bay (7 doors, switch/light):
+  GCS-1: avg 11.895 ms, p95 19.773 ms, Glon 1.516 ms, draw 10.494 ms, loader 43252
+  GCS-2: avg 12.138 ms, p95 18.609 ms, Glon 1.899 ms, draw 10.237 ms,
+         scene_load 25.621 ms, loader 43316
+  GCS-2 events ~0.015 ms, tick ~1.751 ms, status ~0.127 ms.
+
+Control room (1 door, 2 switches, 2 lights):
+  avg 10.009 ms, p95 16.589 ms, Glon 0.599 ms, draw 9.418 ms,
+  scene_load 22.475 ms, loader 43316.
+  events ~0.0019 ms, tick ~0.469 ms, status ~0.129 ms.
+
+Third scene (1 door, 1 switch, 1 light):
+  avg 9.329 ms, p95 13.625 ms, Glon 0.594 ms, draw 8.741 ms,
+  scene_load 21.369 ms, loader 43316.
+  events ~0.0019 ms, tick ~0.457 ms, status ~0.130 ms.
+
+Configuration: static SceneConfig 1348 bytes; medical file 1342 bytes,
+control 690 bytes, third 486 bytes (scene files). Scene-load time is startup
+only. Frame differences are within host-load noise; no performance improvement
+claimed. Scenes have different geometry/workloads and are not directly
+equivalent.

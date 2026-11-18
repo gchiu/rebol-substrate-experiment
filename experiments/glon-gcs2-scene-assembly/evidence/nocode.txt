@@ -1,0 +1,12 @@
+GCS-2 no-code assembly acceptance
+Executable and behaviour source were frozen, then scene-third-acceptance.gcs
+was written. The same executable loaded and tested it; hashes were unchanged.
+
+Before:
+  build/glon-gcs2       dfbdfcdb13b191b962dbd07e4134b05738652654b52e90b0eb2767b1da629f12
+  host-components.glon  7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030
+  glon_raylib_host.c    16ae51aa22d2c156f16dd187d89b0c81f997f9a7f40f4c659b36c2eeaaed6005
+After: identical.
+
+Scene: scene-third-acceptance.gcs (one room, one door, one switch, one light,
+link switch 0 -> light 0). Result: SCENE third-room-acceptance PASSED.

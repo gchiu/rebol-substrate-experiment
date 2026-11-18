@@ -1,0 +1,60 @@
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs2-scene-assembly ./build/glon-gcs2 --test
+TEST initial closed
+PASS initial closed
+TEST near open: open=64 target=64
+PASS near open
+PASS native near distance
+PASS native far distance
+PASS closed collision blocked
+PASS closed door blocks movement
+PASS open collision clear
+TEST walk-through z=-5.200
+PASS walk-through
+TEST far close: open=0 target=0 timer=0
+PASS far close
+PASS obstruction reverse
+PASS invalid component id ignored
+PASS invalid component state ignored
+PASS switch controls linked light
+PASS switch toggles light off
+PASS unlinked switch leaves light off
+PASS multiple events ordered in one update
+PASS switch and door independence
+PASS invalid switch id ignored
+PASS save/reload config and composition
+PASS malformed config rejected
+PASS event ordering
+TEST repeated updates loader=43316->43316
+PASS repeated updates loader stable
+PASS seven-door independent activation
+PASS seven-door close all
+BENCH glon-7doors 3.477 ms/update loader=43316
+BENCH glon-1door 0.744 ms/update loader=43316
+RESULT PASSED glon_errors=0
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs2-scene-assembly ./build/glon-gcs2 --scene-test scene-control-room.gcs
+SCENE control-room room=12.0x9.0x4.0 doors=1 switches=2 lights=2
+PASS closed door collision
+PASS switch0 controls linked light0
+PASS switch0 leaves unrelated light1 off
+PASS switch1 controls linked light1 only
+PASS door opens from proximity
+PASS save/reload scene
+SCENE loader=43316->43316
+PASS scene loader stable
+SCENE control-room PASSED
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs2-scene-assembly ./build/glon-gcs2 --scene-test scene-third.gcs
+SCENE third-room room=8.0x6.0x3.5 doors=1 switches=1 lights=1
+PASS closed door collision
+PASS switch0 controls linked light0
+PASS door opens from proximity
+PASS save/reload scene
+SCENE loader=43316->43316
+PASS scene loader stable
+SCENE third-room PASSED
+./tests/test_scene_config.sh
+PASS duplicate rejected
+PASS invalid-link rejected
+PASS out-of-range rejected
+PASS unsupported rejected
+PASS malformed rejected
+scene-config validation: PASSED

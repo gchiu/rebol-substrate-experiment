@@ -1,0 +1,12 @@
+# GCS-2 scene C: config-only third scene (created after executable freeze)
+scene third-room
+room width=8.0 depth=6.0 height=3.5
+spawn x=0.0 y=1.6 z=2.2 yaw=0
+corridor width=2.5 depth=2.5
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-3.0 rotation=0 width=2.5
+component switch 0 host=switch.0 init=0
+place switch 0 x=2.2 y=1.2 z=-2.45 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.25 z=0.0 rotation=0 width=2.0
+link switch 0 light 0

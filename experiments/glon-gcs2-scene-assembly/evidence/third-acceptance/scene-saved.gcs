@@ -1,0 +1,12 @@
+# GCS-2 scene description
+scene third-room-acceptance
+room width=9.000 depth=7.000 height=3.600
+spawn x=0.500 y=1.600 z=2.500 yaw=0
+corridor width=2.500 depth=2.500
+component door 0 host=door.0 init=0
+place door 0 x=-0.500 y=0.000 z=-3.500 rotation=0 width=2.500
+component switch 0 host=switch.0 init=0
+place switch 0 x=2.400 y=1.200 z=-2.900 rotation=0 width=0.400
+component light 0 host=light.0 init=0
+place light 0 x=-0.500 y=3.200 z=0.500 rotation=0 width=2.000
+link switch 0 light 0
