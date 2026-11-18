@@ -1,0 +1,5 @@
+device: emulator-5554
+abi: x86_64
+android: 17
+sdk: 37
+resolution: 2400x1080

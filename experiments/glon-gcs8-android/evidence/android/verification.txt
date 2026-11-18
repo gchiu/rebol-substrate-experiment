@@ -1,0 +1,49 @@
+GCS-8 Android x86_64 verification
+2026-11-19
+Device: emulator-5554, Medium Phone API 37.0, Android 17, x86_64, 2400x1080
+
+Build command:
+  cmd.exe /c build\build-x86_64.bat
+
+Build result:
+  DONE
+  build/minimal-apk/glon-gcs8-minimal.apk
+  build/gcs7-apk/glon-gcs8-gcs7.apk
+
+Minimal baseline:
+  adb install -r build/minimal-apk/glon-gcs8-minimal.apk
+  adb shell am start -W -n com.glon.gcs8/.NativeLoader
+  Result: focused activity, raylib 5.5, OpenGL ES 3.1, rendered baseline.
+  Evidence: minimal.png
+
+GCS-7 application:
+  adb uninstall com.glon.gcs8
+  adb install build/gcs7-apk/glon-gcs8-gcs7.apk
+  adb shell am start -W -n com.glon.gcs8/.NativeLoader --es scene scenes/ai-session.gcs
+
+Observed for clean, worn and ai-session:
+  - scene asset selected and copied into app files
+  - all eight 256x256 OpenKTG textures uploaded
+  - rendered frame visible in each screenshot
+  - no AndroidRuntime fatal exception
+  - no EGL_BAD_SURFACE or EGL_BAD_CONFIG after the MSAA guard
+  - Glon frame time shown by HUD: clean 0.343 ms, worn 0.329 ms,
+    ai-session 1.389 ms
+
+Soak:
+  ai-session remained alive after 20 seconds with no fatal exception and no
+  EGL_BAD_SURFACE/EGL_BAD_CONFIG.
+  Evidence: ai-session-soak.png
+
+Desktop regression:
+  timeout 180s make test
+  Result: 27 suites and 849 checks passed before the known long IDM simulator
+  exceeded the timeout. No failure was reported before that point.
+  ./gc-worklist-overflow-test: all passed
+  python3 demo/shop/build-primer.py --check: up to date (30 examples)
+
+Frozen substrate:
+  ./check-frozen-s1.sh
+  OK: S1 substrate frozen at f90496c26dc45c7a387d8fc8639cd2781507d3d2
+
+Raw logcat files were retained only as local diagnostics and are ignored by Git.

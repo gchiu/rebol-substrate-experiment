@@ -1,0 +1,35 @@
+# Generated native/APK outputs and machine-local build inputs
+build/*
+!build/build-x86_64.bat
+!build/build-arm64.bat
+!build/minimal-apk/
+build/minimal-apk/*
+!build/minimal-apk/build.bat
+!build/gcs7-apk/
+build/gcs7-apk/*
+!build/gcs7-apk/build.bat
+
+# Native objects, libraries, generated Java classes and signing material
+*.o
+*.obj
+*.a
+*.so
+*.apk
+*.idsig
+*.class
+*.dex
+debug.keystore
+gen/
+classes/
+dex/
+lib/
+
+# Raw device logs are diagnostic artifacts; keep the curated verification record.
+evidence/android/*.logcat
+
+# Local test object from the toolchain probe
+android-build-test/*.o
+
+# The repository-wide `glon` ignore pattern also matches the Java package path.
+!android/project/src/com/glon/
+!android/project/src/com/glon/**

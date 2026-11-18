@@ -1,0 +1,32 @@
+GCS-8 Android adaptation hashes
+2026-11-19
+
+The original BASELINE-HASHES.txt is retained unchanged. Only
+android/glon_raylib_host.c differs from that baseline: the Android build
+replaces FLAG_MSAA_4X_HINT with HOST_MSAA_FLAG (0 on Android) because the
+emulator rejects the x4 MSAA EGL config and repeatedly returns EGL_BAD_SURFACE.
+The non-Android host flag remains FLAG_MSAA_4X_HINT.
+
+Unchanged Glon sources, scenes, prelude, components and GCS-7 catalogue:
+2c37b886d5a8f58d027d54d8475db462aacc0923d70aeb00996215e10f20492d  android/core/r0_s1.h
+4bb53d93d37d167397387a55671a112fed3b35d381ba8749e6b0e4b3a502d478  android/core/r0_s1_g1a.c
+2ecb6715b45347ba803afc581f7e9886664f53085e061048664a623fe20de57e  android/core/r0_s1_g1a_live.c
+ef8c406e713fb6ddf702615d50e306994a141e89980bcc930b5dfb08f5d1d898  android/core/r0_s1_runtime.c
+b02e79da717927bd058a1997be3f00ab30223e84e5e80e442e693c83b177a942  android/core/r0_s1_session.c
+7079871ec7bc94fb875dfc0518f468daf538342906c30b151919747d873a459b  android/core/r0_s1_show.c
+7e9fa3dec94336e38812224a41c24ccbe5ac68f9df9f6e8d56b2ae7820a12fa4  android/core/s1.c
+6eb27466395e90e278b8ff2e1a785bb95f76ab02b7aaefd0a39c8cdc2020af15  android/core/s1.h
+78421be99b76269428c060905b7d93921cf3413a0736d4a8ee24d237aace6ea8  android/core/m1_layout.h
+f49eb3f5e3bd04620e3cc7033486103816f2ab3e5270dca1634501e7f7237d21  assets/clean/scene.gcs
+8e4a8103ff7a46d9bffc5cc9526626b4aff04a8f75ebb9241c41cdb21d7076de  assets/worn/scene.gcs
+40b175fb660cda9e09236ec11d8fb20b49a7a960668fff654f609c41539d56cf  assets/ai-session/scene.gcs
+d708b3143940939f540053cf36554106aca5ad0018c9606b1c9c1de7de3df606  assets/jupyter/prelude.glon
+7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030  assets/experiments/glon-gcs5-texture-graphs/host-components.glon
+10a21724228687ee4c1787ad24cd910b7d9506f482047d05a84fcdf0f8c35f25  ../glon-gcs7-material-library/materials/catalogue.json
+
+Android host adaptation:
+da08559ab3f2796e9d2c67838d81c831d3793dccd87873453dca9857ee1e0693  android/glon_raylib_host.c
+
+Built artifacts:
+9eb86d60831cfddf4d7bf850792ee20eb0e60f46e25e2d3217a22d9d0fe84e1e  build/minimal-apk/glon-gcs8-minimal.apk
+e01ded92b5aa661e6cf874054076b91ea84ffdd996e0e9e26cb3e41110ae9b45  build/gcs7-apk/glon-gcs8-gcs7.apk

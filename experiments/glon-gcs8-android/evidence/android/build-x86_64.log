@@ -1,0 +1,57 @@
+=== minimal native ===
+=== GCS-7 native ===
+CC glon_raylib_host
+D:\repos\glon-worktrees\glon-gcs8-android\experiments\glon-gcs8-android\android\glon_raylib_host.c:2062:20: warning: initializing 'MultiConn *' with an expression of type 'const MultiConn *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 2062 |         MultiConn *c = &m->conn[i];
+      |                    ^   ~~~~~~~~~~~
+1 warning generated.
+CC bridge
+CC core\r0_s1_session
+CC core\r0_s1_runtime
+CC core\r0_s1_g1a_live
+CC core\r0_s1_g1a
+CC core\r0_s1_show
+CC core\s1
+CXX oktg_adapter
+CXX gentexture
+=== package minimal APK ===
+warning: [options] bootstrap class path is not set in conjunction with -source 8
+  not setting the bootstrap class path may lead to class files that cannot run on JDK 8
+    --release 8 is recommended instead of -source 8 -target 8 because it sets the bootstrap class path automatically
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+4 warnings
+AAPT_PACKAGE
+AAPT_ADD
+ 'classes.dex'...
+ 'lib/x86_64/libmain.so'...
+ZIPALIGN
+APKSIGN
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/C:/Users/anon_/AppData/Local/Android/Sdk/build-tools/36.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+BUILT D:\repos\glon-worktrees\glon-gcs8-android\experiments\glon-gcs8-android\build\minimal-apk\glon-gcs8-minimal.apk
+=== package GCS-7 APK ===
+warning: [options] bootstrap class path is not set in conjunction with -source 8
+  not setting the bootstrap class path may lead to class files that cannot run on JDK 8
+    --release 8 is recommended instead of -source 8 -target 8 because it sets the bootstrap class path automatically
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+4 warnings
+AAPT_PACKAGE
+AAPT_ADD
+ 'classes.dex'...
+ 'lib/x86_64/libmain.so'...
+ZIPALIGN
+APKSIGN
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/C:/Users/anon_/AppData/Local/Android/Sdk/build-tools/36.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+BUILT D:\repos\glon-worktrees\glon-gcs8-android\experiments\glon-gcs8-android\build\gcs7-apk\glon-gcs8-gcs7.apk
+DONE
