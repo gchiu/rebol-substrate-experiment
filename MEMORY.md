@@ -1,3 +1,17 @@
+## 2026-11-18 — GCS-3 multi-room spatial composition
+
+- Commit `2cd372771774716977c482a4c73b628ac8d407d3` on
+  `glon-gcs3-multiroom` adds a bounded room/connection graph and derives room
+  walls, openings, corridors, collision and door planes from scene data.
+- Legacy GCS-2 scenes remain loadable through the original parser. Multi-room
+  format uses world-centre rooms, room-local placements, facing-wall
+  connections and one door per connection.
+- Two-room medical/control demo and three-room layouts pass door passage,
+  independent switch/light links, save/reload, invalid graph validation and
+  1,000 updates with loader 43,316 and no HALT.
+- Post-freeze no-code three-room L layout loaded unchanged; executable/Glon/host
+  hashes identical. No performance improvement claimed.
+- Windows raylib toolchain unavailable; no Windows build. No push/merge/tag.
 ## 2026-11-18 — GCS-2 data-driven scene assembly
 
 - Commit `268df19b77f41a4df261be56dbfd82292df4cde2` on

@@ -1494,6 +1494,58 @@ raylib 5.5.0, WSLg D3D12, 1280×720]
   other walls/multi-room graph, arbitrary geometric primitives, production
   collision/navigation, audio, Windows raylib host, physical acceptance.
 
+## 14. GCS-3 multi-room spatial composition [MEASURED]
+
+[MEASURED 2026-11-18, branch `glon-gcs3-multiroom`, base `bfa56c7`,
+raylib 5.5.0, WSLg D3D12, 1280×720]
+
+- **Commit `2cd372771774716977c482a4c73b628ac8d407d3`** adds a bounded
+  room-and-connection graph while preserving the GCS-2 parser/scenes.
+- Legacy GCS-2 single-room files are detected by their `room width=...` form and
+  still load. New files use `room <id> x= z= width= depth= height=` and
+  `connect room=A wall=... to=B wall=... door=N width=...`.
+- Coordinates: metres; room `x,z` are world centres; `place`/`prop`/`spawn`
+  coordinates are room-local. Walls are back/front/left/right. Connections
+  require facing parallel walls with aligned perpendicular centres; one doorway
+  per wall; corridor derived from the gap; door at corridor midpoint (or shared
+  wall if gap 0). Up to 4 rooms/6 connections; fixed 7 doors/2 switches/2 lights/
+  6 beds.
+- The host validates room overlap, wall validity, door uniqueness, corridor
+  overlap, out-of-bounds/orphan rooms, graph reachability from spawn, component
+  IDs/links and malformed records. It derives wall openings, corridor geometry,
+  collision union and multiple door planes; Glon still owns all component
+  behaviour and links.
+- Two-room demo: Room A medical (beds, switch0→light0), Room B control
+  (switch1→light1), one door/corridor. Player walks between rooms; closed door
+  blocks and open door passes. Two- and three-room layouts use the same
+  executable and `host-components.glon`.
+- **No-code acceptance:** frozen executable
+  `6e721a178a24ff68e723502b6dce229fa2d8813538d624be00258fa5350bc805`,
+  frozen `host-components.glon`
+  `7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030`,
+  frozen host C `9425ecfeb960cd3ce7cf8c9e57ac88f9dd5cb4c77f2b7f18524277d6778926f1`.
+  After freeze, `scene-multiroom-3-accept.gcs` (three-room L, different
+  dimensions/positions) loaded and passed door/switch/light/loader tests with
+  all hashes unchanged.
+- Tests: medical/control/third legacy scenes, two/three-room multi scenes,
+  valid/invalid room graphs, invalid walls/overlaps/disconnection, door passage,
+  obstruction inheritance, independent switches/lights, save/reload, 1,000
+  updates. Loader stable at **43,316** cells; no HALT; frozen S1 passes.
+- Performance medians: GCS-2 medical **13.527 ms avg / 20.596 p95 / 1.856 ms
+  Glon**; GCS-3 medical legacy **13.301 / 19.892 / 1.499**; two-room
+  **12.047 / 19.180 / 0.479 ms** (scene load 18.079 ms); three-room
+  **12.878 / 19.752 / 1.467 ms** (load 16.986 ms); acceptance three-room
+  **14.65 / 20.66 / 1.95 ms** (load 24.19 ms). Collision microbench ~15–26
+  ns/query. Static MultiScene 1888 bytes; loader 43,316. Differences are
+  geometry/workload-sensitive; **no performance improvement claimed**.
+- Windows: Zig 0.13.0 is present, but no x86_64-windows-gnu raylib/OpenGL/GLFW
+  library set; only the Linux static raylib exists. No Windows build attempted.
+- Evidence: `experiments/glon-gcs3-multiroom/evidence/`,
+  `SCENE-FORMAT.md`, `ASSESSMENT.md`.
+- **Deferred:** general portal graphs/non-facing walls, dynamic rooms,
+  elevators/actors/audio, production collision/navigation, Windows host,
+  physical acceptance.
+
 ## Sources
 
 **Normative and ground truth**
