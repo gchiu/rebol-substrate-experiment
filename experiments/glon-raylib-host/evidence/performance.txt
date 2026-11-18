@@ -1,0 +1,27 @@
+Glon + raylib POC performance
+Environment: WSLg, D3D12 (AMD Radeon), raylib 5.5 static, GLFW/X11, OpenGL 4.2
+Resolution: 1280x720. 600-frame scripted camera sweep. Seven runs each to show
+host-load variance.
+
+One visible door (avg ms, p95 ms, FPS, Glon ms/frame):
+  14.329 21.619 69.8 0.233
+  13.531 20.729 73.9 0.235
+  13.391 20.740 74.7 0.236
+  11.468 16.953 87.2 0.252
+  19.480 31.289 51.3 0.277
+  14.678 22.608 68.1 0.241
+  14.166 21.018 70.6 0.230
+  median: avg 14.166, p95 21.018, 70.6 FPS, Glon 0.236
+
+Seven doors (seven Glon slots + seven rendered panels):
+  16.389 23.395 61.0 1.209
+  16.386 24.414 61.0 1.239
+  14.191 23.408 70.5 1.164
+  14.190 21.549 70.5 1.252
+  20.810 32.529 48.1 1.519
+  17.055 25.477 58.6 1.259
+  15.657 24.946 63.9 1.222
+  median: avg 16.386, p95 24.414, 61.0 FPS, Glon 1.239
+
+Do not compare these with G6N.2: different renderer, scene, resolution/workload,
+hardware state and methodology. Host load varied materially during the runs.

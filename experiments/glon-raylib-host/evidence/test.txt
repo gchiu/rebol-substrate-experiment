@@ -1,0 +1,22 @@
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-raylib-host-poc ./build/glon-raylib-host --test
+TEST initial closed
+PASS initial closed
+TEST near open: open=64 target=64
+PASS near open
+PASS native near distance
+PASS native far distance
+PASS closed collision blocked
+PASS closed door blocks movement
+PASS open collision clear
+TEST walk-through z=-5.200
+PASS walk-through
+TEST far close: open=0 target=0 timer=0
+PASS far close
+PASS obstruction reverse
+TEST repeated updates loader=42435->42435
+PASS repeated updates loader stable
+PASS seven-door independent activation
+PASS seven-door close all
+BENCH glon-7doors 1.351 ms/update loader=42435
+BENCH glon-1door 0.392 ms/update loader=42435
+RESULT PASSED glon_errors=0

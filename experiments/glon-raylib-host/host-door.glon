@@ -1,0 +1,92 @@
+[
+;; Glon-authoritative door behaviour for the raylib host POC.
+;;
+;; Host inputs (written by pre-parsed blocks, never per-frame parsing):
+;;   host/near     0/1  native distance query: player inside activation zone
+;;   host/blocked  0/1  native collision query: player occupies doorway
+;;
+;; Glon owns:
+;;   host/open[7]   0..64 aperture progress (0 closed, 64 open)
+;;   host/target[7] 0/64
+;;   host/timer[7]  close-delay countdown
+;;   host/speed     4 units/tick
+;;   host/delay     90 ticks
+;;
+;; State is derived, never duplicated:
+;;   0/0 CLOSED, 64/open<64 OPENING, 64/64 OPEN, 0/open>0 CLOSING.
+
+do [
+host/bset: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
+
+host/open: [ 0 0 0 0 0 0 0 ]
+host/target: [ 0 0 0 0 0 0 0 ]
+host/timer: [ 90 90 90 90 90 90 90 ]
+host/near: 0
+host/blocked: 0
+host/cur: 0
+host/speed: 4
+host/delay: 90
+host/count: 7
+
+;; One door. The host computes near/blocked natively and selects a pre-parsed
+;; input block; Glon never receives a duplicated state transition.
+host/update-one: func [i] [
+    host/cur: i
+    host/o: block-at host/open host/cur
+    host/t: block-at host/target host/cur
+    host/tm: block-at host/timer host/cur
+    either = host/near 1 [
+        host/t: 64
+        host/tm: host/delay
+    ] [
+        either = host/t 64 [
+            either = host/o 64 [
+                either > host/tm 0 [
+                    host/tm: - host/tm 1
+                ] [
+                    host/t: 0
+                ]
+            ] [ none ]
+        ] [ none ]
+    ]
+    either = host/blocked 1 [
+        host/t: 64
+        host/tm: host/delay
+    ] [ none ]
+    either > host/t host/o [
+        host/o: + host/o host/speed
+        either > host/o host/t [ host/o: host/t ] [ none ]
+    ] [
+        either < host/t host/o [
+            host/o: - host/o host/speed
+            either < host/o host/t [ host/o: host/t ] [ none ]
+        ] [ none ]
+    ]
+    host/bset host/open host/cur host/o
+    host/bset host/target host/cur host/t
+    host/bset host/timer host/cur host/tm
+]
+
+host/tick-one: func [] [ host/update-one host/cur ]
+
+host/print-one: func [i] [
+    either < i host/count [
+        print block-at host/open i
+        print block-at host/target i
+        print block-at host/timer i
+        host/print-one + i 1
+    ] [ none ]
+]
+host/status: func [] [ host/print-one 0 ]
+
+host/reset-one: func [i] [
+    either < i host/count [
+        host/bset host/open i 0
+        host/bset host/target i 0
+        host/bset host/timer i host/delay
+        host/reset-one + i 1
+    ] [ none ]
+]
+host/reset: func [] [ host/reset-one 0 ]
+]
+]

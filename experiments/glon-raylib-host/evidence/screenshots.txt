@@ -1,0 +1,5 @@
+Screenshots (1280x720):
+  00-medbay-beds.png    six treatment beds and closed door
+  01-medbay-closed.png  med bay, automatic door closed (red lamp)
+  02-medbay-open.png    Glon-opened door, corridor beyond (green lamp)
+  03-corridor.png       inside the short corridor through the open door
