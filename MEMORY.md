@@ -1,3 +1,19 @@
+## 2026-11-18 — GCS-7 acquired material library
+
+- Commit `e816d1a` on `glon-gcs7-material-library` adds eight provenance-backed
+  OpenKTG recipes, catalogue metadata, acquisition/translation tools and four
+  scenes; GCS-6 engine/frozen S1 hashes remain unchanged.
+- Acquired sources: CC0 Freeman `.ptex`, MIT Material Maker examples, MIT
+  Tuxalin shader math, public-domain Farbrausch references. W3 `.k` extraction
+  remains blocked by missing runtime; no bitmap runtime dependencies.
+- Recipes are 7–11 nodes/1.5–2.3 KB each; scenes use 8 graphs and 2 MiB retained,
+  peak ≤2.1 MiB. Deterministic hashes and save/reload pass; GCS-6 regression and
+  frozen S1 pass.
+- Visual quality is materially richer for steel/rust/grille, but panel/paint
+  translations remain approximate due missing step/bevel/rich-color operators.
+  Rejected non-target sources and an independent catalogue-authoring scene are
+  recorded. No engine changes, no push/merge/tag.
+
 ## 2026-11-18 — GCS-6 bounded OpenKTG integration
 
 - Commit `e4041ce` on `glon-gcs6-openktg` vendors public-domain OpenKTG at

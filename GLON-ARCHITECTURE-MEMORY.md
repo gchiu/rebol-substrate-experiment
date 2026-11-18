@@ -1700,6 +1700,56 @@ WSLg D3D12, 1280×720]
 - Evidence: `experiments/glon-gcs6-openktg/evidence/`, `README.md`,
   `OPENKTG-OPS.md`, `RESOURCE-BUDGETS.md`, `ASSESSMENT.md`.
 
+## 18. GCS-7 acquired procedural material library [MEASURED]
+
+[MEASURED 2026-11-18, branch `glon-gcs7-material-library`, base `92eaf84`,
+frozen GCS-6 executable `d0c02a0f...de805d`, raylib 5.5/WSLg]
+
+- **Commit `e816d1a`** adds eight provenance-backed material recipes, translations,
+  catalogue, reference source graphs and three demonstration scenes. The GCS-6
+  engine, OpenKTG source, adapter, Glon source and frozen S1 were not modified;
+  `tests/test_library.py` rechecks their hashes.
+- Sources actually acquired: Freeman's Library Material Maker `.ptex`
+  (Steel_01/Rust_01/Paint_01/Iron_01 plus rejected non-targets; CC0), Material
+  Maker example `.ptex` (metal_pattern*, floor2; MIT at revision
+  `7d6daae3...`), Tuxalin procedural tileable shader math (MIT at
+  `3b867954...`), and Farbrausch OpenKTG demo (public domain). W3TEXLIB/
+  Werkkzeug3 `.k` data was not extractable without its runtime and is documented
+  as a limitation. No bitmap source is a runtime texture.
+- Approved IDs: `steel-brushed`, `aluminium-machined`, `steel-corroded`,
+  `paint-worn`, `floor-industrial`, `bulkhead-recessed`, `door-armoured`,
+  `vent-grille`. They use 7–11 nodes each and 1,562–2,256-byte recipes; every
+  recipe has a display graph and auxiliary normal graph. Translation classes are
+  partial or approximation, not exact source equivalence.
+- Fidelity/quality: steel-brushed, aluminium-machined, steel-corroded and
+  vent-grille have clear surface identities; floor/bulkhead/door/paint are
+  retained with major limitations (soft rounded plate bevels, no hard chipped
+  paint/step masks, reduced color ramps). Concrete/Copper/Plastic/Wood source
+  materials were rejected as non-target. No blanket “visual equivalence” claim.
+- Resource: all three demonstration scenes use exactly 8 graphs and 2,097,152
+  retained RGBA8 bytes (2 MiB); peak intermediate 1,576,960–2,101,248 B; graph
+  generation 18.5–52.1 ms per material; scenes 8 misses/0 hits. All below the
+  GCS-6 8 MiB live/2 MiB retained bounds. Tileability edge checks are edge-close
+  but not a guarantee of perfect seams.
+- Material hashes: steel-brushed `1bc34c4a`, aluminium `0c3d0e12`, corroded
+  `c4c1c3cc`, paint `4ef9a5b1`, floor `5196768c`, bulkhead `9c928645`, door
+  `3c6247ca`, vent `a9d4f75e`; normal hashes are in the catalogue.
+- Scenes/evidence: `scenes/clean.gcs`, `scenes/worn.gcs`, `scenes/ai-authored.gcs`,
+  `scenes/ai-session.gcs`; GCS-6 baseline comparison, source-vs-translated
+  contact sheets, close-ups and rejected-source sheet. Independent authoring
+  task selected 5 IDs, used 8 graphs, omitted two auxiliary normals, and passed
+  with the unchanged executable. It had repository access, so isolation was
+  instruction-level, not a security boundary.
+- Missing/ranked operators for future work: threshold/step/curve, multi-stop
+  gradients, controlled domain warp, richer fBm/anisotropic noise,
+  pattern/brick/bevel, normal blending and PBR channel separation. Detailed
+  rationale in `experiments/glon-gcs7-material-library/MISSING-OPERATORS.md`.
+- Windows execution and physical acceptance remain unavailable. No push/merge/
+  tag/release.
+- Evidence: `experiments/glon-gcs7-material-library/{README,ASSESSMENT,
+  ACQUISITION,TRANSLATIONS,MISSING-OPERATORS}.md`, `materials/catalogue.json`,
+  `evidence/`, `references/`.
+
 ## Sources
 
 **Normative and ground truth**
