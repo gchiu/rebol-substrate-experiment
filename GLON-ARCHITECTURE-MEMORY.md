@@ -1588,6 +1588,58 @@ raylib 5.5.0, WSLg D3D12, 1280×720]
 - Evidence: `experiments/glon-gcs4-procedural-materials/evidence/`,
   `MATERIAL-FORMAT.md`, `ASSESSMENT.md`.
 
+## 16. GCS-5 composable procedural texture graphs [MEASURED]
+
+[MEASURED 2026-11-18, branch `glon-gcs5-texture-graphs`, base `2503bf0`,
+raylib 5.5.0, WSLg D3D12, 1280×720]
+
+- **Commit `b934952`** adds host-side composable texture graphs to the existing
+  GCS-2/GCS-3 scenes and GCS-4 material mapping without changing Glon component
+  behaviour, collision, room graph or frozen S1.
+- A texture graph is a bounded ordered DAG: `texture <id> size=...`, `node
+  <id> op=...`, `output node=...`. Nine operations: solid, noise, gradient,
+  glyph, transform, tile, blend, colourise, emboss. Node inputs must reference
+  earlier IDs; one output per graph. See `TEXTURE-GRAPH-OPS.md` and
+  `texture-ops.json`.
+- Glyph sources are an embedded 8×8 project-authored bitmap subset (`g`, `R`);
+  16 bytes, no external font/bitmap/licence dependency. Graph material is
+  `material <id> type=graph texture=<id> repeat=<0.05..16>`; repeat changes UV
+  extent only. Fixed GCS-4 families remain valid with unchanged pixel hashes.
+- Limits: 4 graphs/scene, 16 nodes/graph, size 64..256, 8 cached graph
+  recipes. Generation is bounded CPU/RGBA, startup-only; cache identity includes
+  graph size/recipe/glyph; duplicate definitions share a texture. Glon never
+  evaluates graphs and collision is unchanged.
+- Determinism: `scene-texture-graph.gcs` graph hashes **`414a5e18`,
+  `f1264c25`, `86d9fec5`**; prepare 19.645 ms / generation 18.480 ms; 3×262,144
+  CPU bytes. Stage hashes: glyph **`0cb83fc5`**, transform **`23f71f1d`**, tile
+  **`3f092045`**, final **`a89a7b8e`**. `scene-graph-cache.gcs` demonstrates a
+  duplicate graph cache hit (`graph_hits=1`). Fixed GCS-4 hashes remain
+  `a3031153`, `d6cd7614`, `1ab09b52`.
+- No-code acceptance: frozen executable
+  `2aec51888bf505b6f314f75afa2f338d570d51a07d10fcd1860f15454d97353c`,
+  host C `2caa35e28220aef9b5783c268ffb98b1619c85ffec6554fe57ee2e83674b9dc4`,
+  Glon source `7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030`.
+  Post-freeze `scene-graph-accept.gcs` combined a transformed R glyph, an
+  independent noise branch, a shared tiled intermediate, repeat and colour/
+  emboss; graph hash **`f0757881`**, material/scene tests passed, loader
+  43,316→43,316, frozen hashes rechecked unchanged.
+- Performance (5-run draw/scene-load medians): GCS-4 fixed material room
+  **12.188 / 29.348 ms**; GCS-5 3-graph room **12.163 / 50.791 ms**; GCS-5
+  2-room/3-graph **12.228 / 42.168 ms**; post-freeze graph room
+  **11.739 / 28.763 ms**. Steady-state draw is essentially unchanged; graph
+  generation is startup-only and no frame-rate improvement is claimed.
+  Executable 1,759,112 B vs GCS-4 1,745,880 B (+13,232 B, +0.76%); loader
+  43,316. Peak graph evaluation workspace is bounded by 16 nodes × 262,144 B
+  ≈ 4 MiB; cache image 262,144 B per 256² RGBA.
+- Visual/technical weaknesses: obvious tiling/repetition, nearest-neighbour
+  aliasing, stretched wall UVs, flat lighting, baked emboss rather than normal
+  mapping. `repeat` adds partial UV extent control but does not fix seams or
+  material variation.
+- Windows: no x86_64-windows-gnu raylib/DLL or OpenGL/GLFW dependency set; no
+  Windows build/graphical run. No cross-platform pixel identity claimed.
+- Evidence: `experiments/glon-gcs5-texture-graphs/evidence/`,
+  `NO-CODE-FREEZE.txt`, `TEXTURE-GRAPH-OPS.md`, `ASSESSMENT.md`.
+
 ## Sources
 
 **Normative and ground truth**

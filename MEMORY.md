@@ -1,3 +1,19 @@
+## 2026-11-18 — GCS-5 composable texture graphs
+
+- Commit `b934952` adds a bounded host-side texture DAG with nine operations
+  (solid/noise/gradient/glyph/transform/tile/blend/colourise/emboss), graph
+  caching, embedded 8×8 glyphs and scene graph materials with repeat-aware UVs.
+- GCS-5 graph room hashes are deterministic (`414a5e18`, `f1264c25`,
+  `86d9fec5`); fixed GCS-4 material hashes remain unchanged. Duplicate graphs
+  share cache slots; full test suite passes, loader remains 43,316 and frozen S1
+  is unchanged.
+- Post-freeze `scene-graph-accept.gcs` uses a transformed glyph, independent
+  noise branch, shared tiled intermediate, colour mapping and emboss; graph hash
+  `f0757881`, tests passed and frozen hashes remained identical.
+- Steady-state draw is unchanged; graph generation is startup-only. Observable
+  tiling/aliasing, stretched UVs and flat lighting remain. No Windows build;
+  no push/merge/tag.
+
 ## 2026-11-18 — GCS-4 procedural materials
 
 - Commit `df7f762839e9048491010f4b06e1e53845c1dd42` adds three deterministic
