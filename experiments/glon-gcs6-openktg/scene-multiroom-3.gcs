@@ -1,0 +1,29 @@
+material 0 type=brushed-metal seed=9 base=78,86,92 grain=horizontal frequency=7 strength=0.2 scratches=1
+material 1 type=floor-plate seed=41 base=48,55,60 plate=10 seam=0.09 wear=0.22
+material 2 type=control-panel seed=61 base=18,24,30 grid=16 indicator=0,210,255 density=0.22 glow=1.3
+surface wall material=0
+surface floor material=1
+surface ceiling material=1
+surface door material=0
+surface bed material=2
+surface panel material=2
+# GCS-3 three-room layout (used for post-freeze no-code acceptance)
+scene research-wing-3
+room 0 x=0.0 z=0.0 width=10.0 depth=8.0 height=4.0
+room 1 x=0.0 z=14.0 width=9.0 depth=7.0 height=4.0
+room 2 x=14.0 z=14.0 width=8.0 depth=8.0 height=4.0
+connect room=0 wall=front to=1 wall=back door=0 width=2.5
+connect room=1 wall=right to=2 wall=left door=1 width=2.5
+spawn room=0 x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+component door 1 host=door.1 init=0
+component switch 0 host=switch.0 init=0
+place switch 0 room=0 x=-3.0 y=1.2 z=0.0 rotation=0 width=0.4
+component switch 1 host=switch.1 init=0
+place switch 1 room=1 x=-3.0 y=1.2 z=0.0 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 room=0 x=0.0 y=3.5 z=0.0 rotation=0 width=2.2
+component light 1 host=light.1 init=0
+place light 1 room=1 x=0.0 y=3.5 z=0.0 rotation=0 width=2.2
+link switch 0 light 0
+link switch 1 light 1

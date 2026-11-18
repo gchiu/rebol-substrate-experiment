@@ -1,0 +1,10 @@
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=openktg-spacecraft-lab graphs=6 cache=6 hits=0 misses=6
+OKTG graph=vent-grille hash=66a8305e bytes=262144 peak=1576960 scratch=4096
+OKTG graph=vent-grille-normal hash=ee294f9f bytes=262144 peak=1576960 scratch=4096
+OKTG graph=weathered-metal hash=680ec827 bytes=262144 peak=1576960 scratch=768
+OKTG graph=bulkhead hash=8ff54004 bytes=262144 peak=2101248 scratch=0
+OKTG graph=industrial-floor hash=1b4539f3 bytes=262144 peak=1576960 scratch=0
+OKTG graph=control-surface hash=a0baeda8 bytes=262144 peak=1576960 scratch=0
+OKTG memory final_cpu=1572864 peak=2101248 scratch=4096 prepare_ms=146.012 generation_ms=144.176
+OKTG repeated=identical hits=0 misses=6
+OKTG PASSED

@@ -1,0 +1,8 @@
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=openktg-stages graphs=4 cache=4 hits=0 misses=4
+OKTG graph=stage-glyph hash=81a55545 bytes=262144 peak=528384 scratch=0
+OKTG graph=stage-transformed hash=d5ac0c05 bytes=262144 peak=1052672 scratch=0
+OKTG graph=stage-tiled hash=b49fe605 bytes=262144 peak=1052672 scratch=0
+OKTG graph=stage-relief hash=e5c06c89 bytes=262144 peak=1576960 scratch=0
+OKTG memory final_cpu=1048576 peak=1576960 scratch=0 prepare_ms=44.852 generation_ms=43.220
+OKTG repeated=identical hits=0 misses=4
+OKTG PASSED

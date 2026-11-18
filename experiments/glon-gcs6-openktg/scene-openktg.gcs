@@ -1,0 +1,89 @@
+scene openktg-spacecraft-lab
+room width=10.0 depth=8.0 height=4.0
+spawn x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-4.0 rotation=0 width=2.5
+component switch 0 host=switch.0 init=0
+place switch 0 x=-3.0 y=1.2 z=-3.9 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.5 z=0.0 rotation=0 width=2.2
+link switch 0 light 0
+
+openktg vent-grille size=256
+oktg_node 0 op=flat colour=70,82,92,255
+oktg_node 1 op=glyph char=g scale=12
+oktg_node 2 op=transform input=1 sx=4.0 sy=0.8 rotation=0 tx=0 ty=0
+oktg_node 3 op=tile input=2 nx=2 ny=4
+oktg_node 4 op=blend a=0 b=3 mode=screen amount=1.0
+oktg_node 5 op=noise freq_x=5 freq_y=2 octaves=4 fadeoff=0.55 seed=77 mode=bandlimit,normalize low=50,60,70 high=150,165,175
+oktg_node 6 op=blend a=4 b=5 mode=screen amount=0.25
+oktg_node 7 op=blur input=6 size_x=0.002 size_y=0.002 order=1
+oktg_node 8 op=normals input=7 strength=1.0
+oktg_node 9 op=bump input=7 a=8 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=80,92,100 high=245,250,250
+oktg_node 10 op=colourise input=9 low=70,82,92 high=225,235,240
+oktg_output node=10
+
+openktg vent-grille-normal size=256
+oktg_node 0 op=flat colour=70,82,92,255
+oktg_node 1 op=glyph char=g scale=12
+oktg_node 2 op=transform input=1 sx=4.0 sy=0.8 rotation=0 tx=0 ty=0
+oktg_node 3 op=tile input=2 nx=2 ny=4
+oktg_node 4 op=blend a=0 b=3 mode=screen amount=1.0
+oktg_node 5 op=noise freq_x=5 freq_y=2 octaves=4 fadeoff=0.55 seed=77 mode=bandlimit,normalize low=50,60,70 high=150,165,175
+oktg_node 6 op=blend a=4 b=5 mode=screen amount=0.25
+oktg_node 7 op=blur input=6 size_x=0.002 size_y=0.002 order=1
+oktg_node 8 op=normals input=7 strength=1.0
+oktg_output node=8
+
+openktg weathered-metal size=256
+oktg_node 0 op=cells count=48 seed=33 mode=outer low=10,20,30 high=190,205,215
+oktg_node 1 op=noise freq_x=6 freq_y=6 octaves=5 fadeoff=0.55 seed=301 mode=bandlimit,normalize low=35,45,55 high=220,230,240
+oktg_node 2 op=blend a=0 b=1 mode=multiply amount=0.5
+oktg_node 3 op=distort input=2 a=1 strength=0.03
+oktg_node 4 op=colourise input=3 low=35,42,50 high=205,215,225
+oktg_node 5 op=normals input=3 strength=1.0
+oktg_output node=4
+
+openktg bulkhead size=256
+oktg_node 0 op=flat colour=38,48,58,255
+oktg_node 1 op=glowrect input=0 nx=4 ny=3 size_x=0.90 size_y=0.86 low=80,92,104 high=210,220,228
+oktg_node 2 op=glyph char=R scale=10
+oktg_node 3 op=transform input=2 sx=3.0 sy=0.8 rotation=0 tx=0 ty=0
+oktg_node 4 op=tile input=3 nx=2 ny=3
+oktg_node 5 op=blend a=1 b=4 mode=screen amount=0.45
+oktg_node 6 op=noise freq_x=4 freq_y=4 octaves=4 fadeoff=0.55 seed=19 mode=bandlimit,normalize low=45,55,65 high=140,155,165
+oktg_node 7 op=blend a=5 b=6 mode=screen amount=0.15
+oktg_node 8 op=colourise input=7 low=50,60,70 high=205,215,222
+oktg_node 9 op=normals input=7 strength=1.1
+oktg_node 10 op=bump input=7 a=9 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=60,72,82 high=245,250,250
+oktg_output node=10
+
+openktg industrial-floor size=256
+oktg_node 0 op=flat colour=40,48,56,255
+oktg_node 1 op=glowrect input=0 nx=2 ny=2 size_x=0.92 size_y=0.92 low=90,100,110 high=220,230,240
+oktg_node 2 op=noise freq_x=6 freq_y=6 octaves=4 fadeoff=0.55 seed=44 mode=bandlimit,normalize low=40,50,60 high=160,170,180
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.15
+oktg_node 4 op=colourise input=3 low=45,55,65 high=205,215,220
+oktg_node 5 op=normals input=3 strength=0.8
+oktg_output node=4
+
+openktg control-surface size=256
+oktg_node 0 op=flat colour=10,15,18,255
+oktg_node 1 op=glowrect input=0 nx=3 ny=2 size_x=0.90 size_y=0.90 low=60,45,20 high=255,220,100
+oktg_node 2 op=noise freq_x=4 freq_y=4 octaves=4 fadeoff=0.55 seed=71 mode=bandlimit,normalize low=20,30,40 high=110,125,135
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.15
+oktg_node 4 op=colourise input=3 low=45,40,20 high=255,225,105
+oktg_node 5 op=normals input=3 strength=0.8
+oktg_output node=4
+
+material 0 type=openktg graph=vent-grille normal=vent-grille-normal repeat=2.0
+material 1 type=openktg graph=weathered-metal repeat=2.5
+material 2 type=openktg graph=bulkhead repeat=2.0
+material 3 type=openktg graph=industrial-floor repeat=2.5
+material 4 type=openktg graph=control-surface repeat=1.5
+surface wall material=0
+surface floor material=3
+surface ceiling material=1
+surface door material=2
+surface bed material=1
+surface panel material=4

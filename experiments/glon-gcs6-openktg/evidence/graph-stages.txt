@@ -1,0 +1,12 @@
+INFO: FILEIO: [evidence/graph-stages/graph-0.png] File saved successfully
+INFO: FILEIO: [evidence/graph-stages/graph-0.png] Image exported successfully
+GRAPH id=0 hash=0cb83fc5 file=evidence/graph-stages/graph-0.png
+INFO: FILEIO: [evidence/graph-stages/graph-1.png] File saved successfully
+INFO: FILEIO: [evidence/graph-stages/graph-1.png] Image exported successfully
+GRAPH id=1 hash=23f71f1d file=evidence/graph-stages/graph-1.png
+INFO: FILEIO: [evidence/graph-stages/graph-2.png] File saved successfully
+INFO: FILEIO: [evidence/graph-stages/graph-2.png] Image exported successfully
+GRAPH id=2 hash=3f092045 file=evidence/graph-stages/graph-2.png
+INFO: FILEIO: [evidence/graph-stages/graph-3.png] File saved successfully
+INFO: FILEIO: [evidence/graph-stages/graph-3.png] Image exported successfully
+GRAPH id=3 hash=a89a7b8e file=evidence/graph-stages/graph-3.png

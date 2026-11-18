@@ -1,0 +1,36 @@
+GCS-6 OpenKTG no-code freeze
+date: 2026-11-18
+base commit: 476163f
+upstream OpenKTG: https://github.com/farbrausch/fr_public @ 8c8f82c2ae01133370e649bbc05916e7aceecadd
+backend: openktg
+backend version: 8c8f82c2ae01133370e649bbc05916e7aceecadd
+
+executable: build/glon-gcs6
+executable sha256: d0c02a0f6e60478089fdf703b0bf7729962e661c5ce6e49839f2c36181de805d
+native host source: glon_raylib_host.c
+native host sha256: 44ecc63ceb95788dad61855a11aa8edddffcf8f9b871560531a480525593e295
+adapter source: oktg_adapter.cpp
+adapter sha256: abe7840dc438e11a38a074782a3076e91c30c08344a103ac87c1b96ea7f3027f
+adapter header: oktg_adapter.h
+adapter header sha256: 24b01841216168bb330dc3b28d81fb221674933b59ac60a3e4833d63070885dd
+Glon behaviour source: host-components.glon
+Glon sha256: 7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030
+embedded glyphs are the glyph_g/glyph_R arrays in glon_raylib_host.c (covered by native host hash)
+shaders: none
+OpenKTG files:
+  7654adfe27a9306baa9f2c807374976eb31035eeedbcafe2b3783da1f1ee76fc  gentexture.cpp
+  4454c5a2ee1f34f2b9eabcdeed717257a40425b0853df5bc1e927c88c8885641  gentexture.hpp
+  1ceb05843e671c463c5c2b94ceb1c63f948078ae72c01424446092d5f5d9fe14  types.hpp
+  cdd888ae218ac889f97490cab63a15315e7fda7395a01235d04d168974ba44ba  LICENSE
+Makefile sha256: 940f2a12450d03aa13e166956cdfc89bf56bd7343d036e30b0e4ad2f08446145
+
+Pre-freeze tests:
+  make test: evidence/test.txt (exit 0)
+  OpenKTG config/pixel/budget: evidence/openktg-cache-test.txt and test.txt
+  ASAN/UBSAN: evidence/asan.txt (exit 0)
+  benchmark: evidence/performance.txt
+
+The executable, native host, adapter, Glon source, OpenKTG sources, embedded
+glyphs and shader set above are frozen for post-freeze acceptance. Documentation
+and a new acceptance scene may be added after this point. Any code/source change
+invalidates this freeze.

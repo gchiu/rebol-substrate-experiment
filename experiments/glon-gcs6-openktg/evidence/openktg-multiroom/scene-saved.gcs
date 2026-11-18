@@ -1,0 +1,43 @@
+# GCS-3 multi-room scene
+scene research-wing
+room 0 x=0.000 z=0.000 width=12.000 depth=9.000 height=4.000
+room 1 x=0.000 z=15.000 width=10.000 depth=8.000 height=4.000
+connect room=0 wall=front to=1 wall=back door=0 width=2.500
+spawn room=0 x=0.000 y=1.700 z=0.000 yaw=0
+component door 0 host=door.0 init=0
+component switch 0 host=switch.0 init=0
+place switch 0 room=0 x=-3.000 y=1.200 z=0.000 rotation=0 width=0.400
+component switch 1 host=switch.1 init=0
+place switch 1 room=1 x=-3.000 y=1.200 z=0.000 rotation=0 width=0.400
+component light 0 host=light.0 init=0
+place light 0 room=0 x=0.000 y=3.500 z=0.000 rotation=0 width=2.200
+component light 1 host=light.1 init=0
+place light 1 room=1 x=0.000 y=3.500 z=0.000 rotation=0 width=2.200
+prop bed 0 room=0 x=-4.000 y=0.0 z=-2.000 rotation=0
+prop bed 1 room=0 x=-4.000 y=0.0 z=0.000 rotation=0
+prop bed 2 room=0 x=-4.000 y=0.0 z=2.000 rotation=0
+prop bed 3 room=0 x=4.000 y=0.0 z=-2.000 rotation=0
+prop bed 4 room=0 x=4.000 y=0.0 z=0.000 rotation=0
+prop bed 5 room=0 x=4.000 y=0.0 z=2.000 rotation=0
+link switch 0 light 0
+link switch 1 light 1
+openktg vent-grille size=256
+oktg_node 0 op=flat colour=70,82,92,255
+oktg_node 1 op=glyph char=g scale=12.000
+oktg_node 2 op=transform input=1 sx=4.000 sy=0.800 rotation=0.000 tx=0.000 ty=0.000
+oktg_node 3 op=tile input=2 nx=2 ny=4
+oktg_node 4 op=blend a=0 b=3 mode=screen amount=1.000
+oktg_node 5 op=noise freq_x=5 freq_y=2 octaves=4 fadeoff=0.550 seed=77 mode=bandlimit,normalize low=50,60,70 high=150,165,175
+oktg_node 6 op=blend a=4 b=5 mode=screen amount=0.250
+oktg_node 7 op=blur input=6 size_x=0.002 size_y=0.002 order=1
+oktg_node 8 op=normals input=7 strength=1.000
+oktg_node 9 op=bump input=7 a=8 px=0.100 py=0.200 pz=0.500 dx=-1.000 dy=0.300 dz=-1.500 low=80,92,100 high=245,250,250
+oktg_node 10 op=colourise input=9 low=70,82,92 high=225,235,240
+oktg_output node=10
+material 0 type=openktg graph=vent-grille repeat=2.000
+surface wall material=0
+surface floor material=0
+surface ceiling material=0
+surface door material=0
+surface bed material=0
+surface panel material=0

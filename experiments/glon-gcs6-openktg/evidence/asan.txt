@@ -1,0 +1,14 @@
+ASAN/UBSAN command:
+make -B TARGET=build/glon-gcs6-asan CFLAGS="-O1 -g -std=c17 -Wall -Wextra -fsanitize=address,undefined" CXXFLAGS="-O1 -g -std=c++11 -Wall -Wextra -fwrapv -fsanitize=address,undefined" LDFLAGS="-fsanitize=address,undefined"
+ASAN_OPTIONS=detect_leaks=1 GLON_ROOT=... ./build/glon-gcs6-asan --oktg-test scene-openktg.gcs
+result: exit 0; no ASAN/UBSAN diagnostics; OKTG PASSED
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=openktg-spacecraft-lab graphs=6 cache=6 hits=0 misses=6
+OKTG graph=vent-grille hash=66a8305e bytes=262144 peak=1576960 scratch=4096
+OKTG graph=vent-grille-normal hash=ee294f9f bytes=262144 peak=1576960 scratch=4096
+OKTG graph=weathered-metal hash=680ec827 bytes=262144 peak=1576960 scratch=768
+OKTG graph=bulkhead hash=8ff54004 bytes=262144 peak=2101248 scratch=0
+OKTG graph=industrial-floor hash=1b4539f3 bytes=262144 peak=1576960 scratch=0
+OKTG graph=control-surface hash=a0baeda8 bytes=262144 peak=1576960 scratch=0
+OKTG memory final_cpu=1572864 peak=2101248 scratch=4096 prepare_ms=181.708 generation_ms=180.775
+OKTG repeated=identical hits=0 misses=6
+OKTG PASSED

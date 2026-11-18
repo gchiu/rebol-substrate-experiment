@@ -1,0 +1,6 @@
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=openktg-probe graphs=3 cache=2 hits=1 misses=2
+OKTG graph=probe hash=328e7d22 bytes=262144 peak=528384 scratch=0
+OKTG graph=probe-normal hash=0bbcdc41 bytes=262144 peak=1052672 scratch=0
+OKTG memory final_cpu=524288 peak=1052672 scratch=0 prepare_ms=13.776 generation_ms=12.166
+OKTG repeated=identical hits=1 misses=2
+OKTG PASSED

@@ -1,0 +1,8 @@
+MATERIAL scene-texture-graph.gcs materials=3 cache=0 hits=0 misses=0
+MATERIAL cpu_bytes=786432 gpu_estimate=786432 prepare_ms=19.645 generation_ms=0.000
+MATERIAL graph id=0 hash=414a5e18 bytes=262144
+MATERIAL graph id=1 hash=f1264c25 bytes=262144
+MATERIAL graph id=2 hash=86d9fec5 bytes=262144
+MATERIAL graph_cache=3 graph_hits=0 graph_misses=3 graph_prepare_ms=19.623 graph_generation_ms=18.480
+MATERIAL repeated_hash=identical hits=0 misses=0 graph_hits=0 graph_misses=6
+MATERIAL PASSED

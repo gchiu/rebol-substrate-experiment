@@ -1,0 +1,48 @@
+scene graph-cache-lab
+room width=10.0 depth=8.0 height=4.0
+spawn x=0.0 y=1.7 z=1.5 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-4.0 rotation=0 width=2.5
+component switch 0 host=switch.0 init=0
+place switch 0 x=-2.8 y=1.2 z=-3.9 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.5 z=0.0 rotation=0 width=2.2
+texture 0 size=256
+node 0 op=solid colour=28,34,38,255
+node 1 op=glyph char=g scale=8
+node 2 op=transform input=1 sx=3.0 sy=0.5 rotation=35 tx=0 ty=0
+node 3 op=tile input=2 nx=8 ny=6
+node 4 op=emboss input=3 strength=0.8 dir=diag
+node 5 op=noise seed=42 frequency=16
+node 6 op=blend a=4 b=5 mode=multiply amount=0.2
+node 7 op=colourise input=6 low=28,34,38 high=130,145,155
+output node=7
+texture 1 size=256
+node 0 op=solid colour=28,34,38,255
+node 1 op=glyph char=g scale=8
+node 2 op=transform input=1 sx=3.0 sy=0.5 rotation=35 tx=0 ty=0
+node 3 op=tile input=2 nx=8 ny=6
+node 4 op=emboss input=3 strength=0.8 dir=diag
+node 5 op=noise seed=42 frequency=16
+node 6 op=blend a=4 b=5 mode=multiply amount=0.2
+node 7 op=colourise input=6 low=28,34,38 high=130,145,155
+output node=7
+texture 2 size=256
+node 0 op=solid colour=10,18,22,255
+node 1 op=gradient dir=x
+node 2 op=glyph char=g scale=12
+node 3 op=transform input=2 sx=1.5 sy=1.5 rotation=45 tx=0 ty=0
+node 4 op=tile input=3 nx=4 ny=4
+node 5 op=blend a=1 b=4 mode=add amount=0.35
+node 6 op=colourise input=5 low=8,20,26 high=20,230,190
+node 7 op=emboss input=6 strength=0.4 dir=y
+output node=7
+material 0 type=graph texture=0 repeat=2.0
+material 1 type=graph texture=1 repeat=2.0
+surface wall material=0
+surface floor material=1
+surface ceiling material=1
+surface door material=0
+surface bed material=1
+surface panel material=0
+link switch 0 light 0

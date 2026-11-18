@@ -1,0 +1,90 @@
+GCS4 BENCH frame n=600 avg=14.259 ms p95=22.622 ms fps=70.1 glon=0.721 ms events=3 event_avg=0.0025 tick_avg=0.5580 status_avg=0.1603 loader=43316
+GCS4 BENCH draw_avg=13.536 ms scene_load=25.084 ms config_bytes=1948
+GCS5 BENCH frame n=600 avg=13.211 ms p95=21.099 ms fps=75.7 glon=0.571 ms events=3 event_avg=0.0020 tick_avg=0.4453 status_avg=0.1241 loader=43316
+GCS5 BENCH draw_avg=12.637 ms scene_load=58.632 ms config_bytes=7716
+GCS6 BENCH frame n=600 avg=14.434 ms p95=21.861 ms fps=69.3 glon=0.609 ms events=3 event_avg=0.0018 tick_avg=0.4759 status_avg=0.1316 loader=43316
+GCS6 BENCH draw_avg=13.822 ms scene_load=139.524 ms config_bytes=44172
+GCS6-MULTI BENCH frame n=600 avg=14.393 ms p95=22.132 ms fps=69.5 glon=0.614 ms events=1 event_avg=0.0010 tick_avg=0.4825 status_avg=0.1300 loader=43316
+GCS6-MULTI BENCH draw_avg=13.776 ms scene_load=49.538 ms config_bytes=44624
+GCS4 BENCH frame n=600 avg=13.250 ms p95=19.496 ms fps=75.5 glon=0.710 ms events=3 event_avg=0.0023 tick_avg=0.5483 status_avg=0.1595 loader=43316
+GCS4 BENCH draw_avg=12.537 ms scene_load=23.482 ms config_bytes=1948
+GCS5 BENCH frame n=600 avg=13.067 ms p95=20.538 ms fps=76.5 glon=0.548 ms events=3 event_avg=0.0019 tick_avg=0.4281 status_avg=0.1184 loader=43316
+GCS5 BENCH draw_avg=12.517 ms scene_load=42.225 ms config_bytes=7716
+GCS6 BENCH frame n=600 avg=13.348 ms p95=20.553 ms fps=74.9 glon=0.564 ms events=3 event_avg=0.0017 tick_avg=0.4407 status_avg=0.1214 loader=43316
+GCS6 BENCH draw_avg=12.782 ms scene_load=116.415 ms config_bytes=44172
+GCS6-MULTI BENCH frame n=600 avg=13.709 ms p95=20.893 ms fps=72.9 glon=0.584 ms events=1 event_avg=0.0009 tick_avg=0.4591 status_avg=0.1240 loader=43316
+GCS6-MULTI BENCH draw_avg=13.123 ms scene_load=41.495 ms config_bytes=44624
+GCS4 BENCH frame n=600 avg=13.101 ms p95=20.716 ms fps=76.3 glon=0.683 ms events=3 event_avg=0.0022 tick_avg=0.5272 status_avg=0.1539 loader=43316
+GCS4 BENCH draw_avg=12.416 ms scene_load=28.998 ms config_bytes=1948
+GCS5 BENCH frame n=600 avg=14.016 ms p95=20.936 ms fps=71.3 glon=0.652 ms events=3 event_avg=0.0021 tick_avg=0.5057 status_avg=0.1439 loader=43316
+GCS5 BENCH draw_avg=13.361 ms scene_load=52.920 ms config_bytes=7716
+GCS6 BENCH frame n=600 avg=13.184 ms p95=19.336 ms fps=75.9 glon=0.576 ms events=3 event_avg=0.0026 tick_avg=0.4493 status_avg=0.1241 loader=43316
+GCS6 BENCH draw_avg=12.605 ms scene_load=124.611 ms config_bytes=44172
+GCS6-MULTI BENCH frame n=600 avg=14.233 ms p95=20.910 ms fps=70.3 glon=0.635 ms events=1 event_avg=0.0011 tick_avg=0.4961 status_avg=0.1375 loader=43316
+GCS6-MULTI BENCH draw_avg=13.596 ms scene_load=47.260 ms config_bytes=44624
+GCS4 BENCH frame n=600 avg=14.301 ms p95=20.734 ms fps=69.9 glon=0.790 ms events=3 event_avg=0.0025 tick_avg=0.6129 status_avg=0.1742 loader=43316
+GCS4 BENCH draw_avg=13.509 ms scene_load=44.254 ms config_bytes=1948
+GCS5 BENCH frame n=600 avg=14.051 ms p95=21.818 ms fps=71.2 glon=0.615 ms events=3 event_avg=0.0021 tick_avg=0.4795 status_avg=0.1330 loader=43316
+GCS5 BENCH draw_avg=13.434 ms scene_load=42.399 ms config_bytes=7716
+GCS6 BENCH frame n=600 avg=13.951 ms p95=21.258 ms fps=71.7 glon=0.671 ms events=3 event_avg=0.0021 tick_avg=0.5302 status_avg=0.1391 loader=43316
+GCS6 BENCH draw_avg=13.277 ms scene_load=118.817 ms config_bytes=44172
+GCS6-MULTI BENCH frame n=600 avg=15.789 ms p95=25.573 ms fps=63.3 glon=0.653 ms events=1 event_avg=0.0018 tick_avg=0.5121 status_avg=0.1392 loader=43316
+GCS6-MULTI BENCH draw_avg=15.133 ms scene_load=73.452 ms config_bytes=44624
+GCS4 BENCH frame n=600 avg=14.039 ms p95=19.571 ms fps=71.2 glon=0.784 ms events=3 event_avg=0.0022 tick_avg=0.6092 status_avg=0.1723 loader=43316
+GCS4 BENCH draw_avg=13.253 ms scene_load=43.082 ms config_bytes=1948
+GCS5 BENCH frame n=600 avg=13.352 ms p95=20.446 ms fps=74.9 glon=0.561 ms events=3 event_avg=0.0022 tick_avg=0.4381 status_avg=0.1202 loader=43316
+GCS5 BENCH draw_avg=12.789 ms scene_load=66.846 ms config_bytes=7716
+GCS6 BENCH frame n=600 avg=13.139 ms p95=19.644 ms fps=76.1 glon=0.549 ms events=3 event_avg=0.0018 tick_avg=0.4281 status_avg=0.1189 loader=43316
+GCS6 BENCH draw_avg=12.588 ms scene_load=112.540 ms config_bytes=44172
+GCS6-MULTI BENCH frame n=600 avg=14.183 ms p95=20.263 ms fps=70.5 glon=0.643 ms events=1 event_avg=0.0012 tick_avg=0.5067 status_avg=0.1351 loader=43316
+GCS6-MULTI BENCH draw_avg=13.536 ms scene_load=46.801 ms config_bytes=44624
+GCS3 BENCH frame n=600 avg=13.237 ms p95=20.931 ms fps=75.5 glon=0.523 ms events=3 event_avg=0.0113 tick_avg=0.3975 status_avg=0.1141 loader=43316
+GCS3 BENCH draw_avg=12.711 ms scene_load=22.437 ms config_bytes=1436
+GCS3 BENCH frame n=600 avg=12.310 ms p95=18.333 ms fps=81.2 glon=0.490 ms events=3 event_avg=0.0022 tick_avg=0.3846 status_avg=0.1028 loader=43316
+GCS3 BENCH draw_avg=11.818 ms scene_load=12.044 ms config_bytes=1436
+GCS3 BENCH frame n=600 avg=12.755 ms p95=20.246 ms fps=78.4 glon=0.478 ms events=3 event_avg=0.0037 tick_avg=0.3717 status_avg=0.1028 loader=43316
+GCS3 BENCH draw_avg=12.275 ms scene_load=11.456 ms config_bytes=1436
+GCS3 BENCH frame n=600 avg=12.874 ms p95=20.331 ms fps=77.7 glon=0.503 ms events=3 event_avg=0.0038 tick_avg=0.3884 status_avg=0.1107 loader=43316
+GCS3 BENCH draw_avg=12.369 ms scene_load=21.744 ms config_bytes=1436
+GCS3 BENCH frame n=600 avg=12.514 ms p95=19.696 ms fps=79.9 glon=0.479 ms events=3 event_avg=0.0048 tick_avg=0.3737 status_avg=0.1004 loader=43316
+GCS3 BENCH draw_avg=12.033 ms scene_load=24.838 ms config_bytes=1436
+GCS4 BENCH frame n=600 avg=14.259 ms p95=22.622 ms fps=70.1 glon=0.721 ms events=3 event_avg=0.0025 tick_avg=0.5580 status_avg=0.1603 loader=43316
+GCS4 BENCH draw_avg=13.536 ms scene_load=25.084 ms config_bytes=1948
+GCS5 BENCH frame n=600 avg=13.211 ms p95=21.099 ms fps=75.7 glon=0.571 ms events=3 event_avg=0.0020 tick_avg=0.4453 status_avg=0.1241 loader=43316
+GCS5 BENCH draw_avg=12.637 ms scene_load=58.632 ms config_bytes=7716
+GCS6 BENCH frame n=600 avg=14.434 ms p95=21.861 ms fps=69.3 glon=0.609 ms events=3 event_avg=0.0018 tick_avg=0.4759 status_avg=0.1316 loader=43316
+GCS6 BENCH draw_avg=13.822 ms scene_load=139.524 ms config_bytes=44172
+GCS6-MULTI BENCH frame n=600 avg=14.393 ms p95=22.132 ms fps=69.5 glon=0.614 ms events=1 event_avg=0.0010 tick_avg=0.4825 status_avg=0.1300 loader=43316
+GCS6-MULTI BENCH draw_avg=13.776 ms scene_load=49.538 ms config_bytes=44624
+GCS4 BENCH frame n=600 avg=13.250 ms p95=19.496 ms fps=75.5 glon=0.710 ms events=3 event_avg=0.0023 tick_avg=0.5483 status_avg=0.1595 loader=43316
+GCS4 BENCH draw_avg=12.537 ms scene_load=23.482 ms config_bytes=1948
+GCS5 BENCH frame n=600 avg=13.067 ms p95=20.538 ms fps=76.5 glon=0.548 ms events=3 event_avg=0.0019 tick_avg=0.4281 status_avg=0.1184 loader=43316
+GCS5 BENCH draw_avg=12.517 ms scene_load=42.225 ms config_bytes=7716
+GCS6 BENCH frame n=600 avg=13.348 ms p95=20.553 ms fps=74.9 glon=0.564 ms events=3 event_avg=0.0017 tick_avg=0.4407 status_avg=0.1214 loader=43316
+GCS6 BENCH draw_avg=12.782 ms scene_load=116.415 ms config_bytes=44172
+GCS6-MULTI BENCH frame n=600 avg=13.709 ms p95=20.893 ms fps=72.9 glon=0.584 ms events=1 event_avg=0.0009 tick_avg=0.4591 status_avg=0.1240 loader=43316
+GCS6-MULTI BENCH draw_avg=13.123 ms scene_load=41.495 ms config_bytes=44624
+GCS4 BENCH frame n=600 avg=13.101 ms p95=20.716 ms fps=76.3 glon=0.683 ms events=3 event_avg=0.0022 tick_avg=0.5272 status_avg=0.1539 loader=43316
+GCS4 BENCH draw_avg=12.416 ms scene_load=28.998 ms config_bytes=1948
+GCS5 BENCH frame n=600 avg=14.016 ms p95=20.936 ms fps=71.3 glon=0.652 ms events=3 event_avg=0.0021 tick_avg=0.5057 status_avg=0.1439 loader=43316
+GCS5 BENCH draw_avg=13.361 ms scene_load=52.920 ms config_bytes=7716
+GCS6 BENCH frame n=600 avg=13.184 ms p95=19.336 ms fps=75.9 glon=0.576 ms events=3 event_avg=0.0026 tick_avg=0.4493 status_avg=0.1241 loader=43316
+GCS6 BENCH draw_avg=12.605 ms scene_load=124.611 ms config_bytes=44172
+GCS6-MULTI BENCH frame n=600 avg=14.233 ms p95=20.910 ms fps=70.3 glon=0.635 ms events=1 event_avg=0.0011 tick_avg=0.4961 status_avg=0.1375 loader=43316
+GCS6-MULTI BENCH draw_avg=13.596 ms scene_load=47.260 ms config_bytes=44624
+GCS4 BENCH frame n=600 avg=14.301 ms p95=20.734 ms fps=69.9 glon=0.790 ms events=3 event_avg=0.0025 tick_avg=0.6129 status_avg=0.1742 loader=43316
+GCS4 BENCH draw_avg=13.509 ms scene_load=44.254 ms config_bytes=1948
+GCS5 BENCH frame n=600 avg=14.051 ms p95=21.818 ms fps=71.2 glon=0.615 ms events=3 event_avg=0.0021 tick_avg=0.4795 status_avg=0.1330 loader=43316
+GCS5 BENCH draw_avg=13.434 ms scene_load=42.399 ms config_bytes=7716
+GCS6 BENCH frame n=600 avg=13.951 ms p95=21.258 ms fps=71.7 glon=0.671 ms events=3 event_avg=0.0021 tick_avg=0.5302 status_avg=0.1391 loader=43316
+GCS6 BENCH draw_avg=13.277 ms scene_load=118.817 ms config_bytes=44172
+GCS6-MULTI BENCH frame n=600 avg=15.789 ms p95=25.573 ms fps=63.3 glon=0.653 ms events=1 event_avg=0.0018 tick_avg=0.5121 status_avg=0.1392 loader=43316
+GCS6-MULTI BENCH draw_avg=15.133 ms scene_load=73.452 ms config_bytes=44624
+GCS4 BENCH frame n=600 avg=14.039 ms p95=19.571 ms fps=71.2 glon=0.784 ms events=3 event_avg=0.0022 tick_avg=0.6092 status_avg=0.1723 loader=43316
+GCS4 BENCH draw_avg=13.253 ms scene_load=43.082 ms config_bytes=1948
+GCS5 BENCH frame n=600 avg=13.352 ms p95=20.446 ms fps=74.9 glon=0.561 ms events=3 event_avg=0.0022 tick_avg=0.4381 status_avg=0.1202 loader=43316
+GCS5 BENCH draw_avg=12.789 ms scene_load=66.846 ms config_bytes=7716
+GCS6 BENCH frame n=600 avg=13.139 ms p95=19.644 ms fps=76.1 glon=0.549 ms events=3 event_avg=0.0018 tick_avg=0.4281 status_avg=0.1189 loader=43316
+GCS6 BENCH draw_avg=12.588 ms scene_load=112.540 ms config_bytes=44172
+GCS6-MULTI BENCH frame n=600 avg=14.183 ms p95=20.263 ms fps=70.5 glon=0.643 ms events=1 event_avg=0.0012 tick_avg=0.5067 status_avg=0.1351 loader=43316
+GCS6-MULTI BENCH draw_avg=13.536 ms scene_load=46.801 ms config_bytes=44624

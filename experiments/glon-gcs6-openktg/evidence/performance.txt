@@ -1,0 +1,42 @@
+GCS-6 benchmark and size measurements
+date: 2026-11-18, Linux/WSLg D3D12, raylib 5.5, 1280x720, 600 frames, 5 runs
+geometry: 10x8 room with one door, switch and light except GCS-6 multi-room
+commands:
+  GCS3: GLON_ROOT=<repo> GCS_CONFIG=/tmp/gcs3-flat.gcs <gcs3>/build/glon-gcs3 --bench 600
+  GCS4: GLON_ROOT=<repo> GCS_CONFIG=scene-material-accept.gcs <gcs4>/build/glon-gcs4 --bench 600
+  GCS5: GLON_ROOT=<repo> GCS_CONFIG=scene-texture-graph.gcs <gcs5>/build/glon-gcs5 --bench 600
+  GCS6: GLON_ROOT=<repo> GCS_CONFIG=scene-openktg.gcs <gcs6>/build/glon-gcs6 --bench 600
+  GCS6-MULTI: GCS_CONFIG=scene-openktg-multiroom.gcs ... --bench 600
+
+medians:
+  GCS-3 flat: avg=12.755 ms p95=20.246 draw=12.275 load=21.744 glon=0.490 config=1436
+  GCS-4 fixed: avg=14.039 ms p95=20.716 draw=13.253 load=28.998 glon=0.721 config=1948
+  GCS-5 graphs: avg=13.352 ms p95=20.936 draw=12.789 load=52.920 glon=0.571 config=7716
+  GCS-6 OpenKTG room: avg=13.348 ms p95=20.553 draw=12.782 load=118.817 glon=0.576 config=44172
+  GCS-6 OpenKTG multi: avg=14.233 ms p95=20.910 draw=13.596 load=47.260 glon=0.635 config=44624
+
+OpenKTG scene (6 graphs):
+  final CPU bytes=1,572,864
+  peak intermediate=2,101,248
+  scratch peak=4,096 (blur)
+  prepare=approx 114 ms; generation=approx 112 ms
+  cache=6 misses=6 hits=0
+  GPU without mips=1,572,864; with generated mips ~2,097,150
+OpenKTG cache test (3 definitions): cache=2 hits=1 misses=2
+Stages (4 graphs): cache=4, final CPU=1,048,576, peak=1,576,960, gen=~26 ms
+
+sizes:
+  GCS-6 executable: 1,817,880 bytes
+  GCS-5 executable: 1,759,112 bytes (delta +58,768, +3.34%)
+  GCS-4 executable: 1,745,880 bytes
+  OpenKTG static library: 39,664 bytes (upstream verified)
+  OpenKTG object: 38,752 bytes; adapter object: 24,600 bytes
+  scene-openktg.gcs: 4,346 bytes; SceneConfig struct: 44,172 bytes
+  per generated image: 262,144 bytes RGBA8; OpenKTG internal 524,288 bytes
+  recipe-to-final-image ratio: 4,346 / 1,572,864 = 1 : 362
+
+Dependencies:
+  GCS-6 links libstdc++, libgcc_s, libm, libc (C++ adapter/OpenKTG);
+  GCS-5 links libm/libc and has no C++ runtime.
+  No improvement claim: frame time remains approximately GCS-5 level; OpenKTG
+  generation is startup-only and adds ~66 ms to this room's scene load.

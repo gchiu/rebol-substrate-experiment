@@ -1,0 +1,27 @@
+scene openktg-probe
+room width=8.0 depth=6.0 height=3.5
+spawn x=0.0 y=1.6 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-3.0 rotation=0 width=2.5
+component switch 0 host=switch.0 init=0
+place switch 0 x=-2.0 y=1.2 z=-2.9 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.2 z=0.0 rotation=0 width=2.0
+openktg probe size=256
+oktg_node 0 op=noise freq_x=4 freq_y=4 octaves=4 fadeoff=0.55 seed=1 mode=bandlimit,normalize low=20,30,40 high=120,140,160
+oktg_output node=0
+openktg probe-copy size=256
+oktg_node 0 op=noise freq_x=4 freq_y=4 octaves=4 fadeoff=0.55 seed=1 mode=bandlimit,normalize low=20,30,40 high=120,140,160
+oktg_output node=0
+openktg probe-normal size=256
+oktg_node 0 op=glyph char=R scale=8
+oktg_node 1 op=normals input=0 strength=1.0
+oktg_output node=1
+material 0 type=openktg graph=probe normal=probe-normal repeat=2.0
+surface wall material=0
+surface floor material=0
+surface ceiling material=0
+surface door material=0
+surface bed material=0
+surface panel material=0
+link switch 0 light 0

@@ -1,0 +1,29 @@
+scene graph-post-freeze-accept
+room width=10.0 depth=8.0 height=4.0
+spawn x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-4.0 rotation=0 width=2.5
+component switch 0 host=switch.0 init=0
+place switch 0 x=-3.0 y=1.2 z=-3.9 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.5 z=0.0 rotation=0 width=2.2
+texture 0 size=256
+node 0 op=solid colour=18,24,30,255
+node 1 op=glyph char=R scale=6
+node 2 op=transform input=1 sx=2.2 sy=0.7 rotation=-28 tx=0 ty=0
+node 3 op=tile input=2 nx=7 ny=5
+node 4 op=noise seed=20261118 frequency=12
+node 5 op=blend a=3 b=4 mode=multiply amount=0.35
+node 6 op=colourise input=3 low=15,25,40 high=190,140,70
+node 7 op=blend a=5 b=6 mode=screen amount=0.45
+node 8 op=emboss input=7 strength=0.75 dir=diag
+node 9 op=colourise input=8 low=20,26,34 high=165,175,160
+output node=9
+material 0 type=graph texture=0 repeat=2.5
+surface wall material=0
+surface floor material=0
+surface ceiling material=0
+surface door material=0
+surface bed material=0
+surface panel material=0
+link switch 0 light 0

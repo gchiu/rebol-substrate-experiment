@@ -1,0 +1,61 @@
+{
+  "backend": {
+    "id": "openktg",
+    "version": "8c8f82c2ae01133370e649bbc05916e7aceecadd",
+    "upstream": "https://github.com/farbrausch/fr_public",
+    "path": "ktg/",
+    "license": "public-domain",
+    "adapter": "oktg_adapter.cpp",
+    "api": "C ABI around C++ GenTexture"
+  },
+  "scene_syntax": {
+    "graph": "openktg <name> size=256",
+    "node": "oktg_node <id> op=<operation> ...",
+    "output": "oktg_output node=<id>",
+    "material": "material <id> type=openktg graph=<name> [normal=<name>] repeat=<0.05..16>",
+    "alias": "material <id> backend=openktg graph=<name> [normal=<name>] repeat=<...>"
+  },
+  "limits": {
+    "texture_size": 256,
+    "max_graphs_per_scene": 8,
+    "max_nodes_per_graph": 32,
+    "max_live_image_bytes": 8388608,
+    "max_retained_rgba8_bytes": 2097152,
+    "max_unique_materials": 8,
+    "repeat_min": 0.05,
+    "repeat_max": 16.0,
+    "name_chars": "A-Za-z0-9_-"
+  },
+  "pixel": {
+    "internal": "RGBA 16-bit per channel",
+    "input_8bit_expansion": "v*257",
+    "output_8bit_conversion": "channel >> 8",
+    "gamma": "none",
+    "normal_map": "data: R=X G=Y B=Z, OpenKTG DeriveNormals centred at 32768",
+    "display_vs_data": "colour textures and normal/height maps are not interchangeable"
+  },
+  "operations": {
+    "flat": {"inputs": [], "params": {"colour": "rgba"}, "output": "rgba", "upstream": "LinearCombine"},
+    "gradient": {"inputs": [], "params": {"low": "rgb", "high": "rgb"}, "output": "rgba", "upstream": "2x1 image + Paste"},
+    "noise": {"inputs": [], "params": {"freq_x": [0,7], "freq_y": [0,7], "octaves": [1,8], "fadeoff": [0.1,1.5], "seed": "nonnegative int", "mode": ["white", "bandlimit", "abs", "normalize"], "low": "rgb", "high": "rgb"}, "output": "rgba", "upstream": "Noise"},
+    "cells": {"inputs": [], "params": {"count": [1,128], "seed": "nonnegative int", "mode": ["inner", "outer"], "low": "rgb", "high": "rgb"}, "output": "rgba", "upstream": "Cells"},
+    "glyph": {"inputs": [], "params": {"char": ["g", "R"], "scale": [1,16]}, "output": "mask-rgba", "upstream": "adapter external mask"},
+    "transform": {"inputs": ["input"], "params": {"sx": [-16,16], "sy": [-16,16], "rotation": [-360,360], "tx": [-2,2], "ty": [-2,2]}, "output": "rgba", "upstream": "CoordMatrixTransform"},
+    "tile": {"inputs": ["input"], "params": {"nx": [1,64], "ny": [1,64]}, "output": "rgba", "upstream": "CoordMatrixTransform"},
+    "blend": {"inputs": ["a", "b"], "params": {"mode": ["multiply", "add", "screen", "over"], "amount": [0,1]}, "output": "rgba", "upstream": "Paste + LinearCombine"},
+    "blur": {"inputs": ["input"], "params": {"size_x": [0,0.5], "size_y": [0,0.5], "order": [1,4]}, "output": "rgba", "upstream": "Blur"},
+    "distort": {"inputs": ["input", "remap"], "params": {"strength": [-0.5,0.5]}, "output": "rgba", "upstream": "CoordRemap"},
+    "normals": {"inputs": ["input"], "params": {"strength": [0,8]}, "output": "normal-data", "upstream": "Derive(DeriveNormals)"},
+    "bump": {"inputs": ["surface", "normals"], "params": {"px": "float", "py": "float", "pz": "float", "dx": "float", "dy": "float", "dz": "float", "ambient": "rgb", "diffuse": "rgb"}, "output": "baked-rgb", "upstream": "Bump"},
+    "colourise": {"inputs": ["input"], "params": {"low": "rgb", "high": "rgb"}, "output": "rgba", "upstream": "ColorMatrixTransform"},
+    "glowrect": {"inputs": ["input"], "params": {"nx": [1,8], "ny": [1,8], "size_x": [0.01,1], "size_y": [0.01,1], "low": "rgb", "high": "rgb"}, "output": "rgba", "upstream": "GlowRect loop"}
+  },
+  "determinism": {
+    "startup_only": true,
+    "cache_key": ["backend id", "backend version", "complete graph definition"],
+    "cache_name_is_semantic": false,
+    "cross_platform_pixel_identity_claimed": false,
+    "tested_environment": "Linux/WSLg, raylib 5.5, GCC 11.4"
+  },
+  "diagnostics": ["invalid backend", "unsupported operation", "invalid parameter", "invalid reference", "cycle", "duplicate identifier", "budget exhaustion"]
+}

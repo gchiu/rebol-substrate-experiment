@@ -1,0 +1,45 @@
+# GCS-2 scene description
+scene postfreeze-openktg-bulkhead
+room width=11.000 depth=7.500 height=4.100
+spawn x=0.000 y=1.700 z=0.000 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.000 y=0.000 z=-3.750 rotation=0 width=2.600
+component switch 0 host=switch.0 init=0
+place switch 0 x=-3.200 y=1.200 z=-3.650 rotation=0 width=0.400
+component light 0 host=light.0 init=0
+place light 0 x=0.000 y=3.600 z=0.000 rotation=0 width=2.300
+link switch 0 light 0
+openktg postfreeze-bulkhead size=256
+oktg_node 0 op=flat colour=31,40,49,255
+oktg_node 1 op=glowrect input=0 nx=4 ny=2 size_x=0.880 size_y=0.840 low=93,104,116 high=232,241,247
+oktg_node 2 op=glyph char=g scale=10.000
+oktg_node 3 op=transform input=2 sx=2.700 sy=0.650 rotation=28.000 tx=0.120 ty=0.000
+oktg_node 4 op=tile input=3 nx=3 ny=2
+oktg_node 5 op=noise freq_x=5 freq_y=3 octaves=5 fadeoff=0.570 seed=20261118 mode=bandlimit,normalize low=38,48,58 high=205,215,224
+oktg_node 6 op=cells count=28 seed=611 mode=outer low=28,36,44 high=190,202,212
+oktg_node 7 op=blend a=5 b=6 mode=screen amount=0.420
+oktg_node 8 op=distort input=4 a=7 strength=0.035
+oktg_node 9 op=blend a=1 b=8 mode=screen amount=0.580
+oktg_node 10 op=blur input=9 size_x=0.002 size_y=0.002 order=1
+oktg_node 11 op=colourise input=10 low=48,58,68 high=228,236,242
+oktg_node 12 op=normals input=10 strength=1.350
+oktg_node 13 op=bump input=11 a=12 px=0.100 py=0.200 pz=0.500 dx=-1.000 dy=0.300 dz=-1.500 low=72,83,94 high=250,252,252
+oktg_output node=13
+openktg postfreeze-normal size=256
+oktg_node 0 op=glyph char=g scale=10.000
+oktg_node 1 op=transform input=0 sx=2.700 sy=0.650 rotation=28.000 tx=0.120 ty=0.000
+oktg_node 2 op=tile input=1 nx=3 ny=2
+oktg_node 3 op=noise freq_x=5 freq_y=3 octaves=5 fadeoff=0.570 seed=20261118 mode=bandlimit,normalize low=38,48,58 high=205,215,224
+oktg_node 4 op=cells count=28 seed=611 mode=outer low=28,36,44 high=190,202,212
+oktg_node 5 op=blend a=3 b=4 mode=screen amount=0.420
+oktg_node 6 op=distort input=2 a=5 strength=0.035
+oktg_node 7 op=blend a=6 b=5 mode=multiply amount=0.500
+oktg_node 8 op=normals input=7 strength=1.350
+oktg_output node=8
+material 0 type=openktg graph=postfreeze-bulkhead normal=postfreeze-normal repeat=2.400
+surface wall material=0
+surface floor material=0
+surface ceiling material=0
+surface door material=0
+surface bed material=0
+surface panel material=0

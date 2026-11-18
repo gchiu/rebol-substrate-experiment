@@ -1,0 +1,3513 @@
+/* Glon + raylib first 3D host POC.
+ *
+ * Glon owns the automatic door state machine, transition timing and
+ * obstruction response. raylib owns rendering, input, camera and native
+ * spatial queries (distance + collision). The host never mirrors the Glon
+ * state machine.
+ */
+#define _GNU_SOURCE
+#include "r0_s1.h"
+#include "r0_s1_g1a_live.h"
+#include "m1_layout.h"
+#include "raylib.h"
+#include "rlgl.h"
+#include "raymath.h"
+#include "oktg_adapter.h"
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <unistd.h>
+
+#define DOOR_COUNT 7
+#define SWITCH_COUNT 2
+#define LIGHT_COUNT 2
+#define SCENE_MAX_COMP 16
+#define SCENE_MAX_LINKS 8
+#define OPEN_MAX 64
+#define TICK_HZ 60
+#define PLAYER_RADIUS 0.35f
+#define OPEN_MAX 64
+#define TICK_HZ 60
+#define PLAYER_RADIUS 0.35f
+#define DOOR_H 3.2f
+#define SCENE_MAX_PROPS 6
+#define MAX_MATERIALS 8
+#define MAX_GRAPHS 4
+#define MAX_NODES 16
+#define MAT_TEX_SIZE 256
+#define MAT_CACHE_MAX 8
+
+typedef struct {
+    int type, id, init;
+    char host[32];
+    float x, y, z;
+    int rot;
+    float width;
+    int placed;
+    int room;
+} SceneComponent;
+
+typedef struct {
+    int switch_id, light_id;
+} SceneLink;
+
+typedef struct {
+    float x, z, rot;
+    int room;
+} SceneProp;
+
+typedef enum { MAT_BRUSHED = 0, MAT_FLOOR = 1, MAT_PANEL = 2, MAT_GRAPH = 3, MAT_OKTG = 4 } MatType;
+
+typedef enum {
+    GOP_SOLID = 0, GOP_NOISE, GOP_GRADIENT, GOP_GLYPH,
+    GOP_TRANSFORM, GOP_TILE, GOP_BLEND, GOP_COLOURISE, GOP_EMBOSS
+} GraphOp;
+
+typedef struct {
+    int id, op;
+    int input, a, b;
+    int ch;
+    float sx, sy, rotation, tx, ty;
+    int nx, ny;
+    unsigned char colour[4], low[3], high[3];
+    float amount, strength;
+    int seed, frequency, mode, dir;
+} GraphNode;
+
+typedef struct {
+    int id, size, nnode, output;
+    GraphNode node[MAX_NODES];
+} TextureGraph;
+
+typedef struct {
+    int id, type, seed;
+    unsigned char base[3], indicator[3];
+    int grain;              /* 0 horizontal, 1 vertical */
+    int frequency, scratches;
+    float strength;
+    float plate, seam, wear;
+    float grid, density, glow;
+    int graph_id;
+    float repeat;
+    char oktg_graph[OKTG_NAME_MAX];
+    char oktg_normal[OKTG_NAME_MAX];
+} MaterialDef;
+
+typedef struct {
+    char id[64];
+    float room_w, room_d, room_h;
+    float spawn_x, spawn_y, spawn_z;
+    int spawn_yaw;
+    float corridor_w, corridor_d;
+    SceneComponent comp[SCENE_MAX_COMP];
+    int ncomp;
+    SceneLink link[SCENE_MAX_LINKS];
+    int nlink;
+    SceneProp bed[SCENE_MAX_PROPS];
+    int nbeds;
+    int door_count, switch_count, light_count;
+    MaterialDef material[MAX_MATERIALS];
+    int nmaterial;
+    TextureGraph graph[MAX_GRAPHS];
+    int ngraph;
+    int active_graph;
+    OktgGraph oktg[OKTG_MAX_GRAPHS];
+    int noktg;
+    int active_oktg;
+    int surf_wall, surf_floor, surf_ceiling, surf_door, surf_bed, surf_panel;
+    int surf_set;
+} SceneConfig;
+
+typedef struct {
+    Vector3 pos;
+    float yaw, pitch;
+} Player;
+
+typedef struct {
+    float x, z, w;
+} DoorSpec;
+
+static SceneConfig scene_cfg;
+
+#define MAX_ROOMS 4
+#define MAX_CONNECTIONS 6
+typedef struct { int id; float x, z, w, d, h; } MultiRoom;
+typedef struct { int a, b, wa, wb, door; float width; int axis; float x, z, lo, hi; } MultiConn;
+typedef struct {
+    char id[64];
+    int nrooms, nconn;
+    MultiRoom room[MAX_ROOMS];
+    MultiConn conn[MAX_CONNECTIONS];
+    SceneConfig base;
+    int spawn_room;
+    float spawn_x, spawn_y, spawn_z;
+    int spawn_yaw;
+} MultiScene;
+static MultiScene multi_cfg;
+static int multi_mode;
+
+typedef struct {
+    int used;
+    MaterialDef def;
+    Image image;
+    Texture2D texture;
+    int uploaded;
+    uint32_t hash;
+    int cpu_bytes;
+} MaterialCache;
+
+typedef struct {
+    int used;
+    TextureGraph def;
+    Image image;
+    Texture2D texture;
+    int uploaded;
+    uint32_t hash;
+    int cpu_bytes;
+} GraphCache;
+
+typedef struct {
+    int used;
+    OktgGraph def;
+    Image image;
+    Texture2D texture;
+    int uploaded;
+    uint32_t hash;
+    int cpu_bytes;
+    int peak_bytes;
+    int scratch_bytes;
+} OktgCache;
+
+static GraphCache graph_cache[MAT_CACHE_MAX];
+static int graph_cache_n;
+static int graph_slot[MAX_GRAPHS];
+static int graph_hits, graph_misses;
+static double last_graph_prepare_ms, last_graph_gen_ms;
+
+static MaterialCache mat_cache[MAT_CACHE_MAX];
+static int mat_cache_n;
+static int mat_slot[MAX_MATERIALS];
+static int mat_graph_slot[MAX_MATERIALS];
+static int mat_oktg_slot[MAX_MATERIALS];
+static int mat_oktg_normal_slot[MAX_MATERIALS];
+static OktgCache oktg_cache[OKTG_MAX_GRAPHS * 2];
+static int oktg_cache_n;
+static int oktg_hits, oktg_misses;
+static int oktg_graph_slot[OKTG_MAX_GRAPHS];
+static double last_oktg_prepare_ms, last_oktg_gen_ms;
+static int oktg_peak_bytes, oktg_scratch_bytes;
+static int mat_hits, mat_misses;
+static double last_material_prepare_ms, last_material_gen_ms;
+static int active_surf_wall = -1, active_surf_floor = -1, active_surf_ceiling = -1;
+static int active_surf_door = -1, active_surf_bed = -1, active_surf_panel = -1;
+static float active_rep_wall = 4, active_rep_floor = 4, active_rep_ceiling = 4;
+static float active_rep_door = 4, active_rep_bed = 4, active_rep_panel = 4;
+static float mat_repeat[MAX_MATERIALS];
+static Mesh mat_unit_cube;
+static int mat_unit_cube_ready;
+
+static int door_axis[DOOR_COUNT];
+static DoorSpec door0 = {0,0,0};
+static DoorSpec doors[DOOR_COUNT];
+static float switch_pos_x[SWITCH_COUNT], switch_pos_y[SWITCH_COUNT], switch_pos_z[SWITCH_COUNT];
+static int switch_rot[SWITCH_COUNT], switch_visible[SWITCH_COUNT];
+static float light_pos_x[LIGHT_COUNT], light_pos_y[LIGHT_COUNT], light_pos_z[LIGHT_COUNT];
+static int light_rot[LIGHT_COUNT], light_visible[LIGHT_COUNT];
+static SceneProp bed_specs[SCENE_MAX_PROPS];
+static int bed_count;
+static float room_w = 20.0f, room_d = 14.0f, room_h = 4.2f;
+static float corridor_w = 4.0f, corridor_d = 5.0f;
+static float spawn_x = 0.0f, spawn_y = 1.7f, spawn_z = 3.5f;
+static int spawn_yaw = 0;
+
+static Player player = {{0.0f, 1.7f, 3.5f}, 0.0f, -5.0f};
+static int door_open[DOOR_COUNT];
+static int door_target[DOOR_COUNT];
+static int door_timer[DOOR_COUNT];
+static int switch_state[SWITCH_COUNT];
+static int light_state[LIGHT_COUNT];
+static int door_count = 1;
+static int switch_count = 1;
+static int light_count = 1;
+
+static cell tick_block1, tick_block7, status_block, reset_block;
+static int last_near[DOOR_COUNT], last_blocked[DOOR_COUNT];
+static const char *root_dir = "../..";
+static int glon_errors = 0;
+static double last_glon_ms = 0.0;
+static double last_event_ms = 0.0, last_tick_ms = 0.0, last_status_ms = 0.0;
+static int last_event_count = 0;
+static long last_loader = 0;
+
+static int64_t now_ns(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (int64_t)ts.tv_sec * 1000000000LL + ts.tv_nsec;
+}
+
+static void fail(const char *msg) {
+    fprintf(stderr, "glon-raylib: %s\n", msg);
+    exit(2);
+}
+
+static void oktg_error(const char *where, const char *msg) {
+    fprintf(stderr, "openktg: %s: %s\n", where, msg ? msg : "unknown error");
+}
+
+static char *read_source(const char *path, size_t *len) {
+    FILE *f = fopen(path, "rb");
+    if (!f) return NULL;
+    if (fseek(f, 0, SEEK_END) != 0) { fclose(f); return NULL; }
+    long n = ftell(f);
+    if (n < 0) { fclose(f); return NULL; }
+    rewind(f);
+    char *buf = malloc((size_t)n + 1);
+    if (!buf) { fclose(f); return NULL; }
+    size_t got = fread(buf, 1, (size_t)n, f);
+    fclose(f);
+    buf[got] = 0;
+    *len = got;
+    return buf;
+}
+
+static void strip_comments(char *src) {
+    int in_string = 0;
+    for (char *p = src; *p; p++) {
+        if (*p == '"') in_string = !in_string;
+        if (!in_string && p[0] == ';' && p[1] == ';') {
+            while (*p && *p != '\n') *p++ = ' ';
+        }
+    }
+}
+
+static cell parse_source(const char *src, const char *label) {
+    int err = 0;
+    cell b = r0_s1_parse(src, &err);
+    if (err) {
+        fprintf(stderr, "glon-raylib: %s: parse error (%d)\n", label, err);
+        exit(2);
+    }
+    return b;
+}
+
+static int run_block(cell b, const char *label) {
+    r0_s1_outcome out;
+    r0_s1_session_run_block(b, &out);
+    if (out.status != R0S1_OUT_OK) {
+        fprintf(stderr, "glon-raylib: %s: %s (%s) halt=%d\n", label,
+                r0_s1_outcome_status_name(out.status),
+                r0_s1_outcome_detail_name(out.detail), r0_s1_halt_reason());
+        glon_errors++;
+        return -1;
+    }
+    return 0;
+}
+
+static void load_file(const char *path) {
+    size_t n = 0;
+    char *src = read_source(path, &n);
+    if (!src) { fprintf(stderr, "glon-raylib: cannot read %s\n", path); exit(2); }
+    strip_comments(src);
+    cell b = parse_source(src, path);
+    free(src);
+    if (run_block(b, path) != 0) exit(2);
+}
+
+static void init_runtime(void) {
+    cell main_entry = r0_s1_init();
+    M[M1_MAIN_ENTRY_CELL] = main_entry;
+    M[M1_CURSOR] = 0;
+    M[M1_STRESS_CNT] = 0;
+    for (int i = 0; i < M1_MAX_TASKS; i++)
+        M[M1_TASK_TABLE + i * M1_TASK_REC_SIZE + TREC_STATE] = TASK_EMPTY;
+}
+
+static int scene_type(const char *name) {
+    if (!strcmp(name, "door")) return 0;
+    if (!strcmp(name, "switch")) return 1;
+    if (!strcmp(name, "light")) return 2;
+    return -1;
+}
+
+static SceneComponent *scene_find(SceneConfig *cfg, int type, int id) {
+    for (int i = 0; i < cfg->ncomp; i++)
+        if (cfg->comp[i].type == type && cfg->comp[i].id == id) return &cfg->comp[i];
+    return NULL;
+}
+
+static int parse_rgb(const char *s, unsigned char out[3]) {
+    int r, g, b;
+    if (sscanf(s, "%d,%d,%d", &r, &g, &b) != 3) return -1;
+    if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255) return -1;
+    out[0] = (unsigned char)r; out[1] = (unsigned char)g; out[2] = (unsigned char)b;
+    return 0;
+}
+
+static int parse_key_int(const char *line, const char *key, int *out) {
+    const char *p = strstr(line, key);
+    if (!p) return -1;
+    p += strlen(key);
+    char *end;
+    long v = strtol(p, &end, 10);
+    if (end == p) return -1;
+    *out = (int)v;
+    return 0;
+}
+
+static int parse_key_float(const char *line, const char *key, float *out) {
+    const char *p = strstr(line, key);
+    if (!p) return -1;
+    p += strlen(key);
+    char *end;
+    double v = strtod(p, &end);
+    if (end == p) return -1;
+    *out = (float)v;
+    return 0;
+}
+
+static int parse_key_rgb(const char *line, const char *key, unsigned char out[3]) {
+    const char *p = strstr(line, key);
+    if (!p) return -1;
+    return parse_rgb(p + strlen(key), out);
+}
+
+/* Built-in 8x8 glyph subset. Original project data, no external font dependency. */
+static const unsigned char glyph_g[8] = {
+    0x3c, 0x42, 0x40, 0x5e, 0x42, 0x42, 0x3e, 0x02
+};
+static const unsigned char glyph_R[8] = {
+    0x7c, 0x42, 0x42, 0x7c, 0x48, 0x44, 0x42, 0x42
+};
+
+static const unsigned char *glyph_rows(int ch) {
+    if (ch == 'g') return glyph_g;
+    if (ch == 'R') return glyph_R;
+    return NULL;
+}
+
+
+static int parse_key_token(const char *line, const char *key, char *out, size_t cap) {
+    const char *p = strstr(line, key);
+    if (!p) return -1;
+    p += strlen(key);
+    size_t n = 0;
+    while (*p && !isspace((unsigned char)*p) && n + 1 < cap) out[n++] = *p++;
+    out[n] = 0;
+    return n ? 0 : -1;
+}
+
+static int valid_graph_name(const char *name) {
+    if (!name || !name[0] || strlen(name) >= OKTG_NAME_MAX) return 0;
+    for (const char *p = name; *p; p++)
+        if (!isalnum((unsigned char)*p) && *p != '_' && *p != '-') return 0;
+    return 1;
+}
+
+static OktgGraph *oktg_find(SceneConfig *cfg, const char *name) {
+    for (int i = 0; i < cfg->noktg; i++)
+        if (!strcmp(cfg->oktg[i].name, name)) return &cfg->oktg[i];
+    return NULL;
+}
+
+static int oktg_graph_line(SceneConfig *cfg, const char *line) {
+    char name[OKTG_NAME_MAX];
+    int size;
+    if (sscanf(line, "openktg %63s size=%d", name, &size) != 2 ||
+        !valid_graph_name(name) || size != OKTG_TEX_SIZE ||
+        cfg->noktg >= OKTG_MAX_GRAPHS || oktg_find(cfg, name)) return -1;
+    OktgGraph *g = &cfg->oktg[cfg->noktg++];
+    memset(g, 0, sizeof *g);
+    strncpy(g->name, name, OKTG_NAME_MAX - 1);
+    g->size = size; g->output = -1;
+    cfg->active_oktg = cfg->noktg - 1;
+    return 0;
+}
+
+static int oktg_node_line(SceneConfig *cfg, const char *line) {
+    int id;
+    if (sscanf(line, "oktg_node %d", &id) != 1 || cfg->active_oktg < 0 ||
+        cfg->active_oktg >= cfg->noktg) return -1;
+    OktgGraph *g = &cfg->oktg[cfg->active_oktg];
+    if (id != g->nnode || g->nnode >= OKTG_MAX_NODES) return -1;
+    OktgNode d;
+    memset(&d, 0, sizeof d);
+    d.id = id; d.op = -1; d.input = d.a = d.b = -1;
+    d.ch = 'g'; d.seed = 0; d.freq_x = 4; d.freq_y = 4; d.octaves = 4;
+    d.fadeoff = 0.5f; d.mode = OKTG_NOISE_BANDLIMIT | OKTG_NOISE_NORMALIZE;
+    d.nx = 1; d.ny = 1; d.order = 1; d.count = 32;
+    d.sx = 1; d.sy = 1; d.rotation = 0; d.tx = 0; d.ty = 0;
+    d.amount = 1; d.strength = 1; d.size_x = 0.01f; d.size_y = 0.01f;
+    d.px = 0.1f; d.py = 0.2f; d.pz = 0.4f;
+    d.dx = -1; d.dy = 0.3f; d.dz = -1.5f;
+    d.colour[0] = d.colour[1] = d.colour[2] = d.colour[3] = 255;
+    d.low[0] = d.low[1] = d.low[2] = 0;
+    d.high[0] = d.high[1] = d.high[2] = 255;
+    const char *op = strstr(line, "op=");
+    if (!op) return -1;
+    if (!strncmp(op + 3, "flat", 4)) d.op = OKTG_FLAT;
+    else if (!strncmp(op + 3, "gradient", 8)) d.op = OKTG_GRADIENT;
+    else if (!strncmp(op + 3, "noise", 5)) d.op = OKTG_NOISE;
+    else if (!strncmp(op + 3, "cells", 5)) d.op = OKTG_CELLS;
+    else if (!strncmp(op + 3, "glyph", 5)) d.op = OKTG_GLYPH;
+    else if (!strncmp(op + 3, "transform", 9)) d.op = OKTG_TRANSFORM;
+    else if (!strncmp(op + 3, "tile", 4)) d.op = OKTG_TILE;
+    else if (!strncmp(op + 3, "blend", 5)) d.op = OKTG_BLEND;
+    else if (!strncmp(op + 3, "blur", 4)) d.op = OKTG_BLUR;
+    else if (!strncmp(op + 3, "distort", 7)) d.op = OKTG_DISTORT;
+    else if (!strncmp(op + 3, "normals", 7)) d.op = OKTG_NORMALS;
+    else if (!strncmp(op + 3, "bump", 4)) d.op = OKTG_BUMP;
+    else if (!strncmp(op + 3, "colourise", 9) || !strncmp(op + 3, "colorize", 8)) d.op = OKTG_COLOURISE;
+    else if (!strncmp(op + 3, "glowrect", 8)) d.op = OKTG_GLOWRECT;
+    else return -1;
+    if (strstr(line, "input=") && parse_key_int(line, "input=", &d.input) != 0) return -1;
+    if (strstr(line, "a=") && parse_key_int(line, "a=", &d.a) != 0) return -1;
+    if (strstr(line, "b=") && parse_key_int(line, "b=", &d.b) != 0) return -1;
+    if (strstr(line, "seed=") && parse_key_int(line, "seed=", &d.seed) != 0) return -1;
+    if (strstr(line, "freq_x=") && parse_key_int(line, "freq_x=", &d.freq_x) != 0) return -1;
+    if (strstr(line, "freq_y=") && parse_key_int(line, "freq_y=", &d.freq_y) != 0) return -1;
+    if (strstr(line, "octaves=") && parse_key_int(line, "octaves=", &d.octaves) != 0) return -1;
+    if (strstr(line, "nx=") && parse_key_int(line, "nx=", &d.nx) != 0) return -1;
+    if (strstr(line, "ny=") && parse_key_int(line, "ny=", &d.ny) != 0) return -1;
+    if (strstr(line, "order=") && parse_key_int(line, "order=", &d.order) != 0) return -1;
+    if (strstr(line, "count=") && parse_key_int(line, "count=", &d.count) != 0) return -1;
+    if (strstr(line, "fadeoff=") && parse_key_float(line, "fadeoff=", &d.fadeoff) != 0) return -1;
+    if (strstr(line, "sx=") && parse_key_float(line, "sx=", &d.sx) != 0) return -1;
+    if (strstr(line, "sy=") && parse_key_float(line, "sy=", &d.sy) != 0) return -1;
+    if (strstr(line, "scale=") && parse_key_float(line, "scale=", &d.sx) != 0) return -1;
+    if (strstr(line, "rotation=") && parse_key_float(line, "rotation=", &d.rotation) != 0) return -1;
+    if (strstr(line, "tx=") && parse_key_float(line, "tx=", &d.tx) != 0) return -1;
+    if (strstr(line, "ty=") && parse_key_float(line, "ty=", &d.ty) != 0) return -1;
+    if (strstr(line, "amount=") && parse_key_float(line, "amount=", &d.amount) != 0) return -1;
+    if (strstr(line, "strength=") && parse_key_float(line, "strength=", &d.strength) != 0) return -1;
+    if (strstr(line, "size_x=") && parse_key_float(line, "size_x=", &d.size_x) != 0) return -1;
+    if (strstr(line, "size_y=") && parse_key_float(line, "size_y=", &d.size_y) != 0) return -1;
+    if (strstr(line, "px=") && parse_key_float(line, "px=", &d.px) != 0) return -1;
+    if (strstr(line, "py=") && parse_key_float(line, "py=", &d.py) != 0) return -1;
+    if (strstr(line, "pz=") && parse_key_float(line, "pz=", &d.pz) != 0) return -1;
+    if (strstr(line, "dx=") && parse_key_float(line, "dx=", &d.dx) != 0) return -1;
+    if (strstr(line, "dy=") && parse_key_float(line, "dy=", &d.dy) != 0) return -1;
+    if (strstr(line, "dz=") && parse_key_float(line, "dz=", &d.dz) != 0) return -1;
+    const char *ch = strstr(line, "char=");
+    if (ch) d.ch = ch[5];
+    if (strstr(line, "low=") && parse_key_rgb(line, "low=", d.low) != 0) return -1;
+    if (strstr(line, "high=") && parse_key_rgb(line, "high=", d.high) != 0) return -1;
+    if (strstr(line, "colour=") || strstr(line, "color=")) {
+        const char *cp = strstr(line, "colour=");
+        if (!cp) cp = strstr(line, "color=");
+        const char *eq = strchr(cp, '=');
+        int r, g, b, a = 255;
+        int n = eq ? sscanf(eq + 1, "%d,%d,%d,%d", &r, &g, &b, &a) : 0;
+        if (n < 3 || r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255 ||
+            a < 0 || a > 255) return -1;
+        d.colour[0] = (unsigned char)r; d.colour[1] = (unsigned char)g;
+        d.colour[2] = (unsigned char)b; d.colour[3] = (unsigned char)a;
+    }
+    const char *mode = strstr(line, "mode=");
+    if (mode) {
+        if (d.op == OKTG_BLEND) {
+            if (!strncmp(mode + 5, "multiply", 8)) d.mode = OKTG_BLEND_MULTIPLY;
+            else if (!strncmp(mode + 5, "add", 3)) d.mode = OKTG_BLEND_ADD;
+            else if (!strncmp(mode + 5, "screen", 6)) d.mode = OKTG_BLEND_SCREEN;
+            else if (!strncmp(mode + 5, "over", 4)) d.mode = OKTG_BLEND_OVER;
+            else return -1;
+        } else if (d.op == OKTG_CELLS) {
+            if (!strncmp(mode + 5, "inner", 5)) d.mode = OKTG_CELL_INNER;
+            else if (!strncmp(mode + 5, "outer", 5)) d.mode = OKTG_CELL_OUTER;
+            else return -1;
+        } else if (d.op == OKTG_NOISE) {
+            d.mode = 0;
+            if (strstr(mode, "bandlimit")) d.mode |= OKTG_NOISE_BANDLIMIT;
+            if (strstr(mode, "abs")) d.mode |= OKTG_NOISE_ABS;
+            if (strstr(mode, "normalize")) d.mode |= OKTG_NOISE_NORMALIZE;
+        } else return -1;
+    }
+    if (d.op == OKTG_GLYPH && (d.ch != 'g' && d.ch != 'R')) return -1;
+    g->node[g->nnode++] = d;
+    return 0;
+}
+
+static int oktg_output_line(SceneConfig *cfg, const char *line) {
+    int id;
+    if (sscanf(line, "oktg_output node=%d", &id) != 1 || cfg->active_oktg < 0 ||
+        cfg->active_oktg >= cfg->noktg) return -1;
+    OktgGraph *g = &cfg->oktg[cfg->active_oktg];
+    if (g->output >= 0 || id < 0 || id >= g->nnode) return -1;
+    g->output = id;
+    return 0;
+}
+
+static int oktg_validate_graphs(const SceneConfig *cfg) {
+    char err[128];
+    for (int i = 0; i < cfg->noktg; i++) {
+        if (oktg_validate(&cfg->oktg[i], err, sizeof err) != 0) {
+            oktg_error(cfg->oktg[i].name, err);
+            return -1;
+        }
+    }
+    return 0;
+}
+
+static TextureGraph *graph_find(SceneConfig *cfg, int id) {
+    for (int i = 0; i < cfg->ngraph; i++) if (cfg->graph[i].id == id) return &cfg->graph[i];
+    return NULL;
+}
+
+static GraphNode *node_find(TextureGraph *g, int id) {
+    for (int i = 0; i < g->nnode; i++) if (g->node[i].id == id) return &g->node[i];
+    return NULL;
+}
+
+static int graph_texture_line(SceneConfig *cfg, const char *line) {
+    int id, size;
+    if (sscanf(line, "texture %d size=%d", &id, &size) != 2 ||
+        id < 0 || id >= MAX_GRAPHS || cfg->ngraph >= MAX_GRAPHS ||
+        size < 64 || size > 256 || graph_find(cfg, id)) return -1;
+    TextureGraph *g = &cfg->graph[cfg->ngraph++];
+    memset(g, 0, sizeof *g);
+    g->id = id; g->size = size; g->output = -1;
+    cfg->active_graph = id;
+    return 0;
+}
+
+static int graph_node_line(SceneConfig *cfg, const char *line) {
+    int id;
+    if (sscanf(line, "node %d", &id) != 1) return -1;
+    TextureGraph *g = graph_find(cfg, cfg->active_graph);
+    if (!g || id < 0 || id >= MAX_NODES || g->nnode >= MAX_NODES || node_find(g, id)) return -1;
+    GraphNode d;
+    memset(&d, 0, sizeof d);
+    d.id = id; d.op = -1; d.input = d.a = d.b = -1;
+    d.sx = 1; d.sy = 1; d.rotation = 0; d.tx = 0; d.ty = 0;
+    d.nx = 1; d.ny = 1; d.amount = 1; d.strength = 0.5f;
+    d.mode = 0; d.dir = 0; d.ch = 'g';
+    const char *op = strstr(line, "op=");
+    if (!op) return -1;
+    if (!strncmp(op+3, "solid", 5)) d.op = GOP_SOLID;
+    else if (!strncmp(op+3, "noise", 5)) d.op = GOP_NOISE;
+    else if (!strncmp(op+3, "gradient", 8)) d.op = GOP_GRADIENT;
+    else if (!strncmp(op+3, "glyph", 5)) d.op = GOP_GLYPH;
+    else if (!strncmp(op+3, "transform", 9)) d.op = GOP_TRANSFORM;
+    else if (!strncmp(op+3, "tile", 4)) d.op = GOP_TILE;
+    else if (!strncmp(op+3, "blend", 5)) d.op = GOP_BLEND;
+    else if (!strncmp(op+3, "colourise", 9) || !strncmp(op+3, "colorize", 8)) d.op = GOP_COLOURISE;
+    else if (!strncmp(op+3, "emboss", 6)) d.op = GOP_EMBOSS;
+    else return -1;
+    if (strstr(line, "input=") && parse_key_int(line, "input=", &d.input) != 0) return -1;
+    if (strstr(line, "a=") && parse_key_int(line, "a=", &d.a) != 0) return -1;
+    if (strstr(line, "b=") && parse_key_int(line, "b=", &d.b) != 0) return -1;
+    if (strstr(line, "sx=") && parse_key_float(line, "sx=", &d.sx) != 0) return -1;
+    if (strstr(line, "sy=") && parse_key_float(line, "sy=", &d.sy) != 0) return -1;
+    if (strstr(line, "rotation=") && parse_key_float(line, "rotation=", &d.rotation) != 0) return -1;
+    if (strstr(line, "tx=") && parse_key_float(line, "tx=", &d.tx) != 0) return -1;
+    if (strstr(line, "ty=") && parse_key_float(line, "ty=", &d.ty) != 0) return -1;
+    if (strstr(line, "scale=") && parse_key_float(line, "scale=", &d.sx) != 0) return -1;
+    if (strstr(line, "nx=") && parse_key_int(line, "nx=", &d.nx) != 0) return -1;
+    if (strstr(line, "ny=") && parse_key_int(line, "ny=", &d.ny) != 0) return -1;
+    if (strstr(line, "amount=") && parse_key_float(line, "amount=", &d.amount) != 0) return -1;
+    if (strstr(line, "strength=") && parse_key_float(line, "strength=", &d.strength) != 0) return -1;
+    if (strstr(line, "seed=") && parse_key_int(line, "seed=", &d.seed) != 0) return -1;
+    if (strstr(line, "frequency=") && parse_key_int(line, "frequency=", &d.frequency) != 0) return -1;
+    const char *ch = strstr(line, "char=");
+    if (ch) d.ch = ch[5];
+    const char *mode = strstr(line, "mode=");
+    if (mode) {
+        if (!strncmp(mode+5, "add", 3)) d.mode = 1;
+        else if (!strncmp(mode+5, "screen", 6)) d.mode = 2;
+        else if (!strncmp(mode+5, "multiply", 8)) d.mode = 0;
+        else return -1;
+    }
+    const char *dir = strstr(line, "dir=");
+    if (dir) {
+        if (dir[4] == 'x') d.dir = 0;
+        else if (dir[4] == 'y') d.dir = 1;
+        else if (dir[4] == 'd') d.dir = 2;
+        else return -1;
+    }
+    if (strstr(line, "colour=") || strstr(line, "color=")) {
+        const char *cp = strstr(line, "colour=");
+        if (!cp) cp = strstr(line, "color=");
+        const char *eq = strchr(cp, '=');
+        int r,g,b,a=255;
+        int n = eq ? sscanf(eq + 1, "%d,%d,%d,%d", &r,&g,&b,&a) : 0;
+        if (n < 3 || r<0||r>255||g<0||g>255||b<0||b>255||a<0||a>255) return -1;
+        d.colour[0]=r; d.colour[1]=g; d.colour[2]=b; d.colour[3]=a;
+    }
+    if (strstr(line, "low=") && parse_key_rgb(line, "low=", d.low) != 0) return -1;
+    if (strstr(line, "high=") && parse_key_rgb(line, "high=", d.high) != 0) return -1;
+    if (d.op == GOP_GLYPH && !glyph_rows(d.ch)) return -1;
+    if (d.op == GOP_NOISE && (d.seed < 0 || d.frequency < 1 || d.frequency > 64)) return -1;
+    if (d.op == GOP_SOLID && d.colour[3] == 0) d.colour[3] = 255;
+    if (d.op == GOP_TRANSFORM && (d.sx == 0 || d.sy == 0 || fabsf(d.sx)>16 || fabsf(d.sy)>16 ||
+        fabsf(d.rotation)>360 || fabsf(d.tx)>256 || fabsf(d.ty)>256)) return -1;
+    if (d.op == GOP_TILE && (d.nx < 1 || d.nx > 64 || d.ny < 1 || d.ny > 64)) return -1;
+    if (d.op == GOP_BLEND && (d.amount < 0 || d.amount > 1)) return -1;
+    if (d.op == GOP_EMBOSS && (d.strength < 0 || d.strength > 2)) return -1;
+    if (d.op == GOP_GRADIENT && d.dir < 0) return -1;
+    g->node[g->nnode++] = d;
+    return 0;
+}
+
+static int graph_output_line(SceneConfig *cfg, const char *line) {
+    int id;
+    if (sscanf(line, "output node=%d", &id) != 1) return -1;
+    TextureGraph *g = graph_find(cfg, cfg->active_graph);
+    if (!g || g->output >= 0 || !node_find(g, id)) return -1;
+    g->output = id;
+    return 0;
+}
+
+static int graph_validate(const SceneConfig *cfg) {
+    for (int gi = 0; gi < cfg->ngraph; gi++) {
+        const TextureGraph *g = &cfg->graph[gi];
+        if (g->size < 64 || g->size > 256 || g->nnode < 1 || g->nnode > MAX_NODES ||
+            g->output < 0 || g->output >= g->nnode) return -1;
+        for (int i = 0; i < g->nnode; i++) {
+            const GraphNode *n = &g->node[i];
+            if (n->id != i) return -1; /* explicit topological order */
+            if (n->op < 0 || n->op > GOP_EMBOSS) return -1;
+            int refs[3] = {n->input, n->a, n->b};
+            for (int k = 0; k < 3; k++) if (refs[k] >= 0 && refs[k] >= i) return -1;
+            if (n->op == GOP_TRANSFORM && n->input < 0) return -1;
+            if (n->op == GOP_TILE && n->input < 0) return -1;
+            if (n->op == GOP_BLEND && (n->a < 0 || n->b < 0)) return -1;
+            if (n->op == GOP_COLOURISE && n->input < 0) return -1;
+            if (n->op == GOP_EMBOSS && n->input < 0) return -1;
+            if (n->op == GOP_GLYPH && !glyph_rows(n->ch)) return -1;
+            if (n->sx == 0 || n->sy == 0 || fabsf(n->sx) > 16 || fabsf(n->sy) > 16 ||
+                fabsf(n->rotation) > 360 || fabsf(n->tx) > 256 || fabsf(n->ty) > 256) return -1;
+            if (n->nx < 1 || n->nx > 64 || n->ny < 1 || n->ny > 64) return -1;
+            if (n->amount < 0 || n->amount > 1 || n->strength < 0 || n->strength > 2) return -1;
+            if (n->op == GOP_NOISE && (n->seed < 0 || n->frequency < 1 || n->frequency > 64)) return -1;
+            if (n->op == GOP_GRADIENT && (n->dir < 0 || n->dir > 2)) return -1;
+        }
+    }
+    return 0;
+}
+
+static int material_parse_line(SceneConfig *cfg, const char *line) {
+    int id;
+    if (sscanf(line, "material %d", &id) != 1 || id < 0 || id >= MAX_MATERIALS ||
+        cfg->nmaterial >= MAX_MATERIALS) return -1;
+    for (int i = 0; i < cfg->nmaterial; i++) if (cfg->material[i].id == id) return -1;
+    MaterialDef d;
+    memset(&d, 0, sizeof d);
+    d.id = id; d.seed = 0; d.grain = 0; d.frequency = 8; d.strength = 0.2f;
+    d.scratches = 0; d.plate = 4; d.seam = 0.08f; d.wear = 0.1f;
+    d.grid = 16; d.density = 0.2f; d.glow = 1.0f;
+    d.graph_id = -1; d.repeat = 4.0f;
+    d.oktg_graph[0] = 0; d.oktg_normal[0] = 0;
+    d.base[0] = 128; d.base[1] = 128; d.base[2] = 128;
+    d.indicator[0] = 0; d.indicator[1] = 220; d.indicator[2] = 180;
+    const char *type = strstr(line, "type=");
+    const char *backend = strstr(line, "backend=");
+    char backend_name[32] = "";
+    int otg = 0;
+    if (backend && parse_key_token(line, "backend=", backend_name, sizeof backend_name) != 0) return -1;
+    if (backend_name[0] && strcmp(backend_name, "gcs5") && strcmp(backend_name, "openktg")) return -1;
+    if (backend_name[0] && !strcmp(backend_name, "openktg")) otg = 1;
+    if (type) {
+        if (!strncmp(type + 5, "brushed-metal", 13)) d.type = MAT_BRUSHED;
+        else if (!strncmp(type + 5, "floor-plate", 11)) d.type = MAT_FLOOR;
+        else if (!strncmp(type + 5, "control-panel", 13)) d.type = MAT_PANEL;
+        else if (!strncmp(type + 5, "graph", 5)) d.type = MAT_GRAPH;
+        else if (!strncmp(type + 5, "openktg", 7)) { d.type = MAT_OKTG; otg = 1; }
+        else return -1;
+    } else if (!otg) return -1;
+    else d.type = MAT_OKTG;
+    if (d.type == MAT_GRAPH && otg) d.type = MAT_OKTG;
+    if (otg && d.type != MAT_OKTG) return -1;
+    if (strstr(line, "seed=") && parse_key_int(line, "seed=", &d.seed) != 0) return -1;
+    if (d.type == MAT_GRAPH || d.type == MAT_OKTG) {
+        if (d.type == MAT_GRAPH) {
+            if (parse_key_int(line, "texture=", &d.graph_id) != 0 ||
+                d.graph_id < 0 || d.graph_id >= MAX_GRAPHS) return -1;
+        } else {
+            if (parse_key_token(line, "graph=", d.oktg_graph, sizeof d.oktg_graph) != 0 ||
+                !valid_graph_name(d.oktg_graph)) return -1;
+            if (strstr(line, "normal=") &&
+                (parse_key_token(line, "normal=", d.oktg_normal, sizeof d.oktg_normal) != 0 ||
+                 !valid_graph_name(d.oktg_normal))) return -1;
+        }
+    } else if (parse_key_rgb(line, "base=", d.base) != 0) return -1;
+    if (strstr(line, "repeat=") && parse_key_float(line, "repeat=", &d.repeat) != 0) return -1;
+    if (d.repeat < 0.05f || d.repeat > 16.0f) return -1;
+    const char *grain = strstr(line, "grain=");
+    if (grain) {
+        if (!strncmp(grain + 6, "horizontal", 10)) d.grain = 0;
+        else if (!strncmp(grain + 6, "vertical", 8)) d.grain = 1;
+        else return -1;
+    }
+    if (strstr(line, "frequency=") && parse_key_int(line, "frequency=", &d.frequency) != 0) return -1;
+    if (strstr(line, "strength=") && parse_key_float(line, "strength=", &d.strength) != 0) return -1;
+    if (strstr(line, "scratches=") && parse_key_int(line, "scratches=", &d.scratches) != 0) return -1;
+    if (strstr(line, "plate=")) {
+        float plate_f;
+        if (parse_key_float(line, "plate=", &plate_f) != 0) return -1;
+        d.plate = plate_f;
+    }
+    if (strstr(line, "seam=") && parse_key_float(line, "seam=", &d.seam) != 0) return -1;
+    if (strstr(line, "wear=") && parse_key_float(line, "wear=", &d.wear) != 0) return -1;
+    if (strstr(line, "grid=") && parse_key_float(line, "grid=", &d.grid) != 0) return -1;
+    if (strstr(line, "density=") && parse_key_float(line, "density=", &d.density) != 0) return -1;
+    if (strstr(line, "glow=") && parse_key_float(line, "glow=", &d.glow) != 0) return -1;
+    if (strstr(line, "indicator=") && parse_key_rgb(line, "indicator=", d.indicator) != 0) return -1;
+    if (d.seed < 0 || d.frequency < 1 || d.frequency > 64 ||
+        d.strength < 0 || d.strength > 1 || d.scratches < 0 || d.scratches > 1 ||
+        d.plate < 1 || d.plate > 64 || d.seam < 0 || d.seam > 0.5f ||
+        d.wear < 0 || d.wear > 1 || d.grid < 2 || d.grid > 64 ||
+        d.density < 0 || d.density > 1 || d.glow < 0 || d.glow > 4) return -1;
+    /* plate is stored as a float but must be integral for deterministic cells. */
+    if (d.type == MAT_FLOOR && (int)d.plate != d.plate) return -1;
+    cfg->material[cfg->nmaterial++] = d;
+    return 0;
+}
+
+static int surface_parse_line(SceneConfig *cfg, const char *line) {
+    int id, slot;
+    char name[24];
+    if (sscanf(line, "surface %23s material=%d", name, &id) != 2) return -1;
+    if (!strcmp(name, "wall")) slot = 0;
+    else if (!strcmp(name, "floor")) slot = 1;
+    else if (!strcmp(name, "ceiling")) slot = 2;
+    else if (!strcmp(name, "door")) slot = 3;
+    else if (!strcmp(name, "bed")) slot = 4;
+    else if (!strcmp(name, "panel")) slot = 5;
+    else return -1;
+    if (cfg->surf_set & (1 << slot)) return -1;
+    cfg->surf_set |= 1 << slot;
+    switch (slot) {
+        case 0: cfg->surf_wall = id; break;
+        case 1: cfg->surf_floor = id; break;
+        case 2: cfg->surf_ceiling = id; break;
+        case 3: cfg->surf_door = id; break;
+        case 4: cfg->surf_bed = id; break;
+        case 5: cfg->surf_panel = id; break;
+    }
+    return 0;
+}
+
+static int material_validate(const SceneConfig *cfg) {
+    if (cfg->nmaterial > MAX_MATERIALS) return -1;
+    int refs[6] = {cfg->surf_wall, cfg->surf_floor, cfg->surf_ceiling,
+                   cfg->surf_door, cfg->surf_bed, cfg->surf_panel};
+    for (int i = 0; i < 6; i++) {
+        if (refs[i] < 0) continue;
+        int found = 0;
+        for (int j = 0; j < cfg->nmaterial; j++) if (cfg->material[j].id == refs[i]) found = 1;
+        if (!found) return -1;
+    }
+    for (int i = 0; i < cfg->nmaterial; i++) {
+        const MaterialDef *d = &cfg->material[i];
+        if (d->type == MAT_GRAPH) {
+            int found = 0;
+            for (int j = 0; j < cfg->ngraph; j++) if (cfg->graph[j].id == d->graph_id) found = 1;
+            if (!found) return -1;
+        } else if (d->type == MAT_OKTG) {
+            if (!oktg_find((SceneConfig *)cfg, d->oktg_graph)) return -1;
+            if (d->oktg_normal[0] && !oktg_find((SceneConfig *)cfg, d->oktg_normal)) return -1;
+        }
+    }
+    if (graph_validate(cfg) != 0) return -1;
+    return oktg_validate_graphs(cfg);
+}
+
+static uint32_t mat_hash32(uint32_t x) {
+    x ^= x >> 16; x *= 0x7feb352dU;
+    x ^= x >> 15; x *= 0x846ca68bU;
+    x ^= x >> 16;
+    return x;
+}
+
+static int mat_clamp(int v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
+
+static uint32_t mat_pixel_hash(const MaterialDef *d, int x, int y) {
+    return mat_hash32((uint32_t)d->seed ^ (uint32_t)(x * 374761393) ^
+                      (uint32_t)(y * 668265263) ^ (uint32_t)(d->type * 2246822519U));
+}
+
+static void material_generate(const MaterialDef *d, Image *img) {
+    img->width = MAT_TEX_SIZE; img->height = MAT_TEX_SIZE;
+    img->mipmaps = 1; img->format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8;
+    img->data = MemAlloc((unsigned int)(MAT_TEX_SIZE * MAT_TEX_SIZE * 4));
+    unsigned char *p = (unsigned char *)img->data;
+    for (int y = 0; y < MAT_TEX_SIZE; y++) {
+        for (int x = 0; x < MAT_TEX_SIZE; x++) {
+            uint32_t h = mat_pixel_hash(d, x, y);
+            int noise = (int)((h >> 24) & 255) - 128;
+            int r = d->base[0], g = d->base[1], b = d->base[2];
+            if (d->type == MAT_BRUSHED) {
+                int along = d->grain ? y : x;
+                int phase = (along * d->frequency) & 255;
+                int tri = phase < 128 ? phase : 255 - phase;
+                int n = (int)((float)noise * d->strength) + (tri - 64) / 3;
+                r += n; g += n; b += n;
+                if (d->scratches && (h % 997) < 3) { r += 35; g += 35; b += 35; }
+            } else if (d->type == MAT_FLOOR) {
+                int plate = (int)d->plate;
+                int fx = x % plate, fy = y % plate;
+                int sw = (int)(d->seam * plate);
+                int seam = fx < sw || fy < sw || fx >= plate - sw || fy >= plate - sw;
+                int cell = (int)(mat_hash32((uint32_t)(x / plate) * 17U +
+                                            (uint32_t)(y / plate) * 31U + (uint32_t)d->seed) & 31) - 16;
+                int n = (int)((float)noise * d->wear) + cell;
+                if (seam) n -= 45;
+                r += n; g += n; b += n;
+            } else {
+                int grid = (int)d->grid;
+                int gx = x % grid, gy = y % grid;
+                int line = gx == 0 || gy == 0;
+                int level = (int)((mat_hash32((uint32_t)(x / grid) * 73U +
+                                              (uint32_t)(y / grid) * 151U + (uint32_t)d->seed) & 255));
+                int on = level < (int)(d->density * 255.0f) &&
+                         gx > 1 && gy > 1 && gx < grid - 1 && gy < grid - 1;
+                if (line) { r -= 10; g -= 10; b -= 10; }
+                if (on) {
+                    r = mat_clamp((int)(d->indicator[0] * d->glow));
+                    g = mat_clamp((int)(d->indicator[1] * d->glow));
+                    b = mat_clamp((int)(d->indicator[2] * d->glow));
+                } else {
+                    int n = (int)((float)noise * 0.12f);
+                    r += n; g += n; b += n;
+                }
+            }
+            p[(y * MAT_TEX_SIZE + x) * 4 + 0] = (unsigned char)mat_clamp(r);
+            p[(y * MAT_TEX_SIZE + x) * 4 + 1] = (unsigned char)mat_clamp(g);
+            p[(y * MAT_TEX_SIZE + x) * 4 + 2] = (unsigned char)mat_clamp(b);
+            p[(y * MAT_TEX_SIZE + x) * 4 + 3] = 255;
+        }
+    }
+}
+
+static int material_def_equal(const MaterialDef *a, const MaterialDef *b) {
+    MaterialDef aa = *a, bb = *b;
+    aa.id = bb.id = 0; /* recipe identity does not include instance ID */
+    return memcmp(&aa, &bb, sizeof aa) == 0;
+}
+
+static unsigned char *graph_px(Image *im, int x, int y) {
+    return (unsigned char *)im->data + (y * im->width + x) * 4;
+}
+
+static uint32_t graph_fnv(const Image *im) {
+    uint32_t h = 2166136261U;
+    const unsigned char *p = (const unsigned char *)im->data;
+    int n = im->width * im->height * 4;
+    for (int i = 0; i < n; i++) { h ^= p[i]; h *= 16777619U; }
+    return h;
+}
+
+static int graph_generate(const TextureGraph *g, Image *out) {
+    Image img[MAX_NODES];
+    memset(img, 0, sizeof img);
+    int size = g->size;
+    for (int ni = 0; ni < g->nnode; ni++) {
+        const GraphNode *n = &g->node[ni];
+        Image *o = &img[ni];
+        o->width = size; o->height = size; o->mipmaps = 1;
+        o->format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8;
+        o->data = MemAlloc((unsigned int)(size * size * 4));
+        unsigned char *p = (unsigned char *)o->data;
+        for (int y = 0; y < size; y++) {
+            for (int x = 0; x < size; x++) {
+                int r=0, gg=0, b=0, a=255;
+                if (n->op == GOP_SOLID) {
+                    r=n->colour[0]; gg=n->colour[1]; b=n->colour[2]; a=n->colour[3];
+                } else if (n->op == GOP_NOISE) {
+                    int f = n->frequency < 1 ? 1 : n->frequency;
+                    uint32_t h = mat_hash32((uint32_t)n->seed ^ (uint32_t)((x/f)*374761393) ^ (uint32_t)((y/f)*668265263));
+                    r=gg=b=(int)(h & 255);
+                } else if (n->op == GOP_GRADIENT) {
+                    int v = n->dir == 0 ? (size > 1 ? x * 255 / (size - 1) : 0) :
+                            (n->dir == 1 ? (size > 1 ? y * 255 / (size - 1) : 0) :
+                             (size > 1 ? (x + y) * 255 / (2 * (size - 1)) : 0));
+                    r=gg=b=v;
+                } else if (n->op == GOP_GLYPH) {
+                    const unsigned char *rows = glyph_rows(n->ch);
+                    int scale = (int)(n->sx < 1 ? 1 : n->sx);
+                    int gw = 8 * scale, ox = (size - gw) / 2, oy = (size - gw) / 2;
+                    int gx = x - ox, gy = y - oy;
+                    if (rows && gx >= 0 && gy >= 0 && gx < gw && gy < gw &&
+                        (rows[gy / scale] & (1 << (7 - (gx / scale))))) r=gg=b=255;
+                } else if (n->op == GOP_TRANSFORM || n->op == GOP_TILE ||
+                           n->op == GOP_BLEND || n->op == GOP_COLOURISE || n->op == GOP_EMBOSS) {
+                    Image *in = (n->input >= 0 && n->input < ni) ? &img[n->input] : NULL;
+                    if (n->op == GOP_TRANSFORM && in) {
+                        float c = size * 0.5f;
+                        float dx = x - c - n->tx, dy = y - c - n->ty;
+                        float rad = -n->rotation * 0.01745329252f;
+                        float rx = dx * cosf(rad) - dy * sinf(rad);
+                        float ry = dx * sinf(rad) + dy * cosf(rad);
+                        int sx = (int)(c + rx / n->sx + 0.5f);
+                        int sy = (int)(c + ry / n->sy + 0.5f);
+                        if (sx >= 0 && sy >= 0 && sx < size && sy < size) {
+                            unsigned char *q = graph_px(in, sx, sy);
+                            r=q[0]; gg=q[1]; b=q[2]; a=q[3];
+                        }
+                    } else if (n->op == GOP_TILE && in) {
+                        int sx = (x * n->nx) % size;
+                        int sy = (y * n->ny) % size;
+                        unsigned char *q = graph_px(in, sx, sy);
+                        r=q[0]; gg=q[1]; b=q[2]; a=q[3];
+                    } else if (n->op == GOP_BLEND) {
+                        Image *ia = (n->a >= 0 && n->a < ni) ? &img[n->a] : NULL;
+                        Image *ib = (n->b >= 0 && n->b < ni) ? &img[n->b] : NULL;
+                        if (ia && ib) {
+                            unsigned char *pa = graph_px(ia, x, y), *pb = graph_px(ib, x, y);
+                            int a0 = ia->width == size ? pa[0] : 0;
+                            int b0 = ib->width == size ? pb[0] : 0;
+                            int v = n->mode == 0 ? (a0 * b0 / 255) :
+                                    (n->mode == 1 ? (a0 + b0) : 255 - ((255 - a0) * (255 - b0) / 255));
+                            v = (int)(a0 * (1.0f - n->amount) + v * n->amount);
+                            r=gg=b= v < 0 ? 0 : (v > 255 ? 255 : v); a = pa[3];
+                        }
+                    } else if (n->op == GOP_COLOURISE && in) {
+                        unsigned char *q = graph_px(in, x, y);
+                        int v = (q[0] + q[1] + q[2]) / 3;
+                        r = n->low[0] + (n->high[0] - n->low[0]) * v / 255;
+                        gg = n->low[1] + (n->high[1] - n->low[1]) * v / 255;
+                        b = n->low[2] + (n->high[2] - n->low[2]) * v / 255;
+                        a = q[3];
+                    } else if (n->op == GOP_EMBOSS && in) {
+                        unsigned char *q = graph_px(in, x, y);
+                        int dx = n->dir == 0 || n->dir == 2 ? 1 : 0;
+                        int dy = n->dir == 1 || n->dir == 2 ? 1 : 0;
+                        int nx = x + dx < size ? x + dx : x;
+                        int ny = y + dy < size ? y + dy : y;
+                        unsigned char *qn = graph_px(in, nx, ny);
+                        int v = q[0] + (int)((q[0] - qn[0]) * n->strength);
+                        r=gg=b = v < 0 ? 0 : (v > 255 ? 255 : v); a = q[3];
+                    }
+                }
+                p[(y * size + x) * 4 + 0] = (unsigned char)mat_clamp(r);
+                p[(y * size + x) * 4 + 1] = (unsigned char)mat_clamp(gg);
+                p[(y * size + x) * 4 + 2] = (unsigned char)mat_clamp(b);
+                p[(y * size + x) * 4 + 3] = (unsigned char)mat_clamp(a);
+            }
+        }
+    }
+    if (g->output < 0 || g->output >= g->nnode) return -1;
+    *out = img[g->output];
+    for (int i = 0; i < g->nnode; i++) {
+        if (i != g->output && img[i].data) UnloadImage(img[i]);
+    }
+    return 0;
+}
+
+static int graph_def_equal(const TextureGraph *a, const TextureGraph *b) {
+    TextureGraph aa = *a, bb = *b;
+    aa.id = bb.id = 0; /* graph identity does not include texture instance ID */
+    return memcmp(&aa, &bb, sizeof aa) == 0;
+}
+
+static void graph_cleanup(void) {
+    for (int i = 0; i < graph_cache_n; i++) {
+        if (graph_cache[i].uploaded) UnloadTexture(graph_cache[i].texture);
+        if (graph_cache[i].image.data) UnloadImage(graph_cache[i].image);
+    }
+    memset(graph_cache, 0, sizeof graph_cache);
+    graph_cache_n = 0;
+    for (int i = 0; i < MAX_GRAPHS; i++) graph_slot[i] = -1;
+}
+
+static int graph_prepare(const SceneConfig *cfg) {
+    int64_t t0 = now_ns();
+    last_graph_gen_ms = 0;
+    graph_cleanup();
+    for (int i = 0; i < cfg->ngraph; i++) {
+        const TextureGraph *g = &cfg->graph[i];
+        int slot = -1;
+        for (int j = 0; j < graph_cache_n; j++)
+            if (graph_def_equal(g, &graph_cache[j].def)) { slot = j; graph_hits++; break; }
+        if (slot < 0) {
+            if (graph_cache_n >= MAT_CACHE_MAX) return -1;
+            slot = graph_cache_n++;
+            graph_misses++;
+            graph_cache[slot].used = 1;
+            graph_cache[slot].def = *g;
+            int64_t g0 = now_ns();
+            if (graph_generate(g, &graph_cache[slot].image) != 0) return -1;
+            last_graph_gen_ms += (double)(now_ns() - g0) / 1e6;
+            graph_cache[slot].cpu_bytes = g->size * g->size * 4;
+            graph_cache[slot].hash = graph_fnv(&graph_cache[slot].image);
+        }
+        if (g->id >= 0 && g->id < MAX_GRAPHS) graph_slot[g->id] = slot;
+    }
+    last_graph_prepare_ms = (double)(now_ns() - t0) / 1e6;
+    return 0;
+}
+
+static int graph_upload_all(void) {
+    for (int i = 0; i < graph_cache_n; i++) {
+        if (!graph_cache[i].uploaded) {
+            graph_cache[i].texture = LoadTextureFromImage(graph_cache[i].image);
+            if (graph_cache[i].texture.id == 0) return -1;
+            SetTextureWrap(graph_cache[i].texture, TEXTURE_WRAP_REPEAT);
+            GenTextureMipmaps(&graph_cache[i].texture);
+            SetTextureFilter(graph_cache[i].texture, TEXTURE_FILTER_TRILINEAR);
+            graph_cache[i].uploaded = 1;
+        }
+    }
+    return 0;
+}
+
+static int oktg_def_equal(const OktgGraph *a, const OktgGraph *b) {
+    OktgGraph aa = *a, bb = *b;
+    memset(aa.name, 0, sizeof aa.name);
+    memset(bb.name, 0, sizeof bb.name);
+    return memcmp(&aa, &bb, sizeof aa) == 0;
+}
+
+static void oktg_cleanup(void) {
+    for (int i = 0; i < oktg_cache_n; i++) {
+        if (oktg_cache[i].uploaded) UnloadTexture(oktg_cache[i].texture);
+        if (oktg_cache[i].image.data) UnloadImage(oktg_cache[i].image);
+    }
+    memset(oktg_cache, 0, sizeof oktg_cache);
+    oktg_cache_n = 0;
+    oktg_hits = oktg_misses = 0;
+    for (int i = 0; i < OKTG_MAX_GRAPHS; i++) oktg_graph_slot[i] = -1;
+    last_oktg_prepare_ms = last_oktg_gen_ms = 0;
+    oktg_peak_bytes = oktg_scratch_bytes = 0;
+    for (int i = 0; i < MAX_MATERIALS; i++) { mat_oktg_slot[i] = -1; mat_oktg_normal_slot[i] = -1; }
+}
+
+static int oktg_prepare(const SceneConfig *cfg) {
+    int64_t t0 = now_ns();
+    last_oktg_gen_ms = 0;
+    oktg_cleanup();
+    for (int i = 0; i < cfg->noktg; i++) {
+        const OktgGraph *g = &cfg->oktg[i];
+        int slot = -1;
+        for (int j = 0; j < oktg_cache_n; j++)
+            if (oktg_def_equal(g, &oktg_cache[j].def)) { slot = j; oktg_hits++; break; }
+        if (slot < 0) {
+            if (oktg_cache_n >= (int)(sizeof oktg_cache / sizeof oktg_cache[0])) return -1;
+            slot = oktg_cache_n++;
+            oktg_misses++;
+            oktg_cache[slot].used = 1;
+            oktg_cache[slot].def = *g;
+            size_t bytes = (size_t)OKTG_TEX_SIZE * OKTG_TEX_SIZE * 4u;
+            if (bytes > OKTG_MAX_FINAL_BYTES || (size_t)(oktg_cache_n) * bytes > OKTG_MAX_FINAL_BYTES) {
+                fprintf(stderr, "openktg: final texture memory budget exceeded\n");
+                return -1;
+            }
+            oktg_cache[slot].image.width = OKTG_TEX_SIZE;
+            oktg_cache[slot].image.height = OKTG_TEX_SIZE;
+            oktg_cache[slot].image.mipmaps = 1;
+            oktg_cache[slot].image.format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8;
+            oktg_cache[slot].image.data = MemAlloc((unsigned int)bytes);
+            if (!oktg_cache[slot].image.data) return -1;
+            char err[128] = "";
+            int peak = 0, scratch = 0;
+            int64_t g0 = now_ns();
+            if (oktg_generate(g, (unsigned char *)oktg_cache[slot].image.data,
+                              &oktg_cache[slot].hash, err, sizeof err, &peak, &scratch) != 0) {
+                oktg_error(g->name, err[0] ? err : "generation failed");
+                return -1;
+            }
+            last_oktg_gen_ms += (double)(now_ns() - g0) / 1e6;
+            oktg_cache[slot].cpu_bytes = (int)bytes;
+            oktg_cache[slot].peak_bytes = peak;
+            oktg_cache[slot].scratch_bytes = scratch;
+            if (peak > oktg_peak_bytes) oktg_peak_bytes = peak;
+            if (scratch > oktg_scratch_bytes) oktg_scratch_bytes = scratch;
+        }
+        if (i >= 0 && i < OKTG_MAX_GRAPHS) oktg_graph_slot[i] = slot;
+    }
+    last_oktg_prepare_ms = (double)(now_ns() - t0) / 1e6;
+    return 0;
+}
+
+static int oktg_upload_all(void) {
+    for (int i = 0; i < oktg_cache_n; i++) {
+        if (!oktg_cache[i].uploaded) {
+            oktg_cache[i].texture = LoadTextureFromImage(oktg_cache[i].image);
+            if (oktg_cache[i].texture.id == 0) return -1;
+            SetTextureWrap(oktg_cache[i].texture, TEXTURE_WRAP_REPEAT);
+            GenTextureMipmaps(&oktg_cache[i].texture);
+            SetTextureFilter(oktg_cache[i].texture, TEXTURE_FILTER_TRILINEAR);
+            oktg_cache[i].uploaded = 1;
+        }
+    }
+    return 0;
+}
+
+static int oktg_find_slot(const SceneConfig *cfg, const char *name) {
+    for (int i = 0; i < cfg->noktg; i++)
+        if (!strcmp(cfg->oktg[i].name, name))
+            return (i < OKTG_MAX_GRAPHS) ? oktg_graph_slot[i] : -1;
+    return -1;
+}
+
+static void material_cleanup(void) {
+    graph_cleanup();
+    oktg_cleanup();
+    if (mat_unit_cube_ready) { UnloadMesh(mat_unit_cube); mat_unit_cube_ready = 0; }
+    for (int i = 0; i < mat_cache_n; i++) {
+        if (mat_cache[i].uploaded) UnloadTexture(mat_cache[i].texture);
+        if (mat_cache[i].image.data) UnloadImage(mat_cache[i].image);
+    }
+    memset(mat_cache, 0, sizeof mat_cache);
+    mat_cache_n = 0;
+    for (int i = 0; i < MAX_MATERIALS; i++) { mat_slot[i] = -1; mat_graph_slot[i] = -1; }
+    active_surf_wall = active_surf_floor = active_surf_ceiling = -1;
+    active_surf_door = active_surf_bed = active_surf_panel = -1;
+    active_rep_wall = active_rep_floor = active_rep_ceiling = active_rep_door = active_rep_bed = active_rep_panel = 4.0f;
+}
+
+static int material_prepare(const SceneConfig *cfg) {
+    int64_t tstart = now_ns();
+    last_material_gen_ms = 0;
+    material_cleanup();
+    if (graph_prepare(cfg) != 0) return -1;
+    if (oktg_prepare(cfg) != 0) { material_cleanup(); return -1; }
+    for (int i = 0; i < MAX_MATERIALS; i++) {
+        mat_slot[i] = -1; mat_graph_slot[i] = -1;
+        mat_oktg_slot[i] = -1; mat_oktg_normal_slot[i] = -1;
+    }
+    active_surf_wall = cfg->surf_wall; active_surf_floor = cfg->surf_floor;
+    active_surf_ceiling = cfg->surf_ceiling; active_surf_door = cfg->surf_door;
+    active_surf_bed = cfg->surf_bed; active_surf_panel = cfg->surf_panel;
+    active_rep_wall = active_rep_floor = active_rep_ceiling = active_rep_door = active_rep_bed = active_rep_panel = 4.0f;
+    for (int i = 0; i < cfg->nmaterial; i++) {
+        const MaterialDef *d = &cfg->material[i];
+        if (d->id < 0 || d->id >= MAX_MATERIALS) continue;
+        mat_repeat[d->id] = d->repeat;
+        if (d->id == cfg->surf_wall) active_rep_wall = d->repeat;
+        if (d->id == cfg->surf_floor) active_rep_floor = d->repeat;
+        if (d->id == cfg->surf_ceiling) active_rep_ceiling = d->repeat;
+        if (d->id == cfg->surf_door) active_rep_door = d->repeat;
+        if (d->id == cfg->surf_bed) active_rep_bed = d->repeat;
+        if (d->id == cfg->surf_panel) active_rep_panel = d->repeat;
+    }
+    for (int i = 0; i < cfg->nmaterial; i++) {
+        const MaterialDef *d = &cfg->material[i];
+        if (d->type == MAT_GRAPH) {
+            int gs = (d->graph_id >= 0 && d->graph_id < MAX_GRAPHS) ? graph_slot[d->graph_id] : -1;
+            if (gs < 0) return -1;
+            if (d->id >= 0 && d->id < MAX_MATERIALS) mat_graph_slot[d->id] = gs;
+            continue;
+        }
+        if (d->type == MAT_OKTG) {
+            int gs = oktg_find_slot(cfg, d->oktg_graph);
+            if (gs < 0) return -1;
+            if (d->id >= 0 && d->id < MAX_MATERIALS) mat_oktg_slot[d->id] = gs;
+            if (d->oktg_normal[0]) {
+                int ns = oktg_find_slot(cfg, d->oktg_normal);
+                if (ns < 0) return -1;
+                if (d->id >= 0 && d->id < MAX_MATERIALS) mat_oktg_normal_slot[d->id] = ns;
+            }
+            continue;
+        }
+        int slot = -1;
+        for (int j = 0; j < mat_cache_n; j++) {
+            if (material_def_equal(d, &mat_cache[j].def)) { slot = j; mat_hits++; break; }
+        }
+        if (slot < 0) {
+            if (mat_cache_n >= MAT_CACHE_MAX) return -1;
+            slot = mat_cache_n++;
+            mat_misses++;
+            mat_cache[slot].used = 1;
+            mat_cache[slot].def = *d;
+            int64_t g0 = now_ns();
+            material_generate(d, &mat_cache[slot].image);
+            last_material_gen_ms += (double)(now_ns() - g0) / 1e6;
+            mat_cache[slot].cpu_bytes = MAT_TEX_SIZE * MAT_TEX_SIZE * 4;
+            uint32_t hash = 2166136261U;
+            const unsigned char *p = (const unsigned char *)mat_cache[slot].image.data;
+            for (int k = 0; k < mat_cache[slot].cpu_bytes; k++) {
+                hash ^= p[k]; hash *= 16777619U;
+            }
+            mat_cache[slot].hash = hash;
+        }
+        if (d->id >= 0 && d->id < MAX_MATERIALS) mat_slot[d->id] = slot;
+    }
+    last_material_prepare_ms = (double)(now_ns() - tstart) / 1e6;
+    return 0;
+}
+
+static int material_upload_all(void) {
+    if (graph_upload_all() != 0) return -1;
+    if (oktg_upload_all() != 0) return -1;
+    if (!mat_unit_cube_ready) {
+        mat_unit_cube = GenMeshCube(1.0f, 1.0f, 1.0f);
+        UploadMesh(&mat_unit_cube, false);
+        mat_unit_cube_ready = 1;
+    }
+    for (int i = 0; i < mat_cache_n; i++) {
+        if (!mat_cache[i].uploaded) {
+            mat_cache[i].texture = LoadTextureFromImage(mat_cache[i].image);
+            if (mat_cache[i].texture.id == 0) return -1;
+            SetTextureWrap(mat_cache[i].texture, TEXTURE_WRAP_REPEAT);
+            mat_cache[i].uploaded = 1;
+        }
+    }
+    return 0;
+}
+
+static Texture2D *material_texture(int material_id) {
+    if (material_id < 0 || material_id >= MAX_MATERIALS) return NULL;
+    if (mat_oktg_slot[material_id] >= 0) {
+        int os = mat_oktg_slot[material_id];
+        if (os >= oktg_cache_n || !oktg_cache[os].uploaded) return NULL;
+        return &oktg_cache[os].texture;
+    }
+    if (mat_graph_slot[material_id] >= 0) {
+        int gs = mat_graph_slot[material_id];
+        if (gs >= graph_cache_n || !graph_cache[gs].uploaded) return NULL;
+        return &graph_cache[gs].texture;
+    }
+    int slot = mat_slot[material_id];
+    if (slot < 0 || slot >= mat_cache_n || !mat_cache[slot].uploaded) return NULL;
+    return &mat_cache[slot].texture;
+}
+
+static float material_surface_repeat(int which) {
+    switch (which) {
+        case 0: return active_rep_wall;
+        case 1: return active_rep_floor;
+        case 2: return active_rep_ceiling;
+        case 3: return active_rep_door;
+        case 4: return active_rep_bed;
+        case 5: return active_rep_panel;
+    }
+    return 4.0f;
+}
+
+static Texture2D *material_surface_texture(int which) {
+    int id = -1;
+    switch (which) {
+        case 0: id = active_surf_wall; break;
+        case 1: id = active_surf_floor; break;
+        case 2: id = active_surf_ceiling; break;
+        case 3: id = active_surf_door; break;
+        case 4: id = active_surf_bed; break;
+        case 5: id = active_surf_panel; break;
+    }
+    return material_texture(id);
+}
+
+static int scene_parse(const char *path, SceneConfig *cfg) {
+    memset(cfg, 0, sizeof *cfg);
+    cfg->surf_wall = cfg->surf_floor = cfg->surf_ceiling = -1;
+    cfg->surf_door = cfg->surf_bed = cfg->surf_panel = -1;
+    cfg->active_graph = -1;
+    cfg->active_oktg = -1;
+    cfg->spawn_x = 0; cfg->spawn_y = 1.7f; cfg->spawn_z = 0; cfg->spawn_yaw = 0;
+    cfg->corridor_w = 0; cfg->corridor_d = 0;
+    FILE *f = fopen(path, "r");
+    if (!f) return -1;
+    char line[256];
+    while (fgets(line, sizeof line, f)) {
+        char *p = line;
+        while (*p && isspace((unsigned char)*p)) p++;
+        if (!*p || *p == '#') continue;
+        char a[64], b[64], host[64];
+        int id, rot, init;
+        float x, y, z, w, d, h, width;
+        if (sscanf(p, "scene %63s", a) == 1) {
+            snprintf(cfg->id, sizeof cfg->id, "%s", a);
+            continue;
+        }
+        if (!strncmp(p, "texture ", 8)) {
+            if (graph_texture_line(cfg, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "openktg ", 8)) {
+            if (oktg_graph_line(cfg, p) != 0) { fprintf(stderr, "parse fail graph: %s", p); fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "oktg_node ", 10)) {
+            if (oktg_node_line(cfg, p) != 0) { fprintf(stderr, "parse fail node: %s", p); fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "oktg_output ", 11)) {
+            if (oktg_output_line(cfg, p) != 0) { fprintf(stderr, "parse fail output: %s", p); fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "node ", 5)) {
+            if (graph_node_line(cfg, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "output ", 7)) {
+            if (graph_output_line(cfg, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "material ", 9)) {
+            if (material_parse_line(cfg, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "surface ", 8)) {
+            if (surface_parse_line(cfg, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (sscanf(p, "room width=%f depth=%f height=%f", &w, &d, &h) == 3) {
+            cfg->room_w = w; cfg->room_d = d; cfg->room_h = h;
+            continue;
+        }
+        if (sscanf(p, "spawn x=%f y=%f z=%f yaw=%d", &x, &y, &z, &rot) == 4) {
+            cfg->spawn_x = x; cfg->spawn_y = y; cfg->spawn_z = z; cfg->spawn_yaw = rot;
+            continue;
+        }
+        if (sscanf(p, "corridor width=%f depth=%f", &w, &d) == 2) {
+            cfg->corridor_w = w; cfg->corridor_d = d;
+            continue;
+        }
+        if (sscanf(p, "component %15s %d host=%63s init=%d",
+                   a, &id, host, &init) == 4) {
+            int type = scene_type(a);
+            if (type < 0 || id < 0 || id >= (type == 0 ? DOOR_COUNT : (type == 1 ? SWITCH_COUNT : LIGHT_COUNT)) ||
+                (init != 0 && init != 1) || cfg->ncomp >= SCENE_MAX_COMP ||
+                scene_find(cfg, type, id)) { fclose(f); return -1; }
+            SceneComponent *c = &cfg->comp[cfg->ncomp++];
+            c->type = type; c->id = id; c->init = init;
+            snprintf(c->host, sizeof c->host, "%s", host);
+            continue;
+        }
+        if (sscanf(p, "place %15s %d x=%f y=%f z=%f rotation=%d width=%f",
+                   a, &id, &x, &y, &z, &rot, &width) == 7) {
+            int type = scene_type(a);
+            SceneComponent *c = (type >= 0) ? scene_find(cfg, type, id) : NULL;
+            if (!c || c->placed) { fclose(f); return -1; }
+            c->placed = 1; c->x = x; c->y = y; c->z = z;
+            c->rot = rot; c->width = width;
+            continue;
+        }
+        if (sscanf(p, "prop bed %d x=%f y=%f z=%f rotation=%d",
+                   &id, &x, &y, &z, &rot) == 5) {
+            if (id < 0 || id >= SCENE_MAX_PROPS || cfg->nbeds >= SCENE_MAX_PROPS ||
+                (rot != 0 && rot != 180)) { fclose(f); return -1; }
+            cfg->bed[cfg->nbeds].x = x;
+            cfg->bed[cfg->nbeds].z = z;
+            cfg->bed[cfg->nbeds].rot = rot;
+            cfg->bed[cfg->nbeds].room = 0;
+            cfg->nbeds++;
+            continue;
+        }
+        if (sscanf(p, "link switch %d light %d", &id, &rot) == 2) {
+            if (id < 0 || id >= SWITCH_COUNT || rot < 0 || rot >= LIGHT_COUNT ||
+                cfg->nlink >= SCENE_MAX_LINKS) { fclose(f); return -1; }
+            for (int i = 0; i < cfg->nlink; i++)
+                if (cfg->link[i].light_id == rot) { fclose(f); return -1; }
+            cfg->link[cfg->nlink].switch_id = id;
+            cfg->link[cfg->nlink].light_id = rot;
+            cfg->nlink++;
+            continue;
+        }
+        fclose(f);
+        return -1;
+    }
+    fclose(f);
+    if (!cfg->id[0] || cfg->room_w <= 1 || cfg->room_d <= 1 || cfg->room_h <= 1) return -1;
+    if (cfg->spawn_x < -cfg->room_w * 0.5f || cfg->spawn_x > cfg->room_w * 0.5f ||
+        cfg->spawn_z < -cfg->room_d * 0.5f || cfg->spawn_z > cfg->room_d * 0.5f ||
+        cfg->spawn_y < 0 || cfg->spawn_y > cfg->room_h) return -1;
+
+    int maxid = -1;
+    for (int i = 0; i < cfg->ncomp; i++) if (cfg->comp[i].type == 0 && cfg->comp[i].id > maxid) maxid = cfg->comp[i].id;
+    if (maxid < 0) return -1;
+    cfg->door_count = maxid + 1;
+    for (int i = 0; i < cfg->door_count; i++) if (!scene_find(cfg, 0, i)) return -1;
+    maxid = -1;
+    for (int i = 0; i < cfg->ncomp; i++) if (cfg->comp[i].type == 1 && cfg->comp[i].id > maxid) maxid = cfg->comp[i].id;
+    if (maxid < 0) return -1;
+    cfg->switch_count = maxid + 1;
+    for (int i = 0; i < cfg->switch_count; i++) if (!scene_find(cfg, 1, i)) return -1;
+    maxid = -1;
+    for (int i = 0; i < cfg->ncomp; i++) if (cfg->comp[i].type == 2 && cfg->comp[i].id > maxid) maxid = cfg->comp[i].id;
+    if (maxid < 0) return -1;
+    cfg->light_count = maxid + 1;
+    for (int i = 0; i < cfg->light_count; i++) if (!scene_find(cfg, 2, i)) return -1;
+
+    SceneComponent *d0 = scene_find(cfg, 0, 0);
+    if (!d0 || !d0->placed || d0->rot != 0 || d0->width <= 0.2f) return -1;
+    if (fabsf(d0->z - (-cfg->room_d * 0.5f)) > 0.02f) return -1;
+    if (fabsf(d0->x) + d0->width * 0.5f > cfg->room_w * 0.5f) return -1;
+    if (strcmp(d0->host, "door.0")) return -1;
+    for (int i = 1; i < cfg->door_count; i++) {
+        SceneComponent *c = scene_find(cfg, 0, i);
+        if (strcmp(c->host, "none")) return -1;
+        if (c->placed &&
+            (c->rot != 0 || c->width <= 0.2f ||
+             fabsf(c->z - (-cfg->room_d * 0.5f)) > 0.02f ||
+             fabsf(c->x) + c->width * 0.5f > cfg->room_w * 0.5f)) return -1;
+    }
+    for (int i = 0; i < cfg->switch_count; i++) {
+        SceneComponent *c = scene_find(cfg, 1, i);
+        if (!strcmp(c->host, "none")) { if (c->placed) return -1; }
+        else {
+            char want[16]; snprintf(want, sizeof want, "switch.%d", i);
+            if (strcmp(c->host, want) || !c->placed || c->rot < 0 || c->rot % 90) return -1;
+        }
+        if (c->placed && (c->x < -cfg->room_w*0.5f || c->x > cfg->room_w*0.5f ||
+                          c->z < -cfg->room_d*0.5f || c->z > cfg->room_d*0.5f ||
+                          c->y < 0 || c->y > cfg->room_h)) return -1;
+    }
+    for (int i = 0; i < cfg->light_count; i++) {
+        SceneComponent *c = scene_find(cfg, 2, i);
+        char want[16]; snprintf(want, sizeof want, "light.%d", i);
+        if (strcmp(c->host, want) || !c->placed || c->rot < 0 || c->rot % 90) return -1;
+        if (c->x < -cfg->room_w*0.5f || c->x > cfg->room_w*0.5f ||
+            c->z < -cfg->room_d*0.5f || c->z > cfg->room_d*0.5f ||
+            c->y < 0 || c->y > cfg->room_h) return -1;
+    }
+    for (int i = 0; i < cfg->nbeds; i++)
+        if (fabsf(cfg->bed[i].x) > cfg->room_w*0.5f || fabsf(cfg->bed[i].z) > cfg->room_d*0.5f) return -1;
+    if (cfg->corridor_d > 0) {
+        if (cfg->corridor_w <= 0 || cfg->corridor_w > d0->width) return -1;
+    } else {
+        cfg->corridor_w = 0;
+    }
+    for (int i = 0; i < cfg->nlink; i++)
+        if (cfg->link[i].switch_id >= cfg->switch_count ||
+            cfg->link[i].light_id >= cfg->light_count) return -1;
+    if (material_validate(cfg) != 0) return -1;
+    return 0;
+}
+
+static const char *graph_op_name(int op) {
+    static const char *names[] = {"solid","noise","gradient","glyph","transform","tile","blend","colourise","emboss"};
+    return (op >= 0 && op < 9) ? names[op] : "unknown";
+}
+
+static const char *oktg_op_name(int op) {
+    static const char *names[] = {"flat","gradient","noise","cells","glyph","transform",
+                                  "tile","blend","blur","distort","normals","bump","colourise","glowrect"};
+    return (op >= 0 && op < 14) ? names[op] : "unknown";
+}
+
+static void oktg_save_lines(FILE *f, const SceneConfig *cfg) {
+    for (int gi = 0; gi < cfg->noktg; gi++) {
+        const OktgGraph *g = &cfg->oktg[gi];
+        fprintf(f, "openktg %s size=%d\n", g->name, g->size);
+        for (int i = 0; i < g->nnode; i++) {
+            const OktgNode *n = &g->node[i];
+            fprintf(f, "oktg_node %d op=%s", n->id, oktg_op_name(n->op));
+            if (n->input >= 0) fprintf(f, " input=%d", n->input);
+            if (n->a >= 0) fprintf(f, " a=%d", n->a);
+            if (n->b >= 0) fprintf(f, " b=%d", n->b);
+            switch (n->op) {
+            case OKTG_FLAT:
+                fprintf(f, " colour=%d,%d,%d,%d", n->colour[0], n->colour[1], n->colour[2], n->colour[3]);
+                break;
+            case OKTG_GRADIENT:
+            case OKTG_COLOURISE:
+                fprintf(f, " low=%d,%d,%d high=%d,%d,%d", n->low[0], n->low[1], n->low[2], n->high[0], n->high[1], n->high[2]);
+                break;
+            case OKTG_NOISE:
+                fprintf(f, " freq_x=%d freq_y=%d octaves=%d fadeoff=%.3f seed=%d mode=%s%s%s",
+                        n->freq_x, n->freq_y, n->octaves, n->fadeoff, n->seed,
+                        (n->mode & OKTG_NOISE_BANDLIMIT) ? "bandlimit" : "white",
+                        (n->mode & OKTG_NOISE_ABS) ? ",abs" : "",
+                        (n->mode & OKTG_NOISE_NORMALIZE) ? ",normalize" : "");
+                fprintf(f, " low=%d,%d,%d high=%d,%d,%d", n->low[0], n->low[1], n->low[2], n->high[0], n->high[1], n->high[2]);
+                break;
+            case OKTG_CELLS:
+                fprintf(f, " count=%d seed=%d mode=%s low=%d,%d,%d high=%d,%d,%d",
+                        n->count, n->seed, n->mode == OKTG_CELL_OUTER ? "outer" : "inner",
+                        n->low[0], n->low[1], n->low[2], n->high[0], n->high[1], n->high[2]);
+                break;
+            case OKTG_GLYPH:
+                fprintf(f, " char=%c scale=%.3f", n->ch, n->sx);
+                break;
+            case OKTG_TRANSFORM:
+                fprintf(f, " sx=%.3f sy=%.3f rotation=%.3f tx=%.3f ty=%.3f",
+                        n->sx, n->sy, n->rotation, n->tx, n->ty);
+                break;
+            case OKTG_TILE:
+                fprintf(f, " nx=%d ny=%d", n->nx, n->ny);
+                break;
+            case OKTG_BLEND:
+                fprintf(f, " mode=%s amount=%.3f",
+                        n->mode == OKTG_BLEND_ADD ? "add" :
+                        (n->mode == OKTG_BLEND_SCREEN ? "screen" :
+                         (n->mode == OKTG_BLEND_OVER ? "over" : "multiply")), n->amount);
+                break;
+            case OKTG_BLUR:
+                fprintf(f, " size_x=%.3f size_y=%.3f order=%d", n->size_x, n->size_y, n->order);
+                break;
+            case OKTG_DISTORT:
+                fprintf(f, " strength=%.3f", n->strength);
+                break;
+            case OKTG_NORMALS:
+                fprintf(f, " strength=%.3f", n->strength);
+                break;
+            case OKTG_BUMP:
+                fprintf(f, " px=%.3f py=%.3f pz=%.3f dx=%.3f dy=%.3f dz=%.3f low=%d,%d,%d high=%d,%d,%d",
+                        n->px, n->py, n->pz, n->dx, n->dy, n->dz,
+                        n->low[0], n->low[1], n->low[2], n->high[0], n->high[1], n->high[2]);
+                break;
+            case OKTG_GLOWRECT:
+                fprintf(f, " nx=%d ny=%d size_x=%.3f size_y=%.3f low=%d,%d,%d high=%d,%d,%d",
+                        n->nx, n->ny, n->size_x, n->size_y,
+                        n->low[0], n->low[1], n->low[2], n->high[0], n->high[1], n->high[2]);
+                break;
+            }
+            fprintf(f, "\n");
+        }
+        if (g->output >= 0) fprintf(f, "oktg_output node=%d\n", g->output);
+    }
+}
+
+static void graph_save_lines(FILE *f, const SceneConfig *cfg) {
+    for (int gi = 0; gi < cfg->ngraph; gi++) {
+        const TextureGraph *g = &cfg->graph[gi];
+        fprintf(f, "texture %d size=%d\n", g->id, g->size);
+        for (int i = 0; i < g->nnode; i++) {
+            const GraphNode *n = &g->node[i];
+            fprintf(f, "node %d op=%s", n->id, graph_op_name(n->op));
+            if (n->input >= 0) fprintf(f, " input=%d", n->input);
+            if (n->a >= 0) fprintf(f, " a=%d", n->a);
+            if (n->b >= 0) fprintf(f, " b=%d", n->b);
+            if (n->op == GOP_SOLID)
+                fprintf(f, " colour=%d,%d,%d,%d", n->colour[0],n->colour[1],n->colour[2],n->colour[3]);
+            if (n->op == GOP_NOISE) fprintf(f, " seed=%d frequency=%d", n->seed,n->frequency);
+            if (n->op == GOP_GRADIENT) fprintf(f, " dir=%s", n->dir==0?"x":(n->dir==1?"y":"diag"));
+            if (n->op == GOP_GLYPH) fprintf(f, " char=%c scale=%.3f", n->ch,n->sx);
+            if (n->op == GOP_TRANSFORM)
+                fprintf(f, " sx=%.3f sy=%.3f rotation=%.3f tx=%.3f ty=%.3f",n->sx,n->sy,n->rotation,n->tx,n->ty);
+            if (n->op == GOP_TILE) fprintf(f, " nx=%d ny=%d", n->nx,n->ny);
+            if (n->op == GOP_BLEND)
+                fprintf(f, " mode=%s amount=%.3f", n->mode==0?"multiply":(n->mode==1?"add":"screen"),n->amount);
+            if (n->op == GOP_COLOURISE)
+                fprintf(f, " low=%d,%d,%d high=%d,%d,%d",n->low[0],n->low[1],n->low[2],n->high[0],n->high[1],n->high[2]);
+            if (n->op == GOP_EMBOSS)
+                fprintf(f, " strength=%.3f dir=%s",n->strength,n->dir==0?"x":(n->dir==1?"y":"diag"));
+            fprintf(f, "\n");
+        }
+        if (g->output >= 0) fprintf(f, "output node=%d\n", g->output);
+    }
+    oktg_save_lines(f, cfg);
+}
+
+static void material_save_lines(FILE *f, const SceneConfig *cfg) {
+    for (int i = 0; i < cfg->nmaterial; i++) {
+        const MaterialDef *d = &cfg->material[i];
+        if (d->type == MAT_GRAPH) {
+            fprintf(f, "material %d type=graph texture=%d repeat=%.3f\n",
+                    d->id, d->graph_id, d->repeat);
+            continue;
+        }
+        if (d->type == MAT_OKTG) {
+            fprintf(f, "material %d type=openktg graph=%s", d->id, d->oktg_graph);
+            if (d->oktg_normal[0]) fprintf(f, " normal=%s", d->oktg_normal);
+            fprintf(f, " repeat=%.3f\n", d->repeat);
+            continue;
+        }
+        const char *type = d->type == MAT_BRUSHED ? "brushed-metal" :
+                           (d->type == MAT_FLOOR ? "floor-plate" : "control-panel");
+        fprintf(f, "material %d type=%s seed=%d base=%d,%d,%d grain=%s frequency=%d strength=%.3f scratches=%d plate=%.3f seam=%.3f wear=%.3f grid=%.3f density=%.3f glow=%.3f indicator=%d,%d,%d repeat=%.3f\n",
+                d->id, type, d->seed, d->base[0], d->base[1], d->base[2],
+                d->grain ? "vertical" : "horizontal", d->frequency, d->strength,
+                d->scratches, d->plate, d->seam, d->wear, d->grid,
+                d->density, d->glow, d->indicator[0], d->indicator[1], d->indicator[2], d->repeat);
+    }
+    static const char *sn[6] = {"wall","floor","ceiling","door","bed","panel"};
+    int ids[6] = {cfg->surf_wall, cfg->surf_floor, cfg->surf_ceiling,
+                  cfg->surf_door, cfg->surf_bed, cfg->surf_panel};
+    for (int i = 0; i < 6; i++) if (ids[i] >= 0)
+        fprintf(f, "surface %s material=%d\n", sn[i], ids[i]);
+}
+
+static int scene_save(const char *path, const SceneConfig *cfg) {
+    FILE *f = fopen(path, "w");
+    if (!f) return -1;
+    fprintf(f, "# GCS-2 scene description\n");
+    fprintf(f, "scene %s\n", cfg->id);
+    fprintf(f, "room width=%.3f depth=%.3f height=%.3f\n", cfg->room_w, cfg->room_d, cfg->room_h);
+    fprintf(f, "spawn x=%.3f y=%.3f z=%.3f yaw=%d\n", cfg->spawn_x, cfg->spawn_y, cfg->spawn_z, cfg->spawn_yaw);
+    if (cfg->corridor_d > 0) fprintf(f, "corridor width=%.3f depth=%.3f\n", cfg->corridor_w, cfg->corridor_d);
+    for (int i = 0; i < cfg->ncomp; i++) {
+        const SceneComponent *c = &cfg->comp[i];
+        const char *type = c->type == 0 ? "door" : (c->type == 1 ? "switch" : "light");
+        fprintf(f, "component %s %d host=%s init=%d\n", type, c->id, c->host, c->init);
+        if (c->placed)
+            fprintf(f, "place %s %d x=%.3f y=%.3f z=%.3f rotation=%d width=%.3f\n",
+                    type, c->id, c->x, c->y, c->z, c->rot, c->width);
+    }
+    for (int i = 0; i < cfg->nbeds; i++)
+        fprintf(f, "prop bed %d x=%.3f y=0.000 z=%.3f rotation=0\n",
+                i, cfg->bed[i].x, cfg->bed[i].z);
+    for (int i = 0; i < cfg->nlink; i++)
+        fprintf(f, "link switch %d light %d\n", cfg->link[i].switch_id, cfg->link[i].light_id);
+    graph_save_lines(f, cfg);
+    material_save_lines(f, cfg);
+    fclose(f);
+    return 0;
+}
+
+static void scene_apply(const SceneConfig *cfg) {
+    room_w = cfg->room_w; room_d = cfg->room_d; room_h = cfg->room_h;
+    corridor_w = cfg->corridor_w; corridor_d = cfg->corridor_d;
+    spawn_x = cfg->spawn_x; spawn_y = cfg->spawn_y; spawn_z = cfg->spawn_z; spawn_yaw = cfg->spawn_yaw;
+    door_count = cfg->door_count; switch_count = cfg->switch_count; light_count = cfg->light_count;
+    SceneComponent *d0 = (SceneComponent *)scene_find((SceneConfig *)cfg, 0, 0);
+    door0.x = d0->x; door0.z = d0->z; door0.w = d0->width;
+    for (int i = 0; i < DOOR_COUNT; i++) {
+        SceneComponent *c = (SceneComponent *)scene_find((SceneConfig *)cfg, 0, i);
+        if (c) { doors[i].x = c->x; doors[i].z = c->z; doors[i].w = c->width; }
+        else { doors[i].x = door0.x; doors[i].z = door0.z; doors[i].w = 0; }
+    }
+    for (int i = 0; i < SWITCH_COUNT; i++) {
+        SceneComponent *c = (SceneComponent *)scene_find((SceneConfig *)cfg, 1, i);
+        switch_visible[i] = c && c->placed;
+        switch_pos_x[i] = c ? c->x : 0; switch_pos_y[i] = c ? c->y : 1.5f; switch_pos_z[i] = c ? c->z : 0;
+        switch_rot[i] = c ? c->rot : 0;
+    }
+    for (int i = 0; i < LIGHT_COUNT; i++) {
+        SceneComponent *c = (SceneComponent *)scene_find((SceneConfig *)cfg, 2, i);
+        light_visible[i] = c && c->placed;
+        light_pos_x[i] = c ? c->x : 0; light_pos_y[i] = c ? c->y : room_h - 0.3f; light_pos_z[i] = c ? c->z : 0;
+        light_rot[i] = c ? c->rot : 0;
+    }
+    bed_count = cfg->nbeds;
+    for (int i = 0; i < bed_count; i++) bed_specs[i] = cfg->bed[i];
+    player.pos = (Vector3){spawn_x, spawn_y, spawn_z};
+    player.yaw = (float)spawn_yaw;
+}
+
+static int scene_inject(const SceneConfig *cfg) {
+    char src[2048];
+    size_t used = 0;
+    used += (size_t)snprintf(src + used, sizeof src - used, "[ host/door-count: %d host/switch-count: %d host/light-count: %d ",
+                             cfg->door_count, cfg->switch_count, cfg->light_count);
+    used += (size_t)snprintf(src + used, sizeof src - used, "host/door-init: [ ");
+    for (int i = 0; i < DOOR_COUNT; i++) {
+        SceneComponent *c = (SceneComponent *)scene_find((SceneConfig *)cfg, 0, i);
+        used += (size_t)snprintf(src + used, sizeof src - used, "%d ", c ? c->init : 0);
+    }
+    used += (size_t)snprintf(src + used, sizeof src - used, "] host/switch-init: [ ");
+    for (int i = 0; i < SWITCH_COUNT; i++) {
+        SceneComponent *c = (SceneComponent *)scene_find((SceneConfig *)cfg, 1, i);
+        used += (size_t)snprintf(src + used, sizeof src - used, "%d ", c ? c->init : 0);
+    }
+    used += (size_t)snprintf(src + used, sizeof src - used, "] host/light-init: [ ");
+    for (int i = 0; i < LIGHT_COUNT; i++) {
+        SceneComponent *c = (SceneComponent *)scene_find((SceneConfig *)cfg, 2, i);
+        used += (size_t)snprintf(src + used, sizeof src - used, "%d ", c ? c->init : 0);
+    }
+    used += (size_t)snprintf(src + used, sizeof src - used, "] host/light-link: [ ");
+    for (int i = 0; i < LIGHT_COUNT; i++) {
+        int link = -1;
+        for (int k = 0; k < cfg->nlink; k++)
+            if (cfg->link[k].light_id == i) link = cfg->link[k].switch_id;
+        used += (size_t)snprintf(src + used, sizeof src - used, "%d ", link);
+    }
+    used += (size_t)snprintf(src + used, sizeof src - used, "] ]");
+    cell b = parse_source(src, "scene configuration");
+    return run_block(b, "scene configuration");
+}
+
+static int multi_is_scene(const char *path) {
+    FILE *f = fopen(path, "r");
+    if (!f) return 0;
+    char line[256];
+    int found = 0;
+    while (fgets(line, sizeof line, f)) {
+        char *p = line;
+        while (*p && isspace((unsigned char)*p)) p++;
+        if (!*p || *p == '#') continue;
+        int id;
+        if (sscanf(p, "room %d", &id) == 1 ||
+            !strncmp(p, "connect ", 8)) { found = 1; break; }
+    }
+    fclose(f);
+    return found;
+}
+
+static int wall_id(const char *w) {
+    if (!strcmp(w, "back")) return 0;
+    if (!strcmp(w, "front")) return 1;
+    if (!strcmp(w, "left")) return 2;
+    if (!strcmp(w, "right")) return 3;
+    return -1;
+}
+
+static int multi_parse(const char *path, MultiScene *m) {
+    memset(m, 0, sizeof *m);
+    m->base.surf_wall = m->base.surf_floor = m->base.surf_ceiling = -1;
+    m->base.surf_door = m->base.surf_bed = m->base.surf_panel = -1;
+    m->base.active_graph = -1;
+    m->base.active_oktg = -1;
+    FILE *f = fopen(path, "r");
+    if (!f) return -1;
+    char line[256];
+    while (fgets(line, sizeof line, f)) {
+        char *p = line;
+        while (*p && isspace((unsigned char)*p)) p++;
+        if (!*p || *p == '#') continue;
+        char a[64], wall_a[16], wall_b[16], host[64];
+        int id, x, y, z, rot, init, room, other, door;
+        float fx, fy, fz, w, d, h;
+        if (sscanf(p, "scene %63s", a) == 1) { snprintf(m->id, sizeof m->id, "%s", a); continue; }
+        if (!strncmp(p, "texture ", 8)) {
+            if (graph_texture_line(&m->base, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "openktg ", 8)) {
+            if (oktg_graph_line(&m->base, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "oktg_node ", 10)) {
+            if (oktg_node_line(&m->base, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "oktg_output ", 11)) {
+            if (oktg_output_line(&m->base, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "node ", 5)) {
+            if (graph_node_line(&m->base, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "output ", 7)) {
+            if (graph_output_line(&m->base, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "material ", 9)) {
+            if (material_parse_line(&m->base, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (!strncmp(p, "surface ", 8)) {
+            if (surface_parse_line(&m->base, p) != 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (sscanf(p, "room %d x=%f z=%f width=%f depth=%f height=%f",
+                   &id, &fx, &fz, &w, &d, &h) == 6) {
+            if (id < 0 || id >= MAX_ROOMS || m->nrooms >= MAX_ROOMS) { fclose(f); return -1; }
+            for (int i = 0; i < m->nrooms; i++) if (m->room[i].id == id) { fclose(f); return -1; }
+            MultiRoom *r = &m->room[m->nrooms++];
+            r->id = id; r->x = fx; r->z = fz; r->w = w; r->d = d; r->h = h;
+            continue;
+        }
+        if (sscanf(p, "connect room=%d wall=%15s to=%d wall=%15s door=%d width=%f",
+                   &room, wall_a, &other, wall_b, &door, &w) == 6) {
+            if (m->nconn >= MAX_CONNECTIONS) { fclose(f); return -1; }
+            MultiConn *c = &m->conn[m->nconn++];
+            c->a = room; c->b = other; c->wa = wall_id(wall_a); c->wb = wall_id(wall_b);
+            c->door = door; c->width = w;
+            if (c->wa < 0 || c->wb < 0) { fclose(f); return -1; }
+            continue;
+        }
+        if (sscanf(p, "spawn room=%d x=%f y=%f z=%f yaw=%d",
+                   &room, &fx, &fy, &fz, &rot) == 5) {
+            m->spawn_room = room; m->spawn_x = fx; m->spawn_y = fy; m->spawn_z = fz; m->spawn_yaw = rot;
+            continue;
+        }
+        if (sscanf(p, "component %15s %d host=%63s init=%d",
+                   a, &id, host, &init) == 4) {
+            int type = scene_type(a);
+            if (type < 0 || id < 0 || id >= (type == 0 ? DOOR_COUNT : (type == 1 ? SWITCH_COUNT : LIGHT_COUNT)) ||
+                (init != 0 && init != 1) || m->base.ncomp >= SCENE_MAX_COMP ||
+                scene_find(&m->base, type, id)) { fclose(f); return -1; }
+            SceneComponent *c = &m->base.comp[m->base.ncomp++];
+            c->type = type; c->id = id; c->init = init;
+            snprintf(c->host, sizeof c->host, "%s", host);
+            continue;
+        }
+        if (sscanf(p, "place %15s %d room=%d x=%f y=%f z=%f rotation=%d width=%f",
+                   a, &id, &room, &fx, &fy, &fz, &rot, &w) == 8) {
+            int type = scene_type(a);
+            SceneComponent *c = (type >= 0) ? scene_find(&m->base, type, id) : NULL;
+            if (!c || c->placed || type == 0) { fclose(f); return -1; }
+            c->placed = 1; c->room = room; c->x = fx; c->y = fy; c->z = fz; c->rot = rot; c->width = w;
+            continue;
+        }
+        if (sscanf(p, "prop bed %d room=%d x=%f y=%f z=%f rotation=%d",
+                   &id, &room, &fx, &fy, &fz, &rot) == 6) {
+            if (id < 0 || id >= SCENE_MAX_PROPS || m->base.nbeds >= SCENE_MAX_PROPS ||
+                (rot != 0 && rot != 180)) { fclose(f); return -1; }
+            m->base.bed[m->base.nbeds].x = fx;
+            m->base.bed[m->base.nbeds].z = fz;
+            m->base.bed[m->base.nbeds].rot = rot;
+            m->base.bed[m->base.nbeds].room = room;
+            m->base.nbeds++;
+            continue;
+        }
+        if (sscanf(p, "link switch %d light %d", &id, &other) == 2) {
+            if (id < 0 || id >= SWITCH_COUNT || other < 0 || other >= LIGHT_COUNT ||
+                m->base.nlink >= SCENE_MAX_LINKS) { fclose(f); return -1; }
+            for (int i = 0; i < m->base.nlink; i++)
+                if (m->base.link[i].light_id == other) { fclose(f); return -1; }
+            m->base.link[m->base.nlink].switch_id = id;
+            m->base.link[m->base.nlink].light_id = other;
+            m->base.nlink++;
+            continue;
+        }
+        fclose(f); return -1;
+    }
+    fclose(f);
+
+    if (!m->id[0] || m->nrooms < 1 || m->nrooms > MAX_ROOMS || m->nconn < 1 ||
+        m->spawn_room < 0 || m->spawn_room >= m->nrooms) return -1;
+    for (int i = 0; i < m->nrooms; i++) {
+        MultiRoom *r = &m->room[i];
+        if (r->id != i || r->w <= 1 || r->d <= 1 || r->h <= 1) return -1;
+        for (int j = 0; j < i; j++) {
+            MultiRoom *q = &m->room[j];
+            if (fabsf(r->x - q->x) < (r->w + q->w) * 0.5f &&
+                fabsf(r->z - q->z) < (r->d + q->d) * 0.5f) return -1;
+        }
+    }
+    for (int i = 0; i < m->base.ncomp; i++) {
+        SceneComponent *c = &m->base.comp[i];
+        if (c->type == 0) {
+            char want[16]; snprintf(want, sizeof want, "door.%d", c->id);
+            if (strcmp(c->host, want) || c->placed) return -1;
+        }
+    }
+    int maxid = -1;
+    for (int i = 0; i < m->base.ncomp; i++) if (m->base.comp[i].type == 0 && m->base.comp[i].id > maxid) maxid = m->base.comp[i].id;
+    if (maxid < 0) return -1;
+    m->base.door_count = maxid + 1;
+    for (int i = 0; i < m->base.door_count; i++) if (!scene_find(&m->base, 0, i)) return -1;
+    maxid = -1;
+    for (int i = 0; i < m->base.ncomp; i++) if (m->base.comp[i].type == 1 && m->base.comp[i].id > maxid) maxid = m->base.comp[i].id;
+    if (maxid < 0) return -1;
+    m->base.switch_count = maxid + 1;
+    for (int i = 0; i < m->base.switch_count; i++) if (!scene_find(&m->base, 1, i)) return -1;
+    maxid = -1;
+    for (int i = 0; i < m->base.ncomp; i++) if (m->base.comp[i].type == 2 && m->base.comp[i].id > maxid) maxid = m->base.comp[i].id;
+    if (maxid < 0) return -1;
+    m->base.light_count = maxid + 1;
+    for (int i = 0; i < m->base.light_count; i++) if (!scene_find(&m->base, 2, i)) return -1;
+    if (m->base.door_count != m->nconn) return -1;
+    if (m->base.switch_count > SWITCH_COUNT || m->base.light_count > LIGHT_COUNT) return -1;
+
+    int used_wall[MAX_ROOMS][4];
+    memset(used_wall, 0, sizeof used_wall);
+    int used_door[DOOR_COUNT];
+    memset(used_door, 0, sizeof used_door);
+    for (int i = 0; i < m->nconn; i++) {
+        MultiConn *c = &m->conn[i];
+        if (c->a < 0 || c->a >= m->nrooms || c->b < 0 || c->b >= m->nrooms || c->a == c->b ||
+            c->door < 0 || c->door >= m->base.door_count || used_door[c->door] ||
+            c->width <= 0.2f) return -1;
+        if (used_wall[c->a][c->wa] || used_wall[c->b][c->wb]) return -1;
+        used_wall[c->a][c->wa] = used_wall[c->b][c->wb] = 1;
+        used_door[c->door] = 1;
+        MultiRoom *ra = &m->room[c->a], *rb = &m->room[c->b];
+        if ((c->wa <= 1) != (c->wb <= 1)) return -1;
+        if (c->wa <= 1) {
+            if (fabsf(ra->x - rb->x) > 0.02f) return -1;
+            float za = ra->z + (c->wa == 0 ? -ra->d * 0.5f : ra->d * 0.5f);
+            float zb = rb->z + (c->wb == 0 ? -rb->d * 0.5f : rb->d * 0.5f);
+            if (za < zb) {
+                if (c->wa != 1 || c->wb != 0) return -1;
+            } else if (za > zb) {
+                if (c->wa != 0 || c->wb != 1) return -1;
+            } else return -1;
+            c->axis = 0; c->x = ra->x; c->z = (za + zb) * 0.5f;
+            c->lo = za < zb ? za : zb; c->hi = za < zb ? zb : za;
+        } else {
+            if (fabsf(ra->z - rb->z) > 0.02f) return -1;
+            float xa = ra->x + (c->wa == 2 ? -ra->w * 0.5f : ra->w * 0.5f);
+            float xb = rb->x + (c->wb == 2 ? -rb->w * 0.5f : rb->w * 0.5f);
+            if (xa < xb) {
+                if (c->wa != 3 || c->wb != 2) return -1;
+            } else if (xa > xb) {
+                if (c->wa != 2 || c->wb != 3) return -1;
+            } else return -1;
+            c->axis = 1; c->z = ra->z; c->x = (xa + xb) * 0.5f;
+            c->lo = xa < xb ? xa : xb; c->hi = xa < xb ? xb : xa;
+        }
+        if (c->width > ra->w * 0.9f || c->width > ra->d * 0.9f) return -1;
+        /* Corridor is the rectangle between the two openings. Ensure it does
+         * not overlap any room interior or another corridor. */
+        for (int k = 0; k < m->nrooms; k++) {
+            MultiRoom *r = &m->room[k];
+            float rx0 = r->x - r->w * 0.5f, rx1 = r->x + r->w * 0.5f;
+            float rz0 = r->z - r->d * 0.5f, rz1 = r->z + r->d * 0.5f;
+            if (c->axis == 0) {
+                float cx0 = c->x - c->width * 0.5f, cx1 = c->x + c->width * 0.5f;
+                if (c->lo < rz1 && c->hi > rz0 && cx0 < rx1 && cx1 > rx0) {
+                    int endpoint = (k == c->a || k == c->b) &&
+                        (fabsf(c->lo - rz0) < 0.02f || fabsf(c->hi - rz1) < 0.02f ||
+                         fabsf(c->lo - rz1) < 0.02f || fabsf(c->hi - rz0) < 0.02f);
+                    if (!endpoint) return -1;
+                }
+            } else {
+                float cz0 = c->z - c->width * 0.5f, cz1 = c->z + c->width * 0.5f;
+                if (c->lo < rx1 && c->hi > rx0 && cz0 < rz1 && cz1 > rz0) {
+                    int endpoint = (k == c->a || k == c->b) &&
+                        (fabsf(c->lo - rx0) < 0.02f || fabsf(c->hi - rx1) < 0.02f ||
+                         fabsf(c->lo - rx1) < 0.02f || fabsf(c->hi - rx0) < 0.02f);
+                    if (!endpoint) return -1;
+                }
+            }
+        }
+    }
+    for (int i = 0; i < m->nconn; i++) {
+        for (int j = 0; j < i; j++) {
+            MultiConn *a = &m->conn[i], *b = &m->conn[j];
+            if (a->axis == b->axis) {
+                if (a->axis == 0 && fabsf(a->x - b->x) < (a->width + b->width) * 0.5f &&
+                    a->lo < b->hi && a->hi > b->lo) return -1;
+                if (a->axis == 1 && fabsf(a->z - b->z) < (a->width + b->width) * 0.5f &&
+                    a->lo < b->hi && a->hi > b->lo) return -1;
+            } else {
+                float ax0 = a->axis == 0 ? a->x - a->width*0.5f : a->lo;
+                float ax1 = a->axis == 0 ? a->x + a->width*0.5f : a->hi;
+                float az0 = a->axis == 0 ? a->lo : a->z - a->width*0.5f;
+                float az1 = a->axis == 0 ? a->hi : a->z + a->width*0.5f;
+                float bx0 = b->axis == 0 ? b->x - b->width*0.5f : b->lo;
+                float bx1 = b->axis == 0 ? b->x + b->width*0.5f : b->hi;
+                float bz0 = b->axis == 0 ? b->lo : b->z - b->width*0.5f;
+                float bz1 = b->axis == 0 ? b->hi : b->z + b->width*0.5f;
+                if (ax0 < bx1 && ax1 > bx0 && az0 < bz1 && az1 > bz0) return -1;
+            }
+        }
+    }
+    for (int i = 0; i < m->base.door_count; i++) if (!used_door[i]) return -1;
+    for (int i = 0; i < m->base.ncomp; i++) {
+        SceneComponent *c = &m->base.comp[i];
+        if (c->type == 0) continue;
+        char want[32];
+        if (c->type == 1) snprintf(want, sizeof want, "switch.%d", c->id);
+        else snprintf(want, sizeof want, "light.%d", c->id);
+        if (!strcmp(c->host, "none")) {
+            if (c->placed) return -1;
+            continue;
+        }
+        if (strcmp(c->host, want) || !c->placed || c->room < 0 || c->room >= m->nrooms ||
+            c->rot < 0 || c->rot % 90) return -1;
+        MultiRoom *r = &m->room[c->room];
+        if (c->x < -r->w*0.5f || c->x > r->w*0.5f ||
+            c->z < -r->d*0.5f || c->z > r->d*0.5f ||
+            c->y < 0 || c->y > r->h) return -1;
+    }
+    for (int i = 0; i < m->base.nbeds; i++) {
+        SceneProp *b = &m->base.bed[i];
+        if (b->room < 0 || b->room >= m->nrooms) return -1;
+        MultiRoom *r = &m->room[b->room];
+        if (b->x < -r->w*0.5f || b->x > r->w*0.5f ||
+            b->z < -r->d*0.5f || b->z > r->d*0.5f) return -1;
+    }
+    MultiRoom *sr = &m->room[m->spawn_room];
+    if (m->spawn_x < -sr->w*0.5f || m->spawn_x > sr->w*0.5f ||
+        m->spawn_z < -sr->d*0.5f || m->spawn_z > sr->d*0.5f ||
+        m->spawn_y < 0 || m->spawn_y > sr->h) return -1;
+    for (int i = 0; i < m->base.nlink; i++)
+        if (m->base.link[i].switch_id >= m->base.switch_count ||
+            m->base.link[i].light_id >= m->base.light_count) return -1;
+    /* Graph reachability from spawn room. */
+    int seen[MAX_ROOMS] = {0};
+    int queue[MAX_ROOMS], qh = 0, qt = 0;
+    queue[qt++] = m->spawn_room; seen[m->spawn_room] = 1;
+    while (qh < qt) {
+        int r = queue[qh++];
+        for (int i = 0; i < m->nconn; i++) {
+            int o = -1;
+            if (m->conn[i].a == r) o = m->conn[i].b;
+            else if (m->conn[i].b == r) o = m->conn[i].a;
+            if (o >= 0 && !seen[o]) { seen[o] = 1; queue[qt++] = o; }
+        }
+    }
+    for (int i = 0; i < m->nrooms; i++) if (!seen[i]) return -1;
+    if (material_validate(&m->base) != 0) return -1;
+    return 0;
+}
+
+static int multi_save(const char *path, const MultiScene *m) {
+    FILE *f = fopen(path, "w");
+    if (!f) return -1;
+    fprintf(f, "# GCS-3 multi-room scene\nscene %s\n", m->id);
+    for (int i = 0; i < m->nrooms; i++)
+        fprintf(f, "room %d x=%.3f z=%.3f width=%.3f depth=%.3f height=%.3f\n",
+                m->room[i].id, m->room[i].x, m->room[i].z, m->room[i].w, m->room[i].d, m->room[i].h);
+    for (int i = 0; i < m->nconn; i++) {
+        static const char *wn[] = {"back","front","left","right"};
+        fprintf(f, "connect room=%d wall=%s to=%d wall=%s door=%d width=%.3f\n",
+                m->conn[i].a, wn[m->conn[i].wa], m->conn[i].b, wn[m->conn[i].wb],
+                m->conn[i].door, m->conn[i].width);
+    }
+    fprintf(f, "spawn room=%d x=%.3f y=%.3f z=%.3f yaw=%d\n",
+            m->spawn_room, m->spawn_x, m->spawn_y, m->spawn_z, m->spawn_yaw);
+    for (int i = 0; i < m->base.ncomp; i++) {
+        const SceneComponent *c = &m->base.comp[i];
+        const char *type = c->type == 0 ? "door" : (c->type == 1 ? "switch" : "light");
+        fprintf(f, "component %s %d host=%s init=%d\n", type, c->id, c->host, c->init);
+        if (c->placed)
+            fprintf(f, "place %s %d room=%d x=%.3f y=%.3f z=%.3f rotation=%d width=%.3f\n",
+                    type, c->id, c->room, c->x, c->y, c->z, c->rot, c->width);
+    }
+    for (int i = 0; i < m->base.nbeds; i++)
+        fprintf(f, "prop bed %d room=%d x=%.3f y=0.0 z=%.3f rotation=0\n",
+                i, m->base.bed[i].room, m->base.bed[i].x, m->base.bed[i].z);
+    for (int i = 0; i < m->base.nlink; i++)
+        fprintf(f, "link switch %d light %d\n", m->base.link[i].switch_id, m->base.link[i].light_id);
+    graph_save_lines(f, &m->base);
+    material_save_lines(f, &m->base);
+    fclose(f);
+    return 0;
+}
+
+static void multi_apply(const MultiScene *m) {
+    multi_cfg = *m;
+    multi_mode = 1;
+    door_count = m->base.door_count; switch_count = m->base.switch_count; light_count = m->base.light_count;
+    for (int i = 0; i < DOOR_COUNT; i++) { doors[i].w = 0; door_axis[i] = 0; }
+    for (int i = 0; i < m->nconn; i++) {
+        MultiConn *c = &m->conn[i];
+        doors[c->door].x = c->x; doors[c->door].z = c->z; doors[c->door].w = c->width;
+        door_axis[c->door] = c->axis;
+    }
+    door0 = doors[0];
+    for (int i = 0; i < SWITCH_COUNT; i++) {
+        SceneComponent *c = (SceneComponent *)scene_find((SceneConfig *)&m->base, 1, i);
+        switch_visible[i] = c && c->placed;
+        switch_pos_x[i] = c ? m->room[c->room].x + c->x : 0;
+        switch_pos_y[i] = c ? c->y : 1.5f;
+        switch_pos_z[i] = c ? m->room[c->room].z + c->z : 0;
+        switch_rot[i] = c ? c->rot : 0;
+    }
+    for (int i = 0; i < LIGHT_COUNT; i++) {
+        SceneComponent *c = (SceneComponent *)scene_find((SceneConfig *)&m->base, 2, i);
+        light_visible[i] = c && c->placed;
+        light_pos_x[i] = c ? m->room[c->room].x + c->x : 0;
+        light_pos_y[i] = c ? c->y : 3.5f;
+        light_pos_z[i] = c ? m->room[c->room].z + c->z : 0;
+        light_rot[i] = c ? c->rot : 0;
+    }
+    bed_count = m->base.nbeds;
+    for (int i = 0; i < bed_count; i++) {
+        int r = m->base.bed[i].room;
+        if (r < 0 || r >= m->nrooms) r = m->spawn_room;
+        bed_specs[i].x = m->room[r].x + m->base.bed[i].x;
+        bed_specs[i].z = m->room[r].z + m->base.bed[i].z;
+        bed_specs[i].rot = m->base.bed[i].rot;
+    }
+    spawn_x = m->room[m->spawn_room].x + m->spawn_x;
+    spawn_y = m->spawn_y;
+    spawn_z = m->room[m->spawn_room].z + m->spawn_z;
+    spawn_yaw = m->spawn_yaw;
+    player.pos = (Vector3){spawn_x, spawn_y, spawn_z};
+    player.yaw = (float)spawn_yaw;
+}
+
+static void glon_load_common(const SceneConfig *base) {
+    char path[4096];
+    init_runtime();
+    snprintf(path, sizeof path, "%s/jupyter/prelude.glon", root_dir);
+    load_file(path);
+    snprintf(path, sizeof path, "%s/experiments/glon-gcs5-texture-graphs/host-components.glon", root_dir);
+    load_file(path);
+    if (scene_inject(base) != 0) fail("scene configuration injection");
+    if (material_prepare(base) != 0) fail("material preparation");
+    tick_block1 = parse_source("[ host/tick-1 ]", "component tick 1");
+    tick_block7 = parse_source("[ host/tick ]", "component tick 7");
+    reset_block = parse_source("[ host/reset ]", "component reset");
+    char src[2048];
+    size_t used = 0;
+    used += (size_t)snprintf(src + used, sizeof src - used, "[ values [ ");
+    for (int i = 0; i < DOOR_COUNT; i++)
+        used += (size_t)snprintf(src + used, sizeof src - used,
+            "block-at host/open %d block-at host/target %d block-at host/timer %d ", i, i, i);
+    for (int i = 0; i < SWITCH_COUNT; i++)
+        used += (size_t)snprintf(src + used, sizeof src - used, "block-at host/switch %d ", i);
+    for (int i = 0; i < LIGHT_COUNT; i++)
+        used += (size_t)snprintf(src + used, sizeof src - used, "block-at host/light %d ", i);
+    used += (size_t)snprintf(src + used, sizeof src - used, "] ]");
+    status_block = parse_source(src, "component status");
+    for (int i = 0; i < DOOR_COUNT; i++) { last_near[i] = -1; last_blocked[i] = -1; }
+}
+
+static void load_session_with_config(const SceneConfig *cfg) {
+    multi_mode = 0;
+    scene_apply(cfg);
+    glon_load_common(cfg);
+}
+
+static void load_multi_session(const MultiScene *m) {
+    multi_mode = 1;
+    multi_apply(m);
+    glon_load_common(&m->base);
+}
+
+static void load_session(void) {
+    char path[4096];
+    const char *env = getenv("GCS_CONFIG");
+    if (env && *env) snprintf(path, sizeof path, "%s", env);
+    else snprintf(path, sizeof path, "%s/experiments/glon-gcs5-texture-graphs/scene.gcs", root_dir);
+    if (multi_is_scene(path)) {
+        if (multi_parse(path, &multi_cfg) != 0) {
+            fprintf(stderr, "glon-gcs5: cannot load multi-room config %s\n", path);
+            exit(2);
+        }
+        load_multi_session(&multi_cfg);
+    } else {
+        if (scene_parse(path, &scene_cfg) != 0) {
+            fprintf(stderr, "glon-gcs5: cannot load scene config %s\n", path);
+            exit(2);
+        }
+        load_session_with_config(&scene_cfg);
+    }
+}
+
+static int reload_from_config(const char *path) {
+    SceneConfig cfg;
+    if (scene_parse(path, &cfg) != 0) return -1;
+    scene_cfg = cfg;
+    load_session_with_config(&cfg);
+    return 0;
+}
+
+static int reload_from_multi(const char *path) {
+    MultiScene m;
+    if (multi_parse(path, &m) != 0) return -1;
+    multi_cfg = m;
+    load_multi_session(&m);
+    return 0;
+}
+
+static int get_door_status(void) {
+    int expected = DOOR_COUNT * 3 + SWITCH_COUNT + LIGHT_COUNT;
+    int n = r0_s1_run_persistent(status_block);
+    if (!r0_s1_ran_cleanly() || n != expected) {
+        fprintf(stderr, "glon-gcs1: component status: n=%d clean=%d halt=%d\n",
+                n, r0_s1_ran_cleanly(), r0_s1_halt_reason());
+        glon_errors++;
+        return -1;
+    }
+    int base = 0;
+    for (int i = 0; i < DOOR_COUNT; i++) {
+        door_open[i] = (int)int_val(r0_s1_result(base++, n));
+        door_target[i] = (int)int_val(r0_s1_result(base++, n));
+        door_timer[i] = (int)int_val(r0_s1_result(base++, n));
+    }
+    for (int i = 0; i < SWITCH_COUNT; i++)
+        switch_state[i] = (int)int_val(r0_s1_result(base++, n));
+    for (int i = 0; i < LIGHT_COUNT; i++)
+        light_state[i] = (int)int_val(r0_s1_result(base++, n));
+    return 0;
+}
+
+static int dispatch_event(const char *token) {
+    char out[8];
+    int out_len = 0;
+    if (r0_s1_g1a_live_event(token, out, (int)sizeof out, &out_len) != 0) {
+        fprintf(stderr, "glon-raylib: event %s failed\n", token);
+        glon_errors++;
+        return -1;
+    }
+    return 0;
+}
+
+static int player_near_door(int i) {
+    return Vector2Distance((Vector2){player.pos.x, player.pos.z},
+                           (Vector2){doors[i].x, doors[i].z}) < 2.8f;
+}
+
+static int player_near_switch(int i) {
+    if (i >= switch_count || !switch_visible[i]) return 0;
+    return Vector2Distance((Vector2){player.pos.x, player.pos.z},
+                           (Vector2){switch_pos_x[i], switch_pos_z[i]}) < 2.2f;
+}
+
+static int nearest_switch(void) {
+    int best = -1;
+    float bestd = 2.2f;
+    for (int i = 0; i < switch_count; i++) {
+        if (!switch_visible[i]) continue;
+        float d = Vector2Distance((Vector2){player.pos.x, player.pos.z},
+                                  (Vector2){switch_pos_x[i], switch_pos_z[i]});
+        if (d < bestd) { bestd = d; best = i; }
+    }
+    return best;
+}
+
+static int use_switch(void) {
+    int i = nearest_switch();
+    if (i < 0) return 0;
+    char token[32];
+    snprintf(token, sizeof token, "use-s%d", i);
+    return dispatch_event(token);
+}
+
+static int player_blocks_door(int i) {
+    if (door_open[i] >= OPEN_MAX) return 0;
+    if (i >= 0 && i < DOOR_COUNT && door_axis[i] == 1)
+        return fabsf(player.pos.x - doors[i].x) < 0.65f &&
+               fabsf(player.pos.z - doors[i].z) < doors[i].w * 0.5f + PLAYER_RADIUS;
+    return fabsf(player.pos.z - doors[i].z) < 0.65f &&
+           fabsf(player.pos.x - doors[i].x) < doors[i].w * 0.5f + PLAYER_RADIUS;
+}
+
+static int glon_update(void) {
+    int64_t t0 = now_ns();
+    int events = 0;
+    for (int i = 0; i < door_count; i++) {
+        int near = player_near_door(i);
+        int blocked = player_blocks_door(i);
+        if (near != last_near[i] || blocked != last_blocked[i]) {
+            char token[32];
+            snprintf(token, sizeof token, "in%d-%d", i, (near ? 1 : 0) + (blocked ? 2 : 0));
+            if (dispatch_event(token) != 0) return -1;
+            last_near[i] = near;
+            last_blocked[i] = blocked;
+            events++;
+        }
+    }
+    int64_t t1 = now_ns();
+    if (run_block(door_count == 1 ? tick_block1 : tick_block7, "component tick") != 0) return -1;
+    int64_t t2 = now_ns();
+    if (get_door_status() != 0) return -1;
+    int64_t t3 = now_ns();
+    last_event_ms = (double)(t1 - t0) / 1e6;
+    last_tick_ms = (double)(t2 - t1) / 1e6;
+    last_status_ms = (double)(t3 - t2) / 1e6;
+    last_glon_ms = (double)(t3 - t0) / 1e6;
+    last_event_count = events;
+    last_loader = (long)M[GC_LOADER_HP];
+    return 0;
+}
+
+static int glon_reset(void) {
+    if (run_block(reset_block, "component reset") != 0) return -1;
+    for (int i = 0; i < DOOR_COUNT; i++) { last_near[i] = -1; last_blocked[i] = -1; }
+    return get_door_status();
+}
+
+static int multi_in_room(int r, float x, float z) {
+    if (r < 0 || r >= multi_cfg.nrooms) return 0;
+    MultiRoom *rr = &multi_cfg.room[r];
+    return fabsf(x - rr->x) < rr->w * 0.5f - PLAYER_RADIUS &&
+           fabsf(z - rr->z) < rr->d * 0.5f - PLAYER_RADIUS;
+}
+
+static int multi_in_corridor(int ci, float x, float z) {
+    if (ci < 0 || ci >= multi_cfg.nconn) return 0;
+    MultiConn *c = &multi_cfg.conn[ci];
+    if (c->hi - c->lo < 0.01f) return 0;
+    if (c->axis == 0)
+        return fabsf(x - c->x) < c->width * 0.5f - PLAYER_RADIUS &&
+               z > c->lo - PLAYER_RADIUS && z < c->hi + PLAYER_RADIUS;
+    return fabsf(z - c->z) < c->width * 0.5f - PLAYER_RADIUS &&
+           x > c->lo - PLAYER_RADIUS && x < c->hi + PLAYER_RADIUS;
+}
+
+static int multi_door_leaf_collision(float x, float z) {
+    Vector2 p = {x, z};
+    for (int i = 0; i < door_count; i++) {
+        if (doors[i].w <= 0.01f) continue;
+        float travel = (doors[i].w * 0.5f) * (float)door_open[i] / (float)OPEN_MAX;
+        if (door_axis[i] == 0) {
+            Rectangle l = {doors[i].x - doors[i].w*0.5f, doors[i].z - 0.12f,
+                           doors[i].w*0.5f - travel, 0.24f};
+            Rectangle r = {doors[i].x + travel, doors[i].z - 0.12f,
+                           doors[i].w*0.5f - travel, 0.24f};
+            if (l.width > 0.01f && CheckCollisionCircleRec(p, PLAYER_RADIUS, l)) return 1;
+            if (r.width > 0.01f && CheckCollisionCircleRec(p, PLAYER_RADIUS, r)) return 1;
+            Rectangle fl = {doors[i].x - doors[i].w*0.5f - 0.25f, doors[i].z - 0.2f, 0.25f, 0.4f};
+            Rectangle fr = {doors[i].x + doors[i].w*0.5f, doors[i].z - 0.2f, 0.25f, 0.4f};
+            if (CheckCollisionCircleRec(p, PLAYER_RADIUS, fl)) return 1;
+            if (CheckCollisionCircleRec(p, PLAYER_RADIUS, fr)) return 1;
+        } else {
+            Rectangle l = {doors[i].x - 0.12f, doors[i].z - doors[i].w*0.5f,
+                           0.24f, doors[i].w*0.5f - travel};
+            Rectangle r = {doors[i].x - 0.12f, doors[i].z + travel,
+                           0.24f, doors[i].w*0.5f - travel};
+            if (l.height > 0.01f && CheckCollisionCircleRec(p, PLAYER_RADIUS, l)) return 1;
+            if (r.height > 0.01f && CheckCollisionCircleRec(p, PLAYER_RADIUS, r)) return 1;
+            Rectangle fl = {doors[i].x - 0.2f, doors[i].z - doors[i].w*0.5f - 0.25f, 0.4f, 0.25f};
+            Rectangle fr = {doors[i].x - 0.2f, doors[i].z + doors[i].w*0.5f, 0.4f, 0.25f};
+            if (CheckCollisionCircleRec(p, PLAYER_RADIUS, fl)) return 1;
+            if (CheckCollisionCircleRec(p, PLAYER_RADIUS, fr)) return 1;
+        }
+    }
+    return 0;
+}
+
+static int point_in_walkable(float x, float z) {
+    if (multi_mode) {
+        for (int i = 0; i < multi_cfg.nrooms; i++) if (multi_in_room(i, x, z)) return 1;
+        for (int i = 0; i < multi_cfg.nconn; i++) if (multi_in_corridor(i, x, z)) return 1;
+        return 0;
+    }
+    int room = fabsf(x) < room_w * 0.5f - PLAYER_RADIUS &&
+               fabsf(z) < room_d * 0.5f - PLAYER_RADIUS;
+    int corr = corridor_d > 0 &&
+               fabsf(x - door0.x) < corridor_w * 0.5f - PLAYER_RADIUS &&
+               z < -room_d * 0.5f + PLAYER_RADIUS &&
+               z > -room_d * 0.5f - corridor_d + PLAYER_RADIUS;
+    return room || corr;
+}
+
+static Rectangle bed_rect(int i) {
+    return (Rectangle){ bed_specs[i].x - 1.0f, bed_specs[i].z - 0.9f, 2.0f, 1.8f };
+}
+
+static int bed_collision(float x, float z) {
+    Vector2 p = {x, z};
+    for (int i = 0; i < bed_count; i++) {
+        if (CheckCollisionCircleRec(p, PLAYER_RADIUS, bed_rect(i))) return 1;
+    }
+    return 0;
+}
+
+static int door_leaf_collision(float x, float z) {
+    if (multi_mode) return multi_door_leaf_collision(x, z);
+    float travel = (door0.w * 0.5f) * (float)door_open[0] / (float)OPEN_MAX;
+    Rectangle left = {door0.x - door0.w * 0.5f, door0.z - 0.12f,
+                      door0.w * 0.5f - travel, 0.24f};
+    Rectangle right = {door0.x + travel, door0.z - 0.12f,
+                       door0.w * 0.5f - travel, 0.24f};
+    Vector2 p = {x, z};
+    if (left.width > 0.01f && CheckCollisionCircleRec(p, PLAYER_RADIUS, left)) return 1;
+    if (right.width > 0.01f && CheckCollisionCircleRec(p, PLAYER_RADIUS, right)) return 1;
+    Rectangle frame_l = {door0.x - door0.w * 0.5f - 0.25f, door0.z - 0.2f, 0.25f, 0.4f};
+    Rectangle frame_r = {door0.x + door0.w * 0.5f, door0.z - 0.2f, 0.25f, 0.4f};
+    if (CheckCollisionCircleRec(p, PLAYER_RADIUS, frame_l)) return 1;
+    if (CheckCollisionCircleRec(p, PLAYER_RADIUS, frame_r)) return 1;
+    return 0;
+}
+
+static int try_move(float dx, float dz) {
+    float nx = player.pos.x + dx;
+    float nz = player.pos.z + dz;
+    if (point_in_walkable(nx, player.pos.z) && !bed_collision(nx, player.pos.z) &&
+        !door_leaf_collision(nx, player.pos.z)) player.pos.x = nx;
+    if (point_in_walkable(player.pos.x, nz) && !bed_collision(player.pos.x, nz) &&
+        !door_leaf_collision(player.pos.x, nz)) player.pos.z = nz;
+    return 0;
+}
+
+static void draw_box(float x, float y, float z, float w, float h, float d, Color c) {
+    DrawCube((Vector3){x, y, z}, w, h, d, c);
+}
+
+static void draw_box_s(float x, float y, float z, float w, float h, float d,
+                       Color c, int surface) {
+    Texture2D *tex = material_surface_texture(surface);
+    if (!tex) { DrawCube((Vector3){x, y, z}, w, h, d, c); return; }
+    float rep = material_surface_repeat(surface);
+    if (rep < 0.05f) rep = 0.05f;
+    float x0=x-w*0.5f, x1=x+w*0.5f, y0=y-h*0.5f, y1=y+h*0.5f;
+    float z0=z-d*0.5f, z1=z+d*0.5f;
+    float ux=w/rep, uy=d/rep, uz=h/rep;
+    rlSetTexture(tex->id);
+    rlDisableBackfaceCulling();
+    rlBegin(RL_QUADS);
+    rlColor4ub(255,255,255,255);
+    /* bottom/top */
+    rlTexCoord2f(0,0); rlVertex3f(x0,y0,z0);
+    rlTexCoord2f(ux,0); rlVertex3f(x1,y0,z0);
+    rlTexCoord2f(ux,uy); rlVertex3f(x1,y0,z1);
+    rlTexCoord2f(0,uy); rlVertex3f(x0,y0,z1);
+    rlTexCoord2f(0,0); rlVertex3f(x0,y1,z1);
+    rlTexCoord2f(ux,0); rlVertex3f(x1,y1,z1);
+    rlTexCoord2f(ux,uy); rlVertex3f(x1,y1,z0);
+    rlTexCoord2f(0,uy); rlVertex3f(x0,y1,z0);
+    /* back/front */
+    rlTexCoord2f(0,0); rlVertex3f(x0,y0,z0);
+    rlTexCoord2f(ux,0); rlVertex3f(x1,y0,z0);
+    rlTexCoord2f(ux,uz); rlVertex3f(x1,y1,z0);
+    rlTexCoord2f(0,uz); rlVertex3f(x0,y1,z0);
+    rlTexCoord2f(0,0); rlVertex3f(x1,y0,z1);
+    rlTexCoord2f(ux,0); rlVertex3f(x0,y0,z1);
+    rlTexCoord2f(ux,uz); rlVertex3f(x0,y1,z1);
+    rlTexCoord2f(0,uz); rlVertex3f(x1,y1,z1);
+    /* left/right */
+    rlTexCoord2f(0,0); rlVertex3f(x0,y0,z1);
+    rlTexCoord2f(uy,0); rlVertex3f(x0,y0,z0);
+    rlTexCoord2f(uy,uz); rlVertex3f(x0,y1,z0);
+    rlTexCoord2f(0,uz); rlVertex3f(x0,y1,z1);
+    rlTexCoord2f(0,0); rlVertex3f(x1,y0,z0);
+    rlTexCoord2f(uy,0); rlVertex3f(x1,y0,z1);
+    rlTexCoord2f(uy,uz); rlVertex3f(x1,y1,z1);
+    rlTexCoord2f(0,uz); rlVertex3f(x1,y1,z0);
+    rlEnd();
+    rlEnableBackfaceCulling();
+    rlSetTexture(0);
+}
+
+static void draw_plane_s(float x, float z, float w, float d, float y,
+                          Color c, int surface) {
+    draw_box_s(x, y, z, w, 0.04f, d, c, surface);
+}
+
+static void draw_room(void) {
+    float w = room_w, d = room_d, h = room_h;
+    draw_plane_s(0, 0, w, d, -0.02f, (Color){42,48,52,255}, 1);
+    draw_plane_s(0, 0, w, d, h + 0.02f, (Color){28,32,38,255}, 2);
+    draw_box_s(0, h/2, d*0.5f, w, h, 0.3f, (Color){66,75,82,255}, 0);
+    draw_box_s(-w*0.5f, h/2, 0, 0.3f, h, d, (Color){58,66,73,255}, 0);
+    draw_box_s(w*0.5f, h/2, 0, 0.3f, h, d, (Color){58,66,73,255}, 0);
+    float bx = door0.x, bw = door0.w;
+    float left_w = (bx - bw*0.5f) - (-w*0.5f);
+    float right_w = (w*0.5f) - (bx + bw*0.5f);
+    if (left_w > 0.01f)
+        draw_box_s(-w*0.5f + left_w*0.5f, h/2, -d*0.5f, left_w, h, 0.3f, (Color){62,70,77,255}, 0);
+    if (right_w > 0.01f)
+        draw_box_s(bx + bw*0.5f + right_w*0.5f, h/2, -d*0.5f, right_w, h, 0.3f, (Color){62,70,77,255}, 0);
+    if (bw > 0)
+        draw_box_s(bx, h + 0.12f, -d*0.5f, bw + 0.6f, 0.24f, 0.35f, (Color){62,70,77,255}, 0);
+    if (corridor_d > 0) {
+        float cz = -d*0.5f - corridor_d*0.5f;
+        draw_plane_s(bx, cz, corridor_w, corridor_d, -0.02f, (Color){35,41,45,255}, 1);
+        draw_plane_s(bx, cz, corridor_w, corridor_d, h + 0.02f, (Color){24,29,33,255}, 2);
+        draw_box_s(bx - corridor_w*0.5f, h/2, cz, 0.25f, h, corridor_d, (Color){53,62,68,255}, 0);
+        draw_box_s(bx + corridor_w*0.5f, h/2, cz, 0.25f, h, corridor_d, (Color){53,62,68,255}, 0);
+        draw_box_s(bx, h/2, -d*0.5f - corridor_d, corridor_w, h, 0.25f, (Color){48,57,62,255}, 0);
+    }
+    draw_box(0, h - 0.08f, 0, w*0.45f, 0.08f, 0.22f, (Color){185,205,215,255});
+    if (corridor_d > 0) draw_box(bx, h - 0.08f, -d*0.5f - corridor_d*0.5f, corridor_w*0.6f, 0.08f, 0.22f, (Color){130,165,185,255});
+}
+
+static void draw_bed(int i) {
+    Rectangle r = bed_rect(i);
+    float cx = r.x + r.width * 0.5f;
+    float cz = r.y + r.height * 0.5f;
+    draw_box_s(cx, 0.28f, cz, 1.8f, 0.28f, 1.55f, (Color){52,60,68,255}, 4);
+    draw_box_s(cx, 0.55f, cz, 1.65f, 0.22f, 1.4f, (Color){178,192,198,255}, 4);
+    draw_box_s(cx, 0.68f, cz - 0.52f, 1.3f, 0.12f, 0.28f, (Color){220,225,222,255}, 4);
+    draw_box_s(cx, 0.95f, cz + 0.72f, 1.7f, 0.55f, 0.12f, (Color){78,88,94,255}, 4);
+    draw_box_s(cx + 1.05f, 1.1f, cz + 0.55f, 0.18f, 2.2f, 0.18f, (Color){82,96,102,255}, 4);
+    draw_box(cx + 1.05f, 1.8f, cz + 0.55f, 0.42f, 0.28f, 0.12f, (Color){55,105,115,255});
+}
+
+static void draw_door(int i) {
+    if (i < 0 || i >= door_count || doors[i].w <= 0.01f) return;
+    float x = doors[i].x, z = doors[i].z, w = doors[i].w;
+    float open = (float)door_open[i] / (float)OPEN_MAX;
+    float travel = (w * 0.5f) * open;
+    Color frame = (Color){91, 100, 106, 255};
+    Color leaf = (Color){112, 121, 125, 255};
+    Color lamp = (door_target[i] == 0 && door_open[i] == 0) ? (Color){210, 66, 48, 255}
+                : (door_open[i] == OPEN_MAX ? (Color){70, 205, 100, 255} : (Color){225, 160, 60, 255});
+    if (door_axis[i] == 0) {
+        draw_box_s(x - w*0.5f - 0.15f, DOOR_H*0.5f, z, 0.3f, DOOR_H, 0.35f, frame, 3);
+        draw_box_s(x + w*0.5f + 0.15f, DOOR_H*0.5f, z, 0.3f, DOOR_H, 0.35f, frame, 3);
+        draw_box_s(x, DOOR_H + 0.12f, z, w + 0.6f, 0.24f, 0.35f, frame, 3);
+        float lw = w * 0.5f - travel;
+        if (lw > 0.01f) {
+            draw_box_s(x - (w*0.25f + travel*0.5f), DOOR_H*0.5f, z, lw, DOOR_H, 0.12f, leaf, 3);
+            draw_box_s(x + (w*0.25f + travel*0.5f), DOOR_H*0.5f, z, lw, DOOR_H, 0.12f, leaf, 3);
+        }
+        draw_box(x, 3.0f, z + 0.22f, 0.22f, 0.22f, 0.06f, lamp);
+    } else {
+        draw_box_s(x, DOOR_H*0.5f, z - w*0.5f - 0.15f, 0.35f, DOOR_H, 0.3f, frame, 3);
+        draw_box_s(x, DOOR_H*0.5f, z + w*0.5f + 0.15f, 0.35f, DOOR_H, 0.3f, frame, 3);
+        draw_box_s(x, DOOR_H + 0.12f, z, 0.35f, 0.24f, w + 0.6f, frame, 3);
+        float lw = w * 0.5f - travel;
+        if (lw > 0.01f) {
+            draw_box_s(x, DOOR_H*0.5f, z - (w*0.25f + travel*0.5f), 0.12f, DOOR_H, lw, leaf, 3);
+            draw_box_s(x, DOOR_H*0.5f, z + (w*0.25f + travel*0.5f), 0.12f, DOOR_H, lw, leaf, 3);
+        }
+        draw_box(x + 0.22f, 3.0f, z, 0.06f, 0.22f, 0.22f, lamp);
+    }
+}
+
+static MultiConn *conn_for_wall(int room, int wall) {
+    for (int i = 0; i < multi_cfg.nconn; i++) {
+        MultiConn *c = &multi_cfg.conn[i];
+        if ((c->a == room && c->wa == wall) || (c->b == room && c->wb == wall)) return c;
+    }
+    return NULL;
+}
+
+static void draw_multi_space(void) {
+    for (int i = 0; i < multi_cfg.nrooms; i++) {
+        MultiRoom *r = &multi_cfg.room[i];
+        draw_plane_s(r->x, r->z, r->w, r->d, -0.02f, (Color){42,48,52,255}, 1);
+        draw_plane_s(r->x, r->z, r->w, r->d, r->h + 0.02f, (Color){28,32,38,255}, 2);
+        /* Back/front walls, split around openings. */
+        for (int wall = 0; wall < 2; wall++) {
+            float wz = r->z + (wall == 0 ? -r->d*0.5f : r->d*0.5f);
+            MultiConn *c = conn_for_wall(i, wall);
+            float gap = c ? c->width : 0;
+            float gx = c ? c->x : 0;
+            float x0 = r->x - r->w*0.5f, x1 = r->x + r->w*0.5f;
+            if (gap > 0) {
+                if (gx - gap*0.5f > x0) draw_box_s((x0 + gx - gap*0.5f)*0.5f, r->h*0.5f, wz,
+                                                 gx - gap*0.5f - x0, r->h, 0.3f, (Color){62,70,77,255}, 0);
+                if (x1 > gx + gap*0.5f) draw_box_s((gx + gap*0.5f + x1)*0.5f, r->h*0.5f, wz,
+                                                 x1 - gx - gap*0.5f, r->h, 0.3f, (Color){62,70,77,255}, 0);
+            } else draw_box_s(r->x, r->h*0.5f, wz, r->w, r->h, 0.3f, (Color){62,70,77,255}, 0);
+        }
+        /* Left/right walls. */
+        for (int wall = 2; wall < 4; wall++) {
+            float wx = r->x + (wall == 2 ? -r->w*0.5f : r->w*0.5f);
+            MultiConn *c = conn_for_wall(i, wall);
+            float gap = c ? c->width : 0;
+            float gz = c ? c->z : 0;
+            float z0 = r->z - r->d*0.5f, z1 = r->z + r->d*0.5f;
+            if (gap > 0) {
+                if (gz - gap*0.5f > z0) draw_box_s(wx, r->h*0.5f, (z0 + gz - gap*0.5f)*0.5f,
+                                                 0.3f, r->h, gz - gap*0.5f - z0, (Color){58,66,73,255}, 0);
+                if (z1 > gz + gap*0.5f) draw_box_s(wx, r->h*0.5f, (gz + gap*0.5f + z1)*0.5f,
+                                                 0.3f, r->h, z1 - gz - gap*0.5f, (Color){58,66,73,255}, 0);
+            } else draw_box_s(wx, r->h*0.5f, r->z, 0.3f, r->h, r->d, (Color){58,66,73,255}, 0);
+        }
+    }
+    /* Corridors between room openings. */
+    for (int i = 0; i < multi_cfg.nconn; i++) {
+        MultiConn *c = &multi_cfg.conn[i];
+        if (c->hi - c->lo < 0.01f) continue;
+        float len = c->hi - c->lo, mid = (c->hi + c->lo) * 0.5f;
+        if (c->axis == 0) {
+            draw_plane_s(c->x, mid, c->width, len, -0.02f, (Color){35,41,45,255}, 1);
+            draw_plane_s(c->x, mid, c->width, len, multi_cfg.room[c->a].h + 0.02f, (Color){24,29,33,255}, 2);
+            draw_box_s(c->x - c->width*0.5f, multi_cfg.room[c->a].h*0.5f, mid, 0.25f, multi_cfg.room[c->a].h, len, (Color){53,62,68,255}, 0);
+            draw_box_s(c->x + c->width*0.5f, multi_cfg.room[c->a].h*0.5f, mid, 0.25f, multi_cfg.room[c->a].h, len, (Color){53,62,68,255}, 0);
+        } else {
+            draw_plane_s(mid, c->z, len, c->width, -0.02f, (Color){35,41,45,255}, 1);
+            draw_plane_s(mid, c->z, len, c->width, multi_cfg.room[c->a].h + 0.02f, (Color){24,29,33,255}, 2);
+            draw_box_s(mid, multi_cfg.room[c->a].h*0.5f, c->z - c->width*0.5f, len, multi_cfg.room[c->a].h, 0.25f, (Color){53,62,68,255}, 0);
+            draw_box_s(mid, multi_cfg.room[c->a].h*0.5f, c->z + c->width*0.5f, len, multi_cfg.room[c->a].h, 0.25f, (Color){53,62,68,255}, 0);
+        }
+    }
+}
+
+static void draw_switch(int i) {
+    if (!switch_visible[i]) return;
+    float x = switch_pos_x[i], y = switch_pos_y[i], z = switch_pos_z[i];
+    int side = (switch_rot[i] / 90) % 2;
+    float pw = side ? 0.95f : 0.95f, ph = 1.10f;
+    Color plate = {135, 145, 148, 255};
+    Color lever = switch_state[i] ? (Color){245, 205, 90, 255} : (Color){90, 95, 96, 255};
+    draw_box_s(x, y, z, pw, ph, 0.22f, (Color){28,34,38,255}, 5);
+    draw_box_s(x, y, z + 0.12f, 0.78f, 0.92f, 0.12f, plate, 5);
+    draw_box_s(x, y, z + 0.22f, 0.48f, 0.62f, 0.10f, (Color){42,50,54,255}, 5);
+    draw_box_s(x, switch_state[i] ? y + 0.12f : y - 0.10f, z + 0.30f, 0.18f, 0.30f, 0.12f, lever, 5);
+    draw_box_s(x, y + 0.58f, z + 0.18f, 0.70f, 0.16f, 0.10f, (Color){20,24,28,255}, 5);
+    draw_box(x, y + 0.58f, z + 0.24f, 0.52f, 0.08f, 0.02f,
+             switch_state[i] ? (Color){120, 235, 130, 255} : (Color){205, 80, 60, 255});
+    DrawSphere((Vector3){x, y + 0.58f, z + 0.30f}, 0.10f,
+               switch_state[i] ? (Color){255, 220, 110, 255} : (Color){80, 88, 92, 255});
+}
+
+static void draw_light(int i) {
+    if (!light_visible[i]) return;
+    float x = light_pos_x[i], y = light_pos_y[i], z = light_pos_z[i];
+    int on = light_state[i] != 0;
+    Color fixture = on ? (Color){255, 226, 150, 255} : (Color){50, 55, 58, 255};
+    Color glow = on ? (Color){255, 218, 125, 255} : (Color){30, 34, 37, 255};
+    draw_box(x, y + 0.18f, z, 2.6f, 0.12f, 0.5f, (Color){48, 54, 58, 255});
+    draw_box(x, y + 0.08f, z, 2.2f, 0.08f, 0.34f, fixture);
+    DrawSphere((Vector3){x, y - 0.12f, z}, on ? 0.55f : 0.28f, glow);
+}
+
+static void draw_scene(Camera3D camera) {
+    BeginMode3D(camera);
+    if (multi_mode) draw_multi_space(); else draw_room();
+    for (int i = 0; i < bed_count; i++) draw_bed(i);
+    for (int i = 0; i < door_count; i++) draw_door(i);
+    for (int i = 0; i < switch_count; i++) draw_switch(i);
+    for (int i = 0; i < light_count; i++) draw_light(i);
+    EndMode3D();
+}
+
+static Camera3D camera_from_player(float aspect) {
+    float yaw = player.yaw * DEG2RAD;
+    float pitch = player.pitch * DEG2RAD;
+    Vector3 dir = {sinf(yaw) * cosf(pitch), sinf(pitch), -cosf(yaw) * cosf(pitch)};
+    Camera3D c = {0};
+    c.position = player.pos;
+    c.target = (Vector3){player.pos.x + dir.x, player.pos.y + dir.y, player.pos.z + dir.z};
+    c.up = (Vector3){0, 1, 0};
+    c.fovy = 70.0f;
+    c.projection = CAMERA_PERSPECTIVE;
+    (void)aspect;
+    return c;
+}
+
+static void update_camera_input(float dt) {
+    float speed = 3.6f * dt;
+    Vector2 md = GetMouseDelta();
+    player.yaw += md.x * 0.12f;
+    player.pitch -= md.y * 0.12f;
+    if (player.pitch > 75.0f) player.pitch = 75.0f;
+    if (player.pitch < -75.0f) player.pitch = -75.0f;
+    float yaw = player.yaw * DEG2RAD;
+    float fx = sinf(yaw), fz = -cosf(yaw);
+    float rx = cosf(yaw), rz = sinf(yaw);
+    float dx = 0, dz = 0;
+    if (IsKeyDown(KEY_W)) { dx += fx; dz += fz; }
+    if (IsKeyDown(KEY_S)) { dx -= fx; dz -= fz; }
+    if (IsKeyDown(KEY_D)) { dx += rx; dz += rz; }
+    if (IsKeyDown(KEY_A)) { dx -= rx; dz -= rz; }
+    float len = sqrtf(dx * dx + dz * dz);
+    if (len > 0.001f) {
+        dx = dx / len * speed;
+        dz = dz / len * speed;
+        try_move(dx, dz);
+    }
+}
+
+static int tick_current(void) {
+    return run_block(door_count == 1 ? tick_block1 : tick_block7, "component tick");
+}
+
+static int graph_dump(const char *path, const char *dir) {
+    SceneConfig cfg;
+    if (multi_is_scene(path)) {
+        MultiScene m;
+        if (multi_parse(path, &m) != 0) return 1;
+        cfg = m.base;
+    } else if (scene_parse(path, &cfg) != 0) return 1;
+    if (material_prepare(&cfg) != 0) return 1;
+    for (int i = 0; i < graph_cache_n; i++) {
+        char out[4096];
+        snprintf(out, sizeof out, "%s/graph-%d.png", dir, graph_cache[i].def.id);
+        ExportImage(graph_cache[i].image, out);
+        printf("GRAPH id=%d hash=%08x file=%s\n",
+               graph_cache[i].def.id, graph_cache[i].hash, out);
+    }
+    material_cleanup();
+    return 0;
+}
+
+static int oktg_dump(const char *path, const char *dir) {
+    SceneConfig cfg;
+    if (multi_is_scene(path)) {
+        MultiScene m;
+        if (multi_parse(path, &m) != 0) return 1;
+        cfg = m.base;
+    } else if (scene_parse(path, &cfg) != 0) return 1;
+    if (material_prepare(&cfg) != 0) return 1;
+    for (int i = 0; i < oktg_cache_n; i++) {
+        char out[4096];
+        snprintf(out, sizeof out, "%s/oktg-%s.png", dir, oktg_cache[i].def.name);
+        ExportImage(oktg_cache[i].image, out);
+        printf("OKTG graph=%s hash=%08x bytes=%d peak=%d scratch=%d file=%s\n",
+               oktg_cache[i].def.name, oktg_cache[i].hash,
+               oktg_cache[i].cpu_bytes, oktg_cache[i].peak_bytes,
+               oktg_cache[i].scratch_bytes, out);
+    }
+    printf("OKTG_DUMP backend=%s version=%s graphs=%d hits=%d misses=%d peak=%d scratch=%d prepare_ms=%.3f generation_ms=%.3f\n",
+           oktg_backend_id(), oktg_backend_version(), oktg_cache_n,
+           oktg_hits, oktg_misses, oktg_peak_bytes, oktg_scratch_bytes,
+           last_oktg_prepare_ms, last_oktg_gen_ms);
+    material_cleanup();
+    return 0;
+}
+
+static int oktg_pixel_test(void) {
+    static const unsigned char colours[3][4] = {
+        {0, 0, 0, 255}, {128, 128, 128, 255}, {255, 255, 255, 255}
+    };
+    unsigned char rgb[OKTG_TEX_SIZE * OKTG_TEX_SIZE * 4];
+    for (int c = 0; c < 3; c++) {
+        OktgGraph g;
+        memset(&g, 0, sizeof g);
+        snprintf(g.name, sizeof g.name, "pixel-%d", c);
+        g.size = OKTG_TEX_SIZE; g.nnode = 1; g.output = 0;
+        g.node[0].id = 0; g.node[0].op = OKTG_FLAT;
+        g.node[0].input = g.node[0].a = g.node[0].b = -1;
+        g.node[0].colour[0] = colours[c][0];
+        g.node[0].colour[1] = colours[c][1];
+        g.node[0].colour[2] = colours[c][2];
+        g.node[0].colour[3] = colours[c][3];
+        char err[128] = "";
+        uint32_t hash = 0;
+        if (oktg_generate(&g, rgb, &hash, err, sizeof err, NULL, NULL) != 0) {
+            printf("OKTG pixel %d FAILED: %s\n", c, err); return 1;
+        }
+        for (int i = 0; i < OKTG_TEX_SIZE * OKTG_TEX_SIZE; i++) {
+            if (rgb[i*4] != colours[c][0] || rgb[i*4+1] != colours[c][1] ||
+                rgb[i*4+2] != colours[c][2] || rgb[i*4+3] != colours[c][3]) {
+                printf("OKTG pixel %d FAILED at %d: %u,%u,%u,%u\n", c, i,
+                       rgb[i*4], rgb[i*4+1], rgb[i*4+2], rgb[i*4+3]);
+                return 1;
+            }
+        }
+        printf("OKTG pixel %d value=%u,%u,%u,%u hash=%08x PASS\n",
+               c, rgb[0], rgb[1], rgb[2], rgb[3], hash);
+    }
+    printf("OKTG pixel conversion PASSED\n");
+    return 0;
+}
+
+static int oktg_test(const char *path) {
+    SceneConfig cfg;
+    if (multi_is_scene(path)) {
+        MultiScene m;
+        if (multi_parse(path, &m) != 0) { printf("OKTG %s FAILED parse\n", path); return 1; }
+        cfg = m.base;
+    } else if (scene_parse(path, &cfg) != 0) {
+        printf("OKTG %s FAILED parse\n", path); return 1;
+    }
+    if (material_prepare(&cfg) != 0) { printf("OKTG %s FAILED prepare\n", path); return 1; }
+    printf("OKTG backend=%s version=%s scene=%s graphs=%d cache=%d hits=%d misses=%d\n",
+           oktg_backend_id(), oktg_backend_version(), cfg.id, cfg.noktg,
+           oktg_cache_n, oktg_hits, oktg_misses);
+    uint32_t h0 = 0;
+    for (int i = 0; i < oktg_cache_n; i++) {
+        printf("OKTG graph=%s hash=%08x bytes=%d peak=%d scratch=%d\n",
+               oktg_cache[i].def.name, oktg_cache[i].hash,
+               oktg_cache[i].cpu_bytes, oktg_cache[i].peak_bytes,
+               oktg_cache[i].scratch_bytes);
+        if (i == 0) h0 = oktg_cache[i].hash;
+    }
+    printf("OKTG memory final_cpu=%d peak=%d scratch=%d prepare_ms=%.3f generation_ms=%.3f\n",
+           oktg_cache_n * OKTG_TEX_SIZE * OKTG_TEX_SIZE * 4,
+           oktg_peak_bytes, oktg_scratch_bytes, last_oktg_prepare_ms,
+           last_oktg_gen_ms);
+    material_cleanup();
+    if (material_prepare(&cfg) != 0) return 1;
+    uint32_t h1 = oktg_cache_n ? oktg_cache[0].hash : 0;
+    printf("OKTG repeated=%s hits=%d misses=%d\n",
+           h0 && h0 == h1 ? "identical" : "DIFFERENT", oktg_hits, oktg_misses);
+    int ok = h0 != 0 && h0 == h1 && cfg.noktg > 0;
+    material_cleanup();
+    printf("OKTG %s\n", ok ? "PASSED" : "FAILED");
+    return ok ? 0 : 1;
+}
+
+static int material_test(const char *path) {
+    SceneConfig cfg;
+    int is_multi = multi_is_scene(path);
+    if (is_multi) {
+        MultiScene m;
+        if (multi_parse(path, &m) != 0) { printf("MATERIAL %s FAILED parse\n", path); return 1; }
+        cfg = m.base;
+    } else if (scene_parse(path, &cfg) != 0) {
+        printf("MATERIAL %s FAILED parse\n", path); return 1;
+    }
+    if (material_prepare(&cfg) != 0) { printf("MATERIAL %s FAILED prepare\n", path); return 1; }
+    printf("MATERIAL %s materials=%d cache=%d hits=%d misses=%d\n",
+           path, cfg.nmaterial, mat_cache_n, mat_hits, mat_misses);
+    int cpu = 0;
+    for (int i = 0; i < mat_cache_n; i++) {
+        printf("MATERIAL id=%d type=%d hash=%08x bytes=%d\n",
+               mat_cache[i].def.id, mat_cache[i].def.type,
+               mat_cache[i].hash, mat_cache[i].cpu_bytes);
+        cpu += mat_cache[i].cpu_bytes;
+    }
+    for (int gi = 0; gi < graph_cache_n; gi++)
+        cpu += graph_cache[gi].cpu_bytes;
+    printf("MATERIAL cpu_bytes=%d gpu_estimate=%d prepare_ms=%.3f generation_ms=%.3f\n",
+           cpu, cpu, last_material_prepare_ms, last_material_gen_ms);
+    for (int gi = 0; gi < graph_cache_n; gi++)
+        printf("MATERIAL graph id=%d hash=%08x bytes=%d\n",
+               graph_cache[gi].def.id, graph_cache[gi].hash, graph_cache[gi].cpu_bytes);
+    printf("MATERIAL graph_cache=%d graph_hits=%d graph_misses=%d graph_prepare_ms=%.3f graph_generation_ms=%.3f\n",
+           graph_cache_n, graph_hits, graph_misses, last_graph_prepare_ms, last_graph_gen_ms);
+    uint32_t h0 = graph_cache_n ? graph_cache[0].hash : (mat_cache_n ? mat_cache[0].hash : 0);
+    material_cleanup();
+    if (material_prepare(&cfg) != 0) return 1;
+    uint32_t h1 = graph_cache_n ? graph_cache[0].hash : (mat_cache_n ? mat_cache[0].hash : 0);
+    printf("MATERIAL repeated_hash=%s hits=%d misses=%d graph_hits=%d graph_misses=%d\n",
+           h0 == h1 ? "identical" : "DIFFERENT", mat_hits, mat_misses,
+           graph_hits, graph_misses);
+    int ok = h0 == h1 && cfg.nmaterial > 0;
+    material_cleanup();
+    printf("MATERIAL %s\n", ok ? "PASSED" : "FAILED");
+    return ok ? 0 : 1;
+}
+
+static int scene_test(const char *path) {
+    SceneConfig cfg;
+    if (scene_parse(path, &cfg) != 0) {
+        printf("SCENE %s FAILED: parse/validation\n", path);
+        return 1;
+    }
+    scene_cfg = cfg;
+    load_session_with_config(&cfg);
+    if (glon_reset() != 0) return 2;
+    int fails = 0;
+    printf("SCENE %s room=%.1fx%.1fx%.1f doors=%d switches=%d lights=%d\n",
+           cfg.id, cfg.room_w, cfg.room_d, cfg.room_h, cfg.door_count,
+           cfg.switch_count, cfg.light_count);
+    if (door_count != cfg.door_count || switch_count != cfg.switch_count ||
+        light_count != cfg.light_count) { printf("FAIL counts\n"); fails++; }
+
+    /* Closed door blocks at the data-driven portal. */
+    if (!door_leaf_collision(door0.x, door0.z + 0.4f)) {
+        printf("FAIL closed door collision\n"); fails++;
+    } else printf("PASS closed door collision\n");
+
+    /* Switch 0 controls only its configured light. */
+    if (switch_visible[0]) {
+        player.pos = (Vector3){switch_pos_x[0], 1.7f, switch_pos_z[0] + 1.5f};
+        if (use_switch() != 0 || tick_current() != 0 || get_door_status() != 0) return 2;
+        if (switch_state[0] != 1 || light_state[0] != 1) {
+            printf("FAIL switch0/light0\n"); fails++;
+        } else printf("PASS switch0 controls linked light0\n");
+        if (switch_count > 1 && light_count > 1) {
+            if (switch_state[1] != 0 || light_state[1] != 0) {
+                printf("FAIL switch0 affected light1\n"); fails++;
+            } else printf("PASS switch0 leaves unrelated light1 off\n");
+        }
+    }
+
+    /* Switch 1 controls only light 1 in the control room. */
+    if (switch_count > 1) {
+        if (glon_reset() != 0) return 2;
+        player.pos = (Vector3){switch_pos_x[1], 1.7f, switch_pos_z[1] + 1.5f};
+        if (use_switch() != 0 || tick_current() != 0 || get_door_status() != 0) return 2;
+        if (switch_state[1] != 1 || light_state[1] != 1 || light_state[0] != 0) {
+            printf("FAIL switch1/light1 composition\n"); fails++;
+        } else printf("PASS switch1 controls linked light1 only\n");
+    }
+
+    /* Door opens from native proximity after reset. */
+    if (glon_reset() != 0) return 2;
+    player.pos = (Vector3){door0.x, 1.7f, door0.z + 1.5f};
+    for (int i = 0; i < 40; i++) if (glon_update() != 0) return 2;
+    if (door_open[0] != OPEN_MAX) { printf("FAIL door open\n"); fails++; }
+    else printf("PASS door opens from proximity\n");
+
+    /* Save and reload this scene into a fresh session. */
+    char savepath[256];
+    snprintf(savepath, sizeof savepath, "/tmp/gcs2-%s-saved.gcs", cfg.id);
+    if (scene_save(savepath, &cfg) != 0 || reload_from_config(savepath) != 0) {
+        printf("FAIL scene save/reload\n"); fails++;
+    } else {
+        if (glon_reset() != 0) return 2;
+        if (switch_state[0] != 0 || light_state[0] != 0 || door_open[0] != 0) {
+            printf("FAIL reload initial state\n"); fails++;
+        } else {
+            player.pos = (Vector3){switch_pos_x[0], 1.7f, switch_pos_z[0] + 1.5f};
+            if (use_switch() != 0 || tick_current() != 0 || get_door_status() != 0) return 2;
+            if (switch_state[0] != 1 || light_state[0] != 1) {
+                printf("FAIL reload composition\n"); fails++;
+            } else printf("PASS save/reload scene\n");
+        }
+    }
+
+    /* Repeated updates must not grow loader or halt. */
+    long loader0 = (long)M[GC_LOADER_HP];
+    for (int i = 0; i < 1000; i++) {
+        player.pos = (Vector3){door0.x, 1.7f, (i & 1) ? door0.z + 1.5f : room_d * 0.25f};
+        if (glon_update() != 0) return 2;
+    }
+    long loader1 = (long)M[GC_LOADER_HP];
+    printf("SCENE loader=%ld->%ld\n", loader0, loader1);
+    if (loader0 != loader1) { printf("FAIL loader growth\n"); fails++; }
+    else printf("PASS scene loader stable\n");
+
+    printf("SCENE %s %s\n", cfg.id, fails ? "FAILED" : "PASSED");
+    return fails ? 1 : 0;
+}
+
+static int multi_test(const char *path) {
+    MultiScene m;
+    if (multi_parse(path, &m) != 0) { printf("MULTI %s FAILED: parse\n", path); return 1; }
+    multi_cfg = m;
+    load_multi_session(&m);
+    if (glon_reset() != 0) return 2;
+    int fails = 0;
+    printf("MULTI %s rooms=%d connections=%d doors=%d switches=%d lights=%d\n",
+           m.id, m.nrooms, m.nconn, m.base.door_count, m.base.switch_count, m.base.light_count);
+    if (m.nrooms < 2 || m.nconn < 1) { printf("FAIL room graph\n"); fails++; }
+    else printf("PASS room graph loaded\n");
+    int room_ok = m.nrooms >= 2;
+    for (int i = 0; i < m.nrooms; i++)
+        if (m.room[i].w <= 1 || m.room[i].d <= 1 || m.room[i].h <= 1) room_ok = 0;
+    if (!room_ok) { printf("FAIL room dimensions/positions\n"); fails++; }
+    else printf("PASS room dimensions and positions from data\n");
+
+    /* Closed door blocks the doorway; open permits through without changing Glon. */
+    MultiConn *c = &m.conn[0];
+    float side = c->axis == 0 ? (c->lo + c->hi) * 0.5f : 0;
+    if (c->axis == 0) {
+        if (multi_door_leaf_collision(c->x, c->z + 0.2f)) { printf("PASS closed door collision\n"); }
+        else { printf("FAIL closed door collision\n"); fails++; }
+        player.pos = (Vector3){c->x, 1.7f, c->z - 1.2f};
+        for (int i = 0; i < 20; i++) try_move(0, 0.08f);
+        if (player.pos.z > c->z) { printf("FAIL closed door passage\n"); fails++; }
+        else printf("PASS closed door blocks movement\n");
+        player.pos = (Vector3){c->x, 1.7f, c->z - 1.5f};
+        for (int i = 0; i < 40; i++) if (glon_update() != 0) return 2;
+        player.pos = (Vector3){c->x, 1.7f, c->z - 1.2f};
+        for (int i = 0; i < 70; i++) {
+            try_move(0, 0.08f);
+            if (glon_update() != 0) return 2;
+        }
+        if (player.pos.z <= m.room[1].z - m.room[1].d*0.5f + 0.2f) {
+            printf("FAIL open door passage z=%.2f\n", player.pos.z); fails++;
+        } else printf("PASS open door permits movement between rooms\n");
+    }
+    (void)side;
+
+    /* Every connection door independently closes/opens and blocks/permits. */
+    for (int k = 0; k < m.nconn; k++) {
+        MultiConn *cc = &m.conn[k];
+        if (glon_reset() != 0) return 2;
+        if (cc->axis == 0) {
+            if (!multi_door_leaf_collision(cc->x, cc->z + 0.2f)) {
+                printf("FAIL conn %d closed collision\n", k); fails++;
+            }
+            player.pos = (Vector3){cc->x, 1.7f, cc->z - 1.5f};
+        } else {
+            if (!multi_door_leaf_collision(cc->x + 0.2f, cc->z)) {
+                printf("FAIL conn %d closed collision\n", k); fails++;
+            }
+            player.pos = (Vector3){cc->x - 1.5f, 1.7f, cc->z};
+        }
+        for (int i = 0; i < 40; i++) if (glon_update() != 0) return 2;
+        if (door_open[cc->door] != OPEN_MAX) {
+            printf("FAIL conn %d door did not open\n", k); fails++;
+        } else printf("PASS conn %d door opens independently\n", k);
+    }
+    if (glon_reset() != 0) return 2;
+
+    /* Switches in both rooms operate their own lights, independent of player room. */
+    if (glon_reset() != 0) return 2;
+    for (int i = 0; i < m.base.switch_count; i++) {
+        if (!switch_visible[i]) continue;
+        player.pos = (Vector3){switch_pos_x[i], 1.7f, switch_pos_z[i] + 1.5f};
+        if (use_switch() != 0 || tick_current() != 0 || get_door_status() != 0) return 2;
+        if (switch_state[i] != 1 || light_state[i] != 1) {
+            printf("FAIL switch %d/light %d\n", i, i); fails++;
+        } else printf("PASS switch %d controls linked light %d\n", i, i);
+    }
+    int door_before = door_open[0];
+    if (dispatch_event("use-s0") != 0 || tick_current() != 0 || get_door_status() != 0) return 2;
+    if (door_open[0] != door_before) { printf("FAIL switch changed door\n"); fails++; }
+    else printf("PASS switch and door independence\n");
+
+    /* Save/reload the multi-room graph into a fresh session. */
+    char savepath[256];
+    snprintf(savepath, sizeof savepath, "/tmp/gcs3-%s-saved.gcs", m.id);
+    if (multi_save(savepath, &m) != 0 || reload_from_multi(savepath) != 0) {
+        printf("FAIL multi save/reload\n"); fails++;
+    } else {
+        if (glon_reset() != 0) return 2;
+        if (switch_state[0] != 0 || light_state[0] != 0 || door_open[0] != 0) {
+            printf("FAIL multi reload initial state\n"); fails++;
+        } else printf("PASS multi save/reload\n");
+    }
+
+    long loader0 = (long)M[GC_LOADER_HP];
+    for (int i = 0; i < 1000; i++) {
+        player.pos = (Vector3){m.room[0].x, 1.7f, (i & 1) ? m.room[0].z + 1.0f : m.room[1].z - 1.0f};
+        if (glon_update() != 0) return 2;
+    }
+    long loader1 = (long)M[GC_LOADER_HP];
+    printf("MULTI loader=%ld->%ld\n", loader0, loader1);
+    if (loader0 != loader1) { printf("FAIL loader growth\n"); fails++; }
+    else printf("PASS multi loader stable\n");
+    int64_t c0 = now_ns();
+    long chits = 0;
+    for (int i = 0; i < 200000; i++) {
+        float px = multi_cfg.room[0].x + (float)(i % 17) * 0.05f;
+        float pz = multi_cfg.room[0].z + (float)(i % 13) * 0.05f;
+        chits += point_in_walkable(px, pz);
+        chits += multi_door_leaf_collision(px, pz);
+    }
+    int64_t c1 = now_ns();
+    printf("MULTI collision ns/query=%.1f hits=%ld config_bytes=%zu\n",
+           (double)(c1 - c0) / 400000.0, chits, sizeof(MultiScene));
+    printf("MULTI %s %s\n", m.id, fails ? "FAILED" : "PASSED");
+    return fails ? 1 : 0;
+}
+
+static int host_test(void) {
+    load_session();
+    if (glon_reset() != 0) return 2;
+    int fails = 0;
+    int v;
+    printf("TEST initial closed\n");
+    if (door_open[0] != 0 || door_target[0] != 0) { printf("FAIL initial state\n"); fails++; }
+    else printf("PASS initial closed\n");
+
+    /* About 2 seconds of proximity: Glon must open fully. */
+    player.pos = (Vector3){0, 1.7f, -4.5f};
+    for (int i = 0; i < 40; i++) if (glon_update() != 0) return 2;
+    printf("TEST near open: open=%d target=%d\n", door_open[0], door_target[0]);
+    if (door_open[0] != OPEN_MAX || door_target[0] != OPEN_MAX) { printf("FAIL near open\n"); fails++; }
+    else printf("PASS near open\n");
+
+    /* Native distance query must agree with the activation zone. */
+    player.pos = (Vector3){0, 1.7f, -4.5f};
+    if (!player_near_door(0)) { printf("FAIL native near distance\n"); fails++; }
+    else printf("PASS native near distance\n");
+    player.pos = (Vector3){0, 1.7f, 4.0f};
+    if (player_near_door(0)) { printf("FAIL native far distance\n"); fails++; }
+    else printf("PASS native far distance\n");
+
+    /* Native collision must block a closed door. */
+    int closed_blocked;
+    if (glon_reset() != 0) return 2;
+    closed_blocked = door_leaf_collision(0, -6.9f);
+    if (!closed_blocked) { printf("FAIL closed collision\n"); fails++; }
+    else printf("PASS closed collision blocked\n");
+    player.pos = (Vector3){0, 1.7f, -7.6f};
+    for (int i = 0; i < 20; i++) try_move(0, 0.08f);
+    if (player.pos.z > -6.9f) { printf("FAIL closed walk-through\n"); fails++; }
+    else printf("PASS closed door blocks movement\n");
+
+    /* Glon opens; native collision must allow the same path. */
+    player.pos = (Vector3){0, 1.7f, -4.5f};
+    for (int i = 0; i < 40; i++) if (glon_update() != 0) return 2;
+    if (door_leaf_collision(0, -6.9f)) { printf("FAIL open collision\n"); fails++; }
+    else printf("PASS open collision clear\n");
+    player.pos = (Vector3){0, 1.7f, -7.6f};
+    for (int i = 0; i < 30; i++) {
+        try_move(0, 0.08f);
+        if (glon_update() != 0) return 2;
+    }
+    printf("TEST walk-through z=%.3f\n", player.pos.z);
+    if (player.pos.z < -6.8f) { printf("FAIL walk-through\n"); fails++; }
+    else printf("PASS walk-through\n");
+
+    /* Leaving closes after the Glon-owned delay. */
+    player.pos = (Vector3){0, 1.7f, 2.5f};
+    for (int i = 0; i < 130; i++) if (glon_update() != 0) return 2;
+    printf("TEST far close: open=%d target=%d timer=%d\n", door_open[0], door_target[0], door_timer[0]);
+    if (door_open[0] != 0 || door_target[0] != 0) { printf("FAIL far close\n"); fails++; }
+    else printf("PASS far close\n");
+
+    /* Obstruction: hold the doorway while closing; Glon must reverse. */
+    player.pos = (Vector3){0, 1.7f, -6.9f};
+    for (int i = 0; i < 3; i++) if (glon_update() != 0) return 2;
+    if (door_target[0] != OPEN_MAX) { printf("FAIL obstruction target\n"); fails++; }
+    else printf("PASS obstruction reverse\n");
+
+    /* Invalid component/state tokens must be ignored, never fall back to C. */
+    if (glon_reset() != 0) return 2;
+    int before = door_open[0];
+    if (dispatch_event("in7-0") != 0) { printf("FAIL invalid id event\n"); fails++; }
+    if (get_door_status() != 0) return 2;
+    if (door_open[0] != before) { printf("FAIL invalid id changed state\n"); fails++; }
+    else printf("PASS invalid component id ignored\n");
+    if (dispatch_event("in0-4") != 0) { printf("FAIL invalid state event\n"); fails++; }
+    if (get_door_status() != 0) return 2;
+    if (door_open[0] != before) { printf("FAIL invalid state changed state\n"); fails++; }
+    else printf("PASS invalid component state ignored\n");
+
+    /* Switch -> light composition. Glon owns switch, light and the link. */
+    if (glon_reset() != 0) return 2;
+    player.pos = (Vector3){switch_pos_x[0], 1.7f, switch_pos_z[0] + 1.7f};
+    if (!player_near_switch(0)) { printf("FAIL switch native distance\n"); fails++; }
+    if (use_switch() != 0 || run_block(tick_block7, "switch tick") != 0 ||
+        get_door_status() != 0) return 2;
+    if (switch_state[0] != 1 || light_state[0] != 1 || light_state[1] != 0) {
+        printf("FAIL switch on state sw=%d l0=%d l1=%d\n",
+               switch_state[0], light_state[0], light_state[1]);
+        fails++;
+    } else printf("PASS switch controls linked light\n");
+    if (use_switch() != 0 || run_block(tick_block7, "switch toggle") != 0 ||
+        get_door_status() != 0) return 2;
+    if (switch_state[0] != 0 || light_state[0] != 0) {
+        printf("FAIL switch off state\n"); fails++;
+    } else printf("PASS switch toggles light off\n");
+
+    /* Unlinked switch/light must not affect each other. */
+    if (glon_reset() != 0) return 2;
+    if (dispatch_event("use-s1") != 0 || run_block(tick_block7, "unlinked tick") != 0 ||
+        get_door_status() != 0) return 2;
+    if (switch_state[1] != 1 || light_state[1] != 0 || light_state[0] != 0) {
+        printf("FAIL unlinked switch state\n"); fails++;
+    } else printf("PASS unlinked switch leaves light off\n");
+
+    /* Multiple events before one tick: both switches, only light 0 follows. */
+    if (glon_reset() != 0) return 2;
+    if (dispatch_event("use-s0") != 0 || dispatch_event("use-s1") != 0 ||
+        run_block(tick_block7, "multi-event tick") != 0 || get_door_status() != 0) return 2;
+    if (switch_state[0] != 1 || switch_state[1] != 1 ||
+        light_state[0] != 1 || light_state[1] != 0) {
+        printf("FAIL multi-event composition\n"); fails++;
+    } else printf("PASS multiple events ordered in one update\n");
+
+    /* Switch operation must not disturb the door. */
+    if (glon_reset() != 0) return 2;
+    player.pos = (Vector3){0, 1.7f, -4.5f};
+    for (int i = 0; i < 40; i++) if (glon_update() != 0) return 2;
+    int door_before = door_open[0];
+    if (dispatch_event("use-s0") != 0 || run_block(tick_block7, "independence tick") != 0 ||
+        get_door_status() != 0) return 2;
+    if (door_open[0] != door_before) { printf("FAIL switch moved door\n"); fails++; }
+    else printf("PASS switch and door independence\n");
+
+    /* Invalid switch id is ignored. */
+    int switch_before = switch_state[0];
+    if (dispatch_event("use-s2") != 0 || run_block(tick_block7, "invalid switch tick") != 0 ||
+        get_door_status() != 0) return 2;
+    if (switch_state[0] != switch_before) { printf("FAIL invalid switch changed state\n"); fails++; }
+    else printf("PASS invalid switch id ignored\n");
+
+    /* Save and reload the component description into a fresh session. */
+    if (glon_reset() != 0) return 2;
+    if (scene_save("/tmp/gcs1-scene.gcs", &scene_cfg) != 0) {
+        printf("FAIL save scene config\n"); fails++;
+    } else if (reload_from_config("/tmp/gcs1-scene.gcs") != 0) {
+        printf("FAIL reload scene config\n"); fails++;
+    } else {
+        if (glon_reset() != 0) return 2;
+        if (switch_state[0] != 0 || light_state[0] != 0) {
+            printf("FAIL reload initial state\n"); fails++;
+        } else if (dispatch_event("use-s0") != 0 ||
+                   run_block(tick_block7, "reload switch tick") != 0 ||
+                   get_door_status() != 0) return 2;
+        else if (switch_state[0] != 1 || light_state[0] != 1) {
+            printf("FAIL reload composition\n"); fails++;
+        } else printf("PASS save/reload config and composition\n");
+    }
+    FILE *bad = fopen("/tmp/gcs1-bad.gcs", "w");
+    if (bad) {
+        fputs("component door 0 host=wrong.0 init=0\n", bad);
+        fclose(bad);
+        SceneConfig bad_cfg;
+        if (scene_parse("/tmp/gcs1-bad.gcs", &bad_cfg) == 0) {
+            printf("FAIL malformed config accepted\n"); fails++;
+        } else printf("PASS malformed config rejected\n");
+    } else { printf("FAIL malformed config setup\n"); fails++; }
+    if (reload_from_config("/tmp/gcs1-scene.gcs") != 0 || glon_reset() != 0) return 2;
+
+    /* Event ordering: inputs for two instances arrive before one tick. */
+    door_count = 7;
+    if (glon_reset() != 0) return 2;
+    if (dispatch_event("in1-1") != 0 || dispatch_event("in2-1") != 0) return 2;
+    if (run_block(tick_block7, "event-order tick") != 0 || get_door_status() != 0) return 2;
+    if (door_target[1] != OPEN_MAX || door_target[2] != OPEN_MAX ||
+        door_target[0] != 0 || door_target[3] != 0) {
+        printf("FAIL event ordering targets=%d,%d,%d,%d\n",
+               door_target[0], door_target[1], door_target[2], door_target[3]);
+        fails++;
+    } else printf("PASS event ordering\n");
+    door_count = 1;
+    if (glon_reset() != 0) return 2;
+
+    /* Repeated operations must not re-parse or grow the loader. */
+    long loader0 = (long)M[GC_LOADER_HP];
+    for (int i = 0; i < 1000; i++) {
+        player.pos = (i & 1) ? (Vector3){0, 1.7f, -4.5f} : (Vector3){0, 1.7f, 2.5f};
+        if (glon_update() != 0) return 2;
+    }
+    long loader1 = (long)M[GC_LOADER_HP];
+    printf("TEST repeated updates loader=%ld->%ld\n", loader0, loader1);
+    if (loader0 != loader1) { printf("FAIL loader growth\n"); fails++; }
+    else printf("PASS repeated updates loader stable\n");
+
+    /* Seven independent Glon door states: open one at a time, then close all. */
+    door_count = 7;
+    if (glon_reset() != 0) return 2;
+    for (int i = 0; i < DOOR_COUNT; i++) {
+        if (glon_reset() != 0) return 2;
+        player.pos = (Vector3){doors[i].x, 1.7f, doors[i].z + 1.5f};
+        for (int k = 0; k < 20; k++) if (glon_update() != 0) return 2;
+        int others = 0;
+        for (int j = 0; j < DOOR_COUNT; j++) if (j != i && door_open[j] != 0) others++;
+        if (door_open[i] != OPEN_MAX || others != 0) {
+            printf("FAIL seven-door independence i=%d open=%d others=%d\n", i, door_open[i], others);
+            fails++;
+        }
+    }
+    if (!fails) printf("PASS seven-door independent activation\n");
+    player.pos = (Vector3){0, 1.7f, 4.0f};
+    for (int k = 0; k < 140; k++) if (glon_update() != 0) return 2;
+    int still_open = 0;
+    for (int i = 0; i < DOOR_COUNT; i++) if (door_open[i] != 0) still_open++;
+    if (still_open) { printf("FAIL seven-door close all open=%d\n", still_open); fails++; }
+    else printf("PASS seven-door close all\n");
+
+    /* Seven-door Glon timing (headless). */
+    glon_reset();
+    int64_t t0 = now_ns();
+    for (int i = 0; i < 1000; i++) {
+        player.pos.x = (float)((i % 7) - 3) * 3.0f;
+        player.pos.z = -4.5f;
+        if (glon_update() != 0) return 2;
+    }
+    int64_t t1 = now_ns();
+    printf("BENCH glon-7doors %.3f ms/update loader=%ld\n",
+           (double)(t1 - t0) / 1e6 / 1000.0, (long)M[GC_LOADER_HP]);
+    door_count = 1;
+    glon_reset();
+    t0 = now_ns();
+    for (int i = 0; i < 1000; i++) {
+        player.pos = (Vector3){0, 1.7f, (i & 1) ? -4.5f : 2.5f};
+        if (glon_update() != 0) return 2;
+    }
+    t1 = now_ns();
+    printf("BENCH glon-1door %.3f ms/update loader=%ld\n",
+           (double)(t1 - t0) / 1e6 / 1000.0, (long)M[GC_LOADER_HP]);
+    v = door_open[0] >= 0;
+    (void)v;
+    printf("RESULT %s glon_errors=%d\n", fails ? "FAILED" : "PASSED", glon_errors);
+    return fails ? 1 : 0;
+}
+
+static void shot_frame(const char *name, const char *title) {
+    BeginDrawing();
+    ClearBackground((Color){12, 16, 20, 255});
+    Camera3D c = camera_from_player(1280.0f / 720.0f);
+    draw_scene(c);
+    DrawText(title, 28, 28, 24, (Color){220, 230, 235, 255});
+    EndDrawing();
+    TakeScreenshot(name);
+}
+
+static int write_multi_shots(const char *dir) {
+    if (glon_reset() != 0) return 2;
+    if (chdir(dir) != 0) { fprintf(stderr, "glon-gcs5: cannot chdir %s\n", dir); return 2; }
+    SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_WINDOW_RESIZABLE);
+    InitWindow(1280, 720, "Glon GCS-6 OpenKTG textures");
+    if (material_upload_all() != 0) return 2;
+    SetTargetFPS(60);
+    DisableCursor();
+    MultiConn *c = &multi_cfg.conn[0];
+    MultiRoom *ra = &multi_cfg.room[c->a];
+    MultiRoom *rb = &multi_cfg.room[c->b];
+    float side = c->axis == 0 ? (ra->z < rb->z ? 1.0f : -1.0f)
+                              : (ra->x < rb->x ? 1.0f : -1.0f);
+    /* 00 Room A at its spawn. */
+    player.pos = (Vector3){ra->x, 1.7f, ra->z - 2.0f};
+    player.yaw = 180.0f; player.pitch = -4.0f;
+    shot_frame("00-room-a.png", "Room A - medical treatment");
+
+    /* 01 door closed, viewed from Room A. */
+    if (c->axis == 0) {
+        player.pos = (Vector3){c->x, 1.7f, c->z - side * 2.2f};
+        player.yaw = side > 0 ? 180.0f : 0.0f;
+    } else {
+        player.pos = (Vector3){c->x - side * 2.2f, 1.7f, c->z};
+        player.yaw = side > 0 ? 90.0f : 270.0f;
+    }
+    player.pitch = -3.0f;
+    shot_frame("01-door-closed.png", "Room A -> Room B - door CLOSED");
+
+    /* 02 door open from Room A. */
+    player.pos = (Vector3){c->x, 1.7f, c->z - side * 1.5f};
+    for (int i = 0; i < 40; i++) if (glon_update() != 0) break;
+    if (c->axis == 0) {
+        player.pos = (Vector3){c->x, 1.7f, c->z - side * 2.2f};
+        player.yaw = side > 0 ? 180.0f : 0.0f;
+    } else {
+        player.pos = (Vector3){c->x - side * 2.2f, 1.7f, c->z};
+        player.yaw = side > 0 ? 90.0f : 270.0f;
+    }
+    player.pitch = -3.0f;
+    shot_frame("02-door-open.png", "Room A -> Room B - door OPEN");
+
+    /* 03 Room B with its lights off. */
+    player.pos = (Vector3){rb->x, 1.7f, rb->z + 2.0f};
+    player.yaw = 0.0f; player.pitch = -4.0f;
+    shot_frame("03-room-b.png", "Room B - control room, lights OFF");
+
+    /* 04 Room B switch 1 controls light 1. */
+    if (switch_count > 1 && switch_visible[1]) {
+        player.pos = (Vector3){switch_pos_x[1], 1.7f, switch_pos_z[1] + 1.5f};
+        if (use_switch() != 0) return 2;
+        if (glon_update() != 0) return 2;
+        player.pos = (Vector3){rb->x, 1.7f, rb->z + 2.0f};
+        player.yaw = 0.0f; player.pitch = -4.0f;
+        shot_frame("04-room-b-light.png", "Room B - switch 1 / light 1 ON");
+    }
+
+    /* 10..12 material close-ups in Room A. */
+    player.pos = (Vector3){ra->x + ra->w * 0.5f - 1.0f, 1.7f, ra->z};
+    player.yaw = 90.0f; player.pitch = 0.0f;
+    shot_frame("10-wall-close.png", "wall material close-up");
+    player.pos = (Vector3){ra->x, 1.2f, ra->z};
+    player.yaw = 0.0f; player.pitch = -70.0f;
+    shot_frame("11-floor-close.png", "floor material close-up");
+    if (switch_count > 0 && switch_visible[0]) {
+        player.pos = (Vector3){switch_pos_x[0], 1.35f, switch_pos_z[0] + 1.2f};
+        player.yaw = 0.0f; player.pitch = -5.0f;
+        shot_frame("12-panel-close.png", "panel material close-up");
+    }
+
+    /* 05 save/reload the multi-room graph. */
+    if (multi_save("scene-saved.gcs", &multi_cfg) != 0) return 2;
+    if (reload_from_multi("scene-saved.gcs") != 0 || glon_reset() != 0) return 2;
+    if (material_upload_all() != 0) return 2;
+    player.pos = (Vector3){ra->x, 1.7f, ra->z - 2.0f};
+    player.yaw = 180.0f; player.pitch = -4.0f;
+    shot_frame("05-reloaded.png", "Reloaded multi-room configuration");
+
+    material_cleanup();
+    CloseWindow();
+    printf("multi shots written to %s\n", dir);
+    return 0;
+}
+
+static int write_shots(const char *dir) {
+    load_session();
+    if (multi_mode) return write_multi_shots(dir);
+    if (glon_reset() != 0) return 2;
+    if (chdir(dir) != 0) { fprintf(stderr, "glon-gcs2: cannot chdir %s\n", dir); return 2; }
+    SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_WINDOW_RESIZABLE);
+    InitWindow(1280, 720, "Glon GCS-6 OpenKTG textures");
+    if (material_upload_all() != 0) return 2;
+    SetTargetFPS(60);
+    DisableCursor();
+
+    char title[256];
+    snprintf(title, sizeof title, "%s - components initial", scene_cfg.id);
+    shot_frame("00-initial.png", title);
+
+    if (switch_count > 0 && switch_visible[0]) {
+        player.pos = (Vector3){switch_pos_x[0], 1.7f, switch_pos_z[0] + 1.5f};
+        if (use_switch() != 0) return 2;
+        if (glon_update() != 0) return 2;
+        player.pos = (Vector3){spawn_x, spawn_y, spawn_z};
+        player.yaw = (float)spawn_yaw; player.pitch = -4.0f;
+        snprintf(title, sizeof title, "%s - switch 0 / linked light ON", scene_cfg.id);
+        shot_frame("01-switch0.png", title);
+    }
+    if (switch_count > 1 && switch_visible[1]) {
+        if (glon_reset() != 0) return 2;
+        player.pos = (Vector3){switch_pos_x[1], 1.7f, switch_pos_z[1] + 1.5f};
+        if (use_switch() != 0) return 2;
+        if (glon_update() != 0) return 2;
+        player.pos = (Vector3){spawn_x, spawn_y, spawn_z};
+        player.yaw = (float)spawn_yaw; player.pitch = -4.0f;
+        snprintf(title, sizeof title, "%s - switch 1 / linked light ON", scene_cfg.id);
+        shot_frame("02-switch1.png", title);
+    }
+
+    if (glon_reset() != 0) return 2;
+    player.pos = (Vector3){door0.x, 1.7f, door0.z + 1.5f};
+    for (int i = 0; i < 40; i++) if (glon_update() != 0) break;
+    player.pos = (Vector3){spawn_x, spawn_y, spawn_z};
+    player.yaw = (float)spawn_yaw; player.pitch = -4.0f;
+    snprintf(title, sizeof title, "%s - door open, lights off", scene_cfg.id);
+    shot_frame("03-door-open.png", title);
+
+    /* Material close-ups. */
+    player.pos = (Vector3){room_w * 0.20f, 1.7f, -room_d * 0.5f + 1.2f};
+    player.yaw = 0.0f; player.pitch = 0.0f;
+    shot_frame("10-wall-close.png", "wall material close-up");
+    player.pos = (Vector3){0.0f, 1.2f, 0.0f};
+    player.yaw = 0.0f; player.pitch = -70.0f;
+    shot_frame("11-floor-close.png", "floor material close-up");
+    if (switch_count > 0 && switch_visible[0]) {
+        player.pos = (Vector3){switch_pos_x[0], 1.35f, switch_pos_z[0] + 1.2f};
+        player.yaw = 0.0f; player.pitch = -5.0f;
+        shot_frame("12-panel-close.png", "panel material close-up");
+    }
+    if (scene_save("scene-saved.gcs", &scene_cfg) != 0) return 2;
+    if (reload_from_config("scene-saved.gcs") != 0 || glon_reset() != 0) return 2;
+    if (material_upload_all() != 0) return 2;
+    player.pos = (Vector3){spawn_x, spawn_y, spawn_z};
+    player.yaw = (float)spawn_yaw; player.pitch = -4.0f;
+    snprintf(title, sizeof title, "%s - reloaded configuration", scene_cfg.id);
+    shot_frame("04-reloaded.png", title);
+
+    material_cleanup();
+    CloseWindow();
+    printf("shots written to %s for %s\n", dir, scene_cfg.id);
+    return 0;
+}
+
+static int bench_mode(int frames, int n_doors) {
+    int64_t load0 = now_ns();
+    load_session();
+    int64_t load1 = now_ns();
+    if (!multi_mode) door_count = n_doors;
+    if (glon_reset() != 0) return 2;
+    SetConfigFlags(FLAG_MSAA_4X_HINT);
+    InitWindow(1280, 720, "Glon GCS-6 OpenKTG benchmark");
+    if (material_upload_all() != 0) return 2;
+    SetTargetFPS(0);
+    DisableCursor();
+    double *ft = malloc((size_t)frames * sizeof *ft);
+    int n = 0;
+    double glon_total = 0.0;
+    long total_events = 0;
+    double total_event_ms = 0.0, total_tick_ms = 0.0, total_status_ms = 0.0;
+    double total_draw_ms = 0.0;
+    for (int i = 0; i < frames; i++) {
+        int64_t a = now_ns();
+        /* Scripted deterministic camera sweep through the doorway and back. */
+        float t = (float)i / (float)frames;
+        player.pos.x = sinf(t * 6.2831853f) * 4.0f;
+        player.pos.z = (t < 0.5f) ? (4.0f - t * 18.0f) : (-5.0f + (t - 0.5f) * 18.0f);
+        if (glon_update() != 0) break;
+        int64_t draw0 = now_ns();
+        BeginDrawing();
+        ClearBackground((Color){10, 14, 18, 255});
+        Camera3D c = camera_from_player(1280.0f / 720.0f);
+        draw_scene(c);
+        DrawText(TextFormat("GLON RAYLIB  %.1f FPS  doors=%d  glon=%.3f ms",
+                            GetFPS(), n_doors, last_glon_ms), 20, 20, 20,
+                 (Color){220, 230, 235, 255});
+        EndDrawing();
+        int64_t draw1 = now_ns();
+        total_draw_ms += (double)(draw1 - draw0) / 1e6;
+        int64_t b = now_ns();
+        ft[n++] = (double)(b - a) / 1e6;
+        glon_total += last_glon_ms;
+        total_events += last_event_count;
+        total_event_ms += last_event_ms;
+        total_tick_ms += last_tick_ms;
+        total_status_ms += last_status_ms;
+    }
+    material_cleanup();
+    CloseWindow();
+    for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if (ft[j] < ft[i]) {
+        double tmp = ft[i]; ft[i] = ft[j]; ft[j] = tmp;
+    }
+    double sum = 0; for (int i = 0; i < n; i++) sum += ft[i];
+    double p95 = n ? ft[(int)(n * 0.95)] : 0;
+    printf("BENCH frame n=%d avg=%.3f ms p95=%.3f ms fps=%.1f glon=%.3f ms events=%ld event_avg=%.4f tick_avg=%.4f status_avg=%.4f loader=%ld\n",
+           n, n ? sum / n : 0, p95, n && sum > 0 ? 1000.0 * n / sum : 0,
+           n ? glon_total / n : 0, total_events,
+           n ? total_event_ms / n : 0, n ? total_tick_ms / n : 0,
+           n ? total_status_ms / n : 0, (long)M[GC_LOADER_HP]);
+    printf("BENCH draw_avg=%.3f ms scene_load=%.3f ms config_bytes=%zu\n",
+           n ? total_draw_ms / n : 0,
+           (double)(load1 - load0) / 1e6,
+           multi_mode ? sizeof(MultiScene) : sizeof(SceneConfig));
+    free(ft);
+    return 0;
+}
+
+static int interactive(void) {
+    load_session();
+    if (glon_reset() != 0) return 2;
+    SetConfigFlags(FLAG_MSAA_4X_HINT);
+    InitWindow(1280, 720, "Glon GCS-6 OpenKTG textures");
+    if (material_upload_all() != 0) return 2;
+    SetTargetFPS(60);
+    DisableCursor();
+    const char *env = getenv("GLON_DOORS");
+    if (env) { int n = atoi(env); if (n >= 1 && n <= DOOR_COUNT) door_count = n; }
+    int64_t prev = now_ns();
+    while (!WindowShouldClose()) {
+        int64_t now = now_ns();
+        float dt = (float)(now - prev) / 1e9f;
+        prev = now;
+        if (dt > 0.1f) dt = 0.1f;
+        update_camera_input(dt);
+        if (IsKeyPressed(KEY_E) && use_switch() != 0) break;
+        if (glon_update() != 0) break;
+        BeginDrawing();
+        ClearBackground((Color){10, 14, 18, 255});
+        Camera3D c = camera_from_player(1280.0f / 720.0f);
+        draw_scene(c);
+        DrawText("GLON RAYLIB - MED BAY / AUTOMATIC DOOR", 20, 20, 20, (Color){220, 230, 235, 255});
+        DrawText(TextFormat("WASD move  mouse look  E switch  ESC exit | door %d/64  switch %d  light %d  Glon %.3f ms",
+                            door_open[0], switch_state[0], light_state[0], last_glon_ms), 20, 48, 18,
+                 (Color){170, 190, 200, 255});
+        if (player_near_switch(0))
+            DrawText("E  TOGGLE WALL SWITCH", 20, 74, 18, (Color){235, 220, 150, 255});
+        EndDrawing();
+    }
+    material_cleanup();
+    CloseWindow();
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    const char *root = getenv("GLON_ROOT");
+    if (root && *root) root_dir = root;
+    if (argc > 1 && strcmp(argv[1], "--test") == 0) return host_test();
+    if (argc > 2 && strcmp(argv[1], "--scene-test") == 0) return scene_test(argv[2]);
+    if (argc > 2 && strcmp(argv[1], "--multi-test") == 0) return multi_test(argv[2]);
+    if (argc > 2 && strcmp(argv[1], "--material-test") == 0) return material_test(argv[2]);
+    if (argc > 2 && strcmp(argv[1], "--oktg-test") == 0) return oktg_test(argv[2]);
+    if (argc > 1 && strcmp(argv[1], "--oktg-pixel-test") == 0) return oktg_pixel_test();
+    if (argc > 3 && strcmp(argv[1], "--graph-dump") == 0) return graph_dump(argv[2], argv[3]);
+    if (argc > 3 && strcmp(argv[1], "--oktg-dump") == 0) return oktg_dump(argv[2], argv[3]);
+    if (argc > 2 && strcmp(argv[1], "--shots") == 0) return write_shots(argv[2]);
+    if (argc > 1 && strcmp(argv[1], "--bench") == 0) {
+        int frames = argc > 2 ? atoi(argv[2]) : 600;
+        return bench_mode(frames, 1);
+    }
+    if (argc > 1 && strcmp(argv[1], "--bench7") == 0) {
+        int frames = argc > 2 ? atoi(argv[2]) : 600;
+        return bench_mode(frames, 7);
+    }
+    return interactive();
+}

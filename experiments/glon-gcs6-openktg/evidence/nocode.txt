@@ -1,0 +1,26 @@
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=postfreeze-openktg-bulkhead graphs=2 cache=2 hits=0 misses=2
+OKTG graph=postfreeze-bulkhead hash=16779fc2 bytes=262144 peak=2625536 scratch=4096
+OKTG graph=postfreeze-normal hash=d1d587ef bytes=262144 peak=2101248 scratch=448
+OKTG memory final_cpu=524288 peak=2625536 scratch=4096 prepare_ms=38.250 generation_ms=37.490
+OKTG repeated=identical hits=0 misses=2
+OKTG PASSED
+SCENE postfreeze-openktg-bulkhead room=11.0x7.5x4.1 doors=1 switches=1 lights=1
+PASS closed door collision
+PASS switch0 controls linked light0
+PASS door opens from proximity
+PASS save/reload scene
+SCENE loader=43316->43316
+PASS scene loader stable
+SCENE postfreeze-openktg-bulkhead PASSED
+Post-freeze checks:
+  executable  d0c02a0f6e60478089fdf703b0bf7729962e661c5ce6e49839f2c36181de805d
+  host       44ecc63ceb95788dad61855a11aa8edddffcf8f9b871560531a480525593e295
+  adapter    abe7840dc438e11a38a074782a3076e91c30c08344a103ac87c1b96ea7f3027f
+  Glon       7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030
+  freeze     d16402455716d05aaa71ad26df7e67e492f85980ebf786d33b2233b1bb89aee8
+  acceptance wall hash=16779fc2; normal hash=d1d587ef; peak=2625536; final=524288
+  scene save/reload PASSED; loader 43316->43316
+  screenshots: evidence/openktg-accept/
+Freeze file sha256: d16402455716d05aaa71ad26df7e67e492f85980ebf786d33b2233b1bb89aee8
+Acceptance scene: scene-openktg-accept.gcs
+Acceptance shots: evidence/openktg-accept/
