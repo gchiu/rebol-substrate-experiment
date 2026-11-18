@@ -3,8 +3,8 @@
 Phase A only. No host ingestion, renderer optimisation or component-state
 scaling is implemented.
 
-Base: accepted GCS-7 documentation commit `4f656ed`. No GCS-7 asset or behaviour
-was changed.
+Base: accepted GCS-7 documentation commit `4f656ed`.
+Implementation commit: `ecd4c06`. No GCS-7 asset or behaviour was changed.
 
 ## What is implemented
 

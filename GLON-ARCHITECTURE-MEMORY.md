@@ -1750,6 +1750,63 @@ frozen GCS-6 executable `d0c02a0f...de805d`, raylib 5.5/WSLg]
   ACQUISITION,TRANSLATIONS,MISSING-OPERATORS}.md`, `materials/catalogue.json`,
   `evidence/`, `references/`.
 
+## 19. GCS-9 Phase A procedural world descriptor [MEASURED]
+
+[MEASURED 2026-11-19, branch `glon-gcs9-procedural`, base `4f656ed`,
+Linux/WSL, 64K reference map, default managed heap `[32768,40000)`, loader heap
+`[40000,54800)`, `-O2`]
+
+- **Commit `ecd4c06`** adds `experiments/glon-gcs9-procedural/`: a loadable
+  Glon `world.glon` vocabulary, one high-level command
+  `world/build-grid rows cols seed`, a generic flat descriptor and a C
+  verifier. No host ingestion, renderer change, dynamic component scaling,
+  Android work, frozen S1 change or memory-map change is included.
+- **Descriptor schema:** header `[magic,version,units,nrooms,nconn,ncomp,
+  spawn_room,spawn_x,spawn_y,spawn_z,spawn_yaw]`; room records
+  `[id,x,z,width,depth,height,palette]`; connection records
+  `[id,room_a,room_b,wall_a,wall_b,width,kind]`; component records
+  `[id,type,room,x,y,z,rotation,width,init]`. Coordinates are millimetres.
+  Records are flat, fixed-size and counted by the header; the grid is only the
+  current recipe.
+- **Runtime construction:** Glon chooses room count/layout, dimensions,
+  adjacency, deterministic variation, palette and component placements. The
+  bounded NaSch LCG (A=101, C=12345, M=2^20) is reused; multiplication stays
+  below the tagged-integer ceiling. One managed `GC_KIND_BLOCK` is allocated and
+  filled by existing MASM `alloc`/block helpers.
+- **Verified cases:** 1x1 -> 1 room, 0 connections, 27 cells; 2x5 -> 10 rooms,
+  13 connections, 262 cells; 10x10 -> 100 rooms, 180 open-portal connections,
+  100 light placement records, 2,871 cells. Counts, sequential IDs, references,
+  reachability, widths and component room references pass. Same-seed hashes are
+  stable and seed+1 differs:
+  `effa201b2a8c37e1`/`d86a413d29503a41`,
+  `43a5e94c10692c3b`/`e26dd321eba1d88b`,
+  `250146968fdd80f1`/`0774e29757b74121`.
+- **Measured resources:** `world.glon` is 7,581 bytes. Loader after prelude is
+  41,228 cells, after `world.glon` 42,482, after the largest command block
+  42,598; construction does not grow it. 100-room heap high is 37,312 cells
+  (2,688 below the managed-heap limit); GC count 2. Recorded 100-room build:
+  120.219 ms; repeats 123.126–125.258 ms, median 124.677 ms.
+- **Reclamation finding:** `world/build-grid` clears its internal global before
+  returning. After the verifier hashes/copies the descriptor, explicit
+  collection reclaims 3,904 cells for the 100-room case. Construction-time
+  descriptor storage is therefore reclaimable after host ingestion without
+  retaining a Glon object; authority remains with the Glon-generated records.
+- **Return-stack finding:** the first implementation used one recursive frame
+  per room and exhausted the return stack at 100 rooms (`RP` guard observed at
+  16,412; required floor `DS_INIT=16,384`). The fix batches ten rooms per frame
+  and separates east/south connection iteration into row/column recursion.
+  This is generator code only; no S1/runtime/parser/GC change.
+- **Preservation:** `./check-frozen-s1.sh` passes at
+  `f90496c26dc45c7a387d8fc8639cd2781507d3d2`; the GCS-7 material-library test
+  passes all eight material hashes and all four scenes. No tracked file outside
+  the new experiment differs from `4f656ed`.
+- **Not implemented:** host descriptor ingestion, native dynamic structures,
+  actual world rendering/navigation, 180 dynamic doors, component state
+  scaling, renderer culling/optimisation. Connections are open portals in
+  Phase A.
+- Evidence: `experiments/glon-gcs9-procedural/{README.md,WORLD-FORMAT.md}`,
+  `evidence/phase-a-test.txt`, `evidence/phase-a-check.txt`.
+
 ## Sources
 
 **Normative and ground truth**

@@ -1,3 +1,26 @@
+## 2026-11-19 — GCS-9 Phase A Glon world generator
+
+- Commit `ecd4c06` on `glon-gcs9-procedural` (base `4f656ed`) adds a loadable
+  Glon construction vocabulary and a generic flat world descriptor. The single
+  command `world/build-grid rows cols seed` constructs 1, 10 or 100 rooms at
+  runtime; the host contains no world-construction algorithm.
+- The 100-room 10×10 case emits 100 room records, 180 open-portal connections,
+  100 light placement records and a 2,871-cell descriptor. Same-seed hashes are
+  stable; seed variation changes the descriptor. Reachability, IDs and
+  references pass.
+- Measured: `world.glon` 7,581 B; loader 41,228→42,482 after loading (42,598
+  after the largest command block); 100-room heap high 37,312 cells; 100-room
+  construction 120.219 ms in the evidence run (median 124.677 ms across three
+  repeats); 2 GCs. Explicit collection after a simulated host copy reclaimed
+  3,904 cells.
+- The first per-room recursive generator exhausted the return stack at 100
+  rooms. The verified generator batches ten rooms per frame and iterates
+  connections by row/column. No frozen S1, parser, evaluator, GC or memory-map
+  change was made.
+- GCS-7 material hashes/scenes still pass and frozen S1 is unchanged. No host
+  ingestion, renderer optimisation, dynamic component scaling or Android work
+  was added. No push/merge/tag/release.
+
 ## 2026-11-18 — GCS-7 acquired material library
 
 - Commit `e816d1a` on `glon-gcs7-material-library` adds eight provenance-backed
