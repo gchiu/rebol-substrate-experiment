@@ -1444,6 +1444,56 @@ raylib 5.5.0, WSLg D3D12, 1280×720]
   Windows raylib build, production collision/navigation. G6N.3 remains
   documented but unimplemented.
 
+## 13. GCS-2 data-driven scene assembly [MEASURED]
+
+[MEASURED 2026-11-18, branch `glon-gcs2-scene-assembly`, base `39b45b5`,
+raylib 5.5.0, WSLg D3D12, 1280×720]
+
+- **Commit `268df19b77f41a4df261be56dbfd82292df4cde2`** makes the GCS-1
+  medical bay a scene instance rather than a host special case. The same
+  executable and `host-components.glon` source load three scenes.
+- Capability baseline before GCS-2: room dimensions, wall/door opening,
+  corridor, switch/light positions, beds, collision and render geometry were
+  hardcoded in C. GCS-1 made component IDs/initial state/links configurable but
+  not the room or placements. Configuration-only construction of a second room
+  was therefore not possible.
+- Added host-side scene format `scene.gcs`: `scene`, `room`, `spawn`,
+  `corridor`, `component`, `place`, `prop bed`, `link`. Fixed capacity 7 doors,
+  2 switches, 2 lights, 6 beds. No expressions/scripts. Host validates types,
+  IDs, host associations, placements, orientation limits, duplicates, links,
+  room bounds, corridor/door relationship and saves/reloads the format.
+- Coordinates: metres, room centred at origin, +z toward spawn, door 0 on the
+  back wall at `z=-depth/2`; corridor directly behind it. Door rotations other
+  than 0, general multi-room topology and arbitrary primitives are deferred.
+- Host derives room walls/ceiling/floor, door gap, corridor, switch/light/bed
+  meshes and collision from data. Glon receives only component counts, initial
+  states and switch→light links; it still owns all behaviour.
+- Scenes: medical bay (7 logical doors, 2 switches, 2 lights, 6 beds); control
+  room (1 door, 2 switches, 2 lights, independent links); third scene (1/1/1).
+  Selection uses `GCS_CONFIG=<file>` at startup; no recompile.
+- **No-code acceptance:** frozen executable
+  `dfbdfcdb13b191b962dbd07e4134b05738652654b52e90b0eb2767b1da629f12`,
+  frozen `host-components.glon`
+  `7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030`,
+  frozen host C `16ae51aa22d2c156f16dd187d89b0c81f997f9a7f40f4c659b36c2eeaaed6005`.
+  `scene-third-acceptance.gcs` was written after freeze and passed scene tests;
+  all hashes remained identical. This is the completion criterion.
+- Tests: medical, control and third scene load; controls/links independent;
+  door proximity/open; save/reload; invalid IDs/masks; duplicate/invalid
+  link/out-of-range/unsupported/malformed configs; 1,000 updates; loader stable
+  at **43,316** cells; no HALT; frozen S1 passes.
+- Performance medians, same environment: medical GCS-1 **11.895 ms avg /
+  19.773 p95 / 1.516 ms Glon**; medical GCS-2 **12.138 / 18.609 / 1.899 ms**
+  (scene load 25.621 ms); control **10.009 / 16.589 / 0.599 ms** (load 22.475
+  ms); third **9.329 / 13.625 / 0.594 ms** (load 21.369 ms). Differences are
+  geometry/load-sensitive; **no performance improvement claimed**. SceneConfig
+  static 1348 bytes; loader +64 cells over GCS-1.
+- Evidence: `experiments/glon-gcs2-scene-assembly/evidence/` and
+  `SCENE-FORMAT.md`, `ASSESSMENT.md`.
+- **Deferred:** general entity/component system, dynamic registration, doors on
+  other walls/multi-room graph, arbitrary geometric primitives, production
+  collision/navigation, audio, Windows raylib host, physical acceptance.
+
 ## Sources
 
 **Normative and ground truth**

@@ -1,3 +1,20 @@
+## 2026-11-18 — GCS-2 data-driven scene assembly
+
+- Commit `268df19b77f41a4df261be56dbfd82292df4cde2` on
+  `glon-gcs2-scene-assembly` makes room geometry/placements data-driven and
+  runs medical bay, control room and third scene via one executable and one
+  Glon component source.
+- Initial capability: room/corridor/door/switch/light/bed geometry was hardcoded
+  in C; GCS-1 could configure components/links but not a second room.
+- `scene.gcs` adds scene/room/spawn/corridor/component/place/prop/link records
+  with strict validation, fixed capacity 7/2/2/6, save/reload, and `GCS_CONFIG`
+  startup selection.
+- Third scene was written after freezing executable/source; tests pass and all
+  hashes remained unchanged (no-code acceptance).
+- Tests: medical/control/third, independent links, door behavior, save/reload,
+  invalid/duplicate/out-of-range/malformed configs, 1,000 updates, loader
+  43,316, no HALT. Performance within host noise; no improvement claimed.
+- No push/merge/tag/release.
 ## 2026-11-18 — GCS-1 component composition
 
 - Commit `f8dbeef3cc25612a7ba2b6f39fd2659b0b6b00fa` on
