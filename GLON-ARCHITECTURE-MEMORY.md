@@ -1350,6 +1350,57 @@ referenced by absolute address, and it would require changing the frozen `s1.c`.
 7. Record new measurements (dated) and decisions here. Record milestones in
    `MEMORY.md`.
 
+## 11. Raylib host POC and structured component ABI [MEASURED]
+
+[MEASURED 2026-11-18, branch `glon-raylib-host-poc`, base `ee106b7`,
+Linux WSLg D3D12 AMD Radeon, raylib 5.5.0 static built in /tmp, GLFW/X11,
+OpenGL 4.2, 1280×720]
+
+- **POC commit `75ffd6fcd19314b9c7bf32b68ca6e4971028e064`** demonstrated a
+  Glon-controlled automatic door in a procedural 3D medical bay. raylib owns
+  camera, input, rendering, native distance (`Vector2Distance`) and collision
+  (`CheckCollisionCircleRec`); Glon owns open/target/timer, proximity timing,
+  closing and obstruction reversal. The POC used 28 pre-parsed input blocks
+  and stdout integer capture for state.
+- **Component ABI commit `4f85a0543166bc840f46d268020c3cb319b0b78e`**
+  replaced that with existing public runtime facilities:
+  - edge-triggered `r0_s1_g1a_live_event("in<id>-<mask>")` for host→Glon
+    input;
+  - pre-parsed tick blocks and a pre-parsed `values` block read through
+    `r0_s1_run_persistent` / `r0_s1_result` for Glon→host state.
+  No interpreter, parser, frozen-S1 or language-syntax change. No stdout
+  application-state protocol and no per-frame source parsing.
+- One reusable `host-component.glon` definition drives seven independent door
+  IDs. Input bits are `near`/`blocked`; state is `open`, `target`, `timer`.
+  Event ordering is deterministic: input events → tick → state read. Capacity
+  is fixed at seven; unknown IDs/masks are ignored; execution failures stop
+  without a C fallback.
+- Verification: deterministic tests pass for independent instances, event
+  ordering, native distance/collision, closed-door blocking, open passage,
+  delayed close, obstruction reversal, invalid IDs/masks, 1,000 repeated
+  updates, loader stability (**42,708** cells, no HALT) and no C state machine.
+  Evidence: `experiments/glon-raylib-host/evidence/` and
+  `COMPONENT-ABI.md`/`HOST-ABI.md`.
+- POC vs component ABI, five alternating runs, same scene and raylib build:
+  - one door: POC median **10.907 ms avg / 16.842 ms p95 / 0.193 ms Glon**;
+    ABI **10.222 / 15.998 / 0.235 ms**.
+  - seven doors: POC **12.161 / 17.847 / 1.127 ms**; ABI
+    **11.993 / 17.766 / 1.310 ms**.
+  - frame differences are within host-load noise; **the ABI is not
+    demonstrably faster**. Event communication is edge-triggered and small
+    (median 0.0018 ms one, 0.0102 ms seven); tick dominates. Loader is +273
+    cells over POC.
+  These numbers are not comparable with G6N.2: different renderer, scene,
+  workload and method.
+- **[DECISION]** Glon remains the execution/behaviour substrate. Established
+  libraries handle graphics, physics/collision, navigation and audio where
+  appropriate. The Game Construction Set composes reusable components rather
+  than recreating engines. Host interfaces stay small, explicit, bounded and
+  deterministic. Frozen S1 and Glon syntax stay unchanged.
+- **Deferred:** lights, switches, elevators and actors; dynamic component
+  creation; a batched command API; typed state schemas; audio; Windows build.
+  G6N.3 remains documented but unimplemented.
+
 ## Sources
 
 **Normative and ground truth**

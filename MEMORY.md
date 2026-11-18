@@ -1,3 +1,17 @@
+## 2026-11-18 — raylib host POC and component ABI
+
+- POC `75ffd6fcd19314b9c7bf32b68ca6e4971028e064` demonstrated one
+  Glon-controlled automatic door in a raylib 5.5 3D medical bay.
+- Component ABI `4f85a0543166bc840f46d268020c3cb319b0b78e` replaced 28 input
+  blocks and stdout state capture with edge-triggered G1A live events and
+  `r0_s1_result` reads from a pre-parsed `values` block.
+- Seven independent instances, deterministic event ordering, native collision/
+  distance and 1,000-update loader stability (42,708 cells, no HALT) passed.
+- Five alternating runs: frame differences are within host-load noise; the ABI
+  is not demonstrably faster (Glon 0.235 ms one / 1.310 ms seven vs POC 0.193 /
+  1.127 ms). Loader +273 cells.
+- Branch `glon-raylib-host-poc`; archived AVP `ee106b7` untouched. No push,
+  merge, tag, release or deploy.
 ## 2026-11-18 — G6N.3 stopped; library-backed host decision
 
 - Stopped bespoke 3D-engine development. Glon will use established rendering,
