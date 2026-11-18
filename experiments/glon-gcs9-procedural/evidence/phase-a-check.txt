@@ -1,0 +1,28 @@
+GCS-9 Phase A checks
+2026-11-19
+Base: 4f656ed (accepted GCS-7 documentation commit)
+Branch: glon-gcs9-procedural
+
+Frozen S1:
+  ./check-frozen-s1.sh
+  OK: S1 substrate frozen at f90496c26dc45c7a387d8fc8639cd2781507d3d2;
+  all frozen files unchanged.
+
+GCS-7 preserved:
+  make -C experiments/glon-gcs7-material-library test
+  EXIT 0
+  PASS frozen engine hashes
+  PASS all eight material display/normal hashes
+  PASS scenes clean, worn, ai-authored, ai-session
+  GCS-7 library tests PASSED
+
+Tracked-file changes from 4f656ed:
+  none.  GCS-9 Phase A adds only the new experiment directory.
+
+100-room repeated timing:
+  125.258 ms, 123.126 ms, 124.677 ms
+  (recorded evidence run: 120.219 ms)
+  loader 42598 -> 42598
+  heap high 34416 -> 37312
+  GC count 2
+  reclaimed after host-copy simulation: 3904 cells

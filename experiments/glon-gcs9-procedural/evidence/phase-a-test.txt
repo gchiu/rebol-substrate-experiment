@@ -1,0 +1,22 @@
+mkdir -p build
+cc -O2 -std=c17 -Wall -Wextra -I../.. -o build/world-test tests/world_test.c ../../r0_s1_runtime.c ../../r0_s1_session.c ../../s1.c
+./build/world-test ../..
+WORLD source=../../experiments/glon-gcs9-procedural/world.glon bytes=7581
+WORLD loader base=40771 prelude=41228 world=42482
+WORLD heap initial high=33408 gc=0 live=0 free=0
+WORLD 1 PASS rooms=1 conns=0 comps=1 cells=27 hash=effa201b2a8c37e1
+WORLD 1 repeat PASS hash=effa201b2a8c37e1
+WORLD 1 variation PASS hash=d86a413d29503a41
+WORLD 1 metrics build_ms=1.326 loader=42502->42502 heap_high=33408->33456->33552 gc=0->0 free=0->144 reclaimed=144
+WORLD 1 reclaimed_after_host_copy=PASS
+WORLD 10 PASS rooms=10 conns=13 comps=10 cells=262 hash=43a5e94c10692c3b
+WORLD 10 repeat PASS hash=43a5e94c10692c3b
+WORLD 10 variation PASS hash=e26dd321eba1d88b
+WORLD 10 metrics build_ms=11.848 loader=42550->42550 heap_high=33552->33840->34416 gc=1->1 free=144->1008 reclaimed=1008
+WORLD 10 reclaimed_after_host_copy=PASS
+WORLD 100 PASS rooms=100 conns=180 comps=100 cells=2871 hash=250146968fdd80f1
+WORLD 100 repeat PASS hash=250146968fdd80f1
+WORLD 100 variation PASS hash=0774e29757b74121
+WORLD 100 metrics build_ms=120.219 loader=42598->42598 heap_high=34416->37312->37312 gc=2->2 free=3904->3904 reclaimed=3904
+WORLD 100 reclaimed_after_host_copy=PASS
+WORLD ALL PASS
