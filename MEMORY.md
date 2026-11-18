@@ -1,3 +1,18 @@
+## 2026-11-18 — GCS-6 bounded OpenKTG integration
+
+- Commit `e4041ce` on `glon-gcs6-openktg` vendors public-domain OpenKTG at
+  `8c8f82c2ae01133370e649bbc05916e7aceecadd` and exposes it through a thin C
+  adapter, selected by `type=openktg graph=...`; GCS-4/GCS-5 paths remain.
+- Noise, cells, transforms/tiling, Paste blending, distortion, blur, normals,
+  bump lighting, colourisation and GlowRect panels are used; external glyph
+  masks reuse GCS-5 `g`/`R`. Budgets: 256², 8 graphs, 32 nodes, 8 MiB live,
+  2 MiB retained; main scene peak 2.1 MiB and final 1.57 MiB.
+- Post-freeze acceptance hash `16779fc2` (normal `d1d587ef`); tests, save/reload,
+  1,000 updates, loader 43,316 and frozen S1 pass. ASAN/UBSAN clean.
+- No-code-freeze hashes recorded; Windows not built. Actual normal-mapped shader
+  is not implemented; baked Bump is shown. OpenViking and architecture memory
+  record the detailed findings. No push/merge/tag.
+
 ## 2026-11-18 — GCS-5 composable texture graphs
 
 - Commit `b934952` adds a bounded host-side texture DAG with nine operations

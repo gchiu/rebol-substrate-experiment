@@ -1640,6 +1640,65 @@ raylib 5.5.0, WSLg D3D12, 1280×720]
 - Evidence: `experiments/glon-gcs5-texture-graphs/evidence/`,
   `NO-CODE-FREEZE.txt`, `TEXTURE-GRAPH-OPS.md`, `ASSESSMENT.md`.
 
+## 17. GCS-6 bounded OpenKTG integration [MEASURED]
+
+[MEASURED 2026-11-18, branch `glon-gcs6-openktg`, base `476163f`, raylib 5.5.0,
+WSLg D3D12, 1280×720]
+
+- **Commit `e4041ce`** vendors Farbrausch OpenKTG (`fr_public` revision
+  `8c8f82c2ae01133370e649bbc05916e7aceecadd`, path `ktg/`) as the C++ procedural
+  texture backend, behind a thin C adapter. Files are byte-for-byte upstream
+  copies; public-domain licence. W3TEXLIB, Werkkzeug3 and its authoring
+  environment were not imported.
+- The existing GCS-5 graph/fixed material paths remain. Materials select
+  `type=openktg graph=<name> [normal=<name>] repeat=...` (or `backend=openktg`).
+  Glon still owns component state/events/timing/links; the host owns backend
+  selection, validation, budgets, OpenKTG evaluation, pixel conversion, caching,
+  upload, UV/repeat and cleanup. OpenKTG never runs in the per-frame interpreter.
+- Adapter operations: flat/gradient/glyph sources (adapter-owned), OpenKTG Noise,
+  Cells, CoordMatrixTransform transform/tile, Paste blend, Blur, CoordRemap
+  distort, DeriveNormals, Bump, ColorMatrix colourise, and a GlowRect grid
+  wrapper. Semantics/bounds: `OPENKTG-OPS.md`, `openktg-ops.json`.
+- Pixel conversion: OpenKTG RGBA16 (`Pixel`), 8-bit source `v*257`; adapter
+  converts with `channel >> 8`, no gamma. Normal maps are data (R=X,G=Y,B=Z),
+  not rendered by a normal-mapped shader; display relief uses baked Bump.
+- Budgets: 256², max 8 graphs, 32 nodes, 8 MiB live intermediate, 2 MiB retained
+  RGBA8, 8 materials. Liveness/known scratch checked with overflow-safe
+  arithmetic. Main scene measured final 1,572,864 B, peak intermediate
+  2,101,248 B, scratch 4,096 B; 6 cache misses / 0 hits. Duplicate-definition
+  test: 3 definitions, 2 cache entries, 1 hit. No cross-backend sharing.
+- No-code freeze: executable `d0c02a0f6e60478089fdf703b0bf7729962e661c5ce6e49839f2c36181de805d`,
+  host `44ecc63ceb95788dad61855a11aa8edddffcf8f9b871560531a480525593e295`,
+  adapter `abe7840dc438e11a38a074782a3076e91c30c08344a103ac87c1b96ea7f3027f`,
+  Glon `7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030`;
+  freeze file hash `d16402455716d05aaa71ad26df7e67e492f85980ebf786d33b2233b1bb89aee8`.
+  Post-freeze `scene-openktg-accept.gcs` wall hash `16779fc2`, normal
+  `d1d587ef`, `OKTG PASSED`, scene/save-reload passed, loader 43316→43316,
+  frozen hashes unchanged.
+- Visual materials: vent grille (transformed glyph/noise/bump), weathered metal
+  (noise/cells/distort/colour), bulkhead (GlowRect panels + glyph + bump),
+  industrial floor (beveled GlowRect plates + noise), illuminated control
+  surface (amber cells/GlowRect). Stage hashes: glyph `81a55545`, transform
+  `d5ac0c05`, tile `b49fe605`, relief `e5c06c89`. Main hashes: vent `66a8305e`,
+  normal `ee294f9f`, weathered `680ec827`, bulkhead `8ff54004`, floor `1b4539f3`,
+  control `a0baeda8`.
+- Performance (600 frames, 5-run medians): GCS-3 flat 12.755/20.246/12.275 draw/
+  21.744 load; GCS-4 fixed 14.039/20.716/13.253/28.998; GCS-5 graphs
+  13.352/20.936/12.789/52.920; GCS-6 room 13.348/20.553/12.782/118.817; GCS-6
+  multi-room 14.233/20.910/13.596/47.260. No frame-rate improvement claimed;
+  generation is startup-only (~112 ms for six graphs). Executable 1,817,880 B
+  vs GCS-5 1,759,112 (+58,768 B, 3.34%); OpenKTG object 38,752 B, adapter
+  24,600 B, upstream static lib 39,664 B; C++ runtime added.
+- UV: world-scale box UVs divided by material repeat are retained; same material
+  tested across 12×9 and 10×8 rooms. Mipmaps + trilinear filtering reduce
+  distance aliasing but not all moiré/seams. Actual normal-map shader lighting
+  not implemented; baked Bump is used. Visual comparison separates richer
+  content from mathematical correctness; no claim OpenKTG is inherently better.
+- Windows: portable C++11/C and no OpenKTG OS dependency, but no MSVC/MinGW/Zig
+  raylib toolchain or Windows execution; not verified. No push/merge/tag/release.
+- Evidence: `experiments/glon-gcs6-openktg/evidence/`, `README.md`,
+  `OPENKTG-OPS.md`, `RESOURCE-BUDGETS.md`, `ASSESSMENT.md`.
+
 ## Sources
 
 **Normative and ground truth**
