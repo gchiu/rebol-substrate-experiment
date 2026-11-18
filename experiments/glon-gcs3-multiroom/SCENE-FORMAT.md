@@ -1,0 +1,53 @@
+# GCS-3 scene format
+
+## Compatibility
+
+- Legacy GCS-2 single-room files (`room width=... depth=... height=...`) are
+  parsed by the original scene parser. They remain loadable and tested.
+- A file with `room <id> ...` and/or `connect ...` is treated as a GCS-3
+  multi-room scene. No silent reinterpretation of legacy files.
+
+## Coordinates and units
+
+- Metres; room `x,z` are world centres; `y` is up.
+- Local coordinates in `place`/`prop`/`spawn` are relative to the room centre.
+- Walls: `back` = -z, `front` = +z, `left` = -x, `right` = +x.
+- Doors live in the derived corridor between two facing room walls; the door
+  plane is at the corridor midpoint when a gap exists, or at the shared wall
+  when rooms touch.
+
+## Grammar
+
+```text
+scene <id>
+room <id> x=<world> z=<world> width=<m> depth=<m> height=<m>
+connect room=<A> wall=<back|front|left|right> to=<B> wall=<...> door=<id> width=<m>
+spawn room=<id> x=<local> y=<m> z=<local> yaw=<deg>
+component door|switch|light <id> host=<object|none> init=<0|1>
+place switch|light <id> room=<id> x=<local> y=<m> z=<local> rotation=<deg> width=<m>
+prop bed <id> room=<id> x=<local> y=<m> z=<local> rotation=<deg>
+link switch <id> light <id>
+```
+
+## Validation and limits
+
+- 1..4 rooms; fixed IDs 0..N-1; non-overlapping rectangles.
+- Connections must use parallel facing walls, aligned perpendicular centres,
+  positive/zero gap, unique room walls and unique door IDs. One corridor is
+  derived per connection; corridors must not overlap room interiors or each
+  other.
+- Door components 0..N-1 must map one-to-one to connections.
+- Spawn room/local position must be inside the room; graph must be reachable
+  from spawn.
+- Switch/light placements must be inside their room; host names must match;
+  links must reference active IDs and at most one per light.
+- Beds have fixed capacity 6 and room-local placement.
+- Unknown records, duplicate IDs/rooms/places/links, invalid walls/IDs/positions,
+  unsupported primitives, disconnected/orphan rooms, overlapping rooms/corridors
+  and malformed files are rejected.
+- No expressions, conditionals, includes or scripts.
+
+## Save/reload
+
+Multi-room save writes the same grammar; tests reload into a fresh session and
+preserve room graph, IDs, connections, placements, initial state and links.

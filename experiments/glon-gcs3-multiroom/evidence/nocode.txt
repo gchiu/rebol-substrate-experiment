@@ -1,0 +1,12 @@
+GCS-3 no-code spatial assembly acceptance
+Executable and host/Glon sources were frozen, then scene-multiroom-3-accept.gcs
+was written: three rooms, two connections, L-shaped layout, different dimensions
+and positions, two switches/lights, beds in Room A. The unchanged executable
+loaded it and passed room graph, doors, switch/light, save/reload and loader
+tests.
+
+Before/after SHA-256:
+  build/glon-gcs3        6e721a178a24ff68e723502b6dce229fa2d8813538d624be00258fa5350bc805
+  host-components.glon   7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030
+  glon_raylib_host.c     9425ecfeb960cd3ce7cf8c9e57ac88f9dd5cb4c77f2b7f18524277d6778926f1
+Hashes identical after. Result: MULTI research-wing-3-accept PASSED.

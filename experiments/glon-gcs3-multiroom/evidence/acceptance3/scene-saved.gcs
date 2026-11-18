@@ -1,0 +1,24 @@
+# GCS-3 multi-room scene
+scene research-wing-3-accept
+room 0 x=0.000 z=0.000 width=11.000 depth=9.000 height=4.000
+room 1 x=0.000 z=15.000 width=9.000 depth=8.000 height=4.000
+room 2 x=15.000 z=15.000 width=9.000 depth=9.000 height=4.000
+connect room=0 wall=front to=1 wall=back door=0 width=2.500
+connect room=1 wall=right to=2 wall=left door=1 width=2.500
+spawn room=0 x=1.000 y=1.700 z=-1.000 yaw=0
+component door 0 host=door.0 init=0
+component door 1 host=door.1 init=0
+component switch 0 host=switch.0 init=0
+place switch 0 room=0 x=-3.000 y=1.200 z=0.000 rotation=0 width=0.400
+component switch 1 host=switch.1 init=0
+place switch 1 room=1 x=-2.500 y=1.200 z=0.000 rotation=0 width=0.400
+component light 0 host=light.0 init=0
+place light 0 room=0 x=0.000 y=3.500 z=0.000 rotation=0 width=2.200
+component light 1 host=light.1 init=0
+place light 1 room=1 x=0.000 y=3.500 z=0.000 rotation=0 width=2.200
+prop bed 0 room=0 x=-4.000 y=0.0 z=-2.000 rotation=0
+prop bed 1 room=0 x=-4.000 y=0.0 z=2.000 rotation=0
+prop bed 2 room=0 x=4.000 y=0.0 z=-2.000 rotation=0
+prop bed 3 room=0 x=4.000 y=0.0 z=2.000 rotation=0
+link switch 0 light 0
+link switch 1 light 1

@@ -1,0 +1,25 @@
+GCS-3 multi-room performance
+Environment: WSLg D3D12, raylib 5.5, GLFW/X11, OpenGL 4.2, 1280x720,
+600-frame scripted sweep. Five runs for regression/two-/three-room; three for
+acceptance. Medians.
+
+GCS-2 medical control:
+  avg 13.527 ms, p95 20.596 ms, Glon 1.856 ms, draw 11.557 ms,
+  scene_load 17.536 ms, loader 43316, config 1348 B.
+GCS-3 medical legacy scene:
+  avg 13.301 ms, p95 19.892 ms, Glon 1.499 ms, draw 11.800 ms,
+  scene_load 18.536 ms, loader 43316, config 1436 B.
+Two-room research wing:
+  avg 12.047 ms, p95 19.180 ms, Glon 0.479 ms, draw 11.573 ms,
+  scene_load 18.079 ms, loader 43316, config 1888 B.
+Three-room L:
+  avg 12.878 ms, p95 19.752 ms, Glon 1.467 ms, draw 11.410 ms,
+  scene_load 16.986 ms, loader 43316, config 1888 B.
+Post-freeze acceptance three-room:
+  avg 14.65 ms, p95 20.66 ms, Glon 1.95 ms, draw 12.68 ms,
+  scene_load 24.19 ms, loader 43316, config 1888 B.
+
+Collision microbench (200k point+door queries): ~15 ns/query two-room,
+~16 ns three-room, ~26 ns acceptance. Scene loads include Glon setup.
+Different geometry/workloads; no performance improvement claimed. Not
+comparable with G6N.2.

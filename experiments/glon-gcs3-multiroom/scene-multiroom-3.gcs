@@ -1,0 +1,20 @@
+# GCS-3 three-room layout (used for post-freeze no-code acceptance)
+scene research-wing-3
+room 0 x=0.0 z=0.0 width=10.0 depth=8.0 height=4.0
+room 1 x=0.0 z=14.0 width=9.0 depth=7.0 height=4.0
+room 2 x=14.0 z=14.0 width=8.0 depth=8.0 height=4.0
+connect room=0 wall=front to=1 wall=back door=0 width=2.5
+connect room=1 wall=right to=2 wall=left door=1 width=2.5
+spawn room=0 x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+component door 1 host=door.1 init=0
+component switch 0 host=switch.0 init=0
+place switch 0 room=0 x=-3.0 y=1.2 z=0.0 rotation=0 width=0.4
+component switch 1 host=switch.1 init=0
+place switch 1 room=1 x=-3.0 y=1.2 z=0.0 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 room=0 x=0.0 y=3.5 z=0.0 rotation=0 width=2.2
+component light 1 host=light.1 init=0
+place light 1 room=1 x=0.0 y=3.5 z=0.0 rotation=0 width=2.2
+link switch 0 light 0
+link switch 1 light 1

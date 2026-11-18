@@ -1,0 +1,19 @@
+Screenshots (1280x720), same executable:
+  multiroom/00-room-a.png       Room A medical treatment
+  multiroom/01-door-closed.png  connecting door closed
+  multiroom/02-door-open.png    connecting door open, view into Room B
+  multiroom/03-room-b.png       Room B control room lights off
+  multiroom/04-room-b-light.png Room B switch 1 / light 1 on
+  multiroom/05-reloaded.png     reloaded two-room config
+  multiroom-3/00-room-a.png     three-room demo
+  multiroom-3/01-door-closed.png
+  multiroom-3/02-door-open.png
+  multiroom-3/03-room-b.png
+  multiroom-3/04-room-b-light.png
+  multiroom-3/05-reloaded.png
+  acceptance3/00-room-a.png     post-freeze three-room no-code layout
+  acceptance3/01-door-closed.png
+  acceptance3/02-door-open.png
+  acceptance3/03-room-b.png
+  acceptance3/04-room-b-light.png
+  acceptance3/05-reloaded.png

@@ -1,0 +1,12 @@
+# GCS-2 no-code acceptance scene C: written after executable/source freeze
+scene third-room-acceptance
+room width=9.0 depth=7.0 height=3.6
+spawn x=0.5 y=1.6 z=2.5 yaw=0
+corridor width=2.5 depth=2.5
+component door 0 host=door.0 init=0
+place door 0 x=-0.5 y=0.0 z=-3.5 rotation=0 width=2.5
+component switch 0 host=switch.0 init=0
+place switch 0 x=2.4 y=1.2 z=-2.9 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=-0.5 y=3.2 z=0.5 rotation=0 width=2.0
+link switch 0 light 0
