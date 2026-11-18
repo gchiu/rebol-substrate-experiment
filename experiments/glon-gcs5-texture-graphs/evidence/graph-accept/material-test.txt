@@ -1,0 +1,6 @@
+MATERIAL scene-graph-accept.gcs materials=1 cache=0 hits=0 misses=0
+MATERIAL cpu_bytes=262144 gpu_estimate=262144 prepare_ms=11.730 generation_ms=0.000
+MATERIAL graph id=0 hash=f0757881 bytes=262144
+MATERIAL graph_cache=1 graph_hits=0 graph_misses=1 graph_prepare_ms=11.710 graph_generation_ms=11.331
+MATERIAL repeated_hash=identical hits=0 misses=0 graph_hits=0 graph_misses=2
+MATERIAL PASSED

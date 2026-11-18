@@ -1,0 +1,18 @@
+GCS-5 no-code acceptance
+Date: 2026-11-18
+Freeze file: NO-CODE-FREEZE.txt (sha256 bf6e2b96aaa8b268f50c5b0d40fb9f4f0ec267142bee8048a2cafafc99880727)
+Frozen executable: 2aec51888bf505b6f314f75afa2f338d570d51a07d10fcd1860f15454d97353c
+Frozen host:       2caa35e28220aef9b5783c268ffb98b1619c85ffec6554fe57ee2e83674b9dc4
+Frozen Glon:       7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030
+Acceptance scene:  scene-graph-accept.gcs (sha256 6899502766a734077cd2e5b817f74e6853f30af1b40ded030adf61f94ba2897f)
+Created after freeze; no executable/source/Glon changes.
+
+Recipe properties: transformed R glyph; independent seeded-noise branch; shared
+tiled intermediate consumed by blend and colourise; repeat=2.5; colour mapping;
+baked emboss. All operators are documented in TEXTURE-GRAPH-OPS.md.
+
+Results:
+  MATERIAL graph id=0 hash=f0757881 bytes=262144; MATERIAL PASSED
+  SCENE graph-post-freeze-accept PASSED; loader 43316->43316
+  screenshots: evidence/graph-accept/
+Frozen hashes rechecked after acceptance: identical.

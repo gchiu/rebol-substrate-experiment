@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "limits": {
+    "texture_size_min": 64,
+    "texture_size_max": 256,
+    "max_graphs_per_scene": 4,
+    "max_nodes_per_graph": 16,
+    "max_materials": 8,
+    "graph_cache_slots": 8,
+    "max_intermediate_cpu_bytes": 16777216,
+    "max_gpu_texture_bytes": 1048576,
+    "repeat_min": 0.05,
+    "repeat_max": 16.0
+  },
+  "coordinate_system": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "sampling": "nearest-neighbour",
+    "outside": "transparent-black",
+    "rotation": "degrees-counter-clockwise"
+  },
+  "operations": {
+    "solid": {"inputs": [], "params": {"colour": {"type": "rgba", "required": true}}, "output": "rgba"},
+    "noise": {"inputs": [], "params": {"seed": {"type": "int", "required": true, "min": 0}, "frequency": {"type": "int", "required": true, "min": 1, "max": 64}}, "output": "gray-rgba"},
+    "gradient": {"inputs": [], "params": {"dir": {"type": "enum", "values": ["x", "y", "diag"], "required": true}}, "output": "gray-rgba"},
+    "glyph": {"inputs": [], "params": {"char": {"type": "enum", "values": ["g", "R"], "required": true}, "scale": {"type": "int", "required": false, "default": 1, "min": 1, "max": 16}}, "output": "mask-rgba"},
+    "transform": {"inputs": ["input"], "params": {"sx": {"type": "float", "required": true, "min": -16, "max": 16, "nonzero": true}, "sy": {"type": "float", "required": true, "min": -16, "max": 16, "nonzero": true}, "rotation": {"type": "float", "default": 0, "min": -360, "max": 360}, "tx": {"type": "float", "default": 0, "min": -256, "max": 256}, "ty": {"type": "float", "default": 0, "min": -256, "max": 256}}, "output": "rgba"},
+    "tile": {"inputs": ["input"], "params": {"nx": {"type": "int", "required": true, "min": 1, "max": 64}, "ny": {"type": "int", "required": true, "min": 1, "max": 64}}, "output": "rgba"},
+    "blend": {"inputs": ["a", "b"], "params": {"mode": {"type": "enum", "values": ["multiply", "add", "screen"], "default": "multiply"}, "amount": {"type": "float", "default": 1, "min": 0, "max": 1}}, "output": "rgba"},
+    "colourise": {"inputs": ["input"], "params": {"low": {"type": "rgb", "required": true}, "high": {"type": "rgb", "required": true}}, "output": "rgba"},
+    "emboss": {"inputs": ["input"], "params": {"strength": {"type": "float", "default": 0.5, "min": 0, "max": 2}, "dir": {"type": "enum", "values": ["x", "y", "diag"], "default": "x"}}, "output": "rgba"}
+  },
+  "graph_records": ["texture <id> size=<n>", "node <id> op=<op> ...", "output node=<id>"],
+  "material_record": "material <id> type=graph texture=<id> repeat=<meters-per-texture>",
+  "glyph_source": "embedded 8x8 project-authored bitmap subset: g, R; 16 bytes; no OS font"
+}

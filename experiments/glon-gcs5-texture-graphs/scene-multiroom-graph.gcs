@@ -1,0 +1,63 @@
+# GCS-3 two-room demo: medical treatment room + control room
+scene research-wing-graph
+room 0 x=0.0 z=0.0 width=12.0 depth=9.0 height=4.0
+room 1 x=0.0 z=15.0 width=10.0 depth=8.0 height=4.0
+connect room=0 wall=front to=1 wall=back door=0 width=2.5
+spawn room=0 x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+component switch 0 host=switch.0 init=0
+place switch 0 room=0 x=-3.0 y=1.2 z=0.0 rotation=0 width=0.4
+component switch 1 host=switch.1 init=0
+place switch 1 room=1 x=-3.0 y=1.2 z=0.0 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 room=0 x=0.0 y=3.5 z=0.0 rotation=0 width=2.2
+component light 1 host=light.1 init=0
+place light 1 room=1 x=0.0 y=3.5 z=0.0 rotation=0 width=2.2
+prop bed 0 room=0 x=-4.0 y=0.0 z=-2.0 rotation=0
+prop bed 1 room=0 x=-4.0 y=0.0 z=0.0 rotation=0
+prop bed 2 room=0 x=-4.0 y=0.0 z=2.0 rotation=0
+prop bed 3 room=0 x=4.0 y=0.0 z=-2.0 rotation=0
+prop bed 4 room=0 x=4.0 y=0.0 z=0.0 rotation=0
+prop bed 5 room=0 x=4.0 y=0.0 z=2.0 rotation=0
+link switch 0 light 0
+link switch 1 light 1
+texture 0 size=256
+node 0 op=solid colour=28,34,38,255
+node 1 op=glyph char=g scale=8
+node 2 op=transform input=1 sx=3.0 sy=0.5 rotation=35 tx=0 ty=0
+node 3 op=tile input=2 nx=8 ny=6
+node 4 op=emboss input=3 strength=0.8 dir=diag
+node 5 op=noise seed=42 frequency=16
+node 6 op=blend a=4 b=5 mode=multiply amount=0.2
+node 7 op=colourise input=6 low=28,34,38 high=130,145,155
+output node=7
+texture 1 size=256
+node 0 op=gradient dir=y
+node 1 op=noise seed=17 frequency=8
+node 2 op=blend a=0 b=1 mode=multiply amount=0.4
+node 3 op=glyph char=R scale=10
+node 4 op=transform input=3 sx=2.0 sy=0.8 rotation=20 tx=0 ty=0
+node 5 op=tile input=4 nx=6 ny=4
+node 6 op=blend a=2 b=5 mode=add amount=0.2
+node 7 op=emboss input=6 strength=0.6 dir=x
+node 8 op=colourise input=7 low=30,36,42 high=160,170,175
+output node=8
+texture 2 size=256
+node 0 op=solid colour=10,18,22,255
+node 1 op=gradient dir=x
+node 2 op=glyph char=g scale=12
+node 3 op=transform input=2 sx=1.5 sy=1.5 rotation=45 tx=0 ty=0
+node 4 op=tile input=3 nx=4 ny=4
+node 5 op=blend a=1 b=4 mode=add amount=0.35
+node 6 op=colourise input=5 low=8,20,26 high=20,230,190
+node 7 op=emboss input=6 strength=0.4 dir=y
+output node=7
+material 0 type=graph texture=0 repeat=2.0
+material 1 type=graph texture=1 repeat=1.5
+material 2 type=graph texture=2 repeat=1.0
+surface wall material=0
+surface floor material=1
+surface ceiling material=1
+surface door material=0
+surface bed material=2
+surface panel material=2

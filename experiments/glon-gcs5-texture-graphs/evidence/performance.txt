@@ -1,0 +1,28 @@
+GCS-5 performance, 5 runs each, Linux/raylib 5.5, same machine/session
+date: 2026-11-18
+
+scene-material-accept.gcs (fixed GCS-4 families)
+  draw ms: 13.750 11.998 12.155 12.197 12.188 -> median 12.188
+  scene_load ms: 39.276 28.932 28.909 32.894 29.348 -> median 29.348
+
+scene-texture-graph.gcs (3 graph textures)
+  draw ms: 12.144 12.163 12.243 12.054 12.579 -> median 12.163
+  scene_load ms: 38.644 52.429 50.791 45.555 63.810 -> median 50.791
+  material prepare 19.645 ms, graph generation 18.480 ms (material-test)
+  graph hashes: 414a5e18 f1264c25 86d9fec5
+
+scene-multiroom-graph.gcs (2 rooms, 3 graph textures)
+  draw ms: 12.869 12.553 12.022 12.228 12.129 -> median 12.228
+  scene_load ms: 51.466 36.441 35.828 42.168 50.032 -> median 42.168
+  config_bytes 8168
+
+scene-graph-accept.gcs (post-freeze graph)
+  draw ms: 11.739 11.713 11.687 11.772 12.463 -> median 11.739
+  scene_load ms: 28.298 35.400 26.791 32.092 28.763 -> median 28.763
+  material prepare 11.730 ms, graph generation 11.331 ms
+
+Executable: 1,759,112 bytes (GCS-4: 1,745,880; +13,232 bytes, +0.76%).
+Loader: 43,316 cells. Graph cache image: 262,144 bytes per 256x256 RGBA.
+Scene-texture-graph cache: 786,432 CPU bytes; GPU estimate equal.
+Graph generation is startup-only; frame draw is not materially different from
+fixed GCS-4 material scenes. No steady-state performance claim beyond this.

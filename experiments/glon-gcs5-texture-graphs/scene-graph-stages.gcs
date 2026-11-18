@@ -1,0 +1,41 @@
+scene graph-stages
+room width=8.0 depth=6.0 height=3.5
+spawn x=0.0 y=1.6 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-3.0 rotation=0 width=2.5
+component switch 0 host=switch.0 init=0
+place switch 0 x=-2.0 y=1.2 z=-2.9 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.2 z=0.0 rotation=0 width=2.0
+texture 0 size=256
+node 0 op=glyph char=g scale=8
+output node=0
+texture 1 size=256
+node 0 op=glyph char=g scale=8
+node 1 op=transform input=0 sx=3.0 sy=0.5 rotation=35
+output node=1
+texture 2 size=256
+node 0 op=glyph char=g scale=8
+node 1 op=transform input=0 sx=3.0 sy=0.5 rotation=35
+node 2 op=tile input=1 nx=8 ny=6
+output node=2
+texture 3 size=256
+node 0 op=glyph char=g scale=8
+node 1 op=transform input=0 sx=3.0 sy=0.5 rotation=35
+node 2 op=tile input=1 nx=8 ny=6
+node 3 op=noise seed=42 frequency=16
+node 4 op=blend a=2 b=3 mode=multiply amount=0.2
+node 5 op=emboss input=4 strength=0.8 dir=diag
+node 6 op=colourise input=5 low=28,34,38 high=130,145,155
+output node=6
+material 0 type=graph texture=0 repeat=2.0
+material 1 type=graph texture=1 repeat=2.0
+material 2 type=graph texture=2 repeat=2.0
+material 3 type=graph texture=3 repeat=2.0
+surface wall material=3
+surface floor material=3
+surface ceiling material=3
+surface door material=3
+surface bed material=3
+surface panel material=3
+link switch 0 light 0

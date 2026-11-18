@@ -1,0 +1,32 @@
+material 0 type=brushed-metal seed=7 base=72,78,84 grain=vertical frequency=10 strength=0.22 scratches=0
+material 1 type=floor-plate seed=23 base=44,50,55 plate=12 seam=0.1 wear=0.25
+material 2 type=control-panel seed=88 base=12,20,24 grid=16 indicator=0,220,180 density=0.22 glow=1.4
+surface wall material=0
+surface floor material=1
+surface ceiling material=1
+surface door material=0
+surface bed material=2
+surface panel material=2
+# GCS-3 two-room demo: medical treatment room + control room
+scene research-wing
+room 0 x=0.0 z=0.0 width=12.0 depth=9.0 height=4.0
+room 1 x=0.0 z=15.0 width=10.0 depth=8.0 height=4.0
+connect room=0 wall=front to=1 wall=back door=0 width=2.5
+spawn room=0 x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+component switch 0 host=switch.0 init=0
+place switch 0 room=0 x=-3.0 y=1.2 z=0.0 rotation=0 width=0.4
+component switch 1 host=switch.1 init=0
+place switch 1 room=1 x=-3.0 y=1.2 z=0.0 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 room=0 x=0.0 y=3.5 z=0.0 rotation=0 width=2.2
+component light 1 host=light.1 init=0
+place light 1 room=1 x=0.0 y=3.5 z=0.0 rotation=0 width=2.2
+prop bed 0 room=0 x=-4.0 y=0.0 z=-2.0 rotation=0
+prop bed 1 room=0 x=-4.0 y=0.0 z=0.0 rotation=0
+prop bed 2 room=0 x=-4.0 y=0.0 z=2.0 rotation=0
+prop bed 3 room=0 x=4.0 y=0.0 z=-2.0 rotation=0
+prop bed 4 room=0 x=4.0 y=0.0 z=0.0 rotation=0
+prop bed 5 room=0 x=4.0 y=0.0 z=2.0 rotation=0
+link switch 0 light 0
+link switch 1 light 1

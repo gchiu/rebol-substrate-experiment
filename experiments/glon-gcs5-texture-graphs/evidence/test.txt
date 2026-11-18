@@ -1,0 +1,168 @@
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs5-texture-graphs ./build/glon-gcs5 --test
+TEST initial closed
+PASS initial closed
+TEST near open: open=64 target=64
+PASS near open
+PASS native near distance
+PASS native far distance
+PASS closed collision blocked
+PASS closed door blocks movement
+PASS open collision clear
+TEST walk-through z=-5.200
+PASS walk-through
+TEST far close: open=0 target=0 timer=0
+PASS far close
+PASS obstruction reverse
+PASS invalid component id ignored
+PASS invalid component state ignored
+PASS switch controls linked light
+PASS switch toggles light off
+PASS unlinked switch leaves light off
+PASS multiple events ordered in one update
+PASS switch and door independence
+PASS invalid switch id ignored
+PASS save/reload config and composition
+PASS malformed config rejected
+PASS event ordering
+TEST repeated updates loader=43316->43316
+PASS repeated updates loader stable
+PASS seven-door independent activation
+PASS seven-door close all
+BENCH glon-7doors 3.636 ms/update loader=43316
+BENCH glon-1door 0.738 ms/update loader=43316
+RESULT PASSED glon_errors=0
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs5-texture-graphs ./build/glon-gcs5 --scene-test scene-texture-graph.gcs
+SCENE texture-graph-lab room=10.0x8.0x4.0 doors=1 switches=1 lights=1
+PASS closed door collision
+PASS switch0 controls linked light0
+PASS door opens from proximity
+PASS save/reload scene
+SCENE loader=43316->43316
+PASS scene loader stable
+SCENE texture-graph-lab PASSED
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs5-texture-graphs ./build/glon-gcs5 --material-test scene-graph-cache.gcs
+MATERIAL scene-graph-cache.gcs materials=2 cache=0 hits=0 misses=0
+MATERIAL cpu_bytes=524288 gpu_estimate=524288 prepare_ms=18.357 generation_ms=0.000
+MATERIAL graph id=0 hash=414a5e18 bytes=262144
+MATERIAL graph id=2 hash=86d9fec5 bytes=262144
+MATERIAL graph_cache=2 graph_hits=1 graph_misses=2 graph_prepare_ms=18.329 graph_generation_ms=17.443
+MATERIAL repeated_hash=identical hits=0 misses=0 graph_hits=2 graph_misses=4
+MATERIAL PASSED
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs5-texture-graphs ./build/glon-gcs5 --multi-test scene-multiroom-graph.gcs
+MULTI research-wing-graph rooms=2 connections=1 doors=1 switches=2 lights=2
+PASS room graph loaded
+PASS room dimensions and positions from data
+PASS closed door collision
+PASS closed door blocks movement
+PASS open door permits movement between rooms
+PASS conn 0 door opens independently
+PASS switch 0 controls linked light 0
+PASS switch 1 controls linked light 1
+PASS switch and door independence
+PASS multi save/reload
+MULTI loader=43316->43316
+PASS multi loader stable
+MULTI collision ns/query=10.8 hits=200000 config_bytes=8168
+MULTI research-wing-graph PASSED
+./tests/test_graph_config.sh
+PASS invalid-ref rejected
+PASS forward-ref rejected
+PASS duplicate-node rejected
+PASS missing-input rejected
+PASS bad-param rejected
+PASS unsupported-op rejected
+PASS duplicate-texture rejected
+PASS bad-size rejected
+PASS missing-texture rejected
+PASS malformed rejected
+texture-graph validation: PASSED
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs5-texture-graphs ./build/glon-gcs5 --material-test scene-material-test.gcs
+MATERIAL scene-material-test.gcs materials=4 cache=3 hits=1 misses=3
+MATERIAL id=0 type=0 hash=a3031153 bytes=262144
+MATERIAL id=1 type=1 hash=d6cd7614 bytes=262144
+MATERIAL id=2 type=2 hash=1ab09b52 bytes=262144
+MATERIAL cpu_bytes=786432 gpu_estimate=786432 prepare_ms=4.361 generation_ms=3.186
+MATERIAL graph_cache=0 graph_hits=0 graph_misses=0 graph_prepare_ms=0.000 graph_generation_ms=0.000
+MATERIAL repeated_hash=identical hits=2 misses=6 graph_hits=0 graph_misses=0
+MATERIAL PASSED
+./tests/test_materials.sh
+PASS deterministic pixel hashes and cache hit
+PASS different material parameters change output
+PASS different recipe/seed changes output
+PASS duplicate rejected
+PASS invalid-ref rejected
+PASS out-of-range rejected
+PASS unsupported rejected
+PASS malformed rejected
+material validation: PASSED
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs5-texture-graphs ./build/glon-gcs5 --multi-test scene-multiroom.gcs
+MULTI research-wing rooms=2 connections=1 doors=1 switches=2 lights=2
+PASS room graph loaded
+PASS room dimensions and positions from data
+PASS closed door collision
+PASS closed door blocks movement
+PASS open door permits movement between rooms
+PASS conn 0 door opens independently
+PASS switch 0 controls linked light 0
+PASS switch 1 controls linked light 1
+PASS switch and door independence
+PASS multi save/reload
+MULTI loader=43316->43316
+PASS multi loader stable
+MULTI collision ns/query=14.9 hits=200000 config_bytes=8168
+MULTI research-wing PASSED
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs5-texture-graphs ./build/glon-gcs5 --multi-test scene-multiroom-3.gcs
+MULTI research-wing-3 rooms=3 connections=2 doors=2 switches=2 lights=2
+PASS room graph loaded
+PASS room dimensions and positions from data
+PASS closed door collision
+PASS closed door blocks movement
+PASS open door permits movement between rooms
+PASS conn 0 door opens independently
+PASS conn 1 door opens independently
+PASS switch 0 controls linked light 0
+PASS switch 1 controls linked light 1
+PASS switch and door independence
+PASS multi save/reload
+MULTI loader=43316->43316
+PASS multi loader stable
+MULTI collision ns/query=19.5 hits=200000 config_bytes=8168
+MULTI research-wing-3 PASSED
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs5-texture-graphs ./build/glon-gcs5 --scene-test scene-control-room.gcs
+SCENE control-room room=12.0x9.0x4.0 doors=1 switches=2 lights=2
+PASS closed door collision
+PASS switch0 controls linked light0
+PASS switch0 leaves unrelated light1 off
+PASS switch1 controls linked light1 only
+PASS door opens from proximity
+PASS save/reload scene
+SCENE loader=43316->43316
+PASS scene loader stable
+SCENE control-room PASSED
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs5-texture-graphs ./build/glon-gcs5 --scene-test scene-third.gcs
+SCENE third-room room=8.0x6.0x3.5 doors=1 switches=1 lights=1
+PASS closed door collision
+PASS switch0 controls linked light0
+PASS door opens from proximity
+PASS save/reload scene
+SCENE loader=43316->43316
+PASS scene loader stable
+SCENE third-room PASSED
+./tests/test_scene_config.sh
+PASS duplicate rejected
+PASS invalid-link rejected
+PASS out-of-range rejected
+PASS unsupported rejected
+PASS malformed rejected
+scene-config validation: PASSED
+./tests/test_multiroom_config.sh
+PASS duplicate-room rejected
+PASS invalid-wall rejected
+PASS impossible-connection rejected
+PASS overlap rejected
+PASS duplicate-door rejected
+PASS out-of-bounds rejected
+PASS disconnected rejected
+PASS invalid-room rejected
+PASS malformed rejected
+multi-room validation: PASSED

@@ -1,0 +1,20 @@
+GCS-5 texture-graph host freeze
+date: 2026-11-18
+base repository commit: 2503bf0
+executable: build/glon-gcs5
+executable sha256: 2aec51888bf505b6f314f75afa2f338d570d51a07d10fcd1860f15454d97353c
+host source: glon_raylib_host.c
+host source sha256: 2caa35e28220aef9b5783c268ffb98b1619c85ffec6554fe57ee2e83674b9dc4
+glon program: host-components.glon
+glon program sha256: 7f9c5db28ae868be273ccd5095ac5ce055bacdf1b3aa41ec1bc27a7f90c00030
+executable bytes: 1759112
+frozen S1: f90496c26dc45c7a387d8fc8639cd2781507d3d2
+
+Pre-freeze graph hashes:
+scene-texture-graph: graph0=414a5e18 graph1=f1264c25 graph2=86d9fec5
+graph-stages: glyph=0cb83fc5 transform=23f71f1d tile=3f092045 final=a89a7b8e
+full test log: /tmp/gcs5-test-final.log (result 0)
+
+The executable, host source and Glon program above are frozen for post-freeze
+no-code acceptance. Test and documentation files may be added afterwards. Any
+code change invalidates this freeze.
