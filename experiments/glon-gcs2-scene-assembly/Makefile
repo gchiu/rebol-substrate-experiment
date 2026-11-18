@@ -26,9 +26,19 @@ test: $(TARGET)
 	GLON_ROOT=$(abspath $(ROOT)) ./$(TARGET) --scene-test scene-third.gcs
 	./tests/test_scene_config.sh
 
-shots: $(TARGET)
-	mkdir -p evidence
-	GLON_ROOT=$(abspath $(ROOT)) ./$(TARGET) --shots evidence
+shots: shots-medical
+
+shots-medical: $(TARGET)
+	mkdir -p evidence/medical
+	GLON_ROOT=$(abspath $(ROOT)) GCS_CONFIG=scene.gcs ./$(TARGET) --shots evidence/medical
+
+shots-control: $(TARGET)
+	mkdir -p evidence/control
+	GLON_ROOT=$(abspath $(ROOT)) GCS_CONFIG=scene-control-room.gcs ./$(TARGET) --shots evidence/control
+
+shots-third: $(TARGET)
+	mkdir -p evidence/third
+	GLON_ROOT=$(abspath $(ROOT)) GCS_CONFIG=scene-third.gcs ./$(TARGET) --shots evidence/third
 
 bench: $(TARGET)
 	GLON_ROOT=$(abspath $(ROOT)) ./$(TARGET) --bench 600
@@ -39,4 +49,4 @@ bench7: $(TARGET)
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: all run test shots bench bench7 clean
+.PHONY: all run test shots shots-medical shots-control shots-third bench bench7 clean

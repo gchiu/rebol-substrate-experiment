@@ -38,9 +38,10 @@ Controls: WASD, mouse, E at a visible switch, Escape.
 
 ```sh
 make test          # medical + control + third + negative config validation
-make shots         # medical screenshots into evidence/medical
-GCS_CONFIG=scene-control-room.gcs make shots   # use a different output dir
-make bench7        # medical 7-door benchmark
+make shots            # medical screenshots into evidence/medical
+make shots-control    # control-room screenshots
+make shots-third      # third-scene screenshots
+make bench7           # medical 7-door benchmark
 GCS_CONFIG=scene-control-room.gcs make bench   # control benchmark
 ```
 
