@@ -1786,3 +1786,16 @@ audit, grid 100-room, GCS-7 library and frozen S1 pass.
 
 Stopped before Phase B geometry-versus-texture object comparisons. No push,
 merge, tag or deployment; physical Windows assessment pending.
+## 9am. GCS-12 final rendering correction (2026-11-20, `4f30aba`)
+
+Accepted B1 after manual Windows playtest and corrected its rendering without
+changing architecture, collision, frozen S1 or the memory map. Added generic
+independent UV axes/crop/tint, aspect-correct floor, low-repeat cropped wall,
+darker trim, control/indicator/light-strip use and bounded unshaded emissive
+surfaces. Emissive is appearance only; it does not illuminate. Clean rooms are
+pixel-identical to B1. C is 11 QUOD PNG / 96,237 disk B / 426,760 decoded B /
+3,310,344 total texture B; final bench 20.480 ms/48.8 FPS vs B 21.142 ms/47.3
+FPS (host noise). Windows no-arg launcher final 439.577 ms; actual corrected
+Windows frames captured. Phase B2 deferred; lighting-probe proposal not
+implemented and awaiting approval. See `GLON-ARCHITECTURE-MEMORY.md` section 29.
+

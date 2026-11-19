@@ -2370,6 +2370,48 @@ implementation `5b35b63`, raylib 5.5, Linux/WSLg and x86_64 Windows interop;
   dimensions; subgraph reuse/multi-stop ramp next; alpha/emissive need a
   renderer decision and approval.
 
+## 29. GCS-12 final rendering correction and emissive materials [MEASURED, PHASE B1 CORRECTION]
+
+Phase B1 was manually playtested and accepted on Windows, subject to a bounded
+rendering correction. Implementation is local commit `4f30aba` on
+`glon-gcs12-functional-textures`, based on `d17d655` and B1 `ab7998b`.
+
+The correction keeps Glon authority over material selection: scene text supplies
+independent `repeat_x`/`repeat_y`, `uv_offset_x`/`uv_offset_y`, `tint` and
+`emissive`. The C floor preserves its 192x128 3:2 source aspect with
+`repeat_x=3.2`, `repeat_y=2.133333`; the wall uses a low-repeat cropped
+128x128 plate to remove texture-frame repetition; trim uses a darkened vent
+material. The structural finish and the global finish table were reverted to
+their B1 mappings so clean compartments remain pixel-identical.
+
+A bounded emissive material channel adds palette roles `screen`, `light` and
+`indicator`, mapped by object finish 5/6/8/9 only when an imported or OpenKTG
+material supplies a texture and `emissive>0`. Surfaces are unshaded and retain
+source RGBA; powered-off parts dim. This is appearance only — it does not
+illuminate nearby geometry, does not add bloom and is not PBR. Existing
+vertex/point lighting is unchanged.
+
+Materials: 11 QUOD PNGs / 96,237 B disk; C decoded 426,760 B; C total texture
+3,310,344 B; B total 3,850,240 B. C material test 11 images/11 paths,
+emissive=3, missing=0; sharing test 2 paths -> 2 images; cleanup remains
+scene-lifetime. Final host bench n=180: C 20.480 ms/p95 25.415/48.8 FPS,
+material 155.691 ms, startup 777.589 ms; B 21.142 ms/p95 27.724/47.3 FPS,
+material 178.686 ms, startup 720.135 ms. Same 84 objects, 1,797 boxes, 22,016
+triangles. Host measurements only.
+
+Clean preservation: `16-crew-objects`, `18-screen-close` and
+`19-machinery-close` are pixel-identical to a build of B1 `ab7998b`. C
+architecture/object hashes remain `db86ac0ebd0b1309` / `f06d42b07f10bb13`
+(simple object `809413a2e33b8153`); GCS-11 architecture/object hashes remain
+`22c8ce3a250dc639` / `d4df022f51f6e413`; collision/navigation PASS; object audit
+coplanar 0; grid 100-room PASS; GCS-7 PASS; frozen S1 PASS. Windows package
+no-argument launcher final startup 439.577 ms; actual Windows corrected frames
+were captured. Physical visual assessment of the correction pass is pending.
+
+Phase B2 is deferred; the eight functional prototypes and capability audit are
+preserved. The bounded lighting-probe proposal (`LIGHTING-PROBE-PROPOSAL.md`) is
+not implemented and awaits approval. No push, merge, tag or deployment.
+
 ## Sources
 
 **Normative and ground truth**
