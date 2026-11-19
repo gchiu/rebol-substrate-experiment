@@ -309,12 +309,12 @@
  "b1_measurements": {
   "c_total_texture_bytes": 3310344,
   "b_total_texture_bytes": 3850240,
-  "c_material_prepare_ms": 349.032,
-  "b_material_prepare_ms": 297.845,
-  "c_bench_ms": 24.855,
-  "b_bench_ms": 24.533,
-  "c_fps": 40.2,
-  "b_fps": 40.8,
+  "c_material_prepare_ms": 155.691,
+  "b_material_prepare_ms": 178.686,
+  "c_bench_ms": 20.48,
+  "b_bench_ms": 21.142,
+  "c_fps": 48.8,
+  "b_fps": 47.3,
   "quod_png_disk_bytes": 96237,
   "quod_decoded_cpu_bytes": 426760,
   "simplified_parts": {
@@ -323,10 +323,10 @@
    "console": "22 -> 5"
   },
   "windows_launcher": "dist/windows/run-gcs12-bay.bat",
-  "c_p95_ms": 30.715,
-  "b_p95_ms": 31.896,
-  "c_startup_ms": 1322.555,
-  "b_startup_ms": 1072.969,
+  "c_p95_ms": 25.415,
+  "b_p95_ms": 27.724,
+  "c_startup_ms": 777.589,
+  "b_startup_ms": 720.135,
   "emissive_materials_c": 3,
   "emissive_materials_b": 2,
   "emissive_missing_textures": 0
