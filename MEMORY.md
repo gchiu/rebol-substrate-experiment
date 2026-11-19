@@ -1,3 +1,24 @@
+## 2026-11-19 — GCS-9 Phase B generic descriptor host
+
+- Commit `d055e24` on `glon-gcs9-procedural` adds a raylib host that loads the
+  Phase A Glon world vocabulary, runs `world/build-grid`, and ingests the
+  generic descriptor into dynamically allocated room/connection/component
+  arrays. The host has no C grid construction algorithm.
+- 1/10/100 rooms ingest and render; collision and portal traversal pass; a
+  stepped route from spawn reaches the furthest room. Six malformed descriptor
+  mutations are rejected. Descriptor storage is reclaimed after host copy and
+  ten repeated constructions do not grow host/managed storage.
+- Windows 600-frame measurements at 1280×720: 100 rooms stationary 2.849 ms
+  avg / 351.0 FPS; traversal 3.196 ms / 312.9 FPS; 1,680 box submissions and
+  20,160 triangles per frame. Total 100-room startup 482.115 ms; host arrays
+  15,104 B; retained textures 2,097,152 B; loader 42,518; heap 36,304; GC 1.
+  Linux/WSLg 120-frame cross-check: 90.6 FPS stationary, 88.0 traversal.
+- A self-contained Windows demo is at `dist/windows/run-gcs9.bat`; the exe ran
+  through Windows interop for tests and benchmarks. No physical playtest,
+  culling, renderer optimisation or dynamic component scaling is claimed.
+- GCS-7 material hashes/scenes and frozen S1 remain unchanged. No push, merge,
+  tag or deployment.
+
 ## 2026-11-19 — GCS-9 Phase A Glon world generator
 
 - Commit `ecd4c06` on `glon-gcs9-procedural` (base `4f656ed`) adds a loadable

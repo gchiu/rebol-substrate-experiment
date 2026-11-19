@@ -76,6 +76,7 @@ no frozen S1, parser, evaluator, GC or memory-map change was made.
 
 ## Phase B — host ingestion and 1/10/100-room rendering
 
+Phase B implementation: `d055e24`.
 Phase B integrates the Phase A descriptor with a raylib host. The host contains
 no grid construction algorithm: it starts `world/build-grid`, copies the generic
 descriptor into dynamically allocated arrays, validates it, derives corridor
@@ -86,6 +87,7 @@ geometry and renders the rooms.
 ```sh
 cd experiments/glon-gcs9-procedural/host
 GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs9-procedural make
+# Override RAYLIB_SRC/RAYLIB_LIB if raylib 5.5 is elsewhere.
 GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs9-procedural \
   ./build/glon-gcs9 --grid 10 10 42
 GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs9-procedural \

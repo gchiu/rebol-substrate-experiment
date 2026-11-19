@@ -1808,6 +1808,61 @@ Linux/WSL, 64K reference map, default managed heap `[32768,40000)`, loader heap
 - Evidence: `experiments/glon-gcs9-procedural/{README.md,WORLD-FORMAT.md}`,
   `evidence/phase-a-test.txt`, `evidence/phase-a-check.txt`.
 
+## 20. GCS-9 Phase B generic descriptor host [MEASURED]
+
+[MEASURED 2026-11-19, branch `glon-gcs9-procedural`, base `4f656ed`,
+raylib 5.5, 1280×720; Linux/WSLg and x86_64 Windows; 64K reference map]
+
+- **Commit `d055e24`** adds a copied GCS-6 raylib/OpenKTG host under
+  `experiments/glon-gcs9-procedural/host/`. Existing GCS-7 scene loading remains
+  available. A new `--grid` mode loads `jupyter/prelude.glon` and `world.glon`,
+  runs the Phase A command, ingests the flat descriptor and renders/navigates
+  the result. The host contains no grid construction algorithm.
+- **Dynamic ingestion:** descriptor records are copied into malloc-backed
+  `WorldRoom`, `WorldConn` and `WorldComp` arrays. The host validates IDs,
+  references, dimensions, palette range, component placement, spawn, wall pairs,
+  corridor width/geometry and graph reachability before swapping the new world
+  into place. Invalid ingestion leaves the previous world untouched.
+- **Rendering:** the host derives corridor axes/openings from the records and
+  draws room shells, split walls, floors, ceilings and corridor shells using
+  the existing GCS-7 material recipes. Palette IDs select existing material
+  slots; no new texture is generated per room. Phase B uses open portals;
+  `door_count`, `switch_count` and `light_count` are zero in this mode.
+- **Verified 1/10/100:** exact 1/0/1, 10/13/10 and 100/180/100 room/connection/
+  component records ingest. Collision samples pass in every room and at every
+  portal midpoint. A stepped `try_move` route from spawn reaches the furthest
+  room for all three sizes. Six malformed mutations are rejected: counts, spawn,
+  room width, palette, connection reference and component room.
+- **Reclamation and repeat:** `world_build` copies the descriptor then runs
+  `world/collect`; the test observed 3,232 cells reclaimed after copy. Ten
+  repeated 100-room constructions kept host allocations at 15,104 bytes and the
+  managed heap at 36,640 cells (GC count 14 across the soak), with no growth.
+- **Windows measurement (600 frames, 1280×720):**
+  1 room stationary/traversal: 1.278/1.091 ms, 782.2/916.5 FPS, 6 box
+  submissions and 72 triangles per frame. 10 rooms: 1.100/1.279 ms,
+  908.8/782.0 FPS, 138 boxes and 1,656 triangles. 100 rooms: 2.849/3.196 ms,
+  351.0/312.9 FPS, 1,680 boxes and 20,160 triangles. Box submissions are not
+  exact GL draw calls (raylib batches by texture); actual GL counts were not
+  instrumented.
+- **Startup/resources (Windows 100-room run):** Glon build 114.431 ms,
+  ingestion 0.021 ms, geometry 0.016 ms, material preparation 84.514 ms,
+  total startup 482.115 ms; host arrays 15,104 bytes; retained texture memory
+  2,097,152 bytes; loader 42,518 cells; managed heap 36,304 cells; GC 1.
+  Collision measured 199.5–295.7 ns/query. Linux/WSLg at 120 frames measured
+  90.6 FPS stationary and 88.0 FPS traversal for 100 rooms.
+- **Windows packaging:** `host/build-windows.sh` cross-builds with Zig
+  `x86_64-windows-gnu` against the raylib 5.5 MinGW static library and packages
+  `dist/windows/{glon-gcs9.exe,run-gcs9.bat,glon-root,...}`. The packaged exe
+  ran through Windows interop for `--grid-test` and both benchmark modes. No
+  physical Windows playtest, culling, renderer optimisation or dynamic
+  component scaling is claimed.
+- **Preservation:** GCS-7 material-library tests pass all eight material hashes
+  and four scenes; the GCS-7 ai-session scene passes through the GCS-9 host;
+  frozen S1 passes. No frozen core, parser, evaluator, GC or memory-map file
+  changed.
+- Evidence: `experiments/glon-gcs9-procedural/{README.md,dist/windows/}`,
+  `evidence/phase-b-*`.
+
 ## Sources
 
 **Normative and ground truth**
