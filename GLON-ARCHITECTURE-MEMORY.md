@@ -1982,7 +1982,7 @@ raylib 5.5, 1280×720, Linux/WSLg and x86_64 Windows interop; 64K reference map]
 ## 23. GCS-11 Phase B reusable spatial objects [MEASURED]
 
 [MEASURED 2026-11-19, branch `glon-gcs11-materials`, base `25b38e2`,
-implementation `5f14e52`, raylib 5.5, 1280×720, Linux/WSLg and x86_64 Windows
+implementation `5f14e52`, evidence finalization `670c0e4`, raylib 5.5, 1280×720, Linux/WSLg and x86_64 Windows
 interop; 64K reference map]
 
 - **Scope:** Phase B only. `experiments/glon-gcs11-materials/` adds a reusable

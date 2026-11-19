@@ -1,7 +1,8 @@
 ## 2026-11-19 — GCS-11 Phase B reusable spatial objects
 
 - Commit `5f14e52` on `glon-gcs11-materials` (base `25b38e2`, Phase A approved
-  by Windows playtest) adds a reusable object catalogue on the approved surface
+  by Windows playtest; evidence finalized at `670c0e4`) adds a reusable object
+  catalogue on the approved surface
   baseline. Phase C is not implemented. No frozen S1, parser, evaluator, GC,
   memory-map, GCS-7 or GCS-10 file changed.
 - The architecture descriptor v1 is untouched. Glon emits a separate object
