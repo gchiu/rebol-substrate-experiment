@@ -1,0 +1,86 @@
+WORLD_START arch=specs/spaceship.glon rooms=7 connections=6 components=7 objects=84 build=5.911 ms ingest=0.003 ms geom=0.001 ms material=77.963 ms object_build=16.902 ms object_ingest=0.002 ms host_bytes=4168 loader=46595 heap=35168 gc=2
+INFO: Initializing raylib 5.5
+INFO: Platform backend: DESKTOP (GLFW)
+INFO: Supported raylib modules:
+INFO:     > rcore:..... loaded (mandatory)
+INFO:     > rlgl:...... loaded (mandatory)
+INFO:     > rshapes:... loaded (optional)
+INFO:     > rtextures:. loaded (optional)
+INFO:     > rtext:..... loaded (optional)
+INFO:     > rmodels:... loaded (optional)
+INFO:     > raudio:.... loaded (optional)
+INFO: DISPLAY: Trying to enable MSAA x4
+Dropped Escape call with ulEscapeCode : 0x03007703
+INFO: DISPLAY: Device initialized successfully
+INFO:     > Display size: 1920 x 1200
+INFO:     > Screen size:  1280 x 720
+INFO:     > Render size:  1280 x 720
+INFO:     > Viewport offsets: 0, 0
+INFO: GLAD: OpenGL extensions loaded successfully
+INFO: GL: Supported extensions count: 181
+INFO: GL: OpenGL device information:
+INFO:     > Vendor:   Microsoft Corporation
+INFO:     > Renderer: D3D12 (AMD Radeon(TM) Graphics)
+INFO:     > Version:  4.2 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4
+INFO:     > GLSL:     4.20
+INFO: GL: VAO extension detected, VAO functions loaded successfully
+INFO: GL: NPOT textures extension detected, full NPOT textures supported
+INFO: GL: DXT compressed textures supported
+INFO: GL: ETC2/EAC compressed textures supported
+INFO: PLATFORM: DESKTOP (GLFW - X11): Initialized successfully
+INFO: TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 1] Default texture loaded successfully
+INFO: SHADER: [ID 1] Vertex shader compiled successfully
+INFO: SHADER: [ID 2] Fragment shader compiled successfully
+INFO: SHADER: [ID 3] Program shader loaded successfully
+INFO: SHADER: [ID 3] Default shader loaded successfully
+INFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+INFO: RLGL: Default OpenGL state initialized successfully
+INFO: TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Default font loaded successfully (224 glyphs)
+INFO: SYSTEM: Working Directory: /mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials
+INFO: TEXTURE: [ID 3] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 3] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 4] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 4] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 5] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 5] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 6] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 6] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 7] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 7] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 8] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 8] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 9] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 9] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 10] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 10] Mipmaps generated automatically, total: 9
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+WARNING: VAO: [ID 2] Trying to re-load an already loaded mesh
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb] File loaded successfully
+INFO: MODEL: [/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 1
+INFO:     > Materials count: 1 (+1 default)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/assets/kenney-space-station/Textures/colormap.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
+INFO: TEXTURE: [ID 11] Texture loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+IMPORTED_MODEL path=/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=26.088 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
+INFO: TIMER: Target time per frame: 0.000 milliseconds
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: TEXTURE: [ID 3] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 4] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 5] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 6] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 7] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 8] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 9] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 10] Unloaded texture data from VRAM (GPU)
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)
+INFO: SHADER: [ID 3] Default shader unloaded successfully
+INFO: TEXTURE: [ID 1] Default texture unloaded successfully
+INFO: Window closed successfully
+WORLD_BENCH mode=stationary rooms=7 conns=6 objects=84 object_defs=19 object_types=19 n=600 avg=13.608 p95=15.301 fps=73.5 boxes_avg=1796.0 triangles_avg=21728.0 object_parts_avg=885.0 object_instances_avg=84.0 imported_instances_avg=1.0 startup=557.391 build=5.911 ingest=0.003 geom=0.001 material=77.963 object_build=16.902 object_ingest=0.002 host_bytes=4168 object_host_bytes=3360 texture_bytes=2097152 imported_ready=1 imported_vertices=306 imported_triangles=176 imported_texture_bytes=1048580 imported_load_ms=26.088 loader=46595 heap=35168 gc=2

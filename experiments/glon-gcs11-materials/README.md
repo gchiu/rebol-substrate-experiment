@@ -1,154 +1,135 @@
-# GCS-11 — spacecraft materials and object composition
+# GCS-11 — spacecraft materials, objects and industrial environment
 
 Base: accepted GCS-10 baseline `25b38e2`. Branch: `glon-gcs11-materials`.
 
-**Status: Phase A approved by Windows playtest; Phase B implemented and then
-visually corrected after manual playtest; stopped for visual assessment.**
-Phase C (room recipes) is not implemented. No frozen S1, parser, evaluator, GC
-or memory-map change.
+**Status:** Phase A approved by Windows playtest. Phase B was implemented and
+then visually corrected after playtest; the corrected Phase B demonstration is
+visually approved. The industrial cargo bay milestone is implemented and
+automatically verified on Linux/WSLg and Windows interop; it is packaged for
+manual visual assessment. Physical playtesting of the industrial milestone is
+pending and is not claimed. Phase C (automatic room furnishing) is not
+implemented. No frozen S1, parser, evaluator, GC or memory-map change.
 
 ## Phase A — spacecraft surfaces
 
 The GCS-10 seven-room spaceship geometry is retained. The GCS-11 host replaces
-the flat textured room boxes with a clean spacecraft interior:
-
-- off-white, light-grey and cool-grey wall panel fields;
-- thin recessed seams between panels (dark backing visible through the gap);
-- removable access panels with a metallic border and four fasteners;
-- restrained metallic floor, ceiling and portal trim;
-- dark non-slip flooring with fine grit and a shallow plate seam;
-- integrated ceiling diffusers and luminous strips;
-- occasional ventilation grilles;
-- full-height room shell split around portals, with portal headers and frames;
-- corridor floors, ceilings, side panels and centre lighting.
-
-Placement is deterministic and derived from room ID, palette and existing
-architecture; no C room layout is hardcoded. Glon still owns room geometry,
-connections, palette and spawn. Surface detail is rendering, not simulation.
-
-Phase B adds objects without changing the approved surface geometry, materials
-or palette. Re-running the Phase A evidence views with `GCS11_OBJECTS=0`
-reproduces the approved composition; the correction's near/far projection
-changes only subpixel edge AA (mean absolute channel difference ≤1.92; see
-`evidence/phase-b-correction/phase-a-preservation.txt`).
+the flat textured room boxes with a clean spacecraft interior: off-white,
+light-grey and cool-grey panel fields; recessed seams; removable access panels
+with fasteners; restrained metallic trim; dark non-slip floors; ceiling
+diffusers and luminous strips; vents; full-height portal frames; and corridor
+floors, walls, ceilings and centre lighting. Placement is deterministic from
+room ID, palette and architecture; no C room layout is hardcoded.
 
 ## Phase B — reusable spatial objects
 
 Objects are a reusable host catalogue selected and placed by Glon. The host
-owns the procedural object definitions; Glon owns composition, placement,
-orientation, scale and finish. No room furnishing is hardcoded in C.
-
-### Object vocabulary
-
-`arch/objs` in the `.glon` spec is a list of records:
+owns procedural definitions; Glon owns composition, placement, orientation,
+scale and finish. `arch/objs` uses:
 
 ```text
 [ type room x y z rotation scale material flags ]
 ```
 
-- `type`: `0` console, `1` display screen, `2` chair, `3` desk, `4` bed,
-  `5` storage locker, `6` cargo crate, `7` medical table, `8` equipment
-  cabinet, `9` machinery unit, `10` imported Kenney `computer-system.glb`
-  console.
-- `room`: room ID from `arch/rooms`.
-- `x,y,z`: local placement in millimetres from the room centre; `y` is the
-  object base height (stacked crates use `y=750`).
-- `rotation`: `0`, `90`, `180` or `270` degrees around Y.
-- `scale`: percent of the definition's default dimensions (`50..200`).
-- `material`: object finish set (`0` standard, `1` bridge, `2` medical,
-  `3` industrial, `4` cargo, `5` science).
-- `flags`: bit 0 = no collision, bit 1 = screen power on.
+- `type`: 0 console, 1 screen, 2 chair, 3 desk, 4 bed, 5 locker, 6 crate,
+  7 medical table, 8 equipment cabinet, 9 machinery, 10 imported Kenney
+  `computer-system.glb` console, 11 structural beam, 12 structural rib,
+  13 pipe run, 14 vent duct, 15 industrial light, 16 storage rack,
+  17 hazard marker, 18 floor grate.
+- `room`: room ID; `x,y,z`: local millimetres from room centre, `y` is base
+  height; `rotation`: 0/90/180/270; `scale`: 50–200%; `material`: finish set
+  0–5; `flags`: bit 0 no collision, bit 1 screen power.
 
-`arch/build-objects` emits this as a separate Glon block; the approved
-architecture descriptor v1 is unchanged. The host ingests and validates the
-object block independently. See `OBJECT-CATALOGUE.md` for dimensions,
-collision extents and material roles.
+The object block is separate from the approved architecture descriptor:
+`header magic(4711) version(1) units(1000) count` plus 10 cells per record.
+`arch/build-objects` emits it; the host validates and ingests it. Glon's
+emitter batches ten records per recursion frame so the return stack stays
+bounded at 84 objects. The block is 844 cells.
 
-### Catalogue
+The catalogue has 19 definitions (18 procedural + one imported). The clean
+rooms use the original ten procedural types plus the imported console; the
+industrial cargo bay adds eight reusable detail types (11–18). See
+`OBJECT-CATALOGUE.md` for dimensions, collision, parts and material roles.
 
-All eleven types are present and used in the seven-room demonstration (43
-instances, all eleven types):
+| Type | Default W×D×H (m) | Collision half (m) | Parts |
+|---|---|---|---:|
+| 0 console | 1.30×0.75×1.30 | 0.70×0.44 | 22 |
+| 1 screen | 1.20×0.10×0.72 | none | 8 |
+| 2 chair | 0.62×0.62×1.05 | 0.33×0.33 | 13 |
+| 3 desk | 1.80×0.80×0.76 | 0.92×0.42 | 18 |
+| 4 bed | 1.05×2.10×0.75 | 0.55×1.08 | 13 |
+| 5 locker | 0.80×0.55×1.95 | 0.42×0.30 | 9 |
+| 6 crate | 0.90×0.70×0.75 | 0.47×0.37 | 10 |
+| 7 medical table | 0.90×2.05×0.95 | 0.47×1.05 | 11 |
+| 8 equipment cabinet | 1.10×0.55×1.80 | 0.57×0.30 | 9 |
+| 9 machinery | 1.40×0.90×1.70 | 0.72×0.47 | 15 |
+| 10 imported console | 1.30×1.00×0.87 | 0.65×0.50 | 1 mesh |
+| 11 structural beam | 2.40×0.22×0.24 | 1.20×0.12 | 8 |
+| 12 structural rib | 0.22×0.24×2.80 | 0.12×0.13 | 9 |
+| 13 pipe run | 2.00×0.40×0.50 | 1.00×0.20 | 13 |
+| 14 vent duct | 2.00×0.40×0.40 | 1.00×0.20 | 12 |
+| 15 industrial light | 1.20×0.28×0.14 | 0.60×0.14 | 7 |
+| 16 storage rack | 1.60×0.60×2.00 | 0.80×0.30 | 14 |
+| 17 hazard marker | 1.20×0.40×0.02 | 0.60×0.20 | 5 |
+| 18 floor grate | 1.20×0.80×0.03 | 0.60×0.40 | 11 |
 
-| Type | Default W×D×H (m) | Collision half-extents (m) | Reused parts/materials |
-|---|---|---|---|
-| computer console | 1.30×0.75×1.30 | 0.70×0.44 | body/trim/screen |
-| display screen | 1.20×0.10×0.72 | — (no collision) | bezel/screen/bracket |
-| chair | 0.62×0.62×1.05 | 0.33×0.33 | pad/trim/pedestal |
-| desk | 1.80×0.80×0.76 | 0.92×0.42 | body/trim/drawer |
-| bed | 1.05×2.10×0.75 | 0.55×1.08 | frame/pad/blanket |
-| storage locker | 0.80×0.55×1.95 | 0.42×0.30 | body/door/vents |
-| cargo crate | 0.90×0.70×0.75 | 0.47×0.37 | body/corner frame |
-| medical table | 0.90×2.05×0.95 | 0.47×1.05 | pedestal/pad/rails/IV pole |
-| equipment cabinet | 1.10×0.55×1.80 | 0.57×0.30 | body/doors/status strip |
-| machinery unit | 1.40×0.90×1.70 | 0.72×0.47 | body/pipes/tank/screen |
-| imported console (type 10) | 1.30×1.00×0.87 | 0.65×0.50 | Kenney GLB + shared colormap |
+`specs/spaceship.glon` places 84 instances: 35 in the six clean rooms and 49 in
+the industrial cargo bay. `spaceship-alt.glon` keeps a 13-object clean layout;
+`spaceship-mixed.glon` keeps an empty object list for the procedural annex.
+Collision is a scaled/rotated 2D AABB from each definition; screens, lights,
+pipes, ducts, beams and floor markers normally disable collision. Room centres,
+portal centres and the walk route are clear.
 
-Definitions are shared static part builders in
-`host/glon_raylib_host.c`; every instance reuses the same geometry code and
-the existing eight material graphs. No new texture was generated for objects.
-Screens are emissive flat geometry with dark UI bars, not baked textures.
+## Industrial cargo bay
 
-### Composition and collision
+Room 5 is selected by **palette 3** and populated entirely from the Glon spec.
+It is a contrasting industrial compartment, not a hardcoded C room:
 
-`specs/spaceship.glon` places 43 objects across the seven rooms: bridge
-consoles/chairs/desk/screen, medical table/cabinets, storage lockers/crates,
-laboratory desk/console, engineering machines, cargo stacks and crew beds.
-`specs/spaceship-alt.glon` uses a different 13-object layout. `spaceship-mixed`
-keeps an empty object list for the procedural-annex regression.
+- 8 structural ribs (170% scale), 4 overhead beams, 2 pipe runs, 2 vent ducts;
+- 4 industrial lights, 2 storage racks, 7 hazard markers, 3 floor grates;
+- 9 cargo-crate instances (scaled/stacked), 2 machinery units, 2 cabinets,
+  1 locker, 1 console, 1 chair and 1 wall screen.
 
-Object collision is an axis-aligned 2D boundary from the definition, scaled
-and rotated. Wall screens disable collision. Player movement and the
-collision/navigation test both use the same object boundaries. Placement keeps
-room centres and portal lines clear.
+The bridge, medical bay, laboratory and crew quarters retain the approved clean
+look. The storage and engineering rooms also remain clean; the cargo bay is the
+single industrial compartment in this demonstration. The lab doorway now frames
+the contrasting industrial bay beyond.
 
-## Material library
+The industrial vocabulary is reusable in other industrial rooms. Hazard
+markings are flat yellow/black geometry; recessed flanges, fasteners, grates,
+hangers and brackets are geometry. No cargo-bay-specific construction
+algorithm exists in C. See `INDUSTRIAL-CARGO-BAY.md` and
+`INDUSTRIAL-MATERIALS.md`.
 
-`scenes/spacecraft.gcs` defines eight display graphs (exactly the current
-2 MiB retained-texture limit). Six are new GCS-11 compositions built only from
-primitives already exposed by the frozen OpenKTG adapter; two are reused
-verbatim from the accepted GCS-7 catalogue.
+## Materials
 
-| Material | Origin | Hash | Use |
-|---|---|---|---|
-| panel-offwhite | new | `3ad81d72` | palette 0 / object body |
-| panel-lightgrey | new | `52728818` | palette 1 / panel |
-| panel-coolgrey | new | `1c589ab4` | palette 2 |
-| floor-nonslip | new | `aedb5797` | all floors |
-| ceiling-diffuser | new | `1e3a9dc5` | all ceilings |
-| trim-metal | new | `dc4ce183` | trim |
-| vent-grille | GCS-7 reuse | `a9d4f75e` | vents |
-| door-armoured | GCS-7 reuse | `3c6247ca` | doors / crate body |
+`scenes/spacecraft.gcs` still defines exactly eight 256×256 display graphs:
+`panel-offwhite`, `panel-lightgrey`, `panel-coolgrey`, `floor-nonslip`,
+`ceiling-diffuser`, `trim-metal`, `door-armoured`, `vent-grille`. The last two
+are reused verbatim from GCS-7. Graph definitions total 3,907 B; retained RGBA
+textures remain **2,097,152 B**. No new industrial texture graph was generated
+and the 2 MiB budget was not raised.
 
-New recipes use only `flat`, `noise`, `cells`, `transform`, `blend`, `blur`,
-`glowrect` and `colourise`. No new OpenKTG operator was invented. The reused
-graphs keep their GCS-7 display hashes. `materials/catalogue.json` records
-previews, node counts, peak memory and provenance; GCS-7 files are unchanged.
-No Phase B material refinement was undertaken.
+Palette 3 remaps the existing graphs: `door-armoured` for wall
+backing/ceiling, `trim-metal` for wall panels/trim, `floor-nonslip` for floors
+and `vent-grille` for vents. Clean palettes 0–2 are unchanged. The eight graphs
+are shared across four palettes; no texture is duplicated.
 
-The material budget is unchanged from GCS-10: 8 graphs × 256×256 RGBA =
-2,097,152 bytes retained. Peak intermediate allocation is 2,101,248 bytes
-(`floor-nonslip`), within the 8 MiB live and 2 MiB final limits.
+A richer industrial palette would need additional graphs: two existing GCS-7
+recipes (e.g. `floor-industrial`, `bulkhead-recessed`) add 524,288 B; three add
+786,432 B, requiring a 10–11 graph / 2.5–3 MiB limit. That proposal is
+documented but **not adopted**; it requires explicit approval. Hazard stripe,
+bevel/inner-bevel/drop-shadow, mirrored-bitmask and emissive-texture operators
+are not exposed by the current adapter; none was added. See
+`INDUSTRIAL-MATERIALS.md`.
 
-## Lighting and materials are separate
+## Lighting and material separation
 
-Texture generation carries material colour and micro-detail only. No ambient
-occlusion, lamp glow or directional illumination is baked into the graphs.
-The host applies a deterministic runtime vertex-light model from ceiling
-fixtures, plus unshaded emissive diffuser strips and object screens. Replacing
-the lights changes illumination without regenerating materials.
-
-## Palette mapping
-
-The existing descriptor palette selects a surface set:
-
-- palette 0: off-white walls, light-grey panels;
-- palette 1: light-grey walls, off-white panels;
-- palette 2: cool-grey utility walls and panels.
-
-Floor, ceiling, trim, vent and door assignments are shared. Object finish sets
-select body/trim/accent roles from the active palette; no per-object texture is
-generated. If an older GCS-9/GCS-10 material scene is supplied through
-`GCS9_MATERIALS`, the host falls back to the accepted GCS-10 palette mapping.
+Texture graphs carry colour and micro-detail only; no ambient occlusion, lamp
+glow or directional light is baked in. The host applies deterministic runtime
+per-vertex ambient/point/bounce shading from ceiling fixtures plus unshaded
+emissive diffuser strips, screens, indicators and industrial-light diffusers.
+Changing lights does not require regenerating materials. Lighting probes are a
+future research direction and were not implemented.
 
 ## Commands
 
@@ -166,145 +147,145 @@ GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs11-materials \
 GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs11-materials \
   ./build/glon-gcs11 --arch-bench specs/spaceship.glon 600 0
 GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs11-materials \
-  ./build/glon-gcs11 --arch-shot specs/spaceship.glon evidence/phase-b
+  ./build/glon-gcs11 --arch-shot specs/spaceship.glon evidence/industrial-cargo-bay
 GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs11-materials \
-  ./build/glon-gcs11 --render-diagnostic specs/spaceship.glon evidence/phase-b
-GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs11-materials \
-  ./build/glon-gcs11 --model-bench 60
+  ./build/glon-gcs11 --render-diagnostic specs/spaceship.glon evidence/industrial-cargo-bay
 ```
 
-`--arch-shot` writes Phase A views plus ten object views when objects are
-loaded. Set `GCS11_OBJECTS=0` to render the approved Phase A baseline without
-objects. The older `--grid`, `--grid-test`, `--grid-bench`, `--scene-test`,
-`--oktg-test` and `--oktg-dump` modes remain.
+`--arch-shot` writes clean-room views plus the industrial cargo bay views
+(`15`, `22`–`28`). Set `GCS11_OBJECTS=0` to render the surface baseline without
+objects. `--grid-test`, `--grid-bench`, `--scene-test`, `--oktg-test`,
+`--model-bench` and the older modes remain available.
 
 ## Windows demonstration
 
-`host/build-windows.sh` cross-builds with Zig/raylib 5.5 and packages
-`dist/windows/run-gcs11.bat`. The launcher path was corrected to
-`experiments\glon-gcs11-materials\specs\spaceship.glon` and the packaged
-launcher was run with no arguments through Windows interop; it loaded the
-correct spec, material scene and 43 objects.
+`host/build-windows.sh` cross-builds with Zig/raylib 5.5 and packages:
 
-Run:
-
-```bat
-dist\windows\run-gcs11.bat
+```text
+experiments/glon-gcs11-materials/dist/windows/run-gcs11.bat
 ```
 
-The packaged exe was also executed through Windows interop for `--arch-test`,
-`--object-test`, `--render-diagnostic`, `--model-bench`, `--arch-shot`,
-`--arch-bench` and a default no-argument launcher start with the imported model.
-The CC0 Kenney GLB and colormap are packaged under
+Run that launcher with no arguments. It starts
+`glon-root/experiments/glon-gcs11-materials/specs/spaceship.glon` with the
+eight-graph material scene, 84 objects, 19 types and the imported bridge
+console. The packaged no-argument launcher was verified through Windows
+interop; total startup was 459.954 ms. Walk from the bridge through the
+laboratory corridor into the industrial cargo bay.
+
+The packaged exe was also run for `--arch-test`, `--object-test`,
+`--render-diagnostic`, `--arch-shot`, `--oktg-test`, `--grid-test` and
+600-frame stationary/traversal/no-object benchmarks. The CC0 Kenney GLB and
+colormap are present under
 `glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/`.
-No physical Windows playtest of the corrected Phase B is claimed.
+Physical Windows playtesting of the industrial milestone is pending.
 
 ## Measurements
 
-All 1280×720, 600 frames. Corrected Phase B build, with the imported console
-replacing the right bridge procedural console.
+All 1280×720, 600 frames. Counts are box/geometry submissions and triangles,
+not instrumented GPU draw calls. The imported console is one `DrawModelEx`
+instance in the bridge; procedural objects submit parts individually.
 
 Linux/WSLg:
 
 | Scene | Avg ms | p95 ms | FPS | Boxes | Triangles | Parts |
 |---|---:|---:|---:|---:|---:|---:|
-| Phase A baseline (no objects) | 10.632–13.529 | 15.716–18.354 | 73.9–94.1 | 1002 | 12024 | 0 |
-| Corrected objects, stationary | 14.190–17.993 | 18.325–27.629 | 55.6–70.5 | 1450 | 17576 | 496 |
-| Corrected objects, traversal | 14.656–17.512 | 19.103–22.149 | 57.1–68.2 | 1450 | 17576 | 496 |
+| Surfaces, no objects | 8.685 | 10.499 | 115.1 | 995 | 11,940 | 0 |
+| All objects, stationary | 13.608 | 15.301 | 73.5 | 1,796 | 21,728 | 885 |
+| All objects, traversal | 13.597 | 15.251 | 73.5 | 1,796 | 21,728 | 885 |
 
 Windows interop:
 
 | Scene | Avg ms | p95 ms | FPS | Boxes | Triangles | Parts |
 |---|---:|---:|---:|---:|---:|---:|
-| Phase A baseline (no objects) | 2.136 | 2.681 | 468.1 | 1002 | 12024 | 0 |
-| Corrected objects, stationary | 4.739 | 5.523 | 211.0 | 1450 | 17576 | 496 |
-| Corrected objects, traversal | 4.749 | 5.635 | 210.6 | 1450 | 17576 | 496 |
+| Surfaces, no objects | 2.069 | 2.617 | 483.3 | 995 | 11,940 | 0 |
+| All objects, stationary | 6.736 | 7.700 | 148.5 | 1,796 | 21,728 | 885 |
+| All objects, traversal | 6.524 | 7.398 | 153.3 | 1,796 | 21,728 | 885 |
 
-Windows interop timing remains noisy across runs; these are the final
-packaged-binary runs. Corrected object rendering adds about 2.6 ms and 448
-boxes / 5,552 triangles over the surface baseline (496 object parts, including
-one imported model).
+Construction/startup:
 
-Object construction and memory:
+- Linux: object build 16.9–18.8 ms; material 66.7–78.0 ms; total startup
+  538–559 ms; loader 46,595; heap 35,168; GC 2.
+- Windows: object build 11.1–11.7 ms; material 63.7–66.7 ms; launcher total
+  459.954 ms; loader 46,595; heap 35,168; GC 2; imported model load
+  1.873–6.886 ms.
+- No-object baseline: loader 46,579; heap 34,304; GC 1.
 
-- 11 reusable definitions (10 procedural + 1 imported), 43 instances, all 11
-  types used; 496 parts/frame; 1,720 B host object records.
-- Glon object-block build: 5.8–6.6 ms Windows; host ingest 0.001 ms.
-- Host arrays 2,528 B with objects vs 808 B without; loader 45,811 vs 45,795;
-  heap 34,768 vs 34,304; GC 2 vs 1.
-- OpenKTG textures remain 2,097,152 B. Imported Kenney texture adds
-  1,048,580 B uploaded (7,440 B PNG); total texture memory 3,145,732 B.
-- Imported model: 306 vertices, 176 triangles; load 1.7–2.2 ms Windows,
-  23–27 ms WSLg.
-- Windows object rendering adds about 2.6 ms over the surface baseline;
-  Linux/WSLg adds about 3.6 ms and is software-rendering-bound.
+Memory and reuse:
 
-`--model-bench 60`, 100 instances per frame:
+- OpenKTG textures 2,097,152 B + imported Kenney texture 1,048,580 B = total
+  3,145,732 B. The industrial milestone adds **0 B** of texture.
+- Host arrays 4,168 B (object records 3,360 B; no-object 808 B).
+- 84 instances from 19 definitions; cargo 49 instances from 15 types (7
+  existing + 8 industrial). Eight graphs shared by four palettes, no duplicates.
+- Eight new object definitions use 4,645 B of draw code and 288 B of
+  `ObjectDef` entries; full host source diff is +165/−18 lines from `ad504bc`.
+- Source sizes: `arch.glon` 11,699 B, `world.glon` 7,581 B,
+  `specs/spaceship.glon` 4,992 B, material scene 5,499 B (3,907 B graph
+  definitions).
 
-| Platform | Imported avg | Procedural avg | Imported/instance | Procedural/instance |
-|---|---:|---:|---:|---:|
-| Windows | 1.025 ms | 6.292 ms | 10.25 µs | 62.92 µs |
-| Linux/WSLg | 8.527 ms | 13.955 ms | 85.27 µs | 139.55 µs |
-
-The imported console is one `DrawModelEx` call; the procedural console is 22
-parts. Startup (Windows, final build): build 3.3–4.2 ms; material 56–65 ms;
-object build 5.8–6.6 ms; imported load 1.7–2.2 ms; total 288–310 ms.
+The imported-model benchmark remains: Windows 1.025 ms vs 6.292 ms for 100
+instances; Linux/WSLg 8.527 ms vs 13.955 ms. Potential future optimisation:
+construct procedural meshes once/share them, or use GPU instancing; neither is
+implemented because no defect required it and vocabulary composability was the
+priority.
 
 ## Verification
 
-- `ARCH_TEST` spaceship hash `db807714427f60a9`, alt `d7ee669ae9c59759`,
-  mixed `082fa02e0c2d1bb3`, all repeated identically and PASS collision/nav.
-- Object block hash `c5a9142f6932c90b` (spaceship, corrected type-10 layout)
-  and `52a8e15fcab6a7eb` (alternate), repeat-identical. `--object-test` reports
-  43 objects, 11 types, 11 definitions, and rejects malformed id, type, room,
-  position, rotation, scale, material and flags.
-- Coplanar geometry audit: 0 pairs for procedural types 0–8; the five type-9
-  hits are an AABB false positive between the cylindrical tank and spherical
-  cap.
-- Render diagnostic: all object surfaces bound to OpenKTG texture IDs; object
-  UV repeat 0.45 m; applied projection near 0.05 m / far 300 m; depth-bit query
-  returned 0 on WSLg/D3D12 and native Windows/AMD (core-profile query quirk;
-  GLFW default depth buffer is 24-bit).
-- Each room/portal centre is clear of object collision; the walk route passes.
-- Grid 100-room regression PASS (100 rooms / 180 connections / 100 components).
-- `--scene-test` and 8-graph OpenKTG determinism PASS; repeat hashes identical.
-- Frozen S1 check PASS (`f90496c2...`).
-- Packaged Windows launcher path corrected to
-  `experiments\glon-gcs11-materials\specs\spaceship.glon`; the no-argument
-  launcher was run through Windows interop and loaded 43 objects plus the
-  imported Kenney model. Windows `--arch-test`, `--object-test`,
-  `--render-diagnostic`, `--model-bench`, `--arch-shot` and 600-frame
-  stationary/traversal benchmarks completed.
-- Phase A surface preservation: with `GCS11_OBJECTS=0`, the same surface
-  geometry, materials and palette are rendered. The near/far precision change
-  causes only subpixel edge-AA differences versus the approved
-  `evidence/phase-a/` PNGs (mean absolute channel difference ≤1.92;
-  `evidence/phase-b-correction/phase-a-preservation.txt`).
-- Evidence: `evidence/phase-b/` (Linux views), `evidence/phase-b-*.txt`,
-  `evidence/phase-b-*.log`, `evidence/phase-b-correction/` (corrected Linux
-  views, diagnostic and logs), `evidence/windows-phase-b-correction/` (cropped
-  Windows views), `evidence/windows-phase-b/` (pre-correction views),
-  `evidence/phase-b-preservation.txt`, `evidence/win-launcher-phase-b.txt`,
-  `RENDERING-INVESTIGATION.md`.
+- `ARCH_TEST` spaceship: 7 rooms, 6 connections, 7 components, 84 objects,
+  hash `22c8ce3a250dc639`, object hash `d4df022f51f6e413`, repeat-identical,
+  collision/navigation PASS, host 4,168 B.
+- Alternate and mixed hashes remain `d7ee669ae9c59759` / `082fa02e0c2d1bb3`;
+  alternate object hash `52a8e15fcab6a7eb`; mixed empty. Grid 100-room
+  regression `WORLD_TEST ALL PASS` (100/180/100, reclamation, soak).
+- `--object-test`: 84 objects, 19 types, 19 definitions, 3,360 B records; all
+  malformed fields rejected; dry coplanar audit **0** box-face pairs for all 18
+  procedural definitions (`box_faces_only=1`; curved-primitive AABB contacts
+  ignored). No new coplanar geometry was introduced.
+- `--render-diagnostic`: all object surfaces bound to OpenKTG textures; object
+  UV repeat 0.45 m; near 0.05 / far 300; `GL_DEPTH_BITS=0` query quirk on
+  WSLg/native AMD with GLFW's 24-bit default; palettes 0–3 print the expected
+  material slots; `unique_oktg_graphs=8`.
+- `--scene-test` and 8-graph `--oktg-test` PASS; graph hashes unchanged.
+  Frozen S1 PASS at `f90496c26dc45c7a387d8fc8639cd2781507d3d2`.
+- Clean-room preservation: Linux shots are pixel-identical to the approved
+  Phase B correction for every clean view except the laboratory doorway, which
+  now reveals the industrial cargo bay. Windows crops are identical for
+  medical/engineering/crew/screens/machinery/bed; bridge crops differ around
+  the imported comparison console/chair while clean surfaces are unchanged.
+  See the two `clean-preservation.txt` files.
+- Packaged Windows launcher path is verified with no arguments; it loaded 84
+  objects, 19 types and the imported model. Windows arch/object/diagnostic/
+  shot/OKTG/grid/bench runs completed.
+- Evidence: `evidence/industrial-cargo-bay/` (Linux shots, audit, diagnostics,
+  logs, measurements) and `evidence/windows-industrial-cargo-bay/` (Windows
+  shots, launcher, tests, logs). Historical Phase B correction evidence remains
+  under `evidence/phase-b-correction/` and
+  `evidence/windows-phase-b-correction/`.
+
+## External 64 KB reference
+
+`daivuk-64kb-shooter-techniques.md` records the external techniques, Glon
+relationship, supported/partial/unimplemented status and future experiments. It
+is reference material, not a Glon milestone. The industrial milestone applied
+the reuse/compact-definition lessons through palette remapping, reusable object
+definitions and flat hazard geometry. It did not implement texture instruction
+evaluation, probes, animation, procedural audio or a new VM, and does not adopt
+the 64 KB executable target.
 
 ## Limits and next milestone
 
-- Uniform per-instance scale only; no independent width/depth/height overrides
-  or non-uniform scaling.
-- Rotation is limited to 0/90/180/270 degrees.
-- Ten objects remain procedural parts. Type 10 is a single imported CC0
-  Kenney comparison console; no external model library was built.
-- The imported model uses raylib's default unlit material shader; it does not
-  yet share the room vertex-lighting model. Its per-finish tint is applied
-  through `DrawModelEx`.
-- Procedural objects remain low-poly; the correction improves detail and
-  removes coplanar z-fighting, not photoreal fidelity.
-- Collision is a 2D axis-aligned boundary; no per-part collision or vertical
-  stacking collision. Stacked crates share the lower crate's footprint.
-- No PBR/normal-mapped shading; runtime vertex shading plus emissive screens.
-- Phase C room recipes are not implemented. No editor, Android work, combat,
-  further material refinement, push, merge, tag or deployment.
+- No new industrial OpenKTG recipe; the 2 MiB budget is exactly full. The
+  industrial palette is a remap of existing graphs. A richer palette needs an
+  approved 2.5–3 MiB / 10–11 graph experiment (proposal only).
+- Hazard stripes, grates, bevel-like recesses and wear accents are geometry/flat
+  colours rather than dedicated industrial textures.
+- Uniform per-instance scale and 0/90/180/270 rotation only; 2D AABB collision;
+  no per-part or vertical-stack collision.
+- The imported console uses raylib's default unlit shader; no lighting bridge.
+- No mesh caching/instancing or other premature renderer optimisation.
+- No lighting probes, animation, procedural audio, Phase C automatic
+  furnishing, enemies, combat or Android.
+- Windows verification is automated/interop, not physical-playtest acceptance.
+  The industrial bay is ready for manual visual assessment.
 
-Phase C should compose these definitions into reusable bridge, medical,
-laboratory, crew, engineering, storage and cargo furnishing recipes while
-keeping explicit placement available.
+Phase C room furnishing recipes remain the next milestone and are not started.

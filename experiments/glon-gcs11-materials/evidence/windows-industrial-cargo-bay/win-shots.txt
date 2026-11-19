@@ -1,0 +1,162 @@
+WINFO: Initializing raylib 5.5
+ORLD_START arch=glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon rooms=7 coINFO: Platform backend: DESKTOP (GLFW)
+INFO: Supported raylib modules:
+INFO:     > rcore:..... loaded (mandatory)
+INFO:     > rlgl:...... loaded (mandatory)
+INFO:     > rshapes:... loaded (optional)
+INFO:     > rtextures:. loaded (optional)
+INFO:     > rtext:..... loaded (optional)
+INFO:     > rmodels:... loaded (optional)
+INFO:     > raudio:.... loaded (optional)
+nnections=6 components=7 objects=84 build=4.136 ms ingest=0.008 ms geom=0.004 ms material=123.772 ms object_build=12.314 ms object_ingest=0.001 msINFO: DISPLAY: Trying to enable MSAA x4
+ host_bytes=4168 loader=46595 heap=35168 gc=2
+INFO: DISPLAY: Device initialized successfully
+INFO:     > Display size: 1920 x 1200
+INFO:     > Screen size:  1280 x 720
+INFO:     > Render size:  1280 x 720
+INFO:     > Viewport offsets: 0, 0
+INFO: GLAD: OpenGL extensions loaded successfully
+INFO: GL: Supported extensions count: 296
+INFO: GL: OpenGL device information:
+INFO:     > Vendor:   ATI Technologies Inc.
+INFO:     > Renderer: AMD Radeon(TM) Graphics
+INFO:     > Version:  3.3.0 Core Profile Context 25.10.32.04.251216
+INFO:     > GLSL:     4.60
+INFO: GL: VAO extension detected, VAO functions loaded successfully
+INFO: GL: NPOT textures extension detected, full NPOT textures supported
+INFO: GL: DXT compressed textures supported
+INFO: GL: ETC2/EAC compressed textures supported
+INFO: PLATFORM: DESKTOP (GLFW - Win32): Initialized successfully
+INFO: TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 1] Default texture loaded successfully
+INFO: SHADER: [ID 1] Vertex shader compiled successfully
+INFO: SHADER: [ID 2] Fragment shader compiled successfully
+INFO: SHADER: [ID 3] Program shader loaded successfully
+INFO: SHADER: [ID 3] Default shader loaded successfully
+INFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+INFO: RLGL: Default OpenGL state initialized successfully
+iINFO: TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+mported model: missing glon-rootINFO: FONT: Default font loaded successfully (224 glyphs)
+/INFO: SYSTEM: Working Directory: D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial
+experiINFO: TEXTURE: [ID 3] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+ments/INFO: TEXTURE: [ID 3] Mipmaps generated automatically, total: 9
+glon-INFO: TEXTURE: [ID 4] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+gINFO: TEXTURE: [ID 4] Mipmaps generated automatically, total: 9
+cs11-maINFO: TEXTURE: [ID 5] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+terialsINFO: TEXTURE: [ID 5] Mipmaps generated automatically, total: 9
+/assets/INFO: TEXTURE: [ID 6] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+kenney-INFO: TEXTURE: [ID 6] Mipmaps generated automatically, total: 9
+spacINFO: TEXTURE: [ID 7] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+e-staINFO: TEXTURE: [ID 7] Mipmaps generated automatically, total: 9
+tion/INFO: TEXTURE: [ID 8] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+compuINFO: TEXTURE: [ID 8] Mipmaps generated automatically, total: 9
+ter-syINFO: TEXTURE: [ID 9] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+stem.gINFO: TEXTURE: [ID 9] Mipmaps generated automatically, total: 9
+lb
+INFO: TEXTURE: [ID 10] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 10] Mipmaps generated automatically, total: 9
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+WARNING: VAO: [ID 2] Trying to re-load an already loaded mesh
+INFO: TIMER: Target time per frame: 16.667 milliseconds
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/00-bridge.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/00-bridge.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/00-bridge.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/01-bridge-corner.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/01-bridge-corner.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/01-bridge-corner.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/02-medical.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/02-medical.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/02-medical.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/03-laboratory.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/03-laboratory.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/03-laboratory.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/04-engineering.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/04-engineering.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/04-engineering.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/05-crew.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/05-crew.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/05-crew.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/06-access-panel.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/06-access-panel.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/06-access-panel.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/07-ceiling.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/07-ceiling.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/07-ceiling.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/08-floor.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/08-floor.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/08-floor.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/09-portal.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/09-portal.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/09-portal.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/10-console.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/10-console.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/10-console.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/11-bridge-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/11-bridge-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/11-bridge-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/12-medical-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/12-medical-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/12-medical-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/13-laboratory-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/13-laboratory-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/13-laboratory-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/14-storage-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/14-storage-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/14-storage-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/15-cargo-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/15-cargo-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/15-cargo-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/22-cargo-structure.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/22-cargo-structure.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/22-cargo-structure.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/23-cargo-machinery.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/23-cargo-machinery.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/23-cargo-machinery.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/24-cargo-crates.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/24-cargo-crates.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/24-cargo-crates.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/25-cargo-equipment.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/25-cargo-equipment.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/25-cargo-equipment.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/26-cargo-transition.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/26-cargo-transition.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/26-cargo-transition.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/27-cargo-ceiling.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/27-cargo-ceiling.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/27-cargo-ceiling.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/28-cargo-hazard.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/28-cargo-hazard.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/28-cargo-hazard.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/16-crew-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/16-crew-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/16-crew-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/17-engineering-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/17-engineering-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/17-engineering-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/18-screen-close.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/18-screen-close.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/18-screen-close.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/19-machinery-close.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/19-machinery-close.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/19-machinery-close.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/20-bed.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/20-bed.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/20-bed.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/21-imported-console.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/21-imported-console.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-winglass-industrial/21-imported-console.png] Screenshot taken successfully
+INFO: TEXTURE: [ID 3] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 4] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 5] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 6] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 7] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 8] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 9] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 10] Unloaded texture data from VRAM (GPU)
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)
+INFO: SHADER: [ID 3] Default shader unloaded successfully
+INFO: TEXTURE: [ID 1] Default texture unloaded successfully
+INFO: Window closed successfully
+WORLD shots written to evidence-winglass-industrial

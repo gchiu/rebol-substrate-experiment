@@ -1,0 +1,83 @@
+GCS-11 industrial cargo bay measurements
+date: 2026-11-19
+branch: glon-gcs11-materials
+baseline: ad504bc (Phase B rendering correction)
+platforms: Linux/WSLg (Mesa/D3D12) and Windows x86_64 interop (AMD Radeon)
+
+SOURCE / RESOURCE SIZES
+  arch.glon                         11,699 B
+  world.glon                         7,581 B
+  specs/spaceship.glon               4,992 B
+  scenes/spacecraft.gcs              5,499 B (8 graph definitions = 3,907 B;
+                                     15 material/surface lines = 631 B)
+  host/glon_raylib_host.c          269,444 B
+  new industrial draw code           4,645 B (8 object definitions)
+  new ObjectDef entries                288 B
+  host C diff vs ad504bc             +165 / -18 lines
+
+MATERIALS
+  unique OpenKTG graphs                  8 (unchanged)
+  retained OpenKTG textures      2,097,152 B (8 x 256x256x4)
+  imported Kenney texture        1,048,580 B
+  total retained textures        3,145,732 B
+  additional industrial texture            0 B
+  graph cap / final budget       8 graphs / 2,097,152 B (not raised)
+  material generation (Linux)     66.7-78.0 ms; oktg test prepare 72.451 ms,
+                                  generation 71.822 ms
+  peak OpenKTG intermediate      2,101,248 B
+  future palette proposal (NOT ADOPTED): 2-3 extra 256x256 graphs =
+    524,288-786,432 B; would need a 10-11 graph / 2.5-3 MiB limit and approval.
+
+OBJECTS
+  total instances                       84 (35 clean rooms + 49 cargo)
+  definitions                           19 (18 procedural + 1 imported)
+  cargo types used                      15 (7 existing + 8 industrial)
+  cargo counts: 8 ribs, 4 beams, 2 pipe runs, 2 ducts, 4 lights, 2 racks,
+                7 hazard markers, 3 grates, 9 crates, 2 machinery, 2 cabinets,
+                1 locker, 1 console, 1 chair, 1 wall screen
+  object records                    3,360 B (84 x 10 cells x 4 B)
+  object block                        844 cells (4 header + 84 x 10)
+  host arrays                       4,168 B (no objects: 808 B)
+  loader/heap/GC                    46,595 / 35,168 / 2 (no objects 46,579 /
+                                    34,304 / 1)
+  object construction (Linux)       16.9-18.8 ms; Windows 11.1-11.7 ms
+
+GEOMETRY / RENDERING (600 frames, 1280x720)
+  Linux/WSLg no objects:   avg 8.685 ms, p95 10.499 ms, 115.1 FPS,
+                           995 boxes, 11,940 triangles, 0 parts
+  Linux/WSLg stationary:   avg 13.608 ms, p95 15.301 ms, 73.5 FPS,
+                           1,796 boxes, 21,728 triangles, 885 parts
+  Linux/WSLg traversal:    avg 13.597 ms, p95 15.251 ms, 73.5 FPS,
+                           1,796 boxes, 21,728 triangles, 885 parts
+  Windows no objects:      avg 2.069 ms, p95 2.617 ms, 483.3 FPS,
+                           995 boxes, 11,940 triangles, 0 parts
+  Windows stationary:      avg 6.736 ms, p95 7.700 ms, 148.5 FPS,
+                           1,796 boxes, 21,728 triangles, 885 parts
+  Windows traversal:       avg 6.524 ms, p95 7.398 ms, 153.3 FPS,
+                           1,796 boxes, 21,728 triangles, 885 parts
+  NOTE: box/triangle counts are geometry submissions, not instrumented GPU
+  draw calls. Imported console = one DrawModelEx in the bridge; procedural
+  objects submit parts individually.
+
+STARTUP
+  Linux total startup              538-559 ms; build 5.4-5.9 ms;
+                                   material 66.7-78.0 ms
+  Windows packaged launcher        459.954 ms total; build 3.454 ms;
+                                   material 66.597 ms; object build 10.729 ms
+  imported model load              Linux 22.188-33.618 ms; Windows 1.873-6.886
+                                   ms; 306 vertices / 176 triangles
+  Windows startup (bench)          438.884-464.451 ms
+
+VERIFICATION SNAPSHOT
+  spaceship architecture hash      22c8ce3a250dc639 repeat-identical
+  spaceship object hash            d4df022f51f6e413 repeat-identical
+  alt / mixed architecture         d7ee669ae9c59759 / 082fa02e0c2d1bb3
+  objects/types/defs               84 / 19 / 19; malformed mutations rejected
+  coplanar audit                   0 box-face pairs for 18 procedural types
+  collision/navigation             PASS (all specs); grid 100-room ALL PASS
+  frozen S1                        PASS f90496c26dc45c7a387d8fc8639cd2781507d3d2
+  clean-room preservation          Linux: all clean shots identical except lab
+                                   doorway; Windows: medical/engineering/crew/
+                                   screens/machinery/bed identical; bridge
+                                   crops differ around imported comparison
+                                   console/chair, clean surfaces unchanged

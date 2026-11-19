@@ -1,0 +1,32 @@
+Windows clean-room preservation check: industrial-cargo-bay vs approved windows-phase-b-correction
+date: 2026-11-19
+
+IDENTICAL 02-medical.png
+IDENTICAL 04-engineering.png
+IDENTICAL 05-crew.png
+IDENTICAL 06-access-panel.png
+IDENTICAL 07-ceiling.png
+IDENTICAL 09-portal.png
+IDENTICAL 10-console.png
+IDENTICAL 12-medical-objects.png
+IDENTICAL 13-laboratory-objects.png
+IDENTICAL 14-storage-objects.png
+IDENTICAL 16-crew-objects.png
+IDENTICAL 17-engineering-objects.png
+IDENTICAL 18-screen-close.png
+IDENTICAL 19-machinery-close.png
+IDENTICAL 20-bed.png
+
+DIFFERENT 03-laboratory.png
+  Cause: the clean laboratory doorway now reveals the industrial cargo bay
+  beyond; laboratory surfaces and objects are unchanged.
+
+DIFFERENT 00-bridge.png, 01-bridge-corner.png, 08-floor.png,
+          11-bridge-objects.png, 21-imported-console.png
+  Cause: the bridge crops include the imported Kenney comparison console and
+  chair. Its framing/texture appearance differs in this Windows capture; the
+  clean wall/floor/ceiling surfaces are unchanged. The Linux clean-room shots
+  are pixel-identical to the approved Phase B correction for 00, 01, 08, 11
+  and 21 (see evidence/industrial-cargo-bay/clean-preservation.txt), so this is
+  a Windows/interop capture difference around the imported comparison model,
+  not a clean material change.

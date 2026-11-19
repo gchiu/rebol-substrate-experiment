@@ -2254,7 +2254,7 @@ static int world_ingest(cell block) {
         r->palette = (int)int_val(d[base + 6]);
         if (r->id != i || !isfinite(r->x) || !isfinite(r->z) ||
             !(r->w > 1.0f) || !(r->d > 1.0f) || !(r->h > 1.0f) ||
-            r->palette < 0 || r->palette > 2) {
+            r->palette < 0 || r->palette > 3) {
             fprintf(stderr, "world: invalid room %d\n", i);
             free(w.rooms); free(w.conns); free(w.comps); return -1;
         }
@@ -2431,7 +2431,7 @@ static int world_ingest_objects(cell block) {
         o->scale = (float)int_val(d[base + 7]) / 100.0f;
         o->material = (int)int_val(d[base + 8]);
         o->flags = (int)int_val(d[base + 9]);
-        if (o->id != i || o->type < 0 || o->type > 10 ||
+        if (o->id != i || o->type < 0 || o->type > 18 ||
             o->room < 0 || o->room >= world.nrooms ||
             (o->rot != 0 && o->rot != 90 && o->rot != 180 && o->rot != 270) ||
             o->scale < 0.5f || o->scale > 2.0f ||
@@ -3095,14 +3095,15 @@ static WorldConn *world_conn_for_wall(int room, int wall) {
 }
 
 static void world_set_palette(int p) {
-    if (p < 0 || p > 2) p = 0;
+    if (p < 0 || p > 3) p = 0;
     if (world_new_surfaces) {
-        /* GCS-11: off-white / light-grey / cool utility finishes. */
-        static const int wall[3] = {0, 1, 2};
-        static const int panel[3] = {1, 0, 2};
+        /* Clean palettes 0-2 plus industrial palette 3. */
+        static const int wall[4] = {0, 1, 2, 7};
+        static const int panel[4] = {1, 0, 2, 5};
+        static const int ceiling[4] = {4, 4, 4, 7};
         active_surf_wall = wall[p];
         active_surf_panel = panel[p];
-        active_surf_ceiling = 4;
+        active_surf_ceiling = ceiling[p];
         active_surf_floor = 3;
         active_surf_door = 7;
         active_surf_trim = 5;
@@ -3110,6 +3111,7 @@ static void world_set_palette(int p) {
         active_surf_bed = -1;
     } else {
         /* Accepted GCS-10 palette, retained for the older material scenes. */
+        if (p > 2) p = 2;
         static const int wall[3] = {0, 3, 5};
         static const int panel[3] = {3, 0, 5};
         static const int ceiling[3] = {4, 2, 1};
@@ -3592,7 +3594,7 @@ typedef struct {
     float cx, cz;
 } ObjectDef;
 
-#define GCS11_OBJECT_DEFS 11
+#define GCS11_OBJECT_DEFS 19
 #define GCS11_OBJECT_UV_REPEAT 0.45f
 
 static const ObjectDef gcs11_object_defs[GCS11_OBJECT_DEFS] = {
@@ -3606,10 +3608,18 @@ static const ObjectDef gcs11_object_defs[GCS11_OBJECT_DEFS] = {
     {0.90f, 2.05f, 0.95f, 0.47f, 1.05f},
     {1.10f, 0.55f, 1.80f, 0.57f, 0.30f},
     {1.40f, 0.90f, 1.70f, 0.72f, 0.47f},
-    {1.30f, 1.00f, 0.87f, 0.65f, 0.50f}
+    {1.30f, 1.00f, 0.87f, 0.65f, 0.50f},
+    {2.40f, 0.22f, 0.24f, 1.20f, 0.12f},
+    {0.22f, 0.24f, 2.80f, 0.12f, 0.13f},
+    {2.00f, 0.40f, 0.50f, 1.00f, 0.20f},
+    {2.00f, 0.40f, 0.40f, 1.00f, 0.20f},
+    {1.20f, 0.28f, 0.14f, 0.60f, 0.14f},
+    {1.60f, 0.60f, 2.00f, 0.80f, 0.30f},
+    {1.20f, 0.40f, 0.02f, 0.60f, 0.20f},
+    {1.20f, 0.80f, 0.03f, 0.60f, 0.40f}
 };
 
-enum { OR_BODY = 0, OR_TRIM, OR_ACCENT, OR_PAD, OR_DARK, OR_SCREEN, OR_LIGHT, OR_UI };
+enum { OR_BODY = 0, OR_TRIM, OR_ACCENT, OR_PAD, OR_DARK, OR_SCREEN, OR_LIGHT, OR_UI, OR_HAZARD };
 
 typedef struct {
     int body, trim, accent;
@@ -3682,6 +3692,7 @@ static void object_audit_report(int type) {
         for (int j = i + 1; j < obj_audit_count; j++) {
             ObjAuditPart *a = &obj_audit_parts[i];
             ObjAuditPart *b = &obj_audit_parts[j];
+            if (a->kind != 0 || b->kind != 0) continue;
             float amin[3] = {a->minx, a->miny, a->minz};
             float amax[3] = {a->maxx, a->maxy, a->maxz};
             float bmin[3] = {b->minx, b->miny, b->minz};
@@ -3723,6 +3734,7 @@ static Color obj_role_color(const ObjCtx *o, int role) {
     if (role == OR_SCREEN) return o->power ? f->screen_on : f->screen_off;
     if (role == OR_LIGHT) return f->light;
     if (role == OR_UI) return (Color){18,26,30,255};
+    if (role == OR_HAZARD) return (Color){218,170,32,255};
     return f->pad;
 }
 
@@ -3759,7 +3771,7 @@ static void obj_box(ObjCtx *o, float x, float y, float z,
         draw_box(wx, wy, wz, sw, sh, sd, obj_role_color(o, role));
         return;
     }
-    if (role == OR_PAD || role == OR_DARK) {
+    if (role == OR_PAD || role == OR_DARK || role == OR_HAZARD) {
         draw_box_lit(o->ls, wx, wy, wz, sw, sh, sd, obj_role_color(o, role), -1);
         return;
     }
@@ -4124,6 +4136,106 @@ static void world_imported_draw(const WorldObject *o, const WorldRoom *r) {
     world_stat_triangles += gcs11_imported_triangles;
 }
 
+static void draw_structural_beam_parts(ObjCtx *o) {
+    float W = 2.40f, D = 0.22f, H = 0.24f;
+    obj_box(o, 0, 0.20f, 0, W, 0.05f, D, OR_BODY);
+    obj_box(o, 0, 0.04f, 0, W, 0.05f, D, OR_BODY);
+    obj_box(o, 0, 0.12f, 0, W - 0.10f, 0.14f, 0.21f, OR_TRIM);
+    obj_box(o, -W * 0.5f - 0.03f, 0.12f, 0, 0.08f, H + 0.02f, D + 0.04f, OR_TRIM);
+    obj_box(o, W * 0.5f + 0.03f, 0.12f, 0, 0.08f, H + 0.02f, D + 0.04f, OR_TRIM);
+    for (int i = -1; i <= 1; i++)
+        obj_box(o, (float)i * 0.80f, 0.12f, D * 0.5f + 0.02f,
+                0.08f, 0.08f, 0.02f, OR_DARK);
+}
+
+static void draw_structural_rib_parts(ObjCtx *o) {
+    float W = 0.22f, D = 0.24f, H = 2.80f;
+    obj_box(o, 0, 1.40f, 0, 0.08f, 2.70f, 0.21f, OR_TRIM);
+    obj_box(o, 0, 1.41f, D * 0.5f - 0.025f, W, 2.78f, 0.05f, OR_BODY);
+    obj_box(o, 0, 1.41f, -D * 0.5f + 0.025f, W, 2.78f, 0.05f, OR_BODY);
+    obj_box(o, 0, 0.05f, 0, W + 0.04f, 0.10f, D + 0.04f, OR_TRIM);
+    obj_box(o, 0, H - 0.03f, 0, W + 0.04f, 0.10f, D + 0.04f, OR_TRIM);
+    for (int i = 0; i < 4; i++)
+        obj_box(o, 0, 0.50f + 0.60f * (float)i, D * 0.5f + 0.02f,
+                0.06f, 0.08f, 0.02f, OR_DARK);
+}
+
+static void draw_pipe_run_parts(ObjCtx *o) {
+    obj_cyl(o, -0.90f, 0.12f, 0, 0.90f, 0.12f, 0, 0.060f, OR_TRIM);
+    obj_cyl(o, -0.90f, 0.26f, 0, 0.90f, 0.26f, 0, 0.050f, OR_ACCENT);
+    obj_cyl(o, -0.90f, 0.40f, 0, 0.90f, 0.40f, 0, 0.070f, OR_TRIM);
+    for (int i = -1; i <= 1; i++) {
+        float x = (float)i * 0.70f;
+        obj_box(o, x, 0.25f, -0.10f, 0.08f, 0.50f, 0.12f, OR_TRIM);
+        obj_box(o, x, 0.40f, 0, 0.08f, 0.10f, 0.14f, OR_TRIM);
+    }
+    obj_cyl(o, -1.00f, 0.40f, 0, -0.94f, 0.40f, 0, 0.100f, OR_ACCENT);
+    obj_cyl(o, 0.94f, 0.40f, 0, 1.00f, 0.40f, 0, 0.100f, OR_ACCENT);
+    obj_sphere(o, 0.75f, 0.40f, 0, 0.100f, OR_HAZARD);
+    obj_box(o, 0, 0.25f, 0.02f, 0.70f, 0.07f, 0.02f, OR_HAZARD);
+}
+
+static void draw_vent_duct_parts(ObjCtx *o) {
+    float L = 2.00f, D = 0.40f;
+    obj_box(o, 0, 0.20f, 0, L, 0.36f, 0.36f, OR_BODY);
+    obj_box(o, -0.99f, 0.20f, 0, 0.06f, 0.44f, 0.44f, OR_TRIM);
+    obj_box(o, 0.99f, 0.20f, 0, 0.06f, 0.44f, 0.44f, OR_TRIM);
+    for (int i = -1; i <= 1; i++)
+        obj_box(o, (float)i * 0.60f, 0.40f, 0, 0.06f, 0.10f, 0.30f, OR_TRIM);
+    obj_box(o, 0, 0.015f, 0, 1.20f, 0.020f, 0.30f, OR_DARK);
+    for (int i = 0; i < 5; i++)
+        obj_box(o, 0, 0.028f, -0.12f + 0.06f * (float)i,
+                1.10f, 0.010f, 0.03f, OR_TRIM);
+    (void)D;
+}
+
+static void draw_industrial_light_parts(ObjCtx *o) {
+    float L = 1.20f;
+    obj_box(o, 0, 0.06f, 0, L, 0.08f, 0.28f, OR_DARK);
+    obj_box(o, 0, 0.020f, 0, L - 0.12f, 0.030f, 0.20f, OR_LIGHT);
+    obj_box(o, 0, 0.012f, 0, L - 0.24f, 0.008f, 0.14f, OR_LIGHT);
+    obj_box(o, -0.61f, 0.06f, 0, 0.06f, 0.10f, 0.28f, OR_TRIM);
+    obj_box(o, 0.61f, 0.06f, 0, 0.06f, 0.10f, 0.28f, OR_TRIM);
+    obj_cyl(o, -0.30f, 0.10f, 0, -0.30f, 0.18f, 0, 0.03f, OR_DARK);
+    obj_cyl(o, 0.30f, 0.10f, 0, 0.30f, 0.18f, 0, 0.03f, OR_DARK);
+}
+
+static void draw_storage_rack_parts(ObjCtx *o) {
+    float W = 1.60f, D = 0.60f, H = 2.00f;
+    for (int sx = -1; sx <= 1; sx += 2)
+        for (int sz = -1; sz <= 1; sz += 2)
+            obj_box(o, (float)sx * (W * 0.5f - 0.03f),
+                    (H + 0.06f) * 0.5f, (float)sz * (D * 0.5f - 0.03f),
+                    0.06f, H - 0.06f, 0.06f, OR_TRIM);
+    for (int i = 0; i < 3; i++)
+        obj_box(o, 0, 0.40f + 0.60f * (float)i, 0,
+                W - 0.14f, 0.04f, D - 0.14f, OR_BODY);
+    for (int sx = -1; sx <= 1; sx += 2)
+        for (int sz = -1; sz <= 1; sz += 2)
+            obj_box(o, (float)sx * (W * 0.5f - 0.08f), 0.04f,
+                    (float)sz * (D * 0.5f - 0.08f), 0.12f, 0.08f, 0.12f, OR_DARK);
+    obj_box(o, 0, 0.90f, -D * 0.5f + 0.08f, 0.05f, 1.60f, 0.03f, OR_ACCENT);
+    obj_box(o, 0, 0.70f, -D * 0.5f + 0.08f, W - 0.20f, 0.04f, 0.03f, OR_ACCENT);
+    obj_box(o, 0, 1.30f, D * 0.5f - 0.02f, 0.40f, 0.12f, 0.02f, OR_HAZARD);
+}
+
+static void draw_hazard_marker_parts(ObjCtx *o) {
+    obj_box(o, 0, 0.010f, 0, 1.20f, 0.020f, 0.40f, OR_DARK);
+    for (int i = 0; i < 4; i++)
+        obj_box(o, -0.45f + 0.30f * (float)i, 0.022f, 0,
+                0.16f, 0.006f, 0.34f, OR_HAZARD);
+}
+
+static void draw_floor_grate_parts(ObjCtx *o) {
+    float W = 1.20f, D = 0.80f;
+    obj_box(o, 0, 0.005f, 0, W, 0.010f, D, OR_DARK);
+    for (int i = 0; i < 8; i++)
+        obj_box(o, 0, 0.030f, -D * 0.5f + 0.08f + 0.09f * (float)i,
+                W - 0.08f, 0.012f, 0.05f, OR_ACCENT);
+    obj_box(o, -W * 0.5f + 0.03f, 0.020f, 0, 0.04f, 0.030f, D - 0.04f, OR_TRIM);
+    obj_box(o, W * 0.5f - 0.03f, 0.020f, 0, 0.04f, 0.030f, D - 0.04f, OR_TRIM);
+}
+
 static void draw_object_parts(ObjCtx *o) {
     switch (o->type) {
     case 0: draw_console_parts(o); break;
@@ -4136,6 +4248,14 @@ static void draw_object_parts(ObjCtx *o) {
     case 7: draw_medtable_parts(o); break;
     case 8: draw_cabinet_parts(o); break;
     case 9: draw_machine_parts(o); break;
+    case 11: draw_structural_beam_parts(o); break;
+    case 12: draw_structural_rib_parts(o); break;
+    case 13: draw_pipe_run_parts(o); break;
+    case 14: draw_vent_duct_parts(o); break;
+    case 15: draw_industrial_light_parts(o); break;
+    case 16: draw_storage_rack_parts(o); break;
+    case 17: draw_hazard_marker_parts(o); break;
+    case 18: draw_floor_grate_parts(o); break;
     default: break;
     }
 }
@@ -4146,7 +4266,9 @@ static void object_audit_all(void) {
     ls.n = 1;
     ls.p[0] = (Vector3){0.0f, 3.0f, 0.0f};
     obj_audit_total_coplanar = 0;
-    for (int type = 0; type <= 9; type++) {
+    int audited = 0;
+    for (int type = 0; type <= 18; type++) {
+        if (type == 10) continue;
         obj_audit_count = 0;
         obj_audit_enabled = 1;
         obj_audit_dry = 1;
@@ -4156,9 +4278,11 @@ static void object_audit_all(void) {
         obj_audit_enabled = 0;
         obj_audit_dry = 0;
         object_audit_report(type);
+        audited++;
     }
-    printf("AUDIT_SUMMARY procedural_types=10 coplanar_total=%d\n",
-           obj_audit_total_coplanar);
+    printf("AUDIT_METHOD box_faces_only=1 curved_primitive_aabb_contacts_ignored=1\n");
+    printf("AUDIT_SUMMARY procedural_types=%d coplanar_total=%d\n",
+           audited, obj_audit_total_coplanar);
 }
 
 static void draw_world_objects(void) {
@@ -4196,7 +4320,7 @@ static int world_object_collision(float x, float z) {
     for (int i = 0; i < world.nobj; i++) {
         WorldObject *o = &world.objects[i];
         if (o->flags & 1) continue;
-        if (o->type < 0 || o->type > 10) continue;
+        if (o->type < 0 || o->type > 18) continue;
         if (o->room < 0 || o->room >= world.nrooms) continue;
         const ObjectDef *d = &gcs11_object_defs[o->type];
         WorldRoom *r = &world.rooms[o->room];
@@ -5550,7 +5674,7 @@ static int world_test(void) {
     if (!world_mutate_fails(block, 3, 0)) { printf("FAIL bad nrooms accepted\n"); bad++; }
     if (!world_mutate_fails(block, 6, 16 * 10)) { printf("FAIL bad spawn room accepted\n"); bad++; }
     if (!world_mutate_fails(block, 11 + 3, 0)) { printf("FAIL bad room width accepted\n"); bad++; }
-    if (!world_mutate_fails(block, 11 + 6, 16 * 3)) { printf("FAIL bad palette accepted\n"); bad++; }
+    if (!world_mutate_fails(block, 11 + 6, 16 * 4)) { printf("FAIL bad palette accepted\n"); bad++; }
     if (!world_mutate_fails(block, base_conn + 1, 16 * 99)) { printf("FAIL bad connection ref accepted\n"); bad++; }
     if (!world_mutate_fails(block, base_comp + 2, 16 * 99)) { printf("FAIL bad component room accepted\n"); bad++; }
     if (bad) return 1;
@@ -5643,8 +5767,22 @@ static int world_shots(const char *arch, const char *dir) {
                          lab, 0.0f, 2.0f, 0.0f, -6.0f);
         world_shot_frame("14-storage-objects.png", "Storage lockers and cargo crates",
                          world.nrooms > 2 ? 2 : bridge, 0.0f, 0.0f, 0.0f, -5.0f);
-        world_shot_frame("15-cargo-objects.png", "Cargo containers",
-                         world.nrooms > 5 ? 5 : bridge, 0.0f, 1.5f, 0.0f, -10.0f);
+        world_shot_frame("15-cargo-objects.png", "Industrial cargo bay - entrance view",
+                         world.nrooms > 5 ? 5 : bridge, -4.2f, 0.0f, 90.0f, -3.0f);
+        world_shot_frame("22-cargo-structure.png", "Industrial cargo bay - ribs, beams and service runs",
+                         world.nrooms > 5 ? 5 : bridge, 0.0f, 0.0f, 135.0f, -2.0f);
+        world_shot_frame("23-cargo-machinery.png", "Industrial cargo bay - machinery and hazard zone",
+                         world.nrooms > 5 ? 5 : bridge, -2.0f, 1.0f, 225.0f, -8.0f);
+        world_shot_frame("24-cargo-crates.png", "Industrial cargo bay - cargo stacks and rack",
+                         world.nrooms > 5 ? 5 : bridge, 0.0f, 0.2f, 180.0f, -5.0f);
+        world_shot_frame("25-cargo-equipment.png", "Industrial cargo bay - containers and equipment",
+                         world.nrooms > 5 ? 5 : bridge, -2.4f, 2.0f, 135.0f, -6.0f);
+        world_shot_frame("26-cargo-transition.png", "Clean corridor into industrial cargo bay",
+                         world.nrooms > 5 ? 5 : bridge, -7.0f, 0.0f, 90.0f, -2.0f);
+        world_shot_frame("27-cargo-ceiling.png", "Industrial cargo bay - service runs and lighting",
+                         world.nrooms > 5 ? 5 : bridge, 0.0f, 0.0f, 35.0f, 45.0f);
+        world_shot_frame("28-cargo-hazard.png", "Industrial cargo bay - floor hazard markings",
+                         world.nrooms > 5 ? 5 : bridge, 0.0f, 0.3f, 180.0f, -35.0f);
         world_shot_frame("16-crew-objects.png", "Crew beds, desk and locker",
                          crew, 0.0f, -2.0f, 180.0f, -6.0f);
         world_shot_frame("17-engineering-objects.png", "Machinery units",
@@ -5702,6 +5840,15 @@ static int world_render_diagnostic(const char *arch, const char *dir) {
         printf("FINISH finish=%d body_surface=%d trim_surface=%d accent_surface=%d\n",
                f, fin->body, fin->trim, fin->accent);
     }
+    for (int p = 0; p <= 3; p++) {
+        world_set_palette(p);
+        printf("PALETTE p=%d wall=%d panel=%d ceiling=%d floor=%d door=%d trim=%d vent=%d\n",
+               p, active_surf_wall, active_surf_panel, active_surf_ceiling,
+               active_surf_floor, active_surf_door, active_surf_trim,
+               active_surf_vent);
+    }
+    printf("MATERIAL_REUSE unique_oktg_graphs=8 palettes=4 clean=3 industrial=1 shared=1\n");
+    world_set_palette(0);
     printf("PROJECTION raylib_default_near=0.010 raylib_default_far=1000.000 applied_near=%.3f applied_far=%.3f\n",
            (double)GCS11_PROJECTION_NEAR, (double)GCS11_PROJECTION_FAR);
 

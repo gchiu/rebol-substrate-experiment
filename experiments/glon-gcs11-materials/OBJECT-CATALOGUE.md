@@ -1,4 +1,4 @@
-# GCS-11 Phase B object catalogue
+# GCS-11 object catalogue — Phase B and industrial details
 
 The host owns reusable procedural definitions; Glon owns composition and
 placement. Definitions are shared by every instance. Material roles map onto
@@ -13,7 +13,9 @@ generated for objects.
 
 - `type`: 0 console, 1 screen, 2 chair, 3 desk, 4 bed, 5 locker, 6 crate,
   7 medical table, 8 equipment cabinet, 9 machinery, 10 imported Kenney
-  `computer-system.glb` console.
+  `computer-system.glb` console, 11 structural beam, 12 structural rib,
+  13 pipe run, 14 vent duct, 15 industrial light, 16 storage rack,
+  17 hazard marker, 18 floor grate.
 - `room`: room ID.
 - `x,y,z`: local millimetres from the room centre; `y` is the base height.
 - `rotation`: 0/90/180/270 degrees.
@@ -43,10 +45,12 @@ still emits only rooms, connections, components, palette and spawn.
 | 4 cargo | door-armoured | trim-metal | floor plate | dark grey | green |
 | 5 science | off-white panel | trim-metal | light panel | blue-grey | green |
 
-Roles: body, trim, accent, pad, dark, screen, light, UI. Textured roles use the
-active palette surfaces with per-finish tints and a 0.45 m object UV repeat;
-pad/dark are lit flat colours; screen/light/UI are unshaded emissive/inset
-colours. World surfaces keep their approved repeats and white tint.
+Roles: body, trim, accent, pad, dark, screen, light, UI, hazard. Textured roles
+use the active palette surfaces with per-finish tints and a 0.45 m object UV
+repeat; pad/dark are lit flat colours; screen/light/UI are unshaded
+emissive/inset colours; hazard is a lit flat industrial yellow. World surfaces
+keep their approved repeats and white tint. In palette 3, finish 3/4 therefore
+read as metallic/ribbed industrial surfaces without new graphs.
 
 ## Definitions
 
@@ -120,13 +124,79 @@ colours. World surfaces keep their approved repeats and white tint.
 - Base, body, top housing, four vent slats, control panel with powered screen,
   lever, three pipes and a side tank with sphere cap.
 
+
+### 11 — Structural beam
+
+- 2.40×0.22×0.24 m, collision 1.20×0.12 m; 8 parts.
+- I-beam web, two flanges, proud end plates and three bolt plates. Normally
+  ceiling-mounted with `flags` bit 0 set (no collision).
+
+### 12 — Structural rib
+
+- 0.22×0.24×2.80 m, collision 0.12×0.13 m; 9 parts.
+- Vertical web, front/back flanges, base/top caps and four bolt plates. Used at
+  170% scale for floor-to-ceiling cargo-bay ribs.
+
+### 13 — Pipe run
+
+- 2.00×0.40×0.50 m, collision 1.00×0.20 m; 13 parts.
+- Three horizontal pipes, three wall brackets, end flanges, yellow valve wheel
+  and a hazard label. Normally ceiling/wall mounted with collision disabled.
+
+### 14 — Vent duct
+
+- 2.00×0.40×0.40 m, collision 1.00×0.20 m; 12 parts.
+- Rectangular duct, two proud end flanges, three hanger straps, dark bottom
+  grille and five grille slats. Normally ceiling-mounted without collision.
+
+### 15 — Industrial light
+
+- 1.20×0.28×0.14 m, collision 0.60×0.14 m; 7 parts.
+- Dark housing, emissive amber diffuser and inner strip, two end caps, two
+  conduit stubs. Normally ceiling-mounted with collision disabled.
+
+### 16 — Storage rack
+
+- 1.60×0.60×2.00 m, collision 0.80×0.30 m; 14 parts.
+- Four uprights, three shelves, four feet, rear cross-braces and a hazard label
+  plate. Freestanding with collision.
+
+### 17 — Hazard marker
+
+- 1.20×0.40×0.02 m, collision 0.60×0.20 m; 5 parts.
+- Dark base plate and four flat yellow stripes. Floor-level; collision is
+  normally disabled. Used for equipment zones and the cargo-bay entrance.
+
+### 18 — Floor grate
+
+- 1.20×0.80×0.03 m, collision 0.60×0.40 m; 11 parts.
+- Dark base, eight metal slats and two side rails. Floor-level; collision is
+  normally disabled.
+
 ## Placement demonstration
 
-`specs/spaceship.glon` uses 43 instances across all seven rooms. The layout is
-authoring data, not a C room recipe. `specs/spaceship-alt.glon` uses a
-different 13-instance layout. `spaceship-mixed.glon` has an empty object list
-so the procedural-annex regression stays unchanged.
+`specs/spaceship.glon` uses **84 reusable object instances**: 35 in the six
+clean rooms and 49 in the industrial cargo bay. The cargo bay uses 15 types:
+seven existing types (console, screen, chair, locker, crate, cabinet,
+machinery) and all eight industrial detail types. The layout is authoring data,
+not a C room recipe. Glon's object emitter batches ten records per recursion
+frame so the 84-record block does not grow the return stack; the block is 844
+cells and the host records are 3,360 B.
 
-Object collision is scaled and rotated from the definition. Screens disable
-collision. The navigation route and room/portal centre checks are clear in
-both authored layouts.
+`specs/spaceship-alt.glon` keeps a different 13-instance clean layout;
+`spaceship-mixed.glon` keeps an empty object list for the procedural-annex
+regression. All three descriptors repeat deterministically.
+
+Object collision is scaled and rotated from the definition. Screens, lights,
+ducts, pipes, beams and floor markers normally disable collision. The
+navigation route, room centres and portal centres remain clear; the dry
+coplanar audit reports zero box-face pairs for all 18 procedural definitions.
+
+## Industrial composition
+
+The cargo bay (room 5, palette 3) contains 8 ribs, 4 overhead beams, 2 pipe
+runs, 2 vent ducts, 4 industrial lights, 2 racks, 7 hazard markers, 3 floor
+grates, 9 cargo-crate instances, 2 machinery units, 2 equipment cabinets,
+1 locker, 1 console, 1 chair and 1 wall screen. Crates are scaled/stacked with
+the existing definitions; no cargo-container type was needed. See
+`INDUSTRIAL-CARGO-BAY.md` and `INDUSTRIAL-MATERIALS.md`.

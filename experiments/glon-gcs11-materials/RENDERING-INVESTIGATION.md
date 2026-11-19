@@ -165,6 +165,32 @@ Windows; OpenKTG textures 2,097,152 B; imported texture 1,048,580 B; total
 texture memory 3,145,732 B; host object records 1,720 B; loader 45,811; heap
 34,768; GC 2.
 
+## Industrial cargo bay preservation (2026-11-19)
+
+The industrial milestone extends the same rendering path rather than replacing
+it. Concrete preservation checks:
+
+- Object UV repeat remains 0.45 m and per-role tints remain restricted to
+  object parts; world surface repeats and white tint are unchanged.
+- Projection remains near 0.05 / far 300; `GL_DEPTH_BITS` still reports 0 on
+  WSLg and native AMD while GLFW's default depth buffer is 24-bit.
+- The dry coplanar audit now checks flat box faces only and explicitly ignores
+  curved-primitive AABB contacts (`box_faces_only=1`). All **18 procedural
+  definitions** report 0 coplanar box-face pairs; the previous type-9
+  cylinder/sphere AABB false positives are no longer reported as face pairs.
+- Eight new industrial object definitions are added; none reuses a texture
+  graph differently in clean rooms. Palette 3 remaps the existing eight graphs
+  for the cargo bay only.
+- Clean-room Linux screenshots are pixel-identical to the approved Phase B
+  correction for every clean view except `03-laboratory.png`, whose doorway now
+  reveals the industrial cargo bay. No clean surface/material/object changed.
+- Industrial all-object Windows 600-frame run: 6.736 ms / 148.5 FPS stationary,
+  6.524 ms / 153.3 FPS traversal, 1,796 box submissions, 21,728 triangles and
+  885 object parts. Linux/WSLg: 13.608 / 13.597 ms, 73.5 FPS.
+- Evidence: `evidence/industrial-cargo-bay/` and
+  `evidence/windows-industrial-cargo-bay/`; full milestone report in
+  `INDUSTRIAL-CARGO-BAY.md`.
+
 ## Limits
 
 - The imported model is a comparison resource only; no external model library

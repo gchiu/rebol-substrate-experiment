@@ -1,0 +1,26 @@
+Clean-room preservation check: industrial-cargo-bay vs approved phase-b-correction
+date: 2026-11-19
+
+IDENTICAL 00-bridge.png
+IDENTICAL 01-bridge-corner.png
+IDENTICAL 02-medical.png
+DIFFERENT 03-laboratory.png (lab doorway reveals industrial cargo bay; clean surfaces unchanged)
+IDENTICAL 04-engineering.png
+IDENTICAL 05-crew.png
+IDENTICAL 06-access-panel.png
+IDENTICAL 07-ceiling.png
+IDENTICAL 08-floor.png
+IDENTICAL 09-portal.png
+IDENTICAL 10-console.png
+IDENTICAL 11-bridge-objects.png
+IDENTICAL 12-medical-objects.png
+IDENTICAL 13-laboratory-objects.png
+IDENTICAL 14-storage-objects.png
+IDENTICAL 16-crew-objects.png
+IDENTICAL 17-engineering-objects.png
+IDENTICAL 18-screen-close.png
+IDENTICAL 19-machinery-close.png
+IDENTICAL 20-bed.png
+IDENTICAL 21-imported-console.png
+IDENTICAL diag-moved.png
+IDENTICAL diag-stationary.png
