@@ -4,8 +4,8 @@
 interop. A self-contained Windows demonstration is packaged. Physical Windows
 playtesting by the project owner is pending and is not claimed.
 
-**Baseline:** `ad504bc` (Phase B rendering correction), branch
-`glon-gcs11-materials`. Phase C is not started.
+**Implementation:** `5b35b63`. **Baseline:** `ad504bc` (Phase B rendering
+correction), branch `glon-gcs11-materials`. Phase C is not started.
 
 ## Result
 

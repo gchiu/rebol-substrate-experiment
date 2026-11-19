@@ -1,3 +1,46 @@
+## 2026-11-19 — GCS-11 industrial cargo bay and 64 KB techniques reference
+
+- Commit `5b35b63` on `glon-gcs11-materials` (base `25b38e2`) adds the
+  industrial cargo bay while preserving the approved clean bridge, medical,
+  laboratory, storage, engineering and crew interiors. Phase C is not started.
+- Cargo room uses palette 3, which remaps the existing eight OpenKTG graphs
+  (`door-armoured`, `trim-metal`, `floor-nonslip`, `vent-grille`). No new
+  material graph was generated; retained textures remain 2,097,152 B, imported
+  Kenney texture 1,048,580 B, total 3,145,732 B. Hazard markings are flat
+  yellow/black geometry.
+- Added eight reusable procedural object types: structural beam, structural rib,
+  pipe run, vent duct, industrial light, storage rack, hazard marker and floor
+  grate. Glon places 49 cargo objects (15 types: 7 existing + 8 new); no C cargo
+  algorithm. Existing crates are scaled/stacked. Full ship: 84 objects,
+  19 types, 19 definitions, 3,360 B records, 844-cell object block.
+- Object emitter now batches 10 records per recursion frame and bounds-checks
+  `arch/emit-obj`; 84 objects no longer overrun the return stack. No memory-map
+  change.
+- Hashes: architecture `22c8ce3a250dc639`, object `d4df022f51f6e413`,
+  repeat-identical; alternate/mixed hashes unchanged; grid 100-room ALL PASS;
+  frozen S1 PASS. Dry coplanar audit reports 0 box-face pairs for all 18
+  procedural definitions (`box_faces_only=1`; curved AABB contacts ignored).
+- Windows 600-frame: no objects 2.069 ms/483.3 FPS; all objects stationary
+  6.736 ms/148.5 FPS, traversal 6.524 ms/153.3 FPS; 1,796 boxes, 21,728
+  triangles, 885 parts. Linux/WSLg: 8.685 ms/115.1 FPS baseline; 13.608/13.597
+  ms, 73.5 FPS with objects. Counts are geometry submissions, not GPU draw calls.
+- Windows packaged launcher verified no-argument: 84 objects, 19 types,
+  imported bridge console, total 459.954 ms. Physical industrial playtest is
+  pending and not claimed.
+- Clean-room preservation: Linux clean shots pixel-identical to approved Phase B
+  correction except the lab doorway, which reveals the industrial bay. Windows
+  clean crops identical except bridge crops around the imported comparison
+  console/chair; clean surfaces unchanged.
+- External reference `daivuk-64kb-shooter-techniques.md` records the owner-
+  supplied 64 KB talk techniques, Glon relationships and status. Glon did not
+  adopt the 64 KB executable target; texture-instruction evaluation, probes,
+  animation, procedural audio and a new VM are not implemented.
+- Material-budget proposal only: 2–3 extra existing GCS-7 display graphs would
+  add 524,288–786,432 B and require a 10–11 graph / 2.5–3 MiB limit; not adopted.
+- Limits: no new industrial texture, no PBR/normal shader, no mesh caching/
+  instancing, no probes/animation/audio, no Phase C, enemies, combat, Android,
+  push, merge, tag or deployment.
+
 ## 2026-11-19 — GCS-11 Phase B rendering correction and imported model
 
 - Commit `5adb72f` on `glon-gcs11-materials` (base `25b38e2`) corrects the

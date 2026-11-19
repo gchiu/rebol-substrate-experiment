@@ -2121,6 +2121,90 @@ reference map]
   refinement, editor, push, merge, tag or deployment. Evidence:
   `experiments/glon-gcs11-materials/{README.md,RENDERING-INVESTIGATION.md,OBJECT-CATALOGUE.md,evidence/phase-b-correction,evidence/windows-phase-b-correction,assets,dist/windows}`.
 
+## 25. GCS-11 industrial cargo bay and procedural resource reference [MEASURED]
+
+[MEASURED 2026-11-19, branch `glon-gcs11-materials`, base `25b38e2`,
+implementation `5b35b63`, raylib 5.5, Linux/WSLg and x86_64 Windows interop;
+64K reference map]
+
+- **Result:** the seven-room spaceship now demonstrates two different
+  interiors from the same Glon vocabularies. Bridge, medical, laboratory,
+  storage, engineering and crew keep the approved clean surfaces; the cargo
+  bay is an industrial compartment. The difference is Glon-authored: cargo
+  room palette 3, 49 object records in `specs/spaceship.glon`, and eight new
+  reusable industrial object definitions. The host has no cargo-bay-specific
+  construction or placement algorithm. No descriptor layout, parser,
+  evaluator, GC, memory-map or frozen S1 file changed.
+- **Material decision [DECISION]:** palette 3 remaps the existing eight
+  OpenKTG graphs (`door-armoured` walls/ceiling, `trim-metal` panels/trim,
+  `floor-nonslip` floors, `vent-grille` vents). Graph definitions total 3,907 B;
+  retained textures remain 2,097,152 B. No industrial texture recipe was added
+  and the 2 MiB budget/graph cap was not raised. Hazard stripes are flat
+  yellow/black geometry, not a texture. A richer palette (two or three existing
+  GCS-7 display graphs, +524,288–786,432 B, requiring 10–11 graphs and
+  2.5–3 MiB) is a recorded proposal only; it requires explicit approval and was
+  not adopted.
+- **Object decision [DECISION]:** added reusable procedural types 11 structural
+  beam, 12 structural rib, 13 pipe run, 14 vent duct, 15 industrial light,
+  16 storage rack, 17 hazard marker and 18 floor grate. They support existing
+  position/yaw/uniform-scale/finish/flags/collision semantics. Cargo compositions:
+  8 ribs, 4 beams, 2 pipes, 2 ducts, 4 lights, 2 racks, 7 hazard markers,
+  3 grates, 9 crates, 2 machinery, 2 cabinets, 1 locker, 1 console, 1 chair,
+  1 screen. Existing crates are scaled/stacked; no cargo-container type was
+  needed. Imported models remain a comparison option only; the single Kenney
+  console remains in the bridge.
+- **Emitter correction:** `arch/build-objects` previously recursed once per
+  object and overran the return stack at 84 objects (n=2099). It now writes ten
+  records per frame and `arch/emit-obj` is bounds-safe. This is a Glon
+  vocabulary robustness fix, not a capacity or memory-map change. Object block
+  844 cells; host records 3,360 B; host arrays 4,168 B; loader 46,595; heap
+  35,168; GC 2 (no-object baseline 808 B/46,579/34,304/1).
+- **Hashes/regressions:** spaceship architecture `22c8ce3a250dc639`; object
+  `d4df022f51f6e413`; both repeat-identical. Alternate/mixed architecture hashes
+  remain `d7ee669ae9c59759`/`082fa02e0c2d1bb3`; alternate object
+  `52a8e15fcab6a7eb`; mixed empty. Grid 100-room `WORLD_TEST ALL PASS`; frozen S1
+  PASS. `--object-test`: 84 objects, 19 types, 19 definitions; malformed fields
+  rejected; dry coplanar audit **0 box-face pairs for all 18 procedural
+  definitions** using `box_faces_only=1` (curved-primitive AABB contacts are
+  explicitly ignored). No new coplanar/z-fighting regression; projection remains
+  near 0.05/far 300; object UV repeat/tint and world tint are unchanged.
+- **Rendering measurements:** Windows 1280×720/600 frames: no objects
+  2.069 ms/2.617 p95/483.3 FPS/995 boxes/11,940 tris; all objects stationary
+  6.736 ms/7.700/148.5 FPS/1,796 boxes/21,728 tris/885 parts; traversal
+  6.524 ms/7.398/153.3 FPS. Linux/WSLg: no objects 8.685 ms/115.1 FPS; objects
+  13.608 ms/73.5 FPS stationary and 13.597 ms/73.5 FPS traversal. Counts are
+  geometry submissions, not instrumented GPU draw calls.
+- **Startup/memory:** Windows object build 11.1–11.7 ms, material 63.7–66.7 ms,
+  packaged launcher total 459.954 ms, imported load 1.873–6.886 ms; Linux object
+  build 16.9–18.8 ms, material 66.7–78.0 ms, startup 538–559 ms. OpenKTG
+  textures 2,097,152 B + imported 1,048,580 B = 3,145,732 B total; industrial
+  milestone adds 0 B texture. Object vocabulary source adds 4,645 B draw code
+  and 288 B `ObjectDef` entries; host C diff +165/−18 lines.
+- **Preservation:** clean-room Linux shots are pixel-identical to the approved
+  Phase B correction for every clean view except `03-laboratory.png`, whose
+  clean doorway now reveals the industrial bay. Windows clean crops are identical
+  for medical/engineering/crew/screens/machinery/bed; bridge crops differ around
+  the imported comparison console/chair while clean wall/floor/ceiling surfaces
+  are unchanged. No clean material, recipe, object or GCS-7 file changed.
+- **External reference [EXTERNAL]:** `daivuk-64kb-shooter-techniques.md`
+  records the owner-supplied 64 KB talk techniques, Glon relationship and
+  supported/partial/unimplemented status. Glon did not adopt the 64 KB
+  executable target. Texture-instruction evaluation, bevel/mirrored-bitmask/
+  emissive-texture operators, lighting probes, skeletal/keyframe animation,
+  procedural audio and a new VM are not implemented. The milestone applied the
+  reuse/compact-definition lessons through palette remapping, reusable object
+  definitions and flat hazard geometry.
+- **Windows:** packaged launcher path
+  `experiments\glon-gcs11-materials\dist\windows\run-gcs11.bat` was run with
+  no arguments through interop; it loaded 7 rooms, 84 objects, 19 types, the
+  eight-graph scene and imported bridge console. Physical Windows playtest of
+  the industrial milestone is pending and not claimed.
+- **Limits:** no new industrial texture recipe; no PBR/normal shader; no mesh
+  cache/GPU instancing; no lighting probes, animation, audio, Phase C automatic
+  furnishing, enemies, combat or Android. Imported console remains unlit. No
+  push, merge, tag or deployment. Evidence:
+  `experiments/glon-gcs11-materials/{README.md,INDUSTRIAL-CARGO-BAY.md,INDUSTRIAL-MATERIALS.md,OBJECT-CATALOGUE.md,daivuk-64kb-shooter-techniques.md,evidence/industrial-cargo-bay,evidence/windows-industrial-cargo-bay,dist/windows}`.
+
 ## Sources
 
 **Normative and ground truth**
