@@ -1795,7 +1795,7 @@ darker trim, control/indicator/light-strip use and bounded unshaded emissive
 surfaces. Emissive is appearance only; it does not illuminate. Clean rooms are
 pixel-identical to B1. C is 11 QUOD PNG / 96,237 disk B / 426,760 decoded B /
 3,310,344 total texture B; final bench 20.480 ms/48.8 FPS vs B 21.142 ms/47.3
-FPS (host noise). Windows no-arg launcher final 596.534 ms; actual corrected
+FPS (host noise). Windows no-arg launcher final 341.433 ms (observed 341–597 ms across runs); actual corrected
 Windows frames captured. Phase B2 deferred; lighting-probe proposal not
 implemented and awaiting approval. See `GLON-ARCHITECTURE-MEMORY.md` section 29.
 

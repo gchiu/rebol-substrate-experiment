@@ -2405,7 +2405,7 @@ architecture/object hashes are `db86ac0ebd0b1309` / `d6d1df77a3a10013`
 (simple object `0f45fec0dfe12653`); GCS-11 architecture/object hashes remain
 `22c8ce3a250dc639` / `d4df022f51f6e413`; collision/navigation PASS; object audit
 coplanar 0; grid 100-room PASS; GCS-7 PASS; frozen S1 PASS. Windows package
-no-argument launcher final startup 596.534 ms; actual Windows corrected frames
+no-argument launcher final startup 341.433 ms (observed 341–597 ms across runs); actual Windows corrected frames
 were captured. Physical visual assessment of the correction pass is pending.
 
 Phase B2 is deferred; the eight functional prototypes and capability audit are
