@@ -15,6 +15,10 @@ keeps the original collision/power bits. The detailed originals are in
 | Machinery unit (type 9) | 15 | 6 | 6 | 72 |
 | Computer console (type 0) | 22 | 5 | 5 | 60 |
 
+The object descriptor is unchanged (10 cells / 40 bytes per record); simple and
+detailed specs both have 84 objects and 3,360 host bytes. Texture memory is
+unchanged between the two (3,300,352 B for C).
+
 The simplified versions retain the outer silhouette, base/feet where relevant
 and one recognizable face (panel/screen/vent). They do not attempt to reproduce
 the detailed handles, pipe runs or support brackets.
