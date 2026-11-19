@@ -1,3 +1,37 @@
+## 2026-11-19 — GCS-11 Phase B reusable spatial objects
+
+- Commit `5f14e52` on `glon-gcs11-materials` (base `25b38e2`, Phase A approved
+  by Windows playtest) adds a reusable object catalogue on the approved surface
+  baseline. Phase C is not implemented. No frozen S1, parser, evaluator, GC,
+  memory-map, GCS-7 or GCS-10 file changed.
+- The architecture descriptor v1 is untouched. Glon emits a separate object
+  block via `arch/build-objects`; `arch/objs` records are
+  `type room x y z rotation scale material flags`. Glon places 43 objects
+  across all seven rooms; the alternate spec uses 13. No room furnishing is
+  hardcoded in C.
+- Ten procedural definitions: console/display screen, chair, desk, bed, storage
+  locker, cargo crate, medical table, equipment cabinet and machinery unit.
+  They reuse shared part builders, the eight existing material graphs and flat
+  pad/dark/emissive roles. No new texture and no imported mesh asset were
+  added.
+- Collision is a scaled/rotated 2D AABB from the definition; wall screens
+  disable collision. Room centres and portal lines stay clear. Object block
+  hashes `969002eb66d1a36b` (spaceship) and `52a8e15fcab6a7eb` (alt),
+  repeat-identical; malformed object records rejected.
+- Windows 600-frame with objects: stationary 3.676 ms/272.0 FPS, traversal
+  3.810 ms/262.4 FPS; 1,404 boxes/16,848 triangles/419 parts. Baseline without
+  objects: 2.713 ms/368.6 FPS. Linux/WSLg: 15.551 ms/64.3 FPS vs
+  13.361 ms/74.8 FPS baseline. Object build 7.0–12.4 ms; ingest 0.001–0.002 ms;
+  object records 1,720 B; host arrays 2,528 B.
+- Phase A surfaces are preserved byte-for-byte with `GCS11_OBJECTS=0`. The
+  packaged Windows launcher path was corrected to
+  `glon-gcs11-materials` and verified by a no-argument start with 43 objects.
+  Grid 100-room regression and frozen S1 pass.
+- Limits: uniform scale, 0/90/180/270 rotation, 2D AABB collision, procedural
+  parts only. No editor, Android, combat, further material refinement, push,
+  merge, tag or deployment. Evidence in
+  `experiments/glon-gcs11-materials/evidence/` and `dist/windows/`.
+
 ## 2026-11-19 — GCS-11 Phase A spacecraft surfaces
 
 - Branch `glon-gcs11-materials` (base `25b38e2`, accepted GCS-10) adds

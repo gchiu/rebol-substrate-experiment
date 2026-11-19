@@ -1979,6 +1979,71 @@ raylib 5.5, 1280×720, Linux/WSLg and x86_64 Windows interop; 64K reference map]
   merge, tag or deployment. Evidence:
   `experiments/glon-gcs11-materials/{README.md,materials,evidence,dist/windows}`.
 
+## 23. GCS-11 Phase B reusable spatial objects [MEASURED]
+
+[MEASURED 2026-11-19, branch `glon-gcs11-materials`, base `25b38e2`,
+implementation `5f14e52`, raylib 5.5, 1280×720, Linux/WSLg and x86_64 Windows
+interop; 64K reference map]
+
+- **Scope:** Phase B only. `experiments/glon-gcs11-materials/` adds a reusable
+  object catalogue on the approved Phase A surface baseline. Phase C room
+  recipes are not implemented. No frozen S1, parser, evaluator, GC, memory-map,
+  GCS-7 or GCS-10 file changed.
+- **Architecture preservation:** the approved descriptor v1 is untouched.
+  Objects are emitted by a separate Glon command `arch/build-objects` as a
+  second block. `arch/objs` is authoring data; the host ingests and validates
+  the object block independently. Descriptor header/room/connection/component
+  layouts and hashes are unchanged.
+- **Record decision:** object record is `type room x y z rotation scale
+  material flags` (9 authoring fields; 10 descriptor cells including the
+  auto-assigned id). `rotation` is 0/90/180/270; `scale` is percent 50–200;
+  `material` selects one of six finish sets; flags are bit0 no-collision and
+  bit1 screen power. `x,y,z` are local millimetres from the room centre; `y` is
+  the base height.
+- **Catalogue decision:** ten procedural definitions — console, display screen,
+  chair, desk, bed, storage locker, cargo crate, medical table, equipment
+  cabinet and machinery unit. Definitions are shared static builders (9–15
+  primitive parts each) and reuse the eight existing material graphs plus
+  flat-colour pad/dark/screen roles. No new texture recipe was generated and no
+  imported mesh was needed. Screens are emissive geometry with dark UI bars.
+- **Placement/collision:** Glon places 43 instances across all seven rooms in
+  `specs/spaceship.glon`; the alternate spec uses a different 13-instance
+  layout. `spaceship-mixed.glon` keeps an empty object list. Collision is a 2D
+  scaled/rotated AABB from the definition; wall screens disable collision.
+  Player movement and the collision/navigation test use the same boundaries.
+  Room centres and portal lines remain clear.
+- **Determinism:** object block hashes `969002eb66d1a36b` (spaceship) and
+  `52a8e15fcab6a7eb` (alternate), repeat-identical. `--object-test` rejects
+  malformed id, type, room, local position, rotation, scale, material and
+  flags. Architecture hashes remain `db807714427f60a9`,
+  `d7ee669ae9c59759`, `082fa02e0c2d1bb3`; collision/navigation PASS.
+- **Preservation:** with `GCS11_OBJECTS=0`, the ten Phase A evidence views are
+  byte-identical to the approved `evidence/phase-a/` PNGs. Grid 100-room
+  regression remains 100/180/100 PASS; frozen S1 PASS; OpenKTG hashes unchanged.
+- **Windows measurements, 600 frames:** with 43 objects, stationary 3.676 ms
+  avg / 4.691 p95 / 272.0 FPS; traversal 3.810 ms / 4.706 / 262.4 FPS; 1,404
+  box submissions, 16,848 triangles and 419 object parts per frame. Baseline
+  without objects: 2.713 ms / 3.599 / 368.6 FPS, 1,002 boxes / 12,024
+  triangles. Object rendering cost is about 1.0 ms on Windows.
+- **Linux/WSLg measurements:** with objects 15.551 ms / 22.054 p95 / 64.3 FPS;
+  baseline 13.361 ms / 19.528 / 74.8 FPS. WSLg is software-rendering-bound.
+- **Construction/memory:** 10 definitions, 43 instances, all 10 types used,
+  419 parts/frame (9.7 parts/instance). Glon object build 7.0–12.4 ms; host
+  ingest 0.001–0.002 ms. Host object records 1,720 B; total host arrays 2,528 B
+  vs 808 B without objects. Loader 45,811 vs 45,795; heap 34,768 vs 34,304;
+  GC 2 vs 1. Retained textures unchanged at 2,097,152 B.
+- **Windows launcher:** the packaged launcher path was corrected from
+  `glon-gcs11-architecture` to `glon-gcs11-materials`; the no-argument
+  `run-gcs11.bat` was executed through Windows interop and loaded the correct
+  spec, material scene and 43 objects. Windows `--arch-test` and
+  `--object-test` PASS; stationary/traversal benchmarks complete.
+- **Limits:** uniform scale only; no independent width/depth/height overrides or
+  non-uniform scaling; rotation limited to 0/90/180/270; 2D AABB collision, no
+  per-part or vertical-stack collision; procedural parts only; no PBR. Phase C
+  room recipes are not implemented. No editor, Android, combat, further
+  material refinement, push, merge, tag or deployment. Evidence:
+  `experiments/glon-gcs11-materials/{README.md,OBJECT-CATALOGUE.md,specs,evidence,dist/windows}`.
+
 ## Sources
 
 **Normative and ground truth**
