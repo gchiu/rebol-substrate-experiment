@@ -1750,7 +1750,7 @@ OKTG/grid PASS. Combined 600-frame: Linux 64.1/62.5 FPS, Windows 143.8/140.3
 FPS; 1,791 boxes, 21,944 triangles. No PBR/deferred renderer, probe system,
 mesh caching, audio, Phase C, enemies, combat or Android. No push/merge/tag.
 
-## 7pm. GCS-12 Phase A functional surfaces (2026-11-19)
+## 7pm. GCS-12 Phase A functional surfaces (2026-11-19, `48c0676`)
 
 Started a separate `glon-gcs12-functional-textures` worktree from GCS-11
 `d17d655`. Analysed the owner-supplied QUOD archive (88 PNGs; mostly small

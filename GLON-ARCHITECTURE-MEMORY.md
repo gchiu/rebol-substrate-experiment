@@ -2272,7 +2272,7 @@ implementation `5b35b63`, raylib 5.5, Linux/WSLg and x86_64 Windows interop;
 
 ## 27. GCS-12 Phase A functional surface library [MEASURED, PHASE A ONLY]
 
-- **Scope:** separate worktree/branch from accepted GCS-11 `d17d655`. Only
+- **Scope:** separate worktree/branch from accepted GCS-11 `d17d655`; Phase A local commit `48c0676`. Only
   reference analysis, OpenKTG capability audit, eight functional surface
   prototypes, a resolution/memory experiment and a Windows texture demo were
   performed. Phase B geometry-versus-texture comparisons are **not started**.
