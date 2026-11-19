@@ -203,9 +203,14 @@ Windows interop:
 
 | Scene | Avg ms | p95 ms | FPS | Boxes | Triangles | Parts |
 |---|---:|---:|---:|---:|---:|---:|
-| Phase A baseline (no objects) | 2.713 | 3.599 | 368.6 | 1002 | 12024 | 0 |
-| Phase B with objects, stationary | 3.676 | 4.691 | 272.0 | 1404 | 16848 | 419 |
-| Phase B with objects, traversal | 3.810 | 4.706 | 262.4 | 1404 | 16848 | 419 |
+| Phase A baseline (no objects) | 2.713–4.204 | 3.599–7.597 | 237.9–368.6 | 1002 | 12024 | 0 |
+| Phase B with objects, stationary | 3.676–4.811 | 4.691–6.432 | 207.9–272.0 | 1404 | 16848 | 419 |
+| Phase B with objects, traversal | 3.810–4.595 | 4.706–5.993 | 217.6–262.4 | 1404 | 16848 | 419 |
+
+Windows interop timing is noisy across runs; the ranges cover repeated
+600-frame runs of the final packaged binary. The median with-object
+stationary result was about 4.1 ms / 244 FPS; the object rendering increment
+was about 0.6–1.3 ms.
 
 Object construction and memory:
 
@@ -215,14 +220,14 @@ Object construction and memory:
 - Host arrays total 2,528 B with objects vs 808 B without; loader 45,811 vs
   45,795; heap 34,768 vs 34,304; GC 2 vs 1.
 - Retained textures remain 2,097,152 B; no new material graphs.
-- Windows object rendering adds about 1.0 ms and 402 boxes / 4,824 triangles
-  over the current surface baseline; Linux/WSLg adds about 2.2 ms and is
-  software-rendering-bound.
+- Windows object rendering adds about 0.6–1.3 ms and 402 boxes / 4,824
+  triangles over the current surface baseline; Linux/WSLg adds about 2.2 ms and
+  is software-rendering-bound.
 
-Spaceship startup (Windows, final build): build 3.7–4.3 ms; ingest
-0.007–0.017 ms; geometry 0.005–0.029 ms; material 67–88 ms; object build
-7.0–8.1 ms; object ingest 0.001 ms; total startup 331–370 ms. Linux/WSLg
-startup was 530–574 ms.
+Spaceship startup (Windows, final build): build 3.7–6.8 ms; ingest
+0.007–0.020 ms; geometry 0.005–0.029 ms; material 65–108 ms; object build
+6.8–11.6 ms; object ingest 0.001–0.002 ms; total startup 331–502 ms.
+Linux/WSLg startup was 530–574 ms.
 
 ## Verification
 

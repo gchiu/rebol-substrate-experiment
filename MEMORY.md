@@ -18,11 +18,12 @@
   disable collision. Room centres and portal lines stay clear. Object block
   hashes `969002eb66d1a36b` (spaceship) and `52a8e15fcab6a7eb` (alt),
   repeat-identical; malformed object records rejected.
-- Windows 600-frame with objects: stationary 3.676 ms/272.0 FPS, traversal
-  3.810 ms/262.4 FPS; 1,404 boxes/16,848 triangles/419 parts. Baseline without
-  objects: 2.713 ms/368.6 FPS. Linux/WSLg: 15.551 ms/64.3 FPS vs
-  13.361 ms/74.8 FPS baseline. Object build 7.0–12.4 ms; ingest 0.001–0.002 ms;
-  object records 1,720 B; host arrays 2,528 B.
+- Windows 600-frame with objects: stationary 3.676–4.811 ms/207.9–272.0 FPS,
+  traversal 3.810–4.595 ms/217.6–262.4 FPS; 1,404 boxes/16,848 triangles/419
+  parts. Baseline without objects: 2.713–4.204 ms/237.9–368.6 FPS (interop
+  timing noise). Linux/WSLg: 15.551 ms/64.3 FPS vs 13.361 ms/74.8 FPS baseline.
+  Object build 6.8–12.4 ms; ingest 0.001–0.002 ms; object records 1,720 B;
+  host arrays 2,528 B.
 - Phase A surfaces are preserved byte-for-byte with `GCS11_OBJECTS=0`. The
   packaged Windows launcher path was corrected to
   `glon-gcs11-materials` and verified by a no-argument start with 43 objects.

@@ -1,0 +1,7 @@
+Windows 600-frame benchmark runs (1280x720), final binary
+
+run 1: with objects stationary 3.676 ms/272.0 FPS; traversal 3.810/262.4; baseline 2.713/368.6
+run 2: with objects stationary 4.811 ms/207.9 FPS; traversal 4.595/217.6; baseline 4.204/237.9
+run 3: with objects stationary 4.098 ms/244.0 FPS; baseline 3.050/327.9
+
+Ranges used in documentation: objects stationary 3.676-4.811 ms/207.9-272.0 FPS; traversal 3.810-4.595/217.6-262.4; baseline 2.713-4.204/237.9-368.6.

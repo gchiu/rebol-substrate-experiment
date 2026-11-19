@@ -2441,6 +2441,10 @@ static int world_ingest_objects(cell block) {
             return -1;
         }
     }
+    if (world.objects) {
+        size_t old_bytes = (size_t)world.nobj * sizeof(WorldObject);
+        world_host_bytes = world_host_bytes > old_bytes ? world_host_bytes - old_bytes : 0;
+    }
     free(world.objects);
     world.objects = objs;
     world.nobj = n;

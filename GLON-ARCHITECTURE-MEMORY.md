@@ -2020,15 +2020,17 @@ interop; 64K reference map]
 - **Preservation:** with `GCS11_OBJECTS=0`, the ten Phase A evidence views are
   byte-identical to the approved `evidence/phase-a/` PNGs. Grid 100-room
   regression remains 100/180/100 PASS; frozen S1 PASS; OpenKTG hashes unchanged.
-- **Windows measurements, 600 frames:** with 43 objects, stationary 3.676 ms
-  avg / 4.691 p95 / 272.0 FPS; traversal 3.810 ms / 4.706 / 262.4 FPS; 1,404
-  box submissions, 16,848 triangles and 419 object parts per frame. Baseline
-  without objects: 2.713 ms / 3.599 / 368.6 FPS, 1,002 boxes / 12,024
-  triangles. Object rendering cost is about 1.0 ms on Windows.
+- **Windows measurements, 600 frames:** with 43 objects, stationary
+  3.676–4.811 ms avg / 207.9–272.0 FPS; traversal 3.810–4.595 ms /
+  217.6–262.4 FPS; 1,404 box submissions, 16,848 triangles and 419 object parts
+  per frame. Baseline without objects: 2.713–4.204 ms / 237.9–368.6 FPS,
+  1,002 boxes / 12,024 triangles. Object rendering cost is about 0.6–1.3 ms.
+  Windows interop timing is noisy; ranges cover repeated runs of the final
+  packaged binary.
 - **Linux/WSLg measurements:** with objects 15.551 ms / 22.054 p95 / 64.3 FPS;
   baseline 13.361 ms / 19.528 / 74.8 FPS. WSLg is software-rendering-bound.
 - **Construction/memory:** 10 definitions, 43 instances, all 10 types used,
-  419 parts/frame (9.7 parts/instance). Glon object build 7.0–12.4 ms; host
+  419 parts/frame (9.7 parts/instance). Glon object build 6.8–12.4 ms; host
   ingest 0.001–0.002 ms. Host object records 1,720 B; total host arrays 2,528 B
   vs 808 B without objects. Loader 45,811 vs 45,795; heap 34,768 vs 34,304;
   GC 2 vs 1. Retained textures unchanged at 2,097,152 B.

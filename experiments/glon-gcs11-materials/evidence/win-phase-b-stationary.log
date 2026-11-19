@@ -1,4 +1,4 @@
-WORLD_START arch=glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon rooms=7 connections=6 components=7 objects=43 build=3.744 ms ingest=0.007 ms geom=0.005 ms material=66.948 ms object_build=7.000 ms object_ingest=0.001 ms host_bytes=2528 loader=45811 heap=34768 gc=2
+WORLD_START arch=glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon rooms=7 connections=6 components=7 objects=43 build=4.196 ms ingest=0.020 ms geom=0.006 ms material=65.144 ms object_build=6.756 ms object_ingest=0.001 ms host_bytes=2528 loader=45811 heap=34768 gc=2
 INFO: Initializing raylib 5.5
 INFO: Platform backend: DESKTOP (GLFW)
 INFO: Supported raylib modules:
@@ -71,4 +71,4 @@ INFO: TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)
 INFO: SHADER: [ID 3] Default shader unloaded successfully
 INFO: TEXTURE: [ID 1] Default texture unloaded successfully
 INFO: Window closed successfully
-WORLD_BENCH mode=stationary rooms=7 conns=6 objects=43 object_defs=10 object_types=10 n=600 avg=3.676 p95=4.691 fps=272.0 boxes_avg=1404.0 triangles_avg=16848.0 object_parts_avg=419.0 object_instances_avg=43.0 startup=331.536 build=3.744 ingest=0.007 geom=0.005 material=66.948 object_build=7.000 object_ingest=0.001 host_bytes=2528 object_host_bytes=1720 texture_bytes=2097152 loader=45811 heap=34768 gc=2
+WORLD_BENCH mode=stationary rooms=7 conns=6 objects=43 object_defs=10 object_types=10 n=600 avg=4.811 p95=6.432 fps=207.9 boxes_avg=1404.0 triangles_avg=16848.0 object_parts_avg=419.0 object_instances_avg=43.0 startup=412.976 build=4.196 ingest=0.020 geom=0.006 material=65.144 object_build=6.756 object_ingest=0.001 host_bytes=2528 object_host_bytes=1720 texture_bytes=2097152 loader=45811 heap=34768 gc=2
