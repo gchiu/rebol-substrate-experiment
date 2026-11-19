@@ -1863,6 +1863,63 @@ raylib 5.5, 1280×720; Linux/WSLg and x86_64 Windows; 64K reference map]
 - Evidence: `experiments/glon-gcs9-procedural/{README.md,dist/windows/}`,
   `evidence/phase-b-*`.
 
+## 21. GCS-10 user-defined architecture [MEASURED]
+
+[MEASURED 2026-11-19, branch `glon-gcs10-architecture`, base `d168312`,
+raylib 5.5, 1280×720, Linux/WSLg and x86_64 Windows; 64K reference map]
+
+- **Commit `4d7fb5b`** adds `experiments/glon-gcs10-architecture/`: loadable
+  `arch.glon`, explicit specs, a mixed explicit+procedural recipe and a Windows
+  demo. The GCS-9 host was copied and extended with `--arch`, `--arch-test` and
+  `--arch-bench`; the grid modes are retained. No frozen core, parser, evaluator,
+  GC or memory-map file changed.
+- **Architecture vocabulary:** explicit `arch/rooms` records carry name,
+  purpose, world-centre `x,z`, width/depth/height and palette; `arch/conns`
+  carry room references, facing wall IDs, width and kind; `arch/comps` carry
+  component placement records; `arch/spawn` carries room/local spawn. The host
+  is unaware of the spec format: it runs `[ arch/build-current ]` and ingests
+  the resulting generic descriptor.
+- **Descriptor limitation:** descriptor v1 has no room-name/purpose string
+  table. Names and purpose codes remain authoring data in the Glon spec; the
+  host displays/uses only numeric IDs, geometry, palette and component records.
+  The geometry/connection portion supports irregular non-grid layouts, verified
+  below. A future name/purpose host interface would need a descriptor v2 or
+  sidecar.
+- **Spaceship section:** seven rooms—bridge, medical, storage, laboratory,
+  engineering, cargo, crew—with different dimensions/heights, explicit irregular
+  centres, six corridors/portals, spawn and light placement records. Hash
+  `db807714427f60a9`; repeat identical; collision/navigation PASS. The alternate
+  spec changes dimensions, positions, palettes, light heights and spawn
+  (`d7ee669ae9c59759`) without a C rebuild.
+- **Mixed recipe:** `spaceship-mixed.glon` combines the seven explicit rooms with
+  a generated 2×2 grid annex (11 rooms, 11 connections, 11 components) joined by
+  one explicit portal. Hash `082fa02e0c2d1bb3`; repeat identical; collision/
+  navigation PASS. `world/build-grid` remains functional: 100/180/100 records
+  still pass.
+- **Materials:** no new recipes generated. The eight existing GCS-7 recipes are
+  suitable for spacecraft/industrial surfaces: brushed steel/aluminium for
+  bridge/medical/lab, corroded steel for engineering/cargo/storage, paint-worn
+  for crew/storage, floor-industrial for floors, bulkhead-recessed for clean
+  walls, door-armoured for portal frames/future doors and vent-grille for
+  engineering ceilings. Palettes select existing ai-session materials; textures
+  remain shared at 2,097,152 B.
+- **Windows measurements, 600 frames, spaceship:** stationary 0.799 ms avg /
+  1.572 p95 / 1252.0 FPS; traversal 0.844 ms / 1.600 / 1184.6 FPS; 78 box
+  submissions and 936 triangles per frame. Startup 321.569 ms: Glon build
+  3.951 ms, ingest 0.013 ms, geometry 0.003 ms, material 79.013 ms. Host arrays
+  800 B; loader 44,787 cells; managed heap 34,208; GC 1.
+  Alternate 300-frame stationary: 0.967 ms / 1034.3 FPS. Mixed 300-frame
+  stationary: 0.875 ms / 1142.7 FPS, 132 boxes / 1,584 triangles.
+- **Limits:** rooms are axis-aligned rectangles; connections require parallel
+  facing walls with aligned centres. No rotated/curved rooms, multi-floor,
+  polygons, CSG, arbitrary portals or general overlap solver. Components are
+  descriptor records only; open portals, no dynamic component scaling. No editor,
+  renderer optimisation or physical Windows playtest. The mixed recipe joins a
+  grid annex through one portal, not arbitrary graph stitching.
+- **Preservation/evidence:** GCS-7 material hashes and scenes pass; GCS-7
+  ai-session passes through the GCS-10 host; frozen S1 passes. Evidence:
+  `experiments/glon-gcs10-architecture/{README.md,specs,evidence,dist/windows}`.
+
 ## Sources
 
 **Normative and ground truth**

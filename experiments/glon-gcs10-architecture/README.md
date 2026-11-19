@@ -1,6 +1,7 @@
 # GCS-10 — user-defined architecture
 
-Base: accepted GCS-9 Phase B baseline `d168312`. GCS-7 and GCS-9 baselines are
+Base: accepted GCS-9 Phase B baseline `d168312`.
+Implementation: `4d7fb5b`. GCS-7 and GCS-9 baselines are
 unchanged. No frozen S1, parser, evaluator, GC or memory-map changes.
 
 ## Phase A — architectural vocabulary

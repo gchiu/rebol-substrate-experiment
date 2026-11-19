@@ -1,3 +1,27 @@
+## 2026-11-19 — GCS-10 user-defined architecture
+
+- Commit `4d7fb5b` on `glon-gcs10-architecture` (base `d168312`) adds loadable
+  Glon architectural vocabulary and a seven-room irregular spaceship section.
+  The GCS-9 host gains `--arch`/`--arch-test`/`--arch-bench`; no C layout is
+  hardcoded.
+- Explicit room names/purposes, dimensions, positions, connections, spawn,
+  palette and component placements are edited in `.glon` spec files without a
+  C rebuild. The same grid recipe remains functional.
+- Spaceship: 7 rooms/6 connections/7 components, deterministic hash
+  `db807714427f60a9`; alternate spec hash `d7ee669ae9c59759`; mixed explicit +
+  2×2 procedural annex: 11/11/11, hash `082fa02e0c2d1bb3`; collision/navigation
+  pass. Grid 100-room regression still passes.
+- Windows 600-frame spaceship: stationary 0.799 ms/1252 FPS; traversal
+  0.844 ms/1184.6 FPS; 78 boxes/936 triangles. Startup 321.569 ms; host 800 B;
+  loader 44,787; heap 34,208. Materials reuse the eight GCS-7 recipes; no new
+  textures.
+- Descriptor v1 limitation: no room-name/purpose table; names/purposes stay in
+  Glon authoring data and are not displayed by the host. Rooms are axis-aligned
+  rectangles with parallel facing-wall connections; no rotated/multi-floor/
+  arbitrary-portal architecture. Components are not dynamically scaled.
+- GCS-7/GCS-9 baselines, frozen S1 and material hashes remain unchanged. No
+  push, merge, tag or deployment.
+
 ## 2026-11-19 — GCS-9 Phase B generic descriptor host
 
 - Commit `d055e24` on `glon-gcs9-procedural` adds a raylib host that loads the
