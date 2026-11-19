@@ -1,3 +1,31 @@
+## 2026-11-19 — GCS-11 Phase A spacecraft surfaces
+
+- Branch `glon-gcs11-materials` (base `25b38e2`, accepted GCS-10) adds
+  `experiments/glon-gcs11-materials/`. Phase A only: clean spacecraft interior
+  surfaces for the existing seven-room spaceship. No frozen S1, memory-map or
+  GCS-7/GCS-9/GCS-10 file changed.
+- New material scene `scenes/spacecraft.gcs`: 8 display graphs exactly at the
+  2,097,152-byte retained limit. Six new OpenKTG compositions (off-white,
+  light-grey, cool-grey panels, dark non-slip floor, ceiling diffuser,
+  restrained trim) use only existing operators; `vent-grille` and
+  `door-armoured` are reused verbatim from GCS-7 with hashes `a9d4f75e` and
+  `3c6247ca`. Catalogue/previews in `materials/`.
+- Geometry adds recessed panel seams, removable access panels with fasteners,
+  floor/ceiling/portal trim, occasional vents, full-height portals with headers
+  and frames, and panelled corridors. Runtime vertex lighting and unshaded
+  emissive ceiling strips are separate from the texture graphs; no illumination
+  is baked into materials.
+- Deterministic: spaceship hash `db807714427f60a9`; alt `d7ee669ae9c59759`;
+  mixed `082fa02e0c2d1bb3`; grid 100-room regression 100/180/100 PASS. Frozen S1
+  PASS. Material determinism and 8-graph budget PASS.
+- Windows interop 600-frame: stationary 2.241 ms/446.1 FPS, traversal
+  2.081 ms/480.5 FPS; 1,002 boxes/12,024 triangles. Linux/WSLg: ~9.13 ms/
+  109.5 FPS stationary. Startup 320–556 ms; textures 2,097,152 B; loader
+  44,787; heap 34,208; GC 1.
+- Phase B object vocabulary and Phase C room recipes are not implemented. No
+  editor, Android, combat, push, merge, tag or deployment. Windows demo:
+  `dist/windows/run-gcs11.bat`; evidence in `evidence/`.
+
 ## 2026-11-19 — GCS-10 user-defined architecture
 
 - Commit `4d7fb5b` on `glon-gcs10-architecture` (base `d168312`) adds loadable

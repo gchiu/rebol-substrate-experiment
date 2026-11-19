@@ -1,0 +1,6 @@
+ARCH_TEST specs/spaceship.glon rooms=7 conns=6 comps=7 route=3 hash=db807714427f60a9 repeat=db807714427f60a9 host_bytes=800 collision_nav=PASS
+ARCH_TEST specs/spaceship.glon PASS
+ARCH_TEST specs/spaceship-alt.glon rooms=7 conns=6 comps=7 route=4 hash=d7ee669ae9c59759 repeat=d7ee669ae9c59759 host_bytes=800 collision_nav=PASS
+ARCH_TEST specs/spaceship-alt.glon PASS
+ARCH_TEST specs/spaceship-mixed.glon rooms=11 conns=11 comps=11 route=6 hash=082fa02e0c2d1bb3 repeat=082fa02e0c2d1bb3 host_bytes=1296 collision_nav=PASS
+ARCH_TEST specs/spaceship-mixed.glon PASS

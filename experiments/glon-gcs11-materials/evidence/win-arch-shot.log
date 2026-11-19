@@ -1,0 +1,107 @@
+WORLD_START arch=glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon rooms=7 connections=6 components=7 build=3.907 ms ingest=0.019 ms geom=0.002 ms material=65.063 ms host_bytes=800 loader=44787 heap=34208 gc=1
+INFO: Initializing raylib 5.5
+INFO: Platform backend: DESKTOP (GLFW)
+INFO: Supported raylib modules:
+INFO:     > rcore:..... loaded (mandatory)
+INFO:     > rlgl:...... loaded (mandatory)
+INFO:     > rshapes:... loaded (optional)
+INFO:     > rtextures:. loaded (optional)
+INFO:     > rtext:..... loaded (optional)
+INFO:     > rmodels:... loaded (optional)
+INFO:     > raudio:.... loaded (optional)
+INFO: DISPLAY: Trying to enable MSAA x4
+INFO: DISPLAY: Device initialized successfully
+INFO:     > Display size: 1920 x 1200
+INFO:     > Screen size:  1280 x 720
+INFO:     > Render size:  1280 x 720
+INFO:     > Viewport offsets: 0, 0
+INFO: GLAD: OpenGL extensions loaded successfully
+INFO: GL: Supported extensions count: 296
+INFO: GL: OpenGL device information:
+INFO:     > Vendor:   ATI Technologies Inc.
+INFO:     > Renderer: AMD Radeon(TM) Graphics
+INFO:     > Version:  3.3.0 Core Profile Context 25.10.32.04.251216
+INFO:     > GLSL:     4.60
+INFO: GL: VAO extension detected, VAO functions loaded successfully
+INFO: GL: NPOT textures extension detected, full NPOT textures supported
+INFO: GL: DXT compressed textures supported
+INFO: GL: ETC2/EAC compressed textures supported
+INFO: PLATFORM: DESKTOP (GLFW - Win32): Initialized successfully
+INFO: TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 1] Default texture loaded successfully
+INFO: SHADER: [ID 1] Vertex shader compiled successfully
+INFO: SHADER: [ID 2] Fragment shader compiled successfully
+INFO: SHADER: [ID 3] Program shader loaded successfully
+INFO: SHADER: [ID 3] Default shader loaded successfully
+INFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+INFO: RLGL: Default OpenGL state initialized successfully
+INFO: TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Default font loaded successfully (224 glyphs)
+INFO: SYSTEM: Working Directory: D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win
+INFO: TEXTURE: [ID 3] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 3] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 4] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 4] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 5] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 5] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 6] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 6] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 7] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 7] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 8] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 8] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 9] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 9] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 10] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 10] Mipmaps generated automatically, total: 9
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+WARNING: VAO: [ID 2] Trying to re-load an already loaded mesh
+INFO: TIMER: Target time per frame: 16.667 milliseconds
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/00-bridge.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/00-bridge.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/00-bridge.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/00-bridge.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/00-bridge.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/00-bridge.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/01-bridge-corner.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/01-bridge-corner.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/01-bridge-corner.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/02-medical.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/02-medical.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/02-medical.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/03-laboratory.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/03-laboratory.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/03-laboratory.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/04-engineering.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/04-engineering.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/04-engineering.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/05-crew.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/05-crew.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/05-crew.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/06-access-panel.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/06-access-panel.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/06-access-panel.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/07-ceiling.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/07-ceiling.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/07-ceiling.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/08-floor.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/08-floor.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/08-floor.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/09-portal.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/09-portal.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\evidence-win/09-portal.png] Screenshot taken successfully
+INFO: TEXTURE: [ID 3] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 4] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 5] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 6] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 7] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 8] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 9] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 10] Unloaded texture data from VRAM (GPU)
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)
+INFO: SHADER: [ID 3] Default shader unloaded successfully
+INFO: TEXTURE: [ID 1] Default texture unloaded successfully
+INFO: Window closed successfully
+WORLD shots written to evidence-win

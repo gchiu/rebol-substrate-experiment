@@ -1,0 +1,5 @@
+build/
+host/build/
+host/build-win/
+!dist/
+!dist/**

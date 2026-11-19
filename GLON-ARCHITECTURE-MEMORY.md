@@ -1920,6 +1920,65 @@ raylib 5.5, 1280×720, Linux/WSLg and x86_64 Windows; 64K reference map]
   ai-session passes through the GCS-10 host; frozen S1 passes. Evidence:
   `experiments/glon-gcs10-architecture/{README.md,specs,evidence,dist/windows}`.
 
+## 22. GCS-11 Phase A spacecraft surfaces [MEASURED]
+
+[MEASURED 2026-11-19, branch `glon-gcs11-materials`, base `25b38e2`,
+raylib 5.5, 1280×720, Linux/WSLg and x86_64 Windows interop; 64K reference map]
+
+- **Scope:** Phase A only. `experiments/glon-gcs11-materials/` copies the
+  accepted GCS-10 host and adds a clean spacecraft surface treatment for the
+  existing seven-room section. Phase B objects and Phase C room recipes are not
+  implemented. No frozen S1, parser, evaluator, GC, memory-map, GCS-7 or GCS-10
+  file changed.
+- **Material decision:** preserve the GCS-7 library unchanged and add six
+  original display graphs in `scenes/spacecraft.gcs`:
+  `panel-offwhite` (`3ad81d72`), `panel-lightgrey` (`52728818`),
+  `panel-coolgrey` (`1c589ab4`), `floor-nonslip` (`aedb5797`),
+  `ceiling-diffuser` (`1e3a9dc5`) and `trim-metal` (`dc4ce183`). The reused
+  `vent-grille` (`a9d4f75e`) and `door-armoured` (`3c6247ca`) keep their GCS-7
+  display hashes. Only adapter-exposed operators are used; no new OpenKTG
+  operator was added.
+- **Resource decision:** the scene uses exactly 8 graphs × 256×256 RGBA =
+  2,097,152 retained bytes, the existing 2 MiB final limit. Peak intermediate
+  allocation is 2,101,248 B (`floor-nonslip`), below the 8 MiB live limit. No
+  capacity or memory-map change.
+- **Surface geometry:** walls are dark backing slabs with proud 1.75 m panel
+  modules; 28 mm gaps expose the backing as thin recessed seams. Access panels
+  are recessed with a trim border and four fasteners. Floor, ceiling and portal
+  trims are separate `trim-metal` boxes. Portal openings are framed with posts
+  and a lintel at 2.80 m, with a panelised header above and a matching
+  corridor-side header. Corridors receive floors, panelled side walls, ceiling
+  panels and a centre light strip. Vent placement is deterministic and
+  occasional. No room furniture is placed.
+- **Lighting decision:** textures contain material colour and micro-detail only;
+  no illumination is baked. The host applies deterministic per-vertex ambient,
+  point and ceiling-bounce shading from room/corridor fixture positions, and
+  draws unshaded emissive diffuser strips. Material generation and lighting can
+  change independently. This is deliberately not a PBR/normal-mapped shader.
+- **Glon ownership:** Glon still owns rooms, connections, palette and spawn.
+  Palette 0/1/2 selects off-white/light-grey/cool-grey wall and panel finishes;
+  floor, ceiling, trim, vent and door assignments are shared. If an older
+  GCS-9/GCS-10 material scene is supplied through `GCS9_MATERIALS`, the host
+  falls back to the accepted GCS-10 palette mapping.
+- **Determinism/regression:** spaceship hash `db807714427f60a9`, alternate
+  `d7ee669ae9c59759`, mixed `082fa02e0c2d1bb3`, all repeat-identical and PASS
+  collision/navigation. Grid 100-room regression remains 100/180/100 PASS.
+  Frozen S1 PASS; 8-graph OpenKTG hashes repeat identically.
+- **Windows measurements, 600 frames:** stationary 2.241 ms avg / 2.623 p95 /
+  446.1 FPS; traversal 2.081 ms / 2.724 / 480.5 FPS; 1,002 box submissions and
+  12,024 triangles per frame. Startup 320–408 ms; Glon build 4.0–4.2 ms;
+  ingest 0.006–0.010 ms; geometry 0.001–0.003 ms; material 70–79 ms. Host
+  arrays 800 B; loader 44,787 cells; managed heap 34,208; GC 1.
+- **Linux/WSLg measurements:** stationary 9.130 ms / 10.898 p95 / 109.5 FPS;
+  traversal 9.515 ms / 11.404 / 105.1 FPS. The larger box count (1,002 vs 78 in
+  GCS-10) is real panel/trim/access/vent geometry, not draw-call equivalence;
+  raylib batches submissions.
+- **Limits:** no Phase B objects, no normal-mapped shading, no editable
+  per-room surface records (palette only), no editor. Access/vent placement is
+  deterministic from room ID/palette. No physical Windows playtest, push,
+  merge, tag or deployment. Evidence:
+  `experiments/glon-gcs11-materials/{README.md,materials,evidence,dist/windows}`.
+
 ## Sources
 
 **Normative and ground truth**

@@ -1,0 +1,109 @@
+scene gcs11-spacecraft-interior
+room width=10.0 depth=10.0 height=4.2
+spawn x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-5.00 rotation=0 width=2.5
+component switch 0 host=switch.0 init=0
+place switch 0 x=-3.0 y=1.2 z=-4.85 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.9 z=0.0 rotation=0 width=2.2
+link switch 0 light 0
+
+# GCS-11 spacecraft surface library.
+#
+# Six original graphs built from primitives already exposed by the frozen
+# OpenKTG adapter, plus two recipes reused verbatim from the accepted GCS-7
+# catalogue (vent-grille, door-armoured).  Textures carry material colour and
+# micro-detail only.  Panel seams, access-panel relief, trim, ventilation
+# cut-outs and illumination are host geometry/lighting, not baked light.
+
+openktg panel-offwhite size=256
+oktg_node 0 op=flat colour=226,228,223,255
+oktg_node 1 op=noise freq_x=3 freq_y=3 octaves=4 fadeoff=0.62 seed=9101 mode=bandlimit,normalize low=212,215,210 high=235,237,232
+oktg_node 2 op=blend a=0 b=1 mode=multiply amount=0.28
+oktg_node 3 op=blur input=2 size_x=0.0020 size_y=0.0020 order=1
+oktg_node 4 op=colourise input=3 low=214,217,212 high=237,239,234
+oktg_output node=4
+
+openktg panel-lightgrey size=256
+oktg_node 0 op=flat colour=196,201,204,255
+oktg_node 1 op=noise freq_x=3 freq_y=3 octaves=4 fadeoff=0.62 seed=9111 mode=bandlimit,normalize low=180,185,189 high=210,215,218
+oktg_node 2 op=blend a=0 b=1 mode=multiply amount=0.30
+oktg_node 3 op=blur input=2 size_x=0.0020 size_y=0.0020 order=1
+oktg_node 4 op=colourise input=3 low=184,189,193 high=214,219,223
+oktg_output node=4
+
+openktg panel-coolgrey size=256
+oktg_node 0 op=flat colour=158,166,171,255
+oktg_node 1 op=noise freq_x=4 freq_y=4 octaves=4 fadeoff=0.60 seed=9121 mode=bandlimit,normalize low=146,154,160 high=174,182,187
+oktg_node 2 op=blend a=0 b=1 mode=multiply amount=0.32
+oktg_node 3 op=blur input=2 size_x=0.0020 size_y=0.0020 order=1
+oktg_node 4 op=colourise input=3 low=150,158,164 high=180,188,194
+oktg_output node=4
+
+openktg floor-nonslip size=256
+oktg_node 0 op=flat colour=42,45,48,255
+oktg_node 1 op=noise freq_x=7 freq_y=7 octaves=5 fadeoff=0.60 seed=9201 mode=bandlimit,normalize low=26,29,32 high=74,78,82
+oktg_node 2 op=cells count=96 seed=9202 mode=outer low=0,0,0 high=22,24,26
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.28
+oktg_node 4 op=glowrect input=3 nx=3 ny=3 size_x=0.965 size_y=0.965 low=34,37,40 high=54,58,62
+oktg_node 5 op=blend a=3 b=4 mode=multiply amount=0.22
+oktg_node 6 op=blur input=5 size_x=0.0012 size_y=0.0012 order=1
+oktg_node 7 op=colourise input=6 low=32,35,38 high=64,68,72
+oktg_output node=7
+
+openktg ceiling-diffuser size=256
+oktg_node 0 op=flat colour=238,240,238,255
+oktg_node 1 op=noise freq_x=2 freq_y=2 octaves=3 fadeoff=0.65 seed=9301 mode=bandlimit,normalize low=230,232,230 high=245,247,245
+oktg_node 2 op=blend a=0 b=1 mode=multiply amount=0.20
+oktg_node 3 op=blur input=2 size_x=0.0040 size_y=0.0040 order=1
+oktg_node 4 op=colourise input=3 low=232,234,232 high=248,250,247
+oktg_output node=4
+
+openktg trim-metal size=256
+oktg_node 0 op=noise freq_x=7 freq_y=2 octaves=6 fadeoff=0.60 seed=9401 mode=bandlimit,normalize low=96,101,105 high=136,142,147
+oktg_node 1 op=transform input=0 sx=0.22 sy=1.6 rotation=0 tx=0 ty=0
+oktg_node 2 op=blur input=1 size_x=0.0015 size_y=0.0004 order=1
+oktg_node 3 op=colourise input=2 low=88,93,97 high=142,148,153
+oktg_output node=3
+
+# Reused verbatim from GCS-7 (display graphs only; auxiliary normal graphs are
+# not required by the GCS-11 vertex-lit surface shader).
+openktg vent-grille size=256
+oktg_node 0 op=flat colour=32,40,48,255
+oktg_node 1 op=glowrect input=0 nx=8 ny=1 size_x=0.90 size_y=0.94 low=8,12,16 high=95,108,118
+oktg_node 2 op=noise freq_x=6 freq_y=4 octaves=4 fadeoff=0.55 seed=7801 mode=bandlimit,normalize low=30,38,46 high=150,160,170
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.18
+oktg_node 4 op=colourise input=3 low=45,55,65 high=190,200,210
+oktg_node 5 op=normals input=3 strength=1.0
+oktg_node 6 op=bump input=4 a=5 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=50,60,70 high=230,238,245
+oktg_output node=6
+
+openktg door-armoured size=256
+oktg_node 0 op=flat colour=30,38,46,255
+oktg_node 1 op=glowrect input=0 nx=2 ny=4 size_x=0.88 size_y=0.88 low=55,65,75 high=180,190,200
+oktg_node 2 op=noise freq_x=5 freq_y=4 octaves=5 fadeoff=0.57 seed=7701 mode=bandlimit,normalize low=30,38,46 high=145,155,165
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.45
+oktg_node 4 op=cells count=24 seed=7702 mode=outer low=0,0,0 high=30,26,20
+oktg_node 5 op=blend a=3 b=4 mode=screen amount=0.25
+oktg_node 6 op=colourise input=5 low=40,50,60 high=195,205,214
+oktg_node 7 op=normals input=3 strength=1.1
+oktg_node 8 op=bump input=6 a=7 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=55,65,75 high=235,240,245
+oktg_output node=8
+
+material 0 type=openktg graph=panel-offwhite repeat=2.200
+material 1 type=openktg graph=panel-lightgrey repeat=2.200
+material 2 type=openktg graph=panel-coolgrey repeat=2.400
+material 3 type=openktg graph=floor-nonslip repeat=2.000
+material 4 type=openktg graph=ceiling-diffuser repeat=2.000
+material 5 type=openktg graph=trim-metal repeat=3.000
+material 6 type=openktg graph=vent-grille repeat=1.600
+material 7 type=openktg graph=door-armoured repeat=2.200
+
+surface wall material=0
+surface floor material=3
+surface ceiling material=4
+surface door material=7
+surface panel material=1
+surface trim material=5
+surface vent material=6
