@@ -42,8 +42,10 @@ Cargo values:
 | Indicator | 31x49 alpha indicator | `emissive=1.0`, indicator/UI role |
 | Light strip | 11x89 alpha light strip | `emissive=1.0`, light role |
 
-The structural finish now uses the darker trim material instead of the light
-bulkhead texture, removing the previous bright metallic ribs.
+Cargo structural ribs, overhead beams and service runs now use the darker
+machinery finish instead of the light bulkhead texture, removing the previous
+bright metallic ribs. This is scene mapping in `spaceship-quod.glon`; the global
+finish table was restored to the B1 mapping, so clean rooms stay pixel-identical.
 
 The wall still meets real geometry seams; those are architecture, not texture
 seams. The texture-frame duplication was removed by the cropped/low-repeat
