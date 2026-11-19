@@ -45,3 +45,5 @@ Simple parts: cabinet 9->5, machinery 15->6, console 22->5.
 Simple object audit: coplanar_total=0; arch/nav PASS.
 C Windows no-argument launcher loaded all textures at native dimensions (see evidence/comparison/windows/launcher-noargs.txt).
 No physical Windows visual acceptance claimed.
+B OpenKTG run: final_cpu=3,850,240; peak=2,101,248; scratch=4,096; prepare=233.938 ms; generation=232.896 ms.
+C image material test: prepare=232.723 ms, decoded=416,768 B; C bench material=283.850 ms.
