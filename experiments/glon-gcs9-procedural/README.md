@@ -73,3 +73,93 @@ no frozen S1, parser, evaluator, GC or memory-map change was made.
 - Dynamic door/switch/light state scaling (Phase C).
 - Renderer culling/optimisation (deferred until a Phase B baseline).
 - 180 dynamic doors; Phase A connections are open portals.
+
+## Phase B — host ingestion and 1/10/100-room rendering
+
+Phase B integrates the Phase A descriptor with a raylib host. The host contains
+no grid construction algorithm: it starts `world/build-grid`, copies the generic
+descriptor into dynamically allocated arrays, validates it, derives corridor
+geometry and renders the rooms.
+
+### Commands
+
+```sh
+cd experiments/glon-gcs9-procedural/host
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs9-procedural make
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs9-procedural \
+  ./build/glon-gcs9 --grid 10 10 42
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs9-procedural \
+  ./build/glon-gcs9 --grid-bench 10 10 42 600 0
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs9-procedural \
+  ./build/glon-gcs9 --grid-bench 10 10 42 600 1
+GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs9-procedural \
+  ./build/glon-gcs9 --grid-test
+```
+
+Controls: `WASD` move, mouse look, `ESC` exit.
+
+### Windows demonstration
+
+`host/build-windows.sh` cross-builds with Zig and packages:
+
+```text
+dist/windows/
+  glon-gcs9.exe
+  run-gcs9.bat
+  README-WINDOWS.txt
+  glon-root/jupyter/prelude.glon
+  glon-root/experiments/glon-gcs9-procedural/world.glon
+  glon-root/experiments/glon-gcs7-material-library/scenes/ai-session.gcs
+```
+
+Run `dist/windows/run-gcs9.bat` on Windows. It starts the 10×10, 100-room,
+180-open-portal world. The packaged exe was executed through Windows interop for
+`--grid-test` and for stationary/traversal benchmarks; this is not a physical
+playtest acceptance.
+
+### Verified behaviour
+
+- 1×1, 2×5 and 10×10 descriptors ingest into host arrays with the exact
+  room/connection/component counts.
+- Rooms, portals and component records are represented; spawn and furthest-room
+  navigation pass.
+- Collision samples pass in every room and at every portal midpoint; a stepped
+  player walk from spawn reaches the furthest room.
+- Six malformed descriptor mutations are rejected: bad counts, spawn, room
+  width, palette, connection reference and component room.
+- Descriptor storage is collected after host ingestion (3,232 cells reclaimed
+  in the test) and ten repeated 100-room constructions keep host bytes at
+  15,104 with no growing managed heap.
+- Existing GCS-7 scenes and material hashes still pass; frozen S1 passes.
+
+### Windows measurements at 1280×720, 600 frames
+
+| Rooms | Mode | Avg ms | p95 ms | FPS | Box submissions/frame | Triangles/frame |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | stationary | 1.278 | 2.250 | 782.2 | 6 | 72 |
+| 1 | traversal | 1.091 | 2.127 | 916.5 | 6 | 72 |
+| 10 | stationary | 1.100 | 2.418 | 908.8 | 138 | 1,656 |
+| 10 | traversal | 1.279 | 2.708 | 782.0 | 138 | 1,656 |
+| 100 | stationary | 2.849 | 3.362 | 351.0 | 1,680 | 20,160 |
+| 100 | traversal | 3.196 | 3.856 | 312.9 | 1,680 | 20,160 |
+
+`Box submissions` is the geometry submission count; raylib batches these into
+GPU draw calls, so it is not an exact GL draw-call count.
+
+Startup/resource figures at 100 rooms (Windows):
+- Glon build 114.431 ms; ingestion 0.021 ms; geometry 0.016 ms; material
+  preparation 84.514 ms; total startup 482.115 ms in that run.
+- Host arrays 15,104 bytes; retained texture memory 2,097,152 bytes.
+- Loader 42,518 cells; managed heap 36,304 cells; GC count 1.
+- Collision query cost measured at 199.5–295.7 ns/query on the two hosts.
+
+Windows benchmark numbers are host-load sensitive; Linux/WSLg with 120 frames
+measured 90.6 FPS stationary and 88.0 FPS traversal for 100 rooms.
+
+### Phase B limits
+
+- Open portals only; no dynamic door/switch/light scaling.
+- No renderer culling or optimisation was added before the measurements above.
+- No per-room textures; existing GCS-7 materials are reused by palette mapping.
+- Windows runtime was executed via interop, not accepted on a physical Windows
+  machine. No push/merge/tag/release.

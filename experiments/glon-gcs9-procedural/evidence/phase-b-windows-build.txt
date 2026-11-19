@@ -1,0 +1,5 @@
+glon_raylib_host.c:2120:20: warning: initializing 'MultiConn *' with an expression of type 'const MultiConn *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 2120 |         MultiConn *c = &m->conn[i];
+      |                    ^   ~~~~~~~~~~~
+1 warning generated.
+packaged /mnt/d/repos/glon-worktrees/glon-gcs9-procedural/experiments/glon-gcs9-procedural/dist/windows

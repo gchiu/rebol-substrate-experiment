@@ -1,1 +1,7 @@
 build/
+host/build/
+host/build-win/
+
+# The Phase B Windows demonstration is a tracked deliverable.
+!dist/
+!dist/**
