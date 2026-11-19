@@ -1,0 +1,2 @@
+ARCH_TEST glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon rooms=7 conns=6 comps=7 objects=43 route=3 hash=db807714427f60a9 repeat=db807714427f60a9 obj_hash=969002eb66d1a36b obj_repeat=969002eb66d1a36b host_bytes=2528 collision_nav=PASS
+ARCH_TEST glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon PASS

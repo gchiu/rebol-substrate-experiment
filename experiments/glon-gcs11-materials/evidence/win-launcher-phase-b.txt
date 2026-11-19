@@ -1,0 +1,6 @@
+Packaged launcher verification (Windows interop)
+launcher command: cmd.exe /c run-gcs11.bat
+expected: interactive loop, terminated by timeout; exit 124 is the timeout
+
+WORLD_START arch=D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon rooms=7 connections=6 components=7 objects=43 build=3.948 ms ingest=0.004 ms geom=0.001 ms material=85.194 ms object_build=7.389 ms object_ingest=0.001 ms host_bytes=2528 loader=45811 heap=34768 gc=2
+WORLD_START arch=D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon rooms=7 connections=6 components=7 objects=43 object_types=10 build=3.948 ingest=0.004 geom=0.001 material=85.194 object_build=7.389 object_ingest=0.001 total=402.539 host_bytes=2528 texture_bytes=2097152 loader=45811 heap=34768 gc=2

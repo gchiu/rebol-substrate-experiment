@@ -191,10 +191,20 @@ typedef struct {
 } WorldComp;
 
 typedef struct {
-    int nrooms, nconn, ncomp;
+    int id, type, room;
+    float x, y, z;
+    int rot;
+    float scale;
+    int material;
+    int flags;
+} WorldObject;
+
+typedef struct {
+    int nrooms, nconn, ncomp, nobj;
     WorldRoom *rooms;
     WorldConn *conns;
     WorldComp *comps;
+    WorldObject *objects;
     int spawn_room;
     float spawn_x, spawn_y, spawn_z;
     int spawn_yaw;
@@ -205,9 +215,12 @@ static int world_mode;
 static int world_glon_ready;
 static SceneConfig world_mat_cfg;
 static double world_build_ms, world_ingest_ms, world_geom_ms, world_material_ms, world_total_ms;
+static double world_object_build_ms, world_object_ingest_ms;
 static size_t world_host_bytes;
 static int world_stat_boxes, world_stat_triangles;
+static int world_stat_object_parts, world_stat_objects;
 static int world_new_surfaces; /* GCS-11 palette has trim/vent materials */
+static int world_objects_enabled = 1;
 static char world_route[256]; /* room IDs along the BFS path */
 static int world_route_len;
 
@@ -2181,7 +2194,7 @@ static void multi_apply(const MultiScene *m) {
 static cell world_collect_block;
 
 static void world_free(void) {
-    free(world.rooms); free(world.conns); free(world.comps);
+    free(world.rooms); free(world.conns); free(world.comps); free(world.objects);
     memset(&world, 0, sizeof world);
     world_host_bytes = 0;
 }
@@ -2357,6 +2370,84 @@ bad_geom:
     fprintf(stderr, "world: invalid geometry/reachability/spawn\n");
     free(w.rooms); free(w.conns); free(w.comps);
     return -1;
+}
+
+#define OBJECT_MAGIC 4711
+#define OBJECT_VERSION 1
+#define OBJECT_HEADER_CELLS 4
+#define OBJECT_CELLS 10
+#define OBJECT_MAX 4096
+
+static int world_ingest_objects(cell block) {
+    int64_t t0 = now_ns();
+    if (r0_tag(block) != T_BLOCK) {
+        fprintf(stderr, "world: object descriptor is not a block\n");
+        return -1;
+    }
+    if (world.nrooms < 1) {
+        fprintf(stderr, "world: objects require ingested architecture\n");
+        return -1;
+    }
+    cell p = r0_untag(block);
+    cell cells = M[p + BLK_COUNT];
+    if (cells < OBJECT_HEADER_CELLS) return -1;
+    cell *d = &M[p + BLK_DATA];
+    int magic = (int)int_val(d[0]);
+    int version = (int)int_val(d[1]);
+    int units = (int)int_val(d[2]);
+    int n = (int)int_val(d[3]);
+    if (magic != OBJECT_MAGIC || version != OBJECT_VERSION || units != 1000 ||
+        n < 0 || n > OBJECT_MAX) {
+        fprintf(stderr, "world: bad object header magic/version/units/count\n");
+        return -1;
+    }
+    if ((size_t)OBJECT_HEADER_CELLS + (size_t)n * OBJECT_CELLS > (size_t)cells) {
+        fprintf(stderr, "world: truncated object descriptor\n");
+        return -1;
+    }
+    WorldObject *objs = (WorldObject *)calloc((size_t)(n ? n : 1), sizeof *objs);
+    if (!objs) return -1;
+
+    int64_t t1 = now_ns();
+    for (int i = 0; i < n; i++) {
+        int base = OBJECT_HEADER_CELLS + i * OBJECT_CELLS;
+        WorldObject *o = &objs[i];
+        o->id = (int)int_val(d[base + 0]);
+        o->type = (int)int_val(d[base + 1]);
+        o->room = (int)int_val(d[base + 2]);
+        o->x = (float)int_val(d[base + 3]) / 1000.0f;
+        o->y = (float)int_val(d[base + 4]) / 1000.0f;
+        o->z = (float)int_val(d[base + 5]) / 1000.0f;
+        o->rot = (int)int_val(d[base + 6]);
+        o->scale = (float)int_val(d[base + 7]) / 100.0f;
+        o->material = (int)int_val(d[base + 8]);
+        o->flags = (int)int_val(d[base + 9]);
+        if (o->id != i || o->type < 0 || o->type > 9 ||
+            o->room < 0 || o->room >= world.nrooms ||
+            (o->rot != 0 && o->rot != 90 && o->rot != 180 && o->rot != 270) ||
+            o->scale < 0.5f || o->scale > 2.0f ||
+            o->material < 0 || o->material > 5 ||
+            o->flags < 0 || o->flags > 3) {
+            fprintf(stderr, "world: invalid object %d\n", i);
+            free(objs);
+            return -1;
+        }
+        WorldRoom *r = &world.rooms[o->room];
+        if (!isfinite(o->x) || !isfinite(o->y) || !isfinite(o->z) ||
+            fabsf(o->x) > r->w * 0.5f || fabsf(o->z) > r->d * 0.5f ||
+            o->y < 0.0f || o->y > r->h) {
+            fprintf(stderr, "world: object %d outside room\n", i);
+            free(objs);
+            return -1;
+        }
+    }
+    free(world.objects);
+    world.objects = objs;
+    world.nobj = n;
+    world_host_bytes += (size_t)n * sizeof(WorldObject);
+    world_object_ingest_ms = (double)(now_ns() - t1) / 1e6;
+    (void)t0;
+    return 0;
 }
 
 static cell world_make_block(cell command) {
@@ -2779,13 +2870,17 @@ static int door_leaf_collision(float x, float z) {
     return 0;
 }
 
+static int world_object_collision(float x, float z);
+
 static int try_move(float dx, float dz) {
     float nx = player.pos.x + dx;
     float nz = player.pos.z + dz;
     if (point_in_walkable(nx, player.pos.z) && !bed_collision(nx, player.pos.z) &&
-        !door_leaf_collision(nx, player.pos.z)) player.pos.x = nx;
+        !door_leaf_collision(nx, player.pos.z) &&
+        !world_object_collision(nx, player.pos.z)) player.pos.x = nx;
     if (point_in_walkable(player.pos.x, nz) && !bed_collision(player.pos.x, nz) &&
-        !door_leaf_collision(player.pos.x, nz)) player.pos.z = nz;
+        !door_leaf_collision(player.pos.x, nz) &&
+        !world_object_collision(player.pos.x, nz)) player.pos.z = nz;
     return 0;
 }
 
@@ -3471,9 +3566,350 @@ static void draw_corridor_surfaces(int ci) {
     }
 }
 
+typedef struct {
+    float w, d, h;
+    float cx, cz;
+} ObjectDef;
+
+#define GCS11_OBJECT_DEFS 10
+
+static const ObjectDef gcs11_object_defs[GCS11_OBJECT_DEFS] = {
+    {1.30f, 0.75f, 1.30f, 0.70f, 0.44f},
+    {1.20f, 0.10f, 0.72f, 0.62f, 0.08f},
+    {0.62f, 0.62f, 1.05f, 0.33f, 0.33f},
+    {1.80f, 0.80f, 0.76f, 0.92f, 0.42f},
+    {1.05f, 2.10f, 0.75f, 0.55f, 1.08f},
+    {0.80f, 0.55f, 1.95f, 0.42f, 0.30f},
+    {0.90f, 0.70f, 0.75f, 0.47f, 0.37f},
+    {0.90f, 2.05f, 0.95f, 0.47f, 1.05f},
+    {1.10f, 0.55f, 1.80f, 0.57f, 0.30f},
+    {1.40f, 0.90f, 1.70f, 0.72f, 0.47f}
+};
+
+enum { OR_BODY = 0, OR_TRIM, OR_ACCENT, OR_PAD, OR_DARK, OR_SCREEN, OR_LIGHT, OR_UI };
+
+typedef struct {
+    int body, trim, accent;
+    Color pad, dark, screen_on, screen_off, light;
+} ObjectFinish;
+
+static const ObjectFinish gcs11_finishes[6] = {
+    {5, 6, 7, {72,82,92,255}, {28,31,35,255}, {104,190,204,255}, {30,42,48,255}, {255,228,170,255}},
+    {0, 6, 5, {58,68,78,255}, {24,28,32,255}, {108,196,212,255}, {26,36,44,255}, {255,236,190,255}},
+    {5, 6, 0, {196,208,208,255}, {36,40,42,255}, {138,216,218,255}, {40,50,52,255}, {255,240,210,255}},
+    {5, 6, 7, {58,62,66,255}, {26,29,32,255}, {216,164,84,255}, {44,36,24,255}, {255,206,120,255}},
+    {7, 6, 3, {58,58,56,255}, {24,26,28,255}, {172,190,116,255}, {34,38,28,255}, {255,220,150,255}},
+    {0, 6, 5, {82,96,110,255}, {26,30,34,255}, {112,210,170,255}, {28,44,38,255}, {255,232,170,255}}
+};
+
+typedef struct {
+    const WorldLightSet *ls;
+    float ox, oy, oz, scale;
+    float c, s;
+    int rot, finish, power, type;
+} ObjCtx;
+
+static Color obj_role_color(const ObjCtx *o, int role) {
+    const ObjectFinish *f = &gcs11_finishes[o->finish];
+    if (role == OR_PAD) return f->pad;
+    if (role == OR_DARK) return f->dark;
+    if (role == OR_SCREEN) return o->power ? f->screen_on : f->screen_off;
+    if (role == OR_LIGHT) return f->light;
+    if (role == OR_UI) return (Color){18,26,30,255};
+    return f->pad;
+}
+
+static void obj_transform(const ObjCtx *o, float lx, float ly, float lz,
+                          float *wx, float *wy, float *wz) {
+    float x = lx * o->scale;
+    float z = lz * o->scale;
+    *wx = o->ox + x * o->c + z * o->s;
+    *wz = o->oz - x * o->s + z * o->c;
+    *wy = o->oy + ly * o->scale;
+}
+
+static void obj_box(ObjCtx *o, float x, float y, float z,
+                    float w, float h, float d, int role) {
+    world_stat_object_parts++;
+    float wx, wy, wz;
+    obj_transform(o, x, y, z, &wx, &wy, &wz);
+    float sw = w * o->scale, sh = h * o->scale, sd = d * o->scale;
+    if (o->rot == 90 || o->rot == 270) {
+        float t = sw; sw = sd; sd = t;
+    }
+    if (role == OR_SCREEN || role == OR_LIGHT || role == OR_UI) {
+        draw_box(wx, wy, wz, sw, sh, sd, obj_role_color(o, role));
+        return;
+    }
+    const ObjectFinish *f = &gcs11_finishes[o->finish];
+    int surface = role == OR_BODY ? f->body : (role == OR_TRIM ? f->trim : f->accent);
+    if (role == OR_PAD || role == OR_DARK)
+        draw_box_lit(o->ls, wx, wy, wz, sw, sh, sd, obj_role_color(o, role), -1);
+    else
+        draw_box_lit(o->ls, wx, wy, wz, sw, sh, sd,
+                     (Color){255,255,255,255}, surface);
+}
+
+static void obj_cyl(ObjCtx *o, float x0, float y0, float z0,
+                    float x1, float y1, float z1, float r, int role) {
+    world_stat_object_parts++;
+    float ax, ay, az, bx, by, bz;
+    obj_transform(o, x0, y0, z0, &ax, &ay, &az);
+    obj_transform(o, x1, y1, z1, &bx, &by, &bz);
+    Color base = obj_role_color(o, role);
+    Color c = base;
+    if (role != OR_SCREEN && role != OR_LIGHT) {
+        unsigned char rgb[3];
+        light_shade(o->ls, ax, ay, az, 0.0f, 1.0f, 0.0f,
+                    base.r, base.g, base.b, rgb);
+        c = (Color){rgb[0], rgb[1], rgb[2], 255};
+    }
+    DrawCylinderEx((Vector3){ax, ay, az}, (Vector3){bx, by, bz},
+                   r * o->scale, r * o->scale, 10, c);
+}
+
+static void obj_sphere(ObjCtx *o, float x, float y, float z, float r, int role) {
+    world_stat_object_parts++;
+    float wx, wy, wz;
+    obj_transform(o, x, y, z, &wx, &wy, &wz);
+    Color base = obj_role_color(o, role);
+    unsigned char rgb[3];
+    light_shade(o->ls, wx, wy, wz, 0.0f, 1.0f, 0.0f,
+                base.r, base.g, base.b, rgb);
+    DrawSphere((Vector3){wx, wy, wz}, r * o->scale,
+               (Color){rgb[0], rgb[1], rgb[2], 255});
+}
+
+static void obj_screen(ObjCtx *o, float x, float y, float z,
+                       float w, float h) {
+    obj_box(o, x, y, z, w, h, 0.08f, OR_DARK);
+    obj_box(o, x, y, z + 0.045f, w - 0.10f, h - 0.10f, 0.02f, OR_SCREEN);
+    if (o->power) {
+        obj_box(o, x, y + 0.10f, z + 0.060f, w - 0.22f, 0.018f, 0.01f, OR_UI);
+        obj_box(o, x, y - 0.01f, z + 0.060f, (w - 0.22f) * 0.62f, 0.014f, 0.01f, OR_UI);
+        obj_box(o, x, y + 0.19f, z + 0.060f, (w - 0.22f) * 0.34f, 0.012f, 0.01f, OR_UI);
+        obj_box(o, x + w * 0.5f - 0.09f, y - h * 0.5f + 0.05f, z + 0.060f,
+                0.022f, 0.022f, 0.01f, OR_LIGHT);
+    }
+}
+
+static void draw_console_parts(ObjCtx *o) {
+    float W = 1.30f, D = 0.75f;
+    obj_box(o, 0, 0.38f, -0.02f, W, 0.72f, D - 0.06f, OR_BODY);
+    obj_box(o, 0, 0.76f, -0.02f, W + 0.06f, 0.06f, D + 0.06f, OR_TRIM);
+    obj_box(o, 0, 0.42f, 0.32f, W - 0.16f, 0.42f, 0.04f, OR_ACCENT);
+    obj_box(o, 0, 1.02f, -0.27f, W - 0.10f, 0.50f, 0.10f, OR_BODY);
+    obj_box(o, 0, 1.10f, -0.20f, W - 0.22f, 0.42f, 0.06f, OR_DARK);
+    obj_box(o, 0, 1.10f, -0.165f, W - 0.32f, 0.34f, 0.02f, OR_SCREEN);
+    obj_box(o, 0, 1.18f, -0.150f, W - 0.50f, 0.018f, 0.01f, OR_UI);
+    obj_box(o, 0, 1.08f, -0.150f, (W - 0.50f) * 0.60f, 0.014f, 0.01f, OR_UI);
+    obj_box(o, 0, 0.99f, -0.150f, (W - 0.50f) * 0.36f, 0.012f, 0.01f, OR_UI);
+    obj_box(o, 0, 0.80f, 0.20f, 0.72f, 0.04f, 0.26f, OR_DARK);
+    obj_box(o, -0.42f, 0.84f, 0.22f, 0.22f, 0.05f, 0.16f, OR_TRIM);
+    obj_box(o, 0, 0.10f, 0.34f, W - 0.20f, 0.12f, 0.04f, OR_ACCENT);
+    obj_box(o, -W * 0.5f + 0.04f, 0.46f, 0, 0.06f, 0.88f, 0.06f, OR_TRIM);
+    obj_box(o, W * 0.5f - 0.04f, 0.46f, 0, 0.06f, 0.88f, 0.06f, OR_TRIM);
+}
+
+static void draw_screen_parts(ObjCtx *o) {
+    float W = 1.20f, H = 0.72f;
+    obj_screen(o, 0, H * 0.5f, 0, W, H);
+    obj_box(o, 0, 0.04f, -0.06f, W + 0.04f, 0.08f, 0.10f, OR_TRIM);
+    obj_box(o, 0, H * 0.5f, -0.06f, 0.30f, 0.30f, 0.08f, OR_TRIM);
+}
+
+static void draw_chair_parts(ObjCtx *o) {
+    obj_box(o, 0, 0.05f, 0, 0.52f, 0.06f, 0.52f, OR_DARK);
+    obj_cyl(o, 0, 0.06f, 0, 0, 0.42f, 0, 0.045f, OR_TRIM);
+    obj_box(o, 0, 0.48f, 0, 0.58f, 0.10f, 0.56f, OR_PAD);
+    obj_box(o, 0, 0.78f, -0.25f, 0.56f, 0.56f, 0.10f, OR_PAD);
+    obj_box(o, -0.30f, 0.64f, -0.02f, 0.06f, 0.06f, 0.42f, OR_TRIM);
+    obj_box(o, 0.30f, 0.64f, -0.02f, 0.06f, 0.06f, 0.42f, OR_TRIM);
+    obj_box(o, 0, 1.07f, -0.25f, 0.30f, 0.08f, 0.08f, OR_TRIM);
+}
+
+static void draw_desk_parts(ObjCtx *o) {
+    float W = 1.80f, D = 0.80f;
+    obj_box(o, 0, 0.72f, 0, W, 0.08f, D, OR_BODY);
+    obj_box(o, -W * 0.5f + 0.05f, 0.36f, 0, 0.06f, 0.68f, D - 0.06f, OR_BODY);
+    obj_box(o, W * 0.5f - 0.05f, 0.36f, 0, 0.06f, 0.68f, D - 0.06f, OR_BODY);
+    obj_box(o, 0, 0.48f, -D * 0.5f + 0.03f, W - 0.20f, 0.40f, 0.05f, OR_BODY);
+    obj_box(o, 0.45f, 0.30f, 0.04f, 0.45f, 0.52f, 0.60f, OR_ACCENT);
+    for (int i = 0; i < 3; i++)
+        obj_box(o, 0.45f, 0.16f + 0.14f * (float)i, 0.345f,
+                0.36f, 0.02f, 0.02f, OR_TRIM);
+    obj_box(o, 0, 0.04f, 0, W - 0.20f, 0.08f, D - 0.10f, OR_DARK);
+    obj_box(o, -W * 0.5f, 0.76f, 0, 0.04f, 0.04f, D, OR_TRIM);
+    obj_box(o, W * 0.5f, 0.76f, 0, 0.04f, 0.04f, D, OR_TRIM);
+}
+
+static void draw_bed_parts(ObjCtx *o) {
+    float W = 1.05f, D = 2.10f;
+    obj_box(o, 0, 0.20f, 0, W, 0.26f, D, OR_BODY);
+    obj_box(o, 0, 0.42f, 0.05f, W - 0.05f, 0.20f, D - 0.12f, OR_PAD);
+    obj_box(o, 0, 0.54f, 0.35f, W - 0.10f, 0.04f, D - 0.90f, OR_ACCENT);
+    obj_box(o, 0, 0.58f, -0.72f, 0.55f, 0.12f, 0.34f, OR_PAD);
+    obj_box(o, 0, 0.72f, -D * 0.5f + 0.05f, W, 0.60f, 0.10f, OR_BODY);
+    obj_box(o, 0, 0.55f, D * 0.5f - 0.05f, W, 0.35f, 0.08f, OR_BODY);
+    obj_box(o, 0, 0.12f, 0.20f, W - 0.30f, 0.16f, 0.60f, OR_DARK);
+    obj_box(o, -W * 0.5f + 0.02f, 0.42f, -0.10f, 0.04f, 0.04f, D - 0.30f, OR_TRIM);
+    obj_box(o, W * 0.5f - 0.02f, 0.42f, -0.10f, 0.04f, 0.04f, D - 0.30f, OR_TRIM);
+}
+
+static void draw_locker_parts(ObjCtx *o) {
+    float W = 0.80f, D = 0.55f, H = 1.95f;
+    obj_box(o, 0, H * 0.5f, 0, W, H, D, OR_BODY);
+    obj_box(o, 0, 0.04f, 0, W, 0.08f, D, OR_DARK);
+    obj_box(o, 0, H * 0.5f + 0.02f, D * 0.5f + 0.02f,
+            W - 0.06f, H - 0.12f, 0.04f, OR_ACCENT);
+    obj_box(o, 0.24f, 1.00f, D * 0.5f + 0.05f, 0.05f, 0.18f, 0.05f, OR_TRIM);
+    obj_box(o, 0, 1.70f, D * 0.5f + 0.045f, W - 0.20f, 0.05f, 0.02f, OR_DARK);
+    for (int i = 0; i < 3; i++)
+        obj_box(o, 0, 1.48f + 0.06f * (float)i, D * 0.5f + 0.045f,
+                W - 0.24f, 0.025f, 0.02f, OR_DARK);
+    obj_box(o, 0, H - 0.02f, 0, W + 0.02f, 0.04f, D + 0.02f, OR_TRIM);
+}
+
+static void draw_crate_parts(ObjCtx *o) {
+    float W = 0.90f, D = 0.70f, H = 0.75f;
+    obj_box(o, 0, H * 0.5f, 0, W, H, D, OR_BODY);
+    for (int sx = -1; sx <= 1; sx += 2)
+        for (int sz = -1; sz <= 1; sz += 2)
+            obj_box(o, (float)sx * (W * 0.5f - 0.04f), H * 0.5f,
+                    (float)sz * (D * 0.5f - 0.04f), 0.08f, H + 0.02f, 0.08f, OR_TRIM);
+    obj_box(o, 0, 0.04f, D * 0.5f + 0.01f, W - 0.10f, 0.08f, 0.03f, OR_TRIM);
+    obj_box(o, 0, H - 0.04f, D * 0.5f + 0.01f, W - 0.10f, 0.08f, 0.03f, OR_TRIM);
+    obj_box(o, 0, H * 0.5f, D * 0.5f + 0.02f, W - 0.22f, 0.03f, 0.01f, OR_DARK);
+    obj_box(o, 0, H * 0.5f, -D * 0.5f - 0.02f, W - 0.22f, 0.03f, 0.01f, OR_DARK);
+    obj_box(o, -0.20f, 0.55f, D * 0.5f + 0.025f, 0.28f, 0.12f, 0.01f, OR_TRIM);
+}
+
+static void draw_medtable_parts(ObjCtx *o) {
+    float W = 0.90f, D = 2.05f;
+    obj_box(o, 0, 0.32f, 0, 0.55f, 0.56f, 1.35f, OR_BODY);
+    obj_box(o, 0, 0.10f, 0, 0.75f, 0.10f, 1.50f, OR_DARK);
+    obj_box(o, 0, 0.68f, 0, W, 0.10f, D, OR_BODY);
+    obj_box(o, 0, 0.80f, 0.02f, W - 0.05f, 0.14f, D - 0.12f, OR_PAD);
+    obj_box(o, 0, 0.90f, -0.70f, 0.60f, 0.07f, 0.34f, OR_PAD);
+    obj_box(o, -0.48f, 0.88f, -0.10f, 0.05f, 0.05f, D - 0.40f, OR_TRIM);
+    obj_box(o, 0.48f, 0.88f, -0.10f, 0.05f, 0.05f, D - 0.40f, OR_TRIM);
+    obj_box(o, 0, 0.42f, 0.58f, 0.50f, 0.22f, 0.55f, OR_ACCENT);
+    obj_cyl(o, 0.42f, 0.00f, -0.95f, 0.42f, 1.75f, -0.95f, 0.025f, OR_TRIM);
+    obj_box(o, 0.42f, 1.75f, -0.95f, 0.22f, 0.04f, 0.04f, OR_TRIM);
+}
+
+static void draw_cabinet_parts(ObjCtx *o) {
+    float W = 1.10f, D = 0.55f, H = 1.80f;
+    obj_box(o, 0, H * 0.5f, 0, W, H, D, OR_BODY);
+    obj_box(o, 0, 0.04f, 0, W, 0.08f, D, OR_DARK);
+    obj_box(o, -W * 0.25f, H * 0.5f, D * 0.5f + 0.02f,
+            W * 0.5f - 0.04f, H - 0.12f, 0.04f, OR_ACCENT);
+    obj_box(o, W * 0.25f, H * 0.5f, D * 0.5f + 0.02f,
+            W * 0.5f - 0.04f, H - 0.12f, 0.04f, OR_ACCENT);
+    obj_box(o, -0.04f, 1.00f, D * 0.5f + 0.06f, 0.05f, 0.20f, 0.05f, OR_TRIM);
+    obj_box(o, 0.04f, 1.00f, D * 0.5f + 0.06f, 0.05f, 0.20f, 0.05f, OR_TRIM);
+    obj_box(o, 0, H - 0.12f, D * 0.5f + 0.035f, W - 0.20f, 0.10f, 0.02f, OR_DARK);
+    obj_box(o, 0, H - 0.30f, D * 0.5f + 0.045f, W - 0.25f, 0.03f, 0.01f, OR_SCREEN);
+    obj_box(o, 0, H - 0.02f, 0, W + 0.02f, 0.04f, D + 0.02f, OR_TRIM);
+}
+
+static void draw_machine_parts(ObjCtx *o) {
+    float W = 1.40f, D = 0.90f, H = 1.40f;
+    obj_box(o, 0, 0.08f, 0, W + 0.10f, 0.16f, D + 0.10f, OR_DARK);
+    obj_box(o, 0, 0.78f, 0, W, H, D, OR_BODY);
+    obj_box(o, 0, 1.55f, -0.05f, W - 0.10f, 0.30f, D - 0.10f, OR_TRIM);
+    for (int i = 0; i < 4; i++)
+        obj_box(o, 0, 0.45f + 0.12f * (float)i, D * 0.5f + 0.015f,
+                W - 0.30f, 0.05f, 0.03f, OR_DARK);
+    obj_box(o, 0.42f, 1.05f, D * 0.5f + 0.03f, 0.38f, 0.28f, 0.04f, OR_DARK);
+    obj_box(o, 0.42f, 1.05f, D * 0.5f + 0.055f, 0.30f, 0.20f, 0.02f, OR_SCREEN);
+    obj_box(o, -0.48f, 1.12f, D * 0.5f + 0.03f, 0.12f, 0.40f, 0.05f, OR_TRIM);
+    obj_cyl(o, -0.45f, 1.70f, -0.30f, -0.45f, 2.10f, -0.30f, 0.06f, OR_TRIM);
+    obj_cyl(o, 0.00f, 1.70f, -0.30f, 0.00f, 2.20f, -0.30f, 0.05f, OR_TRIM);
+    obj_cyl(o, 0.45f, 1.70f, -0.30f, 0.45f, 2.05f, -0.30f, 0.06f, OR_TRIM);
+    obj_cyl(o, -W * 0.5f - 0.12f, 0.35f, 0, -W * 0.5f - 0.12f, 1.35f, 0,
+            0.16f, OR_ACCENT);
+    obj_sphere(o, -W * 0.5f - 0.12f, 1.35f, 0, 0.16f, OR_ACCENT);
+}
+
+static void draw_object_parts(ObjCtx *o) {
+    switch (o->type) {
+    case 0: draw_console_parts(o); break;
+    case 1: draw_screen_parts(o); break;
+    case 2: draw_chair_parts(o); break;
+    case 3: draw_desk_parts(o); break;
+    case 4: draw_bed_parts(o); break;
+    case 5: draw_locker_parts(o); break;
+    case 6: draw_crate_parts(o); break;
+    case 7: draw_medtable_parts(o); break;
+    case 8: draw_cabinet_parts(o); break;
+    case 9: draw_machine_parts(o); break;
+    default: break;
+    }
+}
+
+static void draw_world_objects(void) {
+    for (int i = 0; i < world.nobj; i++) {
+        WorldObject *obj = &world.objects[i];
+        if (obj->room < 0 || obj->room >= world.nrooms) continue;
+        WorldRoom *r = &world.rooms[obj->room];
+        world_set_palette(r->palette);
+        WorldLightSet ls;
+        room_light_set(r, &ls);
+        ObjCtx ctx;
+        ctx.ls = &ls;
+        ctx.ox = r->x + obj->x;
+        ctx.oy = obj->y;
+        ctx.oz = r->z + obj->z;
+        ctx.scale = obj->scale;
+        ctx.rot = obj->rot;
+        ctx.c = cosf((float)obj->rot * DEG2RAD);
+        ctx.s = sinf((float)obj->rot * DEG2RAD);
+        ctx.finish = obj->material;
+        ctx.power = (obj->flags >> 1) & 1;
+        ctx.type = obj->type;
+        world_stat_objects++;
+        draw_object_parts(&ctx);
+    }
+}
+
+static int world_object_collision(float x, float z) {
+    if (!world_mode) return 0;
+    for (int i = 0; i < world.nobj; i++) {
+        WorldObject *o = &world.objects[i];
+        if (o->flags & 1) continue;
+        if (o->type < 0 || o->type > 9) continue;
+        if (o->room < 0 || o->room >= world.nrooms) continue;
+        const ObjectDef *d = &gcs11_object_defs[o->type];
+        WorldRoom *r = &world.rooms[o->room];
+        float cx = r->x + o->x;
+        float cz = r->z + o->z;
+        float hx = d->cx * o->scale;
+        float hz = d->cz * o->scale;
+        if (o->rot == 90 || o->rot == 270) {
+            float t = hx; hx = hz; hz = t;
+        }
+        if (fabsf(x - cx) < hx + PLAYER_RADIUS &&
+            fabsf(z - cz) < hz + PLAYER_RADIUS) return 1;
+    }
+    return 0;
+}
+
+static int gcs11_unique_object_types(void) {
+    int mask = 0;
+    for (int i = 0; i < world.nobj; i++) {
+        int t = world.objects[i].type;
+        if (t >= 0 && t < 32) mask |= 1 << t;
+    }
+    int n = 0;
+    while (mask) { n += mask & 1; mask >>= 1; }
+    return n;
+}
+
 static void draw_world_space(void) {
     for (int i = 0; i < world.nrooms; i++) draw_room_surfaces(i);
     for (int i = 0; i < world.nconn; i++) draw_corridor_surfaces(i);
+    draw_world_objects();
 }
 
 static void draw_switch(int i) {
@@ -4141,12 +4577,14 @@ static int host_test(void) {
 }
 
 static void shot_frame(const char *name, const char *title) {
-    BeginDrawing();
-    ClearBackground((Color){12, 16, 20, 255});
-    Camera3D c = camera_from_player(1280.0f / 720.0f);
-    draw_scene(c);
-    DrawText(title, 28, 28, 24, (Color){220, 230, 235, 255});
-    EndDrawing();
+    for (int pass = 0; pass < 2; pass++) {
+        BeginDrawing();
+        ClearBackground((Color){12, 16, 20, 255});
+        Camera3D c = camera_from_player(1280.0f / 720.0f);
+        draw_scene(c);
+        DrawText(title, 28, 28, 24, (Color){220, 230, 235, 255});
+        EndDrawing();
+    }
     TakeScreenshot(name);
 }
 
@@ -4414,7 +4852,11 @@ static int world_walk_route(void) {
             float step = d > 0.05f ? 0.05f : d;
             float ox = player.pos.x, oz = player.pos.z;
             try_move(dx / d * step, dz / d * step);
-            if (fabsf(player.pos.x - ox) < 1e-6f && fabsf(player.pos.z - oz) < 1e-6f) return 0;
+            if (fabsf(player.pos.x - ox) < 1e-6f && fabsf(player.pos.z - oz) < 1e-6f) {
+                fprintf(stderr, "WORLD route stuck at %.2f,%.2f target %.2f,%.2f\n",
+                        player.pos.x, player.pos.z, pts[p].x, pts[p].z);
+                return 0;
+            }
         }
         if (guard >= 200000) return 0;
     }
@@ -4438,15 +4880,28 @@ static int world_prepare_arch(const char *path) {
         return -1;
     }
     world_new_surfaces = world_mat_cfg.surf_trim >= 0 && world_mat_cfg.surf_vent >= 0;
+    const char *objenv = getenv("GCS11_OBJECTS");
+    world_objects_enabled = !(objenv && objenv[0] == '0');
     cell command = parse_source("[ arch/build-current ]", "architecture build command");
     if (world_build(command) != 0) return -1;
+    world_object_build_ms = world_object_ingest_ms = 0;
+    if (world_objects_enabled) {
+        cell objcmd = parse_source("[ arch/build-objects ]", "object build command");
+        int64_t ob0 = now_ns();
+        cell objblock = world_make_block(objcmd);
+        world_object_build_ms = (double)(now_ns() - ob0) / 1e6;
+        if (objblock == R0_NONE) return -1;
+        if (world_ingest_objects(objblock) != 0) return -1;
+        if (world_collect_block) run_block(world_collect_block, "object collect");
+    }
     int64_t t0 = now_ns();
     if (material_prepare(&world_mat_cfg) != 0) return -1;
     world_material_ms = (double)(now_ns() - t0) / 1e6;
     world_apply();
-    fprintf(stderr, "WORLD_START arch=%s rooms=%d connections=%d components=%d build=%.3f ms ingest=%.3f ms geom=%.3f ms material=%.3f ms host_bytes=%zu loader=%ld heap=%ld gc=%ld\n",
-            path, world.nrooms, world.nconn, world.ncomp, world_build_ms,
-            world_ingest_ms, world_geom_ms, world_material_ms, world_host_bytes,
+    fprintf(stderr, "WORLD_START arch=%s rooms=%d connections=%d components=%d objects=%d build=%.3f ms ingest=%.3f ms geom=%.3f ms material=%.3f ms object_build=%.3f ms object_ingest=%.3f ms host_bytes=%zu loader=%ld heap=%ld gc=%ld\n",
+            path, world.nrooms, world.nconn, world.ncomp, world.nobj, world_build_ms,
+            world_ingest_ms, world_geom_ms, world_material_ms, world_object_build_ms,
+            world_object_ingest_ms, world_host_bytes,
             (long)M[GC_LOADER_HP], r0_s1_heap_high(), r0_s1_gc_count());
     return 0;
 }
@@ -4465,12 +4920,29 @@ static unsigned long long world_hash_block(cell block) {
 
 static int world_arch_test(const char *path) {
     world_load_glon();
+    const char *objenv = getenv("GCS11_OBJECTS");
+    world_objects_enabled = !(objenv && objenv[0] == '0');
     load_file(path);
     cell command = parse_source("[ arch/build-current ]", "architecture test command");
     cell b1 = world_make_block(command);
     if (b1 == R0_NONE) return 1;
     unsigned long long h1 = world_hash_block(b1);
     if (world_ingest(b1) != 0) return 1;
+    int objects = 0;
+    unsigned long long oh1 = 0, oh2 = 0;
+    if (world_objects_enabled) {
+        cell objcmd = parse_source("[ arch/build-objects ]", "object test command");
+        cell ob1 = world_make_block(objcmd);
+        if (ob1 == R0_NONE) return 1;
+        oh1 = world_hash_block(ob1);
+        if (world_ingest_objects(ob1) != 0) return 1;
+        if (world_collect_block) run_block(world_collect_block, "object test collect");
+        cell ob2 = world_make_block(objcmd);
+        if (ob2 == R0_NONE) return 1;
+        oh2 = world_hash_block(ob2);
+        if (world_collect_block) run_block(world_collect_block, "object test collect 2");
+        objects = world.nobj;
+    }
     world_apply();
     int rooms = world.nrooms, conns = world.nconn, comps = world.ncomp;
     int route = world_route_len;
@@ -4481,17 +4953,81 @@ static int world_arch_test(const char *path) {
     unsigned long long h2 = world_hash_block(b2);
     if (world_collect_block) run_block(world_collect_block, "arch test collect 2");
     int ok = 1;
-    for (int i = 0; i < world.nrooms; i++)
-        if (!world_point_in_walkable(world.rooms[i].x, world.rooms[i].z)) ok = 0;
-    for (int i = 0; i < world.nconn; i++)
-        if (!world_point_in_walkable(world.conns[i].x, world.conns[i].z)) ok = 0;
-    if (!world_walk_route()) ok = 0;
-    printf("ARCH_TEST %s rooms=%d conns=%d comps=%d route=%d hash=%016llx repeat=%016llx host_bytes=%zu collision_nav=%s\n",
-           path, rooms, conns, comps, route, h1, h2, bytes, ok ? "PASS" : "FAIL");
-    if (h1 != h2 || !ok) return 1;
+    for (int i = 0; i < world.nrooms; i++) {
+        if (!world_point_in_walkable(world.rooms[i].x, world.rooms[i].z) ||
+            world_object_collision(world.rooms[i].x, world.rooms[i].z)) {
+            fprintf(stderr, "ARCH_TEST room %d at %.1f,%.1f blocked\n",
+                    i, world.rooms[i].x, world.rooms[i].z);
+            ok = 0;
+        }
+    }
+    for (int i = 0; i < world.nconn; i++) {
+        if (!world_point_in_walkable(world.conns[i].x, world.conns[i].z) ||
+            world_object_collision(world.conns[i].x, world.conns[i].z)) {
+            fprintf(stderr, "ARCH_TEST conn %d at %.1f,%.1f blocked\n",
+                    i, world.conns[i].x, world.conns[i].z);
+            ok = 0;
+        }
+    }
+    if (!world_walk_route()) {
+        fprintf(stderr, "ARCH_TEST route blocked\n");
+        ok = 0;
+    }
+    printf("ARCH_TEST %s rooms=%d conns=%d comps=%d objects=%d route=%d hash=%016llx repeat=%016llx obj_hash=%016llx obj_repeat=%016llx host_bytes=%zu collision_nav=%s\n",
+           path, rooms, conns, comps, objects, route, h1, h2, oh1, oh2, bytes, ok ? "PASS" : "FAIL");
+    if (h1 != h2 || (objects && oh1 != oh2) || !ok) return 1;
     world_free();
     printf("ARCH_TEST %s PASS\n", path);
     return 0;
+}
+
+static int world_object_mutate_fails(cell block, int index, cell value) {
+    cell p = r0_untag(block);
+    cell old = M[p + BLK_DATA + index];
+    M[p + BLK_DATA + index] = value;
+    int bad = world_ingest_objects(block);
+    M[p + BLK_DATA + index] = old;
+    if (!bad) {
+        if (world_ingest_objects(block) != 0) {
+            fprintf(stderr, "world: could not restore valid objects\n");
+            exit(2);
+        }
+        return 0;
+    }
+    return 1;
+}
+
+static int world_object_test(const char *path) {
+    world_load_glon();
+    world_objects_enabled = 1;
+    load_file(path);
+    cell command = parse_source("[ arch/build-current ]", "object test architecture");
+    cell ab = world_make_block(command);
+    if (ab == R0_NONE || world_ingest(ab) != 0) return 1;
+    if (world_collect_block) run_block(world_collect_block, "object test arch collect");
+    cell objcmd = parse_source("[ arch/build-objects ]", "object test objects");
+    cell ob = world_make_block(objcmd);
+    if (ob == R0_NONE || world_ingest_objects(ob) != 0) return 1;
+    int n = world.nobj;
+    int types = gcs11_unique_object_types();
+    unsigned long long hash = world_hash_block(ob);
+    size_t bytes = (size_t)n * sizeof(WorldObject);
+    int base = OBJECT_HEADER_CELLS;
+    int bad = 0;
+    if (!world_object_mutate_fails(ob, base + 0, 16 * 99)) { printf("FAIL bad object id accepted\n"); bad++; }
+    if (!world_object_mutate_fails(ob, base + 1, 16 * 99)) { printf("FAIL bad object type accepted\n"); bad++; }
+    if (!world_object_mutate_fails(ob, base + 2, 16 * 99)) { printf("FAIL bad object room accepted\n"); bad++; }
+    if (!world_object_mutate_fails(ob, base + 3, 16 * 9999)) { printf("FAIL bad object x accepted\n"); bad++; }
+    if (!world_object_mutate_fails(ob, base + 6, 16 * 45)) { printf("FAIL bad object rotation accepted\n"); bad++; }
+    if (!world_object_mutate_fails(ob, base + 7, 16 * 10)) { printf("FAIL bad object scale accepted\n"); bad++; }
+    if (!world_object_mutate_fails(ob, base + 8, 16 * 9)) { printf("FAIL bad object material accepted\n"); bad++; }
+    if (!world_object_mutate_fails(ob, base + 9, 16 * 4)) { printf("FAIL bad object flags accepted\n"); bad++; }
+    if (world_collect_block) run_block(world_collect_block, "object test collect");
+    printf("OBJECT_TEST %s objects=%d types=%d object_defs=%d hash=%016llx host_bytes=%zu malformed=%s %s\n",
+           path, n, types, GCS11_OBJECT_DEFS, hash, bytes,
+           bad ? "FAIL" : "PASS", bad ? "FAILED" : "PASSED");
+    world_free();
+    return bad ? 1 : 0;
 }
 
 static int world_interactive(int rows, int cols, int seed, const char *arch) {
@@ -4501,9 +5037,11 @@ static int world_interactive(int rows, int cols, int seed, const char *arch) {
     InitWindow(1280, 720, "Glon GCS-11 spacecraft surfaces");
     if (material_upload_all() != 0) return 2;
     world_total_ms = (double)(now_ns() - t0) / 1e6;
-    printf("WORLD_START arch=%s rooms=%d connections=%d components=%d build=%.3f ingest=%.3f geom=%.3f material=%.3f total=%.3f host_bytes=%zu texture_bytes=%zu loader=%ld heap=%ld gc=%ld\n",
-           arch ? arch : "grid", world.nrooms, world.nconn, world.ncomp, world_build_ms,
-           world_ingest_ms, world_geom_ms, world_material_ms, world_total_ms,
+    printf("WORLD_START arch=%s rooms=%d connections=%d components=%d objects=%d object_types=%d build=%.3f ingest=%.3f geom=%.3f material=%.3f object_build=%.3f object_ingest=%.3f total=%.3f host_bytes=%zu texture_bytes=%zu loader=%ld heap=%ld gc=%ld\n",
+           arch ? arch : "grid", world.nrooms, world.nconn, world.ncomp, world.nobj,
+           gcs11_unique_object_types(), world_build_ms,
+           world_ingest_ms, world_geom_ms, world_material_ms,
+           world_object_build_ms, world_object_ingest_ms, world_total_ms,
            world_host_bytes, world_retained_bytes(), (long)M[GC_LOADER_HP],
            r0_s1_heap_high(), r0_s1_gc_count());
     SetTargetFPS(60);
@@ -4525,6 +5063,7 @@ static int world_interactive(int rows, int cols, int seed, const char *arch) {
                  20, 72, 18, (Color){150,180,190,255});
         EndDrawing();
         world_stat_boxes = world_stat_triangles = 0;
+        world_stat_object_parts = world_stat_objects = 0;
     }
     material_cleanup();
     world_free();
@@ -4546,7 +5085,7 @@ static int world_bench(int rows, int cols, int seed, const char *arch, int frame
     double *ft = (double *)malloc((size_t)frames * sizeof *ft);
     int n = 0;
     double draw_total = 0.0;
-    long boxes_total = 0, tris_total = 0;
+    long boxes_total = 0, tris_total = 0, obj_parts_total = 0, obj_total = 0;
     for (int i = 0; i < frames; i++) {
         if (walk && npts > 1) {
             float t = (float)i / (float)(frames > 1 ? frames - 1 : 1);
@@ -4561,6 +5100,7 @@ static int world_bench(int rows, int cols, int seed, const char *arch, int frame
             player.yaw = (float)spawn_yaw;
         }
         world_stat_boxes = world_stat_triangles = 0;
+        world_stat_object_parts = world_stat_objects = 0;
         int64_t a = now_ns();
         if (glon_update() != 0) break;
         draw_total += 0.0;
@@ -4572,10 +5112,14 @@ static int world_bench(int rows, int cols, int seed, const char *arch, int frame
         int64_t b = now_ns();
         boxes_total += world_stat_boxes;
         tris_total += world_stat_triangles;
+        obj_parts_total += world_stat_object_parts;
+        obj_total += world_stat_objects;
         ft[n++] = (double)(b - a) / 1e6;
         (void)draw_total;
     }
     int rooms = world.nrooms, conns = world.nconn;
+    int objects = world.nobj, object_types = gcs11_unique_object_types();
+    size_t object_host_bytes = (size_t)objects * sizeof(WorldObject);
     size_t host_bytes = world_host_bytes, texture_bytes = world_retained_bytes();
     double bms = world_build_ms, ims = world_ingest_ms, gms = world_geom_ms, mms = world_material_ms, tms = world_total_ms;
     long loader = (long)M[GC_LOADER_HP], heap = r0_s1_heap_high(), gc = r0_s1_gc_count();
@@ -4587,11 +5131,14 @@ static int world_bench(int rows, int cols, int seed, const char *arch, int frame
     }
     double sum = 0; for (int i = 0; i < n; i++) sum += ft[i];
     double p95 = n ? ft[(int)(n * 0.95)] : 0;
-    printf("WORLD_BENCH mode=%s rooms=%d conns=%d n=%d avg=%.3f p95=%.3f fps=%.1f boxes_avg=%.1f triangles_avg=%.1f startup=%.3f build=%.3f ingest=%.3f geom=%.3f material=%.3f host_bytes=%zu texture_bytes=%zu loader=%ld heap=%ld gc=%ld\n",
-           walk ? "traversal" : "stationary", rooms, conns, n,
+    printf("WORLD_BENCH mode=%s rooms=%d conns=%d objects=%d object_defs=%d object_types=%d n=%d avg=%.3f p95=%.3f fps=%.1f boxes_avg=%.1f triangles_avg=%.1f object_parts_avg=%.1f object_instances_avg=%.1f startup=%.3f build=%.3f ingest=%.3f geom=%.3f material=%.3f object_build=%.3f object_ingest=%.3f host_bytes=%zu object_host_bytes=%zu texture_bytes=%zu loader=%ld heap=%ld gc=%ld\n",
+           walk ? "traversal" : "stationary", rooms, conns, objects,
+           GCS11_OBJECT_DEFS, object_types, n,
            n ? sum / n : 0, p95, n && sum > 0 ? 1000.0 * n / sum : 0,
            n ? (double)boxes_total / n : 0, n ? (double)tris_total / n : 0,
-           tms, bms, ims, gms, mms, host_bytes, texture_bytes, loader, heap, gc);
+           n ? (double)obj_parts_total / n : 0, n ? (double)obj_total / n : 0,
+           tms, bms, ims, gms, mms, world_object_build_ms, world_object_ingest_ms,
+           host_bytes, object_host_bytes, texture_bytes, loader, heap, gc);
     free(pts); free(ft);
     return 0;
 }
@@ -4717,8 +5264,6 @@ static int world_shots(const char *arch, const char *dir) {
 
     world_shot_frame("00-bridge.png", "Bridge - off-white panels, recessed seams",
                      bridge, 0.0f, 2.6f, 8.0f, -3.0f);
-    world_shot_frame("00-bridge.png", "Bridge - off-white panels, recessed seams",
-                     bridge, 0.0f, 2.6f, 8.0f, -3.0f);
     world_shot_frame("01-bridge-corner.png", "Bridge - floor, trim and ceiling illumination",
                      bridge, 4.6f, 3.2f, 315.0f, -6.0f);
     world_shot_frame("02-medical.png", "Medical bay - light grey clinical surfaces",
@@ -4737,6 +5282,31 @@ static int world_shots(const char *arch, const char *dir) {
                      bridge, 0.0f, 1.0f, 0.0f, -62.0f);
     world_shot_frame("09-portal.png", "Open portal frame and corridor",
                      bridge, -4.9f, 0.0f, 270.0f, -3.0f);
+
+    if (world.nobj > 0) {
+        world_shot_frame("10-console.png", "Computer console with display screen",
+                         bridge, -2.6f, -0.2f, 0.0f, -8.0f);
+        world_shot_frame("11-bridge-objects.png", "Bridge stations, chairs and desk",
+                         bridge, 0.0f, 3.6f, 0.0f, -6.0f);
+        world_shot_frame("12-medical-objects.png", "Medical examination table and cabinets",
+                         medical, 0.0f, 1.8f, 270.0f, -6.0f);
+        world_shot_frame("13-laboratory-objects.png", "Laboratory desk, console and chair",
+                         lab, 0.0f, 2.0f, 0.0f, -6.0f);
+        world_shot_frame("14-storage-objects.png", "Storage lockers and cargo crates",
+                         world.nrooms > 2 ? 2 : bridge, 0.0f, 0.0f, 0.0f, -5.0f);
+        world_shot_frame("15-cargo-objects.png", "Cargo containers",
+                         world.nrooms > 5 ? 5 : bridge, 0.0f, 1.5f, 0.0f, -10.0f);
+        world_shot_frame("16-crew-objects.png", "Crew beds, desk and locker",
+                         crew, 0.0f, -2.0f, 180.0f, -6.0f);
+        world_shot_frame("17-engineering-objects.png", "Machinery units",
+                         engineering, 0.0f, 1.5f, 0.0f, -6.0f);
+        world_shot_frame("18-screen-close.png", "Wall display screen",
+                         bridge, 4.0f, -2.0f, 0.0f, 0.0f);
+        world_shot_frame("19-machinery-close.png", "Machinery unit close-up",
+                         engineering, -2.7f, -0.8f, 0.0f, -8.0f);
+        world_shot_frame("20-bed.png", "Crew bed",
+                         crew, -3.0f, -0.3f, 0.0f, -10.0f);
+    }
 
     material_cleanup();
     world_free();
@@ -4806,6 +5376,8 @@ int main(int argc, char **argv) {
         return world_interactive(0, 0, 0, argv[2]);
     if (argc > 3 && strcmp(argv[1], "--arch-shot") == 0)
         return world_shots(argv[2], argv[3]);
+    if (argc > 2 && strcmp(argv[1], "--object-test") == 0)
+        return world_object_test(argv[2]);
     if (argc > 2 && strcmp(argv[1], "--arch-test") == 0)
         return world_arch_test(argv[2]);
     if (argc > 2 && strcmp(argv[1], "--arch-bench") == 0) {

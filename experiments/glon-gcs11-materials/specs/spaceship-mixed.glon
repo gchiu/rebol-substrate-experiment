@@ -35,10 +35,11 @@ arch/comps: [
 ]
 
 arch/spawn: [ 0 0 1700 0 0 ]
+arch/objs: []
 
 ;; Two explicit rooms added above; a 2x2 grid annex is generated at runtime.
 arch/annex: [ 2 2 30000 -25000 10000 99 5 3 2 ]
 arch/build-current: func [] [
-    arch/build-mixed arch/rooms arch/conns arch/comps arch/spawn arch/annex
+    arch/build-mixed arch/rooms arch/conns arch/comps arch/spawn arch/annex arch/objs
 ]
 ]

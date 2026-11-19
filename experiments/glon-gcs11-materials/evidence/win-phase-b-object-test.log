@@ -1,0 +1,9 @@
+world: invalid object 0
+world: invalid object 0
+world: invalid object 0
+world: object 0 outside room
+world: invalid object 0
+world: invalid object 0
+world: invalid object 0
+world: invalid object 0
+OBJECT_TEST glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon objects=43 types=10 object_defs=10 hash=969002eb66d1a36b host_bytes=1720 malformed=PASS PASSED

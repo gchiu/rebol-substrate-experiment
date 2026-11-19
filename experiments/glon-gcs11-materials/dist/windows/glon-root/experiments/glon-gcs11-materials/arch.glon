@@ -9,6 +9,13 @@
 ;;   arch/conns: [ [ room_a room_b wall_a wall_b width kind ] ... ]
 ;;   arch/comps: [ [ id type room x y z rotation width init ] ... ]
 ;;   arch/spawn: [ room x y z yaw ]
+;;   arch/objs:  [ [ type room x y z rotation scale material flags ] ... ]
+;;
+;; Object records are emitted as a separate Glon block by arch/build-objects.
+;; The approved architecture descriptor is unchanged; the host ingests the
+;; object block independently.  Object coordinates are local to the room in
+;; millimetres, rotation is 0/90/180/270, scale is percent (100 = default
+;; dimensions) and flags are bit0 no-collision, bit1 screen power.
 ;;
 ;; Names and purposes stay in this authoring specification.  The Phase A
 ;; descriptor carries numeric IDs, geometry, palette and component records; it
@@ -34,6 +41,15 @@ arch/rooms: []
 arch/conns: []
 arch/comps: []
 arch/spawn: [ 0 0 1700 0 0 ]
+
+arch/objs: []
+arch/nobj: 0
+arch/obj-magic: 4711
+arch/obj-version: 1
+arch/obj-units-mm: 1000
+arch/obj-header-cells: 4
+arch/obj-cells: 10
+arch/obj-desc: none
 
 arch/emit-room: func [desc i] [
     row: block-at arch/rooms i
@@ -93,13 +109,50 @@ arch/emit-comps: func [desc i] [
     ] [ none ]
 ]
 
+arch/emit-obj: func [desc i] [
+    row: block-at arch/objs i
+    base: + arch/obj-header-cells * arch/obj-cells i
+    world/bset desc + base 0 i
+    world/bset desc + base 1 block-at row 0
+    world/bset desc + base 2 block-at row 1
+    world/bset desc + base 3 block-at row 2
+    world/bset desc + base 4 block-at row 3
+    world/bset desc + base 5 block-at row 4
+    world/bset desc + base 6 block-at row 5
+    world/bset desc + base 7 block-at row 6
+    world/bset desc + base 8 block-at row 7
+    world/bset desc + base 9 block-at row 8
+]
+
+arch/emit-objs: func [desc i] [
+    either < i arch/nobj [
+        arch/emit-obj desc i
+        arch/emit-objs desc + i 1
+    ] [ none ]
+]
+
+arch/build-objects: func [] [
+    arch/nobj: block-len arch/objs
+    capacity: + arch/obj-header-cells * arch/obj-cells arch/nobj
+    arch/obj-desc: world/new-block capacity
+    world/bset arch/obj-desc 0 arch/obj-magic
+    world/bset arch/obj-desc 1 arch/obj-version
+    world/bset arch/obj-desc 2 arch/obj-units-mm
+    world/bset arch/obj-desc 3 arch/nobj
+    arch/emit-objs arch/obj-desc 0
+    d: arch/obj-desc
+    arch/obj-desc: none
+    d
+]
+
 ;; Build a descriptor from explicit architectural data.  The same generic host
 ;; ingestion and renderer are used as for world/build-grid.
-arch/build-spec: func [rooms conns comps spawn] [
+arch/build-spec: func [rooms conns comps spawn objs] [
     arch/rooms: rooms
     arch/conns: conns
     arch/comps: comps
     arch/spawn: spawn
+    arch/objs: objs
     world/nrooms: block-len rooms
     world/nconn: block-len conns
     world/ncomp: block-len comps
@@ -130,7 +183,7 @@ arch/build-spec: func [rooms conns comps spawn] [
 ;; arch/rooms, arch/conns, arch/comps and arch/spawn in Glon source/data; no C
 ;; rebuild is needed.  The grid recipe remains world/build-grid.
 arch/build-current: func [] [
-    arch/build-spec arch/rooms arch/conns arch/comps arch/spawn
+    arch/build-spec arch/rooms arch/conns arch/comps arch/spawn arch/objs
 ]
 
 ;; Generic record writers used by the mixed explicit+procedural recipe.
@@ -235,11 +288,12 @@ arch/emit-annex-south-rows: func [desc r] [
 
 ;; Mixed recipe: explicit architecture plus a generated grid section joined by
 ;; one explicit portal.  Both sections use the same descriptor and host.
-arch/build-mixed: func [rooms conns comps spawn annex] [
+arch/build-mixed: func [rooms conns comps spawn annex objs] [
     arch/rooms: rooms
     arch/conns: conns
     arch/comps: comps
     arch/spawn: spawn
+    arch/objs: objs
     arch/n0: block-len rooms
     arch/ncomp0: block-len comps
     arch/nconn0: block-len conns

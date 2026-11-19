@@ -1,0 +1,12 @@
+Phase A surface preservation check 2026-11-19T04:11:37Z
+command: GCS11_OBJECTS=0 glon-gcs11 --arch-shot specs/spaceship.glon /tmp/phase-a-check
+IDENTICAL 00-bridge.png
+IDENTICAL 01-bridge-corner.png
+IDENTICAL 02-medical.png
+IDENTICAL 03-laboratory.png
+IDENTICAL 04-engineering.png
+IDENTICAL 05-crew.png
+IDENTICAL 06-access-panel.png
+IDENTICAL 07-ceiling.png
+IDENTICAL 08-floor.png
+IDENTICAL 09-portal.png
