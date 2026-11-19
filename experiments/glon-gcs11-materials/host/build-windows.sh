@@ -52,6 +52,8 @@ cp "$EXP/specs/"*.glon "$DIST/glon-root/experiments/glon-gcs11-materials/specs/"
 mkdir -p "$DIST/glon-root/experiments/glon-gcs11-materials/scenes"
 cp "$EXP/scenes/spacecraft.gcs" \
     "$DIST/glon-root/experiments/glon-gcs11-materials/scenes/spacecraft.gcs"
+mkdir -p "$DIST/glon-root/experiments/glon-gcs11-materials/assets"
+cp -a "$EXP/assets/." "$DIST/glon-root/experiments/glon-gcs11-materials/assets/"
 cp "$HERE/run-gcs11.bat" "$DIST/run-gcs11.bat" 2>/dev/null || true
 cp "$HERE/README-WINDOWS.txt" "$DIST/README-WINDOWS.txt" 2>/dev/null || true
 echo "packaged $DIST"

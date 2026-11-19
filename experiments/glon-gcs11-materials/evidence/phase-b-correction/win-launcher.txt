@@ -1,0 +1,7 @@
+Packaged launcher verification (Windows interop, corrected binary)
+launcher command: cmd.exe /c run-gcs11.bat (no arguments)
+expected: interactive loop, terminated by timeout; exit 124 is the timeout
+
+WORLD_START arch=D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon rooms=7 connections=6 components=7 objects=43 build=3.275 ms ingest=0.005 ms geom=0.002 ms material=56.803 ms object_build=5INFO: Initializing raylib 5.5
+IMPORTED_MODEL path=D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=6.297 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
+WORLD_START arch=D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon rooms=7 connections=6 components=7 objects=43 object_types=11 build=3.275 ingest=0.005 geom=0.002 material=56.803 object_build=5.371 object_ingest=0.001 total=306.210 host_bytes=2528 texture_bytes=2097152 imported_texture_bytes=1048580 imported_load=6.297 loader=45811 heap=34768 gc=2

@@ -1,0 +1,123 @@
+WORLD_START arch=specs/spaceship.glon rooms=7 connections=6 components=7 objects=43 build=5.829 ms ingest=0.002 ms geom=0.001 ms material=75.627 ms object_build=10.924 ms object_ingest=0.001 ms host_bytes=2528 loader=45811 heap=34768 gc=2
+INFO: Initializing raylib 5.5
+INFO: Platform backend: DESKTOP (GLFW)
+INFO: Supported raylib modules:
+INFO:     > rcore:..... loaded (mandatory)
+INFO:     > rlgl:...... loaded (mandatory)
+INFO:     > rshapes:... loaded (optional)
+INFO:     > rtextures:. loaded (optional)
+INFO:     > rtext:..... loaded (optional)
+INFO:     > rmodels:... loaded (optional)
+INFO:     > raudio:.... loaded (optional)
+INFO: DISPLAY: Trying to enable MSAA x4
+Dropped Escape call with ulEscapeCode : 0x03007703
+INFO: DISPLAY: Device initialized successfully
+INFO:     > Display size: 1920 x 1200
+INFO:     > Screen size:  1280 x 720
+INFO:     > Render size:  1280 x 720
+INFO:     > Viewport offsets: 0, 0
+INFO: GLAD: OpenGL extensions loaded successfully
+INFO: GL: Supported extensions count: 181
+INFO: GL: OpenGL device information:
+INFO:     > Vendor:   Microsoft Corporation
+INFO:     > Renderer: D3D12 (AMD Radeon(TM) Graphics)
+INFO:     > Version:  4.2 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4
+INFO:     > GLSL:     4.20
+INFO: GL: VAO extension detected, VAO functions loaded successfully
+INFO: GL: NPOT textures extension detected, full NPOT textures supported
+INFO: GL: DXT compressed textures supported
+INFO: GL: ETC2/EAC compressed textures supported
+INFO: PLATFORM: DESKTOP (GLFW - X11): Initialized successfully
+INFO: TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 1] Default texture loaded successfully
+INFO: SHADER: [ID 1] Vertex shader compiled successfully
+INFO: SHADER: [ID 2] Fragment shader compiled successfully
+INFO: SHADER: [ID 3] Program shader loaded successfully
+INFO: SHADER: [ID 3] Default shader loaded successfully
+INFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+INFO: RLGL: Default OpenGL state initialized successfully
+INFO: TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Default font loaded successfully (224 glyphs)
+INFO: SYSTEM: Working Directory: /mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/evidence/phase-b-correction
+INFO: TEXTURE: [ID 3] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 3] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 4] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 4] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 5] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 5] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 6] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 6] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 7] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 7] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 8] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 8] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 9] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 9] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 10] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 10] Mipmaps generated automatically, total: 9
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+WARNING: VAO: [ID 2] Trying to re-load an already loaded mesh
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb] File loaded successfully
+INFO: MODEL: [/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 1
+INFO:     > Materials count: 1 (+1 default)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/assets/kenney-space-station/Textures/colormap.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
+INFO: TEXTURE: [ID 11] Texture loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+IMPORTED_MODEL path=/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=43.099 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
+RENDER_DIAG gl_vendor=Microsoft Corporation gl_renderer=D3D12 (AMD Radeon(TM) Graphics) gl_version=4.2 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4 depth_bits=0 raylib_near=0.010 raylib_far=1000.000 projection_near=0.050 projection_far=300.000
+OBJECT_RENDER object_uv_repeat=0.450 object_parts=procedural_boxes_cylinders_spheres imported_model=type10
+SURFACE surface=0 tex_id=3 size=256x256 repeat=2.200 bound=yes
+SURFACE surface=1 tex_id=6 size=256x256 repeat=2.000 bound=yes
+SURFACE surface=2 tex_id=7 size=256x256 repeat=2.000 bound=yes
+SURFACE surface=3 tex_id=10 size=256x256 repeat=2.200 bound=yes
+SURFACE surface=4 tex_id=0 size=0x0 repeat=4.000 bound=no
+SURFACE surface=5 tex_id=4 size=256x256 repeat=2.200 bound=yes
+SURFACE surface=6 tex_id=8 size=256x256 repeat=3.000 bound=yes
+SURFACE surface=7 tex_id=9 size=256x256 repeat=1.600 bound=yes
+FINISH finish=0 body_surface=5 trim_surface=6 accent_surface=7
+FINISH finish=1 body_surface=0 trim_surface=6 accent_surface=7
+FINISH finish=2 body_surface=5 trim_surface=6 accent_surface=0
+FINISH finish=3 body_surface=5 trim_surface=6 accent_surface=7
+FINISH finish=4 body_surface=7 trim_surface=6 accent_surface=3
+FINISH finish=5 body_surface=0 trim_surface=6 accent_surface=5
+PROJECTION raylib_default_near=0.010 raylib_default_far=1000.000 applied_near=0.050 applied_far=300.000
+AUDIT type=0 parts=22 coplanar=0
+AUDIT type=1 parts=8 coplanar=0
+AUDIT type=2 parts=13 coplanar=0
+AUDIT type=3 parts=18 coplanar=0
+AUDIT type=4 parts=13 coplanar=0
+AUDIT type=5 parts=9 coplanar=0
+AUDIT type=6 parts=10 coplanar=0
+AUDIT type=7 parts=11 coplanar=0
+AUDIT type=8 parts=9 coplanar=0
+AUDIT_COPLANAR type=9 partA=13 partB=14 axis=x plane=-0.980 area=0.1024 roleA=2 roleB=2 surfA=-1 surfB=-1
+AUDIT_COPLANAR type=9 partA=13 partB=14 axis=x plane=-0.660 area=0.1024 roleA=2 roleB=2 surfA=-1 surfB=-1
+AUDIT_COPLANAR type=9 partA=13 partB=14 axis=y plane=1.510 area=0.1024 roleA=2 roleB=2 surfA=-1 surfB=-1
+AUDIT_COPLANAR type=9 partA=13 partB=14 axis=z plane=-0.160 area=0.1024 roleA=2 roleB=2 surfA=-1 surfB=-1
+AUDIT_COPLANAR type=9 partA=13 partB=14 axis=z plane=0.160 area=0.1024 roleA=2 roleB=2 surfA=-1 surfB=-1
+AUDIT type=9 parts=15 coplanar=5
+AUDIT_SUMMARY procedural_types=10 coplanar_total=5
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/evidence/phase-b-correction/diag-stationary.png] File saved successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/evidence/phase-b-correction/diag-stationary.png] Image exported successfully
+INFO: SYSTEM: [/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/evidence/phase-b-correction/diag-stationary.png] Screenshot taken successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/evidence/phase-b-correction/diag-moved.png] File saved successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/evidence/phase-b-correction/diag-moved.png] Image exported successfully
+INFO: SYSTEM: [/mnt/d/repos/glon-worktrees/glon-gcs11-materials/experiments/glon-gcs11-materials/evidence/phase-b-correction/diag-moved.png] Screenshot taken successfully
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: TEXTURE: [ID 3] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 4] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 5] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 6] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 7] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 8] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 9] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 10] Unloaded texture data from VRAM (GPU)
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)
+INFO: SHADER: [ID 3] Default shader unloaded successfully
+INFO: TEXTURE: [ID 1] Default texture unloaded successfully
+INFO: Window closed successfully

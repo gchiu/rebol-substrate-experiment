@@ -1,0 +1,20 @@
+Kenney Space Station Kit
+========================
+
+Created/distributed by Kenney (www.kenney.nl)
+License: Creative Commons Zero (CC0 1.0)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+You can use this content for personal, educational and commercial purposes.
+Attribution is not required. Supporting Kenney by crediting
+"Kenney" or "www.kenney.nl" is appreciated.
+
+Source copy used by GCS-11:
+https://github.com/shorepine/kenney/tree/3694c6879e487c108f55677be7dd2ca75b07cc3b/3d/space-station
+
+Files retained:
+- computer-system.glb
+- Textures/colormap.png
+
+The colormap texture is shared by the Space Station kit and is reusable by
+future imported models from that kit.

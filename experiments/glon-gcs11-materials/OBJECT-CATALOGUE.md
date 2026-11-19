@@ -12,7 +12,8 @@ generated for objects.
 ```
 
 - `type`: 0 console, 1 screen, 2 chair, 3 desk, 4 bed, 5 locker, 6 crate,
-  7 medical table, 8 equipment cabinet, 9 machinery.
+  7 medical table, 8 equipment cabinet, 9 machinery, 10 imported Kenney
+  `computer-system.glb` console.
 - `room`: room ID.
 - `x,y,z`: local millimetres from the room centre; `y` is the base height.
 - `rotation`: 0/90/180/270 degrees.
@@ -43,14 +44,15 @@ still emits only rooms, connections, components, palette and spawn.
 | 5 science | off-white panel | trim-metal | light panel | blue-grey | green |
 
 Roles: body, trim, accent, pad, dark, screen, light, UI. Textured roles use the
-active palette surfaces; pad/dark are lit flat colours; screen/light/UI are
-unshaded emissive/inset colours.
+active palette surfaces with per-finish tints and a 0.45 m object UV repeat;
+pad/dark are lit flat colours; screen/light/UI are unshaded emissive/inset
+colours. World surfaces keep their approved repeats and white tint.
 
 ## Definitions
 
 ### 0 — Computer console
 
-- 1.30×0.75×1.30 m, collision 0.70×0.44 m; 14 primitive parts.
+- 1.30×0.75×1.30 m, collision 0.70×0.44 m; 22 primitive parts.
 - Base, top, front fascia, rear riser, bezel, powered screen with UI bars,
   keyboard slab, keypad, kick plate and side trim.
 - Screen faces local +z. Chairs sit on the +z side.
@@ -63,12 +65,12 @@ unshaded emissive/inset colours.
 
 ### 2 — Chair
 
-- 0.62×0.62×1.05 m, collision 0.33×0.33 m; 8 parts.
+- 0.62×0.62×1.05 m, collision 0.33×0.33 m; 13 parts.
 - Base plate, pedestal cylinder, seat pad, back pad, two armrests, headrest.
 
 ### 3 — Desk
 
-- 1.80×0.80×0.76 m, collision 0.92×0.42 m; 11 parts.
+- 1.80×0.80×0.76 m, collision 0.92×0.42 m; 18 parts.
 - Top, two side panels, modesty panel, drawer unit with three drawer lines,
   cable tray/plinth and front edge trim.
 - Drawers face local +z.
@@ -105,6 +107,16 @@ unshaded emissive/inset colours.
 ### 9 — Machinery unit
 
 - 1.40×0.90×1.70 m, collision 0.72×0.47 m; 15 parts.
+
+### 10 — Imported Kenney console
+
+- CC0 `computer-system.glb` from the Kenney Space Station Kit; 306 vertices,
+  176 triangles, one shared 512×512 colormap texture.
+- Normalized to 1.30 m width; collision 0.65×0.50 m; same placement record,
+  rotation, scale and tint path as the procedural console.
+- Loaded once by the host and reused by every type-10 instance. See
+  `assets/kenney-space-station/PROVENANCE.md` and
+  `RENDERING-INVESTIGATION.md`.
 - Base, body, top housing, four vent slats, control panel with powered screen,
   lever, three pipes and a side tank with sphere cap.
 

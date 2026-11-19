@@ -17,6 +17,15 @@
 #include "rlgl.h"
 #include "raymath.h"
 #include "oktg_adapter.h"
+#ifdef _WIN32
+#ifndef APIENTRY
+#define APIENTRY __stdcall
+#endif
+#ifndef WINGDIAPI
+#define WINGDIAPI __declspec(dllimport)
+#endif
+#endif
+#include <GL/gl.h>
 
 #include <ctype.h>
 #include <math.h>
@@ -2422,7 +2431,7 @@ static int world_ingest_objects(cell block) {
         o->scale = (float)int_val(d[base + 7]) / 100.0f;
         o->material = (int)int_val(d[base + 8]);
         o->flags = (int)int_val(d[base + 9]);
-        if (o->id != i || o->type < 0 || o->type > 9 ||
+        if (o->id != i || o->type < 0 || o->type > 10 ||
             o->room < 0 || o->room >= world.nrooms ||
             (o->rot != 0 && o->rot != 90 && o->rot != 180 && o->rot != 270) ||
             o->scale < 0.5f || o->scale > 2.0f ||
@@ -3221,20 +3230,23 @@ static void lit_quad(const WorldLightSet *ls,
     rlTexCoord2f(u0, v1); rlColor4ub(c3[0], c3[1], c3[2], 255); rlVertex3f(dx, dy, dz);
 }
 
-static void draw_box_lit(const WorldLightSet *ls, float x, float y, float z,
-                         float w, float h, float d, Color base, int surface) {
+static void draw_box_lit_rep(const WorldLightSet *ls, float x, float y, float z,
+                             float w, float h, float d, Color base, int surface,
+                             float rep_override) {
     world_stat_boxes++;
     world_stat_triangles += 12;
     Texture2D *tex = surface >= 0 ? material_surface_texture(surface) : NULL;
-    float rep = surface >= 0 ? material_surface_repeat(surface) : 2.0f;
+    float rep = rep_override > 0.0f ? rep_override :
+                (surface >= 0 ? material_surface_repeat(surface) : 2.0f);
     if (rep < 0.05f) rep = 0.05f;
     float x0 = x - w * 0.5f, x1 = x + w * 0.5f;
     float y0 = y - h * 0.5f, y1 = y + h * 0.5f;
     float z0 = z - d * 0.5f, z1 = z + d * 0.5f;
     float ux = w / rep, uy = d / rep, uz = h / rep;
-    unsigned char br = tex ? 255 : base.r;
-    unsigned char bg = tex ? 255 : base.g;
-    unsigned char bb = tex ? 255 : base.b;
+    int use_tint = rep_override > 0.0f;
+    unsigned char br = (tex && !use_tint) ? 255 : base.r;
+    unsigned char bg = (tex && !use_tint) ? 255 : base.g;
+    unsigned char bb = (tex && !use_tint) ? 255 : base.b;
     rlSetTexture(tex ? tex->id : 0);
     rlDisableBackfaceCulling();
     rlBegin(RL_QUADS);
@@ -3253,6 +3265,11 @@ static void draw_box_lit(const WorldLightSet *ls, float x, float y, float z,
     rlEnd();
     rlEnableBackfaceCulling();
     rlSetTexture(0);
+}
+
+static void draw_box_lit(const WorldLightSet *ls, float x, float y, float z,
+                         float w, float h, float d, Color base, int surface) {
+    draw_box_lit_rep(ls, x, y, z, w, h, d, base, surface, 0.0f);
 }
 
 static void wall_inward(int wall, float *ix, float *iz) {
@@ -3575,7 +3592,8 @@ typedef struct {
     float cx, cz;
 } ObjectDef;
 
-#define GCS11_OBJECT_DEFS 10
+#define GCS11_OBJECT_DEFS 11
+#define GCS11_OBJECT_UV_REPEAT 0.45f
 
 static const ObjectDef gcs11_object_defs[GCS11_OBJECT_DEFS] = {
     {1.30f, 0.75f, 1.30f, 0.70f, 0.44f},
@@ -3587,7 +3605,8 @@ static const ObjectDef gcs11_object_defs[GCS11_OBJECT_DEFS] = {
     {0.90f, 0.70f, 0.75f, 0.47f, 0.37f},
     {0.90f, 2.05f, 0.95f, 0.47f, 1.05f},
     {1.10f, 0.55f, 1.80f, 0.57f, 0.30f},
-    {1.40f, 0.90f, 1.70f, 0.72f, 0.47f}
+    {1.40f, 0.90f, 1.70f, 0.72f, 0.47f},
+    {1.30f, 1.00f, 0.87f, 0.65f, 0.50f}
 };
 
 enum { OR_BODY = 0, OR_TRIM, OR_ACCENT, OR_PAD, OR_DARK, OR_SCREEN, OR_LIGHT, OR_UI };
@@ -3599,11 +3618,24 @@ typedef struct {
 
 static const ObjectFinish gcs11_finishes[6] = {
     {5, 6, 7, {72,82,92,255}, {28,31,35,255}, {104,190,204,255}, {30,42,48,255}, {255,228,170,255}},
-    {0, 6, 5, {58,68,78,255}, {24,28,32,255}, {108,196,212,255}, {26,36,44,255}, {255,236,190,255}},
+    {0, 6, 7, {58,68,78,255}, {24,28,32,255}, {108,196,212,255}, {26,36,44,255}, {255,236,190,255}},
     {5, 6, 0, {196,208,208,255}, {36,40,42,255}, {138,216,218,255}, {40,50,52,255}, {255,240,210,255}},
     {5, 6, 7, {58,62,66,255}, {26,29,32,255}, {216,164,84,255}, {44,36,24,255}, {255,206,120,255}},
     {7, 6, 3, {58,58,56,255}, {24,26,28,255}, {172,190,116,255}, {34,38,28,255}, {255,220,150,255}},
     {0, 6, 5, {82,96,110,255}, {26,30,34,255}, {112,210,170,255}, {28,44,38,255}, {255,232,170,255}}
+};
+
+static const Color gcs11_body_tint[6] = {
+    {235,238,240,255}, {228,238,248,255}, {238,246,244,255},
+    {228,230,232,255}, {220,215,205,255}, {228,242,235,255}
+};
+static const Color gcs11_trim_tint[6] = {
+    {220,226,230,255}, {220,226,230,255}, {220,226,230,255},
+    {220,226,230,255}, {220,226,230,255}, {220,226,230,255}
+};
+static const Color gcs11_accent_tint[6] = {
+    {210,216,220,255}, {210,220,230,255}, {225,235,235,255},
+    {205,208,210,255}, {200,195,185,255}, {215,230,222,255}
 };
 
 typedef struct {
@@ -3612,6 +3644,77 @@ typedef struct {
     float c, s;
     int rot, finish, power, type;
 } ObjCtx;
+
+typedef struct {
+    int kind, role, surface;
+    float minx, maxx, miny, maxy, minz, maxz;
+} ObjAuditPart;
+
+#define OBJ_AUDIT_MAX 64
+static ObjAuditPart obj_audit_parts[OBJ_AUDIT_MAX];
+static int obj_audit_count;
+static int obj_audit_enabled;
+static int obj_audit_dry;
+static int obj_audit_total_coplanar;
+
+static void obj_audit_record(int kind, int role, int surface,
+                             float minx, float maxx, float miny, float maxy,
+                             float minz, float maxz) {
+    if (obj_audit_count >= OBJ_AUDIT_MAX) return;
+    ObjAuditPart *p = &obj_audit_parts[obj_audit_count++];
+    p->kind = kind;
+    p->role = role;
+    p->surface = surface;
+    p->minx = minx; p->maxx = maxx;
+    p->miny = miny; p->maxy = maxy;
+    p->minz = minz; p->maxz = maxz;
+}
+
+static float obj_overlap(float a0, float a1, float b0, float b1) {
+    float lo = a0 > b0 ? a0 : b0;
+    float hi = a1 < b1 ? a1 : b1;
+    return hi > lo ? hi - lo : 0.0f;
+}
+
+static void object_audit_report(int type) {
+    int hits = 0;
+    for (int i = 0; i < obj_audit_count; i++) {
+        for (int j = i + 1; j < obj_audit_count; j++) {
+            ObjAuditPart *a = &obj_audit_parts[i];
+            ObjAuditPart *b = &obj_audit_parts[j];
+            float amin[3] = {a->minx, a->miny, a->minz};
+            float amax[3] = {a->maxx, a->maxy, a->maxz};
+            float bmin[3] = {b->minx, b->miny, b->minz};
+            float bmax[3] = {b->maxx, b->maxy, b->maxz};
+            for (int axis = 0; axis < 3; axis++) {
+                int o1 = (axis + 1) % 3;
+                int o2 = (axis + 2) % 3;
+                float pa[2] = {amin[axis], amax[axis]};
+                float pb[2] = {bmin[axis], bmax[axis]};
+                for (int pi = 0; pi < 2; pi++) {
+                    for (int pj = 0; pj < 2; pj++) {
+                        if (fabsf(pa[pi] - pb[pj]) > 0.0005f) continue;
+                        float oa = obj_overlap(amin[o1], amax[o1], bmin[o1], bmax[o1]);
+                        float ob = obj_overlap(amin[o2], amax[o2], bmin[o2], bmax[o2]);
+                        float area = oa * ob;
+                        if (area < 0.0025f) continue;
+                        if (area > 0.05f || a->role != b->role ||
+                            a->surface != b->surface) {
+                            if (hits < 20)
+                                printf("AUDIT_COPLANAR type=%d partA=%d partB=%d axis=%c plane=%.3f area=%.4f roleA=%d roleB=%d surfA=%d surfB=%d\n",
+                                       type, i, j, axis == 0 ? 'x' : (axis == 1 ? 'y' : 'z'),
+                                       pa[pi], area, a->role, b->role,
+                                       a->surface, b->surface);
+                            hits++;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    obj_audit_total_coplanar += hits;
+    printf("AUDIT type=%d parts=%d coplanar=%d\n", type, obj_audit_count, hits);
+}
 
 static Color obj_role_color(const ObjCtx *o, int role) {
     const ObjectFinish *f = &gcs11_finishes[o->finish];
@@ -3634,32 +3737,52 @@ static void obj_transform(const ObjCtx *o, float lx, float ly, float lz,
 
 static void obj_box(ObjCtx *o, float x, float y, float z,
                     float w, float h, float d, int role) {
-    world_stat_object_parts++;
     float wx, wy, wz;
     obj_transform(o, x, y, z, &wx, &wy, &wz);
     float sw = w * o->scale, sh = h * o->scale, sd = d * o->scale;
     if (o->rot == 90 || o->rot == 270) {
         float t = sw; sw = sd; sd = t;
     }
+    int surface = -1;
+    if (role != OR_SCREEN && role != OR_LIGHT && role != OR_UI) {
+        const ObjectFinish *f = &gcs11_finishes[o->finish];
+        surface = role == OR_BODY ? f->body :
+                  (role == OR_TRIM ? f->trim : f->accent);
+    }
+    if (obj_audit_enabled)
+        obj_audit_record(0, role, surface, wx - sw * 0.5f, wx + sw * 0.5f,
+                         wy - sh * 0.5f, wy + sh * 0.5f,
+                         wz - sd * 0.5f, wz + sd * 0.5f);
+    if (obj_audit_dry) return;
+    world_stat_object_parts++;
     if (role == OR_SCREEN || role == OR_LIGHT || role == OR_UI) {
         draw_box(wx, wy, wz, sw, sh, sd, obj_role_color(o, role));
         return;
     }
-    const ObjectFinish *f = &gcs11_finishes[o->finish];
-    int surface = role == OR_BODY ? f->body : (role == OR_TRIM ? f->trim : f->accent);
-    if (role == OR_PAD || role == OR_DARK)
+    if (role == OR_PAD || role == OR_DARK) {
         draw_box_lit(o->ls, wx, wy, wz, sw, sh, sd, obj_role_color(o, role), -1);
-    else
-        draw_box_lit(o->ls, wx, wy, wz, sw, sh, sd,
-                     (Color){255,255,255,255}, surface);
+        return;
+    }
+    Color tint = role == OR_BODY ? gcs11_body_tint[o->finish] :
+                 (role == OR_TRIM ? gcs11_trim_tint[o->finish] :
+                  gcs11_accent_tint[o->finish]);
+    draw_box_lit_rep(o->ls, wx, wy, wz, sw, sh, sd, tint, surface,
+                     GCS11_OBJECT_UV_REPEAT);
 }
 
 static void obj_cyl(ObjCtx *o, float x0, float y0, float z0,
                     float x1, float y1, float z1, float r, int role) {
-    world_stat_object_parts++;
     float ax, ay, az, bx, by, bz;
     obj_transform(o, x0, y0, z0, &ax, &ay, &az);
     obj_transform(o, x1, y1, z1, &bx, &by, &bz);
+    float rr = r * o->scale;
+    if (obj_audit_enabled)
+        obj_audit_record(1, role, -1,
+                         (ax < bx ? ax : bx) - rr, (ax > bx ? ax : bx) + rr,
+                         (ay < by ? ay : by) - rr, (ay > by ? ay : by) + rr,
+                         (az < bz ? az : bz) - rr, (az > bz ? az : bz) + rr);
+    if (obj_audit_dry) return;
+    world_stat_object_parts++;
     Color base = obj_role_color(o, role);
     Color c = base;
     if (role != OR_SCREEN && role != OR_LIGHT) {
@@ -3673,9 +3796,14 @@ static void obj_cyl(ObjCtx *o, float x0, float y0, float z0,
 }
 
 static void obj_sphere(ObjCtx *o, float x, float y, float z, float r, int role) {
-    world_stat_object_parts++;
     float wx, wy, wz;
     obj_transform(o, x, y, z, &wx, &wy, &wz);
+    float rr = r * o->scale;
+    if (obj_audit_enabled)
+        obj_audit_record(2, role, -1, wx - rr, wx + rr, wy - rr, wy + rr,
+                         wz - rr, wz + rr);
+    if (obj_audit_dry) return;
+    world_stat_object_parts++;
     Color base = obj_role_color(o, role);
     unsigned char rgb[3];
     light_shade(o->ls, wx, wy, wz, 0.0f, 1.0f, 0.0f,
@@ -3689,42 +3817,56 @@ static void obj_screen(ObjCtx *o, float x, float y, float z,
     obj_box(o, x, y, z, w, h, 0.08f, OR_DARK);
     obj_box(o, x, y, z + 0.045f, w - 0.10f, h - 0.10f, 0.02f, OR_SCREEN);
     if (o->power) {
-        obj_box(o, x, y + 0.10f, z + 0.060f, w - 0.22f, 0.018f, 0.01f, OR_UI);
-        obj_box(o, x, y - 0.01f, z + 0.060f, (w - 0.22f) * 0.62f, 0.014f, 0.01f, OR_UI);
-        obj_box(o, x, y + 0.19f, z + 0.060f, (w - 0.22f) * 0.34f, 0.012f, 0.01f, OR_UI);
-        obj_box(o, x + w * 0.5f - 0.09f, y - h * 0.5f + 0.05f, z + 0.060f,
-                0.022f, 0.022f, 0.01f, OR_LIGHT);
+        obj_box(o, x, y + 0.10f, z + 0.064f, w - 0.22f, 0.018f, 0.008f, OR_UI);
+        obj_box(o, x, y - 0.01f, z + 0.064f, (w - 0.22f) * 0.62f, 0.014f, 0.008f, OR_UI);
+        obj_box(o, x, y + 0.19f, z + 0.064f, (w - 0.22f) * 0.34f, 0.012f, 0.008f, OR_UI);
+        obj_box(o, x + w * 0.5f - 0.09f, y - h * 0.5f + 0.05f, z + 0.064f,
+                0.022f, 0.022f, 0.008f, OR_LIGHT);
     }
 }
 
 static void draw_console_parts(ObjCtx *o) {
     float W = 1.30f, D = 0.75f;
-    obj_box(o, 0, 0.38f, -0.02f, W, 0.72f, D - 0.06f, OR_BODY);
+    obj_box(o, 0, 0.38f, -0.02f, W, 0.76f, D - 0.06f, OR_BODY);
     obj_box(o, 0, 0.76f, -0.02f, W + 0.06f, 0.06f, D + 0.06f, OR_TRIM);
     obj_box(o, 0, 0.42f, 0.32f, W - 0.16f, 0.42f, 0.04f, OR_ACCENT);
     obj_box(o, 0, 1.02f, -0.27f, W - 0.10f, 0.50f, 0.10f, OR_BODY);
     obj_box(o, 0, 1.10f, -0.20f, W - 0.22f, 0.42f, 0.06f, OR_DARK);
     obj_box(o, 0, 1.10f, -0.165f, W - 0.32f, 0.34f, 0.02f, OR_SCREEN);
-    obj_box(o, 0, 1.18f, -0.150f, W - 0.50f, 0.018f, 0.01f, OR_UI);
-    obj_box(o, 0, 1.08f, -0.150f, (W - 0.50f) * 0.60f, 0.014f, 0.01f, OR_UI);
-    obj_box(o, 0, 0.99f, -0.150f, (W - 0.50f) * 0.36f, 0.012f, 0.01f, OR_UI);
+    obj_box(o, 0, 1.18f, -0.147f, W - 0.50f, 0.018f, 0.008f, OR_UI);
+    obj_box(o, 0, 1.08f, -0.147f, (W - 0.50f) * 0.60f, 0.014f, 0.008f, OR_UI);
+    obj_box(o, 0, 0.99f, -0.147f, (W - 0.50f) * 0.36f, 0.012f, 0.008f, OR_UI);
     obj_box(o, 0, 0.80f, 0.20f, 0.72f, 0.04f, 0.26f, OR_DARK);
     obj_box(o, -0.42f, 0.84f, 0.22f, 0.22f, 0.05f, 0.16f, OR_TRIM);
     obj_box(o, 0, 0.10f, 0.34f, W - 0.20f, 0.12f, 0.04f, OR_ACCENT);
-    obj_box(o, -W * 0.5f + 0.04f, 0.46f, 0, 0.06f, 0.88f, 0.06f, OR_TRIM);
-    obj_box(o, W * 0.5f - 0.04f, 0.46f, 0, 0.06f, 0.88f, 0.06f, OR_TRIM);
+    obj_box(o, 0, 1.35f, -0.24f, W - 0.16f, 0.06f, 0.26f, OR_TRIM);
+    obj_box(o, -W * 0.5f + 0.11f, 1.05f, -0.20f, 0.06f, 0.50f, 0.08f, OR_TRIM);
+    obj_box(o, W * 0.5f - 0.11f, 1.05f, -0.20f, 0.06f, 0.50f, 0.08f, OR_TRIM);
+    for (int i = 0; i < 3; i++)
+        obj_box(o, 0, 0.24f + 0.07f * (float)i, 0.345f,
+                0.50f, 0.025f, 0.020f, OR_DARK);
+    obj_box(o, 0, 0.20f, -D * 0.5f - 0.035f, W - 0.24f, 0.10f, 0.06f, OR_DARK);
+    obj_box(o, -W * 0.5f + 0.01f, 0.46f, 0, 0.06f, 0.88f, 0.06f, OR_TRIM);
+    obj_box(o, W * 0.5f - 0.01f, 0.46f, 0, 0.06f, 0.88f, 0.06f, OR_TRIM);
+    obj_box(o, W * 0.5f - 0.14f, 0.82f, 0.34f, 0.04f, 0.02f, 0.012f, OR_LIGHT);
 }
 
 static void draw_screen_parts(ObjCtx *o) {
     float W = 1.20f, H = 0.72f;
     obj_screen(o, 0, H * 0.5f, 0, W, H);
-    obj_box(o, 0, 0.04f, -0.06f, W + 0.04f, 0.08f, 0.10f, OR_TRIM);
+    obj_box(o, 0, 0.06f, -0.06f, W + 0.04f, 0.10f, 0.10f, OR_TRIM);
     obj_box(o, 0, H * 0.5f, -0.06f, 0.30f, 0.30f, 0.08f, OR_TRIM);
 }
 
 static void draw_chair_parts(ObjCtx *o) {
-    obj_box(o, 0, 0.05f, 0, 0.52f, 0.06f, 0.52f, OR_DARK);
-    obj_cyl(o, 0, 0.06f, 0, 0, 0.42f, 0, 0.045f, OR_TRIM);
+    obj_cyl(o, 0, 0.04f, 0, 0, 0.10f, 0, 0.070f, OR_DARK);
+    obj_box(o, 0, 0.06f, 0, 0.50f, 0.04f, 0.06f, OR_TRIM);
+    obj_box(o, 0, 0.06f, 0, 0.06f, 0.04f, 0.50f, OR_TRIM);
+    obj_sphere(o, -0.24f, 0.035f, 0.00f, 0.035f, OR_DARK);
+    obj_sphere(o, 0.24f, 0.035f, 0.00f, 0.035f, OR_DARK);
+    obj_sphere(o, 0.00f, 0.035f, -0.24f, 0.035f, OR_DARK);
+    obj_sphere(o, 0.00f, 0.035f, 0.24f, 0.035f, OR_DARK);
+    obj_cyl(o, 0, 0.08f, 0, 0, 0.42f, 0, 0.045f, OR_TRIM);
     obj_box(o, 0, 0.48f, 0, 0.58f, 0.10f, 0.56f, OR_PAD);
     obj_box(o, 0, 0.78f, -0.25f, 0.56f, 0.56f, 0.10f, OR_PAD);
     obj_box(o, -0.30f, 0.64f, -0.02f, 0.06f, 0.06f, 0.42f, OR_TRIM);
@@ -3735,14 +3877,23 @@ static void draw_chair_parts(ObjCtx *o) {
 static void draw_desk_parts(ObjCtx *o) {
     float W = 1.80f, D = 0.80f;
     obj_box(o, 0, 0.72f, 0, W, 0.08f, D, OR_BODY);
-    obj_box(o, -W * 0.5f + 0.05f, 0.36f, 0, 0.06f, 0.68f, D - 0.06f, OR_BODY);
-    obj_box(o, W * 0.5f - 0.05f, 0.36f, 0, 0.06f, 0.68f, D - 0.06f, OR_BODY);
-    obj_box(o, 0, 0.48f, -D * 0.5f + 0.03f, W - 0.20f, 0.40f, 0.05f, OR_BODY);
+    obj_box(o, -W * 0.5f + 0.05f, 0.36f, 0, 0.06f, 0.72f, D - 0.06f, OR_BODY);
+    obj_box(o, W * 0.5f - 0.05f, 0.36f, 0, 0.06f, 0.72f, D - 0.06f, OR_BODY);
+    obj_box(o, 0, 0.47f, -D * 0.5f + 0.03f, W - 0.20f, 0.38f, 0.05f, OR_BODY);
     obj_box(o, 0.45f, 0.30f, 0.04f, 0.45f, 0.52f, 0.60f, OR_ACCENT);
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < 3; i++) {
         obj_box(o, 0.45f, 0.16f + 0.14f * (float)i, 0.345f,
                 0.36f, 0.02f, 0.02f, OR_TRIM);
+        obj_box(o, 0.45f, 0.19f + 0.14f * (float)i, 0.372f,
+                0.18f, 0.018f, 0.018f, OR_TRIM);
+    }
     obj_box(o, 0, 0.04f, 0, W - 0.20f, 0.08f, D - 0.10f, OR_DARK);
+    obj_box(o, -0.40f, 0.767f, -0.20f, 0.12f, 0.010f, 0.10f, OR_DARK);
+    obj_box(o, 0, 0.95f, -D * 0.5f + 0.12f, W - 0.30f, 0.05f, 0.20f, OR_BODY);
+    obj_box(o, -W * 0.5f + 0.25f, 0.82f, -D * 0.5f + 0.12f,
+            0.05f, 0.30f, 0.05f, OR_TRIM);
+    obj_box(o, W * 0.5f - 0.25f, 0.82f, -D * 0.5f + 0.12f,
+            0.05f, 0.30f, 0.05f, OR_TRIM);
     obj_box(o, -W * 0.5f, 0.76f, 0, 0.04f, 0.04f, D, OR_TRIM);
     obj_box(o, W * 0.5f, 0.76f, 0, 0.04f, 0.04f, D, OR_TRIM);
 }
@@ -3750,11 +3901,15 @@ static void draw_desk_parts(ObjCtx *o) {
 static void draw_bed_parts(ObjCtx *o) {
     float W = 1.05f, D = 2.10f;
     obj_box(o, 0, 0.20f, 0, W, 0.26f, D, OR_BODY);
+    for (int sx = -1; sx <= 1; sx += 2)
+        for (int sz = -1; sz <= 1; sz += 2)
+            obj_box(o, (float)sx * (W * 0.5f - 0.08f), 0.10f,
+                    (float)sz * (D * 0.5f - 0.12f), 0.06f, 0.20f, 0.06f, OR_TRIM);
     obj_box(o, 0, 0.42f, 0.05f, W - 0.05f, 0.20f, D - 0.12f, OR_PAD);
-    obj_box(o, 0, 0.54f, 0.35f, W - 0.10f, 0.04f, D - 0.90f, OR_ACCENT);
-    obj_box(o, 0, 0.58f, -0.72f, 0.55f, 0.12f, 0.34f, OR_PAD);
+    obj_box(o, 0, 0.535f, 0.35f, W - 0.10f, 0.05f, D - 0.90f, OR_ACCENT);
+    obj_box(o, 0, 0.575f, -0.72f, 0.55f, 0.13f, 0.34f, OR_PAD);
     obj_box(o, 0, 0.72f, -D * 0.5f + 0.05f, W, 0.60f, 0.10f, OR_BODY);
-    obj_box(o, 0, 0.55f, D * 0.5f - 0.05f, W, 0.35f, 0.08f, OR_BODY);
+    obj_box(o, 0, 0.55f, D * 0.5f - 0.035f, W, 0.35f, 0.08f, OR_BODY);
     obj_box(o, 0, 0.12f, 0.20f, W - 0.30f, 0.16f, 0.60f, OR_DARK);
     obj_box(o, -W * 0.5f + 0.02f, 0.42f, -0.10f, 0.04f, 0.04f, D - 0.30f, OR_TRIM);
     obj_box(o, W * 0.5f - 0.02f, 0.42f, -0.10f, 0.04f, 0.04f, D - 0.30f, OR_TRIM);
@@ -3762,16 +3917,16 @@ static void draw_bed_parts(ObjCtx *o) {
 
 static void draw_locker_parts(ObjCtx *o) {
     float W = 0.80f, D = 0.55f, H = 1.95f;
-    obj_box(o, 0, H * 0.5f, 0, W, H, D, OR_BODY);
-    obj_box(o, 0, 0.04f, 0, W, 0.08f, D, OR_DARK);
-    obj_box(o, 0, H * 0.5f + 0.02f, D * 0.5f + 0.02f,
-            W - 0.06f, H - 0.12f, 0.04f, OR_ACCENT);
+    obj_box(o, 0, (H + 0.07f) * 0.5f, 0, W, H - 0.07f, D, OR_BODY);
+    obj_box(o, 0, 0.04f, 0, W + 0.04f, 0.08f, D + 0.04f, OR_DARK);
+    obj_box(o, 0, 0.99f, D * 0.5f + 0.025f,
+            W - 0.06f, 1.84f, 0.04f, OR_ACCENT);
     obj_box(o, 0.24f, 1.00f, D * 0.5f + 0.05f, 0.05f, 0.18f, 0.05f, OR_TRIM);
     obj_box(o, 0, 1.70f, D * 0.5f + 0.045f, W - 0.20f, 0.05f, 0.02f, OR_DARK);
     for (int i = 0; i < 3; i++)
         obj_box(o, 0, 1.48f + 0.06f * (float)i, D * 0.5f + 0.045f,
                 W - 0.24f, 0.025f, 0.02f, OR_DARK);
-    obj_box(o, 0, H - 0.02f, 0, W + 0.02f, 0.04f, D + 0.02f, OR_TRIM);
+    obj_box(o, 0, H - 0.01f, 0, W + 0.02f, 0.04f, D + 0.02f, OR_TRIM);
 }
 
 static void draw_crate_parts(ObjCtx *o) {
@@ -3780,9 +3935,9 @@ static void draw_crate_parts(ObjCtx *o) {
     for (int sx = -1; sx <= 1; sx += 2)
         for (int sz = -1; sz <= 1; sz += 2)
             obj_box(o, (float)sx * (W * 0.5f - 0.04f), H * 0.5f,
-                    (float)sz * (D * 0.5f - 0.04f), 0.08f, H + 0.02f, 0.08f, OR_TRIM);
-    obj_box(o, 0, 0.04f, D * 0.5f + 0.01f, W - 0.10f, 0.08f, 0.03f, OR_TRIM);
-    obj_box(o, 0, H - 0.04f, D * 0.5f + 0.01f, W - 0.10f, 0.08f, 0.03f, OR_TRIM);
+                    (float)sz * (D * 0.5f - 0.04f), 0.09f, H + 0.02f, 0.09f, OR_TRIM);
+    obj_box(o, 0, 0.05f, D * 0.5f + 0.01f, W - 0.10f, 0.08f, 0.03f, OR_TRIM);
+    obj_box(o, 0, H - 0.05f, D * 0.5f + 0.01f, W - 0.10f, 0.08f, 0.03f, OR_TRIM);
     obj_box(o, 0, H * 0.5f, D * 0.5f + 0.02f, W - 0.22f, 0.03f, 0.01f, OR_DARK);
     obj_box(o, 0, H * 0.5f, -D * 0.5f - 0.02f, W - 0.22f, 0.03f, 0.01f, OR_DARK);
     obj_box(o, -0.20f, 0.55f, D * 0.5f + 0.025f, 0.28f, 0.12f, 0.01f, OR_TRIM);
@@ -3790,50 +3945,183 @@ static void draw_crate_parts(ObjCtx *o) {
 
 static void draw_medtable_parts(ObjCtx *o) {
     float W = 0.90f, D = 2.05f;
-    obj_box(o, 0, 0.32f, 0, 0.55f, 0.56f, 1.35f, OR_BODY);
-    obj_box(o, 0, 0.10f, 0, 0.75f, 0.10f, 1.50f, OR_DARK);
+    obj_box(o, 0, 0.35f, 0, 0.55f, 0.66f, 1.35f, OR_BODY);
+    obj_box(o, 0, 0.05f, 0, 0.75f, 0.10f, 1.50f, OR_DARK);
     obj_box(o, 0, 0.68f, 0, W, 0.10f, D, OR_BODY);
-    obj_box(o, 0, 0.80f, 0.02f, W - 0.05f, 0.14f, D - 0.12f, OR_PAD);
+    obj_box(o, 0, 0.81f, 0.02f, W - 0.05f, 0.12f, D - 0.12f, OR_PAD);
     obj_box(o, 0, 0.90f, -0.70f, 0.60f, 0.07f, 0.34f, OR_PAD);
     obj_box(o, -0.48f, 0.88f, -0.10f, 0.05f, 0.05f, D - 0.40f, OR_TRIM);
     obj_box(o, 0.48f, 0.88f, -0.10f, 0.05f, 0.05f, D - 0.40f, OR_TRIM);
     obj_box(o, 0, 0.42f, 0.58f, 0.50f, 0.22f, 0.55f, OR_ACCENT);
+    obj_box(o, 0.30f, 0.65f, 0.55f, 0.25f, 0.18f, 0.04f, OR_ACCENT);
     obj_cyl(o, 0.42f, 0.00f, -0.95f, 0.42f, 1.75f, -0.95f, 0.025f, OR_TRIM);
     obj_box(o, 0.42f, 1.75f, -0.95f, 0.22f, 0.04f, 0.04f, OR_TRIM);
 }
 
 static void draw_cabinet_parts(ObjCtx *o) {
     float W = 1.10f, D = 0.55f, H = 1.80f;
-    obj_box(o, 0, H * 0.5f, 0, W, H, D, OR_BODY);
-    obj_box(o, 0, 0.04f, 0, W, 0.08f, D, OR_DARK);
-    obj_box(o, -W * 0.25f, H * 0.5f, D * 0.5f + 0.02f,
-            W * 0.5f - 0.04f, H - 0.12f, 0.04f, OR_ACCENT);
-    obj_box(o, W * 0.25f, H * 0.5f, D * 0.5f + 0.02f,
-            W * 0.5f - 0.04f, H - 0.12f, 0.04f, OR_ACCENT);
+    obj_box(o, 0, (H + 0.07f) * 0.5f, 0, W, H - 0.07f, D, OR_BODY);
+    obj_box(o, 0, 0.04f, 0, W + 0.04f, 0.08f, D + 0.04f, OR_DARK);
+    obj_box(o, -W * 0.25f, 0.92f, D * 0.5f + 0.025f,
+            W * 0.5f - 0.04f, 1.64f, 0.04f, OR_ACCENT);
+    obj_box(o, W * 0.25f, 0.92f, D * 0.5f + 0.025f,
+            W * 0.5f - 0.04f, 1.64f, 0.04f, OR_ACCENT);
     obj_box(o, -0.04f, 1.00f, D * 0.5f + 0.06f, 0.05f, 0.20f, 0.05f, OR_TRIM);
     obj_box(o, 0.04f, 1.00f, D * 0.5f + 0.06f, 0.05f, 0.20f, 0.05f, OR_TRIM);
-    obj_box(o, 0, H - 0.12f, D * 0.5f + 0.035f, W - 0.20f, 0.10f, 0.02f, OR_DARK);
+    obj_box(o, 0, H - 0.12f, D * 0.5f + 0.040f, W - 0.20f, 0.10f, 0.02f, OR_DARK);
     obj_box(o, 0, H - 0.30f, D * 0.5f + 0.045f, W - 0.25f, 0.03f, 0.01f, OR_SCREEN);
-    obj_box(o, 0, H - 0.02f, 0, W + 0.02f, 0.04f, D + 0.02f, OR_TRIM);
+    obj_box(o, 0, H - 0.01f, 0, W + 0.02f, 0.04f, D + 0.02f, OR_TRIM);
 }
 
 static void draw_machine_parts(ObjCtx *o) {
     float W = 1.40f, D = 0.90f, H = 1.40f;
     obj_box(o, 0, 0.08f, 0, W + 0.10f, 0.16f, D + 0.10f, OR_DARK);
     obj_box(o, 0, 0.78f, 0, W, H, D, OR_BODY);
-    obj_box(o, 0, 1.55f, -0.05f, W - 0.10f, 0.30f, D - 0.10f, OR_TRIM);
+    obj_box(o, 0, 1.55f, -0.03f, W - 0.10f, 0.30f, D - 0.10f, OR_TRIM);
     for (int i = 0; i < 4; i++)
-        obj_box(o, 0, 0.45f + 0.12f * (float)i, D * 0.5f + 0.015f,
+        obj_box(o, 0, 0.45f + 0.12f * (float)i, D * 0.5f + 0.020f,
                 W - 0.30f, 0.05f, 0.03f, OR_DARK);
     obj_box(o, 0.42f, 1.05f, D * 0.5f + 0.03f, 0.38f, 0.28f, 0.04f, OR_DARK);
     obj_box(o, 0.42f, 1.05f, D * 0.5f + 0.055f, 0.30f, 0.20f, 0.02f, OR_SCREEN);
     obj_box(o, -0.48f, 1.12f, D * 0.5f + 0.03f, 0.12f, 0.40f, 0.05f, OR_TRIM);
-    obj_cyl(o, -0.45f, 1.70f, -0.30f, -0.45f, 2.10f, -0.30f, 0.06f, OR_TRIM);
-    obj_cyl(o, 0.00f, 1.70f, -0.30f, 0.00f, 2.20f, -0.30f, 0.05f, OR_TRIM);
-    obj_cyl(o, 0.45f, 1.70f, -0.30f, 0.45f, 2.05f, -0.30f, 0.06f, OR_TRIM);
+    obj_cyl(o, -0.45f, 1.62f, -0.30f, -0.45f, 2.10f, -0.30f, 0.06f, OR_TRIM);
+    obj_cyl(o, 0.00f, 1.62f, -0.30f, 0.00f, 2.20f, -0.30f, 0.05f, OR_TRIM);
+    obj_cyl(o, 0.45f, 1.62f, -0.30f, 0.45f, 2.05f, -0.30f, 0.06f, OR_TRIM);
     obj_cyl(o, -W * 0.5f - 0.12f, 0.35f, 0, -W * 0.5f - 0.12f, 1.35f, 0,
             0.16f, OR_ACCENT);
     obj_sphere(o, -W * 0.5f - 0.12f, 1.35f, 0, 0.16f, OR_ACCENT);
+}
+
+static Model gcs11_imported_console;
+static int gcs11_imported_ready;
+static BoundingBox gcs11_imported_bbox;
+static float gcs11_imported_norm_scale = 1.0f;
+static double gcs11_imported_load_ms;
+static int gcs11_imported_vertices, gcs11_imported_triangles;
+static int gcs11_imported_texture_bytes;
+static long world_stat_imported_instances;
+static int gcs11_imported_force;
+
+static int world_has_imported_object(void) {
+    for (int i = 0; i < world.nobj; i++)
+        if (world.objects[i].type == 10) return 1;
+    return 0;
+}
+
+static float world_imported_yaw_offset(void) {
+    const char *e = getenv("GCS11_MODEL_YAW");
+    if (e && *e) return (float)atof(e);
+    return 0.0f;
+}
+
+static Color world_imported_tint(int finish) {
+    static const Color tint[6] = {
+        {210,215,225,255}, {190,200,215,255}, {205,220,220,255},
+        {210,205,195,255}, {200,195,185,255}, {200,220,210,255}
+    };
+    if (finish < 0 || finish > 5) finish = 0;
+    return tint[finish];
+}
+
+static const char *world_imported_path(void) {
+    static char path[4096];
+    snprintf(path, sizeof path,
+             "%s/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb",
+             root_dir);
+    return path;
+}
+
+static int world_imported_prepare(void) {
+    if (gcs11_imported_ready) return 0;
+    if (!gcs11_imported_force && !world_has_imported_object()) return 0;
+    if (!IsWindowReady()) return -1;
+    const char *path = world_imported_path();
+    if (!FileExists(path)) {
+        fprintf(stderr, "imported model: missing %s\n", path);
+        return -1;
+    }
+    int64_t t0 = now_ns();
+    gcs11_imported_console = LoadModel(path);
+    gcs11_imported_load_ms = (double)(now_ns() - t0) / 1e6;
+    if (gcs11_imported_console.meshCount < 1) {
+        fprintf(stderr, "imported model: no meshes in %s\n", path);
+        return -1;
+    }
+    gcs11_imported_bbox = GetModelBoundingBox(gcs11_imported_console);
+    float w = gcs11_imported_bbox.max.x - gcs11_imported_bbox.min.x;
+    if (w <= 0.0001f) return -1;
+    gcs11_imported_norm_scale = 1.30f / w;
+    gcs11_imported_vertices = gcs11_imported_triangles = 0;
+    for (int i = 0; i < gcs11_imported_console.meshCount; i++) {
+        gcs11_imported_vertices += gcs11_imported_console.meshes[i].vertexCount;
+        gcs11_imported_triangles += gcs11_imported_console.meshes[i].triangleCount;
+    }
+    int seen[16] = {0};
+    int seen_n = 0;
+    gcs11_imported_texture_bytes = 0;
+    for (int i = 0; i < gcs11_imported_console.materialCount; i++) {
+        Texture2D t = gcs11_imported_console.materials[i].maps[MATERIAL_MAP_DIFFUSE].texture;
+        if (t.id == 0) continue;
+        int dup = 0;
+        for (int j = 0; j < seen_n; j++) if (seen[j] == (int)t.id) dup = 1;
+        if (!dup && seen_n < 16) {
+            seen[seen_n++] = (int)t.id;
+            gcs11_imported_texture_bytes += t.width * t.height * 4;
+        }
+    }
+    gcs11_imported_ready = 1;
+    printf("IMPORTED_MODEL path=%s load_ms=%.3f vertices=%d triangles=%d texture_bytes=%d bbox=[%.3f,%.3f,%.3f]-[%.3f,%.3f,%.3f] normalize_scale=%.3f\n",
+           path, gcs11_imported_load_ms, gcs11_imported_vertices,
+           gcs11_imported_triangles, gcs11_imported_texture_bytes,
+           gcs11_imported_bbox.min.x, gcs11_imported_bbox.min.y,
+           gcs11_imported_bbox.min.z, gcs11_imported_bbox.max.x,
+           gcs11_imported_bbox.max.y, gcs11_imported_bbox.max.z,
+           gcs11_imported_norm_scale);
+    return 0;
+}
+
+static void world_imported_cleanup(void) {
+    if (!gcs11_imported_ready) return;
+    UnloadModel(gcs11_imported_console);
+    memset(&gcs11_imported_console, 0, sizeof gcs11_imported_console);
+    gcs11_imported_ready = 0;
+    gcs11_imported_texture_bytes = 0;
+}
+
+static void world_imported_draw(const WorldObject *o, const WorldRoom *r) {
+    if (!gcs11_imported_ready) {
+        WorldLightSet ls;
+        room_light_set(r, &ls);
+        ObjCtx ctx;
+        ctx.ls = &ls;
+        ctx.ox = r->x + o->x;
+        ctx.oy = o->y;
+        ctx.oz = r->z + o->z;
+        ctx.scale = o->scale;
+        ctx.rot = o->rot;
+        ctx.c = cosf((float)o->rot * DEG2RAD);
+        ctx.s = sinf((float)o->rot * DEG2RAD);
+        ctx.finish = o->material;
+        ctx.power = (o->flags >> 1) & 1;
+        ctx.type = 0;
+        draw_console_parts(&ctx);
+        return;
+    }
+    float s = o->scale * gcs11_imported_norm_scale;
+    float lx = -(gcs11_imported_bbox.min.x + gcs11_imported_bbox.max.x) * 0.5f * s;
+    float lz = -(gcs11_imported_bbox.min.z + gcs11_imported_bbox.max.z) * 0.5f * s;
+    float ly = -gcs11_imported_bbox.min.y * s;
+    float rad = (float)o->rot * DEG2RAD;
+    float c = cosf(rad), sn = sinf(rad);
+    float wx = r->x + o->x + lx * c + lz * sn;
+    float wz = r->z + o->z - lx * sn + lz * c;
+    float wy = o->y + ly;
+    DrawModelEx(gcs11_imported_console, (Vector3){wx, wy, wz},
+                (Vector3){0, 1, 0}, (float)o->rot + world_imported_yaw_offset(),
+                (Vector3){s, s, s}, world_imported_tint(o->material));
+    world_stat_object_parts++;
+    world_stat_imported_instances++;
+    world_stat_triangles += gcs11_imported_triangles;
 }
 
 static void draw_object_parts(ObjCtx *o) {
@@ -3850,6 +4138,27 @@ static void draw_object_parts(ObjCtx *o) {
     case 9: draw_machine_parts(o); break;
     default: break;
     }
+}
+
+static void object_audit_all(void) {
+    WorldLightSet ls;
+    memset(&ls, 0, sizeof ls);
+    ls.n = 1;
+    ls.p[0] = (Vector3){0.0f, 3.0f, 0.0f};
+    obj_audit_total_coplanar = 0;
+    for (int type = 0; type <= 9; type++) {
+        obj_audit_count = 0;
+        obj_audit_enabled = 1;
+        obj_audit_dry = 1;
+        ObjCtx ctx = {&ls, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f,
+                      0, 0, 1, type};
+        draw_object_parts(&ctx);
+        obj_audit_enabled = 0;
+        obj_audit_dry = 0;
+        object_audit_report(type);
+    }
+    printf("AUDIT_SUMMARY procedural_types=10 coplanar_total=%d\n",
+           obj_audit_total_coplanar);
 }
 
 static void draw_world_objects(void) {
@@ -3873,7 +4182,12 @@ static void draw_world_objects(void) {
         ctx.power = (obj->flags >> 1) & 1;
         ctx.type = obj->type;
         world_stat_objects++;
-        draw_object_parts(&ctx);
+        if (obj->type == 10) {
+            world_set_palette(r->palette);
+            world_imported_draw(obj, r);
+        } else {
+            draw_object_parts(&ctx);
+        }
     }
 }
 
@@ -3882,7 +4196,7 @@ static int world_object_collision(float x, float z) {
     for (int i = 0; i < world.nobj; i++) {
         WorldObject *o = &world.objects[i];
         if (o->flags & 1) continue;
-        if (o->type < 0 || o->type > 9) continue;
+        if (o->type < 0 || o->type > 10) continue;
         if (o->room < 0 || o->room >= world.nrooms) continue;
         const ObjectDef *d = &gcs11_object_defs[o->type];
         WorldRoom *r = &world.rooms[o->room];
@@ -3945,8 +4259,20 @@ static void draw_light(int i) {
     DrawSphere((Vector3){x, y - 0.12f, z}, on ? 0.55f : 0.28f, glow);
 }
 
-static void draw_scene(Camera3D camera) {
+#define GCS11_PROJECTION_NEAR 0.05f
+#define GCS11_PROJECTION_FAR 300.0f
+
+static void begin_precise_mode3d(Camera3D camera) {
     BeginMode3D(camera);
+    float aspect = (float)GetScreenWidth() / (float)GetScreenHeight();
+    if (aspect <= 0.0f) aspect = 16.0f / 9.0f;
+    rlSetMatrixProjection(MatrixPerspective(camera.fovy * DEG2RAD, aspect,
+                                            GCS11_PROJECTION_NEAR,
+                                            GCS11_PROJECTION_FAR));
+}
+
+static void draw_scene(Camera3D camera) {
+    begin_precise_mode3d(camera);
     if (world_mode) draw_world_space();
     else if (multi_mode) draw_multi_space(); else draw_room();
     for (int i = 0; i < bed_count; i++) draw_bed(i);
@@ -5027,6 +5353,7 @@ static int world_object_test(const char *path) {
     if (!world_object_mutate_fails(ob, base + 8, 16 * 9)) { printf("FAIL bad object material accepted\n"); bad++; }
     if (!world_object_mutate_fails(ob, base + 9, 16 * 4)) { printf("FAIL bad object flags accepted\n"); bad++; }
     if (world_collect_block) run_block(world_collect_block, "object test collect");
+    object_audit_all();
     printf("OBJECT_TEST %s objects=%d types=%d object_defs=%d hash=%016llx host_bytes=%zu malformed=%s %s\n",
            path, n, types, GCS11_OBJECT_DEFS, hash, bytes,
            bad ? "FAIL" : "PASS", bad ? "FAILED" : "PASSED");
@@ -5040,13 +5367,15 @@ static int world_interactive(int rows, int cols, int seed, const char *arch) {
     SetConfigFlags(FLAG_MSAA_4X_HINT);
     InitWindow(1280, 720, "Glon GCS-11 spacecraft surfaces");
     if (material_upload_all() != 0) return 2;
+    world_imported_prepare();
     world_total_ms = (double)(now_ns() - t0) / 1e6;
-    printf("WORLD_START arch=%s rooms=%d connections=%d components=%d objects=%d object_types=%d build=%.3f ingest=%.3f geom=%.3f material=%.3f object_build=%.3f object_ingest=%.3f total=%.3f host_bytes=%zu texture_bytes=%zu loader=%ld heap=%ld gc=%ld\n",
+    printf("WORLD_START arch=%s rooms=%d connections=%d components=%d objects=%d object_types=%d build=%.3f ingest=%.3f geom=%.3f material=%.3f object_build=%.3f object_ingest=%.3f total=%.3f host_bytes=%zu texture_bytes=%zu imported_texture_bytes=%d imported_load=%.3f loader=%ld heap=%ld gc=%ld\n",
            arch ? arch : "grid", world.nrooms, world.nconn, world.ncomp, world.nobj,
            gcs11_unique_object_types(), world_build_ms,
            world_ingest_ms, world_geom_ms, world_material_ms,
            world_object_build_ms, world_object_ingest_ms, world_total_ms,
-           world_host_bytes, world_retained_bytes(), (long)M[GC_LOADER_HP],
+           world_host_bytes, world_retained_bytes(), gcs11_imported_texture_bytes,
+           gcs11_imported_load_ms, (long)M[GC_LOADER_HP],
            r0_s1_heap_high(), r0_s1_gc_count());
     SetTargetFPS(60);
     DisableCursor();
@@ -5068,7 +5397,9 @@ static int world_interactive(int rows, int cols, int seed, const char *arch) {
         EndDrawing();
         world_stat_boxes = world_stat_triangles = 0;
         world_stat_object_parts = world_stat_objects = 0;
+        world_stat_imported_instances = 0;
     }
+    world_imported_cleanup();
     material_cleanup();
     world_free();
     CloseWindow();
@@ -5081,6 +5412,7 @@ static int world_bench(int rows, int cols, int seed, const char *arch, int frame
     SetConfigFlags(FLAG_MSAA_4X_HINT);
     InitWindow(1280, 720, "Glon GCS-11 benchmark");
     if (material_upload_all() != 0) return 2;
+    world_imported_prepare();
     world_total_ms = (double)(now_ns() - t0) / 1e6;
     SetTargetFPS(0);
     DisableCursor();
@@ -5090,6 +5422,7 @@ static int world_bench(int rows, int cols, int seed, const char *arch, int frame
     int n = 0;
     double draw_total = 0.0;
     long boxes_total = 0, tris_total = 0, obj_parts_total = 0, obj_total = 0;
+    long imported_total = 0;
     for (int i = 0; i < frames; i++) {
         if (walk && npts > 1) {
             float t = (float)i / (float)(frames > 1 ? frames - 1 : 1);
@@ -5105,6 +5438,7 @@ static int world_bench(int rows, int cols, int seed, const char *arch, int frame
         }
         world_stat_boxes = world_stat_triangles = 0;
         world_stat_object_parts = world_stat_objects = 0;
+        world_stat_imported_instances = 0;
         int64_t a = now_ns();
         if (glon_update() != 0) break;
         draw_total += 0.0;
@@ -5118,6 +5452,7 @@ static int world_bench(int rows, int cols, int seed, const char *arch, int frame
         tris_total += world_stat_triangles;
         obj_parts_total += world_stat_object_parts;
         obj_total += world_stat_objects;
+        imported_total += world_stat_imported_instances;
         ft[n++] = (double)(b - a) / 1e6;
         (void)draw_total;
     }
@@ -5125,8 +5460,14 @@ static int world_bench(int rows, int cols, int seed, const char *arch, int frame
     int objects = world.nobj, object_types = gcs11_unique_object_types();
     size_t object_host_bytes = (size_t)objects * sizeof(WorldObject);
     size_t host_bytes = world_host_bytes, texture_bytes = world_retained_bytes();
+    int imported_ready = gcs11_imported_ready;
+    int imported_texture_bytes = gcs11_imported_texture_bytes;
+    double imported_load_ms = gcs11_imported_load_ms;
+    int imported_vertices = gcs11_imported_vertices;
+    int imported_triangles = gcs11_imported_triangles;
     double bms = world_build_ms, ims = world_ingest_ms, gms = world_geom_ms, mms = world_material_ms, tms = world_total_ms;
     long loader = (long)M[GC_LOADER_HP], heap = r0_s1_heap_high(), gc = r0_s1_gc_count();
+    world_imported_cleanup();
     material_cleanup();
     world_free();
     CloseWindow();
@@ -5135,14 +5476,17 @@ static int world_bench(int rows, int cols, int seed, const char *arch, int frame
     }
     double sum = 0; for (int i = 0; i < n; i++) sum += ft[i];
     double p95 = n ? ft[(int)(n * 0.95)] : 0;
-    printf("WORLD_BENCH mode=%s rooms=%d conns=%d objects=%d object_defs=%d object_types=%d n=%d avg=%.3f p95=%.3f fps=%.1f boxes_avg=%.1f triangles_avg=%.1f object_parts_avg=%.1f object_instances_avg=%.1f startup=%.3f build=%.3f ingest=%.3f geom=%.3f material=%.3f object_build=%.3f object_ingest=%.3f host_bytes=%zu object_host_bytes=%zu texture_bytes=%zu loader=%ld heap=%ld gc=%ld\n",
+    printf("WORLD_BENCH mode=%s rooms=%d conns=%d objects=%d object_defs=%d object_types=%d n=%d avg=%.3f p95=%.3f fps=%.1f boxes_avg=%.1f triangles_avg=%.1f object_parts_avg=%.1f object_instances_avg=%.1f imported_instances_avg=%.1f startup=%.3f build=%.3f ingest=%.3f geom=%.3f material=%.3f object_build=%.3f object_ingest=%.3f host_bytes=%zu object_host_bytes=%zu texture_bytes=%zu imported_ready=%d imported_vertices=%d imported_triangles=%d imported_texture_bytes=%d imported_load_ms=%.3f loader=%ld heap=%ld gc=%ld\n",
            walk ? "traversal" : "stationary", rooms, conns, objects,
            GCS11_OBJECT_DEFS, object_types, n,
            n ? sum / n : 0, p95, n && sum > 0 ? 1000.0 * n / sum : 0,
            n ? (double)boxes_total / n : 0, n ? (double)tris_total / n : 0,
            n ? (double)obj_parts_total / n : 0, n ? (double)obj_total / n : 0,
+           n ? (double)imported_total / n : 0,
            tms, bms, ims, gms, mms, world_object_build_ms, world_object_ingest_ms,
-           host_bytes, object_host_bytes, texture_bytes, loader, heap, gc);
+           host_bytes, object_host_bytes, texture_bytes,
+           imported_ready, imported_vertices, imported_triangles,
+           imported_texture_bytes, imported_load_ms, loader, heap, gc);
     free(pts); free(ft);
     return 0;
 }
@@ -5252,6 +5596,7 @@ static int world_shots(const char *arch, const char *dir) {
     SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_WINDOW_RESIZABLE);
     InitWindow(1280, 720, "Glon GCS-11 spacecraft surfaces");
     if (material_upload_all() != 0) return 2;
+    world_imported_prepare();
     SetTargetFPS(60);
     DisableCursor();
     for (int i = 0; i < 2; i++) {
@@ -5310,12 +5655,159 @@ static int world_shots(const char *arch, const char *dir) {
                          engineering, -2.7f, -0.8f, 0.0f, -8.0f);
         world_shot_frame("20-bed.png", "Crew bed",
                          crew, -3.0f, -0.3f, 0.0f, -10.0f);
+        world_shot_frame("21-imported-console.png", "Imported Kenney computer-system console",
+                         bridge, 2.6f, 0.6f, 0.0f, -6.0f);
     }
 
+    world_imported_cleanup();
     material_cleanup();
     world_free();
     CloseWindow();
     printf("WORLD shots written to %s\n", dir);
+    return 0;
+}
+
+static int world_render_diagnostic(const char *arch, const char *dir) {
+    if (world_prepare_arch(arch) != 0) return 2;
+    if (chdir(dir) != 0) {
+        fprintf(stderr, "glon-gcs11: cannot chdir %s\n", dir);
+        return 2;
+    }
+    SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_WINDOW_RESIZABLE);
+    InitWindow(1280, 720, "Glon GCS-11 render diagnostic");
+    if (material_upload_all() != 0) return 2;
+    world_imported_prepare();
+
+    const char *vendor = (const char *)glGetString(GL_VENDOR);
+    const char *renderer = (const char *)glGetString(GL_RENDERER);
+    const char *version = (const char *)glGetString(GL_VERSION);
+    int depth_bits = 0;
+    glGetIntegerv(GL_DEPTH_BITS, &depth_bits);
+    printf("RENDER_DIAG gl_vendor=%s gl_renderer=%s gl_version=%s depth_bits=%d raylib_near=%.3f raylib_far=%.3f projection_near=%.3f projection_far=%.3f\n",
+           vendor ? vendor : "?", renderer ? renderer : "?", version ? version : "?",
+           depth_bits, rlGetCullDistanceNear(), rlGetCullDistanceFar(),
+           (double)GCS11_PROJECTION_NEAR, (double)GCS11_PROJECTION_FAR);
+    printf("OBJECT_RENDER object_uv_repeat=%.3f object_parts=procedural_boxes_cylinders_spheres imported_model=type10\n",
+           (double)GCS11_OBJECT_UV_REPEAT);
+
+    world_set_palette(0);
+    for (int surf = 0; surf < 8; surf++) {
+        Texture2D *t = material_surface_texture(surf);
+        printf("SURFACE surface=%d tex_id=%u size=%dx%d repeat=%.3f bound=%s\n",
+               surf, t ? t->id : 0u, t ? t->width : 0, t ? t->height : 0,
+               (double)material_surface_repeat(surf), t ? "yes" : "no");
+    }
+    for (int f = 0; f < 6; f++) {
+        const ObjectFinish *fin = &gcs11_finishes[f];
+        printf("FINISH finish=%d body_surface=%d trim_surface=%d accent_surface=%d\n",
+               f, fin->body, fin->trim, fin->accent);
+    }
+    printf("PROJECTION raylib_default_near=0.010 raylib_default_far=1000.000 applied_near=%.3f applied_far=%.3f\n",
+           (double)GCS11_PROJECTION_NEAR, (double)GCS11_PROJECTION_FAR);
+
+    object_audit_all();
+
+    if (world.nrooms > 0) {
+        WorldRoom *r = &world.rooms[0];
+        player.pos = (Vector3){r->x + 4.2f, 1.70f, r->z + 0.0f};
+        player.yaw = -32.0f; player.pitch = -4.0f;
+        shot_frame("diag-stationary.png", "diagnostic - stationary camera");
+        player.pos.x += 0.4f; player.pos.z += 0.3f;
+        player.yaw = -34.0f;
+        shot_frame("diag-moved.png", "diagnostic - moved camera");
+    }
+
+    world_imported_cleanup();
+    material_cleanup();
+    world_free();
+    CloseWindow();
+    return 0;
+}
+
+static int world_model_bench(int frames) {
+    SceneConfig cfg;
+    if (scene_parse(world_material_path(), &cfg) != 0) return 2;
+    if (material_prepare(&cfg) != 0) return 2;
+    SetConfigFlags(FLAG_MSAA_4X_HINT);
+    InitWindow(1280, 720, "Glon GCS-11 model benchmark");
+    if (material_upload_all() != 0) return 2;
+    gcs11_imported_force = 1;
+    if (world_imported_prepare() != 0) return 2;
+    world_set_palette(0);
+    WorldLightSet ls;
+    ls.n = 3;
+    ls.p[0] = (Vector3){-2.0f, 3.5f, 2.0f};
+    ls.p[1] = (Vector3){2.0f, 3.5f, 2.0f};
+    ls.p[2] = (Vector3){0.0f, 3.5f, -2.0f};
+    Camera3D cam = {0};
+    cam.position = (Vector3){0.0f, 4.5f, 11.0f};
+    cam.target = (Vector3){0.0f, 0.6f, 0.0f};
+    cam.up = (Vector3){0, 1, 0};
+    cam.fovy = 70.0f;
+    cam.projection = CAMERA_PERSPECTIVE;
+    const int grid = 100;
+    Vector3 pos[100];
+    for (int i = 0; i < grid; i++)
+        pos[i] = (Vector3){((float)(i % 10) - 4.5f) * 1.55f, 0.0f,
+                           ((float)(i / 10) - 4.5f) * 1.55f};
+    double imported_total = 0.0, procedural_total = 0.0;
+    if (frames < 1) frames = 1;
+    SetTargetFPS(0);
+    DisableCursor();
+    for (int f = 0; f < frames; f++) {
+        int64_t a = now_ns();
+        BeginDrawing();
+        ClearBackground((Color){12, 16, 20, 255});
+        begin_precise_mode3d(cam);
+        for (int i = 0; i < grid; i++) {
+            float s = gcs11_imported_norm_scale;
+            float lx = -(gcs11_imported_bbox.min.x + gcs11_imported_bbox.max.x) * 0.5f * s;
+            float lz = -(gcs11_imported_bbox.min.z + gcs11_imported_bbox.max.z) * 0.5f * s;
+            DrawModelEx(gcs11_imported_console,
+                        (Vector3){pos[i].x + lx, pos[i].y, pos[i].z + lz},
+                        (Vector3){0, 1, 0}, 0.0f, (Vector3){s, s, s},
+                        world_imported_tint(1));
+        }
+        EndMode3D();
+        EndDrawing();
+        int64_t b = now_ns();
+        imported_total += (double)(b - a) / 1e6;
+
+        a = now_ns();
+        BeginDrawing();
+        ClearBackground((Color){12, 16, 20, 255});
+        begin_precise_mode3d(cam);
+        for (int i = 0; i < grid; i++) {
+            ObjCtx ctx;
+            ctx.ls = &ls;
+            ctx.ox = pos[i].x;
+            ctx.oy = pos[i].y;
+            ctx.oz = pos[i].z;
+            ctx.scale = 1.0f;
+            ctx.c = 1.0f;
+            ctx.s = 0.0f;
+            ctx.rot = 0;
+            ctx.finish = 1;
+            ctx.power = 1;
+            ctx.type = 0;
+            draw_console_parts(&ctx);
+        }
+        EndMode3D();
+        EndDrawing();
+        b = now_ns();
+        procedural_total += (double)(b - a) / 1e6;
+    }
+    double imported_ms = imported_total / (double)frames;
+    double procedural_ms = procedural_total / (double)frames;
+    printf("MODEL_BENCH frames=%d instances=%d imported_avg_ms=%.3f procedural_avg_ms=%.3f imported_per_instance_us=%.2f procedural_per_instance_us=%.2f imported_tris=%d procedural_tris=%d imported_texture_bytes=%d procedural_texture_count=8 imported_load_ms=%.3f\n",
+           frames, grid, imported_ms, procedural_ms,
+           imported_ms * 1000.0 / (double)grid,
+           procedural_ms * 1000.0 / (double)grid,
+           gcs11_imported_triangles, 22 * 12,
+           gcs11_imported_texture_bytes, gcs11_imported_load_ms);
+    world_imported_cleanup();
+    material_cleanup();
+    CloseWindow();
     return 0;
 }
 
@@ -5380,6 +5872,10 @@ int main(int argc, char **argv) {
         return world_interactive(0, 0, 0, argv[2]);
     if (argc > 3 && strcmp(argv[1], "--arch-shot") == 0)
         return world_shots(argv[2], argv[3]);
+    if (argc > 3 && strcmp(argv[1], "--render-diagnostic") == 0)
+        return world_render_diagnostic(argv[2], argv[3]);
+    if (argc > 2 && strcmp(argv[1], "--model-bench") == 0)
+        return world_model_bench(argc > 3 ? atoi(argv[3]) : 60);
     if (argc > 2 && strcmp(argv[1], "--object-test") == 0)
         return world_object_test(argv[2]);
     if (argc > 2 && strcmp(argv[1], "--arch-test") == 0)

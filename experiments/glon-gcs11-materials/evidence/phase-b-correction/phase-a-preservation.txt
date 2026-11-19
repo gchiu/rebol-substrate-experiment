@@ -1,0 +1,16 @@
+Phase A surface preservation after Phase B rendering correction
+Comparison: evidence/phase-a/*.png (approved) vs phase-a-correction/*.png
+No object ingestion (GCS11_OBJECTS=0); same surface geometry, materials and palette.
+The correction applies a custom near=0.05/far=300 projection for depth precision, so edge AA can differ at subpixel level; colour/pattern/geometry are unchanged.
+
+image max_channel_diff mean_abs_diff pixels_diff_gt2
+00-bridge.png 65 0.0047 255/921600
+01-bridge-corner.png 66 0.0936 2704/921600
+02-medical.png 16 0.0008 29/921600
+03-laboratory.png 84 1.9126 30063/921600
+04-engineering.png 59 0.1408 4183/921600
+05-crew.png 1 0.0002 0/921600
+06-access-panel.png 58 0.0008 14/921600
+07-ceiling.png 59 0.0015 79/921600
+08-floor.png 1 0.0002 0/921600
+09-portal.png 66 0.3657 8875/921600

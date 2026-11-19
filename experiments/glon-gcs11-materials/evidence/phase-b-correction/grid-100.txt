@@ -1,0 +1,17 @@
+world: bad record counts
+world: invalid geometry/reachability/spawn
+world: invalid room 0
+world: invalid room 0
+world: invalid connection 0
+world: invalid component 0
+WORLD_TEST 1 rooms=1 conns=0 comps=1 route=1 host_bytes=136 build=1.992 ingest=0.001 geom=0.000 loader=44662 heap=34160 gc=1 reclaimed=48
+WORLD_TEST 1 collision/path PASS navigation PASS
+WORLD_TEST 10 rooms=10 conns=13 comps=10 route=6 host_bytes=1336 build=16.969 ingest=0.002 geom=0.002 loader=44678 heap=34448 gc=2 reclaimed=336
+WORLD_TEST 10 collision/path PASS navigation PASS
+WORLD_TEST 100 rooms=100 conns=180 comps=100 route=19 host_bytes=15112 build=145.616 ingest=0.021 geom=0.015 loader=44694 heap=37344 gc=3 reclaimed=3232
+WORLD_TEST 100 collision_ns_per_query=211.6 sink=36265
+WORLD_TEST 100 collision/path PASS navigation PASS
+WORLD_TEST malformed descriptors PASS (6 mutations rejected)
+WORLD_TEST descriptor_reclaim free=3232->3232 reclaimed=3232
+WORLD_TEST soak PASS iterations=10 max_host_bytes=15112 heap=37344 gc=14
+WORLD_TEST ALL PASS
