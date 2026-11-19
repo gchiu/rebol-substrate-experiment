@@ -26,4 +26,4 @@ AUDIT type=17 parts=5 coplanar=0
 AUDIT type=18 parts=11 coplanar=0
 AUDIT_METHOD box_faces_only=1 curved_primitive_aabb_contacts_ignored=1
 AUDIT_SUMMARY procedural_types=18 coplanar_total=0
-OBJECT_TEST specs/spaceship-quod-simple.glon objects=84 types=19 object_defs=19 hash=809413a2e33b8153 host_bytes=3360 malformed=PASS PASSED
+OBJECT_TEST specs/spaceship-quod-simple.glon objects=84 types=19 object_defs=19 hash=0f45fec0dfe12653 host_bytes=3360 malformed=PASS PASSED

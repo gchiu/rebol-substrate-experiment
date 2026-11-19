@@ -2401,8 +2401,8 @@ triangles. Host measurements only.
 
 Clean preservation: `16-crew-objects`, `18-screen-close` and
 `19-machinery-close` are pixel-identical to a build of B1 `ab7998b`. C
-architecture/object hashes remain `db86ac0ebd0b1309` / `f06d42b07f10bb13`
-(simple object `809413a2e33b8153`); GCS-11 architecture/object hashes remain
+architecture/object hashes are `db86ac0ebd0b1309` / `d6d1df77a3a10013`
+(simple object `0f45fec0dfe12653`); GCS-11 architecture/object hashes remain
 `22c8ce3a250dc639` / `d4df022f51f6e413`; collision/navigation PASS; object audit
 coplanar 0; grid 100-room PASS; GCS-7 PASS; frozen S1 PASS. Windows package
 no-argument launcher final startup 596.534 ms; actual Windows corrected frames

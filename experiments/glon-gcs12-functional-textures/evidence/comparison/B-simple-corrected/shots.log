@@ -1,4 +1,4 @@
-WORLD_START arch=specs/spaceship-quod-simple.glon rooms=7 connections=6 components=7 objects=84 build=6.705 ms ingest=0.003 ms geom=0.001 ms material=223.162 ms object_build=21.542 ms object_ingest=0.001 ms host_bytes=4168 loader=46595 heap=35168 gc=2
+WORLD_START arch=specs/spaceship-quod-simple.glon rooms=7 connections=6 components=7 objects=84 build=5.206 ms ingest=0.002 ms geom=0.001 ms material=157.684 ms object_build=15.743 ms object_ingest=0.001 ms host_bytes=4168 loader=46595 heap=35168 gc=2
 INFO: Initializing raylib 5.5
 INFO: Platform backend: DESKTOP (GLFW)
 INFO: Supported raylib modules:
@@ -88,7 +88,7 @@ INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experi
 INFO: IMAGE: Data loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
 INFO: TEXTURE: [ID 22] Texture loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
 INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
-IMPORTED_MODEL path=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=34.440 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
+IMPORTED_MODEL path=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=24.909 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
 INFO: TIMER: Target time per frame: 16.667 milliseconds
 INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/evidence/comparison/B-simple-corrected/00-bridge.png] File saved successfully
 INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/evidence/comparison/B-simple-corrected/00-bridge.png] Image exported successfully
