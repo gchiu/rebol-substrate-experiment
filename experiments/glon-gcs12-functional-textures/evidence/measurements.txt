@@ -26,3 +26,22 @@ Windows demo: dist/windows/run-gcs12.bat, glon-gcs12-demo.exe
 No-argument launcher verified; all eight textures loaded (256/256/128/256/128/
 64/64/64). Windows grid and close-up screenshots captured.
 No QUOD asset is packaged.
+
+## GCS-12 Phase B1 (2026-11-20)
+
+QUOD licence: CC0 1.0 Universal; official page verified 2026-11-19.
+Archive: 642,963 B; SHA-256 e255c370af6329c2d87a72113b057d805e09d5addc61592811d8db7342530e9f.
+Included: 10 PNG, 95,088 B on disk; 9 used by cargo palette.
+C decoded images: 416,768 B (192x128, 128x128 x4, 64x64 x3, 14x128).
+C total texture bytes: 3,300,352 (2,883,584 OpenKTG + 416,768 images).
+B total texture bytes: 3,850,240 (2,883,584 + 966,656 functional).
+C material prepare 283.850 ms; B 185.666 ms.
+C bench n=180 avg 17.499 ms p95 21.610 FPS 57.1; boxes 1797, triangles 22016.
+B bench n=180 avg 15.920 ms p95 18.795 FPS 62.8; same geometry.
+C-simple bench 18.496 ms FPS 54.1, objects 84, parts 855, boxes 1772, triangles 21716.
+B-simple bench 15.879 ms FPS 63.0, objects 84, parts 855, boxes 1772, triangles 21716.
+Detailed C/B: objects 84, parts 885, boxes 1797, triangles 22016.
+Simple parts: cabinet 9->5, machinery 15->6, console 22->5.
+Simple object audit: coplanar_total=0; arch/nav PASS.
+C Windows no-argument launcher loaded all textures at native dimensions (see evidence/comparison/windows/launcher-noargs.txt).
+No physical Windows visual acceptance claimed.

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "experiment": "glon-gcs12-functional-textures",
-  "phase": "A-functional-prototypes",
+  "phase": "B1-imported-quod-and-comparisons",
   "backend": "openktg",
   "backend_version": "8c8f82c2ae01133370e649bbc05916e7aceecadd",
   "scene": "scenes/functional.gcs",
@@ -17,8 +17,8 @@
   "gcs11_baseline_bytes": 2883584,
   "fraction_of_gcs11": 0.335,
   "limits": {
-    "max_graphs": 11,
-    "max_final_bytes": 2883584,
+    "max_graphs": 24,
+    "max_final_bytes": 6291456,
     "max_live_bytes": 8388608,
     "square_power_of_two_sizes": [
       32,
@@ -214,5 +214,108 @@
     "linux_generation_ms": 60.022,
     "windows_generation_ms": 58.869,
     "evidence": "evidence/resolution/"
-  }
+  },
+  "imported_resources": {
+    "licence": "CC0 1.0 Universal; https://daivuk.itch.io/quod-textures",
+    "author": "David St-Louis (Daivuk)",
+    "archive_sha256": "e255c370af6329c2d87a72113b057d805e09d5addc61592811d8db7342530e9f",
+    "files": [
+      {
+        "file": "assets/quod/quod-bulkhead.png",
+        "source": "tex8.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "777ed322043c04ccf4bb22043aa7e839f6945b0465f6559b4c5b936f0acc2d19"
+      },
+      {
+        "file": "assets/quod/quod-floor.png",
+        "source": "tex90.png",
+        "width": 192,
+        "height": 128,
+        "sha256": "7f4cc91908f88fcb086ceb8faf9f3417734ca3d8548654c2e51abc8498fc863d"
+      },
+      {
+        "file": "assets/quod/quod-door.png",
+        "source": "tex84.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "b756310a92247584094975f7b9feabd52313208b9f5cb8022ea22cc57bdab249"
+      },
+      {
+        "file": "assets/quod/quod-machinery.png",
+        "source": "tex43.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "b07e43a3c23d1cba07d44aeaffb3b81735b778cc2fcaaa4b1f2aa26f863b27bb"
+      },
+      {
+        "file": "assets/quod/quod-rack.png",
+        "source": "tex193.png",
+        "width": 128,
+        "height": 128,
+        "sha256": "c5c409e56fef52eb3192496e570d7f4758a752393d03574b5e44b3f5e8934644"
+      },
+      {
+        "file": "assets/quod/quod-control.png",
+        "source": "tex52.png",
+        "width": 64,
+        "height": 64,
+        "sha256": "0bef4d664ed572b1fd0bffad2f3625ead348a19e303fb02c33fb14a2f630cfb9"
+      },
+      {
+        "file": "assets/quod/quod-container.png",
+        "source": "tex91.png",
+        "width": 64,
+        "height": 64,
+        "sha256": "4062604e04f222eb5d0d8079e968c3d7c79f09a9f41727467ab13b0f5b701b60"
+      },
+      {
+        "file": "assets/quod/quod-vent.png",
+        "source": "tex25.png",
+        "width": 64,
+        "height": 64,
+        "sha256": "e12531740475f9739e45660279cd6786f611bb92a5b6fb7ede7d278c3c9fb0c1"
+      },
+      {
+        "file": "assets/quod/quod-hazard.png",
+        "source": "tex184.png",
+        "width": 14,
+        "height": 128,
+        "sha256": "4bb00bc90b52e48ed0420ac4485ff6d771c0fe17d1a3c687dabae6f01b1f550f"
+      },
+      {
+        "file": "assets/quod/quod-indicator.png",
+        "source": "tex192.png",
+        "width": 31,
+        "height": 49,
+        "sha256": "ee50651f1dff8c26da782b817d20ec5633d49d2565c15a5556c7599df5c7af9d"
+      }
+    ],
+    "decoded_bytes": 416768,
+    "disk_bytes": 95088,
+    "sharing_test": "3 image materials / 2 paths -> 2 decoded images"
+  },
+  "palettes": {
+    "cargo_quod": "scenes/cargo-quod.gcs palette 4",
+    "cargo_procedural": "scenes/cargo-procedural.gcs palette 4"
+  },
+  "b1_measurements": {
+    "c_total_texture_bytes": 3300352,
+    "b_total_texture_bytes": 3850240,
+    "c_material_prepare_ms": 283.85,
+    "b_material_prepare_ms": 185.666,
+    "c_bench_ms": 17.499,
+    "b_bench_ms": 15.92,
+    "c_fps": 57.1,
+    "b_fps": 62.8,
+    "quod_png_disk_bytes": 95088,
+    "quod_decoded_cpu_bytes": 416768,
+    "simplified_parts": {
+      "cabinet": "9 -> 5",
+      "machinery": "15 -> 6",
+      "console": "22 -> 5"
+    },
+    "windows_launcher": "dist/windows/run-gcs12-bay.bat"
+  },
+  "notes": "Phase A materials remain; Phase B1 adds imported CC0 image resources and palette/object assignment through Glon scenes. Phase B2 not implemented."
 }

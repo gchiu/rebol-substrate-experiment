@@ -1750,6 +1750,19 @@ OKTG/grid PASS. Combined 600-frame: Linux 64.1/62.5 FPS, Windows 143.8/140.3
 FPS; 1,791 boxes, 21,944 triangles. No PBR/deferred renderer, probe system,
 mesh caching, audio, Phase C, enemies, combat or Android. No push/merge/tag.
 
+
+## 8am. GCS-12 Phase B1 imported QUOD resources (2026-11-20)
+
+QUOD licensing was corrected to verified CC0 1.0. Phase B1 added a generic
+path-keyed image-texture provider and Glon palette assignment, incorporated ten
+selected QUOD textures into the existing cargo bay, produced controlled A/B/C
+and simplified-geometry comparisons, and built a self-contained Windows bay
+demonstration. C improves walls/floor/containers/racks but is not QUOD parity;
+floor aspect, wall tiling, control/indicator usage, dark machinery, gamma/tint
+and lack of normal/emissive maps remain. No substantial OpenKTG extension or
+Phase B2 texture was implemented. Automated checks pass; physical Windows
+visual assessment pending. See `GLON-ARCHITECTURE-MEMORY.md` section 28.
+
 ## 7pm. GCS-12 Phase A functional surfaces (2026-11-19, `48c0676`)
 
 Started a separate `glon-gcs12-functional-textures` worktree from GCS-11

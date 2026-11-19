@@ -2319,6 +2319,57 @@ implementation `5b35b63`, raylib 5.5, Linux/WSLg and x86_64 Windows interop;
   probe lighting, mesh caching/instancing, animation, audio, Android, Phase C,
   enemies or combat. No push/merge/tag/deployment.
 
+## 28. GCS-12 Phase B1 imported QUOD resources and cargo comparison [MEASURED, PHASE B1]
+
+- **Scope:** separate experimental worktree from GCS-11 `d17d655`; Phase A
+  prototypes preserved. No frozen S1, parser, evaluator, GC, managed-memory-map,
+  Android or Phase C change. Local commit pending at the time of this entry.
+- **Licensing correction:** official QUOD page verified as CC0 1.0 Universal
+  (Public Domain Dedication). The earlier assumption that QUOD textures could
+  not be incorporated is superseded for the released texture collection only.
+  Ten selected PNGs are included under `assets/quod/` and in the Windows bay
+  package; code/music/models/levels are not covered by that permission.
+- **Resource interface:** generic `material N type=image file=... repeat=...`
+  provider using raylib `LoadImage`/`LoadTextureFromImage`, original dimensions,
+  RGBA/alpha preservation, trilinear mipmaps, repeat wrap, path-keyed sharing and
+  scene-lifetime cleanup. Generic `palette` lines map Glon-owned material ids to
+  wall/panel/ceiling/floor/door/trim/vent/bed plus machinery/rack/control/
+  container/hazard roles. No QUOD-specific selection branch exists in C.
+- **Cargo assignment:** `scenes/cargo-quod.gcs` supplies imported image
+  materials; `specs/spaceship-quod.glon` changes only cargo palette and cargo
+  object finish roles. Clean compartments remain on the accepted GCS-11
+  palette. `scenes/cargo-procedural.gcs` supplies the B comparison from original
+  Phase A OpenKTG recipes.
+- **Comparison:** identical cargo cameras; A is accepted GCS-11, B is GCS-12
+  procedural, C is imported QUOD. B-to-C is controlled; A-to-B/C also changes
+  cargo object finish roles, documented. C is materially more legible on walls,
+  floor, containers and racks but is not QUOD parity: floor aspect/repetition,
+  wall tiling, under-used control/indicator textures and dark machinery remain.
+- **Pipeline:** imported images use the same trilinear/mipmap/repeat path as
+  OpenKTG; no linear/sRGB conversion, no normal-map binding, no emissive channel;
+  hard-coded architecture base colours modulate imported wall textures. A
+  gamma/tint-neutralisation pass is a separate measured decision, not applied.
+- **Resources (C):** 10 PNG 95,088 B on disk; 9 used, 416,768 B decoded RGBA;
+  OpenKTG clean baseline 2,883,584 B; total 3,300,352 B. B total 3,850,240 B.
+  C material prepare 283.9 ms vs B 185.7 ms. C bench 17.50 ms/57.1 FPS; B
+  15.92 ms/62.8 FPS at n=180, same 1797 boxes/22,016 triangles.
+- **Simplified geometry:** the three existing cargo objects are switched to a
+  simplified draw path in `spaceship-quod-simple.glon`; same dimensions,
+  placement, orientation and collision/power flags (84 objects in both specs).
+  Parts cabinet 9->5, machinery 15->6, console 22->5; boxes 1797->1772,
+  triangles 22,016->21,716. Whole-scene timing is noisy and not claimed as a
+  speed-up. Coplanar contacts 0; arch/nav PASS. Machinery protrusions should be
+  retained pending visual assessment.
+- **Verification:** image loading/dimensions/sharing/alpha PASS; C material test
+  PASS; B OpenKTG repeated identical; architecture and object tests PASS; GCS-11
+  arch/object hashes preserved; grid 100-room ALL PASS; GCS-7 library PASS;
+  frozen S1 PASS. Windows bay launcher no-arg loaded all textures; actual
+  Windows C screenshots captured. Physical visual assessment pending.
+- **Limits:** Phase B2 not implemented. No substantial OpenKTG extension. The
+  smallest proposal is directional bevel/inner bevel plus non-square graph
+  dimensions; subgraph reuse/multi-stop ramp next; alpha/emissive need a
+  renderer decision and approval.
+
 ## Sources
 
 **Normative and ground truth**

@@ -62,6 +62,52 @@ reused in new graphs. There is no runtime subgraph reference, so the current
 prototypes repeat the panel/inset/edge pattern rather than nesting a shared
 subgraph. This is a documented limitation, not a new core construct.
 
+## Phase B1 findings: what a QUOD-quality equipment panel actually needs
+
+The imported-texture experiment shows that a single flat procedural colour field
+is not the only gap. The **material authoring vocabulary** also lacks a small
+number of reusable composition mechanisms. A custom equipment panel needs the
+following, in priority order:
+
+1. **True directional bevel / inner bevel (high importance).** The existing
+   `glowrect` + `bump`/`normals` approach produces rounded inset bands but not a
+   consistent light-from-one-side edge. This is the main reason the Phase A
+   panels read as painted rectangles rather than machined housings. It is an
+   OpenKTG engine limitation, not merely a recipe-parameter problem.
+2. **Subgraph/reference reuse (high importance for authoring).** A convincing
+   panel composes repeated frames, fastener rings, keypads and vent banks. The
+   current DAG has no reusable subgraph; each recipe repeats nodes. This is an
+   authoring/composition limitation; the rendered result can still be built,
+   but the recipe grows and drifts.
+3. **Non-square textures and aspect-aware masks (high for strips/floor).** The
+   imported floor and hazard strips demonstrate that forcing square generation
+   either crops or stretches. A per-axis size is the smallest useful extension.
+4. **Multi-stop ramp / threshold-curve (medium-high).** Two-stop `colourise`
+   cannot express worn metal with a mid-tone band or a controlled dark/light
+   hierarchy. A parameterised 3-4 stop ramp is sufficient; a full gradient
+   editor is not needed.
+5. **Mirror/symmetry (medium).** Useful for paired rack bays and duplicated
+   fasteners, but not a blocker; recipes can duplicate nodes.
+6. **Alpha-mask composition (medium, renderer-dependent).** Needed for decals,
+   cut-out slots and indicator masks. Imported PNG alpha is preserved, but the
+   procedural graph cannot compose an alpha mask into a surface.
+7. **Emissive texture channel (medium, renderer-dependent).** Screens and LEDs
+   look emissive because they are separate unshaded geometry. A texture
+   emission channel would be a renderer/material change, not just a graph
+   operator.
+
+**Smallest justified extension:** add one **directional bevel/inner-bevel**
+operator (two edge colours, one light direction, inset width) plus optional
+**non-square graph dimensions**. These two solve the most visible equipment
+panel problems while preserving the existing DAG, determinism and frozen S1.
+Subgraph references and multi-stop ramps are next; alpha/emissive channels need
+a renderer decision and should not be smuggled into the texture path.
+
+**Not implemented in Phase B1.** No OpenKTG engine source, graph operator or
+frozen S1 file was changed. This is a proposal subject to approval before any
+substantial extension. The Phase A adapter resolution extension remains the only
+GCS-12 adapter change.
+
 ## Recommended next extensions (not implemented)
 
 1. A reusable **panel-frame** subgraph/reference with parameterised inset, edge

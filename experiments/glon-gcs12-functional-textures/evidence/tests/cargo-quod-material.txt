@@ -1,0 +1,51 @@
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+MATERIAL scenes/cargo-quod.gcs materials=20 cache=0 hits=0 misses=0
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png dimensions=128x128 format=7 bytes=65536 alpha_min=254 alpha_max=254
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png dimensions=192x128 format=7 bytes=98304 alpha_min=254 alpha_max=254
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png dimensions=128x128 format=7 bytes=65536 alpha_min=254 alpha_max=255
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png dimensions=64x64 format=7 bytes=16384 alpha_min=254 alpha_max=254
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png dimensions=64x64 format=7 bytes=16384 alpha_min=254 alpha_max=255
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png dimensions=128x128 format=7 bytes=65536 alpha_min=254 alpha_max=255
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png dimensions=128x128 format=7 bytes=65536 alpha_min=254 alpha_max=255
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png dimensions=64x64 format=7 bytes=16384 alpha_min=254 alpha_max=254
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png dimensions=14x128 format=7 bytes=7168 alpha_min=254 alpha_max=254
+MATERIAL images=9 image_cpu_bytes=416768
+MATERIAL cpu_bytes=416768 gpu_estimate=416768 prepare_ms=232.723 generation_ms=0.000
+MATERIAL graph_cache=0 graph_hits=0 graph_misses=0 graph_prepare_ms=0.001 graph_generation_ms=0.000
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+MATERIAL repeated_hash=identical hits=0 misses=0 graph_hits=0 graph_misses=0
+MATERIAL PASSED

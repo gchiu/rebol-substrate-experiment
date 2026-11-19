@@ -1,0 +1,21 @@
+scene gcs12-image-resource-test
+room width=8.0 depth=6.0 height=3.6
+spawn x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-3.0 rotation=0 width=2.4
+component switch 0 host=switch.0 init=0
+place switch 0 x=-2.8 y=1.2 z=-2.9 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.2 z=0.0 rotation=0 width=2.0
+link switch 0 light 0
+material 0 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png repeat=2.0
+material 1 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png repeat=1.0
+material 2 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png repeat=1.0
+palette 4 wall=0 panel=0 ceiling=0 floor=0 door=0 trim=0 vent=0 bed=0 machinery=0 rack=0 control=0 container=0 hazard=0
+surface wall material=0
+surface floor material=0
+surface ceiling material=0
+surface door material=0
+surface panel material=0
+surface trim material=0
+surface vent material=0

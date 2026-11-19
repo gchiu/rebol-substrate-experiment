@@ -1,116 +1,135 @@
-# GCS-12 — procedural functional surface library
+# GCS-12 — imported functional textures and procedural investigation
 
-**Status:** Phase A prototypes, capability audit, resolution experiment and
-Windows texture demo implemented. Phase B geometry-versus-texture comparisons
-are **not started**; stop for visual assessment.
+**Status:** Phase B1 implemented and automatically verified: CC0 QUOD texture
+incorporation, generic imported-image resources, cargo-bay palette assignment,
+controlled A/B/C renders, and a simplified-geometry comparison. **Stop for
+manual visual assessment before substantial OpenKTG extensions or Phase B2.**
+Phase B2 (one improved procedural equipment panel) is not implemented.
 
 Branch: `glon-gcs12-functional-textures`
 Base: GCS-11 `d17d655` (`glon-gcs11-materials`)
 Frozen S1: `f90496c26dc45c7a387d8fc8639cd2781507d3d2`
 
-This is a separate experimental track. The GCS-11 worktree/implementation is
-preserved; GCS-12 only adds a copied experimental host, original OpenKTG
-recipes, previews and a small Windows texture demo. No GCS-11 scene, spec,
-object or architecture file was changed in this worktree.
+GCS-11 remains preserved. This worktree adds a copied experimental host, original
+Phase A OpenKTG recipes, selected CC0 QUOD textures and Phase B1 scene/spec/
+resource-interface work. No frozen S1, parser, evaluator, GC or managed memory
+map file was changed.
 
-## What Phase A contains
+## Licensing correction
 
-- Eight original functional surface recipes:
-  reinforced bulkhead, machinery face, equipment rack, control panel, cargo
-  container, maintenance hatch, vent shutter and indicator panel.
-- Mixed resolutions: 256² for three hero surfaces, 128² for two, 64² for three.
-- Retained OpenKTG: **966,656 B** (33.5% of the GCS-11 2,883,584 B baseline).
-- A 32/64/128/256 resolution experiment for bulkhead/control panel:
-  **696,320 B** for eight variants.
-- A Windows texture demo showing previews on simple cubes.
-- Reference-only QUOD analysis; no QUOD image is packaged or committed.
+The official QUOD page was verified as **CC0 1.0 Universal (Public Domain
+Dedication)**. The earlier Phase A assumption that QUOD textures could not be
+incorporated is corrected. Selected textures are now included under
+`assets/quod/` and in the Windows bay package. The permission covers the
+released texture collection only, not QUOD source code, music, models or levels.
+Voluntary acknowledgement: textures by Daivuk (David St-Louis), QUOD texture
+collection, CC0 1.0; no endorsement implied. See `LICENSING-PROVENANCE.md`,
+`assets/quod/PROVENANCE.md` and `licenses/CC0-1.0.txt`.
 
-See `QUOD-REFERENCE-ANALYSIS.md`, `OPENKTG-CAPABILITY-AUDIT.md`,
-`FUNCTIONAL-SURFACES.md` and `materials/catalogue.json`.
+## Phase B1 contents
 
-## Scenes and previews
+- Generic `type=image` material provider using raylib image loading, original
+  dimensions, trilinear mipmaps, repeat wrap, RGBA/alpha preservation, path-keyed
+  sharing and scene-lifetime cleanup.
+- Generic `palette` mapping from Glon scene text to wall/panel/ceiling/floor/
+  door/trim/vent/bed and added machinery/rack/control/container/hazard roles.
+  No QUOD-specific material logic exists in C.
+- `scenes/cargo-quod.gcs`: imported QUOD palette for the existing cargo bay.
+- `scenes/cargo-procedural.gcs`: same cargo palette using original Phase A
+  OpenKTG functional textures (the B comparison).
+- `specs/spaceship-quod.glon`: existing GCS-11 architecture with only cargo
+  palette and cargo object finish roles changed. Clean compartments preserved.
+- `specs/spaceship-quod-simple.glon`: the same three cargo objects switched to
+  simplified draw geometry, with dimensions, placement, orientation and
+  collision/power flags preserved.
+- Controlled A/B/C screenshots and actual Windows-rendered C screenshots under
+  `evidence/comparison/`.
+- Resource, comparison, simplified-geometry and pipeline reports.
 
-- `scenes/functional.gcs`: eight functional graphs + material bindings.
-- `scenes/resolution.gcs`: bulkhead/control panel at 32/64/128/256.
-- `materials/previews/`: generated native-size previews and contact sheet.
-- `evidence/resolution/`: 1:1 native comparison and enlarged comparison.
-- `evidence/demo/`: Linux demo grid/close-up and Windows-rendered grid/close-up.
+See `RESOURCE-INTERFACE.md`, `RENDERING-COMPARISON.md`,
+`SIMPLIFIED-GEOMETRY.md`, `QUOD-REFERENCE-ANALYSIS.md` and
+`OPENKTG-CAPABILITY-AUDIT.md`.
 
-The original QUOD archive was analysed outside the repository at
-`C:\Users\anon_\Downloads\QUOD_textures.zip`; its contact sheet was generated in
-`/tmp/quod-analysis/` and is not distributed.
+## Phase A prototypes (preserved)
 
-## Build and run (Linux)
+Eight original functional surfaces in `scenes/functional.gcs`, 3x256^2 +
+2x128^2 + 3x64^2, retained 966,656 B; resolution experiment
+`scenes/resolution.gcs`; texture demo `demo/functional-demo.glon` and previews.
 
-The experimental host is a copy of the GCS-11 host with a bounded adapter
-resolution extension (32/64/128/256 square). Build:
+## Build and verify (Linux)
 
 ```bash
 cd experiments/glon-gcs12-functional-textures/host
 GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures make
-```
+cd ..
+export GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures
 
-Generate previews:
+# Image resources and sharing/alpha test
+host/build/glon-gcs11 --material-test scenes/test-image.gcs
+host/build/glon-gcs11 --material-test scenes/cargo-quod.gcs
 
-```bash
-cd experiments/glon-gcs12-functional-textures
-GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures \
-  host/build/glon-gcs11 --oktg-test scenes/functional.gcs
-GLON_ROOT=/mnt/d/repos/glon-worktrees/glon-gcs12-functional-textures \
-  host/build/glon-gcs11 --oktg-dump scenes/functional.gcs materials/previews
-```
+# B procedural determinism
+host/build/glon-gcs11 --oktg-test scenes/cargo-procedural.gcs
 
-Texture demo:
+# C cargo architecture/navigation/objects
+GCS9_MATERIALS=$PWD/scenes/cargo-quod.gcs \
+  host/build/glon-gcs11 --arch-test specs/spaceship-quod.glon
+GCS9_MATERIALS=$PWD/scenes/cargo-quod.gcs \
+  host/build/glon-gcs11 --object-test specs/spaceship-quod-simple.glon
 
-```bash
-./host/build/functional-demo --manifest demo/functional-demo.glon
-./host/build/functional-demo --manifest demo/functional-demo.glon --shot evidence/demo
+# Comparisons (same cameras)
+GCS9_MATERIALS=$PWD/scenes/cargo-quod.gcs \
+  host/build/glon-gcs11 --arch-shot specs/spaceship-quod.glon evidence/comparison/C
+GCS9_MATERIALS=$PWD/scenes/cargo-procedural.gcs \
+  host/build/glon-gcs11 --arch-shot specs/spaceship-quod.glon evidence/comparison/B
 ```
 
 ## Windows demonstration
 
-Launcher:
-`experiments/glon-gcs12-functional-textures/dist/windows/run-gcs12.bat`
+Exact launcher:
+`experiments/glon-gcs12-functional-textures/dist/windows/run-gcs12-bay.bat`
 
-The packaged demo includes:
-- `glon-gcs12-demo.exe`
-- `demo/functional-demo.glon`
-- `demo/previews/oktg-func-*.png`
-- `demo/contact-sheet.png`
-- `demo/examples-grid.png`, `demo/examples-closeup.png`
-- `demo/scenes/functional.gcs`, `demo/scenes/resolution.gcs`
-- `demo/catalogue.json`
-- raylib licence/readme
+No arguments. It starts the existing spaceship with the QUOD cargo palette. The
+package is under `dist/windows/bay/` and includes `glon-root`, specs, scenes,
+CC0 assets, licence/provenance, raylib/OpenKTG licences and selected comparison
+evidence. The Phase A texture demo remains `dist/windows/run-gcs12.bat`.
 
-The runtime demo needs only the manifest and preview PNGs. The scene graphs and
-catalogue are packaged for reproducibility/inspection; it does not require
-architecture specs, object specs or imported models because it renders simple
-cubes, not the GCS-11 world.
-
-The no-argument launcher was run through Windows interop; all eight textures
-loaded and Windows-rendered grid/close-up screenshots were captured. Physical
-Windows visual assessment is pending and not claimed.
+The no-argument bay launcher was run under Windows interop; all C textures loaded
+at their native dimensions and actual Windows-rendered C screenshots were
+captured. **Physical Windows visual assessment remains pending and is not
+claimed.**
 
 ## Measurements
 
-- `--oktg-test` Linux: prepare 66.5 ms, generation 66.1 ms, final 966,656 B,
-  peak 2,101,248 B, scratch 384 B; repeated identical.
-- Windows: prepare 58.7 ms, generation 58.4 ms, final 966,656 B; repeated
-  identical. Cross-platform hashes differ (platform floating point).
-- Resolution scene Linux 60.9/60.0 ms; Windows 47.4/47.3 ms; 696,320 B.
-- Recipes: 8,899 B text total; 9–19 nodes each.
-- Retained GPU upload uses the same RGBA dimensions; mipmap overhead is not
-  instrumented. No imported model texture is used by this track.
+| Item | Value |
+|---|---:|
+| QUOD PNG files included | 10 (9 used in C, + alpha indicator test) |
+| QUOD disk bytes | 95,088 |
+| C decoded image CPU | 416,768 B |
+| C OpenKTG clean baseline | 2,883,584 B |
+| C total texture bytes | 3,300,352 B |
+| B total texture bytes | 3,850,240 B |
+| C material prepare | 283.9 ms |
+| B material prepare | 185.7 ms |
+| C bench average | 17.50 ms, 57.1 FPS (n=180) |
+| B bench average | 15.92 ms, 62.8 FPS (n=180) |
+| Detailed / simple parts | cabinet 9/5, machinery 15/6, console 22/5 |
+| Detail / simple scene | 885/855 parts, 1797/1772 boxes, 22,016/21,716 triangles |
+| Simple-spec coplanar contacts | 0 |
+
+Resource costs are separated in `RESOURCE-INTERFACE.md`; these are automated
+measurements, not a Windows acceptance.
 
 ## Limitations
 
-- Phase B has not started; no object geometry simplification or comparison was
-  performed.
-- No true bevel/inner bevel, multi-stop colour ramp, mirror, subgraph reference,
-  non-square texture, alpha-mask composition or emissive texture channel.
-- Fasteners/LEDs are repeated glowrect grids; `cells` is too broad for discrete
-  screws.
-- Bulkhead/hatch prototypes are bright; rack modules are subtler than the QUOD
-  reference. These are first-pass surfaces for assessment.
-- No PBR, probe lighting, mesh caching/instancing, animation, audio, Android,
-  Phase C, enemies or combat. No QUOD assets are redistributed.
+- C improves recognition of walls, floor, container and rack faces but is not
+  QUOD parity: floor aspect/repetition, wall tiling, under-used control/
+  indicator textures and dark machinery faces remain.
+- No normal-map binding, emissive texture channel, alpha-mask composition, PBR,
+  probe lighting, mesh caching/instancing, animation, audio, Android, Phase C,
+  enemies or combat.
+- No substantial OpenKTG extension was implemented. The smallest proposal is a
+  directional bevel/inner-bevel and non-square graph dimensions; approval is
+  required.
+- Simplified geometry is an experiment only; machinery protrusions should be
+  retained pending visual assessment.

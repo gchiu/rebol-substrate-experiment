@@ -4,9 +4,13 @@
 **Archive:** 642,963 bytes, SHA-256
 `e255c370af6329c2d87a72113b057d805e09d5addc61592811d8db7342530e9f`
 **Analysis date:** 2026-11-19
-**Status:** reference-only inspection. No QUOD image is copied into this
-repository or the Windows distribution. The archive is not licensed for
-redistribution here; original GCS-12 recipes are used for implementation.
+**Status:** reference analysis plus incorporated CC0 resources in Phase B1.
+The official CC0 1.0 licence was verified on 2026-11-19. Selected textures are
+copied to `assets/quod/` and into the Windows bay demonstration; see
+`LICENSING-PROVENANCE.md` and `assets/quod/PROVENANCE.md`. This supersedes the
+earlier Phase A assumption that no QUOD image could be incorporated. The CC0
+permission covers the released textures only, not QUOD source code, music,
+models, levels or other assets.
 
 The supplied archive was accessible and contains 88 PNG files under
 `textures/` (637,084 bytes uncompressed). A contact sheet was generated at

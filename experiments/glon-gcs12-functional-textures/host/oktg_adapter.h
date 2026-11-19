@@ -11,11 +11,11 @@ extern "C" {
 #define OKTG_BACKEND_ID "openktg"
 #define OKTG_BACKEND_VERSION "8c8f82c2ae01133370e649bbc05916e7aceecadd"
 #define OKTG_TEX_SIZE 256
-#define OKTG_MAX_GRAPHS 11
+#define OKTG_MAX_GRAPHS 24
 #define OKTG_MAX_NODES 32
 #define OKTG_NAME_MAX 64
 #define OKTG_MAX_LIVE_BYTES (8u * 1024u * 1024u)
-#define OKTG_MAX_FINAL_BYTES (11u * 256u * 256u * 4u)
+#define OKTG_MAX_FINAL_BYTES (24u * 256u * 256u * 4u)
 
 enum {
     OKTG_FLAT = 0,
