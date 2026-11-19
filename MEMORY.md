@@ -1,3 +1,40 @@
+## 2026-11-19 — GCS-11 Phase B rendering correction and imported model
+
+- Commit `5adb72f` on `glon-gcs11-materials` (base `25b38e2`) corrects the
+  Phase B object rendering after manual Windows playtest. No frozen S1,
+  material recipe, GCS-7 or GCS-10 file changed; Phase C is not started.
+- Diagnostics (`--render-diagnostic`, `--object-test`) confirmed texture
+  binding was correct. The flat look came from object UVs using the 2.2–3.0 m
+  surface repeat against low-contrast panel textures; object parts now use a
+  0.45 m repeat and per-role tints. A tint path that briefly darkened world
+  floors was caught and restricted to object parts.
+- A dry coplanar-face audit found 23 pairs. Screen UI bars, screen mount, desk
+  modesty, bed footboard, locker/cabinet plinths/tops/doors, crate rails,
+  machinery housing/vents, console conduit and chair casters were fixed; the
+  audit now reports 0 for types 0–8. The five type-9 hits are an AABB false
+  positive on the tank/sphere cap.
+- Projection changed from raylib near/far 0.01/1000 to 0.05/300; the depth-bit
+  query returns 0 on both WSLg and native Windows/AMD (core-profile quirk);
+  GLFW default is 24-bit. Console/desk/chair received additional real geometry.
+- Added one CC0 Kenney Space Station `computer-system.glb` as object type 10
+  (`5adb72f`; source commit `3694c687...`; 17,552 B; 306 vertices/176 tris;
+  512×512 colormap). Glon still controls placement, rotation, scale, tint and
+  collision. It is a comparison resource, not a model library.
+- Windows `--model-bench 60`, 100 instances/frame: imported 1.025 ms vs
+  procedural 6.292 ms; imported texture 1,048,580 B; OpenKTG textures remain
+  2,097,152 B (total 3,145,732 B).
+- Corrected Windows 600-frame: objects stationary 4.739 ms/211.0 FPS,
+  traversal 4.749 ms/210.6 FPS; baseline 2.136 ms/468.1 FPS. 1,450 boxes,
+  17,576 triangles, 496 parts. Linux/WSLg ranges: objects 14.190–17.993 ms/
+  55.6–70.5 FPS stationary, 14.656–17.512 ms/57.1–68.2 FPS traversal.
+- Phase A surface composition is preserved; only subpixel edge-AA differences
+  from the near/far change (mean absolute channel difference ≤1.92). Packaged
+  Windows launcher verified with the imported model loaded. Grid 100-room
+  regression and frozen S1 pass.
+- Limits: imported model uses raylib's unlit material shader; no lighting
+  bridge, external model library, Phase C, enemies, combat, Android or further
+  material refinement. Evidence in `experiments/glon-gcs11-materials/evidence/`.
+
 ## 2026-11-19 — GCS-11 Phase B reusable spatial objects
 
 - Commit `5f14e52` on `glon-gcs11-materials` (base `25b38e2`, Phase A approved

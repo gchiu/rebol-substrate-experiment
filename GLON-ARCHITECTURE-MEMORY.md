@@ -2046,6 +2046,81 @@ interop; 64K reference map]
   material refinement, push, merge, tag or deployment. Evidence:
   `experiments/glon-gcs11-materials/{README.md,OBJECT-CATALOGUE.md,specs,evidence,dist/windows}`.
 
+## 24. GCS-11 Phase B rendering correction and imported model [MEASURED]
+
+[MEASURED 2026-11-19, branch `glon-gcs11-materials`, base `25b38e2`,
+correction `5adb72f`, raylib 5.5, Linux/WSLg and x86_64 Windows interop; 64K
+reference map]
+
+- **Trigger:** manual Windows playtest found objects largely untextured/flat,
+  overly primitive and showing visible glitches. Diagnostics were added before
+  fixes: `--render-diagnostic` (surface texture IDs/sizes/repeats, finish
+  mappings, GL info, near/far, depth query, dry coplanar audit, stationary/
+  moved views) and `--object-test` (audit plus malformed-record rejection).
+- **Texture binding:** confirmed correct. Object body/trim/accent surfaces were
+  bound to OpenKTG textures (IDs 3,4,6,8,9,10; 256×256); the bed slot is
+  intentionally unused. The flat look came from a 2.2–3.0 m surface UV repeat
+  on small object parts and low-contrast panel textures. Object parts now use
+  an explicit 0.45 m repeat and per-role tints; world surfaces retain their
+  approved repeats and white tint. A correction-path tint bug that darkened
+  world floors was caught and fixed by restricting tints to explicit object UV
+  calls.
+- **Coplanar/z-fighting:** the dry AABB face audit found 23 coplanar pairs.
+  Fixes covered screen UI bars and bottom mount, desk modesty panel, bed
+  footboard, locker/cabinet body-plinth-top caps and doors, crate rails,
+  machinery housing/vents, console conduit and chair casters. Audit now reports
+  0 pairs for procedural types 0–8; the five type-9 hits are an AABB false
+  positive between the cylindrical tank and spherical cap.
+- **Depth/projection:** raylib defaults are near 0.01 / far 1000. The host now
+  applies near 0.05 / far 300 for the 3D scene. `glGetIntegerv(GL_DEPTH_BITS)`
+  returns 0 on both WSLg/D3D12 and native Windows/AMD (core-profile default
+  framebuffer query quirk); GLFW's default depth buffer is 24-bit. No normal
+  near-plane clipping (player radius 0.35 m) or far-plane clipping occurs.
+- **Object detail:** console gained a screen hood, side supports, vent slats
+  and cable conduit; desk gained a return shelf/supports and grommet; chair
+  gained a four-arm base with casters. All changes are procedural geometry; no
+  new material graph was created.
+- **Imported model decision:** one CC0 Kenney Space Station
+  `computer-system.glb` was added under `assets/kenney-space-station/`
+  (source `shorepine/kenney` commit `3694c6879e487c108f55677be7dd2ca75b07cc3b`;
+  17,552 B; 306 vertices / 176 triangles; 512×512 colormap PNG 7,440 B). Object
+  type 10 is loaded once as a raylib `Model`; Glon still controls its record,
+  room, placement, rotation, scale, finish tint and collision. It is a reusable
+  comparison resource, not a hardcoded room furnishing or a model library.
+- **Comparison:** visual — the Kenney console has a more organic textured shape
+  but a saturated palette and raylib's default unlit shader, so it does not share
+  the room vertex lighting; procedural objects keep the approved clean style
+  and runtime lighting. Memory — imported texture adds 1,048,580 B uploaded;
+  procedural objects reuse the existing eight OpenKTG textures. Runtime —
+  Windows `--model-bench 60` with 100 instances/frame: imported 1.025 ms
+  (10.25 µs/instance), procedural 6.292 ms (62.92 µs/instance); Linux/WSLg
+  8.527 ms vs 13.955 ms. Composition — both use the same `arch/objs` record;
+  imported requires an asset/provenance bundle and loader.
+- **Corrected measurements (Windows, 600 frames):** no objects 2.136 ms /
+  468.1 FPS; corrected objects stationary 4.739 ms / 5.523 p95 / 211.0 FPS;
+  traversal 4.749 ms / 5.635 / 210.6 FPS; 1,450 boxes, 17,576 triangles and 496
+  object parts. Linux/WSLg ranges: objects 14.190–17.993 ms / 55.6–70.5 FPS
+  stationary, 14.656–17.512 ms / 57.1–68.2 FPS traversal; baseline
+  10.632–13.529 ms / 73.9–94.1 FPS.
+- **Memory:** OpenKTG textures 2,097,152 B + imported 1,048,580 B =
+  3,145,732 B total; host object records 1,720 B; host arrays 2,528 B vs 808 B;
+  loader 45,811; heap 34,768; GC 2. Windows model load 1.7–2.2 ms; WSLg
+  23–28 ms.
+- **Preservation:** no frozen S1, parser, evaluator, GC, memory-map, GCS-7 or
+  material recipe changed. Phase A surface composition/materials are preserved;
+  the near/far change causes only subpixel edge-AA differences (mean absolute
+  channel difference ≤1.92; measured in
+  `evidence/phase-b-correction/phase-a-preservation.txt`). Architecture and
+  object hashes remain deterministic; grid 100-room regression and frozen S1
+  pass. Packaged Windows launcher path remains
+  `experiments\glon-gcs11-materials\specs\spaceship.glon` and was verified
+  with the imported model loaded.
+- **Limits:** imported model is a single comparison resource using an unlit
+  material shader; no lighting bridge or external model library. Procedural
+  objects remain low-poly. No Phase C, enemies, combat, Android, material
+  refinement, editor, push, merge, tag or deployment. Evidence:
+  `experiments/glon-gcs11-materials/{README.md,RENDERING-INVESTIGATION.md,OBJECT-CATALOGUE.md,evidence/phase-b-correction,evidence/windows-phase-b-correction,assets,dist/windows}`.
+
 ## Sources
 
 **Normative and ground truth**
