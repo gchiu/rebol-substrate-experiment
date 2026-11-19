@@ -1,0 +1,233 @@
+[
+;; GCS-9 world construction vocabulary.
+;;
+;; Glon owns the construction recipe and emits a generic flat descriptor.
+;; The descriptor is not a grid format: a grid is only one recipe that emits
+;; room, connection and component records. Hosts copy the records into their
+;; own structures; no C code chooses rooms, adjacency, dimensions or materials.
+;;
+;; Descriptor layout (all coordinates in millimetres):
+;;   header: magic version units nrooms nconn ncomp spawn_room spawn_x
+;;           spawn_y spawn_z spawn_yaw                          (11 cells)
+;;   room:   id x z w d h palette                                (7 cells)
+;;   conn:   id a b wall_a wall_b width kind                     (7 cells)
+;;   comp:   id type room x y z rotation width init             (9 cells)
+;;
+;; kind: 0 = open portal, 1 = door.  comp type: 1 = switch, 2 = light.
+;; Records are fixed-size and counted by the header, so a future recipe may
+;; emit non-grid layouts without changing the descriptor schema.
+
+world/magic: 4609
+world/version: 1
+world/units-mm: 1000
+world/header-cells: 11
+world/room-cells: 7
+world/conn-cells: 7
+world/comp-cells: 9
+world/spacing-mm: 14000
+world/room-min-mm: 8000
+world/room-var-mm: 2001
+world/height-min-mm: 4000
+world/height-var-mm: 1001
+world/portal-width-mm: 2500
+world/light-width-mm: 2200
+
+;; Managed block helpers.  Same layout as the existing tuple-space/kaka
+;; helpers: [count, site, element...].
+world/new-block: masm 1 [
+    LIT 16 DIV LIT SCRATCH_C !
+    LIT SCRATCH_C @ LIT 2 ADD LIT 15 ADD LIT 16 DIV LIT 16 MUL
+    LIT GC_KIND_BLOCK CALL alloc LIT SCRATCH_A !
+    LIT SCRATCH_C @ LIT SCRATCH_A @ !
+    LIT 0 LIT SCRATCH_A @ LIT 1 ADD !
+    LIT 0 LIT SCRATCH_B !
+  nb-loop:
+    LIT SCRATCH_B @ LIT SCRATCH_C @ LT ZBRANCH nb-done
+    NONE LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ ADD !
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+    BRANCH nb-loop
+  nb-done:
+    LIT SCRATCH_A @ LIT T_BLOCK ADD ARITY 1 EXIT
+]
+
+world/bset: masm 3 [
+    LIT SCRATCH_C ! LIT SCRATCH_B !
+    DUP LIT 16 MOD SUB LIT SCRATCH_A !
+    LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD !
+    ARITY 0 EXIT
+]
+
+world/bget: masm 2 [
+    LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT 2 ADD
+    LIT SCRATCH_B @ LIT 16 DIV ADD @ ARITY 1 EXIT
+]
+
+;; Application-level deterministic PRNG, reusing the bounded NaSch LCG
+;; constants.  The 20-bit state is safe under the tagged-integer ceiling.
+world/seed: 1
+world/rows: 0
+world/cols: 0
+world/nrooms: 0
+world/nconn: 0
+world/ncomp: 0
+world/ci: 0
+world/desc: none
+world/mod: func [a m] [
+    r: - a * / a m m
+    either < r 0 [ + r m ] [ r ]
+]
+world/next: func [] [
+    world/seed: world/mod + * world/seed 101 12345 1048576
+]
+world/choose: func [n] [
+    world/mod world/next n
+]
+world/range: func [lo n] [ + lo world/choose n ]
+
+;; Descriptor writer helpers.
+world/emit-conn: func [desc id a b wa wb width kind] [
+    base: + world/header-cells * 7 world/nrooms
+    base: + base * 7 id
+    world/bset desc + base 0 id
+    world/bset desc + base 1 a
+    world/bset desc + base 2 b
+    world/bset desc + base 3 wa
+    world/bset desc + base 4 wb
+    world/bset desc + base 5 width
+    world/bset desc + base 6 kind
+]
+
+world/emit-comp: func [desc id h] [
+    base: + world/header-cells * 7 world/nrooms
+    base: + base * 7 world/nconn
+    base: + base * 9 id
+    world/bset desc + base 0 id
+    world/bset desc + base 1 2
+    world/bset desc + base 2 id
+    world/bset desc + base 3 0
+    world/bset desc + base 4 - h 400
+    world/bset desc + base 5 0
+    world/bset desc + base 6 0
+    world/bset desc + base 7 world/light-width-mm
+    world/bset desc + base 8 0
+]
+
+world/emit-room: func [desc i] [
+    either < i world/nrooms [
+        id: i
+        row: / id world/cols
+        col: - id * row world/cols
+        x: * col world/spacing-mm
+        z: * row world/spacing-mm
+        w: world/range world/room-min-mm world/room-var-mm
+        d: world/range world/room-min-mm world/room-var-mm
+        h: world/range world/height-min-mm world/height-var-mm
+        pal: world/choose 3
+        base: + world/header-cells * 7 id
+        world/bset desc + base 0 id
+        world/bset desc + base 1 x
+        world/bset desc + base 2 z
+        world/bset desc + base 3 w
+        world/bset desc + base 4 d
+        world/bset desc + base 5 h
+        world/bset desc + base 6 pal
+        world/emit-comp desc id h
+    ] [ none ]
+]
+
+;; Ten rooms per recursion frame.  The reverse-stack budget is finite; one
+;; frame per room is too deep at 100 rooms.  This keeps the recursion depth at
+;; ten while still using ordinary Glon functions and no new loop primitive.
+world/emit-rooms: func [desc i] [
+    either < i world/nrooms [
+        world/emit-room desc i
+        world/emit-room desc + i 1
+        world/emit-room desc + i 2
+        world/emit-room desc + i 3
+        world/emit-room desc + i 4
+        world/emit-room desc + i 5
+        world/emit-room desc + i 6
+        world/emit-room desc + i 7
+        world/emit-room desc + i 8
+        world/emit-room desc + i 9
+        world/emit-rooms desc + i 10
+    ] [ none ]
+]
+
+;; East connections: one for every adjacent pair in the same row.  Rows and
+;; columns are separated so recursion depth is rows + columns, not connections.
+world/emit-east-one: func [desc r c] [
+    a: + * r world/cols c
+    world/emit-conn desc world/ci a + a 1 3 2 world/portal-width-mm 0
+    world/ci: + world/ci 1
+]
+world/emit-east-cols: func [desc r c] [
+    either < c - world/cols 1 [
+        world/emit-east-one desc r c
+        world/emit-east-cols desc r + c 1
+    ] [ none ]
+]
+world/emit-east-rows: func [desc r] [
+    either < r world/rows [
+        world/emit-east-cols desc r 0
+        world/emit-east-rows desc + r 1
+    ] [ none ]
+]
+
+;; South connections: one for every adjacent pair in the same column.
+world/emit-south-one: func [desc r c] [
+    a: + * r world/cols c
+    world/emit-conn desc world/ci a + a world/cols 1 0 world/portal-width-mm 0
+    world/ci: + world/ci 1
+]
+world/emit-south-cols: func [desc r c] [
+    either < c world/cols [
+        world/emit-south-one desc r c
+        world/emit-south-cols desc r + c 1
+    ] [ none ]
+]
+world/emit-south-rows: func [desc r] [
+    either < r - world/rows 1 [
+        world/emit-south-cols desc r 0
+        world/emit-south-rows desc + r 1
+    ] [ none ]
+]
+
+;; The single high-level grid recipe.
+world/build-grid: func [rows cols seed] [
+    world/rows: rows
+    world/cols: cols
+    world/seed: seed
+    world/nrooms: * rows cols
+    world/nconn: - * 2 world/nrooms + rows cols
+    world/ncomp: world/nrooms
+    world/ci: 0
+    capacity: + world/header-cells * 7 world/nrooms
+    capacity: + capacity * 7 world/nconn
+    capacity: + capacity * 9 world/ncomp
+    world/desc: world/new-block capacity
+    world/bset world/desc 0 world/magic
+    world/bset world/desc 1 world/version
+    world/bset world/desc 2 world/units-mm
+    world/bset world/desc 3 world/nrooms
+    world/bset world/desc 4 world/nconn
+    world/bset world/desc 5 world/ncomp
+    world/bset world/desc 6 0
+    world/bset world/desc 7 0
+    world/bset world/desc 8 1700
+    world/bset world/desc 9 0
+    world/bset world/desc 10 0
+    world/emit-rooms world/desc 0
+    world/ci: 0
+    world/emit-east-rows world/desc 0
+    world/emit-south-rows world/desc 0
+    d: world/desc
+    world/desc: none
+    d
+]
+
+;; Explicit collection hook for the Phase A reclamation test.  The descriptor
+;; is ordinary managed data; after a host copies it, dropping the result lets
+;; the ordinary collector reclaim it.
+world/collect: masm [ CALL collect ARITY 0 EXIT ]
+]

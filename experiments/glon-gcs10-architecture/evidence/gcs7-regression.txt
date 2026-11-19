@@ -1,0 +1,15 @@
+python3 tests/test_library.py
+PASS frozen engine hashes
+PASS aluminium-machined hash=0c3d0e12 normal=149e265f peak=1576960
+PASS bulkhead-recessed hash=9c928645 normal=46458a18 peak=1576960
+PASS door-armoured hash=3c6247ca normal=d805bf15 peak=1576960
+PASS floor-industrial hash=5196768c normal=04625508 peak=1576960
+PASS paint-worn hash=4ef9a5b1 normal=ee65f94d peak=2101248
+PASS steel-brushed hash=1bc34c4a normal=903d727f peak=1576960
+PASS steel-corroded hash=c4c1c3cc normal=032143ba peak=2101248
+PASS vent-grille hash=a9d4f75e normal=e2b1a8aa peak=1576960
+PASS scene clean
+PASS scene worn
+PASS scene ai-authored
+PASS scene ai-session
+GCS-7 library tests PASSED

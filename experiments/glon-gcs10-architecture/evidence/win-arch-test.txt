@@ -1,0 +1,2 @@
+ARCH_TEST glon-root\experiments\glon-gcs10-architecture\specs\spaceship.glon rooms=7 conns=6 comps=7 route=3 hash=db807714427f60a9 repeat=db807714427f60a9 host_bytes=800 collision_nav=PASS
+ARCH_TEST glon-root\experiments\glon-gcs10-architecture\specs\spaceship.glon PASS

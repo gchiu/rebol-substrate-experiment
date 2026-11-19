@@ -1,0 +1,24 @@
+GCS-10 Phase B measurements
+2026-11-19
+Windows 1280x720, 600 frames for spaceship; 300 frames for mixed/alternate.
+
+Spaceship 7 rooms / 6 connections / 7 components, seed fixed by spec:
+  stationary: avg 0.799 ms, p95 1.572 ms, 1252.0 FPS, 78 box submissions, 936 triangles
+  traversal:  avg 0.844 ms, p95 1.600 ms, 1184.6 FPS, 78 box submissions, 936 triangles
+  startup 321.569 ms; build 3.951 ms; ingest 0.013 ms; geometry 0.003 ms;
+  material 79.013 ms; host arrays 800 B; retained textures 2,097,152 B;
+  loader 44,787 cells; managed heap 34,208 cells; GC 1.
+
+Alternate spaceship (300 frames stationary):
+  0.967 ms, 1034.3 FPS, 78 boxes, 936 triangles.
+
+Mixed explicit + 2x2 procedural annex (11 rooms / 11 connections / 11 components, 300 frames stationary):
+  0.875 ms, 1142.7 FPS, 132 boxes, 1,584 triangles.
+
+Determinism hashes:
+  spaceship:      db807714427f60a9 (repeat identical)
+  spaceship-alt:  d7ee669ae9c59759
+  spaceship-mixed:082fa02e0c2d1bb3 (repeat identical)
+
+Grid regression: 100 rooms / 180 connections / 100 components; 44,422 loader;
+37,248 heap; 3 GC; 3,232 cells reclaimed; collision/path/navigation PASS.

@@ -1,0 +1,289 @@
+[
+;; GCS-10 architectural vocabulary.
+;;
+;; This file is loaded after world.glon.  It emits the same generic descriptor
+;; as Phase A, but from an explicit architectural specification supplied as
+;; Glon data:
+;;
+;;   arch/rooms: [ [ name purpose x z width depth height palette ] ... ]
+;;   arch/conns: [ [ room_a room_b wall_a wall_b width kind ] ... ]
+;;   arch/comps: [ [ id type room x y z rotation width init ] ... ]
+;;   arch/spawn: [ room x y z yaw ]
+;;
+;; Names and purposes stay in this authoring specification.  The Phase A
+;; descriptor carries numeric IDs, geometry, palette and component records; it
+;; has no string-name table.  The host therefore does not display room names.
+;; Grid and explicit recipes share the same descriptor and host.
+
+arch/rows: 0
+arch/cols: 0
+arch/n0: 0
+arch/ncomp0: 0
+arch/nconn0: 0
+arch/ox: 0
+arch/oz: 0
+arch/spacing: 0
+arch/seed: 0
+arch/connector-room: 0
+arch/connector-wall: 0
+arch/connector-grid: 0
+arch/gridrooms: 0
+arch/gridconns: 0
+arch/ci: 0
+arch/rooms: []
+arch/conns: []
+arch/comps: []
+arch/spawn: [ 0 0 1700 0 0 ]
+
+arch/emit-room: func [desc i] [
+    row: block-at arch/rooms i
+    id: i
+    x: block-at row 2
+    z: block-at row 3
+    w: block-at row 4
+    d: block-at row 5
+    h: block-at row 6
+    pal: block-at row 7
+    base: + world/header-cells * 7 id
+    world/bset desc + base 0 id
+    world/bset desc + base 1 x
+    world/bset desc + base 2 z
+    world/bset desc + base 3 w
+    world/bset desc + base 4 d
+    world/bset desc + base 5 h
+    world/bset desc + base 6 pal
+]
+
+arch/emit-comp: func [desc i] [
+    row: block-at arch/comps i
+    base: + world/header-cells * 7 world/nrooms
+    base: + base * 7 world/nconn
+    base: + base * 9 i
+    world/bset desc + base 0 i
+    world/bset desc + base 1 block-at row 1
+    world/bset desc + base 2 block-at row 2
+    world/bset desc + base 3 block-at row 3
+    world/bset desc + base 4 block-at row 4
+    world/bset desc + base 5 block-at row 5
+    world/bset desc + base 6 block-at row 6
+    world/bset desc + base 7 block-at row 7
+    world/bset desc + base 8 block-at row 8
+]
+
+arch/emit-rooms: func [desc i] [
+    either < i world/nrooms [
+        arch/emit-room desc i
+        arch/emit-rooms desc + i 1
+    ] [ none ]
+]
+
+arch/emit-conns: func [desc i] [
+    either < i world/nconn [
+        row: block-at arch/conns i
+        world/emit-conn desc i block-at row 0 block-at row 1
+            block-at row 2 block-at row 3 block-at row 4 block-at row 5
+        arch/emit-conns desc + i 1
+    ] [ none ]
+]
+
+arch/emit-comps: func [desc i] [
+    either < i world/ncomp [
+        arch/emit-comp desc i
+        arch/emit-comps desc + i 1
+    ] [ none ]
+]
+
+;; Build a descriptor from explicit architectural data.  The same generic host
+;; ingestion and renderer are used as for world/build-grid.
+arch/build-spec: func [rooms conns comps spawn] [
+    arch/rooms: rooms
+    arch/conns: conns
+    arch/comps: comps
+    arch/spawn: spawn
+    world/nrooms: block-len rooms
+    world/nconn: block-len conns
+    world/ncomp: block-len comps
+    capacity: + world/header-cells * 7 world/nrooms
+    capacity: + capacity * 7 world/nconn
+    capacity: + capacity * 9 world/ncomp
+    world/desc: world/new-block capacity
+    world/bset world/desc 0 world/magic
+    world/bset world/desc 1 world/version
+    world/bset world/desc 2 world/units-mm
+    world/bset world/desc 3 world/nrooms
+    world/bset world/desc 4 world/nconn
+    world/bset world/desc 5 world/ncomp
+    world/bset world/desc 6 block-at spawn 0
+    world/bset world/desc 7 block-at spawn 1
+    world/bset world/desc 8 block-at spawn 2
+    world/bset world/desc 9 block-at spawn 3
+    world/bset world/desc 10 block-at spawn 4
+    arch/emit-rooms world/desc 0
+    arch/emit-conns world/desc 0
+    arch/emit-comps world/desc 0
+    d: world/desc
+    world/desc: none
+    d
+]
+
+;; Host entry point after loading a user specification file.  Change
+;; arch/rooms, arch/conns, arch/comps and arch/spawn in Glon source/data; no C
+;; rebuild is needed.  The grid recipe remains world/build-grid.
+arch/build-current: func [] [
+    arch/build-spec arch/rooms arch/conns arch/comps arch/spawn
+]
+
+;; Generic record writers used by the mixed explicit+procedural recipe.
+arch/write-room: func [desc id x z w d h pal] [
+    base: + world/header-cells * 7 id
+    world/bset desc + base 0 id
+    world/bset desc + base 1 x
+    world/bset desc + base 2 z
+    world/bset desc + base 3 w
+    world/bset desc + base 4 d
+    world/bset desc + base 5 h
+    world/bset desc + base 6 pal
+]
+
+arch/write-comp: func [desc id type room x y z rot width init] [
+    base: + world/header-cells * 7 world/nrooms
+    base: + base * 7 world/nconn
+    base: + base * 9 id
+    world/bset desc + base 0 id
+    world/bset desc + base 1 type
+    world/bset desc + base 2 room
+    world/bset desc + base 3 x
+    world/bset desc + base 4 y
+    world/bset desc + base 5 z
+    world/bset desc + base 6 rot
+    world/bset desc + base 7 width
+    world/bset desc + base 8 init
+]
+
+arch/emit-rooms-n: func [desc i n] [
+    either < i n [
+        arch/emit-room desc i
+        arch/emit-rooms-n desc + i 1 n
+    ] [ none ]
+]
+arch/emit-conns-n: func [desc i n] [
+    either < i n [
+        row: block-at arch/conns i
+        world/emit-conn desc i block-at row 0 block-at row 1
+            block-at row 2 block-at row 3 block-at row 4 block-at row 5
+        arch/emit-conns-n desc + i 1 n
+    ] [ none ]
+]
+arch/emit-comps-n: func [desc i n] [
+    either < i n [
+        arch/emit-comp desc i
+        arch/emit-comps-n desc + i 1 n
+    ] [ none ]
+]
+
+;; Procedural 2-D annex.  The annex is generated at construction time from
+;; arch/annex = [ rows cols origin_x origin_z spacing seed connector_room
+;;                 connector_wall connector_grid_index ].
+arch/emit-annex-room: func [desc index] [
+    row: / index arch/cols
+    col: - index * row arch/cols
+    x: + arch/ox * col arch/spacing
+    z: + arch/oz * row arch/spacing
+    w: world/range 8000 2001
+    d: world/range 8000 2001
+    h: world/range 4000 1001
+    pal: world/choose 3
+    id: + arch/n0 index
+    arch/write-room desc id x z w d h pal
+    cid: + arch/ncomp0 index
+    arch/write-comp desc cid 2 id 0 - h 400 0 0 2200 0
+]
+arch/emit-annex-rooms: func [desc i] [
+    either < i arch/gridrooms [
+        arch/emit-annex-room desc i
+        arch/emit-annex-rooms desc + i 1
+    ] [ none ]
+]
+arch/emit-annex-east-cols: func [desc r c] [
+    either < c - arch/cols 1 [
+        a: + * r arch/cols c
+        world/emit-conn desc arch/ci + arch/n0 a + arch/n0 + a 1 3 2 2600 0
+        arch/ci: + arch/ci 1
+        arch/emit-annex-east-cols desc r + c 1
+    ] [ none ]
+]
+arch/emit-annex-east-rows: func [desc r] [
+    either < r arch/rows [
+        arch/emit-annex-east-cols desc r 0
+        arch/emit-annex-east-rows desc + r 1
+    ] [ none ]
+]
+arch/emit-annex-south-cols: func [desc r c] [
+    either < c arch/cols [
+        a: + * r arch/cols c
+        world/emit-conn desc arch/ci + arch/n0 a + arch/n0 + a arch/cols 1 0 2600 0
+        arch/ci: + arch/ci 1
+        arch/emit-annex-south-cols desc r + c 1
+    ] [ none ]
+]
+arch/emit-annex-south-rows: func [desc r] [
+    either < r - arch/rows 1 [
+        arch/emit-annex-south-cols desc r 0
+        arch/emit-annex-south-rows desc + r 1
+    ] [ none ]
+]
+
+;; Mixed recipe: explicit architecture plus a generated grid section joined by
+;; one explicit portal.  Both sections use the same descriptor and host.
+arch/build-mixed: func [rooms conns comps spawn annex] [
+    arch/rooms: rooms
+    arch/conns: conns
+    arch/comps: comps
+    arch/spawn: spawn
+    arch/n0: block-len rooms
+    arch/ncomp0: block-len comps
+    arch/nconn0: block-len conns
+    arch/rows: block-at annex 0
+    arch/cols: block-at annex 1
+    arch/ox: block-at annex 2
+    arch/oz: block-at annex 3
+    arch/spacing: block-at annex 4
+    arch/seed: block-at annex 5
+    arch/connector-room: block-at annex 6
+    arch/connector-wall: block-at annex 7
+    arch/connector-grid: block-at annex 8
+    arch/gridrooms: * arch/rows arch/cols
+    arch/gridconns: - * 2 arch/gridrooms + arch/rows arch/cols
+    world/nrooms: + arch/n0 arch/gridrooms
+    world/nconn: + + arch/nconn0 arch/gridconns 1
+    world/ncomp: + arch/ncomp0 arch/gridrooms
+    capacity: + world/header-cells * 7 world/nrooms
+    capacity: + capacity * 7 world/nconn
+    capacity: + capacity * 9 world/ncomp
+    world/desc: world/new-block capacity
+    world/bset world/desc 0 world/magic
+    world/bset world/desc 1 world/version
+    world/bset world/desc 2 world/units-mm
+    world/bset world/desc 3 world/nrooms
+    world/bset world/desc 4 world/nconn
+    world/bset world/desc 5 world/ncomp
+    world/bset world/desc 6 block-at spawn 0
+    world/bset world/desc 7 block-at spawn 1
+    world/bset world/desc 8 block-at spawn 2
+    world/bset world/desc 9 block-at spawn 3
+    world/bset world/desc 10 block-at spawn 4
+    arch/emit-rooms-n world/desc 0 arch/n0
+    arch/emit-conns-n world/desc 0 arch/nconn0
+    arch/emit-comps-n world/desc 0 arch/ncomp0
+    world/seed: arch/seed
+    arch/ci: arch/nconn0
+    arch/emit-annex-rooms world/desc 0
+    arch/emit-annex-east-rows world/desc 0
+    arch/emit-annex-south-rows world/desc 0
+    world/emit-conn world/desc arch/ci arch/connector-room
+        + arch/n0 arch/connector-grid arch/connector-wall 2 2600 0
+    d: world/desc
+    world/desc: none
+    d
+]
+]
