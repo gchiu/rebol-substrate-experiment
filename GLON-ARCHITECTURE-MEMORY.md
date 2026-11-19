@@ -2381,8 +2381,9 @@ independent `repeat_x`/`repeat_y`, `uv_offset_x`/`uv_offset_y`, `tint` and
 `emissive`. The C floor preserves its 192x128 3:2 source aspect with
 `repeat_x=3.2`, `repeat_y=2.133333`; the wall uses a low-repeat cropped
 128x128 plate to remove texture-frame repetition; trim uses a darkened vent
-material. The structural finish and the global finish table were reverted to
-their B1 mappings so clean compartments remain pixel-identical.
+material. Cargo structural ribs, overhead beams and service runs are remapped
+to the darker machinery finish in `spaceship-quod.glon`; the global finish table
+was restored to B1, so clean compartments remain pixel-identical.
 
 A bounded emissive material channel adds palette roles `screen`, `light` and
 `indicator`, mapped by object finish 5/6/8/9 only when an imported or OpenKTG
