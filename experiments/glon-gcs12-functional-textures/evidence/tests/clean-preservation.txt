@@ -1,0 +1,14 @@
+Clean compartment comparison
+Baseline: /tmp/gcs12-b1 built from commit ab7998b, same C scene and cameras.
+Corrected: current worktree, scene scenes/cargo-quod.gcs, spec specs/spaceship-quod.glon.
+16-crew-objects.png: pixel-identical (diff bbox none, mean 0.0)
+18-screen-close.png: pixel-identical (diff bbox none, mean 0.0)
+19-machinery-close.png: pixel-identical (diff bbox none, mean 0.0)
+Cargo palette changes do not alter clean rooms. The full GCS-11 scene render
+differs only because its cargo palette is the accepted GCS-11 palette, not C.
+b4164dd2c2b3f5336a254e401c2ceb6209c6521fcc5e52633d614c3ccd7e24a4  /tmp/b1clean/16-crew-objects.png
+b4164dd2c2b3f5336a254e401c2ceb6209c6521fcc5e52633d614c3ccd7e24a4  evidence/comparison/C-corrected/16-crew-objects.png
+f729162761437ae8e2d4f1aac0c85c861b16051f5fffa80eb3a7c8af1243c052  /tmp/b1clean/18-screen-close.png
+f729162761437ae8e2d4f1aac0c85c861b16051f5fffa80eb3a7c8af1243c052  evidence/comparison/C-corrected/18-screen-close.png
+33db8dc9ad4a46138cc04568a61617af574afd012569aeb88bd98118b0562622  /tmp/b1clean/19-machinery-close.png
+33db8dc9ad4a46138cc04568a61617af574afd012569aeb88bd98118b0562622  evidence/comparison/C-corrected/19-machinery-close.png

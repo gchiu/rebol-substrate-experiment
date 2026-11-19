@@ -52,13 +52,19 @@ cp "$EXP/licenses/CC0-1.0.txt" "$DIST/glon-root/experiments/glon-gcs12-functiona
 cp "$EXP/assets/quod/PROVENANCE.md" "$DIST/glon-root/experiments/glon-gcs12-functional-textures/assets/quod/"
 cp "$HERE/run-gcs12-bay.bat" "$DIST/run-gcs12-bay.bat"
 cp "$EXP/README.md" "$EXP/RESOURCE-INTERFACE.md" "$EXP/RENDERING-COMPARISON.md" \
-   "$EXP/SIMPLIFIED-GEOMETRY.md" "$EXP/LICENSING-PROVENANCE.md" "$EXP/QUOD-REFERENCE-ANALYSIS.md" \
-   "$EXP/OPENKTG-CAPABILITY-AUDIT.md" "$DIST/"
+   "$EXP/RENDERING-CORRECTIONS.md" "$EXP/SIMPLIFIED-GEOMETRY.md" \
+   "$EXP/LIGHTING-PROBE-PROPOSAL.md" "$EXP/LICENSING-PROVENANCE.md" \
+   "$EXP/QUOD-REFERENCE-ANALYSIS.md" "$EXP/OPENKTG-CAPABILITY-AUDIT.md" "$DIST/"
 cp "$EXP/materials/catalogue.json" "$EXP/evidence/measurements.txt" "$DIST/"
 mkdir -p "$DIST/evidence/comparison"
 cp "$EXP/evidence/comparison/A-B-C-contact-sheet.png" "$DIST/evidence/comparison/"
 cp "$EXP/evidence/comparison/simplified-contact-sheet.png" "$DIST/evidence/comparison/"
+cp "$EXP/evidence/comparison/C-correction-before-after.png" "$DIST/evidence/comparison/"
+cp "$EXP/evidence/comparison/C-detailed-simple-contact-sheet.png" "$DIST/evidence/comparison/"
 mkdir -p "$DIST/evidence/comparison/A" "$DIST/evidence/comparison/B" "$DIST/evidence/comparison/C" "$DIST/evidence/comparison/C-simple" "$DIST/evidence/comparison/windows/C"
+cp -a "$EXP/evidence/comparison/C-corrected" "$EXP/evidence/comparison/B-corrected" \
+      "$EXP/evidence/comparison/C-simple-corrected" "$EXP/evidence/comparison/B-simple-corrected" \
+      "$DIST/evidence/comparison/"
 for f in 15-cargo-objects.png 23-cargo-machinery.png 32-cargo-indicator.png; do
   cp "$EXP/evidence/comparison/A/$f" "$DIST/evidence/comparison/A/"
   cp "$EXP/evidence/comparison/B/$f" "$DIST/evidence/comparison/B/"
@@ -71,7 +77,12 @@ done
 for f in 15-cargo-objects.png 23-cargo-machinery.png 32-cargo-indicator.png; do
   cp "$EXP/evidence/comparison/windows/C/$f" "$DIST/evidence/comparison/windows/C/"
 done
-cp "$EXP/evidence/comparison/windows/launcher-noargs.txt" "$DIST/evidence/comparison/windows/"
+mkdir -p "$DIST/evidence/comparison/windows/C-corrected"
+for f in 15-cargo-objects.png 23-cargo-machinery.png 32-cargo-indicator.png \
+         34-simple-cabinet.png 35-simple-machinery.png 36-simple-console.png; do
+  cp "$EXP/evidence/comparison/windows/C-corrected/$f" "$DIST/evidence/comparison/windows/C-corrected/"
+done
+cp "$EXP/evidence/comparison/windows/launcher-noargs-final.txt" "$DIST/evidence/comparison/windows/"
 rm -f "$DIST/glon-gcs12.pdb" "$DIST/glon_raylib_host.lib"
 cp "$HERE/README-GCS12-BAY.txt" "$DIST/README-GCS12-BAY.txt"
 echo "packaged $DIST"

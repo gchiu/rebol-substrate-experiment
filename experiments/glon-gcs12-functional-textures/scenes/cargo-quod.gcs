@@ -155,13 +155,15 @@ surface vent material=6
 # surface lines above remain the clean/default mapping.
 
 # GCS-12 imported QUOD CC0 resources (selected from the released collection)
-material 11 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png repeat=2.4
-material 12 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png repeat=3.2
+material 11 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png repeat=0.8 tint=238,238,234 uv_offset_x=0.10 uv_offset_y=0.10
+material 12 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png repeat_x=3.2 repeat_y=2.133333 tint=242,244,246
 material 13 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png repeat=2.0
-material 14 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png repeat=1.6
-material 15 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png repeat=1.2
+material 14 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png repeat=1.4 tint=134,140,148 uv_offset_x=0.05 uv_offset_y=0.05
+material 15 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png repeat=1.0 emissive=1.0 tint=255,255,255
 material 16 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png repeat=1.8
 material 17 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png repeat=2.0
-material 18 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png repeat=1.6
-material 19 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png repeat=1.0
-palette 4 wall=11 panel=11 ceiling=11 floor=12 door=13 trim=14 vent=14 bed=15 machinery=16 rack=17 control=15 container=18 hazard=19 lighting=industrial
+material 18 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png repeat=1.6 tint=244,238,232
+material 19 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png repeat=1.0 tint=230,230,220
+material 20 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png repeat=1.0 emissive=1.0
+material 21 type=image file=experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png repeat=1.0 emissive=1.0
+palette 4 wall=11 panel=11 ceiling=11 floor=12 door=13 trim=14 vent=14 bed=15 machinery=16 rack=17 control=15 container=18 hazard=19 screen=15 light=21 indicator=20 lighting=industrial

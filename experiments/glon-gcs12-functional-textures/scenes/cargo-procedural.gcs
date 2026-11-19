@@ -298,9 +298,9 @@ oktg_output node=14
 material 11 type=openktg graph=func-bulkhead repeat=2.4
 material 12 type=openktg graph=func-machinery-face repeat=1.8
 material 13 type=openktg graph=func-equipment-rack repeat=2.0
-material 14 type=openktg graph=func-control-panel repeat=1.2
+material 14 type=openktg graph=func-control-panel repeat=1.0 emissive=1.0
 material 15 type=openktg graph=func-container-face repeat=1.6
 material 16 type=openktg graph=func-maintenance-hatch repeat=1.6
 material 17 type=openktg graph=func-vent-shutter repeat=1.6
-material 18 type=openktg graph=func-indicator-panel repeat=1.0
-palette 4 wall=11 panel=11 ceiling=11 floor=9 door=15 trim=17 vent=17 bed=14 machinery=12 rack=13 control=14 container=15 hazard=18 lighting=industrial
+material 18 type=openktg graph=func-indicator-panel repeat=1.0 emissive=1.0
+palette 4 wall=11 panel=11 ceiling=11 floor=9 door=15 trim=17 vent=17 bed=14 machinery=12 rack=13 control=14 container=15 hazard=18 screen=14 light=18 indicator=18 lighting=industrial

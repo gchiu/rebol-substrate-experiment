@@ -1,5 +1,13 @@
 # Controlled rendering comparison
 
+**Status:** the Phase B1 comparison below is historical. The accepted rendering
+corrections are applied in `C-corrected/`, `B-corrected/` and
+`C-simple-corrected/`; see `C-correction-before-after.png` and
+`RENDERING-CORRECTIONS.md`. The corrected C floor uses independent axis UVs,
+the wall uses a cropped low-repeat plate, control/indicator textures are used on
+emissive surfaces, and the structural trim is dark. Physical Windows visual
+assessment is still pending.
+
 ## Camera and configuration
 
 The comparison uses the existing cargo-bay camera positions and the same
@@ -72,3 +80,22 @@ Windows launcher was run with no arguments under Windows interop and loaded all
 C textures at their native sizes; a physical visual assessment is still
 required. The simplified comparison is separate and does not alter the A/B/C
 images above.
+
+## Correction-pass result
+
+Identical B1/C cameras (`15`, `23`, `32`) are preserved in the before/after
+contact sheet. At those cameras:
+
+- the floor keeps its 3:2 source aspect through independent UV axes;
+- the wall no longer tiles a framed panel at high frequency; its texture-frame
+  duplication is removed, while real geometry seams remain;
+- structural ribs and trim use the darker trim material;
+- the console display shows the imported control texture instead of a flat cyan
+  rectangle; powered-off parts dim, but no surrounding light is cast;
+- lighting strips/indicators use bounded unshaded emissive materials.
+
+C remains the preferred provider. The remaining limitations are low texture
+resolution, no sRGB/linear correction, no normal or PBR channels, and the
+deliberately separate unapproved probe proposal. B is retained as the
+procedural-provider comparison and as evidence that emissive materials work
+without imported images.

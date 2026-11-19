@@ -1,0 +1,9 @@
+MATERIAL scenes/cargo-procedural.gcs materials=19 cache=0 hits=0 misses=0
+MATERIAL images=0 image_cpu_bytes=0
+MATERIAL emissive=2 missing_textures=0
+MATERIAL UV id=14 rx=1.000 ry=1.000 ox=0.000 oy=0.000 emissive=1.000 tint=255,255,255
+MATERIAL UV id=18 rx=1.000 ry=1.000 ox=0.000 oy=0.000 emissive=1.000 tint=255,255,255
+MATERIAL cpu_bytes=0 gpu_estimate=0 prepare_ms=328.615 generation_ms=0.000
+MATERIAL graph_cache=0 graph_hits=0 graph_misses=0 graph_prepare_ms=0.002 graph_generation_ms=0.000
+MATERIAL repeated_hash=identical hits=0 misses=0 graph_hits=0 graph_misses=0
+MATERIAL PASSED

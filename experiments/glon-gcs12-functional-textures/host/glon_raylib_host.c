@@ -119,7 +119,10 @@ typedef struct {
     float plate, seam, wear;
     float grid, density, glow;
     int graph_id;
-    float repeat;
+    float repeat, repeat_x, repeat_y;
+    unsigned char tint[3];
+    float emissive;
+    float uv_offset_x, uv_offset_y;
     char oktg_graph[OKTG_NAME_MAX];
     char oktg_normal[OKTG_NAME_MAX];
     char image_path[512];
@@ -155,6 +158,7 @@ typedef struct {
     int pal_vent[MAX_PALETTES], pal_bed[MAX_PALETTES];
     int pal_machinery[MAX_PALETTES], pal_rack[MAX_PALETTES], pal_control[MAX_PALETTES];
     int pal_container[MAX_PALETTES], pal_hazard[MAX_PALETTES];
+    int pal_screen[MAX_PALETTES], pal_light[MAX_PALETTES], pal_indicator[MAX_PALETTES];
     int pal_industrial[MAX_PALETTES];
 } SceneConfig;
 
@@ -314,10 +318,15 @@ static float active_rep_door = 4, active_rep_bed = 4, active_rep_panel = 4;
 static float active_rep_trim = 4, active_rep_vent = 4;
 static int active_surf_machinery = -1, active_surf_rack = -1, active_surf_control = -1;
 static int active_surf_container = -1, active_surf_hazard = -1;
+static int active_surf_screen = -1, active_surf_light = -1, active_surf_indicator = -1;
 static float active_rep_machinery = 4, active_rep_rack = 4, active_rep_control = 4;
 static float active_rep_container = 4, active_rep_hazard = 4;
+static float active_rep_screen = 4, active_rep_light = 4, active_rep_indicator = 4;
 static Color active_floor_tint = {255, 255, 255, 255};
-static float mat_repeat[MAX_MATERIALS];
+static float mat_repeat[MAX_MATERIALS], mat_repeat_x[MAX_MATERIALS], mat_repeat_y[MAX_MATERIALS];
+static unsigned char mat_tint[MAX_MATERIALS][3];
+static float mat_emissive[MAX_MATERIALS];
+static float mat_uv_offset_x[MAX_MATERIALS], mat_uv_offset_y[MAX_MATERIALS];
 static Mesh mat_unit_cube;
 static int mat_unit_cube_ready;
 
@@ -810,12 +819,13 @@ static int palette_parse_line(SceneConfig *cfg, const char *line) {
     int id;
     if (sscanf(line, "palette %d", &id) != 1 || id < 0 || id >= MAX_PALETTES) return -1;
     if (cfg->pal_present[id]) return -1;
-    int values[14]; /* wall,panel,ceiling,floor,door,trim,vent,bed,machinery,rack,control,container,hazard,industrial */
-    for (int i = 0; i < 14; i++) values[i] = -1;
-    const char *keys[13] = {"wall=", "panel=", "ceiling=", "floor=", "door=",
+    int values[17]; /* wall,panel,ceiling,floor,door,trim,vent,bed,machinery,rack,control,container,hazard,screen,light,indicator,industrial */
+    for (int i = 0; i < 17; i++) values[i] = -1;
+    const char *keys[16] = {"wall=", "panel=", "ceiling=", "floor=", "door=",
                             "trim=", "vent=", "bed=", "machinery=", "rack=",
-                            "control=", "container=", "hazard="};
-    for (int i = 0; i < 13; i++) {
+                            "control=", "container=", "hazard=", "screen=",
+                            "light=", "indicator="};
+    for (int i = 0; i < 16; i++) {
         const char *p = strstr(line, keys[i]);
         if (p) {
             int v = -1;
@@ -823,7 +833,7 @@ static int palette_parse_line(SceneConfig *cfg, const char *line) {
             values[i] = v;
         }
     }
-    if (strstr(line, "lighting=industrial")) values[13] = 1;
+    if (strstr(line, "lighting=industrial")) values[16] = 1;
     cfg->pal_present[id] = 1;
     cfg->pal_wall[id] = values[0]; cfg->pal_panel[id] = values[1];
     cfg->pal_ceiling[id] = values[2]; cfg->pal_floor[id] = values[3];
@@ -831,7 +841,11 @@ static int palette_parse_line(SceneConfig *cfg, const char *line) {
     cfg->pal_vent[id] = values[6]; cfg->pal_bed[id] = values[7];
     cfg->pal_machinery[id] = values[8]; cfg->pal_rack[id] = values[9];
     cfg->pal_control[id] = values[10]; cfg->pal_container[id] = values[11];
-    cfg->pal_hazard[id] = values[12]; cfg->pal_industrial[id] = values[13] == 1;
+    cfg->pal_hazard[id] = values[12];
+    cfg->pal_screen[id] = values[13];
+    cfg->pal_light[id] = values[14];
+    cfg->pal_indicator[id] = values[15];
+    cfg->pal_industrial[id] = values[16] == 1;
     return 0;
 }
 
@@ -845,7 +859,10 @@ static int material_parse_line(SceneConfig *cfg, const char *line) {
     d.id = id; d.seed = 0; d.grain = 0; d.frequency = 8; d.strength = 0.2f;
     d.scratches = 0; d.plate = 4; d.seam = 0.08f; d.wear = 0.1f;
     d.grid = 16; d.density = 0.2f; d.glow = 1.0f;
-    d.graph_id = -1; d.repeat = 4.0f;
+    d.graph_id = -1; d.repeat = 4.0f; d.repeat_x = 0; d.repeat_y = 0;
+    d.emissive = 0.0f;
+    d.uv_offset_x = d.uv_offset_y = 0.0f;
+    d.tint[0] = d.tint[1] = d.tint[2] = 255;
     d.oktg_graph[0] = 0; d.oktg_normal[0] = 0;
     d.base[0] = 128; d.base[1] = 128; d.base[2] = 128;
     d.indicator[0] = 0; d.indicator[1] = 220; d.indicator[2] = 180;
@@ -891,7 +908,17 @@ static int material_parse_line(SceneConfig *cfg, const char *line) {
         }
     } else if (d.type != MAT_IMAGE && parse_key_rgb(line, "base=", d.base) != 0) return -1;
     if (strstr(line, "repeat=") && parse_key_float(line, "repeat=", &d.repeat) != 0) return -1;
-    if (d.repeat < 0.05f || d.repeat > 16.0f) return -1;
+    if (strstr(line, "repeat_x=") && parse_key_float(line, "repeat_x=", &d.repeat_x) != 0) return -1;
+    if (strstr(line, "repeat_y=") && parse_key_float(line, "repeat_y=", &d.repeat_y) != 0) return -1;
+    if (strstr(line, "tint=") && parse_key_rgb(line, "tint=", d.tint) != 0) return -1;
+    if (strstr(line, "emissive=") && parse_key_float(line, "emissive=", &d.emissive) != 0) return -1;
+    if (strstr(line, "uv_offset_x=") && parse_key_float(line, "uv_offset_x=", &d.uv_offset_x) != 0) return -1;
+    if (strstr(line, "uv_offset_y=") && parse_key_float(line, "uv_offset_y=", &d.uv_offset_y) != 0) return -1;
+    if (d.repeat < 0.05f || d.repeat > 16.0f ||
+        (d.repeat_x != 0 && (d.repeat_x < 0.05f || d.repeat_x > 16.0f)) ||
+        (d.repeat_y != 0 && (d.repeat_y < 0.05f || d.repeat_y > 16.0f)) ||
+        d.emissive < 0 || d.emissive > 4.0f ||
+        d.uv_offset_x < 0 || d.uv_offset_x >= 1 || d.uv_offset_y < 0 || d.uv_offset_y >= 1) return -1;
     const char *grain = strstr(line, "grain=");
     if (grain) {
         if (!strncmp(grain + 6, "horizontal", 10)) d.grain = 0;
@@ -980,12 +1007,13 @@ static int material_validate(const SceneConfig *cfg) {
     }
     for (int p = 0; p < MAX_PALETTES; p++) {
         if (!cfg->pal_present[p]) continue;
-        int refs[13] = {cfg->pal_wall[p], cfg->pal_panel[p], cfg->pal_ceiling[p],
+        int refs[16] = {cfg->pal_wall[p], cfg->pal_panel[p], cfg->pal_ceiling[p],
                         cfg->pal_floor[p], cfg->pal_door[p], cfg->pal_trim[p],
                         cfg->pal_vent[p], cfg->pal_bed[p], cfg->pal_machinery[p],
                         cfg->pal_rack[p], cfg->pal_control[p], cfg->pal_container[p],
-                        cfg->pal_hazard[p]};
-        for (int i = 0; i < 13; i++) {
+                        cfg->pal_hazard[p], cfg->pal_screen[p], cfg->pal_light[p],
+                        cfg->pal_indicator[p]};
+        for (int i = 0; i < 16; i++) {
             if (refs[i] < 0) continue;
             int found = 0;
             for (int j = 0; j < cfg->nmaterial; j++) if (cfg->material[j].id == refs[i]) found = 1;
@@ -1399,7 +1427,13 @@ static void material_cleanup(void) {
     }
     memset(mat_cache, 0, sizeof mat_cache);
     mat_cache_n = 0;
-    for (int i = 0; i < MAX_MATERIALS; i++) { mat_slot[i] = -1; mat_graph_slot[i] = -1; mat_image_slot[i] = -1; }
+    for (int i = 0; i < MAX_MATERIALS; i++) {
+        mat_slot[i] = -1; mat_graph_slot[i] = -1; mat_image_slot[i] = -1;
+        mat_tint[i][0] = mat_tint[i][1] = mat_tint[i][2] = 255;
+        mat_repeat_x[i] = mat_repeat_y[i] = 0;
+        mat_uv_offset_x[i] = mat_uv_offset_y[i] = 0;
+        mat_emissive[i] = 0;
+    }
     active_surf_wall = active_surf_floor = active_surf_ceiling = -1;
     active_surf_door = active_surf_bed = active_surf_panel = -1;
     active_surf_trim = active_surf_vent = -1;
@@ -1429,6 +1463,12 @@ static int material_prepare(const SceneConfig *cfg) {
         const MaterialDef *d = &cfg->material[i];
         if (d->id < 0 || d->id >= MAX_MATERIALS) continue;
         mat_repeat[d->id] = d->repeat;
+        mat_repeat_x[d->id] = d->repeat_x > 0 ? d->repeat_x : d->repeat;
+        mat_repeat_y[d->id] = d->repeat_y > 0 ? d->repeat_y : d->repeat;
+        mat_tint[d->id][0] = d->tint[0]; mat_tint[d->id][1] = d->tint[1]; mat_tint[d->id][2] = d->tint[2];
+        mat_emissive[d->id] = d->emissive;
+        mat_uv_offset_x[d->id] = d->uv_offset_x;
+        mat_uv_offset_y[d->id] = d->uv_offset_y;
         if (d->id == cfg->surf_wall) active_rep_wall = d->repeat;
         if (d->id == cfg->surf_floor) active_rep_floor = d->repeat;
         if (d->id == cfg->surf_ceiling) active_rep_ceiling = d->repeat;
@@ -1530,6 +1570,65 @@ static Texture2D *material_texture(int material_id) {
     return &mat_cache[slot].texture;
 }
 
+static float material_surface_repeat(int which);
+
+static int material_surface_id(int which) {
+    switch (which) {
+        case 0: return active_surf_wall;
+        case 1: return active_surf_floor;
+        case 2: return active_surf_ceiling;
+        case 3: return active_surf_door;
+        case 4: return active_surf_bed;
+        case 5: return active_surf_panel;
+        case 6: return active_surf_trim;
+        case 7: return active_surf_vent;
+        case 8: return active_surf_machinery;
+        case 9: return active_surf_rack;
+        case 10: return active_surf_control;
+        case 11: return active_surf_container;
+        case 12: return active_surf_hazard;
+        case 13: return active_surf_screen;
+        case 14: return active_surf_light;
+        case 15: return active_surf_indicator;
+    }
+    return -1;
+}
+
+static float material_surface_repeat_x(int which) {
+    int id = material_surface_id(which);
+    if (id < 0) return material_surface_repeat(which);
+    return mat_repeat_x[id] > 0.0f ? mat_repeat_x[id] : mat_repeat[id];
+}
+
+static float material_surface_repeat_y(int which) {
+    int id = material_surface_id(which);
+    if (id < 0) return material_surface_repeat(which);
+    return mat_repeat_y[id] > 0.0f ? mat_repeat_y[id] : mat_repeat[id];
+}
+
+static Color material_surface_tint(int which) {
+    int id = material_surface_id(which);
+    if (id < 0) return (Color){255,255,255,255};
+    if (mat_tint[id][0] == 0 && mat_tint[id][1] == 0 && mat_tint[id][2] == 0)
+        return (Color){255,255,255,255};
+    return (Color){mat_tint[id][0], mat_tint[id][1], mat_tint[id][2], 255};
+}
+
+static float material_surface_emissive(int which) {
+    int id = material_surface_id(which);
+    return id >= 0 ? mat_emissive[id] : 0.0f;
+}
+
+static float material_surface_uv_offset_x(int which) {
+    int id = material_surface_id(which);
+    return id >= 0 ? mat_uv_offset_x[id] : 0.0f;
+}
+
+static float material_surface_uv_offset_y(int which) {
+    int id = material_surface_id(which);
+    return id >= 0 ? mat_uv_offset_y[id] : 0.0f;
+}
+
 static float material_surface_repeat(int which) {
     switch (which) {
         case 0: return active_rep_wall;
@@ -1545,6 +1644,9 @@ static float material_surface_repeat(int which) {
         case 10: return active_rep_control;
         case 11: return active_rep_container;
         case 12: return active_rep_hazard;
+        case 13: return active_rep_screen;
+        case 14: return active_rep_light;
+        case 15: return active_rep_indicator;
     }
     return 4.0f;
 }
@@ -1565,6 +1667,9 @@ static Texture2D *material_surface_texture(int which) {
         case 10: id = active_surf_control; break;
         case 11: id = active_surf_container; break;
         case 12: id = active_surf_hazard; break;
+        case 13: id = active_surf_screen; break;
+        case 14: id = active_surf_light; break;
+        case 15: id = active_surf_indicator; break;
     }
     return material_texture(id);
 }
@@ -1582,6 +1687,7 @@ static int scene_parse(const char *path, SceneConfig *cfg) {
         cfg->pal_vent[i] = cfg->pal_bed[i] = -1;
         cfg->pal_machinery[i] = cfg->pal_rack[i] = cfg->pal_control[i] = -1;
         cfg->pal_container[i] = cfg->pal_hazard[i] = -1;
+        cfg->pal_screen[i] = cfg->pal_light[i] = cfg->pal_indicator[i] = -1;
     }
     cfg->spawn_x = 0; cfg->spawn_y = 1.7f; cfg->spawn_z = 0; cfg->spawn_yaw = 0;
     cfg->corridor_w = 0; cfg->corridor_d = 0;
@@ -3093,42 +3199,91 @@ static void draw_box_s(float x, float y, float z, float w, float h, float d,
     world_stat_boxes++; world_stat_triangles += 12;
     Texture2D *tex = material_surface_texture(surface);
     if (!tex) { DrawCube((Vector3){x, y, z}, w, h, d, c); return; }
-    float rep = material_surface_repeat(surface);
-    if (rep < 0.05f) rep = 0.05f;
+    float repx = material_surface_repeat_x(surface);
+    float repy = material_surface_repeat_y(surface);
+    if (repx < 0.05f) repx = 0.05f;
+    if (repy < 0.05f) repy = 0.05f;
     float x0=x-w*0.5f, x1=x+w*0.5f, y0=y-h*0.5f, y1=y+h*0.5f;
     float z0=z-d*0.5f, z1=z+d*0.5f;
-    float ux=w/rep, uy=d/rep, uz=h/rep;
+    float ux=w/repx, uy=d/repx, uz=h/repy;
+    float vx=w/repx, vy=d/repy, vz=h/repy;
+    float ox=material_surface_uv_offset_x(surface);
+    float oy=material_surface_uv_offset_y(surface);
     rlSetTexture(tex->id);
     rlDisableBackfaceCulling();
     rlBegin(RL_QUADS);
     rlColor4ub(255,255,255,255);
     /* bottom/top */
-    rlTexCoord2f(0,0); rlVertex3f(x0,y0,z0);
-    rlTexCoord2f(ux,0); rlVertex3f(x1,y0,z0);
-    rlTexCoord2f(ux,uy); rlVertex3f(x1,y0,z1);
-    rlTexCoord2f(0,uy); rlVertex3f(x0,y0,z1);
-    rlTexCoord2f(0,0); rlVertex3f(x0,y1,z1);
-    rlTexCoord2f(ux,0); rlVertex3f(x1,y1,z1);
-    rlTexCoord2f(ux,uy); rlVertex3f(x1,y1,z0);
-    rlTexCoord2f(0,uy); rlVertex3f(x0,y1,z0);
+    rlTexCoord2f(ox,oy); rlVertex3f(x0,y0,z0);
+    rlTexCoord2f(ox+vx,oy); rlVertex3f(x1,y0,z0);
+    rlTexCoord2f(ox+vx,oy+vy); rlVertex3f(x1,y0,z1);
+    rlTexCoord2f(ox,oy+vy); rlVertex3f(x0,y0,z1);
+    rlTexCoord2f(ox,oy); rlVertex3f(x0,y1,z1);
+    rlTexCoord2f(ox+vx,oy); rlVertex3f(x1,y1,z1);
+    rlTexCoord2f(ox+vx,oy+vy); rlVertex3f(x1,y1,z0);
+    rlTexCoord2f(ox,oy+vy); rlVertex3f(x0,y1,z0);
     /* back/front */
-    rlTexCoord2f(0,0); rlVertex3f(x0,y0,z0);
-    rlTexCoord2f(ux,0); rlVertex3f(x1,y0,z0);
-    rlTexCoord2f(ux,uz); rlVertex3f(x1,y1,z0);
-    rlTexCoord2f(0,uz); rlVertex3f(x0,y1,z0);
-    rlTexCoord2f(0,0); rlVertex3f(x1,y0,z1);
-    rlTexCoord2f(ux,0); rlVertex3f(x0,y0,z1);
-    rlTexCoord2f(ux,uz); rlVertex3f(x0,y1,z1);
-    rlTexCoord2f(0,uz); rlVertex3f(x1,y1,z1);
+    rlTexCoord2f(ox,oy); rlVertex3f(x0,y0,z0);
+    rlTexCoord2f(ox+vx,oy); rlVertex3f(x1,y0,z0);
+    rlTexCoord2f(ox+vx,oy+vz); rlVertex3f(x1,y1,z0);
+    rlTexCoord2f(ox,oy+vz); rlVertex3f(x0,y1,z0);
+    rlTexCoord2f(ox,oy); rlVertex3f(x1,y0,z1);
+    rlTexCoord2f(ox+vx,oy); rlVertex3f(x0,y0,z1);
+    rlTexCoord2f(ox+vx,oy+vz); rlVertex3f(x0,y1,z1);
+    rlTexCoord2f(ox,oy+vz); rlVertex3f(x1,y1,z1);
     /* left/right */
+    rlTexCoord2f(oy,ox); rlVertex3f(x0,y0,z1);
+    rlTexCoord2f(oy+uy,ox); rlVertex3f(x0,y0,z0);
+    rlTexCoord2f(oy+uy,ox+vz); rlVertex3f(x0,y1,z0);
+    rlTexCoord2f(oy,ox+vz); rlVertex3f(x0,y1,z1);
+    rlTexCoord2f(oy,ox); rlVertex3f(x1,y0,z0);
+    rlTexCoord2f(oy+uy,ox); rlVertex3f(x1,y0,z1);
+    rlTexCoord2f(oy+uy,ox+vz); rlVertex3f(x1,y1,z1);
+    rlTexCoord2f(oy,ox+vz); rlVertex3f(x1,y1,z0);
+    rlEnd();
+    rlEnableBackfaceCulling();
+    rlSetTexture(0);
+}
+
+static void draw_box_emissive(Texture2D *tex, float x, float y, float z,
+                               float w, float h, float d, Color tint,
+                               float repx, float repy) {
+    world_stat_boxes++; world_stat_triangles += 12;
+    if (!tex) return;
+    if (repx < 0.05f) repx = 0.05f;
+    if (repy < 0.05f) repy = 0.05f;
+    float x0=x-w*0.5f, x1=x+w*0.5f, y0=y-h*0.5f, y1=y+h*0.5f;
+    float z0=z-d*0.5f, z1=z+d*0.5f;
+    float ux=w/repx, uy=d/repx, uz=h/repy;
+    float vx=w/repx, vy=d/repy, vz=h/repy;
+    rlSetTexture(tex->id);
+    rlDisableBackfaceCulling();
+    rlBegin(RL_QUADS);
+    rlColor4ub(tint.r, tint.g, tint.b, tint.a);
+    rlTexCoord2f(0,0); rlVertex3f(x0,y0,z0);
+    rlTexCoord2f(vx,0); rlVertex3f(x1,y0,z0);
+    rlTexCoord2f(vx,vy); rlVertex3f(x1,y0,z1);
+    rlTexCoord2f(0,vy); rlVertex3f(x0,y0,z1);
+    rlTexCoord2f(0,0); rlVertex3f(x0,y1,z1);
+    rlTexCoord2f(vx,0); rlVertex3f(x1,y1,z1);
+    rlTexCoord2f(vx,vy); rlVertex3f(x1,y1,z0);
+    rlTexCoord2f(0,vy); rlVertex3f(x0,y1,z0);
+    rlTexCoord2f(0,0); rlVertex3f(x0,y0,z0);
+    rlTexCoord2f(vx,0); rlVertex3f(x1,y0,z0);
+    rlTexCoord2f(vx,vz); rlVertex3f(x1,y1,z0);
+    rlTexCoord2f(0,vz); rlVertex3f(x0,y1,z0);
+    rlTexCoord2f(0,0); rlVertex3f(x1,y0,z1);
+    rlTexCoord2f(vx,0); rlVertex3f(x0,y0,z1);
+    rlTexCoord2f(vx,vz); rlVertex3f(x0,y1,z1);
+    rlTexCoord2f(0,vz); rlVertex3f(x1,y1,z1);
     rlTexCoord2f(0,0); rlVertex3f(x0,y0,z1);
     rlTexCoord2f(uy,0); rlVertex3f(x0,y0,z0);
-    rlTexCoord2f(uy,uz); rlVertex3f(x0,y1,z0);
-    rlTexCoord2f(0,uz); rlVertex3f(x0,y1,z1);
+    rlTexCoord2f(uy,vz); rlVertex3f(x0,y1,z0);
+    rlTexCoord2f(0,vz); rlVertex3f(x0,y1,z1);
     rlTexCoord2f(0,0); rlVertex3f(x1,y0,z0);
     rlTexCoord2f(uy,0); rlVertex3f(x1,y0,z1);
-    rlTexCoord2f(uy,uz); rlVertex3f(x1,y1,z1);
-    rlTexCoord2f(0,uz); rlVertex3f(x1,y1,z0);
+    rlTexCoord2f(uy,vz); rlVertex3f(x1,y1,z1);
+    rlTexCoord2f(0,vz); rlVertex3f(x1,y1,z0);
     rlEnd();
     rlEnableBackfaceCulling();
     rlSetTexture(0);
@@ -3287,22 +3442,25 @@ static void world_set_palette(int p) {
     active_floor_tint = (Color){255, 255, 255, 255};
     active_surf_machinery = active_surf_rack = active_surf_control = -1;
     active_surf_container = active_surf_hazard = -1;
+    active_surf_screen = active_surf_light = active_surf_indicator = -1;
     active_rep_machinery = active_rep_rack = active_rep_control = 4;
     active_rep_container = active_rep_hazard = 4;
     if (p >= 0 && p < MAX_PALETTES && world_mat_cfg.pal_present[p]) {
-        int ids[13] = {world_mat_cfg.pal_wall[p], world_mat_cfg.pal_panel[p],
+        int ids[16] = {world_mat_cfg.pal_wall[p], world_mat_cfg.pal_panel[p],
                        world_mat_cfg.pal_ceiling[p], world_mat_cfg.pal_floor[p],
                        world_mat_cfg.pal_door[p], world_mat_cfg.pal_trim[p],
                        world_mat_cfg.pal_vent[p], world_mat_cfg.pal_bed[p],
                        world_mat_cfg.pal_machinery[p], world_mat_cfg.pal_rack[p],
                        world_mat_cfg.pal_control[p], world_mat_cfg.pal_container[p],
-                       world_mat_cfg.pal_hazard[p]};
+                       world_mat_cfg.pal_hazard[p], world_mat_cfg.pal_screen[p],
+                       world_mat_cfg.pal_light[p], world_mat_cfg.pal_indicator[p]};
         active_surf_wall = ids[0]; active_surf_panel = ids[1]; active_surf_ceiling = ids[2];
         active_surf_floor = ids[3]; active_surf_door = ids[4]; active_surf_trim = ids[5];
         active_surf_vent = ids[6]; active_surf_bed = ids[7];
         active_surf_machinery = ids[8]; active_surf_rack = ids[9];
         active_surf_control = ids[10]; active_surf_container = ids[11];
-        active_surf_hazard = ids[12];
+        active_surf_hazard = ids[12]; active_surf_screen = ids[13];
+        active_surf_light = ids[14]; active_surf_indicator = ids[15];
         active_rep_wall = active_surf_wall >= 0 ? mat_repeat[active_surf_wall] : 4;
         active_rep_panel = active_surf_panel >= 0 ? mat_repeat[active_surf_panel] : 4;
         active_rep_ceiling = active_surf_ceiling >= 0 ? mat_repeat[active_surf_ceiling] : 4;
@@ -3316,6 +3474,9 @@ static void world_set_palette(int p) {
         active_rep_control = active_surf_control >= 0 ? mat_repeat[active_surf_control] : 4;
         active_rep_container = active_surf_container >= 0 ? mat_repeat[active_surf_container] : 4;
         active_rep_hazard = active_surf_hazard >= 0 ? mat_repeat[active_surf_hazard] : 4;
+        active_rep_screen = active_surf_screen >= 0 ? mat_repeat[active_surf_screen] : 4;
+        active_rep_light = active_surf_light >= 0 ? mat_repeat[active_surf_light] : 4;
+        active_rep_indicator = active_surf_indicator >= 0 ? mat_repeat[active_surf_indicator] : 4;
         return;
     }
     if (p > 3) p = 0;
@@ -3388,7 +3549,7 @@ static const ObjectFinish gcs11_finishes[10] = {
     {0, 6, 5, {82,96,110,255}, {26,30,34,255}, {112,210,170,255}, {28,44,38,255}, {255,232,170,255}},
     {8, 7, 12, {58,64,68,255}, {20,24,26,255}, {100,220,190,255}, {26,38,34,255}, {255,210,130,255}},
     {11, 6, 8, {120,80,40,255}, {24,26,28,255}, {216,164,84,255}, {44,36,24,255}, {255,220,150,255}},
-    {9, 6, 7, {24,30,36,255}, {12,16,20,255}, {80,230,160,255}, {22,34,30,255}, {255,200,120,255}},
+    {10, 6, 7, {24,30,36,255}, {12,16,20,255}, {80,230,160,255}, {22,34,30,255}, {255,200,120,255}},
     {10, 6, 7, {22,28,34,255}, {10,12,16,255}, {90,240,200,255}, {20,32,30,255}, {255,210,140,255}}
 };
 
@@ -3678,46 +3839,61 @@ static void lit_quad(const WorldLightSet *ls,
     rlTexCoord2f(u0, v1); rlColor4ub(c3[0], c3[1], c3[2], 255); rlVertex3f(dx, dy, dz);
 }
 
-static void draw_box_lit_rep(const WorldLightSet *ls, float x, float y, float z,
-                             float w, float h, float d, Color base, int surface,
-                             float rep_override) {
+static void draw_box_lit_rep_uv(const WorldLightSet *ls, float x, float y, float z,
+                                float w, float h, float d, Color base, int surface,
+                                float rep_override, float repx, float repy) {
     world_stat_boxes++;
     world_stat_triangles += 12;
     Texture2D *tex = surface >= 0 ? material_surface_texture(surface) : NULL;
-    float rep = rep_override > 0.0f ? rep_override :
-                (surface >= 0 ? material_surface_repeat(surface) : 2.0f);
-    if (rep < 0.05f) rep = 0.05f;
+    float rx = repx > 0.0f ? repx :
+               (rep_override > 0.0f ? rep_override :
+                (surface >= 0 ? material_surface_repeat_x(surface) : 2.0f));
+    float ry = repy > 0.0f ? repy :
+               (rep_override > 0.0f ? rep_override :
+                (surface >= 0 ? material_surface_repeat_y(surface) : 2.0f));
+    if (rx < 0.05f) rx = 0.05f;
+    if (ry < 0.05f) ry = 0.05f;
     float x0 = x - w * 0.5f, x1 = x + w * 0.5f;
     float y0 = y - h * 0.5f, y1 = y + h * 0.5f;
     float z0 = z - d * 0.5f, z1 = z + d * 0.5f;
-    float ux = w / rep, uy = d / rep, uz = h / rep;
+    float ux = w / rx, uy = d / rx, uz = h / ry;
+    float vx = w / rx, vy = d / ry, vz = h / ry;
+    float ox = surface >= 0 ? material_surface_uv_offset_x(surface) : 0.0f;
+    float oy = surface >= 0 ? material_surface_uv_offset_y(surface) : 0.0f;
     int use_tint = rep_override > 0.0f;
-    unsigned char br = (tex && !use_tint) ? 255 : base.r;
-    unsigned char bg = (tex && !use_tint) ? 255 : base.g;
-    unsigned char bb = (tex && !use_tint) ? 255 : base.b;
+    Color mt = surface >= 0 ? material_surface_tint(surface) : (Color){255,255,255,255};
+    unsigned char br = (tex && !use_tint) ? mt.r : base.r;
+    unsigned char bg = (tex && !use_tint) ? mt.g : base.g;
+    unsigned char bb = (tex && !use_tint) ? mt.b : base.b;
     rlSetTexture(tex ? tex->id : 0);
     rlDisableBackfaceCulling();
     rlBegin(RL_QUADS);
     lit_quad(ls, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1,
-             0, -1, 0, br, bg, bb, 0, 0, ux, uy);
+             0, -1, 0, br, bg, bb, ox, oy, ox + vx, oy + vy);
     lit_quad(ls, x0, y1, z1, x1, y1, z1, x1, y1, z0, x0, y1, z0,
-             0, 1, 0, br, bg, bb, 0, 0, ux, uy);
+             0, 1, 0, br, bg, bb, ox, oy, ox + vx, oy + vy);
     lit_quad(ls, x0, y0, z0, x1, y0, z0, x1, y1, z0, x0, y1, z0,
-             0, 0, -1, br, bg, bb, 0, 0, ux, uz);
+             0, 0, -1, br, bg, bb, ox, oy, ox + vx, oy + vz);
     lit_quad(ls, x1, y0, z1, x0, y0, z1, x0, y1, z1, x1, y1, z1,
-             0, 0, 1, br, bg, bb, 0, 0, ux, uz);
+             0, 0, 1, br, bg, bb, ox, oy, ox + vx, oy + vz);
     lit_quad(ls, x0, y0, z1, x0, y0, z0, x0, y1, z0, x0, y1, z1,
-             -1, 0, 0, br, bg, bb, 0, 0, uy, uz);
+             -1, 0, 0, br, bg, bb, oy, ox, oy + uy, ox + vz);
     lit_quad(ls, x1, y0, z0, x1, y0, z1, x1, y1, z1, x1, y1, z0,
-             1, 0, 0, br, bg, bb, 0, 0, uy, uz);
+             1, 0, 0, br, bg, bb, oy, ox, oy + uy, ox + vz);
     rlEnd();
     rlEnableBackfaceCulling();
     rlSetTexture(0);
 }
 
+static void draw_box_lit_rep(const WorldLightSet *ls, float x, float y, float z,
+                             float w, float h, float d, Color base, int surface,
+                             float rep_override) {
+    draw_box_lit_rep_uv(ls, x, y, z, w, h, d, base, surface, rep_override, 0, 0);
+}
+
 static void draw_box_lit(const WorldLightSet *ls, float x, float y, float z,
                          float w, float h, float d, Color base, int surface) {
-    draw_box_lit_rep(ls, x, y, z, w, h, d, base, surface, 0.0f);
+    draw_box_lit_rep_uv(ls, x, y, z, w, h, d, base, surface, 0.0f, 0, 0);
 }
 
 static void wall_inward(int wall, float *ix, float *iz) {
@@ -3871,13 +4047,25 @@ static void draw_light_strip(const WorldLightSet *ls, float cx, float cz,
     Color housing = {54, 58, 62, 255};
     Color lamp = {255, 236, 198, 255};
     Color inner = {255, 248, 228, 255};
+    Texture2D *lt = material_surface_texture(14);
+    int emissive = lt && material_surface_emissive(14) > 0.0f;
     if (along_x) {
         draw_box_lit(ls, cx, y, cz, length, 0.070f, 0.32f, housing, -1);
-        draw_box(cx, y - 0.047f, cz, length - 0.10f, 0.026f, 0.24f, lamp);
+        if (emissive)
+            draw_box_emissive(lt, cx, y - 0.047f, cz, length - 0.10f, 0.026f, 0.24f,
+                              lamp, material_surface_repeat_x(14),
+                              material_surface_repeat_y(14));
+        else
+            draw_box(cx, y - 0.047f, cz, length - 0.10f, 0.026f, 0.24f, lamp);
         draw_box(cx, y - 0.062f, cz, length - 0.24f, 0.010f, 0.16f, inner);
     } else {
         draw_box_lit(ls, cx, y, cz, 0.32f, 0.070f, length, housing, -1);
-        draw_box(cx, y - 0.047f, cz, 0.24f, 0.026f, length - 0.10f, lamp);
+        if (emissive)
+            draw_box_emissive(lt, cx, y - 0.047f, cz, 0.24f, 0.026f, length - 0.10f,
+                              lamp, material_surface_repeat_x(14),
+                              material_surface_repeat_y(14));
+        else
+            draw_box(cx, y - 0.047f, cz, 0.24f, 0.026f, length - 0.10f, lamp);
         draw_box(cx, y - 0.062f, cz, 0.16f, 0.010f, length - 0.24f, inner);
     }
 }
@@ -3927,8 +4115,12 @@ static void draw_portal_frame(const WorldLightSet *ls, int wall, float fixed,
 static void draw_floor_grid(const WorldLightSet *ls, float cx, float cz,
                             float w, float d, int nx, int nz, int surface) {
     Texture2D *tex = material_surface_texture(surface);
-    float rep = material_surface_repeat(surface);
-    if (rep < 0.05f) rep = 0.05f;
+    float repx = material_surface_repeat_x(surface);
+    float repy = material_surface_repeat_y(surface);
+    if (repx < 0.05f) repx = 0.05f;
+    if (repy < 0.05f) repy = 0.05f;
+    float uox = material_surface_uv_offset_x(surface);
+    float uoy = material_surface_uv_offset_y(surface);
     float x0 = cx - w * 0.5f;
     float z0 = cz - d * 0.5f;
     float sw = w / (float)nx;
@@ -3946,8 +4138,8 @@ static void draw_floor_grid(const WorldLightSet *ls, float cx, float cz,
                      bx, 0.002f, az, ax, 0.002f, az,
                      0, 1, 0, active_floor_tint.r, active_floor_tint.g,
                      active_floor_tint.b,
-                     (ax - x0) / rep, (bz - z0) / rep,
-                     (bx - x0) / rep, (az - z0) / rep);
+                     uox + (ax - x0) / repx, uoy + (bz - z0) / repy,
+                     uox + (bx - x0) / repx, uoy + (az - z0) / repy);
         }
     }
     rlEnd();
@@ -3971,11 +4163,13 @@ static void draw_room_surfaces(int idx) {
                      (Color){26,29,32,255}, -1);
         draw_floor_grid(&ls, r->x, r->z, r->w, r->d, 12, 12, 1);
     } else if (custom_floor) {
-        draw_box_lit_rep(&ls, r->x, -0.02f, r->z, r->w, 0.04f, r->d,
-                         active_floor_tint, 1, active_rep_floor);
+        draw_box_lit_rep_uv(&ls, r->x, -0.02f, r->z, r->w, 0.04f, r->d,
+                            active_floor_tint, 1, 0.0f,
+                            material_surface_repeat_x(1), material_surface_repeat_y(1));
     } else if (r->palette == 3 && gcs11_industrial_materials_enabled()) {
-        draw_box_lit_rep(&ls, r->x, -0.02f, r->z, r->w, 0.04f, r->d,
-                         active_floor_tint, 1, active_rep_floor);
+        draw_box_lit_rep_uv(&ls, r->x, -0.02f, r->z, r->w, 0.04f, r->d,
+                            active_floor_tint, 1, 0.0f,
+                            material_surface_repeat_x(1), material_surface_repeat_y(1));
     } else {
         draw_box_lit(&ls, r->x, -0.02f, r->z, r->w, 0.04f, r->d,
                      (Color){42,45,48,255}, 1);
@@ -4135,6 +4329,12 @@ static const Color gcs11_accent_tint[10] = {
     {205,208,210,255}, {200,195,185,255}, {215,230,222,255},
     {225,225,222,255}, {225,225,222,255}, {225,225,222,255}, {225,225,222,255}
 };
+static const int gcs11_screen_surface[10] =
+    {-1, -1, -1, -1, -1, -1, 13, -1, 13, 13};
+static const int gcs11_light_surface[10] =
+    {-1, -1, -1, -1, -1, 14, 14, -1, 14, 14};
+static const int gcs11_ui_surface[10] =
+    {-1, -1, -1, -1, -1, -1, 15, -1, 15, 15};
 
 typedef struct {
     const WorldLightSet *ls;
@@ -4256,6 +4456,20 @@ static void obj_box(ObjCtx *o, float x, float y, float z,
     if (obj_audit_dry) return;
     world_stat_object_parts++;
     if (role == OR_SCREEN || role == OR_LIGHT || role == OR_UI) {
+        int esurf = role == OR_SCREEN ? gcs11_screen_surface[o->finish] :
+                    (role == OR_LIGHT ? gcs11_light_surface[o->finish] :
+                     gcs11_ui_surface[o->finish]);
+        Texture2D *etex = esurf >= 0 ? material_surface_texture(esurf) : NULL;
+        if (etex && esurf >= 0 && material_surface_emissive(esurf) > 0.0f) {
+            float em = material_surface_emissive(esurf);
+            if (em > 1.0f) em = 1.0f;
+            unsigned char v = o->power ? (unsigned char)(55 + 200.0f * em) : 55;
+            Color tint = {v, v, v, 255};
+            draw_box_emissive(etex, wx, wy, wz, sw, sh, sd, tint,
+                              material_surface_repeat_x(esurf),
+                              material_surface_repeat_y(esurf));
+            return;
+        }
         draw_box(wx, wy, wz, sw, sh, sd, obj_role_color(o, role));
         return;
     }
@@ -5160,6 +5374,26 @@ static int material_test(const char *path) {
                image_cache[ii].cpu_bytes, amin, amax);
     }
     printf("MATERIAL images=%d image_cpu_bytes=%d\n", image_cache_n, image_cpu);
+    int emissive = 0, emissive_missing = 0;
+    for (int i = 0; i < MAX_MATERIALS; i++) {
+        if (mat_emissive[i] > 0.0f) {
+            emissive++;
+            int has_provider = mat_oktg_slot[i] >= 0 || mat_image_slot[i] >= 0 ||
+                               mat_graph_slot[i] >= 0 || mat_slot[i] >= 0;
+            if (!has_provider) emissive_missing++;
+        }
+    }
+    printf("MATERIAL emissive=%d missing_textures=%d\n", emissive, emissive_missing);
+    for (int i = 0; i < cfg.nmaterial; i++) {
+        const MaterialDef *d = &cfg.material[i];
+        if (d->repeat_x > 0 || d->repeat_y > 0 || d->emissive > 0 ||
+            d->uv_offset_x > 0 || d->uv_offset_y > 0)
+            printf("MATERIAL UV id=%d rx=%.3f ry=%.3f ox=%.3f oy=%.3f emissive=%.3f tint=%d,%d,%d\n",
+                   d->id, d->repeat_x > 0 ? d->repeat_x : d->repeat,
+                   d->repeat_y > 0 ? d->repeat_y : d->repeat,
+                   d->uv_offset_x, d->uv_offset_y, d->emissive,
+                   d->tint[0], d->tint[1], d->tint[2]);
+    }
     printf("MATERIAL cpu_bytes=%d gpu_estimate=%d prepare_ms=%.3f generation_ms=%.3f\n",
            cpu, cpu, last_material_prepare_ms, last_material_gen_ms);
     for (int gi = 0; gi < graph_cache_n; gi++)
@@ -6348,11 +6582,11 @@ static int world_shots(const char *arch, const char *dir) {
         world_shot_frame("22-cargo-structure.png", "Industrial cargo bay - ribs, beams and service runs",
                          world.nrooms > 5 ? 5 : bridge, 0.0f, 0.0f, 135.0f, -2.0f);
         world_shot_frame("23-cargo-machinery.png", "Industrial cargo bay - machinery and hazard zone",
-                         world.nrooms > 5 ? 5 : bridge, -2.0f, 1.0f, 225.0f, -8.0f);
+                         world.nrooms > 5 ? 5 : bridge, -3.2f, 0.2f, 180.0f, -5.0f);
         world_shot_frame("24-cargo-crates.png", "Industrial cargo bay - cargo stacks and rack",
                          world.nrooms > 5 ? 5 : bridge, 0.0f, 0.2f, 180.0f, -5.0f);
         world_shot_frame("25-cargo-equipment.png", "Industrial cargo bay - containers and equipment",
-                         world.nrooms > 5 ? 5 : bridge, -2.4f, 2.0f, 135.0f, -6.0f);
+                         world.nrooms > 5 ? 5 : bridge, -2.5f, -2.0f, 270.0f, -4.0f);
         world_shot_frame("26-cargo-transition.png", "Clean corridor into industrial cargo bay",
                          world.nrooms > 5 ? 5 : bridge, -7.0f, 0.0f, 90.0f, -2.0f);
         world_shot_frame("27-cargo-ceiling.png", "Industrial cargo bay - service runs and lighting",
@@ -6370,11 +6604,11 @@ static int world_shots(const char *arch, const char *dir) {
         world_shot_frame("33-cargo-floor.png", "Industrial cargo bay - floor grilles and hazard markings",
                          world.nrooms > 5 ? 5 : bridge, 0.0f, 0.0f, 180.0f, -35.0f);
         world_shot_frame("34-simple-cabinet.png", "Simple cabinet with functional face",
-                         world.nrooms > 5 ? 5 : bridge, -2.4f, 2.0f, 135.0f, -6.0f);
+                         world.nrooms > 5 ? 5 : bridge, -2.5f, -2.0f, 270.0f, -4.0f);
         world_shot_frame("35-simple-machinery.png", "Simple machinery with functional face",
-                         world.nrooms > 5 ? 5 : bridge, -2.0f, 1.0f, 225.0f, -8.0f);
+                         world.nrooms > 5 ? 5 : bridge, -3.2f, 0.2f, 180.0f, -5.0f);
         world_shot_frame("36-simple-console.png", "Simple console with functional face",
-                         world.nrooms > 5 ? 5 : bridge, -2.0f, 0.0f, 225.0f, -5.0f);
+                         world.nrooms > 5 ? 5 : bridge, 0.0f, -2.0f, 0.0f, -5.0f);
         world_shot_frame("16-crew-objects.png", "Crew beds, desk and locker",
                          crew, 0.0f, -2.0f, 180.0f, -6.0f);
         world_shot_frame("17-engineering-objects.png", "Machinery units",

@@ -1,0 +1,23 @@
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=gcs11-spacecraft-interior graphs=19 cache=19 hits=0 misses=19
+OKTG graph=panel-offwhite hash=3ad81d72 bytes=262144 peak=1576960 scratch=4096
+OKTG graph=panel-lightgrey hash=52728818 bytes=262144 peak=1576960 scratch=4096
+OKTG graph=panel-coolgrey hash=1c589ab4 bytes=262144 peak=1576960 scratch=4096
+OKTG graph=floor-nonslip hash=aedb5797 bytes=262144 peak=2101248 scratch=4096
+OKTG graph=ceiling-diffuser hash=1e3a9dc5 bytes=262144 peak=1576960 scratch=4096
+OKTG graph=trim-metal hash=dc4ce183 bytes=262144 peak=1056768 scratch=4096
+OKTG graph=vent-grille hash=a9d4f75e bytes=262144 peak=1576960 scratch=0
+OKTG graph=door-armoured hash=3c6247ca bytes=262144 peak=1576960 scratch=384
+OKTG graph=bulkhead-recessed hash=9c928645 bytes=262144 peak=1576960 scratch=512
+OKTG graph=floor-industrial hash=5196768c bytes=262144 peak=1576960 scratch=1024
+OKTG graph=steel-brushed hash=1bc34c4a bytes=262144 peak=1576960 scratch=4096
+OKTG graph=func-bulkhead hash=1f678546 bytes=262144 peak=1576960 scratch=160
+OKTG graph=func-machinery-face hash=96011c5d bytes=262144 peak=1576960 scratch=128
+OKTG graph=func-equipment-rack hash=04e1caff bytes=65536 peak=528384 scratch=0
+OKTG graph=func-control-panel hash=83f325a7 bytes=262144 peak=2101248 scratch=288
+OKTG graph=func-container-face hash=e48d6608 bytes=65536 peak=528384 scratch=128
+OKTG graph=func-maintenance-hatch hash=2e4787aa bytes=16384 peak=135168 scratch=128
+OKTG graph=func-vent-shutter hash=a5c58c6a bytes=16384 peak=102400 scratch=0
+OKTG graph=func-indicator-panel hash=352285bf bytes=16384 peak=102400 scratch=0
+OKTG memory final_cpu=3850240 peak=2101248 scratch=4096 prepare_ms=304.830 generation_ms=303.302
+OKTG repeated=identical hits=0 misses=19
+OKTG PASSED

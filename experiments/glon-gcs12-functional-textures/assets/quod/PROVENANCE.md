@@ -31,6 +31,7 @@ Selected files copied from the owner-supplied archive:
 | quod-vent.png | tex25.png | 64×64 |
 | quod-hazard.png | tex184.png | 14×128 |
 | quod-indicator.png | tex192.png | 31×49 |
+| quod-lightstrip.png | tex186.png | 11×89 |
 
 Voluntary acknowledgement: textures by Daivuk (David St-Louis), QUOD texture
 collection, CC0 1.0. No endorsement by the author is implied.

@@ -2,22 +2,26 @@ INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiment
 INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
-WINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
-ORLD_START arch=D:\repos\glon-worktrees\glon-gINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-cs12-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
-functional-textINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-ures\expINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
-erimentsINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-\glon-gcs12INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
--functionalINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
--textureINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
-s\dist\INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-windows\INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
-bay\gloINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-n-root\expeINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
-riments\INFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
-glon-gcsINFO: Initializing raylib 5.5
-12-functionalINFO: Platform backend: DESKTOP (GLFW)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+WINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
+ORLD_START arch=D:\repos\glon-worktrees\glon-gcs12-functionalINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+-teINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
+xtures\expeINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+riments\glon-gcs12-fINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
+unctionaINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+l-texturINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
+es\dist\INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+windowsINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
+\bay\gloINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+n-root\INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
+experimeINFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+nts\gloINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
+n-gcs12-INFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+fINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
+unctional-textINFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+ures\spINFO: Initializing raylib 5.5
+ecs\spaINFO: Platform backend: DESKTOP (GLFW)
 INFO: Supported raylib modules:
 INFO:     > rcore:..... loaded (mandatory)
 INFO:     > rlgl:...... loaded (mandatory)
@@ -26,8 +30,8 @@ INFO:     > rtextures:. loaded (optional)
 INFO:     > rtext:..... loaded (optional)
 INFO:     > rmodels:... loaded (optional)
 INFO:     > raudio:.... loaded (optional)
--texturINFO: DISPLAY: Trying to enable MSAA x4
-es\specs\spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=4.271 ms ingest=0.004 ms geom=0.005 ms material=119.149 ms object_build=10.973 ms object_ingest=0.002 ms host_bytes=4168 loader=46595 heap=35168 gc=2
+ceship-INFO: DISPLAY: Trying to enable MSAA x4
+quod.glon rooms=7 connections=6 components=7 objects=84 build=3.312 ms ingest=0.003 ms geom=0.002 ms material=101.802 ms object_build=10.367 ms object_ingest=0.001 ms host_bytes=4168 loader=46595 heap=35168 gc=2
 INFO: DISPLAY: Device initialized successfully
 INFO:     > Display size: 1920 x 1200
 INFO:     > Screen size:  1280 x 720
@@ -97,6 +101,10 @@ INFO: TEXTURE: [ID 21] Texture loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps
 INFO: TEXTURE: [ID 21] Mipmaps generated automatically, total: 7
 INFO: TEXTURE: [ID 22] Texture loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
 INFO: TEXTURE: [ID 22] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 23] Texture loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 23] Mipmaps generated automatically, total: 6
+INFO: TEXTURE: [ID 24] Texture loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 24] Mipmaps generated automatically, total: 7
 INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
 WARNING: VAO: [ID 2] Trying to re-load an already loaded mesh
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb] File loaded successfully
@@ -105,8 +113,8 @@ INFO:     > Meshes count: 1
 INFO:     > Materials count: 1 (+1 default)
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/Textures/colormap.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
-INFO: TEXTURE: [ID 23] Texture loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
+INFO: TEXTURE: [ID 25] Texture loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
 INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
-IMPORTED_MODEL path=D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=4.537 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
-WORLD_START arch=D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root\experiments\glon-gcs12-functional-textures\specs\spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 object_types=19 build=4.271 ingest=0.004 geom=0.005 material=119.149 object_build=10.973 object_ingest=0.002 total=497.622 host_bytes=4168 texture_bytes=3300352 imported_texture_bytes=1048580 imported_load=4.537 loader=46595 heap=35168 gc=2
+IMPORTED_MODEL path=D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=2.209 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
+WORLD_START arch=D:\repos\glon-worktrees\glon-gcs12-functional-textures\experiments\glon-gcs12-functional-textures\dist\windows\bay\glon-root\experiments\glon-gcs12-functional-textures\specs\spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 object_types=19 build=3.312 ingest=0.003 geom=0.002 material=101.802 object_build=10.367 object_ingest=0.001 total=439.577 host_bytes=4168 texture_bytes=3310344 imported_texture_bytes=1048580 imported_load=2.209 loader=46595 heap=35168 gc=2
 INFO: TIMER: Target time per frame: 16.667 milliseconds

@@ -1,10 +1,11 @@
 # GCS-12 — imported functional textures and procedural investigation
 
-**Status:** Phase B1 implemented and automatically verified: CC0 QUOD texture
-incorporation, generic imported-image resources, cargo-bay palette assignment,
-controlled A/B/C renders, and a simplified-geometry comparison. **Stop for
-manual visual assessment before substantial OpenKTG extensions or Phase B2.**
-Phase B2 (one improved procedural equipment panel) is not implemented.
+**Status:** Phase B1 accepted after manual Windows playtest, subject to final
+rendering corrections. The bounded corrections are implemented: independent
+UV-axis mapping/crop/tint, reduced wall repetition, control/indicator/light-strip
+use, darker trim, and generic unshaded emissive surfaces. Phase B2 is deferred;
+the lighting-probe proposal is separate and **not implemented**. Stop for visual
+assessment of this correction pass.
 
 Branch: `glon-gcs12-functional-textures`
 Base: GCS-11 `d17d655` (`glon-gcs11-materials`)
@@ -31,9 +32,14 @@ collection, CC0 1.0; no endorsement implied. See `LICENSING-PROVENANCE.md`,
 - Generic `type=image` material provider using raylib image loading, original
   dimensions, trilinear mipmaps, repeat wrap, RGBA/alpha preservation, path-keyed
   sharing and scene-lifetime cleanup.
+- Generic `repeat_x` / `repeat_y`, `uv_offset_x` / `uv_offset_y`, `tint` and
+  bounded `emissive` material parameters.
 - Generic `palette` mapping from Glon scene text to wall/panel/ceiling/floor/
-  door/trim/vent/bed and added machinery/rack/control/container/hazard roles.
-  No QUOD-specific material logic exists in C.
+  door/trim/vent/bed plus machinery/rack/control/container/hazard/screen/light/
+  indicator roles. No QUOD-specific material logic exists in C.
+- Unshaded emissive display/indicator/light surfaces for imported and procedural
+  providers. This is appearance only; it does not illuminate surrounding
+  geometry.
 - `scenes/cargo-quod.gcs`: imported QUOD palette for the existing cargo bay.
 - `scenes/cargo-procedural.gcs`: same cargo palette using original Phase A
   OpenKTG functional textures (the B comparison).
@@ -42,12 +48,14 @@ collection, CC0 1.0; no endorsement implied. See `LICENSING-PROVENANCE.md`,
 - `specs/spaceship-quod-simple.glon`: the same three cargo objects switched to
   simplified draw geometry, with dimensions, placement, orientation and
   collision/power flags preserved.
-- Controlled A/B/C screenshots and actual Windows-rendered C screenshots under
-  `evidence/comparison/`.
-- Resource, comparison, simplified-geometry and pipeline reports.
+- Controlled A/B/C screenshots, corrected C/B renders, before/after contact
+  sheets and actual Windows-rendered C screenshots under `evidence/comparison/`.
+- Resource, comparison, rendering-correction, simplified-geometry, pipeline and
+  bounded lighting-probe proposal documents.
 
 See `RESOURCE-INTERFACE.md`, `RENDERING-COMPARISON.md`,
-`SIMPLIFIED-GEOMETRY.md`, `QUOD-REFERENCE-ANALYSIS.md` and
+`RENDERING-CORRECTIONS.md`, `SIMPLIFIED-GEOMETRY.md`,
+`LIGHTING-PROBE-PROPOSAL.md`, `QUOD-REFERENCE-ANALYSIS.md` and
 `OPENKTG-CAPABILITY-AUDIT.md`.
 
 ## Phase A prototypes (preserved)
@@ -94,40 +102,41 @@ package is under `dist/windows/bay/` and includes `glon-root`, specs, scenes,
 CC0 assets, licence/provenance, raylib/OpenKTG licences and selected comparison
 evidence. The Phase A texture demo remains `dist/windows/run-gcs12.bat`.
 
-The no-argument bay launcher was run under Windows interop; all C textures loaded
-at their native dimensions and actual Windows-rendered C screenshots were
-captured. **Physical Windows visual assessment remains pending and is not
-claimed.**
+The corrected package is rebuilt with the no-argument bay launcher. All C
+textures load at their native dimensions; actual Windows-rendered C screenshots
+are included. **Physical Windows visual assessment of this correction pass
+remains pending and is not claimed.**
 
 ## Measurements
 
 | Item | Value |
 |---|---:|
-| QUOD PNG files included | 10 (9 used in C, + alpha indicator test) |
-| QUOD disk bytes | 95,088 |
-| C decoded image CPU | 416,768 B |
-| C OpenKTG clean baseline | 2,883,584 B |
-| C total texture bytes | 3,300,352 B |
+| QUOD PNG files included | 11 (all used in C) |
+| QUOD asset disk bytes | 96,237 |
+| C decoded images / CPU | 11 / 426,760 B |
+| C total texture bytes | 3,310,344 B |
 | B total texture bytes | 3,850,240 B |
-| C material prepare | 283.9 ms |
-| B material prepare | 185.7 ms |
-| C bench average | 17.50 ms, 57.1 FPS (n=180) |
-| B bench average | 15.92 ms, 62.8 FPS (n=180) |
+| C material prepare (bench) | 155.691 ms |
+| B material prepare (bench) | 178.686 ms |
+| C bench average / p95 | 20.480 / 25.415 ms, 48.8 FPS (n=180) |
+| B bench average / p95 | 21.142 / 27.724 ms, 47.3 FPS (n=180) |
+| C / B startup | 777.589 / 720.135 ms |
 | Detailed / simple parts | cabinet 9/5, machinery 15/6, console 22/5 |
 | Detail / simple scene | 885/855 parts, 1797/1772 boxes, 22,016/21,716 triangles |
 | Simple-spec coplanar contacts | 0 |
 
 Resource costs are separated in `RESOURCE-INTERFACE.md`; these are automated
-measurements, not a Windows acceptance.
+Linux host measurements, not a Windows performance claim.
 
 ## Limitations
 
-- C improves recognition of walls, floor, container and rack faces but is not
-  QUOD parity: floor aspect/repetition, wall tiling, under-used control/
-  indicator textures and dark machinery faces remain.
-- No normal-map binding, emissive texture channel, alpha-mask composition, PBR,
-  probe lighting, mesh caching/instancing, animation, audio, Android, Phase C,
-  enemies or combat.
+- C improves recognition of walls, floor, container and rack faces. Corrected
+  aspect/repetition/trim and display mapping are applied, but this is not QUOD
+  parity: source resolution, gamma, dark machinery and geometry seams remain.
+- Emissive is bounded appearance only (unshaded display/indicator/light-strip
+  surfaces); it does not illuminate the room. No bloom.
+- No normal-map binding, general alpha-mask composition, PBR, probe lighting,
+  mesh caching/instancing, animation, audio, Android, Phase C, enemies or combat.
 - No substantial OpenKTG extension was implemented. The smallest proposal is a
   directional bevel/inner-bevel and non-square graph dimensions; approval is
   required.

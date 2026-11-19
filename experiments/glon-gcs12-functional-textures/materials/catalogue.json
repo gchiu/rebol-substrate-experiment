@@ -1,321 +1,335 @@
 {
-  "schema": 1,
-  "experiment": "glon-gcs12-functional-textures",
-  "phase": "B1-imported-quod-and-comparisons",
-  "backend": "openktg",
-  "backend_version": "8c8f82c2ae01133370e649bbc05916e7aceecadd",
-  "scene": "scenes/functional.gcs",
-  "texture_sizes": [
-    32,
-    64,
-    128,
-    256
+ "schema": 1,
+ "experiment": "glon-gcs12-functional-textures",
+ "phase": "B1-accepted-rendering-corrections",
+ "backend": "openktg",
+ "backend_version": "8c8f82c2ae01133370e649bbc05916e7aceecadd",
+ "scene": "scenes/functional.gcs",
+ "texture_sizes": [
+  32,
+  64,
+  128,
+  256
+ ],
+ "graphs": 8,
+ "retained_texture_bytes": 966656,
+ "recipe_text_bytes": 8899,
+ "gcs11_baseline_bytes": 2883584,
+ "fraction_of_gcs11": 0.335,
+ "limits": {
+  "max_graphs": 24,
+  "max_final_bytes": 6291456,
+  "max_live_bytes": 8388608,
+  "square_power_of_two_sizes": [
+   32,
+   64,
+   128,
+   256
+  ]
+ },
+ "materials": [
+  {
+   "id": "func-bulkhead",
+   "graph": "func-bulkhead",
+   "functional_surface": "Reinforced bulkhead",
+   "description": "Nested recessed plate fields, restrained grain, fastener dots and local edge relief.",
+   "intended_surfaces": [
+    "wall",
+    "bulkhead"
+   ],
+   "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+   "size": 256,
+   "width": 256,
+   "height": 256,
+   "nodes": 12,
+   "recipe_text_bytes": 955,
+   "hash_linux": "1f678546",
+   "retained_bytes": 262144,
+   "preview": "materials/previews/oktg-func-bulkhead.png",
+   "quality_status": "Phase A prototype; visual assessment pending",
+   "baked_shading": "local edge/relief cues only; no room illumination"
+  },
+  {
+   "id": "func-machinery-face",
+   "graph": "func-machinery-face",
+   "functional_surface": "Machinery face",
+   "description": "Two chassis panels, horizontal service slats, raised service bar and green/amber indicators.",
+   "intended_surfaces": [
+    "machinery",
+    "equipment"
+   ],
+   "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+   "size": 256,
+   "width": 256,
+   "height": 256,
+   "nodes": 15,
+   "recipe_text_bytes": 1164,
+   "hash_linux": "96011c5d",
+   "retained_bytes": 262144,
+   "preview": "materials/previews/oktg-func-machinery-face.png",
+   "quality_status": "Phase A prototype; visual assessment pending",
+   "baked_shading": "local edge/relief cues only; no room illumination"
+  },
+  {
+   "id": "func-equipment-rack",
+   "graph": "func-equipment-rack",
+   "functional_surface": "Electronic equipment rack",
+   "description": "Repeated equipment bays, rail/module edges and a high-contrast LED row.",
+   "intended_surfaces": [
+    "rack",
+    "equipment"
+   ],
+   "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+   "size": 128,
+   "width": 128,
+   "height": 128,
+   "nodes": 16,
+   "recipe_text_bytes": 1229,
+   "hash_linux": "04e1caff",
+   "retained_bytes": 65536,
+   "preview": "materials/previews/oktg-func-equipment-rack.png",
+   "quality_status": "Phase A prototype; visual assessment pending",
+   "baked_shading": "local edge/relief cues only; no room illumination"
+  },
+  {
+   "id": "func-control-panel",
+   "graph": "func-control-panel",
+   "functional_surface": "Computer control panel",
+   "description": "Recessed module bays, green/amber button grids and a central light strip.",
+   "intended_surfaces": [
+    "console",
+    "panel"
+   ],
+   "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+   "size": 256,
+   "width": 256,
+   "height": 256,
+   "nodes": 19,
+   "recipe_text_bytes": 1453,
+   "hash_linux": "83f325a7",
+   "retained_bytes": 262144,
+   "preview": "materials/previews/oktg-func-control-panel.png",
+   "quality_status": "Phase A prototype; visual assessment pending",
+   "baked_shading": "local edge/relief cues only; no room illumination"
+  },
+  {
+   "id": "func-container-face",
+   "graph": "func-container-face",
+   "functional_surface": "Cargo container face",
+   "description": "Orange industrial frame, vertical reinforcement ribs, corner bolts and abstract R mark.",
+   "intended_surfaces": [
+    "container",
+    "crate"
+   ],
+   "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+   "size": 128,
+   "width": 128,
+   "height": 128,
+   "nodes": 15,
+   "recipe_text_bytes": 1103,
+   "hash_linux": "e48d6608",
+   "retained_bytes": 65536,
+   "preview": "materials/previews/oktg-func-container-face.png",
+   "quality_status": "Phase A prototype; visual assessment pending",
+   "baked_shading": "local edge/relief cues only; no room illumination"
+  },
+  {
+   "id": "func-maintenance-hatch",
+   "graph": "func-maintenance-hatch",
+   "functional_surface": "Maintenance hatch",
+   "description": "Nested access hatch frame, central handle and fastener dots.",
+   "intended_surfaces": [
+    "hatch",
+    "access-panel"
+   ],
+   "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+   "size": 64,
+   "width": 64,
+   "height": 64,
+   "nodes": 14,
+   "recipe_text_bytes": 1106,
+   "hash_linux": "2e4787aa",
+   "retained_bytes": 16384,
+   "preview": "materials/previews/oktg-func-maintenance-hatch.png",
+   "quality_status": "Phase A prototype; visual assessment pending",
+   "baked_shading": "local edge/relief cues only; no room illumination"
+  },
+  {
+   "id": "func-vent-shutter",
+   "graph": "func-vent-shutter",
+   "functional_surface": "Ventilation shutter",
+   "description": "Repeated horizontal slats, vertical frame and directional relief.",
+   "intended_surfaces": [
+    "vent",
+    "grille"
+   ],
+   "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+   "size": 64,
+   "width": 64,
+   "height": 64,
+   "nodes": 9,
+   "recipe_text_bytes": 723,
+   "hash_linux": "a5c58c6a",
+   "retained_bytes": 16384,
+   "preview": "materials/previews/oktg-func-vent-shutter.png",
+   "quality_status": "Phase A prototype; visual assessment pending",
+   "baked_shading": "local edge/relief cues only; no room illumination"
+  },
+  {
+   "id": "func-indicator-panel",
+   "graph": "func-indicator-panel",
+   "functional_surface": "Illuminated indicator panel",
+   "description": "Dark housing with green/amber lamps and a light strip; bright colour reserved for indicators.",
+   "intended_surfaces": [
+    "indicator",
+    "control"
+   ],
+   "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+   "size": 64,
+   "width": 64,
+   "height": 64,
+   "nodes": 15,
+   "recipe_text_bytes": 1166,
+   "hash_linux": "352285bf",
+   "retained_bytes": 16384,
+   "preview": "materials/previews/oktg-func-indicator-panel.png",
+   "quality_status": "Phase A prototype; visual assessment pending",
+   "baked_shading": "local edge/relief cues only; no room illumination"
+  }
+ ],
+ "resolution_experiment": {
+  "scene": "scenes/resolution.gcs",
+  "recipes": [
+   "func-bulkhead",
+   "func-control-panel"
+  ],
+  "sizes": [
+   32,
+   64,
+   128,
+   256
   ],
   "graphs": 8,
-  "retained_texture_bytes": 966656,
-  "recipe_text_bytes": 8899,
-  "gcs11_baseline_bytes": 2883584,
-  "fraction_of_gcs11": 0.335,
-  "limits": {
-    "max_graphs": 24,
-    "max_final_bytes": 6291456,
-    "max_live_bytes": 8388608,
-    "square_power_of_two_sizes": [
-      32,
-      64,
-      128,
-      256
-    ]
-  },
-  "materials": [
-    {
-      "id": "func-bulkhead",
-      "graph": "func-bulkhead",
-      "functional_surface": "Reinforced bulkhead",
-      "description": "Nested recessed plate fields, restrained grain, fastener dots and local edge relief.",
-      "intended_surfaces": [
-        "wall",
-        "bulkhead"
-      ],
-      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
-      "size": 256,
-      "width": 256,
-      "height": 256,
-      "nodes": 12,
-      "recipe_text_bytes": 955,
-      "hash_linux": "1f678546",
-      "retained_bytes": 262144,
-      "preview": "materials/previews/oktg-func-bulkhead.png",
-      "quality_status": "Phase A prototype; visual assessment pending",
-      "baked_shading": "local edge/relief cues only; no room illumination"
-    },
-    {
-      "id": "func-machinery-face",
-      "graph": "func-machinery-face",
-      "functional_surface": "Machinery face",
-      "description": "Two chassis panels, horizontal service slats, raised service bar and green/amber indicators.",
-      "intended_surfaces": [
-        "machinery",
-        "equipment"
-      ],
-      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
-      "size": 256,
-      "width": 256,
-      "height": 256,
-      "nodes": 15,
-      "recipe_text_bytes": 1164,
-      "hash_linux": "96011c5d",
-      "retained_bytes": 262144,
-      "preview": "materials/previews/oktg-func-machinery-face.png",
-      "quality_status": "Phase A prototype; visual assessment pending",
-      "baked_shading": "local edge/relief cues only; no room illumination"
-    },
-    {
-      "id": "func-equipment-rack",
-      "graph": "func-equipment-rack",
-      "functional_surface": "Electronic equipment rack",
-      "description": "Repeated equipment bays, rail/module edges and a high-contrast LED row.",
-      "intended_surfaces": [
-        "rack",
-        "equipment"
-      ],
-      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
-      "size": 128,
-      "width": 128,
-      "height": 128,
-      "nodes": 16,
-      "recipe_text_bytes": 1229,
-      "hash_linux": "04e1caff",
-      "retained_bytes": 65536,
-      "preview": "materials/previews/oktg-func-equipment-rack.png",
-      "quality_status": "Phase A prototype; visual assessment pending",
-      "baked_shading": "local edge/relief cues only; no room illumination"
-    },
-    {
-      "id": "func-control-panel",
-      "graph": "func-control-panel",
-      "functional_surface": "Computer control panel",
-      "description": "Recessed module bays, green/amber button grids and a central light strip.",
-      "intended_surfaces": [
-        "console",
-        "panel"
-      ],
-      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
-      "size": 256,
-      "width": 256,
-      "height": 256,
-      "nodes": 19,
-      "recipe_text_bytes": 1453,
-      "hash_linux": "83f325a7",
-      "retained_bytes": 262144,
-      "preview": "materials/previews/oktg-func-control-panel.png",
-      "quality_status": "Phase A prototype; visual assessment pending",
-      "baked_shading": "local edge/relief cues only; no room illumination"
-    },
-    {
-      "id": "func-container-face",
-      "graph": "func-container-face",
-      "functional_surface": "Cargo container face",
-      "description": "Orange industrial frame, vertical reinforcement ribs, corner bolts and abstract R mark.",
-      "intended_surfaces": [
-        "container",
-        "crate"
-      ],
-      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
-      "size": 128,
-      "width": 128,
-      "height": 128,
-      "nodes": 15,
-      "recipe_text_bytes": 1103,
-      "hash_linux": "e48d6608",
-      "retained_bytes": 65536,
-      "preview": "materials/previews/oktg-func-container-face.png",
-      "quality_status": "Phase A prototype; visual assessment pending",
-      "baked_shading": "local edge/relief cues only; no room illumination"
-    },
-    {
-      "id": "func-maintenance-hatch",
-      "graph": "func-maintenance-hatch",
-      "functional_surface": "Maintenance hatch",
-      "description": "Nested access hatch frame, central handle and fastener dots.",
-      "intended_surfaces": [
-        "hatch",
-        "access-panel"
-      ],
-      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
-      "size": 64,
-      "width": 64,
-      "height": 64,
-      "nodes": 14,
-      "recipe_text_bytes": 1106,
-      "hash_linux": "2e4787aa",
-      "retained_bytes": 16384,
-      "preview": "materials/previews/oktg-func-maintenance-hatch.png",
-      "quality_status": "Phase A prototype; visual assessment pending",
-      "baked_shading": "local edge/relief cues only; no room illumination"
-    },
-    {
-      "id": "func-vent-shutter",
-      "graph": "func-vent-shutter",
-      "functional_surface": "Ventilation shutter",
-      "description": "Repeated horizontal slats, vertical frame and directional relief.",
-      "intended_surfaces": [
-        "vent",
-        "grille"
-      ],
-      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
-      "size": 64,
-      "width": 64,
-      "height": 64,
-      "nodes": 9,
-      "recipe_text_bytes": 723,
-      "hash_linux": "a5c58c6a",
-      "retained_bytes": 16384,
-      "preview": "materials/previews/oktg-func-vent-shutter.png",
-      "quality_status": "Phase A prototype; visual assessment pending",
-      "baked_shading": "local edge/relief cues only; no room illumination"
-    },
-    {
-      "id": "func-indicator-panel",
-      "graph": "func-indicator-panel",
-      "functional_surface": "Illuminated indicator panel",
-      "description": "Dark housing with green/amber lamps and a light strip; bright colour reserved for indicators.",
-      "intended_surfaces": [
-        "indicator",
-        "control"
-      ],
-      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
-      "size": 64,
-      "width": 64,
-      "height": 64,
-      "nodes": 15,
-      "recipe_text_bytes": 1166,
-      "hash_linux": "352285bf",
-      "retained_bytes": 16384,
-      "preview": "materials/previews/oktg-func-indicator-panel.png",
-      "quality_status": "Phase A prototype; visual assessment pending",
-      "baked_shading": "local edge/relief cues only; no room illumination"
-    }
+  "retained_bytes": 696320,
+  "linux_generation_ms": 60.022,
+  "windows_generation_ms": 58.869,
+  "evidence": "evidence/resolution/"
+ },
+ "imported_resources": {
+  "licence": "CC0 1.0 Universal; https://daivuk.itch.io/quod-textures",
+  "author": "David St-Louis (Daivuk)",
+  "archive_sha256": "e255c370af6329c2d87a72113b057d805e09d5addc61592811d8db7342530e9f",
+  "files": [
+   {
+    "file": "assets/quod/quod-bulkhead.png",
+    "source": "tex8.png",
+    "width": 128,
+    "height": 128,
+    "sha256": "777ed322043c04ccf4bb22043aa7e839f6945b0465f6559b4c5b936f0acc2d19"
+   },
+   {
+    "file": "assets/quod/quod-floor.png",
+    "source": "tex90.png",
+    "width": 192,
+    "height": 128,
+    "sha256": "7f4cc91908f88fcb086ceb8faf9f3417734ca3d8548654c2e51abc8498fc863d"
+   },
+   {
+    "file": "assets/quod/quod-door.png",
+    "source": "tex84.png",
+    "width": 128,
+    "height": 128,
+    "sha256": "b756310a92247584094975f7b9feabd52313208b9f5cb8022ea22cc57bdab249"
+   },
+   {
+    "file": "assets/quod/quod-machinery.png",
+    "source": "tex43.png",
+    "width": 128,
+    "height": 128,
+    "sha256": "b07e43a3c23d1cba07d44aeaffb3b81735b778cc2fcaaa4b1f2aa26f863b27bb"
+   },
+   {
+    "file": "assets/quod/quod-rack.png",
+    "source": "tex193.png",
+    "width": 128,
+    "height": 128,
+    "sha256": "c5c409e56fef52eb3192496e570d7f4758a752393d03574b5e44b3f5e8934644"
+   },
+   {
+    "file": "assets/quod/quod-control.png",
+    "source": "tex52.png",
+    "width": 64,
+    "height": 64,
+    "sha256": "0bef4d664ed572b1fd0bffad2f3625ead348a19e303fb02c33fb14a2f630cfb9"
+   },
+   {
+    "file": "assets/quod/quod-container.png",
+    "source": "tex91.png",
+    "width": 64,
+    "height": 64,
+    "sha256": "4062604e04f222eb5d0d8079e968c3d7c79f09a9f41727467ab13b0f5b701b60"
+   },
+   {
+    "file": "assets/quod/quod-vent.png",
+    "source": "tex25.png",
+    "width": 64,
+    "height": 64,
+    "sha256": "e12531740475f9739e45660279cd6786f611bb92a5b6fb7ede7d278c3c9fb0c1"
+   },
+   {
+    "file": "assets/quod/quod-hazard.png",
+    "source": "tex184.png",
+    "width": 14,
+    "height": 128,
+    "sha256": "4bb00bc90b52e48ed0420ac4485ff6d771c0fe17d1a3c687dabae6f01b1f550f"
+   },
+   {
+    "file": "assets/quod/quod-indicator.png",
+    "source": "tex192.png",
+    "width": 31,
+    "height": 49,
+    "sha256": "ee50651f1dff8c26da782b817d20ec5633d49d2565c15a5556c7599df5c7af9d"
+   },
+   {
+    "file": "assets/quod/quod-lightstrip.png",
+    "source": "tex186.png",
+    "width": 11,
+    "height": 89,
+    "sha256": "0e15154aaeae23d78d623d15052a75d1d0a2e3207e78f3eeb5e5a97f7a18b094"
+   }
   ],
-  "resolution_experiment": {
-    "scene": "scenes/resolution.gcs",
-    "recipes": [
-      "func-bulkhead",
-      "func-control-panel"
-    ],
-    "sizes": [
-      32,
-      64,
-      128,
-      256
-    ],
-    "graphs": 8,
-    "retained_bytes": 696320,
-    "linux_generation_ms": 60.022,
-    "windows_generation_ms": 58.869,
-    "evidence": "evidence/resolution/"
+  "decoded_bytes": 426760,
+  "disk_bytes": 96237,
+  "sharing_test": "2 image materials / 1 path -> 1 decoded image (plus separate two-path test)"
+ },
+ "palettes": {
+  "cargo_quod": "scenes/cargo-quod.gcs palette 4",
+  "cargo_procedural": "scenes/cargo-procedural.gcs palette 4"
+ },
+ "b1_measurements": {
+  "c_total_texture_bytes": 3310344,
+  "b_total_texture_bytes": 3850240,
+  "c_material_prepare_ms": 349.032,
+  "b_material_prepare_ms": 297.845,
+  "c_bench_ms": 24.855,
+  "b_bench_ms": 24.533,
+  "c_fps": 40.2,
+  "b_fps": 40.8,
+  "quod_png_disk_bytes": 96237,
+  "quod_decoded_cpu_bytes": 426760,
+  "simplified_parts": {
+   "cabinet": "9 -> 5",
+   "machinery": "15 -> 6",
+   "console": "22 -> 5"
   },
-  "imported_resources": {
-    "licence": "CC0 1.0 Universal; https://daivuk.itch.io/quod-textures",
-    "author": "David St-Louis (Daivuk)",
-    "archive_sha256": "e255c370af6329c2d87a72113b057d805e09d5addc61592811d8db7342530e9f",
-    "files": [
-      {
-        "file": "assets/quod/quod-bulkhead.png",
-        "source": "tex8.png",
-        "width": 128,
-        "height": 128,
-        "sha256": "777ed322043c04ccf4bb22043aa7e839f6945b0465f6559b4c5b936f0acc2d19"
-      },
-      {
-        "file": "assets/quod/quod-floor.png",
-        "source": "tex90.png",
-        "width": 192,
-        "height": 128,
-        "sha256": "7f4cc91908f88fcb086ceb8faf9f3417734ca3d8548654c2e51abc8498fc863d"
-      },
-      {
-        "file": "assets/quod/quod-door.png",
-        "source": "tex84.png",
-        "width": 128,
-        "height": 128,
-        "sha256": "b756310a92247584094975f7b9feabd52313208b9f5cb8022ea22cc57bdab249"
-      },
-      {
-        "file": "assets/quod/quod-machinery.png",
-        "source": "tex43.png",
-        "width": 128,
-        "height": 128,
-        "sha256": "b07e43a3c23d1cba07d44aeaffb3b81735b778cc2fcaaa4b1f2aa26f863b27bb"
-      },
-      {
-        "file": "assets/quod/quod-rack.png",
-        "source": "tex193.png",
-        "width": 128,
-        "height": 128,
-        "sha256": "c5c409e56fef52eb3192496e570d7f4758a752393d03574b5e44b3f5e8934644"
-      },
-      {
-        "file": "assets/quod/quod-control.png",
-        "source": "tex52.png",
-        "width": 64,
-        "height": 64,
-        "sha256": "0bef4d664ed572b1fd0bffad2f3625ead348a19e303fb02c33fb14a2f630cfb9"
-      },
-      {
-        "file": "assets/quod/quod-container.png",
-        "source": "tex91.png",
-        "width": 64,
-        "height": 64,
-        "sha256": "4062604e04f222eb5d0d8079e968c3d7c79f09a9f41727467ab13b0f5b701b60"
-      },
-      {
-        "file": "assets/quod/quod-vent.png",
-        "source": "tex25.png",
-        "width": 64,
-        "height": 64,
-        "sha256": "e12531740475f9739e45660279cd6786f611bb92a5b6fb7ede7d278c3c9fb0c1"
-      },
-      {
-        "file": "assets/quod/quod-hazard.png",
-        "source": "tex184.png",
-        "width": 14,
-        "height": 128,
-        "sha256": "4bb00bc90b52e48ed0420ac4485ff6d771c0fe17d1a3c687dabae6f01b1f550f"
-      },
-      {
-        "file": "assets/quod/quod-indicator.png",
-        "source": "tex192.png",
-        "width": 31,
-        "height": 49,
-        "sha256": "ee50651f1dff8c26da782b817d20ec5633d49d2565c15a5556c7599df5c7af9d"
-      }
-    ],
-    "decoded_bytes": 416768,
-    "disk_bytes": 95088,
-    "sharing_test": "3 image materials / 2 paths -> 2 decoded images"
-  },
-  "palettes": {
-    "cargo_quod": "scenes/cargo-quod.gcs palette 4",
-    "cargo_procedural": "scenes/cargo-procedural.gcs palette 4"
-  },
-  "b1_measurements": {
-    "c_total_texture_bytes": 3300352,
-    "b_total_texture_bytes": 3850240,
-    "c_material_prepare_ms": 283.85,
-    "b_material_prepare_ms": 185.666,
-    "c_bench_ms": 17.499,
-    "b_bench_ms": 15.92,
-    "c_fps": 57.1,
-    "b_fps": 62.8,
-    "quod_png_disk_bytes": 95088,
-    "quod_decoded_cpu_bytes": 416768,
-    "simplified_parts": {
-      "cabinet": "9 -> 5",
-      "machinery": "15 -> 6",
-      "console": "22 -> 5"
-    },
-    "windows_launcher": "dist/windows/run-gcs12-bay.bat"
-  },
-  "notes": "Phase A materials remain; Phase B1 adds imported CC0 image resources and palette/object assignment through Glon scenes. Phase B2 not implemented."
+  "windows_launcher": "dist/windows/run-gcs12-bay.bat",
+  "c_p95_ms": 30.715,
+  "b_p95_ms": 31.896,
+  "c_startup_ms": 1322.555,
+  "b_startup_ms": 1072.969,
+  "emissive_materials_c": 3,
+  "emissive_materials_b": 2,
+  "emissive_missing_textures": 0
+ },
+ "notes": "Phase A materials remain; Phase B1 imported CC0 image resources and palette/object assignment. Phase B1 is accepted after manual playtest; bounded rendering corrections add UV axes/crop/tint, darker trim, control/indicator/light-strip mapping and unshaded emissive surfaces. Emissive does not illuminate. Phase B2 deferred; lighting-probe proposal not implemented."
 }

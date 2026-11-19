@@ -121,3 +121,25 @@ GCS-12 adapter change.
 
 Do not add these as incidental fixes; each changes the material vocabulary and
 needs visual/resource validation.
+
+## Phase B2 status — deferred and parked
+
+Phase B2 procedural texture research is **deferred**. The eight Phase A
+functional prototypes (`func-bulkhead`, `func-machinery-face`, `func-rack`,
+`func-control-panel`, `func-container`, `func-maintenance-hatch`,
+`func-vent-shutter`, `func-indicator-panel`) remain preserved and were not
+changed by the rendering correction.
+
+Parked extension candidates, recorded for a later explicit proposal:
+
+1. true directional bevel and inner bevel / edge-normal composition;
+2. non-square OpenKTG graph dimensions (currently square power-of-two);
+3. reusable subgraph references / panel-frame library (current DAG has no
+   graph-as-node reference);
+4. mirrored bitmasks, drop shadows and alpha-mask composition;
+5. multi-stop colour ramps and compact decorative details;
+6. emissive texture regions inside OpenKTG (the current emissive capability is
+   a renderer-side material flag, not a graph operator).
+
+No extension was implemented. QUOD CC0 textures are adequate for continuing
+game development; Phase B2 should not proceed without a new approved objective.

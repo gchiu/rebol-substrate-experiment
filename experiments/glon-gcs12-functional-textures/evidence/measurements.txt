@@ -48,3 +48,7 @@ No physical Windows visual acceptance claimed.
 B OpenKTG run: final_cpu=3,850,240; peak=2,101,248; scratch=4,096; prepare=233.938 ms; generation=232.896 ms.
 C image material test: prepare=232.723 ms, decoded=416,768 B; C bench material=283.850 ms.
 Object descriptors: 10 cells / 40 B each; both specs 84 objects, 3,360 host bytes.
+Rendering correction (final): QUOD assets 11 PNG / 96,237 B disk; C decoded 426,760 B; C total texture 3,310,344 B; B total 3,850,240 B.
+Rendering correction C: material 155.691 ms; n=180 avg=20.480 ms p95=25.415 ms fps=48.8; startup=777.589 ms.
+Rendering correction B: material 178.686 ms; n=180 avg=21.142 ms p95=27.724 ms fps=47.3; startup=720.135 ms.
+Emissive providers: C=3, B=2; missing_textures=0. Clean rooms pixel-identical to B1 baseline.

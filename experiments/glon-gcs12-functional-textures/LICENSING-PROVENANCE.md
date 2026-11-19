@@ -23,7 +23,7 @@ not included in that collection.
 Owner-supplied archive:
 `C:\Users\anon_\Downloads\QUOD_textures.zip`
 
-- 88 PNG textures
+- 88 PNG textures; 11 selected for the cargo correction (96,237 disk bytes)
 - 642,963 bytes
 - SHA-256 `e255c370af6329c2d87a72113b057d805e09d5addc61592811d8db7342530e9f`
 
@@ -42,7 +42,8 @@ Selected from the archive, copied under `assets/quod/`:
 | quod-container.png | tex91.png | 64x64 | cargo container |
 | quod-vent.png | tex25.png | 64x64 | ventilation |
 | quod-hazard.png | tex184.png | 14x128 | hazard band |
-| quod-indicator.png | tex192.png | 31x49 | alpha-bearing indicator test |
+| quod-indicator.png | tex192.png | 31x49 | alpha-bearing indicator |
+| quod-lightstrip.png | tex186.png | 11x89 | emissive light strip |
 
 The full CC0 legal text is in `licenses/CC0-1.0.txt` and is copied into the
 Windows bay package. Voluntary acknowledgement: textures by Daivuk (David

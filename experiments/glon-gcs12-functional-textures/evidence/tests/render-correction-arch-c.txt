@@ -1,0 +1,2 @@
+ARCH_TEST specs/spaceship-quod.glon rooms=7 conns=6 comps=7 objects=84 route=3 hash=db86ac0ebd0b1309 repeat=db86ac0ebd0b1309 obj_hash=f06d42b07f10bb13 obj_repeat=f06d42b07f10bb13 host_bytes=4168 collision_nav=PASS
+ARCH_TEST specs/spaceship-quod.glon PASS
