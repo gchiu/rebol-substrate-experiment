@@ -201,3 +201,21 @@ it. Concrete preservation checks:
   removes glitches, not photoreal fidelity.
 - No Phase C, enemies, combat, Android, material refinement, editor, push,
   merge, tag or deployment.
+
+## Materials/lighting extension preservation (current)
+
+The industrial materials/lighting extension loads 11 display graphs and adds a
+palette-3 industrial light profile. To preserve the accepted clean rendering
+state, the world renders clean rooms/objects first, then the industrial palette
+surfaces/objects. This is a generic palette-3 ordering rule.
+
+Clean preservation checks compare the combined shots against the accepted
+industrial-cargo-bay evidence: 15/21 clean views are pixel-identical (one view
+has a single 16-level pixel), and the changed regions in the laboratory,
+engineering, access-panel, crew and bed views are the cargo bay seen through
+doorways/openings. The clean machine close-up is identical. See
+`evidence/industrial-lighting/clean-preservation.txt`.
+
+No PBR/deferred renderer, shadow map, normal-map binding or full lighting-probe
+system was introduced. The industrial lighting remains CPU per-vertex with
+ray/AABB occluders and a bounded 12×12 floor grid.

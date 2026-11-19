@@ -2205,6 +2205,71 @@ implementation `5b35b63`, raylib 5.5, Linux/WSLg and x86_64 Windows interop;
   push, merge, tag or deployment. Evidence:
   `experiments/glon-gcs11-materials/{README.md,INDUSTRIAL-CARGO-BAY.md,INDUSTRIAL-MATERIALS.md,OBJECT-CATALOGUE.md,daivuk-64kb-shooter-techniques.md,evidence/industrial-cargo-bay,evidence/windows-industrial-cargo-bay,dist/windows}`.
 
+## 26. GCS-11 industrial materials and environmental lighting [MEASURED]
+
+- **Approved budget:** the OpenKTG cap was raised from eight to eleven display
+  graphs; retained budget 2,097,152 -> 2,883,584 B (2.75 MiB). The imported
+  Kenney console texture (1,048,580 B) remains separate; total retained textures
+  3,932,164 B. No auxiliary normal graph is loaded.
+- **Selected graphs:** `bulkhead-recessed` (wall/panel/ceiling),
+  `floor-industrial` (floor) and `steel-brushed` (door/trim/structural detail),
+  all reused verbatim from the accepted GCS-7 library. Existing eight graphs and
+  clean palettes 0-2 are unchanged. Added graph-definition text is 2,422 B.
+  Palette 3 expanded mapping is wall/panel/ceiling 8, floor 9, door/trim 10,
+  vent 6; the 8-graph comparison mapping remains available with
+  `GCS11_INDUSTRIAL_MATERIALS=0`.
+- **Lighting experiment:** palette-3 rooms can use Glon-placed type-15 fixture
+  objects as actual point lights. Four cargo fixtures, 17 ray/AABB occluders,
+  a 12x12 floor lighting grid, ambient 0.32/0.34/0.38 and specular 0.16. Local
+  fixture light, deck falloff, rack/machinery shadows, steel highlights and
+  emissive indicators are visible. Generic ceiling strips are skipped when
+  palette 3 has fixture lights. Clean corridors/rooms keep the accepted clean
+  path. No PBR/deferred renderer, shadow maps, normal maps, probe field or new
+  shader was added.
+- **Glon/host boundary:** Glon owns palette selection, object placement, fixture
+  placement/scale/finish, environmental state and the three graph recipes. The
+  native host owns graph evaluation, material binding, floor-grid construction,
+  CPU vertex shading and ray/AABB occlusion. No cargo-specific coordinates,
+  object IDs or decoration are hardcoded in C.
+- **Render order:** clean rooms/objects render before the industrial palette;
+  industrial surfaces then render before industrial objects. This prevents the
+  expanded palette state from changing accepted clean materials/lighting. The
+  rule is keyed on palette 3, not on the cargo room.
+- **Four-state evidence:** accepted baseline (`evidence/industrial-lighting/
+  accepted-baseline/`), materials-only (`GCS11_INDUSTRIAL_LIGHTING=0`),
+  lighting-only (`GCS11_INDUSTRIAL_MATERIALS=0`) and combined. The regenerated
+  baseline was not used as evidence; the accepted `evidence/industrial-cargo-bay/`
+  views remain the baseline.
+- **Measurements (Linux/WSLg, 1280x720, 600 frames):** combined 15.595 ms /
+  64.1 FPS stationary, 15.994 ms / 62.5 FPS traversal; 1,791 boxes, 21,944
+  triangles, 885 object parts. Windows interop: 6.955 ms / 143.8 FPS
+  stationary, 7.129 ms / 140.3 FPS traversal. Accepted baseline: 148.5/153.3
+  FPS, 21,728 triangles.
+- **Material generation:** Linux `--oktg-test` 11 graphs, prepare 97.746 ms,
+  generation 97.100 ms, final 2,883,584 B, peak 2,101,248 B, scratch 4,096 B;
+  repeated identical. Windows graphs repeat-identical within the platform but
+  hashes differ from Linux, as with the earlier graphs.
+- **Startup:** Windows packaged no-argument launcher total 429.827 ms, 84
+  objects, 19 types, 11 graphs, imported console. The launcher path is
+  `experiments/glon-gcs11-materials/dist/windows/run-gcs11.bat`.
+- **Regression:** frozen S1 `f90496c26dc45c7a387d8fc8639cd2781507d3d2` PASS;
+  arch spaceship `22c8ce3a250dc639`, object `d4df022f51f6e413`, alternate/mixed
+  unchanged; object audit 0 box-face pairs; grid 100-room ALL PASS; GCS-7
+  library tests PASS; scene/OKTG PASS. Clean views 17/19/21 etc. are identical;
+  changed clean-camera regions are where the industrial bay is visible through
+  openings or where the industrial palette shares the frame. One bridge pixel
+  differs by 16 levels.
+- **Technique status:** layered graphs, recessed panels, vent detail,
+  directional metal grain, restrained noise and reusable graph construction are
+  reused; fastener/socket suggestion is partial; true bevel/inner bevel,
+  emissive texture regions, mirrored bitmasks and a probe lighting field remain
+  unsupported/deferred. See `INDUSTRIAL-MATERIALS.md`,
+  `LIGHTING-INVESTIGATION.md` and `daivuk-64kb-shooter-techniques.md`.
+- **Limits:** no full lighting probe implementation, no mesh caching/GPU
+  instancing, no PBR/normal shader, no animation/audio, no Phase C, enemies,
+  combat or Android. Physical Windows playtest of this extension is pending and
+  not claimed. No push, merge, tag or deployment.
+
 ## Sources
 
 **Normative and ground truth**

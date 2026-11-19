@@ -1724,3 +1724,28 @@ cross-build: `dist/g6n1/windows/doom.exe`, 8,303,616 bytes, SHA-256
 `6e60d282...`; launcher `run-g6n1.bat`. Native Windows acceptance remains
 pending; no push, merge, tag or release. Report:
 `experiments/glon-doom/G6N1-DOOR-PROXIMITY-AUDIO-REPORT.md`.
+
+## 6pm. GCS-11 industrial materials and lighting (2026-11-19)
+
+The accepted industrial cargo bay was playtested and still read as a flat,
+sparsely furnished warehouse. The approved follow-up raises OpenKTG from eight
+to eleven display graphs (2,097,152 -> 2,883,584 B) and reuses three GCS-7
+recipes verbatim: `bulkhead-recessed`, `floor-industrial` and `steel-brushed`.
+No normal graphs are loaded. Palette 3 now selects bulkhead walls/ceiling,
+detailed deck floor and brushed metal trim; the old 8-graph mapping remains for
+comparison.
+
+A bounded cargo lighting experiment uses four Glon-placed type-15 fixtures as
+actual point lights, a 12x12 floor lighting grid, 17 ray/AABB occluders,
+ambient 0.32/0.34/0.38 and specular 0.16. Clean rooms/corridors keep the accepted
+path. Four-state evidence is in
+`experiments/glon-gcs11-materials/evidence/industrial-lighting/`; Windows
+evidence and the packaged no-argument launcher (429.827 ms) are under
+`evidence/windows-industrial-materials-lighting/` and
+`dist/windows/run-gcs11.bat`.
+
+Tests: frozen S1 PASS; arch/object hashes unchanged; object audit 0; grid
+100-room ALL PASS; GCS-7 library PASS; scene/OKTG PASS; Windows arch/object/
+OKTG/grid PASS. Combined 600-frame: Linux 64.1/62.5 FPS, Windows 143.8/140.3
+FPS; 1,791 boxes, 21,944 triangles. No PBR/deferred renderer, probe system,
+mesh caching, audio, Phase C, enemies, combat or Android. No push/merge/tag.

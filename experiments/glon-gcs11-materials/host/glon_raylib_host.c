@@ -60,7 +60,7 @@
 #define PLAYER_RADIUS 0.35f
 #define DOOR_H 3.2f
 #define SCENE_MAX_PROPS 6
-#define MAX_MATERIALS 8
+#define MAX_MATERIALS 11
 #define MAX_GRAPHS 4
 #define MAX_NODES 16
 #define MAT_TEX_SIZE 256
@@ -291,6 +291,7 @@ static int active_surf_trim = -1, active_surf_vent = -1;
 static float active_rep_wall = 4, active_rep_floor = 4, active_rep_ceiling = 4;
 static float active_rep_door = 4, active_rep_bed = 4, active_rep_panel = 4;
 static float active_rep_trim = 4, active_rep_vent = 4;
+static Color active_floor_tint = {255, 255, 255, 255};
 static float mat_repeat[MAX_MATERIALS];
 static Mesh mat_unit_cube;
 static int mat_unit_cube_ready;
@@ -3094,21 +3095,38 @@ static WorldConn *world_conn_for_wall(int room, int wall) {
     return NULL;
 }
 
+static int gcs11_industrial_materials_enabled(void);
+
 static void world_set_palette(int p) {
     if (p < 0 || p > 3) p = 0;
+    active_floor_tint = (Color){255, 255, 255, 255};
     if (world_new_surfaces) {
-        /* Clean palettes 0-2 plus industrial palette 3. */
-        static const int wall[4] = {0, 1, 2, 7};
-        static const int panel[4] = {1, 0, 2, 5};
-        static const int ceiling[4] = {4, 4, 4, 7};
-        active_surf_wall = wall[p];
-        active_surf_panel = panel[p];
-        active_surf_ceiling = ceiling[p];
-        active_surf_floor = 3;
-        active_surf_door = 7;
-        active_surf_trim = 5;
-        active_surf_vent = 6;
-        active_surf_bed = -1;
+        if (p == 3 && gcs11_industrial_materials_enabled()) {
+            /* Expanded industrial palette: bulkhead / deck / brushed steel. */
+            active_surf_wall = 8;
+            active_surf_panel = 8;
+            active_surf_ceiling = 8;
+            active_surf_floor = 9;
+            active_surf_door = 10;
+            active_surf_trim = 10;
+            active_surf_vent = 6;
+            active_surf_bed = -1;
+            active_floor_tint = (Color){148, 160, 172, 255};
+        } else {
+            /* Clean palettes 0-2; palette 3 remap for the accepted 8-graph
+               comparison baseline. */
+            static const int wall[4] = {0, 1, 2, 7};
+            static const int panel[4] = {1, 0, 2, 5};
+            static const int ceiling[4] = {4, 4, 4, 7};
+            active_surf_wall = wall[p];
+            active_surf_panel = panel[p];
+            active_surf_ceiling = ceiling[p];
+            active_surf_floor = 3;
+            active_surf_door = 7;
+            active_surf_trim = 5;
+            active_surf_vent = 6;
+            active_surf_bed = -1;
+        }
     } else {
         /* Accepted GCS-10 palette, retained for the older material scenes. */
         if (p > 2) p = 2;
@@ -3138,26 +3156,124 @@ static void world_set_palette(int p) {
 #define GCS11_PORTAL_H 2.80f
 
 typedef struct {
+    int body, trim, accent;
+    Color pad, dark, screen_on, screen_off, light;
+} ObjectFinish;
+
+static const ObjectFinish gcs11_finishes[6] = {
+    {5, 6, 7, {72,82,92,255}, {28,31,35,255}, {104,190,204,255}, {30,42,48,255}, {255,228,170,255}},
+    {0, 6, 7, {58,68,78,255}, {24,28,32,255}, {108,196,212,255}, {26,36,44,255}, {255,236,190,255}},
+    {5, 6, 0, {196,208,208,255}, {36,40,42,255}, {138,216,218,255}, {40,50,52,255}, {255,240,210,255}},
+    {5, 6, 7, {58,62,66,255}, {26,29,32,255}, {216,164,84,255}, {44,36,24,255}, {255,206,120,255}},
+    {7, 6, 3, {58,58,56,255}, {24,26,28,255}, {172,190,116,255}, {34,38,28,255}, {255,220,150,255}},
+    {0, 6, 5, {82,96,110,255}, {26,30,34,255}, {112,210,170,255}, {28,44,38,255}, {255,232,170,255}}
+};
+
+#define GCS11_MAX_LIGHTS 8
+#define GCS11_MAX_OCCLUDERS 24
+
+typedef struct {
+    float x0, y0, z0, x1, y1, z1;
+} WorldLightOccluder;
+
+typedef struct {
     int n;
-    Vector3 p[4];
+    Vector3 p[GCS11_MAX_LIGHTS];
+    Color col[GCS11_MAX_LIGHTS];
+    float radius[GCS11_MAX_LIGHTS];
+    float intensity[GCS11_MAX_LIGHTS];
+    float ambient_r, ambient_g, ambient_b;
+    float spec;
+    int industry;
+    int fixture_lights;
+    int occluder_count;
+    WorldLightOccluder occ[GCS11_MAX_OCCLUDERS];
 } WorldLightSet;
+
+static void world_light_build_occluders(const WorldRoom *r, WorldLightSet *ls);
 
 static float gcs11_clamp(float v, float lo, float hi) {
     return v < lo ? lo : (v > hi ? hi : v);
 }
 
+static int gcs11_env_flag(const char *name, int def) {
+    const char *e = getenv(name);
+    if (!e || !*e) return def;
+    return atoi(e) != 0;
+}
+
+static int gcs11_industrial_materials_enabled(void) {
+    static int v = -1;
+    if (v < 0) v = gcs11_env_flag("GCS11_INDUSTRIAL_MATERIALS", 1);
+    return v;
+}
+
+static int gcs11_industrial_lighting_enabled(void) {
+    static int v = -1;
+    if (v < 0) v = gcs11_env_flag("GCS11_INDUSTRIAL_LIGHTING", 1);
+    return v;
+}
+
 static void room_light_set(const WorldRoom *r, WorldLightSet *ls) {
-    float lx = r->w, lz = r->d;
-    int n = (lx > lz ? lx : lz) > 9.5f ? 3 : 2;
+    memset(ls, 0, sizeof *ls);
+    ls->ambient_r = 0.64f;
+    ls->ambient_g = 0.63f;
+    ls->ambient_b = 0.60f;
+    int industrial = r->palette == 3 && gcs11_industrial_lighting_enabled();
+    if (industrial) {
+        ls->industry = 1;
+        ls->ambient_r = 0.32f;
+        ls->ambient_g = 0.34f;
+        ls->ambient_b = 0.38f;
+        ls->spec = 0.16f;
+        for (int i = 0; i < world.nobj; i++) {
+            const WorldObject *o = &world.objects[i];
+            if (o->room != r->id || o->type != 15) continue;
+            if (ls->n >= GCS11_MAX_LIGHTS) break;
+            int n = ls->n++;
+            ls->p[n] = (Vector3){r->x + o->x, o->y + 0.02f, r->z + o->z};
+            int f = o->material;
+            if (f < 0 || f > 5) f = 3;
+            ls->col[n] = gcs11_finishes[f].light;
+            ls->radius[n] = 4.20f * o->scale;
+            ls->intensity[n] = 1.00f * o->scale;
+            ls->fixture_lights++;
+        }
+        if (ls->n == 0) {
+            int n = (r->w > r->d ? r->w : r->d) > 9.5f ? 3 : 2;
+            for (int i = 0; i < n; i++) {
+                float t = n == 1 ? 0.0f :
+                          ((float)i / (float)(n - 1) - 0.5f) * 0.54f;
+                ls->p[i] = r->w >= r->d
+                    ? (Vector3){r->x + t * r->w, r->h - 0.30f, r->z}
+                    : (Vector3){r->x, r->h - 0.30f, r->z + t * r->d};
+                ls->col[i] = (Color){255, 236, 200, 255};
+                ls->radius[i] = 4.2f;
+                ls->intensity[i] = 1.00f;
+            }
+            ls->n = n;
+        }
+        return;
+    }
+    ls->industry = 0;
+    ls->spec = 0.0f;
+    int n = (r->w > r->d ? r->w : r->d) > 9.5f ? 3 : 2;
     ls->n = n;
     for (int i = 0; i < n; i++) {
         float t = n == 1 ? 0.0f : ((float)i / (float)(n - 1) - 0.5f) * 0.54f;
-        if (lx >= lz) ls->p[i] = (Vector3){r->x + t * lx, r->h - 0.30f, r->z};
-        else ls->p[i] = (Vector3){r->x, r->h - 0.30f, r->z + t * lz};
+        if (r->w >= r->d) ls->p[i] = (Vector3){r->x + t * r->w, r->h - 0.30f, r->z};
+        else ls->p[i] = (Vector3){r->x, r->h - 0.30f, r->z + t * r->d};
+        ls->col[i] = (Color){255, 242, 219, 255};
+        ls->radius[i] = 4.0f;
+        ls->intensity[i] = 1.0f;
     }
 }
 
 static void corridor_light_set(const WorldConn *c, const WorldRoom *ra, WorldLightSet *ls) {
+    memset(ls, 0, sizeof *ls);
+    ls->ambient_r = 0.64f;
+    ls->ambient_g = 0.63f;
+    ls->ambient_b = 0.60f;
     float len = c->hi - c->lo;
     int n = len > 6.0f ? 2 : 1;
     ls->n = n;
@@ -3166,46 +3282,146 @@ static void corridor_light_set(const WorldConn *c, const WorldRoom *ra, WorldLig
         float a = c->lo + len * t;
         if (c->axis == 0) ls->p[i] = (Vector3){c->x, ra->h - 0.30f, a};
         else ls->p[i] = (Vector3){a, ra->h - 0.30f, c->z};
+        ls->col[i] = (Color){255, 242, 219, 255};
+        ls->radius[i] = 4.0f;
+        ls->intensity[i] = 1.0f;
     }
+}
+
+static int light_ray_blocked(Vector3 p, Vector3 l, const WorldLightOccluder *o) {
+    const float e = 0.012f;
+    if (p.x > o->x0 - e && p.x < o->x1 + e &&
+        p.z > o->z0 - e && p.z < o->z1 + e &&
+        p.y > o->y0 + 0.10f && p.y < o->y1 + e) return 0;
+    float tmin = 0.0f, tmax = 1.0f;
+    float pa[3] = {p.x, p.y, p.z};
+    float la[3] = {l.x, l.y, l.z};
+    float mn[3] = {o->x0, o->y0, o->z0};
+    float mx[3] = {o->x1, o->y1, o->z1};
+    for (int i = 0; i < 3; i++) {
+        float d = la[i] - pa[i];
+        if (fabsf(d) < 1e-6f) {
+            if (pa[i] < mn[i] || pa[i] > mx[i]) return 0;
+            continue;
+        }
+        float t1 = (mn[i] - pa[i]) / d;
+        float t2 = (mx[i] - pa[i]) / d;
+        if (t1 > t2) { float t = t1; t1 = t2; t2 = t; }
+        if (t1 > tmin) tmin = t1;
+        if (t2 < tmax) tmax = t2;
+        if (tmin > tmax) return 0;
+    }
+    return 1;
 }
 
 static void light_shade(const WorldLightSet *ls, float x, float y, float z,
                         float nx, float ny, float nz,
                         unsigned char br, unsigned char bg, unsigned char bb,
                         unsigned char *out) {
-    float rr = 0.64f, gg = 0.63f, bl = 0.60f;
+    if (!ls->industry) {
+        float rr = 0.64f, gg = 0.63f, bl = 0.60f;
+        if (ny < -0.6f) {
+            for (int i = 0; i < ls->n; i++) {
+                float dx = x - ls->p[i].x, dz = z - ls->p[i].z;
+                float prox = expf(-(dx * dx + dz * dz) * 0.055f);
+                rr += 0.22f * prox;
+                gg += 0.21f * prox;
+                bl += 0.18f * prox;
+            }
+        } else {
+            for (int i = 0; i < ls->n; i++) {
+                float dx = ls->p[i].x - x, dy = ls->p[i].y - y, dz = ls->p[i].z - z;
+                float d2 = dx * dx + dy * dy + dz * dz;
+                if (d2 < 0.0001f) continue;
+                float inv = 1.0f / sqrtf(d2);
+                float ndl = nx * dx * inv + ny * dy * inv + nz * dz * inv;
+                if (ndl <= 0.0f) continue;
+                float att = 1.0f / (1.0f + 0.10f * d2);
+                float c = ndl * att * 1.90f;
+                rr += c;
+                gg += c * 0.95f;
+                bl += c * 0.86f;
+            }
+            if (fabsf(ny) < 0.5f) {
+                float fb = 0.06f * (1.0f - gcs11_clamp(y * 0.22f, 0.0f, 1.0f));
+                rr += fb;
+                gg += fb * 1.02f;
+                bl += fb * 1.06f;
+            }
+        }
+        rr = gcs11_clamp(rr, 0.30f, 1.38f);
+        gg = gcs11_clamp(gg, 0.30f, 1.38f);
+        bl = gcs11_clamp(bl, 0.30f, 1.38f);
+        int r = (int)((float)br * rr + 0.5f);
+        int g = (int)((float)bg * gg + 0.5f);
+        int b = (int)((float)bb * bl + 0.5f);
+        out[0] = (unsigned char)(r < 0 ? 0 : (r > 255 ? 255 : r));
+        out[1] = (unsigned char)(g < 0 ? 0 : (g > 255 ? 255 : g));
+        out[2] = (unsigned char)(b < 0 ? 0 : (b > 255 ? 255 : b));
+        return;
+    }
+
+    float rr = ls->ambient_r, gg = ls->ambient_g, bl = ls->ambient_b;
+    Vector3 P = {x, y, z};
+    Vector3 N = {nx, ny, nz};
+    Vector3 V = Vector3Normalize(Vector3Subtract(player.pos, P));
     if (ny < -0.6f) {
         for (int i = 0; i < ls->n; i++) {
             float dx = x - ls->p[i].x, dz = z - ls->p[i].z;
-            float prox = expf(-(dx * dx + dz * dz) * 0.055f);
-            rr += 0.22f * prox;
-            gg += 0.21f * prox;
-            bl += 0.18f * prox;
+            float prox = expf(-(dx * dx + dz * dz) * 0.075f);
+            float w = 0.18f * prox * ls->intensity[i];
+            rr += w * (float)ls->col[i].r / 255.0f;
+            gg += w * (float)ls->col[i].g / 255.0f;
+            bl += w * (float)ls->col[i].b / 255.0f;
         }
     } else {
         for (int i = 0; i < ls->n; i++) {
-            float dx = ls->p[i].x - x, dy = ls->p[i].y - y, dz = ls->p[i].z - z;
-            float d2 = dx * dx + dy * dy + dz * dz;
-            if (d2 < 0.0001f) continue;
-            float inv = 1.0f / sqrtf(d2);
-            float ndl = nx * dx * inv + ny * dy * inv + nz * dz * inv;
+            Vector3 Lv = Vector3Subtract(ls->p[i], P);
+            float d2 = Vector3DotProduct(Lv, Lv);
+            if (d2 < 1e-5f) continue;
+            Vector3 L = Vector3Normalize(Lv);
+            float ndl = Vector3DotProduct(N, L);
             if (ndl <= 0.0f) continue;
-            float att = 1.0f / (1.0f + 0.10f * d2);
-            float c = ndl * att * 1.90f;
-            rr += c;
-            gg += c * 0.95f;
-            bl += c * 0.86f;
+            float r2 = ls->radius[i] * ls->radius[i];
+            float att = 1.0f / (1.0f + d2 / r2);
+            float shadow = 1.0f;
+            if (ls->occluder_count && y < 3.6f) {
+                for (int k = 0; k < ls->occluder_count; k++) {
+                    if (light_ray_blocked(P, ls->p[i], &ls->occ[k])) {
+                        shadow = 0.16f;
+                        break;
+                    }
+                }
+            }
+            float c = ndl * att * 2.10f * ls->intensity[i] * shadow;
+            float lr = (float)ls->col[i].r / 255.0f;
+            float lg = (float)ls->col[i].g / 255.0f;
+            float lb = (float)ls->col[i].b / 255.0f;
+            rr += c * lr;
+            gg += c * lg;
+            bl += c * lb;
+            if (ls->spec > 0.0f) {
+                Vector3 H = Vector3Normalize(Vector3Add(L, V));
+                float nh = Vector3DotProduct(N, H);
+                if (nh > 0.0f) {
+                    float sp = powf(nh, 32.0f) * ls->spec * att *
+                               ls->intensity[i] * shadow;
+                    rr += sp * (0.65f + 0.35f * lr);
+                    gg += sp * (0.65f + 0.35f * lg);
+                    bl += sp * (0.65f + 0.35f * lb);
+                }
+            }
         }
         if (fabsf(ny) < 0.5f) {
-            float fb = 0.06f * (1.0f - gcs11_clamp(y * 0.22f, 0.0f, 1.0f));
-            rr += fb;
-            gg += fb * 1.02f;
-            bl += fb * 1.06f;
+            float fb = 0.04f * (1.0f - gcs11_clamp(y * 0.22f, 0.0f, 1.0f));
+            rr += fb * 0.85f;
+            gg += fb * 0.92f;
+            bl += fb;
         }
     }
-    rr = gcs11_clamp(rr, 0.30f, 1.38f);
-    gg = gcs11_clamp(gg, 0.30f, 1.38f);
-    bl = gcs11_clamp(bl, 0.30f, 1.38f);
+    rr = gcs11_clamp(rr, 0.14f, 1.60f);
+    gg = gcs11_clamp(gg, 0.14f, 1.60f);
+    bl = gcs11_clamp(bl, 0.14f, 1.60f);
     int r = (int)((float)br * rr + 0.5f);
     int g = (int)((float)bg * gg + 0.5f);
     int b = (int)((float)bb * bl + 0.5f);
@@ -3478,14 +3694,56 @@ static void draw_portal_frame(const WorldLightSet *ls, int wall, float fixed,
              (Color){255,255,255,255}, 6);
 }
 
+static void draw_floor_grid(const WorldLightSet *ls, float cx, float cz,
+                            float w, float d, int nx, int nz, int surface) {
+    Texture2D *tex = material_surface_texture(surface);
+    float rep = material_surface_repeat(surface);
+    if (rep < 0.05f) rep = 0.05f;
+    float x0 = cx - w * 0.5f;
+    float z0 = cz - d * 0.5f;
+    float sw = w / (float)nx;
+    float sd = d / (float)nz;
+    rlSetTexture(tex ? tex->id : 0);
+    rlDisableBackfaceCulling();
+    rlBegin(RL_QUADS);
+    for (int ix = 0; ix < nx; ix++) {
+        float ax = x0 + sw * (float)ix;
+        float bx = ax + sw;
+        for (int iz = 0; iz < nz; iz++) {
+            float az = z0 + sd * (float)iz;
+            float bz = az + sd;
+            lit_quad(ls, ax, 0.002f, bz, bx, 0.002f, bz,
+                     bx, 0.002f, az, ax, 0.002f, az,
+                     0, 1, 0, active_floor_tint.r, active_floor_tint.g,
+                     active_floor_tint.b,
+                     (ax - x0) / rep, (bz - z0) / rep,
+                     (bx - x0) / rep, (az - z0) / rep);
+        }
+    }
+    rlEnd();
+    rlEnableBackfaceCulling();
+    rlSetTexture(0);
+    world_stat_boxes++;
+    world_stat_triangles += nx * nz * 2;
+}
+
 static void draw_room_surfaces(int idx) {
     WorldRoom *r = &world.rooms[idx];
     world_set_palette(r->palette);
     WorldLightSet ls;
     room_light_set(r, &ls);
-
-    draw_box_lit(&ls, r->x, -0.02f, r->z, r->w, 0.04f, r->d,
-                 (Color){42,45,48,255}, 1);
+    world_light_build_occluders(r, &ls);
+    if (r->palette == 3 && gcs11_industrial_lighting_enabled()) {
+        draw_box_lit(&ls, r->x, -0.030f, r->z, r->w, 0.050f, r->d,
+                     (Color){26,29,32,255}, -1);
+        draw_floor_grid(&ls, r->x, r->z, r->w, r->d, 12, 12, 1);
+    } else if (r->palette == 3 && gcs11_industrial_materials_enabled()) {
+        draw_box_lit_rep(&ls, r->x, -0.02f, r->z, r->w, 0.04f, r->d,
+                         active_floor_tint, 1, active_rep_floor);
+    } else {
+        draw_box_lit(&ls, r->x, -0.02f, r->z, r->w, 0.04f, r->d,
+                     (Color){42,45,48,255}, 1);
+    }
     draw_box_lit(&ls, r->x, 0.010f, r->z - r->d * 0.5f + 0.035f,
                  r->w, 0.020f, 0.07f, (Color){255,255,255,255}, 6);
     draw_box_lit(&ls, r->x, 0.010f, r->z + r->d * 0.5f - 0.035f,
@@ -3505,12 +3763,17 @@ static void draw_room_surfaces(int idx) {
     float strip_off = shortdim * 0.18f;
     if (strip_off < 0.9f) strip_off = 0.9f;
     int strips = shortdim > 6.0f ? 2 : 1;
-    for (int i = 0; i < strips; i++) {
-        float perp = strips == 1 ? 0.0f : (i ? strip_off : -strip_off);
-        if (along_x)
-            draw_light_strip(&ls, r->x, r->z + perp, strip_len, r->h - 0.10f, 1);
-        else
-            draw_light_strip(&ls, r->x + perp, r->z, strip_len, r->h - 0.10f, 0);
+    int industrial_fixture =
+        r->palette == 3 && gcs11_industrial_lighting_enabled() &&
+        ls.fixture_lights > 0;
+    if (!industrial_fixture) {
+        for (int i = 0; i < strips; i++) {
+            float perp = strips == 1 ? 0.0f : (i ? strip_off : -strip_off);
+            if (along_x)
+                draw_light_strip(&ls, r->x, r->z + perp, strip_len, r->h - 0.10f, 1);
+            else
+                draw_light_strip(&ls, r->x + perp, r->z, strip_len, r->h - 0.10f, 0);
+        }
     }
 
     int access_wall = (r->id + 1) % 4;
@@ -3620,20 +3883,6 @@ static const ObjectDef gcs11_object_defs[GCS11_OBJECT_DEFS] = {
 };
 
 enum { OR_BODY = 0, OR_TRIM, OR_ACCENT, OR_PAD, OR_DARK, OR_SCREEN, OR_LIGHT, OR_UI, OR_HAZARD };
-
-typedef struct {
-    int body, trim, accent;
-    Color pad, dark, screen_on, screen_off, light;
-} ObjectFinish;
-
-static const ObjectFinish gcs11_finishes[6] = {
-    {5, 6, 7, {72,82,92,255}, {28,31,35,255}, {104,190,204,255}, {30,42,48,255}, {255,228,170,255}},
-    {0, 6, 7, {58,68,78,255}, {24,28,32,255}, {108,196,212,255}, {26,36,44,255}, {255,236,190,255}},
-    {5, 6, 0, {196,208,208,255}, {36,40,42,255}, {138,216,218,255}, {40,50,52,255}, {255,240,210,255}},
-    {5, 6, 7, {58,62,66,255}, {26,29,32,255}, {216,164,84,255}, {44,36,24,255}, {255,206,120,255}},
-    {7, 6, 3, {58,58,56,255}, {24,26,28,255}, {172,190,116,255}, {34,38,28,255}, {255,220,150,255}},
-    {0, 6, 5, {82,96,110,255}, {26,30,34,255}, {112,210,170,255}, {28,44,38,255}, {255,232,170,255}}
-};
 
 static const Color gcs11_body_tint[6] = {
     {235,238,240,255}, {228,238,248,255}, {238,246,244,255},
@@ -4104,6 +4353,7 @@ static void world_imported_draw(const WorldObject *o, const WorldRoom *r) {
     if (!gcs11_imported_ready) {
         WorldLightSet ls;
         room_light_set(r, &ls);
+        world_light_build_occluders(r, &ls);
         ObjCtx ctx;
         ctx.ls = &ls;
         ctx.ox = r->x + o->x;
@@ -4236,6 +4486,35 @@ static void draw_floor_grate_parts(ObjCtx *o) {
     obj_box(o, W * 0.5f - 0.03f, 0.020f, 0, 0.04f, 0.030f, D - 0.04f, OR_TRIM);
 }
 
+static void world_light_build_occluders(const WorldRoom *r, WorldLightSet *ls) {
+    ls->occluder_count = 0;
+    if (!ls->industry) return;
+    for (int i = 0; i < world.nobj; i++) {
+        const WorldObject *o = &world.objects[i];
+        if (o->room != r->id || (o->flags & 1)) continue;
+        int t = o->type;
+        if (!(t == 0 || t == 3 || t == 5 || t == 6 || t == 8 || t == 9 || t == 16))
+            continue;
+        const ObjectDef *d = &gcs11_object_defs[t];
+        float w = d->w * o->scale;
+        float dd = d->d * o->scale;
+        float h = d->h * o->scale;
+        if (o->rot == 90 || o->rot == 270) {
+            float tmp = w; w = dd; dd = tmp;
+        }
+        if (ls->occluder_count >= GCS11_MAX_OCCLUDERS) break;
+        float cx = r->x + o->x;
+        float cz = r->z + o->z;
+        WorldLightOccluder *q = &ls->occ[ls->occluder_count++];
+        q->x0 = cx - w * 0.5f;
+        q->x1 = cx + w * 0.5f;
+        q->y0 = o->y;
+        q->y1 = o->y + h;
+        q->z0 = cz - dd * 0.5f;
+        q->z1 = cz + dd * 0.5f;
+    }
+}
+
 static void draw_object_parts(ObjCtx *o) {
     switch (o->type) {
     case 0: draw_console_parts(o); break;
@@ -4285,11 +4564,12 @@ static void object_audit_all(void) {
            audited, obj_audit_total_coplanar);
 }
 
-static void draw_world_objects(void) {
+static void draw_world_objects_filter(int industrial) {
     for (int i = 0; i < world.nobj; i++) {
         WorldObject *obj = &world.objects[i];
         if (obj->room < 0 || obj->room >= world.nrooms) continue;
         WorldRoom *r = &world.rooms[obj->room];
+        if ((r->palette == 3) != industrial) continue;
         world_set_palette(r->palette);
         WorldLightSet ls;
         room_light_set(r, &ls);
@@ -4349,9 +4629,18 @@ static int gcs11_unique_object_types(void) {
 }
 
 static void draw_world_space(void) {
-    for (int i = 0; i < world.nrooms; i++) draw_room_surfaces(i);
+    /* Draw clean rooms/objects first, reset model-render state left by the
+       imported comparison console, then render the industrial palette. */
+    for (int i = 0; i < world.nrooms; i++)
+        if (world.rooms[i].palette != 3) draw_room_surfaces(i);
     for (int i = 0; i < world.nconn; i++) draw_corridor_surfaces(i);
-    draw_world_objects();
+    draw_world_objects_filter(0);
+    rlDisableShader();
+    rlSetTexture(0);
+    rlColor4ub(255, 255, 255, 255);
+    for (int i = 0; i < world.nrooms; i++)
+        if (world.rooms[i].palette == 3) draw_room_surfaces(i);
+    draw_world_objects_filter(1);
 }
 
 static void draw_switch(int i) {
@@ -5783,6 +6072,16 @@ static int world_shots(const char *arch, const char *dir) {
                          world.nrooms > 5 ? 5 : bridge, 0.0f, 0.0f, 35.0f, 45.0f);
         world_shot_frame("28-cargo-hazard.png", "Industrial cargo bay - floor hazard markings",
                          world.nrooms > 5 ? 5 : bridge, 0.0f, 0.3f, 180.0f, -35.0f);
+        world_shot_frame("29-cargo-bulkhead.png", "Industrial cargo bay - bulkhead panels",
+                         world.nrooms > 5 ? 5 : bridge, 0.0f, 0.0f, 90.0f, 0.0f);
+        world_shot_frame("30-cargo-service.png", "Industrial cargo bay - pipes and overhead service runs",
+                         world.nrooms > 5 ? 5 : bridge, 0.0f, -2.0f, 0.0f, 25.0f);
+        world_shot_frame("31-cargo-racks.png", "Industrial cargo bay - racks and containers",
+                         world.nrooms > 5 ? 5 : bridge, 0.0f, 1.5f, 180.0f, -5.0f);
+        world_shot_frame("32-cargo-indicator.png", "Industrial cargo bay - machinery and indicator",
+                         world.nrooms > 5 ? 5 : bridge, -2.0f, 0.0f, 225.0f, -5.0f);
+        world_shot_frame("33-cargo-floor.png", "Industrial cargo bay - floor grilles and hazard markings",
+                         world.nrooms > 5 ? 5 : bridge, 0.0f, 0.0f, 180.0f, -35.0f);
         world_shot_frame("16-crew-objects.png", "Crew beds, desk and locker",
                          crew, 0.0f, -2.0f, 180.0f, -6.0f);
         world_shot_frame("17-engineering-objects.png", "Machinery units",
@@ -5847,7 +6146,21 @@ static int world_render_diagnostic(const char *arch, const char *dir) {
                active_surf_floor, active_surf_door, active_surf_trim,
                active_surf_vent);
     }
-    printf("MATERIAL_REUSE unique_oktg_graphs=8 palettes=4 clean=3 industrial=1 shared=1\n");
+    printf("MATERIAL_REUSE unique_oktg_graphs=11 palettes=4 clean=3 industrial=1 shared=1\n");
+    printf("MATERIAL_BUDGET openktg_retained=2883584 imported_texture=1048580 total=3932164 graph_cap=11\n");
+    int cargo_room = -1;
+    for (int i = 0; i < world.nrooms; i++)
+        if (world.rooms[i].palette == 3) { cargo_room = i; break; }
+    if (cargo_room >= 0) {
+        WorldLightSet cls;
+        room_light_set(&world.rooms[cargo_room], &cls);
+        world_light_build_occluders(&world.rooms[cargo_room], &cls);
+        printf("LIGHTING_PROFILE room=%d industrial_materials=%d industrial_lighting=%d lights=%d fixture_lights=%d occluders=%d floor_grid=12x12 ambient=%.2f,%.2f,%.2f spec=%.2f\n",
+               cargo_room, gcs11_industrial_materials_enabled(),
+               gcs11_industrial_lighting_enabled(), cls.n, cls.fixture_lights,
+               cls.occluder_count, (double)cls.ambient_r, (double)cls.ambient_g,
+               (double)cls.ambient_b, (double)cls.spec);
+    }
     world_set_palette(0);
     printf("PROJECTION raylib_default_near=0.010 raylib_default_far=1000.000 applied_near=%.3f applied_far=%.3f\n",
            (double)GCS11_PROJECTION_NEAR, (double)GCS11_PROJECTION_FAR);

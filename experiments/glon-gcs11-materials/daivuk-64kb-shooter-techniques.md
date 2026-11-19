@@ -126,10 +126,11 @@ implemented in the industrial cargo bay experiment.
 
 ## Suggested future experiments
 
-1. Approved industrial texture palette: three additional 256×256 graphs
-   (steel plate, grating, hazard stripe) would add 786,432 B retained, raising
-   OpenKTG from 2,097,152 B to 2,883,584 B; an 11-graph/3 MiB limit would be
-   required. **Not adopted; approval required.**
+1. **Adopted in the current GCS-11 extension:** three additional 256×256
+   display graphs (`bulkhead-recessed`, `floor-industrial`, `steel-brushed`)
+   raise OpenKTG from 2,097,152 B to 2,883,584 B (11 graphs). They are reused
+   verbatim from GCS-7, without auxiliary normals. See
+   `INDUSTRIAL-MATERIALS.md` for the technique/status matrix.
 2. Mesh reuse/caching or GPU instancing for repeated industrial details, only
    after the vocabulary stabilises; measure box submissions versus GPU draw
    calls explicitly.
@@ -152,3 +153,14 @@ implemented in the industrial cargo bay experiment.
   emissive texture regions, referenced brush groups, mesh caching/instancing,
   probe lighting, model animation, procedural audio/music, a Quote-Script-style
   VM.
+
+
+## Current reuse after the GCS-11 extension
+
+Implemented: layered graphs, recessed panels, repeated vent detail, directional
+metal grain, restrained metallic noise and reusable graph construction. Partial:
+fastener/socket suggestion via cells and glyph seams. Deferred/unsupported:
+true bevel/inner bevel, emissive texture regions, mirrored bitmasks, mesh
+caching/instancing, full lighting probes, animation and procedural audio. The
+cargo lighting experiment is a bounded CPU vertex/occluder implementation, not
+the probe system described in the talk.

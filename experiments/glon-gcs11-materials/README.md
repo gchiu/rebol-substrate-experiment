@@ -5,10 +5,12 @@ Base: accepted GCS-10 baseline `25b38e2`. Branch: `glon-gcs11-materials`.
 **Status:** Phase A approved by Windows playtest. Phase B was implemented and
 then visually corrected after playtest; the corrected Phase B demonstration is
 visually approved. The industrial cargo bay milestone is implemented and
-automatically verified on Linux/WSLg and Windows interop; it is packaged for
-manual visual assessment. Physical playtesting of the industrial milestone is
-pending and is not claimed. Phase C (automatic room furnishing) is not
-implemented. No frozen S1, parser, evaluator, GC or memory-map change.
+automatically verified on Linux/WSLg and Windows interop. The approved GCS-11
+materials/lighting extension is now implemented with eleven OpenKTG graphs,
+expanded industrial materials and a bounded cargo lighting profile. It is
+packaged for manual visual assessment; physical playtesting is pending and is
+not claimed. Phase C (automatic room furnishing) is not implemented. No frozen
+S1, parser, evaluator, GC or memory-map change.
 
 ## Phase A — spacecraft surfaces
 
@@ -289,3 +291,70 @@ the 64 KB executable target.
   The industrial bay is ready for manual visual assessment.
 
 Phase C room furnishing recipes remain the next milestone and are not started.
+
+
+## GCS-11 materials/lighting extension (current)
+
+The approved extension reuses three display graphs from the GCS-7 library
+verbatim: `bulkhead-recessed`, `floor-industrial` and `steel-brushed`. The
+retained OpenKTG budget is now 11 graphs / 2,883,584 B (2.75 MiB); the imported
+Kenney texture (1,048,580 B) remains separate. Auxiliary normal graphs are not
+loaded.
+
+Palette 3 now maps wall/panel/ceiling to `bulkhead-recessed`, floor to
+`floor-industrial`, and door/trim to `steel-brushed`. The cargo bay uses four
+Glon-placed type-15 fixtures as actual point lights, a 12×12 lighting floor
+grid, 17 ray/AABB occluders, reduced ambient and a restrained specular term.
+Clean rooms and corridors keep the accepted rendering path and appearance.
+
+Four-state evidence is in `evidence/industrial-lighting/`:
+
+- accepted baseline (copied cargo views),
+- `materials-only/` (`GCS11_INDUSTRIAL_LIGHTING=0`),
+- `lighting-only/` (`GCS11_INDUSTRIAL_MATERIALS=0`),
+- `combined/` (defaults).
+
+Windows evidence is in `evidence/windows-industrial-materials-lighting/`.
+See `INDUSTRIAL-MATERIALS.md`, `LIGHTING-INVESTIGATION.md`,
+`daivuk-64kb-shooter-techniques.md` and `INDUSTRIAL-CARGO-BAY.md`.
+
+### Measurements (combined, 1280×720)
+
+- 11 graphs, 2,883,584 B retained; material prepare 97.746 ms / generation
+  97.100 ms (Linux `--oktg-test`).
+- Linux 600 frames: 15.595 ms / 64.1 FPS stationary; 15.994 ms / 62.5 FPS
+  traversal; 1,791 boxes, 21,944 triangles, 885 object parts.
+- Windows 600 frames: 6.955 ms / 143.8 FPS stationary; 7.129 ms / 140.3 FPS
+  traversal; same geometry counts.
+- Windows packaged no-argument launcher: 84 objects, 19 types, 11 graphs,
+  imported console, total 429.827 ms.
+- Accepted baseline for comparison: 148.5/153.3 FPS; 21,728 triangles.
+
+### Commands
+
+```bash
+cd host && make
+./build/glon-gcs11 --arch-test specs/spaceship.glon
+./build/glon-gcs11 --object-test specs/spaceship.glon
+./build/glon-gcs11 --oktg-test scenes/spacecraft.gcs
+./build/glon-gcs11 --grid-test 10 10 42
+./build/glon-gcs11 --arch-bench specs/spaceship.glon 600 0
+./build/glon-gcs11 --arch-bench specs/spaceship.glon 600 1
+./build/glon-gcs11 --arch-shot specs/spaceship.glon evidence/industrial-lighting/combined
+```
+
+Windows launcher:
+`experiments/glon-gcs11-materials/dist/windows/run-gcs11.bat`.
+
+### Limitations
+
+- True bevels/inner bevels, dedicated screw sockets and emissive texture regions
+  remain unsupported by the current OpenKTG graph operations; see
+  `INDUSTRIAL-MATERIALS.md`.
+- The lighting is CPU per-vertex with ray/AABB occluders, not PBR, shadow maps,
+  deferred rendering or a probe field.
+- The generated-lighting research is a report only; no full probe system was
+  implemented.
+- Clean-room views are identical to the accepted evidence except regions where
+  the changed cargo bay is visible through doorways/access openings, plus one
+  low-intensity pixel in `00-bridge.png`.

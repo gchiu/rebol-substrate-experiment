@@ -1,26 +1,35 @@
 {
   "schema": 1,
   "experiment": "glon-gcs11-materials",
-  "phase": "A",
+  "phase": "C-industrial-lighting-extension",
   "backend": "openktg",
   "backend_version": "8c8f82c2ae01133370e649bbc05916e7aceecadd",
   "scene": "scenes/spacecraft.gcs",
   "texture_size": 256,
-  "graphs": 8,
-  "retained_texture_bytes": 2097152,
+  "graphs": 11,
+  "retained_texture_bytes": 2883584,
   "limits": {
-    "max_graphs": 8,
+    "max_graphs": 11,
     "max_live_bytes": 8388608,
-    "max_final_bytes": 2097152
+    "max_final_bytes": 2883584
   },
   "materials": [
     {
       "id": "panel-offwhite",
       "graph": "panel-offwhite",
       "description": "Smooth off-white composite wall panel with a very low-contrast micrograin.",
-      "intended_surfaces": ["wall", "panel"],
+      "intended_surfaces": [
+        "wall",
+        "panel"
+      ],
       "origin": "GCS-11 original composition",
-      "operators": ["flat", "noise", "blend", "blur", "colourise"],
+      "operators": [
+        "flat",
+        "noise",
+        "blend",
+        "blur",
+        "colourise"
+      ],
       "nodes": 5,
       "repeat": 2.2,
       "hash": "3ad81d72",
@@ -36,9 +45,18 @@
       "id": "panel-lightgrey",
       "graph": "panel-lightgrey",
       "description": "Light-grey clinical panel finish with restrained grain.",
-      "intended_surfaces": ["wall", "panel"],
+      "intended_surfaces": [
+        "wall",
+        "panel"
+      ],
       "origin": "GCS-11 original composition",
-      "operators": ["flat", "noise", "blend", "blur", "colourise"],
+      "operators": [
+        "flat",
+        "noise",
+        "blend",
+        "blur",
+        "colourise"
+      ],
       "nodes": 5,
       "repeat": 2.2,
       "hash": "52728818",
@@ -53,9 +71,18 @@
       "id": "panel-coolgrey",
       "graph": "panel-coolgrey",
       "description": "Cool-grey utility panel finish for engineering and service spaces.",
-      "intended_surfaces": ["wall", "panel"],
+      "intended_surfaces": [
+        "wall",
+        "panel"
+      ],
       "origin": "GCS-11 original composition",
-      "operators": ["flat", "noise", "blend", "blur", "colourise"],
+      "operators": [
+        "flat",
+        "noise",
+        "blend",
+        "blur",
+        "colourise"
+      ],
       "nodes": 5,
       "repeat": 2.4,
       "hash": "1c589ab4",
@@ -70,9 +97,19 @@
       "id": "floor-nonslip",
       "graph": "floor-nonslip",
       "description": "Dark charcoal non-slip floor with fine grit and a shallow plate seam.",
-      "intended_surfaces": ["floor"],
+      "intended_surfaces": [
+        "floor"
+      ],
       "origin": "GCS-11 original composition",
-      "operators": ["flat", "noise", "cells", "blend", "glowrect", "blur", "colourise"],
+      "operators": [
+        "flat",
+        "noise",
+        "cells",
+        "blend",
+        "glowrect",
+        "blur",
+        "colourise"
+      ],
       "nodes": 8,
       "repeat": 2.0,
       "hash": "aedb5797",
@@ -88,9 +125,17 @@
       "id": "ceiling-diffuser",
       "graph": "ceiling-diffuser",
       "description": "Smooth warm-white ceiling diffuser panel. The luminous fixtures are separate emissive geometry.",
-      "intended_surfaces": ["ceiling"],
+      "intended_surfaces": [
+        "ceiling"
+      ],
       "origin": "GCS-11 original composition",
-      "operators": ["flat", "noise", "blend", "blur", "colourise"],
+      "operators": [
+        "flat",
+        "noise",
+        "blend",
+        "blur",
+        "colourise"
+      ],
       "nodes": 5,
       "repeat": 2.0,
       "hash": "1e3a9dc5",
@@ -105,9 +150,16 @@
       "id": "trim-metal",
       "graph": "trim-metal",
       "description": "Restrained low-contrast brushed metal for floor trim, ceiling trim and portal frames.",
-      "intended_surfaces": ["trim"],
+      "intended_surfaces": [
+        "trim"
+      ],
       "origin": "GCS-11 original composition",
-      "operators": ["noise", "transform", "blur", "colourise"],
+      "operators": [
+        "noise",
+        "transform",
+        "blur",
+        "colourise"
+      ],
       "nodes": 4,
       "repeat": 3.0,
       "hash": "dc4ce183",
@@ -122,10 +174,20 @@
       "id": "vent-grille",
       "graph": "vent-grille",
       "description": "Dark ventilation slot with subtle metal surround.",
-      "intended_surfaces": ["vent"],
+      "intended_surfaces": [
+        "vent"
+      ],
       "origin": "Reused verbatim from the accepted GCS-7 catalogue",
       "gcs7_source": "experiments/glon-gcs7-material-library/materials/vent-grille/recipe.gcs",
-      "operators": ["flat", "glowrect", "noise", "blend", "colourise", "normals", "bump"],
+      "operators": [
+        "flat",
+        "glowrect",
+        "noise",
+        "blend",
+        "colourise",
+        "normals",
+        "bump"
+      ],
       "nodes": 7,
       "repeat": 1.6,
       "hash": "a9d4f75e",
@@ -140,10 +202,21 @@
       "id": "door-armoured",
       "graph": "door-armoured",
       "description": "Restrained armoured door surface for future portal doors.",
-      "intended_surfaces": ["door"],
+      "intended_surfaces": [
+        "door"
+      ],
       "origin": "Reused verbatim from the accepted GCS-7 catalogue",
       "gcs7_source": "experiments/glon-gcs7-material-library/materials/door-armoured/recipe.gcs",
-      "operators": ["flat", "glowrect", "noise", "blend", "cells", "colourise", "normals", "bump"],
+      "operators": [
+        "flat",
+        "glowrect",
+        "noise",
+        "blend",
+        "cells",
+        "colourise",
+        "normals",
+        "bump"
+      ],
       "nodes": 9,
       "repeat": 2.2,
       "hash": "3c6247ca",
@@ -154,6 +227,89 @@
       "baked_lighting": false,
       "quality_status": "reused, previously approved",
       "notes": "Phase A has open portals; the material is loaded for baseline compatibility."
+    },
+    {
+      "id": "bulkhead-recessed",
+      "graph": "bulkhead-recessed",
+      "description": "Recessed spacecraft bulkhead panels with seams, rivet-like detail and shallow relief.",
+      "intended_surfaces": [
+        "wall",
+        "panel",
+        "ceiling"
+      ],
+      "origin": "GCS-7 library, reused verbatim",
+      "operators": [
+        "glowrect",
+        "glyph",
+        "noise",
+        "normals",
+        "bump",
+        "blend",
+        "colourise"
+      ],
+      "nodes": 9,
+      "repeat": 2.5,
+      "hash": "9c928645",
+      "peak_intermediate_bytes": 1576960,
+      "scratch_bytes": 512,
+      "retained_bytes": 262144,
+      "preview": "../glon-gcs7-material-library/materials/bulkhead-recessed/preview.png",
+      "baked_lighting": false,
+      "quality_status": "approved GCS-7 translation; reused without normal graph",
+      "notes": "Recessed panel field for cargo walls/ceiling. Edge-close wrap; visual seam inspection remains."
+    },
+    {
+      "id": "floor-industrial",
+      "graph": "floor-industrial",
+      "description": "Industrial plate flooring with bevelled rectangular plates, wear and shallow panel relief.",
+      "intended_surfaces": [
+        "floor"
+      ],
+      "origin": "GCS-7 library, reused verbatim",
+      "operators": [
+        "glowrect",
+        "noise",
+        "normals",
+        "bump",
+        "colourise"
+      ],
+      "nodes": 10,
+      "repeat": 4.0,
+      "hash": "5196768c",
+      "peak_intermediate_bytes": 1576960,
+      "scratch_bytes": 1024,
+      "retained_bytes": 262144,
+      "preview": "../glon-gcs7-material-library/materials/floor-industrial/preview.png",
+      "baked_lighting": false,
+      "quality_status": "approved GCS-7 translation; reused without normal graph",
+      "notes": "Detailed deck plates for the cargo floor. Applied with a host deck tint for lighting balance."
+    },
+    {
+      "id": "steel-brushed",
+      "graph": "steel-brushed",
+      "description": "Fine directional stainless-steel grain with restrained tonal variation and fine pitting.",
+      "intended_surfaces": [
+        "door",
+        "trim",
+        "panel"
+      ],
+      "origin": "GCS-7 library, reused verbatim",
+      "operators": [
+        "noise",
+        "transform",
+        "cells",
+        "colourise"
+      ],
+      "nodes": 10,
+      "repeat": 3.0,
+      "hash": "1bc34c4a",
+      "peak_intermediate_bytes": 1576960,
+      "scratch_bytes": 4096,
+      "retained_bytes": 262144,
+      "preview": "../glon-gcs7-material-library/materials/steel-brushed/preview.png",
+      "baked_lighting": false,
+      "quality_status": "approved GCS-7 translation; reused without normal graph",
+      "notes": "Directional brushed metal for cargo doors, trim and structural detail."
     }
   ]
 }

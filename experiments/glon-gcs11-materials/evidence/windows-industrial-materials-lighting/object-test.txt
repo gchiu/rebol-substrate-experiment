@@ -1,0 +1,29 @@
+world: invalid object 0
+world: invalid object 0
+world: invalid object 0
+world: object 0 outside room
+world: invalid object 0
+world: invalid object 0
+world: invalid object 0
+world: invalid object 0
+AUDIT type=0 parts=22 coplanar=0
+AUDIT type=1 parts=8 coplanar=0
+AUDIT type=2 parts=13 coplanar=0
+AUDIT type=3 parts=18 coplanar=0
+AUDIT type=4 parts=13 coplanar=0
+AUDIT type=5 parts=9 coplanar=0
+AUDIT type=6 parts=10 coplanar=0
+AUDIT type=7 parts=11 coplanar=0
+AUDIT type=8 parts=9 coplanar=0
+AUDIT type=9 parts=15 coplanar=0
+AUDIT type=11 parts=8 coplanar=0
+AUDIT type=12 parts=9 coplanar=0
+AUDIT type=13 parts=13 coplanar=0
+AUDIT type=14 parts=12 coplanar=0
+AUDIT type=15 parts=7 coplanar=0
+AUDIT type=16 parts=14 coplanar=0
+AUDIT type=17 parts=5 coplanar=0
+AUDIT type=18 parts=11 coplanar=0
+AUDIT_METHOD box_faces_only=1 curved_primitive_aabb_contacts_ignored=1
+AUDIT_SUMMARY procedural_types=18 coplanar_total=0
+OBJECT_TEST D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon objects=84 types=19 object_defs=19 hash=d4df022f51f6e413 host_bytes=3360 malformed=PASS PASSED

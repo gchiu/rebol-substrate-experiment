@@ -1,0 +1,25 @@
+GCS-11 industrial materials/lighting measurements (2026-11-19)
+================================================================
+OpenKTG graphs: 11
+Graph definitions added: 3 (bulkhead-recessed 731 B, floor-industrial 827 B, steel-brushed 864 B; 2,422 B total)
+Retained OpenKTG: 2,883,584 B (11 x 262,144 B)
+Imported texture: 1,048,580 B
+Total retained texture: 3,932,164 B
+Linux oktg-test: final_cpu=2,883,584 peak=2,101,248 scratch=4,096 prepare_ms=97.746 generation_ms=97.100
+Windows oktg-test: final_cpu=2,883,584 peak=2,101,248 scratch=4,096 prepare_ms=90.868 generation_ms=89.860
+
+Linux 600 frames, 1280x720:
+  stationary: avg=15.595 ms p95=20.253 fps=64.1 boxes=1,791 tris=21,944 parts=885 startup=519.965 ms
+  traversal:  avg=15.994 ms p95=20.064 fps=62.5 boxes=1,791 tris=21,944 parts=885 startup=499.016 ms
+Windows 600 frames, 1280x720:
+  stationary: avg=6.955 ms p95=7.741 fps=143.8 boxes=1,791 tris=21,944 parts=885 startup=341.698 ms
+  traversal:  avg=7.129 ms p95=8.242 fps=140.3 boxes=1,791 tris=21,944 parts=885 startup=358.064 ms
+Windows packaged launcher, no arguments: 429.827 ms; 84 objects; 19 types; 11 graphs; imported console
+Accepted baseline: 148.5 FPS stationary / 153.3 FPS traversal; 21,728 triangles; 1,796 boxes; 459.954 ms launcher
+
+Lighting profile: room=5 industrial_materials=1 industrial_lighting=1 lights=4 fixture_lights=4 occluders=17 floor_grid=12x12 ambient=0.32,0.34,0.38 spec=0.16
+Material reuse: unique_oktg_graphs=11 palettes=4 clean=3 industrial=1 shared=1
+Native host diff vs 5b35b63: +380/-67 lines (447 changed); oktg_adapter +2/-2
+Glon scene diff vs 5b35b63: +46/-0 lines (three graph blocks + three material bindings)
+New shader: none
+Geometry additions: 12x12 floor lighting grid; net +216 triangles, -5 box submissions

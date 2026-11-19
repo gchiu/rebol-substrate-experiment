@@ -1,0 +1,15 @@
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=gcs11-spacecraft-interior graphs=11 cache=11 hits=0 misses=11
+OKTG graph=panel-offwhite hash=eb1f2959 bytes=262144 peak=1576960 scratch=4096
+OKTG graph=panel-lightgrey hash=183765b4 bytes=262144 peak=1576960 scratch=4096
+OKTG graph=panel-coolgrey hash=659570ed bytes=262144 peak=1576960 scratch=4096
+OKTG graph=floor-nonslip hash=63a72fba bytes=262144 peak=2101248 scratch=4096
+OKTG graph=ceiling-diffuser hash=1e3a9dc5 bytes=262144 peak=1576960 scratch=4096
+OKTG graph=trim-metal hash=1dadf48e bytes=262144 peak=1056768 scratch=4096
+OKTG graph=vent-grille hash=f012c7b0 bytes=262144 peak=1576960 scratch=0
+OKTG graph=door-armoured hash=dc2d5b77 bytes=262144 peak=1576960 scratch=384
+OKTG graph=bulkhead-recessed hash=b1661c46 bytes=262144 peak=1576960 scratch=512
+OKTG graph=floor-industrial hash=d74003d4 bytes=262144 peak=1576960 scratch=1024
+OKTG graph=steel-brushed hash=0a7cc47d bytes=262144 peak=1576960 scratch=4096
+OKTG memory final_cpu=2883584 peak=2101248 scratch=4096 prepare_ms=90.868 generation_ms=89.860
+OKTG repeated=identical hits=0 misses=11
+OKTG PASSED

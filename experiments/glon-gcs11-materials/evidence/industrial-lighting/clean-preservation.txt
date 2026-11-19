@@ -1,0 +1,32 @@
+CHANGED 00-bridge.png bbox=(808, 530, 809, 531) pixels=1 max=16
+IDENTICAL 01-bridge-corner.png
+IDENTICAL 02-medical.png
+CHANGED 03-laboratory.png bbox=(422, 230, 525, 442) pixels=18782 max=127
+CHANGED 04-engineering.png bbox=(980, 297, 1159, 632) pixels=50290 max=149
+IDENTICAL 05-crew.png
+CHANGED 06-access-panel.png bbox=(342, 286, 1280, 720) pixels=59531 max=198
+IDENTICAL 07-ceiling.png
+IDENTICAL 08-floor.png
+IDENTICAL 09-portal.png
+IDENTICAL 10-console.png
+IDENTICAL 11-bridge-objects.png
+IDENTICAL 12-medical-objects.png
+IDENTICAL 13-laboratory-objects.png
+IDENTICAL 14-storage-objects.png
+CHANGED 16-crew-objects.png bbox=(218, 382, 1158, 544) pixels=52250 max=217
+IDENTICAL 17-engineering-objects.png
+IDENTICAL 18-screen-close.png
+IDENTICAL 19-machinery-close.png
+CHANGED 20-bed.png bbox=(432, 227, 1110, 720) pixels=41044 max=185
+IDENTICAL 21-imported-console.png
+
+Interpretation:
+- 17, 19 and 21 (engineering objects, machinery close-up, imported console) are
+  pixel-identical; 18, 01, 02, 05, 07-14 are identical.
+- 03-laboratory and 04-engineering differ only in the doorway/opening where the
+  changed industrial bay is visible.
+- 16-crew-objects and 20-bed are the clean crew view that was previously drawn
+  after the industrial palette; rendering clean objects before the industrial
+  palette removes that prior state contamination. Clean materials were not
+  changed.
+- 00-bridge differs by one 16-level pixel (808,530); it is not a material change.

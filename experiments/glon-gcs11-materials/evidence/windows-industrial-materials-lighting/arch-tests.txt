@@ -1,0 +1,2 @@
+ARCH_TEST D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon rooms=7 conns=6 comps=7 objects=84 route=3 hash=22c8ce3a250dc639 repeat=22c8ce3a250dc639 obj_hash=d4df022f51f6e413 obj_repeat=d4df022f51f6e413 host_bytes=4168 collision_nav=PASS
+ARCH_TEST D:\repos\glon-worktrees\glon-gcs11-materials\experiments\glon-gcs11-materials\dist\windows\glon-root\experiments\glon-gcs11-materials\specs\spaceship.glon PASS

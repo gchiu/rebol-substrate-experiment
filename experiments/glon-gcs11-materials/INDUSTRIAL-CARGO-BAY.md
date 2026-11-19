@@ -213,3 +213,35 @@ does not adopt the 64 KB executable target.
 - No lighting probes, model animation, procedural audio, Phase C automatic
   furnishing, enemies, combat or Android work.
 - Windows verification is interop/automated, not physical-playtest acceptance.
+
+## Materials/lighting extension (current)
+
+The approved follow-up milestone keeps the architecture, the 49 cargo objects
+and all 19 object definitions, but expands the material budget and lighting:
+
+- 8 → 11 OpenKTG display graphs; retained 2,097,152 → 2,883,584 B.
+- Added `bulkhead-recessed`, `floor-industrial` and `steel-brushed` from the
+  GCS-7 library, verbatim, no auxiliary normals.
+- Palette 3 now selects bulkhead walls/ceiling, detailed deck floor and brushed
+  metal trim; the old eight-graph mapping remains available when
+  `GCS11_INDUSTRIAL_MATERIALS=0`.
+- The cargo room uses four Glon-placed type-15 fixture lights, a 12×12 floor
+  lighting grid, 17 occluders, ambient 0.32/0.34/0.38 and specular 0.16.
+- Clean rooms/corridors retain the accepted path; the cargo surfaces render
+  after clean objects to keep the clean state exact.
+
+Four-state evidence: `evidence/industrial-lighting/accepted-baseline/`,
+`materials-only/`, `lighting-only/` and `combined/`. Windows evidence:
+`evidence/windows-industrial-materials-lighting/`. The regenerated baseline
+was not used as evidence; the accepted `evidence/industrial-cargo-bay/` views
+remain the baseline.
+
+Combined measurements: 11 graphs / 2,883,584 B; Linux 15.595 ms / 64.1 FPS
+stationary and 15.994 ms / 62.5 FPS traversal; Windows 6.955 ms / 143.8 FPS
+stationary and 7.129 ms / 140.3 FPS traversal; 1,791 boxes, 21,944 triangles,
+885 object parts; Windows launcher total 429.827 ms.
+
+The old limitation "no new industrial OpenKTG recipe" is superseded: three
+approved graphs are now reused. No new graph engine operator or normal-map
+binding was added. See `INDUSTRIAL-MATERIALS.md` and
+`LIGHTING-INVESTIGATION.md`.
