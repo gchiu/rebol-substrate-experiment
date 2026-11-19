@@ -2323,7 +2323,7 @@ implementation `5b35b63`, raylib 5.5, Linux/WSLg and x86_64 Windows interop;
 
 - **Scope:** separate experimental worktree from GCS-11 `d17d655`; Phase A
   prototypes preserved. No frozen S1, parser, evaluator, GC, managed-memory-map,
-  Android or Phase C change. Local commit pending at the time of this entry.
+  Android or Phase C change. Phase B1 local commit `ab7998b`.
 - **Licensing correction:** official QUOD page verified as CC0 1.0 Universal
   (Public Domain Dedication). The earlier assumption that QUOD textures could
   not be incorporated is superseded for the released texture collection only.

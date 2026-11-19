@@ -1751,7 +1751,7 @@ FPS; 1,791 boxes, 21,944 triangles. No PBR/deferred renderer, probe system,
 mesh caching, audio, Phase C, enemies, combat or Android. No push/merge/tag.
 
 
-## 8am. GCS-12 Phase B1 imported QUOD resources (2026-11-20)
+## 8am. GCS-12 Phase B1 imported QUOD resources (2026-11-20, `ab7998b`)
 
 QUOD licensing was corrected to verified CC0 1.0. Phase B1 added a generic
 path-keyed image-texture provider and Glon palette assignment, incorporated ten
