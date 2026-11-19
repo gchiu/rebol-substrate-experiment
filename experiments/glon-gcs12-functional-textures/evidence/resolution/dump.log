@@ -1,0 +1,25 @@
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-bulkhead-32.png] File saved successfully
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-bulkhead-32.png] Image exported successfully
+OKTG graph=res-bulkhead-32 hash=a41192c7 bytes=4096 peak=28672 scratch=160 file=experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-bulkhead-32.png
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-bulkhead-64.png] File saved successfully
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-bulkhead-64.png] Image exported successfully
+OKTG graph=res-bulkhead-64 hash=0a07b5f7 bytes=16384 peak=102400 scratch=160 file=experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-bulkhead-64.png
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-bulkhead-128.png] File saved successfully
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-bulkhead-128.png] Image exported successfully
+OKTG graph=res-bulkhead-128 hash=f3a44f4a bytes=65536 peak=397312 scratch=160 file=experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-bulkhead-128.png
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-bulkhead-256.png] File saved successfully
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-bulkhead-256.png] Image exported successfully
+OKTG graph=res-bulkhead-256 hash=1f678546 bytes=262144 peak=1576960 scratch=160 file=experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-bulkhead-256.png
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-panel-32.png] File saved successfully
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-panel-32.png] Image exported successfully
+OKTG graph=res-panel-32 hash=3c51d1fb bytes=4096 peak=36864 scratch=288 file=experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-panel-32.png
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-panel-64.png] File saved successfully
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-panel-64.png] Image exported successfully
+OKTG graph=res-panel-64 hash=289a8cb1 bytes=16384 peak=135168 scratch=288 file=experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-panel-64.png
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-panel-128.png] File saved successfully
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-panel-128.png] Image exported successfully
+OKTG graph=res-panel-128 hash=d53f4682 bytes=65536 peak=528384 scratch=288 file=experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-panel-128.png
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-panel-256.png] File saved successfully
+INFO: FILEIO: [experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-panel-256.png] Image exported successfully
+OKTG graph=res-panel-256 hash=83f325a7 bytes=262144 peak=2101248 scratch=288 file=experiments/glon-gcs12-functional-textures/evidence/resolution/oktg-res-panel-256.png
+OKTG_DUMP backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd graphs=8 hits=0 misses=8 peak=2101248 scratch=288 prepare_ms=52.143 generation_ms=51.668

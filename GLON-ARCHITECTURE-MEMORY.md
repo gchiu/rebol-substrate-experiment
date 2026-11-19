@@ -2270,6 +2270,55 @@ implementation `5b35b63`, raylib 5.5, Linux/WSLg and x86_64 Windows interop;
   combat or Android. Physical Windows playtest of this extension is pending and
   not claimed. No push, merge, tag or deployment.
 
+## 27. GCS-12 Phase A functional surface library [MEASURED, PHASE A ONLY]
+
+- **Scope:** separate worktree/branch from accepted GCS-11 `d17d655`. Only
+  reference analysis, OpenKTG capability audit, eight functional surface
+  prototypes, a resolution/memory experiment and a Windows texture demo were
+  performed. Phase B geometry-versus-texture comparisons are **not started**.
+  GCS-11 implementation remains unchanged.
+- **QUOD reference:** owner-supplied `QUOD_textures.zip` was found at
+  `C:\Users\anon_\Downloads\QUOD_textures.zip` (642,963 bytes, SHA-256
+  `e255c370af6329c2d87a72113b057d805e09d5addc61592811d8db7342530e9f`). It
+  contains 88 PNGs, mostly 64²/128² plus non-square strips, panels, signs,
+  hazard bands and alpha cut-outs. It was analysed only; no QUOD image is
+  committed, packaged or redistributed. See `QUOD-REFERENCE-ANALYSIS.md`.
+- **Capability audit:** existing OpenKTG supports flat/gradient/noise/cells/
+  glyph/transform/tile/blend/blur/distort/normals/bump/colourise/glowrect.
+  Rectangular/rounded masks, layering, gradients, blend modes, recesses,
+  repeated fasteners/vents and directional noise are expressible; true bevel,
+  multi-stop ramp, mirror, subgraph references, non-square sizes, alpha-mask
+  composition and emissive texture channels are not. A bounded adapter
+  resolution extension now honours 32/64/128/256 square sizes. No OpenKTG
+  engine change. See `OPENKTG-CAPABILITY-AUDIT.md`.
+- **Phase A catalogue:** eight original recipes — reinforced bulkhead,
+  machinery face, equipment rack, control panel, cargo container, maintenance
+  hatch, vent shutter and indicator panel. Sizes 3×256², 2×128², 3×64²;
+  9–19 nodes each; 8,899 B recipe text. Retained **966,656 B**, 33.5% of the
+  GCS-11 2,883,584 B baseline (saving 1,916,928 B). Localised edge/relief
+  shading is baked; no room illumination is baked. Preview/contact sheet and
+  simple-cube demo are in `FUNCTIONAL-SURFACES.md` and `materials/previews/`.
+- **Resolution experiment:** bulkhead/control panel generated at 32/64/128/256
+  (8 graphs, 696,320 B). 64² preserves major bevels, 128² is a good general
+  equipment face, 256² is appropriate for hero close-ups; 32² only for tiny
+  strips/icons. Non-square would be preferable for hazard/light strips but is
+  unsupported. Linux 60.9/60.0 ms; Windows 47.4/47.3 ms.
+- **Demo:** `dist/windows/run-gcs12.bat` + `glon-gcs12-demo.exe`, manifest
+  `demo/functional-demo.glon`, eight generated previews, contact sheet and
+  examples. No-argument launcher verified; all eight textures loaded at their
+  native sizes and actual Windows-rendered grid/close-up screenshots captured.
+  Physical Windows assessment pending and not claimed. No QUOD assets.
+- **Verification:** Linux/Windows functional and resolution `--oktg-test` PASS,
+  repeated identical within each platform; cross-platform hashes differ
+  (platform floating point, as in GCS-11). GCS-11 architecture/object hashes
+  unchanged; object audit 0; grid 100-room ALL PASS; GCS-7 library PASS; frozen
+  S1 PASS. No architecture/object/collision file changed.
+- **Limits:** Phase B not started; no object simplification, geometry/triangle
+  comparison or z-fighting/collision re-test for simplified objects. No true
+  bevel, mirror, subgraph, non-square, alpha-mask or emissive texture; no PBR,
+  probe lighting, mesh caching/instancing, animation, audio, Android, Phase C,
+  enemies or combat. No push/merge/tag/deployment.
+
 ## Sources
 
 **Normative and ground truth**

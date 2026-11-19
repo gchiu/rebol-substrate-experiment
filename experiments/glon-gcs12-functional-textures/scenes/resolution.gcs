@@ -1,0 +1,172 @@
+scene gcs12-resolution-comparison
+room width=8.0 depth=6.0 height=3.6
+spawn x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-3.0 rotation=0 width=2.4
+component switch 0 host=switch.0 init=0
+place switch 0 x=-2.8 y=1.2 z=-2.9 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.2 z=0.0 rotation=0 width=2.0
+link switch 0 light 0
+openktg res-bulkhead-32 size=32
+oktg_node 0 op=flat colour=52,58,66,255
+oktg_node 1 op=glowrect input=0 nx=2 ny=2 size_x=0.94 size_y=0.94 low=18,22,28 high=150,160,170
+oktg_node 2 op=glowrect input=1 nx=2 ny=2 size_x=0.78 size_y=0.78 low=12,15,20 high=210,218,226
+oktg_node 3 op=noise freq_x=4 freq_y=4 octaves=5 fadeoff=0.56 seed=8121 mode=bandlimit,normalize low=70,78,88 high=168,178,188
+oktg_node 4 op=blend a=2 b=3 mode=multiply amount=0.35
+oktg_node 5 op=cells count=10 seed=8122 mode=outer low=0,0,0 high=75,68,58
+oktg_node 6 op=blend a=4 b=5 mode=screen amount=0.32
+oktg_node 7 op=colourise input=6 low=60,68,78 high=230,236,242
+oktg_node 8 op=normals input=4 strength=1.2
+oktg_node 9 op=bump input=7 a=8 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=40,48,58 high=214,222,230
+oktg_node 10 op=glowrect input=9 nx=4 ny=4 size_x=0.035 size_y=0.035 low=0,0,0 high=150,146,140
+oktg_node 11 op=blend a=9 b=10 mode=screen amount=0.42
+oktg_output node=11
+
+openktg res-bulkhead-64 size=64
+oktg_node 0 op=flat colour=52,58,66,255
+oktg_node 1 op=glowrect input=0 nx=2 ny=2 size_x=0.94 size_y=0.94 low=18,22,28 high=150,160,170
+oktg_node 2 op=glowrect input=1 nx=2 ny=2 size_x=0.78 size_y=0.78 low=12,15,20 high=210,218,226
+oktg_node 3 op=noise freq_x=4 freq_y=4 octaves=5 fadeoff=0.56 seed=8121 mode=bandlimit,normalize low=70,78,88 high=168,178,188
+oktg_node 4 op=blend a=2 b=3 mode=multiply amount=0.35
+oktg_node 5 op=cells count=10 seed=8122 mode=outer low=0,0,0 high=75,68,58
+oktg_node 6 op=blend a=4 b=5 mode=screen amount=0.32
+oktg_node 7 op=colourise input=6 low=60,68,78 high=230,236,242
+oktg_node 8 op=normals input=4 strength=1.2
+oktg_node 9 op=bump input=7 a=8 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=40,48,58 high=214,222,230
+oktg_node 10 op=glowrect input=9 nx=4 ny=4 size_x=0.035 size_y=0.035 low=0,0,0 high=150,146,140
+oktg_node 11 op=blend a=9 b=10 mode=screen amount=0.42
+oktg_output node=11
+
+openktg res-bulkhead-128 size=128
+oktg_node 0 op=flat colour=52,58,66,255
+oktg_node 1 op=glowrect input=0 nx=2 ny=2 size_x=0.94 size_y=0.94 low=18,22,28 high=150,160,170
+oktg_node 2 op=glowrect input=1 nx=2 ny=2 size_x=0.78 size_y=0.78 low=12,15,20 high=210,218,226
+oktg_node 3 op=noise freq_x=4 freq_y=4 octaves=5 fadeoff=0.56 seed=8121 mode=bandlimit,normalize low=70,78,88 high=168,178,188
+oktg_node 4 op=blend a=2 b=3 mode=multiply amount=0.35
+oktg_node 5 op=cells count=10 seed=8122 mode=outer low=0,0,0 high=75,68,58
+oktg_node 6 op=blend a=4 b=5 mode=screen amount=0.32
+oktg_node 7 op=colourise input=6 low=60,68,78 high=230,236,242
+oktg_node 8 op=normals input=4 strength=1.2
+oktg_node 9 op=bump input=7 a=8 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=40,48,58 high=214,222,230
+oktg_node 10 op=glowrect input=9 nx=4 ny=4 size_x=0.035 size_y=0.035 low=0,0,0 high=150,146,140
+oktg_node 11 op=blend a=9 b=10 mode=screen amount=0.42
+oktg_output node=11
+
+openktg res-bulkhead-256 size=256
+oktg_node 0 op=flat colour=52,58,66,255
+oktg_node 1 op=glowrect input=0 nx=2 ny=2 size_x=0.94 size_y=0.94 low=18,22,28 high=150,160,170
+oktg_node 2 op=glowrect input=1 nx=2 ny=2 size_x=0.78 size_y=0.78 low=12,15,20 high=210,218,226
+oktg_node 3 op=noise freq_x=4 freq_y=4 octaves=5 fadeoff=0.56 seed=8121 mode=bandlimit,normalize low=70,78,88 high=168,178,188
+oktg_node 4 op=blend a=2 b=3 mode=multiply amount=0.35
+oktg_node 5 op=cells count=10 seed=8122 mode=outer low=0,0,0 high=75,68,58
+oktg_node 6 op=blend a=4 b=5 mode=screen amount=0.32
+oktg_node 7 op=colourise input=6 low=60,68,78 high=230,236,242
+oktg_node 8 op=normals input=4 strength=1.2
+oktg_node 9 op=bump input=7 a=8 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=40,48,58 high=214,222,230
+oktg_node 10 op=glowrect input=9 nx=4 ny=4 size_x=0.035 size_y=0.035 low=0,0,0 high=150,146,140
+oktg_node 11 op=blend a=9 b=10 mode=screen amount=0.42
+oktg_output node=11
+
+openktg res-panel-32 size=32
+oktg_node 0 op=flat colour=22,28,34,255
+oktg_node 1 op=glowrect input=0 nx=3 ny=2 size_x=0.90 size_y=0.78 low=12,18,24 high=150,160,170
+oktg_node 2 op=glowrect input=1 nx=2 ny=2 size_x=0.55 size_y=0.40 low=2,4,6 high=82,92,102
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.40
+oktg_node 4 op=noise freq_x=3 freq_y=3 octaves=5 fadeoff=0.58 seed=8451 mode=bandlimit,normalize low=48,58,68 high=132,144,154
+oktg_node 5 op=blend a=3 b=4 mode=multiply amount=0.22
+oktg_node 6 op=cells count=18 seed=8452 mode=inner low=2,42,30 high=82,255,172
+oktg_node 7 op=blend a=5 b=6 mode=screen amount=0.78
+oktg_node 8 op=cells count=6 seed=8453 mode=inner low=24,8,0 high=255,184,42
+oktg_node 9 op=blend a=7 b=8 mode=screen amount=0.42
+oktg_node 10 op=colourise input=9 low=24,40,48 high=196,230,234
+oktg_node 11 op=normals input=5 strength=0.9
+oktg_node 12 op=bump input=10 a=11 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=38,52,62 high=244,250,254
+oktg_node 13 op=glowrect input=12 nx=6 ny=4 size_x=0.035 size_y=0.028 low=0,0,0 high=54,245,158
+oktg_node 14 op=blend a=12 b=13 mode=screen amount=0.84
+oktg_node 15 op=glowrect input=14 nx=3 ny=2 size_x=0.045 size_y=0.035 low=0,0,0 high=255,184,44
+oktg_node 16 op=blend a=14 b=15 mode=screen amount=0.48
+oktg_node 17 op=glowrect input=16 nx=1 ny=1 size_x=0.55 size_y=0.05 low=0,0,0 high=150,222,230
+oktg_node 18 op=blend a=16 b=17 mode=screen amount=0.70
+oktg_output node=18
+
+openktg res-panel-64 size=64
+oktg_node 0 op=flat colour=22,28,34,255
+oktg_node 1 op=glowrect input=0 nx=3 ny=2 size_x=0.90 size_y=0.78 low=12,18,24 high=150,160,170
+oktg_node 2 op=glowrect input=1 nx=2 ny=2 size_x=0.55 size_y=0.40 low=2,4,6 high=82,92,102
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.40
+oktg_node 4 op=noise freq_x=3 freq_y=3 octaves=5 fadeoff=0.58 seed=8451 mode=bandlimit,normalize low=48,58,68 high=132,144,154
+oktg_node 5 op=blend a=3 b=4 mode=multiply amount=0.22
+oktg_node 6 op=cells count=18 seed=8452 mode=inner low=2,42,30 high=82,255,172
+oktg_node 7 op=blend a=5 b=6 mode=screen amount=0.78
+oktg_node 8 op=cells count=6 seed=8453 mode=inner low=24,8,0 high=255,184,42
+oktg_node 9 op=blend a=7 b=8 mode=screen amount=0.42
+oktg_node 10 op=colourise input=9 low=24,40,48 high=196,230,234
+oktg_node 11 op=normals input=5 strength=0.9
+oktg_node 12 op=bump input=10 a=11 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=38,52,62 high=244,250,254
+oktg_node 13 op=glowrect input=12 nx=6 ny=4 size_x=0.035 size_y=0.028 low=0,0,0 high=54,245,158
+oktg_node 14 op=blend a=12 b=13 mode=screen amount=0.84
+oktg_node 15 op=glowrect input=14 nx=3 ny=2 size_x=0.045 size_y=0.035 low=0,0,0 high=255,184,44
+oktg_node 16 op=blend a=14 b=15 mode=screen amount=0.48
+oktg_node 17 op=glowrect input=16 nx=1 ny=1 size_x=0.55 size_y=0.05 low=0,0,0 high=150,222,230
+oktg_node 18 op=blend a=16 b=17 mode=screen amount=0.70
+oktg_output node=18
+
+openktg res-panel-128 size=128
+oktg_node 0 op=flat colour=22,28,34,255
+oktg_node 1 op=glowrect input=0 nx=3 ny=2 size_x=0.90 size_y=0.78 low=12,18,24 high=150,160,170
+oktg_node 2 op=glowrect input=1 nx=2 ny=2 size_x=0.55 size_y=0.40 low=2,4,6 high=82,92,102
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.40
+oktg_node 4 op=noise freq_x=3 freq_y=3 octaves=5 fadeoff=0.58 seed=8451 mode=bandlimit,normalize low=48,58,68 high=132,144,154
+oktg_node 5 op=blend a=3 b=4 mode=multiply amount=0.22
+oktg_node 6 op=cells count=18 seed=8452 mode=inner low=2,42,30 high=82,255,172
+oktg_node 7 op=blend a=5 b=6 mode=screen amount=0.78
+oktg_node 8 op=cells count=6 seed=8453 mode=inner low=24,8,0 high=255,184,42
+oktg_node 9 op=blend a=7 b=8 mode=screen amount=0.42
+oktg_node 10 op=colourise input=9 low=24,40,48 high=196,230,234
+oktg_node 11 op=normals input=5 strength=0.9
+oktg_node 12 op=bump input=10 a=11 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=38,52,62 high=244,250,254
+oktg_node 13 op=glowrect input=12 nx=6 ny=4 size_x=0.035 size_y=0.028 low=0,0,0 high=54,245,158
+oktg_node 14 op=blend a=12 b=13 mode=screen amount=0.84
+oktg_node 15 op=glowrect input=14 nx=3 ny=2 size_x=0.045 size_y=0.035 low=0,0,0 high=255,184,44
+oktg_node 16 op=blend a=14 b=15 mode=screen amount=0.48
+oktg_node 17 op=glowrect input=16 nx=1 ny=1 size_x=0.55 size_y=0.05 low=0,0,0 high=150,222,230
+oktg_node 18 op=blend a=16 b=17 mode=screen amount=0.70
+oktg_output node=18
+
+openktg res-panel-256 size=256
+oktg_node 0 op=flat colour=22,28,34,255
+oktg_node 1 op=glowrect input=0 nx=3 ny=2 size_x=0.90 size_y=0.78 low=12,18,24 high=150,160,170
+oktg_node 2 op=glowrect input=1 nx=2 ny=2 size_x=0.55 size_y=0.40 low=2,4,6 high=82,92,102
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.40
+oktg_node 4 op=noise freq_x=3 freq_y=3 octaves=5 fadeoff=0.58 seed=8451 mode=bandlimit,normalize low=48,58,68 high=132,144,154
+oktg_node 5 op=blend a=3 b=4 mode=multiply amount=0.22
+oktg_node 6 op=cells count=18 seed=8452 mode=inner low=2,42,30 high=82,255,172
+oktg_node 7 op=blend a=5 b=6 mode=screen amount=0.78
+oktg_node 8 op=cells count=6 seed=8453 mode=inner low=24,8,0 high=255,184,42
+oktg_node 9 op=blend a=7 b=8 mode=screen amount=0.42
+oktg_node 10 op=colourise input=9 low=24,40,48 high=196,230,234
+oktg_node 11 op=normals input=5 strength=0.9
+oktg_node 12 op=bump input=10 a=11 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=38,52,62 high=244,250,254
+oktg_node 13 op=glowrect input=12 nx=6 ny=4 size_x=0.035 size_y=0.028 low=0,0,0 high=54,245,158
+oktg_node 14 op=blend a=12 b=13 mode=screen amount=0.84
+oktg_node 15 op=glowrect input=14 nx=3 ny=2 size_x=0.045 size_y=0.035 low=0,0,0 high=255,184,44
+oktg_node 16 op=blend a=14 b=15 mode=screen amount=0.48
+oktg_node 17 op=glowrect input=16 nx=1 ny=1 size_x=0.55 size_y=0.05 low=0,0,0 high=150,222,230
+oktg_node 18 op=blend a=16 b=17 mode=screen amount=0.70
+oktg_output node=18
+
+material 0 type=openktg graph=res-bulkhead-32 repeat=1.6
+material 1 type=openktg graph=res-bulkhead-64 repeat=1.6
+material 2 type=openktg graph=res-bulkhead-128 repeat=1.6
+material 3 type=openktg graph=res-bulkhead-256 repeat=1.6
+material 4 type=openktg graph=res-panel-32 repeat=1.6
+material 5 type=openktg graph=res-panel-64 repeat=1.6
+material 6 type=openktg graph=res-panel-128 repeat=1.6
+material 7 type=openktg graph=res-panel-256 repeat=1.6
+surface wall material=0
+surface floor material=0
+surface ceiling material=0
+surface door material=0
+surface bed material=0
+surface panel material=0

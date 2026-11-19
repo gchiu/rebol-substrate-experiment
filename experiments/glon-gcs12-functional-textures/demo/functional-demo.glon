@@ -1,0 +1,9 @@
+demo gcs12-functional-surfaces
+item func-bulkhead previews/oktg-func-bulkhead.png "Reinforced bulkhead"
+item func-machinery-face previews/oktg-func-machinery-face.png "Machinery face"
+item func-equipment-rack previews/oktg-func-equipment-rack.png "Equipment rack"
+item func-control-panel previews/oktg-func-control-panel.png "Control panel"
+item func-container-face previews/oktg-func-container-face.png "Cargo container"
+item func-maintenance-hatch previews/oktg-func-maintenance-hatch.png "Maintenance hatch"
+item func-vent-shutter previews/oktg-func-vent-shutter.png "Vent shutter"
+item func-indicator-panel previews/oktg-func-indicator-panel.png "Indicator panel"

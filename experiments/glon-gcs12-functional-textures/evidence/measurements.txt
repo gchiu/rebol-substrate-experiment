@@ -1,0 +1,28 @@
+GCS-12 Phase A measurements (2026-11-19)
+========================================
+Functional catalogue: 8 graphs; 3x256, 2x128, 3x64
+Retained OpenKTG: 966,656 B (33.5% of GCS-11 2,883,584 B; saving 1,916,928 B)
+Recipe text: 8,899 B; nodes 9-19
+Linux: prepare 66.5 ms, generation 66.1 ms, peak 2,101,248 B, scratch 384 B
+Windows: prepare 58.7 ms, generation 58.4 ms, same bytes; repeated identical
+Linux oktg hashes:
+  func-bulkhead 1f678546
+  func-machinery-face 96011c5d
+  func-equipment-rack 04e1caff
+  func-control-panel 83f325a7
+  func-container-face e48d6608
+  func-maintenance-hatch 2e4787aa
+  func-vent-shutter a5c58c6a
+  func-indicator-panel 352285bf
+Windows hashes differ by platform and repeat identically within the run.
+
+Resolution scene: 8 graphs (bulkhead/control at 32/64/128/256), 696,320 B
+Linux 60.9/60.0 ms; Windows 47.4/47.3 ms.
+Native sizes: 4096 / 16384 / 65536 / 262144 B per graph.
+Recommendation: 256 hero, 128 general equipment/container, 64 small hatch/vent/
+indicator, 32 tiny strips/icons only. Non-square unsupported.
+
+Windows demo: dist/windows/run-gcs12.bat, glon-gcs12-demo.exe
+No-argument launcher verified; all eight textures loaded (256/256/128/256/128/
+64/64/64). Windows grid and close-up screenshots captured.
+No QUOD asset is packaged.

@@ -1749,3 +1749,27 @@ Tests: frozen S1 PASS; arch/object hashes unchanged; object audit 0; grid
 OKTG/grid PASS. Combined 600-frame: Linux 64.1/62.5 FPS, Windows 143.8/140.3
 FPS; 1,791 boxes, 21,944 triangles. No PBR/deferred renderer, probe system,
 mesh caching, audio, Phase C, enemies, combat or Android. No push/merge/tag.
+
+## 7pm. GCS-12 Phase A functional surfaces (2026-11-19)
+
+Started a separate `glon-gcs12-functional-textures` worktree from GCS-11
+`d17d655`. Analysed the owner-supplied QUOD archive (88 PNGs; mostly small
+64/128 textures plus non-square strips, panels, signs and alpha cut-outs) without
+committing or packaging any QUOD asset. Wrote `QUOD-REFERENCE-ANALYSIS.md` and
+`OPENKTG-CAPABILITY-AUDIT.md`.
+
+Added a bounded OpenKTG adapter resolution extension (32/64/128/256 square),
+then eight original functional surface prototypes: reinforced bulkhead,
+machinery face, equipment rack, control panel, cargo container, maintenance
+hatch, vent shutter and indicator panel. Sizes 3×256, 2×128, 3×64; 8,899 B
+recipe text; retained 966,656 B, 33.5% of the GCS-11 2,883,584 B baseline.
+Resolution experiment (bulkhead/control at four sizes) is 696,320 B.
+
+Built a Windows texture demo (`dist/windows/run-gcs12.bat`) showing generated
+previews on simple cubes; no-argument launcher verified and Windows-rendered
+grid/close-up captured. Linux/Windows `--oktg-test` pass and repeat identically
+within platform; cross-platform hashes differ. GCS-11 arch/object hashes, object
+audit, grid 100-room, GCS-7 library and frozen S1 pass.
+
+Stopped before Phase B geometry-versus-texture object comparisons. No push,
+merge, tag or deployment; physical Windows assessment pending.

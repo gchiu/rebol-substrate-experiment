@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "experiment": "glon-gcs12-functional-textures",
+  "phase": "A-functional-prototypes",
+  "backend": "openktg",
+  "backend_version": "8c8f82c2ae01133370e649bbc05916e7aceecadd",
+  "scene": "scenes/functional.gcs",
+  "texture_sizes": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "graphs": 8,
+  "retained_texture_bytes": 966656,
+  "recipe_text_bytes": 8899,
+  "gcs11_baseline_bytes": 2883584,
+  "fraction_of_gcs11": 0.335,
+  "limits": {
+    "max_graphs": 11,
+    "max_final_bytes": 2883584,
+    "max_live_bytes": 8388608,
+    "square_power_of_two_sizes": [
+      32,
+      64,
+      128,
+      256
+    ]
+  },
+  "materials": [
+    {
+      "id": "func-bulkhead",
+      "graph": "func-bulkhead",
+      "functional_surface": "Reinforced bulkhead",
+      "description": "Nested recessed plate fields, restrained grain, fastener dots and local edge relief.",
+      "intended_surfaces": [
+        "wall",
+        "bulkhead"
+      ],
+      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+      "size": 256,
+      "width": 256,
+      "height": 256,
+      "nodes": 12,
+      "recipe_text_bytes": 955,
+      "hash_linux": "1f678546",
+      "retained_bytes": 262144,
+      "preview": "materials/previews/oktg-func-bulkhead.png",
+      "quality_status": "Phase A prototype; visual assessment pending",
+      "baked_shading": "local edge/relief cues only; no room illumination"
+    },
+    {
+      "id": "func-machinery-face",
+      "graph": "func-machinery-face",
+      "functional_surface": "Machinery face",
+      "description": "Two chassis panels, horizontal service slats, raised service bar and green/amber indicators.",
+      "intended_surfaces": [
+        "machinery",
+        "equipment"
+      ],
+      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+      "size": 256,
+      "width": 256,
+      "height": 256,
+      "nodes": 15,
+      "recipe_text_bytes": 1164,
+      "hash_linux": "96011c5d",
+      "retained_bytes": 262144,
+      "preview": "materials/previews/oktg-func-machinery-face.png",
+      "quality_status": "Phase A prototype; visual assessment pending",
+      "baked_shading": "local edge/relief cues only; no room illumination"
+    },
+    {
+      "id": "func-equipment-rack",
+      "graph": "func-equipment-rack",
+      "functional_surface": "Electronic equipment rack",
+      "description": "Repeated equipment bays, rail/module edges and a high-contrast LED row.",
+      "intended_surfaces": [
+        "rack",
+        "equipment"
+      ],
+      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "nodes": 16,
+      "recipe_text_bytes": 1229,
+      "hash_linux": "04e1caff",
+      "retained_bytes": 65536,
+      "preview": "materials/previews/oktg-func-equipment-rack.png",
+      "quality_status": "Phase A prototype; visual assessment pending",
+      "baked_shading": "local edge/relief cues only; no room illumination"
+    },
+    {
+      "id": "func-control-panel",
+      "graph": "func-control-panel",
+      "functional_surface": "Computer control panel",
+      "description": "Recessed module bays, green/amber button grids and a central light strip.",
+      "intended_surfaces": [
+        "console",
+        "panel"
+      ],
+      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+      "size": 256,
+      "width": 256,
+      "height": 256,
+      "nodes": 19,
+      "recipe_text_bytes": 1453,
+      "hash_linux": "83f325a7",
+      "retained_bytes": 262144,
+      "preview": "materials/previews/oktg-func-control-panel.png",
+      "quality_status": "Phase A prototype; visual assessment pending",
+      "baked_shading": "local edge/relief cues only; no room illumination"
+    },
+    {
+      "id": "func-container-face",
+      "graph": "func-container-face",
+      "functional_surface": "Cargo container face",
+      "description": "Orange industrial frame, vertical reinforcement ribs, corner bolts and abstract R mark.",
+      "intended_surfaces": [
+        "container",
+        "crate"
+      ],
+      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+      "size": 128,
+      "width": 128,
+      "height": 128,
+      "nodes": 15,
+      "recipe_text_bytes": 1103,
+      "hash_linux": "e48d6608",
+      "retained_bytes": 65536,
+      "preview": "materials/previews/oktg-func-container-face.png",
+      "quality_status": "Phase A prototype; visual assessment pending",
+      "baked_shading": "local edge/relief cues only; no room illumination"
+    },
+    {
+      "id": "func-maintenance-hatch",
+      "graph": "func-maintenance-hatch",
+      "functional_surface": "Maintenance hatch",
+      "description": "Nested access hatch frame, central handle and fastener dots.",
+      "intended_surfaces": [
+        "hatch",
+        "access-panel"
+      ],
+      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "nodes": 14,
+      "recipe_text_bytes": 1106,
+      "hash_linux": "2e4787aa",
+      "retained_bytes": 16384,
+      "preview": "materials/previews/oktg-func-maintenance-hatch.png",
+      "quality_status": "Phase A prototype; visual assessment pending",
+      "baked_shading": "local edge/relief cues only; no room illumination"
+    },
+    {
+      "id": "func-vent-shutter",
+      "graph": "func-vent-shutter",
+      "functional_surface": "Ventilation shutter",
+      "description": "Repeated horizontal slats, vertical frame and directional relief.",
+      "intended_surfaces": [
+        "vent",
+        "grille"
+      ],
+      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "nodes": 9,
+      "recipe_text_bytes": 723,
+      "hash_linux": "a5c58c6a",
+      "retained_bytes": 16384,
+      "preview": "materials/previews/oktg-func-vent-shutter.png",
+      "quality_status": "Phase A prototype; visual assessment pending",
+      "baked_shading": "local edge/relief cues only; no room illumination"
+    },
+    {
+      "id": "func-indicator-panel",
+      "graph": "func-indicator-panel",
+      "functional_surface": "Illuminated indicator panel",
+      "description": "Dark housing with green/amber lamps and a light strip; bright colour reserved for indicators.",
+      "intended_surfaces": [
+        "indicator",
+        "control"
+      ],
+      "origin": "GCS-12 original composition using OpenKTG operations; not a QUOD asset",
+      "size": 64,
+      "width": 64,
+      "height": 64,
+      "nodes": 15,
+      "recipe_text_bytes": 1166,
+      "hash_linux": "352285bf",
+      "retained_bytes": 16384,
+      "preview": "materials/previews/oktg-func-indicator-panel.png",
+      "quality_status": "Phase A prototype; visual assessment pending",
+      "baked_shading": "local edge/relief cues only; no room illumination"
+    }
+  ],
+  "resolution_experiment": {
+    "scene": "scenes/resolution.gcs",
+    "recipes": [
+      "func-bulkhead",
+      "func-control-panel"
+    ],
+    "sizes": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "graphs": 8,
+    "retained_bytes": 696320,
+    "linux_generation_ms": 60.022,
+    "windows_generation_ms": 58.869,
+    "evidence": "evidence/resolution/"
+  }
+}

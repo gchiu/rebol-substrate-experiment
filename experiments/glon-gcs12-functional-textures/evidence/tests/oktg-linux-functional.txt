@@ -1,0 +1,12 @@
+OKTG backend=openktg version=8c8f82c2ae01133370e649bbc05916e7aceecadd scene=gcs12-functional-surfaces graphs=8 cache=8 hits=0 misses=8
+OKTG graph=func-bulkhead hash=1f678546 bytes=262144 peak=1576960 scratch=160
+OKTG graph=func-machinery-face hash=96011c5d bytes=262144 peak=1576960 scratch=128
+OKTG graph=func-equipment-rack hash=04e1caff bytes=65536 peak=528384 scratch=0
+OKTG graph=func-control-panel hash=83f325a7 bytes=262144 peak=2101248 scratch=288
+OKTG graph=func-container-face hash=e48d6608 bytes=65536 peak=528384 scratch=128
+OKTG graph=func-maintenance-hatch hash=2e4787aa bytes=16384 peak=135168 scratch=128
+OKTG graph=func-vent-shutter hash=a5c58c6a bytes=16384 peak=102400 scratch=0
+OKTG graph=func-indicator-panel hash=352285bf bytes=16384 peak=102400 scratch=0
+OKTG memory final_cpu=966656 peak=2101248 scratch=288 prepare_ms=75.609 generation_ms=74.674
+OKTG repeated=identical hits=0 misses=8
+OKTG PASSED
