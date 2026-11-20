@@ -1,0 +1,172 @@
+scene gcs11-spacecraft-interior
+room width=10.0 depth=10.0 height=4.2
+spawn x=0.0 y=1.7 z=0.0 yaw=0
+component door 0 host=door.0 init=0
+place door 0 x=0.0 y=0.0 z=-5.00 rotation=0 width=2.5
+component switch 0 host=switch.0 init=0
+place switch 0 x=-3.0 y=1.2 z=-4.85 rotation=0 width=0.4
+component light 0 host=light.0 init=0
+place light 0 x=0.0 y=3.9 z=0.0 rotation=0 width=2.2
+link switch 0 light 0
+
+# GCS-11 spacecraft surface library.
+#
+# Six original graphs built from primitives already exposed by the frozen
+# OpenKTG adapter, plus two recipes reused verbatim from the accepted GCS-7
+# catalogue (vent-grille, door-armoured).  Textures carry material colour and
+# micro-detail only.  Panel seams, access-panel relief, trim, ventilation
+# cut-outs and illumination are host geometry/lighting, not baked light.
+
+openktg panel-offwhite size=256
+oktg_node 0 op=flat colour=226,228,223,255
+oktg_node 1 op=noise freq_x=3 freq_y=3 octaves=4 fadeoff=0.62 seed=9101 mode=bandlimit,normalize low=212,215,210 high=235,237,232
+oktg_node 2 op=blend a=0 b=1 mode=multiply amount=0.28
+oktg_node 3 op=blur input=2 size_x=0.0020 size_y=0.0020 order=1
+oktg_node 4 op=colourise input=3 low=214,217,212 high=237,239,234
+oktg_output node=4
+
+openktg panel-lightgrey size=256
+oktg_node 0 op=flat colour=196,201,204,255
+oktg_node 1 op=noise freq_x=3 freq_y=3 octaves=4 fadeoff=0.62 seed=9111 mode=bandlimit,normalize low=180,185,189 high=210,215,218
+oktg_node 2 op=blend a=0 b=1 mode=multiply amount=0.30
+oktg_node 3 op=blur input=2 size_x=0.0020 size_y=0.0020 order=1
+oktg_node 4 op=colourise input=3 low=184,189,193 high=214,219,223
+oktg_output node=4
+
+openktg panel-coolgrey size=256
+oktg_node 0 op=flat colour=158,166,171,255
+oktg_node 1 op=noise freq_x=4 freq_y=4 octaves=4 fadeoff=0.60 seed=9121 mode=bandlimit,normalize low=146,154,160 high=174,182,187
+oktg_node 2 op=blend a=0 b=1 mode=multiply amount=0.32
+oktg_node 3 op=blur input=2 size_x=0.0020 size_y=0.0020 order=1
+oktg_node 4 op=colourise input=3 low=150,158,164 high=180,188,194
+oktg_output node=4
+
+openktg floor-nonslip size=256
+oktg_node 0 op=flat colour=42,45,48,255
+oktg_node 1 op=noise freq_x=7 freq_y=7 octaves=5 fadeoff=0.60 seed=9201 mode=bandlimit,normalize low=26,29,32 high=74,78,82
+oktg_node 2 op=cells count=96 seed=9202 mode=outer low=0,0,0 high=22,24,26
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.28
+oktg_node 4 op=glowrect input=3 nx=3 ny=3 size_x=0.965 size_y=0.965 low=34,37,40 high=54,58,62
+oktg_node 5 op=blend a=3 b=4 mode=multiply amount=0.22
+oktg_node 6 op=blur input=5 size_x=0.0012 size_y=0.0012 order=1
+oktg_node 7 op=colourise input=6 low=32,35,38 high=64,68,72
+oktg_output node=7
+
+openktg ceiling-diffuser size=256
+oktg_node 0 op=flat colour=238,240,238,255
+oktg_node 1 op=noise freq_x=2 freq_y=2 octaves=3 fadeoff=0.65 seed=9301 mode=bandlimit,normalize low=230,232,230 high=245,247,245
+oktg_node 2 op=blend a=0 b=1 mode=multiply amount=0.20
+oktg_node 3 op=blur input=2 size_x=0.0040 size_y=0.0040 order=1
+oktg_node 4 op=colourise input=3 low=232,234,232 high=248,250,247
+oktg_output node=4
+
+openktg trim-metal size=256
+oktg_node 0 op=noise freq_x=7 freq_y=2 octaves=6 fadeoff=0.60 seed=9401 mode=bandlimit,normalize low=96,101,105 high=136,142,147
+oktg_node 1 op=transform input=0 sx=0.22 sy=1.6 rotation=0 tx=0 ty=0
+oktg_node 2 op=blur input=1 size_x=0.0015 size_y=0.0004 order=1
+oktg_node 3 op=colourise input=2 low=88,93,97 high=142,148,153
+oktg_output node=3
+
+# Reused verbatim from GCS-7 (display graphs only; auxiliary normal graphs are
+# not required by the GCS-11 vertex-lit surface shader).
+openktg vent-grille size=256
+oktg_node 0 op=flat colour=32,40,48,255
+oktg_node 1 op=glowrect input=0 nx=8 ny=1 size_x=0.90 size_y=0.94 low=8,12,16 high=95,108,118
+oktg_node 2 op=noise freq_x=6 freq_y=4 octaves=4 fadeoff=0.55 seed=7801 mode=bandlimit,normalize low=30,38,46 high=150,160,170
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.18
+oktg_node 4 op=colourise input=3 low=45,55,65 high=190,200,210
+oktg_node 5 op=normals input=3 strength=1.0
+oktg_node 6 op=bump input=4 a=5 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=50,60,70 high=230,238,245
+oktg_output node=6
+
+openktg door-armoured size=256
+oktg_node 0 op=flat colour=30,38,46,255
+oktg_node 1 op=glowrect input=0 nx=2 ny=4 size_x=0.88 size_y=0.88 low=55,65,75 high=180,190,200
+oktg_node 2 op=noise freq_x=5 freq_y=4 octaves=5 fadeoff=0.57 seed=7701 mode=bandlimit,normalize low=30,38,46 high=145,155,165
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.45
+oktg_node 4 op=cells count=24 seed=7702 mode=outer low=0,0,0 high=30,26,20
+oktg_node 5 op=blend a=3 b=4 mode=screen amount=0.25
+oktg_node 6 op=colourise input=5 low=40,50,60 high=195,205,214
+oktg_node 7 op=normals input=3 strength=1.1
+oktg_node 8 op=bump input=6 a=7 px=0.1 py=0.2 pz=0.5 dx=-1 dy=0.3 dz=-1.5 low=55,65,75 high=235,240,245
+oktg_output node=8
+
+# Industrial expansion (approved 2026-11-19).  Three display graphs are reused
+# verbatim from the accepted GCS-7 catalogue; auxiliary normal graphs are
+# intentionally omitted because the GCS-11 vertex-lit shader does not consume
+# normal maps and the approved budget is 11 display graphs at most.
+openktg bulkhead-recessed size=256
+oktg_node 0 op=flat colour=35,44,53,255
+oktg_node 1 op=glowrect input=0 nx=3 ny=2 size_x=0.880 size_y=0.880 low=65,75,85 high=185,195,205
+oktg_node 2 op=noise freq_x=4 freq_y=4 octaves=5 fadeoff=0.580 seed=7601 mode=bandlimit,normalize low=35,42,50 high=145,155,165
+oktg_node 3 op=blend a=1 b=2 mode=multiply amount=0.450
+oktg_node 4 op=cells count=32 seed=7602 mode=outer low=0,0,0 high=38,32,25
+oktg_node 5 op=blend a=3 b=4 mode=screen amount=0.320
+oktg_node 6 op=colourise input=5 low=45,55,65 high=200,210,218
+oktg_node 7 op=normals input=3 strength=1.200
+oktg_node 8 op=bump input=6 a=7 px=0.100 py=0.200 pz=0.500 dx=-1.000 dy=0.300 dz=-1.500 low=55,65,75 high=235,242,248
+oktg_output node=8
+openktg floor-industrial size=256
+oktg_node 0 op=flat colour=45,52,60,255
+oktg_node 1 op=glowrect input=0 nx=4 ny=4 size_x=0.920 size_y=0.920 low=80,90,100 high=220,230,240
+oktg_node 2 op=glowrect input=1 nx=8 ny=8 size_x=0.100 size_y=0.100 low=20,24,28 high=140,150,160
+oktg_node 3 op=cells count=64 seed=7501 mode=outer low=0,0,0 high=50,40,30
+oktg_node 4 op=blend a=2 b=3 mode=screen amount=0.280
+oktg_node 5 op=noise freq_x=6 freq_y=6 octaves=4 fadeoff=0.550 seed=7502 mode=bandlimit,normalize low=35,42,50 high=160,170,180
+oktg_node 6 op=blend a=4 b=5 mode=screen amount=0.200
+oktg_node 7 op=colourise input=6 low=45,54,64 high=185,195,205
+oktg_node 8 op=normals input=4 strength=0.900
+oktg_node 9 op=bump input=7 a=8 px=0.100 py=0.200 pz=0.500 dx=-1.000 dy=0.300 dz=-1.500 low=55,65,75 high=225,235,242
+oktg_output node=9
+openktg steel-brushed size=256
+oktg_node 0 op=noise freq_x=7 freq_y=3 octaves=7 fadeoff=0.620 seed=7101 mode=bandlimit,normalize low=60,66,72 high=190,198,204
+oktg_node 1 op=transform input=0 sx=0.180 sy=2.200 rotation=0.000 tx=0.000 ty=0.000
+oktg_node 2 op=cells count=32 seed=7102 mode=outer low=0,0,0 high=35,40,45
+oktg_node 3 op=blend a=1 b=2 mode=screen amount=0.120
+oktg_node 4 op=noise freq_x=3 freq_y=2 octaves=4 fadeoff=0.550 seed=7103 mode=bandlimit,normalize low=30,35,40 high=130,140,150
+oktg_node 5 op=blend a=3 b=4 mode=multiply amount=0.200
+oktg_node 6 op=blur input=5 size_x=0.002 size_y=0.002 order=1
+oktg_node 7 op=colourise input=6 low=55,62,70 high=205,214,220
+oktg_node 8 op=normals input=5 strength=0.800
+oktg_node 9 op=bump input=7 a=8 px=0.100 py=0.200 pz=0.500 dx=-1.000 dy=0.300 dz=-1.500 low=55,62,70 high=245,250,252
+oktg_output node=9
+
+material 0 type=openktg graph=panel-offwhite repeat=2.200
+material 1 type=openktg graph=panel-lightgrey repeat=2.200
+material 2 type=openktg graph=panel-coolgrey repeat=2.400
+material 3 type=openktg graph=floor-nonslip repeat=2.000
+material 4 type=openktg graph=ceiling-diffuser repeat=2.000
+material 5 type=openktg graph=trim-metal repeat=3.000
+material 6 type=openktg graph=vent-grille repeat=1.600
+material 7 type=openktg graph=door-armoured repeat=2.200
+material 8 type=openktg graph=bulkhead-recessed repeat=2.500
+material 9 type=openktg graph=floor-industrial repeat=3.600
+material 10 type=openktg graph=steel-brushed repeat=2.600
+
+surface wall material=0
+surface floor material=3
+surface ceiling material=4
+surface door material=7
+surface panel material=1
+surface trim material=5
+surface vent material=6
+
+# Materials 8-10 are selected by the host palette-3 industrial mapping; the
+# surface lines above remain the clean/default mapping.
+
+# GCS-12 imported QUOD CC0 resources (selected from the released collection)
+material 11 type=image file=experiments/glon-gcs13-lighting-probes/assets/quod/quod-bulkhead.png repeat=0.8 tint=238,238,234 uv_offset_x=0.10 uv_offset_y=0.10
+material 12 type=image file=experiments/glon-gcs13-lighting-probes/assets/quod/quod-floor.png repeat_x=3.2 repeat_y=2.133333 tint=242,244,246
+material 13 type=image file=experiments/glon-gcs13-lighting-probes/assets/quod/quod-door.png repeat=2.0
+material 14 type=image file=experiments/glon-gcs13-lighting-probes/assets/quod/quod-vent.png repeat=1.4 tint=134,140,148 uv_offset_x=0.05 uv_offset_y=0.05
+material 15 type=image file=experiments/glon-gcs13-lighting-probes/assets/quod/quod-control.png repeat=1.0 emissive=1.0 tint=255,255,255
+material 16 type=image file=experiments/glon-gcs13-lighting-probes/assets/quod/quod-machinery.png repeat=1.8
+material 17 type=image file=experiments/glon-gcs13-lighting-probes/assets/quod/quod-rack.png repeat=2.0
+material 18 type=image file=experiments/glon-gcs13-lighting-probes/assets/quod/quod-container.png repeat=1.6 tint=244,238,232
+material 19 type=image file=experiments/glon-gcs13-lighting-probes/assets/quod/quod-hazard.png repeat=1.0 tint=230,230,220
+material 20 type=image file=experiments/glon-gcs13-lighting-probes/assets/quod/quod-indicator.png repeat=1.0 emissive=1.0
+material 21 type=image file=experiments/glon-gcs13-lighting-probes/assets/quod/quod-lightstrip.png repeat=1.0 emissive=1.0
+palette 4 wall=11 panel=11 ceiling=11 floor=12 door=13 trim=14 vent=14 bed=15 machinery=16 rack=17 control=15 container=18 hazard=19 screen=15 light=21 indicator=20 lighting=industrial
+
+# GCS-13 startup-generated lighting probes (Glon-controlled parameters)
+probes enabled=1 room=5 nx=16 ny=12 nz=6 rays=4 bounces=4 intensity=0.25

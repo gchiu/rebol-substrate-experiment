@@ -1,0 +1,12 @@
+/host/build/
+/host/build-win/
+/host/build-win-demo/
+/host/build-win-oktg/
+/dist/windows-oktg/
+/functional-demo.png
+/functional-demo-grid.png
+/functional-demo-closeup.png
+/host/build-win-ship/
+/dist/windows/bay/windows-shots/
+/dist/windows/bay/shots-c.bat
+/dist/windows/bay/shots-c.log

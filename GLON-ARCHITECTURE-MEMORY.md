@@ -2411,7 +2411,52 @@ were captured. Physical visual assessment of the correction pass is pending.
 
 Phase B2 is deferred; the eight functional prototypes and capability audit are
 preserved. The bounded lighting-probe proposal (`LIGHTING-PROBE-PROPOSAL.md`) is
-not implemented and awaits approval. No push, merge, tag or deployment.
+not implemented on GCS-12; it is implemented only in the separate experimental
+GCS-13 branch (section 30). No push, merge, tag or deployment.
+
+## 30. GCS-13 startup-generated lighting probes (2026-11-20, experimental)
+
+A separate worktree/branch, `glon-gcs13-lighting-probes`, starts from accepted
+GCS-12 `475612a` and leaves GCS-12 untouched. The experiment implements the
+bounded static probe field proposed in section 29, with the technique selected
+by a Glon scene directive rather than host policy:
+
+`probes enabled=1 room=5 nx=16 ny=12 nz=6 rays=4 bounces=4 intensity=0.25`
+
+The host builds the field after architecture/object/material preparation. It
+ray-traces room boundaries and object-local AABBs, stores 5 B per probe (RGB
+indirect + AO + valid), and samples with trilinear interpolation in the existing
+per-vertex lighting path. There is no GPU probe texture or custom shader in this
+experiment. Room selection, lattice, ray count, bounce count and intensity are
+scene-controlled; geometry queries, generation and reuse are generic rather
+than cargo-bay-specific.
+
+Actual test room: 16x12x6 = 1,152 probes; 1,040 valid; 16,640 rays and
+1,900,957 AABB tests; spacing 0.637x0.415x1.912 m; 26 object AABBs. Retained
+CPU 10,352 B (Linux) / 10,344 B (Windows); payload 5,760 B; temporary workspace
+7,992 B; GPU resource 0. Field hash is `76a6738244298675`; repeated bakes and
+images are byte-identical. Linux bake observed 48.7–113.2 ms; Windows bake
+40.4–158.7 ms. Windows no-argument launcher total startup 716.013 ms latest
+(observed 716–3887 ms). Host bench n=180: direct 25.394 ms/39.4 FPS, full
+28.138 ms/35.5 FPS stationary; traversal 28.304 vs 28.297 ms. No speed-up claim.
+
+Combined mode replaces 75% of the flat industrial ambient with the field and
+adds AO-weighted indirect; direct light is not re-added. Clean rooms remain
+pixel-identical (`16`, `18`, `19`). Combined-vs-direct mean image differences
+are only 1.4–4.2 levels; the probe-only view is much darker. The field is
+present, smooth and occluded, but the experiment **does not meet the central
+visual acceptance criterion**: it does not materially improve the reviewed
+environment. Recommendation: retain accepted GCS-12 lighting; this branch is an
+experimental negative result, not a deployment candidate. Static-field
+limitations: moving objects, door state, light switching and equipment
+destruction do not update probes; corridor/door spaces are closed room
+boundaries for the bake.
+
+Verification: architecture `db86ac0ebd0b1309` and object
+`d6d1df77a3a10013` unchanged; 84 objects/19 types, 1,797 boxes, 22,016
+triangles; collision/navigation PASS; material/scene PASS; 11 QUOD images and
+licences unchanged; grid 100-room PASS; GCS-7 PASS; frozen S1 PASS. No push,
+merge, tag or deployment.
 
 ## Sources
 

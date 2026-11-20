@@ -1,0 +1,2 @@
+ARCH_TEST specs/spaceship-gcs13.glon rooms=7 conns=6 comps=7 objects=84 route=3 hash=db86ac0ebd0b1309 repeat=db86ac0ebd0b1309 obj_hash=d6d1df77a3a10013 obj_repeat=d6d1df77a3a10013 host_bytes=4168 collision_nav=PASS
+ARCH_TEST specs/spaceship-gcs13.glon PASS

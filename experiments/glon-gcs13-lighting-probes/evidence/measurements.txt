@@ -1,0 +1,67 @@
+GCS-13 startup-generated lighting probes — recorded measurements
+Baseline: GCS-12 accepted 475612a
+Branch: glon-gcs13-lighting-probes
+Date: 2026-11-20
+
+Configuration (Glon scene directive)
+  probes enabled=1 room=5 nx=16 ny=12 nz=6 rays=4 bounces=4 intensity=0.25
+  lattice 16x12x6 = 1152 probes
+  spacing x=0.637 m y=0.415 m z=1.912 m (interior margin 0.22 m)
+  actual object AABBs in query set: 26
+  valid probes: 1040 (112 inside object AABBs skipped)
+  actual ray evaluations: 16640 (1152*4*4 nominal would be 18432)
+  hits: 16640; AABB tests: 1,900,957
+
+Retained resources
+  ProbeField sizeof (Linux): 10,352 B
+  ProbeField sizeof (Windows): 10,344 B
+  configured payload: 1,152 probes * 5 B = 5,760 B
+  GPU texture resource: 0 B (CPU sampling path; no custom shader)
+  temporary bake workspace (ProbeScene/AABBs): 7,992 B
+  per-frame regeneration: none
+
+Probe field (final Linux run)
+  avg RGB 65.59,60.35,45.20 (scale 48); max 102,94,69
+  AO avg 174/255, min 17, max 255
+  hash 76a6738244298675 (identical over repeated bakes and byte-identical images)
+  bake 40.4–158.7 ms observed (Linux/Windows); final Linux 73.950 ms,
+  latest packaged Windows 40.371 ms
+
+Linux benchmark, 1280x720, n=180 (host timing is noisy)
+  stationary direct: 25.394 ms avg, p95 30.980, 39.4 FPS
+  stationary full:   28.138 ms avg, p95 32.731, 35.5 FPS
+  traversal direct:  28.304 ms avg, p95 35.420, 35.3 FPS
+  traversal full:    28.297 ms avg, p95 35.445, 35.3 FPS
+  bench startup direct: 1233.112 / 2027.662 ms (stationary/traversal)
+  bench startup full:   1836.076 / 1707.695 ms (stationary/traversal)
+
+Windows packaged no-argument launcher
+  exe: dist/windows/bay/glon-gcs13.exe
+  launcher: dist/windows/bay/run-gcs13-bay.bat
+  latest WORLD_START total=716.013 ms; material=182.765 ms; object_build=16.178 ms
+  latest PROBE ready bake_ms=40.371; retained_cpu=10344; temp_bytes=7992
+  observed total startup range: 716–3887 ms; observed bake range: 40–159 ms
+  mode=full; valid=1040; rays=16640; hash=76a6738244298675
+  launcher log: evidence/windows/launcher-noargs.txt
+
+Comparison (identical cameras; Linux frame means, 1280x720 RGB)
+  camera 15: direct [72.6,65.4,52.5]; full [73.5,64.4,48.4];
+             probe-only [39.4,32.5,20.4]
+  full-direct mean absolute difference: [2.83,1.93,4.09]
+  camera 23: full-direct [2.11,1.52,3.95]
+  camera 32: full-direct [2.75,1.42,4.24]
+  clean rooms 16/18/19: pixel-identical direct vs full
+
+Verification
+  architecture hash db86ac0ebd0b1309; object hash d6d1df77a3a10013
+  collision/navigation PASS; 84 objects/19 types; 1797 boxes; 22016 triangles
+  material/scene PASS; 11 QUOD PNG and licences unchanged
+  grid 100-room ALL PASS; GCS-7 PASS; frozen S1 PASS
+
+Assessment
+  The field is present, smooth and spatially varied, but combined direct+probe
+  lighting is visually close to accepted GCS-12. No material visual improvement
+  was demonstrated at this quality. Retain GCS-12; this remains experimental.
+  Static-field limitations: moving objects, doors, light switching and
+  destruction do not update probes; door/corridor spaces are treated as closed
+  room boundaries for the bake.

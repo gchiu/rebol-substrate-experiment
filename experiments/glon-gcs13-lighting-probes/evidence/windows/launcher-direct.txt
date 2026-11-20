@@ -1,0 +1,121 @@
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-bulkhead.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-floor.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-door.png] File loaded successfully
+WINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+ORLD_START arch=D:\repos\glon-worktreINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-vent.png] File loaded successfully
+es\gINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+lon-gcs13-lINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-control.png] File loaded successfully
+ightINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+iINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-machinery.png] File loaded successfully
+ng-probes\experiments\glINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+on-gcs13-lightinINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-rack.png] File loaded successfully
+gINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+-probes\diINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-container.png] File loaded successfully
+st\windoINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+ws\bay\glon-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-hazard.png] File loaded successfully
+rINFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+oot\experiments\glon-gcINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-indicator.png] File loaded successfully
+sINFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+13-lightinINFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-lightstrip.png] File loaded successfully
+g-probes\speINFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+cs\spaceshPROBE disabled launch_mode=direct
+INFO: Initializing raylib 5.5
+ip-gcs13.glonINFO: Platform backend: DESKTOP (GLFW)
+INFO: Supported raylib modules:
+INFO:     > rcore:..... loaded (mandatory)
+INFO:     > rlgl:...... loaded (mandatory)
+ rooms=7 conneINFO:     > rshapes:... loaded (optional)
+ctions=6 INFO:     > rtextures:. loaded (optional)
+componINFO:     > rtext:..... loaded (optional)
+INFO:     > rmodels:... loaded (optional)
+INFO:     > raudio:.... loaded (optional)
+ents=7 INFO: DISPLAY: Trying to enable MSAA x4
+objects=84 build=6.331 ms ingest=0.008 ms geom=0.004 ms material=241.834 ms object_build=21.359 ms object_ingest=0.003 ms host_bytes=4168 loader=46595 heap=35168 gc=2
+INFO: DISPLAY: Device initialized successfully
+INFO:     > Display size: 1920 x 1200
+INFO:     > Screen size:  1280 x 720
+INFO:     > Render size:  1280 x 720
+INFO:     > Viewport offsets: 0, 0
+INFO: GLAD: OpenGL extensions loaded successfully
+INFO: GL: Supported extensions count: 296
+INFO: GL: OpenGL device information:
+INFO:     > Vendor:   ATI Technologies Inc.
+INFO:     > Renderer: AMD Radeon(TM) Graphics
+INFO:     > Version:  3.3.0 Core Profile Context 25.10.32.04.251216
+INFO:     > GLSL:     4.60
+INFO: GL: VAO extension detected, VAO functions loaded successfully
+INFO: GL: NPOT textures extension detected, full NPOT textures supported
+INFO: GL: DXT compressed textures supported
+INFO: GL: ETC2/EAC compressed textures supported
+INFO: PLATFORM: DESKTOP (GLFW - Win32): Initialized successfully
+INFO: TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 1] Default texture loaded successfully
+INFO: SHADER: [ID 1] Vertex shader compiled successfully
+INFO: SHADER: [ID 2] Fragment shader compiled successfully
+INFO: SHADER: [ID 3] Program shader loaded successfully
+INFO: SHADER: [ID 3] Default shader loaded successfully
+INFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+INFO: RLGL: Default OpenGL state initialized successfully
+INFO: TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Default font loaded successfully (224 glyphs)
+INFO: SYSTEM: Working Directory: D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes
+INFO: TEXTURE: [ID 3] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 3] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 4] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 4] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 5] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 5] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 6] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 6] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 7] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 7] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 8] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 8] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 9] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 9] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 10] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 10] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 11] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 11] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 12] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 12] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 13] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 13] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 14] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 14] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 15] Texture loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 15] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 16] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 16] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 17] Texture loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 17] Mipmaps generated automatically, total: 7
+INFO: TEXTURE: [ID 18] Texture loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 18] Mipmaps generated automatically, total: 7
+INFO: TEXTURE: [ID 19] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 19] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 20] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 20] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 21] Texture loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 21] Mipmaps generated automatically, total: 7
+INFO: TEXTURE: [ID 22] Texture loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 22] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 23] Texture loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 23] Mipmaps generated automatically, total: 6
+INFO: TEXTURE: [ID 24] Texture loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 24] Mipmaps generated automatically, total: 7
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+WARNING: VAO: [ID 2] Trying to re-load an already loaded mesh
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb] File loaded successfully
+INFO: MODEL: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 1
+INFO:     > Materials count: 1 (+1 default)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/Textures/colormap.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
+INFO: TEXTURE: [ID 25] Texture loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+IMPORTED_MODEL path=D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=4.299 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
+WORLD_START arch=D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root\experiments\glon-gcs13-lighting-probes\specs\spaceship-gcs13.glon rooms=7 connections=6 components=7 objects=84 object_types=19 build=6.331 ingest=0.008 geom=0.004 material=241.834 object_build=21.359 object_ingest=0.003 total=1136.409 host_bytes=4168 texture_bytes=3310344 imported_texture_bytes=1048580 imported_load=4.299 loader=46595 heap=35168 gc=2
+INFO: TIMER: Target time per frame: 16.667 milliseconds

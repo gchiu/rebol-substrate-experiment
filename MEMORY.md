@@ -1799,3 +1799,15 @@ FPS (host noise). Windows no-arg launcher final 341.433 ms (observed 341–597 m
 Windows frames captured. Phase B2 deferred; lighting-probe proposal not
 implemented and awaiting approval. See `GLON-ARCHITECTURE-MEMORY.md` section 29.
 
+
+## GCS-13 startup-generated lighting experiment (2026-11-20, experimental)
+
+Created separate worktree/branch from GCS-12 `475612a` and implemented a
+Glon-configured 16x12x6 probe field in the cargo room. The host traces room and
+object AABBs, stores 5 B/probe, interpolates trilinearly in existing per-vertex
+lighting, and supports full/only/off modes. Measured 1,152 probes (1,040 valid),
+16,640 actual rays, 10,352 B retained CPU, 0 GPU, 7,992 B temporary workspace,
+deterministic hash `76a6738244298675`; Windows no-arg launcher 716.013 ms latest.
+Combined lighting is only 1.4–4.2 levels from accepted GCS-12 and does not meet
+the central visual acceptance criterion. Retain GCS-12; GCS-13 is an
+experimental negative result. No push, merge, tag or deployment.

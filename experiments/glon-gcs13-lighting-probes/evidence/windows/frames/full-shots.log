@@ -1,0 +1,262 @@
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-bulkhead.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-floor.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-door.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-vent.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-control.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-machinery.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-rack.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-container.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-hazard.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-indicator.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs13-lighting-probes/assets/quod/quod-lightstrip.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+WORLD_START arch=D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root\ePROBE stats avg=65.59,60.35,45.20 max=102,94,69 ao=174.0 min=17 max=255
+PROBE ready mode=1 room=5 lattice=16x12x6 probes=1152 valid=1040 spacing=0.637,0.415,1.912 boxes=26 rays=16640 hits=16640 box_tests=1900957 bounces=4 bake_ms=82.950 retained_cpu=10344 retained_gpu=0 temp_bytes=7992 hash=76a6738244298675
+INFO: Initializing raylib 5.5
+xperimentsINFO: Platform backend: DESKTOP (GLFW)
+INFO: Supported raylib modules:
+INFO:     > rcore:..... loaded (mandatory)
+INFO:     > rlgl:...... loaded (mandatory)
+INFO:     > rshapes:... loaded (optional)
+INFO:     > rtextures:. loaded (optional)
+INFO:     > rtext:..... loaded (optional)
+INFO:     > rmodels:... loaded (optional)
+INFO:     > raudio:.... loaded (optional)
+\glon-gcs13-lighting-probes\specs\spaceship-gcs13.glon rooms=7 connections=6 components=7 objects=84 build=12.018 ms ingest=0.043 ms geom=0.004 ms material=63INFO: DISPLAY: Trying to enable MSAA x4
+9.516 ms object_build=48.313 ms object_ingest=0.004 ms host_bytes=4168 loader=46595 heap=35168 gc=2
+INFO: DISPLAY: Device initialized successfully
+INFO:     > Display size: 1920 x 1200
+INFO:     > Screen size:  1280 x 720
+INFO:     > Render size:  1280 x 720
+INFO:     > Viewport offsets: 0, 0
+INFO: GLAD: OpenGL extensions loaded successfully
+INFO: GL: Supported extensions count: 296
+INFO: GL: OpenGL device information:
+INFO:     > Vendor:   ATI Technologies Inc.
+INFO:     > Renderer: AMD Radeon(TM) Graphics
+INFO:     > Version:  3.3.0 Core Profile Context 25.10.32.04.251216
+INFO:     > GLSL:     4.60
+INFO: GL: VAO extension detected, VAO functions loaded successfully
+INFO: GL: NPOT textures extension detected, full NPOT textures supported
+INFO: GL: DXT compressed textures supported
+INFO: GL: ETC2/EAC compressed textures supported
+INFO: PLATFORM: DESKTOP (GLFW - Win32): Initialized successfully
+INFO: TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 1] Default texture loaded successfully
+INFO: SHADER: [ID 1] Vertex shader compiled successfully
+INFO: SHADER: [ID 2] Fragment shader compiled successfully
+INFO: SHADER: [ID 3] Program shader loaded successfully
+INFO: SHADER: [ID 3] Default shader loaded successfully
+INFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+INFO: RLGL: Default OpenGL state initialized successfully
+INFO: TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Default font loaded successfully (224 glyphs)
+INFO: SYSTEM: Working Directory: D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full
+INFO: TEXTURE: [ID 3] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 3] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 4] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 4] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 5] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 5] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 6] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 6] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 7] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 7] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 8] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 8] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 9] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 9] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 10] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 10] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 11] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 11] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 12] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 12] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 13] Texture loaded successfully (256x256 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 13] Mipmaps generated automatically, total: 9
+INFO: TEXTURE: [ID 14] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 14] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 15] Texture loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 15] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 16] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 16] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 17] Texture loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 17] Mipmaps generated automatically, total: 7
+INFO: TEXTURE: [ID 18] Texture loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 18] Mipmaps generated automatically, total: 7
+INFO: TEXTURE: [ID 19] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 19] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 20] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 20] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 21] Texture loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 21] Mipmaps generated automatically, total: 7
+INFO: TEXTURE: [ID 22] Texture loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 22] Mipmaps generated automatically, total: 8
+INFO: TEXTURE: [ID 23] Texture loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 23] Mipmaps generated automatically, total: 6
+INFO: TEXTURE: [ID 24] Texture loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 24] Mipmaps generated automatically, total: 7
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+WARNING: VAO: [ID 2] Trying to re-load an already loaded mesh
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb] File loaded successfully
+INFO: MODEL: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 1
+INFO:     > Materials count: 1 (+1 default)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/Textures/colormap.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
+INFO: TEXTURE: [ID 25] Texture loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+IMPORTED_MODEL path=D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=7.915 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
+INFO: TIMER: Target time per frame: 16.667 milliseconds
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/00-bridge.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/00-bridge.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/00-bridge.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/01-bridge-corner.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/01-bridge-corner.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/01-bridge-corner.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/02-medical.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/02-medical.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/02-medical.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/03-laboratory.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/03-laboratory.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/03-laboratory.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/04-engineering.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/04-engineering.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/04-engineering.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/05-crew.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/05-crew.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/05-crew.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/06-access-panel.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/06-access-panel.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/06-access-panel.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/07-ceiling.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/07-ceiling.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/07-ceiling.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/08-floor.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/08-floor.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/08-floor.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/09-portal.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/09-portal.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/09-portal.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/10-console.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/10-console.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/10-console.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/11-bridge-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/11-bridge-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/11-bridge-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/12-medical-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/12-medical-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/12-medical-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/13-laboratory-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/13-laboratory-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/13-laboratory-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/14-storage-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/14-storage-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/14-storage-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/15-cargo-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/15-cargo-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/15-cargo-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/22-cargo-structure.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/22-cargo-structure.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/22-cargo-structure.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/23-cargo-machinery.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/23-cargo-machinery.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/23-cargo-machinery.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/24-cargo-crates.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/24-cargo-crates.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/24-cargo-crates.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/25-cargo-equipment.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/25-cargo-equipment.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/25-cargo-equipment.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/26-cargo-transition.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/26-cargo-transition.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/26-cargo-transition.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/27-cargo-ceiling.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/27-cargo-ceiling.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/27-cargo-ceiling.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/28-cargo-hazard.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/28-cargo-hazard.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/28-cargo-hazard.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/29-cargo-bulkhead.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/29-cargo-bulkhead.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/29-cargo-bulkhead.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/30-cargo-service.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/30-cargo-service.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/30-cargo-service.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/31-cargo-racks.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/31-cargo-racks.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/31-cargo-racks.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/32-cargo-indicator.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/32-cargo-indicator.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/32-cargo-indicator.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/33-cargo-floor.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/33-cargo-floor.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/33-cargo-floor.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/34-simple-cabinet.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/34-simple-cabinet.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/34-simple-cabinet.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/35-simple-machinery.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/35-simple-machinery.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/35-simple-machinery.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/36-simple-console.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/36-simple-console.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/36-simple-console.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/16-crew-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/16-crew-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/16-crew-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/17-engineering-objects.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/17-engineering-objects.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/17-engineering-objects.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/18-screen-close.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/18-screen-close.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/18-screen-close.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/19-machinery-close.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/19-machinery-close.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/19-machinery-close.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/20-bed.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/20-bed.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/20-bed.png] Screenshot taken successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/21-imported-console.png] File saved successfully
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/21-imported-console.png] Image exported successfully
+INFO: SYSTEM: [D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full/21-imported-console.png] Screenshot taken successfully
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: TEXTURE: [ID 3] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 4] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 5] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 6] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 7] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 8] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 9] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 10] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 11] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 12] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 13] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 14] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 15] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 16] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 17] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 18] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 19] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 20] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 21] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 22] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 23] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 24] Unloaded texture data from VRAM (GPU)
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)
+INFO: SHADER: [ID 3] Default shader unloaded successfully
+INFO: TEXTURE: [ID 1] Default texture unloaded successfully
+INFO: Window closed successfully
+WORLD shots written to D:\repos\glon-worktrees\glon-gcs13-lighting-probes\experiments\glon-gcs13-lighting-probes\dist\windows\bay\evidence\comparison\windows\full

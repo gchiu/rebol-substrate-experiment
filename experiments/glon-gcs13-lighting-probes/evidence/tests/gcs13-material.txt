@@ -1,0 +1,68 @@
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-bulkhead.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-floor.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-door.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-vent.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-control.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-machinery.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-rack.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-container.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-hazard.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-indicator.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-lightstrip.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+MATERIAL scenes/cargo-gcs13.gcs materials=22 cache=0 hits=0 misses=0
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-bulkhead.png dimensions=128x128 format=7 bytes=65536 alpha_min=254 alpha_max=254
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-floor.png dimensions=192x128 format=7 bytes=98304 alpha_min=254 alpha_max=254
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-door.png dimensions=128x128 format=7 bytes=65536 alpha_min=254 alpha_max=255
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-vent.png dimensions=64x64 format=7 bytes=16384 alpha_min=254 alpha_max=254
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-control.png dimensions=64x64 format=7 bytes=16384 alpha_min=254 alpha_max=255
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-machinery.png dimensions=128x128 format=7 bytes=65536 alpha_min=254 alpha_max=255
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-rack.png dimensions=128x128 format=7 bytes=65536 alpha_min=254 alpha_max=255
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-container.png dimensions=64x64 format=7 bytes=16384 alpha_min=254 alpha_max=254
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-hazard.png dimensions=14x128 format=7 bytes=7168 alpha_min=254 alpha_max=254
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-indicator.png dimensions=31x49 format=7 bytes=6076 alpha_min=0 alpha_max=255
+MATERIAL image path=/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-lightstrip.png dimensions=11x89 format=7 bytes=3916 alpha_min=254 alpha_max=255
+MATERIAL images=11 image_cpu_bytes=426760
+MATERIAL emissive=3 missing_textures=0
+MATERIAL UV id=11 rx=0.800 ry=0.800 ox=0.100 oy=0.100 emissive=0.000 tint=238,238,234
+MATERIAL UV id=12 rx=3.200 ry=2.133 ox=0.000 oy=0.000 emissive=0.000 tint=242,244,246
+MATERIAL UV id=14 rx=1.400 ry=1.400 ox=0.050 oy=0.050 emissive=0.000 tint=134,140,148
+MATERIAL UV id=15 rx=1.000 ry=1.000 ox=0.000 oy=0.000 emissive=1.000 tint=255,255,255
+MATERIAL UV id=20 rx=1.000 ry=1.000 ox=0.000 oy=0.000 emissive=1.000 tint=255,255,255
+MATERIAL UV id=21 rx=1.000 ry=1.000 ox=0.000 oy=0.000 emissive=1.000 tint=255,255,255
+MATERIAL cpu_bytes=426760 gpu_estimate=426760 prepare_ms=485.664 generation_ms=0.000
+MATERIAL graph_cache=0 graph_hits=0 graph_misses=0 graph_prepare_ms=0.002 graph_generation_ms=0.000
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-bulkhead.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-floor.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-door.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-vent.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-control.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-machinery.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-rack.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-container.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-hazard.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-indicator.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gcs13-lighting-probes/experiments/glon-gcs13-lighting-probes/assets/quod/quod-lightstrip.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+MATERIAL repeated_hash=identical hits=0 misses=0 graph_hits=0 graph_misses=0
+MATERIAL PASSED
