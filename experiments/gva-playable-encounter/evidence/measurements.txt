@@ -8,8 +8,8 @@ Windows host: native packaged PE32+ x86-64, 1280x720, MSAA 4x
 LINUX
 startup_total_ms=1783.461
 render_bench_n=180 avg_ms=29.728 fps=33.6
-glon_tick_ns_avg=325416.2 (tick + status block)
-collision_ns_avg=34.5
+glon_tick_ns_avg=325416-589372 observed (tick + status block)
+collision_ns_avg=34.5-46.5
 loader_cells=48308 -> 48308 over 10000 ticks
 managed_heap_high_cells=35168
 architecture_host_bytes=4168
@@ -17,10 +17,10 @@ object_host_bytes=3360
 object_count=84 object_types=19 boxes=1797 triangles=22016
 
 WINDOWS
-noarg_launcher_startup_ms=1175.966 latest cold (observed 656.917-1175.966)
+noarg_launcher_startup_ms=970.603 latest (observed 656.917-1175.966)
 render_bench_n=180 avg_ms=17.447 fps=57.3
-glon_tick_ns_avg=453235.5 (tick + status block)
-collision_ns_avg=41.5
+glon_tick_ns_avg=377954-453236 observed (tick + status block)
+collision_ns_avg=41.5-47.3
 loader_cells=48308 -> 48308 over 10000 ticks
 managed_heap_high_cells=35168
 

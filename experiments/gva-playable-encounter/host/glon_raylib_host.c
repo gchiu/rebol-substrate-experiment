@@ -6734,7 +6734,7 @@ static int gva_interactive(const char *arch) {
            world_total_ms, gva_status[0], gva_status[1], (int)gva_spawn_alien.x, (int)gva_spawn_alien.z, gva_status[6]);
     SetTargetFPS(60);
     DisableCursor();
-    int prev_ammo = gva_status[1], prev_health = gva_status[0], prev_alien = gva_status[4], prev_state = gva_status[5], prev_result = gva_status[6];
+    int prev_ammo = gva_status[1], prev_health = gva_status[0], prev_alien = gva_status[4], prev_state = gva_status[5], prev_result = gva_status[6], prev_switch = gva_status[7];
     const char *bench_env = getenv("GVA_BENCH");
     int bench_frames = bench_env ? atoi(bench_env) : 0;
     int bench_n = 0; int64_t bench_sum = 0;
@@ -6754,12 +6754,14 @@ static int gva_interactive(const char *arch) {
             if (gva_status[4] < prev_alien && (gva_snd_impact.frameCount > 0)) PlaySound(gva_snd_impact);
             if (gva_status[0] < prev_health && (gva_snd_thud.frameCount > 0)) PlaySound(gva_snd_thud);
             if (gva_status[10] && (gva_snd_shriek.frameCount > 0)) PlaySound(gva_snd_shriek);
+            if (gva_status[5] == 1 && (prev_state == 0 || prev_state == 6) && (gva_snd_shriek.frameCount > 0)) PlaySound(gva_snd_shriek);
             if (gva_status[5] == 2 && prev_state != 2 && (gva_snd_shriek.frameCount > 0)) PlaySound(gva_snd_shriek);
             if (gva_status[6] == 1 && prev_result != 1 && (gva_snd_shriek.frameCount > 0)) PlaySound(gva_snd_shriek);
+            if (gva_status[7] != prev_switch && (gva_snd_thud.frameCount > 0)) PlaySound(gva_snd_thud);
         }
         gva_prev_ammo = prev_ammo;
         prev_ammo = gva_status[1]; prev_health = gva_status[0]; prev_alien = gva_status[4];
-        prev_state = gva_status[5]; prev_result = gva_status[6];
+        prev_state = gva_status[5]; prev_result = gva_status[6]; prev_switch = gva_status[7];
         BeginDrawing();
         ClearBackground((Color){10, 14, 18, 255});
         Camera3D c = camera_from_player(1280.0f / 720.0f);

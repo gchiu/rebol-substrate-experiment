@@ -53,14 +53,14 @@ restored component-capacity claim.
 Linux WSLg/X11, 1280x720, MSAA 4x:
 - startup 1.783 s including material/imported-object preparation;
 - 180 stationary GVA frames: 29.728 ms average / 33.6 FPS;
-- Glon tick including status read: 325,416 ns average;
-- collision query: 34.5 ns average.
+- Glon tick including status read: 325,416-589,372 ns observed;
+- collision query: 34.5-46.5 ns observed.
 
 Packaged native Windows:
-- no-argument launcher startup 739.018 ms warm / 1,175.966 ms latest cold (observed 657-1,176 ms);
+- no-argument launcher startup 739.018 ms warm / 970.603 ms latest (observed 657-1,176 ms, including cold start);
 - 180 stationary GVA frames: 17.447 ms average / 57.3 FPS;
-- Glon tick including status read: 453,236 ns average;
-- collision query: 41.5 ns average.
+- Glon tick including status read: 377,954-453,236 ns observed;
+- collision query: 41.5-47.3 ns observed.
 
 Resources: 4 alien frames (130,211 B), pulse-rifle image (315,109 B), four audio
 clips (424,302 B), 11 QUOD PNGs (96,237 B). Retained architectural host data
