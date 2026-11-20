@@ -58,10 +58,12 @@ their source art:
 - `assets/weapons/pulse-rifle-hands.png` and its README: owner-supplied
   GLON AVP pulse-rifle reference/conversion; hand-masked 768x406 transparent
   crop. See `assets/weapons/README.md`.
-- `assets/alien/frames/{idle,walk1,walk2,attack}.png` and the alien README:
-  crops from the owner-supplied alien animation reference, normalized to
-  192x144 RGBA by the AVP pipeline. See `assets/alien/README.md` and
-  `REFERENCE-README.md`.
+- `assets/alien/frames/{idle,walk1,walk2,attack}.png` (legacy fallback) and
+  `assets/alien/directional/{idle,front1,front2,threeq,side,rear,attack}.png`:
+  crops from the owner-supplied alien animation reference, normalized by the
+  AVP pipeline. Directional provenance and source-sheet caveats are in
+  `assets/alien/directional/README.md`; the legacy frames remain in
+  `assets/alien/README.md` and `REFERENCE-README.md`.
 - `assets/audio/sfx/{rifle_shot,cargo_impact,alien_shriek,wall_thud,door_open,door_close}.wav`:
   CC0 1.0 Freesound recordings listed in `assets/audio/sfx/SOURCE.txt`, with the
   conversions described there.

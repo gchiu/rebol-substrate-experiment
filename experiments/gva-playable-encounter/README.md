@@ -27,9 +27,10 @@ and the GVA spec/scene/actor/weapon/audio assets.
 1. Start on the bridge.
 2. The pulse rifle is on the bridge deck to the right of the central consoles.
    Stand near it and press `E` to acquire it.
-3. The bridge/laboratory door starts closed. Visible control panels are mounted
-   on the wall on both sides of the doorway. Approach a panel; `[E] OPEN DOOR`
-   appears at the bottom of the screen. Press `E`.
+3. The bridge/laboratory door starts closed. One visible control is mounted
+   directly on each side of the door jamb at chest height, with a red closed
+   indicator. Approach a panel; `[E] OPEN DOOR` appears at the bottom of the
+   screen. Press `E`.
 4. Go bridge -> laboratory -> cargo. The alien patrols the cargo bay. Panels
    on the laboratory side allow `[E] CLOSE DOOR` or reopening without trapping
    the player.
@@ -58,8 +59,8 @@ and an alien attack does 10 damage with a one-second cooldown.
 ## Reused capabilities and incompatibilities
 
 Reused from GLON vs ALIEN (`glon-avp-g6f2`, accepted G6f.2): the pulse-rifle
-image and behaviour vocabulary, alien idle/walk/attack frames and their
-provenance, CC0 rifle/impact/shriek/thud audio, Glon-owned hitscan/ammo/damage
+image and behaviour vocabulary, alien directional idle/front/three-quarter/
+side/rear/attack frames and their provenance, CC0 rifle/impact/shriek/thud audio, Glon-owned hitscan/ammo/damage
 patterns, and the detection/pursuit/attack concepts.
 
 The AVP SDL 320x200 span renderer, its Doom-style map and its SDL audio mixer
@@ -71,15 +72,18 @@ component state machine, so GVA adds one bridge/laboratory door and one bridge
 switch through the GVA Glon program; it does not restore the 180-door component
 capacity.
 
-The AVP alien pack has no validated hit/death frame. GVA reuses the idle/attack
-frames with tinting and scale reduction; this is recognisable feedback, not a
-fully authored death animation.
+The AVP alien pack has no validated hit/death frame. GVA reuses the directional
+idle/attack frames with tinting and scale reduction; this is recognisable
+feedback, not a fully authored death animation. The directional set has only
+one three-quarter, side and rear frame, so those directions have no walk cycle;
+only the frontal approach alternates two frames.
 
 ## Verification status
 
 Automated Linux and packaged Windows GVA tests pass: acquisition, miss/hit,
-ammo, alien victory, player death, restart, switch/door, loader stability and
-native ray/collision checks. Architecture, objects, materials, grid and frozen
+ammo, alien victory, player death, restart, jamb-mounted switch/door from both
+sides, pursuit heading, directional frame selection, muzzle anchor, loaders,
+HUD zero-ammo rendering and native ray/collision checks. Architecture, objects, materials, grid and frozen
 S1 regressions pass. Physical Windows gameplay acceptance by the project owner
 is still required. See `GVA-ENCOUNTER.md` and `evidence/`.
 

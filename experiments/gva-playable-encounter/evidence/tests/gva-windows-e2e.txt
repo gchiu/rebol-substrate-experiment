@@ -3,24 +3,24 @@ INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
 WINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
-ORLD_START arch=D:\repos\glon-worktrees\glon-gva-playable-encountINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-eINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
-r\expeINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-riments\INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
-gva-plaINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-yable-encoINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
-unter\dist\INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-windows\gva\gINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
-lon-root\INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-experimenINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
-ts\gva-plaINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-yable-encoINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
-unter\sINFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
-pecs\spacINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
-eship-quoINFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
-d.glon rooms=7 conINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
-nections=6 comINFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
-ponents=7 objects=84 build=5.508 ms ingest=0.009 ms geom=0.019 ms material=238.745 ms object_build=17.769 ms object_ingest=0.002 ms host_bytes=4168 loader=48516 heap=35168 gc=2
+ORLD_START arch=D:\repos\glon-worktrees\INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+gloINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
+n-gva-playablINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+eINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
+-encounter\eINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+xperINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
+imentsINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+\gva-playaINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
+ble-encINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+ounter\INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
+dist\winINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+dows\gva\gINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
+lon-root\exINFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+perimentINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
+s\gva-plINFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+ayable-eINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
+ncounterINFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+\specs\spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=6.574 ms ingest=0.007 ms geom=0.015 ms material=213.847 ms object_build=18.185 ms object_ingest=0.003 ms host_bytes=4168 loader=48516 heap=35168 gc=2
 GVA_E2E start pos=0.00,0.00 objective=0 health=100 ammo=24
 GVA_E2E PASS rifle acquisition
 GVA_E2E PASS contextual prompt clears at range
@@ -28,6 +28,7 @@ GVA_E2E PASS door opens from bridge panel
 GVA_E2E PASS through doorway into laboratory
 GVA_E2E PASS door operable from both sides
 GVA_E2E PASS alien detection
+GVA_E2E PASS pursuit faces player
 GVA_E2E PASS player death
 GVA_E2E PASS player-facing restart
 GVA_E2E PASS victory after player-facing route

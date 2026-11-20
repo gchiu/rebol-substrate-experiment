@@ -1815,6 +1815,22 @@ launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
 22,016 triangles preserved; Linux 33.6 FPS vs native Windows 57.3 FPS, startup
 739.018 ms warm / 970.603 ms latest (observed 657-1,176 ms) Windows. Physical gameplay acceptance pending. No push/merge/tag.
 
+## 11am.2 GVA physical gameplay corrections (2026-11-20)
+
+Second physical playtest found four remaining defects. Door controls are now
+one per approach side, derived from the door and mounted on the jamb inner edge
+at chest height (red closed/green open, exact prompts); the four wall-side
+panels are removed. Alien side-shuffling recurred because GVA used only four
+front/idle/walk/attack frames and a camera-facing billboard, without AVP's
+directional heading/frame selection. The host now tracks patrol/pursuit heading,
+faces the player in attack and selects front/three-quarter/side/rear/attack
+frames from the camera-relative bearing; Glon keeps actor authority. HUD moved
+to health bottom-left, large ammo bottom-right with red `00`, centred crosshair,
+upper objective and lower prompt. Muzzle flash uses explicit sprite anchor
+`(0.035,0.660)` transformed through the same scaled/recoiled weapon rectangle;
+the old screen coordinate is gone. Linux e2e/test and Windows package tests pass;
+physical acceptance pending. Directional art has no side/rear walk cycle.
+
 ## 11am. GVA door usability correction (2026-11-20)
 
 The first physical playtest found the bridge/laboratory door unusable: the old

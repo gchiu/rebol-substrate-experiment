@@ -1,4 +1,4 @@
-GVA door-usability correction measurements (2026-11-20, host-dependent)
+GVA physical-correction measurements (2026-11-20, host-dependent)
 
 Baseline: accepted GCS-12 475612a
 Worktree: glon-gva-playable-encounter
@@ -12,8 +12,8 @@ separation=7.62 m; interaction_radius=2.20 m
 Old switch had geometry but was not mounted beside the door; HUD only queried it, so no door prompt.
 
 NEW DOOR COMPONENT
-door_count=1; panel_count=4 (two lateral positions on each side of the doorway)
-panel_height=1.35 m; panel_radius=2.0 m
+door_count=1; panel_count=2 (one integrated control on each approach side)
+panel_mount=door jamb inner edge; panel_height=1.35 m; panel_radius=2.0 m
 panel_material_role=10 (QUOD control)
 panel_status=red closed / green open
 door_audio=door_open.wav + door_close.wav (existing CC0 assets)
@@ -21,36 +21,37 @@ door_blocked_query=player in aperture -> Glon keeps target open
 interaction_vocabulary=[E] PICK UP PULSE RIFLE / [E] OPEN DOOR / [E] CLOSE DOOR
 
 LINUX
-startup_total_ms=2270.696
-render_bench_n=180 avg_ms=37.491 fps=26.7
-glon_tick_ns_avg=511170.7 (tick + status block)
-collision_ns_avg=34.9
+startup_total_ms=2642.741 latest (observed 1.210-2.643 s)
+render_bench_n=180 avg_ms=29.004 fps=34.5
+glon_tick_ns_avg=650881.6 (tick + status block)
+collision_ns_avg=59.9
 loader_cells=48516 -> 48516 over 10000 ticks
 managed_heap_high_cells=35168
 architecture_host_bytes=4168
 object_count=84 object_types=19 boxes=1797 triangles=22016
 
 WINDOWS
-noarg_launcher_startup_ms=739.552 latest (observed 657-1176 across cold runs)
-render_bench_n=180 avg_ms=18.308 fps=54.6
-glon_tick_ns_avg=354109.9 (tick + status block)
-collision_ns_avg=57.8
+noarg_launcher_startup_ms=839.100 final package bench (observed 756-1025 across final runs)
+render_bench_n=180 avg_ms=19.232 fps=52.0
+glon_tick_ns_avg=340472.9 (tick + status block)
+collision_ns_avg=51.8
 loader_cells=48516 -> 48516 over 10000 ticks
 managed_heap_high_cells=35168
 
 RESOURCES
-alien_frames_bytes=130211
+alien_directional_frames_bytes=367512 (7 files; 2 runtime mirrors)
+alien_legacy_frames_bytes=130211 (fallback retained)
 weapon_image_bytes=315109
 audio_clips_bytes=724378 (rifle, impact, shriek, thud, door open, door close)
 quod_pngs_bytes=96237 (11 CC0 textures)
 glon_source_lines=195 bytes=6787
-host_lines=7856 (GCS-12 baseline 6887; +969)
+host_lines=8051 (GCS-12 baseline 6887)
 glon_actor_state_cells=27 (~216 B) plus small host interaction table
 
 SCENARIO
 player_spawn=bridge (0,0,1.7), yaw=0
 weapon_pickup=bridge (+4.6,-2.4), prompt radius 1.8
-door=bridge-laboratory connection, 2.6 m aperture, panels at wall sides
+door=bridge-laboratory connection, 2.6 m aperture, controls on jamb inner edges
 alien_spawn=cargo center (14,-15)
 alien_health=100 player_health=100 ammo=24
 rifle_damage=25 cooldown_ticks=8
@@ -63,13 +64,14 @@ start -> rifle prompt/acquire -> prompt clears -> bridge panel -> open door ->
 walk through -> lab-side close/reopen -> cargo -> alien detection -> player
 death -> restart -> repeat route -> victory -> restart.
 GVA_TEST PASSED: initial, acquisition, miss/ammo, hit/ammo, victory, restart,
-door/panel, player death, post-death restart, loader stable.
+door/panel, player death, post-death restart, directional frame selection,
+muzzle anchor at 960/1280/1920, loader stable. HUD zero-ammo capture shows red 00.
 ARCH_TEST PASS hash=db86ac0ebd0b1309 obj_hash=d6d1df77a3a10013
 OBJECT_TEST PASSED objects=84 types=19 coplanar=0
 MATERIAL PASSED repeated_hash=identical
 WORLD_TEST ALL PASS; FROZEN S1 PASS f90496c26dc45c7a387d8fc8639cd2781507d3d2
 
 VISUAL
-Linux: evidence/screens/gva-{start,bridge,door,panel,door-open,cargo,combat,win,lose}.png
-Windows packaged no-arg: evidence/windows/gva-win-{start,bridge,panel,door-open,cargo,combat,win,lose}.png
+Linux: evidence/screens/gva-{start,bridge,panel,panel-lab,door,door-open,fire,fire-960,fire-1920,empty,alien-front,alien-side,alien-rear,alien-pursuit,alien-turn,alien-attack,cargo,combat,win,lose}.png
+Windows packaged no-arg: evidence/windows/gva-win-{start,panel,panel-lab,door-open,fire,win,lose}.png
 No physical Windows gameplay acceptance claimed.

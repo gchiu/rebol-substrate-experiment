@@ -1,0 +1,2 @@
+ARCH_TEST D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root\experiments\gva-playable-encounter\specs\spaceship-quod.glon rooms=7 conns=6 comps=7 objects=84 route=3 hash=db86ac0ebd0b1309 repeat=db86ac0ebd0b1309 obj_hash=d6d1df77a3a10013 obj_repeat=d6d1df77a3a10013 host_bytes=4168 collision_nav=PASS
+ARCH_TEST D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root\experiments\gva-playable-encounter\specs\spaceship-quod.glon PASS

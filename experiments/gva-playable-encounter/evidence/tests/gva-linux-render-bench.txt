@@ -20,7 +20,7 @@ INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experimen
 INFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
-WORLD_START arch=specs/spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=9.574 ms ingest=0.003 ms geom=0.003 ms material=495.576 ms object_build=24.623 ms object_ingest=0.002 ms host_bytes=4168 loader=48516 heap=35168 gc=2
+WORLD_START arch=specs/spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=10.157 ms ingest=0.003 ms geom=0.001 ms material=324.365 ms object_build=34.265 ms object_ingest=0.002 ms host_bytes=4168 loader=48516 heap=35168 gc=2
 INFO: Initializing raylib 5.5
 INFO: Platform backend: DESKTOP (GLFW)
 INFO: Supported raylib modules:
@@ -116,22 +116,37 @@ INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experimen
 INFO: IMAGE: Data loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
 INFO: TEXTURE: [ID 25] Texture loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
 INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
-IMPORTED_MODEL path=/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=114.958 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/frames/idle.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (192x144 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 26] Texture loaded successfully (192x144 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/frames/walk1.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (192x144 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 27] Texture loaded successfully (192x144 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/frames/walk2.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (192x144 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 28] Texture loaded successfully (192x144 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/frames/attack.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (192x144 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 29] Texture loaded successfully (192x144 | R8G8B8A8 | 1 mipmaps)
+IMPORTED_MODEL path=/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=46.874 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/directional/idle.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (137x192 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 26] Texture loaded successfully (137x192 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/directional/front1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (140x227 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 27] Texture loaded successfully (140x227 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/directional/front2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (135x221 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 28] Texture loaded successfully (135x221 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/directional/threeq.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (221x218 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 29] Texture loaded successfully (221x218 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/directional/side.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (258x193 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 30] Texture loaded successfully (258x193 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/directional/rear.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (143x272 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 31] Texture loaded successfully (143x272 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/directional/attack.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (213x253 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 32] Texture loaded successfully (213x253 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/directional/threeq.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (221x218 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 33] Texture loaded successfully (221x218 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/alien/directional/side.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (258x193 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 34] Texture loaded successfully (258x193 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/weapons/pulse-rifle-hands.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (768x406 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 30] Texture loaded successfully (768x406 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 35] Texture loaded successfully (768x406 | R8G8B8A8 | 1 mipmaps)
 INFO: AUDIO: Device initialized successfully
 INFO:     > Backend:       miniaudio | PulseAudio
 INFO:     > Format:        32-bit IEEE Floating Point -> 16-bit Signed Integer
@@ -151,14 +166,19 @@ INFO: WAVE: Data loaded successfully (44100 Hz, 16 bit, 1 channels)
 INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/audio/sfx/door_close.wav] File loaded successfully
 INFO: WAVE: Data loaded successfully (44100 Hz, 16 bit, 1 channels)
 GVA assets textures=1 audio=1 weapon_pickup=4.60,-2.40 alien_spawn=14.00,-15.00
-GVA_START total=2270.696 player_health=100 ammo=24 alien=14,-15 result=0
+GVA_START total=2642.741 player_health=100 ammo=24 alien=14,-15 result=0
 INFO: TIMER: Target time per frame: 16.667 milliseconds
-GVA_BENCH frames=180 avg_ms=37.491 fps=26.7
+GVA_BENCH frames=180 avg_ms=29.004 fps=34.5
 INFO: TEXTURE: [ID 26] Unloaded texture data from VRAM (GPU)
 INFO: TEXTURE: [ID 27] Unloaded texture data from VRAM (GPU)
 INFO: TEXTURE: [ID 28] Unloaded texture data from VRAM (GPU)
 INFO: TEXTURE: [ID 29] Unloaded texture data from VRAM (GPU)
 INFO: TEXTURE: [ID 30] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 31] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 32] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 33] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 34] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 35] Unloaded texture data from VRAM (GPU)
 INFO: AUDIO: Device closed successfully
 INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
 INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM

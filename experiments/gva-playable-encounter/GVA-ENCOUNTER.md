@@ -63,12 +63,15 @@ type (`pickup`/`door`), id, position, normal axis/face, radius, and the same
 position used for both rendering and nearest-interaction selection. Door
 controls are derived from the door connection, not bridge coordinates:
 
-- one panel on each wall side of the doorway, at approximately `1.35 m` chest
-  height, and two lateral positions per side;
-- panel orientation follows the wall normal; the plate uses the QUOD control
-  material role (10), with a recessed button and red/green status lamp;
+- one panel on each approach side of the door, mounted on the inner edge of the
+  jamb at approximately `1.35 m` chest height; the bridge-side and
+  laboratory-side controls are separate, not four decorative panels;
+- panel orientation follows the door normal; the narrow plate uses the QUOD
+  control material role (10), with a recessed button and red/green status lamp;
 - red = closed/opening toward closed, green = open/opening;
-- the host renders and selects the nearest accessible component; Glon owns the
+- the host renders and selects the nearest accessible component; the
+  interaction approach point is derived from the door opening so the jamb
+  control remains reachable without walking into the frame; Glon owns the
   permitted action through `gva-door-toggle`. The old decorative GVA switch is
   not instantiated.
 
@@ -88,6 +91,45 @@ Prompts clear when the nearest component leaves range. Objectives are
 Glon-owned: `Locate and acquire the pulse rifle.` -> `Proceed to the cargo bay.`
 -> `Eliminate the alien.` Health/ammo/crosshair/victory/failure/restart remain.
 
+## Alien directional presentation
+
+The recurring side-shuffle was a presentation defect, not lateral movement:
+the GVA host had copied only four front/idle/attack images from AVP and always
+used a camera-facing billboard, so the walking pair could show a frontal pose
+while the alien moved sideways. AVP's directional selection and heading update
+were not carried into GVA.
+
+GVA now keeps an actor heading in the host, updated from the actual patrol/
+pursuit travel vector and pointed at the player in attack. The same heading is
+compared with the camera-to-alien bearing to select the existing directional
+set: `front1/front2`, `threeq`, `side` (mirrored for the opposite side),
+`rear`, `idle`, or `attack`. A pure selector is unit-tested for front, both
+sides, rear and attack. Glon still owns state, detection, attack timing and all
+movement decisions.
+
+Limitation: the supplied directional set has two frontal approach frames, but
+only one three-quarter, one side and one rear frame. Those directions therefore
+have no true walk cycle and the rear retreat is a static pose; the smallest
+practical correction is to generate matched side/rear walk pairs, not to speed
+up or conceal the existing frames.
+
+## HUD and muzzle-flash presentation
+
+HUD arrangement: health bottom left, ammunition bottom right with large
+numerals and a dark translucent backing, crosshair centred, objective in the
+unobtrusive upper centre, and contextual prompts lower centre. The weapon is
+drawn before the HUD and kept left of the ammunition block. Zero ammunition is
+shown as red `00`.
+
+The muzzle attachment is an explicit normalized point in the current
+`pulse-rifle-hands.png` sprite: `(0.035, 0.660)`, the visible left/front barrel
+exit. `gva_weapon_rect()` defines the same scaled/recoiled destination used to
+draw the weapon; `gva_muzzle_point()` transforms the attachment through that
+rectangle. The 80 ms flash therefore follows scale, recoil and window resize.
+The old `(0.78w, 0.58h)` screen coordinate was unrelated to the barrel.
+The attachment is tested at 960x600, 1280x720 and 1920x1080, and individual
+firing frames are captured at all three sizes.
+
 ## Player-facing complete verification
 
 `--gva-e2e` walks the player with the normal `try_move` collision path and uses
@@ -102,7 +144,8 @@ player position or door state directly. Linux and packaged Windows pass:
 5. walk through the doorway into the laboratory;
 6. operate the laboratory-side panel, close and reopen the door;
 7. navigate through the cargo portal into the cargo bay;
-8. detect the alien and enter the combat objective;
+8. detect the alien, enter the combat objective, and verify pursuit heading
+   faces the player;
 9. let the alien kill the player, then restart with R-equivalent input;
 10. repeat the route, fire four native hit queries, achieve victory;
 11. restart and verify door/switch/pickup initial state restored.
@@ -112,24 +155,25 @@ See `evidence/tests/gva-e2e.txt` and
 
 ## Measurements (host-dependent)
 
-Linux WSLg/X11, 1280x720, MSAA 4x:
-- startup 2.271 s including material/imported-object preparation;
-- 180 stationary GVA frames: 37.491 ms / 26.7 FPS;
-- Glon tick including status read: 511,171 ns observed;
-- collision query: 34.9 ns observed.
+Linux WSLg/X11, 1280x720, MSAA 4x after the four corrections:
+- startup 2.643 s latest (observed 1.210-2.643 s) including preparation;
+- 180 stationary GVA frames: 29.004 ms / 34.5 FPS;
+- Glon tick including status read: 650,882 ns observed;
+- collision query: 59.9 ns observed.
 
-Packaged native Windows:
-- no-argument launcher startup 739.552 ms latest (observed 657-1,176 ms);
-- 180 stationary GVA frames: 18.308 ms / 54.6 FPS;
-- Glon tick including status read: 354,110 ns observed;
-- collision query: 57.8 ns observed.
+Packaged native Windows final package:
+- no-argument launcher startup 839.100 ms bench (observed 756-1,025 ms);
+- 180 stationary GVA frames: 19.232 ms / 52.0 FPS;
+- Glon tick including status read: 340,473 ns observed;
+- collision query: 51.8 ns observed.
 
-Resources: 4 alien frames (130,211 B), pulse-rifle image (315,109 B), six audio
-clips (724,378 B), 11 QUOD PNGs (96,237 B). Retained architecture host data is
-4,168 B; Glon actor state is about 27 tagged cells (~216 B) plus a small host
-interaction table. Loader is 48,516 cells and stable over 10,000 ticks; heap
-high-water 35,168. Glon source 195 lines / 6,787 B; native host 7,856 lines vs
-the GCS-12 baseline 6,887.
+Resources: 7 directional alien frames (367,512 B; two runtime mirrored variants),
+legacy four-frame fallback still present (130,211 B), pulse-rifle image
+(315,109 B), six audio clips (724,378 B), 11 QUOD PNGs (96,237 B). Retained
+architecture host data is 4,168 B; Glon actor state is about 27 tagged cells
+(~216 B) plus a small host interaction table. Loader is 48,516 cells and stable
+over 10,000 ticks; heap high-water 35,168. Glon source 195 lines / 6,787 B;
+native host 8,051 lines vs the GCS-12 baseline 6,887.
 
 ## Verification
 
@@ -144,7 +188,10 @@ Automated:
 - patrol/collision query;
 - loader stability over 10,000 ticks;
 - architecture/object registration hashes, material test, 100-room grid and
-  frozen S1.
+  frozen S1;
+- directional frame selection and invariant muzzle anchor at three resolutions;
+- HUD zero-ammunition rendering and captured firing frames at 960x600,
+  1280x720 and 1920x1080.
 
 Actual Windows packaged launcher was run without arguments and captured the
 bridge/cargo and winning HUD frames. Physical movement, aiming, audio and
@@ -158,8 +205,8 @@ gameplay feel remain owner verification, not automated acceptance.
   targets; this is not a general navmesh or crowd system.
 - The host executes patrol/pursuit movement using collision; Glon owns states
   and combat outcomes.
-- Door/interaction is one reusable GVA door with four control panels; component
-  capacity remains one door, not 180.
+- Door/interaction is one reusable GVA door with two jamb-mounted controls (one
+  per approach side); component capacity remains one door, not 180.
 - Native audio playback is verified loaded and triggered; acoustic latency and
   mix are not physically measured.
 - Linux WSLg timing is substantially slower than native Windows and is not a

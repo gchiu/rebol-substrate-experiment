@@ -2509,6 +2509,46 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   evidence/`; e2e logs under `evidence/tests/`. Physical first-time-player
   acceptance remains pending. No push, merge, tag or deployment.
 
+## 32. GVA physical gameplay corrections [MEASURED; PHYSICAL PLAYTEST PENDING]
+
+- **Door controls:** the second physical test showed the wall-side panels were
+  not integrated with the doorway. GVA now derives one control per approach
+  side from the door connection and mounts each on the inner edge of the jamb at
+  `y=1.35`, with the plate/button/LED using the existing QUOD control surface.
+  The interaction approach point is derived from the door opening so the jamb
+  remains reachable; the old four decorative panels are removed. Door
+  animation, obstruction, collision, audio and Glon state are unchanged.
+- **Alien side-shuffle recurrence:** GVA had copied only AVP's four
+  front/idle/walk/attack images and always used a camera-facing billboard; it
+  did not carry forward AVP's directional heading/frame selection. The walking
+  pair could therefore show a frontal pose during lateral movement. GVA now
+  updates a host actor heading from the actual patrol/pursuit vector, faces the
+  player in attack, and selects the existing `front1/front2`, `threeq`, `side`
+  (runtime-mirrored), `rear`, `idle` or `attack` frame from the camera-relative
+  bearing. Glon retains state/detection/attack authority. The directional set
+  has only two frontal approach frames and one each three-quarter/side/rear;
+  side/rear/turn movement has no true walk cycle (rear is static). The smallest
+  practical correction is matched side/rear walk pairs, not faster playback.
+- **HUD:** health bottom left, large ammunition bottom right with dark backing
+  and red `00` at zero, crosshair centre, objective upper centre, prompt lower
+  centre. The weapon is drawn before HUD and left of the ammunition block.
+- **Muzzle flash:** explicit attachment `(0.035,0.660)` in the current
+  `pulse-rifle-hands.png`; `gva_weapon_rect()`/`gva_muzzle_point()` transform it
+  through the same scaled/recoiled rectangle as the weapon. 80 ms flash follows
+  recoil and resize; old `(0.78w,0.58h)` screen coordinate removed. Anchor is
+  invariant and tested at 960x600, 1280x720, 1920x1080; individual firing frames
+  captured at all three.
+- **Measured:** Linux startup 2.643 s latest; 180 frames 29.004 ms/34.5 FPS;
+  tick 650,882 ns; collision 59.9 ns. Final packaged Windows no-arg startup
+  839.100 ms bench; 180 frames 19.232 ms/52.0 FPS; tick 340,473 ns; collision
+  51.8 ns. Host 8,051
+  lines; Glon source 195 lines/6,787 B; loader 48,516 stable; heap 35,168.
+  Directional art is 367,512 B; legacy four-frame fallback retained.
+- **Verification:** Linux and Windows e2e pass jamb controls from both sides,
+  pursuit heading, death/restart/victory/restart; directional selection and
+  muzzle-anchor tests pass; arch/object/material/grid/frozen-S1 pass. Manual
+  first-time-player acceptance remains pending. No push/merge/tag/deploy.
+
 ## Sources
 
 **Normative and ground truth**
