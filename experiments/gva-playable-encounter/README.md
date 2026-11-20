@@ -4,6 +4,11 @@ Experimental gameplay worktree branched from accepted GCS-12 correction
 `475612a`. This is a separate worktree; GCS-12 and GCS-13 are preserved
 elsewhere. GCS-13 lighting probes are parked and are not part of this work.
 
+The experimental `gva-scuttlers-cocoons` branch is based on accepted GVA
+`572c52e` and adds two scuttlers, two cargo cocoons with spawned reserve
+scuttlers, multi-contact scanner blips and streamed AVP ambience. The accepted
+single-alien baseline remains `572c52e`.
+
 ## Run
 
 Linux:
@@ -31,7 +36,9 @@ and the GVA spec/scene/actor/weapon/audio assets.
    directly on each side of the door jamb at chest height, with a red closed
    indicator. Approach a panel; `[E] OPEN DOOR` appears at the bottom of the
    screen. Press `E`.
-4. Go bridge -> laboratory -> cargo. The alien patrols the cargo bay. Panels
+4. Go bridge -> laboratory -> cargo. The adult alien patrols the cargo bay,
+   accompanied by two independent scuttlers. Two cocoons can wake and hatch a
+   reserve scuttler; shoot a cocoon twice to destroy it before it spawns. Panels
    on the laboratory side allow `[E] CLOSE DOOR` or reopening without trapping
    the player.
 5. The alien detects by distance, facing/FOV and 3D line of sight; gunfire or

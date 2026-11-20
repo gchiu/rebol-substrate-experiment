@@ -77,3 +77,17 @@ VISUAL
 Linux: evidence/screens/gva-{start,bridge,panel,panel-lab,door,door-open,fire,fire-960,fire-1920,empty,alien-front,alien-side,alien-rear,alien-pursuit,alien-turn,alien-attack,cargo,combat,win,lose,scanner-combat,percept-visible,percept-closed,percept-fov,percept-gunfire,percept-damage,percept-lost,percept-scanner}.png
 Windows packaged no-arg: evidence/windows/gva-win-{start,panel,panel-lab,door-open,fire,win,lose,combat,percept-visible,percept-closed,percept-gunfire,percept-lost,percept-scanner}.png
 No physical Windows gameplay acceptance claimed.
+
+GVA-2 SCUTTLERS/COCOONS/MUSIC (multi-actor branch)
+linux_gva_test_tick_ns_avg=3297382.0 (5 Glon actor records + 2 cocoons)
+linux_render_bench_n=180 avg_ms=30.920 fps=32.3
+linux_startup_total_ms=2382.365
+windows_render_bench_n=180 avg_ms=18.896 fps=52.9
+windows_noarg_launcher_startup_ms=799.415 bench (actual capture 607.072)
+loader_cells=51572 (baseline 48980; +2592; established map unchanged)
+managed_heap_high_cells=35168 (unchanged)
+glon_source=489 lines / 16755 bytes (baseline 250 / 8734)
+host_source=9283 lines (baseline 8753)
+host_actor_state_bytes=84 each / 420 for 5 actors
+package_files=223 package_bytes=60079983
+exe_bytes=2215424

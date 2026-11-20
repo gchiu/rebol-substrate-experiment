@@ -2617,6 +2617,51 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   rules are preserved. No new artwork, rendering development, Android,
   architecture or frozen-S1 changes. No push/merge/tag/deploy.
 
+## 34. GVA-2 scuttlers, cocoons and streamed AVP music [EXPERIMENTAL; PHYSICAL PLAYTEST PENDING]
+
+- **Branch:** `gva-scuttlers-cocoons`, based on accepted GVA `572c52e`; the
+  single-alien baseline is preserved unchanged.
+- **Recovered AVP resources:** G6h/G6h.2 scuttler frames and tuning (64x32
+  directional, 50 health, 25 player damage per scuttler hit, speed 4 AVP
+  units/tick, 0.75 m lunge, six-tick visual/timing attack, dead frame); G6j/G6j.3
+  cocoon frames and lifecycle (dormant/alert/hatch/hatched/destroyed, 480 + 48
+  ticks, health 2, destructible, spawn); G6a ambience.
+- **Shared vocabulary:** one Glon actor table with five slots (adult, two active
+  scuttlers, two reserve actors) and one `actor-step`; per-actor health, state,
+  awareness, hit/attack timers, active state; two Glon cocoon records with
+  state/health/timer/link. Per-actor visible/heard/damaged/attack input flags and
+  cocoon near/damaged flags; done flags for investigation return. Glon owns
+  behaviour; the host owns positions, headings, 3D collision/LOS/path queries,
+  rendering, animation selection, scanner projection and audio.
+- **Encounter:** two scuttlers at different cargo positions, adult retained,
+  two cargo cocoons hatch reserve actors 3/4. Shared 18 m/120°/30 m perception,
+  room-graph pursuit, 3D LOS, hitscan and player collision. Scuttler lunge is
+  visual/timing only, matching recovered AVP; no player damage or scuttler sound
+  was invented. Death state 4/dead frame.
+- **Scanner/combat:** multi-contact AVP proximity HUD, 10.94 m, no LOS filter,
+  player-relative side/depth, dead-contact removal, adult and scuttler blips.
+  Hitscan selects nearest forward actor/cocoon AABB with 3D LOS; per-actor
+  volumes match visible dimensions; shared ammo/muzzle/hitmarker/impact.
+  Victory requires all hostile actors; objective has no room-entry condition;
+  restart restores actors/cocoons.
+- **Music:** recovered `ambient_loop.wav` (33 s, Freesound 873687, Tommaso
+  Motteran, CC BY 4.0), streamed by raylib `Music`, looped, mixed at 0.30 under
+  effects, paused/resumed by Glon `music-on`; no overlapping restart streams;
+  unloaded on exit. Attribution in `LICENSING-PROVENANCE.md` and
+  `licenses/CC-BY-4.0.txt`.
+- **Measured:** Linux 30.920 ms/32.3 FPS, tick 3,297,382 ns; Windows packaged
+  18.896 ms/52.9 FPS, launcher bench 868.672 ms (actual capture 607.072 ms).
+  Loader 51,572 cells (+2,592 over 48,980; map capacity unchanged); heap 35,168
+  unchanged; 5 x 84 B host actor records; Glon 489 lines/16,755 B; host 9,283
+  lines; package 60,079,983 B/223 files; exe 2,215,424 B.
+- **Verification:** Linux/Windows `--gva-test`, `--gva-multi-test`,
+  `--gva-e2e`, architecture/object/material/grid/frozen-S1 pass. Multi tests
+  cover initial actors, simultaneous scanner contacts, multi-hearing, scuttler
+  room pursuit, overlap hit selection, independent death, dead-contact removal,
+  cocoon activation/hatch/destruction, lunge timing, all-hostile victory and
+  restart. Physical acceptance pending. No new engine, weapon, Android,
+  architecture or frozen-S1 work; no push/merge/tag/deploy.
+
 ## Sources
 
 **Normative and ground truth**

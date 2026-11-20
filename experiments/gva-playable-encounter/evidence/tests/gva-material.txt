@@ -40,8 +40,8 @@ MATERIAL UV id=14 rx=1.400 ry=1.400 ox=0.050 oy=0.050 emissive=0.000 tint=134,14
 MATERIAL UV id=15 rx=1.000 ry=1.000 ox=0.000 oy=0.000 emissive=1.000 tint=255,255,255
 MATERIAL UV id=20 rx=1.000 ry=1.000 ox=0.000 oy=0.000 emissive=1.000 tint=255,255,255
 MATERIAL UV id=21 rx=1.000 ry=1.000 ox=0.000 oy=0.000 emissive=1.000 tint=255,255,255
-MATERIAL cpu_bytes=426760 gpu_estimate=426760 prepare_ms=424.342 generation_ms=0.000
-MATERIAL graph_cache=0 graph_hits=0 graph_misses=0 graph_prepare_ms=0.003 graph_generation_ms=0.000
+MATERIAL cpu_bytes=426760 gpu_estimate=426760 prepare_ms=366.893 generation_ms=0.000
+MATERIAL graph_cache=0 graph_hits=0 graph_misses=0 graph_prepare_ms=0.001 graph_generation_ms=0.000
 INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png] File loaded successfully

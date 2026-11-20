@@ -1815,6 +1815,32 @@ launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
 22,016 triangles preserved; Linux 33.6 FPS vs native Windows 57.3 FPS, startup
 739.018 ms warm / 970.603 ms latest (observed 657-1,176 ms) Windows. Physical gameplay acceptance pending. No push/merge/tag.
 
+## 12pm. GVA-2 experimental scuttlers, cocoons and ambient music (2026-11-21)
+
+- Branch `gva-scuttlers-cocoons` from accepted GVA `572c52e` preserves the
+  single-alien baseline. Recovered AVP G6h scuttler frames/tuning (health 50,
+  speed 4 AVP units/tick, 0.75 m lunge, visual/timing attack, dead frame) and
+  G6j/G6j.3 cocoon artwork/lifecycle (480+48 ticks, health 2, destructible,
+  spawn). No scuttler-specific sound asset existed; no replacement invented.
+- One shared Glon actor table has five slots (adult, two active scuttlers, two
+  reserve actors) with per-actor health/state/awareness/timers/active; two
+  cocoon records are Glon-owned. Host supplies positions/headings, 3D LOS,
+  room-graph pathing, collision, rendering, multi-contact scanner projection and
+  streamed audio. Two cargo cocoons hatch reserve actors; all actors use the
+  same perception, navigation, hitscan and scanner vocabulary.
+- Scanner draws every living contact within 10.94 m with AVP styling, no LOS
+  filter and independent side/depth; dead contacts disappear. Hitscan selects
+  the nearest forward actor/cocoon AABB and damages only it. Victory requires all
+  hostile actors; objective no longer depends on room entry; restart restores
+  all actors/cocoons.
+- Streamed recovered AVP ambience (`ambient_loop.wav`, CC BY 4.0) with looping,
+  mixing, Glon music policy, no overlapping restart stream and exit cleanup.
+- Verification: Linux/Windows `--gva-test`, `--gva-multi-test`, `--gva-e2e`,
+  architecture/object/material/grid/frozen-S1 PASS. Measured Linux 30.920 ms/
+  32.3 FPS, tick 3,297,382 ns; Windows 18.896 ms/52.9 FPS; loader 51,572;
+  heap 35,168; Glon 489 lines/16,755 B; host 9,283 lines; package
+  60,079,983 B. Physical acceptance pending; no push/merge/tag/deploy.
+
 ## 11am.4 GVA alien perception and AVP scanner (2026-11-20)
 
 Physical playtest reported detection only after entering the cargo bay.

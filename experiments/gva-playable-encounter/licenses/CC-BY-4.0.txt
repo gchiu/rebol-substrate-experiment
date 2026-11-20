@@ -1,0 +1,11 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Music used by this package:
+"Alien Spaceship Interior Ambience 04 Sci-Fi Engine Hum & Electronics"
+by Tommaso Motteran, Freesound sound 873687.
+https://freesound.org/people/TommasoMotteran/sounds/873687/
+Licence: https://creativecommons.org/licenses/by/4.0/
+
+The recording was converted from 24-bit stereo to 16-bit mono at 44.1 kHz
+for the Glon runtime; no other processing or regeneration was performed.
+Credit: Tommaso Motteran, CC BY 4.0. No endorsement is implied.

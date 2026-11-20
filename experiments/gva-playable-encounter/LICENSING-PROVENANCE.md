@@ -67,6 +67,17 @@ their source art:
 - `assets/audio/sfx/{rifle_shot,cargo_impact,alien_shriek,wall_thud,door_open,door_close}.wav`:
   CC0 1.0 Freesound recordings listed in `assets/audio/sfx/SOURCE.txt`, with the
   conversions described there.
+- `assets/scuttlers/*.png` and `scuttler_sheet.png`: the accepted AVP G6h
+  extracted frames and owner-supplied source sheet. The 64x32 RGBA frames are
+  used directly; provenance and extraction notes are in the AVP
+  `G6H-SCUTTLER-INVASION-REPORT.md` and `G6H2-SCUTTLER-WORLD-TRACKER-REPORT.md`.
+- `assets/cocoons/*.png`: the accepted AVP G6j/G6j.3 owner-supplied cocoon
+  artwork and extracted animation frames. See the AVP
+  `G6J3-COCOON-ANIMATION-ACCEPTANCE-REPORT.md`; the approved floor anchor and
+  accepted feet limitation are preserved.
+- `assets/audio/music/ambient_loop.wav`: Freesound 873687 by Tommaso Motteran,
+  CC BY 4.0. Full attribution and conversion notes are in
+  `assets/audio/music/SOURCE.txt` and `licenses/CC-BY-4.0.txt`.
 
 The 11 QUOD PNGs remain CC0 1.0 as described above. GVA adds no generated or
 third-party art beyond these reused conversions.

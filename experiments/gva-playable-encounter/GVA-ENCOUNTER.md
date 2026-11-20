@@ -1,5 +1,11 @@
 # GVA playable encounter
 
+> **Experimental GVA-2 branch:** `gva-scuttlers-cocoons`, based on the accepted
+> single-alien baseline `572c52e`. This branch adds two active scuttlers, two
+> destructible cargo cocoons with shared-actor spawning, multi-contact scanner
+> rendering and streamed AVP ambient music. The accepted single-alien baseline
+> remains `572c52e`; this branch is not merged or tagged.
+
 ## Baseline and scope
 
 - Branch/worktree: `gva-playable-encounter`, based on accepted GCS-12 rendering
@@ -13,10 +19,13 @@
 
 ## Actor and weapon vocabulary
 
-`gameplay.glon` is 182 lines / 6,389 bytes. It holds player health, ammo, weapon
-ownership, pickup visibility, alien health/state, attack/hit/fire timers,
-scenario result, switch and door position, and a small event flag block. State
-storage is approximately 27 tagged cells (about 216 bytes), plus the Glon source.
+Accepted baseline `572c52e`: `gameplay.glon` is 250 lines / 8,734 bytes with
+one adult actor. The experimental branch uses 489 lines / 16,755 bytes and a
+five-slot actor table (adult, two active scuttlers, two reserve actors) plus two
+cocoon records. It holds player health, ammo, weapon ownership, pickup
+visibility, per-actor health/state/awareness/hit/attack/active fields, cocoon
+state/health/timer/link, scenario result, switch and door position, music policy
+and event flag blocks.
 
 The rifle is semi-automatic with an eight-tick cooldown, 24 starting rounds, 25
 damage per hit and no reload. Firing consumes a round on a Glon `gva-fire` flag;
@@ -250,6 +259,36 @@ player position or door state directly. Linux and packaged Windows pass:
 See `evidence/tests/gva-e2e.txt` and
 `evidence/tests/gva-windows-e2e.txt`.
 
+## GVA-2 scuttlers, cocoons and music (experimental)
+
+Recovered from AVP G6h/G6j: 64x32 directional scuttler frames, 128x128 cocoon
+frames, health 50/damage 25/speed 4 AVP units per tick, 0.75 m lunge, eight-second
+cocoon alert and 48-tick hatch, two-hit destructible cocoons, and the 33-second
+Freesound ambience. GVA adaptation: floor-anchored billboards in true 3D,
+per-actor floor collision/AABBs, shared 18 m/120 degree/30 m perception, shared
+room-graph pursuit and shared hitscan. Two scuttlers start active; two cargo
+cocoons can spawn reserve actors 3/4.
+
+The recovered scuttler lunge was visual/timing only (no player damage), and no
+scuttler-specific sound asset was recovered; neither behaviour nor sound was
+invented. The scanner now draws every living actor contact independently within
+10.94 m, with AVP styling and no LOS filter. Victory requires all hostile actors,
+not room entry. Music is streamed through raylib and paused/resumed by Glon's
+`music-on` policy.
+
+GVA-2 verification: Linux/Windows `--gva-test`, `--gva-multi-test` and
+`--gva-e2e` pass; multi tests cover simultaneous scanner contacts, multi-actor
+hearing, scuttler pursuit through the graph, overlapping nearest-hit selection,
+independent death, dead-contact removal, cocoon activation/hatch/destruction,
+lunge timing, all-hostile victory and restart. Frozen S1, architecture, object,
+material and grid regressions pass.
+
+GVA-2 metrics: Linux 30.920 ms / 32.3 FPS, Glon tick 3,297,382 ns; Windows
+18.896 ms / 52.9 FPS, launcher bench 868.672 ms. Loader 51,572 cells (+2,592
+from 48,980), heap high-water 35,168 unchanged; 5 x 84 B host actor records;
+package 60,079,983 bytes / 223 files; executable 2,215,424 bytes. The memory map
+capacity was not enlarged.
+
 ## Measurements (host-dependent)
 
 Linux WSLg/X11, 1280x720, MSAA 4x with perception and scanner:
@@ -324,6 +363,11 @@ gameplay feel remain owner verification, not automated acceptance.
   mix are not physically measured.
 - Linux WSLg timing is substantially slower than native Windows and is not a
   cross-platform performance claim.
+- GVA-2: scuttler lunge remains visual/timing only, matching the recovered AVP
+  implementation; no scuttler-specific sound was recovered.
+- GVA-2: cocoons use the accepted AVP artwork; the accepted G6j.3 feet
+  limitation remains. Two cocoons/two reserve actors are an adaptation of the
+  G6j three-cocoon layout.
 - Physical Windows gameplay acceptance is pending.
 
 No push, merge, tag or deployment.
