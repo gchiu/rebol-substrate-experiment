@@ -1,0 +1,59 @@
+GVA measurements (2026-11-20, host-dependent)
+
+Baseline: GCS-12 accepted correction 475612a
+Worktree: glon-gva-playable-encounter
+Linux host: WSLg/X11, 1280x720, MSAA 4x, SetTargetFPS(60)
+Windows host: native packaged PE32+ x86-64, 1280x720, MSAA 4x
+
+LINUX
+startup_total_ms=1783.461
+render_bench_n=180 avg_ms=29.728 fps=33.6
+glon_tick_ns_avg=325416.2 (tick + status block)
+collision_ns_avg=34.5
+loader_cells=48308 -> 48308 over 10000 ticks
+managed_heap_high_cells=35168
+architecture_host_bytes=4168
+object_host_bytes=3360
+object_count=84 object_types=19 boxes=1797 triangles=22016
+
+WINDOWS
+noarg_launcher_startup_ms=739.018 (observed 656.917-865.178)
+render_bench_n=180 avg_ms=17.447 fps=57.3
+glon_tick_ns_avg=453235.5 (tick + status block)
+collision_ns_avg=41.5
+loader_cells=48308 -> 48308 over 10000 ticks
+managed_heap_high_cells=35168
+
+RESOURCES
+alien_frames_bytes=130211 (idle, walk1, walk2, attack; 192x144 RGBA)
+weapon_image_bytes=315109 (768x406 RGBA)
+audio_clips_bytes=424302 (rifle_shot, cargo_impact, alien_shriek, wall_thud; 44.1kHz mono WAV)
+quod_pngs_bytes=96237 (11 CC0 textures; decoded 426760)
+gva_actor_state_approx_bytes=216 (27 tagged cells)
+gva_glon_source_lines=182 bytes=6389
+
+SCENARIO
+player_spawn=bridge (0,0,1.7), yaw=0
+weapon_pickup=bridge (+4.6,-2.4)
+switch=bridge (-5,-2)
+door=bridge-laboratory connection, 2.6 m aperture
+alien_spawn=cargo center (14,-15)
+alien_health=100 player_health=100 ammo=24
+rifle_damage=25 cooldown_ticks=8
+alien_attack_damage=10 cooldown_ticks=60
+victory=4 rifle hits; failure=player health 0; restart=R
+
+AUTOMATED
+GVA_TEST PASSED Linux and packaged Windows:
+initial, acquisition, miss/ammo, hit/ammo, alien victory, restart, switch/door,
+player death, post-death restart, loader stable.
+ARCH_TEST PASS hash=db86ac0ebd0b1309 obj_hash=d6d1df77a3a10013
+OBJECT_TEST PASSED objects=84 types=19 coplanar=0
+MATERIAL PASSED repeated_hash=identical
+WORLD_TEST ALL PASS (10-room soak and 100-room grid)
+FROZEN S1 PASS f90496c26dc45c7a387d8fc8639cd2781507d3d2
+
+VISUAL
+Linux screenshots: bridge pickup/switch/cargo/combat/win/lose.
+Actual packaged Windows screenshots: cargo encounter and winning HUD.
+No physical gameplay acceptance claimed.

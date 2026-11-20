@@ -1799,3 +1799,19 @@ FPS (host noise). Windows no-arg launcher final 341.433 ms (observed 341–597 m
 Windows frames captured. Phase B2 deferred; lighting-probe proposal not
 implemented and awaiting approval. See `GLON-ARCHITECTURE-MEMORY.md` section 29.
 
+## 10am. GVA playable encounter (2026-11-20, `gva-playable-encounter`)
+
+Branched a separate gameplay worktree from accepted GCS-12 `475612a`; GCS-12
+remains accepted, GCS-13 is parked. Recovered the accepted G6f.2/AvP pulse rifle,
+alien idle/walk/attack frames, CC0 audio and Glon hitscan/damage vocabulary,
+then ported the gameplay vocabulary into the GCS-12 raylib host because the AVP
+SDL/span renderer and map were incompatible. Added a 182-line Glon gameplay
+program owning health, ammo, fire/damage, alien states (idle/patrol/pursuit/
+attack/hit/death), result, restart and one bridge door/switch. Native host
+provides collision, room-graph next-portal queries, ray/LOS, movement, sprites,
+audio and HUD. Four rifle hits win; alien attacks can kill; R restarts.
+Automated Linux and packaged Windows tests pass; actual Windows no-argument
+launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
+22,016 triangles preserved; Linux 24.6 FPS vs native Windows 58.7 FPS, startup
+801.658 ms Windows. Physical gameplay acceptance pending. No push/merge/tag.
+

@@ -1,0 +1,182 @@
+[
+;; GVA gameplay state. Glon owns actor state, weapon/ammo rules, damage,
+;; health, scenario result and the interactive switch/door. The native host
+;; supplies input edges and spatial query results; no gameplay rule lives in C.
+gva/player-health: 100
+gva/ammo: 24
+gva/has-weapon: 0
+gva/pickup-visible: 1
+gva/alien-health: 100
+gva/alien-state: 6
+gva/attack-timer: 0
+gva/hit-timer: 0
+gva/fire-cooldown: 0
+gva/result: 0
+gva/switch: 0
+gva/door-open: 0
+gva/door-target: 0
+gva/attack-event: 0
+gva/hit-event: 0
+gva/fire-event: 0
+gva/move-mode: 0
+
+;; flags: fire hit pickup switch near los attack restart
+gva/flags: [ 0 0 0 0 0 0 0 0 ]
+
+gva/bset: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
+
+gva/event-table: [
+    [ gva-fire 0 1 ]
+    [ gva-hit 1 1 ]
+    [ gva-pickup 2 1 ]
+    [ gva-switch 3 1 ]
+    [ gva-near 4 1 ]
+    [ gva-far 4 0 ]
+    [ gva-los 5 1 ]
+    [ gva-nolos 5 0 ]
+    [ gva-attack 6 1 ]
+    [ gva-noattack 6 0 ]
+    [ gva-restart 7 1 ]
+]
+
+gva/apply-event: func [] [
+    gva/row: select gva/event-table current-event
+    either = gva/row none [ none ] [
+        gva/bset gva/flags block-at gva/row 1 block-at gva/row 2
+    ]
+    gva/none
+]
+do-event: [ gva/apply-event ]
+
+gva/reset: does [
+    gva/player-health: 100
+    gva/ammo: 24
+    gva/has-weapon: 0
+    gva/pickup-visible: 1
+    gva/alien-health: 100
+    gva/alien-state: 6
+    gva/attack-timer: 0
+    gva/hit-timer: 0
+    gva/fire-cooldown: 0
+    gva/result: 0
+    gva/switch: 0
+    gva/door-open: 0
+    gva/door-target: 0
+    gva/attack-event: 0
+    gva/hit-event: 0
+    gva/fire-event: 0
+    gva/move-mode: 0
+    gva/bset gva/flags 0 0
+    gva/bset gva/flags 1 0
+    gva/bset gva/flags 2 0
+    gva/bset gva/flags 3 0
+    gva/bset gva/flags 4 0
+    gva/bset gva/flags 5 0
+    gva/bset gva/flags 6 0
+    gva/bset gva/flags 7 0
+]
+
+gva/tick: func [] [
+    gva/attack-event: 0
+    gva/hit-event: 0
+    gva/fire-event: 0
+    either = block-at gva/flags 7 1 [
+        gva/reset
+    ] [
+        either = gva/result 0 [
+            either = block-at gva/flags 2 1 [
+                either = gva/has-weapon 0 [
+                    gva/has-weapon: 1
+                    gva/pickup-visible: 0
+                ] [ none ]
+            ] [ none ]
+
+            either = block-at gva/flags 3 1 [
+                gva/switch: either = gva/switch 0 [ 1 ] [ 0 ]
+            ] [ none ]
+            gva/door-target: either = gva/switch 1 [ 64 ] [ 0 ]
+            either > gva/door-target gva/door-open [
+                gva/door-open: + gva/door-open 4
+                either > gva/door-open gva/door-target [ gva/door-open: gva/door-target ] [ none ]
+            ] [
+                either < gva/door-target gva/door-open [
+                    gva/door-open: - gva/door-open 4
+                    either < gva/door-open gva/door-target [ gva/door-open: gva/door-target ] [ none ]
+                ] [ none ]
+            ]
+
+            either > gva/fire-cooldown 0 [
+                gva/fire-cooldown: - gva/fire-cooldown 1
+            ] [ none ]
+            either = block-at gva/flags 0 1 [
+                either = gva/has-weapon 1 [
+                    either > gva/ammo 0 [
+                        either = gva/fire-cooldown 0 [
+                            gva/ammo: - gva/ammo 1
+                            gva/fire-cooldown: 8
+                            gva/fire-event: 1
+                            either = block-at gva/flags 1 1 [
+                                gva/alien-health: - gva/alien-health 25
+                                gva/hit-event: 1
+                                either < gva/alien-health 1 [
+                                    gva/alien-health: 0
+                                    gva/alien-state: 4
+                                    gva/result: 1
+                                ] [
+                                    gva/alien-state: 3
+                                    gva/hit-timer: 12
+                                ]
+                            ] [ none ]
+                        ] [ none ]
+                    ] [ none ]
+                ] [ none ]
+            ] [ none ]
+
+            either = gva/result 0 [
+                either < gva/player-health 1 [
+                    gva/result: 2
+                ] [
+                    either = gva/alien-state 4 [ gva/result: 1 ] [
+                        either = gva/alien-state 3 [
+                            either > gva/hit-timer 0 [ gva/hit-timer: - gva/hit-timer 1 ] [ none ]
+                            either = gva/hit-timer 0 [
+                                gva/alien-state: either = block-at gva/flags 4 1 [ 1 ] [ 6 ]
+                            ] [ none ]
+                        ] [
+                            either = block-at gva/flags 4 1 [
+                                either = block-at gva/flags 5 1 [
+                                    either = block-at gva/flags 6 1 [
+                                        gva/alien-state: 2
+                                        either > gva/attack-timer 0 [
+                                            gva/attack-timer: - gva/attack-timer 1
+                                        ] [
+                                            gva/attack-timer: 60
+                                            gva/player-health: - gva/player-health 10
+                                            gva/attack-event: 1
+                                            either < gva/player-health 1 [
+                                                gva/player-health: 0
+                                                gva/result: 2
+                                            ] [ none ]
+                                        ]
+                                    ] [ gva/alien-state: 1 ]
+                                ] [ gva/alien-state: 1 ]
+                            ] [
+                                either = gva/alien-state 1 [ gva/alien-state: 0 ] [ gva/alien-state: 6 ]
+                            ]
+                        ]
+                    ]
+                ]
+            ] [ none ]
+        ] [ none ]
+    ]
+    gva/move-mode: either = gva/alien-state 1 [ 1 ] [
+        either = gva/alien-state 6 [ 2 ] [ 0 ]
+    ]
+    gva/bset gva/flags 0 0
+    gva/bset gva/flags 1 0
+    gva/bset gva/flags 2 0
+    gva/bset gva/flags 3 0
+    gva/bset gva/flags 7 0
+]
+gva/none: []
+]
