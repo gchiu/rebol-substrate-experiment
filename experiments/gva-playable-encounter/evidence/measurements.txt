@@ -21,21 +21,21 @@ door_blocked_query=player in aperture -> Glon keeps target open
 interaction_vocabulary=[E] PICK UP PULSE RIFLE / [E] OPEN DOOR / [E] CLOSE DOOR
 
 LINUX
-startup_total_ms=1863.805 latest (observed 1.210-2.643 s)
-render_bench_n=180 avg_ms=33.341 fps=30.0
-glon_tick_ns_avg=357986.9 (tick + status block)
-collision_ns_avg=41.9
-loader_cells=48516 -> 48516 over 10000 ticks
+startup_total_ms=1203.723 latest (observed 1.210-4.240 s)
+render_bench_n=180 avg_ms=29.617 fps=33.8
+glon_tick_ns_avg=614742.1 (tick + status block)
+collision_ns_avg=25.4
+loader_cells=48980 -> 48980 over 10000 ticks
 managed_heap_high_cells=35168
 architecture_host_bytes=4168
 object_count=84 object_types=19 boxes=1797 triangles=22016
 
 WINDOWS
-noarg_launcher_startup_ms=581.728 final package bench (observed 581-1025 across final runs)
-render_bench_n=180 avg_ms=16.844 fps=59.4
-glon_tick_ns_avg=325962.0 (tick + status block)
-collision_ns_avg=54.0
-loader_cells=48516 -> 48516 over 10000 ticks
+noarg_launcher_startup_ms=690.129 final package bench (observed 581-1491 across final runs)
+render_bench_n=180 avg_ms=16.945 fps=59.0
+glon_tick_ns_avg=402794.0 (tick + status block)
+collision_ns_avg=30.8
+loader_cells=48980 -> 48980 over 10000 ticks
 managed_heap_high_cells=35168
 
 RESOURCES
@@ -44,9 +44,9 @@ alien_legacy_frames_bytes=130211 (fallback retained)
 weapon_image_bytes=315109
 audio_clips_bytes=724378 (rifle, impact, shriek, thud, door open, door close)
 quod_pngs_bytes=96237 (11 CC0 textures)
-glon_source_lines=195 bytes=6787
-host_lines=8051 (GCS-12 baseline 6887)
-glon_actor_state_cells=27 (~216 B) plus small host interaction table
+glon_source_lines=250 bytes=8750
+host_lines=8751 (GCS-12 baseline 6887)
+glon_actor_state_cells=35 (~280 B) plus small host interaction table
 
 SCENARIO
 player_spawn=bridge (0,0,1.7), yaw=0
@@ -64,14 +64,16 @@ start -> rifle prompt/acquire -> prompt clears -> bridge panel -> open door ->
 walk through -> lab-side close/reopen -> cargo -> alien detection -> player
 death -> restart -> repeat route -> victory -> restart.
 GVA_TEST PASSED: initial, acquisition, miss/ammo, hit/ammo, victory, restart,
-door/panel, player death, post-death restart, directional frame selection,
-muzzle anchor at 960/1280/1920, loader stable. HUD zero-ammo capture shows red 00.
+door/panel, player death, post-death restart, perception (open door, closed
+door, FOV, gunfire, damage, last known, loss/recovery), pursuit through a
+doorway, proximity scanner, directional frame selection, muzzle anchor at
+960/1280/1920, loader stable. HUD zero-ammo capture shows red 00.
 ARCH_TEST PASS hash=db86ac0ebd0b1309 obj_hash=d6d1df77a3a10013
 OBJECT_TEST PASSED objects=84 types=19 coplanar=0
 MATERIAL PASSED repeated_hash=identical
 WORLD_TEST ALL PASS; FROZEN S1 PASS f90496c26dc45c7a387d8fc8639cd2781507d3d2
 
 VISUAL
-Linux: evidence/screens/gva-{start,bridge,panel,panel-lab,door,door-open,fire,fire-960,fire-1920,empty,alien-front,alien-side,alien-rear,alien-pursuit,alien-turn,alien-attack,cargo,combat,win,lose}.png
-Windows packaged no-arg: evidence/windows/gva-win-{start,panel,panel-lab,door-open,fire,win,lose}.png
+Linux: evidence/screens/gva-{start,bridge,panel,panel-lab,door,door-open,fire,fire-960,fire-1920,empty,alien-front,alien-side,alien-rear,alien-pursuit,alien-turn,alien-attack,cargo,combat,win,lose,scanner-combat,percept-visible,percept-closed,percept-fov,percept-gunfire,percept-damage,percept-lost,percept-scanner}.png
+Windows packaged no-arg: evidence/windows/gva-win-{start,panel,panel-lab,door-open,fire,win,lose,combat,percept-visible,percept-closed,percept-gunfire,percept-lost,percept-scanner}.png
 No physical Windows gameplay acceptance claimed.

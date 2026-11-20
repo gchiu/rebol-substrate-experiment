@@ -2569,6 +2569,54 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   frozen-S1 pass. Manual first-time-player acceptance remains pending. No
   push/merge/tag/deploy.
 
+## 33. GVA alien perception and AVP proximity scanner [MEASURED; PHYSICAL PLAYTEST PENDING]
+
+- **Reported failure:** physical playtest said the alien did not detect the
+  player until the player entered the cargo bay. Investigation found no explicit
+  player room-ID restriction in GVA. The old host used a 7 m `near` radius plus
+  LOS and had no facing/FOV, awareness memory, hearing or damage alert; this
+  produced the apparent room-restricted behaviour.
+- **Perception:** Glon owns visual range `18 m`, total FOV `120°`, hearing
+  `30 m`, awareness (`0` unaware, `1` investigate, `2` alerted), detection
+  reason (`visual`/`gunfire`/`damage`/`lost`), state transition, attack timing
+  and result. The host supplies an actual spatial query: range + player bearing
+  against the alien heading + the corrected 3D segment from alien eye to player
+  chest (walls/void, real object heights, door leaves at ray height). No room
+  membership is used.
+- **Alerts and memory:** gunfire within hearing range and actual damage raise
+  awareness and set the last-known player point. When sight is lost while
+  alerted, Glon enters investigate; the host follows the room-graph path to the
+  last known point and signals arrival, after which Glon returns to patrol.
+  Recovering sight returns to alerted pursuit. The alien turns toward the
+  current target. Closed doors, walls and solid equipment block visual contact.
+- **AVP proximity scanner:** recovered from `doom-host.c` functions
+  `tracker_blip`, `tracker_contacts`, `tracker_contact_xy`, `gl_draw_tracker`
+  and `G5M-INVESTIGATION.md`. The raylib HUD reproduces the dark panel, green/
+  amber bar, ring, crosshair, centre tick, green/red blip and no-contact dot.
+  AVP's 700-unit range maps to 10.94 m (`scanner-range=1094` cm); directional
+  side/depth is relative to player view; living contacts are shown all-around
+  with no LOS filter, matching the original proximity rule. Door-blocked paths
+  turn the bar amber. Glon owns `scanner-detected`; host supplies positions,
+  range/contact query and rendering. Placed above the preserved health panel;
+  no tracker image or audio asset existed, so no artwork/audio was added.
+- **Diagnostics:** F3 adds detection distance, visual range, FOV half-angle,
+  bearing, in-range/in-FOV/LOS, awareness, reason, scanner contact/range/
+  side/depth/door-block. Captures are `evidence/screens/gva-percept-*`,
+  `gva-scanner-combat.png` and Windows equivalents.
+- **Measured:** Linux startup 1.204 s latest (observed 1.210-4.240 s; host load variable); 180 frames
+  35.443 ms/28.2 FPS; tick 614,742 ns; collision 25.4 ns. Final Windows package:
+  startup 690.129 ms bench; 180 frames 16.945 ms/59.0 FPS; tick 402,794 ns;
+  collision 30.8 ns. Loader 48,980 stable; heap 35,168. Glon source 250
+  lines/8,734 B; host 8,753 lines. Architecture 4,168 B.
+- **Verification:** Linux and Windows e2e/test pass visual detection through
+  open doorways, closed-door concealment, outside-FOV rejection, gunfire and
+  damage alerts, pursuit through an open doorway, last-known investigation,
+  loss/recovery and scanner range/direction. Existing muzzle/hitscan/HUD/door
+  tests and arch/object/material/grid/frozen-S1 pass. Physical acceptance
+  remains pending. Muzzle attachment, hitscan, HUD, door controls and existing
+  rules are preserved. No new artwork, rendering development, Android,
+  architecture or frozen-S1 changes. No push/merge/tag/deploy.
+
 ## Sources
 
 **Normative and ground truth**

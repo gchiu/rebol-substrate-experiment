@@ -34,9 +34,11 @@ The native host provides:
 
 - Patrol: alien state 6, walks cargo-bay patrol points.
 - Idle: state 0 after losing a pursuit.
-- Detection/pursuit: state 1 when native proximity and line-of-sight flags are
-  true; host follows the next room-graph portal or the player.
-- Attack: state 2 at close range with line-of-sight; attack timer applies damage.
+- Detection/pursuit: state 1 when Glon's distance/FOV/LOS policy is satisfied,
+  or when gunfire/damage alerts the alien; host follows the room-graph path to
+  the player or the last known position.
+- Attack: state 2 at close range when the player is visible in the facing cone;
+  attack timer applies damage.
 - Hit reaction: state 3 for 12 ticks, tinted sprite.
 - Death: state 4; 25-damage hits from four rounds reach zero health. Result 1.
 - Player death: result 2 after health reaches zero.
@@ -113,6 +115,68 @@ have no true walk cycle and the rear retreat is a static pose; the smallest
 practical correction is to generate matched side/rear walk pairs, not to speed
 up or conceal the existing frames.
 
+## Alien perception and proximity scanner
+
+### Perception correction
+
+Investigation found **no explicit player room-ID check** in the old GVA host.
+The effect that looked room-restricted came from a 7 m `near` test plus a
+line-of-sight check, with no facing/FOV model, no awareness memory, and no
+hearing/damage alert. A visible player beyond 7 m through a doorway therefore
+did not alert the alien until the player crossed that radius inside the cargo
+bay. The corrected policy is distance + field of view + unobstructed 3D LOS, not
+room membership.
+
+Glon owns the thresholds and state:
+
+- visual range `18 m`, total FOV `120 degrees`, hearing range `30 m`; these are
+  Glon values (`detect-range`, `detect-fov`, `hearing-range` in centimetres),
+  read by the host for its spatial query;
+- native visibility = within range, player bearing within the alien's facing
+  cone, and clear 3D segment from the alien's eye to the player's chest. This
+  reuses the corrected 3D ray (walls/void, real object heights, door leaves at
+  ray height);
+- gunfire within hearing range raises awareness and records the player's current
+  position as the last-known threat, even through a wall or closed door;
+- taking damage immediately raises alertness and records the player position;
+- Glon owns awareness (`0` unaware, `1` investigate, `2` alerted), detection
+  reason (`visual`, `gunfire`, `damage`, `lost`), alien state, attack timing and
+  result;
+- when visual contact is lost while alerted, Glon enters investigate and the
+  host walks the room-graph path to the last known point; arrival is signalled
+  back to Glon, which returns to patrol;
+- visual recovery returns the alien to alerted pursuit. The host turns the
+  actor toward the current target while moving and toward the player in attack.
+- Pursuit works through connected rooms and open doorways; closed doors, walls
+  and solid equipment block the visual query.
+
+Diagnostics (F3) now show detection distance, visual range, FOV half-angle and
+bearing, in-range/in-FOV/LOS flags, awareness, reason, scanner contact and the
+existing hitscan detail. Evidence is under `evidence/screens/gva-percept-*`.
+
+### AVP proximity scanner port
+
+The earlier AVP motion tracker was recovered from
+`experiments/glon-doom/doom-host.c` (`tracker_blip`, `tracker_contacts`,
+`tracker_contact_xy`, `gl_draw_tracker`) and
+`G5M-INVESTIGATION.md`. Its appearance is reproduced in the raylib HUD:
+fixed dark panel, green/amber range/door bar, circular ring, crosshair, centre
+tick and a green/red contact blip; no contact shows a small dark centre dot.
+The original 700-unit range is preserved as `700/64 = 10.94 m`
+(`scanner-range=1094` cm). The original tracker was all-around proximity with
+contacts within range and no LOS/FOV filter; that rule is retained for the
+scanner, separate from visual perception. Door-blocked paths turn the bar
+amber. The blip uses player-view side/depth, so the original directional
+indication is preserved.
+
+Glon owns `scanner-detected`; the host supplies the 3D actor positions, range
+test and directional values, and renders the panel. GVA has one living alien
+rather than the AVP adult plus three scuttlers, so one contact is shown. The
+scanner is placed above the preserved health panel because AVP's bottom-left
+position would overlap GVA health. No tracker image or audio asset existed in
+the recovered AVP source; the HUD is vector-drawn and no new artwork/audio was
+added.
+
 ## HUD and muzzle-flash presentation
 
 HUD arrangement: health bottom left, ammunition bottom right with large
@@ -177,8 +241,8 @@ player position or door state directly. Linux and packaged Windows pass:
 5. walk through the doorway into the laboratory;
 6. operate the laboratory-side panel, close and reopen the door;
 7. navigate through the cargo portal into the cargo bay;
-8. detect the alien, enter the combat objective, and verify pursuit heading
-   faces the player;
+8. fire from the cargo approach to trigger hearing, then verify the alien enters
+   combat, turns toward the player, and the combat objective is active;
 9. let the alien kill the player, then restart with R-equivalent input;
 10. repeat the route, fire four native hit queries, achieve victory;
 11. restart and verify door/switch/pickup initial state restored.
@@ -188,25 +252,25 @@ See `evidence/tests/gva-e2e.txt` and
 
 ## Measurements (host-dependent)
 
-Linux WSLg/X11, 1280x720, MSAA 4x after the four corrections:
-- startup 1.864 s latest (observed 1.210-2.643 s) including preparation;
-- 180 stationary GVA frames: 33.341 ms / 30.0 FPS;
-- Glon tick including status read: 357,987 ns observed;
-- collision query: 41.9 ns observed.
+Linux WSLg/X11, 1280x720, MSAA 4x with perception and scanner:
+- startup 1.204 s latest (observed 1.210-4.240 s; host load variable) including preparation;
+- 180 stationary GVA frames: 29.617 ms / 33.8 FPS (observed 26.5-33.8);
+- Glon tick including status read: 614,742 ns observed;
+- collision query: 25.4 ns observed.
 
 Packaged native Windows final package:
-- no-argument launcher startup 581.728 ms bench (observed 581-1,025 ms);
-- 180 stationary GVA frames: 16.844 ms / 59.4 FPS;
-- Glon tick including status read: 325,962 ns observed;
-- collision query: 33.4 ns observed.
+- no-argument launcher startup 690.129 ms bench (observed 581-1,491 ms);
+- 180 stationary GVA frames: 16.945 ms / 59.0 FPS;
+- Glon tick including status read: 402,794 ns observed;
+- collision query: 30.8 ns observed.
 
 Resources: 7 directional alien frames (367,512 B; two runtime mirrored variants),
 legacy four-frame fallback still present (130,211 B), pulse-rifle image
 (315,109 B), six audio clips (724,378 B), 11 QUOD PNGs (96,237 B). Retained
-architecture host data is 4,168 B; Glon actor state is about 27 tagged cells
-(~216 B) plus a small host interaction table. Loader is 48,516 cells and stable
-over 10,000 ticks; heap high-water 35,168. Glon source 195 lines / 6,787 B;
-native host 8,410 lines vs the GCS-12 baseline 6,887.
+architecture host data is 4,168 B; Glon actor state is about 35 tagged cells
+(~280 B) plus a small host interaction table. Loader is 48,980 cells and stable
+over 10,000 ticks; heap high-water 35,168. Glon source 250 lines / 8,734 B;
+native host 8,753 lines vs the GCS-12 baseline 6,887.
 
 ## Verification
 
@@ -218,6 +282,10 @@ Automated:
 - closed-door blocked / open-door clear LOS, object-height and player-radius
   obstruction regression, including a cargo-doorway-edge shot that the old
   2D/player-radius LOS reported BLOCKED;
+- visual detection through open bridge/lab and lab/cargo doorways; closed-door,
+  wall and equipment concealment; outside-FOV rejection; gunfire hearing alert;
+  damage alert from outside the room; pursuit through an open doorway; last-known
+  investigation; visual loss/recovery; scanner range/direction;
 - miss and hit ammunition consumption;
 - alien damage and four-hit victory;
 - player death and result;
@@ -230,7 +298,9 @@ Automated:
 - directional frame selection and native-pixel muzzle anchor at three
   resolutions;
 - HUD zero-ammunition rendering, hitmarker and captured firing frames at
-  960x600, 1280x720 and 1920x1080.
+  960x600, 1280x720 and 1920x1080;
+- proximity-scanner rendered above health and checked against the AVP range,
+  side/depth mapping, contact/no-contact and door-bar behaviour.
 
 Actual Windows packaged launcher was run without arguments and captured the
 bridge/cargo and winning HUD frames. Physical movement, aiming, audio and
@@ -241,7 +311,11 @@ gameplay feel remain owner verification, not automated acceptance.
 - Reload is not implemented; 24 rounds are sufficient for one alien.
 - Alien hit/death visuals reuse tinted idle/attack art; no authored death frames. The added hitmarker is HUD feedback, not new character art.
 - Alien patrol and navigation use cargo-bay waypoints and room-graph portal
-  targets; this is not a general navmesh or crowd system.
+  targets; this is not a general navmesh or crowd system. Last-known
+  investigation uses the same room-graph path.
+- The proximity scanner retains AVP's all-around/no-LOS proximity rule, so it
+  can show a contact through a wall while visual detection and awareness remain
+  blocked. This is intentional and separate from perception.
 - The host executes patrol/pursuit movement using collision; Glon owns states
   and combat outcomes.
 - Door/interaction is one reusable GVA door with two jamb-mounted controls (one

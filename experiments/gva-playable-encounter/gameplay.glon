@@ -20,9 +20,18 @@ gva/hit-event: 0
 gva/fire-event: 0
 gva/move-mode: 0
 gva/objective: 0
+gva/awareness: 0
+gva/detect-reason: 0
+gva/scanner-detected: 0
+;; Perception thresholds are Glon-owned. Distances are centimetres.
+gva/detect-range: 1800
+gva/detect-fov: 120
+gva/hearing-range: 3000
+gva/scanner-range: 1094
 
 ;; flags: fire hit pickup switch near los attack restart door-blocked
-gva/flags: [ 0 0 0 0 0 0 0 0 0 ]
+;;        visible heard damaged investigate-done scanner-detected
+gva/flags: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
 
 gva/bset: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
 
@@ -41,6 +50,13 @@ gva/event-table: [
     [ gva-restart 7 1 ]
     [ gva-door-blocked 8 1 ]
     [ gva-door-clear 8 0 ]
+    [ gva-visible 9 1 ]
+    [ gva-unseen 9 0 ]
+    [ gva-heard 10 1 ]
+    [ gva-damaged 11 1 ]
+    [ gva-investigate-done 12 1 ]
+    [ gva-scan-contact 13 1 ]
+    [ gva-scan-none 13 0 ]
 ]
 
 gva/apply-event: func [] [
@@ -71,6 +87,9 @@ gva/reset: does [
     gva/fire-event: 0
     gva/move-mode: 0
     gva/objective: 0
+    gva/awareness: 0
+    gva/detect-reason: 0
+    gva/scanner-detected: 0
     gva/bset gva/flags 0 0
     gva/bset gva/flags 1 0
     gva/bset gva/flags 2 0
@@ -80,6 +99,11 @@ gva/reset: does [
     gva/bset gva/flags 6 0
     gva/bset gva/flags 7 0
     gva/bset gva/flags 8 0
+    gva/bset gva/flags 9 0
+    gva/bset gva/flags 10 0
+    gva/bset gva/flags 11 0
+    gva/bset gva/flags 12 0
+    gva/bset gva/flags 13 0
 ]
 
 gva/tick: func [] [
@@ -144,32 +168,59 @@ gva/tick: func [] [
                 either < gva/player-health 1 [
                     gva/result: 2
                 ] [
+                    either = gva/awareness 0 [ gva/detect-reason: 0 ] [ none ]
+                    either = block-at gva/flags 11 1 [
+                        gva/awareness: 2
+                        gva/detect-reason: 3
+                    ] [
+                        either = block-at gva/flags 10 1 [
+                            either = gva/awareness 2 [ none ] [ gva/awareness: 1 ]
+                            gva/detect-reason: 2
+                        ] [
+                            either = block-at gva/flags 9 1 [
+                                gva/awareness: 2
+                                gva/detect-reason: 1
+                            ] [
+                                either = gva/awareness 2 [
+                                    gva/awareness: 1
+                                    gva/detect-reason: 4
+                                ] [ none ]
+                            ]
+                        ]
+                    ]
+                    either = block-at gva/flags 12 1 [
+                        either = block-at gva/flags 9 1 [ none ] [
+                            gva/awareness: 0
+                            gva/detect-reason: 0
+                        ]
+                    ] [ none ]
+
                     either = gva/alien-state 4 [ gva/result: 1 ] [
                         either = gva/alien-state 3 [
                             either > gva/hit-timer 0 [ gva/hit-timer: - gva/hit-timer 1 ] [ none ]
                             either = gva/hit-timer 0 [
-                                gva/alien-state: either = block-at gva/flags 4 1 [ 1 ] [ 6 ]
+                                gva/alien-state: either > gva/awareness 0 [ 1 ] [ 6 ]
                             ] [ none ]
                         ] [
-                            either = block-at gva/flags 4 1 [
-                                either = block-at gva/flags 5 1 [
-                                    either = block-at gva/flags 6 1 [
-                                        gva/alien-state: 2
-                                        either > gva/attack-timer 0 [
-                                            gva/attack-timer: - gva/attack-timer 1
-                                        ] [
-                                            gva/attack-timer: 60
-                                            gva/player-health: - gva/player-health 10
-                                            gva/attack-event: 1
-                                            either < gva/player-health 1 [
-                                                gva/player-health: 0
-                                                gva/result: 2
-                                            ] [ none ]
-                                        ]
-                                    ] [ gva/alien-state: 1 ]
+                            either = gva/awareness 2 [
+                                either = block-at gva/flags 6 1 [
+                                    gva/alien-state: 2
+                                    either > gva/attack-timer 0 [
+                                        gva/attack-timer: - gva/attack-timer 1
+                                    ] [
+                                        gva/attack-timer: 60
+                                        gva/player-health: - gva/player-health 10
+                                        gva/attack-event: 1
+                                        either < gva/player-health 1 [
+                                            gva/player-health: 0
+                                            gva/result: 2
+                                        ] [ none ]
+                                    ]
                                 ] [ gva/alien-state: 1 ]
                             ] [
-                                either = gva/alien-state 1 [ gva/alien-state: 0 ] [ gva/alien-state: 6 ]
+                                either = gva/awareness 1 [
+                                    gva/alien-state: 1
+                                ] [ gva/alien-state: 6 ]
                             ]
                         ]
                     ]
@@ -177,6 +228,7 @@ gva/tick: func [] [
             ] [ none ]
         ] [ none ]
     ]
+    gva/scanner-detected: either = block-at gva/flags 13 1 [ 1 ] [ 0 ]
     gva/move-mode: either = gva/alien-state 1 [ 1 ] [
         either = gva/alien-state 6 [ 2 ] [ 0 ]
     ]
@@ -190,6 +242,9 @@ gva/tick: func [] [
     gva/bset gva/flags 2 0
     gva/bset gva/flags 3 0
     gva/bset gva/flags 7 0
+    gva/bset gva/flags 10 0
+    gva/bset gva/flags 11 0
+    gva/bset gva/flags 12 0
 ]
 gva/none: []
 ]

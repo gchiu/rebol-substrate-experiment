@@ -20,7 +20,7 @@ INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experimen
 INFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
-WORLD_START arch=specs/spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=6.482 ms ingest=0.003 ms geom=0.002 ms material=333.743 ms object_build=31.279 ms object_ingest=0.002 ms host_bytes=4168 loader=48516 heap=35168 gc=2
+WORLD_START arch=specs/spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=8.225 ms ingest=0.003 ms geom=0.002 ms material=237.774 ms object_build=26.054 ms object_ingest=0.002 ms host_bytes=4168 loader=48980 heap=35168 gc=2
 GVA_TEST PASS initial state
 GVA_TEST PASS weapon acquisition
 GVA_TEST PASS miss/ammo consumption
@@ -34,10 +34,20 @@ GVA_TEST PASS closed-door LOS blocked by door
 GVA_TEST PASS open-door LOS clear
 GVA_TEST PASS doorway-edge object-height LOS and damage
 GVA_TEST PASS doorway fire/damage/death through normal pipeline
+GVA_TEST PASS open-door visual perception
+GVA_TEST PASS closed-door concealment
+GVA_TEST PASS visual detection through open door
+GVA_TEST PASS outside-FOV rejection
+GVA_TEST PASS gunfire hearing alert
+GVA_TEST PASS damage alert outside room
+GVA_TEST PASS visual loss and recovery
+GVA_TEST PASS investigate last-known position
+GVA_TEST PASS pursuit through open doorway
+GVA_TEST PASS proximity scanner range/direction
 GVA_TEST PASS alien directional frame selection
 GVA_TEST PASS muzzle anchor follows weapon transform
-GVA_TEST loader=48516->48516 heap=35168 result=0
+GVA_TEST loader=48980->48980 heap=35168 result=0
 GVA_TEST PASS loader stable
-GVA_BENCH tick_ns_avg=443315.2
-GVA_BENCH collision_ns_avg=51.3 sink=7413
+GVA_BENCH tick_ns_avg=614742.1
+GVA_BENCH collision_ns_avg=25.4 sink=7413
 GVA_TEST PASSED

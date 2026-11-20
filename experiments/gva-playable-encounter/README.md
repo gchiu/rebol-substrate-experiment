@@ -34,7 +34,10 @@ and the GVA spec/scene/actor/weapon/audio assets.
 4. Go bridge -> laboratory -> cargo. The alien patrols the cargo bay. Panels
    on the laboratory side allow `[E] CLOSE DOOR` or reopening without trapping
    the player.
-5. It detects and pursues the player, then attacks at close range.
+5. The alien detects by distance, facing/FOV and 3D line of sight; gunfire or
+   damage alerts it from outside its room. It investigates the last known
+   position when sight is lost, then attacks at close range. A proximity scanner
+   above the health panel shows contacts inside the AVP-derived 10.94 m range.
 6. Four rifle hits kill the alien. Alien attacks reduce player health.
 7. `ALIEN DOWN` is success; `YOU DIED` is failure. Press `R` to restart either
    result.
@@ -82,10 +85,13 @@ only the frontal approach alternates two frames.
 
 Automated Linux and packaged Windows GVA tests pass: acquisition, miss/hit,
 ammo, alien victory, player death, restart, jamb-mounted switch/door from both
-sides, pursuit heading, directional frame selection, native-pixel muzzle
-anchor, loaders, HUD zero-ammo/hit feedback, closed/open-door LOS, and doorway
-fire/damage/death through the actual camera ray and spatial query. Architecture,
-objects, materials, grid and frozen S1 regressions pass. Physical Windows
-gameplay acceptance by the project owner is still required. See `GVA-ENCOUNTER.md` and `evidence/`.
+sides, distance/FOV/3D-LOS perception, closed-door concealment, outside-FOV
+rejection, gunfire/damage alerts, last-known investigation, pursuit through an
+open doorway, visual loss/recovery, AVP-range proximity scanner, directional
+frame selection, native-pixel muzzle anchor, loaders, HUD zero-ammo/hit
+feedback, and doorway fire/damage/death through the actual camera ray and
+spatial query. Architecture, objects, materials, grid and frozen S1 regressions
+pass. Physical Windows gameplay acceptance by the project owner is still
+required. See `GVA-ENCOUNTER.md` and `evidence/`.
 
 No push, merge, tag or deployment.

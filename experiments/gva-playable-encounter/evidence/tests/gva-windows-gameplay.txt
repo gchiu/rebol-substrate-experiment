@@ -13,14 +13,14 @@ INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
 WINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
-ORLD_START arch=D:\repos\glon-worktrees\INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-gINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
-lINFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
-on-gva-playaINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
-ble-encounteINFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
-r\experimINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
-ents\gvaINFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
--playable-encounter\dist\windows\gva\glon-root\experiments\gva-playable-encounter\specs\spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=4.990 ms ingest=0.007 ms geom=0.015 ms material=156.577 ms object_build=14.195 ms object_ingest=0.002 ms host_bytes=4168 loader=48516 heap=35168 gc=2
+ORLD_START arch=D:\repos\glon-worktrees\gINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+loINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
+n-gva-INFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+playabINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
+le-encINFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+ounter\INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
+experiINFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+ments\gva-playable-encounter\dist\windows\gva\glon-root\experiments\gva-playable-encounter\specs\spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=4.871 ms ingest=0.006 ms geom=0.017 ms material=181.481 ms object_build=16.291 ms object_ingest=0.002 ms host_bytes=4168 loader=48980 heap=35168 gc=2
 GVA_TEST PASS initial state
 GVA_TEST PASS weapon acquisition
 GVA_TEST PASS miss/ammo consumption
@@ -34,10 +34,20 @@ GVA_TEST PASS closed-door LOS blocked by door
 GVA_TEST PASS open-door LOS clear
 GVA_TEST PASS doorway-edge object-height LOS and damage
 GVA_TEST PASS doorway fire/damage/death through normal pipeline
+GVA_TEST PASS open-door visual perception
+GVA_TEST PASS closed-door concealment
+GVA_TEST PASS visual detection through open door
+GVA_TEST PASS outside-FOV rejection
+GVA_TEST PASS gunfire hearing alert
+GVA_TEST PASS damage alert outside room
+GVA_TEST PASS visual loss and recovery
+GVA_TEST PASS investigate last-known position
+GVA_TEST PASS pursuit through open doorway
+GVA_TEST PASS proximity scanner range/direction
 GVA_TEST PASS alien directional frame selection
 GVA_TEST PASS muzzle anchor follows weapon transform
-GVA_TEST loader=48516->48516 heap=35168 result=0
+GVA_TEST loader=48980->48980 heap=35168 result=0
 GVA_TEST PASS loader stable
-GVA_BENCH tick_ns_avg=249637.2
-GVA_BENCH collision_ns_avg=26.0 sink=7413
+GVA_BENCH tick_ns_avg=402794.0
+GVA_BENCH collision_ns_avg=30.8 sink=7413
 GVA_TEST PASSED

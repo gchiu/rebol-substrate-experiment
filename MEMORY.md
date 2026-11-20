@@ -1815,6 +1815,38 @@ launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
 22,016 triangles preserved; Linux 33.6 FPS vs native Windows 57.3 FPS, startup
 739.018 ms warm / 970.603 ms latest (observed 657-1,176 ms) Windows. Physical gameplay acceptance pending. No push/merge/tag.
 
+## 11am.4 GVA alien perception and AVP scanner (2026-11-20)
+
+Physical playtest reported detection only after entering the cargo bay.
+Investigation found no room-ID check; the old 7 m near test plus LOS had no
+facing/FOV, awareness memory, hearing or damage alert. Glon now owns visual
+range 18 m, total FOV 120°, hearing 30 m, awareness (unaware/investigate/alerted),
+reason (visual/gunfire/damage/lost), state/attack/result. The host uses range,
+bearing vs alien heading and the corrected 3D alien-eye-to-player-chest segment;
+room membership is not used. Gunfire and damage alert from outside the room and
+set last-known position; lost sight triggers room-graph investigation to that
+point and returns to patrol on arrival; recovering sight resumes pursuit.
+Closed doors/walls/equipment block vision. The alien turns toward its target.
+
+Ported the earlier AVP motion tracker from `doom-host.c` (`tracker_blip`,
+`tracker_contacts`, `tracker_contact_xy`, `gl_draw_tracker`) and
+`G5M-INVESTIGATION.md`: dark panel, green/amber bar, ring, crosshair, centre
+tick, green/red blip, no-contact dot. AVP 700-unit range = 10.94 m
+(`scanner-range=1094` cm); all-around living contacts with no LOS filter, as in
+AVP; side/depth uses player view; door-blocked bar amber. Glon owns
+`scanner-detected`; host positions/renders. Placed above preserved health
+because AVP bottom-left would overlap it. No tracker image/audio asset existed;
+no new artwork/audio.
+
+F3 adds detection distance, range, FOV, bearing, visibility, LOS, awareness,
+reason, scanner contact/range/side/depth. Linux/Windows tests cover open-door
+vision, closed-door concealment, outside FOV, gunfire/damage alerts, pursuit
+through a doorway, last-known investigation, loss/recovery and scanner
+range/direction. Loader 48,980; heap 35,168; Glon 250 lines/8,734 B; host 8,753
+lines. Physical acceptance pending. Muzzle/hitscan/HUD/door preserved. No new
+artwork, rendering development, Android, architecture or frozen S1. No
+push/merge/tag/deploy.
+
 ## 11am.3 GVA physical failure: muzzle and doorway damage (2026-11-20)
 
 Third physical Windows test rejected the muzzle flash and reported firing at a
