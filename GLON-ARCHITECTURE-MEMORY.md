@@ -2445,15 +2445,15 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   rejects walls, doors and objects. Patrol uses cargo-local points. This is a
   bounded room-graph query, not a new navmesh.
 - **Resources:** 4 alien frames 130,211 B; rifle 315,109 B; 4 CC0 audio clips
-  424,302 B; 11 QUOD PNGs 96,237 B. Glon actor state is about 26 tagged cells
-  (~208 B) plus the program. Loader remains 48,244 cells over 10,000 ticks;
+  424,302 B; 11 QUOD PNGs 96,237 B. Glon actor state is about 27 tagged cells
+  (~216 B) plus the program. Loader remains 48,308 cells over 10,000 ticks;
   managed high-water is 35,168 cells. Baselines: 84 objects / 19 types / 1,797
   boxes / 22,016 triangles; architecture/object hashes
   `db86ac0ebd0b1309` / `d6d1df77a3a10013`.
 - **Measurements:** Linux WSLg 1280x720 MSAA4x: startup 1.908 s, 180 stationary
-  frames 40.665 ms / 24.6 FPS, Glon tick+status 482,231 ns, collision 39.1 ns.
-  Native Windows package: startup 801.658 ms (observed 657-802 ms), 180 frames
-  17.039 ms / 58.7 FPS, tick+status 282,036 ns, collision 31.4 ns.
+  frames 29.728 ms / 33.6 FPS, Glon tick+status 325,416 ns, collision 34.5 ns.
+  Native Windows package: startup 739.018 ms (observed 657-865 ms), 180 frames
+  17.447 ms / 57.3 FPS, tick+status 453,236 ns, collision 41.5 ns.
 - **Verification:** Linux and packaged-Windows GVA tests PASS acquisition,
   miss/hit, ammo, victory, restart, switch/door, player death, post-death
   restart, loader stability and native ray/collision. Architecture/object

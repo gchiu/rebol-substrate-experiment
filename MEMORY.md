@@ -1812,6 +1812,6 @@ provides collision, room-graph next-portal queries, ray/LOS, movement, sprites,
 audio and HUD. Four rifle hits win; alien attacks can kill; R restarts.
 Automated Linux and packaged Windows tests pass; actual Windows no-argument
 launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
-22,016 triangles preserved; Linux 24.6 FPS vs native Windows 58.7 FPS, startup
-801.658 ms Windows. Physical gameplay acceptance pending. No push/merge/tag.
+22,016 triangles preserved; Linux 33.6 FPS vs native Windows 57.3 FPS, startup
+739.018 ms Windows. Physical gameplay acceptance pending. No push/merge/tag.
 
