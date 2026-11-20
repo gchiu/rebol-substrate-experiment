@@ -767,7 +767,7 @@ Mesa OpenGL 4.2 compatibility, GCC 11.4.0 `-O2`]
   low-contrast, stretched over 36×100 plates and repeats; source edge metrics
   (floor 44.9/104.8, panel 67.6/142.6, bulkhead 61.4/471.0 RGB units) confirm
   the supplied images are not seamless. The visual-quality gate remains open.
-- Performance with art: 640×400 37.6–56.4 FPS; 960×600 51.1 FPS. Loader/heap
+- Performance with art: 640×400 37.6–59.4 FPS; 960×600 51.1 FPS. Loader/heap
   unchanged (14,185/615, 33,600); executable 4,181,800 bytes. Frozen S1 and
   all controls/gameplay unchanged.
 
@@ -2532,22 +2532,42 @@ not implemented and awaits approval. No push, merge, tag or deployment.
 - **HUD:** health bottom left, large ammunition bottom right with dark backing
   and red `00` at zero, crosshair centre, objective upper centre, prompt lower
   centre. The weapon is drawn before HUD and left of the ammunition block.
-- **Muzzle flash:** explicit attachment `(0.035,0.660)` in the current
-  `pulse-rifle-hands.png`; `gva_weapon_rect()`/`gva_muzzle_point()` transform it
-  through the same scaled/recoiled rectangle as the weapon. 80 ms flash follows
-  recoil and resize; old `(0.78w,0.58h)` screen coordinate removed. Anchor is
-  invariant and tested at 960x600, 1280x720, 1920x1080; individual firing frames
-  captured at all three.
-- **Measured:** Linux startup 2.643 s latest; 180 frames 29.004 ms/34.5 FPS;
-  tick 650,882 ns; collision 59.9 ns. Final packaged Windows no-arg startup
-  839.100 ms bench; 180 frames 19.232 ms/52.0 FPS; tick 340,473 ns; collision
-  51.8 ns. Host 8,051
-  lines; Glon source 195 lines/6,787 B; loader 48,516 stable; heap 35,168.
-  Directional art is 367,512 B; legacy four-frame fallback retained.
+- **Muzzle flash (third physical correction):** the accepted native pixel is
+  the visible barrel opening at `(188,96)` of the `768x406`
+  `pulse-rifle-hands.png`; the full texture is drawn without crop/flip, so no
+  margin or orientation correction is added. `(0.035,0.660)` was on the
+  supporting forearm and is rejected. `gva_weapon_rect()` and
+  `gva_muzzle_point()` apply the same scale/recoil rectangle; the 80 ms flash
+  follows resize and recoil. Annotated source and rendered before/after evidence
+  are in `evidence/muzzle/`; F3 continuously marks the attachment.
+- **Weapon damage root cause:** the old 2D LOS sampled movement colliders with
+  `PLAYER_RADIUS` and treated every object as full height. Standing near a
+  doorway/crate/wall put the first sample inside the inflated collider, so
+  visible aliens produced BLOCKED shots and zero damage. The new `gva_los` is a
+  3D camera-height ray: point walkability, true object AABBs/heights, and closed
+  door leaves/frames at the ray height; open apertures clear. The hit volume is
+  a `1.30x1.80x1.30` AABB matching the rendered 1.8 m billboard (the old sphere
+  missed head/feet). Range remains 60 m and damage remains 25; the muzzle point
+  is never the hitscan origin. A hitmarker, impact sound and hit tint provide
+  feedback.
+- **Diagnostics:** F3/`GVA_DIAG=1` shows health/state, AABB, ray, intersection,
+  distance, first blocker, HIT/MISS/BLOCKED/OUT OF RANGE, damage delivered and
+  the continuous muzzle point. `--gva-ray-test` prints fixed probe results.
+  Captures cover doorway, cargo, close, beside and wall-blocked shots.
+- **Measured:** Linux startup 1.864 s latest; 180 frames 33.341 ms/30.0 FPS;
+  tick 357,987 ns; collision 41.9 ns. Final packaged Windows no-arg startup
+  581.728 ms bench; 180 frames 16.844 ms/59.4 FPS; tick 325,962 ns; collision
+  33.4 ns. Host 8,410 lines; Glon source 195 lines/6,787 B; loader 48,516
+  stable; heap 35,168. Directional art is 367,512 B; legacy four-frame fallback
+  retained.
 - **Verification:** Linux and Windows e2e pass jamb controls from both sides,
-  pursuit heading, death/restart/victory/restart; directional selection and
-  muzzle-anchor tests pass; arch/object/material/grid/frozen-S1 pass. Manual
-  first-time-player acceptance remains pending. No push/merge/tag/deploy.
+  pursuit heading, death/restart/victory/restart. New tests cover closed-door
+  blocked/open-door clear LOS, the cargo-doorway-edge false-block regression,
+  and a four-shot doorway fire through the actual
+  camera/spatial path to damage and death, without injecting `gva-hit`.
+  Directional selection, native muzzle point, arch/object/material/grid and
+  frozen-S1 pass. Manual first-time-player acceptance remains pending. No
+  push/merge/tag/deploy.
 
 ## Sources
 

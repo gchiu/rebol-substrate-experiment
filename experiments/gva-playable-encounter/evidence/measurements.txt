@@ -21,20 +21,20 @@ door_blocked_query=player in aperture -> Glon keeps target open
 interaction_vocabulary=[E] PICK UP PULSE RIFLE / [E] OPEN DOOR / [E] CLOSE DOOR
 
 LINUX
-startup_total_ms=2642.741 latest (observed 1.210-2.643 s)
-render_bench_n=180 avg_ms=29.004 fps=34.5
-glon_tick_ns_avg=650881.6 (tick + status block)
-collision_ns_avg=59.9
+startup_total_ms=1863.805 latest (observed 1.210-2.643 s)
+render_bench_n=180 avg_ms=33.341 fps=30.0
+glon_tick_ns_avg=357986.9 (tick + status block)
+collision_ns_avg=41.9
 loader_cells=48516 -> 48516 over 10000 ticks
 managed_heap_high_cells=35168
 architecture_host_bytes=4168
 object_count=84 object_types=19 boxes=1797 triangles=22016
 
 WINDOWS
-noarg_launcher_startup_ms=839.100 final package bench (observed 756-1025 across final runs)
-render_bench_n=180 avg_ms=19.232 fps=52.0
-glon_tick_ns_avg=340472.9 (tick + status block)
-collision_ns_avg=51.8
+noarg_launcher_startup_ms=581.728 final package bench (observed 581-1025 across final runs)
+render_bench_n=180 avg_ms=16.844 fps=59.4
+glon_tick_ns_avg=325962.0 (tick + status block)
+collision_ns_avg=54.0
 loader_cells=48516 -> 48516 over 10000 ticks
 managed_heap_high_cells=35168
 

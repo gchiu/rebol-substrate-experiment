@@ -1,27 +1,27 @@
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png] File loaded successfully
-WINFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
-ORLD_START arch=D:\repos\glon-worktrees\glon-gva-playabINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
-le-encountINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-eINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
-rINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-\INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
+WINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+ORLD_START arch=D:\repos\glon-worktreINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
 eINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-xINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
-pINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-eINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
-rINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-iINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
-mINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-eINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
-nts\gva-INFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
-playablINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
-e-encounINFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
-ter\distINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
-\windowsINFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
-\gva\glon-rINFO: Initializing raylib 5.5
-oot\experimINFO: Platform backend: DESKTOP (GLFW)
+s\glon-gva-playable-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
+encoINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+unter\exINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
+periments\gva-playINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+aINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
+ble-encounINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+ter\dist\winINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
+dows\gva\glon-roINFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+oINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
+t\experiments\gva-playINFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+able-enINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
+counterINFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+\specs\sINFO: Initializing raylib 5.5
+paINFO: Platform backend: DESKTOP (GLFW)
 INFO: Supported raylib modules:
 INFO:     > rcore:..... loaded (mandatory)
 INFO:     > rlgl:...... loaded (mandatory)
@@ -30,13 +30,13 @@ INFO:     > rtextures:. loaded (optional)
 INFO:     > rtext:..... loaded (optional)
 INFO:     > rmodels:... loaded (optional)
 INFO:     > raudio:.... loaded (optional)
-ents\gvINFO: DISPLAY: Trying to enable MSAA x4
-a-playable-encounter\specs\spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=6.988 ms ingest=0.029 ms geom=0.013 ms material=226.383 ms object_build=44.814 ms object_ingest=0.002 ms host_bytes=4168 loader=48INFO: DISPLAY: Device initialized successfully
-516 heap=3INFO:     > Display size: 1920 x 1200
+ceINFO: DISPLAY: Trying to enable MSAA x4
+ship-quod.glon rooms=7 connections=6 components=7 objects=84 build=6.232 ms ingest=0.032 ms geom=0.012 ms material=187.788 ms object_build=18.050 ms object_ingest=0.002 ms host_bytes=4168 loader=48516 heap=35168 gc=2
+INFO: DISPLAY: Device initialized successfully
+INFO:     > Display size: 1920 x 1200
 INFO:     > Screen size:  1280 x 720
 INFO:     > Render size:  1280 x 720
 INFO:     > Viewport offsets: 0, 0
-5168 gc=2
 INFO: GLAD: OpenGL extensions loaded successfully
 INFO: GL: Supported extensions count: 296
 INFO: GL: OpenGL device information:
@@ -115,7 +115,7 @@ INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\g
 INFO: IMAGE: Data loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
 INFO: TEXTURE: [ID 25] Texture loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
 INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
-IMPORTED_MODEL path=D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=4.243 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
+IMPORTED_MODEL path=D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=2.923 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/alien/directional/idle.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (137x192 | R8G8B8A8 | 1 mipmaps)
 INFO: TEXTURE: [ID 26] Texture loaded successfully (137x192 | R8G8B8A8 | 1 mipmaps)
@@ -165,9 +165,9 @@ INFO: WAVE: Data loaded successfully (44100 Hz, 16 bit, 1 channels)
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/audio/sfx/door_close.wav] File loaded successfully
 INFO: WAVE: Data loaded successfully (44100 Hz, 16 bit, 1 channels)
 GVA assets textures=1 audio=1 weapon_pickup=4.60,-2.40 alien_spawn=14.00,-15.00
-GVA_START total=839.100 player_health=100 ammo=24 alien=14,-15 result=0
+GVA_START total=581.728 player_health=100 ammo=24 alien=14,-15 result=0
 INFO: TIMER: Target time per frame: 16.667 milliseconds
-GVA_BENCH frames=180 avg_ms=19.232 fps=52.0
+GVA_BENCH frames=180 avg_ms=16.844 fps=59.4
 INFO: TEXTURE: [ID 26] Unloaded texture data from VRAM (GPU)
 INFO: TEXTURE: [ID 27] Unloaded texture data from VRAM (GPU)
 INFO: TEXTURE: [ID 28] Unloaded texture data from VRAM (GPU)

@@ -121,14 +121,47 @@ unobtrusive upper centre, and contextual prompts lower centre. The weapon is
 drawn before the HUD and kept left of the ammunition block. Zero ammunition is
 shown as red `00`.
 
-The muzzle attachment is an explicit normalized point in the current
-`pulse-rifle-hands.png` sprite: `(0.035, 0.660)`, the visible left/front barrel
-exit. `gva_weapon_rect()` defines the same scaled/recoiled destination used to
-draw the weapon; `gva_muzzle_point()` transforms the attachment through that
-rectangle. The 80 ms flash therefore follows scale, recoil and window resize.
-The old `(0.78w, 0.58h)` screen coordinate was unrelated to the barrel.
-The attachment is tested at 960x600, 1280x720 and 1920x1080, and individual
-firing frames are captured at all three sizes.
+The muzzle attachment is the visible barrel opening in the current
+`pulse-rifle-hands.png` at native pixel `(188, 96)` of `768x406`; its full
+texture is used by `DrawTexturePro` with no crop, flip or rotation, so this maps
+directly to normalized `(0.24479, 0.23645)`. The transparent bounding box is
+`(3,19)-(756,406)`; the point is inside the rendered barrel, not on the
+transparent margin. Annotated evidence is
+`evidence/muzzle/weapon-annotated.png`. The earlier `(0.035, 0.660)` point was
+on the supporting forearm and is rejected.
+
+`gva_weapon_rect()` defines the same scaled/recoiled destination used to draw
+the weapon; `gva_muzzle_point()` transforms the native attachment through that
+rectangle, including the 16 px recoil offset. The 80 ms flash therefore follows
+scale, recoil and window resize. The old `(0.78w, 0.58h)` screen coordinate was
+unrelated to the barrel. The attachment is tested at 960x600, 1280x720 and
+1920x1080; `evidence/muzzle/before-after.png` compares the rejected and
+accepted rendered flash. F3 (or `GVA_DIAG=1`) continuously marks the attachment
+and shows the diagnostic shot overlay.
+
+## Weapon damage and crosshair consistency
+
+The previous failure was in obstruction, not damage amount or range. `gva_los`
+sampled movement colliders with `PLAYER_RADIUS` and every object as if it were a
+full-height wall. A player standing near a crate/wall or just inside a doorway
+therefore began the LOS sample inside the inflated collider, so every shot was
+reported blocked even though the alien was visible. The fix casts a 3D ray from
+the player's camera/eye origin to the alien's actual AABB: walls/void are
+sampled at the ray point, objects use their real height and footprint without
+the player radius, and closed door leaves/frames block only at the ray's actual
+height. Open jamb apertures clear. The hit volume is a 1.30 x 1.80 x 1.30 m AABB
+matching the rendered 1.8 m billboard; this replaced a sphere that missed the
+head/feet, rather than increasing range or damage. The hitscan remains the
+camera/crosshair ray; the muzzle attachment is presentation only and is never
+used as the shot origin. A hitmarker and the existing impact sound/tint provide
+success feedback.
+
+The diagnostic overlay (`F3`) shows alien health/state, the AABB volume, the
+hitscan ray, intersection, distance, first obstruction, result
+(HIT/MISS/BLOCKED/OUT OF RANGE), damage delivered and the continuous muzzle
+attachment point. `--gva-ray-test` prints the same results for fixed probe
+positions. Evidence includes doorway, cargo, close, beside and wall-blocked
+firing captures.
 
 ## Player-facing complete verification
 
@@ -156,16 +189,16 @@ See `evidence/tests/gva-e2e.txt` and
 ## Measurements (host-dependent)
 
 Linux WSLg/X11, 1280x720, MSAA 4x after the four corrections:
-- startup 2.643 s latest (observed 1.210-2.643 s) including preparation;
-- 180 stationary GVA frames: 29.004 ms / 34.5 FPS;
-- Glon tick including status read: 650,882 ns observed;
-- collision query: 59.9 ns observed.
+- startup 1.864 s latest (observed 1.210-2.643 s) including preparation;
+- 180 stationary GVA frames: 33.341 ms / 30.0 FPS;
+- Glon tick including status read: 357,987 ns observed;
+- collision query: 41.9 ns observed.
 
 Packaged native Windows final package:
-- no-argument launcher startup 839.100 ms bench (observed 756-1,025 ms);
-- 180 stationary GVA frames: 19.232 ms / 52.0 FPS;
-- Glon tick including status read: 340,473 ns observed;
-- collision query: 51.8 ns observed.
+- no-argument launcher startup 581.728 ms bench (observed 581-1,025 ms);
+- 180 stationary GVA frames: 16.844 ms / 59.4 FPS;
+- Glon tick including status read: 325,962 ns observed;
+- collision query: 33.4 ns observed.
 
 Resources: 7 directional alien frames (367,512 B; two runtime mirrored variants),
 legacy four-frame fallback still present (130,211 B), pulse-rifle image
@@ -173,13 +206,18 @@ legacy four-frame fallback still present (130,211 B), pulse-rifle image
 architecture host data is 4,168 B; Glon actor state is about 27 tagged cells
 (~216 B) plus a small host interaction table. Loader is 48,516 cells and stable
 over 10,000 ticks; heap high-water 35,168. Glon source 195 lines / 6,787 B;
-native host 8,051 lines vs the GCS-12 baseline 6,887.
+native host 8,410 lines vs the GCS-12 baseline 6,887.
 
 ## Verification
 
 Automated:
 - acquisition and pickup proximity;
 - native ray hit and miss;
+- doorway fire through the open laboratory/cargo aperture, using the camera
+  ray, actual spatial query and Glon damage event (not an injected hit event);
+- closed-door blocked / open-door clear LOS, object-height and player-radius
+  obstruction regression, including a cargo-doorway-edge shot that the old
+  2D/player-radius LOS reported BLOCKED;
 - miss and hit ammunition consumption;
 - alien damage and four-hit victory;
 - player death and result;
@@ -189,9 +227,10 @@ Automated:
 - loader stability over 10,000 ticks;
 - architecture/object registration hashes, material test, 100-room grid and
   frozen S1;
-- directional frame selection and invariant muzzle anchor at three resolutions;
-- HUD zero-ammunition rendering and captured firing frames at 960x600,
-  1280x720 and 1920x1080.
+- directional frame selection and native-pixel muzzle anchor at three
+  resolutions;
+- HUD zero-ammunition rendering, hitmarker and captured firing frames at
+  960x600, 1280x720 and 1920x1080.
 
 Actual Windows packaged launcher was run without arguments and captured the
 bridge/cargo and winning HUD frames. Physical movement, aiming, audio and
@@ -200,7 +239,7 @@ gameplay feel remain owner verification, not automated acceptance.
 ## Known limitations
 
 - Reload is not implemented; 24 rounds are sufficient for one alien.
-- Alien hit/death visuals reuse tinted idle/attack art; no authored death frames.
+- Alien hit/death visuals reuse tinted idle/attack art; no authored death frames. The added hitmarker is HUD feedback, not new character art.
 - Alien patrol and navigation use cargo-bay waypoints and room-graph portal
   targets; this is not a general navmesh or crowd system.
 - The host executes patrol/pursuit movement using collision; Glon owns states

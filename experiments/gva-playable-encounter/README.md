@@ -40,7 +40,7 @@ and the GVA spec/scene/actor/weapon/audio assets.
    result.
 
 Controls: `WASD` move, mouse look, `F` or left mouse fire, `E` interact,
-`R` restart, `Esc` exit.
+`R` restart, `F3` diagnostic overlay, `Esc` exit.
 
 ## Glon authority
 
@@ -82,9 +82,10 @@ only the frontal approach alternates two frames.
 
 Automated Linux and packaged Windows GVA tests pass: acquisition, miss/hit,
 ammo, alien victory, player death, restart, jamb-mounted switch/door from both
-sides, pursuit heading, directional frame selection, muzzle anchor, loaders,
-HUD zero-ammo rendering and native ray/collision checks. Architecture, objects, materials, grid and frozen
-S1 regressions pass. Physical Windows gameplay acceptance by the project owner
-is still required. See `GVA-ENCOUNTER.md` and `evidence/`.
+sides, pursuit heading, directional frame selection, native-pixel muzzle
+anchor, loaders, HUD zero-ammo/hit feedback, closed/open-door LOS, and doorway
+fire/damage/death through the actual camera ray and spatial query. Architecture,
+objects, materials, grid and frozen S1 regressions pass. Physical Windows
+gameplay acceptance by the project owner is still required. See `GVA-ENCOUNTER.md` and `evidence/`.
 
 No push, merge, tag or deployment.

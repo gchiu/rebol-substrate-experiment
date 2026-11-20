@@ -1815,6 +1815,32 @@ launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
 22,016 triangles preserved; Linux 33.6 FPS vs native Windows 57.3 FPS, startup
 739.018 ms warm / 970.603 ms latest (observed 657-1,176 ms) Windows. Physical gameplay acceptance pending. No push/merge/tag.
 
+## 11am.3 GVA physical failure: muzzle and doorway damage (2026-11-20)
+
+Third physical Windows test rejected the muzzle flash and reported firing at a
+visible alien through an open doorway with ammo decreasing but no damage.
+Native weapon inspection found the old anchor `(0.035,0.660)` on the supporting
+forearm; the visible barrel opening is `(188,96)` of `768x406`. The full texture
+is drawn without crop/flip; the flash now uses that point through the same
+scaled/recoiled rectangle. Annotated source and rendered before/after evidence
+are in `evidence/muzzle/`.
+
+Damage failure was obstruction: 2D LOS used movement colliders inflated by
+`PLAYER_RADIUS` and all objects as full-height, so a player at a doorway/crate
+began inside the first sample and every shot was BLOCKED. GVA now casts a 3D
+camera-height ray with point walkability, true object AABB heights, and door
+leaves only at ray height; open apertures clear. The hit volume is a
+`1.30x1.80x1.30` AABB matching the 1.8 m billboard rather than the old sphere
+that missed head/feet. Range 60 m and 25 damage are unchanged; muzzle offset is
+presentation-only. Added hitmarker, F3/`GVA_DIAG` overlay (health/state/AABB/ray/
+intersection/distance/blocker/result/damage/muzzle point) and fixed
+`--gva-ray-test` probes. Linux and Windows e2e/test pass the new closed/open-door
+LOS, cargo-doorway-edge false-block, and four-shot doorway damage-to-death
+regressions without injected hit
+events. Physical acceptance pending; side/rear walk-cycle limitation remains.
+No new artwork, lighting, texture, Android or architecture work. No
+push/merge/tag/deploy.
+
 ## 11am.2 GVA physical gameplay corrections (2026-11-20)
 
 Second physical playtest found four remaining defects. Door controls are now
@@ -1826,9 +1852,8 @@ directional heading/frame selection. The host now tracks patrol/pursuit heading,
 faces the player in attack and selects front/three-quarter/side/rear/attack
 frames from the camera-relative bearing; Glon keeps actor authority. HUD moved
 to health bottom-left, large ammo bottom-right with red `00`, centred crosshair,
-upper objective and lower prompt. Muzzle flash uses explicit sprite anchor
-`(0.035,0.660)` transformed through the same scaled/recoiled weapon rectangle;
-the old screen coordinate is gone. Linux e2e/test and Windows package tests pass;
+upper objective and lower prompt. Muzzle flash used the rejected `(0.035,0.660)` anchor in this entry; see
+11am.3 for the corrected native `(188,96)` barrel opening. Linux e2e/test and Windows package tests pass;
 physical acceptance pending. Directional art has no side/rear walk cycle.
 
 ## 11am. GVA door usability correction (2026-11-20)
