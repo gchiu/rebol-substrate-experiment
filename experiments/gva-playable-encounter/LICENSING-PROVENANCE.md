@@ -62,7 +62,7 @@ their source art:
   crops from the owner-supplied alien animation reference, normalized to
   192x144 RGBA by the AVP pipeline. See `assets/alien/README.md` and
   `REFERENCE-README.md`.
-- `assets/audio/sfx/{rifle_shot,cargo_impact,alien_shriek,wall_thud}.wav`:
+- `assets/audio/sfx/{rifle_shot,cargo_impact,alien_shriek,wall_thud,door_open,door_close}.wav`:
   CC0 1.0 Freesound recordings listed in `assets/audio/sfx/SOURCE.txt`, with the
   conversions described there.
 

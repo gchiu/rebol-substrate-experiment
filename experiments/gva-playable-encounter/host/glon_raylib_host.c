@@ -237,7 +237,7 @@ static World world;
 static int world_mode;
 static int gva_mode;
 static cell gva_tick_block, gva_status_block, gva_reset_block;
-#define GVA_STATUS_COUNT 14
+#define GVA_STATUS_COUNT 15
 static int gva_status[GVA_STATUS_COUNT];
 static Vector3 gva_alien = {-1.0f, 0.0f, -1.0f};
 static Vector3 gva_spawn_alien = {-1.0f, 0.0f, -1.0f};
@@ -252,7 +252,18 @@ static Texture2D gva_alien_tex[4];
 static Texture2D gva_weapon_tex;
 static int gva_assets_ready;
 static Sound gva_snd_rifle, gva_snd_impact, gva_snd_shriek, gva_snd_thud;
+static Sound gva_snd_door_open, gva_snd_door_close;
 static int gva_audio_ready;
+#define GVA_MAX_INTERACT 8
+enum { GVA_INTERACT_PICKUP = 1, GVA_INTERACT_DOOR = 2 };
+typedef struct {
+    int type, id, axis, face;
+    Vector3 pos;
+    float radius;
+} GvaInteraction;
+static GvaInteraction gva_interactions[GVA_MAX_INTERACT];
+static int gva_ninteractions;
+static int gva_door_conn = -1;
 static int world_glon_ready;
 static SceneConfig world_mat_cfg;
 static double world_build_ms, world_ingest_ms, world_geom_ms, world_material_ms, world_total_ms;
@@ -2857,17 +2868,9 @@ static void world_apply(void) {
             if ((c->a == 0 && c->b == 3) || (c->a == 3 && c->b == 0)) {
                 door_count = 1;
                 doors[0].x = c->x; doors[0].z = c->z; doors[0].w = c->width;
-                door_axis[0] = c->axis; door0 = doors[0];
+                door_axis[0] = c->axis; door0 = doors[0]; gva_door_conn = i;
                 break;
             }
-        }
-        if (world.nrooms > 0) {
-            switch_count = 1;
-            switch_visible[0] = 1;
-            switch_pos_x[0] = world.rooms[0].x - 5.0f;
-            switch_pos_y[0] = 1.2f;
-            switch_pos_z[0] = world.rooms[0].z - 2.0f;
-            switch_rot[0] = 0;
         }
         for (int i = 0; i < DOOR_COUNT; i++) { door_open[i] = 0; door_target[i] = 0; door_timer[i] = 0; }
         for (int i = 0; i < switch_count; i++) switch_state[i] = 0;
@@ -3038,6 +3041,8 @@ static int world_object_collision(float x, float z);
 static int door_leaf_collision(float x, float z);
 static int world_room_at(float x, float z);
 
+static void gva_build_interactions(void);
+
 static int gva_read_status(void) {
     int n = r0_s1_run_persistent(gva_status_block);
     if (!r0_s1_ran_cleanly() || n != GVA_STATUS_COUNT) {
@@ -3045,9 +3050,11 @@ static int gva_read_status(void) {
         glon_errors++;
         return -1;
     }
+    int old_has = gva_has_weapon, old_pickup = gva_pickup_visible;
     for (int i = 0; i < GVA_STATUS_COUNT; i++) gva_status[i] = (int)int_val(r0_s1_result(i, n));
     gva_has_weapon = gva_status[2];
     gva_pickup_visible = gva_status[3];
+    if (old_has != gva_has_weapon || old_pickup != gva_pickup_visible) gva_build_interactions();
     if (door_count > 0) {
         door_open[0] = gva_status[8];
         door_target[0] = gva_status[9];
@@ -3061,15 +3068,18 @@ static int gva_tick(void) {
     return gva_read_status();
 }
 
+static void gva_build_interactions(void);
+
 static int gva_load(void) {
     char path[4096];
     snprintf(path, sizeof path, "%s/experiments/gva-playable-encounter/gameplay.glon", root_dir);
     load_file(path);
     gva_tick_block = parse_source("[ gva/tick ]", "gva tick block");
     gva_reset_block = parse_source("[ gva/reset ]", "gva reset block");
-    gva_status_block = parse_source("[ values [ gva/player-health gva/ammo gva/has-weapon gva/pickup-visible gva/alien-health gva/alien-state gva/result gva/switch gva/door-open gva/door-target gva/attack-event gva/hit-event gva/fire-event gva/move-mode ] ]", "gva status block");
+    gva_status_block = parse_source("[ values [ gva/player-health gva/ammo gva/has-weapon gva/pickup-visible gva/alien-health gva/alien-state gva/result gva/switch gva/door-open gva/door-target gva/attack-event gva/hit-event gva/fire-event gva/move-mode gva/objective ] ]", "gva status block");
     if (run_block(gva_reset_block, "gva reset") != 0) return -1;
     if (gva_read_status() != 0) return -1;
+    gva_build_interactions();
     return 0;
 }
 
@@ -3184,7 +3194,10 @@ static void gva_move_alien(float dt) {
     if (!gva_point_blocked(gva_alien.x, gva_alien.z + dz)) gva_alien.z += dz;
 }
 
+static int gva_last_door_blocked = -1;
+
 static void gva_reset_scene_positions(void) {
+    gva_last_door_blocked = -1;
     player.pos = (Vector3){spawn_x, spawn_y, spawn_z};
     player.yaw = (float)spawn_yaw;
     player.pitch = -4.0f;
@@ -3192,6 +3205,67 @@ static void gva_reset_scene_positions(void) {
     gva_patrol_i = 0;
     if (door_count > 0) { door_open[0] = 0; door_target[0] = 0; }
     if (switch_count > 0) switch_state[0] = 0;
+}
+
+static void gva_build_interactions(void) {
+    gva_ninteractions = 0;
+    if (gva_pickup_visible && !gva_has_weapon && gva_ninteractions < GVA_MAX_INTERACT) {
+        GvaInteraction *it = &gva_interactions[gva_ninteractions++];
+        it->type = GVA_INTERACT_PICKUP; it->id = 0; it->axis = 0; it->face = 0;
+        it->pos = gva_weapon_pickup; it->pos.y = 1.0f; it->radius = 1.8f;
+    }
+    if (door_count < 1 || doors[0].w <= 0.01f || gva_door_conn < 0) return;
+    WorldConn *c = &world.conns[gva_door_conn];
+    float px = doors[0].x, pz = doors[0].z, w = doors[0].w;
+    if (door_axis[0] == 0) {
+        float wall[2] = {c->hi, c->lo};
+        int faces[2] = {1, -1};
+        for (int side = 0; side < 2; side++) {
+            for (int sx = -1; sx <= 1; sx += 2) {
+                if (gva_ninteractions >= GVA_MAX_INTERACT) return;
+                GvaInteraction *it = &gva_interactions[gva_ninteractions++];
+                it->type = GVA_INTERACT_DOOR; it->id = 0; it->axis = 1; it->face = faces[side];
+                it->pos = (Vector3){px + (float)sx * (w * 0.5f + 0.55f), 1.35f,
+                                    wall[side] + (float)faces[side] * 0.06f};
+                it->radius = 2.0f;
+            }
+        }
+    } else {
+        float wall[2] = {c->hi, c->lo};
+        int faces[2] = {1, -1};
+        for (int side = 0; side < 2; side++) {
+            for (int sz = -1; sz <= 1; sz += 2) {
+                if (gva_ninteractions >= GVA_MAX_INTERACT) return;
+                GvaInteraction *it = &gva_interactions[gva_ninteractions++];
+                it->type = GVA_INTERACT_DOOR; it->id = 0; it->axis = 0; it->face = faces[side];
+                it->pos = (Vector3){wall[side] + (float)faces[side] * 0.06f, 1.35f,
+                                    pz + (float)sz * (w * 0.5f + 0.55f)};
+                it->radius = 2.0f;
+            }
+        }
+    }
+}
+
+static int gva_nearest_interaction(float *dist) {
+    int best = -1;
+    float bestd = 1.0e9f;
+    for (int i = 0; i < gva_ninteractions; i++) {
+        GvaInteraction *it = &gva_interactions[i];
+        if (it->type == GVA_INTERACT_PICKUP && (!gva_pickup_visible || gva_has_weapon)) continue;
+        float d = gva_distance2(player.pos.x, player.pos.z, it->pos.x, it->pos.z);
+        if (d <= it->radius * it->radius && d < bestd) { bestd = d; best = i; }
+    }
+    if (dist) *dist = best >= 0 ? sqrtf(bestd) : -1.0f;
+    return best;
+}
+
+static int gva_player_in_doorway(void) {
+    if (door_count < 1 || doors[0].w <= 0.01f) return 0;
+    float dx = player.pos.x - doors[0].x;
+    float dz = player.pos.z - doors[0].z;
+    if (door_axis[0] == 0)
+        return fabsf(dx) < doors[0].w * 0.5f + 0.30f && fabsf(dz) < 0.65f;
+    return fabsf(dz) < doors[0].w * 0.5f + 0.30f && fabsf(dx) < 0.65f;
 }
 
 static int gva_last_near = -1, gva_last_los = -1, gva_last_attack = -1;
@@ -3217,14 +3291,24 @@ static void gva_update_conditions(int fire, int hit, int use, int restart) {
         dispatch_event("gva-fire");
         if (hit) dispatch_event("gva-hit");
     }
+    int blocked = gva_player_in_doorway();
+    if (blocked != gva_last_door_blocked) {
+        dispatch_event(blocked ? "gva-door-blocked" : "gva-door-clear");
+        gva_last_door_blocked = blocked;
+    }
     if (use) {
-        if (gva_near_weapon() && !gva_has_weapon) dispatch_event("gva-pickup");
-        else if (gva_near_switch()) dispatch_event("gva-switch");
+        int nearest = gva_nearest_interaction(NULL);
+        if (nearest >= 0 && gva_interactions[nearest].type == GVA_INTERACT_PICKUP)
+            dispatch_event("gva-pickup");
+        else if (nearest >= 0 && gva_interactions[nearest].type == GVA_INTERACT_DOOR)
+            dispatch_event("gva-door-toggle");
     }
     if (restart) {
         dispatch_event("gva-restart");
         gva_reset_scene_positions();
+        gva_build_interactions();
         gva_last_near = gva_last_los = gva_last_attack = -1;
+        gva_last_door_blocked = -1;
     }
 }
 
@@ -3609,7 +3693,7 @@ static void draw_door(int i) {
             draw_box_s(x - (w*0.25f + travel*0.5f), DOOR_H*0.5f, z, lw, DOOR_H, 0.12f, leaf, 3);
             draw_box_s(x + (w*0.25f + travel*0.5f), DOOR_H*0.5f, z, lw, DOOR_H, 0.12f, leaf, 3);
         }
-        draw_box(x, 3.0f, z + 0.22f, 0.22f, 0.22f, 0.06f, lamp);
+        if (!gva_mode) draw_box(x, 3.0f, z + 0.22f, 0.22f, 0.22f, 0.06f, lamp);
     } else {
         draw_box_s(x, DOOR_H*0.5f, z - w*0.5f - 0.15f, 0.35f, DOOR_H, 0.3f, frame, 3);
         draw_box_s(x, DOOR_H*0.5f, z + w*0.5f + 0.15f, 0.35f, DOOR_H, 0.3f, frame, 3);
@@ -3619,7 +3703,7 @@ static void draw_door(int i) {
             draw_box_s(x, DOOR_H*0.5f, z - (w*0.25f + travel*0.5f), 0.12f, DOOR_H, lw, leaf, 3);
             draw_box_s(x, DOOR_H*0.5f, z + (w*0.25f + travel*0.5f), 0.12f, DOOR_H, lw, leaf, 3);
         }
-        draw_box(x + 0.22f, 3.0f, z, 0.06f, 0.22f, 0.22f, lamp);
+        if (!gva_mode) draw_box(x + 0.22f, 3.0f, z, 0.06f, 0.22f, 0.22f, lamp);
     }
 }
 
@@ -3851,6 +3935,9 @@ static void gva_draw_hud(void);
 static void gva_load_assets(void);
 static void gva_unload_assets(void);
 static int gva_interactive(const char *arch);
+static void gva_build_interactions(void);
+static int gva_nearest_interaction(float *dist);
+static int gva_player_in_doorway(void);
 
 static float gcs11_clamp(float v, float lo, float hi) {
     return v < lo ? lo : (v > hi ? hi : v);
@@ -6592,6 +6679,10 @@ static void gva_load_assets(void) {
         gva_snd_shriek = LoadSound(ap);
         snprintf(ap, sizeof ap, "%s/experiments/gva-playable-encounter/assets/audio/sfx/wall_thud.wav", root_dir);
         gva_snd_thud = LoadSound(ap);
+        snprintf(ap, sizeof ap, "%s/experiments/gva-playable-encounter/assets/audio/sfx/door_open.wav", root_dir);
+        gva_snd_door_open = LoadSound(ap);
+        snprintf(ap, sizeof ap, "%s/experiments/gva-playable-encounter/assets/audio/sfx/door_close.wav", root_dir);
+        gva_snd_door_close = LoadSound(ap);
         gva_audio_ready = (gva_snd_rifle.frameCount > 0);
     }
     printf("GVA assets textures=%d audio=%d weapon_pickup=%.2f,%.2f alien_spawn=%.2f,%.2f\n",
@@ -6607,6 +6698,8 @@ static void gva_unload_assets(void) {
         if ((gva_snd_impact.frameCount > 0)) UnloadSound(gva_snd_impact);
         if ((gva_snd_shriek.frameCount > 0)) UnloadSound(gva_snd_shriek);
         if ((gva_snd_thud.frameCount > 0)) UnloadSound(gva_snd_thud);
+        if ((gva_snd_door_open.frameCount > 0)) UnloadSound(gva_snd_door_open);
+        if ((gva_snd_door_close.frameCount > 0)) UnloadSound(gva_snd_door_close);
         CloseAudioDevice();
     }
 }
@@ -6621,7 +6714,35 @@ static Texture2D gva_alien_frame(void) {
     return gva_alien_tex[0];
 }
 
+static void gva_draw_panels(Camera3D camera) {
+    (void)camera;
+    int open = door_count > 0 && (door_target[0] > 0 || door_open[0] > 0);
+    Color led = open ? (Color){70, 240, 120, 255} : (Color){245, 65, 45, 255};
+    Color led_dim = open ? (Color){30, 100, 55, 255} : (Color){100, 28, 22, 255};
+    for (int i = 0; i < gva_ninteractions; i++) {
+        GvaInteraction *it = &gva_interactions[i];
+        if (it->type != GVA_INTERACT_DOOR) continue;
+        float x = it->pos.x, y = it->pos.y, z = it->pos.z;
+        float wx = it->axis == 0 ? 0.12f : 0.62f;
+        float wz = it->axis == 0 ? 0.62f : 0.12f;
+        draw_box_s(x, y, z, wx, 0.82f, wz, (Color){28, 36, 40, 255}, 10);
+        draw_box(x, y + 0.30f, z, wx + 0.02f, 0.06f, wz + 0.02f, (Color){18, 22, 25, 255});
+        float bx = x + (it->axis == 0 ? (float)it->face * 0.075f : 0.0f);
+        float bz = z + (it->axis == 1 ? (float)it->face * 0.075f : 0.0f);
+        draw_box(bx, y - 0.10f, bz,
+                 it->axis == 0 ? 0.05f : 0.30f, 0.22f,
+                 it->axis == 0 ? 0.30f : 0.05f, (Color){18, 24, 28, 255});
+        DrawSphere((Vector3){bx, y - 0.10f, bz}, 0.10f,
+                   open ? (Color){120, 230, 150, 255} : (Color){220, 80, 60, 255});
+        float lx = x + (it->axis == 0 ? (float)it->face * 0.085f : 0.0f);
+        float lz = z + (it->axis == 1 ? (float)it->face * 0.085f : 0.0f);
+        DrawSphere((Vector3){lx, y + 0.25f, lz}, 0.11f, led_dim);
+        DrawSphere((Vector3){lx, y + 0.25f, lz}, 0.075f, led);
+    }
+}
+
 static void gva_draw_world(Camera3D camera) {
+    gva_draw_panels(camera);
     if (gva_status[6] != 0 && gva_status[6] != 1) { /* loss still shows scene */ }
     if (gva_status[3] && gva_assets_ready) {
         Vector3 p = gva_weapon_pickup;
@@ -6661,10 +6782,23 @@ static void gva_draw_hud(void) {
     else
         DrawText("NO WEAPON", 20, 48, 22, dim);
     DrawText("WASD move  mouse look  F/click fire  E interact  R restart  ESC exit", 20, h - 30, 16, dim);
-    if (gva_pickup_visible && gva_near_weapon())
-        DrawText("E  ACQUIRE PULSE RIFLE", 20, 82, 20, (Color){245, 210, 110, 255});
-    else if (gva_near_switch())
-        DrawText("E  TOGGLE CARGO ACCESS SWITCH", 20, 82, 20, (Color){245, 210, 110, 255});
+    const char *objective = "Locate and acquire the pulse rifle.";
+    if (gva_status[14] == 1) objective = "Proceed to the cargo bay.";
+    else if (gva_status[14] == 2) objective = "Eliminate the alien.";
+    DrawText(TextFormat("OBJECTIVE: %s", objective), 20, 82, 19, (Color){235, 214, 140, 255});
+    int nearest = gva_nearest_interaction(NULL);
+    if (nearest >= 0) {
+        const char *prompt = NULL;
+        if (gva_interactions[nearest].type == GVA_INTERACT_PICKUP)
+            prompt = "[E] PICK UP PULSE RIFLE";
+        else if (gva_interactions[nearest].type == GVA_INTERACT_DOOR)
+            prompt = (door_target[0] > 0 || door_open[0] > 0) ? "[E] CLOSE DOOR" : "[E] OPEN DOOR";
+        if (prompt) {
+            int tw = MeasureText(prompt, 24);
+            DrawRectangle(w / 2 - tw / 2 - 12, h - 92, tw + 24, 38, (Color){8, 12, 14, 205});
+            DrawText(prompt, w / 2 - tw / 2, h - 84, 24, (Color){245, 220, 120, 255});
+        }
+    }
     if (gva_has_weapon && (gva_weapon_tex.id != 0)) {
         float recoil = 0;
         if (gva_status[1] < gva_prev_ammo) recoil = 18.0f;
@@ -6700,7 +6834,36 @@ static int gva_interactive(const char *arch) {
     gva_reset_scene_positions();
     if (gva_read_status() != 0) return 2;
     const char *shot_scene = getenv("GVA_SHOT_SCENE");
-    if (shot_scene && !strcmp(shot_scene, "cargo")) {
+    if (shot_scene && !strcmp(shot_scene, "start")) {
+        player.pos = (Vector3){spawn_x, spawn_y, spawn_z};
+        player.yaw = (float)spawn_yaw; player.pitch = -4.0f;
+        if (gva_tick() != 0) return 2;
+    } else if (shot_scene && (!strcmp(shot_scene, "door") || !strcmp(shot_scene, "panel") || !strcmp(shot_scene, "door-open"))) {
+        int di = -1;
+        for (int i = 0; i < gva_ninteractions; i++)
+            if (gva_interactions[i].type == GVA_INTERACT_DOOR) { di = i; break; }
+        if (di >= 0) {
+            GvaInteraction *it = &gva_interactions[di];
+            if (!strcmp(shot_scene, "door")) {
+                player.pos = (Vector3){doors[0].x, 1.7f, doors[0].z + 3.0f};
+                player.yaw = 0.0f; player.pitch = -3.0f;
+            } else {
+                float nx = it->axis == 0 ? (float)it->face : 0.0f;
+                float nz = it->axis == 1 ? (float)it->face : 0.0f;
+                player.pos = (Vector3){it->pos.x + nx * 1.6f, 1.7f, it->pos.z + nz * 1.6f};
+                player.yaw = atan2f(-nx, nz) * RAD2DEG;
+                player.pitch = -2.0f;
+            }
+            if (!strcmp(shot_scene, "door-open")) {
+                if (gva_nearest_interaction(NULL) < 0) {
+                    player.pos = (Vector3){doors[0].x - 1.1f, 1.7f, doors[0].z + 1.6f};
+                    player.yaw = 0.0f;
+                }
+                dispatch_event("gva-door-toggle");
+                for (int i = 0; i < 20; i++) if (gva_tick() != 0) return 2;
+            } else if (gva_tick() != 0) return 2;
+        }
+    } else if (shot_scene && !strcmp(shot_scene, "cargo")) {
         player.pos = (Vector3){gva_spawn_alien.x - 4.0f, 1.7f, gva_spawn_alien.z};
         player.yaw = 90.0f; player.pitch = -3.0f;
         dispatch_event("gva-near"); dispatch_event("gva-los");
@@ -6710,10 +6873,6 @@ static int gva_interactive(const char *arch) {
     } else if (shot_scene && !strcmp(shot_scene, "bridge")) {
         player.pos = (Vector3){gva_weapon_pickup.x, 1.7f, gva_weapon_pickup.z + 1.6f};
         player.yaw = 0.0f; player.pitch = -8.0f;
-        if (gva_tick() != 0) return 2;
-    } else if (shot_scene && !strcmp(shot_scene, "switch")) {
-        player.pos = (Vector3){switch_pos_x[0], 1.7f, switch_pos_z[0] + 1.5f};
-        player.yaw = 0.0f; player.pitch = -5.0f;
         if (gva_tick() != 0) return 2;
     } else if (shot_scene && (!strcmp(shot_scene, "combat") || !strcmp(shot_scene, "win") || !strcmp(shot_scene, "lose"))) {
         player.pos = (Vector3){gva_spawn_alien.x - 3.0f, 1.7f, gva_spawn_alien.z};
@@ -6734,7 +6893,7 @@ static int gva_interactive(const char *arch) {
            world_total_ms, gva_status[0], gva_status[1], (int)gva_spawn_alien.x, (int)gva_spawn_alien.z, gva_status[6]);
     SetTargetFPS(60);
     DisableCursor();
-    int prev_ammo = gva_status[1], prev_health = gva_status[0], prev_alien = gva_status[4], prev_state = gva_status[5], prev_result = gva_status[6], prev_switch = gva_status[7];
+    int prev_ammo = gva_status[1], prev_health = gva_status[0], prev_alien = gva_status[4], prev_state = gva_status[5], prev_result = gva_status[6], prev_switch = gva_status[7], prev_door_target = gva_status[9];
     const char *bench_env = getenv("GVA_BENCH");
     int bench_frames = bench_env ? atoi(bench_env) : 0;
     int bench_n = 0; int64_t bench_sum = 0;
@@ -6757,11 +6916,14 @@ static int gva_interactive(const char *arch) {
             if (gva_status[5] == 1 && (prev_state == 0 || prev_state == 6) && (gva_snd_shriek.frameCount > 0)) PlaySound(gva_snd_shriek);
             if (gva_status[5] == 2 && prev_state != 2 && (gva_snd_shriek.frameCount > 0)) PlaySound(gva_snd_shriek);
             if (gva_status[6] == 1 && prev_result != 1 && (gva_snd_shriek.frameCount > 0)) PlaySound(gva_snd_shriek);
-            if (gva_status[7] != prev_switch && (gva_snd_thud.frameCount > 0)) PlaySound(gva_snd_thud);
+            if (gva_status[9] != prev_door_target) {
+                if (gva_status[9] > 0 && (gva_snd_door_open.frameCount > 0)) PlaySound(gva_snd_door_open);
+                else if (gva_status[9] == 0 && (gva_snd_door_close.frameCount > 0)) PlaySound(gva_snd_door_close);
+            }
         }
         gva_prev_ammo = prev_ammo;
         prev_ammo = gva_status[1]; prev_health = gva_status[0]; prev_alien = gva_status[4];
-        prev_state = gva_status[5]; prev_result = gva_status[6]; prev_switch = gva_status[7];
+        prev_state = gva_status[5]; prev_result = gva_status[6]; prev_switch = gva_status[7]; prev_door_target = gva_status[9];
         BeginDrawing();
         ClearBackground((Color){10, 14, 18, 255});
         Camera3D c = camera_from_player(1280.0f / 720.0f);
@@ -6793,6 +6955,186 @@ static int gva_interactive(const char *arch) {
     world_free();
     CloseWindow();
     return 0;
+}
+
+static int gva_walk_to(float tx, float tz) {
+    for (int i = 0; i < 8000; i++) {
+        float dx = tx - player.pos.x, dz = tz - player.pos.z;
+        if (dx * dx + dz * dz < 0.0225f) return 1;
+        float len = sqrtf(dx * dx + dz * dz);
+        float step = 0.055f;
+        if (step > len) step = len;
+        player.yaw = atan2f(dx, -dz) * RAD2DEG;
+        try_move(dx / len * step, 0.0f);
+        try_move(0.0f, dz / len * step);
+        gva_update_conditions(0, 0, 0, 0);
+        if (gva_tick() != 0) return 0;
+    }
+    return 0;
+}
+
+static int gva_find_door_panel(int side) {
+    for (int i = 0; i < gva_ninteractions; i++) {
+        GvaInteraction *it = &gva_interactions[i];
+        if (it->type == GVA_INTERACT_DOOR && (side == 0 || it->face == side)) return i;
+    }
+    return -1;
+}
+
+static void gva_panel_approach(int idx, float *x, float *z) {
+    GvaInteraction *it = &gva_interactions[idx];
+    float nx = it->axis == 0 ? (float)it->face : 0.0f;
+    float nz = it->axis == 1 ? (float)it->face : 0.0f;
+    *x = it->pos.x + nx * 1.55f;
+    *z = it->pos.z + nz * 1.55f;
+}
+
+static int gva_e2e_test(const char *arch) {
+    gva_mode = 1;
+    if (world_prepare_arch(arch) != 0) return 2;
+    int fails = 0;
+    gva_reset_scene_positions();
+    if (gva_tick() != 0) return 2;
+    printf("GVA_E2E start pos=%.2f,%.2f objective=%d health=%d ammo=%d\n",
+           player.pos.x, player.pos.z, gva_status[14], gva_status[0], gva_status[1]);
+    if (gva_status[14] != 0) { printf("GVA_E2E FAIL initial objective\n"); fails++; }
+
+    /* 1. Walk to the rifle using normal movement, then use the normal E action. */
+    if (!gva_walk_to(5.55f, 0.0f) || !gva_walk_to(5.55f, -1.55f) ||
+        !gva_walk_to(gva_weapon_pickup.x, gva_weapon_pickup.z + 1.45f)) {
+        printf("GVA_E2E FAIL walk to rifle pos=%.2f,%.2f\n", player.pos.x, player.pos.z); fails++;
+    }
+    int ni = gva_nearest_interaction(NULL);
+    if (ni < 0 || gva_interactions[ni].type != GVA_INTERACT_PICKUP) {
+        printf("GVA_E2E FAIL rifle prompt selection ni=%d\n", ni); fails++;
+    }
+    gva_update_conditions(0, 0, 1, 0);
+    if (gva_tick() != 0) return 2;
+    if (gva_status[2] != 1 || gva_status[14] != 1) {
+        printf("GVA_E2E FAIL rifle acquisition weapon=%d objective=%d\n", gva_status[2], gva_status[14]); fails++;
+    } else printf("GVA_E2E PASS rifle acquisition\n");
+    if (!gva_walk_to(0.0f, 0.8f)) { printf("GVA_E2E FAIL leave rifle\n"); fails++; }
+    if (gva_nearest_interaction(NULL) >= 0) { printf("GVA_E2E FAIL prompt did not clear\n"); fails++; }
+    else printf("GVA_E2E PASS contextual prompt clears at range\n");
+
+    /* 2. Approach the bridge-side visible panel and open the door. */
+    int pidx = gva_find_door_panel(1);
+    if (pidx < 0) { printf("GVA_E2E FAIL no bridge-side door panel\n"); fails++; }
+    else {
+        float px, pz; gva_panel_approach(pidx, &px, &pz);
+        if (!gva_walk_to(px, pz)) { printf("GVA_E2E FAIL walk to bridge panel\n"); fails++; }
+        ni = gva_nearest_interaction(NULL);
+        if (ni < 0 || gva_interactions[ni].type != GVA_INTERACT_DOOR) {
+            printf("GVA_E2E FAIL door prompt selection ni=%d\n", ni); fails++;
+        }
+        gva_update_conditions(0, 0, 1, 0);
+        if (gva_tick() != 0) return 2;
+        for (int i = 0; i < 20; i++) if (gva_tick() != 0) return 2;
+        if (gva_status[9] != 64 || gva_status[8] != 64 || door_leaf_collision(doors[0].x, doors[0].z)) {
+            printf("GVA_E2E FAIL door open target=%d open=%d\n", gva_status[9], gva_status[8]); fails++;
+        } else printf("GVA_E2E PASS door opens from bridge panel\n");
+    }
+
+    /* 3. Walk through the aperture and verify the laboratory side is reachable. */
+    if (!gva_walk_to(0.0f, -3.5f) || !gva_walk_to(0.0f, -8.8f) || !gva_walk_to(0.0f, -13.0f)) {
+        printf("GVA_E2E FAIL walk through door pos=%.2f,%.2f\n", player.pos.x, player.pos.z); fails++;
+    } else printf("GVA_E2E PASS through doorway into laboratory\n");
+
+    /* 4. Operate the panel from the laboratory side, then reopen. */
+    int lidx = gva_find_door_panel(-1);
+    if (lidx < 0) { printf("GVA_E2E FAIL no laboratory-side door panel\n"); fails++; }
+    else {
+        float px, pz; gva_panel_approach(lidx, &px, &pz);
+        if (!gva_walk_to(px, pz)) { printf("GVA_E2E FAIL walk to lab panel\n"); fails++; }
+        if (gva_nearest_interaction(NULL) != lidx) { printf("GVA_E2E FAIL lab panel selection\n"); fails++; }
+        gva_update_conditions(0, 0, 1, 0);
+        if (gva_tick() != 0) return 2;
+        for (int i = 0; i < 20; i++) if (gva_tick() != 0) return 2;
+        if (gva_status[9] != 0 || gva_status[8] != 0) { printf("GVA_E2E FAIL lab close\n"); fails++; }
+        gva_update_conditions(0, 0, 1, 0);
+        if (gva_tick() != 0) return 2;
+        for (int i = 0; i < 20; i++) if (gva_tick() != 0) return 2;
+        if (gva_status[9] != 64 || gva_status[8] != 64) { printf("GVA_E2E FAIL lab reopen\n"); fails++; }
+        else printf("GVA_E2E PASS door operable from both sides\n");
+    }
+
+    /* 5. Navigate lab -> cargo and let the alien detect and attack. */
+    int cargo_conn = -1;
+    for (int i = 0; i < world.nconn; i++)
+        if ((world.conns[i].a == 3 && world.conns[i].b == 5) ||
+            (world.conns[i].a == 5 && world.conns[i].b == 3)) { cargo_conn = i; break; }
+    if (cargo_conn < 0) { printf("GVA_E2E FAIL no cargo connection\n"); fails++; }
+    else {
+        if (!gva_walk_to(world.conns[cargo_conn].x, world.conns[cargo_conn].z)) {
+            printf("GVA_E2E FAIL walk to cargo portal pos=%.2f,%.2f\n", player.pos.x, player.pos.z); fails++;
+        }
+        if (!gva_walk_to(9.5f, -15.0f) || !gva_walk_to(gva_spawn_alien.x - 2.2f, gva_spawn_alien.z)) {
+            printf("GVA_E2E FAIL walk into cargo pos=%.2f,%.2f\n", player.pos.x, player.pos.z); fails++;
+        }
+        for (int i = 0; i < 20; i++) {
+            gva_update_conditions(0, 0, 0, 0);
+            if (gva_tick() != 0) return 2;
+        }
+        if (gva_status[5] != 1 && gva_status[5] != 2) {
+            printf("GVA_E2E FAIL alien detection state=%d\n", gva_status[5]); fails++;
+        } else printf("GVA_E2E PASS alien detection\n");
+        if (gva_status[14] != 2) { printf("GVA_E2E FAIL combat objective=%d\n", gva_status[14]); fails++; }
+    }
+
+    /* 6. Let the alien kill the player, then restart through the normal input. */
+    for (int i = 0; i < 800; i++) {
+        gva_update_conditions(0, 0, 0, 0);
+        if (gva_tick() != 0) return 2;
+        gva_move_alien(0.05f);
+    }
+    if (gva_status[6] != 2 || gva_status[0] != 0) {
+        printf("GVA_E2E FAIL player death result=%d health=%d\n", gva_status[6], gva_status[0]); fails++;
+    } else printf("GVA_E2E PASS player death\n");
+    gva_update_conditions(0, 0, 0, 1);
+    if (gva_tick() != 0) return 2;
+    if (gva_status[6] != 0 || gva_status[0] != 100 || gva_status[2] != 0) {
+        printf("GVA_E2E FAIL restart result=%d health=%d weapon=%d\n", gva_status[6], gva_status[0], gva_status[2]); fails++;
+    } else printf("GVA_E2E PASS player-facing restart\n");
+
+    /* 7. Repeat the player-facing route, then kill the alien. */
+    if (!gva_walk_to(5.55f, 0.0f) || !gva_walk_to(5.55f, -1.55f) ||
+        !gva_walk_to(gva_weapon_pickup.x, gva_weapon_pickup.z + 1.45f)) { printf("GVA_E2E FAIL repeat rifle walk\n"); fails++; }
+    gva_update_conditions(0, 0, 1, 0); if (gva_tick() != 0) return 2;
+    pidx = gva_find_door_panel(1);
+    if (pidx >= 0) {
+        float px, pz; gva_panel_approach(pidx, &px, &pz);
+        if (!gva_walk_to(px, pz)) { printf("GVA_E2E FAIL repeat panel walk\n"); fails++; }
+        gva_update_conditions(0, 0, 1, 0); if (gva_tick() != 0) return 2;
+        for (int i = 0; i < 20; i++) if (gva_tick() != 0) return 2;
+    }
+    if (!gva_walk_to(0.0f, -3.5f) || !gva_walk_to(0.0f, -8.8f) || !gva_walk_to(0.0f, -13.0f)) {
+        printf("GVA_E2E FAIL repeat door passage\n"); fails++;
+    }
+    if (cargo_conn >= 0) {
+        if (!gva_walk_to(world.conns[cargo_conn].x, world.conns[cargo_conn].z)) { printf("GVA_E2E FAIL repeat cargo portal\n"); fails++; }
+        if (!gva_walk_to(9.5f, -15.0f) || !gva_walk_to(gva_spawn_alien.x - 2.2f, gva_spawn_alien.z)) { printf("GVA_E2E FAIL repeat cargo walk\n"); fails++; }
+    }
+    player.yaw = atan2f(gva_alien.x - player.pos.x, -(gva_alien.z - player.pos.z)) * RAD2DEG;
+    for (int k = 0; k < 4; k++) {
+        int hit = gva_hit_alien();
+        gva_update_conditions(1, hit, 0, 0);
+        if (gva_tick() != 0) return 2;
+        for (int i = 0; i < 10; i++) { if (gva_tick() != 0) return 2; gva_move_alien(0.05f); }
+    }
+    if (gva_status[6] != 1 || gva_status[4] != 0) {
+        printf("GVA_E2E FAIL victory result=%d alien=%d\n", gva_status[6], gva_status[4]); fails++;
+    } else printf("GVA_E2E PASS victory after player-facing route\n");
+
+    gva_update_conditions(0, 0, 0, 1);
+    if (gva_tick() != 0) return 2;
+    if (gva_status[6] != 0 || gva_status[0] != 100 || gva_status[7] != 0 ||
+        gva_status[9] != 0 || gva_status[3] != 1) {
+        printf("GVA_E2E FAIL final restart result=%d health=%d switch=%d door=%d pickup=%d\n",
+               gva_status[6], gva_status[0], gva_status[7], gva_status[9], gva_status[3]); fails++;
+    } else printf("GVA_E2E PASS final restart restores door/switch/pickup\n");
+    printf("GVA_E2E loader=%ld heap=%ld %s\n", (long)M[GC_LOADER_HP], r0_s1_heap_high(), fails ? "FAILED" : "PASSED");
+    world_imported_cleanup(); material_cleanup(); world_free();
+    return fails ? 1 : 0;
 }
 
 static int gva_test(const char *arch) {
@@ -6853,12 +7195,21 @@ static int gva_test(const char *arch) {
                gva_status[0], gva_status[1], gva_status[4], gva_status[6]); fails++;
     } else printf("GVA_TEST PASS restart\n");
 
-    player.pos = (Vector3){switch_pos_x[0], 1.7f, switch_pos_z[0] + 1.5f};
-    if (!gva_near_switch()) { printf("GVA_TEST FAIL native switch proximity\n"); fails++; }
+    int door_interaction = -1;
+    for (int i = 0; i < gva_ninteractions; i++)
+        if (gva_interactions[i].type == GVA_INTERACT_DOOR) { door_interaction = i; break; }
+    if (door_interaction < 0) { printf("GVA_TEST FAIL no door control panel\n"); fails++; }
+    else {
+        player.pos = gva_interactions[door_interaction].pos;
+        player.pos.y = 1.7f;
+        if (gva_nearest_interaction(NULL) != door_interaction) {
+            printf("GVA_TEST FAIL door panel proximity\n"); fails++;
+        }
+    }
     if (door_count < 1 || !door_leaf_collision(doors[0].x, doors[0].z)) {
         printf("GVA_TEST FAIL closed door collision\n"); fails++;
     }
-    dispatch_event("gva-switch");
+    dispatch_event("gva-door-toggle");
     if (gva_tick() != 0) return 2;
     for (int i = 0; i < 20; i++) if (gva_tick() != 0) return 2;
     if (gva_status[7] != 1 || gva_status[8] != 64 || door_leaf_collision(doors[0].x, doors[0].z)) {
@@ -7446,6 +7797,10 @@ static int interactive(void) {
 int main(int argc, char **argv) {
     const char *root = getenv("GLON_ROOT");
     if (root && *root) root_dir = root;
+    if (argc > 2 && strcmp(argv[1], "--gva-e2e") == 0) {
+        gva_mode = 1;
+        return gva_e2e_test(argv[2]);
+    }
     if (argc > 2 && strcmp(argv[1], "--gva-test") == 0) {
         gva_mode = 1;
         return gva_test(argv[2]);

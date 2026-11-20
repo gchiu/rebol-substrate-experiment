@@ -19,9 +19,10 @@ gva/attack-event: 0
 gva/hit-event: 0
 gva/fire-event: 0
 gva/move-mode: 0
+gva/objective: 0
 
-;; flags: fire hit pickup switch near los attack restart
-gva/flags: [ 0 0 0 0 0 0 0 0 ]
+;; flags: fire hit pickup switch near los attack restart door-blocked
+gva/flags: [ 0 0 0 0 0 0 0 0 0 ]
 
 gva/bset: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
 
@@ -30,6 +31,7 @@ gva/event-table: [
     [ gva-hit 1 1 ]
     [ gva-pickup 2 1 ]
     [ gva-switch 3 1 ]
+    [ gva-door-toggle 3 1 ]
     [ gva-near 4 1 ]
     [ gva-far 4 0 ]
     [ gva-los 5 1 ]
@@ -37,6 +39,8 @@ gva/event-table: [
     [ gva-attack 6 1 ]
     [ gva-noattack 6 0 ]
     [ gva-restart 7 1 ]
+    [ gva-door-blocked 8 1 ]
+    [ gva-door-clear 8 0 ]
 ]
 
 gva/apply-event: func [] [
@@ -66,6 +70,7 @@ gva/reset: does [
     gva/hit-event: 0
     gva/fire-event: 0
     gva/move-mode: 0
+    gva/objective: 0
     gva/bset gva/flags 0 0
     gva/bset gva/flags 1 0
     gva/bset gva/flags 2 0
@@ -74,6 +79,7 @@ gva/reset: does [
     gva/bset gva/flags 5 0
     gva/bset gva/flags 6 0
     gva/bset gva/flags 7 0
+    gva/bset gva/flags 8 0
 ]
 
 gva/tick: func [] [
@@ -94,7 +100,9 @@ gva/tick: func [] [
             either = block-at gva/flags 3 1 [
                 gva/switch: either = gva/switch 0 [ 1 ] [ 0 ]
             ] [ none ]
-            gva/door-target: either = gva/switch 1 [ 64 ] [ 0 ]
+            gva/door-target: either = gva/switch 1 [ 64 ] [
+                either = block-at gva/flags 8 1 [ 64 ] [ 0 ]
+            ]
             either > gva/door-target gva/door-open [
                 gva/door-open: + gva/door-open 4
                 either > gva/door-open gva/door-target [ gva/door-open: gva/door-target ] [ none ]
@@ -171,6 +179,11 @@ gva/tick: func [] [
     ]
     gva/move-mode: either = gva/alien-state 1 [ 1 ] [
         either = gva/alien-state 6 [ 2 ] [ 0 ]
+    ]
+    gva/objective: either = gva/has-weapon 0 [ 0 ] [
+        either = gva/alien-state 1 [ 2 ] [
+            either = gva/alien-state 2 [ 2 ] [ 1 ]
+        ]
     ]
     gva/bset gva/flags 0 0
     gva/bset gva/flags 1 0

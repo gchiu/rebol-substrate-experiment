@@ -48,27 +48,88 @@ it; the host supplies only proximity/input and collision, while `gameplay.glon`
 owns the switch and door target. This is one interactive component, not a
 restored component-capacity claim.
 
+## Door correction and reusable interaction component
+
+The original GVA switch existed as a rendered generic plate but was not beside
+the door. It was placed at bridge `(-5,-2)` at `y=1.2`, while the bridge/
+laboratory door is at `(0,-7.75)` with a 2.6 m aperture; the separation was
+about 7.6 m. The interaction radius was 2.2 m and the HUD only queried that
+switch, so a player standing at the door saw no prompt. The plate also had no
+door-side mount or open/closed indication. Increasing the radius would not
+have fixed the missing visible control.
+
+GVA now has a reusable `GvaInteraction` component vocabulary in the host:
+type (`pickup`/`door`), id, position, normal axis/face, radius, and the same
+position used for both rendering and nearest-interaction selection. Door
+controls are derived from the door connection, not bridge coordinates:
+
+- one panel on each wall side of the doorway, at approximately `1.35 m` chest
+  height, and two lateral positions per side;
+- panel orientation follows the wall normal; the plate uses the QUOD control
+  material role (10), with a recessed button and red/green status lamp;
+- red = closed/opening toward closed, green = open/opening;
+- the host renders and selects the nearest accessible component; Glon owns the
+  permitted action through `gva-door-toggle`. The old decorative GVA switch is
+  not instantiated.
+
+The door itself keeps the existing visible sliding-leaf animation, collision
+and Glon state machine. `door_open`/`door_target` drive collision and panel
+colour. Door open/close uses existing CC0 `door_open.wav`/`door_close.wav`.
+A host doorway-occupancy query feeds `gva-door-blocked`/`gva-door-clear`; Glon
+keeps the door open when the player is in the aperture.
+
+Contextual prompts are exact and selected by nearest component:
+
+- `[E] PICK UP PULSE RIFLE`
+- `[E] OPEN DOOR`
+- `[E] CLOSE DOOR`
+
+Prompts clear when the nearest component leaves range. Objectives are
+Glon-owned: `Locate and acquire the pulse rifle.` -> `Proceed to the cargo bay.`
+-> `Eliminate the alien.` Health/ammo/crosshair/victory/failure/restart remain.
+
+## Player-facing complete verification
+
+`--gva-e2e` walks the player with the normal `try_move` collision path and uses
+the normal `gva_update_conditions` interaction/fire inputs. It does not set
+player position or door state directly. Linux and packaged Windows pass:
+
+1. start on the bridge with objective 0;
+2. walk to the rifle and select its prompt, press E, acquire it, objective 1;
+3. leave range and verify the prompt clears;
+4. walk to the visible bridge-side door panel, select it, press E, observe
+   target/open 64 and cleared door collision;
+5. walk through the doorway into the laboratory;
+6. operate the laboratory-side panel, close and reopen the door;
+7. navigate through the cargo portal into the cargo bay;
+8. detect the alien and enter the combat objective;
+9. let the alien kill the player, then restart with R-equivalent input;
+10. repeat the route, fire four native hit queries, achieve victory;
+11. restart and verify door/switch/pickup initial state restored.
+
+See `evidence/tests/gva-e2e.txt` and
+`evidence/tests/gva-windows-e2e.txt`.
+
 ## Measurements (host-dependent)
 
 Linux WSLg/X11, 1280x720, MSAA 4x:
-- startup 1.783 s including material/imported-object preparation;
-- 180 stationary GVA frames: 29.728 ms average / 33.6 FPS;
-- Glon tick including status read: 325,416-589,372 ns observed;
-- collision query: 34.5-46.5 ns observed.
+- startup 2.271 s including material/imported-object preparation;
+- 180 stationary GVA frames: 37.491 ms / 26.7 FPS;
+- Glon tick including status read: 511,171 ns observed;
+- collision query: 34.9 ns observed.
 
 Packaged native Windows:
-- no-argument launcher startup 739.018 ms warm / 970.603 ms latest (observed 657-1,176 ms, including cold start);
-- 180 stationary GVA frames: 17.447 ms average / 57.3 FPS;
-- Glon tick including status read: 377,954-453,236 ns observed;
-- collision query: 41.5-47.3 ns observed.
+- no-argument launcher startup 739.552 ms latest (observed 657-1,176 ms);
+- 180 stationary GVA frames: 18.308 ms / 54.6 FPS;
+- Glon tick including status read: 354,110 ns observed;
+- collision query: 57.8 ns observed.
 
-Resources: 4 alien frames (130,211 B), pulse-rifle image (315,109 B), four audio
-clips (424,302 B), 11 QUOD PNGs (96,237 B). Retained architectural host data
-reported by the existing baseline is 4,168 B; the GVA field/actor state is
-approximately 216 B plus the Glon program. Loader remains 48,308 cells before
-and after 10,000 ticks in the automated test; managed heap high-water is 35,168
-cells. See `evidence/tests/gva-gameplay.txt` and
-`evidence/windows/launcher-noargs-cargo.txt`.
+Resources: 4 alien frames (130,211 B), pulse-rifle image (315,109 B), six audio
+clips (724,378 B), 11 QUOD PNGs (96,237 B). Retained architecture host data is
+4,168 B; Glon actor state is about 27 tagged cells (~216 B) plus a small host
+interaction table. Loader is 48,516 cells and stable over 10,000 ticks; heap
+high-water 35,168. Glon source 195 lines / 6,787 B; native host 7,856 lines vs
+the GCS-12 baseline 6,887.
 
 ## Verification
 
@@ -97,8 +158,8 @@ gameplay feel remain owner verification, not automated acceptance.
   targets; this is not a general navmesh or crowd system.
 - The host executes patrol/pursuit movement using collision; Glon owns states
   and combat outcomes.
-- Door/switch is one GVA-specific interactive prop; component capacity remains
-  unchanged.
+- Door/interaction is one reusable GVA door with four control panels; component
+  capacity remains one door, not 180.
 - Native audio playback is verified loaded and triggered; acoustic latency and
   mix are not physically measured.
 - Linux WSLg timing is substantially slower than native Windows and is not a

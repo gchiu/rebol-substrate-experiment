@@ -2465,6 +2465,50 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   acoustic result is unmeasured; Linux WSLg timing is not a native performance
   claim. No push, merge, tag or deployment.
 
+## 31. GVA door usability correction [MEASURED; PHYSICAL PLAYTEST PENDING]
+
+- **Observed blocker:** the original GVA switch had generic drawn geometry at
+  bridge `(-5,-2)`, `y=1.2`, not beside the bridge/laboratory door at
+  `(0,-7.75)` (2.6 m aperture). Separation was about 7.6 m, while the only
+  interaction query used a 2.2 m radius. The HUD therefore showed no prompt at
+  the door; the switch was not an accessible door control and increasing its
+  radius would not fix the placement.
+- **Reusable component:** `GvaInteraction` records type, id, world position,
+  normal axis/face and radius; the same records drive drawing and nearest-object
+  selection. One door is populated from its connection. Four panels (two
+  lateral positions on each wall side) are mounted at `y=1.35`; panel material
+  role 10 uses the QUOD control surface. Panels show a recessed button and red
+  closed / green open lamps. The old GVA switch is not instantiated.
+- **Door semantics:** Glon owns `gva/switch`, `gva/door-open`,
+  `gva/door-target`, obstruction and the `gva-door-toggle` event. Existing
+  sliding-leaf animation and collision are retained. `door_open`/
+  `door_target` drive collision and panel colour. Door open/close uses the
+  existing CC0 `door_open.wav`/`door_close.wav`. A native occupancy query sends
+  `gva-door-blocked`/`gva-door-clear`; Glon keeps the door open while the player
+  is in the aperture.
+- **Interaction vocabulary:** host nearest-component selection renders exact
+  prompts `[E] PICK UP PULSE RIFLE`, `[E] OPEN DOOR`, `[E] CLOSE DOOR`; prompts
+  clear out of range. Glon owns the permitted action and objective state.
+  Objectives are `Locate and acquire the pulse rifle.` -> `Proceed to the cargo
+  bay.` -> `Eliminate the alien.`
+- **Player-facing verification:** new `--gva-e2e` walks with native `try_move`,
+  uses normal E/fire conditions and no direct player/door state changes. Linux
+  and packaged Windows pass start -> rifle prompt/acquire -> prompt clear ->
+  bridge panel/open -> doorway -> lab-side close/reopen -> cargo -> alien
+  detection -> player death -> restart -> repeat -> victory -> restart with
+  door/switch/pickup restored. `--gva-test` and architecture/material/grid/
+  frozen-S1 regressions pass.
+- **Measurements:** Glon source 195 lines / 6,787 B; host 7,856 lines vs GCS-12
+  6,887; loader 48,516 stable over 10,000 ticks; heap 35,168; actor state ~27
+  tagged cells. Linux startup 2.271 s, 180 frames 37.491 ms/26.7 FPS,
+  tick+status 511,171 ns, collision 34.9 ns. Packaged Windows no-arg startup
+  739.552 ms latest, 180 frames 18.308 ms/54.6 FPS, tick+status 354,110 ns,
+  collision 57.8 ns. Audio now includes six clips (724,378 B).
+- **Evidence:** Linux and Windows start/bridge/panel/door-open/cargo/combat/
+  victory/failure screenshots under `experiments/gva-playable-encounter/
+  evidence/`; e2e logs under `evidence/tests/`. Physical first-time-player
+  acceptance remains pending. No push, merge, tag or deployment.
+
 ## Sources
 
 **Normative and ground truth**

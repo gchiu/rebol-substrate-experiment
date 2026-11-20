@@ -1815,3 +1815,20 @@ launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
 22,016 triangles preserved; Linux 33.6 FPS vs native Windows 57.3 FPS, startup
 739.018 ms warm / 970.603 ms latest (observed 657-1,176 ms) Windows. Physical gameplay acceptance pending. No push/merge/tag.
 
+## 11am. GVA door usability correction (2026-11-20)
+
+The first physical playtest found the bridge/laboratory door unusable: the old
+GVA switch was a generic plate at bridge `(-5,-2)`, about 7.6 m from the
+`(0,-7.75)` door, while the interaction radius was only 2.2 m. It was not beside
+the door and no prompt appeared. Replaced it with a reusable interaction record
+and four visible quodos control panels mounted at chest height on both wall
+sides of the doorway, driven by the same positions used for prompts. Panels
+show red closed/green open LEDs, a button, and exact `[E] OPEN/CLOSE DOOR`
+prompts; pickup prompt is `[E] PICK UP PULSE RIFLE`. Door animation/collision
+and Glon door state are preserved; door open/close audio is reused. Glon owns
+objectives and permitted actions. Added `--gva-e2e`, which uses normal movement
+and E/fire inputs to complete the full route, player death, restart, victory and
+restart on Linux and packaged Windows. Loader stable at 48,516; no frozen-S1,
+memory-map, parser/evaluator/GC or GCS-13 changes. Physical acceptance pending.
+No push/merge/tag.
+

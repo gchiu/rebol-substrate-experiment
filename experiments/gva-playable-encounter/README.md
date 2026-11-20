@@ -27,9 +27,12 @@ and the GVA spec/scene/actor/weapon/audio assets.
 1. Start on the bridge.
 2. The pulse rifle is on the bridge deck to the right of the central consoles.
    Stand near it and press `E` to acquire it.
-3. The bridge/laboratory door starts closed. The wall switch on the left side of
-   the bridge opens it; approach and press `E`.
-4. Go bridge -> laboratory -> cargo. The alien patrols the cargo bay.
+3. The bridge/laboratory door starts closed. Visible control panels are mounted
+   on the wall on both sides of the doorway. Approach a panel; `[E] OPEN DOOR`
+   appears at the bottom of the screen. Press `E`.
+4. Go bridge -> laboratory -> cargo. The alien patrols the cargo bay. Panels
+   on the laboratory side allow `[E] CLOSE DOOR` or reopening without trapping
+   the player.
 5. It detects and pursues the player, then attacks at close range.
 6. Four rifle hits kill the alien. Alien attacks reduce player health.
 7. `ALIEN DOWN` is success; `YOU DIED` is failure. Press `R` to restart either
