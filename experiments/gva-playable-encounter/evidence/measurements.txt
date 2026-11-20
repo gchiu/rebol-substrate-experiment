@@ -89,5 +89,5 @@ managed_heap_high_cells=35168 (unchanged)
 glon_source=489 lines / 16755 bytes (baseline 250 / 8734)
 host_source=9283 lines (baseline 8753)
 host_actor_state_bytes=84 each / 420 for 5 actors
-package_files=223 package_bytes=60079983
+package_files=223 package_bytes=55277266
 exe_bytes=2215424

@@ -286,7 +286,7 @@ material and grid regressions pass.
 GVA-2 metrics: Linux 30.920 ms / 32.3 FPS, Glon tick 3,297,382 ns; Windows
 18.896 ms / 52.9 FPS, launcher bench 868.672 ms. Loader 51,572 cells (+2,592
 from 48,980), heap high-water 35,168 unchanged; 5 x 84 B host actor records;
-package 60,079,983 bytes / 223 files; executable 2,215,424 bytes. The memory map
+package 55,277,266 bytes / 218 files; executable 2,215,424 bytes. The memory map
 capacity was not enlarged.
 
 ## Measurements (host-dependent)

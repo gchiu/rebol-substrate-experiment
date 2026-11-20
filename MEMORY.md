@@ -1839,7 +1839,7 @@ launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
   architecture/object/material/grid/frozen-S1 PASS. Measured Linux 30.920 ms/
   32.3 FPS, tick 3,297,382 ns; Windows 18.896 ms/52.9 FPS; loader 51,572;
   heap 35,168; Glon 489 lines/16,755 B; host 9,283 lines; package
-  60,079,983 B. Physical acceptance pending; no push/merge/tag/deploy.
+  55,277,266 B. Physical acceptance pending; no push/merge/tag/deploy.
 
 ## 11am.4 GVA alien perception and AVP scanner (2026-11-20)
 

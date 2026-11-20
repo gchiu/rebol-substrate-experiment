@@ -2653,7 +2653,7 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   18.896 ms/52.9 FPS, launcher bench 868.672 ms (actual capture 607.072 ms).
   Loader 51,572 cells (+2,592 over 48,980; map capacity unchanged); heap 35,168
   unchanged; 5 x 84 B host actor records; Glon 489 lines/16,755 B; host 9,283
-  lines; package 60,079,983 B/223 files; exe 2,215,424 B.
+  lines; package 55,277,266 B/218 files; exe 2,215,424 B.
 - **Verification:** Linux/Windows `--gva-test`, `--gva-multi-test`,
   `--gva-e2e`, architecture/object/material/grid/frozen-S1 pass. Multi tests
   cover initial actors, simultaneous scanner contacts, multi-hearing, scuttler
