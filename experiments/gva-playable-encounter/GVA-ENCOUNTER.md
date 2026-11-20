@@ -57,7 +57,7 @@ Linux WSLg/X11, 1280x720, MSAA 4x:
 - collision query: 34.5 ns average.
 
 Packaged native Windows:
-- no-argument launcher startup 739.018 ms (observed 657-865 ms);
+- no-argument launcher startup 739.018 ms warm / 1,175.966 ms latest cold (observed 657-1,176 ms);
 - 180 stationary GVA frames: 17.447 ms average / 57.3 FPS;
 - Glon tick including status read: 453,236 ns average;
 - collision query: 41.5 ns average.

@@ -2450,9 +2450,9 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   managed high-water is 35,168 cells. Baselines: 84 objects / 19 types / 1,797
   boxes / 22,016 triangles; architecture/object hashes
   `db86ac0ebd0b1309` / `d6d1df77a3a10013`.
-- **Measurements:** Linux WSLg 1280x720 MSAA4x: startup 1.908 s, 180 stationary
+- **Measurements:** Linux WSLg 1280x720 MSAA4x: startup 1.783 s, 180 stationary
   frames 29.728 ms / 33.6 FPS, Glon tick+status 325,416 ns, collision 34.5 ns.
-  Native Windows package: startup 739.018 ms (observed 657-865 ms), 180 frames
+  Native Windows package: startup 739.018 ms warm / 1,175.966 ms latest cold (observed 657-1,176 ms), 180 frames
   17.447 ms / 57.3 FPS, tick+status 453,236 ns, collision 41.5 ns.
 - **Verification:** Linux and packaged-Windows GVA tests PASS acquisition,
   miss/hit, ammo, victory, restart, switch/door, player death, post-death

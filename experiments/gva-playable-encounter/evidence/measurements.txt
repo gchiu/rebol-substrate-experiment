@@ -17,7 +17,7 @@ object_host_bytes=3360
 object_count=84 object_types=19 boxes=1797 triangles=22016
 
 WINDOWS
-noarg_launcher_startup_ms=739.018 (observed 656.917-865.178)
+noarg_launcher_startup_ms=1175.966 latest cold (observed 656.917-1175.966)
 render_bench_n=180 avg_ms=17.447 fps=57.3
 glon_tick_ns_avg=453235.5 (tick + status block)
 collision_ns_avg=41.5

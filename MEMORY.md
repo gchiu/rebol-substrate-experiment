@@ -1813,5 +1813,5 @@ audio and HUD. Four rifle hits win; alien attacks can kill; R restarts.
 Automated Linux and packaged Windows tests pass; actual Windows no-argument
 launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
 22,016 triangles preserved; Linux 33.6 FPS vs native Windows 57.3 FPS, startup
-739.018 ms Windows. Physical gameplay acceptance pending. No push/merge/tag.
+739.018 ms warm / 1,175.966 ms latest cold Windows. Physical gameplay acceptance pending. No push/merge/tag.
 
