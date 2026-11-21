@@ -52,9 +52,13 @@ and the GVA spec/scene/actor/weapon/audio assets.
 7. `ALIEN DOWN` is success; `YOU DIED` is failure. Press `R` to restart either
    result.
 
-Controls: `WASD` move, mouse look, `SPACE` primary fire, left mouse alternative
-fire, `E` interact, `R` restart, `C` credits, `M` music toggle, `N` 1.80 music
-reference, `F3` diagnostics, `Esc` exit. `F` is retired.
+Controls: `WASD` move, left/right arrows turn, up/down arrows look, mouse look
+also available, `SPACE` primary fire, left mouse alternative fire, `E` interact,
+`R` restart, `C` credits, `M` music toggle, `N` 1.80 music reference, `F3`
+diagnostics, `Esc` exit. `F` is retired. In credits, up/down or the mouse wheel
+scrolls. Turning/looking defaults to 110/80 deg/s and can be set with
+`GVA_TURN_SPEED`/`GVA_LOOK_SPEED`. Keys are ignored for mouse-look while an
+arrow key is held, with a small deadzone/clamp otherwise.
 
 ## Glon authority
 

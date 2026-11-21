@@ -49,7 +49,9 @@ range remains soft because source heights are only 188–268 px.
 (`experiments/glon-doom/sprites/aliens_g5m/death.png`). Its alpha bounds are a
 low, flattened alien corpse (about 49 px tall at the bottom of the frame).
 `death-corpse.png` is a lossless crop of that alpha bbox (126x49).
-`death-corpse-lit.png` is the same crop with a 4x brightness lift so the very
-dark recovered corpse reads on the cargo floor; alpha is unchanged. It is used
-as a floor-aligned corpse plane rather than shrinking the standing idle sprite.
-No new creature art or silhouette was generated.
+`death-corpse-lit.png` is the same crop with a 4x brightness lift; alpha is
+unchanged. These files are retained as the recovered reference and are not
+drawn as a flat card at runtime. State 4 uses a low-poly 3D fallen-actor model
+(`gva_draw_fallen_actor`) informed by the recovered shape, with segmented torso,
+elongated skull/jaw, dorsal tubes, tail and splayed limbs. No new creature
+silhouette or skeletal system was introduced.

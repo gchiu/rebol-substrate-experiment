@@ -1855,14 +1855,14 @@ launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
 
 Experimental `glon-game-kit-gk0` worktree from GVA-2 `f134b45`. Added the first
 reusable Game Kit vocabulary and GK-1 demonstration: one configurable action map
-(SPACE/LMB fire, WASD, E/R/C/M/F3/Esc; F retired), data-defined health pack
+(SPACE/LMB fire, WASD, arrow turn/look, E/R/C/M/F3/Esc; F retired), data-defined health pack
 (25 cap100), ammo pickup (12 cap48), medical station (30 repeatable cap100),
 inventory counts, one-shot item consumption and restart restoration. Items use
 one generic interaction/render/status path; no new native item subsystem or art.
 Glon owns amounts/consumption/counts; host owns spatial/render/input/audio.
 Docs: `GLON-GAME-KIT.md`, capability matrix, examples and natural-language
-authoring record. Linux 38.1 ms/26.2 FPS, tick 4.50 ms; Windows 19.4 ms/51.5
-FPS; loader 52,420; heap 35,168; package 67.4 MB/239 files. Physical acceptance pending.
+authoring record. Linux 27.0 ms/37.1 FPS, tick 2.96 ms; Windows 19.2 ms/52.1
+FPS; loader 52,420; heap 35,168; package 70.2 MB/245 files. Physical acceptance pending.
 No push/merge/tag/deploy; stop before multiple weapons/vertical navigation.
 
 ## 12pm.4 GK-1 cocoon feedback and adult death (2026-11-22)
@@ -1871,9 +1871,12 @@ Cocoon ray/AABB/Glon damage tests passed at close/medium/oblique; the physical
 symptom was missing first-hit feedback plus F3 damage resetting to 0. Added
 health tint, a brief flash, target/cocoon health and persistent last-hit F3
 diagnostics without changing AABB or damage. Adult state 4 previously reused the
-idle frame at 0.8 scale, producing a miniature upright alien; it now uses the
-recovered AVP death crop as a 1.8x0.7 m floor-aligned corpse plane, stays
-non-blocking and leaves the scanner. No unrelated graphics work.
+idle frame at 0.8 scale, producing a miniature upright alien; it now uses a
+reusable low-poly fallen-actor model (segmented torso/ribs, elongated skull,
+dorsal tubes, tail, splayed limbs) lying on the floor, stays non-blocking and
+leaves the scanner. Credits now use readable bundled DejaVu Sans at larger
+sizes with a near-opaque scrolling panel. Arrow keys turn/look continuously via
+the action map, with configurable rates and mouse-delta suppression while held.
 
 ## 12pm.2 GVA-2 clicking-sound correction (2026-11-21)
 

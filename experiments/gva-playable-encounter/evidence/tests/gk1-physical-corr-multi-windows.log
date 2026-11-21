@@ -1,0 +1,342 @@
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-game-kit-gk0\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-game-kit-gk0\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-game-kit-gk0\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-game-kit-gk0\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-game-kit-gk0\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-game-kit-gk0\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-game-kit-gk0\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-game-kit-gk0\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-game-kit-gk0\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-game-kit-gk0\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-game-kit-gk0\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+WORLD_START arch=D:\repos\glon-worktrees\glon-game-kit-gk0\experiments\gva-playable-encounter\dist\windows\gva\glon-root\experiments\gva-playable-encounter\specs\spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=5.154 ms ingest=0.012 ms geom=0.002 ms material=130.248 ms object_build=16.325 ms object_ingest=0.003 ms host_bytes=4168 loader=52420 heap=35168 gc=2
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-near failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-none failed
+glon-raylib: event gva-c0-far failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-visible failed
+glon-raylib: event gva-a1-attack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-pickup failed
+glon-raylib: event gva-a0-visible failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-attack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-pickup failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-ad1-done failed
+glon-raylib: event gva-a0-visible failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a0-attack failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a2-visible failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-ad1-done failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-ad1-done failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-ad2-done failed
+glon-raylib: event gva-ad1-done failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-pickup failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-visible failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-visible failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-c0-far failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-visible failed
+glon-raylib: event gva-a1-attack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-pickup failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-visible failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-far failed
+glon-raylib: event gva-c1-near failed
+glon-raylib: event gva-c1-damaged failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-c1-damaged failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-a0-visible failed
+glon-raylib: event gva-a2-visible failed
+glon-raylib: event gva-a1-visible failed
+glon-raylib: event gva-a0-attack failed
+glon-raylib: event gva-a2-attack failed
+glon-raylib: event gva-a1-attack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-ad2-done failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-ad1-done failed
+glon-raylib: event gva-a1-visible failed
+glon-raylib: event gva-a1-attack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-ad1-done failed
+glon-raylib: event gva-a1-visible failed
+glon-raylib: event gva-a1-attack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-ad1-done failed
+glon-raylib: event gva-a1-visible failed
+glon-raylib: event gva-a1-attack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-ad1-done failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-pickup failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-visible failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a1-attack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-a3-visible failed
+glon-raylib: event gva-a3-noattack failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-pickup failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-visible failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-far failed
+glon-raylib: event gva-c1-near failed
+glon-raylib: event gva-c1-damaged failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-c1-damaged failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a2-damaged failed
+glon-raylib: event gva-a2-damaged failed
+glon-raylib: event gva-c0-damaged failed
+glon-raylib: event gva-c0-damaged failed
+glon-raylib: event gva-c1-damaged failed
+glon-raylib: event gva-c1-damaged failed
+glon-raylib: event gva-scan-none failed
+glon-raylib: event gva-c0-far failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-restart failed
+GVA_TEST PASS multiple independent actors
+GVA_TEST PASS simultaneous scanner contacts
+GVA_TEST PASS gunfire alerts multiple actors
+GVA_TEST PASS distinct scuttler attack timing
+GVA_TEST PASS nearest overlapping actor hit
+GVA_TEST PASS adult death leaves movement live
+GVA_TEST PASS combat continues after adult death
+GVA_TEST PASS scuttler death leaves movement live
+GVA_TEST PASS overlapping actor permits escape
+GVA_TEST PASS cocoon destruction leaves movement live
+GVA_TEST PASS scuttler pursuit between rooms
+GVA_TEST PASS independent damage and death
+GVA_TEST PASS scanner removes dead contact
+GVA_TEST PASS cocoon activation
+GVA_TEST PASS cocoon hatch spawns shared actor
+GVA_TEST PASS destroyed cocoon never spawns
+GVA_TEST PASS dormant cocoons block victory
+GVA_TEST PASS all-hostile victory
+GVA_TEST PASS multi restart restores actors and cocoons
+GVA_MULTI_TEST PASSED

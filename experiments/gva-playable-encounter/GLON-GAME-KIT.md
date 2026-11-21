@@ -6,8 +6,8 @@ The playable GVA-2 baseline remains separate and untouched.
 This is a small composable vocabulary for AI-authored games. It is deliberately
 not a general-purpose engine and does not add parser, evaluator, GC or memory-map
 features. The reference implementation is the GVA-2 encounter with generic
-items, health/ammo pickups, inventory counts, an interaction station and a
-configurable action map.
+items, health/ammo pickups, inventory counts, an interaction station, a
+configurable action map with keyboard turning, and readable scrolling credits.
 
 ## Ownership boundary
 
@@ -18,8 +18,9 @@ mission progression. Numbers and thresholds live in `gameplay.glon`.
 
 **Native host owns:** spatial and presentation services — world/room/object
 geometry, collision, ray/sphere queries, LOS, navigation path queries, actor
-positions/headings, input devices and action bindings, rendering, animation
-selection, audio decoding/mixing, HUD drawing and Windows packaging. The host
+positions/headings, input devices and action bindings, frame-time camera turn/
+look rates, rendering, animation selection, audio decoding/mixing, HUD and
+credits drawing, and Windows packaging. The host
 does not decide item healing, inventory ownership, weapon damage or victory.
 
 **Data boundary:** actor/item/weapon *kinds* and amounts are data. Positions,

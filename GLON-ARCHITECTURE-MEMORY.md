@@ -2713,23 +2713,29 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   AUDIO, HUD and GAME-STATE. Current `gva/*` names are the reference adapter for
   the proposed `gk/*` names. No parser/evaluator changes.
 - **Input:** one configurable `gk_bindings[]` action table; SPACE primary fire,
-  LMB alternative fire, WASD, E/R/C/M/F3/Esc. F retired. Jump intentionally
+  LMB alternative fire, WASD, arrow turn/look, E/R/C/M/F3/Esc. F retired.
+  Turning/looking is frame-time independent; defaults are 110/80 deg/s and
+  `GVA_TURN_SPEED`/`GVA_LOOK_SPEED` override them. Mouse deltas are ignored
+  while an arrow is held, with a deadzone/clamp otherwise. Jump intentionally
   unbound so it can be added without taking Space from firing.
 - **GK-1 items:** health pack 25 capped at 100, ammo pickup 12 capped at 48,
   medical station 30 repeatable capped at 100. Health/ammo pickups are one-shot
   (`item-taken`), update inventory counts, disappear from interactions and reset
   on restart. All use one generic item interaction/render path. No new artwork.
-- **Measured:** Linux 38.137 ms/26.2 FPS, tick 4,496,314 ns; Windows 19.415
-  ms/51.5 FPS (90-frame), tick 3,652,504 ns; loader 52,420 (+576 over GVA-2);
-  heap 35,168 unchanged; Glon 561 lines/19,398 B; host 10,092 lines; package
-  67,420,148 B/239 files; exe 2,238,976 B. Map capacity unchanged.
+- **Measured:** Linux 26.966 ms/37.1 FPS, tick 2,956,881 ns; Windows 19.190
+  ms/52.1 FPS (90-frame), tick 3,000,352 ns; loader 52,420 (+576 over GVA-2);
+  heap 35,168 unchanged; Glon 561 lines/19,398 B; host 10,431 lines; package
+  70,228,363 B/245 files; exe 2,251,776 B. Map capacity unchanged.
 - **Corrections (2026-11-22):** Cocoon hit registration and Glon damage were
   already correct at 0.3/0.6/3.5 m, oblique and activated states; the visible
   defect was missing first-hit feedback and a resettable F3 damage value. Added
   health tint/flash and persistent last-hit diagnostics; AABB and damage
-  unchanged. Adult death now uses the recovered AVP death crop as a floor plane
-  instead of the old 0.8-scaled upright idle frame; dead actors stay
-  non-blocking and leave the scanner.
+  unchanged. Adult death now uses a reusable low-poly fallen-actor model
+  (segmented torso, elongated head, dorsal tubes, tail, limbs) rather than the
+  old 0.8-scaled upright idle frame or a flat card; dead actors stay
+  non-blocking and leave the scanner. Credits use bundled DejaVu Sans at larger
+  sizes on an almost opaque scrolling panel. Arrow-key turn/look is part of the
+  action map, frame-time independent and suppresses mouse deltas while held.
 - **Verification:** Linux/Windows GVA test, multi test, e2e, item tests, frozen
   S1 and arch/object/material/grid regressions pass. Capability matrix and
   expansion contracts in `GAME-KIT-CAPABILITY-MATRIX.md`; natural-language

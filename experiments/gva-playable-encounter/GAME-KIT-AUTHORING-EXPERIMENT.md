@@ -59,11 +59,12 @@ full-resource suppression, input mapping, and restart. `--gva-multi-test` and
 
 ## Measurements
 
-Measured on this reference branch: Linux 38.137 ms/26.2 FPS, tick
-4,496,314 ns; Windows 19.415 ms/51.5 FPS (90-frame bench), tick 3,652,504 ns;
-loader 52,420; heap 35,168; Glon 561 lines/19,398 B; host 10,092 lines. The
-Windows package is 67,420,148 B/239 files. GK-1 reuses existing GVA assets and
-adds no binary art.
+Measured on this reference branch: Linux 26.966 ms/37.1 FPS, tick
+2,956,881 ns; Windows 19.190 ms/52.1 FPS (90-frame bench), tick 3,000,352 ns;
+loader 52,420 (+576 over GVA-2); heap 35,168; Glon 561 lines/19,398 B; host
+10,431 lines. The Windows package is 70,228,363 B/245 files, including the
+bundled DejaVu Sans credit font. The corpse renders only in actor state 4 and
+credits only when open; no measurable gameplay-tick regression was observed.
 
 ## Repeatability
 

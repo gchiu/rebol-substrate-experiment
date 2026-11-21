@@ -50,10 +50,11 @@ changing GVA-specific constants; "GVA-specific" lists the hardcoding.
 
 ## Implemented vs proposed
 
-Implemented in GK-1: configurable action map, Space/LMB firing, health pack,
+Implemented in GK-1: configurable action map, Space/LMB firing, WASD movement,
+arrow-key turn/look with configurable rates and mouse-look suppression, health pack,
 ammo pickup, medical station, simple inventory counts, item consumption and
-restart restoration, HUD counts, F3 item diagnostics, and generic interaction
-routing.
+restart restoration, HUD counts, F3 item diagnostics, generic interaction
+routing, a low-poly reusable actor corpse, and readable scrolling credits.
 
 Proposed only: the `gk/*` namespace as a stable cross-game API, declarative HUD,
 trigger scheduler, save/load, multiple weapons, projectiles, armour, keys,

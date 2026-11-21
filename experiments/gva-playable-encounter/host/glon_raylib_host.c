@@ -291,7 +291,6 @@ static int gva_prev_ammo = -1, gva_prev_player_health = -1;
 static int gva_prev_alien_health = -1, gva_prev_alien_state = -1;
 static int gva_prev_result = -1;
 static Texture2D gva_alien_tex[7];
-static Texture2D gva_alien_death_tex;
 static Texture2D gva_alien_mirror[2];
 enum { GVA_SCUT_FRONT_N = 8, GVA_SCUT_THREEQ_N = 8, GVA_SCUT_SIDE_N = 8,
        GVA_SCUT_REAR_N = 8, GVA_SCUT_ATTACK_N = 6, GVA_SCUT_HIT_N = 4,
@@ -314,11 +313,15 @@ static int gva_last_hit_damage;
 static int gva_music_user_off;
 static int gva_audio_trace;
 static Texture2D gva_weapon_tex;
+static Font gva_credits_font;
+static int gva_credits_font_ready;
+static float gva_credits_scroll;
 static int gva_assets_ready;
 static float gva_flash_timer;
 static float gva_hitmarker_timer;
 enum GvaAction {
     GK_ACT_FORWARD, GK_ACT_BACK, GK_ACT_LEFT, GK_ACT_RIGHT,
+    GK_ACT_TURN_LEFT, GK_ACT_TURN_RIGHT, GK_ACT_LOOK_UP, GK_ACT_LOOK_DOWN,
     GK_ACT_PRIMARY_FIRE, GK_ACT_ALT_FIRE, GK_ACT_INTERACT,
     GK_ACT_RESTART, GK_ACT_CREDITS, GK_ACT_MUSIC, GK_ACT_DIAG, GK_ACT_EXIT,
     GK_ACT_COUNT
@@ -330,6 +333,10 @@ static const GkBinding gk_bindings[GK_ACT_COUNT] = {
     [GK_ACT_BACK]         = {KEY_S, -1},
     [GK_ACT_LEFT]         = {KEY_A, -1},
     [GK_ACT_RIGHT]        = {KEY_D, -1},
+    [GK_ACT_TURN_LEFT]    = {KEY_LEFT, -1},
+    [GK_ACT_TURN_RIGHT]   = {KEY_RIGHT, -1},
+    [GK_ACT_LOOK_UP]      = {KEY_UP, -1},
+    [GK_ACT_LOOK_DOWN]    = {KEY_DOWN, -1},
     [GK_ACT_PRIMARY_FIRE] = {KEY_SPACE, -1},
     [GK_ACT_ALT_FIRE]     = {-1, MOUSE_BUTTON_LEFT},
     [GK_ACT_INTERACT]     = {KEY_E, -1},
@@ -339,6 +346,14 @@ static const GkBinding gk_bindings[GK_ACT_COUNT] = {
     [GK_ACT_DIAG]         = {KEY_F3, -1},
     [GK_ACT_EXIT]         = {KEY_ESCAPE, -1}
 };
+static float gk_turn_speed_deg_s = 110.0f;
+static float gk_look_speed_deg_s = 80.0f;
+static void gk_load_settings(void) {
+    const char *v = getenv("GVA_TURN_SPEED");
+    if (v && atof(v) > 1.0) gk_turn_speed_deg_s = (float)atof(v);
+    v = getenv("GVA_LOOK_SPEED");
+    if (v && atof(v) > 1.0) gk_look_speed_deg_s = (float)atof(v);
+}
 static int gk_action_down(int action) {
     if (action < 0 || action >= GK_ACT_COUNT) return 0;
     const GkBinding *b = &gk_bindings[action];
@@ -6087,26 +6102,58 @@ static Camera3D camera_from_player(float aspect) {
     return c;
 }
 
-static void update_camera_input(float dt) {
-    float speed = 3.6f * dt;
-    Vector2 md = GetMouseDelta();
-    player.yaw += md.x * 0.12f;
-    player.pitch -= md.y * 0.12f;
-    if (player.pitch > 75.0f) player.pitch = 75.0f;
-    if (player.pitch < -75.0f) player.pitch = -75.0f;
-    float yaw = player.yaw * DEG2RAD;
+static void gva_apply_look(float *yaw, float *pitch, float dt,
+                           int turn_left, int turn_right, int look_up, int look_down,
+                           float mouse_dx, float mouse_dy, int mouse_active) {
+    float turn = (turn_right ? 1.0f : 0.0f) - (turn_left ? 1.0f : 0.0f);
+    float look = (look_up ? 1.0f : 0.0f) - (look_down ? 1.0f : 0.0f);
+    *yaw += turn * gk_turn_speed_deg_s * dt;
+    *pitch += look * gk_look_speed_deg_s * dt;
+    if (mouse_active) {
+        if (fabsf(mouse_dx) < 0.75f) mouse_dx = 0.0f;
+        if (fabsf(mouse_dy) < 0.75f) mouse_dy = 0.0f;
+        if (mouse_dx > 35.0f) mouse_dx = 35.0f;
+        if (mouse_dx < -35.0f) mouse_dx = -35.0f;
+        if (mouse_dy > 35.0f) mouse_dy = 35.0f;
+        if (mouse_dy < -35.0f) mouse_dy = -35.0f;
+        *yaw += mouse_dx * 0.12f;
+        *pitch -= mouse_dy * 0.12f;
+    }
+    if (*pitch > 75.0f) *pitch = 75.0f;
+    if (*pitch < -75.0f) *pitch = -75.0f;
+}
+
+static void gva_move_vector(float yaw_deg, int forward, int backward,
+                            int left, int right, float *dx, float *dz) {
+    float yaw = yaw_deg * DEG2RAD;
     float fx = sinf(yaw), fz = -cosf(yaw);
     float rx = cosf(yaw), rz = sinf(yaw);
-    float dx = 0, dz = 0;
-    if (gk_action_down(GK_ACT_FORWARD)) { dx += fx; dz += fz; }
-    if (gk_action_down(GK_ACT_BACK)) { dx -= fx; dz -= fz; }
-    if (gk_action_down(GK_ACT_RIGHT)) { dx += rx; dz += rz; }
-    if (gk_action_down(GK_ACT_LEFT)) { dx -= rx; dz -= rz; }
-    float len = sqrtf(dx * dx + dz * dz);
-    if (len > 0.001f) {
-        dx = dx / len * speed;
-        dz = dz / len * speed;
-        try_move(dx, dz);
+    float x = 0.0f, z = 0.0f;
+    if (forward) { x += fx; z += fz; }
+    if (backward) { x -= fx; z -= fz; }
+    if (right) { x += rx; z += rz; }
+    if (left) { x -= rx; z -= rz; }
+    float len = sqrtf(x * x + z * z);
+    if (len > 0.001f) { x /= len; z /= len; }
+    *dx = x; *dz = z;
+}
+
+static void update_camera_input(float dt) {
+    int turn_left = gk_action_down(GK_ACT_TURN_LEFT);
+    int turn_right = gk_action_down(GK_ACT_TURN_RIGHT);
+    int look_up = gk_action_down(GK_ACT_LOOK_UP);
+    int look_down = gk_action_down(GK_ACT_LOOK_DOWN);
+    int keyboard_look = turn_left || turn_right || look_up || look_down;
+    Vector2 md = GetMouseDelta();
+    gva_apply_look(&player.yaw, &player.pitch, dt, turn_left, turn_right,
+                   look_up, look_down, md.x, md.y, !keyboard_look);
+    float dx, dz;
+    gva_move_vector(player.yaw, gk_action_down(GK_ACT_FORWARD),
+                    gk_action_down(GK_ACT_BACK), gk_action_down(GK_ACT_LEFT),
+                    gk_action_down(GK_ACT_RIGHT), &dx, &dz);
+    if (fabsf(dx) > 0.001f || fabsf(dz) > 0.001f) {
+        float speed = 3.6f * dt;
+        try_move(dx * speed, dz * speed);
     }
 }
 
@@ -7217,6 +7264,13 @@ static void gva_load_assets(void) {
     snprintf(wp, sizeof wp, "%s/experiments/gva-playable-encounter/assets/weapons/pulse-rifle-hands.png", root_dir);
     gva_weapon_tex = LoadTexture(wp);
     if ((gva_weapon_tex.id != 0)) SetTextureFilter(gva_weapon_tex, TEXTURE_FILTER_BILINEAR);
+    {
+        char fp[4096];
+        snprintf(fp, sizeof fp, "%s/experiments/gva-playable-encounter/assets/fonts/DejaVuSans.ttf", root_dir);
+        gva_credits_font = LoadFontEx(fp, 32, NULL, 0);
+        gva_credits_font_ready = gva_credits_font.texture.id != 0;
+        if (gva_credits_font_ready) SetTextureFilter(gva_credits_font.texture, TEXTURE_FILTER_BILINEAR);
+    }
     char sp[4096];
     for (int i = 0; i < 8; i++) {
         snprintf(sp, sizeof sp, "%s/experiments/gva-playable-encounter/assets/scuttlers/front_%d.png", root_dir, i);
@@ -7266,12 +7320,6 @@ static void gva_load_assets(void) {
     }
     snprintf(sp, sizeof sp, "%s/experiments/gva-playable-encounter/assets/cocoons/alert.png", root_dir);
     gva_cocoon_alert = LoadTexture(sp);
-    {
-        char path[4096];
-        snprintf(path, sizeof path, "%s/experiments/gva-playable-encounter/assets/alien/death-corpse-lit.png", root_dir);
-        gva_alien_death_tex = LoadTexture(path);
-        if (gva_alien_death_tex.id != 0) SetTextureFilter(gva_alien_death_tex, TEXTURE_FILTER_BILINEAR);
-    }
     gva_assets_ready = (gva_alien_tex[0].id != 0) && (gva_weapon_tex.id != 0);
     InitAudioDevice();
     if (IsAudioDeviceReady()) {
@@ -7330,7 +7378,7 @@ static void gva_unload_assets(void) {
     if (gva_cocoon_alert.id) UnloadTexture(gva_cocoon_alert);
     if (gva_music_ready) { StopMusicStream(gva_music); UnloadMusicStream(gva_music); gva_music_ready = 0; }
     for (int i = 0; i < 7; i++) if ((gva_alien_tex[i].id != 0)) UnloadTexture(gva_alien_tex[i]);
-    if (gva_alien_death_tex.id != 0) UnloadTexture(gva_alien_death_tex);
+    if (gva_credits_font_ready) UnloadFont(gva_credits_font);
     for (int i = 0; i < 2; i++) if ((gva_alien_mirror[i].id != 0)) UnloadTexture(gva_alien_mirror[i]);
     if ((gva_weapon_tex.id != 0)) UnloadTexture(gva_weapon_tex);
     if (IsAudioDeviceReady()) {
@@ -7496,30 +7544,163 @@ static void gva_draw_items(void) {
     }
 }
 
-static void gva_draw_adult_corpse(Vector3 pos, float heading) {
-    if (gva_alien_death_tex.id == 0) {
-        DrawCube((Vector3){pos.x, 0.06f, pos.z}, 1.0f, 0.12f, 1.6f,
-                 (Color){100, 105, 95, 220});
-        return;
-    }
-    float w = 1.80f, d = 0.70f;
+typedef struct {
+    Color body;
+    Color highlight;
+    Color dark;
+    Color tube;
+    Color claw;
+} GvaCorpseStyle;
+
+static const GvaCorpseStyle gva_adult_corpse_style = {
+    .body = {64, 69, 73, 255},
+    .highlight = {126, 133, 138, 255},
+    .dark = {30, 33, 36, 255},
+    .tube = {45, 49, 53, 255},
+    .claw = {168, 168, 150, 255}
+};
+
+static Vector3 gva_corpse_point(Vector3 pos, Vector3 f, Vector3 r,
+                                float scale, float fwd, float side, float y) {
+    Vector3 p = {
+        pos.x + f.x * fwd * scale + r.x * side * scale,
+        pos.y + y * scale,
+        pos.z + f.z * fwd * scale + r.z * side * scale
+    };
+    return p;
+}
+
+static void gva_draw_fallen_actor(Vector3 pos, float heading, float scale,
+                                  const GvaCorpseStyle *style) {
     float h = heading * DEG2RAD;
-    float fx = sinf(h), fz = -cosf(h);
-    float rx = cosf(h), rz = sinf(h);
-    Vector3 a = {pos.x - rx*w*0.5f - fx*d*0.5f, 0.025f, pos.z - rz*w*0.5f - fz*d*0.5f};
-    Vector3 b = {pos.x + rx*w*0.5f - fx*d*0.5f, 0.025f, pos.z + rz*w*0.5f - fz*d*0.5f};
-    Vector3 c = {pos.x + rx*w*0.5f + fx*d*0.5f, 0.025f, pos.z + rz*w*0.5f + fz*d*0.5f};
-    Vector3 e = {pos.x - rx*w*0.5f + fx*d*0.5f, 0.025f, pos.z - rz*w*0.5f + fz*d*0.5f};
-    rlSetTexture(gva_alien_death_tex.id);
-    rlBegin(RL_QUADS);
-    rlColor4f(1.0f, 1.0f, 1.0f, 1.0f);
-    rlNormal3f(0.0f, 1.0f, 0.0f);
-    rlTexCoord2f(0.0f, 0.0f); rlVertex3f(a.x, a.y, a.z);
-    rlTexCoord2f(1.0f, 0.0f); rlVertex3f(b.x, b.y, b.z);
-    rlTexCoord2f(1.0f, 1.0f); rlVertex3f(c.x, c.y, c.z);
-    rlTexCoord2f(0.0f, 1.0f); rlVertex3f(e.x, e.y, e.z);
-    rlEnd();
-    rlSetTexture(0);
+    Vector3 f = {sinf(h), 0.0f, -cosf(h)};
+    Vector3 r = {cosf(h), 0.0f, sinf(h)};
+    Vector3 p;
+    Color body = style->body, hi = style->highlight, dark = style->dark;
+    Color tube = style->tube, claw = style->claw;
+
+    p = gva_corpse_point(pos, f, r, scale, -0.10f, 0.0f, 0.006f);
+    DrawCube((Vector3){p.x, p.y, p.z}, 0.92f * scale, 0.012f * scale,
+             2.35f * scale, (Color){7, 9, 8, 150});
+
+    DrawCapsule(gva_corpse_point(pos, f, r, scale, -0.42f, 0.0f, 0.20f),
+                gva_corpse_point(pos, f, r, scale, 0.40f, 0.0f, 0.21f),
+                0.165f * scale, 8, 4, body);
+    DrawSphereEx(gva_corpse_point(pos, f, r, scale, -0.44f, 0.0f, 0.19f),
+                 0.19f * scale, 8, 8, body);
+    DrawSphereEx(gva_corpse_point(pos, f, r, scale, 0.38f, 0.0f, 0.22f),
+                 0.18f * scale, 8, 8, body);
+
+    for (int i = 0; i < 5; i++) {
+        float fw = -0.28f + (float)i * 0.145f;
+        DrawCylinderEx(gva_corpse_point(pos, f, r, scale, fw, -0.225f, 0.25f),
+                       gva_corpse_point(pos, f, r, scale, fw, 0.225f, 0.25f),
+                       0.030f * scale, 0.030f * scale, 5, dark);
+        DrawCylinderEx(gva_corpse_point(pos, f, r, scale, fw - 0.025f, -0.20f, 0.275f),
+                       gva_corpse_point(pos, f, r, scale, fw - 0.025f, 0.20f, 0.275f),
+                       0.012f * scale, 0.012f * scale, 4, hi);
+        DrawCapsule(gva_corpse_point(pos, f, r, scale, fw, -0.20f, 0.15f),
+                    gva_corpse_point(pos, f, r, scale, fw + 0.05f, -0.12f, 0.13f),
+                    0.018f * scale, 5, 2, dark);
+        DrawCapsule(gva_corpse_point(pos, f, r, scale, fw, 0.20f, 0.15f),
+                    gva_corpse_point(pos, f, r, scale, fw + 0.05f, 0.12f, 0.13f),
+                    0.018f * scale, 5, 2, dark);
+    }
+
+    DrawCylinderEx(gva_corpse_point(pos, f, r, scale, 0.34f, 0.0f, 0.22f),
+                   gva_corpse_point(pos, f, r, scale, 0.78f, 0.0f, 0.19f),
+                   0.145f * scale, 0.17f * scale, 8, body);
+    DrawSphereEx(gva_corpse_point(pos, f, r, scale, 0.80f, 0.0f, 0.18f),
+                 0.17f * scale, 8, 8, body);
+    DrawCylinderEx(gva_corpse_point(pos, f, r, scale, 0.86f, 0.0f, 0.18f),
+                   gva_corpse_point(pos, f, r, scale, 1.17f, 0.0f, 0.11f),
+                   0.15f * scale, 0.045f * scale, 8, body);
+    DrawCylinderEx(gva_corpse_point(pos, f, r, scale, 0.62f, 0.0f, 0.105f),
+                   gva_corpse_point(pos, f, r, scale, 1.03f, 0.0f, 0.09f),
+                   0.075f * scale, 0.035f * scale, 6, dark);
+    DrawCylinderEx(gva_corpse_point(pos, f, r, scale, 0.52f, 0.0f, 0.275f),
+                   gva_corpse_point(pos, f, r, scale, 0.14f, 0.0f, 0.285f),
+                   0.042f * scale, 0.025f * scale, 6, hi);
+    DrawSphereEx(gva_corpse_point(pos, f, r, scale, 0.71f, -0.13f, 0.22f),
+                 0.038f * scale, 6, 6, dark);
+    DrawSphereEx(gva_corpse_point(pos, f, r, scale, 0.71f, 0.13f, 0.22f),
+                 0.038f * scale, 6, 6, dark);
+    DrawCylinderEx(gva_corpse_point(pos, f, r, scale, 0.78f, -0.15f, 0.22f),
+                   gva_corpse_point(pos, f, r, scale, 0.98f, -0.10f, 0.18f),
+                   0.018f * scale, 0.010f * scale, 4, hi);
+    DrawCylinderEx(gva_corpse_point(pos, f, r, scale, 0.78f, 0.15f, 0.22f),
+                   gva_corpse_point(pos, f, r, scale, 0.98f, 0.10f, 0.18f),
+                   0.018f * scale, 0.010f * scale, 4, hi);
+
+    for (int i = 0; i < 4; i++) {
+        float side = (i & 1) ? 0.135f : -0.135f;
+        float fw = 0.02f + (float)(i / 2) * 0.22f;
+        Vector3 a = gva_corpse_point(pos, f, r, scale, fw, side, 0.27f);
+        Vector3 b = gva_corpse_point(pos, f, r, scale, fw - 0.13f, side * 1.55f, 0.55f);
+        DrawCapsule(a, b, 0.035f * scale, 6, 3, tube);
+        DrawSphereEx(b, 0.043f * scale, 6, 6, hi);
+        DrawCylinderEx(gva_corpse_point(pos, f, r, scale, fw + 0.015f, side * 0.6f, 0.30f),
+                       gva_corpse_point(pos, f, r, scale, fw + 0.06f, side * 0.9f, 0.34f),
+                       0.020f * scale, 0.012f * scale, 4, hi);
+    }
+
+    float tail_f = -0.48f, tail_s = 0.0f, tail_y = 0.16f, tail_r = 0.095f;
+    for (int i = 0; i < 6; i++) {
+        float next_f = tail_f - 0.18f;
+        float next_s = tail_s + 0.045f * (float)(i + 1);
+        float next_y = tail_y - 0.021f;
+        float next_r = tail_r * 0.73f;
+        DrawCylinderEx(gva_corpse_point(pos, f, r, scale, tail_f, tail_s, tail_y),
+                       gva_corpse_point(pos, f, r, scale, next_f, next_s, next_y),
+                       tail_r * scale, next_r * scale, 6, i & 1 ? tube : body);
+        tail_f = next_f; tail_s = next_s; tail_y = next_y; tail_r = next_r;
+    }
+    DrawSphereEx(gva_corpse_point(pos, f, r, scale, tail_f, tail_s, tail_y),
+                 0.032f * scale, 5, 5, dark);
+
+    for (int side = -1; side <= 1; side += 2) {
+        float s = (float)side;
+        float stretch = side < 0 ? 1.0f : 0.84f;
+        Vector3 shoulder = gva_corpse_point(pos, f, r, scale, 0.30f, s * 0.16f, 0.24f);
+        Vector3 elbow = gva_corpse_point(pos, f, r, scale, 0.49f + 0.05f * stretch,
+                                         s * (0.33f + 0.10f * stretch), 0.10f + 0.05f * stretch);
+        Vector3 hand = gva_corpse_point(pos, f, r, scale, 0.68f + 0.15f * stretch,
+                                        s * (0.44f + 0.13f * stretch), 0.035f + 0.07f * stretch);
+        DrawSphereEx(shoulder, 0.078f * scale, 7, 7, body);
+        DrawCapsule(shoulder, elbow, 0.055f * scale, 6, 3, body);
+        DrawCapsule(elbow, hand, 0.042f * scale, 6, 3, body);
+        DrawSphereEx(hand, 0.05f * scale, 6, 6, hi);
+        for (int c = -1; c <= 1; c++) {
+            DrawCylinderEx(hand,
+                           gva_corpse_point(pos, f, r, scale, 0.84f + 0.17f * stretch,
+                                            s * (0.48f + 0.12f * stretch + c * 0.035f), 0.02f),
+                           0.014f * scale, 0.003f * scale, 4, claw);
+        }
+    }
+
+    for (int side = -1; side <= 1; side += 2) {
+        float s = (float)side;
+        float stretch = side < 0 ? 1.0f : 0.78f;
+        Vector3 hip = gva_corpse_point(pos, f, r, scale, -0.28f, s * 0.14f, 0.19f);
+        Vector3 knee = gva_corpse_point(pos, f, r, scale, -0.50f - 0.12f * stretch,
+                                        s * (0.35f + 0.09f * stretch), 0.08f + 0.04f * stretch);
+        Vector3 foot = gva_corpse_point(pos, f, r, scale, -0.78f - 0.23f * stretch,
+                                        s * (0.42f + 0.14f * stretch), 0.04f + 0.04f * stretch);
+        DrawSphereEx(hip, 0.085f * scale, 7, 7, body);
+        DrawCapsule(hip, knee, 0.068f * scale, 6, 3, body);
+        DrawCapsule(knee, foot, 0.047f * scale, 6, 3, body);
+        DrawSphereEx(foot, 0.055f * scale, 6, 6, hi);
+        for (int c = -1; c <= 1; c++) {
+            DrawCylinderEx(foot,
+                           gva_corpse_point(pos, f, r, scale, -0.92f - 0.24f * stretch,
+                                            s * (0.44f + 0.13f * stretch + c * 0.035f), 0.015f),
+                           0.015f * scale, 0.003f * scale, 4, claw);
+        }
+    }
+}
+
+static void gva_draw_adult_corpse(Vector3 pos, float heading) {
+    gva_draw_fallen_actor(pos, heading, 1.0f, &gva_adult_corpse_style);
 }
 
 static void gva_draw_world(Camera3D camera) {
@@ -7620,21 +7801,113 @@ static void gva_draw_scanner(void) {
     }
 }
 
+static Font gva_credit_font(void) {
+    return gva_credits_font_ready ? gva_credits_font : GetFontDefault();
+}
+
+static float gva_credit_font_size(int index) {
+    return index < 8 ? 32.0f : 29.0f;
+}
+
+static float gva_credit_line(Font font, const char *line, float x, float y,
+                             float maxw, float fs, Color color, int draw) {
+    if (!line || !*line) return y + fs * 0.55f;
+    char out[1024];
+    size_t used = 0;
+    const char *p = line;
+    while (*p) {
+        while (*p == ' ') p++;
+        if (!*p) break;
+        const char *word = p;
+        while (*p && *p != ' ') p++;
+        size_t wl = (size_t)(p - word);
+        char candidate[1024];
+        size_t n = used;
+        if (n && n + 1 < sizeof candidate) candidate[n++] = ' ';
+        if (n + wl >= sizeof candidate) wl = sizeof candidate - n - 1;
+        memcpy(candidate + n, word, wl); n += wl; candidate[n] = 0;
+        Vector2 sz = MeasureTextEx(font, candidate, fs, 1.0f);
+        if (used && sz.x > maxw) {
+            if (draw) DrawTextEx(font, out, (Vector2){x, y}, fs, 1.0f, color);
+            y += fs + 10.0f;
+            used = 0;
+            n = wl;
+            memcpy(candidate, word, wl); candidate[n] = 0;
+        }
+        memcpy(out, candidate, n + 1);
+        used = n;
+    }
+    if (used) {
+        if (draw) DrawTextEx(font, out, (Vector2){x, y}, fs, 1.0f, color);
+        y += fs + 10.0f;
+    }
+    return y;
+}
+
+static float gva_credits_content_height(Font font, float maxw, int draw) {
+    float y = 0.0f;
+    for (int i = 0; i < GVA_CREDIT_COUNT; i++) {
+        Color c = i < 8 ? (Color){244,248,250,255} : (Color){198,218,228,255};
+        y = gva_credit_line(font, gva_credits[i], 0.0f, y, maxw,
+                            gva_credit_font_size(i), c, 0);
+    }
+    return y;
+}
+
+static float gva_credits_maxscroll(void) {
+    Font font = gva_credit_font();
+    int w = GetScreenWidth(), h = GetScreenHeight();
+    float margin = w * 0.075f;
+    if (margin < 36.0f) margin = 36.0f;
+    float maxw = w - margin * 2.0f;
+    float view = (float)h - 54.0f - 98.0f;
+    float content = gva_credits_content_height(font, maxw, 0);
+    return content > view ? content - view : 0.0f;
+}
+
+static void gva_update_credits_scroll(float dt, float maxscroll) {
+    float speed = 260.0f * dt;
+    if (gk_action_down(GK_ACT_LOOK_UP)) gva_credits_scroll -= speed;
+    if (gk_action_down(GK_ACT_LOOK_DOWN)) gva_credits_scroll += speed;
+    gva_credits_scroll -= GetMouseWheelMove() * 48.0f;
+    if (gva_credits_scroll < 0.0f) gva_credits_scroll = 0.0f;
+    if (gva_credits_scroll > maxscroll) gva_credits_scroll = maxscroll;
+}
+
 static void gva_draw_credits(void) {
     if (!gva_credits_on) return;
     int w = GetScreenWidth(), h = GetScreenHeight();
-    DrawRectangle(0, 0, w, h, (Color){4, 8, 12, 248});
-    int y = 34;
-    DrawText("CREDITS", 36, y, 28, (Color){235, 214, 140, 255}); y += 42;
+    Font font = gva_credit_font();
+    float margin = w * 0.075f;
+    if (margin < 36.0f) margin = 36.0f;
+    float maxw = w - margin * 2.0f;
+    float top = 98.0f;
+    float bottom = h - 54.0f;
+    float view = bottom - top;
+    float content = gva_credits_content_height(font, maxw, 0);
+    float maxscroll = content > view ? content - view : 0.0f;
+    if (gva_credits_scroll < 0.0f) gva_credits_scroll = 0.0f;
+    if (gva_credits_scroll > maxscroll) gva_credits_scroll = maxscroll;
+
+    DrawRectangle(0, 0, w, h, (Color){4, 8, 12, 252});
+    DrawRectangle(0, 0, w, 66, (Color){9, 15, 20, 255});
+    DrawTextEx(font, "CREDITS", (Vector2){margin, 22.0f}, 40.0f, 1.0f,
+               (Color){248, 218, 132, 255});
+    DrawRectangle((int)margin, 72, (int)maxw, 2, (Color){196, 154, 70, 255});
+
+    BeginScissorMode((int)margin, (int)top, (int)maxw, (int)view);
+    float y = top - gva_credits_scroll;
     for (int i = 0; i < GVA_CREDIT_COUNT; i++) {
-        const char *line = gva_credits[i];
-        if (*line) {
-            Color c = i < 8 ? (Color){235,242,245,255} : (Color){170,205,220,255};
-            DrawText(line, 36, y, i < 8 ? 18 : 15, c);
-        }
-        y += 22;
+        Color c = i < 8 ? (Color){244,248,250,255} : (Color){198,218,228,255};
+        y = gva_credit_line(font, gva_credits[i], margin, y, maxw,
+                            gva_credit_font_size(i), c, 1);
     }
-    DrawText("C CLOSE CREDITS", 36, h - 30, 15, (Color){160,180,190,255});
+    EndScissorMode();
+
+    DrawRectangle(0, h - 48, w, 48, (Color){9, 15, 20, 255});
+    DrawTextEx(font, "C CLOSE CREDITS  |  UP/DOWN OR MOUSE WHEEL SCROLL",
+               (Vector2){margin, h - 35.0f}, 18.0f, 1.0f,
+               (Color){208, 218, 224, 255});
 }
 
 static void gva_draw_hud(void) {
@@ -7924,6 +8197,7 @@ static int gva_interactive(const char *arch) {
     if (material_upload_all() != 0) return 2;
     world_imported_prepare();
     world_total_ms = (double)(now_ns() - t0) / 1e6;
+    gk_load_settings();
     gva_load_assets();
     gva_reset_scene_positions();
     if (gva_read_status() != 0) return 2;
@@ -7993,6 +8267,8 @@ static int gva_interactive(const char *arch) {
     } else if (shot_scene && !strcmp(shot_scene, "credits")) {
         gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
         gva_credits_on = 1;
+        const char *cs = getenv("GVA_CREDITS_SCROLL");
+        if (cs && atof(cs) > 0.0) gva_credits_scroll = (float)atof(cs);
     } else if (shot_scene && !strcmp(shot_scene, "kit")) {
         gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
         dispatch_event("gva-pickup"); if (gva_tick() != 0) return 2;
@@ -8017,6 +8293,21 @@ static int gva_interactive(const char *arch) {
         player.pos = (Vector3){gva_spawn_alien.x, 1.7f, gva_spawn_alien.z + 3.0f};
         player.yaw = 0.0f; player.pitch = -3.0f;
         if (gva_tick() != 0) return 2;
+    } else if (shot_scene && !strcmp(shot_scene, "keyboard-aim")) {
+        gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+        dispatch_event("gva-pickup"); if (gva_tick() != 0) return 2;
+        player.pos = (Vector3){gva_spawn_alien.x + 2.8f, 1.7f, gva_spawn_alien.z};
+        player.yaw = 238.0f; player.pitch = -3.0f;
+        float target_yaw = 270.0f;
+        for (int i = 0; i < 240 && player.yaw < target_yaw - 0.2f; i++)
+            gva_apply_look(&player.yaw, &player.pitch, 1.0f/60.0f, 0, 1, 0, 0, 0, 0, 0);
+        int hit = gva_hit_alien();
+        gva_update_conditions(1, hit, 0, 0); if (gva_tick() != 0) return 2;
+        if (hit) {
+            gva_shot.damage = 25; gva_last_hit_target = gva_shot_target;
+            gva_last_hit_damage = 25; gva_hitmarker_timer = 0.16f;
+        }
+        gva_flash_timer = 0.080f;
     } else if (shot_scene && (!strcmp(shot_scene, "adult-fatal") ||
                                 !strcmp(shot_scene, "adult-corpse-side"))) {
         gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
@@ -8201,9 +8492,13 @@ static int gva_interactive(const char *arch) {
     while (!WindowShouldClose()) {
         int64_t frame_t0 = now_ns();
         float dt = GetFrameTime();
-        if (!shot_scene) update_camera_input(dt);
+        if (gva_credits_on) gva_update_credits_scroll(dt, gva_credits_maxscroll());
+        else if (!shot_scene) update_camera_input(dt);
         if (gk_action_pressed(GK_ACT_DIAG)) gva_diag_on = !gva_diag_on;
-        if (gk_action_pressed(GK_ACT_CREDITS)) gva_credits_on = !gva_credits_on;
+        if (gk_action_pressed(GK_ACT_CREDITS)) {
+            gva_credits_on = !gva_credits_on;
+            if (gva_credits_on) gva_credits_scroll = 0.0f;
+        }
         int fire = gk_action_pressed(GK_ACT_PRIMARY_FIRE) || gk_action_pressed(GK_ACT_ALT_FIRE);
         int use = gk_action_pressed(GK_ACT_INTERACT);
         int restart = gk_action_pressed(GK_ACT_RESTART);
@@ -9353,6 +9648,10 @@ static int gva_test(const char *arch) {
         gk_bindings[GK_ACT_BACK].key != KEY_S ||
         gk_bindings[GK_ACT_LEFT].key != KEY_A ||
         gk_bindings[GK_ACT_RIGHT].key != KEY_D ||
+        gk_bindings[GK_ACT_TURN_LEFT].key != KEY_LEFT ||
+        gk_bindings[GK_ACT_TURN_RIGHT].key != KEY_RIGHT ||
+        gk_bindings[GK_ACT_LOOK_UP].key != KEY_UP ||
+        gk_bindings[GK_ACT_LOOK_DOWN].key != KEY_DOWN ||
         gk_bindings[GK_ACT_INTERACT].key != KEY_E ||
         gk_bindings[GK_ACT_RESTART].key != KEY_R ||
         gk_bindings[GK_ACT_CREDITS].key != KEY_C ||
@@ -9361,6 +9660,46 @@ static int gva_test(const char *arch) {
         gk_bindings[GK_ACT_EXIT].key != KEY_ESCAPE) {
         printf("GVA_TEST FAIL action input mapping\n"); fails++;
     } else printf("GVA_TEST PASS action input mapping\n");
+
+    {
+        float y = 0.0f, p = 0.0f;
+        gva_apply_look(&y, &p, 0.5f, 0, 1, 0, 0, 0, 0, 0);
+        float half_turn = y;
+        gva_apply_look(&y, &p, 0.5f, 0, 1, 0, 0, 0, 0, 0);
+        if (fabsf(half_turn - gk_turn_speed_deg_s * 0.5f) > 0.01f ||
+            fabsf(y - gk_turn_speed_deg_s) > 0.01f) {
+            printf("GVA_TEST FAIL keyboard turn speed %.3f %.3f\n", half_turn, y); fails++;
+        } else printf("GVA_TEST PASS keyboard turn frame-independent\n");
+        y = 0.0f; p = 0.0f;
+        gva_apply_look(&y, &p, 1.0f, 1, 1, 0, 0, 100, 100, 0);
+        if (fabsf(y) > 0.001f || fabsf(p) > 0.001f) {
+            printf("GVA_TEST FAIL keyboard turn conflicted with mouse\n"); fails++;
+        } else printf("GVA_TEST PASS keyboard turn ignores mouse delta\n");
+        y = 0.0f; p = 0.0f;
+        gva_apply_look(&y, &p, 1.0f, 0, 0, 1, 1, 0, 0, 0);
+        if (fabsf(p) > 0.001f) { printf("GVA_TEST FAIL pitch cancel\n"); fails++; }
+        else printf("GVA_TEST PASS look up/down cancel\n");
+        y = 0.0f; p = 0.0f;
+        gva_apply_look(&y, &p, 0.5f, 0, 0, 1, 0, 0, 0, 0);
+        if (fabsf(p - gk_look_speed_deg_s * 0.5f) > 0.01f) {
+            printf("GVA_TEST FAIL keyboard pitch speed %.3f\n", p); fails++;
+        } else printf("GVA_TEST PASS keyboard pitch speed\n");
+        float dx, dz;
+        gva_apply_look(&y, &p, 0.5f, 0, 1, 0, 0, 0, 0, 0);
+        gva_move_vector(y, 1, 0, 0, 1, &dx, &dz);
+        if (fabsf(sqrtf(dx*dx + dz*dz) - 1.0f) > 0.001f || fabsf(dx) < 0.1f) {
+            printf("GVA_TEST FAIL diagonal movement while turning\n"); fails++;
+        } else printf("GVA_TEST PASS diagonal movement while turning\n");
+    }
+    gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+    dispatch_event("gva-pickup"); if (gva_tick() != 0) return 2;
+    player.pos = (Vector3){gva_spawn_alien.x + 2.8f, 1.7f, gva_spawn_alien.z};
+    player.yaw = 238.0f; player.pitch = -3.0f;
+    for (int i = 0; i < 240 && player.yaw < 269.8f; i++)
+        gva_apply_look(&player.yaw, &player.pitch, 1.0f/60.0f, 0, 1, 0, 0, 0, 0, 0);
+    if (!gva_hit_alien() || gva_shot_target != 0) {
+        printf("GVA_TEST FAIL keyboard-only aim/fire target=%d\n", gva_shot_target); fails++;
+    } else printf("GVA_TEST PASS keyboard-only aim/fire\n");
 
     gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
     if (gva_status[0] != 100 || gva_status[1] != 24 ||

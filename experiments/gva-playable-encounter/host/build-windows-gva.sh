@@ -49,7 +49,7 @@ mkdir -p "$DIST/glon-root/experiments/gva-playable-encounter/specs" \
   "$DIST/glon-root/experiments/gva-playable-encounter/licenses"
 cp "$EXP/specs/spaceship-quod.glon" "$DIST/glon-root/experiments/gva-playable-encounter/specs/"
 cp "$EXP/scenes/cargo-quod.gcs" "$DIST/glon-root/experiments/gva-playable-encounter/scenes/"
-cp -a "$EXP/assets/alien" "$EXP/assets/weapons" "$EXP/assets/audio" "$EXP/assets/scuttlers" "$EXP/assets/cocoons" "$DIST/glon-root/experiments/gva-playable-encounter/assets/"
+cp -a "$EXP/assets/alien" "$EXP/assets/weapons" "$EXP/assets/audio" "$EXP/assets/scuttlers" "$EXP/assets/cocoons" "$EXP/assets/fonts" "$DIST/glon-root/experiments/gva-playable-encounter/assets/"
 cp -a "$EXP/assets/quod" "$DIST/glon-root/experiments/gva-playable-encounter/assets/quod"
 cp "$EXP/licenses/CC0-1.0.txt" "$EXP/licenses/CC-BY-4.0.txt" "$DIST/glon-root/experiments/gva-playable-encounter/licenses/"
 cp "$EXP/gameplay.glon" "$DIST/glon-root/experiments/gva-playable-encounter/gameplay.glon"
