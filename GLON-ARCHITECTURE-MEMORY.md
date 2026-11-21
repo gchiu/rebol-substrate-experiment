@@ -2695,7 +2695,7 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   changed. Before/after traces in `evidence/tests/gva-click-*`.
 - **Measured:** Linux 37.688 ms/26.5 FPS, tick 3,464,094 ns; Windows 18.732
   ms/53.4 FPS, tick 3,427,823 ns; loader 51,844; heap 35,168; Glon 506 lines/
-  17,204 B; host 9,656 lines; package 56,920,272 B/228 files; exe 2,229,248 B.
+  17,204 B; host 9,656 lines; package 56,882,405 B/226 files; exe 2,229,248 B.
 - Linux/Windows gameplay, multi, e2e, music-test and click-test pass; frozen S1
   and existing audio assets preserved. No push/merge/tag/deploy.
 

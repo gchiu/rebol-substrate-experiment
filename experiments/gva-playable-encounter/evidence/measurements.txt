@@ -106,5 +106,5 @@ windows_render_bench_n=90 avg_ms=18.732 fps=53.4
 loader_cells=51844 heap=35168
 glon_source=506 lines / 17204 bytes
 host_source=9656 lines
-package_files=228 package_bytes=56920272
+package_files=228 package_bytes=56882405
 exe_bytes=2229248
