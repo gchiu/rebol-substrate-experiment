@@ -286,7 +286,7 @@ material and grid regressions pass.
 GVA-2 metrics: Linux 41.590 ms / 24.0 FPS, Glon tick 4,074,077 ns; Windows
 20.418 ms / 49.0 FPS (90-frame bench), launcher bench 764.642 ms. Loader 51,844
 cells (+2,864 from 48,980), heap high-water 35,168 unchanged; 5 x 84 B host
-actor records; package 56,732,080 bytes / 223 files; executable 2,225,664 bytes.
+actor records; package 56,732,079 bytes / 223 files; executable 2,225,664 bytes.
 The restored soundtrack is SHA-256 `679a6011...` (source `1280420e...`). The
 memory map capacity was not enlarged.
 
