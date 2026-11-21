@@ -1878,6 +1878,19 @@ leaves the scanner. Credits now use readable bundled DejaVu Sans at larger
 sizes with a near-opaque scrolling panel. Arrow keys turn/look continuously via
 the action map, with configurable rates and mouse-delta suppression while held.
 
+## 12pm.5 Game Kit final checkpoint and suspension (2026-11-22)
+
+Game development is suspended. The preserved feature HEAD is `76e5481`
+(`fix: improve corpse credits and keyboard aiming`) on `glon-game-kit-gk0`;
+the full preservation record is `GAME-KIT-CHECKPOINT.md`. The GVA-2 baseline
+`glon-gva-playable-encounter`/`gva-scuttlers-cocoons` at `f134b45` is untouched.
+Latest verified: Linux 26.966 ms/37.1 FPS, tick 2,956,881 ns; Windows 19.190
+ms/52.1 FPS, tick 3,000,352 ns; package 70,228,363 B/245 files. Automated
+Linux/Windows GVA/multi/e2e, audio/click, architecture/object/material/grid/ray
+and frozen-S1 checks passed. Outstanding: physical acceptance of the low-poly
+corpse, DejaVu-Sans scrolling credits and arrow-key turn/look. No push, merge,
+tag, release or deployment; no new milestone until explicit resumption.
+
 ## 12pm.2 GVA-2 clicking-sound correction (2026-11-21)
 
 Audio trace (`GVA_AUDIO_TRACE=1`, `--gva-click-test`) identified the repetitive

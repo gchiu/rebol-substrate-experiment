@@ -2742,6 +2742,32 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   authoring record in `GAME-KIT-AUTHORING-EXPERIMENT.md`. No push/merge/tag/
   deploy; stop before multiple weapons or vertical navigation.
 
+## 37. Game Kit checkpoint and suspension [PARKED 2026-11-22]
+
+- **Status:** active game development is suspended. The branch
+  `glon-game-kit-gk0` is parked at the checkpoint documented in
+  `GAME-KIT-CHECKPOINT.md`; no new milestone is running.
+- **Preserved feature HEAD:** `76e5481` (`fix: improve corpse credits and
+  keyboard aiming`), after GK-0/GK-1 and the cocoon/death/correction work.
+  The GVA-2 baseline remains at
+  `/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter`, branch
+  `gva-scuttlers-cocoons`, commit
+  `f134b45`. No worktree, branch or commit was deleted.
+- **Latest verified build:** Linux 26.966 ms/37.1 FPS, tick 2,956,881 ns;
+  packaged Windows 19.190 ms/52.1 FPS, tick 3,000,352 ns; loader 52,420;
+  heap 35,168; package 70,228,363 B/245 files; exe 2,251,776 B. No
+  memory-map change; frozen S1 unchanged.
+- **Verification:** Linux GVA/multi/e2e, arch/object/material/grid/ray/music/
+  click and frozen S1 pass; packaged Windows GVA/multi/e2e/music/click pass.
+  Latest evidence is `gk1-physical-corr-*` and the packaged Windows screenshots
+  for standing/fatal/dead corpse, credits and keyboard-only aiming.
+- **Outstanding:** physical acceptance of the latest low-poly corpse, readable
+  credits and keyboard turning/looking. No new code or gameplay should start
+  until that is explicitly reviewed.
+- **Resume:** read `GAME-KIT-CHECKPOINT.md`, verify the clean branch HEAD, rerun
+  the Linux/Windows checks, then resume one approved Game Kit capability at a
+  time. No push/merge/tag/release/deployment.
+
 ## Sources
 
 **Normative and ground truth**

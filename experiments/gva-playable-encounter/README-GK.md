@@ -60,6 +60,7 @@ Windows package:
 - `GAME-KIT-CAPABILITY-MATRIX.md` — implemented/missing capabilities.
 - `GAME-KIT-EXAMPLES.md` — complete small Glon/host examples.
 - `GAME-KIT-AUTHORING-EXPERIMENT.md` — natural-language prompt and result.
+- `../../GAME-KIT-CHECKPOINT.md` — park/resume checkpoint and handoff.
 
 ## Measurements (GK-0)
 
