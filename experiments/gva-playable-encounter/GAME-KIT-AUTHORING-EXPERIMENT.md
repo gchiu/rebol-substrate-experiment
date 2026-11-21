@@ -59,10 +59,10 @@ full-resource suppression, input mapping, and restart. `--gva-multi-test` and
 
 ## Measurements
 
-Measured on this reference branch: Linux 35.822 ms/27.9 FPS, tick
-5,157,481 ns; Windows 22.289 ms/44.9 FPS (90-frame bench), tick 3,333,756 ns;
-loader 52,420; heap 35,168; Glon 561 lines/19,398 B; host 9,905 lines. The
-Windows package is 57,225,048 B/228 files. GK-1 reuses existing GVA assets and
+Measured on this reference branch: Linux 38.137 ms/26.2 FPS, tick
+4,496,314 ns; Windows 19.415 ms/51.5 FPS (90-frame bench), tick 3,652,504 ns;
+loader 52,420; heap 35,168; Glon 561 lines/19,398 B; host 10,092 lines. The
+Windows package is 67,420,148 B/239 files. GK-1 reuses existing GVA assets and
 adds no binary art.
 
 ## Repeatability

@@ -2719,10 +2719,17 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   medical station 30 repeatable capped at 100. Health/ammo pickups are one-shot
   (`item-taken`), update inventory counts, disappear from interactions and reset
   on restart. All use one generic item interaction/render path. No new artwork.
-- **Measured:** Linux 35.822 ms/27.9 FPS, tick 5,157,481 ns; Windows 22.289
-  ms/44.9 FPS (90-frame), tick 3,333,756 ns; loader 52,420 (+576 over GVA-2);
-  heap 35,168 unchanged; Glon 561 lines/19,398 B; host 9,905 lines; package
-  57,225,048 B/229 files; exe 2,233,344 B. Map capacity unchanged.
+- **Measured:** Linux 38.137 ms/26.2 FPS, tick 4,496,314 ns; Windows 19.415
+  ms/51.5 FPS (90-frame), tick 3,652,504 ns; loader 52,420 (+576 over GVA-2);
+  heap 35,168 unchanged; Glon 561 lines/19,398 B; host 10,092 lines; package
+  67,420,148 B/239 files; exe 2,238,976 B. Map capacity unchanged.
+- **Corrections (2026-11-22):** Cocoon hit registration and Glon damage were
+  already correct at 0.3/0.6/3.5 m, oblique and activated states; the visible
+  defect was missing first-hit feedback and a resettable F3 damage value. Added
+  health tint/flash and persistent last-hit diagnostics; AABB and damage
+  unchanged. Adult death now uses the recovered AVP death crop as a floor plane
+  instead of the old 0.8-scaled upright idle frame; dead actors stay
+  non-blocking and leave the scanner.
 - **Verification:** Linux/Windows GVA test, multi test, e2e, item tests, frozen
   S1 and arch/object/material/grid regressions pass. Capability matrix and
   expansion contracts in `GAME-KIT-CAPABILITY-MATRIX.md`; natural-language

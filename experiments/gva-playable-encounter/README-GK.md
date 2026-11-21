@@ -56,13 +56,37 @@ Windows package:
 
 ## Measurements (GK-0)
 
-- Linux: 35.822 ms / 27.9 FPS; Glon tick 5,157,481 ns.
-- Windows: 22.289 ms / 44.9 FPS (90-frame bench); tick 3,333,756 ns.
+- Linux: 38.137 ms / 26.2 FPS; Glon tick 4,496,314 ns.
+- Windows: 19.415 ms / 51.5 FPS (90-frame bench); tick 3,652,504 ns.
 - Loader 52,420; heap high-water 35,168.
-- Glon 561 lines / 19,398 B; host 9,905 lines.
-- Windows package 57,225,048 B / 228 files; executable 2,233,344 B.
+- Glon 561 lines / 19,398 B; host 10,092 lines.
+- Windows package 67,420,148 B / 239 files; executable 2,238,976 B.
 - No managed memory-map enlargement; frozen S1 unchanged.
 
 These are measurements of the reference GK-1 implementation, not a claim of
 engine-wide performance. The item tests add one shared interaction/render path,
 not one native system per item.
+
+## Cocoon hit/damage correction
+
+Automated ray tests at 0.3 m, 0.6 m, 3.5 m, oblique, approach-path and
+activated states all hit target 10/11, decrement cocoon health in Glon and
+destroy after two hits. The AABB (1.4 x 1.4 x 1.4 around the 1.4-high billboard
+whose bottom sits at y=0) matches the rendered sprite; transparent sprite
+margins are inside that bound. The physical defect was feedback: the first hit
+left the dormant/pulse artwork unchanged, and F3's per-frame damage value reset
+to 0 on the next frame. Fixed by a persistent last-hit F3 readout, cocoon
+health/target display, a damage tint after the first hit, and a short hit
+flash. Collision size and weapon damage are unchanged. Hatched cocoons remain
+non-targetable; dormant and activated unhatched cocoons are damageable.
+
+## Adult death correction
+
+The old death path selected the idle walking frame (`idx 0`), scaled it to 0.8
+and anchored it at y=0.45, which produced the miniature upright alien. The
+recovered AVP `aliens_g5m/death.png` death art is now cropped to its alpha
+bounds (`death-corpse-lit.png`, 126x49) and drawn as a floor-aligned textured
+plane 1.8 x 0.7 m at y=0.025, oriented by the actor heading. It cannot rotate to
+face the camera. Dead actors remain non-blocking, disappear from the proximity
+scanner, and restart restores the living sprite. No skeletal system or
+unrelated graphics work was added.

@@ -1861,9 +1861,19 @@ inventory counts, one-shot item consumption and restart restoration. Items use
 one generic interaction/render/status path; no new native item subsystem or art.
 Glon owns amounts/consumption/counts; host owns spatial/render/input/audio.
 Docs: `GLON-GAME-KIT.md`, capability matrix, examples and natural-language
-authoring record. Linux 35.8 ms/27.9 FPS, tick 5.16 ms; Windows 22.3 ms/44.9
-FPS; loader 52,420; heap 35,168; package 57.2 MB. Physical acceptance pending.
+authoring record. Linux 38.1 ms/26.2 FPS, tick 4.50 ms; Windows 19.4 ms/51.5
+FPS; loader 52,420; heap 35,168; package 67.4 MB/239 files. Physical acceptance pending.
 No push/merge/tag/deploy; stop before multiple weapons/vertical navigation.
+
+## 12pm.4 GK-1 cocoon feedback and adult death (2026-11-22)
+
+Cocoon ray/AABB/Glon damage tests passed at close/medium/oblique; the physical
+symptom was missing first-hit feedback plus F3 damage resetting to 0. Added
+health tint, a brief flash, target/cocoon health and persistent last-hit F3
+diagnostics without changing AABB or damage. Adult state 4 previously reused the
+idle frame at 0.8 scale, producing a miniature upright alien; it now uses the
+recovered AVP death crop as a 1.8x0.7 m floor-aligned corpse plane, stays
+non-blocking and leaves the scanner. No unrelated graphics work.
 
 ## 12pm.2 GVA-2 clicking-sound correction (2026-11-21)
 

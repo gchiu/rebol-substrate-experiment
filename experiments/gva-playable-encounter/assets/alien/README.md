@@ -42,3 +42,14 @@ Per-pose output is in `assets/alien/directional/extracted/`; the reproducible
 extractor is `tools/convert_g5s_alien.py`. Crops keep only the selected connected
 component and use a common world-height mapping with per-pose foot pivots. Close
 range remains soft because source heights are only 188–268 px.
+
+## AVP death frame
+
+`death.png` (128x192, RGBA) is the recovered AVP G5m adult-alien death asset
+(`experiments/glon-doom/sprites/aliens_g5m/death.png`). Its alpha bounds are a
+low, flattened alien corpse (about 49 px tall at the bottom of the frame).
+`death-corpse.png` is a lossless crop of that alpha bbox (126x49).
+`death-corpse-lit.png` is the same crop with a 4x brightness lift so the very
+dark recovered corpse reads on the cargo floor; alpha is unchanged. It is used
+as a floor-aligned corpse plane rather than shrinking the standing idle sprite.
+No new creature art or silhouette was generated.

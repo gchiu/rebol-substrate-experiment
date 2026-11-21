@@ -1,0 +1,541 @@
+INFO: Initializing raylib 5.5
+INFO: Platform backend: DESKTOP (GLFW)
+INFO: Supported raylib modules:
+INFO:     > rcore:..... loaded (mandatory)
+INFO:     > rlgl:...... loaded (mandatory)
+INFO:     > rshapes:... loaded (optional)
+INFO:     > rtextures:. loaded (optional)
+INFO:     > rtext:..... loaded (optional)
+INFO:     > rmodels:... loaded (optional)
+INFO:     > raudio:.... loaded (optional)
+Dropped Escape call with ulEscapeCode : 0x03007703
+INFO: DISPLAY: Device initialized successfully
+INFO:     > Display size: 1920 x 1200
+INFO:     > Screen size:  320 x 200
+INFO:     > Render size:  320 x 200
+INFO:     > Viewport offsets: 0, 0
+INFO: GLAD: OpenGL extensions loaded successfully
+INFO: GL: Supported extensions count: 181
+INFO: GL: OpenGL device information:
+INFO:     > Vendor:   Microsoft Corporation
+INFO:     > Renderer: D3D12 (AMD Radeon(TM) Graphics)
+INFO:     > Version:  4.2 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4
+INFO:     > GLSL:     4.20
+INFO: GL: VAO extension detected, VAO functions loaded successfully
+INFO: GL: NPOT textures extension detected, full NPOT textures supported
+INFO: GL: DXT compressed textures supported
+INFO: GL: ETC2/EAC compressed textures supported
+INFO: PLATFORM: DESKTOP (GLFW - X11): Initialized successfully
+INFO: TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 1] Default texture loaded successfully
+INFO: SHADER: [ID 1] Vertex shader compiled successfully
+INFO: SHADER: [ID 2] Fragment shader compiled successfully
+INFO: SHADER: [ID 3] Program shader loaded successfully
+INFO: SHADER: [ID 3] Default shader loaded successfully
+INFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+INFO: RLGL: Default OpenGL state initialized successfully
+INFO: TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Default font loaded successfully (224 glyphs)
+INFO: SYSTEM: Working Directory: /mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+WORLD_START arch=specs/spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=7.179 ms ingest=0.006 ms geom=0.003 ms material=428.869 ms object_build=45.102 ms object_ingest=0.002 ms host_bytes=4168 loader=52420 heap=35168 gc=2
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/alien/directional/idle.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (137x192 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 3] Texture loaded successfully (137x192 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/alien/directional/front1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (140x227 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 4] Texture loaded successfully (140x227 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/alien/directional/front2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (135x221 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 5] Texture loaded successfully (135x221 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/alien/directional/threeq.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (221x218 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 6] Texture loaded successfully (221x218 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/alien/directional/side.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (258x193 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 7] Texture loaded successfully (258x193 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/alien/directional/rear.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (143x272 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 8] Texture loaded successfully (143x272 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/alien/directional/attack.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (213x253 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 9] Texture loaded successfully (213x253 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/alien/directional/threeq.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (221x218 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 10] Texture loaded successfully (221x218 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/alien/directional/side.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (258x193 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 11] Texture loaded successfully (258x193 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/weapons/pulse-rifle-hands.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (768x406 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 12] Texture loaded successfully (768x406 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/front_0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 13] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 14] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 15] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/rear_0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 16] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 17] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 18] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/front_1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 19] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 20] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 21] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/rear_1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 22] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 23] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 24] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/front_2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 25] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 26] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 27] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/rear_2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 28] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 29] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 30] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/front_3.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 31] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_3.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 32] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_3.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 33] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/rear_3.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 34] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_3.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 35] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_3.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 36] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/front_4.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 37] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_4.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 38] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_4.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 39] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/rear_4.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 40] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_4.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 41] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_4.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 42] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/front_5.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 43] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_5.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 44] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_5.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 45] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/rear_5.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 46] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_5.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 47] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_5.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 48] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/front_6.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 49] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_6.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 50] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_6.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 51] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/rear_6.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 52] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_6.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 53] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_6.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 54] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/front_7.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 55] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_7.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 56] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_7.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 57] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/rear_7.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 58] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_7.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 59] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/side_left_7.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 60] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/attack_0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 61] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/attack_1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 62] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/attack_2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 63] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/attack_3.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 64] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/attack_4.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 65] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/attack_5.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 66] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/hit_0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 67] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/hit_1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 68] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/hit_2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 69] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/hit_3.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 70] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/dying_0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 71] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/dying_1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 72] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/dying_2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 73] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/dying_3.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 74] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/dying_4.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 75] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/dying_5.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 76] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/scuttlers/dead_0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 77] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/dormant.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 78] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/pulse0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 79] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/pulse1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 80] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/pulse2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 81] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/pulse3.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 82] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/hatch0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 83] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/hatch1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 84] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/hatch2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 85] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/hatch3.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 86] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/hatch4.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 87] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/hatch5.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 88] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/hatch6.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 89] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/hatch7.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 90] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/hatched.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 91] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/destroyed.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 92] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/collapse0.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 93] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/collapse1.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 94] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/collapse2.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 95] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/cocoons/alert.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 96] Texture loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/alien/death-corpse-lit.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (126x49 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 97] Texture loaded successfully (126x49 | R8G8B8A8 | 1 mipmaps)
+INFO: AUDIO: Device initialized successfully
+INFO:     > Backend:       miniaudio | PulseAudio
+INFO:     > Format:        32-bit IEEE Floating Point -> 16-bit Signed Integer
+INFO:     > Channels:      2 -> 2
+INFO:     > Sample rate:   44100 -> 44100
+INFO:     > Periods size:  3304
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/audio/sfx/rifle_shot.wav] File loaded successfully
+INFO: WAVE: Data loaded successfully (44100 Hz, 16 bit, 1 channels)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/audio/sfx/cargo_impact.wav] File loaded successfully
+INFO: WAVE: Data loaded successfully (44100 Hz, 16 bit, 1 channels)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/audio/sfx/alien_shriek.wav] File loaded successfully
+INFO: WAVE: Data loaded successfully (44100 Hz, 16 bit, 1 channels)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/audio/sfx/wall_thud.wav] File loaded successfully
+INFO: WAVE: Data loaded successfully (44100 Hz, 16 bit, 1 channels)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/audio/sfx/door_open.wav] File loaded successfully
+INFO: WAVE: Data loaded successfully (44100 Hz, 16 bit, 1 channels)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/audio/sfx/door_close.wav] File loaded successfully
+INFO: WAVE: Data loaded successfully (44100 Hz, 16 bit, 1 channels)
+INFO: STREAM: Initialized successfully (44100 Hz, 16 bit, Mono)
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/audio/music/ambient_loop.wav] Music file loaded successfully
+INFO:     > Sample rate:   44100 Hz
+INFO:     > Sample size:   16 bits
+INFO:     > Channels:      1 (Mono)
+INFO:     > Total frames:  1499403
+GVA_MUSIC device=1 path=/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/audio/music/ambient_loop.wav ready=1 playing=1 volume=1.80 length=34.00
+GVA assets textures=1 audio=1 weapon_pickup=4.60,-2.40 alien_spawn=14.00,-15.00
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-near failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-pickup failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-door-clear failed
+GVA_AUDIO t=2.291 event=rifle asset=rifle_shot.wav actor=0 state=1 why=ammo decreased
+GVA_AUDIO t=2.291 event=impact asset=cargo_impact.wav actor=0 state=1 why=damage this frame
+GVA_AUDIO t=2.291 event=shriek asset=alien_shriek.wav actor=0 state=1 why=adult pursuit transition
+CLICK shot=0 target=0 damage=25 adult=75 a1=50 a2=50
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+GVA_AUDIO t=2.310 event=impact asset=cargo_impact.wav actor=0 state=1 why=damage this frame
+CLICK shot=1 target=0 damage=25 adult=50 a1=50 a2=50
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+GVA_AUDIO t=2.331 event=impact asset=cargo_impact.wav actor=0 state=1 why=damage this frame
+CLICK shot=2 target=0 damage=25 adult=25 a1=50 a2=50
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+GVA_AUDIO t=2.352 event=impact asset=cargo_impact.wav actor=0 state=4 why=damage this frame
+CLICK shot=3 target=0 damage=25 adult=0 a1=50 a2=50
+CLICK idle=0 shot_damage=0 adult=0 a1=50 a2=50
+CLICK idle=1 shot_damage=0 adult=0 a1=50 a2=50
+CLICK idle=2 shot_damage=0 adult=0 a1=50 a2=50
+CLICK idle=3 shot_damage=0 adult=0 a1=50 a2=50
+CLICK idle=4 shot_damage=0 adult=0 a1=50 a2=50
+CLICK idle=5 shot_damage=0 adult=0 a1=50 a2=50
+glon-raylib: event gva-a1-visible failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a2-visible failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+GVA_AUDIO t=2.412 event=rifle asset=rifle_shot.wav actor=0 state=4 why=ammo decreased
+GVA_AUDIO t=2.412 event=impact asset=cargo_impact.wav actor=1 state=1 why=damage this frame
+CLICK scuttler target=1 damage=25 a1=25 state=1
+INFO: TEXTURE: [ID 13] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 14] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 15] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 16] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 17] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 18] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 19] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 20] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 21] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 22] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 23] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 24] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 25] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 26] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 27] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 28] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 29] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 30] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 31] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 32] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 33] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 34] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 35] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 36] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 37] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 38] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 39] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 40] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 41] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 42] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 43] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 44] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 45] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 46] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 47] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 48] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 49] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 50] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 51] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 52] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 53] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 54] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 55] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 56] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 57] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 58] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 59] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 60] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 61] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 71] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 62] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 72] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 63] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 73] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 64] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 74] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 65] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 75] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 66] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 76] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 67] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 68] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 69] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 70] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 77] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 78] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 79] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 80] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 81] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 82] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 83] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 84] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 85] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 86] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 87] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 88] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 89] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 90] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 91] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 92] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 93] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 94] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 95] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 96] Unloaded texture data from VRAM (GPU)
+INFO: STREAM: Unloaded audio stream data from RAM
+INFO: TEXTURE: [ID 3] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 4] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 5] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 6] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 7] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 8] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 9] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 97] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 10] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 11] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 12] Unloaded texture data from VRAM (GPU)
+INFO: AUDIO: Device closed successfully
+INFO: TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)
+INFO: SHADER: [ID 3] Default shader unloaded successfully
+INFO: TEXTURE: [ID 1] Default texture unloaded successfully
+INFO: Window closed successfully
