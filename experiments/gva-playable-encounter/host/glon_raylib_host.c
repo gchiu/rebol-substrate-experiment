@@ -293,10 +293,36 @@ static Texture2D gva_cocoon_dormant, gva_cocoon_pulse[4], gva_cocoon_hatch[8];
 static Texture2D gva_cocoon_hatched, gva_cocoon_destroyed, gva_cocoon_collapse[3], gva_cocoon_alert;
 static Music gva_music;
 static int gva_music_ready, gva_music_playing;
+static float gva_music_volume = 1.80f;
+static char gva_music_path[4096];
+static int gva_music_diag_once;
+static int gva_music_user_off;
 static Texture2D gva_weapon_tex;
 static int gva_assets_ready;
 static float gva_flash_timer;
 static float gva_hitmarker_timer;
+static int gva_credits_on;
+static const char *const gva_credits[] = {
+    "CONCEPT AND DIRECTION GRAHAM CHIU",
+    "EXECUTION LANGUAGE GLON",
+    "AI-ASSISTED DEVELOPMENT DEEPSEEK / OPENCODE",
+    "ADDITIONAL ENGINEERING CHATGPT",
+    "GRAPHICS SUPPLIED ART / PYTHON PILLOW",
+    "AUDIO FREESOUND CONTRIBUTORS",
+    "TOMMASO MOTTERAN / KENT / MASTERSOUND",
+    "HERETIC4522 / F.M.AUDIO / RICKPLAYER / SDL2",
+    "",
+    "MUSIC",
+    "ALIEN SPACESHIP INTERIOR AMBIENCE 04 SCI-FI ENGINE HUM & ELECTRONICS",
+    "TOMMASO MOTTERAN - FREESOUND 873687",
+    "CC BY 4.0 - FREESOUND.ORG/PEOPLE/TOMMASOMOTTERAN/SOUNDS/873687/",
+    "",
+    "ASSET ATTRIBUTIONS",
+    "QUOD TEXTURES - DAVID ST-LOUIS (DAIVUK), CC0 1.0",
+    "SCUTTLER / COCOON SOURCE ART SUPPLIED TO THE AVP PROJECT",
+    "RAYLIB - ZLIB; OPENKTG - SEE PACKAGED LICENCES"
+};
+#define GVA_CREDIT_COUNT ((int)(sizeof gva_credits / sizeof gva_credits[0]))
 #define GVA_WEAPON_NATIVE_W 768.0f
 #define GVA_WEAPON_NATIVE_H 406.0f
 #define GVA_MUZZLE_PX 188.0f
@@ -3894,33 +3920,57 @@ static int door_leaf_collision(float x, float z) {
 
 static int world_object_collision(float x, float z);
 
-static int gva_player_actor_collision(float x, float z) {
-    if (!gva_mode || gva_status[GVA_S_RESULT] != 0) return 0;
+static int gva_circle_blocks(float x, float z, float cx, float cz, float r2) {
+    float dx = x - cx, dz = z - cz;
+    if (dx * dx + dz * dz >= r2) return 0;
+    /* If the player is already overlapping this volume, let them escape.
+       Enemy movement does not currently resolve against the player, so an
+       overlapping live actor must not pin every WASD direction forever. */
+    float px = player.pos.x - cx, pz = player.pos.z - cz;
+    if (px * px + pz * pz < r2) return 0;
+    return 1;
+}
+
+static int gva_actor_collision(float x, float z) {
+    if (!gva_mode) return 0;
     for (int i = 0; i < GVA_ACTOR_COUNT; i++) {
         if (!gva_actor_active(i) || gva_status[GVA_S_A_S(i)] == 4) continue;
-        float dx = x - gva_actors[i].pos.x, dz = z - gva_actors[i].pos.z;
         float r2 = i == 0 ? 0.42f : 0.16f;
-        if (dx * dx + dz * dz < r2) return 1;
-    }
-    for (int i = 0; i < 2; i++) {
-        if (gva_status[GVA_S_C0_STATE + i*2] >= 4) continue;
-        float dx = x - gva_cocoon_pos[i].x, dz = z - gva_cocoon_pos[i].z;
-        if (dx * dx + dz * dz < 0.36f) return 1;
+        if (gva_circle_blocks(x, z, gva_actors[i].pos.x, gva_actors[i].pos.z, r2)) return 1;
     }
     return 0;
+}
+
+static int gva_cocoon_collision(float x, float z) {
+    if (!gva_mode) return 0;
+    for (int i = 0; i < 2; i++) {
+        if (gva_status[GVA_S_C0_STATE + i*2] >= 4) continue;
+        if (gva_circle_blocks(x, z, gva_cocoon_pos[i].x, gva_cocoon_pos[i].z, 0.36f)) return 1;
+    }
+    return 0;
+}
+
+static int gva_player_actor_collision(float x, float z) {
+    if (!gva_mode) return 0;
+    return gva_actor_collision(x, z) || gva_cocoon_collision(x, z);
+}
+
+static unsigned gva_move_block_mask(float x, float z) {
+    unsigned mask = 0;
+    if (!point_in_walkable(x, z)) mask |= 1u;
+    if (bed_collision(x, z)) mask |= 2u;
+    if (door_leaf_collision(x, z)) mask |= 4u;
+    if (gva_actor_collision(x, z)) mask |= 8u;
+    if (world_object_collision(x, z)) mask |= 16u;
+    if (gva_cocoon_collision(x, z)) mask |= 32u;
+    return mask;
 }
 
 static int try_move(float dx, float dz) {
     float nx = player.pos.x + dx;
     float nz = player.pos.z + dz;
-    if (point_in_walkable(nx, player.pos.z) && !bed_collision(nx, player.pos.z) &&
-        !door_leaf_collision(nx, player.pos.z) &&
-        !gva_player_actor_collision(nx, player.pos.z) &&
-        !world_object_collision(nx, player.pos.z)) player.pos.x = nx;
-    if (point_in_walkable(player.pos.x, nz) && !bed_collision(player.pos.x, nz) &&
-        !door_leaf_collision(player.pos.x, nz) &&
-        !gva_player_actor_collision(player.pos.x, nz) &&
-        !world_object_collision(player.pos.x, nz)) player.pos.z = nz;
+    if (!gva_move_block_mask(nx, player.pos.z)) player.pos.x = nx;
+    if (!gva_move_block_mask(player.pos.x, nz)) player.pos.z = nz;
     return 0;
 }
 
@@ -7158,14 +7208,19 @@ static void gva_load_assets(void) {
         snprintf(ap, sizeof ap, "%s/experiments/gva-playable-encounter/assets/audio/sfx/door_close.wav", root_dir);
         gva_snd_door_close = LoadSound(ap);
         snprintf(ap, sizeof ap, "%s/experiments/gva-playable-encounter/assets/audio/music/ambient_loop.wav", root_dir);
+        snprintf(gva_music_path, sizeof gva_music_path, "%s", ap);
         gva_music = LoadMusicStream(ap);
         gva_music_ready = (gva_music.frameCount > 0);
         if (gva_music_ready) {
             gva_music.looping = true;
-            SetMusicVolume(gva_music, 0.30f);
+            SetMusicVolume(gva_music, gva_music_volume);
             PlayMusicStream(gva_music);
             gva_music_playing = 1;
         }
+        printf("GVA_MUSIC device=%d path=%s ready=%d playing=%d volume=%.2f length=%.2f\n",
+               IsAudioDeviceReady(), gva_music_path, gva_music_ready,
+               gva_music_ready ? IsMusicStreamPlaying(gva_music) : 0,
+               gva_music_volume, gva_music_ready ? GetMusicTimeLength(gva_music) : 0.0f);
         gva_audio_ready = (gva_snd_rifle.frameCount > 0);
     }
     printf("GVA assets textures=%d audio=%d weapon_pickup=%.2f,%.2f alien_spawn=%.2f,%.2f\n",
@@ -7419,6 +7474,23 @@ static void gva_draw_scanner(void) {
     }
 }
 
+static void gva_draw_credits(void) {
+    if (!gva_credits_on) return;
+    int w = GetScreenWidth(), h = GetScreenHeight();
+    DrawRectangle(0, 0, w, h, (Color){4, 8, 12, 248});
+    int y = 34;
+    DrawText("CREDITS", 36, y, 28, (Color){235, 214, 140, 255}); y += 42;
+    for (int i = 0; i < GVA_CREDIT_COUNT; i++) {
+        const char *line = gva_credits[i];
+        if (*line) {
+            Color c = i < 8 ? (Color){235,242,245,255} : (Color){170,205,220,255};
+            DrawText(line, 36, y, i < 8 ? 18 : 15, c);
+        }
+        y += 22;
+    }
+    DrawText("C CLOSE CREDITS", 36, h - 30, 15, (Color){160,180,190,255});
+}
+
 static void gva_draw_hud(void) {
     int w = GetScreenWidth(), h = GetScreenHeight();
     int health = gva_status[0], ammo = gva_status[1];
@@ -7513,23 +7585,24 @@ static void gva_draw_hud(void) {
     if (result == 1) {
         DrawRectangle(0, h / 2 - 70, w, 140, (Color){8, 18, 14, 220});
         const char *win = "ALIEN DOWN - ENCOUNTER COMPLETE";
-        const char *restart = "R  RESTART ENCOUNTER";
+        const char *restart = "R  RESTART ENCOUNTER       C  CREDITS";
         DrawText(win, w / 2 - MeasureText(win, 30) / 2, h / 2 - 28, 30, (Color){120, 240, 155, 255});
         DrawText(restart, w / 2 - MeasureText(restart, 22) / 2, h / 2 + 22, 22, fg);
     } else if (result == 2) {
         DrawRectangle(0, h / 2 - 70, w, 140, (Color){24, 8, 8, 220});
         const char *lose = "YOU DIED - MISSION FAILED";
-        const char *restart = "R  RESTART ENCOUNTER";
+        const char *restart = "R  RESTART ENCOUNTER       C  CREDITS";
         DrawText(lose, w / 2 - MeasureText(lose, 30) / 2, h / 2 - 28, 30, (Color){255, 100, 80, 255});
         DrawText(restart, w / 2 - MeasureText(restart, 22) / 2, h / 2 + 22, 22, fg);
     }
     gva_draw_diag_hud();
+    gva_draw_credits();
 }
 static void gva_draw_diag_hud(void) {
     if (!gva_diag_on) return;
     int w = GetScreenWidth(), h = GetScreenHeight();
     Color panel = (Color){4, 10, 14, 235};
-    DrawRectangle(16, 16, 650, 326, panel);
+    DrawRectangle(16, 16, 760, 430, panel);
     DrawText("DIAGNOSTIC  F3 toggle", 28, 26, 18, (Color){120, 230, 255, 255});
     DrawText(TextFormat("alien health=%d state=%d", gva_status[4], gva_status[5]),
              28, 52, 18, (Color){235, 242, 245, 255});
@@ -7592,6 +7665,33 @@ static void gva_draw_diag_hud(void) {
                             GVA_WEAPON_NATIVE_H, m.x, m.y),
                  28, 300, 16, (Color){255, 120, 240, 255});
     }
+    int active_actors = 0, alive_actors = 0;
+    for (int i = 0; i < GVA_ACTOR_COUNT; i++) {
+        if (gva_status[GVA_S_A_ACTIVE(i)]) active_actors++;
+        if (gva_actor_active(i)) alive_actors++;
+    }
+    float fwd_yaw = player.yaw * DEG2RAD;
+    unsigned blockmask = gva_move_block_mask(player.pos.x + sinf(fwd_yaw) * 0.10f,
+                                             player.pos.z - cosf(fwd_yaw) * 0.10f);
+    DrawText(TextFormat("player=(%.2f,%.2f) result=%d move=%s mask=0x%x active=%d alive=%d",
+                        player.pos.x, player.pos.z, gva_status[GVA_S_RESULT],
+                        blockmask ? "BLOCKED" : "OK", blockmask, active_actors, alive_actors),
+             28, 324, 16, blockmask ? (Color){255,150,100,255} : (Color){110,255,150,255});
+    int unresolved = 0;
+    for (int i = 0; i < 2; i++) unresolved += gva_status[GVA_S_C0_STATE+i*2] < 4 ? 1 : 0;
+    DrawText(TextFormat("cocoons unresolved=%d c0 state/hp=%d/%d c1 state/hp=%d/%d",
+                        unresolved, gva_status[GVA_S_C0_STATE], gva_status[GVA_S_C0_HEALTH],
+                        gva_status[GVA_S_C1_STATE], gva_status[GVA_S_C1_HEALTH]),
+             28, 348, 16, (Color){235,242,245,255});
+    DrawText(TextFormat("music device=%d ready=%d playing=%d status=%d vol=%.2f pos=%.2f/%.2f",
+                        IsAudioDeviceReady(), gva_music_ready,
+                        gva_music_ready ? IsMusicStreamPlaying(gva_music) : 0,
+                        gva_status[GVA_S_MUSIC], gva_music_volume,
+                        gva_music_ready ? GetMusicTimePlayed(gva_music) : 0.0f,
+                        gva_music_ready ? GetMusicTimeLength(gva_music) : 0.0f),
+             28, 372, 16, (Color){150,220,255,255});
+    DrawText("M toggle music   N reference volume", 28, 396, 14,
+             (Color){180,190,200,255});
 }
 
 static void gva_diag_fire(void) {
@@ -7682,6 +7782,19 @@ static int gva_interactive(const char *arch) {
         gva_alien_heading = 0.0f;
         if (gva_tick() != 0) return 2;
         gva_diag_fire();
+    } else if (shot_scene && !strcmp(shot_scene, "credits")) {
+        gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+        gva_credits_on = 1;
+    } else if (shot_scene && !strcmp(shot_scene, "adult-dead")) {
+        gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+        player.pos = (Vector3){gva_spawn_alien.x - 3.0f, 1.7f, gva_spawn_alien.z};
+        player.yaw = 90.0f; player.pitch = 0.0f;
+        dispatch_event("gva-pickup"); if (gva_tick() != 0) return 2;
+        for (int k = 0; k < 4; k++) {
+            int hit = gva_hit_alien();
+            gva_update_conditions(1, hit, 0, 0); if (gva_tick() != 0) return 2;
+            for (int j = 0; j < 10; j++) if (gva_tick() != 0) return 2;
+        }
     } else if (shot_scene && !strcmp(shot_scene, "cocoon")) {
         gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
         player.pos = (Vector3){11.8f, 1.7f, -14.8f};
@@ -7814,9 +7927,11 @@ static int gva_interactive(const char *arch) {
         float dt = GetFrameTime();
         update_camera_input(dt);
         if (IsKeyPressed(KEY_F3)) gva_diag_on = !gva_diag_on;
+        if (IsKeyPressed(KEY_C)) gva_credits_on = !gva_credits_on;
         int fire = IsKeyPressed(KEY_F) || IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
         int use = IsKeyPressed(KEY_E);
         int restart = IsKeyPressed(KEY_R);
+        if (restart && gva_music_ready) gva_music_user_off = 0;
         int hit = fire ? gva_hit_alien() : 0;
         int prev_target_health = hit ? gva_target_health(gva_shot_target) : 0;
         gva_update_conditions(fire, hit, use, restart);
@@ -7828,10 +7943,38 @@ static int gva_interactive(const char *arch) {
         if (gva_hitmarker_timer > 0.0f) gva_hitmarker_timer -= dt;
         if (!shot_scene) gva_move_alien(dt);
         if (gva_music_ready) {
-            if (gva_status[GVA_S_MUSIC] && !gva_music_playing) {
+            if (IsKeyPressed(KEY_M)) {
+                gva_music_user_off = !gva_music_user_off;
+                if (gva_music_user_off) {
+                    PauseMusicStream(gva_music); gva_music_playing = 0;
+                } else {
+                    PlayMusicStream(gva_music); gva_music_playing = 1;
+                }
+                printf("GVA_MUSIC toggle user_off=%d playing=%d volume=%.2f pos=%.2f\n",
+                       gva_music_user_off, IsMusicStreamPlaying(gva_music),
+                       gva_music_volume, GetMusicTimePlayed(gva_music));
+            }
+            if (IsKeyPressed(KEY_N)) {
+                gva_music_user_off = 0;
+                gva_music_volume = 1.80f;
+                SetMusicVolume(gva_music, gva_music_volume);
                 PlayMusicStream(gva_music); gva_music_playing = 1;
-            } else if (!gva_status[GVA_S_MUSIC] && gva_music_playing) {
+                printf("GVA_MUSIC reference volume=1.80 playing=%d pos=%.2f\n",
+                       IsMusicStreamPlaying(gva_music), GetMusicTimePlayed(gva_music));
+            }
+            if (!gva_music_user_off && gva_status[GVA_S_MUSIC] && !gva_music_playing) {
+                PlayMusicStream(gva_music); gva_music_playing = 1;
+            } else if ((gva_music_user_off || !gva_status[GVA_S_MUSIC]) && gva_music_playing) {
                 PauseMusicStream(gva_music); gva_music_playing = 0;
+            }
+            static int last_music_log;
+            int now_s = (int)GetTime();
+            if (!gva_music_diag_once || now_s != last_music_log) {
+                printf("GVA_MUSIC status=%d playing=%d volume=%.2f pos=%.2f/%.2f\n",
+                       gva_status[GVA_S_MUSIC], IsMusicStreamPlaying(gva_music),
+                       gva_music_volume, GetMusicTimePlayed(gva_music),
+                       GetMusicTimeLength(gva_music));
+                last_music_log = now_s; gva_music_diag_once = 1;
             }
         }
         if (gva_audio_ready) {
@@ -7926,12 +8069,13 @@ static void gva_panel_approach(int idx, float *x, float *z) {
 }
 
 static void gva_test_force_death(int i);
+static void gva_test_destroy_cocoon(int i);
 
 static int gva_e2e_test(const char *arch) {
     gva_mode = 1;
     if (world_prepare_arch(arch) != 0) return 2;
     int fails = 0;
-    gva_reset_scene_positions();
+    gva_update_conditions(0, 0, 0, 1);
     if (gva_tick() != 0) return 2;
     printf("GVA_E2E start pos=%.2f,%.2f objective=%d health=%d ammo=%d\n",
            player.pos.x, player.pos.z, gva_status[14], gva_status[0], gva_status[1]);
@@ -8074,6 +8218,8 @@ static int gva_e2e_test(const char *arch) {
     }
     gva_test_force_death(1);
     gva_test_force_death(2);
+    gva_test_destroy_cocoon(0);
+    gva_test_destroy_cocoon(1);
     if (gva_status[6] != 1 || gva_status[4] != 0) {
         printf("GVA_E2E FAIL victory result=%d alien=%d a1=%d a2=%d\n",
                gva_status[6], gva_status[4], gva_status[GVA_S_A_H(1)],
@@ -8130,6 +8276,15 @@ static void gva_test_force_death(int i) {
     int guard = 0;
     while (i >= 0 && i < GVA_ACTOR_COUNT && gva_status[GVA_S_A_H(i)] > 0 && guard++ < 8) {
         snprintf(ev, sizeof ev, "gva-a%d-damaged", i);
+        dispatch_event(ev);
+        if (gva_tick() != 0) return;
+    }
+}
+
+static void gva_test_destroy_cocoon(int i) {
+    char ev[48];
+    for (int k = 0; k < 2; k++) {
+        snprintf(ev, sizeof ev, "gva-c%d-damaged", i);
         dispatch_event(ev);
         if (gva_tick() != 0) return;
     }
@@ -8202,7 +8357,90 @@ static int gva_multi_test(const char *arch) {
                gva_status[GVA_S_A_H(1)], gva_status[GVA_S_A_H(2)]); fails++;
     } else printf("GVA_TEST PASS nearest overlapping actor hit\n");
 
-    /* A scuttler can use the shared room graph to pursue between rooms. */
+    /* Adult-first death: result stays live, the corpse cannot obstruct, and
+       WASD movement through the ordinary try_move path still works. */
+    gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+    player.pos = (Vector3){gva_spawn_alien.x - 3.0f, 1.7f, gva_spawn_alien.z};
+    player.yaw = 90.0f; player.pitch = 0.0f;
+    dispatch_event("gva-pickup"); if (gva_tick() != 0) return 2;
+    for (int k = 0; k < 4; k++) {
+        int hit = gva_hit_alien();
+        gva_update_conditions(1, hit, 0, 0); if (gva_tick() != 0) return 2;
+        for (int j = 0; j < 10; j++) {
+            if (gva_tick() != 0) return 2;
+            gva_move_alien(0.05f);
+        }
+    }
+    float mx0 = player.pos.x, mz0 = player.pos.z;
+    try_move(0.2f, 0.0f); try_move(0.0f, 0.2f);
+    if (gva_status[GVA_S_RESULT] != 0 || gva_status[GVA_S_A_H(0)] != 0 ||
+        gva_status[GVA_S_A_H(1)] <= 0 || gva_status[GVA_S_A_H(2)] <= 0 ||
+        gva_player_actor_collision(gva_actors[0].pos.x, gva_actors[0].pos.z) ||
+        player.pos.x - mx0 < 0.05f || player.pos.z - mz0 < 0.05f) {
+        printf("GVA_TEST FAIL adult-first movement result=%d moved=%.2f,%.2f corpse_collide=%d\n",
+               gva_status[GVA_S_RESULT], player.pos.x - mx0, player.pos.z - mz0,
+               gva_player_actor_collision(gva_actors[0].pos.x, gva_actors[0].pos.z)); fails++;
+    } else printf("GVA_TEST PASS adult death leaves movement live\n");
+    /* Continue the fight after the adult is dead. */
+    gva_actors[1].pos = (Vector3){12.5f, 0.0f, -14.5f};
+    player.pos = (Vector3){12.5f, 1.7f, -13.5f}; player.yaw = 0.0f; player.pitch = -55.0f;
+    gva_update_conditions(0, 0, 0, 0); if (gva_tick() != 0) return 2;
+    for (int k = 0; k < 2; k++) {
+        int hit = gva_hit_alien();
+        gva_update_conditions(1, hit, 0, 0); if (gva_tick() != 0) return 2;
+        for (int j = 0; j < 8; j++) if (gva_tick() != 0) return 2;
+    }
+    if (gva_status[GVA_S_A_H(1)] != 0) {
+        printf("GVA_TEST FAIL continue combat after adult a1=%d\n", gva_status[GVA_S_A_H(1)]); fails++;
+    } else printf("GVA_TEST PASS combat continues after adult death\n");
+
+    /* Scuttler-first death and movement. */
+    gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+    player.pos = (Vector3){12.5f, 1.7f, -13.5f}; player.yaw = 0.0f; player.pitch = -55.0f;
+    dispatch_event("gva-pickup"); if (gva_tick() != 0) return 2;
+    for (int k = 0; k < 2; k++) {
+        int hit = gva_hit_alien();
+        gva_update_conditions(1, hit, 0, 0); if (gva_tick() != 0) return 2;
+        for (int j = 0; j < 8; j++) if (gva_tick() != 0) return 2;
+    }
+    mx0 = player.pos.x; mz0 = player.pos.z;
+    try_move(0.2f, 0.0f); try_move(0.0f, 0.2f);
+    if (gva_status[GVA_S_A_H(1)] != 0 || player.pos.x - mx0 < 0.05f ||
+        player.pos.z - mz0 < 0.05f) {
+        printf("GVA_TEST FAIL scuttler-first movement a1=%d moved=%.2f,%.2f\n",
+               gva_status[GVA_S_A_H(1)], player.pos.x - mx0, player.pos.z - mz0); fails++;
+    } else printf("GVA_TEST PASS scuttler death leaves movement live\n");
+
+    /* Overlapping live colliders must permit escape; this was the movement
+       trap mechanism, not a result/victory gate. */
+    gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+    player.pos = (Vector3){13.0f, 1.7f, -15.0f};
+    gva_actors[1].pos = player.pos;
+    mx0 = player.pos.x; mz0 = player.pos.z;
+    try_move(0.15f, 0.0f); try_move(0.0f, 0.15f);
+    if (player.pos.x - mx0 < 0.05f || player.pos.z - mz0 < 0.05f) {
+        printf("GVA_TEST FAIL overlapping actor traps movement moved=%.2f,%.2f\n",
+               player.pos.x - mx0, player.pos.z - mz0); fails++;
+    } else printf("GVA_TEST PASS overlapping actor permits escape\n");
+
+    /* Destroy a cocoon, then move normally. */
+    gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+    player.pos = (Vector3){16.2f, 1.7f, -12.5f}; player.yaw = 0.0f; player.pitch = -37.0f;
+    dispatch_event("gva-pickup"); if (gva_tick() != 0) return 2;
+    for (int k = 0; k < 2; k++) {
+        int hit = gva_hit_alien();
+        gva_update_conditions(1, hit, 0, 0); if (gva_tick() != 0) return 2;
+        for (int j = 0; j < 8; j++) if (gva_tick() != 0) return 2;
+    }
+    mx0 = player.pos.x; mz0 = player.pos.z;
+    try_move(-0.2f, 0.0f); try_move(0.0f, -0.2f);
+    if (gva_status[GVA_S_C1_STATE] != 4 || mx0 - player.pos.x < 0.05f ||
+        mz0 - player.pos.z < 0.05f) {
+        printf("GVA_TEST FAIL cocoon-first movement c1=%d moved=%.2f,%.2f\n",
+               gva_status[GVA_S_C1_STATE], mx0 - player.pos.x, mz0 - player.pos.z); fails++;
+    } else printf("GVA_TEST PASS cocoon destruction leaves movement live\n");
+
+    /* A scuttler can use the shared room graph to pursue between rooms. */    /* A scuttler can use the shared room graph to pursue between rooms. */
     gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
     gva_actors[1].pos = (Vector3){0.0f, 0.0f, -13.0f};
     player.pos = (Vector3){9.5f, 1.7f, -15.0f};
@@ -8271,6 +8509,11 @@ static int gva_multi_test(const char *arch) {
     /* Victory requires every hostile actor, then restart restores all state. */
     gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
     gva_test_force_death(0); gva_test_force_death(1); gva_test_force_death(2);
+    if (gva_status[GVA_S_RESULT] != 0) {
+        printf("GVA_TEST FAIL dormant cocoons did not block victory result=%d\n",
+               gva_status[GVA_S_RESULT]); fails++;
+    } else printf("GVA_TEST PASS dormant cocoons block victory\n");
+    gva_test_destroy_cocoon(0); gva_test_destroy_cocoon(1);
     if (gva_status[GVA_S_RESULT] != 1) {
         printf("GVA_TEST FAIL multi victory result=%d\n", gva_status[GVA_S_RESULT]); fails++;
     } else printf("GVA_TEST PASS all-hostile victory\n");
@@ -8333,6 +8576,8 @@ static int gva_test(const char *arch) {
     for (int i = 0; i < 10; i++) if (gva_tick() != 0) return 2;
     gva_test_force_death(1);
     gva_test_force_death(2);
+    gva_test_destroy_cocoon(0);
+    gva_test_destroy_cocoon(1);
     if (gva_status[6] != 1) { printf("GVA_TEST FAIL victory result=%d health=%d\n", gva_status[6], gva_status[4]); fails++; }
     else printf("GVA_TEST PASS all-hostile death/victory\n");
 
@@ -8460,6 +8705,8 @@ static int gva_test(const char *arch) {
     if (!doorway_fail) {
         gva_test_force_death(1);
         gva_test_force_death(2);
+        gva_test_destroy_cocoon(0);
+        gva_test_destroy_cocoon(1);
     }
     if (!doorway_fail && (gva_status[6] != 1 || gva_status[4] != 0)) {
         printf("GVA_TEST FAIL doorway victory result=%d health=%d\n",
@@ -9217,9 +9464,37 @@ static int interactive(void) {
     return 0;
 }
 
+static int gva_music_test(void) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    InitWindow(320, 200, "GVA music reference test");
+    InitAudioDevice();
+    if (!IsAudioDeviceReady()) { printf("GVA_MUSIC_TEST FAIL audio device\n"); return 1; }
+    char path[4096];
+    snprintf(path, sizeof path, "%s/experiments/gva-playable-encounter/assets/audio/music/ambient_loop.wav", root_dir);
+    Music m = LoadMusicStream(path);
+    if (m.frameCount <= 0) { printf("GVA_MUSIC_TEST FAIL load %s\n", path); CloseAudioDevice(); CloseWindow(); return 1; }
+    m.looping = true;
+    SetMusicVolume(m, 1.80f);
+    PlayMusicStream(m);
+    printf("GVA_MUSIC_TEST device=1 path=%s ready=1 volume=1.80 length=%.2f\n",
+           path, GetMusicTimeLength(m));
+    for (int i = 0; i < 90; i++) {
+        UpdateMusicStream(m);
+        BeginDrawing(); ClearBackground((Color){0,0,0,255}); EndDrawing();
+    }
+    printf("GVA_MUSIC_TEST playing=%d pos=%.2f/%.2f\n",
+           IsMusicStreamPlaying(m), GetMusicTimePlayed(m), GetMusicTimeLength(m));
+    int ok = IsMusicStreamPlaying(m) && GetMusicTimePlayed(m) > 0.0f;
+    StopMusicStream(m); UnloadMusicStream(m); CloseAudioDevice(); CloseWindow();
+    printf(ok ? "GVA_MUSIC_TEST PASSED\n" : "GVA_MUSIC_TEST FAILED\n");
+    return ok ? 0 : 1;
+}
+
 int main(int argc, char **argv) {
     const char *root = getenv("GLON_ROOT");
     if (root && *root) root_dir = root;
+    if (argc > 1 && strcmp(argv[1], "--gva-music-test") == 0)
+        return gva_music_test();
     if (argc > 2 && strcmp(argv[1], "--gva-e2e") == 0) {
         gva_mode = 1;
         return gva_e2e_test(argv[2]);

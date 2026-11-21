@@ -71,12 +71,19 @@ their source art:
   extracted frames and owner-supplied source sheet. The 64x32 RGBA frames are
   used directly; provenance and extraction notes are in the AVP
   `G6H-SCUTTLER-INVASION-REPORT.md` and `G6H2-SCUTTLER-WORLD-TRACKER-REPORT.md`.
+  No creator name beyond the original credits' "GRAPHICS SUPPLIED ART / PYTHON
+  PILLOW" was recovered; none is invented.
 - `assets/cocoons/*.png`: the accepted AVP G6j/G6j.3 owner-supplied cocoon
   artwork and extracted animation frames. See the AVP
   `G6J3-COCOON-ANIMATION-ACCEPTANCE-REPORT.md`; the approved floor anchor and
   accepted feet limitation are preserved.
-- `assets/audio/music/ambient_loop.wav`: Freesound 873687 by Tommaso Motteran,
-  CC BY 4.0. Full attribution and conversion notes are in
+- `assets/audio/music/ambient_loop.wav`: exact AVP runtime file, SHA-256
+  `679a60117ab498983a70afecabc1e38c5081c0678ee4a58cb05dd7496e9aa811`.
+  Source: "Alien Spaceship Interior Ambience 04 Sci-Fi Engine Hum & Electronics"
+  by Tommaso Motteran, Freesound 873687, CC BY 4.0:
+  https://freesound.org/people/TommasoMotteran/sounds/873687/.
+  Source WAV SHA-256 `1280420e42c743f7dd243860a40f91b7324e264b2a3e503bd1893d85d0fd3a1e`.
+  AVP played it with gain 3.0 at 60% volume; GVA raylib uses 1.80. Full notes in
   `assets/audio/music/SOURCE.txt` and `licenses/CC-BY-4.0.txt`.
 
 The 11 QUOD PNGs remain CC0 1.0 as described above. GVA adds no generated or

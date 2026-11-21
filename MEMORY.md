@@ -1836,10 +1836,20 @@ launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
 - Streamed recovered AVP ambience (`ambient_loop.wav`, CC BY 4.0) with looping,
   mixing, Glon music policy, no overlapping restart stream and exit cleanup.
 - Verification: Linux/Windows `--gva-test`, `--gva-multi-test`, `--gva-e2e`,
-  architecture/object/material/grid/frozen-S1 PASS. Measured Linux 30.920 ms/
-  32.3 FPS, tick 3,297,382 ns; Windows 18.896 ms/52.9 FPS; loader 51,572;
-  heap 35,168; Glon 489 lines/16,755 B; host 9,283 lines; package
-  55,277,266 B. Physical acceptance pending; no push/merge/tag/deploy.
+  `--gva-music-test`, architecture/object/material/grid/frozen-S1 PASS.
+  Measured Linux 41.590 ms/24.0 FPS, tick 4,074,077 ns; Windows 20.418 ms/
+  49.0 FPS (90-frame bench); loader 51,844; heap 35,168; Glon 506 lines/
+  17,204 B; host 9,558 lines; package 56,764,483 B. Physical acceptance pending;
+  no push/merge/tag/deploy.
+- Movement correction: adult death keeps result 0, scuttlers alive and WASD
+  available. The freeze was an overlapping-live-collider trap; movement now
+  permits escaping an existing overlap. Dormant/alerted/hatching cocoons block
+  victory; destroyed cocoons or dead hatched actors resolve them.
+- Restored exact AVP runtime soundtrack (`ambient_loop.wav` SHA-256
+  `679a6011...`, source `1280420e...`), Tommaso Motteran/Freesound 873687/CC BY
+  4.0. AVP gain 3.0 at 60% (~1.08) was lost as 0.30; raylib now 1.80 with M/N
+  diagnostics and `--gva-music-test`. Original AVP credits restored verbatim
+  plus verified asset attribution; C opens credits.
 
 ## 11am.4 GVA alien perception and AVP scanner (2026-11-20)
 

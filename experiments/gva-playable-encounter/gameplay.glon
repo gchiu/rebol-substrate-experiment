@@ -311,6 +311,21 @@ gva/all-dead: func [] [
     ] [ 0 ]
 ]
 
+gva/cocoon-resolved: func [i] [
+    gva/cs: block-at gva/c-state i
+    either = gva/cs 4 [ 1 ] [
+        either = gva/cs 3 [
+            either = block-at gva/a-health block-at gva/c-link i 0 [ 1 ] [ 0 ]
+        ] [ 0 ]
+    ]
+]
+
+gva/cocoons-resolved: func [] [
+    either = gva/cocoon-resolved 0 1 [
+        either = gva/cocoon-resolved 1 1 [ 1 ] [ 0 ]
+    ] [ 0 ]
+]
+
 gva/reset: does [
     gva/player-health: 100
     gva/ammo: 24
@@ -454,7 +469,9 @@ gva/tick: func [] [
             gva/cocoon-step 0
             gva/cocoon-step 1
             either < gva/player-health 1 [ gva/result: 2 ] [
-                either = gva/all-dead 1 [ gva/result: 1 ] [ none ]
+                either = gva/all-dead 1 [
+                    either = gva/cocoons-resolved 1 [ gva/result: 1 ] [ none ]
+                ] [ none ]
             ]
             gva/alien-health: block-at gva/a-health 0
             gva/alien-state: block-at gva/a-state 0

@@ -283,11 +283,12 @@ independent death, dead-contact removal, cocoon activation/hatch/destruction,
 lunge timing, all-hostile victory and restart. Frozen S1, architecture, object,
 material and grid regressions pass.
 
-GVA-2 metrics: Linux 30.920 ms / 32.3 FPS, Glon tick 3,297,382 ns; Windows
-18.896 ms / 52.9 FPS, launcher bench 868.672 ms. Loader 51,572 cells (+2,592
-from 48,980), heap high-water 35,168 unchanged; 5 x 84 B host actor records;
-package 55,277,266 bytes / 218 files; executable 2,215,424 bytes. The memory map
-capacity was not enlarged.
+GVA-2 metrics: Linux 41.590 ms / 24.0 FPS, Glon tick 4,074,077 ns; Windows
+20.418 ms / 49.0 FPS (90-frame bench), launcher bench 764.642 ms. Loader 51,844
+cells (+2,864 from 48,980), heap high-water 35,168 unchanged; 5 x 84 B host
+actor records; package 56,764,483 bytes / 225 files; executable 2,225,664 bytes.
+The restored soundtrack is SHA-256 `679a6011...` (source `1280420e...`). The
+memory map capacity was not enlarged.
 
 ## Measurements (host-dependent)
 
@@ -344,6 +345,30 @@ Automated:
 Actual Windows packaged launcher was run without arguments and captured the
 bridge/cargo and winning HUD frames. Physical movement, aiming, audio and
 gameplay feel remain owner verification, not automated acceptance.
+
+## GVA-2 movement/audio/credits correction
+
+Adult death leaves result 0, both scuttlers alive, the corpse non-solid and WASD
+available. The movement freeze was a collision trap: a player already
+overlapping a live actor/cocoon could not satisfy any small WASD destination.
+The correction permits escape from an existing overlap without weakening
+solid collision. Dormant/alerted/hatching cocoons now explicitly block victory;
+a cocoon is resolved by destruction or by killing its hatched actor. F3 reports
+player position, result, movement mask, active/alive counts, unresolved cocoons
+and audio state.
+
+The original AVP soundtrack is restored byte-for-byte (`ambient_loop.wav`,
+SHA-256 `679a6011...`): "Alien Spaceship Interior Ambience 04 Sci-Fi Engine Hum &
+Electronics", Tommaso Motteran, Freesound 873687, CC BY 4.0. AVP played it with
+gain 3.0 at 60% volume (~1.08 effective). GVA had used 0.30 with a -30 dBFS
+source; runtime instrumentation showed device/load/update/playing all working,
+so gain was the verified cause. Raylib now uses 1.80, with `M` toggle, `N`
+reference volume, `--gva-music-test`, streamed looping, restart without stream
+duplication and exit cleanup.
+
+The original AVP credits are restored verbatim, with verified soundtrack/asset
+attribution added. `C` opens/closes the credits overlay during play or from the
+win/loss screen. See `GVA-2-MOVEMENT-AUDIO-CREDITS.md`.
 
 ## Known limitations
 

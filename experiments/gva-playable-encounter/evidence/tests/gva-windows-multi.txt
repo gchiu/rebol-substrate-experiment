@@ -1,26 +1,26 @@
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-WINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
-ORLD_START arch=D:\repos\glon-worktrees\glon-gva-playabINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-lINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
-e-encounteINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-r\experINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
-imentsINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-\gva-pINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
-layablINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-e-encINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
-ounteINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-r\distINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
-\windoINFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
-ws\gvaINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
-\glon-INFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
-root\eINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
-xperimINFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
-ents\gva-playable-encounter\specs\spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=6.140 ms ingest=0.006 ms geom=0.011 ms material=172.882 ms object_build=18.250 ms object_ingest=0.002 ms host_bytes=4168 loader=51572 heap=35168 gc=2
+WINFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
+ORLD_START arch=D:\repos\glon-worktrees\glon-gva-playableINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
+-INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+encounINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
+ter\experiments\gva-playableINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+-encounter\disINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
+t\windowINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+s\gva\gloINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
+n-root\expINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+eriments\gINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
+va-playabINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+le-encounINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
+ter\specsINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+\spaceshipINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
+-quod.gloINFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+n rooms=7 conneINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
+ctions=6 componeINFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+nts=7 objeINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
+cts=84 buINFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+ild=5.922 ms ingest=0.007 ms geom=0.016 ms material=224.781 ms object_build=22.941 ms object_ingest=0.003 ms host_bytes=4168 loader=51844 heap=35168 gc=2
 glon-raylib: event gva-scan-contact failed
 glon-raylib: event gva-c0-near failed
 glon-raylib: event gva-c1-near failed
@@ -82,6 +82,122 @@ glon-raylib: event gva-c1-far failed
 glon-raylib: event gva-fire failed
 glon-raylib: event gva-hit failed
 glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-pickup failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-ad1-done failed
+glon-raylib: event gva-a0-visible failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a0-attack failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a2-visible failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-ad1-done failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-ad1-done failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-damaged failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-ad2-done failed
+glon-raylib: event gva-ad1-done failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-pickup failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-visible failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-visible failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-damaged failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-c0-far failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-visible failed
+glon-raylib: event gva-a1-attack failed
+glon-raylib: event gva-a2-unseen failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-far failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-restart failed
+glon-raylib: event gva-pickup failed
+glon-raylib: event gva-a0-unseen failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a0-noattack failed
+glon-raylib: event gva-a1-unseen failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a1-noattack failed
+glon-raylib: event gva-a2-visible failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-a2-noattack failed
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-far failed
+glon-raylib: event gva-c1-near failed
+glon-raylib: event gva-c1-damaged failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-a0-heard failed
+glon-raylib: event gva-a1-heard failed
+glon-raylib: event gva-a2-heard failed
+glon-raylib: event gva-c1-damaged failed
+glon-raylib: event gva-fire failed
+glon-raylib: event gva-hit failed
+glon-raylib: event gva-c1-far failed
 glon-raylib: event gva-restart failed
 glon-raylib: event gva-a0-unseen failed
 glon-raylib: event gva-a0-heard failed
@@ -195,6 +311,10 @@ glon-raylib: event gva-a1-damaged failed
 glon-raylib: event gva-a1-damaged failed
 glon-raylib: event gva-a2-damaged failed
 glon-raylib: event gva-a2-damaged failed
+glon-raylib: event gva-c0-damaged failed
+glon-raylib: event gva-c0-damaged failed
+glon-raylib: event gva-c1-damaged failed
+glon-raylib: event gva-c1-damaged failed
 glon-raylib: event gva-scan-none failed
 glon-raylib: event gva-c0-far failed
 glon-raylib: event gva-c1-far failed
@@ -205,12 +325,18 @@ GVA_TEST PASS simultaneous scanner contacts
 GVA_TEST PASS gunfire alerts multiple actors
 GVA_TEST PASS distinct scuttler attack timing
 GVA_TEST PASS nearest overlapping actor hit
+GVA_TEST PASS adult death leaves movement live
+GVA_TEST PASS combat continues after adult death
+GVA_TEST PASS scuttler death leaves movement live
+GVA_TEST PASS overlapping actor permits escape
+GVA_TEST PASS cocoon destruction leaves movement live
 GVA_TEST PASS scuttler pursuit between rooms
 GVA_TEST PASS independent damage and death
 GVA_TEST PASS scanner removes dead contact
 GVA_TEST PASS cocoon activation
 GVA_TEST PASS cocoon hatch spawns shared actor
 GVA_TEST PASS destroyed cocoon never spawns
+GVA_TEST PASS dormant cocoons block victory
 GVA_TEST PASS all-hostile victory
 GVA_TEST PASS multi restart restores actors and cocoons
 GVA_MULTI_TEST PASSED

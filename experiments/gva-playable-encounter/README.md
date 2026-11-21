@@ -7,7 +7,9 @@ elsewhere. GCS-13 lighting probes are parked and are not part of this work.
 The experimental `gva-scuttlers-cocoons` branch is based on accepted GVA
 `572c52e` and adds two scuttlers, two cargo cocoons with spawned reserve
 scuttlers, multi-contact scanner blips and streamed AVP ambience. The accepted
-single-alien baseline remains `572c52e`.
+single-alien baseline remains `572c52e`. Adult death does not end the encounter:
+remaining actors and unresolved cocoons must be dealt with. `C` opens the
+restored credits; the recovered AVP soundtrack plays at its corrected level.
 
 ## Run
 
@@ -50,7 +52,7 @@ and the GVA spec/scene/actor/weapon/audio assets.
    result.
 
 Controls: `WASD` move, mouse look, `F` or left mouse fire, `E` interact,
-`R` restart, `F3` diagnostic overlay, `Esc` exit.
+`R` restart, `C` credits, `F3` diagnostic overlay, `M` music toggle, `N` 1.80 music reference, `Esc` exit.
 
 ## Glon authority
 

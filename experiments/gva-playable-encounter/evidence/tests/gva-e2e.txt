@@ -20,7 +20,12 @@ INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experimen
 INFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
-WORLD_START arch=specs/spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=5.282 ms ingest=0.004 ms geom=0.002 ms material=216.292 ms object_build=19.497 ms object_ingest=0.003 ms host_bytes=4168 loader=51572 heap=35168 gc=2
+WORLD_START arch=specs/spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=6.411 ms ingest=0.004 ms geom=0.003 ms material=281.449 ms object_build=23.404 ms object_ingest=0.003 ms host_bytes=4168 loader=51844 heap=35168 gc=2
+glon-raylib: event gva-scan-contact failed
+glon-raylib: event gva-c0-near failed
+glon-raylib: event gva-c1-near failed
+glon-raylib: event gva-door-clear failed
+glon-raylib: event gva-restart failed
 glon-raylib: event gva-a0-unseen failed
 glon-raylib: event gva-a0-noattack failed
 glon-raylib: event gva-a1-unseen failed
@@ -123,7 +128,12 @@ glon-raylib: event gva-a1-damaged failed
 glon-raylib: event gva-a1-damaged failed
 glon-raylib: event gva-a2-damaged failed
 glon-raylib: event gva-a2-damaged failed
+glon-raylib: event gva-c0-damaged failed
+glon-raylib: event gva-c0-damaged failed
+glon-raylib: event gva-c1-damaged failed
+glon-raylib: event gva-c1-damaged failed
 glon-raylib: event gva-scan-none failed
+glon-raylib: event gva-c0-far failed
 glon-raylib: event gva-restart failed
 GVA_E2E start pos=0.00,0.00 objective=0 health=100 ammo=24
 GVA_E2E PASS rifle acquisition
@@ -137,4 +147,4 @@ GVA_E2E PASS player death
 GVA_E2E PASS player-facing restart
 GVA_E2E PASS victory after player-facing route
 GVA_E2E PASS final restart restores door/switch/pickup
-GVA_E2E loader=51572 heap=35168 PASSED
+GVA_E2E loader=51844 heap=35168 PASSED

@@ -2645,17 +2645,33 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   Victory requires all hostile actors; objective has no room-entry condition;
   restart restores actors/cocoons.
 - **Music:** recovered `ambient_loop.wav` (33 s, Freesound 873687, Tommaso
-  Motteran, CC BY 4.0), streamed by raylib `Music`, looped, mixed at 0.30 under
-  effects, paused/resumed by Glon `music-on`; no overlapping restart streams;
-  unloaded on exit. Attribution in `LICENSING-PROVENANCE.md` and
+  Motteran, CC BY 4.0), restored byte-for-byte (SHA-256 `679a6011...`), streamed
+  by raylib `Music`, looped, set to 1.80 (AVP effective gain was about 1.08),
+  paused/resumed by Glon `music-on`; no overlapping restart streams; unloaded on
+  exit. Attribution in `LICENSING-PROVENANCE.md` and
   `licenses/CC-BY-4.0.txt`.
-- **Measured:** Linux 30.920 ms/32.3 FPS, tick 3,297,382 ns; Windows packaged
-  18.896 ms/52.9 FPS, launcher bench 868.672 ms (actual capture 607.072 ms).
-  Loader 51,572 cells (+2,592 over 48,980; map capacity unchanged); heap 35,168
-  unchanged; 5 x 84 B host actor records; Glon 489 lines/16,755 B; host 9,283
-  lines; package 55,277,266 B/218 files; exe 2,215,424 B.
+- **Measured:** Linux 41.590 ms/24.0 FPS, tick 4,074,077 ns; Windows packaged
+  20.418 ms/49.0 FPS (90-frame bench), launcher bench 764.642 ms (actual capture
+  1054.031 ms). Loader 51,844 cells (+2,864 over 48,980; map capacity unchanged);
+  heap 35,168 unchanged; 5 x 84 B host actor records; Glon 506 lines/17,204 B;
+  host 9,558 lines; package 56,764,483 B/225 files; exe 2,225,664 B.
+- **Movement correction (2fd8c5e+):** adult death leaves result 0, both
+  scuttlers active, corpse non-solid and movement available. The freeze was an
+  overlapping-live-collider trap; `gva_circle_blocks` now permits escape from an
+  existing overlap. Dormant/alerted/hatching cocoons explicitly block victory;
+  destroyed cocoons or dead hatched actors resolve them. F3 reports player
+  position/result/move mask/active-alive counts/cocoons/music.
+- **Soundtrack correction:** restored exact AVP runtime file
+  `ambient_loop.wav` SHA-256 `679a6011...` (original source `1280420e...`),
+  Tommaso Motteran, Freesound 873687, CC BY 4.0. AVP gain 3.0 x 60% (~1.08
+  effective) was lost as 0.30 in GVA; runtime instrumentation proved device/
+  load/update/playing worked. Raylib now uses 1.80, with M/N diagnostics and
+  `--gva-music-test`.
+- **Credits:** original AVP credits restored verbatim plus verified soundtrack/
+  asset attribution; `C` overlay during play or win/loss. See
+  `GVA-2-MOVEMENT-AUDIO-CREDITS.md`.
 - **Verification:** Linux/Windows `--gva-test`, `--gva-multi-test`,
-  `--gva-e2e`, architecture/object/material/grid/frozen-S1 pass. Multi tests
+  `--gva-e2e`, `--gva-music-test`, architecture/object/material/grid/frozen-S1 pass. Multi tests
   cover initial actors, simultaneous scanner contacts, multi-hearing, scuttler
   room pursuit, overlap hit selection, independent death, dead-contact removal,
   cocoon activation/hatch/destruction, lunge timing, all-hostile victory and

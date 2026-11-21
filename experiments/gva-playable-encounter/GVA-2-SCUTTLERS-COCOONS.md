@@ -2,7 +2,8 @@
 
 Branch: `gva-scuttlers-cocoons`, based on accepted GVA `572c52e`.
 This is an experimental integration branch; the accepted single-alien baseline
-remains at `572c52e` and is not being merged or tagged.
+remains at `572c52e` and is not being merged or tagged. Movement, soundtrack and
+credits corrections are recorded in `GVA-2-MOVEMENT-AUDIO-CREDITS.md`.
 
 ## Recovered AVP implementation
 
@@ -117,7 +118,8 @@ Packaged Windows tests and performance are recorded in `evidence/`.
 | Multi-actor Glon vocabulary and per-actor state | Restored in this milestone |
 | Multi-contact proximity scanner | Restored in this milestone |
 | Cocoon art/lifecycle/spawning/destruction | Restored in this milestone |
-| Ambient background music streaming | Restored in this milestone |
+| Ambient background music streaming | Restored in this milestone; exact AVP file and gain corrected |
+| Original AVP credits screen | Restored in this milestone (`C` overlay) |
 | Scuttler player damage | Not in recovered AVP implementation; intentionally not invented |
 | Scuttler-specific sound | No recovered asset; not invented |
 | AVP three-cocoon layout | Adapted to two active plus two reserve actors |
