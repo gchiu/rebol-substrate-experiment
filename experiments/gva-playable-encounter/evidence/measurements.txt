@@ -108,3 +108,20 @@ glon_source=506 lines / 17204 bytes
 host_source=9656 lines
 package_files=228 package_bytes=56882405
 exe_bytes=2229248
+
+GK-0 GAME KIT (from GVA-2 f134b45)
+linux_startup_total_ms=1310.154
+linux_render_bench_n=180 avg_ms=35.822 fps=27.9
+linux_gva_test_tick_ns_avg=5157480.9
+windows_render_bench_n=90 avg_ms=22.289 fps=44.9
+windows_gva_test_tick_ns_avg=3333756.3
+windows_noarg_launcher_startup_ms=629.947
+loader_cells=52420 (GVA-2 baseline 51844; +576)
+managed_heap_high_cells=35168
+glon_source=561 lines / 19398 bytes (GVA-2 506 / 17204)
+host_source=9905 lines (GVA-2 9656)
+package_files=229 package_bytes=57225048
+exe_bytes=2233344
+items=3 (health pack, ammo pickup, medical station)
+inventory=health-packs/ammo-packs/med-uses
+input_map=SPACE primary, LMB alternate, WASD, E/R/C/M/F3/Esc; F retired

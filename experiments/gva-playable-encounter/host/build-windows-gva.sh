@@ -53,7 +53,7 @@ cp -a "$EXP/assets/alien" "$EXP/assets/weapons" "$EXP/assets/audio" "$EXP/assets
 cp -a "$EXP/assets/quod" "$DIST/glon-root/experiments/gva-playable-encounter/assets/quod"
 cp "$EXP/licenses/CC0-1.0.txt" "$EXP/licenses/CC-BY-4.0.txt" "$DIST/glon-root/experiments/gva-playable-encounter/licenses/"
 cp "$EXP/gameplay.glon" "$DIST/glon-root/experiments/gva-playable-encounter/gameplay.glon"
-cp "$HERE/run-gva.bat" "$DIST/"
+cp "$HERE/run-gva.bat" "$HERE/run-gk1.bat" "$DIST/"
 cp "$HERE/README-GVA.txt" "$DIST/README-GVA.txt"
 cp "$EXP/README.md" "$EXP/GVA-ENCOUNTER.md" "$DIST/" 2>/dev/null || true
 cp "$EXP/LICENSING-PROVENANCE.md" "$DIST/" 2>/dev/null || true

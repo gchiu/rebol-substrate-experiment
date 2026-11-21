@@ -4,14 +4,13 @@ Experimental gameplay worktree branched from accepted GCS-12 correction
 `475612a`. This is a separate worktree; GCS-12 and GCS-13 are preserved
 elsewhere. GCS-13 lighting probes are parked and are not part of this work.
 
-The experimental `gva-scuttlers-cocoons` branch is based on accepted GVA
-`572c52e` and adds two scuttlers, two cargo cocoons with spawned reserve
-scuttlers, multi-contact scanner blips and streamed AVP ambience. The accepted
-single-alien baseline remains `572c52e`. Adult death does not end the encounter:
-remaining actors and unresolved cocoons must be dealt with. `C` opens the
-restored credits; the recovered AVP soundtrack plays at its corrected level.
-`GVA_AUDIO_TRACE=1` logs audio events, and `--gva-click-test` checks one impact per
-hit with no idle retriggering.
+The `glon-game-kit-gk0` branch extends accepted GVA-2 with the first reusable
+Game Kit demonstration: Space/LMB action firing, a health pack, ammunition
+pickup, medical station, inventory counts and a configurable action map. The
+accepted GVA-2 baseline remains on `gva-scuttlers-cocoons`. `C` opens credits;
+the recovered AVP soundtrack plays at its corrected level. See
+`GLON-GAME-KIT.md`, `GAME-KIT-CAPABILITY-MATRIX.md`,
+`GAME-KIT-EXAMPLES.md`, `GAME-KIT-AUTHORING-EXPERIMENT.md` and `README-GK.md`.
 
 ## Run
 
@@ -53,8 +52,9 @@ and the GVA spec/scene/actor/weapon/audio assets.
 7. `ALIEN DOWN` is success; `YOU DIED` is failure. Press `R` to restart either
    result.
 
-Controls: `WASD` move, mouse look, `F` or left mouse fire, `E` interact,
-`R` restart, `C` credits, `F3` diagnostic overlay, `M` music toggle, `N` 1.80 music reference, `Esc` exit.
+Controls: `WASD` move, mouse look, `SPACE` primary fire, left mouse alternative
+fire, `E` interact, `R` restart, `C` credits, `M` music toggle, `N` 1.80 music
+reference, `F3` diagnostics, `Esc` exit. `F` is retired.
 
 ## Glon authority
 

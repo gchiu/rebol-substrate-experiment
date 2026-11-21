@@ -237,7 +237,7 @@ static World world;
 static int world_mode;
 static int gva_mode;
 static cell gva_tick_block, gva_status_block, gva_reset_block;
-#define GVA_STATUS_COUNT 49
+#define GVA_STATUS_COUNT 60
 enum {
     GVA_S_HEALTH = 0, GVA_S_AMMO, GVA_S_HAS_WEAPON, GVA_S_PICKUP,
     GVA_S_ALIEN_HEALTH, GVA_S_ALIEN_STATE, GVA_S_RESULT, GVA_S_SWITCH,
@@ -247,7 +247,11 @@ enum {
     GVA_S_DETECT_RANGE, GVA_S_DETECT_FOV, GVA_S_HEAR_RANGE, GVA_S_SCANNER_RANGE,
     GVA_S_ACTOR_BASE = 22, GVA_S_ACTOR_STRIDE = 4,
     GVA_S_C0_STATE = 42, GVA_S_C0_HEALTH, GVA_S_C1_STATE, GVA_S_C1_HEALTH,
-    GVA_S_C0_TIMER = 46, GVA_S_C1_TIMER, GVA_S_MUSIC = 48
+    GVA_S_C0_TIMER = 46, GVA_S_C1_TIMER, GVA_S_MUSIC = 48,
+    GVA_S_ITEM0_TAKEN = 49, GVA_S_ITEM1_TAKEN, GVA_S_ITEM2_TAKEN,
+    GVA_S_HEALTH_PACKS = 52, GVA_S_AMMO_PACKS, GVA_S_MED_USES,
+    GVA_S_MAX_HEALTH = 55, GVA_S_AMMO_CAP, GVA_S_HEALTH_PACK_AMOUNT,
+    GVA_S_AMMO_PICKUP_AMOUNT, GVA_S_MED_AMOUNT
 };
 #define GVA_S_A_H(i) (GVA_S_ACTOR_BASE + (i) * GVA_S_ACTOR_STRIDE)
 #define GVA_S_A_S(i) (GVA_S_A_H(i) + 1)
@@ -272,6 +276,13 @@ static Vector3 gva_spawn_scuttler[4] = {
     {12.0f, 0.0f, -16.8f}, {16.0f, 0.0f, -14.2f}
 };
 static Vector3 gva_spawn_cocoon[2] = {{11.8f, 0.0f, -16.3f}, {16.2f, 0.0f, -13.7f}};
+enum { GK_ITEM_HEALTH = 0, GK_ITEM_AMMO = 1, GK_ITEM_MED = 2, GK_ITEM_COUNT = 3 };
+typedef struct { Vector3 pos; int kind; float radius; } GkItemSpec;
+static GkItemSpec gk_items[GK_ITEM_COUNT] = {
+    {{-4.0f, 0.0f, -4.0f}, GK_ITEM_HEALTH, 1.8f},
+    {{2.0f, 0.0f, -12.0f}, GK_ITEM_AMMO, 1.8f},
+    {{12.0f, 0.0f, -13.0f}, GK_ITEM_MED, 2.0f}
+};
 static Vector3 gva_patrol_pts[4];
 static int gva_patrol_i;
 static Vector3 gva_weapon_pickup = {0};
@@ -302,6 +313,39 @@ static Texture2D gva_weapon_tex;
 static int gva_assets_ready;
 static float gva_flash_timer;
 static float gva_hitmarker_timer;
+enum GvaAction {
+    GK_ACT_FORWARD, GK_ACT_BACK, GK_ACT_LEFT, GK_ACT_RIGHT,
+    GK_ACT_PRIMARY_FIRE, GK_ACT_ALT_FIRE, GK_ACT_INTERACT,
+    GK_ACT_RESTART, GK_ACT_CREDITS, GK_ACT_MUSIC, GK_ACT_DIAG, GK_ACT_EXIT,
+    GK_ACT_COUNT
+};
+typedef struct { int key; int mouse; } GkBinding;
+/* One configurable table: gameplay code asks for actions, never keys. */
+static const GkBinding gk_bindings[GK_ACT_COUNT] = {
+    [GK_ACT_FORWARD]      = {KEY_W, -1},
+    [GK_ACT_BACK]         = {KEY_S, -1},
+    [GK_ACT_LEFT]         = {KEY_A, -1},
+    [GK_ACT_RIGHT]        = {KEY_D, -1},
+    [GK_ACT_PRIMARY_FIRE] = {KEY_SPACE, -1},
+    [GK_ACT_ALT_FIRE]     = {-1, MOUSE_BUTTON_LEFT},
+    [GK_ACT_INTERACT]     = {KEY_E, -1},
+    [GK_ACT_RESTART]      = {KEY_R, -1},
+    [GK_ACT_CREDITS]      = {KEY_C, -1},
+    [GK_ACT_MUSIC]        = {KEY_M, -1},
+    [GK_ACT_DIAG]         = {KEY_F3, -1},
+    [GK_ACT_EXIT]         = {KEY_ESCAPE, -1}
+};
+static int gk_action_down(int action) {
+    if (action < 0 || action >= GK_ACT_COUNT) return 0;
+    const GkBinding *b = &gk_bindings[action];
+    return (b->key >= 0 && IsKeyDown(b->key)) || (b->mouse >= 0 && IsMouseButtonDown(b->mouse));
+}
+static int gk_action_pressed(int action) {
+    if (action < 0 || action >= GK_ACT_COUNT) return 0;
+    const GkBinding *b = &gk_bindings[action];
+    return (b->key >= 0 && IsKeyPressed(b->key)) || (b->mouse >= 0 && IsMouseButtonPressed(b->mouse));
+}
+
 static int gva_credits_on;
 static const char *const gva_credits[] = {
     "CONCEPT AND DIRECTION GRAHAM CHIU",
@@ -344,7 +388,7 @@ static Sound gva_snd_rifle, gva_snd_impact, gva_snd_shriek, gva_snd_thud;
 static Sound gva_snd_door_open, gva_snd_door_close;
 static int gva_audio_ready;
 #define GVA_MAX_INTERACT 8
-enum { GVA_INTERACT_PICKUP = 1, GVA_INTERACT_DOOR = 2 };
+enum { GVA_INTERACT_PICKUP = 1, GVA_INTERACT_DOOR = 2, GVA_INTERACT_ITEM = 3 };
 typedef struct {
     int type, id, axis, face;
     Vector3 pos;
@@ -3143,7 +3187,7 @@ static int gva_read_status(void) {
     for (int i = 0; i < GVA_STATUS_COUNT; i++) gva_status[i] = (int)int_val(r0_s1_result(i, n));
     gva_has_weapon = gva_status[2];
     gva_pickup_visible = gva_status[3];
-    if (old_has != gva_has_weapon || old_pickup != gva_pickup_visible) gva_build_interactions();
+    (void)old_has; (void)old_pickup;
     if (door_count > 0) {
         door_open[0] = gva_status[8];
         door_target[0] = gva_status[9];
@@ -3165,7 +3209,7 @@ static int gva_load(void) {
     load_file(path);
     gva_tick_block = parse_source("[ gva/tick ]", "gva tick block");
     gva_reset_block = parse_source("[ gva/reset ]", "gva reset block");
-    gva_status_block = parse_source("[ values [ gva/player-health gva/ammo gva/has-weapon gva/pickup-visible gva/alien-health gva/alien-state gva/result gva/switch gva/door-open gva/door-target gva/attack-event gva/hit-event gva/fire-event gva/move-mode gva/objective gva/awareness gva/detect-reason gva/scanner-detected gva/detect-range gva/detect-fov gva/hearing-range gva/scanner-range block-at gva/a-health 0 block-at gva/a-state 0 block-at gva/a-aware 0 block-at gva/a-active 0 block-at gva/a-health 1 block-at gva/a-state 1 block-at gva/a-aware 1 block-at gva/a-active 1 block-at gva/a-health 2 block-at gva/a-state 2 block-at gva/a-aware 2 block-at gva/a-active 2 block-at gva/a-health 3 block-at gva/a-state 3 block-at gva/a-aware 3 block-at gva/a-active 3 block-at gva/a-health 4 block-at gva/a-state 4 block-at gva/a-aware 4 block-at gva/a-active 4 block-at gva/c-state 0 block-at gva/c-health 0 block-at gva/c-state 1 block-at gva/c-health 1 block-at gva/c-timer 0 block-at gva/c-timer 1 gva/music-on ] ]", "gva status block");
+    gva_status_block = parse_source("[ values [ gva/player-health gva/ammo gva/has-weapon gva/pickup-visible gva/alien-health gva/alien-state gva/result gva/switch gva/door-open gva/door-target gva/attack-event gva/hit-event gva/fire-event gva/move-mode gva/objective gva/awareness gva/detect-reason gva/scanner-detected gva/detect-range gva/detect-fov gva/hearing-range gva/scanner-range block-at gva/a-health 0 block-at gva/a-state 0 block-at gva/a-aware 0 block-at gva/a-active 0 block-at gva/a-health 1 block-at gva/a-state 1 block-at gva/a-aware 1 block-at gva/a-active 1 block-at gva/a-health 2 block-at gva/a-state 2 block-at gva/a-aware 2 block-at gva/a-active 2 block-at gva/a-health 3 block-at gva/a-state 3 block-at gva/a-aware 3 block-at gva/a-active 3 block-at gva/a-health 4 block-at gva/a-state 4 block-at gva/a-aware 4 block-at gva/a-active 4 block-at gva/c-state 0 block-at gva/c-health 0 block-at gva/c-state 1 block-at gva/c-health 1 block-at gva/c-timer 0 block-at gva/c-timer 1 gva/music-on block-at gva/item-taken 0 block-at gva/item-taken 1 block-at gva/item-taken 2 gva/health-packs gva/ammo-packs gva/med-uses gva/max-health gva/ammo-cap gva/health-pack-amount gva/ammo-pickup-amount gva/med-station-amount ] ]", "gva status block");
     if (run_block(gva_reset_block, "gva reset") != 0) return -1;
     if (gva_read_status() != 0) return -1;
     gva_build_interactions();
@@ -3529,6 +3573,18 @@ static void gva_build_interactions(void) {
         it->type = GVA_INTERACT_PICKUP; it->id = 0; it->axis = 0; it->face = 0;
         it->pos = gva_weapon_pickup; it->pos.y = 1.0f; it->radius = 1.8f;
     }
+    for (int i = 0; i < GK_ITEM_COUNT; i++) {
+        int taken = gva_status[GVA_S_ITEM0_TAKEN + i];
+        int full = i == GK_ITEM_AMMO
+            ? gva_status[1] >= gva_status[GVA_S_AMMO_CAP]
+            : gva_status[0] >= gva_status[GVA_S_MAX_HEALTH];
+        if (i != GK_ITEM_MED && taken) continue;
+        if (full) continue;
+        if (gva_ninteractions >= GVA_MAX_INTERACT) break;
+        GvaInteraction *it = &gva_interactions[gva_ninteractions++];
+        it->type = GVA_INTERACT_ITEM; it->id = i; it->axis = 0; it->face = 0;
+        it->pos = gk_items[i].pos; it->pos.y = 1.0f; it->radius = gk_items[i].radius;
+    }
     if (door_count < 1 || doors[0].w <= 0.01f || gva_door_conn < 0) return;
     WorldConn *c = &world.conns[gva_door_conn];
     float px = doors[0].x, pz = doors[0].z, w = doors[0].w;
@@ -3562,6 +3618,14 @@ static int gva_nearest_interaction(float *dist) {
     for (int i = 0; i < gva_ninteractions; i++) {
         GvaInteraction *it = &gva_interactions[i];
         if (it->type == GVA_INTERACT_PICKUP && (!gva_pickup_visible || gva_has_weapon)) continue;
+        if (it->type == GVA_INTERACT_ITEM) {
+            int id = it->id;
+            if (id != GK_ITEM_MED && gva_status[GVA_S_ITEM0_TAKEN + id]) continue;
+            int full = id == GK_ITEM_AMMO
+                ? gva_status[1] >= gva_status[GVA_S_AMMO_CAP]
+                : gva_status[0] >= gva_status[GVA_S_MAX_HEALTH];
+            if (full) continue;
+        }
         float d = gva_distance2(player.pos.x, player.pos.z, it->pos.x, it->pos.z);
         if (d <= it->radius * it->radius && d < bestd) { bestd = d; best = i; }
     }
@@ -3713,6 +3777,11 @@ static void gva_update_conditions(int fire, int hit, int use, int restart) {
             dispatch_event("gva-pickup");
         else if (nearest >= 0 && gva_interactions[nearest].type == GVA_INTERACT_DOOR)
             dispatch_event("gva-door-toggle");
+        else if (nearest >= 0 && gva_interactions[nearest].type == GVA_INTERACT_ITEM) {
+            char ev[32];
+            snprintf(ev, sizeof ev, "gva-item%d-use", gva_interactions[nearest].id);
+            dispatch_event(ev);
+        }
     }
     if (restart) {
         dispatch_event("gva-restart");
@@ -3721,6 +3790,7 @@ static void gva_update_conditions(int fire, int hit, int use, int restart) {
         gva_last_door_blocked = -1;
         gva_last_scan = -1;
     }
+    gva_build_interactions();
 }
 
 static int player_near_door(int i) {
@@ -6024,10 +6094,10 @@ static void update_camera_input(float dt) {
     float fx = sinf(yaw), fz = -cosf(yaw);
     float rx = cosf(yaw), rz = sinf(yaw);
     float dx = 0, dz = 0;
-    if (IsKeyDown(KEY_W)) { dx += fx; dz += fz; }
-    if (IsKeyDown(KEY_S)) { dx -= fx; dz -= fz; }
-    if (IsKeyDown(KEY_D)) { dx += rx; dz += rz; }
-    if (IsKeyDown(KEY_A)) { dx -= rx; dz -= rz; }
+    if (gk_action_down(GK_ACT_FORWARD)) { dx += fx; dz += fz; }
+    if (gk_action_down(GK_ACT_BACK)) { dx -= fx; dz -= fz; }
+    if (gk_action_down(GK_ACT_RIGHT)) { dx += rx; dz += rz; }
+    if (gk_action_down(GK_ACT_LEFT)) { dx -= rx; dz -= rz; }
     float len = sqrtf(dx * dx + dz * dz);
     if (len > 0.001f) {
         dx = dx / len * speed;
@@ -7384,6 +7454,31 @@ static void gva_draw_cocoons(Camera3D camera) {
     }
 }
 
+static void gva_draw_items(void) {
+    for (int i = 0; i < GK_ITEM_COUNT; i++) {
+        if (i != GK_ITEM_MED && gva_status[GVA_S_ITEM0_TAKEN + i]) continue;
+        Vector3 p = gk_items[i].pos;
+        if (i == GK_ITEM_HEALTH) {
+            DrawCube((Vector3){p.x, 0.22f, p.z}, 0.42f, 0.44f, 0.42f,
+                     (Color){45, 150, 80, 255});
+            DrawCube((Vector3){p.x, 0.45f, p.z}, 0.28f, 0.08f, 0.09f,
+                     (Color){235,245,240,255});
+            DrawCube((Vector3){p.x, 0.45f, p.z}, 0.09f, 0.08f, 0.28f,
+                     (Color){235,245,240,255});
+        } else if (i == GK_ITEM_AMMO) {
+            DrawCube((Vector3){p.x, 0.22f, p.z}, 0.46f, 0.44f, 0.32f,
+                     (Color){205,155,45,255});
+            DrawCube((Vector3){p.x, 0.46f, p.z}, 0.30f, 0.06f, 0.20f,
+                     (Color){70,60,35,255});
+        } else {
+            DrawCube((Vector3){p.x, 0.65f, p.z}, 0.55f, 1.30f, 0.28f,
+                     (Color){55,105,135,255});
+            DrawCube((Vector3){p.x, 0.90f, p.z - 0.15f}, 0.30f, 0.20f, 0.04f,
+                     (Color){130,230,210,255});
+        }
+    }
+}
+
 static void gva_draw_world(Camera3D camera) {
     gva_draw_panels(camera);
     if (gva_status[6] != 0 && gva_status[6] != 1) { /* loss still shows scene */ }
@@ -7393,6 +7488,7 @@ static void gva_draw_world(Camera3D camera) {
         DrawCube((Vector3){p.x, 0.08f, p.z}, 0.5f, 0.12f, 0.5f, (Color){220, 170, 70, 255});
         DrawBillboard(camera, gva_weapon_tex, p, 0.55f, (Color){255,255,255,255});
     }
+    gva_draw_items();
     if (gva_alien.x > -100.0f && gva_status[6] != 2) {
         int state = gva_status[5];
         Color tint = (state == 3 || state == 4) ? (Color){255, 130, 100, 210} : (Color){255,255,255,255};
@@ -7553,6 +7649,9 @@ static void gva_draw_hud(void) {
     const char *ammo_text = gva_has_weapon ? TextFormat("%02d", ammo) : "--";
     int atw = MeasureText(ammo_text, 52);
     int boxw = atw > 82 ? atw + 58 : 140;
+    DrawText(TextFormat("PACKS %d   AMMO %d", gva_status[GVA_S_HEALTH_PACKS],
+                        gva_status[GVA_S_AMMO_PACKS]), w - boxw - 18, h - 112, 14,
+             (Color){175,215,190,255});
     DrawRectangle(w - boxw - 18, h - 88, boxw, 68, panel);
     DrawText(ammo_text, w - boxw + 10, h - 84, 52,
              (gva_has_weapon && ammo > 0) ? fg : (Color){255, 105, 80, 255});
@@ -7576,6 +7675,12 @@ static void gva_draw_hud(void) {
             prompt = "[E] PICK UP PULSE RIFLE";
         else if (gva_interactions[nearest].type == GVA_INTERACT_DOOR)
             prompt = (door_target[0] > 0 || door_open[0] > 0) ? "[E] CLOSE DOOR" : "[E] OPEN DOOR";
+        else if (gva_interactions[nearest].type == GVA_INTERACT_ITEM) {
+            int id = gva_interactions[nearest].id;
+            prompt = id == GK_ITEM_HEALTH ? "[E] TAKE HEALTH PACK" :
+                     id == GK_ITEM_AMMO ? "[E] TAKE AMMO" :
+                     "[E] USE MEDICAL STATION";
+        }
         if (prompt) {
             int tw = MeasureText(prompt, 24);
             DrawRectangle(w / 2 - tw / 2 - 12, h - 170, tw + 24, 38, panel);
@@ -7603,7 +7708,7 @@ static void gva_draw_diag_hud(void) {
     if (!gva_diag_on) return;
     int w = GetScreenWidth(), h = GetScreenHeight();
     Color panel = (Color){4, 10, 14, 235};
-    DrawRectangle(16, 16, 760, 430, panel);
+    DrawRectangle(16, 16, 820, 460, panel);
     DrawText("DIAGNOSTIC  F3 toggle", 28, 26, 18, (Color){120, 230, 255, 255});
     DrawText(TextFormat("alien health=%d state=%d", gva_status[4], gva_status[5]),
              28, 52, 18, (Color){235, 242, 245, 255});
@@ -7684,14 +7789,21 @@ static void gva_draw_diag_hud(void) {
                         unresolved, gva_status[GVA_S_C0_STATE], gva_status[GVA_S_C0_HEALTH],
                         gva_status[GVA_S_C1_STATE], gva_status[GVA_S_C1_HEALTH]),
              28, 348, 16, (Color){235,242,245,255});
+    DrawText(TextFormat("items taken=%d%d%d packs=%d ammo=%d med=%d hp=%d/%d ammo=%d/%d",
+                        gva_status[GVA_S_ITEM0_TAKEN], gva_status[GVA_S_ITEM1_TAKEN],
+                        gva_status[GVA_S_ITEM2_TAKEN], gva_status[GVA_S_HEALTH_PACKS],
+                        gva_status[GVA_S_AMMO_PACKS], gva_status[GVA_S_MED_USES],
+                        gva_status[0], gva_status[GVA_S_MAX_HEALTH], gva_status[1],
+                        gva_status[GVA_S_AMMO_CAP]), 28, 396, 14,
+             (Color){185,235,200,255});
     DrawText(TextFormat("music device=%d ready=%d playing=%d status=%d vol=%.2f pos=%.2f/%.2f",
                         IsAudioDeviceReady(), gva_music_ready,
                         gva_music_ready ? IsMusicStreamPlaying(gva_music) : 0,
                         gva_status[GVA_S_MUSIC], gva_music_volume,
                         gva_music_ready ? GetMusicTimePlayed(gva_music) : 0.0f,
                         gva_music_ready ? GetMusicTimeLength(gva_music) : 0.0f),
-             28, 372, 16, (Color){150,220,255,255});
-    DrawText("M toggle music   N reference volume", 28, 396, 14,
+             28, 420, 14, (Color){150,220,255,255});
+    DrawText("M toggle music   N reference volume", 28, 442, 14,
              (Color){180,190,200,255});
 }
 
@@ -7831,6 +7943,14 @@ static int gva_interactive(const char *arch) {
     } else if (shot_scene && !strcmp(shot_scene, "credits")) {
         gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
         gva_credits_on = 1;
+    } else if (shot_scene && !strcmp(shot_scene, "kit")) {
+        gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+        dispatch_event("gva-pickup"); if (gva_tick() != 0) return 2;
+        player.pos = (Vector3){gk_items[GK_ITEM_HEALTH].pos.x, 1.7f,
+                                gk_items[GK_ITEM_HEALTH].pos.z + 2.0f};
+        player.yaw = 0.0f; player.pitch = -12.0f;
+        gva_build_interactions();
+        gva_update_conditions(0, 0, 0, 0); if (gva_tick() != 0) return 2;
     } else if (shot_scene && !strcmp(shot_scene, "adult-dead")) {
         gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
         player.pos = (Vector3){gva_spawn_alien.x - 3.0f, 1.7f, gva_spawn_alien.z};
@@ -7973,16 +8093,17 @@ static int gva_interactive(const char *arch) {
         int64_t frame_t0 = now_ns();
         float dt = GetFrameTime();
         update_camera_input(dt);
-        if (IsKeyPressed(KEY_F3)) gva_diag_on = !gva_diag_on;
-        if (IsKeyPressed(KEY_C)) gva_credits_on = !gva_credits_on;
-        int fire = IsKeyPressed(KEY_F) || IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
-        int use = IsKeyPressed(KEY_E);
-        int restart = IsKeyPressed(KEY_R);
+        if (gk_action_pressed(GK_ACT_DIAG)) gva_diag_on = !gva_diag_on;
+        if (gk_action_pressed(GK_ACT_CREDITS)) gva_credits_on = !gva_credits_on;
+        int fire = gk_action_pressed(GK_ACT_PRIMARY_FIRE) || gk_action_pressed(GK_ACT_ALT_FIRE);
+        int use = gk_action_pressed(GK_ACT_INTERACT);
+        int restart = gk_action_pressed(GK_ACT_RESTART);
         if (restart && gva_music_ready) gva_music_user_off = 0;
         int hit = fire ? gva_hit_alien() : 0;
         int prev_target_health = hit ? gva_target_health(gva_shot_target) : 0;
         gva_update_conditions(fire, hit, use, restart);
         if (gva_tick() != 0) break;
+        gva_build_interactions();
         gva_shot.damage = fire ? (hit ? prev_target_health - gva_target_health(gva_shot_target) : 0) : 0;
         if (fire && gva_shot.damage > 0) gva_hitmarker_timer = 0.16f;
         if (gva_status[12]) gva_flash_timer = 0.080f;
@@ -7990,7 +8111,7 @@ static int gva_interactive(const char *arch) {
         if (gva_hitmarker_timer > 0.0f) gva_hitmarker_timer -= dt;
         if (!shot_scene) gva_move_alien(dt);
         if (gva_music_ready) {
-            if (IsKeyPressed(KEY_M)) {
+            if (gk_action_pressed(GK_ACT_MUSIC)) {
                 gva_music_user_off = !gva_music_user_off;
                 if (gva_music_user_off) {
                     PauseMusicStream(gva_music); gva_music_playing = 0;
@@ -8105,6 +8226,7 @@ static void gva_panel_approach(int idx, float *x, float *z) {
 
 static void gva_test_force_death(int i);
 static void gva_test_destroy_cocoon(int i);
+static int gva_test_set_player(int health, int ammo);
 
 static int gva_e2e_test(const char *arch) {
     gva_mode = 1;
@@ -8323,6 +8445,13 @@ static void gva_test_destroy_cocoon(int i) {
         dispatch_event(ev);
         if (gva_tick() != 0) return;
     }
+}
+
+static int gva_test_set_player(int health, int ammo) {
+    char src[96];
+    snprintf(src, sizeof src, "[ gva/player-health: %d gva/ammo: %d ]", health, ammo);
+    cell b = parse_source(src, "gva test player values");
+    return run_block(b, "gva test player values");
 }
 
 static int gva_multi_test(const char *arch) {
@@ -8568,7 +8697,7 @@ static int gva_test(const char *arch) {
     gva_mode = 1;
     if (world_prepare_arch(arch) != 0) return 2;
     int fails = 0;
-    gva_reset_scene_positions();
+    gva_update_conditions(0, 0, 0, 1);
     if (gva_tick() != 0) return 2;
     if (gva_status[0] != 100 || gva_status[1] != 24 || gva_status[2] != 0 || gva_status[6] != 0) {
         printf("GVA_TEST FAIL initial health=%d ammo=%d weapon=%d result=%d\n",
@@ -8937,6 +9066,126 @@ static int gva_test(const char *arch) {
         }
         printf("GVA_TEST PASS muzzle anchor follows weapon transform\n");
     }
+    for (int ii = 0; ii < GK_ITEM_COUNT; ii++) {
+        int walk = world_point_in_walkable(gk_items[ii].pos.x, gk_items[ii].pos.z);
+        int obj = world_object_collision(gk_items[ii].pos.x, gk_items[ii].pos.z);
+        printf("GVA_ITEMPOS %d %.2f,%.2f walk=%d obj=%d\n", ii,
+               gk_items[ii].pos.x, gk_items[ii].pos.z, walk, obj);
+        if (!walk || obj) { printf("GVA_TEST FAIL item placement %d\n", ii); fails++; }
+    }
+    /* GAME KIT pickups and inventory. */
+    gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+    if (gva_test_set_player(50, 20) != 0) return 2;
+    if (gva_tick() != 0) return 2;
+    player.pos = (Vector3){gk_items[GK_ITEM_HEALTH].pos.x, 1.7f, gk_items[GK_ITEM_HEALTH].pos.z};
+    gva_build_interactions();
+    int hi = gva_nearest_interaction(NULL);
+    if (hi < 0 || gva_interactions[hi].type != GVA_INTERACT_ITEM || gva_interactions[hi].id != GK_ITEM_HEALTH) {
+        printf("GVA_TEST FAIL health pickup proximity\n"); fails++;
+    } else {
+        gva_update_conditions(0, 0, 1, 0); if (gva_tick() != 0) return 2;
+        if (gva_status[0] != 75 || gva_status[GVA_S_ITEM0_TAKEN] != 1 || gva_status[GVA_S_HEALTH_PACKS] != 1) {
+            printf("GVA_TEST FAIL health pickup hp=%d taken=%d packs=%d\n",
+                   gva_status[0], gva_status[GVA_S_ITEM0_TAKEN], gva_status[GVA_S_HEALTH_PACKS]); fails++;
+        } else printf("GVA_TEST PASS health pickup and inventory\n");
+        gva_build_interactions();
+        hi = gva_nearest_interaction(NULL);
+        if (hi >= 0 && gva_interactions[hi].type == GVA_INTERACT_ITEM && gva_interactions[hi].id == GK_ITEM_HEALTH) {
+            printf("GVA_TEST FAIL consumed health pickup remains\n"); fails++;
+        }
+        gva_update_conditions(0, 0, 1, 0); if (gva_tick() != 0) return 2;
+        if (gva_status[0] != 75 || gva_status[GVA_S_HEALTH_PACKS] != 1) {
+            printf("GVA_TEST FAIL health pickup repeats\n"); fails++;
+        }
+    }
+
+    player.pos = (Vector3){gk_items[GK_ITEM_AMMO].pos.x, 1.7f, gk_items[GK_ITEM_AMMO].pos.z};
+    gva_build_interactions();
+    int ai = gva_nearest_interaction(NULL);
+    if (ai < 0 || gva_interactions[ai].type != GVA_INTERACT_ITEM || gva_interactions[ai].id != GK_ITEM_AMMO) {
+        printf("GVA_TEST FAIL ammo pickup proximity\n"); fails++;
+    } else {
+        gva_update_conditions(0, 0, 1, 0); if (gva_tick() != 0) return 2;
+        if (gva_status[1] != 32 || gva_status[GVA_S_ITEM1_TAKEN] != 1 || gva_status[GVA_S_AMMO_PACKS] != 1) {
+            printf("GVA_TEST FAIL ammo pickup ammo=%d taken=%d packs=%d\n",
+                   gva_status[1], gva_status[GVA_S_ITEM1_TAKEN], gva_status[GVA_S_AMMO_PACKS]); fails++;
+        } else printf("GVA_TEST PASS ammunition pickup and inventory\n");
+        gva_build_interactions();
+        ai = gva_nearest_interaction(NULL);
+        if (ai >= 0 && gva_interactions[ai].type == GVA_INTERACT_ITEM && gva_interactions[ai].id == GK_ITEM_AMMO) {
+            printf("GVA_TEST FAIL consumed ammo pickup remains\n"); fails++;
+        }
+    }
+
+    player.pos = (Vector3){gk_items[GK_ITEM_MED].pos.x, 1.7f, gk_items[GK_ITEM_MED].pos.z};
+    gva_build_interactions();
+    int mi = gva_nearest_interaction(NULL);
+    if (mi < 0 || gva_interactions[mi].type != GVA_INTERACT_ITEM || gva_interactions[mi].id != GK_ITEM_MED) {
+        printf("GVA_TEST FAIL medical station proximity\n"); fails++;
+    } else {
+        if (gva_test_set_player(50, 24) != 0) return 2;
+        gva_build_interactions();
+        gva_update_conditions(0, 0, 1, 0); if (gva_tick() != 0) return 2;
+        if (gva_status[0] != 80 || gva_status[GVA_S_MED_USES] != 1) {
+            printf("GVA_TEST FAIL medical heal hp=%d uses=%d\n", gva_status[0], gva_status[GVA_S_MED_USES]); fails++;
+        }
+        gva_build_interactions();
+        gva_update_conditions(0, 0, 1, 0); if (gva_tick() != 0) return 2;
+        if (gva_status[0] != 100 || gva_status[GVA_S_MED_USES] != 2) {
+            printf("GVA_TEST FAIL medical cap hp=%d uses=%d\n", gva_status[0], gva_status[GVA_S_MED_USES]); fails++;
+        }
+        gva_build_interactions();
+        gva_update_conditions(0, 0, 1, 0); if (gva_tick() != 0) return 2;
+        if (gva_status[0] != 100 || gva_status[GVA_S_MED_USES] != 2) {
+            printf("GVA_TEST FAIL medical full reuse\n"); fails++;
+        } else printf("GVA_TEST PASS medical station heal cap\n");
+    }
+
+    /* At full health/ammo the pickups must not be offered or consumed. */
+    gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+    if (gva_test_set_player(100, 48) != 0) return 2;
+    if (gva_tick() != 0) return 2;
+    player.pos = (Vector3){gk_items[GK_ITEM_HEALTH].pos.x, 1.7f, gk_items[GK_ITEM_HEALTH].pos.z};
+    gva_build_interactions();
+    hi = gva_nearest_interaction(NULL);
+    if (hi >= 0 && gva_interactions[hi].type == GVA_INTERACT_ITEM &&
+        gva_interactions[hi].id == GK_ITEM_HEALTH) {
+        printf("GVA_TEST FAIL full-health pickup offered\n"); fails++;
+    } else printf("GVA_TEST PASS full-health pickup suppressed\n");
+    player.pos = (Vector3){gk_items[GK_ITEM_AMMO].pos.x, 1.7f, gk_items[GK_ITEM_AMMO].pos.z};
+    gva_build_interactions();
+    ai = gva_nearest_interaction(NULL);
+    if (ai >= 0 && gva_interactions[ai].type == GVA_INTERACT_ITEM &&
+        gva_interactions[ai].id == GK_ITEM_AMMO) {
+        printf("GVA_TEST FAIL full-ammo pickup offered\n"); fails++;
+    } else printf("GVA_TEST PASS full-ammo pickup suppressed\n");
+
+    if (gk_bindings[GK_ACT_PRIMARY_FIRE].key != KEY_SPACE ||
+        gk_bindings[GK_ACT_ALT_FIRE].mouse != MOUSE_BUTTON_LEFT ||
+        gk_bindings[GK_ACT_FORWARD].key != KEY_W ||
+        gk_bindings[GK_ACT_BACK].key != KEY_S ||
+        gk_bindings[GK_ACT_LEFT].key != KEY_A ||
+        gk_bindings[GK_ACT_RIGHT].key != KEY_D ||
+        gk_bindings[GK_ACT_INTERACT].key != KEY_E ||
+        gk_bindings[GK_ACT_RESTART].key != KEY_R ||
+        gk_bindings[GK_ACT_CREDITS].key != KEY_C ||
+        gk_bindings[GK_ACT_MUSIC].key != KEY_M ||
+        gk_bindings[GK_ACT_DIAG].key != KEY_F3 ||
+        gk_bindings[GK_ACT_EXIT].key != KEY_ESCAPE) {
+        printf("GVA_TEST FAIL action input mapping\n"); fails++;
+    } else printf("GVA_TEST PASS action input mapping\n");
+
+    gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+    if (gva_status[0] != 100 || gva_status[1] != 24 ||
+        gva_status[GVA_S_ITEM0_TAKEN] != 0 || gva_status[GVA_S_ITEM1_TAKEN] != 0 ||
+        gva_status[GVA_S_HEALTH_PACKS] != 0 || gva_status[GVA_S_AMMO_PACKS] != 0 ||
+        gva_status[GVA_S_MED_USES] != 0) {
+        printf("GVA_TEST FAIL game-kit restart hp=%d ammo=%d items=%d%d packs=%d/%d med=%d\n",
+               gva_status[0], gva_status[1], gva_status[GVA_S_ITEM0_TAKEN],
+               gva_status[GVA_S_ITEM1_TAKEN], gva_status[GVA_S_HEALTH_PACKS],
+               gva_status[GVA_S_AMMO_PACKS], gva_status[GVA_S_MED_USES]); fails++;
+    } else printf("GVA_TEST PASS game-kit restart restores items\n");
+
     long loader0 = (long)M[GC_LOADER_HP];
     for (int i = 0; i < 1000; i++) if (gva_tick() != 0) return 2;
     long loader1 = (long)M[GC_LOADER_HP];

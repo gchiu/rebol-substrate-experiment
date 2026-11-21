@@ -2699,6 +2699,36 @@ not implemented and awaits approval. No push, merge, tag or deployment.
 - Linux/Windows gameplay, multi, e2e, music-test and click-test pass; frozen S1
   and existing audio assets preserved. No push/merge/tag/deploy.
 
+## 36. GK-0 reusable Game Kit vocabulary [EXPERIMENTAL; WINDOWS PACKAGE VERIFIED]
+
+- **Branch/worktree:** `glon-game-kit-gk0` from GVA-2 `f134b45`; the GVA-2
+  baseline remains separate. The GK-1 demonstration extends the existing GVA
+  encounter rather than adding a new engine.
+- **Ownership:** Glon owns gameplay state/policy and data amounts (health,
+  ammo, item-taken, inventory counts, objectives, restart, music policy). The
+  native host owns world geometry, collision/LOS/navigation queries, input
+  bindings, rendering/animation, audio decoding/mixing and HUD drawing.
+- **Vocabulary:** documented in `GLON-GAME-KIT.md`: WORLD, ACTOR, PLAYER, ITEM,
+  INVENTORY, HEALTH, WEAPON, COMBAT, INTERACTION, TRIGGER, NAVIGATION, MISSION,
+  AUDIO, HUD and GAME-STATE. Current `gva/*` names are the reference adapter for
+  the proposed `gk/*` names. No parser/evaluator changes.
+- **Input:** one configurable `gk_bindings[]` action table; SPACE primary fire,
+  LMB alternative fire, WASD, E/R/C/M/F3/Esc. F retired. Jump intentionally
+  unbound so it can be added without taking Space from firing.
+- **GK-1 items:** health pack 25 capped at 100, ammo pickup 12 capped at 48,
+  medical station 30 repeatable capped at 100. Health/ammo pickups are one-shot
+  (`item-taken`), update inventory counts, disappear from interactions and reset
+  on restart. All use one generic item interaction/render path. No new artwork.
+- **Measured:** Linux 35.822 ms/27.9 FPS, tick 5,157,481 ns; Windows 22.289
+  ms/44.9 FPS (90-frame), tick 3,333,756 ns; loader 52,420 (+576 over GVA-2);
+  heap 35,168 unchanged; Glon 561 lines/19,398 B; host 9,905 lines; package
+  57,225,048 B/229 files; exe 2,233,344 B. Map capacity unchanged.
+- **Verification:** Linux/Windows GVA test, multi test, e2e, item tests, frozen
+  S1 and arch/object/material/grid regressions pass. Capability matrix and
+  expansion contracts in `GAME-KIT-CAPABILITY-MATRIX.md`; natural-language
+  authoring record in `GAME-KIT-AUTHORING-EXPERIMENT.md`. No push/merge/tag/
+  deploy; stop before multiple weapons or vertical navigation.
+
 ## Sources
 
 **Normative and ground truth**

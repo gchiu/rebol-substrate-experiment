@@ -1851,6 +1851,20 @@ launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
   diagnostics and `--gva-music-test`. Original AVP credits restored verbatim
   plus verified asset attribution; C opens credits.
 
+## 12pm.3 GK-0 Game Kit vocabulary (2026-11-21)
+
+Experimental `glon-game-kit-gk0` worktree from GVA-2 `f134b45`. Added the first
+reusable Game Kit vocabulary and GK-1 demonstration: one configurable action map
+(SPACE/LMB fire, WASD, E/R/C/M/F3/Esc; F retired), data-defined health pack
+(25 cap100), ammo pickup (12 cap48), medical station (30 repeatable cap100),
+inventory counts, one-shot item consumption and restart restoration. Items use
+one generic interaction/render/status path; no new native item subsystem or art.
+Glon owns amounts/consumption/counts; host owns spatial/render/input/audio.
+Docs: `GLON-GAME-KIT.md`, capability matrix, examples and natural-language
+authoring record. Linux 35.8 ms/27.9 FPS, tick 5.16 ms; Windows 22.3 ms/44.9
+FPS; loader 52,420; heap 35,168; package 57.2 MB. Physical acceptance pending.
+No push/merge/tag/deploy; stop before multiple weapons/vertical navigation.
+
 ## 12pm.2 GVA-2 clicking-sound correction (2026-11-21)
 
 Audio trace (`GVA_AUDIO_TRACE=1`, `--gva-click-test`) identified the repetitive

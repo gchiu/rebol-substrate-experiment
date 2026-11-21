@@ -24,6 +24,15 @@ gva/hearing-range: 3000
 gva/scanner-range: 1094
 gva/music-on: 1
 gva/threat: 0
+gva/max-health: 100
+gva/ammo-cap: 48
+gva/health-pack-amount: 25
+gva/ammo-pickup-amount: 12
+gva/med-station-amount: 30
+gva/health-packs: 0
+gva/ammo-packs: 0
+gva/med-uses: 0
+gva/item-taken: [ 0 0 0 ]
 gva/alien-health: 100
 gva/alien-state: 6
 
@@ -45,8 +54,9 @@ gva/c-link: [ 3 4 ]
 
 ;; Input flags. Global flag block; per-actor flags af0 (actors 0-3, four bits
 ;; each), af1 (actor 4), cf (two cocoons: near, near, damaged, damaged).
-;; Global flags: fire hit pickup switch restart door-blocked scan-contact done0..done4
-gva/flags: [ 0 0 0 0 0 0 0 0 0 0 0 0 ]
+;; Global flags: fire hit pickup switch restart door-blocked scan-contact
+;; done0..done4 item0-use item1-use item2-use
+gva/flags: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
 gva/af0: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
 gva/af1: [ 0 0 0 0 ]
 gva/cf: [ 0 0 0 0 ]
@@ -70,6 +80,9 @@ gva/event-table: [
     [ gva-ad2-done 0 9 1 ]
     [ gva-ad3-done 0 10 1 ]
     [ gva-ad4-done 0 11 1 ]
+    [ gva-item0-use 0 12 1 ]
+    [ gva-item1-use 0 13 1 ]
+    [ gva-item2-use 0 14 1 ]
 
     [ gva-a0-visible 1 0 1 ] [ gva-a0-unseen 1 0 0 ]
     [ gva-a0-heard 1 1 1 ] [ gva-a0-damaged 1 2 1 ]
@@ -346,6 +359,12 @@ gva/detect-reason: 0
     gva/scanner-detected: 0
     gva/music-on: 1
     gva/threat: 0
+    gva/health-packs: 0
+    gva/ammo-packs: 0
+    gva/med-uses: 0
+    gva/aset gva/item-taken 0 0
+    gva/aset gva/item-taken 1 0
+    gva/aset gva/item-taken 2 0
     gva/alien-health: 100
     gva/alien-state: 6
     gva/aset gva/a-health 0 100
@@ -391,6 +410,9 @@ gva/detect-reason: 0
     gva/bset gva/flags 4 0
     gva/bset gva/flags 5 0
     gva/bset gva/flags 6 0
+    gva/bset gva/flags 12 0
+    gva/bset gva/flags 13 0
+    gva/bset gva/flags 14 0
     gva/bset gva/af0 0 0
     gva/bset gva/af0 1 0
     gva/bset gva/af0 2 0
@@ -461,6 +483,36 @@ gva/tick: func [] [
             either > gva/fire-cooldown 0 [
                 gva/fire-cooldown: - gva/fire-cooldown 1
             ] [ none ]
+            either = block-at gva/flags 12 1 [
+                either = block-at gva/item-taken 0 0 [
+                    either < gva/player-health gva/max-health [
+                        gva/aset gva/item-taken 0 1
+                        gva/health-packs: + gva/health-packs 1
+                        gva/ih: + gva/player-health gva/health-pack-amount
+                        either > gva/ih gva/max-health [ gva/player-health: gva/max-health ]
+                        [ gva/player-health: gva/ih ]
+                    ] [ none ]
+                ] [ none ]
+            ] [ none ]
+            either = block-at gva/flags 13 1 [
+                either = block-at gva/item-taken 1 0 [
+                    either < gva/ammo gva/ammo-cap [
+                        gva/aset gva/item-taken 1 1
+                        gva/ammo-packs: + gva/ammo-packs 1
+                        gva/ia: + gva/ammo gva/ammo-pickup-amount
+                        either > gva/ia gva/ammo-cap [ gva/ammo: gva/ammo-cap ]
+                        [ gva/ammo: gva/ia ]
+                    ] [ none ]
+                ] [ none ]
+            ] [ none ]
+            either = block-at gva/flags 14 1 [
+                either < gva/player-health gva/max-health [
+                    gva/med-uses: + gva/med-uses 1
+                    gva/ih: + gva/player-health gva/med-station-amount
+                    either > gva/ih gva/max-health [ gva/player-health: gva/max-health ]
+                    [ gva/player-health: gva/ih ]
+                ] [ none ]
+            ] [ none ]
             gva/actor-step 0
             gva/actor-step 1
             gva/actor-step 2
@@ -501,6 +553,9 @@ gva/tick: func [] [
     gva/bset gva/flags 9 0
     gva/bset gva/flags 10 0
     gva/bset gva/flags 11 0
+    gva/bset gva/flags 12 0
+    gva/bset gva/flags 13 0
+    gva/bset gva/flags 14 0
 ]
 
 ]

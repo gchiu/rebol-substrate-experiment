@@ -1,26 +1,26 @@
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png] File loaded successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-bulkhead.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png] File loaded successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-floor.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (192x128 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-door.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
-WORLD_START arch=specs/spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=6.340 ms ingest=0.003 ms geom=0.002 ms material=301.228 ms object_build=23.738 ms object_ingest=0.002 ms host_bytes=4168 loader=51844 heap=35168 gc=2
+WORLD_START arch=specs/spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=7.622 ms ingest=0.003 ms geom=0.002 ms material=251.527 ms object_build=24.958 ms object_ingest=0.002 ms host_bytes=4168 loader=52420 heap=35168 gc=2
 glon-raylib: event gva-scan-contact failed
 glon-raylib: event gva-c0-near failed
 glon-raylib: event gva-c1-near failed
@@ -147,4 +147,4 @@ GVA_E2E PASS player death
 GVA_E2E PASS player-facing restart
 GVA_E2E PASS victory after player-facing route
 GVA_E2E PASS final restart restores door/switch/pickup
-GVA_E2E loader=51844 heap=35168 PASSED
+GVA_E2E loader=52420 heap=35168 PASSED
