@@ -4,12 +4,12 @@ world: invalid room 0
 world: invalid room 0
 world: invalid connection 0
 world: invalid component 0
-WORLD_TEST 1 rooms=1 conns=0 comps=1 route=1 host_bytes=136 build=3.201 ingest=0.003 geom=0.001 loader=44742 heap=34160 gc=1 reclaimed=48
+WORLD_TEST 1 rooms=1 conns=0 comps=1 route=1 host_bytes=136 build=1.467 ingest=0.002 geom=0.001 loader=44742 heap=34160 gc=1 reclaimed=48
 WORLD_TEST 1 collision/path PASS navigation PASS
-WORLD_TEST 10 rooms=10 conns=13 comps=10 route=6 host_bytes=1336 build=16.888 ingest=0.003 geom=0.002 loader=44758 heap=34448 gc=2 reclaimed=336
+WORLD_TEST 10 rooms=10 conns=13 comps=10 route=6 host_bytes=1336 build=16.322 ingest=0.004 geom=0.002 loader=44758 heap=34448 gc=2 reclaimed=336
 WORLD_TEST 10 collision/path PASS navigation PASS
-WORLD_TEST 100 rooms=100 conns=180 comps=100 route=19 host_bytes=15112 build=157.552 ingest=0.030 geom=0.025 loader=44774 heap=37344 gc=3 reclaimed=3232
-WORLD_TEST 100 collision_ns_per_query=331.2 sink=36265
+WORLD_TEST 100 rooms=100 conns=180 comps=100 route=19 host_bytes=15112 build=144.132 ingest=0.046 geom=0.034 loader=44774 heap=37344 gc=3 reclaimed=3232
+WORLD_TEST 100 collision_ns_per_query=292.8 sink=36265
 WORLD_TEST 100 collision/path PASS navigation PASS
 WORLD_TEST malformed descriptors PASS (6 mutations rejected)
 WORLD_TEST descriptor_reclaim free=3232->3232 reclaimed=3232
