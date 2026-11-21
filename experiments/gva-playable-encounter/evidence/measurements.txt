@@ -83,13 +83,13 @@ linux_gva_test_tick_ns_avg=4074077.0 (5 Glon actor records + 2 cocoons)
 linux_render_bench_n=180 avg_ms=41.590 fps=24.0
 linux_startup_total_ms=2152.719
 windows_render_bench_n=90 avg_ms=20.418 fps=49.0
-windows_noarg_launcher_startup_ms=764.642 bench (actual capture 1054.031)
+windows_noarg_launcher_startup_ms=764.642 bench (actual capture 627.131)
 loader_cells=51844 (baseline 48980; +2864; established map unchanged)
 managed_heap_high_cells=35168 (unchanged)
 glon_source=506 lines / 17204 bytes (baseline 250 / 8734)
 host_source=9558 lines (baseline 8753)
 host_actor_state_bytes=84 each / 420 for 5 actors
-package_files=225 package_bytes=56764483
+package_files=225 package_bytes=56732080
 exe_bytes=2225664
 audio_original_hash=679a60117ab498983a70afecabc1e38c5081c0678ee4a58cb05dd7496e9aa811
 audio_normalized_bad_hash=86521516be966cc4499201179cb0b666ad996fd80cb49ad949256978a4f9c18e (removed)

@@ -1839,7 +1839,7 @@ launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
   `--gva-music-test`, architecture/object/material/grid/frozen-S1 PASS.
   Measured Linux 41.590 ms/24.0 FPS, tick 4,074,077 ns; Windows 20.418 ms/
   49.0 FPS (90-frame bench); loader 51,844; heap 35,168; Glon 506 lines/
-  17,204 B; host 9,558 lines; package 56,764,483 B. Physical acceptance pending;
+  17,204 B; host 9,558 lines; package 56,732,080 B. Physical acceptance pending;
   no push/merge/tag/deploy.
 - Movement correction: adult death keeps result 0, scuttlers alive and WASD
   available. The freeze was an overlapping-live-collider trap; movement now

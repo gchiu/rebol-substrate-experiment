@@ -2652,9 +2652,9 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   `licenses/CC-BY-4.0.txt`.
 - **Measured:** Linux 41.590 ms/24.0 FPS, tick 4,074,077 ns; Windows packaged
   20.418 ms/49.0 FPS (90-frame bench), launcher bench 764.642 ms (actual capture
-  1054.031 ms). Loader 51,844 cells (+2,864 over 48,980; map capacity unchanged);
+  627.131 ms). Loader 51,844 cells (+2,864 over 48,980; map capacity unchanged);
   heap 35,168 unchanged; 5 x 84 B host actor records; Glon 506 lines/17,204 B;
-  host 9,558 lines; package 56,764,483 B/225 files; exe 2,225,664 B.
+  host 9,558 lines; package 56,732,080 B/223 files; exe 2,225,664 B.
 - **Movement correction (2fd8c5e+):** adult death leaves result 0, both
   scuttlers active, corpse non-solid and movement available. The freeze was an
   overlapping-live-collider trap; `gva_circle_blocks` now permits escape from an
