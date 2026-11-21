@@ -37,7 +37,7 @@ INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
 INFO: RLGL: Default OpenGL state initialized successfully
 INFO: TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
 INFO: FONT: Default font loaded successfully (224 glyphs)
-INFO: SYSTEM: Working Directory: /mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter
+INFO: SYSTEM: Working Directory: /mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter
 INFO: AUDIO: Device initialized successfully
 INFO:     > Backend:       miniaudio | PulseAudio
 INFO:     > Format:        32-bit IEEE Floating Point -> 16-bit Signed Integer
@@ -45,13 +45,13 @@ INFO:     > Channels:      2 -> 2
 INFO:     > Sample rate:   44100 -> 44100
 INFO:     > Periods size:  3304
 INFO: STREAM: Initialized successfully (44100 Hz, 16 bit, Mono)
-INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/audio/music/ambient_loop.wav] Music file loaded successfully
+INFO: FILEIO: [/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/audio/music/ambient_loop.wav] Music file loaded successfully
 INFO:     > Sample rate:   44100 Hz
 INFO:     > Sample size:   16 bits
 INFO:     > Channels:      1 (Mono)
 INFO:     > Total frames:  1499403
-GVA_MUSIC_TEST device=1 path=/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/audio/music/ambient_loop.wav ready=1 volume=1.80 length=34.00
-GVA_MUSIC_TEST playing=1 pos=0.36/34.00
+GVA_MUSIC_TEST device=1 path=/mnt/d/repos/glon-worktrees/glon-game-kit-gk0/experiments/gva-playable-encounter/assets/audio/music/ambient_loop.wav ready=1 volume=1.80 length=34.00
+GVA_MUSIC_TEST playing=1 pos=0.30/34.00
 INFO: STREAM: Unloaded audio stream data from RAM
 INFO: AUDIO: Device closed successfully
 INFO: TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)
