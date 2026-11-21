@@ -7,21 +7,21 @@ INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-vent.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-control.png] File loaded successfully
-WINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-ORLD_START arch=D:\repos\glon-worktrees\glon-gva-playable-enINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
-counterINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-\experiments\gvINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
-a-playablINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
-e-encounter\distINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
-\windoINFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
-ws\gva\glonINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
--root\expeINFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
-riments\gvINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
-a-playable-INFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
-encounter\INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
-specs\spacINFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
-eship-quoINFO: Initializing raylib 5.5
-d.glon rINFO: Platform backend: DESKTOP (GLFW)
+INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-machinery.png] File loaded successfully
+INFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-rack.png] File loaded successfully
+WINFO: IMAGE: Data loaded successfully (128x128 | R8G8B8A8 | 1 mipmaps)
+ORLD_START arch=D:\repos\glon-worktrees\glon-gva-playabINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-container.png] File loaded successfully
+le-INFO: IMAGE: Data loaded successfully (64x64 | R8G8B8A8 | 1 mipmaps)
+encouINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-hazard.png] File loaded successfully
+nter\eINFO: IMAGE: Data loaded successfully (14x128 | R8G8B8A8 | 1 mipmaps)
+xperimenINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-indicator.png] File loaded successfully
+ts\gvaINFO: IMAGE: Data loaded successfully (31x49 | R8G8B8A8 | 1 mipmaps)
+-plINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs12-functional-textures/assets/quod/quod-lightstrip.png] File loaded successfully
+ayablINFO: IMAGE: Data loaded successfully (11x89 | R8G8B8A8 | 1 mipmaps)
+e-encINFO: Initializing raylib 5.5
+ounter\diINFO: Platform backend: DESKTOP (GLFW)
 INFO: Supported raylib modules:
 INFO:     > rcore:..... loaded (mandatory)
 INFO:     > rlgl:...... loaded (mandatory)
@@ -30,8 +30,8 @@ INFO:     > rtextures:. loaded (optional)
 INFO:     > rtext:..... loaded (optional)
 INFO:     > rmodels:... loaded (optional)
 INFO:     > raudio:.... loaded (optional)
-ooms=7 connections=6 cINFO: DISPLAY: Trying to enable MSAA x4
-omponents=7 objects=84 build=8.867 ms ingest=0.009 ms geom=0.015 ms material=208.119 ms object_build=20.815 ms object_ingest=0.002 ms host_bytes=4168 loader=51844 heap=35168 gc=2
+st\windows\gva\INFO: DISPLAY: Trying to enable MSAA x4
+glon-root\experiments\gva-playable-encounter\specs\spaceship-quod.glon rooms=7 connections=6 components=7 objects=84 build=4.918 ms ingest=0.016 ms geom=0.003 ms material=175.463 ms object_build=17.486 ms object_ingest=0.002 ms host_bytes=4168 loader=51844 heap=35168 gc=2
 INFO: DISPLAY: Device initialized successfully
 INFO:     > Display size: 1920 x 1200
 INFO:     > Screen size:  1280 x 720
@@ -115,7 +115,7 @@ INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\g
 INFO: IMAGE: Data loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
 INFO: TEXTURE: [ID 25] Texture loaded successfully (512x512 | R8G8B8 | 1 mipmaps)
 INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
-IMPORTED_MODEL path=D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=3.970 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
+IMPORTED_MODEL path=D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/glon-gcs11-materials/assets/kenney-space-station/computer-system.glb load_ms=3.684 vertices=306 triangles=176 texture_bytes=1048580 bbox=[-0.450,0.000,-0.372]-[0.450,0.600,0.322] normalize_scale=1.444
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/alien/directional/idle.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (137x192 | R8G8B8A8 | 1 mipmaps)
 INFO: TEXTURE: [ID 26] Texture loaded successfully (137x192 | R8G8B8A8 | 1 mipmaps)
@@ -283,52 +283,62 @@ INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
 INFO: TEXTURE: [ID 80] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/rear_7.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 81] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+gINFO: TEXTURE: [ID 81] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+lon-raylib: event gva-a0-unseen failed
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/three_quarter_left_7.png] File loaded successfully
+gINFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+lon-raylib: event gva-a0-nINFO: TEXTURE: [ID 82] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+oattackINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/side_left_7.png] File loaded successfully
+ failed
 INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 82] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/side_left_7.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 83] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/attack_0.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+gINFO: TEXTURE: [ID 83] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+lon-raylib: event gva-a1-unseen fINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/attack_0.png] File loaded successfully
+aINFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+iled
 INFO: TEXTURE: [ID 84] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/attack_1.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 85] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/attack_2.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 86] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/attack_3.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+gINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/attack_1.png] File loaded successfully
+lINFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+oINFO: TEXTURE: [ID 85] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+nINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/attack_2.png] File loaded successfully
+-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+raylib: eINFO: TEXTURE: [ID 86] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+vINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/attack_3.png] File loaded successfully
+ent gva-a1-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+noattack failed
 INFO: TEXTURE: [ID 87] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/attack_4.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 88] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/attack_5.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+gINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/attack_4.png] File loaded successfully
+lon-raINFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+ylib: evenINFO: TEXTURE: [ID 88] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+t gva-a2INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/attack_5.png] File loaded successfully
+-unseen faINFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+iled
 INFO: TEXTURE: [ID 89] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/hit_0.png] File loaded successfully
+gINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/hit_0.png] File loaded successfully
+lon-raylib: event gva-a2-noattackINFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+ INFO: TEXTURE: [ID 90] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+fINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/hit_1.png] File loaded successfully
+ailed
 INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 90] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/hit_1.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 91] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/hit_2.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 92] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+gINFO: TEXTURE: [ID 91] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+lon-raylib: eINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/hit_2.png] File loaded successfully
+vent gva-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+scan-none failINFO: TEXTURE: [ID 92] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+ed
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/hit_3.png] File loaded successfully
+gINFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+lon-raylib: event gva-c0-faINFO: TEXTURE: [ID 93] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+rINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/dying_0.png] File loaded successfully
+ failed
 INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 93] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/dying_0.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 94] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/dying_1.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+gINFO: TEXTURE: [ID 94] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+lon-raylib: event gva-c1-far INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/dying_1.png] File loaded successfully
+fINFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+ailed
 INFO: TEXTURE: [ID 95] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/dying_2.png] File loaded successfully
-INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
-INFO: TEXTURE: [ID 96] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+gINFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/dying_2.png] File loaded successfully
+lon-raylib: event gva-dooINFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+rINFO: TEXTURE: [ID 96] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
+-clear failed
 INFO: FILEIO: [D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/scuttlers/dying_3.png] File loaded successfully
 INFO: IMAGE: Data loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
 INFO: TEXTURE: [ID 97] Texture loaded successfully (64x32 | R8G8B8A8 | 1 mipmaps)
@@ -424,22 +434,12 @@ INFO:     > Channels:      1 (Mono)
 INFO:     > Total frames:  1499403
 GVA_MUSIC device=1 path=D:\repos\glon-worktrees\glon-gva-playable-encounter\experiments\gva-playable-encounter\dist\windows\gva\glon-root/experiments/gva-playable-encounter/assets/audio/music/ambient_loop.wav ready=1 playing=1 volume=1.80 length=34.00
 GVA assets textures=1 audio=1 weapon_pickup=4.60,-2.40 alien_spawn=14.00,-15.00
-GVA_START total=764.642 player_health=100 ammo=24 alien=14,-15 result=0
+GVA_START total=621.593 player_health=100 ammo=24 alien=14,-15 result=0
 INFO: TIMER: Target time per frame: 16.667 milliseconds
-glon-raylib: event gva-a0-unseen failed
-glon-raylib: event gva-a0-noattack failed
-glon-raylib: event gva-a1-unseen failed
-glon-raylib: event gva-a1-noattack failed
-glon-raylib: event gva-a2-unseen failed
-glon-raylib: event gva-a2-noattack failed
-glon-raylib: event gva-scan-none failed
-glon-raylib: event gva-c0-far failed
-glon-raylib: event gva-c1-far failed
-glon-raylib: event gva-door-clear failed
 GVA_MUSIC status=1 playing=1 volume=1.80 pos=0.00/34.00
-GVA_MUSIC status=1 playing=1 volume=1.80 pos=0.15/34.00
-GVA_MUSIC status=1 playing=1 volume=1.80 pos=1.07/34.00
-GVA_BENCH frames=90 avg_ms=20.418 fps=49.0
+GVA_MUSIC status=1 playing=1 volume=1.80 pos=0.41/34.00
+GVA_MUSIC status=1 playing=1 volume=1.80 pos=1.40/34.00
+GVA_BENCH frames=90 avg_ms=18.732 fps=53.4
 INFO: TEXTURE: [ID 36] Unloaded texture data from VRAM (GPU)
 INFO: TEXTURE: [ID 37] Unloaded texture data from VRAM (GPU)
 INFO: TEXTURE: [ID 38] Unloaded texture data from VRAM (GPU)

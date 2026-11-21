@@ -370,6 +370,16 @@ The original AVP credits are restored verbatim, with verified soundtrack/asset
 attribution added. `C` opens/closes the credits overlay during play or from the
 win/loss screen. See `GVA-2-MOVEMENT-AUDIO-CREDITS.md`.
 
+## GVA-2 clicking-sound correction
+
+The repetitive click was not music or a scuttler behaviour. `gva_shot.damage`
+retained the last hit value across frames, so `cargo_impact.wav` was retriggered
+every idle frame after a hit. The audio trace showed impact with actor/state and
+timestamp each frame; idle frames now emit nothing. `gva_shot.damage` is reset to
+zero whenever the player is not firing. No sound asset changed. See
+`GVA-2-CLICK-CORRECTION.md` and `evidence/tests/gva-click-*-fix.txt`. Music was
+checked independently with M muted.
+
 ## Known limitations
 
 - Reload is not implemented; 24 rounds are sufficient for one alien.

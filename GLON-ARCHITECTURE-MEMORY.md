@@ -2678,6 +2678,27 @@ not implemented and awaits approval. No push, merge, tag or deployment.
   restart. Physical acceptance pending. No new engine, weapon, Android,
   architecture or frozen-S1 work; no push/merge/tag/deploy.
 
+## 35. GVA-2 clicking-sound correction [EXPERIMENTAL; VERIFIED]
+
+- **Report:** repetitive clicking appeared to stop when scuttlers died. Audio
+  inventory found no scuttler-specific sound trigger and no scuttler reuse of the
+  adult shriek. Scuttler hits use the shared `cargo_impact.wav`.
+- **Trace:** `GVA_AUDIO_TRACE=1` and `--gva-click-test` logged event, asset,
+  actor ID/state and timestamp. Before the fix, after a hit, impact fired on
+  every idle frame with `actor=0 state=4 why=damage this frame`.
+- **Cause:** `gva_shot.damage` was updated only when `fire` was true, then read
+  every frame by the audio path. A stale 25 retriggered/truncated
+  `cargo_impact.wav` every frame. This was not music, movement, lunge, attack or
+  cocoon audio; it could stop when a later shot overwrote damage, not because
+  all scuttlers were dead.
+- **Fix:** assign `gva_shot.damage = fire ? damage : 0` every frame. No asset
+  changed. Before/after traces in `evidence/tests/gva-click-*`.
+- **Measured:** Linux 37.688 ms/26.5 FPS, tick 3,464,094 ns; Windows 18.732
+  ms/53.4 FPS, tick 3,427,823 ns; loader 51,844; heap 35,168; Glon 506 lines/
+  17,204 B; host 9,656 lines; package 56,920,272 B/228 files; exe 2,229,248 B.
+- Linux/Windows gameplay, multi, e2e, music-test and click-test pass; frozen S1
+  and existing audio assets preserved. No push/merge/tag/deploy.
+
 ## Sources
 
 **Normative and ground truth**

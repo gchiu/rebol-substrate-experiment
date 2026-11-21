@@ -297,6 +297,7 @@ static float gva_music_volume = 1.80f;
 static char gva_music_path[4096];
 static int gva_music_diag_once;
 static int gva_music_user_off;
+static int gva_audio_trace;
 static Texture2D gva_weapon_tex;
 static int gva_assets_ready;
 static float gva_flash_timer;
@@ -7694,6 +7695,51 @@ static void gva_draw_diag_hud(void) {
              (Color){180,190,200,255});
 }
 
+static void gva_audio_event(const char *event, const char *asset, Sound *snd,
+                            int actor, int state, const char *why) {
+    if (!snd || snd->frameCount <= 0) return;
+    if (gva_audio_trace) {
+        fprintf(stderr, "GVA_AUDIO t=%.3f event=%s asset=%s actor=%d state=%d why=%s\n",
+                GetTime(), event, asset, actor, state, why);
+    }
+    PlaySound(*snd);
+}
+
+static void gva_audio_frame(int prev_ammo, int prev_health, int prev_state,
+                            int prev_result, int prev_door_target) {
+    if (!gva_audio_ready) return;
+    if (gva_status[1] < prev_ammo)
+        gva_audio_event("rifle", "rifle_shot.wav", &gva_snd_rifle, 0,
+                        gva_status[5], "ammo decreased");
+    if (gva_shot.damage > 0) {
+        int actor = gva_shot_target;
+        int state = actor >= 0 && actor < GVA_ACTOR_COUNT ? gva_status[GVA_S_A_S(actor)] : -1;
+        gva_audio_event("impact", "cargo_impact.wav", &gva_snd_impact, actor,
+                        state, "damage this frame");
+    }
+    if (gva_status[0] < prev_health)
+        gva_audio_event("thud", "wall_thud.wav", &gva_snd_thud, 0,
+                        gva_status[5], "player health decreased");
+    if (gva_status[10])
+        gva_audio_event("shriek", "alien_shriek.wav", &gva_snd_shriek, 0,
+                        gva_status[5], "attack event");
+    if (gva_status[5] == 1 && (prev_state == 0 || prev_state == 6))
+        gva_audio_event("shriek", "alien_shriek.wav", &gva_snd_shriek, 0,
+                        gva_status[5], "adult pursuit transition");
+    if (gva_status[5] == 2 && prev_state != 2)
+        gva_audio_event("shriek", "alien_shriek.wav", &gva_snd_shriek, 0,
+                        gva_status[5], "adult attack transition");
+    if (gva_status[6] == 1 && prev_result != 1)
+        gva_audio_event("shriek", "alien_shriek.wav", &gva_snd_shriek, 0,
+                        gva_status[5], "victory transition");
+    if (gva_status[9] != prev_door_target) {
+        if (gva_status[9] > 0)
+            gva_audio_event("door_open", "door_open.wav", &gva_snd_door_open, 0, 0, "door target opened");
+        else if (gva_status[9] == 0)
+            gva_audio_event("door_close", "door_close.wav", &gva_snd_door_close, 0, 0, "door target closed");
+    }
+}
+
 static void gva_diag_fire(void) {
     int before = gva_status[4];
     int hit = gva_hit_alien();
@@ -7921,6 +7967,7 @@ static int gva_interactive(const char *arch) {
     int prev_ammo = gva_status[1], prev_health = gva_status[0], prev_alien = gva_status[4], prev_state = gva_status[5], prev_result = gva_status[6], prev_switch = gva_status[7], prev_door_target = gva_status[9];
     const char *bench_env = getenv("GVA_BENCH");
     int bench_frames = bench_env ? atoi(bench_env) : 0;
+    gva_audio_trace = getenv("GVA_AUDIO_TRACE") != NULL;
     int bench_n = 0; int64_t bench_sum = 0;
     while (!WindowShouldClose()) {
         int64_t frame_t0 = now_ns();
@@ -7936,7 +7983,7 @@ static int gva_interactive(const char *arch) {
         int prev_target_health = hit ? gva_target_health(gva_shot_target) : 0;
         gva_update_conditions(fire, hit, use, restart);
         if (gva_tick() != 0) break;
-        if (fire) gva_shot.damage = hit ? prev_target_health - gva_target_health(gva_shot_target) : 0;
+        gva_shot.damage = fire ? (hit ? prev_target_health - gva_target_health(gva_shot_target) : 0) : 0;
         if (fire && gva_shot.damage > 0) gva_hitmarker_timer = 0.16f;
         if (gva_status[12]) gva_flash_timer = 0.080f;
         if (gva_flash_timer > 0.0f) gva_flash_timer -= dt;
@@ -7977,19 +8024,7 @@ static int gva_interactive(const char *arch) {
                 last_music_log = now_s; gva_music_diag_once = 1;
             }
         }
-        if (gva_audio_ready) {
-            if (gva_status[1] < prev_ammo && (gva_snd_rifle.frameCount > 0)) PlaySound(gva_snd_rifle);
-            if (gva_shot.damage > 0 && (gva_snd_impact.frameCount > 0)) PlaySound(gva_snd_impact);
-            if (gva_status[0] < prev_health && (gva_snd_thud.frameCount > 0)) PlaySound(gva_snd_thud);
-            if (gva_status[10] && (gva_snd_shriek.frameCount > 0)) PlaySound(gva_snd_shriek);
-            if (gva_status[5] == 1 && (prev_state == 0 || prev_state == 6) && (gva_snd_shriek.frameCount > 0)) PlaySound(gva_snd_shriek);
-            if (gva_status[5] == 2 && prev_state != 2 && (gva_snd_shriek.frameCount > 0)) PlaySound(gva_snd_shriek);
-            if (gva_status[6] == 1 && prev_result != 1 && (gva_snd_shriek.frameCount > 0)) PlaySound(gva_snd_shriek);
-            if (gva_status[9] != prev_door_target) {
-                if (gva_status[9] > 0 && (gva_snd_door_open.frameCount > 0)) PlaySound(gva_snd_door_open);
-                else if (gva_status[9] == 0 && (gva_snd_door_close.frameCount > 0)) PlaySound(gva_snd_door_close);
-            }
-        }
+        gva_audio_frame(prev_ammo, prev_health, prev_state, prev_result, prev_door_target);
         gva_prev_ammo = prev_ammo;
         prev_ammo = gva_status[1]; prev_health = gva_status[0]; prev_alien = gva_status[4];
         prev_state = gva_status[5]; prev_result = gva_status[6]; prev_switch = gva_status[7]; prev_door_target = gva_status[9];
@@ -9464,6 +9499,67 @@ static int interactive(void) {
     return 0;
 }
 
+static int gva_click_test(const char *arch) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    InitWindow(320, 200, "GVA click trace");
+    gva_mode = 1;
+    if (world_prepare_arch(arch) != 0) return 2;
+    gva_load_assets();
+    gva_audio_trace = 1;
+    gva_update_conditions(0, 0, 0, 1); if (gva_tick() != 0) return 2;
+    player.pos = (Vector3){gva_spawn_alien.x - 3.0f, 1.7f, gva_spawn_alien.z};
+    player.yaw = 90.0f; player.pitch = 0.0f;
+    dispatch_event("gva-pickup"); if (gva_tick() != 0) return 2;
+    int prev_ammo = gva_status[1], prev_health = gva_status[0];
+    int prev_state = gva_status[5], prev_result = gva_status[6], prev_door = gva_status[9];
+    for (int k = 0; k < 4; k++) {
+        int hit = gva_hit_alien();
+        int before = hit ? gva_target_health(gva_shot_target) : 0;
+        gva_update_conditions(1, hit, 0, 0); if (gva_tick() != 0) return 2;
+        gva_shot.damage = hit ? before - gva_target_health(gva_shot_target) : 0;
+        gva_audio_frame(prev_ammo, prev_health, prev_state, prev_result, prev_door);
+        prev_ammo = gva_status[1]; prev_health = gva_status[0];
+        prev_state = gva_status[5]; prev_result = gva_status[6]; prev_door = gva_status[9];
+        printf("CLICK shot=%d target=%d damage=%d adult=%d a1=%d a2=%d\n",
+               k, gva_shot_target, gva_shot.damage, gva_status[GVA_S_A_H(0)],
+               gva_status[GVA_S_A_H(1)], gva_status[GVA_S_A_H(2)]);
+    }
+    /* No fire: a stale gva_shot.damage would retrigger impact every frame. */
+    for (int k = 0; k < 6; k++) {
+        gva_update_conditions(0, 0, 0, 0); if (gva_tick() != 0) return 2;
+        gva_shot.damage = 0;
+        gva_audio_frame(prev_ammo, prev_health, prev_state, prev_result, prev_door);
+        prev_ammo = gva_status[1]; prev_health = gva_status[0];
+        prev_state = gva_status[5]; prev_result = gva_status[6]; prev_door = gva_status[9];
+        printf("CLICK idle=%d shot_damage=%d adult=%d a1=%d a2=%d\n",
+               k, gva_shot.damage, gva_status[GVA_S_A_H(0)],
+               gva_status[GVA_S_A_H(1)], gva_status[GVA_S_A_H(2)]);
+    }
+    /* Hit a scuttler while it is alive; impact must be one event, not a loop. */
+    player.pos = (Vector3){12.5f, 1.7f, -13.5f}; player.yaw = 0.0f; player.pitch = -55.0f;
+    int shit = gva_hit_alien();
+    int sbefore = shit ? gva_target_health(gva_shot_target) : 0;
+    gva_update_conditions(1, shit, 0, 0); if (gva_tick() != 0) return 2;
+    gva_shot.damage = shit ? sbefore - gva_target_health(gva_shot_target) : 0;
+    gva_audio_frame(prev_ammo, prev_health, prev_state, prev_result, prev_door);
+    printf("CLICK scuttler target=%d damage=%d a1=%d state=%d\n",
+           gva_shot_target, gva_shot.damage, gva_status[GVA_S_A_H(1)],
+           gva_status[GVA_S_A_S(1)]);
+    prev_ammo = gva_status[1]; prev_health = gva_status[0];
+    prev_state = gva_status[5]; prev_result = gva_status[6]; prev_door = gva_status[9];
+    gva_shot.damage = 0;
+    for (int k = 0; k < 3; k++) {
+        gva_update_conditions(0, 0, 0, 0); if (gva_tick() != 0) return 2;
+        gva_audio_frame(prev_ammo, prev_health, prev_state, prev_result, prev_door);
+        prev_ammo = gva_status[1]; prev_health = gva_status[0];
+        prev_state = gva_status[5]; prev_result = gva_status[6]; prev_door = gva_status[9];
+    }
+    gva_unload_assets();
+    world_imported_cleanup(); material_cleanup(); world_free();
+    CloseWindow();
+    return 0;
+}
+
 static int gva_music_test(void) {
     setvbuf(stdout, NULL, _IONBF, 0);
     InitWindow(320, 200, "GVA music reference test");
@@ -9495,6 +9591,8 @@ int main(int argc, char **argv) {
     if (root && *root) root_dir = root;
     if (argc > 1 && strcmp(argv[1], "--gva-music-test") == 0)
         return gva_music_test();
+    if (argc > 2 && strcmp(argv[1], "--gva-click-test") == 0)
+        return gva_click_test(argv[2]);
     if (argc > 2 && strcmp(argv[1], "--gva-e2e") == 0) {
         gva_mode = 1;
         return gva_e2e_test(argv[2]);

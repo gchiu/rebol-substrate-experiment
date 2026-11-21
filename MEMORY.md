@@ -1851,6 +1851,17 @@ launcher and cargo/winning frames captured. 84 objects/19 types, 1,797 boxes,
   diagnostics and `--gva-music-test`. Original AVP credits restored verbatim
   plus verified asset attribution; C opens credits.
 
+## 12pm.2 GVA-2 clicking-sound correction (2026-11-21)
+
+Audio trace (`GVA_AUDIO_TRACE=1`, `--gva-click-test`) identified the repetitive
+click as `cargo_impact.wav` retriggered every frame: `gva_shot.damage` retained
+the last hit unless firing. It was not music, scuttler movement/lunge/attack or
+cocoon audio; scuttler hits share impact, not the adult shriek. Fix assigns
+damage zero on non-fire frames. Before/after traces show repeated idle impacts
+before and none after. No sound asset changed. Linux/Windows gameplay, multi,
+e2e, music-test and click-test pass; package rebuilt. Physical acceptance
+pending. No push/merge/tag/deploy.
+
 ## 11am.4 GVA alien perception and AVP scanner (2026-11-20)
 
 Physical playtest reported detection only after entering the cargo bay.

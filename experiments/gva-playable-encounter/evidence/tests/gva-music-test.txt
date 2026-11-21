@@ -51,7 +51,7 @@ INFO:     > Sample size:   16 bits
 INFO:     > Channels:      1 (Mono)
 INFO:     > Total frames:  1499403
 GVA_MUSIC_TEST device=1 path=/mnt/d/repos/glon-worktrees/glon-gva-playable-encounter/experiments/gva-playable-encounter/assets/audio/music/ambient_loop.wav ready=1 volume=1.80 length=34.00
-GVA_MUSIC_TEST playing=1 pos=0.82/34.00
+GVA_MUSIC_TEST playing=1 pos=0.36/34.00
 INFO: STREAM: Unloaded audio stream data from RAM
 INFO: AUDIO: Device closed successfully
 INFO: TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)

@@ -95,3 +95,16 @@ audio_original_hash=679a60117ab498983a70afecabc1e38c5081c0678ee4a58cb05dd7496e9a
 audio_normalized_bad_hash=86521516be966cc4499201179cb0b666ad996fd80cb49ad949256978a4f9c18e (removed)
 audio_source_hash=1280420e42c743f7dd243860a40f91b7324e264b2a3e503bd1893d85d0fd3a1e
 audio_volume=1.80 music_effective_avp_gain=1.08
+
+GVA-2 CLICK CORRECTION
+click_source=cargo_impact.wav event=impact
+click_cause=stale gva_shot.damage retriggered every non-fire frame
+click_before_events=12 trace events incl repeated idle impacts
+click_after_events=6 trace events; no idle impact
+linux_render_bench_n=180 avg_ms=37.688 fps=26.5
+windows_render_bench_n=90 avg_ms=18.732 fps=53.4
+loader_cells=51844 heap=35168
+glon_source=506 lines / 17204 bytes
+host_source=9656 lines
+package_files=228 package_bytes=56920272
+exe_bytes=2229248

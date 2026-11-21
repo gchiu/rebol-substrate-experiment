@@ -10,6 +10,8 @@ scuttlers, multi-contact scanner blips and streamed AVP ambience. The accepted
 single-alien baseline remains `572c52e`. Adult death does not end the encounter:
 remaining actors and unresolved cocoons must be dealt with. `C` opens the
 restored credits; the recovered AVP soundtrack plays at its corrected level.
+`GVA_AUDIO_TRACE=1` logs audio events, and `--gva-click-test` checks one impact per
+hit with no idle retriggering.
 
 ## Run
 
