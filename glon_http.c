@@ -612,7 +612,8 @@ static int http_header_managed(const char *name) {
         || strcasecmp(name, "Transfer-Encoding") == 0
         || strcasecmp(name, "X-Glon-Media") == 0
         || strcasecmp(name, "X-Glon-Media-Prepare") == 0
-        || strcasecmp(name, "X-Glon-Media-User") == 0;
+        || strcasecmp(name, "X-Glon-Media-User") == 0
+        || strcasecmp(name, "X-Glon-Media-CSRF") == 0;
 }
 
 static const char *http_response_header(const http_response *r,
@@ -634,7 +635,8 @@ static int http_send_response(struct mg_connection *conn,
     const char *prep = http_response_header(r, "X-Glon-Media-Prepare");
     if (prep && r->status == 200) {
         const char *uid = http_response_header(r, "X-Glon-Media-User");
-        const char *csrf = mg_get_header(conn, "X-CSRF-Token");
+        const char *csrf = http_response_header(r, "X-Glon-Media-CSRF");
+        if (!csrf) csrf = mg_get_header(conn, "X-CSRF-Token");
         char merr[128];
         int mst = glon_media_prepare(prep, uid, csrf, merr, sizeof merr);
         if (mst != 0)

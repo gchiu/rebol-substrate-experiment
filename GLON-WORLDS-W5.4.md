@@ -211,7 +211,44 @@ HTTP 200 app responses.
 
 No remaining deployment blocker was found after the two fixes.
 
-## 7. Remaining security limitations before deployment
+## 7. Post-deployment CSRF fallback correction
+
+Symptom observed in the deployed browser: image selection appeared, but
+`POST /api/images/prepare` returned `403 {"error":"csrf header required"}`.
+
+Cause: the W5.1 fallback in `gw/auth-require-csrf` correctly accepts CSRF from
+`X-CSRF-Token` or the bounded JSON body, but `gw/image-prepare` then re-read the
+header through Glon's 16-header bridge window and rejected the request when the
+browser's header had fallen outside that window. The error did not come from
+upload transfer, message submission or polling; its exact string exists only in
+`gw/image-prepare`.
+
+Fix:
+
+- `gw/image-prepare` no longer rechecks the bounded Glon header list. It runs
+  only after `gw/auth-require-csrf` has validated the body/header CSRF.
+- The app passes the already-validated session CSRF to the host in the internal
+  `X-Glon-Media-CSRF` response header. The host filters that header from the
+  client response and uses it to create the pending upload token; it falls back
+  to the request header for compatibility.
+- Upload transfer still requires the matching `X-CSRF-Token` header. The host
+  reads CivetWeb's complete request header set, not the 16-header Glon bridge
+  window, so a late browser header is still enforced.
+- No change to CSRF validation, the 4 KiB ordinary JSON limit, the 64 KiB
+  response limit, Caddy, the database or the browser UI.
+
+Verified with a browser-like 20-header request placing `X-CSRF-Token` outside
+the 16-header window, a body-only prepare request, a no-CSRF 403 check, and an
+upload using the late header. `make w5.4-test`, W5.1 pilot, W5.3 UI, `make
+test`, `make profile-check` and frozen S1 all pass after the fix.
+
+Smallest safe production patch: install the new `glon` binary and
+`examples/glon-worlds-g3b/server.glon`; restart `glon-worlds`. Do not reinstall
+the UI, change the unit/quota/thread drop-in, touch users/messages/media or
+Caddy for this correction. Rollback restores the previous `glon` and
+`server.glon`, restarts the service, and leaves production data/media intact.
+
+## 8. Remaining security limitations before deployment
 
 - Image validation is structural, not a full decoder. It rejects malformed,
   truncated and non-image data, but it does not re-encode pixels or run an
@@ -241,7 +278,7 @@ No remaining deployment blocker was found after the two fixes.
 - Webpage previews/outbound fetch are deliberately deferred to W5.4B; no
   Chromium or outbound HTTP client was added.
 
-## 8. Deployment requirements (not applied)
+## 9. Deployment requirements (not applied)
 
 Do not deploy without explicit approval. The live Caddy configuration is
 unchanged. On the VPS, as root:

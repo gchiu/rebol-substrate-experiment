@@ -285,7 +285,7 @@ def main():
         if st != 401:
             fail(f"prepare without a session returned {st}, expected 401")
         st, _, _ = request("POST", "/api/images/prepare",
-                           json.dumps({"csrf": csrf_a}),
+                           json.dumps({}),
                            {"Content-Type": "application/json",
                             "Cookie": cookie_a})
         if st != 403:
@@ -302,6 +302,66 @@ def main():
         if st != 403:
             fail(f"unknown upload token returned {st}, expected 403")
         ok("prepare and upload enforce session and CSRF")
+
+        # W5.1 fallback regression: browser-like requests can push X-CSRF-Token
+        # beyond the 16-header Glon bridge window.  The app validates CSRF from
+        # the bounded JSON body, and the host now receives that validated value
+        # through its internal prepare response header.
+        def browser_headers(cookie, csrf, include_csrf):
+            h = {
+                "Cookie": cookie,
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "Accept-Language": "en-GB,en;q=0.9",
+                "Accept-Encoding": "gzip, deflate, br",
+                "User-Agent": "Mozilla/5.0 browser-test",
+                "Origin": "https://worlds.tungjung.nz",
+                "Referer": "https://worlds.tungjung.nz/",
+                "Sec-Fetch-Site": "same-origin",
+                "Sec-Fetch-Mode": "cors",
+                "Sec-Fetch-Dest": "empty",
+                "X-Glon-Client-IP": "203.0.113.50",
+            }
+            for i in range(8):
+                h[f"X-Browser-Test-{i}"] = "x"
+            if include_csrf:
+                h["X-CSRF-Token"] = csrf
+            return h
+
+        data = base64.b64decode(FIXTURES["png"][1])
+        st, hdr, body = request(
+            "POST", "/api/images/prepare", json.dumps({"csrf": csrf_a}),
+            browser_headers(cookie_a, csrf_a, True))
+        if st != 200:
+            fail(f"prepare with CSRF header after header window failed: {st} "
+                 f"{body[:120]!r}")
+        if "X-Glon-Media-CSRF" in hdr:
+            fail("host-only prepare CSRF header leaked to the client")
+        late = json.loads(body)
+        st, _, body = upload(late["upload"], data, csrf_a, cookie_a)
+        if st != 201:
+            fail(f"upload after late CSRF header failed: {st} {body[:120]!r}")
+        late_info = json.loads(body)
+
+        st, hdr, body = request(
+            "POST", "/api/images/prepare", json.dumps({"csrf": csrf_a}),
+            browser_headers(cookie_a, csrf_a, False))
+        if st != 200:
+            fail(f"body-only CSRF prepare failed: {st} {body[:120]!r}")
+        if "X-Glon-Media-CSRF" in hdr:
+            fail("host-only prepare CSRF header leaked to the client")
+        body_only = json.loads(body)
+        st, _, body = upload(body_only["upload"], data, csrf_a, cookie_a)
+        if st != 201:
+            fail(f"upload after body-only prepare failed: {st} {body[:120]!r}")
+        body_only_info = json.loads(body)
+        ok("prepare supports the W5.1 body CSRF fallback beyond 16 headers")
+
+        # The prepared token remains the upload capability; the transfer path
+        # still rejects a missing/wrong CSRF header.
+        st, _, _ = upload(body_only["upload"], data, "0" * 32, cookie_a)
+        if st != 403:
+            fail(f"token replay without the matching CSRF returned {st}")
 
         uploaded = {}
         for kind, (ctype, enc) in FIXTURES.items():

@@ -1088,9 +1088,6 @@ app/install: func [] [
                     gw/jpair "html" html none
             ]
             gw/image-prepare: func [request urow] [
-                either = http/header request "X-CSRF-Token" none [
-                    gw/auth-error request 403 "csrf header required"
-                ] [
                 sec/random 32
                     func [entropy] [
                         token: gw/auth-hex entropy
@@ -1102,11 +1099,11 @@ app/install: func [] [
                         http/respond-with request 200
                             "application/json; charset=utf-8"
                             reduce [ "X-Glon-Media-Prepare" token
-                                     "X-Glon-Media-User" uid ]
+                                     "X-Glon-Media-User" uid
+                                     "X-Glon-Media-CSRF" block-at urow 5 ]
                             body
                     ]
                     func [e] [ gw/auth-error request 500 "random failed" ]
-                ]
             ]
             gw/image-serve: func [request path] [
                 either >= s/length path 7 [
