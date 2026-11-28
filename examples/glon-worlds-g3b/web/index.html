@@ -176,6 +176,22 @@
     text-decoration: underline;
     text-underline-offset: 2px;
   }
+  .message .text .image-link {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: .3rem;
+  }
+  .message .text img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 30rem);
+    max-height: 22rem;
+    border-radius: .35rem;
+    border: 1px solid #263747;
+    background: #0b1117;
+  }
   .date-sep {
     display: flex;
     align-items: center;
@@ -206,6 +222,21 @@
     max-width: 64rem;
     margin: 0 auto;
     padding: .35rem .65rem .55rem;
+  }
+  .attach {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    min-width: 0;
+    color: var(--muted);
+    font-size: .76rem;
+  }
+  .attach input {
+    min-width: 0;
+    max-width: 100%;
+    font-size: .76rem;
+    color: var(--muted);
   }
   textarea {
     min-height: 2.3rem;
@@ -271,6 +302,9 @@
   <div id="messages" role="log" aria-live="polite"></div>
 </main>
 <form id="send">
+  <label class="attach">Image
+    <input type="file" id="image" accept="image/png,image/jpeg,image/gif,image/webp">
+  </label>
   <textarea id="text" rows="1" maxlength="1024" placeholder="Write a message…" aria-label="Message"></textarea>
   <button type="submit" id="send-button">Send</button>
 </form>
@@ -300,6 +334,11 @@ const refreshEl = document.getElementById("refresh");
 const formEl = document.getElementById("send");
 const textEl = document.getElementById("text");
 const sendEl = document.getElementById("send-button");
+const imageEl = document.getElementById("image");
+const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = new Set([
+  "image/png", "image/jpeg", "image/gif", "image/webp"
+]);
 const authEl = document.getElementById("auth");
 const chatEl = document.getElementById("chat");
 const userEl = document.getElementById("user");
@@ -404,6 +443,30 @@ function appendDateSeparator(when, key) {
   messagesEl.append(sep);
 }
 
+function imageUrl(image) {
+  if (!image || typeof image.id !== "string") return null;
+  if (!/^[0-9a-f]{32}$/.test(image.id)) return null;
+  return "/media/" + image.id;
+}
+
+function appendImage(container, image) {
+  const url = imageUrl(image);
+  if (!url) return;
+  const link = document.createElement("a");
+  link.className = "image-link";
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = "Attached image";
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+  link.append(img);
+  container.append(link);
+}
+
 function messageElement(m) {
   const row = document.createElement("div");
   row.className = "message";
@@ -427,6 +490,7 @@ function messageElement(m) {
   body.className = "text";
   /* Message text is untrusted: text nodes and safe anchors only. */
   appendTextWithLinks(body, String(m.text ?? ""));
+  appendImage(body, m.image);
 
   row.append(time, author, body);
   return row;
@@ -602,6 +666,7 @@ async function fetchAll(after) {
 function setBusy(value) {
   busy = value;
   sendEl.disabled = value;
+  imageEl.disabled = value;
   refreshEl.disabled = value;
   olderEl.disabled = value || !hasOlder;
 }
@@ -793,25 +858,73 @@ async function older() {
   }
 }
 
+async function uploadImage(file) {
+  const prepRes = await fetch("/api/images/prepare", {
+    method: "POST",
+    cache: "no-store",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "X-CSRF-Token": String(csrfToken || "")
+    },
+    body: JSON.stringify({ csrf: csrfToken })
+  });
+  if (!prepRes.ok) throw await parseError(prepRes);
+  const prep = await prepRes.json();
+  if (!prep || typeof prep.upload !== "string") {
+    throw new Error("Malformed upload preparation.");
+  }
+  const upRes = await fetch(prep.upload, {
+    method: "PUT",
+    cache: "no-store",
+    headers: {
+      "Content-Type": file.type || "application/octet-stream",
+      Accept: "application/json",
+      "X-CSRF-Token": String(csrfToken || "")
+    },
+    body: file
+  });
+  if (!upRes.ok) throw await parseError(upRes);
+  const meta = await upRes.json();
+  if (!meta || typeof meta.id !== "string" || !/^[0-9a-f]{32}$/.test(meta.id)) {
+    throw new Error("Malformed upload result.");
+  }
+  return meta.id;
+}
+
 async function send() {
   const text = textEl.value;
-  if (text.length === 0) { status("Enter a message first.", "error"); return; }
+  const file = imageEl.files && imageEl.files[0] ? imageEl.files[0] : null;
+  if (!file && text.length === 0) { status("Enter a message or choose an image.", "error"); return; }
   if (text.length > 1024) { status("Message is longer than 1,024 bytes.", "error"); return; }
+  if (file) {
+    if (file.size === 0) { status("The selected image is empty.", "error"); return; }
+    if (file.size > MAX_IMAGE_BYTES) { status("Image is larger than 2 MiB.", "error"); return; }
+    if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+      status("Only PNG, JPEG, GIF and WebP images are supported.", "error");
+      return;
+    }
+  }
   setBusy(true);
-  status("Sending…");
+  status(file ? "Uploading image…" : "Sending…");
   try {
+    const image = file ? await uploadImage(file) : null;
+    if (file) status("Sending…");
+    const payload = { text, group: GROUP, csrf: csrfToken };
+    if (image) payload.image = image;
     const res = await fetch(`/api/messages`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json", Accept: "application/json",
         "X-CSRF-Token": String(csrfToken || "")
       },
-      body: JSON.stringify({ text, group: GROUP, csrf: csrfToken })
+      body: JSON.stringify(payload)
     });
     if (!res.ok) throw await parseError(res);
     const m = await res.json();
     addMessages([m]);
     textEl.value = "";
+    imageEl.value = "";
     render({ bottom: true });
     status("Message sent.", "success");
     resetPolling();

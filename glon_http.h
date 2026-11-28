@@ -75,6 +75,11 @@ typedef struct {
     const char *log_path;
     unsigned long log_max_bytes;
     unsigned log_backups;
+    /* W5.4A: bounded binary media uploads/downloads.  media_root empty
+     * disables the media service.  Ordinary request/response limits above are
+     * unchanged. */
+    char media_root[4096];
+    unsigned long long media_quota_bytes;
 } glon_http_config;
 
 void glon_http_config_default(glon_http_config *cfg);

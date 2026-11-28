@@ -336,7 +336,7 @@ static void module_usage(void) {
         "            [--http-max-body N] [--http-threads N] [--http-bridge]\n"
         "            [--http-keep-alive]\n"
         "            [--http-log FILE] [--http-log-max-bytes N]\n"
-        "            [--http-log-backups N]\n"
+        "            [--http-log-backups N] [--media-quota BYTES]\n"
         "            [--http-report] [--http-stop-event NAME]");
 #endif
 #ifdef GLON_MODULE_SQLITE
@@ -444,6 +444,12 @@ static int parse_module_options(int argc, char **argv, int *first_file,
         } else if (!strcmp(a, "--http-log-backups")) {
             unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v)) return -1;
             o->http.log_backups = v;
+        } else if (!strcmp(a, "--media-quota")) {
+            if (++i >= argc || !argv[i][0]) return -1;
+            char *end = NULL;
+            unsigned long long v = strtoull(argv[i], &end, 10);
+            if (!end || *end || v == 0) return -1;
+            o->http.media_quota_bytes = v;
         }
 #endif
         else {
@@ -1228,6 +1234,12 @@ int main(int argc, char **argv) {
         module_usage();
         return 2;
     }
+#if defined(GLON_MODULE_HTTP) && defined(GLON_MODULE_FILE)
+    if (!opts.http.media_root[0]) {
+        const char *root = opts.io_policy.root ? opts.io_policy.root : ".";
+        snprintf(opts.http.media_root, sizeof opts.http.media_root, "%s/media", root);
+    }
+#endif
 #else
     int first_file = 1;
 #endif

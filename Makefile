@@ -490,7 +490,7 @@ endif
 # deprecated alias for it (see the memory-profile section).
 
 ifneq ($(filter http,$(GLON_MODULE_LIST)),)
-  GLON_MODULE_SRCS += glon_http.c
+  GLON_MODULE_SRCS += glon_http.c glon_media.c
   GLON_MODULE_OBJS += third_party/civetweb/civetweb.o
   GLON_MODULE_CFLAGS += -DGLON_MODULE_HTTP -Ithird_party/civetweb $(OPENSSL_CFLAGS)
   GLON_MODULE_LIBS += $(GLON_LIB_DIR)/http.glon
@@ -1159,6 +1159,17 @@ w5.1-test:
 w5.3-ui-test:
 	python3 tests/glon-worlds-w5.3/ui.py
 .PHONY: w5.3-ui-test
+
+w5.4-host-limit-test:
+	python3 tests/glon-worlds-w5.4/limits.py
+.PHONY: w5.4-host-limit-test
+
+w5.4-media-test:
+	python3 tests/glon-worlds-w5.4/media.py
+.PHONY: w5.4-media-test
+
+w5.4-test: w5.4-host-limit-test w5.4-media-test
+.PHONY: w5.4-test
 
 # ---- JSON vocabulary tests (ordinary Glon; no OpenSSL) ---------------------
 # The general JSON module and its full focused suite exceed the constrained

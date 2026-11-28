@@ -12,6 +12,7 @@
 
 #define _GNU_SOURCE
 #include "glon_http.h"
+#include "glon_media.h"
 #include "r0_s1.h"
 #include "m1_layout.h"
 
@@ -603,11 +604,40 @@ static int http_header_managed(const char *name) {
     return strcasecmp(name, "Content-Type") == 0
         || strcasecmp(name, "Content-Length") == 0
         || strcasecmp(name, "Connection") == 0
-        || strcasecmp(name, "Transfer-Encoding") == 0;
+        || strcasecmp(name, "Transfer-Encoding") == 0
+        || strcasecmp(name, "X-Glon-Media") == 0
+        || strcasecmp(name, "X-Glon-Media-Prepare") == 0
+        || strcasecmp(name, "X-Glon-Media-User") == 0;
 }
+
+static const char *http_response_header(const http_response *r,
+                                        const char *name) {
+    for (unsigned i = 0; i < r->header_count; i++)
+        if (strcasecmp(r->header_names[i], name) == 0)
+            return r->header_values[i];
+    return NULL;
+}
+
+static int http_send_text(struct mg_connection *conn, int status,
+                          const char *ctype, const char *text);
 
 static int http_send_response(struct mg_connection *conn,
                               const http_response *r) {
+    /* W5.4A: the app asks the host to create a one-time upload token after it
+     * has authenticated the user and checked CSRF.  The ordinary JSON body
+     * limit is untouched; only the dedicated upload route bypasses it. */
+    const char *prep = http_response_header(r, "X-Glon-Media-Prepare");
+    if (prep) {
+        const char *uid = http_response_header(r, "X-Glon-Media-User");
+        const char *csrf = mg_get_header(conn, "X-CSRF-Token");
+        char merr[128];
+        int mst = glon_media_prepare(prep, uid, csrf, merr, sizeof merr);
+        if (mst != 0)
+            return http_send_text(conn, mst, "text/plain; charset=utf-8", merr);
+    }
+    const char *media = http_response_header(r, "X-Glon-Media");
+    if (media)
+        return glon_media_serve(conn, media);
     char len[32];
     snprintf(len, sizeof len, "%lu", (unsigned long)r->body_len);
     if (mg_response_header_start(conn, r->status) < 0) return -1;
@@ -1104,6 +1134,15 @@ static int http_begin_request(struct mg_connection *conn) {
         return http_send_text(conn, 414, "text/plain; charset=utf-8",
                               "URI or query too long") == 0 ? 414 : 500;
     }
+    /* W5.4A: dedicated bounded binary upload.  This is checked before the
+     * ordinary body-cap logic, and only for the exact endpoint prefix.  The
+     * media service streams the body to disk and sends its own response; the
+     * body never becomes a Glon STRING!. */
+    if (glon_media_upload_path(path)) {
+        http.requests++;
+        return glon_media_handle_upload(conn, method, path);
+    }
+
     long long declared = ri->content_length;
     int may_have_body = strcasecmp(method, "POST") == 0
                      || strcasecmp(method, "PUT") == 0
@@ -1254,6 +1293,7 @@ void glon_http_config_default(glon_http_config *cfg) {
     cfg->max_body = GLON_HTTP_REQUEST_BODY_DEFAULT;
     cfg->num_threads = 1;
     cfg->keep_alive = 0;
+    cfg->media_quota_bytes = GLON_MEDIA_DEFAULT_QUOTA;
 }
 
 int glon_http_run(const glon_http_config *cfg, int report,
@@ -1269,6 +1309,13 @@ int glon_http_run(const glon_http_config *cfg, int report,
                  "the application configured a listener but --http-cert was not supplied");
         return -1;
     }
+
+    if (cfg->media_root[0] &&
+        glon_media_init(cfg->media_root,
+                        cfg->media_quota_bytes ? cfg->media_quota_bytes
+                                               : GLON_MEDIA_DEFAULT_QUOTA,
+                        err, errcap) != 0)
+        return -1;
 
     memset(&http, 0, sizeof http);
     http.cfg = *cfg;
@@ -1424,6 +1471,7 @@ int glon_http_run(const glon_http_config *cfg, int report,
                 r0_s1_heap_high(), r0_s1_gc_free_cells());
     }
 
+    glon_media_shutdown();
     snprintf(err, errcap, "stopped");
     return http.fatal ? -1 : 0;
 }

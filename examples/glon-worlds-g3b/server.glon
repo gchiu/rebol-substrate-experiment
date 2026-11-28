@@ -394,7 +394,7 @@ gw/auth-request-csrf: func [request] [
         either sin? result [ none ] [ result ]
     ] [ given ]
 ]
-gw/auth-require-csrf: func [request urow] [
+gw/auth-require-csrf: func [request urow action] [
     given: gw/auth-request-csrf request
     either = given none [
         gw/auth-error request 403 "csrf token required"
@@ -406,7 +406,9 @@ gw/auth-require-csrf: func [request urow] [
                 either = eq 0 [
                     gw/auth-error request 403 "invalid csrf token"
                 ] [
-                    gw/post-message request block-at urow 1 block-at urow 0
+                    either = action 5 [
+                        gw/image-prepare request urow
+                    ] [ gw/post-message request block-at urow 1 block-at urow 0 ]
                 ]
             ] func [e] [ gw/auth-error request 500 "csrf check failed" ]
         ]
@@ -456,7 +458,11 @@ gw/auth-after-check: func [request action urow] [
                 ] [
                     either = action 4 [
                         gw/auth-logout-session request urow
-                    ] [ gw/auth-fail request action ]
+                    ] [
+                        either = action 6 [
+                            gw/image-serve request http/path request
+                        ] [ gw/auth-fail request action ]
+                    ]
                 ]
             ]
         ]
@@ -481,7 +487,9 @@ gw/auth-check-sid: func [request action sid] [
                                 ucopy: reduce [ block-at row 0 block-at row 1 block-at row 2 block-at row 3 block-at row 4 block-at row 5 block-at row 6 ]
                                 sqlite/finalize st
                                     func [x] [
-                                        either = action 2 [ gw/auth-require-csrf request ucopy ] [
+                                        either either = action 2 [ 1 ] [ = action 5 ] [
+                                            gw/auth-require-csrf request ucopy action
+                                        ] [
                                             gw/auth-after-check request action ucopy
                                         ]
                                     ]
@@ -519,7 +527,9 @@ gw/auth-check-token: func [request action token] [
                                         ucopy: reduce [ block-at row 0 block-at row 1 block-at row 2 block-at row 3 block-at row 4 block-at row 5 block-at row 6 ]
                                         sqlite/finalize st
                                             func [x] [
-                                                either = action 2 [ gw/auth-require-csrf request ucopy ] [
+                                                either either = action 2 [ 1 ] [ = action 5 ] [
+                                                    gw/auth-require-csrf request ucopy action
+                                                ] [
                                                     gw/auth-after-check request action ucopy
                                                 ]
                                             ]
@@ -990,6 +1000,8 @@ gw/auth-logout: func [request] [
 ]
 gw/get-messages: none
 gw/post-message: none
+gw/image-prepare: none
+gw/image-serve: none
 gw/users-db: none
 handle: none
 
@@ -1050,7 +1062,18 @@ app/install: func [] [
             gw/session-response: func [] [
                 json/encode json/object gw/jpair "user" json/null none
             ]
-            gw/message-json: func [id text author uid created] [
+            gw/image-id?: func [s] [
+                hexset: mk-string reduce [
+                    48 49 50 51 52 53 54 55 56 57
+                    97 98 99 100 101 102
+                ]
+                either s/raw-string? s [
+                    either = s/length s 32 [
+                        either = 32 s/scan-set s 0 hexset [ 1 ] [ 0 ]
+                    ] [ 0 ]
+                ] [ 0 ]
+            ]
+            gw/message-json: func [id text author uid created image] [
                 escaped: wp/escape-html text
                 html: s/+ "<p>" s/+ escaped "</p>"
                 json/object gw/jpair "id" id gw/jpair "author" author
@@ -1058,7 +1081,41 @@ app/install: func [] [
                     gw/jpair "group" gw/group gw/jpair "user_id" uid
                     gw/jpair "legacy" json/true gw/jpair "preview" json/null
                     gw/jpair "preview_pending" json/false gw/jpair "youtube" json/null
+                    gw/jpair "image" either = image none [ json/null ] [
+                        json/object gw/jpair "id" image
+                            gw/jpair "url" s/+ "/media/" image none
+                    ]
                     gw/jpair "html" html none
+            ]
+            gw/image-prepare: func [request urow] [
+                either = http/header request "X-CSRF-Token" none [
+                    gw/auth-error request 403 "csrf header required"
+                ] [
+                sec/random 32
+                    func [entropy] [
+                        token: gw/auth-hex entropy
+                        uid: s/from-int block-at urow 0
+                        body: json/encode json/object
+                            gw/jpair "token" token
+                            gw/jpair "upload" s/+ "/api/images/upload/" token
+                            gw/jpair "max_bytes" 2097152 none
+                        http/respond-with request 200
+                            "application/json; charset=utf-8"
+                            reduce [ "X-Glon-Media-Prepare" token
+                                     "X-Glon-Media-User" uid ]
+                            body
+                    ]
+                    func [e] [ gw/auth-error request 500 "random failed" ]
+                ]
+            ]
+            gw/image-serve: func [request path] [
+                either >= s/length path 7 [
+                    id: s/span path 7 s/length path
+                    either gw/image-id? id [
+                        http/respond-with request 200 "application/octet-stream"
+                            reduce [ "X-Glon-Media" id ] ""
+                    ] [ gw/error request 404 "not found" ]
+                ] [ gw/error request 404 "not found" ]
             ]
 
                 gw/get-messages: func [request] [
@@ -1131,22 +1188,39 @@ app/install: func [] [
                         either json/object? obj [
                             text: json/object-get obj "text"
                             group: json/object-get obj "group"
-                            either json/string? text [
-                                either either = group none [ 1 ] [ str-eq group gw/group ] [
-                                    either either gw/blank? text 0 [ 1 ] [ > s/length text gw/max-text ] [
-                                        raise create-sin 'app 400 either gw/blank? text 0 [ "text required" ] [ "text too long" ]
-                                    ] [ text ]
-                                ] [ raise create-sin 'app 400 "unknown group" ]
-                            ] [ raise create-sin 'app 400 "text required" ]
+                            image: json/object-get obj "image"
+                            text: either json/string? text [ text ] [
+                                either = text none [ "" ] [
+                                    raise create-sin 'app 400 "text required"
+                                ]
+                            ]
+                            image: either = image none [ none ] [
+                                either json/string? image [
+                                    either gw/image-id? image [ image ] [
+                                        raise create-sin 'app 400 "invalid image id"
+                                    ]
+                                ] [ raise create-sin 'app 400 "invalid image id" ]
+                            ]
+                            either either = group none [ 1 ] [ str-eq group gw/group ] [
+                                either > s/length text gw/max-text [
+                                    raise create-sin 'app 400 "text too long"
+                                ] [
+                                    either either = image none [ gw/blank? text 0 ] [ 0 ] [
+                                        raise create-sin 'app 400 "text or image required"
+                                    ] [ reduce [ text image ] ]
+                                ]
+                            ] [ raise create-sin 'app 400 "unknown group" ]
                         ] [ raise create-sin 'app 400 "invalid json" ]
                     ]
                     either sin? result [
                         either = sin-id result 400 [ gw/error request 400 sin-arg result ] [ gw/error request 400 "invalid json" ]
                     ] [
+                        text: block-at result 0
+                        image: block-at result 1
                         sec/time
                             func [now] [
                                 id: gw/next-id
-                                msg: gw/message-json id result author uid gw/iso-time now
+                                msg: gw/message-json id text author uid gw/iso-time now image
                                 msg-json: json/encode msg
                                 line: s/+ msg-json mk-string reduce [ 10 ]
                                 either > + gw/store-bytes s/length line gw/max-store [
@@ -1377,6 +1451,12 @@ app/install: func [] [
                             gw/serve-index request gw/web-index gw/max-asset
                         ] [ gw/error request 405 "method not allowed" ]
                     ] [
+                    either wp/match-at? path 0 "/media/" [
+                        either str-eq method "GET" [ gw/auth-check request 6 ] [ gw/error request 405 "method not allowed" ]
+                    ] [
+                    either str-eq path "/api/images/prepare" [
+                        either str-eq method "POST" [ gw/auth-check request 5 ] [ gw/error request 405 "method not allowed" ]
+                    ] [
                     either str-eq path "/api/users" [
                         gw/users-handle request
                     ] [
@@ -1417,6 +1497,8 @@ app/install: func [] [
                                 ]
                             ]
                         ]
+                    ]
+                    ]
                     ]
                     ]
                 ]
