@@ -3,7 +3,7 @@
 Date: 2026-11-28
 Branch: `integration/glon-worlds-w5.1`
 Base: `579a51216eb45609e0eaba9dfcaac0f0c299337d`
-Status: implemented, tested locally, **not deployed**
+Status: implemented, audited and tested locally, **not deployed**
 Frozen S1: `f90496c26dc45c7a387d8fc8639cd2781507d3d2` (unchanged)
 
 ## 1. Decision: native host extension (Option A)
@@ -135,7 +135,83 @@ Run on the local server with temporary data roots and non-production ports:
 - `make profile-check` → **PASS (8 profiles)**.
 - `./check-frozen-s1.sh` → **PASS** (frozen S1 `f90496c…` unchanged).
 
-## 6. Remaining security limitations before deployment
+## 6. Pre-deployment security and concurrency audit (2026-11-28)
+
+The audit inspected commit `2026196` and exercised real concurrent requests on
+temporary data roots. Two confirmed blockers were fixed locally; the audit tests
+were added to `tests/glon-worlds-w5.4/media.py`.
+
+### Fixed blockers
+
+1. **Prepare could destroy another user's active upload.** Every
+   `/api/images/prepare` call ran the same sweep as startup, including
+   `media/tmp`. A second user's prepare therefore unlinked an in-progress
+   `<token>.part` file; the upload later failed at commit. The sweep is now
+   split: `sweep_all_locked` (startup/shutdown only) removes temporary files,
+   while `sweep_pending_locked` (prepare) removes only expired pending tokens.
+   Regression: an upload is held open while another user prepares twice; the
+   upload still returns 201 and its bytes are retrieved intact.
+2. **Upload tokens were written to the persistent Glon access log.** The token
+   path was logged verbatim when `--http-log` was enabled. The access log now
+   records `/api/images/upload/<redacted>`. Regression: the log never contains
+   a 64-hex upload token and contains the redacted route.
+
+Defensive fixes made during the audit: null-safe token/id validation, rejection
+of ambiguous `Content-Length` plus `Transfer-Encoding: chunked` framing before
+the one-time token is claimed, and media prepare/serve hooks run only for
+HTTP 200 app responses.
+
+### Verified protections
+
+- **Quota race:** two different users upload concurrently against a small
+  media quota; exactly one receives 201 and one 507. No temporary file or
+  over-quota final file remains.
+- **Token race:** two simultaneous uploads with the same token produce exactly
+  one 201 and one 403; only one image/meta pair exists.
+- **Concurrency limits:** a fifth simultaneous upload across users receives
+  429; a second upload for one user receives 429; both limits release cleanly.
+- **Token lifetime:** an old pending token is rejected with 403 and removed;
+  a replayed token is rejected with 403; CSRF mismatch does not consume the
+  token and a correct retry succeeds.
+- **Interrupted/chunked/slow:** interrupted declared uploads, an incomplete
+  chunked upload with a full image chunk but no terminator, and an idle slow
+  upload all leave no temporary or active file and do not publish media.
+- **Oversize/malformed:** declared and chunked over-2-MiB uploads return 413;
+  truncated, random, HTML and unsupported content return 415; ambiguous framing
+  returns 400 without consuming the token.
+- **Ordinary DoS limit:** oversized ordinary JSON and image bytes sent to
+  non-upload paths still return 413; `/api/images/upload/` is the only path that
+  can receive a larger body.
+- **Retrieval:** images require a valid session; invalid/unknown ids return
+  404; response type is the validated stored type with `nosniff`.
+
+### Non-blocking limitations
+
+- Temporary upload bytes are bounded by four active uploads × 2 MiB (about
+  8 MiB) but are not counted against the media quota. Configure the quota well
+  above 8 MiB (the 1 GiB default is safe).
+- Caddy access logging, if enabled at the edge, may record the upload token in
+  the URL. The token alone is insufficient (CSRF is also required). Redact the
+  upload path in Caddy logging or disable that access-log field at deployment.
+- Rate-limit and active counters are in-memory per process; they reset on
+  restart. The observed test latency meant a sequential 31-upload run spanned
+  more than the 60-second rate window; the per-user active=1 limit remains the
+  primary burst control. A burst within one window is still rate-limited.
+- A crash can leave a recent `.active` token file for up to the 10-minute TTL.
+  It is not accepted as a pending token and contains no usable secret beyond
+  the CSRF value; it only consumes one pending slot until swept.
+- Media publication is an atomic rename of the image plus a separate metadata
+  rename, with no fsync. A crash between the two renames can leave an
+  unreferenced image, which is quota-bounded but not automatically collected.
+- The upload route does not re-query the session database; it relies on the
+  authenticated prepare plus the one-time token and CSRF. A stolen token+CSRF
+  pair during the 10-minute window could upload one image.
+- Concurrent uploads need `--http-threads > 1`; a slow upload occupies one
+  worker. Windows quota/cleanup/concurrency behavior was not exercised here.
+
+No remaining deployment blocker was found after the two fixes.
+
+## 7. Remaining security limitations before deployment
 
 - Image validation is structural, not a full decoder. It rejects malformed,
   truncated and non-image data, but it does not re-encode pixels or run an
@@ -165,7 +241,7 @@ Run on the local server with temporary data roots and non-production ports:
 - Webpage previews/outbound fetch are deliberately deferred to W5.4B; no
   Chromium or outbound HTTP client was added.
 
-## 7. Deployment requirements (not applied)
+## 8. Deployment requirements (not applied)
 
 Do not deploy without explicit approval. The live Caddy configuration is
 unchanged. On the VPS, as root:

@@ -257,6 +257,11 @@ static int http_log_access(const struct mg_connection *conn,
     snprintf(clean, sizeof clean, "%s", path);
     char *q = strchr(clean, '?');
     if (q) *q = 0; /* never log the query string */
+    /* The upload token is a one-time capability.  Never copy it into the
+     * persistent activity log; keep only the route shape. */
+    static const char upload_prefix[] = "/api/images/upload/";
+    if (strncmp(clean, upload_prefix, sizeof upload_prefix - 1) == 0)
+        snprintf(clean, sizeof clean, "/api/images/upload/<redacted>");
     /* The status is not exposed through a server-side accessor, so take it
      * from CivetWeb's formatted access line: after the quoted request line. */
     int status = 0;
@@ -627,7 +632,7 @@ static int http_send_response(struct mg_connection *conn,
      * has authenticated the user and checked CSRF.  The ordinary JSON body
      * limit is untouched; only the dedicated upload route bypasses it. */
     const char *prep = http_response_header(r, "X-Glon-Media-Prepare");
-    if (prep) {
+    if (prep && r->status == 200) {
         const char *uid = http_response_header(r, "X-Glon-Media-User");
         const char *csrf = mg_get_header(conn, "X-CSRF-Token");
         char merr[128];
@@ -636,7 +641,7 @@ static int http_send_response(struct mg_connection *conn,
             return http_send_text(conn, mst, "text/plain; charset=utf-8", merr);
     }
     const char *media = http_response_header(r, "X-Glon-Media");
-    if (media)
+    if (media && r->status == 200)
         return glon_media_serve(conn, media);
     char len[32];
     snprintf(len, sizeof len, "%lu", (unsigned long)r->body_len);

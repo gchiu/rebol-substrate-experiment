@@ -86,6 +86,7 @@ static int media_join(char *out, size_t cap, const char *sub, const char *name) 
 }
 
 static int is_hex(const char *s, size_t want) {
+    if (!s) return 0;
     size_t n = strlen(s);
     if (n != want) return 0;
     for (size_t i = 0; i < n; i++)
@@ -95,6 +96,7 @@ static int is_hex(const char *s, size_t want) {
 }
 
 static int is_digits(const char *s, size_t max) {
+    if (!s) return 0;
     size_t n = strlen(s);
     if (n == 0 || n > max) return 0;
     for (size_t i = 0; i < n; i++)
@@ -255,12 +257,21 @@ static unsigned long long scan_used(void) {
 }
 #endif
 
-static void sweep_locked(void) {
+/* Startup/shutdown may discard all temporary files: no upload can be active.
+ * Prepare must never do this; it runs while other workers may be streaming
+ * into media/tmp. */
+static void sweep_all_locked(void) {
     time_t now = time(NULL);
     char dir[MEDIA_PATH_CAP];
     if (media_path(dir, sizeof dir, "tmp") == 0) sweep_dir(dir, 0, now);
     if (media_path(dir, sizeof dir, "pending") == 0) sweep_dir(dir, 1, now);
     media_used = scan_used();
+}
+
+static void sweep_pending_locked(void) {
+    char dir[MEDIA_PATH_CAP];
+    if (media_path(dir, sizeof dir, "pending") == 0)
+        sweep_dir(dir, 1, time(NULL));
 }
 
 int glon_media_init(const char *root, unsigned long long quota,
@@ -283,7 +294,7 @@ int glon_media_init(const char *root, unsigned long long quota,
     media_quota = quota ? quota : GLON_MEDIA_DEFAULT_QUOTA;
     pthread_mutex_init(&media_lock, NULL);
     pthread_mutex_lock(&media_lock);
-    sweep_locked();
+    sweep_all_locked();
     media_active_total = 0;
     memset(media_active_users, 0, sizeof media_active_users);
     memset(media_rates, 0, sizeof media_rates);
@@ -738,7 +749,7 @@ int glon_media_prepare(const char *token, const char *user_id,
         return 400;
     }
     pthread_mutex_lock(&media_lock);
-    sweep_locked();
+    sweep_pending_locked();
     unsigned total = 0, mine = 0;
     pending_stats_locked(uid, &total, &mine);
     if (total >= GLON_MEDIA_MAX_PENDING ||
@@ -878,38 +889,29 @@ int glon_media_handle_upload(struct mg_connection *conn,
     if (!csrf || !csrf[0])
         return media_send_text(conn, 403, "csrf token required");
 
+    /* Reject ambiguous or impossible framing before claiming the one-time
+     * token.  A client cannot make the host disagree with the proxy about
+     * which length governs the body. */
+    const struct mg_request_info *ri = mg_get_request_info(conn);
+    long long declared = ri ? ri->content_length : -1;
+    const char *te = mg_get_header(conn, "Transfer-Encoding");
+    const char *clh = mg_get_header(conn, "Content-Length");
+    int chunked = te && text_ci_contains(te, "chunked");
+    if (chunked && ((clh && clh[0]) || declared >= 0))
+        return media_send_text(conn, 400, "ambiguous body framing");
+    if (declared == 0)
+        return media_send_text(conn, 400, "empty image upload");
+    if (declared > (long long)GLON_MEDIA_MAX_UPLOAD)
+        return media_send_text(conn, 413, "image too large");
+    if (declared < 0 && !chunked)
+        return media_send_text(conn, 411, "Content-Length required");
+
     char err[128];
     char active[MEDIA_PATH_CAP];
     unsigned long long uid = 0;
     int claim = claim_pending(token, csrf, &uid, active, sizeof active,
                               err, sizeof err);
     if (claim != 0) return media_send_text(conn, claim, err);
-
-    const struct mg_request_info *ri = mg_get_request_info(conn);
-    long long declared = ri ? ri->content_length : -1;
-    const char *te = mg_get_header(conn, "Transfer-Encoding");
-    int chunked = te && text_ci_contains(te, "chunked");
-    if (declared == 0) {
-        pthread_mutex_lock(&media_lock);
-        active_end_locked(uid);
-        pthread_mutex_unlock(&media_lock);
-        (void)media_unlink(active);
-        return media_send_text(conn, 400, "empty image upload");
-    }
-    if (declared > (long long)GLON_MEDIA_MAX_UPLOAD) {
-        pthread_mutex_lock(&media_lock);
-        active_end_locked(uid);
-        pthread_mutex_unlock(&media_lock);
-        (void)media_unlink(active);
-        return media_send_text(conn, 413, "image too large");
-    }
-    if (declared < 0 && !chunked) {
-        pthread_mutex_lock(&media_lock);
-        active_end_locked(uid);
-        pthread_mutex_unlock(&media_lock);
-        (void)media_unlink(active);
-        return media_send_text(conn, 411, "Content-Length required");
-    }
 
     char tmp[MEDIA_PATH_CAP];
     char tmp_name[128];

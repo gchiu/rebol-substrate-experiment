@@ -9,6 +9,8 @@ import pathlib
 import shutil
 import signal
 import socket
+import threading
+import re
 import ssl
 import subprocess
 import tempfile
@@ -139,6 +141,27 @@ def raw_status(request_bytes):
         s.close()
 
 
+def read_response(sock):
+    data = b""
+    while b"\r\n\r\n" not in data:
+        chunk = sock.recv(4096)
+        if not chunk:
+            return 0, b""
+        data += chunk
+    head, rest = data.split(b"\r\n\r\n", 1)
+    status = int(head.split(b" ", 2)[1])
+    length = 0
+    for line in head.split(b"\r\n")[1:]:
+        if line.lower().startswith(b"content-length:"):
+            length = int(line.split(b":", 1)[1].strip())
+    while len(rest) < length:
+        chunk = sock.recv(4096)
+        if not chunk:
+            break
+        rest += chunk
+    return status, rest[:length]
+
+
 def mk_account(name):
     st, _, body = request(
         "POST", "/api/auth/register",
@@ -235,11 +258,14 @@ def main():
     app_path = td / "server.glon"
     app_path.write_text(APP.read_text().replace("gw/port: 8443", "gw/port: 8549"))
     log_path = td / "server.log"
+    access_log = td / "access.log"
     srv = None
     try:
         if not wait_port_free():
             fail("port 8549 is already in use before start")
-        srv = Server(io_root, log_path, ["--http-threads", "2"], app=app_path)
+        srv = Server(io_root, log_path,
+                     ["--http-threads", "2", "--http-log", str(access_log)],
+                     app=app_path)
         cookie_a, csrf_a = mk_account("imgalice")
 
         st, _, body = request("POST", "/api/messages", b"x" * 5000,
@@ -359,6 +385,25 @@ def main():
 
         meta = prepare(cookie_a, csrf_a)
         data = base64.b64decode(FIXTURES["png"][1])
+        ambiguous = (
+            f"PUT {meta['upload']} HTTP/1.1\r\n"
+            f"Host: {HOST}:{PORT}\r\n"
+            f"Content-Length: {len(data)}\r\n"
+            "Content-Type: image/png\r\n"
+            f"X-CSRF-Token: {csrf_a}\r\n"
+            f"Cookie: {cookie_a}\r\n"
+            "Transfer-Encoding: chunked\r\n\r\n").encode()
+        ambiguous += (f"{len(data):x}\r\n").encode() + data + b"\r\n0\r\n\r\n"
+        st = raw_status(ambiguous)
+        if st != 400:
+            fail(f"ambiguous Content-Length/Transfer-Encoding returned {st}")
+        st, _, body = upload(meta["upload"], data, csrf_a, cookie_a)
+        if st != 201:
+            fail(f"ambiguous framing consumed the upload token: {st}")
+        ok("ambiguous body framing is rejected without consuming the token")
+
+        meta = prepare(cookie_a, csrf_a)
+        data = base64.b64decode(FIXTURES["png"][1])
         st, _, body = upload(meta["upload"], data, csrf_a, cookie_a,
                              ctype="image/png", chunked=True)
         if st != 201:
@@ -406,6 +451,35 @@ def main():
                for p in (io_root / "media" / "pending").iterdir()):
             fail("interrupted upload left an active token")
         ok("interrupted upload is cleaned up")
+
+        # Preparing another upload must not disturb an in-progress temporary
+        # file.  Before the W5.4A audit fix, prepare swept media/tmp and broke
+        # concurrent uploads of other users.
+        cookie_x, csrf_x = mk_account("imgdisturb")
+        meta = prepare(cookie_a, csrf_a)
+        hold = ssl._create_unverified_context().wrap_socket(
+            socket.create_connection((HOST, PORT), timeout=20),
+            server_hostname="localhost")
+        hold.sendall((
+            f"PUT {meta['upload']} HTTP/1.1\r\n"
+            f"Host: {HOST}:{PORT}\r\n"
+            f"Content-Length: {len(data)}\r\n"
+            "Content-Type: image/png\r\n"
+            f"X-CSRF-Token: {csrf_a}\r\n"
+            f"Cookie: {cookie_a}\r\n\r\n").encode() + data[:len(data) // 2])
+        time.sleep(0.25)
+        prepare(cookie_x, csrf_x)
+        prepare(cookie_x, csrf_x)
+        hold.sendall(data[len(data) // 2:])
+        st, body = read_response(hold)
+        hold.close()
+        if st != 201:
+            fail(f"prepare disturbed an active upload: {st} {body[:120]!r}")
+        info = json.loads(body)
+        st, _, got = request("GET", info["url"], headers={"Cookie": cookie_a})
+        if st != 200 or got != data:
+            fail("upload interrupted by prepare was not stored correctly")
+        ok("concurrent prepare does not disturb another active upload")
 
         # A second upload for the same user is refused while one is active.
         hold_meta = prepare(cookie_a, csrf_a)
@@ -486,6 +560,13 @@ def main():
             fail("second client could not retrieve the image")
         ok("two clients receive the attachment and its bytes")
 
+        log_text = access_log.read_text()
+        if re.search(r"/api/images/upload/[0-9a-f]{64}", log_text):
+            fail("access log contains a raw upload token")
+        if "/api/images/upload/<redacted>" not in log_text:
+            fail("access log does not show the redacted upload route")
+        ok("access log redacts one-time upload tokens")
+
         st, _, body = request("PUT", "/api/messages", b"x" * 5000,
                               {"Content-Type": "application/json"})
         if st != 413:
@@ -496,7 +577,9 @@ def main():
         old_pending.write_text("csrf\n1\n1\n")
         os.utime(old_pending, (time.time() - 700, time.time() - 700))
         srv.stop()
-        srv = Server(io_root, log_path, ["--http-threads", "2"], app=app_path)
+        srv = Server(io_root, log_path,
+                     ["--http-threads", "2", "--http-log", str(access_log)],
+                     app=app_path)
         if old_pending.exists():
             fail("stale pending token was not swept at startup")
         st, _, body = request(
@@ -530,17 +613,32 @@ def main():
     srv = None
     try:
         srv = Server(io_root, td / "server.log",
-                     ["--media-quota", "100"], app=app_path)
-        cookie, csrf = mk_account("imgquota")
-        meta = prepare(cookie, csrf)
-        data = base64.b64decode(FIXTURES["jpeg"][1])
-        st, _, body = upload(meta["upload"], data, csrf, cookie,
-                             ctype="image/jpeg")
-        if st != 507:
-            fail(f"quota-exceeding upload returned {st}: {body[:120]!r}")
+                     ["--http-threads", "4", "--media-quota", "100"],
+                     app=app_path)
+        qa = mk_account("imgquota1")
+        qb = mk_account("imgquota2")
+        ma = prepare(*qa)
+        mb = prepare(*qb)
+        data = base64.b64decode(FIXTURES["png"][1])
+        results = {}
+
+        def quota_upload(key, meta, acct):
+            st, _, _ = upload(meta["upload"], data, acct[1], acct[0])
+            results[key] = st
+
+        ta = threading.Thread(target=quota_upload, args=("a", ma, qa))
+        tb = threading.Thread(target=quota_upload, args=("b", mb, qb))
+        ta.start()
+        tb.start()
+        ta.join()
+        tb.join()
+        if sorted(results.values()) != [201, 507]:
+            fail(f"concurrent quota result was {results}, expected one 201/one 507")
         if files_in(io_root / "media" / "tmp"):
             fail("quota rejection left a temporary file")
-        ok("disk quota rejects an upload without leaving temporary files")
+        if len(files_in(io_root / "media")) != 2:
+            fail("concurrent quota commit produced unexpected media files")
+        ok("concurrent users cannot overcommit the disk quota")
     finally:
         if srv is not None:
             srv.stop()
