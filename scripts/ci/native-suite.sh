@@ -115,6 +115,9 @@ run_step core make test
 run_step arch-build make arch-check
 run_step arch-run ./arch-check
 run_step json make json-test
+# GLON-C3-3: the J2 json.glon against its J1 and J2 reference suites
+run_step json-j1 make json-j1-test
+run_step json-j2 make json-j2-test
 run_step iterators make iterators-test
 run_step m1-large make m1-large-test MEM_PROFILE=large
 

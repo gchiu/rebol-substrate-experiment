@@ -1244,6 +1244,22 @@ json-test:
 	printf '%s\n' "$$out" | grep -v '^#\[func\]$$'; exit $$status
 .PHONY: json-test
 
+# GLON-C3-3: JSON J1/J2 (from W5.1 0af12b2, unchanged): the J2 json.glon
+# (bounded-stack containers, Unicode/UTF-8 validation, exact numbers) against
+# its J1 and J2 reference suites.  json-j2-g3h-test (task-mode HTTP) arrives
+# with the HTTP bridge (C3-4).
+json-j1-test:
+	$(MAKE) --no-print-directory glon MODULES= MEM_PROFILE=large
+	@out=$$(./glon glon-lib/strings-ext.glon modules/json.glon tests/json-j1/reference.glon tests/json-j1/tests.glon); status=$$?; \
+	printf '%s\n' "$$out" | grep -v '^#\[func\]$$'; exit $$status
+.PHONY: json-j1-test
+
+json-j2-test:
+	$(MAKE) --no-print-directory glon MODULES= MEM_PROFILE=large
+	@out=$$(./glon glon-lib/strings-ext.glon modules/json.glon tests/json-j2/reference.glon tests/json-j2/tests.glon); status=$$?; \
+	printf '%s\n' "$$out" | grep -v '^#\[func\]$$'; exit $$status
+.PHONY: json-j2-test
+
 # ---- Cross-platform CI probes (host portability, no language change) -------
 # arch-check prints the cell width, alignment, pointer width and the exact
 # boundary constants used by the frozen 64K map; the CI matrix requires a
