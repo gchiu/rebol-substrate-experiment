@@ -66,9 +66,11 @@ Caddy changes:
 ## Deployment changes — not applied
 
 Only the Glon application source and browser asset change; no C runtime, S1,
-memory profile, schema or Caddy change is required. The current branch files
-also contain the pending initial-load correction `349d804`, so deploying them
-applies both changes. After approval, as root:
+memory profile, schema or Caddy change is required. The live installed
+`server.glon` hash and public browser asset hash match `349d804` (verified
+2026-11-28T05:37Z), so the initial-load correction is already live. The current
+branch files add the timestamp correction on top of `349d804`. After approval,
+as root:
 
 ```sh
 set -euo pipefail
