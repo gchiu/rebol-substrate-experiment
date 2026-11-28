@@ -58,4 +58,12 @@ int glon_media_serve(struct mg_connection *conn, const char *id);
 /* Strict 32-lowercase-hex attachment id. */
 int glon_media_valid_id(const char *id);
 
+/* Validate and atomically store host-fetched image bytes using the same
+ * W5.4A validation, quota and media layout as uploads.  Returns 0 and a
+ * 32-hex id/content type, or -1 with an error.  Used by the preview host. */
+int glon_media_store_bytes(const unsigned char *data, size_t len,
+                           char *id_out, size_t id_cap,
+                           char *ctype_out, size_t ctype_cap,
+                           char *err, size_t errcap);
+
 #endif /* GLON_MEDIA_H */

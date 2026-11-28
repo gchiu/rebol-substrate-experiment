@@ -410,15 +410,16 @@ GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/strings.glon $(GLON_LIB
 #   MODULES=sec         optional OpenSSL-backed security primitives + sec.glon
 #   MODULES=sqlite      optional SQLite database/statement vocabulary
 #   MODULES=task        cooperative multitasking (task.glon) + host task pump
-#   MODULES=file,http,sec,sqlite,task   additive selection
+#   MODULES=preview     bounded webpage metadata/OG-image fetch (http+file)
+#   MODULES=file,http,sec,sqlite,task,preview   additive selection
 #
 # Unknown names fail at build time.  Modules are additive: a minimal build
 # never compiles or links any module object, source or Glon library.
 comma := ,
 GLON_MODULE_LIST := $(subst $(comma), ,$(strip $(MODULES)))
-GLON_MODULE_UNKNOWN := $(filter-out file http sec sqlite task,$(GLON_MODULE_LIST))
+GLON_MODULE_UNKNOWN := $(filter-out file http sec sqlite task preview,$(GLON_MODULE_LIST))
 ifneq ($(strip $(GLON_MODULE_UNKNOWN)),)
-  $(error unknown MODULES='$(MODULES)'; supported values: file, http, sec, sqlite, task and combinations)
+  $(error unknown MODULES='$(MODULES)'; supported values: file, http, sec, sqlite, task, preview and combinations)
 endif
 
 GLON_MODULE_SRCS :=
@@ -445,6 +446,10 @@ endif
 # point at an unpacked development package without editing the Makefile.
 OPENSSL_CFLAGS ?=
 OPENSSL_LIBS ?= -lssl -lcrypto
+# Optional preview module.  libcurl4-openssl-dev provides the headers and the
+# linker name; packed development files can be supplied with CURL_CFLAGS.
+CURL_CFLAGS ?=
+CURL_LIBS ?= -lcurl
 
 # SQLite is linked from the standard library; use SQLITE_CFLAGS/SQLITE_LIBS
 # when the development headers/library are not in the default toolchain path.
@@ -498,6 +503,18 @@ ifneq ($(filter http,$(GLON_MODULE_LIST)),)
   ifeq ($(OS),Windows_NT)
     GLON_MODULE_LDLIBS += -lws2_32
   endif
+endif
+
+ifneq ($(filter preview,$(GLON_MODULE_LIST)),)
+  ifeq ($(filter http,$(GLON_MODULE_LIST)),)
+    $(error MODULES=preview requires http)
+  endif
+  ifeq ($(filter file,$(GLON_MODULE_LIST)),)
+    $(error MODULES=preview requires file)
+  endif
+  GLON_MODULE_SRCS += glon_preview.c
+  GLON_MODULE_CFLAGS += -DGLON_MODULE_PREVIEW $(OPENSSL_CFLAGS) $(CURL_CFLAGS)
+  GLON_MODULE_LDLIBS += $(OPENSSL_LIBS) $(CURL_LIBS)
 endif
 
 GLON_TARGET_LIBS = $(GLON_LIBS) $(GLON_MODULE_LIBS)
@@ -1170,6 +1187,15 @@ w5.4-media-test:
 
 w5.4-test: w5.4-host-limit-test w5.4-media-test
 .PHONY: w5.4-test
+
+w5.4b-preview-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec,task,preview MEM_PROFILE=server-https
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.4/preview.py
+.PHONY: w5.4b-preview-test
+
+w5.4b-test: w5.4-test w5.4b-preview-test
+.PHONY: w5.4b-test
 
 # ---- JSON vocabulary tests (ordinary Glon; no OpenSSL) ---------------------
 # The general JSON module and its full focused suite exceed the constrained

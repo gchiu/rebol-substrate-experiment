@@ -1072,6 +1072,111 @@ int glon_media_handle_upload(struct mg_connection *conn,
     return media_send_json(conn, 201, body);
 }
 
+/* Store host-fetched bytes through the same validation/quota path as uploads.
+ * This is used by the optional preview service for Open Graph images. */
+int glon_media_store_bytes(const unsigned char *data, size_t len,
+                           char *id_out, size_t id_cap,
+                           char *ctype_out, size_t ctype_cap,
+                           char *err, size_t errcap) {
+    if (!media_ready) {
+        snprintf(err, errcap, "media service unavailable");
+        return -1;
+    }
+    if (!data || len == 0 || len > GLON_MEDIA_MAX_UPLOAD) {
+        snprintf(err, errcap, "invalid image size");
+        return -1;
+    }
+    unsigned char raw[16];
+    if (RAND_bytes(raw, sizeof raw) != 1) {
+        snprintf(err, errcap, "cannot generate temporary media id");
+        return -1;
+    }
+    static const char hex[] = "0123456789abcdef";
+    char temp_name[64];
+    for (unsigned i = 0; i < sizeof raw; i++) {
+        temp_name[i * 2] = hex[raw[i] >> 4];
+        temp_name[i * 2 + 1] = hex[raw[i] & 15];
+    }
+    temp_name[32] = 0;
+    char tmp[MEDIA_PATH_CAP];
+    char tmp_name[128];
+    snprintf(tmp_name, sizeof tmp_name, "%s.part", temp_name);
+    if (media_join(tmp, sizeof tmp, "tmp", tmp_name) != 0) {
+        snprintf(err, errcap, "media path too long");
+        return -1;
+    }
+    int fd = media_open_excl(tmp);
+    if (fd < 0) {
+        snprintf(err, errcap, "cannot create preview image");
+        return -1;
+    }
+    int wr = write_all_fd(fd, data, len);
+    int cl = media_close(fd);
+    if (wr != 0 || cl != 0) {
+        (void)media_unlink(tmp);
+        snprintf(err, errcap, "cannot write preview image");
+        return -1;
+    }
+
+    const char *ctype = NULL;
+    unsigned iw = 0, ih = 0;
+    if (!validate_image_file(tmp, &ctype, &iw, &ih)) {
+        (void)media_unlink(tmp);
+        snprintf(err, errcap, "unsupported image");
+        return -1;
+    }
+
+    char id[33];
+    char final[MEDIA_PATH_CAP];
+    char meta[MEDIA_PATH_CAP];
+    char meta_tmp[MEDIA_PATH_CAP];
+    snprintf(id, sizeof id, "%s", temp_name);
+    if (media_path(final, sizeof final, id) != 0 ||
+        snprintf(meta, sizeof meta, "%s.meta", final) >= (int)sizeof meta ||
+        snprintf(meta_tmp, sizeof meta_tmp, "%s.tmp", meta) >=
+            (int)sizeof meta_tmp) {
+        (void)media_unlink(tmp);
+        snprintf(err, errcap, "media path too long");
+        return -1;
+    }
+    char meta_data[160];
+    int meta_len = snprintf(meta_data, sizeof meta_data, "%s\n%u\n%u\n%llu\n",
+                            ctype, iw, ih, (unsigned long long)len);
+    if (meta_len <= 0 || (size_t)meta_len >= sizeof meta_data) {
+        (void)media_unlink(tmp);
+        snprintf(err, errcap, "metadata too long");
+        return -1;
+    }
+
+    int ok = 0;
+    pthread_mutex_lock(&media_lock);
+    unsigned long long add = (unsigned long long)len + (unsigned long long)meta_len;
+    if (media_used + add <= media_quota) {
+        (void)media_unlink(meta_tmp);
+        int mfd = media_open_excl(meta_tmp);
+        ok = mfd >= 0 &&
+             write_all_fd(mfd, (const unsigned char *)meta_data,
+                          (size_t)meta_len) == 0 &&
+             media_close(mfd) == 0;
+        if (ok && media_rename(tmp, final) != 0) ok = 0;
+        if (ok && media_rename(meta_tmp, meta) != 0) {
+            (void)media_unlink(final);
+            ok = 0;
+        }
+        if (ok) media_used += add;
+    }
+    pthread_mutex_unlock(&media_lock);
+    if (!ok) {
+        (void)media_unlink(tmp);
+        (void)media_unlink(meta_tmp);
+        snprintf(err, errcap, "image storage quota or commit failed");
+        return -1;
+    }
+    if (id_out && id_cap) snprintf(id_out, id_cap, "%s", id);
+    if (ctype_out && ctype_cap) snprintf(ctype_out, ctype_cap, "%s", ctype);
+    return 0;
+}
+
 /* ---- streaming download -------------------------------------------------- */
 
 int glon_media_serve(struct mg_connection *conn, const char *id) {

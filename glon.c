@@ -444,6 +444,8 @@ static int parse_module_options(int argc, char **argv, int *first_file,
         } else if (!strcmp(a, "--http-log-backups")) {
             unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v)) return -1;
             o->http.log_backups = v;
+        } else if (!strcmp(a, "--preview-test-allow-loopback")) {
+            o->http.preview_allow_loopback = 1;
         } else if (!strcmp(a, "--media-quota")) {
             if (++i >= argc || !argv[i][0]) return -1;
             char *end = NULL;

@@ -80,6 +80,7 @@ typedef struct {
      * unchanged. */
     char media_root[4096];
     unsigned long long media_quota_bytes;
+    int preview_allow_loopback;   /* test-only; never set in production */
 } glon_http_config;
 
 void glon_http_config_default(glon_http_config *cfg);

@@ -479,12 +479,12 @@ gw/auth-check-sid: func [request action sid] [
                                 func [x] [ gw/auth-fail request action ]
                                 func [e] [ gw/auth-fail request action ]
                         ] [
+                            ucopy: reduce [ block-at row 0 block-at row 1 block-at row 2 block-at row 3 block-at row 4 block-at row 5 block-at row 6 ]
                             either = action 1 [
                                 sqlite/finalize st
-                                    func [x] [ gw/get-messages request ]
+                                    func [x] [ gw/get-messages-or-preview request ucopy ]
                                     func [e] [ gw/auth-error request 500 "session lookup failed" ]
                             ] [
-                                ucopy: reduce [ block-at row 0 block-at row 1 block-at row 2 block-at row 3 block-at row 4 block-at row 5 block-at row 6 ]
                                 sqlite/finalize st
                                     func [x] [
                                         either either = action 2 [ 1 ] [ = action 5 ] [
@@ -519,12 +519,12 @@ gw/auth-check-token: func [request action token] [
                                 ] [
                                     sid: block-at row 6
                                     gw/auth-cache: gw/auth-cache-put gw/auth-cache token sid
+                                    ucopy: reduce [ block-at row 0 block-at row 1 block-at row 2 block-at row 3 block-at row 4 block-at row 5 block-at row 6 ]
                                     either = action 1 [
                                         sqlite/finalize st
-                                            func [x] [ gw/get-messages request ]
+                                            func [x] [ gw/get-messages-or-preview request ucopy ]
                                             func [e] [ gw/auth-error request 500 "session lookup failed" ]
                                     ] [
-                                        ucopy: reduce [ block-at row 0 block-at row 1 block-at row 2 block-at row 3 block-at row 4 block-at row 5 block-at row 6 ]
                                         sqlite/finalize st
                                             func [x] [
                                                 either either = action 2 [ 1 ] [ = action 5 ] [
@@ -1002,6 +1002,8 @@ gw/get-messages: none
 gw/post-message: none
 gw/image-prepare: none
 gw/image-serve: none
+gw/preview-handle: none
+gw/get-messages-or-preview: none
 gw/users-db: none
 handle: none
 
@@ -1073,13 +1075,48 @@ app/install: func [] [
                     ] [ 0 ]
                 ] [ 0 ]
             ]
-            gw/message-json: func [id text author uid created image] [
+            gw/preview-store: func [v] [
+                either json/object? v [
+                    url: json/object-get v "url"
+                    host: json/object-get v "host"
+                    title: json/object-get v "title"
+                    desc: json/object-get v "description"
+                    image: json/object-get v "image"
+                    title: either json/string? title [ title ] [ "" ]
+                    desc: either json/string? desc [ desc ] [ "" ]
+                    either either json/string? url [
+                        either <= s/length url 2048 [
+                            either either wp/ci-prefix? url "http://" [ 1 ] [
+                                wp/ci-prefix? url "https://"
+                            ] [ 1 ] [ 0 ]
+                        ] [ 0 ]
+                    ] [ 0 ] [
+                        either either json/string? host [ <= s/length host 255 ] [ 0 ] [
+                            either either <= s/length title 512 [ <= s/length desc 1024 ] [ 0 ] [
+                                image: either json/null? image [ none ] [
+                                    either json/string? image [
+                                        either gw/image-id? image [ image ] [ none ]
+                                    ] [ none ]
+                                ]
+                                json/object gw/jpair "url" url
+                                    gw/jpair "host" host
+                                    gw/jpair "title" title
+                                    gw/jpair "description" desc
+                                    gw/jpair "image" either = image none [ json/null ] [ image ]
+                                    none
+                            ] [ none ]
+                        ] [ none ]
+                    ] [ none ]
+                ] [ none ]
+            ]
+            gw/message-json: func [id text author uid created image preview] [
                 escaped: wp/escape-html text
                 html: s/+ "<p>" s/+ escaped "</p>"
                 json/object gw/jpair "id" id gw/jpair "author" author
                     gw/jpair "text" text gw/jpair "created_at" created
                     gw/jpair "group" gw/group gw/jpair "user_id" uid
-                    gw/jpair "legacy" json/true gw/jpair "preview" json/null
+                    gw/jpair "legacy" json/true
+                    gw/jpair "preview" either = preview none [ json/null ] [ preview ]
                     gw/jpair "preview_pending" json/false gw/jpair "youtube" json/null
                     gw/jpair "image" either = image none [ json/null ] [
                         json/object gw/jpair "id" image
@@ -1114,7 +1151,18 @@ app/install: func [] [
                     ] [ gw/error request 404 "not found" ]
                 ] [ gw/error request 404 "not found" ]
             ]
+            gw/preview-handle: func [request urow] [
+                http/respond-with request 200 "application/json; charset=utf-8"
+                    reduce [ "X-Glon-Preview" "1"
+                             "X-Glon-Media-User" s/from-int block-at urow 0 ]
+                    ""
+            ]
 
+                gw/get-messages-or-preview: func [request urow] [
+                    either str-eq http/path request "/api/preview" [
+                        gw/preview-handle request urow
+                    ] [ gw/get-messages request ]
+                ]
                 gw/get-messages: func [request] [
                     query: http/query request
                     group: gw/param query "group" gw/group
@@ -1186,6 +1234,7 @@ app/install: func [] [
                             text: json/object-get obj "text"
                             group: json/object-get obj "group"
                             image: json/object-get obj "image"
+                            preview: gw/preview-store json/object-get obj "preview"
                             text: either json/string? text [ text ] [
                                 either = text none [ "" ] [
                                     raise create-sin 'app 400 "text required"
@@ -1203,8 +1252,10 @@ app/install: func [] [
                                     raise create-sin 'app 400 "text too long"
                                 ] [
                                     either either = image none [ gw/blank? text 0 ] [ 0 ] [
-                                        raise create-sin 'app 400 "text or image required"
-                                    ] [ reduce [ text image ] ]
+                                        either = preview none [
+                                            raise create-sin 'app 400 "text or image required"
+                                        ] [ reduce [ text image preview ] ]
+                                    ] [ reduce [ text image preview ] ]
                                 ]
                             ] [ raise create-sin 'app 400 "unknown group" ]
                         ] [ raise create-sin 'app 400 "invalid json" ]
@@ -1214,10 +1265,11 @@ app/install: func [] [
                     ] [
                         text: block-at result 0
                         image: block-at result 1
+                        preview: block-at result 2
                         sec/time
                             func [now] [
                                 id: gw/next-id
-                                msg: gw/message-json id text author uid gw/iso-time now image
+                                msg: gw/message-json id text author uid gw/iso-time now image preview
                                 msg-json: json/encode msg
                                 line: s/+ msg-json mk-string reduce [ 10 ]
                                 either > + gw/store-bytes s/length line gw/max-store [
@@ -1451,6 +1503,9 @@ app/install: func [] [
                     either wp/match-at? path 0 "/media/" [
                         either str-eq method "GET" [ gw/auth-check request 6 ] [ gw/error request 405 "method not allowed" ]
                     ] [
+                    either str-eq path "/api/preview" [
+                        either str-eq method "POST" [ gw/auth-check request 1 ] [ gw/error request 405 "method not allowed" ]
+                    ] [
                     either str-eq path "/api/images/prepare" [
                         either str-eq method "POST" [ gw/auth-check request 5 ] [ gw/error request 405 "method not allowed" ]
                     ] [
@@ -1494,6 +1549,7 @@ app/install: func [] [
                                 ]
                             ]
                         ]
+                    ]
                     ]
                     ]
                     ]

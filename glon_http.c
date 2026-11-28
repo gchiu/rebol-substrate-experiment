@@ -13,6 +13,9 @@
 #define _GNU_SOURCE
 #include "glon_http.h"
 #include "glon_media.h"
+#ifdef GLON_MODULE_PREVIEW
+#include "glon_preview.h"
+#endif
 #include "r0_s1.h"
 #include "m1_layout.h"
 
@@ -613,7 +616,8 @@ static int http_header_managed(const char *name) {
         || strcasecmp(name, "X-Glon-Media") == 0
         || strcasecmp(name, "X-Glon-Media-Prepare") == 0
         || strcasecmp(name, "X-Glon-Media-User") == 0
-        || strcasecmp(name, "X-Glon-Media-CSRF") == 0;
+        || strcasecmp(name, "X-Glon-Media-CSRF") == 0
+        || strcasecmp(name, "X-Glon-Preview") == 0;
 }
 
 static const char *http_response_header(const http_response *r,
@@ -645,6 +649,35 @@ static int http_send_response(struct mg_connection *conn,
     const char *media = http_response_header(r, "X-Glon-Media");
     if (media && r->status == 200)
         return glon_media_serve(conn, media);
+#ifdef GLON_MODULE_PREVIEW
+    const char *prev = http_response_header(r, "X-Glon-Preview");
+    if (prev && r->status == 200) {
+        const char *uid = http_response_header(r, "X-Glon-Media-User");
+        const struct mg_request_info *ri = mg_get_request_info(conn);
+        char url[GLON_PREVIEW_MAX_URL + 1];
+        int ulen = -1;
+        if (ri && ri->query_string)
+            ulen = mg_get_var(ri->query_string, strlen(ri->query_string),
+                              "url", url, sizeof url);
+        if (ulen < 0 || !uid || !uid[0])
+            return http_send_text(conn, 400, "application/json; charset=utf-8",
+                                  "{\"ok\":false,\"error\":\"url required\"}");
+        int pst = 0;
+        char pbody[8192];
+        char perr[128];
+        (void)glon_preview_fetch(url, uid, &pst, pbody, sizeof pbody,
+                                 perr, sizeof perr);
+        http_response pr;
+        memset(&pr, 0, sizeof pr);
+        pr.status = pst ? pst : 502;
+        snprintf(pr.ctype, sizeof pr.ctype, "application/json; charset=utf-8");
+        size_t plen = strlen(pbody);
+        if (plen > sizeof pr.body) plen = sizeof pr.body;
+        memcpy(pr.body, pbody, plen);
+        pr.body_len = plen;
+        return http_send_response(conn, &pr);
+    }
+#endif
     char len[32];
     snprintf(len, sizeof len, "%lu", (unsigned long)r->body_len);
     if (mg_response_header_start(conn, r->status) < 0) return -1;
@@ -1323,6 +1356,12 @@ int glon_http_run(const glon_http_config *cfg, int report,
                                                : GLON_MEDIA_DEFAULT_QUOTA,
                         err, errcap) != 0)
         return -1;
+#ifdef GLON_MODULE_PREVIEW
+    if (cfg->media_root[0] &&
+        glon_preview_init(cfg->media_root, cfg->preview_allow_loopback,
+                          err, errcap) != 0)
+        return -1;
+#endif
 
     memset(&http, 0, sizeof http);
     http.cfg = *cfg;
@@ -1478,6 +1517,9 @@ int glon_http_run(const glon_http_config *cfg, int report,
                 r0_s1_heap_high(), r0_s1_gc_free_cells());
     }
 
+#ifdef GLON_MODULE_PREVIEW
+    glon_preview_shutdown();
+#endif
     glon_media_shutdown();
     snprintf(err, errcap, "stopped");
     return http.fatal ? -1 : 0;
