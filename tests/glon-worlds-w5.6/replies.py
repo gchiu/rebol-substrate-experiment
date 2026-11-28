@@ -12,6 +12,7 @@ import socket
 import ssl
 import subprocess
 import tempfile
+import threading
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -139,6 +140,11 @@ def main():
     app = APP.read_text().replace("gw/port: 8443", "gw/port: %d" % PORT)
     app_path = td / "server.glon"
     app_path.write_text(app)
+    # A pre-W5.6 record with no reply/image/preview fields must keep working.
+    (io_root / "messages.ndjson").write_text(json.dumps({
+        "id": 1, "author": "legacy", "text": "legacy **text**",
+        "created_at": "2026-01-01T00:00:00Z", "group": "general",
+        "user_id": 0, "legacy": True}) + "\n")
     log = td / "server.log"
     srv = Server(io_root, log, app_path)
     try:
@@ -182,6 +188,31 @@ def main():
         if st != 201 or len(rl["reply"]["text"]) > 120:
             fail(f"excerpt not bounded: {rl and rl.get('reply')}")
         ok("excerpt length is bounded")
+
+        st, accented = send(a_cookie, a_csrf, "\u00e9" * 100)
+        st, ar = send(a_cookie, a_csrf, "accent", reply_to=accented["id"])
+        if st != 201 or ar["reply"]["text"] != "\u00e9" * 60:
+            fail("2-byte UTF-8 excerpt is not cut on a character boundary")
+        st, emoji = send(a_cookie, a_csrf, "\U0001F600" * 40)
+        st, er = send(a_cookie, a_csrf, "emoji", reply_to=emoji["id"])
+        if st != 201 or er["reply"]["text"] != "\U0001F600" * 30:
+            fail("4-byte UTF-8 excerpt is not cut on a character boundary")
+        ok("UTF-8 excerpts are cut on character boundaries")
+
+        st, _, body = request("GET", "/api/messages?id=1",
+                              headers={"Cookie": a_cookie})
+        if st != 200 or json.loads(body).get("author") != "legacy":
+            fail("legacy record without reply fields is not readable")
+        st, lr = send(b_cookie, b_csrf, "legacy reply", reply_to=1)
+        if st != 201 or lr["reply"]["author"] != "legacy" or \
+                lr["reply"]["text"] != "legacy **text**":
+            fail(f"reply to a legacy record failed: {st} {lr}")
+        ok("pre-W5.6 records remain readable and replyable")
+
+        st, cross = send(b_cookie, b_csrf, "cross-user", reply_to=m1["id"])
+        if st != 201 or cross["reply"]["author"] != "alice":
+            fail("a second user cannot reply across users in the same group")
+        ok("replies work across users in the same group")
 
         # Push the first message out of the newest nine-message page.
         for i in range(10):
@@ -257,6 +288,29 @@ def main():
         if st != 404:
             fail("nonexistent id lookup was not 404")
         ok("quoted text is inert, reply objects are flat and lookup is guarded")
+
+        results = []
+        def racer(cookie, csrf, label):
+            stx, data = send(cookie, csrf, "race " + label, reply_to=m1["id"])
+            results.append((stx, data))
+        ts = [threading.Thread(target=racer, args=(a_cookie, a_csrf, "a")),
+              threading.Thread(target=racer, args=(b_cookie, b_csrf, "b"))]
+        for t in ts: t.start()
+        for t in ts: t.join()
+        statuses = [stx for stx, _ in results]
+        if any(stx not in (201, 503) for stx in statuses):
+            fail(f"concurrent replies returned unexpected statuses: {statuses}")
+        okids = [d["id"] for stx, d in results if stx == 201]
+        if len(okids) < 1 or len(okids) != len(set(okids)):
+            fail(f"concurrent replies duplicated ids: {okids}")
+        for stx, d in results:
+            if stx == 201 and (not d.get("reply") or d["reply"]["id"] != m1["id"]):
+                fail("concurrent reply lost its snapshot")
+        st, latest2 = history(a_cookie, "latest=9")
+        if [m["id"] for m in latest2["messages"]] != sorted(
+                m["id"] for m in latest2["messages"]):
+            fail("store ordering broke after concurrent replies")
+        ok("concurrent replies are serialised without id duplication")
 
         # 4 KiB JSON limit remains host-level.
         st, _ = send(a_cookie, a_csrf, "x" * 5000)

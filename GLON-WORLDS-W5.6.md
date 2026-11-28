@@ -94,6 +94,40 @@ path). A helper function that returned a closure over its own parameters caused
 a machine-level fail-stop (data-stack exhaustion) because the callback outlived
 the helper activation; the inline form is verified by the tests.
 
+## UTF-8 excerpt boundary (pre-deployment fix)
+
+The first implementation cut the excerpt by inspecting the byte *before* the
+limit, which incorrectly discarded complete multi-byte characters (a 120-byte
+cut of `é` repetitions produced 59 characters instead of 60, and could walk
+back further). The corrected rule checks the byte *at* the limit: if it is a
+continuation byte the cut is inside a sequence, so the text is returned up to
+that sequence's leading byte; otherwise the cut is valid. Tests cover 2-byte
+(`é`) and 4-byte (`😀`) characters.
+
+## Async callback investigation
+
+The earlier helper form (`gw/find-message` wrapping `gw/scan-store` and calling
+the caller's callback from a closure over the helper's parameters) halted the
+machine with data-stack exhaustion during development. Investigation:
+
+- Inline callbacks in the request handler (`gw/get-one`, send path) work and are
+  what W5.6 ships.
+- Minimal reproductions were attempted with one-, two- and five-layer helper
+  chains over async `io/open`/`io/read`/`io/close`, including callbacks that
+  capture a returned helper's parameter and a parameter named `success` that
+  shadows the callee's own parameter. All completed correctly and returned the
+  file content.
+- The failure therefore requires more than a captured activation or a shadowed
+  name; it was only observed with the scanner helper around the app's global
+  scan state. No standalone reproduction was obtained.
+
+Classification: **application misuse** is the working assumption — the
+supported pattern is to keep the async continuation inline in the handler that
+owns the request activation, as documented by the escape law. However, the
+runtime did **not** diagnose the helper shape as `SIN! 'escape`; it halted
+instead, which is a **diagnostic gap** worth a runtime investigation outside
+this milestone. No runtime, frozen S1 or Core C3 changes are made here.
+
 ## Tests
 
 `make w5.6-test` (`tests/glon-worlds-w5.6/replies.py`) uses a temporary database
@@ -101,7 +135,11 @@ and port 8574:
 
 - replies to ordinary Markdown text, a long message, an image-only message and
   a preview-only message, with snapshot checks;
-- excerpt bound (≤120 bytes) and author snapshot;
+- excerpt bound (≤120 bytes), UTF-8 character boundaries for 2- and 4-byte
+  characters, and author snapshot;
+- pre-W5.6 records without reply fields remain readable and replyable;
+- cross-user replies within the group and concurrent reply sends (unique ids,
+  201 or 503, ordered store);
 - replying to a message pushed outside the newest nine-message page, plus
   single-message lookup;
 - persistence across a real restart;

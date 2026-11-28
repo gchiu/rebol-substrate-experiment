@@ -259,14 +259,22 @@ gw/scan-store: func [mode path group after limit success failure] [
 ]
 
 ;; W5.6: excerpt cut that never splits a UTF-8 sequence.
-gw/excerpt-cut: func [s n] [
+;; A cut at n is valid unless byte n is a continuation byte; in that case the
+;; sequence started before n, so return the text up to its leading byte.
+gw/excerpt-lead: func [s n] [
     either <= n 0 [ "" ] [
         b: s/at s - n 1
         either either >= b 128 [ < b 192 ] [ 0 ] [
-            gw/excerpt-cut s - n 1
-        ] [
-            either >= b 192 [ gw/excerpt-cut s - n 1 ] [ s/span s 0 n ]
-        ]
+            gw/excerpt-lead s - n 1
+        ] [ s/span s 0 - n 1 ]
+    ]
+]
+gw/excerpt-cut: func [s n] [
+    either >= n s/length s [ s ] [
+        b: s/at s n
+        either either >= b 128 [ < b 192 ] [ 0 ] [
+            gw/excerpt-lead s n
+        ] [ s/span s 0 n ]
     ]
 ]
 gw/excerpt: func [s max] [
