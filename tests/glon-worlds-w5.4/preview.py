@@ -51,11 +51,18 @@ class Fixture(http.server.BaseHTTPRequestHandler):
             self.end_headers()
         elif self.path == "/img.png":
             self.reply(200, "image/png", PNG)
+        elif self.path == "/concurrent":
+            self.reply(200, "text/html; charset=utf-8", PAGE)
+        elif self.path == "/long":
+            body = (b"<html><head><title>" + b"T" * 900 +
+                    b"</title><meta name=\"description\" content=\"" +
+                    b"D" * 3000 + b"\"></head></html>")
+            self.reply(200, "text/html; charset=utf-8", body)
         elif self.path == "/missing":
             self.reply(200, "text/html; charset=utf-8", b"<html></html>")
         elif self.path == "/malformed":
             self.reply(200, "text/html; charset=utf-8", b"<html><title>unterminated")
-        elif self.path == "/slow":
+        elif self.path.startswith("/slow"):
             time.sleep(7)
             self.reply(200, "text/html; charset=utf-8", PAGE)
         else:
@@ -207,6 +214,20 @@ def main():
             fail("preview image is not retrievable")
         ok("metadata, hostname and Open Graph image are fetched and stored")
 
+        st, long_meta = preview(link("/long"), cookie)
+        if st != 200 or long_meta["title"].__len__() > 200 or \
+                long_meta["description"].__len__() > 400:
+            fail("oversized metadata was not bounded")
+        payload = {"text": "long metadata", "group": "general",
+                   "csrf": csrf, "preview": long_meta}
+        st, _, body = request(
+            "POST", "/api/messages", json.dumps(payload),
+            {"Content-Type": "application/json", "X-CSRF-Token": csrf,
+             "Cookie": cookie})
+        if st != 201:
+            fail(f"bounded preview broke message size: {st} {body[:120]!r}")
+        ok("oversized metadata is bounded and keeps messages under 4 KiB")
+
         first = counts.get("/page", 0)
         st, cached = preview(link("/page"), cookie)
         if st != 200 or cached["title"] != "Fixture Title":
@@ -249,6 +270,51 @@ def main():
         if st != 401:
             fail(f"unauthenticated preview returned {st}")
         ok("preview generation requires an authenticated session")
+
+        # Two slow previews may occupy the bounded preview slots, but must not
+        # block ordinary messaging traffic on the configured worker pool.
+        slow_cookie_a, _ = account("slowpreviewa")
+        slow_cookie_b, _ = account("slowpreviewb")
+        slow_results = {}
+
+        def slow_preview(key, slow_cookie):
+            st, data = preview(link("/slow") + "?n=" + key, slow_cookie)
+            slow_results[key] = st
+
+        ta = threading.Thread(target=slow_preview, args=("a", slow_cookie_a))
+        tb = threading.Thread(target=slow_preview, args=("b", slow_cookie_b))
+        ta.start()
+        tb.start()
+        time.sleep(0.25)
+        started = time.time()
+        st, _, _ = request("GET", "/api/groups", headers={"Cookie": cookie})
+        elapsed = time.time() - started
+        if st != 200 or elapsed > 2.0:
+            fail(f"slow preview blocked ordinary request: {st} {elapsed:.2f}s")
+        ta.join()
+        tb.join()
+        if any(st not in (200, 502) for st in slow_results.values()):
+            fail(f"slow preview requests did not complete cleanly: {slow_results}")
+        ok("slow previews are bounded and do not block unrelated traffic")
+
+        c1, _ = account("concurrenta")
+        c2, _ = account("concurrentb")
+        concurrent_results = {}
+
+        def concurrent_preview(key, account_cookie):
+            st, data = preview(link("/concurrent"), account_cookie)
+            concurrent_results[key] = (st, data)
+
+        ta = threading.Thread(target=concurrent_preview, args=("a", c1))
+        tb = threading.Thread(target=concurrent_preview, args=("b", c2))
+        ta.start()
+        tb.start()
+        ta.join()
+        tb.join()
+        if any(st != 200 or not data or data.get("title") != "Fixture Title"
+               for st, data in concurrent_results.values()):
+            fail(f"concurrent cache miss failed: {concurrent_results}")
+        ok("concurrent requests for the same URL remain consistent")
 
         payload = {"text": link("/page"), "group": "general", "csrf": csrf,
                    "preview": meta}

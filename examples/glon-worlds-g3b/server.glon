@@ -1092,7 +1092,7 @@ app/install: func [] [
                         ] [ 0 ]
                     ] [ 0 ] [
                         either either json/string? host [ <= s/length host 255 ] [ 0 ] [
-                            either either <= s/length title 512 [ <= s/length desc 1024 ] [ 0 ] [
+                            either either <= s/length title 200 [ <= s/length desc 400 ] [ 0 ] [
                                 image: either json/null? image [ none ] [
                                     either json/string? image [
                                         either gw/image-id? image [ image ] [ none ]

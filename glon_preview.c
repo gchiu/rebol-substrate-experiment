@@ -12,6 +12,7 @@
 
 #include <arpa/inet.h>
 #include <ctype.h>
+#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <netdb.h>
@@ -31,6 +32,7 @@
 #define PREVIEW_CACHE_TTL 604800
 #define PREVIEW_RATE_SLOTS 64
 #define PREVIEW_ACTIVE_USERS 32
+#define PREVIEW_CACHE_MAX_ENTRIES 512u
 
 typedef struct {
     char scheme[8];
@@ -723,6 +725,37 @@ static int cache_read(const char *url, char *body, size_t cap) {
     return 0;
 }
 
+/* Keep the metadata cache bounded.  Remove the oldest JSON entries before a
+ * new write.  Cache files are tiny, but an authenticated user can introduce
+ * many distinct URLs over time. */
+static void cache_trim_locked(void) {
+    for (;;) {
+        DIR *d = opendir(preview_cache);
+        if (!d) return;
+        unsigned count = 0;
+        char oldest[PREVIEW_PATH_CAP] = "";
+        time_t oldest_t = 0;
+        struct dirent *e;
+        while ((e = readdir(d)) != NULL) {
+            size_t n = strlen(e->d_name);
+            if (n < 6 || strcmp(e->d_name + n - 5, ".json") != 0) continue;
+            char path[PREVIEW_PATH_CAP];
+            if (snprintf(path, sizeof path, "%s/%s", preview_cache, e->d_name) >=
+                (int)sizeof path) continue;
+            struct stat st;
+            if (stat(path, &st) != 0 || !S_ISREG(st.st_mode)) continue;
+            count++;
+            if (oldest[0] == 0 || st.st_mtime < oldest_t) {
+                oldest_t = st.st_mtime;
+                snprintf(oldest, sizeof oldest, "%s", path);
+            }
+        }
+        closedir(d);
+        if (count < PREVIEW_CACHE_MAX_ENTRIES || oldest[0] == 0) return;
+        if (unlink(oldest) != 0) return;
+    }
+}
+
 static void cache_write(const char *url, const char *body) {
     char key[65], path[PREVIEW_PATH_CAP], tmp[PREVIEW_PATH_CAP];
     cache_key(url, key);
@@ -730,6 +763,7 @@ static void cache_write(const char *url, const char *body) {
         (int)sizeof path) return;
     if (snprintf(tmp, sizeof tmp, "%s.tmp", path) >= (int)sizeof tmp) return;
     pthread_mutex_lock(&preview_cache_lock);
+    cache_trim_locked();
     (void)unlink(tmp);
     int fd = open(tmp, O_CREAT | O_EXCL | O_WRONLY | O_NOFOLLOW, 0600);
     if (fd >= 0) {
@@ -930,7 +964,7 @@ int glon_preview_fetch(const char *url, const char *user_id,
         json_error(body, body_cap, err);
         return -1;
     }
-    char title[512], desc[1024], image_url[GLON_PREVIEW_MAX_URL + 1];
+    char title[200], desc[400], image_url[GLON_PREVIEW_MAX_URL + 1];
     parse_html(page.p ? page.p : "", page.n, title, sizeof title,
                desc, sizeof desc, image_url, sizeof image_url);
     char image_id[33] = "";

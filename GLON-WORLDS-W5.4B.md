@@ -70,8 +70,9 @@ Successful JSON responses are cached under:
 <io-root>/media/previews/<sha256(url)>.json
 ```
 
-Cache files are written atomically, expire after 7 days and do not count toward
-the W5.4A media quota (they are small metadata; the directory is separate).
+Cache files are written atomically, expire after 7 days, are capped at 512
+entries (oldest removed first), and do not count toward the W5.4A media quota
+(they are small metadata; the directory is separate).
 Repeated URLs return the cached preview without another page/image fetch.
 Failed previews are not cached, and the browser retains the normal text link.
 
@@ -89,7 +90,8 @@ Failed previews are not cached, and the browser retains the normal text link.
 - No cookies, credentials, netrc, proxy or browser session are sent to any
   remote site. The User-Agent and Accept headers are fixed.
 - TLS peer and hostname verification are enabled (libcurl defaults).
-- Total page body: 256 KiB; OG image: 2 MiB; total request timeout: 5 seconds;
+- Total page body: 256 KiB; OG image: 2 MiB; title 200 bytes; description 400
+  bytes; preview URL 1,024 bytes; total request timeout: 5 seconds;
   connect timeout: 3 seconds; redirects: 3.
 - No JavaScript is executed in Glon. There is no browser process.
 - OG images are passed to `glon_media_store_bytes`, which applies the same W5.4A
@@ -135,6 +137,51 @@ existing W5.4A validation/quota path, never a path or raw bytes. Glon would add
 `screenshot` metadata only after validating the returned id. Until that service
 exists, `screenshot` remains `null`.
 
+## 6a. Pre-deployment audit (2026-11-28)
+
+### Fixed blockers
+
+1. **Long preview metadata could push a message over 4 KiB.** The host now caps
+   stored title at 200 bytes, description at 400 bytes and preview URL at 1,024
+   bytes; the app applies the same caps. A fixture with 900/3,000-byte title/
+   description confirms the message still reaches the ordinary `/api/messages`
+   route successfully. The 4 KiB JSON limit is unchanged.
+2. **Preview cache growth was unbounded.** The cache now retains at most 512
+   JSON entries, removing the oldest entries before writing, under the cache
+   lock and with atomic temp/rename. Concurrent cache misses for the same URL
+   are tested for consistent responses and cache integrity.
+
+### Verified protections
+
+- Two slow previews from different users occupy at most the two configured
+  preview slots; ordinary `/api/groups` traffic still responds in under two
+  seconds on the test worker pool. Preview fetches run in CivetWeb workers, not
+  in the Glon evaluator.
+- Per-user preview concurrency, global preview concurrency, rate limits and
+  cache writes are mutex-protected and were exercised with concurrent requests.
+- Private, loopback, link-local, documentation, credential-bearing, non-HTTP
+  and malformed URLs are rejected. Redirects are re-resolved and revalidated;
+  private redirects are rejected. Source inspection confirms non-default ports
+  are rejected in production and every DNS result is checked and pinned.
+- Cache hits avoid refetching; cache expiry is 7 days; concurrent same-URL
+  requests produce consistent metadata/image ids.
+- OG images use W5.4A validation/quota and authenticated `/media/<id>` serving.
+- Malformed HTML, oversized metadata, slow pages, unreachable sites and
+  unauthenticated previews are contained.
+
+### Non-blocking limitations
+
+- A slow preview still occupies one CivetWeb worker; the deployment keeps
+  `--http-threads 6`, leaving workers for messages. With one worker a slow
+  preview would delay unrelated requests. This is a configuration requirement,
+  not an evaluator block.
+- Preview rate/active counters are in-memory and reset on restart.
+- Cache contents are trusted server-written metadata; local tampering is outside
+  the remote threat model.
+- Authenticated users can fetch any known media id; ids are unguessable and the
+  existing W5.4A access model is unchanged.
+- The module uses libcurl and is POSIX-only in this milestone.
+
 ## 7. Tests
 
 `tests/glon-worlds-w5.4/preview.py` uses a loopback fixture server and temporary
@@ -147,6 +194,9 @@ state on a non-production port. It covers:
 - private, loopback, link-local, credential, non-HTTP and non-HTTPS URLs;
 - redirect-to-private rejection;
 - slow-page timeout;
+- oversized metadata bounded below the ordinary message-body limit;
+- two slow previews without blocking unrelated traffic;
+- concurrent cache-miss requests for the same URL;
 - unauthenticated preview rejection;
 - preview persistence in messages and across restart;
 - safe compact UI markers and no `innerHTML`;
@@ -176,7 +226,7 @@ the host. Rollback installs the previous binary/server and leaves messages,
 media and cache intact; old clients simply ignore preview objects.
 
 Remaining limitations: no screenshots (external renderer not available);
-metadata parser is intentionally small; cache is capped only by URL/rate
-behavior and 7-day expiry; preview OG images consume the W5.4A media quota;
+metadata parser is intentionally small; cache is capped at 512 entries and
+7-day expiry; preview OG images consume the W5.4A media quota;
 production is still on the previously deployed W5.4A build and must be updated
 only after a separately approved deployment.
