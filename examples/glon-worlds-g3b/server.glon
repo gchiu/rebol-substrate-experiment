@@ -70,6 +70,9 @@ gw/scan-has: 0
 gw/scan-error: 0
 gw/scan-acc: ""
 
+gw/find-id: 0            ;; scan mode 3: message id to capture
+gw/find-line: none       ;; scan mode 3: captured stored line
+
 gw/id-tag: mk-string reduce [ 123 34 105 100 34 58 ]
 gw/msg-open: mk-string reduce [ 123 34 109 101 115 115 97 103 101 115 34 58 91 ]
 gw/msg-mid: mk-string reduce [ 93 44 34 110 101 120 116 95 97 102 116 101 114 34 58 ]
@@ -152,6 +155,12 @@ gw/scan-line: func [h line success failure] [
                 either = gw/scan-mode 1 [
                     either > id gw/scan-max [ gw/scan-max: id ] [ none ]
                 ] [
+                    either = gw/scan-mode 3 [
+                        either = id gw/find-id [
+                            gw/find-line: line
+                            gw/scan-has: 1
+                        ] [ none ]
+                    ] [
                     either > id gw/scan-after [
                         either < gw/scan-count gw/scan-limit [
                             gw/scan-page: reduce [ line gw/scan-page ]
@@ -159,6 +168,7 @@ gw/scan-line: func [h line success failure] [
                             gw/scan-last: id
                         ] [ gw/scan-has: 1 ]
                     ] [ none ]
+                    ]
                 ]
             ]
         ] [ failure create-sin 'app 'malformed "message record" ]
@@ -167,6 +177,9 @@ gw/scan-line: func [h line success failure] [
 
 gw/scan-finish: func [h success failure] [
     done: func [x] [
+        either = gw/scan-mode 3 [
+            success gw/find-line
+        ] [
         either = gw/scan-mode 1 [
             success reduce [ gw/scan-max gw/scan-bytes ]
         ] [
@@ -174,6 +187,7 @@ gw/scan-finish: func [h success failure] [
                 gw/page-reverse gw/scan-page none
                 gw/scan-last gw/scan-has
             ]
+        ]
         ]
     ]
     either h [ io/close h done :failure ] [ done none ]
@@ -234,6 +248,7 @@ gw/scan-store: func [mode path group after limit success failure] [
     gw/scan-has: 0
     gw/scan-error: 0
     gw/scan-acc: ""
+    gw/find-line: none
     io/open path 'read
         func [h] [ gw/scan-read h :success :failure ]
         func [e] [
@@ -241,6 +256,21 @@ gw/scan-store: func [mode path group after limit success failure] [
                 gw/scan-finish none :success :failure
             ] [ failure e ]
         ]
+]
+
+;; W5.6: excerpt cut that never splits a UTF-8 sequence.
+gw/excerpt-cut: func [s n] [
+    either <= n 0 [ "" ] [
+        b: s/at s - n 1
+        either either >= b 128 [ < b 192 ] [ 0 ] [
+            gw/excerpt-cut s - n 1
+        ] [
+            either >= b 192 [ gw/excerpt-cut s - n 1 ] [ s/span s 0 n ]
+        ]
+    ]
+]
+gw/excerpt: func [s max] [
+    either > s/length s max [ gw/excerpt-cut s max ] [ s ]
 ]
 
 gw/append-line: func [path line success failure] [
@@ -1109,7 +1139,7 @@ app/install: func [] [
                     ] [ none ]
                 ] [ none ]
             ]
-            gw/message-json: func [id text author uid created image preview] [
+            gw/message-json: func [id text author uid created image preview reply] [
                 escaped: wp/escape-html text
                 html: s/+ "<p>" s/+ escaped "</p>"
                 json/object gw/jpair "id" id gw/jpair "author" author
@@ -1117,6 +1147,7 @@ app/install: func [] [
                     gw/jpair "group" gw/group gw/jpair "user_id" uid
                     gw/jpair "legacy" json/true
                     gw/jpair "preview" either = preview none [ json/null ] [ preview ]
+                    gw/jpair "reply" either = reply none [ json/null ] [ reply ]
                     gw/jpair "preview_pending" json/false gw/jpair "youtube" json/null
                     gw/jpair "image" either = image none [ json/null ] [
                         json/object gw/jpair "id" image
@@ -1157,6 +1188,93 @@ app/install: func [] [
                              "X-Glon-Media-User" s/from-int block-at urow 0 ]
                     ""
             ]
+            gw/get-one: func [request id-s] [
+                id: gw/parse-int id-s 0 0
+                either <= id 0 [
+                    gw/error request 400 "invalid id"
+                ] [
+                    either gw/scan-busy [
+                        gw/error request 503 "message history busy"
+                    ] [
+                        gw/scan-busy: 1
+                        gw/find-id: id
+                        gw/scan-store 3 gw/path gw/group 0 1
+                            func [line] [
+                                gw/scan-busy: 0
+                                either = line none [
+                                    gw/error request 404 "not found"
+                                ] [
+                                    pm: judge [ json/decode line ]
+                                    either sin? pm [ gw/error request 404 "not found" ] [
+                                        pgroup: json/object-get pm "group"
+                                        either either = pgroup none [ 1 ] [ str-eq pgroup gw/group ] [
+                                            gw/ok-json request 200 line
+                                        ] [ gw/error request 404 "not found" ]
+                                    ]
+                                ]
+                            ]
+                            func [e] [
+                                gw/scan-busy: 0
+                                gw/error request 500 "message lookup failed"
+                            ]
+                    ]
+                ]
+            ]
+            gw/reply-snapshot: func [id line] [
+                pm: judge [ json/decode line ]
+                either sin? pm [ none ] [
+                    pgroup: json/object-get pm "group"
+                    either either = pgroup none [ 1 ] [ str-eq pgroup gw/group ] [
+                        pauthor: json/object-get pm "author"
+                        ptext: json/object-get pm "text"
+                        pimage: json/object-get pm "image"
+                        ppreview: json/object-get pm "preview"
+                        has-image: either = pimage none [ 0 ] [
+                            either json/null? pimage [ 0 ] [ 1 ]
+                        ]
+                        has-preview: either = ppreview none [ 0 ] [
+                            either json/null? ppreview [ 0 ] [ 1 ]
+                        ]
+                        has-text: either json/string? ptext [
+                            either = 0 gw/blank? ptext 0 [ 1 ] [ 0 ]
+                        ] [ 0 ]
+                        body: either has-text [
+                            gw/excerpt ptext 120
+                        ] [
+                            either has-image [ "[image]" ] [
+                                either has-preview [ "[link preview]" ] [ "[message]" ]
+                            ]
+                        ]
+                        json/object gw/jpair "id" id
+                            gw/jpair "author" either json/string? pauthor [
+                                gw/excerpt pauthor 64
+                            ] [ "" ]
+                            gw/jpair "text" body none
+                    ] [ none ]
+                ]
+            ]
+            gw/send-message: func [request text author uid image preview reply] [
+                sec/time
+                    func [now] [
+                        id: gw/next-id
+                        msg: gw/message-json id text author uid gw/iso-time now image preview reply
+                        msg-json: json/encode msg
+                        line: s/+ msg-json mk-string reduce [ 10 ]
+                        either > + gw/store-bytes s/length line gw/max-store [
+                            gw/error request 413 "demo store full"
+                        ] [
+                            ;; Reserve the id and bytes before the async append so
+                            ;; overlapping clients cannot receive the same id.
+                            gw/next-id: + id 1
+                            gw/store-bytes: + gw/store-bytes s/length line
+                            gw/ok-json request 201 json/encode msg
+                            gw/append-line gw/path line
+                                func [x] [ none ]
+                                func [e] [ none ]
+                        ]
+                    ]
+                    func [e] [ gw/error request 500 "clock unavailable" ]
+            ]
 
                 gw/get-messages-or-preview: func [request urow] [
                     either str-eq http/path request "/api/preview" [
@@ -1165,6 +1283,10 @@ app/install: func [] [
                 ]
                 gw/get-messages: func [request] [
                     query: http/query request
+                    id-s: gw/param query "id" ""
+                    either > s/length id-s 0 [
+                        gw/get-one request id-s
+                    ] [
                     group: gw/param query "group" gw/group
                     after-s: gw/param query "after" "0"
                     after: gw/parse-int after-s 0 0
@@ -1224,6 +1346,7 @@ app/install: func [] [
                             ]
                         ]
                     ]
+                    ]
                 ]
                 gw/post-message: func [request author uid] [
                     body: http/body request
@@ -1235,6 +1358,14 @@ app/install: func [] [
                             group: json/object-get obj "group"
                             image: json/object-get obj "image"
                             preview: gw/preview-store json/object-get obj "preview"
+                            reply_to: json/object-get obj "reply_to"
+                            reply_to: either = reply_to none [ none ] [
+                                either json/null? reply_to [ none ] [
+                                    either s/raw-int? reply_to [ reply_to ] [
+                                        raise create-sin 'app 400 "invalid reply target"
+                                    ]
+                                ]
+                            ]
                             text: either json/string? text [ text ] [
                                 either = text none [ "" ] [
                                     raise create-sin 'app 400 "text required"
@@ -1254,8 +1385,8 @@ app/install: func [] [
                                     either either = image none [ gw/blank? text 0 ] [ 0 ] [
                                         either = preview none [
                                             raise create-sin 'app 400 "text or image required"
-                                        ] [ reduce [ text image preview ] ]
-                                    ] [ reduce [ text image preview ] ]
+                                        ] [ reduce [ text image preview reply_to ] ]
+                                    ] [ reduce [ text image preview reply_to ] ]
                                 ]
                             ] [ raise create-sin 'app 400 "unknown group" ]
                         ] [ raise create-sin 'app 400 "invalid json" ]
@@ -1266,27 +1397,43 @@ app/install: func [] [
                         text: block-at result 0
                         image: block-at result 1
                         preview: block-at result 2
-                        sec/time
-                            func [now] [
-                                id: gw/next-id
-                                msg: gw/message-json id text author uid gw/iso-time now image preview
-                                msg-json: json/encode msg
-                                line: s/+ msg-json mk-string reduce [ 10 ]
-                                either > + gw/store-bytes s/length line gw/max-store [
-                                    gw/error request 413 "demo store full"
+                        reply_to: block-at result 3
+                        either = reply_to none [
+                            gw/send-message request text author uid image preview none
+                        ] [
+                            either < reply_to 1 [
+                                gw/error request 400 "invalid reply target"
+                            ] [
+                                either >= reply_to gw/next-id [
+                                    gw/error request 400 "reply target not found"
                                 ] [
-                                    ;; Reserve the id and bytes before the async append so
-                                    ;; overlapping clients cannot receive the same id.
-                                    gw/next-id: + id 1
-                                    gw/store-bytes: + gw/store-bytes s/length line
-                                    gw/ok-json request 201 json/encode msg
-                                    gw/append-line gw/path line
-                                        func [x] [ none ]
-                                        func [e] [ none ]
+                                    either gw/scan-busy [
+                                        gw/error request 503 "message history busy"
+                                    ] [
+                                        gw/scan-busy: 1
+                                        gw/find-id: reply_to
+                                        gw/scan-store 3 gw/path gw/group 0 1
+                                            func [line] [
+                                                gw/scan-busy: 0
+                                                either = line none [
+                                                    gw/error request 400 "reply target not found"
+                                                ] [
+                                                    snap: gw/reply-snapshot reply_to line
+                                                    either = snap none [
+                                                        gw/error request 400 "reply target in another group"
+                                                    ] [
+                                                        gw/send-message request text author uid image preview snap
+                                                    ]
+                                                ]
+                                            ]
+                                            func [e] [
+                                                gw/scan-busy: 0
+                                                gw/error request 500 "reply lookup failed"
+                                            ]
+                                    ]
                                 ]
                             ]
-                            func [e] [ gw/error request 500 "clock unavailable" ]
-                    ]
+                        ]                    ]
                 ]
 
             setup-c: func [] [

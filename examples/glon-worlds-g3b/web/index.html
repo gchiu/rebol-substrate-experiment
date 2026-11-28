@@ -144,12 +144,14 @@
   }
   .message {
     display: grid;
-    grid-template-columns: 3.1rem minmax(3.5rem, max-content) minmax(0, 1fr);
+    grid-template-columns: 3.1rem minmax(3.5rem, max-content) minmax(0, 1fr) 1.5rem;
     column-gap: .45rem;
     align-items: baseline;
     padding: .1rem .65rem;
     border-radius: .2rem;
+    scroll-margin: 3rem;
   }
+  .message.flash { background: #1c2f40; }
   .message:hover { background: #16222e; }
   .message .time {
     color: #7f96ab;
@@ -285,6 +287,84 @@
   .hl-keyword { color: #7fb4e0; font-weight: 600; }
   .hl-meta { color: #c79ad6; }
   .hl-var { color: #d7b36b; }
+  /* W5.6: replies. */
+  .reply-action {
+    flex: 0 0 auto;
+    align-self: start;
+    font: inherit;
+    font-size: .68rem;
+    line-height: 1.1;
+    color: #6f8a9e;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: .25rem;
+    padding: 0 .15rem;
+    cursor: pointer;
+  }
+  .reply-action:hover, .reply-action:focus-visible {
+    color: var(--accent);
+    border-color: #263747;
+  }
+  .reply-quote {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    font-size: .78rem;
+    line-height: 1.25;
+    color: #a9bfd2;
+    background: #101a24;
+    border: 0;
+    border-left: 2px solid #355064;
+    border-radius: .2rem;
+    padding: .12rem .4rem;
+    margin: 0 0 .18rem;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .reply-quote:hover { background: #16222e; }
+  .reply-quote-author { color: var(--accent); font-weight: 600; margin-right: .3rem; }
+  .reply-quote-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: normal;
+  }
+  .reply-banner {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .25rem .65rem;
+    background: #0e1720;
+    border-top: 1px solid #1c2a37;
+    color: #a9bfd2;
+    font-size: .78rem;
+    min-width: 0;
+  }
+  .reply-banner[hidden] { display: none; }
+  .reply-banner-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .reply-banner-text strong { color: var(--accent); }
+  .reply-cancel {
+    flex: 0 0 auto;
+    font: inherit;
+    font-size: .72rem;
+    color: #a9bfd2;
+    background: #14202b;
+    border: 1px solid #263747;
+    border-radius: .25rem;
+    padding: .05rem .4rem;
+    cursor: pointer;
+  }
+  @media (max-width: 40rem) {
+    .message { grid-template-columns: 2.9rem minmax(2.6rem, max-content) minmax(0, 1fr) 1.4rem; }
+  }
   .preview {
     display: flex;
     gap: .5rem;
@@ -448,6 +528,10 @@
 <main>
   <div id="messages" role="log" aria-live="polite"></div>
 </main>
+<div id="reply-banner" class="reply-banner" hidden>
+  <span id="reply-banner-text" class="reply-banner-text"></span>
+  <button id="reply-cancel" class="reply-cancel" type="button">Cancel</button>
+</div>
 <form id="send">
   <label class="attach">Image
     <input type="file" id="image" accept="image/png,image/jpeg,image/gif,image/webp">
@@ -500,6 +584,10 @@ const regDisplayEl = document.getElementById("reg-display");
 const regInviteEl = document.getElementById("reg-invite");
 const regPassEl = document.getElementById("reg-password");
 const regBtn = document.getElementById("register-button");
+const replyBannerEl = document.getElementById("reply-banner");
+const replyBannerTextEl = document.getElementById("reply-banner-text");
+const replyCancelEl = document.getElementById("reply-cancel");
+let replyTarget = null;
 
 function status(message, kind) {
   statusEl.textContent = message;
@@ -519,6 +607,78 @@ function addMessages(messages) {
     }
   }
   return added;
+}
+
+/* W5.6: replies. Quoted text is untrusted and always rendered as text. */
+function clearReply() {
+  replyTarget = null;
+  replyBannerEl.hidden = true;
+  replyBannerTextEl.replaceChildren();
+}
+
+function replyExcerpt(m) {
+  const text = String(m.text ?? "").replace(/\s+/g, " ").trim();
+  if (text) return text.length > 120 ? text.slice(0, 120) + "…" : text;
+  if (m.image) return "[image]";
+  if (m.preview) return "[link preview]";
+  return "[message]";
+}
+
+function setReply(m) {
+  if (!m || !Number.isInteger(m.id)) return;
+  replyTarget = { id: m.id, author: String(m.author ?? "unknown"),
+                  text: replyExcerpt(m) };
+  replyBannerTextEl.replaceChildren();
+  const strong = document.createElement("strong");
+  strong.textContent = replyTarget.author;
+  replyBannerTextEl.append(strong, document.createTextNode(" " + replyTarget.text));
+  replyBannerEl.hidden = false;
+  if (typeof textEl.focus === "function") textEl.focus();
+}
+
+function appendReplyQuote(container, reply) {
+  if (!reply || !Number.isInteger(reply.id)) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "reply-quote";
+  btn.setAttribute("aria-label", "Go to the replied message");
+  const author = document.createElement("span");
+  author.className = "reply-quote-author";
+  author.textContent = String(reply.author ?? "unknown");
+  const text = document.createElement("span");
+  text.className = "reply-quote-text";
+  text.textContent = String(reply.text ?? "");
+  btn.append(author, text);
+  btn.addEventListener("click", function () { jumpToMessage(reply.id); });
+  container.append(btn);
+}
+
+async function jumpToMessage(id) {
+  let el = messagesEl.querySelector(`[data-id="${id}"]`);
+  if (!el) {
+    try {
+      const res = await fetch(`/api/messages?id=${encodeURIComponent(id)}`, {
+        headers: { Accept: "application/json" }
+      });
+      if (!res.ok) {
+        status("The original message is not available.", "error");
+        return;
+      }
+      const m = await res.json();
+      if (addMessages([m])) render({ anchor: true });
+      el = messagesEl.querySelector(`[data-id="${id}"]`);
+    } catch (_) {
+      status("Could not load the original message.", "error");
+      return;
+    }
+  }
+  if (!el) {
+    status("The original message is not available.", "error");
+    return;
+  }
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+  el.classList.add("flash");
+  setTimeout(function () { el.classList.remove("flash"); }, 1200);
 }
 
 function sameDay(a, b) {
@@ -1159,12 +1319,22 @@ function messageElement(m) {
 
   const body = document.createElement("div");
   body.className = "text";
-  /* Message text is untrusted: W5.5 renders Markdown into DOM nodes only. */
+  /* Message text is untrusted: W5.5 renders Markdown into DOM nodes only.
+     W5.6 quoted originals are plain text rendered before the body. */
+  appendReplyQuote(body, m.reply);
   appendMarkdown(body, String(m.text ?? ""));
   appendImage(body, m.image);
   appendPreview(body, m.preview);
 
-  row.append(time, author, body);
+  const replyButton = document.createElement("button");
+  replyButton.type = "button";
+  replyButton.className = "reply-action";
+  replyButton.textContent = "\u21a9";
+  replyButton.setAttribute("aria-label",
+                           "Reply to " + String(m.author ?? "message"));
+  replyButton.addEventListener("click", function () { setReply(m); });
+
+  row.append(time, author, body, replyButton);
   return row;
 }
 
@@ -1363,6 +1533,7 @@ function stopChat(message, kind) {
   if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
   pollInFlight = false;
   byId.clear();
+  clearReply();
   setUser(null);
   if (message) status(message, kind || null);
 }
@@ -1587,6 +1758,7 @@ async function send() {
     const payload = { text, group: GROUP, csrf: csrfToken };
     if (image) payload.image = image;
     if (preview) payload.preview = preview;
+    if (replyTarget) payload.reply_to = replyTarget.id;
     const res = await fetch(`/api/messages`, {
       method: "POST",
       headers: {
@@ -1602,6 +1774,7 @@ async function send() {
     imageEl.value = "";
     render({ bottom: true });
     status("Message sent.", "success");
+    clearReply();
     resetPolling();
   } catch (e) {
     if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
@@ -1613,6 +1786,10 @@ async function send() {
 
 olderEl.addEventListener("click", older);
 refreshEl.addEventListener("click", refresh);
+replyCancelEl.addEventListener("click", clearReply);
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && replyTarget) clearReply();
+});
 formEl.addEventListener("submit", (ev) => { ev.preventDefault(); send(); });
 textEl.addEventListener("keydown", (ev) => {
   if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); send(); }

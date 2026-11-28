@@ -1203,6 +1203,12 @@ w5.5-test:
 	python3 tests/glon-worlds-w5.5/markdown.py
 .PHONY: w5.5-test
 
+w5.6-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec,task MEM_PROFILE=server-https
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.6/replies.py
+.PHONY: w5.6-test
+
 # ---- JSON vocabulary tests (ordinary Glon; no OpenSSL) ---------------------
 # The general JSON module and its full focused suite exceed the constrained
 # profile's 14,800-cell loader heap, so this test build uses the documented
