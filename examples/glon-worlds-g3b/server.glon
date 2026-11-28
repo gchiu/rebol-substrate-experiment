@@ -109,6 +109,38 @@ gw/messages-body: func [page next-id more older] [
         s/+ gw/msg-more s/+ either more [ "true" ] [ "false" ]
         s/+ gw/msg-older s/+ either older [ "true" ] [ "false" ] gw/close-brace
 ]
+gw/pad2: func [n] [
+    either < n 10 [ s/+ "0" s/from-int n ] [ s/from-int n ]
+]
+gw/iso-time: func [t] [
+    days: / t 86400
+    rem: - t * days 86400
+    z: + days 719468
+    era: / z 146097
+    doe: - z * era 146097
+    yoe: / - + - doe / doe 1460 / doe 36524 / doe 146096 365
+    y: + yoe * era 400
+    doy: - doe - + * 365 yoe / yoe 4 / yoe 100
+    mp: / + * 5 doy 2 153
+    d: + 1 - doy / + * 153 mp 2 5
+    m: either < mp 10 [ + mp 3 ] [ - mp 9 ]
+    y: either <= m 2 [ + y 1 ] [ y ]
+    h: / rem 3600
+    mi: / - rem * h 3600 60
+    se: - - rem * h 3600 * mi 60
+    out: s/from-int y
+    out: s/+ out "-"
+    out: s/+ out gw/pad2 m
+    out: s/+ out "-"
+    out: s/+ out gw/pad2 d
+    out: s/+ out "T"
+    out: s/+ out gw/pad2 h
+    out: s/+ out ":"
+    out: s/+ out gw/pad2 mi
+    out: s/+ out ":"
+    out: s/+ out gw/pad2 se
+    s/+ out "Z"
+]
 
 gw/scan-line: func [h line success failure] [
     either = 0 s/length line [ none ] [
@@ -1018,11 +1050,11 @@ app/install: func [] [
             gw/session-response: func [] [
                 json/encode json/object gw/jpair "user" json/null none
             ]
-            gw/message-json: func [id text author uid] [
+            gw/message-json: func [id text author uid created] [
                 escaped: wp/escape-html text
                 html: s/+ "<p>" s/+ escaped "</p>"
                 json/object gw/jpair "id" id gw/jpair "author" author
-                    gw/jpair "text" text gw/jpair "created_at" gw/created
+                    gw/jpair "text" text gw/jpair "created_at" created
                     gw/jpair "group" gw/group gw/jpair "user_id" uid
                     gw/jpair "legacy" json/true gw/jpair "preview" json/null
                     gw/jpair "preview_pending" json/false gw/jpair "youtube" json/null
@@ -1111,22 +1143,26 @@ app/install: func [] [
                     either sin? result [
                         either = sin-id result 400 [ gw/error request 400 sin-arg result ] [ gw/error request 400 "invalid json" ]
                     ] [
-                        id: gw/next-id
-                        msg: gw/message-json id result author uid
-                        msg-json: json/encode msg
-                        line: s/+ msg-json mk-string reduce [ 10 ]
-                        either > + gw/store-bytes s/length line gw/max-store [
-                            gw/error request 413 "demo store full"
-                        ] [
-                            ;; Reserve the id and bytes before the async append so
-                            ;; overlapping clients cannot receive the same id.
-                            gw/next-id: + id 1
-                            gw/store-bytes: + gw/store-bytes s/length line
-                            gw/ok-json request 201 json/encode msg
-                            gw/append-line gw/path line
-                                func [x] [ none ]
-                                func [e] [ none ]
-                        ]
+                        sec/time
+                            func [now] [
+                                id: gw/next-id
+                                msg: gw/message-json id result author uid gw/iso-time now
+                                msg-json: json/encode msg
+                                line: s/+ msg-json mk-string reduce [ 10 ]
+                                either > + gw/store-bytes s/length line gw/max-store [
+                                    gw/error request 413 "demo store full"
+                                ] [
+                                    ;; Reserve the id and bytes before the async append so
+                                    ;; overlapping clients cannot receive the same id.
+                                    gw/next-id: + id 1
+                                    gw/store-bytes: + gw/store-bytes s/length line
+                                    gw/ok-json request 201 json/encode msg
+                                    gw/append-line gw/path line
+                                        func [x] [ none ]
+                                        func [e] [ none ]
+                                ]
+                            ]
+                            func [e] [ gw/error request 500 "clock unavailable" ]
                     ]
                 ]
 

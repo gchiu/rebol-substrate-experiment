@@ -139,6 +139,18 @@ function addMessages(messages) {
   return added;
 }
 
+function timestampText(when, raw) {
+  if (Number.isNaN(when.getTime())) return raw;
+  const now = new Date();
+  const today = when.getFullYear() === now.getFullYear() &&
+                when.getMonth() === now.getMonth() &&
+                when.getDate() === now.getDate();
+  if (today) {
+    return when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+  return when.toLocaleDateString([], { year: "numeric", month: "short", day: "numeric" });
+}
+
 function render() {
   const all = sorted();
   const end = Math.min(all.length, windowStart + PAGE);
@@ -158,9 +170,13 @@ function render() {
       const id = document.createElement("span");
       id.textContent = "#" + String(m.id);
       const time = document.createElement("time");
-      const when = new Date(String(m.created_at ?? ""));
-      time.textContent = Number.isNaN(when.getTime())
-        ? String(m.created_at ?? "") : when.toLocaleString();
+      const rawWhen = String(m.created_at ?? "");
+      const when = new Date(rawWhen);
+      if (!Number.isNaN(when.getTime())) {
+        time.dateTime = when.toISOString();
+        time.title = when.toLocaleString();
+      }
+      time.textContent = timestampText(when, rawWhen);
       head.append(author, id, time);
       const body = document.createElement("div");
       body.className = "text";

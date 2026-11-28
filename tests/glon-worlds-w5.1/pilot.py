@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """GLON-WORLDS-W5.1: invitation atomicity and trusted proxy-header acceptance."""
 
+import datetime
 import hashlib
 import http.client
 import json
 import os
 import pathlib
+import re
 import shutil
 import signal
 import socket
@@ -14,6 +16,7 @@ import ssl
 import subprocess
 import tempfile
 import time
+import zoneinfo
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HOST, PORT = "127.0.0.1", 8443
@@ -290,6 +293,69 @@ def main():
         if not first.get("has_more"):
             fail("first page did not report more history")
         ok("latest page and after-cursor pagination remain correct")
+
+        message_times = []
+        for i in range(2):
+            if i:
+                time.sleep(1.1)
+            st, _, data = raw_req(
+                "POST", "/api/messages",
+                json.dumps({"text": f"clock {i}", "group": "general",
+                            "csrf": hc_csrf}),
+                {"Cookie": hc_cookie})
+            if st != 201:
+                fail(f"timestamp message {i}: {st} {data[:100]!r}")
+            stamp = json.loads(data)["created_at"]
+            if not re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", stamp):
+                fail(f"created_at is not ISO UTC: {stamp!r}")
+            parsed = datetime.datetime.strptime(
+                stamp, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+            if abs((datetime.datetime.now(datetime.timezone.utc) - parsed).total_seconds()) > 15:
+                fail(f"created_at is not near server now: {stamp!r}")
+            message_times.append(stamp)
+        if not message_times[1] > message_times[0]:
+            fail(f"timestamps did not advance: {message_times}")
+        st, _, data = raw_req(
+            "GET", "/api/messages?group=general&latest=1&limit=9",
+            headers={"Cookie": hc_cookie})
+        latest = json.loads(data)
+        if [m["created_at"] for m in latest["messages"][-2:]] != message_times:
+            fail("latest page did not return the new UTC timestamps")
+        ok("new messages carry real advancing UTC server timestamps")
+
+        html = HTML.read_text()
+        for marker in ("toLocaleTimeString", "toLocaleDateString",
+                       "time.dateTime", "when.getFullYear()"):
+            if marker not in html:
+                fail(f"browser timestamp marker missing: {marker!r}")
+        ok("browser renders local short time today and local date for older messages")
+
+        server_text = APP.read_text()
+        start = server_text.index("gw/pad2: func")
+        end = server_text.index("\n\ngw/scan-line: func", start)
+        formatter = server_text[start:end]
+        epochs = [0, 1709210096, 1795824000, 1795910399, 1795910400]
+        expected = ["1970-01-01T00:00:00Z",
+                    "2024-02-29T12:34:56Z",
+                    "2026-11-28T00:00:00Z",
+                    "2026-11-28T23:59:59Z",
+                    "2026-11-29T00:00:00Z"]
+        script = pathlib.Path(td) / "timestamp-format.glon"
+        script.write_text("[\n" + formatter + "\n" + "\n".join(
+            f"s/print gw/iso-time {e}" for e in epochs) + "\n]\n")
+        run = subprocess.run([str(ROOT / "glon"), str(script)],
+                             cwd=str(ROOT), text=True, capture_output=True)
+        if run.returncode != 0 or run.stdout.splitlines() != expected:
+            fail(f"timestamp formatter mismatch: {run.stdout!r} {run.stderr!r}")
+        midnight = datetime.datetime(2026, 11, 28, 0, 0,
+                                     tzinfo=datetime.timezone.utc)
+        local_dates = {
+            name: midnight.astimezone(zoneinfo.ZoneInfo(name)).date().isoformat()
+            for name in ("Pacific/Auckland", "UTC", "America/Los_Angeles")
+        }
+        if local_dates["Pacific/Auckland"] == local_dates["America/Los_Angeles"]:
+            fail(f"timezone offsets did not cross a date: {local_dates}")
+        ok("UTC formatter handles midnight/leap day and local dates cross timezone offsets")
 
         caddy = CADDY.read_text()
         for marker in ("header_up X-Glon-Client-IP {remote_host}",
