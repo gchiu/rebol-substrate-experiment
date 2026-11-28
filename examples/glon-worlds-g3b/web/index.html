@@ -646,15 +646,53 @@ function mdAppendInline(parent, text, depth, counter) {
       i++;
       continue;
     }
+    if (c === "h" && (src.startsWith("http://", i) ||
+                      src.startsWith("https://", i)) &&
+        (i === 0 || !/[A-Za-z0-9]/.test(src[i - 1]))) {
+      URL_RE.lastIndex = i;
+      const um = URL_RE.exec(src);
+      if (um && um.index === i) {
+        let url = um[0];
+        while (url.length > 8 && /[.,!?;:)\]}]$/.test(url)) {
+          url = url.slice(0, -1);
+        }
+        if (/^https?:\/\/\S+$/i.test(url)) {
+          flush();
+          const a = document.createElement("a");
+          a.href = url;
+          a.textContent = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          parent.append(a);
+          counter.n++;
+          i += url.length;
+          continue;
+        }
+      }
+    }
     if (c === "*" || c === "_") {
+      if (c === "_" && i > 0 && /[A-Za-z0-9]/.test(src[i - 1])) {
+        buf += c;
+        i++;
+        continue;
+      }
       const dbl = src[i + 1] === c;
       const marker = dbl ? c + c : c;
+      const opening = src[i + marker.length];
+      if (opening === undefined || /\s/.test(opening)) {
+        buf += c;
+        i++;
+        continue;
+      }
       let end = -1;
       let from = i + marker.length;
       while (from < src.length) {
         const at = src.indexOf(marker, from);
         if (at < 0) break;
-        if (at > i + marker.length && src[at - 1] !== " " &&
+        const after = src[at + marker.length];
+        const intraword = c === "_" && after !== undefined &&
+                          /[A-Za-z0-9]/.test(after);
+        if (at > i + marker.length && src[at - 1] !== " " && !intraword &&
             at - (i + marker.length) <= MD_MAX_INLINE_TEXT &&
             src.slice(i + marker.length, at).trim()) {
           end = at;

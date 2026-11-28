@@ -32,7 +32,7 @@ class TextNode {
 class El {
   constructor(tag) {
     this.kind = "el"; this.tag = tag; this.children = []; this.attrs = {};
-    this.className = ""; this._text = "";
+    this.className = ""; this._text = ""; this.listeners = {};
     const self = this;
     this.classList = { add(c) {
       self.className = self.className ? self.className + " " + c : c;
@@ -47,7 +47,7 @@ class El {
     for (let i = 0; i < arguments.length; i++) this.children.push(arguments[i]);
   }
   setAttribute(k, v) { this.attrs[k] = String(v); }
-  addEventListener() {}
+  addEventListener(type, fn) { this.listeners[type] = fn; }
   remove() {}
   select() {}
 }
@@ -57,7 +57,10 @@ const document = {
   body: new El("body"),
   execCommand: () => false
 };
-const navigator = {};
+const navigator = { clipboard: { writeText(t) {
+  globalThis.__copied = String(t);
+  return Promise.resolve();
+} } };
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
     .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -113,10 +116,22 @@ const api = new Function("document", "navigator", "setTimeout",
   code + "\nreturn { mdRender: mdRender };")(
   document, navigator, function () {});
 const cases = JSON.parse(fs.readFileSync(0, "utf8"));
+function find(node, cls) {
+  if (node.kind !== "el") return null;
+  if ((node.className || "").split(" ").indexOf(cls) >= 0) return node;
+  for (const c of node.children) {
+    const hit = find(c, cls);
+    if (hit) return hit;
+  }
+  return null;
+}
 const out = cases.map(c => {
+  globalThis.__copied = null;
   const el = document.createElement("div");
   api.mdRender(el, c.text);
-  return { name: c.name, html: ser(el) };
+  const btn = find(el, "code-copy");
+  if (btn && btn.listeners.click) btn.listeners.click();
+  return { name: c.name, html: ser(el), copied: globalThis.__copied };
 });
 process.stdout.write(JSON.stringify(out));
 """)
@@ -150,8 +165,15 @@ def test_rendering():
         ("fence-js", "```javascript\nconst x = `a`;\nfunction f() { return 1; }\n```"),
         ("fence-shell", "```sh\nfor f in *.txt; do echo \"$f\"; done\n```"),
         ("fence-no-lang", "```\nplain <tag> & text\n```"),
+        ("fence-blank", "```\nline1\n\n    indented\n\ttabbed\n```"),
         ("link", "see [docs](https://example.com/a?b=1&c=2) now"),
         ("autolink", "see https://example.com/path?q=1 ok"),
+        ("url-underscore", "see https://example.com/a_b_c?x=1 now"),
+        ("url-star", "https://example.com/a*b*c"),
+        ("ident", "call snake_case_name here"),
+        ("space-em", "a * b * c"),
+        ("bold-ident", "**snake_case_name**"),
+        ("quote-url", '[x](https://e.com/"onmouseover="alert(1))'),
         ("escape", r"\*not italic\* and \`not code\`"),
         ("raw-html", "<img src=x onerror=alert(1)> <script>alert(1)</script>"),
         ("js-url", "[click](javascript:alert(1))"),
@@ -166,8 +188,9 @@ def test_rendering():
         ("long-line", "```c\n" + "int x = 1; " * 40 + "\n```"),
         ("html-fence", "```\n<script>alert(1)</script>\n```"),
     ]
-    results = {r["name"]: r["html"] for r in render_cases(
+    rendered = {r["name"]: r for r in render_cases(
         [{"name": n, "text": t} for n, t in cases])}
+    results = {name: r["html"] for name, r in rendered.items()}
 
     def has(name, needle):
         if needle not in results[name]:
@@ -206,6 +229,15 @@ def test_rendering():
     has("link", 'href="https://example.com/a?b=1&amp;c=2"')
     has("link", 'rel="noopener noreferrer" target="_blank">docs</a>')
     has("autolink", 'href="https://example.com/path?q=1"')
+    has("url-underscore", 'href="https://example.com/a_b_c?x=1"')
+    hasnt("url-underscore", "<em>")
+    has("url-star", 'href="https://example.com/a*b*c"')
+    hasnt("url-star", "<em>")
+    has("ident", "snake_case_name")
+    hasnt("ident", "<em>")
+    has("space-em", "a * b * c")
+    hasnt("space-em", "<em>")
+    has("bold-ident", "<strong>snake_case_name</strong>")
     has("escape", "*not italic*")
     has("escape", "`not code`")
     hasnt("escape", "<em>")
@@ -227,6 +259,17 @@ def test_rendering():
     has("long-line", '<pre><code class="lang-c">')
     has("html-fence", "&lt;script&gt;alert(1)&lt;/script&gt;")
     hasnt("html-fence", "<script")
+    has("fence-blank", "line1\n\n    indented\n\ttabbed")
+    has("quote-url", "&quot;onmouseover=&quot;")
+    if results["quote-url"].count("<a ") != 1:
+        fail("quoted URL created more than one anchor")
+    if rendered["fence"]["copied"] != "def f(x):\n    return x + 1":
+        fail("copy button did not return the exact fenced source: "
+             + repr(rendered["fence"]["copied"]))
+    if rendered["fence-no-lang"]["copied"] != "plain <tag> & text":
+        fail("copy button altered plain code text")
+    if rendered["fence-blank"]["copied"] != "line1\n\n    indented\n\ttabbed":
+        fail("copy button lost blank lines, indentation or tabs")
 
     # Bounded complexity: 400 lines of nested emphasis must not explode.
     bomb = [{"name": "bomb", "text": "\n".join("*a* " * 20 for _ in range(200))}]
@@ -246,7 +289,18 @@ def test_static_security():
         fail("messageElement does not use the Markdown renderer")
     if "mdSafeUrl" not in text:
         fail("link sanitiser missing")
+    for marker in ("overflow-x: auto", ".code-block pre", "max-height: 60vh",
+                   "tab-size: 4",
+                   ".message .text.md { white-space: normal; }"):
+        if marker not in text:
+            fail(f"layout marker missing: {marker!r}")
+    i_md = text.find("appendMarkdown(body")
+    i_img = text.find("appendImage(body")
+    i_prev = text.find("appendPreview(body")
+    if not (0 <= i_md < i_img < i_prev):
+        fail("images/previews are no longer appended after message text")
     ok("UI uses DOM construction only and routes message text through appendMarkdown")
+    ok("compact layout CSS and image/preview ordering are preserved")
 
 
 def wait_port(timeout=25.0):
@@ -388,6 +442,14 @@ def test_server():
                      body):
             fail("served UI uses innerHTML")
         ok("served browser asset carries the safe renderer")
+
+        # UI replacement must be visible without restarting the service.
+        (io_root / "web/index.html").write_text(
+            HTML.read_text() + "\n<!-- w55-hot-reload -->")
+        st, _, body = request("GET", "/", headers={})
+        if st != 200 or b"w55-hot-reload" not in body:
+            fail("browser asset is cached; replacing it would need a restart")
+        ok("browser asset is read per request; no restart is required")
     finally:
         try:
             os.killpg(proc.pid, signal.SIGTERM)

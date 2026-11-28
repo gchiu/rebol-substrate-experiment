@@ -124,6 +124,31 @@ W5.5, W5.4B preview, W5.4A media/limit, W5.3 UI, W5.1 pilot, `make test`,
 updated to assert the new renderer marker and to detect real HTML-string usage
 rather than the word `innerHTML` in a comment.
 
+## Pre-deployment review (2026-11-28)
+
+Focused review of `4c8c9a0c` found two confirmed plain-text readability defects,
+both fixed before packaging:
+
+1. **URLs containing `_` or `*` were split.** Inline emphasis ran before
+   auto-linking, so `https://example.com/a_b_c` became a shortened link plus
+   `<em>b</em>`. URLs are now recognised and consumed as a single token before
+   emphasis.
+2. **Intraword underscores were emphasised.** `snake_case_name` rendered as
+   `snake<em>case</em>name`. Underscore emphasis now follows the CommonMark
+   intraword rule (opening `_` must not follow an alphanumeric; closing `_` must
+   not precede one), and an opening delimiter followed by whitespace is literal.
+
+Also verified:
+
+- Code copying returns the exact source (blank lines, indentation and tabs
+  included), and the Copy button works through a mocked clipboard.
+- A quoted `onmouseover` in a link target stays inside the escaped `href`
+  value and cannot create a new attribute.
+- Images and previews are still appended after the rendered text.
+- The browser asset is read per request (`gw/read-asset`), so replacing
+  `web/index.html` takes effect without restarting the service; there is no
+  database migration and no binary change.
+
 ## Performance
 
 Rendering is per message per history render and linear in message bytes; the
