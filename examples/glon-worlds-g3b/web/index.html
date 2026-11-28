@@ -410,9 +410,11 @@ async function doLogout() {
     await fetch("/api/auth/logout", {
       method: "POST",
       headers: {
+        "Content-Type": "application/json",
         Accept: "application/json",
         "X-CSRF-Token": String(csrfToken || "")
-      }
+      },
+      body: JSON.stringify({ csrf: csrfToken })
     });
   } catch (_) { /* clear locally regardless */ }
   logoutEl.disabled = false;
@@ -475,7 +477,7 @@ async function send() {
         "Content-Type": "application/json", Accept: "application/json",
         "X-CSRF-Token": String(csrfToken || "")
       },
-      body: JSON.stringify({ text, group: GROUP })
+      body: JSON.stringify({ text, group: GROUP, csrf: csrfToken })
     });
     if (!res.ok) throw await parseError(res);
     const m = await res.json();

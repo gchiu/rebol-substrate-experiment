@@ -209,6 +209,59 @@ def main():
             fail(f"trusted client key unexpectedly blocked: {st}")
         ok("trusted proxy client address is used instead of client X-Forwarded-For")
 
+        # Browser-like header set with CSRF last. Before the host header-cap
+        # correction this exceeded the 16-header bridge window and the app saw
+        # no X-CSRF-Token even though the browser sent it.
+        st, sc, data = raw_req(
+            "POST", "/api/auth/login",
+            json.dumps({"username": "alice2", "password": "password123"}),
+            {"X-Glon-Client-IP": "203.0.113.42"})
+        if st != 200 or not sc or not data:
+            fail(f"header-cap login: {st} {data[:100]!r}")
+        hc_cookie = sc.split(";", 1)[0]
+        hc_csrf = json.loads(data)["csrf"]
+
+        def browser_post(include_csrf):
+            payload = {"text": "browser header test", "group": "general"}
+            if include_csrf:
+                payload["csrf"] = hc_csrf
+            body = json.dumps(payload)
+            headers = [
+                ("Cookie", hc_cookie),
+                ("Content-Type", "application/json"),
+                ("Accept", "application/json"),
+                ("Accept-Language", "en-GB,en;q=0.9"),
+                ("Accept-Encoding", "gzip, deflate, br"),
+                ("User-Agent", "Mozilla/5.0 test"),
+                ("Origin", "https://worlds.tungjung.nz"),
+                ("Referer", "https://worlds.tungjung.nz/"),
+                ("Sec-Fetch-Site", "same-origin"),
+                ("Sec-Fetch-Mode", "cors"),
+                ("Sec-Fetch-Dest", "empty"),
+                ("X-Glon-Client-IP", "203.0.113.42"),
+            ]
+            headers += [(f"X-Browser-Test-{i}", "x") for i in range(10)]
+            conn = http.client.HTTPSConnection(
+                HOST, PORT, context=ssl._create_unverified_context(), timeout=20)
+            try:
+                conn.putrequest("POST", "/api/messages")
+                conn.putheader("Content-Length", str(len(body)))
+                for k, v in headers:
+                    conn.putheader(k, v)
+                conn.endheaders(body.encode())
+                r = conn.getresponse()
+                return r.status, r.read()
+            finally:
+                conn.close()
+
+        st, data = browser_post(False)
+        if st != 403:
+            fail(f"browser-like POST without CSRF returned {st} {data[:100]!r}")
+        st, data = browser_post(True)
+        if st != 201:
+            fail(f"browser-like POST with CSRF last returned {st} {data[:100]!r}")
+        ok("browser-like request headers preserve X-CSRF-Token")
+
         caddy = CADDY.read_text()
         for marker in ("header_up X-Glon-Client-IP {remote_host}",
                        "header_up X-Forwarded-For {remote_host}"):

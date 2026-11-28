@@ -341,8 +341,23 @@ gw/auth-session-respond: func [request urow] [
     user-obj: gw/auth-user-value urow
     gw/auth-ok request 200 json/encode json/object gw/auth-pair "user" user-obj gw/auth-pair "csrf" block-at urow 5 none
 ]
-gw/auth-require-csrf: func [request urow] [
+gw/auth-request-csrf: func [request] [
     given: http/header request "X-CSRF-Token"
+    either = given none [
+        body: http/body request
+        body: either = 0 s/length body [ "{}" ] [ body ]
+        result: judge [
+            obj: json/decode body
+            either json/object? obj [
+                value: json/object-get obj "csrf"
+                either json/string? value [ value ] [ none ]
+            ] [ none ]
+        ]
+        either sin? result [ none ] [ result ]
+    ] [ given ]
+]
+gw/auth-require-csrf: func [request urow] [
+    given: gw/auth-request-csrf request
     either = given none [
         gw/auth-error request 403 "csrf token required"
     ] [
@@ -360,7 +375,7 @@ gw/auth-require-csrf: func [request urow] [
     ]
 ]
 gw/auth-logout-session: func [request urow] [
-    given: http/header request "X-CSRF-Token"
+    given: gw/auth-request-csrf request
     either = given none [
         gw/auth-error request 403 "csrf token required"
     ] [
