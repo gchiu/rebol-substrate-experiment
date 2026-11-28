@@ -262,6 +262,35 @@ def main():
             fail(f"browser-like POST with CSRF last returned {st} {data[:100]!r}")
         ok("browser-like request headers preserve X-CSRF-Token")
 
+        for i in range(12):
+            st, _, data = raw_req(
+                "POST", "/api/messages",
+                json.dumps({"text": f"history {i}", "group": "general",
+                            "csrf": hc_csrf}),
+                {"Cookie": hc_cookie})
+            if st != 201:
+                fail(f"history seed {i}: {st} {data[:100]!r}")
+
+        st, _, data = raw_req(
+            "GET", "/api/messages?group=general&latest=1&limit=9",
+            headers={"Cookie": hc_cookie})
+        latest = json.loads(data)
+        latest_ids = [m["id"] for m in latest["messages"]]
+        if st != 200 or len(latest_ids) != 9 or latest_ids != sorted(latest_ids):
+            fail(f"latest page invalid: {st} {latest_ids}")
+        if not latest.get("has_older"):
+            fail("latest page did not report older history")
+        st, _, data = raw_req(
+            "GET", "/api/messages?group=general&after=0&limit=9",
+            headers={"Cookie": hc_cookie})
+        first = json.loads(data)
+        first_ids = [m["id"] for m in first["messages"]]
+        if st != 200 or len(first_ids) != 9 or first_ids != sorted(first_ids):
+            fail(f"first page invalid: {st} {first_ids}")
+        if not first.get("has_more"):
+            fail("first page did not report more history")
+        ok("latest page and after-cursor pagination remain correct")
+
         caddy = CADDY.read_text()
         for marker in ("header_up X-Glon-Client-IP {remote_host}",
                        "header_up X-Forwarded-For {remote_host}"):

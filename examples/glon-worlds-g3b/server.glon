@@ -71,6 +71,11 @@ gw/scan-error: 0
 gw/scan-acc: ""
 
 gw/id-tag: mk-string reduce [ 123 34 105 100 34 58 ]
+gw/msg-open: mk-string reduce [ 123 34 109 101 115 115 97 103 101 115 34 58 91 ]
+gw/msg-mid: mk-string reduce [ 93 44 34 110 101 120 116 95 97 102 116 101 114 34 58 ]
+gw/msg-more: mk-string reduce [ 44 34 104 97 115 95 109 111 114 101 34 58 ]
+gw/msg-older: mk-string reduce [ 44 34 104 97 115 95 111 108 100 101 114 34 58 ]
+gw/close-brace: mk-string reduce [ 125 ]
 gw/parse-id: func [line i n] [
     either >= i s/length line [ -1 ] [
         b: s/at line i
@@ -91,6 +96,19 @@ gw/page-reverse: func [xs acc] [
         gw/page-reverse block-at xs 1 reduce [ block-at xs 0 acc ]
     ]
 ]
+gw/lines-json: func [xs] [
+    either = xs none [ "" ] [
+        rest: gw/lines-json block-at xs 1
+        either = 0 s/length rest [ block-at xs 0 ] [
+            s/+ block-at xs 0 s/+ "," rest
+        ]
+    ]
+]
+gw/messages-body: func [page next-id more older] [
+    s/+ gw/msg-open s/+ gw/lines-json page s/+ gw/msg-mid s/+ s/from-int next-id
+        s/+ gw/msg-more s/+ either more [ "true" ] [ "false" ]
+        s/+ gw/msg-older s/+ either older [ "true" ] [ "false" ] gw/close-brace
+]
 
 gw/scan-line: func [h line success failure] [
     either = 0 s/length line [ none ] [
@@ -103,22 +121,11 @@ gw/scan-line: func [h line success failure] [
                     either > id gw/scan-max [ gw/scan-max: id ] [ none ]
                 ] [
                     either > id gw/scan-after [
-                        result: judge [
-                            obj: json/decode line
-                            group: json/object-get obj "group"
-                            either str-eq group gw/scan-group [ obj ] [ none ]
-                        ]
-                        either sin? result [
-                            failure result
-                        ] [
-                            either = result none [ none ] [
-                                either < gw/scan-count gw/scan-limit [
-                                    gw/scan-page: reduce [ result gw/scan-page ]
-                                    gw/scan-count: + gw/scan-count 1
-                                    gw/scan-last: id
-                                ] [ gw/scan-has: 1 ]
-                            ]
-                        ]
+                        either < gw/scan-count gw/scan-limit [
+                            gw/scan-page: reduce [ line gw/scan-page ]
+                            gw/scan-count: + gw/scan-count 1
+                            gw/scan-last: id
+                        ] [ gw/scan-has: 1 ]
                     ] [ none ]
                 ]
             ]
@@ -139,7 +146,6 @@ gw/scan-finish: func [h success failure] [
     ]
     either h [ io/close h done :failure ] [ done none ]
 ]
-
 gw/scan-eof: func [h success failure] [
     either = 0 s/length gw/scan-acc [
         gw/scan-finish h :success :failure
@@ -152,7 +158,7 @@ gw/scan-eof: func [h success failure] [
 ]
 
 gw/scan-read: func [h success failure] [
-    io/read h 400
+    io/read h 1024
         func [chunk] [
             either = 0 s/length chunk [
                 gw/scan-eof h :success :failure
@@ -1028,6 +1034,8 @@ app/install: func [] [
                     group: gw/param query "group" gw/group
                     after-s: gw/param query "after" "0"
                     after: gw/parse-int after-s 0 0
+                    latest-s: gw/param query "latest" "0"
+                    latest: gw/parse-int latest-s 0 0
                     limit-s: gw/param query "limit" "9"
                     limit: gw/parse-int limit-s 0 0
                     either < after 0 [
@@ -1039,27 +1047,45 @@ app/install: func [] [
                             either > limit gw/max-page [
                                 gw/error request 400 "invalid after or limit"
                             ] [
-                                either gw/scan-busy [
-                                    gw/error request 503 "message history busy"
+                                either str-eq group gw/group [
+                                    either > latest 0 [
+                                        last-id: either = gw/next-id 1 [ 0 ] [ - gw/next-id 1 ]
+                                        after: either > last-id limit [ - last-id limit ] [ 0 ]
+                                        older: > after 0
+                                        either gw/scan-busy [
+                                            gw/error request 503 "message history busy"
+                                        ] [
+                                            gw/scan-busy: 1
+                                            gw/scan-store 2 gw/path group after limit
+                                                func [result] [
+                                                    gw/scan-busy: 0
+                                                    gw/ok-json request 200
+                                                        gw/messages-body block-at result 0 block-at result 1 0 older
+                                                ]
+                                                func [e] [
+                                                    gw/scan-busy: 0
+                                                    gw/error request 500 "message history unavailable"
+                                                ]
+                                        ]
+                                    ] [
+                                        either gw/scan-busy [
+                                            gw/error request 503 "message history busy"
+                                        ] [
+                                            gw/scan-busy: 1
+                                            gw/scan-store 2 gw/path group after limit
+                                                func [result] [
+                                                    gw/scan-busy: 0
+                                                    gw/ok-json request 200
+                                                        gw/messages-body block-at result 0 block-at result 1 block-at result 2 0
+                                                ]
+                                                func [e] [
+                                                    gw/scan-busy: 0
+                                                    gw/error request 500 "message history unavailable"
+                                                ]
+                                        ]
+                                    ]
                                 ] [
-                                    gw/scan-busy: 1
-                                    gw/scan-store 2 gw/path group after limit
-                                        func [result] [
-                                            gw/scan-busy: 0
-                                            page: block-at result 0
-                                            next-id: block-at result 1
-                                            more: block-at result 2
-                                            gw/ok-json request 200
-                                                json/encode json/object
-                                                    gw/jpair "messages" json/array page
-                                                    gw/jpair "next_after" next-id
-                                                    gw/jpair "has_more" either more [ json/true ] [ json/false ]
-                                                    none
-                                        ]
-                                        func [e] [
-                                            gw/scan-busy: 0
-                                            gw/error request 500 "message history unavailable"
-                                        ]
+                                    gw/ok-json request 200 gw/messages-body none 0 0 0
                                 ]
                             ]
                         ]
@@ -1087,7 +1113,8 @@ app/install: func [] [
                     ] [
                         id: gw/next-id
                         msg: gw/message-json id result author uid
-                        line: s/+ json/encode msg mk-string reduce [ 10 ]
+                        msg-json: json/encode msg
+                        line: s/+ msg-json mk-string reduce [ 10 ]
                         either > + gw/store-bytes s/length line gw/max-store [
                             gw/error request 413 "demo store full"
                         ] [

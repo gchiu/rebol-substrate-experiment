@@ -95,6 +95,7 @@ let pollHadError = false;
 let currentUser = null;
 let csrfToken = null;
 let authBusy = false;
+let hasOlder = false;
 
 const statusEl = document.getElementById("status");
 const messagesEl = document.getElementById("messages");
@@ -169,7 +170,7 @@ function render() {
       messagesEl.append(card);
     }
   }
-  olderEl.disabled = busy || windowStart <= 0;
+  olderEl.disabled = busy || (windowStart <= 0 && !hasOlder);
   if (all.length === 0) status("No messages yet.", null);
   else status(`${all.length} message${all.length === 1 ? "" : "s"} loaded; showing ${windowStart + 1}–${end}.`, null);
 }
@@ -274,6 +275,16 @@ async function fetchPage(after, limit) {
   return data;
 }
 
+async function fetchLatest(limit) {
+  const url = `/api/messages?group=${encodeURIComponent(GROUP)}` +
+              `&latest=1&limit=${encodeURIComponent(String(limit))}`;
+  const res = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" } });
+  if (!res.ok) throw await parseError(res);
+  const data = await res.json();
+  if (!Array.isArray(data.messages)) throw new Error("Malformed message page.");
+  return data;
+}
+
 async function fetchAll(after) {
   let cursor = after;
   let added = 0;
@@ -292,7 +303,7 @@ function setBusy(value) {
   busy = value;
   sendEl.disabled = value;
   refreshEl.disabled = value;
-  olderEl.disabled = value || windowStart <= 0;
+  olderEl.disabled = value || (windowStart <= 0 && !hasOlder);
 }
 
 function setUser(user) {
@@ -304,6 +315,7 @@ function setUser(user) {
   authEl.hidden = !!currentUser;
   chatEl.hidden = !currentUser;
   if (!currentUser) {
+    hasOlder = false;
     messagesEl.replaceChildren();
     olderEl.disabled = true;
   }
@@ -323,6 +335,7 @@ async function startChat(user, csrf) {
   csrfToken = csrf || null;
   byId.clear();
   windowStart = 0;
+  hasOlder = false;
   pollFailures = 0;
   pollHadError = false;
   await initial();
@@ -428,8 +441,10 @@ async function initial() {
   status("Loading messages…");
   try {
     byId.clear();
-    await fetchAll(0);
-    windowStart = Math.max(0, sorted().length - PAGE);
+    const data = await fetchLatest(PAGE);
+    addMessages(data.messages);
+    hasOlder = !!data.has_older;
+    windowStart = 0;
     render();
   } catch (e) {
     if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
@@ -459,9 +474,31 @@ async function refresh() {
 }
 
 async function older() {
-  if (busy || windowStart <= 0) return;
-  windowStart = Math.max(0, windowStart - PAGE);
-  render();
+  if (busy) return;
+  if (windowStart > 0) {
+    windowStart = Math.max(0, windowStart - PAGE);
+    render();
+    return;
+  }
+  if (!hasOlder) return;
+  const all = sorted();
+  const oldest = all.length ? all[0].id : 0;
+  setBusy(true);
+  status("Loading older messages…");
+  try {
+    const after = Math.max(0, oldest - 1 - PAGE);
+    const data = await fetchPage(after, PAGE);
+    addMessages(data.messages);
+    const remaining = sorted();
+    hasOlder = remaining.length > 0 && remaining[0].id > 1;
+    windowStart = 0;
+    render();
+  } catch (e) {
+    if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    status(String(e.message || e), "error");
+  } finally {
+    setBusy(false);
+  }
 }
 
 async function send() {
