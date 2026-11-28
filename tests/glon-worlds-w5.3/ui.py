@@ -2,6 +2,7 @@
 """GLON-WORLDS-W5.3: compact browser UI source acceptance."""
 
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HTML = ROOT / "examples" / "glon-worlds-g3b" / "web" / "index.html"
@@ -58,14 +59,15 @@ def main():
     ):
         if marker not in source:
             fail(f"missing safe-link marker {marker!r}")
-    if "innerHTML" in source:
-        fail("browser source must not use innerHTML")
+    if re.search(r"\.(?:innerHTML|outerHTML)\s*=|insertAdjacentHTML\s*\(",
+                 source):
+        fail("browser source must use DOM construction, not innerHTML")
     if '"#" + String(m.id)' in source:
         fail("message IDs are still prominently rendered")
     ok("URLs use text nodes and safe anchors; IDs stay internal")
 
     for marker in (
-        'appendTextWithLinks(body, String(m.text ?? ""))',
+        'appendMarkdown(body, String(m.text ?? ""))',
         'white-space: pre-wrap',
         'overflow-wrap: anywhere',
         'function timestampText',

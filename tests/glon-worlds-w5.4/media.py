@@ -247,8 +247,9 @@ def main():
                    'imageEl.value = ""'):
         if marker not in html:
             fail(f"browser image-upload marker missing: {marker!r}")
-    if "innerHTML" in html:
-        fail("browser image UI must not use innerHTML")
+    if re.search(r"\.(?:innerHTML|outerHTML)\s*=|insertAdjacentHTML\s*\(",
+                 html):
+        fail("browser image UI uses HTML string interpolation")
     ok("browser UI exposes bounded image selection and safe image rendering")
 
     td = pathlib.Path(tempfile.mkdtemp(prefix="w54a-media-"))

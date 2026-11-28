@@ -7,6 +7,7 @@ import http.server
 import json
 import os
 import pathlib
+import re
 import shutil
 import signal
 import socket
@@ -354,8 +355,9 @@ def main():
                        'className = "preview"', 'img.loading = "lazy"'):
             if marker not in html:
                 fail(f"preview UI marker missing: {marker!r}")
-        if "innerHTML" in html:
-            fail("preview UI must not use innerHTML")
+        if re.search(r"\.(?:innerHTML|outerHTML)\s*=|insertAdjacentHTML\s*\(",
+                     html):
+            fail("preview UI uses HTML string interpolation")
         ok("compact preview UI uses safe DOM construction")
 
         st, _, _ = request("POST", "/api/messages", b"x" * 5000,

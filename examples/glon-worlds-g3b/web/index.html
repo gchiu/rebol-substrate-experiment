@@ -192,6 +192,99 @@
     border: 1px solid #263747;
     background: #0b1117;
   }
+  /* W5.5: rendered Markdown. Compact by default; blocks expand only when used. */
+  .message .text.md { white-space: normal; }
+  .md p { margin: 0; }
+  .md p + p { margin-top: .18rem; }
+  .md h1, .md h2, .md h3, .md h4, .md h5, .md h6 {
+    margin: .22rem 0 .12rem;
+    line-height: 1.2;
+    font-weight: 650;
+    color: #e6f0f8;
+  }
+  .md h1 { font-size: 1.12rem; }
+  .md h2 { font-size: 1.04rem; }
+  .md h3 { font-size: .98rem; }
+  .md h4, .md h5, .md h6 { font-size: .92rem; color: #c9d9e7; }
+  .md ul, .md ol { margin: .12rem 0 .12rem 1.15rem; padding: 0; }
+  .md li { margin: 0 0 .04rem; }
+  .md li > ul, .md li > ol { margin-top: .04rem; }
+  .md blockquote {
+    margin: .15rem 0;
+    padding: .05rem 0 .05rem .55rem;
+    border-left: 2px solid #355064;
+    color: #b9cddd;
+  }
+  .md code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .82em;
+    background: #101a24;
+    border: 1px solid #22313f;
+    border-radius: .2rem;
+    padding: 0 .2rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .code-block {
+    margin: .25rem 0 .1rem;
+    border: 1px solid #263747;
+    border-radius: .35rem;
+    background: #0a1118;
+    overflow: hidden;
+    max-width: 100%;
+  }
+  .code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .12rem .35rem .12rem .5rem;
+    background: #0e1720;
+    border-bottom: 1px solid #1c2a37;
+  }
+  .code-lang {
+    color: #7f96ab;
+    font-size: .68rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .code-copy {
+    flex: 0 0 auto;
+    font: inherit;
+    font-size: .7rem;
+    color: #a9bfd2;
+    background: #14202b;
+    border: 1px solid #263747;
+    border-radius: .25rem;
+    padding: .05rem .4rem;
+    cursor: pointer;
+  }
+  .code-copy:hover { background: #1b2b39; color: #e6f0f8; }
+  .code-block pre {
+    margin: 0;
+    padding: .45rem .55rem;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 60vh;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .8rem;
+    line-height: 1.35;
+    tab-size: 4;
+  }
+  .code-block pre code {
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+  .hl-comment { color: #6f8a9e; font-style: italic; }
+  .hl-string { color: #a8d08d; }
+  .hl-number { color: #d7b36b; }
+  .hl-keyword { color: #7fb4e0; font-weight: 600; }
+  .hl-meta { color: #c79ad6; }
+  .hl-var { color: #d7b36b; }
   .preview {
     display: flex;
     gap: .5rem;
@@ -457,6 +550,13 @@ function timestampText(when, raw) {
   return when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
 
+/* ==== W5.5 MARKDOWN RENDERER (extracted by tests/glon-worlds-w5.5) ====
+ * Dependency-free, DOM-only renderer for untrusted message text. Every value
+ * is inserted with createTextNode/textContent; innerHTML is never used. Raw
+ * HTML is shown as text. Link targets are restricted to absolute http(s).
+ * Complexity is bounded: 1024-byte messages, inline depth 3, list depth 3,
+ * at most 400 logical lines and 3000 created elements per message.
+ */
 const URL_RE = /https?:\/\/[^\s<>"']+/gi;
 
 function appendTextWithLinks(container, text) {
@@ -488,6 +588,410 @@ function appendTextWithLinks(container, text) {
     container.append(document.createTextNode(text.slice(last)));
   }
 }
+
+const MD_MAX_ELEMENTS = 3000;
+const MD_MAX_INLINE_DEPTH = 3;
+const MD_MAX_LIST_LEVEL = 2;
+const MD_MAX_LINES = 400;
+const MD_MAX_INLINE_TEXT = 400;
+
+function mdSafeUrl(raw) {
+  if (typeof raw !== "string") return null;
+  if (raw.length < 1 || raw.length > 2048) return null;
+  if (/[\u0000-\u0020\u007f]/.test(raw)) return null;
+  if (!/^https?:\/\/[^\/\s]+/i.test(raw)) return null;
+  return raw;
+}
+
+function mdAppendInline(parent, text, depth, counter) {
+  const src = String(text == null ? "" : text);
+  if (depth > MD_MAX_INLINE_DEPTH || counter.n >= MD_MAX_ELEMENTS) {
+    appendTextWithLinks(parent, src);
+    return;
+  }
+  let buf = "";
+  function flush() {
+    if (!buf) return;
+    const parts = buf.split("\n");
+    for (let k = 0; k < parts.length; k++) {
+      if (k) {
+        parent.append(document.createElement("br"));
+        counter.n++;
+      }
+      if (parts[k]) appendTextWithLinks(parent, parts[k]);
+    }
+    buf = "";
+  }
+  let i = 0;
+  while (i < src.length && counter.n < MD_MAX_ELEMENTS) {
+    const c = src[i];
+    if (c === "\\" && i + 1 < src.length &&
+        /[\\`*_{}\[\]()#+\-.!>~|]/.test(src[i + 1])) {
+      buf += src[i + 1];
+      i += 2;
+      continue;
+    }
+    if (c === "`") {
+      const end = src.indexOf("`", i + 1);
+      if (end > i + 1 && end - i <= 200) {
+        flush();
+        const el = document.createElement("code");
+        el.textContent = src.slice(i + 1, end);
+        parent.append(el);
+        counter.n++;
+        i = end + 1;
+        continue;
+      }
+      buf += c;
+      i++;
+      continue;
+    }
+    if (c === "*" || c === "_") {
+      const dbl = src[i + 1] === c;
+      const marker = dbl ? c + c : c;
+      let end = -1;
+      let from = i + marker.length;
+      while (from < src.length) {
+        const at = src.indexOf(marker, from);
+        if (at < 0) break;
+        if (at > i + marker.length && src[at - 1] !== " " &&
+            at - (i + marker.length) <= MD_MAX_INLINE_TEXT &&
+            src.slice(i + marker.length, at).trim()) {
+          end = at;
+          break;
+        }
+        from = at + 1;
+      }
+      if (end > i + marker.length) {
+        const inner = src.slice(i + marker.length, end);
+        flush();
+        const el = document.createElement(dbl ? "strong" : "em");
+        mdAppendInline(el, inner, depth + 1, counter);
+        parent.append(el);
+        counter.n++;
+        i = end + marker.length;
+        continue;
+      }
+      buf += c;
+      i++;
+      continue;
+    }
+    if (c === "[") {
+      const m = /^\[([^\]\n]{1,200})\]\(([^) \n]{1,2048})\)/.exec(src.slice(i));
+      if (m) {
+        const href = mdSafeUrl(m[2]);
+        flush();
+        if (href) {
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = m[1];
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          parent.append(a);
+        } else {
+          parent.append(document.createTextNode(m[1]));
+        }
+        counter.n++;
+        i += m[0].length;
+        continue;
+      }
+    }
+    buf += c;
+    i++;
+  }
+  flush();
+}
+
+const MD_HL_ALIASES = {
+  glon: "glon", rebol: "rebol", red: "rebol",
+  c: "c", h: "c",
+  python: "python", py: "python", python3: "python",
+  javascript: "js", js: "js", node: "js", mjs: "js",
+  shell: "shell", sh: "shell", bash: "shell", zsh: "shell", console: "shell"
+};
+
+const MD_HL_KEYWORDS = {
+  glon: ["func", "either", "do", "reduce", "values", "raise", "judge",
+         "return", "set", "get", "none", "true", "false", "if", "unless",
+         "loop", "repeat", "foreach", "while", "until", "make", "object",
+         "select", "either?"],
+  rebol: ["func", "function", "either", "do", "reduce", "return", "set",
+          "get", "none", "true", "false", "if", "unless", "loop", "repeat",
+          "foreach", "while", "until", "make", "object", "switch", "case"],
+  c: ["int", "char", "long", "short", "unsigned", "signed", "void", "float",
+      "double", "struct", "union", "enum", "typedef", "static", "const",
+      "extern", "return", "if", "else", "for", "while", "do", "switch",
+      "case", "break", "continue", "sizeof", "goto", "volatile", "inline"],
+  python: ["def", "class", "return", "if", "elif", "else", "for", "while",
+           "in", "is", "not", "and", "or", "import", "from", "as", "try",
+           "except", "finally", "with", "lambda", "yield", "raise", "pass",
+           "None", "True", "False", "global", "nonlocal", "assert", "async",
+           "await", "match", "case"],
+  js: ["function", "const", "let", "var", "return", "if", "else", "for",
+       "while", "do", "switch", "case", "break", "continue", "new", "class",
+       "extends", "import", "export", "from", "async", "await", "try",
+       "catch", "finally", "throw", "typeof", "instanceof", "in", "of",
+       "this", "null", "undefined", "true", "false", "yield"],
+  shell: ["if", "then", "else", "elif", "fi", "for", "in", "do", "done",
+          "while", "until", "case", "esac", "function", "return", "local",
+          "export", "readonly", "shift", "set", "unset", "trap"]
+};
+
+function mdHighlightRules(lang) {
+  const kw = MD_HL_KEYWORDS[lang];
+  const rules = [];
+  if (lang === "c" || lang === "js") {
+    rules.push([/\/\/[^\n]*/y, "comment"]);
+    rules.push([/\/\*[\s\S]*?(?:\*\/|$)/y, "comment"]);
+  } else if (lang === "python" || lang === "shell") {
+    rules.push([/#[^\n]*/y, "comment"]);
+  } else if (lang === "glon" || lang === "rebol") {
+    rules.push([/;[^\n]*/y, "comment"]);
+  }
+  if (lang === "python") {
+    rules.push([/"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)/y, "string"]);
+  }
+  if (lang === "js") {
+    rules.push([/`(?:[^`\\]|\\.)*(?:`|$)/y, "string"]);
+  }
+  rules.push([/"(?:[^"\\\n]|\\.)*(?:"|$)/y, "string"]);
+  rules.push([/'(?:[^'\\\n]|\\.)*(?:'|$)/y, "string"]);
+  if (lang === "c") {
+    rules.push([/#[ \t]*[A-Za-z_][A-Za-z0-9_]*/y, "meta"]);
+  }
+  if (lang === "shell") {
+    rules.push([/\$\{[^}\n]{1,80}\}|\$[A-Za-z_][A-Za-z0-9_]*/y, "var"]);
+  }
+  if (kw && kw.length) {
+    rules.push([/\b[A-Za-z_][A-Za-z0-9_]*\b/y, null]);
+  }
+  rules.push([/\b\d+(?:\.\d+)?\b/y, "number"]);
+  return rules;
+}
+
+function mdHighlight(codeEl, code, lang) {
+  const rules = mdHighlightRules(lang);
+  const keywords = MD_HL_KEYWORDS[lang] || [];
+  let i = 0;
+  while (i < code.length) {
+    let matched = null;
+    for (const rule of rules) {
+      const re = rule[0];
+      re.lastIndex = i;
+      const m = re.exec(code);
+      if (m && m.index === i && m[0].length) {
+        let cls = rule[1];
+        if (cls === null) {
+          cls = keywords.indexOf(m[0]) >= 0 ? "keyword" : null;
+        }
+        matched = [m[0], cls];
+        break;
+      }
+    }
+    if (!matched) {
+      let j = i + 1;
+      while (j < code.length && !/[A-Za-z0-9_"'#\/;$]/.test(code[j])) j++;
+      codeEl.append(document.createTextNode(code.slice(i, j)));
+      i = j;
+      continue;
+    }
+    if (matched[1]) {
+      const span = document.createElement("span");
+      span.className = "hl-" + matched[1];
+      span.textContent = matched[0];
+      codeEl.append(span);
+    } else {
+      codeEl.append(document.createTextNode(matched[0]));
+    }
+    i += matched[0].length;
+  }
+}
+
+function mdCopyCode(button, code) {
+  function done(ok) {
+    button.textContent = ok ? "Copied" : "Copy failed";
+    setTimeout(function () { button.textContent = "Copy"; }, 1200);
+  }
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard &&
+        navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () { done(true); },
+                                               function () { done(false); });
+      return;
+    }
+  } catch (_) { /* fall through */ }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = code;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    done(ok);
+  } catch (_) {
+    done(false);
+  }
+}
+
+function mdCodeBlock(container, lang, code, counter) {
+  const box = document.createElement("div");
+  box.className = "code-block";
+  const head = document.createElement("div");
+  head.className = "code-head";
+  const label = document.createElement("span");
+  label.className = "code-lang";
+  label.textContent = lang || "text";
+  const button = document.createElement("button");
+  button.className = "code-copy";
+  button.setAttribute("type", "button");
+  button.setAttribute("aria-label", "Copy code");
+  button.textContent = "Copy";
+  button.addEventListener("click", function () { mdCopyCode(button, code); });
+  head.append(label, button);
+  const pre = document.createElement("pre");
+  const codeEl = document.createElement("code");
+  const known = MD_HL_ALIASES[lang] || null;
+  if (known) codeEl.className = "lang-" + known;
+  if (known) mdHighlight(codeEl, code, known);
+  else codeEl.textContent = code;
+  pre.append(codeEl);
+  box.append(head, pre);
+  container.append(box);
+  counter.n++;
+}
+
+function mdListTree(items) {
+  const roots = [];
+  const stack = [];
+  for (const item of items) {
+    while (stack.length && item.level <= stack[stack.length - 1].level) stack.pop();
+    const node = { text: item.text, ordered: item.ordered, level: item.level,
+                   children: [] };
+    if (stack.length) stack[stack.length - 1].children.push(node);
+    else roots.push(node);
+    stack.push(node);
+  }
+  return roots;
+}
+
+function mdRenderList(container, items, counter) {
+  let i = 0;
+  while (i < items.length && counter.n < MD_MAX_ELEMENTS) {
+    const ordered = items[i].ordered;
+    const group = [];
+    while (i < items.length && items[i].ordered === ordered) group.push(items[i++]);
+    const list = document.createElement(ordered ? "ol" : "ul");
+    list.className = "md-list";
+    for (const node of group) {
+      if (counter.n >= MD_MAX_ELEMENTS) break;
+      const li = document.createElement("li");
+      mdAppendInline(li, node.text, 0, counter);
+      if (node.children.length) mdRenderList(li, node.children, counter);
+      list.append(li);
+      counter.n++;
+    }
+    container.append(list);
+    counter.n++;
+  }
+}
+
+function mdIsListLine(line) {
+  return /^[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]+\S/.test(line);
+}
+
+function mdRender(container, text) {
+  const counter = { n: 0 };
+  const norm = String(text == null ? "" : text)
+    .replace(/\r\n?/g, "\n")
+    .replace(/\u0000/g, "");
+  if (!norm.trim()) return container;
+  const lines = norm.split("\n").slice(0, MD_MAX_LINES);
+  let i = 0;
+  while (i < lines.length && counter.n < MD_MAX_ELEMENTS) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+    const fence = /^```[ \t]*([A-Za-z0-9_+.#-]{0,20})[ \t]*$/.exec(line);
+    if (fence) {
+      const lang = fence[1].toLowerCase();
+      const body = [];
+      i++;
+      while (i < lines.length && !/^```[ \t]*$/.test(lines[i])) {
+        body.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      mdCodeBlock(container, lang, body.join("\n"), counter);
+      continue;
+    }
+    const heading = /^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$/.exec(line);
+    if (heading) {
+      const el = document.createElement("h" + heading[1].length);
+      mdAppendInline(el, heading[2], 0, counter);
+      container.append(el);
+      counter.n++;
+      i++;
+      continue;
+    }
+    if (/^[ \t]*>/.test(line)) {
+      const quote = [];
+      while (i < lines.length && /^[ \t]*>/.test(lines[i])) {
+        quote.push(lines[i].replace(/^[ \t]*>[ \t]?/, ""));
+        i++;
+      }
+      const bq = document.createElement("blockquote");
+      mdAppendInline(bq, quote.join("\n"), 0, counter);
+      container.append(bq);
+      counter.n++;
+      continue;
+    }
+    if (mdIsListLine(line)) {
+      const items = [];
+      while (i < lines.length) {
+        const m = /^([ \t]*)([-*+]|\d{1,9}[.)])[ \t]+(.*)$/.exec(lines[i]);
+        if (!m) {
+          if (/^[ \t]{2,}\S/.test(lines[i]) && items.length) {
+            items[items.length - 1].text += "\n" + lines[i].trim();
+            i++;
+            continue;
+          }
+          break;
+        }
+        const spaces = m[1].replace(/\t/g, "  ").length;
+        items.push({
+          level: Math.min(MD_MAX_LIST_LEVEL, Math.max(0, Math.floor(spaces / 2))),
+          ordered: /^\d/.test(m[2]),
+          text: m[3]
+        });
+        i++;
+      }
+      mdRenderList(container, mdListTree(items), counter);
+      continue;
+    }
+    const para = [];
+    while (i < lines.length && lines[i].trim() &&
+           !/^```[ \t]*[A-Za-z0-9_+.#-]*[ \t]*$/.test(lines[i]) &&
+           !/^(#{1,6})[ \t]+\S/.test(lines[i]) &&
+           !/^[ \t]*>/.test(lines[i]) &&
+           !mdIsListLine(lines[i])) {
+      para.push(lines[i]);
+      i++;
+    }
+    const p = document.createElement("p");
+    mdAppendInline(p, para.join("\n"), 0, counter);
+    container.append(p);
+    counter.n++;
+  }
+  return container;
+}
+
+function appendMarkdown(container, text) {
+  container.classList.add("md");
+  return mdRender(container, text);
+}
+/* ==== END W5.5 MARKDOWN RENDERER ==== */
 
 function appendDateSeparator(when, key) {
   const sep = document.createElement("div");
@@ -617,8 +1121,8 @@ function messageElement(m) {
 
   const body = document.createElement("div");
   body.className = "text";
-  /* Message text is untrusted: text nodes and safe anchors only. */
-  appendTextWithLinks(body, String(m.text ?? ""));
+  /* Message text is untrusted: W5.5 renders Markdown into DOM nodes only. */
+  appendMarkdown(body, String(m.text ?? ""));
   appendImage(body, m.image);
   appendPreview(body, m.preview);
 
