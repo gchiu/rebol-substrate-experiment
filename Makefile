@@ -1156,6 +1156,10 @@ w5.1-test:
 	python3 tests/glon-worlds-w5.1/pilot.py
 .PHONY: w5.1-test
 
+w5.3-ui-test:
+	python3 tests/glon-worlds-w5.3/ui.py
+.PHONY: w5.3-ui-test
+
 # ---- JSON vocabulary tests (ordinary Glon; no OpenSSL) ---------------------
 # The general JSON module and its full focused suite exceed the constrained
 # profile's 14,800-cell loader heap, so this test build uses the documented

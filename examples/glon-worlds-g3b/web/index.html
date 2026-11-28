@@ -5,45 +5,241 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glon Worlds</title>
 <style>
-  :root { color-scheme: light dark; }
+  :root {
+    color-scheme: light dark;
+    --bg: #10161d;
+    --panel: #0d151d;
+    --line: #263747;
+    --text: #e8eef5;
+    --muted: #8aa1b7;
+    --accent: #8fd3ff;
+    --button: #1c2c3b;
+    --button-border: #2b3d50;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.45 system-ui, sans-serif; background: #10161d; color: #e8eef5; }
-  header { padding: 1rem; background: #172331; border-bottom: 1px solid #2b3d50; display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
-  h1 { margin: 0; font-size: 1.35rem; }
-  #group { padding: .15rem .55rem; border-radius: 999px; background: #27445d; color: #cfe6ff; }
-  main { max-width: 55rem; margin: 0 auto; padding: 1rem; }
-  #status { max-width: 55rem; margin: 1rem auto 0; padding: .6rem .9rem; border-radius: .5rem; background: #1b2a38; color: #b9cce0; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font: 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .app-header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.35rem;
+    padding: .35rem .7rem;
+    background: #172331;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 { margin: 0; font-size: 1rem; line-height: 1.2; }
+  #group {
+    padding: .05rem .45rem;
+    border-radius: 999px;
+    background: #27445d;
+    color: #cfe6ff;
+    font-size: .75rem;
+  }
+  #user {
+    margin-left: auto;
+    max-width: 35vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: .78rem;
+  }
+  #status {
+    flex: 0 0 auto;
+    min-height: 1.35rem;
+    padding: .15rem .7rem;
+    background: var(--panel);
+    border-bottom: 1px solid #1e2c39;
+    color: var(--muted);
+    font-size: .76rem;
+  }
   #status[data-kind="error"] { background: #4a2024; color: #ffd6da; }
   #status[data-kind="success"] { background: #1d3a2a; color: #c9f6d5; }
-  #messages { display: flex; flex-direction: column; gap: .65rem; min-height: 5rem; }
-  article { background: #182635; border: 1px solid #2b3d50; border-radius: .6rem; padding: .7rem .85rem; }
-  article header { all: unset; display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; color: #9bb4cc; font-size: .85rem; }
-  article .author { color: #8fd3ff; font-weight: 600; }
-  article .text { margin-top: .35rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .empty { color: #9bb4cc; font-style: italic; }
-  .bar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: 1rem auto; max-width: 55rem; }
-  button, textarea { font: inherit; }
-  button { cursor: pointer; border: 1px solid #3a6488; background: #24415a; color: #e8eef5; border-radius: .45rem; padding: .55rem .8rem; }
-  button:disabled { opacity: .55; cursor: default; }
-  #older { background: #1c2c3b; }
-  #user { margin-left: auto; color: #9bb4cc; font-size: .9rem; }
-  #logout { background: #1c2c3b; padding: .35rem .65rem; }
-  form { display: grid; gap: .55rem; grid-template-columns: 1fr auto; max-width: 55rem; margin: 0 auto 1rem; padding: 0 1rem; }
-  textarea { min-height: 3.2rem; resize: vertical; padding: .6rem .7rem; border-radius: .5rem; border: 1px solid #3a6488; background: #0d151d; color: #e8eef5; }
-  button[type="submit"] { align-self: end; }
-  #auth { max-width: 55rem; margin: 1rem auto; padding: 0 1rem; display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
-  .auth-form { display: grid; grid-template-columns: 1fr; gap: .55rem; margin: 0; padding: 1rem; background: #182635; border: 1px solid #2b3d50; border-radius: .6rem; }
-  .auth-form h2 { margin: 0 0 .25rem; font-size: 1.05rem; }
-  .auth-form label { display: grid; gap: .25rem; font-size: .9rem; color: #b9cce0; }
-  .auth-form input { font: inherit; padding: .5rem .6rem; border-radius: .45rem; border: 1px solid #3a6488; background: #0d151d; color: #e8eef5; }
+  #auth {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    width: 100%;
+    max-width: 60rem;
+    margin: 1rem auto;
+    padding: 0 1rem;
+    display: grid;
+    gap: .8rem;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+  }
+  .auth-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .45rem;
+    margin: 0;
+    padding: .8rem;
+    background: #182635;
+    border: 1px solid var(--line);
+    border-radius: .45rem;
+  }
+  .auth-form h2 { margin: 0 0 .15rem; font-size: 1rem; }
+  .auth-form label { display: grid; gap: .2rem; font-size: .82rem; color: #b9cce0; }
+  .auth-form input {
+    font: inherit;
+    padding: .35rem .5rem;
+    border-radius: .35rem;
+    border: 1px solid #3a6488;
+    background: var(--panel);
+    color: var(--text);
+  }
   .auth-form button { width: 100%; }
-  #auth[hidden], #chat[hidden], #logout[hidden] { display: none; }
-  @media (max-width: 46rem) { #auth { grid-template-columns: 1fr; } }
-  @media (max-width: 34rem) { form { grid-template-columns: 1fr; } button[type="submit"] { width: 100%; } }
+  #chat[hidden], #auth[hidden], #logout[hidden] { display: none; }
+  #chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .toolbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: .25rem .65rem 0;
+  }
+  button, textarea { font: inherit; }
+  button {
+    cursor: pointer;
+    padding: .2rem .55rem;
+    border: 1px solid var(--button-border);
+    border-radius: .3rem;
+    background: var(--button);
+    color: var(--text);
+    font-size: .78rem;
+  }
+  button:disabled { opacity: .5; cursor: default; }
+  #older { background: transparent; }
+  #logout { padding: .15rem .5rem; font-size: .75rem; }
+  main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    display: flex;
+  }
+  #messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: .1rem 0 .4rem;
+    scrollbar-gutter: stable;
+  }
+  .message {
+    display: grid;
+    grid-template-columns: 3.1rem minmax(3.5rem, max-content) minmax(0, 1fr);
+    column-gap: .45rem;
+    align-items: baseline;
+    padding: .1rem .65rem;
+    border-radius: .2rem;
+  }
+  .message:hover { background: #16222e; }
+  .message .time {
+    color: #7f96ab;
+    font-size: .74rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .message .author {
+    max-width: 9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .message .text {
+    min-width: 0;
+    color: #dbe7f1;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .message .text a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .date-sep {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: .4rem .65rem .15rem;
+    color: #87a0b7;
+    font-size: .68rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .date-sep::before, .date-sep::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #22313f;
+  }
+  .empty {
+    margin: .5rem .65rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  #send {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .4rem;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: .35rem .65rem .55rem;
+  }
+  textarea {
+    min-height: 2.3rem;
+    max-height: 8rem;
+    resize: vertical;
+    padding: .35rem .5rem;
+    border: 1px solid #3a6488;
+    border-radius: .35rem;
+    background: var(--panel);
+    color: var(--text);
+  }
+  button[type="submit"] { align-self: end; }
+  @media (max-width: 46rem) {
+    #auth { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 40rem) {
+    .app-header { min-height: 2.1rem; padding: .3rem .5rem; }
+    #user { max-width: 25vw; }
+    .message {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 .4rem;
+      padding: .12rem .5rem;
+    }
+    .message .time { flex: 0 0 2.7rem; }
+    .message .author { flex: 0 1 auto; max-width: 7rem; }
+    .message .text { flex: 1 1 12rem; }
+    #send { grid-template-columns: 1fr; }
+    button[type="submit"] { width: 100%; }
+  }
 </style>
 </head>
 <body>
-<header>
+<header class="app-header">
   <h1>Glon Worlds</h1>
   <span id="group">general</span>
   <span id="user"></span>
@@ -67,15 +263,15 @@
   </form>
 </section>
 <div id="chat" hidden>
+<div class="toolbar">
+  <button id="older" type="button" disabled>Load older</button>
+  <button id="refresh" type="button">Refresh</button>
+</div>
 <main>
-  <div class="bar">
-    <button id="older" type="button" disabled>Load older</button>
-    <button id="refresh" type="button">Refresh</button>
-  </div>
-  <div id="messages"></div>
+  <div id="messages" role="log" aria-live="polite"></div>
 </main>
 <form id="send">
-  <textarea id="text" maxlength="1024" placeholder="Write a message…" aria-label="Message"></textarea>
+  <textarea id="text" rows="1" maxlength="1024" placeholder="Write a message…" aria-label="Message"></textarea>
   <button type="submit" id="send-button">Send</button>
 </form>
 </div>
@@ -86,7 +282,7 @@ const PAGE = 9;                 /* W2 server maximum page size */
 const POLL_MS = 2000;
 const MAX_BACKOFF_MS = 30000;
 const byId = new Map();
-let windowStart = 0;
+let renderedDay = null;
 let busy = false;
 let pollTimer = null;
 let pollInFlight = false;
@@ -139,56 +335,148 @@ function addMessages(messages) {
   return added;
 }
 
-function timestampText(when, raw) {
-  if (Number.isNaN(when.getTime())) return raw;
-  const now = new Date();
-  const today = when.getFullYear() === now.getFullYear() &&
-                when.getMonth() === now.getMonth() &&
-                when.getDate() === now.getDate();
-  if (today) {
-    return when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  }
-  return when.toLocaleDateString([], { year: "numeric", month: "short", day: "numeric" });
+function sameDay(a, b) {
+  return a.getFullYear() === b.getFullYear() &&
+         a.getMonth() === b.getMonth() &&
+         a.getDate() === b.getDate();
 }
 
-function render() {
-  const all = sorted();
-  const end = Math.min(all.length, windowStart + PAGE);
+function dayKey(when) {
+  if (Number.isNaN(when.getTime())) return "invalid";
+  return `${when.getFullYear()}-${when.getMonth()}-${when.getDate()}`;
+}
+
+function dayLabel(when, key) {
+  if (key === "invalid") return "Unknown date";
+  const now = new Date();
+  if (sameDay(when, now)) return "Today";
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  if (sameDay(when, yesterday)) return "Yesterday";
+  let label = when.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
+  if (when.getFullYear() !== now.getFullYear()) {
+    label += ", " + when.getFullYear();
+  }
+  return label;
+}
+
+function timestampText(when, raw) {
+  if (Number.isNaN(when.getTime())) return raw;
+  return when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+const URL_RE = /https?:\/\/[^\s<>"']+/gi;
+
+function appendTextWithLinks(container, text) {
+  let last = 0;
+  let match;
+  URL_RE.lastIndex = 0;
+  while ((match = URL_RE.exec(text)) !== null) {
+    let url = match[0];
+    while (url.length > 8 && /[.,!?;:)\]}]$/.test(url)) {
+      url = url.slice(0, -1);
+    }
+    if (match.index > last) {
+      container.append(document.createTextNode(text.slice(last, match.index)));
+    }
+    if (/^https?:\/\/\S+$/i.test(url)) {
+      const link = document.createElement("a");
+      link.href = url;
+      link.textContent = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      container.append(link);
+      last = match.index + url.length;
+    } else {
+      container.append(document.createTextNode(match[0]));
+      last = match.index + match[0].length;
+    }
+  }
+  if (last < text.length) {
+    container.append(document.createTextNode(text.slice(last)));
+  }
+}
+
+function appendDateSeparator(when, key) {
+  const sep = document.createElement("div");
+  sep.className = "date-sep";
+  sep.setAttribute("role", "separator");
+  sep.textContent = dayLabel(when, key);
+  messagesEl.append(sep);
+}
+
+function messageElement(m) {
+  const row = document.createElement("div");
+  row.className = "message";
+  row.dataset.id = String(m.id);
+
+  const rawWhen = String(m.created_at ?? "");
+  const when = new Date(rawWhen);
+  const time = document.createElement("time");
+  time.className = "time";
+  if (!Number.isNaN(when.getTime())) {
+    time.dateTime = when.toISOString();
+    time.title = when.toLocaleString();
+  }
+  time.textContent = timestampText(when, rawWhen);
+
+  const author = document.createElement("span");
+  author.className = "author";
+  author.textContent = String(m.author ?? "unknown");
+
+  const body = document.createElement("div");
+  body.className = "text";
+  /* Message text is untrusted: text nodes and safe anchors only. */
+  appendTextWithLinks(body, String(m.text ?? ""));
+
+  row.append(time, author, body);
+  return row;
+}
+
+function appendMessage(m) {
+  const when = new Date(String(m.created_at ?? ""));
+  const key = dayKey(when);
+  if (key !== renderedDay) {
+    appendDateSeparator(when, key);
+    renderedDay = key;
+  }
+  messagesEl.append(messageElement(m));
+}
+
+function appendMessages(messages) {
+  if (!messages.length) return;
+  const empty = messagesEl.querySelector(".empty");
+  if (empty) empty.remove();
+  for (const m of messages) appendMessage(m);
+}
+
+function isAtBottom() {
+  return messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 32;
+}
+
+function scrollToBottom() {
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function render(options) {
+  const opts = options || {};
+  const oldTop = messagesEl.scrollTop;
+  const oldHeight = messagesEl.scrollHeight;
   messagesEl.replaceChildren();
+  renderedDay = null;
+  const all = sorted();
   if (all.length === 0) {
     const p = document.createElement("p");
     p.className = "empty";
     p.textContent = "No messages in this group yet.";
     messagesEl.append(p);
   } else {
-    for (const m of all.slice(windowStart, end)) {
-      const card = document.createElement("article");
-      const head = document.createElement("header");
-      const author = document.createElement("span");
-      author.className = "author";
-      author.textContent = String(m.author ?? "unknown");
-      const id = document.createElement("span");
-      id.textContent = "#" + String(m.id);
-      const time = document.createElement("time");
-      const rawWhen = String(m.created_at ?? "");
-      const when = new Date(rawWhen);
-      if (!Number.isNaN(when.getTime())) {
-        time.dateTime = when.toISOString();
-        time.title = when.toLocaleString();
-      }
-      time.textContent = timestampText(when, rawWhen);
-      head.append(author, id, time);
-      const body = document.createElement("div");
-      body.className = "text";
-      /* Message text is untrusted: assign text content only. */
-      body.textContent = String(m.text ?? "");
-      card.append(head, body);
-      messagesEl.append(card);
-    }
+    appendMessages(all);
   }
-  olderEl.disabled = busy || (windowStart <= 0 && !hasOlder);
+  if (opts.bottom) scrollToBottom();
+  else if (opts.anchor) messagesEl.scrollTop = oldTop + (messagesEl.scrollHeight - oldHeight);
+  else messagesEl.scrollTop = oldTop;
   if (all.length === 0) status("No messages yet.", null);
-  else status(`${all.length} message${all.length === 1 ? "" : "s"} loaded; showing ${windowStart + 1}–${end}.`, null);
+  else status(`${all.length} message${all.length === 1 ? "" : "s"} loaded.`, null);
 }
 
 function httpError(message, statusCode) {
@@ -220,10 +508,6 @@ function newestId() {
   return all.length ? all[all.length - 1].id : 0;
 }
 
-function atNewestView() {
-  return windowStart + PAGE >= byId.size;
-}
-
 function resetPolling() {
   pollFailures = 0;
   pollHadError = false;
@@ -245,7 +529,7 @@ async function poll() {
   if (document.visibilityState === "hidden" || !currentUser) return;
   if (pollInFlight || busy) { schedulePoll(POLL_MS); return; }
   pollInFlight = true;
-  const stayAtNewest = atNewestView();
+  const wasAtBottom = isAtBottom();
   const recovering = pollHadError;
   const before = byId.size;
   try {
@@ -253,8 +537,8 @@ async function poll() {
     const added = byId.size - before;
     pollFailures = 0;
     if (added) {
-      if (stayAtNewest) windowStart = Math.max(0, sorted().length - PAGE);
-      render();
+      appendMessages(sorted().slice(before));
+      if (wasAtBottom) scrollToBottom();
       status(`${added} new message${added === 1 ? "" : "s"} loaded.`, "success");
     } else if (recovering) {
       status(`${byId.size} message${byId.size === 1 ? "" : "s"} loaded.`, null);
@@ -268,8 +552,8 @@ async function poll() {
     pollFailures++;
     pollHadError = true;
     if (byId.size > before) {
-      if (stayAtNewest) windowStart = Math.max(0, sorted().length - PAGE);
-      render();
+      appendMessages(sorted().slice(before));
+      if (wasAtBottom) scrollToBottom();
     }
     status(`Live updates paused: ${pollErrorText(e)} Retrying…`, "error");
   } finally {
@@ -319,7 +603,7 @@ function setBusy(value) {
   busy = value;
   sendEl.disabled = value;
   refreshEl.disabled = value;
-  olderEl.disabled = value || (windowStart <= 0 && !hasOlder);
+  olderEl.disabled = value || !hasOlder;
 }
 
 function setUser(user) {
@@ -332,6 +616,7 @@ function setUser(user) {
   chatEl.hidden = !currentUser;
   if (!currentUser) {
     hasOlder = false;
+    renderedDay = null;
     messagesEl.replaceChildren();
     olderEl.disabled = true;
   }
@@ -341,7 +626,6 @@ function stopChat(message, kind) {
   if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
   pollInFlight = false;
   byId.clear();
-  windowStart = 0;
   setUser(null);
   if (message) status(message, kind || null);
 }
@@ -350,7 +634,6 @@ async function startChat(user, csrf) {
   setUser(user);
   csrfToken = csrf || null;
   byId.clear();
-  windowStart = 0;
   hasOlder = false;
   pollFailures = 0;
   pollHadError = false;
@@ -460,8 +743,7 @@ async function initial() {
     const data = await fetchLatest(PAGE);
     addMessages(data.messages);
     hasOlder = !!data.has_older;
-    windowStart = 0;
-    render();
+    render({ bottom: true });
   } catch (e) {
     if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
     status(String(e.message || e), "error");
@@ -476,8 +758,7 @@ async function refresh() {
   status("Refreshing…");
   try {
     const added = await fetchAll(newestId());
-    windowStart = Math.max(0, sorted().length - PAGE);
-    render();
+    render({ bottom: true });
     if (added) status(`Loaded ${added} new message${added === 1 ? "" : "s"}.`, "success");
     else status("Already up to date.", null);
     resetPolling();
@@ -490,13 +771,7 @@ async function refresh() {
 }
 
 async function older() {
-  if (busy) return;
-  if (windowStart > 0) {
-    windowStart = Math.max(0, windowStart - PAGE);
-    render();
-    return;
-  }
-  if (!hasOlder) return;
+  if (busy || !hasOlder) return;
   const all = sorted();
   const oldest = all.length ? all[0].id : 0;
   setBusy(true);
@@ -504,11 +779,12 @@ async function older() {
   try {
     const after = Math.max(0, oldest - 1 - PAGE);
     const data = await fetchPage(after, PAGE);
-    addMessages(data.messages);
+    const added = addMessages(data.messages);
     const remaining = sorted();
-    hasOlder = remaining.length > 0 && remaining[0].id > 1;
-    windowStart = 0;
-    render();
+    hasOlder = added > 0 && remaining.length > 0 && remaining[0].id > 1;
+    render({ anchor: true });
+    if (added) status(`Loaded ${added} older message${added === 1 ? "" : "s"}.`, "success");
+    else status("No older messages.", null);
   } catch (e) {
     if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
     status(String(e.message || e), "error");
@@ -535,9 +811,8 @@ async function send() {
     if (!res.ok) throw await parseError(res);
     const m = await res.json();
     addMessages([m]);
-    windowStart = Math.max(0, sorted().length - PAGE);
     textEl.value = "";
-    render();
+    render({ bottom: true });
     status("Message sent.", "success");
     resetPolling();
   } catch (e) {
