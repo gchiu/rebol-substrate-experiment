@@ -18,6 +18,10 @@
 #
 # Output: dist/GlonView-Windows-Demo/ (uploaded as an artifact).
 set -euo pipefail
+# everything this script prints also goes to dist/package-check/package.log
+# (uploaded even when the script fails)
+mkdir -p dist/package-check
+exec > >(tee dist/package-check/package.log) 2>&1
 OUT=dist/GlonView-Windows-Demo
 B=view/build
 [ -f "$B/glon_demo_4m.exe" ] || { echo "package: $B/glon_demo_4m.exe not built" >&2; exit 1; }
@@ -135,12 +139,27 @@ clipped in single-line fields (field descender clipping, GV-PORT-1 Phase 6).
 EOF
 
 # ---- self-check: dependencies -------------------------------------------------------
+# Every DLL a bundled PE file imports must be in the package or be a Windows
+# system DLL.  System = present in the runner's C:\Windows\System32 (an
+# api-ms-win-*/ext-ms-win-* API set counts as system).  check_windows_deps.py
+# is not used here: its fixed system list was written for glon.exe and lacks
+# gdi32, imm32, winmm, setupapi, version, ... which View and SDL2 import.
 echo "== dependency check (every bundled PE file)"
 rc=0
+SYS=/c/Windows/System32
+SYSLIST=$(mktemp)
 for f in "$OUT"/*.exe "$OUT"/*.dll; do
-    python3 scripts/ci/check_windows_deps.py --exe "$f" --dir "$OUT" --objdump "$(command -v objdump)" > /tmp/deps.out 2>&1 || { echo "  $(basename "$f"): $(cat /tmp/deps.out)"; rc=1; }
+    for dep in $(objdump -p "$f" | sed -n 's/^[[:space:]]*DLL Name:[[:space:]]*//p' | tr -d '\r'); do
+        low=$(printf '%s' "$dep" | tr 'A-Z' 'a-z')
+        case $low in api-ms-win-*|ext-ms-win-*) continue;; esac
+        # (NTFS names are case-insensitive: -f matches any case)
+        if [ -f "$OUT/$dep" ]; then continue; fi
+        if [ -f "$SYS/$dep" ]; then echo "$low" >> "$SYSLIST"; continue; fi
+        echo "  MISSING: $(basename "$f") imports $dep (neither bundled nor a system DLL)"; rc=1
+    done
 done
-[ $rc -eq 0 ] && echo "  all bundled PE files: WINDOWS_RUNTIME_DEPS_OK"
+echo "  system DLLs relied on: $(sort -u "$SYSLIST" | tr '\n' ' ')"
+[ $rc -eq 0 ] && echo "  all bundled PE files: every import bundled or system (WINDOWS_RUNTIME_DEPS_OK)"
 
 # ---- self-check: start both applications from a copy, without MSYS2 on PATH ----------
 T=$(cygpath -u "${RUNNER_TEMP:-/tmp}")/"Glon View Demo ü 路径"
