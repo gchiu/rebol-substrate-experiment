@@ -1229,6 +1229,11 @@ w5.6-static-shell-test:
 	python3 tests/glon-worlds-w5.6-pwa/pwa.py
 .PHONY: w5.6-static-shell-test
 
+# W5.7 Phase A: schema/migration tests (no group APIs/UI yet).
+w5.7a-schema-test:
+	python3 tests/glon-worlds-w5.7/schema.py
+.PHONY: w5.7a-schema-test
+
 # ---- JSON vocabulary tests (ordinary Glon; no OpenSSL) ---------------------
 # The general JSON module and its full focused suite exceed the constrained
 # profile's 14,800-cell loader heap, so this test build uses the documented
