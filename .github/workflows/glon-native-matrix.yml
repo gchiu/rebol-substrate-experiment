@@ -17,6 +17,9 @@ on:
       - main
       - 'release/**'
       - 'ci/**'
+      # GV-PORT-1 Phase 3 (CI-branch only; revert before any merge): the
+      # Windows View branches run view-windows.yml, not the full matrix
+      - '!ci/gv-port-*'
       - 'distribution/**'
     tags:
       - 'v*'
