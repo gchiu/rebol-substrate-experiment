@@ -26,6 +26,23 @@
 #include <errno.h>
 #include <setjmp.h>
 #include <jpeglib.h>
+#ifdef _WIN32
+#include <windows.h>         /* GV-PORT-1: UTF-8 image paths (gv_sdl_fopen) */
+#endif
+
+/* GV-PORT-1 Phase 2: fopen with a UTF-8 path on every platform (Windows:
+ * converted for _wfopen).  Local to the backend, which some binaries link
+ * without the Glon host. */
+static FILE *gv_sdl_fopen(const char *path, const char *mode) {
+#ifdef _WIN32
+    wchar_t wp[4096], wm[8];
+    if (!MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, path, -1, wp, 4096) ||
+        !MultiByteToWideChar(CP_UTF8, 0, mode, -1, wm, 8)) return NULL;
+    return _wfopen(wp, wm);
+#else
+    return fopen(path, mode);
+#endif
+}
 
 void *gv_native_control_create(void *parent, int kind, gv_rect rect,
                                const char *text);
@@ -927,7 +944,7 @@ static int gv_sdl_end_frame(gv_backend *b) {
         if (rec && rec[0]) {
             static int seq;
             struct timespec ts;
-            clock_gettime(CLOCK_REALTIME, &ts);
+            timespec_get(&ts, TIME_UTC);     /* GV-PORT-1: C11, every platform */
             char path[1024];
             snprintf(path, sizeof path, "%s/%010lld%06ld-%06d.png", rec, (long long)ts.tv_sec,
                      ts.tv_nsec / 1000, seq++);
@@ -1337,7 +1354,7 @@ static void gv_jpeg_fail(j_common_ptr j) {
     longjmp(e->jump, 1);
 }
 static int gv_decode_jpeg(const char *path, uint8_t **out, int *ow, int *oh, char *err, int cap) {
-    FILE *f = fopen(path, "rb");
+    FILE *f = gv_sdl_fopen(path, "rb");
     if (!f) { snprintf(err, (size_t)cap, "cannot open the image"); return -1; }
     struct jpeg_decompress_struct j;
     struct gv_jpeg_err e;
@@ -1377,7 +1394,7 @@ static int gv_decode_jpeg(const char *path, uint8_t **out, int *ow, int *oh, cha
 static int gv_sdl_decode_image(gv_backend *b, const char *path, uint8_t **pixels, int *w, int *h, char *err, int cap) {
     (void)b;
     unsigned char head[24] = { 0 };
-    FILE *f = fopen(path, "rb");
+    FILE *f = gv_sdl_fopen(path, "rb");
     if (!f) { snprintf(err, (size_t)cap, errno == ENOENT ? "image not found" : "cannot open the image"); return -1; }
     size_t n = fread(head, 1, sizeof head, f);
     fclose(f);

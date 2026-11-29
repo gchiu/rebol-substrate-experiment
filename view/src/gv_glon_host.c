@@ -1,6 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include <time.h>
 #include "gv_glon_host.h"
+#include "gv_platform.h"      /* GV-PORT-1 Phase 2: clock, UTF-8 files, replace, path rule */
 #include "r0_s1.h"
 #include "r0_s1_g1a_live.h"
 #include "gv_host.h"
@@ -85,10 +86,7 @@ static gv_timing_row gv_timing[GV_TIMING_MAX];
 static int gv_timing_n;
 static double gv_timing_bind_ms, gv_timing_deliver_ms;
 static long gv_timing_binds, gv_timing_delivers;
-static double gv_timing_now_ms(void) {
-    struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
-    return ts.tv_sec * 1e3 + ts.tv_nsec / 1e6;
-}
+static double gv_timing_now_ms(void) { return gv_platform_now_ms(); }
 static gv_timing_row *gv_timing_row_for(const char *name) {
     for (int i = 0; i < gv_timing_n; i++) if (!strcmp(gv_timing[i].name, name)) return &gv_timing[i];
     if (gv_timing_n >= GV_TIMING_MAX) return &gv_timing[GV_TIMING_MAX - 1];
@@ -225,7 +223,7 @@ struct gv_glon_host {
 };
 
 static char *gv_read_file(const char *path) {
-    FILE *f = fopen(path, "rb");
+    FILE *f = gv_platform_fopen(path, "rb");
     if (!f) return NULL;
     if (fseek(f, 0, SEEK_END) != 0) { fclose(f); return NULL; }
     long n = ftell(f);
@@ -823,7 +821,9 @@ static void gv_view_command(gv_glon_host *h, const char *arg, int len) {
 /* ---- INTENT-6: application text files ---------------------------------------
  * A deliberately small facility so that an application can keep its data:
  * whole text files of lines, below the application root only (a relative
- * path, no "..", no leading "/"), 16 MB at most.
+ * path, no "..", no leading "/"; GV-PORT-1: also no "\", no ":" -- no
+ * drive, UNC or stream path -- and no Windows device name, see
+ * gv_platform_rel_path_ok), 16 MB at most.
  *   file begin PATH     start a new file in memory
  *   file line TEXT      append one line (0x1F in TEXT stands for a newline:
  *                       vb/s-esc writes it, and the file keeps it)
@@ -837,7 +837,7 @@ static void gv_view_command(gv_glon_host *h, const char *arg, int len) {
  * append-to-existing. */
 #define GV_FILE_MAX (16u * 1024u * 1024u)
 static int gv_file_path(gv_glon_host *h, const char *rel, char *out, size_t cap) {
-    if (!rel[0] || rel[0] == '/' || strstr(rel, "..") || strlen(rel) > 900) return -1;
+    if (!gv_platform_rel_path_ok(rel)) return -1;
     if (strlen(h->root) + strlen(rel) + 2 > cap) return -1;
     snprintf(out, cap, "%s/%s", h->root[0] ? h->root : ".", rel);
     return 0;
@@ -875,10 +875,10 @@ static void gv_glon_file_command(gv_glon_host *h, const char *arg, int len) {
         else if (h->file_overflow) snprintf(h->file_saved, sizeof h->file_saved, "error|larger than %u bytes", GV_FILE_MAX);
         else {
             char tmp[2100]; snprintf(tmp, sizeof tmp, "%s.tmp", h->file_path);
-            FILE *f = fopen(tmp, "wb");
+            FILE *f = gv_platform_fopen(tmp, "wb");
             int ok = f && fwrite(h->file_buf ? h->file_buf : "", 1, h->file_len, f) == h->file_len;
             if (f && fclose(f) != 0) ok = 0;
-            if (ok && rename(tmp, h->file_path) != 0) ok = 0;
+            if (ok && gv_platform_replace_file(tmp, h->file_path) != 0) ok = 0;
             if (ok) snprintf(h->file_saved, sizeof h->file_saved, "ok|%zu", h->file_len);
             else snprintf(h->file_saved, sizeof h->file_saved, "error|cannot write the file");
         }
@@ -963,9 +963,12 @@ static void gv_glon_batch_command(gv_glon_host *h, const char *arg, int len) {
     if (n >= (int)sizeof buf) n = (int)sizeof buf - 1;
     memcpy(buf, arg, (size_t)n);
     buf[n] = 0;
-    char *save = NULL;
-    for (char *line = strtok_r(buf, "\n", &save); line;
-         line = strtok_r(NULL, "\n", &save)) {
+    /* GV-PORT-1: the non-empty lines, as strtok_r("\n") gave them, without it */
+    for (char *next = buf, *line; *next; ) {
+        line = next;
+        char *nl = strchr(line, '\n');
+        if (nl) { *nl = 0; next = nl + 1; } else next = line + strlen(line);
+        if (!*line) continue;
         while (*line == ' ' || *line == '\t') line++;
         if (strncmp(line, "view ", 5) == 0)
             gv_view_command(h, line + 5, (int)strlen(line + 5));
@@ -1847,8 +1850,8 @@ static void gv_glon_table_command(gv_glon_host *h, const char *arg, int len) {
             if (k < len) k++;                         /* one space */
             gv_table_text_append(t, raw + k, len - k, 1);
         } else if (strcmp(cmd, "text-file") == 0) {
-            /* a file below the application root: relative, no "..", 2 MB at most */
-            if (rest[0] && rest[0] != '/' && !strstr(rest, "..")) {
+            /* a file below the application root (gv_platform_rel_path_ok), 2 MB at most */
+            if (gv_platform_rel_path_ok(rest)) {
                 char path[8192];
                 snprintf(path, sizeof path, "%s/%s", h->root, rest);
                 char *data = gv_read_file(path);

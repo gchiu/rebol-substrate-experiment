@@ -27,6 +27,22 @@ ifneq ($(GV_WEBKIT),)
 CPPFLAGS += -DGV_HAVE_WEBKIT=$(GV_WEBKIT)
 endif
 
+# GV-PORT-1 Phase 2: Windows (MSYS2 MinGW) link subsystems.  sdl2.pc links
+# -mwindows (the GUI subsystem: no console, and gdi32 brought in implicitly).
+# The GUI applications keep it (GV_SDL_GUI_LIBS); tests and tools drop it and
+# get the default console subsystem, so their output and exit status reach
+# the shell (SDL2main provides main for both).  gv_native_win32 (the RichEdit
+# probe) calls GetStockObject, so gdi32 is named explicitly (GV_WIN32_LIBS).
+# Other platforms: unchanged.
+ifeq ($(OS),Windows_NT)
+GV_WIN32_LIBS := -lgdi32
+GV_SDL_GUI_LIBS := $(SDL_LIBS) $(GV_WIN32_LIBS)
+SDL_LIBS := $(filter-out -mwindows,$(SDL_LIBS)) $(GV_WIN32_LIBS)
+else
+GV_WIN32_LIBS :=
+GV_SDL_GUI_LIBS := $(SDL_LIBS)
+endif
+
 BUILD := build$(if $(GV_X11)$(GV_WEBKIT),-x11$(or $(GV_X11),d)-wk$(or $(GV_WEBKIT),d))
 # GLON-MEM-3 (A): the generated runtime dependency lists (see "runtime
 # dependencies" below); included here, before any rule that uses them
@@ -65,11 +81,11 @@ $(BUILD)/test_table.o: tests/test_table.c include/gv_table.h include/gv_view.h |
 $(BUILD)/test_table: $(BUILD)/test_table.o $(BUILD)/gv_table.o $(BUILD)/gv_view.o $(BUILD)/gv_backend_headless.o
 	$(CC) $(CFLAGS) -o $@ $^ -lm
 
-$(BUILD)/table_demo: tests/table_demo.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) $(GV_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h glon/demo.glon glon/demo.spec | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. -o $@ tests/table_demo.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) -lm
+$(BUILD)/table_demo: tests/table_demo.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) $(GV_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h glon/demo.glon glon/demo.spec | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. -o $@ tests/table_demo.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) -lm
 
-$(BUILD)/test_table_host: tests/test_table_host.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) $(GV_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h glon/demo.glon glon/demo.spec | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. -o $@ tests/test_table_host.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) -lm
+$(BUILD)/test_table_host: tests/test_table_host.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) $(GV_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h glon/demo.glon glon/demo.spec | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. -o $@ tests/test_table_host.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) -lm
 
 $(BUILD)/bench_table: tests/bench_table.c src/gv_table.c src/gv_view.c src/gv_backend_headless.c include/gv_table.h include/gv_view.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ tests/bench_table.c src/gv_table.c src/gv_view.c src/gv_backend_headless.c -lm
@@ -96,10 +112,10 @@ $(BUILD)/test_backend: $(BUILD)/test_backend.o $(BUILD)/gv_backend_headless.o $(
 	$(CC) $(CFLAGS) -o $@ $^ $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
 
 $(BUILD)/gv_demo: $(BUILD)/gv_demo.o $(BUILD)/gv_backend_headless.o $(BUILD)/gv_backend_sdl.o $(BUILD)/gv_native_win32.o
-	$(CC) $(CFLAGS) -o $@ $^ $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
+	$(CC) $(CFLAGS) -o $@ $^ $(GV_SDL_GUI_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
 
 $(BUILD)/native_probe: $(BUILD)/native_probe.o $(BUILD)/gv_native_win32.o
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) $(CFLAGS) -o $@ $^ $(GV_WIN32_LIBS)
 
 $(BUILD)/headless_probe: $(BUILD)/headless_probe.o $(BUILD)/gv_backend_headless.o
 	$(CC) $(CFLAGS) -o $@ $^
@@ -108,9 +124,17 @@ $(BUILD)/test_view: $(BUILD)/test_view.o $(BUILD)/gv_view.o $(BUILD)/gv_backend_
 	$(CC) $(CFLAGS) -o $@ $^ -lm
 
 $(BUILD)/view_demo: $(BUILD)/view_demo.o $(BUILD)/gv_view.o $(BUILD)/gv_backend_headless.o $(BUILD)/gv_backend_sdl.o $(BUILD)/gv_native_win32.o
-	$(CC) $(CFLAGS) -o $@ $^ $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
+	$(CC) $(CFLAGS) -o $@ $^ $(GV_SDL_GUI_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
 
-test: $(BUILD)/test_backend $(BUILD)/test_view $(BUILD)/test_glon $(BUILD)/test_table $(BUILD)/test_table_host_1m $(BUILD)/test_table_data $(BUILD)/test_vid_widgets $(EVIDENCE)
+# GV-PORT-1 Phase 2: the host's operating-system services (gv_platform.c)
+$(BUILD)/test_platform: tests/test_platform.c src/gv_platform.c include/gv_platform.h tests/gv_test_port.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ tests/test_platform.c src/gv_platform.c
+test-platform: $(BUILD)/test_platform
+	./$(BUILD)/test_platform
+.PHONY: test-platform
+
+test: $(BUILD)/test_platform $(BUILD)/test_backend $(BUILD)/test_view $(BUILD)/test_glon $(BUILD)/test_table $(BUILD)/test_table_host_1m $(BUILD)/test_table_data $(BUILD)/test_vid_widgets $(EVIDENCE)
+	./$(BUILD)/test_platform
 	SDL_VIDEODRIVER=dummy ./$(BUILD)/test_backend
 	./$(BUILD)/test_view
 	./$(BUILD)/test_table
@@ -170,13 +194,13 @@ test-view-asan: $(BUILD)/test_view_asan
 
 # ---- GV-1 Glon/VID integration -------------------------------------------
 GV_GLON_CORE = ../r0_s1_g1a_live.c ../r0_s1_g1a.c ../r0_s1_show.c ../r0_s1_session.c ../r0_s1_runtime.c ../s1.c
-GV_GLON_SRC = src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c src/gv_backend_sdl.c src/gv_native_win32.c
+GV_GLON_SRC = src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c src/gv_backend_sdl.c src/gv_native_win32.c
 
-$(BUILD)/test_glon: tests/test_glon.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c glon/demo.glon glon/demo.spec $(GV_GLON_CORE) $(GV_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. -o $@ tests/test_glon.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) -lm
+$(BUILD)/test_glon: tests/test_glon.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c glon/demo.glon glon/demo.spec $(GV_GLON_CORE) $(GV_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. -o $@ tests/test_glon.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) -lm
 
 $(BUILD)/glon_demo: tests/glon_demo.c $(GV_GLON_SRC) $(GV_GLON_CORE) $(GV_CORE_DEPS) glon/demo.glon glon/demo.spec include/gv_glon_host.h include/gv_view.h include/gv_table.h include/gv_backend.h | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) -o $@ tests/glon_demo.c $(GV_GLON_SRC) $(GV_GLON_CORE) $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
+	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) -o $@ tests/glon_demo.c $(GV_GLON_SRC) $(GV_GLON_CORE) $(GV_SDL_GUI_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
 
 test-glon: $(BUILD)/test_glon
 	./$(BUILD)/test_glon
@@ -223,18 +247,18 @@ test-build-deps:
 	@sh tests/build_deps_test.sh
 
 
-$(BUILD)/test_table_host_1m: tests/test_table_host.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h ../s1.h ../r0_s1.h | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS) -o $@ tests/test_table_host.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_1M) -lm
+$(BUILD)/test_table_host_1m: tests/test_table_host.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h ../s1.h ../r0_s1.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS) -o $@ tests/test_table_host.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_1M) -lm
 
-$(BUILD)/test_table_data: tests/test_table_data.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h ../s1.h ../r0_s1.h | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS) -o $@ tests/test_table_data.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_1M) -lm
+$(BUILD)/test_table_data: tests/test_table_data.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h ../s1.h ../r0_s1.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS) -o $@ tests/test_table_data.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_1M) -lm
 
 test-table-data: $(BUILD)/test_table_data
 	./$(BUILD)/test_table_data ..
 	./$(BUILD)/test_vid_widgets ..
 
-$(BUILD)/test_vid_widgets: tests/test_vid_widgets.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h ../s1.h ../r0_s1.h | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS) -o $@ tests/test_vid_widgets.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_1M) -lm
+$(BUILD)/test_vid_widgets: tests/test_vid_widgets.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h ../s1.h ../r0_s1.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS) -o $@ tests/test_vid_widgets.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_1M) -lm
 
 test-vid-widgets: $(BUILD)/test_vid_widgets
 	./$(BUILD)/test_vid_widgets ..
@@ -263,19 +287,19 @@ test-gui-f1b: $(BUILD)/widget_gallery_shot
 	./tests/test_gui_f1b.sh
 
 $(BUILD)/test_vid_load_64k: tests/test_vid_load_64k.c $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h include/gv_backend.h ../s1.h ../r0_s1.h | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. -o $@ tests/test_vid_load_64k.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) ../s1.c -lm
+	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. -o $@ tests/test_vid_load_64k.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) ../s1.c -lm
 
 test-vid-load-64k: $(BUILD)/test_vid_load_64k
 	$(BUILD)/test_vid_load_64k ..
 
-$(BUILD)/test_global_capacity_1m: tests/test_global_capacity.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h include/gv_backend.h ../s1.h ../r0_s1.h | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS) -o $@ tests/test_global_capacity.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_1M) -lm
+$(BUILD)/test_global_capacity_1m: tests/test_global_capacity.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h include/gv_backend.h ../s1.h ../r0_s1.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS) -o $@ tests/test_global_capacity.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_1M) -lm
 
 # ---- GUI-F2 bounded GUI state and focused input --------------------------
 GUI_F2_CASES = widgets focus updates nofocus multifield clipboard destroy gc
 
-$(BUILD)/test_gui_f2: tests/test_gui_f2.c tests/fixtures/gui_f2_app.glon glon/gui3_lib.glon src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h include/gv_backend.h ../s1.h ../r0_s1.h | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS) -o $@ tests/test_gui_f2.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_1M) -lm
+$(BUILD)/test_gui_f2: tests/test_gui_f2.c tests/fixtures/gui_f2_app.glon glon/gui3_lib.glon src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h include/gv_backend.h ../s1.h ../r0_s1.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS) -o $@ tests/test_gui_f2.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_1M) -lm
 
 # ---- GUI-4B2C scrolling, clipping and widget lifecycle -------------------
 GUI_B2C_CASES = wheel nested clip activate edit gc collide rebuild stale resize
@@ -459,7 +483,7 @@ test-gui-f2: $(BUILD)/test_gui_f2
 test-global-capacity: $(BUILD)/test_global_capacity_1m
 	$(BUILD)/test_global_capacity_1m .. 1000 1
 
-GLOBAL_TEST_SRC = tests/test_global_capacity.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c
+GLOBAL_TEST_SRC = tests/test_global_capacity.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c
 GLOBAL_TEST_DEPS = $(GLOBAL_TEST_SRC) $(MS1_CORE) include/gv_glon_host.h include/gv_view.h include/gv_table.h include/gv_backend.h ../s1.h ../r0_s1.h
 
 $(BUILD)/test_global_capacity_64k: $(GLOBAL_TEST_DEPS) | $(BUILD)
@@ -479,7 +503,7 @@ test-global-capacity-profiles: $(BUILD)/test_global_capacity_64k $(BUILD)/test_g
 
 # SITE-1: func-site capacity per profile (64K: the reference 640; larger
 # profiles: GV_SITE_CAP), and the room an Intent application has left
-SITE_TEST_SRC = tests/test_site_capacity.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c
+SITE_TEST_SRC = tests/test_site_capacity.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c
 SITE_TEST_DEPS = $(SITE_TEST_SRC) $(MS1_CORE) include/gv_glon_host.h ../s1.h ../r0_s1.h
 $(BUILD)/test_site_capacity_64k: $(SITE_TEST_DEPS) | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. -o $@ $(SITE_TEST_SRC) $(MS1_CORE) ../s1.c -lm -ldl
@@ -491,7 +515,7 @@ $(BUILD)/test_site_capacity_4m: $(SITE_TEST_DEPS) | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS_4M) -o $@ $(SITE_TEST_SRC) $(MS1_CORE) $(S1_4M) -lm -ldl
 # GLON-MEM-1: allocation cost against the number of live blocks (headless,
 # measurement only; GLON-MEM-1.md)
-MEM1_SRC = tests/mem1_alloc_bench.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c
+MEM1_SRC = tests/mem1_alloc_bench.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c
 $(BUILD)/mem1_alloc_bench_1m: tests/mem1_alloc_bench.c $(MS1_CORE) $(MS1_CORE_DEPS) | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS) -o $@ $(MEM1_SRC) $(MS1_CORE) $(S1_1M) -lm -ldl
 $(BUILD)/mem1_alloc_bench_1m_mem2: tests/mem1_alloc_bench.c $(MS1_CORE) $(MS1_CORE_DEPS) | $(BUILD)
@@ -520,7 +544,7 @@ intent7-set-diff: $(BUILD)/mem5_closure_diff_64k_setlin $(BUILD)/mem2_alloc_diff
 # GLON-MEM-5: the mark-aware closure check against the kind-only one
 # (-DR0S1_GC_CLOSURE_WALK_ALWAYS, the _walk builds): a closure-heavy
 # differential workload, and the GC interior tests, in every profile
-MEM5_SRC = tests/mem5_closure_diff.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c
+MEM5_SRC = tests/mem5_closure_diff.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c
 $(BUILD)/mem5_closure_diff_64k: tests/mem5_closure_diff.c $(MS1_CORE) $(MS1_CORE_DEPS) | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I..  -o $@ $(MEM5_SRC) $(MS1_CORE) ../s1.c -lm -ldl
 $(BUILD)/mem5_interior_64k: tests/mem5_interior.c ../r0_s1_gc_interior_tests.c $(MS1_CORE) $(MS1_CORE_DEPS) | $(BUILD)
@@ -557,7 +581,7 @@ mem5-closure-diff: $(BUILD)/mem5_closure_diff_64k $(BUILD)/mem5_interior_64k $(B
 	@sh tests/mem5_closure_diff.sh $(BUILD)
 # GLON-MEM-4: one collection's cost against N functions and K filler blocks
 # (diagnostic build, -DR0S1_GC_PROF)
-MEM4_SRC = tests/mem4_gc_scale.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c
+MEM4_SRC = tests/mem4_gc_scale.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c
 $(BUILD)/mem4_gc_scale_4m: tests/mem4_gc_scale.c tests/gcprof.h $(MS1_CORE) $(MS1_CORE_DEPS) | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS_4M) -DR0S1_GC_PROF -o $@ $(MEM4_SRC) $(MS1_CORE) $(S1_4M) -lm -ldl
 $(BUILD)/mem4_gc_scale_4m_walk: tests/mem4_gc_scale.c tests/gcprof.h $(MS1_CORE) $(MS1_CORE_DEPS) | $(BUILD)
@@ -576,7 +600,7 @@ $(BUILD)/mem1_alloc_bench_4m_mem2: tests/mem1_alloc_bench.c $(MS1_CORE) $(MS1_CO
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS_4M) -DR0S1_ALLOC_HINT_MEM2 -o $@ $(MEM1_SRC) $(MS1_CORE) $(S1_4M) -lm -ldl
 # GLON-MEM-2: the free-block hint against the old scan from the heap base:
 # the same workload in both builds must leave the same heap, chunk by chunk
-MEM2_SRC = tests/mem2_alloc_diff.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c
+MEM2_SRC = tests/mem2_alloc_diff.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c
 $(BUILD)/mem2_alloc_diff_64k: tests/mem2_alloc_diff.c $(MS1_CORE) $(MS1_CORE_DEPS) | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I..  -o $@ $(MEM2_SRC) $(MS1_CORE) ../s1.c -lm -ldl
 $(BUILD)/mem2_alloc_diff_64k_base: tests/mem2_alloc_diff.c $(MS1_CORE) $(MS1_CORE_DEPS) | $(BUILD)
@@ -619,16 +643,16 @@ test-site-capacity-profiles: $(BUILD)/test_site_capacity_64k $(BUILD)/test_site_
 	$(BUILD)/test_site_capacity_1m .. intent view/glon/intent_test.glon
 
 $(BUILD)/glon_demo_1m: tests/glon_demo.c $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) glon/demo.glon glon/demo.spec include/gv_glon_host.h include/gv_view.h include/gv_table.h include/gv_backend.h ../s1.h ../r0_s1.h | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS) -o $@ tests/glon_demo.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_1M) $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
+	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS) -o $@ tests/glon_demo.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_1M) $(GV_SDL_GUI_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
 
 $(BUILD)/glon_demo_4m: tests/glon_demo.c $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) glon/demo.glon glon/demo.spec include/gv_glon_host.h include/gv_view.h include/gv_table.h include/gv_backend.h ../s1.h ../r0_s1.h | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS_4M) -o $@ tests/glon_demo.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_4M) $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
+	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS_4M) -o $@ tests/glon_demo.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_4M) $(GV_SDL_GUI_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
 
 glon-demo-4m: $(BUILD)/glon_demo_4m
 	SDL_VIDEODRIVER=dummy ./$(BUILD)/glon_demo_4m --root .. --app view/glon/membership.glon --vid --width 1000 --height 650 --screenshot evidence/gv2b-membership-4m.png
 
-$(BUILD)/test_vid_widgets_4m: tests/test_vid_widgets.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h ../s1.h ../r0_s1.h | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS_4M) -o $@ tests/test_vid_widgets.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_4M) -lm
+$(BUILD)/test_vid_widgets_4m: tests/test_vid_widgets.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h ../s1.h ../r0_s1.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS_4M) -o $@ tests/test_vid_widgets.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_4M) -lm
 
 test-vid-widgets-4m: $(BUILD)/test_vid_widgets_4m
 	./$(BUILD)/test_vid_widgets_4m ..
@@ -653,14 +677,14 @@ membership-golden: $(BUILD)/glon_demo_1m
 	cd .. && sha256sum -c view/evidence/gv2b-membership.sha256
 
 # ---- GV-1A measurement ---------------------------------------------------
-$(BUILD)/measure_gv1: tests/measure_gv1.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) $(GV_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h include/gv_backend.h glon/demo.glon glon/demo.spec | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. -o $@ tests/measure_gv1.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) -lm
+$(BUILD)/measure_gv1: tests/measure_gv1.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) $(GV_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h include/gv_backend.h glon/demo.glon glon/demo.spec | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. -o $@ tests/measure_gv1.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) -lm
 
 measure: $(BUILD)/measure_gv1
 	./$(BUILD)/measure_gv1 ..
 
-$(BUILD)/bench_text: tests/bench_text.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) $(GV_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h glon/demo.glon glon/demo.spec | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. -o $@ tests/bench_text.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) -lm
+$(BUILD)/bench_text: tests/bench_text.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) $(GV_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h glon/demo.glon glon/demo.spec | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. -o $@ tests/bench_text.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) -lm
 
 bench-text: $(BUILD)/bench_text
 	./$(BUILD)/bench_text ..
@@ -677,8 +701,8 @@ test-address: $(BUILD)/test_address
 	./$(BUILD)/test_address
 
 # Existing larger-managed-heap test build (11,232 cells; loader 10,800).
-$(BUILD)/bench_text_big: tests/bench_text.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) $(GV_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h glon/demo.glon glon/demo.spec | $(BUILD)
-	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. -DR0S1_GC_OVERFLOW_TEST_BUILD -o $@ tests/bench_text.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) -lm
+$(BUILD)/bench_text_big: tests/bench_text.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) $(GV_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h glon/demo.glon glon/demo.spec | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -I.. -DR0S1_GC_OVERFLOW_TEST_BUILD -o $@ tests/bench_text.c src/gv_glon_host.c src/gv_platform.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(GV_GLON_CORE) -lm
 
 bench-text-big: $(BUILD)/bench_text_big
 	./$(BUILD)/bench_text_big .. 1000

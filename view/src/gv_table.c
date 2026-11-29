@@ -896,10 +896,12 @@ int gv_table_batch(gv_table *t, const char *script) {
     if (!t || !script) return -1;
     char *copy = gv_strdup(script);
     if (!copy) return -1;
-    char *save = NULL;
-    for (char *line = strtok_r(copy, ";", &save); line;
-         line = strtok_r(NULL, ";", &save)) {
-        gv_table_batch_line(t, line);
+    /* GV-PORT-1: the non-empty ';'-separated parts, as strtok_r gave them */
+    for (char *next = copy, *line; *next; ) {
+        line = next;
+        char *semi = strchr(line, ';');
+        if (semi) { *semi = 0; next = semi + 1; } else next = line + strlen(line);
+        if (*line) gv_table_batch_line(t, line);
     }
     free(copy);
     gv_table_rebuild_view(t);

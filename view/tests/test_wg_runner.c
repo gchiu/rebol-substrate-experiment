@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "gv_test_port.h"   /* GV-PORT-1: a temporary frame file of this process's own */
 
 static int failures;
 #define CHECK(c) do { if (!(c)) { fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #c); failures++; } } while (0)
@@ -140,8 +141,11 @@ static long window_vs_png(const char *png, int *s) {
 }
 static long presented_ok(void) {
     int s[8] = {0};
-    if (gv_backend_sdl_save_png(b, "/tmp/wg-runner-frame.png") != 0) return -1;
-    long bad = window_vs_png("/tmp/wg-runner-frame.png", s);
+    static char frame[1024];
+    if (!frame[0]) gvt_tmp_path(frame, sizeof frame, "wg-runner-frame", ".png");
+    if (gv_backend_sdl_save_png(b, frame) != 0) return -1;
+    long bad = window_vs_png(frame, s);
+    remove(frame);
     if (bad) fprintf(stderr, "window differs from frame at %d,%d: %d,%d,%d vs %d,%d,%d\n", s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]);
     return bad;
 }

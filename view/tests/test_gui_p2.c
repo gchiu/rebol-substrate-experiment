@@ -21,7 +21,8 @@
  *   edge-clearance-N intent-demo-clearance-N (edge band N px clear of controls)
  *   edge-policy-wslg edge-policy-default edge-policy-override
  * With PNG_DIR, the sizes case writes the presented window at each size. */
-/* POSIX (setenv, mkstemp, pread) for the trace check of intent4-forms-demo */
+/* POSIX names on Linux (setenv, getpid, dup2 ...: the harness reaches them
+ * through tests/gv_test_port.h, which maps them on Windows) */
 #define _POSIX_C_SOURCE 200809L
 #include "gv_glon_host.h"
 #include "gv_view.h"
@@ -37,11 +38,14 @@
 #include <ctype.h>
 #include <strings.h>
 #include <sys/stat.h>
-#include <dirent.h>
+#ifdef __linux__
+#include <dirent.h>        /* /proc (the real-WebKit case only) */
+#endif
 #include <signal.h>
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
+#include "gv_test_port.h"   /* GV-PORT-1 Phase 2: env, temp files, dup, mkdir, pid */
 
 static int failures;
 static const char *app_file = "view/glon/widget_gallery.glon";
@@ -264,9 +268,14 @@ static long window_vs_png(const char *png) {
     return bad;
 }
 /* the window shows exactly the frame that was drawn, at the window's size */
+static char gvt_frame_png[1024];
+static void gvt_frame_png_remove(void) { if (gvt_frame_png[0]) remove(gvt_frame_png); }
 static long presented_ok(void) {
-    if (gv_backend_sdl_save_png(b, "/tmp/gui-p2-frame.png") != 0) return -1;
-    return window_vs_png("/tmp/gui-p2-frame.png");
+    /* GV-PORT-1: this process's own temporary frame file (a shared
+     * /tmp/gui-p2-frame.png was overwritten by concurrent test runs) */
+    if (!gvt_frame_png[0]) { gvt_tmp_path(gvt_frame_png, sizeof gvt_frame_png, "gui-p2-frame", ".png"); atexit(gvt_frame_png_remove); }
+    if (gv_backend_sdl_save_png(b, gvt_frame_png) != 0) return -1;
+    return window_vs_png(gvt_frame_png);
 }
 static void pixel(int x, int y, int *rgb) {
     SDL_Surface *ws = SDL_GetWindowSurface(find_window());
@@ -314,7 +323,7 @@ static int setup(const char *root) {
         char from[1024], to[1024], cmd[1200];
         snprintf(from, sizeof from, "%s/%s", root, src);
         snprintf(to, sizeof to, "%s/view/build/intent6", root);
-        mkdir(to, 0777);
+        gvt_mkdir(to);
         snprintf(to, sizeof to, "%s/view/build/intent6/members.tsv", root);
         FILE *fi = fopen(from, "rb"), *fo = fopen(to, "wb");
         if (!fi || !fo) { if (fi) fclose(fi); if (fo) fclose(fo); fprintf(stderr, "intent6: cannot copy %s\n", from); return -1; }
@@ -2915,7 +2924,9 @@ static void case_intent_components_optional(void) {
     CHECK(gv_host_find("mock") != NULL);
     CHECK((gv_host_find("x11-edit") != NULL) == (GV_HAVE_X11 != 0));
     CHECK((gv_host_find("webkit-view") != NULL) == (GV_HAVE_WEBKIT != 0));
+#if !GV_HAVE_X11 || !GV_HAVE_WEBKIT
     gv_rect b4, af;
+#endif
 #if !GV_HAVE_X11
     CHECK(ishow("test/foreign-x11") == 0 && host_pump() == 0);
     CHECK(gv_glon_host_component(h, (int)fgid("foreign")) == NULL);
@@ -3984,19 +3995,20 @@ static void case_intent4_forms_demo(void) {
     CHECK(key_shift(SDLK_RIGHT) == 0 && text("@") == 0 && i4_value_is("email", "ana@example.org"));
     /* the password, typed while events are traced: the trace shows lengths only */
     CHECK(key(9) == 0 && i4_focused() == inamed("pin"));
-    char tpath[] = "/tmp/claude-1000/intent4-trace-XXXXXX";
-    int tfd = mkstemp(tpath);
-    int saved_err = dup(2);
+    char tpath[1024];
+    int tfd = gvt_create_temp(tpath, sizeof tpath, "intent4-trace");
+    int saved_err = gvt_dup(2);
     CHECK(tfd >= 0 && saved_err >= 0);
-    fflush(stderr); dup2(tfd, 2);
-    setenv("GV_TRACE_EVENTS", "1", 1);
+    fflush(stderr); gvt_dup2(tfd, 2);
+    gvt_setenv("GV_TRACE_EVENTS", "1");
     CHECK(text("short") == 0);
-    unsetenv("GV_TRACE_EVENTS");
-    fflush(stderr); dup2(saved_err, 2); close(saved_err);
-    { char buf[8192]; ssize_t n = pread(tfd, buf, sizeof buf - 1, 0); buf[n > 0 ? n : 0] = 0;
+    gvt_unsetenv("GV_TRACE_EVENTS");
+    fflush(stderr); gvt_dup2(saved_err, 2); gvt_close(saved_err);
+    gvt_close(tfd);
+    { char buf[8192]; gvt_read_file(tpath, buf, sizeof buf);
       CHECK(strstr(buf, "view-char") != NULL && strstr(buf, "short") == NULL && strstr(buf, "view-char s") == NULL);
       if (strstr(buf, "short")) fprintf(stderr, "  the trace shows the password:\n%s\n", buf); }
-    close(tfd); unlink(tpath);
+    remove(tpath);
     CHECK(i4_value_is("pin", "short") && !any_node_text_has("short") && !strcmp(i4_shown("pin"), "•••••"));
     CHECK(click_text("Save") == 0);
     igs(a, sizeof a, "face/text " I4F "status"); CHECK(!strcmp(a, "The password needs 8 characters or more."));
@@ -4246,6 +4258,7 @@ static void case_intent3_browser_x11(void) {
            "Back; an unknown command is the error event\n");
 }
 
+#if defined(__linux__)   /* GV-PORT-1: /proc and the real WebKitGTK browser exist only here */
 /* processes: this one and every descendant (WebKit's helpers), their total
  * resident memory (VmRSS, kB) and how many are WebKit's */
 static void proc_tree(int *count, long *rss_kb, int *webkit, int print) {
@@ -4387,6 +4400,7 @@ static int wait_for(const char *want, int ms) {
     }
     return -1;
 }
+#endif /* __linux__ */
 
 
 /* every face's box and node, to compare before and after */
@@ -6024,6 +6038,9 @@ static int w3_sdl_windows(void) {
     return n;
 }
 static long w3_rss_kb(void) {
+#ifndef __linux__
+    return 0;                        /* GV-PORT-1: reported only; /proc is Linux's */
+#endif
     FILE *f = fopen("/proc/self/statm", "r");
     long a = 0, r = 0;
     if (f) { if (fscanf(f, "%ld %ld", &a, &r) != 2) r = 0; fclose(f); }
@@ -6211,11 +6228,11 @@ static void case_win3_failure(void) {
     long op = 0;
     gv_glon_host_window_stats(h, &op, NULL, NULL, NULL);
     char nth[24]; snprintf(nth, sizeof nth, "%ld", op + 1);
-    setenv("GV_FAIL_WINDOW", nth, 1);
+    gvt_setenv("GV_FAIL_WINDOW", nth);
     long fc = inst2_free(), hw = gint("view/id");
     w3_in("mw/search");
     CHECK(gint("block-len reduce [ t/f: intent/open-window mw/details-spec widget/flush ]") == 2 && w3_deliver());
-    unsetenv("GV_FAIL_WINDOW");
+    gvt_unsetenv("GV_FAIL_WINDOW");
     printf("  refused window: free ids %ld -> %ld, view/id %ld -> %ld, host windows %d, host error %d\n", fc, inst2_free(), hw,
            gint("view/id"), gv_glon_host_window_count(h), gv_glon_host_error(h));
     igs(a, sizeof a, "face/text " WS("status"));
@@ -6785,6 +6802,7 @@ static void case_intent6_scale(void) {
  * input): the real engine loads the local page, navigates, fails cleanly,
  * is destroyed and recreated without orphan processes; measures processes
  * and memory, Glon's and WebKit's together */
+#if defined(__linux__)   /* GV-PORT-1: the real WebKitGTK browser (X11) */
 static void case_intent_browser_x11(void) {
     if (strcmp(SDL_GetCurrentVideoDriver(), "x11")) {
         printf("intent-browser-x11: skipped (video driver %s; run with SDL_VIDEODRIVER=x11)\n", SDL_GetCurrentVideoDriver());
@@ -6912,6 +6930,7 @@ static void case_intent_browser_x11(void) {
            "hid/showed, 26 created / destroyed; processes %d -> %d (loaded) -> %d (closed); %ld -> %ld -> %ld kB\n",
            n0, n1, n3, r0, r1, r3);
 }
+#endif /* __linux__ */
 
 /* ---- GLON-VIEW-PREP-1: the C1 integration acceptance cases -------------------
  * view/glon/c1_accept_app.glon: component instances of a definition kept in a
@@ -7161,7 +7180,11 @@ int main(int argc, char **argv) {
     else if (!strcmp(which, "edge-cursor-decision")) case_edge_cursor_decision();
     else if (!strcmp(which, "x11-edge-cursors")) case_x11_edge_cursors();
     else if (!strcmp(which, "intent3-browser-x11")) case_intent3_browser_x11();
+#if defined(__linux__)
     else if (!strcmp(which, "intent-browser-x11")) case_intent_browser_x11();
+#else
+    else if (!strcmp(which, "intent-browser-x11")) printf("intent-browser-x11: skipped (WebKitGTK is Linux-only)\n");
+#endif
     else if (!strcmp(which, "intent-foreign-x11")) case_intent_foreign_x11();
     else if (!strcmp(which, "intent-members-forms")) case_intent_members_forms();
     else if (!strcmp(which, "intent-members-validate")) case_intent_members_validate();

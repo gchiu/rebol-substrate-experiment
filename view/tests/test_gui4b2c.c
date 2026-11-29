@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "gv_test_port.h"   /* GV-PORT-1: temporary frame files of this process's own */
 
 static int failures;
 #define CHECK(c) do { if (!(c)) { fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #c); failures++; } } while (0)
@@ -491,7 +492,10 @@ static long present_mismatch(const char *png, int *sample) {
 static void case_present(void) {
     int s[6] = {0};
     CHECK(render() == 0);
-    long bad = present_mismatch("/tmp/b2c-present0.png", s);
+    char frame[1024];
+    gvt_tmp_path(frame, sizeof frame, "b2c-present", ".png");
+    long bad = present_mismatch(frame, s);
+    remove(frame);
     if (bad) fprintf(stderr, "first mismatch: window %d,%d,%d frame %d,%d,%d\n", s[0], s[1], s[2], s[3], s[4], s[5]);
     CHECK(bad == 0);
     gv_rect r;
@@ -500,7 +504,9 @@ static void case_present(void) {
         CHECK(sdl_wheel(r.x + r.w - 4, r.y + 12, -1) == 0);
         CHECK(render() == 0);
     }
-    bad = present_mismatch("/tmp/b2c-present1.png", s);
+    gvt_tmp_path(frame, sizeof frame, "b2c-present", ".png");
+    bad = present_mismatch(frame, s);
+    remove(frame);
     if (bad) fprintf(stderr, "after scrolling: window %d,%d,%d frame %d,%d,%d\n", s[0], s[1], s[2], s[3], s[4], s[5]);
     CHECK(bad == 0);
     printf("present: window pixels equal the rendered frame before and after scrolling\n");

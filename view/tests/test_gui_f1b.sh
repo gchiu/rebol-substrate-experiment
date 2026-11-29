@@ -7,7 +7,7 @@ trap 'rm -rf "$tmp"' EXIT
 make --no-print-directory -C "$root" build/profile/desktop-1m/glon_profile.h >/dev/null
 gcc -std=c17 -O2 -include "$root/build/profile/desktop-1m/glon_profile.h" -I"$root/view/include" -I"$root" \
     -o "$tmp/f1b_proof" "$root/experiments/gui-f1b/f1b_proof.c" \
-    "$root/view/src/gv_glon_host.c" "$root/view/src/gv_host.c" "$root/view/src/gv_host_x11.c" "$root/view/src/gv_host_webkit.c" "$root/view/src/gv_view.c" \
+    "$root/view/src/gv_glon_host.c" "$root/view/src/gv_platform.c" "$root/view/src/gv_host.c" "$root/view/src/gv_host_x11.c" "$root/view/src/gv_host_webkit.c" "$root/view/src/gv_view.c" \
     "$root/view/src/gv_table.c" "$root/view/src/gv_backend_headless.c" \
     "$root/r0_s1_g1a_live.c" \
     "$root/r0_s1_g1a.c" "$root/r0_s1_show.c" \
