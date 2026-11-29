@@ -100,6 +100,31 @@ jobs:
           CI_LOG_DIR: ci-logs/view-windows-${{ matrix.sdl }}
         run: bash scripts/ci/view-windows.sh
 
+      # GV-PORT-1: the Windows desktop demonstration package, made from this
+      # job's tested glon_demo_4m.exe and the official SDL2 only when the
+      # headless suite passed
+      - name: Package the Windows desktop demonstration
+        if: matrix.sdl == 'sdl2-classic' && success()
+        run: bash scripts/ci/package-view-windows-demo.sh
+
+      - name: Upload the Windows desktop demonstration
+        if: matrix.sdl == 'sdl2-classic' && success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: GlonView-Windows-Demo
+          path: dist/GlonView-Windows-Demo/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload the package start check
+        if: matrix.sdl == 'sdl2-classic' && always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: GlonView-Windows-Demo-check
+          path: dist/package-check/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Upload logs and screenshots
         if: always()
         uses: actions/upload-artifact@v7
