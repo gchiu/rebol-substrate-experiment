@@ -1,0 +1,1993 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glon Worlds</title>
+<meta name="theme-color" content="#10161d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Glon">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #10161d;
+    --panel: #0d151d;
+    --line: #263747;
+    --text: #e8eef5;
+    --muted: #8aa1b7;
+    --accent: #8fd3ff;
+    --button: #1c2c3b;
+    --button-border: #2b3d50;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font: 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .app-header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.35rem;
+    padding: .35rem .7rem;
+    background: #172331;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 { margin: 0; font-size: 1rem; line-height: 1.2; }
+  #group {
+    padding: .05rem .45rem;
+    border-radius: 999px;
+    background: #27445d;
+    color: #cfe6ff;
+    font-size: .75rem;
+  }
+  #user {
+    margin-left: auto;
+    max-width: 35vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: .78rem;
+  }
+  #status {
+    flex: 0 0 auto;
+    min-height: 1.35rem;
+    padding: .15rem .7rem;
+    background: var(--panel);
+    border-bottom: 1px solid #1e2c39;
+    color: var(--muted);
+    font-size: .76rem;
+  }
+  #status[data-kind="error"] { background: #4a2024; color: #ffd6da; }
+  #status[data-kind="success"] { background: #1d3a2a; color: #c9f6d5; }
+  #auth {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    width: 100%;
+    max-width: 60rem;
+    margin: 1rem auto;
+    padding: 0 1rem;
+    display: grid;
+    gap: .8rem;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+  }
+  .auth-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .45rem;
+    margin: 0;
+    padding: .8rem;
+    background: #182635;
+    border: 1px solid var(--line);
+    border-radius: .45rem;
+  }
+  .auth-form h2 { margin: 0 0 .15rem; font-size: 1rem; }
+  .auth-form label { display: grid; gap: .2rem; font-size: .82rem; color: #b9cce0; }
+  .auth-form input {
+    font: inherit;
+    padding: .35rem .5rem;
+    border-radius: .35rem;
+    border: 1px solid #3a6488;
+    background: var(--panel);
+    color: var(--text);
+  }
+  .auth-form button { width: 100%; }
+  #chat[hidden], #auth[hidden], #logout[hidden] { display: none; }
+  #chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .toolbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: .25rem .65rem 0;
+  }
+  button, textarea { font: inherit; }
+  button {
+    cursor: pointer;
+    padding: .2rem .55rem;
+    border: 1px solid var(--button-border);
+    border-radius: .3rem;
+    background: var(--button);
+    color: var(--text);
+    font-size: .78rem;
+  }
+  button:disabled { opacity: .5; cursor: default; }
+  #older { background: transparent; }
+  #logout { padding: .15rem .5rem; font-size: .75rem; }
+  main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    display: flex;
+  }
+  #messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: .1rem 0 .4rem;
+    scrollbar-gutter: stable;
+  }
+  .message {
+    display: grid;
+    grid-template-columns: 3.1rem minmax(3.5rem, max-content) minmax(0, 1fr) 1.5rem;
+    column-gap: .45rem;
+    align-items: baseline;
+    padding: .1rem .65rem;
+    border-radius: .2rem;
+    scroll-margin: 3rem;
+  }
+  .message.flash { background: #1c2f40; }
+  .message:hover { background: #16222e; }
+  .message .time {
+    color: #7f96ab;
+    font-size: .74rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .message .author {
+    max-width: 9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .message .text {
+    min-width: 0;
+    color: #dbe7f1;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .message .text a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .message .text .image-link {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: .3rem;
+  }
+  .message .text img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 30rem);
+    max-height: 22rem;
+    border-radius: .35rem;
+    border: 1px solid #263747;
+    background: #0b1117;
+  }
+  /* W5.5: rendered Markdown. Compact by default; blocks expand only when used. */
+  .message .text.md { white-space: normal; }
+  .md p { margin: 0; }
+  .md p + p { margin-top: .18rem; }
+  .md h1, .md h2, .md h3, .md h4, .md h5, .md h6 {
+    margin: .22rem 0 .12rem;
+    line-height: 1.2;
+    font-weight: 650;
+    color: #e6f0f8;
+  }
+  .md h1 { font-size: 1.12rem; }
+  .md h2 { font-size: 1.04rem; }
+  .md h3 { font-size: .98rem; }
+  .md h4, .md h5, .md h6 { font-size: .92rem; color: #c9d9e7; }
+  .md ul, .md ol { margin: .12rem 0 .12rem 1.15rem; padding: 0; }
+  .md li { margin: 0 0 .04rem; }
+  .md li > ul, .md li > ol { margin-top: .04rem; }
+  .md blockquote {
+    margin: .15rem 0;
+    padding: .05rem 0 .05rem .55rem;
+    border-left: 2px solid #355064;
+    color: #b9cddd;
+  }
+  .md code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .82em;
+    background: #101a24;
+    border: 1px solid #22313f;
+    border-radius: .2rem;
+    padding: 0 .2rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .code-block {
+    margin: .25rem 0 .1rem;
+    border: 1px solid #263747;
+    border-radius: .35rem;
+    background: #0a1118;
+    overflow: hidden;
+    max-width: 100%;
+  }
+  .code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .12rem .35rem .12rem .5rem;
+    background: #0e1720;
+    border-bottom: 1px solid #1c2a37;
+  }
+  .code-lang {
+    color: #7f96ab;
+    font-size: .68rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .code-copy {
+    flex: 0 0 auto;
+    font: inherit;
+    font-size: .7rem;
+    color: #a9bfd2;
+    background: #14202b;
+    border: 1px solid #263747;
+    border-radius: .25rem;
+    padding: .05rem .4rem;
+    cursor: pointer;
+  }
+  .code-copy:hover { background: #1b2b39; color: #e6f0f8; }
+  .code-block pre {
+    margin: 0;
+    padding: .45rem .55rem;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 60vh;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .8rem;
+    line-height: 1.35;
+    tab-size: 4;
+  }
+  .code-block pre code {
+    font: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+  .hl-comment { color: #6f8a9e; font-style: italic; }
+  .hl-string { color: #a8d08d; }
+  .hl-number { color: #d7b36b; }
+  .hl-keyword { color: #7fb4e0; font-weight: 600; }
+  .hl-meta { color: #c79ad6; }
+  .hl-var { color: #d7b36b; }
+  /* W5.6: replies. */
+  .reply-action {
+    flex: 0 0 auto;
+    align-self: start;
+    font: inherit;
+    font-size: .68rem;
+    line-height: 1.1;
+    color: #6f8a9e;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: .25rem;
+    padding: 0 .15rem;
+    cursor: pointer;
+  }
+  .reply-action:hover, .reply-action:focus-visible {
+    color: var(--accent);
+    border-color: #263747;
+  }
+  .reply-quote {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    font-size: .78rem;
+    line-height: 1.25;
+    color: #a9bfd2;
+    background: #101a24;
+    border: 0;
+    border-left: 2px solid #355064;
+    border-radius: .2rem;
+    padding: .12rem .4rem;
+    margin: 0 0 .18rem;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .reply-quote:hover { background: #16222e; }
+  .reply-quote-author { color: var(--accent); font-weight: 600; margin-right: .3rem; }
+  .reply-quote-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: normal;
+  }
+  .reply-quote code {
+    font-size: .92em;
+    background: #0e1720;
+    border-color: #1c2a37;
+  }
+  .quote-chip {
+    display: inline-block;
+    padding: 0 .22rem;
+    border: 1px solid #263747;
+    border-radius: .2rem;
+    background: #14202b;
+    color: #b9cddd;
+    font-size: .92em;
+    white-space: nowrap;
+    vertical-align: baseline;
+  }
+  .reply-banner {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .25rem .65rem;
+    background: #0e1720;
+    border-top: 1px solid #1c2a37;
+    color: #a9bfd2;
+    font-size: .78rem;
+    min-width: 0;
+  }
+  .reply-banner[hidden] { display: none; }
+  .reply-banner-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .reply-banner-text strong { color: var(--accent); }
+  .reply-cancel {
+    flex: 0 0 auto;
+    font: inherit;
+    font-size: .72rem;
+    color: #a9bfd2;
+    background: #14202b;
+    border: 1px solid #263747;
+    border-radius: .25rem;
+    padding: .05rem .4rem;
+    cursor: pointer;
+  }
+  @media (max-width: 40rem) {
+    .message { grid-template-columns: 2.9rem minmax(2.6rem, max-content) minmax(0, 1fr) 1.4rem; }
+  }
+  .preview {
+    display: flex;
+    gap: .5rem;
+    align-items: stretch;
+    width: min(100%, 32rem);
+    margin-top: .35rem;
+    padding: .4rem;
+    border: 1px solid var(--line);
+    border-radius: .4rem;
+    background: #0c141c;
+    color: var(--text);
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .preview:hover { background: #13202b; }
+  .preview img {
+    flex: 0 0 4.3rem;
+    width: 4.3rem;
+    height: 4.3rem;
+    object-fit: cover;
+    border-radius: .25rem;
+    background: #0b1117;
+  }
+  .preview-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .1rem;
+    line-height: 1.25;
+  }
+  .preview-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    color: #dbe7f1;
+  }
+  .preview-host {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--accent);
+    font-size: .74rem;
+  }
+  .preview-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: #a9bfd2;
+    font-size: .78rem;
+  }
+  .date-sep {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: .4rem .65rem .15rem;
+    color: #87a0b7;
+    font-size: .68rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .date-sep::before, .date-sep::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #22313f;
+  }
+  .empty {
+    margin: .5rem .65rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  #send {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .4rem;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: .35rem .65rem .55rem;
+  }
+  .attach {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    min-width: 0;
+    color: var(--muted);
+    font-size: .76rem;
+  }
+  .attach input {
+    min-width: 0;
+    max-width: 100%;
+    font-size: .76rem;
+    color: var(--muted);
+  }
+  textarea {
+    min-height: 2.3rem;
+    max-height: 8rem;
+    resize: vertical;
+    padding: .35rem .5rem;
+    border: 1px solid #3a6488;
+    border-radius: .35rem;
+    background: var(--panel);
+    color: var(--text);
+  }
+  button[type="submit"] { align-self: end; }
+  @media (max-width: 46rem) {
+    #auth { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 40rem) {
+    .app-header { min-height: 2.1rem; padding: .3rem .5rem; }
+    #user { max-width: 25vw; }
+    .message {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 .4rem;
+      padding: .12rem .5rem;
+    }
+    .message .time { flex: 0 0 2.7rem; }
+    .message .author { flex: 0 1 auto; max-width: 7rem; }
+    .message .text { flex: 1 1 12rem; }
+    .preview { width: 100%; }
+    .preview img { flex-basis: 3.8rem; width: 3.8rem; height: 3.8rem; }
+    #send { grid-template-columns: 1fr; }
+    button[type="submit"] { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <h1>Glon Worlds</h1>
+  <span id="group">general</span>
+  <span id="user"></span>
+  <button id="logout" type="button" hidden>Log out</button>
+</header>
+<div id="status" aria-live="polite">Checking session…</div>
+<section id="auth" hidden>
+  <form id="login" class="auth-form">
+    <h2>Sign in</h2>
+    <label>Username<input id="login-username" autocomplete="username" maxlength="64" required></label>
+    <label>Password<input id="login-password" type="password" autocomplete="current-password" maxlength="1024" required></label>
+    <button type="submit" id="login-button">Log in</button>
+  </form>
+  <form id="register" class="auth-form">
+    <h2>Register</h2>
+    <label>Username<input id="reg-username" autocomplete="username" maxlength="64" required></label>
+    <label>Display name<input id="reg-display" maxlength="64"></label>
+    <label>Invitation code<input id="reg-invite" autocomplete="off" maxlength="128" required></label>
+    <label>Password<input id="reg-password" type="password" autocomplete="new-password" maxlength="1024" required></label>
+    <button type="submit" id="register-button">Create account</button>
+  </form>
+</section>
+<div id="chat" hidden>
+<div class="toolbar">
+  <button id="older" type="button" disabled>Load older</button>
+  <button id="refresh" type="button">Refresh</button>
+</div>
+<main>
+  <div id="messages" role="log" aria-live="polite"></div>
+</main>
+<div id="reply-banner" class="reply-banner" hidden>
+  <span id="reply-banner-text" class="reply-banner-text"></span>
+  <button id="reply-cancel" class="reply-cancel" type="button">Cancel</button>
+</div>
+<form id="send">
+  <label class="attach">Image
+    <input type="file" id="image" accept="image/png,image/jpeg,image/gif,image/webp">
+  </label>
+  <textarea id="text" rows="1" maxlength="1024" placeholder="Write a message…" aria-label="Message"></textarea>
+  <button type="submit" id="send-button">Send</button>
+</form>
+</div>
+<script>
+"use strict";
+const GROUP = "general";
+const PAGE = 9;                 /* W2 server maximum page size */
+const POLL_MS = 2000;
+const MAX_BACKOFF_MS = 30000;
+const byId = new Map();
+let renderedDay = null;
+let busy = false;
+let pollTimer = null;
+let pollInFlight = false;
+let pollFailures = 0;
+let pollHadError = false;
+let currentUser = null;
+let csrfToken = null;
+let authBusy = false;
+let hasOlder = false;
+
+const statusEl = document.getElementById("status");
+const messagesEl = document.getElementById("messages");
+const olderEl = document.getElementById("older");
+const refreshEl = document.getElementById("refresh");
+const formEl = document.getElementById("send");
+const textEl = document.getElementById("text");
+const sendEl = document.getElementById("send-button");
+const imageEl = document.getElementById("image");
+const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = new Set([
+  "image/png", "image/jpeg", "image/gif", "image/webp"
+]);
+const authEl = document.getElementById("auth");
+const chatEl = document.getElementById("chat");
+const userEl = document.getElementById("user");
+const logoutEl = document.getElementById("logout");
+const loginEl = document.getElementById("login");
+const loginUserEl = document.getElementById("login-username");
+const loginPassEl = document.getElementById("login-password");
+const loginBtn = document.getElementById("login-button");
+const registerEl = document.getElementById("register");
+const regUserEl = document.getElementById("reg-username");
+const regDisplayEl = document.getElementById("reg-display");
+const regInviteEl = document.getElementById("reg-invite");
+const regPassEl = document.getElementById("reg-password");
+const regBtn = document.getElementById("register-button");
+const replyBannerEl = document.getElementById("reply-banner");
+const replyBannerTextEl = document.getElementById("reply-banner-text");
+const replyCancelEl = document.getElementById("reply-cancel");
+let replyTarget = null;
+
+function status(message, kind) {
+  statusEl.textContent = message;
+  if (kind) statusEl.dataset.kind = kind; else delete statusEl.dataset.kind;
+}
+
+function sorted() {
+  return Array.from(byId.values()).sort((a, b) => a.id - b.id);
+}
+
+function addMessages(messages) {
+  let added = 0;
+  for (const m of messages) {
+    if (m && Number.isInteger(m.id) && !byId.has(m.id)) {
+      byId.set(m.id, m);
+      added++;
+    }
+  }
+  return added;
+}
+
+/* W5.6: replies. Quoted text is untrusted and always rendered as text. */
+function clearReply() {
+  replyTarget = null;
+  replyBannerEl.hidden = true;
+  replyBannerTextEl.replaceChildren();
+}
+
+function replyExcerpt(m) {
+  const text = String(m.text ?? "").replace(/\s+/g, " ").trim();
+  if (text) return text.length > 120 ? text.slice(0, 120) + "…" : text;
+  if (m.image) return "[image]";
+  if (m.preview) return "[link preview]";
+  return "[message]";
+}
+
+function setReply(m) {
+  if (!m || !Number.isInteger(m.id)) return;
+  replyTarget = { id: m.id, author: String(m.author ?? "unknown"),
+                  text: replyExcerpt(m) };
+  replyBannerTextEl.replaceChildren();
+  const strong = document.createElement("strong");
+  strong.textContent = replyTarget.author;
+  replyBannerTextEl.append(strong, document.createTextNode(" " + replyTarget.text));
+  replyBannerEl.hidden = false;
+  if (typeof textEl.focus === "function") textEl.focus();
+}
+
+/* ==== W5.6.1 REPLY EXCERPT RENDERER (extracted by tests/glon-worlds-w5.6) ====
+ * Bounded, DOM-only formatting for a reply snapshot. It never creates links,
+ * images or nested quotations; it renders strong/em/code and small chips.
+ */
+function appendQuoteChip(parent, label) {
+  const chip = document.createElement("span");
+  chip.className = "quote-chip";
+  chip.textContent = String(label);
+  parent.append(chip);
+}
+
+function appendQuoteInline(parent, text) {
+  const src = String(text == null ? "" : text);
+  let i = 0;
+  let buf = "";
+  function flush() {
+    if (buf) {
+      parent.append(document.createTextNode(buf));
+      buf = "";
+    }
+  }
+  while (i < src.length) {
+    const c = src[i];
+    if (c === "\\" && i + 1 < src.length &&
+        /[\\`*_{}\[\]()#+\-.!>~|]/.test(src[i + 1])) {
+      buf += src[i + 1];
+      i += 2;
+      continue;
+    }
+    if (c === "`") {
+      const end = src.indexOf("`", i + 1);
+      if (end > i + 1 && end - i <= 120) {
+        flush();
+        const el = document.createElement("code");
+        el.textContent = src.slice(i + 1, end);
+        parent.append(el);
+        i = end + 1;
+        continue;
+      }
+      buf += c;
+      i++;
+      continue;
+    }
+    if (c === "!" && src[i + 1] === "[") {
+      const m = /^!\[([^\]\n]{0,80})\]\(([^) \n]{1,2048})\)/.exec(src.slice(i));
+      if (m) {
+        flush();
+        appendQuoteChip(parent, "[image]");
+        i += m[0].length;
+        continue;
+      }
+    }
+    if (c === "[") {
+      const m = /^\[([^\]\n]{1,200})\]\(([^) \n]{1,2048})\)/.exec(src.slice(i));
+      if (m) {
+        flush();
+        appendQuoteInline(parent, m[1]);
+        i += m[0].length;
+        continue;
+      }
+    }
+    if (c === "*" || c === "_") {
+      if (c === "_" && i > 0 && /[A-Za-z0-9]/.test(src[i - 1])) {
+        buf += c;
+        i++;
+        continue;
+      }
+      const dbl = src[i + 1] === c;
+      const marker = dbl ? c + c : c;
+      const opening = src[i + marker.length];
+      if (opening === undefined || /\s/.test(opening)) {
+        buf += c;
+        i++;
+        continue;
+      }
+      const end = src.indexOf(marker, i + marker.length);
+      if (end > i + marker.length && src[end - 1] !== " ") {
+        const inner = src.slice(i + marker.length, end);
+        if (inner.trim()) {
+          flush();
+          const el = document.createElement(dbl ? "strong" : "em");
+          appendQuoteInline(el, inner);
+          parent.append(el);
+          i = end + marker.length;
+          continue;
+        }
+      }
+    }
+    buf += c;
+    i++;
+  }
+  flush();
+}
+
+function appendReplyExcerpt(parent, value) {
+  const raw = String(value == null ? "" : value).replace(/\r\n?/g, "\n").trim();
+  if (!raw) return;
+  const lines = raw.split("\n").slice(0, 40);
+  let first = true;
+  let items = 0;
+  function sep() {
+    if (!first) parent.append(document.createTextNode(" \u00b7 "));
+    first = false;
+  }
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    const fence = /^```[ \t]*([A-Za-z0-9_+.#-]{0,20})/.exec(line);
+    if (fence) {
+      sep();
+      appendQuoteChip(parent, fence[1] ? "[code: " + fence[1] + "]" : "[code]");
+      return;
+    }
+    line = line.replace(/^#{1,6}[ \t]+/, "");
+    line = line.replace(/^[ \t]*>[ \t]?/, "");
+    const li = /^[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]+/.exec(line);
+    if (li) {
+      items++;
+      if (items > 3) {
+        sep();
+        parent.append(document.createTextNode("\u2026"));
+        return;
+      }
+      line = line.slice(li[0].length);
+    }
+    line = line.trim();
+    if (!line) continue;
+    sep();
+    if (line === "[image]" || line === "[link preview]" || line === "[message]") {
+      appendQuoteChip(parent, line);
+    } else {
+      appendQuoteInline(parent, line);
+    }
+  }
+}
+/* ==== END W5.6.1 REPLY EXCERPT RENDERER ==== */
+
+function appendReplyQuote(container, reply) {
+  if (!reply || !Number.isInteger(reply.id)) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "reply-quote";
+  btn.setAttribute("aria-label", "Go to the replied message");
+  const author = document.createElement("span");
+  author.className = "reply-quote-author";
+  author.textContent = String(reply.author ?? "unknown");
+  const text = document.createElement("span");
+  text.className = "reply-quote-text";
+  appendReplyExcerpt(text, String(reply.text ?? ""));
+  btn.append(author, text);
+  btn.addEventListener("click", function () { jumpToMessage(reply.id); });
+  container.append(btn);
+}
+
+async function jumpToMessage(id) {
+  let el = messagesEl.querySelector(`[data-id="${id}"]`);
+  if (!el) {
+    try {
+      const res = await fetch(`/api/messages?id=${encodeURIComponent(id)}`, {
+        headers: { Accept: "application/json" }
+      });
+      if (!res.ok) {
+        status("The original message is not available.", "error");
+        return;
+      }
+      const m = await res.json();
+      if (addMessages([m])) render({ anchor: true });
+      el = messagesEl.querySelector(`[data-id="${id}"]`);
+    } catch (_) {
+      status("Could not load the original message.", "error");
+      return;
+    }
+  }
+  if (!el) {
+    status("The original message is not available.", "error");
+    return;
+  }
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+  el.classList.add("flash");
+  setTimeout(function () { el.classList.remove("flash"); }, 1200);
+}
+
+function sameDay(a, b) {
+  return a.getFullYear() === b.getFullYear() &&
+         a.getMonth() === b.getMonth() &&
+         a.getDate() === b.getDate();
+}
+
+function dayKey(when) {
+  if (Number.isNaN(when.getTime())) return "invalid";
+  return `${when.getFullYear()}-${when.getMonth()}-${when.getDate()}`;
+}
+
+function dayLabel(when, key) {
+  if (key === "invalid") return "Unknown date";
+  const now = new Date();
+  if (sameDay(when, now)) return "Today";
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  if (sameDay(when, yesterday)) return "Yesterday";
+  let label = when.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
+  if (when.getFullYear() !== now.getFullYear()) {
+    label += ", " + when.getFullYear();
+  }
+  return label;
+}
+
+function timestampText(when, raw) {
+  if (Number.isNaN(when.getTime())) return raw;
+  return when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+/* ==== W5.5 MARKDOWN RENDERER (extracted by tests/glon-worlds-w5.5) ====
+ * Dependency-free, DOM-only renderer for untrusted message text. Every value
+ * is inserted with createTextNode/textContent; innerHTML is never used. Raw
+ * HTML is shown as text. Link targets are restricted to absolute http(s).
+ * Complexity is bounded: 1024-byte messages, inline depth 3, list depth 3,
+ * at most 400 logical lines and 3000 created elements per message.
+ */
+const URL_RE = /https?:\/\/[^\s<>"']+/gi;
+
+function appendTextWithLinks(container, text) {
+  let last = 0;
+  let match;
+  URL_RE.lastIndex = 0;
+  while ((match = URL_RE.exec(text)) !== null) {
+    let url = match[0];
+    while (url.length > 8 && /[.,!?;:)\]}]$/.test(url)) {
+      url = url.slice(0, -1);
+    }
+    if (match.index > last) {
+      container.append(document.createTextNode(text.slice(last, match.index)));
+    }
+    if (/^https?:\/\/\S+$/i.test(url)) {
+      const link = document.createElement("a");
+      link.href = url;
+      link.textContent = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      container.append(link);
+      last = match.index + url.length;
+    } else {
+      container.append(document.createTextNode(match[0]));
+      last = match.index + match[0].length;
+    }
+  }
+  if (last < text.length) {
+    container.append(document.createTextNode(text.slice(last)));
+  }
+}
+
+const MD_MAX_ELEMENTS = 3000;
+const MD_MAX_INLINE_DEPTH = 3;
+const MD_MAX_LIST_LEVEL = 2;
+const MD_MAX_LINES = 400;
+const MD_MAX_INLINE_TEXT = 400;
+
+function mdSafeUrl(raw) {
+  if (typeof raw !== "string") return null;
+  if (raw.length < 1 || raw.length > 2048) return null;
+  if (/[\u0000-\u0020\u007f]/.test(raw)) return null;
+  if (!/^https?:\/\/[^\/\s]+/i.test(raw)) return null;
+  return raw;
+}
+
+function mdAppendInline(parent, text, depth, counter) {
+  const src = String(text == null ? "" : text);
+  if (depth > MD_MAX_INLINE_DEPTH || counter.n >= MD_MAX_ELEMENTS) {
+    appendTextWithLinks(parent, src);
+    return;
+  }
+  let buf = "";
+  function flush() {
+    if (!buf) return;
+    const parts = buf.split("\n");
+    for (let k = 0; k < parts.length; k++) {
+      if (k) {
+        parent.append(document.createElement("br"));
+        counter.n++;
+      }
+      if (parts[k]) appendTextWithLinks(parent, parts[k]);
+    }
+    buf = "";
+  }
+  let i = 0;
+  while (i < src.length && counter.n < MD_MAX_ELEMENTS) {
+    const c = src[i];
+    if (c === "\\" && i + 1 < src.length &&
+        /[\\`*_{}\[\]()#+\-.!>~|]/.test(src[i + 1])) {
+      buf += src[i + 1];
+      i += 2;
+      continue;
+    }
+    if (c === "`") {
+      const end = src.indexOf("`", i + 1);
+      if (end > i + 1 && end - i <= 200) {
+        flush();
+        const el = document.createElement("code");
+        el.textContent = src.slice(i + 1, end);
+        parent.append(el);
+        counter.n++;
+        i = end + 1;
+        continue;
+      }
+      buf += c;
+      i++;
+      continue;
+    }
+    if (c === "h" && (src.startsWith("http://", i) ||
+                      src.startsWith("https://", i)) &&
+        (i === 0 || !/[A-Za-z0-9]/.test(src[i - 1]))) {
+      URL_RE.lastIndex = i;
+      const um = URL_RE.exec(src);
+      if (um && um.index === i) {
+        let url = um[0];
+        while (url.length > 8 && /[.,!?;:)\]}]$/.test(url)) {
+          url = url.slice(0, -1);
+        }
+        if (/^https?:\/\/\S+$/i.test(url)) {
+          flush();
+          const a = document.createElement("a");
+          a.href = url;
+          a.textContent = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          parent.append(a);
+          counter.n++;
+          i += url.length;
+          continue;
+        }
+      }
+    }
+    if (c === "*" || c === "_") {
+      if (c === "_" && i > 0 && /[A-Za-z0-9]/.test(src[i - 1])) {
+        buf += c;
+        i++;
+        continue;
+      }
+      const dbl = src[i + 1] === c;
+      const marker = dbl ? c + c : c;
+      const opening = src[i + marker.length];
+      if (opening === undefined || /\s/.test(opening)) {
+        buf += c;
+        i++;
+        continue;
+      }
+      let end = -1;
+      let from = i + marker.length;
+      while (from < src.length) {
+        const at = src.indexOf(marker, from);
+        if (at < 0) break;
+        const after = src[at + marker.length];
+        const intraword = c === "_" && after !== undefined &&
+                          /[A-Za-z0-9]/.test(after);
+        if (at > i + marker.length && src[at - 1] !== " " && !intraword &&
+            at - (i + marker.length) <= MD_MAX_INLINE_TEXT &&
+            src.slice(i + marker.length, at).trim()) {
+          end = at;
+          break;
+        }
+        from = at + 1;
+      }
+      if (end > i + marker.length) {
+        const inner = src.slice(i + marker.length, end);
+        flush();
+        const el = document.createElement(dbl ? "strong" : "em");
+        mdAppendInline(el, inner, depth + 1, counter);
+        parent.append(el);
+        counter.n++;
+        i = end + marker.length;
+        continue;
+      }
+      buf += c;
+      i++;
+      continue;
+    }
+    if (c === "[") {
+      const m = /^\[([^\]\n]{1,200})\]\(([^) \n]{1,2048})\)/.exec(src.slice(i));
+      if (m) {
+        const href = mdSafeUrl(m[2]);
+        flush();
+        if (href) {
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = m[1];
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          parent.append(a);
+        } else {
+          parent.append(document.createTextNode(m[1]));
+        }
+        counter.n++;
+        i += m[0].length;
+        continue;
+      }
+    }
+    buf += c;
+    i++;
+  }
+  flush();
+}
+
+const MD_HL_ALIASES = {
+  glon: "glon", rebol: "rebol", red: "rebol",
+  c: "c", h: "c",
+  python: "python", py: "python", python3: "python",
+  javascript: "js", js: "js", node: "js", mjs: "js",
+  shell: "shell", sh: "shell", bash: "shell", zsh: "shell", console: "shell"
+};
+
+const MD_HL_KEYWORDS = {
+  glon: ["func", "either", "do", "reduce", "values", "raise", "judge",
+         "return", "set", "get", "none", "true", "false", "if", "unless",
+         "loop", "repeat", "foreach", "while", "until", "make", "object",
+         "select", "either?"],
+  rebol: ["func", "function", "either", "do", "reduce", "return", "set",
+          "get", "none", "true", "false", "if", "unless", "loop", "repeat",
+          "foreach", "while", "until", "make", "object", "switch", "case"],
+  c: ["int", "char", "long", "short", "unsigned", "signed", "void", "float",
+      "double", "struct", "union", "enum", "typedef", "static", "const",
+      "extern", "return", "if", "else", "for", "while", "do", "switch",
+      "case", "break", "continue", "sizeof", "goto", "volatile", "inline"],
+  python: ["def", "class", "return", "if", "elif", "else", "for", "while",
+           "in", "is", "not", "and", "or", "import", "from", "as", "try",
+           "except", "finally", "with", "lambda", "yield", "raise", "pass",
+           "None", "True", "False", "global", "nonlocal", "assert", "async",
+           "await", "match", "case"],
+  js: ["function", "const", "let", "var", "return", "if", "else", "for",
+       "while", "do", "switch", "case", "break", "continue", "new", "class",
+       "extends", "import", "export", "from", "async", "await", "try",
+       "catch", "finally", "throw", "typeof", "instanceof", "in", "of",
+       "this", "null", "undefined", "true", "false", "yield"],
+  shell: ["if", "then", "else", "elif", "fi", "for", "in", "do", "done",
+          "while", "until", "case", "esac", "function", "return", "local",
+          "export", "readonly", "shift", "set", "unset", "trap"]
+};
+
+function mdHighlightRules(lang) {
+  const kw = MD_HL_KEYWORDS[lang];
+  const rules = [];
+  if (lang === "c" || lang === "js") {
+    rules.push([/\/\/[^\n]*/y, "comment"]);
+    rules.push([/\/\*[\s\S]*?(?:\*\/|$)/y, "comment"]);
+  } else if (lang === "python" || lang === "shell") {
+    rules.push([/#[^\n]*/y, "comment"]);
+  } else if (lang === "glon" || lang === "rebol") {
+    rules.push([/;[^\n]*/y, "comment"]);
+  }
+  if (lang === "python") {
+    rules.push([/"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)/y, "string"]);
+  }
+  if (lang === "js") {
+    rules.push([/`(?:[^`\\]|\\.)*(?:`|$)/y, "string"]);
+  }
+  rules.push([/"(?:[^"\\\n]|\\.)*(?:"|$)/y, "string"]);
+  rules.push([/'(?:[^'\\\n]|\\.)*(?:'|$)/y, "string"]);
+  if (lang === "c") {
+    rules.push([/#[ \t]*[A-Za-z_][A-Za-z0-9_]*/y, "meta"]);
+  }
+  if (lang === "shell") {
+    rules.push([/\$\{[^}\n]{1,80}\}|\$[A-Za-z_][A-Za-z0-9_]*/y, "var"]);
+  }
+  if (kw && kw.length) {
+    rules.push([/\b[A-Za-z_][A-Za-z0-9_]*\b/y, null]);
+  }
+  rules.push([/\b\d+(?:\.\d+)?\b/y, "number"]);
+  return rules;
+}
+
+function mdHighlight(codeEl, code, lang) {
+  const rules = mdHighlightRules(lang);
+  const keywords = MD_HL_KEYWORDS[lang] || [];
+  let i = 0;
+  while (i < code.length) {
+    let matched = null;
+    for (const rule of rules) {
+      const re = rule[0];
+      re.lastIndex = i;
+      const m = re.exec(code);
+      if (m && m.index === i && m[0].length) {
+        let cls = rule[1];
+        if (cls === null) {
+          cls = keywords.indexOf(m[0]) >= 0 ? "keyword" : null;
+        }
+        matched = [m[0], cls];
+        break;
+      }
+    }
+    if (!matched) {
+      let j = i + 1;
+      while (j < code.length && !/[A-Za-z0-9_"'#\/;$]/.test(code[j])) j++;
+      codeEl.append(document.createTextNode(code.slice(i, j)));
+      i = j;
+      continue;
+    }
+    if (matched[1]) {
+      const span = document.createElement("span");
+      span.className = "hl-" + matched[1];
+      span.textContent = matched[0];
+      codeEl.append(span);
+    } else {
+      codeEl.append(document.createTextNode(matched[0]));
+    }
+    i += matched[0].length;
+  }
+}
+
+function mdCopyCode(button, code) {
+  function done(ok) {
+    button.textContent = ok ? "Copied" : "Copy failed";
+    setTimeout(function () { button.textContent = "Copy"; }, 1200);
+  }
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard &&
+        navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () { done(true); },
+                                               function () { done(false); });
+      return;
+    }
+  } catch (_) { /* fall through */ }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = code;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    done(ok);
+  } catch (_) {
+    done(false);
+  }
+}
+
+function mdCodeBlock(container, lang, code, counter) {
+  const box = document.createElement("div");
+  box.className = "code-block";
+  const head = document.createElement("div");
+  head.className = "code-head";
+  const label = document.createElement("span");
+  label.className = "code-lang";
+  label.textContent = lang || "text";
+  const button = document.createElement("button");
+  button.className = "code-copy";
+  button.setAttribute("type", "button");
+  button.setAttribute("aria-label", "Copy code");
+  button.textContent = "Copy";
+  button.addEventListener("click", function () { mdCopyCode(button, code); });
+  head.append(label, button);
+  const pre = document.createElement("pre");
+  const codeEl = document.createElement("code");
+  const known = MD_HL_ALIASES[lang] || null;
+  if (known) codeEl.className = "lang-" + known;
+  if (known) mdHighlight(codeEl, code, known);
+  else codeEl.textContent = code;
+  pre.append(codeEl);
+  box.append(head, pre);
+  container.append(box);
+  counter.n++;
+}
+
+function mdListTree(items) {
+  const roots = [];
+  const stack = [];
+  for (const item of items) {
+    while (stack.length && item.level <= stack[stack.length - 1].level) stack.pop();
+    const node = { text: item.text, ordered: item.ordered, level: item.level,
+                   children: [] };
+    if (stack.length) stack[stack.length - 1].children.push(node);
+    else roots.push(node);
+    stack.push(node);
+  }
+  return roots;
+}
+
+function mdRenderList(container, items, counter) {
+  let i = 0;
+  while (i < items.length && counter.n < MD_MAX_ELEMENTS) {
+    const ordered = items[i].ordered;
+    const group = [];
+    while (i < items.length && items[i].ordered === ordered) group.push(items[i++]);
+    const list = document.createElement(ordered ? "ol" : "ul");
+    list.className = "md-list";
+    for (const node of group) {
+      if (counter.n >= MD_MAX_ELEMENTS) break;
+      const li = document.createElement("li");
+      mdAppendInline(li, node.text, 0, counter);
+      if (node.children.length) mdRenderList(li, node.children, counter);
+      list.append(li);
+      counter.n++;
+    }
+    container.append(list);
+    counter.n++;
+  }
+}
+
+function mdIsListLine(line) {
+  return /^[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]+\S/.test(line);
+}
+
+function mdRender(container, text) {
+  const counter = { n: 0 };
+  const norm = String(text == null ? "" : text)
+    .replace(/\r\n?/g, "\n")
+    .replace(/\u0000/g, "");
+  if (!norm.trim()) return container;
+  const lines = norm.split("\n").slice(0, MD_MAX_LINES);
+  let i = 0;
+  while (i < lines.length && counter.n < MD_MAX_ELEMENTS) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+    const fence = /^```[ \t]*([A-Za-z0-9_+.#-]{0,20})[ \t]*$/.exec(line);
+    if (fence) {
+      const lang = fence[1].toLowerCase();
+      const body = [];
+      i++;
+      while (i < lines.length && !/^```[ \t]*$/.test(lines[i])) {
+        body.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      mdCodeBlock(container, lang, body.join("\n"), counter);
+      continue;
+    }
+    const heading = /^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$/.exec(line);
+    if (heading) {
+      const el = document.createElement("h" + heading[1].length);
+      mdAppendInline(el, heading[2], 0, counter);
+      container.append(el);
+      counter.n++;
+      i++;
+      continue;
+    }
+    if (/^[ \t]*>/.test(line)) {
+      const quote = [];
+      while (i < lines.length && /^[ \t]*>/.test(lines[i])) {
+        quote.push(lines[i].replace(/^[ \t]*>[ \t]?/, ""));
+        i++;
+      }
+      const bq = document.createElement("blockquote");
+      mdAppendInline(bq, quote.join("\n"), 0, counter);
+      container.append(bq);
+      counter.n++;
+      continue;
+    }
+    if (mdIsListLine(line)) {
+      const items = [];
+      while (i < lines.length) {
+        const m = /^([ \t]*)([-*+]|\d{1,9}[.)])[ \t]+(.*)$/.exec(lines[i]);
+        if (!m) {
+          if (/^[ \t]{2,}\S/.test(lines[i]) && items.length) {
+            items[items.length - 1].text += "\n" + lines[i].trim();
+            i++;
+            continue;
+          }
+          break;
+        }
+        const spaces = m[1].replace(/\t/g, "  ").length;
+        items.push({
+          level: Math.min(MD_MAX_LIST_LEVEL, Math.max(0, Math.floor(spaces / 2))),
+          ordered: /^\d/.test(m[2]),
+          text: m[3]
+        });
+        i++;
+      }
+      mdRenderList(container, mdListTree(items), counter);
+      continue;
+    }
+    const para = [];
+    while (i < lines.length && lines[i].trim() &&
+           !/^```[ \t]*[A-Za-z0-9_+.#-]*[ \t]*$/.test(lines[i]) &&
+           !/^(#{1,6})[ \t]+\S/.test(lines[i]) &&
+           !/^[ \t]*>/.test(lines[i]) &&
+           !mdIsListLine(lines[i])) {
+      para.push(lines[i]);
+      i++;
+    }
+    const p = document.createElement("p");
+    mdAppendInline(p, para.join("\n"), 0, counter);
+    container.append(p);
+    counter.n++;
+  }
+  return container;
+}
+
+function appendMarkdown(container, text) {
+  container.classList.add("md");
+  return mdRender(container, text);
+}
+/* ==== END W5.5 MARKDOWN RENDERER ==== */
+
+function appendDateSeparator(when, key) {
+  const sep = document.createElement("div");
+  sep.className = "date-sep";
+  sep.setAttribute("role", "separator");
+  sep.textContent = dayLabel(when, key);
+  messagesEl.append(sep);
+}
+
+function imageUrl(image) {
+  if (!image || typeof image.id !== "string") return null;
+  if (!/^[0-9a-f]{32}$/.test(image.id)) return null;
+  return "/media/" + image.id;
+}
+
+function appendImage(container, image) {
+  const url = imageUrl(image);
+  if (!url) return;
+  const link = document.createElement("a");
+  link.className = "image-link";
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = "Attached image";
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+  link.append(img);
+  container.append(link);
+}
+
+function previewUrl(preview) {
+  if (!preview || typeof preview.url !== "string") return null;
+  if (!/^https?:\/\//i.test(preview.url)) return null;
+  return preview.url;
+}
+
+function previewImage(preview) {
+  if (!preview || typeof preview.image !== "string") return null;
+  if (!/^[0-9a-f]{32}$/.test(preview.image)) return null;
+  return "/media/" + preview.image;
+}
+
+function appendPreview(container, preview) {
+  const url = previewUrl(preview);
+  if (!url) return;
+  const card = document.createElement("a");
+  card.className = "preview";
+  card.href = url;
+  card.target = "_blank";
+  card.rel = "noopener noreferrer";
+  const image = previewImage(preview);
+  if (image) {
+    const img = document.createElement("img");
+    img.src = image;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    card.append(img);
+  }
+  const text = document.createElement("span");
+  text.className = "preview-text";
+  const title = document.createElement("span");
+  title.className = "preview-title";
+  title.textContent = String(preview.title || preview.host || url);
+  const host = document.createElement("span");
+  host.className = "preview-host";
+  host.textContent = String(preview.host || "");
+  text.append(title);
+  if (host.textContent) text.append(host);
+  if (preview.description) {
+    const desc = document.createElement("span");
+    desc.className = "preview-desc";
+    desc.textContent = String(preview.description);
+    text.append(desc);
+  }
+  card.append(text);
+  container.append(card);
+}
+
+function firstUrl(text) {
+  URL_RE.lastIndex = 0;
+  let match = URL_RE.exec(text);
+  if (!match) return null;
+  let url = match[0];
+  while (url.length > 8 && /[.,!?;:)\]}]$/.test(url)) url = url.slice(0, -1);
+  return /^https?:\/\/\S+$/i.test(url) ? url : null;
+}
+
+async function fetchPreview(url) {
+  try {
+    const res = await fetch(`/api/preview?url=${encodeURIComponent(url)}`, {
+      method: "POST",
+      cache: "no-store",
+      headers: { Accept: "application/json" }
+    });
+    if (!res.ok) return null;
+    const preview = await res.json();
+    if (!preview || preview.ok !== true || !previewUrl(preview)) return null;
+    return preview;
+  } catch (_) {
+    return null;
+  }
+}
+
+function messageElement(m) {
+  const row = document.createElement("div");
+  row.className = "message";
+  row.dataset.id = String(m.id);
+
+  const rawWhen = String(m.created_at ?? "");
+  const when = new Date(rawWhen);
+  const time = document.createElement("time");
+  time.className = "time";
+  if (!Number.isNaN(when.getTime())) {
+    time.dateTime = when.toISOString();
+    time.title = when.toLocaleString();
+  }
+  time.textContent = timestampText(when, rawWhen);
+
+  const author = document.createElement("span");
+  author.className = "author";
+  author.textContent = String(m.author ?? "unknown");
+
+  const body = document.createElement("div");
+  body.className = "text";
+  /* Message text is untrusted: W5.5 renders Markdown into DOM nodes only.
+     W5.6 quoted originals are plain text rendered before the body. */
+  appendReplyQuote(body, m.reply);
+  appendMarkdown(body, String(m.text ?? ""));
+  appendImage(body, m.image);
+  appendPreview(body, m.preview);
+
+  const replyButton = document.createElement("button");
+  replyButton.type = "button";
+  replyButton.className = "reply-action";
+  replyButton.textContent = "\u21a9";
+  replyButton.setAttribute("aria-label",
+                           "Reply to " + String(m.author ?? "message"));
+  replyButton.addEventListener("click", function () { setReply(m); });
+
+  row.append(time, author, body, replyButton);
+  return row;
+}
+
+function appendMessage(m) {
+  const when = new Date(String(m.created_at ?? ""));
+  const key = dayKey(when);
+  if (key !== renderedDay) {
+    appendDateSeparator(when, key);
+    renderedDay = key;
+  }
+  messagesEl.append(messageElement(m));
+}
+
+function appendMessages(messages) {
+  if (!messages.length) return;
+  const empty = messagesEl.querySelector(".empty");
+  if (empty) empty.remove();
+  for (const m of messages) appendMessage(m);
+}
+
+function isAtBottom() {
+  return messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 32;
+}
+
+function scrollToBottom() {
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function render(options) {
+  const opts = options || {};
+  const oldTop = messagesEl.scrollTop;
+  const oldHeight = messagesEl.scrollHeight;
+  messagesEl.replaceChildren();
+  renderedDay = null;
+  const all = sorted();
+  if (all.length === 0) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "No messages in this group yet.";
+    messagesEl.append(p);
+  } else {
+    appendMessages(all);
+  }
+  if (opts.bottom) scrollToBottom();
+  else if (opts.anchor) messagesEl.scrollTop = oldTop + (messagesEl.scrollHeight - oldHeight);
+  else messagesEl.scrollTop = oldTop;
+  if (all.length === 0) status("No messages yet.", null);
+  else status(`${all.length} message${all.length === 1 ? "" : "s"} loaded.`, null);
+}
+
+function httpError(message, statusCode) {
+  const err = new Error(message);
+  err.status = statusCode;
+  return err;
+}
+
+async function parseError(res) {
+  let detail = "";
+  try {
+    const data = await res.json();
+    detail = data && data.error ? String(data.error) : "";
+  } catch (_) { /* non-JSON error */ }
+  if (res.status === 503) {
+    throw httpError(detail || "History is busy; try again shortly.", 503);
+  }
+  if (res.status === 401) {
+    throw httpError(detail || "Authentication required.", 401);
+  }
+  if (res.status === 400) {
+    throw httpError(detail || "The request was rejected.", 400);
+  }
+  throw httpError(detail || `Request failed (HTTP ${res.status}).`, res.status);
+}
+
+function newestId() {
+  const all = sorted();
+  return all.length ? all[all.length - 1].id : 0;
+}
+
+function resetPolling() {
+  pollFailures = 0;
+  pollHadError = false;
+  schedulePoll(POLL_MS);
+}
+
+function schedulePoll(delay) {
+  if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+  if (document.visibilityState === "hidden" || !currentUser) return;
+  pollTimer = setTimeout(poll, delay);
+}
+
+function pollErrorText(e) {
+  return e && e.message ? String(e.message) : String(e);
+}
+
+async function poll() {
+  pollTimer = null;
+  if (document.visibilityState === "hidden" || !currentUser) return;
+  if (pollInFlight || busy) { schedulePoll(POLL_MS); return; }
+  pollInFlight = true;
+  const wasAtBottom = isAtBottom();
+  const recovering = pollHadError;
+  const before = byId.size;
+  try {
+    await fetchAll(newestId());
+    const added = byId.size - before;
+    pollFailures = 0;
+    if (added) {
+      appendMessages(sorted().slice(before));
+      if (wasAtBottom) scrollToBottom();
+      status(`${added} new message${added === 1 ? "" : "s"} loaded.`, "success");
+    } else if (recovering) {
+      status(`${byId.size} message${byId.size === 1 ? "" : "s"} loaded.`, null);
+    }
+    pollHadError = false;
+  } catch (e) {
+    if (e && e.status === 401) {
+      stopChat("Session expired. Sign in again.", "error");
+      return;
+    }
+    pollFailures++;
+    pollHadError = true;
+    if (byId.size > before) {
+      appendMessages(sorted().slice(before));
+      if (wasAtBottom) scrollToBottom();
+    }
+    status(`Live updates paused: ${pollErrorText(e)} Retrying…`, "error");
+  } finally {
+    pollInFlight = false;
+    schedulePoll(pollHadError
+      ? Math.min(POLL_MS * Math.pow(2, Math.max(0, pollFailures - 1)), MAX_BACKOFF_MS)
+      : POLL_MS);
+  }
+}
+
+async function fetchPage(after, limit) {
+  const url = `/api/messages?group=${encodeURIComponent(GROUP)}` +
+              `&after=${encodeURIComponent(String(after))}` +
+              `&limit=${encodeURIComponent(String(limit))}`;
+  const res = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" } });
+  if (!res.ok) throw await parseError(res);
+  const data = await res.json();
+  if (!Array.isArray(data.messages)) throw new Error("Malformed message page.");
+  return data;
+}
+
+async function fetchLatest(limit) {
+  const url = `/api/messages?group=${encodeURIComponent(GROUP)}` +
+              `&latest=1&limit=${encodeURIComponent(String(limit))}`;
+  const res = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" } });
+  if (!res.ok) throw await parseError(res);
+  const data = await res.json();
+  if (!Array.isArray(data.messages)) throw new Error("Malformed message page.");
+  return data;
+}
+
+async function fetchAll(after) {
+  let cursor = after;
+  let added = 0;
+  for (let guard = 0; guard < 1000; guard++) {
+    const data = await fetchPage(cursor, PAGE);
+    added += addMessages(data.messages);
+    if (!data.has_more) return added;
+    const next = Number(data.next_after);
+    if (!Number.isInteger(next) || next <= cursor) throw new Error("Pagination did not advance.");
+    cursor = next;
+  }
+  throw new Error("Too many history pages.");
+}
+
+function setBusy(value) {
+  busy = value;
+  sendEl.disabled = value;
+  imageEl.disabled = value;
+  refreshEl.disabled = value;
+  olderEl.disabled = value || !hasOlder;
+}
+
+function setUser(user) {
+  currentUser = user || null;
+  if (!currentUser) csrfToken = null;
+  userEl.textContent = currentUser
+    ? String(currentUser.display_name || currentUser.username || "") : "";
+  logoutEl.hidden = !currentUser;
+  authEl.hidden = !!currentUser;
+  chatEl.hidden = !currentUser;
+  if (!currentUser) {
+    hasOlder = false;
+    renderedDay = null;
+    messagesEl.replaceChildren();
+    olderEl.disabled = true;
+  }
+}
+
+function stopChat(message, kind) {
+  if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+  pollInFlight = false;
+  byId.clear();
+  clearReply();
+  setUser(null);
+  if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+    navigator.serviceWorker.controller.postMessage({ type: "private-clear" });
+  }
+  if (message) status(message, kind || null);
+}
+
+async function startChat(user, csrf) {
+  setUser(user);
+  csrfToken = csrf || null;
+  byId.clear();
+  hasOlder = false;
+  pollFailures = 0;
+  pollHadError = false;
+  await initial();
+  schedulePoll(POLL_MS);
+}
+
+async function checkSession() {
+  try {
+    const res = await fetch("/api/auth/session", {
+      cache: "no-store", headers: { Accept: "application/json" }
+    });
+    if (!res.ok) throw await parseError(res);
+    const data = await res.json();
+    if (data && data.user) await startChat(data.user, data.csrf);
+    else {
+      setUser(null);
+      status("Sign in or register to continue.", null);
+    }
+  } catch (e) {
+    setUser(null);
+    status("Sign in or register to continue.", "error");
+  }
+}
+
+function setAuthBusy(value) {
+  authBusy = value;
+  loginBtn.disabled = value;
+  regBtn.disabled = value;
+}
+
+async function doLogin(username, password) {
+  if (authBusy) return;
+  setAuthBusy(true);
+  status("Signing in…");
+  try {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ username, password })
+    });
+    if (!res.ok) throw await parseError(res);
+    const data = await res.json();
+    loginEl.reset();
+    await startChat(data.user, data.csrf);
+    status("Signed in.", "success");
+  } catch (e) {
+    status(String(e.message || e), "error");
+  } finally {
+    setAuthBusy(false);
+  }
+}
+
+async function doRegister(username, displayName, password) {
+  if (authBusy) return;
+  setAuthBusy(true);
+  status("Creating account…");
+  try {
+    const res = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        username, password,
+        invite: regInviteEl.value,
+        display_name: displayName.length ? displayName : username
+      })
+    });
+    if (!res.ok) throw await parseError(res);
+    await res.json();
+    registerEl.reset();
+    loginUserEl.value = username;
+    loginPassEl.focus();
+    status("Account created. Sign in to continue.", "success");
+  } catch (e) {
+    status(String(e.message || e), "error");
+  } finally {
+    setAuthBusy(false);
+  }
+}
+
+async function doLogout() {
+  if (authBusy) return;
+  setAuthBusy(true);
+  logoutEl.disabled = true;
+  try {
+    await fetch("/api/auth/logout", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "X-CSRF-Token": String(csrfToken || "")
+      },
+      body: JSON.stringify({ csrf: csrfToken })
+    });
+  } catch (_) { /* clear locally regardless */ }
+  logoutEl.disabled = false;
+  setAuthBusy(false);
+  stopChat("Signed out.", null);
+}
+
+async function initial() {
+  if (busy) return;
+  setBusy(true);
+  status("Loading messages…");
+  try {
+    byId.clear();
+    const data = await fetchLatest(PAGE);
+    addMessages(data.messages);
+    hasOlder = !!data.has_older;
+    render({ bottom: true });
+  } catch (e) {
+    if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    status(String(e.message || e), "error");
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function refresh() {
+  if (busy) return;
+  setBusy(true);
+  status("Refreshing…");
+  try {
+    const added = await fetchAll(newestId());
+    render({ bottom: true });
+    if (added) status(`Loaded ${added} new message${added === 1 ? "" : "s"}.`, "success");
+    else status("Already up to date.", null);
+    resetPolling();
+  } catch (e) {
+    if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    status(String(e.message || e), "error");
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function older() {
+  if (busy || !hasOlder) return;
+  const all = sorted();
+  const oldest = all.length ? all[0].id : 0;
+  setBusy(true);
+  status("Loading older messages…");
+  try {
+    const after = Math.max(0, oldest - 1 - PAGE);
+    const data = await fetchPage(after, PAGE);
+    const added = addMessages(data.messages);
+    const remaining = sorted();
+    hasOlder = added > 0 && remaining.length > 0 && remaining[0].id > 1;
+    render({ anchor: true });
+    if (added) status(`Loaded ${added} older message${added === 1 ? "" : "s"}.`, "success");
+    else status("No older messages.", null);
+  } catch (e) {
+    if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    status(String(e.message || e), "error");
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function uploadImage(file) {
+  const prepRes = await fetch("/api/images/prepare", {
+    method: "POST",
+    cache: "no-store",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "X-CSRF-Token": String(csrfToken || "")
+    },
+    body: JSON.stringify({ csrf: csrfToken })
+  });
+  if (!prepRes.ok) throw await parseError(prepRes);
+  const prep = await prepRes.json();
+  if (!prep || typeof prep.upload !== "string") {
+    throw new Error("Malformed upload preparation.");
+  }
+  const upRes = await fetch(prep.upload, {
+    method: "PUT",
+    cache: "no-store",
+    headers: {
+      "Content-Type": file.type || "application/octet-stream",
+      Accept: "application/json",
+      "X-CSRF-Token": String(csrfToken || "")
+    },
+    body: file
+  });
+  if (!upRes.ok) throw await parseError(upRes);
+  const meta = await upRes.json();
+  if (!meta || typeof meta.id !== "string" || !/^[0-9a-f]{32}$/.test(meta.id)) {
+    throw new Error("Malformed upload result.");
+  }
+  return meta.id;
+}
+
+async function send() {
+  const text = textEl.value;
+  const file = imageEl.files && imageEl.files[0] ? imageEl.files[0] : null;
+  if (!file && text.length === 0) { status("Enter a message or choose an image.", "error"); return; }
+  if (text.length > 1024) { status("Message is longer than 1,024 bytes.", "error"); return; }
+  if (file) {
+    if (file.size === 0) { status("The selected image is empty.", "error"); return; }
+    if (file.size > MAX_IMAGE_BYTES) { status("Image is larger than 2 MiB.", "error"); return; }
+    if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+      status("Only PNG, JPEG, GIF and WebP images are supported.", "error");
+      return;
+    }
+  }
+  setBusy(true);
+  status(file ? "Uploading image…" : "Sending…");
+  try {
+    const image = file ? await uploadImage(file) : null;
+    const linked = firstUrl(text);
+    const preview = linked ? await fetchPreview(linked) : null;
+    if (file) status("Sending…");
+    const payload = { text, group: GROUP, csrf: csrfToken };
+    if (image) payload.image = image;
+    if (preview) payload.preview = preview;
+    if (replyTarget) payload.reply_to = replyTarget.id;
+    const res = await fetch(`/api/messages`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json", Accept: "application/json",
+        "X-CSRF-Token": String(csrfToken || "")
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw await parseError(res);
+    const m = await res.json();
+    addMessages([m]);
+    textEl.value = "";
+    imageEl.value = "";
+    render({ bottom: true });
+    status("Message sent.", "success");
+    clearReply();
+    resetPolling();
+  } catch (e) {
+    if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    status(String(e.message || e), "error");
+  } finally {
+    setBusy(false);
+  }
+}
+
+olderEl.addEventListener("click", older);
+refreshEl.addEventListener("click", refresh);
+replyCancelEl.addEventListener("click", clearReply);
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && replyTarget) clearReply();
+});
+formEl.addEventListener("submit", (ev) => { ev.preventDefault(); send(); });
+textEl.addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); send(); }
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").then((registration) => {
+      registration.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) registration.update().catch(() => {});
+      });
+    }).catch(() => {});
+  });
+}
+loginEl.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  doLogin(loginUserEl.value, loginPassEl.value);
+});
+registerEl.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  doRegister(regUserEl.value, regDisplayEl.value, regPassEl.value);
+});
+logoutEl.addEventListener("click", doLogout);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+  } else if (currentUser) {
+    pollFailures = 0;
+    poll();
+  }
+});
+checkSession();
+window.addEventListener("beforeunload", () => {
+  if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+});
+</script>
+</body>
+</html>

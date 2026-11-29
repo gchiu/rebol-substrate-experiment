@@ -83,7 +83,10 @@ def test_static():
                    "appendReplyExcerpt(text,"):
         if marker not in html:
             fail(f"W5.6.1 quotation renderer marker missing: {marker!r}")
-    ok("PWA shell retains its markers and includes the W5.6.1 quotation renderer")
+    shell = PWA / "index.html"
+    if not shell.is_file() or shell.read_bytes() != (WEB / "index.html").read_bytes():
+        fail("deploy/glon-worlds/pwa/index.html is missing or differs from the app UI")
+    ok("PWA shell retains its markers, matches the static shell and includes W5.6.1")
 
     server = (ROOT / "examples" / "glon-worlds-g3b" / "server.glon").read_text()
     for forbidden in ("gw/pwa-asset", "gw/serve-asset", "/manifest.webmanifest"):
@@ -93,11 +96,13 @@ def test_static():
 
     caddy = CADDYFILE.read_text()
     for marker in ("handle @admin", "handle /manifest.webmanifest",
-                   "handle /sw.js", "handle /icons/*",
+                   "handle /sw.js", "handle /icons/*", "@shell",
+                   "method GET HEAD", "path / /index.html", "handle @shell",
+                   'Cache-Control "no-store"', 'X-Content-Type-Options "nosniff"',
                    "/var/www/glon-worlds/pwa", "reverse_proxy https://127.0.0.1:8443"):
         if marker not in caddy:
             fail(f"Caddyfile marker missing: {marker!r}")
-    ok("Caddyfile serves the PWA assets before the loopback proxy")
+    ok("Caddyfile serves the static shell and PWA assets before the loopback proxy")
 
 
 def wait_port(timeout=25.0):

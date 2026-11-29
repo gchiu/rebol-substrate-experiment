@@ -1219,6 +1219,16 @@ w5.6-pwa-test:
 	python3 tests/glon-worlds-w5.6-pwa/pwa.py
 .PHONY: w5.6-pwa-test
 
+# Static shell: Caddy serves / and /index.html; Glon serves APIs.  Requires a
+# Caddy 2.x binary (set CADDY or put caddy on PATH).
+w5.6-static-shell-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec,task MEM_PROFILE=server-https
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.6/excerpt_ui.py
+	CADDY=$${CADDY:-caddy} python3 tests/glon-worlds-static-shell/static_shell.py
+	python3 tests/glon-worlds-w5.6-pwa/pwa.py
+.PHONY: w5.6-static-shell-test
+
 # ---- JSON vocabulary tests (ordinary Glon; no OpenSSL) ---------------------
 # The general JSON module and its full focused suite exceed the constrained
 # profile's 14,800-cell loader heap, so this test build uses the documented

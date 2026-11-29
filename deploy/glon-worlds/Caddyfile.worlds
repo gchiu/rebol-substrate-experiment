@@ -3,8 +3,8 @@
 # Caddy owns the public certificate for worlds.tungjung.nz and proxies the
 # application to the loopback Glon service. The installable PWA's manifest,
 # service worker and icons are served directly by Caddy from
-# /var/www/glon-worlds/pwa; every other path (including /api and /media) is
-# proxied to Glon unchanged.
+# /var/www/glon-worlds/pwa, including the UI shell at / and /index.html;
+# every other path (including /api and /media) is proxied to Glon unchanged.
 worlds.tungjung.nz {
 	# Never expose the legacy admin registry through the public proxy. The
 	# Glon app also rejects /api/users* whenever X-Forwarded-For is present.
@@ -33,6 +33,25 @@ worlds.tungjung.nz {
 		root * /var/www/glon-worlds/pwa
 		file_server
 		header Cache-Control "public, max-age=3600"
+	}
+
+	# The UI shell is a static public file.  Serving it here keeps a page load
+	# (and every service-worker precache of "/" and "/index.html") out of the
+	# single Glon owner thread; the app keeps its own "/" route as a loopback
+	# fallback but production traffic never reaches it.  GET/HEAD only: other
+	# methods fall through to the Glon proxy so the application's existing
+	# 405 behaviour is preserved, and no other file or route is exposed.
+	@shell {
+		method GET HEAD
+		path / /index.html
+	}
+	handle @shell {
+		root * /var/www/glon-worlds/pwa
+		file_server {
+			index index.html
+		}
+		header Cache-Control "no-store"
+		header X-Content-Type-Options "nosniff"
 	}
 
 	handle {

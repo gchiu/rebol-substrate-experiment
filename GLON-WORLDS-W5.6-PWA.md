@@ -72,10 +72,48 @@ manifest and icons only. Navigation is network-first and not cached at runtime.
 Activation deletes older caches. No authenticated data, tokens, messages or
 media are cached.
 
+## 4a. Static shell delivery (W5.6.1-PWA r3)
+
+The production hang was traced to the app serving the 55–60 KiB UI shell through
+400-byte `io/read` replies: `io/reply` expression parsing, `s/+` accumulation
+and the HTTP bridge lock made one page load cost 11–14 s of owner time and
+block every API request.  The fix removes the app from the public shell path:
+
+```caddy
+@shell {
+	method GET HEAD
+	path / /index.html
+}
+handle @shell {
+	root * /var/www/glon-worlds/pwa
+	file_server { index index.html }
+	header Cache-Control "no-store"
+	header X-Content-Type-Options "nosniff"
+}
+```
+
+- `/` and `/index.html` are served from
+  `/var/www/glon-worlds/pwa/index.html` (the same W5.6.1-PWA shell installed for
+  the app fallback); the app keeps `/` for direct/loopback use.
+- GET/HEAD only; other methods fall through to the Glon proxy and keep the
+  app's existing 405.  The admin 404, manifest, worker, icon and API/media
+  routes are unchanged.
+- No Glon binary/app/DB/API change and no Glon restart; Caddy is reloaded.
+- The shell and the worker precache use the same file: `CACHE_VERSION` is
+  `w5.6.1-pwa-1`, and `/` + `/index.html` are both precached by hash-identical
+  files.
+- Measured locally against the production-equivalent backend (Caddy 2.6.2):
+  backend-served `/` 14.49 s before; Caddy static `/` 0.5–0.9 ms; 50 concurrent
+  `/` 30 ms wall with 0.000 s owner CPU; mixed `/`, `/index.html` and
+  `/api/auth/session` pages ≤39 ms while the owner handled the API.
+- Test: `tests/glon-worlds-static-shell/static_shell.py` validates the exact
+  Caddyfile, routing/headers, shell hashes, PWA precache, 50 concurrent pages,
+  owner CPU and API/auth/media/admin behaviour.
+
 ## 5. Tests (local)
 
 `tests/glon-worlds-w5.6-pwa/pwa.py` (`W5.6_PWA PASS`): manifest/icons/index,
-the W5.6.1 quotation renderer and its call site in the PWA shell, unchanged
+the static shell and Caddy routes, the W5.6.1 quotation renderer and its call site in the PWA shell, unchanged
 `server.glon` (no PWA routes), Caddyfile markers, the app serving the UI while
 PWA paths 404, API/media 401, 4 KiB 413, and the Node worker harness (including
 old-cache deletion and the offline shell after an update). `tests/glon-worlds-w5.6-pwa/caddy_routes.sh` reproduces
