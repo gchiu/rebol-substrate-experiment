@@ -20,6 +20,8 @@
  *   [R0S1_LOAD_BASE, R0S1_HEAP_LIMIT) loader heap
  *   [M1_ARENA_BASE, M1_TASK_TABLE) M1 task stacks (none when M1_MAX_TASKS is 0)
  *   [M1_TASK_TABLE, +536)          task records and wrapper blocks
+ *   [SITE_PARENT_BASE, +CAP)       static func-site parents when a profile
+ *                                  places them in the tail (cap > 640)
  * The frozen S1 fixes code base 256, RS top 24576 and heap base 32768. */
 #ifndef R0S1_LAYOUT_H
 #define R0S1_LAYOUT_H
@@ -64,6 +66,15 @@ _Static_assert(GC_HEAP_BASE == 32768L,
 _Static_assert(G1_OUT_DATA + G1_OUT_CAP <= G1_VIS && G1_VIS_DATA + G1_VIS_CAP <= SITE_PARENT_BASE
                && RV_ESC_W < GC_HEAP_BASE,
                "layout: the fixed runtime-state buffers overlap or reach the managed heap");
+/* A profile that needs more than the 640 sites of the low gap places the
+ * site-parent table in the tail, after the M1 task table.  The frozen low map
+ * is unchanged for that profile. */
+#if SITE_PARENT_BASE != 32024
+_Static_assert(SITE_PARENT_BASE >= M1_TASK_TABLE + R0S1_TASK_TABLE_CELLS,
+               "layout: the site-parent table overlaps the task table");
+_Static_assert(SITE_PARENT_BASE + SITE_PARENT_CAP <= R0S1_MEM_CELLS,
+               "layout: the site-parent table ends beyond MEM_CELLS");
+#endif
 
 /* ---- managed heap, worklist, loader ---------------------------------------- */
 _Static_assert(R0S1_HEAP_BASE > GC_HEAP_BASE,

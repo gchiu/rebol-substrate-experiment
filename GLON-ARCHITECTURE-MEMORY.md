@@ -241,6 +241,30 @@ runtime and exhausted its heap after 6 operator terms in the Pratt parser,
 where native and CI-built WASM handle 25. **Test WASM behaviour against a
 build of the current sources.**
 
+### 6.1 Static site capacity, 640 → 1,024 (2026-11-29, experiment)
+
+Branch `ci/glon-site-cap` (from `99e7aefc`), not merged. The static func-site
+parent table was fixed at 640 cells in the low gap (`SITE_PARENT_BASE 32024`,
+ends 32663) below `GC_HEAP_BASE 32768`; the gap is ~750 cells, so a larger table
+cannot fit without moving the frozen heap base.
+
+Implementation: `SITE_CAP` is a profile key (default 640). A profile with
+`SITE_CAP > 640` (currently `server-https` = 1024) places the table in a new
+tail region after the M1 task table; `scripts/glon-profile.sh` emits
+`R0S1_SITE_PARENT_BASE/CAP` and grows `MEM_CELLS` by the table size. The low
+map, `GC_HEAP_BASE`, `RV_ESC_*`, the G1 buffer, GC and task layout are
+unchanged. `r0_s1.h`/`r0_s1_layout.h` assert either the low-gap placement or the
+tail placement (`>= task table end`, `+ CAP <= MEM_CELLS`).
+
+Measured (server-https, W5.6 app + vocabularies): **537 sites used**. Old cap
+640 → 103 free; new cap 1024 → 487 free. (The earlier ~582/58 estimate
+over-counted vocabularies; the compact W5.7 spike's startup failure was
+context/structure, not `site_table_full`.) Memory: `MEM_CELLS` 1,633,104 →
+1,634,128 (+1,024 cells, 8 KiB); managed heap/loader/arena unchanged. Startup
+~210–280 ms and RSS ~13.6–17.8 MiB on both builds (no measurable regression).
+`make profile-check` PASS (8 profiles), frozen S1 OK, W5.6/W5.6.1 tests PASS on
+the 1024 profile. Parse-time only: no data/schema/API change; binaries rebuilt.
+
 ## 7. Vocabularies and experiments (status)
 
 | Item | Status | Where |

@@ -470,11 +470,25 @@ enum { BLK_COUNT = 0, BLK_SITE = 1, BLK_DATA = 2 };
 #define CTX_ESCSITE (CTX_DATA + 3 * R0S1_CTX_CAP)   /* 51 */
 
 /* Static site-parent metadata for the escape law. M[SITE_PARENT_BASE + sid] is
- * the lexical enclosing func-site of site sid (site 0 is the root). It lives in
- * the free gap above the G1 visual buffer and below the managed heap
- * ([32018,32768)), holds raw site ids only, and is never GC-scanned. */
+ * the lexical enclosing func-site of site sid (site 0 is the root). The default
+ * 640-entry table lives in the free gap above the G1 visual buffer and below
+ * the managed heap ([32024,32664)); a profile with SITE_CAP > 640 places it in
+ * a generated tail region after the M1 task table instead, leaving the frozen
+ * low map untouched. It holds raw site ids only and is never GC-scanned. */
+#ifndef SITE_PARENT_BASE
+#ifdef R0S1_SITE_PARENT_BASE
+#define SITE_PARENT_BASE R0S1_SITE_PARENT_BASE
+#else
 #define SITE_PARENT_BASE 32024
-#define SITE_PARENT_CAP  640
+#endif
+#endif
+#ifndef SITE_PARENT_CAP
+#ifdef R0S1_SITE_PARENT_CAP
+#define SITE_PARENT_CAP R0S1_SITE_PARENT_CAP
+#else
+#define SITE_PARENT_CAP 640
+#endif
+#endif
 
 /* Private scratch cells for the escape-law enforcement helpers. They live in
  * the authoritative free gap after the site-parent table and before the managed
@@ -496,12 +510,14 @@ enum { BLK_COUNT = 0, BLK_SITE = 1, BLK_DATA = 2 };
  * region overlap its neighbours. The site-parent table must sit above the G1
  * visual buffer and below the managed heap; the escape scratch must sit above
  * the site-parent table and below the managed heap. */
+#if SITE_PARENT_BASE == 32024
 _Static_assert(SITE_PARENT_BASE >= G1_VIS + 2 + G1_VIS_CAP,
                "SITE_PARENT table overlaps the G1 visual buffer");
 _Static_assert(SITE_PARENT_BASE + SITE_PARENT_CAP <= GC_HEAP_BASE,
                "SITE_PARENT table overlaps the managed heap");
 _Static_assert(RV_ESC_A >= SITE_PARENT_BASE + SITE_PARENT_CAP,
                "RV_ESC_* overlaps the site-parent table");
+#endif
 _Static_assert(RV_ESC_W < GC_HEAP_BASE,
                "RV_ESC_* overlaps the managed heap");
 

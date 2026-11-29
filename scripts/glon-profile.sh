@@ -35,7 +35,7 @@ out=$2
 here=$(cd "$(dirname "$0")/.." && pwd)
 
 # ---- read KEY=VALUE (values: integers, 'auto', words) ----------------------
-keys="NAME STATUS MEM_CELLS CODE_CAP MANAGED_CELLS WORKLIST WORKLIST_CELLS LOADER_CELLS TAIL_CELLS TASKS TASK_CELLS TASK_DS_OFF TASK_RS_OFF GLOBAL_CAP SYM_CAP"
+keys="NAME STATUS MEM_CELLS CODE_CAP MANAGED_CELLS WORKLIST WORKLIST_CELLS LOADER_CELLS TAIL_CELLS TASKS TASK_CELLS TASK_DS_OFF TASK_RS_OFF GLOBAL_CAP SYM_CAP SITE_CAP"
 for k in $keys; do eval "P_$k="; done
 lineno=0
 while IFS= read -r line || [ -n "$line" ]; do
@@ -63,7 +63,7 @@ done
 num() {  # num KEY VALUE: VALUE must be a non-negative integer
     case "$2" in ''|*[!0-9]*) die "$pf: $1 must be a non-negative integer, not '$2'" ;; esac
 }
-for k in CODE_CAP MANAGED_CELLS WORKLIST_CELLS TAIL_CELLS TASKS TASK_CELLS TASK_DS_OFF TASK_RS_OFF GLOBAL_CAP SYM_CAP; do
+for k in CODE_CAP MANAGED_CELLS WORKLIST_CELLS TAIL_CELLS TASKS TASK_CELLS TASK_DS_OFF TASK_RS_OFF GLOBAL_CAP SYM_CAP SITE_CAP; do
     eval "num $k \${P_$k}"
 done
 case "$P_WORKLIST" in fixed|after-heap) ;; *) die "$pf: WORKLIST must be 'fixed' or 'after-heap'" ;; esac
@@ -95,7 +95,19 @@ else
 fi
 arena_base=$((load_base + loader))
 task_table=$((arena_base + arena_cells))
-end=$((task_table + TABLE_CELLS + P_TAIL_CELLS))
+# The static func-site parent table lives in the fixed low gap for the legacy
+# 640-site layout.  A profile that needs more sites places it in a dedicated
+# region after the M1 task table, leaving the frozen low map untouched.
+if [ "$P_SITE_CAP" -le 640 ]; then
+    [ "$P_SITE_CAP" -eq 640 ] || die "SITE_CAP below 640 is not supported (the low table is fixed at 640)"
+    site_base=32024
+    site_cells=640
+    end=$((task_table + TABLE_CELLS + P_TAIL_CELLS))
+else
+    site_base=$((task_table + TABLE_CELLS))
+    site_cells=$P_SITE_CAP
+    end=$((site_base + site_cells + P_TAIL_CELLS))
+fi
 if [ "$P_MEM_CELLS" = auto ]; then
     mem=$end
 else
@@ -135,6 +147,8 @@ tmp="$out/glon_profile.h.tmp"
     echo "#define M1_RS_OFF ${P_TASK_RS_OFF}"
     echo "#define R0S1_GLOBAL_CAP ${P_GLOBAL_CAP}L"
     echo "#define R0S1_SYM_CAP ${P_SYM_CAP}L"
+    echo "#define R0S1_SITE_PARENT_BASE ${site_base}L"
+    echo "#define R0S1_SITE_PARENT_CAP ${site_cells}L"
     echo "#endif"
 } > "$tmp"
 mv "$tmp" "$out/glon_profile.h"
@@ -173,7 +187,12 @@ mv "$out/s1_profile.c.tmp" "$out/s1_profile.c"
     else
         echo "    (no M1 tasks: no task arena and no task table)"
     fi
-    if [ "$P_TAIL_CELLS" -gt 0 ]; then row "tail" $((task_table + TABLE_CELLS)) "$end"; fi
+    if [ "$site_base" -ne 32024 ]; then
+        row "site parent table" "$site_base" $((site_base + site_cells))
+        if [ "$P_TAIL_CELLS" -gt 0 ]; then row "tail" $((site_base + site_cells)) "$end"; fi
+    else
+        if [ "$P_TAIL_CELLS" -gt 0 ]; then row "tail" $((task_table + TABLE_CELLS)) "$end"; fi
+    fi
     if [ "$end" -lt "$mem" ]; then row "unused" "$end" "$mem"; fi
     echo "  globals $P_GLOBAL_CAP, symbols $P_SYM_CAP, hash radix $P_GLOBAL_CAP"
 } > "$out/layout.txt"
