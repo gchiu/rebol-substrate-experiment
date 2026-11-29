@@ -753,7 +753,7 @@ test-inst3: $(BUILD)/test_gui_p2_4m $(BUILD)/test_gui_p2_1m
 # events): routing, focus, independent state and lifecycle, failures, in 4M
 # and 1M; the heap check against a filled heap (1M; 4M takes ~2 minutes:
 # make test-win3-heap-4m); the 1 .. 10 window measurements (4M)
-WIN3_CASES = win3-windows win3-lifecycle win3-failure
+WIN3_CASES = win3-windows win3-late-focus win3-lifecycle win3-failure
 test-win3: $(BUILD)/test_gui_p2_4m $(BUILD)/test_gui_p2_1m
 	@set -e; for c in $(WIN3_CASES); do ./$(BUILD)/test_gui_p2_4m .. $$c; ./$(BUILD)/test_gui_p2_1m .. $$c; done; \
 	./$(BUILD)/test_gui_p2_1m .. win3-heap; ./$(BUILD)/test_gui_p2_4m .. win3-scale

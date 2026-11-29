@@ -6025,6 +6025,13 @@ static Uint32 w3_sdl(const char *lay) {
 }
 /* drive lay: its window gets the synthetic events; face lookups use it */
 static void w3_in(const char *lay) {
+    /* GV-PORT-1 Phase 3: first let the platform's pending window events
+     * arrive.  Windows delivers a new window's enter / focus-gained / shown
+     * one event-loop turn late; read after the switch below, the focus-gained
+     * moved the keyboard (view-window, Intent's current window) back to the
+     * new window, and the next click looked in the wrong layout.  On a desktop
+     * the user's click into the window brings its own focus-gained first. */
+    pump();
     ig("block-len reduce [ intent/activate %s ]", lay);
     win_target = ig("intent/window-of %s", lay) == 1 ? 0 : w3_sdl(lay);
 }
@@ -6070,6 +6077,7 @@ static int w3_name_last(const char *name) {
     snprintf(e, sizeof e, "block-len reduce [ %s: block-at list/at intent/windows - list/length intent/windows 1 3 ]", name);
     return gint(e) == 1;
 }
+static int w3_late_focus;   /* win3-late-focus: Windows' event order, on every platform */
 static void case_win3_windows(void) {
     char a[400];
     CHECK(resize(760, 560) == 0);
@@ -6080,6 +6088,22 @@ static void case_win3_windows(void) {
     CHECK(i6_type(WS("search"), "f") == 0 && gint("face/row-count " WS("members")) == 2);
     CHECK(inst2_click_row(WS("members"), 0) == 0 && i6_is(WS("members"), "M00002"));
     CHECK(i6_click(WS("open")) == 0 && gint("intent/window-count") == 1 && gv_glon_host_window_count(h) == 1 && w3_name_last("t/w1"));
+    if (w3_late_focus) {
+        /* GV-PORT-1 Phase 3 regression (CI run 46286858307 trace): after the
+         * window opens, Windows queues the main window's leave + focus-lost
+         * and the new window's enter + focus-gained + shown, read only at the
+         * next event-loop turn */
+        Uint32 nid = 0;
+        for (Uint32 k = 1; k < 16; k++) if (k != main_id && SDL_GetWindowFromID(k)) { nid = k; break; }
+        CHECK(nid != 0);
+        SDL_Event e; memset(&e, 0, sizeof e); e.type = SDL_WINDOWEVENT; e.window.windowID = main_id;
+        e.window.event = SDL_WINDOWEVENT_LEAVE; SDL_PushEvent(&e);
+        e.window.event = SDL_WINDOWEVENT_FOCUS_LOST; SDL_PushEvent(&e);
+        memset(&e, 0, sizeof e); e.type = SDL_WINDOWEVENT; e.window.windowID = nid;
+        e.window.event = SDL_WINDOWEVENT_ENTER; SDL_PushEvent(&e);
+        e.window.event = SDL_WINDOWEVENT_FOCUS_GAINED; SDL_PushEvent(&e);
+        e.window.event = SDL_WINDOWEVENT_SHOWN; SDL_PushEvent(&e);
+    }
     w3_in("mw/search");
     CHECK(inst2_click_row(WS("members"), 1) == 0 && i6_is(WS("members"), "M00004"));
     CHECK(i6_click(WS("open")) == 0 && gv_glon_host_window_count(h) == 2 && w3_name_last("t/w2"));
@@ -7157,6 +7181,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(which, "inst2-scale")) case_inst2_scale();
     else if (!strcmp(which, "inst3-lifecycle")) case_inst3_lifecycle();
     else if (!strcmp(which, "win3-windows")) case_win3_windows();
+    else if (!strcmp(which, "win3-late-focus")) { w3_late_focus = 1; case_win3_windows(); }
     else if (!strcmp(which, "win3-lifecycle")) case_win3_lifecycle();
     else if (!strcmp(which, "win3-failure")) case_win3_failure();
     else if (!strcmp(which, "win3-scale")) case_win3_scale();
