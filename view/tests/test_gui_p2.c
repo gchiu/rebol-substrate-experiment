@@ -2617,6 +2617,12 @@ static void case_edge_cursor_decision(void) {
  * edge-promise does; they never reach the X server's pointer), the backend
  * sets each zone's cursor as for a real motion, then the probe's log is read */
 static void case_x11_edge_cursors(void) {
+#if !defined(SDL_VIDEO_DRIVER_X11)
+    /* GV-PORT-1 Phase 3: SDL built without its X11 driver (Windows, macOS)
+     * has no SDL_SysWMinfo x11 member; the case cannot apply there */
+    printf("x11-edge-cursors: skipped (SDL built without its X11 driver)\n");
+}
+#else
     const char *log = getenv("GV_X11_PROBE_LOG");
     if (strcmp(SDL_GetCurrentVideoDriver(), "x11") || !log) {
         printf("x11-edge-cursors: skipped (needs SDL_VIDEODRIVER=x11 and the x11_cursor_probe.so preload)\n");
@@ -2676,6 +2682,7 @@ static void case_x11_edge_cursors(void) {
     printf("x11-edge-cursors: observed on X window 0x%lx: %d defines, edges h %d / v %d font cursors, corners %d bitmap "
            "cursors, XC_fleur made %d, undefines %d (wanted: >= 16, >= 2 / >= 2, >= 4, 0, 0)\n", xw, ndef, h, vv, diag, fleur, undefines);
 }
+#endif
 static void case_edge_policy(const char *which) {
     char r[1024];
     CHECK(gv_backend_sdl_window_report(b, r, sizeof r) == 0);
@@ -6040,11 +6047,12 @@ static int w3_sdl_windows(void) {
 static long w3_rss_kb(void) {
 #ifndef __linux__
     return 0;                        /* GV-PORT-1: reported only; /proc is Linux's */
-#endif
+#else
     FILE *f = fopen("/proc/self/statm", "r");
     long a = 0, r = 0;
     if (f) { if (fscanf(f, "%ld %ld", &a, &r) != 2) r = 0; fclose(f); }
     return r * (sysconf(_SC_PAGESIZE) / 1024);
+#endif
 }
 static int w3_deliver(void) { return inst_deliver() && pump() == 0; }
 /* the last window opened, as t/NAME */
