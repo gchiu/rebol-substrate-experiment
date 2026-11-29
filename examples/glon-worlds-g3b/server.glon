@@ -161,12 +161,14 @@ gw/scan-line: func [h line success failure] [
                             gw/scan-has: 1
                         ] [ none ]
                     ] [
-                    either > id gw/scan-after [
-                        either < gw/scan-count gw/scan-limit [
-                            gw/scan-page: reduce [ line gw/scan-page ]
-                            gw/scan-count: + gw/scan-count 1
-                            gw/scan-last: id
-                        ] [ gw/scan-has: 1 ]
+                    either str-eq gw/line-group line gw/scan-group [
+                        either > id gw/scan-after [
+                            either < gw/scan-count gw/scan-limit [
+                                gw/scan-page: reduce [ line gw/scan-page ]
+                                gw/scan-count: + gw/scan-count 1
+                                gw/scan-last: id
+                            ] [ gw/scan-has: 1 ]
+                        ] [ none ]
                     ] [ none ]
                     ]
                 ]
@@ -446,7 +448,11 @@ gw/auth-require-csrf: func [request urow action] [
                 ] [
                     either = action 5 [
                         gw/image-prepare request urow
-                    ] [ gw/post-message request block-at urow 1 block-at urow 0 ]
+                    ] [
+                        either = action 11 [
+                            gw/groups-post request urow
+                        ] [ gw/post-message request urow ]
+                    ]
                 ]
             ] func [e] [ gw/auth-error request 500 "csrf check failed" ]
         ]
@@ -486,10 +492,10 @@ gw/auth-after-check: func [request action urow] [
         gw/auth-fail request action
     ] [
         either = action 1 [
-            gw/get-messages request
+            gw/get-messages request urow
         ] [
             either = action 2 [
-                gw/auth-require-csrf request urow
+                gw/auth-require-csrf request urow action
             ] [
                 either = action 3 [
                     gw/auth-session-respond request urow
@@ -498,8 +504,12 @@ gw/auth-after-check: func [request action urow] [
                         gw/auth-logout-session request urow
                     ] [
                         either = action 6 [
-                            gw/image-serve request http/path request
-                        ] [ gw/auth-fail request action ]
+                            gw/image-serve request http/path request urow
+                        ] [
+                            either = action 7 [
+                                gw/groups-get request urow
+                            ] [ gw/auth-fail request action ]
+                        ]
                     ]
                 ]
             ]
@@ -525,7 +535,7 @@ gw/auth-check-sid: func [request action sid] [
                             ] [
                                 sqlite/finalize st
                                     func [x] [
-                                        either either = action 2 [ 1 ] [ = action 5 ] [
+                                        either either = action 2 [ 1 ] [ either = action 5 [ 1 ] [ = action 11 ] ] [
                                             gw/auth-require-csrf request ucopy action
                                         ] [
                                             gw/auth-after-check request action ucopy
@@ -565,7 +575,7 @@ gw/auth-check-token: func [request action token] [
                                     ] [
                                         sqlite/finalize st
                                             func [x] [
-                                                either either = action 2 [ 1 ] [ = action 5 ] [
+                                                either either = action 2 [ 1 ] [ either = action 5 [ 1 ] [ = action 11 ] ] [
                                                     gw/auth-require-csrf request ucopy action
                                                 ] [
                                                     gw/auth-after-check request action ucopy
@@ -1010,6 +1020,60 @@ gw/image-serve: none
 gw/preview-handle: none
 gw/get-messages-or-preview: none
 gw/users-db: none
+gw/blank?: none
+gw/error: none
+gw/get-one: none
+gw/image-id?: none
+gw/jpair: none
+gw/message-json: none
+gw/ok-json: none
+gw/param: none
+gw/parse-int: none
+gw/preview-store: none
+gw/reply-snapshot: none
+gw/send-message: none
+gw/session-response: none
+;; W5.7 Phase B: pre-bind the group API names as globals so the nested setup
+;; function does not exhaust its 16-binding activation context.
+gw/schema-ok: none
+gw/schema-check: none
+gw/start-listen: none
+gw/line-group: none
+gw/slug-ok?: none
+gw/admin?: none
+gw/group-lookup: none
+gw/membership: none
+gw/media-group: none
+gw/media-claim: none
+gw/group-row-value: none
+gw/groups-loop: none
+gw/groups-list: none
+gw/member-row-value: none
+gw/members-loop: none
+gw/group-members-list: none
+gw/group-tx-fail: none
+gw/group-create-member: none
+gw/group-create-insert: none
+gw/groups-get: none
+gw/groups-post: none
+gw/group-create: none
+gw/group-parse: none
+gw/group-create-tx: none
+gw/group-archive: none
+gw/group-user: none
+gw/group-member-add: none
+gw/group-member-remove: none
+gw/group-members-change: none
+gw/image-response: none
+gw/preview-image-id: none
+gw/post-reply-send: none
+gw/post-preview-claim: none
+gw/post-image-claim: none
+gw/post-claims: none
+gw/post-authorized: none
+gw/post-parse: none
+gw/post-legacy-reply: none
+gw/messages-page: none
 handle: none
 
 app/install: func [] [
@@ -1019,6 +1083,7 @@ app/install: func [] [
         gw/max-asset: 65536
         gw/created: "2026-01-01T00:00:00+00:00"
         gw/group: "general"
+        gw/schema-ok: 0
         gw/demo-author: "Glon Demo"
         gw/max-text: 1024
         gw/max-store: 16384
@@ -1057,14 +1122,468 @@ app/install: func [] [
                 value: wp/form-scan query key 0
                 either = value none [ default ] [ value ]
             ]
-            gw/group-json: func [] [
-                json/object gw/jpair "id" 1
-                    gw/jpair "slug" gw/group gw/jpair "name" gw/group
-                    gw/jpair "description" "" gw/jpair "created_at" gw/created none
+            gw/line-group: func [line] [
+                either = gw/schema-ok 0 [ "general" ] [
+                    v: judge [
+                        obj: json/decode line
+                        json/object-get obj "group"
+                    ]
+                    either sin? v [ "general" ] [
+                        either = v none [ "general" ] [ v ]
+                    ]
+                ]
             ]
-            gw/groups-response: func [] [
-                json/encode json/object gw/jpair "groups" json/array reduce [ gw/group-json none ]
-                    gw/jpair "can_create" json/false none
+            gw/slug-ok?: func [s] [
+                either either < s/length s 1 [ 1 ] [ > s/length s 32 ] [ 0 ] [
+                    set: mk-string reduce [
+                        45 48 49 50 51 52 53 54 55 56 57
+                        97 98 99 100 101 102 103 104 105 106 107 108 109
+                        110 111 112 113 114 115 116 117 118 119 120 121 122
+                    ]
+                    either = s/scan-set s 0 set s/length s [ 1 ] [ 0 ]
+                ]
+            ]
+            gw/admin?: func [urow] [ str-eq block-at urow 3 "admin" ]
+            gw/group-lookup: func [slug success failure] [
+                sqlite/prepare gw/users-db "SELECT id,archived_at FROM groups WHERE slug=? COLLATE NOCASE"
+                    func [st] [
+                        sqlite/bind-text st 1 slug func [b] [
+                            sqlite/step st
+                                func [row] [
+                                    sqlite/finalize st
+                                        func [x] [
+                                            either = row none [ success none ] [
+                                                success reduce [ block-at row 0 either = block-at row 1 none [ 0 ] [ 1 ] ]
+                                            ]
+                                        ] func [e] [ failure e ]
+                                ] func [e] [ failure e ]
+                        ] func [e] [ failure e ]
+                    ] func [e] [ failure e ]
+            ]
+            gw/membership: func [uid gid success failure] [
+                sqlite/prepare gw/users-db "SELECT 1 FROM group_members WHERE user_id=? AND group_id=?"
+                    func [st] [
+                        sqlite/bind-int st 1 uid func [b1] [
+                            sqlite/bind-int st 2 gid func [b2] [
+                                sqlite/step st
+                                    func [row] [
+                                        sqlite/finalize st
+                                            func [x] [ success either = row none [ 0 ] [ 1 ] ]
+                                            func [e] [ failure e ]
+                                    ] func [e] [ failure e ]
+                            ] func [e] [ failure e ]
+                        ] func [e] [ failure e ]
+                    ] func [e] [ failure e ]
+            ]
+            gw/media-group: func [mid success failure] [
+                sqlite/prepare gw/users-db "SELECT mg.group_id,g.archived_at FROM media_groups mg JOIN groups g ON g.id=mg.group_id WHERE mg.media_id=?"
+                    func [st] [
+                        sqlite/bind-text st 1 mid func [b] [
+                            sqlite/step st
+                                func [row] [
+                                    sqlite/finalize st
+                                        func [x] [
+                                            either = row none [ success none ] [
+                                                success reduce [ block-at row 0 either = block-at row 1 none [ 0 ] [ 1 ] ]
+                                            ]
+                                        ] func [e] [ failure e ]
+                                ] func [e] [ failure e ]
+                        ] func [e] [ failure e ]
+                    ] func [e] [ failure e ]
+            ]
+            gw/media-claim: func [mid gid uid success failure] [
+                sqlite/prepare gw/users-db "INSERT INTO media_groups(media_id,group_id,created_at,added_by) VALUES (?,?,strftime('%Y-%m-%dT%H:%M:%SZ','now'),?) ON CONFLICT(media_id) DO NOTHING"
+                    func [st] [
+                        sqlite/bind-text st 1 mid func [b1] [
+                            sqlite/bind-int st 2 gid func [b2] [
+                                sqlite/bind-int st 3 uid func [b3] [
+                                    sqlite/step st
+                                        func [row] [
+                                            sqlite/finalize st
+                                                func [x] [
+                                                    gw/media-group mid func [mg] [
+                                                        either = mg none [ success 0 ] [
+                                                            success either = block-at mg 0 gid [ 1 ] [ 0 ]
+                                                        ]
+                                                    ] :failure
+                                                ] func [e] [ failure e ]
+                                        ] func [e] [ failure e ]
+                                ] func [e] [ failure e ]
+                            ] func [e] [ failure e ]
+                        ] func [e] [ failure e ]
+                    ] func [e] [ failure e ]
+            ]
+            gw/group-row-value: func [row] [
+                archived: block-at row 3
+                role: block-at row 4
+                json/object
+                    gw/jpair "slug" block-at row 0
+                    gw/jpair "name" block-at row 1
+                    gw/jpair "description" block-at row 2
+                    gw/jpair "archived" either = archived none [ json/false ] [ json/true ]
+                    gw/jpair "role" either = role none [ "none" ] [ role ] none
+            ]
+            gw/groups-loop: func [request st acc can-create] [
+                sqlite/step st
+                    func [row] [
+                        either = row none [
+                            sqlite/finalize st
+                                func [x] [
+                                    body: json/encode json/object
+                                        gw/jpair "groups" json/array gw/page-reverse acc none
+                                        gw/jpair "can_create" either can-create [ json/true ] [ json/false ]
+                                        none
+                                    gw/ok-json request 200 body
+                                ] func [e] [ gw/error request 500 "group list finalize failed" ]
+                        ] [
+                            piece: gw/group-row-value row
+                            gw/groups-loop request st reduce [ piece acc ] can-create
+                        ]
+                    ] func [e] [ gw/error request 500 "group list step failed" ]
+            ]
+            gw/groups-list: func [request urow] [
+                either = gw/schema-ok 0 [ gw/error request 503 "group schema not migrated" ] [
+                    uid: block-at urow 0
+                    admin: gw/admin? urow
+                    sql: either admin [
+                        "SELECT g.slug,g.name,g.description,g.archived_at,m.role FROM groups g LEFT JOIN group_members m ON m.group_id=g.id AND m.user_id=? ORDER BY g.archived_at IS NOT NULL, g.slug"
+                    ] [
+                        "SELECT g.slug,g.name,g.description,g.archived_at,m.role FROM groups g JOIN group_members m ON m.group_id=g.id WHERE m.user_id=? ORDER BY g.archived_at IS NOT NULL, g.slug"
+                    ]
+                    sqlite/prepare gw/users-db sql
+                        func [st] [
+                            sqlite/bind-int st 1 uid func [b] [
+                                gw/groups-loop request st none admin
+                            ] func [e] [ gw/error request 500 "group list bind failed" ]
+                        ] func [e] [ gw/error request 500 "group list prepare failed" ]
+                ]
+            ]
+            gw/member-row-value: func [row] [
+                json/object
+                    gw/jpair "user_id" block-at row 0
+                    gw/jpair "username" block-at row 1
+                    gw/jpair "display_name" block-at row 2
+                    gw/jpair "role" block-at row 3
+                    gw/jpair "joined_at" block-at row 4 none
+            ]
+            gw/members-loop: func [request st acc slug] [
+                sqlite/step st
+                    func [row] [
+                        either = row none [
+                            sqlite/finalize st
+                                func [x] [
+                                    body: json/encode json/object
+                                        gw/jpair "group" slug
+                                        gw/jpair "members" json/array gw/page-reverse acc none
+                                        none
+                                    gw/ok-json request 200 body
+                                ] func [e] [ gw/error request 500 "member list finalize failed" ]
+                        ] [
+                            piece: gw/member-row-value row
+                            gw/members-loop request st reduce [ piece acc ] slug
+                        ]
+                    ] func [e] [ gw/error request 500 "member list step failed" ]
+            ]
+            gw/group-members-list: func [request urow] [
+                either = gw/schema-ok 0 [ gw/error request 503 "group schema not migrated" ] [
+                    slug: gw/param http/query request "members" ""
+                    slug: either = 0 s/length slug [ gw/param http/query request "group" "" ] [ slug ]
+                    either gw/slug-ok? slug [
+                        gw/group-lookup slug
+                            func [g] [
+                                either = g none [ gw/error request 404 "group not found" ] [
+                                    gid: block-at g 0
+                                    gw/membership block-at urow 0 gid
+                                        func [m] [
+                                            either either = m 1 [ 1 ] [ gw/admin? urow ] [
+                                                sqlite/prepare gw/users-db "SELECT m.user_id,u.username,u.display_name,m.role,m.joined_at FROM group_members m JOIN users u ON u.id=m.user_id WHERE m.group_id=? ORDER BY u.username"
+                                                    func [st] [
+                                                        sqlite/bind-int st 1 gid func [b] [
+                                                            gw/members-loop request st none slug
+                                                        ] func [e] [ gw/error request 500 "member list bind failed" ]
+                                                    ] func [e] [ gw/error request 500 "member list prepare failed" ]
+                                            ] [ gw/error request 404 "group not found" ]
+                                        ] func [e] [ gw/error request 500 "membership check failed" ]
+                                ]
+                            ] func [e] [ gw/error request 500 "group lookup failed" ]
+                    ]
+                ]
+            ]
+            gw/group-tx-fail: func [request status message] [
+                sqlite/exec gw/users-db "ROLLBACK"
+                    func [x] [ gw/error request status message ]
+                    func [e] [ gw/error request status message ]
+            ]
+            gw/group-create-member: func [request slug name desc uid gid] [
+                sqlite/prepare gw/users-db "INSERT INTO group_members(group_id,user_id,role,joined_at,added_by) VALUES (?,?,'admin',strftime('%Y-%m-%dT%H:%M:%SZ','now'),NULL)"
+                    func [st] [
+                        sqlite/bind-int st 1 gid func [b1] [
+                            sqlite/bind-int st 2 uid func [b2] [
+                                sqlite/step st
+                                    func [row] [
+                                        sqlite/finalize st
+                                            func [x] [
+                                                sqlite/exec gw/users-db "COMMIT"
+                                                    func [y] [
+                                                        body: json/encode json/object
+                                                            gw/jpair "ok" json/true
+                                                            gw/jpair "group" json/object
+                                                                gw/jpair "slug" slug gw/jpair "name" name
+                                                                gw/jpair "description" desc
+                                                                gw/jpair "archived" json/false
+                                                                gw/jpair "role" "admin" none
+                                                            none
+                                                        gw/ok-json request 201 body
+                                                    ] func [e] [ gw/group-tx-fail request 500 "group commit failed" ]
+                                            ] func [e] [ gw/group-tx-fail request 500 "group member finalize failed" ]
+                                    ] func [e] [ gw/group-tx-fail request 500 "group member insert failed" ]
+                            ] func [e] [ gw/group-tx-fail request 500 "group member bind failed" ]
+                        ] func [e] [ gw/group-tx-fail request 500 "group member bind failed" ]
+                    ] func [e] [ gw/group-tx-fail request 500 "group member prepare failed" ]
+            ]
+            gw/group-create-insert: func [request slug name desc uid] [
+                sqlite/prepare gw/users-db "INSERT INTO groups(slug,name,description,created_at,created_by) VALUES (?,?,?,strftime('%Y-%m-%dT%H:%M:%SZ','now'),?) RETURNING id"
+                    func [st] [
+                        sqlite/bind-text st 1 slug func [b1] [
+                            sqlite/bind-text st 2 name func [b2] [
+                                sqlite/bind-text st 3 desc func [b3] [
+                                    sqlite/bind-int st 4 uid func [b4] [
+                                        sqlite/step st
+                                            func [row] [
+                                                either = row none [
+                                                    sqlite/finalize st
+                                                        func [x] [ gw/group-tx-fail request 409 "group already exists" ]
+                                                        func [e] [ gw/group-tx-fail request 409 "group already exists" ]
+                                                ] [
+                                                    gid: block-at row 0
+                                                    sqlite/finalize st
+                                                        func [x] [ gw/group-create-member request slug name desc uid gid ]
+                                                        func [e] [ gw/group-tx-fail request 500 "group finalize failed" ]
+                                                ]
+                                            ] func [e] [ gw/group-tx-fail request 409 "group already exists" ]
+                                    ] func [e] [ gw/group-tx-fail request 500 "group bind failed" ]
+                                ] func [e] [ gw/group-tx-fail request 500 "group bind failed" ]
+                            ] func [e] [ gw/group-tx-fail request 500 "group bind failed" ]
+                        ] func [e] [ gw/group-tx-fail request 500 "group bind failed" ]
+                    ] func [e] [ gw/group-tx-fail request 500 "group prepare failed" ]
+            ]
+            gw/groups-get: func [request urow] [
+                q: gw/param http/query request "members" ""
+                either = 0 s/length q [ gw/groups-list request urow ] [ gw/group-members-list request urow ]
+            ]
+            gw/groups-post: func [request urow] [
+                body: http/body request
+                body: either = 0 s/length body [ "{}" ] [ body ]
+                result: judge [
+                    obj: json/decode body
+                    either json/object? obj [
+                        action: json/object-get obj "action"
+                        either json/string? action [ action ] [ raise create-sin 'app 400 "action required" ]
+                    ] [ raise create-sin 'app 400 "invalid json" ]
+                ]
+                either sin? result [ gw/error request 400 sin-arg result ] [
+                    either str-eq result "create" [
+                        gw/group-create request urow
+                    ] [
+                        either str-eq result "archive" [
+                            gw/group-archive request urow
+                        ] [
+                            either either str-eq result "add" [ 1 ] [ str-eq result "remove" ] [
+                                gw/group-members-change request urow
+                            ] [ gw/error request 400 "invalid action" ]
+                        ]
+                    ]
+                ]
+            ]
+            gw/group-parse: func [body] [
+                result: judge [
+                    obj: json/decode body
+                    either json/object? obj [
+                        slug: json/object-get obj "slug"
+                        name: json/object-get obj "name"
+                        desc: json/object-get obj "description"
+                        either json/string? slug [
+                            either gw/slug-ok? slug [
+                                either either = name none [ 1 ] [ json/string? name ] [
+                                    name: either = name none [ slug ] [ name ]
+                                    desc: either json/string? desc [ desc ] [ "" ]
+                                    either either < s/length name 1 [ 1 ] [ > s/length name 64 ] [
+                                        raise create-sin 'app 400 "invalid group name"
+                                    ] [
+                                        either > s/length desc 200 [
+                                            raise create-sin 'app 400 "group description too long"
+                                        ] [ reduce [ slug name desc ] ]
+                                    ]
+                                ] [ raise create-sin 'app 400 "invalid group name" ]
+                            ] [ raise create-sin 'app 400 "invalid group slug" ]
+                        ] [ raise create-sin 'app 400 "group slug required" ]
+                    ] [ raise create-sin 'app 400 "invalid json" ]
+                ]
+                result
+            ]
+            gw/group-create-tx: func [request slug name desc uid] [
+                sqlite/exec gw/users-db "BEGIN IMMEDIATE"
+                    func [x] [ gw/group-create-insert request slug name desc uid ]
+                    func [e] [ gw/error request 503 "group creation busy; retry" ]
+            ]
+            gw/group-create: func [request urow] [
+                either = gw/schema-ok 0 [ gw/error request 503 "group schema not migrated" ] [
+                    either gw/admin? urow [
+                        body: http/body request
+                        body: either = 0 s/length body [ "{}" ] [ body ]
+                        result: gw/group-parse body
+                        either sin? result [
+                            gw/error request 400 sin-arg result
+                        ] [
+                            gw/group-create-tx request block-at result 0 block-at result 1 block-at result 2 block-at urow 0
+                        ]
+                    ] [ gw/error request 403 "administrator required" ]
+                ]
+            ]
+            gw/group-archive: func [request urow] [
+                either = gw/schema-ok 0 [ gw/error request 503 "group schema not migrated" ] [
+                    either gw/admin? urow [
+                        body: http/body request
+                        body: either = 0 s/length body [ "{}" ] [ body ]
+                        result: judge [
+                            obj: json/decode body
+                            either json/object? obj [
+                                slug: json/object-get obj "slug"
+                                either either json/string? slug [ gw/slug-ok? slug ] [ 0 ] [
+                                    slug
+                                ] [ raise create-sin 'app 400 "invalid group slug" ]
+                            ] [ raise create-sin 'app 400 "invalid json" ]
+                        ]
+                        either sin? result [ gw/error request 400 sin-arg result ] [
+                            gw/group-lookup result
+                                func [g] [
+                                    either = g none [ gw/error request 404 "group not found" ] [
+                                        either = block-at g 1 1 [ gw/error request 409 "group archived" ] [
+                                            sqlite/prepare gw/users-db "UPDATE groups SET archived_at=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id=? RETURNING id"
+                                                func [st] [
+                                                    sqlite/bind-int st 1 block-at g 0 func [b] [
+                                                        sqlite/step st
+                                                            func [row] [
+                                                                sqlite/finalize st
+                                                                    func [x] [
+                                                                        body: json/encode json/object gw/jpair "ok" json/true gw/jpair "group" result gw/jpair "archived" json/true none
+                                                                        gw/ok-json request 200 body
+                                                                    ] func [e] [ gw/error request 500 "archive finalize failed" ]
+                                                            ] func [e] [ gw/error request 500 "archive update failed" ]
+                                                    ] func [e] [ gw/error request 500 "archive bind failed" ]
+                                                ] func [e] [ gw/error request 500 "archive prepare failed" ]
+                                        ]
+                                    ]
+                                ] func [e] [ gw/error request 500 "group lookup failed" ]
+                        ]
+                    ] [ gw/error request 403 "administrator required" ]
+                ]
+            ]
+            gw/group-user: func [name success failure] [
+                sqlite/prepare gw/users-db "SELECT id,status FROM users WHERE username=? COLLATE NOCASE"
+                    func [st] [
+                        sqlite/bind-text st 1 name func [b] [
+                            sqlite/step st
+                                func [row] [
+                                    sqlite/finalize st
+                                        func [x] [ success row ]
+                                        func [e] [ failure e ]
+                                ] func [e] [ failure e ]
+                        ] func [e] [ failure e ]
+                    ] func [e] [ failure e ]
+            ]
+            gw/group-member-add: func [request slug gid uid role] [
+                sqlite/prepare gw/users-db "INSERT INTO group_members(group_id,user_id,role,joined_at,added_by) VALUES (?,?,?,strftime('%Y-%m-%dT%H:%M:%SZ','now'),NULL) ON CONFLICT(group_id,user_id) DO UPDATE SET role=excluded.role"
+                    func [st] [
+                        sqlite/bind-int st 1 gid func [b1] [
+                            sqlite/bind-int st 2 uid func [b2] [
+                                sqlite/bind-text st 3 role func [b3] [
+                                    sqlite/step st
+                                        func [row] [
+                                            sqlite/finalize st
+                                                func [x] [
+                                                    body: json/encode json/object gw/jpair "ok" json/true gw/jpair "group" slug gw/jpair "user_id" uid gw/jpair "role" role none
+                                                    gw/ok-json request 200 body
+                                                ] func [e] [ gw/error request 500 "member add finalize failed" ]
+                                        ] func [e] [ gw/error request 500 "member add failed" ]
+                                ] func [e] [ gw/error request 500 "member add bind failed" ]
+                            ] func [e] [ gw/error request 500 "member add bind failed" ]
+                        ] func [e] [ gw/error request 500 "member add bind failed" ]
+                    ] func [e] [ gw/error request 500 "member add prepare failed" ]
+            ]
+            gw/group-member-remove: func [request slug gid uid] [
+                sqlite/prepare gw/users-db "DELETE FROM group_members WHERE group_id=? AND user_id=? RETURNING user_id"
+                    func [st] [
+                        sqlite/bind-int st 1 gid func [b1] [
+                            sqlite/bind-int st 2 uid func [b2] [
+                                sqlite/step st
+                                    func [row] [
+                                        either = row none [
+                                            sqlite/finalize st func [x] [ gw/error request 404 "member not found" ] func [e] [ gw/error request 500 "member remove finalize failed" ]
+                                        ] [
+                                            sqlite/finalize st
+                                                func [x] [
+                                                    body: json/encode json/object gw/jpair "ok" json/true gw/jpair "group" slug gw/jpair "user_id" uid none
+                                                    gw/ok-json request 200 body
+                                                ] func [e] [ gw/error request 500 "member remove finalize failed" ]
+                                        ]
+                                    ] func [e] [ gw/error request 500 "member remove failed" ]
+                            ] func [e] [ gw/error request 500 "member remove bind failed" ]
+                        ] func [e] [ gw/error request 500 "member remove bind failed" ]
+                    ] func [e] [ gw/error request 500 "member remove prepare failed" ]
+            ]
+            gw/group-members-change: func [request urow] [
+                either = gw/schema-ok 0 [ gw/error request 503 "group schema not migrated" ] [
+                    either gw/admin? urow [
+                        body: http/body request
+                        body: either = 0 s/length body [ "{}" ] [ body ]
+                        result: judge [
+                            obj: json/decode body
+                            either json/object? obj [
+                                slug: json/object-get obj "group"
+                                name: json/object-get obj "username"
+                                action: json/object-get obj "action"
+                                role: json/object-get obj "role"
+                                either either json/string? slug [ gw/slug-ok? slug ] [ 0 ] [
+                                    either json/string? name [
+                                        either either str-eq action "add" [ 1 ] [ str-eq action "remove" ] [
+                                            role: either json/string? role [ role ] [ "member" ]
+                                            either either str-eq role "member" [ 1 ] [ str-eq role "admin" ] [
+                                                reduce [ slug name action role ]
+                                            ] [ raise create-sin 'app 400 "invalid member role" ]
+                                        ] [ raise create-sin 'app 400 "invalid member action" ]
+                                    ] [ raise create-sin 'app 400 "username required" ]
+                                ] [ raise create-sin 'app 400 "invalid group slug" ]
+                            ] [ raise create-sin 'app 400 "invalid json" ]
+                        ]
+                        either sin? result [ gw/error request 400 sin-arg result ] [
+                            slug: block-at result 0
+                            name: block-at result 1
+                            action: block-at result 2
+                            role: block-at result 3
+                            gw/group-lookup slug
+                                func [g] [
+                                    either = g none [ gw/error request 404 "group not found" ] [
+                                        either either = block-at g 1 1 [ either str-eq action "add" [ 1 ] [ 0 ] ] [ 0 ] [ gw/error request 409 "group archived" ] [
+                                            gw/group-user name
+                                                func [u] [
+                                                    either either = u none [ 1 ] [ either str-eq block-at u 1 "active" [ 0 ] [ 1 ] ] [
+                                                        gw/error request 404 "user not found"
+                                                    ] [
+                                                        uid: block-at u 0
+                                                        either str-eq action "add" [
+                                                            gw/group-member-add request slug block-at g 0 uid role
+                                                        ] [
+                                                            gw/group-member-remove request slug block-at g 0 uid
+                                                        ]
+                                                    ]
+                                                ] func [e] [ gw/error request 500 "user lookup failed" ]
+                                        ]
+                                    ]
+                                ] func [e] [ gw/error request 500 "group lookup failed" ]
+                        ]
+                    ] [ gw/error request 403 "administrator required" ]
+                ]
             ]
             gw/session-response: func [] [
                 json/encode json/object gw/jpair "user" json/null none
@@ -1114,12 +1633,12 @@ app/install: func [] [
                     ] [ none ]
                 ] [ none ]
             ]
-            gw/message-json: func [id text author uid created image preview reply] [
+            gw/message-json: func [id text author uid created group image preview reply] [
                 escaped: wp/escape-html text
                 html: s/+ "<p>" s/+ escaped "</p>"
                 json/object gw/jpair "id" id gw/jpair "author" author
                     gw/jpair "text" text gw/jpair "created_at" created
-                    gw/jpair "group" gw/group gw/jpair "user_id" uid
+                    gw/jpair "group" group gw/jpair "user_id" uid
                     gw/jpair "legacy" json/true
                     gw/jpair "preview" either = preview none [ json/null ] [ preview ]
                     gw/jpair "reply" either = reply none [ json/null ] [ reply ]
@@ -1148,12 +1667,29 @@ app/install: func [] [
                     ]
                     func [e] [ gw/auth-error request 500 "random failed" ]
             ]
-            gw/image-serve: func [request path] [
+            gw/image-response: func [request id] [
+                http/respond-with request 200 "application/octet-stream"
+                    reduce [ "X-Glon-Media" id ] ""
+            ]
+            gw/image-serve: func [request path urow] [
                 either >= s/length path 7 [
                     id: s/span path 7 s/length path
                     either gw/image-id? id [
-                        http/respond-with request 200 "application/octet-stream"
-                            reduce [ "X-Glon-Media" id ] ""
+                        either = gw/schema-ok 0 [
+                            gw/image-response request id
+                        ] [
+                            gw/media-group id
+                                func [mg] [
+                                    either = mg none [ gw/error request 404 "not found" ] [
+                                        gw/membership block-at urow 0 block-at mg 0
+                                            func [m] [
+                                                either = m 1 [
+                                                    gw/image-response request id
+                                                ] [ gw/error request 404 "not found" ]
+                                            ] func [e] [ gw/error request 500 "media access check failed" ]
+                                    ]
+                                ] func [e] [ gw/error request 500 "media lookup failed" ]
+                        ]
                     ] [ gw/error request 404 "not found" ]
                 ] [ gw/error request 404 "not found" ]
             ]
@@ -1163,7 +1699,7 @@ app/install: func [] [
                              "X-Glon-Media-User" s/from-int block-at urow 0 ]
                     ""
             ]
-            gw/get-one: func [request id-s] [
+            gw/get-one: func [request id-s urow] [
                 id: gw/parse-int id-s 0 0
                 either <= id 0 [
                     gw/error request 400 "invalid id"
@@ -1179,12 +1715,23 @@ app/install: func [] [
                                 either = line none [
                                     gw/error request 404 "not found"
                                 ] [
-                                    pm: judge [ json/decode line ]
-                                    either sin? pm [ gw/error request 404 "not found" ] [
-                                        pgroup: json/object-get pm "group"
-                                        either either = pgroup none [ 1 ] [ str-eq pgroup gw/group ] [
+                                    pgroup: gw/line-group line
+                                    either = gw/schema-ok 0 [
+                                        either str-eq pgroup gw/group [
                                             gw/ok-json request 200 line
                                         ] [ gw/error request 404 "not found" ]
+                                    ] [
+                                        gw/group-lookup pgroup
+                                            func [g] [
+                                                either = g none [ gw/error request 404 "not found" ] [
+                                                    gw/membership block-at urow 0 block-at g 0
+                                                        func [m] [
+                                                            either = m 1 [
+                                                                gw/ok-json request 200 line
+                                                            ] [ gw/error request 404 "not found" ]
+                                                        ] func [e] [ gw/error request 500 "message access check failed" ]
+                                                ]
+                                            ] func [e] [ gw/error request 500 "message group lookup failed" ]
                                     ]
                                 ]
                             ]
@@ -1195,11 +1742,12 @@ app/install: func [] [
                     ]
                 ]
             ]
-            gw/reply-snapshot: func [id line] [
+            gw/reply-snapshot: func [id line group] [
                 pm: judge [ json/decode line ]
                 either sin? pm [ none ] [
                     pgroup: json/object-get pm "group"
-                    either either = pgroup none [ 1 ] [ str-eq pgroup gw/group ] [
+                    pgroup: either = pgroup none [ "general" ] [ pgroup ]
+                    either str-eq pgroup group [
                         pauthor: json/object-get pm "author"
                         ptext: json/object-get pm "text"
                         pimage: json/object-get pm "image"
@@ -1228,11 +1776,11 @@ app/install: func [] [
                     ] [ none ]
                 ]
             ]
-            gw/send-message: func [request text author uid image preview reply] [
+            gw/send-message: func [request text author uid group image preview reply] [
                 sec/time
                     func [now] [
                         id: gw/next-id
-                        msg: gw/message-json id text author uid gw/iso-time now image preview reply
+                        msg: gw/message-json id text author uid gw/iso-time now group image preview reply
                         msg-json: json/encode msg
                         line: s/+ msg-json mk-string reduce [ 10 ]
                         either > + gw/store-bytes s/length line gw/max-store [
@@ -1254,163 +1802,293 @@ app/install: func [] [
                 gw/get-messages-or-preview: func [request urow] [
                     either str-eq http/path request "/api/preview" [
                         gw/preview-handle request urow
-                    ] [ gw/get-messages request ]
+                    ] [ gw/get-messages request urow ]
                 ]
-                gw/get-messages: func [request] [
+                gw/messages-page: func [request group after limit latest] [
+                    either > latest 0 [
+                        last-id: either = gw/next-id 1 [ 0 ] [ - gw/next-id 1 ]
+                        after: either > last-id limit [ - last-id limit ] [ 0 ]
+                        older: > after 0
+                        either gw/scan-busy [
+                            gw/error request 503 "message history busy"
+                        ] [
+                            gw/scan-busy: 1
+                            gw/scan-store 2 gw/path group after limit
+                                func [result] [
+                                    gw/scan-busy: 0
+                                    gw/ok-json request 200
+                                        gw/messages-body block-at result 0 block-at result 1 0 older
+                                ]
+                                func [e] [
+                                    gw/scan-busy: 0
+                                    gw/error request 500 "message history unavailable"
+                                ]
+                        ]
+                    ] [
+                        either gw/scan-busy [
+                            gw/error request 503 "message history busy"
+                        ] [
+                            gw/scan-busy: 1
+                            gw/scan-store 2 gw/path group after limit
+                                func [result] [
+                                    gw/scan-busy: 0
+                                    gw/ok-json request 200
+                                        gw/messages-body block-at result 0 block-at result 1 block-at result 2 0
+                                ]
+                                func [e] [
+                                    gw/scan-busy: 0
+                                    gw/error request 500 "message history unavailable"
+                                ]
+                        ]
+                    ]
+                ]
+                gw/get-messages: func [request urow] [
                     query: http/query request
                     id-s: gw/param query "id" ""
                     either > s/length id-s 0 [
-                        gw/get-one request id-s
+                        gw/get-one request id-s urow
                     ] [
-                    group: gw/param query "group" gw/group
-                    after-s: gw/param query "after" "0"
-                    after: gw/parse-int after-s 0 0
-                    latest-s: gw/param query "latest" "0"
-                    latest: gw/parse-int latest-s 0 0
-                    limit-s: gw/param query "limit" "9"
-                    limit: gw/parse-int limit-s 0 0
-                    either < after 0 [
-                        gw/error request 400 "invalid after or limit"
-                    ] [
-                        either < limit 1 [
+                        group: gw/param query "group" gw/group
+                        after-s: gw/param query "after" "0"
+                        after: gw/parse-int after-s 0 0
+                        latest-s: gw/param query "latest" "0"
+                        latest: gw/parse-int latest-s 0 0
+                        limit-s: gw/param query "limit" "9"
+                        limit: gw/parse-int limit-s 0 0
+                        either either < after 0 [ 1 ] [ < limit 1 ] [
                             gw/error request 400 "invalid after or limit"
                         ] [
                             either > limit gw/max-page [
                                 gw/error request 400 "invalid after or limit"
                             ] [
-                                either str-eq group gw/group [
-                                    either > latest 0 [
-                                        last-id: either = gw/next-id 1 [ 0 ] [ - gw/next-id 1 ]
-                                        after: either > last-id limit [ - last-id limit ] [ 0 ]
-                                        older: > after 0
-                                        either gw/scan-busy [
-                                            gw/error request 503 "message history busy"
-                                        ] [
-                                            gw/scan-busy: 1
-                                            gw/scan-store 2 gw/path group after limit
-                                                func [result] [
-                                                    gw/scan-busy: 0
-                                                    gw/ok-json request 200
-                                                        gw/messages-body block-at result 0 block-at result 1 0 older
-                                                ]
-                                                func [e] [
-                                                    gw/scan-busy: 0
-                                                    gw/error request 500 "message history unavailable"
-                                                ]
-                                        ]
-                                    ] [
-                                        either gw/scan-busy [
-                                            gw/error request 503 "message history busy"
-                                        ] [
-                                            gw/scan-busy: 1
-                                            gw/scan-store 2 gw/path group after limit
-                                                func [result] [
-                                                    gw/scan-busy: 0
-                                                    gw/ok-json request 200
-                                                        gw/messages-body block-at result 0 block-at result 1 block-at result 2 0
-                                                ]
-                                                func [e] [
-                                                    gw/scan-busy: 0
-                                                    gw/error request 500 "message history unavailable"
-                                                ]
-                                        ]
-                                    ]
+                                either = gw/schema-ok 0 [
+                                    either str-eq group gw/group [
+                                        gw/messages-page request group after limit latest
+                                    ] [ gw/ok-json request 200 gw/messages-body none 0 0 0 ]
                                 ] [
-                                    gw/ok-json request 200 gw/messages-body none 0 0 0
+                                    gw/group-lookup group
+                                        func [g] [
+                                            either = g none [ gw/error request 404 "group not found" ] [
+                                                gw/membership block-at urow 0 block-at g 0
+                                                    func [m] [
+                                                        either = m 1 [
+                                                            gw/messages-page request group after limit latest
+                                                        ] [ gw/error request 404 "group not found" ]
+                                                    ] func [e] [ gw/error request 500 "group access check failed" ]
+                                            ]
+                                        ] func [e] [ gw/error request 500 "group lookup failed" ]
                                 ]
                             ]
                         ]
                     ]
-                    ]
                 ]
-                gw/post-message: func [request author uid] [
-                    body: http/body request
-                    body: either = 0 s/length body [ "{}" ] [ body ]
-                    result: judge [
-                        obj: json/decode body
-                        either json/object? obj [
-                            text: json/object-get obj "text"
-                            group: json/object-get obj "group"
-                            image: json/object-get obj "image"
-                            preview: gw/preview-store json/object-get obj "preview"
-                            reply_to: json/object-get obj "reply_to"
-                            reply_to: either = reply_to none [ none ] [
-                                either json/null? reply_to [ none ] [
-                                    either s/raw-int? reply_to [ reply_to ] [
-                                        raise create-sin 'app 400 "invalid reply target"
-                                    ]
-                                ]
-                            ]
-                            text: either json/string? text [ text ] [
-                                either = text none [ "" ] [
-                                    raise create-sin 'app 400 "text required"
-                                ]
-                            ]
-                            image: either = image none [ none ] [
-                                either json/string? image [
-                                    either gw/image-id? image [ image ] [
-                                        raise create-sin 'app 400 "invalid image id"
-                                    ]
-                                ] [ raise create-sin 'app 400 "invalid image id" ]
-                            ]
-                            either either = group none [ 1 ] [ str-eq group gw/group ] [
-                                either > s/length text gw/max-text [
-                                    raise create-sin 'app 400 "text too long"
-                                ] [
-                                    either either = image none [ gw/blank? text 0 ] [ 0 ] [
-                                        either = preview none [
-                                            raise create-sin 'app 400 "text or image required"
-                                        ] [ reduce [ text image preview reply_to ] ]
-                                    ] [ reduce [ text image preview reply_to ] ]
-                                ]
-                            ] [ raise create-sin 'app 400 "unknown group" ]
-                        ] [ raise create-sin 'app 400 "invalid json" ]
-                    ]
-                    either sin? result [
-                        either = sin-id result 400 [ gw/error request 400 sin-arg result ] [ gw/error request 400 "invalid json" ]
+                gw/preview-image-id: func [preview] [
+                either = preview none [ none ] [
+                    v: json/object-get preview "image"
+                    either json/string? v [
+                        either gw/image-id? v [ v ] [ none ]
+                    ] [ none ]
+                ]
+            ]
+            gw/post-reply-send: func [request urow text group image preview reply_to] [
+                author: block-at urow 1
+                uid: block-at urow 0
+                either = reply_to none [
+                    gw/send-message request text author uid group image preview none
+                ] [
+                    either < reply_to 1 [
+                        gw/error request 400 "invalid reply target"
                     ] [
-                        text: block-at result 0
-                        image: block-at result 1
-                        preview: block-at result 2
-                        reply_to: block-at result 3
-                        either = reply_to none [
-                            gw/send-message request text author uid image preview none
+                        either >= reply_to gw/next-id [
+                            gw/error request 400 "reply target not found"
                         ] [
-                            either < reply_to 1 [
-                                gw/error request 400 "invalid reply target"
+                            either gw/scan-busy [
+                                gw/error request 503 "message history busy"
                             ] [
-                                either >= reply_to gw/next-id [
-                                    gw/error request 400 "reply target not found"
-                                ] [
-                                    either gw/scan-busy [
-                                        gw/error request 503 "message history busy"
-                                    ] [
-                                        gw/scan-busy: 1
-                                        gw/find-id: reply_to
-                                        gw/scan-store 3 gw/path gw/group 0 1
-                                            func [line] [
-                                                gw/scan-busy: 0
-                                                either = line none [
-                                                    gw/error request 400 "reply target not found"
-                                                ] [
-                                                    snap: gw/reply-snapshot reply_to line
-                                                    either = snap none [
-                                                        gw/error request 400 "reply target in another group"
-                                                    ] [
-                                                        gw/send-message request text author uid image preview snap
-                                                    ]
-                                                ]
+                                gw/scan-busy: 1
+                                gw/find-id: reply_to
+                                gw/scan-store 3 gw/path gw/group 0 1
+                                    func [line] [
+                                        gw/scan-busy: 0
+                                        either = line none [
+                                            gw/error request 400 "reply target not found"
+                                        ] [
+                                            snap: gw/reply-snapshot reply_to line group
+                                            either = snap none [
+                                                gw/error request 400 "reply target in another group"
+                                            ] [
+                                                gw/send-message request text author uid group image preview snap
                                             ]
-                                            func [e] [
-                                                gw/scan-busy: 0
-                                                gw/error request 500 "reply lookup failed"
-                                            ]
+                                        ]
                                     ]
+                                    func [e] [
+                                        gw/scan-busy: 0
+                                        gw/error request 500 "reply lookup failed"
+                                    ]
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+            gw/post-preview-claim: func [request urow text group gid image pimg preview reply_to] [
+                either = pimg none [
+                    gw/post-reply-send request urow text group image preview reply_to
+                ] [
+                    gw/media-claim pimg gid block-at urow 0
+                        func [ok] [
+                            either = ok 1 [
+                                gw/post-reply-send request urow text group image preview reply_to
+                            ] [ gw/error request 400 "preview image belongs to another group" ]
+                        ] func [e] [ gw/error request 500 "preview media claim failed" ]
+                ]
+            ]
+            gw/post-image-claim: func [request urow text group gid image pimg preview reply_to] [
+                either = image none [
+                    gw/post-preview-claim request urow text group gid image pimg preview reply_to
+                ] [
+                    gw/media-claim image gid block-at urow 0
+                        func [ok] [
+                            either = ok 1 [
+                                gw/post-preview-claim request urow text group gid image pimg preview reply_to
+                            ] [ gw/error request 400 "image belongs to another group" ]
+                        ] func [e] [ gw/error request 500 "media claim failed" ]
+                ]
+            ]
+            gw/post-claims: func [request urow text group gid image pimg preview reply_to] [
+                either = gw/schema-ok 0 [
+                    gw/post-reply-send request urow text group image preview reply_to
+                ] [
+                    gw/post-image-claim request urow text group gid image pimg preview reply_to
+                ]
+            ]
+            gw/post-authorized: func [request urow text group image preview reply_to pimg] [
+                either = gw/schema-ok 0 [
+                    either str-eq group gw/group [
+                        gw/post-claims request urow text group none image pimg preview reply_to
+                    ] [ gw/error request 400 "unknown group" ]
+                ] [
+                    gw/group-lookup group
+                        func [g] [
+                            either = g none [ gw/error request 404 "group not found" ] [
+                                either = block-at g 1 1 [ gw/error request 409 "group archived" ] [
+                                    gw/membership block-at urow 0 block-at g 0
+                                        func [m] [
+                                            either = m 1 [
+                                                gw/post-claims request urow text group block-at g 0 image pimg preview reply_to
+                                            ] [ gw/error request 404 "group not found" ]
+                                        ] func [e] [ gw/error request 500 "group access check failed" ]
                                 ]
                             ]
-                        ]                    ]
+                        ] func [e] [ gw/error request 500 "group lookup failed" ]
                 ]
-
+            ]
+            gw/post-parse: func [body] [
+                result: judge [
+                    obj: json/decode body
+                    either json/object? obj [
+                        text: json/object-get obj "text"
+                        group: json/object-get obj "group"
+                        image: json/object-get obj "image"
+                        preview: gw/preview-store json/object-get obj "preview"
+                        reply_to: json/object-get obj "reply_to"
+                        group: either = group none [ gw/group ] [
+                            either json/string? group [ group ] [
+                                raise create-sin 'app 400 "invalid group"
+                            ]
+                        ]
+                        reply_to: either = reply_to none [ none ] [
+                            either json/null? reply_to [ none ] [
+                                either s/raw-int? reply_to [ reply_to ] [
+                                    raise create-sin 'app 400 "invalid reply target"
+                                ]
+                            ]
+                        ]
+                        text: either json/string? text [ text ] [
+                            either = text none [ "" ] [
+                                raise create-sin 'app 400 "text required"
+                            ]
+                        ]
+                        image: either = image none [ none ] [
+                            either json/string? image [
+                                either gw/image-id? image [ image ] [
+                                    raise create-sin 'app 400 "invalid image id"
+                                ]
+                            ] [ raise create-sin 'app 400 "invalid image id" ]
+                        ]
+                        either either = gw/schema-ok 0 [ 1 ] [ gw/slug-ok? group ] [
+                            either > s/length text gw/max-text [
+                                raise create-sin 'app 400 "text too long"
+                            ] [
+                                either either = image none [ gw/blank? text 0 ] [ 0 ] [
+                                    either = preview none [
+                                        raise create-sin 'app 400 "text or image required"
+                                    ] [ reduce [ text group image preview reply_to gw/preview-image-id preview ] ]
+                                ] [ reduce [ text group image preview reply_to gw/preview-image-id preview ] ]
+                            ]
+                        ] [ raise create-sin 'app 400 "invalid group" ]
+                    ] [ raise create-sin 'app 400 "invalid json" ]
+                ]
+                result
+            ]
+            gw/post-legacy-reply: func [request urow text group image preview reply_to] [
+                either < reply_to 1 [
+                    gw/error request 400 "invalid reply target"
+                ] [
+                    either >= reply_to gw/next-id [
+                        gw/error request 400 "reply target not found"
+                    ] [
+                        either gw/scan-busy [
+                            gw/error request 503 "message history busy"
+                        ] [
+                            gw/scan-busy: 1
+                            gw/find-id: reply_to
+                            gw/scan-store 3 gw/path group 0 1
+                                func [line] [
+                                    gw/scan-busy: 0
+                                    either = line none [
+                                        gw/error request 400 "reply target not found"
+                                    ] [
+                                        snap: gw/reply-snapshot reply_to line group
+                                        either = snap none [
+                                            gw/error request 400 "reply target in another group"
+                                        ] [
+                                            gw/send-message request text block-at urow 1 block-at urow 0 group image preview snap
+                                        ]
+                                    ]
+                                ]
+                                func [e] [
+                                    gw/scan-busy: 0
+                                    gw/error request 500 "reply lookup failed"
+                                ]
+                        ]
+                    ]
+                ]
+            ]
+            gw/post-message: func [request urow] [
+                body: http/body request
+                body: either = 0 s/length body [ "{}" ] [ body ]
+                result: gw/post-parse body
+                either sin? result [
+                    either = sin-id result 400 [ gw/error request 400 sin-arg result ] [ gw/error request 400 "invalid json" ]
+                ] [
+                    text: block-at result 0
+                    group: block-at result 1
+                    image: block-at result 2
+                    preview: block-at result 3
+                    reply_to: block-at result 4
+                    either = gw/schema-ok 0 [
+                        either str-eq group gw/group [
+                            either = reply_to none [
+                                gw/send-message request text block-at urow 1 block-at urow 0 group image preview none
+                            ] [
+                                gw/post-legacy-reply request urow text group image preview reply_to
+                            ]
+                        ] [ gw/error request 400 "unknown group" ]
+                    ] [
+                        gw/post-authorized request urow text group image preview reply_to block-at result 5
+                    ]
+                ]
+            ]
             setup-c: func [] [
                 setup-d: func [] [
                 ;; ---- loopback-only SQLite user registry ----
@@ -1585,6 +2263,22 @@ app/install: func [] [
                         ]
                         func [e] [ raise e ]
                 ]
+                gw/start-listen: func [] [ http/listen gw/port :handle ]
+                gw/schema-check: func [] [
+                    sqlite/prepare gw/users-db "SELECT value FROM meta WHERE key='schema_version'"
+                        func [st] [
+                            sqlite/step st
+                                func [row] [
+                                    sqlite/finalize st
+                                        func [x] [
+                                            gw/schema-ok: either = row none [ 0 ] [
+                                                either str-eq block-at row 0 "w5.7a" [ 1 ] [ 0 ]
+                                            ]
+                                            gw/start-listen
+                                        ] func [e] [ gw/start-listen ]
+                                ] func [e] [ gw/start-listen ]
+                        ] func [e] [ gw/start-listen ]
+                ]
                 gw/open-users: func [] [
                     sqlite/open "users.db"
                         func [db] [
@@ -1603,7 +2297,7 @@ app/install: func [] [
                                                         func [w] [
                                                             sqlite/exec db
                                                                 "CREATE TABLE IF NOT EXISTS auth_rate(key TEXT PRIMARY KEY, failures INTEGER NOT NULL, expires_at INTEGER NOT NULL)"
-                                                                func [v] [ http/listen gw/port :handle ]
+                                                                func [v] [ gw/schema-check ]
                                                                 func [e] [ raise e ]
                                                         ] func [e] [ raise e ]
                                                 ] func [e] [ raise e ]
@@ -1650,7 +2344,13 @@ app/install: func [] [
                                             either str-eq method "POST" [ gw/auth-check request 4 ] [ gw/error request 405 "method not allowed" ]
                                         ] [
                                             either str-eq path "/api/groups" [
-                                                either str-eq method "GET" [ gw/ok-json request 200 gw/groups-response ] [ gw/error request 405 "method not allowed" ]
+                                                either str-eq method "GET" [
+                                                    gw/auth-check request 7
+                                                ] [
+                                                    either str-eq method "POST" [
+                                                        gw/auth-check request 11
+                                                    ] [ gw/error request 405 "method not allowed" ]
+                                                ]
                                             ] [
                                                 either str-eq path "/api/session" [
                                                     either str-eq method "GET" [ gw/ok-json request 200 gw/session-response ] [ gw/error request 405 "method not allowed" ]
