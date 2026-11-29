@@ -710,10 +710,16 @@ static int press_check(const char *name, const int hover[3], const int held[3], 
     int x, y, c0[3], c1[3], c2[3], c3[3], f0 = failures;
     char st[96];
     CHECK(centre_of_text(name, &x, &y) == 0);
-    push_motion(2, 2); CHECK(pump() == 0); pixel(x - 40, y + 8, c0);
-    push_motion(x, y); CHECK(pump() == 0); pixel(x - 40, y + 8, c1);
-    push_button(SDL_MOUSEBUTTONDOWN, x, y); CHECK(pump() == 0); pixel(x - 40, y + 8, c2);
-    push_button(SDL_MOUSEBUTTONUP, x, y); CHECK(pump() == 0); pixel(x - 40, y + 8, c3);
+    /* GV-PORT-1 Phase 3: sample the button's padding, 5 px inside its left
+     * edge (the text node spans the button; the label is centred in it).
+     * The old point, 40 px left of the centre, fell on the glyphs of a wider
+     * platform font (Windows: "Secondary"). */
+    gv_rect br; CHECK(gv_view_visible_rect(v, text_node(name), &br) == 0);
+    int sx = br.x + 5;
+    push_motion(2, 2); CHECK(pump() == 0); pixel(sx, y + 8, c0);
+    push_motion(x, y); CHECK(pump() == 0); pixel(sx, y + 8, c1);
+    push_button(SDL_MOUSEBUTTONDOWN, x, y); CHECK(pump() == 0); pixel(sx, y + 8, c2);
+    push_button(SDL_MOUSEBUTTONUP, x, y); CHECK(pump() == 0); pixel(sx, y + 8, c3);
     CHECK(memcmp(c1, hover, sizeof c1) == 0 && memcmp(c2, held, sizeof c2) == 0);
     CHECK(memcmp(c3, c1, sizeof c3) == 0);                     /* released over it: hover again */
     CHECK(memcmp(c0, c1, sizeof c0) != 0);
@@ -1266,7 +1272,7 @@ static int release_at(int x, int y);
 /* 18: the right-hand pane: the actual source and documentation, wrapped at
  * its width (no truncation), scrolling on its own */
 static char *read_file(const char *path) {
-    FILE *f = fopen(path, "rb");
+    FILE *f = gv_platform_fopen(path, "rb");     /* GV-PORT-1 Phase 3: UTF-8 (non-ASCII root) */
     if (!f) return NULL;
     fseek(f, 0, SEEK_END); long n = ftell(f); fseek(f, 0, SEEK_SET);
     char *b = malloc((size_t)n + 1);
@@ -5059,7 +5065,7 @@ static void i6_load_seed(void) {
     if (i6_seed) return;
     char path[1024]; const char *src = getenv("GV_MEMBERS_SOURCE") ? getenv("GV_MEMBERS_SOURCE") : "view/data/members-seed.tsv";
     snprintf(path, sizeof path, "%s/%s", root_dir, src);
-    FILE *f = fopen(path, "rb"); if (!f) return;
+    FILE *f = gv_platform_fopen(path, "rb"); if (!f) return;   /* GV-PORT-1 Phase 3: UTF-8 */
     int cap = 256; i6_seed = calloc((size_t)cap, sizeof *i6_seed);
     char line[4096]; int first = 1;
     while (fgets(line, sizeof line, f)) {
@@ -5322,7 +5328,7 @@ static void case_intent6_reload(void) {
     CHECK(before && after && !strcmp(before, after));
     free(before); free(after);
     /* a file with a bad line: reported, the rest read */
-    { char p[1024]; snprintf(p, sizeof p, "%s/view/build/intent6/members.tsv", root_dir); FILE *f = fopen(p, "ab"); fputs("not a record\n", f); fclose(f); }
+    { char p[1024]; snprintf(p, sizeof p, "%s/view/build/intent6/members.tsv", root_dir); FILE *f = gv_platform_fopen(p, "ab"); CHECK(f != NULL); if (f) { fputs("not a record\n", f); fclose(f); } }
     CHECK(gint("block-len reduce [ mb/reload mb/file widget/flush ]") == 2 && gv_glon_host_deliver(h) == 0 && gv_glon_host_bind(h) == 0);
     CHECK(gint("list/length mb/recs") == 121 && i6_status_has("skipped 1 bad lines"));
     /* a path outside the root is refused by the host */
@@ -7060,24 +7066,30 @@ int main(int argc, char **argv) {
     /* the edge features are opt-in; this case turns them on before the
      * window exists (GV_EDGE_CURSOR may choose system instead of bitmap) */
     if (!strcmp(which, "edges")) {
-        SDL_setenv("GV_EDGE_RESIZE", "1", 1);
-        if (!getenv("GV_EDGE_CURSOR")) SDL_setenv("GV_EDGE_CURSOR", "bitmap", 1);
-        SDL_setenv("GV_EDGE_WIDTH", "6", 1);    /* the zone map below is the 6-pixel band's */
+        gvt_setenv("GV_EDGE_RESIZE", "1");
+        if (!getenv("GV_EDGE_CURSOR")) gvt_setenv("GV_EDGE_CURSOR", "bitmap");
+        gvt_setenv("GV_EDGE_WIDTH", "6");    /* the zone map below is the 6-pixel band's */
     }
-    if (!strcmp(which, "edges-default")) { SDL_setenv("GV_EDGE_RESIZE", "0", 1); SDL_setenv("GV_EDGE_CURSOR", "0", 1); }
+    if (!strcmp(which, "edges-default")) { gvt_setenv("GV_EDGE_RESIZE", "0"); gvt_setenv("GV_EDGE_CURSOR", "0"); }
     /* edge-promise-*: the cursor alone, cursor + hit test, neither */
-    if (!strcmp(which, "edge-promise-cursor")) { SDL_setenv("GV_EDGE_RESIZE", "0", 1); SDL_setenv("GV_EDGE_CURSOR", "system", 1); }
-    if (!strcmp(which, "edge-promise-both")) { SDL_setenv("GV_EDGE_RESIZE", "1", 1); SDL_setenv("GV_EDGE_CURSOR", "system", 1); }
-    if (!strcmp(which, "edge-promise-default")) { SDL_setenv("GV_EDGE_RESIZE", "0", 1); SDL_setenv("GV_EDGE_CURSOR", "0", 1); }
-    if (!strncmp(which, "edge-clearance-", 15)) SDL_setenv("GV_EDGE_WIDTH", which + 15, 1);
-    if (!strcmp(which, "edge-policy-wslg")) SDL_setenv("GV_ASSUME_WSLG", "1", 1);
-    if (!strcmp(which, "edge-policy-default")) SDL_setenv("GV_ASSUME_WSLG", "0", 1);
-    if (!strcmp(which, "edge-policy-override")) { SDL_setenv("GV_ASSUME_WSLG", "1", 1); SDL_setenv("GV_EDGE_RESIZE", "0", 1); SDL_setenv("GV_EDGE_WIDTH", "8", 1); }
-    if (!strncmp(which, "intent-demo-clearance-", 22)) SDL_setenv("GV_EDGE_WIDTH", which + 22, 1);
+    if (!strcmp(which, "edge-promise-cursor")) { gvt_setenv("GV_EDGE_RESIZE", "0"); gvt_setenv("GV_EDGE_CURSOR", "system"); }
+    if (!strcmp(which, "edge-promise-both")) { gvt_setenv("GV_EDGE_RESIZE", "1"); gvt_setenv("GV_EDGE_CURSOR", "system"); }
+    if (!strcmp(which, "edge-promise-default")) { gvt_setenv("GV_EDGE_RESIZE", "0"); gvt_setenv("GV_EDGE_CURSOR", "0"); }
+    if (!strncmp(which, "edge-clearance-", 15)) gvt_setenv("GV_EDGE_WIDTH", which + 15);
+    if (!strcmp(which, "edge-policy-wslg")) gvt_setenv("GV_ASSUME_WSLG", "1");
+    if (!strcmp(which, "edge-policy-default")) gvt_setenv("GV_ASSUME_WSLG", "0");
+    if (!strcmp(which, "edge-policy-override")) { gvt_setenv("GV_ASSUME_WSLG", "1"); gvt_setenv("GV_EDGE_RESIZE", "0"); gvt_setenv("GV_EDGE_WIDTH", "8"); }
+    if (!strncmp(which, "intent-demo-clearance-", 22)) gvt_setenv("GV_EDGE_WIDTH", which + 22);
     gv_glon_host_timing_reset();
     if (setup(root) != 0) { fprintf(stderr, "setup failed\n"); return 2; }
     i7_t_setup1 = i6_now();
     printf("test_gui_p2 %s (video driver %s)\n", which, getenv("SDL_VIDEODRIVER"));
+    {   /* GV-PORT-1 Phase 3: the SDL actually running (the DLL / shared
+         * library loaded), beside the headers it was compiled against */
+        SDL_version cv, rv; SDL_VERSION(&cv); SDL_GetVersion(&rv);
+        printf("  SDL compiled %d.%d.%d, running %d.%d.%d (%s)\n", cv.major, cv.minor, cv.patch,
+               rv.major, rv.minor, rv.patch, SDL_GetRevision());
+    }
     if (!strcmp(which, "sizes")) case_sizes();
     else if (!strcmp(which, "rapid")) case_rapid();
     else if (!strcmp(which, "clicks")) case_clicks();

@@ -214,8 +214,12 @@ static void test_sdl(void) {
     gv_display_list_free(&dl);
 
     gv_event ev;
-    int pr = b->poll_event(b, &ev);
-    /* GV-PORT-1 Phase 3: name an unexpected event (seen on Windows) */
+    /* GV-PORT-1 Phase 3: a new window may be given the keyboard focus by the
+     * platform (Windows' SDL2 does, also on the dummy driver: one
+     * GV_EVENT_FOCUS, key 1).  That is not input; any other event is. */
+    int pr, focus_events = 0;
+    while ((pr = b->poll_event(b, &ev)) > 0 && ev.type == GV_EVENT_FOCUS && focus_events < 4) focus_events++;
+    if (focus_events) fprintf(stderr, "sdl: %d window focus event(s) after creation (platform)\n", focus_events);
     if (pr != 0)
         fprintf(stderr, "sdl: event queued after the first frame: rc %d, type %d, x %d, y %d, key %d\n",
                 pr, (int)ev.type, ev.x, ev.y, (int)ev.key);
