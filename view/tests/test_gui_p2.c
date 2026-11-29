@@ -46,6 +46,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "gv_test_port.h"   /* GV-PORT-1 Phase 2: env, temp files, dup, mkdir, pid */
+#include "gv_platform.h"    /* GV-PORT-1 Phase 3: UTF-8 paths, as the host opens them */
 
 static int failures;
 static const char *app_file = "view/glon/widget_gallery.glon";
@@ -325,7 +326,9 @@ static int setup(const char *root) {
         snprintf(to, sizeof to, "%s/view/build/intent6", root);
         gvt_mkdir(to);
         snprintf(to, sizeof to, "%s/view/build/intent6/members.tsv", root);
-        FILE *fi = fopen(from, "rb"), *fo = fopen(to, "wb");
+        /* GV-PORT-1 Phase 3: through the host's UTF-8 opener (a non-ASCII
+         * root on Windows; plain fopen reads the path in the ANSI code page) */
+        FILE *fi = gv_platform_fopen(from, "rb"), *fo = gv_platform_fopen(to, "wb");
         if (!fi || !fo) { if (fi) fclose(fi); if (fo) fclose(fo); fprintf(stderr, "intent6: cannot copy %s\n", from); return -1; }
         char buf[65536]; size_t n;
         while ((n = fread(buf, 1, sizeof buf, fi)) > 0) fwrite(buf, 1, n, fo);
