@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glon Worlds</title>
+<meta name="theme-color" content="#10161d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Glon">
 <style>
   :root {
     color-scheme: light dark;
@@ -1535,6 +1542,9 @@ function stopChat(message, kind) {
   byId.clear();
   clearReply();
   setUser(null);
+  if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+    navigator.serviceWorker.controller.postMessage({ type: "private-clear" });
+  }
   if (message) status(message, kind || null);
 }
 
@@ -1794,6 +1804,17 @@ formEl.addEventListener("submit", (ev) => { ev.preventDefault(); send(); });
 textEl.addEventListener("keydown", (ev) => {
   if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); send(); }
 });
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").then((registration) => {
+      registration.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) registration.update().catch(() => {});
+      });
+    }).catch(() => {});
+  });
+}
 loginEl.addEventListener("submit", (ev) => {
   ev.preventDefault();
   doLogin(loginUserEl.value, loginPassEl.value);
