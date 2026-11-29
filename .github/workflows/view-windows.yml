@@ -80,8 +80,11 @@ jobs:
           p="$d/SDL2-2.32.10/x86_64-w64-mingw32"
           pm="$(cygpath -m "$p")"
           sed -i "s|^prefix=.*|prefix=$pm|" "$p/lib/pkgconfig/sdl2.pc"
-          # pkgconf is a native MinGW program: a Windows-style path (D:/a/...)
-          echo "PKG_CONFIG_PATH=$pm/lib/pkgconfig" >> "$GITHUB_ENV"
+          # pkgconf is a native MinGW program: a Windows-style path (D:/a/...).
+          # MSYS2's login profile resets PKG_CONFIG_PATH in every later
+          # step, so the directory goes under its own name and the suite
+          # script puts it first in PKG_CONFIG_PATH.
+          echo "GV_SDL_PC_DIR=$pm/lib/pkgconfig" >> "$GITHUB_ENV"
           PKG_CONFIG_PATH="$pm/lib/pkgconfig" pkg-config --modversion sdl2
           echo "GV_SDL_DLL=$p/bin/SDL2.dll" >> "$GITHUB_ENV"
 

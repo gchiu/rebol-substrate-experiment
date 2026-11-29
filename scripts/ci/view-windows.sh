@@ -21,6 +21,10 @@ LOG=$(cd "$LOG" && pwd)
 SUMMARY=$LOG/summary.txt
 : > "$SUMMARY"
 export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+# a separately supplied SDL (the official build): its pkg-config directory first
+if [ -n "${GV_SDL_PC_DIR:-}" ]; then
+    export PKG_CONFIG_PATH="$GV_SDL_PC_DIR${PKG_CONFIG_PATH:+;$PKG_CONFIG_PATH}"
+fi
 JOBS=${JOBS:-4}
 fail=0
 nsteps=0
@@ -62,6 +66,7 @@ section "toolchain"
     echo "sdl2 libs: $(pkg-config --libs sdl2)"
     echo "sdl2 prefix: $(pkg-config --variable=prefix sdl2)"
     echo "GV_SDL_DLL: ${GV_SDL_DLL:-none, MSYS2 package SDL2.dll}"
+    echo "PKG_CONFIG_PATH: ${PKG_CONFIG_PATH:-}"
     echo "git HEAD:  $(git rev-parse HEAD)"
 } > "$LOG/toolchain.txt" 2>&1
 cat "$LOG/toolchain.txt"
