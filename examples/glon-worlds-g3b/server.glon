@@ -56,6 +56,33 @@ gw/line-set: mk-string reduce [
     241 242 243 244 245 246 247 248 249 250 251 252 253 254 255
 ]
 
+
+;; gw/scan-nl ( string! i -> index ): the first byte 10 at or after i, or the
+;; string length when there is none.  Unchecked masm: call only with a STRING!
+;; and an integer.  s/scan-set cannot do this cheaply because its set would have
+;; to contain every byte except newline (a 255-byte backward scan per input
+;; byte); this loop compares one byte per step.
+gw/scan-nl: masm 2 [
+    LIT SCRATCH_B !
+    LIT SCRATCH_A !
+    LIT SCRATCH_A @ LIT T_STRING SUB LIT SCRATCH_C !
+    LIT SCRATCH_B @ LIT 16 DIV LIT SCRATCH_B !
+    LIT SCRATCH_B @ LIT 0 LT ZBRANCH Lnn
+    LIT 0 LIT SCRATCH_B !
+  Lnn:
+    LIT SCRATCH_B @ LIT SCRATCH_C @ @ GT ZBRANCH Lcheck
+    LIT SCRATCH_C @ @ LIT SCRATCH_B !
+  Lcheck:
+    LIT SCRATCH_C @ @ LIT SCRATCH_B @ GT ZBRANCH Ldone
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_B @ ADD @ LIT 10 EQ ZBRANCH Lnext
+    LIT SCRATCH_B @ LIT 16 MUL ARITY 1 EXIT
+  Lnext:
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+    BRANCH Lcheck
+  Ldone:
+    LIT SCRATCH_C @ @ LIT 16 MUL ARITY 1 EXIT
+]
+
 gw/scan-mode: 0          ;; 1 = startup scan, 2 = page scan
 gw/scan-busy: 0          ;; a page scan is not re-entrant
 gw/scan-group: "general"
@@ -69,6 +96,9 @@ gw/scan-last: 0
 gw/scan-has: 0
 gw/scan-error: 0
 gw/scan-acc: ""
+gw/scan-pos: 0
+gw/scan-partial: 0
+gw/append-newline: 0     ;; the store's final record was unterminated
 
 gw/find-id: 0            ;; scan mode 3: message id to capture
 gw/find-line: none       ;; scan mode 3: captured stored line
@@ -94,6 +124,154 @@ gw/parse-id: func [line i n] [
     ]
 ]
 
+
+;; ---- W5.6-H1 bounded recent-message cache -------------------------------
+;; The NDJSON store remains authoritative.  The cache holds the newest complete
+;; records in twelve fixed slots (newest in gw/cache0); a new record shifts the
+;; slots and the oldest falls off, so there is no trim walk and no per-add
+;; recursion.  A request is served from memory only when the cache provably
+;; covers its id range and contains the newest stored id; anything older, or a
+;; gap caused by a record too large to cache, falls back to the full scan.
+;;
+;; The server-https return stack allows only about 40 nested Glon calls
+;; (measured: depth 40 returns, 50 halts), so the window is 12 and every walk
+;; below is a single recursion over at most 12 entries.  Twelve is also enough
+;; for max-page (9) latest pages and for routine after-polling.
+gw/cache0: none
+gw/cache1: none
+gw/cache2: none
+gw/cache3: none
+gw/cache4: none
+gw/cache5: none
+gw/cache6: none
+gw/cache7: none
+gw/cache8: none
+gw/cache9: none
+gw/cache10: none
+gw/cache11: none
+gw/cache-count: 0
+gw/cache-oldest: 0
+gw/cache-max: 12
+gw/cache-max-line: 8192
+
+gw/cache-reset: func [] [
+    gw/cache0: none
+    gw/cache1: none
+    gw/cache2: none
+    gw/cache3: none
+    gw/cache4: none
+    gw/cache5: none
+    gw/cache6: none
+    gw/cache7: none
+    gw/cache8: none
+    gw/cache9: none
+    gw/cache10: none
+    gw/cache11: none
+    gw/cache-count: 0
+    gw/cache-oldest: 0
+]
+
+;; A cached line must be a complete, bounded JSON object.  scan-line skips any
+;; record without a closing brace, so a truncated tail cannot enter the cache.
+gw/cache-accept?: func [line] [
+    either either < s/length line 2 [ 1 ] [ > s/length line gw/cache-max-line ] [ 0 ] [
+        either str-eq s/span line - s/length line 1 s/length line "}" [ 1 ] [ 0 ]
+    ]
+]
+
+gw/cache-add: func [id line] [
+    either gw/cache-accept? line [
+        either >= gw/cache-count gw/cache-max [
+            gw/cache-oldest: block-at gw/cache10 0
+        ] [ none ]
+        gw/cache11: gw/cache10
+        gw/cache10: gw/cache9
+        gw/cache9: gw/cache8
+        gw/cache8: gw/cache7
+        gw/cache7: gw/cache6
+        gw/cache6: gw/cache5
+        gw/cache5: gw/cache4
+        gw/cache4: gw/cache3
+        gw/cache3: gw/cache2
+        gw/cache2: gw/cache1
+        gw/cache1: gw/cache0
+        gw/cache0: reduce [ id line ]
+        either < gw/cache-count gw/cache-max [
+            gw/cache-count: + gw/cache-count 1
+        ] [ none ]
+        either = gw/cache-count 1 [ gw/cache-oldest: id ] [ none ]
+    ] [ gw/cache-reset ]
+]
+
+gw/cache-raw: func [] [
+    reduce [
+        gw/cache0 gw/cache1 gw/cache2 gw/cache3 gw/cache4 gw/cache5
+        gw/cache6 gw/cache7 gw/cache8 gw/cache9 gw/cache10 gw/cache11
+    ]
+]
+
+;; True when every stored id greater than `after` is cached, including the
+;; newest one.  A skipped (oversized) record resets the cache, so no middle gap
+;; can claim coverage; a stale newest id also fails the check.
+gw/cache-covers?: func [after newest] [
+    either = gw/cache-count 0 [ 0 ] [
+        either = block-at gw/cache0 0 newest [
+            <= gw/cache-oldest + after 1
+        ] [ 0 ]
+    ]
+]
+
+;; Entries with id > after, ascending (slots are filled newest-first).
+;; `slots` is the flat twelve-slot block; the walk is bounded by cache-max.
+gw/cache-range: func [slots i after acc] [
+    either >= i gw/cache-max [ acc ] [
+        e: block-at slots i
+        either = e none [ acc ] [
+            either > block-at e 0 after [
+                gw/cache-range slots + i 1 after reduce [ e acc ]
+            ] [ acc ]
+        ]
+    ]
+]
+gw/list-length: func [lst n] [
+    either = lst none [ n ] [ gw/list-length block-at lst 1 + n 1 ]
+]
+gw/list-last-id: func [lst last] [
+    either = lst none [ last ] [
+        gw/list-last-id block-at lst 1 block-at block-at lst 0 0
+    ]
+]
+gw/cache-json: func [lst] [
+    either = lst none [ "" ] [
+        tail: gw/cache-json block-at lst 1
+        either = 0 s/length tail [
+            block-at block-at lst 0 1
+        ] [
+            s/+ block-at block-at lst 0 1 s/+ "," tail
+        ]
+    ]
+]
+
+;; -> [json next-id more older] or none.  `more` stays false because a covered
+;; request can never have more matches than the cache holds; if it would, the
+;; caller falls back to the store scan.
+gw/cache-serve: func [after limit latest newest] [
+    either gw/cache-covers? after newest [
+        entries: gw/cache-range gw/cache-raw 0 after none
+        either > gw/list-length entries 0 limit [
+            none
+        ] [
+            last: gw/list-last-id entries 0
+            reduce [
+                gw/cache-json entries
+                either = last 0 [ after ] [ last ]
+                0
+                either = latest 1 [ > after 0 ] [ 0 ]
+            ]
+        ]
+    ] [ none ]
+]
+
 gw/page-reverse: func [xs acc] [
     either = xs none [ acc ] [
         gw/page-reverse block-at xs 1 reduce [ block-at xs 0 acc ]
@@ -107,10 +285,13 @@ gw/lines-json: func [xs] [
         ]
     ]
 ]
-gw/messages-body: func [page next-id more older] [
-    s/+ gw/msg-open s/+ gw/lines-json page s/+ gw/msg-mid s/+ s/from-int next-id
+gw/messages-body-json: func [json next-id more older] [
+    s/+ gw/msg-open s/+ json s/+ gw/msg-mid s/+ s/from-int next-id
         s/+ gw/msg-more s/+ either more [ "true" ] [ "false" ]
         s/+ gw/msg-older s/+ either older [ "true" ] [ "false" ] gw/close-brace
+]
+gw/messages-body: func [page next-id more older] [
+    gw/messages-body-json gw/lines-json page next-id more older
 ]
 gw/pad2: func [n] [
     either < n 10 [ s/+ "0" s/from-int n ] [ s/from-int n ]
@@ -147,31 +328,42 @@ gw/iso-time: func [t] [
 
 gw/scan-line: func [h line success failure] [
     either = 0 s/length line [ none ] [
-        either str-eq s/span line 0 6 gw/id-tag [
-            id: gw/parse-id line 6 0
-            either < id 0 [
-                failure create-sin 'app 'malformed "message id"
-            ] [
-                either = gw/scan-mode 1 [
-                    either > id gw/scan-max [ gw/scan-max: id ] [ none ]
+        ;; An incomplete record (no closing brace) is never a message: skip it
+        ;; so a partial final write cannot be served or enter the cache.
+        either str-eq s/span line - s/length line 1 s/length line "}" [
+            either str-eq s/span line 0 6 gw/id-tag [
+                id: gw/parse-id line 6 0
+                either < id 0 [
+                    either = gw/scan-mode 1 [ none ] [
+                        failure create-sin 'app 'malformed "message id"
+                    ]
                 ] [
-                    either = gw/scan-mode 3 [
-                        either = id gw/find-id [
-                            gw/find-line: line
-                            gw/scan-has: 1
-                        ] [ none ]
+                    either = gw/scan-mode 1 [
+                        either > id gw/scan-max [ gw/scan-max: id ] [ none ]
+                        gw/cache-add id line
                     ] [
-                    either > id gw/scan-after [
-                        either < gw/scan-count gw/scan-limit [
-                            gw/scan-page: reduce [ line gw/scan-page ]
-                            gw/scan-count: + gw/scan-count 1
-                            gw/scan-last: id
-                        ] [ gw/scan-has: 1 ]
-                    ] [ none ]
+                        either = gw/scan-mode 3 [
+                            either = id gw/find-id [
+                                gw/find-line: line
+                                gw/scan-has: 1
+                            ] [ none ]
+                        ] [
+                        either > id gw/scan-after [
+                            either < gw/scan-count gw/scan-limit [
+                                gw/scan-page: reduce [ line gw/scan-page ]
+                                gw/scan-count: + gw/scan-count 1
+                                gw/scan-last: id
+                            ] [ gw/scan-has: 1 ]
+                        ] [ none ]
+                        ]
                     ]
                 ]
+            ] [
+                either = gw/scan-mode 1 [ none ] [
+                    failure create-sin 'app 'malformed "message record"
+                ]
             ]
-        ] [ failure create-sin 'app 'malformed "message record" ]
+        ] [ none ]
     ]
 ]
 
@@ -193,11 +385,12 @@ gw/scan-finish: func [h success failure] [
     either h [ io/close h done :failure ] [ done none ]
 ]
 gw/scan-eof: func [h success failure] [
-    either = 0 s/length gw/scan-acc [
+    either >= gw/scan-pos s/length gw/scan-acc [
         gw/scan-finish h :success :failure
     ] [
-        line: gw/scan-acc
-        gw/scan-acc: ""
+        line: s/span gw/scan-acc gw/scan-pos s/length gw/scan-acc
+        gw/scan-pos: s/length gw/scan-acc
+        gw/scan-partial: 1
         gw/scan-line h line :success :failure
         either gw/scan-error [ none ] [ gw/scan-finish h :success :failure ]
     ]
@@ -210,6 +403,10 @@ gw/scan-read: func [h success failure] [
                 gw/scan-eof h :success :failure
             ] [
                 gw/scan-bytes: + gw/scan-bytes s/length chunk
+                either > gw/scan-pos 0 [
+                    gw/scan-acc: s/span gw/scan-acc gw/scan-pos s/length gw/scan-acc
+                    gw/scan-pos: 0
+                ] [ none ]
                 gw/scan-acc: s/+ gw/scan-acc chunk
                 gw/scan-lines h :success :failure
             ]
@@ -218,12 +415,12 @@ gw/scan-read: func [h success failure] [
 ]
 
 gw/scan-lines: func [h success failure] [
-    idx: s/scan-set gw/scan-acc 0 gw/line-set
-    either either < idx 0 [ 1 ] [ >= idx s/length gw/scan-acc ] [
+    idx: gw/scan-nl gw/scan-acc gw/scan-pos
+    either >= idx s/length gw/scan-acc [
         gw/scan-read h :success :failure
     ] [
-        line: s/span gw/scan-acc 0 idx
-        gw/scan-acc: s/span gw/scan-acc + idx 1 s/length gw/scan-acc
+        line: s/span gw/scan-acc gw/scan-pos idx
+        gw/scan-pos: + idx 1
         gw/scan-line h line :success :failure
         either gw/scan-error [ none ] [
             either gw/scan-has [
@@ -248,6 +445,8 @@ gw/scan-store: func [mode path group after limit success failure] [
     gw/scan-has: 0
     gw/scan-error: 0
     gw/scan-acc: ""
+    gw/scan-pos: 0
+    gw/scan-partial: 0
     gw/find-line: none
     io/open path 'read
         func [h] [ gw/scan-read h :success :failure ]
@@ -1268,6 +1467,13 @@ app/install: func [] [
                         msg: gw/message-json id text author uid gw/iso-time now image preview reply
                         msg-json: json/encode msg
                         line: s/+ msg-json mk-string reduce [ 10 ]
+                        either = gw/append-newline 1 [
+                            ;; A crash left an unterminated final record.  Start
+                            ;; the next record on its own line; the partial line
+                            ;; stays a separate (uncached) malformed record.
+                            line: s/+ mk-string reduce [ 10 ] line
+                            gw/append-newline: 0
+                        ] [ none ]
                         either > + gw/store-bytes s/length line gw/max-store [
                             gw/error request 413 "demo store full"
                         ] [
@@ -1275,6 +1481,7 @@ app/install: func [] [
                             ;; overlapping clients cannot receive the same id.
                             gw/next-id: + id 1
                             gw/store-bytes: + gw/store-bytes s/length line
+                            gw/cache-add id msg-json
                             gw/ok-json request 201 json/encode msg
                             gw/append-line gw/path line
                                 func [x] [ none ]
@@ -1316,6 +1523,11 @@ app/install: func [] [
                                         last-id: either = gw/next-id 1 [ 0 ] [ - gw/next-id 1 ]
                                         after: either > last-id limit [ - last-id limit ] [ 0 ]
                                         older: > after 0
+                                        cache: gw/cache-serve after limit 1 last-id
+                                        either cache [
+                                            gw/ok-json request 200
+                                                gw/messages-body-json block-at cache 0 block-at cache 1 block-at cache 2 block-at cache 3
+                                        ] [
                                         either gw/scan-busy [
                                             gw/error request 503 "message history busy"
                                         ] [
@@ -1331,7 +1543,13 @@ app/install: func [] [
                                                     gw/error request 500 "message history unavailable"
                                                 ]
                                         ]
+                                        ]
                                     ] [
+                                        cache: gw/cache-serve after limit 0 either = gw/next-id 1 [ 0 ] [ - gw/next-id 1 ]
+                                        either cache [
+                                            gw/ok-json request 200
+                                                gw/messages-body-json block-at cache 0 block-at cache 1 block-at cache 2 block-at cache 3
+                                        ] [
                                         either gw/scan-busy [
                                             gw/error request 503 "message history busy"
                                         ] [
@@ -1346,6 +1564,7 @@ app/install: func [] [
                                                     gw/scan-busy: 0
                                                     gw/error request 500 "message history unavailable"
                                                 ]
+                                        ]
                                         ]
                                     ]
                                 ] [
@@ -1614,6 +1833,7 @@ app/install: func [] [
                         func [result] [
                             gw/next-id: + 1 block-at result 0
                             gw/store-bytes: block-at result 1
+                            gw/append-newline: gw/scan-partial
                             gw/open-users
                         ]
                         func [e] [ raise e ]

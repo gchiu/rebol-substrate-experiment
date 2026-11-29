@@ -1209,6 +1209,15 @@ w5.6-test:
 	python3 tests/glon-worlds-w5.6/replies.py
 .PHONY: w5.6-test
 
+# W5.6-H1: bounded recent-message cache.  Seeds the store directly and covers
+# 200/500/2000/10000 records; the 10,000 case is a stress test beyond the demo
+# store's own 16 KiB write cap, so it is slow on the O0 test build.
+w5.6-h1-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec,task MEM_PROFILE=server-https
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.6-h1/cache.py
+.PHONY: w5.6-h1-test
+
 # ---- JSON vocabulary tests (ordinary Glon; no OpenSSL) ---------------------
 # The general JSON module and its full focused suite exceed the constrained
 # profile's 14,800-cell loader heap, so this test build uses the documented
