@@ -1210,6 +1210,15 @@ w5.6-test:
 	python3 tests/glon-worlds-w5.6/excerpt_ui.py
 .PHONY: w5.6-test
 
+# W5.6.1 renderer on the W5.6-PWA shell: quotation tests + PWA/UI regressions.
+w5.6-pwa-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec,task MEM_PROFILE=server-https
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.6/excerpt_ui.py
+	python3 tests/glon-worlds-w5.6/replies.py
+	python3 tests/glon-worlds-w5.6-pwa/pwa.py
+.PHONY: w5.6-pwa-test
+
 # ---- JSON vocabulary tests (ordinary Glon; no OpenSSL) ---------------------
 # The general JSON module and its full focused suite exceed the constrained
 # profile's 14,800-cell loader heap, so this test build uses the documented

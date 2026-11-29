@@ -91,7 +91,7 @@ grep -qi '^cache-control: no-store' "$TD/h" || fail "sw cache-control"
 echo "ok sw Cache-Control: no-store"
 
 curl -s "http://127.0.0.1:$PORT/sw.js" -o "$TD/sw"
-grep -q 'w5.6-pwa-1' "$TD/sw" || fail "worker version"
+grep -q 'w5.6.1-pwa-1' "$TD/sw" || fail "worker version"
 echo "ok worker version"
 
 echo "CADDY_ROUTES_OK"

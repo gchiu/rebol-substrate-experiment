@@ -66,7 +66,7 @@ The temp instance and config were removed; the system Caddy was not changed.
 
 ## 4. Service worker policy (unchanged)
 
-Versioned cache `glon-worlds-static-w5.6-pwa-1`; precaches the public shell,
+Versioned cache `glon-worlds-static-w5.6.1-pwa-1`; precaches the public shell,
 manifest and icons only. Navigation is network-first and not cached at runtime.
 `/api/*`, `/media/*`, `/sw.js`, non-GET and cross-origin are never intercepted.
 Activation deletes older caches. No authenticated data, tokens, messages or
@@ -75,9 +75,10 @@ media are cached.
 ## 5. Tests (local)
 
 `tests/glon-worlds-w5.6-pwa/pwa.py` (`W5.6_PWA PASS`): manifest/icons/index,
-no W5.6.1 renderer, unchanged `server.glon` (no PWA routes), Caddyfile markers,
-the app serving the UI while PWA paths 404, API/media 401, 4 KiB 413, and the
-Node worker harness. `tests/glon-worlds-w5.6-pwa/caddy_routes.sh` reproduces
+the W5.6.1 quotation renderer and its call site in the PWA shell, unchanged
+`server.glon` (no PWA routes), Caddyfile markers, the app serving the UI while
+PWA paths 404, API/media 401, 4 KiB 413, and the Node worker harness (including
+old-cache deletion and the offline shell after an update). `tests/glon-worlds-w5.6-pwa/caddy_routes.sh` reproduces
 the routing table above on a host with Caddy.
 
 Regressions: W5.1, W5.3, W5.4B, W5.5, W5.6, `make test`, 8 profile checks and
@@ -110,7 +111,33 @@ The worker caches only public shell/icons; API/media are bypassed and remain
 codes are in URLs or Cache Storage. Logout/session expiry clears in-memory
 state and posts `private-clear`.
 
-## 9. Manual acceptance (pending)
+## 9. W5.6.1 quotation-renderer integration
 
-Install on Android/iOS/Windows, verify standalone launch, logout cache state,
-and update behaviour after a future `CACHE_VERSION` bump.
+The Markdown-aware reply quotation renderer from `99e7aefc` is integrated into
+this PWA shell.  It is browser-only: `server.glon`, the binary, the reply
+snapshot format and the schema are unchanged.  The PWA shell keeps its
+manifest link, theme/apple metadata, standalone display, service-worker
+registration and `private-clear` message.
+
+`CACHE_VERSION` was bumped from `w5.6-pwa-1` to `w5.6.1-pwa-1` in the same
+change.  Update path for an installed client:
+
+1. Navigation is network-first, so an online launch loads the new shell
+   immediately.
+2. The worker is re-fetched (Caddy serves `/sw.js` with `no-store`);
+   `register().update()` runs on load and on visibility change.
+3. The new worker installs its versioned cache with `cache: "reload"`,
+   `skipWaiting()`s and claims clients; activation deletes every cache whose
+   name is not `glon-worlds-static-w5.6.1-pwa-1`.
+4. Offline navigation falls back to the newly precached `/index.html`, never
+   the old shell.
+
+The Node harness seeds an old `glon-worlds-static-w5.6-pwa-1` cache with a
+stale shell, runs the new worker, and fails if the old cache survives, if the
+new shell is not the match, or if offline navigation still returns the stale
+shell.
+
+## 10. Manual acceptance (pending)
+
+Install on Android/iOS/Windows and verify standalone launch, logout cache state
+and one update across `w5.6-pwa-1` -> `w5.6.1-pwa-1` on a real device.

@@ -78,9 +78,12 @@ def test_static():
         if marker not in html:
             fail(f"index marker missing: {marker!r}")
     ok("index references the manifest, theme colour and worker registration")
-    if "appendReplyExcerpt" in html:
-        fail("W5.6.1 quotation renderer leaked into the W5.6 PWA build")
-    ok("PWA build is based on W5.6, not W5.6.1")
+    for marker in ("/* ==== W5.6.1 REPLY EXCERPT RENDERER",
+                   "function appendReplyExcerpt(",
+                   "appendReplyExcerpt(text,"):
+        if marker not in html:
+            fail(f"W5.6.1 quotation renderer marker missing: {marker!r}")
+    ok("PWA shell retains its markers and includes the W5.6.1 quotation renderer")
 
     server = (ROOT / "examples" / "glon-worlds-g3b" / "server.glon").read_text()
     for forbidden in ("gw/pwa-asset", "gw/serve-asset", "/manifest.webmanifest"):
@@ -177,13 +180,16 @@ const fs = require("fs");
 const vm = require("vm");
 const code = fs.readFileSync(process.argv[2], "utf8");
 const handlers = {};
+let offline = false;
 const store = new Map();
 const cacheObj = (name) => ({
   addAll(urls) { for (const u of urls) store.set(name + "|" + (u.url || u), new ResponseStub(u.url || u)); },
   put(req, res) { store.set(name + "|" + req.url, res); },
   match(req) { return Promise.resolve(store.get(name + "|" + (req && req.url ? req.url : req)) || null); }
 });
-function ResponseStub(url) { this.url = url; this.ok = true; this.type = "basic"; }
+function ResponseStub(url, tag) {
+  this.url = url; this.tag = tag || "current"; this.ok = true; this.type = "basic";
+}
 ResponseStub.prototype.clone = function () { return new ResponseStub(this.url); };
 const caches = {
   open(name) { return Promise.resolve(cacheObj(name)); },
@@ -200,7 +206,8 @@ const self = {
 const sandbox = {
   self, caches, console, Promise, URL, Set, ResponseStub,
   Request: function (url, opts) { this.url = url; this.opts = opts; },
-  fetch: (req) => Promise.resolve(new ResponseStub(req.url))
+  fetch: (req) => offline ? Promise.reject(new Error("offline"))
+                        : Promise.resolve(new ResponseStub(req.url))
 };
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
@@ -214,8 +221,8 @@ function run(type, event) {
   const inst = run("install", {});
   await inst._p;
   const keys = [...store.keys()];
-  const cacheName = keys[0].split("|")[0];
-  if (!/^glon-worlds-static-w5\.6-pwa-1$/.test(cacheName)) throw new Error("cache name " + cacheName);
+  const cacheName = keys.find(k => k.endsWith("|/manifest.webmanifest")).split("|")[0];
+  if (!/^glon-worlds-static-w5\.6\.1-pwa-1$/.test(cacheName)) throw new Error("cache name " + cacheName);
   for (const p of ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"])
     if (!keys.some(k => k.endsWith("|" + p))) throw new Error("precache missing " + p);
   for (const u of ["https://worlds.example/api/messages", "https://worlds.example/media/abc"]) {
@@ -231,7 +238,22 @@ function run(type, event) {
   const st = run("fetch", { request: { method: "GET", url: "https://worlds.example/icons/icon-192.png", mode: "cors" } });
   if (!st.responded) throw new Error("static asset not handled");
   await st.responded;
+  /* An installed W5.6-PWA client still has its old cache and stale shell. */
+  store.set("glon-worlds-static-w5.6-pwa-1|/index.html",
+            new ResponseStub("/index.html", "stale"));
   const act = run("activate", {}); await act._p;
+  const live = [...new Set([...store.keys()].map(k => k.split("|")[0]))];
+  if (live.includes("glon-worlds-static-w5.6-pwa-1"))
+    throw new Error("old cache survived activation: " + live.join(","));
+  const shell = await caches.match("/index.html");
+  if (!shell || shell.tag !== "current")
+    throw new Error("stale shell still served after activation");
+  offline = true;
+  const off = run("fetch", { request: { method: "GET", url: "https://worlds.example/", mode: "navigate" } });
+  const offRes = await off.responded;
+  if (!offRes || offRes.tag !== "current")
+    throw new Error("offline navigation served a stale shell");
+  offline = false;
   const msg = run("message", { data: { type: "private-clear" }, source: { postMessage() {} } }); await msg._p;
   console.log("SW_OK");
 })().catch((e) => { console.error("SW_FAIL", e && e.stack || e); process.exit(1); });
