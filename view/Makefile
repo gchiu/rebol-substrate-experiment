@@ -133,6 +133,11 @@ test-platform: $(BUILD)/test_platform
 	./$(BUILD)/test_platform
 .PHONY: test-platform
 
+# GV-PORT-1 Phase 3: a non-ASCII application root (load, save, reload, images)
+test-utf8-root: $(BUILD)/test_gui_p2 $(BUILD)/test_gui_p2_4m
+	sh tests/test_utf8_root.sh
+.PHONY: test-utf8-root
+
 test: $(BUILD)/test_platform $(BUILD)/test_backend $(BUILD)/test_view $(BUILD)/test_glon $(BUILD)/test_table $(BUILD)/test_table_host_1m $(BUILD)/test_table_data $(BUILD)/test_vid_widgets $(EVIDENCE)
 	./$(BUILD)/test_platform
 	SDL_VIDEODRIVER=dummy ./$(BUILD)/test_backend
