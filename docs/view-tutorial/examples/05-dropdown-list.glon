@@ -1,0 +1,37 @@
+;; 05-dropdown-list.glon -- drop-down (pick one from a pop-up list) and list
+;; (a one-column scrolling list).  Rows are blocks; key K says which column
+;; is the stored value, display D which column is shown.  Changing the
+;; village replaces the list's rows (face/set-rows).
+[
+dl/villages: reduce [
+    reduce [ "APW" "Apia" ]
+    reduce [ "SLL" "Salelologa" ]
+    reduce [ "FGI" "Faleolo" ]
+    reduce [ "ASU" "Asau" ]
+]
+dl/people: reduce [
+    "APW" reduce [ reduce [ "M01" "Ana Lima" ] reduce [ "M02" "Sione Tui" ] ]
+    "SLL" reduce [ reduce [ "M04" "Tavita Leota" ] ]
+    "FGI" reduce [ ]
+    "ASU" reduce [ reduce [ "M07" "Iosefa Malo" ] reduce [ "M08" "Mele Fa'apito" ] ]
+]
+dl/find: func [code i] [
+    either < i block-len dl/people [
+        either s/= block-at dl/people i code [ block-at dl/people + i 1 ] [ dl/find code + i 2 ]
+    ] [ reduce [ ] ]
+]
+dl/changed: func [self event] [
+    face/set-rows form/field form/current 'members dl/find face/value self 0
+]
+
+dl/form: layout [
+    heading "Drop-down and list"
+    across
+    label 9 "Village"  village: drop-down 20 6 key 1 display 2 rows dl/villages on-change dl/changed
+    return
+    label 9 "Code"     label 8 "" follow village value
+    return
+    label 9 "Members"  members: list 24 4 display 2
+]
+view dl/form
+]

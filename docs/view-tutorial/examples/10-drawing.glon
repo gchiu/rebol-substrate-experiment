@@ -1,0 +1,21 @@
+;; 10-drawing.glon -- the escape hatches.  box W H [ code ] gives a custom
+;; drawing area (code is the body of func [node w h], drawing with View
+;; commands, clipped to the box).  vid W H [ code ] places a machine VID
+;; widget directly (code answers its state block).
+[
+dr/form: layout [
+    heading "Custom drawing"
+    across
+    chart: box 260 120 [
+        view/draw-rect node 0 0 w h 245 247 250 255
+        view/draw-rect node 20 70 40 40 64 125 230 255
+        view/draw-rect node 80 40 40 70 30 150 90 255
+        view/draw-rect node 140 20 40 90 220 140 40 255
+        view/draw-rect node 200 55 40 55 180 40 40 255
+        view/draw-text node 20 4 13 40 40 40 255 "Members per village"
+    ]
+    return
+    opt: vid 200 24 [ vid/checkbox theme parent x y "A machine VID checkbox" 0 ]
+]
+view dr/form
+]
