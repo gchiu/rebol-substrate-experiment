@@ -79,7 +79,9 @@ jobs:
           p="$d/SDL2-2.32.10/x86_64-w64-mingw32"
           pm="$(cygpath -m "$p")"
           sed -i "s|^prefix=.*|prefix=$pm|" "$p/lib/pkgconfig/sdl2.pc"
-          echo "PKG_CONFIG_PATH=$p/lib/pkgconfig" >> "$GITHUB_ENV"
+          # pkgconf is a native MinGW program: a Windows-style path (D:/a/...)
+          echo "PKG_CONFIG_PATH=$pm/lib/pkgconfig" >> "$GITHUB_ENV"
+          PKG_CONFIG_PATH="$pm/lib/pkgconfig" pkg-config --modversion sdl2
           echo "GV_SDL_DLL=$p/bin/SDL2.dll" >> "$GITHUB_ENV"
 
       - name: Prepare MSYS2 Python alias
