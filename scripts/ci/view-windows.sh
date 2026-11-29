@@ -150,7 +150,7 @@ command -v cygpath > /dev/null && T=$(cygpath -u "$T")
 U="$T/glon-ü-路径-root"
 mkdir -p "$U"
 ( cd .. && git ls-files -z -- view/glon view/data glon lib '*.glon' | tar --null -T - -cf - ) | tar -xf - -C "$U"
-mkdir -p "$U/view/build"
+mkdir -p "$U/view/build/intent6"   # (the harness mkdir is ANSI on Windows)
 ls -R "$U" > "$LOG/utf8-root-tree.txt" 2>&1
 for c in intent6-load intent6-new-edit intent6-reload; do
     step "cases/utf8root-members-4m-$c" 600 ./build/test_gui_p2_4m "$U" "$c"
@@ -169,6 +169,30 @@ for c in intent-demo intent4-layout-demo intent5-look intent5-gallery source; do
     step "shot/p2-$c" 300 ./build/test_gui_p2 .. "$c" "$S"
 done
 ls -l "$S" > "$LOG/shots-list.txt" 2>&1
+
+# ---- crash diagnosis: backtraces for crashing cases (gdb, when installed) ----
+# A crash loses the process's buffered output, so the case log is empty;
+# gdb shows where it died.  Diagnostic only: not counted as steps.
+if command -v gdb > /dev/null; then
+    section "crash backtraces (diagnostic, not counted)"
+    mkdir -p "$LOG/gdb"
+    n=0
+    for f in $(grep -E ' exit 139 ' "$SUMMARY" | awk '{print $1}' | grep '^cases/' | head -6); do
+        c=${f#cases/}
+        case $c in
+            gui4b2c-*) bin=test_gui4b2c; arg=${c#gui4b2c-};;
+            members-4m-*|win3-4m-*|inst3-4m-*|c1-4m-*) bin=test_gui_p2_4m; arg=${c#*-4m-};;
+            members-1m-*|win3-1m-*|inst3-1m-*|c1-1m-*) bin=test_gui_p2_1m; arg=${c#*-1m-};;
+            gui-p2-wslgpolicy-*) bin=test_gui_p2; arg=${c#gui-p2-wslgpolicy-};;
+            gui-p2-*) bin=test_gui_p2; arg=${c#gui-p2-};;
+            intent-*) bin=test_gui_p2; arg=${c#intent-};;
+            *) continue;;
+        esac
+        timeout 300 gdb -q -batch -ex run -ex bt -ex 'info registers rip' --args "./build/$bin.exe" .. "$arg" > "$LOG/gdb/$c.txt" 2>&1
+        echo "gdb $c: $(grep -m1 -E 'SIGSEGV|Exception|signal' "$LOG/gdb/$c.txt" | cut -c1-120)" | tee -a "$SUMMARY"
+        n=$((n + 1))
+    done
+fi
 
 # ---- summary ---------------------------------------------------------------
 section "result"

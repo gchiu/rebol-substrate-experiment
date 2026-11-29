@@ -58,6 +58,7 @@ jobs:
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-pkgconf
             mingw-w64-ucrt-x86_64-binutils
+            mingw-w64-ucrt-x86_64-gdb
             mingw-w64-ucrt-x86_64-cairo
             mingw-w64-ucrt-x86_64-pango
             mingw-w64-ucrt-x86_64-libjpeg-turbo
