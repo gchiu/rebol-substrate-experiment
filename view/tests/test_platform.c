@@ -85,12 +85,27 @@ static void test_clock(void) {
     CHECK(a > 0 && b >= a);
 }
 
+/* GV-PORT-1 Phase 3: absolute paths are not joined to the root */
+static void test_absolute(void) {
+    CHECK(gv_platform_path_is_absolute("/home/x/app.glon") == 1);
+    CHECK(gv_platform_path_is_absolute("\\\\server\\share\\a") == 1);
+    CHECK(gv_platform_path_is_absolute("view/glon/app.glon") == 0);
+    CHECK(gv_platform_path_is_absolute("") == 0 && gv_platform_path_is_absolute(NULL) == 0);
+#ifdef _WIN32
+    CHECK(gv_platform_path_is_absolute("D:/a/repo/view/glon/app.glon") == 1);
+    CHECK(gv_platform_path_is_absolute("c:\\x") == 1);
+#else
+    CHECK(gv_platform_path_is_absolute("D:/a") == 0);     /* an ordinary relative name on POSIX */
+#endif
+}
+
 int main(void) {
+    test_absolute();
     test_path_rule();
     test_replace();
     test_utf8_names();
     test_clock();
     if (failures) { printf("FAIL: GV-PORT-1 platform tests (%d)\n", failures); return 1; }
-    printf("PASS: GV-PORT-1 platform tests (path rule, replace, UTF-8 names, clock)\n");
+    printf("PASS: GV-PORT-1 platform tests (absolute paths, path rule, replace, UTF-8 names, clock)\n");
     return 0;
 }

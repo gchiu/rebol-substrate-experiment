@@ -687,7 +687,7 @@ static void gv_view_command(gv_glon_host *h, const char *arg, int len) {
         if (!gv_view_next_int(&p, &id)) return;
         if (*p == ' ') p++;
         char full[2048], err[512];
-        if (p[0] == '/' || !h->root[0]) snprintf(full, sizeof full, "%s", p);
+        if (gv_platform_path_is_absolute(p) || !h->root[0]) snprintf(full, sizeof full, "%s", p);
         else snprintf(full, sizeof full, "%s/%s", h->root, p);
         if (id > 0 && id < GV_GLON_MAX_NODES) {
             gv_node_id v = h->glon_to_view[id];
@@ -1124,7 +1124,7 @@ int gv_glon_host_load_app(gv_glon_host *h, const char *root,
         else snprintf(path, sizeof path, "%s", files[i]);
         if (gv_load_file(h, path) != 0) return -1;
     }
-    if (app_path[0] == '/') snprintf(path, sizeof path, "%s", app_path);
+    if (gv_platform_path_is_absolute(app_path)) snprintf(path, sizeof path, "%s", app_path);
     else if (root && root[0]) snprintf(path, sizeof path, "%s/%s", root, app_path);
     else snprintf(path, sizeof path, "%s", app_path);
     return gv_load_file(h, path);
@@ -1158,7 +1158,7 @@ int gv_glon_host_load_vid_app(gv_glon_host *h, const char *root,
         else snprintf(path, sizeof path, "%s", files[i]);
         if (gv_load_file(h, path) != 0) return -1;
     }
-    if (app_path[0] == '/') snprintf(path, sizeof path, "%s", app_path);
+    if (gv_platform_path_is_absolute(app_path)) snprintf(path, sizeof path, "%s", app_path);
     else if (root && root[0]) snprintf(path, sizeof path, "%s/%s", root, app_path);
     else snprintf(path, sizeof path, "%s", app_path);
     return gv_load_file(h, path);
@@ -1232,7 +1232,7 @@ static int gv_glon_host_load_desktop_vid(gv_glon_host *h, const char *root,
         else snprintf(path, sizeof path, "view/glon/intent_windows.glon");
         if (gv_load_file(h, path) != 0) return -1;
     }
-    if (app_path[0] == '/') snprintf(path, sizeof path, "%s", app_path);
+    if (gv_platform_path_is_absolute(app_path)) snprintf(path, sizeof path, "%s", app_path);
     else if (root && root[0]) snprintf(path, sizeof path, "%s/%s", root, app_path);
     else snprintf(path, sizeof path, "%s", app_path);
     return gv_load_file(h, path);
@@ -1272,7 +1272,7 @@ int gv_glon_host_load_gui_app(gv_glon_host *h, const char *root,
         else snprintf(path, sizeof path, "%s", files[i]);
         if (gv_load_file(h, path) != 0) return -1;
     }
-    if (app_path[0] == '/') snprintf(path, sizeof path, "%s", app_path);
+    if (gv_platform_path_is_absolute(app_path)) snprintf(path, sizeof path, "%s", app_path);
     else if (root && root[0]) snprintf(path, sizeof path, "%s/%s", root, app_path);
     else snprintf(path, sizeof path, "%s", app_path);
     return gv_load_file(h, path);
@@ -1305,7 +1305,7 @@ int gv_glon_host_load_gui3_app(gv_glon_host *h, const char *root,
         else snprintf(path, sizeof path, "%s", files[i]);
         if (gv_load_file(h, path) != 0) return -1;
     }
-    if (app_path[0] == '/') snprintf(path, sizeof path, "%s", app_path);
+    if (gv_platform_path_is_absolute(app_path)) snprintf(path, sizeof path, "%s", app_path);
     else if (root && root[0]) snprintf(path, sizeof path, "%s/%s", root, app_path);
     else snprintf(path, sizeof path, "%s", app_path);
     return gv_load_file(h, path);
@@ -1343,7 +1343,7 @@ int gv_glon_host_load_vid_gui3_app(gv_glon_host *h, const char *root,
         else snprintf(path, sizeof path, "%s", files[i]);
         if (gv_load_file(h, path) != 0) return -1;
     }
-    if (app_path[0] == '/') snprintf(path, sizeof path, "%s", app_path);
+    if (gv_platform_path_is_absolute(app_path)) snprintf(path, sizeof path, "%s", app_path);
     else if (root && root[0]) snprintf(path, sizeof path, "%s/%s", root, app_path);
     else snprintf(path, sizeof path, "%s", app_path);
     return gv_load_file(h, path);
@@ -1353,7 +1353,7 @@ int gv_glon_host_build_app(gv_glon_host *h, const char *spec_path) {
     if (!h) return -1;
     if (spec_path) {
         char path[2048];
-        if (spec_path[0] == '/') snprintf(path, sizeof path, "%s", spec_path);
+        if (gv_platform_path_is_absolute(spec_path)) snprintf(path, sizeof path, "%s", spec_path);
         else if (h->root[0]) snprintf(path, sizeof path, "%s/%s", h->root, spec_path);
         else snprintf(path, sizeof path, "%s", spec_path);
         char *text = gv_read_file(path);

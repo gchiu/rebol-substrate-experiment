@@ -30,4 +30,10 @@ int gv_platform_replace_file(const char *from, const char *to);
  * LPT1-9, with or without an extension).  0 otherwise. */
 int gv_platform_rel_path_ok(const char *rel);
 
+/* 1 if PATH is absolute and must not be joined to the application root:
+ * '/' or '\' first on every platform; on Windows also a drive prefix
+ * ("C:/x", "C:\x", and the drive-relative "C:x").  0 otherwise
+ * (GV-PORT-1 Phase 3: the host joined "D:/..." to its root). */
+int gv_platform_path_is_absolute(const char *path);
+
 #endif

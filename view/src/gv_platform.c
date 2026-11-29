@@ -83,6 +83,15 @@ static int gv_platform_device_name(const char *s, size_t n) {
     return (!strncmp(u, "COM", 3) || !strncmp(u, "LPT", 3)) && u[3] >= '1' && u[3] <= '9';
 }
 
+int gv_platform_path_is_absolute(const char *path) {
+    if (!path || !path[0]) return 0;
+    if (path[0] == '/' || path[0] == '\\') return 1;
+#ifdef _WIN32
+    if (((path[0] >= 'A' && path[0] <= 'Z') || (path[0] >= 'a' && path[0] <= 'z')) && path[1] == ':') return 1;
+#endif
+    return 0;
+}
+
 int gv_platform_rel_path_ok(const char *rel) {
     if (!rel || !rel[0]) return 0;
     size_t len = strlen(rel);
