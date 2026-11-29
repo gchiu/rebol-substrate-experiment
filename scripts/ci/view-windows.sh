@@ -95,6 +95,15 @@ done | tee -a "$SUMMARY"
 # the tests run from view/ with the repository root "..", as the Makefile does
 cd view || exit 2
 
+# ---- the SDL actually loaded at run time ---------------------------------------
+# ldd: the SDL2.dll path Windows resolves for the program; test_gui_p2 prints
+# SDL_GetVersion (running) beside SDL_VERSION (compiled).  The step fails if
+# they differ.
+section "runtime SDL"
+{ ldd ./build/test_gui_p2.exe 2>&1 | grep -iE 'sdl' || echo "ldd: no SDL entry"; } | tee "$LOG/runtime-sdl.txt" | tee -a "$SUMMARY"
+step runtime-sdl-version 120 sh -c './build/test_gui_p2 .. sizes | grep "SDL compiled" > "$1"; cat "$1"; v=$(sed -n "s/.*compiled \([0-9.]*\), running \([0-9.]*\).*/\1 \2/p" "$1"); set -- $v; [ -n "${1:-}" ] && [ "$1" = "${2:-}" ]' sh "$LOG/runtime-sdl-version.txt"
+cat "$LOG/runtime-sdl-version.txt" >> "$SUMMARY" 2>/dev/null
+
 # ---- portable layer: UTF-8 paths, path confinement, file replacement -------
 section "platform layer"
 step test-platform 120 ./build/test_platform
@@ -117,9 +126,9 @@ for c in $(mkvar GUI_F2_CASES); do step "cases/gui-f2-$c" 300 ./build/test_gui_f
 for c in $(mkvar GUI_B2C_CASES); do step "cases/gui4b2c-$c" 300 ./build/test_gui4b2c .. "$c"; done
 step suite/test-widget-gallery 900 make --no-print-directory test-widget-gallery
 step suite/test-gui-core 900 make --no-print-directory test-gui-core
-step suite/test-gui3 900 make --no-print-directory test-gui3
-step suite/test-gui4 900 make --no-print-directory test-gui4
-step suite/test-gui4-scroll 900 make --no-print-directory test-gui4-scroll
+step suite/test-gui3 900 env GV_TEST_KEEP="$LOG/keep/test-gui3" sh -x tests/test_gui3.sh   # traced; outputs kept on failure
+step suite/test-gui4 900 env GV_TEST_KEEP="$LOG/keep/test-gui4" sh -x tests/test_gui4.sh   # traced; outputs kept on failure
+step suite/test-gui4-scroll 900 env GV_TEST_KEEP="$LOG/keep/test-gui4-scroll" sh -x tests/test_gui4_scroll.sh   # traced; outputs kept on failure
 step suite/test-wg-runner 900 make --no-print-directory test-wg-runner
 step suite/test-vg-runner 900 make --no-print-directory test-vg-runner
 
@@ -145,21 +154,11 @@ case_step inst3-1m test_gui_p2_1m inst3-lifecycle
 case_step c1-4m test_gui_p2_4m c1-accept
 case_step c1-1m test_gui_p2_1m c1-accept
 
-# ---- a non-ASCII repository root (UTF-8 path end to end) ---------------------
-# The application root passed on the command line contains non-ASCII
-# characters; the membership application loads, saves twice and reloads its
-# data under it.
+# ---- a non-ASCII application root (UTF-8 path end to end) -------------------
+# tests/test_utf8_root.sh: membership load, save (replace), reload, delete and
+# PNG/JPEG images under glon-ü-路径-root
 section "non-ASCII root path"
-T=${RUNNER_TEMP:-/tmp}
-command -v cygpath > /dev/null && T=$(cygpath -u "$T")
-U="$T/glon-ü-路径-root"
-mkdir -p "$U"
-( cd .. && git ls-files -z -- view/glon view/data glon lib '*.glon' | tar --null -T - -cf - ) | tar -xf - -C "$U"
-mkdir -p "$U/view/build/intent6"   # (the harness mkdir is ANSI on Windows)
-ls -R "$U" > "$LOG/utf8-root-tree.txt" 2>&1
-for c in intent6-load intent6-new-edit intent6-reload; do
-    step "cases/utf8root-members-4m-$c" 600 ./build/test_gui_p2_4m "$U" "$c"
-done
+step suite/test-utf8-root 900 make --no-print-directory test-utf8-root
 
 # ---- screenshots (dummy driver framebuffer; Windows fonts) ---------------------
 section "screenshots"
@@ -174,6 +173,15 @@ for c in intent-demo intent4-layout-demo intent5-look intent5-gallery source; do
     step "shot/p2-$c" 300 ./build/test_gui_p2 .. "$c" "$S"
 done
 ls -l "$S" > "$LOG/shots-list.txt" 2>&1
+
+# ---- multi-window diagnosis: the window/event trace of win3-windows ------------
+# (GV_TRACE_WINDOW: SDL window events, presses, focus; stderr survives a crash)
+if grep -qE 'cases/win3-(1m|4m)-win3-windows +exit +[1-9]' "$SUMMARY"; then
+    section "win3-windows trace (diagnostic, not counted)"
+    mkdir -p "$LOG/diag"
+    timeout 300 env GV_TRACE_WINDOW=1 ./build/test_gui_p2_1m .. win3-windows > "$LOG/diag/win3-1m-trace.txt" 2>&1
+    echo "win3-windows trace: exit $?, $(wc -l < "$LOG/diag/win3-1m-trace.txt") lines in diag/win3-1m-trace.txt" | tee -a "$SUMMARY"
+fi
 
 # ---- crash diagnosis: backtraces for crashing cases (gdb, when installed) ----
 # A crash loses the process's buffered output, so the case log is empty;

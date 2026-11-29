@@ -9,7 +9,9 @@ if [ ! -x "$shot" ]; then
 fi
 
 tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
+# GV-PORT-1 Phase 3: a failing check is named (run with sh -x for the
+# command) and, with GV_TEST_KEEP=DIR, the outputs are kept for inspection
+trap 'st=$?; if [ "$st" -ne 0 ]; then echo "$0: a check failed (exit $st)" >&2; if [ -n "${GV_TEST_KEEP:-}" ]; then mkdir -p "$GV_TEST_KEEP" && cp -R "$tmp"/. "$GV_TEST_KEEP"/; fi; fi; rm -rf "$tmp"' EXIT
 
 run() {
     name=$1; shift
