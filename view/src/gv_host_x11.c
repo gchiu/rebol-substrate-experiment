@@ -16,6 +16,9 @@
  * click).  Xlib is opened at run time (dlopen): no link dependency, and a
  * build without X11 simply cannot create one (create answers why). */
 
+#include "gv_config.h"
+#if GV_HAVE_X11      /* GV-PORT-1: optional (gv_config.h); nothing below otherwise */
+
 #include "gv_host.h"
 
 #include <dlfcn.h>
@@ -277,3 +280,13 @@ const gv_host_provider gv_host_x11_provider = {
     GV_HOST_ABI, "x11-edit", gv_x11edit_create, gv_x11edit_place, gv_x11edit_focus, gv_x11edit_command,
     gv_x11edit_pump, gv_x11edit_destroy
 };
+
+#else
+/* GV_HAVE_X11 0: x11-edit is not built and not registered (gv_host.c);
+ * its test helper answers "no such component" */
+#include "gv_host.h"
+int gv_host_x11_query(void *inst, int *outer_mapped, gv_rect *outer, gv_rect *inner, int *clicks, char *text, int cap) {
+    (void)inst; (void)outer_mapped; (void)outer; (void)inner; (void)clicks; (void)text; (void)cap;
+    return -1;
+}
+#endif

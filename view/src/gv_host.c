@@ -7,6 +7,7 @@
  * (gv_host_x11.c). */
 
 #include "gv_host.h"
+#include "gv_config.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,16 +19,27 @@ static int gv_nproviders;
 static int gv_alive, gv_created, gv_destroyed;
 
 extern const gv_host_provider gv_host_mock_provider;
+#if GV_HAVE_X11
 extern const gv_host_provider gv_host_x11_provider;
+#endif
+#if GV_HAVE_WEBKIT
 extern const gv_host_provider gv_host_webkit_provider;
+#endif
 
 static void gv_host_builtins(void) {
     static int done;
     if (done) return;
     done = 1;
     gv_host_register(&gv_host_mock_provider);
+    /* GV-PORT-1: optional, platform-specific providers (gv_config.h).  A
+     * kind that was not built is simply not registered: asking for it
+     * gives the host's "failed" event, "no provider of kind ...". */
+#if GV_HAVE_X11
     gv_host_register(&gv_host_x11_provider);
+#endif
+#if GV_HAVE_WEBKIT
     gv_host_register(&gv_host_webkit_provider);     /* FOREIGN-2 */
+#endif
 }
 
 int gv_host_register(const gv_host_provider *p) {

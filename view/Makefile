@@ -11,7 +11,23 @@ CAIRO_LIBS   := $(shell $(PKG_CONFIG) --libs cairo libjpeg)
 PANGO_CFLAGS := $(shell $(PKG_CONFIG) --cflags pangocairo)
 PANGO_LIBS   := $(shell $(PKG_CONFIG) --libs pangocairo)
 
-BUILD := build
+# GV-PORT-1: optional, platform-specific components (include/gv_config.h).
+#   GV_X11=0|1     x11-edit provider (FOREIGN-1), X11 native parent, WSLg
+#                  window diagnostics; needs the X11 headers
+#   GV_WEBKIT=0|1  WebKitGTK browser provider (FOREIGN-2); needs GV_X11
+# Unset: the platform default (on for Linux, off for Windows and macOS) and
+# the usual build/ directory.  Set: passed to the compiler, and the build
+# goes to its own directory (build-x11<X>-wk<W>) so objects never mix.
+GV_X11 ?=
+GV_WEBKIT ?=
+ifneq ($(GV_X11),)
+CPPFLAGS += -DGV_HAVE_X11=$(GV_X11)
+endif
+ifneq ($(GV_WEBKIT),)
+CPPFLAGS += -DGV_HAVE_WEBKIT=$(GV_WEBKIT)
+endif
+
+BUILD := build$(if $(GV_X11)$(GV_WEBKIT),-x11$(or $(GV_X11),d)-wk$(or $(GV_WEBKIT),d))
 # GLON-MEM-3 (A): the generated runtime dependency lists (see "runtime
 # dependencies" below); included here, before any rule that uses them
 GV_CORE_DEPS_MK := $(BUILD)/gv-core-deps.mk
@@ -31,7 +47,7 @@ $(EVIDENCE):
 $(BUILD)/gv_backend_headless.o: src/gv_backend_headless.c include/gv_backend.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
-$(BUILD)/gv_backend_sdl.o: src/gv_backend_sdl.c include/gv_backend.h | $(BUILD)
+$(BUILD)/gv_backend_sdl.o: src/gv_backend_sdl.c include/gv_backend.h include/gv_config.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) -c $< -o $@
 
 $(BUILD)/gv_native_win32.o: src/gv_native_win32.c include/gv_backend.h | $(BUILD)
@@ -368,7 +384,7 @@ members-scale-1000: $(BUILD)/test_gui_p2_4m
 	GV_MB_REPORT_SETUP=1 GV_MEMBERS_SOURCE=view/build/members-1000.tsv ./$(BUILD)/test_gui_p2_4m .. intent6-scale
 
 # INTENT-1: the declarative dialect (glon/intent.glon) through the same runner
-INTENT_CASES = intent-parse intent-directions intent-unequal intent-alias intent-nested intent-edit intent-escape intent-lifecycle intent-resize intent-demo intent-stretch intent-demo-resize intent-demo-native intent-handlers intent-foreign intent-foreign-tab intent-browser-mock webkit-address intent3-styles intent3-commands intent3-follow intent3-forms intent3-errors intent4-check intent4-tabs intent4-table intent4-demo-disabled intent4-edit intent4-forms-demo intent4-select intent4-select-demo intent4-layout intent4-fill intent4-state intent4-layout-demo theme-contrast intent5-theme intent5-look intent5-image intent5-gallery intent-members-handlers intent-members-forms intent-members-validate
+INTENT_CASES = intent-parse intent-directions intent-unequal intent-alias intent-nested intent-edit intent-escape intent-lifecycle intent-resize intent-demo intent-stretch intent-demo-resize intent-demo-native intent-handlers intent-foreign intent-components-optional intent-foreign-tab intent-browser-mock webkit-address intent3-styles intent3-commands intent3-follow intent3-forms intent3-errors intent4-check intent4-tabs intent4-table intent4-demo-disabled intent4-edit intent4-forms-demo intent4-select intent4-select-demo intent4-layout intent4-fill intent4-state intent4-layout-demo theme-contrast intent5-theme intent5-look intent5-image intent5-gallery intent-members-handlers intent-members-forms intent-members-validate
 test-intent: $(BUILD)/test_gui_p2
 	@set -e; for c in $(INTENT_CASES); do ./$(BUILD)/test_gui_p2 .. $$c; done
 # FOREIGN-1 on a real X11 display: the x11-edit component, no input sent

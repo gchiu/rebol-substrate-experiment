@@ -1,7 +1,13 @@
 #include "gv_backend.h"
+#include "gv_config.h"
 
 #include <SDL.h>
+#if defined(_WIN32) || GV_HAVE_X11
+/* GV-PORT-1: window-system info only where it is used (the Win32 HWND or the
+ * X11 window as a hosted component's parent, the X11 window report).  On an
+ * X11-enabled SDL this header pulls in Xlib itself. */
 #include <SDL_syswm.h>
+#endif
 #include <cairo.h>
 #include <pango/pango.h>
 #include <pango/pangocairo.h>
@@ -10,11 +16,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#if GV_HAVE_X11      /* GV-PORT-1: the X11 window report, WSLg detection, X11 native parent */
 #include <dlfcn.h>
 #include <unistd.h>
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
 #include <X11/Xatom.h>
+#endif
 #include <errno.h>
 #include <setjmp.h>
 #include <jpeglib.h>
@@ -465,6 +473,9 @@ static const char *gv_sdl_window_event_name(int e) {
 /* the X11 side: size hints and allowed actions ("" when not X11) */
 static void gv_sdl_x11_report(SDL_Window *win, char *out, int cap) {
     out[0] = 0;
+#if !GV_HAVE_X11
+    (void)win; (void)cap;          /* GV-PORT-1: not an X11 build */
+#else
     SDL_SysWMinfo info;
     SDL_VERSION(&info.version);
     if (!SDL_GetWindowWMInfo(win, &info) || info.subsystem != SDL_SYSWM_X11) return;
@@ -507,6 +518,7 @@ static void gv_sdl_x11_report(SDL_Window *win, char *out, int cap) {
     } else {
         n += snprintf(out + n, (size_t)(cap - n), "; allowed actions: none set (yet)");
     }
+#endif
 }
 /* one line about the window: driver, flags, sizes, X11 hints, capture */
 int gv_backend_sdl_window_report(gv_backend *b, char *out, int cap) {
@@ -550,8 +562,12 @@ static void gv_sdl_trace(gv_backend *b, const char *when) {
 static int gv_sdl_is_wslg(void) {
     const char *a = getenv("GV_ASSUME_WSLG");
     if (a) return a[0] == '1';
+#if GV_HAVE_X11
     return !strcmp(SDL_GetCurrentVideoDriver(), "x11") &&
            (getenv("WSL_DISTRO_NAME") || access("/mnt/wslg", F_OK) == 0);
+#else
+    return 0;                       /* GV-PORT-1: WSLg is an X11 platform */
+#endif
 }
 static int gv_sdl_edge_policy(gv_sdl *x) {
     gv_sdl_wslg_default = gv_sdl_is_wslg();
@@ -1210,13 +1226,15 @@ static void *gv_sdl_native_handle(gv_backend *b) {
     if (SDL_GetWindowWMInfo(x->window, &info)) {
         return (void *)info.info.win.window;
     }
-#else
+#elif GV_HAVE_X11
     /* FOREIGN-1: on X11 the window's id, as the parent of hosted native
      * surfaces (gv_host.h); NULL under other drivers (dummy, Wayland) */
     SDL_SysWMinfo info;
     SDL_VERSION(&info.version);
     if (x->window && SDL_GetWindowWMInfo(x->window, &info) && info.subsystem == SDL_SYSWM_X11)
         return (void *)(uintptr_t)info.info.x11.window;
+#else
+    (void)x;                         /* GV-PORT-1: no native parent on this build (macOS) */
 #endif
     return NULL;
 }

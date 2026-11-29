@@ -26,6 +26,9 @@
  * GtkPlug does not exist).  GTK 4 (WebKitGTK 6.0) removed GtkPlug: this
  * hosting model needs GTK 3. */
 
+#include "gv_config.h"
+#if GV_HAVE_WEBKIT   /* GV-PORT-1: optional (gv_config.h); nothing below otherwise */
+
 #include "gv_host.h"
 
 #include <dlfcn.h>
@@ -504,3 +507,15 @@ int gv_host_webkit_query(void *inst, gv_host_webkit_state *q) {
 const gv_host_provider gv_host_webkit_provider = {
     GV_HOST_ABI, "webkit-view", gv_wk_create, gv_wk_place, gv_wk_focus, gv_wk_command, gv_wk_pump, gv_wk_destroy
 };
+
+#else
+/* GV_HAVE_WEBKIT 0: webkit-view is not built and not registered (gv_host.c);
+ * its diagnostics and address rule answer "not available" */
+#include "gv_host.h"
+int gv_host_webkit_query(void *inst, gv_host_webkit_state *q) { (void)inst; (void)q; return -1; }
+int gv_host_webkit_resolve(const char *arg, char *out, int cap) {
+    (void)arg;
+    if (out && cap > 0) out[0] = 0;
+    return -1;
+}
+#endif

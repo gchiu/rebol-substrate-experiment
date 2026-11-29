@@ -2902,6 +2902,39 @@ static int mock_state(gv_host_mock_state *st) {
 static int host_pump(void) { int n = gv_glon_host_pump(h); return n < 0 ? -1 : render(); }
 static int same_rect(gv_rect a, gv_rect b) { return a.x == b.x && a.y == b.y && a.w == b.w && a.h == b.h; }
 
+/* components-optional (GV-PORT-1): the provider registry holds exactly the
+ * components this build has (gv_config.h).  In a build without x11-edit /
+ * webkit-view (Windows, macOS, or Linux with GV_X11=0 / GV_WEBKIT=0) the
+ * layouts that ask for them show the host's ordinary failure placeholder,
+ * naming the missing kind, and the rest of View keeps working.  In an X11
+ * build the real kinds are registered; their layouts are not shown here
+ * (the dummy driver has no X display: intent-foreign-x11 and
+ * intent-browser-x11 cover them on a real one). */
+#include "gv_config.h"
+static void case_intent_components_optional(void) {
+    CHECK(gv_host_find("mock") != NULL);
+    CHECK((gv_host_find("x11-edit") != NULL) == (GV_HAVE_X11 != 0));
+    CHECK((gv_host_find("webkit-view") != NULL) == (GV_HAVE_WEBKIT != 0));
+    gv_rect b4, af;
+#if !GV_HAVE_X11
+    CHECK(ishow("test/foreign-x11") == 0 && host_pump() == 0);
+    CHECK(gv_glon_host_component(h, (int)fgid("foreign")) == NULL);
+    CHECK(text_node("unavailable: no provider of kind x11-edit") != 0);
+    CHECK(inamed_box("before", &b4) == 0 && inamed_box("after", &af) == 0 && b4.y < af.y);
+#endif
+#if !GV_HAVE_WEBKIT
+    CHECK(ishow("test/browser-x11") == 0 && host_pump() == 0);
+    CHECK(gv_glon_host_component(h, (int)fgid("browser")) == NULL);
+    CHECK(text_node("unavailable: no provider of kind webkit-view") != 0);
+    CHECK(inamed_box("address", &b4) == 0 && inamed_box("after", &af) == 0);
+#endif
+    /* the portable mock component still works after them */
+    CHECK(ishow("test/foreign") == 0 && host_pump() == 0 && gv_glon_host_component(h, (int)fgid("foreign")) != NULL);
+    CHECK(!gv_glon_host_error(h));
+    printf("intent-components-optional: x11-edit %s, webkit-view %s; absent kinds fail with the host placeholder, the rest works\n",
+           GV_HAVE_X11 ? "built" : "not built", GV_HAVE_WEBKIT ? "built" : "not built");
+}
+
 /* intent-foreign (SDL dummy driver, mock component): place, clip,
  * visibility, focus in and out, input reported to handlers, values, failure
  * placeholder, stale events after destruction, repeated open / close */
@@ -3178,6 +3211,11 @@ static void case_intent_browser_mock(void) {
  * every relative address with "buffer overflow detected" -- fails here on
  * the first relative address */
 static void case_webkit_address(void) {
+#if !GV_HAVE_WEBKIT
+    /* GV-PORT-1: the address rule belongs to webkit-view, not built here */
+    printf("webkit-address: skipped (webkit-view not built)\n");
+    return;
+#endif
     char u[4200], cwd[4096], want[8300];
     CHECK(getcwd(cwd, sizeof cwd) != NULL);
     /* relative, existing (the demo's own page): resolved to an absolute file URI */
@@ -3237,8 +3275,15 @@ static void case_intent3_styles(void) {
     /* a field's text from a word's value */
     igs(a, sizeof a, "face/value form/field form/current 'address"); CHECK(!strcmp(a, "home-page"));
     /* the built-in webview is host "webkit-view": on the dummy driver that
-     * provider refuses (no X11 window), and says so as its failed event */
-    igs(a, sizeof a, "test/i3-last"); CHECK(strstr(a, "failed:") == a && strstr(a, "X11"));
+     * provider refuses (no X11 window), and says so as its failed event.
+     * GV-PORT-1: a build without webkit-view (GV_HAVE_WEBKIT 0) has no such
+     * provider, and the failed event says that instead */
+    igs(a, sizeof a, "test/i3-last");
+#if GV_HAVE_WEBKIT
+    CHECK(strstr(a, "failed:") == a && strstr(a, "X11"));
+#else
+    CHECK(strstr(a, "failed:") == a && strstr(a, "no provider of kind webkit-view"));
+#endif
     CHECK(ig("block-at intent/hface form/field form/current 'webkit 0") == 9);
     /* below: the labels after it stack under each other */
     gv_rect r1, r2;
@@ -7095,6 +7140,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(which, "intent-members-handlers")) case_intent_members_handlers();
     else if (!strcmp(which, "intent-handlers")) case_intent_handlers();
     else if (!strcmp(which, "intent-foreign")) case_intent_foreign();
+    else if (!strcmp(which, "intent-components-optional")) case_intent_components_optional();
     else if (!strcmp(which, "intent-foreign-tab")) case_intent_foreign_tab();
     else if (!strcmp(which, "intent-browser-mock")) case_intent_browser_mock();
     else if (!strcmp(which, "webkit-address")) case_webkit_address();
