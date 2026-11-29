@@ -204,7 +204,7 @@ gw/scan-eof: func [h success failure] [
 ]
 
 gw/scan-read: func [h success failure] [
-    io/read h 1024
+    io/read h 4096
         func [chunk] [
             either = 0 s/length chunk [
                 gw/scan-eof h :success :failure
