@@ -60,6 +60,8 @@ section "toolchain"
     make --version | head -1
     for p in sdl2 cairo pangocairo libjpeg; do printf '%-12s %s\n' "$p" "$(pkg-config --modversion $p 2>&1)"; done
     echo "sdl2 libs: $(pkg-config --libs sdl2)"
+    echo "sdl2 prefix: $(pkg-config --variable=prefix sdl2)"
+    echo "GV_SDL_DLL: ${GV_SDL_DLL:-none, MSYS2 package SDL2.dll}"
     echo "git HEAD:  $(git rev-parse HEAD)"
 } > "$LOG/toolchain.txt" 2>&1
 cat "$LOG/toolchain.txt"
@@ -75,6 +77,9 @@ for b in $BINS; do
     step "build/$b" 900 make --no-print-directory -C view -j"$JOBS" "build/$b"
 done
 make --no-print-directory -C view evidence > /dev/null 2>&1
+# a separately supplied SDL2.dll (the official build): next to the programs,
+# where Windows looks first
+if [ -n "${GV_SDL_DLL:-}" ]; then cp "$GV_SDL_DLL" view/build/ && echo "SDL2.dll copied from $GV_SDL_DLL" | tee -a "$SUMMARY"; fi
 ls -l view/build/*.exe > "$LOG/build-binaries.txt" 2>&1
 
 # the subsystem each binary was linked for (GUI apps: -mwindows = 2; tests: console = 3)

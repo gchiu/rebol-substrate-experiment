@@ -4,6 +4,15 @@ name: Glon View Windows (GV-PORT-1)
 # (MSYS2 UCRT64) and run its portable headless tests under SDL's dummy video
 # driver.  Windows only; it runs on the GV-PORT CI branches and on demand,
 # never as part of the five-platform native matrix.
+#
+# Two SDL builds, same source and toolchain:
+#   msys2-sdl2   MSYS2's mingw-w64-ucrt-x86_64-SDL2 package.  It reports
+#                2.32.7x, which no real SDL2 release has: sdl2-compat,
+#                the SDL2 API implemented on SDL3.
+#   sdl2-classic the official SDL2 2.32.10 MinGW build from libsdl.org
+#                (real SDL2), pinned by checksum.
+# Comparing the two separates Windows problems from SDL3-compatibility
+# problems.
 
 on:
   push:
@@ -20,9 +29,13 @@ concurrency:
 
 jobs:
   view-windows:
-    name: View windows-x86_64 (MSYS2 UCRT64, headless)
+    name: View windows-x86_64 ${{ matrix.sdl }} (MSYS2 UCRT64, headless)
     runs-on: windows-2025
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        sdl: [msys2-sdl2, sdl2-classic]
     defaults:
       run:
         shell: 'msys2 {0}'
@@ -32,7 +45,7 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Set up MSYS2 UCRT64 with SDL2, Cairo, Pango and libjpeg
+      - name: Set up MSYS2 UCRT64 with Cairo, Pango and libjpeg
         uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
@@ -45,11 +58,29 @@ jobs:
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-pkgconf
             mingw-w64-ucrt-x86_64-binutils
-            mingw-w64-ucrt-x86_64-SDL2
             mingw-w64-ucrt-x86_64-cairo
             mingw-w64-ucrt-x86_64-pango
             mingw-w64-ucrt-x86_64-libjpeg-turbo
             mingw-w64-ucrt-x86_64-python
+
+      - name: SDL2 from MSYS2 (sdl2-compat)
+        if: matrix.sdl == 'msys2-sdl2'
+        run: pacman -S --noconfirm --needed mingw-w64-ucrt-x86_64-SDL2
+
+      - name: SDL2 2.32.10 official MinGW build (real SDL2)
+        if: matrix.sdl == 'sdl2-classic'
+        run: |
+          set -e
+          d="$(cygpath -u "$RUNNER_TEMP")/sdl2-classic"
+          mkdir -p "$d"
+          curl -sSL -o "$d/sdl2.tgz" https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-devel-2.32.10-mingw.tar.gz
+          echo "83a5d74012311edc3c0d40ea6faecbe57ad692aa033fa5dc273cc937e3938ff2  $d/sdl2.tgz" | sha256sum -c
+          tar -xzf "$d/sdl2.tgz" -C "$d"
+          p="$d/SDL2-2.32.10/x86_64-w64-mingw32"
+          pm="$(cygpath -m "$p")"
+          sed -i "s|^prefix=.*|prefix=$pm|" "$p/lib/pkgconfig/sdl2.pc"
+          echo "PKG_CONFIG_PATH=$p/lib/pkgconfig" >> "$GITHUB_ENV"
+          echo "GV_SDL_DLL=$p/bin/SDL2.dll" >> "$GITHUB_ENV"
 
       - name: Prepare MSYS2 Python alias
         run: |
@@ -60,14 +91,14 @@ jobs:
 
       - name: Build and run the headless View suite
         env:
-          CI_LOG_DIR: ci-logs/view-windows
+          CI_LOG_DIR: ci-logs/view-windows-${{ matrix.sdl }}
         run: bash scripts/ci/view-windows.sh
 
       - name: Upload logs and screenshots
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: glon-view-windows-x86_64
-          path: ci-logs/view-windows/
+          name: glon-view-windows-x86_64-${{ matrix.sdl }}
+          path: ci-logs/view-windows-${{ matrix.sdl }}/
           if-no-files-found: warn
           retention-days: 14
