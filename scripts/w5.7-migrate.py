@@ -203,6 +203,34 @@ def validate_schema(conn):
         die("auth_invites.group_id missing")
 
 
+def bootstrap_admin(conn):
+    """Promote the earliest active user only when no administrator exists."""
+    admins = conn.execute("SELECT COUNT(*) FROM users WHERE role='admin'").fetchone()[0]
+    if admins:
+        meta_set(conn, "admin_migration", "existing")
+        log("administrator already established (%d admin); bootstrap is a no-op" % admins)
+        return "existing"
+    users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+    active = conn.execute("SELECT COUNT(*) FROM users WHERE status='active'").fetchone()[0]
+    row = conn.execute(
+        "SELECT id,username,created_at FROM users WHERE status='active' "
+        "ORDER BY id ASC LIMIT 1"
+    ).fetchone()
+    if row is None:
+        die("no active user available for the bootstrap administrator")
+    uid, username, created = row
+    if users < 1 or active < 1:
+        die("bootstrap verification failed: users=%d active=%d" % (users, active))
+    conn.execute("UPDATE users SET role='admin' WHERE id=? AND role <> 'admin'", (uid,))
+    meta_set(conn, "admin_migration", "bootstrap")
+    meta_set(conn, "admin_user", username)
+    meta_set(conn, "admin_bootstrapped_at", now_iso())
+    meta_set(conn, "admin_bootstrap_user_id", uid)
+    log("bootstrap administrator: %s (id %d, earliest active; users=%d active=%d)"
+        % (username, uid, users, active))
+    return "bootstrap"
+
+
 def apply_admin(conn, username, explicit):
     row = conn.execute(
         "SELECT id, role, status FROM users WHERE username=? COLLATE NOCASE", (username,)
@@ -233,7 +261,12 @@ def migrate(args):
         die("database not found: %s" % db)
     if not sqlite_ok(db):
         die("not a healthy SQLite database: %s" % db)
-    if bool(args.admin_user) != bool(args.approve_admin):
+    if args.bootstrap_admin:
+        if args.admin_user:
+            die("--bootstrap-admin and --admin-user are mutually exclusive")
+        if not args.approve_admin:
+            die("--bootstrap-admin requires --approve-admin")
+    elif bool(args.admin_user) != bool(args.approve_admin):
         die("--admin-user and --approve-admin must be used together")
 
     conn = sqlite3.connect(str(db), isolation_level=None)
@@ -244,6 +277,23 @@ def migrate(args):
         version = meta_get(conn, "schema_version")
         if version == SCHEMA_VERSION:
             validate_schema(conn)
+            if args.bootstrap_admin:
+                admins = conn.execute("SELECT COUNT(*) FROM users WHERE role='admin'").fetchone()[0]
+                if admins:
+                    log("already at %s; administrator exists (%d); bootstrap no-op"
+                        % (SCHEMA_VERSION, admins))
+                    return 0
+                bak = backup_db(db, default_backup(db))
+                log("backup before bootstrap: %s" % bak)
+                conn.execute("BEGIN IMMEDIATE")
+                try:
+                    state = bootstrap_admin(conn)
+                    conn.execute("COMMIT")
+                except BaseException:
+                    conn.execute("ROLLBACK")
+                    raise
+                log("bootstrap state: %s" % state)
+                return 0
             if args.admin_user:
                 bak = backup_db(db, default_backup(db))
                 log("backup before admin migration: %s" % bak)
@@ -341,7 +391,9 @@ def migrate(args):
                 )
                 mapped += cur.rowcount if cur.rowcount > 0 else 0
 
-            if args.admin_user:
+            if args.bootstrap_admin:
+                admin_state = bootstrap_admin(conn)
+            elif args.admin_user:
                 admin_state = apply_admin(conn, args.admin_user, True)
             else:
                 admins = conn.execute("SELECT COUNT(*) FROM users WHERE role='admin'").fetchone()[0]
@@ -432,9 +484,14 @@ def check(args):
         if table_exists(conn, "media_groups"):
             log("media_groups: %d" % conn.execute("SELECT COUNT(*) FROM media_groups").fetchone()[0])
         if table_exists(conn, "users"):
-            log("users: %d, admins: %d" % (
-                conn.execute("SELECT COUNT(*) FROM users").fetchone()[0],
-                conn.execute("SELECT COUNT(*) FROM users WHERE role='admin'").fetchone()[0]))
+            n = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+            a = conn.execute("SELECT COUNT(*) FROM users WHERE role='admin'").fetchone()[0]
+            log("users: %d, admins: %d" % (n, a))
+            if a == 0 and n:
+                cand = conn.execute(
+                    "SELECT id,username FROM users WHERE status='active' ORDER BY id ASC LIMIT 1"
+                ).fetchone()
+                log("bootstrap candidate: %r" % (cand,))
         if table_exists(conn, "meta"):
             for k, v in conn.execute("SELECT key,value FROM meta ORDER BY key"):
                 log("  meta[%s] = %s" % (k, v))
@@ -451,18 +508,25 @@ def main(argv=None):
     p.add_argument("--messages", help="messages.ndjson path (default: <io-root>/messages.ndjson)")
     p.add_argument("--backup", help="backup path (default: beside users.db with .w5.7a-backup-<timestamp>)")
     p.add_argument("--admin-user", help="existing active user to promote, with --approve-admin")
+    p.add_argument("--bootstrap-admin", action="store_true",
+                   help="promote the earliest active user when no administrator exists (with --approve-admin)")
     p.add_argument("--approve-admin", action="store_true", help="explicit operator approval for the admin migration")
     p.add_argument("--rollback", nargs="?", const="__newest__", help="restore a backup (newest if no path)")
     p.add_argument("--check", action="store_true", help="report schema/data state without changing anything")
     args = p.parse_args(argv)
 
     if args.rollback is not None:
-        if args.admin_user or args.approve_admin:
+        if args.admin_user or args.approve_admin or args.bootstrap_admin:
             die("--rollback cannot be combined with admin migration flags")
         return rollback(args)
     if args.check:
         return check(args)
-    if bool(args.admin_user) != bool(args.approve_admin):
+    if args.bootstrap_admin:
+        if args.admin_user:
+            die("--bootstrap-admin and --admin-user are mutually exclusive")
+        if not args.approve_admin:
+            die("--bootstrap-admin requires --approve-admin")
+    elif bool(args.admin_user) != bool(args.approve_admin):
         die("--admin-user and --approve-admin must be used together")
     return migrate(args)
 

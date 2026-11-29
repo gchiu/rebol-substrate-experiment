@@ -14,6 +14,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -194,6 +195,134 @@ def test_admin(tmp):
     expect("failed admin migration rolls back schema", "groups" not in tables and meta.get("schema_version") is None)
 
 
+def test_bootstrap(tmp):
+    io = make_io(tmp, "bootstrap")
+    p = run(io, "--bootstrap-admin", "--approve-admin")
+    expect("bootstrap admin succeeds", p.returncode == 0, (p.stdout + p.stderr)[-400:])
+    conn = sqlite3.connect(str(io / "users.db"))
+    roles = dict(conn.execute("SELECT username,role FROM users"))
+    meta = dict(conn.execute("SELECT key,value FROM meta").fetchall())
+    conn.close()
+    expect("bootstrap promotes earliest active user", roles.get("alice") == "admin" and roles.get("bob") == "user", repr(roles))
+    expect("bootstrap recorded in meta", meta.get("admin_migration") == "bootstrap" and meta.get("admin_user") == "alice", repr(meta))
+    p2 = run(io, "--bootstrap-admin", "--approve-admin")
+    expect("repeated bootstrap is a no-op", p2.returncode == 0 and "no-op" in p2.stdout, p2.stdout[-300:])
+
+    io2 = make_io(tmp, "bootstrap-existing")
+    conn = sqlite3.connect(str(io2 / "users.db")); conn.execute("UPDATE users SET role='admin' WHERE username='bob'"); conn.commit(); conn.close()
+    p3 = run(io2, "--bootstrap-admin", "--approve-admin")
+    conn = sqlite3.connect(str(io2 / "users.db")); roles = dict(conn.execute("SELECT username,role FROM users")); conn.close()
+    expect("bootstrap preserves an existing admin", p3.returncode == 0 and roles.get("bob") == "admin" and roles.get("alice") == "user", repr(roles))
+
+    io3 = make_io(tmp, "bootstrap-disabled")
+    conn = sqlite3.connect(str(io3 / "users.db")); conn.execute("UPDATE users SET status='disabled' WHERE username='alice'"); conn.commit(); conn.close()
+    p4 = run(io3, "--bootstrap-admin", "--approve-admin")
+    conn = sqlite3.connect(str(io3 / "users.db")); roles = dict(conn.execute("SELECT username,role FROM users")); conn.close()
+    expect("bootstrap skips disabled users", p4.returncode == 0 and roles.get("bob") == "admin" and roles.get("alice") == "user", repr(roles))
+
+    io4 = make_io(tmp, "bootstrap-none")
+    conn = sqlite3.connect(str(io4 / "users.db")); conn.execute("UPDATE users SET status='disabled'"); conn.commit(); conn.close()
+    p5 = run(io4, "--bootstrap-admin", "--approve-admin")
+    expect("bootstrap rejects no active user", p5.returncode != 0, p5.stdout)
+    tables, _, meta, _ = schema(io4 / "users.db")
+    expect("failed bootstrap rolls back schema", "groups" not in tables)
+
+    io5 = make_io(tmp, "bootstrap-gate")
+    before = sha(io5 / "users.db")
+    p6 = run(io5, "--bootstrap-admin")
+    expect("bootstrap requires approval", p6.returncode != 0)
+    expect("unapproved bootstrap leaves db unchanged", sha(io5 / "users.db") == before)
+
+
+def start_app(io):
+    s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
+    app = io.parent / ("server-%d.glon" % port)
+    app.write_text(APP.read_text().replace("gw/port: 8443", "gw/port: %d" % port))
+    log = open(io.parent / ("app-%d.log" % port), "a+")
+    proc = subprocess.Popen(
+        [str(GLON), "--http-tasks", "--http-threads", "3", "--http-bind", "127.0.0.1",
+         "--http-cert", str(CERT), "--io-root", str(io), "--allow-file-read",
+         "--allow-file-write", "--http-timeout-ms", "30000", "--http-max-body", "4096"] +
+        LIBS + [str(app)], cwd=str(ROOT), stdout=log, stderr=subprocess.STDOUT,
+        text=True, start_new_session=True)
+    ctx = ssl._create_unverified_context()
+    end = time.time() + 20
+    while time.time() < end:
+        try:
+            c = http.client.HTTPSConnection("127.0.0.1", port, context=ctx, timeout=2)
+            c.request("GET", "/api/auth/session"); r = c.getresponse(); r.read(); c.close()
+            if r.status == 200:
+                return proc, port, log
+        except OSError:
+            time.sleep(0.05)
+    return proc, port, log
+
+
+def register(port, name):
+    ctx = ssl._create_unverified_context()
+    c = http.client.HTTPSConnection("127.0.0.1", port, context=ctx, timeout=30)
+    try:
+        c.request("POST", "/api/auth/register",
+                  json.dumps({"username": name, "password": "password123", "display_name": name}),
+                  {"Content-Type": "application/json"})
+        r = c.getresponse(); body = r.read()
+        return r.status, json.loads(body) if body else None
+    finally:
+        c.close()
+
+
+def stop_app(proc, log):
+    try:
+        os.killpg(proc.pid, signal.SIGKILL); proc.wait(timeout=5)
+    except Exception:
+        pass
+    log.close()
+
+
+def test_first_admin(tmp):
+    if not GLON.is_file() or not CERT.is_file():
+        print("SKIP: first-admin test needs a built glon and certificate")
+        return
+    io = tmp / "fresh-admin"; (io / "web").mkdir(parents=True)
+    shutil.copyfile(WEB, io / "web" / "index.html")
+    proc, port, log = start_app(io)
+    try:
+        st1, u1 = register(port, "alice")
+        st2, u2 = register(port, "bob")
+        expect("first fresh registration is admin", st1 == 201 and u1["role"] == "admin", repr((st1, u1)))
+        expect("second fresh registration is user", st2 == 201 and u2["role"] == "user", repr((st2, u2)))
+    finally:
+        stop_app(proc, log)
+
+    io2 = tmp / "concurrent-admin"; (io2 / "web").mkdir(parents=True)
+    shutil.copyfile(WEB, io2 / "web" / "index.html")
+    proc, port, log = start_app(io2)
+    results = []
+    lock = threading.Lock()
+    barrier = threading.Barrier(2)
+    def worker(name):
+        barrier.wait()
+        for _ in range(20):
+            try:
+                st, body = register(port, name)
+                if st == 503:
+                    time.sleep(0.05); continue
+                with lock: results.append((name, st, body))
+                return
+            except Exception as e:
+                with lock: results.append((name, 0, repr(e)))
+                return
+    ts = [threading.Thread(target=worker, args=(n,)) for n in ("cc1", "cc2")]
+    for t in ts: t.start()
+    for t in ts: t.join()
+    try:
+        roles = [r[2]["role"] for r in results if r[1] == 201 and r[2]]
+        expect("concurrent first registrations both succeed", len(roles) == 2, repr(results))
+        expect("exactly one concurrent first user is admin", roles.count("admin") == 1 and roles.count("user") == 1, repr(roles))
+    finally:
+        stop_app(proc, log)
+
+
 def test_rollback(tmp):
     io = make_io(tmp, "rollback")
     before = rows(io / "users.db")
@@ -268,6 +397,8 @@ def main():
     try:
         test_migrate(tmp)
         test_admin(tmp)
+        test_bootstrap(tmp)
+        test_first_admin(tmp)
         test_rollback(tmp)
         app_smoke(tmp)
     finally:

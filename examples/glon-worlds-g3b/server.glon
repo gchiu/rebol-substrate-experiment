@@ -604,44 +604,7 @@ gw/auth-register-start: func [request u p d] [
             sec/scrypt p salt 16384 8 1 32
                 func [hash-raw] [
                     hash-hex: gw/auth-hex hash-raw
-                    sqlite/prepare gw/users-db
-                        "INSERT INTO users(username,display_name,role,status,created_at) VALUES (?,?,'user','active','2026-01-01T00:00:00+00:00') RETURNING id,username,display_name,role,status,created_at"
-                        func [ins] [
-                            sqlite/bind-text ins 1 u func [b1] [
-                                sqlite/bind-text ins 2 d func [b2] [
-                                    sqlite/step ins
-                                        func [row] [
-                                            either = row none [
-                                                sqlite/finalize ins func [x] [ gw/auth-error request 409 "duplicate username" ] func [e] [ gw/auth-error request 409 "duplicate username" ]
-                                            ] [
-                                                uid: block-at row 0
-                                                body: json/encode gw/auth-user-value row
-                                                sqlite/finalize ins
-                                                    func [x] [
-                                                        sqlite/prepare gw/users-db "INSERT OR REPLACE INTO user_passwords(user_id,algo,salt,hash,n,r,p) VALUES (?,'scrypt',?,?,16384,8,1)"
-                                                            func [st] [
-                                                                sqlite/bind-int st 1 uid func [b3] [
-                                                                    sqlite/bind-text st 2 salt func [b4] [
-                                                                        sqlite/bind-text st 3 hash-hex func [b5] [
-                                                                            sqlite/step st
-                                                                                func [r] [
-                                                                                    sqlite/finalize st
-                                                                                        func [y] [ gw/auth-ok request 201 body ]
-                                                                                        func [e] [ gw/auth-error request 500 "password store failed" ]
-                                                                                ]
-                                                                                func [e] [ gw/auth-error request 500 "password store failed" ]
-                                                                        ] func [e] [ gw/auth-error request 500 "bind failed" ]
-                                                                    ] func [e] [ gw/auth-error request 500 "bind failed" ]
-                                                                ] func [e] [ gw/auth-error request 500 "bind failed" ]
-                                                            ] func [e] [ gw/auth-error request 500 "prepare failed" ]
-                                                    ]
-                                                    func [e] [ gw/auth-error request 500 "finalize failed" ]
-                                            ]
-                                        ]
-                                        func [e] [ gw/auth-error request 409 "duplicate username" ]
-                                ] func [e] [ gw/auth-error request 500 "bind failed" ]
-                            ] func [e] [ gw/auth-error request 500 "bind failed" ]
-                        ] func [e] [ gw/auth-error request 500 "prepare failed" ]
+                    gw/auth-tx-begin request u d none salt hash-hex
                 ] func [e] [ gw/auth-error request 500 "password hashing failed" ]
         ] func [e] [ gw/auth-error request 500 "random failed" ]
     ]
@@ -657,6 +620,9 @@ gw/auth-tx-commit: func [request body] [
         func [e] [ gw/auth-tx-fail request 500 "registration commit failed" ]
 ]
 gw/auth-tx-invite: func [request body code-hash uid] [
+    either = code-hash none [
+        gw/auth-tx-commit request body
+    ] [
     sqlite/prepare gw/users-db "UPDATE auth_invites SET used_at = strftime('%s','now'), used_by = ? WHERE code_hash = ? AND used_at IS NULL AND expires_at > strftime('%s','now') RETURNING id"
         func [st] [
             sqlite/bind-int st 1 uid func [b1] [
@@ -677,6 +643,7 @@ gw/auth-tx-invite: func [request body code-hash uid] [
                 ] func [e] [ gw/auth-tx-fail request 500 "bind failed" ]
             ] func [e] [ gw/auth-tx-fail request 500 "bind failed" ]
         ] func [e] [ gw/auth-tx-fail request 500 "prepare failed" ]
+    ]
 ]
 gw/auth-tx-password: func [request uid body code-hash salt hash-hex] [
     sqlite/prepare gw/users-db "INSERT OR REPLACE INTO user_passwords(user_id,algo,salt,hash,n,r,p) VALUES (?,'scrypt',?,?,16384,8,1)"
@@ -697,7 +664,7 @@ gw/auth-tx-password: func [request uid body code-hash salt hash-hex] [
         ] func [e] [ gw/auth-tx-fail request 500 "prepare failed" ]
 ]
 gw/auth-tx-user: func [request u d code-hash salt hash-hex] [
-    sqlite/prepare gw/users-db "INSERT INTO users(username,display_name,role,status,created_at) VALUES (?,?,'user','active','2026-01-01T00:00:00+00:00') RETURNING id,username,display_name,role,status,created_at"
+    sqlite/prepare gw/users-db "INSERT INTO users(username,display_name,role,status,created_at) VALUES (?,?,CASE WHEN (SELECT COUNT(*) FROM users)=0 THEN 'admin' ELSE 'user' END,'active','2026-01-01T00:00:00+00:00') RETURNING id,username,display_name,role,status,created_at"
         func [ins] [
             sqlite/bind-text ins 1 u func [b1] [
                 sqlite/bind-text ins 2 d func [b2] [
