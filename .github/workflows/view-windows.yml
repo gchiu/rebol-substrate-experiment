@@ -1,0 +1,73 @@
+name: Glon View Windows (GV-PORT-1)
+
+# GV-PORT-1 Phase 3: build Glon View with the real MinGW-w64 toolchain
+# (MSYS2 UCRT64) and run its portable headless tests under SDL's dummy video
+# driver.  Windows only; it runs on the GV-PORT CI branches and on demand,
+# never as part of the five-platform native matrix.
+
+on:
+  push:
+    branches:
+      - 'ci/gv-port-*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: view-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  view-windows:
+    name: View windows-x86_64 (MSYS2 UCRT64, headless)
+    runs-on: windows-2025
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: 'msys2 {0}'
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Set up MSYS2 UCRT64 with SDL2, Cairo, Pango and libjpeg
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git
+            make
+            diffutils
+            tar
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-binutils
+            mingw-w64-ucrt-x86_64-SDL2
+            mingw-w64-ucrt-x86_64-cairo
+            mingw-w64-ucrt-x86_64-pango
+            mingw-w64-ucrt-x86_64-libjpeg-turbo
+            mingw-w64-ucrt-x86_64-python
+
+      - name: Prepare MSYS2 Python alias
+        run: |
+          mkdir -p /usr/local/bin
+          printf '#!/bin/sh\nexec /ucrt64/bin/python.exe "$@"\n' > /usr/local/bin/python3
+          chmod +x /usr/local/bin/python3
+          python3 --version
+
+      - name: Build and run the headless View suite
+        env:
+          CI_LOG_DIR: ci-logs/view-windows
+        run: bash scripts/ci/view-windows.sh
+
+      - name: Upload logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: glon-view-windows-x86_64
+          path: ci-logs/view-windows/
+          if-no-files-found: warn
+          retention-days: 14
