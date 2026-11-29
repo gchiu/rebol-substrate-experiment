@@ -330,8 +330,8 @@ def main():
             fail(f"reply UI marker missing: {marker!r}")
     if re.search(r"\.(?:innerHTML|outerHTML)\s*=|insertAdjacentHTML\s*\(", text):
         fail("reply UI uses HTML string interpolation")
-    if "textContent = String(reply.text" not in text:
-        fail("quoted text is not rendered as text")
+    if "appendReplyExcerpt(text" not in text:
+        fail("quoted text does not use the bounded excerpt renderer")
     ok("reply UI uses safe DOM construction and quote navigation")
     print("W5.6_REPLIES PASS")
 

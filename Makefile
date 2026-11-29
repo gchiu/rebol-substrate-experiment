@@ -1207,6 +1207,7 @@ w5.6-test:
 	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec,task MEM_PROFILE=server-https
 	tests/https-g1/make-cert.sh
 	python3 tests/glon-worlds-w5.6/replies.py
+	python3 tests/glon-worlds-w5.6/excerpt_ui.py
 .PHONY: w5.6-test
 
 # ---- JSON vocabulary tests (ordinary Glon; no OpenSSL) ---------------------

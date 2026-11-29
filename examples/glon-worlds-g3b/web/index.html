@@ -338,6 +338,22 @@
     overflow: hidden;
     white-space: normal;
   }
+  .reply-quote code {
+    font-size: .92em;
+    background: #0e1720;
+    border-color: #1c2a37;
+  }
+  .quote-chip {
+    display: inline-block;
+    padding: 0 .22rem;
+    border: 1px solid #263747;
+    border-radius: .2rem;
+    background: #14202b;
+    color: #b9cddd;
+    font-size: .92em;
+    white-space: nowrap;
+    vertical-align: baseline;
+  }
   .reply-banner {
     display: flex;
     align-items: center;
@@ -643,6 +659,142 @@ function setReply(m) {
   if (typeof textEl.focus === "function") textEl.focus();
 }
 
+/* ==== W5.6.1 REPLY EXCERPT RENDERER (extracted by tests/glon-worlds-w5.6) ====
+ * Bounded, DOM-only formatting for a reply snapshot. It never creates links,
+ * images or nested quotations; it renders strong/em/code and small chips.
+ */
+function appendQuoteChip(parent, label) {
+  const chip = document.createElement("span");
+  chip.className = "quote-chip";
+  chip.textContent = String(label);
+  parent.append(chip);
+}
+
+function appendQuoteInline(parent, text) {
+  const src = String(text == null ? "" : text);
+  let i = 0;
+  let buf = "";
+  function flush() {
+    if (buf) {
+      parent.append(document.createTextNode(buf));
+      buf = "";
+    }
+  }
+  while (i < src.length) {
+    const c = src[i];
+    if (c === "\\" && i + 1 < src.length &&
+        /[\\`*_{}\[\]()#+\-.!>~|]/.test(src[i + 1])) {
+      buf += src[i + 1];
+      i += 2;
+      continue;
+    }
+    if (c === "`") {
+      const end = src.indexOf("`", i + 1);
+      if (end > i + 1 && end - i <= 120) {
+        flush();
+        const el = document.createElement("code");
+        el.textContent = src.slice(i + 1, end);
+        parent.append(el);
+        i = end + 1;
+        continue;
+      }
+      buf += c;
+      i++;
+      continue;
+    }
+    if (c === "!" && src[i + 1] === "[") {
+      const m = /^!\[([^\]\n]{0,80})\]\(([^) \n]{1,2048})\)/.exec(src.slice(i));
+      if (m) {
+        flush();
+        appendQuoteChip(parent, "[image]");
+        i += m[0].length;
+        continue;
+      }
+    }
+    if (c === "[") {
+      const m = /^\[([^\]\n]{1,200})\]\(([^) \n]{1,2048})\)/.exec(src.slice(i));
+      if (m) {
+        flush();
+        appendQuoteInline(parent, m[1]);
+        i += m[0].length;
+        continue;
+      }
+    }
+    if (c === "*" || c === "_") {
+      if (c === "_" && i > 0 && /[A-Za-z0-9]/.test(src[i - 1])) {
+        buf += c;
+        i++;
+        continue;
+      }
+      const dbl = src[i + 1] === c;
+      const marker = dbl ? c + c : c;
+      const opening = src[i + marker.length];
+      if (opening === undefined || /\s/.test(opening)) {
+        buf += c;
+        i++;
+        continue;
+      }
+      const end = src.indexOf(marker, i + marker.length);
+      if (end > i + marker.length && src[end - 1] !== " ") {
+        const inner = src.slice(i + marker.length, end);
+        if (inner.trim()) {
+          flush();
+          const el = document.createElement(dbl ? "strong" : "em");
+          appendQuoteInline(el, inner);
+          parent.append(el);
+          i = end + marker.length;
+          continue;
+        }
+      }
+    }
+    buf += c;
+    i++;
+  }
+  flush();
+}
+
+function appendReplyExcerpt(parent, value) {
+  const raw = String(value == null ? "" : value).replace(/\r\n?/g, "\n").trim();
+  if (!raw) return;
+  const lines = raw.split("\n").slice(0, 40);
+  let first = true;
+  let items = 0;
+  function sep() {
+    if (!first) parent.append(document.createTextNode(" \u00b7 "));
+    first = false;
+  }
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    const fence = /^```[ \t]*([A-Za-z0-9_+.#-]{0,20})/.exec(line);
+    if (fence) {
+      sep();
+      appendQuoteChip(parent, fence[1] ? "[code: " + fence[1] + "]" : "[code]");
+      return;
+    }
+    line = line.replace(/^#{1,6}[ \t]+/, "");
+    line = line.replace(/^[ \t]*>[ \t]?/, "");
+    const li = /^[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]+/.exec(line);
+    if (li) {
+      items++;
+      if (items > 3) {
+        sep();
+        parent.append(document.createTextNode("\u2026"));
+        return;
+      }
+      line = line.slice(li[0].length);
+    }
+    line = line.trim();
+    if (!line) continue;
+    sep();
+    if (line === "[image]" || line === "[link preview]" || line === "[message]") {
+      appendQuoteChip(parent, line);
+    } else {
+      appendQuoteInline(parent, line);
+    }
+  }
+}
+/* ==== END W5.6.1 REPLY EXCERPT RENDERER ==== */
+
 function appendReplyQuote(container, reply) {
   if (!reply || !Number.isInteger(reply.id)) return;
   const btn = document.createElement("button");
@@ -654,7 +806,7 @@ function appendReplyQuote(container, reply) {
   author.textContent = String(reply.author ?? "unknown");
   const text = document.createElement("span");
   text.className = "reply-quote-text";
-  text.textContent = String(reply.text ?? "");
+  appendReplyExcerpt(text, String(reply.text ?? ""));
   btn.append(author, text);
   btn.addEventListener("click", function () { jumpToMessage(reply.id); });
   container.append(btn);
