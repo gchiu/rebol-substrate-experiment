@@ -1,20 +1,50 @@
-# Staged Caddy configuration for the Glon Worlds pilot.
-# Do not apply until explicitly approved. Caddy continues to own the public
-# certificate for worlds.tungjung.nz; this only changes the upstream.
+# Glon Worlds Caddy configuration (W5.6-PWA).
+#
+# Caddy owns the public certificate for worlds.tungjung.nz and proxies the
+# application to the loopback Glon service. The installable PWA's manifest,
+# service worker and icons are served directly by Caddy from
+# /var/www/glon-worlds/pwa; every other path (including /api and /media) is
+# proxied to Glon unchanged.
 worlds.tungjung.nz {
 	# Never expose the legacy admin registry through the public proxy. The
 	# Glon app also rejects /api/users* whenever X-Forwarded-For is present.
+	# Keeping this as a handle preserves the existing 404 at the edge when the
+	# PWA handles are present.
 	@admin path /api/users*
-	respond @admin 404
+	handle @admin {
+		respond 404
+	}
 
-	reverse_proxy https://127.0.0.1:8443 {
-		# Overwrite both headers with Caddy's observed remote address. The Glon
-		# app ignores client-supplied X-Forwarded-For and only trusts
-		# X-Glon-Client-IP when the transport peer is loopback.
-		header_up X-Glon-Client-IP {remote_host}
-		header_up X-Forwarded-For {remote_host}
-		transport http {
-			tls_insecure_skip_verify
+	handle /manifest.webmanifest {
+		root * /var/www/glon-worlds/pwa
+		file_server
+		header Content-Type "application/manifest+json"
+		header Cache-Control "no-cache"
+	}
+
+	handle /sw.js {
+		root * /var/www/glon-worlds/pwa
+		file_server
+		header Content-Type "text/javascript; charset=utf-8"
+		header Cache-Control "no-store"
+	}
+
+	handle /icons/* {
+		root * /var/www/glon-worlds/pwa
+		file_server
+		header Cache-Control "public, max-age=3600"
+	}
+
+	handle {
+		reverse_proxy https://127.0.0.1:8443 {
+			# Overwrite both headers with Caddy's observed remote address. The
+			# Glon app ignores client-supplied X-Forwarded-For and only trusts
+			# X-Glon-Client-IP when the transport peer is loopback.
+			header_up X-Glon-Client-IP {remote_host}
+			header_up X-Forwarded-For {remote_host}
+			transport http {
+				tls_insecure_skip_verify
+			}
 		}
 	}
 }

@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""GLON-WORLDS-W5.6-PWA: manifest, icons, service worker and static routes."""
+"""GLON-WORLDS-W5.6-PWA: Caddy-served PWA assets, worker and app regressions.
+
+The manifest, worker and icons are served by Caddy from deploy/glon-worlds/pwa.
+This test checks those files and the unchanged Glon app; the Caddy routing
+itself is verified on the target with tests/glon-worlds-w5.6-pwa/caddy_routes.sh.
+"""
 
 import http.client
 import json
 import os
 import pathlib
-import re
 import shutil
 import signal
 import socket
@@ -20,6 +24,8 @@ GLON = ROOT / "glon"
 CERT = ROOT / "tests" / "https-g1" / ".cert" / "server.pem"
 APP = ROOT / "examples" / "glon-worlds-g3b" / "server.glon"
 WEB = ROOT / "examples" / "glon-worlds-g3b" / "web"
+PWA = ROOT / "deploy" / "glon-worlds" / "pwa"
+CADDYFILE = ROOT / "deploy" / "glon-worlds" / "Caddyfile.worlds"
 LIBS = [str(ROOT / "modules" / "web.glon"), str(ROOT / "modules" / "json.glon")]
 HOST, PORT = "127.0.0.1", 8576
 
@@ -37,31 +43,28 @@ def png_size(path):
     data = path.read_bytes()
     if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
         fail(f"{path.name} is not a PNG")
-    w, h = struct.unpack(">II", data[16:24])
-    return w, h
+    return struct.unpack(">II", data[16:24])
 
 
 def test_static():
-    manifest = json.loads((WEB / "manifest.webmanifest").read_text())
-    if manifest.get("name") != "Glon Worlds":
-        fail("manifest name")
-    if manifest.get("short_name") != "Glon":
-        fail("manifest short_name")
+    manifest = json.loads((PWA / "manifest.webmanifest").read_text())
+    if manifest.get("name") != "Glon Worlds" or manifest.get("short_name") != "Glon":
+        fail("manifest names")
     if manifest.get("display") != "standalone":
         fail("manifest display")
     if manifest.get("start_url") != "/" or manifest.get("scope") != "/":
         fail("manifest start_url/scope")
     if manifest.get("theme_color") != "#10161d" or manifest.get("background_color") != "#10161d":
         fail("manifest colours")
-    icons = {(i.get("sizes"), i.get("purpose")): i for i in manifest.get("icons", [])}
+    icons = {(i.get("sizes"), i.get("purpose")) for i in manifest.get("icons", [])}
     for size, purpose in (("192x192", "any"), ("512x512", "any"), ("512x512", "maskable")):
         if (size, purpose) not in icons:
             fail(f"manifest icon missing {size} {purpose}")
-    if png_size(WEB / "icons" / "icon-192.png") != (192, 192):
+    if png_size(PWA / "icons" / "icon-192.png") != (192, 192):
         fail("192 icon size")
-    if png_size(WEB / "icons" / "icon-512.png") != (512, 512):
+    if png_size(PWA / "icons" / "icon-512.png") != (512, 512):
         fail("512 icon size")
-    if png_size(WEB / "icons" / "maskable-512.png") != (512, 512):
+    if png_size(PWA / "icons" / "maskable-512.png") != (512, 512):
         fail("maskable icon size")
     ok("manifest fields, colours and 192/512/maskable PNG icons")
 
@@ -79,16 +82,19 @@ def test_static():
         fail("W5.6.1 quotation renderer leaked into the W5.6 PWA build")
     ok("PWA build is based on W5.6, not W5.6.1")
 
-    sw = (WEB / "sw.js").read_text()
-    if "const CACHE_VERSION" not in sw or "glon-worlds-static-" not in sw:
-        fail("worker cache version missing")
-    if "startsWith(\"/api/\")" not in sw or "startsWith(\"/media/\")" not in sw:
-        fail("worker does not bypass API/media")
-    if "request.mode === \"navigate\"" not in sw:
-        fail("worker navigation handling missing")
-    if re.search(r"caches\.open\([^)]*\)\.then\([^)]*\.put\(request", sw) and "STATIC_PATHS" not in sw:
-        fail("worker caches arbitrary requests")
-    ok("worker declares a versioned cache, navigation and API/media bypasses")
+    server = (ROOT / "examples" / "glon-worlds-g3b" / "server.glon").read_text()
+    for forbidden in ("gw/pwa-asset", "gw/serve-asset", "/manifest.webmanifest"):
+        if forbidden in server:
+            fail(f"server.glon still contains PWA serving code: {forbidden}")
+    ok("server.glon is unchanged W5.6 (no PWA routes, no app restart)")
+
+    caddy = CADDYFILE.read_text()
+    for marker in ("handle @admin", "handle /manifest.webmanifest",
+                   "handle /sw.js", "handle /icons/*",
+                   "/var/www/glon-worlds/pwa", "reverse_proxy https://127.0.0.1:8443"):
+        if marker not in caddy:
+            fail(f"Caddyfile marker missing: {marker!r}")
+    ok("Caddyfile serves the PWA assets before the loopback proxy")
 
 
 def wait_port(timeout=25.0):
@@ -116,17 +122,13 @@ def request(method, path, body=None, headers=None):
         c.close()
 
 
-def test_server():
+def test_app():
     subprocess.run([str(ROOT / "tests" / "https-g1" / "make-cert.sh")],
                    check=True, stdout=subprocess.DEVNULL)
     td = pathlib.Path(tempfile.mkdtemp(prefix="w56pwa-"))
     io_root = td / "io"
-    (io_root / "web" / "icons").mkdir(parents=True)
+    (io_root / "web").mkdir(parents=True)
     shutil.copyfile(WEB / "index.html", io_root / "web" / "index.html")
-    for name in ("manifest.webmanifest", "sw.js"):
-        shutil.copyfile(WEB / name, io_root / "web" / name)
-    for icon in (WEB / "icons").glob("*.png"):
-        shutil.copyfile(icon, io_root / "web" / "icons" / icon.name)
     app = APP.read_text().replace("gw/port: 8443", "gw/port: %d" % PORT)
     app_path = td / "server.glon"
     app_path.write_text(app)
@@ -142,22 +144,13 @@ def test_server():
     try:
         if not wait_port():
             fail("server did not start: " + pathlib.Path(out.name).read_text()[-400:])
-        checks = [
-            ("/manifest.webmanifest", "application/manifest+json", None),
-            ("/sw.js", "text/javascript", None),
-            ("/icons/icon-192.png", "image/png", WEB / "icons" / "icon-192.png"),
-            ("/icons/icon-512.png", "image/png", WEB / "icons" / "icon-512.png"),
-            ("/icons/maskable-512.png", "image/png", WEB / "icons" / "maskable-512.png"),
-        ]
-        for path, ctype, source in checks:
-            st, h, body = request("GET", path)
-            if st != 200 or ctype not in h.get("Content-Type", ""):
-                fail(f"{path}: {st} {h.get('Content-Type')}")
-            if source is not None and body != source.read_bytes():
-                fail(f"{path}: bytes differ from the file")
         st, _, body = request("GET", "/")
         if st != 200 or b"manifest.webmanifest" not in body:
             fail("index not served with the manifest link")
+        for path in ("/manifest.webmanifest", "/sw.js", "/icons/icon-192.png"):
+            st, _, _ = request("GET", path)
+            if st != 404:
+                fail(f"{path} unexpectedly served by the app: {st}")
         st, _, _ = request("GET", "/api/messages")
         if st != 401:
             fail(f"API auth changed: {st}")
@@ -165,7 +158,10 @@ def test_server():
                            {"Content-Type": "application/json"})
         if st != 413:
             fail(f"4 KiB limit changed: {st}")
-        ok("static assets, index, API auth and the 4 KiB limit")
+        st, _, _ = request("GET", "/media/" + "a" * 32)
+        if st != 401:
+            fail(f"media auth changed: {st}")
+        ok("app still serves the UI; PWA paths 404; API/media 401; 4 KiB 413")
     finally:
         try:
             os.killpg(proc.pid, signal.SIGTERM)
@@ -182,7 +178,6 @@ const vm = require("vm");
 const code = fs.readFileSync(process.argv[2], "utf8");
 const handlers = {};
 const store = new Map();
-let fetched = [];
 const cacheObj = (name) => ({
   addAll(urls) { for (const u of urls) store.set(name + "|" + (u.url || u), new ResponseStub(u.url || u)); },
   put(req, res) { store.set(name + "|" + req.url, res); },
@@ -205,7 +200,7 @@ const self = {
 const sandbox = {
   self, caches, console, Promise, URL, Set, ResponseStub,
   Request: function (url, opts) { this.url = url; this.opts = opts; },
-  fetch: (req) => { fetched.push(req.url); return Promise.resolve(new ResponseStub(req.url)); }
+  fetch: (req) => Promise.resolve(new ResponseStub(req.url))
 };
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
@@ -223,28 +218,21 @@ function run(type, event) {
   if (!/^glon-worlds-static-w5\.6-pwa-1$/.test(cacheName)) throw new Error("cache name " + cacheName);
   for (const p of ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"])
     if (!keys.some(k => k.endsWith("|" + p))) throw new Error("precache missing " + p);
-
-  const api = run("fetch", { request: { method: "GET", url: "https://worlds.example/api/messages", mode: "cors" } });
-  if (api.responded) throw new Error("API was intercepted");
-  const media = run("fetch", { request: { method: "GET", url: "https://worlds.example/media/abc", mode: "cors" } });
-  if (media.responded) throw new Error("media was intercepted");
+  for (const u of ["https://worlds.example/api/messages", "https://worlds.example/media/abc"]) {
+    const e = run("fetch", { request: { method: "GET", url: u, mode: "cors" } });
+    if (e.responded) throw new Error("intercepted " + u);
+  }
   const post = run("fetch", { request: { method: "POST", url: "https://worlds.example/api/messages", mode: "cors" } });
-  if (post.responded) throw new Error("POST was intercepted");
-
+  if (post.responded) throw new Error("intercepted POST");
   const nav = run("fetch", { request: { method: "GET", url: "https://worlds.example/", mode: "navigate" } });
   if (!nav.responded) throw new Error("navigation not handled");
   const navRes = await nav.responded;
-  if (!navRes || navRes.url !== "https://worlds.example/") throw new Error("network-first navigation failed");
-
-  const staticReq = { method: "GET", url: "https://worlds.example/icons/icon-192.png", mode: "cors" };
-  const st = run("fetch", { request: staticReq });
+  if (!navRes || navRes.url !== "https://worlds.example/") throw new Error("navigation failed");
+  const st = run("fetch", { request: { method: "GET", url: "https://worlds.example/icons/icon-192.png", mode: "cors" } });
   if (!st.responded) throw new Error("static asset not handled");
   await st.responded;
-
-  const act = run("activate", {});
-  await act._p;
-  const msg = run("message", { data: { type: "private-clear" }, source: { postMessage() {} } });
-  await msg._p;
+  const act = run("activate", {}); await act._p;
+  const msg = run("message", { data: { type: "private-clear" }, source: { postMessage() {} } }); await msg._p;
   console.log("SW_OK");
 })().catch((e) => { console.error("SW_FAIL", e && e.stack || e); process.exit(1); });
 """
@@ -258,7 +246,7 @@ def test_worker():
     try:
         harness = td / "harness.js"
         harness.write_text(SW_HARNESS)
-        proc = subprocess.run([node, str(harness), str(WEB / "sw.js")],
+        proc = subprocess.run([node, str(harness), str(PWA / "sw.js")],
                               capture_output=True, text=True, timeout=60)
         if proc.returncode != 0 or "SW_OK" not in proc.stdout:
             fail("service worker test: " + (proc.stderr or proc.stdout)[:600])
@@ -268,11 +256,12 @@ def test_worker():
 
 
 def main():
-    if not all(p.exists() for p in (GLON, CERT, APP, WEB / "manifest.webmanifest",
-                                    WEB / "sw.js")):
+    if not all(p.exists() for p in (GLON, CERT, APP, WEB / "index.html",
+                                    PWA / "manifest.webmanifest", PWA / "sw.js",
+                                    CADDYFILE)):
         fail("missing binary, certificate, app or PWA asset")
     test_static()
-    test_server()
+    test_app()
     test_worker()
     print("W5.6_PWA PASS")
 

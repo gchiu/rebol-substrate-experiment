@@ -55,7 +55,7 @@ def write_png(path: pathlib.Path, size: int, margin: float) -> None:
 
 
 def main() -> None:
-    out = pathlib.Path(__file__).resolve().parents[1] / "examples" / "glon-worlds-g3b" / "web" / "icons"
+    out = pathlib.Path(__file__).resolve().parents[1] / "deploy" / "glon-worlds" / "pwa" / "icons"
     out.mkdir(parents=True, exist_ok=True)
     write_png(out / "icon-192.png", 192, 0.14)
     write_png(out / "icon-512.png", 512, 0.14)

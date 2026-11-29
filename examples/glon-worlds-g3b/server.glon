@@ -330,21 +330,6 @@ gw/serve-index: func [request path max] [
             http/respond request 404 "text/plain; charset=utf-8" "browser client not found"
         ]
 ]
-;; W5.6-PWA: a strict allowlist of public static assets. No user data, API or
-;; media path can be served through this helper.
-gw/pwa-asset: func [path] [
-    either str-eq path "/manifest.webmanifest" [ reduce [ "web/manifest.webmanifest" "application/manifest+json" ] ] [
-    either str-eq path "/sw.js" [ reduce [ "web/sw.js" "text/javascript; charset=utf-8" ] ] [
-    either str-eq path "/icons/icon-192.png" [ reduce [ "web/icons/icon-192.png" "image/png" ] ] [
-    either str-eq path "/icons/icon-512.png" [ reduce [ "web/icons/icon-512.png" "image/png" ] ] [
-    either str-eq path "/icons/maskable-512.png" [ reduce [ "web/icons/maskable-512.png" "image/png" ] ] [ none ]
-    ]]]]
-]
-gw/serve-asset: func [request path max ctype] [
-    gw/read-asset path max
-        func [text] [ http/respond request 200 ctype text ]
-        func [e] [ gw/error request 404 "not found" ]
-]
 
 gw/auth-pair: func [key value rest] [ reduce [ reduce [ key value ] rest ] ]
 gw/auth-error: func [request status message] [
@@ -1665,8 +1650,6 @@ app/install: func [] [
                 handle: func [request] [
                     method: http/method request
                     path: http/path request
-                    asset: gw/pwa-asset path
-                    either = asset none [
                     either either str-eq path "/" [ 1 ] [ str-eq path "/index.html" ] [
                         either str-eq method "GET" [
                             gw/serve-index request gw/web-index gw/max-asset
@@ -1726,12 +1709,7 @@ app/install: func [] [
                     ]
                     ]
                     ]
-                    ] [
-                        either str-eq method "GET" [
-                            gw/serve-asset request block-at asset 0 262144 block-at asset 1
-                        ] [ gw/error request 405 "method not allowed" ]
-                    ]
-]
+                ]
                 gw/start
                 ]
                 setup-d
