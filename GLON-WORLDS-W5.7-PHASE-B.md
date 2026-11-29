@@ -1,6 +1,7 @@
 # W5.7 Phase B — authenticated groups and access control
 
-Status: implemented on branch `w5.7/phase-b`, not merged or deployed.
+Status: implemented on branch `w5.7/phase-b` (implementation commit
+`86406aa0`), not merged or deployed.
 Base: `w5.7/phase-a` @ `80e8a2eb` (schema migration plus first-user /
 bootstrap administrator policy).
 
