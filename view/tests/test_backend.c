@@ -214,7 +214,12 @@ static void test_sdl(void) {
     gv_display_list_free(&dl);
 
     gv_event ev;
-    CHECK(b->poll_event(b, &ev) == 0);
+    int pr = b->poll_event(b, &ev);
+    /* GV-PORT-1 Phase 3: name an unexpected event (seen on Windows) */
+    if (pr != 0)
+        fprintf(stderr, "sdl: event queued after the first frame: rc %d, type %d, x %d, y %d, key %d\n",
+                pr, (int)ev.type, ev.x, ev.y, (int)ev.key);
+    CHECK(pr == 0);
     CHECK(ev.type == GV_EVENT_NONE);
 
     b->destroy(b);
