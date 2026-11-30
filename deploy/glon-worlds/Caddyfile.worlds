@@ -29,6 +29,13 @@ worlds.tungjung.nz {
 		header Cache-Control "no-store"
 	}
 
+	handle /app.css {
+		root * /var/www/glon-worlds/pwa
+		file_server
+		header Content-Type "text/css; charset=utf-8"
+		header Cache-Control "no-cache"
+	}
+
 	handle /icons/* {
 		root * /var/www/glon-worlds/pwa
 		file_server

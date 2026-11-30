@@ -10,17 +10,19 @@
  */
 "use strict";
 
-const CACHE_VERSION = "w5.6.1-pwa-1";
+const CACHE_VERSION = "w5.7-c-1";
 const CACHE_NAME = "glon-worlds-static-" + CACHE_VERSION;
 const PRECACHE = [
   "/",
   "/index.html",
+  "/app.css",
   "/manifest.webmanifest",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/maskable-512.png"
 ];
 const STATIC_PATHS = new Set([
+  "/app.css",
   "/manifest.webmanifest",
   "/icons/icon-192.png",
   "/icons/icon-512.png",

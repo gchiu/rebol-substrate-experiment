@@ -180,10 +180,13 @@ def main():
                 fail(f"{name}: forbidden element {bad!r} in {html[:200]!r}")
 
     text = HTML.read_text()
-    for marker in ("appendReplyExcerpt(text", "-webkit-line-clamp: 2",
-                   ".quote-chip", "function appendQuoteChip"):
+    css = (HTML.parent / "app.css").read_text()
+    for marker in ("appendReplyExcerpt(text", "function appendQuoteChip"):
         if marker not in text:
             fail(f"UI marker missing: {marker!r}")
+    for marker in ("-webkit-line-clamp: 2", ".quote-chip"):
+        if marker not in css:
+            fail(f"UI CSS marker missing: {marker!r}")
     if "textContent = String(reply.text" in text:
         fail("reply excerpt still uses raw textContent")
     if re.search(r"\.(?:innerHTML|outerHTML)\s*=|insertAdjacentHTML\s*\(", text):

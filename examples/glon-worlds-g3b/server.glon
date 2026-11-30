@@ -112,6 +112,12 @@ gw/messages-body: func [page next-id more older] [
         s/+ gw/msg-more s/+ either more [ "true" ] [ "false" ]
         s/+ gw/msg-older s/+ either older [ "true" ] [ "false" ] gw/close-brace
 ]
+gw/group-sep: mk-string reduce [ 44 34 103 114 111 117 112 34 58 34 ]
+gw/slug-set: mk-string reduce [
+    45 48 49 50 51 52 53 54 55 56 57
+    97 98 99 100 101 102 103 104 105 106 107 108 109
+    110 111 112 113 114 115 116 117 118 119 120 121 122
+]
 gw/pad2: func [n] [
     either < n 10 [ s/+ "0" s/from-int n ] [ s/from-int n ]
 ]
@@ -304,7 +310,7 @@ gw/append-line: func [path line success failure] [
 ]
 
 gw/read-asset-loop: func [h acc max success failure] [
-    io/read h 400
+    io/read h 4096
         func [chunk] [
             either = 0 s/length chunk [
                 io/close h func [x] [ success acc ] :failure
@@ -331,6 +337,11 @@ gw/serve-index: func [request path max] [
         func [e] [
             http/respond request 404 "text/plain; charset=utf-8" "browser client not found"
         ]
+]
+gw/serve-css: func [request path ctype max] [
+    gw/read-asset path max
+        func [text] [ http/respond request 200 ctype text ]
+        func [e] [ http/respond request 404 "text/plain; charset=utf-8" "asset not found" ]
 ]
 
 gw/auth-pair: func [key value rest] [ reduce [ reduce [ key value ] rest ] ]
@@ -655,6 +666,19 @@ gw/auth-tx-invite: func [request body code-hash uid] [
         ] func [e] [ gw/auth-tx-fail request 500 "prepare failed" ]
     ]
 ]
+gw/auth-tx-general: func [request uid body code-hash salt hash-hex] [
+    sqlite/prepare gw/users-db "INSERT INTO group_members(group_id,user_id,role,joined_at,added_by) SELECT id,?,'member',strftime('%Y-%m-%dT%H:%M:%SZ','now'),NULL FROM groups WHERE slug='general' ON CONFLICT(group_id,user_id) DO NOTHING"
+        func [st] [
+            sqlite/bind-int st 1 uid func [b] [
+                sqlite/step st
+                    func [row] [
+                        sqlite/finalize st
+                            func [x] [ gw/auth-tx-invite request body code-hash uid ]
+                            func [e] [ gw/auth-tx-fail request 500 "general membership failed" ]
+                    ] func [e] [ gw/auth-tx-fail request 500 "general membership failed" ]
+            ] func [e] [ gw/auth-tx-fail request 500 "bind failed" ]
+        ] func [e] [ gw/auth-tx-fail request 500 "prepare failed" ]
+]
 gw/auth-tx-password: func [request uid body code-hash salt hash-hex] [
     sqlite/prepare gw/users-db "INSERT OR REPLACE INTO user_passwords(user_id,algo,salt,hash,n,r,p) VALUES (?,'scrypt',?,?,16384,8,1)"
         func [st] [
@@ -664,7 +688,11 @@ gw/auth-tx-password: func [request uid body code-hash salt hash-hex] [
                         sqlite/step st
                             func [row] [
                                 sqlite/finalize st
-                                    func [x] [ gw/auth-tx-invite request body code-hash uid ]
+                                    func [x] [
+                                        either = gw/schema-ok 0 [
+                                            gw/auth-tx-invite request body code-hash uid
+                                        ] [ gw/auth-tx-general request uid body code-hash salt hash-hex ]
+                                    ]
                                     func [e] [ gw/auth-tx-fail request 500 "password store failed" ]
                             ]
                             func [e] [ gw/auth-tx-fail request 500 "password store failed" ]
@@ -1039,6 +1067,7 @@ gw/schema-ok: none
 gw/schema-check: none
 gw/start-listen: none
 gw/line-group: none
+gw/digits-end: none
 gw/slug-ok?: none
 gw/admin?: none
 gw/group-lookup: none
@@ -1080,7 +1109,7 @@ app/install: func [] [
     setup-a: func [] [
         gw/path: "messages.ndjson"
         gw/web-index: "web/index.html"
-        gw/max-asset: 65536
+        gw/max-asset: 131072
         gw/created: "2026-01-01T00:00:00+00:00"
         gw/group: "general"
         gw/schema-ok: 0
@@ -1122,14 +1151,31 @@ app/install: func [] [
                 value: wp/form-scan query key 0
                 either = value none [ default ] [ value ]
             ]
+            gw/digits-end: func [line i] [
+                either >= i s/length line [ i ] [
+                    b: s/at line i
+                    either either >= b 48 [ <= b 57 ] [ 0 ] [
+                        gw/digits-end line + i 1
+                    ] [ i ]
+                ]
+            ]
             gw/line-group: func [line] [
                 either = gw/schema-ok 0 [ "general" ] [
-                    v: judge [
-                        obj: json/decode line
-                        json/object-get obj "group"
-                    ]
-                    either sin? v [ "general" ] [
-                        either = v none [ "general" ] [ v ]
+                    i: gw/digits-end line 6
+                    either either >= + i 10 s/length line [ 0 ] [
+                        str-eq s/span line i + i 10 gw/group-sep
+                    ] [
+                        start: + i 10
+                        e: s/scan-set line start gw/slug-set
+                        either >= e s/length line [ "general" ] [ s/span line start e ]
+                    ] [
+                        v: judge [
+                            obj: json/decode line
+                            json/object-get obj "group"
+                        ]
+                        either sin? v [ "general" ] [
+                            either = v none [ "general" ] [ v ]
+                        ]
                     ]
                 ]
             ]
@@ -1458,6 +1504,7 @@ app/install: func [] [
                             gw/group-lookup result
                                 func [g] [
                                     either = g none [ gw/error request 404 "group not found" ] [
+                                        either str-eq result "general" [ gw/error request 400 "general group cannot be archived" ] [
                                         either = block-at g 1 1 [ gw/error request 409 "group archived" ] [
                                             sqlite/prepare gw/users-db "UPDATE groups SET archived_at=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id=? RETURNING id"
                                                 func [st] [
@@ -1473,6 +1520,7 @@ app/install: func [] [
                                                     ] func [e] [ gw/error request 500 "archive bind failed" ]
                                                 ] func [e] [ gw/error request 500 "archive prepare failed" ]
                                         ]
+                                    ]
                                     ]
                                 ] func [e] [ gw/error request 500 "group lookup failed" ]
                         ]
@@ -1561,6 +1609,7 @@ app/install: func [] [
                             name: block-at result 1
                             action: block-at result 2
                             role: block-at result 3
+                            either str-eq slug "general" [ gw/error request 400 "general membership is automatic" ] [
                             gw/group-lookup slug
                                 func [g] [
                                     either = g none [ gw/error request 404 "group not found" ] [
@@ -1581,6 +1630,7 @@ app/install: func [] [
                                         ]
                                     ]
                                 ] func [e] [ gw/error request 500 "group lookup failed" ]
+                            ]
                         ]
                     ] [ gw/error request 403 "administrator required" ]
                 ]
@@ -1636,9 +1686,9 @@ app/install: func [] [
             gw/message-json: func [id text author uid created group image preview reply] [
                 escaped: wp/escape-html text
                 html: s/+ "<p>" s/+ escaped "</p>"
-                json/object gw/jpair "id" id gw/jpair "author" author
-                    gw/jpair "text" text gw/jpair "created_at" created
-                    gw/jpair "group" group gw/jpair "user_id" uid
+                json/object gw/jpair "id" id gw/jpair "group" group
+                    gw/jpair "author" author gw/jpair "text" text
+                    gw/jpair "created_at" created gw/jpair "user_id" uid
                     gw/jpair "legacy" json/true
                     gw/jpair "preview" either = preview none [ json/null ] [ preview ]
                     gw/jpair "reply" either = reply none [ json/null ] [ reply ]
@@ -2311,6 +2361,11 @@ app/install: func [] [
                 handle: func [request] [
                     method: http/method request
                     path: http/path request
+                    either str-eq path "/app.css" [
+                        either str-eq method "GET" [
+                            gw/serve-css request "web/app.css" "text/css; charset=utf-8" gw/max-asset
+                        ] [ gw/error request 405 "method not allowed" ]
+                    ] [
                     either either str-eq path "/" [ 1 ] [ str-eq path "/index.html" ] [
                         either str-eq method "GET" [
                             gw/serve-index request gw/web-index gw/max-asset
@@ -2371,6 +2426,7 @@ app/install: func [] [
                                 ]
                             ]
                         ]
+                    ]
                     ]
                     ]
                     ]

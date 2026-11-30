@@ -224,6 +224,7 @@ def main():
 
         for path, ctype, cache in (
                 ("/manifest.webmanifest", "application/manifest+json", "no-cache"),
+                ("/app.css", "text/css", "no-cache"),
                 ("/sw.js", "text/javascript", "no-store"),
                 ("/icons/icon-192.png", "image/png", "public, max-age=3600")):
             st, _, b, h = request("GET", path)
@@ -232,8 +233,9 @@ def main():
                    h.get("Cache-Control") == cache and b == (pwa / path.lstrip("/")).read_bytes(),
                    repr((st, h.get("Content-Type"), h.get("Cache-Control"))))
         sw = (pwa / "sw.js").read_text()
-        expect("service worker is w5.6.1-pwa-1 and precaches / and /index.html",
-               'CACHE_VERSION = "w5.6.1-pwa-1"' in sw and '"/"' in sw and '"/index.html"' in sw)
+        expect("service worker is w5.7-c-1 and precaches /, /index.html and /app.css",
+               'CACHE_VERSION = "w5.7-c-1"' in sw and '"/"' in sw and
+               '"/index.html"' in sw and '"/app.css"' in sw)
         expect("shell contains the W5.6.1 renderer",
                "W5.6.1 REPLY EXCERPT RENDERER" in shell.decode() and
                "appendReplyExcerpt(text," in shell.decode())

@@ -227,8 +227,8 @@ function run(type, event) {
   await inst._p;
   const keys = [...store.keys()];
   const cacheName = keys.find(k => k.endsWith("|/manifest.webmanifest")).split("|")[0];
-  if (!/^glon-worlds-static-w5\.6\.1-pwa-1$/.test(cacheName)) throw new Error("cache name " + cacheName);
-  for (const p of ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"])
+  if (!/^glon-worlds-static-w5\.7-c-1$/.test(cacheName)) throw new Error("cache name " + cacheName);
+  for (const p of ["/", "/index.html", "/app.css", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"])
     if (!keys.some(k => k.endsWith("|" + p))) throw new Error("precache missing " + p);
   for (const u of ["https://worlds.example/api/messages", "https://worlds.example/media/abc"]) {
     const e = run("fetch", { request: { method: "GET", url: u, mode: "cors" } });

@@ -11,518 +11,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Glon">
-<style>
-  :root {
-    color-scheme: light dark;
-    --bg: #10161d;
-    --panel: #0d151d;
-    --line: #263747;
-    --text: #e8eef5;
-    --muted: #8aa1b7;
-    --accent: #8fd3ff;
-    --button: #1c2c3b;
-    --button-border: #2b3d50;
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    margin: 0;
-    height: 100vh;
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    font: 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-  }
-  .app-header {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-    min-height: 2.35rem;
-    padding: .35rem .7rem;
-    background: #172331;
-    border-bottom: 1px solid var(--line);
-  }
-  h1 { margin: 0; font-size: 1rem; line-height: 1.2; }
-  #group {
-    padding: .05rem .45rem;
-    border-radius: 999px;
-    background: #27445d;
-    color: #cfe6ff;
-    font-size: .75rem;
-  }
-  #user {
-    margin-left: auto;
-    max-width: 35vw;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--muted);
-    font-size: .78rem;
-  }
-  #status {
-    flex: 0 0 auto;
-    min-height: 1.35rem;
-    padding: .15rem .7rem;
-    background: var(--panel);
-    border-bottom: 1px solid #1e2c39;
-    color: var(--muted);
-    font-size: .76rem;
-  }
-  #status[data-kind="error"] { background: #4a2024; color: #ffd6da; }
-  #status[data-kind="success"] { background: #1d3a2a; color: #c9f6d5; }
-  #auth {
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-    width: 100%;
-    max-width: 60rem;
-    margin: 1rem auto;
-    padding: 0 1rem;
-    display: grid;
-    gap: .8rem;
-    grid-template-columns: 1fr 1fr;
-    align-content: start;
-  }
-  .auth-form {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: .45rem;
-    margin: 0;
-    padding: .8rem;
-    background: #182635;
-    border: 1px solid var(--line);
-    border-radius: .45rem;
-  }
-  .auth-form h2 { margin: 0 0 .15rem; font-size: 1rem; }
-  .auth-form label { display: grid; gap: .2rem; font-size: .82rem; color: #b9cce0; }
-  .auth-form input {
-    font: inherit;
-    padding: .35rem .5rem;
-    border-radius: .35rem;
-    border: 1px solid #3a6488;
-    background: var(--panel);
-    color: var(--text);
-  }
-  .auth-form button { width: 100%; }
-  #chat[hidden], #auth[hidden], #logout[hidden] { display: none; }
-  #chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .toolbar {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    gap: .35rem;
-    width: 100%;
-    max-width: 64rem;
-    margin: 0 auto;
-    padding: .25rem .65rem 0;
-  }
-  button, textarea { font: inherit; }
-  button {
-    cursor: pointer;
-    padding: .2rem .55rem;
-    border: 1px solid var(--button-border);
-    border-radius: .3rem;
-    background: var(--button);
-    color: var(--text);
-    font-size: .78rem;
-  }
-  button:disabled { opacity: .5; cursor: default; }
-  #older { background: transparent; }
-  #logout { padding: .15rem .5rem; font-size: .75rem; }
-  main {
-    flex: 1;
-    min-height: 0;
-    width: 100%;
-    max-width: 64rem;
-    margin: 0 auto;
-    display: flex;
-  }
-  #messages {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: .1rem 0 .4rem;
-    scrollbar-gutter: stable;
-  }
-  .message {
-    display: grid;
-    grid-template-columns: 3.1rem minmax(3.5rem, max-content) minmax(0, 1fr) 1.5rem;
-    column-gap: .45rem;
-    align-items: baseline;
-    padding: .1rem .65rem;
-    border-radius: .2rem;
-    scroll-margin: 3rem;
-  }
-  .message.flash { background: #1c2f40; }
-  .message:hover { background: #16222e; }
-  .message .time {
-    color: #7f96ab;
-    font-size: .74rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .message .author {
-    max-width: 9rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--accent);
-    font-weight: 600;
-  }
-  .message .text {
-    min-width: 0;
-    color: #dbe7f1;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  .message .text a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .message .text .image-link {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    margin-top: .3rem;
-  }
-  .message .text img {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: min(100%, 30rem);
-    max-height: 22rem;
-    border-radius: .35rem;
-    border: 1px solid #263747;
-    background: #0b1117;
-  }
-  /* W5.5: rendered Markdown. Compact by default; blocks expand only when used. */
-  .message .text.md { white-space: normal; }
-  .md p { margin: 0; }
-  .md p + p { margin-top: .18rem; }
-  .md h1, .md h2, .md h3, .md h4, .md h5, .md h6 {
-    margin: .22rem 0 .12rem;
-    line-height: 1.2;
-    font-weight: 650;
-    color: #e6f0f8;
-  }
-  .md h1 { font-size: 1.12rem; }
-  .md h2 { font-size: 1.04rem; }
-  .md h3 { font-size: .98rem; }
-  .md h4, .md h5, .md h6 { font-size: .92rem; color: #c9d9e7; }
-  .md ul, .md ol { margin: .12rem 0 .12rem 1.15rem; padding: 0; }
-  .md li { margin: 0 0 .04rem; }
-  .md li > ul, .md li > ol { margin-top: .04rem; }
-  .md blockquote {
-    margin: .15rem 0;
-    padding: .05rem 0 .05rem .55rem;
-    border-left: 2px solid #355064;
-    color: #b9cddd;
-  }
-  .md code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: .82em;
-    background: #101a24;
-    border: 1px solid #22313f;
-    border-radius: .2rem;
-    padding: 0 .2rem;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  .code-block {
-    margin: .25rem 0 .1rem;
-    border: 1px solid #263747;
-    border-radius: .35rem;
-    background: #0a1118;
-    overflow: hidden;
-    max-width: 100%;
-  }
-  .code-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
-    padding: .12rem .35rem .12rem .5rem;
-    background: #0e1720;
-    border-bottom: 1px solid #1c2a37;
-  }
-  .code-lang {
-    color: #7f96ab;
-    font-size: .68rem;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-  }
-  .code-copy {
-    flex: 0 0 auto;
-    font: inherit;
-    font-size: .7rem;
-    color: #a9bfd2;
-    background: #14202b;
-    border: 1px solid #263747;
-    border-radius: .25rem;
-    padding: .05rem .4rem;
-    cursor: pointer;
-  }
-  .code-copy:hover { background: #1b2b39; color: #e6f0f8; }
-  .code-block pre {
-    margin: 0;
-    padding: .45rem .55rem;
-    overflow-x: auto;
-    overflow-y: auto;
-    max-height: 60vh;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: .8rem;
-    line-height: 1.35;
-    tab-size: 4;
-  }
-  .code-block pre code {
-    font: inherit;
-    background: none;
-    border: 0;
-    padding: 0;
-    white-space: pre;
-    overflow-wrap: normal;
-  }
-  .hl-comment { color: #6f8a9e; font-style: italic; }
-  .hl-string { color: #a8d08d; }
-  .hl-number { color: #d7b36b; }
-  .hl-keyword { color: #7fb4e0; font-weight: 600; }
-  .hl-meta { color: #c79ad6; }
-  .hl-var { color: #d7b36b; }
-  /* W5.6: replies. */
-  .reply-action {
-    flex: 0 0 auto;
-    align-self: start;
-    font: inherit;
-    font-size: .68rem;
-    line-height: 1.1;
-    color: #6f8a9e;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: .25rem;
-    padding: 0 .15rem;
-    cursor: pointer;
-  }
-  .reply-action:hover, .reply-action:focus-visible {
-    color: var(--accent);
-    border-color: #263747;
-  }
-  .reply-quote {
-    display: block;
-    width: 100%;
-    text-align: left;
-    font: inherit;
-    font-size: .78rem;
-    line-height: 1.25;
-    color: #a9bfd2;
-    background: #101a24;
-    border: 0;
-    border-left: 2px solid #355064;
-    border-radius: .2rem;
-    padding: .12rem .4rem;
-    margin: 0 0 .18rem;
-    cursor: pointer;
-    overflow: hidden;
-  }
-  .reply-quote:hover { background: #16222e; }
-  .reply-quote-author { color: var(--accent); font-weight: 600; margin-right: .3rem; }
-  .reply-quote-text {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    white-space: normal;
-  }
-  .reply-quote code {
-    font-size: .92em;
-    background: #0e1720;
-    border-color: #1c2a37;
-  }
-  .quote-chip {
-    display: inline-block;
-    padding: 0 .22rem;
-    border: 1px solid #263747;
-    border-radius: .2rem;
-    background: #14202b;
-    color: #b9cddd;
-    font-size: .92em;
-    white-space: nowrap;
-    vertical-align: baseline;
-  }
-  .reply-banner {
-    display: flex;
-    align-items: center;
-    gap: .4rem;
-    padding: .25rem .65rem;
-    background: #0e1720;
-    border-top: 1px solid #1c2a37;
-    color: #a9bfd2;
-    font-size: .78rem;
-    min-width: 0;
-  }
-  .reply-banner[hidden] { display: none; }
-  .reply-banner-text {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .reply-banner-text strong { color: var(--accent); }
-  .reply-cancel {
-    flex: 0 0 auto;
-    font: inherit;
-    font-size: .72rem;
-    color: #a9bfd2;
-    background: #14202b;
-    border: 1px solid #263747;
-    border-radius: .25rem;
-    padding: .05rem .4rem;
-    cursor: pointer;
-  }
-  @media (max-width: 40rem) {
-    .message { grid-template-columns: 2.9rem minmax(2.6rem, max-content) minmax(0, 1fr) 1.4rem; }
-  }
-  .preview {
-    display: flex;
-    gap: .5rem;
-    align-items: stretch;
-    width: min(100%, 32rem);
-    margin-top: .35rem;
-    padding: .4rem;
-    border: 1px solid var(--line);
-    border-radius: .4rem;
-    background: #0c141c;
-    color: var(--text);
-    text-decoration: none;
-    overflow: hidden;
-  }
-  .preview:hover { background: #13202b; }
-  .preview img {
-    flex: 0 0 4.3rem;
-    width: 4.3rem;
-    height: 4.3rem;
-    object-fit: cover;
-    border-radius: .25rem;
-    background: #0b1117;
-  }
-  .preview-text {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: .1rem;
-    line-height: 1.25;
-  }
-  .preview-title {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-weight: 600;
-    color: #dbe7f1;
-  }
-  .preview-host {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--accent);
-    font-size: .74rem;
-  }
-  .preview-desc {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    color: #a9bfd2;
-    font-size: .78rem;
-  }
-  .date-sep {
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-    margin: .4rem .65rem .15rem;
-    color: #87a0b7;
-    font-size: .68rem;
-    letter-spacing: .05em;
-    text-transform: uppercase;
-  }
-  .date-sep::before, .date-sep::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: #22313f;
-  }
-  .empty {
-    margin: .5rem .65rem;
-    color: var(--muted);
-    font-style: italic;
-  }
-  #send {
-    flex: 0 0 auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: .4rem;
-    width: 100%;
-    max-width: 64rem;
-    margin: 0 auto;
-    padding: .35rem .65rem .55rem;
-  }
-  .attach {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: .45rem;
-    min-width: 0;
-    color: var(--muted);
-    font-size: .76rem;
-  }
-  .attach input {
-    min-width: 0;
-    max-width: 100%;
-    font-size: .76rem;
-    color: var(--muted);
-  }
-  textarea {
-    min-height: 2.3rem;
-    max-height: 8rem;
-    resize: vertical;
-    padding: .35rem .5rem;
-    border: 1px solid #3a6488;
-    border-radius: .35rem;
-    background: var(--panel);
-    color: var(--text);
-  }
-  button[type="submit"] { align-self: end; }
-  @media (max-width: 46rem) {
-    #auth { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 40rem) {
-    .app-header { min-height: 2.1rem; padding: .3rem .5rem; }
-    #user { max-width: 25vw; }
-    .message {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 .4rem;
-      padding: .12rem .5rem;
-    }
-    .message .time { flex: 0 0 2.7rem; }
-    .message .author { flex: 0 1 auto; max-width: 7rem; }
-    .message .text { flex: 1 1 12rem; }
-    .preview { width: 100%; }
-    .preview img { flex-basis: 3.8rem; width: 3.8rem; height: 3.8rem; }
-    #send { grid-template-columns: 1fr; }
-    button[type="submit"] { width: 100%; }
-  }
-</style>
+<link rel="stylesheet" href="/app.css">
 </head>
 <body>
 <header class="app-header">
   <h1>Glon Worlds</h1>
   <span id="group">general</span>
+  <span id="group-archived" hidden>archived</span>
   <span id="user"></span>
   <button id="logout" type="button" hidden>Log out</button>
 </header>
@@ -544,6 +39,16 @@
   </form>
 </section>
 <div id="chat" hidden>
+<div class="workspace">
+<aside id="groups-panel" aria-label="Groups">
+  <div class="groups-head">
+    <h2>Groups</h2>
+    <button id="group-new" type="button" hidden>New</button>
+  </div>
+  <div id="group-list" role="list"></div>
+  <button id="group-manage" type="button" hidden>Manage current group</button>
+</aside>
+<section class="chat-main">
 <div class="toolbar">
   <button id="older" type="button" disabled>Load older</button>
   <button id="refresh" type="button">Refresh</button>
@@ -562,14 +67,50 @@
   <textarea id="text" rows="1" maxlength="1024" placeholder="Write a message…" aria-label="Message"></textarea>
   <button type="submit" id="send-button">Send</button>
 </form>
+</section>
+</div>
+<div id="admin-panel" hidden>
+  <div class="admin-card" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="admin-head">
+      <h2 id="admin-title">Group administration</h2>
+      <button id="admin-close" type="button">Close</button>
+    </div>
+    <p id="admin-hint" hidden></p>
+    <form id="create-group-form">
+      <h3>Create group</h3>
+      <label>Name<input id="new-group-name" maxlength="64" required></label>
+      <label>Slug<input id="new-group-slug" maxlength="32" pattern="[a-z0-9-]+" required></label>
+      <label>Description<textarea id="new-group-desc" rows="2" maxlength="200"></textarea></label>
+      <button type="submit" id="create-group-button">Create group</button>
+    </form>
+    <div id="members-section">
+      <h3>Members of <span id="admin-group-name">general</span></h3>
+      <div id="member-list" class="member-list"></div>
+      <form id="add-member-form">
+        <label>Username<input id="member-username" maxlength="64" autocomplete="off"></label>
+        <button type="submit" id="add-member-button">Add member</button>
+      </form>
+      <div class="admin-actions">
+        <button id="archive-group" type="button">Archive group</button>
+      </div>
+    </div>
+  </div>
+</div>
 </div>
 <script>
 "use strict";
-const GROUP = "general";
+const DEFAULT_GROUP = "general";
 const PAGE = 9;                 /* W2 server maximum page size */
 const POLL_MS = 2000;
 const MAX_BACKOFF_MS = 30000;
-const byId = new Map();
+let byId = new Map();
+let groups = [];
+let groupsCanCreate = false;
+let currentGroup = DEFAULT_GROUP;
+let currentGroupInfo = null;
+let viewEpoch = 0;
+let pendingNotice = null;
+const groupStates = new Map();
 let renderedDay = null;
 let busy = false;
 let pollTimer = null;
@@ -610,6 +151,26 @@ const regBtn = document.getElementById("register-button");
 const replyBannerEl = document.getElementById("reply-banner");
 const replyBannerTextEl = document.getElementById("reply-banner-text");
 const replyCancelEl = document.getElementById("reply-cancel");
+const groupEl = document.getElementById("group");
+const groupArchivedEl = document.getElementById("group-archived");
+const groupListEl = document.getElementById("group-list");
+const groupNewEl = document.getElementById("group-new");
+const groupManageEl = document.getElementById("group-manage");
+const adminPanelEl = document.getElementById("admin-panel");
+const adminCloseEl = document.getElementById("admin-close");
+const adminHintEl = document.getElementById("admin-hint");
+const createGroupFormEl = document.getElementById("create-group-form");
+const createGroupBtn = document.getElementById("create-group-button");
+const newGroupNameEl = document.getElementById("new-group-name");
+const newGroupSlugEl = document.getElementById("new-group-slug");
+const newGroupDescEl = document.getElementById("new-group-desc");
+const membersSectionEl = document.getElementById("members-section");
+const adminGroupNameEl = document.getElementById("admin-group-name");
+const memberListEl = document.getElementById("member-list");
+const addMemberFormEl = document.getElementById("add-member-form");
+const addMemberBtn = document.getElementById("add-member-button");
+const memberUsernameEl = document.getElementById("member-username");
+const archiveGroupEl = document.getElementById("archive-group");
 let replyTarget = null;
 
 function status(message, kind) {
@@ -632,11 +193,332 @@ function addMessages(messages) {
   return added;
 }
 
-/* W5.6: replies. Quoted text is untrusted and always rendered as text. */
+function blankView() {
+  return { byId: new Map(), hasOlder: false, replyTarget: null,
+           renderedDay: null, loaded: false };
+}
+
+function viewFor(slug) {
+  if (!groupStates.has(slug)) groupStates.set(slug, blankView());
+  return groupStates.get(slug);
+}
+
+function saveView() {
+  const v = viewFor(currentGroup);
+  v.byId = byId;
+  v.hasOlder = hasOlder;
+  v.replyTarget = replyTarget;
+  v.renderedDay = renderedDay;
+}
+
+function loadView(slug) {
+  const v = viewFor(slug);
+  byId = v.byId;
+  hasOlder = v.hasOlder;
+  replyTarget = v.replyTarget;
+  renderedDay = v.renderedDay;
+}
+
+function groupBySlug(slug) {
+  for (const g of groups) if (g.slug === slug) return g;
+  return null;
+}
+
+function isAdmin() {
+  return !!(currentUser && currentUser.role === "admin") || groupsCanCreate;
+}
+
+function isReadOnly() {
+  return !currentGroupInfo || currentGroupInfo.archived === true ||
+         currentGroupInfo.role === "none";
+}
+
+function groupName(g) {
+  return String((g && (g.name || g.slug)) || "");
+}
+
+function renderGroups() {
+  groupListEl.replaceChildren();
+  for (const g of groups) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "group-item";
+    btn.dataset.slug = String(g.slug);
+    btn.setAttribute("role", "listitem");
+    if (g.slug === currentGroup) btn.setAttribute("aria-current", "true");
+    const name = document.createElement("span");
+    name.className = "group-name";
+    name.textContent = groupName(g);
+    const meta = document.createElement("span");
+    meta.className = "group-meta";
+    const slug = document.createElement("span");
+    slug.textContent = "#" + String(g.slug);
+    meta.append(slug);
+    if (g.archived) {
+      const archived = document.createElement("span");
+      archived.className = "group-badge";
+      archived.textContent = "archived";
+      meta.append(archived);
+    }
+    if (g.role === "admin" || g.role === "member") {
+      const role = document.createElement("span");
+      role.textContent = g.role;
+      meta.append(role);
+    } else if (isAdmin()) {
+      const role = document.createElement("span");
+      role.textContent = "not a member";
+      meta.append(role);
+    }
+    btn.append(name, meta);
+    btn.addEventListener("click", function () { selectGroup(g.slug); });
+    groupListEl.append(btn);
+  }
+  groupNewEl.hidden = !isAdmin();
+  groupManageEl.hidden = !isAdmin();
+  groupManageEl.disabled = !currentGroupInfo;
+}
+
+function renderGroupChrome() {
+  const g = currentGroupInfo;
+  groupEl.textContent = g ? groupName(g) : DEFAULT_GROUP;
+  const archived = !!(g && g.archived);
+  groupArchivedEl.hidden = !archived;
+  textEl.placeholder = archived ? "Archived group — read-only"
+    : (!g || g.role === "none") ? "Join this group to post"
+    : "Write a message…";
+  textEl.disabled = isReadOnly() || busy;
+  imageEl.disabled = isReadOnly() || busy;
+  sendEl.disabled = isReadOnly() || busy;
+}
+
+function renderReplyBanner() {
+  if (!replyTarget) {
+    replyBannerEl.hidden = true;
+    replyBannerTextEl.replaceChildren();
+    return;
+  }
+  replyBannerTextEl.replaceChildren();
+  const strong = document.createElement("strong");
+  strong.textContent = String(replyTarget.author || "unknown");
+  replyBannerTextEl.append(strong,
+    document.createTextNode(" " + String(replyTarget.text || "")));
+  replyBannerEl.hidden = false;
+}
+
+async function readJson(res) {
+  if (!res.ok) throw await parseError(res);
+  return res.json();
+}
+
+async function loadGroups() {
+  const res = await fetch("/api/groups", {
+    cache: "no-store", headers: { Accept: "application/json" }
+  });
+  const data = await readJson(res);
+  if (!data || !Array.isArray(data.groups)) throw new Error("Malformed group list.");
+  groups = data.groups.filter(g => g && typeof g.slug === "string");
+  groupsCanCreate = data.can_create === true;
+  if (!groupBySlug(currentGroup)) {
+    currentGroup = groupBySlug(DEFAULT_GROUP) ? DEFAULT_GROUP
+      : (groups.length ? groups[0].slug : DEFAULT_GROUP);
+  }
+  currentGroupInfo = groupBySlug(currentGroup);
+  renderGroups();
+  renderGroupChrome();
+}
+
+async function selectGroup(slug, options) {
+  const opts = options || {};
+  const g = groupBySlug(slug);
+  if (!g) return;
+  if (slug === currentGroup && !opts.force) {
+    renderGroupChrome();
+    return;
+  }
+  saveView();
+  currentGroup = slug;
+  currentGroupInfo = g;
+  viewEpoch++;
+  loadView(slug);
+  textEl.value = "";
+  imageEl.value = "";
+  clearAdmin();
+  renderGroups();
+  renderGroupChrome();
+  setBusy(false);
+  renderReplyBanner();
+  render({ bottom: true });
+  const epoch = viewEpoch;
+  try {
+    if (!viewFor(slug).loaded) await initial();
+    else await refresh(epoch);
+  } catch (_) { /* initial/refresh already report */ }
+  if (epoch === viewEpoch) {
+    if (pendingNotice) {
+      status(pendingNotice, "error");
+      pendingNotice = null;
+    }
+    resetPolling();
+  }
+}
+
+function clearAdmin() {
+  adminPanelEl.hidden = true;
+  adminHintEl.hidden = true;
+}
+
+async function openAdmin() {
+  if (!isAdmin() || !currentGroupInfo) return;
+  adminPanelEl.hidden = false;
+  newGroupNameEl.value = "";
+  newGroupSlugEl.value = "";
+  newGroupDescEl.value = "";
+  adminGroupNameEl.textContent = groupName(currentGroupInfo);
+  addMemberFormEl.hidden = currentGroup === DEFAULT_GROUP;
+  archiveGroupEl.hidden = currentGroup === DEFAULT_GROUP || currentGroupInfo.archived;
+  await loadMembers();
+  newGroupNameEl.focus();
+}
+
+async function loadMembers() {
+  memberListEl.replaceChildren();
+  try {
+    const res = await fetch("/api/groups?members=" + encodeURIComponent(currentGroup), {
+      cache: "no-store", headers: { Accept: "application/json" }
+    });
+    const data = await readJson(res);
+    const members = Array.isArray(data.members) ? data.members : [];
+    if (!members.length) {
+      const p = document.createElement("p");
+      p.textContent = currentGroup === DEFAULT_GROUP
+        ? "No explicit member rows." : "No members.";
+      memberListEl.append(p);
+      return;
+    }
+    for (const m of members) {
+      const row = document.createElement("div");
+      row.className = "member-row";
+      const name = document.createElement("span");
+      name.className = "member-name";
+      name.textContent = String(m.display_name || m.username || m.user_id);
+      const role = document.createElement("span");
+      role.className = "member-role";
+      role.textContent = String(m.role || "member");
+      row.append(name, role);
+      if (currentGroup !== DEFAULT_GROUP) {
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", function () {
+          removeMember(String(m.username || ""));
+        });
+        row.append(remove);
+      }
+      memberListEl.append(row);
+    }
+  } catch (e) {
+    adminHintEl.hidden = false;
+    adminHintEl.textContent = "Members unavailable: " + String(e.message || e);
+  }
+}
+
+async function groupPost(payload) {
+  const res = await fetch("/api/groups", {
+    method: "POST",
+    cache: "no-store",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "X-CSRF-Token": String(csrfToken || "")
+    },
+    body: JSON.stringify(Object.assign({ csrf: csrfToken }, payload))
+  });
+  return readJson(res);
+}
+
+async function createGroup() {
+  const name = newGroupNameEl.value.trim();
+  const slug = newGroupSlugEl.value.trim().toLowerCase();
+  const description = newGroupDescEl.value.trim();
+  if (!name) { adminHintEl.hidden = false; adminHintEl.textContent = "Name is required."; return; }
+  if (!/^[a-z0-9-]{1,32}$/.test(slug)) {
+    adminHintEl.hidden = false;
+    adminHintEl.textContent = "Slug must be 1–32 characters: a-z, 0-9 or -.";
+    return;
+  }
+  createGroupBtn.disabled = true;
+  adminHintEl.hidden = false;
+  adminHintEl.textContent = "Creating group…";
+  try {
+    await groupPost({ action: "create", slug, name, description });
+    await loadGroups();
+    clearAdmin();
+    await selectGroup(slug, { force: true });
+    status("Group created.", "success");
+  } catch (e) {
+    adminHintEl.textContent = String(e.message || e);
+  } finally {
+    createGroupBtn.disabled = false;
+  }
+}
+
+async function addMember() {
+  const username = memberUsernameEl.value.trim();
+  if (!username) return;
+  addMemberBtn.disabled = true;
+  adminHintEl.hidden = false;
+  adminHintEl.textContent = "Adding member…";
+  try {
+    await groupPost({ action: "add", group: currentGroup, username });
+    memberUsernameEl.value = "";
+    adminHintEl.textContent = "Member added.";
+    await loadMembers();
+  } catch (e) {
+    adminHintEl.textContent = String(e.message || e);
+  } finally {
+    addMemberBtn.disabled = false;
+  }
+}
+
+async function removeMember(username) {
+  if (!username || !isAdmin()) return;
+  adminHintEl.hidden = false;
+  adminHintEl.textContent = "Removing " + username + "…";
+  try {
+    await groupPost({ action: "remove", group: currentGroup, username });
+    adminHintEl.textContent = "Member removed.";
+    await loadMembers();
+  } catch (e) {
+    adminHintEl.textContent = String(e.message || e);
+  }
+}
+
+async function archiveCurrent() {
+  if (!isAdmin() || currentGroup === DEFAULT_GROUP) return;
+  if (!window.confirm("Archive “" + groupName(currentGroupInfo) +
+                      "”? It becomes read-only for members.")) return;
+  archiveGroupEl.disabled = true;
+  adminHintEl.hidden = false;
+  adminHintEl.textContent = "Archiving…";
+  try {
+    await groupPost({ action: "archive", slug: currentGroup });
+    await loadGroups();
+    currentGroupInfo = groupBySlug(currentGroup);
+    renderGroups();
+    renderGroupChrome();
+    adminHintEl.textContent = "Group archived. It is now read-only.";
+    await selectGroup(currentGroup, { force: true });
+  } catch (e) {
+    adminHintEl.textContent = String(e.message || e);
+  } finally {
+    archiveGroupEl.disabled = false;
+  }
+}
+
 function clearReply() {
   replyTarget = null;
-  replyBannerEl.hidden = true;
-  replyBannerTextEl.replaceChildren();
+  viewFor(currentGroup).replyTarget = null;
+  renderReplyBanner();
 }
 
 function replyExcerpt(m) {
@@ -648,21 +530,16 @@ function replyExcerpt(m) {
 }
 
 function setReply(m) {
-  if (!m || !Number.isInteger(m.id)) return;
+  if (!m || !Number.isInteger(m.id) || isReadOnly()) return;
   replyTarget = { id: m.id, author: String(m.author ?? "unknown"),
                   text: replyExcerpt(m) };
-  replyBannerTextEl.replaceChildren();
-  const strong = document.createElement("strong");
-  strong.textContent = replyTarget.author;
-  replyBannerTextEl.append(strong, document.createTextNode(" " + replyTarget.text));
-  replyBannerEl.hidden = false;
+  viewFor(currentGroup).replyTarget = replyTarget;
+  renderReplyBanner();
   if (typeof textEl.focus === "function") textEl.focus();
 }
 
 /* ==== W5.6.1 REPLY EXCERPT RENDERER (extracted by tests/glon-worlds-w5.6) ====
- * Bounded, DOM-only formatting for a reply snapshot. It never creates links,
- * images or nested quotations; it renders strong/em/code and small chips.
- */
+ * DOM-only bounded reply formatting. */
 function appendQuoteChip(parent, label) {
   const chip = document.createElement("span");
   chip.className = "quote-chip";
@@ -1485,15 +1362,17 @@ function messageElement(m) {
   appendImage(body, m.image);
   appendPreview(body, m.preview);
 
-  const replyButton = document.createElement("button");
-  replyButton.type = "button";
-  replyButton.className = "reply-action";
-  replyButton.textContent = "\u21a9";
-  replyButton.setAttribute("aria-label",
-                           "Reply to " + String(m.author ?? "message"));
-  replyButton.addEventListener("click", function () { setReply(m); });
-
-  row.append(time, author, body, replyButton);
+  row.append(time, author, body);
+  if (!isReadOnly()) {
+    const replyButton = document.createElement("button");
+    replyButton.type = "button";
+    replyButton.className = "reply-action";
+    replyButton.textContent = "\u21a9";
+    replyButton.setAttribute("aria-label",
+                             "Reply to " + String(m.author ?? "message"));
+    replyButton.addEventListener("click", function () { setReply(m); });
+    row.append(replyButton);
+  }
   return row;
 }
 
@@ -1565,6 +1444,15 @@ async function parseError(res) {
   if (res.status === 400) {
     throw httpError(detail || "The request was rejected.", 400);
   }
+  if (res.status === 403) {
+    throw httpError(detail || "You do not have permission for that action.", 403);
+  }
+  if (res.status === 404) {
+    throw httpError(detail || "That group is not available to you.", 404);
+  }
+  if (res.status === 409) {
+    throw httpError(detail || "The group is read-only or the name is already used.", 409);
+  }
   throw httpError(detail || `Request failed (HTTP ${res.status}).`, res.status);
 }
 
@@ -1594,11 +1482,19 @@ async function poll() {
   if (document.visibilityState === "hidden" || !currentUser) return;
   if (pollInFlight || busy) { schedulePoll(POLL_MS); return; }
   pollInFlight = true;
+  const epoch = viewEpoch;
+  const group = currentGroup;
+  if (!currentGroupInfo || currentGroupInfo.role === "none") {
+    pollInFlight = false;
+    schedulePoll(POLL_MS);
+    return;
+  }
   const wasAtBottom = isAtBottom();
   const recovering = pollHadError;
   const before = byId.size;
   try {
-    await fetchAll(newestId());
+    await fetchAll(newestId(), group, epoch);
+    if (epoch !== viewEpoch) return;
     const added = byId.size - before;
     pollFailures = 0;
     if (added) {
@@ -1610,8 +1506,13 @@ async function poll() {
     }
     pollHadError = false;
   } catch (e) {
+    if (epoch !== viewEpoch) return;
     if (e && e.status === 401) {
       stopChat("Session expired. Sign in again.", "error");
+      return;
+    }
+    if (e && (e.status === 404 || e.status === 403)) {
+      await handleGroupLost(group, e);
       return;
     }
     pollFailures++;
@@ -1623,14 +1524,48 @@ async function poll() {
     status(`Live updates paused: ${pollErrorText(e)} Retrying…`, "error");
   } finally {
     pollInFlight = false;
-    schedulePoll(pollHadError
-      ? Math.min(POLL_MS * Math.pow(2, Math.max(0, pollFailures - 1)), MAX_BACKOFF_MS)
-      : POLL_MS);
+    if (epoch === viewEpoch) {
+      schedulePoll(pollHadError
+        ? Math.min(POLL_MS * Math.pow(2, Math.max(0, pollFailures - 1)), MAX_BACKOFF_MS)
+        : POLL_MS);
+    }
   }
 }
 
-async function fetchPage(after, limit) {
-  const url = `/api/messages?group=${encodeURIComponent(GROUP)}` +
+async function handleGroupLost(slug, err) {
+  if (slug !== currentGroup) return;
+  if (isAdmin() && currentGroupInfo && currentGroupInfo.role === "none") {
+    byId.clear();
+    hasOlder = false;
+    clearReply();
+    viewFor(slug).loaded = true;
+    render();
+    renderGroupChrome();
+    status("You are not a member of this group. Add yourself to read or post.", "error");
+    return;
+  }
+  groups = groups.filter(g => g.slug !== slug);
+  byId.clear();
+  hasOlder = false;
+  clearReply();
+  viewEpoch++;
+  const text = (err && err.status === 403)
+    ? "You no longer have permission to view that group."
+    : "That group is no longer available to you.";
+  pendingNotice = text + " Returning to general.";
+  const fallback = groupBySlug(DEFAULT_GROUP) || groups[0];
+  if (fallback && fallback.slug !== slug) {
+    await selectGroup(fallback.slug, { force: true });
+  } else {
+    renderGroups();
+    renderGroupChrome();
+    render();
+  }
+}
+
+async function fetchPage(after, limit, group) {
+  const slug = group || currentGroup;
+  const url = `/api/messages?group=${encodeURIComponent(slug)}` +
               `&after=${encodeURIComponent(String(after))}` +
               `&limit=${encodeURIComponent(String(limit))}`;
   const res = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" } });
@@ -1640,8 +1575,9 @@ async function fetchPage(after, limit) {
   return data;
 }
 
-async function fetchLatest(limit) {
-  const url = `/api/messages?group=${encodeURIComponent(GROUP)}` +
+async function fetchLatest(limit, group) {
+  const slug = group || currentGroup;
+  const url = `/api/messages?group=${encodeURIComponent(slug)}` +
               `&latest=1&limit=${encodeURIComponent(String(limit))}`;
   const res = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" } });
   if (!res.ok) throw await parseError(res);
@@ -1650,11 +1586,14 @@ async function fetchLatest(limit) {
   return data;
 }
 
-async function fetchAll(after) {
+async function fetchAll(after, group, expectedEpoch) {
+  const slug = group || currentGroup;
+  const epoch = expectedEpoch === undefined ? viewEpoch : expectedEpoch;
   let cursor = after;
   let added = 0;
   for (let guard = 0; guard < 1000; guard++) {
-    const data = await fetchPage(cursor, PAGE);
+    const data = await fetchPage(cursor, PAGE, slug);
+    if (epoch !== viewEpoch) return added;
     added += addMessages(data.messages);
     if (!data.has_more) return added;
     const next = Number(data.next_after);
@@ -1666,8 +1605,8 @@ async function fetchAll(after) {
 
 function setBusy(value) {
   busy = value;
-  sendEl.disabled = value;
-  imageEl.disabled = value;
+  sendEl.disabled = value || isReadOnly();
+  imageEl.disabled = value || isReadOnly();
   refreshEl.disabled = value;
   olderEl.disabled = value || !hasOlder;
 }
@@ -1685,6 +1624,15 @@ function setUser(user) {
     renderedDay = null;
     messagesEl.replaceChildren();
     olderEl.disabled = true;
+    groups = [];
+    groupsCanCreate = false;
+    currentGroup = DEFAULT_GROUP;
+    currentGroupInfo = null;
+    groupStates.clear();
+    clearAdmin();
+  } else {
+    renderGroups();
+    renderGroupChrome();
   }
 }
 
@@ -1692,6 +1640,7 @@ function stopChat(message, kind) {
   if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
   pollInFlight = false;
   byId.clear();
+  groupStates.clear();
   clearReply();
   setUser(null);
   if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
@@ -1704,11 +1653,25 @@ async function startChat(user, csrf) {
   setUser(user);
   csrfToken = csrf || null;
   byId.clear();
+  groupStates.clear();
   hasOlder = false;
+  currentGroup = DEFAULT_GROUP;
+  currentGroupInfo = null;
   pollFailures = 0;
   pollHadError = false;
-  await initial();
-  schedulePoll(POLL_MS);
+  try {
+    await loadGroups();
+  } catch (e) {
+    status("Group list unavailable: " + String(e.message || e), "error");
+    return;
+  }
+  if (!groups.length) {
+    status("No groups are available for this account.", "error");
+    renderGroupChrome();
+    return;
+  }
+  const slug = groupBySlug(DEFAULT_GROUP) ? DEFAULT_GROUP : groups[0].slug;
+  await selectGroup(slug, { force: true });
 }
 
 async function checkSession() {
@@ -1806,49 +1769,63 @@ async function doLogout() {
 
 async function initial() {
   if (busy) return;
+  const epoch = viewEpoch;
+  const group = currentGroup;
   setBusy(true);
   status("Loading messages…");
   try {
     byId.clear();
-    const data = await fetchLatest(PAGE);
+    const data = await fetchLatest(PAGE, group);
+    if (epoch !== viewEpoch) return;
     addMessages(data.messages);
     hasOlder = !!data.has_older;
+    viewFor(group).loaded = true;
     render({ bottom: true });
   } catch (e) {
+    if (epoch !== viewEpoch) return;
     if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    if (e && (e.status === 404 || e.status === 403)) { await handleGroupLost(group, e); return; }
     status(String(e.message || e), "error");
   } finally {
-    setBusy(false);
+    if (epoch === viewEpoch) setBusy(false);
   }
 }
 
-async function refresh() {
+async function refresh(expectedEpoch) {
   if (busy) return;
+  const epoch = expectedEpoch === undefined ? viewEpoch : expectedEpoch;
+  const group = currentGroup;
   setBusy(true);
   status("Refreshing…");
   try {
-    const added = await fetchAll(newestId());
+    const added = await fetchAll(newestId(), group, epoch);
+    if (epoch !== viewEpoch) return;
     render({ bottom: true });
     if (added) status(`Loaded ${added} new message${added === 1 ? "" : "s"}.`, "success");
     else status("Already up to date.", null);
     resetPolling();
   } catch (e) {
+    if (epoch !== viewEpoch) return;
     if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    if (e && (e.status === 404 || e.status === 403)) { await handleGroupLost(group, e); return; }
     status(String(e.message || e), "error");
   } finally {
-    setBusy(false);
+    if (epoch === viewEpoch) setBusy(false);
   }
 }
 
 async function older() {
   if (busy || !hasOlder) return;
+  const epoch = viewEpoch;
+  const group = currentGroup;
   const all = sorted();
   const oldest = all.length ? all[0].id : 0;
   setBusy(true);
   status("Loading older messages…");
   try {
     const after = Math.max(0, oldest - 1 - PAGE);
-    const data = await fetchPage(after, PAGE);
+    const data = await fetchPage(after, PAGE, group);
+    if (epoch !== viewEpoch) return;
     const added = addMessages(data.messages);
     const remaining = sorted();
     hasOlder = added > 0 && remaining.length > 0 && remaining[0].id > 1;
@@ -1856,10 +1833,12 @@ async function older() {
     if (added) status(`Loaded ${added} older message${added === 1 ? "" : "s"}.`, "success");
     else status("No older messages.", null);
   } catch (e) {
+    if (epoch !== viewEpoch) return;
     if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    if (e && (e.status === 404 || e.status === 403)) { await handleGroupLost(group, e); return; }
     status(String(e.message || e), "error");
   } finally {
-    setBusy(false);
+    if (epoch === viewEpoch) setBusy(false);
   }
 }
 
@@ -1898,6 +1877,12 @@ async function uploadImage(file) {
 }
 
 async function send() {
+  if (isReadOnly()) {
+    status(currentGroupInfo && currentGroupInfo.archived
+      ? "This group is archived and read-only."
+      : "You are not a member of this group.", "error");
+    return;
+  }
   const text = textEl.value;
   const file = imageEl.files && imageEl.files[0] ? imageEl.files[0] : null;
   if (!file && text.length === 0) { status("Enter a message or choose an image.", "error"); return; }
@@ -1910,6 +1895,8 @@ async function send() {
       return;
     }
   }
+  const group = currentGroup;
+  const epoch = viewEpoch;
   setBusy(true);
   status(file ? "Uploading image…" : "Sending…");
   try {
@@ -1917,7 +1904,7 @@ async function send() {
     const linked = firstUrl(text);
     const preview = linked ? await fetchPreview(linked) : null;
     if (file) status("Sending…");
-    const payload = { text, group: GROUP, csrf: csrfToken };
+    const payload = { text, group, csrf: csrfToken };
     if (image) payload.image = image;
     if (preview) payload.preview = preview;
     if (replyTarget) payload.reply_to = replyTarget.id;
@@ -1931,6 +1918,10 @@ async function send() {
     });
     if (!res.ok) throw await parseError(res);
     const m = await res.json();
+    if (epoch !== viewEpoch) {
+      status("Message sent to " + group + ".", "success");
+      return;
+    }
     addMessages([m]);
     textEl.value = "";
     imageEl.value = "";
@@ -1939,18 +1930,38 @@ async function send() {
     clearReply();
     resetPolling();
   } catch (e) {
+    if (epoch !== viewEpoch) return;
     if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    if (e && e.status === 404) { await handleGroupLost(group, e); return; }
+    if (e && e.status === 409) { status("This group is archived and read-only.", "error"); return; }
     status(String(e.message || e), "error");
   } finally {
-    setBusy(false);
+    if (epoch === viewEpoch) setBusy(false);
   }
 }
 
 olderEl.addEventListener("click", older);
 refreshEl.addEventListener("click", refresh);
 replyCancelEl.addEventListener("click", clearReply);
+groupNewEl.addEventListener("click", openAdmin);
+groupManageEl.addEventListener("click", openAdmin);
+adminCloseEl.addEventListener("click", clearAdmin);
+adminPanelEl.addEventListener("click", (ev) => {
+  if (ev.target === adminPanelEl) clearAdmin();
+});
+createGroupFormEl.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  createGroup();
+});
+addMemberFormEl.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  addMember();
+});
+archiveGroupEl.addEventListener("click", archiveCurrent);
 document.addEventListener("keydown", (ev) => {
-  if (ev.key === "Escape" && replyTarget) clearReply();
+  if (ev.key !== "Escape") return;
+  if (!adminPanelEl.hidden) clearAdmin();
+  else if (replyTarget) clearReply();
 });
 formEl.addEventListener("submit", (ev) => { ev.preventDefault(); send(); });
 textEl.addEventListener("keydown", (ev) => {

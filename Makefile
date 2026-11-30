@@ -1239,6 +1239,12 @@ w5.7b-groups-test:
 	python3 tests/glon-worlds-w5.7/phase_b.py
 .PHONY: w5.7b-groups-test
 
+# W5.7 Phase C: group UI, administration, revocation and PWA regression.
+w5.7c-ui-test:
+	python3 tests/glon-worlds-w5.7/ui.py
+	python3 tests/glon-worlds-w5.6-pwa/pwa.py
+.PHONY: w5.7c-ui-test
+
 # ---- JSON vocabulary tests (ordinary Glon; no OpenSSL) ---------------------
 # The general JSON module and its full focused suite exceed the constrained
 # profile's 14,800-cell loader heap, so this test build uses the documented
