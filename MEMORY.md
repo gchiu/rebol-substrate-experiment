@@ -333,6 +333,7 @@ In order:
 | Cross-platform native CI matrix (**verification infrastructure**) | *(CI branch)* | *(this commit)* |
 | Windows LLC/LLP64 portability fixes (**verified locally with MSVC**) | *(CI branch)* | *(this commit)* |
 | W5 native Windows file I/O and G3A persistence (**verified MSVC/MinGW**) | *(W5 branch)* | *(this commit)* |
+| Issue #5 allocator free-block hint, server-https only (**tested, not deployed**) | `fix/issue5-mem23-allocator` | `d47cce4` |
 
 **Optional I/O and MASM track (experiments, not deployed).** IO-1 through
 MASM-3 are local branches/worktrees. Frozen S1, the HOST table, parser,

@@ -1302,6 +1302,43 @@ and checksums are prepared locally. Do not treat the public release as
 published until the prepared branch/tag is pushed and the GitHub pre-release
 and Pages deployment are verified.
 
+### Issue #5: allocator free-block hint on the production line (2026-11-30) — [IMPLEMENTED, BRANCH, NOT DEPLOYED]
+
+**[MEASURED]** Issue #5 profiling (production `b694c74`, local equivalent
+`0af12b25`, C3 `f93216a0` control): on this line `r_alloc` scanned every heap
+header from `GC_HEAP_BASE` per allocation; 94-98% of file-reply evaluation
+cycles were in it (~98 K S1 instructions per allocation at 54 KiB, ~366 K at
+256 KiB, against ~86 with the hint). Reply-source build + parse was ~1%.
+
+**[DECISION] The GLON-MEM-2/3 hint is backported profile-conditionally**
+(approved 2026-11-30; branch `fix/issue5-mem23-allocator` from `b694c74`).
+The hint costs 54 emitted cells; here the shipped shop chain ending in
+`tuple-space.glon` leaves only 29 code cells on every profile with the
+16,384-cell code region, so `r0_s1.h` keeps the original scan
+(`R0S1_ALLOC_SCAN_FROM_BASE`) when `R0S1_DS_INIT <= 16384` and uses the hint
+above it (server-https). The frozen 64K map, constrained, constrained-notask,
+desktop-*, large, server and the default (WASM/standalone) build keep
+byte-identical emitted code and initial memory. No capacity raised, no
+vocabulary removed. `-DR0S1_ALLOC_HINT` forces the hint for tests.
+
+**[VERIFIED]** `make mem2-diff-test`: hint vs scan heap layouts identical on
+constrained, desktop-256k/1m/4m and server-https, invariant held, default
+selection correct. Frozen S1 OK; `make test` and the existing suites pass;
+`io-file-test` 38/39 fails identically on unpatched `b694c74` (pre-existing).
+W5.4 host-limit/media, W5.3 UI, W5.4B preview and W5.1 pilot pass on
+glon-development. Code margins (free cells under `R0S1_CODE_LIMIT`):
+16K profiles unchanged (shop chain 29, masm-bound set 172, CLI set 1,749,
+Kaka 1,265); server-https -54 (Worlds library set 2,914 -> 2,860).
+
+**[MEASURED]** CLI `MODULES=file`, server-https, user CPU medians: 400-byte
+reads without accumulation 54,821 B 4.12 -> 0.41 s, 256 KiB 69.2 -> 2.14 s;
+the production `s/+` pattern 2.24 -> 1.14 s. Exact production binary
+(`f67c58d0`) vs patched, glon-development, task mode, 6 threads: production
+asset page 54,821 B 12.8 -> 10.3 s, 65,536 B 16.2 -> 13.6 s; idle
+`/api/auth/session` 29 -> 12 ms; API requests still wait for an in-progress
+page read. The remaining page cost is the app's quadratic `s/+` accumulation
+and the owner loop, which are separate stages (reply builder, fairness).
+
 ## 8. Why more memory is a separate scaling experiment
 
 **[DECISION]** A larger memory configuration is **a separate scaling
