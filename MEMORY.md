@@ -334,6 +334,7 @@ In order:
 | Windows LLC/LLP64 portability fixes (**verified locally with MSVC**) | *(CI branch)* | *(this commit)* |
 | W5 native Windows file I/O and G3A persistence (**verified MSVC/MinGW**) | *(W5 branch)* | *(this commit)* |
 | W5.7 Phase A/B groups and administrator bootstrap (**implementation, not merged or deployed**) | *(W5.7 branch)* | `0287cb47`, `80e8a2eb`, `86406aa0` |
+| W5.7 Phase C group UI and administration (**implementation, not merged or deployed**) | *(W5.7 branch)* | `4e02ecea` |
 
 **Optional I/O and MASM track (experiments, not deployed).** IO-1 through
 MASM-3 are local branches/worktrees. Frozen S1, the HOST table, parser,

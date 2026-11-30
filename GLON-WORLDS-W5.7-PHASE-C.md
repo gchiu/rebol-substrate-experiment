@@ -1,7 +1,8 @@
 # W5.7 Phase C — group interface
 
-Status: implemented on branch `w5.7/phase-c` (from `w5.7/phase-b` @
-`99bb44e3`), not merged, pushed or deployed.
+Status: implemented on branch `w5.7/phase-c` (implementation commit
+`4e02ecea`; from `w5.7/phase-b` @ `99bb44e3`), not merged, pushed or
+deployed.
 
 ## Baseline
 
