@@ -1222,3 +1222,21 @@ arch-check: ci/arch_check.c s1.c r0_s1.h s1.h m1_layout.h
 iterators-test:
 	$(MAKE) -C experiments/glon-iter test
 .PHONY: arch-check iterators-test
+
+# Issue #5: GLON-MEM-2/3 allocator free-block hint (backported) against the
+# original scan, per profile: identical heap layouts, the hint's invariant, and
+# the default allocator selection (hint only where the code region exceeds the
+# 16,384-cell baseline; see r0_s1.h).
+MEM2_DIFF_PROFILES ?= constrained desktop-256k desktop-1m desktop-4m server-https
+MEM2_DIFF_DIR = build/mem2-diff
+MEM2_DIFF_RT = r0_s1_runtime.c r0_s1_session.c r0_s1_show.c
+mem2-diff-one: tests/core-v1/mem2_alloc_diff.c $(MEM2_DIFF_RT) $(R0S1_RUNTIME_HEADERS) $(GLON_PROFILE_DEPS)
+	@mkdir -p $(MEM2_DIFF_DIR)
+	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -DR0S1_ALLOC_HINT -I. -o $(MEM2_DIFF_DIR)/mem2-$(MEM_PROFILE)-hint tests/core-v1/mem2_alloc_diff.c $(MEM2_DIFF_RT) $(GLON_S1_SRC)
+	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -DR0S1_ALLOC_SCAN_FROM_BASE -I. -o $(MEM2_DIFF_DIR)/mem2-$(MEM_PROFILE)-base tests/core-v1/mem2_alloc_diff.c $(MEM2_DIFF_RT) $(GLON_S1_SRC)
+	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -I. -o $(MEM2_DIFF_DIR)/mem2-$(MEM_PROFILE)-default tests/core-v1/mem2_alloc_diff.c $(MEM2_DIFF_RT) $(GLON_S1_SRC)
+mem2-diff-test:
+	@for p in $(MEM2_DIFF_PROFILES); do \
+	  $(MAKE) --no-print-directory mem2-diff-one MEM_PROFILE=$$p >/dev/null || exit 1; done
+	sh tests/core-v1/mem2_diff.sh $(MEM2_DIFF_DIR) $(MEM2_DIFF_PROFILES)
+.PHONY: mem2-diff-one mem2-diff-test

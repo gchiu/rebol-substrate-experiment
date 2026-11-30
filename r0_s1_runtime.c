@@ -1645,6 +1645,9 @@ static void emit_collect(void) {
     /* sweep [GC_HEAP_BASE, REG_HP) */
     asm_lit(GC_HEAP_BASE); e_setc(GC_T6);            /* addr */
     asm_lit(0); e_setc(GC_C6);                       /* prev_free */
+    /* GLON-MEM-2: the hint is replaced at the sweep's first free run (below);
+     * with no free run there is no free block at all, and the hint kept (at
+     * most the frontier) is still a lower bound */
     cell sloop = asm_here();
     e_cell(GC_T6); asm_lit(REG_HP); asm_fetch(); asm_host(HOST_LT);
     cell j_sdone = asm_zbranch_fwd();
@@ -1673,6 +1676,16 @@ static void emit_collect(void) {
     e_cell(GC_C6); asm_fetch(); e_cell(GC_T7); asm_host(HOST_ADD); e_cell(GC_C6); asm_store();
     cell fw_coal_next = asm_branch_fwd();
     asm_patch_here(j_new);
+#ifndef R0S1_ALLOC_SCAN_FROM_BASE
+    /* GLON-MEM-2: the sweep's first free run (none counted yet) is the
+     * lowest free block */
+    e_cell(GC_FREE_BLOCKS);
+    cell j_hfirst = asm_zbranch_fwd();               /* count 0 -> first run */
+    cell j_hnot = asm_branch_fwd();
+    asm_patch_here(j_hfirst);
+    e_cell(GC_T6); e_setc(GC_FREE_HINT);
+    asm_patch_here(j_hnot);
+#endif
     e_cell(GC_T6); e_setc(GC_C6);                    /* prev_free = addr */
     e_cell(GC_FREE_BLOCKS); asm_lit(1); asm_host(HOST_ADD); e_setc(GC_FREE_BLOCKS);
     asm_patch_here(fw_live_next);
@@ -1717,7 +1730,24 @@ static void emit_alloc(void) {
 
     asm_lit(0); e_setc(GC_T6);                       /* attempt = 0 */
     cell rtry = asm_here();
+#ifdef R0S1_ALLOC_SCAN_FROM_BASE
     asm_lit(GC_HEAP_BASE); e_setc(GC_T2);            /* addr */
+#else
+    /* GLON-MEM-2: start at the free-block hint (no free block lies below it).
+     * A hint at or above the frontier scans nothing and bumps, and the bump
+     * then sets it to the new frontier (below), so a hint left above a lowered
+     * frontier (only the D1 tooling's raw REG_HP writes; every C-side write
+     * resets it) never lands inside a block.  (A hint below GC_HEAP_BASE only
+     * arises with a frontier below it -- the 1M/4M non-persistent re-base --
+     * where neither scan finds a free block.) */
+#ifdef R0S1_ALLOC_HINT_MEM2
+    e_cell(GC_FREE_HINT); e_setc(GC_T2);             /* addr = hint (GLON-MEM-2 rule, for comparison) */
+#else
+    /* addr = hint; GLON-MEM-3: T8 = the hint (nonzero) until a free block
+     * is passed */
+    e_cell(GC_FREE_HINT); asm_dup(); e_setc(GC_T2); e_setc(GC_T8);
+#endif
+#endif
     cell rscan = asm_here();
     e_cell(GC_T2); asm_lit(REG_HP); asm_fetch(); asm_host(HOST_LT);
     cell j_noscan = asm_zbranch_fwd();
@@ -1729,6 +1759,9 @@ static void emit_alloc(void) {
     cell j_nb = asm_zbranch_fwd();
     cell fw_found = asm_branch_fwd();
     asm_patch_here(j_nb);
+#if !defined(R0S1_ALLOC_SCAN_FROM_BASE) && !defined(R0S1_ALLOC_HINT_MEM2)
+    asm_lit(0); e_setc(GC_T8);                       /* GLON-MEM-3: a free block passed */
+#endif
     asm_patch_here(j_nf);
     e_cell(GC_T2); e_cell(GC_T4); asm_host(HOST_ADD); e_setc(GC_T2);
     asm_branch(rscan);
@@ -1739,6 +1772,21 @@ static void emit_alloc(void) {
     cell j_nobump = asm_zbranch_fwd();
     asm_lit(REG_HP); asm_fetch(); e_setc(GC_T2);     /* addr = HP */
     asm_lit(REG_HP); asm_fetch(); e_cell(GC_A1); asm_host(HOST_ADD); asm_lit(REG_HP); asm_store();
+#ifndef R0S1_ALLOC_SCAN_FROM_BASE
+#ifdef R0S1_ALLOC_HINT_MEM2
+    /* no free block below the old frontier: none below the new one either
+     * (>=: a hint above the frontier is brought back to it) */
+    e_cell(GC_FREE_HINT); e_cell(GC_T2); asm_host(HOST_GE);
+#else
+    /* GLON-MEM-3: the scan passed no free block (everything from the hint
+     * to the old frontier is live, or the hint was at or above it): nothing
+     * free lies below the new frontier */
+    e_cell(GC_T8);
+#endif
+    cell j_hbump = asm_zbranch_fwd();
+    asm_lit(REG_HP); asm_fetch(); e_setc(GC_FREE_HINT);
+    asm_patch_here(j_hbump);
+#endif
     e_cell(GC_A1); e_cell(GC_T2); asm_store();       /* header size */
     e_cell(GC_A2); asm_lit(4); asm_host(HOST_MUL); asm_lit(GC_FLAG_ALLOC); asm_host(HOST_ADD);
     e_cell(GC_T2); asm_lit(GC_HDR_FLAGS); asm_host(HOST_ADD); asm_store(); /* flags */
@@ -1766,6 +1814,20 @@ static void emit_alloc(void) {
     asm_lit(0);
     e_cell(GC_T2); e_cell(GC_A1); asm_host(HOST_ADD); asm_lit(GC_HDR_FLAGS); asm_host(HOST_ADD); asm_store();
     asm_patch_here(j_nosplit);
+#ifndef R0S1_ALLOC_SCAN_FROM_BASE
+    /* GLON-MEM-3: no free block was passed on the way (everything from the
+     * hint to here is live): nothing free lies below the end of the block
+     * taken (a split's remainder starts there; its final size is at M[addr]).
+     * With a free block passed, the hint stays: still a bound */
+#ifdef R0S1_ALLOC_HINT_MEM2
+    e_cell(GC_T2); e_cell(GC_FREE_HINT); asm_host(HOST_EQ);   /* GLON-MEM-2: only a block at the hint */
+#else
+    e_cell(GC_T8);
+#endif
+    cell j_passed = asm_zbranch_fwd();               /* 0: a free block was passed */
+    e_cell(GC_T2); e_cell(GC_T2); asm_fetch(); asm_host(HOST_ADD); e_setc(GC_FREE_HINT);
+    asm_patch_here(j_passed);
+#endif
     /* commit: flags = ALLOC | kind<<2 */
     e_cell(GC_A2); asm_lit(4); asm_host(HOST_MUL); asm_lit(GC_FLAG_ALLOC); asm_host(HOST_ADD);
     e_cell(GC_T2); asm_lit(GC_HDR_FLAGS); asm_host(HOST_ADD); asm_store();
@@ -3916,6 +3978,9 @@ cell r0_s1_init(void) {
      * r0_s1_run_persistent FIRST (bootstrap), which preserves REG_HP as-is; it
      * must therefore start at the empty-heap base, not an uninitialised cell. */
     M[REG_HP] = GC_HEAP_BASE;
+#ifndef R0S1_ALLOC_SCAN_FROM_BASE
+    M[GC_FREE_HINT] = GC_HEAP_BASE;     /* GLON-MEM-2: an empty heap */
+#endif
 
     /* M3: the BUILTIN_TYPE table and GC_META cell are always scanned as roots.
      * Seed them NONE so non-M3 runs scan to nothing; r0_s1_seed_datatypes()
@@ -4153,6 +4218,11 @@ int r0_s1_run_ex(cell block, int preserve_hp) {
     s1_reset();
     if (preserve_hp) s1_set_mem(REG_HP, saved_hp);
     if (g_seed_datatypes) seed_datatype_heap();
+    /* GLON-MEM-2: a re-based (or seeded) frontier: everything below it is
+     * allocated; a preserved one keeps its hint */
+#ifndef R0S1_ALLOC_SCAN_FROM_BASE
+    if (!preserve_hp || g_seed_datatypes) M[GC_FREE_HINT] = M[REG_HP];
+#endif
     ip_start = s1_mem(REG_IP);
     sp_start = s1_mem(REG_SP);
     rp_start = s1_mem(REG_RP);
@@ -4202,6 +4272,9 @@ int r0_s1_run_compiled(cell block, void (*run_fn)(cell *, cell)) {
 
     s1_reset();
     if (g_seed_datatypes) seed_datatype_heap();
+#ifndef R0S1_ALLOC_SCAN_FROM_BASE
+    M[GC_FREE_HINT] = M[REG_HP];        /* GLON-MEM-2: a re-based frontier */
+#endif
     ip_start = s1_mem(REG_IP);
     sp_start = s1_mem(REG_SP);
     rp_start = s1_mem(REG_RP);
