@@ -1,0 +1,43 @@
+;; distributions/worlds/verify-base.glon -- development-base check (glon
+;; built with MODULES=task,loop or file,http,task,loop; server-https).
+;; Expected output: distributions/worlds/verify-base.expected (one integer
+;; per line).  Integers stay below 2^31 so the output is the same on every
+;; host (frozen S1 prints a C long).
+gc: masm 0 [ CALL collect ARITY 0 EXIT ]
+rec: func [d] [ either > d 0 [ + 1 rec - d 1 ] [ 0 ] ]
+;; 1. constant-depth iteration (main world): a million steps each, then a
+;;    recursion of 35 levels inside the last step (the plain limit is 40)
+c: 0 loop/range 'i 0 1000000 [ c: + c 1 ] print / c 1000
+c: 0 loop/repeat 1000000 [ c: + c 1 either = c 1000000 [ c: + c rec 35 ] [ none ] ] print c
+c: 0 loop/while [ < c 1000000 ] [ c: + c 1 either = c 1000000 [ c: + c rec 35 ] [ none ] ] print c
+;; 2. a wrong argument raises SIN! 'type
+e: judge [ loop/range 5 0 3 [ ] ] print either sin? e [ 1 ] [ 0 ]
+;; 3. tasks (server-https has 3 task slots): two loops yielding at every
+;;    step with an interleaving witness; then, in each, collections after
+;;    deeper yields (GC-STALE-TREC) with a task-local 'local/i index and a
+;;    deep recursion at the end of a long yielding loop; the third task
+;;    reports when both are done
+a: 0 b: 0 w: 0 ok: 1 deep: 0 hr: 0 done: 0
+walk: func [tag] [
+    s: s/from-int tag  i: 0
+    loop/range 'local/i 0 500 [ x: + 1 + 1 do [ yield 0 ] gc  either str-eq s s/from-int tag [ none ] [ ok: 0 ] ]
+    either = i 499 [ none ] [ ok: 0 ]
+]
+spawn [
+    loop/repeat 50000 [ a: + a 1 yield ]
+    walk 101
+    c2: 0 loop/while [ < c2 20000 ] [ c2: + c2 1 yield either = c2 20000 [ hr: rec 20 ] [ none ] ]
+    done: + done 1
+]
+spawn [
+    loop/range 'k 0 50000 [ b: + b 1 either = b 10 [ w: + * a 1000 b ] [ none ] yield ]
+    walk 202
+    x: + 1 + 1 do [ yield 0 ] y: + 1 + 2 + 3 gc  deep: 1
+    done: + done 1
+]
+spawn [
+    loop/while [ < done 2 ] [ yield ]
+    print either sin? tasks/error [ 0 ] [ 1 ]
+    print w  print / + a b 1000  print ok  print deep  print hr
+]
+none
