@@ -657,9 +657,68 @@ enum {
     R0S1_PARSE_SYMBOL_TABLE_FULL = 2,  /* too many distinct words in the session */
     R0S1_PARSE_LOADER_EXHAUSTED = 3,   /* the loader heap has no room for this source */
     R0S1_PARSE_SITE_TABLE_FULL = 4,    /* too many func literals in the session */
-    R0S1_PARSE_TOO_LARGE = 5           /* a block/string exceeds the 512-element limit */
+    R0S1_PARSE_TOO_LARGE = 5           /* a block/string exceeds the 512-element limit */,
+    R0S1_PARSE_HOST_RESTRICTED = 6     /* host value builder only (never the parser): a
+                                        * construct outside host expressions (GPK-1 R3) */
 };
 int  r0_s1_parse_error_kind(void);
+
+#ifdef R0S1_HOST_VALUES
+#include <stddef.h>
+/* GPK-1 R3: the host value builder.  A host that delivers data to Glon (a
+ * file reply, an HTTP request, a G1A event, a GLON_LIVE value) can build the
+ * program it would otherwise format as source text and parse.  The builder
+ * makes the parser's own values with the parser's own constructors: words,
+ * set-words and lit-words go through the parser's token classifier
+ * (lx_classify_token: GLON-VOCAB-1 qualified names, vocabulary members,
+ * rejections), blocks through its loader allocator.  Built from the same
+ * elements, a program is identical to the parsed one, cell for cell.
+ *
+ *     r0_s1_hv h;  r0_s1_hv_begin(&h);
+ *     cell e[] = { r0_s1_hv_word(&h, "io/reply"), r0_s1_hv_int(&h, id), ... };
+ *     cell prog = r0_s1_hv_block(&h, e, n);
+ *     if (r0_s1_hv_failed(&h)) { r0_s1_hv_abort(&h); ...report as a parse error... }
+ *     else { r0_s1_session_run_block(prog, &oc); r0_s1_hv_end(&h); }
+ *
+ * Host expressions only (a failure, R0S1_PARSE_HOST_RESTRICTED, otherwise):
+ * no `func`, `masm`, `raw`, `set`, `vocabulary` or `return` word (the forms
+ * the parser treats specially), no qualified set-word (vocabulary member
+ * assignment), no get-word; nested blocks are data.  It is not a parser.
+ *
+ * Names: one token as the parser would read it, 1..63 bytes including the
+ * set-word colon or lit-word quote, no white space, [ ] " or ;, not a number.
+ * A name the parser would reject fails with the parser's kind (SYNTAX); a
+ * full symbol table is SYMBOL_TABLE_FULL; a full loader heap
+ * LOADER_EXHAUSTED; an integer outside the native range TOO_LARGE.  Blocks
+ * may hold more than the parser's 511 values (the builder is not limited by
+ * a source buffer).  The first failure is sticky: every later constructor
+ * returns R0_NONE, and the caller must abort and not run.
+ *
+ * Lifetime: everything lives in the loader heap above the frontier saved by
+ * r0_s1_hv_begin; r0_s1_hv_end (after the run) restores that frontier, as the
+ * hosts' transient reply sources always did, so no value may be referenced
+ * after the turn.  `mk-string` copies bytes into a managed STRING!, which is
+ * what callbacks keep.  The builder allocates no managed memory and runs no
+ * S1 code: no collection can happen while it builds.  r0_s1_hv_abort also
+ * removes the symbols and vocabulary-log entries made since r0_s1_hv_begin,
+ * as a failed parse does.  Turns nest: each restores only its own frontier. */
+typedef struct {
+    cell save_lhp;      /* loader frontier at r0_s1_hv_begin */
+    int  save_nsyms;    /* symbol count at r0_s1_hv_begin */
+    int  save_vm, save_nv;  /* GLON-VOCAB-1 member log and vocabulary count */
+    int  failed;        /* 0, or the R0S1_PARSE_* kind of the first failure */
+} r0_s1_hv;
+void r0_s1_hv_begin(r0_s1_hv *h);
+cell r0_s1_hv_word(r0_s1_hv *h, const char *name);   /* name      (a word)     */
+cell r0_s1_hv_set(r0_s1_hv *h, const char *name);    /* name:     (set-word)   */
+cell r0_s1_hv_lit(r0_s1_hv *h, const char *name);    /* 'name     (lit-word)   */
+cell r0_s1_hv_int(r0_s1_hv *h, long long v);
+cell r0_s1_hv_bytes(r0_s1_hv *h, const unsigned char *bytes, size_t n);  /* [ b0 b1 ... ] */
+cell r0_s1_hv_block(r0_s1_hv *h, const cell *elems, size_t n);
+int  r0_s1_hv_failed(const r0_s1_hv *h);
+void r0_s1_hv_end(r0_s1_hv *h);
+void r0_s1_hv_abort(r0_s1_hv *h);
+#endif
 
 /* run a block: set runtime cells, s1_run(EVAL_LOOP), inspect results.
  * Returns result arity N (>= 0), or -1 on error. */

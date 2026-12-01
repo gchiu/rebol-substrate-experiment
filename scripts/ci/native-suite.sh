@@ -182,6 +182,14 @@ if [ "$PLATFORM" != windows ]; then
     run_step task-runtime-asan make task-runtime-asan
 fi
 
+# ---- GPK-1 R3: the host value builder against the parser --------------------
+# identical programs, identical rejections, limits, rollback, 1,000-turn
+# lifetime with collections; ASan+UBSan where the toolchain has them.
+run_step host-values make host-values-test
+if [ "$PLATFORM" != windows ]; then
+    run_step host-values-asan make host-values-san-test
+fi
+
 # ---- explicit build matrix and sizes --------------------------------------
 run_step sizes sizes
 

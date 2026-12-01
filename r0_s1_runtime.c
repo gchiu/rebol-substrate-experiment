@@ -5062,6 +5062,128 @@ cell r0_s1_parse(const char *src, int *err) {
 
 int r0_s1_parse_error_kind(void) { return parse_fail; }
 
+#ifdef R0S1_HOST_VALUES
+/* ---- GPK-1 R3: host value builder (contract in r0_s1.h) -----------------
+ * Built from the parser's own pieces: the token classifier
+ * (lx_classify_token), intern and the loader allocator (make_block), so a
+ * built program is the program the parser makes from the same text.  The
+ * classifier runs in the state of a fresh source's top level -- no lexical
+ * scope, no open vocabulary, code mode -- and the parser's own state and
+ * failure record are saved around it, so building never changes what
+ * r0_s1_parse_error_kind() reports about the last parse. */
+#define HV_INT_MAX ((long long)(INTPTR_MAX >> 4))   /* native integers: cell >> 4 */
+#define HV_INT_MIN ((long long)(INTPTR_MIN >> 4))
+
+static void hv_fail(r0_s1_hv *h, int kind) { if (!h->failed) h->failed = kind ? kind : R0S1_PARSE_SYNTAX; }
+
+void r0_s1_hv_begin(r0_s1_hv *h) {
+    h->save_lhp = M[GC_LOADER_HP];
+    h->save_nsyms = nsyms;
+    h->save_vm = vm_nlog;
+    h->save_nv = nvocabs;
+    h->failed = 0;
+}
+
+/* the words the parser's block reader treats as forms, not as words */
+static int hv_restricted_word(const char *name) {
+    static const char *const forms[] = { "func", "masm", "raw", "set", "vocabulary", "return" };
+    for (size_t i = 0; i < sizeof forms / sizeof forms[0]; i++) if (strcmp(name, forms[i]) == 0) return 1;
+    return 0;
+}
+
+/* kind 'w' word, 's' set-word, 'l' lit-word */
+static cell hv_name(r0_s1_hv *h, const char *name, int kind) {
+    if (h->failed) return R0_NONE;
+    size_t n = strlen(name);
+    char tok[64];
+    size_t extra = kind == 'w' ? 0 : 1;
+    if (n == 0 || n + extra > 63) { hv_fail(h, R0S1_PARSE_SYNTAX); return R0_NONE; }
+    /* one token exactly as the parser's reader would hand it to the classifier */
+    unsigned char c0 = (unsigned char)name[0];
+    if (isdigit(c0) || (c0 == '-' && isdigit((unsigned char)name[1])) || c0 == ':' || c0 == '\'' || name[n - 1] == ':') {
+        hv_fail(h, R0S1_PARSE_SYNTAX); return R0_NONE;
+    }
+    for (size_t i = 0; i < n; i++) {
+        unsigned char c = (unsigned char)name[i];
+        if (c <= ' ' || c == 0x7f || c == '[' || c == ']' || c == '"' || c == ';') { hv_fail(h, R0S1_PARSE_SYNTAX); return R0_NONE; }
+    }
+    size_t len = 0;
+    if (kind == 'l') tok[len++] = '\'';
+    memcpy(tok + len, name, n); len += n;
+    if (kind == 's') tok[len++] = ':';
+    tok[len] = 0;
+    /* the classifier, in a fresh source's top-level state */
+    int s_fail = parse_fail, s_mode = mode_depth, s_vd = vdepth, s_lex = lex_depth, s_spec = in_spec, s_hint = next_hint;
+    parse_fail = R0S1_PARSE_OK;
+    mode_depth = 0; vdepth = 0; lex_depth = 0; in_spec = 0; next_hint = 0;
+    parser_t P; P.s = tok; P.pos = (int)len; P.err = 0;
+    char buf[64];
+    memcpy(buf, tok, len + 1);
+    cell v = lx_classify_token(&P, buf, (int)len);
+    int kind_failed = parse_fail ? parse_fail : (P.err ? R0S1_PARSE_SYNTAX : 0);
+    parse_fail = s_fail; mode_depth = s_mode; vdepth = s_vd; lex_depth = s_lex; in_spec = s_spec; next_hint = s_hint;
+    if (kind_failed) { hv_fail(h, kind_failed); return R0_NONE; }
+    /* host expressions only: checked after the parser's own verdict, so a
+     * name the parser rejects fails exactly as it would in source */
+    if ((kind == 'w' && hv_restricted_word(name)) || (kind == 's' && strchr(name, '/'))) {
+        hv_fail(h, R0S1_PARSE_HOST_RESTRICTED); return R0_NONE;
+    }
+    return v;
+}
+
+cell r0_s1_hv_word(r0_s1_hv *h, const char *name) { return hv_name(h, name, 'w'); }
+cell r0_s1_hv_set(r0_s1_hv *h, const char *name)  { return hv_name(h, name, 's'); }
+cell r0_s1_hv_lit(r0_s1_hv *h, const char *name)  { return hv_name(h, name, 'l'); }
+
+cell r0_s1_hv_int(r0_s1_hv *h, long long v) {
+    if (h->failed) return R0_NONE;
+    if (v > HV_INT_MAX || v < HV_INT_MIN) { hv_fail(h, R0S1_PARSE_TOO_LARGE); return R0_NONE; }
+    return mk_int((cell)v);
+}
+
+static cell hv_alloc_block(r0_s1_hv *h, size_t n) {
+    if (h->failed) return R0_NONE;
+    if (n > (size_t)(R0S1_HEAP_LIMIT - R0S1_LOAD_BASE)) { hv_fail(h, R0S1_PARSE_LOADER_EXHAUSTED); return R0_NONE; }
+    int saved = parse_fail;
+    parse_fail = R0S1_PARSE_OK;
+    cell b = make_block((cell)n);
+    int kind = parse_fail;
+    parse_fail = saved;
+    if (b == R0_NONE) { hv_fail(h, kind ? kind : R0S1_PARSE_LOADER_EXHAUSTED); return R0_NONE; }
+    return b;
+}
+
+cell r0_s1_hv_bytes(r0_s1_hv *h, const unsigned char *bytes, size_t n) {
+    cell b = hv_alloc_block(h, n);
+    if (b == R0_NONE) return R0_NONE;
+    cell p = r0_untag(b);
+    M[p] = (cell)n;                       /* make_block set BLK_SITE = 0 */
+    for (size_t i = 0; i < n; i++) M[p + BLK_DATA + (cell)i] = mk_int((cell)bytes[i]);
+    return b;
+}
+
+cell r0_s1_hv_block(r0_s1_hv *h, const cell *elems, size_t n) {
+    cell b = hv_alloc_block(h, n);       /* R0_NONE once anything has failed */
+    if (b == R0_NONE) return R0_NONE;
+    cell p = r0_untag(b);
+    M[p] = (cell)n;                       /* site 0: a top-level data block */
+    for (size_t i = 0; i < n; i++) M[p + BLK_DATA + (cell)i] = elems[i];
+    return b;
+}
+
+int r0_s1_hv_failed(const r0_s1_hv *h) { return h->failed; }
+
+void r0_s1_hv_end(r0_s1_hv *h) {
+    M[GC_LOADER_HP] = h->save_lhp;
+}
+
+void r0_s1_hv_abort(r0_s1_hv *h) {
+    M[GC_LOADER_HP] = h->save_lhp;
+    vm_rollback(h->save_vm, h->save_nv);
+    while (nsyms > h->save_nsyms) free((void *)syms[--nsyms]);
+}
+#endif
+
 /* STACK-SENTRY: after a run the SP/RP must be back inside the legal region of
  * the world the run ended in (main DS [end of emitted code, DS_INIT], main RS
  * [DS_INIT, RS_INIT], or a task DS [base, base+M1_DS_OFF] / task RS

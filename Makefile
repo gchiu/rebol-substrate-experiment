@@ -828,6 +828,38 @@ mem-diff-test:
 	sh tests/core-v1/mem_diff.sh $(MEM_DIFF_DIR) $(MEM_DIFF_PROFILES)
 .PHONY: mem-diff-one mem-diff-test
 
+# GPK-1 R3.2: the host value builder (R0S1_HOST_VALUES) against the parser --
+# identical programs cell for cell, identical rejections, the builder's
+# limits, rollback, 1,000-turn loader lifetime with collections in every
+# turn, nested turns -- in the frozen 64K map (constrained), desktop-4m and
+# server-https, each also under ASan+UBSan (halt on the first report).
+HOST_VALUES_PROFILES ?= constrained desktop-4m server-https
+HOST_VALUES_DIR = build/host-values
+HOST_VALUES_SAN = -std=c17 -fwrapv -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined
+host-values-one: tests/host-values/hv_tests.c $(MEM_DIFF_RT) $(R0S1_RUNTIME_HEADERS) $(GLON_PROFILE_DEPS)
+	@mkdir -p $(HOST_VALUES_DIR)
+	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -DR0S1_HOST_VALUES -I. -o $(HOST_VALUES_DIR)/hv-$(MEM_PROFILE) tests/host-values/hv_tests.c $(MEM_DIFF_RT) $(GLON_S1_SRC)
+	./$(HOST_VALUES_DIR)/hv-$(MEM_PROFILE) .
+host-values-san-one: tests/host-values/hv_tests.c $(MEM_DIFF_RT) $(R0S1_RUNTIME_HEADERS) $(GLON_PROFILE_DEPS)
+	@mkdir -p $(HOST_VALUES_DIR)
+	$(CC) $(HOST_VALUES_SAN) $(GLON_MEMORY_CFLAGS) -DR0S1_HOST_VALUES -I. -o $(HOST_VALUES_DIR)/hv-san-$(MEM_PROFILE) tests/host-values/hv_tests.c $(MEM_DIFF_RT) $(GLON_S1_SRC)
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 ./$(HOST_VALUES_DIR)/hv-san-$(MEM_PROFILE) .
+host-values-test:
+	@mkdir -p $(HOST_VALUES_DIR)
+	@for p in $(HOST_VALUES_PROFILES); do \
+	  $(MAKE) --no-print-directory host-values-one MEM_PROFILE=$$p > $(HOST_VALUES_DIR)/$$p.log 2>&1; rc=$$?; \
+	  grep -E '^  FAIL|GLON_HOST_VALUES' $(HOST_VALUES_DIR)/$$p.log; \
+	  [ $$rc = 0 ] && grep -q 'GLON_HOST_VALUES PASS' $(HOST_VALUES_DIR)/$$p.log || exit 1; done
+	@echo "host-values-test: PASS ($(HOST_VALUES_PROFILES))"
+host-values-san-test:
+	@mkdir -p $(HOST_VALUES_DIR)
+	@for p in $(HOST_VALUES_PROFILES); do \
+	  $(MAKE) --no-print-directory host-values-san-one MEM_PROFILE=$$p > $(HOST_VALUES_DIR)/san-$$p.log 2>&1; rc=$$?; \
+	  grep -E '^  FAIL|GLON_HOST_VALUES|ERROR: |runtime error' $(HOST_VALUES_DIR)/san-$$p.log; \
+	  [ $$rc = 0 ] && grep -q 'GLON_HOST_VALUES PASS' $(HOST_VALUES_DIR)/san-$$p.log || exit 1; done
+	@echo "host-values-san-test: PASS ($(HOST_VALUES_PROFILES), ASan+UBSan)"
+.PHONY: host-values-one host-values-san-one host-values-test host-values-san-test
+
 # GLON-VIEW-CORE-V1: INTENT-7's hashed set-word search on C2's fixed-radix
 # hash encoding, against the linear search, in the 64K, 1M and 4M profiles.
 INTENT7_PROFILES ?= constrained desktop-1m desktop-4m
