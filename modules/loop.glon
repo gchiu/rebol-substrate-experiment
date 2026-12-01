@@ -73,9 +73,10 @@
 ;; empty LIT.  loop/install-error and loop/bad-arg are internal.
 ;;
 ;; Code space: 778 cells, only when loaded (tests/task-iter reports the
-;; exact figure).  With task.glon it fits only a profile with the larger code
-;; area (server-https); the 16K-code profiles keep about 400 cells free after
-;; task.glon.
+;; exact figure), accepted provisionally.  loop + task fits only server-https
+;; (2,678 free with both); the 16K-code profiles (desktop-*, server) keep 384
+;; cells after task.glon, the 64K map cannot load task.glon at all.  No code
+;; region is enlarged to make it fit.
 [
 loop/while: masm 2 [
     BRANCH W-start
