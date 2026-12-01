@@ -8,5 +8,6 @@ PROFILES=constrained-notask
 DEFAULT_PROFILE=constrained-notask
 CAPABILITIES=
 HOST_DEPS=emsdk
+EMSDK_VERSION=6.0.9
 STATUS=supported
 HELP=The 64K map without tasks (constrained-notask header).

@@ -16,7 +16,7 @@ itself: `make glon MODULES=… MEM_PROFILE=…` works exactly as before.
 | `../profiles/*.profile` | memory profiles (unchanged; owned by `scripts/glon-profile.sh`) | `CODE_CAP`, `TASKS`, `MEM_CELLS`, … |
 | `options/*.option` | host capabilities (`MODULES=` words) | `NAME KIND ORDER TITLE MODULE LIBRARIES REQUIRES CONFLICTS PROFILE_REQUIRES TARGETS PLATFORMS HOST_DEPS STATUS HELP` |
 | `libraries/*.library` | Glon libraries and their measured code cost | `NAME PATH COST_CODE REQUIRES_LIBS TITLE` |
-| `targets/*.target` | what is built: the CLI or a WASM module | `NAME KIND TITLE MAKE_GOAL OUTPUTS PROFILES DEFAULT_PROFILE CAPABILITIES HOST_DEPS STATUS HELP` |
+| `targets/*.target` | what is built: the CLI or a WASM module | `NAME KIND TITLE MAKE_GOAL OUTPUTS PROFILES DEFAULT_PROFILE CAPABILITIES HOST_DEPS EMSDK_VERSION STATUS HELP` |
 | `deps/*.dep` | host build dependencies | `NAME TITLE CHECK VERSION DEBIAN_PKG MSYS2_PKG BREW_PKG VARS HELP` |
 | `runtime.conf` | code-space constants (runtime size per map, reserve, warning level) | |
 | `validated.list` | the combinations offered as SUPPORTED, each with its evidence | |

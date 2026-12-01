@@ -32,6 +32,10 @@ for f in config/targets/*.target; do
     grep -q "^$g:" Makefile && ok "target $(kvv "$f" NAME): make goal $g exists" || bad "target $f: make goal $g missing"
     set -f; for p in $(kvv "$f" PROFILES); do [ "$p" = "*" ] || [ -f "profiles/$p.profile" ] || bad "target $f: profile $p missing"; done; set +f
     for d in $(kvv "$f" HOST_DEPS); do [ -f "config/deps/$d.dep" ] || bad "target $f: dependency $d missing"; done
+    if [ "$(kvv "$f" KIND)" = wasm ]; then   # C5: a pinned emcc and only 64K-map profiles
+        [ -n "$(kvv "$f" EMSDK_VERSION)" ] && ok "target $(kvv "$f" NAME): EMSDK_VERSION=$(kvv "$f" EMSDK_VERSION)" || bad "target $f: WASM target without EMSDK_VERSION"
+        for p in $(kvv "$f" PROFILES); do [ "$(kvv "profiles/$p.profile" MEM_CELLS)" = 65536 ] || bad "target $f: profile $p is not the 64K map"; done
+    fi
 done
 
 echo "== 2 validated combinations are SUPPORTED"
@@ -114,6 +118,27 @@ out=$($G check --config "$tmp/bad.config" --no-host-checks --format=kv)
 echo "$out" | grep -q "^ERROR rule=names message=\"unknown key 'MODULES'" && ok "selection file: unknown key MODULES reported" || bad "unknown key: $out"
 $G check --config "$tmp/bad.config" --profile constrained >/dev/null 2>&1; [ $? = 2 ] && ok "--config with direct options: usage error" || bad "--config + direct"
 rm -f "$tmp/bad.config"; rmdir "$tmp"
+
+# C5: WASM targets -- selection keys that do not apply, and the pinned emcc
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/gpk2-wasm.XXXXXX")
+printf 'TARGET=wasm-live\nCFLAGS=-O2\n' > "$tmp/w1.config"
+out=$($G check --config "$tmp/w1.config" --no-host-checks --format=kv)
+echo "$out" | grep -q '^ERROR rule=target target=wasm-live key=CFLAGS ' && ok "wasm-live with CFLAGS: target error" || bad "wasm CFLAGS: $out"
+printf 'TARGET=wasm-standalone\nDEPS=/nonexistent-gpk2\n' > "$tmp/w2.config"
+out=$($G check --config "$tmp/w2.config" --no-host-checks --format=kv)
+echo "$out" | grep -q '^ERROR rule=target target=wasm-standalone key=DEPS ' && ok "wasm-standalone with DEPS: target error" || bad "wasm DEPS: $out"
+out=$($G check --target wasm-kaka --capabilities task --profile constrained-notask --no-host-checks --format=kv)
+echo "$out" | grep -q '^ERROR rule=target target=wasm-kaka option=task ' && ok "wasm-kaka with task: target error" || bad "wasm-kaka task: $out"
+out=$($G check --target wasm-shop --no-host-checks --format=kv)
+echo "$out" | grep -q '^TARGET_KIND=wasm$' && echo "$out" | grep -q '^EMSDK_VERSION=6.0.9$' && ok "wasm-shop: kind and pinned emsdk in kv output" || bad "wasm kv: $out"
+mkdir -p "$tmp/emcc-old" "$tmp/emcc-pin"
+printf '#!/bin/sh\necho "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.10 (stub)"\n' > "$tmp/emcc-old/emcc"
+printf '#!/bin/sh\necho "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.9 (stub)"\n' > "$tmp/emcc-pin/emcc"
+chmod +x "$tmp/emcc-old/emcc" "$tmp/emcc-pin/emcc"
+out=$(PATH="$tmp/emcc-old:$PATH" EMCC= $G check --target wasm-live --format=kv)
+echo "$out" | grep -q '^ERROR rule=host-dep dep=emsdk found=6.0.10 want=6.0.9 ' && ok "emcc 6.0.10 refused for the 6.0.9 pin" || bad "emsdk pin: $out"
+out=$(PATH="$tmp/emcc-pin:$PATH" EMCC= $G check --target wasm-live --format=kv)
+echo "$out" | grep -q '^RESULT=ok' && ok "emcc 6.0.9 accepted" || bad "emsdk pin ok: $out"
 
 echo "== 4 samples"
 for f in config/samples/*.config; do

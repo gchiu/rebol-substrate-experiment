@@ -8,5 +8,6 @@ PROFILES=constrained
 DEFAULT_PROFILE=constrained
 CAPABILITIES=
 HOST_DEPS=emsdk
+EMSDK_VERSION=6.0.9
 STATUS=supported
 HELP=The frozen 64K reference map; no capability can be selected.

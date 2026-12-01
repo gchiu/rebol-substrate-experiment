@@ -81,6 +81,7 @@ words() { echo "$*" | tr ',' ' ' | tr -s ' \t' '  ' | sed 's/^ //; s/ $//'; }
 has() { case " $1 " in *" $2 "*) return 0 ;; esac; return 1; }
 
 lib_name_of_path() { for _f in "$CFG"/libraries/*.library; do [ "$(kv "$_f" PATH)" = "$1" ] && { kv "$_f" NAME; return; }; done; }
+emcc_version() { "${EMCC:-emcc}" --version 2>/dev/null | head -1 | sed -n 's/.*) \([0-9][0-9.]*\).*/\1/p'; }
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum | cut -d' ' -f1; else shasum -a 256 | cut -d' ' -f1; fi; }
 
 host_platform() {
@@ -230,6 +231,13 @@ if [ -n "$TF" ]; then
     tprof=$(kv "$TF" PROFILES); tcaps=$(kv "$TF" CAPABILITIES)
     if [ "$tprof" != "*" ] && [ -n "$PF" ] && ! has "$tprof" "$PROFILE"; then
         err target "target '$TARGET' is built only with profile(s): $tprof" "set PROFILE=$(kv "$TF" DEFAULT_PROFILE) (or leave PROFILE unset)" "target=$TARGET profile=$PROFILE "
+    elif [ "$(kv "$TF" KIND)" = wasm ] && [ -n "$PF" ] && [ "$(kv "$PF" MEM_CELLS)" != 65536 ]; then
+        # a catalogue guard: the WASM modules are fixed to the frozen 64K map
+        err target "WASM target '$TARGET' lists profile '$PROFILE', which is not the 64K reference map (MEM_CELLS=$(kv "$PF" MEM_CELLS))" "correct config/targets/$TARGET.target PROFILES; a sized WASM profile is a separate, approved decision" "target=$TARGET profile=$PROFILE "
+    fi
+    if [ "$(kv "$TF" KIND)" = wasm ]; then
+        [ -n "$S_CFLAGS" ] && err target "CFLAGS does not apply to WASM target '$TARGET': its emcc flags are fixed by its make rule" "remove CFLAGS, or choose TARGET=native-cli" "target=$TARGET key=CFLAGS "
+        [ -n "$S_DEPS" ] && err target "DEPS (a pinned native dependency tree) does not apply to WASM target '$TARGET'" "remove DEPS, or choose TARGET=native-cli" "target=$TARGET key=DEPS "
     fi
     for c in $CAPS; do
         has "$tcaps" "$c" || err target "target '$TARGET' cannot include capability '$c'" "remove '$c', or choose TARGET=native-cli" "target=$TARGET option=$c "
@@ -355,6 +363,14 @@ if [ $HOSTCHECK = 1 ]; then
         fi
     done
 fi
+# a WASM target's pinned Emscripten (EMSDK_VERSION in its .target): another
+# emcc is refused, since only the pinned version is validated
+EMSDK_PIN=; [ -n "$TF" ] && EMSDK_PIN=$(kv "$TF" EMSDK_VERSION)
+if [ $HOSTCHECK = 1 ] && [ -n "$EMSDK_PIN" ] && command -v "${EMCC:-emcc}" >/dev/null 2>&1; then
+    ev=$(emcc_version)
+    [ "$ev" = "$EMSDK_PIN" ] || err host-dep "emcc ${ev:-of unknown version} found; target '$TARGET' is pinned to Emscripten $EMSDK_PIN" \
+        "emsdk install $EMSDK_PIN && emsdk activate $EMSDK_PIN, then source emsdk_env.sh (only $EMSDK_PIN is validated; 6.0.10 breaks the -nostdlib link)" "dep=emsdk found=${ev:-unknown} want=$EMSDK_PIN "
+fi
 if [ -n "$S_DEPS" ]; then
     if [ ! -f "$S_DEPS/MANIFEST" ]; then
         err host-dep "pinned dependency tree '$S_DEPS' has no MANIFEST" "point DEPS at a tree made by GPK-1 R0 (~/glon-deps/...), or leave DEPS unset"
@@ -392,6 +408,8 @@ summary_kv() {
     echo "LIB_CHAIN=$CHAIN"
     echo "EXTRA_UNCATALOGUED=${UNKNOWN_LIBS# }"
     echo "HOST_DEPS=$DEPLIST"
+    echo "TARGET_KIND=$( [ -n "$TF" ] && kv "$TF" KIND)"
+    echo "EMSDK_VERSION=$EMSDK_PIN"
     echo "CODE_FREE=${FREE:-unknown}"
     echo "EVIDENCE=$EVIDENCE"
     echo "ERRORS=$NERR"
