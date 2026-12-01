@@ -8,7 +8,7 @@ name: Glon WASM validation
 # workflow artifact.
 on:
   push:
-    branches: ['ci/glon-r2-wasm']
+    branches: ['ci/glon-r2-wasm', 'ci/glon-r3']
   workflow_dispatch:
     inputs:
       baseline:
@@ -24,8 +24,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      # GLON-C3-3 (ci/glon-c3-3): the native baseline before GPK-1 R2
-      BASELINE: ${{ github.event.inputs.baseline || 'f93216a0b4aa1c6d41f9308fb8e822a251fef57c' }}
+      # the comparison baseline: GLON-C3-3 (f93216a0) for the R2 branch, the
+      # verified R2 (920ae249) for GPK-1 R3; a manual run names its own
+      BASELINE: ${{ github.event.inputs.baseline || (github.ref_name == 'ci/glon-r3' && '920ae2490f2bc4c85eae303252fe9ec1c9f1da46') || 'f93216a0b4aa1c6d41f9308fb8e822a251fef57c' }}
     steps:
       - uses: actions/checkout@v7
         with:
