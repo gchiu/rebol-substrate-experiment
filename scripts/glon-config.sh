@@ -6,6 +6,7 @@
 #   sh scripts/glon-config.sh resolve [SELECTION] [--out DIR] [--no-host-checks]
 #   sh scripts/glon-config.sh list    [--format=kv]
 #   sh scripts/glon-config.sh measure --dir CONFIG_DIR --probe BUDGET_PROBE
+#   sh scripts/glon-config.sh manifest --dir CONFIG_DIR [--wasm-validation RESULTS]
 #
 # SELECTION is either --config FILE (a KEY=VALUE glon.config) or direct
 # options: --target T --profile P --capabilities "a,b" --libraries "x y"
@@ -31,16 +32,24 @@
 # the runtime size must equal the catalogue's (drift is an error); tight
 # code (< TIGHT_CODE) and capacities over 90% used are warnings.  It writes
 # CONFIG_DIR/budget.txt.
+#
+# manifest (run by make CONFIG=... config-build after the build) writes
+# CONFIG_DIR/manifest.glon: the resolved configuration, source revision and
+# whether the tree is dirty, the frozen-S1 check, the toolchain and each host
+# dependency's version, the budget (when config-check ran), the WASM
+# validation result (when given) and the sha256 and size of every output.
+# It is Glon data with one "name: value" field per line, deterministic (no
+# dates), so two builds of one configuration compare with diff.
 set -u
 LC_ALL=C; export LC_ALL
 
 cmd=${1:-}; [ $# -gt 0 ] && shift
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 CFG=$ROOT/config
-FORMAT=text; HOSTCHECK=1; SELFILE=; OUT=; MDIR=; MPROBE=
+FORMAT=text; HOSTCHECK=1; SELFILE=; OUT=; MDIR=; MPROBE=; WASMVAL=
 S_TARGET=; S_PROFILE=; S_CAPS=; S_LIBS=; S_CFLAGS=; S_DEPS=; S_PLATFORM=; DIRECT=0
 
-usage() { sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+usage() { sed -n '2,/^set -u/p' "$0" | sed '$d; s/^# \{0,1\}//'; exit 2; }
 
 while [ $# -gt 0 ]; do
     case $1 in
@@ -56,11 +65,12 @@ while [ $# -gt 0 ]; do
     --out) OUT=${2:-}; shift 2 ;;
     --dir) MDIR=${2:-}; shift 2 ;;
     --probe) MPROBE=${2:-}; shift 2 ;;
+    --wasm-validation) WASMVAL=${2:-}; shift 2 ;;
     -h|--help) usage ;;
     *) echo "glon-config: unknown argument '$1'" >&2; exit 2 ;;
     esac
 done
-case $cmd in check|resolve|list|measure) ;; *) usage ;; esac
+case $cmd in check|resolve|list|measure|manifest) ;; *) usage ;; esac
 
 # ---- reading KEY=VALUE files ----------------------------------------------
 # kv FILE KEY: the last value of KEY.  A trailing " # comment" is dropped,
@@ -169,6 +179,77 @@ if [ "$cmd" = measure ]; then
     } > "$out"
     cat "$out"
     [ $bad = 0 ] && exit 0 || exit 1
+fi
+
+# ---- manifest -------------------------------------------------------------
+# Field values are Glon strings: a value never contains '"' (replaced by ')
+# and is one line.  CC, EMCC, GLON_CONFIG_FILE, GLON_BUILD_FLAGS and
+# GLON_OUTPUT_FILES come from the Makefile (config-build).
+if [ "$cmd" = manifest ]; then
+    RC=$MDIR/resolved.config
+    [ -f "$RC" ] || { echo "glon-config: manifest needs --dir CONFIG_DIR (with resolved.config)" >&2; exit 2; }
+    q() { printf '%s' "$*" | tr '\n"' " '" | sed 's/ *$//'; }
+    f() { printf '    %s: "%s"\n' "$1" "$(q "$2")"; }
+    TGT=$(kv "$RC" TARGET); TKIND=$(kv "$RC" TARGET_KIND); OUTS=$(kv "$RC" OUTPUTS)
+    STATUS=$(kv "$RC" STATUS)
+    cd "$ROOT" || exit 2
+    # outputs are excluded from the dirty check (some WASM modules are tracked)
+    set -f; ex=; for o in $OUTS; do ex="$ex :(exclude)$o"; done
+    dirty=$(git status --porcelain --untracked-files=no -- . $ex 2>/dev/null | cut -c4- | tr '\n' ' '); set +f
+    if git rev-parse HEAD >/dev/null 2>&1; then [ -n "$dirty" ] && dstate="yes: $dirty" || dstate=no; else dstate=unknown; fi
+    if [ "$STATUS" != supported ]; then record="development ($STATUS combination)"
+    elif [ "$dstate" != no ]; then record="development (dirty tree)"
+    else record=reproducible; fi
+    if bash check-frozen-s1.sh >/dev/null 2>&1; then fz="pass $(git rev-parse --short=12 's1-frozen-v1^{commit}' 2>/dev/null)"; else fz=fail; fi
+    out=$MDIR/manifest.glon
+    {
+        echo ";; manifest.glon -- GPK-2 build manifest (scripts/glon-config.sh manifest; do not edit)"
+        echo ";; one 'name: value' field per line: read with sed/awk, or load as Glon data"
+        echo "glon-build-manifest: ["
+        echo "    format: 1"
+        f config-hash "$(kv "$RC" CONFIG_HASH)"
+        f config-file "${GLON_CONFIG_FILE:-}"
+        f target "$TGT"; f target-kind "$TKIND"; f make-goal "$(kv "$RC" MAKE_GOAL)"
+        f profile "$(kv "$RC" PROFILE)"; f capabilities "$(kv "$RC" CAPABILITIES)"; f modules "$(kv "$RC" MODULES)"
+        f libraries "$(kv "$RC" LIBRARIES)"; f lib-chain "$(kv "$RC" LIB_CHAIN)"
+        f platform "$(kv "$RC" PLATFORM)"; f cflags-selected "$(kv "$RC" CFLAGS)"
+        f status "$STATUS"; f evidence "$(kv "$RC" EVIDENCE)"; f record "$record"
+        f catalogue-sha256 "$(kv "$RC" CATALOGUE_SHA256)"
+        f source-commit "$(kv "$RC" SOURCE_COMMIT)"; f source-dirty "$dstate"
+        f frozen-s1 "$fz"
+        f host "$(uname -sm)"
+        if [ "$TKIND" = wasm ]; then
+            f emcc "$("${EMCC:-emcc}" --version 2>/dev/null | head -1)"
+            f emsdk-pin "$(kv "$CFG/targets/$TGT.target" EMSDK_VERSION)"
+            f build-flags "fixed by the make rule for $(kv "$RC" MAKE_GOAL)"
+        else
+            f cc "$(${CC:-cc} --version 2>/dev/null | head -1)"
+            f build-flags "${GLON_BUILD_FLAGS:-}"
+        fi
+        for d in $(kv "$RC" HOST_DEPS); do
+            printf '    dep: ["%s" "%s"]\n' "$d" "$(q "$(sh -c "$(kv "$CFG/deps/$d.dep" VERSION)" 2>/dev/null)")"
+        done
+        dp=$(kv "$RC" DEPS)
+        [ -n "$dp" ] && printf '    deps-tree: ["%s" "%s"]\n' "$(q "$dp")" "$( [ -f "$dp/MANIFEST" ] && sha256 < "$dp/MANIFEST" || echo missing)"
+        if [ -f "$MDIR/budget.txt" ]; then
+            f budget "$(sed -n 's/^BUDGET //p' "$MDIR/budget.txt")"; f budget-result "$(sed -n 's/^RESULT=//p' "$MDIR/budget.txt")"
+        else f budget "not measured (make CONFIG=... config-check)"; fi
+        if [ "$TKIND" = wasm ]; then
+            if [ -n "$WASMVAL" ] && [ -f "$WASMVAL" ]; then f wasm-validation "$(grep '^WASM_VALIDATION ' "$WASMVAL" | tail -1)"
+            else f wasm-validation "not run (bash scripts/ci/wasm-validation.sh OUT_DIR)"; fi
+        fi
+        # the files this build produced (from the Makefile: glon and the
+        # libraries it stages), else the target's OUTPUTS
+        for o in ${GLON_OUTPUT_FILES:-$OUTS}; do
+            if [ -d "$o" ]; then ls "$o" | LC_ALL=C sort | sed "s|^|$o/|"; else echo "$o"; fi
+        done | while IFS= read -r o; do
+            if [ -f "$o" ]; then printf '    output: ["%s" "%s" %s]\n' "$o" "$(sha256 < "$o")" "$(wc -c < "$o" | tr -d ' ')"
+            else printf '    output: ["%s" "missing" 0]\n' "$o"; fi
+        done
+        echo "]"
+    } > "$out"
+    echo "manifest: $out ($record)"
+    exit 0
 fi
 
 # ---- the selection --------------------------------------------------------

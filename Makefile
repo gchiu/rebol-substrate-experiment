@@ -1103,9 +1103,17 @@ config-test:
 # GPK-2 C3: build what a configuration file describes (its target's goal:
 # glon, or a WASM module) -- make CONFIG=FILE config-build.  make CONFIG=FILE
 # glon works too for native-cli selections.
+# GPK-2 C5: config-build then writes build/config/<hash>/manifest.glon (the
+# resolved configuration, source revision, toolchain, dependency versions and
+# output hashes; the budget when config-check ran first).  Give
+# GLON_WASM_VALIDATION=OUT/results.txt (scripts/ci/wasm-validation.sh) to
+# record the WASM validation.  make glon without CONFIG writes no manifest.
 ifneq ($(strip $(CONFIG)),)
 config-build: $(CONFIG_GOAL)
 	@echo "config-build: $(CONFIG_GOAL) for $(CONFIG) (target $(CONFIG_TARGET), configuration $(CONFIG_HASH))"
+	@CC='$(CC)' EMCC='$(EMCC)' GLON_CONFIG_FILE='$(CONFIG)' GLON_BUILD_FLAGS='$(strip $(CFLAGS) $(GLON_MEMORY_CFLAGS) $(GLON_MODULE_CFLAGS))' \
+	  GLON_OUTPUT_FILES='$(if $(filter glon,$(CONFIG_GOAL)),glon $(sort $(GLON_TARGET_LIBS)),$(CONFIG_GOAL))' \
+	  sh scripts/glon-config.sh manifest --dir $(CONFIG_DIR) $(if $(GLON_WASM_VALIDATION),--wasm-validation $(GLON_WASM_VALIDATION))
 else
 config-build:
 	@echo "config-build: give CONFIG=FILE (see config/README.md)"; exit 2
