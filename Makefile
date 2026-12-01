@@ -1143,6 +1143,14 @@ config-costs-test:
 	sh tests/config/costs_test.sh
 .PHONY: config-costs-test
 
+# GPK-2 C5: manifests and reproducibility -- every manifest field, a relinked
+# rebuild gives an identical manifest, the equivalent direct build has the
+# recorded bytes; the WASM targets when emcc is available.  It rebuilds
+# ./glon many times: run it on the GPK-2 Linux runner.
+config-manifest-test:
+	sh tests/config/manifest_test.sh
+.PHONY: config-manifest-test
+
 # GPK-2 C3: configuration-file builds give the same bytes as direct builds
 # (every validated native combination, a reversed MODULES order, a CFLAGS
 # sample, the default; the WASM targets when emcc is available).  It rebuilds

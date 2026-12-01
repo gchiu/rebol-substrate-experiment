@@ -2,10 +2,12 @@
 # scripts/ci/gpk2-linux.sh - the GPK-2 (configurable builds) verification
 # suite for one Linux runner: frozen S1, the constrained regression target,
 # compilation of the default and sample configurations, the configuration
-# validator, the C4 budget check and cost re-measurement, and C3 parity.
+# validator, the C4 budget check and cost re-measurement, the C5 manifests
+# and reproducibility (WASM targets too when emcc is on PATH), and C3 parity.
 #
 #   GPK2_SUITE=quick  (default) everything above except C3 parity
-#   GPK2_SUITE=full   adds config-parity-test (rebuilds ./glon many times)
+#   GPK2_SUITE=full   adds scripts/ci/wasm-validation.sh (recorded in the WASM
+#                     manifests) and config-parity-test
 #
 # It is the development check (.github/workflows/gpk-2-linux.yml); the full
 # five-platform matrix (scripts/ci/native-suite.sh) stays for integration.
@@ -80,6 +82,20 @@ run_step config make config-test
 run_step config-build config_build_samples
 run_step config-check config_check_samples
 run_step config-costs make config-costs-test
+# C5: WASM validation (full suite) in a separate worktree of HEAD, so its
+# rebuilt (partly tracked) modules do not dirty this tree; the manifests then
+# record its result.
+LOG_ABS=$(cd "$LOG_DIR" && pwd)
+wasm_validation() {
+    command -v emcc >/dev/null 2>&1 || { echo "no emcc"; return 1; }
+    wt=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/gpk2-wasmval.XXXXXX")/tree
+    git worktree add --detach "$wt" HEAD && (cd "$wt" && bash scripts/ci/wasm-validation.sh "$LOG_ABS/wasm-validation")
+}
+if [ "$SUITE" = full ]; then
+    run_step wasm-validation wasm_validation
+    [ -f "$LOG_ABS/wasm-validation/results.txt" ] && export GLON_WASM_VALIDATION="$LOG_ABS/wasm-validation/results.txt"
+fi
+run_step config-manifest env GPK2_MANIFEST_OUT="$LOG_ABS/manifests" make config-manifest-test
 if [ "$SUITE" = full ]; then
     run_step config-parity make config-parity-test
 fi
