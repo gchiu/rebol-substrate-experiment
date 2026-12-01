@@ -5,6 +5,7 @@
 #   sh scripts/glon-config.sh check   [SELECTION] [--format=text|kv] [--no-host-checks]
 #   sh scripts/glon-config.sh resolve [SELECTION] [--out DIR] [--no-host-checks]
 #   sh scripts/glon-config.sh list    [--format=kv]
+#   sh scripts/glon-config.sh measure --dir CONFIG_DIR --probe BUDGET_PROBE
 #
 # SELECTION is either --config FILE (a KEY=VALUE glon.config) or direct
 # options: --target T --profile P --capabilities "a,b" --libraries "x y"
@@ -23,13 +24,20 @@
 #   7 host deps    each dependency's probe; a pinned tree's MANIFEST
 # It needs only POSIX sh and awk: no compiler, no glon.  Exit status: 0 valid,
 # 1 invalid, 2 usage.  STATUS=supported only for config/validated.list.
+#
+# measure (make CONFIG=... config-check) runs the budget probe built for the
+# configuration's profile over its library chain: the authoritative code,
+# loader, global, symbol and site use.  Each library's measured code cost and
+# the runtime size must equal the catalogue's (drift is an error); tight
+# code (< TIGHT_CODE) and capacities over 90% used are warnings.  It writes
+# CONFIG_DIR/budget.txt.
 set -u
 LC_ALL=C; export LC_ALL
 
 cmd=${1:-}; [ $# -gt 0 ] && shift
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 CFG=$ROOT/config
-FORMAT=text; HOSTCHECK=1; SELFILE=; OUT=
+FORMAT=text; HOSTCHECK=1; SELFILE=; OUT=; MDIR=; MPROBE=
 S_TARGET=; S_PROFILE=; S_CAPS=; S_LIBS=; S_CFLAGS=; S_DEPS=; S_PLATFORM=; DIRECT=0
 
 usage() { sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
@@ -46,11 +54,13 @@ while [ $# -gt 0 ]; do
     --format=*) FORMAT=${1#*=}; shift ;;
     --no-host-checks) HOSTCHECK=0; shift ;;
     --out) OUT=${2:-}; shift 2 ;;
+    --dir) MDIR=${2:-}; shift 2 ;;
+    --probe) MPROBE=${2:-}; shift 2 ;;
     -h|--help) usage ;;
     *) echo "glon-config: unknown argument '$1'" >&2; exit 2 ;;
     esac
 done
-case $cmd in check|resolve|list) ;; *) usage ;; esac
+case $cmd in check|resolve|list|measure) ;; *) usage ;; esac
 
 # ---- reading KEY=VALUE files ----------------------------------------------
 # kv FILE KEY: the last value of KEY.  A trailing " # comment" is dropped,
@@ -70,6 +80,7 @@ keys_of() { awk '/^[ \t]*#/ { next } { i = index($0, "="); if (i) { k = substr($
 words() { echo "$*" | tr ',' ' ' | tr -s ' \t' '  ' | sed 's/^ //; s/ $//'; }
 has() { case " $1 " in *" $2 "*) return 0 ;; esac; return 1; }
 
+lib_name_of_path() { for _f in "$CFG"/libraries/*.library; do [ "$(kv "$_f" PATH)" = "$1" ] && { kv "$_f" NAME; return; }; done; }
 sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum | cut -d' ' -f1; else shasum -a 256 | cut -d' ' -f1; fi; }
 
 host_platform() {
@@ -111,6 +122,52 @@ if [ "$cmd" = list ]; then
         echo "LIBRARY name=$(kv "$f" NAME) path=$(kv "$f" PATH) cost_code=$(kv "$f" COST_CODE) requires=\"$(kv "$f" REQUIRES_LIBS)\""
     done
     exit 0
+fi
+
+# ---- measure --------------------------------------------------------------
+if [ "$cmd" = measure ]; then
+    RC=$MDIR/resolved.config
+    [ -f "$RC" ] && [ -x "$MPROBE" ] || { echo "glon-config: measure needs --dir (with resolved.config) and an executable --probe" >&2; exit 2; }
+    PROFILE=$(kv "$RC" PROFILE); PF=$ROOT/profiles/$PROFILE.profile
+    paths=$(kv "$RC" LIB_PATHS)
+    out=$MDIR/budget.txt
+    ( cd "$ROOT" && "$MPROBE" "$ROOT" $paths ) > "$out.raw" 2>&1; prc=$?
+    bad=0; warns=0
+    {
+        echo "# budget of configuration $(kv "$RC" CONFIG_HASH): target $(kv "$RC" TARGET), profile $PROFILE, capabilities: $(kv "$RC" CAPABILITIES)"
+        rt=$(sed -n 's/^RUNTIME code=\([0-9]*\).*/\1/p' "$out.raw")
+        if [ "$(kv "$PF" MEM_CELLS)" = 65536 ]; then want=$(kv "$CFG/runtime.conf" RUNTIME_CODE_MAP64K); else want=$(kv "$CFG/runtime.conf" RUNTIME_CODE_MAP); fi
+        if [ "$rt" = "$want" ]; then echo "ok runtime: $rt code cells (catalogue $want)"
+        else echo "ERROR runtime: $rt code cells, catalogue says $want (update config/runtime.conf)"; bad=1; fi
+        while IFS= read -r line; do
+            case $line in
+            "LIB path="*)
+                p=$(echo "$line" | sed 's/^LIB path=\([^ ]*\).*/\1/'); okf=$(echo "$line" | sed -n 's/.* ok=\([01]\).*/\1/p')
+                d=$(echo "$line" | sed -n 's/.* code=+\([0-9]*\).*/\1/p')
+                if [ "$okf" != 1 ]; then echo "ERROR load: $p did not load: $(echo "$line" | cut -d' ' -f4-)"; bad=1; continue; fi
+                n=$(lib_name_of_path "$p")
+                if [ -n "$n" ]; then
+                    c=$(kv "$CFG/libraries/$n.library" COST_CODE)
+                    if [ "$d" = "$c" ]; then echo "ok library $n: +$d code cells (catalogue $c)"
+                    else echo "ERROR library $n: +$d code cells, catalogue says $c (update config/libraries/$n.library)"; bad=1; fi
+                else echo "ok application file $p: +$d code cells (not catalogued)"; fi ;;
+            esac
+        done < "$out.raw"
+        last=$(grep '^LIB \|^START ' "$out.raw" | tail -1)
+        cap=$(sed -n '1p' "$out.raw")
+        v() { echo "$2" | sed -n "s/.* $1=\([0-9-]*\).*/\1/p"; }
+        free=$(v free "$last"); tight=$(kv "$CFG/runtime.conf" TIGHT_CODE)
+        echo "BUDGET code_free=$free code_limit=$(v code_limit "$cap") loader_used=$(v loader_used "$last")/$(v loader_cap "$cap") globals=$(v globals "$last")/$(v globals_cap "$cap") symbols=$(v symbols "$last")/$(v symbols_cap "$cap") sites=$(v sites "$last")/$(v sites_cap "$cap")"
+        [ -n "$free" ] && [ "$free" -lt "$tight" ] && { echo "WARN code: only $free code cells remain beyond the reserve (tight)"; warns=1; }
+        for k in loader_used:loader_cap globals:globals_cap symbols:symbols_cap sites:sites_cap; do
+            u=$(v "${k%%:*}" "$last"); c=$(v "${k#*:}" "$cap")
+            [ -n "$u" ] && [ -n "$c" ] && [ "$c" -gt 0 ] && [ $((u * 10)) -gt $((c * 9)) ] && { echo "WARN ${k%%:*}: $u of $c used (over 90%)"; warns=1; }
+        done
+        [ $prc = 0 ] || bad=1
+        [ $bad = 0 ] && echo "RESULT=ok" || echo "RESULT=error"
+    } > "$out"
+    cat "$out"
+    [ $bad = 0 ] && exit 0 || exit 1
 fi
 
 # ---- the selection --------------------------------------------------------
@@ -376,6 +433,7 @@ CAPABILITIES=$CAPS
 MODULES=$MODULES
 LIBRARIES=$(words "$S_LIBS")
 LIB_CHAIN=$CHAIN
+LIB_PATHS=$(for l in $CHAIN; do printf '%s ' "$(kv "$CFG/libraries/$l.library" PATH)"; done)$(echo $UNKNOWN_LIBS)
 PLATFORM=$PLATFORM
 CFLAGS=$S_CFLAGS
 DEPS=$S_DEPS

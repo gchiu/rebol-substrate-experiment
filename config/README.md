@@ -37,3 +37,18 @@ PLATFORM=linux                    # optional; default: this host
 **Rules.** Memory profiles and capabilities are independent: an option
 never names a profile, and their relation is expressed only as predicates
 (`PROFILE_REQUIRES=TASKS>=1`) and the code budget.
+
+**Commands.**
+
+| Command | What it does |
+|---|---|
+| `sh scripts/glon-config.sh check --config FILE` | validates a selection (no compiler needed) |
+| `make CONFIG=FILE config-build` | builds the target's goal (`glon` or a WASM module) from the selection (C3) |
+| `make CONFIG=FILE config-check` | builds `tests/config/budget_probe.c` with the selection's memory profile, loads its library chain and writes `build/config/<hash>/budget.txt`: free code cells, loader, globals, symbols and sites. A library cost or runtime size that differs from the catalogue is an error; tight code and capacities over 90% used are warnings (C4). |
+| `make config-test` | validator and catalogue tests |
+| `make config-costs-test` | re-measures the runtime size and every library's `COST_CODE` in constrained, desktop-4m, large and server-https |
+| `make config-parity-test` | configuration-file builds are byte-identical to direct builds (slow) |
+
+During development these run on one Ubuntu runner
+(`.github/workflows/gpk-2-linux.yml`, `scripts/ci/gpk2-linux.sh`). The
+five-platform matrix is for integration only.

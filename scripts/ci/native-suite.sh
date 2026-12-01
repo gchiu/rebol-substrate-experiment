@@ -212,6 +212,7 @@ run_step task-iter-cli make task-iter-cli-test
 
 # ---- GPK-2: build configuration catalogue and validator --------------------
 run_step config make config-test
+run_step config-costs make config-costs-test
 
 # ---- explicit build matrix and sizes --------------------------------------
 run_step sizes sizes

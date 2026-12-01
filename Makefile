@@ -1112,6 +1112,29 @@ config-build:
 endif
 .PHONY: config-build
 
+# GPK-2 C4: the authoritative budget of a configuration -- make CONFIG=FILE
+# config-check builds tests/config/budget_probe.c with the configuration's
+# memory profile (as glon is built) and loads the configuration's library
+# chain: actual free code cells, loader, globals, symbols, sites; each
+# library's code cost and the runtime size must equal the catalogue's.
+# Writes build/config/<hash>/budget.txt.
+ifneq ($(strip $(CONFIG)),)
+config-check: tests/config/budget_probe.c $(R0S1_RUNTIME_HEADERS) $(GLON_PROFILE_DEPS)
+	$(CC) -std=c17 -fwrapv -O1 -w $(GLON_MEMORY_CFLAGS) -I. -o $(CONFIG_DIR)/budget_probe tests/config/budget_probe.c r0_s1_runtime.c r0_s1_session.c r0_s1_show.c $(GLON_S1_SRC) -lm
+	sh scripts/glon-config.sh measure --dir $(CONFIG_DIR) --probe $(CONFIG_DIR)/budget_probe
+else
+config-check:
+	@echo "config-check: give CONFIG=FILE (see config/README.md)"; exit 2
+endif
+.PHONY: config-check
+
+# GPK-2 C4: the catalogue's costs are true -- the runtime size and every
+# library's code cost re-measured in the 64K map, desktop-4m, large and
+# server-https; a library that cannot fit must fail to load there too.
+config-costs-test:
+	sh tests/config/costs_test.sh
+.PHONY: config-costs-test
+
 # GPK-2 C3: configuration-file builds give the same bytes as direct builds
 # (every validated native combination, a reversed MODULES order, a CFLAGS
 # sample, the default; the WASM targets when emcc is available).  It rebuilds
