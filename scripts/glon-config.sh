@@ -193,8 +193,10 @@ if [ "$cmd" = manifest ]; then
     TGT=$(kv "$RC" TARGET); TKIND=$(kv "$RC" TARGET_KIND); OUTS=$(kv "$RC" OUTPUTS)
     STATUS=$(kv "$RC" STATUS)
     cd "$ROOT" || exit 2
-    # outputs are excluded from the dirty check (some WASM modules are tracked)
-    set -f; ex=; for o in $OUTS; do ex="$ex :(exclude)$o"; done
+    # every catalogue target's outputs are excluded from the dirty check: they
+    # are build products, never sources (some WASM modules are tracked, and
+    # building one target may leave another's module rebuilt)
+    set -f; ex=; for o in $(for t in "$CFG"/targets/*.target; do kv "$t" OUTPUTS; done); do ex="$ex :(exclude)$o"; done
     dirty=$(git status --porcelain --untracked-files=no -- . $ex 2>/dev/null | cut -c4- | tr '\n' ' '); set +f
     if git rev-parse HEAD >/dev/null 2>&1; then [ -n "$dirty" ] && dstate="yes: $dirty" || dstate=no; else dstate=unknown; fi
     if [ "$STATUS" != supported ]; then record="development ($STATUS combination)"

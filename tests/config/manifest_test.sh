@@ -11,7 +11,9 @@
 # With emcc available, the same for the four WASM targets (with
 # GLON_WASM_VALIDATION=FILE the manifests record that result).  An invalid
 # WASM selection stops config-build with its diagnostic.
-# GPK2_EXPECT_CLEAN=1 (CI) also requires record "reproducible".
+# GPK2_EXPECT_CLEAN=1 (CI) also requires a clean tree for every build and
+# record "reproducible" for supported combinations ("development
+# (unvalidated combination)" otherwise, e.g. desktop-loop).
 # It rebuilds ./glon many times; run it on a runner (make config-manifest-test).
 set -u
 cd "$(dirname "$0")/../.."
@@ -30,7 +32,11 @@ check_fields() {  # check_fields LABEL MANIFEST
     outs "$2" | grep -q . || miss="$miss output"
     outs "$2" | grep -q '"missing" 0\]' && miss="$miss (an output is missing)"
     [ "$(fld "$2" frozen-s1 | cut -d' ' -f1)" = pass ] || miss="$miss frozen-s1=pass"
-    if [ "${GPK2_EXPECT_CLEAN:-0}" = 1 ]; then [ "$(fld "$2" record)" = reproducible ] || miss="$miss record=reproducible($(fld "$2" record); dirty: $(fld "$2" source-dirty))"; fi
+    if [ "${GPK2_EXPECT_CLEAN:-0}" = 1 ]; then
+        [ "$(fld "$2" source-dirty)" = no ] || miss="$miss source-dirty=no($(fld "$2" source-dirty))"
+        if [ "$(fld "$2" status)" = supported ]; then want=reproducible; else want="development ($(fld "$2" status) combination)"; fi
+        [ "$(fld "$2" record)" = "$want" ] || miss="$miss record=$want($(fld "$2" record))"
+    fi
     [ -z "$miss" ] && ok "$1: manifest fields complete ($(fld "$2" record))" || bad "$1: manifest lacks:$miss"
 }
 
