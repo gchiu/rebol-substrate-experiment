@@ -2367,26 +2367,27 @@ static void emit_collect(void) {
      * record is stale and is not traced.
      *
      * A record's saved world -- IP, SP, RP, CUR, END, CTX, BLK, FRAME -- is
-     * written only when the task is created (mnew-task) or suspends (yield,
-     * task-wait), and read only when a scheduler dispatches it.  While the
-     * task runs, its world is in the registers and its own stacks, roots
-     * already: RV_CTX, RV_FRAME (each frame's saved context), RV_CHILD,
-     * RV_CLOSURE, the data stack [SP0, base + DS_OFF) and the return stack's
-     * closures [RP0, base + RS_OFF).  The record holds the snapshot of the
-     * last suspension: what in it is still live is reachable from that
-     * world, the rest is dead.  Tracing it scanned dead cells (the
-     * collector's own working cells among them) and dead stack contexts and
-     * frames, and fail-stopped on a raw value when the task's last yield was
-     * deeper on its data stack than the collection.  TREC_BLK names the
-     * wrapper block in the task table and is never traced; TREC_RESP is set
-     * and read while the task runs and stays a root (above).
+     * written only when the task library creates the task or the task gives
+     * up control, and read only when the task library enters it again.
+     * While the task runs, its world is in the registers and its own stacks,
+     * roots already: RV_CTX, RV_FRAME (each frame's saved context),
+     * RV_CHILD, RV_CLOSURE, the data stack [SP0, base + DS_OFF) and the
+     * return stack's closures [RP0, base + RS_OFF).  The record holds the
+     * snapshot taken when the task last gave up control: what in it is still
+     * live is reachable from that world, the rest is dead.  Tracing it
+     * scanned dead cells (the collector's own working cells among them) and
+     * dead stack contexts and frames, and fail-stopped on a raw value when
+     * the snapshot was taken deeper on the task's data stack than the
+     * collection.  TREC_BLK names the wrapper block in the task table and is
+     * never traced; TREC_RESP is set and read while the task runs and stays
+     * a root (above).
      *
      * Running = a task world is active (SP0 above the main data stack, as
-     * classified above) and this is the record M1_CUR_TASK names.  Every
-     * scheduler (task.glon, the M1 tests, the shop demos) sets M1_CUR_TASK to
-     * the record it resumes before switching stacks, and yield saves into
-     * that record; in the main world nothing is running and every RUNNABLE
-     * record is a suspended task, traced as before. */
+     * classified above) and this is the record M1_CUR_TASK names: every task
+     * library (task.glon, the M1 tests, the shop demos) sets M1_CUR_TASK to
+     * the record it enters before changing stacks, and saves the task's
+     * world into that record.  In the main world nothing is running and every
+     * RUNNABLE record is traced as before. */
     e_cell(GC_C4); e_cell(M1_CUR_TASK); asm_host(HOST_NE);
     e_cell(GC_C1); asm_lit(R0S1_DS_INIT); asm_host(HOST_LE);
     asm_host(HOST_ADD);
