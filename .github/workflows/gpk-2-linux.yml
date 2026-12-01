@@ -1,0 +1,73 @@
+# GPK-2 development check: one Ubuntu runner, Linux only.  Builds the default
+# and sample configurations and runs the configuration validator, the C4
+# budget check and cost re-measurement, the constrained regression target and
+# (suite=full) the C3 parity test.  Logs and budget reports are uploaded.
+#
+# This is not the integration qualification: the five-platform matrix
+# (glon-native-matrix.yml) is left to integration and is not triggered here.
+#
+# Triggers: manual dispatch, and pushes to design/gpk-2-* branches only (a
+# workflow_dispatch-only file cannot be dispatched until it is on the default
+# branch).  Set suite=full on dispatch for the parity test, or put
+# [gpk2-full] in the head commit message.
+name: GPK-2 Linux check
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'quick, or full (adds config-parity-test)'
+        required: true
+        default: 'quick'
+        type: choice
+        options: [quick, full]
+  push:
+    branches: ['design/gpk-2-*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gpk-2-linux-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  S1_FROZEN: f90496c26dc45c7a387d8fc8639cd2781507d3d2
+
+jobs:
+  gpk2-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source and frozen tag
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libssl-dev openssl libsqlite3-dev
+
+      - name: Fetch and verify frozen-S1 tag
+        run: |
+          git fetch origin '+refs/tags/s1-frozen-v1:refs/tags/s1-frozen-v1'
+          test "$(git rev-parse 's1-frozen-v1^{commit}')" = "$S1_FROZEN"
+
+      - name: GPK-2 Linux suite
+        env:
+          CI_LOG_DIR: ci-logs
+          GPK2_SUITE: ${{ inputs.suite || (contains(github.event.head_commit.message, '[gpk2-full]') && 'full') || 'quick' }}
+        run: bash scripts/ci/gpk2-linux.sh
+
+      - name: Upload logs and budget reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gpk2-linux-logs-${{ github.run_number }}
+          path: |
+            ci-logs/
+            build/config/*/budget.txt
+            build/config/*/resolved.config
+          if-no-files-found: warn
