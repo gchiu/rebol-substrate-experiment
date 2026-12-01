@@ -1050,14 +1050,14 @@ task-iter-test:
 	@mkdir -p $(TASK_ITER_DIR)
 	@for p in $(TASK_ITER_PROFILES); do \
 	  $(MAKE) --no-print-directory task-iter-one MEM_PROFILE=$$p > $(TASK_ITER_DIR)/$$p.log 2>&1; rc=$$?; \
-	  grep -E '^  FAIL|^  known-defect|^TASK-ITER-1|collector defect|KNOWN DEFECT|GLON_LOOP|code cells' $(TASK_ITER_DIR)/$$p.log; \
+	  grep -E '^  FAIL|^TASK-ITER-1|GLON_LOOP|code cells' $(TASK_ITER_DIR)/$$p.log; \
 	  [ $$rc = 0 ] && grep -q 'GLON_LOOP PASS' $(TASK_ITER_DIR)/$$p.log || exit 1; done
 	@echo "task-iter-test: PASS ($(TASK_ITER_PROFILES))"
 task-iter-san-test:
 	@mkdir -p $(TASK_ITER_DIR)
 	@for p in $(TASK_ITER_PROFILES); do \
 	  $(MAKE) --no-print-directory task-iter-san-one MEM_PROFILE=$$p > $(TASK_ITER_DIR)/san-$$p.log 2>&1; rc=$$?; \
-	  grep -E '^  FAIL|^TASK-ITER-1|KNOWN DEFECT|GLON_LOOP|ERROR: |runtime error' $(TASK_ITER_DIR)/san-$$p.log; \
+	  grep -E '^  FAIL|^TASK-ITER-1|GLON_LOOP|ERROR: |runtime error' $(TASK_ITER_DIR)/san-$$p.log; \
 	  [ $$rc = 0 ] && grep -q 'GLON_LOOP PASS' $(TASK_ITER_DIR)/san-$$p.log || exit 1; done
 	@echo "task-iter-san-test: PASS ($(TASK_ITER_PROFILES), ASan+UBSan, quick)"
 task-iter-cli-test:

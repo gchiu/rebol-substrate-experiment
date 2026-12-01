@@ -2355,8 +2355,6 @@ static void emit_collect(void) {
     e_cell(GC_C4); asm_lit(TREC_STATE); asm_host(HOST_ADD); asm_fetch();
     asm_lit(TASK_RUNNABLE); asm_host(HOST_EQ);
     cell j_skip = asm_zbranch_fwd();
-    e_cell(GC_C4); asm_lit(TREC_CTX); asm_host(HOST_ADD); asm_fetch(); asm_call(r_mark_value);
-    e_cell(GC_C4); asm_lit(TREC_FRAME); asm_host(HOST_ADD); asm_fetch(); asm_call(r_mark_frame);
     /* GLON-C3-2 (W5.1 H2D): a RUNNABLE task's response value is a root, marked
      * by the same r_mark_value as TREC_CTX.  task.glon keeps the field none (an
      * immediate) outside a task's life, so this marks nothing for records that
@@ -2365,6 +2363,36 @@ static void emit_collect(void) {
 #ifndef R0S1_NO_TASK_RESP_ROOT
     e_cell(GC_C4); asm_lit(TREC_RESP); asm_host(HOST_ADD); asm_fetch(); asm_call(r_mark_value);
 #endif
+    /* GC-STALE-TREC (GPK-1 TASK-ITER-1): the rest of the RUNNING task's own
+     * record is stale and is not traced.
+     *
+     * A record's saved world -- IP, SP, RP, CUR, END, CTX, BLK, FRAME -- is
+     * written only when the task is created (mnew-task) or suspends (yield,
+     * task-wait), and read only when a scheduler dispatches it.  While the
+     * task runs, its world is in the registers and its own stacks, roots
+     * already: RV_CTX, RV_FRAME (each frame's saved context), RV_CHILD,
+     * RV_CLOSURE, the data stack [SP0, base + DS_OFF) and the return stack's
+     * closures [RP0, base + RS_OFF).  The record holds the snapshot of the
+     * last suspension: what in it is still live is reachable from that
+     * world, the rest is dead.  Tracing it scanned dead cells (the
+     * collector's own working cells among them) and dead stack contexts and
+     * frames, and fail-stopped on a raw value when the task's last yield was
+     * deeper on its data stack than the collection.  TREC_BLK names the
+     * wrapper block in the task table and is never traced; TREC_RESP is set
+     * and read while the task runs and stays a root (above).
+     *
+     * Running = a task world is active (SP0 above the main data stack, as
+     * classified above) and this is the record M1_CUR_TASK names.  Every
+     * scheduler (task.glon, the M1 tests, the shop demos) sets M1_CUR_TASK to
+     * the record it resumes before switching stacks, and yield saves into
+     * that record; in the main world nothing is running and every RUNNABLE
+     * record is a suspended task, traced as before. */
+    e_cell(GC_C4); e_cell(M1_CUR_TASK); asm_host(HOST_NE);
+    e_cell(GC_C1); asm_lit(R0S1_DS_INIT); asm_host(HOST_LE);
+    asm_host(HOST_ADD);
+    cell j_running = asm_zbranch_fwd();               /* 0: the running task */
+    e_cell(GC_C4); asm_lit(TREC_CTX); asm_host(HOST_ADD); asm_fetch(); asm_call(r_mark_value);
+    e_cell(GC_C4); asm_lit(TREC_FRAME); asm_host(HOST_ADD); asm_fetch(); asm_call(r_mark_frame);
     e_cell(GC_C3); asm_lit(M1_TASK_CELLS); asm_host(HOST_MUL);
     asm_lit(M1_ARENA_BASE); asm_host(HOST_ADD); e_setc(GC_C5);       /* top base */
     /* task stack sentry: a RUNNABLE task's saved SP/RP must lie inside its
@@ -2392,6 +2420,7 @@ static void emit_collect(void) {
     e_cell(GC_C4); asm_lit(TREC_RP); asm_host(HOST_ADD); asm_fetch();
     e_cell(GC_C5); asm_lit(M1_RS_OFF); asm_host(HOST_ADD); asm_call(r_scan_closures);
     asm_patch_here(j_skip);
+    asm_patch_here(j_running);
     e_cell(GC_C3); asm_lit(1); asm_host(HOST_ADD); e_setc(GC_C3);
     asm_branch(tloop);
     asm_patch_here(j_tdone);

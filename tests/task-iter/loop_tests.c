@@ -283,20 +283,11 @@ static void group_tasks(void) {
     CHECK(geti(ebuf) == 3 * tl, "long run: %ld yielding steps in each of 3 tasks", tl);
 }
 
-/* GPK-1 TASK-ITER-1 finding (pre-existing in K2 and R3; independent of
- * loop.glon): the collector marks every RUNNABLE task record as a root,
- * including the running task's own, whose saved SP/RP/CTX/FRAME are stale
- * (from its last yield).  When that yield was deeper on the data stack than
- * the collection, the scan reads dead cells -- the collector's own working
- * cells among them -- and fail-stops on a raw value.  This loop-free program
- * reproduces it; until the collector is fixed, the task collection checks
- * below are reported as known-defect results and not counted. */
+/* GC-STALE-TREC (fixed in the collector with these tests): a collection in
+ * a task used to fail-stop when the task's last yield was deeper on its data
+ * stack -- the normal case for a loop, which yields inside body.  The
+ * loop-free reproducer stays as a check. */
 static const char *gc_repro = "spawn [ x: + 1 + 1 do [ yield 0 ] y: + 1 + 2 + 3 collect ] run-tasks 1";
-static int gc_defect = -1;
-static int known, known_failed;
-#define CHECK_GC(c, ...) do { if (gc_defect) { known++; int ok_ = (c); if (!ok_) known_failed++; \
-        printf("  known-defect (%s): ", ok_ ? "passed" : "failed"); printf(__VA_ARGS__); printf("\n"); } \
-    else CHECK(c, __VA_ARGS__); } while (0)
 
 static void group_gc(void) {
     printf("== E. forced collection\n");
@@ -308,24 +299,27 @@ static void group_gc(void) {
     CHECK(geti(ebuf) == 1, "main: nested loops building strings with a collection each step");
     if (!have_task) return;
     fresh();
-    gc_defect = geti(gc_repro) != 1;
-    printf("  collector defect GC-STALE-TREC (loop-free reproducer `%s`): %s\n", gc_repro,
-           gc_defect ? "PRESENT -- the task checks below are reported, not counted" : "absent");
-    fresh();
     snprintf(ebuf, sizeof ebuf, "k: 0 s: none ok: 1 "
              "spawn [ loop/while [ < k %ld ] [ k: + k 1 s: s/from-int k collect yield either = s/length s s/length s/from-int k [ none ] [ ok: 0 ] ] ] "
              "spawn [ loop/repeat %ld [ collect yield ] ] "
              "spawn [ t: s/from-int 12345 loop/for 'q 0 %ld [ collect yield either = 5 s/length t [ none ] [ ok: 0 ] ] ] "
              "run-tasks + k ok", n, n, n);
-    CHECK_GC(geti(ebuf) == n + 1, "three tasks (while, repeat, for), a collection in every step of each, managed values carried across yields");
-    CHECK_GC(geti("s/length s") == (quick ? 3 : 4), "the last string survives");
+    CHECK(geti(ebuf) == n + 1, "three tasks (while, repeat, for), a collection in every step of each, managed values carried across yields");
+    CHECK(geti("s/length s") == (quick ? 3 : 4), "the last string survives");
     fresh();
-    CHECK_GC(geti("acc: func [tag] [ i: 0 s: none loop/for 'local/i 0 200 [ s: s/from-int + * tag 1000 i yield collect ] s/length s ] "
+    CHECK(geti("acc: func [tag] [ i: 0 s: none loop/for 'local/i 0 200 [ s: s/from-int + * tag 1000 i yield collect ] s/length s ] "
                   "r1: 0 r2: 0 spawn [ r1: acc 1 ] spawn [ r2: acc 22 ] run-tasks + * r1 100 r2") == 4 * 100 + 5,
              "two tasks running the same function, a collection after every yield; each call's string is its own");
     fresh();
-    snprintf(ebuf, sizeof ebuf, "spawn [ %s ] run-tasks 1", "x: + 1 + 1 do [ yield 0 ] y: + 1 + 2 + 3 collect");
-    CHECK_GC(geti(ebuf) == 1, "the loop-free reproducer itself");
+    CHECK(geti("ok: 1 "
+               "nest: func [tag] [ s: s/from-int tag i: 0 t: 0 "
+               "  loop/for 'local/i 0 6 [ loop/while [ < t 1000000 ] [ loop/repeat 3 [ t: + t 1 yield collect ] t: + t 1000000 ] t: 0 ] "
+               "  either str-eq s s/from-int tag [ none ] [ ok: 0 ] ] "
+               "spawn [ nest 111 ] spawn [ nest 222 ] spawn [ loop/repeat 40 [ junk: s/from-int 999 collect yield ] ] "
+               "run-tasks ok") == 1,
+          "nested loops (for, while, repeat) in two tasks, a collection after every yield; locals intact");
+    fresh();
+    CHECK(geti(gc_repro) == 1, "the loop-free reproducer (a yield deeper on the data stack, then a collection)");
 }
 
 static void group_footprint(void) {
@@ -361,7 +355,6 @@ int main(int argc, char **argv) {
     group_tasks();
     group_footprint();
     group_depth();
-    if (known) printf("KNOWN DEFECT GC-STALE-TREC: %d task collection checks reported, %d of them failed (not counted)\n", known, known_failed);
     printf("GLON_LOOP %s (%d checks, %d failures)\n", failures ? "FAIL" : "PASS", checks, failures);
     return failures ? 1 : 0;
 }

@@ -31,6 +31,16 @@
  *      with nothing outside the task's slot written; another task runs
  *      afterwards; the slot is reused; the main world halts cleanly
  *      (R0S1_HALT_RS_EXHAUSTED) at every phase
+ *   G  the running task's own record (GC-STALE-TREC, GPK-1 TASK-ITER-1): it
+ *      is stale while the task runs; a collection after a yield that was
+ *      deeper on the data stack used to scan dead cells and fail-stop.  Each
+ *      case yields deep, then collects (with junk allocated between
+ *      collections, so freed cells are reused) and checks that every live
+ *      value survives: a pending data-stack operand, function locals, a
+ *      captured closure, the running task's own TREC_RESP, a suspended
+ *      task's locals while another task collects, a cancelled task (by
+ *      another task and by itself), a failed task's SIN! argument, and three
+ *      tasks churning collections at varying depths
  */
 #include "r0_s1.h"
 #include "m1_layout.h"
@@ -700,6 +710,64 @@ static void test_worst_case_and_gc(void) {
 /* GLON-C3-2E: run-tasks is main-world only.  From inside a task it raises
  * SIN! [task nested-run-tasks] before the scheduler record is written (it
  * used to overwrite the parked main world's record and run away). */
+/* ---------------------------------------------------------------- G ---- */
+/* Every case: spawn tasks, run them, then read globals the tasks set.  DEEP
+ * leaves three pending operands on the data stack while the task yields, so
+ * the task's saved SP is below where it later collects. */
+#define DEEP "+ 1 + 1 + 1 do [ yield 0 ] "
+#define CHURN "churn "
+static void test_running_record(void) {
+    printf("G: the running task's stale record (GC-STALE-TREC)\n");
+    const char *helpers =
+        "[ churn: func [] [ collect  junk: s/+ \"gamma-\" s/from-int 333  junk: s/+ \"delta-\" s/from-int 444 "
+        "                   junk: none  collect ] ]";
+    struct { const char *src, *check, *what; } cases[] = {
+        { "[ spawn [ x: + 1 + 1 do [ yield 0 ] y: + 1 + 2 + 3 collect ] run-tasks ok: 1 ]", "ok",
+          "G1 the loop-free reproducer: yield with two pending operands, collect shallower" },
+        { "[ ok: 0 spawn [ r: s/+ s/from-int 4242 do [ " DEEP CHURN "\"z\" ] "
+          "  ok: either str-eq r \"4242z\" [ 1 ] [ 0 ] ] run-tasks ]", "ok",
+          "G2 a pending data-stack operand (a managed string) across a deep yield and collections" },
+        { "[ ok: 0 f: func [n] [ s: s/from-int n " CHURN CHURN "s ] "
+          "  spawn [ " DEEP "r: f 777 " CHURN "ok: either str-eq r \"777\" [ 1 ] [ 0 ] ] run-tasks ]", "ok",
+          "G3 a function's locals, the function entered after a deeper yield" },
+        { "[ ok: 0 mk: func [v] [ func [] [ v ] ] "
+          "  g4: func [] [ c: mk s/from-int 55 " DEEP CHURN "c ] "
+          "  spawn [ r: g4 " CHURN "ok: either str-eq r \"55\" [ 1 ] [ 0 ] ] run-tasks ]", "ok",
+          "G4 a closure held in a local, its captured string, across a deep yield" },
+        { "[ ok: 0 spawn [ " DEEP "task-resp-set s/+ \"resp-\" s/from-int 9 " CHURN CHURN
+          "  ok: either str-eq task-resp-get \"resp-9\" [ 1 ] [ 0 ] ] run-tasks ]", "ok",
+          "G5 the running task's own TREC_RESP after a deep yield (still a root)" },
+        { "[ ra: none ga: func [] [ s: s/+ \"keep-\" s/from-int 1 " DEEP DEEP "s ] "
+          "  spawn [ ra: ga ] spawn [ " DEEP CHURN "yield " CHURN CHURN "] run-tasks "
+          "  ok: either str-eq ra \"keep-1\" [ 1 ] [ 0 ] ]", "ok",
+          "G6 a suspended task's locals while another task collects after its own deep yield" },
+        { "[ ra: none okb: 0 ga: func [] [ s: s/from-int 31 repeat 5 [ yield ] s ] "
+          "  ha: spawn [ ra: ga ] "
+          "  spawn [ " DEEP "task-cancel ha " CHURN "t: s/from-int 2 " CHURN "okb: either str-eq t \"2\" [ 1 ] [ 0 ] ] "
+          "  run-tasks ok: either = none ra [ * okb + 1 tasks/pending? ] [ 0 ] ]", "ok",
+          "G7 a task cancelled by another: the canceller collects; nothing left pending" },
+        { "[ ok: 0 spawn [ " DEEP "task-cancel self t: s/from-int 77 " CHURN
+          "  ok: either str-eq t \"77\" [ 1 ] [ 0 ] ] run-tasks ok: * ok + 1 tasks/pending? ]", "ok",
+          "G8 a running task that cancels itself, then collects and finishes" },
+        { "[ ok: 0 spawn [ " DEEP "raise create-sin 'test 'fail s/+ \"lost-\" s/from-int 5 ] "
+          "  spawn [ yield yield e2: tasks/error " CHURN CHURN
+          "          ok: either sin? e2 [ either str-eq sin-arg e2 \"lost-5\" [ 1 ] [ 0 ] ] [ 0 ] ] run-tasks ]", "ok",
+          "G9 a failed task's SIN! argument (a managed string) while another task collects" },
+        { "[ gk: func [k] [ s: s/from-int k repeat 12 [ + 1 + 1 do [ yield 0 ] churn ] s ] "
+          "  r1: none r2: none r3: none "
+          "  spawn [ r1: gk 101 ] spawn [ x: + 1 do [ yield 0 ] r2: gk 202 ] spawn [ r3: gk 303 ] run-tasks "
+          "  ok: either str-eq r1 \"101\" [ either str-eq r2 \"202\" [ either str-eq r3 \"303\" [ 1 ] [ 0 ] ] [ 0 ] ] [ 0 ] ]", "ok",
+          "G10 three tasks yielding at varying depths, each collecting at every step" },
+    };
+    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; i++) {
+        if (fresh() || run_src(helpers, "G helpers")) { CHECK(0, cases[i].what); continue; }
+        long g0 = r0_s1_gc_count();
+        int rc = run_src(cases[i].src, cases[i].what);
+        long g1 = r0_s1_gc_count();
+        CHECK(rc == 0 && geti(cases[i].check) == 1 && g1 > g0, cases[i].what);
+    }
+}
+
 static void test_nested_run_tasks(void) {
     printf("F: nested run-tasks is rejected (C3-2E)\n");
     /* sched-ck: a checksum of the scheduler record's 8 cells, read from
@@ -754,6 +822,7 @@ int main(int argc, char **argv) {
     test_stacks();
     test_worst_case_and_gc();
     test_nested_run_tasks();
+    test_running_record();
     printf("TASK_RUNTIME %s: %d checks, %d failed\n", failures ? "FAIL" : "PASS", checks, failures);
     return failures ? 1 : 0;
 }
