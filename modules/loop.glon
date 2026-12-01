@@ -1,0 +1,150 @@
+;; modules/loop.glon (copied to glon-lib/) -- TASK-ITER-1: iteration at
+;; constant return-stack depth.  Optional: MODULES=loop, independent of
+;; MODULES=task; not loaded by the constrained 64K or WASM default builds.
+;;
+;;   loop/while cond body       evaluate block cond; while its value is truthy,
+;;                              evaluate block body and evaluate cond again
+;;   loop/repeat n body         evaluate block body n times
+;;   loop/for 'word lo hi body  for each integer lo <= i < hi, ascending by 1:
+;;                              assign word i, then evaluate block body
+;;
+;; Each answers none.  The results of every evaluation of body (and of cond
+;; apart from its truth) are discarded.
+;;
+;; Evaluation.  cond and body are evaluated exactly as `do` evaluates a block:
+;; in place, in the caller's context, so a function's parameters and locals
+;; are visible and assignable inside them.  A loop costs a fixed number of
+;; return-stack cells (its own call plus one RUN-BLOCK at a time), whatever
+;; the number of iterations; the loop's state lives on the caller's data
+;; stack.  A loop inside a task is therefore suspended and resumed with the
+;; task (yield anywhere in cond or body), needs no nested run-tasks, and a
+;; collection sees its blocks as roots of that task's stack.
+;;
+;; Truth.  As either: cond's value is false if it is none or 0, true
+;; otherwise.  cond's value is the last value its evaluation produced; a cond
+;; that produces no value (an empty block) is false.
+;;
+;; loop/repeat.  n is read once; n <= 0 evaluates nothing.
+;;
+;; loop/for (normative).
+;;   Bounds: half-open, lo <= i < hi, as GLON-LIB-1's loop/for and loop/collect;
+;;     hi - lo evaluations of body when hi > lo, none otherwise.
+;;   Direction and step: ascending, step 1; there is no other form.
+;;   lo and hi are read once.  The counter is the loop's own (on its stack): an
+;;     assignment to word in body, or by another task, does not change which
+;;     i comes next.
+;;   Overflow: none is possible.  i + 1 is formed only when i < hi, so it never
+;;     exceeds hi; any two native (or WASM) integers are valid bounds.
+;;   Index binding: before each evaluation of body, word is assigned i exactly
+;;     as the runtime SET assigns a set-word: the nearest existing binding of
+;;     word in the caller's context chain, else a new local of the current
+;;     call.  Inside a function, give the index a local first (i: 0) or use a
+;;     parameter, so that it is that call's own; at the top level (and in a
+;;     task body at top level) it is a global, shared like any global.  After
+;;     the loop word keeps the last value assigned (hi - 1, or whatever body
+;;     assigned last); with hi <= lo it is not assigned.
+;;   Nesting: each loop has its own counter.  Nested loops normally use
+;;     distinct words; an inner loop over the same word assigns it, and the
+;;     outer loop's next step assigns it again from its own counter.
+;;
+;; Termination.  A false cond; the count or range ends; a raised SIN! unwinds
+;; out of the loop to the nearest judge (in a task: that task's, so only that
+;; task ends); `return` in a function's loop returns from the function;
+;; task-cancel stops a looping task.
+;;
+;; Errors.  A cond or body that is not a BLOCK!, an n, lo or hi that is not an
+;; integer, or a word that is not a word raises SIN! 'type with the loop's
+;; name as the id and the offending value as the arg.  A managed block (one
+;; built at run time, e.g. by reduce) is not executable code and fail-stops
+;; exactly as `do` of it does.
+;;
+;; Mechanism.  Each loop word is masm over the evaluator's own RUN-BLOCK
+;; (masm CALL run-block, the routine `do` uses).  After each evaluation the
+;; results are discarded in one step: SP moves past them and their count.
+;; An argument error stores the value in SCRATCH_E and runs the word's error
+;; block, which raises.  The error block's address is the operand of the LIT
+;; at entry + 8 (the BRANCH over the error path is 5 cells, LIT 2, ! 1: the
+;; frozen S1 code sizes); loop/install-error writes it once, below, and
+;; refuses a value that is not a masm word or whose cells there are not an
+;; empty LIT.  loop/install-error and loop/bad-arg are internal.
+;;
+;; Code space: 778 cells, only when loaded (tests/task-iter reports the
+;; exact figure).  With task.glon it fits only a profile with the larger code
+;; area (server-https); the 16K-code profiles keep about 400 cells free after
+;; task.glon.
+[
+loop/while: masm 2 [
+    BRANCH W-start
+  W-err:
+    LIT SCRATCH_E ! LIT 0 CALL run-block
+  W-start:
+    LIT REG_SP @ LIT 1 ADD @ DUP LIT 16 MOD LIT T_BLOCK EQ ZBRANCH W-err DROP
+    LIT REG_SP @ @ DUP LIT 16 MOD LIT T_BLOCK EQ ZBRANCH W-err DROP
+  W-cond:
+    LIT REG_SP @ LIT 1 ADD @ CALL run-block
+    LIT 16 DIV DUP ZBRANCH W-false
+    LIT REG_SP @ LIT 1 ADD @ LIT SCRATCH_B !
+    LIT SCRATCH_B @ NONE NE LIT SCRATCH_B @ LIT 0 NE MUL LIT SCRATCH_B !
+    LIT REG_SP @ ADD LIT 1 ADD LIT REG_SP !
+    LIT SCRATCH_B @ ZBRANCH W-stop
+    LIT REG_SP @ @ CALL run-block
+    LIT 16 DIV LIT REG_SP @ ADD LIT 1 ADD LIT REG_SP !
+    BRANCH W-cond
+  W-false:
+    DROP
+  W-stop:
+    DROP DROP NONE ARITY 1 EXIT
+]
+loop/repeat: masm 2 [
+    BRANCH R-start
+  R-err:
+    LIT SCRATCH_E ! LIT 0 CALL run-block
+  R-start:
+    LIT REG_SP @ LIT 1 ADD @ DUP LIT 16 MOD LIT 0 EQ ZBRANCH R-err DROP
+    LIT REG_SP @ @ DUP LIT 16 MOD LIT T_BLOCK EQ ZBRANCH R-err DROP
+  R-top:
+    LIT REG_SP @ LIT 1 ADD @ LIT 0 GT ZBRANCH R-stop
+    LIT REG_SP @ LIT 1 ADD @ LIT 16 SUB LIT REG_SP @ LIT 2 ADD !
+    LIT REG_SP @ @ CALL run-block
+    LIT 16 DIV LIT REG_SP @ ADD LIT 1 ADD LIT REG_SP !
+    BRANCH R-top
+  R-stop:
+    DROP DROP NONE ARITY 1 EXIT
+]
+loop/for: masm 4 [
+    BRANCH F-start
+  F-err:
+    LIT SCRATCH_E ! LIT 0 CALL run-block
+  F-start:
+    LIT REG_SP @ LIT 3 ADD @ DUP LIT 16 MOD LIT 2 EQ ZBRANCH F-err DROP
+    LIT REG_SP @ LIT 2 ADD @ DUP LIT 16 MOD LIT 0 EQ ZBRANCH F-err DROP
+    LIT REG_SP @ LIT 1 ADD @ DUP LIT 16 MOD LIT 0 EQ ZBRANCH F-err DROP
+    LIT REG_SP @ @ DUP LIT 16 MOD LIT T_BLOCK EQ ZBRANCH F-err DROP
+  F-top:
+    LIT REG_SP @ LIT 2 ADD @ LIT REG_SP @ LIT 2 ADD @ LT ZBRANCH F-stop
+    LIT REG_SP @ LIT 3 ADD @ LIT RV_WORD !
+    LIT REG_SP @ LIT 2 ADD @ CALL set DROP
+    LIT REG_SP @ @ CALL run-block
+    LIT 16 DIV LIT REG_SP @ ADD LIT 1 ADD LIT REG_SP !
+    LIT REG_SP @ LIT 2 ADD @ LIT 16 ADD LIT REG_SP @ LIT 3 ADD !
+    BRANCH F-top
+  F-stop:
+    DROP DROP DROP DROP NONE ARITY 1 EXIT
+]
+loop/bad-arg: masm 0 [ LIT SCRATCH_E @ ARITY 1 EXIT ]
+loop/install-error: masm 2 [
+    LIT SCRATCH_A !
+    DUP LIT 16 MOD LIT 10 EQ ZBRANCH I-no
+    DUP LIT 16 MOD SUB @ LIT 8 ADD LIT SCRATCH_B !
+    LIT SCRATCH_B @ @ LIT 0 EQ LIT SCRATCH_B @ LIT 1 ADD @ LIT 0 EQ MUL ZBRANCH I-done
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LIT 1 ADD !
+    LIT 16 ARITY 1 EXIT
+  I-no:
+    DROP
+  I-done:
+    NONE ARITY 1 EXIT
+]
+loop/install-error :loop/while [ raise create-sin 'type 'loop/while loop/bad-arg ]
+loop/install-error :loop/repeat [ raise create-sin 'type 'loop/repeat loop/bad-arg ]
+loop/install-error :loop/for [ raise create-sin 'type 'loop/for loop/bad-arg ]
+]

@@ -199,6 +199,17 @@ if [ "$PLATFORM" != windows ]; then
 fi
 run_step host-bridge host_bridge
 
+# ---- TASK-ITER-1: loop.glon (MODULES=loop) ----------------------------------
+# constant return-stack depth in the main world and in yielding tasks,
+# semantics, errors, interleaving, nesting, cancellation, collections, long
+# runs (constrained 64K, desktop-4m, server-https); ASan+UBSan where the
+# toolchain has them; the real glon with MODULES=loop and loop,task.
+run_step task-iter make task-iter-test
+if [ "$PLATFORM" != windows ]; then
+    run_step task-iter-asan make task-iter-san-test
+fi
+run_step task-iter-cli make task-iter-cli-test
+
 # ---- explicit build matrix and sizes --------------------------------------
 run_step sizes sizes
 

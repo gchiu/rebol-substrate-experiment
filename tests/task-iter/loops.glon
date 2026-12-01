@@ -1,0 +1,7 @@
+;; TASK-ITER-1 CLI check (MODULES=loop): a million-step loop at top level, a
+;; loop in a function with a 'local/ index, nested loops, a typed error.
+s: 0 loop/for 'i 0 1000000 [ s: + s i ] print s
+sum-sq: func [n] [ t: 0 k: 0 loop/for 'local/k 1 + n 1 [ t: + t * k k ] t ]
+print sum-sq 10
+n: 0 loop/while [ < n 300 ] [ n: + n 1 loop/repeat 3 [ n: + n 0 ] ] print n
+e: judge [ loop/repeat "x" [ ] ] print either sin? e [ 1 ] [ 0 ]

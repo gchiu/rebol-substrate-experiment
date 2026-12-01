@@ -422,14 +422,17 @@ GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB
 #   MODULES=file,http   both optional modules
 #   MODULES=task        cooperative multitasking (task.glon) + host task pump
 #                       (GLON-C3-2; combinable with file and http)
+#   MODULES=loop        loop/while, loop/repeat, loop/for at constant
+#                       return-stack depth (loop.glon; TASK-ITER-1; combinable
+#                       with every other module, independent of task)
 #
 # Unknown names fail at build time.  Modules are additive: a minimal build
 # never compiles or links any module object, source or Glon library.
 comma := ,
 GLON_MODULE_LIST := $(subst $(comma), ,$(strip $(MODULES)))
-GLON_MODULE_UNKNOWN := $(filter-out file http task,$(GLON_MODULE_LIST))
+GLON_MODULE_UNKNOWN := $(filter-out file http task loop,$(GLON_MODULE_LIST))
 ifneq ($(strip $(GLON_MODULE_UNKNOWN)),)
-  $(error unknown MODULES='$(MODULES)'; supported values: file, http, task and combinations)
+  $(error unknown MODULES='$(MODULES)'; supported values: file, http, task, loop and combinations)
 endif
 
 GLON_MODULE_SRCS :=
@@ -494,6 +497,13 @@ endif
 ifneq ($(filter task,$(GLON_MODULE_LIST)),)
   GLON_MODULE_CFLAGS += -DGLON_MODULE_TASK
   GLON_MODULE_LIBS += $(GLON_LIB_DIR)/task.glon
+endif
+
+# TASK-ITER-1: iteration words are ordinary Glon (masm over the evaluator's
+# RUN-BLOCK); no C source.  The CLI loads loop.glon after the core libraries.
+ifneq ($(filter loop,$(GLON_MODULE_LIST)),)
+  GLON_MODULE_CFLAGS += -DGLON_MODULE_LOOP
+  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/loop.glon
 endif
 
 GLON_TARGET_LIBS = $(GLON_LIBS) $(GLON_MODULE_LIBS)
@@ -598,6 +608,10 @@ $(GLON_LIB_DIR)/http.glon: modules/http.glon
 	cp $< $@
 
 $(GLON_LIB_DIR)/task.glon: modules/task.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+$(GLON_LIB_DIR)/loop.glon: modules/loop.glon
 	@mkdir -p $(GLON_LIB_DIR)
 	cp $< $@
 
@@ -1014,6 +1028,46 @@ task-runtime-asan: $(TASK_RT_SRCS) modules/task.glon $(R0S1_RUNTIME_HEADERS)
 	    $(TASK_RT_SRCS) build/profile/server-https/s1_profile.c -lm
 	ASAN_OPTIONS=detect_leaks=0 sh scripts/run-with-limit.sh 900 ./build/core-c3/task-asan .
 .PHONY: task-runtime-one task-runtime-test task-runtime-asan
+
+# TASK-ITER-1: modules/loop.glon (tests/task-iter/loop_tests.c): constant
+# return-stack depth after 1, 10^3, 10^6 steps (main) and 1, 10^3, 10^5
+# yielding steps (tasks), semantics, errors, interleaving, nesting,
+# cancellation, forced collection, loop.glon alone.  The frozen 64K map
+# (constrained) cannot hold task.glon, so it runs the main-world groups.
+# task-iter-san-test: the same suite in quick mode under ASan+UBSan.
+# task-iter-cli-test: the real glon with MODULES=loop and MODULES=loop,task.
+TASK_ITER_PROFILES ?= constrained desktop-4m server-https
+TASK_ITER_DIR = build/task-iter
+task-iter-one: tests/task-iter/loop_tests.c modules/loop.glon $(MEM_DIFF_RT) $(R0S1_RUNTIME_HEADERS) $(GLON_PROFILE_DEPS)
+	@mkdir -p $(TASK_ITER_DIR)
+	$(CC) $(CFLAGS) -O2 $(GLON_MEMORY_CFLAGS) -I. -o $(TASK_ITER_DIR)/loop-$(MEM_PROFILE) tests/task-iter/loop_tests.c $(MEM_DIFF_RT) $(GLON_S1_SRC) -lm
+	./$(TASK_ITER_DIR)/loop-$(MEM_PROFILE) . $(TASK_ITER_MODE)
+task-iter-san-one: tests/task-iter/loop_tests.c modules/loop.glon $(MEM_DIFF_RT) $(R0S1_RUNTIME_HEADERS) $(GLON_PROFILE_DEPS)
+	@mkdir -p $(TASK_ITER_DIR)
+	$(CC) $(HOST_VALUES_SAN) $(GLON_MEMORY_CFLAGS) -I. -o $(TASK_ITER_DIR)/loop-san-$(MEM_PROFILE) tests/task-iter/loop_tests.c $(MEM_DIFF_RT) $(GLON_S1_SRC) -lm
+	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 ./$(TASK_ITER_DIR)/loop-san-$(MEM_PROFILE) . quick
+task-iter-test:
+	@mkdir -p $(TASK_ITER_DIR)
+	@for p in $(TASK_ITER_PROFILES); do \
+	  $(MAKE) --no-print-directory task-iter-one MEM_PROFILE=$$p > $(TASK_ITER_DIR)/$$p.log 2>&1; rc=$$?; \
+	  grep -E '^  FAIL|^  known-defect|^TASK-ITER-1|collector defect|KNOWN DEFECT|GLON_LOOP|code cells' $(TASK_ITER_DIR)/$$p.log; \
+	  [ $$rc = 0 ] && grep -q 'GLON_LOOP PASS' $(TASK_ITER_DIR)/$$p.log || exit 1; done
+	@echo "task-iter-test: PASS ($(TASK_ITER_PROFILES))"
+task-iter-san-test:
+	@mkdir -p $(TASK_ITER_DIR)
+	@for p in $(TASK_ITER_PROFILES); do \
+	  $(MAKE) --no-print-directory task-iter-san-one MEM_PROFILE=$$p > $(TASK_ITER_DIR)/san-$$p.log 2>&1; rc=$$?; \
+	  grep -E '^  FAIL|^TASK-ITER-1|KNOWN DEFECT|GLON_LOOP|ERROR: |runtime error' $(TASK_ITER_DIR)/san-$$p.log; \
+	  [ $$rc = 0 ] && grep -q 'GLON_LOOP PASS' $(TASK_ITER_DIR)/san-$$p.log || exit 1; done
+	@echo "task-iter-san-test: PASS ($(TASK_ITER_PROFILES), ASan+UBSan, quick)"
+task-iter-cli-test:
+	$(MAKE) --no-print-directory glon MODULES=loop
+	sh tests/task-iter/cli.sh ./glon loop
+	$(MAKE) --no-print-directory glon MODULES=loop,task MEM_PROFILE=server-https
+	sh tests/task-iter/cli.sh ./glon loop,task
+	$(MAKE) --no-print-directory glon MODULES=
+	sh tests/task-iter/cli.sh ./glon none
+.PHONY: task-iter-one task-iter-san-one task-iter-test task-iter-san-test task-iter-cli-test
 
 # ---- Desktop proof: native Glon application + browser/WASM Glon View --------
 # glon-desktop is the installed application host: it binds a localhost TCP
