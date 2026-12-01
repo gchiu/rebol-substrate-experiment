@@ -51,7 +51,7 @@ git clone --branch development/glon-worlds-base \
 cd glon-worlds-base
 git log -1 --format='%H %s'
 sh distributions/worlds/build-base.sh                  # MODULES=task,loop (required base)
-sh distributions/worlds/verify-base.sh ./glon          # about 1.5 minutes
+sh distributions/worlds/verify-base.sh ./glon          # about 4.5 minutes here (-O0)
 sh distributions/worlds/build-base.sh file,http,task,loop
 sh distributions/worlds/verify-base.sh ./glon
 ```
@@ -73,9 +73,9 @@ sh distributions/worlds/verify-base.sh ./glon
 **Deeper Linux checks** (each a few minutes):
 
 ```sh
-make task-runtime-test   # task runtime, GC roots (group G), TREC_RESP negative control
-make task-iter-test      # loop suite: constrained, desktop-4m, server-https
-make task-iter-cli-test  # the real glon with MODULES=loop and loop,task
+make task-runtime-test   # task runtime, GC roots (group G), TREC_RESP negative control (5 min)
+make task-iter-test      # loop suite: constrained, desktop-4m, server-https (15 min)
+make task-iter-cli-test  # the real glon with MODULES=loop and loop,task (rebuilds ./glon)
 ```
 
 `scripts/ci/native-suite.sh` runs the whole Linux suite (35 steps; about 25 minutes).
@@ -128,6 +128,20 @@ The deployed W5.7 server is K3 `a3afab2c` (binary `bb2c249a`). This base does **
 - [ ] **GC-STALE-TREC:** fixed here, present in K3 (presumably; K3 not checked). Re-test any W5.7 code that relied on behaviour around collections in tasks.
 - [ ] **Capacities:** same code area (20,480), 3 tasks, 1,024 sites; symbols 2,048 here against 1,024 in K3. Re-measure the Worlds application's sites, globals and code here.
 - [ ] **Data, configuration and deployment** (systemd unit, Caddy static shell, application data) stay with W5.7. Nothing here reads or writes them.
+
+## 7. Verification on glon-development (2026-12-02)
+
+Fresh clone of commit `b0ee0bdd`, the base this document describes, in a scratch directory with the commands of section 2. The later commit that adds this section changes only this file.
+
+| Check | Result |
+|---|---|
+| `build-base.sh` (task,loop) | built; frozen S1 OK |
+| `verify-base.sh` (task,loop) | PASS (4 min 21 s) |
+| `build-base.sh file,http,task,loop` | built; links `libssl.so.3` / `libcrypto.so.3` (system OpenSSL 3.5.9) |
+| `verify-base.sh` (file,http,task,loop) | PASS (4 min 29 s) |
+| `make task-runtime-test` | 77/77 on server-https and desktop-1m; TREC_RESP negative control detected on both |
+| `make task-iter-test` | constrained 62/62, desktop-4m 62/62, server-https 80/80 |
+| `make task-iter-cli-test` | PASS (loop; loop,task; a build without the module) |
 
 ## 7. Provenance
 
