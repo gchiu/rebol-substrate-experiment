@@ -1,0 +1,406 @@
+#!/bin/sh
+# scripts/glon-config.sh -- GPK-2: validate and resolve a Glon build
+# configuration against the catalogue in config/ (see config/README.md).
+#
+#   sh scripts/glon-config.sh check   [SELECTION] [--format=text|kv] [--no-host-checks]
+#   sh scripts/glon-config.sh resolve [SELECTION] [--out DIR] [--no-host-checks]
+#   sh scripts/glon-config.sh list    [--format=kv]
+#
+# SELECTION is either --config FILE (a KEY=VALUE glon.config) or direct
+# options: --target T --profile P --capabilities "a,b" --libraries "x y"
+# --platform linux|macos|windows (the same as a direct
+# `make glon MODULES=a,b MEM_PROFILE=P`).
+#
+# check applies the rules in order and reports every problem with a fix:
+#   1 names        unknown keys, targets, profiles, capabilities, libraries
+#   2 requires     an option's REQUIRES/CONFLICTS (never added silently)
+#   3 target       the target's allowed profiles and capabilities
+#   4 platform     the option's PLATFORMS
+#   5 profile      PROFILE_REQUIRES predicates (e.g. TASKS>=1)
+#   6 code budget  runtime + libraries within CODE_CAP minus the 256-cell
+#                  reserve; tight configurations are warned about, and the
+#                  profiles where an over-budget selection fits are named
+#   7 host deps    each dependency's probe; a pinned tree's MANIFEST
+# It needs only POSIX sh and awk: no compiler, no glon.  Exit status: 0 valid,
+# 1 invalid, 2 usage.  STATUS=supported only for config/validated.list.
+set -u
+LC_ALL=C; export LC_ALL
+
+cmd=${1:-}; [ $# -gt 0 ] && shift
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+CFG=$ROOT/config
+FORMAT=text; HOSTCHECK=1; SELFILE=; OUT=
+S_TARGET=; S_PROFILE=; S_CAPS=; S_LIBS=; S_CFLAGS=; S_DEPS=; S_PLATFORM=; DIRECT=0
+
+usage() { sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+
+while [ $# -gt 0 ]; do
+    case $1 in
+    --config) SELFILE=${2:-}; shift 2 ;;
+    --config=*) SELFILE=${1#*=}; shift ;;
+    --target) S_TARGET=${2:-}; DIRECT=1; shift 2 ;;
+    --profile) S_PROFILE=${2:-}; DIRECT=1; shift 2 ;;
+    --capabilities|--modules) S_CAPS=${2:-}; DIRECT=1; shift 2 ;;
+    --libraries) S_LIBS=${2:-}; DIRECT=1; shift 2 ;;
+    --platform) S_PLATFORM=${2:-}; shift 2 ;;
+    --format=*) FORMAT=${1#*=}; shift ;;
+    --no-host-checks) HOSTCHECK=0; shift ;;
+    --out) OUT=${2:-}; shift 2 ;;
+    -h|--help) usage ;;
+    *) echo "glon-config: unknown argument '$1'" >&2; exit 2 ;;
+    esac
+done
+case $cmd in check|resolve|list) ;; *) usage ;; esac
+
+# ---- reading KEY=VALUE files ----------------------------------------------
+# kv FILE KEY: the last value of KEY.  A trailing " # comment" is dropped,
+# except for the CHECK/VERSION shell probes of config/deps.
+kv() {
+    awk -v k="$2" '
+        /^[ \t]*#/ { next }
+        { i = index($0, "="); if (i == 0) next
+          key = substr($0, 1, i - 1); gsub(/[ \t]/, "", key)
+          if (key != k) next
+          v = substr($0, i + 1)
+          if (k != "CHECK" && k != "VERSION") sub(/[ \t]+#.*$/, "", v)
+          sub(/^[ \t]+/, "", v); sub(/[ \t]+$/, "", v); val = v; found = 1 }
+        END { if (found) print val }' "$1"
+}
+keys_of() { awk '/^[ \t]*#/ { next } { i = index($0, "="); if (i) { k = substr($0, 1, i - 1); gsub(/[ \t]/, "", k); print k } }' "$1"; }
+words() { echo "$*" | tr ',' ' ' | tr -s ' \t' '  ' | sed 's/^ //; s/ $//'; }
+has() { case " $1 " in *" $2 "*) return 0 ;; esac; return 1; }
+
+sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum | cut -d' ' -f1; else shasum -a 256 | cut -d' ' -f1; fi; }
+
+host_platform() {
+    case $(uname -s 2>/dev/null) in
+    Linux) echo linux ;; Darwin) echo macos ;; MINGW*|MSYS*|CYGWIN*) echo windows ;; *) echo unknown ;;
+    esac
+}
+
+# ---- reporting ------------------------------------------------------------
+NERR=0; NWARN=0; REPORT=
+err() {  # err RULE "message" "fix" [kv-extra]
+    NERR=$((NERR + 1))
+    if [ "$FORMAT" = kv ]; then REPORT="$REPORT
+ERROR rule=$1 ${4:-}message=\"$2\" fix=\"$3\""
+    else REPORT="$REPORT
+  error [$1] $2
+        fix: $3"; fi
+}
+warn() {
+    NWARN=$((NWARN + 1))
+    if [ "$FORMAT" = kv ]; then REPORT="$REPORT
+WARN rule=$1 ${3:-}message=\"$2\""
+    else REPORT="$REPORT
+  warning [$1] $2"; fi
+}
+
+# ---- list -----------------------------------------------------------------
+if [ "$cmd" = list ]; then
+    for f in "$CFG"/targets/*.target; do
+        echo "TARGET name=$(kv "$f" NAME) kind=$(kv "$f" KIND) profiles=\"$(kv "$f" PROFILES)\" capabilities=\"$(kv "$f" CAPABILITIES)\" default_profile=$(kv "$f" DEFAULT_PROFILE) title=\"$(kv "$f" TITLE)\""
+    done
+    for f in "$ROOT"/profiles/*.profile; do
+        echo "PROFILE name=$(kv "$f" NAME) status=$(kv "$f" STATUS) mem_cells=$(kv "$f" MEM_CELLS) code_cap=$(kv "$f" CODE_CAP) tasks=$(kv "$f" TASKS) loader=$(kv "$f" LOADER_CELLS) globals=$(kv "$f" GLOBAL_CAP) symbols=$(kv "$f" SYM_CAP) sites=$(kv "$f" SITE_CAP)"
+    done
+    for f in "$CFG"/options/*.option; do
+        echo "OPTION name=$(kv "$f" NAME) order=$(kv "$f" ORDER) status=$(kv "$f" STATUS) libraries=\"$(kv "$f" LIBRARIES)\" requires=\"$(kv "$f" REQUIRES)\" profile_requires=\"$(kv "$f" PROFILE_REQUIRES)\" host_deps=\"$(kv "$f" HOST_DEPS)\" title=\"$(kv "$f" TITLE)\""
+    done
+    for f in "$CFG"/libraries/*.library; do
+        echo "LIBRARY name=$(kv "$f" NAME) path=$(kv "$f" PATH) cost_code=$(kv "$f" COST_CODE) requires=\"$(kv "$f" REQUIRES_LIBS)\""
+    done
+    exit 0
+fi
+
+# ---- the selection --------------------------------------------------------
+if [ -n "$SELFILE" ]; then
+    [ -f "$SELFILE" ] || { echo "glon-config: no such configuration file: $SELFILE" >&2; exit 2; }
+    [ $DIRECT = 1 ] && { echo "glon-config: give either --config or --target/--profile/--capabilities, not both" >&2; exit 2; }
+    for k in $(keys_of "$SELFILE"); do
+        case $k in TARGET|PROFILE|CAPABILITIES|LIBRARIES|CFLAGS|DEPS|PLATFORM) ;;
+        *) err names "unknown key '$k' in $SELFILE" "use TARGET, PROFILE, CAPABILITIES, LIBRARIES, CFLAGS, DEPS or PLATFORM (config/README.md)" ;;
+        esac
+    done
+    S_TARGET=$(kv "$SELFILE" TARGET); S_PROFILE=$(kv "$SELFILE" PROFILE)
+    S_CAPS=$(kv "$SELFILE" CAPABILITIES); S_LIBS=$(kv "$SELFILE" LIBRARIES)
+    S_CFLAGS=$(kv "$SELFILE" CFLAGS); S_DEPS=$(kv "$SELFILE" DEPS)
+    [ -z "$S_PLATFORM" ] && S_PLATFORM=$(kv "$SELFILE" PLATFORM)
+fi
+case $S_DEPS in '~'/*) S_DEPS=$HOME${S_DEPS#'~'} ;; '$HOME'/*) S_DEPS=$HOME${S_DEPS#'$HOME'} ;; esac
+TARGET=${S_TARGET:-native-cli}
+PLATFORM=${S_PLATFORM:-$(host_platform)}
+
+# rule 1: names
+TF=$CFG/targets/$TARGET.target
+if [ ! -f "$TF" ]; then
+    err names "unknown target '$TARGET'" "choose one of: $(cd "$CFG/targets" && ls *.target | sed 's/\.target$//' | tr '\n' ' ')"
+    TF=
+fi
+PROFILE=$S_PROFILE
+[ -z "$PROFILE" ] && [ -n "$TF" ] && PROFILE=$(kv "$TF" DEFAULT_PROFILE)
+PROFILE=${PROFILE:-constrained}
+PF=$ROOT/profiles/$PROFILE.profile
+if [ ! -f "$PF" ]; then
+    err names "unknown memory profile '$PROFILE'" "choose one of: $(cd "$ROOT/profiles" && ls *.profile | sed 's/\.profile$//' | tr '\n' ' ')"
+    PF=
+fi
+CAPS_IN=$(words "$S_CAPS")
+CAPS=
+for c in $CAPS_IN; do
+    if [ ! -f "$CFG/options/$c.option" ]; then
+        err names "unknown capability '$c'" "choose from: $(cd "$CFG/options" && ls *.option | sed 's/\.option$//' | tr '\n' ' ')"
+    elif ! has "$CAPS" "$c"; then CAPS="$CAPS $c"; fi
+done
+# canonical order: the options' ORDER (the Makefile compiles modules in a fixed order too)
+CAPS=$(for c in $CAPS; do echo "$(kv "$CFG/options/$c.option" ORDER) $c"; done | sort -n | awk '{ printf "%s%s", (NR > 1 ? " " : ""), $2 }')
+MODULES=$(echo "$CAPS" | tr ' ' ',')
+CAPS_COMMA=$MODULES
+
+# rule 2: requires / conflicts
+for c in $CAPS; do
+    of=$CFG/options/$c.option
+    for r in $(kv "$of" REQUIRES); do
+        has "$CAPS" "$r" || err requires "capability '$c' requires '$r', which is not selected" "add '$r' to CAPABILITIES (or remove '$c')" "option=$c missing=$r "
+    done
+    for x in $(kv "$of" CONFLICTS); do
+        has "$CAPS" "$x" && err requires "capabilities '$c' and '$x' cannot be combined" "remove one of them" "option=$c conflict=$x "
+    done
+done
+
+# rule 3: target
+if [ -n "$TF" ]; then
+    tprof=$(kv "$TF" PROFILES); tcaps=$(kv "$TF" CAPABILITIES)
+    if [ "$tprof" != "*" ] && [ -n "$PF" ] && ! has "$tprof" "$PROFILE"; then
+        err target "target '$TARGET' is built only with profile(s): $tprof" "set PROFILE=$(kv "$TF" DEFAULT_PROFILE) (or leave PROFILE unset)" "target=$TARGET profile=$PROFILE "
+    fi
+    for c in $CAPS; do
+        has "$tcaps" "$c" || err target "target '$TARGET' cannot include capability '$c'" "remove '$c', or choose TARGET=native-cli" "target=$TARGET option=$c "
+    done
+fi
+
+# rule 4: platform
+case $PLATFORM in linux|macos|windows) ;; *) err platform "unknown platform '$PLATFORM'" "set PLATFORM=linux, macos or windows" ;; esac
+for c in $CAPS; do
+    pl=$(kv "$CFG/options/$c.option" PLATFORMS)
+    has "$pl" "$PLATFORM" || err platform "capability '$c' is not available on $PLATFORM (only: $pl)" "remove '$c' or build on: $pl" "option=$c platform=$PLATFORM "
+done
+
+# rule 5: profile predicates
+pred_ok() {  # pred_ok PROFILEFILE "KEY>=N"
+    _pp=$2; _pk=$(echo "$_pp" | sed 's/[<>=!].*//'); _po=$(echo "$_pp" | sed 's/^[A-Z_]*\([<>=!]*\).*/\1/'); _pn=${_pp##*[<>=]}
+    _pv=$(kv "$1" "$_pk")
+    case $_pv in ''|*[!0-9]*) return 2 ;; esac
+    case $_po in
+    '>=') [ "$_pv" -ge "$_pn" ] ;; '<=') [ "$_pv" -le "$_pn" ] ;; '='|'==') [ "$_pv" -eq "$_pn" ] ;;
+    '>') [ "$_pv" -gt "$_pn" ] ;; '<') [ "$_pv" -lt "$_pn" ] ;; '!=') [ "$_pv" -ne "$_pn" ] ;; *) return 2 ;;
+    esac
+}
+profile_fits_preds() {  # all capabilities' predicates hold for profile file $1
+    for _fc in $CAPS; do
+        for _fp in $(kv "$CFG/options/$_fc.option" PROFILE_REQUIRES); do pred_ok "$1" "$_fp" || return 1; done
+    done
+    return 0
+}
+if [ -n "$PF" ]; then
+    for c in $CAPS; do
+        for p in $(kv "$CFG/options/$c.option" PROFILE_REQUIRES); do
+            pred_ok "$PF" "$p"; rc=$?
+            if [ $rc = 2 ]; then
+                warn profile "cannot evaluate '$p' for profile '$PROFILE' (value not an integer)"
+            elif [ $rc != 0 ]; then
+                ok=; for f in "$ROOT"/profiles/*.profile; do pred_ok "$f" "$p" && ok="$ok $(kv "$f" NAME)"; done
+                err profile "capability '$c' needs $p; profile '$PROFILE' has $(echo "$p" | sed 's/[<>=!].*//')=$(kv "$PF" "$(echo "$p" | sed 's/[<>=!].*//')")" "choose a profile with $p:$ok" "option=$c predicate=$p "
+            fi
+        done
+    done
+fi
+
+# library chain: what the CLI loads (core, then each capability's libraries in
+# ORDER; task.glon is loaded on demand and counted), then the application's
+lib_name_of() {  # a catalogue name, or a path matching a library's PATH
+    if [ -f "$CFG/libraries/$1.library" ]; then echo "$1"; return; fi
+    for f in "$CFG"/libraries/*.library; do
+        [ "$(kv "$f" PATH)" = "$1" ] && { kv "$f" NAME; return; }
+    done
+}
+CHAIN=; UNKNOWN_LIBS=
+add_lib() { has "$CHAIN" "$1" || CHAIN="$CHAIN $1"; }
+TKIND=native
+[ -n "$TF" ] && TKIND=$(kv "$TF" KIND)
+if [ "$TKIND" = native ]; then
+    for l in $(kv "$CFG/runtime.conf" CORE_LIBRARIES); do add_lib "$l"; done
+    for c in $CAPS; do for l in $(kv "$CFG/options/$c.option" LIBRARIES); do add_lib "$l"; done; done
+fi
+for l in $(words "$S_LIBS"); do
+    n=$(lib_name_of "$l")
+    if [ -n "$n" ]; then
+        for r in $(kv "$CFG/libraries/$n.library" REQUIRES_LIBS); do
+            has "$CHAIN" "$r" || err requires "library '$n' needs '$r' loaded before it" "add '$r' to LIBRARIES before '$n' (or a capability that loads it: strings-ext comes with file, http or task)" "library=$n missing=$r "
+        done
+        add_lib "$n"
+    elif [ -f "$ROOT/$l" ]; then
+        UNKNOWN_LIBS="$UNKNOWN_LIBS $l"
+    else
+        err names "unknown library '$l'" "use a config/libraries name ($(cd "$CFG/libraries" && ls *.library | sed 's/\.library$//' | tr '\n' ' ')) or an existing .glon path"
+    fi
+done
+CHAIN=${CHAIN# }
+
+# rule 6: code budget
+CODE_BASE=$(kv "$CFG/runtime.conf" CODE_BASE); RESERVE=$(kv "$CFG/runtime.conf" CODE_RESERVE)
+TIGHT=$(kv "$CFG/runtime.conf" TIGHT_CODE)
+lib_cost() { _lc=0; for _ll in $1; do _lc=$((_lc + $(kv "$CFG/libraries/$_ll.library" COST_CODE))); done; echo $_lc; }
+free_in() {  # free code cells for profile file $1 and the chain
+    _fcap=$(kv "$1" CODE_CAP)
+    if [ "$(kv "$1" MEM_CELLS)" = 65536 ]; then _frt=$(kv "$CFG/runtime.conf" RUNTIME_CODE_MAP64K); else _frt=$(kv "$CFG/runtime.conf" RUNTIME_CODE_MAP); fi
+    echo $((_fcap - RESERVE - CODE_BASE - _frt - $(lib_cost "$CHAIN")))
+}
+FREE=
+if [ -n "$PF" ]; then
+    FREE=$(free_in "$PF")
+    if [ "$FREE" -lt 0 ]; then
+        fits=
+        tprof=*; [ -n "$TF" ] && tprof=$(kv "$TF" PROFILES)
+        for f in "$ROOT"/profiles/*.profile; do
+            n=$(kv "$f" NAME)
+            [ "$tprof" = "*" ] || has "$tprof" "$n" || continue
+            profile_fits_preds "$f" || continue
+            fr=$(free_in "$f"); [ "$fr" -ge 0 ] && fits="$fits $n($fr free)"
+        done
+        big=$(for l in $CHAIN; do echo "$(kv "$CFG/libraries/$l.library" COST_CODE) $l"; done | sort -rn | awk '$1 > 0 { printf "%s%s %s", (n++ ? ", " : ""), $2, $1 }')
+        err code-budget "the selection needs $((0 - FREE)) more code cells than profile '$PROFILE' has (code libraries: $big)" \
+            "${fits:+choose a profile where it fits:$fits; }or drop a capability or library" "profile=$PROFILE need=$((0 - FREE)) "
+    elif [ "$FREE" -lt "$TIGHT" ]; then
+        warn code-budget "only $FREE code cells remain in '$PROFILE' (beyond the $RESERVE-cell reserve): tight" "profile=$PROFILE free=$FREE "
+    fi
+    [ -n "$UNKNOWN_LIBS" ] && warn code-budget "no recorded cost for:$UNKNOWN_LIBS; run make config-check after the build for the real figure"
+fi
+
+# rule 7: host dependencies
+DEPLIST=
+[ -n "$TF" ] && for d in $(kv "$TF" HOST_DEPS); do has "$DEPLIST" "$d" || DEPLIST="$DEPLIST $d"; done
+for c in $CAPS; do for d in $(kv "$CFG/options/$c.option" HOST_DEPS); do has "$DEPLIST" "$d" || DEPLIST="$DEPLIST $d"; done; done
+DEPLIST=${DEPLIST# }
+if [ $HOSTCHECK = 1 ]; then
+    for d in $DEPLIST; do
+        df=$CFG/deps/$d.dep
+        [ -f "$df" ] || { err host-dep "no catalogue entry for dependency '$d'" "add config/deps/$d.dep"; continue; }
+        if ! sh -c "$(kv "$df" CHECK)" >/dev/null 2>&1; then
+            case $PLATFORM in
+            linux) pkg=$(kv "$df" DEBIAN_PKG); how="apt-get install $pkg" ;;
+            windows) pkg=$(kv "$df" MSYS2_PKG); how="pacman -S $pkg" ;;
+            macos) pkg=$(kv "$df" BREW_PKG); how="brew install $pkg" ;;
+            esac
+            vars=$(kv "$df" VARS)
+            err host-dep "$(kv "$df" TITLE) not found (needed by:$(for c in $CAPS; do has "$(kv "$CFG/options/$c.option" HOST_DEPS)" "$d" && printf ' %s' "$c"; done)${TF:+ $( has "$(kv "$TF" HOST_DEPS)" "$d" && echo "target $TARGET")})" \
+                "${pkg:+$how}${vars:+${pkg:+, or }set $vars}. $(kv "$df" HELP)" "dep=$d "
+        fi
+    done
+fi
+if [ -n "$S_DEPS" ]; then
+    if [ ! -f "$S_DEPS/MANIFEST" ]; then
+        err host-dep "pinned dependency tree '$S_DEPS' has no MANIFEST" "point DEPS at a tree made by GPK-1 R0 (~/glon-deps/...), or leave DEPS unset"
+    elif [ -f "$S_DEPS/HEADERS.sha256" ] && command -v sha256sum >/dev/null 2>&1; then
+        (cd "$S_DEPS" && sha256sum --quiet -c HEADERS.sha256 >/dev/null 2>&1) || \
+        (cd "$S_DEPS/root" 2>/dev/null && sha256sum --quiet -c ../HEADERS.sha256 >/dev/null 2>&1) || \
+            err host-dep "pinned dependency tree '$S_DEPS' does not match its HEADERS.sha256" "restore the tree from its .deb files (see its MANIFEST)"
+    fi
+fi
+
+# validated?
+VALIDATED=; EVIDENCE=
+key="$TARGET:$PROFILE:$CAPS_COMMA:"
+while IFS= read -r line; do
+    case $line in
+    COMBO=*) v=${line#COMBO=}
+        case $v in "$key"*) VALIDATED=1; EVIDENCE=${v#"$key"} ;; esac ;;
+    esac
+done < "$CFG/validated.list"
+if [ $NERR = 0 ]; then
+    if [ -n "$VALIDATED" ]; then STATUS=supported; else STATUS=unvalidated
+        warn validated "this combination is allowed by the rules but not validated: it is not offered as supported (config/validated.list)"
+    fi
+else STATUS=invalid; fi
+
+# ---- output ---------------------------------------------------------------
+summary_kv() {
+    echo "RESULT=$( [ $NERR = 0 ] && echo ok || echo error )"
+    echo "STATUS=$STATUS"
+    echo "TARGET=$TARGET"
+    echo "PROFILE=$PROFILE"
+    echo "CAPABILITIES=$CAPS"
+    echo "MODULES=$MODULES"
+    echo "PLATFORM=$PLATFORM"
+    echo "LIB_CHAIN=$CHAIN"
+    echo "EXTRA_UNCATALOGUED=${UNKNOWN_LIBS# }"
+    echo "HOST_DEPS=$DEPLIST"
+    echo "CODE_FREE=${FREE:-unknown}"
+    echo "EVIDENCE=$EVIDENCE"
+    echo "ERRORS=$NERR"
+    echo "WARNINGS=$NWARN"
+}
+if [ "$cmd" = check ]; then
+    if [ "$FORMAT" = kv ]; then
+        summary_kv; [ -n "$REPORT" ] && printf '%s\n' "$REPORT" | sed '/^$/d'
+    else
+        echo "Glon configuration: target $TARGET, profile $PROFILE, capabilities: ${CAPS:-(none)}"
+        echo "  libraries counted (glon loads core + capabilities; then LIBRARIES): ${CHAIN:-(none)}${UNKNOWN_LIBS:+ + uncatalogued:$UNKNOWN_LIBS}"
+        [ -n "$FREE" ] && echo "  code cells free after them: $FREE (beyond the $RESERVE-cell reserve)"
+        [ -n "$REPORT" ] && printf '%s\n' "$REPORT" | sed '/^$/d'
+        case $STATUS in
+        supported) echo "  VALID, SUPPORTED (validated: $EVIDENCE)" ;;
+        unvalidated) echo "  VALID, UNVALIDATED (allowed by the rules; not offered as supported)" ;;
+        *) echo "  INVALID: $NERR error(s)" ;;
+        esac
+    fi
+    [ $NERR = 0 ] && exit 0 || exit 1
+fi
+
+# ---- resolve --------------------------------------------------------------
+if [ $NERR != 0 ]; then
+    echo "glon-config: the configuration is invalid:" >&2
+    printf '%s\n' "$REPORT" | sed '/^$/d' >&2
+    exit 1
+fi
+[ "$FORMAT" = text ] && [ -n "$REPORT" ] && printf '%s\n' "$REPORT" | sed '/^$/d' >&2
+COMMIT=$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo unknown)
+CATHASH=$( (cd "$ROOT" && find config -type f -name '*.*' ! -path 'config/samples/*' | sort | xargs cat; cat "profiles/$PROFILE.profile") | sha256)
+GOAL=glon; [ -n "$TF" ] && GOAL=$(kv "$TF" MAKE_GOAL)
+RESOLVED="TARGET=$TARGET
+TARGET_KIND=$TKIND
+MAKE_GOAL=$GOAL
+OUTPUTS=$( [ -n "$TF" ] && kv "$TF" OUTPUTS)
+PROFILE=$PROFILE
+CAPABILITIES=$CAPS
+MODULES=$MODULES
+LIBRARIES=$(words "$S_LIBS")
+LIB_CHAIN=$CHAIN
+PLATFORM=$PLATFORM
+CFLAGS=$S_CFLAGS
+DEPS=$S_DEPS
+HOST_DEPS=$DEPLIST
+STATUS=$STATUS
+EVIDENCE=$EVIDENCE
+CODE_FREE_ESTIMATE=${FREE:-unknown}
+CATALOGUE_SHA256=$CATHASH
+SOURCE_COMMIT=$COMMIT"
+HASH=$(printf '%s\n' "$RESOLVED" | sha256 | cut -c1-16)
+DIR=${OUT:-$ROOT/build/config/$HASH}
+mkdir -p "$DIR"
+printf '# resolved by scripts/glon-config.sh (GPK-2); do not edit\nCONFIG_HASH=%s\n%s\n' "$HASH" "$RESOLVED" > "$DIR/resolved.config"
+{
+    echo "# generated by scripts/glon-config.sh from ${SELFILE:-direct options} -- do not edit"
+    echo "CONFIG_HASH := $HASH"
+    echo "CONFIG_DIR := $DIR"
+    echo "CONFIG_TARGET := $TARGET"
+    echo "CONFIG_GOAL := $GOAL"
+    echo "MODULES := $MODULES"
+    echo "MEM_PROFILE := $PROFILE"
+    [ -n "$S_CFLAGS" ] && echo "CFLAGS := $S_CFLAGS"
+    if [ -n "$S_DEPS" ]; then
+        echo "SQLITE_CFLAGS := -I$S_DEPS/root/usr/include"
+        echo "SQLITE_LIBS := -l:libsqlite3.so.0"
+    fi
+} > "$DIR/config.mk"
+echo "$DIR/config.mk"

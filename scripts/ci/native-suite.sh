@@ -210,6 +210,9 @@ if [ "$PLATFORM" != windows ]; then
 fi
 run_step task-iter-cli make task-iter-cli-test
 
+# ---- GPK-2: build configuration catalogue and validator --------------------
+run_step config make config-test
+
 # ---- explicit build matrix and sizes --------------------------------------
 run_step sizes sizes
 

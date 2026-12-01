@@ -1069,6 +1069,14 @@ task-iter-cli-test:
 	sh tests/task-iter/cli.sh ./glon none
 .PHONY: task-iter-one task-iter-san-one task-iter-test task-iter-san-test task-iter-cli-test
 
+# GPK-2: the build configuration catalogue (config/) and its validator
+# (scripts/glon-config.sh): catalogue lint, every validated combination,
+# the measured combination matrix and the known failures, each rule, and the
+# samples (tests/config/check_tests.sh).  No compiler is needed.
+config-test:
+	sh tests/config/check_tests.sh
+.PHONY: config-test
+
 # ---- Desktop proof: native Glon application + browser/WASM Glon View --------
 # glon-desktop is the installed application host: it binds a localhost TCP
 # listener, serves the browser/WASM Glon View, opens the default browser, and

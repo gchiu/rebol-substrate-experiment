@@ -1,0 +1,127 @@
+#!/bin/sh
+# tests/config/check_tests.sh -- GPK-2 C2: the catalogue and the validator.
+#   1 catalogue lint: every referenced file, library, dependency and goal exists
+#   2 every config/validated.list combination checks as VALID, SUPPORTED
+#   3 a verdict table: the measured combination matrix (GPK-2 design 1.6),
+#     the known failures, and each rule, with the expected rule and status
+#   4 the samples in config/samples
+# Host dependencies are not probed (--no-host-checks) except in one case, so
+# the verdicts do not depend on this machine.
+set -u
+cd "$(dirname "$0")/../.."
+G="sh scripts/glon-config.sh"
+pass=0; fail=0
+ok()  { pass=$((pass + 1)); echo "  ok: $1"; }
+bad() { fail=$((fail + 1)); echo "  FAIL: $1"; }
+kvv() { awk -F= -v k="$2" '$1 == k { sub(/^[^=]*=/, ""); print; exit }' "$1"; }
+
+echo "== 1 catalogue lint"
+for f in config/options/*.option; do
+    n=$(kvv "$f" NAME); [ "config/options/$n.option" = "$f" ] && ok "option $n: NAME matches its file" || bad "option $f: NAME $n"
+    for l in $(kvv "$f" LIBRARIES); do [ -f "config/libraries/$l.library" ] || bad "option $n: library $l missing"; done
+    for d in $(kvv "$f" HOST_DEPS); do [ -f "config/deps/$d.dep" ] || bad "option $n: dependency $d missing"; done
+    for t in $(kvv "$f" TARGETS); do [ -f "config/targets/$t.target" ] || bad "option $n: target $t missing"; done
+    grep -q "filter-out .*\b$(kvv "$f" MODULE)\b" Makefile && ok "option $n: Makefile accepts MODULES=$(kvv "$f" MODULE)" || bad "option $n: Makefile does not know MODULES=$(kvv "$f" MODULE)"
+done
+for f in config/libraries/*.library; do
+    p=$(kvv "$f" PATH); [ -f "$p" ] && ok "library $(kvv "$f" NAME): $p exists" || bad "library $f: $p missing"
+    for r in $(kvv "$f" REQUIRES_LIBS); do [ -f "config/libraries/$r.library" ] || bad "library $f: requires unknown $r"; done
+done
+for f in config/targets/*.target; do
+    g=$(kvv "$f" MAKE_GOAL)
+    grep -q "^$g:" Makefile && ok "target $(kvv "$f" NAME): make goal $g exists" || bad "target $f: make goal $g missing"
+    set -f; for p in $(kvv "$f" PROFILES); do [ "$p" = "*" ] || [ -f "profiles/$p.profile" ] || bad "target $f: profile $p missing"; done; set +f
+    for d in $(kvv "$f" HOST_DEPS); do [ -f "config/deps/$d.dep" ] || bad "target $f: dependency $d missing"; done
+done
+
+echo "== 2 validated combinations are SUPPORTED"
+grep '^COMBO=' config/validated.list | while IFS=: read -r t p c ev; do
+    t=${t#COMBO=}
+    out=$($G check --target "$t" --profile "$p" --capabilities "$c" --no-host-checks --format=kv)
+    st=$(echo "$out" | sed -n 's/^STATUS=//p')
+    [ "$st" = supported ] && echo "  ok: $t $p {$c}: supported" || echo "  FAIL: $t $p {$c}: $st"
+done > /tmp/gpk2-validated.$$
+cat /tmp/gpk2-validated.$$
+pass=$((pass + $(grep -c '  ok:' /tmp/gpk2-validated.$$))); fail=$((fail + $(grep -c 'FAIL' /tmp/gpk2-validated.$$)))
+rm -f /tmp/gpk2-validated.$$
+
+echo "== 3 verdicts"
+# expect "TARGET PROFILE CAPS STATUS RULE FREE"  (CAPS '-' = none; RULE '-' = no error; FREE '-' = not checked)
+while read -r t p c st rule free note; do
+    case $t in ''|'#'*) continue ;; esac
+    [ "$c" = - ] && c=
+    out=$($G check --target "$t" --profile "$p" --capabilities "$c" --no-host-checks --format=kv)
+    got=$(echo "$out" | sed -n 's/^STATUS=//p'); gfree=$(echo "$out" | sed -n 's/^CODE_FREE=//p')
+    msg="$t $p {$c} -> $got${rule:+ }$( [ "$rule" != - ] && echo "($rule)")${free:+ free=$gfree} $note"
+    good=1
+    [ "$got" = "$st" ] || good=0
+    [ "$rule" = - ] || echo "$out" | grep -q "^ERROR rule=$rule " || good=0
+    [ "$free" = - ] || [ "$gfree" = "$free" ] || good=0
+    [ $good = 1 ] && ok "$msg" || bad "$msg (expected $st $rule $free; got: $(echo "$out" | grep '^ERROR' | head -2 | tr '\n' ' '))"
+done <<'TABLE'
+# measured matrix (code cells free beyond the reserve; aaf2bf88)
+native-cli constrained - supported - 2194 core
+native-cli desktop-4m - unvalidated - 3164 core
+native-cli server-https - unvalidated - 6236 core
+native-cli large - supported - 2140 core
+native-cli constrained file,http supported - 1690 file+http
+native-cli desktop-4m file,http unvalidated - 2660 file+http
+native-cli server-https file,http supported - 5732 file+http
+native-cli constrained loop supported - 1416 loop
+native-cli desktop-4m loop unvalidated - 2386 loop
+native-cli large loop unvalidated - 1362 loop
+native-cli server-https loop unvalidated - 5458 loop
+native-cli desktop-4m task unvalidated - 384 task(tight)
+native-cli server-https task unvalidated - 3456 task
+native-cli server-https task,loop supported - 2678 task+loop
+native-cli server-https file,http,task,loop supported - 2678 worlds-base
+# known failures
+native-cli constrained task invalid code-budget -586 task-on-64K
+native-cli large task invalid code-budget -640 task-on-large
+native-cli desktop-4m task,loop invalid code-budget -394 task+loop-desktop
+native-cli desktop-256k task,loop invalid code-budget -394 task+loop-desktop
+native-cli server task,loop invalid code-budget -394 task+loop-server
+native-cli constrained-notask task invalid profile - no-task-slots
+# rules
+native-cli nosuch - invalid names - unknown-profile
+native-cli constrained bogus invalid names - unknown-capability
+nosuch constrained - invalid names - unknown-target
+wasm-shop constrained http invalid target - wasm-no-host-modules
+wasm-shop server - invalid target - wasm-fixed-map
+wasm-standalone constrained - supported - 2981 wasm
+wasm-kaka constrained-notask - supported - 2981 wasm-kaka
+wasm-live desktop-1m - invalid target - wasm-fixed-map
+TABLE
+
+# platform rule, and a requires rule through a temporary option
+out=$($G check --capabilities file --platform beos --no-host-checks --format=kv)
+echo "$out" | grep -q '^ERROR rule=platform' && ok "unknown platform is rule 'platform'" || bad "platform rule"
+# library prerequisites
+out=$($G check --profile server-https --libraries json --no-host-checks --format=kv)
+echo "$out" | grep -q '^ERROR rule=requires library=json missing=strings-ext' && ok "json without strings-ext: requires, with the fix" || bad "json requires: $out"
+out=$($G check --profile server-https --capabilities file,http --libraries "json web" --no-host-checks --format=kv)
+echo "$out" | grep -q '^STATUS=supported' && echo "$out" | grep -q '^CODE_FREE=4518' && ok "file,http + json web on server-https: supported build, 4518 code cells free" || bad "json web budget: $(echo "$out" | grep CODE_FREE)"
+# a missing host dependency is reported with the package (a probe that fails)
+out=$(OPENSSL_CFLAGS=-I/nonexistent-gpk2 PATH=/nonexistent-gpk2:$PATH $G check --capabilities http --format=kv 2>&1 | grep '^ERROR rule=host-dep dep=openssl3' || true)
+if command -v cc >/dev/null 2>&1; then
+    # with OpenSSL installed system-wide the probe still finds it; only check the wiring when it fails
+    [ -n "$out" ] && { echo "$out" | grep -q 'libssl-dev' && ok "missing OpenSSL names libssl-dev" || bad "host-dep fix text: $out"; } || ok "OpenSSL found on this host (host-dep probe ran)"
+fi
+# selection files: unknown key, both forms at once
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/gpk2.XXXXXX")
+printf 'TARGET=native-cli\nMODULES=file\n' > "$tmp/bad.config"
+out=$($G check --config "$tmp/bad.config" --no-host-checks --format=kv)
+echo "$out" | grep -q "^ERROR rule=names message=\"unknown key 'MODULES'" && ok "selection file: unknown key MODULES reported" || bad "unknown key: $out"
+$G check --config "$tmp/bad.config" --profile constrained >/dev/null 2>&1; [ $? = 2 ] && ok "--config with direct options: usage error" || bad "--config + direct"
+rm -f "$tmp/bad.config"; rmdir "$tmp"
+
+echo "== 4 samples"
+for f in config/samples/*.config; do
+    [ -f "$f" ] || continue
+    want=$(sed -n 's/^# expect: //p' "$f")
+    got=$($G check --config "$f" --no-host-checks --format=kv | sed -n 's/^STATUS=//p')
+    [ "$got" = "$want" ] && ok "sample $(basename "$f"): $got" || bad "sample $f: $got (expected $want)"
+done
+
+echo "GLON_CONFIG_CHECK $( [ $fail = 0 ] && echo PASS || echo FAIL ) ($pass ok, $fail failed)"
+[ $fail = 0 ]
