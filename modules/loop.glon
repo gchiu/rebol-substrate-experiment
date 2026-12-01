@@ -2,11 +2,15 @@
 ;; constant return-stack depth.  Optional: MODULES=loop, independent of
 ;; MODULES=task; not loaded by the constrained 64K or WASM default builds.
 ;;
-;;   loop/while cond body       evaluate block cond; while its value is truthy,
-;;                              evaluate block body and evaluate cond again
-;;   loop/repeat n body         evaluate block body n times
-;;   loop/for 'word lo hi body  for each integer lo <= i < hi, ascending by 1:
-;;                              assign word i, then evaluate block body
+;;   loop/while cond body         evaluate block cond; while its value is
+;;                                truthy, evaluate block body and cond again
+;;   loop/repeat n body           evaluate block body n times
+;;   loop/range 'word lo hi body  for each integer lo <= i < hi, ascending by
+;;                                1: assign word i, then evaluate block body
+;;
+;; (loop/range, not loop/for: GLON-LIB-1's demo/shop/list.glon, the View
+;; library, defines loop/for lo hi f and loop/until; the two libraries load
+;; together without either replacing the other's words.)
 ;;
 ;; Each answers none.  The results of every evaluation of body (and of cond
 ;; apart from its truth) are discarded.
@@ -26,7 +30,7 @@
 ;;
 ;; loop/repeat.  n is read once; n <= 0 evaluates nothing.
 ;;
-;; loop/for (normative).
+;; loop/range (normative).
 ;;   Bounds: half-open, lo <= i < hi, as GLON-LIB-1's loop/for and loop/collect;
 ;;     hi - lo evaluations of body when hi > lo, none otherwise.
 ;;   Direction and step: ascending, step 1; there is no other form.
@@ -111,7 +115,7 @@ loop/repeat: masm 2 [
   R-stop:
     DROP DROP NONE ARITY 1 EXIT
 ]
-loop/for: masm 4 [
+loop/range: masm 4 [
     BRANCH F-start
   F-err:
     LIT SCRATCH_E ! LIT 0 CALL run-block
@@ -146,5 +150,5 @@ loop/install-error: masm 2 [
 ]
 loop/install-error :loop/while [ raise create-sin 'type 'loop/while loop/bad-arg ]
 loop/install-error :loop/repeat [ raise create-sin 'type 'loop/repeat loop/bad-arg ]
-loop/install-error :loop/for [ raise create-sin 'type 'loop/for loop/bad-arg ]
+loop/install-error :loop/range [ raise create-sin 'type 'loop/range loop/bad-arg ]
 ]

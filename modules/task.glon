@@ -402,7 +402,7 @@ task-resp-get-for: raw 1 [
 ;; server-https (72 and 28 on desktop-4m), and the C3 stack-exhaustion tests
 ;; rely on that.  b runs inside repeat's own activation, so a block that uses
 ;; the caller's function parameters or locals fail-stops.  For iteration,
-;; MODULES=loop provides loop/repeat n b (and loop/while, loop/for) at
+;; MODULES=loop provides loop/repeat n b (and loop/while, loop/range) at
 ;; constant return-stack depth, in the caller's context.
 repeat: func [n b] [ either > n 0 [ do b repeat - n 1 b ] [ none ] ]
 ]

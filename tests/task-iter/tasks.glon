@@ -2,6 +2,6 @@
 ;; every step; the fourth reports when the others are done.
 a: 0 b: 0
 spawn [ loop/repeat 100000 [ a: + a 1 yield ] ]
-spawn [ loop/for 'k 0 100000 [ b: + b 1 yield ] ]
+spawn [ loop/range 'k 0 100000 [ b: + b 1 yield ] ]
 spawn [ loop/while [ < + a b 200000 ] [ yield ] print + a b ]
 none

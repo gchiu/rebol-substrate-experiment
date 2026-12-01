@@ -177,7 +177,7 @@ static int load_default_libraries(void) {
     if (load_library(path) != 0) return -1;
 #endif
 #ifdef GLON_MODULE_LOOP
-    /* TASK-ITER-1: loop/while, loop/repeat, loop/for (ordinary Glon over the
+    /* TASK-ITER-1: loop/while, loop/repeat, loop/range (ordinary Glon over the
      * evaluator's RUN-BLOCK); needs no other library. */
     snprintf(path, sizeof path, "%s/glon-lib/loop.glon", exe_dir);
     if (load_library(path) != 0) return -1;

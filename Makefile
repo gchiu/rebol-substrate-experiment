@@ -422,7 +422,7 @@ GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB
 #   MODULES=file,http   both optional modules
 #   MODULES=task        cooperative multitasking (task.glon) + host task pump
 #                       (GLON-C3-2; combinable with file and http)
-#   MODULES=loop        loop/while, loop/repeat, loop/for at constant
+#   MODULES=loop        loop/while, loop/repeat, loop/range at constant
 #                       return-stack depth (loop.glon; TASK-ITER-1; combinable
 #                       with every other module, independent of task)
 #

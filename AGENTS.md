@@ -102,7 +102,7 @@ libraries you load.
   Recursion and the M1 task scheduler are the core iteration mechanisms.
   Keep recursion within the return-stack limit.
 - The optional `MODULES=loop` (`modules/loop.glon`, TASK-ITER-1) adds
-  `loop/while cond body`, `loop/repeat n body` and `loop/for 'word lo hi body`
+  `loop/while cond body`, `loop/repeat n body` and `loop/range 'word lo hi body`
   (half-open `lo <= i < hi`, ascending by 1). They run at constant
   return-stack depth in the caller's context, and work inside tasks across
   `yield`. In a function that declares the index with a set-word, name it
