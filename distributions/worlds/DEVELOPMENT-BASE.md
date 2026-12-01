@@ -15,7 +15,7 @@ not touched by this base.
 |---|---|
 | Repository | `https://github.com/gchiu/rebol-substrate-experiment.git` |
 | Branch | `development/glon-worlds-base` (no CI trigger; not merged into `main`) |
-| Commit | the head of that branch (the commit that adds this file) |
+| Verified base | tag **`glon-worlds-dev-base-1`** = `aaf2bf88496338a5478195519f8f9f347b913ebc` (the runtime); the branch adds only this directory |
 
 **Lineage:**
 - **K2:** GLON-C3-3 `f93216a0`, on the common core K1 `f2916791` (VOCAB-1 lexical binding, View, five-platform CI).
@@ -111,7 +111,7 @@ make task-iter-cli-test  # the real glon with MODULES=loop and loop,task (rebuil
 3. **Recursion is bounded:** about 40 levels in the main world and 27 in a task. `task.glon`'s `repeat` is recursive (40 / 28 iterations). Use `loop/*`.
 4. **Code space** in server-https after file, http, task, json, web and loop: 1,531 cells free.
 5. **Windows `print`** truncates integers beyond ±2³¹. Not relevant on Linux, and values are exact.
-6. **Not cross-platform verified** at this head; Linux only, by policy.
+6. **Platforms:** the runtime (`aaf2bf88`) passes the five-platform native matrix and the WASM validation (section 7). The Worlds deployment target is Linux only.
 
 ## 6. Compatibility with W5.7 Glon Worlds (K3): checklist
 
@@ -129,7 +129,16 @@ The deployed W5.7 server is K3 `a3afab2c` (binary `bb2c249a`). This base does **
 - [ ] **Capacities:** same code area (20,480), 3 tasks, 1,024 sites; symbols 2,048 here against 1,024 in K3. Re-measure the Worlds application's sites, globals and code here.
 - [ ] **Data, configuration and deployment** (systemd unit, Caddy static shell, application data) stay with W5.7. Nothing here reads or writes them.
 
-## 7. Verification on glon-development (2026-12-02)
+## 7. Verification
+
+### 7.1 Cross-platform CI of the runtime, `aaf2bf88` (tag `glon-worlds-dev-base-1`)
+
+| Run | Result |
+|---|---|
+| Native matrix 46716496062 | **success**: linux-x86_64, linux-aarch64, windows-x86_64, macos-arm64, macos-x86_64 (macOS x86-64 18:35–19:27 UTC). Covers the native suite (35 steps), including the task runtime with the GC-STALE-TREC correction and the loop suites |
+| WASM validation 46716495761 | **success** (11/11; compared with R3 `dd8344e8`) |
+
+### 7.2 Linux on glon-development (2026-12-02)
 
 Fresh clone of commit `b0ee0bdd`, the base this document describes, in a scratch directory with the commands of section 2. The later commit that adds this section changes only this file.
 
