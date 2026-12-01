@@ -1,3 +1,26 @@
+# ---- GPK-2: configuration-file builds -----------------------------------
+# make CONFIG=FILE GOAL: FILE is a KEY=VALUE selection (config/README.md).
+# scripts/glon-config.sh validates it against the catalogue in config/ and
+# resolves it to build/config/<hash>/config.mk, which sets MODULES,
+# MEM_PROFILE (and CFLAGS, the dependency variables) before the rest of this
+# file reads them; the build itself is the ordinary one.  An invalid
+# selection stops here with its errors.  Without CONFIG nothing changes:
+# make glon MODULES=... MEM_PROFILE=... works exactly as before.
+# CONFIG_NO_HOST_CHECKS=1 skips the host dependency probes.
+ifneq ($(strip $(CONFIG)),)
+  $(foreach v,MODULES MEM_PROFILE,$(if $(filter command line,$(origin $(v))),$(error CONFIG=$(CONFIG) sets $(v): give either CONFIG= or $(v)= on the command line, not both)))
+  GLON_CONFIG_MK := $(shell sh scripts/glon-config.sh resolve --config '$(CONFIG)' $(if $(CONFIG_NO_HOST_CHECKS),--no-host-checks) || echo GLON_CONFIG_INVALID)
+  ifneq ($(filter GLON_CONFIG_INVALID,$(GLON_CONFIG_MK)),)
+    $(error CONFIG=$(CONFIG) is not a valid configuration (errors above; sh scripts/glon-config.sh check --config $(CONFIG)))
+  endif
+  include $(GLON_CONFIG_MK)
+  ifeq ($(CONFIG_SETS_CFLAGS),1)
+    ifeq ($(origin CFLAGS),command line)
+      $(error CONFIG=$(CONFIG) sets CFLAGS: give CFLAGS in one place only)
+    endif
+  endif
+endif
+
 CC      ?= cc
 CFLAGS  ?= -std=c17 -fwrapv -Wall -Wextra -O0 -g
 
@@ -533,7 +556,7 @@ third_party/civetweb/civetweb.o: third_party/civetweb/civetweb.c third_party/civ
 # listed as .PHONY, which relinked it on every invocation).  Profile contents are tracked by real
 # file dependencies (build/profile/<name>/ on profiles/<name>.profile).
 GLON_CONFIG = .glon-config
-GLON_LINK_GOALS := glon machine-integrity
+GLON_LINK_GOALS := glon machine-integrity config-build
 GLON_CONFIG_LINE := modules=$(strip $(MODULES)) profile=$(MEM_PROFILE) cc=$(CC) \
     cflags=$(CFLAGS) module-cflags=$(GLON_MODULE_CFLAGS) ldlibs=$(GLON_MODULE_LDLIBS)
 ifneq ($(filter $(GLON_LINK_GOALS) third_party/civetweb/civetweb.o,$(MAKECMDGOALS)),)
@@ -1076,6 +1099,26 @@ task-iter-cli-test:
 config-test:
 	sh tests/config/check_tests.sh
 .PHONY: config-test
+
+# GPK-2 C3: build what a configuration file describes (its target's goal:
+# glon, or a WASM module) -- make CONFIG=FILE config-build.  make CONFIG=FILE
+# glon works too for native-cli selections.
+ifneq ($(strip $(CONFIG)),)
+config-build: $(CONFIG_GOAL)
+	@echo "config-build: $(CONFIG_GOAL) for $(CONFIG) (target $(CONFIG_TARGET), configuration $(CONFIG_HASH))"
+else
+config-build:
+	@echo "config-build: give CONFIG=FILE (see config/README.md)"; exit 2
+endif
+.PHONY: config-build
+
+# GPK-2 C3: configuration-file builds give the same bytes as direct builds
+# (every validated native combination, a reversed MODULES order, a CFLAGS
+# sample, the default; the WASM targets when emcc is available).  It rebuilds
+# ./glon many times (about 2 minutes).
+config-parity-test:
+	sh tests/config/parity.sh
+.PHONY: config-parity-test
 
 # ---- Desktop proof: native Glon application + browser/WASM Glon View --------
 # glon-desktop is the installed application host: it binds a localhost TCP

@@ -397,7 +397,7 @@ printf '# resolved by scripts/glon-config.sh (GPK-2); do not edit\nCONFIG_HASH=%
     echo "CONFIG_GOAL := $GOAL"
     echo "MODULES := $MODULES"
     echo "MEM_PROFILE := $PROFILE"
-    [ -n "$S_CFLAGS" ] && echo "CFLAGS := $S_CFLAGS"
+    [ -n "$S_CFLAGS" ] && { echo "CFLAGS := $S_CFLAGS"; echo "CONFIG_SETS_CFLAGS := 1"; }
     if [ -n "$S_DEPS" ]; then
         echo "SQLITE_CFLAGS := -I$S_DEPS/root/usr/include"
         echo "SQLITE_LIBS := -l:libsqlite3.so.0"
