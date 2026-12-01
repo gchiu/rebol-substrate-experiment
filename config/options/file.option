@@ -1,0 +1,15 @@
+# config/options/file.option -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=file
+KIND=capability
+ORDER=10
+TITLE=Asynchronous host file I/O
+MODULE=file
+LIBRARIES=strings-ext file file-stream
+REQUIRES=
+CONFLICTS=
+PROFILE_REQUIRES=
+TARGETS=native-cli
+PLATFORMS=linux macos windows
+HOST_DEPS=pthread
+STATUS=supported
+HELP=Host-mediated file I/O (io/reply).  Implies the host value builder (R3).  Run with --io-root DIR and --allow-file-read/--allow-file-write.

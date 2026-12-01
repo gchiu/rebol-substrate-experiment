@@ -1,0 +1,12 @@
+# config/targets/wasm-live.target -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=wasm-live
+KIND=wasm
+TITLE=Live-translate WebAssembly module (GLON_LIVE)
+MAKE_GOAL=demo/shop/glon-live.wasm
+OUTPUTS=demo/shop/glon-live.wasm
+PROFILES=constrained
+DEFAULT_PROFILE=constrained
+CAPABILITIES=
+HOST_DEPS=emsdk
+STATUS=supported
+HELP=The frozen 64K reference map.

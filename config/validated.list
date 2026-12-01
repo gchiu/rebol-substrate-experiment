@@ -1,0 +1,23 @@
+# config/validated.list -- GPK-2: the combinations offered as SUPPORTED.
+# A selection matches an entry when target, profile and the SET of
+# capabilities are equal.  Anything else the rules allow is reported as
+# "allowed, unvalidated".  Each entry names its evidence (a test target that
+# builds and exercises exactly this build, or a recorded verification).
+#
+# COMBO=target:profile:capabilities(comma, sorted as in config/options ORDER):evidence
+COMBO=native-cli:constrained::make test, build-minimal, smoke, conformance (native suite)
+COMBO=native-cli:constrained:file:make io-file-test, io-file-inplace-test (native suite file-acceptance, file-inplace)
+COMBO=native-cli:constrained:http:make https-g3-test (native suite https-g1g2g3)
+COMBO=native-cli:constrained:file,http:make https-g3-test (native suite https-g1g2g3)
+COMBO=native-cli:constrained-notask:http:make https-g3-test (native suite)
+COMBO=native-cli:constrained-notask:file,http:make https-g3-test (native suite)
+COMBO=native-cli:large::make json-test json-j1-test json-j2-test (native suite)
+COMBO=native-cli:server:file,http:make https-g3a-test (native suite https-g3a)
+COMBO=native-cli:server-https:file,http:make host-bridge-cli-test (native suite)
+COMBO=native-cli:constrained:loop:make task-iter-cli-test (native suite)
+COMBO=native-cli:server-https:task,loop:make task-iter-cli-test (native suite)
+COMBO=native-cli:server-https:file,http,task,loop:verify-base, tag glon-worlds-dev-base-1 (glon-development, 2026-12-02)
+COMBO=wasm-standalone:constrained::wasm-validation.sh (GPK-1; CI WASM validation)
+COMBO=wasm-shop:constrained::wasm-validation.sh (GPK-1; CI WASM validation)
+COMBO=wasm-live:constrained::wasm-validation.sh (GPK-1; CI WASM validation)
+COMBO=wasm-kaka:constrained-notask::wasm-validation.sh (GPK-1; CI WASM validation)

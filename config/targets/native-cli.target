@@ -1,0 +1,12 @@
+# config/targets/native-cli.target -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=native-cli
+KIND=native
+TITLE=The glon command-line executable
+MAKE_GOAL=glon
+OUTPUTS=glon glon-lib
+PROFILES=*
+DEFAULT_PROFILE=constrained
+CAPABILITIES=file http task loop
+HOST_DEPS=cc make
+STATUS=supported
+HELP=Any profile; capabilities from MODULES.

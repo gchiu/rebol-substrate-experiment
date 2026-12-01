@@ -1,0 +1,15 @@
+# config/options/http.option -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=http
+KIND=capability
+ORDER=20
+TITLE=HTTPS listener (CivetWeb + OpenSSL 3)
+MODULE=http
+LIBRARIES=strings-ext http
+REQUIRES=
+CONFLICTS=
+PROFILE_REQUIRES=
+TARGETS=native-cli
+PLATFORMS=linux macos windows
+HOST_DEPS=openssl3 pthread
+STATUS=supported
+HELP=Synchronous request dispatch to Glon (G1-G3A).  Use --host-bridge native: the source bridge stops the server on a field over 511 bytes.

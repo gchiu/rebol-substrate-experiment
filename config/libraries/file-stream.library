@@ -1,0 +1,6 @@
+# config/libraries/file-stream.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=file-stream
+PATH=modules/file-stream.glon
+COST_CODE=0
+REQUIRES_LIBS=file
+TITLE=bounded streaming over the file vocabulary

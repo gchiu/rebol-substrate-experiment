@@ -1,0 +1,12 @@
+# config/targets/wasm-shop.target -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=wasm-shop
+KIND=wasm
+TITLE=Shop WebAssembly module (as standalone, staged for the shop)
+MAKE_GOAL=demo/shop/glon.wasm
+OUTPUTS=demo/shop/glon.wasm
+PROFILES=constrained
+DEFAULT_PROFILE=constrained
+CAPABILITIES=
+HOST_DEPS=emsdk
+STATUS=supported
+HELP=The frozen 64K reference map.

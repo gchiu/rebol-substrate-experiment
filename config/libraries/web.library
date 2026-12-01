@@ -1,0 +1,6 @@
+# config/libraries/web.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=web
+PATH=modules/web.glon
+COST_CODE=0
+REQUIRES_LIBS=strings-ext
+TITLE=HTML/form helpers (an application loads it)

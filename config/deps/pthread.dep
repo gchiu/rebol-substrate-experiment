@@ -1,0 +1,10 @@
+# config/deps/pthread.dep -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=pthread
+TITLE=POSIX threads
+CHECK=true
+VERSION=echo system
+DEBIAN_PKG=
+MSYS2_PKG=
+BREW_PKG=
+VARS=
+HELP=Part of the C library on Linux and macOS; MSYS2 UCRT64 provides winpthreads.

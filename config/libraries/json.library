@@ -1,0 +1,6 @@
+# config/libraries/json.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=json
+PATH=modules/json.glon
+COST_CODE=1214
+REQUIRES_LIBS=strings-ext
+TITLE=JSON parse and render (an application loads it)

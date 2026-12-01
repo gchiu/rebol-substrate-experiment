@@ -1,0 +1,12 @@
+# config/targets/wasm-kaka.target -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=wasm-kaka
+KIND=wasm
+TITLE=Kaka game WebAssembly module
+MAKE_GOAL=demo/shop/glon-kaka.wasm
+OUTPUTS=demo/shop/glon-kaka.wasm
+PROFILES=constrained-notask
+DEFAULT_PROFILE=constrained-notask
+CAPABILITIES=
+HOST_DEPS=emsdk
+STATUS=supported
+HELP=The 64K map without tasks (constrained-notask header).

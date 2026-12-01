@@ -1,0 +1,6 @@
+# config/libraries/http.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=http
+PATH=modules/http.glon
+COST_CODE=0
+REQUIRES_LIBS=strings-ext
+TITLE=HTTP request/response vocabulary (Glon functions only)

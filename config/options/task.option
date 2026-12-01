@@ -1,0 +1,15 @@
+# config/options/task.option -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=task
+KIND=capability
+ORDER=30
+TITLE=Cooperative tasks (spawn, yield, task-wait)
+MODULE=task
+LIBRARIES=strings-ext task
+REQUIRES=
+CONFLICTS=
+PROFILE_REQUIRES=TASKS>=1
+TARGETS=native-cli
+PLATFORMS=linux macos windows
+HOST_DEPS=
+STATUS=supported
+HELP=Glon over the S1 task records; 3 slots in every tasked profile.  task.glon costs 2,276 code cells: it does not fit the 64K map or large.

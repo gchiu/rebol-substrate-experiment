@@ -1,0 +1,6 @@
+# config/libraries/loop.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=loop
+PATH=modules/loop.glon
+COST_CODE=778
+REQUIRES_LIBS=
+TITLE=loop/while, loop/repeat, loop/range (needs no other library)

@@ -1,0 +1,10 @@
+# config/deps/cc.dep -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=cc
+TITLE=C17 compiler
+CHECK=cc --version >/dev/null 2>&1
+VERSION=cc --version | head -1
+DEBIAN_PKG=gcc
+MSYS2_PKG=mingw-w64-ucrt-x86_64-gcc
+BREW_PKG=(Xcode command-line tools)
+VARS=
+HELP=Set CC to use another compiler.

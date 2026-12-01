@@ -1,0 +1,6 @@
+# config/libraries/prelude.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=prelude
+PATH=jupyter/prelude.glon
+COST_CODE=416
+REQUIRES_LIBS=
+TITLE=core: mk-string, get, block helpers; always loaded

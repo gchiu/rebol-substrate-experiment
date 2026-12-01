@@ -1,0 +1,6 @@
+# config/libraries/strings.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=strings
+PATH=demo/shop/strings.glon
+COST_CODE=304
+REQUIRES_LIBS=prelude
+TITLE=core: STRING! vocabulary; always loaded

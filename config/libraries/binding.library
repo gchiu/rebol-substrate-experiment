@@ -1,0 +1,6 @@
+# config/libraries/binding.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=binding
+PATH=demo/shop/binding.glon
+COST_CODE=67
+REQUIRES_LIBS=prelude
+TITLE=core: set for a computed global name; loaded when present

@@ -1,0 +1,6 @@
+# config/libraries/file.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=file
+PATH=modules/file.glon
+COST_CODE=0
+REQUIRES_LIBS=strings-ext
+TITLE=asynchronous file vocabulary (Glon functions only)

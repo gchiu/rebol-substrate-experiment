@@ -1,0 +1,12 @@
+# config/targets/wasm-standalone.target -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=wasm-standalone
+KIND=wasm
+TITLE=Standalone WebAssembly module (G1A host, no host modules)
+MAKE_GOAL=standalone/glon.wasm
+OUTPUTS=standalone/glon.wasm
+PROFILES=constrained
+DEFAULT_PROFILE=constrained
+CAPABILITIES=
+HOST_DEPS=emsdk
+STATUS=supported
+HELP=The frozen 64K reference map; no capability can be selected.

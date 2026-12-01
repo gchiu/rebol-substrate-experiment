@@ -1,0 +1,10 @@
+# config/deps/make.dep -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=make
+TITLE=GNU make
+CHECK=make --version >/dev/null 2>&1
+VERSION=make --version | head -1
+DEBIAN_PKG=make
+MSYS2_PKG=make
+BREW_PKG=make
+VARS=
+HELP=

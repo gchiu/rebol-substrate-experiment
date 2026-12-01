@@ -1,0 +1,10 @@
+# config/deps/openssl3.dep -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=openssl3
+TITLE=OpenSSL 3 development files
+CHECK=printf '#include <openssl/opensslv.h>\n#if OPENSSL_VERSION_MAJOR < 3\n#error old\n#endif\nint main(void){return 0;}\n' | cc $OPENSSL_CFLAGS -x c - -o /dev/null 2>/dev/null
+VERSION=(pkg-config --modversion openssl 2>/dev/null || openssl version 2>/dev/null) | head -1
+DEBIAN_PKG=libssl-dev
+MSYS2_PKG=mingw-w64-ucrt-x86_64-openssl
+BREW_PKG=openssl@3
+VARS=OPENSSL_CFLAGS OPENSSL_LIBS
+HELP=Or point OPENSSL_CFLAGS/OPENSSL_LIBS at an unpacked development tree.

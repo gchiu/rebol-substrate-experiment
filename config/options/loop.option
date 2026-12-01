@@ -1,0 +1,15 @@
+# config/options/loop.option -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=loop
+KIND=capability
+ORDER=40
+TITLE=Constant-depth iteration (loop/while, loop/repeat, loop/range)
+MODULE=loop
+LIBRARIES=loop
+REQUIRES=
+CONFLICTS=
+PROFILE_REQUIRES=
+TARGETS=native-cli
+PLATFORMS=linux macos windows
+HOST_DEPS=
+STATUS=provisional
+HELP=Optional (TASK-ITER-1); 778 code cells.  With task it fits only server-https.

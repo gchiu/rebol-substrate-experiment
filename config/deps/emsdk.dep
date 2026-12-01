@@ -1,0 +1,10 @@
+# config/deps/emsdk.dep -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=emsdk
+TITLE=Emscripten (emcc), pinned 6.0.9
+CHECK=emcc --version >/dev/null 2>&1
+VERSION=emcc --version | head -1
+DEBIAN_PKG=
+MSYS2_PKG=
+BREW_PKG=
+VARS=EMCC
+HELP=Install emsdk 6.0.9 (~/emsdk) and source emsdk_env.sh; the WASM validation compares against that version.

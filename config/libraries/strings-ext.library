@@ -1,0 +1,6 @@
+# config/libraries/strings-ext.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=strings-ext
+PATH=demo/shop/strings-ext.glon
+COST_CODE=504
+REQUIRES_LIBS=prelude strings
+TITLE=s/at s/slice s/span s/scan-set s/from-int; loaded by file, http, task

@@ -1,0 +1,6 @@
+# config/libraries/task.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=task
+PATH=modules/task.glon
+COST_CODE=2276
+REQUIRES_LIBS=strings-ext
+TITLE=cooperative tasks; the CLI loads it when a source names a task word
