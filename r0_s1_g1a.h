@@ -65,4 +65,12 @@ int r0_s1_g1a_event(const char *token, char *out, int cap, int *out_len);
 int r0_s1_g1a_event_value(const char *token, const char *value,
                           char *out, int cap, int *out_len);
 
+#ifdef R0S1_HOST_VALUES
+/* GPK-1 R3: 1 = build the dispatch program with the host value builder
+ * (r0_s1_hv_*), 0 = format it as source and parse it (the default).  Both
+ * make [ VAR: 'TOKEN current-value: mk-string [BYTES] do DISPATCHER ]; the
+ * native form is not limited by the source form's 1,200-byte buffer. */
+void r0_s1_g1a_set_host_bridge(int native);
+#endif
+
 #endif /* R0_S1_G1A_H */

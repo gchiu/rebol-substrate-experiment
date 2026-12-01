@@ -27,8 +27,14 @@ static void outcome_reset(r0_s1_outcome *out) {
 /* classify the parse failure recorded by r0_s1_parse_error_kind(). Shared by
  * r0_s1_session_run and hosts that parse a whole source file themselves. */
 void r0_s1_session_parse_error(r0_s1_outcome *out) {
+    r0_s1_session_load_error(r0_s1_parse_error_kind(), out);
+}
+
+/* GPK-1 R3: the same classification for a given R0S1_PARSE_* kind (a host
+ * value builder's failure is reported exactly as a failed parse). */
+void r0_s1_session_load_error(int kind, r0_s1_outcome *out) {
     outcome_reset(out);
-    switch (r0_s1_parse_error_kind()) {
+    switch (kind) {
     case R0S1_PARSE_SYMBOL_TABLE_FULL:
         out->status = R0S1_OUT_RESOURCE_ERROR; out->detail = R0S1_DETAIL_SYMBOL_TABLE_FULL; break;
     case R0S1_PARSE_LOADER_EXHAUSTED:

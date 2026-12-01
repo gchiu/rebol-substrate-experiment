@@ -85,6 +85,14 @@ https_posix() {
     make https-g3-test
 }
 
+# GPK-1 R3.3: native host bridge vs source bridge (glon.exe on Windows)
+host_bridge() {
+    make host-bridge-dispatch-test || return 1
+    make glon MODULES=file,http MEM_PROFILE=server-https || return 1
+    bash tests/https-g1/make-cert.sh || return 1
+    python3 tests/host-values/bridge_cli.py "$(glon_bin)"
+}
+
 sizes() {
     out="$LOG_DIR/sizes.txt"
     : > "$out"
@@ -189,6 +197,7 @@ run_step host-values make host-values-test
 if [ "$PLATFORM" != windows ]; then
     run_step host-values-asan make host-values-san-test
 fi
+run_step host-bridge host_bridge
 
 # ---- explicit build matrix and sizes --------------------------------------
 run_step sizes sizes

@@ -793,6 +793,8 @@ int  r0_s1_session_run(const char *src, unsigned int len, r0_s1_outcome *out);
 int  r0_s1_session_run_block(cell prog, r0_s1_outcome *out);
 /* Classify the parse failure recorded by r0_s1_parse_error_kind(). */
 void r0_s1_session_parse_error(r0_s1_outcome *out);
+/* The same for an R0S1_PARSE_* kind (a host value builder's failure). */
+void r0_s1_session_load_error(int kind, r0_s1_outcome *out);
 const char *r0_s1_outcome_status_name(int status);
 const char *r0_s1_outcome_detail_name(int detail);
 int  r0_s1_stack_sentry_fired(void);  /* 1 iff the last run violated SP/RP bounds */

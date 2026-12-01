@@ -184,11 +184,70 @@ int glon_http_take_listen(int *port, char *err, size_t errcap) {
 
 /* ---- request dispatch and response extraction --------------------------- */
 
+#ifdef R0S1_HOST_VALUES
+/* GPK-1 R3: the http/dispatch program built natively -- the program the
+ * source path parses, [ http/dispatch ID mk-string [M] mk-string [P]
+ * mk-string [Q] mk-string [BODY] reduce [ mk-string [NAME] mk-string [VALUE]
+ * ... ] ], with each field's bytes one block of any length (the parser
+ * refuses a literal of more than 511 values). */
+static cell hv_text(r0_s1_hv *h, cell *e, int *n, const unsigned char *bytes, size_t len) {
+    e[(*n)++] = r0_s1_hv_word(h, "mk-string");
+    return e[(*n)++] = r0_s1_hv_bytes(h, bytes, len);
+}
+static int http_dispatch_native(unsigned long id, const char *method,
+                                const char *path, const char *query,
+                                const unsigned char *body, size_t body_len,
+                                const struct mg_request_info *ri,
+                                char *err, size_t errcap) {
+    r0_s1_hv h;
+    r0_s1_hv_begin(&h);
+    cell e[12], hs[4 * GLON_HTTP_MAX_REQUEST_HEADERS];
+    int n = 0, nh = 0;
+    e[n++] = r0_s1_hv_word(&h, "http/dispatch");
+    e[n++] = r0_s1_hv_int(&h, (long long)id);
+    hv_text(&h, e, &n, (const unsigned char *)method, strlen(method));
+    hv_text(&h, e, &n, (const unsigned char *)path, strlen(path));
+    hv_text(&h, e, &n, (const unsigned char *)query, strlen(query));
+    hv_text(&h, e, &n, body, body_len);
+    e[n++] = r0_s1_hv_word(&h, "reduce");
+    unsigned count = ri ? ri->num_headers : 0;
+    if (count > GLON_HTTP_MAX_REQUEST_HEADERS)
+        count = GLON_HTTP_MAX_REQUEST_HEADERS;
+    for (unsigned i = 0; i < count; i++) {
+        const char *name = ri->http_headers[i].name ? ri->http_headers[i].name : "";
+        const char *value = ri->http_headers[i].value ? ri->http_headers[i].value : "";
+        hv_text(&h, hs, &nh, (const unsigned char *)name, strlen(name));
+        hv_text(&h, hs, &nh, (const unsigned char *)value, strlen(value));
+    }
+    e[n++] = r0_s1_hv_block(&h, hs, (size_t)nh);
+    cell prog = r0_s1_hv_block(&h, e, (size_t)n);
+    r0_s1_outcome oc;
+    int kind = r0_s1_hv_failed(&h);
+    if (kind) {
+        r0_s1_hv_abort(&h);
+        r0_s1_session_load_error(kind, &oc);
+        http_outcome_text(&oc, err, errcap);
+        return -1;
+    }
+    r0_s1_session_run_block(prog, &oc);
+    r0_s1_hv_end(&h);
+    if (oc.status != R0S1_OUT_OK) {
+        http_outcome_text(&oc, err, errcap);
+        return -1;
+    }
+    return 0;
+}
+#endif
+
 static int http_dispatch(unsigned long id, const char *method,
                          const char *path, const char *query,
                          const unsigned char *body, size_t body_len,
                          const struct mg_request_info *ri,
                          char *err, size_t errcap) {
+#ifdef R0S1_HOST_VALUES
+    if (http.cfg.host_bridge_native)
+        return http_dispatch_native(id, method, path, query, body, body_len, ri, err, errcap);
+#endif
     char src[GLON_HTTP_SRC_CAP];
     http_src b = { src, 0, sizeof src, 0 };
 

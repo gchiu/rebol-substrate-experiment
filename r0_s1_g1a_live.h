@@ -46,4 +46,11 @@ int r0_s1_g1a_live_event_bytes(const char *token,
                                const unsigned char *data, unsigned int dlen,
                                char *out, int cap, int *out_len);
 
+#ifdef R0S1_HOST_VALUES
+/* GPK-1 R3: 1 = build the dispatch program with the host value builder (the
+ * value's bytes as one mk-string block), 0 = format it as source (the
+ * default; the value as a chain of mk-string blocks joined with s/+). */
+void r0_s1_g1a_live_set_host_bridge(int native);
+#endif
+
 #endif /* R0_S1_G1A_LIVE_H */

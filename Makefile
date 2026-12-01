@@ -481,6 +481,11 @@ ifneq ($(filter http,$(GLON_MODULE_LIST)),)
     GLON_MODULE_LDLIBS += -lws2_32
   endif
 endif
+# GPK-1 R3: the host value builder (r0_s1_hv_*; no emitted code) behind
+# --host-bridge native in the file and HTTP modules; source stays the default
+ifneq ($(filter file http,$(GLON_MODULE_LIST)),)
+  GLON_MODULE_CFLAGS += -DR0S1_HOST_VALUES
+endif
 
 # GLON-C3-2: cooperative multitasking is ordinary Glon policy (task.glon) over
 # the RAW/S1 task-record mechanism; the task capacity and stack layout come
@@ -859,6 +864,28 @@ host-values-san-test:
 	  [ $$rc = 0 ] && grep -q 'GLON_HOST_VALUES PASS' $(HOST_VALUES_DIR)/san-$$p.log || exit 1; done
 	@echo "host-values-san-test: PASS ($(HOST_VALUES_PROFILES), ASan+UBSan)"
 .PHONY: host-values-one host-values-san-one host-values-test host-values-san-test
+
+# GPK-1 R3.3: the native host bridge against the source bridge (the default).
+# host-bridge-dispatch-test: G1A and GLON_LIVE dispatch transcripts (the Live
+# Translate app) must be identical, 1,000 repeats each without loader growth.
+# host-bridge-cli-test: the real glon (file,http; server-https) copies files
+# through io/reply and answers HTTP requests through http/dispatch on both
+# bridges (tests/host-values/bridge_cli.py).
+host-bridge-dispatch-test: tests/host-values/dispatch_diff.c r0_s1_g1a.c r0_s1_g1a_live.c r0_s1_runtime.c r0_s1_show.c $(R0S1_RUNTIME_HEADERS)
+	@mkdir -p $(HOST_VALUES_DIR)
+	$(CC) $(CFLAGS) -DR0S1_HOST_VALUES -I. -o $(HOST_VALUES_DIR)/dispatch-diff tests/host-values/dispatch_diff.c r0_s1_g1a.c r0_s1_g1a_live.c r0_s1_runtime.c r0_s1_show.c s1.c
+	./$(HOST_VALUES_DIR)/dispatch-diff source > $(HOST_VALUES_DIR)/dispatch-source.txt
+	./$(HOST_VALUES_DIR)/dispatch-diff native > $(HOST_VALUES_DIR)/dispatch-native.txt
+	cmp $(HOST_VALUES_DIR)/dispatch-source.txt $(HOST_VALUES_DIR)/dispatch-native.txt
+	@grep -q 'g1a repeat-1000 failures=0 loader_moved=0' $(HOST_VALUES_DIR)/dispatch-native.txt
+	@grep -q 'live repeat-1000 failures=0 loader_moved=0' $(HOST_VALUES_DIR)/dispatch-native.txt
+	@echo "host-bridge-dispatch-test: PASS (G1A and GLON_LIVE transcripts identical)"
+host-bridge-cli-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http MEM_PROFILE=server-https
+	sh tests/https-g1/make-cert.sh
+	python3 tests/host-values/bridge_cli.py $(CURDIR)/glon
+host-bridge-test: host-bridge-dispatch-test host-bridge-cli-test
+.PHONY: host-bridge-dispatch-test host-bridge-cli-test host-bridge-test
 
 # GLON-VIEW-CORE-V1: INTENT-7's hashed set-word search on C2's fixed-radix
 # hash encoding, against the linear search, in the 64K, 1M and 4M profiles.

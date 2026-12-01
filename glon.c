@@ -229,6 +229,13 @@ static void report_outcome(const r0_s1_outcome *out, const char *path) {
 #if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP)
 /* ---- optional module options -------------------------------------------- */
 
+#ifdef R0S1_HOST_VALUES
+/* GPK-1 R3: how host data reaches Glon.  Source (the default throughout R3)
+ * formats each reply/request as Glon source and parses it; native builds the
+ * same program with the host value builder (r0_s1_hv_*). */
+static int host_bridge_native;
+#endif
+
 typedef struct {
 #ifdef GLON_MODULE_FILE
     glon_io_policy io_policy;
@@ -277,6 +284,9 @@ static void module_usage(void) {
         "            [--http-timeout-ms N] [--http-max-request-size N]\n"
         "            [--http-max-body N] [--http-keep-alive] [--http-report]\n"
         "            [--http-stop-event NAME]");
+#endif
+#ifdef R0S1_HOST_VALUES
+    fprintf(stderr, " [--host-bridge source|native]");
 #endif
     fprintf(stderr, " FILE...\n");
 }
@@ -348,6 +358,17 @@ static int parse_module_options(int argc, char **argv, int *first_file,
         } else if (!strcmp(a, "--http-stop-event")) {
             if (++i >= argc || !argv[i][0]) return -1;
             o->http.stop_event = argv[i];
+        }
+#endif
+#ifdef R0S1_HOST_VALUES
+        else if (!strcmp(a, "--host-bridge")) {
+            if (++i >= argc) return -1;
+            if (!strcmp(argv[i], "native")) host_bridge_native = 1;
+            else if (!strcmp(argv[i], "source")) host_bridge_native = 0;
+            else return -1;
+#ifdef GLON_MODULE_HTTP
+            o->http.host_bridge_native = host_bridge_native;
+#endif
         }
 #endif
         else {
@@ -471,6 +492,73 @@ static int reply_field(const uint8_t *frame, size_t len, unsigned index,
     return -1;
 }
 
+#ifdef R0S1_HOST_VALUES
+/* GPK-1 R3: the io/reply program built natively.  The same program as the
+ * source path's text -- [ io/reply ID 'STATUS A B ] -- except that a read
+ * reply's bytes are one mk-string block instead of a chain of <=400-byte
+ * blocks joined with s/+ (the parser's block-literal limit does not apply to
+ * the builder): the same STRING! value. */
+static int run_io_reply_native(const uint8_t *frame, size_t len, uint32_t id,
+                               unsigned status, uint8_t op, char *err, size_t errcap) {
+    r0_s1_hv h;
+    r0_s1_hv_begin(&h);
+    cell e[6];
+    int n = 0;
+    e[n++] = r0_s1_hv_word(&h, "io/reply");
+    e[n++] = r0_s1_hv_int(&h, (long long)id);
+    e[n++] = r0_s1_hv_lit(&h, glon_io_status_word(status));
+    if (status == GLON_IO_OK && (op == GLON_IO_OP_OPEN || op == GLON_IO_OP_TEMP_OPEN)) {
+        const uint8_t *a, *b; uint32_t al, bl;
+        if (reply_field(frame, len, 0, &a, &al) || reply_field(frame, len, 1, &b, &bl) ||
+            al != 4 || bl != 4) {
+            r0_s1_hv_abort(&h);
+            snprintf(err, errcap, "malformed open reply");
+            return -1;
+        }
+        e[n++] = r0_s1_hv_int(&h, (long long)glon_io_get_u32(a));
+        e[n++] = r0_s1_hv_int(&h, (long long)glon_io_get_u32(b));
+    } else if (status == GLON_IO_OK && op == GLON_IO_OP_READ) {
+        const uint8_t *a; uint32_t al;
+        if (reply_field(frame, len, 0, &a, &al) || al > GLON_IO_MAX_CHUNK) {
+            r0_s1_hv_abort(&h);
+            snprintf(err, errcap, "malformed/oversized read reply");
+            return -1;
+        }
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, a, al);
+        e[n++] = r0_s1_hv_int(&h, 0);
+    } else if (status == GLON_IO_OK && op == GLON_IO_OP_WRITE) {
+        const uint8_t *a; uint32_t al;
+        if (reply_field(frame, len, 0, &a, &al) || al != 4) {
+            r0_s1_hv_abort(&h);
+            snprintf(err, errcap, "malformed write reply");
+            return -1;
+        }
+        e[n++] = r0_s1_hv_int(&h, (long long)glon_io_get_u32(a));
+        e[n++] = r0_s1_hv_int(&h, 0);
+    } else {
+        e[n++] = r0_s1_hv_int(&h, 0);
+        e[n++] = r0_s1_hv_int(&h, 0);
+    }
+    cell prog = r0_s1_hv_block(&h, e, (size_t)n);
+    r0_s1_outcome oc;
+    int kind = r0_s1_hv_failed(&h);
+    if (kind) {
+        r0_s1_hv_abort(&h);
+        r0_s1_session_load_error(kind, &oc);
+    } else {
+        r0_s1_session_run_block(prog, &oc);
+        r0_s1_hv_end(&h);
+    }
+    if (oc.status != R0S1_OUT_OK) {
+        report_outcome(&oc, "io/reply");
+        snprintf(err, errcap, "io/reply callback failed (status %d)", oc.status);
+        return -1;
+    }
+    return 0;
+}
+#endif
+
 static int run_io_reply(const uint8_t *frame, size_t len, uint32_t expected_id,
                         uint8_t op, char *err, size_t errcap) {
     if (len < 7 || frame[0] != GLON_IO_REPLY_MAGIC) {
@@ -488,6 +576,9 @@ static int run_io_reply(const uint8_t *frame, size_t len, uint32_t expected_id,
         return -1;
     }
 
+#ifdef R0S1_HOST_VALUES
+    if (host_bridge_native) return run_io_reply_native(frame, len, id, status, op, err, errcap);
+#endif
     char src[IO_REPLY_SRC_CAP];
     int n = snprintf(src, sizeof src, "[ io/reply %u '%s ",
                      id, glon_io_status_word(status));

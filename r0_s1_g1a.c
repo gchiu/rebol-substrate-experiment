@@ -137,6 +137,39 @@ static int g1a_src_byte(char *src, int n, int cap, int b) {
     return n;
 }
 
+#ifdef R0S1_HOST_VALUES
+static int g1a_native;
+void r0_s1_g1a_set_host_bridge(int native) { g1a_native = native != 0; }
+
+/* GPK-1 R3: the dispatch program built natively (see r0_s1_g1a.h) */
+static int g1a_dispatch_native(const char *var, const char *dispatcher, const char *token,
+                               const char *value, char *out, int cap, int *out_len) {
+    r0_s1_hv h;
+    r0_s1_hv_begin(&h);
+    cell e[7];
+    int n = 0;
+    e[n++] = r0_s1_hv_set(&h, var);
+    e[n++] = r0_s1_hv_lit(&h, token);
+    if (value != 0) {
+        size_t vlen = 0;
+        while (value[vlen]) vlen++;
+        e[n++] = r0_s1_hv_set(&h, "current-value");
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, (const unsigned char *)value, vlen);
+    }
+    e[n++] = r0_s1_hv_word(&h, "do");
+    e[n++] = r0_s1_hv_word(&h, dispatcher);
+    cell blk = r0_s1_hv_block(&h, e, (size_t)n);
+    if (r0_s1_hv_failed(&h)) { r0_s1_hv_abort(&h); return -1; }
+    M[G1_VIS] = 0;                     /* default: no visual script this dispatch */
+    int N = r0_s1_run_persistent(blk);
+    r0_s1_hv_end(&h);
+    if (N < 1) return -1;
+    cell frag = r0_s1_result(0, N);
+    return r0_s1_g1a_render_fragment(frag, out, cap, out_len);
+}
+#endif
+
 /* Shared primitive: bind `var` to the token word, optionally (when `value` is
  * non-NULL) bind `current-value` to a managed STRING! built from the value
  * bytes, `do` the named dispatcher block, then render the HTML it produced. */
@@ -154,6 +187,9 @@ static int g1a_dispatch(const char *var, const char *dispatcher, const char *tok
         tlen++;
     }
     if (tlen == 0) return -1;
+#ifdef R0S1_HOST_VALUES
+    if (g1a_native) return g1a_dispatch_native(var, dispatcher, token, value, out, cap, out_len);
+#endif
 
     /* build "[ VAR: 'TOKEN current-value: mk-string [BYTES] do DISPATCHER ]" */
     char src[1200];

@@ -105,6 +105,38 @@ static int live_finish(cell frag, char *out, int cap, int *out_len) {
     return r0_s1_g1a_render_fragment(frag, out, cap, out_len);
 }
 
+#ifdef R0S1_HOST_VALUES
+static int live_native;
+void r0_s1_g1a_live_set_host_bridge(int native) { live_native = native != 0; }
+
+/* GPK-1 R3: [ VAR: 'TOKEN current-value: mk-string [BYTES] do DISPATCHER ],
+ * built natively */
+static int live_dispatch_native(const char *var, const char *dispatcher, const char *token,
+                                const unsigned char *data, unsigned int dlen,
+                                char *out, int cap, int *out_len) {
+    r0_s1_hv h;
+    r0_s1_hv_begin(&h);
+    cell e[7];
+    int n = 0;
+    e[n++] = r0_s1_hv_set(&h, var);
+    e[n++] = r0_s1_hv_lit(&h, token);
+    if (data != 0) {
+        e[n++] = r0_s1_hv_set(&h, "current-value");
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, data, dlen);
+    }
+    e[n++] = r0_s1_hv_word(&h, "do");
+    e[n++] = r0_s1_hv_word(&h, dispatcher);
+    cell blk = r0_s1_hv_block(&h, e, (size_t)n);
+    if (r0_s1_hv_failed(&h)) { r0_s1_hv_abort(&h); return -1; }
+    M[G1_VIS] = 0;                            /* same default as r0_s1_g1a.c */
+    int N = r0_s1_run_persistent(blk);
+    r0_s1_hv_end(&h);
+    if (N < 1) return -1;
+    return live_finish(r0_s1_result(0, N), out, cap, out_len);
+}
+#endif
+
 /* ---- one dispatch -------------------------------------------------------- */
 /* data != 0 means "bind current-value from these bytes" (dlen may be 0). */
 static int live_dispatch(const char *var, const char *dispatcher, const char *token,
@@ -113,6 +145,9 @@ static int live_dispatch(const char *var, const char *dispatcher, const char *to
     if (out_len) *out_len = 0;
     if (!live_token_ok(token)) return -1;
     if (dlen > LIVE_MAX_BYTES) return -1;
+#ifdef R0S1_HOST_VALUES
+    if (live_native) return live_dispatch_native(var, dispatcher, token, data, dlen, out, cap, out_len);
+#endif
 
     live_buf b = { live_src, 0, LIVE_SRC_CAP };
     lb_byte(&b, '[');
