@@ -104,6 +104,16 @@ static long headroom(const char *fmt, long n) {
     }
     return lo;
 }
+/* the same headroom h after n steps?  h passes and h + 1 fails (two runs);
+ * otherwise the full search, so a difference is reported with its value */
+static int ok_at(const char *fmt, long n, long d) {
+    fresh(); snprintf(ebuf, sizeof ebuf, fmt, n, n, d);
+    return geti(ebuf) == n + d;
+}
+static long headroom_same(const char *fmt, long n, long h) {
+    if (ok_at(fmt, n, h) && !ok_at(fmt, n, h + 1)) return h;
+    return headroom(fmt, n);
+}
 static long rec_limit(int in_task) {
     long lo = 0, hi = 400;
     while (hi - lo > 1) {
@@ -121,24 +131,32 @@ static void group_depth(void) {
     long ns[3] = { 1, 1000, big }, ts[3] = { 1, 1000, tbig };
     long rm = rec_limit(0);
     long w[3], r[3], f[3];
-    for (int k = 0; k < 3; k++) {
-        w[k] = headroom("c: 0 loop/while [ < c %ld ] [ c: + c 1 either = c %ld [ c: + c rec %ld ] [ none ] ] c", ns[k]);
-        r[k] = headroom("c: 0 loop/repeat %ld [ c: + c 1 either = c %ld [ c: + c rec %ld ] [ none ] ] c", ns[k]);
-        f[k] = headroom("c: 0 loop/for 'j 0 %ld [ c: + c 1 either = c %ld [ c: + c rec %ld ] [ none ] ] c", ns[k]);
+    const char *mw = "c: 0 loop/while [ < c %ld ] [ c: + c 1 either = c %ld [ c: + c rec %ld ] [ none ] ] c";
+    const char *mr = "c: 0 loop/repeat %ld [ c: + c 1 either = c %ld [ c: + c rec %ld ] [ none ] ] c";
+    const char *mf = "c: 0 loop/for 'j 0 %ld [ c: + c 1 either = c %ld [ c: + c rec %ld ] [ none ] ] c";
+    w[0] = headroom(mw, ns[0]); r[0] = headroom(mr, ns[0]); f[0] = headroom(mf, ns[0]);
+    for (int k = 1; k < 3; k++) {
+        w[k] = headroom_same(mw, ns[k], w[0]);
+        r[k] = headroom_same(mr, ns[k], r[0]);
+        f[k] = headroom_same(mf, ns[k], f[0]);
     }
     CHECK(w[0] == w[1] && w[1] == w[2] && w[0] >= rm - 1, "main, loop/while: recursion left %ld / %ld / %ld after 1 / 1,000 / %ld steps (plain limit %ld)", w[0], w[1], w[2], big, rm);
     CHECK(r[0] == r[1] && r[1] == r[2] && r[0] >= rm - 1, "main, loop/repeat: %ld / %ld / %ld", r[0], r[1], r[2]);
     CHECK(f[0] == f[1] && f[1] == f[2] && f[0] >= rm - 1, "main, loop/for: %ld / %ld / %ld", f[0], f[1], f[2]);
     /* nested: 3 levels, the innermost at the last step */
-    long nd = headroom("c: 0 loop/repeat 1 [ loop/while [ < c %ld ] [ loop/for 'k 0 1 [ c: + c 1 either = c %ld [ c: + c rec %ld ] [ none ] ] ] ] c", quick ? 2000 : 100000);
+    long nd = headroom_same("c: 0 loop/repeat 1 [ loop/while [ < c %ld ] [ loop/for 'k 0 1 [ c: + c 1 either = c %ld [ c: + c rec %ld ] [ none ] ] ] ] c", quick ? 2000 : 100000, w[0]);
     CHECK(nd >= rm - 3, "main, three nested loops cost at most 3 levels: %ld left (plain %ld)", nd, rm);
     if (!have_task) { printf("  (tasks: task.glon does not fit beside loop.glon in this profile)\n"); return; }
     long rt = rec_limit(1);
     long tw[3], tr[3], tf[3];
-    for (int k = 0; k < 3; k++) {
-        tw[k] = headroom("c: 0 spawn [ loop/while [ < c %ld ] [ c: + c 1 yield either = c %ld [ c: + c rec %ld ] [ none ] ] ] run-tasks c", ts[k]);
-        tr[k] = headroom("c: 0 spawn [ loop/repeat %ld [ c: + c 1 yield either = c %ld [ c: + c rec %ld ] [ none ] ] ] run-tasks c", ts[k]);
-        tf[k] = headroom("c: 0 spawn [ loop/for 'j 0 %ld [ c: + c 1 yield either = c %ld [ c: + c rec %ld ] [ none ] ] ] run-tasks c", ts[k]);
+    const char *tw_ = "c: 0 spawn [ loop/while [ < c %ld ] [ c: + c 1 yield either = c %ld [ c: + c rec %ld ] [ none ] ] ] run-tasks c";
+    const char *tr_ = "c: 0 spawn [ loop/repeat %ld [ c: + c 1 yield either = c %ld [ c: + c rec %ld ] [ none ] ] ] run-tasks c";
+    const char *tf_ = "c: 0 spawn [ loop/for 'j 0 %ld [ c: + c 1 yield either = c %ld [ c: + c rec %ld ] [ none ] ] ] run-tasks c";
+    tw[0] = headroom(tw_, ts[0]); tr[0] = headroom(tr_, ts[0]); tf[0] = headroom(tf_, ts[0]);
+    for (int k = 1; k < 3; k++) {
+        tw[k] = headroom_same(tw_, ts[k], tw[0]);
+        tr[k] = headroom_same(tr_, ts[k], tr[0]);
+        tf[k] = headroom_same(tf_, ts[k], tf[0]);
     }
     CHECK(tw[0] == tw[1] && tw[1] == tw[2] && tw[0] >= rt - 1, "task + yield every step, loop/while: %ld / %ld / %ld after 1 / 1,000 / %ld steps (plain task limit %ld)", tw[0], tw[1], tw[2], tbig, rt);
     CHECK(tr[0] == tr[1] && tr[1] == tr[2] && tr[0] >= rt - 1, "task + yield, loop/repeat: %ld / %ld / %ld", tr[0], tr[1], tr[2]);
