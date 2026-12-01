@@ -13,6 +13,12 @@
 #include "r0_s1.h"
 #include "m1_layout.h"
 #include "r0_s1_layout.h"   /* GLON-CORE-C2: compile-time layout check */
+/* GPK-1 R3 (the R1 item deferred from GLON-HOST-1C): M is declared with the
+ * size it is defined with -- r0_s1.h uses GLON_PROFILE_MEM_CELLS in a profile
+ * build, the frozen MEM_CELLS otherwise (GLON-VIEW-CORE-V3) -- and that size
+ * is the layout's R0S1_MEM_CELLS.  A disagreement no longer compiles. */
+_Static_assert(sizeof M / sizeof M[0] == (unsigned long)R0S1_MEM_CELLS,
+               "M must be declared with the configured memory size (R0S1_MEM_CELLS)");
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -671,6 +677,7 @@ static cell parse_int(parser_t *P) {
     return mk_int(neg ? -n : n);
 }
 
+static cell lx_classify_token(parser_t *P, char *buf, int len);
 static cell parse_word(parser_t *P) {
     int start = P->pos;
     while (P->s[P->pos] && !isspace((unsigned char)P->s[P->pos])
@@ -685,6 +692,17 @@ static cell parse_word(parser_t *P) {
     if (len > 63) len = 63;
     memcpy(buf, P->s + start, (size_t)len);
     buf[len] = 0;
+    return lx_classify_token(P, buf, len);
+}
+
+/* GPK-1 R3: what one word token means -- none, a set-word, a get-word, a
+ * lit-word, a qualified name or a plain word -- in the parser's current scope
+ * (lexical bindings, vocabularies, the code/data mode).  This is parse_word's
+ * classification, moved here unchanged so that the host value builder
+ * (R0S1_HOST_VALUES) uses exactly the parser's rules, including its
+ * rejections (lx_error -> R0S1_PARSE_SYNTAX).  buf holds the token, len bytes
+ * (1..63), NUL-terminated; it may be modified. */
+static cell lx_classify_token(parser_t *P, char *buf, int len) {
     if (len == 4 && strcmp(buf, "none") == 0) return R0_NONE;
     /* GLON-VOCAB-1: names in code are resolved lexically (locals, members,
      * qualified names); a lit-word is data and keeps its spelling */
