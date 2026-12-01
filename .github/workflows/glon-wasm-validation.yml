@@ -1,0 +1,95 @@
+name: Glon WASM validation
+
+# GPK-1: build every WASM configuration from source with a pinned Emscripten
+# and Node.js, run the WASM acceptance tests (the 11 of GLON-VIEW-CORE-V5) on
+# this commit and on a comparison baseline, and compare the modules and the
+# test output.  Nothing is committed, published or written to docs/ (the Glon
+# Book assets): the rebuilt modules exist only in this runner and the
+# workflow artifact.
+on:
+  push:
+    branches: ['ci/glon-r2-wasm']
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: 'Baseline commit for the comparison'
+        required: true
+        default: 'f93216a0b4aa1c6d41f9308fb8e822a251fef57c'
+
+permissions:
+  contents: read
+
+jobs:
+  wasm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      # GLON-C3-3 (ci/glon-c3-3): the native baseline before GPK-1 R2
+      BASELINE: ${{ github.event.inputs.baseline || 'f93216a0b4aa1c6d41f9308fb8e822a251fef57c' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          # 6.0.9: the version the pages/live workflows pin (6.0.10 breaks the
+          # -nostdlib standalone link: setThrew)
+          version: 6.0.9
+
+      # after emsdk, so this Node is first on PATH for the tests
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24.19.0'
+
+      - name: Toolchain
+        run: |
+          emcc --version | head -1
+          emcc -v 2>&1 | grep -m1 'clang version'
+          echo "node $(node --version) at $(command -v node)"
+          echo "EMSDK=$EMSDK"
+
+      - name: Validate this commit
+        run: bash scripts/ci/wasm-validation.sh "$GITHUB_WORKSPACE/wasm-out/head"
+
+      - name: Validate the baseline
+        if: always()
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/baseline" "$BASELINE"
+          cp scripts/ci/wasm-validation.sh "$RUNNER_TEMP/wasm-validation.sh"
+          cd "$RUNNER_TEMP/baseline"
+          bash "$RUNNER_TEMP/wasm-validation.sh" "$GITHUB_WORKSPACE/wasm-out/baseline"
+
+      - name: Compare with the baseline
+        if: always()
+        run: |
+          o=wasm-out
+          {
+            echo "## Glon WASM validation"
+            echo; echo '```'; cat $o/head/toolchain.txt; echo "baseline $BASELINE"; echo '```'
+            echo; echo "### Tests (this commit / baseline)"; echo '```'
+            paste -d'|' <(cut -c1-30 $o/head/results.txt) <(cut -c1-30 $o/baseline/results.txt)
+            echo '```'; echo "### Modules: this commit"; echo '```'; cat $o/head/sizes.txt; echo '```'
+            echo "### Modules: baseline"; echo '```'; cat $o/baseline/sizes.txt; echo '```'
+            echo "### Test output differences (paths normalised)"; echo '```'
+            for f in $o/head/*.log; do
+              b=$o/baseline/$(basename $f)
+              [ -f "$b" ] || continue
+              n=$(diff <(sed -e "s#$GITHUB_WORKSPACE#TREE#g" -e "s#$RUNNER_TEMP/baseline#TREE#g" "$b") \
+                       <(sed -e "s#$GITHUB_WORKSPACE#TREE#g" -e "s#$RUNNER_TEMP/baseline#TREE#g" "$f") | grep -c '^[<>]')
+              printf '%-28s %s\n' "$(basename $f)" "$([ "$n" = 0 ] && echo identical || echo "$n differing lines")"
+            done
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY" | tee $o/comparison.md
+          git status --short -- docs | tee $o/docs-status.txt
+          test ! -s $o/docs-status.txt   # the Glon Book assets (docs/) are untouched
+
+      - name: Upload results and rebuilt modules (not published)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: GlonWASM-validation
+          path: wasm-out
+          retention-days: 30
