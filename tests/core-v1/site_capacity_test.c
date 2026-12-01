@@ -8,7 +8,14 @@
  * where the profile allows; functions defined below and above 640 run,
  * closures among them (their escape-law checks walk the site-parent table);
  * one more literal is a clean SITE_TABLE_FULL parse error that takes no site;
- * the session still runs code afterwards. */
+ * the session still runs code afterwards.
+ *
+ * GPK-1 R2: the named functions are globals, and a profile may hold fewer
+ * globals than sites (server-https: 512 globals, 1,024 sites).  The number of
+ * global functions is therefore bounded by the free global slots; the sites
+ * in between are taken by parsed-only literals (no global), and real
+ * functions are still defined and run at sites 639, 640 and 641 and above 700.
+ * In a profile with room for 700 global functions the test is unchanged. */
 #include "r0_s1.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -55,6 +62,23 @@ static int define(int start, int count) {
     return rc;
 }
 
+static int parse_sites(int k);
+/* how many global functions a fresh session can still define, in steps of 50,
+ * with GLOBAL_SPARE slots left for the test's own names */
+#define GLOBAL_SPARE 32
+static int global_room(void) {
+    cell n = 0, cap = 0; r0_s1_global_usage(&n, &cap);
+    long room = (long)cap - (long)n - GLOBAL_SPARE;
+    return room < 0 ? 0 : (int)(room / 50) * 50;
+}
+/* sites taken by parsed-only literals, up to (not including) site `next` */
+static int pad_sites(long next) {
+    while (used() < next - 1) {
+        int k = next - 1 - used() > 100 ? 100 : (int)(next - 1 - used());
+        if (parse_sites(k) != 0) return -1;
+    }
+    return 0;
+}
 /* k literal sites, parsed only (no closure is made): `func [] 1`, one site
  * and one 16-cell spec block each (as r0_s1_escape_law_tests.c does) */
 static int parse_sites(int k) {
@@ -77,15 +101,23 @@ static int bare(void) {
     CHECK(used() == 0, "a fresh session has used no sites");
     CHECK(cap >= 640, "the capacity is at least the 64K reference's 640");
     /* functions that run: 50 in the 64K profile (its heap), 700 elsewhere
-     * (past the reference's 640) */
+     * (past the reference's 640), or as many as the profile's globals allow */
     int defined = limit > 700 ? 700 : 50;
+    int room = global_room();
+    int globals_bound = limit > 700 && room < 700;
+    if (globals_bound) defined = room < 600 ? room : 600;
     int ok = 1;
     for (int at = 1; at <= defined && ok; at += 50) ok = define(at, 50) == 0;
     char what[160];
-    snprintf(what, sizeof what, "%d functions defined and loaded", defined);
+    snprintf(what, sizeof what, "%d functions defined and loaded%s", defined,
+             globals_bound ? " (bounded by the profile's globals)" : "");
     CHECK(ok && used() == defined, what);
     CHECK(int_of("sf1 41") == 42, "the first site's function runs");
-    if (defined == 700)
+    if (globals_bound) {   /* parsed-only literals up to site 638, then sf639..sf641 */
+        ok = pad_sites(639) == 0 && define(639, 3) == 0 && used() == 641;
+        CHECK(ok, "sites up to 638 taken by literals; functions defined at sites 639-641");
+    }
+    if (limit > 700)
         CHECK(int_of("sf639 1") == 640 && int_of("sf640 1") == 641 && int_of("sf641 1") == 642,
               "functions at sites 639, 640, 641 (around the old limit) run");
     /* the rest of the table, parsed only, up to one short of the capacity */
@@ -122,8 +154,17 @@ static int bare(void) {
 static int closures_high(void) {
     r0_s1_init();
     if (capacity() <= 700) return 0;
-    int ok = define(1, 100) == 0 && define(101, 100) == 0 && define(201, 100) == 0 && define(301, 100) == 0 &&
+    int ok;
+    int room = global_room();
+    if (room >= 700) {
+        ok = define(1, 100) == 0 && define(101, 100) == 0 && define(201, 100) == 0 && define(301, 100) == 0 &&
              define(401, 100) == 0 && define(501, 100) == 0 && define(601, 100) == 0;
+    } else {   /* GPK-1 R2: the globals the profile allows, then literals to site 700 */
+        int n = room < 600 ? room : 600;
+        ok = 1;
+        for (int at = 1; at <= n && ok; at += 50) ok = define(at, 50) == 0;
+        ok = ok && pad_sites(701) == 0;
+    }
     CHECK(ok && used() == 700, "700 sites loaded (past the 64K reference)");
     /* sites 701..: a closure factory and nested functions */
     int rc = run("[ make-adder: func [n] [ func [x] [ + x n ] ]  add5: make-adder 5 "

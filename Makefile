@@ -803,19 +803,23 @@ literal-block-gc-check:
 # GLON-VIEW-CORE-V1: differential checks of the runtime optimisations ported
 # from glon-gui-f2 (GLON-MEM-2/3 allocator hint, GLON-MEM-5 closure check,
 # INTENT-7 hashed set-word search, -DR0S1_SET_LINEAR), each against its switch that restores the
-# old code, in the 64K, 256K, 1M and 4M profiles (tests/core-v1/mem_diff.sh).
-MEM_DIFF_PROFILES ?= constrained desktop-256k desktop-1m desktop-4m
+# old code, in the 64K, 256K, 1M and 4M profiles and (GPK-1 R2) the 1M-heap
+# large, server and server-https profiles (tests/core-v1/mem_diff.sh).  The
+# MEM-2/3 builds select the hint explicitly (-DR0S1_ALLOC_HINT): since GPK-1 R2
+# the 64K-map profiles default to the scan, and the differential test must
+# still compare the hint against it there.
+MEM_DIFF_PROFILES ?= constrained desktop-256k desktop-1m desktop-4m large server server-https
 MEM_DIFF_DIR = build/core-v1
 MEM_DIFF_RT = r0_s1_runtime.c r0_s1_session.c r0_s1_show.c
 mem-diff-one: tests/core-v1/mem2_alloc_diff.c tests/core-v1/mem5_closure_diff.c tests/core-v1/gc_interior_main.c r0_s1_gc_interior_tests.c $(MEM_DIFF_RT) $(R0S1_RUNTIME_HEADERS) $(GLON_PROFILE_DEPS)
 	@mkdir -p $(MEM_DIFF_DIR)
-	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -I. -o $(MEM_DIFF_DIR)/mem2-$(MEM_PROFILE) tests/core-v1/mem2_alloc_diff.c $(MEM_DIFF_RT) $(GLON_S1_SRC)
+	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -DR0S1_ALLOC_HINT -I. -o $(MEM_DIFF_DIR)/mem2-$(MEM_PROFILE) tests/core-v1/mem2_alloc_diff.c $(MEM_DIFF_RT) $(GLON_S1_SRC)
 	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -DR0S1_ALLOC_SCAN_FROM_BASE -I. -o $(MEM_DIFF_DIR)/mem2-$(MEM_PROFILE)-base tests/core-v1/mem2_alloc_diff.c $(MEM_DIFF_RT) $(GLON_S1_SRC)
 	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -I. -o $(MEM_DIFF_DIR)/mem5-$(MEM_PROFILE) tests/core-v1/mem5_closure_diff.c $(MEM_DIFF_RT) $(GLON_S1_SRC)
 	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -DR0S1_GC_CLOSURE_WALK_ALWAYS -I. -o $(MEM_DIFF_DIR)/mem5-$(MEM_PROFILE)-walk tests/core-v1/mem5_closure_diff.c $(MEM_DIFF_RT) $(GLON_S1_SRC)
 	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -I. -o $(MEM_DIFF_DIR)/interior-$(MEM_PROFILE) tests/core-v1/gc_interior_main.c r0_s1_gc_interior_tests.c $(MEM_DIFF_RT) $(GLON_S1_SRC)
 	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -DR0S1_GC_CLOSURE_WALK_ALWAYS -I. -o $(MEM_DIFF_DIR)/interior-$(MEM_PROFILE)-walk tests/core-v1/gc_interior_main.c r0_s1_gc_interior_tests.c $(MEM_DIFF_RT) $(GLON_S1_SRC)
-	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -DR0S1_SET_LINEAR -I. -o $(MEM_DIFF_DIR)/mem2-$(MEM_PROFILE)-setlin tests/core-v1/mem2_alloc_diff.c $(MEM_DIFF_RT) $(GLON_S1_SRC)
+	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -DR0S1_ALLOC_HINT -DR0S1_SET_LINEAR -I. -o $(MEM_DIFF_DIR)/mem2-$(MEM_PROFILE)-setlin tests/core-v1/mem2_alloc_diff.c $(MEM_DIFF_RT) $(GLON_S1_SRC)
 	$(CC) $(CFLAGS) $(GLON_MEMORY_CFLAGS) -DR0S1_SET_LINEAR -I. -o $(MEM_DIFF_DIR)/mem5-$(MEM_PROFILE)-setlin tests/core-v1/mem5_closure_diff.c $(MEM_DIFF_RT) $(GLON_S1_SRC)
 
 mem-diff-test:

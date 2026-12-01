@@ -23,6 +23,11 @@ TASK_DS_OFF=400
 TASK_RS_OFF=3400
 GLOBAL_CAP=512
 SYM_CAP=2048
-# SITE-1 (GLON-VIEW-CORE-V1): the 64K reference's fixed 640-site slot
-SITES=fixed
-SITE_CAP=640
+# SITE-1 (GLON-VIEW-CORE-V1) function-site table.  GPK-1 R2: 640 -> 1,024,
+# placed after the worklist (MEM_CELLS +1,024).  The deployed Glon Worlds W5.7
+# load set (glon-lib, web, json, server.glon) takes 898 sites at parse time,
+# the same on this core and on the deployed K3 build, whose server-https has
+# 1,024 sites; with the fixed 640-site slot server.glon is refused
+# (SITE_TABLE_FULL).  126 sites remain.
+SITES=after-worklist
+SITE_CAP=1024

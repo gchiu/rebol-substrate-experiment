@@ -413,6 +413,21 @@ _Static_assert(GC_HEAP_LIMIT == R0S1_HEAP_BASE,
  * reset to it.  One unused cell of the RV block (no region moves).
  * -DR0S1_ALLOC_SCAN_FROM_BASE restores the old scan exactly. */
 #define GC_FREE_HINT    24632
+/* GPK-1 R2 (allocator policy A2): the hint's emitted code (54 cells) buys
+ * nothing measurable on a 7,232-cell managed heap, but the frozen 64K map's
+ * code region is nearly full (the shop chain ending in tuple-space.glon left
+ * 2 cells with the hint, 56 without).  So the 64K-map configurations -- the
+ * frozen reference (and the WASM builds made from it), constrained and
+ * constrained-notask -- default to the original scan; every larger profile
+ * (desktop-*, large, server, server-https: 3.7-4.4x faster under heap
+ * pressure) keeps the hint.  Explicit choices still win, for differential
+ * tests: -DR0S1_ALLOC_HINT (the hint), -DR0S1_ALLOC_HINT_MEM2 (the hint with
+ * the GLON-MEM-2 rule), -DR0S1_ALLOC_SCAN_FROM_BASE (the scan). */
+#if !defined(R0S1_ALLOC_HINT) && !defined(R0S1_ALLOC_HINT_MEM2) && !defined(R0S1_ALLOC_SCAN_FROM_BASE)
+#if !defined(GLON_PROFILE_MEM_CELLS) || GLON_PROFILE_MEM_CELLS == 65536L
+#define R0S1_ALLOC_SCAN_FROM_BASE 1
+#endif
+#endif
 /* INTENT-7: LOOKUP's mode (0: the value; 1: FIND-ADDR, the value cell's
  * address, for SET).  An unused cell of the runtime-variable block. */
 #define RV_FINDMODE     24633
