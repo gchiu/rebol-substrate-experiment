@@ -43,6 +43,7 @@ static cell code_begin, code_end;
  * by emit_gc/emit_alloc/emit_lookup. */
 static cell r_alloc, r_collect, r_lookup;
 static cell r_set;                          /* GLON-VOCAB-1: masm CALL set */
+static cell r_run_block;                    /* TASK-ITER-1: masm CALL run-block */
 
 static char *dup_str(const char *s) {
     size_t n = strlen(s) + 1;
@@ -1012,7 +1013,7 @@ static void raw_counts(const masm_tok_t *tk, int n, int *labels, int *refs) {
             if (i >= n || !is_ref || tk[i].kind != MT_WORD) continue;
             const masm_tok_t *op = &tk[i];
             if (is_call && (mt_is(op, "alloc") || mt_is(op, "collect") || mt_is(op, "lookup")
-                            || mt_is(op, "set")
+                            || mt_is(op, "set") || mt_is(op, "run-block")
                             || mt_is(op, "ESC_ANY") || mt_is(op, "ESC_TRANSPORT"))) continue;
             (*refs)++;
         }
@@ -1040,7 +1041,7 @@ static int raw_is_mnemonic(const masm_tok_t *t) {
 }
 static int raw_is_named_entry(const masm_tok_t *t) {
     return mt_is(t, "alloc") || mt_is(t, "collect") || mt_is(t, "lookup") || mt_is(t, "set")
-        || mt_is(t, "ESC_ANY") || mt_is(t, "ESC_TRANSPORT");
+        || mt_is(t, "run-block") || mt_is(t, "ESC_ANY") || mt_is(t, "ESC_TRANSPORT");
 }
 static int raw_validate(const masm_tok_t *tk, int n) {
     int last = -1;                      /* index of the last instruction token */
@@ -1161,6 +1162,10 @@ static cell assemble_raw(const masm_tok_t *tk, int n) {
                     else if (mt_is(op, "collect")) asm_call(r_collect);
                     else if (mt_is(op, "lookup")) asm_call(r_lookup);
                     else if (mt_is(op, "set")) asm_call(r_set);         /* GLON-VOCAB-1 */
+                    /* TASK-ITER-1: ( block -- results.. count*16 ) the evaluator's own
+                     * RUN-BLOCK (do's routine), so a library loop evaluates its
+                     * blocks in the caller's context at constant return-stack depth */
+                    else if (mt_is(op, "run-block")) asm_call(r_run_block);
                     else if (mt_is(op, "ESC_ANY")) asm_call(r_esc_any);
                     else if (mt_is(op, "ESC_TRANSPORT")) asm_call(r_esc_transport);
                     else raw_add_ref(emit_call_fwd(), op);
@@ -2914,7 +2919,7 @@ static cell r_load_lex, r_hash_insert, r_build_hash;
 #ifndef R0S1_SET_LINEAR
 static cell r_find_addr;   /* INTENT-7: LOOKUP returning the binding's value-cell address */
 #endif
-static cell r_values, r_run_block, r_native, r_invoke_closure, r_return, r_invoke_raw, r_subexpr, r_block_eval;
+static cell r_values, r_native, r_invoke_closure, r_return, r_invoke_raw, r_subexpr, r_block_eval;
 static cell r_reduce_block;
 static cell r_binding_ctx;
 
