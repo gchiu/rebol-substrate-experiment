@@ -15,11 +15,12 @@ itself: `make glon MODULES=… MEM_PROFILE=…` works exactly as before.
 |---|---|---|
 | `../profiles/*.profile` | memory profiles (unchanged; owned by `scripts/glon-profile.sh`) | `CODE_CAP`, `TASKS`, `MEM_CELLS`, … |
 | `options/*.option` | host capabilities (`MODULES=` words) | `NAME KIND ORDER TITLE MODULE LIBRARIES REQUIRES CONFLICTS PROFILE_REQUIRES TARGETS PLATFORMS HOST_DEPS STATUS HELP` |
-| `libraries/*.library` | Glon libraries and their measured code cost | `NAME PATH COST_CODE REQUIRES_LIBS TITLE` |
+| `libraries/*.library` | Glon libraries and their measured costs (after their own dependencies) | `NAME PATH COST_CODE COST_LOADER COST_GLOBALS COST_SYMBOLS COST_SITES REQUIRES_LIBS TITLE` |
+| `capacity.conf` | each profile's measured loader capacity and the runtime's base use (loader, globals, symbols, sites) | `CAP_LOADER_<profile> BASE_LOADER_<profile> BASE_GLOBALS BASE_SYMBOLS BASE_SITES` |
 | `targets/*.target` | what is built: the CLI or a WASM module | `NAME KIND TITLE MAKE_GOAL OUTPUTS PROFILES DEFAULT_PROFILE CAPABILITIES HOST_DEPS EMSDK_VERSION STATUS HELP` |
 | `deps/*.dep` | host build dependencies | `NAME TITLE CHECK VERSION DEBIAN_PKG MSYS2_PKG BREW_PKG VARS HELP` |
 | `runtime.conf` | code-space constants (runtime size per map, reserve, warning level) | |
-| `validated.list` | the combinations offered as SUPPORTED, each with its evidence | |
+| `validated.list` | the combinations offered as SUPPORTED, each with its evidence (`COMBO=`), and the extra library sets validated with them (`LIBS=`) | |
 | `samples/*.config` | example selections | |
 
 **A selection** (`glon.config`, any name) is a KEY=VALUE file:
@@ -33,6 +34,22 @@ CFLAGS=-std=c17 -fwrapv -O2 -g    # optional; default: the Makefile's
 DEPS=$HOME/glon-deps/...          # optional pinned dependency tree (MANIFEST)
 PLATFORM=linux                    # optional; default: this host
 ```
+
+**Resource estimates.**
+- `check` estimates code, loader cells, globals, symbols and function
+  sites for the selected profile:
+  - from the profile's base use (`capacity.conf`);
+  - plus each library of the chain once, with shared dependencies counted
+    once.
+- Going over any capacity is an error. It names the resource and the
+  profiles where everything fits. Over 90% is a warning.
+- These are **estimates** of the libraries alone. Loader and symbols are
+  upper bounds, because libraries share some symbols. The program adds to
+  them.
+- `make CONFIG=FILE config-check` measures the build and remains the
+  authority.
+- A selection is SUPPORTED only if its combination is validated **and**
+  its extra libraries were validated with it (`LIBS=`).
 
 **Rules.** Memory profiles and capabilities are independent: an option
 never names a profile, and their relation is expressed only as predicates

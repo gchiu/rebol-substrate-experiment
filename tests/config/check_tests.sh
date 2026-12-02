@@ -104,7 +104,8 @@ echo "$out" | grep -q '^ERROR rule=platform' && ok "unknown platform is rule 'pl
 out=$($G check --profile server-https --libraries json --no-host-checks --format=kv)
 echo "$out" | grep -q '^ERROR rule=requires library=json missing=strings-ext' && ok "json without strings-ext: requires, with the fix" || bad "json requires: $out"
 out=$($G check --profile server-https --capabilities file,http --libraries "json web" --no-host-checks --format=kv)
-echo "$out" | grep -q '^STATUS=supported' && echo "$out" | grep -q '^CODE_FREE=4518' && ok "file,http + json web on server-https: supported build, 4518 code cells free" || bad "json web budget: $(echo "$out" | grep CODE_FREE)"
+echo "$out" | grep -q '^STATUS=unvalidated' && echo "$out" | grep -q '^CODE_FREE=4518' && echo "$out" | grep -q '^WARN rule=validated message="the extra libraries (json web) were not validated' \
+  && ok "file,http + json web on server-https: buildable, 4518 code cells free, but the extra libraries are not validated there" || bad "json web budget: $(echo "$out" | grep -E 'STATUS|CODE_FREE')"
 # a missing host dependency is reported with the package (a probe that fails)
 out=$(OPENSSL_CFLAGS=-I/nonexistent-gpk2 PATH=/nonexistent-gpk2:$PATH $G check --capabilities http --format=kv 2>&1 | grep '^ERROR rule=host-dep dep=openssl3' || true)
 if command -v cc >/dev/null 2>&1; then
@@ -127,6 +128,28 @@ out=$($G check --profile constrained --libraries "strings-ext case block list st
 echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^CODE_FREE=1265$' && ok "the text set + block PARSE on the 64K map: 1265 code cells free (measured)" || bad "text set 64K: $(echo "$out" | grep -E 'CODE_FREE|ERROR')"
 out=$($G check --profile server-https --capabilities "file loop" --libraries "case block list strings-text numbers block-parse json file-atomic" --no-host-checks --format=kv)
 echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^CODE_FREE=3315$' && ok "the Standard candidate on server-https: 3315 code cells free (measured)" || bad "standard candidate: $(echo "$out" | grep -E 'CODE_FREE|ERROR')"
+
+# validator correction: loader, globals, symbols and sites (estimates), and
+# extra libraries in the status
+out=$($G check --profile constrained --capabilities file --libraries "case block list strings-text numbers" --no-host-checks --format=kv)
+echo "$out" | grep -q '^STATUS=invalid' && echo "$out" | grep -q '^ERROR rule=capacity resource=loader profile=constrained need=17028 cap=14800 ' \
+  && echo "$out" | grep -q 'choose a profile where everything fits: constrained-notask(1265 free)' \
+  && ok "64K text set + file: INVALID, loader 17028 of 14800 (estimate), constrained-notask suggested" || bad "64K text+file: $(echo "$out" | grep -E 'STATUS|ERROR')"
+out=$($G check --profile constrained-notask --capabilities file --libraries "case block list strings-text numbers" --no-host-checks --format=kv)
+echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^EST_LOADER=17028/25536$' && ok "the same on constrained-notask: valid, loader 17028/25536" || bad "notask: $(echo "$out" | grep -E 'RESULT|EST_|ERROR')"
+out=$($G check --profile server-https --capabilities "file loop" --libraries "case block list strings-text numbers block-parse json file-atomic" --no-host-checks --format=kv)
+echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^EST_LOADER=28614/500000$' && echo "$out" | grep -q '^EST_GLOBALS=264/512$' \
+  && echo "$out" | grep -q '^EST_SYMBOLS=597/2048$' && echo "$out" | grep -q '^EST_SITES=233/1024$' \
+  && ok "the Standard candidate on server-https: valid; loader 28614, globals 264, symbols 597, sites 233 (estimates)" || bad "standard estimates: $(echo "$out" | grep -E 'RESULT|EST_')"
+out=$($G check --profile constrained --libraries "strings-ext case block list strings-text numbers block-parse" --no-host-checks --format=kv)
+echo "$out" | grep -q '^STATUS=supported' && echo "$out" | grep -q '^WARN rule=capacity resource=loader profile=constrained use=13838 cap=14800 ' \
+  && ok "the 64K text set: SUPPORTED (LIBS= evidence), with the loader warned over 90% (13838/14800)" || bad "64K text set: $(echo "$out" | grep -E 'STATUS|WARN')"
+out=$($G check --profile constrained --libraries "json strings-ext" --no-host-checks --format=kv)
+echo "$out" | grep -q '^ERROR rule=requires library=json missing=strings-ext' && ok "order still matters: json before strings-ext is a requires error" || bad "order"
+out=$($G check --target wasm-shop --no-host-checks --format=kv)
+echo "$out" | grep -q '^EST_LOADER=$' && echo "$out" | grep -q '^RESULT=ok' && ok "WASM targets: no library estimates (their bundles are fixed)" || bad "wasm estimates: $(echo "$out" | grep EST_)"
+out=$($G check --profile server-https --capabilities file,http,task,loop --libraries "json web" --no-host-checks --format=kv)
+echo "$out" | grep -q '^STATUS=supported' && ok "the Worlds base with json web: SUPPORTED (LIBS= evidence)" || bad "worlds libs status"
 
 # C6: the budget breakdown behind CODE_FREE, for the menu
 out=$($G check --profile server-https --capabilities file,http --libraries "json web" --no-host-checks --format=kv)

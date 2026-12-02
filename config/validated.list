@@ -5,6 +5,11 @@
 # builds and exercises exactly this build, or a recorded verification).
 #
 # COMBO=target:profile:capabilities(comma, sorted as in config/options ORDER):evidence
+#
+# Extra libraries (beyond the core and the capabilities' own) keep a
+# selection SUPPORTED only when a LIBS= line for the same combination lists
+# every one of them (GPK-2 validator correction):
+# LIBS=target:profile:capabilities:library library ...:evidence
 COMBO=native-cli:constrained::make test, build-minimal, smoke, conformance (native suite)
 COMBO=native-cli:constrained:file:make io-file-test, io-file-inplace-test (native suite file-acceptance, file-inplace)
 COMBO=native-cli:constrained:http:make https-g3-test (native suite https-g1g2g3)
@@ -21,3 +26,5 @@ COMBO=wasm-standalone:constrained::wasm-validation.sh (GPK-1; CI WASM validation
 COMBO=wasm-shop:constrained::wasm-validation.sh (GPK-1; CI WASM validation)
 COMBO=wasm-live:constrained::wasm-validation.sh (GPK-1; CI WASM validation)
 COMBO=wasm-kaka:constrained-notask::wasm-validation.sh (GPK-1; CI WASM validation)
+LIBS=native-cli:server-https:file,http,task,loop:json web:verify-base, tag glon-worlds-dev-base-1 (the worlds-base sample)
+LIBS=native-cli:constrained::strings-ext case block list strings-text numbers block-parse:make config-stdlib-test std-64k, make lib1-test (GPK-2 L3)

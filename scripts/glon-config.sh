@@ -408,20 +408,57 @@ free_in() {  # free code cells for profile file $1 and the chain
     if [ "$(kv "$1" MEM_CELLS)" = 65536 ]; then _frt=$(kv "$CFG/runtime.conf" RUNTIME_CODE_MAP64K); else _frt=$(kv "$CFG/runtime.conf" RUNTIME_CODE_MAP); fi
     echo $((_fcap - RESERVE - CODE_BASE - _frt - $(lib_cost "$CHAIN")))
 }
-FREE=; B_CAP=; B_RT=; B_LIBS=
+# The other capacities (GPK-2 validator correction): loader, globals, symbols
+# and sites, estimated as the profile's measured base use (config/capacity.conf)
+# plus each library of the chain once (COST_LOADER, COST_GLOBALS, COST_SYMBOLS,
+# COST_SITES, measured after the library's own dependencies).  These are
+# catalogue ESTIMATES of the libraries alone (loader and symbols are upper
+# bounds: libraries share some symbols); make CONFIG=... config-check measures
+# the build and stays the authority.  Native targets only.
+CAPF=$CFG/capacity.conf
+RES_LIST="loader globals symbols sites"
+res_key() { case $1 in loader) echo LOADER ;; globals) echo GLOBALS ;; symbols) echo SYMBOLS ;; sites) echo SITES ;; esac; }
+res_sum() { _rs=0; for _rl in $CHAIN; do _rv=$(kv "$CFG/libraries/$_rl.library" "COST_$1"); _rs=$((_rs + ${_rv:-0})); done; echo $_rs; }
+res_cap() {  # res_cap RES PROFILEFILE PROFILENAME: capacity, empty if unmeasured
+    case $1 in
+    loader) kv "$CAPF" "CAP_LOADER_$3" ;; globals) kv "$2" GLOBAL_CAP ;;
+    symbols) kv "$2" SYM_CAP ;; sites) kv "$2" SITE_CAP ;;
+    esac
+}
+res_use() {  # res_use RES PROFILENAME: estimated use, empty if the base is unmeasured
+    _rk=$(res_key "$1")
+    if [ "$1" = loader ]; then _rb=$(kv "$CAPF" "BASE_LOADER_$2"); else _rb=$(kv "$CAPF" "BASE_$_rk"); fi
+    [ -n "$_rb" ] || return 0
+    echo $((_rb + $(res_sum "$_rk")))
+}
+# profile_fits_all PROFILEFILE: code and every measured capacity fit
+profile_fits_all() {
+    [ "$(free_in "$1")" -ge 0 ] || return 1
+    [ "$TKIND" = native ] || return 0
+    _pn=$(kv "$1" NAME)
+    for _r in $RES_LIST; do
+        _u=$(res_use "$_r" "$_pn"); _c=$(res_cap "$_r" "$1" "$_pn")
+        [ -n "$_u" ] && [ -n "$_c" ] && [ "$_u" -gt "$_c" ] && return 1
+    done
+    return 0
+}
+fits_list() {  # profiles (allowed by the target and the predicates) where everything fits
+    _fl=; _tp=*; [ -n "$TF" ] && _tp=$(kv "$TF" PROFILES)
+    for _f in "$ROOT"/profiles/*.profile; do
+        _n=$(kv "$_f" NAME)
+        [ "$_tp" = "*" ] || has "$_tp" "$_n" || continue
+        profile_fits_preds "$_f" || continue
+        profile_fits_all "$_f" && _fl="$_fl $_n($(free_in "$_f") free)"
+    done
+    echo "$_fl"
+}
+FREE=; B_CAP=; B_RT=; B_LIBS=; EST=
 if [ -n "$PF" ]; then
     FREE=$(free_in "$PF")
     B_CAP=$(kv "$PF" CODE_CAP); B_LIBS=$(lib_cost "$CHAIN")
     if [ "$(kv "$PF" MEM_CELLS)" = 65536 ]; then B_RT=$(kv "$CFG/runtime.conf" RUNTIME_CODE_MAP64K); else B_RT=$(kv "$CFG/runtime.conf" RUNTIME_CODE_MAP); fi
     if [ "$FREE" -lt 0 ]; then
-        fits=
-        tprof=*; [ -n "$TF" ] && tprof=$(kv "$TF" PROFILES)
-        for f in "$ROOT"/profiles/*.profile; do
-            n=$(kv "$f" NAME)
-            [ "$tprof" = "*" ] || has "$tprof" "$n" || continue
-            profile_fits_preds "$f" || continue
-            fr=$(free_in "$f"); [ "$fr" -ge 0 ] && fits="$fits $n($fr free)"
-        done
+        fits=$(fits_list)
         big=$(for l in $CHAIN; do echo "$(kv "$CFG/libraries/$l.library" COST_CODE) $l"; done | sort -rn | awk '$1 > 0 { printf "%s%s %s", (n++ ? ", " : ""), $2, $1 }')
         err code-budget "the selection needs $((0 - FREE)) more code cells than profile '$PROFILE' has (code libraries: $big)" \
             "${fits:+choose a profile where it fits:$fits; }or drop a capability or library" "profile=$PROFILE need=$((0 - FREE)) "
@@ -429,6 +466,22 @@ if [ -n "$PF" ]; then
         warn code-budget "only $FREE code cells remain in '$PROFILE' (beyond the $RESERVE-cell reserve): tight" "profile=$PROFILE free=$FREE "
     fi
     [ -n "$UNKNOWN_LIBS" ] && warn code-budget "no recorded cost for:$UNKNOWN_LIBS; run make config-check after the build for the real figure"
+    if [ "$TKIND" = native ]; then
+        nomeas=
+        for r in $RES_LIST; do
+            u=$(res_use "$r" "$PROFILE"); c=$(res_cap "$r" "$PF" "$PROFILE")
+            if [ -z "$u" ] || [ -z "$c" ]; then nomeas="$nomeas $r"; continue; fi
+            EST="$EST $r=$u/$c"
+            if [ "$u" -gt "$c" ]; then
+                fits=$(fits_list)
+                err capacity "the selection's libraries need about $u $r (estimate) but profile '$PROFILE' has $c" \
+                    "${fits:+choose a profile where everything fits:$fits; }or drop a library or capability" "resource=$r profile=$PROFILE need=$u cap=$c "
+            elif [ $((u * 10)) -gt $((c * 9)) ]; then
+                warn capacity "about $u of $c $r used by the libraries alone (estimate, over 90%): little is left for the program" "resource=$r profile=$PROFILE use=$u cap=$c "
+            fi
+        done
+        [ -n "$nomeas" ] && warn capacity "no measured capacities for profile '$PROFILE' ($(echo $nomeas)): only code space is estimated (add them to config/capacity.conf)"
+    fi
 fi
 
 # rule 7: host dependencies
@@ -473,14 +526,33 @@ fi
 # validated?
 VALIDATED=; EVIDENCE=
 key="$TARGET:$PROFILE:$CAPS_COMMA:"
+# the extra libraries: the chain beyond the core and the capabilities' own
+EXTRA_LIBS=
+if [ "$TKIND" = native ]; then
+    base_libs="$(kv "$CFG/runtime.conf" CORE_LIBRARIES)"; for c in $CAPS; do base_libs="$base_libs $(kv "$CFG/options/$c.option" LIBRARIES)"; done
+    for l in $CHAIN; do has "$base_libs" "$l" || EXTRA_LIBS="$EXTRA_LIBS $l"; done
+fi
+EXTRA_LIBS=${EXTRA_LIBS# }; LIBS_OK=1; LIBS_EVIDENCE=
+if [ -n "$EXTRA_LIBS" ] || [ -n "$UNKNOWN_LIBS" ]; then LIBS_OK=0; fi
 while IFS= read -r line; do
     case $line in
     COMBO=*) v=${line#COMBO=}
         case $v in "$key"*) VALIDATED=1; EVIDENCE=${v#"$key"} ;; esac ;;
+    LIBS=*) v=${line#LIBS=}
+        # LIBS=target:profile:capabilities:library library ...:evidence
+        case $v in "$key"*)
+            rest=${v#"$key"}; vl=${rest%%:*}; ve=${rest#*:}
+            allin=1; for l in $EXTRA_LIBS; do has "$vl" "$l" || allin=0; done
+            [ -z "$UNKNOWN_LIBS" ] && [ $allin = 1 ] && { LIBS_OK=1; LIBS_EVIDENCE=$ve; } ;;
+        esac ;;
     esac
 done < "$CFG/validated.list"
 if [ $NERR = 0 ]; then
-    if [ -n "$VALIDATED" ]; then STATUS=supported; else STATUS=unvalidated
+    if [ -n "$VALIDATED" ] && [ $LIBS_OK = 1 ]; then STATUS=supported
+        [ -n "$LIBS_EVIDENCE" ] && EVIDENCE="$EVIDENCE; libraries: $LIBS_EVIDENCE"
+    elif [ -n "$VALIDATED" ]; then STATUS=unvalidated
+        warn validated "the extra libraries ($EXTRA_LIBS${UNKNOWN_LIBS:+ $UNKNOWN_LIBS}) were not validated with this combination: it is not offered as supported (config/validated.list LIBS=)"
+    else STATUS=unvalidated
         warn validated "this combination is allowed by the rules but not validated: it is not offered as supported (config/validated.list)"
     fi
 else STATUS=invalid; fi
@@ -505,6 +577,12 @@ summary_kv() {
     echo "CODE_RESERVED=$((CODE_BASE + RESERVE))"
     echo "CODE_RUNTIME=$B_RT"
     echo "CODE_LIBRARIES=$B_LIBS"
+    # catalogue estimates of the libraries alone (config-check measures the build)
+    for r in $RES_LIST; do
+        e=; for x in $EST; do case $x in "$r="*) e=${x#*=} ;; esac; done
+        echo "EST_$(res_key "$r")=$e"
+    done
+    echo "EXTRA_LIBRARIES=$EXTRA_LIBS"
     echo "EVIDENCE=$EVIDENCE"
     echo "ERRORS=$NERR"
     echo "WARNINGS=$NWARN"
@@ -516,6 +594,7 @@ if [ "$cmd" = check ]; then
         echo "Glon configuration: target $TARGET, profile $PROFILE, capabilities: ${CAPS:-(none)}"
         echo "  libraries counted (glon loads core + capabilities; then LIBRARIES): ${CHAIN:-(none)}${UNKNOWN_LIBS:+ + uncatalogued:$UNKNOWN_LIBS}"
         [ -n "$FREE" ] && echo "  code cells free after them: $FREE (beyond the $RESERVE-cell reserve)"
+        [ -n "$EST" ] && echo "  estimated use by the libraries (catalogue; make CONFIG=... config-check measures the build):$(for x in $EST; do printf ' %s %s;' "${x%%=*}" "${x#*=}"; done | sed 's/;$//')"
         [ -n "$REPORT" ] && printf '%s\n' "$REPORT" | sed '/^$/d'
         case $STATUS in
         supported) echo "  VALID, SUPPORTED (validated: $EVIDENCE)" ;;
