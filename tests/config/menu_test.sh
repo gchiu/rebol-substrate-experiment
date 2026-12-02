@@ -17,6 +17,11 @@
 #   10 the HTTPS warning: presets with http, Review with http, not without
 #   11 contextual help: plain ? and ?NAME keep the ticks; help topics
 #   12 code space in detail: the validator's figures, per library
+#   14 the distribution screen and pages (Choose -> Read -> Build/Back)
+#   15 make menuconfig DIST=... without screens: strict errors, overwrite
+#      protection, the same presets
+#   16 builds: a failed build never reports success, keeps its log;
+#      (GPK2_MENU_BUILD=1) DIST builds and an interactive Build succeed
 #   13 the result cache: hits on a second session, identical screens,
 #      invalidation by any catalogue edit, one validator at a time, DEPS
 #      and host probes never kept across sessions
@@ -30,8 +35,11 @@ kvv() { awk -F= -v k="$2" '/^[ \t]*#/ { next } $1 == k { sub(/^[^=]*=/, ""); v =
 num() { echo "$1" | awk '{ s = $1; n = ""; if (s ~ /^-/) { n = "-"; s = substr(s, 2) } while (length(s) > 3) { n2 = "," substr(s, length(s) - 2) n2; s = substr(s, 1, length(s) - 3) } print n s n2 }'; }
 M="sh scripts/glon-menuconfig.sh"
 G="sh scripts/glon-config.sh"
-# menu FILE OUT ANSWERS [ARGS...]: a plain session fed by ANSWERS (\n-separated)
-menu() { f=$1; o=$2; a=$3; shift 3; printf "$a" | $M --ui=plain --file "$f" "$@" > "$o" 2>&1; }
+# menu FILE OUT ANSWERS [ARGS...]: a plain Custom-build session fed by ANSWERS
+# (\n-separated; "custom" is chosen on the distribution screen first)
+menu() { f=$1; o=$2; a=$3; shift 3; printf "custom\n$a" | $M --ui=plain --file "$f" "$@" > "$o" 2>&1; }
+# dmenu: the same from the distribution screen
+dmenu() { f=$1; o=$2; a=$3; shift 3; printf "$a" | $M --ui=plain --file "$f" "$@" > "$o" 2>&1; }
 screen() { sed -n "/== $2 ==/,/^Choose\|^Select\|^(Enter/p" "$1"; }   # screen OUT TITLE
 
 echo "== 1 plain menu: a new selection, chosen independently"
@@ -60,6 +68,7 @@ d=; for k in TARGET PROFILE CAPABILITIES LIBRARIES CFLAGS DEPS PLATFORM; do
 done
 [ $rc = 0 ] && [ -z "$d" ] && ok "worlds-base loaded and saved unchanged (CFLAGS=$(kvv "$tmp/load.config" CFLAGS))" || bad "reload differs:$d (exit $rc)"
 grep -q '^ \* 7) review' "$tmp/2.out" && ok "a loaded file opens at Review" || bad "loaded default item"
+grep -q '^ \* 5) worlds ' "$tmp/2.out" && ok "the distribution screen highlights the distribution a saved file equals (Worlds)" || bad "dist highlight"
 
 echo "== 3 the memory screen: every profile with its verdict"
 menu "$tmp/p.config" "$tmp/3.out" 'caps\ntask loop\nprofile\n\nquit\ny\n' --no-host-checks; rc=$?
@@ -85,9 +94,9 @@ menu "$tmp/bad.config" "$tmp/4b.out" 'target\nwasm-live\ncaps\nhttp\nsave\ny\n' 
 grep -q 'Memory size and limits ..... constrained (target default)' "$tmp/4b.out" && ok "profile left unset (target default), not forced" || bad "profile line"
 
 echo "== 5 a missing host dependency is shown with its fix"
-mkdir -p "$tmp/bin"; for t in sh awk sed grep tr sort head tail cut cat wc ls mkdir mv dirname basename env uname date git sha256sum printf fold; do
+mkdir -p "$tmp/bin"; for t in sh awk sed grep tr sort head tail cut cat wc ls mkdir mv dirname basename env uname date git sha256sum printf fold make; do
     p=$(command -v $t 2>/dev/null) && ln -sf "$p" "$tmp/bin/$t"; done
-printf 'target\nwasm-live\nadvanced\ndeps\n\nback\nquit\ny\n' | PATH="$tmp/bin" $M --ui=plain --file "$tmp/dep.config" > "$tmp/5.out" 2>&1
+printf 'custom\ntarget\nwasm-live\nadvanced\ndeps\n\nback\nquit\ny\n' | PATH="$tmp/bin" $M --ui=plain --file "$tmp/dep.config" > "$tmp/5.out" 2>&1
 grep -q "error \[host-dep\] Emscripten (emcc), pinned 6.0.9 not found" "$tmp/5.out" && ok "main menu: emsdk not found, as an error" || bad "host-dep error not shown"
 grep -q "emsdk: PROBLEM -- Emscripten (emcc), pinned 6.0.9 not found" "$tmp/5.out" && grep -q 'fix: set EMCC. Install emsdk 6.0.9' "$tmp/5.out" \
   && ok "Advanced -> Dependencies: emsdk PROBLEM with its fix" || bad "deps screen: $(screen "$tmp/5.out" 'Dependencies on this computer' | head -6 | tr '\n' ' ')"
@@ -112,13 +121,13 @@ exit 0
 EOF
 for ui in whiptail dialog; do
     mkdir -p "$tmp/$ui"; cp "$tmp/bin-stub" "$tmp/$ui/$ui"; chmod +x "$tmp/$ui/$ui"
-    if [ $ui = dialog ]; then printf 'caps\nEXIT2 HELP http|file\nfile|http\nlibs\nCANCEL\nsave\n' > "$tmp/$ui.answers"
-    else printf 'caps\nfile|http\nlibs\nCANCEL\nsave\n' > "$tmp/$ui.answers"; fi
+    if [ $ui = dialog ]; then printf 'custom\ncaps\nEXIT2 HELP http|file\nfile|http\nlibs\nCANCEL\nsave\n' > "$tmp/$ui.answers"
+    else printf 'custom\ncaps\nfile|http\nlibs\nCANCEL\nsave\n' > "$tmp/$ui.answers"; fi
     STUB_LOG="$tmp/$ui.log" STUB_N="$tmp/$ui.n" STUB_ANSWERS="$tmp/$ui.answers" PATH="$tmp/$ui:$PATH" \
         $M --ui=$ui --file "$tmp/$ui.config" --no-host-checks > "$tmp/$ui.out" 2>&1; rc=$?
     [ $rc = 0 ] && [ "$(kvv "$tmp/$ui.config" CAPABILITIES)" = "file http" ] && [ "$(kvv "$tmp/$ui.config" LIBRARIES)" = "" ] \
       && ok "$ui: checklist answer saved (CAPABILITIES=file http); a cancelled screen changed nothing" || bad "$ui: exit $rc, $(grep -v '^#' "$tmp/$ui.config" 2>/dev/null | tr '\n' ' ')"
-    grep -q -- '--backtitle .* | native-cli | constrained | VALID, SUPPORTED | code: 2,194 free .*--menu .*start Start from a ready-made configuration' "$tmp/$ui.log" \
+    grep -q -- '--backtitle Custom build | .* | native-cli | constrained | VALID, SUPPORTED | code: 2,194 free .*--menu .*start Start from a ready-made configuration' "$tmp/$ui.log" \
       && ok "$ui: back title with the status, and the main menu" || bad "$ui: main menu arguments: $(head -c 300 "$tmp/$ui.log")"
     grep -q -- '--checklist .* file Asynchronous host file I/O .* OFF' "$tmp/$ui.log" && ok "$ui: --checklist with ON/OFF state" || bad "$ui: checklist arguments"
 done
@@ -130,10 +139,12 @@ grep -q -- '--title Help: http --textbox' "$tmp/dialog.log" && [ "$(grep -c -- '
 
 if [ "${GPK2_MENU_REAL_TUI:-0}" = 1 ]; then
     echo "== 6b the real whiptail (auto-detected) and dialog on a pseudo-terminal"
-    # nine Down keys from the default item (Start) to "Save", then Enter; the
-    # terminal's own Down key (terminfo kcud1; ESC O B for xterm)
+    # on the distribution screen, six Down keys from Glon Standard (the default
+    # for a new file) to Custom build, Enter; then nine from Start to "Save",
+    # Enter.  The terminal's own Down key (terminfo kcud1; ESC O B for xterm).
     dn=$(TERM=xterm tput kcud1 2>/dev/null || printf '\033OB')
-    keys="$dn$dn$dn$dn$dn$dn$dn$dn$dn$(printf '\r')"
+    cr=$(printf '\r')
+    keys="$dn$dn$dn$dn$dn$dn$cr$dn$dn$dn$dn$dn$dn$dn$dn$dn$cr"
     for ui in whiptail dialog; do
         if ! command -v $ui >/dev/null 2>&1 || ! command -v script >/dev/null 2>&1; then bad "$ui or script not installed"; continue; fi
         sel=$ui; [ $ui = whiptail ] && sel=auto
@@ -145,9 +156,9 @@ if [ "${GPK2_MENU_REAL_TUI:-0}" = 1 ]; then
 fi
 
 echo "== 7 make menuconfig"
-printf 'caps\nfile\nsave\n' | make --no-print-directory menuconfig MENUCONFIG_UI=plain MENUCONFIG_FILE="$tmp/make.config" MENUCONFIG_NO_HOST_CHECKS=1 > "$tmp/7.out" 2>&1; rc=$?
+printf 'custom\ncaps\nfile\nsave\n' | make --no-print-directory menuconfig MENUCONFIG_UI=plain MENUCONFIG_FILE="$tmp/make.config" MENUCONFIG_NO_HOST_CHECKS=1 > "$tmp/7.out" 2>&1; rc=$?
 [ $rc = 0 ] && [ "$(kvv "$tmp/make.config" CAPABILITIES)" = file ] && ok "make menuconfig saved MENUCONFIG_FILE" || bad "make menuconfig: exit $rc"
-printf 'quit\n' | make --no-print-directory menuconfig MENUCONFIG_UI=plain MENUCONFIG_FILE="$tmp/none.config" MENUCONFIG_NO_HOST_CHECKS=1 > "$tmp/7b.out" 2>&1; rc=$?
+printf '\n' | make --no-print-directory menuconfig MENUCONFIG_UI=plain MENUCONFIG_FILE="$tmp/none.config" MENUCONFIG_NO_HOST_CHECKS=1 > "$tmp/7b.out" 2>&1; rc=$?
 [ $rc = 0 ] && [ ! -f "$tmp/none.config" ] && ok "make menuconfig: leaving without saving is not a make error" || bad "make menuconfig quit: exit $rc"
 make -n --no-print-directory glon 2>/dev/null | grep -q glon-menuconfig && bad "make glon runs the menu" || ok "make glon does not involve the menu"
 
@@ -200,7 +211,7 @@ screen "$tmp/rv2.out" 'Review configuration' | grep -q 'DO NOT EXPOSE' && bad "w
 
 echo "== 11 contextual help"
 menu "$tmp/h.config" "$tmp/h.out" 'caps\n?\n?http\nfile http\nsave\n' --no-host-checks; rc=$?
-[ $rc = 0 ] && [ "$(kvv "$tmp/h.config" CAPABILITIES)" = "file http" ] && grep -q 'Compiles a web server into glon' "$tmp/h.out" \
+[ $rc = 0 ] && [ "$(kvv "$tmp/h.config" CAPABILITIES)" = "file http" ] && grep -q 'Compiles an HTTPS server into glon' "$tmp/h.out" \
   && grep -q '\[loop\] Constant-depth loops' "$tmp/h.out" && ok "plain ? and ?http show help and return to the checklist" || bad "plain help: exit $rc"
 menu "$tmp/t.config" "$tmp/t.out" 'help\nfeatures\n\nmemory\n\n\nquit\n' --no-host-checks
 grep -q 'Host features (capabilities) are C code compiled into the glon' "$tmp/t.out" && grep -q 'Glon libraries are Glon source code' "$tmp/t.out" \
@@ -223,27 +234,125 @@ miss=; for l in $(kf LIB_CHAIN); do echo "$bs" | grep -q -E "^ +$l +[0-9,]+\$" |
 echo "== 13 the result cache"
 r=$tmp/root; mkdir -p "$r/scripts"; cp -R config profiles "$r/"; cp scripts/glon-config.sh scripts/glon-menuconfig.sh "$r/scripts/"
 RM="sh $r/scripts/glon-menuconfig.sh"
-printf 'profile\n\nquit\n' | GLON_MENU_TRACE="$tmp/c1.trace" $RM --ui=plain --file "$tmp/c.config" --no-host-checks > "$tmp/c1.out" 2>&1
-printf 'profile\n\nquit\n' | GLON_MENU_TRACE="$tmp/c2.trace" $RM --ui=plain --file "$tmp/c.config" --no-host-checks > "$tmp/c2.out" 2>&1
+printf 'custom\nprofile\n\nquit\n' | GLON_MENU_TRACE="$tmp/c1.trace" $RM --ui=plain --file "$tmp/c.config" --no-host-checks > "$tmp/c1.out" 2>&1
+printf 'custom\nprofile\n\nquit\n' | GLON_MENU_TRACE="$tmp/c2.trace" $RM --ui=plain --file "$tmp/c.config" --no-host-checks > "$tmp/c2.out" 2>&1
 m1=$(grep -c '^miss ' "$tmp/c1.trace"); h2=$(grep -c '^hit ' "$tmp/c2.trace"); m2=$(grep -c '^miss ' "$tmp/c2.trace")
 [ "$m1" -ge "$np" ] && [ "$m2" = 0 ] && [ "$h2" -ge "$np" ] && ok "second session: every check a cache hit ($m1 misses, then $h2 hits, 0 misses)" || bad "cache: $m1 misses, then $h2 hits, $m2 misses"
 [ "$(screen "$tmp/c1.out" 'Memory size and limits')" = "$(screen "$tmp/c2.out" 'Memory size and limits')" ] && ok "cached and uncached screens are identical" || bad "cached screen differs"
 grep -q '  checking' "$tmp/c1.out" && ! grep -q '  checking' "$tmp/c2.out" && ok "progress shown while checking; none when cached" || bad "progress lines"
 sed -i 's/^CODE_CAP=17408$/CODE_CAP=18432/' "$r/profiles/desktop-4m.profile"
-printf 'profile\n\nquit\n' | GLON_MENU_TRACE="$tmp/c3.trace" $RM --ui=plain --file "$tmp/c.config" --no-host-checks > "$tmp/c3.out" 2>&1
+printf 'custom\nprofile\n\nquit\n' | GLON_MENU_TRACE="$tmp/c3.trace" $RM --ui=plain --file "$tmp/c.config" --no-host-checks > "$tmp/c3.out" 2>&1
 [ "$(grep -c '^miss ' "$tmp/c3.trace")" -ge "$np" ] && screen "$tmp/c3.out" 'Memory size and limits' | grep -q -E 'desktop-4m +4M +18,432' \
   && ok "editing a profile invalidates every cached verdict (desktop-4m now 18,432)" || bad "invalidation: $(grep -c '^miss ' "$tmp/c3.trace") misses"
 awk '/^start /{ if (open) bad = 1; open = 1 } /^(miss|miss-session) /{ open = 0 } END { exit bad }' "$tmp/c1.trace" "$tmp/c3.trace" \
   && ok "one validator at a time (start/finish never overlap)" || bad "overlapping checks"
-printf 'advanced\ntree\n/nonexistent-gpk2-deps\nback\nprofile\n\nquit\ny\n' | GLON_MENU_TRACE="$tmp/c4.trace" $RM --ui=plain --file "$tmp/c.config" --no-host-checks > "$tmp/c4.out" 2>&1
+printf 'custom\nadvanced\ntree\n/nonexistent-gpk2-deps\nback\nprofile\n\nquit\ny\n' | GLON_MENU_TRACE="$tmp/c4.trace" $RM --ui=plain --file "$tmp/c.config" --no-host-checks > "$tmp/c4.out" 2>&1
 # once DEPS is set (the first session-only check), nothing is read from or
 # written to the persistent cache
 awk 'f && /^(hit|miss) / { bad = 1 } /^miss-session / { f = 1 } END { exit !(f && !bad) }' "$tmp/c4.trace" \
   && ok "with DEPS set, checks are kept for the session only" || bad "DEPS selection used the persistent cache"
 n1=$(ls "$r/build/menuconfig/cache" | wc -l | tr -d ' ')
-printf 'quit\n' | GLON_MENU_TRACE="$tmp/c5.trace" $RM --ui=plain --file "$tmp/c.config" > "$tmp/c5.out" 2>&1
+printf 'custom\nquit\n' | GLON_MENU_TRACE="$tmp/c5.trace" $RM --ui=plain --file "$tmp/c.config" > "$tmp/c5.out" 2>&1
 ! grep -q '^\(hit\|miss\) ' "$tmp/c5.trace" && grep -q '^miss-session ' "$tmp/c5.trace" && [ "$(ls "$r/build/menuconfig/cache" | wc -l | tr -d ' ')" = "$n1" ] \
   && ok "host-probing checks are kept for the session only (nothing written)" || bad "host checks cached"
+
+echo "== 14 the distribution screen and pages"
+dmenu "$tmp/d.config" "$tmp/14.out" '\n' --no-host-checks; rc=$?
+ds=$(screen "$tmp/14.out" 'Choose a Glon distribution')
+for t in 'Minimal Glon .*Ready' 'Glon Standard .*files and an HTTPS server .*Ready' 'Glon Intent .*Not yet integrated' 'Glon Services .*Ready' \
+         'Glon Worlds .*development runtime .*Ready (development)' 'Glon Games .*Not yet integrated' 'Glon WASM .*Ready' 'Custom build .*choose everything yourself'; do
+    echo "$ds" | grep -q "$t" || bad "distribution line: $t"
+done
+[ "$(echo "$ds" | grep -c -E '^ .[ 0-9][0-9]\) ')" = 8 ] && ok "eight entries: seven distributions and Custom build, with availability" || bad "entries: $(echo "$ds" | grep -c -E '^ .[ 0-9][0-9]\) ')"
+echo "$ds" | grep -q '^ \* 2) standard ' && ok "a new file starts at Glon Standard" || bad "default item"
+[ $rc = 1 ] && [ ! -f "$tmp/d.config" ] && ok "leaving the distribution screen saves nothing (exit 1)" || bad "leave: exit $rc"
+dmenu "$tmp/d.config" "$tmp/14b.out" 'standard\n\nintent\n\ngames\n\nworlds\n\nservices\n\n\n' --no-host-checks; rc=$?
+[ $rc = 1 ] && [ ! -f "$tmp/d.config" ] && ok "reading pages and choosing Back saves nothing" || bad "pages: exit $rc"
+sp=$(screen "$tmp/14b.out" 'Glon Standard')
+echo "$sp" | grep -q '^Availability   Ready: a tested combination' && echo "$sp" | grep -q '^Contains       the glon command; file access; an HTTPS server (server' \
+  && echo "$sp" | grep -q '^This computer  ready to build' && echo "$sp" | grep -q 'does not give Glon programs an HTTP client' \
+  && echo "$sp" | grep -q '^! The HTTPS server is experimental' && grep -q 'Build or back? \[b = build, Enter = back\]' "$tmp/14b.out" \
+  && ok "Glon Standard page: explanation, availability, contents, readiness, server-only HTTPS, warning, Build/Back" || bad "standard page: $(echo "$sp" | head -12 | tr '\n' '|')"
+for n in Intent Games; do
+    ip=$(sed -n "/== Glon $n ==/,/(Enter = back)/p" "$tmp/14b.out")
+    echo "$ip" | grep -q 'Availability   Not yet integrated' && ! echo "$ip" | grep -q 'Build or back' \
+      && ok "Glon $n: not yet integrated, Back only" || bad "Glon $n page"
+done
+wp=$(screen "$tmp/14b.out" 'Glon Worlds')
+echo "$wp" | grep -q 'Ready (development runtime)' && echo "$wp" | grep -q 'not the complete Glon Worlds W5.7 messaging' \
+  && echo "$wp" | grep -q '^! The HTTPS server' && ok "Glon Worlds page: development runtime, not the complete W5.7 messaging application" || bad "worlds page"
+printf 'wasm\nkaka\n\n\n' | PATH="$tmp/bin" $M --ui=plain --file "$tmp/dw.config" > "$tmp/14c.out" 2>&1
+wa=$(sed -n '/== Glon WASM ==/,/(Enter = back)/p' "$tmp/14c.out")
+grep -q '1) standalone' "$tmp/14c.out" && grep -q '4) kaka' "$tmp/14c.out" && echo "$wa" | grep -q '^Module         WASM: Kaka game module' \
+  && ok "Glon WASM: one distribution, a choice of the four modules" || bad "wasm modules"
+echo "$wa" | grep -q 'cannot build yet' && echo "$wa" | grep -q 'fix: set EMCC. Install emsdk 6.0.9' && ! echo "$wa" | grep -q 'Build or back' \
+  && ok "without emcc: 'cannot build yet' with the fix, and no Build" || bad "wasm missing emcc: $(echo "$wa" | tail -5 | tr '\n' '|')"
+cp config/presets/minimal.config "$tmp/ow.config"
+dmenu "$tmp/ow.config" "$tmp/14d.out" 'standard\nb\nn\n\n' --no-host-checks; rc=$?
+grep -q 'Replace your saved configuration?' "$tmp/14d.out" && [ "$(sed -n 's/^CAPABILITIES=//p' "$tmp/ow.config")" = "" ] && ! grep -q '== Building' "$tmp/14d.out" \
+  && ok "Build over a different saved file asks first; No keeps it and builds nothing" || bad "interactive overwrite: exit $rc"
+dmenu "$tmp/cb.config" "$tmp/14e.out" 'custom\nback\n\n' --no-host-checks; rc=$?
+grep -q 'build *Save and build now' "$tmp/14e.out" && grep -q 'back *Back to the distributions' "$tmp/14e.out" && [ "$(grep -c '== Choose a Glon distribution ==' "$tmp/14e.out")" = 2 ] \
+  && ok "Custom build: Save and build now, and Back to the distributions" || bad "custom items"
+
+echo "== 15 make menuconfig DIST=... without screens"
+NI="make --no-print-directory menuconfig MENUCONFIG_NO_HOST_CHECKS=1 MENUCONFIG_FILE=$tmp/ni.config"
+# the script's status: make exits 2 on any failing recipe and names the
+# recipe's own status as "Error N"
+mkrc() { r=$(sed -n 's/.*menuconfig\] Error \([0-9]*\)$/\1/p' "$1" | tail -1); [ -n "$r" ] && echo "$r" || echo "$2"; }
+ni() { $NI "$@" > "$tmp/ni.out" 2>&1; mkrc "$tmp/ni.out" $?; }
+[ "$(ni DIST=nosuch)" = 2 ] && grep -q "unknown distribution 'nosuch'; choose one of: minimal standard intent services worlds games wasm" "$tmp/ni.out" && ok "unknown DIST: usage error listing the names" || bad "DIST=nosuch"
+[ "$(ni DIST=intent BUILD=1)" = 5 ] && grep -q 'Glon Intent is not yet integrated' "$tmp/ni.out" && [ ! -f "$tmp/ni.config" ] && ok "DIST=intent: not yet integrated (5), nothing saved" || bad "DIST=intent"
+[ "$(ni DIST=games)" = 5 ] && ok "DIST=games: not yet integrated (5)" || bad "DIST=games"
+[ "$(ni BUILD=1)" = 2 ] && grep -q 'need DIST=NAME' "$tmp/ni.out" && ok "BUILD without DIST: usage error" || bad "BUILD alone"
+[ "$(ni DIST=standard BUILD=maybe)" = 2 ] && [ "$(ni DIST=standard MODULE=shop)" = 2 ] && [ "$(ni DIST=wasm MODULE=bogus)" = 2 ] \
+  && ok "BUILD=maybe, MODULE on a single distribution, an unknown module: usage errors" || bad "strict arguments"
+[ "$(ni DIST=standard)" = 0 ] && [ "$(sel() { grep -v '^#' "$1"; }; sel "$tmp/ni.config" | tr '\n' ' ')" = "$(grep -v '^#' config/presets/standard.config | tr '\n' ' ')" ] \
+  && grep -q 'not built (no BUILD=1)' "$tmp/ni.out" && ok "DIST=standard: saved exactly the standard preset, not built" || bad "DIST=standard save"
+[ "$(ni DIST=standard)" = 0 ] && ok "the same configuration again: no overwrite question" || bad "same again"
+[ "$(ni DIST=minimal)" = 4 ] && grep -q 'already holds a different configuration' "$tmp/ni.out" && grep -q 'CAPABILITIES=file http' "$tmp/ni.config" \
+  && ok "a different saved file is protected (4) and left unchanged" || bad "overwrite protection"
+[ "$(ni DIST=minimal OVERWRITE=1)" = 0 ] && [ "$(sed -n 's/^CAPABILITIES=//p' "$tmp/ni.config")" = "" ] && ok "OVERWRITE=1 replaces it" || bad "OVERWRITE=1"
+[ "$(ni DIST=wasm MODULE=kaka OVERWRITE=1)" = 0 ] && [ "$(sed -n 's/^TARGET=//p' "$tmp/ni.config")" = wasm-kaka ] \
+  && [ "$(ni DIST=wasm MODULE=wasm-shop OVERWRITE=1)" = 0 ] && [ "$(sed -n 's/^TARGET=//p' "$tmp/ni.config")" = wasm-shop ] \
+  && ok "DIST=wasm MODULE=kaka / wasm-shop select those presets" || bad "wasm modules"
+printf 'TARGET=native-cli\nPROFILE=constrained\nCAPABILITIES=\nLIBRARIES=\n' > "$tmp/ni.config"
+PATH="$tmp/bin" make --no-print-directory menuconfig DIST=wasm MENUCONFIG_FILE="$tmp/ni.config" > "$tmp/ni.out" 2>&1; rc=$(mkrc "$tmp/ni.out" $?)
+[ $rc = 5 ] && grep -q 'cannot be built on this computer' "$tmp/ni.out" && grep -q 'fix: set EMCC' "$tmp/ni.out" && [ "$(sed -n 's/^TARGET=//p' "$tmp/ni.config")" = native-cli ] \
+  && ok "a missing dependency: 5, with the fix, nothing saved" || bad "missing dep: exit $rc"
+
+sh scripts/glon-menuconfig.sh --dist intent > /dev/null 2>&1; a=$?; sh scripts/glon-menuconfig.sh --dist nosuch > /dev/null 2>&1; b=$?
+[ $a = 5 ] && [ $b = 2 ] && ok "run directly, the script exits with its own statuses (5 not integrated, 2 usage)" || bad "direct statuses: $a $b"
+
+echo "== 16 builds"
+make --no-print-directory menuconfig DIST=minimal BUILD=1 OVERWRITE=1 MENUCONFIG_FILE="$tmp/fail.config" CC=false > "$tmp/fail.out" 2>&1; rc=$(mkrc "$tmp/fail.out" $?)
+lg=$(sed -n 's/^  full build log   //p' "$tmp/fail.out")
+[ $rc = 6 ] && grep -q 'Minimal Glon: BUILD FAILED.' "$tmp/fail.out" && ! grep -q 'BUILT\.' "$tmp/fail.out" && [ -f "$lg" ] && grep -q 'false' "$lg" \
+  && grep -q 'is saved; nothing was installed or deleted' "$tmp/fail.out" \
+  && ok "a failing build (CC=false): exit 6, BUILD FAILED, no success message, log kept ($lg)" || bad "failed build: exit $rc: $(tail -6 "$tmp/fail.out" | tr '\n' '|')"
+if [ "${GPK2_MENU_BUILD:-0}" = 1 ]; then
+    touch glon.c
+    make --no-print-directory menuconfig DIST=standard BUILD=1 MENUCONFIG_FILE="$tmp/ok.config" > "$tmp/ok.out" 2>&1; rc=$(mkrc "$tmp/ok.out" $?)
+    man=$(sed -n 's/^  manifest         \([^ ]*\) .*/\1/p' "$tmp/ok.out"); lg=$(sed -n 's/^  build log        //p' "$tmp/ok.out")
+    [ $rc = 0 ] && grep -q 'Glon Standard: BUILT.' "$tmp/ok.out" && [ -f "$man" ] && grep -q '(record: reproducible)' "$tmp/ok.out" && [ -f "$lg" ] \
+      && grep -q 'run it           .*/glon your-program.glon --io-root DIR --allow-file-read --allow-file-write --host-bridge native' "$tmp/ok.out" \
+      && grep -q 'DO NOT EXPOSE IT TO THE PUBLIC INTERNET' "$tmp/ok.out" && ./glon "$man" > /dev/null 2>&1 \
+      && ok "DIST=standard BUILD=1: BUILT, glon runs, manifest reproducible, log, run line, HTTPS warning" || bad "standard build: exit $rc: $(tail -8 "$tmp/ok.out" | tr '\n' '|')"
+    if command -v emcc >/dev/null 2>&1; then
+        for f in demo/shop/glon.wasm; do [ -f "$f" ] && cp -p "$f" "$tmp/saved-shop.wasm"; done
+        make --no-print-directory menuconfig DIST=wasm MODULE=shop BUILD=1 MENUCONFIG_FILE="$tmp/w.config" > "$tmp/w.out" 2>&1; rc=$(mkrc "$tmp/w.out" $?)
+        [ -f "$tmp/saved-shop.wasm" ] && cp -p "$tmp/saved-shop.wasm" demo/shop/glon.wasm
+        [ $rc = 0 ] && grep -q 'Glon WASM: BUILT.' "$tmp/w.out" && grep -q 'module           .*/demo/shop/glon.wasm' "$tmp/w.out" \
+          && ok "DIST=wasm MODULE=shop BUILD=1: BUILT, the module path reported" || bad "wasm build: exit $rc"
+    fi
+    touch glon.c
+    dmenu "$tmp/ib.config" "$tmp/ib.out" 'worlds\nb\n' --no-host-checks; rc=$?
+    [ $rc = 0 ] && grep -q 'Glon Worlds: BUILT.' "$tmp/ib.out" && grep -q 'development runtime, not the complete Glon Worlds' "$tmp/ib.out" \
+      && [ "$(grep -v '^#' "$tmp/ib.config" | tr '\n' ' ')" = "$(grep -v '^#' config/presets/worlds-base.config | tr '\n' ' ')" ] \
+      && ok "interactive Glon Worlds -> Build: saved the preset, BUILT, development-runtime note" || bad "interactive build: exit $rc: $(tail -6 "$tmp/ib.out" | tr '\n' '|')"
+else
+    echo "  (successful builds: on the runner, GPK2_MENU_BUILD=1)"
+fi
 
 echo "GLON_CONFIG_MENU $( [ $fail = 0 ] && echo PASS || echo FAIL ) ($pass ok, $fail failed)"
 [ $fail = 0 ]
