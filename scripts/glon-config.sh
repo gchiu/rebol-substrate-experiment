@@ -405,9 +405,11 @@ free_in() {  # free code cells for profile file $1 and the chain
     if [ "$(kv "$1" MEM_CELLS)" = 65536 ]; then _frt=$(kv "$CFG/runtime.conf" RUNTIME_CODE_MAP64K); else _frt=$(kv "$CFG/runtime.conf" RUNTIME_CODE_MAP); fi
     echo $((_fcap - RESERVE - CODE_BASE - _frt - $(lib_cost "$CHAIN")))
 }
-FREE=
+FREE=; B_CAP=; B_RT=; B_LIBS=
 if [ -n "$PF" ]; then
     FREE=$(free_in "$PF")
+    B_CAP=$(kv "$PF" CODE_CAP); B_LIBS=$(lib_cost "$CHAIN")
+    if [ "$(kv "$PF" MEM_CELLS)" = 65536 ]; then B_RT=$(kv "$CFG/runtime.conf" RUNTIME_CODE_MAP64K); else B_RT=$(kv "$CFG/runtime.conf" RUNTIME_CODE_MAP); fi
     if [ "$FREE" -lt 0 ]; then
         fits=
         tprof=*; [ -n "$TF" ] && tprof=$(kv "$TF" PROFILES)
@@ -495,6 +497,11 @@ summary_kv() {
     echo "TARGET_KIND=$( [ -n "$TF" ] && kv "$TF" KIND)"
     echo "EMSDK_VERSION=$EMSDK_PIN"
     echo "CODE_FREE=${FREE:-unknown}"
+    # the budget behind CODE_FREE = CODE_CAP - CODE_RESERVED - CODE_RUNTIME - CODE_LIBRARIES
+    echo "CODE_CAP=$B_CAP"
+    echo "CODE_RESERVED=$((CODE_BASE + RESERVE))"
+    echo "CODE_RUNTIME=$B_RT"
+    echo "CODE_LIBRARIES=$B_LIBS"
     echo "EVIDENCE=$EVIDENCE"
     echo "ERRORS=$NERR"
     echo "WARNINGS=$NWARN"

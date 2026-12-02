@@ -119,6 +119,12 @@ echo "$out" | grep -q "^ERROR rule=names message=\"unknown key 'MODULES'" && ok 
 $G check --config "$tmp/bad.config" --profile constrained >/dev/null 2>&1; [ $? = 2 ] && ok "--config with direct options: usage error" || bad "--config + direct"
 rm -f "$tmp/bad.config"; rmdir "$tmp"
 
+# C6: the budget breakdown behind CODE_FREE, for the menu
+out=$($G check --profile server-https --capabilities file,http --libraries "json web" --no-host-checks --format=kv)
+c=$(echo "$out" | sed -n 's/^CODE_CAP=//p'); r=$(echo "$out" | sed -n 's/^CODE_RESERVED=//p')
+rt=$(echo "$out" | sed -n 's/^CODE_RUNTIME=//p'); l=$(echo "$out" | sed -n 's/^CODE_LIBRARIES=//p'); fr=$(echo "$out" | sed -n 's/^CODE_FREE=//p')
+[ -n "$c" ] && [ $((c - r - rt - l)) = "$fr" ] && ok "budget breakdown: $c - $r - $rt - $l = $fr free" || bad "budget breakdown: cap=$c reserved=$r runtime=$rt libs=$l free=$fr"
+
 # C5: WASM targets -- selection keys that do not apply, and the pinned emcc
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/gpk2-wasm.XXXXXX")
 printf 'TARGET=wasm-live\nCFLAGS=-O2\n' > "$tmp/w1.config"
