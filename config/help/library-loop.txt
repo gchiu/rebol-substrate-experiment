@@ -1,0 +1,3 @@
+Glon loop words (comes with the loop feature).
+
+Brought by the loop feature; 778 code cells.

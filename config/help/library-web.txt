@@ -1,0 +1,4 @@
+HTML escaping and form decoding helpers, for web programs that load them.
+
+A library your program loads itself; 0 code cells (its functions use the
+program-loader area).  Needs strings-ext.

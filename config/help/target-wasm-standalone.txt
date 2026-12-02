@@ -1,0 +1,7 @@
+A WebAssembly module for a web page (the G1A host); no host features.
+
+A WebAssembly module that runs inside a web browser, with the G1A host.  It
+uses the fixed 64K reference memory map and has no host features: the web
+page provides everything outside Glon.  The build produces
+standalone/glon.wasm.
+Building it needs Emscripten 6.0.9 (see Advanced, Dependencies).

@@ -1,0 +1,20 @@
+Host features and Glon libraries: the difference.
+
+Host features (capabilities) are C code compiled into the glon program.
+They decide what the program can do: open files, accept HTTPS connections,
+run tasks.  Adding one makes the program larger and may need software on
+your computer, such as OpenSSL, to build it.  A feature also brings the Glon
+library that gives Glon programs words to use it.
+
+Glon libraries are Glon source code (.glon files) that the interpreter loads
+and compiles when a program runs.  They add words, such as JSON parsing,
+written in Glon itself.  They need nothing extra to build, but they use the
+profile's code space.
+
+Example: http (a feature) is the web server inside glon; web (a library) is
+a set of Glon helpers for forms and HTML that a web application may load.
+
+In this menu, "Built-in host features" chooses what is compiled into glon
+(the MODULES= of a direct build).  "Extra Glon libraries" tells the
+code-space check which additional libraries your application will load; it
+does not change the binary.

@@ -1,0 +1,8 @@
+Extra Glon libraries.
+
+A library listed here is one your program loads itself.  Ticking it does not
+put it into the binary: it makes the code-space figure include it, so that
+you learn before running whether it fits.  The core libraries (prelude,
+binding, strings) are always loaded, and a host feature loads its own.  A
+cost of 0 means the library's functions use the program-loader area rather
+than code space.

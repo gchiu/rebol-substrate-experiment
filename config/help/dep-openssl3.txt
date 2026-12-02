@@ -1,0 +1,4 @@
+OpenSSL 3 development files, for the http feature.
+
+On Debian/Ubuntu: apt-get install libssl-dev.  Or point OPENSSL_CFLAGS and
+OPENSSL_LIBS at an unpacked development tree.

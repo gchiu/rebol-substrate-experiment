@@ -1,0 +1,8 @@
+What is a target?
+
+The target is what make builds.  native-cli is the glon command you run in a
+terminal: it can include host features such as files and an HTTPS server,
+and can use any memory profile.  The WebAssembly targets are modules that
+run inside a web browser.  Each has a fixed memory size (the 64K reference
+map) and no host features, because the web page provides everything outside
+Glon.  A WebAssembly build needs Emscripten 6.0.9.

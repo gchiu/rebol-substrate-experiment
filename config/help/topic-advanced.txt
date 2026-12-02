@@ -1,0 +1,17 @@
+Advanced settings.
+
+C compiler flags (CFLAGS): options for the C compiler on a native build.
+Leave empty for the project default (-std=c17 -fwrapv -Wall -Wextra -O0 -g).
+The Worlds development base preset uses -std=c17 -fwrapv -O2 -g for a faster
+binary.  WebAssembly targets take no CFLAGS (their flags are fixed) and the
+check refuses them.
+
+Dependencies: software your computer needs in order to build: a C compiler,
+make, and for some features OpenSSL 3 or Emscripten.  Missing ones are
+listed with what installs them.
+
+Pinned dependency tree (DEPS): a directory of exact dependency versions (with
+a MANIFEST) for reproducible server builds.  Most users leave it empty.
+
+Platform: which operating system the configuration is meant for; empty means
+this computer.  It affects which features are allowed.

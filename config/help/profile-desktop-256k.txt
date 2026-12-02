@@ -1,0 +1,8 @@
+A small desktop memory size (262,144 cells); provisional.
+
+A desktop-sized memory of 262,144 cells with 17,408 cells of code space,
+3 task slots, 1,024 globals and 2,048 symbols.  The values come from the
+GUI line and are provisional: not validated for the glon command.
+
+Limitations:
+- Provisional: not validated for the glon command.

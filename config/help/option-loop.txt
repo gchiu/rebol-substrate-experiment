@@ -1,0 +1,8 @@
+Constant-depth loops (loop/while, loop/repeat, loop/range); provisional.
+
+Adds loop words that iterate without deepening the return stack.  It costs
+778 code cells and needs no other library.  With task it fits only
+server-https.
+
+Limitations:
+- loop: provisional (TASK-ITER-1).

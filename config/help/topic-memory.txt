@@ -1,0 +1,16 @@
+Memory profiles: what the numbers mean.
+
+Glon runs inside a fixed block of memory measured in cells; a cell holds one
+value.  A profile sets that block's size and how it is divided.
+  memory  the whole block; 64K is the reference size that every Glon program
+          must work in, including the browser
+  code    room for compiled code, shared by the libraries and your program's
+          own functions
+  tasks   how many cooperative tasks can run at once (0: no task feature)
+Larger profiles also allow more global names and symbols.  Profiles marked
+provisional come from the desktop (GUI) line and are not validated for the
+glon command.
+
+Choosing a profile never changes your other choices.  The column "your
+selection" shows whether your current choices fit each profile, and if not,
+which rule refuses it.

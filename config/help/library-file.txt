@@ -1,0 +1,4 @@
+Glon words for asynchronous file access (comes with the file feature).
+
+Brought by the file feature; its functions use the program-loader area
+(0 code cells).

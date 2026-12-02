@@ -1,0 +1,5 @@
+The standalone WebAssembly module, built for the shop demo.
+
+The same module as wasm-standalone, built into demo/shop/glon.wasm for the
+shop demonstration.  Fixed 64K reference memory map, no host features.
+Building it needs Emscripten 6.0.9 (see Advanced, Dependencies).

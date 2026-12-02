@@ -1,0 +1,3 @@
+A C17 compiler (cc); every native build needs it.
+
+Set CC to use another compiler.  On Debian/Ubuntu: apt-get install build-essential.

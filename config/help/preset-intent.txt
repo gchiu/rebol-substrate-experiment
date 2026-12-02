@@ -1,0 +1,19 @@
+state: needs integration
+Intent: Glon's declarative native GUI; not yet buildable through this menu.
+
+Intent is Glon's declarative native GUI.  A Glon program describes what a
+window should show and how it should respond, and the native host draws it.
+
+Not yet buildable here.  Intent is developed on the Glon View branch, which
+builds it with its own makefile.  It will appear in this menu as a built-in
+host feature once that branch has been reconciled with this one and its
+tests pass through make CONFIG=... (GPK-2 step C7).  Until then this page
+only explains; nothing is selected or saved.
+
+What it will need, as known today:
+- the SDL2, cairo, pango and libjpeg development files: on Linux through
+  pkg-config, on Windows as pinned MSYS2 packages; support on other
+  platforms will be stated when it is verified;
+- a memory size, chosen separately like every other build.  The menu will
+  check that your selection fits, the same way it does for every other
+  feature.

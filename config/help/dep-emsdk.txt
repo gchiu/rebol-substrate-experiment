@@ -1,0 +1,5 @@
+Emscripten 6.0.9 (emcc), for the WebAssembly targets.
+
+Install emsdk, then emsdk install 6.0.9 && emsdk activate 6.0.9, and
+source emsdk_env.sh.  Only 6.0.9 is validated (6.0.10 breaks the
+-nostdlib link).

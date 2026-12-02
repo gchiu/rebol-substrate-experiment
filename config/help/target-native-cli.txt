@@ -1,0 +1,6 @@
+The glon command for this computer: runs .glon programs; can include host features.
+
+The glon program you run in a terminal (Linux, macOS or Windows).  It runs
+Glon programs, can include built-in host features (files, HTTPS, tasks,
+loops) and can be built with any memory profile.  The build produces ./glon
+and glon-lib/, the Glon libraries it loads at start.

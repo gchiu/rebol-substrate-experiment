@@ -1,0 +1,4 @@
+More string words (s/at, s/slice, s/span, s/scan-set, s/from-int).
+
+Loaded already by the file, http and task features; tick it only if your
+program loads it without them.  504 code cells.

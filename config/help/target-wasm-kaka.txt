@@ -1,0 +1,7 @@
+The Kaka game as a WebAssembly module (64K map without tasks).
+
+The Kaka game's WebAssembly module, demo/shop/glon-kaka.wasm.  It uses the
+64K map without task slots (constrained-notask), which gives the program
+loader the room the game needs.  This is the game's web-page module only;
+native game builds are not offered by this menu yet.
+Building it needs Emscripten 6.0.9 (see Advanced, Dependencies).

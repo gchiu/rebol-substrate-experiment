@@ -1,0 +1,11 @@
+How this menu works.
+
+Move with the arrow keys and press Enter to choose; in a checklist, Space
+ticks an item.  Tab moves to the buttons; Esc or Back returns.  In the plain
+menu, type a number or a name; in a plain checklist, type ? for help.
+
+Nothing is built here.  The menu writes your choices to the configuration
+file (glon.config), and make CONFIG=glon.config config-check config-build
+builds them.  The menu never changes a choice by itself: if something cannot
+work, the main menu shows the problem and how to fix it, and you decide.
+"Start from a ready-made configuration" is the easiest way to begin.

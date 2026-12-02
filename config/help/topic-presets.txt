@@ -1,0 +1,9 @@
+About presets.
+
+A preset is a starting point for a kind of application.  Ready presets fill
+in a target, built-in features, libraries and a memory size that were built
+and tested together.  After loading one you can change anything, including
+the memory size; the status line tells you whether the result is still a
+tested combination.  Entries marked "needs integration" describe
+applications that exist but cannot yet be built through this menu;
+choosing one only shows its explanation.

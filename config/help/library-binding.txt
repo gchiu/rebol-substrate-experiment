@@ -1,0 +1,3 @@
+Core: set for a computed global name; always loaded.
+
+Part of every build.

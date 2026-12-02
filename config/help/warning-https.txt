@@ -1,0 +1,8 @@
+The HTTPS server is experimental: do not expose it to the public internet.
+
+THE HTTPS SERVER IS EXPERIMENTAL.  DO NOT EXPOSE IT TO THE PUBLIC INTERNET.
+Requests are handled one at a time (handlers are serialised), keep-alive
+connections can starve other clients, and authentication, authorisation,
+CSRF protection and production hardening are absent.  Use it on your own
+machine or a trusted network; the project's tests use loopback port 8443
+with a local self-signed certificate.

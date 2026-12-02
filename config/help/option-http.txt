@@ -1,0 +1,9 @@
+HTTPS server (CivetWeb + OpenSSL 3); experimental, never expose it to the internet.
+
+Compiles a web server into glon.  A Glon program receives each request and
+returns the response.  Loads the Glon libraries strings-ext and http.
+Building it needs the OpenSSL 3 development files and POSIX threads.
+Platforms: Linux, macOS, Windows.
+
+Limitations:
+- http: run with --host-bridge native: the source bridge stops the server on a field longer than 511 bytes.

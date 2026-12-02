@@ -1,0 +1,9 @@
+Cooperative tasks (spawn, yield, task-wait); needs task slots and code space.
+
+Lets a Glon program run several tasks that take turns.  Every profile with
+tasks has 3 task slots.  The task library costs 2,276 code cells, so it does
+not fit the 64K map or the large profile; server-https has room for tasks
+together with loops.
+
+Limitations:
+- task: does not fit the constrained (64K) or large profiles.

@@ -1,0 +1,8 @@
+The 64K map without task slots, giving the program loader more room.
+
+The same 64K map, but with no task area: the program loader gets 25,536
+cells instead of sharing space with task state.  The G3 HTTPS application
+and the Kaka game need that room.
+
+Limitations:
+- No task slots: the task feature cannot be used.

@@ -1,0 +1,5 @@
+The G3A HTTPS server profile: large heap, 500,000-cell loader, 1,024 symbols.
+
+Verified with the G3A HTTPS server tests: a 1,048,576-cell data heap, a
+500,000-cell program loader, 3 task slots, 512 globals and 1,024 symbols,
+and 17,408 cells of code space.

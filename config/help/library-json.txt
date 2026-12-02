@@ -1,0 +1,5 @@
+JSON parse and render, for programs that load it.
+
+A library your program loads itself.  Ticking it makes the code-space
+check count its 1,214 code cells; it needs strings-ext (brought by file,
+http or task, or ticked).

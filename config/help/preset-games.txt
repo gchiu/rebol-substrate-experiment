@@ -1,0 +1,7 @@
+state: needs integration
+Games: Glon's native games; not yet buildable through this menu.
+
+Glon's native games have their own host programs and branches, built on an
+earlier 64K layout.  They cannot yet be built through this menu, and no game
+build is offered here until it has been integrated and verified.  The Kaka
+game's web-page module is available now, under WASM: wasm-kaka.

@@ -1,0 +1,8 @@
+Code space.
+
+Glon compiles functions into a fixed code area.  Part of it is reserved,
+the Glon runtime takes a fixed share, and the libraries take part of the
+rest; what remains is for your program's own functions.  Below 256 free
+cells the check warns that it is tight; below 0 the libraries would not
+load.  These are catalogue figures: make CONFIG=FILE config-check measures
+the real build, including globals, symbols, function sites and loader space.

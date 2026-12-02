@@ -1,0 +1,3 @@
+POSIX threads, for the file and http features.
+
+Part of the C library on Linux and macOS; MSYS2 UCRT64 provides winpthreads.

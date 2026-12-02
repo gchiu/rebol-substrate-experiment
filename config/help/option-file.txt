@@ -1,0 +1,9 @@
+Read and write files in a directory you allow (asynchronous host file I/O).
+
+Compiles host file access into glon.  Glon programs read and write files
+through the host, which answers asynchronously.  Loads the Glon libraries
+strings-ext, file and file-stream.  Needs POSIX threads to build.
+Platforms: Linux, macOS, Windows.
+
+Limitations:
+- file: run glon with --io-root DIR and --allow-file-read / --allow-file-write; nothing outside DIR is reachable.

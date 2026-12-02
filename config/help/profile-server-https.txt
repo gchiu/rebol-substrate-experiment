@@ -1,0 +1,9 @@
+The application-server profile with the most code space (20,480 cells).
+
+An application server profile: 20,480 cells of code space (the most of any
+profile), 3 task slots, 512 globals, 2,048 symbols and a 500,000-cell
+loader.  Tasks together with loops, and the Glon Worlds development base,
+need this much code space.
+
+Limitations:
+- Marked provisional in the profile file: its values come from the HTTPS line.
