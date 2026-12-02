@@ -356,5 +356,20 @@ else
     echo "  (successful builds: on the runner, GPK2_MENU_BUILD=1)"
 fi
 
+echo "== 17 resource estimates (loader, globals, symbols, sites) in the menu"
+menu "$tmp/cap.config" "$tmp/17.out" 'caps\nfile\nlibs\ncase block list strings-text numbers\nprofile\n\nreview\n\nquit\ny\n' --no-host-checks
+grep -q "error \[capacity\] the selection's libraries need about 17028 loader (estimate) but profile 'constrained' has 14800" "$tmp/17.out" \
+  && grep -q 'fix: choose a profile where everything fits: constrained-notask' "$tmp/17.out" \
+  && ok "64K text set + file: the loader overflow is an error, with the profiles where everything fits" || bad "capacity error not shown"
+grep -q '^Estimated  *loader 17,028/14,800  globals 175/256  symbols 359/512  sites 177/640' "$tmp/17.out" && ok "the main screen shows the estimated loader, globals, symbols and sites" || bad "estimate line: $(grep -m1 Estimated "$tmp/17.out")"
+s17=$(screen "$tmp/17.out" 'Memory size and limits')
+echo "$s17" | grep -q -E '^ .[ 0-9][0-9]\) constrained +64K .*NO: loader$' && echo "$s17" | grep -q -E 'constrained-notask 64K .*fits, 1,265 free' \
+  && ok "the memory screen names the limiting resource (constrained: NO: loader; constrained-notask fits)" || bad "profile verdicts: $(echo "$s17" | grep constrained | tr '\n' '|')"
+r17=$(screen "$tmp/17.out" 'Review configuration')
+echo "$r17" | grep -q '^STATUS: INVALID' && echo "$r17" | grep -q '^Estimated' && echo "$r17" | grep -q 'config-check measures code, loader, globals, symbols' \
+  && ok "Review: INVALID, the estimates, and config-check named as the authority" || bad "review estimates"
+menu "$tmp/cap2.config" "$tmp/17b.out" 'caps\nfile\nlibs\ncase block list strings-text numbers\nprofile\nconstrained-notask\nsave\n' --no-host-checks; rc=$?
+[ $rc = 0 ] && [ "$(kvv "$tmp/cap2.config" PROFILE)" = constrained-notask ] && ok "the same selection on constrained-notask is valid and saved" || bad "notask save: exit $rc"
+
 echo "GLON_CONFIG_MENU $( [ $fail = 0 ] && echo PASS || echo FAIL ) ($pass ok, $fail failed)"
 [ $fail = 0 ]

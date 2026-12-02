@@ -227,6 +227,20 @@ code_meaning() {
     elif echo "$CK" | grep -q '^WARN rule=code-budget '; then echo "            Tight: little room is left for your program's own functions."
     else echo "            Fits: room remains for your program's own functions."; fi
 }
+# the validator's estimates for the other capacities (libraries alone)
+est_line() {
+    _e=; for _r in LOADER GLOBALS SYMBOLS SITES; do
+        _v=$(f EST_$_r); [ -n "$_v" ] || continue
+        _u=${_v%/*}; _c=${_v#*/}
+        _e="$_e  $(echo $_r | tr 'A-Z' 'a-z') $(num $_u)/$(num $_c)"
+    done
+    [ -n "$_e" ] && echo "Estimated  $_e"
+    [ -n "$_e" ] && echo "            (catalogue estimate of the libraries alone; the build is measured by config-check)"
+    return 0
+}
+# the limiting resources of a check, for short verdicts: a capacity error
+# names its resource, any other error its rule
+limits_of() { echo "$1" | sed -n -e 's/^ERROR rule=capacity resource=\([a-z]*\).*/\1/p' -e 't' -e 's/^ERROR rule=\([^ ]*\).*/\1/p' | sort -u | tr '\n' ' ' | sed 's/ $//'; }
 problems_text() {  # the errors and warnings, with their fixes (at most $1 lines)
     echo "$CK" | grep -E '^(ERROR|WARN) ' | while IFS= read -r l; do
         r=$(echo "$l" | sed -n 's/^[A-Z]* rule=\([^ ]*\).*/\1/p')
@@ -534,7 +548,7 @@ screen_profile() {
             if echo "$CK" | grep -q '^RESULT=ok'; then
                 v="fits, $(num $fr) free"; [ "$(f STATUS)" = supported ] && v="$v (tested)"
             else
-                v="NO: $(echo "$CK" | sed -n 's/^ERROR rule=\([^ ]*\).*/\1/p' | sort -u | tr '\n' ' ' | sed 's/ $//')"
+                v="NO: $(limits_of "$CK")"
                 case $fr in -*) v="$v (over by $(num ${fr#-}))" ;; esac
             fi
             set -- "$@" "$p" "$(printf '%-7s %6s %3s  %s' "$(memsize "$(kv "$pf" MEM_CELLS)")" "$(num "$(kv "$pf" CODE_CAP)")" "$(kv "$pf" TASKS)" "$v")"
@@ -621,7 +635,8 @@ screen_budget() {
             printf '  - libraries                                %8s\n' "$(num $(f CODE_LIBRARIES))"
             for l in $(f LIB_CHAIN); do printf '        %-14s %6s\n' "$l" "$(num "$(kv "$CFG/libraries/$l.library" COST_CODE)")"; done
             printf '  = free for your program                    %8s\n' "$(num $fr)"
-            echo; code_line; code_meaning ;;
+            echo; code_line; code_meaning
+            el=$(est_line); [ -n "$el" ] && { echo; echo "Other capacities, estimated from the catalogue for the libraries alone:"; for r in LOADER GLOBALS SYMBOLS SITES; do v=$(f EST_$r); [ -n "$v" ] && printf '  %-8s %10s of %s\n' "$(echo $r | tr 'A-Z' 'a-z')" "$(num ${v%/*})" "$(num ${v#*/})"; done; echo "  Your program adds to these (plain Glon functions use loader cells, not code)."; echo "  After the build, make CONFIG=FILE config-check measures them all."; } ;;
         esac
     } > "$hf"
     ui_text "Code space in detail" "$hf"
@@ -697,6 +712,7 @@ screen_review() {
         echo "Loaded at start ${st:- (none)}"
         echo "Your program     ${S_LIBS:-(no extra libraries)}$( [ -n "$S_LIBS" ] && echo ' (counted in code space; you load them)')"
         echo "$(code_line)"
+        est_line
         echo "Compiler         $( [ "$tk" = wasm ] && echo "emcc (Emscripten $(f EMSDK_VERSION)); flags fixed by the target" || echo "$(command -v cc >/dev/null 2>&1 && cc --version 2>/dev/null | head -1)"), CFLAGS: ${S_CFLAGS:-(project default)}"
         lim=$( { h_limits target-$S_TARGET; h_limits profile-$ep; for c in $S_CAPS; do h_limits option-$c; done; for l in $S_LIBS; do h_limits library-$l; done; } )
         if [ -n "$lim" ] || [ -n "$mp" ]; then
@@ -706,6 +722,7 @@ screen_review() {
         fi
         echo
         echo "Next   save, then: make CONFIG=$FILE config-check config-build"
+        echo "       (config-check measures code, loader, globals, symbols and sites: the final word)"
         echo "       (the build writes build/config/<hash>/manifest.glon)"
     } | fold_ > "$hf"
     ui_text "Review configuration" "$hf"
@@ -764,6 +781,7 @@ while :; do
 
 $(code_line)
 $(code_meaning)
+$(est_line)
 Problems    $( [ -z "$pr" ] && echo none || echo "(see below; Review lists them all)")$( [ -n "$pr" ] && printf '\n%s' "$pr")$(has_http && printf '\n!!! %s' "$(h_one warning-https)")"
     feat=${S_CAPS:-(none)}; libs=${S_LIBS:-(none)}
     if ! ui_menu "Glon build configuration" "$text" "$last" \
