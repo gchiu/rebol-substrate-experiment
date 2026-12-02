@@ -1129,6 +1129,17 @@ config-build:
 endif
 .PHONY: config-build
 
+# GPK-2 C6: the interactive configuration menu -- make menuconfig writes
+# glon.config (MENUCONFIG_FILE=...) for make CONFIG=glon.config config-check
+# config-build.  whiptail or dialog when available, else a plain numbered
+# menu (MENUCONFIG_UI=plain|whiptail|dialog).  It reads the catalogue and
+# asks scripts/glon-config.sh for every verdict; it builds nothing.
+# Leaving without saving is not an error.
+menuconfig:
+	@sh scripts/glon-menuconfig.sh --file '$(or $(MENUCONFIG_FILE),glon.config)' $(if $(MENUCONFIG_UI),--ui=$(MENUCONFIG_UI)) $(if $(MENUCONFIG_NO_HOST_CHECKS),--no-host-checks); \
+	  s=$$?; [ $$s -le 1 ] || exit $$s
+.PHONY: menuconfig
+
 # GPK-2 C4: the authoritative budget of a configuration -- make CONFIG=FILE
 # config-check builds tests/config/budget_probe.c with the configuration's
 # memory profile (as glon is built) and loads the configuration's library
