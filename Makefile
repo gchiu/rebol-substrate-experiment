@@ -531,6 +531,28 @@ endif
 
 GLON_TARGET_LIBS = $(GLON_LIBS) $(GLON_MODULE_LIBS)
 
+# GPK-2 L2: a configuration's further Glon libraries (its LIBRARIES and what
+# they need, beyond the ones staged by the rules below) are copied into
+# glon-lib/<name>.glon beside glon and become glon's outputs, so the C5
+# manifest hashes them.  A program loads them by naming them before its own
+# files (glon glon-lib/list.glon app.glon).  Without CONFIG nothing changes.
+GLON_RULED_LIBS := prelude binding strings strings-ext file file-stream http task loop
+glon-stage-name = $(word 1,$(subst :, ,$(1)))
+glon-stage-path = $(word 2,$(subst :, ,$(1)))
+CONFIG_STAGE_EXTRA := $(foreach e,$(CONFIG_STAGE_LIBS),$(if $(filter $(call glon-stage-name,$(e)),$(GLON_RULED_LIBS)),,$(e)))
+define glon-stage-rule
+$(GLON_LIB_DIR)/$(1).glon: $(2)
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $$< $$@
+endef
+$(foreach e,$(CONFIG_STAGE_EXTRA),$(eval $(call glon-stage-rule,$(call glon-stage-name,$(e)),$(call glon-stage-path,$(e)))))
+GLON_TARGET_LIBS += $(foreach e,$(CONFIG_STAGE_EXTRA),$(GLON_LIB_DIR)/$(call glon-stage-name,$(e)).glon)
+
+# the files a glon build produces (glon and its staged libraries), for tests
+glon-outputs:
+	@echo glon $(sort $(GLON_TARGET_LIBS))
+.PHONY: glon-outputs
+
 # CivetWeb is compiled separately with its own production flags, so the
 # default -O0 -g CFLAGS and warnings used for Glon do not slow down or clutter
 # the networking library.  TLS comes from the system OpenSSL 3.

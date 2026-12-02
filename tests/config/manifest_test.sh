@@ -65,8 +65,14 @@ for s in default standard server desktop-loop https-g3 worlds-base; do
     touch glon.c
     if [ -n "$cf" ]; then make --no-print-directory glon MODULES="$mods" MEM_PROFILE="$prof" CFLAGS="$cf" > "$tmp/$s-d.log" 2>&1
     else make --no-print-directory glon MODULES="$mods" MEM_PROFILE="$prof" > "$tmp/$s-d.log" 2>&1; fi || { bad "$s: direct build failed"; continue; }
+    od=$(make -s --no-print-directory glon-outputs MODULES="$mods" MEM_PROFILE="$prof")
     diffs=$(outs "$tmp/$s-1.glon" | sed 's/^    output: \["\([^"]*\)" "\([0-9a-f]*\)".*/\1 \2/' | while read -r p h; do
-        [ "$(sha256sum "$p" | cut -d' ' -f1)" = "$h" ] || printf '%s ' "$p"; done)
+        case " $od " in
+        *" $p "*) [ "$(sha256sum "$p" | cut -d' ' -f1)" = "$h" ] || printf '%s ' "$p" ;;
+        *)  # a library only the configuration stages (L2): the catalogue source's bytes
+            n=$(basename "$p" .glon); src=$(sed -n 's/^PATH=//p' "config/libraries/$n.library" 2>/dev/null)
+            [ -n "$src" ] && [ "$(sha256sum "$src" | cut -d' ' -f1)" = "$h" ] || printf '%s(staged) ' "$p" ;;
+        esac; done)
     [ -z "$diffs" ] && ok "$s: direct build (MODULES=$mods MEM_PROFILE=$prof${cf:+ CFLAGS=$cf}) has the recorded bytes" || bad "$s: direct build differs in: $diffs"
 done
 

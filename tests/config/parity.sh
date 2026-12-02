@@ -15,16 +15,26 @@ cd "$(dirname "$0")/../.."
 WASM=1; [ "${1:-}" = --no-wasm ] && WASM=0
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/gpk2-parity.XXXXXX")
 pass=0; fail=0
-h() { { sha256sum ./glon; for f in glon-lib/*.glon; do sha256sum "$f"; done; } 2>/dev/null | sha256sum | cut -c1-16; }
+# h FILE...: one hash of the files (glon and the libraries a build stages)
+h() { for f in "$@"; do sha256sum "$f"; done 2>/dev/null | sha256sum | cut -c1-16; }
+kvv() { awk -F= -v k="$2" '/^[ \t]*#/ { next } $1 == k { sub(/^[^=]*=/, ""); v = $0 } END { print v }' "$1"; }
 one() {  # one LABEL "DIRECT MAKE ARGS" CONFIGFILE
     touch glon.c
     eval "make glon $2" > "$tmp/direct.log" 2>&1 || { echo "  FAIL: $1: direct build failed (see $tmp/direct.log)"; fail=$((fail + 1)); return; }
-    hd=$(h); gd=$(sha256sum ./glon | cut -c1-16)
+    od=$(eval "make -s --no-print-directory glon-outputs $2")
+    hd=$(h $od); gd=$(sha256sum ./glon | cut -c1-16)
     touch glon.c
     make CONFIG="$3" config-build > "$tmp/config.log" 2>&1 || { echo "  FAIL: $1: config build failed (see $tmp/config.log)"; fail=$((fail + 1)); return; }
-    hc=$(h); gc=$(sha256sum ./glon | cut -c1-16)
-    if [ "$hd" = "$hc" ]; then echo "  ok: $1: glon $gd, glon + libraries $hd identical"; pass=$((pass + 1))
-    else echo "  FAIL: $1: direct $gd/$hd, config $gc/$hc"; fail=$((fail + 1)); fi
+    oc=$(make -s --no-print-directory glon-outputs CONFIG="$3" 2>/dev/null)
+    hc=$(h $od); gc=$(sha256sum ./glon | cut -c1-16)
+    # GPK-2 L2: a configuration build may stage further libraries; they must be
+    # exactly its own, each identical to its catalogue source
+    extra=; for f in $oc; do case " $od " in *" $f "*) ;; *) extra="$extra $f" ;; esac; done
+    bad=; for f in $extra; do n=$(basename "$f" .glon); src=$(kvv "config/libraries/$n.library" PATH)
+        [ -n "$src" ] && cmp -s "$f" "$src" || bad="$bad $f"; done
+    for f in $od; do case " $oc " in *" $f "*) ;; *) bad="$bad (missing $f)" ;; esac; done
+    if [ "$hd" = "$hc" ] && [ -z "$bad" ]; then echo "  ok: $1: glon $gd, glon + libraries $hd identical${extra:+; staged as well:$extra}"; pass=$((pass + 1))
+    else echo "  FAIL: $1: direct $gd/$hd, config $gc/$hc${bad:+; staged libraries wrong:$bad}"; fail=$((fail + 1)); fi
 }
 echo "== native-cli: direct build vs configuration file"
 grep '^COMBO=native-cli:' config/validated.list | while IFS=: read -r t p c ev; do

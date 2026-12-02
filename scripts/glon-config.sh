@@ -567,6 +567,8 @@ printf '# resolved by scripts/glon-config.sh (GPK-2); do not edit\nCONFIG_HASH=%
     echo "CONFIG_GOAL := $GOAL"
     echo "MODULES := $MODULES"
     echo "MEM_PROFILE := $PROFILE"
+    # GPK-2 L2: the library chain (name:path), for staging into glon-lib/
+    printf 'CONFIG_STAGE_LIBS :='; for l in $CHAIN; do printf ' %s:%s' "$l" "$(kv "$CFG/libraries/$l.library" PATH)"; done; echo
     [ -n "$S_CFLAGS" ] && { echo "CFLAGS := $S_CFLAGS"; echo "CONFIG_SETS_CFLAGS := 1"; }
     if [ -n "$S_DEPS" ]; then
         echo "SQLITE_CFLAGS := -I$S_DEPS/root/usr/include"
