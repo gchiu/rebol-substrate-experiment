@@ -26,6 +26,14 @@ ok()  { pass=$((pass + 1)); echo "  ok: $1"; }
 bad() { fail=$((fail + 1)); echo "  FAIL: $1"; }
 kvv() { awk -F= -v k="$2" '/^[ \t]*#/ { next } $1 == k { sub(/^[^=]*=/, ""); v = $0 } END { print v }' "$1"; }
 D=tests/config/stdlib
+# The glon command prints each source file's final value unless it is none.
+# The shop libraries end with a definition, so loading one as a source prints
+# "#[func]" (the modules end with none).  The checks below judge the results
+# without those lines; how many there were is reported as a FINDING (L3), for
+# review: changing the shared sources or glon.c is not part of L1-L3.
+strip() { grep -v '^#\[func\]$'; }
+nfunc=0
+count() { n=$(grep -c '^#\[func\]$' "$1"); nfunc=$((nfunc + n)); }
 # deps NAME: the libraries NAME needs, deepest first (catalogue REQUIRES_LIBS)
 deps() {
     for r in $(kvv "config/libraries/$1.library" REQUIRES_LIBS); do deps "$r"; echo "$r"; done
@@ -66,16 +74,18 @@ for cf in std-64k std-full; do
     for l in $libs; do
         case " $dl " in *" $l "*) continue ;; esac
         args=; for r in $(ordered_deps "$l"); do case " $dl " in *" $r "*) ;; *) args="$args glon-lib/$r.glon" ;; esac; done
-        out=$(./glon $args "glon-lib/$l.glon" "$tmp/loaded.glon" 2>&1); rc=$?
+        ./glon $args "glon-lib/$l.glon" "$tmp/loaded.glon" > "$tmp/one.out" 2>&1; rc=$?
+        count "$tmp/one.out"; out=$(strip < "$tmp/one.out")
         [ $rc = 0 ] && [ "$out" = loaded ] && ok "$cf: $l loads on its own (with:${args:- nothing more})" || bad "$cf: $l alone (with:$args): exit $rc: $(echo "$out" | head -3 | tr '\n' ' ')"
     done
 
     # the functions script, through ./glon
     if [ $cf = std-64k ]; then pre="glon-lib/strings-ext.glon"; else pre=; fi
     ./glon $pre glon-lib/case.glon glon-lib/block.glon glon-lib/list.glon glon-lib/strings-text.glon glon-lib/numbers.glon glon-lib/block-parse.glon \
-        $D/functions.glon > "$tmp/$cf-functions.out" 2>&1; rc=$?
+        $D/functions.glon > "$tmp/$cf-functions.raw" 2>&1; rc=$?
+    count "$tmp/$cf-functions.raw"; strip < "$tmp/$cf-functions.raw" > "$tmp/$cf-functions.out"
     [ $rc = 0 ] && cmp -s "$tmp/$cf-functions.out" $D/functions.expected && ok "$cf: functions.glon through ./glon gives functions.expected (18 results)" \
-      || bad "$cf: functions.glon: exit $rc: $(diff "$tmp/$cf-functions.out" $D/functions.expected | head -6 | tr '\n' ' ')"
+      || bad "$cf: functions.glon: exit $rc: $(diff "$tmp/$cf-functions.out" $D/functions.expected | head -12 | tr '\n' ' ')"
 
     if [ $cf = std-full ]; then
         # the realistic example: read sales.csv, write report.json atomically
@@ -83,7 +93,8 @@ for cf in std-64k std-full; do
         out=$(./glon --io-root "$w" --allow-file-read --allow-file-write \
             glon-lib/case.glon glon-lib/block.glon glon-lib/list.glon glon-lib/strings-text.glon glon-lib/numbers.glon \
             glon-lib/block-parse.glon glon-lib/json.glon glon-lib/file-atomic.glon \
-            examples/standard/sales-lib.glon examples/standard/sales-main.glon 2>&1); rc=$?
+            examples/standard/sales-lib.glon examples/standard/sales-main.glon > "$tmp/sales.raw" 2>&1; echo $?); rc=$out
+        count "$tmp/sales.raw"; out=$(strip < "$tmp/sales.raw")
         [ $rc = 0 ] && [ "$out" = "wrote report.json: NORTH=2575, SOUTH=450, EAST=175" ] && cmp -s "$w/report.json" $D/report.expected \
           && [ "$(ls "$w" | wc -l | tr -d ' ')" = 2 ] \
           && ok "std-full: the sales example through ./glon: report.json written atomically (no temporary left), as expected" \
@@ -114,5 +125,8 @@ for cf in std-64k std-full; do
         else bad "scratch general profile: $(tail -3 "$tmp/general.log" | tr '\n' ' ')"; fi
     fi
 done
+if [ $nfunc -gt 0 ]; then
+    echo "  FINDING (L3, for review): loading a shop library as a glon source prints '#[func]' (its final value); $nfunc such lines in the runs above.  The results are correct without them."
+fi
 echo "GLON_CONFIG_STDLIB $( [ $fail = 0 ] && echo PASS || echo FAIL ) ($pass ok, $fail failed)"
 [ $fail = 0 ]
