@@ -1,0 +1,11 @@
+# config/distributions/worlds.dist -- GPK-2 C6: a Glon distribution of make menuconfig
+# (read by the menu only; the validator never reads it).  STATE: ready,
+# development (ready, a development build) or not-integrated (no PRESETS:
+# explanation only).  PRESETS: config/presets names, the first the default.
+NAME=worlds
+TITLE=Glon Worlds
+ORDER=50
+STATE=development
+PRESETS=worlds-base
+SUMMARY=development runtime
+CONTAINS=the glon command; file access; an HTTPS server; cooperative tasks; loops; the JSON and web libraries; server-https memory; optimised (-O2)

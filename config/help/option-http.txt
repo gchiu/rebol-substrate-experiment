@@ -1,7 +1,8 @@
 HTTPS server (CivetWeb + OpenSSL 3); experimental, never expose it to the internet.
 
-Compiles a web server into glon.  A Glon program receives each request and
-returns the response.  Loads the Glon libraries strings-ext and http.
+Compiles an HTTPS server into glon.  A Glon program receives each incoming
+request and returns the response.  It is a server only: glon gets no HTTP
+client from it.  Loads the Glon libraries strings-ext and http.
 Building it needs the OpenSSL 3 development files and POSIX threads.
 Platforms: Linux, macOS, Windows.
 

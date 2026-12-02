@@ -1,0 +1,6 @@
+Glon Games: Glon's native games; not yet integrated.
+
+Not yet integrated.  Glon's native games have their own host programs and
+branches and cannot be built from this menu yet; they will be offered here once integrated
+and tested.  The Kaka game's browser module is available now under Glon
+WASM.

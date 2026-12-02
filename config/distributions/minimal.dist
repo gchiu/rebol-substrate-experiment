@@ -1,0 +1,11 @@
+# config/distributions/minimal.dist -- GPK-2 C6: a Glon distribution of make menuconfig
+# (read by the menu only; the validator never reads it).  STATE: ready,
+# development (ready, a development build) or not-integrated (no PRESETS:
+# explanation only).  PRESETS: config/presets names, the first the default.
+NAME=minimal
+TITLE=Minimal Glon
+ORDER=10
+STATE=ready
+PRESETS=minimal
+SUMMARY=the language on its own
+CONTAINS=the glon command; the core Glon libraries; 64K reference memory

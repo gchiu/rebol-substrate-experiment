@@ -67,5 +67,31 @@ nh=0; for f in config/presets/*.config; do
 done
 [ "$nh" -ge 4 ] && ok "$nh presets include http (the menu shows the HTTPS warning on each)" || bad "http presets: $nh"
 
+echo "== 3 distributions (config/distributions)"
+titles=; for f in $(for x in config/distributions/*.dist; do echo "$(kvv "$x" ORDER) $x"; done | sort -n | cut -d' ' -f2); do
+    dn=$(kvv "$f" NAME); st=$(kvv "$f" STATE); ps=$(kvv "$f" PRESETS)
+    [ "config/distributions/$dn.dist" = "$f" ] || { bad "$f: NAME $dn"; continue; }
+    titles="$titles|$(kvv "$f" TITLE)"
+    [ -n "$(kvv "$f" SUMMARY)" ] && fmt "config/help/dist-$dn.txt" || bad "distribution $dn: SUMMARY or help/dist-$dn.txt missing"
+    case $st in
+    ready|development)
+        okp=1; for x in $ps; do [ -f "config/presets/$x.config" ] || okp=0; done
+        [ -n "$ps" ] && [ $okp = 1 ] && [ -n "$(kvv "$f" CONTAINS)" ] && ok "distribution $dn ($st): presets $ps" || bad "distribution $dn: presets '$ps'" ;;
+    not-integrated)
+        [ -z "$ps" ] && [ -z "$(kvv "$f" CONTAINS)" ] && grep -q 'Not yet integrated' "config/help/dist-$dn.txt" \
+          && ok "distribution $dn: not yet integrated, no preset, explanation only" || bad "distribution $dn: not-integrated with presets or wording" ;;
+    *) bad "distribution $dn: STATE '$st'" ;;
+    esac
+done
+[ "$titles" = "|Minimal Glon|Glon Standard|Glon Intent|Glon Services|Glon Worlds|Glon Games|Glon WASM" ] \
+  && ok "the seven distributions, in order" || bad "distributions: $titles"
+[ -f config/help/dist-custom.txt ] && fmt config/help/dist-custom.txt && ok "Custom build help" || bad "dist-custom.txt"
+grep -q 'development runtime' config/help/dist-worlds.txt && grep -q 'not the complete Glon Worlds W5.7 messaging' config/help/dist-worlds.txt \
+  && ok "Worlds: a development runtime, not the complete W5.7 messaging application" || bad "Worlds wording"
+sc=" $(kvv config/presets/standard.config CAPABILITIES) "
+case $sc in *" file "*) case $sc in *" http "*) ok "Glon Standard keeps file and the HTTPS server (validated standard preset)" ;; *) bad "standard preset: no http" ;; esac ;; *) bad "standard preset: no file" ;; esac
+cl=$(grep -h -i 'http client\|an http client' config/help/*.txt config/distributions/*.dist | grep -v -i -E 'not|no http client|no client')
+[ -z "$cl" ] && ok "no HTTP client is advertised (only 'server only' statements)" || bad "client wording: $cl"
+
 echo "GLON_CONFIG_HELP $( [ $fail = 0 ] && echo PASS || echo FAIL ) ($pass ok, $fail failed)"
 [ $fail = 0 ]

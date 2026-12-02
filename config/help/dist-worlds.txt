@@ -1,0 +1,10 @@
+Glon Worlds: the Glon Worlds development runtime (not the W5.7 messaging application).
+
+The Glon Worlds development runtime: files, an HTTPS server, tasks and
+loops, with the JSON and web libraries, built optimised (-O2), on the
+server-https memory profile.  Use it to develop and run Worlds
+application code.
+
+It is a development runtime, not the complete Glon Worlds W5.7 messaging
+application and not a deployable W5.7 server: modules of the full
+application that are not integrated here are not included.

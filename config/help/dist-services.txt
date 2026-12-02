@@ -1,0 +1,5 @@
+Glon Services: Glon for web services, an HTTPS server with file access and server memory.
+
+Glon for web services: an HTTPS server with file access, on the larger
+server memory (a big data heap and program loader), as tested by the G3A
+server tests.  The HTTPS part is a server; there is no HTTP client.

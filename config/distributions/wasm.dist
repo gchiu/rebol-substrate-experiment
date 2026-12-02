@@ -1,0 +1,11 @@
+# config/distributions/wasm.dist -- GPK-2 C6: a Glon distribution of make menuconfig
+# (read by the menu only; the validator never reads it).  STATE: ready,
+# development (ready, a development build) or not-integrated (no PRESETS:
+# explanation only).  PRESETS: config/presets names, the first the default.
+NAME=wasm
+TITLE=Glon WASM
+ORDER=70
+STATE=ready
+PRESETS=wasm-standalone wasm-shop wasm-live wasm-kaka
+SUMMARY=Glon in a web browser
+CONTAINS=one WebAssembly module (.wasm); 64K reference memory; needs Emscripten 6.0.9 to build

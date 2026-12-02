@@ -1,0 +1,11 @@
+# config/distributions/standard.dist -- GPK-2 C6: a Glon distribution of make menuconfig
+# (read by the menu only; the validator never reads it).  STATE: ready,
+# development (ready, a development build) or not-integrated (no PRESETS:
+# explanation only).  PRESETS: config/presets names, the first the default.
+NAME=standard
+TITLE=Glon Standard
+ORDER=20
+STATE=ready
+PRESETS=standard
+SUMMARY=files and an HTTPS server, everyday use
+CONTAINS=the glon command; file access; an HTTPS server (server only); the standard Glon libraries; 64K reference memory

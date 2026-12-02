@@ -1,0 +1,6 @@
+Custom build: choose everything yourself.
+
+Choose everything yourself: target, memory size, built-in host features,
+Glon libraries, compiler flags and dependencies, with the same validation
+and code-space checks.  You can start from any ready-made configuration,
+including ones not listed as distributions.

@@ -1,0 +1,11 @@
+# config/distributions/services.dist -- GPK-2 C6: a Glon distribution of make menuconfig
+# (read by the menu only; the validator never reads it).  STATE: ready,
+# development (ready, a development build) or not-integrated (no PRESETS:
+# explanation only).  PRESETS: config/presets names, the first the default.
+NAME=services
+TITLE=Glon Services
+ORDER=40
+STATE=ready
+PRESETS=services-web
+SUMMARY=an HTTPS server with larger memory
+CONTAINS=the glon command; file access; an HTTPS server (server only); server memory (a large data heap and program loader)

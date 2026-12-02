@@ -1,0 +1,6 @@
+Minimal Glon: the Glon language on its own.
+
+The Glon language on its own: run Glon programs from the command line,
+with no file, network or task features.  It uses the 64K reference memory,
+the size every Glon program must work in: the smallest build, and the
+reference for portability.

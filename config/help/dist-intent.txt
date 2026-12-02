@@ -1,0 +1,9 @@
+Glon Intent: Glon's declarative native GUI; not yet integrated.
+
+Glon's declarative native GUI: a Glon program describes what a window
+shows and how it responds, and the native host draws it.
+
+Not yet integrated.  Intent is developed on the Glon View branch and will
+be offered here once that branch is integrated and tested (GPK-2 C7).  It
+cannot be built from this menu yet.  On Linux it will need the SDL2,
+cairo, pango and libjpeg development files.

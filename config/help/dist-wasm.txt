@@ -1,0 +1,6 @@
+Glon WASM: Glon in a web browser, as a WebAssembly module.
+
+Glon in a web browser: a WebAssembly module on the 64K reference memory,
+with the web page providing everything outside Glon.  Choose the module:
+Standalone, Shop, Live-translate or the Kaka game.  Building it needs
+Emscripten 6.0.9.
