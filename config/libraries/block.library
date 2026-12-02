@@ -1,0 +1,6 @@
+# config/libraries/block.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=block
+PATH=demo/shop/block.glon
+COST_CODE=124
+REQUIRES_LIBS=prelude
+TITLE=checked block-set! and block-set-raw!; needed by list

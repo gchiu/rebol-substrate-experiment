@@ -1,0 +1,6 @@
+# config/libraries/strings-text.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=strings-text
+PATH=demo/shop/strings-text.glon
+COST_CODE=170
+REQUIRES_LIBS=strings-ext list
+TITLE=s/find s/split s/join s/lower s/upper s/starts-with? (bytes; ASCII case)

@@ -385,7 +385,10 @@ for l in $(words "$S_LIBS"); do
     n=$(lib_name_of "$l")
     if [ -n "$n" ]; then
         for r in $(kv "$CFG/libraries/$n.library" REQUIRES_LIBS); do
-            has "$CHAIN" "$r" || err requires "library '$n' needs '$r' loaded before it" "add '$r' to LIBRARIES before '$n' (or a capability that loads it: strings-ext comes with file, http or task)" "library=$n missing=$r "
+            if ! has "$CHAIN" "$r"; then
+                by=; for _o in "$CFG"/options/*.option; do has "$(kv "$_o" LIBRARIES)" "$r" && by="$by, $(kv "$_o" NAME)"; done; by=${by#, }
+                err requires "library '$n' needs '$r' loaded before it" "add '$r' to LIBRARIES before '$n'${by:+ (or a capability that loads it: $r comes with $by)}" "library=$n missing=$r "
+            fi
         done
         add_lib "$n"
     elif [ -f "$ROOT/$l" ]; then

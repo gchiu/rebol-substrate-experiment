@@ -1,0 +1,6 @@
+# config/libraries/case.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=case
+PATH=demo/shop/case.glon
+COST_CODE=0
+REQUIRES_LIBS=prelude
+TITLE=CASE, a first-match conditional (shop language library)

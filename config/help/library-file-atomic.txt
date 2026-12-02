@@ -1,0 +1,5 @@
+Atomic file replacement: io/temp-open, io/commit, io/discard (with the file feature).
+
+Writes a temporary file beside the target and renames it over the target
+when complete, so a reader never sees a half-written file; a changed
+source is refused.  Needs the file feature.  Source: modules/file-atomic.glon.

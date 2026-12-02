@@ -1,0 +1,5 @@
+block-set!: checked in-place block stores (and block-set-raw!), needed by list.
+
+block-set! refuses to store a managed value into a literal (loader) block,
+which the collector would not trace; block-set-raw! is the unchecked form.
+124 code cells (masm).  Load it before list.  Source: demo/shop/block.glon.

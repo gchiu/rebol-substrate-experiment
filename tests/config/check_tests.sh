@@ -119,6 +119,15 @@ echo "$out" | grep -q "^ERROR rule=names message=\"unknown key 'MODULES'" && ok 
 $G check --config "$tmp/bad.config" --profile constrained >/dev/null 2>&1; [ $? = 2 ] && ok "--config with direct options: usage error" || bad "--config + direct"
 rm -f "$tmp/bad.config"; rmdir "$tmp"
 
+# L1: the promoted shop libraries -- explicit dependencies and measured costs
+out=$($G check --libraries "list" --no-host-checks --format=kv)
+echo "$out" | grep -q "^ERROR rule=requires library=list missing=block .*fix=\"add 'block' to LIBRARIES before 'list'\"" \
+  && ok "list without block: requires, and no capability is named (none loads block)" || bad "list requires: $out"
+out=$($G check --profile constrained --libraries "strings-ext case block list strings-text numbers block-parse" --no-host-checks --format=kv)
+echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^CODE_FREE=1265$' && ok "the text set + block PARSE on the 64K map: 1265 code cells free (measured)" || bad "text set 64K: $(echo "$out" | grep -E 'CODE_FREE|ERROR')"
+out=$($G check --profile server-https --capabilities "file loop" --libraries "case block list strings-text numbers block-parse json file-atomic" --no-host-checks --format=kv)
+echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^CODE_FREE=3315$' && ok "the Standard candidate on server-https: 3315 code cells free (measured)" || bad "standard candidate: $(echo "$out" | grep -E 'CODE_FREE|ERROR')"
+
 # C6: the budget breakdown behind CODE_FREE, for the menu
 out=$($G check --profile server-https --capabilities file,http --libraries "json web" --no-host-checks --format=kv)
 c=$(echo "$out" | sed -n 's/^CODE_CAP=//p'); r=$(echo "$out" | sed -n 's/^CODE_RESERVED=//p')

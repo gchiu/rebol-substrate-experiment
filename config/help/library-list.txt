@@ -1,0 +1,5 @@
+LIST: a growable, indexed collection (list/new, append, at, put, each, find, filter, sort ...).
+
+A list grows as items are appended; list/each, list/find, list/filter and
+list/sort take a function; list/to-block gives a block.  Load block first.
+131 code cells.  Source: demo/shop/list.glon (GLON-LIB-1).

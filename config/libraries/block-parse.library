@@ -1,0 +1,6 @@
+# config/libraries/block-parse.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=block-parse
+PATH=demo/shop/parse.glon
+COST_CODE=0
+REQUIRES_LIBS=prelude
+TITLE=block PARSE: parse input rules (skip alt opt some any) over blocks of values

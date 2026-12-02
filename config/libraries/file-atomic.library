@@ -1,0 +1,6 @@
+# config/libraries/file-atomic.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=file-atomic
+PATH=modules/file-atomic.glon
+COST_CODE=0
+REQUIRES_LIBS=file
+TITLE=io/temp-open io/commit io/discard: atomic file replacement (with the file feature)

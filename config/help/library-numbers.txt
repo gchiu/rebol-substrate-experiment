@@ -1,0 +1,4 @@
+Integer helpers: n/min, n/max, n/abs, n/sign, n/clamp, n/between?, n/digits, n/sum.
+
+Small integer helpers written as the vocabulary n.  Pure Glon (0 code
+cells).  Source: demo/shop/numbers.glon (GLON-VOCAB-1).

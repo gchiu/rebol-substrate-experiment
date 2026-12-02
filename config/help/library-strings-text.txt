@@ -1,0 +1,6 @@
+Text processing: s/find, s/split, s/join, s/starts-with?, s/lower, s/upper (bytes, ASCII case).
+
+Searching, splitting and joining STRING! values, and ASCII case
+conversion.  Indexes are byte offsets; nothing decodes UTF-8.  s/split
+answers a LIST, so list is needed.  170 code cells.  Source:
+demo/shop/strings-text.glon (GLON-LIB-1).

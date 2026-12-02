@@ -1,0 +1,5 @@
+CASE: a first-match conditional, case [ [cond] [action] ... ].
+
+Evaluates the conditions in order and runs the action of the first truthy
+one; later ones are never evaluated; no match answers none.  Pure Glon (0
+code cells).  Source: demo/shop/case.glon, unchanged.
