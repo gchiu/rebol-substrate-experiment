@@ -2,5 +2,9 @@
 NAME=file-atomic
 PATH=modules/file-atomic.glon
 COST_CODE=0
+COST_LOADER=164
+COST_GLOBALS=3
+COST_SYMBOLS=5
+COST_SITES=3
 REQUIRES_LIBS=file
 TITLE=io/temp-open io/commit io/discard: atomic file replacement (with the file feature)

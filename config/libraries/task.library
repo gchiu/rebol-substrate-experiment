@@ -2,5 +2,9 @@
 NAME=task
 PATH=modules/task.glon
 COST_CODE=2276
+COST_LOADER=494
+COST_GLOBALS=20
+COST_SYMBOLS=23
+COST_SITES=4
 REQUIRES_LIBS=strings-ext
 TITLE=cooperative tasks; the CLI loads it when a source names a task word

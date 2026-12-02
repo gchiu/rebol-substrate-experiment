@@ -2,5 +2,9 @@
 NAME=file
 PATH=modules/file.glon
 COST_CODE=0
+COST_LOADER=1926
+COST_GLOBALS=22
+COST_SYMBOLS=66
+COST_SITES=26
 REQUIRES_LIBS=strings-ext
 TITLE=asynchronous file vocabulary (Glon functions only)

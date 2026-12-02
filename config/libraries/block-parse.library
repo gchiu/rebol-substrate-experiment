@@ -2,5 +2,9 @@
 NAME=block-parse
 PATH=demo/shop/parse.glon
 COST_CODE=0
+COST_LOADER=708
+COST_GLOBALS=8
+COST_SYMBOLS=27
+COST_SITES=0
 REQUIRES_LIBS=prelude
 TITLE=block PARSE: parse input rules (skip alt opt some any) over blocks of values

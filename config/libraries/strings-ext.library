@@ -2,5 +2,9 @@
 NAME=strings-ext
 PATH=demo/shop/strings-ext.glon
 COST_CODE=504
+COST_LOADER=1232
+COST_GLOBALS=10
+COST_SYMBOLS=23
+COST_SITES=6
 REQUIRES_LIBS=prelude strings
 TITLE=s/at s/slice s/span s/scan-set s/from-int; loaded by file, http, task

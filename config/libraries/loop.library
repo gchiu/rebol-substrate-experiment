@@ -2,5 +2,9 @@
 NAME=loop
 PATH=modules/loop.glon
 COST_CODE=778
+COST_LOADER=161
+COST_GLOBALS=5
+COST_SYMBOLS=6
+COST_SITES=0
 REQUIRES_LIBS=
 TITLE=loop/while, loop/repeat, loop/range (needs no other library)

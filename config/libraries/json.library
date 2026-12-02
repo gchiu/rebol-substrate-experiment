@@ -2,5 +2,9 @@
 NAME=json
 PATH=modules/json.glon
 COST_CODE=1214
+COST_LOADER=9785
+COST_GLOBALS=73
+COST_SYMBOLS=200
+COST_SITES=53
 REQUIRES_LIBS=strings-ext
 TITLE=JSON parse and render (an application loads it)

@@ -2,5 +2,9 @@
 NAME=numbers
 PATH=demo/shop/numbers.glon
 COST_CODE=0
+COST_LOADER=608
+COST_GLOBALS=9
+COST_SYMBOLS=21
+COST_SITES=9
 REQUIRES_LIBS=prelude
 TITLE=n/min n/max n/abs n/sign n/clamp n/between? n/digits n/sum

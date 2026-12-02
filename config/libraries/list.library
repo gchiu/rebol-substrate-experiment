@@ -2,5 +2,9 @@
 NAME=list
 PATH=demo/shop/list.glon
 COST_CODE=131
+COST_LOADER=7209
+COST_GLOBALS=55
+COST_SYMBOLS=75
+COST_SITES=66
 REQUIRES_LIBS=prelude strings block
 TITLE=LIST: a growable indexed collection (list/new append at put each find filter sort ...)

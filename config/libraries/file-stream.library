@@ -2,5 +2,9 @@
 NAME=file-stream
 PATH=modules/file-stream.glon
 COST_CODE=0
+COST_LOADER=1972
+COST_GLOBALS=11
+COST_SYMBOLS=53
+COST_SITES=36
 REQUIRES_LIBS=file
 TITLE=bounded streaming over the file vocabulary

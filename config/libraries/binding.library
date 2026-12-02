@@ -2,5 +2,9 @@
 NAME=binding
 PATH=demo/shop/binding.glon
 COST_CODE=67
+COST_LOADER=24
+COST_GLOBALS=1
+COST_SYMBOLS=1
+COST_SITES=0
 REQUIRES_LIBS=prelude
 TITLE=core: set for a computed global name; loaded when present

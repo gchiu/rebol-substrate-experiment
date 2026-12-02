@@ -2,5 +2,9 @@
 NAME=strings-text
 PATH=demo/shop/strings-text.glon
 COST_CODE=170
+COST_LOADER=2059
+COST_GLOBALS=20
+COST_SYMBOLS=44
+COST_SITES=21
 REQUIRES_LIBS=strings-ext list
 TITLE=s/find s/split s/join s/lower s/upper s/starts-with? (bytes; ASCII case)

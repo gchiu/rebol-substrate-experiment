@@ -2,5 +2,9 @@
 NAME=strings
 PATH=demo/shop/strings.glon
 COST_CODE=304
+COST_LOADER=320
+COST_GLOBALS=7
+COST_SYMBOLS=12
+COST_SITES=3
 REQUIRES_LIBS=prelude
 TITLE=core: STRING! vocabulary; always loaded

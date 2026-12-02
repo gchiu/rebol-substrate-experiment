@@ -2,5 +2,9 @@
 NAME=block
 PATH=demo/shop/block.glon
 COST_CODE=124
+COST_LOADER=236
+COST_GLOBALS=5
+COST_SYMBOLS=6
+COST_SITES=2
 REQUIRES_LIBS=prelude
 TITLE=checked block-set! and block-set-raw!; needed by list

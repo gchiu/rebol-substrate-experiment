@@ -2,5 +2,9 @@
 NAME=case
 PATH=demo/shop/case.glon
 COST_CODE=0
+COST_LOADER=214
+COST_GLOBALS=2
+COST_SYMBOLS=3
+COST_SITES=2
 REQUIRES_LIBS=prelude
 TITLE=CASE, a first-match conditional (shop language library)

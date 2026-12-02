@@ -2,5 +2,9 @@
 NAME=http
 PATH=modules/http.glon
 COST_CODE=0
+COST_LOADER=1636
+COST_GLOBALS=24
+COST_SYMBOLS=45
+COST_SITES=19
 REQUIRES_LIBS=strings-ext
 TITLE=HTTP request/response vocabulary (Glon functions only)

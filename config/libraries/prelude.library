@@ -2,5 +2,9 @@
 NAME=prelude
 PATH=jupyter/prelude.glon
 COST_CODE=416
+COST_LOADER=457
+COST_GLOBALS=11
+COST_SYMBOLS=21
+COST_SITES=6
 REQUIRES_LIBS=
 TITLE=core: mk-string, get, block helpers; always loaded
