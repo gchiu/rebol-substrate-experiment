@@ -54,8 +54,36 @@ During development these run on one Ubuntu runner
 (`.github/workflows/gpk-2-linux.yml`, `scripts/ci/gpk2-linux.sh`). The
 five-platform matrix is for integration only.
 
-**The menu (`make menuconfig`, `scripts/glon-menuconfig.sh`).** It
-follows `docs/design/GPK-2-C6-USABILITY.md`.
+**The menu (`make menuconfig`, `scripts/glon-menuconfig.sh`).** It follows
+`docs/design/GPK-2-C6-INSTALLER.md`: **Choose a distribution → read its page
+→ Build**.
+
+The distributions (`distributions/*.dist`, page texts in
+`help/dist-*.txt`):
+- Minimal Glon, Glon Standard, Glon Services, Glon Worlds and Glon WASM
+  (one of four modules) are ready.
+- Glon Worlds is a *development runtime*, not the complete W5.7 messaging
+  application.
+- Glon Intent and Glon Games are not yet integrated, and explanation only.
+
+A page shows what the distribution is, its availability, its contents,
+whether this computer can build it (or the fix), and the HTTPS warning when
+it serves HTTPS. Its actions are **Build** and **Back**.
+
+Build saves `glon.config` (asking before it replaces a different one) and
+runs one serial `make CONFIG=glon.config config-check config-build`. It
+logs to `build/menuconfig/logs/`, and reports BUILT only when make
+succeeded, the budget check gave `RESULT=ok` and the manifest exists;
+otherwise it reports BUILD FAILED, with the log.
+
+Without screens, `make menuconfig DIST=standard [BUILD=1] [OVERWRITE=1]` or
+`DIST=wasm MODULE=shop|live|kaka|standalone` does the same with the same
+presets. Exit statuses (through make: "Error N"): 2 usage, 4 would overwrite a different file,
+5 cannot be built here, 6 build failed.
+
+**Custom build**, the last entry, is the full configurator (C6 usability
+revision, `docs/design/GPK-2-C6-USABILITY.md`), with *Save and build now*
+and *Back to the distributions*:
 
 Main menu: a back title (file, target, profile, status, free code), a
 sentence saying what is being built, a code-space bar with its meaning, and

@@ -3,8 +3,23 @@
 # configuration menu (usability revision: docs/design/GPK-2-C6-USABILITY.md).
 #
 #   make menuconfig [MENUCONFIG_FILE=glon.config] [MENUCONFIG_UI=plain]
+#   make menuconfig DIST=NAME [MODULE=M] [BUILD=1] [OVERWRITE=1]   (no screens)
 #   sh scripts/glon-menuconfig.sh [--file FILE] [--ui auto|whiptail|dialog|plain]
 #                                 [--no-host-checks]
+#   sh scripts/glon-menuconfig.sh --dist NAME [--module M] [--build] [--overwrite]
+#
+# The first screen chooses a Glon distribution (config/distributions: Minimal
+# Glon, Glon Standard, Glon Intent, Glon Services, Glon Worlds, Glon Games,
+# Glon WASM) or Custom build; a distribution's page explains it and offers
+# Build / Back.  Build saves FILE (asking before it replaces a different
+# one) and runs one serial make CONFIG=FILE config-check config-build, with
+# a log in build/menuconfig/logs/ and a summary that reports success only
+# when make succeeded, the budget check passed and the manifest exists.
+# Custom build is the full configurator described below.  --dist does the
+# same without screens (--overwrite is needed to replace a different FILE).
+# Exit status of a distribution build or DIST=: 0 built (or saved), 2 usage,
+# 4 would overwrite, 5 cannot be built here (not integrated, or a dependency
+# missing), 6 the build failed.
 #
 # A front end over the read-only catalogue (config/, profiles/), the presets
 # (config/presets/*.config, validated selections), the help texts
@@ -36,6 +51,7 @@ CFG=$ROOT/config
 HELP=$CFG/help
 GC="$ROOT/scripts/glon-config.sh"
 FILE=glon.config; UI=${GLON_MENU_UI:-auto}; HOSTOPT=
+DIST=; MODULE=; DOBUILD=0; OVERWRITE=0
 
 usage() { sed -n '2,/^set -u/p' "$0" | sed '$d; s/^# \{0,1\}//'; exit "${1:-2}"; }
 while [ $# -gt 0 ]; do
@@ -45,11 +61,23 @@ while [ $# -gt 0 ]; do
     --ui) UI=${2:-}; shift 2 ;;
     --ui=*) UI=${1#*=}; shift ;;
     --no-host-checks) HOSTOPT=--no-host-checks; shift ;;
+    --dist) DIST=${2:-}; [ -n "$DIST" ] || { echo "glon-menuconfig: --dist needs a name" >&2; exit 2; }; shift 2 ;;
+    --dist=*) DIST=${1#*=}; shift ;;
+    --module) MODULE=${2:-}; shift 2 ;;
+    --module=*) MODULE=${1#*=}; shift ;;
+    --build) DOBUILD=1; shift ;;
+    --build=*) case ${1#*=} in 1|yes) DOBUILD=1 ;; 0|no|'') DOBUILD=0 ;; *) echo "glon-menuconfig: BUILD must be 1 or 0, not '${1#*=}'" >&2; exit 2 ;; esac; shift ;;
+    --overwrite) OVERWRITE=1; shift ;;
+    --overwrite=*) case ${1#*=} in 1|yes) OVERWRITE=1 ;; 0|no|'') OVERWRITE=0 ;; *) echo "glon-menuconfig: OVERWRITE must be 1 or 0, not '${1#*=}'" >&2; exit 2 ;; esac; shift ;;
     -h|--help) usage 0 ;;
     *) echo "glon-menuconfig: unknown argument '$1'" >&2; exit 2 ;;
     esac
 done
 [ -n "$FILE" ] || usage
+if [ -z "$DIST" ] && { [ $DOBUILD = 1 ] || [ $OVERWRITE = 1 ] || [ -n "$MODULE" ]; }; then
+    echo "glon-menuconfig: BUILD, OVERWRITE and MODULE need DIST=NAME (make menuconfig DIST=standard BUILD=1)" >&2; exit 2
+fi
+[ -n "$DIST" ] && UI=plain   # no screens
 if [ "$UI" = auto ]; then
     UI=plain
     if [ -t 0 ] && [ -t 1 ]; then
@@ -725,10 +753,12 @@ It will not build until corrected.  Save it anyway?" || return 1
     return 0
 }
 
-# ---- the main menu ----------------------------------------------------------
+# ---- Custom build: the full configurator ---------------------------------------
+custom_menu() {
 last=start; [ $LOADED = yes ] && last=review
 while :; do
     refresh
+    BT="Custom build | $BT"
     pr=$(problems_text 6)
     text="$(sentence | wrap)
 
@@ -747,6 +777,8 @@ Problems    $( [ -z "$pr" ] && echo none || echo "(see below; Review lists them 
         advanced "Advanced: compiler flags, dependencies, platform..." \
         help "Help" \
         save "Save to $FILE and exit" \
+        build "Save and build now" \
+        back "Back to the distributions" \
         quit "Exit without saving"; then
         REPLY_=quit
     fi
@@ -762,9 +794,237 @@ Problems    $( [ -z "$pr" ] && echo none || echo "(see below; Review lists them 
     advanced) screen_advanced ;;
     help) screen_help ;;
     save) save && exit 0 ;;
+    build) if save; then build_now "$FILE" "Custom build" "$(matching_preset)" && exit 0; exit 6; fi ;;
+    back) return 0 ;;
     quit)
         if [ $MODIFIED = no ] || ui_yesno "Exit" "Leave without saving the changes?"; then
             echo "glon-menuconfig: nothing saved"; exit 1
         fi ;;
     esac
 done
+}
+
+# ---- building (shared by the menu and DIST=...) -----------------------------
+abspath() { case $1 in /*) echo "$1" ;; *) echo "$(pwd)/$1" ;; esac; }
+# build_now FILE LABEL [PRESET]: one serial make CONFIG=FILE config-check
+# config-build; a summary that says "built" only when make succeeded, the
+# budget check reported RESULT=ok and the manifest exists.  Status 0 or 1.
+build_now() {
+    bf=$(abspath "$1"); lab=$2; bp=${3:-}
+    mkdir -p "$WORK/logs" || return 1
+    log=$WORK/logs/build-$(date -u +%Y%m%dT%H%M%SZ 2>/dev/null)-$$.log
+    rcf=$WORK/logs/.rc.$$
+    echo
+    echo "== Building $lab: make CONFIG=$1 config-check config-build (serial; log: $log)"
+    { make -C "$ROOT" -j1 --no-print-directory CONFIG="$bf" config-check config-build 2>&1; echo $? > "$rcf"; } | tee "$log"
+    rc=$(cat "$rcf" 2>/dev/null); mv "$rcf" "$log.status" 2>/dev/null
+    man=$(sed -n 's/^manifest: \([^ ]*\) .*/\1/p' "$log" | tail -1)
+    bres=$(sed -n 's/^RESULT=//p' "$log" | tail -1)
+    echo
+    if [ "${rc:-1}" = 0 ] && [ -n "$man" ] && [ -f "$man" ] && [ "$bres" = ok ]; then
+        rec=$(sed -n 's/^    record: "\(.*\)"/\1/p' "$man")
+        tk=$(sed -n 's/^    target-kind: "\(.*\)"/\1/p' "$man")
+        caps=$(sed -n 's/^    capabilities: "\(.*\)"/\1/p' "$man")
+        echo "$lab: BUILT."
+        if [ "$tk" = wasm ]; then
+            o=$(sed -n 's/^    output: \["\([^"]*\)".*/\1/p' "$man" | head -1)
+            echo "  module           $ROOT/$o"
+        else
+            echo "  glon             $ROOT/glon   (with its libraries in $ROOT/glon-lib/)"
+        fi
+        echo "  manifest         $man   (record: $rec)"
+        echo "  code space       $(sed -n 's/^BUDGET code_free=\([-0-9]*\).*/\1/p' "$log" | tail -1) cells free (config-check: RESULT=ok)"
+        echo "  build log        $log"
+        if [ "$tk" = wasm ]; then echo "  use it           load the module from a web page (see the target's help: Custom build -> What to build)"
+        else
+            r="$ROOT/glon your-program.glon"
+            has "$caps" file && r="$r --io-root DIR --allow-file-read --allow-file-write"
+            has "$caps" http && r="$r --host-bridge native"
+            echo "  run it           $r"
+        fi
+        case $(basename "${bp:-x}") in worlds-base.config) echo; echo "  Note: this is the Glon Worlds development runtime, not the complete Glon Worlds"; echo "  W5.7 messaging application and not a deployable W5.7 server." ;; esac
+        if has "$caps" http; then echo; echo "! $(h_one warning-https)"; h_body warning-https | sed 's/^/  /'; fi
+        echo
+        echo "Configuration saved in $1; change it with: make menuconfig (Custom build)."
+        return 0
+    fi
+    echo "$lab: BUILD FAILED."
+    [ "${rc:-1}" != 0 ] && echo "  make stopped with exit status ${rc:-unknown}."
+    [ "${rc:-1}" = 0 ] && [ "$bres" != ok ] && echo "  the budget check did not report RESULT=ok."
+    [ "${rc:-1}" = 0 ] && { [ -z "$man" ] || [ ! -f "$man" ]; } && echo "  no build manifest was written."
+    echo "  last lines of the log:"
+    tail -15 "$log" | sed 's/^/    /'
+    echo "  full build log   $log"
+    echo "  $1 is saved; nothing was installed or deleted."
+    return 1
+}
+
+# ---- distributions --------------------------------------------------------------
+DISTD=$CFG/distributions
+dist_names() { for _x in "$DISTD"/*.dist; do [ -f "$_x" ] && echo "$(kv "$_x" ORDER) $(kv "$_x" NAME)"; done | sort -n | awk '{ print $2 }'; }
+dk() { kv "$DISTD/$1.dist" "$2"; }
+avail() {
+    case $(dk "$1" STATE) in
+    ready) echo "Ready" ;; development) echo "Ready (development)" ;; *) echo "Not yet integrated" ;;
+    esac
+}
+# keys of a selection file, normalised, for comparing two files
+sel_sig() { for _k in TARGET PROFILE CAPABILITIES LIBRARIES CFLAGS DEPS PLATFORM; do _v=$(kv "$1" $_k); [ $_k = TARGET ] && [ -z "$_v" ] && _v=native-cli; printf '%s=%s;' $_k "$(words "$_v")"; done; }
+file_dist() {  # the distribution a saved file equals, if any
+    [ -f "$FILE" ] || return 0
+    for _d in $(dist_names); do for _p in $(dk "$_d" PRESETS); do
+        [ "$(sel_sig "$FILE")" = "$(sel_sig "$CFG/presets/$_p.config")" ] && { echo "$_d"; return 0; }
+    done; done
+}
+preset_load() {  # the selection := the preset's keys (DEPS and PLATFORM cleared)
+    S_TARGET=$(kv "$1" TARGET); S_PROFILE=$(kv "$1" PROFILE)
+    S_CAPS=$(words "$(kv "$1" CAPABILITIES)"); S_LIBS=$(words "$(kv "$1" LIBRARIES)")
+    S_CFLAGS=$(kv "$1" CFLAGS); S_DEPS=; S_PLATFORM=
+}
+# readiness of a preset on this computer (the validator, with host probes
+# unless --no-host-checks): sets PCK; status 0 = can be built
+preset_ready() { PCK=$(sh "$GC" check --config "$1" $HOSTOPT --format=kv 2>&1); echo "$PCK" | grep -q '^RESULT=ok$'; }
+ready_text() {
+    if echo "$PCK" | grep -q '^RESULT=ok$'; then
+        _d=$(echo "$PCK" | sed -n 's/^HOST_DEPS=//p')
+        if [ -n "$HOSTOPT" ]; then echo "ready to build (host dependencies not probed)"
+        else echo "ready to build ($(for x in $_d; do kv "$CFG/deps/$x.dep" TITLE | sed 's/,.*//'; done | tr '\n' ',' | sed 's/,$//; s/,/, /g') found)"; fi
+    else
+        echo "cannot build yet:"
+        echo "$PCK" | grep '^ERROR ' | while IFS= read -r l; do echo "  $(msg_of "$l")"; x=$(fix_of "$l"); [ -n "$x" ] && echo "  fix: $x"; done
+    fi
+}
+# save FILE from a preset; overwrite protection: a different existing FILE
+# needs a yes (menu) or --overwrite (DIST=); status 0 saved, 4 refused
+save_preset() {
+    pf=$1
+    if [ -f "$FILE" ] && [ "$(sel_sig "$FILE")" != "$(sel_sig "$pf")" ]; then
+        if [ -n "$DIST" ]; then
+            [ $OVERWRITE = 1 ] || { echo "glon-menuconfig: $FILE already holds a different configuration ($(grep -v '^#' "$FILE" | tr '\n' ' ')); give OVERWRITE=1 (--overwrite) to replace it, or MENUCONFIG_FILE=another.config" >&2; return 4; }
+        else
+            ui_yesno "Replace your saved configuration?" "$FILE already holds a different configuration:
+$(grep -v '^#' "$FILE" | sed 's/^/  /')
+
+Replace it with $(p_meta "$pf" title)?" || return 4
+        fi
+    fi
+    preset_load "$pf"
+    dir=$(dirname "$FILE"); [ -d "$dir" ] || { echo "glon-menuconfig: no such directory: $dir" >&2; return 2; }
+    write_sel "$FILE.tmp.$$" && mv "$FILE.tmp.$$" "$FILE" || { echo "glon-menuconfig: cannot write $FILE" >&2; return 2; }
+    echo "glon-menuconfig: saved $FILE ($(p_meta "$pf" title))"
+    return 0
+}
+module_preset() {  # module_preset DIST MODULE: the preset file for MODULE
+    for _p in $(dk "$1" PRESETS); do case $2 in "$_p"|"${_p#wasm-}") echo "$CFG/presets/$_p.config"; return 0 ;; esac; done
+    return 1
+}
+# the UI pieces of a distribution page
+ui_buildback() {  # status 0 = Build
+    if [ "$UI" = whiptail ]; then tui --title "$1" --yes-button Build --no-button Back --yesno "$2" $H $W >/dev/null; return; fi
+    if [ "$UI" = dialog ]; then tui --title "$1" --yes-label Build --no-label Back --yesno "$2" $H $W >/dev/null; return; fi
+    plain_head "$1"; printf '%s\n\nBuild or back? [b = build, Enter = back]: ' "$2"; readln
+    case $LINE in b|B|build|Build) return 0 ;; esac; return 1
+}
+ui_back() {
+    if [ "$UI" = whiptail ]; then tui --title "$1" --ok-button Back --msgbox "$2" $H $W >/dev/null; return 0; fi
+    if [ "$UI" = dialog ]; then tui --title "$1" --ok-label Back --msgbox "$2" $H $W >/dev/null; return 0; fi
+    plain_head "$1"; printf '%s\n\n(Enter = back) ' "$2"; readln
+}
+ui_radio() {  # ui_radio TITLE TEXT DEFAULT TAG ITEM ...: REPLY_; 1 = back
+    t=$1; x=$2; d=$3; shift 3
+    if [ "$UI" != plain ]; then
+        k=0; cnt=$#
+        while [ $k -lt $cnt ]; do tg=$1; it=$2; shift 2; s=OFF; [ "$tg" = "$d" ] && s=ON; set -- "$@" "$tg" "$it" "$s"; k=$((k + 2)); done
+        REPLY_=$(tui --title "$t" --radiolist "$x" $H $W "$(lh $(($# / 3)))" "$@") || return 1
+        REPLY_=$(echo $REPLY_ | tr -d '"'); [ -n "$REPLY_" ] || REPLY_=$d; return 0
+    fi
+    ui_menu "$t" "$x" "$d" "$@"
+}
+hang() {  # hang LABEL TEXT: "LABEL" in a 15-column margin, TEXT wrapped beside it
+    printf '%s\n' "$2" | wrap $((TW - 15)) | awk -v l="$1" '{ printf "%-15s%s\n", (NR == 1 ? l : ""), $0 }'
+}
+dist_page() {
+    DN=$1; title=$(dk "$DN" TITLE)
+    about=$(h_body dist-$DN | wrap)
+    case $(dk "$DN" STATE) in not-integrated)
+        ui_back "$title" "$about
+
+Availability   Not yet integrated: it cannot be built from this menu yet."
+        return 0 ;;
+    esac
+    presets=$(dk "$DN" PRESETS); pf=$CFG/presets/$(echo $presets | cut -d' ' -f1).config
+    if [ "$(echo $presets | wc -w)" -gt 1 ]; then
+        set --; for p in $presets; do set -- "$@" "${p#wasm-}" "$(p_meta "$CFG/presets/$p.config" title)"; done
+        p1=$(echo $presets | cut -d' ' -f1)
+        ui_radio "$title: choose the module" "$about" "${p1#wasm-}" "$@" || return 0
+        pf=$(module_preset "$DN" "$REPLY_") || return 0
+    fi
+    [ "$UI" = plain ] && echo "  (checking what this computer has...)"
+    preset_ready "$pf"; okb=$?
+    av="Ready: a tested combination"; [ "$(dk "$DN" STATE)" = development ] && av="Ready (development runtime): a tested combination"
+    txt="$about
+
+$(hang Availability "$av")
+$(hang Contains "$(dk "$DN" CONTAINS)")"
+    [ "$(echo $presets | wc -w)" -gt 1 ] && txt="$txt
+$(hang Module "$(p_meta "$pf" title)")"
+    txt="$txt
+This computer  $(ready_text | sed '2,$s/^/               /')"
+    case " $(kv "$pf" CAPABILITIES) " in *" http "*) txt="$txt
+
+! $(h_one warning-https)" ;; esac
+    if [ $okb != 0 ]; then ui_back "$title" "$txt"; return 0; fi
+    ui_buildback "$title" "$txt" || return 0
+    save_preset "$pf"; src=$?
+    [ $src = 4 ] && return 0
+    [ $src = 0 ] || exit 2
+    [ "$UI" != plain ] && clear 2>/dev/null
+    build_now "$FILE" "$title" "$pf" && exit 0; exit 6
+}
+dist_menu() {
+    cur=$(file_dist); [ -z "$cur" ] && { [ -f "$FILE" ] && cur=custom || cur=standard; }
+    while :; do
+        BT="Glon build selector | $FILE: $( [ -f "$FILE" ] && { fd=$(file_dist); [ -n "$fd" ] && dk "$fd" TITLE || echo 'a custom configuration'; } || echo 'none yet')"
+        set --
+        for d in $(dist_names); do set -- "$@" "$d" "$(printf '%-15s %-36s %s' "$(dk "$d" TITLE)" "$(dk "$d" SUMMARY)" "$(avail "$d")")"; done
+        set -- "$@" custom "$(printf '%-15s %s' 'Custom build' "choose everything yourself$( [ -f "$FILE" ] && [ -z "$(file_dist)" ] && echo ' (your saved configuration)')")"
+        ui_menu "Choose a Glon distribution" "Pick what you want to build.  Each ready distribution is a tested combination; read about it, then Build.  Custom build lets you choose everything yourself." "$cur" "$@" \
+            || { echo "glon-menuconfig: nothing saved"; exit 1; }
+        cur=$REPLY_
+        case $REPLY_ in
+        custom) custom_menu ;;
+        *) dist_page "$REPLY_" ;;
+        esac
+    done
+}
+
+# ---- DIST=NAME: the same presets and build, without screens -----------------------
+dist_noninteractive() {
+    d=$DIST
+    if [ ! -f "$DISTD/$d.dist" ]; then
+        echo "glon-menuconfig: unknown distribution '$d'; choose one of: $(dist_names | tr '\n' ' ')" >&2; exit 2
+    fi
+    title=$(dk "$d" TITLE)
+    if [ "$(dk "$d" STATE)" = not-integrated ]; then
+        echo "glon-menuconfig: $title is not yet integrated: it cannot be built from this menu yet (see config/help/dist-$d.txt)" >&2; exit 5
+    fi
+    presets=$(dk "$d" PRESETS)
+    if [ -n "$MODULE" ]; then
+        [ "$(echo $presets | wc -w)" -gt 1 ] || { echo "glon-menuconfig: $title has no modules to choose; MODULE= is only for: $(for x in $(dist_names); do [ "$(dk "$x" PRESETS | wc -w)" -gt 1 ] && printf '%s ' "$x"; done)" >&2; exit 2; }
+        pf=$(module_preset "$d" "$MODULE") || { echo "glon-menuconfig: unknown module '$MODULE' for $title; choose one of: $(for p in $presets; do printf '%s ' "${p#wasm-}"; done)" >&2; exit 2; }
+    else pf=$CFG/presets/$(echo $presets | cut -d' ' -f1).config; fi
+    echo "glon-menuconfig: $title -- $(p_meta "$pf" title)"
+    if ! preset_ready "$pf"; then
+        echo "glon-menuconfig: $title cannot be built on this computer:" >&2
+        ready_text | sed '1d' >&2
+        exit 5
+    fi
+    save_preset "$pf"; src=$?
+    [ $src = 0 ] || exit $src
+    if [ $DOBUILD = 1 ]; then build_now "$FILE" "$title" "$pf" && exit 0; exit 6; fi
+    echo "glon-menuconfig: not built (no BUILD=1); build it with: make CONFIG=$FILE config-check config-build"
+    exit 0
+}
+
+if [ -n "$DIST" ]; then dist_noninteractive; fi
+dist_menu

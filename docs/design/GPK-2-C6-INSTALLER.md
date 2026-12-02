@@ -1,6 +1,6 @@
 # GPK-2 C6 revision 3: an installer-style distribution selector (proposal, for review)
 
-Status: **proposal only; nothing implemented.** It follows hands-on testing
+Status: **approved and implemented** (with Glon Standard kept as files + HTTPS server, per review). It follows hands-on testing
 of the C6 usability revision (`a5da3a3f`, run 46824875584). That menu
 exposes engineering choices too early. The default experience becomes a
 short list of ready-made **Glon distributions** plus **Custom build**.

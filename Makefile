@@ -1130,15 +1130,19 @@ config-build:
 endif
 .PHONY: config-build
 
-# GPK-2 C6: the interactive configuration menu -- make menuconfig writes
-# glon.config (MENUCONFIG_FILE=...) for make CONFIG=glon.config config-check
-# config-build.  whiptail or dialog when available, else a plain numbered
+# GPK-2 C6: the configuration menu -- make menuconfig chooses a Glon
+# distribution (or Custom build), writes glon.config (MENUCONFIG_FILE=...) and
+# can build it (make CONFIG=glon.config config-check config-build).  whiptail or dialog when available, else a plain numbered
 # menu (MENUCONFIG_UI=plain|whiptail|dialog).  It reads the catalogue and
 # asks scripts/glon-config.sh for every verdict; it builds nothing.
 # Leaving without saving is not an error.
+# make menuconfig DIST=NAME [MODULE=M] [BUILD=1] [OVERWRITE=1] does the same
+# as choosing a distribution and Build, without screens (any failure is an
+# error); see scripts/glon-menuconfig.sh for the exit statuses.
 menuconfig:
-	@sh scripts/glon-menuconfig.sh --file '$(or $(MENUCONFIG_FILE),glon.config)' $(if $(MENUCONFIG_UI),--ui=$(MENUCONFIG_UI)) $(if $(MENUCONFIG_NO_HOST_CHECKS),--no-host-checks); \
-	  s=$$?; [ $$s -le 1 ] || exit $$s
+	@sh scripts/glon-menuconfig.sh --file '$(or $(MENUCONFIG_FILE),glon.config)' $(if $(MENUCONFIG_UI),--ui=$(MENUCONFIG_UI)) $(if $(MENUCONFIG_NO_HOST_CHECKS),--no-host-checks) \
+	  $(if $(DIST),--dist '$(DIST)') $(if $(MODULE),--module '$(MODULE)') $(if $(BUILD),--build='$(BUILD)') $(if $(OVERWRITE),--overwrite='$(OVERWRITE)'); \
+	  s=$$?; $(if $(DIST),[ $$s = 0 ],[ $$s -le 1 ]) || exit $$s
 .PHONY: menuconfig
 
 # GPK-2 C6: the menu's tests (tests/config/menu_test.sh): plain sessions,
