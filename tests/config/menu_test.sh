@@ -144,11 +144,13 @@ if [ "${GPK2_MENU_REAL_TUI:-0}" = 1 ]; then
     # Enter.  The terminal's own Down key (terminfo kcud1; ESC O B for xterm).
     dn=$(TERM=xterm tput kcud1 2>/dev/null || printf '\033OB')
     cr=$(printf '\r')
-    keys="$dn$dn$dn$dn$dn$dn$cr$dn$dn$dn$dn$dn$dn$dn$dn$dn$cr"
+    # one batch per screen, after it is up: whiptail/dialog drop keys typed
+    # before they start.  timeout: a lost key fails the check, never hangs.
+    k1="$dn$dn$dn$dn$dn$dn$cr"; k2="$dn$dn$dn$dn$dn$dn$dn$dn$dn$cr"
     for ui in whiptail dialog; do
         if ! command -v $ui >/dev/null 2>&1 || ! command -v script >/dev/null 2>&1; then bad "$ui or script not installed"; continue; fi
         sel=$ui; [ $ui = whiptail ] && sel=auto
-        { sleep 4; printf '%s' "$keys"; sleep 6; } | TERM=xterm script -q -e -c \
+        { sleep 4; printf '%s' "$k1"; sleep 8; printf '%s' "$k2"; sleep 8; } | TERM=xterm timeout 90 script -q -e -c \
             "sh scripts/glon-menuconfig.sh --ui=$sel --file $tmp/real-$ui.config --no-host-checks" /dev/null > "$tmp/real-$ui.out" 2>&1; rc=$?
         [ $rc = 0 ] && [ "$(kvv "$tmp/real-$ui.config" TARGET)" = native-cli ] && ok "real $ui (--ui=$sel): navigated to Save, glon.config written" \
             || bad "real $ui: exit $rc, $(tr -cd '[:print:]\n' < "$tmp/real-$ui.out" | tail -3 | tr '\n' ' ' | cut -c1-200)"
