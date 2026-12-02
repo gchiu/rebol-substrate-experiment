@@ -1107,6 +1107,7 @@ task-iter-cli-test:
 # samples (tests/config/check_tests.sh).  No compiler is needed.
 config-test:
 	sh tests/config/check_tests.sh
+	sh tests/config/help_test.sh
 .PHONY: config-test
 
 # GPK-2 C3: build what a configuration file describes (its target's goal:
