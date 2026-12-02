@@ -110,8 +110,12 @@ done
 
 if [ "${GPK2_MENU_REAL_TUI:-0}" = 1 ]; then
     echo "== 6b the real whiptail (auto-detected) and dialog on a pseudo-terminal"
-    # seven Down arrows from the default item (Target) to "Save", then Enter
-    keys=$(printf '\033[B\033[B\033[B\033[B\033[B\033[B\033[B\r')
+    # seven Down keys from the default item (Target) to "Save", then Enter.
+    # The Down key is the terminal's own (terminfo kcud1, ESC O B for xterm):
+    # dialog puts the terminal in application-cursor mode, where ESC [ B is
+    # read as a lone Escape (Cancel).
+    dn=$(TERM=xterm tput kcud1 2>/dev/null || printf '\033OB')
+    keys="$dn$dn$dn$dn$dn$dn$dn$(printf '\r')"
     for ui in whiptail dialog; do
         if ! command -v $ui >/dev/null 2>&1 || ! command -v script >/dev/null 2>&1; then bad "$ui or script not installed"; continue; fi
         sel=$ui; [ $ui = whiptail ] && sel=auto
