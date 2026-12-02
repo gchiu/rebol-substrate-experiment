@@ -534,8 +534,17 @@ GLON_TARGET_LIBS = $(GLON_LIBS) $(GLON_MODULE_LIBS)
 # CivetWeb is compiled separately with its own production flags, so the
 # default -O0 -g CFLAGS and warnings used for Glon do not slow down or clutter
 # the networking library.  TLS comes from the system OpenSSL 3.
+#
+# Reproducibility (GPK-2): civetweb.c embeds __DATE__ in its system-info
+# "build" string unless BUILD_DATE is defined, so an http glon built on
+# another UTC day had different bytes.  BUILD_DATE is the source commit's
+# committer date in UTC, in __DATE__'s own "Mmm dd yyyy" form: the only
+# change to the binary is that this stamp no longer follows the clock.  No
+# Glon word reads it (mg_get_system_info is not used by the host).  Override
+# with CIVETWEB_BUILD_DATE=...; outside a git checkout it is "unknown".
+CIVETWEB_BUILD_DATE := $(or $(shell TZ=UTC0 git log -1 --format=%cd --date=format-local:'%b %e %Y' 2>/dev/null),unknown)
 CIVETWEB_FLAGS = -std=c17 -O2 -w -pthread -DOPENSSL_API_3_0 -DNO_CGI -DNO_CACHING \
-		-DNO_SSL_DL -Ithird_party/civetweb $(OPENSSL_CFLAGS)
+		-DNO_SSL_DL -DBUILD_DATE='"$(CIVETWEB_BUILD_DATE)"' -Ithird_party/civetweb $(OPENSSL_CFLAGS)
 # (defined before the rule that lists it: prerequisites expand when read)
 CIVETWEB_STAMP = build/civetweb.flags
 CIVETWEB_BUILT = build/civetweb.built

@@ -52,3 +52,22 @@ never names a profile, and their relation is expressed only as predicates
 During development these run on one Ubuntu runner
 (`.github/workflows/gpk-2-linux.yml`, `scripts/ci/gpk2-linux.sh`). The
 five-platform matrix is for integration only.
+
+**Reproducibility and the CivetWeb build date.** The vendored
+`third_party/civetweb/civetweb.c` (unmodified) puts `__DATE__` in its
+system-info "build" string unless `BUILD_DATE` is defined, so a glon with the
+`http` capability used to have different bytes on each UTC day. The Makefile
+now passes `-DBUILD_DATE` = the source commit's committer date in UTC, in
+`__DATE__`'s own `Mmm dd yyyy` form, to every CivetWeb compile (direct
+`make glon MODULES=...http...` and `make CONFIG=...` alike). The intended
+binary change is limited to that stamp: a build without `http` (the default
+`make glon`) is byte-unchanged, and an `http` build is identical to the old
+one compiled on the commit's UTC date. No Glon word reads the stamp.
+`make config-date-test` checks it (see `tests/config/date_test.sh`).
+
+**Manifest limitations (C5).** In quick-suite CI runs, the WASM manifests
+record the budget as "not measured" and the WASM validation as "not run".
+The application libraries (`json`, `web`) count in the budget but are not
+hashed outputs, because `glon` does not stage them. `.glon-config` does not
+carry the configuration hash. Reproducibility is qualified only on Ubuntu
+24.04 (gcc 13.3, emcc 6.0.9).
