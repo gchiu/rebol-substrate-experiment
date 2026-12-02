@@ -1,0 +1,13 @@
+# tests/config/stdlib/smoke.txt -- one use of each staged library (L3): with
+# only its catalogue dependencies loaded, "s/print either COND [ok] [bad]"
+# must print ok.  NAME|COND
+strings-ext|= 98 s/at "abc" 1
+case|str-eq case [ [ 0 ] [ "a" ] [ 1 ] [ "b" ] ] "b"
+block|= 7 do [ b: reduce [ 1 2 ] block-set! b 0 7 block-at b 0 ]
+list|= 2 do [ l: list/new list/append l 5 list/append l 6 list/length l ]
+strings-text|str-eq "a|b" s/join s/split "a,b" 44 "|"
+numbers|= 9 n/max 4 9
+block-parse|parse [ a b ] [ a b ]
+json|str-eq "[1]" json/encode json/array reduce [ 1 none ]
+web|str-eq "a&lt;b" wp/escape-html "a<b"
+file-atomic|either sin? judge [ :io/temp-open ] [ 0 ] [ 1 ]

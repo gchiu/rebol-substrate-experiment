@@ -225,3 +225,25 @@ settle it.
 4. Should promotion start with L1 (catalogue only) and L2 (staging, plus
    manifest hashing), with L3's CLI acceptance on the runner before the
    profile is adopted?
+
+## 6. Recorded design question: explicit quiet library loading (later)
+
+L3 found that the `glon` command prints each source file's final value
+unless it is `none`. The module libraries end with `none`; the shop
+libraries end with a definition. Loading a shop library as a source
+therefore prints `#[func]`, which is noise in a script's output. The results
+are unaffected.
+
+**Decision (2026-12-02 review):** leave the printing unchanged for now. The
+shared shop sources and `glon.c` are not modified in the L1–L3 or
+validator-correction passes.
+
+**Later question:** how should `glon` load libraries explicitly and
+quietly? Candidates:
+- a library option (`--lib FILE`) whose final value is never printed;
+- loading the configuration's staged libraries at start, as `loop` is
+  loaded;
+- a library convention: a trailing `none`. This touches shared sources
+  used by the shop and WASM bundles and by the primer check.
+
+Each needs its own review.

@@ -35,8 +35,8 @@ strip() { grep -v '^#\[func\]$'; }
 nfunc=0
 count() { n=$(grep -c '^#\[func\]$' "$1"); nfunc=$((nfunc + n)); }
 # deps NAME: the libraries NAME needs, deepest first (catalogue REQUIRES_LIBS)
-deps() {
-    for r in $(kvv "config/libraries/$1.library" REQUIRES_LIBS); do deps "$r"; echo "$r"; done
+deps() {   # (the recursion runs in a subshell: sh functions share variables)
+    for r in $(kvv "config/libraries/$1.library" REQUIRES_LIBS); do ( deps "$r" ); echo "$r"; done
 }
 ordered_deps() { deps "$1" | awk '!s[$0]++'; }
 # the libraries glon loads by itself, per build
@@ -69,15 +69,38 @@ for cf in std-64k std-full; do
     done
     [ -z "$miss" ] && ok "$cf: the manifest records every staged library, identical to its source" || bad "$cf: staged libraries not recorded or different:$miss"
 
-    # each staged library on its own, with only what its catalogue entry requires
-    printf '[ s/print "loaded" ]\n' > "$tmp/loaded.glon"
+    # each staged library on its own, with only what its catalogue entry
+    # requires, and used (smoke.txt): loading alone only defines words
     for l in $libs; do
         case " $dl " in *" $l "*) continue ;; esac
+        cond=$(sed -n "s/^$l|//p" $D/smoke.txt)
+        [ -n "$cond" ] || { bad "$cf: no smoke use for $l in smoke.txt"; continue; }
+        printf '[ s/print either %s [ "ok" ] [ "bad" ] ]\n' "$cond" > "$tmp/use-$l.glon"
         args=; for r in $(ordered_deps "$l"); do case " $dl " in *" $r "*) ;; *) args="$args glon-lib/$r.glon" ;; esac; done
-        ./glon $args "glon-lib/$l.glon" "$tmp/loaded.glon" > "$tmp/one.out" 2>&1; rc=$?
+        ./glon $args "glon-lib/$l.glon" "$tmp/use-$l.glon" > "$tmp/one.out" 2>&1; rc=$?
         count "$tmp/one.out"; out=$(strip < "$tmp/one.out")
-        [ $rc = 0 ] && [ "$out" = loaded ] && ok "$cf: $l loads on its own (with:${args:- nothing more})" || bad "$cf: $l alone (with:$args): exit $rc: $(echo "$out" | head -3 | tr '\n' ' ')"
+        [ $rc = 0 ] && [ "$out" = ok ] && ok "$cf: $l works on its own (with:${args:- nothing more})" || bad "$cf: $l alone (with:$args): exit $rc: $(echo "$out" | head -3 | tr '\n' ' ')"
     done
+    # and the dependencies matter: strings-text without them does not work
+    case " $libs " in *" strings-text "*)
+        ./glon glon-lib/strings-text.glon "$tmp/use-strings-text.glon" > "$tmp/neg.out" 2>&1; rc=$?
+        count "$tmp/neg.out"
+        [ $rc != 0 ] || [ "$(strip < "$tmp/neg.out")" != ok ] && ok "$cf: strings-text without list (and its other dependencies) fails (exit $rc): the declared dependencies are needed" \
+          || bad "$cf: strings-text worked without its dependencies" ;;
+    esac
+
+    # the validator's estimates against config-check's measurement (the authority)
+    est=$(sh scripts/glon-config.sh check --config "$f" --no-host-checks --format=kv)
+    mres=; for r in loader:loader_used:LOADER globals:globals:GLOBALS symbols:symbols:SYMBOLS sites:sites:SITES; do
+        n=${r%%:*}; rest=${r#*:}; mk=${rest%%:*}; ek=${rest#*:}
+        mu=$(echo "$bl" | sed -n "s/.* $mk=\([0-9]*\)\/.*/\1/p"); eu=$(echo "$est" | sed -n "s/^EST_$ek=\([0-9]*\)\/.*/\1/p")
+        case $n in
+        loader|symbols) lim=$((mu / 50 + 64)); [ -n "$eu" ] && [ "$eu" -ge "$mu" ] && [ $((eu - mu)) -le $lim ] || mres="$mres $n(estimate $eu, measured $mu)" ;;
+        *) [ "$eu" = "$mu" ] || mres="$mres $n(estimate $eu, measured $mu)" ;;
+        esac
+        printf '    %-8s estimate %7s  measured %7s\n' "$n" "$eu" "$mu"
+    done
+    [ -z "$mres" ] && ok "$cf: estimates match the measurement (globals, sites exactly; loader, symbols at or just above it)" || bad "$cf: estimate vs measured:$mres"
 
     # the functions script, through ./glon
     if [ $cf = std-64k ]; then pre="glon-lib/strings-ext.glon"; else pre=; fi
