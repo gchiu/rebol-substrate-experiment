@@ -26,44 +26,54 @@ BDU=$(printf '%s' "$BD" | tr ' ' _)
 echo "pinned BUILD_DATE '$BD': commit $(git rev-parse --short=12 HEAD) at $(TZ=UTC0 git log -1 --format=%cd --date=format-local:'%Y-%m-%dT%H:%M:%SZ')"
 D1="GPK2_FAKE_DATE=Jan__1_2000 GPK2_FAKE_TIME=00:00:01"
 D2="GPK2_FAKE_DATE=Dec_31_2099 GPK2_FAKE_TIME=23:59:59"
-n=0
-# hb "ENV..." MAKEARGS...: relink glon (CC changes rebuild civetweb.o through
-# its stamp) and print the sha256 (first 16) of ./glon
+# hb ID "ENV..." MAKEARGS...: build glon and print the sha256 (first 16) of
+# ./glon, kept as $tmp/glon-ID.  With ENV the compiler is the wrapper, and
+# the ENV is part of the CC text: civetweb.o (the one separately compiled
+# object; its stamp holds CC and its flags) is recompiled for every case,
+# and glon.c is touched so every other source is recompiled with the link.
 hb() {
-    n=$((n + 1)); e=$1; shift
+    id=$1; e=$2; shift 2
     touch glon.c
-    if env $e make --no-print-directory glon "$@" > "$tmp/$n.log" 2>&1; then
-        cp glon "$tmp/glon-$n"; sha256sum glon | cut -c1-16
-    else echo "failed-$n"; echo "  (build $n failed, $tmp/$n.log:)" >&2; tail -5 "$tmp/$n.log" >&2; fi
+    if [ -n "$e" ]; then set -- CC="env $e sh tests/config/date-cc.sh" "$@"; fi
+    if make --no-print-directory glon "$@" > "$tmp/$id.log" 2>&1; then
+        cp glon "$tmp/glon-$id"; sha256sum glon | cut -c1-16
+    else echo "failed-$id"; echo "  (build $id failed, $tmp/$id.log:)" >&2; tail -5 "$tmp/$id.log" >&2; fi
+}
+rebuilt() {  # rebuilt ID: the build compiled civetweb.c (for the cases that need it)
+    grep -q 'civetweb\.c' "$tmp/$1.log"
 }
 
-check() {  # check LABEL MAKEARGS...
-    lab=$1; shift
+check() {  # check TAG LABEL MAKEARGS...
+    tag=$1; lab=$2; shift 2
     echo "== $lab"
-    a=$(hb "" "$@"); ai=$n
-    if grep -a -q -F "$BD" "$tmp/glon-$ai" 2>/dev/null; then ok "$lab: glon $a carries BUILD_DATE '$BD'"
+    a=$(hb "$tag-normal" "" "$@")
+    if grep -a -q -F "$BD" "$tmp/glon-$tag-normal" 2>/dev/null; then ok "$lab: glon $a carries BUILD_DATE '$BD'"
     else bad "$lab: glon $a does not carry '$BD'"; fi
-    b=$(hb "$D1" CC="$W" "$@"); c=$(hb "$D2" CC="$W" "$@")
+    b=$(hb "$tag-2000" "$D1" "$@"); c=$(hb "$tag-2099" "$D2" "$@")
+    rebuilt "$tag-2000" && rebuilt "$tag-2099" || bad "$lab: civetweb.c was not recompiled for each forced date"
     [ "$a" = "$b" ] && [ "$a" = "$c" ] && ok "$lab: same bytes built 'on' 2000-01-01 and 2099-12-31 ($a)" \
         || bad "$lab: bytes follow the build date: normal $a, 2000 $b, 2099 $c"
-    o=$(hb "GPK2_DROP_BUILD_DATE=1 GPK2_FAKE_DATE=$BDU" CC="$W" "$@")
+    o=$(hb "$tag-unpinned" "GPK2_DROP_BUILD_DATE=1 GPK2_FAKE_DATE=$BDU" "$@")
+    rebuilt "$tag-unpinned" || bad "$lab: civetweb.c was not recompiled for the unpinned build"
     [ "$a" = "$o" ] && ok "$lab: the build before the pin, on the commit's UTC date, is identical ($o): only the stamp changed" \
         || bad "$lab: unpinned build on '$BD' gives $o, pinned $a"
 }
 
-check "direct: make glon MODULES=file,http MEM_PROFILE=constrained" MODULES=file,http MEM_PROFILE=constrained
-check "CONFIG: make CONFIG=config/samples/worlds-base.config glon" CONFIG=config/samples/worlds-base.config
+check direct "direct: make glon MODULES=file,http MEM_PROFILE=constrained" MODULES=file,http MEM_PROFILE=constrained
+check config "CONFIG: make CONFIG=config/samples/worlds-base.config glon" CONFIG=config/samples/worlds-base.config
 
 echo "== control: without the pin the date shows"
-e=$(hb "GPK2_DROP_BUILD_DATE=1 $D1" CC="$W" MODULES=file,http MEM_PROFILE=constrained)
-f=$(hb "GPK2_DROP_BUILD_DATE=1 $D2" CC="$W" MODULES=file,http MEM_PROFILE=constrained)
+e=$(hb ctl-2000 "GPK2_DROP_BUILD_DATE=1 $D1" MODULES=file,http MEM_PROFILE=constrained)
+f=$(hb ctl-2099 "GPK2_DROP_BUILD_DATE=1 $D2" MODULES=file,http MEM_PROFILE=constrained)
+rebuilt ctl-2000 && rebuilt ctl-2099 || bad "control: civetweb.c was not recompiled"
 [ "$e" != "$f" ] && ok "unpinned http glon differs between 2000-01-01 ($e) and 2099-12-31 ($f): the check detects __DATE__" \
     || bad "control: unpinned builds are identical ($e): the wrapper does not reach __DATE__"
+grep -a -q -F 'Jan  1 2000' "$tmp/glon-ctl-2000" && ok "control: the unpinned glon carries the forced date 'Jan  1 2000'" || bad "control: forced date not found in the binary"
 
 echo "== default build (no http)"
-a=$(hb ""); b=$(hb "$D1" CC="$W"); c=$(hb "$D2" CC="$W")
+a=$(hb def-normal ""); b=$(hb def-2000 "$D1"); c=$(hb def-2099 "$D2")
 [ "$a" = "$b" ] && [ "$a" = "$c" ] && ok "make glon (default) is date-independent ($a)" || bad "default: $a / $b / $c"
 
-hb "" > /dev/null   # leave a normal default build
+hb final "" > /dev/null   # leave a normal default build
 echo "GLON_CONFIG_DATE $( [ $fail = 0 ] && echo PASS || echo FAIL ) ($pass ok, $fail failed)"
 [ $fail = 0 ]
