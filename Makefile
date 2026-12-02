@@ -1140,6 +1140,14 @@ menuconfig:
 	  s=$$?; [ $$s -le 1 ] || exit $$s
 .PHONY: menuconfig
 
+# GPK-2 C6: the menu's tests (tests/config/menu_test.sh): plain sessions,
+# invalid and missing-dependency display, whiptail/dialog stubs, make
+# menuconfig.  On the runner GPK2_MENU_BUILD=1 also builds a saved file and
+# GPK2_MENU_REAL_TUI=1 drives the real whiptail and dialog.
+menuconfig-test:
+	sh tests/config/menu_test.sh
+.PHONY: menuconfig-test
+
 # GPK-2 C4: the authoritative budget of a configuration -- make CONFIG=FILE
 # config-check builds tests/config/budget_probe.c with the configuration's
 # memory profile (as glon is built) and loads the configuration's library
