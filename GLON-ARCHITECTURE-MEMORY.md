@@ -1401,6 +1401,144 @@ independently, and resume correctly when the replies arrive in reverse order.
 **Priority:** parked until an application requires independently scheduled
 asynchronous operations.
 
+### Task stack-exhaustion recovery (2026-12-02) — [DECISION: no runtime change]
+
+**[FINDING]** A cooperative M1 task that exhausts its data or return stack is
+already terminated safely by the existing judge landing; no trampoline or
+reserved headroom is needed.
+
+- The stack guard converts a task exhaustion into
+  `SIN! [machine stack-exhausted <reason>]` (reason 3 = data stack, 5 = return
+  stack). `RAISE-UNWIND` restores `SP`, `RP`, context, block and frame pointers
+  to the nearest judge frame **before** the SIN is allocated and delivered, so
+  no Glon expression runs on the exhausted stack. The task module always
+  installs an outermost `judge` (`task-run`), and `http/task-run` installs an
+  inner one; the HTTP owner answers 500, releases the request and the
+  scheduler continues.
+- **The M7/M8 claim that post-SIN introspection fail-stops was a test defect.**
+  `tests/glon-worlds-m7/depth-introspect.glon` used `mold`, which is not a Glon
+  word. The same word-lookup fail-stop occurs in a shallow (non-exhausted)
+  task. Replacing it with real vocabulary shows 20 repeated exhaustions,
+  1,000 iterations of work after the catch, an ordinary `SIN!`, and a second
+  task all completing normally.
+- **[MEASURED]** HTTP acceptance (server-https, task mode, 3 slots):
+  300 sequential `/deep` exhaustions (0 bad; p50 6.5 ms, p95 77.3 ms; RSS
+  17.4 -> 20.1 MiB), and 120 mixed concurrent requests (40 exhausting, 40
+  normal, 40 SQLite) with 0 errors. First response is kept (`/partial` -> 200),
+  two exhaustions in one request recover (`/twice` -> 200), 5 client aborts
+  leave the worker serving (`write_failures=5`), and the report line closes at
+  `requests=completed`, `errors=0`, `rejected=0`.
+- Capacity is unchanged from M9: full W5.7 load `globals=486/512`,
+  `sites=981/1024`, `code_free=1312`, `loader=99953`, `rs_peak=770`; preview
+  binary 699,024 B `64b8e697…`, media binary 631,608 B `f589886a…`. Task memory
+  is unchanged: 3 x 3,400 cells, 400-cell data stack (guard 64) and 3,000-cell
+  return stack (guard 112).
+
+**[DECISION]** Do **not** add a task-level stack-exhausted trampoline, and do
+not enlarge the stack guards. The judge landing already restores both stacks;
+a trampoline that skips user judges would change `judge` semantics (a stack
+SIN could no longer be caught) and would require a new host/task response
+contract without any additional safety. Several shallow post-catch
+expressions, loops and allocations were verified on the restored stack.
+
+**Known boundary:** main-world exhaustion remains the documented fatal
+fail-stop. Service callbacks (for example a SQLite `sqlite/reply` success
+closure) run on the main stack, not on the requesting task's stack; an
+unbounded recursion inside such a callback is therefore a main-world fail-stop
+(verified). Containing that would require callback/task affinity, a separate
+design, and is not part of task recovery. (Internal engineering note `k2-m10-stack`; not part of this repository.)
+
+### W5.7 JSON list limits in main-world callbacks (2026-12-02) — [IMPLEMENTED, LOCAL]
+
+**[FINDING]** The M11 read-only audit found four W5.7 routes whose SQLite
+callbacks build or decode JSON arrays in the main world without a judge:
+groups (`gw/groups-loop`), group members (`gw/members-loop`), admin users
+(`gw/admin-users-list`) and invitations (`gw/invites-list`). With
+`json/max-items = 32`, the 33rd item raised `SIN! [json too-many-items 32]`
+and halted the process. The SQL limits (50/200) also exceeded the JSON limit.
+
+**[FIX, application-level]** Keep `json/max-items = 32`. Each route now returns
+a conventional bounded page of at most 32 rows, ordered by the existing query
+order:
+
+- `offset` query parameter, page-aligned to a multiple of 32; `offset=0` is the
+  first page, `offset=32` the second, and so on;
+- the SQL reads at most 33 rows (`LIMIT 33 OFFSET ?`) so the 33rd row is an
+  overflow marker, never encoded;
+- every page is HTTP 200 and includes a small `has_more` boolean; a page with
+  32 rows and more records sets `has_more: true`, and no 413 is used merely
+  because another page exists;
+- `judge` protects every callback `json/decode`/`json/encode`, so a residual
+  JSON error becomes a controlled 500 instead of a machine halt;
+- empty decoded arrays (`[]` -> `none`) are normalised to `json/array none`, so
+  empty user/invitation pages return `[]` rather than raising a type error.
+
+Measured with the full W5.7 app (`server-https`): `globals=486/512`,
+`sites=993/1024` (+12 sites from M10), `code_free=1312` (unchanged),
+`loader=102,033` (+2,080), `rs_peak=770`. The M11A coverage run seeds 0, 1, 32,
+33 and 64 distinct records for each route, checks `offset=0/32/64`, and peaks
+at **41,180 KiB RSS**; the union of pages covers every record with no duplicates
+and no omissions. C sources are unchanged, so the preview/media binaries
+remain `64b8e697...` / `f589886a...`.
+
+**Decision:** conventional 32-row pages plus `has_more` are the smallest fix
+that preserves both the generic JSON capacity and access to all records; do not
+raise `json/max-items`, change stack limits, or redesign callback/task affinity
+for this finding. The web UI does not yet consume `has_more`; it renders the
+first page, and a UI paging follow-up would be presentation-only.
+(Internal engineering note `k2-m11a-list-limits`; not part of this repository.)
+
+### W5.7 UI pagination (2026-12-02) — [IMPLEMENTED, LOCAL]
+
+**[IMPLEMENTED]** The M11B UI consumes the M11A 32-row pages for all four
+lists: groups, group members, registered users and invitations. Because
+`index.html` is compared byte-for-byte with the deployed PWA shell copy, the
+pagination lives in the shared `app-admin.js` asset (loaded by both shells):
+it redefines `loadGroups`/`loadMembers` and adds offset-aware pagers to the
+existing DOM lists.
+
+Each list has Previous/Next controls. Previous is disabled at `offset=0`; Next
+is disabled when `has_more` is false. Page changes request only the displayed
+page, and the existing `offset` and `has_more` fields are used. The admin user
+search is preserved and resets to page 0; selected groups are preserved while
+paging the group panel; admin entries remain behind the existing admin panel
+and server-side permissions. Empty pages show the existing empty text; API
+errors show the existing `adminHint`/status message without throwing.
+
+**Verified** by `tests/glon-worlds-m11b/ui_pagination.js`
+(`make w57-m11b-test`, 138 checks): 0/1/32/33/64 records for each list,
+forward/back, offset=32/64 requests, selected-group preservation, user search,
+error display and pager recovery. W5.7 UI/registration/invitations/compat,
+M11A and M10 suites pass.
+
+`index.html` is unchanged (65,424 B, identical to the PWA shell copy);
+`app-admin.js` grows 12,934 -> 19,853 B and `app.css` 15,892 -> 15,954 B.
+No Glon capacity change: globals 486/512, sites 993/1024, `code_free=1312`,
+loader 102,033, `rs_peak=770`. C binaries unchanged.
+(Internal engineering note `k2-m11b-ui`; not part of this repository.)
+
+### M12 release-candidate assessment (2026-12-02) — [ASSESSMENT]
+
+Clean checkout `1146d55` passes the 35-step native CI suite and the K2/W5.7
+application suites (M1-M11B, registration/invitations/UI/cache/phase B/schema/
+storage/PWA). Two test-facing corrections were required: G3A builds now include
+`loop` because K2 `web.glon` uses `loop/while` (the K3 recursive web module did
+not), and the JSON J2 F5 depth guard moves from 16 to 32 cells for the accepted
+M9 scalar fast path (136 measured vs the old 128; no per-string recursion).
+
+Representative 1,000-request mixed endurance: sequential 7.4 req/s, p50
+102.3 ms, peak RSS 38,292 KiB; four-worker 8.4 req/s, p50 421.7 ms, peak
+40,408 KiB; zero errors, DB integrity and no orphan. M7 baseline was 6.4/6.9
+req/s. Full-app capacity remains 486/512 globals, **993/1024 sites (31 free)**,
+1,312 free code cells, 102,033 loader and `rs_peak=770`.
+
+**Verdict: CONDITIONAL** for public release. The application is suitable for a
+controlled local/pilot RC. Material blockers are real-browser/PWA verification
+(the available UI evidence is Node DOM-harness/static), K3 client compatibility
+with the paginated list API and the un-updated K3 PWA `app-admin.js` deployment
+copy, and the still-missing 10k restore/100k endurance and remaining 31-site
+headroom review. (Internal engineering note `k2-m12-rc`; not part of this repository.)
+
 ## 10. Before changing the runtime
 
 1. Read this document and the authoritative sources it cites for the area you

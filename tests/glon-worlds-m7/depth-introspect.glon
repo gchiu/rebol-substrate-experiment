@@ -1,0 +1,16 @@
+;; M7/M10: post-SIN work on a recovered task stack.  The original M7 variant
+;; used `mold`, which is not a Glon word in this vocabulary; the resulting word
+;; lookup fail-stops in a shallow task too, so it never tested stack recovery.
+;; M10 replaced it with real vocabulary and also repeats the exhaustion to show
+;; that the judge landing restores both stacks each time.
+[
+deep: func [n] [ either <= n 0 [ 0 ] [ + 1 deep - n 1 ] ]
+t: spawn [
+    r: judge [ deep 100000 ]
+    either = sin-id r 'stack-exhausted [ s/print "ID=stack-exhausted" ] [ s/print "ID=other" ]
+    s/print s/+ "ARG=" s/from-int sin-arg r
+    r2: judge [ deep 100000 ]
+    either = sin-id r2 'stack-exhausted [ s/print "ID2=stack-exhausted" ] [ s/print "ID2=other" ]
+    s/print "RECOVERED"
+]
+]

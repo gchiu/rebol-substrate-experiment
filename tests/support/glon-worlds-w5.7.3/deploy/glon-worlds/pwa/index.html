@@ -1,0 +1,1997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Glon Worlds</title>
+<meta name="theme-color" content="#10161d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Glon">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>Glon Worlds</h1>
+  <span id="group">general</span>
+  <span id="group-archived" hidden>archived</span>
+  <span id="user"></span>
+  <button id="logout" type="button" hidden>Log out</button>
+</header>
+<div id="status" aria-live="polite">Checking session…</div>
+<section id="auth" hidden>
+  <form id="login" class="auth-form">
+    <h2>Sign in</h2>
+    <label>Username<input id="login-username" autocomplete="username" maxlength="64" required></label>
+    <label>Password<input id="login-password" type="password" autocomplete="current-password" maxlength="1024" required></label>
+    <button type="submit" id="login-button">Log in</button>
+  </form>
+  <form id="register" class="auth-form">
+    <h2>Register</h2>
+    <label>Username<input id="reg-username" autocomplete="username" maxlength="64" required></label>
+    <label>Display name<input id="reg-display" maxlength="64"></label>
+    <label>Invitation code<input id="reg-invite" autocomplete="off" maxlength="128" required></label>
+    <label>Password<input id="reg-password" type="password" autocomplete="new-password" maxlength="1024" required></label>
+    <button type="submit" id="register-button">Create account</button>
+  </form>
+</section>
+<div id="chat" hidden>
+<div class="workspace">
+<aside id="groups-panel" aria-label="Groups">
+  <div class="groups-head">
+    <h2>Groups</h2>
+    <button id="group-new" type="button" hidden>New</button>
+  </div>
+  <div id="group-list" role="list"></div>
+  <button id="group-manage" type="button" hidden>Manage current group</button>
+</aside>
+<section class="chat-main">
+<div class="toolbar">
+  <button id="older" type="button" disabled>Load older</button>
+  <button id="refresh" type="button">Refresh</button>
+</div>
+<main>
+  <div id="messages" role="log" aria-live="polite"></div>
+</main>
+<div id="reply-banner" class="reply-banner" hidden>
+  <span id="reply-banner-text" class="reply-banner-text"></span>
+  <button id="reply-cancel" class="reply-cancel" type="button">Cancel</button>
+</div>
+<form id="send">
+  <label class="attach">Image
+    <input type="file" id="image" accept="image/png,image/jpeg,image/gif,image/webp">
+  </label>
+  <textarea id="text" rows="1" maxlength="1024" placeholder="Write a message…" aria-label="Message"></textarea>
+  <button type="submit" id="send-button">Send</button>
+</form>
+</section>
+</div>
+<div id="admin-panel" hidden>
+  <div class="admin-card" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="admin-head">
+      <h2 id="admin-title">Group administration</h2>
+      <button id="admin-close" type="button">Close</button>
+    </div>
+    <p id="admin-hint" hidden></p>
+    <form id="create-group-form">
+      <h3>Create group</h3>
+      <label>Name<input id="new-group-name" maxlength="64" required></label>
+      <label>Slug<input id="new-group-slug" maxlength="32" pattern="[a-z0-9-]+" required></label>
+      <label>Description<textarea id="new-group-desc" rows="2" maxlength="200"></textarea></label>
+      <button type="submit" id="create-group-button">Create group</button>
+    </form>
+    <div id="members-section">
+      <h3>Members of <span id="admin-group-name">general</span></h3>
+      <div id="member-list" class="member-list"></div>
+      <form id="add-member-form">
+        <label>Username<input id="member-username" maxlength="64" autocomplete="off"></label>
+        <button type="submit" id="add-member-button">Add member</button>
+      </form>
+      <div class="admin-actions">
+        <button id="archive-group" type="button">Archive group</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+"use strict";
+const DEFAULT_GROUP = "general";
+const PAGE = 9;                 /* W2 server maximum page size */
+const POLL_MS = 2000;
+const MAX_BACKOFF_MS = 30000;
+let byId = new Map();
+let groups = [];
+let groupsCanCreate = false;
+let currentGroup = DEFAULT_GROUP;
+let currentGroupInfo = null;
+let viewEpoch = 0;
+let pendingNotice = null;
+const groupStates = new Map();
+let renderedDay = null;
+let busy = false;
+let pollTimer = null;
+let pollInFlight = false;
+let pollFailures = 0;
+let pollHadError = false;
+let currentUser = null;
+let csrfToken = null;
+let authBusy = false;
+let hasOlder = false;
+
+const statusEl = document.getElementById("status");
+const messagesEl = document.getElementById("messages");
+const olderEl = document.getElementById("older");
+const refreshEl = document.getElementById("refresh");
+const formEl = document.getElementById("send");
+const textEl = document.getElementById("text");
+const sendEl = document.getElementById("send-button");
+const imageEl = document.getElementById("image");
+const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = new Set([
+  "image/png", "image/jpeg", "image/gif", "image/webp"
+]);
+const authEl = document.getElementById("auth");
+const chatEl = document.getElementById("chat");
+const userEl = document.getElementById("user");
+const logoutEl = document.getElementById("logout");
+const loginEl = document.getElementById("login");
+const loginUserEl = document.getElementById("login-username");
+const loginPassEl = document.getElementById("login-password");
+const loginBtn = document.getElementById("login-button");
+const registerEl = document.getElementById("register");
+const regUserEl = document.getElementById("reg-username");
+const regDisplayEl = document.getElementById("reg-display");
+const regInviteEl = document.getElementById("reg-invite");
+const regInviteParam = typeof location !== "undefined" && location.search
+  ? new URLSearchParams(location.search).get("invite") : null;
+if (regInviteParam) regInviteEl.value = regInviteParam;
+const regPassEl = document.getElementById("reg-password");
+const regBtn = document.getElementById("register-button");
+const replyBannerEl = document.getElementById("reply-banner");
+const replyBannerTextEl = document.getElementById("reply-banner-text");
+const replyCancelEl = document.getElementById("reply-cancel");
+const groupEl = document.getElementById("group");
+const groupArchivedEl = document.getElementById("group-archived");
+const groupListEl = document.getElementById("group-list");
+const groupNewEl = document.getElementById("group-new");
+const groupManageEl = document.getElementById("group-manage");
+const adminPanelEl = document.getElementById("admin-panel");
+const adminCloseEl = document.getElementById("admin-close");
+const adminHintEl = document.getElementById("admin-hint");
+const createGroupFormEl = document.getElementById("create-group-form");
+const createGroupBtn = document.getElementById("create-group-button");
+const newGroupNameEl = document.getElementById("new-group-name");
+const newGroupSlugEl = document.getElementById("new-group-slug");
+const newGroupDescEl = document.getElementById("new-group-desc");
+const membersSectionEl = document.getElementById("members-section");
+const adminGroupNameEl = document.getElementById("admin-group-name");
+const memberListEl = document.getElementById("member-list");
+const addMemberFormEl = document.getElementById("add-member-form");
+const addMemberBtn = document.getElementById("add-member-button");
+const memberUsernameEl = document.getElementById("member-username");
+const archiveGroupEl = document.getElementById("archive-group");
+let replyTarget = null;
+
+function status(message, kind) {
+  statusEl.textContent = message;
+  if (kind) statusEl.dataset.kind = kind; else delete statusEl.dataset.kind;
+}
+
+function sorted() {
+  return Array.from(byId.values()).sort((a, b) => a.id - b.id);
+}
+
+function addMessages(messages) {
+  let added = 0;
+  for (const m of messages) {
+    if (m && Number.isInteger(m.id) && !byId.has(m.id)) {
+      byId.set(m.id, m);
+      added++;
+    }
+  }
+  return added;
+}
+
+function blankView() {
+  return { byId: new Map(), hasOlder: false, replyTarget: null,
+           renderedDay: null, loaded: false };
+}
+
+function viewFor(slug) {
+  if (!groupStates.has(slug)) groupStates.set(slug, blankView());
+  return groupStates.get(slug);
+}
+
+function saveView() {
+  const v = viewFor(currentGroup);
+  v.byId = byId;
+  v.hasOlder = hasOlder;
+  v.replyTarget = replyTarget;
+  v.renderedDay = renderedDay;
+}
+
+function loadView(slug) {
+  const v = viewFor(slug);
+  byId = v.byId;
+  hasOlder = v.hasOlder;
+  replyTarget = v.replyTarget;
+  renderedDay = v.renderedDay;
+}
+
+function groupBySlug(slug) {
+  for (const g of groups) if (g.slug === slug) return g;
+  return null;
+}
+
+function isAdmin() {
+  return !!(currentUser && currentUser.role === "admin") || groupsCanCreate;
+}
+
+function isReadOnly() {
+  return !currentGroupInfo || currentGroupInfo.archived === true ||
+         currentGroupInfo.role === "none";
+}
+
+function groupName(g) {
+  return String((g && (g.name || g.slug)) || "");
+}
+
+function renderGroups() {
+  groupListEl.replaceChildren();
+  for (const g of groups) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "group-item";
+    btn.dataset.slug = String(g.slug);
+    btn.setAttribute("role", "listitem");
+    if (g.slug === currentGroup) btn.setAttribute("aria-current", "true");
+    const name = document.createElement("span");
+    name.className = "group-name";
+    name.textContent = groupName(g);
+    const meta = document.createElement("span");
+    meta.className = "group-meta";
+    const slug = document.createElement("span");
+    slug.textContent = "#" + String(g.slug);
+    meta.append(slug);
+    if (g.archived) {
+      const archived = document.createElement("span");
+      archived.className = "group-badge";
+      archived.textContent = "archived";
+      meta.append(archived);
+    }
+    if (g.role === "admin" || g.role === "member") {
+      const role = document.createElement("span");
+      role.textContent = g.role;
+      meta.append(role);
+    } else if (isAdmin()) {
+      const role = document.createElement("span");
+      role.textContent = "not a member";
+      meta.append(role);
+    }
+    btn.append(name, meta);
+    btn.addEventListener("click", function () { selectGroup(g.slug); });
+    groupListEl.append(btn);
+  }
+  groupNewEl.hidden = !isAdmin();
+  groupManageEl.hidden = !isAdmin();
+  groupManageEl.disabled = !currentGroupInfo;
+}
+
+function renderGroupChrome() {
+  const g = currentGroupInfo;
+  groupEl.textContent = g ? groupName(g) : DEFAULT_GROUP;
+  const archived = !!(g && g.archived);
+  groupArchivedEl.hidden = !archived;
+  textEl.placeholder = archived ? "Archived group — read-only"
+    : (!g || g.role === "none") ? "Join this group to post"
+    : "Write a message…";
+  textEl.disabled = isReadOnly() || busy;
+  imageEl.disabled = isReadOnly() || busy;
+  sendEl.disabled = isReadOnly() || busy;
+}
+
+function renderReplyBanner() {
+  if (!replyTarget) {
+    replyBannerEl.hidden = true;
+    replyBannerTextEl.replaceChildren();
+    return;
+  }
+  replyBannerTextEl.replaceChildren();
+  const strong = document.createElement("strong");
+  strong.textContent = String(replyTarget.author || "unknown");
+  replyBannerTextEl.append(strong,
+    document.createTextNode(" " + String(replyTarget.text || "")));
+  replyBannerEl.hidden = false;
+}
+
+async function readJson(res) {
+  if (!res.ok) throw await parseError(res);
+  return res.json();
+}
+
+async function loadGroups() {
+  const res = await fetch("/api/groups", {
+    cache: "no-store", headers: { Accept: "application/json" }
+  });
+  const data = await readJson(res);
+  if (!data || !Array.isArray(data.groups)) throw new Error("Malformed group list.");
+  groups = data.groups.filter(g => g && typeof g.slug === "string");
+  groupsCanCreate = data.can_create === true;
+  if (!groupBySlug(currentGroup)) {
+    currentGroup = groupBySlug(DEFAULT_GROUP) ? DEFAULT_GROUP
+      : (groups.length ? groups[0].slug : DEFAULT_GROUP);
+  }
+  currentGroupInfo = groupBySlug(currentGroup);
+  renderGroups();
+  renderGroupChrome();
+}
+
+async function selectGroup(slug, options) {
+  const opts = options || {};
+  const g = groupBySlug(slug);
+  if (!g) return;
+  if (slug === currentGroup && !opts.force) {
+    renderGroupChrome();
+    return;
+  }
+  saveView();
+  currentGroup = slug;
+  currentGroupInfo = g;
+  viewEpoch++;
+  loadView(slug);
+  textEl.value = "";
+  imageEl.value = "";
+  clearAdmin();
+  renderGroups();
+  renderGroupChrome();
+  setBusy(false);
+  renderReplyBanner();
+  render({ bottom: true });
+  const epoch = viewEpoch;
+  try {
+    if (!viewFor(slug).loaded) await initial();
+    else await refresh(epoch);
+  } catch (_) { /* initial/refresh already report */ }
+  if (epoch === viewEpoch) {
+    if (pendingNotice) {
+      status(pendingNotice, "error");
+      pendingNotice = null;
+    }
+    resetPolling();
+  }
+}
+
+function clearAdmin() {
+  adminPanelEl.hidden = true;
+  adminHintEl.hidden = true;
+}
+
+async function openAdmin() {
+  if (!isAdmin() || !currentGroupInfo) return;
+  adminPanelEl.hidden = false;
+  newGroupNameEl.value = "";
+  newGroupSlugEl.value = "";
+  newGroupDescEl.value = "";
+  adminGroupNameEl.textContent = groupName(currentGroupInfo);
+  addMemberFormEl.hidden = currentGroup === DEFAULT_GROUP;
+  archiveGroupEl.hidden = currentGroup === DEFAULT_GROUP || currentGroupInfo.archived;
+  await loadMembers();
+  if (typeof loadAdminUsers === "function") await loadAdminUsers();
+  if (typeof loadInvites === "function") await loadInvites();
+  newGroupNameEl.focus();
+}
+
+async function loadMembers() {
+  memberListEl.replaceChildren();
+  try {
+    const res = await fetch("/api/groups?members=" + encodeURIComponent(currentGroup), {
+      cache: "no-store", headers: { Accept: "application/json" }
+    });
+    const data = await readJson(res);
+    const members = Array.isArray(data.members) ? data.members : [];
+    if (!members.length) {
+      const p = document.createElement("p");
+      p.textContent = currentGroup === DEFAULT_GROUP
+        ? "No explicit member rows." : "No members.";
+      memberListEl.append(p);
+      return;
+    }
+    for (const m of members) {
+      const row = document.createElement("div");
+      row.className = "member-row";
+      const name = document.createElement("span");
+      name.className = "member-name";
+      name.textContent = String(m.display_name || m.username || m.user_id);
+      const role = document.createElement("span");
+      role.className = "member-role";
+      role.textContent = String(m.role || "member");
+      row.append(name, role);
+      if (currentGroup !== DEFAULT_GROUP) {
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", function () {
+          removeMember(String(m.username || ""));
+        });
+        row.append(remove);
+      }
+      memberListEl.append(row);
+    }
+  } catch (e) {
+    adminHintEl.hidden = false;
+    adminHintEl.textContent = "Members unavailable: " + String(e.message || e);
+  }
+}
+
+async function groupPost(payload) {
+  const res = await fetch("/api/groups", {
+    method: "POST",
+    cache: "no-store",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "X-CSRF-Token": String(csrfToken || "")
+    },
+    body: JSON.stringify(Object.assign({ csrf: csrfToken }, payload))
+  });
+  return readJson(res);
+}
+
+async function createGroup() {
+  const name = newGroupNameEl.value.trim();
+  const slug = newGroupSlugEl.value.trim().toLowerCase();
+  const description = newGroupDescEl.value.trim();
+  if (!name) { adminHintEl.hidden = false; adminHintEl.textContent = "Name is required."; return; }
+  if (!/^[a-z0-9-]{1,32}$/.test(slug)) {
+    adminHintEl.hidden = false;
+    adminHintEl.textContent = "Slug must be 1–32 characters: a-z, 0-9 or -.";
+    return;
+  }
+  createGroupBtn.disabled = true;
+  adminHintEl.hidden = false;
+  adminHintEl.textContent = "Creating group…";
+  try {
+    await groupPost({ action: "create", slug, name, description });
+    await loadGroups();
+    clearAdmin();
+    await selectGroup(slug, { force: true });
+    status("Group created.", "success");
+  } catch (e) {
+    adminHintEl.textContent = String(e.message || e);
+  } finally {
+    createGroupBtn.disabled = false;
+  }
+}
+
+async function removeMember(username) {
+  if (!username || !isAdmin()) return;
+  adminHintEl.hidden = false;
+  adminHintEl.textContent = "Removing " + username + "…";
+  try {
+    await groupPost({ action: "remove", group: currentGroup, username });
+    adminHintEl.textContent = "Member removed.";
+    await loadMembers();
+  } catch (e) {
+    adminHintEl.textContent = String(e.message || e);
+  }
+}
+
+async function archiveCurrent() {
+  if (!isAdmin() || currentGroup === DEFAULT_GROUP) return;
+  if (!window.confirm("Archive “" + groupName(currentGroupInfo) +
+                      "”? It becomes read-only for members.")) return;
+  archiveGroupEl.disabled = true;
+  adminHintEl.hidden = false;
+  adminHintEl.textContent = "Archiving…";
+  try {
+    await groupPost({ action: "archive", slug: currentGroup });
+    await loadGroups();
+    currentGroupInfo = groupBySlug(currentGroup);
+    renderGroups();
+    renderGroupChrome();
+    adminHintEl.textContent = "Group archived. It is now read-only.";
+    await selectGroup(currentGroup, { force: true });
+  } catch (e) {
+    adminHintEl.textContent = String(e.message || e);
+  } finally {
+    archiveGroupEl.disabled = false;
+  }
+}
+
+function clearReply() {
+  replyTarget = null;
+  viewFor(currentGroup).replyTarget = null;
+  renderReplyBanner();
+}
+
+function replyExcerpt(m) {
+  const text = String(m.text ?? "").replace(/\s+/g, " ").trim();
+  if (text) return text.length > 120 ? text.slice(0, 120) + "…" : text;
+  if (m.image) return "[image]";
+  if (m.preview) return "[link preview]";
+  return "[message]";
+}
+
+function setReply(m) {
+  if (!m || !Number.isInteger(m.id) || isReadOnly()) return;
+  replyTarget = { id: m.id, author: String(m.author ?? "unknown"),
+                  text: replyExcerpt(m) };
+  viewFor(currentGroup).replyTarget = replyTarget;
+  renderReplyBanner();
+  if (typeof textEl.focus === "function") textEl.focus();
+}
+
+/* ==== W5.6.1 REPLY EXCERPT RENDERER (extracted by tests/glon-worlds-w5.6) ====
+ * DOM-only bounded reply formatting. */
+function appendQuoteChip(parent, label) {
+  const chip = document.createElement("span");
+  chip.className = "quote-chip";
+  chip.textContent = String(label);
+  parent.append(chip);
+}
+
+function appendQuoteInline(parent, text) {
+  const src = String(text == null ? "" : text);
+  let i = 0;
+  let buf = "";
+  function flush() {
+    if (buf) {
+      parent.append(document.createTextNode(buf));
+      buf = "";
+    }
+  }
+  while (i < src.length) {
+    const c = src[i];
+    if (c === "\\" && i + 1 < src.length &&
+        /[\\`*_{}\[\]()#+\-.!>~|]/.test(src[i + 1])) {
+      buf += src[i + 1];
+      i += 2;
+      continue;
+    }
+    if (c === "`") {
+      const end = src.indexOf("`", i + 1);
+      if (end > i + 1 && end - i <= 120) {
+        flush();
+        const el = document.createElement("code");
+        el.textContent = src.slice(i + 1, end);
+        parent.append(el);
+        i = end + 1;
+        continue;
+      }
+      buf += c;
+      i++;
+      continue;
+    }
+    if (c === "!" && src[i + 1] === "[") {
+      const m = /^!\[([^\]\n]{0,80})\]\(([^) \n]{1,2048})\)/.exec(src.slice(i));
+      if (m) {
+        flush();
+        appendQuoteChip(parent, "[image]");
+        i += m[0].length;
+        continue;
+      }
+    }
+    if (c === "[") {
+      const m = /^\[([^\]\n]{1,200})\]\(([^) \n]{1,2048})\)/.exec(src.slice(i));
+      if (m) {
+        flush();
+        appendQuoteInline(parent, m[1]);
+        i += m[0].length;
+        continue;
+      }
+    }
+    if (c === "*" || c === "_") {
+      if (c === "_" && i > 0 && /[A-Za-z0-9]/.test(src[i - 1])) {
+        buf += c;
+        i++;
+        continue;
+      }
+      const dbl = src[i + 1] === c;
+      const marker = dbl ? c + c : c;
+      const opening = src[i + marker.length];
+      if (opening === undefined || /\s/.test(opening)) {
+        buf += c;
+        i++;
+        continue;
+      }
+      const end = src.indexOf(marker, i + marker.length);
+      if (end > i + marker.length && src[end - 1] !== " ") {
+        const inner = src.slice(i + marker.length, end);
+        if (inner.trim()) {
+          flush();
+          const el = document.createElement(dbl ? "strong" : "em");
+          appendQuoteInline(el, inner);
+          parent.append(el);
+          i = end + marker.length;
+          continue;
+        }
+      }
+    }
+    buf += c;
+    i++;
+  }
+  flush();
+}
+
+function appendReplyExcerpt(parent, value) {
+  const raw = String(value == null ? "" : value).replace(/\r\n?/g, "\n").trim();
+  if (!raw) return;
+  const lines = raw.split("\n").slice(0, 40);
+  let first = true;
+  let items = 0;
+  function sep() {
+    if (!first) parent.append(document.createTextNode(" \u00b7 "));
+    first = false;
+  }
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    const fence = /^```[ \t]*([A-Za-z0-9_+.#-]{0,20})/.exec(line);
+    if (fence) {
+      sep();
+      appendQuoteChip(parent, fence[1] ? "[code: " + fence[1] + "]" : "[code]");
+      return;
+    }
+    line = line.replace(/^#{1,6}[ \t]+/, "");
+    line = line.replace(/^[ \t]*>[ \t]?/, "");
+    const li = /^[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]+/.exec(line);
+    if (li) {
+      items++;
+      if (items > 3) {
+        sep();
+        parent.append(document.createTextNode("\u2026"));
+        return;
+      }
+      line = line.slice(li[0].length);
+    }
+    line = line.trim();
+    if (!line) continue;
+    sep();
+    if (line === "[image]" || line === "[link preview]" || line === "[message]") {
+      appendQuoteChip(parent, line);
+    } else {
+      appendQuoteInline(parent, line);
+    }
+  }
+}
+/* ==== END W5.6.1 REPLY EXCERPT RENDERER ==== */
+
+function appendReplyQuote(container, reply) {
+  if (!reply || !Number.isInteger(reply.id)) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "reply-quote";
+  btn.setAttribute("aria-label", "Go to the replied message");
+  const author = document.createElement("span");
+  author.className = "reply-quote-author";
+  author.textContent = String(reply.author ?? "unknown");
+  const text = document.createElement("span");
+  text.className = "reply-quote-text";
+  appendReplyExcerpt(text, String(reply.text ?? ""));
+  btn.append(author, text);
+  btn.addEventListener("click", function () { jumpToMessage(reply.id); });
+  container.append(btn);
+}
+
+async function jumpToMessage(id) {
+  let el = messagesEl.querySelector(`[data-id="${id}"]`);
+  if (!el) {
+    try {
+      const res = await fetch(`/api/messages?id=${encodeURIComponent(id)}`, {
+        headers: { Accept: "application/json" }
+      });
+      if (!res.ok) {
+        status("The original message is not available.", "error");
+        return;
+      }
+      const m = await res.json();
+      if (addMessages([m])) render({ anchor: true });
+      el = messagesEl.querySelector(`[data-id="${id}"]`);
+    } catch (_) {
+      status("Could not load the original message.", "error");
+      return;
+    }
+  }
+  if (!el) {
+    status("The original message is not available.", "error");
+    return;
+  }
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+  el.classList.add("flash");
+  setTimeout(function () { el.classList.remove("flash"); }, 1200);
+}
+
+function sameDay(a, b) {
+  return a.getFullYear() === b.getFullYear() &&
+         a.getMonth() === b.getMonth() &&
+         a.getDate() === b.getDate();
+}
+
+function dayKey(when) {
+  if (Number.isNaN(when.getTime())) return "invalid";
+  return `${when.getFullYear()}-${when.getMonth()}-${when.getDate()}`;
+}
+
+function dayLabel(when, key) {
+  if (key === "invalid") return "Unknown date";
+  const now = new Date();
+  if (sameDay(when, now)) return "Today";
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  if (sameDay(when, yesterday)) return "Yesterday";
+  let label = when.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
+  if (when.getFullYear() !== now.getFullYear()) {
+    label += ", " + when.getFullYear();
+  }
+  return label;
+}
+
+function timestampText(when, raw) {
+  if (Number.isNaN(when.getTime())) return raw;
+  return when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+/* ==== W5.5 MARKDOWN RENDERER (extracted by tests/glon-worlds-w5.5) ====
+ * Dependency-free, DOM-only renderer for untrusted message text. Every value
+ * is inserted with createTextNode/textContent; innerHTML is never used. Raw
+ * HTML is shown as text. Link targets are restricted to absolute http(s).
+ * Complexity is bounded: 1024-byte messages, inline depth 3, list depth 3,
+ * at most 400 logical lines and 3000 created elements per message.
+ */
+const URL_RE = /https?:\/\/[^\s<>"']+/gi;
+
+function appendTextWithLinks(container, text) {
+  let last = 0;
+  let match;
+  URL_RE.lastIndex = 0;
+  while ((match = URL_RE.exec(text)) !== null) {
+    let url = match[0];
+    while (url.length > 8 && /[.,!?;:)\]}]$/.test(url)) {
+      url = url.slice(0, -1);
+    }
+    if (match.index > last) {
+      container.append(document.createTextNode(text.slice(last, match.index)));
+    }
+    if (/^https?:\/\/\S+$/i.test(url)) {
+      const link = document.createElement("a");
+      link.href = url;
+      link.textContent = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      container.append(link);
+      last = match.index + url.length;
+    } else {
+      container.append(document.createTextNode(match[0]));
+      last = match.index + match[0].length;
+    }
+  }
+  if (last < text.length) {
+    container.append(document.createTextNode(text.slice(last)));
+  }
+}
+
+const MD_MAX_ELEMENTS = 3000;
+const MD_MAX_INLINE_DEPTH = 3;
+const MD_MAX_LIST_LEVEL = 2;
+const MD_MAX_LINES = 400;
+const MD_MAX_INLINE_TEXT = 400;
+
+function mdSafeUrl(raw) {
+  if (typeof raw !== "string") return null;
+  if (raw.length < 1 || raw.length > 2048) return null;
+  if (/[\u0000-\u0020\u007f]/.test(raw)) return null;
+  if (!/^https?:\/\/[^\/\s]+/i.test(raw)) return null;
+  return raw;
+}
+
+function mdAppendInline(parent, text, depth, counter) {
+  const src = String(text == null ? "" : text);
+  if (depth > MD_MAX_INLINE_DEPTH || counter.n >= MD_MAX_ELEMENTS) {
+    appendTextWithLinks(parent, src);
+    return;
+  }
+  let buf = "";
+  function flush() {
+    if (!buf) return;
+    const parts = buf.split("\n");
+    for (let k = 0; k < parts.length; k++) {
+      if (k) {
+        parent.append(document.createElement("br"));
+        counter.n++;
+      }
+      if (parts[k]) appendTextWithLinks(parent, parts[k]);
+    }
+    buf = "";
+  }
+  let i = 0;
+  while (i < src.length && counter.n < MD_MAX_ELEMENTS) {
+    const c = src[i];
+    if (c === "\\" && i + 1 < src.length &&
+        /[\\`*_{}\[\]()#+\-.!>~|]/.test(src[i + 1])) {
+      buf += src[i + 1];
+      i += 2;
+      continue;
+    }
+    if (c === "`") {
+      const end = src.indexOf("`", i + 1);
+      if (end > i + 1 && end - i <= 200) {
+        flush();
+        const el = document.createElement("code");
+        el.textContent = src.slice(i + 1, end);
+        parent.append(el);
+        counter.n++;
+        i = end + 1;
+        continue;
+      }
+      buf += c;
+      i++;
+      continue;
+    }
+    if (c === "h" && (src.startsWith("http://", i) ||
+                      src.startsWith("https://", i)) &&
+        (i === 0 || !/[A-Za-z0-9]/.test(src[i - 1]))) {
+      URL_RE.lastIndex = i;
+      const um = URL_RE.exec(src);
+      if (um && um.index === i) {
+        let url = um[0];
+        while (url.length > 8 && /[.,!?;:)\]}]$/.test(url)) {
+          url = url.slice(0, -1);
+        }
+        if (/^https?:\/\/\S+$/i.test(url)) {
+          flush();
+          const a = document.createElement("a");
+          a.href = url;
+          a.textContent = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          parent.append(a);
+          counter.n++;
+          i += url.length;
+          continue;
+        }
+      }
+    }
+    if (c === "*" || c === "_") {
+      if (c === "_" && i > 0 && /[A-Za-z0-9]/.test(src[i - 1])) {
+        buf += c;
+        i++;
+        continue;
+      }
+      const dbl = src[i + 1] === c;
+      const marker = dbl ? c + c : c;
+      const opening = src[i + marker.length];
+      if (opening === undefined || /\s/.test(opening)) {
+        buf += c;
+        i++;
+        continue;
+      }
+      let end = -1;
+      let from = i + marker.length;
+      while (from < src.length) {
+        const at = src.indexOf(marker, from);
+        if (at < 0) break;
+        const after = src[at + marker.length];
+        const intraword = c === "_" && after !== undefined &&
+                          /[A-Za-z0-9]/.test(after);
+        if (at > i + marker.length && src[at - 1] !== " " && !intraword &&
+            at - (i + marker.length) <= MD_MAX_INLINE_TEXT &&
+            src.slice(i + marker.length, at).trim()) {
+          end = at;
+          break;
+        }
+        from = at + 1;
+      }
+      if (end > i + marker.length) {
+        const inner = src.slice(i + marker.length, end);
+        flush();
+        const el = document.createElement(dbl ? "strong" : "em");
+        mdAppendInline(el, inner, depth + 1, counter);
+        parent.append(el);
+        counter.n++;
+        i = end + marker.length;
+        continue;
+      }
+      buf += c;
+      i++;
+      continue;
+    }
+    if (c === "[") {
+      const m = /^\[([^\]\n]{1,200})\]\(([^) \n]{1,2048})\)/.exec(src.slice(i));
+      if (m) {
+        const href = mdSafeUrl(m[2]);
+        flush();
+        if (href) {
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = m[1];
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          parent.append(a);
+        } else {
+          parent.append(document.createTextNode(m[1]));
+        }
+        counter.n++;
+        i += m[0].length;
+        continue;
+      }
+    }
+    buf += c;
+    i++;
+  }
+  flush();
+}
+
+const MD_HL_ALIASES = {
+  glon: "glon", rebol: "rebol", red: "rebol",
+  c: "c", h: "c",
+  python: "python", py: "python", python3: "python",
+  javascript: "js", js: "js", node: "js", mjs: "js",
+  shell: "shell", sh: "shell", bash: "shell", zsh: "shell", console: "shell"
+};
+
+const MD_HL_KEYWORDS = {
+  glon: ["func", "either", "do", "reduce", "values", "raise", "judge",
+         "return", "set", "get", "none", "true", "false", "if", "unless",
+         "loop", "repeat", "foreach", "while", "until", "make", "object",
+         "select", "either?"],
+  rebol: ["func", "function", "either", "do", "reduce", "return", "set",
+          "get", "none", "true", "false", "if", "unless", "loop", "repeat",
+          "foreach", "while", "until", "make", "object", "switch", "case"],
+  c: ["int", "char", "long", "short", "unsigned", "signed", "void", "float",
+      "double", "struct", "union", "enum", "typedef", "static", "const",
+      "extern", "return", "if", "else", "for", "while", "do", "switch",
+      "case", "break", "continue", "sizeof", "goto", "volatile", "inline"],
+  python: ["def", "class", "return", "if", "elif", "else", "for", "while",
+           "in", "is", "not", "and", "or", "import", "from", "as", "try",
+           "except", "finally", "with", "lambda", "yield", "raise", "pass",
+           "None", "True", "False", "global", "nonlocal", "assert", "async",
+           "await", "match", "case"],
+  js: ["function", "const", "let", "var", "return", "if", "else", "for",
+       "while", "do", "switch", "case", "break", "continue", "new", "class",
+       "extends", "import", "export", "from", "async", "await", "try",
+       "catch", "finally", "throw", "typeof", "instanceof", "in", "of",
+       "this", "null", "undefined", "true", "false", "yield"],
+  shell: ["if", "then", "else", "elif", "fi", "for", "in", "do", "done",
+          "while", "until", "case", "esac", "function", "return", "local",
+          "export", "readonly", "shift", "set", "unset", "trap"]
+};
+
+function mdHighlightRules(lang) {
+  const kw = MD_HL_KEYWORDS[lang];
+  const rules = [];
+  if (lang === "c" || lang === "js") {
+    rules.push([/\/\/[^\n]*/y, "comment"]);
+    rules.push([/\/\*[\s\S]*?(?:\*\/|$)/y, "comment"]);
+  } else if (lang === "python" || lang === "shell") {
+    rules.push([/#[^\n]*/y, "comment"]);
+  } else if (lang === "glon" || lang === "rebol") {
+    rules.push([/;[^\n]*/y, "comment"]);
+  }
+  if (lang === "python") {
+    rules.push([/"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)/y, "string"]);
+  }
+  if (lang === "js") {
+    rules.push([/`(?:[^`\\]|\\.)*(?:`|$)/y, "string"]);
+  }
+  rules.push([/"(?:[^"\\\n]|\\.)*(?:"|$)/y, "string"]);
+  rules.push([/'(?:[^'\\\n]|\\.)*(?:'|$)/y, "string"]);
+  if (lang === "c") {
+    rules.push([/#[ \t]*[A-Za-z_][A-Za-z0-9_]*/y, "meta"]);
+  }
+  if (lang === "shell") {
+    rules.push([/\$\{[^}\n]{1,80}\}|\$[A-Za-z_][A-Za-z0-9_]*/y, "var"]);
+  }
+  if (kw && kw.length) {
+    rules.push([/\b[A-Za-z_][A-Za-z0-9_]*\b/y, null]);
+  }
+  rules.push([/\b\d+(?:\.\d+)?\b/y, "number"]);
+  return rules;
+}
+
+function mdHighlight(codeEl, code, lang) {
+  const rules = mdHighlightRules(lang);
+  const keywords = MD_HL_KEYWORDS[lang] || [];
+  let i = 0;
+  while (i < code.length) {
+    let matched = null;
+    for (const rule of rules) {
+      const re = rule[0];
+      re.lastIndex = i;
+      const m = re.exec(code);
+      if (m && m.index === i && m[0].length) {
+        let cls = rule[1];
+        if (cls === null) {
+          cls = keywords.indexOf(m[0]) >= 0 ? "keyword" : null;
+        }
+        matched = [m[0], cls];
+        break;
+      }
+    }
+    if (!matched) {
+      let j = i + 1;
+      while (j < code.length && !/[A-Za-z0-9_"'#\/;$]/.test(code[j])) j++;
+      codeEl.append(document.createTextNode(code.slice(i, j)));
+      i = j;
+      continue;
+    }
+    if (matched[1]) {
+      const span = document.createElement("span");
+      span.className = "hl-" + matched[1];
+      span.textContent = matched[0];
+      codeEl.append(span);
+    } else {
+      codeEl.append(document.createTextNode(matched[0]));
+    }
+    i += matched[0].length;
+  }
+}
+
+function mdCopyCode(button, code) {
+  function done(ok) {
+    button.textContent = ok ? "Copied" : "Copy failed";
+    setTimeout(function () { button.textContent = "Copy"; }, 1200);
+  }
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard &&
+        navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () { done(true); },
+                                               function () { done(false); });
+      return;
+    }
+  } catch (_) { /* fall through */ }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = code;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    done(ok);
+  } catch (_) {
+    done(false);
+  }
+}
+
+function mdCodeBlock(container, lang, code, counter) {
+  const box = document.createElement("div");
+  box.className = "code-block";
+  const head = document.createElement("div");
+  head.className = "code-head";
+  const label = document.createElement("span");
+  label.className = "code-lang";
+  label.textContent = lang || "text";
+  const button = document.createElement("button");
+  button.className = "code-copy";
+  button.setAttribute("type", "button");
+  button.setAttribute("aria-label", "Copy code");
+  button.textContent = "Copy";
+  button.addEventListener("click", function () { mdCopyCode(button, code); });
+  head.append(label, button);
+  const pre = document.createElement("pre");
+  const codeEl = document.createElement("code");
+  const known = MD_HL_ALIASES[lang] || null;
+  if (known) codeEl.className = "lang-" + known;
+  if (known) mdHighlight(codeEl, code, known);
+  else codeEl.textContent = code;
+  pre.append(codeEl);
+  box.append(head, pre);
+  container.append(box);
+  counter.n++;
+}
+
+function mdListTree(items) {
+  const roots = [];
+  const stack = [];
+  for (const item of items) {
+    while (stack.length && item.level <= stack[stack.length - 1].level) stack.pop();
+    const node = { text: item.text, ordered: item.ordered, level: item.level,
+                   children: [] };
+    if (stack.length) stack[stack.length - 1].children.push(node);
+    else roots.push(node);
+    stack.push(node);
+  }
+  return roots;
+}
+
+function mdRenderList(container, items, counter) {
+  let i = 0;
+  while (i < items.length && counter.n < MD_MAX_ELEMENTS) {
+    const ordered = items[i].ordered;
+    const group = [];
+    while (i < items.length && items[i].ordered === ordered) group.push(items[i++]);
+    const list = document.createElement(ordered ? "ol" : "ul");
+    list.className = "md-list";
+    for (const node of group) {
+      if (counter.n >= MD_MAX_ELEMENTS) break;
+      const li = document.createElement("li");
+      mdAppendInline(li, node.text, 0, counter);
+      if (node.children.length) mdRenderList(li, node.children, counter);
+      list.append(li);
+      counter.n++;
+    }
+    container.append(list);
+    counter.n++;
+  }
+}
+
+function mdIsListLine(line) {
+  return /^[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]+\S/.test(line);
+}
+
+function mdRender(container, text) {
+  const counter = { n: 0 };
+  const norm = String(text == null ? "" : text)
+    .replace(/\r\n?/g, "\n")
+    .replace(/\u0000/g, "");
+  if (!norm.trim()) return container;
+  const lines = norm.split("\n").slice(0, MD_MAX_LINES);
+  let i = 0;
+  while (i < lines.length && counter.n < MD_MAX_ELEMENTS) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+    const fence = /^```[ \t]*([A-Za-z0-9_+.#-]{0,20})[ \t]*$/.exec(line);
+    if (fence) {
+      const lang = fence[1].toLowerCase();
+      const body = [];
+      i++;
+      while (i < lines.length && !/^```[ \t]*$/.test(lines[i])) {
+        body.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      mdCodeBlock(container, lang, body.join("\n"), counter);
+      continue;
+    }
+    const heading = /^(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$/.exec(line);
+    if (heading) {
+      const el = document.createElement("h" + heading[1].length);
+      mdAppendInline(el, heading[2], 0, counter);
+      container.append(el);
+      counter.n++;
+      i++;
+      continue;
+    }
+    if (/^[ \t]*>/.test(line)) {
+      const quote = [];
+      while (i < lines.length && /^[ \t]*>/.test(lines[i])) {
+        quote.push(lines[i].replace(/^[ \t]*>[ \t]?/, ""));
+        i++;
+      }
+      const bq = document.createElement("blockquote");
+      mdAppendInline(bq, quote.join("\n"), 0, counter);
+      container.append(bq);
+      counter.n++;
+      continue;
+    }
+    if (mdIsListLine(line)) {
+      const items = [];
+      while (i < lines.length) {
+        const m = /^([ \t]*)([-*+]|\d{1,9}[.)])[ \t]+(.*)$/.exec(lines[i]);
+        if (!m) {
+          if (/^[ \t]{2,}\S/.test(lines[i]) && items.length) {
+            items[items.length - 1].text += "\n" + lines[i].trim();
+            i++;
+            continue;
+          }
+          break;
+        }
+        const spaces = m[1].replace(/\t/g, "  ").length;
+        items.push({
+          level: Math.min(MD_MAX_LIST_LEVEL, Math.max(0, Math.floor(spaces / 2))),
+          ordered: /^\d/.test(m[2]),
+          text: m[3]
+        });
+        i++;
+      }
+      mdRenderList(container, mdListTree(items), counter);
+      continue;
+    }
+    const para = [];
+    while (i < lines.length && lines[i].trim() &&
+           !/^```[ \t]*[A-Za-z0-9_+.#-]*[ \t]*$/.test(lines[i]) &&
+           !/^(#{1,6})[ \t]+\S/.test(lines[i]) &&
+           !/^[ \t]*>/.test(lines[i]) &&
+           !mdIsListLine(lines[i])) {
+      para.push(lines[i]);
+      i++;
+    }
+    const p = document.createElement("p");
+    mdAppendInline(p, para.join("\n"), 0, counter);
+    container.append(p);
+    counter.n++;
+  }
+  return container;
+}
+
+function appendMarkdown(container, text) {
+  container.classList.add("md");
+  return mdRender(container, text);
+}
+/* ==== END W5.5 MARKDOWN RENDERER ==== */
+
+function appendDateSeparator(when, key) {
+  const sep = document.createElement("div");
+  sep.className = "date-sep";
+  sep.setAttribute("role", "separator");
+  sep.textContent = dayLabel(when, key);
+  messagesEl.append(sep);
+}
+
+function imageUrl(image) {
+  if (!image || typeof image.id !== "string") return null;
+  if (!/^[0-9a-f]{32}$/.test(image.id)) return null;
+  return "/media/" + image.id;
+}
+
+function appendImage(container, image) {
+  const url = imageUrl(image);
+  if (!url) return;
+  const link = document.createElement("a");
+  link.className = "image-link";
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = "Attached image";
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+  link.append(img);
+  container.append(link);
+}
+
+function previewUrl(preview) {
+  if (!preview || typeof preview.url !== "string") return null;
+  if (!/^https?:\/\//i.test(preview.url)) return null;
+  return preview.url;
+}
+
+function previewImage(preview) {
+  if (!preview || typeof preview.image !== "string") return null;
+  if (!/^[0-9a-f]{32}$/.test(preview.image)) return null;
+  return "/media/" + preview.image;
+}
+
+function appendPreview(container, preview) {
+  const url = previewUrl(preview);
+  if (!url) return;
+  const card = document.createElement("a");
+  card.className = "preview";
+  card.href = url;
+  card.target = "_blank";
+  card.rel = "noopener noreferrer";
+  const image = previewImage(preview);
+  if (image) {
+    const img = document.createElement("img");
+    img.src = image;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    card.append(img);
+  }
+  const text = document.createElement("span");
+  text.className = "preview-text";
+  const title = document.createElement("span");
+  title.className = "preview-title";
+  title.textContent = String(preview.title || preview.host || url);
+  const host = document.createElement("span");
+  host.className = "preview-host";
+  host.textContent = String(preview.host || "");
+  text.append(title);
+  if (host.textContent) text.append(host);
+  if (preview.description) {
+    const desc = document.createElement("span");
+    desc.className = "preview-desc";
+    desc.textContent = String(preview.description);
+    text.append(desc);
+  }
+  card.append(text);
+  container.append(card);
+}
+
+function firstUrl(text) {
+  URL_RE.lastIndex = 0;
+  let match = URL_RE.exec(text);
+  if (!match) return null;
+  let url = match[0];
+  while (url.length > 8 && /[.,!?;:)\]}]$/.test(url)) url = url.slice(0, -1);
+  return /^https?:\/\/\S+$/i.test(url) ? url : null;
+}
+
+async function fetchPreview(url) {
+  try {
+    const res = await fetch(`/api/preview?url=${encodeURIComponent(url)}`, {
+      method: "POST",
+      cache: "no-store",
+      headers: { Accept: "application/json" }
+    });
+    if (!res.ok) return null;
+    const preview = await res.json();
+    if (!preview || preview.ok !== true || !previewUrl(preview)) return null;
+    return preview;
+  } catch (_) {
+    return null;
+  }
+}
+
+function messageElement(m) {
+  const row = document.createElement("div");
+  row.className = "message";
+  row.dataset.id = String(m.id);
+
+  const rawWhen = String(m.created_at ?? "");
+  const when = new Date(rawWhen);
+  const time = document.createElement("time");
+  time.className = "time";
+  if (!Number.isNaN(when.getTime())) {
+    time.dateTime = when.toISOString();
+    time.title = when.toLocaleString();
+  }
+  time.textContent = timestampText(when, rawWhen);
+
+  const author = document.createElement("span");
+  author.className = "author";
+  author.textContent = String(m.author ?? "unknown");
+
+  const body = document.createElement("div");
+  body.className = "text";
+  /* Message text is untrusted: W5.5 renders Markdown into DOM nodes only.
+     W5.6 quoted originals are plain text rendered before the body. */
+  appendReplyQuote(body, m.reply);
+  appendMarkdown(body, String(m.text ?? ""));
+  appendImage(body, m.image);
+  appendPreview(body, m.preview);
+
+  row.append(time, author, body);
+  if (!isReadOnly()) {
+    const replyButton = document.createElement("button");
+    replyButton.type = "button";
+    replyButton.className = "reply-action";
+    replyButton.textContent = "\u21a9";
+    replyButton.setAttribute("aria-label",
+                             "Reply to " + String(m.author ?? "message"));
+    replyButton.addEventListener("click", function () { setReply(m); });
+    row.append(replyButton);
+  }
+  return row;
+}
+
+function appendMessage(m) {
+  const when = new Date(String(m.created_at ?? ""));
+  const key = dayKey(when);
+  if (key !== renderedDay) {
+    appendDateSeparator(when, key);
+    renderedDay = key;
+  }
+  messagesEl.append(messageElement(m));
+}
+
+function appendMessages(messages) {
+  if (!messages.length) return;
+  const empty = messagesEl.querySelector(".empty");
+  if (empty) empty.remove();
+  for (const m of messages) appendMessage(m);
+}
+
+function isAtBottom() {
+  return messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 32;
+}
+
+function scrollToBottom() {
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function render(options) {
+  const opts = options || {};
+  const oldTop = messagesEl.scrollTop;
+  const oldHeight = messagesEl.scrollHeight;
+  messagesEl.replaceChildren();
+  renderedDay = null;
+  const all = sorted();
+  if (all.length === 0) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "No messages in this group yet.";
+    messagesEl.append(p);
+  } else {
+    appendMessages(all);
+  }
+  if (opts.bottom) scrollToBottom();
+  else if (opts.anchor) messagesEl.scrollTop = oldTop + (messagesEl.scrollHeight - oldHeight);
+  else messagesEl.scrollTop = oldTop;
+  if (all.length === 0) status("No messages yet.", null);
+  else status(`${all.length} message${all.length === 1 ? "" : "s"} loaded.`, null);
+}
+
+function httpError(message, statusCode) {
+  const err = new Error(message);
+  err.status = statusCode;
+  return err;
+}
+
+async function parseError(res) {
+  let detail = "";
+  try {
+    const data = await res.json();
+    detail = data && data.error ? String(data.error) : "";
+  } catch (_) { /* non-JSON error */ }
+  if (res.status === 503) {
+    throw httpError(detail || "History is busy; try again shortly.", 503);
+  }
+  if (res.status === 401) {
+    throw httpError(detail || "Authentication required.", 401);
+  }
+  if (res.status === 400) {
+    throw httpError(detail || "The request was rejected.", 400);
+  }
+  if (res.status === 403) {
+    throw httpError(detail || "You do not have permission for that action.", 403);
+  }
+  if (res.status === 404) {
+    throw httpError(detail || "That group is not available to you.", 404);
+  }
+  if (res.status === 409) {
+    throw httpError(detail || "The group is read-only or the name is already used.", 409);
+  }
+  throw httpError(detail || `Request failed (HTTP ${res.status}).`, res.status);
+}
+
+function newestId() {
+  const all = sorted();
+  return all.length ? all[all.length - 1].id : 0;
+}
+
+function resetPolling() {
+  pollFailures = 0;
+  pollHadError = false;
+  schedulePoll(POLL_MS);
+}
+
+function schedulePoll(delay) {
+  if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+  if (document.visibilityState === "hidden" || !currentUser) return;
+  pollTimer = setTimeout(poll, delay);
+}
+
+function pollErrorText(e) {
+  return e && e.message ? String(e.message) : String(e);
+}
+
+async function poll() {
+  pollTimer = null;
+  if (document.visibilityState === "hidden" || !currentUser) return;
+  if (pollInFlight || busy) { schedulePoll(POLL_MS); return; }
+  pollInFlight = true;
+  const epoch = viewEpoch;
+  const group = currentGroup;
+  if (!currentGroupInfo || currentGroupInfo.role === "none") {
+    pollInFlight = false;
+    schedulePoll(POLL_MS);
+    return;
+  }
+  const wasAtBottom = isAtBottom();
+  const recovering = pollHadError;
+  const before = byId.size;
+  try {
+    await fetchAll(newestId(), group, epoch);
+    if (epoch !== viewEpoch) return;
+    const added = byId.size - before;
+    pollFailures = 0;
+    if (added) {
+      appendMessages(sorted().slice(before));
+      if (wasAtBottom) scrollToBottom();
+      status(`${added} new message${added === 1 ? "" : "s"} loaded.`, "success");
+    } else if (recovering) {
+      status(`${byId.size} message${byId.size === 1 ? "" : "s"} loaded.`, null);
+    }
+    pollHadError = false;
+  } catch (e) {
+    if (epoch !== viewEpoch) return;
+    if (e && e.status === 401) {
+      stopChat("Session expired. Sign in again.", "error");
+      return;
+    }
+    if (e && (e.status === 404 || e.status === 403)) {
+      await handleGroupLost(group, e);
+      return;
+    }
+    pollFailures++;
+    pollHadError = true;
+    if (byId.size > before) {
+      appendMessages(sorted().slice(before));
+      if (wasAtBottom) scrollToBottom();
+    }
+    status(`Live updates paused: ${pollErrorText(e)} Retrying…`, "error");
+  } finally {
+    pollInFlight = false;
+    if (epoch === viewEpoch) {
+      schedulePoll(pollHadError
+        ? Math.min(POLL_MS * Math.pow(2, Math.max(0, pollFailures - 1)), MAX_BACKOFF_MS)
+        : POLL_MS);
+    }
+  }
+}
+
+async function handleGroupLost(slug, err) {
+  if (slug !== currentGroup) return;
+  if (isAdmin() && currentGroupInfo && currentGroupInfo.role === "none") {
+    byId.clear();
+    hasOlder = false;
+    clearReply();
+    viewFor(slug).loaded = true;
+    render();
+    renderGroupChrome();
+    status("You are not a member of this group. Add yourself to read or post.", "error");
+    return;
+  }
+  groups = groups.filter(g => g.slug !== slug);
+  byId.clear();
+  hasOlder = false;
+  clearReply();
+  viewEpoch++;
+  const text = (err && err.status === 403)
+    ? "You no longer have permission to view that group."
+    : "That group is no longer available to you.";
+  pendingNotice = text + " Returning to general.";
+  const fallback = groupBySlug(DEFAULT_GROUP) || groups[0];
+  if (fallback && fallback.slug !== slug) {
+    await selectGroup(fallback.slug, { force: true });
+  } else {
+    renderGroups();
+    renderGroupChrome();
+    render();
+  }
+}
+
+async function fetchPage(after, limit, group) {
+  const slug = group || currentGroup;
+  const url = `/api/messages?group=${encodeURIComponent(slug)}` +
+              `&after=${encodeURIComponent(String(after))}` +
+              `&limit=${encodeURIComponent(String(limit))}`;
+  const res = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" }, signal: AbortSignal.timeout(10000) });
+  if (!res.ok) throw await parseError(res);
+  const data = await res.json();
+  if (!Array.isArray(data.messages)) throw new Error("Malformed message page.");
+  return data;
+}
+
+async function fetchLatest(limit, group) {
+  const slug = group || currentGroup;
+  const url = `/api/messages?group=${encodeURIComponent(slug)}` +
+              `&latest=1&limit=${encodeURIComponent(String(limit))}`;
+  const res = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" }, signal: AbortSignal.timeout(10000) });
+  if (!res.ok) throw await parseError(res);
+  const data = await res.json();
+  if (!Array.isArray(data.messages)) throw new Error("Malformed message page.");
+  return data;
+}
+
+async function fetchAll(after, group, expectedEpoch) {
+  const slug = group || currentGroup;
+  const epoch = expectedEpoch === undefined ? viewEpoch : expectedEpoch;
+  let cursor = after;
+  let added = 0;
+  for (let guard = 0; guard < 1000; guard++) {
+    const data = await fetchPage(cursor, PAGE, slug);
+    if (epoch !== viewEpoch) return added;
+    added += addMessages(data.messages);
+    if (!data.has_more) return added;
+    const next = Number(data.next_after);
+    if (!Number.isInteger(next) || next <= cursor) throw new Error("Pagination did not advance.");
+    cursor = next;
+  }
+  throw new Error("Too many history pages.");
+}
+
+function setBusy(value) {
+  busy = value;
+  sendEl.disabled = value || isReadOnly();
+  imageEl.disabled = value || isReadOnly();
+  refreshEl.disabled = value;
+  olderEl.disabled = value || !hasOlder;
+}
+
+function setUser(user) {
+  currentUser = user || null;
+  if (!currentUser) csrfToken = null;
+  userEl.textContent = currentUser
+    ? String(currentUser.display_name || currentUser.username || "") : "";
+  logoutEl.hidden = !currentUser;
+  authEl.hidden = !!currentUser;
+  chatEl.hidden = !currentUser;
+  if (!currentUser) {
+    hasOlder = false;
+    renderedDay = null;
+    messagesEl.replaceChildren();
+    olderEl.disabled = true;
+    groups = [];
+    groupsCanCreate = false;
+    currentGroup = DEFAULT_GROUP;
+    currentGroupInfo = null;
+    groupStates.clear();
+    clearAdmin();
+  } else {
+    renderGroups();
+    renderGroupChrome();
+  }
+}
+
+function stopChat(message, kind) {
+  if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+  pollInFlight = false;
+  byId.clear();
+  groupStates.clear();
+  clearReply();
+  setUser(null);
+  if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+    navigator.serviceWorker.controller.postMessage({ type: "private-clear" });
+  }
+  if (message) status(message, kind || null);
+}
+
+async function startChat(user, csrf) {
+  setUser(user);
+  csrfToken = csrf || null;
+  byId.clear();
+  groupStates.clear();
+  hasOlder = false;
+  currentGroup = DEFAULT_GROUP;
+  currentGroupInfo = null;
+  pollFailures = 0;
+  pollHadError = false;
+  try {
+    await loadGroups();
+  } catch (e) {
+    status("Group list unavailable: " + String(e.message || e), "error");
+    return;
+  }
+  if (!groups.length) {
+    status("No groups are available for this account.", "error");
+    renderGroupChrome();
+    return;
+  }
+  const slug = groupBySlug(DEFAULT_GROUP) ? DEFAULT_GROUP : groups[0].slug;
+  await selectGroup(slug, { force: true });
+}
+
+async function checkSession() {
+  try {
+    const res = await fetch("/api/auth/session", {
+      cache: "no-store", headers: { Accept: "application/json" }
+    });
+    if (!res.ok) throw await parseError(res);
+    const data = await res.json();
+    if (data && data.user) await startChat(data.user, data.csrf);
+    else {
+      setUser(null);
+      status("Sign in or register to continue.", null);
+    }
+  } catch (e) {
+    setUser(null);
+    status("Sign in or register to continue.", "error");
+  }
+}
+
+function setAuthBusy(value) {
+  authBusy = value;
+  loginBtn.disabled = value;
+  regBtn.disabled = value;
+}
+
+async function doLogin(username, password) {
+  if (authBusy) return;
+  setAuthBusy(true);
+  status("Signing in…");
+  try {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ username, password })
+    });
+    if (!res.ok) throw await parseError(res);
+    const data = await res.json();
+    loginEl.reset();
+    await startChat(data.user, data.csrf);
+    status("Signed in.", "success");
+  } catch (e) {
+    status(String(e.message || e), "error");
+  } finally {
+    setAuthBusy(false);
+  }
+}
+
+async function doRegister(username, displayName, password) {
+  if (authBusy) return;
+  const normalizedUsername = String(username || "").trim();
+  if (!normalizedUsername) {
+    status("Username is required.", "error");
+    return;
+  }
+  setAuthBusy(true);
+  status("Creating account…");
+  try {
+    const res = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        username: normalizedUsername, password,
+        invite: regInviteEl.value,
+        display_name: displayName.length ? displayName : normalizedUsername
+      })
+    });
+    if (!res.ok) throw await parseError(res);
+    await res.json();
+    registerEl.reset();
+    loginUserEl.value = normalizedUsername;
+    loginPassEl.focus();
+    status("Account created. Sign in to continue.", "success");
+  } catch (e) {
+    status(String(e.message || e), "error");
+  } finally {
+    setAuthBusy(false);
+  }
+}
+
+async function doLogout() {
+  if (authBusy) return;
+  setAuthBusy(true);
+  logoutEl.disabled = true;
+  try {
+    await fetch("/api/auth/logout", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "X-CSRF-Token": String(csrfToken || "")
+      },
+      body: JSON.stringify({ csrf: csrfToken })
+    });
+  } catch (_) { /* clear locally regardless */ }
+  logoutEl.disabled = false;
+  setAuthBusy(false);
+  stopChat("Signed out.", null);
+}
+
+async function initial() {
+  if (busy) return;
+  const epoch = viewEpoch;
+  const group = currentGroup;
+  setBusy(true);
+  status("Loading messages…");
+  try {
+    byId.clear();
+    const data = await fetchLatest(PAGE, group);
+    if (epoch !== viewEpoch) return;
+    addMessages(data.messages);
+    hasOlder = !!data.has_older;
+    viewFor(group).loaded = true;
+    render({ bottom: true });
+  } catch (e) {
+    if (epoch !== viewEpoch) return;
+    if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    if (e && (e.status === 404 || e.status === 403)) { await handleGroupLost(group, e); return; }
+    status(String(e.message || e), "error");
+  } finally {
+    if (epoch === viewEpoch) setBusy(false);
+  }
+}
+
+async function refresh(expectedEpoch) {
+  if (busy) return;
+  const epoch = expectedEpoch === undefined ? viewEpoch : expectedEpoch;
+  const group = currentGroup;
+  setBusy(true);
+  status("Refreshing…");
+  try {
+    const added = await fetchAll(newestId(), group, epoch);
+    if (epoch !== viewEpoch) return;
+    render({ bottom: true });
+    if (added) status(`Loaded ${added} new message${added === 1 ? "" : "s"}.`, "success");
+    else status("Already up to date.", null);
+    resetPolling();
+  } catch (e) {
+    if (epoch !== viewEpoch) return;
+    if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    if (e && (e.status === 404 || e.status === 403)) { await handleGroupLost(group, e); return; }
+    status(String(e.message || e), "error");
+  } finally {
+    if (epoch === viewEpoch) setBusy(false);
+  }
+}
+
+async function older() {
+  if (busy || !hasOlder) return;
+  const epoch = viewEpoch;
+  const group = currentGroup;
+  const all = sorted();
+  const oldest = all.length ? all[0].id : 0;
+  setBusy(true);
+  status("Loading older messages…");
+  try {
+    const after = Math.max(0, oldest - 1 - PAGE);
+    const data = await fetchPage(after, PAGE, group);
+    if (epoch !== viewEpoch) return;
+    const added = addMessages(data.messages);
+    const remaining = sorted();
+    hasOlder = added > 0 && remaining.length > 0 && remaining[0].id > 1;
+    render({ anchor: true });
+    if (added) status(`Loaded ${added} older message${added === 1 ? "" : "s"}.`, "success");
+    else status("No older messages.", null);
+  } catch (e) {
+    if (epoch !== viewEpoch) return;
+    if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    if (e && (e.status === 404 || e.status === 403)) { await handleGroupLost(group, e); return; }
+    status(String(e.message || e), "error");
+  } finally {
+    if (epoch === viewEpoch) setBusy(false);
+  }
+}
+
+async function uploadImage(file) {
+  const prepRes = await fetch("/api/images/prepare", {
+    method: "POST",
+    cache: "no-store",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "X-CSRF-Token": String(csrfToken || "")
+    },
+    body: JSON.stringify({ csrf: csrfToken })
+  });
+  if (!prepRes.ok) throw await parseError(prepRes);
+  const prep = await prepRes.json();
+  if (!prep || typeof prep.upload !== "string") {
+    throw new Error("Malformed upload preparation.");
+  }
+  const upRes = await fetch(prep.upload, {
+    method: "PUT",
+    cache: "no-store",
+    headers: {
+      "Content-Type": file.type || "application/octet-stream",
+      Accept: "application/json",
+      "X-CSRF-Token": String(csrfToken || "")
+    },
+    body: file
+  });
+  if (!upRes.ok) throw await parseError(upRes);
+  const meta = await upRes.json();
+  if (!meta || typeof meta.id !== "string" || !/^[0-9a-f]{32}$/.test(meta.id)) {
+    throw new Error("Malformed upload result.");
+  }
+  return meta.id;
+}
+
+async function send() {
+  if (isReadOnly()) {
+    status(currentGroupInfo && currentGroupInfo.archived
+      ? "This group is archived and read-only."
+      : "You are not a member of this group.", "error");
+    return;
+  }
+  const text = textEl.value;
+  const file = imageEl.files && imageEl.files[0] ? imageEl.files[0] : null;
+  if (!file && text.length === 0) { status("Enter a message or choose an image.", "error"); return; }
+  if (text.length > 1024) { status("Message is longer than 1,024 bytes.", "error"); return; }
+  if (file) {
+    if (file.size === 0) { status("The selected image is empty.", "error"); return; }
+    if (file.size > MAX_IMAGE_BYTES) { status("Image is larger than 2 MiB.", "error"); return; }
+    if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+      status("Only PNG, JPEG, GIF and WebP images are supported.", "error");
+      return;
+    }
+  }
+  const group = currentGroup;
+  const epoch = viewEpoch;
+  setBusy(true);
+  status(file ? "Uploading image…" : "Sending…");
+  try {
+    const image = file ? await uploadImage(file) : null;
+    const linked = firstUrl(text);
+    const preview = linked ? await fetchPreview(linked) : null;
+    if (file) status("Sending…");
+    const payload = { text, group, csrf: csrfToken };
+    if (image) payload.image = image;
+    if (preview) payload.preview = preview;
+    if (replyTarget) payload.reply_to = replyTarget.id;
+    const res = await fetch(`/api/messages`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json", Accept: "application/json",
+        "X-CSRF-Token": String(csrfToken || "")
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw await parseError(res);
+    const m = await res.json();
+    if (epoch !== viewEpoch) {
+      status("Message sent to " + group + ".", "success");
+      return;
+    }
+    addMessages([m]);
+    textEl.value = "";
+    imageEl.value = "";
+    render({ bottom: true });
+    status("Message sent.", "success");
+    clearReply();
+    resetPolling();
+  } catch (e) {
+    if (epoch !== viewEpoch) return;
+    if (e && e.status === 401) { stopChat("Session expired. Sign in again.", "error"); return; }
+    if (e && e.status === 404) { await handleGroupLost(group, e); return; }
+    if (e && e.status === 409) { status("This group is archived and read-only.", "error"); return; }
+    status(String(e.message || e), "error");
+  } finally {
+    if (epoch === viewEpoch) setBusy(false);
+  }
+}
+
+olderEl.addEventListener("click", older);
+refreshEl.addEventListener("click", () => refresh());
+replyCancelEl.addEventListener("click", clearReply);
+groupNewEl.addEventListener("click", openAdmin);
+groupManageEl.addEventListener("click", openAdmin);
+adminCloseEl.addEventListener("click", clearAdmin);
+adminPanelEl.addEventListener("click", (ev) => {
+  if (ev.target === adminPanelEl) clearAdmin();
+});
+createGroupFormEl.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  createGroup();
+});
+addMemberFormEl.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  if (typeof addMember === "function") addMember();
+});
+archiveGroupEl.addEventListener("click", archiveCurrent);
+document.addEventListener("keydown", (ev) => {
+  if (ev.key !== "Escape") return;
+  if (!adminPanelEl.hidden) clearAdmin();
+  else if (replyTarget) clearReply();
+});
+formEl.addEventListener("submit", (ev) => { ev.preventDefault(); send(); });
+textEl.addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); send(); }
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").then((registration) => {
+      registration.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) registration.update().catch(() => {});
+      });
+    }).catch(() => {});
+  });
+}
+loginEl.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  doLogin(loginUserEl.value, loginPassEl.value);
+});
+registerEl.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  doRegister(regUserEl.value, regDisplayEl.value, regPassEl.value);
+});
+logoutEl.addEventListener("click", doLogout);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+  } else if (currentUser) {
+    pollFailures = 0;
+    poll();
+  }
+});
+checkSession();
+window.addEventListener("beforeunload", () => {
+  if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+});
+</script>
+<script src="/app-admin.js"></script>
+</body>
+</html>

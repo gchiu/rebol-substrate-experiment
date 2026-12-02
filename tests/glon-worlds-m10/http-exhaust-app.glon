@@ -1,0 +1,73 @@
+;; M10 HTTP acceptance application.
+;;
+;; Routes:
+;;   /deep     unbounded recursion -> the task's stack guard raises; the HTTP
+;;             owner must answer 500 and keep serving
+;;   /ok       a normal response, used to prove the worker still serves
+;;   /partial  respond first, then exhaust -> the first response is kept
+;;   /twice    two judged exhaustions in one request -> 200
+;;   /after    recover, verify the SIN, do real work, then respond
+;;   /dbinit   create/seed the disposable SQLite database
+;;   /db       query it, to prove exhaustion did not corrupt SQLite state
+[
+deep: func [n] [ either <= n 0 [ 0 ] [ + 1 deep - n 1 ] ]
+work: func [n] [ acc: 0 i: 0 loop/repeat n [ acc: + acc i i: + i 1 ] acc ]
+
+h: func [request] [
+    p: http/path request
+    either str-eq p "/deep" [
+        deep 100000
+        http/respond request 200 "text/plain" "unexpected"
+    ] [
+      either str-eq p "/partial" [
+        http/respond request 200 "text/plain" "partial"
+        deep 100000
+        none
+      ] [
+        either str-eq p "/twice" [
+            r1: judge [ deep 100000 ]
+            r2: judge [ deep 100000 ]
+            either either = sin-id r1 'stack-exhausted [ = sin-id r2 'stack-exhausted ] [ 0 ] [
+                http/respond request 200 "text/plain" "twice"
+            ] [ http/respond request 500 "text/plain" "twice-bad" ]
+        ] [
+          either str-eq p "/after" [
+            r: judge [ deep 100000 ]
+            either = sin-id r 'stack-exhausted [
+                http/respond request 200 "text/plain" s/from-int work 500
+            ] [ http/respond request 500 "text/plain" "after-bad" ]
+          ] [
+            either str-eq p "/dbinit" [
+                sqlite/open "m10.db" func [d] [
+                    sqlite/exec d "CREATE TABLE IF NOT EXISTS t(id INTEGER PRIMARY KEY, v TEXT NOT NULL)" func [c] [
+                        sqlite/exec d "INSERT OR REPLACE INTO t(id,v) VALUES(1,'alpha')" func [i] [
+                            sqlite/close d func [x] [
+                                http/respond request 200 "text/plain" "dbinit"
+                            ] func [e] [ http/respond request 500 "text/plain" "init-close-fail" ]
+                        ] func [e] [ http/respond request 500 "text/plain" "init-insert-fail" ]
+                    ] func [e] [ http/respond request 500 "text/plain" "init-create-fail" ]
+                ] func [e] [ http/respond request 500 "text/plain" "init-open-fail" ]
+            ] [
+              either str-eq p "/db" [
+                sqlite/open "m10.db" func [d] [
+                    sqlite/prepare d "SELECT v FROM t WHERE id=1" func [st] [
+                        sqlite/step st func [row] [
+                            sqlite/finalize st func [f] [
+                                sqlite/close d func [c] [
+                                    http/respond request 200 "text/plain" block-at row 0
+                                ] func [e] [ http/respond request 500 "text/plain" "close-fail" ]
+                            ] func [e] [ http/respond request 500 "text/plain" "finalize-fail" ]
+                        ] func [e] [ http/respond request 500 "text/plain" "step-fail" ]
+                    ] func [e] [ http/respond request 500 "text/plain" "prepare-fail" ]
+                ] func [e] [ http/respond request 500 "text/plain" "open-fail" ]
+              ] [
+                http/respond request 200 "text/plain" "OK"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+]
+http/listen 8694 :h
+]

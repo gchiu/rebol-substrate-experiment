@@ -1,0 +1,30 @@
+;; M10: a task that exhausts its data or return stack recovers at the nearest
+;; judge, can keep working, and does not disturb another task.  The ordinary
+;; SIN! path is checked too, so stack recovery does not change error semantics.
+[
+deep: func [n] [ either <= n 0 [ 0 ] [ + 1 deep - n 1 ] ]
+work: func [n] [ acc: 0 i: 0 loop/repeat n [ acc: + acc i i: + i 1 ] acc ]
+
+;; Task A: 20 repeated exhaustions, then real work and an ordinary SIN!.
+ta: spawn [
+    ok: 1
+    loop/repeat 20 [
+        r: judge [ deep 100000 ]
+        either = sin-id r 'stack-exhausted [ none ] [ ok: 0 ]
+        either = sin-type r 'machine [ none ] [ ok: 0 ]
+        ;; server-https exhausts the return stack (5); a data-stack profile
+        ;; can exhaust the data stack (3) first.  Both are valid.
+        a: sin-arg r
+        either either = a 5 [ 1 ] [ = a 3 ] [ none ] [ ok: 0 ]
+    ]
+    s/print either = ok 1 [ "M10_REPEAT_OK" ] [ "M10_REPEAT_BAD" ]
+    s/print either = work 1000 499500 [ "M10_WORK_OK" ] [ "M10_WORK_BAD" ]
+    r2: judge [ raise create-sin 'demo 'ordinary 7 ]
+    s/print either = sin-id r2 'ordinary [ "M10_SIN_OK" ] [ "M10_SIN_BAD" ]
+]
+
+;; Task B: an independent task must complete normally while A exhausts.
+tb: spawn [
+    s/print either = work 2000 1999000 [ "M10_ISOLATION_OK" ] [ "M10_ISOLATION_BAD" ]
+]
+]

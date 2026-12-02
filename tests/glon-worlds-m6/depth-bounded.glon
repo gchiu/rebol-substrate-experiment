@@ -1,0 +1,8 @@
+;; M6 boundary: loop/repeat 5000 completes inside a task at constant depth.
+[
+count: 0
+t: spawn [
+    loop/repeat 5000 [ count: + count 1 ]
+    s/print s/+ "BOUNDED=" s/from-int count
+]
+]

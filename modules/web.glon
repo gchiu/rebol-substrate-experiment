@@ -7,7 +7,8 @@
 ;;   wp/ci-prefix? s prefix      case-insensitive prefix test
 ;;
 ;; JSON is deliberately NOT here: use the general modules/json.glon vocabulary.
-;; Requires prelude, strings and strings-ext.
+;; Requires prelude, strings and strings-ext.  The M6 form-check/byte/CI walks
+;; use loop/while and therefore also require loop.glon.
 [
 wp/quote: mk-string reduce [ 34 ]
 wp/backslash: mk-string reduce [ 92 ]
@@ -30,14 +31,30 @@ wp/hex-val: func [b] [
     ]
 ]
 
-wp/find-byte: func [s from ch] [
-    either >= from s/length s [ -1 ] [
-        either = s/at s from ch [
-            from
+;; Form queries only search for '&' (38).  A 255-byte set lets the proven
+;; non-recursive s/scan-set find it without per-byte recursion or RAW scratch.
+wp/amp-set: mk-string reduce [ 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255 ]
+wp/find-byte-slow: func [s from ch] [
+    fs-i: from
+    fs-out: -1
+    fs-done: 0
+    loop/while [ = fs-done 0 ] [
+        either >= fs-i s/length s [
+            fs-done: 1
         ] [
-            wp/find-byte s + from 1 ch
+            either = s/at s fs-i ch [
+                fs-out: fs-i
+                fs-done: 1
+            ] [ fs-i: + fs-i 1 ]
         ]
     ]
+    fs-out
+]
+wp/find-byte: func [s from ch] [
+    either = ch 38 [
+        idx: s/scan-set s from wp/amp-set
+        either >= idx s/length s [ -1 ] [ idx ]
+    ] [ wp/find-byte-slow s from ch ]
 ]
 wp/match-at?: func [s i sub] [
     end: + i s/length sub
@@ -65,76 +82,147 @@ wp/ci-prefix?: func [s prefix] [
     ]
 ]
 wp/ci-loop: func [s prefix i] [
-    either >= i s/length prefix [
-        1
-    ] [
-        a: s/at s i
-        b: s/at prefix i
-        la: either either >= a 65 [ <= a 90 ] [ 0 ] [ + a 32 ] [ a ]
-        lb: either either >= b 65 [ <= b 90 ] [ 0 ] [ + b 32 ] [ b ]
-        either = la lb [ wp/ci-loop s prefix + i 1 ] [ 0 ]
+    ci-i: i
+    ci-ok: 1
+    ci-done: 0
+    loop/while [ = ci-done 0 ] [
+        either >= ci-i s/length prefix [
+            ci-done: 1
+        ] [
+            ci-a: s/at s ci-i
+            ci-b: s/at prefix ci-i
+            ci-la: either either >= ci-a 65 [ <= ci-a 90 ] [ 0 ] [ + ci-a 32 ] [ ci-a ]
+            ci-lb: either either >= ci-b 65 [ <= ci-b 90 ] [ 0 ] [ + ci-b 32 ] [ ci-b ]
+            either = ci-la ci-lb [
+                ci-i: + ci-i 1
+            ] [
+                ci-ok: 0
+                ci-done: 1
+            ]
+        ]
     ]
+    ci-ok
 ]
 
 ;; application/x-www-form-urlencoded percent decoding.  '+' becomes space.
-wp/url-decode-loop: func [s i out] [
-    either >= i s/length s [
-        out
+;; GLON-WORLDS: bounded-stack URL decoding.  The old loop recursed once per
+;; decoded byte, so a long query value could exhaust the return stack in a deep
+;; HTTP callback.  This is the same logarithmic `do`-driver as HTML escaping:
+;; the worker runs 2^k times at nesting depth k, so n bytes cost O(log n)
+;; return-stack levels.
+wp/dec-s: ""
+wp/dec-out: ""
+wp/dec-i: 0
+wp/dec-done: 0
+wp/dec-k: 0
+wp/dec-level: 0
+wp/dec-b: none
+wp/dec-h: 0
+wp/dec-l: 0
+wp/dec-once: [
+    either >= wp/dec-i s/length wp/dec-s [
+        wp/dec-done: 1
     ] [
-        b: s/at s i
-        either = b 37 [
-            h: wp/hex-val s/at s + i 1
-            l: wp/hex-val s/at s + i 2
-            either either < h 0 [ 1 ] [ < l 0 ] [
+        wp/dec-b: s/at wp/dec-s wp/dec-i
+        either = wp/dec-b 37 [
+            wp/dec-h: wp/hex-val s/at wp/dec-s + wp/dec-i 1
+            wp/dec-l: wp/hex-val s/at wp/dec-s + wp/dec-i 2
+            either either < wp/dec-h 0 [ 1 ] [ < wp/dec-l 0 ] [
                 raise create-sin 'app 400 "malformed form encoding"
             ] [
-                wp/url-decode-loop s + i 3
-                    s/+ out mk-string reduce [ + * h 16 l ]
+                wp/dec-out: s/+ wp/dec-out mk-string reduce [ + * wp/dec-h 16 wp/dec-l ]
+                wp/dec-i: + wp/dec-i 3
             ]
         ] [
-            wp/url-decode-loop s + i 1
-                s/+ out mk-string reduce [ either = b 43 [ 32 ] [ b ] ]
+            wp/dec-out: s/+ wp/dec-out mk-string reduce [ either = wp/dec-b 43 [ 32 ] [ wp/dec-b ] ]
+            wp/dec-i: + wp/dec-i 1
         ]
     ]
+]
+wp/dec-run: [
+    either = wp/dec-done 1 [ none ] [
+        either = wp/dec-k 0 [ do wp/dec-once ] [
+            wp/dec-k: - wp/dec-k 1
+            do wp/dec-run
+            do wp/dec-run
+            wp/dec-k: + wp/dec-k 1
+        ]
+    ]
+]
+wp/dec-drive: [
+    either = wp/dec-done 1 [ none ] [
+        wp/dec-k: wp/dec-level
+        do wp/dec-run
+        wp/dec-level: + wp/dec-level 1
+        do wp/dec-drive
+    ]
+]
+wp/url-decode: func [s] [
+    wp/dec-s: s
+    wp/dec-out: ""
+    wp/dec-i: 0
+    wp/dec-done: 0
+    wp/dec-k: 0
+    wp/dec-level: 0
+    do wp/dec-drive
+    wp/dec-out
 ]
 
 ;; Reject any malformed percent escape anywhere in a form body, including in
 ;; fields the application does not use.
 wp/form-check-loop: func [body i] [
-    either >= i s/length body [
-        1
-    ] [
-        either = s/at body i 37 [
-            h: wp/hex-val s/at body + i 1
-            l: wp/hex-val s/at body + i 2
-            either either < h 0 [ 1 ] [ < l 0 ] [
-                raise create-sin 'app 400 "malformed form encoding"
-            ] [
-                wp/form-check-loop body + i 3
-            ]
+    fc-i: i
+    fc-done: 0
+    loop/while [ = fc-done 0 ] [
+        either >= fc-i s/length body [
+            fc-done: 1
         ] [
-            wp/form-check-loop body + i 1
+            either = s/at body fc-i 37 [
+                fc-h: wp/hex-val s/at body + fc-i 1
+                fc-l: wp/hex-val s/at body + fc-i 2
+                either either < fc-h 0 [ 1 ] [ < fc-l 0 ] [
+                    raise create-sin 'app 400 "malformed form encoding"
+                ] [
+                    fc-i: + fc-i 3
+                ]
+            ] [
+                fc-i: + fc-i 1
+            ]
         ]
     ]
+    1
 ]
 
 ;; First value for `key`, or NONE.  Keys occur at the start or after '&'.
 wp/form-scan: func [body key pos] [
-    either >= pos s/length body [
-        none
-    ] [
-        either either wp/match-at? body pos key [
-            = s/at body + pos s/length key 61
-        ] [ 0 ] [
-            start: + + pos s/length key 1
-            end: wp/find-byte body start 38
-            either < end 0 [ end: s/length body ] [ none ]
-            wp/url-decode-loop s/span body start end 0 ""
+    fs-pos: pos
+    fs-out: none
+    fs-done: 0
+    fs-klen: s/length key
+    loop/while [ = fs-done 0 ] [
+        either >= fs-pos s/length body [
+            fs-out: none
+            fs-done: 1
         ] [
-            amp: wp/find-byte body pos 38
-            either < amp 0 [ none ] [ wp/form-scan body key + amp 1 ]
+            either either wp/match-at? body fs-pos key [
+                = s/at body + fs-pos fs-klen 61
+            ] [ 0 ] [
+                fs-start: + + fs-pos fs-klen 1
+                fs-end: wp/find-byte body fs-start 38
+                either < fs-end 0 [ fs-end: s/length body ] [ none ]
+                fs-dec: judge [ wp/url-decode s/span body fs-start fs-end ]
+                fs-out: either sin? fs-dec [ none ] [ fs-dec ]
+                fs-done: 1
+            ] [
+                fs-amp: wp/find-byte body fs-pos 38
+                either < fs-amp 0 [
+                    fs-out: none
+                    fs-done: 1
+                ] [ fs-pos: + fs-amp 1 ]
+            ]
         ]
     ]
+    fs-out
 ]
 
 ;; GLON-WORLDS-W1: bounded-stack HTML escaping.  The old implementation

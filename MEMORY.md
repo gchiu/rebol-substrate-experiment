@@ -333,6 +333,266 @@ In order:
 | Cross-platform native CI matrix (**verification infrastructure**) | *(CI branch)* | *(this commit)* |
 | Windows LLC/LLP64 portability fixes (**verified locally with MSVC**) | *(CI branch)* | *(this commit)* |
 | W5 native Windows file I/O and G3A persistence (**verified MSVC/MinGW**) | *(W5 branch)* | *(this commit)* |
+| Glon Worlds K2 integration — M1 SQLite (**experimental, not deployed**) | *(untagged)* | inventory `ba328f8`, M1 `f33391a` |
+| Glon Worlds K2 integration — M2 security (**experimental, not deployed**) | *(untagged)* | M2 `1acd99b` |
+| Glon Worlds K2 integration — M3 HTTP/W5.7 app (**experimental, not deployed**) | *(untagged)* | M3 `d286727` |
+| Glon Worlds K2 integration — M4 task-mode HTTP (**experimental, not deployed**) | *(untagged)* | M4 `8c39cab` |
+| Glon Worlds K2 integration — M5 media/preview (**experimental, not deployed**) | *(untagged)* | M5 `3a3ec52` |
+| Glon Worlds K2 integration — M6 bounded/VOCAB-1 (**experimental, not deployed**) | *(untagged)* | M6 `9f1c3cb` |
+| Glon Worlds K2 integration — M7 qualification (**experimental, not deployed**) | *(untagged)* | M7 `c46ce31` |
+| Glon Worlds K2 integration — M8 performance/recovery (**experimental, not deployed**) | *(untagged)* | M8 `70f1760` |
+| Glon Worlds K2 integration — M9 JSON fast paths (**experimental, not deployed**) | *(untagged)* | M9 `8f79d3f` |
+| Glon Worlds K2 integration — M10 stack recovery (**experimental, not deployed**) | *(untagged)* | M10 `a8bf386` |
+| Glon Worlds K2 integration — M11A list limits (**experimental, not deployed**) | *(untagged)* | M11A `84a45e1` |
+| Glon Worlds K2 integration — M11B UI pagination (**experimental, not deployed**) | *(untagged)* | M11B `de6d1ff` |
+| Glon Worlds K2 integration — M12 release-candidate assessment (**experimental, not deployed**) | *(untagged)* | M12 `1146d55` |
+| Glon Worlds W5.8 — four-tab administration UI (**experimental, not deployed**) | *(untagged)* | W5.8 `7ceac84` |
+| Glon Worlds W5.9 — private one-to-one messages (**experimental, not deployed**) | *(untagged)* | W5.9 `538eb55` |
+
+**Glon Worlds K2 integration (2026-12-01, experimental).** The W5.7 K3
+application is being moved onto the K2 common runtime one capability at a time
+on `development/glon-worlds-k2-integration`, without replacing K2's HTTP
+implementation or touching frozen S1 or production W5.7.3-hotfix.1. M1 adds
+the optional SQLite host and vocabulary: `glon_sqlite.c/h` (bounded service,
+opaque generation-checked handles, file-backend path confinement), a
+`loop`-based `modules/sqlite.glon` (no per-element helper recursion),
+`MODULES=sqlite` with automatic `loop`/`strings-ext` dependencies, and the
+native take/reply driver and pump in `glon.c`. Verified on `server-https`:
+C service tests and Glon acceptance pass, `MODULES=sqlite` and
+`MODULES=file,sqlite` build warning-free, a disposable W5.7 `users.db` copy
+reads and accepts a `messages` write, path escape is rejected, `verify-base`
+and `check-frozen-s1` pass. Remaining code space at full K2 module load is
+1,464 cells; SQLite-only is 4,954. M1 is complete and stopped for review
+before M2. Report: internal engineering note `k2-m1-sqlite` (not part of this repository).
+
+M2 adds the optional security host and vocabulary: `glon_sec.c/h`
+(CSPRNG, SHA-256, scrypt, ct-eq, epoch seconds; bounded fields/outputs and a
+64 MiB scrypt ceiling), a `loop`-based `modules/sec.glon` with no per-byte
+recursion, `MODULES=sec` with automatic `loop`/`strings-ext` dependencies,
+and the native/source take/reply driver plus a combined `drain_pre` that
+polls security and SQLite until both queues are empty. Verified on
+`server-https`: C primitive tests and the Glon acceptance (standard
+SHA-256/scrypt vectors, randomness, ct-eq, time, `'busy`/`'stale-reply`) pass;
+a W5.7-shaped auth chain (random salt -> scrypt 16384/8/1/32 -> ct-eq login ->
+token SHA-256) passes; `MODULES=sec`, `MODULES=sqlite,sec` and
+`MODULES=file,http,task,loop,sqlite,sec` build warning-free; SQLite M1 still
+passes; one program uses sec and SQLite together; `verify-base` and
+`check-frozen-s1` pass. Security adds 17 globals and ~898 loader cells but no
+S1 code cells, so full-set code space is unchanged at 1,464 free. M2 is
+complete and stopped for review before M3; the HTTP pre-response pump and
+task-service draining remain M3/M4 work. Report:
+internal engineering note `k2-m2-sec` (not part of this repository).
+
+M3 makes the K2 synchronous HTTPS path run the W5.7 application: a seventh
+`peer` dispatch field and `http/peer`, an optional pre-response service pump,
+`http/current` kept alive through async callbacks and cleared by the host,
+and `drain_runtime`, which alternates file, SQLite and security work until
+none remains (the startup chain interleaves them). Verified on `server-https`:
+the existing G1 HTTPS suite passes; a focused M3 suite proves async security
+and SQLite callback completion, service error callbacks, handler SIN! -> 500,
+`http/peer`, stale-request rejection and clean shutdown; the real W5.7 app
+runs on a disposable database with homepage delivery, first registration,
+both schema migrations, login, session, CSRF, authenticated post and
+retrieval by two users, preserving IDs, URLs, schema and cookies. Security and
+SQLite add 2 globals/sites and ~48 loader cells to the HTTP module load;
+`file,http,task,loop,sqlite,sec` leaves 2,678 code cells, and the full load
+set leaves 1,464. M3 is complete and stopped for review before M4; task-mode
+HTTP, media and previews remain. Report:
+internal engineering note `k2-m3-http` (not part of this repository).
+
+M4 adds cooperative task-mode HTTP (H2A/H2B/H3E): a bounded bridge request
+table, worker enqueue/wait, an interpreter-owner loop that spawns one task per
+request, drains file/security/SQLite work and collects per-id responses, plus
+`http/task-mode`, `http/task-run`, `http/take-response-for` and
+`http/close-request`. The task-mode list walks use `loop/while`, and the M3
+synchronous path remains the default. Verified on `server-https`: H3C and H3E
+pass (method propagation, SQLite effects, overlap, failures, 3-slot capacity,
+disconnects, after-response, bookkeeping); the real W5.7 app serves concurrent
+registration, login, session refresh, posting, reads, CSRF/unauth failures,
+disconnect and revocation on a disposable database (71 requests, 0 errors,
+~41 MiB peak RSS). M1/M2/M3 acceptance, HTTPS G1 and `verify-base` still pass;
+frozen S1 is unchanged. Task-mode vocabulary adds 10 globals, 7 sites and
+~1,056 loader cells but no S1 code cells; the full load set leaves 1,464 code
+cells. W5.7's single-flight security 503 is preserved and retried by clients.
+M4 is complete and stopped for review before M5; media and previews remain.
+Report: internal engineering note `k2-m4-tasks` (not part of this repository).
+
+M5 adds bounded media and link previews: `glon_media.c/h` (2 MiB uploads,
+1 GiB quota, per-user pending/active/rate limits, one-time tokens, image
+validation, atomic storage, streaming delivery, no managed-heap body) and
+`glon_preview.c/h` (http/https only, public-address checks, DNS pinned with
+CURLOPT_RESOLVE, revalidated redirects, 256 KiB page/2 MiB image caps, 5 s
+timeout, OG image stored via media). The HTTP host gains the upload route,
+X-Glon-Media*/X-Glon-Preview response hooks, media/preview init/shutdown and a
+token-redacting access log; the CLI gains --media-quota, --http-log* and the
+test-only preview loopback switch. Verified on disposable fixtures:
+W5.4A_MEDIA PASS (valid/invalid uploads, size/chunked limits, single-use
+tokens, interrupted uploads, per-user and quota limits, CSRF/auth, concurrent
+uploads, two-client delivery, access-log redaction, restart persistence);
+W5.4B_PREVIEW PASS (metadata, OG image, bounding, caching, redirects,
+SSRF/private/loopback/protocol/credential/timeout, slow-preview isolation,
+concurrency, restart); W5.4_HOST_LIMIT PASS. M1-M4 regressions, verify-base
+and frozen S1 pass. Media/preview are native C and add no Globals/sites/code
+words; the full load set remains 1,464 code cells and ~25,706 loader cells.
+Peak RSS is ~42-43 MiB. Report:
+internal engineering note `k2-m5-media-preview` (not part of this repository).
+
+M6 forks the W5.7 app into `examples/glon-worlds-g3b` and removes the
+synchronous per-element/per-byte recursion: parse-id, page-reverse,
+lines-json, scan-lines, excerpt-lead, auth-blank?, blank?, parse-int and
+digits-end now use loop/while; the SQLite list walks and asset reader remain
+async-tail recursions with constant stack. `modules/web.glon` takes K3's
+bounded form decoder and loops find-byte-slow, ci-loop, form-check-loop and
+form-scan, fixing the 1000-byte query crash and malformed `%zz`. A static
+VOCAB-1 audit finds no cross-source set-word writes. All remaining W5.7
+suites pass: registration/groups, invitations, UI, cache, phase B, schema,
+storage and PWA. M6 boundary tests pass (1024/1025-byte messages, 1000-byte
+and 200-separator queries, task depth vs loop/repeat 5000). M1-M5 regressions,
+verify-base and frozen S1 pass. The full W5.7 load is globals=482/512,
+sites=978/1024, code_free=1312, loader=99,297/500,000, rs_peak=770; peak RSS
+~35-43 MiB. M6 is complete and stopped for review before M7; capacity is the
+main remaining risk. Report:
+internal engineering note `k2-m6-vocab1-bounded` (not part of this repository).
+
+M7 adds reliability qualification and a verified transport fix: CivetWeb
+`tcp_nodelay` (a tiny HTTPS app drops from 46 ms to 0.9 ms/request; the app
+remains host-service bound). The M7 harness runs bounded sequential and
+concurrent W5.7 workloads with auth, groups, messages, media and preview.
+Measured: 10,000 mixed sequential items (10,760 HTTP, 10,510 completed,
+0 errors) in 1,561.8 s, ~6.4/s; 1,000 concurrent (4 workers, 0 errors,
+~6.9/s); 2,000 light auth reads at 20.7/s. DB integrity, no orphan listener,
+no task-slot leak; peak RSS 40.1/36.5/36.4 MiB. Capacity is unchanged
+(globals 482/512, sites 978/1024, code_free 1312, loader 99,297). Task-depth
+classification: the simple recovery is 10/10 SIN!, but post-SIN introspection
+is 10/10 machine fail-stop and is not counted as recovery. A 100k run was
+considered and deferred (projected ~80 min light, ~4.3 h mixed). Qualification:
+conditionally verified for bounded development use, **not production-ready**
+(throughput ~7/s mixed, unproven RSS plateau, no 100k evidence, 30/46 cells of
+headroom). Report:
+internal engineering note `k2-m7-qualification` (not part of this repository).
+
+M8 profiles the W5.7 request path with minimal handlers on the same transport:
+HTTP/task floor 2.9 ms, SQLite SELECT 1 4.8 ms, sec SHA-256 3.0 ms,
+sec+hex 14.8 ms, JSON decode 84.3 ms for a 30-byte document, JSON encode
+4.0 ms, file 1 B 12.5 ms and a 64 KiB 4 KiB-chunk `s/+` fold 493 ms.  JSON
+decode is the principal per-request cost; reads/posts dominate the mixed
+workload.  A verified fix replaces the O(n^2) static-file `s/+` fold with a
+chunk list flattened once by the host: controlled 1k mixed 5.5 -> 6.5 req/s,
+homepage p50 578 -> 204 ms, p95 524 -> 405 ms; capacity stays
+globals 482/512, sites 978/1024, code_free 1312 (loader 99,313).  The
+sec/hex pair-table experiment (16.5 -> 13.5 ms) was reverted because it cost
+three of the 30 free globals.  Task-depth recovery: simple catch is 10/10
+SIN!, post-catch introspection is 10/10 machine fail-stop (a second
+exhaustion with no judge left); the verified mitigation is to end/unwind,
+and a task-level stack-exhausted trampoline or reserved guard headroom is
+proposed but not implemented.  All M1-M7 suites, verify-base and frozen S1
+pass; binaries are unchanged (preview `64b8e697...`).  Report:
+internal engineering note `k2-m8-performance` (not part of this repository).
+
+M9 profiles JSON decoding by document shape and adds safe generic scalar fast
+paths inside the existing J2 state machine: escape-free strings are one span,
+and positive integers of at most nine digits followed by a JSON delimiter are
+converted directly; every other shape falls back to the reference
+`parse-string-loop`/`parse-number-generic`, preserving error ids and limits.
+Controlled before/after: exact 30-byte 82.7 -> 76.8 ms; flat objects
+15.7 -> 12.2 ms; login/post 18.2/12.7 -> 15.7/10.8; array 99.8 -> 82.0;
+HTTP decode 84.3 -> 76.5 ms.  The exact document remains container-bound.
+Capacity: globals 486/512, sites 981/1024, code_free 1312 (unchanged), loader
+99,953.  json-test and all M1-M8 suites pass; frozen S1 unchanged.  A local
+j/while loop (~10%, ~778 code cells) and a strict flat-object fast path were
+considered but not committed.  Report:
+internal engineering note `k2-m9-json` (not part of this repository).
+
+M10 investigated task stack-exhaustion recovery and made **no runtime change**.
+The M7/M8 "post-SIN introspection fail-stop" was a test defect: `mold` is not a
+Glon word, and the same word-lookup fail-stop occurs in a shallow task.  The
+existing guard -> `SIN! [machine stack-exhausted reason]` ->
+RAISE-UNWIND-to-nearest-judge path restores both stacks before landing; the
+task module and HTTP owner then answer 500 and continue.  Verified 20 repeated
+exhaustions per task, 300 sequential and 120 concurrent HTTP exhaustions
+(40 each exhausting/normal/SQLite, 0 errors), first-response ownership, 5
+client aborts, and SQLite use after exhaustion.  Capacity unchanged: globals
+486/512, sites 981/1024, code_free 1312, loader 99,953; binaries byte-identical
+(preview 699,024 B `64b8e697...`, media 631,608 B `f589886a...`).  A task
+trampoline and larger guards were rejected; main-world service-callback
+exhaustion remains a fail-stop and needs a separate callback/task-affinity
+design.  Report: internal engineering note `k2-m10-stack` (not part of this repository).
+
+M11A fixed the list-limit risk found by the M11 read-only audit.  Four W5.7
+main-world callbacks (groups, group members, admin users, invitations) could
+raise an uncaught `SIN! [json too-many-items 32]` at the 33rd row.  They now
+serve conventional 32-row pages via a page-aligned `offset`, detect a 33rd SQL
+row with `LIMIT 33 OFFSET ?`, return HTTP 200 with a bounded `has_more` boolean
+(no 413 merely because more pages exist), and wrap callback
+`json/decode`/`json/encode` in `judge`; empty decoded arrays are normalised to
+`json/array none`.  The generic `json/max-items = 32` is unchanged.  Verified
+with 0, 1, 32, 33 and 64 distinct records for each route, `offset=0/32/64`,
+admin and member routes, complete coverage with no duplicates or omissions,
+user search narrowing, W5.7 registration/invitations/compat, and the M1-M10
+regressions.  Capacity: globals 486/512, sites 993/1024 (+12), code_free 1312
+(unchanged), loader 102,033 (+2,080), rs_peak 770; M11A peak RSS 41,180 KiB; C
+binaries unchanged.  Report:
+internal engineering note `k2-m11a-list-limits` (not part of this repository).
+
+M11B makes the shared W5.7 web UI consume the 32-row pages.  `index.html` stays
+byte-identical to the PWA shell copy; pagination lives in `app-admin.js`
+(loaded by both shells) and pages groups, members, registered users and
+invitations with Previous/Next, using `offset` and `has_more`.  Previous is
+disabled at page 0, Next when `has_more=false`; search terms and selected groups
+are preserved; empty/error states use the existing UI messages.  Verified with
+0/1/32/33/64 records per list, forward/back, search, selected-group
+preservation and error recovery (138 UI checks), plus W5.7 UI/registration/
+invitations/compat, M11A and M10.  Assets: index 65,424 B unchanged;
+app-admin.js 12,934 -> 19,853 B; app.css 15,892 -> 15,954 B.  No Glon capacity
+change.  Report: internal engineering note `k2-m11b-ui` (not part of this repository).
+
+M12 is the release-candidate assessment.  The clean checkout at `1146d55`
+passes the full 35-step native CI suite, the K2/W5.7 application suites
+(registration, invitations, UI, cache, phase B, schema, storage, PWA, M1-M11B),
+and 1,000-request mixed endurance.  Two test-facing corrections were needed:
+the G3A targets now include `loop` (K2 `web.glon` requires it), and the JSON J2
+F5 depth guard was widened from 16 to 32 cells for the accepted M9 fast path
+(measured 136 vs 128; no per-string recursion).  Endurance: 1000 sequential
+7.4 req/s p50 102.3 ms peak RSS 38.3 MiB; 1000 concurrent/4 8.4 req/s p50
+421.7 ms peak 40.4 MiB; zero errors, DB integrity and no orphan.  Clean full-app
+load: globals 486/512 (26 free), sites 993/1024 (31 free), code_free 1312,
+loader 102,033, rs_peak 770.  Verdict: **CONDITIONAL** for public release;
+material blockers are real-browser/PWA verification, K3 client compatibility
+with the paginated list API, and remaining endurance/headroom review.
+Report: internal engineering note `k2-m12-rc` (not part of this repository).
+
+W5.8 replaced the long administration scroll with compact Groups, Members,
+Users and Invitations tabs in the shared `app-admin.js`; `index.html` and the
+PWA shell copy stay byte-identical.  Create Group and Create Invitation forms
+are collapsed behind buttons, the admin Groups tab has its own paged group
+list and selection, and the existing M11A/M11B pagers, search, permissions and
+error messages are retained.  Verified by the real-script DOM harness (157
+checks, including tab visibility/forms/group selection) and W5.7 UI/
+registration/invitations/compat, M11A and M11B.  Assets: app-admin.js
+19,853 -> 27,315 B; app.css 15,954 -> 17,610 B; Glon capacity unchanged
+(486/512 globals, 993/1024 sites, code_free 1312, loader 102,033).  No real
+browser or screenshots were available; visual verification remains pending.
+W5.9 adds application-level one-to-one private messages without a second
+message engine.  A conversation is a reserved two-member group
+(`@pm-<low-id>-<high-id>`); the existing message, reply and media paths keep
+their membership checks, so only the two participants can list, read, post or
+fetch attachments.  `GET /api/groups?pm=1` lists conversations by the other
+participant's display name, `POST /api/groups {"action":"pm","username":...}`
+opens/creates the deterministic pair, and a startup trigger adds exactly the
+two members.  Normal/admin group lists, admin user lists and member listings
+hide or refuse `@pm-` groups; administrators get no automatic access.  The
+shared `app-admin.js` injects the sidebar PRIVATE MESSAGES section, New form
+and `@pm username` navigation command, reusing the existing rendering,
+Markdown, replies, images and polling; `index.html` and the PWA shell copy stay
+byte-identical.  Verified by the new three-user W5.9 suite (privacy, reversed
+order, duplicate prevention, replies, attachments, malformed input, CSRF,
+restart, logout/login, admin non-access), the 177-check DOM harness, W5.7
+UI/registration/invitations/compat, M11A/M11B and W5.8; frozen S1 unchanged.
+Capacity: 486/512 globals, 1,016/1,024 sites (8 free), code_free 1312,
+loader 105,697, rs_peak 770; app-admin.js 27,315 -> 38,331 B, app.css
+17,610 -> 19,063 B, server.glon 180,637 -> 188,574 B.  No real browser or
+screenshots were available; visual verification remains pending.  No live
+deployment.
 
 **Optional I/O and MASM track (experiments, not deployed).** IO-1 through
 MASM-3 are local branches/worktrees. Frozen S1, the HOST table, parser,

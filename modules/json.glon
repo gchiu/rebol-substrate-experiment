@@ -377,9 +377,20 @@ j/parse-string-loop: func [out] [
     s/+ j/ps-out j/ps-buf
 ]
 
+;; M9: an escape-free, control-free string body is one span; anything else
+;; falls back to the reference j/parse-string-loop (escapes, controls,
+;; unterminated input and all error positions are unchanged).
 j/parse-string: func [] [
-    j/pos: + j/pos 1
-    j/parse-string-loop ""
+    j/pf-at: j/raw-special-at j/src + j/pos 1
+    j/pf-b: s/at j/src j/pf-at
+    either = j/pf-b 34 [
+        j/pf-out: s/span j/src + j/pos 1 j/pf-at
+        j/pos: + j/pf-at 1
+        j/pf-out
+    ] [
+        j/pos: + j/pos 1
+        j/parse-string-loop ""
+    ]
 ]
 
 ;; ---- number grammar and value conversion --------------------------------
@@ -470,7 +481,7 @@ j/number-start?: func [b] [
     ]
 ]
 
-j/parse-number: func [] [
+j/parse-number-generic: func [] [
     start: j/pos
     end: s/scan-set j/src start j/num-set
     tok: s/span j/src start end
@@ -481,6 +492,47 @@ j/parse-number: func [] [
             either = n none [ reduce [ 'json-number tok ] ] [ n ]
         ] [ reduce [ 'json-number tok ] ]
     ] [ j/error 'bad-number start ]
+]
+
+;; M9: positive integers of at most nine digits and a JSON delimiter; every
+;; other shape falls back to the reference parser, preserving error ids.
+j/fd-end: 0
+j/fast-digits: func [i n depth] [
+    either >= depth 9 [ j/fd-end: i n ] [
+        j/fd-b: s/at j/src i
+        either j/digit? j/fd-b [
+            j/fast-digits + i 1 + * n 10 - j/fd-b 48 + depth 1
+        ] [ j/fd-end: i n ]
+    ]
+]
+j/delim?: func [b] [
+    either = b none [ 1 ] [
+        either = b 44 [ 1 ] [ either = b 93 [ 1 ] [ either = b 125 [ 1 ] [
+            either = b 32 [ 1 ] [ either = b 9 [ 1 ] [ either = b 10 [ 1 ] [
+                either = b 13 [ 1 ] [ 0 ] ] ] ] ] ] ]
+    ]
+]
+j/parse-number: func [] [
+    j/pn-start: j/pos
+    j/pn-b: s/at j/src j/pn-start
+    either j/digit? j/pn-b [
+        either = j/pn-b 48 [
+            j/pn-next: s/at j/src + j/pn-start 1
+            either j/digit? j/pn-next [ j/parse-number-generic ] [
+                either j/delim? j/pn-next [
+                    j/pos: + j/pn-start 1
+                    0
+                ] [ j/parse-number-generic ]
+            ]
+        ] [
+            j/pn-n: j/fast-digits j/pn-start 0 0
+            j/pn-end: j/fd-end
+            either j/delim? s/at j/src j/pn-end [
+                j/pos: j/pn-end
+                j/pn-n
+            ] [ j/parse-number-generic ]
+        ]
+    ] [ j/parse-number-generic ]
 ]
 
 ;; ---- literals and container decoding ------------------------------------

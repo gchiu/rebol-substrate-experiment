@@ -170,7 +170,7 @@ clean:
 	rm -f s1 fib-profiler fib-timing fib-p6b-bench fib-p10a-bench fib-p10b-bench traffic-bench-o0 traffic-bench-o2 glon-live-native-test demo/shop/glon-live.wasm $(OBJS) r0_s1_fib_profiler.o r0_s1_fib_profiler_prof.o r0_s1_runtime_prof.o
 	rm -f glon-desktop glon-desktop.exe desktop-test patrol-test kaka-test kaka-render-test kaka-life-test kaka-damage-test kaka-terminal-test kaka-wave-test desktop/glon.wasm desktop/prelude.glon desktop/strings.glon desktop/big.txt
 	rm -rf glon glon-lib
-	rm -f .glon-config .glon-config.tmp build/glon.built build/civetweb.built io-file-c-test arch-check m1-smoke m1-smoke.exe
+	rm -f .glon-config .glon-config.tmp build/glon.built build/civetweb.built io-file-c-test arch-check m1-smoke m1-smoke.exe sqlite-test sec-test
 
 # ---- WebAssembly browser demo (Emscripten) --------------------------------
 # Produces web/demo.js (Emscripten runtime + web/glue.js) and web/demo.wasm,
@@ -425,14 +425,21 @@ GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB
 #   MODULES=loop        loop/while, loop/repeat, loop/range at constant
 #                       return-stack depth (loop.glon; TASK-ITER-1; combinable
 #                       with every other module, independent of task)
+#   MODULES=sqlite      optional bounded SQLite database/statement vocabulary
+#                       (glon_sqlite.c + sqlite.glon; sqlite.glon uses loop/*
+#                       and therefore selects loop.glon as a dependency)
+#   MODULES=sec         optional OpenSSL-backed security primitives + sec.glon
+#                       (CSPRNG, SHA-256, scrypt, ct-eq, time; sec.glon uses
+#                       loop/* and therefore selects loop.glon as a dependency)
+#   MODULES=preview     bounded webpage metadata/OG-image fetch (needs http+file)
 #
 # Unknown names fail at build time.  Modules are additive: a minimal build
 # never compiles or links any module object, source or Glon library.
 comma := ,
 GLON_MODULE_LIST := $(subst $(comma), ,$(strip $(MODULES)))
-GLON_MODULE_UNKNOWN := $(filter-out file http task loop,$(GLON_MODULE_LIST))
+GLON_MODULE_UNKNOWN := $(filter-out file http task loop sqlite sec preview,$(GLON_MODULE_LIST))
 ifneq ($(strip $(GLON_MODULE_UNKNOWN)),)
-  $(error unknown MODULES='$(MODULES)'; supported values: file, http, task, loop and combinations)
+  $(error unknown MODULES='$(MODULES)'; supported values: file, http, task, loop, sqlite, sec, preview and combinations)
 endif
 
 GLON_MODULE_SRCS :=
@@ -468,14 +475,60 @@ OPENSSL_LIBS ?= -lssl -lcrypto
 SQLITE_CFLAGS ?=
 SQLITE_LIBS ?= -lsqlite3
 
+# M5: libcurl is the only extra build dependency of the optional preview
+# module.  CURL_CFLAGS/CURL_LIBS point at a non-default installation.
+CURL_CFLAGS ?=
+CURL_LIBS ?= -lcurl
+
 # The HTTP server does not create M1 tasks.  The G3 application plus the
 # transient per-request source expression outgrow the default 14,800-cell
 # loader heap; those builds select MEM_PROFILE=constrained-notask (no task
 # arena or table, loader 25,536 cells).  GLON_HTTP_RECLAIM_M1=1 is a
 # deprecated alias for it (see the memory-profile section).
 
+ifneq ($(filter sqlite,$(GLON_MODULE_LIST)),)
+  GLON_MODULE_SRCS += glon_sqlite.c
+  GLON_MODULE_CFLAGS += -DGLON_MODULE_SQLITE -DR0S1_HOST_VALUES $(SQLITE_CFLAGS)
+  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/sqlite.glon
+  GLON_MODULE_LDLIBS += $(SQLITE_LIBS)
+  # SQLite reuses the file backend's canonical path confinement.  Compile the
+  # platform backend when the file module itself is not selected.
+  ifeq ($(filter file,$(GLON_MODULE_LIST)),)
+    ifeq ($(OS),Windows_NT)
+      GLON_MODULE_SRCS += glon_io_file_windows.c
+    else
+      GLON_MODULE_SRCS += glon_io_file_posix.c
+    endif
+  endif
+endif
+
+ifneq ($(filter sec,$(GLON_MODULE_LIST)),)
+  GLON_MODULE_SRCS += glon_sec.c
+  GLON_MODULE_CFLAGS += -DGLON_MODULE_SEC -DR0S1_HOST_VALUES $(OPENSSL_CFLAGS)
+  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/sec.glon
+  GLON_MODULE_LDLIBS += $(OPENSSL_LIBS)
+endif
+
+# sec.glon, sqlite.glon and http.glon's task-mode helpers use loop/while and
+# loop/repeat for bounded walks.  Select loop.glon once when needed.
+GLON_NEEDS_LOOP :=
+ifneq ($(filter sec sqlite,$(GLON_MODULE_LIST)),)
+  GLON_NEEDS_LOOP := 1
+endif
 ifneq ($(filter http,$(GLON_MODULE_LIST)),)
-  GLON_MODULE_SRCS += glon_http.c
+  ifneq ($(filter task,$(GLON_MODULE_LIST)),)
+    GLON_NEEDS_LOOP := 1
+  endif
+endif
+ifneq ($(GLON_NEEDS_LOOP),)
+  ifeq ($(filter loop,$(GLON_MODULE_LIST)),)
+    GLON_MODULE_CFLAGS += -DGLON_MODULE_LOOP
+    GLON_MODULE_LIBS += $(GLON_LIB_DIR)/loop.glon
+  endif
+endif
+
+ifneq ($(filter http,$(GLON_MODULE_LIST)),)
+  GLON_MODULE_SRCS += glon_http.c glon_media.c
   GLON_MODULE_OBJS += third_party/civetweb/civetweb.o
   GLON_MODULE_CFLAGS += -DGLON_MODULE_HTTP -Ithird_party/civetweb $(OPENSSL_CFLAGS)
   GLON_MODULE_LIBS += $(GLON_LIB_DIR)/http.glon
@@ -484,6 +537,18 @@ ifneq ($(filter http,$(GLON_MODULE_LIST)),)
     GLON_MODULE_LDLIBS += -lws2_32
   endif
 endif
+ifneq ($(filter preview,$(GLON_MODULE_LIST)),)
+  ifeq ($(filter http,$(GLON_MODULE_LIST)),)
+    $(error MODULES=preview requires http)
+  endif
+  ifeq ($(filter file,$(GLON_MODULE_LIST)),)
+    $(error MODULES=preview requires file)
+  endif
+  GLON_MODULE_SRCS += glon_preview.c
+  GLON_MODULE_CFLAGS += -DGLON_MODULE_PREVIEW $(OPENSSL_CFLAGS) $(CURL_CFLAGS)
+  GLON_MODULE_LDLIBS += $(OPENSSL_LIBS) $(CURL_LIBS)
+endif
+
 # GPK-1 R3: the host value builder (r0_s1_hv_*; no emitted code) behind
 # --host-bridge native in the file and HTTP modules; source stays the default
 ifneq ($(filter file http,$(GLON_MODULE_LIST)),)
@@ -607,6 +672,14 @@ $(GLON_LIB_DIR)/http.glon: modules/http.glon
 	@mkdir -p $(GLON_LIB_DIR)
 	cp $< $@
 
+$(GLON_LIB_DIR)/sqlite.glon: modules/sqlite.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+$(GLON_LIB_DIR)/sec.glon: modules/sec.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
 $(GLON_LIB_DIR)/task.glon: modules/task.glon
 	@mkdir -p $(GLON_LIB_DIR)
 	cp $< $@
@@ -616,6 +689,31 @@ $(GLON_LIB_DIR)/loop.glon: modules/loop.glon
 	cp $< $@
 
 glon-lib: $(GLON_LIBS)
+
+sqlite-m1-test: sqlite-test
+	$(MAKE) --no-print-directory glon MODULES=sqlite MEM_PROFILE=server-https \
+	    SQLITE_CFLAGS="$(SQLITE_CFLAGS)" SQLITE_LIBS="$(SQLITE_LIBS)"
+	python3 tests/sqlite-g3d/acceptance.py --glon ./glon
+.PHONY: sqlite-m1-test
+
+sqlite-test: tests/sqlite-g3d/sqlite_tests.c glon_sqlite.c glon_sqlite.h glon_io_file_posix.c glon_io_file.h
+	$(CC) $(CFLAGS) $(SQLITE_CFLAGS) -I. -o sqlite-test tests/sqlite-g3d/sqlite_tests.c glon_sqlite.c glon_io_file_posix.c $(SQLITE_LIBS)
+	rm -rf /tmp/glon-sqlite-c-test
+	mkdir -p /tmp/glon-sqlite-c-test
+	./sqlite-test /tmp/glon-sqlite-c-test
+	rm -rf /tmp/glon-sqlite-c-test
+.PHONY: sqlite-test
+
+sec-m2-test: sec-test
+	$(MAKE) --no-print-directory glon MODULES=sec MEM_PROFILE=server-https \
+	    OPENSSL_CFLAGS="$(OPENSSL_CFLAGS)" OPENSSL_LIBS="$(OPENSSL_LIBS)"
+	python3 tests/security-g3c/acceptance.py --glon ./glon
+.PHONY: sec-m2-test
+
+sec-test: tests/security-g3c/sec_tests.c glon_sec.c glon_sec.h
+	$(CC) $(CFLAGS) $(OPENSSL_CFLAGS) -I. -o sec-test tests/security-g3c/sec_tests.c glon_sec.c $(OPENSSL_LIBS)
+	./sec-test
+.PHONY: sec-test
 
 glon-smoke: glon
 	./glon-smoke.sh
@@ -684,6 +782,252 @@ https-g1-test:
 	python3 tests/https-g1/acceptance.py --glon ./glon
 	$(MAKE) --no-print-directory glon MODULES=http
 
+# ---- M7 reliability and qualification ------------------------------------
+W57_PREVIEW_BUILD = $(MAKE) --no-print-directory glon \
+    MODULES=file,http,sqlite,sec,task,preview MEM_PROFILE=server-https \
+    SQLITE_CFLAGS="$(SQLITE_CFLAGS)" SQLITE_LIBS="$(SQLITE_LIBS)" \
+    CURL_CFLAGS="$(CURL_CFLAGS)" CURL_LIBS="$(CURL_LIBS)"
+
+w57-m9-bench:
+	$(MAKE) --no-print-directory glon MODULES=file,http,task,loop MEM_PROFILE=server-https
+	python3 tests/glon-worlds-m9/decode_bench.py --module modules/json.glon
+.PHONY: w57-m9-bench
+
+# M10: task stack-exhaustion recovery.  The CLI test proves repeated recovery
+# and task isolation; the HTTP test proves the owner answers 500, keeps the
+# first response, releases slots and keeps serving under bounded load.
+w57-m10-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-m10/check.py
+	python3 tests/glon-worlds-m10/http_exhaustion.py
+.PHONY: w57-m10-test
+
+# M11A: JSON list-limit safety.  Seeds 0/1/32/33/64 groups, members, users and
+# invitations and exercises the four real routes; every page is HTTP 200 with a
+# bounded has_more flag, using offset=0/32/64 without halting the server.
+w57-m11a-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-m11a/list_limits.py
+.PHONY: w57-m11a-test
+
+# M11B: UI Previous/Next pagination for groups, members, users and invitations.
+# Node harness loads the real index/app-admin scripts with a stubbed DOM/fetch.
+w57-m11b-test:
+	node tests/glon-worlds-m11b/ui_pagination.js
+.PHONY: w57-m11b-test
+
+# W5.8: administration tab redesign.  The shared harness loads the real
+# index/app-admin scripts and checks tabs, collapsible forms, group selection
+# and the M11A/M11B pagination paths.
+w58-ui-test:
+	node tests/glon-worlds-m11b/ui_pagination.js
+.PHONY: w58-ui-test
+
+w57-m8-profile:
+	$(W57_PREVIEW_BUILD)
+	python3 tests/glon-worlds-m8/profile.py
+.PHONY: w57-m8-profile
+
+w57-m7-depth-test:
+	$(W57_PREVIEW_BUILD)
+	python3 tests/glon-worlds-m7/depth-classify.py
+.PHONY: w57-m7-depth-test
+
+w57-m7-endurance:
+	$(W57_PREVIEW_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 -u tests/glon-worlds-m7/endurance.py --requests 10000 --concurrency 1
+.PHONY: w57-m7-endurance
+
+w57-m7-concurrent:
+	$(W57_PREVIEW_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 -u tests/glon-worlds-m7/endurance.py --requests 1000 --concurrency 4
+.PHONY: w57-m7-concurrent
+
+# ---- M6 boundary tests ---------------------------------------------------
+w57-m6-large-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-m6/large-inputs.py
+.PHONY: w57-m6-large-test
+
+w57-m6-depth-test:
+	$(W57_BUILD)
+	python3 tests/glon-worlds-m6/depth-check.py
+.PHONY: w57-m6-depth-test
+
+w57-m6-test: w57-m6-large-test w57-m6-depth-test
+.PHONY: w57-m6-test
+
+# ---- Remaining W5.7 application suites (M6) ------------------------------
+W57_BUILD = $(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec,task \
+    MEM_PROFILE=server-https SQLITE_CFLAGS="$(SQLITE_CFLAGS)" SQLITE_LIBS="$(SQLITE_LIBS)"
+
+# W5.9: three-user private-message privacy, persistence, replies and media.
+w59-pm-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.9/private_messages.py
+.PHONY: w59-pm-test
+
+# W5.10: reproducible source build and full local acceptance from a clean
+# checkout.  Use GLON_DEPS for pinned headers, or install the system
+# libsqlite3-dev/libcurl4-openssl-dev/libssl-dev packages.
+worlds-build:
+	sh scripts/worlds-build.sh
+.PHONY: worlds-build
+
+worlds-test:
+	sh scripts/worlds-test.sh
+.PHONY: worlds-test
+
+w57-registration-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.7/registration_groups.py
+.PHONY: w57-registration-test
+
+w57-invitations-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.7/invitations.py
+.PHONY: w57-invitations-test
+
+w57-ui-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.7/ui.py
+.PHONY: w57-ui-test
+
+w57-cache-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.7/cache.py
+.PHONY: w57-cache-test
+
+w57-phase-b-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.7/phase_b.py
+.PHONY: w57-phase-b-test
+
+w57-schema-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.7/schema.py
+.PHONY: w57-schema-test
+
+w57-storage-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.7/storage.py
+.PHONY: w57-storage-test
+
+w57-pwa-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.6-pwa/pwa.py
+.PHONY: w57-pwa-test
+
+# Sequential combined run; each suite uses a disposable fixture.
+w57-compat-test:
+	$(W57_BUILD)
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.7/registration_groups.py
+	python3 tests/glon-worlds-w5.7/invitations.py
+	python3 tests/glon-worlds-w5.7/ui.py
+	python3 tests/glon-worlds-w5.7/cache.py
+	python3 tests/glon-worlds-w5.7/phase_b.py
+	python3 tests/glon-worlds-w5.7/schema.py
+	python3 tests/glon-worlds-w5.7/storage.py
+	python3 tests/glon-worlds-w5.6-pwa/pwa.py
+	python3 tests/glon-worlds-w5.9/private_messages.py
+.PHONY: w57-compat-test
+
+# ---- Media and link preview (M5) -----------------------------------------
+# The K3 W5.4 suites run the real W5.7 app (read-only K3 source) against K2.
+w5.4-host-limit-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec,task MEM_PROFILE=server-https \
+	    SQLITE_CFLAGS="$(SQLITE_CFLAGS)" SQLITE_LIBS="$(SQLITE_LIBS)"
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.4/limits.py
+.PHONY: w5.4-host-limit-test
+
+w5.4-media-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec,task MEM_PROFILE=server-https \
+	    SQLITE_CFLAGS="$(SQLITE_CFLAGS)" SQLITE_LIBS="$(SQLITE_LIBS)"
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.4/media.py
+.PHONY: w5.4-media-test
+
+w5.4-test: w5.4-host-limit-test w5.4-media-test
+.PHONY: w5.4-test
+
+w5.4b-preview-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec,task,preview MEM_PROFILE=server-https \
+	    SQLITE_CFLAGS="$(SQLITE_CFLAGS)" SQLITE_LIBS="$(SQLITE_LIBS)" \
+	    CURL_CFLAGS="$(CURL_CFLAGS)" CURL_LIBS="$(CURL_LIBS)"
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-w5.4/preview.py
+.PHONY: w5.4b-preview-test
+
+w5.4b-test: w5.4-test w5.4b-preview-test
+.PHONY: w5.4b-test
+
+# ---- Task-mode HTTP concurrency (M4) -------------------------------------
+# H2A/H2B/H3E cooperative task HTTP.  server-https has 3 task slots, matching
+# the h3e capacity expectation.
+h3c-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,task MEM_PROFILE=server-https \
+	    SQLITE_CFLAGS="$(SQLITE_CFLAGS)" SQLITE_LIBS="$(SQLITE_LIBS)"
+	tests/https-g1/make-cert.sh
+	python3 tests/h3c/acceptance.py
+.PHONY: h3c-test
+
+h3e-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,task MEM_PROFILE=server-https \
+	    SQLITE_CFLAGS="$(SQLITE_CFLAGS)" SQLITE_LIBS="$(SQLITE_LIBS)"
+	tests/https-g1/make-cert.sh
+	python3 tests/h3e/acceptance.py
+.PHONY: h3e-test
+
+# ---- W5.7 application on the K2 runtime (M3) ------------------------------
+# Single-worker synchronous HTTP, native host bridge, pre-response pump and a
+# disposable database.  The K3 worktree is read-only input for the app source,
+# web assets and the two schema migrations.
+w57-m3-test:
+	./check-frozen-s1.sh
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec MEM_PROFILE=server-https \
+	    SQLITE_CFLAGS="$(SQLITE_CFLAGS)" SQLITE_LIBS="$(SQLITE_LIBS)"
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-m3/acceptance.py --glon ./glon
+.PHONY: w57-m3-test
+
+# ---- W5.7 concurrent application (M4) -------------------------------------
+# Task-mode HTTP on the real W5.7 app: concurrent registration, login, session
+# checks, posting and reads, CSRF/unauth failures, disconnect and revocation.
+w57-m4-test:
+	./check-frozen-s1.sh
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec,task MEM_PROFILE=server-https \
+	    SQLITE_CFLAGS="$(SQLITE_CFLAGS)" SQLITE_LIBS="$(SQLITE_LIBS)"
+	tests/https-g1/make-cert.sh
+	python3 tests/glon-worlds-m4/acceptance.py --glon ./glon
+.PHONY: w57-m4-test
+
+# ---- Optional HTTPS module (M3) --------------------------------------------
+# W5.7-enabling HTTP path: seven-field dispatch (peer), pre-response SQLite/
+# security pump, async callback completion and request lifecycle safety.
+https-m3-test:
+	./check-frozen-s1.sh
+	$(MAKE) --no-print-directory glon MODULES=file,http,sqlite,sec MEM_PROFILE=server-https \
+	    SQLITE_CFLAGS="$(SQLITE_CFLAGS)" SQLITE_LIBS="$(SQLITE_LIBS)"
+	tests/https-g1/make-cert.sh
+	python3 tests/https-m3/acceptance.py --glon ./glon
+.PHONY: https-m3-test
+
 # ---- Optional HTTPS module (G2) --------------------------------------------
 # Retain the G1 suite, then exercise G2 routing/inspection under both HTTP and
 # file+http builds.  Bounded and local-only; requires libssl-dev and openssl.
@@ -725,23 +1069,25 @@ https-g3-test:
 	$(MAKE) --no-print-directory glon MODULES=http MEM_PROFILE=constrained-notask
 
 # ---- G3A: grouped membership register with NDJSON persistence --------------
+# K2 modules/web.glon uses loop/while, so G3A builds include loop.glon; the
+# K3 reference's recursive web module did not need it.
 # The app lives in examples/https-g3a and uses the large profile.  The caller
 # supplies the local OpenSSL C_INCLUDE_PATH/LIBRARY_PATH (see the build notes),
 # or installs libssl-dev.  The acceptance suite is local-only and bounded.
 https-g3a-test:
-	$(MAKE) --no-print-directory glon MODULES=file,http MEM_PROFILE=server
+	$(MAKE) --no-print-directory glon MODULES=file,http,loop MEM_PROFILE=server
 	tests/https-g1/make-cert.sh
 	python3 tests/https-g3a/acceptance.py --glon $(CURDIR)/glon
 .PHONY: https-g3a-test
 
 https-g3a-scale:
-	$(MAKE) --no-print-directory glon MODULES=file,http MEM_PROFILE=server
+	$(MAKE) --no-print-directory glon MODULES=file,http,loop MEM_PROFILE=server
 	tests/https-g1/make-cert.sh
 	python3 tests/https-g3a/scale.py --glon $(CURDIR)/glon --sizes 10,100,1000
 .PHONY: https-g3a-scale
 
 https-g3a-endurance:
-	$(MAKE) --no-print-directory glon MODULES=file,http MEM_PROFILE=server
+	$(MAKE) --no-print-directory glon MODULES=file,http,loop MEM_PROFILE=server
 	tests/https-g1/make-cert.sh
 	python3 tests/https-g3a/endurance.py --glon $(CURDIR)/glon --requests 1000 --workers 1
 .PHONY: https-g3a-endurance

@@ -146,5 +146,5 @@ Fresh clone of commit `b0ee0bdd`, the base this document describes, in a scratch
 ## 7. Provenance
 
 - **Reports:** `GPK-1-R2-REPORT.md`, `GPK-1-R3-REPORT.md`, `TASK-ITER-1-REPORT.md`, `TASK-ITER-1-CORRECTION-REPORT.md` (owner's diagnostics tree).
-- **OpenViking:** `viking://resources/glon/engineering-memory/` (`task-iter-1-correction`, `issue-http-source-511`, `gpk-1-r3-host-values`, `gpk-1-r2-implementation`).
+- **Engineering memory:** the internal archive (not part of this repository) records `task-iter-1-correction`, `issue-http-source-511`, `gpk-1-r3-host-values` and `gpk-1-r2-implementation`.
 - **Linux acceptance of `aaf2bf88`:** native suite 35/35; `profile-check`, `profile-reject-check`, `profile-common-test` and `mem-diff-test` pass; frozen S1 OK.

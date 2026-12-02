@@ -1,0 +1,54 @@
+[
+sqlite/open "m1.db"
+    func [db] [
+        sqlite/exec db "CREATE TABLE m1(id INTEGER PRIMARY KEY, value TEXT NOT NULL)"
+            func [created] [
+                sqlite/prepare db "INSERT INTO m1(id,value) VALUES (?,?)"
+                    func [ins] [
+                        sqlite/bind-int ins 1 7
+                            func [b1] [
+                                sqlite/bind-text ins 2 "hello"
+                                    func [b2] [
+                                        sqlite/step ins
+                                            func [done] [
+                                                sqlite/finalize ins
+                                                    func [f] [
+                                                        sqlite/prepare db "SELECT value FROM m1 WHERE id=?"
+                                                            func [sel] [
+                                                                sqlite/bind-int sel 1 7
+                                                                    func [b3] [
+                                                                        sqlite/step sel
+                                                                            func [row] [
+                                                                                either str-eq block-at row 0 "hello" [
+                                                                                    s/print "SQLITE_M1_ROW_OK"
+                                                                                ] [
+                                                                                    s/print "SQLITE_M1_ROW_BAD"
+                                                                                ]
+                                                                                sqlite/finalize sel
+                                                                                    func [f2] [
+                                                                                        sqlite/close db
+                                                                                            func [c] [ s/print "SQLITE_M1_PASS" ]
+                                                                                            func [e] [ s/print "SQLITE_M1_CLOSE_FAIL" ]
+                                                                                    ]
+                                                                                    func [e] [ s/print "SQLITE_M1_FINALIZE_FAIL" ]
+                                                                            ]
+                                                                            func [e] [ s/print "SQLITE_M1_SELECT_FAIL" ]
+                                                                    ]
+                                                                    func [e] [ s/print "SQLITE_M1_BIND_FAIL" ]
+                                                            ]
+                                                            func [e] [ s/print "SQLITE_M1_PREPARE_SELECT_FAIL" ]
+                                                    ]
+                                                    func [e] [ s/print "SQLITE_M1_FINALIZE_INSERT_FAIL" ]
+                                            ]
+                                            func [e] [ s/print "SQLITE_M1_INSERT_FAIL" ]
+                                    ]
+                                    func [e] [ s/print "SQLITE_M1_BIND_TEXT_FAIL" ]
+                            ]
+                            func [e] [ s/print "SQLITE_M1_BIND_INT_FAIL" ]
+                    ]
+                    func [e] [ s/print "SQLITE_M1_PREPARE_INSERT_FAIL" ]
+            ]
+            func [e] [ s/print "SQLITE_M1_CREATE_FAIL" ]
+    ]
+    func [e] [ s/print "SQLITE_M1_OPEN_FAIL" ]
+]

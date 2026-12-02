@@ -224,8 +224,11 @@ t2/q64: t2/js t2/double t2/e t2/q 5
 t2/d64: t2/depth t2/q64
 t2/d32x64: t2/depth t2/arr 32 t2/q64
 s/print s/+ "  depth: 1 string of 32 escapes " s/+ s/from-int t2/d64 s/+ ", array of 32 such strings " s/from-int t2/d32x64
+;; M9's scalar string fast path adds a small constant activation per string:
+;; 32 escaped strings add 8 cells over the old 16-cell margin (136 vs 128).
+;; Keep a tight 32-cell margin; per-string recursion would add thousands.
 t2/true "F5 32 strings of 32 escapes cost no more than one such string over 32 short ones"
-    <= - t2/d32x64 t2/da32 + - t2/d64 t2/d1 16
+    <= - t2/d32x64 t2/da32 + - t2/d64 t2/d1 32
 t2/s10000: none t2/sink: none t2/q500: none t2/q500d: none t2/n1000: none t2/mix: none
 ]
 

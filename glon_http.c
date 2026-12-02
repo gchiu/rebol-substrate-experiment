@@ -12,8 +12,12 @@
 
 #define _GNU_SOURCE
 #include "glon_http.h"
+#include "glon_media.h"
 #include "r0_s1.h"
 #include "m1_layout.h"
+#ifdef GLON_MODULE_PREVIEW
+#include "glon_preview.h"
+#endif
 
 #include "civetweb.h"
 
@@ -25,9 +29,18 @@
 #include <strings.h>
 #include <unistd.h>
 #endif
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
+#ifdef _WIN32
+#include <direct.h>
+#define http_mkdir(p) _mkdir(p)
+#else
+#include <sys/stat.h>
+#define http_mkdir(p) mkdir((p), 0755)
+#endif
 
 #define GLON_HTTP_SRC_CAP 65536
 #define GLON_HTTP_CTYPE_CAP ((size_t)GLON_HTTP_TYPE_CAP)
@@ -60,7 +73,144 @@ typedef struct {
 
 static http_state http;
 
+/* ---- H2A bounded bridge request table ---------------------------------- *
+ * In bridge mode a CivetWeb worker copies the request into a slot and waits
+ * (without the lock) while the interpreter-owner loop runs the Glon dispatch
+ * and drains async I/O.  No worker ever enters the Glon evaluator. */
+enum { BRIDGE_EMPTY = 0, BRIDGE_QUEUED, BRIDGE_PROCESSING,
+       BRIDGE_COMPLETED, BRIDGE_CANCELLED,
+       /* H3E: task finished, async queues drained, no response -> 500. */
+       BRIDGE_NO_RESPONSE,
+       /* H3E: worker done with the slot; the owner must close the request. */
+       BRIDGE_CLOSING };
+
+typedef struct {
+    int state;
+    unsigned long id;
+    struct mg_connection *conn;
+    char method[GLON_HTTP_METHOD_CAP];
+    char path[GLON_HTTP_URI_CAP];
+    char query[GLON_HTTP_QUERY_CAP];
+    size_t body_len;
+    unsigned char body[GLON_HTTP_REQUEST_BODY_HARD];
+    unsigned header_count;
+    char header_names[GLON_HTTP_MAX_REQUEST_HEADERS][GLON_HTTP_HEADER_NAME_CAP];
+    char header_values[GLON_HTTP_MAX_REQUEST_HEADERS][GLON_HTTP_HEADER_VALUE_CAP];
+    char peer[48];
+    http_response resp;
+    double deadline;
+    cell task;      /* H2B: Glon task handle (0 = none) */
+    int abandoned;  /* H3E: ended without a delivered response */
+} http_bridge_req;
+
+static http_bridge_req http_bridge[GLON_HTTP_MAX_BRIDGE_REQUESTS];
+static pthread_cond_t http_bridge_cond;
+
 static volatile sig_atomic_t signal_stop_flag;
+
+/* ---- optional access log ------------------------------------------------ *
+ * Records a sanitised method/path/status line.  Query strings, request bodies,
+ * cookies and upload capabilities are never written; the one-time upload token
+ * is replaced by <redacted>. */
+static FILE *http_log_fp;
+static char http_log_path[1024];
+static unsigned long http_log_size;
+static unsigned long http_log_max = 5UL * 1024UL * 1024UL;
+static unsigned http_log_backups = 3;
+static pthread_mutex_t http_log_lock = PTHREAD_MUTEX_INITIALIZER;
+
+static void http_log_mkdir(const char *path) {
+    char tmp[1024];
+    snprintf(tmp, sizeof tmp, "%s", path);
+    char *slash = strrchr(tmp, '/');
+    if (!slash || slash == tmp) return;
+    *slash = 0;
+    if (tmp[0]) (void)http_mkdir(tmp);
+}
+
+static void http_log_rotate(void) {
+    char from[1100], to[1100];
+    if (http_log_fp) { fclose(http_log_fp); http_log_fp = NULL; }
+    for (int i = (int)http_log_backups - 1; i >= 1; i--) {
+        snprintf(from, sizeof from, "%s.%d", http_log_path, i);
+        snprintf(to, sizeof to, "%s.%d", http_log_path, i + 1);
+        (void)rename(from, to);
+    }
+    snprintf(to, sizeof to, "%s.1", http_log_path);
+    (void)rename(http_log_path, to);
+    http_log_fp = fopen(http_log_path, "a");
+    http_log_size = 0;
+}
+
+static void http_log_open(const char *path, unsigned long max_bytes,
+                          unsigned backups) {
+    snprintf(http_log_path, sizeof http_log_path, "%s", path);
+    http_log_max = max_bytes ? max_bytes : 5UL * 1024UL * 1024UL;
+    http_log_backups = backups ? backups : 3;
+    http_log_mkdir(http_log_path);
+    http_log_fp = fopen(http_log_path, "a");
+    if (http_log_fp) {
+        (void)fseek(http_log_fp, 0, SEEK_END);
+        http_log_size = (unsigned long)ftell(http_log_fp);
+    }
+}
+
+static void http_log_emit(const char *fmt, ...) {
+    pthread_mutex_lock(&http_log_lock);
+    if (!http_log_fp) { pthread_mutex_unlock(&http_log_lock); return; }
+    char line[1024];
+    va_list ap;
+    va_start(ap, fmt);
+    int n = vsnprintf(line, sizeof line, fmt, ap);
+    va_end(ap);
+    if (n < 0) { pthread_mutex_unlock(&http_log_lock); return; }
+    char ts[32];
+    time_t t = time(NULL);
+    struct tm tmv;
+    struct tm *tp = gmtime(&t);
+    if (tp) { tmv = *tp; strftime(ts, sizeof ts, "%Y-%m-%dT%H:%M:%SZ", &tmv); }
+    else snprintf(ts, sizeof ts, "1970-01-01T00:00:00Z");
+    char out[1100];
+    int m = snprintf(out, sizeof out, "%s %s\n", ts, line);
+    if (m < 0) { pthread_mutex_unlock(&http_log_lock); return; }
+    size_t olen = (size_t)m < sizeof out ? (size_t)m : sizeof out - 1;
+    if (http_log_size > 0 && http_log_size + olen > http_log_max)
+        http_log_rotate();
+    if (http_log_fp) {
+        (void)fwrite(out, 1, olen, http_log_fp);
+        (void)fflush(http_log_fp);
+        http_log_size += olen;
+    }
+    pthread_mutex_unlock(&http_log_lock);
+}
+
+static int http_log_access(const struct mg_connection *conn,
+                           const char *message) {
+    (void)message;
+    const struct mg_request_info *ri = mg_get_request_info(conn);
+    const char *method = (ri && ri->request_method) ? ri->request_method : "-";
+    const char *path = (ri && ri->local_uri) ? ri->local_uri
+                     : (ri && ri->request_uri) ? ri->request_uri : "-";
+    char clean[512];
+    snprintf(clean, sizeof clean, "%s", path);
+    char *q = strchr(clean, '?');
+    if (q) *q = 0;
+    static const char upload_prefix[] = "/api/images/upload/";
+    if (strncmp(clean, upload_prefix, sizeof upload_prefix - 1) == 0)
+        snprintf(clean, sizeof clean, "/api/images/upload/<redacted>");
+    int status = 0;
+    const char *q1 = strchr(message, '"');
+    if (q1) {
+        const char *q2 = strchr(q1 + 1, '"');
+        if (q2) {
+            const char *sp = q2 + 1;
+            while (*sp == ' ') sp++;
+            status = atoi(sp);
+        }
+    }
+    http_log_emit("access method=%s path=%s status=%d", method, clean, status);
+    return 1;
+}
 
 /* ---- source builder ------------------------------------------------------ */
 
@@ -100,7 +250,7 @@ static void hs_string(http_src *b, const unsigned char *bytes, size_t n) {
 
 /* ---- one session turn ---------------------------------------------------- */
 
-static int http_run_expression(const char *src, r0_s1_outcome *oc) {
+static int http_run_expression_ex(const char *src, r0_s1_outcome *oc, int hold) {
     cell save_lhp = M[GC_LOADER_HP];
     int perr = 0;
     cell prog = r0_s1_parse(src, &perr);
@@ -110,8 +260,15 @@ static int http_run_expression(const char *src, r0_s1_outcome *oc) {
         return -1;
     }
     int r = r0_s1_session_run_block(prog, oc);
-    M[GC_LOADER_HP] = save_lhp;
+    /* hold=1 keeps the parsed block (and nested blocks) in the loader so a
+     * spawned task can still read its body after this call; the owner loop
+     * restores the frontier once the task has consumed it. */
+    if (!hold) M[GC_LOADER_HP] = save_lhp;
     return r;
+}
+
+static int http_run_expression(const char *src, r0_s1_outcome *oc) {
+    return http_run_expression_ex(src, oc, 0);
 }
 
 static void http_outcome_text(const r0_s1_outcome *oc, char *err, size_t errcap) {
@@ -197,11 +354,12 @@ static cell hv_text(r0_s1_hv *h, cell *e, int *n, const unsigned char *bytes, si
 static int http_dispatch_native(unsigned long id, const char *method,
                                 const char *path, const char *query,
                                 const unsigned char *body, size_t body_len,
+                                const char *peer,
                                 const struct mg_request_info *ri,
                                 char *err, size_t errcap) {
     r0_s1_hv h;
     r0_s1_hv_begin(&h);
-    cell e[12], hs[4 * GLON_HTTP_MAX_REQUEST_HEADERS];
+    cell e[16], hs[4 * GLON_HTTP_MAX_REQUEST_HEADERS];
     int n = 0, nh = 0;
     e[n++] = r0_s1_hv_word(&h, "http/dispatch");
     e[n++] = r0_s1_hv_int(&h, (long long)id);
@@ -220,6 +378,7 @@ static int http_dispatch_native(unsigned long id, const char *method,
         hv_text(&h, hs, &nh, (const unsigned char *)value, strlen(value));
     }
     e[n++] = r0_s1_hv_block(&h, hs, (size_t)nh);
+    hv_text(&h, e, &n, (const unsigned char *)peer, strlen(peer));
     cell prog = r0_s1_hv_block(&h, e, (size_t)n);
     r0_s1_outcome oc;
     int kind = r0_s1_hv_failed(&h);
@@ -242,11 +401,12 @@ static int http_dispatch_native(unsigned long id, const char *method,
 static int http_dispatch(unsigned long id, const char *method,
                          const char *path, const char *query,
                          const unsigned char *body, size_t body_len,
+                         const char *peer,
                          const struct mg_request_info *ri,
                          char *err, size_t errcap) {
 #ifdef R0S1_HOST_VALUES
     if (http.cfg.host_bridge_native)
-        return http_dispatch_native(id, method, path, query, body, body_len, ri, err, errcap);
+        return http_dispatch_native(id, method, path, query, body, body_len, peer, ri, err, errcap);
 #endif
     char src[GLON_HTTP_SRC_CAP];
     http_src b = { src, 0, sizeof src, 0 };
@@ -274,7 +434,9 @@ static int http_dispatch(unsigned long id, const char *method,
         hs_byte(&b, ' ');
         hs_string(&b, (const unsigned char *)value, strlen(value));
     }
-    hs_text(&b, " ] ]");
+    hs_text(&b, " ] ");
+    hs_string(&b, (const unsigned char *)peer, strlen(peer));
+    hs_text(&b, " ]");
     if (b.overflow || b.len + 1 >= b.cap) {
         snprintf(err, errcap, "dispatch source is too large");
         return -1;
@@ -471,11 +633,71 @@ static int http_header_managed(const char *name) {
     return strcasecmp(name, "Content-Type") == 0
         || strcasecmp(name, "Content-Length") == 0
         || strcasecmp(name, "Connection") == 0
-        || strcasecmp(name, "Transfer-Encoding") == 0;
+        || strcasecmp(name, "Transfer-Encoding") == 0
+        || strcasecmp(name, "X-Glon-Media") == 0
+        || strcasecmp(name, "X-Glon-Media-Prepare") == 0
+        || strcasecmp(name, "X-Glon-Media-User") == 0
+        || strcasecmp(name, "X-Glon-Media-CSRF") == 0
+        || strcasecmp(name, "X-Glon-Preview") == 0;
 }
+
+static const char *http_response_header(const http_response *r,
+                                        const char *name) {
+    for (unsigned i = 0; i < r->header_count; i++)
+        if (strcasecmp(r->header_names[i], name) == 0)
+            return r->header_values[i];
+    return NULL;
+}
+
+static int http_send_text(struct mg_connection *conn, int status,
+                          const char *ctype, const char *text);
 
 static int http_send_response(struct mg_connection *conn,
                               const http_response *r) {
+    /* M5: the app asks the host to create a one-time upload token after it
+     * has authenticated the user and checked CSRF. */
+    const char *prep = http_response_header(r, "X-Glon-Media-Prepare");
+    if (prep && r->status == 200) {
+        const char *uid = http_response_header(r, "X-Glon-Media-User");
+        const char *csrf = http_response_header(r, "X-Glon-Media-CSRF");
+        if (!csrf) csrf = mg_get_header(conn, "X-CSRF-Token");
+        char merr[128];
+        int mst = glon_media_prepare(prep, uid, csrf, merr, sizeof merr);
+        if (mst != 0)
+            return http_send_text(conn, mst, "text/plain; charset=utf-8", merr);
+    }
+    const char *media = http_response_header(r, "X-Glon-Media");
+    if (media && r->status == 200)
+        return glon_media_serve(conn, media);
+#ifdef GLON_MODULE_PREVIEW
+    const char *prev = http_response_header(r, "X-Glon-Preview");
+    if (prev && r->status == 200) {
+        const char *uid = http_response_header(r, "X-Glon-Media-User");
+        const struct mg_request_info *ri = mg_get_request_info(conn);
+        char url[GLON_PREVIEW_MAX_URL + 1];
+        int ulen = -1;
+        if (ri && ri->query_string)
+            ulen = mg_get_var(ri->query_string, strlen(ri->query_string),
+                              "url", url, sizeof url);
+        if (ulen < 0 || !uid || !uid[0])
+            return http_send_text(conn, 400, "application/json; charset=utf-8",
+                                  "{\"ok\":false,\"error\":\"url required\"}");
+        int pst = 0;
+        char pbody[8192];
+        char perr[128];
+        (void)glon_preview_fetch(url, uid, &pst, pbody, sizeof pbody,
+                                 perr, sizeof perr);
+        http_response pr;
+        memset(&pr, 0, sizeof pr);
+        pr.status = pst ? pst : 502;
+        snprintf(pr.ctype, sizeof pr.ctype, "application/json; charset=utf-8");
+        size_t plen = strlen(pbody);
+        if (plen > sizeof pr.body) plen = sizeof pr.body;
+        memcpy(pr.body, pbody, plen);
+        pr.body_len = plen;
+        return http_send_response(conn, &pr);
+    }
+#endif
     char len[32];
     snprintf(len, sizeof len, "%lu", (unsigned long)r->body_len);
     if (mg_response_header_start(conn, r->status) < 0) return -1;
@@ -510,6 +732,498 @@ static int http_send_text(struct mg_connection *conn, int status,
     return http_send_response(conn, &r);
 }
 
+/* ---- H2A bridge: owner dispatch + worker wait -------------------------- */
+
+static double http_now_sec(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
+}
+
+typedef struct {
+    unsigned long id;
+    const char *method, *path, *query, *peer;
+    const unsigned char *body;
+    size_t body_len;
+    unsigned nh;
+    const char *hname[GLON_HTTP_MAX_REQUEST_HEADERS];
+    const char *hvalue[GLON_HTTP_MAX_REQUEST_HEADERS];
+} http_req_view;
+
+static void hv_str(r0_s1_hv *h, cell *e, size_t *n,
+                   const unsigned char *b, size_t len) {
+    e[(*n)++] = r0_s1_hv_word(h, "mk-string");
+    e[(*n)++] = r0_s1_hv_bytes(h, b, len);
+}
+
+static size_t hv_request_args(r0_s1_hv *h, const http_req_view *r,
+                              cell *e, size_t n) {
+    cell hd[4 * GLON_HTTP_MAX_REQUEST_HEADERS];
+    size_t k = 0;
+    e[n++] = r0_s1_hv_int(h, (long long)r->id);
+    hv_str(h, e, &n, (const unsigned char *)r->method, strlen(r->method));
+    hv_str(h, e, &n, (const unsigned char *)r->path, strlen(r->path));
+    hv_str(h, e, &n, (const unsigned char *)r->query, strlen(r->query));
+    hv_str(h, e, &n, r->body, r->body_len);
+    for (unsigned i = 0; i < r->nh; i++) {
+        hv_str(h, hd, &k, (const unsigned char *)r->hname[i], strlen(r->hname[i]));
+        hv_str(h, hd, &k, (const unsigned char *)r->hvalue[i], strlen(r->hvalue[i]));
+    }
+    e[n++] = r0_s1_hv_word(h, "reduce");
+    e[n++] = r0_s1_hv_block(h, hd, k);
+    hv_str(h, e, &n, (const unsigned char *)r->peer, strlen(r->peer));
+    return n;
+}
+
+/* Build `[ <verb> args ]` (or `[ spawn [ http/task-run args ] ]`) and run it.
+ * spawn=1 keeps the loader frontier; the owner loop restores it after the
+ * scheduler has run the spawned body. */
+static int http_run_request_native(const char *verb, const http_req_view *r,
+                                   int spawn, r0_s1_outcome *oc) {
+    r0_s1_hv h;
+    r0_s1_hv_begin(&h);
+    cell e[16];
+    size_t n = 0;
+    e[n++] = r0_s1_hv_word(&h, verb);
+    n = hv_request_args(&h, r, e, n);
+    cell prog = r0_s1_hv_block(&h, e, n);
+    if (spawn) {
+        cell outer[2] = { r0_s1_hv_word(&h, "spawn"), prog };
+        prog = r0_s1_hv_block(&h, outer, 2);
+    }
+    if (r0_s1_hv_failed(&h)) {
+        r0_s1_hv_abort(&h);
+        r0_s1_session_parse_error(oc);
+        return -1;
+    }
+    int rc = r0_s1_session_run_block(prog, oc);
+    if (!spawn) r0_s1_hv_end(&h);
+    return rc;
+}
+
+static void http_bridge_request_args(http_src *b, const http_bridge_req *s) {
+    hs_uint(b, s->id);
+    hs_byte(b, ' ');
+    hs_string(b, (const unsigned char *)s->method, strlen(s->method));
+    hs_byte(b, ' ');
+    hs_string(b, (const unsigned char *)s->path, strlen(s->path));
+    hs_byte(b, ' ');
+    hs_string(b, (const unsigned char *)s->query, strlen(s->query));
+    hs_byte(b, ' ');
+    hs_string(b, s->body, s->body_len);
+    hs_byte(b, ' ');
+    hs_text(b, "reduce [");
+    for (unsigned i = 0; i < s->header_count; i++) {
+        hs_byte(b, ' ');
+        hs_string(b, (const unsigned char *)s->header_names[i],
+                  strlen(s->header_names[i]));
+        hs_byte(b, ' ');
+        hs_string(b, (const unsigned char *)s->header_values[i],
+                  strlen(s->header_values[i]));
+    }
+    hs_text(b, " ] ");
+    hs_string(b, (const unsigned char *)s->peer, strlen(s->peer));
+}
+
+static void http_req_view_bridge(http_req_view *v, const http_bridge_req *s) {
+    memset(v, 0, sizeof *v);
+    v->id = s->id; v->method = s->method; v->path = s->path; v->query = s->query;
+    v->body = s->body; v->body_len = s->body_len; v->peer = s->peer;
+    v->nh = s->header_count;
+    for (unsigned i = 0; i < v->nh; i++) {
+        v->hname[i] = s->header_names[i];
+        v->hvalue[i] = s->header_values[i];
+    }
+}
+
+/* Drain the pre-response services and the file queue until both settle.
+ * A callback on either queue may enqueue work on the other. */
+static int http_drain_services(void) {
+    for (int round = 0; round < 100000; round++) {
+        int pre = 0;
+        if (http.cfg.pre_pump) {
+            pre = http.cfg.pre_pump(http.cfg.pre_pump_user);
+            if (pre < 0) return -1;
+        }
+        if (http.pump && http.pump(http.pump_user) != 0) return -1;
+        if (pre == 0) {
+            if (http.cfg.pre_pump) {
+                pre = http.cfg.pre_pump(http.cfg.pre_pump_user);
+                if (pre < 0) return -1;
+                if (pre > 0) continue;
+            }
+            return 0;
+        }
+    }
+    return -1;
+}
+
+static int http_bridge_dispatch(http_bridge_req *s, char *err, size_t errcap) {
+    if (http.cfg.host_bridge_native) {
+        http_req_view v;
+        http_req_view_bridge(&v, s);
+        r0_s1_outcome oc;
+        if (http_run_request_native("http/dispatch", &v, 0, &oc) != 0 ||
+            oc.status != R0S1_OUT_OK) {
+            http_outcome_text(&oc, err, errcap);
+            return -1;
+        }
+        return 0;
+    }
+    char src[GLON_HTTP_SRC_CAP];
+    http_src b = { src, 0, sizeof src, 0 };
+    hs_text(&b, "[ http/dispatch ");
+    http_bridge_request_args(&b, s);
+    hs_text(&b, " ]");
+    if (b.overflow || b.len + 1 >= b.cap) {
+        snprintf(err, errcap, "dispatch source is too large");
+        return -1;
+    }
+    src[b.len] = 0;
+    r0_s1_outcome oc;
+    if (http_run_expression(src, &oc) != 0 || oc.status != R0S1_OUT_OK) {
+        http_outcome_text(&oc, err, errcap);
+        return -1;
+    }
+    return 0;
+}
+
+/* H2B: spawn a task for this request.  Returns 0 spawned, 1 no free slot,
+ * -2 source too large, -1 error. */
+static int http_bridge_spawn_task(http_bridge_req *s, char *err, size_t errcap) {
+    r0_s1_outcome oc;
+    if (http.cfg.host_bridge_native) {
+        http_req_view v;
+        http_req_view_bridge(&v, s);
+        if (http_run_request_native("http/task-run", &v, 1, &oc) != 0 ||
+            oc.status != R0S1_OUT_OK || oc.count != 1 ||
+            r0_tag(r0_s1_result(0, oc.count)) != T_INT) {
+            http_outcome_text(&oc, err, errcap);
+            return -1;
+        }
+        s->task = r0_s1_result(0, oc.count);
+        if (int_val(s->task) < 0) { s->task = 0; return 1; }
+        return 0;
+    }
+    char body[GLON_HTTP_SRC_CAP];
+    http_src b = { body, 0, sizeof body, 0 };
+    hs_text(&b, "[ http/task-run ");
+    http_bridge_request_args(&b, s);
+    hs_text(&b, " ]");
+    if (b.overflow || b.len + 1 >= b.cap) {
+        snprintf(err, errcap, "task source is too large");
+        return -2;
+    }
+    body[b.len] = 0;
+    char src[GLON_HTTP_SRC_CAP + 16];
+    if ((size_t)snprintf(src, sizeof src, "[ spawn %s ]", body) >= sizeof src) {
+        snprintf(err, errcap, "spawn source is too large");
+        return -1;
+    }
+    if (http_run_expression_ex(src, &oc, 1) != 0 || oc.status != R0S1_OUT_OK ||
+        oc.count != 1 || r0_tag(r0_s1_result(0, oc.count)) != T_INT) {
+        http_outcome_text(&oc, err, errcap);
+        return -1;
+    }
+    s->task = r0_s1_result(0, oc.count);
+    if (int_val(s->task) < 0) { s->task = 0; return 1; }
+    return 0;
+}
+
+static int http_bridge_collect(http_bridge_req *s, char *err, size_t errcap) {
+    char src[128];
+    if (snprintf(src, sizeof src, "[ http/take-response-for %lu ]",
+                 (unsigned long)s->id) >= (int)sizeof src)
+        return -1;
+    r0_s1_outcome oc;
+    if (http_run_expression(src, &oc) != 0 || oc.status != R0S1_OUT_OK) {
+        http_outcome_text(&oc, err, errcap);
+        return -1;
+    }
+    if (oc.count <= 0 || (oc.count == 1 && r0_s1_result(0, oc.count) == R0_NONE))
+        return 0;
+    if (oc.count != 1 || r0_tag(r0_s1_result(0, oc.count)) != T_BLOCK) {
+        snprintf(err, errcap, "http/take-response-for shape");
+        return -1;
+    }
+    cell p = r0_untag(r0_s1_result(0, oc.count));
+    if (M[p] != 5) { snprintf(err, errcap, "response block shape"); return -1; }
+    cell idv = M[p + BLK_DATA];
+    cell sv = M[p + BLK_DATA + 1];
+    cell tv = M[p + BLK_DATA + 2];
+    cell hv = M[p + BLK_DATA + 3];
+    cell bv = M[p + BLK_DATA + 4];
+    if (r0_tag(idv) != T_INT || r0_tag(sv) != T_INT) {
+        snprintf(err, errcap, "response id/status not integers");
+        return -1;
+    }
+    if ((unsigned long)int_val(idv) != s->id) {
+        snprintf(err, errcap, "response id mismatch");
+        return -1;
+    }
+    http_response *out = &s->resp;
+    memset(out, 0, sizeof *out);
+    long status = (long)int_val(sv);
+    if (status < 100 || status > 599) {
+        snprintf(err, errcap, "response status out of range");
+        return -1;
+    }
+    out->status = (int)status;
+    size_t tlen = 0;
+    if (copy_glon_string(tv, (unsigned char *)out->ctype, GLON_HTTP_CTYPE_CAP - 1,
+                         &tlen, err, errcap) != 0) return -1;
+    out->ctype[tlen] = 0;
+    if (http_take_headers(hv, out, err, errcap) != 0) return -1;
+    if (http_take_body(bv, out, err, errcap) != 0) return -1;
+    return 1;
+}
+
+/* H2A: run one queued request to completion (no tasks). */
+static void http_bridge_process_one(http_bridge_req *s) {
+    char err[256];
+    s->state = BRIDGE_PROCESSING;
+    if (http_bridge_dispatch(s, err, sizeof err) != 0) {
+        fprintf(stderr, "glon: http: bridge dispatch %lu: %s\n", s->id, err);
+        http.errors++;
+        http.fatal = 1;
+        s->state = BRIDGE_CANCELLED;
+        pthread_cond_broadcast(&http_bridge_cond);
+        return;
+    }
+    if (http_drain_services() != 0) {
+        http.errors++;
+        http.fatal = 1;
+    }
+    http_response r;
+    int have = 0;
+    if (http.fatal) {
+        s->state = BRIDGE_CANCELLED;
+    } else if (http_take_response(s->id, &r, &have, err, sizeof err) != 0) {
+        fprintf(stderr, "glon: http: bridge response %lu: %s\n", s->id, err);
+        http.errors++;
+        http.fatal = 1;
+        s->state = BRIDGE_CANCELLED;
+    } else if (!have) {
+        http.errors++;
+        s->state = BRIDGE_CANCELLED;
+    } else {
+        s->resp = r;
+        s->state = BRIDGE_COMPLETED;
+        http.completed++;
+    }
+    {
+        r0_s1_outcome clear_oc;
+        (void)http_run_expression("[ http/clear-current ]", &clear_oc);
+    }
+    http.current_id = 0;
+    pthread_cond_broadcast(&http_bridge_cond);
+}
+
+/* H2B: run the cooperative scheduler and collect per-task responses. */
+static void http_bridge_process_tasks(void) {
+    char err[256];
+    cell lhp_ckpt = M[GC_LOADER_HP];
+    /* 0. close requests whose worker has finished */
+    for (unsigned i = 0; i < GLON_HTTP_MAX_BRIDGE_REQUESTS; i++) {
+        http_bridge_req *s = &http_bridge[i];
+        if (s->state != BRIDGE_CLOSING) continue;
+        char q[128];
+        if (s->task && s->abandoned)
+            snprintf(q, sizeof q, "[ http/close-request %lu %ld ]",
+                     (unsigned long)s->id, (long)int_val(s->task));
+        else
+            snprintf(q, sizeof q, "[ http/close-request %lu none ]",
+                     (unsigned long)s->id);
+        r0_s1_outcome oc;
+        if (http_run_expression(q, &oc) != 0 || oc.status != R0S1_OUT_OK) {
+            http_outcome_text(&oc, err, sizeof err);
+            fprintf(stderr, "glon: http: close %lu: %s\n", s->id, err);
+            http.errors++;
+        }
+        s->task = 0;
+        s->state = BRIDGE_EMPTY;
+    }
+    /* 1. spawn a task for each newly queued request */
+    for (unsigned i = 0; i < GLON_HTTP_MAX_BRIDGE_REQUESTS; i++) {
+        http_bridge_req *s = &http_bridge[i];
+        if (s->state != BRIDGE_QUEUED) continue;
+        if (s->deadline < http_now_sec()) {
+            s->state = BRIDGE_CANCELLED;
+            pthread_cond_broadcast(&http_bridge_cond);
+            continue;
+        }
+        s->state = BRIDGE_PROCESSING;
+        s->task = 0;
+        int sp = http_bridge_spawn_task(s, err, sizeof err);
+        if (sp == 1) { s->state = BRIDGE_QUEUED; continue; }
+        if (sp == -2) {
+            fprintf(stderr, "glon: http: bridge spawn %lu: %s\n", s->id, err);
+            http.errors++;
+            memset(&s->resp, 0, sizeof s->resp);
+            s->resp.status = 413;
+            snprintf(s->resp.ctype, sizeof s->resp.ctype,
+                     "text/plain; charset=utf-8");
+            const char *msg = "request body too large";
+            s->resp.body_len = strlen(msg);
+            memcpy(s->resp.body, msg, s->resp.body_len);
+            s->state = BRIDGE_COMPLETED;
+            http.completed++;
+            pthread_cond_broadcast(&http_bridge_cond);
+        } else if (sp != 0) {
+            fprintf(stderr, "glon: http: bridge spawn %lu: %s\n", s->id, err);
+            http.errors++;
+            s->state = BRIDGE_CANCELLED;
+            pthread_cond_broadcast(&http_bridge_cond);
+        }
+    }
+    /* 2. run all runnable tasks (they may suspend on async I/O) */
+    {
+        r0_s1_outcome oc;
+        if (http_run_expression("[ run-tasks ]", &oc) != 0 ||
+            oc.status != R0S1_OUT_OK) {
+            http_outcome_text(&oc, err, sizeof err);
+            fprintf(stderr, "glon: http: run-tasks: %s\n", err);
+            http.errors++;
+            http.fatal = 1;
+        }
+    }
+    /* 2b. the spawned tasks have consumed their body blocks */
+    M[GC_LOADER_HP] = lhp_ckpt;
+    /* 3. drain async work (callbacks may respond and task-wake) */
+    if (!http.fatal && http_drain_services() != 0) {
+        http.errors++;
+        http.fatal = 1;
+    }
+    /* 4. collect responses; retire finished tasks */
+    for (unsigned i = 0; i < GLON_HTTP_MAX_BRIDGE_REQUESTS; i++) {
+        http_bridge_req *s = &http_bridge[i];
+        if (s->state != BRIDGE_PROCESSING || s->task == 0) continue;
+        int got = http_bridge_collect(s, err, sizeof err);
+        if (got < 0) {
+            fprintf(stderr, "glon: http: bridge collect %lu: %s\n", s->id, err);
+            http.errors++;
+            s->state = BRIDGE_CANCELLED;
+        } else if (got > 0) {
+            s->state = BRIDGE_COMPLETED;
+            http.completed++;
+        } else {
+            /* Every async queue has drained.  If the task is no longer
+             * runnable nothing can answer it: 500 "no response". */
+            r0_s1_outcome oc;
+            char q[64];
+            snprintf(q, sizeof q, "[ task-state %ld ]", (long)int_val(s->task));
+            if (http_run_expression(q, &oc) == 0 && oc.status == R0S1_OUT_OK &&
+                oc.count == 1 && r0_tag(r0_s1_result(0, oc.count)) == T_INT) {
+                long st = (long)int_val(r0_s1_result(0, oc.count));
+                if (st != 0) {
+                    http.errors++;
+                    s->state = BRIDGE_NO_RESPONSE;
+                }
+            }
+        }
+        if (s->state == BRIDGE_COMPLETED || s->state == BRIDGE_CANCELLED ||
+            s->state == BRIDGE_NO_RESPONSE)
+            pthread_cond_broadcast(&http_bridge_cond);
+    }
+    {
+        r0_s1_outcome clear_oc;
+        (void)http_run_expression("[ http/clear-current ]", &clear_oc);
+    }
+    http.current_id = 0;
+}
+
+static void http_bridge_process(void) {
+    if (http.cfg.task_mode) {
+        http_bridge_process_tasks();
+        return;
+    }
+    double now = http_now_sec();
+    for (unsigned i = 0; i < GLON_HTTP_MAX_BRIDGE_REQUESTS; i++) {
+        http_bridge_req *s = &http_bridge[i];
+        if (s->state != BRIDGE_QUEUED) continue;
+        if (s->deadline < now) {
+            s->state = BRIDGE_CANCELLED;
+            pthread_cond_broadcast(&http_bridge_cond);
+            continue;
+        }
+        http_bridge_process_one(s);
+    }
+}
+
+static int http_bridge_begin(struct mg_connection *conn,
+                             const struct mg_request_info *ri,
+                             const char *method, const char *path,
+                             const char *query,
+                             const unsigned char *body, size_t body_len) {
+    int idx = -1;
+    pthread_mutex_lock(&http.lock);
+    for (unsigned i = 0; i < GLON_HTTP_MAX_BRIDGE_REQUESTS; i++) {
+        if (http_bridge[i].state == BRIDGE_EMPTY) { idx = (int)i; break; }
+    }
+    if (idx < 0) {
+        pthread_mutex_unlock(&http.lock);
+        http.rejected++;
+        return http_send_text(conn, 503, "text/plain; charset=utf-8",
+                              "bridge queue full") == 0 ? 503 : 500;
+    }
+    http_bridge_req *s = &http_bridge[idx];
+    memset(s, 0, sizeof *s);
+    s->state = BRIDGE_QUEUED;
+    s->id = ++http.next_id;
+    if (s->id == 0) s->id = ++http.next_id;
+    s->conn = conn;
+    snprintf(s->method, sizeof s->method, "%s", method);
+    snprintf(s->path, sizeof s->path, "%s", path);
+    snprintf(s->query, sizeof s->query, "%s", query);
+    if (body_len > sizeof s->body) body_len = sizeof s->body;
+    s->body_len = body_len;
+    memcpy(s->body, body, body_len);
+    s->header_count = ri ? ri->num_headers : 0;
+    if (s->header_count > GLON_HTTP_MAX_REQUEST_HEADERS)
+        s->header_count = GLON_HTTP_MAX_REQUEST_HEADERS;
+    for (unsigned i = 0; i < s->header_count; i++) {
+        snprintf(s->header_names[i], sizeof s->header_names[i], "%s",
+                 ri->http_headers[i].name ? ri->http_headers[i].name : "");
+        snprintf(s->header_values[i], sizeof s->header_values[i], "%s",
+                 ri->http_headers[i].value ? ri->http_headers[i].value : "");
+    }
+    snprintf(s->peer, sizeof s->peer, "%s", ri->remote_addr);
+    s->deadline = http_now_sec() + (double)http.cfg.request_timeout_ms / 1000.0;
+    http.requests++;
+    pthread_cond_broadcast(&http_bridge_cond);
+    pthread_mutex_unlock(&http.lock);
+
+    pthread_mutex_lock(&http.lock);
+    while (s->state == BRIDGE_QUEUED || s->state == BRIDGE_PROCESSING) {
+        double rem = s->deadline - http_now_sec();
+        if (rem <= 0) { s->state = BRIDGE_CANCELLED; break; }
+        struct timespec ts;
+        clock_gettime(CLOCK_REALTIME, &ts);
+        ts.tv_sec += (time_t)rem;
+        ts.tv_nsec += (long)((rem - (double)(time_t)rem) * 1e9);
+        if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
+        pthread_cond_timedwait(&http_bridge_cond, &http.lock, &ts);
+    }
+    int st = s->state;
+    http_response r = s->resp;
+    int has_resp = (st == BRIDGE_COMPLETED);
+    s->abandoned = !(st == BRIDGE_COMPLETED || st == BRIDGE_NO_RESPONSE);
+    s->state = http.cfg.task_mode ? BRIDGE_CLOSING : BRIDGE_EMPTY;
+    s->conn = NULL;
+    pthread_mutex_unlock(&http.lock);
+
+    if (has_resp) {
+        if (http_send_response(conn, &r) != 0) http.write_failures++;
+        return r.status;
+    }
+    if (st == BRIDGE_NO_RESPONSE) {
+        (void)http_send_text(conn, 500, "text/plain; charset=utf-8", "no response");
+        return 500;
+    }
+    return http_send_text(conn, 503, "text/plain; charset=utf-8",
+                          "bridge request cancelled") == 0 ? 503 : 500;
+}
+
 static int http_begin_request(struct mg_connection *conn) {
     const struct mg_request_info *ri = mg_get_request_info(conn);
     if (!ri) return 0;
@@ -527,6 +1241,14 @@ static int http_begin_request(struct mg_connection *conn) {
         return http_send_text(conn, 414, "text/plain; charset=utf-8",
                               "URI or query too long") == 0 ? 414 : 500;
     }
+    /* M5: dedicated bounded binary upload; checked before the ordinary
+     * body cap, only for the exact endpoint prefix.  The body never becomes
+     * a Glon STRING!. */
+    if (glon_media_upload_path(path)) {
+        http.requests++;
+        return glon_media_handle_upload(conn, method, path);
+    }
+
     long long declared = ri->content_length;
     int may_have_body = strcasecmp(method, "POST") == 0
                      || strcasecmp(method, "PUT") == 0
@@ -559,6 +1281,10 @@ static int http_begin_request(struct mg_connection *conn) {
         body_len += (size_t)n;
     }
 
+    /* M4/H2A: bridge mode queues the request for the interpreter owner. */
+    if (http.cfg.bridge_mode)
+        return http_bridge_begin(conn, ri, method, path, query, body, body_len);
+
     int reply_status = 500;
     pthread_mutex_lock(&http.lock);
     unsigned long id = ++http.next_id;
@@ -567,7 +1293,8 @@ static int http_begin_request(struct mg_connection *conn) {
     http.requests++;
 
     char err[256];
-    if (http_dispatch(id, method, path, query, body, body_len, ri,
+    const char *peer = ri->remote_addr;
+    if (http_dispatch(id, method, path, query, body, body_len, peer, ri,
                       err, sizeof err) != 0) {
         fprintf(stderr, "glon: http: dispatch %lu: %s\n", id, err);
         http.errors++;
@@ -575,27 +1302,43 @@ static int http_begin_request(struct mg_connection *conn) {
         if (http_send_text(conn, 500, "text/plain; charset=utf-8",
                            "Glon dispatch failed") == 0) reply_status = 500;
     } else {
-        http_response r;
-        int have = 0;
-        if (http_take_response(id, &r, &have, err, sizeof err) != 0) {
-            fprintf(stderr, "glon: http: response %lu: %s\n", id, err);
+        /* M3/M4: drain services and file work until both settle. */
+        int pump_failed = (http_drain_services() != 0);
+        if (pump_failed) {
+            fprintf(stderr, "glon: http: service pump %lu failed\n", id);
             http.errors++;
             http.fatal = 1;
             if (http_send_text(conn, 500, "text/plain; charset=utf-8",
-                               "Glon response failed") == 0) reply_status = 500;
-        } else if (!have) {
-            http.errors++;
-            if (http_send_text(conn, 500, "text/plain; charset=utf-8",
-                               "no response") == 0) reply_status = 500;
+                               "service pump failed") == 0) reply_status = 500;
         } else {
-            reply_status = r.status;
-            if (http_send_response(conn, &r) != 0) {
-                http.write_failures++;   /* usually a client disconnect */
+            http_response r;
+            int have = 0;
+            if (http_take_response(id, &r, &have, err, sizeof err) != 0) {
+                fprintf(stderr, "glon: http: response %lu: %s\n", id, err);
+                http.errors++;
+                http.fatal = 1;
+                if (http_send_text(conn, 500, "text/plain; charset=utf-8",
+                                   "Glon response failed") == 0) reply_status = 500;
+            } else if (!have) {
+                http.errors++;
+                if (http_send_text(conn, 500, "text/plain; charset=utf-8",
+                                   "no response") == 0) reply_status = 500;
+            } else {
+                reply_status = r.status;
+                if (http_send_response(conn, &r) != 0) {
+                    http.write_failures++;   /* usually a client disconnect */
+                }
+                http.completed++;
             }
-            http.completed++;
         }
     }
     if (!http.fatal && http_app_stopped()) http.stop_requested = 1;
+    {
+        /* Drop the active request only after the pre-response pump and
+         * response extraction, so async callbacks could still http/respond. */
+        r0_s1_outcome clear_oc;
+        (void)http_run_expression("[ http/clear-current ]", &clear_oc);
+    }
     http.current_id = 0;
     pthread_mutex_unlock(&http.lock);
 
@@ -636,6 +1379,8 @@ void glon_http_config_default(glon_http_config *cfg) {
     cfg->max_request_size = 8192;
     cfg->max_body = GLON_HTTP_REQUEST_BODY_DEFAULT;
     cfg->keep_alive = 0;
+    cfg->num_threads = 1;
+    cfg->media_quota_bytes = GLON_MEDIA_DEFAULT_QUOTA;
 }
 
 int glon_http_run(const glon_http_config *cfg, int report,
@@ -652,11 +1397,27 @@ int glon_http_run(const glon_http_config *cfg, int report,
         return -1;
     }
 
+    if (cfg->media_root[0] &&
+        glon_media_init(cfg->media_root,
+                        cfg->media_quota_bytes ? cfg->media_quota_bytes
+                                               : GLON_MEDIA_DEFAULT_QUOTA,
+                        err, errcap) != 0)
+        return -1;
+#ifdef GLON_MODULE_PREVIEW
+    if (cfg->media_root[0] &&
+        glon_preview_init(cfg->media_root, cfg->preview_allow_loopback,
+                          err, errcap) != 0)
+        return -1;
+#endif
+
     memset(&http, 0, sizeof http);
     http.cfg = *cfg;
     http.pump = pump;
     http.pump_user = pump_user;
+    if (cfg->log_path && cfg->log_path[0])
+        http_log_open(cfg->log_path, cfg->log_max_bytes, cfg->log_backups);
     pthread_mutex_init(&http.lock, NULL);
+    pthread_cond_init(&http_bridge_cond, NULL);
 #ifdef _WIN32
     HANDLE stop_event = NULL;
     if (cfg->stop_event && cfg->stop_event[0]) {
@@ -664,6 +1425,7 @@ int glon_http_run(const glon_http_config *cfg, int report,
         if (!stop_event) {
             snprintf(err, errcap, "cannot open shutdown event (win32 %lu)",
                      (unsigned long)GetLastError());
+            pthread_cond_destroy(&http_bridge_cond);
             pthread_mutex_destroy(&http.lock);
             return -1;
         }
@@ -673,26 +1435,33 @@ int glon_http_run(const glon_http_config *cfg, int report,
     char ports[256];
     snprintf(ports, sizeof ports, "%s:%d%s", cfg->bind, port, "s");
 
-    char timeout[32], maxreq[32];
+    char timeout[32], maxreq[32], nthreads_buf[32];
     snprintf(timeout, sizeof timeout, "%u", cfg->request_timeout_ms);
     snprintf(maxreq, sizeof maxreq, "%u", cfg->max_request_size);
+    unsigned nthreads = cfg->num_threads;
+    if (nthreads == 0) nthreads = 1;
+    if (nthreads > GLON_HTTP_MAX_THREADS) nthreads = GLON_HTTP_MAX_THREADS;
+    snprintf(nthreads_buf, sizeof nthreads_buf, "%u", nthreads);
     int keep_alive = cfg->keep_alive;
 
     const char *options[] = {
         "listening_ports", ports,
-        "num_threads", "1",              /* one Glon evaluator owner */
+        "num_threads", nthreads_buf,      /* transport overlap; one evaluator */
         "enable_keep_alive", keep_alive ? "yes" : "no",
         "request_timeout_ms", timeout,
         "max_request_size", maxreq,
         "ssl_certificate", cfg->cert,
         "document_root", ".",
         "decode_url", "yes",
+        /* Small HTTPS responses otherwise wait on Nagle/delayed ACK (~40 ms). */
+        "tcp_nodelay", "1",
         NULL
     };
 
     struct mg_callbacks callbacks;
     memset(&callbacks, 0, sizeof callbacks);
     callbacks.begin_request = http_begin_request;
+    callbacks.log_access = http_log_access;
 
 #ifdef _WIN32
     signal(SIGINT, http_signal_handler);
@@ -723,10 +1492,16 @@ int glon_http_run(const glon_http_config *cfg, int report,
 #ifdef _WIN32
         if (stop_event) CloseHandle(stop_event);
 #endif
+        pthread_cond_destroy(&http_bridge_cond);
         pthread_mutex_destroy(&http.lock);
         return -1;
     }
     fprintf(stderr, "glon: http: listening on https://%s:%d\n", cfg->bind, port);
+
+    if (http.cfg.task_mode) {
+        r0_s1_outcome oc;
+        (void)http_run_expression("[ http/task-mode: 1 ]", &oc);
+    }
 
     while (!signal_stop_flag && !http.stop_requested && !http.fatal) {
         if (cfg->max_requests && http.completed >= cfg->max_requests) break;
@@ -734,7 +1509,27 @@ int glon_http_run(const glon_http_config *cfg, int report,
         if (stop_event && WaitForSingleObject(stop_event, 0) == WAIT_OBJECT_0)
             http.stop_requested = 1;
 #endif
-        usleep(10000);
+        if (http.cfg.bridge_mode) {
+            /* Interpreter-owner loop: run queued requests, then async drains. */
+            pthread_mutex_lock(&http.lock);
+            http_bridge_process();
+            if (!http.fatal && http_app_stopped()) http.stop_requested = 1;
+            pthread_mutex_unlock(&http.lock);
+            usleep(1000);
+        } else {
+            usleep(10000);
+        }
+    }
+
+    if (http.cfg.bridge_mode) {
+        pthread_mutex_lock(&http.lock);
+        for (unsigned i = 0; i < GLON_HTTP_MAX_BRIDGE_REQUESTS; i++) {
+            if (http_bridge[i].state == BRIDGE_QUEUED ||
+                http_bridge[i].state == BRIDGE_PROCESSING)
+                http_bridge[i].state = BRIDGE_CANCELLED;
+        }
+        pthread_cond_broadcast(&http_bridge_cond);
+        pthread_mutex_unlock(&http.lock);
     }
 
     mg_stop(ctx);
@@ -753,6 +1548,7 @@ int glon_http_run(const glon_http_config *cfg, int report,
         http.fatal = 1;
     }
     pthread_mutex_destroy(&http.lock);
+    pthread_cond_destroy(&http_bridge_cond);
 
     if (report) {
         fprintf(stderr,
@@ -765,6 +1561,10 @@ int glon_http_run(const glon_http_config *cfg, int report,
                 r0_s1_heap_high(), r0_s1_gc_free_cells());
     }
 
+#ifdef GLON_MODULE_PREVIEW
+    glon_preview_shutdown();
+#endif
+    glon_media_shutdown();
     snprintf(err, errcap, "stopped");
     return http.fatal ? -1 : 0;
 }

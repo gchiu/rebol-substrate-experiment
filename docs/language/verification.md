@@ -20,8 +20,8 @@ note in this repository that records such an attribution.
 The only local mention of Rebolek found outside the source tree is a project
 memory note, not an ABI or specification:
 
-- `/mnt/c/Users/anon_/Downloads/glon-memory-handoff-2026-10-10.md`
-  (`## Recoil / Rebolek side note`, lines 245–251).
+- a local project memory note, `glon-memory-handoff-2026-10-10.md`
+  (`## Recoil / Rebolek side note`).
   It records that Graham considered asking Rebolek about his work and says
   public docs do not clearly expose a Glon VM implementation. It contains no
   Glon ABI.

@@ -12,6 +12,39 @@ Jupyter frontend can use it. Linux/WSL is the proven native target; you
 install it from a repository checkout (there is no pip package yet), and
 macOS and native Windows are not yet supported. See `jupyter/README.md`.
 
+## Glon Worlds
+
+**Glon Worlds** is the reference application built on Glon: a small
+multi-user chat server with groups, registrations and invitations, public and
+private messages, replies, image attachments, link previews, an administration
+UI and an installable PWA shell.
+
+The application is ordinary Glon source plus the C host modules selected at
+build time. It does not require a prebuilt Glon binary, a production database
+or production credentials.
+
+Quick start from a clean checkout:
+
+```sh
+./scripts/worlds-build.sh
+make w59-pm-test
+```
+
+`make w59-pm-test` builds the application, starts a disposable loopback
+instance, creates three test accounts, exchanges public and private messages,
+checks third-party privacy, replies, attachments and restart persistence.
+
+Documentation:
+
+- [BUILD.md](BUILD.md) — prerequisites and reproducible build
+- [TESTING.md](TESTING.md) — test commands and expected outcomes
+- [ARCHITECTURE.md](ARCHITECTURE.md) — runtime, application and host layers
+- [RELEASE.md](RELEASE.md) — source-release procedure
+
+The current W5.9 source branch is `development/glon-worlds-k2-integration`.
+Publication of that branch is an explicit approval step; see
+the W5.10 clean-build report supplied with this release.
+
 GLON began as an experiment in language architecture:
 
 > How small can the underlying machine be if a REBOL-like high-level language

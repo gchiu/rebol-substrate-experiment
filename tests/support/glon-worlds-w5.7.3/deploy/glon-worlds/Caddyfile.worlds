@@ -1,0 +1,76 @@
+# Glon Worlds Caddy configuration (W5.6-PWA).
+#
+# Caddy owns the public certificate for worlds.example and proxies the
+# application to the loopback Glon service. The installable PWA's manifest,
+# service worker and icons are served directly by Caddy from
+# /var/www/glon-worlds/pwa, including the UI shell at / and /index.html;
+# every other path (including /api and /media) is proxied to Glon unchanged.
+worlds.example {
+	# Never expose the legacy admin registry through the public proxy. The
+	# Glon app also rejects /api/users* whenever X-Forwarded-For is present.
+	# Keeping this as a handle preserves the existing 404 at the edge when the
+	# PWA handles are present.
+	@admin path /api/users*
+	handle @admin {
+		respond 404
+	}
+
+	handle /manifest.webmanifest {
+		root * /var/www/glon-worlds/pwa
+		file_server
+		header Content-Type "application/manifest+json"
+		header Cache-Control "no-cache"
+	}
+
+	handle /sw.js {
+		root * /var/www/glon-worlds/pwa
+		file_server
+		header Content-Type "text/javascript; charset=utf-8"
+		header Cache-Control "no-store"
+	}
+
+	handle /app.css {
+		root * /var/www/glon-worlds/pwa
+		file_server
+		header Content-Type "text/css; charset=utf-8"
+		header Cache-Control "no-cache"
+	}
+
+	handle /icons/* {
+		root * /var/www/glon-worlds/pwa
+		file_server
+		header Cache-Control "public, max-age=3600"
+	}
+
+	# The UI shell is a static public file.  Serving it here keeps a page load
+	# (and every service-worker precache of "/" and "/index.html") out of the
+	# single Glon owner thread; the app keeps its own "/" route as a loopback
+	# fallback but production traffic never reaches it.  GET/HEAD only: other
+	# methods fall through to the Glon proxy so the application's existing
+	# 405 behaviour is preserved, and no other file or route is exposed.
+	@shell {
+		method GET HEAD
+		path / /index.html
+	}
+	handle @shell {
+		root * /var/www/glon-worlds/pwa
+		file_server {
+			index index.html
+		}
+		header Cache-Control "no-store"
+		header X-Content-Type-Options "nosniff"
+	}
+
+	handle {
+		reverse_proxy https://127.0.0.1:8443 {
+			# Overwrite both headers with Caddy's observed remote address. The
+			# Glon app ignores client-supplied X-Forwarded-For and only trusts
+			# X-Glon-Client-IP when the transport peer is loopback.
+			header_up X-Glon-Client-IP {remote_host}
+			header_up X-Forwarded-For {remote_host}
+			transport http {
+				tls_insecure_skip_verify
+			}
+		}
+	}
+}

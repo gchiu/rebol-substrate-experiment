@@ -1,0 +1,10 @@
+;; M6 boundary: an unbounded task recursion must terminate quickly (SIN! or
+;; machine fail-stop), never hang.  The companion depth-bounded.glon shows the
+;; constant-depth loop completing the same volume of work.
+[
+deep: func [n] [ either <= n 0 [ 0 ] [ + 1 deep - n 1 ] ]
+t: spawn [
+    r: judge [ deep 100000 ]
+    s/print either sin? r [ "DEPTH_SIN" ] [ "DEPTH_DONE" ]
+]
+]

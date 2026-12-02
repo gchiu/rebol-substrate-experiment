@@ -1,0 +1,135 @@
+;; K2 M3 focused HTTP application: pre-response service pump, peer identity,
+;; async callback completion, error handling and request lifecycle safety.
+[
+m3-request: none
+m3-saved: none
+
+m3-fail: func [e] [
+    http/respond m3-request 500 "text/plain; charset=utf-8" "db error"
+]
+
+m3-sensitive: func [request] [
+    either str-eq http/path request "/fail" [
+        sec/random 0
+            func [v] [
+                http/respond request 500 "text/plain; charset=utf-8" "unexpected"
+            ]
+            func [e] [
+                http/respond request 400 "text/plain; charset=utf-8" "rejected"
+            ]
+    ] [
+        http/respond request 404 "text/plain; charset=utf-8" "not found"
+    ]
+]
+
+m3-db: func [request] [
+    sqlite/open "m3.db"
+        func [db] [
+            sqlite/exec db "CREATE TABLE IF NOT EXISTS m3(k TEXT PRIMARY KEY, v TEXT NOT NULL)"
+                func [c] [
+                    sqlite/exec db "DELETE FROM m3"
+                        func [d] [
+                            sqlite/prepare db "INSERT INTO m3(k,v) VALUES (?,?)"
+                                func [ins] [
+                                    sqlite/bind-text ins 1 "key"
+                                        func [b1] [
+                                            sqlite/bind-text ins 2 "value"
+                                                func [b2] [
+                                                    sqlite/step ins
+                                                        func [done] [
+                                                            sqlite/finalize ins
+                                                                func [f] [
+                                                                    sqlite/prepare db "SELECT v FROM m3 WHERE k=?"
+                                                                        func [sel] [
+                                                                            sqlite/bind-text sel 1 "key"
+                                                                                func [b3] [
+                                                                                    sqlite/step sel
+                                                                                        func [row] [
+                                                                                            v: block-at row 0
+                                                                                            sqlite/finalize sel
+                                                                                                func [f2] [
+                                                                                                    sqlite/close db
+                                                                                                        func [cl] [
+                                                                                                            http/respond request 200 "text/plain; charset=utf-8" v
+                                                                                                        ]
+                                                                                                        :m3-fail
+                                                                                                ]
+                                                                                                :m3-fail
+                                                                                        ]
+                                                                                        :m3-fail
+                                                                                ]
+                                                                                :m3-fail
+                                                                        ]
+                                                                        :m3-fail
+                                                                ]
+                                                                :m3-fail
+                                                        ]
+                                                        :m3-fail
+                                                ]
+                                                :m3-fail
+                                        ]
+                                        :m3-fail
+                                ]
+                                :m3-fail
+                        ]
+                        :m3-fail
+                ]
+                :m3-fail
+        ]
+        :m3-fail
+]
+
+m3-handler: func [request] [
+    m3-request: request
+    path: http/path request
+    either str-eq path "/plain" [
+        http/respond request 200 "text/plain; charset=utf-8" "plain"
+    ] [
+        either str-eq path "/peer" [
+            http/respond request 200 "text/plain; charset=utf-8" http/peer request
+        ] [
+            either str-eq path "/sha" [
+                sec/sha256 "abc"
+                    func [d] [
+                        http/respond request 200 "text/plain; charset=utf-8" sec/hex d
+                    ]
+                    func [e] [
+                        http/respond request 500 "text/plain; charset=utf-8" "sha error"
+                    ]
+            ] [
+                either str-eq path "/db" [
+                    m3-db request
+                ] [
+                    either str-eq path "/capture" [
+                        m3-saved: request
+                        http/respond request 200 "text/plain; charset=utf-8" "captured"
+                    ] [
+                        either str-eq path "/stale" [
+                            stale: judge [
+                                http/respond m3-saved 200 "text/plain; charset=utf-8" "x"
+                            ]
+                            either sin? stale [
+                                either = 'stale-request sin-id stale [
+                                    http/respond request 409 "text/plain; charset=utf-8" "stale"
+                                ] [
+                                    http/respond request 500 "text/plain; charset=utf-8" "wrong sin"
+                                ]
+                            ] [
+                                http/respond request 200 "text/plain; charset=utf-8" "unexpected"
+                            ]
+                        ] [
+                            either str-eq path "/boom" [
+                                raise create-sin 'app 'boom "test failure"
+                            ] [
+                                m3-sensitive request
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    ]
+]
+
+http/listen 8443 :m3-handler
+]
