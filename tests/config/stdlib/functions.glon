@@ -1,0 +1,25 @@
+;; tests/config/stdlib/functions.glon -- GPK-2 L3: the promoted libraries
+;; through the native glon command (list, strings-text, numbers, case,
+;; block, block PARSE).  Expected output: functions.expected.
+[
+l: list/new  list/append l 30  list/append l 10  list/append l 20
+print list/length l
+print list/at list/sort l func [a b] [ < a b ] 0
+print list/find l func [x] [ = x 20 ]
+w: s/split "alpha,beta,,gamma" 44
+print list/length w
+s/print s/join w "|"
+s/print s/upper "Glon 1.0"
+s/print s/lower "MiXeD"
+print s/find "hello world" 0 "wor"
+print s/starts-with? "hello" "he"
+print n/max 4 9
+print n/clamp 15 0 10
+print n/sum [ 1 2 3 4 ]
+s/print case [ [ < 5 3 ] [ "no" ] [ 1 ] [ "yes" ] ]
+print either parse [ a b b c ] [ a some [ b ] c ] [ 1 ] [ 0 ]
+print either parse [ a c ] [ a some [ b ] c ] [ 1 ] [ 0 ]
+b: reduce [ 1 2 3 ]  block-set! b 1 99  print block-at b 1
+e: judge [ list/put l 7 1 ]  print either sin? e [ 1 ] [ 0 ]
+s/print "done"
+]

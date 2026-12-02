@@ -1,0 +1,31 @@
+;; examples/standard/sales-main.glon -- read sales.csv, write report.json
+;; atomically (file-atomic: a temporary beside it, then rename).  report.json
+;; must exist (io/temp-open copies its permission bits).
+;;   glon glon-lib/strings-ext.glon glon-lib/case.glon glon-lib/block.glon
+;;        glon-lib/list.glon glon-lib/strings-text.glon glon-lib/numbers.glon
+;;        glon-lib/block-parse.glon glon-lib/json.glon glon-lib/file-atomic.glon
+;;        sales-lib.glon sales-main.glon
+;;   (with --io-root DIR --allow-file-read --allow-file-write)
+[
+sr/write-all: func [h bytes ok fail] [
+    either = 0 s/length bytes [ ok none ] [
+        chunk: either > s/length bytes 128 [ s/slice bytes 0 128 ] [ bytes ]
+        io/write h chunk
+            func [n] [ sr/write-all h s/slice bytes n - s/length bytes n :ok :fail ]
+            :fail
+    ]
+]
+sr/atomic-write: func [target bytes ok fail] [
+    io/temp-open target
+        func [h] [ sr/write-all h bytes func [x] [ io/commit h target :ok :fail ] :fail ]
+        :fail
+]
+file/read "sales.csv"
+    func [text] [
+        sr/regions: sr/build text
+        sr/atomic-write "report.json" sr/report sr/regions
+            func [x] [ s/print s/+ "wrote report.json: " sr/summary sr/regions ]
+            func [e] [ raise e ]
+    ]
+    func [e] [ raise e ]
+]

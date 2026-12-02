@@ -1,0 +1,16 @@
+;; examples/standard/sales-pure.glon -- run sales-lib.glon on built-in data
+;; (no file I/O): used to measure the script's code, loader and heap use.
+[
+sr/sample: "region,item,qty,price
+north,widget,3,25
+south,gadget,10,40
+north,gizmo,1,2500
+east,widget,7,25
+south,widget,2,25
+"
+sr/regions: sr/build sr/sample
+s/print sr/report sr/regions
+s/print sr/summary sr/regions
+print either sr/options-ok? [ report json ] [ 1 ] [ 0 ]
+print either sr/options-ok? [ report xml ] [ 1 ] [ 0 ]
+]

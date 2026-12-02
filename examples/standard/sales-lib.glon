@@ -1,0 +1,106 @@
+;; examples/standard/sales-lib.glon -- a realistic Glon Standard script
+;; (GPK-2 L3): parse CSV sales lines, aggregate them per region, classify the
+;; largest order, and render a JSON report and a one-line text summary.
+;;
+;; Pure Glon over the Standard libraries: strings-ext, strings-text, list,
+;; block, case, numbers, block PARSE, loop and json.  The file reading and
+;; atomic writing are in sales-main.glon; sales-pure.glon runs it on built-in
+;; data (for measuring).
+;;
+;; Input: lines "region,item,qty,price" (a header line starting "region," is
+;; skipped; empty lines too).  qty and price are decimal integers.
+[
+sr/digit?: func [b] [ either < b 48 [ 0 ] [ either > b 57 [ 0 ] [ 1 ] ] ]
+
+;; decimal digits to an integer; anything else raises SIN! 'type 'sr/int
+sr/int: func [txt] [
+    acc: 0  k: 0  len: s/length txt
+    either = len 0 [ raise create-sin 'type 'sr/int txt ] [ none ]
+    loop/range 'local/k 0 len [
+        b: s/at txt k
+        either = 1 sr/digit? b [ acc: + * acc 10 - b 48 ] [ raise create-sin 'type 'sr/int txt ]
+    ]
+    acc
+]
+
+;; a region entry is [NAME orders units revenue largest-order]
+sr/find-region: func [regions name] [
+    list/find regions func [e] [ str-eq block-at e 0 name ]
+]
+
+sr/add-line: func [regions line] [
+    fields: s/split line 44
+    either = list/length fields 4 [ none ] [ raise create-sin 'sales 'bad-line line ]
+    region: s/upper list/at fields 0
+    qty: sr/int list/at fields 2
+    price: sr/int list/at fields 3
+    amount: * qty price
+    pos: sr/find-region regions region
+    either = pos -1 [
+        list/append regions reduce [ region 1 qty amount amount ]
+    ] [
+        e: list/at regions pos
+        list/put regions pos reduce [
+            region  + 1 block-at e 1  + qty block-at e 2  + amount block-at e 3  n/max amount block-at e 4
+        ]
+    ]
+]
+
+sr/build: func [text] [
+    regions: list/new
+    list/each s/split text 10 func [ln] [
+        either = 0 s/length ln [ none ] [
+            either = 1 s/starts-with? ln "region," [ none ] [ sr/add-line regions ln ]
+        ]
+    ]
+    regions
+]
+
+sr/size: func [amount] [
+    case [
+        [ < amount 100 ] [ "small" ]
+        [ < amount 1000 ] [ "medium" ]
+        [ 1 ] [ "large" ]
+    ]
+]
+
+;; a list to a JSON cons list [item rest], in order
+sr/cons: func [items] [
+    out: none  k: 0  len: list/length items
+    loop/range 'local/k 0 len [ out: reduce [ list/at items - - len 1 k out ] ]
+    out
+]
+
+sr/region-json: func [e] [
+    json/object sr/cons list/from reduce [
+        reduce [ "region" block-at e 0 ]
+        reduce [ "orders" block-at e 1 ]
+        reduce [ "units" block-at e 2 ]
+        reduce [ "revenue" block-at e 3 ]
+        reduce [ "largest" sr/size block-at e 4 ]
+    ]
+]
+
+sr/report: func [regions] [
+    total: 0  units: 0  items: list/new
+    list/each regions func [e] [
+        total: + total block-at e 3
+        units: + units block-at e 2
+        list/append items sr/region-json e
+    ]
+    json/encode json/object sr/cons list/from reduce [
+        reduce [ "regions" json/array sr/cons items ]
+        reduce [ "total" total ]
+        reduce [ "units" units ]
+    ]
+]
+
+sr/summary: func [regions] [
+    names: list/new
+    list/each regions func [e] [ list/append names s/+ s/+ block-at e 0 "=" s/from-int block-at e 3 ]
+    s/join names ", "
+]
+
+;; command options, checked with block PARSE: [report] or [report json|text]
+sr/options-ok?: func [opts] [ parse opts [ report opt [ alt [json] [text] ] ] ]
+]

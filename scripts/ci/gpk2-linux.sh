@@ -83,6 +83,8 @@ run_step config-build config_build_samples
 run_step config-check config_check_samples
 run_step config-costs make config-costs-test
 run_step config-date make config-date-test
+run_step lib1 make lib1-test
+run_step config-stdlib make config-stdlib-test
 run_step config-menu env GPK2_MENU_BUILD=1 GPK2_MENU_REAL_TUI=1 make menuconfig-test
 # C5: WASM validation (full suite) in a separate worktree of HEAD, so its
 # rebuilt (partly tracked) modules do not dirty this tree; the manifests then

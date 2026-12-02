@@ -1206,6 +1206,14 @@ config-date-test:
 	sh tests/config/date_test.sh
 .PHONY: config-date-test
 
+# GPK-2 L3: the promoted shop libraries through the native glon command:
+# staging, manifest hashes, independent loading, a functional script, the
+# realistic example (examples/standard) and its cost.  Builds glon twice:
+# run it on the GPK-2 Linux runner.
+config-stdlib-test:
+	sh tests/config/stdlib_test.sh
+.PHONY: config-stdlib-test
+
 # GPK-2 C5: manifests and reproducibility -- every manifest field, a relinked
 # rebuild gives an identical manifest, the equivalent direct build has the
 # recorded bytes; the WASM targets when emcc is available.  It rebuilds

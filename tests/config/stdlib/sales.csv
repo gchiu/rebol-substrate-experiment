@@ -1,0 +1,6 @@
+region,item,qty,price
+north,widget,3,25
+south,gadget,10,40
+north,gizmo,1,2500
+east,widget,7,25
+south,widget,2,25
