@@ -54,32 +54,46 @@ During development these run on one Ubuntu runner
 (`.github/workflows/gpk-2-linux.yml`, `scripts/ci/gpk2-linux.sh`). The
 five-platform matrix is for integration only.
 
-**The menu (`make menuconfig`, `scripts/glon-menuconfig.sh`).** Screens:
-- Target.
-- Memory profile: each profile's capacities, and whether the current
-  selection fits in it (code headroom, or the rule that refuses it).
-- Capabilities: title, status, code cost, and what each needs.
-- Libraries.
-- CFLAGS.
-- Toolchain and dependencies: each host dependency found, or the problem
-  and its fix; DEPS; PLATFORM.
-- Review: the full `check` output.
-- Save.
+**The menu (`make menuconfig`, `scripts/glon-menuconfig.sh`).** It
+follows `docs/design/GPK-2-C6-USABILITY.md`.
 
-The main menu always shows the verdict, the code headroom
-(capacity = reserved + runtime + libraries + free) and the errors with
-their fixes. The menu holds no rules: every verdict and figure comes from
-`glon-config.sh check --format=kv`. It never changes a selection by itself.
-An unsupported combination stays as chosen, with its error, and saving an
-invalid selection asks first. It writes only the selection file, in the
-format above, keeping DEPS and PLATFORM; comments in a loaded file are not
-kept.
+Main menu: a back title (file, target, profile, status, free code), a
+sentence saying what is being built, a code-space bar with its meaning, and
+the problems with their fixes. It has these items:
+- *Start from a ready-made configuration*: presets.
+- *What to build*.
+- *Memory size and limits*: each profile's size, code space and task
+  slots, and whether the current selection fits in it.
+- *Built-in host features* and *Extra Glon libraries*: checklists with
+  one-line help per item, plus fuller help (`?` in the plain menu, the
+  item-help line and Help button in dialog, the Help screen everywhere).
+- *Code space in detail*.
+- *Review configuration*: what the binary will contain, and its known
+  limitations.
+- *Advanced*: compiler flags, dependencies, pinned tree, platform, and the
+  validator's raw output.
+- *Help*, *Save* and *Quit*.
 
-It uses whiptail, or dialog, on a terminal, and otherwise a plain
-numbered menu on stdin/stdout, where a choice is its number or its name.
-`MENUCONFIG_UI=plain` forces the plain menu, which works over SSH and in
-scripts. Scratch files go in `build/menuconfig/`. A Glon View front end
-over the same files is deferred (C7).
+Presets are `presets/*.config`: validated, buildable selections in the
+format above, grouped Minimal, Standard, Services, Worlds and WASM. Intent
+and Games are listed as *needs integration* and are explanation only
+(`help/preset-*.txt`). All explanatory text is in `help/` (see
+`help/README.txt`). The HTTPS warning (`help/warning-https.txt`) is shown
+on every preset with `http` and on Review.
+
+The menu holds no rules: every verdict and figure comes from
+`glon-config.sh check --format=kv`. It never changes a selection by itself,
+and memory stays a separate choice after a preset. Verdict-only results
+are cached sequentially in `build/menuconfig/cache/`, keyed by the
+selection, the mode, the OS, the catalogue, the profiles and the validator.
+Host-probing checks, and any selection with DEPS, are kept for the session
+only.
+
+It uses whiptail, or dialog, on a terminal, and otherwise a plain numbered
+menu (`MENUCONFIG_UI=plain`, also for SSH and scripts). It writes only the
+selection file, keeping DEPS and PLATFORM; comments in a loaded file are not
+kept. A Glon View (Intent) front end, and Intent as a host feature, are
+deferred to C7.
 
 **Reproducibility and the CivetWeb build date.** The vendored
 `third_party/civetweb/civetweb.c` (unmodified) puts `__DATE__` in its

@@ -1,6 +1,6 @@
 # GPK-2 C6 usability refinement (proposal, for review)
 
-Status: **proposal, revision 2** (after the first review; see section 0).
+Status: **revision 2, approved (7a796596) and implemented** (menu, help, presets, cache; see section 0).
 Nothing here is implemented; it is documentation only. It refines the C6 menu
 (`make menuconfig`, `scripts/glon-menuconfig.sh`, verified in run
 46817809874 on `892f0bcf`). It changes no build rule, no verdict and no file

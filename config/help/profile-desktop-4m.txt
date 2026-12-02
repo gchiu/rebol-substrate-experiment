@@ -5,4 +5,4 @@ A desktop-sized memory of 4,194,304 cells with 17,408 cells of code space,
 the GUI line; not validated for the glon command.
 
 Limitations:
-- Provisional: not validated for the glon command.
+- desktop-4m: provisional, not validated for the glon command.

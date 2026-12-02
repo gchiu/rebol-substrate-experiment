@@ -6,4 +6,4 @@ loader.  Tasks together with loops, and the Glon Worlds development base,
 need this much code space.
 
 Limitations:
-- Marked provisional in the profile file: its values come from the HTTPS line.
+- server-https: marked provisional in its profile file (its values come from the HTTPS line).

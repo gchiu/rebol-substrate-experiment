@@ -5,4 +5,4 @@ cells instead of sharing space with task state.  The G3 HTTPS application
 and the Kaka game need that room.
 
 Limitations:
-- No task slots: the task feature cannot be used.
+- constrained-notask: no task slots, so the task feature cannot be used.

@@ -3,6 +3,3 @@ The 64K reference memory map: the default, and the size every Glon program must 
 65,536 cells in all, 16,384 for code, 3 task slots, 256 global names and 512
 symbols.  It is the frozen reference layout, the same as the browser
 modules use, and the default for the glon command.
-
-Limitations:
-- The task library (2,276 code cells) does not fit its code space.
