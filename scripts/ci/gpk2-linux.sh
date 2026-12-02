@@ -82,6 +82,7 @@ run_step config make config-test
 run_step config-build config_build_samples
 run_step config-check config_check_samples
 run_step config-costs make config-costs-test
+run_step config-date make config-date-test
 # C5: WASM validation (full suite) in a separate worktree of HEAD, so its
 # rebuilt (partly tracked) modules do not dirty this tree; the manifests then
 # record its result.

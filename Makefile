@@ -1152,6 +1152,14 @@ config-costs-test:
 	sh tests/config/costs_test.sh
 .PHONY: config-costs-test
 
+# GPK-2: no uncontrolled __DATE__/__TIME__ in glon -- http builds keep their
+# bytes when every compile is told it is 2000 or 2099 (the pinned CivetWeb
+# BUILD_DATE), the unpinned build on the commit date is identical, and a
+# control shows the check sees __DATE__.  Many rebuilds: run it on the runner.
+config-date-test:
+	sh tests/config/date_test.sh
+.PHONY: config-date-test
+
 # GPK-2 C5: manifests and reproducibility -- every manifest field, a relinked
 # rebuild gives an identical manifest, the equivalent direct build has the
 # recorded bytes; the WASM targets when emcc is available.  It rebuilds
