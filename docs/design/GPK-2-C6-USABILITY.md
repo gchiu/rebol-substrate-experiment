@@ -1,6 +1,7 @@
 # GPK-2 C6 usability refinement (proposal, for review)
 
-Status: **proposal only.** Nothing here is implemented. It refines the C6 menu
+Status: **proposal, revision 2** (after the first review; see section 0).
+Nothing here is implemented; it is documentation only. It refines the C6 menu
 (`make menuconfig`, `scripts/glon-menuconfig.sh`, verified in run
 46817809874 on `892f0bcf`). It changes no build rule, no verdict and no file
 format:
@@ -10,6 +11,31 @@ format:
 - manifests stay as C5.
 
 No runtime, frozen-S1, Worlds or View change.
+
+## 0. Review decisions applied (revision 2)
+
+1. **Seven preset groups**, in this order: Minimal, Standard, Services,
+   Worlds, WASM, Intent, Games (3.2).
+2. **Worlds** is labelled "Worlds development base", not a complete W5.7
+   server. **Services** describes only host capabilities available today
+   (file, http); SQLite is not mentioned as available (3.2).
+3. **Storage.** `config/presets/*.config` holds validated, buildable
+   configurations only; `config/help/` holds all explanatory content.
+   Intent and Games are informational until integrated (3.2, 5).
+4. **Intent** is a native GUI host capability, not a memory profile. Its
+   help records the platform and dependency constraints known today and
+   does not make the desktop memory profiles a requirement (3.2.1).
+5. **Checklists are kept** for host capabilities and Glon libraries, with
+   optional contextual help; no page per selection (3.5, 3.6).
+6. **The HTTPS public-exposure warning** from AGENTS.md is shown
+   prominently in the presets that include `http` and on the Review screen,
+   from a single help file (3.2, 3.9, 5).
+7. **Profile-screen speed**: caching with correct invalidation first. The
+   sweep stays sequential; no concurrent validator processes (4).
+8. **Preserved:** separate memory selection, validated configurations,
+   dependency diagnostics and build semantics (2).
+9. **Documentation only for now**: no runtime, View, Worlds or frozen-S1
+   change.
 
 ## 1. What is wrong today
 
@@ -37,7 +63,7 @@ No runtime, frozen-S1, Worlds or View change.
 - **The menu holds no rules.** Every verdict, fix and code figure still
   comes from `glon-config.sh check --format=kv`. Help text explains; it never
   decides.
-- **Nothing changes silently.** Loading a starter replaces the selection
+- **Nothing changes silently.** Loading a preset replaces the selection
   only after the user chooses it, and confirms when there are unsaved edits.
   Unsupported choices stay as chosen and show their rule and fix.
 - **The three interfaces stay equal.** whiptail, dialog and plain support
@@ -86,120 +112,181 @@ is a one-line status that is always visible:
 
 ### 3.2 "Start from a ready-made configuration" (application presets)
 
-Presets are grouped by **what you are building**. Each preset is marked
-with one of two states, and the menu never blurs them:
+Presets are grouped by **what you are building**. Each preset has one of
+two states, and the menu never blurs them:
 
-- **ready**: a validated combination (`config/validated.list`, or a sample
-  whose check is SUPPORTED). Choosing it fills in Target, Profile,
-  Capabilities and Libraries, after a confirmation if there are unsaved
-  edits. CFLAGS, DEPS and PLATFORM are kept unless the preset sets them.
-- **needs integration**: the application exists elsewhere (another branch
-  or host) but cannot yet be built through this configuration system.
-  Choosing it shows its help page only. It changes no selection, cannot be
-  saved, and is never called working until it has been integrated and
-  verified.
+- **ready**: a validated, buildable configuration. Each is a file in
+  `config/presets/`, and its check must be VALID, SUPPORTED (enforced by
+  test). Choosing it fills in Target, Profile, Capabilities and Libraries,
+  after a confirmation if there are unsaved edits. CFLAGS, DEPS and
+  PLATFORM are kept unless the preset sets them.
+- **informational** (shown as *needs integration*): an application that
+  exists elsewhere (another branch or host) but cannot yet be built
+  through this configuration system. Choosing it only shows its
+  explanation from `config/help/`. It changes no selection and cannot be
+  saved. It is never described as working until it has been integrated
+  and verified.
 
-**Memory stays independent.** A ready preset proposes a profile (the one
-that was validated), and the user can change it afterwards on the Memory
+**Memory stays independent.** A ready preset proposes the profile it was
+validated with, and the user can change it afterwards on the Memory
 screen. A preset is an application choice, never a memory size.
 
 ```
 ┌──────────────────── Start from a ready-made configuration ─────────────────┐
 │ Choose what you want to build.  "ready" presets have been built and       │
-│ tested; you can change anything afterwards (memory size included), and    │
-│ the menu tells you if a change leaves the tested ground.  "needs          │
-│ integration" presets are explained but cannot be built yet.               │
+│ tested; afterwards you can change anything, memory size included, and     │
+│ the menu tells you when a change leaves the tested ground.  Presets       │
+│ marked "needs integration" are explained here but cannot be built yet.    │
 │                                                                           │
-│   minimal    Minimal       command-line Glon, nothing extra     ready     │
-│   standard   Standard      command line + files + HTTPS server  ready     │
-│   services   Services      HTTPS application server...          ready     │
-│   worlds     Worlds        Glon Worlds development base         ready     │
-│   intent     Intent (View) declarative native GUI         needs integration│
-│   games      Games         native game hosts              needs integration│
-│   wasm       WASM          browser modules...                   ready     │
+│   minimal    Minimal    command-line Glon, nothing extra          ready   │
+│   standard   Standard   command line with files, HTTPS, tasks...  ready   │
+│   services   Services   HTTPS web services...                     ready   │
+│   worlds     Worlds     Worlds development base                   ready   │
+│   wasm       WASM       browser modules...                        ready   │
+│   intent     Intent     declarative native GUI        needs integration   │
+│   games      Games      native games                  needs integration   │
 │   help       About presets                                                │
 └───────────────────────────────────────────────────────────────────────────┘
 ```
 
 The entries marked "..." open a short sub-list:
 
-| Group | Preset | Selection (proposed profile) | State | Evidence |
+| Group | Preset (file) | Selection (validated profile) | State | Evidence |
 |---|---|---|---|---|
-| Minimal | minimal | native-cli, constrained | ready | make test, smoke, conformance |
-| Standard | standard | native-cli, constrained, file http | ready | https-g3-test |
-| Standard | files-only | native-cli, constrained, file | ready | io-file tests |
-| Services | web-server | native-cli, server, file http | ready | https-g3a-test |
-| Services | https-app | native-cli, constrained-notask, file http (the G3 HTTPS app) | ready | https-g3-test |
-| Services | tasks | native-cli, server-https, task loop | ready | task-iter-cli-test |
-| Services | large-data | native-cli, large (JSON work) | ready | json tests |
-| Worlds | worlds | native-cli, server-https, file http task loop; LIBRARIES json web; CFLAGS -O2 (worlds-base sample) | ready | verify-base, tag glon-worlds-dev-base-1 |
-| Intent (View) | intent | none yet; see 3.2.1 | needs integration | none on this branch |
-| Games | games | none yet (games have their own hosts and branches, pre-C1 64K) | needs integration | none on this branch |
-| WASM | wasm-standalone, wasm-shop, wasm-live, wasm-kaka | the four WASM targets at their fixed 64K profiles | ready | wasm-validation.sh |
+| Minimal | `minimal` | native-cli, constrained | ready | make test, smoke, conformance |
+| Standard | `standard-files` | native-cli, constrained, file | ready | io-file tests |
+| Standard | `standard` | native-cli, constrained, file http | ready | https-g3-test |
+| Standard | `standard-tasks` | native-cli, server-https, task loop | ready | task-iter-cli-test |
+| Standard | `standard-large` | native-cli, large (large data heap, JSON work) | ready | json tests |
+| Services | `services-web` | native-cli, server, file http | ready | https-g3a-test |
+| Services | `services-https-app` | native-cli, constrained-notask, file http (the G3 HTTPS application) | ready | https-g3-test |
+| Worlds | `worlds-base` | native-cli, server-https, file http task loop; LIBRARIES json web; CFLAGS -O2 (the worlds-base sample) | ready | verify-base, tag glon-worlds-dev-base-1 |
+| WASM | `wasm-standalone`, `wasm-shop`, `wasm-live`, `wasm-kaka` | the four WASM targets at their fixed 64K profiles | ready | wasm-validation.sh |
+| Intent | (help only) | none until integrated (3.2.1) | needs integration | none on this branch |
+| Games | (help only) | none until integrated | needs integration | none on this branch |
 
-`wasm-kaka` is the Kaka game *module for a web page*. It is listed under
-WASM only, as a WebAssembly module, and the Games group is not presented as
-working because of it.
+The `wasm-kaka` module (the Kaka game *as a web-page module*) is listed
+under WASM only. Its presence does not make the Games group "ready".
 
-#### 3.2.1 The Intent (View) preset, designed now, integrated in C7
+**Preset descriptions** (the help shown in the sub-list and on loading):
 
-**Intent is a host capability, not a memory profile.** When it is
-integrated it becomes an option, like `http`: native GUI code compiled into
-glon, with its own Glon libraries and host dependencies. The memory profile
-remains a separate choice. On the View branch today:
-- View builds with `view/Makefile` (hard-wired `MS1_FLAGS*`);
-- it uses the desktop profiles (`desktop-256k`/`-1m`/`-4m`, provisional);
-- it needs SDL2, cairo, pango and libjpeg through pkg-config;
-- it loads its own Glon libraries (`block.glon`, `list.glon`, ...).
+> **Minimal**: the plain `glon` command with no host features, on the 64K
+> reference memory map. It runs Glon programs and nothing else. This is the
+> same as `make glon`.
 
-C7 would turn that into catalogue entries:
-- an `intent` option with its libraries, `HOST_DEPS`, `PLATFORMS` and any
-  `PROFILE_REQUIRES`;
-- dependency entries for SDL2, cairo, pango and libjpeg;
-- validated combinations once the View tests pass through
+> **Standard: files**: `glon` with file access (`file`): Glon programs can
+> read and write files under a directory you allow
+> (`--io-root DIR --allow-file-read/--allow-file-write`).
+
+> **Standard: files and HTTPS**: `glon` with file access and the HTTPS
+> server (`file`, `http`) on the 64K map.
+> ⚠ *HTTPS: experimental; see the warning below.*
+
+> **Standard: tasks and loops**: `glon` with cooperative tasks and
+> constant-depth loops (`task`, `loop`). They need the server-https memory
+> profile, the only one with enough code space for both.
+
+> **Standard: large data**: `glon` with a large data heap (the `large`
+> profile) for data-heavy work such as big JSON documents. No host features.
+
+> **Services: web server**: `glon` with the HTTPS server and file access
+> (`http`, `file`) on the `server` memory profile, as tested by the G3A
+> server tests. These are the only host features available for services
+> today.
+> ⚠ *HTTPS: experimental; see the warning below.*
+
+> **Services: HTTPS application (G3)**: the same features on the
+> `constrained-notask` profile, whose larger program-loader area the G3
+> HTTPS application needs.
+> ⚠ *HTTPS: experimental; see the warning below.*
+
+> **Worlds: Worlds development base**: the host features and libraries the
+> Glon Worlds work is developed on (tag `glon-worlds-dev-base-1`): files,
+> HTTPS, tasks and loops on server-https, with the JSON and web libraries,
+> built with `-O2`. **It is a development base, not a complete Glon Worlds
+> (W5.7) server.** Modules of the full server that are not yet integrated
+> here are not included, and the menu does not offer them.
+> ⚠ *HTTPS: experimental; see the warning below.*
+
+> **WASM**: WebAssembly modules for a web page: standalone, shop,
+> live-translate, and the Kaka game module. Each uses the fixed 64K memory
+> map and needs Emscripten 6.0.9 to build.
+
+**The HTTPS warning** is one text (`config/help/warning-https.txt`),
+consistent with AGENTS.md. It is shown in full under every preset that
+includes `http`, on the `http` help and on the Review screen:
+
+> ⚠ **The HTTPS server is experimental. Do not expose it to the public
+> internet.** Requests are handled one at a time (handlers are serialised),
+> keep-alive connections can starve other clients, and authentication,
+> authorisation, CSRF protection and production hardening are absent. Use
+> it on your own machine or a trusted network; the tests use loopback port
+> 8443 with a local self-signed certificate.
+
+#### 3.2.1 The Intent preset (informational until C7)
+
+**Intent is Glon's declarative native GUI, a host capability, not a
+memory profile.** When it is integrated (GPK-2 C7, after the View branch
+is reconciled) it becomes a host feature, like `http`: native GUI code
+compiled into glon, with its own Glon libraries and host dependencies.
+Memory stays a separate choice. Which profiles it fits in is decided by
+the validator's measured rules (code budget, `PROFILE_REQUIRES`
+predicates), not by naming a profile.
+
+What this branch can state today (GPK-2 design inventory, 1.4–1.5):
+- **Built by:** `view/Makefile` on the View branch, not by
   `make CONFIG=...`.
+- **Dependencies:** SDL2, cairo, pango, libjpeg.
+  - Linux: through pkg-config.
+  - Windows: pinned MSYS2 packages.
+  - macOS: not recorded in the inventory; to be confirmed at integration.
+- **Libraries:** its own Glon libraries (`block.glon`, `list.glon`, ...).
+- **Memory:** the View branch currently builds with the provisional
+  desktop profiles. That is how it is built today, not a requirement of
+  Intent; the integrated option will state its needs as measured rules.
 
-Until then:
-- **Catalogue:** no `intent` option, preset file or validated combination
-  is added; the validator would rightly reject `CAPABILITIES=intent`.
-- **Menu:** the preset is a help page only. It is shown in the list, marked
-  *needs integration*, and choosing it changes nothing.
-- **Code:** no View code, runtime or Makefile is touched.
+Until C7:
+- **Catalogue:** no `intent` option, preset file, dependency entry or
+  validated combination is added; `CAPABILITIES=intent` stays an unknown
+  name to the validator.
+- **Menu:** the Intent entry is informational only
+  (`config/help/preset-intent.txt`).
+- **Code:** nothing in View, its runtime or its makefile is touched.
 
-**Help page: Intent (View), needs integration.**
+**Help page: Intent (needs integration).**
 > **Intent** is Glon's declarative native GUI. A Glon program describes
-> *what* a window should show and how it responds (its intent), and a native
-> host draws it, using SDL2, cairo, pango and libjpeg on the desktop.
+> *what* a window should show and how it should respond, and the native
+> host draws it.
 >
-> **Status: not yet buildable here.** Intent is developed on the Glon View
-> branch and is built there by its own makefile. It will become a built-in
-> host feature of this configuration menu once that branch has been
-> reconciled and its tests pass through `make CONFIG=...` (GPK-2 step C7).
-> Until then this entry only explains, and nothing about it is selected or
-> saved.
+> **Not yet buildable here.** Intent is developed on the Glon View branch,
+> which builds it with its own makefile. It will appear in this menu as a
+> built-in host feature once that branch has been reconciled with this one
+> and its tests pass through `make CONFIG=...` (GPK-2 step C7). Until then
+> this page only explains, and nothing is selected or saved.
 >
-> **When it arrives:** you will choose *Intent* as a host feature and choose
-> the memory size separately. The desktop profiles (256K, 1M, 4M cells) are
-> the expected choices, and the menu will check that your selection fits,
-> as it does for every other feature. Building it will need the SDL2,
-> cairo, pango and libjpeg development packages; the Dependencies screen
-> will list any that are missing.
+> **What it will need** (as known today):
+> - The SDL2, cairo, pango and libjpeg development files: on Linux through
+>   pkg-config, on Windows as pinned MSYS2 packages. Support on other
+>   platforms will be stated when it is verified.
+> - A memory size, chosen separately like every other build. The menu will
+>   check that your selection fits, the same way it does for every other
+>   feature.
 
-**Help page: Games, needs integration.**
-> Glon's games currently have their own host programs and branches, built
-> on the earlier 64K layout. They are not yet built through this menu. The
-> Kaka game's **browser module** is available now under **WASM →
-> wasm-kaka**; native game builds will be offered here only once they have
-> been integrated and verified.
+**Help page: Games (needs integration).**
+> Glon's native games have their own host programs and branches, built on
+> an earlier 64K layout. They cannot yet be built through this menu, and no
+> game build is offered here until it has been integrated and verified. The
+> Kaka game's **web-page module** is available now, under **WASM →
+> wasm-kaka**.
 
 **Help: about presets.**
-> A preset is a tested starting point for a kind of application. *ready*
-> presets fill in the target, built-in features, libraries and a memory
-> size that were built and tested together. After loading one you can still
-> change anything, including the memory size; the status line then tells
-> you whether the result is still a tested combination. *needs
-> integration* presets describe applications that exist but cannot yet be
-> built through this menu; choosing one only shows its explanation.
+> A preset is a starting point for a kind of application. **Ready**
+> presets fill in a target, built-in features, libraries and memory size
+> that were built and tested together. After loading one you can change
+> anything, including the memory size; the status line tells you whether
+> the result is still a tested combination. **Needs integration** entries
+> describe applications that exist but cannot yet be built through this
+> menu; choosing one only shows its explanation.
 
 ### 3.3 Target
 
@@ -280,93 +367,102 @@ validator's rule and message.
 > Choosing a profile never changes your other choices. If something does not
 > fit, the main menu says what to change.
 
-### 3.5 Built-in host features (capabilities)
+### 3.5 Built-in host features (capabilities): checklist with optional help
 
-The checklist becomes a list with a detail page per item. whiptail has no
-item help, and a detail page works the same in all three interfaces.
+The multi-selection **checklist stays**. Help is available but never
+required: the item lines and the description area carry enough to choose,
+and fuller help is one step away.
 
 ```
 ┌──────────────────────────── Built-in host features ────────────────────────┐
-│ Host features are written in C and compiled into the glon program.  They  │
-│ give Glon programs access to the outside world.  Choose an item to read   │
-│ about it and to include or remove it.                                     │
+│ Host features are C code compiled into the glon program; they give Glon   │
+│ programs access to the outside world.  Space ticks, Enter confirms.       │
 │                                                                           │
-│   [x] file   Read and write files (asynchronous)     +504 code  supported │
-│   [x] http   HTTPS server (CivetWeb + OpenSSL 3)     +504 code  supported │
-│   [ ] task   Cooperative tasks                       +2,780     supported │
-│   [ ] loop   Loops: loop/while, loop/repeat, range   +778    provisional  │
-│   done       Back to the main menu                                        │
-│   help       Host features and libraries: what is the difference?         │
+│  file  read and write files in a directory you allow                      │
+│  http  HTTPS server; experimental, never expose it to the internet        │
+│  task  cooperative tasks; needs a profile with task slots and code space  │
+│  loop  loop/while, loop/repeat, loop/range; provisional                   │
+│  More: "?" in the plain menu, Help in dialog, or main menu → Help.        │
+│                                                                           │
+│   [x] file  Read and write files (asynchronous)      +504 code  supported │
+│   [x] http  HTTPS server (CivetWeb + OpenSSL 3)      +504 code  supported │
+│   [ ] task  Cooperative tasks                       +2,780 code supported │
+│   [ ] loop  Loops (loop/while, loop/repeat, range)    +778 code provisional│
+│                         <Ok>               <Back>                         │
 └───────────────────────────────────────────────────────────────────────────┘
 ```
 
-The code cost is that of the libraries the feature loads (`strings-ext` is
-shared, so file + http count it once; the total in the main menu is the
-validator's).
+The code cost is that of the libraries the feature loads. `strings-ext` is
+shared, so file + http count it once; the main-menu total is the
+validator's.
 
-**Detail page (example: http):**
-```
-┌──────────────────────────────────── http ──────────────────────────────────┐
-│ HTTPS server (CivetWeb + OpenSSL 3)                 status: supported     │
-│                                                                           │
-│ Compiles a web server into glon.  A Glon program receives each request    │
-│ and returns the response; requests are handled one at a time.            │
-│                                                                           │
-│ Loads the Glon libraries: strings-ext, http (504 code cells).             │
-│ Needs on this computer: OpenSSL 3 development files, POSIX threads.       │
-│ Platforms: Linux, macOS, Windows.                                         │
-│                                                                           │
-│ Good to know:                                                             │
-│ - Run with --host-bridge native: the source bridge stops the server       │
-│   when a field is longer than 511 bytes.                                  │
-│ - Experimental: do not expose it to the public internet; there is no      │
-│   authentication or production hardening.                                 │
-│                                                                           │
-│   toggle   Remove http from the build          (now: included)            │
-│   back     Back to the feature list                                       │
-└───────────────────────────────────────────────────────────────────────────┘
-```
+**Optional contextual help, by interface:**
+- **dialog**: `--item-help` puts each item's one-line help on the bottom
+  line as the cursor moves, and `--help-button` opens that item's full help
+  and returns to the same checklist with the ticks kept.
+- **whiptail**: it has no item help or help button. The description area
+  above lists every item's one-line help, which the larger window makes
+  room for. Full help is under **main menu → Help → Host features**.
+- **plain**: the list prints each item's one-line help. At the prompt, `?`
+  prints all of them in full, and `?http` prints one; the ticks are kept,
+  and the prompt returns.
+
+Full help for `http` (from `config/help/option-http.txt`):
+> **HTTPS server (CivetWeb + OpenSSL 3)**, status: supported.
+> Compiles a web server into glon. A Glon program receives each request and
+> returns the response.
+> - Loads the Glon libraries `strings-ext` and `http` (504 code cells).
+> - Building it needs the OpenSSL 3 development files and POSIX threads.
+> - Platforms: Linux, macOS, Windows.
+> - Run with `--host-bridge native`: the source bridge stops the server on
+>   a field longer than 511 bytes.
+>
+> ⚠ followed by the HTTPS warning (3.2), in full.
 
 **Help: host features and libraries, the difference.**
 > **Host features** (capabilities) are **C code compiled into the `glon`
-> program**. They decide what the program *can* do: open files, listen for
+> program**. They decide what the program *can* do: open files, accept
 > HTTPS connections, run tasks. Adding one makes the program larger and may
 > need software on your computer, such as OpenSSL, to build it. A feature
 > also brings the Glon library that gives Glon programs words to use it.
 >
 > **Glon libraries** are **Glon source code** (`.glon` files) that the
 > interpreter loads and compiles when a program runs. They add words, such
-> as JSON parsing, written in Glon itself. They need nothing extra to build,
-> but they use the profile's code space.
+> as JSON parsing, written in Glon itself. They need nothing extra to
+> build, but they use the profile's code space.
 >
 > Example: **http** (a feature) is the web server inside glon; **web** (a
 > library) is a set of Glon helpers for forms and HTML that a web
 > application may load.
 >
 > In this menu, **Built-in host features** chooses what is compiled into
-> glon (the `MODULES=` of a direct build). **Extra Glon libraries** tells the
-> code-space check which additional libraries your application will load. It
-> does not change the binary.
+> glon (the `MODULES=` of a direct build). **Extra Glon libraries** tells
+> the code-space check which additional libraries your application will
+> load; it does not change the binary.
 
-### 3.6 Extra Glon libraries
+### 3.6 Extra Glon libraries: checklist with optional help
 
-Same list-plus-detail form as 3.5. Only libraries that are neither core nor
-brought by a feature are listed (today: `json`, `web`, `strings-ext`).
+The same checklist form and the same optional help as 3.5. Only libraries
+that are neither core nor brought by a feature are listed (today `json`,
+`web`, `strings-ext`).
 
 ```
-│   [x] json         JSON parse and render                 +1,214 code     │
-│   [x] web          HTML escaping and form decoding        +0 code        │
-│   [ ] strings-ext  More string words (s/at, s/slice ...)  +504 code      │
-│                    (already loaded by file, http or task)                │
+│ Glon libraries are Glon code your program loads; ticking one only makes   │
+│ the code-space check count it.  Nothing is added to the binary.           │
+│                                                                           │
+│   [x] json         JSON parse and render                 +1,214 code      │
+│   [x] web          HTML escaping and form decoding         +0 code        │
+│   [ ] strings-ext  More string words (s/at, s/slice ...)  +504 code       │
+│                    (loaded already by file, http or task)                │
 ```
 
 **Help: libraries.**
 > A library listed here is one **your program loads** (for example with
-> `do %json.glon`). Ticking it does not put it into the binary. It makes the
-> code-space figure include it, so that you learn *before* running whether it
-> fits. The core libraries (prelude, binding, strings) are always loaded, and
-> a host feature loads its own. A cost of 0 means the library's functions
-> use the program-loader area rather than code space.
+> `do %json.glon`). Ticking it does not put it into the binary: it makes the
+> code-space figure include it, so you learn *before* running whether it
+> fits. The core libraries (prelude, binding, strings) are always loaded,
+> and a host feature loads its own. A cost of 0 means the library's
+> functions use the program-loader area rather than code space.
 
 ### 3.7 Code space in detail (on demand)
 
@@ -420,7 +516,7 @@ fields added in `52e55100` (`CODE_CAP`, `CODE_RESERVED`, `CODE_RUNTIME`,
 > - **C compiler flags (CFLAGS)**: options for the C compiler on a native
 >   build. Leave empty for the project default
 >   (`-std=c17 -fwrapv -Wall -Wextra -O0 -g`). For a faster binary, the Glon
->   Worlds starter uses `-std=c17 -fwrapv -O2 -g`. WebAssembly targets
+>   Worlds development base preset uses `-std=c17 -fwrapv -O2 -g`. WebAssembly targets
 >   ignore CFLAGS (their flags are fixed) and the check refuses them.
 > - **Dependencies**: software your computer needs in order to build: a C
 >   compiler, make, and for some features OpenSSL 3 or Emscripten. Missing
@@ -454,11 +550,17 @@ fields added in `52e55100` (`CODE_CAP`, `CODE_RESERVED`, `CODE_RUNTIME`,
 │ Code space      1,464 cells free of 20,480 (fits)                        │
 │ Compiler        cc 13.3.0, CFLAGS -std=c17 -fwrapv -O2 -g                 │
 │                                                                           │
+│ ⚠ THE HTTPS SERVER IS EXPERIMENTAL.  DO NOT EXPOSE IT TO THE PUBLIC      │
+│   INTERNET.  Handlers are serialised, keep-alive connections can starve  │
+│   other clients, and authentication, authorisation, CSRF protection and  │
+│   production hardening are absent.  Use loopback or a trusted network.   │
+│                                                                           │
 │ Known limitations                                                         │
-│ - http: experimental; do not expose to the internet; one request at a    │
-│   time; use --host-bridge native.                                         │
+│ - http: run with --host-bridge native (the source bridge stops on a      │
+│   field over 511 bytes).                                                  │
 │ - loop: provisional (TASK-ITER-1).                                        │
 │ - file: run with --io-root DIR and --allow-file-read/--allow-file-write. │
+│ - This is the Worlds development base, not a complete W5.7 server.       │
 │                                                                           │
 │ Next   make CONFIG=glon.config config-check config-build                  │
 │        (the build writes build/config/<hash>/manifest.glon)              │
@@ -466,8 +568,14 @@ fields added in `52e55100` (`CODE_CAP`, `CODE_RESERVED`, `CODE_RUNTIME`,
 ```
 
 This is a scrolling text box (whiptail `--scrolltext`, dialog `--textbox`,
-plain: printed). An unvalidated or invalid selection shows that status, then
-the errors and fixes, ahead of everything else.
+plain: printed). An unvalidated or invalid selection shows that status,
+then the errors and fixes, ahead of everything else.
+
+- **The HTTPS warning** appears directly under the status whenever `http`
+  is selected, as the first thing after any errors. It is the same text as
+  in the presets (`config/help/warning-https.txt`).
+- **Known limitations** come from the `Limitations:` section of each
+  selected item's help file, plus the preset's own note (here, Worlds).
 
 ### 3.10 How this menu works (help)
 
@@ -479,57 +587,82 @@ the errors and fixes, ahead of everything else.
 > menu shows the problem and how to fix it, and you decide. *Start from a
 > ready-made configuration* is the easiest way to begin.
 
-## 4. The profile screen's speed (no change to validation)
+## 4. The profile screen's speed: caching first, sequential
 
 Measured on WSL `/mnt/d`: one `check` takes about 0.85 s, 47 `awk`
 processes, mostly filesystem latency. On the runner's ext4 it is about
-0.1 s.
+0.1 s. The profile screen runs nine checks one after another (about 8 s),
+and the main menu runs one per redisplay.
 
-1. **Cache results** under `build/menuconfig/cache/`, keyed by the sha256 of
-   the selection text, the profile, the host-check mode and the catalogue
-   sha256 (as in `resolved.config`). A cache entry is exactly the
-   validator's kv output, so the verdicts are the validator's. Redisplaying
-   the main menu, and going back into the profile screen, become instant. A
-   catalogue edit invalidates everything.
-2. **Sweep the profiles concurrently.** The profile sweep runs the nine
-   read-only `check` processes at the same time, at most 4 at once. They are
-   small shell processes, not builds, but the limit is kept modest after the
-   WSL out-of-memory incident. Expected: about 8 s down to about 2 s
-   uncached, and instant cached.
-3. **Show capacities first.** The capacity columns come from the profile
-   files and show immediately. Only the "your selection" column waits for
-   the sweep, and the plain menu prints "checking 9 profiles..." meanwhile.
-4. **Later, optional, a separate reviewable step:** the validator reads the
-   whole catalogue in one `awk` pass instead of 47. It would be a
-   performance-only refactor, proven by the unchanged 99-check verdict table
-   and parity. Not part of this refinement.
+**This pass: a result cache with exact invalidation.** The checks stay
+sequential, so at most one validator process runs at any time, as today,
+and resource use stays predictable on the ProBook.
 
-## 5. Help text storage
+- **What is cached:** the validator's kv output, byte for byte, so every
+  verdict shown is still the validator's. The cache is
+  `build/menuconfig/cache/<key>.kv`; an entry is about 1 KB, so a long
+  session uses well under 1 MB.
+- **The key** is the sha256 of every input to the verdict:
+  1. the exact selection text passed to `check` (with the profile override
+     for the sweep);
+  2. the check mode (`--no-host-checks` or not);
+  3. the catalogue: config/options, libraries, targets, deps, runtime.conf,
+     validated.list and profiles/*.profile (the same set as
+     `CATALOGUE_SHA256`);
+  4. `scripts/glon-config.sh` itself.
 
-Help is documentation, not catalogue data, so the validator never reads it:
-- **New:** `config/help/` holds one plain-text file per item:
-  `target-native-cli.txt`, `profile-constrained.txt`, `option-http.txt`,
-  `library-json.txt`, `dep-openssl3.txt`, and topics such as
-  `topic-features-vs-libraries.txt` and `topic-code-space.txt`.
-- **Short lines stay where they are**, in each item's `TITLE`/`HELP`.
-- **Known limitations** for the Review screen go in a section of each
-  option's help file (`Limitations:` lines), so the catalogue's KEY=VALUE
-  files are unchanged.
+  Any edit to any of these gives a new key, so a stale result is never
+  shown.
+- **Host-dependent results are not kept across sessions.** A check with host
+  probes also depends on the machine (installed packages, `PATH`, `EMCC`,
+  `OPENSSL_CFLAGS`, `CC`). Such results are cached for the running menu
+  session only, and are refreshed on entering Dependencies or Review, or
+  when `PATH`, `CC`, `EMCC` or `OPENSSL_*` differ. The profile sweep and the
+  verdict-only checks run without host probes (as in C6) and are cached
+  across sessions.
+- **Effect:** returning to the main menu, re-entering the profile screen,
+  and stepping back to an earlier selection become instant. The first
+  sweep for a new selection still takes about 8 s on `/mnt/d` (about 1 s on
+  ext4). During it, whiptail and dialog show a `--gauge` progress bar
+  ("checking profile 4 of 9"), and the plain menu prints the same lines,
+  so the menu never looks hung.
+- **Capacities appear without a check.** The memory, code and task columns
+  come straight from the profile files.
 
-A lint test requires a help file for every target, profile, option, library
-and dependency, so new catalogue entries cannot lack help.
+**Deferred, each a separate decision:**
+- running profile checks concurrently (not now, per review);
+- a validator that reads the whole catalogue in one `awk` pass. That is a
+  performance-only refactor, to be proven by the unchanged verdict table
+  and parity.
 
-**Presets:**
-- A *ready* preset is a selection file,
-  `config/presets/<group>-<name>.config`. It uses the normal KEY=VALUE keys,
-  plus `# title:`, `# group:` and `# help:` comment lines, which the
-  validator ignores. It is therefore a working `glon.config`:
-  `make CONFIG=config/presets/services-web-server.config config-build`.
-- A *needs integration* preset is only a help page,
-  `config/help/preset-intent.txt` or `preset-games.txt`, listed in
-  `config/presets/PLANNED` (one `group name help-file` line each). There is
-  deliberately no `.config` for it, so it cannot be loaded, saved or built
-  by accident.
+## 5. Where presets and help live
+
+- **`config/presets/*.config`**: validated, buildable configurations only.
+  - They are selection files in the existing format, with the same keys
+    as `glon.config`.
+  - They also carry `# title:`, `# group:`, `# order:` and `# help:`
+    comment lines, which the validator ignores.
+  - Each is therefore a working `glon.config`, for example:
+    `make CONFIG=config/presets/services-web.config config-build`.
+  - A test requires every preset to check VALID, SUPPORTED.
+- **`config/help/`**: all explanatory content, as plain-text files the
+  validator never reads:
+  - `target-*.txt`, `profile-*.txt`, `option-*.txt`, `library-*.txt` and
+    `dep-*.txt`, one per catalogue entry;
+  - `topic-*.txt` (features vs libraries, code space, memory, presets,
+    using the menu);
+  - `warning-https.txt`, the single source of the HTTPS warning;
+  - `preset-intent.txt` and `preset-games.txt`, the informational entries.
+    Their first line, `state: needs integration`, is what the menu uses to
+    list them; they have no `.config`, so they cannot be loaded, saved or
+    built.
+- **Item help files** have two parts: the text, then an optional
+  `Limitations:` section, which the Review screen collects. The first line
+  of the text is the one-line help used in checklists.
+- **The catalogue is unchanged.** Its KEY=VALUE files keep their keys,
+  including their short `TITLE`/`HELP`. Help never decides anything.
+- **A lint test** requires a help file for every target, profile, option,
+  library and dependency, so new catalogue entries cannot lack help.
 
 ## 6. Tests (all on the Linux runner)
 
@@ -537,13 +670,20 @@ and dependency, so new catalogue entries cannot lack help.
   sessions still accept tags, and old tags remain as aliases where
   practical.
 - **Presets:**
-  - every *ready* preset checks VALID, SUPPORTED, and loading one through
-    the menu and saving gives exactly its keys;
+  - every file in `config/presets/` checks VALID, SUPPORTED, and loading
+    one through the menu and saving gives exactly its keys;
   - after a preset is loaded, the memory profile can be changed alone;
-  - choosing a *needs integration* preset (Intent, Games) shows its help,
-    leaves the selection byte-identical, and offers no load or save;
-  - no `.config` exists for a PLANNED preset, and no option or validated
-    combination mentions `intent`.
+  - choosing Intent or Games shows its help, leaves the selection
+    byte-identical, and offers no load or save;
+  - no preset file, option, dependency or validated combination mentions
+    `intent`, and no preset offers SQLite;
+  - the Worlds preset's title is exactly "Worlds development base".
+- **HTTPS warning:** with `http` selected, the warning file's text appears
+  in that preset's description, in the `http` help and on the Review
+  screen; without `http`, it does not appear on Review.
+- **Checklists:** both remain multi-selection in whiptail, dialog and
+  plain. dialog `--help-button` and plain `?` help return to the checklist
+  with the ticks unchanged.
 - **Help coverage:** every catalogue entry has a help file, and every help
   screen opens in plain, stub-whiptail and stub-dialog.
 - **Budget screen:** the figures equal the validator's kv, and the
@@ -553,38 +693,30 @@ and dependency, so new catalogue entries cannot lack help.
   first.
 - **Cache:**
   - a cached and an uncached session give identical screens;
-  - editing a catalogue file invalidates the cache;
-  - the profile sweep's verdicts equal those of nine separate checks.
-- **Real whiptail and dialog** (pty): open help, load a starter, save.
+  - editing any catalogue file, a profile or `glon-config.sh` gives new
+    keys, so nothing stale is shown;
+  - host-probing results are not reused across sessions, and are re-probed
+    when `PATH` changes (for example after hiding `emcc`);
+  - the sweep's verdicts equal those of nine separate checks;
+  - at most one validator process runs at a time.
+- **Real whiptail and dialog** (pty): open help, load a preset, save.
 - **Unchanged:** the saved file builds with config-check and config-build;
   parity, manifests, WASM validation and frozen S1 are unchanged.
 
-## 7. Suggested commits
+## 7. Suggested commits (after this revision is accepted)
 
-1. `config/help/` texts (including preset-intent and preset-games) and the
+1. `config/help/`: item, topic, warning and informational texts, and the
    help-coverage lint (docs only).
-2. `config/presets/`: the ready presets, `PLANNED`, and the preset test.
-3. The menu: layout, help, starters, budget screen, Advanced, Review.
-4. Cache and concurrent profile sweep, with their tests.
-5. CI: the GPK-2 Linux suite (already includes menuconfig-test).
+2. `config/presets/`: the ready presets and the preset test.
+3. The menu: layout, presets, checklists with optional help, the code-space
+   screen, Advanced, and Review with the HTTPS warning.
+4. The result cache with its invalidation tests.
 
-## 8. Questions for review
+Each is verified on the GPK-2 Linux runner; nothing heavy runs locally.
 
-1. **Presets:** is the grouping in 3.2 right (Minimal, Standard,
-   Services, Worlds, Intent, Games, WASM)? Is *Services* the right home for
-   the G3 HTTPS app, tasks and large-data presets?
-2. **Preset files:** are *ready* presets as new `config/presets/*.config`
-   files (the selection format, validated by test) and *needs integration*
-   presets as help pages only acceptable, rather than reusing
-   `config/samples/` (which also holds invalid examples)?
-3. **Intent wording:** is the help text in 3.2.1 accurate for how you
-   describe Intent? It is limited to what this branch can state: SDL2,
-   cairo, pango and libjpeg, the desktop profiles, and the View makefile.
-4. **Capability detail pages:** replace the checklist with a list plus detail
-   page per item (works in all three UIs), or keep the checklist and add
-   one "explain" screen?
-5. **Limitation wording:** the HTTPS warning in 3.5 and 3.9 is taken from
-   AGENTS.md ("do not expose to the public internet"). Is that the wording
-   you want users to see?
-6. **Concurrency:** may the profile sweep run up to 4 `check` processes at
-   once, or should it stay sequential with caching only?
+## 8. Open points
+
+None blocking. For confirmation during implementation review:
+- the exact one-line help wording per item, drafted in `config/help/`;
+- whether the Standard group should also list `loop` alone on the 64K map
+  (validated, `loop.config`). It is left out above to keep the list short.
