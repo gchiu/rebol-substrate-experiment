@@ -1414,6 +1414,11 @@ int glon_http_run(const glon_http_config *cfg, int report,
     http.cfg = *cfg;
     http.pump = pump;
     http.pump_user = pump_user;
+#ifdef _WIN32
+    /* CRITICAL_SECTION has no static initializer.  PTHREAD_MUTEX_INITIALIZER
+     * zeroes http_log_lock; initialise it before any request callback runs. */
+    pthread_mutex_init(&http_log_lock, NULL);
+#endif
     if (cfg->log_path && cfg->log_path[0])
         http_log_open(cfg->log_path, cfg->log_max_bytes, cfg->log_backups);
     pthread_mutex_init(&http.lock, NULL);

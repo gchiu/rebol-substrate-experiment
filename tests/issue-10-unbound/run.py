@@ -78,6 +78,11 @@ def main() -> int:
 
     glon = pathlib.Path(args.glon).resolve()
     if not glon.is_file():
+        # MinGW/MSYS2 builds produce glon.exe even when make is asked for glon.
+        exe = glon.with_name(glon.name + ".exe")
+        if exe.is_file():
+            glon = exe
+    if not glon.is_file():
         sys.exit(f"missing glon executable: {glon}")
     expected = CURRENT if args.expect == "current" else FIXED
     only = {x.strip() for x in args.only.split(",") if x.strip()}
