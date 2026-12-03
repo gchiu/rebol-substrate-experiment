@@ -184,7 +184,7 @@ not the evaluator.
 flowchart TD
     A["WORD symbol id"] --> B["start at RV_CTX"]
     B --> C{"context is NONE?"}
-    C -->|"yes"| H["machine fail-stop: unbound word"]
+    C -->|"yes"| H["raise SIN! [unbound-word <word> none]"]
     C -->|"no"| D{"binding with this symbol id?"}
     D -->|"yes"| E["return binding value"]
     D -->|"no"| F["move to parent context"]
@@ -192,7 +192,10 @@ flowchart TD
 ```
 
 Lookup is dynamic through the lexical parent chain. It is not re-lexicalised.
-A pre-resolved BOUND value skips the name search and reads `(depth, slot)`
+A miss raises `SIN! [unbound-word <word> none]` in value mode (WORD, GET-WORD
+and the prelude `get`); SET's address-mode lookup still returns the internal
+`-1` sentinel so it can create the missing binding. A pre-resolved BOUND value
+skips the name search and reads `(depth, slot)`
 directly, guarded by the frame site (`emit_load_lex`,
 `r0_s1_runtime.c:2228-2291`).
 
@@ -394,6 +397,8 @@ sequenceDiagram
 - `return` inside a judged block unwinds through the judge to the enclosing
   function.
 - A raise with no judge ends the run as an uncaught SIN!.
+- An unresolved WORD or GET-WORD lookup raises `SIN! [unbound-word <word>
+  none]`; it is an ordinary SIN! and follows the same unwind.
 - Judges are per task. A task raise is caught only by a judge in that task.
 - Machine-integrity failures are not SIN!s; no judge catches them.
 

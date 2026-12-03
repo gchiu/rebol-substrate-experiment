@@ -404,8 +404,11 @@ value. Use `:word` to retrieve a closure/native/RAW without calling it.
 
 - A WORD is looked up dynamically through the current context and its lexical
   parent chain (`emit_lookup`, `r0_s1_runtime.c:2067-2187`).
-- An unbound WORD is a **machine fail-stop**, not a SIN!: the run halts and
-  cannot be caught by `judge`.
+- An unbound WORD raises `SIN! [unbound-word <word> none]`. It propagates
+  through ordinary calls to the nearest `judge` in the same task, exactly like
+  any other SIN!. With no judge, the run ends as an uncaught SIN!.
+- A GET-WORD performs the same checked lookup and raises the same
+  `unbound-word` SIN!; it never returns the raw lookup sentinel.
 - A SET-WORD updates the **nearest existing binding** of that symbol in the
   chain. If no binding exists, it creates a new binding in the current
   context (a local inside a function, a global at top level).
@@ -684,12 +687,14 @@ judge [ raise e ] ;; => #[SIN! demo oops 7]
   - non-SIN! passed to `sin-type`/`sin-id`/`sin-arg`: `type/sin-field`;
   - non-SIN! passed to `raise`: `type/raise`;
   - non-block passed to `judge`: `type/judge`;
+  - unresolved WORD/GET-WORD lookup: `unbound-word` with the word as `id` and
+    `none` as `arg`;
   - escape-law violations: `escape/<boundary>` where boundary is `return`,
     `argument`, `store`, `capture` or `transport`, and arg is the offending
     block's site id.
 - Machine-integrity failures are not SIN!s and cannot be judged: out of
   memory, return-stack exhaustion, data-stack exhaustion, `CONTEXT_FULL`,
-  GC worklist full, unbound word, non-closure `invoke`, non-block `func` body.
+  GC worklist full, non-closure `invoke`, non-block `func` body.
 
 ---
 
@@ -707,7 +712,7 @@ into the shop bootstrap (`demo/shop/bootstrap.glon`). Minimal definitions:
 |---|---|---|---|
 | `mk-string` | `[byte-int ...] -> STRING!` | copy tagged byte integers into a new managed string | unchecked if the block is malformed |
 | `str-eq` | `STRING! STRING! -> 0/1` | byte-content equality; `s/=` is the same word | non-string raises `type/s/=` with the offending value |
-| `get` | `WORD -> value` | raw lookup without invocation | unbound word fail-stops in lookup |
+| `get` | `WORD -> value` | checked lookup without invocation | unbound word raises `unbound-word` |
 | `lambda` | `spec body -> CLOSURE` | `func :spec :body` | same as `func` |
 | `does` | `body -> CLOSURE` | `lambda [] body` | same as `func` |
 | `block-len` | `BLOCK -> INT` | number of elements | unchecked |
@@ -717,7 +722,7 @@ into the shop bootstrap (`demo/shop/bootstrap.glon`). Minimal definitions:
 
 `mk-string` is required by every string literal. A runtime with only the core
 natives cannot evaluate `"abc"`: the reader expands it to `mk-string [...]`,
-and the unbound `mk-string` word is a machine fail-stop.
+and the unbound `mk-string` word raises `SIN! [unbound-word mk-string none]`.
 
 ### 5.2 `case` (`demo/shop/case.glon`)
 
@@ -824,8 +829,8 @@ indices, and slicing may split it.
 
 | Class | Can `judge` catch? | Examples |
 |---|---|---|
-| SIN! propagation | yes, in the same task | `raise`, escape-law violations, `sin-field`, `judge` type |
-| Machine fail-stop | no | unbound word, out of memory, stack exhaustion, `CONTEXT_FULL`, GC worklist, non-closure `invoke`, non-block `func` body, `return` outside a function |
+| SIN! propagation | yes, in the same task | `raise`, `unbound-word`, escape-law violations, `sin-field`, `judge` type |
+| Machine fail-stop | no | out of memory, stack exhaustion, `CONTEXT_FULL`, GC worklist, non-closure `invoke`, non-block `func` body, `return` outside a function |
 
 A run that ends in a machine fail-stop is not clean. The host reports a halt,
 not a SIN!.
@@ -1015,7 +1020,7 @@ Library operations are ordinary Glon; their limits are the general limits in
 |---|---|---|---|---|---|
 | `mk-string` | `jupyter/prelude.glon`, `demo/shop/bootstrap.glon` | block of byte ints | new STRING! | unchecked | `r0_s1_string_ops_tests.c`, primer |
 | `str-eq`, `s/=` | `demo/shop/common.glon`, `strings.glon` | 2 STRING! | 0/1 | `type/s/=` | `r0_s1_string_ops_tests.c` |
-| `get` | prelude/common | WORD | binding value, no invoke | unbound lookup fail-stop | `r0_s1_invoke_tests.c`, lambda tests |
+| `get` | prelude/common | WORD | binding value, no invoke | unbound lookup raises `unbound-word` | `r0_s1_invoke_tests.c`, lambda tests |
 | `lambda`, `does` | prelude/common | spec/body or body | CLOSURE | same as `func` | `r0_s1_lambda_tests.c` |
 | `block-len`, `block-at` | prelude/common | block, index | length/value | unchecked | `r0_s1_reduce_tests.c`, `r0_s1_invoke_tests.c`, case/parse |
 | `select`, `select-at` | prelude/common | rows, key | first matching row/NONE | unchecked shape | `r0_s1_invoke_tests.c` |

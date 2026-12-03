@@ -299,7 +299,7 @@ Glon looks familiar, which is exactly why these differences matter:
 | `switch` | none; use `case` |
 | `type?` | none |
 | `try`, `attempt`, `error!`, `catch` / `throw` | `SIN!`, `create-sin`, `raise`, `judge` |
-| an unset word is a catchable error | an unset word halts the run (a machine fail-stop, not a SIN!) |
+| an unset word is a catchable error | a `judge` catches `SIN! [unbound-word <word> none]`; without a judge it is an uncaught SIN! |
 | `func` set-words are global (Rebol); `function` collects locals (Red) | a set-word makes a local, or updates an enclosing function's variable; `set 'name value` assigns a global |
 | a bound block can travel anywhere | a block that uses a call's locals may not outlive that call; use a closure |
 | `[1] = [1]` is true | `=` is identity for blocks and strings (`= [1] [1]` is `0`); `str-eq` compares strings |

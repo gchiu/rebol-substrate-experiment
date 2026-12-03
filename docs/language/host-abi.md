@@ -447,11 +447,14 @@ preserves the managed heap frontier; `r0_s1_run` does not.
 | GC worklist full | `RESOURCE_ERROR` detail `gc_worklist_full` |
 | stack sentry | `HALT` detail `stack_sentry` |
 | other machine halt | `HALT` detail `machine` |
+| unbound WORD/GET-WORD | `UNCAUGHT_SIN` type `unbound-word`, id the word, arg `none` |
 | WASM route/event dispatch failure | export returns -2; no result text |
 | WASM `glon_run` parse/SIN!/halt | export returns 0; inspect result text |
 
 A host must never treat `** halted` as a catchable language error. It is a
-machine fail-stop and cannot be judged.
+machine fail-stop and cannot be judged. An unresolved word is different: it is
+an ordinary `UNCAUGHT_SIN` when no judge catches it, and a judged `SIN!` when
+one does.
 
 ---
 

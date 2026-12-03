@@ -24,8 +24,9 @@ catch. The unbound-word path simply bypasses that machinery.
 A small, safe correction is feasible without changing frozen S1 or adding an
 eighth primitive: preserve the unresolved word on the lookup-miss path, raise
 `SIN! [unbound-word <word> none]` through the existing `RAISE-UNWIND` routine,
-and apply the same check to GET-WORD. The prelude `get` wrapper should use the
-same checked lookup so it cannot return the raw `-1` sentinel.
+and make value-mode `LOOKUP` raise so WORD, GET-WORD and the prelude `get`
+all share the check. SET's address-mode lookup keeps the internal `-1` sentinel.
+No prelude copy change is needed.
 
 This does change a documented Alpha error-model decision. `docs/language/spec.md`
 currently labels unbound words as a machine fail-stop, while
@@ -300,20 +301,22 @@ Relevant tests already cover the ordinary path:
 
 ### Phase 1 — WORD and GET-WORD (runtime, no new primitive)
 
-1. In `r_lookup`'s miss path (`r0_s1_runtime.c:3024`), preserve the word before
-   returning the sentinel:
+1. In `r_lookup`'s miss path, preserve the word and branch on lookup mode:
 
    ```c
    asm_drop();
    e_cell(RV_T1); e_setc(RV_WORD);  /* only on miss; hit path unchanged */
-   asm_lit(-1); asm_exit();
+   e_cell(RV_FINDMODE); asm_lit(0); asm_host(HOST_EQ);
+   cell j_addr = asm_zbranch_fwd();
+   asm_branch(r_raise_unbound);     /* value mode: WORD/GET/get */
+   asm_patch_here(j_addr);
+   asm_lit(-1); asm_exit();         /* address mode: SET's FIND-ADDR */
    ```
 
    `RV_T1` is the input word at this point. Reusing `RV_WORD` adds no memory
-   cell and does not change the `-1` return protocol. It is safe for `SET`
-   because `r_set`/`r_find_addr` is looking up the same target word, and SET's
-   target is already saved on the return stack across RHS evaluation
-   (`4642-4645`).
+   cell. It is safe for `SET` because `r_set`/`r_find_addr` is looking up the
+   same target word, and SET's target is already saved on the return stack
+   across RHS evaluation.
 
 2. Emit one non-returning routine after the existing error core:
 
@@ -329,33 +332,24 @@ Relevant tests already cover the ordinary path:
    }
    ```
 
-   `unbound-word` is interned through the existing `word_refs` mechanism
-   (`2687-2701`), whose table has room (the current maximum is well below 32).
+   `unbound-word` is interned through the existing `word_refs` mechanism,
+   whose table has room.
 
-3. Replace the WORD fail-stop at `4623`:
-
-   ```c
-   asm_drop();
-   asm_branch(r_raise_unbound);
-   ```
-
-   The existing `-1` comparison stays; only the error action changes. No hit-path
-   instruction is added.
-
-4. Add the same miss check to GET-WORD at `4652-4659`:
+3. The WORD path now just calls value-mode `LOOKUP`; a miss raises before the
+   call returns:
 
    ```c
    asm_call(r_lookup);
-   asm_dup(); asm_lit(-1); asm_host(HOST_EQ);
-   cell j_ok = asm_zbranch_fwd();
-   asm_drop();
-   asm_branch(r_raise_unbound);
-   asm_patch_here(j_ok);
+   fw_disp_word = asm_branch_fwd();   /* hit: dispatch the value */
+   ```
+
+4. GET-WORD likewise needs no separate check:
+
+   ```c
+   asm_call(r_lookup);
    asm_lit(16);
    asm_exit();
    ```
-
-   This closes the raw-sentinel leak and makes `:mold` consistent with `mold`.
 
 The result is `SIN! [unbound-word mold none]` (`sin-type` = `unbound-word`,
 `sin-id` = `mold`). With a judge, execution continues after the judge. Without
@@ -365,20 +359,11 @@ raise behaviour).
 
 ### Phase 1b — prelude `get` (library consistency)
 
-`get` must not return the raw sentinel. Add a checked lookup routine in the
-runtime (e.g. `lookup-check`: call `lookup`, on `-1` branch to
-`r_raise_unbound`, otherwise return the value) and change the prelude copies to
-`CALL lookup-check`. The copies are:
-
-- `jupyter/prelude.glon:69`
-- `demo/shop/common.glon:70`
-- `demo/shop/bootstrap.glon:70`
-- `demos/kaka/prelude.glon:69`
-- `experiments/glon-parse-web/prelude.glon:69`
-- `experiments/glon-inflate-web/prelude.glon:69`
-
-The Jupyter host copy check must be updated with them. This is a library change,
-not a frozen primitive; it can be reviewed separately if preferred.
+No prelude copy change is required. `get` keeps its existing
+`CALL lookup`; value-mode `LOOKUP` now raises on a miss. Address mode is used
+only by SET's `FIND-ADDR`, which still receives `-1` and creates the binding.
+This keeps every prelude copy byte-identical to the baseline and avoids a
+library-wide change.
 
 ### Why this is safe
 
@@ -492,8 +477,8 @@ The eight failures are the expected unbound-word cases. The six passes are the
 inert-block load, ordinary-SIN recovery, nested-judge, bound-`-1`, task-control and
 task-boundary regressions that must remain unchanged.
 
-The `fixed` mode's `get_judge` case additionally requires the Phase 1b prelude
-`get` wrapper.
+The `fixed` mode's `get_judge` case is covered by the same value-mode
+`LOOKUP` change; no separate prelude wrapper is needed.
 
 ---
 
@@ -507,8 +492,8 @@ The `fixed` mode's `get_judge` case additionally requires the Phase 1b prelude
   needs its own judge.
 - No source line/column map is proposed.
 - No change to machine-integrity fail-stops is proposed.
-- The `get` library copies are a separate review item; without Phase 1b,
-  `get 'mold` still returns raw `-1`.
+- The prelude `get` copies are unchanged because value-mode `LOOKUP` now
+  raises for them too.
 
 ---
 
@@ -543,8 +528,8 @@ The `fixed` mode's `get_judge` case additionally requires the Phase 1b prelude
 The unbound-word fail-stop is a deliberate implementation of the current spec,
 but it bypasses an otherwise working recoverable-error system. The smallest
 safe correction is to raise an `unbound-word` SIN! at the existing WORD miss
-site, preserve the word for the diagnostic, apply the same check to GET-WORD,
-and make prelude `get` use the checked lookup. This requires no new S1
+site, preserve the word for the diagnostic, and make value-mode `LOOKUP`
+raise (covering WORD, GET-WORD and prelude `get`). This requires no new S1
 primitive, no memory-layout change and no frozen-file change, but it does
 require an explicit Alpha error-model decision and documentation update before
 implementation.
