@@ -1418,7 +1418,9 @@ reserved headroom is needed.
 - **The M7/M8 claim that post-SIN introspection fail-stops was a test defect.**
   `tests/glon-worlds-m7/depth-introspect.glon` used `mold`, which is not a Glon
   word. The same word-lookup fail-stop occurs in a shallow (non-exhausted)
-  task. Replacing it with real vocabulary shows 20 repeated exhaustions,
+  task. (Issue #10, 2026-12-03, now makes that lookup a catchable
+  `SIN! [unbound-word mold none]`; see the structured unbound-word entry below.)
+  Replacing it with real vocabulary shows 20 repeated exhaustions,
   1,000 iterations of work after the catch, an ordinary `SIN!`, and a second
   task all completing normally.
 - **[MEASURED]** HTTP acceptance (server-https, task mode, 3 slots):
@@ -1538,6 +1540,50 @@ controlled local/pilot RC. Material blockers are real-browser/PWA verification
 with the paginated list API and the un-updated K3 PWA `app-admin.js` deployment
 copy, and the still-missing 10k restore/100k endurance and remaining 31-site
 headroom review. (Internal engineering note `k2-m12-rc`; not part of this repository.)
+
+### Structured unbound-word errors (2026-12-03) — [DECISION: approved]
+
+**[DECISION]** An unresolved ordinary WORD or GET-WORD is an ordinary `SIN!`,
+not a machine fail-stop: `SIN! [unbound-word <word> none]`. It propagates to
+the nearest `judge` in the same task through the existing RAISE-UNWIND path.
+The prelude `get` uses the same value-mode lookup, so no raw `-1` sentinel can
+escape as a Glon value. SET's address-mode `FIND-ADDR` still receives `-1` so
+it can create the missing binding. Other machine-integrity failures remain
+fatal and unjudgeable; no S1 primitive, memory-map cell or frozen file changed.
+The pre-existing M1 task rule is unchanged: task data-stack or return-stack
+exhaustion raises a catchable `SIN! [machine stack-exhausted 3|5]`, while task
+data-stack underflow remains fatal. Main-world stack exhaustion and underflow
+remain fatal.
+
+- **Implementation:** `LOOKUP` preserves the unresolved word in `RV_WORD` on a
+  miss and, in value mode, branches to a new `RAISE-UNBOUND` routine built on
+  `RAISE3`/`RAISE-UNWIND`. Address mode keeps its internal sentinel. WORD and
+  GET-WORD call value-mode `LOOKUP` directly; the prelude is unchanged.
+- **Semantics:** `docs/language/spec.md`, `docs/language/evaluation.md`,
+  `docs/language/primer.md`, `GLON-ALPHA-LAWS.md`, `R0-ARCHITECTURE.md` and the
+  primer source were updated. `docs/design/GLON-ISSUE-10-UNBOUND-WORD.md`
+  records the investigation and final design.
+- **Tests:** `tests/issue-10-unbound/run.py --expect fixed` passes all 14
+  scenarios (shallow/nested/literal/no-judge, GET-WORD/get, task judge and
+  task boundary, recovery, ordinary SIN!, bound integer `-1`). `make
+  issue10-test` is integrated into `make test`: 10 core scenarios on the
+  constrained reference and 4 task scenarios on `server-https`. `make test`,
+  `make host-test`, `make kernel-test`, `make wasm-test`,
+  `make wasm-standalone-test`, `make machine-integrity-wasm`,
+  `make wasm-primer-test` and `scripts/worlds-test.sh` pass.
+  `./check-frozen-s1.sh` passes. The exact commands, results and remaining
+  gaps are in `ISSUE-10-FINAL-ACCEPTANCE.md`.
+- **[MEASURED]** Default 64K runtime code: 12,891 -> 12,926 cells (+35), free
+  code 3,237 -> 3,202 cells. Server-https full Worlds binary: 699,008 -> 699,240 bytes (+232);
+  the no-preview build has the same delta, 631,592 -> 631,824. Globals remain 22/256; the error path allocates only the SIN
+  at the judge landing. The final +35-cell design keeps the G1E tuple-space
+  demo inside the 64K code budget; the first +98-cell implementation did not.
+  Clean fib 20 (20 reps, median of three alternating runs, no concurrent
+  build): 1.627 s baseline -> 1.604 s corrected (~1.4% faster, within noise;
+  the successful path lost its old post-lookup `-1` guard).
+- **Non-goal:** asynchronous callback redesign. A request task's judge is gone
+  when a later main-world callback runs; that callback still needs its own
+  judge.
 
 ## 10. Before changing the runtime
 

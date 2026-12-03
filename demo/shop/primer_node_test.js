@@ -135,7 +135,7 @@ if (Buffer.compare(Buffer.from(lastOut.slice(envBytes)), Buffer.from([104, 0, 25
 
 // isolation: a definition made in one run is gone in the next (fresh instance)
 if (run("leak: 42  leak", "core") !== "42") fail("isolation probe setup");
-if (run("leak", "core") !== "** halted (no SIN!: a machine-level fail-stop)") fail("a previous run's global leaked");
+if (run("leak", "core") !== "** uncaught #[SIN! unbound-word leak none]") fail("a previous run's global leaked");
 
 console.log("PRIMER_TEST PASS (" + examples.length + " primer examples through glon_run on " +
             path.basename(WASM) + "; s/print bytes intact; page sources match primer.txt; runs are isolated)");

@@ -1,0 +1,2 @@
+b: [ mold 1 ]
+s/print "LOADED-ONLY"

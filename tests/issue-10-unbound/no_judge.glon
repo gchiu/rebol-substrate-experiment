@@ -1,0 +1,3 @@
+s/print "BEFORE"
+mold 1
+s/print "AFTER"

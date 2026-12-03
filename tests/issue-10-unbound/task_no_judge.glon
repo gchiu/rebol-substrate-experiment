@@ -1,0 +1,9 @@
+t: spawn [ mold 1 ]
+run-tasks
+e: tasks/error
+either sin? e [
+    either = sin-type e 'unbound-word [
+        either = sin-id e 'mold [ s/print "TASK-ERROR unbound-word mold" ] [ s/print "TASK-ERROR WRONG-ID" ]
+    ] [ s/print "TASK-ERROR WRONG-TYPE" ]
+] [ s/print "TASK-ERROR NOT-SIN" ]
+s/print "MAIN-AFTER"

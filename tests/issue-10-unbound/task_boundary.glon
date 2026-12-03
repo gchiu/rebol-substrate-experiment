@@ -1,0 +1,6 @@
+t: spawn [ raise create-sin 'demo 'taskboom 9 ]
+r: judge [ run-tasks ]
+either sin? r [ s/print "MAIN-CAUGHT" ] [ s/print "MAIN-NOT-SIN" ]
+e: tasks/error
+either sin? e [ s/print "TASK-ERROR" ] [ s/print "NO-TASK-ERROR" ]
+s/print "AFTER"

@@ -2676,7 +2676,7 @@ static void emit_alloc(void) {
  * only ever unwinds to its own judges (M1 task records already save and restore
  * RV_FRAME), and nothing else needs a new stack or fixed memory region. */
 
-static cell r_mkerror, r_raise_unwind, r_trap_landing, r_raise3, r_raise_escape;
+static cell r_mkerror, r_raise_unwind, r_trap_landing, r_raise3, r_raise_escape, r_raise_unbound;
 
 /* Word literals emitted before r0_s1_init preloads the symbol table (which
  * must allocate func/return/raw as symbols 0/1/2 first): each is emitted as a
@@ -2779,6 +2779,19 @@ static void emit_raise3(void) {
     asm_branch(r_raise_unwind);
 }
 
+/* RAISE-UNBOUND: raise SIN! [unbound-word <RV_WORD> none].  LOOKUP stores the
+ * unresolved word in RV_WORD only on a miss, so the normal lookup path is
+ * unchanged.  This is an ordinary SIN!: a judge catches it and machine
+ * integrity failures remain separate fail-stops. */
+static void emit_raise_unbound_routine(void) {
+    r_raise_unbound = asm_here();
+    emit_word_lit("unbound-word"); e_setc(RV_ERRT);
+    e_cell(RV_WORD);              e_setc(RV_ERRI);
+    asm_lit(R0_NONE);             e_setc(RV_ERRA);
+    asm_lit(R0_NONE);             e_setc(RV_ERRV);
+    asm_branch(r_raise_unwind);
+}
+
 /* RAISE-ESCAPE: ( id -- ) raise SIN! [type 'escape, id, arg = the decoded
  * site id of the activation-dependent block in RV_ESC_A, as an integer]. The
  * block itself is never placed in the error: the raise abandons the
@@ -2825,6 +2838,7 @@ static void emit_error_core(void) {
     emit_trap_landing();
     emit_raise_unwind();
     emit_raise3();
+    emit_raise_unbound_routine();
     emit_raise_escape_routine();
     emit_stack_exhausted_routine();
 }
@@ -2981,9 +2995,11 @@ static void emit_reduce(void) {
 
 /* DISCARD is now emitted inline in block-eval (denser than a subroutine call). */
 
-/* LOOKUP: (word -- value | -1 if unbound) via RV_CTX.
- * FIB-OPT-P5: when a context's binding count is below its cap, resolve via the
- * hash index (O(1) average); otherwise fall back to the ordered linear scan. */
+/* LOOKUP: value mode (word -- value; unbound raises
+ * SIN! [unbound-word <word> none]) via RV_CTX.  FIND-ADDR address mode keeps
+ * the internal -1 miss sentinel for SET.  FIB-OPT-P5: when a context's binding
+ * count is below its cap, resolve via the hash index (O(1) average); otherwise
+ * fall back to the ordered linear scan. */
 #ifndef R0S1_SET_LINEAR
 /* INTENT-7: at a binding found, LOOKUP fetches its value; FIND-ADDR (the same
  * walk, entered with RV_FINDMODE = 1) leaves the value cell's address */
@@ -3021,7 +3037,20 @@ static void emit_lookup(void) {
     cell outer = asm_here();
     e_dup(); asm_lit(R0_NONE); asm_host(HOST_EQ);
     cell j_continue = asm_zbranch_fwd();
-    asm_drop(); asm_lit(-1); asm_exit();
+    asm_drop();
+    e_cell(RV_T1); e_setc(RV_WORD);   /* preserve the unresolved word for the SIN! */
+#ifndef R0S1_SET_LINEAR
+    /* Value mode (WORD/GET/prelude get) raises; address mode (SET's FIND-ADDR)
+     * keeps the -1 sentinel so SET can create the missing binding. */
+    e_cell(RV_FINDMODE); asm_lit(0); asm_host(HOST_EQ);
+    cell j_addr = asm_zbranch_fwd();
+    asm_branch(r_raise_unbound);
+    asm_patch_here(j_addr);
+    asm_lit(-1); asm_exit();
+#else
+    /* The comparison build has no FIND-ADDR entry, so every miss is value mode. */
+    asm_branch(r_raise_unbound);
+#endif
     asm_patch_here(j_continue);
     e_dup(); e_untag_ptr(); e_setc(RV_T2);
     e_cell(RV_T2); asm_lit(1); asm_host(HOST_ADD); asm_fetch(); e_setc(RV_T3);   /* count */
@@ -4617,11 +4646,7 @@ static void emit_subexpr(void) {
     asm_drop();
     asm_branch(r_return);                        /* non-local return (jumps away) */
     asm_patch_here(j_notreturn);
-    asm_call(r_lookup);
-    asm_dup(); asm_lit(-1); asm_host(HOST_EQ);
-    cell j_err = asm_zbranch_fwd();
-    asm_drop(); asm_host(HOST_DUMP); asm_halt();
-    asm_patch_here(j_err);
+    asm_call(r_lookup);                          /* value mode raises on a miss */
     fw_disp_word = asm_branch_fwd();             /* -> shared value dispatch */
     asm_patch_here(j2);
 
@@ -4653,7 +4678,7 @@ static void emit_subexpr(void) {
     asm_dup(); asm_lit(T_GET); asm_host(HOST_EQ);
     cell j4 = asm_zbranch_fwd();
     asm_drop(); asm_lit(2); asm_host(HOST_SUB);
-    asm_call(r_lookup);
+    asm_call(r_lookup);                          /* value mode raises on a miss */
     asm_lit(16);
     asm_exit();
     asm_patch_here(j4);

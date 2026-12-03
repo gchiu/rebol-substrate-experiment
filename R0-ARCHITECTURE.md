@@ -272,8 +272,9 @@ evaluator, not new value types.
   call frame), saved/restored by the call machinery — the same mechanism that
   already threads return addresses, so no new register or primitive is needed.
 - Lookup: walk the context; on miss, follow the parent link; the root chains to
-  `NONE`; an unbound word is an R0 **error** (a THROW of a diagnostic), not a
-  value.
+  `NONE`; an unbound word raises `SIN! [unbound-word <word> none]` (an R0
+  diagnostic, not a value). SET's address-mode lookup still uses the internal
+  `-1` sentinel to create the missing binding.
 - **Assignment (`x: expr` → `set x expr`)** uses *nearest-binding update*:
   `set` walks the lexical chain (current context → parents → root) for an
   existing binding of `x`; if one exists it is updated **in place**; only when
@@ -377,7 +378,7 @@ empty block yields one result `NONE`). Strict sequential semantics: one
 sub-expression's result set is fully consumed before the next begins, so
 `do [10 20]` yields `[20, 1]`, never two results.
 
-An unbound word is an error.
+An unbound word raises `SIN! [unbound-word <word> none]`.
 
 **`values` — the one multi-result form.** `values [ e1 ... en ]` is a native
 with exactly one `BLOCK` argument (fixed arity 1). It evaluates each *top-level*

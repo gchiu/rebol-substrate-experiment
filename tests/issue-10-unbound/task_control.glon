@@ -1,0 +1,6 @@
+t: spawn [
+    r: judge [ raise create-sin 'demo 'boom 7 ]
+    either sin? r [ s/print "TASK-CAUGHT" ] [ s/print "TASK-NOT-SIN" ]
+]
+run-tasks
+s/print "MAIN-AFTER"

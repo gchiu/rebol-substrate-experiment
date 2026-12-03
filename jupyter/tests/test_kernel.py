@@ -218,11 +218,12 @@ def main():
     nb_runs["parse error"] = r
     check(run(kc, "* x 2").out == "42", "H2: earlier state remains (42)")
 
-    # ---- K: generic halt ----------------------------------------------------------
+    # ---- K: unbound word ----------------------------------------------------------
     r = run(kc, "undefined-word")
-    check(r.ename == "GlonHalt" and r.reply["evalue"] == "machine" and "[dump]" in r.stderr,
-          "K: an unset word -> GlonHalt (machine), diagnostics on the stderr stream")
-    nb_runs["GlonHalt"] = r
+    check(r.ename == "SIN!" and r.reply["evalue"] == "#[SIN! unbound-word undefined-word none]"
+          and "[dump]" in r.stderr,
+          "K: an unset word -> SIN! unbound-word, diagnostics on the stderr stream")
+    nb_runs["SIN! unbound"] = r
     check(km.is_alive() and run(kc, "x").out == "21", "K2: the kernel is alive and the session intact (x -> 21)")
 
     # ---- N, O, P, Q ---------------------------------------------------------------
@@ -278,7 +279,8 @@ def main():
     kc.wait_for_ready(timeout=120)
     kpid2 = km.provisioner.process.pid
     r = run(kc, "gone")
-    check(r.ename == "GlonHalt", "L: after a restart the old definition is gone (GlonHalt: unset)")
+    check(r.ename == "SIN!" and r.reply["evalue"] == "#[SIN! unbound-word gone none]",
+          "L: after a restart the old definition raises SIN! unbound-word")
     time.sleep(0.5)
     check(not any(alive(p) for p in old_hosts) and len(host_pids(kpid2)) == 1,
           "L2: the old host process is gone; the new kernel owns one new host")
@@ -309,8 +311,10 @@ def main():
           "R2: the Python kernel survived (same kernel process)")
     check(before and after and before != after and not any(alive(p) for p in before),
           "R3: only the host was replaced (host %s -> %s)" % (before, after))
-    check(run(kc, "kept").ename == "GlonHalt" and run(kc, "+ 1 2").out == "3",
-          "R4: the old Glon state is gone, and the new session works")
+    r = run(kc, "kept")
+    check(r.ename == "SIN!" and r.reply["evalue"] == "#[SIN! unbound-word kept none]"
+          and run(kc, "+ 1 2").out == "3",
+          "R4: the old Glon state is gone (unbound-word), and the new session works")
 
     # ---- SL: the host dies between cells -> GlonSessionLost ---------------------------
     run(kc, "kept2: 1")
@@ -321,8 +325,10 @@ def main():
     check(r.ename == "GlonSessionLost" and "state was lost" in r.reply["evalue"]
           and r.meta["glon"]["status"] == "SESSION_LOST" and len(host_pids(kpid2)) == 1,
           "SL: a host killed between cells -> GlonSessionLost; a new host replaces it")
-    check(run(kc, "kept2").ename == "GlonHalt" and run(kc, "+ 2 2").out == "4",
-          "SL2: the replacement session is fresh and works")
+    r = run(kc, "kept2")
+    check(r.ename == "SIN!" and r.reply["evalue"] == "#[SIN! unbound-word kept2 none]"
+          and run(kc, "+ 2 2").out == "4",
+          "SL2: the replacement session is fresh (unbound-word) and works")
     nb_runs["session lost"] = r
 
     # ---- NB: every notebook-visible output is valid nbformat --------------------------
@@ -335,8 +341,8 @@ def main():
     reply_std = {"status", "execution_count", "ename", "evalue", "traceback", "payload", "user_expressions"}
     bad = sorted({k for r in nb_runs.values() for k in set(r.reply) - reply_std})
     check(not bad, "NB1: execute_reply contents carry only standard fields%s" % (" (extra: %s)" % bad if bad else ""))
-    kinds = ["execute_result", "stdout", "SIN! error", "parse error", "resource error", "GlonHalt",
-             "interrupted", "session lost"]
+    kinds = ["execute_result", "stdout", "SIN! error", "SIN! unbound", "parse error",
+             "resource error", "interrupted", "session lost"]
     for kind in kinds:
         r = nb_runs.get(kind)
         probs = notebook_errors([r]) if r else ["not recorded"]
@@ -358,8 +364,10 @@ def main():
     # ---- M: two kernels -------------------------------------------------------------
     km2, kc2 = start(KernelManager)
     run(kc, "only-here: 1")
-    check(run(kc2, "only-here").ename == "GlonHalt" and run(kc, "only-here").out == "1",
-          "M: two kernels do not share state")
+    r = run(kc2, "only-here")
+    check(r.ename == "SIN!" and r.reply["evalue"] == "#[SIN! unbound-word only-here none]"
+          and run(kc, "only-here").out == "1",
+          "M: two kernels do not share state (unbound-word in the second)")
 
     # ---- S: shutdown leaves no host process -------------------------------------------
     hosts_1 = host_pids(kpid2)

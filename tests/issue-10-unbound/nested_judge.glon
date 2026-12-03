@@ -1,0 +1,9 @@
+deep: func [n] [ either <= n 0 [ mold 1 ] [ deep - n 1 ] ]
+s/print "BEFORE"
+r: judge [ deep 20 ]
+either sin? r [
+    either = sin-type r 'unbound-word [
+        either = sin-id r 'mold [ s/print "CAUGHT unbound-word mold" ] [ s/print "CAUGHT WRONG-ID" ]
+    ] [ s/print "CAUGHT WRONG-TYPE" ]
+] [ s/print "NOT-SIN" ]
+s/print "AFTER"

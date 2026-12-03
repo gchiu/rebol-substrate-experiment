@@ -1,0 +1,11 @@
+t: spawn [
+    r: judge [ mold 1 ]
+    either sin? r [
+        either = sin-type r 'unbound-word [
+            either = sin-id r 'mold [ s/print "TASK-CAUGHT unbound-word mold" ] [ s/print "TASK-WRONG-ID" ]
+        ] [ s/print "TASK-WRONG-TYPE" ]
+    ] [ s/print "TASK-NOT-SIN" ]
+    s/print "TASK-AFTER"
+]
+run-tasks
+s/print "MAIN-AFTER"

@@ -67,6 +67,7 @@ test: s1 gc-worklist-overflow-test global-ctx-hash-constrained
 	./global-ctx-hash-constrained
 	python3 demo/shop/build-primer.py --check
 	$(MAKE) --no-print-directory test-vocab1
+	$(MAKE) --no-print-directory issue10-test
 
 # GLON-VOCAB-1 (glon-gui-f2 3b7b7f7e; GLON-VIEW-CORE-V1 step 5): vocabularies
 # and lexical binding through the native runner (the minimal CLI).
@@ -74,6 +75,17 @@ test-vocab1:
 	$(MAKE) --no-print-directory glon MODULES=
 	sh tests/vocab1/run.sh ./glon
 .PHONY: test-vocab1
+
+# Issue #10: the non-task scenarios fit the constrained reference; task.glon
+# itself does not fit the constrained code region (the unmodified baseline
+# fails the same way), so the four task scenarios run on a task-capable
+# server-https build.
+issue10-test:
+	$(MAKE) --no-print-directory glon MODULES=
+	python3 tests/issue-10-unbound/run.py --glon ./glon --expect fixed --group core
+	$(MAKE) --no-print-directory glon MODULES=task MEM_PROFILE=server-https
+	python3 tests/issue-10-unbound/run.py --glon ./glon --expect fixed --group task
+.PHONY: issue10-test
 
 # GLON-CORE-C1: global-context hash regression (see global_ctx_hash_test.c).
 # global-ctx-hash-constrained is the 64K reference build (256 globals, 512
@@ -1671,8 +1683,8 @@ integrity-asan-probe: $(ASAN_PROBE_SRCS) r0_s1.h s1.h m1_layout.h
 machine-integrity: machine-integrity-test integrity-asan-probe glon
 	./check-frozen-s1.sh
 	./machine-integrity-test
-	./integrity/asan-probe.sh ./integrity-asan-probe
-	./integrity/parity.sh native
+	bash ./integrity/asan-probe.sh ./integrity-asan-probe
+	bash ./integrity/parity.sh native
 	@echo "machine-integrity: PASS"
 
 # the Glon-level integrity tests (integrity/*.glon) in the standalone WASM
@@ -1688,8 +1700,8 @@ integrity/build/glon.wasm: standalone/glon.c s1.c r0_s1_runtime.c r0_s1_show.c r
 	  standalone/glon.c s1.c r0_s1_runtime.c r0_s1_show.c r0_s1_g1a.c -o $@
 
 machine-integrity-wasm: integrity/build/glon.wasm glon
-	./integrity/parity.sh native
-	./integrity/parity.sh wasm integrity/build/glon.wasm $(INTEGRITY_NODE)
+	bash ./integrity/parity.sh native
+	bash ./integrity/parity.sh wasm integrity/build/glon.wasm $(INTEGRITY_NODE)
 	@echo "machine-integrity-wasm: PASS (native and WASM output as expected, identical)"
 
 .PHONY: machine-integrity machine-integrity-wasm

@@ -160,7 +160,7 @@ static fail_t fails[] = {
     { "parse error (syntax)",          "y: [ oops",                                      R0S1_OUT_PARSE_ERROR },
     { "parse error (too large)",       too_large,                                        R0S1_OUT_PARSE_ERROR },
     { "uncaught SIN!",                 "raise create-sin 'ix 'oops 7",                    R0S1_OUT_UNCAUGHT_SIN },
-    { "unset word (HALT / machine)",   "ix-never-defined 1",                             R0S1_OUT_HALT },
+    { "unset word (SIN! unbound-word)", "ix-never-defined 1",                           R0S1_OUT_UNCAUGHT_SIN },
     { "managed-heap exhaustion",       "ix/dbl \"abcdefgh\" 12",                         -1 },
     { "return-stack exhaustion",       "ix/inf 0",                                       -1 },
     { "context full (17 bindings)",    "ix/f17: func [] [ a1: 1 a2: 2 a3: 3 a4: 4 a5: 5 a6: 6 a7: 7 a8: 8 "

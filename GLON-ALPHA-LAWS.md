@@ -173,15 +173,22 @@ An error value and error propagation are separate things.
 - **Tasks:** judges are per task. An error raised in a task is caught only by
   a judge in that task; unjudged, it ends the run. A judge in the main world
   does not catch a task's error.
-- **Runtime errors.** An accessor applied to a non-SIN! raises `'type
-  'sin-field`; `judge` of a non-block raises `'type 'judge`. The escape-time
+- **Runtime errors.** An unresolved WORD or GET-WORD lookup raises
+  `'unbound-word` with the unresolved word as `id` and `none` as `arg`. An
+  accessor applied to a non-SIN! raises `'type 'sin-field`; `judge` of a
+  non-block raises `'type 'judge`. The escape-time
   binding law raises `'escape` with id `'return`, `'argument`, `'store`,
   `'capture` or `'transport` (the boundary that detected the violation) and
   arg = the offending block's site id. The violating operation is abandoned
   before it completes; a judge never receives the illegal value.
-- Machine-integrity failures (heap/stack corruption, out of memory,
-  return-stack exhaustion) are not SIN!s: they still fail-stop and cannot
-  be judged.
+- **Stack exhaustion.** In the main world, data-stack and return-stack
+  exhaustion, data-stack underflow and stack-sentry failures are
+  machine-integrity fail-stops: they are not SIN!s and cannot be judged. In an
+  M1 task, data-stack or return-stack exhaustion raises
+  `SIN! [machine stack-exhausted <reason>]` (reason 3 = data stack, 5 = return
+  stack), which that task's judge may catch; task data-stack underflow remains
+  a fatal machine fail-stop. Other machine-integrity failures (heap or stack
+  corruption, out of memory) remain fatal and unjudgeable.
 
 ## 7. reduce
 

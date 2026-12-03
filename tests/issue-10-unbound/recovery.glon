@@ -1,0 +1,10 @@
+deep: func [n] [ either <= n 0 [ raise create-sin 'demo 'deep 7 ] [ deep - n 1 ] ]
+r: judge [ deep 40 ]
+either sin? r [
+    either = sin-type r 'demo [
+        either = sin-id r 'deep [ s/print "CAUGHT demo deep" ] [ s/print "WRONG-ID" ]
+    ] [ s/print "WRONG-TYPE" ]
+] [ s/print "NOT-SIN" ]
+f: func [x] [ + x 1 ]
+print f 41
+s/print "AFTER"

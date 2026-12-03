@@ -48,7 +48,7 @@ cells are used only by leaf routines that return before any further nesting.
 - `APPLY_NATIVE` — evaluates a native's arguments and dispatches on the HOST id.
 - `REDUCE` — `[r1..rN, tagged-N] -> r1` (or NONE if N=0).
 - `DISCARD` — drop a result set.
-- `LOOKUP` — `word -> value` (or `-1` if unbound).
+- `LOOKUP` — value mode `word -> value`, raising `SIN! [unbound-word <word> none]` on a miss; address mode (`FIND-ADDR`) still returns `-1` for SET.
 - `SET` — nearest-binding update of a word to a value in `RV_CTX`.
 
 ## S1 calling convention
