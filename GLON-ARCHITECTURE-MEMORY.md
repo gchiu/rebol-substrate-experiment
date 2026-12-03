@@ -1565,8 +1565,8 @@ unjudgeable; no S1 primitive, memory-map cell or frozen file changed.
   passes, `make host-test` passes, and `scripts/worlds-test.sh` passes 1,173
   checks with 0 failures. `./check-frozen-s1.sh` passes.
 - **[MEASURED]** Default 64K runtime code: 12,891 -> 12,926 cells (+35), free
-  code 3,237 -> 3,202 cells. Server-https native binary: 631,592 -> 631,824
-  bytes (+232). Globals remain 22/256; the error path allocates only the SIN
+  code 3,237 -> 3,202 cells. Server-https full Worlds binary: 699,008 -> 699,240 bytes (+232);
+  the no-preview build has the same delta, 631,592 -> 631,824. Globals remain 22/256; the error path allocates only the SIN
   at the judge landing. The final +35-cell design keeps the G1E tuple-space
   demo inside the 64K code budget; the first +98-cell implementation did not.
   Clean fib 20 (20 reps, median of three alternating runs, no concurrent

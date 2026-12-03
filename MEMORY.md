@@ -603,7 +603,7 @@ lookup keeps the internal `-1` sentinel. Machine-integrity failures remain
 fatal. The issue #10 fixed suite passes 14/14; `make test`, `make host-test`
 and `scripts/worlds-test.sh` (1,173 checks) pass; frozen S1 is unchanged.
 Generated code grows 12,891 -> 12,926 cells (+35), free 64K code 3,237 ->
-3,202; server-https binary 631,592 -> 631,824 B (+232); globals stay 22/256.
+3,202; server-https full Worlds binary 699,008 -> 699,240 B (+232; no-preview 631,592 -> 631,824); globals stay 22/256.
 No push, merge or deployment.
 
 **Optional I/O and MASM track (experiments, not deployed).** IO-1 through
