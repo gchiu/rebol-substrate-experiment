@@ -693,8 +693,12 @@ judge [ raise e ] ;; => #[SIN! demo oops 7]
     `argument`, `store`, `capture` or `transport`, and arg is the offending
     block's site id.
 - Machine-integrity failures are not SIN!s and cannot be judged: out of
-  memory, return-stack exhaustion, data-stack exhaustion, `CONTEXT_FULL`,
-  GC worklist full, non-closure `invoke`, non-block `func` body.
+  memory, main-world return-stack exhaustion, main-world data-stack
+  exhaustion, data-stack underflow, `CONTEXT_FULL`, GC worklist full,
+  non-closure `invoke`, non-block `func` body. An M1 task's data-stack or
+  return-stack exhaustion is different: it raises
+  `SIN! [machine stack-exhausted 3|5]`, and that task's judge may catch it.
+  Task data-stack underflow remains fatal.
 
 ---
 
@@ -829,11 +833,14 @@ indices, and slicing may split it.
 
 | Class | Can `judge` catch? | Examples |
 |---|---|---|
-| SIN! propagation | yes, in the same task | `raise`, `unbound-word`, escape-law violations, `sin-field`, `judge` type |
-| Machine fail-stop | no | out of memory, stack exhaustion, `CONTEXT_FULL`, GC worklist, non-closure `invoke`, non-block `func` body, `return` outside a function |
+| SIN! propagation | yes, in the same task | `raise`, `unbound-word`, escape-law violations, `sin-field`, `judge` type, M1 task data/return-stack exhaustion |
+| Machine fail-stop | no | out of memory, main-world data/return-stack exhaustion, data-stack underflow (main or task), `CONTEXT_FULL`, GC worklist, non-closure `invoke`, non-block `func` body, `return` outside a function |
 
 A run that ends in a machine fail-stop is not clean. The host reports a halt,
-not a SIN!.
+not a SIN!. M1 task data-stack or return-stack exhaustion is a task failure,
+not a main-world halt: the guard records reason 3 or 5 and raises
+`SIN! [machine stack-exhausted <reason>]`, which the task's judge may catch.
+Task data-stack underflow remains a fatal machine fail-stop.
 
 ### 6.2 Parse and load failures
 
@@ -916,14 +923,14 @@ contract. The 65,536-cell map is deliberate.
 |---|---|---|
 | managed heap | 7,232 cells; one cell per string byte | out-of-memory fail-stop; fragmentation can fail a large allocation with total free space present |
 | smallest managed object | 32 cells | — |
-| nested Glon calls | ~84 plain, fewer with wider frames | return-stack exhaustion fail-stop |
+| nested Glon calls | ~84 plain, fewer with wider frames | main world: return-stack exhaustion fail-stop; M1 task: catchable `SIN! [machine stack-exhausted 5]` |
 | block/string literal | 512 values / 512 bytes | parse failure `too_large` |
 | symbols | 512 per session | parse failure `symbol_table_full` |
 | function sites | 640 per session | parse failure `site_table_full` |
 | loader heap | ~14,800 cells | parse failure `loader_exhausted` |
 | masm code | `R0S1_CODE_LIMIT` = 16,128 | parse failure `too_large` |
 | masm block | 511 tokens, 64 labels, 128 refs | parse failure `too_large` |
-| data stack | code end + guard, or task base + guard | `DS_EXHAUSTED`/`DS_UNDERFLOW` halt |
+| data stack | code end + guard, or task base + guard | main world: `DS_EXHAUSTED`/`DS_UNDERFLOW` halt; M1 task: `DS_EXHAUSTED` raises a catchable `SIN! [machine stack-exhausted 3]`, `DS_UNDERFLOW` halts |
 | tasks | 3 | `spawn` returns -1 (its success handle is an implementation-defined integer) |
 
 ### 7.4 Garbage collection

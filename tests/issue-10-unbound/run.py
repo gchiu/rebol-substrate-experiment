@@ -5,14 +5,19 @@ Run against the W5.10 baseline with:
 
     python3 tests/issue-10-unbound/run.py --glon ./glon --expect current
 
-Run against a candidate fix with:
+Run against a corrected build with:
 
     python3 tests/issue-10-unbound/run.py --glon ./glon --expect fixed
 
-`current` documents the published baseline behaviour. `fixed` is the proposed
-behaviour from docs/design/GLON-ISSUE-10-UNBOUND-WORD.md. The fixed get/getword
-cases require the checked lookup correction for GET-WORD and the prelude `get`
-wrapper; see that report.
+`current` documents the published baseline behaviour. `fixed` is the implemented
+behaviour; GET-WORD and the prelude `get` share the same value-mode `LOOKUP`
+check, so no separate wrapper is needed.
+
+The task scenarios need a profile whose code region can load `task.glon`.
+The constrained 64K profile cannot, including on the unmodified baseline.
+Use `--group core` for a constrained build and `--group task` for a task build
+(for example `make glon MODULES=task MEM_PROFILE=server-https`). `--group all`
+is the default and requires the task-capable build.
 """
 from __future__ import annotations
 
@@ -58,11 +63,15 @@ FIXED = {
     "task_boundary": (0, ["MAIN-NOT-SIN", "TASK-ERROR", "AFTER"], []),
 }
 
+TASK_SCENARIOS = {"task_judge", "task_no_judge", "task_boundary", "task_control"}
+
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--glon", default=str(ROOT / "glon"))
     ap.add_argument("--expect", choices=("current", "fixed"), default="current")
+    ap.add_argument("--group", choices=("all", "core", "task"), default="all",
+                    help="core excludes task.glon-dependent scenarios")
     ap.add_argument("--timeout", type=int, default=20)
     ap.add_argument("--only", default="", help="comma-separated scenario names")
     args = ap.parse_args()
@@ -72,9 +81,14 @@ def main() -> int:
         sys.exit(f"missing glon executable: {glon}")
     expected = CURRENT if args.expect == "current" else FIXED
     only = {x.strip() for x in args.only.split(",") if x.strip()}
+    selected = list(expected)
+    if args.group == "core":
+        selected = [n for n in selected if n not in TASK_SCENARIOS]
+    elif args.group == "task":
+        selected = [n for n in selected if n in TASK_SCENARIOS]
     failures = []
 
-    for name in expected:
+    for name in selected:
         if only and name not in only:
             continue
         script = HERE / f"{name}.glon"
@@ -113,7 +127,7 @@ def main() -> int:
         else:
             print(f"PASS: {name}")
 
-    total = sum(1 for n in expected if not only or n in only)
+    total = sum(1 for n in selected if not only or n in only)
     if failures:
         print(f"\nISSUE10 {args.expect.upper()} FAIL: {len(failures)}/{total} scenarios failed")
         return 1

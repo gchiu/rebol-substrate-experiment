@@ -1548,8 +1548,12 @@ not a machine fail-stop: `SIN! [unbound-word <word> none]`. It propagates to
 the nearest `judge` in the same task through the existing RAISE-UNWIND path.
 The prelude `get` uses the same value-mode lookup, so no raw `-1` sentinel can
 escape as a Glon value. SET's address-mode `FIND-ADDR` still receives `-1` so
-it can create the missing binding. Machine-integrity failures remain fatal and
-unjudgeable; no S1 primitive, memory-map cell or frozen file changed.
+it can create the missing binding. Other machine-integrity failures remain
+fatal and unjudgeable; no S1 primitive, memory-map cell or frozen file changed.
+The pre-existing M1 task rule is unchanged: task data-stack or return-stack
+exhaustion raises a catchable `SIN! [machine stack-exhausted 3|5]`, while task
+data-stack underflow remains fatal. Main-world stack exhaustion and underflow
+remain fatal.
 
 - **Implementation:** `LOOKUP` preserves the unresolved word in `RV_WORD` on a
   miss and, in value mode, branches to a new `RAISE-UNBOUND` routine built on
@@ -1561,9 +1565,14 @@ unjudgeable; no S1 primitive, memory-map cell or frozen file changed.
   records the investigation and final design.
 - **Tests:** `tests/issue-10-unbound/run.py --expect fixed` passes all 14
   scenarios (shallow/nested/literal/no-judge, GET-WORD/get, task judge and
-  task boundary, recovery, ordinary SIN!, bound integer `-1`). `make test`
-  passes, `make host-test` passes, and `scripts/worlds-test.sh` passes 1,173
-  checks with 0 failures. `./check-frozen-s1.sh` passes.
+  task boundary, recovery, ordinary SIN!, bound integer `-1`). `make
+  issue10-test` is integrated into `make test`: 10 core scenarios on the
+  constrained reference and 4 task scenarios on `server-https`. `make test`,
+  `make host-test`, `make kernel-test`, `make wasm-test`,
+  `make wasm-standalone-test`, `make machine-integrity-wasm`,
+  `make wasm-primer-test` and `scripts/worlds-test.sh` pass.
+  `./check-frozen-s1.sh` passes. The exact commands, results and remaining
+  gaps are in `ISSUE-10-FINAL-ACCEPTANCE.md`.
 - **[MEASURED]** Default 64K runtime code: 12,891 -> 12,926 cells (+35), free
   code 3,237 -> 3,202 cells. Server-https full Worlds binary: 699,008 -> 699,240 bytes (+232);
   the no-preview build has the same delta, 631,592 -> 631,824. Globals remain 22/256; the error path allocates only the SIN

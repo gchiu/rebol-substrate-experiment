@@ -13,16 +13,36 @@ Against the current baseline:
 python3 tests/issue-10-unbound/run.py --glon ./glon --expect current
 ```
 
-Against a candidate implementation of the proposed correction:
+Against the corrected branch, the normal integrated target is:
 
 ```sh
-python3 tests/issue-10-unbound/run.py --glon ./glon --expect fixed
+make issue10-test
 ```
 
+It runs the non-task scenarios on the constrained 64K reference build and the
+task scenarios on a task-capable `server-https` build.
+
+The same checks can be run manually:
+
+```sh
+# non-task scenarios on the constrained reference (MODULES=, default profile)
+make glon MODULES=
+python3 tests/issue-10-unbound/run.py --glon ./glon --expect fixed --group core
+
+# task scenarios need room for task.glon
+make glon MODULES=task MEM_PROFILE=server-https
+python3 tests/issue-10-unbound/run.py --glon ./glon --expect fixed --group task
+```
+
+`--group all` is the default and needs the task-capable build. The constrained
+profile cannot load `task.glon`: the unmodified W5.10 baseline already fails
+with `masm code space exhausted`, so this is a pre-existing profile boundary,
+not an issue #10 regression.
+
 `current` records the published baseline and passes there. On the corrected
-branch, `fixed` passes 14/14. The `fixed` `get_judge` case uses the same
-value-mode `LOOKUP` check as WORD and GET-WORD, so no separate prelude wrapper
-is needed.
+branch, `fixed` passes 14/14 with a task-capable build. The `fixed`
+`get_judge` case uses the same value-mode `LOOKUP` check as WORD and GET-WORD,
+so no separate prelude wrapper is needed.
 
 ## Scenarios
 

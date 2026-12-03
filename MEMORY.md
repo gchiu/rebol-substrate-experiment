@@ -599,9 +599,13 @@ deployment.
 docs `2d3ba90`), value-mode `LOOKUP` raises
 `SIN! [unbound-word <word> none]` through the existing `RAISE-UNWIND` path;
 WORD, GET-WORD and the prelude `get` share it, while SET's address-mode
-lookup keeps the internal `-1` sentinel. Machine-integrity failures remain
-fatal. The issue #10 fixed suite passes 14/14; `make test`, `make host-test`
-and `scripts/worlds-test.sh` (1,173 checks) pass; frozen S1 is unchanged.
+lookup keeps the internal `-1` sentinel. Other machine-integrity failures
+remain fatal; the pre-existing M1 task stack-exhaustion rule is unchanged
+(catchable for the task, while task data-stack underflow remains fatal). The
+issue #10 suite is integrated as `make issue10-test` (10 constrained core +
+4 server-https task scenarios); `make test`, `make host-test`,
+`make kernel-test`, the WASM suites and `scripts/worlds-test.sh` pass; frozen
+S1 is unchanged.
 Generated code grows 12,891 -> 12,926 cells (+35), free 64K code 3,237 ->
 3,202; server-https full Worlds binary 699,008 -> 699,240 B (+232; no-preview 631,592 -> 631,824); globals stay 22/256.
 No push, merge or deployment.

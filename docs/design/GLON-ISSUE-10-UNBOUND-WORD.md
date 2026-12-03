@@ -1,8 +1,8 @@
 # Issue #10 — structured unbound-word errors and SIN!/judge propagation
 
-Status: **implemented on the isolated issue #10 branch; awaiting review.**
-Runtime commit `5d5890d`, tests `6d0da3a`, docs `2d3ba90` (branch
-`investigation/issue10-unbound`).
+Status: **implemented on the isolated issue #10 branch; final acceptance
+recorded in `ISSUE-10-FINAL-ACCEPTANCE.md`.** Runtime commit `5d5890d`, tests
+`6d0da3a`, docs `2d3ba90` (branch `investigation/issue10-unbound`).
 Baseline: published W5.10 source, `ead5164b7b36857394f77cbb692f5149245b4636`.
 Date: 2026-12-03.
 Branch/worktree: `investigation/issue10-unbound` in `/var/tmp/glon-issue10`.
@@ -270,9 +270,10 @@ second line. A catchable unbound-word SIN! would use the same path.
   integrity failures separately; unbound lookup is not listed there as an
   unjudgeable machine failure.
 
-The implementation follows the spec, but the architecture document already
-describes the proposed model. A decision is required before changing the
-documented behaviour.
+The implementation followed the old spec, but the architecture document
+already described the intended model. The error-model decision was subsequently
+approved and implemented on this branch; the current normative documents now
+describe the unbound-word SIN! rule.
 
 ---
 
@@ -299,7 +300,7 @@ Relevant tests already cover the ordinary path:
 
 ---
 
-## 5. Recommended smallest safe correction
+## 5. Implemented smallest safe correction
 
 ### Phase 1 — WORD and GET-WORD (runtime, no new primitive)
 
@@ -359,9 +360,9 @@ one, the existing uncaught-SIN path reports `** uncaught #[SIN! unbound-word
 mold none]` (the raw `[dump]` line remains, because that is existing uncaught
 raise behaviour).
 
-### Phase 1b — prelude `get` (library consistency)
+### Phase 1b — prelude `get` (no library change)
 
-No prelude copy change is required. `get` keeps its existing
+No prelude copy change was required. `get` keeps its existing
 `CALL lookup`; value-mode `LOOKUP` now raises on a miss. Address mode is used
 only by SET's `FIND-ADDR`, which still receives `-1` and creates the binding.
 This keeps every prelude copy byte-identical to the baseline and avoids a
@@ -390,17 +391,17 @@ source position. The smallest correction can name the word (`sin-id`) and leave
 line/column diagnostic would require a separate source-map design and is not
 part of this correction.
 
-### Semantic approval
+### Semantic decision (approved)
 
-This is a language error-model change, not just an implementation bug fix.
-Before implementation:
+This was a language error-model change, not just an implementation bug fix.
+The approved change and its follow-through were:
 
 1. Approve the new rule: unresolved ordinary word lookup raises
-   `SIN! [unbound-word <word> <arg>]`; machine integrity failures remain fatal.
+   `SIN! [unbound-word <word> <arg>]`; machine-integrity failures remain fatal
+   except for the pre-existing M1 task stack-exhaustion rule.
 2. Update `docs/language/spec.md` (the FROZEN section), the evaluation guide,
-   the Alpha law note if the owner considers it normative, and the relevant
-   README/architecture wording.
-3. Update any tests that intentionally assert the old `[dump]` behaviour.
+   the Alpha laws and the relevant README/architecture wording.
+3. Update any tests that intentionally asserted the old `[dump]` behaviour.
 
 ---
 
@@ -417,11 +418,11 @@ global bindings:        22 / 256
 binary size:       631,592 bytes (published W5.10 glon)
 ```
 
-The proposed routine is one small code block plus two branch sites. It adds no
-managed cells, no context binding and no new generated S1 memory cell. The
+The implemented routine is one small code block plus two branch sites. It adds
+no managed cells, no context binding and no new generated S1 memory cell. The
 `unbound-word` symbol is one interned symbol; it is not a global binding.
 
-Expected acceptance measurements before merge:
+Acceptance measurements:
 
 | Area | Check |
 |---|---|
@@ -435,9 +436,11 @@ Expected acceptance measurements before merge:
 | WASM | Build + standalone/session tests; code region within limit |
 | Frozen S1 | `./check-frozen-s1.sh` unchanged and passing |
 
-No runtime change was built or measured in this investigation, per the task
-guardrail. The figures above are baseline and design estimates, not claims
-about an implemented patch.
+The implemented patch was measured: default 64K runtime code grew
+12,891 -> 12,926 cells (+35), free code 3,237 -> 3,202. The server-https Worlds
+binary grew 699,008 -> 699,240 bytes (+232); the no-preview binary grew
+631,592 -> 631,824 bytes (+232). Globals remained 22/256. See
+`ISSUE-10-FINAL-ACCEPTANCE.md` for the final command log and test results.
 
 ---
 
@@ -468,7 +471,7 @@ python3 tests/issue-10-unbound/run.py --glon ./glon --expect current
 ISSUE10 CURRENT PASS: 14/14 scenarios passed
 ```
 
-Proposed-target results on the unmodified baseline:
+Before the fix, the `fixed` expectations on the unmodified baseline showed:
 
 ```text
 python3 tests/issue-10-unbound/run.py --glon ./glon --expect fixed
@@ -486,14 +489,16 @@ The `fixed` mode's `get_judge` case is covered by the same value-mode
 
 ## 8. Non-goals and limitations
 
-- No runtime implementation was made.
-- No frozen S1 file was touched.
+- The runtime change is limited to value-mode `LOOKUP` and the new
+  `RAISE-UNBOUND` routine; no frozen S1 file was touched.
 - No application, database or deployment change was made.
 - No async callback or cross-task propagation guarantee is claimed. A request
   task's judge is gone when a later main-world callback runs; that callback
   needs its own judge.
 - No source line/column map is proposed.
-- No change to machine-integrity fail-stops is proposed.
+- No change to machine-integrity fail-stops was made. The pre-existing M1 task
+  stack-exhaustion rule (catchable `SIN! [machine stack-exhausted 3|5]`) is
+  unchanged; task data-stack underflow remains fatal.
 - The prelude `get` copies are unchanged because value-mode `LOOKUP` now
   raises for them too.
 
@@ -504,9 +509,9 @@ The `fixed` mode's `get_judge` case is covered by the same value-mode
 | Reference | Relevance |
 |---|---|
 | `r0_s1_runtime.c:4523-4660` | `emit_subexpr` WORD/GET/BOUND dispatch |
-| `r0_s1_runtime.c:4620-4623` | Current WORD miss: `-1` then `HOST_DUMP; HALT` |
-| `r0_s1_runtime.c:4652-4659` | Current GET-WORD path; no miss check |
-| `r0_s1_runtime.c:2984-3118` | `r_lookup`; miss returns raw `-1` at 3024 |
+| `r0_s1_runtime.c:4620-4623` | Baseline WORD miss: `-1` then `HOST_DUMP; HALT` |
+| `r0_s1_runtime.c:4652-4659` | Baseline GET-WORD path; no miss check |
+| `r0_s1_runtime.c:2984-3118` | Baseline `r_lookup`; miss returned raw `-1` at 3024 |
 | `r0_s1_runtime.c:2659-2827` | SIN! payload, raise unwind, judge landing, raise3 |
 | `r0_s1_runtime.c:3954-4059` | SIN! natives and `judge` frame |
 | `r0_s1.h:28-38` | Value tags; integers, words and none |
@@ -527,11 +532,10 @@ The `fixed` mode's `get_judge` case is covered by the same value-mode
 
 ## 10. Conclusion
 
-The unbound-word fail-stop is a deliberate implementation of the current spec,
-but it bypasses an otherwise working recoverable-error system. The smallest
-safe correction is to raise an `unbound-word` SIN! at the existing WORD miss
-site, preserve the word for the diagnostic, and make value-mode `LOOKUP`
-raise (covering WORD, GET-WORD and prelude `get`). This requires no new S1
-primitive, no memory-layout change and no frozen-file change, but it does
-require an explicit Alpha error-model decision and documentation update before
-implementation.
+The unbound-word fail-stop was a deliberate implementation of the old spec, but
+it bypassed an otherwise working recoverable-error system. The approved
+correction raises an `unbound-word` SIN! at the existing WORD miss site,
+preserves the word for the diagnostic, and makes value-mode `LOOKUP` raise
+(covering WORD, GET-WORD and prelude `get`). It required no new S1 primitive,
+no memory-layout change and no frozen-file change. The implementation and its
+verification record are in `ISSUE-10-FINAL-ACCEPTANCE.md`.

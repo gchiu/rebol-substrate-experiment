@@ -400,7 +400,10 @@ sequenceDiagram
 - An unresolved WORD or GET-WORD lookup raises `SIN! [unbound-word <word>
   none]`; it is an ordinary SIN! and follows the same unwind.
 - Judges are per task. A task raise is caught only by a judge in that task.
-- Machine-integrity failures are not SIN!s; no judge catches them.
+- Machine-integrity failures are not SIN!s; no judge catches them. The one
+  boundary is M1 task data-stack or return-stack exhaustion, which the stack
+  guard converts into a catchable `SIN! [machine stack-exhausted 3|5]` for that
+  task's judge. Task data-stack underflow remains fatal.
 
 ---
 
