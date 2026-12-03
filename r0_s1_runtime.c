@@ -2995,9 +2995,11 @@ static void emit_reduce(void) {
 
 /* DISCARD is now emitted inline in block-eval (denser than a subroutine call). */
 
-/* LOOKUP: (word -- value | -1 if unbound) via RV_CTX.
- * FIB-OPT-P5: when a context's binding count is below its cap, resolve via the
- * hash index (O(1) average); otherwise fall back to the ordered linear scan. */
+/* LOOKUP: value mode (word -- value; unbound raises
+ * SIN! [unbound-word <word> none]) via RV_CTX.  FIND-ADDR address mode keeps
+ * the internal -1 miss sentinel for SET.  FIB-OPT-P5: when a context's binding
+ * count is below its cap, resolve via the hash index (O(1) average); otherwise
+ * fall back to the ordered linear scan. */
 #ifndef R0S1_SET_LINEAR
 /* INTENT-7: at a binding found, LOOKUP fetches its value; FIND-ADDR (the same
  * walk, entered with RV_FINDMODE = 1) leaves the value cell's address */
