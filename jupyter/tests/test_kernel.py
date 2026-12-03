@@ -218,11 +218,12 @@ def main():
     nb_runs["parse error"] = r
     check(run(kc, "* x 2").out == "42", "H2: earlier state remains (42)")
 
-    # ---- K: generic halt ----------------------------------------------------------
+    # ---- K: unbound word ----------------------------------------------------------
     r = run(kc, "undefined-word")
-    check(r.ename == "GlonHalt" and r.reply["evalue"] == "machine" and "[dump]" in r.stderr,
-          "K: an unset word -> GlonHalt (machine), diagnostics on the stderr stream")
-    nb_runs["GlonHalt"] = r
+    check(r.ename == "SIN!" and r.reply["evalue"] == "#[SIN! unbound-word undefined-word none]"
+          and "[dump]" in r.stderr,
+          "K: an unset word -> SIN! unbound-word, diagnostics on the stderr stream")
+    nb_runs["SIN! unbound"] = r
     check(km.is_alive() and run(kc, "x").out == "21", "K2: the kernel is alive and the session intact (x -> 21)")
 
     # ---- N, O, P, Q ---------------------------------------------------------------
@@ -278,7 +279,8 @@ def main():
     kc.wait_for_ready(timeout=120)
     kpid2 = km.provisioner.process.pid
     r = run(kc, "gone")
-    check(r.ename == "GlonHalt", "L: after a restart the old definition is gone (GlonHalt: unset)")
+    check(r.ename == "SIN!" and r.reply["evalue"] == "#[SIN! unbound-word gone none]",
+          "L: after a restart the old definition raises SIN! unbound-word")
     time.sleep(0.5)
     check(not any(alive(p) for p in old_hosts) and len(host_pids(kpid2)) == 1,
           "L2: the old host process is gone; the new kernel owns one new host")

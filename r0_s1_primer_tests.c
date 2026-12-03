@@ -138,16 +138,16 @@ int run_r0_s1_primer_tests(void) {
     /* the "Coming from Rebol or Red" table's claims, checked the same way */
     static const struct { const char *src, *expect, *what; } claims[] = {
         { "+ 1 * 2 3", "7", "prefix, no precedence" },
-        { "( + 1 2 )", "** halted (no SIN!: a machine-level fail-stop)", "no parentheses" },
+        { "( + 1 2 )", "** uncaught #[SIN! unbound-word ( none]", "no parentheses: unbound-word (" },
         { "either 0 [ 1 ] [ 2 ]", "2", "0 is false" },
         { "either none [ 1 ] [ 2 ]", "2", "none is false" },
-        { "true", "** halted (no SIN!: a machine-level fail-stop)", "no true word" },
-        { "foreach x [ 1 2 ] [ x ]", "** halted (no SIN!: a machine-level fail-stop)", "no foreach" },
-        { "switch 1 [ 1 [ 2 ] ]", "** halted (no SIN!: a machine-level fail-stop)", "no switch" },
-        { "type? 1", "** halted (no SIN!: a machine-level fail-stop)", "no type?" },
-        { "unset-word", "** halted (no SIN!: a machine-level fail-stop)", "unset word halts (not a SIN!)" },
+        { "true", "** uncaught #[SIN! unbound-word true none]", "no true word: unbound-word true" },
+        { "foreach x [ 1 2 ] [ x ]", "** uncaught #[SIN! unbound-word foreach none]", "no foreach: unbound-word foreach" },
+        { "switch 1 [ 1 [ 2 ] ]", "** uncaught #[SIN! unbound-word switch none]", "no switch: unbound-word switch" },
+        { "type? 1", "** uncaught #[SIN! unbound-word type? none]", "no type?: unbound-word type?" },
+        { "unset-word", "** uncaught #[SIN! unbound-word unset-word none]", "unset word raises SIN! unbound-word" },
         { "y: 5  f: func [] [ y: 1 ]  f  y", "1", "set-word updates the existing binding" },
-        { "f: func [] [ y: 1 ]  f  y", "** halted (no SIN!: a machine-level fail-stop)", "else it makes a local" },
+        { "f: func [] [ y: 1 ]  f  y", "** uncaught #[SIN! unbound-word y none]", "else it makes a local: unbound-word y" },
         { "= [ 1 ] [ 1 ]", "0", "= is identity for blocks" },
         { "str-eq \"tea\" \"tea\"", "1", "str-eq compares strings" },
     };

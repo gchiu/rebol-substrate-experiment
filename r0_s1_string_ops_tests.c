@@ -171,9 +171,9 @@ int run_r0_s1_string_ops_tests(void) {
     cell_("y: [ unclosed");
     int parse_failed = oc.status == R0S1_OUT_PARSE_ERROR;
     cell_("undefined-word");
-    int halted = oc.status == R0S1_OUT_HALT;
-    CHECK(parse_failed && halted && is("s/+ c \"!\"", "\"red glon!\""),
-          "H: after a parse error and a machine halt, strings are intact and usable");
+    int uncaught = oc.status == R0S1_OUT_UNCAUGHT_SIN;
+    CHECK(parse_failed && uncaught && is("s/+ c \"!\"", "\"red glon!\""),
+          "H: after a parse error and an uncaught SIN!, strings are intact and usable");
 
     /* ---- s/print returns no value --------------------------------------------- */
     CHECK(is("s/print \"\"", "<0 values>") && oc.status == R0S1_OUT_OK,
@@ -192,7 +192,8 @@ int run_r0_s1_string_ops_tests(void) {
               && sin_is("str-eq \"a\" 'w", "type", "s/=") && sin_is("str-eq 5 \"a\"", "type", "s/="),
               "W1: without strings.glon, str-eq still compares strings and raises SIN! 'type 's/=");
         cell_("s/+ \"a\" \"b\"");
-        CHECK(oc.status == R0S1_OUT_HALT, "W2: without strings.glon, s/+ is not defined (the runtime has no string natives)");
+        CHECK(oc.status == R0S1_OUT_UNCAUGHT_SIN,
+              "W2: without strings.glon, s/+ raises unbound-word (the runtime has no string natives)");
     }
 
     if (failures == 0) printf("all string operation tests passed\n");

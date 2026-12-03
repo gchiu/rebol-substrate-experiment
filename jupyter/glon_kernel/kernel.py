@@ -159,7 +159,7 @@ class GlonKernel(Kernel):
             "context_full": "context full: a context has no room for a new binding "
                             "(256 global, 16 per function)",
             "stack_sentry": "machine fail-stop: the stack sentry fired",
-            "machine": "machine-level fail-stop (for example an unset word); not a SIN!",
+            "machine": "machine-level fail-stop (corruption or resource exhaustion); not a SIN!",
         }.get(detail, detail)
         tail = ("The session is intact; restart the kernel for a fresh session if needed."
                 if status == "RESOURCE_ERROR" else "Earlier definitions are still available.")

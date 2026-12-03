@@ -2,7 +2,9 @@ s/print "BEFORE"
 r: judge [ mold 1 ]
 either sin? r [
     either = sin-type r 'unbound-word [
-        either = sin-id r 'mold [ s/print "CAUGHT unbound-word mold" ] [ s/print "CAUGHT WRONG-ID" ]
+        either = sin-id r 'mold [
+            either = sin-arg r none [ s/print "CAUGHT unbound-word mold ARG-NONE" ] [ s/print "CAUGHT WRONG-ARG" ]
+        ] [ s/print "CAUGHT WRONG-ID" ]
     ] [ s/print "CAUGHT WRONG-TYPE" ]
 ] [ s/print "NOT-SIN" ]
 s/print "AFTER"

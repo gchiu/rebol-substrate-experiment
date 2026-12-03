@@ -68,8 +68,13 @@ int run_r0_s1_session_tests(void) {
     CHECK(t_ok && i_ok && !strcmp(text, "7"), "S8: its structured fields are type demo, id oops, arg 7");
     CHECK(one("judge [ raise create-sin 'demo 'oops 7 ]", "#[SIN! demo oops 7]"),
           "S9: a judged SIN! is an ordinary OK result");
-    CHECK(run("undefined-word") == R0S1_OUT_HALT && is(R0S1_OUT_HALT, R0S1_DETAIL_MACHINE),
-          "S10: an unset word is HALT / machine");
+    CHECK(run("undefined-word") == R0S1_OUT_UNCAUGHT_SIN,
+          "S10: an unset word is an uncaught SIN!");
+    r0_s1_mold(oc.sin_type, text, sizeof text); int u_type = !strcmp(text, "unbound-word");
+    r0_s1_mold(oc.sin_id, text, sizeof text);   int u_id = !strcmp(text, "undefined-word");
+    r0_s1_mold(oc.sin_arg, text, sizeof text);
+    CHECK(u_type && u_id && !strcmp(text, "none"),
+          "S10a: unbound-word carries type unbound-word, id undefined-word, arg none");
     CHECK(one("* x 2", "42") && one("c", "3"), "S11: the session survives all of those (42, c -> 3)");
 
     CHECK(run("f: func [] [ a1: 1 a2: 2 a3: 3 a4: 4 a5: 5 a6: 6 a7: 7 a8: 8 a9: 9 a10: 10"

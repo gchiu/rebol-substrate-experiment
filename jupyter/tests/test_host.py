@@ -84,11 +84,13 @@ def main():
           "PE2: it consumed no loader heap and no symbols")
     check(ok(h.execute("* x 2"), "42") and ok(h.execute("c"), "4"), "PE3: earlier state still works (42, c -> 4)")
 
-    # ---- K: generic machine halt ---------------------------------------------------
+    # ---- K: unbound word -----------------------------------------------------------
     r = h.execute("undefined-word")
-    check(r["status"] == "HALT" and r["detail"] == "machine" and r["stderr_bytes"] > 0,
-          "K1: an unset word is HALT / machine, with diagnostics on stderr")
-    check(ok(h.execute("x"), "21"), "K2: the session continues after a halt (x -> 21)")
+    check(r["status"] == "UNCAUGHT_SIN"
+          and r["sin"] == {"type": "unbound-word", "id": "undefined-word", "arg": "none"}
+          and r["stderr_bytes"] > 0,
+          "K1: an unset word is UNCAUGHT_SIN unbound-word, with diagnostics on stderr")
+    check(ok(h.execute("x"), "21"), "K2: the session continues after the uncaught SIN! (x -> 21)")
 
     # ---- empty / whitespace / comment-only / multi-line -----------------------------
     check(ok(h.execute(""), "none") and ok(h.execute("   \n\t "), "none")
@@ -177,14 +179,17 @@ def main():
     rr = h.restart()
     check(rr["op"] == "restart" and rr["status"] == "OK", "L2: restart reinitialises and reloads the libraries")
     r = h.execute("gone")
-    check(r["status"] == "HALT", "L3: after restart the old definition no longer exists")
+    check(r["status"] == "UNCAUGHT_SIN"
+          and r["sin"] == {"type": "unbound-word", "id": "gone", "arg": "none"},
+          "L3: after restart the old definition raises unbound-word")
     check(ok(h.execute('str-eq "a" "a"'), "1"), "L4: the prelude is available again after restart")
     h.quit()
 
     # ---- M: independent hosts ------------------------------------------------------
     h1, h2 = Host(), Host()
     h1.execute("only-in-one: 1")
-    check(h2.execute("only-in-one")["status"] == "HALT" and ok(h1.execute("only-in-one"), "1"),
+    check(h2.execute("only-in-one")["status"] == "UNCAUGHT_SIN"
+          and ok(h1.execute("only-in-one"), "1"),
           "M: two host processes do not share state")
     h1.quit()
     h2.quit()

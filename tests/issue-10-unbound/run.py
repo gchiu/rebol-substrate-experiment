@@ -42,7 +42,7 @@ CURRENT = {
 }
 
 FIXED = {
-    "shallow_judge": (0, ["CAUGHT unbound-word mold", "AFTER"], ["NOT-SIN", "halted"]),
+    "shallow_judge": (0, ["CAUGHT unbound-word mold ARG-NONE", "AFTER"], ["NOT-SIN", "halted"]),
     "nested_judge": (0, ["CAUGHT unbound-word mold", "AFTER"], ["NOT-SIN", "halted"]),
     "inert_block": (0, ["LOADED-ONLY"], []),
     "literal_block": (0, ["LOADED", "CAUGHT unbound-word mold", "AFTER"], ["halted"]),
