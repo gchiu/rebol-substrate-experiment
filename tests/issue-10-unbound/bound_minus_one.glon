@@ -1,0 +1,6 @@
+x: -1
+print x
+r: judge [ x ]
+print sin? r
+print r
+s/print "AFTER"

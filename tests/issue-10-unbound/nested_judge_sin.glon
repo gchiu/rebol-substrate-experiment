@@ -1,0 +1,6 @@
+inner: func [] [ judge [ raise create-sin 'demo 'inner 1 ] ]
+r: judge [ inner raise create-sin 'demo 'outer 2 ]
+either sin? r [
+    either = sin-id r 'outer [ s/print "OUTER-CAUGHT" ] [ s/print "WRONG-ID" ]
+] [ s/print "NOT-SIN" ]
+s/print "AFTER"

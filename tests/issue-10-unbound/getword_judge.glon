@@ -1,0 +1,8 @@
+s/print "BEFORE"
+r: judge [ :mold ]
+either sin? r [
+    either = sin-type r 'unbound-word [
+        either = sin-id r 'mold [ s/print "CAUGHT unbound-word mold" ] [ s/print "CAUGHT WRONG-ID" ]
+    ] [ s/print "CAUGHT WRONG-TYPE" ]
+] [ s/print "NOT-SIN" ]
+s/print "AFTER"
