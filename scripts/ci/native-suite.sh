@@ -77,7 +77,9 @@ https_windows() {
     python3 tests/https-g2/acceptance.py --glon "$(glon_bin)"
     make glon MODULES=http MEM_PROFILE=constrained-notask
     python3 tests/https-g3/acceptance.py --glon "$(glon_bin)"
-    make glon MODULES=file,http MEM_PROFILE=server
+    # G3A loads modules/web.glon, which uses loop/while; the POSIX
+    # https-g3a-test target already builds MODULES=file,http,loop.
+    make glon MODULES=file,http,loop MEM_PROFILE=server
     python3 tests/https-g3a/acceptance.py --glon "$(glon_bin)"
 }
 
