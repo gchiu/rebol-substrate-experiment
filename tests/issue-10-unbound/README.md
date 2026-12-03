@@ -19,10 +19,10 @@ Against a candidate implementation of the proposed correction:
 python3 tests/issue-10-unbound/run.py --glon ./glon --expect fixed
 ```
 
-`current` must pass on the published source. `fixed` is the proposed acceptance
-target and currently fails for the unbound-word cases. The `fixed`
-`get_judge` case also requires the checked `get` wrapper described in
-`docs/design/GLON-ISSUE-10-UNBOUND-WORD.md`.
+`current` records the published baseline and passes there. On the corrected
+branch, `fixed` passes 14/14. The `fixed` `get_judge` case uses the same
+value-mode `LOOKUP` check as WORD and GET-WORD, so no separate prelude wrapper
+is needed.
 
 ## Scenarios
 

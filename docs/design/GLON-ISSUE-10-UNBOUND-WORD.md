@@ -1,6 +1,8 @@
 # Issue #10 — structured unbound-word errors and SIN!/judge propagation
 
-Status: **investigation only. No runtime change implemented.**
+Status: **implemented on the isolated issue #10 branch; awaiting review.**
+Runtime commit `5d5890d`, tests `6d0da3a`, docs `2d3ba90` (branch
+`investigation/issue10-unbound`).
 Baseline: published W5.10 source, `ead5164b7b36857394f77cbb692f5149245b4636`.
 Date: 2026-12-03.
 Branch/worktree: `investigation/issue10-unbound` in `/var/tmp/glon-issue10`.
