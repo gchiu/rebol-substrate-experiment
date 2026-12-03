@@ -1569,6 +1569,9 @@ unjudgeable; no S1 primitive, memory-map cell or frozen file changed.
   bytes (+232). Globals remain 22/256; the error path allocates only the SIN
   at the judge landing. The final +35-cell design keeps the G1E tuple-space
   demo inside the 64K code budget; the first +98-cell implementation did not.
+  Clean fib 20 (20 reps, median of three alternating runs, no concurrent
+  build): 1.627 s baseline -> 1.604 s corrected (~1.4% faster, within noise;
+  the successful path lost its old post-lookup `-1` guard).
 - **Non-goal:** asynchronous callback redesign. A request task's judge is gone
   when a later main-world callback runs; that callback still needs its own
   judge.
