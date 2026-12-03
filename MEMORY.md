@@ -594,6 +594,18 @@ loader 105,697, rs_peak 770; app-admin.js 27,315 -> 38,331 B, app.css
 screenshots were available; visual verification remains pending.  No live
 deployment.
 
+**Structured unbound-word errors (2026-12-03, issue #10).** On the isolated
+`investigation/issue10-unbound` branch (runtime `5d5890d`, tests `6d0da3a`,
+docs `2d3ba90`), value-mode `LOOKUP` raises
+`SIN! [unbound-word <word> none]` through the existing `RAISE-UNWIND` path;
+WORD, GET-WORD and the prelude `get` share it, while SET's address-mode
+lookup keeps the internal `-1` sentinel. Machine-integrity failures remain
+fatal. The issue #10 fixed suite passes 14/14; `make test`, `make host-test`
+and `scripts/worlds-test.sh` (1,173 checks) pass; frozen S1 is unchanged.
+Generated code grows 12,891 -> 12,926 cells (+35), free 64K code 3,237 ->
+3,202; server-https binary 631,592 -> 631,824 B (+232); globals stay 22/256.
+No push, merge or deployment.
+
 **Optional I/O and MASM track (experiments, not deployed).** IO-1 through
 MASM-3 are local branches/worktrees. Frozen S1, the HOST table, parser,
 evaluator, GC, M1 and IO-3 are unchanged. MASM-3 found that ~72% of the
