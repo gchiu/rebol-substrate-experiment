@@ -146,8 +146,26 @@ net/request spec success failure
   - request headers: at most 32, token names, no CR, LF or NUL in values;
     framing headers (Content-Length, Transfer-Encoding, Connection, Upgrade,
     TE, Expect) are refused.
-- **Truncation:** a close-delimited TLS body that ends without close_notify
-  is a `protocol` failure (OpenSSL 3).
+- **Framing of HTTPS bodies** [D] (2026-12-05, after runner run
+  47391085594):
+  - an HTTP/1.x response over HTTPS whose body is delimited only by the
+    connection closing is refused as `protocol`. That covers no
+    Content-Length and no chunking, and a Transfer-Encoding whose last
+    coding is not chunked.
+  - Why: libcurl does not report whether close_notify arrived. libcurl 7.81
+    fails a bare TCP close (curl 56); libcurl 8.5.0 on the runner accepted
+    it as a complete 200. A truncated body would then be delivered as data.
+  - The check applies to the final response after redirects. A followed
+    redirect's own body is discarded, so its framing does not matter.
+  - Content-Length and chunked bodies are accepted, as are bodyless
+    responses whatever their headers: 1xx, 204, 304, and HEAD once methods
+    other than GET exist.
+  - HTTP/2 and HTTP/3 frame every body and are not affected. HC2 asks for
+    HTTP/1.1.
+  - Plain http to loopback is unchanged; close-delimited bodies are
+    accepted there.
+  - The failure carries no body. `--net-report` gives the detail "no
+    Content-Length or chunked framing".
 - **libcurl settings:**
   - proxies are ignored (`CURLOPT_PROXY ""`, so `*_proxy` variables have no
     effect);
@@ -190,7 +208,8 @@ net/request spec success failure
 ### 7.1 Local (WSL2 Ubuntu 22.04, libcurl 7.81.0 / OpenSSL 3.0.2, -O0)
 
 Functional sections of `make config-net-test`, run with HC2_SKIP_BUILDS=1
-(development mode): 70 of 70 checks.
+(development mode): 70 of 70 checks; with the framing rule in section 4,
+83 of 83 (2026-12-05).
 
 | Measurement [M] | Value |
 |---|---|
@@ -204,8 +223,24 @@ Functional sections of `make config-net-test`, run with HC2_SKIP_BUILDS=1
 
 ### 7.2 GitHub Ubuntu runner
 
-To be filled from the run (binary text delta, shared libraries, libcurl
-version, byte-identical existing builds, parity and manifests).
+**Run 47391085594, job gpk2-net, commit cbc3aca2** (Ubuntu 24.04, libcurl
+8.5.0, OpenSSL 3.0.13): 87 of 88 checks passed. The one failure is the
+truncation case: libcurl 8.5.0 accepted an HTTPS body cut off without
+close_notify as a complete 200. The fix is the framing rule in section 4;
+the acceptance run of that fix is still to come.
+
+| Measurement [M] | Value |
+|---|---|
+| existing builds (default, file+http, file+loop general) | byte-identical to 3b1f29b9 |
+| code (.text), -O2 general, file+loop → file+loop+net | 109,097 → 120,772 bytes (+11,675; target ≤ 40 KiB) |
+| executable file size | 166,152 → 189,136 bytes (+22,984) |
+| shared libraries | 3 → 33; the 30 extra come with the system libcurl (OpenSSL, GnuTLS, Kerberos, LDAP, libssh, nghttp2, brotli, zstd and others), 17,267 KiB, installed rather than bundled |
+| direct vs CONFIG build | identical glon |
+| manifest | `dep: ["libcurl" "8.5.0"]`; reproducible |
+| budget (standard + net, general) | code_free 1,083; loader 32,174/200,000 |
+| deadlines (overall / body / connect / across redirects) | 1,003 / 1,501 / 1,002 / 2,001 ms |
+| no blocking | file read 1,219 ms alone; together with a 2 s request, both done in 2,019 ms |
+| max RSS (-O0): idle / 64 KiB / 128 KiB body | 11,128 / 14,316 / 15,192 KB |
 
 ## 8. Planned follow-up: `net/download` (not in HC2)
 

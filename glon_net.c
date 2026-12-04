@@ -241,7 +241,51 @@ typedef struct {
     glon_net_response *r;
     size_t max_body;
     int too_large, malformed;
+    /* framing of the current response, taken when its header block ends
+       (so chunked trailers cannot change it) */
+    int framing_known, has_length, has_te, te_chunked;
 } xfer;
+
+/* The last coding of a Transfer-Encoding value, compared with "chunked". */
+static int last_coding_chunked(const unsigned char *v, size_t n) {
+    while (n && (v[n - 1] == ' ' || v[n - 1] == '\t')) n--;
+    size_t i = n;
+    while (i && v[i - 1] != ',') i--;
+    while (i < n && (v[i] == ' ' || v[i] == '\t')) i++;
+    return n - i == 7 && !strncasecmp((const char *)v + i, "chunked", 7);
+}
+
+static void note_framing(xfer *x) {
+    const glon_net_response *r = x->r;
+    x->has_length = x->has_te = x->te_chunked = 0;
+    for (unsigned i = 0; i < r->nheaders; i++) {
+        if (r->hname_len[i] == 14 && !memcmp(r->hname[i], "content-length", 14))
+            x->has_length = 1;
+        else if (r->hname_len[i] == 17 && !memcmp(r->hname[i], "transfer-encoding", 17)) {
+            x->has_te = 1;   /* the last Transfer-Encoding field decides */
+            x->te_chunked = last_coding_chunked(r->hvalue[i], r->hvalue_len[i]);
+        }
+    }
+    x->framing_known = 1;
+}
+
+/* RFC 9112 6.3: responses to HEAD, and 1xx, 204 and 304 responses, end at
+   their header block whatever their header fields say. */
+static int bodyless(long code, int head) {
+    return head || (code >= 100 && code < 200) || code == 204 || code == 304;
+}
+
+/* An HTTP/1.x response whose body ends only when the connection closes.
+   Over TLS libcurl does not tell whether close_notify arrived (libcurl 8.x
+   accepts a bare TCP close), so such a body cannot be told from a truncated
+   one; HC2 refuses it as 'protocol.  A Transfer-Encoding whose last coding
+   is not chunked is close-delimited too (RFC 9112 6.3 rule 4). */
+static int close_delimited(const xfer *x, long code, int head) {
+    if (bodyless(code, head)) return 0;
+    if (!x->framing_known) return 1;
+    if (x->has_te) return !x->te_chunked;
+    return !x->has_length;
+}
 
 static void clear_headers(glon_net_response *r) {
     for (unsigned i = 0; i < r->nheaders; i++) { free(r->hname[i]); free(r->hvalue[i]); }
@@ -255,13 +299,17 @@ static size_t on_header(char *data, size_t size, size_t nitems, void *user) {
     size_t n = size * nitems;
     if (n >= 5 && !memcmp(data, "HTTP/", 5)) {   /* a new (interim, redirect or final) response */
         clear_headers(r);
+        x->framing_known = 0;
         return n;
     }
     r->header_bytes += n;
     if (r->header_bytes > GLON_NET_MAX_RESP_HEADER_BYTES) { x->too_large = 2; return 0; }
     size_t len = n;
     while (len && (data[len - 1] == '\n' || data[len - 1] == '\r')) len--;
-    if (len == 0) return n;                       /* end of the header block */
+    if (len == 0) {                               /* end of the header block (or trailers) */
+        if (!x->framing_known) note_framing(x);
+        return n;
+    }
     if (data[0] == ' ' || data[0] == '\t') { x->malformed = 1; return 0; }  /* obsolete folding */
     char *colon = memchr(data, ':', len);
     if (!colon || colon == data) { x->malformed = 1; return 0; }
@@ -372,7 +420,7 @@ void glon_net_perform(const glon_net_policy *p, const glon_net_request *q, glon_
             if (!t) break;
             hl = t;
         }
-        xfer x = { r, q->max_body, 0, 0 };
+        xfer x = { r, q->max_body, 0, 0, 0, 0, 0, 0 };
         char errbuf[CURL_ERROR_SIZE];
         errbuf[0] = 0;
         r->body_len = 0;
@@ -433,6 +481,27 @@ void glon_net_perform(const glon_net_policy *p, const glon_net_request *q, glon_
         int redirect = (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) &&
                        loc && q->redirects > 0;
         if (!redirect) {
+            long hv = 0;
+#if LIBCURL_VERSION_NUM >= 0x073200
+            curl_easy_getinfo(c, CURLINFO_HTTP_VERSION, &hv);
+#endif
+            /* HTTP/2 and HTTP/3 frame every body; HC2 asks for HTTP/1.1, and
+               0 (unknown, older libcurl) is treated as HTTP/1.x */
+            int h1 = hv == 0 || hv == CURL_HTTP_VERSION_1_0 || hv == CURL_HTTP_VERSION_1_1;
+            int head = 0;   /* GET only in HC2; a HEAD response would carry no body */
+            if (h1 && !strcmp(cur.scheme, "https") && close_delimited(&x, code, head)) {
+                r->status = GLON_NET_PROTOCOL;
+                snprintf(r->detail, sizeof r->detail,
+                         "HTTPS response %ld has no Content-Length or chunked framing "
+                         "(a close-delimited body cannot be told from a truncated one)", code);
+                free(r->body);
+                r->body = NULL;
+                r->body_len = r->body_cap = 0;
+                curl_slist_free_all(hl);
+                curl_easy_cleanup(c);
+                clear_headers(r);
+                return;
+            }
             r->status = GLON_NET_OK;
             r->code = code;
             r->final_url = strdup(eff ? eff : url);

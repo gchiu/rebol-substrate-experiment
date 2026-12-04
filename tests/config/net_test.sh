@@ -172,11 +172,25 @@ case_ "odd headers block: bad-spec" "RESULT fail bad-spec" \
     "net/request reduce [ 'url \"$G/echo\" 'headers reduce [ \"X-A\" ] ] :t/ok :t/ko" $NETF
 
 echo "== 5 framing"
-case_ "Content-Length, chunked and close-delimited bodies are identical (1,000 bytes)" "FRAMES 1000 1 1" \
-    "net/get \"$G/frame?mode=length\" func [a] [ net/get \"$G/frame?mode=chunked\" func [b] [ net/get \"$G/frame?mode=close\" func [c] [ s/print s/+ s/+ s/+ s/+ \"FRAMES \" s/from-int s/length net/body a \" \" either str-eq net/body a net/body b [ \"1\" ] [ \"0\" ] either str-eq net/body a net/body c [ \" 1\" ] [ \" 0\" ] ] :t/ko ] :t/ko ] :t/ko" $NETF
-
-case_ "a close-delimited TLS body without close_notify (truncation): protocol" "RESULT fail protocol" "net/get \"$G/frame?mode=close-abrupt\" :t/ok :t/ko" $NETF
-case_ "close-delimited over plain http (loopback): 1,000 bytes" "RESULT ok 200 1000" "net/get \"$H/frame?mode=close\" :t/ok :t/ko" $NETF
+case_ "Content-Length and chunked HTTPS bodies are identical (1,000 bytes)" "FRAMES 1000 1" \
+    "net/get \"$G/frame?mode=length\" func [a] [ net/get \"$G/frame?mode=chunked\" func [b] [ s/print s/+ s/+ \"FRAMES \" s/from-int s/length net/body a either str-eq net/body a net/body b [ \" 1\" ] [ \" 0\" ] ] :t/ko ] :t/ko" $NETF
+case_ "HTTPS Content-Length 0: an empty 200" "RESULT ok 200 0" "net/get \"$G/frame?mode=length0\" :t/ok :t/ko" $NETF
+case_ "HTTPS HTTP/1.0 with Content-Length: 200" "RESULT ok 200 1000" "net/get \"$G/frame?mode=http10-length\" :t/ok :t/ko" $NETF
+# HC2: an HTTPS body delimited only by the connection closing is refused,
+# because libcurl 8.x does not report a missing close_notify (truncation)
+case_ "HTTPS close-delimited body, normal closure with close_notify: protocol" "RESULT fail protocol" "net/get \"$G/frame?mode=close\" :t/ok :t/ko" $NETF
+grep -q "no Content-Length or chunked framing" "$tmp/case.err" && ok "the failure detail names the missing framing" || bad "close-delimited detail missing: $(head -c 300 "$tmp/case.err")"
+case_ "HTTPS close-delimited body, abrupt TCP close without close_notify (truncation): protocol" "RESULT fail protocol" "net/get \"$G/frame?mode=close-abrupt\" :t/ok :t/ko" $NETF
+case_ "HTTPS HTTP/1.0 close-delimited body: protocol" "RESULT fail protocol" "net/get \"$G/frame?mode=http10-close\" :t/ok :t/ko" $NETF
+case_ "HTTPS Transfer-Encoding without chunked (close-delimited): protocol" "RESULT fail protocol" "net/get \"$G/frame?mode=te-gzip\" :t/ok :t/ko" $NETF
+case_ "HTTPS 204 without length or chunking: a bodyless response" "RESULT ok 204 0" "net/get \"$G/bodyless?code=204\" :t/ok :t/ko" $NETF
+case_ "HTTPS 304 without length or chunking: a bodyless response" "RESULT ok 304 0" "net/get \"$G/bodyless?code=304\" :t/ok :t/ko" $NETF
+case_ "HTTPS close-delimited 302 as the final response (redirects 0): protocol" "RESULT fail protocol" "net/request reduce [ 'url \"$G/redirect-close\" 'redirects 0 ] :t/ok :t/ko" $NETF
+case_ "HTTPS close-delimited 302 followed: the final response decides (200)" "RESULT ok 200 12" "net/get \"$G/redirect-close\" :t/ok :t/ko" $NETF
+case_ "HTTPS redirect to a close-delimited final response: protocol" "RESULT fail protocol" "net/get \"$G/redir-to?url=%2Fframe%3Fmode%3Dclose\" :t/ok :t/ko" $NETF
+case_ "plain http (loopback) close-delimited, normal closure: 1,000 bytes (unchanged)" "RESULT ok 200 1000" "net/get \"$H/frame?mode=close\" :t/ok :t/ko" $NETF
+case_ "plain http (loopback) close-delimited, abrupt closure: 1,000 bytes (unchanged)" "RESULT ok 200 1000" "net/get \"$H/frame?mode=close-abrupt\" :t/ok :t/ko" $NETF
+case_ "plain http (loopback) HTTP/1.0 close-delimited: 1,000 bytes (unchanged)" "RESULT ok 200 1000" "net/get \"$H/frame?mode=http10-close\" :t/ok :t/ko" $NETF
 
 echo "== 6 limits"
 case_ "max-body default 65,536: a 65,536-byte body arrives" "RESULT ok 200 65536" "net/get \"$G/big?n=65536\" :t/ok :t/ko" $NETF

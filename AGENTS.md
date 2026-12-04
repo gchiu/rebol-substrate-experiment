@@ -186,7 +186,9 @@ or `net/request spec success failure` queue one request; the response record
 (`net/status`, `net/header r name`, `net/headers`, `net/body`, `net/url`) or
 `SIN! 'net ID URL` arrives later in the closures. Certificate and hostname
 verification are always on; plain http only to loopback; redirects at most 5
-(never https to http); body cap 64 KiB by default. Run with `--allow-net`
+(never https to http); body cap 64 KiB by default; an HTTPS response body
+framed only by the connection closing (no Content-Length, not chunked) is
+refused as `protocol`, since truncation cannot be detected. Run with `--allow-net`
 (optionally `--net-allow-host H`, `--net-ca-file F`, `--net-max-body N`,
 `--net-report`). See `docs/design/GPK-2-HC2-HTTPS-CLIENT.md`.
 

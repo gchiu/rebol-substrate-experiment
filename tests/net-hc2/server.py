@@ -24,7 +24,10 @@ Paths (all servers):
   /big?n=N                     N bytes of 'a'..'z', Content-Length
   /big-chunked?n=N             the same, chunked
   /frame?mode=length|chunked|close   the same 1,000-byte body three ways
-                               (close: TLS close_notify; close-abrupt: none)
+                               (close: TLS close_notify; close-abrupt: none);
+                               also length0, http10-length, http10-close, te-gzip
+  /bodyless?code=204|304       a bodyless response with no length or chunking
+  /redirect-close              a close-delimited 302 to /hello
   /status?code=C               status C, a short body
   /slow?ms=M                   wait M ms, then /hello
   /slow-body?ms=M              headers at once, the body after M ms
@@ -86,6 +89,24 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.wfile.write(b"%x\r\n" % len(part) + part + b"\r\n")
         self.wfile.write(b"0\r\n\r\n")
 
+    def raw_response(self, status_line, headers, body, close=False, abrupt=False):
+        """Write a response byte for byte.  close: the body ends with the
+        connection (no Content-Length, no chunking); then TLS ends with
+        close_notify, as a correct server does, unless abrupt (truncation:
+        a bare TCP close)."""
+        out = status_line + b"\r\nContent-Type: application/octet-stream\r\n"
+        for k, v in headers:
+            out += ("%s: %s\r\n" % (k, v)).encode("latin-1")
+        self.wfile.write(out + b"\r\n" + body)
+        self.wfile.flush()
+        if close:
+            self.close_connection = True
+            if not abrupt and isinstance(self.connection, ssl.SSLSocket):
+                try:
+                    self.connection.unwrap()
+                except (ssl.SSLError, OSError):
+                    pass
+
     def do_GET(self):
         log_line(self.server_name_tag, "GET", self.path)
         u = urllib.parse.urlsplit(self.path)
@@ -104,23 +125,28 @@ class Handler(http.server.BaseHTTPRequestHandler):
             mode = q.get("mode", "length")
             if mode == "length":
                 self.send_body(200, body)
+            elif mode == "length0":
+                self.send_body(200, b"")
             elif mode == "chunked":
                 self.send_chunked(body)
+            elif mode == "http10-length":
+                self.raw_response(b"HTTP/1.0 200 OK", [("Content-Length", str(len(body)))], body)
+            elif mode == "http10-close":
+                self.raw_response(b"HTTP/1.0 200 OK", [], body, close=True)
+            elif mode == "te-gzip":   # a last coding other than chunked: close-delimited
+                self.raw_response(b"HTTP/1.1 200 OK", [("Transfer-Encoding", "gzip")], body, close=True)
             else:   # close-delimited: no length, no chunking
-                self.send_response(200)
-                self.send_header("Content-Type", "application/octet-stream")
-                self.send_header("Connection", "close")
-                self.end_headers()
-                self.wfile.write(body)
-                self.wfile.flush()
-                self.close_connection = True
-                # mode=close ends TLS with close_notify, as a correct server
-                # does; mode=close-abrupt drops the connection (truncation)
-                if mode == "close" and isinstance(self.connection, ssl.SSLSocket):
-                    try:
-                        self.connection.unwrap()
-                    except (ssl.SSLError, OSError):
-                        pass
+                self.raw_response(b"HTTP/1.1 200 OK", [("Connection", "close")], body,
+                                  close=True, abrupt=(mode == "close-abrupt"))
+        elif p == "/bodyless":
+            # 204 and 304 end at the header block: no length, no chunking
+            code = int(q["code"])
+            reason = {204: b"No Content", 304: b"Not Modified"}[code]
+            self.raw_response(b"HTTP/1.1 %d %s" % (code, reason), [("X-Bodyless", "1")], b"")
+        elif p == "/redirect-close":
+            # a close-delimited 302; Location /hello (length-framed)
+            self.raw_response(b"HTTP/1.1 302 Found", [("Location", "/hello"), ("Connection", "close")],
+                              b"moved\n", close=True)
         elif p == "/status":
             code = int(q["code"])
             self.send_body(code, b"status %d\n" % code, "text/plain")
