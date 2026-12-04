@@ -122,8 +122,8 @@ for cf in std-64k std-full std-general; do
         count "$tmp/sales.raw"; out=$(strip < "$tmp/sales.raw")
         [ $rc = 0 ] && [ "$out" = "wrote report.json: NORTH=2575, SOUTH=450, EAST=175" ] && cmp -s "$w/report.json" $D/report.expected \
           && [ "$(ls "$w" | wc -l | tr -d ' ')" = 2 ] \
-          && ok "std-full: the sales example through ./glon: report.json written atomically (no temporary left), as expected" \
-          || bad "std-full: sales example: exit $rc: $out; report: $(head -c 200 "$w/report.json"); files: $(ls "$w" | tr '\n' ' ')"
+          && ok "$cf: the sales example through ./glon: report.json written atomically (no temporary left), as expected" \
+          || bad "$cf: sales example: exit $rc: $out; report: $(head -c 200 "$w/report.json"); files: $(ls "$w" | tr '\n' ' ')"
 
         # the example's own cost (code, loader, globals, symbols, sites)
         hash=$(sed -n 's/^    config-hash: "\(.*\)"/\1/p' "$m"); bp=build/config/$hash/budget_probe

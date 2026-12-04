@@ -532,7 +532,7 @@ if [ "$TKIND" = native ]; then
     base_libs="$(kv "$CFG/runtime.conf" CORE_LIBRARIES)"; for c in $CAPS; do base_libs="$base_libs $(kv "$CFG/options/$c.option" LIBRARIES)"; done
     for l in $CHAIN; do has "$base_libs" "$l" || EXTRA_LIBS="$EXTRA_LIBS $l"; done
 fi
-EXTRA_LIBS=${EXTRA_LIBS# }; LIBS_OK=1; LIBS_EVIDENCE=
+EXTRA_LIBS=${EXTRA_LIBS# }; LIBS_OK=1; LIBS_EVIDENCE=; LIBS_SEEN=
 if [ -n "$EXTRA_LIBS" ] || [ -n "$UNKNOWN_LIBS" ]; then LIBS_OK=0; fi
 while IFS= read -r line; do
     case $line in
@@ -541,7 +541,7 @@ while IFS= read -r line; do
     LIBS=*) v=${line#LIBS=}
         # LIBS=target:profile:capabilities:library library ...:evidence
         case $v in "$key"*)
-            rest=${v#"$key"}; vl=${rest%%:*}; ve=${rest#*:}
+            rest=${v#"$key"}; vl=${rest%%:*}; ve=${rest#*:}; LIBS_SEEN="$LIBS_SEEN $vl"
             allin=1; for l in $EXTRA_LIBS; do has "$vl" "$l" || allin=0; done
             [ -z "$UNKNOWN_LIBS" ] && [ $allin = 1 ] && { LIBS_OK=1; LIBS_EVIDENCE=$ve; } ;;
         esac ;;
@@ -551,7 +551,8 @@ if [ $NERR = 0 ]; then
     if [ -n "$VALIDATED" ] && [ $LIBS_OK = 1 ]; then STATUS=supported
         [ -n "$LIBS_EVIDENCE" ] && EVIDENCE="$EVIDENCE; libraries: $LIBS_EVIDENCE"
     elif [ -n "$VALIDATED" ]; then STATUS=unvalidated
-        warn validated "the extra libraries ($EXTRA_LIBS${UNKNOWN_LIBS:+ $UNKNOWN_LIBS}) were not validated with this combination: it is not offered as supported (config/validated.list LIBS=)"
+        nv=; for l in $EXTRA_LIBS; do has "$LIBS_SEEN" "$l" || nv="$nv $l"; done
+        warn validated "extra libraries not validated with this combination:${nv}${UNKNOWN_LIBS:+ $UNKNOWN_LIBS}$( [ -n "$LIBS_SEEN" ] && [ -n "$nv" ] && echo " (validated here:$LIBS_SEEN)"): it is not offered as supported (config/validated.list LIBS=)"
     else STATUS=unvalidated
         warn validated "this combination is allowed by the rules but not validated: it is not offered as supported (config/validated.list)"
     fi

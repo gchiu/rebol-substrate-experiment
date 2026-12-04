@@ -104,7 +104,7 @@ echo "$out" | grep -q '^ERROR rule=platform' && ok "unknown platform is rule 'pl
 out=$($G check --profile server-https --libraries json --no-host-checks --format=kv)
 echo "$out" | grep -q '^ERROR rule=requires library=json missing=strings-ext' && ok "json without strings-ext: requires, with the fix" || bad "json requires: $out"
 out=$($G check --profile server-https --capabilities file,http --libraries "json web" --no-host-checks --format=kv)
-echo "$out" | grep -q '^STATUS=unvalidated' && echo "$out" | grep -q '^CODE_FREE=4518' && echo "$out" | grep -q '^WARN rule=validated message="the extra libraries (json web) were not validated' \
+echo "$out" | grep -q '^STATUS=unvalidated' && echo "$out" | grep -q '^CODE_FREE=4518' && echo "$out" | grep -q '^WARN rule=validated message="extra libraries not validated with this combination: json web:' \
   && ok "file,http + json web on server-https: buildable, 4518 code cells free, but the extra libraries are not validated there" || bad "json web budget: $(echo "$out" | grep -E 'STATUS|CODE_FREE')"
 # a missing host dependency is reported with the package (a probe that fails)
 out=$(OPENSSL_CFLAGS=-I/nonexistent-gpk2 PATH=/nonexistent-gpk2:$PATH $G check --capabilities http --format=kv 2>&1 | grep '^ERROR rule=host-dep dep=openssl3' || true)
@@ -158,6 +158,11 @@ echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^CODE_FREE=1267$' &
   && ok "the intended Standard set on general: valid, 1267 code cells free, loader 30150/200000 (estimates)" || bad "std-general: $(echo "$out" | grep -E 'RESULT|CODE_FREE|EST_|ERROR')"
 out=$($G check --profile constrained --capabilities file --libraries "case block list strings-text numbers" --no-host-checks --format=kv)
 echo "$out" | grep -q 'general(3259 free)' && ok "the 64K overflow's fix also names general (3259 free)" || bad "general not suggested: $(echo "$out" | grep -o 'fits:[^;]*')"
+out=$($G check --config tests/config/stdlib/std-general.config --no-host-checks --format=kv)
+echo "$out" | grep -q '^STATUS=supported$' && ok "the intended Standard set on general: SUPPORTED (P1 evidence)" || bad "std-general status: $(echo "$out" | grep -E 'STATUS|WARN')"
+out=$($G check --profile general --capabilities file,loop --libraries "json web" --no-host-checks --format=kv)
+echo "$out" | grep -q '^STATUS=unvalidated$' && echo "$out" | grep -q 'not validated with this combination: web (validated here: case block' \
+  && ok "general + an unvalidated library (web): UNVALIDATED, naming only web" || bad "general + web: $(echo "$out" | grep -E 'STATUS|WARN')"
 out=$($G check --profile general --capabilities task --no-host-checks --format=kv)
 echo "$out" | grep -q '^RESULT=ok' && ok "general has task slots: task can be selected (and is not implied)" || bad "general task: $(echo "$out" | grep ERROR)"
 
