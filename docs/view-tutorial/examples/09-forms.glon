@@ -1,0 +1,42 @@
+;; 09-forms.glon -- forms and validation: validate VALIDATOR on a widget
+;; (a function of self value answering none or a message), form/validate,
+;; form/collect (all values as a record), form/load, form/clear, plus
+;; hidden widgets shown by face/set-visible.
+[
+fm/named?: func [self v] [ either > s/length v 0 [ none ] [ "Please enter a name." ] ]
+fm/agreed?: func [self v] [ either = v 1 [ none ] [ "Please accept the rules." ] ]
+fm/say: func [text] [ face/set-text form/field form/current 'status text ]
+fm/saved: none
+fm/save: func [self event] [
+    r: form/validate form/current
+    either form/valid? r [ fm/saved: form/collect form/current  fm/say "Saved." ] [ fm/say form/first-message r ]
+]
+fm/load: func [self event] [
+    either = fm/saved none [ fm/say "Nothing saved yet." ] [ form/load form/current fm/saved  fm/say "Loaded." ]
+]
+fm/clear: func [self event] [ form/clear form/current  fm/say "Cleared." ]
+fm/postal: func [self event] [
+    on: face/value self
+    face/set-visible form/field form/current 'po-label on
+    face/set-visible form/field form/current 'po-box on
+]
+
+fm/form: layout [
+    heading "A validated form"
+    across
+    label 10 "Name"   name: field 24 validate fm/named?
+    return
+    label 10 ""       postal?: check "Postal address" on-change fm/postal
+    return
+    po-label: label 10 "PO Box" hidden   po-box: field 10 hidden
+    return
+    label 10 ""       agree: check "I accept the rules" validate fm/agreed?
+    return
+    button "Save" on-click fm/save
+    button "Load" on-click fm/load
+    button "Clear" on-click fm/clear
+    return
+    status: label 40 "Fill in the form and press Save."
+]
+view fm/form
+]

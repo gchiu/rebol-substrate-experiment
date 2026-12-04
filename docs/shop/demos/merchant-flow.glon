@@ -1,0 +1,274 @@
+[ mnew-task: masm 3 [
+    ;;; (body do-word finish-word -> task-id | -1)
+    LIT M1_S2 !                      ;; finish-word
+    LIT M1_S1 !                      ;; do-word
+    CALL ESC_TRANSPORT               ;; escape law (5): reject a dependent body first
+    DUP LIT 16 MOD SUB LIT M1_S0 !   ;; body ptr
+    LIT 0 LIT M1_S3 !                ;; slot = 0
+  Lfind:
+    LIT M1_S3 @ LIT 3 LT ZBRANCH Lfull
+    LIT M1_S3 @ LIT 16 MUL LIT M1_TASK_TABLE ADD LIT M1_S4 !   ;; record addr
+    LIT M1_S4 @ LIT TREC_STATE ADD @ LIT 2 EQ ZBRANCH Lnext    ;; EMPTY?
+    BRANCH Lmake
+  Lnext:
+    LIT M1_S3 @ LIT 1 ADD LIT M1_S3 !
+    BRANCH Lfind
+  Lfull:
+    LIT -1 LIT 16 MUL ARITY 1 EXIT
+  Lmake:
+    LIT M1_S4 @ LIT M1_WRAPPER_DELTA ADD LIT M1_S5 !   ;; wrapper ptr
+    LIT 3 LIT M1_S5 @ !                 ;; wrapper[0]=3 (arity)
+    LIT 0 LIT M1_S5 @ LIT 1 ADD !       ;; wrapper[1]=0
+    LIT M1_S1 @ LIT M1_S5 @ LIT 2 ADD ! ;; wrapper[2]=do-word
+    LIT M1_S0 @ LIT 6 ADD LIT M1_S5 @ LIT 3 ADD !   ;; wrapper[3]=body ctx+6
+    LIT M1_S2 @ LIT M1_S5 @ LIT 4 ADD ! ;; wrapper[4]=finish-word
+    LIT M1_MAIN_ENTRY_CELL @ LIT M1_S4 @ !            ;; record[IP]=entry
+    LIT M1_S3 @ LIT M1_TASK_CELLS MUL LIT M1_ARENA_BASE ADD LIT M1_DS_OFF ADD LIT M1_S4 @ LIT TREC_SP ADD !   ;; record[SP]
+    LIT M1_S3 @ LIT M1_TASK_CELLS MUL LIT M1_ARENA_BASE ADD LIT M1_RS_OFF ADD LIT M1_S4 @ LIT TREC_RP ADD !   ;; record[RP]
+    LIT M1_S5 @ LIT 2 ADD LIT M1_S4 @ LIT TREC_CUR ADD !   ;; record[CUR]
+    LIT M1_S5 @ LIT 5 ADD LIT M1_S4 @ LIT TREC_END ADD !   ;; record[END]
+    LIT RV_CTX @ LIT M1_S4 @ LIT TREC_CTX ADD !            ;; record[CTX]
+    LIT M1_S5 @ LIT M1_S4 @ LIT TREC_BLK ADD !             ;; record[BLK]
+    LIT 0 LIT M1_S4 @ LIT TREC_FRAME ADD !                 ;; record[FRAME]
+    LIT 0 LIT M1_S4 @ LIT TREC_STATE ADD !                 ;; record[STATE]=RUNNABLE
+    LIT M1_S4 @ LIT 16 MUL ARITY 1 EXIT
+]
+ yield: masm [
+    ;;; save task regs -> M1_CUR_TASK, restore scheduler from M1_SCHED_REC
+    NONE LIT 16
+    LIT REG_RP @ @ LIT M1_CUR_TASK @ LIT TREC_IP ADD !      ;; task IP
+    LIT REG_SP @ LIT M1_CUR_TASK @ LIT TREC_SP ADD !
+    LIT REG_RP @ LIT M1_CUR_TASK @ LIT TREC_RP ADD !
+    LIT RV_CUR @ LIT M1_CUR_TASK @ LIT TREC_CUR ADD !
+    LIT RV_END @ LIT M1_CUR_TASK @ LIT TREC_END ADD !
+    LIT RV_CTX @ LIT M1_CUR_TASK @ LIT TREC_CTX ADD !
+    LIT RV_BLK @ LIT M1_CUR_TASK @ LIT TREC_BLK ADD !
+    LIT RV_FRAME @ LIT M1_CUR_TASK @ LIT TREC_FRAME ADD !
+    LIT M1_SCHED_REC LIT TREC_SP ADD @ LIT REG_SP !
+    LIT M1_SCHED_REC LIT TREC_RP ADD @ LIT REG_RP !
+    LIT M1_SCHED_REC LIT TREC_CUR ADD @ LIT RV_CUR !
+    LIT M1_SCHED_REC LIT TREC_END ADD @ LIT RV_END !
+    LIT M1_SCHED_REC LIT TREC_CTX ADD @ LIT RV_CTX !
+    LIT M1_SCHED_REC LIT TREC_BLK ADD @ LIT RV_BLK !
+    LIT M1_SCHED_REC LIT TREC_FRAME ADD @ LIT RV_FRAME !
+    LIT M1_SCHED_REC LIT TREC_IP ADD @ LIT REG_IP !
+]
+ task-finish: masm [
+    ;;; mark task FINISHED, then resume the scheduler
+    LIT 1 LIT M1_CUR_TASK @ LIT TREC_STATE ADD !
+    LIT M1_SCHED_REC LIT TREC_SP ADD @ LIT REG_SP !
+    LIT M1_SCHED_REC LIT TREC_RP ADD @ LIT REG_RP !
+    LIT M1_SCHED_REC LIT TREC_CUR ADD @ LIT RV_CUR !
+    LIT M1_SCHED_REC LIT TREC_END ADD @ LIT RV_END !
+    LIT M1_SCHED_REC LIT TREC_CTX ADD @ LIT RV_CTX !
+    LIT M1_SCHED_REC LIT TREC_BLK ADD @ LIT RV_BLK !
+    LIT M1_SCHED_REC LIT TREC_FRAME ADD @ LIT RV_FRAME !
+    LIT M1_SCHED_REC LIT TREC_IP ADD @ LIT REG_IP !
+]
+ run-tasks: masm [
+    ;;; save scheduler state (IP+11 resumes at Lscan), then round-robin
+    LIT REG_IP @ LIT 11 ADD LIT M1_SCHED_REC LIT TREC_IP ADD !
+    LIT REG_SP @ LIT M1_SCHED_REC LIT TREC_SP ADD !
+    LIT REG_RP @ LIT M1_SCHED_REC LIT TREC_RP ADD !
+    LIT RV_CUR @ LIT M1_SCHED_REC LIT TREC_CUR ADD !
+    LIT RV_END @ LIT M1_SCHED_REC LIT TREC_END ADD !
+    LIT RV_CTX @ LIT M1_SCHED_REC LIT TREC_CTX ADD !
+    LIT RV_BLK @ LIT M1_SCHED_REC LIT TREC_BLK ADD !
+    LIT RV_FRAME @ LIT M1_SCHED_REC LIT TREC_FRAME ADD !
+    LIT M1_CURSOR @ LIT M1_S7 !      ;; scan index
+    LIT 0 LIT M1_S8 !                ;; scan count
+  Lscan:
+    LIT M1_S8 @ LIT 3 LT ZBRANCH Ldone
+    LIT M1_S7 @ LIT 16 MUL LIT M1_TASK_TABLE ADD LIT M1_S6 !   ;; record addr
+    LIT M1_S6 @ LIT TREC_STATE ADD @ LIT 0 NE ZBRANCH Lfound   ;; RUNNABLE/FINISHED
+  Lskip:
+    LIT M1_S7 @ LIT 1 ADD LIT 3 MOD LIT M1_S7 !
+    LIT M1_S8 @ LIT 1 ADD LIT M1_S8 !
+    BRANCH Lscan
+  Ldone:
+    NONE LIT 16 EXIT
+  Lfound:
+    LIT M1_S6 @ LIT M1_CUR_TASK !    ;; resume this record
+    LIT M1_S7 @ LIT 1 ADD LIT 3 MOD LIT M1_CURSOR !   ;; next cursor
+    LIT M1_CUR_TASK @ LIT TREC_SP ADD @ LIT REG_SP !
+    LIT M1_CUR_TASK @ LIT TREC_RP ADD @ LIT REG_RP !
+    LIT M1_CUR_TASK @ LIT TREC_CUR ADD @ LIT RV_CUR !
+    LIT M1_CUR_TASK @ LIT TREC_END ADD @ LIT RV_END !
+    LIT M1_CUR_TASK @ LIT TREC_CTX ADD @ LIT RV_CTX !
+    LIT M1_CUR_TASK @ LIT TREC_BLK ADD @ LIT RV_BLK !
+    LIT M1_CUR_TASK @ LIT TREC_FRAME ADD @ LIT RV_FRAME !
+    LIT M1_CUR_TASK @ LIT TREC_IP ADD @ LIT REG_IP !
+]
+  reset-tasks: masm [
+    ;;; mark all three slots EMPTY, reset cursor
+    LIT 0 LIT M1_S3 !
+  Rloop:
+    LIT M1_S3 @ LIT 3 LT ZBRANCH Rdone
+    LIT 2 LIT M1_S3 @ LIT 16 MUL LIT M1_TASK_TABLE ADD LIT TREC_STATE ADD !
+    LIT M1_S3 @ LIT 1 ADD LIT M1_S3 !
+    BRANCH Rloop
+  Rdone:
+    LIT 0 LIT M1_CURSOR !
+    ARITY 0 EXIT
+]
+ spawn: func [body] [ mnew-task body 'do 'task-finish ]
+
+
+;; demo/shop/demos/merchant-flow.glon -- a real Glon multitasking + dataflow demo.
+;;
+;; Three Glon worker tasks compete for a shared pool of merchant transactions
+;; (BUY / SELL / RETURN). Each worker takes the next job, computes the
+;; stock/cash/sales deltas, appends a result, and yields -- real cooperative
+;; M1 multitasking, not three boxes drawn by one task. A router then fans the
+;; accumulated deltas out to three reducers. The final totals are deterministic
+;; regardless of which worker takes which job.
+
+merchant-flow-loaded: 1
+
+block-set!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
+;; ---- data ------------------------------------------------------------------
+jobs: [ [0 10 4] [1 3 7] [2 1 7] ]       ;; [kind qty price] 0=buy 1=sell 2=return
+next-job: 0
+stock-deltas: [0 0 0]
+cash-deltas: [0 0 0]
+sales-deltas: [0 0 0]
+worker-job: [0 0 0]
+stock: 0
+cash: 0
+sales: 0
+started: 0
+log: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+log-count: 0
+
+;; ---- helpers ---------------------------------------------------------------
+log-append: func [v] [ block-set! log log-count v log-count: + log-count 1 ]
+
+;; ---- a worker: compete for the next job, emit a delta, yield ----------------
+compute: func [i job] [
+    kind: block-at job 0 qty: block-at job 1 price: block-at job 2
+    either = kind 0 [
+        block-set! stock-deltas i qty
+        block-set! cash-deltas i - 0 * qty price
+        block-set! sales-deltas i 0
+    ] [
+    either = kind 1 [
+        block-set! stock-deltas i - 0 qty
+        block-set! cash-deltas i * qty price
+        block-set! sales-deltas i qty
+    ] [
+        block-set! stock-deltas i qty
+        block-set! cash-deltas i - 0 * qty price
+        block-set! sales-deltas i - 0 qty
+    ]]
+]
+
+worker: func [id] [
+    either < next-job 3 [
+        job-idx: next-job
+        job: block-at jobs job-idx
+        next-job: + next-job 1
+        block-set! worker-job - id 1 job-idx
+        log-append 1 log-append id log-append job-idx
+        compute job-idx job
+        log-append 2 log-append id log-append job-idx
+        yield
+        worker id
+    ] [ none ]
+]
+
+;; ---- router: fan the deltas out to the reducers -----------------------------
+route-at: func [i] [
+    either < i 3 [
+        stock: + stock block-at stock-deltas i
+        cash: + cash block-at cash-deltas i
+        sales: + sales block-at sales-deltas i
+        route-at + i 1
+    ] [ none ]
+]
+router: func [] [ route-at 0 ]
+
+;; ---- controls --------------------------------------------------------------
+;; The delta / worker-job blocks are mutable (block-set! writes their elements
+;; in place), so "reset" must zero the elements rather than rebind to a block
+;; literal -- a literal is a single shared loader block that a previous run has
+;; already mutated.
+reset-state: func [] [
+    next-job: 0 log-count: 0 stock: 0 cash: 0 sales: 0
+    block-set! stock-deltas 0 0 block-set! stock-deltas 1 0 block-set! stock-deltas 2 0
+    block-set! cash-deltas 0 0 block-set! cash-deltas 1 0 block-set! cash-deltas 2 0
+    block-set! sales-deltas 0 0 block-set! sales-deltas 1 0 block-set! sales-deltas 2 0
+    block-set! worker-job 0 0 block-set! worker-job 1 0 block-set! worker-job 2 0
+]
+
+start: func [] [
+    started: 1 reset-tasks reset-state
+    task-a: spawn [ worker 1 ] task-b: spawn [ worker 2 ] task-c: spawn [ worker 3 ]
+    run-tasks router
+    log-append 3 log-append 0 log-append 0
+    log-append 3 log-append 1 log-append 0
+    log-append 3 log-append 2 log-append 0
+]
+
+reset: func [] [ started: 0 reset-tasks reset-state ]
+
+do-start: func [] [ start render-current ]
+do-reset: func [] [ reset render-current ]
+
+;; ---- view ------------------------------------------------------------------
+emit-kind: func [k] [ either = k 0 [ emit-text "BUY" ] [ either = k 1 [ emit-text "SELL" ] [ emit-text "RETURN" ] ] ]
+
+worker-cell: func [i] [
+    emit-text "Worker " emit-int + i 1 emit-text ": "
+    either started [ emit-kind block-at block-at jobs block-at worker-job i 0 emit-text " Tea" ] [ emit-text "idle" ]
+]
+
+draw-flow: func [] [
+    emit-text "<pre class='flow'>pending:  BUY Tea 10    SELL Tea 3    RETURN Tea 1
+workers:  "
+    worker-cell 0 emit-text "     " worker-cell 1 emit-text "     " worker-cell 2
+    emit-text "
+            Router
+Stock:  " emit-int stock
+    emit-text "      Cash:  " emit-int cash
+    emit-text "      Sales:  " emit-int sales
+    emit-text "</pre>"
+]
+
+draw-log: func [i] [ either < i log-count [ draw-log-entry i draw-log + i 3 ] [ none ] ]
+
+draw-log-entry: func [i] [
+    op: block-at log i
+    emit-text "<li>"
+    either = op 1 [
+        emit-text "Task " emit-int block-at log + i 1 emit-text " took "
+        emit-kind block-at block-at jobs block-at log + i 2 0
+        emit-text " Tea"
+    ] [
+    either = op 2 [
+        emit-text "Task " emit-int block-at log + i 1 emit-text " emitted stock "
+        emit-int block-at stock-deltas block-at log + i 2
+        emit-text " / cash " emit-int block-at cash-deltas block-at log + i 2
+        emit-text " / sales " emit-int block-at sales-deltas block-at log + i 2
+    ] [
+        emit-text "Router -> "
+        either = block-at log + i 1 0 [ emit-text "inventory" ]
+        [ either = block-at log + i 1 1 [ emit-text "cash" ] [ emit-text "sales" ] ]
+    ]]
+    emit-text "</li>"
+]
+
+merchant-flow-view: [
+    heading [ emit-text "Glon multitasking / dataflow" ]
+    text [ emit-text "Three Glon tasks compete for work; results flow through a router to reducers." ]
+    draw-flow
+    either started [ button [ emit-text "Reset" ] "reset" ] [ button [ emit-text "Start" ] "start" ]
+    emit-text " "
+    link "Back to demos" "home"
+    subhead [ emit-text "Event log" ]
+    emit-text "<ul class='flow-log'>"
+    draw-log 0
+    emit-text "</ul>"
+]
+
+render-merchant-flow: func [] [ emit-clear do merchant-flow-view emit-finish ]
+ ]

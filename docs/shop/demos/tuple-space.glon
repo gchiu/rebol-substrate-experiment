@@ -1,0 +1,406 @@
+;; ---- M1 cooperative multitasking core (one task record per worker) --------
+;; Task record fields (m1_layout.h TREC_*): IP resume point, SP/RP stack
+;; pointers, CUR/END evaluator position, CTX/BLK context/block, FRAME frame,
+;; STATE runnable/finished. yield saves all of these; run-tasks restores them.
+[ mnew-task: masm 3 [
+    LIT M1_S2 ! ;; finish-word
+    LIT M1_S1 ! ;; do-word
+    CALL ESC_TRANSPORT ;; escape law (5): reject a dependent body first
+    DUP LIT 16 MOD SUB LIT M1_S0 ! ;; body ptr
+    LIT 0 LIT M1_S3 ! ;; slot = 0
+  Lfind:
+    LIT M1_S3 @ LIT 3 LT ZBRANCH Lfull
+    LIT M1_S3 @ LIT 16 MUL LIT M1_TASK_TABLE ADD LIT M1_S4 ! ;; record addr
+    LIT M1_S4 @ LIT TREC_STATE ADD @ LIT 2 EQ ZBRANCH Lnext ;; EMPTY?
+    BRANCH Lmake
+  Lnext:
+    LIT M1_S3 @ LIT 1 ADD LIT M1_S3 !
+    BRANCH Lfind
+  Lfull:
+    LIT -1 LIT 16 MUL ARITY 1 EXIT
+  Lmake:
+    ;; build the wrapper block [arity 0 do-word body-ctx finish-word]
+    LIT M1_S4 @ LIT M1_WRAPPER_DELTA ADD LIT M1_S5 !
+    LIT 3 LIT M1_S5 @ !
+    LIT 0 LIT M1_S5 @ LIT 1 ADD !
+    LIT M1_S1 @ LIT M1_S5 @ LIT 2 ADD !
+    LIT M1_S0 @ LIT 6 ADD LIT M1_S5 @ LIT 3 ADD !
+    LIT M1_S2 @ LIT M1_S5 @ LIT 4 ADD !
+    LIT M1_MAIN_ENTRY_CELL @ LIT M1_S4 @ !
+    LIT M1_S3 @ LIT M1_TASK_CELLS MUL LIT M1_ARENA_BASE ADD LIT M1_DS_OFF ADD LIT M1_S4 @ LIT TREC_SP ADD !
+    LIT M1_S3 @ LIT M1_TASK_CELLS MUL LIT M1_ARENA_BASE ADD LIT M1_RS_OFF ADD LIT M1_S4 @ LIT TREC_RP ADD !
+    LIT M1_S5 @ LIT 2 ADD LIT M1_S4 @ LIT TREC_CUR ADD !
+    LIT M1_S5 @ LIT 5 ADD LIT M1_S4 @ LIT TREC_END ADD !
+    LIT RV_CTX @ LIT M1_S4 @ LIT TREC_CTX ADD !
+    LIT M1_S5 @ LIT M1_S4 @ LIT TREC_BLK ADD !
+    LIT 0 LIT M1_S4 @ LIT TREC_FRAME ADD !
+    LIT 0 LIT M1_S4 @ LIT TREC_STATE ADD !
+    LIT M1_S4 @ LIT 16 MUL ARITY 1 EXIT
+]
+;; YIELD -- save this task's machine state to its record, resume the scheduler.
+ yield: masm [
+    NONE LIT 16
+    LIT REG_RP @ @ LIT M1_CUR_TASK @ LIT TREC_IP ADD ! ;; task IP
+    LIT REG_SP @ LIT M1_CUR_TASK @ LIT TREC_SP ADD !
+    LIT REG_RP @ LIT M1_CUR_TASK @ LIT TREC_RP ADD !
+    LIT RV_CUR @ LIT M1_CUR_TASK @ LIT TREC_CUR ADD !
+    LIT RV_END @ LIT M1_CUR_TASK @ LIT TREC_END ADD !
+    LIT RV_CTX @ LIT M1_CUR_TASK @ LIT TREC_CTX ADD !
+    LIT RV_BLK @ LIT M1_CUR_TASK @ LIT TREC_BLK ADD !
+    LIT RV_FRAME @ LIT M1_CUR_TASK @ LIT TREC_FRAME ADD !
+    LIT M1_SCHED_REC LIT TREC_SP ADD @ LIT REG_SP !
+    LIT M1_SCHED_REC LIT TREC_RP ADD @ LIT REG_RP !
+    LIT M1_SCHED_REC LIT TREC_CUR ADD @ LIT RV_CUR !
+    LIT M1_SCHED_REC LIT TREC_END ADD @ LIT RV_END !
+    LIT M1_SCHED_REC LIT TREC_CTX ADD @ LIT RV_CTX !
+    LIT M1_SCHED_REC LIT TREC_BLK ADD @ LIT RV_BLK !
+    LIT M1_SCHED_REC LIT TREC_FRAME ADD @ LIT RV_FRAME !
+    LIT M1_SCHED_REC LIT TREC_IP ADD @ LIT REG_IP !
+]
+;; TASK-FINISH -- mark this task finished, then resume the scheduler.
+ task-finish: masm [
+    LIT 1 LIT M1_CUR_TASK @ LIT TREC_STATE ADD !
+    LIT M1_SCHED_REC LIT TREC_SP ADD @ LIT REG_SP !
+    LIT M1_SCHED_REC LIT TREC_RP ADD @ LIT REG_RP !
+    LIT M1_SCHED_REC LIT TREC_CUR ADD @ LIT RV_CUR !
+    LIT M1_SCHED_REC LIT TREC_END ADD @ LIT RV_END !
+    LIT M1_SCHED_REC LIT TREC_CTX ADD @ LIT RV_CTX !
+    LIT M1_SCHED_REC LIT TREC_BLK ADD @ LIT RV_BLK !
+    LIT M1_SCHED_REC LIT TREC_FRAME ADD @ LIT RV_FRAME !
+    LIT M1_SCHED_REC LIT TREC_IP ADD @ LIT REG_IP !
+]
+;; RUN-TASKS -- deterministic round-robin: save the scheduler, then restore the
+;; next runnable task's saved state and transfer control to its continuation.
+ run-tasks: masm [
+    LIT REG_IP @ LIT 11 ADD LIT M1_SCHED_REC LIT TREC_IP ADD !
+    LIT REG_SP @ LIT M1_SCHED_REC LIT TREC_SP ADD !
+    LIT REG_RP @ LIT M1_SCHED_REC LIT TREC_RP ADD !
+    LIT RV_CUR @ LIT M1_SCHED_REC LIT TREC_CUR ADD !
+    LIT RV_END @ LIT M1_SCHED_REC LIT TREC_END ADD !
+    LIT RV_CTX @ LIT M1_SCHED_REC LIT TREC_CTX ADD !
+    LIT RV_BLK @ LIT M1_SCHED_REC LIT TREC_BLK ADD !
+    LIT RV_FRAME @ LIT M1_SCHED_REC LIT TREC_FRAME ADD !
+    LIT M1_CURSOR @ LIT M1_S7 ! ;; scan index
+    LIT 0 LIT M1_S8 ! ;; scan count
+  Lscan:
+    LIT M1_S8 @ LIT 3 LT ZBRANCH Ldone
+    LIT M1_S7 @ LIT 16 MUL LIT M1_TASK_TABLE ADD LIT M1_S6 ! ;; record addr
+    LIT M1_S6 @ LIT TREC_STATE ADD @ LIT 0 NE ZBRANCH Lfound ;; RUNNABLE/FINISHED
+  Lskip:
+    LIT M1_S7 @ LIT 1 ADD LIT 3 MOD LIT M1_S7 !
+    LIT M1_S8 @ LIT 1 ADD LIT M1_S8 !
+    BRANCH Lscan
+  Ldone:
+    NONE LIT 16 EXIT
+  Lfound:
+    LIT M1_S6 @ LIT M1_CUR_TASK ! ;; resume this record
+    LIT M1_S7 @ LIT 1 ADD LIT 3 MOD LIT M1_CURSOR ! ;; next cursor
+    LIT M1_CUR_TASK @ LIT TREC_SP ADD @ LIT REG_SP !
+    LIT M1_CUR_TASK @ LIT TREC_RP ADD @ LIT REG_RP !
+    LIT M1_CUR_TASK @ LIT TREC_CUR ADD @ LIT RV_CUR !
+    LIT M1_CUR_TASK @ LIT TREC_END ADD @ LIT RV_END !
+    LIT M1_CUR_TASK @ LIT TREC_CTX ADD @ LIT RV_CTX !
+    LIT M1_CUR_TASK @ LIT TREC_BLK ADD @ LIT RV_BLK !
+    LIT M1_CUR_TASK @ LIT TREC_FRAME ADD @ LIT RV_FRAME !
+    LIT M1_CUR_TASK @ LIT TREC_IP ADD @ LIT REG_IP !
+]
+;; RESET-TASKS -- mark all three task slots EMPTY and reset the cursor.
+  reset-tasks: masm [
+    LIT 0 LIT M1_S3 !
+  Rloop:
+    LIT M1_S3 @ LIT 3 LT ZBRANCH Rdone
+    LIT 2 LIT M1_S3 @ LIT 16 MUL LIT M1_TASK_TABLE ADD LIT TREC_STATE ADD !
+    LIT M1_S3 @ LIT 1 ADD LIT M1_S3 !
+    BRANCH Rloop
+  Rdone:
+    LIT 0 LIT M1_CURSOR !
+    ARITY 0 EXIT
+]
+ spawn: func [body] [ mnew-task body 'do 'task-finish ]
+
+
+;; demo/shop/demos/tuple-space.glon -- cooperative multitasking / dataflow demo.
+;; Three workers share one tuple space (24 tuples: eight BUY/SELL/RETURN Tea
+;; cycles). Each worker loops: claim tuple -> compute delta -> cooperative work
+;; -> yield, until the space is empty. Workers never call each other; the space
+;; is the only shared medium.
+;;
+;;   worker --yield--> scheduler --restore next runnable--> worker
+;;
+;; Cooperative multitasking: yield saves the task's machine state into its task
+;; record and resumes the scheduler; run-tasks restores the next runnable record;
+;; task-finish marks a record done and returns. Scheduling is deterministic
+;; round-robin. Workers fall out of the W1/W2/W3 lockstep because BUY/SELL/RETURN
+;; do different amounts of cooperative work (3/1/2 yields) -- no sleeps, no
+;; randomness, no host timing.
+;;
+;; The canvas (B labelled node, L edge, D persistent token, M traversal) is a
+;; view of the real execution: the red Jaffas are work tokens moving through the
+;; graph. host.js only animates the emitted trace; it holds no BUY/SELL/RETURN
+;; semantics.
+
+tuple-space-loaded: 1
+
+block-set!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
+
+;; zero every element of a mutable block in place (reset helper)
+block-zero!: masm 1 [
+    DUP LIT 16 MOD SUB LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_F !
+    LIT 0 LIT SCRATCH_E !
+  bz-loop:
+    LIT SCRATCH_E @ LIT SCRATCH_F @ LT ZBRANCH bz-done
+    LIT 0 LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_E @ ADD !
+    LIT SCRATCH_E @ LIT 1 ADD LIT SCRATCH_E !
+    BRANCH bz-loop
+  bz-done:
+    ARITY 0 EXIT
+]
+
+;; i mod 3, tagged (0,1,2 -> mk_int 0,1,2): reducer fan-out position for a tuple
+mod3: masm 1 [ LIT 3 MOD LIT 16 MUL ARITY 1 EXIT ]
+
+;; ---- the transaction space (a shared tuple space) ---------------------------
+;; one BUY / SELL / RETURN Tea cycle [kind qty price] (0=buy 1=sell 2=return),
+;; repeated eight times to build the 24-tuple workload.
+cycle: [ [0 10 4] [1 3 7] [2 1 7] ]
+space: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+space-cursor: 0 ;; next tuple to consume
+space-taken-by: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+worker-job: [0 0 0] ;; which tuple each worker is processing
+
+;; fill the space from the cycle: space[i] = cycle[i mod 3]
+fill-space: func [i n] [
+    either < i n [
+        block-set! space i block-at cycle mod3 i
+        fill-space + i 1 n
+    ] [ none ]
+]
+fill-space 0 block-len space
+
+;; ---- reducers ---------------------------------------------------------------
+stock-deltas: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+cash-deltas:  [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+sales-deltas: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+stock: 0
+cash: 0
+sales: 0
+started: 0
+log: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+log-count: 0
+
+log-append: func [v] [ block-set! log log-count v log-count: + log-count 1 ]
+
+;; ---- cooperative work (occupancy): vary task occupancy, no wall-clock -------
+work: func [n] [ either > n 0 [ yield work - n 1 ] [ none ] ]
+
+;; ---- worker loop -----------------------------------------------------------
+;; claim next tuple -> record which worker took it -> compute deltas -> do
+;; kind-specific cooperative work (BUY 3 / SELL 1 / RETURN 2 yields) -> yield
+;; -> recurse until the space is empty. The drift out of lockstep comes from
+;; these real deterministic work differences, not sleeps or randomness.
+compute: func [i job] [
+    kind: block-at job 0 qty: block-at job 1 price: block-at job 2
+    either = kind 0 [
+        block-set! stock-deltas i qty
+        block-set! cash-deltas i - 0 * qty price
+        block-set! sales-deltas i 0
+    ] [
+    either = kind 1 [
+        block-set! stock-deltas i - 0 qty
+        block-set! cash-deltas i * qty price
+        block-set! sales-deltas i qty
+    ] [
+        block-set! stock-deltas i qty
+        block-set! cash-deltas i - 0 * qty price
+        block-set! sales-deltas i - 0 qty
+    ]]
+]
+
+worker: func [id] [
+    either < space-cursor block-len space [
+        job-idx: space-cursor
+        job: block-at space job-idx
+        space-cursor: + space-cursor 1
+        block-set! space-taken-by job-idx id
+        block-set! worker-job - id 1 job-idx
+        log-append 1 log-append id log-append job-idx
+        compute job-idx job
+        either = block-at job 0 0 [ work 3 ] ;; BUY    -> 3 turns
+        [ either = block-at job 0 1 [ work 1 ] ;; SELL   -> 1 turn
+          [ work 2 ] ] ;; RETURN -> 2 turns
+        worker id
+    ] [ none ]
+]
+
+;; ---- router: fan deltas to reducers (op 3) -------------------------------
+;; Each token routes router -> reducer (token % 3 -> Stock/Cash/Sales), in the
+;; real router order; the worker -> router hop is already in the "took" log.
+route-at: func [i] [
+    either < i block-len space [
+        stock: + stock block-at stock-deltas i
+        cash: + cash block-at cash-deltas i
+        sales: + sales block-at sales-deltas i
+        log-append 3 log-append mod3 i log-append i
+        route-at + i 1
+    ] [ none ]
+]
+router: func [] [ route-at 0 ]
+
+;; ---- controls --------------------------------------------------------------
+;; reset zeroes the mutable blocks in place (a rebind would keep the shared,
+;; already-mutated loader literal).
+reset-state: func [] [
+    space-cursor: 0 log-count: 0 stock: 0 cash: 0 sales: 0
+    block-zero! stock-deltas block-zero! cash-deltas block-zero! sales-deltas
+    block-zero! space-taken-by block-zero! worker-job
+]
+
+start: func [] [
+    started: 1 reset-tasks reset-state
+    task-a: spawn [ worker 1 ] task-b: spawn [ worker 2 ] task-c: spawn [ worker 3 ]
+    run-tasks router
+]
+
+reset: func [] [ started: 0 reset-tasks reset-state ]
+
+do-space-run: func [] [ start render-current ]
+do-space-reset: func [] [ reset render-current ]
+
+;; ---- canvas visualization (generic script; the browser host draws it) ------
+;; Coordinates are presentation only. The worker DECISION comes from Glon state
+;; (space-taken-by records which worker took each tuple); the reducer DECISION
+;; is the router's ordered fan-out (Stock, Cash, Sales). The browser host only
+;; draws the nodes / edges / token moves it is told -- it knows no semantics.
+space-cx: 500 space-cy: 58
+worker-cx: [310 500 690] worker-cy: 218
+router-cx: 500 router-cy: 378
+reducer-cx: [310 500 690] reducer-cy: 538
+
+draw-canvas-topology: func [] [
+    vis-box 420 40 160 36 "Transaction space"
+    vis-box 250 200 120 36 "W1"
+    vis-box 440 200 120 36 "W2"
+    vis-box 630 200 120 36 "W3"
+    vis-box 430 360 140 36 "Router"
+    vis-box 250 520 120 36 "Stock"
+    vis-box 440 520 120 36 "Cash"
+    vis-box 630 520 120 36 "Sales"
+    vis-line 500 76 310 200
+    vis-line 500 76 500 200
+    vis-line 500 76 690 200
+    vis-line 310 236 500 360
+    vis-line 500 236 500 360
+    vis-line 690 236 500 360
+    vis-line 500 396 310 520
+    vis-line 500 396 500 520
+    vis-line 500 396 690 520
+]
+
+;; The script is a temporal trace: all Jaffas queue (D), then each claim and
+;; route (M) is emitted in real scheduler order, so several Jaffas are in
+;; flight at once, matching the M1 interleaving.
+draw-canvas-dots: func [i n] [
+    either < i n [ vis-dot i space-cx space-cy draw-canvas-dots + i 1 n ] [ none ]
+]
+
+;; each worker claims the next tuple in scheduler (round-robin) order
+draw-canvas-claims: func [i n] [
+    either < i n [
+        wid: block-at space-taken-by i
+        vis-move i space-cx space-cy block-at worker-cx - wid 1 worker-cy
+        draw-canvas-claims + i 1 n
+    ] [ none ]
+]
+
+;; the router fans each job's result out to its reducer (token i -> reducer i mod 3)
+draw-canvas-routes: func [i n] [
+    either < i n [
+        wid: block-at space-taken-by i
+        vis-move i block-at worker-cx - wid 1 worker-cy router-cx router-cy
+        vis-move i router-cx router-cy block-at reducer-cx mod3 i reducer-cy
+        draw-canvas-routes + i 1 n
+    ] [ none ]
+]
+
+;; ---- view ------------------------------------------------------------------
+emit-kind: func [k] [ either = k 0 [ emit-text "BUY" ] [ either = k 1 [ emit-text "SELL" ] [ emit-text "RETURN" ] ] ]
+
+;; one tuple in the space, with its consumed/worker state
+space-item: func [i] [
+    emit-text "["
+    emit-kind block-at block-at space i 0
+    emit-text " Tea"
+    either = block-at space-taken-by i 0 [ emit-text " pending" ]
+    [ emit-text " <- worker " emit-int block-at space-taken-by i ]
+    emit-text "]"
+]
+
+space-items: func [i n] [
+    either < i n [
+        space-item i emit-text "  " space-items + i 1 n
+    ] [ none ]
+]
+
+draw-space: func [] [
+    emit-text "<pre class='space'>Transaction space:  "
+    space-items 0 block-len space
+    emit-text "
+Workers:  "
+    worker-cell 0 emit-text "    " worker-cell 1 emit-text "    " worker-cell 2
+    emit-text "
+            Router
+Stock:  " emit-int stock
+    emit-text "      Cash:  " emit-int cash
+    emit-text "      Sales:  " emit-int sales
+    emit-text "</pre>"
+]
+
+worker-cell: func [i] [
+    emit-text "w" emit-int + i 1 emit-text ": "
+    either started [ emit-kind block-at block-at space block-at worker-job i 0 emit-text " Tea" ] [ emit-text "idle" ]
+]
+
+draw-log: func [i] [ either < i log-count [ draw-log-entry i draw-log + i 3 ] [ none ] ]
+
+draw-log-entry: func [i] [
+    op: block-at log i
+    emit-text "<li>"
+    either = op 1 [
+        emit-text "worker " emit-int block-at log + i 1 emit-text " took "
+        emit-kind block-at block-at space block-at log + i 2 0
+        emit-text " Tea from the space"
+    ] [
+        emit-text "token " emit-int block-at log + i 2 emit-text ": router -> "
+        either = block-at log + i 1 0 [ emit-text "stock" ]
+        [ either = block-at log + i 1 1 [ emit-text "cash" ] [ emit-text "sales" ] ]
+    ]
+    emit-text "</li>"
+]
+
+tuple-space-view: [
+    heading [ emit-text "Glon tuple space / dataflow" ]
+    text [ emit-text "Three Glon tasks consume tuples from a shared space; results flow through a router to reducers." ]
+    draw-space
+    emit-text "<canvas id='glon-canvas' width='1000' height='620'></canvas>"
+    either started [ button [ emit-text "Reset" ] "space-reset" ] [ button [ emit-text "Run" ] "run" ]
+    emit-text " "
+    link "Back to demos" "home"
+    subhead [ emit-text "Event log" ]
+    emit-text "<ul class='flow-log'>"
+    draw-log 0
+    emit-text "</ul>"
+]
+
+render-tuple-space: func [] [
+    emit-clear do tuple-space-view
+    vis-clear draw-canvas-topology
+    either started [
+        draw-canvas-dots 0 block-len space
+        draw-canvas-claims 0 block-len space
+        draw-canvas-routes 0 block-len space
+    ] [ none ]
+    vis-finish
+    emit-finish
+]
+]

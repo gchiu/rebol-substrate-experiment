@@ -1,0 +1,21 @@
+;; 06-table.glon -- table: titled columns of N character units, R visible
+;; rows, key K (the column that identifies a row).  Click a row or use the
+;; arrow keys; the label follows the selected row's key.  Columns can be
+;; resized by dragging the header dividers.
+[
+tb/rows: reduce [
+    reduce [ "M00001" "Kwok Alice"  "Lower Hutt"  "Active" ]
+    reduce [ "M00002" "Fong Susan"  "Porirua"     "Active" ]
+    reduce [ "M00003" "Ng Henry"    "Porirua"     "Lapsed" ]
+    reduce [ "M00004" "Fong Helen"  "Wainuiomata" "Honorary" ]
+    reduce [ "M00005" "Ng Helen"    "Wainuiomata" "Active" ]
+    reduce [ "M00006" "Chan Peter"  "Karori"      "Lapsed" ]
+]
+tb/form: layout [
+    heading "Table"
+    members: table [ "ID" 8 "Name" 14 "Village" 12 "Status" 9 ] 5 key 1 rows tb/rows
+    across
+    label "Selected member:"  label 10 "(none)" follow members value
+]
+view tb/form
+]

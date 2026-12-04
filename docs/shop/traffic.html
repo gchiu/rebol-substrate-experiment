@@ -1,0 +1,1392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glon traffic model laboratory</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 1040px; margin: 1.5rem auto; padding: 0 1rem; color: #111; }
+  h1 { font-size: 1.4rem; }
+  .muted { color: #666; font-size: 0.9rem; }
+  #status { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem;
+            background: #f6f6f6; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0.4rem 0.6rem; margin: 0.6rem 0; }
+  #glon-canvas { border: 1px solid #ccc; border-radius: 4px; display: block; background: #fff; }
+  button { font-size: 1rem; padding: 0.4rem 1rem; margin-right: 0.5rem; }
+  select { font-size: 1rem; padding: 0.3rem; }
+</style>
+</head>
+<body>
+  <h1>Glon traffic model laboratory</h1>
+  <p class="muted">25 vehicles on a one-lane ring road (1 km circumference, drawn unrolled),
+     under four deliberately different published car-following models. Every model and every
+     number shown runs in frozen Glon Alpha; this page only schedules ticks, loads a model's
+     source the first time it is selected, paints the canvas, and shows the status Glon emits.
+     See GLON-TRAFFIC-MODELS.md for the model comparison.</p>
+  <p class="muted">Brake disturbance: vehicle 0 is speed-capped for a window near the start of
+     the run, then normal dynamics resume (NaSch instead forces a full stop -- see the model
+     comparison doc for why). Vehicle 0 is drawn in red.</p>
+
+  <div id="status" data-glon-id="1">loading&hellip;</div>
+  <canvas id="glon-canvas" width="1000" height="320"></canvas>
+
+  <p style="margin-top: 0.75rem;">
+    <label for="model">Model</label>
+    <select id="model">
+      <option value="idm" selected>IDM</option>
+      <option value="newell">Newell</option>
+      <option value="ovm">FVDM (OVM)</option>
+      <option value="nasch">NaSch</option>
+    </select>
+    <label for="mode">Scenario</label>
+    <select id="mode">
+      <option value="baseline" selected>Baseline</option>
+      <option value="pacing">Pacing (IDM only)</option>
+    </select>
+    <button id="start">Start</button>
+    <button id="reset">Reset</button>
+    <label for="speed">Speed</label>
+    <select id="speed">
+      <option value="1">1x</option>
+      <option value="2" selected>2x</option>
+      <option value="5">5x</option>
+    </select>
+  </p>
+  <p class="muted">Pacing (IDM only): vehicle 24 (the disturbed vehicle's immediate follower) is
+     speed-capped at 18 m/s from the moment the brake begins -- see GLON-TRAFFIC-MODELS.md for why
+     this does not (and is not claimed to) generalize to the other three models. Switching model
+     or scenario resets the experiment.</p>
+
+  <script type="application/glon">[ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+mk-string: masm 1 [
+    DUP LIT 16 MOD SUB LIT SCRATCH_B !
+    LIT SCRATCH_B @ @ LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 1 ADD LIT 15 ADD LIT 16 DIV LIT 16 MUL LIT GC_KIND_STRING CALL alloc LIT SCRATCH_C !
+    LIT SCRATCH_F @ LIT SCRATCH_C @ !
+    LIT 0 LIT SCRATCH_A !
+  mk-loop:
+    LIT SCRATCH_A @ LIT SCRATCH_F @ LT ZBRANCH mk-done
+    LIT SCRATCH_B @ LIT 2 ADD LIT SCRATCH_A @ ADD @ LIT 16 DIV
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_A @ ADD
+    !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH mk-loop
+  mk-done:
+    LIT SCRATCH_C @ LIT T_STRING ADD ARITY 1 EXIT
+]
+
+
+
+
+
+
+
+
+
+
+do [
+    s/raw-string?: masm 1 [ LIT 16 MOD LIT T_STRING EQ LIT 16 MUL ARITY 1 EXIT ]
+    s/raw-eq: masm 2 [
+        LIT T_STRING SUB LIT SCRATCH_B !
+        LIT T_STRING SUB LIT SCRATCH_A !
+        LIT SCRATCH_A @ @ LIT SCRATCH_C !
+        LIT SCRATCH_C @ LIT SCRATCH_B @ @ EQ ZBRANCH s-eq-no
+      s-eq-loop:
+        LIT SCRATCH_C @ ZBRANCH s-eq-yes
+        LIT SCRATCH_A @ LIT SCRATCH_C @ ADD @
+        LIT SCRATCH_B @ LIT SCRATCH_C @ ADD @
+        EQ ZBRANCH s-eq-no
+        LIT SCRATCH_C @ LIT 1 SUB LIT SCRATCH_C !
+        BRANCH s-eq-loop
+      s-eq-yes:
+        INT 1 ARITY 1 EXIT
+      s-eq-no:
+        INT 0 ARITY 1 EXIT
+    ]
+    str-eq: func [a b] [
+        either s/raw-string? a [
+            either s/raw-string? b [ s/raw-eq a b ] [ raise create-sin 'type 's/= b ]
+        ] [ raise create-sin 'type 's/= a ]
+    ]
+]
+
+
+get: masm 1 [ CALL lookup ARITY 1 EXIT ]
+
+
+
+
+
+lambda: func [spec body] [ func :spec :body ]
+does:   func [body] [ lambda [] body ]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+emit-clear: masm [ LIT 0 LIT SCRATCH_E ! ARITY 0 EXIT ]
+emit-byte: masm 1 [
+    LIT SCRATCH_E @ LIT G1_OUT_DATA ADD !
+    LIT SCRATCH_E @ LIT 1 ADD LIT SCRATCH_E !
+    ARITY 0 EXIT
+]
+emit-finish: masm [ LIT SCRATCH_E @ LIT G1_OUT ! LIT G1_OUT LIT T_BLOCK ADD ARITY 1 EXIT ]
+
+
+
+
+
+
+
+
+
+
+vis-clear: masm [ LIT 0 LIT SCRATCH_D ! ARITY 0 EXIT ]
+vis-byte: masm 1 [
+    LIT SCRATCH_D @ LIT G1_VIS_DATA ADD !
+    LIT SCRATCH_D @ LIT 1 ADD LIT SCRATCH_D !
+    ARITY 0 EXIT
+]
+vis-text: masm 1 [
+    DUP LIT 16 MOD SUB LIT SCRATCH_B !
+    LIT 0 LIT SCRATCH_A !
+    LIT SCRATCH_B @ @ LIT SCRATCH_F !
+  vis-text-loop:
+    LIT SCRATCH_A @ LIT SCRATCH_F @ LT ZBRANCH vis-text-done
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_A @ ADD @ LIT 16 MUL
+    LIT G1_VIS_DATA LIT SCRATCH_D @ ADD
+    !
+    LIT SCRATCH_D @ LIT 1 ADD LIT SCRATCH_D !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH vis-text-loop
+  vis-text-done:
+    ARITY 0 EXIT
+]
+vis-finish: masm [ LIT SCRATCH_D @ LIT G1_VIS ! LIT G1_VIS LIT T_BLOCK ADD ARITY 1 EXIT ]
+vis-int: func [n] [ either < n 0 [ vis-byte 45 vis-digits - 0 n ] [ vis-digits n ] ]
+vis-digits: func [n] [
+    either > n 9 [ vis-digits / n 10 ] [ none ]
+    vis-byte + 48 - n * 10 / n 10
+]
+
+
+
+
+vis-sp:  does [ vis-byte 32 ]
+vis-eol: does [ vis-byte 10 ]
+vis-int-field:  func [n]    [ vis-sp vis-int n ]
+vis-text-field: func [text] [ vis-sp vis-text text ]
+
+vis-box: func [x y w h label] [
+    vis-byte 66
+    vis-int-field x
+    vis-int-field y
+    vis-int-field w
+    vis-int-field h
+    vis-text-field label
+    vis-eol
+]
+vis-line: func [x1 y1 x2 y2] [
+    vis-byte 76
+    vis-int-field x1
+    vis-int-field y1
+    vis-int-field x2
+    vis-int-field y2
+    vis-eol
+]
+vis-dot: func [id x y] [
+    vis-byte 68
+    vis-int-field id
+    vis-int-field x
+    vis-int-field y
+    vis-eol
+]
+vis-move: func [id x1 y1 x2 y2] [
+    vis-byte 77
+    vis-int-field id
+    vis-int-field x1
+    vis-int-field y1
+    vis-int-field x2
+    vis-int-field y2
+    vis-eol
+]
+
+
+block-len: masm 1 [ DUP LIT 16 MOD SUB @ LIT 16 MUL ARITY 1 EXIT ]
+block-at: masm 2 [ LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD @ ARITY 1 EXIT ]
+
+
+
+
+
+select: func [rows key] [ select-at rows 0 block-len rows key ]
+select-at: func [rows i n key] [
+    either < i n [
+        either = block-at block-at rows i 0 key [ block-at rows i ] [ select-at rows + i 1 n key ]
+    ] [ none ]
+]
+
+
+emit-int: func [n] [ either < n 0 [ emit-byte 45 emit-digits - 0 n ] [ emit-digits n ] ]
+emit-digits: func [n] [
+    either > n 9 [ emit-digits / n 10 ] [ none ]
+    emit-byte + 48 - n * 10 / n 10
+]
+
+
+
+
+
+
+emit-text: masm 1 [
+    DUP LIT 16 MOD SUB LIT SCRATCH_B !
+    LIT 0 LIT SCRATCH_A !
+    LIT SCRATCH_B @ @ LIT SCRATCH_F !
+  emit-text-loop:
+    LIT SCRATCH_A @ LIT SCRATCH_F @ LT ZBRANCH emit-text-done
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_A @ ADD @ LIT 16 MUL
+    LIT G1_OUT_DATA LIT SCRATCH_E @ ADD
+    !
+    LIT SCRATCH_E @ LIT 1 ADD LIT SCRATCH_E !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH emit-text-loop
+  emit-text-done:
+    ARITY 0 EXIT
+]
+
+
+
+
+
+
+h1-open:   "<h1>"
+h1-close:  "</h1>"
+h2-open:   "<h2>"
+h2-close:  "</h2>"
+p-open:    "<p>"
+p-close:   "</p>"
+catalog-open:  "<ul class='catalog'>"
+catalog-close: "</ul>"
+basket-list-open:  "<ul class='basket-list'>"
+basket-list-close: "</ul>"
+li-open:   "<li>"
+li-close:  "</li>"
+span-open:  "<span class='item'>"
+span-close: "</span>"
+qty-open:  "<span class='qty'>"
+qty-close: "</span>"
+btn-open:  "<button class='btn' data-glon-route='"
+btn-mid:   "'>"
+btn-close: "</button>"
+event-open: "<button class='btn' data-glon-event='"
+input-open: "<input class='search-input' type='text' placeholder='Search' data-glon-input='"
+value-mid:  "' data-glon-value='"
+panel-open:  "<div class='panel'>"
+panel-close: "</div>"
+search-open:  "<div class='search-row'>"
+search-close: "</div>"
+basket-open:  "<div class='basket'>"
+basket-close: "</div>"
+total-open:  "<p class='total'>"
+total-close: "</p>"
+meta-open:   "<p class='meta'>"
+meta-close:  "</p>"
+tagline-open:  "<p class='tagline'>"
+tagline-close: "</p>"
+nav-open:   "<p class='nav'>"
+nav-close:  "</p>"
+pre-open:   "<pre>"
+pre-close:  "</pre>"
+load-btn-open: "<button class='btn' data-glon-route='"
+load-btn-mid:  "' data-glon-load='"
+
+
+
+
+
+
+
+wrap: func [open close] [
+    func [content] [ emit-text open do content emit-text close ]
+]
+heading: wrap h1-open h1-close
+subhead: wrap h2-open h2-close
+text:    wrap p-open p-close
+tagline: wrap tagline-open tagline-close
+meta:    wrap meta-open meta-close
+pre:     wrap pre-open pre-close
+link:    func [label route] [
+    emit-text nav-open
+    emit-text btn-open emit-text route emit-text btn-mid emit-text label emit-text btn-close
+    emit-text nav-close
+]
+
+
+
+load-link: func [label route path] [
+    emit-text nav-open
+    emit-text load-btn-open emit-text route emit-text load-btn-mid emit-text path emit-text btn-mid
+    emit-text label emit-text btn-close
+    emit-text nav-close
+]
+
+button:  func [content event] [
+    emit-text event-open emit-text event emit-text btn-mid do content emit-text btn-close
+]
+
+value-button: func [content event value] [
+    emit-text event-open emit-text event emit-text value-mid emit-text value emit-text btn-mid
+    do content emit-text btn-close
+]
+
+
+
+input:   func [name] [
+    emit-text input-open emit-text name emit-text btn-mid
+]
+
+
+
+
+
+
+products: func [items] [ emit-text catalog-open each-product items emit-text catalog-close ]
+each-product: func [items] [ emit-product-at items 0 block-len items ]
+emit-product-at: func [items i n] [
+    either < i n [
+        emit-text li-open
+        emit-text span-open emit-text get block-at items i emit-text span-close
+        value-button [ emit-text "Add" ] "add-product" get block-at items i
+        emit-text li-close
+        emit-product-at items + i 1 n
+    ] [ none ]
+] 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+traffic-loaded: 1
+
+
+
+block-set!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
+
+
+v0: 3000      
+headway: 3    
+s0: 200       
+amax: 100     
+K: 200        
+L: 500        
+road: 100000  
+nveh: 25      
+tick0: 200    
+tick1: 215    
+brakespeed: 500  
+mode: 0
+mode-baseline: 0
+mode-pacing: 1
+pace-vehicle: 24
+pace-speed: 1800
+mode-label: func [] [ either = mode mode-pacing [ "PACING" ] [ "BASELINE" ] ]
+
+
+
+frac: func [num den] [ / * num 1000 den ]
+
+square: func [f] [ / * f f 1000 ]
+
+max0: func [x] [ either < x 0 [ 0 ] [ x ] ]
+
+
+
+idm-accel: func [v vl gap] [
+    dv: - v vl
+    
+    ht: + / * v headway 2 / * v dv K
+    ss: + s0 max0 ht
+    
+    rv: frac v v0
+    rv4: square square rv
+    
+    rs: frac ss gap
+    rs2: square rs
+    
+    / - 1000 + rv4 rs2 10
+]
+
+
+
+lead: func [i n] [ either = + i 1 n [ 0 ] [ + i 1 ] ]
+
+
+
+
+
+
+
+
+
+
+
+overlap-fail: func [] [ invoke 0 ]   
+
+gap: func [xs i n] [
+    ln: lead i n
+    d: - block-at xs ln block-at xs i
+    d2: either < d 0 [ + d road ] [ d ]
+    g: - d2 L
+    either < g 0 [ overlap-fail ] [ either = g 0 [ 1 ] [ g ] ]
+]
+
+
+raw-gap: func [xs i n] [
+    ln: lead i n
+    d: - block-at xs ln block-at xs i
+    d2: either < d 0 [ + d road ] [ d ]
+    - d2 L
+]
+
+
+
+accels: func [xs vs as i n] [
+    either < i n [
+        v: block-at vs i
+        vl: block-at vs lead i n
+        g: gap xs i n
+        block-set! as i idm-accel v vl g
+        accels xs vs as + i 1 n
+    ] [ none ]
+]
+
+
+update: func [xs vs as i n] [
+    either < i n [
+        v: block-at vs i
+        vn: max0 + v / block-at as i 10        
+        block-set! vs i vn
+        xn: + block-at xs i / vn 10            
+        block-set! xs i either < xn road [ xn ] [ - xn road ]
+        update xs vs as + i 1 n
+    ] [ none ]
+]
+
+
+
+xs: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+vs: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+as: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+tick: 0
+
+init: func [] [ init-at 0 ]
+init-at: func [i] [
+    either < i nveh [
+        block-set! xs i * / road nveh i
+        block-set! vs i / v0 2
+        init-at + i 1
+    ] [ tick: 0 ]
+]
+
+
+
+disturb: func [t] [
+    either >= t tick0 [
+        either < t tick1 [
+            either > block-at vs 0 brakespeed [ block-set! vs 0 brakespeed ] [ none ]
+        ] [ none ]
+    ] [ none ]
+]
+
+
+step: func [] [
+    accels xs vs as 0 nveh
+    update xs vs as 0 nveh
+    disturb tick
+    tick: + tick 1
+]
+
+
+
+
+
+
+
+step-pacing: func [] [
+    step
+    either >= tick tick0 [
+        either > block-at vs pace-vehicle pace-speed [
+            block-set! vs pace-vehicle pace-speed
+        ] [ none ]
+    ] [ none ]
+    tick
+]
+
+
+min-v: func [] [ minv-at 0 block-at vs 0 ]
+minv-at: func [i m] [
+    either < i nveh [ minv-at + i 1 either < block-at vs i m [ block-at vs i ] [ m ] ] [ m ]
+]
+max-v: func [] [ maxv-at 0 block-at vs 0 ]
+maxv-at: func [i m] [
+    either < i nveh [ maxv-at + i 1 either > block-at vs i m [ block-at vs i ] [ m ] ] [ m ]
+]
+mean-v: func [] [ meansum 0 0 ]
+meansum: func [i acc] [
+    either < i nveh [ meansum + i 1 + acc block-at vs i ] [ / acc nveh ]
+]
+min-gap: func [] [ mingap-at 0 raw-gap xs 0 nveh ]
+mingap-at: func [i m] [
+    either < i nveh [
+        g: raw-gap xs i nveh
+        mingap-at + i 1 either < g m [ g ] [ m ]
+    ] [ m ]
+]
+wave-amplitude: func [] [ - max-v min-v ]
+
+
+
+
+
+started: 0
+
+advance: func [n] [
+    either > n 0 [ step advance - n 1 ] [ none ]
+]
+advance-pacing: func [n] [
+    either > n 0 [ step-pacing advance-pacing - n 1 ] [ none ]
+]
+
+do-traffic-run: func [] [ started: 1 init advance 25 render-current ]
+do-traffic-step: func [] [ advance 25 render-current ]
+do-traffic-reset: func [] [ started: 0 init render-current ]
+
+
+
+
+
+draw-road: func [] [ vis-line 0 300 1000 300 ]
+draw-vehicles: func [i n] [
+    either < i n [
+        vis-dot i / block-at xs i 100 300
+        draw-vehicles + i 1 n
+    ] [ none ]
+]
+
+draw-stats: func [] [
+    emit-text "tick " emit-int tick
+    emit-text "    mean " emit-int mean-v
+    emit-text " cm/s    min " emit-int min-v
+    emit-text " cm/s    min gap " emit-int min-gap
+    emit-text " cm"
+]
+
+traffic-view: [
+    heading [ emit-text "IDM traffic simulator" ]
+    tagline [ emit-text "25 vehicles follow the Intelligent Driver Model on a one-lane ring." ]
+    draw-stats
+    emit-text "<canvas id='glon-canvas' width='1000' height='320'></canvas>"
+    either started [
+        button [ emit-text "Step" ] "traffic-step"
+        emit-text " "
+        button [ emit-text "Reset" ] "traffic-reset"
+    ] [
+        button [ emit-text "Run" ] "traffic-run"
+    ]
+    emit-text " "
+    link "Back to demos" "home"
+]
+
+render-traffic: func [] [
+    emit-clear do traffic-view
+    vis-clear draw-road draw-vehicles 0 nveh
+    vis-finish emit-finish
+]
+
+
+
+
+
+
+events: [
+    ['traffic-start   [do-traffic-start]]
+    ['traffic-resume  [do-traffic-resume]]
+    ['traffic-advance [do-traffic-advance]]
+    ['traffic-reset   [do-traffic-reset]]
+    ['traffic-mode    [do-traffic-mode]]
+]
+
+do-event: [
+    event-row: select events current-event
+    either event-row [ do block-at event-row 1 ] [ none ]
+]
+
+do-traffic-start: func [] [ started: 1 init render-traffic-standalone ]
+do-traffic-resume: func [] [ started: 1 render-traffic-standalone ]
+do-traffic-advance: func [] [
+    either = mode mode-pacing [ advance-pacing 5 ] [ advance 5 ]
+    render-traffic-standalone
+]
+do-traffic-reset: func [] [ started: 0 init render-traffic-standalone ]
+do-traffic-mode: func [] [
+    either str-eq current-value "pacing" [ mode: mode-pacing ] [ mode: mode-baseline ]
+    started: 0 init render-traffic-standalone
+]
+
+
+standalone-view: [
+    emit-text "[" emit-text mode-label emit-text "]  t = " emit-int / tick 10
+    emit-text " s    tick " emit-int tick
+    emit-text "    mean " emit-int mean-v
+    emit-text " cm/s    min " emit-int min-v
+    emit-text " cm/s    gap " emit-int min-gap
+    emit-text " cm    amp " emit-int wave-amplitude
+    emit-text " cm/s    "
+    either >= tick tick0 [
+        either < tick tick1 [ emit-text "BRAKING" ] [ emit-text "free" ]
+    ] [ emit-text "free" ]
+]
+
+render-traffic-standalone: func [] [
+    emit-clear do standalone-view
+    vis-clear draw-road draw-vehicles 0 nveh
+    vis-finish emit-finish
+]
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+current-model: 'idm
+
+do-model-start: func [] [
+    either = current-model 'idm [ started: 1 init render-traffic-standalone ] [
+    either = current-model 'newell [ newell-init newell-render ] [
+    either = current-model 'ovm [ ovm-init ovm-render ] [
+    nasch-init nasch-init-seed 1 nasch-render ]]]
+]
+do-model-resume: func [] [
+    either = current-model 'idm [ started: 1 render-traffic-standalone ] [
+    either = current-model 'newell [ newell-render ] [
+    either = current-model 'ovm [ ovm-render ] [
+    nasch-render ]]]
+]
+
+
+
+do-model-advance: func [] [
+    either = current-model 'idm [ do-traffic-advance ] [
+    either = current-model 'newell [ newell-advance 5 newell-render ] [
+    either = current-model 'ovm [ ovm-advance 5 ovm-render ] [
+    nasch-advance 1 nasch-render ]]]
+]
+do-model-reset: func [] [ do-model-start ]
+do-model-set: func [] [
+    either str-eq current-value "newell" [ current-model: 'newell ] [
+    either str-eq current-value "ovm" [ current-model: 'ovm ] [
+    either str-eq current-value "nasch" [ current-model: 'nasch ] [
+    current-model: 'idm ]]]
+    do-model-start
+]
+
+events: [
+    ['traffic-start   [do-model-start]]
+    ['traffic-resume  [do-model-resume]]
+    ['traffic-advance [do-model-advance]]
+    ['traffic-reset   [do-model-reset]]
+    ['traffic-mode    [do-traffic-mode]]    
+    ['traffic-model   [do-model-set]]
+]
+
+ ]</script>
+  <script type="application/glon" data-model="newell" style="display:none">[
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+newell-loaded: 1
+
+
+
+newell-block-set!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
+
+
+newell-vmax: 3000        
+newell-tau: 10            
+newell-d: 500              
+newell-road: 100000
+newell-nveh: 25
+newell-tick0: 200
+newell-tick1: 215
+newell-brakespeed: 500
+newell-step-cm: 300        
+newell-tau1: + newell-tau 1   
+
+
+
+
+newell-mod: func [a m] [
+    r: - a * / a m m
+    either < r 0 [ + r m ] [ r ]
+]
+
+
+
+
+
+newell-hist: [
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+]
+newell-xs: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+newell-vs: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+newell-xs2: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+newell-vs2: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+newell-tick: 0
+
+newell-lead: func [i n] [ either = + i 1 n [ 0 ] [ + i 1 ] ]
+
+
+newell-hidx: func [i slot] [ + * i newell-tau1 slot ]
+newell-hset: func [i tick pos] [ newell-block-set! newell-hist newell-hidx i newell-mod tick newell-tau1  pos ]
+newell-hget: func [i tick] [ block-at newell-hist newell-hidx i newell-mod tick newell-tau1 ]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+newell-init: func [] [ newell-init-at 0 ]
+newell-init-at: func [i] [
+    either < i newell-nveh [
+        p: * / newell-road newell-nveh i
+        newell-block-set! newell-xs i p
+        newell-block-set! newell-vs i newell-vmax
+        newell-seed-hist-at i 0 p
+        newell-init-at + i 1
+    ] [ newell-tick: 0 ]
+]
+
+
+
+
+
+newell-seed-hist-at: func [i vt p] [
+    either >= vt - 0 newell-tau [
+        seedpos: + p * vt newell-step-cm
+        wrapped: either < seedpos 0 [ + seedpos newell-road ] [ seedpos ]
+        newell-hset i vt wrapped
+        newell-seed-hist-at i - vt 1 p
+    ] [ none ]
+]
+
+
+
+
+
+newell-next: func [i n] [
+    either < i n [
+        own_delayed: newell-hget i - newell-tick newell-tau
+        lead_delayed: newell-hget newell-lead i n - newell-tick newell-tau
+        raw_d: - lead_delayed own_delayed
+        wrapped_d: either < raw_d 0 [ + raw_d newell-road ] [ raw_d ]   
+        follow_target: + own_delayed - wrapped_d newell-d
+        free: + own_delayed / * newell-vmax newell-tau 10
+        want: either < free follow_target [ free ] [ follow_target ]
+        cur: block-at newell-xs i
+        final: either = i 0 [
+            either >= newell-tick newell-tick0 [
+                either < newell-tick newell-tick1 [
+                    brakepos: + cur / newell-brakespeed 10
+                    either < brakepos want [ brakepos ] [ want ]
+                ] [ want ]
+            ] [ want ]
+        ] [ want ]
+        finalwrapped: either < final 0 [ + final newell-road ] [ either >= final newell-road [ - final newell-road ] [ final ] ]
+        raw_delta: - finalwrapped cur   
+        delta: either < raw_delta 0 [ + raw_delta newell-road ] [ raw_delta ]  
+        newell-block-set! newell-vs2 i * delta 10
+        newell-block-set! newell-xs2 i finalwrapped
+        newell-next + i 1 n
+    ] [ none ]
+]
+newell-commit: func [i n] [
+    either < i n [
+        p: block-at newell-xs2 i
+        newell-block-set! newell-xs i p
+        newell-block-set! newell-vs i block-at newell-vs2 i
+        newell-hset i newell-tick p
+        newell-commit + i 1 n
+    ] [ none ]
+]
+
+
+
+
+
+
+newell-step: func [] [
+    newell-tick: + newell-tick 1
+    newell-next 0 newell-nveh
+    newell-commit 0 newell-nveh
+    newell-tick
+]
+
+
+newell-min-v: func [] [ newell-minv-at 0 block-at newell-vs 0 ]
+newell-minv-at: func [i m] [ either < i newell-nveh [ newell-minv-at + i 1 either < block-at newell-vs i m [ block-at newell-vs i ] [ m ] ] [ m ] ]
+newell-max-v: func [] [ newell-maxv-at 0 block-at newell-vs 0 ]
+newell-maxv-at: func [i m] [ either < i newell-nveh [ newell-maxv-at + i 1 either > block-at newell-vs i m [ block-at newell-vs i ] [ m ] ] [ m ] ]
+newell-mean-v: func [] [ newell-meansum 0 0 ]
+newell-meansum: func [i acc] [ either < i newell-nveh [ newell-meansum + i 1 + acc block-at newell-vs i ] [ / acc newell-nveh ] ]
+newell-wave-amplitude: func [] [ - newell-max-v newell-min-v ]
+
+
+
+
+newell-raw-gap: func [i n] [
+    ln: newell-lead i n
+    d: - block-at newell-xs ln block-at newell-xs i
+    d2: either < d 0 [ + d newell-road ] [ d ]
+    - d2 500   
+]
+newell-min-gap: func [] [ newell-mingap-at 0 newell-raw-gap 0 newell-nveh ]
+newell-mingap-at: func [i m] [
+    either < i newell-nveh [
+        g: newell-raw-gap i newell-nveh
+        newell-mingap-at + i 1 either < g m [ g ] [ m ]
+    ] [ m ]
+]
+
+
+newell-advance: func [n] [ either > n 0 [ newell-step newell-advance - n 1 ] [ none ] ]
+
+
+newell-draw-vehicles: func [i n] [
+    either < i n [
+        vis-dot i / block-at newell-xs i 100 300
+        newell-draw-vehicles + i 1 n
+    ] [ none ]
+]
+newell-draw-stats: func [] [
+    emit-text "[NEWELL]  tick " emit-int newell-tick
+    emit-text "    mean " emit-int newell-mean-v
+    emit-text " cm/s    min " emit-int newell-min-v
+    emit-text " cm/s    gap " emit-int newell-min-gap
+    emit-text " cm    "
+    either >= newell-tick newell-tick0 [
+        either < newell-tick newell-tick1 [ emit-text "BRAKING" ] [ emit-text "free" ]
+    ] [ emit-text "free" ]
+]
+newell-view: [ newell-draw-stats ]
+newell-render: func [] [
+    emit-clear do newell-view
+    vis-clear vis-line 0 300 1000 300 newell-draw-vehicles 0 newell-nveh
+    vis-finish emit-finish
+]
+
+]</script>
+  <script type="application/glon" data-model="ovm" style="display:none">[
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ovm-loaded: 1
+
+ovm-block-set!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
+
+
+ovm-vmax: 3000
+ovm-hc: 200          
+ovm-hmax: 4000        
+ovm-L: 500             
+ovm-road: 100000
+ovm-nveh: 25
+ovm-tick0: 200
+ovm-tick1: 215
+ovm-brakespeed: 500
+
+
+
+ovm-a0num: 5   ovm-a0den: 10    
+ovm-lamnum: 5  ovm-lamden: 10   
+
+
+
+
+
+ovm-a0num-unstable: 1   ovm-a0den-unstable: 10   
+
+
+ovm-xs: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+ovm-vs: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+ovm-as: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+ovm-tick: 0
+
+
+ovm-a0n: 5   ovm-a0d: 10
+
+ovm-lead: func [i n] [ either = + i 1 n [ 0 ] [ + i 1 ] ]
+
+
+ovm-V: func [h] [
+    either <= h ovm-hc [ 0 ] [
+        either >= h ovm-hmax [ ovm-vmax ] [
+            / * ovm-vmax - h ovm-hc - ovm-hmax ovm-hc
+        ]
+    ]
+]
+
+
+
+ovm-overlap-fail: func [] [ invoke 0 ]
+ovm-gap: func [xs i n] [
+    ln: ovm-lead i n
+    d: - block-at xs ln block-at xs i
+    d2: either < d 0 [ + d ovm-road ] [ d ]
+    g: - d2 ovm-L
+    either < g 0 [ ovm-overlap-fail ] [ either = g 0 [ 1 ] [ g ] ]
+]
+ovm-raw-gap: func [xs i n] [
+    ln: ovm-lead i n
+    d: - block-at xs ln block-at xs i
+    d2: either < d 0 [ + d ovm-road ] [ d ]
+    - d2 ovm-L
+]
+
+
+
+
+ovm-accel: func [v vl h] [
+    want: ovm-V h
+    term1: / * ovm-a0n - want v ovm-a0d
+    term2: / * ovm-lamnum - vl v ovm-lamden
+    + term1 term2
+]
+ovm-accels: func [i n] [
+    either < i n [
+        v: block-at ovm-vs i
+        vl: block-at ovm-vs ovm-lead i n
+        h: ovm-gap ovm-xs i n
+        ovm-block-set! ovm-as i ovm-accel v vl h
+        ovm-accels + i 1 n
+    ] [ none ]
+]
+ovm-update: func [i n] [
+    either < i n [
+        v: block-at ovm-vs i
+        vn: + v / block-at ovm-as i 10
+        vn2: either < vn 0 [ 0 ] [ vn ]        
+        ovm-block-set! ovm-vs i vn2
+        xn: + block-at ovm-xs i / vn2 10
+        ovm-block-set! ovm-xs i either < xn ovm-road [ xn ] [ - xn ovm-road ]
+        ovm-update + i 1 n
+    ] [ none ]
+]
+
+ovm-disturb: func [t] [
+    either >= t ovm-tick0 [
+        either < t ovm-tick1 [
+            either > block-at ovm-vs 0 ovm-brakespeed [ ovm-block-set! ovm-vs 0 ovm-brakespeed ] [ none ]
+        ] [ none ]
+    ] [ none ]
+]
+
+ovm-step: func [] [
+    ovm-accels 0 ovm-nveh
+    ovm-update 0 ovm-nveh
+    ovm-disturb ovm-tick
+    ovm-tick: + ovm-tick 1
+]
+
+
+
+
+
+
+
+
+ovm-init: func [] [ ovm-init-at 0 ]
+ovm-init-at: func [i] [
+    either < i ovm-nveh [
+        ovm-block-set! ovm-xs i * / ovm-road ovm-nveh i
+        ovm-block-set! ovm-vs i / ovm-vmax 2
+        ovm-init-at + i 1
+    ] [ ovm-tick: 0 ]
+]
+
+ovm-use-moderate: func [] [ ovm-a0n: ovm-a0num  ovm-a0d: ovm-a0den ]
+ovm-use-unstable: func [] [ ovm-a0n: ovm-a0num-unstable  ovm-a0d: ovm-a0den-unstable ]
+
+
+ovm-min-v: func [] [ ovm-minv-at 0 block-at ovm-vs 0 ]
+ovm-minv-at: func [i m] [ either < i ovm-nveh [ ovm-minv-at + i 1 either < block-at ovm-vs i m [ block-at ovm-vs i ] [ m ] ] [ m ] ]
+ovm-max-v: func [] [ ovm-maxv-at 0 block-at ovm-vs 0 ]
+ovm-maxv-at: func [i m] [ either < i ovm-nveh [ ovm-maxv-at + i 1 either > block-at ovm-vs i m [ block-at ovm-vs i ] [ m ] ] [ m ] ]
+ovm-mean-v: func [] [ ovm-meansum 0 0 ]
+ovm-meansum: func [i acc] [ either < i ovm-nveh [ ovm-meansum + i 1 + acc block-at ovm-vs i ] [ / acc ovm-nveh ] ]
+ovm-wave-amplitude: func [] [ - ovm-max-v ovm-min-v ]
+ovm-min-gap: func [] [ ovm-mingap-at 0 ovm-raw-gap ovm-xs 0 ovm-nveh ]
+ovm-mingap-at: func [i m] [
+    either < i ovm-nveh [
+        g: ovm-raw-gap ovm-xs i ovm-nveh
+        ovm-mingap-at + i 1 either < g m [ g ] [ m ]
+    ] [ m ]
+]
+
+
+ovm-advance: func [n] [ either > n 0 [ ovm-step ovm-advance - n 1 ] [ none ] ]
+
+
+ovm-draw-vehicles: func [i n] [
+    either < i n [
+        vis-dot i / block-at ovm-xs i 100 300
+        ovm-draw-vehicles + i 1 n
+    ] [ none ]
+]
+ovm-draw-stats: func [] [
+    emit-text "[FVDM]  tick " emit-int ovm-tick
+    emit-text "    mean " emit-int ovm-mean-v
+    emit-text " cm/s    min " emit-int ovm-min-v
+    emit-text " cm/s    gap " emit-int ovm-min-gap
+    emit-text " cm    "
+    either >= ovm-tick ovm-tick0 [
+        either < ovm-tick ovm-tick1 [ emit-text "BRAKING" ] [ emit-text "free" ]
+    ] [ emit-text "free" ]
+]
+ovm-view: [ ovm-draw-stats ]
+ovm-render: func [] [
+    emit-clear do ovm-view
+    vis-clear vis-line 0 300 1000 300 ovm-draw-vehicles 0 ovm-nveh
+    vis-finish emit-finish
+]
+
+]</script>
+  <script type="application/glon" data-model="nasch" style="display:none">[
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+nasch-loaded: 1
+
+nasch-block-set!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
+
+
+nasch-ncells: 133     
+nasch-cellcm: 750       
+nasch-nveh: 25
+nasch-vmax-canonical: 5   
+                            
+                            
+                            
+nasch-vmax-lowdensity: 3   
+                            
+                            
+                            
+nasch-vmax: 5              
+                             
+                             
+nasch-tick0: 20          
+nasch-tick1: 22           
+
+
+
+
+
+
+
+
+
+nasch-lcg-a: 101
+nasch-lcg-c: 12345
+nasch-lcg-m: 1048576         
+nasch-pslow-num: 3            
+nasch-pslow-den: 10
+nasch-seed: 1                  
+
+
+
+nasch-mod: func [a m] [
+    r: - a * / a m m
+    either < r 0 [ + r m ] [ r ]
+]
+nasch-rand-next: func [seed] [ nasch-mod + * seed nasch-lcg-a nasch-lcg-c nasch-lcg-m ]
+nasch-init-seed: func [s] [ nasch-seed: s ]
+
+
+nasch-draw-slow: func [] [
+    nasch-seed: nasch-rand-next nasch-seed
+    either < nasch-seed / * nasch-lcg-m nasch-pslow-num nasch-pslow-den [ 1 ] [ 0 ]
+]
+
+
+nasch-pos: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+nasch-vel: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+nasch-vel2: [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+nasch-tick: 0
+
+nasch-lead: func [i n] [ either = + i 1 n [ 0 ] [ + i 1 ] ]
+
+
+
+
+nasch-gap: func [i n] [
+    ln: nasch-lead i n
+    d: - block-at nasch-pos ln block-at nasch-pos i
+    d2: either < d 0 [ + d nasch-ncells ] [ d ]
+    - d2 1
+]
+
+
+
+
+
+
+nasch-rule123: func [i n] [
+    either < i n [
+        v: block-at nasch-vel i
+        v1: either < v nasch-vmax [ + v 1 ] [ v ]          
+        g: nasch-gap i n
+        v2: either < v1 g [ v1 ] [ g ]                      
+        v3: either = nasch-draw-slow 1 [ either > v2 0 [ - v2 1 ] [ 0 ] ] [ v2 ]  
+        nasch-block-set! nasch-vel2 i v3
+        nasch-rule123 + i 1 n
+    ] [ none ]
+]
+nasch-rule4: func [i n] [
+    either < i n [
+        v: block-at nasch-vel2 i
+        nasch-block-set! nasch-vel i v
+        p: + block-at nasch-pos i v
+        nasch-block-set! nasch-pos i either >= p nasch-ncells [ - p nasch-ncells ] [ p ]  
+        nasch-rule4 + i 1 n
+    ] [ none ]
+]
+
+
+
+
+
+
+nasch-disturb: func [t] [
+    either >= t nasch-tick0 [
+        either < t nasch-tick1 [ nasch-block-set! nasch-vel 0 0 ] [ none ]
+    ] [ none ]
+]
+
+nasch-step: func [] [
+    nasch-rule123 0 nasch-nveh
+    nasch-rule4 0 nasch-nveh
+    nasch-disturb nasch-tick
+    nasch-tick: + nasch-tick 1
+    nasch-tick
+]
+
+
+
+
+
+
+
+
+
+
+
+
+
+nasch-use-canonical: func [] [ nasch-vmax: nasch-vmax-canonical ]
+nasch-use-lowdensity: func [] [ nasch-vmax: nasch-vmax-lowdensity ]
+nasch-init: func [] [ nasch-init-v-at 0 nasch-vmax ]   
+nasch-init-v-at: func [i v0] [
+    either < i nasch-nveh [
+        nasch-block-set! nasch-pos i / * nasch-ncells i nasch-nveh
+        nasch-block-set! nasch-vel i v0
+        nasch-init-v-at + i 1 v0
+    ] [ nasch-tick: 0 ]
+]
+
+
+
+
+nasch-min-v: func [] [ nasch-minv-at 0 block-at nasch-vel 0 ]
+nasch-minv-at: func [i m] [ either < i nasch-nveh [ nasch-minv-at + i 1 either < block-at nasch-vel i m [ block-at nasch-vel i ] [ m ] ] [ m ] ]
+nasch-max-v: func [] [ nasch-maxv-at 0 block-at nasch-vel 0 ]
+nasch-maxv-at: func [i m] [ either < i nasch-nveh [ nasch-maxv-at + i 1 either > block-at nasch-vel i m [ block-at nasch-vel i ] [ m ] ] [ m ] ]
+nasch-mean-v-cells100: func [] [ nasch-meansum 0 0 ]   
+nasch-meansum: func [i acc] [ either < i nasch-nveh [ nasch-meansum + i 1 + acc * 100 block-at nasch-vel i ] [ / acc nasch-nveh ] ]
+nasch-wave-amplitude: func [] [ - nasch-max-v nasch-min-v ]
+nasch-min-gap: func [] [ nasch-mingap-at 0 nasch-gap 0 nasch-nveh ]
+nasch-mingap-at: func [i m] [
+    either < i nasch-nveh [
+        g: nasch-gap i nasch-nveh
+        nasch-mingap-at + i 1 either < g m [ g ] [ m ]
+    ] [ m ]
+]
+
+
+nasch-advance: func [n] [ either > n 0 [ nasch-step nasch-advance - n 1 ] [ none ] ]
+
+
+nasch-draw-vehicles: func [i n] [
+    either < i n [
+        vis-dot i / * block-at nasch-pos i nasch-cellcm 100 300
+        nasch-draw-vehicles + i 1 n
+    ] [ none ]
+]
+nasch-draw-stats: func [] [
+    emit-text "[NASCH]  tick " emit-int nasch-tick
+    emit-text "    mean(x100) " emit-int nasch-mean-v-cells100
+    emit-text " cells/tick    min " emit-int nasch-min-v
+    emit-text " cells/tick    gap " emit-int nasch-min-gap
+    emit-text " cells    seed " emit-int nasch-seed
+    emit-text "    "
+    either >= nasch-tick nasch-tick0 [
+        either < nasch-tick nasch-tick1 [ emit-text "BRAKING" ] [ emit-text "free" ]
+    ] [ emit-text "free" ]
+]
+nasch-view: [ nasch-draw-stats ]
+nasch-render: func [] [
+    emit-clear do nasch-view
+    vis-clear vis-line 0 300 1000 300 nasch-draw-vehicles 0 nasch-nveh
+    vis-finish emit-finish
+]
+
+]</script>
+  <script src="traffic-host.js"></script>
+</body>
+</html>

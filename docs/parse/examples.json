@@ -1,0 +1,144 @@
+{
+  "examples": [
+    {
+      "id": "literal",
+      "name": "Literal",
+      "input": "hello",
+      "definitions": "",
+      "rule": "[ \"hello\" end ]",
+      "all": false,
+      "case": false,
+      "note": "Literal string plus end."
+    },
+    {
+      "id": "failure",
+      "name": "Failure",
+      "input": "x",
+      "definitions": "",
+      "rule": "[ \"hello\" end ]",
+      "all": false,
+      "case": false,
+      "note": "A literal that does not match returns false."
+    },
+    {
+      "id": "sequence-alternative",
+      "name": "Sequence and alternatives",
+      "input": "a b",
+      "definitions": "",
+      "rule": "[ \"a\" \"b\" end ]",
+      "all": false,
+      "case": false,
+      "note": "A sequence; default parsing skips intervening whitespace."
+    },
+    {
+      "id": "alternatives",
+      "name": "Alternatives",
+      "input": "b",
+      "definitions": "",
+      "rule": "[ \"a\" | \"b\" end ]",
+      "all": false,
+      "case": false,
+      "note": "Alternatives are ordered; the first successful branch wins."
+    },
+    {
+      "id": "nested",
+      "name": "Nested rules",
+      "input": "ac",
+      "definitions": "",
+      "rule": "[ [ \"a\" | \"b\" ] \"c\" end ]",
+      "all": false,
+      "case": false,
+      "note": "A nested block is a rule sequence with its own alternatives."
+    },
+    {
+      "id": "repetition",
+      "name": "Repetition",
+      "input": "aaab",
+      "definitions": "",
+      "rule": "[ some \"a\" \"b\" end ]",
+      "all": false,
+      "case": false,
+      "note": "some means one or more; any/opt are also supported."
+    },
+    {
+      "id": "numeric",
+      "name": "Numeric repetition",
+      "input": "aaa",
+      "definitions": "",
+      "rule": "[ 1 3 \"a\" end ]",
+      "all": false,
+      "case": false,
+      "note": "A number before a rule means exact count; two numbers mean min and max."
+    },
+    {
+      "id": "recursive",
+      "name": "Recursive named rules",
+      "input": "(x)",
+      "definitions": "parens: [ \"(\" parens \")\" | \"x\" ]",
+      "rule": "[ parens end ]",
+      "all": false,
+      "case": false,
+      "note": "Named recursive rule."
+    },
+    {
+      "id": "navigation",
+      "name": "skip / to / thru / end",
+      "input": "abc",
+      "definitions": "",
+      "rule": "[ thru \"b\" \"c\" end ]",
+      "all": false,
+      "case": false,
+      "note": "thru searches and consumes its target; to leaves it unconsumed."
+    },
+    {
+      "id": "skip",
+      "name": "skip",
+      "input": "ab",
+      "definitions": "",
+      "rule": "[ skip \"b\" end ]",
+      "all": false,
+      "case": false,
+      "note": "skip consumes one byte."
+    },
+    {
+      "id": "to",
+      "name": "to target",
+      "input": "abc",
+      "definitions": "",
+      "rule": "[ to \"b\" \"b\" \"c\" end ]",
+      "all": false,
+      "case": false,
+      "note": "to seeks to b without consuming it; the following literal consumes it."
+    },
+    {
+      "id": "charset",
+      "name": "Character set",
+      "input": "12345",
+      "definitions": "",
+      "rule": "[ some charset \"0-9\" end ]",
+      "all": false,
+      "case": false,
+      "note": "A charset string uses byte ranges; matching is case-sensitive."
+    },
+    {
+      "id": "copy",
+      "name": "copy capture",
+      "input": "abc",
+      "definitions": "",
+      "rule": "[ copy captured \"a\" \"bc\" end ]",
+      "all": false,
+      "case": false,
+      "note": "copy captures the source slice matched by its rule."
+    },
+    {
+      "id": "none-end",
+      "name": "none and end",
+      "input": "",
+      "definitions": "",
+      "rule": "[ none end ]",
+      "all": false,
+      "case": false,
+      "note": "none succeeds without consuming; end matches end-of-input."
+    }
+  ]
+}

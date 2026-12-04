@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glon View Tutorial</title>
+<meta name="description" content="How to build desktop GUIs with Glon View and its declarative Intent dialect: a worked example for every widget.">
+<style>
+:root { --bg:#f7f8fa; --fg:#1d2330; --muted:#5b6475; --line:#d8dce4; --code:#eef1f5; --accent:#2f62c8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#13171e; --fg:#e3e7ee; --muted:#9aa4b4; --line:#2c3442; --code:#1c222c; --accent:#7aa2f0; } }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:880px; margin:0 auto; padding:32px max(16px, env(safe-area-inset-left)) 64px; }
+h1,h2,h3 { line-height:1.25; }
+h2 { margin-top:2.4em; padding-top:.6em; border-top:1px solid var(--line); }
+a { color:var(--accent); }
+code { font:0.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:var(--code); padding:.1em .3em; border-radius:4px; }
+pre { background:var(--code); padding:12px 14px; border-radius:6px; overflow-x:auto; }
+pre code { background:none; padding:0; }
+img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:6px; display:block; margin:12px 0; }
+table { border-collapse:collapse; width:100%; display:block; overflow-x:auto; font-size:.93em; }
+th,td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+th { background:var(--code); }
+.back { font-size:.9em; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="../">Glon</a> / View tutorial</p>
+<h1 id="glon-view-tutorial-building-a-gui-with-intent">Glon View tutorial: building a GUI with Intent</h1>
+<p>This tutorial shows how to write desktop GUI applications with the <strong>existing</strong>
+Glon View, using <strong>Intent</strong>, its declarative dialect. Every widget has a small,
+complete example program in <code>examples/</code>. Each program was run with the real
+View launcher, and the screenshot beside it is its first frame
+(<code>run-examples.sh</code> regenerates them).</p>
+<p>It describes Glon View as it is today on the <code>ci/glon-core-ci-3</code> branch
+(commit <code>f2916791</code>): Linux, SDL2 + Cairo + Pango. Windows and macOS builds are
+planned but not yet available.</p>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-how-it-fits-together">How it fits together</a></li>
+<li><a href="#2-running-an-example">Running an example</a></li>
+<li><a href="#3-the-shape-of-a-program">The shape of a program</a></li>
+<li><a href="#4-layout">Layout</a></li>
+<li><a href="#5-text-and-labels">Text and labels</a></li>
+<li><a href="#6-text-input">Text input: field, password, read-only, area</a></li>
+<li><a href="#7-buttons">Buttons</a></li>
+<li><a href="#8-check-and-choice">Check and choice</a></li>
+<li><a href="#9-drop-down-and-list">Drop-down and list</a></li>
+<li><a href="#10-table">Table</a></li>
+<li><a href="#11-tabs">Tabs</a></li>
+<li><a href="#12-images-icons-styles-and-themes">Images, icons, styles and themes</a></li>
+<li><a href="#13-forms-and-validation">Forms and validation</a></li>
+<li><a href="#14-custom-drawing-box-and-vid">Custom drawing: box and vid</a></li>
+<li><a href="#15-more-windows">More windows</a></li>
+<li><a href="#16-hosted-components">Hosted components</a></li>
+<li><a href="#17-reference">Reference: events, face/ and form/ words</a></li>
+<li><a href="#18-rules-and-known-limits">Rules the dialect enforces, and known limits</a></li>
+</ol>
+<hr />
+<h2 id="1-how-it-fits-together">1. How it fits together</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it is</th>
+<th>You write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>View</strong> (C)</td>
+<td>the retained scene: nodes, layout boxes, drawing, hit testing, windows</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td><strong>VID</strong> (Glon)</td>
+<td>machine widget constructors: <code>vid/field</code>, <code>vid/checkbox</code>, …</td>
+<td>rarely (the <code>vid</code> escape)</td>
+</tr>
+<tr>
+<td><strong>Intent</strong> (Glon)</td>
+<td>the human-readable dialect: <code>layout [ label "Name:" name: field 20 ]</code></td>
+<td><strong>this</strong></td>
+</tr>
+</tbody>
+</table>
+<p>An Intent layout is a block of <strong>data</strong>. Words like <code>field</code>, <code>across</code> and
+<code>on-click</code> are read by Intent, not evaluated, so they need no definitions.
+Behaviour lives in ordinary Glon functions that the layout names.</p>
+<h2 id="2-running-an-example">2. Running an example</h2>
+<p>Get the source (View is on the <code>ci/glon-core-ci-3</code> branch, not <code>main</code>). You need a
+C compiler, make, pkg-config and the SDL2, Cairo, Pango and libjpeg development
+packages (on Debian/Ubuntu: <code>libsdl2-dev libcairo2-dev libpango1.0-dev
+libjpeg-dev</code>).</p>
+<pre><code class="language-sh">git clone https://github.com/gchiu/rebol-substrate-experiment.git
+cd rebol-substrate-experiment
+git checkout ci/glon-core-ci-3
+cd view
+make build/glon_demo_1m                      # once
+./build/glon_demo_1m --root .. --vocab-vid --app /path/to/examples/06-table.glon
+</code></pre>
+<ul>
+<li><code>--vocab-vid</code> loads the Intent stack (VID, Intent, the list and string libraries).</li>
+<li><code>--width W --height H</code> sets the window size.</li>
+<li><code>--windows</code> loads the optional window words (section 15).</li>
+<li><code>--screenshot file.png</code> renders the first frame to a PNG instead of opening a window. Combine it with <code>SDL_VIDEODRIVER=dummy</code> to run with no display at all. That is how this tutorial's screenshots were made: <code>GLON_REPO=&lt;checkout&gt; bash run-examples.sh</code>.</li>
+<li>Use <code>glon_demo_4m</code> (a 4M-cell memory profile) for big applications.</li>
+<li>Image and icon paths in a layout are relative to <code>--root</code> (the repository root).</li>
+</ul>
+<h2 id="3-the-shape-of-a-program">3. The shape of a program</h2>
+<p><a href="examples/01-hello.glon"><code>examples/01-hello.glon</code></a></p>
+<pre><code class="language-glon">[
+hello/greet: func [self event] [
+    face/set-text form/field form/current 'status &quot;Hello from Glon!&quot;
+]
+
+hello/form: layout [
+    heading &quot;Hello, Glon View&quot;
+    text &quot;Intent describes the window; Glon decides what it does.&quot;
+    across
+    button &quot;Say hello&quot; on-click hello/greet
+    status: label 30 &quot;Press the button.&quot;
+]
+view hello/form
+]
+</code></pre>
+<p><img loading="lazy" alt="01-hello" src="shots/01-hello.png" /></p>
+<ul>
+<li><code>layout [ ... ]</code> makes a layout. <code>view</code> shows it in the main window.</li>
+<li><code>status:</code> <strong>names</strong> a widget. Handlers find it with <code>form/field form/current 'status</code>, which gives a <em>face handle</em>.</li>
+<li>A <strong>handler</strong> is a function of <code>self event</code>: <code>self</code> is the widget's handle and <code>event</code> the event record. <code>on-click hello/greet</code> names it. It is looked up when the event arrives, so it may be defined later or redefined.</li>
+<li>Prefixed names such as <code>hello/greet</code> are a convention that keeps an application's globals apart.</li>
+</ul>
+<h2 id="4-layout">4. Layout</h2>
+<p><a href="examples/02-layout.glon"><code>examples/02-layout.glon</code></a></p>
+<pre><code class="language-glon">lay/form: layout [
+    margin 16
+    space 8
+    heading &quot;Layout&quot;
+    text &quot;Widgets go down the window; 'across' starts a row, 'return' ends it.&quot;
+    rows: panel [
+        across
+        label 10 &quot;Name:&quot; right     name: field 24
+        return
+        label 10 &quot;Village:&quot; right  village: field 16
+        return
+        label 10 &quot;Phone:&quot; right    phone: field 12 fixed
+        return
+        compact: panel [ margin 4  space 2   label 12 &quot;Compact&quot; center  button 10 &quot;One&quot;  button 10 &quot;Two&quot; ]
+        roomy:   panel [ margin 14 space 12  label 12 &quot;Roomy&quot; center    button 10 &quot;One&quot;  button 10 &quot;Two&quot; ]
+        return
+        button &quot;OK&quot;
+        pad 24
+        button 14 &quot;Wide button&quot;
+    ]
+    notes: area 40 3 &quot;This area takes the window's spare height.&quot; fill-height
+]
+</code></pre>
+<p><img loading="lazy" alt="02-layout" src="shots/02-layout.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>down</code> (default) / <code>across</code></td>
+<td>place the next widgets in a column / a row</td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td>start a new row (across) or column (down)</td>
+</tr>
+<tr>
+<td><code>margin N</code></td>
+<td>inner margin of the window or panel, in pixels</td>
+</tr>
+<tr>
+<td><code>space N</code></td>
+<td>gap between widgets (default 8)</td>
+</tr>
+<tr>
+<td><code>pad N</code></td>
+<td>extra gap before the next widget</td>
+</tr>
+<tr>
+<td><code>panel [ ... ]</code></td>
+<td>a nested container with its own cursor, margin and spacing</td>
+</tr>
+<tr>
+<td><code>left</code> <code>center</code> <code>right</code>, <code>top</code> <code>middle</code> <code>bottom</code></td>
+<td>alignment of the widget just added</td>
+</tr>
+<tr>
+<td><code>stretch</code> / <code>fixed</code></td>
+<td>let the widget grow with the window / keep its size</td>
+</tr>
+<tr>
+<td><code>fill-height</code></td>
+<td>take the spare height (only in a <strong>down</strong> run)</td>
+</tr>
+<tr>
+<td><code>hidden</code>, <code>disabled</code></td>
+<td>start hidden / greyed out (section 13)</td>
+</tr>
+</tbody>
+</table>
+<p>Sizes are in <strong>character units</strong> (<code>field 24</code> holds about 24 characters). Fields
+are flexible by default; labels and buttons are fixed.</p>
+<h2 id="5-text-and-labels">5. Text and labels</h2>
+<p><code>heading "…"</code> is a title. <code>label N "…"</code> is a fixed-width text in a field-high row,
+which lines up with fields beside it. <code>text "…"</code> is text with no width argument.
+Text does <strong>not</strong> wrap: keep lines short or split them. Styles (section 12) give
+larger, bold or monospace text.</p>
+<h2 id="6-text-input">6. Text input</h2>
+<p><a href="examples/03-text-input.glon"><code>examples/03-text-input.glon</code></a></p>
+<pre><code class="language-glon">txt/changed: func [self event] [ txt/say s/+ &quot;Typing: &quot; face/value self ]
+txt/entered: func [self event] [ txt/say s/+ &quot;Enter pressed in: &quot; face/name self ]
+
+txt/form: layout [
+    heading &quot;Text input&quot;
+    across
+    label 10 &quot;Name&quot;      name: field 24 &quot;Ann Lee&quot; on-change txt/changed on-enter txt/entered
+    return
+    label 10 &quot;Email&quot;     email: field 24 on-focus txt/focused on-blur txt/left
+    return
+    label 10 &quot;Password&quot;  pin: field 24 password
+    return
+    label 10 &quot;Member ID&quot; id: field 12 &quot;M00042&quot; read-only
+    return
+    label 10 &quot;Notes&quot;     notes: area 24 4 &quot;Enter starts a new line here.&quot;
+    return
+    status: label 40 &quot;Type in a field.&quot;
+]
+</code></pre>
+<p><img loading="lazy" alt="03-text-input" src="shots/03-text-input.png" /></p>
+<ul>
+<li><code>field N "default"</code> is single-line text. <code>face/value</code> reads it and <code>face/set-value</code> / <code>face/set-text</code> change it.</li>
+<li><code>password</code> shows bullets and refuses copying. <code>read-only</code> allows caret, selection and copy, but no edits.</li>
+<li><code>area COLS ROWS "text"</code> is multi-line: Enter adds a line, and Up/Down move by line.</li>
+<li><strong>Keys:</strong></li>
+<li>arrows, Home and End move the caret;</li>
+<li>Shift+arrows select;</li>
+<li>Ctrl+A, C, X and V select all, copy, cut and paste;</li>
+<li>Tab and Shift+Tab move between widgets.</li>
+<li><strong>Events:</strong> <code>on-change</code> (every edit), <code>on-enter</code> (Enter in a field), <code>on-focus</code>, <code>on-blur</code>.</li>
+</ul>
+<h2 id="7-buttons">7. Buttons</h2>
+<p><code>button "Caption" on-click HANDLER</code>. An optional width comes first: <code>button 14 "Wide"</code>.
+<code>button "Save" icon "view/images/save.png"</code> adds an icon, and <code>disabled</code> greys it out.
+A block can stand in for a named handler: <code>button "Clear" [ form/clear form/current ]</code>,
+where the block is the body of <code>func [self event]</code>. Coloured and rounded buttons are
+<strong>styles</strong> (section 12).</p>
+<h2 id="8-check-and-choice">8. Check and choice</h2>
+<p><a href="examples/04-check-choice.glon"><code>examples/04-check-choice.glon</code></a></p>
+<pre><code class="language-glon">cc/form: layout [
+    heading &quot;Checks and choices&quot;
+    across
+    news: check &quot;Send me the newsletter&quot;
+    label &quot;value:&quot;  label 4 &quot;0&quot; follow news value
+    return
+    label 12 &quot;Member kind&quot;  kind: choice [ &quot;Individual&quot; &quot;I&quot;  &quot;Household&quot; &quot;H&quot;  &quot;Business&quot; &quot;B&quot; ]
+    return
+    label 12 &quot;Selected&quot;     label 14 &quot;&quot; follow kind text
+    label &quot;code:&quot;           label 4 &quot;&quot; follow kind value
+    return
+    check &quot;Disabled check&quot; disabled
+]
+</code></pre>
+<p><img loading="lazy" alt="04-check-choice" src="shots/04-check-choice.png" /></p>
+<ul>
+<li><code>check "Label"</code>: its value is 1 or 0 (Space toggles it).</li>
+<li><code>choice [ "Label" "VALUE" … ]</code>: one of several, shown as radio buttons. <code>face/value</code> is the VALUE, <code>face/text</code> the label and <code>face/index</code> its position (1-based, 0 = none).</li>
+<li><code>follow SOURCE value|text</code>: this label always shows the source widget's value or text, with no handler needed.</li>
+</ul>
+<h2 id="9-drop-down-and-list">9. Drop-down and list</h2>
+<p><a href="examples/05-dropdown-list.glon"><code>examples/05-dropdown-list.glon</code></a></p>
+<pre><code class="language-glon">dl/villages: reduce [
+    reduce [ &quot;APW&quot; &quot;Apia&quot; ]  reduce [ &quot;SLL&quot; &quot;Salelologa&quot; ]
+    reduce [ &quot;FGI&quot; &quot;Faleolo&quot; ]  reduce [ &quot;ASU&quot; &quot;Asau&quot; ]
+]
+dl/changed: func [self event] [
+    face/set-rows form/field form/current 'members dl/find face/value self 0
+]
+dl/form: layout [
+    heading &quot;Drop-down and list&quot;
+    across
+    label 9 &quot;Village&quot;  village: drop-down 20 6 key 1 display 2 rows dl/villages on-change dl/changed
+    return
+    label 9 &quot;Code&quot;     label 8 &quot;&quot; follow village value
+    return
+    label 9 &quot;Members&quot;  members: list 24 4 display 2
+]
+</code></pre>
+<p><img loading="lazy" alt="05-dropdown-list" src="shots/05-dropdown-list.png" /></p>
+<ul>
+<li>Rows are a block of blocks: <code>[ [ "APW" "Apia" ] … ]</code>.</li>
+<li><code>drop-down WIDTH VISIBLE-ROWS key K display D rows R</code>:</li>
+<li>column K is the stored <strong>value</strong> and column D the label shown;</li>
+<li>Space or Enter opens it, Up/Down/Home/End move, Escape closes.</li>
+<li><code>list WIDTH ROWS display D</code> is a one-column scrolling list.</li>
+<li><code>face/set-rows h rows</code> replaces the rows, <code>face/add-rows</code> appends and <code>face/row-count</code> counts.</li>
+<li>Both start empty here: pick a village and the members list fills.</li>
+</ul>
+<h2 id="10-table">10. Table</h2>
+<p><a href="examples/06-table.glon"><code>examples/06-table.glon</code></a></p>
+<pre><code class="language-glon">tb/rows: reduce [
+    reduce [ &quot;M00001&quot; &quot;Kwok Alice&quot;  &quot;Lower Hutt&quot;  &quot;Active&quot; ]
+    reduce [ &quot;M00002&quot; &quot;Fong Susan&quot;  &quot;Porirua&quot;     &quot;Active&quot; ]
+    ...
+]
+tb/form: layout [
+    heading &quot;Table&quot;
+    members: table [ &quot;ID&quot; 8 &quot;Name&quot; 14 &quot;Village&quot; 12 &quot;Status&quot; 9 ] 5 key 1 rows tb/rows
+    across
+    label &quot;Selected member:&quot;  label 10 &quot;(none)&quot; follow members value
+]
+</code></pre>
+<p><img loading="lazy" alt="06-table" src="shots/06-table.png" /></p>
+<ul>
+<li><code>table [ "Title" WIDTH … ] VISIBLE-ROWS key K rows R</code>: a virtualised table (it handles many rows).</li>
+<li><strong>Selection</strong> (by click, or Up/Down/Page Up/Page Down/Home/End) fires <code>on-change</code>.</li>
+<li><strong>Values:</strong></li>
+<li><code>face/index</code> is the selected position;</li>
+<li><code>face/value</code> is the selected row's key (column K); <code>face/set-value</code> selects by key and <code>face/set-index</code> by position;</li>
+<li>a table without <code>key</code> has an index but no value.</li>
+<li><strong>Columns</strong> resize when you drag the header dividers.</li>
+<li>Sorting and filtering are done by the application: rebuild the rows and call <code>face/set-rows</code>.</li>
+</ul>
+<h2 id="11-tabs">11. Tabs</h2>
+<p><a href="examples/07-tabs.glon"><code>examples/07-tabs.glon</code></a></p>
+<pre><code class="language-glon">tab/form: layout [
+    heading &quot;Tabs&quot;
+    pages: tabs [
+        &quot;Member&quot;  [ across  label 8 &quot;Name&quot; name: field 24 &quot;Ann Lee&quot;  return  label 8 &quot;&quot; agree: check &quot;I agree to the rules&quot; ]
+        &quot;Address&quot; [ across  label 8 &quot;Street&quot; street: field 24  return  label 8 &quot;Town&quot; town: field 16 ]
+        &quot;Notes&quot;   [ notes: area 30 4 &quot;Anything else?&quot; ]
+    ] stretch
+]
+</code></pre>
+<p><img loading="lazy" alt="07-tabs" src="shots/07-tabs.png" /></p>
+<p>Each page is a layout of its own. Values survive switching, and a hidden page is
+out of the Tab order. Click a tab, or focus the strip and use Left/Right.</p>
+<h2 id="12-images-icons-styles-and-themes">12. Images, icons, styles and themes</h2>
+<p><a href="examples/08-buttons-styles.glon"><code>examples/08-buttons-styles.glon</code></a></p>
+<pre><code class="language-glon">st/form: layout [
+    theme light
+    style big  button look [ font 18 height 44 ]
+    style pill button look [ radius 15 ]
+    style go   button look [ background 30 120 60 color 255 255 255 radius 6 border-width 0 ]
+    style stop button look [ background 180 40 40 color 255 255 255 radius 6 border-width 0 ]
+    style lead label  look [ font 20 bold ]
+    style code label  look [ monospace ]
+    lead &quot;Buttons and styles&quot;
+    across
+    button &quot;Plain&quot;  big &quot;Big&quot;  pill &quot;Rounded&quot;  go &quot;Save&quot;  stop &quot;Delete&quot;
+    return
+    button &quot;Open&quot; icon &quot;view/images/open.png&quot;   button &quot;Save&quot; icon &quot;view/images/save.png&quot;
+    button &quot;Disabled&quot; disabled   code &quot;mono 0123&quot;
+    return
+    image &quot;view/images/landscape.jpg&quot; 220 120
+    ...
+]
+</code></pre>
+<p><img loading="lazy" alt="08-buttons-styles" src="shots/08-buttons-styles.png" /></p>
+<ul>
+<li><strong>Styles:</strong> <code>style NAME BASE look [ facets ]</code> defines a new widget word. The facets are:</li>
+<li><code>font N</code>, <code>bold</code>, <code>monospace</code>, <code>height N</code>, <code>radius N</code>;</li>
+<li><code>background R G B</code>, <code>color R G B</code>, <code>border-width N</code>.</li>
+<li><strong>Themes:</strong></li>
+<li><code>theme light</code> or <code>theme dark</code> (the default) colours a layout or a <code>form [ ... ]</code>;</li>
+<li>it must be the layout's <strong>first</strong> item;</li>
+<li>styles that set no colour follow the theme.</li>
+<li><strong>Images:</strong></li>
+<li><code>image "file" W H</code> shows a PNG or JPEG scaled into W×H, keeping its aspect ratio;</li>
+<li>a missing file shows a placeholder saying why;</li>
+<li><code>icon "file"</code> puts a picture on a button.</li>
+</ul>
+<h2 id="13-forms-and-validation">13. Forms and validation</h2>
+<p><a href="examples/09-forms.glon"><code>examples/09-forms.glon</code></a></p>
+<pre><code class="language-glon">fm/named?:  func [self v] [ either &gt; s/length v 0 [ none ] [ &quot;Please enter a name.&quot; ] ]
+fm/agreed?: func [self v] [ either = v 1 [ none ] [ &quot;Please accept the rules.&quot; ] ]
+fm/save: func [self event] [
+    r: form/validate form/current
+    either form/valid? r [ fm/saved: form/collect form/current  fm/say &quot;Saved.&quot; ] [ fm/say form/first-message r ]
+]
+fm/postal: func [self event] [
+    on: face/value self
+    face/set-visible form/field form/current 'po-label on
+    face/set-visible form/field form/current 'po-box on
+]
+fm/form: layout [
+    heading &quot;A validated form&quot;
+    across
+    label 10 &quot;Name&quot;   name: field 24 validate fm/named?
+    return
+    label 10 &quot;&quot;       postal?: check &quot;Postal address&quot; on-change fm/postal
+    return
+    po-label: label 10 &quot;PO Box&quot; hidden   po-box: field 10 hidden
+    return
+    label 10 &quot;&quot;       agree: check &quot;I accept the rules&quot; validate fm/agreed?
+    return
+    button &quot;Save&quot; on-click fm/save   button &quot;Load&quot; on-click fm/load   button &quot;Clear&quot; on-click fm/clear
+    return
+    status: label 40 &quot;Fill in the form and press Save.&quot;
+]
+</code></pre>
+<p><img loading="lazy" alt="09-forms" src="shots/09-forms.png" /></p>
+<ul>
+<li><strong>Validators:</strong> <code>validate FN</code> names a function of <code>self value</code> that answers <code>none</code> (valid) or a message string.</li>
+<li><strong>Checking the form:</strong> <code>form/validate form</code> runs every validator. <code>form/valid? r</code> and <code>form/first-message r</code> read the result.</li>
+<li><strong>Moving data in and out:</strong> <code>form/collect</code> gives all named values as a record, <code>form/load form record</code> puts them back and <code>form/clear</code> empties the form.</li>
+<li><strong>Nesting:</strong> <code>name: form [ ... ]</code> nests a sub-form whose data is collected under that name; <code>form/sub</code> gives its handle.</li>
+<li><strong>Visibility:</strong> <code>hidden</code> widgets keep their place (the gap in the screenshot) until <code>face/set-visible h 1</code>. <code>face/set-enabled h 0|1</code> greys a widget out or enables it.</li>
+</ul>
+<h2 id="14-custom-drawing-box-and-vid">14. Custom drawing: box and vid</h2>
+<p><a href="examples/10-drawing.glon"><code>examples/10-drawing.glon</code></a></p>
+<pre><code class="language-glon">dr/form: layout [
+    heading &quot;Custom drawing&quot;
+    across
+    chart: box 260 120 [
+        view/draw-rect node 0 0 w h 245 247 250 255
+        view/draw-rect node 20 70 40 40 64 125 230 255
+        view/draw-rect node 80 40 40 70 30 150 90 255
+        view/draw-text node 20 4 13 40 40 40 255 &quot;Members per village&quot;
+    ]
+    return
+    opt: vid 200 24 [ vid/checkbox theme parent x y &quot;A machine VID checkbox&quot; 0 ]
+]
+</code></pre>
+<p><img loading="lazy" alt="10-drawing" src="shots/10-drawing.png" /></p>
+<ul>
+<li><code>box W H [ code ]</code>: <code>code</code> is the body of <code>func [node w h]</code> and draws with View commands, clipped to the box. It runs again when the box is resized.</li>
+<li><code>view/draw-rect node x y w h r g b a</code></li>
+<li><code>view/draw-text node x y size r g b a "text"</code></li>
+<li><code>vid W H [ code ]</code> places a machine VID widget directly. <code>code</code> is the body of <code>func [theme parent x y w h]</code> and answers the widget's state block.</li>
+</ul>
+<h2 id="15-more-windows">15. More windows</h2>
+<p><a href="examples/11-windows.glon"><code>examples/11-windows.glon</code></a> (run with <code>--windows</code>)</p>
+<pre><code class="language-glon">win/detail: [
+    heading &quot;Member details&quot;
+    across
+    label 8 &quot;Name&quot;  field 24 &quot;Kwok Alice&quot;
+    return
+    label 8 &quot;Town&quot;  field 16 &quot;Lower Hutt&quot;
+]
+win/open: func [self event] [
+    intent/open-window-at win/detail 420 160 &quot;Member&quot;
+    face/set-text form/field intent/primary 'status &quot;Opened a window.&quot;
+]
+</code></pre>
+<p><img loading="lazy" alt="11-windows" src="shots/11-windows.png" /></p>
+<ul>
+<li><code>intent/open-window spec</code> or <code>intent/open-window-at spec W H "Title"</code> shows a layout in a new native window. There can be up to 15 extra windows.</li>
+<li><code>intent/primary</code> is the main window's instance and <code>intent/current</code> the one an event came from.</li>
+<li>The window words live in an optional library loaded by <code>--windows</code>.</li>
+<li>The screenshot shows only the main window. Opening windows on a real desktop has not been verified.</li>
+</ul>
+<h2 id="16-hosted-components">16. Hosted components</h2>
+<p><a href="examples/12-component.glon"><code>examples/12-component.glon</code></a></p>
+<pre><code class="language-glon">hc/form: layout [
+    heading &quot;Hosted components&quot;
+    across
+    label 10 &quot;Mock:&quot;     demo: host &quot;mock&quot; 300 40 &quot;hello&quot; stretch
+    return
+    label 10 &quot;Missing:&quot;  gone: host &quot;no-such-kind&quot; 300 40 &quot;&quot; stretch
+    return
+    label 10 &quot;After:&quot;    after: field 20 &quot;still works&quot;
+]
+</code></pre>
+<p><img loading="lazy" alt="12-component" src="shots/12-component.png" /></p>
+<ul>
+<li><code>host "KIND" W H "props"</code> embeds a component that draws its own surface.</li>
+<li><code>mock</code> is the built-in stand-in on every platform.</li>
+<li><code>x11-edit</code> and <code>webkit-view</code> exist only on Linux X11 builds.</li>
+<li>A missing kind first shows "KIND ..." and then "unavailable: …" once the host reports the failure. The rest of the window keeps working.</li>
+<li><code>on-event HANDLER</code> receives the component's own events (<code>event/name</code>, <code>event/detail</code>).</li>
+<li><code>command TARGET "cmd" ARG</code> (as an option) or <code>face/command h "cmd" "arg"</code> sends it commands.</li>
+</ul>
+<h2 id="17-reference">17. Reference</h2>
+<p><strong>Handler options</strong> (after a widget): <code>on-click</code>, <code>on-change</code>, <code>on-enter</code>,
+<code>on-focus</code>, <code>on-blur</code>, <code>on-event</code>, <code>validate</code>, <code>follow SOURCE value|text</code>,
+<code>command TARGET CMD [ARG]</code>.</p>
+<p><strong>face/ words</strong> take a handle from <code>form/field form 'name</code>, or <code>self</code> in a handler:</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>face/value h</code>, <code>face/set-value h v</code></td>
+<td>the value: field text, check 0/1, choice/list/table key</td>
+</tr>
+<tr>
+<td><code>face/text h</code>, <code>face/set-text h s</code></td>
+<td>the shown text, or a choice's label</td>
+</tr>
+<tr>
+<td><code>face/index h</code>, <code>face/set-index h n</code></td>
+<td>position in a choice, list, drop-down or table (1-based)</td>
+</tr>
+<tr>
+<td><code>face/set-rows h rows</code>, <code>face/add-rows h rows</code>, <code>face/row-count h</code></td>
+<td>list, drop-down and table rows</td>
+</tr>
+<tr>
+<td><code>face/set-visible h 0/1</code>, <code>face/visible h</code></td>
+<td>show or hide</td>
+</tr>
+<tr>
+<td><code>face/set-enabled h 0/1</code>, <code>face/enabled h</code></td>
+<td>enable or grey out</td>
+</tr>
+<tr>
+<td><code>face/focus h</code></td>
+<td>move the keyboard focus</td>
+</tr>
+<tr>
+<td><code>face/name h</code>, <code>face/form h</code>, <code>face/layout h</code>, <code>face/alive h</code></td>
+<td>where the widget lives</td>
+</tr>
+<tr>
+<td><code>face/command h cmd arg</code></td>
+<td>send a hosted component a command</td>
+</tr>
+<tr>
+<td><code>face/clear h</code></td>
+<td>empty it</td>
+</tr>
+</tbody>
+</table>
+<p><strong>form/ words:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>form/current</code></td>
+<td>the form being shown</td>
+</tr>
+<tr>
+<td><code>form/field form 'name</code></td>
+<td>a widget's handle</td>
+</tr>
+<tr>
+<td><code>form/sub form 'name</code></td>
+<td>a nested form's handle</td>
+</tr>
+<tr>
+<td><code>form/validate form</code> → <code>form/valid? r</code>, <code>form/first-message r</code>, <code>form/messages r</code></td>
+<td>run the validators</td>
+</tr>
+<tr>
+<td><code>form/collect form</code>, <code>form/load form rec</code>, <code>form/clear form</code></td>
+<td>all values as a record, and back</td>
+</tr>
+<tr>
+<td><code>form/names form</code>, <code>form/has form 'name</code>, <code>form/name form</code></td>
+<td>inspect a form</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your own event loop</strong> (optional, advanced): define
+<code>do-event: [ intent/event current-event current-value  ...  widget/flush ]</code> to see
+every event (<code>view-build</code> once the window exists, keys, resizes) before or after
+Intent. The appearance gallery (<code>view/glon/intent_gallery_demo.glon</code>) uses it to
+select rows and focus a field after the first build.</p>
+<h2 id="18-rules-and-known-limits">18. Rules and known limits</h2>
+<p><strong>Rules Intent enforces.</strong> Each breach is a SIN! with a clear id, and the app does
+not start:
+- <code>fill-height</code> only in a down run: <code>intent/fill-height-needs-a-down-run</code>.
+- <code>theme</code> must be the layout's first item: <code>intent/theme-must-come-first</code>.
+- <code>choice</code> needs <code>[ "Label" "VALUE" … ]</code> pairs, <code>host</code> needs a kind and a size, a table without <code>key</code> has no value, and so on.</p>
+<p>The launcher prints the id, for example
+<code>sin=intent/theme-must-come-first/31</code>; the number is the position in the layout.</p>
+<p><strong>Known limits of the current View:</strong>
+- No menus, menu bar or keyboard shortcuts. Only Ctrl+A, C, X and V reach the application.
+- No modal dialogs. Prompts are panels you show and hide (see <code>view/glon/membership_app.glon</code>).
+- Text does not wrap. A narrow window cuts content off instead of reflowing it, and a thin scroll bar may appear when content is a few pixels too wide (visible in some screenshots here).
+- Validation messages are yours to show (a status label); fields are not marked.
+- Field text loses the bottom pixels of descenders (g, y) at 14 pt and above.
+- Tables do not grow to fill the window. Hidden widgets leave a gap.
+- The clipboard ignores text copied in other applications after View has copied once.
+- Linux only for now. Screenshots are from the SDL dummy driver.</p>
+<p><strong>Larger examples in the repository:</strong>
+- <code>view/glon/membership_app.glon</code>: a complete data application with search, a table, a form, validation, prompts and file save.
+- <code>view/glon/intent_gallery_demo.glon</code>: every widget in the light and dark themes.
+- <code>view/glon/intent_forms_demo.glon</code>, <code>intent_select_demo.glon</code>, <code>intent_layout_demo.glon</code>, <code>intent4_demo.glon</code> and <code>intent_windows_demo.glon</code>.</p>
+<p>Run them with <code>make -C view members-app</code>, <code>gallery-demo</code>, <code>forms-demo</code>,
+<code>select-demo</code>, <code>layout-demo</code>, <code>intent4-demo</code> or <code>windows-demo</code>.</p>
+<hr />
+<p>Download: the example programs are in <a href="examples/"><code>examples/</code></a> (right-click a link to save it) and the screenshot runner is <a href="run-examples.sh"><code>run-examples.sh</code></a>.</p>
+</main>
+</body>
+</html>

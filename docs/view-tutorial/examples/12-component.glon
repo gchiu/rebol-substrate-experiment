@@ -1,0 +1,17 @@
+;; 12-component.glon -- host "KIND" W H "props": a hosted (foreign)
+;; component with its own surface.  "mock" is the built-in stand-in on every
+;; platform (it draws nothing); "x11-edit" and "webkit-view" exist only in
+;; Linux X11 builds.  A kind that is not available shows a placeholder that
+;; says why, and the rest of the window keeps working.
+[
+hc/form: layout [
+    heading "Hosted components"
+    across
+    label 10 "Mock:"     demo: host "mock" 300 40 "hello" stretch
+    return
+    label 10 "Missing:"  gone: host "no-such-kind" 300 40 "" stretch
+    return
+    label 10 "After:"    after: field 20 "still works"
+]
+view hc/form
+]

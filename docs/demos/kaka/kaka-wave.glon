@@ -1,0 +1,325 @@
+;; demos/kaka/kaka-wave.glon -- D12S.2 "Into the Invasion" pest layer.
+;;
+;; PERMANENT GRAMMAR: GRAHAM GOES RIGHT. The invasion is always ahead/RIGHT;
+;; every pest enters from the right edge and marches LEFT toward the habitat.
+;; There is no nearest-edge spawn and no direction flip by ranger position.
+;;
+;; Pests are one actor kind (K_RAT) carrying a SPECIES in F_A (0 rat, 1 stoat,
+;; 2 possum); HP/score/knockback come from the generic damage-pest path in
+;; kaka.glon. Species escalate with progress (`dist`), not wall-clock.
+;;
+;; Bounded state: pests that pass the ranger keep marching until they reach a
+;; tree to gnaw, or fall behind the cull line and are reclaimed. Trees are
+;; planted ahead and reclaimed behind (kaka.glon spawn-timers / tr-cull), and
+;; kaka/rocks/berries/picks are culled relative to the ranger, so live tuple
+;; occupancy stays flat no matter how far right the player travels.
+;;
+;; Pest phases (F_STATE): 0 march, 1 climb, 2 gnaw, 3 descend, 9 dead.
+;; F_D is reused as the non-lethal hit-flash timer (direction is always left).
+[
+block-set! wv 0  0  block-set! wv 1  0  block-set! wv 2  0
+
+;; spawn a pest just off the RIGHT edge, marching left. Species escalates with
+;; progress: rats first, then rats+stoats, then +possums, then a mixed invasion.
+spawn-pest: func [] [
+    t: ts-claim K_RAT
+    either = t none [ none ] [
+        sp: 0
+        either < dist 1800 [ none ] [
+        either < dist 4200 [ either = 0 mod rnd 4 [ sp: 1 ] [ none ] ] [
+        either < dist 8000 [ either = 0 mod rnd 3 [ sp: 1 ] [ none ] ] [
+        either < dist 13000 [
+            either = 0 mod rnd 4 [ sp: 2 ] [ either = 0 mod rnd 3 [ sp: 1 ] [ none ] ]
+        ] [
+            either = 0 mod rnd 3 [ sp: 2 ] [ either = 0 mod rnd 2 [ sp: 1 ] [ none ] ]
+        ] ] ] ]
+        block-set! t F_A sp
+        block-set! t F_X + + cam view-w 90
+        block-set! t F_Y 345
+        block-set! t F_B either = sp 2 [ 5 ] [ either = sp 1 [ 2 ] [ 1 ] ]
+        block-set! t F_VY block-at pest-speed sp
+        ;; ground-vs-tree split: F_TARGET 0 = tree-seeker (~1 in 3), -1 = a
+        ;; pure ground attacker that marches left past trees. Keeps visible
+        ;; armada pressure while tree attacks remain part of the ecology.
+        block-set! t F_TARGET either = 0 mod block-at t F_ID 3 [ 0 ] [ -1 ]
+    ]
+]
+;; wave controller: wave w sends 2w+2 pests (4, 6, 8, ...); difficulty grows by
+;; NUMBERS, never by toughness. Species mix is chosen per-spawn from progress.
+wave-step: func [] [
+    either > block-at wv 1 0 [
+        either < block-at wv 2 1 [
+            either < block-at pc 1 RAT_MAX [ spawn-pest  block-set! wv 1  - block-at wv 1 1  block-set! wv 2  34 ] [ none ]
+        ] [ block-set! wv 2  - block-at wv 2 1 ]
+    ] [
+        either < block-at pc 1 1 [
+            either < block-at wv 2 1 [
+                block-set! wv 0  + block-at wv 0 1
+                block-set! wv 1  either > block-at wv 0 6 [ 14 ] [ + * 2 block-at wv 0 2 ]
+                block-set! wv 2  80
+            ] [ block-set! wv 2  - block-at wv 2 1 ]
+        ] [ none ]
+    ]
+]
+;; live tree beside the pest (within 16 px); -1 if none. Scans the whole space
+;; because trees are now planted/recycled anywhere ahead of the ranger.
+rat-tree: func [i t] [
+    either < i ts-hi [
+        either = ts-k i K_TREE [
+            either > block-at ts-t i F_A 0 [
+                either < abs - block-at ts-t i F_X block-at t F_X 16 [ i ] [ rat-tree + i 1 t ]
+            ] [ rat-tree + i 1 t ]
+        ] [ rat-tree + i 1 t ]
+    ] [ -1 ]
+]
+;; drive any kaka feeding on tree ti off the tree (a climbing pest threatens it)
+rat-disturb: func [i ti] [
+    either < i ts-hi [
+        either = ts-k i K_KAKA [
+            either = block-at ts-t i F_TARGET ti [
+                either = block-at ts-t i F_STATE KS_EAT [ block-set! ts-t i F_STATE KS_LEAVE ] [ none ]
+                rat-disturb + i 1 ti
+            ] [ rat-disturb + i 1 ti ]
+        ] [ rat-disturb + i 1 ti ]
+    ] [ none ]
+]
+rat-step: func [t] [
+    st: block-at t F_STATE
+    either > block-at t F_D 0 [ block-set! t F_D - block-at t F_D 1 ] [ none ]
+    ;; ranger contact: a conservative torso box (32 wide x 48 tall, centred on
+    ;; the lower body so the hat/arms/feet do not inflate it). One pest + one
+    ;; continuous overlap = exactly ONE hit (F_F latch), even if the global
+    ;; invulnerability window expires before it separates; separation clears it.
+    either < st 9 [
+        either < abs - block-at t F_X block-at rangi F_X 16 [
+            either < abs - block-at t F_Y + block-at rangi F_Y 2 24 [
+                ;; pest DETECTS the overlap and raises a contact request on the
+                ;; Rangi actor (F_C); Rangi itself resolves the consequence.
+                either = block-at t F_F 0 [ block-set! rangi F_C 1  block-set! t F_F 1  hit-ranger ] [ none ]
+            ] [
+                either = block-at t F_F 1 [ block-set! t F_F 0 ] [ none ]
+            ]
+        ] [
+            either = block-at t F_F 1 [ block-set! t F_F 0 ] [ none ]
+        ]
+    ] [ none ]
+    either = st 9 [
+        block-set! t F_C - block-at t F_C 1
+        either < block-at t F_C 1 [ ts-free t ] [ none ]
+    ] [
+    either = st 0 [
+        either > block-at t F_TARGET -1 [
+            ;; tree-seeker: climb the tree it reaches, else keep marching
+            n: rat-tree 0 t
+            either < n 0 [
+                block-set! t F_X - block-at t F_X block-at t F_VY
+                either > block-at t F_X + block-at rangi F_X 1500 [ ts-free t ] [
+                    either < block-at t F_X - block-at rangi F_X 1200 [ ts-free t ] [ none ]
+                ]
+            ] [
+                block-set! t F_TARGET n
+                block-set! t F_E block-at ts-t n F_X
+                block-set! t F_C 0
+                block-set! t F_STATE 1
+            ]
+        ] [
+            ;; ground attacker: always march left, never converts to a climber
+            block-set! t F_X - block-at t F_X block-at t F_VY
+            either > block-at t F_X + block-at rangi F_X 1500 [ ts-free t ] [
+                either < block-at t F_X - block-at rangi F_X 1200 [ ts-free t ] [ none ]
+            ]
+        ]
+    ] [
+    either = st 1 [
+        block-set! t F_Y - block-at t F_Y 2
+        either < block-at t F_Y 250 [
+            block-set! t F_STATE 2
+            block-set! t F_C GNAW_TICKS
+            rat-disturb 0 block-at t F_TARGET
+            either = over 1 [ none ] [
+                damage-tree block-at t F_TARGET either = block-at t F_A 2 [ 15 ] [ either = block-at t F_A 1 [ 7 ] [ 5 ] ]
+            ]
+        ] [ none ]
+    ] [
+    either = st 2 [
+        block-set! t F_C - block-at t F_C 1
+        either < block-at t F_C 1 [ block-set! t F_STATE 3 ] [ none ]
+    ] [
+        block-set! t F_Y + block-at t F_Y 2
+        either > block-at t F_Y 344 [ block-set! t F_Y 345  block-set! t F_STATE 0 ] [ none ]
+    ] ] ] ]
+]
+;; branch cover: absorb a berry whose rising path enters a live tree's canopy
+berry-blocked?: func [i t] [
+    either < i ts-hi [
+        either = ts-k i K_TREE [
+            either > block-at ts-t i F_A 0 [
+                either < abs - block-at ts-t i F_X block-at t F_X 30 [
+                    either < block-at t F_Y 264 [
+                        either > block-at t F_Y 216 [ ts-free t  1 ] [ berry-blocked? + i 1 t ]
+                    ] [ berry-blocked? + i 1 t ]
+                ] [ berry-blocked? + i 1 t ]
+            ] [ berry-blocked? + i 1 t ]
+        ] [ berry-blocked? + i 1 t ]
+    ] [ 0 ]
+]
+
+;; ---- ROCKS: the player's anti-pest projectile (never feeds kaka/trees) -----
+;; Fires horizontally in the ranger's facing direction. Rock tuple: F_VY is the
+;; signed horizontal velocity (rocks do not fall), F_A is unused. A rock is a
+;; distinct K_ROCK kind, so it can never be mistaken for a berry by berry-hit.
+;; generic pest damage: HP in F_B (rat 1, stoat 2, possum 5). A rock deals 1.
+;; On death the tuple plays an 8-tick burst (F_C) then reclaims; the kill score
+;; scales with species (rat 20, stoat 35, possum 60). A non-lethal hit sets the
+;; F_D flash timer so the player sees "that one took a hit but is not dead".
+;; the ONE canonical lethal transition: every lethal path (rock, kaka laser)
+;; funnels through kill-pest, so the victim always becomes the same rising ghost
+;; regardless of whether it was walking, climbing or gnawing.
+kill-pest: func [t] [
+    ;; brief internal state so the death event renders once, then reclaims; the
+    ;; long visual is the host's job (no scarce tuple slot held for the funeral)
+    block-set! t F_STATE 9
+    block-set! t F_C 2
+]
+damage-pest: func [t d] [
+    h: - block-at t F_B d
+    either < h 1 [
+        kill-pest t
+        sp: block-at t F_A
+        score: + score either = sp 2 [ 60 ] [ either = sp 1 [ 35 ] [ 20 ] ]
+    ] [
+        block-set! t F_B h
+        block-set! t F_D 8
+    ]
+]
+rock-hit: func [t i] [
+    either < i ts-hi [
+        either = ts-k i K_RAT [
+            either < block-at ts-t i F_STATE 9 [
+                either < + abs - block-at ts-t i F_X block-at t F_X abs - block-at ts-t i F_Y block-at t F_Y 30 [
+                    ;; shove the pest along the rock's travel direction (heavier
+                    ;; pests move less), then apply damage.
+                    block-set! ts-t i F_X + block-at ts-t i F_X * either = block-at ts-t i F_A 2 [ 6 ] [ either = block-at ts-t i F_A 1 [ 14 ] [ 10 ] ] sign block-at t F_VY
+                    damage-pest ts-t i 1
+                    ts-free t
+                ] [ rock-hit t + i 1 ]
+            ] [ rock-hit t + i 1 ]
+        ] [ rock-hit t + i 1 ]
+    ] [ none ]
+]
+rock-step: func [t] [
+    block-set! t F_X + block-at t F_X block-at t F_VY
+    ;; finite range: reclaim once the rock has travelled ROCK_RANGE from spawn
+    either > abs - block-at t F_X block-at t F_A ROCK_RANGE [ ts-free t ] [ rock-hit t 0 ]
+]
+
+
+;; ---- berries and the Mystery Glon Berry ----------------------------------
+fire: func [] [
+    either = kf 1 [
+        either < cd 1 [
+            either < ts-count K_BERRY BERRY_MAX [
+                b: ts-claim K_BERRY
+                either = b none [ none ] [
+                    block-set! b F_X block-at rangi F_X
+                    block-set! b F_Y - block-at rangi F_Y 14
+                    block-set! b F_VY -9
+                    block-set! b F_A 0
+                    cd: 9
+                ]
+            ] [ none ]
+        ] [ none ]
+    ] [ none ]
+]
+fire-glon: func [] [
+    either = kg 1 [
+        either < glon-cd 1 [
+            either > berries 0 [
+                b: ts-claim K_BERRY
+                either = b none [ none ] [
+                    block-set! b F_X block-at rangi F_X
+                    block-set! b F_Y - block-at rangi F_Y 14
+                    block-set! b F_VY -8
+                    block-set! b F_A 1
+                    berries: - berries 1
+                    glon-cd: 20
+                ]
+            ] [ none ]
+        ] [ none ]
+    ] [ none ]
+]
+divert: func [kt bt] [
+    block-set! kt F_STATE KS_DIVERT
+    block-set! kt F_C 0
+    ;; keep momentum; steer away so the turn is an arc, never an instant flip
+    block-set! kt F_D either < - block-at kt F_X block-at rangi F_X 0 [ -1 ] [ 1 ]
+    ts-free bt
+    score: + score 10
+]
+mutate: func [kt bt] [
+    block-set! kt F_STATE KS_MUTANT
+    block-set! kt F_B + tick 540
+    ts-free bt
+]
+berry-step: func [t] [
+    block-set! t F_Y + block-at t F_Y block-at t F_VY
+    ;; after the single terminal state, berries travel and despawn but have no
+    ;; effect
+    either = over 0 [
+        either < block-at t F_Y 265 [
+            either > block-at t F_Y 215 [ either = 1 berry-blocked? 0 t [ none ] [ berry-hit t 0 ] ] [ berry-hit t 0 ]
+        ] [ berry-hit t 0 ]
+    ] [ none ]
+    ;; berries are fired upward (F_VY < 0), so they leave the playfield at the
+    ;; TOP; free there, or if they somehow fall behind the ranger's cull line.
+    either < block-at t F_Y 0 [ ts-free t ] [
+        either < block-at t F_X - block-at rangi F_X 1200 [ ts-free t ] [ none ]
+    ]
+]
+berry-hit: func [t i] [
+    either < i ts-hi [
+        either = ts-k i K_KAKA [
+            either < + abs - block-at ts-t i F_X block-at t F_X abs - block-at ts-t i F_Y block-at t F_Y 34 [
+                either = block-at t F_A 1 [ mutate ts-t i t ] [ divert ts-t i t ]
+            ] [ berry-hit t + i 1 ]
+        ] [ berry-hit t + i 1 ]
+    ] [ none ]
+]
+spawn-pick: func [] [
+    t: ts-claim K_PICK
+    either = t none [ none ] [
+        block-set! t F_X + - block-at rangi F_X 60 mod rnd 500
+        block-set! t F_Y 20
+        block-set! t F_VY 2
+    ]
+]
+pick-step: func [t] [
+    y: + block-at t F_Y block-at t F_VY
+    block-set! t F_Y y
+    either > abs - block-at t F_X block-at rangi F_X 1200 [ ts-free t ] [
+        either < abs - block-at rangi F_X block-at t F_X 26 [
+            either < abs - block-at rangi F_Y y 30 [ either = over 1 [ none ] [ berries: + berries 1 ]  ts-free t ] [ either > y 470 [ ts-free t ] [ none ] ]
+        ] [ either > y 470 [ ts-free t ] [ none ] ]
+    ]
+]
+poop-step: func [t] [
+    y: + block-at t F_Y block-at t F_VY
+    block-set! t F_Y y
+    either >= y 330 [ either = over 1 [ ts-free t ] [ poop-land 0 t ] ] [ none ]
+]
+poop-land: func [i t] [
+    either < i ts-hi [
+        either = ts-k i K_TREE [
+            either < abs - block-at ts-t i F_X block-at t F_X 44 [
+                either < block-at ts-t i F_A TREE_MAX [
+                    h: + block-at ts-t i F_A 25
+                    block-set! ts-t i F_A either > h TREE_MAX [ TREE_MAX ] [ h ]
+                    score: + score 25
+                    ts-free t
+                ] [ ts-free t ]
+            ] [ poop-land + i 1 t ]
+        ] [ poop-land + i 1 t ]
+    ] [ ts-free t ]
+]
+
+]

@@ -1,0 +1,27 @@
+;; 03-text-input.glon -- field (single line), password, read-only and area
+;; (multi-line), with the text events: on-change (every edit), on-enter
+;; (Enter in a field), on-focus and on-blur.
+[
+txt/say: func [text] [ face/set-text form/field form/current 'status text ]
+txt/changed: func [self event] [ txt/say s/+ "Typing: " face/value self ]
+txt/entered: func [self event] [ txt/say s/+ "Enter pressed in: " face/name self ]
+txt/focused: func [self event] [ txt/say "The email field has the focus." ]
+txt/left: func [self event] [ txt/say "The email field lost the focus." ]
+
+txt/form: layout [
+    heading "Text input"
+    across
+    label 10 "Name"      name: field 24 "Ann Lee" on-change txt/changed on-enter txt/entered
+    return
+    label 10 "Email"     email: field 24 on-focus txt/focused on-blur txt/left
+    return
+    label 10 "Password"  pin: field 24 password
+    return
+    label 10 "Member ID" id: field 12 "M00042" read-only
+    return
+    label 10 "Notes"     notes: area 24 4 "Enter starts a new line here."
+    return
+    status: label 40 "Type in a field."
+]
+view txt/form
+]

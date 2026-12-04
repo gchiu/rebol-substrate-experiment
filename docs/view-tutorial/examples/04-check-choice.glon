@@ -1,0 +1,18 @@
+;; 04-check-choice.glon -- check (on / off) and choice (one of several:
+;; [ "Label" "VALUE" ... ]), with follow keeping labels in step with them.
+[
+cc/form: layout [
+    heading "Checks and choices"
+    across
+    news: check "Send me the newsletter"
+    label "value:"  label 4 "0" follow news value
+    return
+    label 12 "Member kind"  kind: choice [ "Individual" "I"  "Household" "H"  "Business" "B" ]
+    return
+    label 12 "Selected"     label 14 "" follow kind text
+    label "code:"           label 4 "" follow kind value
+    return
+    check "Disabled check" disabled
+]
+view cc/form
+]

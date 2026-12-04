@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glon Parse Playground</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="eyebrow">Glon experiment</p>
+  <h1>Glon Parse</h1>
+  <p class="subtitle">Rebol 2-style PARSE on the original seven-primitive S1 execution core.</p>
+</header>
+
+<main>
+  <section class="panel intro">
+    <p><strong>Glon PARSE executes parsing rules in Glon on a seven-primitive WebAssembly runtime.</strong> JavaScript provides the browser interface but does not implement the parsing algorithms.</p>
+    <p>This page runs the existing Glon PARSE engine—the same rule interpreter tested against a genuine REBOL/Core 2.7.8 oracle—in WebAssembly on the frozen S1-7 runtime. The parser, search, repetition, character-set matching and capture logic run in Glon.</p>
+    <p>Rules below use a small <strong>textual PARSE syntax</strong> that the browser lowers into encoded Glon data before execution. It is a tested subset, not a claim of full Rebol 2 PARSE compatibility.</p>
+  </section>
+
+  <section class="panel controls">
+    <div class="row">
+      <label for="example">Example</label>
+      <select id="example"><option value="">Choose an example…</option></select>
+      <span id="example-note" class="note"></span>
+    </div>
+    <div class="grid">
+      <div>
+        <label for="input">Input text</label>
+        <textarea id="input" spellcheck="false" rows="5">hello</textarea>
+      </div>
+      <div>
+        <label for="definitions">Named rules (textual definitions)</label>
+        <textarea id="definitions" spellcheck="false" rows="5">parens: [ "(" parens ")" | "x" ]</textarea>
+      </div>
+    </div>
+    <label for="rule">Top rule (textual PARSE-style rule)</label>
+    <textarea id="rule" spellcheck="false" rows="4">[ parens end ]</textarea>
+    <div class="row options">
+      <label class="check"><input id="all" type="checkbox"> <code>/all</code> (do not skip whitespace)</label>
+      <label class="check"><input id="case" type="checkbox"> <code>/case</code> (case-sensitive literals)</label>
+    </div>
+    <div class="actions">
+      <button id="run" class="primary" disabled>Run Glon parser</button>
+      <button id="clear" class="secondary">Clear output</button>
+      <span id="status" class="status" role="status"></span>
+    </div>
+    <p class="note" id="input-note">Rules are tokenised and lowered into the existing encoded Glon data, then executed by the Glon parser. The generated driver is limited to 16 KiB by the runtime source buffer; inputs are limited to 2,000 UTF-8 bytes.</p>
+  </section>
+
+  <section id="result" class="panel result" hidden>
+    <div class="result-head"><h2>Result</h2><span id="result-time" class="note"></span></div>
+    <p id="result-line" class="result-line"></p>
+    <div id="captures" class="captures"></div>
+    <p id="result-error" class="error" hidden></p>
+  </section>
+
+  <section class="panel reference">
+    <h2>Textual rule syntax</h2>
+    <p>Rules are read by a small front end and lowered into the existing encoded Glon data; matching always runs in Glon. The supported subset is:</p>
+    <table>
+      <tr><th>Syntax</th><th>Meaning</th></tr>
+      <tr><td><code>"literal"</code></td><td>literal string; backslash escapes <code>\n</code>, <code>\r</code>, <code>\t</code>, <code>\xHH</code>, <code>\"</code>, <code>\\</code>; case-insensitive by default</td></tr>
+      <tr><td><code>[ rule … ]</code></td><td>sequence; <code>|</code> separates ordered alternatives</td></tr>
+      <tr><td><code>some rule</code>, <code>any rule</code>, <code>opt rule</code></td><td>repetition</td></tr>
+      <tr><td><code>n rule</code>, <code>min max rule</code></td><td>exact or bounded repetition</td></tr>
+      <tr><td><code>skip</code>, <code>to "target"</code>, <code>thru "target"</code>, <code>end</code></td><td>navigation and non-consuming end test</td></tr>
+      <tr><td><code>charset "a-z0-9_"</code></td><td>character set; ranges use <code>lo-hi</code>; matching is case-sensitive</td></tr>
+      <tr><td><code>copy name rule</code></td><td>capture the source slice</td></tr>
+      <tr><td><code>none</code></td><td>zero-length success, no consumption</td></tr>
+      <tr><td><code>name</code></td><td>named rule from the definitions area</td></tr>
+    </table>
+    <p class="note">Named definitions use one line per rule, e.g. <code>digits: [ some digit ]</code>, with the top rule in the field above. Strings may contain <code>[</code>, <code>]</code>, <code>|</code> and comments. Unsupported operators are rejected with an error.</p>
+    <details class="diagnostic"><summary>Diagnostic: lowered Glon data</summary><pre id="lowered"></pre></details>
+    <p class="note">This is a tested subset, not full Rebol 2 PARSE compatibility. <code>set</code>, <code>ahead</code> and <code>not</code> are not offered. There is no textual Rebol evaluator, block parsing or arbitrary action execution.</p>
+  </section>
+  <section class="panel tech">
+    <h2>Execution path</h2>
+    <dl>
+      <div><dt>Core</dt><dd>Frozen S1-7: <code>LIT DUP DROP @ ! 0BRANCH HOST</code>. Not S1-12.</dd></div>
+      <div><dt>Runtime</dt><dd>Standard <code>glon.wasm</code> (seven-primitive shop runtime) built from the current runtime sources.</dd></div>
+      <div><dt>Parser</dt><dd>The existing <code>parse.glon</code> from <code>experiments/glon-parse-r2/</code>; captures are displayed after the parse. No host parser or precomputed results.</dd></div>
+      <div><dt>Verification</dt><dd>Repository baseline: 151/151 Glon checks and 127 Rebol 2 oracle probes. Those are repository results, not tests performed by each click.</dd></div>
+    </dl>
+    <p class="note">Public demonstration. <a href="https://github.com/gchiu/rebol-substrate-experiment/tree/glon-shop-g1a/experiments/glon-parse-web">Playground source and tests</a> · <a href="https://github.com/gchiu/rebol-substrate-experiment/tree/glon-shop-g1a/experiments/glon-parse-r2">Parser source and compatibility notes</a>.</p>
+  </section>
+</main>
+<footer><p>Glon Parse · seven-primitive S1 · actual Glon parsing in WebAssembly</p></footer>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

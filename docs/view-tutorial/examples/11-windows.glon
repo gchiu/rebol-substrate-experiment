@@ -1,0 +1,23 @@
+;; 11-windows.glon -- a second native window: intent/open-window-at shows a
+;; layout in a window of its own (run the launcher with --windows).
+[
+win/detail: [
+    heading "Member details"
+    across
+    label 8 "Name"  field 24 "Kwok Alice"
+    return
+    label 8 "Town"  field 16 "Lower Hutt"
+]
+win/open: func [self event] [
+    intent/open-window-at win/detail 420 160 "Member"
+    face/set-text form/field intent/primary 'status "Opened a window."
+]
+win/form: layout [
+    heading "Windows"
+    across
+    button "Open details window" on-click win/open
+    return
+    status: label 30 "One window so far."
+]
+view win/form
+]

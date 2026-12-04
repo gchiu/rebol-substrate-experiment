@@ -1,0 +1,40 @@
+;; 02-layout.glon -- placing widgets: down (the default) and across runs,
+;; return, margin and space, panels, alignment, stretch / fixed, pad and
+;; fill-height.  Resize the window: fields and the notes area grow.
+[
+lay/form: layout [
+    margin 16
+    space 8
+    heading "Layout"
+    text "Widgets go down the window; 'across' starts a row, 'return' ends it."
+    rows: panel [
+        across
+        label 10 "Name:" right     name: field 24
+        return
+        label 10 "Village:" right  village: field 16
+        return
+        label 10 "Phone:" right    phone: field 12 fixed
+        return
+        compact: panel [
+            margin 4
+            space 2
+            label 12 "Compact" center
+            button 10 "One"
+            button 10 "Two"
+        ]
+        roomy: panel [
+            margin 14
+            space 12
+            label 12 "Roomy" center
+            button 10 "One"
+            button 10 "Two"
+        ]
+        return
+        button "OK"
+        pad 24
+        button 14 "Wide button"
+    ]
+    notes: area 40 3 "This area takes the window's spare height." fill-height
+]
+view lay/form
+]

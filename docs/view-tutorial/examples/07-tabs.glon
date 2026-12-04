@@ -1,0 +1,24 @@
+;; 07-tabs.glon -- tabs: [ "Title" [ page ] ... ].  Each page is a layout of
+;; its own; values on a page survive switching.  Click a tab, or focus the
+;; strip and use Left / Right.
+[
+tab/form: layout [
+    heading "Tabs"
+    pages: tabs [
+        "Member" [
+            across
+            label 8 "Name"   name: field 24 "Ann Lee"
+            return
+            label 8 ""       agree: check "I agree to the rules"
+        ]
+        "Address" [
+            across
+            label 8 "Street"  street: field 24
+            return
+            label 8 "Town"    town: field 16
+        ]
+        "Notes" [ notes: area 30 4 "Anything else?" ]
+    ] stretch
+]
+view tab/form
+]

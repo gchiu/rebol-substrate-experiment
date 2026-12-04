@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attack of the Mutant Kaka</title>
+<!-- PWA / app-like launch (presentation only; no offline caching) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kākā">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="icon" href="assets/icon-192.png">
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 1rem auto; max-width: 680px; background: #0b1020; color: #e8e8e8; }
+  h1 { margin: .2rem 0; }
+  .tag { color: #7fd18a; font-weight: 700; margin: .1rem 0 .6rem; }
+  .hud { font-size: 1.05rem; }
+  .mutant { color: #ff3df0; font-weight: 800; letter-spacing: .04em; animation: pulse .5s steps(2) infinite; }
+  @keyframes pulse { 50% { opacity: .55; } }
+  .muted { color: #9aa1ad; }
+  #glon-canvas { display: block; width: 640px; height: 480px; border: 1px solid #334; background: #0b1020; }
+  #glon-canvas:focus { outline: 2px solid #556; outline-offset: 2px; }
+  button { font: inherit; padding: .4rem .8rem; cursor: pointer; }
+  .keys { color: #ffe066; font-size: 1rem; font-weight: 600; margin: .4rem 0 .7rem; }
+  .keys strong { color: #fff; }
+  a { color: #7fa7ec; }
+  .invuln { color: #4fd1c5; }
+  /* Terminal game-over: a translucent dim over the whole scene plus a centred
+     panel, so the final gameplay scene (trees, actors, ranger, scenery) stays
+     visible behind it. */
+  .kaka-gameover { position: fixed; inset: 0; z-index: 100; display: flex;
+    align-items: center; justify-content: center; padding: 1rem;
+    background: rgba(6,3,12,.34);
+    /* the overlay lives inside #status, which is pointer-events:none in
+       landscape; restore interaction so PLAY AGAIN is actually tappable */
+    pointer-events: auto; }
+  .kaka-go-panel { display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: clamp(.8rem,2.2vw,1.4rem) clamp(1.2rem,4vw,2.6rem);
+    border-radius: 1rem; background: rgba(12,4,14,.8);
+    border: 2px solid rgba(255,60,60,.5); box-shadow: 0 0 50px rgba(0,0,0,.65);
+    color: #ffd23f; max-width: 90vw; }
+  .kaka-go-title { font-size: clamp(2.2rem, 8vw, 5rem); font-weight: 900; letter-spacing: .05em;
+    color: #ff3d3d; text-shadow: 0 0 30px rgba(255,60,60,.85); line-height: 1; }
+  .kaka-go-sub { font-size: clamp(1rem, 3.2vw, 2.1rem); font-weight: 800; color: #f2e9d8;
+    margin: .35em 0 .7em; }
+  .kaka-go-line { font-size: clamp(1rem, 2.6vw, 1.7rem); font-weight: 700; margin: .1em 0; }
+  .kaka-go-again { font-size: clamp(.95rem, 2.2vw, 1.4rem); font-weight: 800; color: #7fd18a;
+    margin: .9em 0 .4em; animation: pulse 1s steps(2) infinite; }
+  .kaka-go-btn { font: inherit; font-size: 1.15rem; font-weight: 700; padding: .5em 1.4em;
+    cursor: pointer; border-radius: .4rem; }
+  .build { color: #6b7280; font-size: .8rem; margin: .5rem 0 0; }
+  /* Optional fullscreen affordance (normal browser tabs only; hidden in an
+     installed/standalone app). Never auto-enters fullscreen. */
+  .fs-btn { position: fixed; top: .35rem; right: .35rem; z-index: 8;
+    font: inherit; font-size: .7rem; font-weight: 700; padding: .35rem .6rem;
+    color: #cfe3ff; background: rgba(20,26,44,.6); border: 1px solid rgba(255,255,255,.28);
+    border-radius: .5rem; cursor: pointer; touch-action: manipulation; }
+  .fs-btn[hidden] { display: none; }
+
+  /* Touch controls and the portrait hint are host-only plumbing: they emit the
+     SAME Glon key events as the keyboard. Hidden unless the device is coarse. */
+  .touch-only { display: none; }
+  .tc-btn { touch-action: none; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent; font: inherit; font-weight: 800;
+    background: rgba(20,26,44,.6); color: #ffe066; border: 1px solid rgba(255,255,255,.3);
+    border-radius: .7rem; padding: .8rem 1rem; }
+  .tc-btn.on, .tc-btn:active { background: rgba(70,95,160,.8); }
+
+  /* Direction control: FOUR separate hold buttons in a compact cross/star
+     (UP top, DOWN bottom, LEFT/RIGHT either side) around a neutral central
+     gap. Each is its own touch region (wireTouch), so two fingers give a
+     diagonal; the gap between them is dead. Simple wireframe key faces. */
+  .tc-dpad { position: relative; touch-action: none; -webkit-user-select: none;
+    user-select: none; -webkit-tap-highlight-color: transparent;
+    width: clamp(140px, 35vh, 172px); height: clamp(140px, 35vh, 172px); }
+  .tc-dpad .dpad-key { position: absolute; width: 32%; height: 32%;
+    display: flex; align-items: center; justify-content: center; gap: .28em;
+    margin: 0; padding: 0; box-sizing: border-box;
+    color: #bfeaff; font: inherit; font-weight: 800;
+    font-size: clamp(.5rem, 1.5vh, .68rem); letter-spacing: .03em; line-height: 1;
+    background: rgba(12,26,44,.62); border: 2px solid rgba(95,208,255,.85);
+    border-radius: .5rem; text-shadow: 0 0 4px #04121f;
+    box-shadow: 0 0 6px rgba(80,190,255,.35);
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent; touch-action: none; }
+  .tc-dpad .dpad-key::before { content: attr(data-arrow); font-size: 1.15em; }
+  .tc-dpad .dpad-key.up    { left: 34%; top: 0; }
+  .tc-dpad .dpad-key.down  { left: 34%; bottom: 0; }
+  .tc-dpad .dpad-key.left  { left: 0; top: 34%; }
+  .tc-dpad .dpad-key.right { right: 0; top: 34%; }
+  .tc-dpad .dpad-key.on, .tc-dpad .dpad-key:active {
+    background: rgba(95,208,255,.38); color: #fff; border-color: #cdefff;
+    box-shadow: 0 0 12px rgba(120,220,255,.9); }
+
+  /* --- touch devices: compact chrome, show controls --------------------- */
+  @media (pointer: coarse) {
+    body { margin: 0; max-width: none; }
+    .keys { display: none; }
+    #kaka-touch { display: block; }
+  }
+
+  /* --- portrait phone: prefer landscape, but still render ---------------- */
+  @media (pointer: coarse) and (orientation: portrait) {
+    #kaka-rotate { display: block; text-align: center; font-weight: 700; color: #ffe066;
+      background: #1a2138; padding: .6rem; border-bottom: 1px solid #2a3350; }
+    #kaka-app { max-width: 96vw; margin: 0 auto; }
+    #glon-canvas { width: 96vw; height: auto; max-height: 70vh; margin: 0 auto; }
+    #kaka-touch { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center;
+      padding: .6rem; }
+    #kaka-touch .tc-left, #kaka-touch .tc-right { display: flex; gap: .5rem; }
+  }
+
+  /* --- landscape phone: the CANVAS is the layout; HUD/controls overlay it.
+     Nothing but the canvas consumes layout height, so the 4:3 playfield gets
+     ~96% of the visible viewport height and is centred horizontally. -------- */
+  @media (pointer: coarse) and (orientation: landscape) {
+    html, body { height: 100%; }
+    body { margin: 0; }
+    #kaka-app > h1, #kaka-app > .tag, #kaka-app > .keys, #kaka-app > .muted { display: none; }
+    #kaka-rotate { display: none; }
+    #kaka-app { position: relative; height: var(--app-h, 100dvh); overflow: hidden; }
+    /* HUD overlays the top edge; consumes zero external layout height */
+    #status { position: absolute; left: 0; right: 0; top: 0; z-index: 5; padding: 0;
+      pointer-events: none;
+      background: linear-gradient(rgba(6,8,18,.62), rgba(6,8,18,0)); }
+    #status .hud { margin: 0; padding: .15rem .5rem; font-size: clamp(.6rem, 2.3vw, .95rem);
+      color: #ffe066; text-shadow: 0 0 3px #000; }
+    #status .mutant { margin: 0; padding: 0 .5rem .15rem; font-size: clamp(.6rem, 2.2vw, .9rem); }
+    #kaka-stage { position: absolute; inset: 0; }
+    /* canvas size is set by the host from the display aspect (variable width,
+       480 tall) so a wide phone shows more world; JS sets inline width/height */
+    #glon-canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); border: 0; }
+    /* controls overlay the lower corners; they never shrink the canvas. A
+       z-index keeps them above the canvas and env(safe-area-inset-bottom)
+       keeps the bottom buttons clear of the system home/gesture area, so a
+       tap on RESTART is not swallowed by the OS. */
+    #kaka-touch { position: absolute; inset: 0; display: block; pointer-events: none; z-index: 6; }
+    #kaka-touch .tc-left { position: absolute; left: .45rem;
+      bottom: calc(.45rem + env(safe-area-inset-bottom, 0px)); display: flex;
+      gap: .5rem; pointer-events: auto; }
+    #kaka-touch .tc-right { position: absolute; right: .45rem;
+      bottom: calc(.45rem + env(safe-area-inset-bottom, 0px)); display: grid;
+      grid-template-columns: 1fr 1fr; gap: .5rem; pointer-events: auto; }
+    .tc-btn { padding: .8rem 1rem; font-size: 1rem; pointer-events: auto; }
+    .tc-btn.rock { color: #d8dde6; border-color: rgba(200,210,225,.55); }
+    .tc-btn.jump { color: #cfe8d0; border-color: rgba(180,225,190,.55); }
+    .build { position: absolute; left: 50%; bottom: calc(.08rem + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%); z-index: 9; margin: 0; font-size: .62rem; opacity: .72;
+      color: #cfe3ff; text-shadow: 0 0 3px #000; pointer-events: none; white-space: nowrap; }
+    .fs-btn { top: .1rem; right: .35rem; }
+  }
+</style>
+</head>
+<body>
+<div id="kaka-rotate" class="touch-only">Turn your phone sideways to play</div>
+<!-- Glon renders the HUD/status into data-glon-id="1"; JS only paints the canvas
+     script Glon emits. The game is Glon-owned. -->
+<div id="kaka-app">
+  <p class="keys"><strong>Arrow keys / WASD</strong> move &middot; <strong>F</strong> throw rock &middot;
+     <strong>Space</strong> berry (feed/divert k&#257;k&#257;) &middot;
+     <strong>G</strong> Mystery Glon Berry (power) &middot; <strong>R</strong> restart</p>
+  <h1>Attack of the Mutant Kaka</h1>
+  <p class="tag">Eco-Warriors of Karori, Unite!</p>
+  <div id="status" data-glon-id="1"></div>
+  <div id="kaka-stage">
+    <canvas id="glon-canvas" width="640" height="480" tabindex="0"></canvas>
+    <div id="kaka-touch" class="touch-only" aria-label="touch controls">
+      <div class="tc-left">
+        <div class="tc-dpad" data-kaka-dpad role="group" aria-label="move / jump">
+          <button class="dpad-key up" data-kaka-hold="up" data-arrow="&#9650;" aria-label="up / jump" tabindex="-1">JUMP</button>
+          <button class="dpad-key down" data-kaka-hold="down" data-arrow="&#9660;" aria-label="move down" tabindex="-1" style="display:none">DOWN</button>
+          <button class="dpad-key left" data-kaka-hold="left" data-arrow="&#9664;" aria-label="move left" tabindex="-1"></button>
+          <button class="dpad-key right" data-kaka-hold="right" data-arrow="&#9654;" aria-label="move right" tabindex="-1"></button>
+        </div>
+      </div>
+      <div class="tc-right">
+        <button class="tc-btn rock" data-kaka-hold="rock" aria-label="throw rock">ROCK</button>
+        <button class="tc-btn" data-kaka-hold="fire" aria-label="fire berry">BERRY</button>
+        <button class="tc-btn" data-kaka-hold="glon" aria-label="fire glon berry">GLON</button>
+        <button class="tc-btn" data-glon-event="kaka-restart" aria-label="restart">RESTART</button>
+      </div>
+    </div>
+  </div>
+  <p class="muted">The kaka are native wildlife and must never be shot; berries divert them.
+     Lasers only zap introduced rats. Arcade fiction: do not feed real wild kaka.
+     &middot; <a href="../patrol/patrol.html">Glon Patrol</a></p>
+  <p class="build" id="kaka-build">Kākā D12S.17</p>
+  <button id="kaka-fs" class="fs-btn" type="button" hidden>FULLSCREEN</button>
+</div>
+<script>window.__BUILD_SHA='2977fde';</script>
+<script src="kaka-host.js?v=d12s17"></script>
+</body>
+</html>

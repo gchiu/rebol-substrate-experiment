@@ -1,0 +1,35 @@
+;; 08-buttons-styles.glon -- buttons, icons, images and appearance: style
+;; NAME BASE look [ ... ] makes a reusable widget kind; theme light / dark
+;; picks colours for a form.  Image and icon paths are relative to the
+;; repository root.
+[
+st/pressed: func [self event] [
+    face/set-text form/field form/current 'status s/+ "Pressed: " face/text self
+]
+st/form: layout [
+    theme light
+    style big button look [ font 18 height 44 ]
+    style pill button look [ radius 15 ]
+    style go button look [ background 30 120 60 color 255 255 255 radius 6 border-width 0 ]
+    style stop button look [ background 180 40 40 color 255 255 255 radius 6 border-width 0 ]
+    style lead label look [ font 20 bold ]
+    style code label look [ monospace ]
+    lead "Buttons and styles"
+    across
+    button "Plain" on-click st/pressed
+    big "Big" on-click st/pressed
+    pill "Rounded" on-click st/pressed
+    go "Save" on-click st/pressed
+    stop "Delete" on-click st/pressed
+    return
+    button "Open" icon "view/images/open.png" on-click st/pressed
+    button "Save" icon "view/images/save.png" on-click st/pressed
+    button "Disabled" disabled
+    code "mono 0123"
+    return
+    image "view/images/landscape.jpg" 220 120
+    return
+    status: label 40 "Press a button."
+]
+view st/form
+]

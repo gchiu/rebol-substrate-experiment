@@ -1,0 +1,16 @@
+;; 01-hello.glon -- the smallest Intent application: a heading, a label and a
+;; button whose handler changes the status line.
+[
+hello/greet: func [self event] [
+    face/set-text form/field form/current 'status "Hello from Glon!"
+]
+
+hello/form: layout [
+    heading "Hello, Glon View"
+    text "Intent describes the window; Glon decides what it does."
+    across
+    button "Say hello" on-click hello/greet
+    status: label 30 "Press the button."
+]
+view hello/form
+]
