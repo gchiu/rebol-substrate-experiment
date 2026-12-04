@@ -15243,18 +15243,44 @@ handle_request(struct mg_connection *conn)
 	if (file.stat.is_directory && ((uri_len = (int)strlen(ri->local_uri)) > 0)
 	    && (ri->local_uri[uri_len - 1] != '/')) {
 
-		/* Path + server root */
-		size_t buflen = UTF8_PATH_MAX * 2 + 2;
+		/* GLON local change (GLON-HTTPS-DIRREDIR-1; see GLON-LOCAL-CHANGES.md):
+		 * redirect with the RELATIVE reference "./<last path segment>/"
+		 * (plus "?" and the query string, unchanged), which the client
+		 * resolves against the URL it requested.  Upstream built an
+		 * absolute URL with mg_get_request_link(): from authentication_domain
+		 * (default "mydomain.com") when enable_auth_domain_check is on, or
+		 * from the listener's own address when it is off -- wrong for any
+		 * public host and behind any reverse proxy.  The relative reference
+		 * names no host, so Host, Forwarded and X-Forwarded-Host are never
+		 * consulted, and it also resolves correctly behind a proxy that
+		 * maps a path prefix.  The segment is percent-encoded as
+		 * mg_construct_local_link() encodes the path ("./" keeps a segment
+		 * with ':' from reading as a scheme).  authentication_domain and
+		 * enable_auth_domain_check keep their meaning everywhere else. */
+		const char *seg_src =
+		    (ri->local_uri_raw != NULL) ? ri->local_uri_raw : ri->local_uri;
+		const char *seg = strrchr(seg_src, '/');
+		size_t buflen;
 		char *new_path;
 
+		seg = (seg != NULL) ? (seg + 1) : seg_src;
+		if (*seg == '\0') {
+			/* the raw path ended with '/' although the cleaned one does
+			 * not: use the cleaned path's last segment */
+			seg = strrchr(ri->local_uri, '/');
+			seg = (seg != NULL) ? (seg + 1) : ri->local_uri;
+		}
+		buflen = strlen(seg) * 3 + 4; /* "./" + encoded segment + "/" + NUL */
 		if (ri->query_string) {
-			buflen += strlen(ri->query_string);
+			buflen += strlen(ri->query_string) + 1;
 		}
 		new_path = (char *)mg_malloc_ctx(buflen, conn->phys_ctx);
 		if (!new_path) {
 			mg_send_http_error(conn, 500, "out or memory");
 		} else {
-			mg_get_request_link(conn, new_path, buflen - 1);
+			new_path[0] = '.';
+			new_path[1] = '/';
+			mg_url_encode(seg, new_path + 2, buflen - 2);
 			strcat(new_path, "/");
 			if (ri->query_string) {
 				/* Append ? and query string */
