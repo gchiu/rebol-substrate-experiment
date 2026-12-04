@@ -65,7 +65,9 @@ grep -r -l -i 'sqlite' config/presets config/help 2>/dev/null | grep -q . && bad
 nh=0; for f in config/presets/*.config; do
     case " $(kvv "$f" CAPABILITIES) " in *" http "*) nh=$((nh + 1)) ;; esac
 done
-[ "$nh" -ge 4 ] && ok "$nh presets include http (the menu shows the HTTPS warning on each)" || bad "http presets: $nh"
+# 3 since RC1: services-web, services-https-app, worlds-base (Standard no
+# longer has the HTTPS server, owner decision B2)
+[ "$nh" -ge 3 ] && ok "$nh presets include http (the menu shows the HTTPS warning on each)" || bad "http presets: $nh"
 
 echo "== 3 distributions (config/distributions)"
 titles=; for f in $(for x in config/distributions/*.dist; do echo "$(kvv "$x" ORDER) $x"; done | sort -n | cut -d' ' -f2); do
@@ -88,8 +90,17 @@ done
 [ -f config/help/dist-custom.txt ] && fmt config/help/dist-custom.txt && ok "Custom build help" || bad "dist-custom.txt"
 grep -q 'development runtime' config/help/dist-worlds.txt && grep -q 'not the complete Glon Worlds W5.7 messaging' config/help/dist-worlds.txt \
   && ok "Worlds: a development runtime, not the complete W5.7 messaging application" || bad "Worlds wording"
+# RC1 (owner decision B2): Glon Standard is the validated general-purpose
+# configuration, without the HTTPS server (that is Glon Services) or net
 sc=" $(kvv config/presets/standard.config CAPABILITIES) "
-case $sc in *" file "*) case $sc in *" http "*) ok "Glon Standard keeps file and the HTTPS server (validated standard preset)" ;; *) bad "standard preset: no http" ;; esac ;; *) bad "standard preset: no file" ;; esac
+sl=" $(kvv config/presets/standard.config LIBRARIES) "
+case $sc in *" http "*|*" net "*) bad "standard preset: http or net in Standard ($sc)" ;;
+  *" file "*) case $sc in *" loop "*) ;; *) sc=nl ;; esac
+    [ "$sc" = nl ] && bad "standard preset: no loop" || case $sl in *" json "*) [ "$(kvv config/presets/standard.config PROFILE)" = general ] \
+      && ok "Glon Standard: general, file and loop, the Standard libraries and json; no http, no net" || bad "standard preset: profile not general" ;;
+    *) bad "standard preset: no json" ;; esac ;;
+  *) bad "standard preset: no file ($sc)" ;; esac
+grep -q 'string-parse' config/presets/standard.config && bad "standard preset: experimental string-parse" || ok "Glon Standard does not include the experimental string PARSE"
 cl=$(grep -h -i 'http client\|an http client' config/help/*.txt config/distributions/*.dist | grep -v -i -E 'not|no http client|no client')
 [ -z "$cl" ] && ok "no HTTP client is advertised (only 'server only' statements)" || bad "client wording: $cl"
 

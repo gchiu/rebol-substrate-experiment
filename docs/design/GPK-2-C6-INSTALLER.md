@@ -1,6 +1,10 @@
 # GPK-2 C6 revision 3: an installer-style distribution selector (proposal, for review)
 
-Status: **approved and implemented** (with Glon Standard kept as files + HTTPS server, per review). It follows hands-on testing
+Status: **approved and implemented** (with Glon Standard kept as files + HTTPS server, per review).
+**RC1 change (owner decision B2, 2026-12-05):** Glon Standard is now the
+validated general-purpose configuration, `general` + `file loop` + the Standard
+libraries + `json`, with no HTTPS server (Glon Services has it). The screens and
+tables below show the original C6 contents. It follows hands-on testing
 of the C6 usability revision (`a5da3a3f`, run 46824875584). That menu
 exposes engineering choices too early. The default experience becomes a
 short list of ready-made **Glon distributions** plus **Custom build**.

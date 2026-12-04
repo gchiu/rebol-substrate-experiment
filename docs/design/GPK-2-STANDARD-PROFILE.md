@@ -208,7 +208,8 @@ settle it.
      experimental until it passes);
    - the CivetWeb HTTPS client investigation (decision 2);
    - only then the Standard preset and distribution (`native-cli`,
-     `general`, `file loop`, the text set plus `json`).
+     `general`, `file loop`, the text set plus `json`). **Done for RC1
+     (owner decision B2, 2026-12-05): `config/presets/standard.config`.**
 6. **Optional, deferred:** have `glon` load selected libraries at start
    (like `loop`), so programs need not name them. That changes `glon.c`
    and needs its own review.

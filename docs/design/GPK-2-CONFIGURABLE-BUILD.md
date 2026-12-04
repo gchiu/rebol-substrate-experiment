@@ -1,7 +1,10 @@
 # GPK-2: configurable Glon builds (design, for review)
 
-**Status:** design only. Nothing here is implemented, and no build behaviour
-changes.
+**Status:** implemented (GPK-2, C1–C6, P1, L1–L3, HC2), verified on the GitHub
+Ubuntu runner; this file is the original design, kept for its reasoning. The
+current reference is `config/README.md`, and the newcomer guide is
+`docs/GETTING-STARTED.md`. (It was written as "design only" before
+implementation; corrected for RC1.)
 
 **Basis:** tag `glon-worlds-dev-base-1` (`aaf2bf88`: K2 + R2 + R3 + TASK-ITER-1).
 

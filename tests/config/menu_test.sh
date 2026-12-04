@@ -261,7 +261,7 @@ printf 'custom\nquit\n' | GLON_MENU_TRACE="$tmp/c5.trace" $RM --ui=plain --file 
 echo "== 14 the distribution screen and pages"
 dmenu "$tmp/d.config" "$tmp/14.out" '\n' --no-host-checks; rc=$?
 ds=$(screen "$tmp/14.out" 'Choose a Glon distribution')
-for t in 'Minimal Glon .*Ready' 'Glon Standard .*files and an HTTPS server .*Ready' 'Glon Intent .*Not yet integrated' 'Glon Services .*Ready' \
+for t in 'Minimal Glon .*Ready' 'Glon Standard .*files, loops and the Standard libraries .*Ready' 'Glon Intent .*Not yet integrated' 'Glon Services .*Ready' \
          'Glon Worlds .*development runtime .*Ready (development)' 'Glon Games .*Not yet integrated' 'Glon WASM .*Ready' 'Custom build .*choose everything yourself'; do
     echo "$ds" | grep -q "$t" || bad "distribution line: $t"
 done
@@ -271,10 +271,10 @@ echo "$ds" | grep -q '^ \* 2) standard ' && ok "a new file starts at Glon Standa
 dmenu "$tmp/d.config" "$tmp/14b.out" 'standard\n\nintent\n\ngames\n\nworlds\n\nservices\n\n\n' --no-host-checks; rc=$?
 [ $rc = 1 ] && [ ! -f "$tmp/d.config" ] && ok "reading pages and choosing Back saves nothing" || bad "pages: exit $rc"
 sp=$(screen "$tmp/14b.out" 'Glon Standard')
-echo "$sp" | grep -q '^Availability   Ready: a tested combination' && echo "$sp" | grep -q '^Contains       the glon command; file access; an HTTPS server (server' \
-  && echo "$sp" | grep -q '^This computer  ready to build' && echo "$sp" | grep -q 'does not give Glon programs an HTTP client' \
-  && echo "$sp" | grep -q '^! The HTTPS server is experimental' && grep -q 'Build or back? \[b = build, Enter = back\]' "$tmp/14b.out" \
-  && ok "Glon Standard page: explanation, availability, contents, readiness, server-only HTTPS, warning, Build/Back" || bad "standard page: $(echo "$sp" | head -12 | tr '\n' '|')"
+echo "$sp" | grep -q '^Availability   Ready: a tested combination' && echo "$sp" | grep -q '^Contains       the glon command; file access; constant-depth loops' \
+  && echo "$sp" | grep -q '^This computer  ready to build' && echo "$sp" | grep -q 'Not included: the HTTPS server (choose Glon Services)' \
+  && ! echo "$sp" | grep -q '^! The HTTPS server is experimental' && grep -q 'Build or back? \[b = build, Enter = back\]' "$tmp/14b.out" \
+  && ok "Glon Standard page: explanation, availability, contents, readiness, no HTTPS server and no warning (RC1, B2), Build/Back" || bad "standard page: $(echo "$sp" | head -12 | tr '\n' '|')"
 for n in Intent Games; do
     ip=$(sed -n "/== Glon $n ==/,/(Enter = back)/p" "$tmp/14b.out")
     echo "$ip" | grep -q 'Availability   Not yet integrated' && ! echo "$ip" | grep -q 'Build or back' \
@@ -312,7 +312,7 @@ ni() { $NI "$@" > "$tmp/ni.out" 2>&1; mkrc "$tmp/ni.out" $?; }
 [ "$(ni DIST=standard)" = 0 ] && [ "$(sel() { grep -v '^#' "$1"; }; sel "$tmp/ni.config" | tr '\n' ' ')" = "$(grep -v '^#' config/presets/standard.config | tr '\n' ' ')" ] \
   && grep -q 'not built (no BUILD=1)' "$tmp/ni.out" && ok "DIST=standard: saved exactly the standard preset, not built" || bad "DIST=standard save"
 [ "$(ni DIST=standard)" = 0 ] && ok "the same configuration again: no overwrite question" || bad "same again"
-[ "$(ni DIST=minimal)" = 4 ] && grep -q 'already holds a different configuration' "$tmp/ni.out" && grep -q 'CAPABILITIES=file http' "$tmp/ni.config" \
+[ "$(ni DIST=minimal)" = 4 ] && grep -q 'already holds a different configuration' "$tmp/ni.out" && grep -q 'CAPABILITIES=file loop' "$tmp/ni.config" \
   && ok "a different saved file is protected (4) and left unchanged" || bad "overwrite protection"
 [ "$(ni DIST=minimal OVERWRITE=1)" = 0 ] && [ "$(sed -n 's/^CAPABILITIES=//p' "$tmp/ni.config")" = "" ] && ok "OVERWRITE=1 replaces it" || bad "OVERWRITE=1"
 [ "$(ni DIST=wasm MODULE=kaka OVERWRITE=1)" = 0 ] && [ "$(sed -n 's/^TARGET=//p' "$tmp/ni.config")" = wasm-kaka ] \
@@ -337,9 +337,9 @@ if [ "${GPK2_MENU_BUILD:-0}" = 1 ]; then
     make --no-print-directory menuconfig DIST=standard BUILD=1 MENUCONFIG_FILE="$tmp/ok.config" > "$tmp/ok.out" 2>&1; rc=$(mkrc "$tmp/ok.out" $?)
     man=$(sed -n 's/^  manifest         \([^ ]*\) .*/\1/p' "$tmp/ok.out"); lg=$(sed -n 's/^  build log        //p' "$tmp/ok.out")
     [ $rc = 0 ] && grep -q 'Glon Standard: BUILT.' "$tmp/ok.out" && [ -f "$man" ] && grep -q '(record: reproducible)' "$tmp/ok.out" && [ -f "$lg" ] \
-      && grep -q 'run it           .*/glon your-program.glon --io-root DIR --allow-file-read --allow-file-write --host-bridge native' "$tmp/ok.out" \
-      && grep -q 'DO NOT EXPOSE IT TO THE PUBLIC INTERNET' "$tmp/ok.out" && ./glon "$man" > /dev/null 2>&1 \
-      && ok "DIST=standard BUILD=1: BUILT, glon runs, manifest reproducible, log, run line, HTTPS warning" || bad "standard build: exit $rc: $(tail -8 "$tmp/ok.out" | tr '\n' '|')"
+      && grep -q 'run it           .*/glon your-program.glon --io-root DIR --allow-file-read --allow-file-write$' "$tmp/ok.out" \
+      && ! grep -q 'DO NOT EXPOSE IT TO THE PUBLIC INTERNET' "$tmp/ok.out" && ./glon "$man" > /dev/null 2>&1 \
+      && ok "DIST=standard BUILD=1: BUILT, glon runs, manifest reproducible, log, run line (no HTTPS server, no warning)" || bad "standard build: exit $rc: $(tail -8 "$tmp/ok.out" | tr '\n' '|')"
     if command -v emcc >/dev/null 2>&1; then
         for f in demo/shop/glon.wasm; do [ -f "$f" ] && cp -p "$f" "$tmp/saved-shop.wasm"; done
         make --no-print-directory menuconfig DIST=wasm MODULE=shop BUILD=1 MENUCONFIG_FILE="$tmp/w.config" > "$tmp/w.out" 2>&1; rc=$(mkrc "$tmp/w.out" $?)

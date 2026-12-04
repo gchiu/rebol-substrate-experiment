@@ -1,6 +1,15 @@
-Glon Standard: everyday command-line Glon with file access and an HTTPS server.
+Glon Standard: everyday command-line Glon with files, loops and the Standard libraries.
 
 The everyday command-line Glon.  Run Glon programs that read and write
-files in a directory you allow, and that serve web pages over HTTPS on
-your own machine.  The HTTPS part is a server: it answers requests made to
-it; it does not give Glon programs an HTTP client.
+files in a directory you allow, loop without running out of stack, and use
+the Standard libraries: text search, split and join, lists, block helpers,
+number helpers, block PARSE, JSON and atomic file replacement.  It uses the
+general memory profile (about 11 MB), so programs and data have room.
+
+The libraries are staged in glon-lib/; a program names the ones it uses on
+the command line before its own file, for example
+  ./glon glon-lib/strings-text.glon glon-lib/json.glon your-program.glon
+
+Not included: the HTTPS server (choose Glon Services), the HTTPS client
+(net: optional, provisional, Linux only, in Custom build) and string PARSE
+(experimental, in Custom build).

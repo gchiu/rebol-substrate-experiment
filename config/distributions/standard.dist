@@ -7,5 +7,5 @@ TITLE=Glon Standard
 ORDER=20
 STATE=ready
 PRESETS=standard
-SUMMARY=files and an HTTPS server
-CONTAINS=the glon command; file access; an HTTPS server (server only); the standard Glon libraries; 64K reference memory
+SUMMARY=files, loops and the Standard libraries
+CONTAINS=the glon command; file access; constant-depth loops; the Standard libraries (text, lists, blocks, numbers, block PARSE, JSON, atomic file writes); general memory (about 11 MB)
