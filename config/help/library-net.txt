@@ -1,0 +1,5 @@
+HTTPS client vocabulary: net/get, net/request and response accessors (with the net feature).
+
+Ordinary Glon over the net feature's host request/reply boundary: it queues
+one GET request and hands the response record, or SIN! 'net ID URL, to the
+caller's closures.  Needs strings-ext and loop.  Source: modules/net.glon.

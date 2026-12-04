@@ -1,0 +1,5 @@
+libcurl development files, for the net feature.
+
+On Debian/Ubuntu: apt-get install libcurl4-openssl-dev.  glon links the
+system's shared libcurl; nothing is bundled.  Or point CURL_CFLAGS and
+CURL_LIBS at another installation.

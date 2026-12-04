@@ -1,0 +1,15 @@
+# config/options/net.option -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=net
+KIND=capability
+ORDER=50
+TITLE=HTTPS client (GET; system libcurl)
+MODULE=net
+LIBRARIES=strings-ext net
+REQUIRES=loop
+CONFLICTS=
+PROFILE_REQUIRES=MANAGED_CELLS>=262144
+TARGETS=native-cli
+PLATFORMS=linux
+HOST_DEPS=libcurl pthread
+STATUS=provisional
+HELP=GPK-2 HC2: net/get and net/request (GET) with certificate and hostname verification always on.  Run with --allow-net (and optionally --net-allow-host H, --net-ca-file F).  Linux only until the platform matrix.

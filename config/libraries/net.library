@@ -1,0 +1,10 @@
+# config/libraries/net.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=net
+PATH=modules/net.glon
+COST_CODE=31
+COST_LOADER=1934
+COST_GLOBALS=24
+COST_SYMBOLS=93
+COST_SITES=16
+REQUIRES_LIBS=strings-ext loop
+TITLE=HTTPS client vocabulary: net/get, net/request, response accessors (with the net feature)

@@ -1,0 +1,20 @@
+HTTPS client: net/get and net/request (GET) over the system libcurl; provisional, Linux only.
+
+Compiles an HTTPS client into glon, independent of the http server feature.
+A Glon program asks for a URL with net/get or net/request and later receives
+the response (status, headers, body bytes) or a SIN! 'net failure in its own
+closures.  Certificate-chain and hostname verification are always on, with
+TLS 1.2 or later; plain http is allowed only to a loopback host.  Redirects
+are followed by glon itself (at most 5 by default, never https to http).
+Bodies are capped (64 KiB by default, 128 KiB host cap; --net-max-body).
+Network access is denied unless glon runs with --allow-net; --net-allow-host
+restricts it to named hosts and --net-ca-file sets the trusted CAs.
+Needs the loop feature and a profile with at least 262,144 managed cells
+(general).  Building it needs the libcurl development files and POSIX threads.
+Loads the Glon libraries strings-ext and net.
+
+Limitations:
+- net: GET only (POST, PUT and file downloads are later stages).
+- net: Linux only; macOS, Windows and WASM are not supported yet.
+- net: one request at a time; a body must fit the managed and loader heaps.
+- net: not usable from an http handler (refused with SIN! 'net 'unsupported).

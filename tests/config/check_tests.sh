@@ -180,6 +180,23 @@ out=$($G check --config tests/config/string-parse/sp-64k.config --no-host-checks
 echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^EST_LOADER=8538/14800$' && ok "string-parse on the 64K map (loop + strings-ext): valid, loader 8538/14800 (estimate)" || bad "sp-64k: $(echo "$out" | grep -E 'RESULT|EST_LOADER|ERROR')"
 sh scripts/glon-config.sh list 2>/dev/null | grep -q '^LIBRARY name=string-parse .* status=experimental$' && ok "the catalogue lists string-parse as experimental" || bad "list: no experimental status"
 
+# GPK-2 HC2: the HTTPS client capability (net)
+out=$($G check --profile general --capabilities net --no-host-checks --format=kv)
+echo "$out" | grep -q '^STATUS=invalid' && echo "$out" | grep -q "^ERROR rule=requires option=net missing=loop " \
+  && ok "net without loop: INVALID, requires loop" || bad "net without loop: $(echo "$out" | grep -E 'STATUS|ERROR')"
+out=$($G check --profile constrained --capabilities "loop net" --no-host-checks --format=kv)
+echo "$out" | grep -q "^ERROR rule=profile option=net predicate=MANAGED_CELLS>=262144 " && echo "$out" | grep -q 'fix="choose a profile with MANAGED_CELLS>=262144: .*general' \
+  && ok "net on the 64K map: INVALID (MANAGED_CELLS>=262144), general offered" || bad "net 64K: $(echo "$out" | grep -E 'STATUS|ERROR')"
+out=$($G check --target wasm-standalone --capabilities net --no-host-checks --format=kv)
+echo "$out" | grep -q "^ERROR rule=target target=wasm-standalone option=net " && ok "net on a WASM target: INVALID (target)" || bad "net wasm: $(echo "$out" | grep -E 'STATUS|ERROR')"
+out=$($G check --profile general --capabilities "loop net" --platform windows --no-host-checks --format=kv)
+echo "$out" | grep -q "^ERROR rule=platform option=net platform=windows " && ok "net on Windows: INVALID (Linux only in HC2)" || bad "net windows: $(echo "$out" | grep -E 'STATUS|ERROR')"
+for c in net-general net-file-general net-http-general; do
+    out=$($G check --config tests/config/net/$c.config --no-host-checks --format=kv)
+    echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^HOST_DEPS=.*libcurl' \
+      && ok "$c: valid ($(echo "$out" | sed -n 's/^STATUS=//p'), $(echo "$out" | sed -n 's/^CODE_FREE=//p') code cells free), needs libcurl" || bad "$c: $(echo "$out" | grep -E 'RESULT|STATUS|ERROR')"
+done
+
 # C6: the budget breakdown behind CODE_FREE, for the menu
 out=$($G check --profile server-https --capabilities file,http --libraries "json web" --no-host-checks --format=kv)
 c=$(echo "$out" | sed -n 's/^CODE_CAP=//p'); r=$(echo "$out" | sed -n 's/^CODE_RESERVED=//p')
