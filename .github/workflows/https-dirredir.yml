@@ -1,0 +1,57 @@
+# GLON-HTTPS-DIRREDIR-1: the CivetWeb directory-redirect fix, Linux only.
+# Runs the new redirect acceptance test and the existing HTTPS regression
+# suites (G1, G2, G3, G3A) plus make test on one Ubuntu runner.  Not the
+# five-platform matrix.  Triggered by pushes to fix/civetweb-* and by hand.
+name: HTTPS directory redirect (Linux)
+
+on:
+  push:
+    branches: ['fix/civetweb-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: https-dirredir-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  S1_FROZEN: f90496c26dc45c7a387d8fc8639cd2781507d3d2
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libssl-dev openssl libsqlite3-dev curl python3
+      - name: Frozen S1
+        run: |
+          git fetch origin '+refs/tags/s1-frozen-v1:refs/tags/s1-frozen-v1'
+          test "$(git rev-parse 's1-frozen-v1^{commit}')" = "$S1_FROZEN"
+          bash check-frozen-s1.sh
+      - name: Steps (serial; all run, logs kept)
+        run: |
+          mkdir -p logs; rc=0
+          for t in https-dirredir-test test https-g1-test https-g2-test https-g3-test https-g3a-test; do
+            echo "::group::$t"
+            if make --no-print-directory $t > logs/$t.log 2>&1; then echo "PASS $t" | tee -a logs/summary.txt
+            else echo "FAIL $t" | tee -a logs/summary.txt; rc=1; fi
+            tail -40 logs/$t.log
+            echo "::endgroup::"
+          done
+          cat logs/summary.txt >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: https-dirredir-logs-${{ github.run_number }}
+          path: logs/
