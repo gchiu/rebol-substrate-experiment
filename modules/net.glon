@@ -1,0 +1,195 @@
+;; modules/net.glon -- GPK-2 HC2: the optional HTTPS client (MODULES=net).
+;;
+;; Ordinary Glon over a host request/reply boundary, like file.glon.  It adds
+;; no primitive and no HOST id.  The host (glon_net.c, libcurl) owns sockets,
+;; TLS verification, redirects and limits; this library owns the request
+;; description and hands the response to the caller's closures.
+;;
+;;   net/get url success failure
+;;   net/request spec success failure
+;;       spec: an alternating key/value block, e.g.
+;;         reduce [ 'url "https://example.org/"
+;;                  'headers reduce [ "Accept" "application/json" ]
+;;                  'timeout 5000 'connect-timeout 2000
+;;                  'max-body 65536 'redirects 5 ]
+;;       keys: method (only "GET" in HC2), url (required), headers (none or
+;;       an alternating block of name/value strings), timeout and
+;;       connect-timeout (ms), max-body (bytes), redirects (count).  A missing
+;;       key takes the host default: timeout 30000, connect-timeout 10000,
+;;       max-body 65536 (at most the host's --net-max-body), redirects 5.
+;;
+;; The request is asynchronous.  It returns none at once; the host performs it
+;; after the current evaluation and later calls success with a response
+;; record, or failure with SIN! 'net ID URL, where ID is one of
+;;   denied bad-url bad-spec dns connect timeout tls-verify tls protocol
+;;   too-large redirects
+;; An HTTP 4xx or 5xx status is a response, not a failure.  A judge around
+;; net/get cannot catch these: they arrive in a later turn, in the closures.
+;; Raised at once (SIN! 'net): busy (a request is already outstanding),
+;; bad-url (url not a string), bad-spec (spec not a block, odd length, an
+;; unknown key, a non-integer limit), unsupported (a method other than GET,
+;; or a request from inside an http handler).
+;;
+;; Response accessors (r is the record success receives):
+;;   net/status r        the HTTP status integer
+;;   net/url r           the final URL (a STRING!) after redirects
+;;   net/headers r       alternating name/value STRING!s; names lower-case
+;;   net/header r name   the first value whose name matches name ignoring
+;;                       ASCII case, or none
+;;   net/body r          the body bytes (a STRING!; any byte values)
+;;   net/response? v     1 if v is a response record, else 0
+;;
+;; One request may be outstanding (as in file.glon); a callback may issue the
+;; next one.  Requires strings-ext (s/at) and loop (loop/while).
+[
+net/next-id: 0
+net/pending: none
+net/pending-id: 0
+net/pending-record: none
+net/pending-request: none
+;; set by the CLI while an http listener runs: its single worker cannot wait
+;; for a client reply, so requests from handlers are refused (HC2)
+net/serving: none
+
+net/keys: [ method url headers timeout connect-timeout max-body redirects ]
+
+net/block?: masm 1 [ LIT 16 MOD LIT T_BLOCK EQ LIT 16 MUL ARITY 1 EXIT ]
+
+;; 1 if key is one of net/keys
+net/known-key?: func [key] [
+    net-kk: 0
+    net-kf: 0
+    loop/while [ < net-kk block-len net/keys ] [
+        either = block-at net/keys net-kk key [ net-kf: 1 net-kk: block-len net/keys ] [ net-kk: + net-kk 1 ]
+    ]
+    net-kf
+]
+
+;; check a spec block's shape: a block of key/value pairs with known keys
+net/check-spec: func [spec] [
+    either net/block? spec [ none ] [ raise create-sin 'net 'bad-spec spec ]
+    either = 0 - block-len spec * 2 / block-len spec 2 [ none ] [ raise create-sin 'net 'bad-spec 'odd-length ]
+    net-ck: 0
+    loop/while [ < net-ck block-len spec ] [
+        either net/known-key? block-at spec net-ck [ none ] [ raise create-sin 'net 'bad-spec block-at spec net-ck ]
+        net-ck: + net-ck 2
+    ]
+    none
+]
+
+;; the value after key in a checked spec, or none
+net/opt: func [spec key] [
+    net-ok: 0
+    net-ov: none
+    loop/while [ < net-ok block-len spec ] [
+        either = block-at spec net-ok key [ net-ov: block-at spec + net-ok 1 net-ok: block-len spec ] [ net-ok: + net-ok 2 ]
+    ]
+    net-ov
+]
+
+;; an integer limit, or none for the host default
+net/int-opt: func [spec key] [
+    net-iv: net/opt spec key
+    either = net-iv none [ none ] [
+        either s/raw-int? net-iv [ net-iv ] [ raise create-sin 'net 'bad-spec key ]
+    ]
+]
+
+net/request: func [spec success failure] [
+    either net/serving [ raise create-sin 'net 'unsupported 'http-handler ] [ none ]
+    either net/pending [ raise create-sin 'net 'busy net/pending-id ] [ none ]
+    net/check-spec spec
+    net-m: net/opt spec 'method
+    either = net-m none [ none ] [
+        either either s/raw-string? net-m [ str-eq net-m "GET" ] [ 0 ] [ none ] [
+            raise create-sin 'net 'unsupported net-m
+        ]
+    ]
+    net-u: net/opt spec 'url
+    either s/raw-string? net-u [ none ] [ raise create-sin 'net 'bad-url net-u ]
+    net-h: net/opt spec 'headers
+    either either = net-h none [ 1 ] [ net/block? net-h ] [ none ] [ raise create-sin 'net 'bad-spec 'headers ]
+    net-t: net/int-opt spec 'timeout
+    net-c: net/int-opt spec 'connect-timeout
+    net-b: net/int-opt spec 'max-body
+    net-r: net/int-opt spec 'redirects
+    net/next-id: + net/next-id 1
+    net/pending-id: net/next-id
+    net/pending-record: reduce [ net/next-id :success :failure net-u ]
+    net/pending-request: reduce [ net/next-id net-u net-h net-t net-c net-b net-r ]
+    net/pending: 1
+    none
+]
+
+net/get: func [url success failure] [
+    net/request reduce [ 'url url ] :success :failure
+]
+
+;; the host takes the queued request (or none) between evaluations
+net/take-request: func [] [
+    either net/pending [ net/pending-request ] [ none ]
+]
+
+;; the host's reply: status 'ok with the response parts, or a failure id
+net/reply: func [id status code url headers body] [
+    either either net/pending [ = id net/pending-id ] [ 0 ] [
+        net-rs: block-at net/pending-record 1
+        net-rf: block-at net/pending-record 2
+        net-ra: block-at net/pending-record 3
+        net/pending: none
+        net/pending-record: none
+        net/pending-request: none
+        either = status 'ok [
+            net-rs reduce [ 'net-response code url headers body ]
+        ] [
+            net-rf create-sin 'net status net-ra
+        ]
+    ] [
+        raise create-sin 'net 'stale-reply id
+    ]
+]
+
+;; ---- the response record ----
+net/response?: func [r] [
+    either net/block? r [
+        either = block-len r 5 [ either = block-at r 0 'net-response [ 1 ] [ 0 ] ] [ 0 ]
+    ] [ 0 ]
+]
+
+net/check: func [r] [
+    either net/response? r [ r ] [ raise create-sin 'type 'net-response r ]
+]
+
+net/status: func [r] [ block-at net/check r 1 ]
+net/url: func [r] [ block-at net/check r 2 ]
+net/headers: func [r] [ block-at net/check r 3 ]
+net/body: func [r] [ block-at net/check r 4 ]
+
+;; name (any case) equals the stored lower-case header name
+net/name-eq?: func [stored name] [
+    either = s/length stored s/length name [
+        net-ni: 0
+        net-ne: 1
+        loop/while [ < net-ni s/length name ] [
+            net-nc: s/at name net-ni
+            either either < net-nc 65 [ 0 ] [ < net-nc 91 ] [ net-nc: + net-nc 32 ] [ none ]
+            either = net-nc s/at stored net-ni [ net-ni: + net-ni 1 ] [ net-ne: 0 net-ni: s/length name ]
+        ]
+        net-ne
+    ] [ 0 ]
+]
+
+net/header: func [r name] [
+    either s/raw-string? name [ none ] [ raise create-sin 'type 'net/header name ]
+    net-hs: net/headers r
+    net-hi: 0
+    net-hv: none
+    loop/while [ < net-hi block-len net-hs ] [
+        either net/name-eq? block-at net-hs net-hi name [
+            net-hv: block-at net-hs + net-hi 1
+            net-hi: block-len net-hs
+        ] [ net-hi: + net-hi 2 ]
+    ]
+    net-hv
+]
+]

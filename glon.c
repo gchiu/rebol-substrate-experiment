@@ -34,6 +34,14 @@
 #ifdef GLON_MODULE_HTTP
 #include "glon_http.h"
 #endif
+#ifdef GLON_MODULE_NET
+#include "glon_net.h"
+#include <stdarg.h>
+#include <time.h>
+#endif
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_NET)
+#define GLON_MODULE_OPTIONS 1
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -154,7 +162,7 @@ static int load_default_libraries(void) {
         if (k == 1) { FILE *f = fopen(path, "r"); if (!f) continue; fclose(f); }
         if (load_library(path) != 0) return -1;
     }
-#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_TASK)
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_TASK) || defined(GLON_MODULE_NET)
     /* strings-ext supplies s/from-int, used by the HTTP status JSON and by
      * file.glon's write loop.  It is staged for every build but loaded only
      * when an optional module needs it (GLON-C3-2: the task module too, as in
@@ -180,6 +188,12 @@ static int load_default_libraries(void) {
     /* TASK-ITER-1: loop/while, loop/repeat, loop/range (ordinary Glon over the
      * evaluator's RUN-BLOCK); needs no other library. */
     snprintf(path, sizeof path, "%s/glon-lib/loop.glon", exe_dir);
+    if (load_library(path) != 0) return -1;
+#endif
+#ifdef GLON_MODULE_NET
+    /* GPK-2 HC2: the HTTPS client vocabulary; needs strings-ext and loop
+     * (the net capability REQUIRES loop) */
+    snprintf(path, sizeof path, "%s/glon-lib/net.glon", exe_dir);
     if (load_library(path) != 0) return -1;
 #endif
     return 0;
@@ -232,7 +246,7 @@ static void report_outcome(const r0_s1_outcome *out, const char *path) {
     }
 }
 
-#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP)
+#ifdef GLON_MODULE_OPTIONS
 /* ---- optional module options -------------------------------------------- */
 
 #ifdef R0S1_HOST_VALUES
@@ -254,6 +268,9 @@ typedef struct {
     glon_http_config http;
     int http_report;
 #endif
+#ifdef GLON_MODULE_NET
+    glon_net_policy net;
+#endif
 } module_options;
 
 static int parse_uint_opt(const char *s, unsigned *out) {
@@ -271,6 +288,9 @@ static void module_options_init(module_options *o) {
 #endif
 #ifdef GLON_MODULE_HTTP
     glon_http_config_default(&o->http);
+#endif
+#ifdef GLON_MODULE_NET
+    glon_net_policy_default(&o->net);
 #endif
 }
 
@@ -290,6 +310,11 @@ static void module_usage(void) {
         "            [--http-timeout-ms N] [--http-max-request-size N]\n"
         "            [--http-max-body N] [--http-keep-alive] [--http-report]\n"
         "            [--http-stop-event NAME]");
+#endif
+#ifdef GLON_MODULE_NET
+    fprintf(stderr,
+        " [--allow-net] [--net-allow-host HOST]... [--net-ca-file FILE]\n"
+        "            [--net-max-body BYTES] [--net-report]");
 #endif
 #ifdef R0S1_HOST_VALUES
     fprintf(stderr, " [--host-bridge source|native]");
@@ -366,6 +391,22 @@ static int parse_module_options(int argc, char **argv, int *first_file,
             o->http.stop_event = argv[i];
         }
 #endif
+#ifdef GLON_MODULE_NET
+        else if (!strcmp(a, "--allow-net")) {
+            o->net.allow = 1;
+        } else if (!strcmp(a, "--net-allow-host")) {
+            if (++i >= argc || !argv[i][0] || o->net.nhosts >= GLON_NET_MAX_ALLOW_HOSTS) return -1;
+            o->net.hosts[o->net.nhosts++] = argv[i];
+        } else if (!strcmp(a, "--net-ca-file")) {
+            if (++i >= argc || !argv[i][0]) return -1;
+            o->net.ca_file = argv[i];
+        } else if (!strcmp(a, "--net-max-body")) {
+            unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v > GLON_NET_BODY_ABS) return -1;
+            o->net.max_body_hard = v;
+        } else if (!strcmp(a, "--net-report")) {
+            o->net.report = 1;
+        }
+#endif
 #ifdef R0S1_HOST_VALUES
         else if (!strcmp(a, "--host-bridge")) {
             if (++i >= argc) return -1;
@@ -385,7 +426,7 @@ static int parse_module_options(int argc, char **argv, int *first_file,
     *first_file = i;
     return 0;
 }
-#endif /* GLON_MODULE_FILE || GLON_MODULE_HTTP */
+#endif /* GLON_MODULE_OPTIONS */
 
 #ifdef GLON_MODULE_FILE
 /* ---- optional native file module driver --------------------------------- */
@@ -757,6 +798,247 @@ static int pump_file_io(void *user) {
 }
 #endif /* GLON_MODULE_FILE */
 
+#ifdef GLON_MODULE_NET
+/* ---- optional HTTPS client driver (GPK-2 HC2) ---------------------------- */
+/* net.glon queues one request; after each evaluation the CLI takes it with
+ * [ net/take-request ], validates it, and runs it on a worker thread
+ * (glon_net.c, libcurl).  While it is in flight the file queue is drained, so
+ * a file job finishes without waiting for the network.  The reply is built
+ * with the host value builder (binary-safe, no source text):
+ *   [ net/reply ID 'ok CODE mk-string [url] reduce [ mk-string [name] mk-string [value] ... ] mk-string [body] ]
+ *   [ net/reply ID 'FAILURE 0 none none none ]
+ * A reply too large for the loader heap is delivered as 'too-large. */
+
+static int net_run_expression(const char *src, r0_s1_outcome *oc) {
+    cell save_lhp = M[GC_LOADER_HP];
+    int perr = 0;
+    cell prog = r0_s1_parse(src, &perr);
+    if (perr) { r0_s1_session_parse_error(oc); M[GC_LOADER_HP] = save_lhp; return -1; }
+    int r = r0_s1_session_run_block(prog, oc);
+    M[GC_LOADER_HP] = save_lhp;
+    return r;
+}
+
+/* a STRING! cell as a C buffer (NUL-terminated copy for text fields) */
+static int net_string(cell v, unsigned char *buf, size_t cap, size_t *len) {
+    if (r0_tag(v) != T_STRING) return -1;
+    cell p = r0_untag(v);
+    cell n = M[p];
+    if (n < 0 || (size_t)n >= cap) return -1;
+    for (cell j = 0; j < n; j++) buf[j] = (unsigned char)M[p + 1 + j];
+    buf[n] = 0;
+    *len = (size_t)n;
+    return 0;
+}
+
+/* an optional limit: NONE keeps the default */
+static int net_limit(cell v, unsigned *out, const char *key, char *detail, size_t detcap) {
+    if (v == R0_NONE) return 0;
+    if (r0_tag(v) != T_INT || int_val(v) < 0 || int_val(v) > 0x7fffffff) {
+        snprintf(detail, detcap, "%s must be a non-negative integer", key);
+        return -1;
+    }
+    *out = (unsigned)int_val(v);
+    return 0;
+}
+
+static void net_report(const glon_net_policy *p, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
+static void net_report(const glon_net_policy *p, const char *fmt, ...) {
+    if (!p->report) return;
+    va_list ap;
+    va_start(ap, fmt);
+    fputs("glon: net: ", stderr);
+    vfprintf(stderr, fmt, ap);
+    fputc('\n', stderr);
+    va_end(ap);
+}
+
+static int net_deliver(const glon_net_policy *pol, uint32_t id, glon_net_response *r,
+                       char *err, size_t errcap) {
+    for (int attempt = 0; attempt < 2; attempt++) {
+        r0_s1_hv h;
+        r0_s1_hv_begin(&h);
+        cell e[12];
+        int n = 0;
+        e[n++] = r0_s1_hv_word(&h, "net/reply");
+        e[n++] = r0_s1_hv_int(&h, (long long)id);
+        e[n++] = r0_s1_hv_lit(&h, glon_net_status_word(r->status));
+        if (r->status == GLON_NET_OK) {
+            static cell he[4 * GLON_NET_MAX_RESP_HEADERS + 1];
+            int hn = 0;
+            cell mk = r0_s1_hv_word(&h, "mk-string");
+            for (unsigned i = 0; i < r->nheaders; i++) {
+                he[hn++] = mk;
+                he[hn++] = r0_s1_hv_bytes(&h, r->hname[i], r->hname_len[i]);
+                he[hn++] = mk;
+                he[hn++] = r0_s1_hv_bytes(&h, r->hvalue[i], r->hvalue_len[i]);
+            }
+            e[n++] = r0_s1_hv_int(&h, r->code);
+            e[n++] = mk;
+            e[n++] = r0_s1_hv_bytes(&h, (const unsigned char *)r->final_url, strlen(r->final_url));
+            e[n++] = r0_s1_hv_word(&h, "reduce");
+            e[n++] = r0_s1_hv_block(&h, he, (size_t)hn);
+            e[n++] = mk;
+            e[n++] = r0_s1_hv_bytes(&h, r->body, r->body_len);
+        } else {
+            e[n++] = r0_s1_hv_int(&h, 0);
+            e[n++] = r0_s1_hv_word(&h, "none");
+            e[n++] = r0_s1_hv_word(&h, "none");
+            e[n++] = r0_s1_hv_word(&h, "none");
+        }
+        cell prog = r0_s1_hv_block(&h, e, (size_t)n);
+        int kind = r0_s1_hv_failed(&h);
+        if (kind) {
+            r0_s1_hv_abort(&h);
+            if (attempt == 0 && r->status == GLON_NET_OK && kind == R0S1_PARSE_LOADER_EXHAUSTED) {
+                /* the response does not fit the loader heap: refuse it */
+                r->status = GLON_NET_TOO_LARGE;
+                snprintf(r->detail, sizeof r->detail,
+                         "a %zu-byte response does not fit this profile's loader heap", r->body_len);
+                net_report(pol, "request %u: too-large: %s", id, r->detail);
+                continue;
+            }
+            snprintf(err, errcap, "net/reply could not be built (kind %d)", kind);
+            return -1;
+        }
+        r0_s1_outcome oc;
+        r0_s1_session_run_block(prog, &oc);
+        r0_s1_hv_end(&h);
+        if (oc.status != R0S1_OUT_OK) {
+            report_outcome(&oc, "net/reply");
+            snprintf(err, errcap, "net/reply callback failed (status %d)", oc.status);
+            return -1;
+        }
+        return 0;
+    }
+    snprintf(err, errcap, "net/reply could not be built");
+    return -1;
+}
+
+/* Take the queued request.  Returns 0 none pending, 1 worker started (*w,
+ * *id), 2 a failure was delivered at once (validation), -1 a driver error. */
+static int net_take(const glon_net_policy *pol, glon_net_worker **w, uint32_t *idp,
+                    long long *t0, char *err, size_t errcap) {
+    r0_s1_outcome oc;
+    (void)net_run_expression("[ net/take-request ]", &oc);
+    if (oc.status != R0S1_OUT_OK) { snprintf(err, errcap, "net/take-request failed (status %d)", oc.status); return -1; }
+    if (oc.count <= 0 || (oc.count == 1 && r0_s1_result(0, oc.count) == R0_NONE)) return 0;
+    cell v = r0_s1_result(0, oc.count);
+    if (oc.count != 1 || r0_tag(v) != T_BLOCK || M[r0_untag(v)] != 7) {
+        snprintf(err, errcap, "net/take-request did not return a 7-value block");
+        return -1;
+    }
+    cell p = r0_untag(v) + BLK_DATA;
+    if (r0_tag(M[p]) != T_INT || int_val(M[p]) <= 0) { snprintf(err, errcap, "net/take-request id"); return -1; }
+    uint32_t id = (uint32_t)int_val(M[p]);
+    static glon_net_request q;
+    static glon_net_response r;
+    glon_net_request_init(&q, pol);
+    memset(&r, 0, sizeof r);
+    q.id = id;
+    size_t len;
+    int st = GLON_NET_OK;
+    if (net_string(M[p + 1], (unsigned char *)q.url, sizeof q.url, &len) != 0 || strlen(q.url) != len) {
+        st = GLON_NET_BAD_URL;
+        snprintf(r.detail, sizeof r.detail, "url is not a string of at most %u bytes without NUL", GLON_NET_MAX_URL);
+    }
+    cell hv = M[p + 2];
+    if (st == GLON_NET_OK && hv != R0_NONE) {
+        cell hp = r0_tag(hv) == T_BLOCK ? r0_untag(hv) : 0;
+        cell hc = hp ? M[hp] : 0;
+        if (!hp || hc % 2) {
+            st = GLON_NET_BAD_SPEC;
+            snprintf(r.detail, sizeof r.detail, "headers must be an alternating name/value block");
+        }
+        for (cell i = 0; st == GLON_NET_OK && i < hc; i += 2) {
+            static unsigned char nb[GLON_NET_MAX_REQ_HEADER + 1], vb[GLON_NET_MAX_REQ_HEADER + 1];
+            size_t nl, vl;
+            if (net_string(M[hp + BLK_DATA + i], nb, sizeof nb, &nl) != 0 ||
+                net_string(M[hp + BLK_DATA + i + 1], vb, sizeof vb, &vl) != 0) {
+                st = GLON_NET_BAD_SPEC;
+                snprintf(r.detail, sizeof r.detail, "header %ld: name and value must be strings of at most %u bytes",
+                         (long)(i / 2), GLON_NET_MAX_REQ_HEADER);
+            } else {
+                st = glon_net_request_add_header(&q, nb, nl, vb, vl, r.detail, sizeof r.detail);
+            }
+        }
+    }
+    if (st == GLON_NET_OK &&
+        (net_limit(M[p + 3], &q.timeout_ms, "timeout", r.detail, sizeof r.detail) ||
+         net_limit(M[p + 4], &q.connect_timeout_ms, "connect-timeout", r.detail, sizeof r.detail) ||
+         net_limit(M[p + 5], &q.max_body, "max-body", r.detail, sizeof r.detail) ||
+         net_limit(M[p + 6], &q.redirects, "redirects", r.detail, sizeof r.detail)))
+        st = GLON_NET_BAD_SPEC;
+    if (st == GLON_NET_OK) st = glon_net_request_check(&q, pol, r.detail, sizeof r.detail);
+    /* the grant and URL policy are checked before a thread or socket exists */
+    if (st == GLON_NET_OK) st = glon_net_check_url(pol, q.url, r.detail, sizeof r.detail);
+    if (st != GLON_NET_OK) {
+        glon_net_request_free(&q);
+        r.status = st;
+        net_report(pol, "request %u: %s: %s", id, glon_net_status_word(st), r.detail);
+        int rc = net_deliver(pol, id, &r, err, errcap);
+        return rc ? -1 : 2;
+    }
+    net_report(pol, "request %u: GET %s (timeout %u ms, connect %u ms, max-body %u, redirects %u)",
+               id, q.url, q.timeout_ms, q.connect_timeout_ms, q.max_body, q.redirects);
+    *t0 = 0;
+    {
+        struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
+        *t0 = (long long)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+    }
+    if (glon_net_worker_start(w, pol, &q, err, errcap) != 0) return -1;
+    *idp = id;
+    return 1;
+}
+
+static int net_finish(const glon_net_policy *pol, glon_net_worker *w, uint32_t id,
+                      long long t0, char *err, size_t errcap) {
+    glon_net_response r;
+    glon_net_worker_wait(w, &r);
+    struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
+    long long ms = (long long)ts.tv_sec * 1000 + ts.tv_nsec / 1000000 - t0;
+    if (r.status == GLON_NET_OK)
+        net_report(pol, "request %u: ok %ld, %zu body bytes, %u headers, %u redirect(s), %lld ms, %s",
+                   id, r.code, r.body_len, r.nheaders, r.redirects_followed, ms, r.final_url);
+    else
+        net_report(pol, "request %u: %s after %lld ms: %s", id, glon_net_status_word(r.status), ms, r.detail);
+    int rc = net_deliver(pol, id, &r, err, errcap);
+    glon_net_response_free(&r);
+    return rc;
+}
+
+/* Drain the network queue (and the file queue alongside it) until neither has
+ * a request.  Callbacks may queue further requests of either kind. */
+static int drain_net(const glon_net_policy *pol, void *io_user, int *progress_done,
+                     int io_report, int io_gc, int io_cancel) {
+    char err[512];
+    int idle = 0;
+    (void)io_user; (void)progress_done; (void)io_report; (void)io_gc; (void)io_cancel;
+    for (;;) {
+        glon_net_worker *w = NULL;
+        uint32_t id = 0;
+        long long t0 = 0;
+        int r = net_take(pol, &w, &id, &t0, err, sizeof err);
+        if (r < 0) { fprintf(stderr, "glon: net: %s\n", err); return -1; }
+        if (r == 0 && idle) return 0;
+        idle = (r == 0);
+        if (r == 2) continue;
+#ifdef GLON_MODULE_FILE
+        {
+            if (drain_io((glon_io_cli *)io_user, NULL, progress_done, io_report, io_gc, io_cancel) != 0) {
+                if (w) { glon_net_response rr; glon_net_worker_wait(w, &rr); glon_net_response_free(&rr); }
+                return -1;
+            }
+        }
+#endif
+        if (r == 1 && net_finish(pol, w, id, t0, err, sizeof err) != 0) {
+            fprintf(stderr, "glon: net: %s\n", err);
+            return -1;
+        }
+    }
+}
+#endif /* GLON_MODULE_NET */
+
 #ifdef GLON_MODULE_TASK
 /* ---- optional cooperative-task module (GLON-C3-2) ------------------------ */
 /* task.glon is ordinary Glon over the RAW/S1 task records (the M2 loadable
@@ -832,7 +1114,7 @@ int main(int argc, char **argv) {
     (void)_setmode(_fileno(stdout), _O_BINARY);
     (void)_setmode(_fileno(stderr), _O_BINARY);
 #endif
-#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP)
+#ifdef GLON_MODULE_OPTIONS
     module_options opts;
     module_options_init(&opts);
     int first_file = 1;
@@ -860,6 +1142,20 @@ int main(int argc, char **argv) {
     }
 
     if (load_default_libraries() != 0) return 2;
+
+#ifdef GLON_MODULE_NET
+    {
+        char net_err[256];
+        if (glon_net_global_init(net_err, sizeof net_err) != 0) {
+            fprintf(stderr, "glon: net: %s\n", net_err);
+            return 2;
+        }
+        if (opts.net.report)
+            fprintf(stderr, "glon: net: %s; network %s%s\n", glon_net_version(),
+                    opts.net.allow ? "allowed" : "denied (no --allow-net)",
+                    opts.net.nhosts ? " to the listed hosts" : "");
+    }
+#endif
 
 #ifdef GLON_MODULE_FILE
     if (opts.io_gc_report) gc_report("start");
@@ -901,6 +1197,14 @@ int main(int argc, char **argv) {
 
 #ifdef GLON_MODULE_FILE
         int progress_done = 0;
+#ifdef GLON_MODULE_NET
+        /* HC2: start a queued network request first, so the file queue is
+         * drained while it is in flight */
+        if (drain_net(&opts.net, io, &progress_done, opts.io_report,
+                      opts.io_gc_report, opts.io_cancel) != 0) {
+            rc = 1; break;
+        }
+#endif
         if (drain_io(io, opts.io_progress, &progress_done, opts.io_report,
                      opts.io_gc_report, opts.io_cancel) != 0) {
             rc = 1; break;
@@ -909,6 +1213,9 @@ int main(int argc, char **argv) {
         else (void)glon_io_cli_cleanup(io, NULL);
 #else
         /* minimal build: no file module, no request/reply driver */
+#endif
+#if defined(GLON_MODULE_NET) && !defined(GLON_MODULE_FILE)
+        if (drain_net(&opts.net, NULL, NULL, 0, 0, 0) != 0) { rc = 1; break; }
 #endif
     }
 
@@ -929,6 +1236,13 @@ int main(int argc, char **argv) {
      * sockets/TLS/HTTP parser; the loaded Glon handler owns the response. */
     if (rc == 0) {
         char http_err[512];
+#ifdef GLON_MODULE_NET
+        {   /* HC2: the listener's single worker cannot wait for a client
+             * reply; net/request refuses inside handlers */
+            r0_s1_outcome noc;
+            (void)net_run_expression("[ net/serving: 1 ]", &noc);
+        }
+#endif
 #ifdef GLON_MODULE_FILE
         int hr = glon_http_run(&opts.http, opts.http_report,
                                pump_file_io, io, http_err, sizeof http_err);
@@ -955,6 +1269,9 @@ int main(int argc, char **argv) {
                     open, closed, failed);
     }
     glon_io_cli_destroy(io);
+#endif
+#ifdef GLON_MODULE_NET
+    glon_net_global_cleanup();
 #endif
 
     return rc;

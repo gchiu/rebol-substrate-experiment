@@ -448,14 +448,21 @@ GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB
 #   MODULES=loop        loop/while, loop/repeat, loop/range at constant
 #                       return-stack depth (loop.glon; TASK-ITER-1; combinable
 #                       with every other module, independent of task)
+#   MODULES=net         GPK-2 HC2: HTTPS client (GET) over the system libcurl
+#                       + net.glon; independent of http; needs loop
 #
 # Unknown names fail at build time.  Modules are additive: a minimal build
 # never compiles or links any module object, source or Glon library.
 comma := ,
 GLON_MODULE_LIST := $(subst $(comma), ,$(strip $(MODULES)))
-GLON_MODULE_UNKNOWN := $(filter-out file http task loop,$(GLON_MODULE_LIST))
+GLON_MODULE_UNKNOWN := $(filter-out file http task loop net,$(GLON_MODULE_LIST))
 ifneq ($(strip $(GLON_MODULE_UNKNOWN)),)
-  $(error unknown MODULES='$(MODULES)'; supported values: file, http, task, loop and combinations)
+  $(error unknown MODULES='$(MODULES)'; supported values: file, http, task, loop, net and combinations)
+endif
+ifneq ($(filter net,$(GLON_MODULE_LIST)),)
+  ifeq ($(filter loop,$(GLON_MODULE_LIST)),)
+    $(error MODULES=net needs loop (net.glon uses loop/while): use MODULES=$(MODULES),loop)
+  endif
 endif
 
 GLON_MODULE_SRCS :=
@@ -507,9 +514,23 @@ ifneq ($(filter http,$(GLON_MODULE_LIST)),)
     GLON_MODULE_LDLIBS += -lws2_32
   endif
 endif
+# GPK-2 HC2: the HTTPS client links the system's shared libcurl (Linux:
+# libcurl4-openssl-dev).  It does not use CivetWeb or link OpenSSL itself;
+# libcurl brings its own TLS library.  CURL_CFLAGS/CURL_LIBS point at another
+# installation, as OPENSSL_* do.
+CURL_CFLAGS ?=
+CURL_LIBS ?= -lcurl
+ifneq ($(filter net,$(GLON_MODULE_LIST)),)
+  GLON_MODULE_SRCS += glon_net.c
+  GLON_MODULE_CFLAGS += -DGLON_MODULE_NET $(CURL_CFLAGS)
+  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/net.glon
+  GLON_MODULE_LDLIBS += -pthread $(CURL_LIBS)
+endif
+
 # GPK-1 R3: the host value builder (r0_s1_hv_*; no emitted code) behind
-# --host-bridge native in the file and HTTP modules; source stays the default
-ifneq ($(filter file http,$(GLON_MODULE_LIST)),)
+# --host-bridge native in the file and HTTP modules; source stays the default.
+# The net module delivers every response through it (HC2).
+ifneq ($(filter file http net,$(GLON_MODULE_LIST)),)
   GLON_MODULE_CFLAGS += -DR0S1_HOST_VALUES
 endif
 
@@ -536,7 +557,7 @@ GLON_TARGET_LIBS = $(GLON_LIBS) $(GLON_MODULE_LIBS)
 # glon-lib/<name>.glon beside glon and become glon's outputs, so the C5
 # manifest hashes them.  A program loads them by naming them before its own
 # files (glon glon-lib/list.glon app.glon).  Without CONFIG nothing changes.
-GLON_RULED_LIBS := prelude binding strings strings-ext file file-stream http task loop
+GLON_RULED_LIBS := prelude binding strings strings-ext file file-stream http task loop net
 glon-stage-name = $(word 1,$(subst :, ,$(1)))
 glon-stage-path = $(word 2,$(subst :, ,$(1)))
 CONFIG_STAGE_EXTRA := $(foreach e,$(CONFIG_STAGE_LIBS),$(if $(filter $(call glon-stage-name,$(e)),$(GLON_RULED_LIBS)),,$(e)))
@@ -666,6 +687,10 @@ $(GLON_LIB_DIR)/task.glon: modules/task.glon
 	cp $< $@
 
 $(GLON_LIB_DIR)/loop.glon: modules/loop.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+$(GLON_LIB_DIR)/net.glon: modules/net.glon
 	@mkdir -p $(GLON_LIB_DIR)
 	cp $< $@
 
@@ -1232,6 +1257,17 @@ config-string-parse-test:
 config-block-parse-test:
 	sh tests/config/block_parse_test.sh
 .PHONY: config-block-parse-test
+
+# GPK-2 HC2: the HTTPS client capability (MODULES=net, glon_net.c over the
+# system libcurl, modules/net.glon) against loopback test servers with a
+# scratch CA: TLS verification failures, GET responses, framing, body/header
+# caps, deadlines, redirects, grants, no blocking, JSON composition, http +
+# net; existing builds byte-identical to the base; binary, library and RSS
+# costs.  Needs libcurl development files, python3 and openssl.  Builds glon
+# about ten times: run it on the runner.
+config-net-test:
+	sh tests/config/net_test.sh
+.PHONY: config-net-test
 
 # GPK-2 L3: the promoted shop libraries through the native glon command:
 # staging, manifest hashes, independent loading, a functional script, the
