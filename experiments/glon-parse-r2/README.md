@@ -45,10 +45,16 @@ semantics are unchanged: all 151 checks pass.
   to 7 on general. Called from 20 levels of a script's own recursion it is
   2 to 7 and 1 to 3. `make config-string-parse-test` reports the measured
   depth per shape and profile.
-- **Speed.** The interpreter is slow on rules of many alternatives: a named
-  ten-alternative rule (`some digit`) costs about 7 ms per character, a
-  charset about 0.6 ms (Linux x86-64, `-O2`). The loops cost about 25% more
-  than the recursion did on the same input.
+- **Speed.** The interpreter is slow on rules of many alternatives. Two
+  measurements, both on `general` with `-O2`:
+
+  | Environment | Named ten-alternative rule (`some digit`) | Charset rule |
+  |---|---|---|
+  | Developer laptop, WSL2 on `/mnt/d`; in-memory input, budget probe | about 7 ms per character (10,000 in 69.7 s) | about 0.6 ms (10,000 in 6.4 s) |
+  | GitHub `ubuntu-24.04` runner; file input, real `glon` (run 47259615472) | about 3 ms (10,000 in 30.4 s, 100,000 in 303 s) | about 0.3 ms (100,000 in 30.9 s) |
+
+  The ratio, about ten to one, is the same in both. On the laptop the loops
+  cost about 25% more than the recursion did on the same input.
 - **Names.** The engine's temporaries (`p-res`, `p-r`, `p-pos`, ...) are
   function locals because no global of those names exists when `parse.glon`
   is loaded. A library loaded *before* it that defines such globals would

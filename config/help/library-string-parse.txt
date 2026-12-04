@@ -17,7 +17,8 @@ the return stack; when it would run short, PARSE raises the catchable error
 parse too-deep instead of stopping the machine.  Usable nesting depends on the
 memory profile and rule shape: 3-10 levels on constrained and 2-7 on general
 (measured; fewer when called from deep in a script's own recursion).
-Speed: under 1 ms per character for a charset rule, about 7 ms for a named
-rule of ten alternatives; long input needs a profile with a large managed
+Speed (general, -O2): a charset rule about 0.3 ms per character on a GitHub
+Linux runner (0.6 ms on a WSL2 laptop), a named rule of ten alternatives
+about 3 ms (7 ms on WSL2).  Long input needs a profile with a large managed
 heap (constrained holds only about 2,000 characters).
 Source: experiments/glon-parse-r2/parse.glon (see its README).
