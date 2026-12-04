@@ -158,3 +158,14 @@ The application libraries (`json`, `web`) count in the budget but are not
 hashed outputs, because `glon` does not stage them. `.glon-config` does not
 carry the configuration hash. Reproducibility is qualified only on Ubuntu
 24.04 (gcc 13.3, emcc 6.0.9).
+
+**What "reproducible" means per platform (RC1, decision F4).**
+
+| Platform | Guarantee |
+|---|---|
+| **Linux** | Byte-identical builds: a direct `make glon MODULES=… MEM_PROFILE=…` and the equivalent `make CONFIG=…` build give the same bytes. `make config-parity-test` and the matrix's GPK-2 step check this. |
+| **macOS and Windows** | **Configuration parity only.** The direct and CONFIG builds run the same compile command, and two builds of one selection record the same manifest (configuration hash, flags, library chain, library hashes, catalogue hash). The `glon` binary's own bytes may differ between builds, because these toolchains are not byte-deterministic (for example a link timestamp, or debug-map object paths). Binary reproducibility is **not** claimed there. |
+
+A manifest's `record: "reproducible"` means a validated selection built
+from a clean tree. On macOS and Windows it records configuration
+reproducibility, not identical binary bytes.

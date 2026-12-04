@@ -491,11 +491,21 @@ DEPLIST=
 [ -n "$TF" ] && for d in $(kv "$TF" HOST_DEPS); do has "$DEPLIST" "$d" || DEPLIST="$DEPLIST $d"; done
 for c in $CAPS; do for d in $(kv "$CFG/options/$c.option" HOST_DEPS); do has "$DEPLIST" "$d" || DEPLIST="$DEPLIST $d"; done; done
 DEPLIST=${DEPLIST# }
-if [ $HOSTCHECK = 1 ]; then
+if [ $HOSTCHECK = 1 ] && [ -n "$DEPLIST" ]; then
+    # compile probes write into a private temporary directory, not /dev/null:
+    # MinGW gcc under MSYS2 cannot write its output to /dev/null, so an
+    # installed dependency was reported missing (RC1 F3).  The directory is
+    # removed after the probes, and on interruption.
+    GLON_PROBE_DIR=$(mktemp -d "${TMPDIR:-/tmp}/glon-probe.XXXXXX" 2>/dev/null) \
+      || { GLON_PROBE_DIR=${TMPDIR:-/tmp}/glon-probe.$$; mkdir -m 700 "$GLON_PROBE_DIR"; } \
+      || { echo "glon-config: cannot create a probe directory under ${TMPDIR:-/tmp}" >&2; exit 2; }
+    export GLON_PROBE_DIR
+    trap 'rm -rf "$GLON_PROBE_DIR"' EXIT
+    trap 'rm -rf "$GLON_PROBE_DIR"; exit 130' INT TERM
     for d in $DEPLIST; do
         df=$CFG/deps/$d.dep
         [ -f "$df" ] || { err host-dep "no catalogue entry for dependency '$d'" "add config/deps/$d.dep"; continue; }
-        if ! sh -c "$(kv "$df" CHECK)" >/dev/null 2>&1; then
+        if ! (cd "$GLON_PROBE_DIR" && sh -c "$(kv "$df" CHECK)") >/dev/null 2>&1; then
             case $PLATFORM in
             linux) pkg=$(kv "$df" DEBIAN_PKG); how="apt-get install $pkg" ;;
             windows) pkg=$(kv "$df" MSYS2_PKG); how="pacman -S $pkg" ;;
@@ -506,6 +516,7 @@ if [ $HOSTCHECK = 1 ]; then
                 "${pkg:+$how}${vars:+${pkg:+, or }set $vars}. $(kv "$df" HELP)" "dep=$d "
         fi
     done
+    rm -rf "$GLON_PROBE_DIR"; trap - EXIT INT TERM
 fi
 # a WASM target's pinned Emscripten (EMSDK_VERSION in its .target): another
 # emcc is refused, since only the pinned version is validated

@@ -23,8 +23,11 @@ change, and the HTTPS server must never be exposed to the internet.
 - `make CONFIG=FILE config-check config-build` builds a selection and
   measures its memory budget.
 - Each build writes a reproducible manifest in `build/config/<hash>/`.
-- A CONFIG build gives a binary byte-identical to the equivalent direct
-  `make glon MODULES=…` build.
+- On Linux, a CONFIG build gives a binary byte-identical to the equivalent
+  direct `make glon MODULES=…` build.
+- On macOS and Windows, only configuration parity is guaranteed: the same
+  compile command and the same manifest. The binary bytes may differ,
+  because those toolchains are not byte-deterministic (`config/README.md`).
 - Existing `make glon` defaults are unchanged.
 
 **Distributions:**

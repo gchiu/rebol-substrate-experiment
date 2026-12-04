@@ -10,6 +10,8 @@
 set -u
 cd "$(dirname "$0")/../.."
 G="sh scripts/glon-config.sh"
+# the host platform, as the validator detects it (RC1 F1/F2: expectations per platform)
+case $(uname -s 2>/dev/null) in Linux) HOSTP=linux ;; Darwin) HOSTP=macos ;; MINGW*|MSYS*|CYGWIN*) HOSTP=windows ;; *) HOSTP=unknown ;; esac
 pass=0; fail=0
 ok()  { pass=$((pass + 1)); echo "  ok: $1"; }
 bad() { fail=$((fail + 1)); echo "  FAIL: $1"; }
@@ -110,7 +112,9 @@ echo "$out" | grep -q '^STATUS=unvalidated' && echo "$out" | grep -q '^CODE_FREE
 out=$(OPENSSL_CFLAGS=-I/nonexistent-gpk2 PATH=/nonexistent-gpk2:$PATH $G check --capabilities http --format=kv 2>&1 | grep '^ERROR rule=host-dep dep=openssl3' || true)
 if command -v cc >/dev/null 2>&1; then
     # with OpenSSL installed system-wide the probe still finds it; only check the wiring when it fails
-    [ -n "$out" ] && { echo "$out" | grep -q 'libssl-dev' && ok "missing OpenSSL names libssl-dev" || bad "host-dep fix text: $out"; } || ok "OpenSSL found on this host (host-dep probe ran)"
+    # the fix names this platform's package (config/deps/openssl3.dep)
+    case $HOSTP in macos) pkg='brew install openssl@3' ;; windows) pkg='mingw-w64-ucrt-x86_64-openssl' ;; *) pkg='libssl-dev' ;; esac
+    [ -n "$out" ] && { echo "$out" | grep -qF "$pkg" && ok "missing OpenSSL names $pkg ($HOSTP)" || bad "host-dep fix text ($HOSTP, expected $pkg): $out"; } || ok "OpenSSL found on this host (host-dep probe ran)"
 fi
 # selection files: unknown key, both forms at once
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/gpk2.XXXXXX")
@@ -192,9 +196,18 @@ echo "$out" | grep -q "^ERROR rule=target target=wasm-standalone option=net " &&
 out=$($G check --profile general --capabilities "loop net" --platform windows --no-host-checks --format=kv)
 echo "$out" | grep -q "^ERROR rule=platform option=net platform=windows " && ok "net on Windows: INVALID (Linux only in HC2)" || bad "net windows: $(echo "$out" | grep -E 'STATUS|ERROR')"
 for c in net-general net-file-general net-http-general; do
-    out=$($G check --config tests/config/net/$c.config --no-host-checks --format=kv)
+    # valid for Linux (net is Linux only, HC2), checked on every host
+    out=$($G check --config tests/config/net/$c.config --platform linux --no-host-checks --format=kv)
     echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^HOST_DEPS=.*libcurl' \
-      && ok "$c: valid ($(echo "$out" | sed -n 's/^STATUS=//p'), $(echo "$out" | sed -n 's/^CODE_FREE=//p') code cells free), needs libcurl" || bad "$c: $(echo "$out" | grep -E 'RESULT|STATUS|ERROR')"
+      && ok "$c for linux: valid ($(echo "$out" | sed -n 's/^STATUS=//p'), $(echo "$out" | sed -n 's/^CODE_FREE=//p') code cells free), needs libcurl" || bad "$c linux: $(echo "$out" | grep -E 'RESULT|STATUS|ERROR')"
+    # on this host: valid on Linux, refused (rule platform) anywhere else
+    out=$($G check --config tests/config/net/$c.config --no-host-checks --format=kv)
+    if [ "$HOSTP" = linux ]; then
+        echo "$out" | grep -q '^RESULT=ok' && ok "$c on this linux host: valid" || bad "$c on linux: $(echo "$out" | grep -E 'RESULT|STATUS|ERROR')"
+    else
+        echo "$out" | grep -q '^STATUS=invalid' && echo "$out" | grep -q "^ERROR rule=platform option=net platform=$HOSTP " \
+          && ok "$c on this $HOSTP host: refused, net is Linux only" || bad "$c on $HOSTP: $(echo "$out" | grep -E 'RESULT|STATUS|ERROR')"
+    fi
 done
 
 # C6: the budget breakdown behind CODE_FREE, for the menu

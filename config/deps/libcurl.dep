@@ -1,7 +1,7 @@
 # config/deps/libcurl.dep -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
 NAME=libcurl
 TITLE=libcurl development files (shared, system)
-CHECK=printf '#include <curl/curl.h>\n#if LIBCURL_VERSION_NUM < 0x074400\n#error old\n#endif\nint main(void){return curl_global_init(CURL_GLOBAL_DEFAULT);}\n' | cc $CURL_CFLAGS -x c - -x none -o /dev/null ${CURL_LIBS:--lcurl} 2>/dev/null
+CHECK=printf '#include <curl/curl.h>\n#if LIBCURL_VERSION_NUM < 0x074400\n#error old\n#endif\nint main(void){return curl_global_init(CURL_GLOBAL_DEFAULT);}\n' | cc $CURL_CFLAGS -x c - -x none -o "$GLON_PROBE_DIR/probe-libcurl" ${CURL_LIBS:--lcurl} 2>/dev/null
 VERSION=(pkg-config --modversion libcurl 2>/dev/null || curl-config --version 2>/dev/null) | head -1
 DEBIAN_PKG=libcurl4-openssl-dev
 MSYS2_PKG=mingw-w64-ucrt-x86_64-curl

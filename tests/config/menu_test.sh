@@ -94,7 +94,7 @@ menu "$tmp/bad.config" "$tmp/4b.out" 'target\nwasm-live\ncaps\nhttp\nsave\ny\n' 
 grep -q 'Memory size and limits ..... constrained (target default)' "$tmp/4b.out" && ok "profile left unset (target default), not forced" || bad "profile line"
 
 echo "== 5 a missing host dependency is shown with its fix"
-mkdir -p "$tmp/bin"; for t in sh awk sed grep tr sort head tail cut cat wc ls mkdir mv dirname basename env uname date git sha256sum printf fold make; do
+mkdir -p "$tmp/bin"; for t in sh awk sed grep tr sort head tail cut cat wc ls mkdir mv rm mktemp dirname basename env uname date git sha256sum printf fold make; do
     p=$(command -v $t 2>/dev/null) && ln -sf "$p" "$tmp/bin/$t"; done
 printf 'custom\ntarget\nwasm-live\nadvanced\ndeps\n\nback\nquit\ny\n' | PATH="$tmp/bin" $M --ui=plain --file "$tmp/dep.config" > "$tmp/5.out" 2>&1
 grep -q "error \[host-dep\] Emscripten (emcc), pinned 6.0.9 not found" "$tmp/5.out" && ok "main menu: emsdk not found, as an error" || bad "host-dep error not shown"

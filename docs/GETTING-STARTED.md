@@ -70,6 +70,11 @@ Glon Standard: BUILT.
   run it           …/glon your-program.glon --io-root DIR --allow-file-read --allow-file-write
 ```
 
+`record: reproducible` means a tested selection built from an unmodified
+checkout. On Linux, rebuilding it gives the same bytes. On macOS and
+Windows it gives the same build configuration, though not necessarily
+byte-identical binaries.
+
 **Hello.** Write this one line into `hello.glon`:
 
 ```glon
