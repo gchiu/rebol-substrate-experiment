@@ -209,6 +209,14 @@ This is the idea behind the phrase:
 
 > **A sort of REBOL for ROBOTs.**
 
+## Getting started (build your own Glon)
+
+New here? Read **`docs/GETTING-STARTED.md`**. It shows how to choose a
+distribution with `make menuconfig` (Minimal, Standard, Services, Worlds,
+WASM or a custom build), build it, and run your first program. The build
+reference is `config/README.md`, and the release notes for v0.2.0-rc.1 are
+in `release/RELEASE-NOTES.md`.
+
 ## Build
 
 Native tests:
