@@ -1,6 +1,7 @@
 # GPK-2: a general-purpose memory profile for Glon Standard, and library promotion (proposal, for review)
 
-Status: **proposal; nothing changed.** It follows the capability-inventory
+Status: **adopted (P1, 2026-12-04): `profiles/general.profile` with the
+capacities below, CODE_CAP 18,432.** The proposal text follows as reviewed. It follows the capability-inventory
 review (`docs/design/GPK-2-CAPABILITY-INVENTORY.md`, decisions of
 2026-12-02).
 

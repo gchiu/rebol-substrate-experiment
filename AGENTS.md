@@ -144,6 +144,10 @@ rejected. `make profile-list` lists the declared profiles.
   (the G3A HTTPS configuration).
 - **desktop-256k**, **desktop-1m**, **desktop-4m**, **server-https**:
   provisional profiles carried from the View/MS-1 and HTTPS records.
+- **general** (GPK-2 P1, provisional): general-purpose scripting, sized for
+  the text, file, loop and JSON libraries: code 18,432 (about 62 recursion
+  levels), 1,048,576 managed cells, 200,000 loader, 1,024 globals, 2,048
+  symbols, 1,024 sites, 3 task slots. It selects no capability.
 
 Build with a named profile:
 

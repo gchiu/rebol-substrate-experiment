@@ -511,8 +511,8 @@ screen_target() {
 # profiles in a readable order (smallest first), then any others
 profiles_ordered() {
     _all=$(names_of "$ROOT/profiles" profile | tr "\n" " ")
-    for _p in constrained constrained-notask large server server-https desktop-256k desktop-1m desktop-4m; do has "$_all" "$_p" && echo "$_p"; done
-    for _p in $_all; do case " constrained constrained-notask large server server-https desktop-256k desktop-1m desktop-4m " in *" $_p "*) ;; *) echo "$_p" ;; esac; done
+    for _p in constrained constrained-notask large general server server-https desktop-256k desktop-1m desktop-4m; do has "$_all" "$_p" && echo "$_p"; done
+    for _p in $_all; do case " constrained constrained-notask large general server server-https desktop-256k desktop-1m desktop-4m " in *" $_p "*) ;; *) echo "$_p" ;; esac; done
 }
 memsize() { case $1 in 65536) echo 64K ;; 262144) echo 256K ;; 1048576) echo 1M ;; 4194304) echo 4M ;; auto) echo derived ;; *) echo "$1" ;; esac; }
 sweep_progress() {  # check every profile (sequentially), printing gauge lines
