@@ -24,10 +24,10 @@ echo "== 1 a help file for every catalogue entry"
 for kind in target:config/targets:target profile:profiles:profile option:config/options:option library:config/libraries:library dep:config/deps:dep; do
     k=${kind%%:*}; rest=${kind#*:}; dir=${rest%%:*}; ext=${rest#*:}
     for f in "$dir"/*."$ext"; do
-        n=$(basename "$f" ".$ext"); h=config/help/$k-$n.txt
-        if [ ! -f "$h" ]; then bad "$k $n: no $h"
-        elif fmt "$h"; then ok "$k $n: $h"
-        else bad "$k $n: $h is not in the format (one line, empty line, text)"; fi
+        nm=$(basename "$f" ".$ext"); h=config/help/$k-$nm.txt
+        if [ ! -f "$h" ]; then bad "$k $nm: no $h"
+        elif fmt "$h"; then ok "$k $nm: $h"
+        else bad "$k $nm: $h is not in the format (one line, empty line, text)"; fi
     done
 done
 for t in menu presets target memory features-vs-libraries libraries code-space advanced; do

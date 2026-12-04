@@ -151,6 +151,16 @@ echo "$out" | grep -q '^EST_LOADER=$' && echo "$out" | grep -q '^RESULT=ok' && o
 out=$($G check --profile server-https --capabilities file,http,task,loop --libraries "json web" --no-host-checks --format=kv)
 echo "$out" | grep -q '^STATUS=supported' && ok "the Worlds base with json web: SUPPORTED (LIBS= evidence)" || bad "worlds libs status"
 
+# GPK-2 P1: the general profile
+out=$($G check --config tests/config/stdlib/std-general.config --no-host-checks --format=kv)
+echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^CODE_FREE=1267$' && echo "$out" | grep -q '^EST_LOADER=30150/200000$' \
+  && echo "$out" | grep -q '^EST_GLOBALS=264/1024$' && echo "$out" | grep -q '^EST_SITES=233/1024$' \
+  && ok "the intended Standard set on general: valid, 1267 code cells free, loader 30150/200000 (estimates)" || bad "std-general: $(echo "$out" | grep -E 'RESULT|CODE_FREE|EST_|ERROR')"
+out=$($G check --profile constrained --capabilities file --libraries "case block list strings-text numbers" --no-host-checks --format=kv)
+echo "$out" | grep -q 'general(3259 free)' && ok "the 64K overflow's fix also names general (3259 free)" || bad "general not suggested: $(echo "$out" | grep -o 'fits:[^;]*')"
+out=$($G check --profile general --capabilities task --no-host-checks --format=kv)
+echo "$out" | grep -q '^RESULT=ok' && ok "general has task slots: task can be selected (and is not implied)" || bad "general task: $(echo "$out" | grep ERROR)"
+
 # C6: the budget breakdown behind CODE_FREE, for the menu
 out=$($G check --profile server-https --capabilities file,http --libraries "json web" --no-host-checks --format=kv)
 c=$(echo "$out" | sed -n 's/^CODE_CAP=//p'); r=$(echo "$out" | sed -n 's/^CODE_RESERVED=//p')

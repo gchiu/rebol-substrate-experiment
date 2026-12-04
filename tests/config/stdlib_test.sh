@@ -3,19 +3,21 @@
 # through the native glon command.  For two configurations
 #   std-64k   constrained, no features, strings-ext + the text set + block-parse
 #   std-full  server-https, file loop, the text set + block-parse + json +
-#             file-atomic (the Standard candidate, until the general profile
-#             is adopted)
+#             file-atomic
+#   std-general  the same on the general profile (GPK-2 P1): the intended
+#             Standard set
 # it builds with make CONFIG=... config-check config-build and checks:
 #   - the budget check (code, loader, globals, symbols, sites) is RESULT=ok;
 #   - the manifest records every staged library, identical to its source;
 #   - each staged library loads on its own, with only the libraries its
 #     catalogue entry requires, through ./glon;
 #   - functions.glon gives functions.expected through ./glon;
-#   - (std-full) the realistic example (examples/standard) reads sales.csv
-#     and writes report.json atomically, through ./glon with file grants;
+#   - (std-full, std-general) the realistic example (examples/standard)
+#     reads sales.csv and writes report.json atomically, through ./glon with
+#     file grants;
 #   - the example's own cost: code, loader, globals, symbols and sites, in
-#     server-https and in a scratch copy of the proposed general profile
-#     (CODE_CAP 18,432), reported, with the free code left.
+#     server-https and in the general profile (GPK-2 P1), with the free code
+#     left.
 # It builds glon twice; run it on the GPK-2 Linux runner
 # (make config-stdlib-test).
 set -u
@@ -48,7 +50,7 @@ defaults() {
     echo "$d"
 }
 
-for cf in std-64k std-full; do
+for cf in std-64k std-full std-general; do
     f=$D/$cf.config
     echo "== $cf: $(grep -v '^#' "$f" | tr '\n' ' ')"
     touch glon.c
@@ -110,7 +112,7 @@ for cf in std-64k std-full; do
     [ $rc = 0 ] && cmp -s "$tmp/$cf-functions.out" $D/functions.expected && ok "$cf: functions.glon through ./glon gives functions.expected (18 results)" \
       || bad "$cf: functions.glon: exit $rc: $(diff "$tmp/$cf-functions.out" $D/functions.expected | head -12 | tr '\n' ' ')"
 
-    if [ $cf = std-full ]; then
+    if [ $cf = std-full ] || [ $cf = std-general ]; then
         # the realistic example: read sales.csv, write report.json atomically
         w=$tmp/work; mkdir -p "$w"; cp $D/sales.csv "$w/"; : > "$w/report.json"
         out=$(./glon --io-root "$w" --allow-file-read --allow-file-write \
@@ -136,16 +138,7 @@ for cf in std-64k std-full; do
                 ok "the example in $2: code +$(( $(v free "$b") - $(v free "$a") )), loader +$(( $(v loader_used "$a") - $(v loader_used "$b") )), globals +$(( $(v globals "$a") - $(v globals "$b") )), symbols +$(( $(v symbols "$a") - $(v symbols "$b") )), sites +$(( $(v sites "$a") - $(v sites "$b") )); code free after it: $(v free "$a")"
             else bad "the example in $2 did not run: $(tail -3 "$tmp/m-$2.txt" | tr '\n' ' ')"; fi
         }
-        [ -x "$bp" ] && measure "$bp" server-https || bad "no budget probe for std-full"
-        # a scratch copy of the proposed general profile (not adopted: docs/design/GPK-2-STANDARD-PROFILE.md)
-        sed -e 's/^NAME=.*/NAME=general/' -e 's/^STATUS=.*/STATUS=provisional/' -e 's/^CODE_CAP=.*/CODE_CAP=18432/' \
-            -e 's/^LOADER_CELLS=.*/LOADER_CELLS=200000/' -e 's/^GLOBAL_CAP=.*/GLOBAL_CAP=1024/' profiles/server-https.profile > "$tmp/general.profile"
-        if sh scripts/glon-profile.sh "$tmp/general.profile" "$tmp/general" > "$tmp/general.log" 2>&1 \
-          && cc -std=c17 -fwrapv -O1 -w -include "$tmp/general/glon_profile.h" -I"$tmp/general" -I. -o "$tmp/probe-general" \
-               tests/config/budget_probe.c r0_s1_runtime.c r0_s1_session.c r0_s1_show.c "$tmp/general/s1_profile.c" -lm; then
-            grep -E '^  (code|main return stack|loader heap)' "$tmp/general/layout.txt" | sed 's/^/    general: /'
-            measure "$tmp/probe-general" "general (scratch, CODE_CAP 18432)"
-        else bad "scratch general profile: $(tail -3 "$tmp/general.log" | tr '\n' ' ')"; fi
+        [ -x "$bp" ] && measure "$bp" "$(kvv "$f" PROFILE)" || bad "no budget probe for $cf"
     fi
 done
 if [ $nfunc -gt 0 ]; then

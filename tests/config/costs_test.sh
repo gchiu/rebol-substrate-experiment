@@ -1,6 +1,7 @@
 #!/bin/sh
 # tests/config/costs_test.sh -- GPK-2 C4: the catalogue's measured costs are
-# true.  For the 64K map (constrained), desktop-4m, large and server-https
+# true.  For the 64K map (constrained), desktop-4m, large, server-https and
+# general (GPK-2 P1)
 # it builds tests/config/budget_probe.c with the profile and checks the
 # runtime size against config/runtime.conf and, for every library in
 # config/libraries, its code cost loaded after the core libraries and its
@@ -14,7 +15,7 @@ tmp=$(mktemp -d "${TMPDIR:-/tmp}/gpk2-costs.XXXXXX")
 kvv() { awk -F= -v k="$2" '$1 == k { sub(/^[^=]*=/, ""); print; exit }' "$1"; }
 pass=0; fail=0
 core="jupyter/prelude.glon demo/shop/binding.glon demo/shop/strings.glon"
-for p in constrained desktop-4m large server-https; do
+for p in constrained desktop-4m large server-https general; do
     if [ $p = constrained ]; then inc=; src=s1.c
     else make -s "build/profile/$p/glon_profile.h" MEM_PROFILE=$p >/dev/null 2>&1; inc="-include build/profile/$p/glon_profile.h"; src=build/profile/$p/s1_profile.c; fi
     cc -std=c17 -fwrapv -O1 -w $inc -I. -o "$tmp/probe-$p" tests/config/budget_probe.c r0_s1_runtime.c r0_s1_session.c r0_s1_show.c $src -lm || { echo "  FAIL: probe for $p"; fail=$((fail + 1)); continue; }

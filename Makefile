@@ -1206,6 +1206,14 @@ config-date-test:
 	sh tests/config/date_test.sh
 .PHONY: config-date-test
 
+# GPK-2 P1: the general memory profile -- layout, code region and recursion,
+# common behaviour, sites, the collector at 1M cells (m1-large, mem-diff),
+# lib1, loops in tasks, direct/CONFIG parity and manifest reproducibility,
+# and the unchanged default.  Builds many programs: run it on the runner.
+config-general-test:
+	sh tests/config/general_profile_test.sh
+.PHONY: config-general-test
+
 # GPK-2 L3: the promoted shop libraries through the native glon command:
 # staging, manifest hashes, independent loading, a functional script, the
 # realistic example (examples/standard) and its cost.  Builds glon twice:
