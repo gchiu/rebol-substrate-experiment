@@ -91,6 +91,8 @@ def main():
                 copy_file(src, exdir / "https-g3a" / src.name)
 
         docs = {
+            "LICENSE": ROOT / "LICENSE",
+            "NOTICE": ROOT / "NOTICE",
             "AGENTS.md": ROOT / "AGENTS.md",
             "AI-QUICKSTART.md": ROOT / "AI-QUICKSTART.md",
             "VOCABULARY.json": ROOT / "VOCABULARY.json",

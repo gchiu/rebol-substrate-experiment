@@ -1,5 +1,8 @@
 # Glon v0.2.0-rc.1: release notes (DRAFT, not tagged)
 
+RC1 excludes the W5.10 Worlds work and the issue #10 unbound-word change
+(owner decision, 2026-12-05).
+
 **Status:** release-candidate preparation. Nothing is tagged or published.
 Verification on the candidate commit is still to run; see "Verification"
 below. This is a pre-release of an experimental runtime: interfaces may
@@ -79,7 +82,9 @@ commit's date.
     default);
   - its host allowlist matches names, not resolved addresses.
 - Integers are about ±2^59 natively and about ±2^27 in WASM.
-- No root licence file yet (see `release/LICENSING.md`).
+- Licence: Apache 2.0 for the original Glon source (`LICENSE`, `NOTICE`),
+  subject to final provenance verification. The AI-generated Kaka demo
+  images are excluded (see `release/LICENSING.md`).
 
 ## Verification (to complete on the candidate commit before tagging)
 - Frozen S1 (`./check-frozen-s1.sh`).

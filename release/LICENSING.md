@@ -1,9 +1,17 @@
 # Licensing and provenance audit: Glon v0.2.0-rc.1 (for the owner's decision)
 
-**Status:** audit only. No licence has been chosen or added. The owner
-proposes **Apache License 2.0** for the Glon source, subject to this audit.
-Until a decision is recorded, the repository has no root `LICENSE`, and no
-grant beyond the copyright holder's own is implied.
+**Decisions (owner, 2026-12-05):**
+1. The original Glon source is licensed under **Apache License 2.0**,
+   subject to final provenance verification. `LICENSE` (the canonical text)
+   and `NOTICE` are added on `release/v0.2.0`.
+2. The AI-generated images in `demos/kaka/assets/` are **excluded** from
+   the grant until the AI-generation terms that apply to them are verified
+   (`demos/kaka/assets/ASSETS-STATUS.md`).
+3. Any WASM/JS release package must carry the Emscripten notices, which
+   are in `release/licenses/emscripten-6.0.9/`.
+
+Remaining before the tag: the owner's final provenance verification,
+including the AI-tool output terms for code (item 1).
 
 The audit was run on 2026-12-05, branch `design/gpk-2-build-config`, 4,452
 tracked files. Its method:

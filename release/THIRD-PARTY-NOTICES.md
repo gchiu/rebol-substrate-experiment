@@ -48,12 +48,29 @@ required.
 
 - **KaTeX** (`experiments/glon-latex/web/katex/`): MIT, with its `LICENSE`
   and `VENDOR.md`. Experimental; not built into `glon`.
-- **Kaka demo images** (`demos/kaka/assets/`): AI-generated images whose
-  files carry C2PA content credentials. See `release/LICENSING.md` for the
-  open question about them.
+- **Kaka demo images** (`demos/kaka/assets/`): AI-generated, with C2PA
+  content credentials. They are **excluded from the Apache 2.0 grant** and
+  from release packages; see `demos/kaka/assets/ASSETS-STATUS.md`.
+
+## Emscripten 6.0.9 (WebAssembly and JavaScript builds only)
+
+The WASM modules and their JS loaders contain code from the Emscripten
+runtime and its system libraries:
+- Emscripten itself: MIT or University of Illinois/NCSA;
+- musl libc: MIT;
+- compiler-rt: Apache 2.0 with the LLVM exception.
+
+The texts from the emsdk 6.0.9 installation are in
+`release/licenses/emscripten-6.0.9/`. Any WASM/JS release package must
+include that directory (owner decision, 2026-12-05). No WASM package is
+produced for RC1.
 
 ## Glon source
 
-There is no root `LICENSE` file yet. The owner proposes Apache 2.0, subject
-to the provenance audit in `release/LICENSING.md`. This notice grants no
-rights beyond those the copyright holder grants.
+The original Glon source is licensed under the **Apache License 2.0**
+(`LICENSE`, `NOTICE`; owner decision, 2026-12-05, subject to final
+provenance verification). The grant does not cover:
+- `third_party/`;
+- the KaTeX copy under `experiments/`;
+- the AI-generated images in `demos/kaka/assets/`, whose status is in
+  `demos/kaka/assets/ASSETS-STATUS.md`.
