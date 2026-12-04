@@ -177,6 +177,19 @@ The file protocol is one outstanding asynchronous request. A file operation is
 issued now and its success/failure closure runs in a later host pump. The HTTP
 host pumps the file queue after each request and at shutdown.
 
+## HTTPS client (MODULES=net, GPK-2 HC2, provisional)
+
+`MODULES=net,loop` adds an HTTPS client over the system's shared libcurl,
+independent of the `http` server (Linux only; GET only; a profile with at
+least 262,144 managed cells, such as `general`). `net/get url success failure`
+or `net/request spec success failure` queue one request; the response record
+(`net/status`, `net/header r name`, `net/headers`, `net/body`, `net/url`) or
+`SIN! 'net ID URL` arrives later in the closures. Certificate and hostname
+verification are always on; plain http only to loopback; redirects at most 5
+(never https to http); body cap 64 KiB by default. Run with `--allow-net`
+(optionally `--net-allow-host H`, `--net-ca-file F`, `--net-max-body N`,
+`--net-report`). See `docs/design/GPK-2-HC2-HTTPS-CLIENT.md`.
+
 ## HTTPS vocabulary (built-in with MODULES=http)
 
 `http/listen port handler` installs a handler closure. The handler receives an
