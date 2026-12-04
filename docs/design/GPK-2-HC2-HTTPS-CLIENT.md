@@ -167,7 +167,7 @@ net/request spec success failure
   with "does not fit this profile's loader heap" (WSL2, 2026-12-04).
 - **Catalogue cost** of `net.glon` [M], from the budget probe on general:
   - 31 code cells (the `net/block?` masm predicate);
-  - 1,934 loader cells;
+  - 1,933 loader cells;
   - 24 globals, 93 symbols, 16 function sites.
   - Standard + net on general leaves 1,083 code cells free.
 
