@@ -1,0 +1,41 @@
+;; tests/net-hc2/report.glon -- GPK-2 HC2 test helpers: print one RESULT line
+;; per outcome, so the shell driver can check it.
+;;   RESULT ok STATUS BODY-LENGTH      a response
+;;   RESULT fail ID                    a SIN! 'net failure in the closure
+;;   RAISED TYPE ID                    a SIN! raised at once (t/try)
+[
+t/names: reduce [
+    'denied "denied" 'bad-url "bad-url" 'bad-spec "bad-spec" 'dns "dns"
+    'connect "connect" 'timeout "timeout" 'tls-verify "tls-verify" 'tls "tls"
+    'protocol "protocol" 'too-large "too-large" 'redirects "redirects"
+    'busy "busy" 'unsupported "unsupported" 'stale-reply "stale-reply"
+    'net "net" 'type "type" 'raise "raise" 'net-response "net-response"
+]
+t/name: func [w] [
+    t-ni: 0
+    t-nv: "?"
+    loop/while [ < t-ni block-len t/names ] [
+        either = block-at t/names t-ni w [ t-nv: block-at t/names + t-ni 1 t-ni: block-len t/names ] [ t-ni: + t-ni 2 ]
+    ]
+    t-nv
+]
+t/ok: func [r] [
+    s/print s/+ s/+ s/+ "RESULT ok " s/from-int net/status r " " s/from-int s/length net/body r
+]
+t/ko: func [e] [ s/print s/+ "RESULT fail " t/name sin-id e ]
+;; "1" if the string p occurs in b, else "0"
+t/has: func [b p] [
+    t-hi: 0
+    t-hf: 0
+    loop/while [ < t-hi + 1 - s/length b s/length p ] [
+        either str-eq s/slice b t-hi s/length p p [ t-hf: 1 t-hi: s/length b ] [ t-hi: + t-hi 1 ]
+    ]
+    either t-hf [ "1" ] [ "0" ]
+]
+;; run a block; print RAISED TYPE ID if it raised, else nothing
+t/try: func [b] [
+    t-te: judge b
+    either sin? t-te [ s/print s/+ s/+ s/+ "RAISED " t/name sin-type t-te " " t/name sin-id t-te ] [ none ]
+]
+none
+]
