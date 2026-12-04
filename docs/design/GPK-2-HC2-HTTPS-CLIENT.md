@@ -1,8 +1,9 @@
 # GPK-2 HC2: an HTTPS client capability (`net`) for Glon
 
-Status: implemented on `design/gpk-2-build-config`, Linux only, GET only.
-STATUS=provisional in the catalogue, and in no preset or validated set until
-the runner results are recorded (section 7).
+Status: **accepted** (2026-12-04) on the GitHub Ubuntu runner at commit
+e839e6ed, run 47403220904: gpk2-net 101/101, gpk2-linux 18/18 (section 7.2).
+Linux only, GET only. STATUS=provisional in the catalogue; in no preset or
+validated set until the owner reviews the GPK-2 release candidate.
 
 [M] marks measured figures (with their environment), [D] decisions.
 
@@ -221,26 +222,42 @@ Functional sections of `make config-net-test`, run with HC2_SKIP_BUILDS=1
 | deadline across 3 × 800 ms redirects, 2,000 ms | 2,001 ms |
 | max RSS (file+loop+net, general, -O0): idle / 64 KiB / 128 KiB body | 10,612 / 13,856 / 14,920 KB |
 
-### 7.2 GitHub Ubuntu runner
+### 7.2 GitHub Ubuntu runner (Ubuntu 24.04, libcurl 8.5.0, OpenSSL 3.0.13)
 
-**Run 47391085594, job gpk2-net, commit cbc3aca2** (Ubuntu 24.04, libcurl
-8.5.0, OpenSSL 3.0.13): 87 of 88 checks passed. The one failure is the
-truncation case: libcurl 8.5.0 accepted an HTTPS body cut off without
-close_notify as a complete 200. The fix is the framing rule in section 4;
-the acceptance run of that fix is still to come.
+**Acceptance: run 47403220904, commit e839e6ed** (2026-12-04). Both jobs ran
+on this commit.
+- **gpk2-net:** 101 of 101 checks (`make config-net-test`) and frozen S1.
+- **gpk2-linux (full suite):** 18 of 18 steps:
+  - frozen, core, build-default, build-minimal;
+  - config, config-build, config-check, config-costs, config-date;
+  - lib1, config-stdlib, config-general, config-string-parse,
+    config-block-parse, config-menu;
+  - wasm-validation, config-manifest, config-parity.
 
 | Measurement [M] | Value |
 |---|---|
+| TLS: wrong host, self-signed, expired, untrusted issuer | all `tls-verify` (curl 60); no request reached those servers; the system store does not trust the test CA |
+| TLS 1.0/1.1-only server | `tls` (curl 35) |
+| framing (section 4) | 16 of 16; an abrupt TLS close is now `protocol` |
+| redirects | 5 followed, 6 refused; https → http denied; credentials dropped cross-origin |
+| deadlines: overall / slow body / connect / across redirects | 1,003 / 1,502 / 1,002 / 2,002 ms (settings 1,000 / 1,500 / 1,000 / 2,000) |
 | existing builds (default, file+http, file+loop general) | byte-identical to 3b1f29b9 |
-| code (.text), -O2 general, file+loop → file+loop+net | 109,097 → 120,772 bytes (+11,675; target ≤ 40 KiB) |
+| code (.text), -O2 general, file+loop → file+loop+net | 109,097 → 121,556 bytes (+12,459; target ≤ 40 KiB) |
 | executable file size | 166,152 → 189,136 bytes (+22,984) |
-| shared libraries | 3 → 33; the 30 extra come with the system libcurl (OpenSSL, GnuTLS, Kerberos, LDAP, libssh, nghttp2, brotli, zstd and others), 17,267 KiB, installed rather than bundled |
-| direct vs CONFIG build | identical glon |
-| manifest | `dep: ["libcurl" "8.5.0"]`; reproducible |
-| budget (standard + net, general) | code_free 1,083; loader 32,174/200,000 |
-| deadlines (overall / body / connect / across redirects) | 1,003 / 1,501 / 1,002 / 2,001 ms |
-| no blocking | file read 1,219 ms alone; together with a 2 s request, both done in 2,019 ms |
-| max RSS (-O0): idle / 64 KiB / 128 KiB body | 11,128 / 14,316 / 15,192 KB |
+| shared libraries | 3 → 33; the 30 extra come with the system libcurl (OpenSSL, GnuTLS, Kerberos, LDAP, libssh, nghttp2, brotli, zstd and others), 17,267 KiB, installed rather than bundled; the default build does not link libcurl |
+| direct vs CONFIG build | identical glon (0b34d840) |
+| manifest | `dep: ["libcurl" "8.5.0"]`; a second build gives an identical manifest |
+| budget, standard + net on general | code_free 1,083; loader 32,174/200,000 |
+| budget, net alone on general | code_free 2,875; no CivetWeb linked |
+| http + net | builds; a request inside a handler raises `SIN! 'net 'unsupported` |
+| no blocking | file read 1,216 ms alone; together with a 2 s request, both done in 2,016 ms |
+| max RSS (-O0): idle / 64 KiB / 128 KiB body | 11,112 / 14,092 / 15,104 KB |
+
+**Earlier run 47391085594, commit cbc3aca2:**
+- gpk2-net: 87 of 88. The failure was the truncation case: libcurl 8.5.0
+  accepted an HTTPS body cut off without close_notify as a complete 200.
+  It was fixed by the framing rule in e839e6ed.
+- gpk2-linux: 18 of 18.
 
 ## 8. Planned follow-up: `net/download` (not in HC2)
 
