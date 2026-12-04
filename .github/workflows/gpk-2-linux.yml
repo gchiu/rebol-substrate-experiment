@@ -13,6 +13,7 @@
 # that evidence does not depend on the whole suite finishing.  Each job builds
 # and tests serially.
 #
+# RC1: a push to a release/v0.2* branch always runs the full suite.
 # Triggers: manual dispatch, and pushes to design/gpk-2-* branches only (a
 # workflow_dispatch-only file cannot be dispatched until it is on the default
 # branch).  Set suite=full on dispatch, or put [gpk2-full] in any commit
@@ -29,7 +30,7 @@ on:
         type: choice
         options: [quick, full]
   push:
-    branches: ['design/gpk-2-*']
+    branches: ['design/gpk-2-*', 'release/v0.2*']
 
 permissions:
   contents: read
@@ -78,7 +79,7 @@ jobs:
         env:
           CI_LOG_DIR: ci-logs
           GPK2_EXPECT_CLEAN: '1'
-          GPK2_SUITE: ${{ inputs.suite || (contains(join(github.event.commits.*.message, ' '), '[gpk2-full]') && 'full') || 'quick' }}
+          GPK2_SUITE: ${{ inputs.suite || (startsWith(github.ref, 'refs/heads/release/') && 'full') || (contains(join(github.event.commits.*.message, ' '), '[gpk2-full]') && 'full') || 'quick' }}
         run: bash scripts/ci/gpk2-linux.sh
 
       - name: Upload logs and budget reports
