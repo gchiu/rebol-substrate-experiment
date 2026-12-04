@@ -130,7 +130,7 @@ if [ "$cmd" = list ]; then
         echo "OPTION name=$(kv "$f" NAME) order=$(kv "$f" ORDER) status=$(kv "$f" STATUS) libraries=\"$(kv "$f" LIBRARIES)\" requires=\"$(kv "$f" REQUIRES)\" profile_requires=\"$(kv "$f" PROFILE_REQUIRES)\" host_deps=\"$(kv "$f" HOST_DEPS)\" title=\"$(kv "$f" TITLE)\""
     done
     for f in "$CFG"/libraries/*.library; do
-        echo "LIBRARY name=$(kv "$f" NAME) path=$(kv "$f" PATH) cost_code=$(kv "$f" COST_CODE) requires=\"$(kv "$f" REQUIRES_LIBS)\""
+        echo "LIBRARY name=$(kv "$f" NAME) path=$(kv "$f" PATH) cost_code=$(kv "$f" COST_CODE) requires=\"$(kv "$f" REQUIRES_LIBS)\" status=$(kv "$f" STATUS)"
     done
     exit 0
 fi
@@ -391,6 +391,8 @@ for l in $(words "$S_LIBS"); do
             fi
         done
         add_lib "$n"
+        [ "$(kv "$CFG/libraries/$n.library" STATUS)" = experimental ] \
+            && warn experimental "library '$n' is experimental: its interface and limits may change (config/help/library-$n.txt)" "library=$n "
     elif [ -f "$ROOT/$l" ]; then
         UNKNOWN_LIBS="$UNKNOWN_LIBS $l"
     else

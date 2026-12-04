@@ -166,6 +166,20 @@ echo "$out" | grep -q '^STATUS=unvalidated$' && echo "$out" | grep -q 'not valid
 out=$($G check --profile general --capabilities task --no-host-checks --format=kv)
 echo "$out" | grep -q '^RESULT=ok' && ok "general has task slots: task can be selected (and is not implied)" || bad "general task: $(echo "$out" | grep ERROR)"
 
+# GPK-2 PA1: the experimental string-parse library
+out=$($G check --profile general --capabilities file --libraries string-parse --no-host-checks --format=kv)
+echo "$out" | grep -q '^STATUS=invalid' && echo "$out" | grep -q "^ERROR rule=requires library=string-parse missing=loop .*loop comes with loop" \
+  && ok "string-parse without the loop feature: INVALID, needs loop (and says the loop feature brings it)" || bad "string-parse without loop: $(echo "$out" | grep -E 'STATUS|ERROR')"
+out=$($G check --profile constrained --capabilities loop --libraries string-parse --no-host-checks --format=kv)
+echo "$out" | grep -q '^ERROR rule=requires library=string-parse missing=strings-ext' && ok "string-parse on 64K + loop without strings-ext: needs strings-ext first" || bad "string-parse strings-ext: $(echo "$out" | grep -E 'STATUS|ERROR')"
+out=$($G check --config tests/config/string-parse/sp-general.config --no-host-checks --format=kv)
+echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^STATUS=unvalidated$' && echo "$out" | grep -q "^WARN rule=experimental library=string-parse message=\"library 'string-parse' is experimental" \
+  && echo "$out" | grep -q '^CODE_FREE=2848$' \
+  && ok "string-parse on general (file loop): valid, 2848 code cells free, UNVALIDATED (in no validated set) and warned experimental" || bad "sp-general: $(echo "$out" | grep -E 'RESULT|STATUS|WARN|CODE_FREE')"
+out=$($G check --config tests/config/string-parse/sp-64k.config --no-host-checks --format=kv)
+echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^EST_LOADER=8538/14800$' && ok "string-parse on the 64K map (loop + strings-ext): valid, loader 8538/14800 (estimate)" || bad "sp-64k: $(echo "$out" | grep -E 'RESULT|EST_LOADER|ERROR')"
+sh scripts/glon-config.sh list 2>/dev/null | grep -q '^LIBRARY name=string-parse .* status=experimental$' && ok "the catalogue lists string-parse as experimental" || bad "list: no experimental status"
+
 # C6: the budget breakdown behind CODE_FREE, for the menu
 out=$($G check --profile server-https --capabilities file,http --libraries "json web" --no-host-checks --format=kv)
 c=$(echo "$out" | sed -n 's/^CODE_CAP=//p'); r=$(echo "$out" | sed -n 's/^CODE_RESERVED=//p')

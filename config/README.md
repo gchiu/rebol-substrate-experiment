@@ -15,7 +15,7 @@ itself: `make glon MODULES=… MEM_PROFILE=…` works exactly as before.
 |---|---|---|
 | `../profiles/*.profile` | memory profiles (unchanged; owned by `scripts/glon-profile.sh`) | `CODE_CAP`, `TASKS`, `MEM_CELLS`, … |
 | `options/*.option` | host capabilities (`MODULES=` words) | `NAME KIND ORDER TITLE MODULE LIBRARIES REQUIRES CONFLICTS PROFILE_REQUIRES TARGETS PLATFORMS HOST_DEPS STATUS HELP` |
-| `libraries/*.library` | Glon libraries and their measured costs (after their own dependencies) | `NAME PATH COST_CODE COST_LOADER COST_GLOBALS COST_SYMBOLS COST_SITES REQUIRES_LIBS TITLE` |
+| `libraries/*.library` | Glon libraries and their measured costs (after their own dependencies) | `NAME PATH COST_CODE COST_LOADER COST_GLOBALS COST_SYMBOLS COST_SITES REQUIRES_LIBS TITLE`, optional `STATUS=experimental` (the validator then warns, rule `experimental`) |
 | `capacity.conf` | each profile's measured loader capacity and the runtime's base use (loader, globals, symbols, sites) | `CAP_LOADER_<profile> BASE_LOADER_<profile> BASE_GLOBALS BASE_SYMBOLS BASE_SITES` |
 | `targets/*.target` | what is built: the CLI or a WASM module | `NAME KIND TITLE MAKE_GOAL OUTPUTS PROFILES DEFAULT_PROFILE CAPABILITIES HOST_DEPS EMSDK_VERSION STATUS HELP` |
 | `deps/*.dep` | host build dependencies | `NAME TITLE CHECK VERSION DEBIAN_PKG MSYS2_PKG BREW_PKG VARS HELP` |

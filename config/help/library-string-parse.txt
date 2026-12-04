@@ -1,0 +1,23 @@
+String PARSE (EXPERIMENTAL): a Rebol 2-style PARSE subset over text.
+
+Matches a string against rules written as Glon data, not Rebol text: literals
+(case-insensitive unless p/parse-case), sequences, alternatives (0 between
+them), some, any, opt, skip, to and thru a literal, end, none, byte-range
+charsets, exact and bounded repetition, copy captures and named rules.
+p/parse answers 1 only when the whole input matches; p/match also gives the
+position; p/cap-get reads a copy capture.  Rebol 2 textual rules, actions,
+`set` and block parsing are not provided.
+
+Needs strings-ext and the loop feature (scanning uses loop/while, so long
+input does not use up the return stack).  58 code cells.  Experimental: in no
+preset and no validated set.
+
+Limits: rule NESTING (a rule inside a rule, named or recursive rules) uses
+the return stack; when it would run short, PARSE raises the catchable error
+parse too-deep instead of stopping the machine.  Usable nesting depends on the
+memory profile and rule shape: 3-10 levels on constrained and 2-7 on general
+(measured; fewer when called from deep in a script's own recursion).
+Speed: under 1 ms per character for a charset rule, about 7 ms for a named
+rule of ten alternatives; long input needs a profile with a large managed
+heap (constrained holds only about 2,000 characters).
+Source: experiments/glon-parse-r2/parse.glon (see its README).

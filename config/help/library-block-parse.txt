@@ -2,5 +2,5 @@ Block PARSE: parse input rules, matching a block of values (skip, alt, opt, some
 
 A minimal structural PARSE over blocks (not strings): literal words and
 values, with skip, alt, opt, some and any; true only when the whole input
-matches.  Pure Glon (0 code cells).  Source: demo/shop/parse.glon.  (The
-string PARSE of the playground is experimental and not catalogued.)
+matches.  Pure Glon (0 code cells).  Source: demo/shop/parse.glon.  (String PARSE
+over text is the separate, experimental string-parse library.)
