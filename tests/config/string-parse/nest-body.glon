@@ -1,0 +1,34 @@
+;; tests/config/string-parse/nest-body.glon -- GPK-2 PA1: rule nesting from
+;; depth 0 to nb/max, after a shape header that defines nb/r (a registry with
+;; the rule 'n), nb/pre, nb/core and nb/suf (the input at depth d is
+;; d x nb/pre + nb/core + d x nb/suf) and nb/user (how many levels of the
+;; script's own recursion to call PARSE from).  One line per depth:
+;;   N d 1          matched
+;;   N d too-deep   the catchable SIN! parse too-deep
+;;   N d <other>    anything else (a failure of the test)
+;; then NEST-DONE.  A machine stop ends the output early.
+[
+nb/wrap: func [d] [
+    nb-x: nb/core
+    nb-k: 0
+    loop/while [ < nb-k d ] [
+        nb-x: s/+ nb/pre s/+ nb-x nb/suf
+        nb-k: + nb-k 1
+    ]
+    nb-x
+]
+nb/res: func [v] [
+    either sin? v [ either = sin-id v 'too-deep [ "too-deep" ] [ "sin" ] ] [ s/from-int v ]
+]
+;; nb/at: run one parse from nb/user levels of ordinary (non-tail) recursion
+nb/at: func [k d] [
+    either = k 0 [ judge [ p/parse nb/r nb/wrap d 'n ] ] [ nb/keep nb/at - k 1 d ]
+]
+nb/keep: func [v] [ v ]
+nb/d: nb/min
+loop/while [ <= nb/d nb/max ] [
+    s/print s/+ s/+ s/+ "N " s/from-int nb/d " " nb/res nb/at nb/user nb/d
+    nb/d: + nb/d 1
+]
+s/print "NEST-DONE"
+]

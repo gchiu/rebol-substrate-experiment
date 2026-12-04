@@ -1214,6 +1214,16 @@ config-general-test:
 	sh tests/config/general_profile_test.sh
 .PHONY: config-general-test
 
+# GPK-2 PA1: the experimental string-parse library (experiments/glon-parse-r2/
+# parse.glon, staged as glon-lib/string-parse.glon) through the real glon:
+# direct/CONFIG parity and manifest, the 151 checks on the 64K map and general,
+# bounded rule nesting (catchable parse too-deep, never a machine stop), and
+# 100..100,000-character file inputs (time, memory, stack).  Builds glon six
+# times and runs for minutes: run it on the runner.
+config-string-parse-test:
+	sh tests/config/string_parse_test.sh
+.PHONY: config-string-parse-test
+
 # GPK-2 L3: the promoted shop libraries through the native glon command:
 # staging, manifest hashes, independent loading, a functional script, the
 # realistic example (examples/standard) and its cost.  Builds glon twice:

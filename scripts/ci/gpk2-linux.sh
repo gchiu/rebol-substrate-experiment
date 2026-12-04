@@ -5,7 +5,9 @@
 # validator, the C4 budget check and cost re-measurement, the C5 manifests
 # and reproducibility (WASM targets too when emcc is on PATH), and C3 parity.
 #
-#   GPK2_SUITE=quick  (default) everything above except C3 parity
+#   GPK2_SUITE=quick  (default) everything above, including the PA1
+#                     string-parse library (semantics, nesting, input
+#                     scaling), except C3 parity
 #   GPK2_SUITE=full   adds scripts/ci/wasm-validation.sh (recorded in the WASM
 #                     manifests) and config-parity-test
 #
@@ -86,6 +88,7 @@ run_step config-date make config-date-test
 run_step lib1 make lib1-test
 run_step config-stdlib make config-stdlib-test
 run_step config-general make config-general-test
+run_step config-string-parse env GPK2_STRPARSE_OUT="$(cd "$LOG_DIR" && pwd)/string-parse" make config-string-parse-test
 run_step config-menu env GPK2_MENU_BUILD=1 GPK2_MENU_REAL_TUI=1 make menuconfig-test
 # C5: WASM validation (full suite) in a separate worktree of HEAD, so its
 # rebuilt (partly tracked) modules do not dirty this tree; the manifests then
