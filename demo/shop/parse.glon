@@ -24,6 +24,40 @@
 ;;
 ;; Depends only on the shared vocabulary: block-len, block-at, =, <, +, either,
 ;; func. Loaded separately from bootstrap so applications pay for it on demand.
+;;
+;; GPK-2 BP1 (2026-12-04): iteration instead of recursion along the input.
+;; parse-seq walked a sequence, and any-loop a repetition, by calling itself
+;; once per element, so the return stack grew with the INPUT: `some [x]`
+;; stopped the machine after 50 words on the general profile and 80 on the
+;; 64K map. Both now loop with parse-while, a private copy of loop/while
+;; (modules/loop.glon, without its argument checks: its only callers are the
+;; two literal loops below). A copy, not a dependency, so block-parse still
+;; needs only the shared vocabulary and keeps its place in the 64K text set,
+;; which has no loop feature. Recursion is left only where the RULES nest (a
+;; sub-rule of alt, opt, some or any), so return-stack use depends on rule
+;; nesting, not on input length. The laws above, the operators, the -1
+;; sentinel, the public words (parse, parse-seq, any-loop and the *-word
+;; globals) and the order in which sub-rules are tried are unchanged.
+
+;; parse-while ( cond body -> none ): evaluate the literal block cond, then
+;; body, while cond answers neither none nor 0; both run in the caller's
+;; context. Constant return-stack depth (TASK-ITER-1's loop/while, unchecked).
+parse-while: masm 2 [
+  W-cond:
+    LIT REG_SP @ LIT 1 ADD @ CALL run-block
+    LIT 16 DIV DUP ZBRANCH W-false
+    LIT REG_SP @ LIT 1 ADD @ LIT SCRATCH_B !
+    LIT SCRATCH_B @ NONE NE LIT SCRATCH_B @ LIT 0 NE MUL LIT SCRATCH_B !
+    LIT REG_SP @ ADD LIT 1 ADD LIT REG_SP !
+    LIT SCRATCH_B @ ZBRANCH W-stop
+    LIT REG_SP @ @ CALL run-block
+    LIT 16 DIV LIT REG_SP @ ADD LIT 1 ADD LIT REG_SP !
+    BRANCH W-cond
+  W-false:
+    DROP
+  W-stop:
+    DROP DROP NONE ARITY 1 EXIT
+]
 
 skip-word: 'skip
 alt-word:  'alt
@@ -33,17 +67,22 @@ any-word:  'any
 
 ;; any-loop: repeat subrules until failure or a zero-width match (progress guard).
 any-loop: func [input ip a] [
-    r: parse-seq input ip a 0
-    either = r -1 [ ip ] [ either = r ip [ ip ] [ any-loop input r a ] ]
+    more: 1
+    parse-while [ more ] [
+        r: parse-seq input ip a 0
+        either = r -1 [ more: 0 ] [ either = r ip [ more: 0 ] [ ip: r ] ]
+    ]
+    ip
 ]
 
 ;; parse-seq: walk rules from rp, consuming input from ip.
 ;;   returns the next input position on success, -1 on failure.
 parse-seq: func [input ip rules rp] [
-    either < rp block-len rules [
+    fail: 0
+    parse-while [ either = fail 0 [ < rp block-len rules ] [ 0 ] ] [
         rule: block-at rules rp
         either = rule skip-word [
-            either < ip block-len input [ parse-seq input + ip 1 rules + rp 1 ] [ -1 ]
+            either < ip block-len input [ ip: + ip 1  rp: + rp 1 ] [ fail: 1 ]
         ] [
         either = rule alt-word [
             a: block-at rules + rp 1
@@ -51,30 +90,33 @@ parse-seq: func [input ip rules rp] [
             ra: parse-seq input ip a 0
             either = ra -1 [
                 rb: parse-seq input ip b 0
-                either = rb -1 [ -1 ] [ parse-seq input rb rules + rp 3 ]
+                either = rb -1 [ fail: 1 ] [ ip: rb  rp: + rp 3 ]
             ] [
-                parse-seq input ra rules + rp 3
+                ip: ra  rp: + rp 3
             ]
         ] [
         either = rule opt-word [
             a: block-at rules + rp 1
             r: parse-seq input ip a 0
-            either = r -1 [ parse-seq input ip rules + rp 2 ] [ parse-seq input r rules + rp 2 ]
+            either = r -1 [ none ] [ ip: r ]
+            rp: + rp 2
         ] [
         either = rule some-word [
             a: block-at rules + rp 1
             r: parse-seq input ip a 0
-            either = r -1 [ -1 ] [ parse-seq input any-loop input r a rules + rp 2 ]
+            either = r -1 [ fail: 1 ] [ ip: any-loop input r a  rp: + rp 2 ]
         ] [
         either = rule any-word [
             a: block-at rules + rp 1
-            parse-seq input any-loop input ip a rules + rp 2
+            ip: any-loop input ip a
+            rp: + rp 2
         ] [
             either < ip block-len input [
-                either = block-at input ip rule [ parse-seq input + ip 1 rules + rp 1 ] [ -1 ]
-            ] [ -1 ]
+                either = block-at input ip rule [ ip: + ip 1  rp: + rp 1 ] [ fail: 1 ]
+            ] [ fail: 1 ]
         ]]]]]
-    ] [ ip ]
+    ]
+    either = fail 0 [ ip ] [ -1 ]
 ]
 
 ;; parse: full-match. TRUE iff rules succeed AND consume the whole input.

@@ -125,9 +125,9 @@ out=$($G check --libraries "list" --no-host-checks --format=kv)
 echo "$out" | grep -q "^ERROR rule=requires library=list missing=block .*fix=\"add 'block' to LIBRARIES before 'list'\"" \
   && ok "list without block: requires, and no capability is named (none loads block)" || bad "list requires: $out"
 out=$($G check --profile constrained --libraries "strings-ext case block list strings-text numbers block-parse" --no-host-checks --format=kv)
-echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^CODE_FREE=1265$' && ok "the text set + block PARSE on the 64K map: 1265 code cells free (measured)" || bad "text set 64K: $(echo "$out" | grep -E 'CODE_FREE|ERROR')"
+echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^CODE_FREE=1112$' && ok "the text set + block PARSE on the 64K map: 1112 code cells free (measured)" || bad "text set 64K: $(echo "$out" | grep -E 'CODE_FREE|ERROR')"
 out=$($G check --profile server-https --capabilities "file loop" --libraries "case block list strings-text numbers block-parse json file-atomic" --no-host-checks --format=kv)
-echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^CODE_FREE=3315$' && ok "the Standard candidate on server-https: 3315 code cells free (measured)" || bad "standard candidate: $(echo "$out" | grep -E 'CODE_FREE|ERROR')"
+echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^CODE_FREE=3162$' && ok "the Standard candidate on server-https: 3162 code cells free (measured)" || bad "standard candidate: $(echo "$out" | grep -E 'CODE_FREE|ERROR')"
 
 # validator correction: loader, globals, symbols and sites (estimates), and
 # extra libraries in the status
@@ -138,12 +138,12 @@ echo "$out" | grep -q '^STATUS=invalid' && echo "$out" | grep -q '^ERROR rule=ca
 out=$($G check --profile constrained-notask --capabilities file --libraries "case block list strings-text numbers" --no-host-checks --format=kv)
 echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^EST_LOADER=17028/25536$' && ok "the same on constrained-notask: valid, loader 17028/25536" || bad "notask: $(echo "$out" | grep -E 'RESULT|EST_|ERROR')"
 out=$($G check --profile server-https --capabilities "file loop" --libraries "case block list strings-text numbers block-parse json file-atomic" --no-host-checks --format=kv)
-echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^EST_LOADER=28614/500000$' && echo "$out" | grep -q '^EST_GLOBALS=264/512$' \
-  && echo "$out" | grep -q '^EST_SYMBOLS=597/2048$' && echo "$out" | grep -q '^EST_SITES=233/1024$' \
-  && ok "the Standard candidate on server-https: valid; loader 28614, globals 264, symbols 597, sites 233 (estimates)" || bad "standard estimates: $(echo "$out" | grep -E 'RESULT|EST_')"
+echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^EST_LOADER=28728/500000$' && echo "$out" | grep -q '^EST_GLOBALS=265/512$' \
+  && echo "$out" | grep -q '^EST_SYMBOLS=602/2048$' && echo "$out" | grep -q '^EST_SITES=233/1024$' \
+  && ok "the Standard candidate on server-https: valid; loader 28728, globals 265, symbols 602, sites 233 (estimates)" || bad "standard estimates: $(echo "$out" | grep -E 'RESULT|EST_')"
 out=$($G check --profile constrained --libraries "strings-ext case block list strings-text numbers block-parse" --no-host-checks --format=kv)
-echo "$out" | grep -q '^STATUS=supported' && echo "$out" | grep -q '^WARN rule=capacity resource=loader profile=constrained use=13838 cap=14800 ' \
-  && ok "the 64K text set: SUPPORTED (LIBS= evidence), with the loader warned over 90% (13838/14800)" || bad "64K text set: $(echo "$out" | grep -E 'STATUS|WARN')"
+echo "$out" | grep -q '^STATUS=supported' && echo "$out" | grep -q '^WARN rule=capacity resource=loader profile=constrained use=13952 cap=14800 ' \
+  && ok "the 64K text set: SUPPORTED (LIBS= evidence), with the loader warned over 90% (13952/14800)" || bad "64K text set: $(echo "$out" | grep -E 'STATUS|WARN')"
 out=$($G check --profile constrained --libraries "json strings-ext" --no-host-checks --format=kv)
 echo "$out" | grep -q '^ERROR rule=requires library=json missing=strings-ext' && ok "order still matters: json before strings-ext is a requires error" || bad "order"
 out=$($G check --target wasm-shop --no-host-checks --format=kv)
@@ -153,9 +153,9 @@ echo "$out" | grep -q '^STATUS=supported' && ok "the Worlds base with json web: 
 
 # GPK-2 P1: the general profile
 out=$($G check --config tests/config/stdlib/std-general.config --no-host-checks --format=kv)
-echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^CODE_FREE=1267$' && echo "$out" | grep -q '^EST_LOADER=30150/200000$' \
-  && echo "$out" | grep -q '^EST_GLOBALS=264/1024$' && echo "$out" | grep -q '^EST_SITES=233/1024$' \
-  && ok "the intended Standard set on general: valid, 1267 code cells free, loader 30150/200000 (estimates)" || bad "std-general: $(echo "$out" | grep -E 'RESULT|CODE_FREE|EST_|ERROR')"
+echo "$out" | grep -q '^RESULT=ok' && echo "$out" | grep -q '^CODE_FREE=1114$' && echo "$out" | grep -q '^EST_LOADER=30264/200000$' \
+  && echo "$out" | grep -q '^EST_GLOBALS=265/1024$' && echo "$out" | grep -q '^EST_SITES=233/1024$' \
+  && ok "the intended Standard set on general: valid, 1114 code cells free, loader 30264/200000 (estimates)" || bad "std-general: $(echo "$out" | grep -E 'RESULT|CODE_FREE|EST_|ERROR')"
 out=$($G check --profile constrained --capabilities file --libraries "case block list strings-text numbers" --no-host-checks --format=kv)
 echo "$out" | grep -q 'general(3259 free)' && ok "the 64K overflow's fix also names general (3259 free)" || bad "general not suggested: $(echo "$out" | grep -o 'fits:[^;]*')"
 out=$($G check --config tests/config/stdlib/std-general.config --no-host-checks --format=kv)

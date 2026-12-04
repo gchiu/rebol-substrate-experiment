@@ -2,5 +2,12 @@ Block PARSE: parse input rules, matching a block of values (skip, alt, opt, some
 
 A minimal structural PARSE over blocks (not strings): literal words and
 values, with skip, alt, opt, some and any; true only when the whole input
-matches.  Pure Glon (0 code cells).  Source: demo/shop/parse.glon.  (String PARSE
-over text is the separate, experimental string-parse library.)
+matches.  Source: demo/shop/parse.glon.  (String PARSE over text is the
+separate, experimental string-parse library.)
+
+Long input (GPK-2 BP1): sequences and repetition loop instead of recursing,
+so the return stack does not grow with the input; 100,000 elements parse on
+general.  Only rule nesting (a sub-rule inside alt, opt, some or any) uses
+the return stack.  It carries a private copy of loop/while, so it needs no
+loop feature: 153 code cells.  Large input blocks are limited by the managed
+heap (on the 64K map, about 6,500 elements).
