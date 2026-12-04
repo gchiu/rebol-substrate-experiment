@@ -728,6 +728,16 @@ https-g3-test:
 # The app lives in examples/https-g3a and uses the large profile.  The caller
 # supplies the local OpenSSL C_INCLUDE_PATH/LIBRARY_PATH (see the build notes),
 # or installs libssl-dev.  The acceptance suite is local-only and bounded.
+# GLON-HTTPS-DIRREDIR-1: CivetWeb's directory redirect is relative (no host
+# from authentication_domain, Host or forwarded headers), the query string is
+# kept, the auth-domain checks are unchanged; direct, through a TLS reverse
+# proxy with a path prefix, in a Glon Languages-style hand-off and with digest
+# authentication; a control build of the pristine CivetWeb must show the
+# defect (tests/https-dirredir/).  Needs curl, python3 and OpenSSL.
+https-dirredir-test:
+	sh tests/https-dirredir/acceptance.sh
+.PHONY: https-dirredir-test
+
 https-g3a-test:
 	$(MAKE) --no-print-directory glon MODULES=file,http MEM_PROFILE=server
 	tests/https-g1/make-cert.sh
