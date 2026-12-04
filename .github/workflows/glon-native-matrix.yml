@@ -293,7 +293,6 @@ jobs:
           CI_PLATFORM: ${{ matrix.platform }}
           CI_ARCH: ${{ matrix.arch }}
           CFLAGS: ${{ matrix.cflags }}
-          GLON_CI_VERSION: v0.1.0-alpha.2-ci.${{ github.sha }}
           GLON_D1: '1'
         run: bash scripts/ci/package-platform.sh
 
@@ -304,7 +303,6 @@ jobs:
           CI_PLATFORM: ${{ matrix.platform }}
           CI_ARCH: ${{ matrix.arch }}
           CFLAGS: ${{ matrix.cflags }}
-          GLON_CI_VERSION: v0.1.0-alpha.2-ci.${{ github.sha }}
           GLON_D1: '1'
         run: bash scripts/ci/package-platform.sh
 

@@ -1,7 +1,11 @@
-# Glon Developer Preview 1
+# Glon v0.2.0-rc.1 (release candidate, draft)
 
-`v0.1.0-alpha.2` — an experimental execution substrate for AI-generated
-applications.
+An experimental execution substrate for AI-generated applications. New in
+0.2: configurable builds (`make menuconfig`); see `GETTING-STARTED.md` and
+`RELEASE-NOTES.md`. This package is one of the relocatable CI packages
+(minimal or full); to build Glon Standard or another distribution, use a
+source checkout. The v0.1.0-alpha.2 text is kept in
+`release/history/` of the source tree.
 
 ## What is here
 
@@ -11,7 +15,8 @@ applications.
 - `modules/` — HTTP/web/JSON/file source vocabularies
 - `AGENTS.md`, `AI-QUICKSTART.md`, `VOCABULARY.json` — AI-agent documentation
 - `WINDOWS-QUICKSTART.md` — native Windows instructions
-- `RELEASE-MANIFEST.md`, `THIRD-PARTY-NOTICES.md`, `LICENSING.md`
+- `RELEASE-NOTES.md`, `GETTING-STARTED.md`, `RELEASE-MANIFEST.md`,
+  `THIRD-PARTY-NOTICES.md`, `LICENSING.md`
 
 ## Linux quick start
 

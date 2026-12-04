@@ -96,6 +96,8 @@ def main():
             "VOCABULARY.json": ROOT / "VOCABULARY.json",
             "README.md": ROOT / "release/README.md",
             "RELEASE-MANIFEST.md": ROOT / "release/RELEASE-MANIFEST.md",
+            "RELEASE-NOTES.md": ROOT / "release/RELEASE-NOTES.md",
+            "GETTING-STARTED.md": ROOT / "docs/GETTING-STARTED.md",
             "LICENSING.md": ROOT / "release/LICENSING.md",
             "THIRD-PARTY-NOTICES.md": ROOT / "release/THIRD-PARTY-NOTICES.md",
             "OPENSSL-APACHE-2.0.txt": ROOT / "release/OPENSSL-APACHE-2.0.txt",
