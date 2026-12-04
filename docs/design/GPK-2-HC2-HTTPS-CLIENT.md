@@ -53,7 +53,7 @@ either its own OpenSSL client (A) or libcurl (B).
 | Glon vocabulary | `modules/net.glon` (staged as `glon-lib/net.glon`) |
 | Build | `MODULES=net` (needs `loop`); `CURL_CFLAGS`/`CURL_LIBS`; `-lcurl` |
 | Catalogue | `config/options/net.option`, `config/libraries/net.library`, `config/deps/libcurl.dep`, help texts, `native-cli` target |
-| Tests | `tests/config/net_test.sh` (`make config-net-test`, runner step `config-net`), `tests/net-hc2/`, validator cases in `tests/config/check_tests.sh` |
+| Tests | `tests/config/net_test.sh` (`make config-net-test`; its own workflow job `gpk2-net`, GPK2_SUITE=net), `tests/net-hc2/`, validator cases in `tests/config/check_tests.sh` |
 
 There is no S1 change, no new HOST id, no parser or evaluator change, and no
 CivetWeb in a build without `http`. The architecture is the file module's:

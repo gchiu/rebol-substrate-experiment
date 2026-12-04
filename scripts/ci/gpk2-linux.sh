@@ -7,11 +7,15 @@
 #
 #   GPK2_SUITE=quick  (default) everything above, including the PA1
 #                     string-parse library (semantics, nesting, input
-#                     scaling), the BP1 block-parse iteration (semantics
-#                     against the pre-BP1 version, input scaling) and the HC2
-#                     HTTPS client (net), except C3 parity
+#                     scaling) and the BP1 block-parse iteration (semantics
+#                     against the pre-BP1 version, input scaling), except C3
+#                     parity
 #   GPK2_SUITE=full   adds scripts/ci/wasm-validation.sh (recorded in the WASM
 #                     manifests) and config-parity-test
+#   GPK2_SUITE=net    GPK-2 HC2 only: frozen S1 and the HTTPS client acceptance
+#                     (make config-net-test).  It runs as its own job
+#                     (gpk2-net), so the client's evidence does not depend on
+#                     the whole suite finishing; quick and full do not run it.
 #
 # It is the development check (.github/workflows/gpk-2-linux.yml); the full
 # five-platform matrix (scripts/ci/native-suite.sh) stays for integration.
@@ -79,6 +83,14 @@ config_build_samples() {
 }
 
 run_step frozen bash check-frozen-s1.sh
+if [ "$SUITE" = net ]; then
+    run_step config-net env GPK2_NET_OUT="$(cd "$LOG_DIR" && pwd)/net" make config-net-test
+    printf '\n%s of %s steps failed.\n' "$FAIL" "$TOTAL" >> "$SUMMARY"
+    [ -n "${GITHUB_STEP_SUMMARY:-}" ] && cat "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"
+    echo "GPK2_LINUX $( [ $FAIL = 0 ] && echo PASS || echo FAIL ) ($FAIL of $TOTAL steps failed)"
+    [ "$FAIL" -eq 0 ]
+    exit $?
+fi
 run_step core make test
 run_step build-default make glon
 run_step build-minimal make glon MODULES=
@@ -92,7 +104,6 @@ run_step config-stdlib make config-stdlib-test
 run_step config-general make config-general-test
 run_step config-string-parse env GPK2_STRPARSE_OUT="$(cd "$LOG_DIR" && pwd)/string-parse" make config-string-parse-test
 run_step config-block-parse env GPK2_BLOCKPARSE_OUT="$(cd "$LOG_DIR" && pwd)/block-parse" make config-block-parse-test
-run_step config-net env GPK2_NET_OUT="$(cd "$LOG_DIR" && pwd)/net" make config-net-test
 run_step config-menu env GPK2_MENU_BUILD=1 GPK2_MENU_REAL_TUI=1 make menuconfig-test
 # C5: WASM validation (full suite) in a separate worktree of HEAD, so its
 # rebuilt (partly tracked) modules do not dirty this tree; the manifests then

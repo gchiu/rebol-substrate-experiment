@@ -8,6 +8,11 @@
 # This is not the integration qualification: the five-platform matrix
 # (glon-native-matrix.yml) is left to integration and is not triggered here.
 #
+# A second job, gpk2-net, runs only the HC2 HTTPS-client acceptance
+# (GPK2_SUITE=net: frozen S1 and make config-net-test) on its own runner, so
+# that evidence does not depend on the whole suite finishing.  Each job builds
+# and tests serially.
+#
 # Triggers: manual dispatch, and pushes to design/gpk-2-* branches only (a
 # workflow_dispatch-only file cannot be dispatched until it is on the default
 # branch).  Set suite=full on dispatch, or put [gpk2-full] in any commit
@@ -39,7 +44,7 @@ env:
 jobs:
   gpk2-linux:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - name: Checkout source and frozen tag
         uses: actions/checkout@v7
@@ -81,6 +86,46 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: gpk2-linux-logs-${{ github.run_number }}
+          path: |
+            ci-logs/
+            build/config/*/budget.txt
+            build/config/*/resolved.config
+            build/config/*/manifest.glon
+          if-no-files-found: warn
+
+  # GPK-2 HC2: the HTTPS client (net) acceptance, independent of the suite.
+  gpk2-net:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source and frozen tag
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libssl-dev openssl libcurl4-openssl-dev
+
+      - name: Fetch and verify frozen-S1 tag
+        run: |
+          git fetch origin '+refs/tags/s1-frozen-v1:refs/tags/s1-frozen-v1'
+          test "$(git rev-parse 's1-frozen-v1^{commit}')" = "$S1_FROZEN"
+
+      - name: GPK-2 HC2 HTTPS client acceptance
+        env:
+          CI_LOG_DIR: ci-logs
+          GPK2_EXPECT_CLEAN: '1'
+          GPK2_SUITE: net
+        run: bash scripts/ci/gpk2-linux.sh
+
+      - name: Upload logs and manifests
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gpk2-net-logs-${{ github.run_number }}
           path: |
             ci-logs/
             build/config/*/budget.txt
