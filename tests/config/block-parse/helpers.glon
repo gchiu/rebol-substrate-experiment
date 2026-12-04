@@ -1,0 +1,22 @@
+;; tests/config/block-parse/helpers.glon -- GPK-2 BP1 TEST-ONLY helpers (not a
+;; library): bp-fill n v -> a new BLOCK! of n copies of v;
+;; rs-reset / rs-used: the return-stack low-water mark (RV_RPMIN = 24615,
+;; updated at every closure call) relative to the current RP.
+bp-fill: masm 2 [
+    LIT SCRATCH_A !
+    LIT 16 DIV LIT SCRATCH_B !
+    LIT SCRATCH_B @ LIT 17 ADD LIT 16 DIV LIT 16 MUL LIT GC_KIND_BLOCK CALL alloc LIT SCRATCH_C !
+    LIT SCRATCH_B @ LIT SCRATCH_C @ !
+    LIT 0 LIT SCRATCH_C @ LIT 1 ADD !
+    LIT 0 LIT SCRATCH_F !
+  F-top:
+    LIT SCRATCH_F @ LIT SCRATCH_B @ LT ZBRANCH F-done
+    LIT SCRATCH_A @ LIT SCRATCH_C @ LIT 2 ADD LIT SCRATCH_F @ ADD !
+    LIT SCRATCH_F @ LIT 1 ADD LIT SCRATCH_F !
+    BRANCH F-top
+  F-done:
+    LIT SCRATCH_C @ LIT T_BLOCK ADD ARITY 1 EXIT
+]
+rs-reset: masm 0 [ LIT REG_RP @ LIT 24615 ! NONE ARITY 1 EXIT ]
+rs-used: masm 0 [ LIT REG_RP @ LIT 24615 @ SUB LIT 16 MUL ARITY 1 EXIT ]
+rs-free: masm 0 [ LIT REG_RP @ LIT REG_SP @ SUB LIT 16 MUL ARITY 1 EXIT ]

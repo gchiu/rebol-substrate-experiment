@@ -1224,6 +1224,15 @@ config-string-parse-test:
 	sh tests/config/string_parse_test.sh
 .PHONY: config-string-parse-test
 
+# GPK-2 BP1: block-parse (demo/shop/parse.glon) iterates along the input:
+# direct/CONFIG parity and manifest on the 64K text set and the general
+# Standard set, 960 random results against the pre-BP1 version, and inputs of
+# 100..100,000 elements (return stack, time, memory; heap stops classified).
+# Builds glon seven times: run it on the runner.
+config-block-parse-test:
+	sh tests/config/block_parse_test.sh
+.PHONY: config-block-parse-test
+
 # GPK-2 L3: the promoted shop libraries through the native glon command:
 # staging, manifest hashes, independent loading, a functional script, the
 # realistic example (examples/standard) and its cost.  Builds glon twice:
