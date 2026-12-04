@@ -4,7 +4,7 @@ CFLAGS ?= -std=c17 -O0 -g -Wall -Wextra
 SRCS := $(ROOT)/glon.c $(ROOT)/r0_s1_session.c $(ROOT)/r0_s1_show.c $(ROOT)/r0_s1_runtime.c $(ROOT)/s1.c
 GLON := build/glon
 LIBS := build/glon-lib/prelude.glon build/glon-lib/strings.glon
-EXT := $(ROOT)/demo/shop/strings-ext.glon
+EXT := $(ROOT)/demo/shop/strings-ext.glon $(ROOT)/modules/loop.glon
 REBOL ?= $(ROOT)/rebol-core/rebol
 
 all: $(GLON) $(LIBS)

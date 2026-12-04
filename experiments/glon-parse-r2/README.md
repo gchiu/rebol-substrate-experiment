@@ -4,6 +4,62 @@ A bounded Rebol 2 `parse` rule engine written entirely in Glon and running on
 the frozen seven-primitive S1-7 CLI. The host only compiles/loads Glon sources
 and captures output; it does not parse or match input.
 
+## GPK-2 PA1: the string-parse library (2026-12-04)
+
+`parse.glon` is catalogued as the **experimental** GPK-2 library
+`string-parse` (`config/libraries/string-parse.library`), staged as
+`glon-lib/string-parse.glon` by `make CONFIG=... config-build`. It is in no
+preset and no validated library set. This file stays its canonical source.
+The browser playground (`experiments/glon-parse-web/parse.glon`) keeps its
+own, older copy and is unchanged.
+
+**What changed: iteration only.** The engine scanned by recursion, once per
+input byte, sequence element, alternative, repetition, charset pair, capture
+record and rule-block element. On the `general` profile `some digit` stopped
+the machine (an uncatchable return-stack stop) after 36 characters, and
+`thru` after 48. PA1 rewrites those scans as `loop/while` loops: `p/find`,
+`p/set?`, `p/seq`, `p/alt`, `p/repeat-loop`, `p/exact-loop`,
+`p/bounded-loop`, plus `p/cap-get`, `p/find-bar` and `p/lookup`, whose
+recursion grows with input or rule size between nesting checks. The rule
+semantics are unchanged: all 151 checks pass.
+
+- **Needs `modules/loop.glon`** (the `loop` feature), loaded after
+  strings-ext. `make test` here loads it.
+- **Long input.** Return-stack use no longer depends on input length: the
+  lowest free return stack at a rule check is the same at 100 and 100,000
+  characters. Inputs up to 100,000 characters are parsed from files on
+  `general`. The 64K map's managed heap (7,232 cells) holds only about 2,000
+  characters, so longer input stops there on memory, not on the stack.
+- **Nesting is bounded, and catchable.** Rule nesting (a rule inside a rule,
+  named or recursive rules) still recurses. `p/rule` raises
+  `SIN! parse too-deep` when the depth passes `p/depth-limit` (100), or when
+  the free return stack (`p/rs-free`, a read-only `masm` read of RP - SP)
+  falls below `p/rs-reserve` (1,024 cells). One nesting level uses at most
+  540 cells between two checks (measured over nine rule shapes). The
+  machine's own guard stops about 140 cells above the floor. The reserve
+  covers both, plus the raise.
+- **Usable nesting is shallow.** One level costs about 530 to 1,700 cells
+  depending on the rule shape. Measured through the native `glon`, the
+  deepest match from the top level ranges from 3 levels on constrained
+  (`some` inside alternatives) to 10 (a plain recursive rule), and from 2
+  to 7 on general. Called from 20 levels of a script's own recursion it is
+  2 to 7 and 1 to 3. `make config-string-parse-test` reports the measured
+  depth per shape and profile.
+- **Speed.** The interpreter is slow on rules of many alternatives: a named
+  ten-alternative rule (`some digit`) costs about 7 ms per character, a
+  charset about 0.6 ms (Linux x86-64, `-O2`). The loops cost about 25% more
+  than the recursion did on the same input.
+- **Names.** The engine's temporaries (`p-res`, `p-r`, `p-pos`, ...) are
+  function locals because no global of those names exists when `parse.glon`
+  is loaded. A library loaded *before* it that defines such globals would
+  break it; none of the catalogued libraries does.
+- **Cost** (after strings-ext and loop): code 58, loader 5,573, globals 55,
+  symbols 124, sites 36.
+- **REBOL 2.7.8 evidence is historical.** The 127 oracle results below were
+  recorded in November 2026 with the binary and are used as fixtures (the
+  expected values of the 151 checks). No fresh REBOL run was made for PA1:
+  the binary is not in this tree.
+
 ## Rule representation
 
 No textual Rebol rule parser is included. Rules are ordinary Glon DATA built
@@ -125,8 +181,8 @@ Stage 2 work, not claimed compatibility.
 `parse.glon` contains the matching, sequence/alternative control flow,
 repetition and named-rule lookup. `parse-tests-*.glon` are Glon data/programs;
 there is no host parser, regex, PEG library, or precomputed result. The only
-masm helper is the safe value-tag read used to distinguish strings/blocks from
-rule words.
+masm helpers are the safe value-tag read used to distinguish strings/blocks
+from rule words and (PA1) the read-only return-stack headroom read `p/rs-free`.
 
 The full matrix, oracle translation note, and corrected deviations are in
 `COMPATIBILITY.md`.

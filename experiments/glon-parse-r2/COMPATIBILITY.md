@@ -1,5 +1,13 @@
 # Rebol 2 PARSE — Stage 1–2E compatibility matrix
 
+> **GPK-2 PA1 (2026-12-04).** The engine's scans now iterate with
+> `loop/while` (see README.md, "GPK-2 PA1"). No rule semantics changed: the
+> 151 checks below still pass, on the 64K map and on the `general` profile.
+> The REBOL 2.7.8 results in this file are **historical fixtures**, recorded
+> in November 2026. They were not re-run for PA1. One limit is new:
+> nesting deeper than the return stack allows raises the catchable
+> `parse too-deep` error instead of stopping the machine.
+
 ## Oracle
 
 - Executable: `rebol-core/rebol`

@@ -14,8 +14,30 @@
 ;;
 ;; The registry is a flat block [name rule name rule ...]. The engine below is
 ;; pure Glon; the host only supplies the source string and prints test results.
+;;
+;; PA1 (GPK-2, string-parse library): scanning iterates with loop/while, so it
+;; needs modules/loop.glon loaded first (and strings-ext).  The input scan
+;; (p/find, p/seq, p/alt, the some/any and numeric repetition loops), the
+;; charset scan (p/set?), the capture lookup (p/cap-get) and the rule-block
+;; scans (p/find-bar, p/lookup) run at constant return-stack depth whatever
+;; the input or rule length.  Only rule NESTING (a rule inside a rule, named
+;; rules, recursion) uses the return stack, and it is bounded: p/rule raises
+;; the catchable SIN! parse too-deep when the nesting depth passes
+;; p/depth-limit or the free return stack falls below p/rs-reserve cells,
+;; before the machine's own stack guard would stop it.  One nesting level
+;; takes at most 540 cells between two of these checks (measured, GPK-2 PA1);
+;; the 1,024-cell reserve covers that, the raise and the machine's own guard.
+;; Usable nesting is therefore shallow and depends on the profile's return
+;; stack and the rule shape (see experiments/glon-parse-r2/README.md).
+;; The rule semantics are unchanged (the 151 checks of make test).
 [
 p/depth-limit: 100
+;; Free return-stack cells: RP - SP.  The return stack grows down towards the
+;; base of the data stack, which grows down away from it (main machine and
+;; task arenas alike), so RP - SP is the free return stack plus the current
+;; data-stack depth.  Read-only: two register fetches, no state change.
+p/rs-free: masm 0 [ LIT 2 @ LIT 1 @ SUB LIT 16 MUL ARITY 1 EXIT ]
+p/rs-reserve: 1024
 p/ws: mk-string reduce [ 32 9 10 11 12 13 ]
 ;; Encoded executable rule tags: 0 alternative separator, 1 some, 2 any, 3 opt.
 p/op-bar: 0
@@ -68,37 +90,36 @@ p/literal: func [src pos lit all case] [
     ]
 ]
 p/find-bar: func [blk i end] [
-    either >= i end [ end ] [
-        either = block-at blk i p/op-bar [ i ] [ p/find-bar blk + i 1 end ]
-    ]
+    loop/while [ either < i end [ either = block-at blk i p/op-bar [ 0 ] [ 1 ] ] [ 0 ] ] [ i: + i 1 ]
+    i
 ]
 p/lookup: func [rules word i n] [
-    either >= i n [ none ] [
-        either = block-at rules i word [ block-at rules + i 1 ]
-            [ p/lookup rules word + i 2 n ]
+    p-hit: none
+    loop/while [ either = p-hit none [ < i n ] [ 0 ] ] [
+        either = block-at rules i word [ p-hit: + i 1 ] [ i: + i 2 ]
     ]
+    either = p-hit none [ none ] [ block-at rules p-hit ]
 ]
 ;; Find a literal target at or after pos; returns its position or none.
 p/find: func [src lit pos all case] [
     p-ln: s/length lit
-    either > + pos p-ln s/length src [ none ] [
-        either p/eq src pos lit 0 p-ln case [ pos ] [
-            p/find src lit + pos 1 all case
-        ]
+    p-lim: - s/length src p-ln
+    p-at: none
+    loop/while [ either = p-at none [ <= pos p-lim ] [ 0 ] ] [
+        either p/eq src pos lit 0 p-ln case [ p-at: pos ] [ pos: + pos 1 ]
     ]
+    p-at
 ]
 ;; Charset descriptor: a byte string of [lo hi] pairs; matching is case-sensitive
 ;; in R2 (parse's /case does not fold charset membership).
 p/set?: func [desc b i n] [
-    either >= i n [ 0 ] [
-        either >= + i 1 n [ 0 ] [
-            p-lo: s/at desc i
-            p-hi: s/at desc + i 1
-            either either >= b p-lo [ <= b p-hi ] [ 0 ] [ 1 ] [
-                p/set? desc b + i 2 n
-            ]
-        ]
+    p-in: 0
+    loop/while [ either = p-in 0 [ < + i 1 n ] [ 0 ] ] [
+        p-lo: s/at desc i
+        p-hi: s/at desc + i 1
+        either either >= b p-lo [ <= b p-hi ] [ 0 ] [ p-in: 1 ] [ i: + i 2 ]
     ]
+    p-in
 ]
 p/skip-op: func [src pos] [
     either < pos s/length src [ reduce [ 1 + pos 1 ] ] [ reduce [ 0 pos ] ]
@@ -131,16 +152,21 @@ p/exact: func [rules src rule n pos all case depth] [
     ]
 ]
 p/exact-loop: func [rules src rule n pos all case depth] [
-    either = n 0 [ reduce [ 1 pos ] ] [
-        p-pos: p/skip-ws src pos all
-        p-r: p/rule rules src rule p-pos all case + depth 1
-        either = block-at p-r 0 0 [ reduce [ 0 pos ] ] [
-            p-p: block-at p-r 1
-            either = p-p p-pos [ reduce [ 0 pos ] ] [
-                p/exact-loop rules src rule - n 1 p-p all case depth
+    p-res: none
+    loop/while [ = p-res none ] [
+        either = n 0 [ p-res: reduce [ 1 pos ] ] [
+            p-pos: p/skip-ws src pos all
+            p-r: p/rule rules src rule p-pos all case + depth 1
+            either = block-at p-r 0 0 [ p-res: reduce [ 0 pos ] ] [
+                p-p: block-at p-r 1
+                either = p-p p-pos [ p-res: reduce [ 0 pos ] ] [
+                    n: - n 1
+                    pos: p-p
+                ]
             ]
         ]
     ]
+    p-res
 ]
 ;; Bounded repetition: at most max, then require at least min. Zero-length
 ;; progress can satisfy a zero minimum at the current position but cannot
@@ -159,18 +185,26 @@ p/bounded: func [rules src rule min max pos all case depth] [
     ]
 ]
 p/bounded-loop: func [rules src rule min max pos all case depth] [
-    either = max 0 [ reduce [ 1 pos ] ] [
-        p-pos: p/skip-ws src pos all
-        p-r: p/rule rules src rule p-pos all case + depth 1
-        either = block-at p-r 0 0 [ either <= min 0 [ reduce [ 1 pos ] ] [ reduce [ 0 pos ] ] ] [
-            p-p: block-at p-r 1
-            either = p-p p-pos [
-                either <= min 0 [ reduce [ 1 pos ] ] [ reduce [ 0 pos ] ]
+    p-res: none
+    loop/while [ = p-res none ] [
+        either = max 0 [ p-res: reduce [ 1 pos ] ] [
+            p-pos: p/skip-ws src pos all
+            p-r: p/rule rules src rule p-pos all case + depth 1
+            either = block-at p-r 0 0 [
+                p-res: either <= min 0 [ reduce [ 1 pos ] ] [ reduce [ 0 pos ] ]
             ] [
-                p/bounded-loop rules src rule - min 1 - max 1 p-p all case depth
+                p-p: block-at p-r 1
+                either = p-p p-pos [
+                    p-res: either <= min 0 [ reduce [ 1 pos ] ] [ reduce [ 0 pos ] ]
+                ] [
+                    min: - min 1
+                    max: - max 1
+                    pos: p-p
+                ]
             ]
         ]
     ]
+    p-res
 ]
 
 p/rule-op: func [rules src target pos all case depth op] [
@@ -186,9 +220,11 @@ p/cap-put: func [name kind start end value] [
     p/captures: reduce [ name kind start end value p/captures ]
 ]
 p/cap-get: func [name rec] [
-    either = rec none [ none ] [
-        either = block-at rec 0 name [ block-at rec 4 ] [ p/cap-get name block-at rec 5 ]
+    p-val: none
+    loop/while [ either = rec none [ 0 ] [ = p-val none ] ] [
+        either = block-at rec 0 name [ p-val: block-at rec 4  rec: none ] [ rec: block-at rec 5 ]
     ]
+    p-val
 ]
 p/copy-op: func [rules src name rule pos all case depth] [
     p-r: p/rule rules src rule pos all case + depth 1
@@ -206,7 +242,7 @@ p/set-op: func [name] [
 ;; unless all=1. Results are [success new-pos]; no exception is used for a
 ;; normal mismatch.
 p/rule: func [rules src rule pos all case depth] [
-    either > depth p/depth-limit [
+    either either > depth p/depth-limit [ 1 ] [ < p/rs-free p/rs-reserve ] [
         raise create-sin 'parse 'too-deep pos
     ] [
         p-p: pos
@@ -263,49 +299,59 @@ p/block: func [rules src blk pos all case depth] [
 ;; engine does not re-enter that choice if a later outer rule fails. This is
 ;; documented as a Stage 1 compatibility choice.
 p/alt: func [rules src blk pos i end all case depth] [
-    p-bar: p/find-bar blk i end
-    p-r: p/seq rules src blk pos i p-bar all case depth
-    either = block-at p-r 0 1 [ p-r ] [
-        either < p-bar end [
-            p/alt rules src blk pos + p-bar 1 end all case depth
-        ] [ reduce [ 0 pos ] ]
+    p-res: none
+    loop/while [ = p-res none ] [
+        p-bar: p/find-bar blk i end
+        p-r: p/seq rules src blk pos i p-bar all case depth
+        either = block-at p-r 0 1 [ p-res: p-r ] [
+            either < p-bar end [ i: + p-bar 1 ] [ p-res: reduce [ 0 pos ] ]
+        ]
     ]
+    p-res
 ]
 p/seq: func [rules src blk pos i end all case depth] [
-    either >= i end [ reduce [ 1 pos ] ] [
-        p-pos: either = i 0 [ pos ] [ p/skip-ws src pos all ]
-        p-e: block-at blk i
-        either = p-e p/op-some [
-            either >= + i 1 end [ raise create-sin 'parse 'bad-rule p-e ] [
-                p-r: p/repeat rules src block-at blk + i 1 p-pos all case depth p/op-some
-                either = block-at p-r 0 0 [ p-r ] [
-                    p/seq rules src blk block-at p-r 1 + i 2 end all case depth
-                ]
-            ]
-        ] [
-            either = p-e p/op-any [
+    p-res: none
+    loop/while [ = p-res none ] [
+        either >= i end [ p-res: reduce [ 1 pos ] ] [
+            p-pos: either = i 0 [ pos ] [ p/skip-ws src pos all ]
+            p-e: block-at blk i
+            either = p-e p/op-some [
                 either >= + i 1 end [ raise create-sin 'parse 'bad-rule p-e ] [
-                    p-r: p/repeat rules src block-at blk + i 1 p-pos all case depth p/op-any
-                    either = block-at p-r 0 0 [ p-r ] [
-                        p/seq rules src blk block-at p-r 1 + i 2 end all case depth
+                    p-r: p/repeat rules src block-at blk + i 1 p-pos all case depth p/op-some
+                    either = block-at p-r 0 0 [ p-res: p-r ] [
+                        pos: block-at p-r 1
+                        i: + i 2
                     ]
                 ]
             ] [
-                either = p-e p/op-opt [
+                either = p-e p/op-any [
                     either >= + i 1 end [ raise create-sin 'parse 'bad-rule p-e ] [
-                        p-r: p/rule rules src block-at blk + i 1 p-pos all case + depth 1
-                        p-r: either = block-at p-r 0 0 [ reduce [ 1 p-pos ] ] [ p-r ]
-                        p/seq rules src blk block-at p-r 1 + i 2 end all case depth
+                        p-r: p/repeat rules src block-at blk + i 1 p-pos all case depth p/op-any
+                        either = block-at p-r 0 0 [ p-res: p-r ] [
+                            pos: block-at p-r 1
+                            i: + i 2
+                        ]
                     ]
                 ] [
-                    p-r: p/rule rules src p-e p-pos all case + depth 1
-                    either = block-at p-r 0 0 [ p-r ] [
-                        p/seq rules src blk block-at p-r 1 + i 1 end all case depth
+                    either = p-e p/op-opt [
+                        either >= + i 1 end [ raise create-sin 'parse 'bad-rule p-e ] [
+                            p-r: p/rule rules src block-at blk + i 1 p-pos all case + depth 1
+                            p-r: either = block-at p-r 0 0 [ reduce [ 1 p-pos ] ] [ p-r ]
+                            pos: block-at p-r 1
+                            i: + i 2
+                        ]
+                    ] [
+                        p-r: p/rule rules src p-e p-pos all case + depth 1
+                        either = block-at p-r 0 0 [ p-res: p-r ] [
+                            pos: block-at p-r 1
+                            i: + i 1
+                        ]
                     ]
                 ]
             ]
         ]
     ]
+    p-res
 ]
 ;; some/any: parse one rule; some requires success, any accepts failure.
 p/repeat: func [rules src rule pos all case depth kind] [
@@ -324,18 +370,22 @@ p/repeat: func [rules src rule pos all case depth kind] [
     ]
 ]
 p/repeat-loop: func [rules src rule pos all case depth kind] [
-    p-pos: p/skip-ws src pos all
-    p-r: p/rule rules src rule p-pos all case + depth 1
-    either = block-at p-r 0 0 [
-        either = p-pos s/length src [ reduce [ 1 p-pos ] ] [ reduce [ 1 pos ] ]
-    ] [
-        p-p: block-at p-r 1
-        either = p-p p-pos [
-            either = kind p/op-some [ reduce [ 0 pos ] ] [
-                either = p-pos s/length src [ reduce [ 1 p-pos ] ] [ reduce [ 0 pos ] ]
-            ]
-        ] [ p/repeat-loop rules src rule p-p all case depth kind ]
+    p-res: none
+    loop/while [ = p-res none ] [
+        p-pos: p/skip-ws src pos all
+        p-r: p/rule rules src rule p-pos all case + depth 1
+        either = block-at p-r 0 0 [
+            p-res: either = p-pos s/length src [ reduce [ 1 p-pos ] ] [ reduce [ 1 pos ] ]
+        ] [
+            p-p: block-at p-r 1
+            either = p-p p-pos [
+                p-res: either = kind p/op-some [ reduce [ 0 pos ] ] [
+                    either = p-pos s/length src [ reduce [ 1 p-pos ] ] [ reduce [ 0 pos ] ]
+                ]
+            ] [ pos: p-p ]
+        ]
     ]
+    p-res
 ]
 p/match-mode: func [rules src rule all case] [
     p/cap-reset
