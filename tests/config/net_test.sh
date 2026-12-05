@@ -31,7 +31,13 @@
 #  11 memory use (max RSS) without a request and with 64 KiB / 128 KiB bodies
 #  12 the default build is unchanged (profile and outputs)
 # It builds glon about ten times: run it on the GPK-2 Linux runner.
-# HC2_BASE names the commit before HC2 (default 3b1f29b9).  HC2_SKIP_BUILDS=1
+# HC2_BASE names the commit before HC2 (default 3b1f29b9).  HC2_HTTP_BASE
+# (default 0035e86f) is the base for builds with the http feature: the GL-OPS-1
+# change (concurrent transport workers, owner decision 2026-12-05) altered
+# them on purpose.  Reviewed 2026-12-05 at -O2: only glon_http.c's functions,
+# main (--http-threads) and the CivetWeb functions touched by -DREENTRANT_TIME
+# and -DSTOP_FLAG_NEEDS_LOCK changed (.text +1,072 bytes, file size equal);
+# the builds without http stayed byte-identical to 3b1f29b9.  HC2_SKIP_BUILDS=1
 # (development only) runs sections 3-9 and 11 against the glon already built
 # (file + loop + net, with glon-lib/json.glon staged).
 set -u
@@ -45,6 +51,7 @@ OUT=${GPK2_NET_OUT:-}
 [ -n "$OUT" ] && mkdir -p "$OUT"
 note() { echo "  $1"; [ -n "$OUT" ] && echo "$1" >> "$OUT/measurements.txt"; return 0; }
 BASE=${HC2_BASE:-3b1f29b9}
+HTTP_BASE=${HC2_HTTP_BASE:-0035e86f}
 O2="-std=c17 -fwrapv -O2"
 
 # ---- test servers ------------------------------------------------------------
@@ -82,13 +89,15 @@ echo "== 1 existing builds unchanged; the binary cost of net"
 wt=$tmp/base
 if [ "$SKIP" = 1 ]; then
     echo "  (skipped: HC2_SKIP_BUILDS=1)"
-elif git worktree add --detach "$wt" "$BASE" > "$tmp/wt.log" 2>&1; then
+elif git worktree add --detach "$wt" "$BASE" > "$tmp/wt.log" 2>&1 &&
+     git worktree add --detach "$wt-http" "$HTTP_BASE" >> "$tmp/wt.log" 2>&1; then
     for combo in ":constrained" "file,http:constrained" "file,loop:general"; do
         m=${combo%%:*} p=${combo#*:}
-        (cd "$wt" && make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" > "$tmp/b.log" 2>&1) || bad "base build $combo"
+        case ",$m," in *,http,*) bw="$wt-http"; br=$HTTP_BASE ;; *) bw=$wt; br=$BASE ;; esac
+        (cd "$bw" && make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" > "$tmp/b.log" 2>&1) || bad "base build $combo"
         make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" > "$tmp/c.log" 2>&1 || bad "build $combo: $(tail -3 "$tmp/c.log")"
-        hb=$(sha256sum "$wt/glon" | cut -c1-16); hc=$(sha256sum glon | cut -c1-16)
-        [ "$hb" = "$hc" ] && ok "MODULES='$m' MEM_PROFILE=$p: glon byte-identical to $BASE ($hc)" || bad "MODULES='$m' $p: $hb at $BASE, $hc now"
+        hb=$(sha256sum "$bw/glon" | cut -c1-16); hc=$(sha256sum glon | cut -c1-16)
+        [ "$hb" = "$hc" ] && ok "MODULES='$m' MEM_PROFILE=$p: glon byte-identical to $br ($hc)" || bad "MODULES='$m' $p: $hb at $br, $hc now"
     done
     # glon is now file,loop on general at -O2: the base for the cost of net
     cp glon "$tmp/glon-nonet"
@@ -108,8 +117,9 @@ elif git worktree add --detach "$wt" "$BASE" > "$tmp/wt.log" 2>&1; then
     note "MEASURE libcurl: $(pkg-config --modversion libcurl 2>/dev/null || echo '?') ($(dpkg-query -W -f '${Package} ${Version}' 'libcurl4*' 2>/dev/null | head -1))"
     ldd "$tmp/glon-net" | grep -q libcurl && ok "glon links the system's shared libcurl" || bad "no libcurl in ldd"
     git worktree remove --force "$wt" > /dev/null 2>&1
+    git worktree remove --force "$wt-http" > /dev/null 2>&1
 else
-    bad "cannot check out $BASE: $(tail -2 "$tmp/wt.log")"
+    bad "cannot check out $BASE / $HTTP_BASE: $(tail -2 "$tmp/wt.log")"
 fi
 
 echo "== 2 CONFIG builds, parity, manifests"
