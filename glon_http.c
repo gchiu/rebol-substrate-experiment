@@ -51,6 +51,8 @@ typedef struct {
     volatile int stop_requested;      /* read by the main polling loop */
     volatile int fatal;               /* read by the main polling loop */
     volatile unsigned long completed; /* read by the main polling loop */
+    int stopping;                     /* under lock: no further dispatch (http/stop) */
+    unsigned long inflight;           /* under lock: dispatched, response not yet written */
     unsigned long next_id;
     unsigned long current_id;
     unsigned long requests;
@@ -580,6 +582,17 @@ static int http_begin_request(struct mg_connection *conn) {
     int counted = 0;                    /* a Glon response (completed++) */
     int stopping = 0;
     pthread_mutex_lock(&http.lock);
+    /* With several workers a request can arrive after the application asked
+     * to stop, or past --http-max-requests: it is refused (503) and never
+     * enters Glon, as a single worker guaranteed by construction. */
+    if (http.stopping || http.fatal ||
+        (http.cfg.max_requests &&
+         http.completed + http.inflight >= http.cfg.max_requests)) {
+        http.rejected++;
+        pthread_mutex_unlock(&http.lock);
+        return http_send_text(conn, 503, "text/plain; charset=utf-8",
+                              "server stopping") == 0 ? 503 : 500;
+    }
     unsigned long id = ++http.next_id;
     if (id == 0) id = ++http.next_id;   /* ids are opaque; skip 0 */
     http.current_id = id;
@@ -607,6 +620,8 @@ static int http_begin_request(struct mg_connection *conn) {
         }
     }
     if (!http.fatal && http_app_stopped()) stopping = 1;
+    if (stopping) http.stopping = 1;
+    http.inflight++;
     http.current_id = 0;
 
     /* Optional host pump (the file module's asynchronous request queue).  It
@@ -626,6 +641,7 @@ static int http_begin_request(struct mg_connection *conn) {
     pthread_mutex_lock(&http.lock);
     if (send_failed && counted) http.write_failures++;   /* usually a client disconnect */
     if (counted) http.completed++;
+    http.inflight--;
     if (stopping) http.stop_requested = 1;
     pthread_mutex_unlock(&http.lock);
 
@@ -758,12 +774,17 @@ int glon_http_run(const glon_http_config *cfg, int report,
     }
     fprintf(stderr, "glon: http: listening on https://%s:%d\n", cfg->bind, port);
 
-    while (!signal_stop_flag && !http.stop_requested && !http.fatal) {
-        if (cfg->max_requests && http.completed >= cfg->max_requests) break;
+    /* The workers update these under http.lock; read them under it too. */
+    for (;;) {
+        pthread_mutex_lock(&http.lock);
 #ifdef _WIN32
         if (stop_event && WaitForSingleObject(stop_event, 0) == WAIT_OBJECT_0)
             http.stop_requested = 1;
 #endif
+        int done = signal_stop_flag || http.stop_requested || http.fatal ||
+                   (cfg->max_requests && http.completed >= cfg->max_requests);
+        pthread_mutex_unlock(&http.lock);
+        if (done) break;
         usleep(10000);
     }
 

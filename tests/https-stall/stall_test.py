@@ -27,6 +27,15 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 CERT = os.path.join(ROOT, "tests", "https-g1", ".cert", "server.pem")
 APP = os.path.join(HERE, "app.glon")
 PORT = 8443
+# Windows: orderly stop through a named event (--http-stop-event), as the G1
+# suite does; elsewhere SIGINT/SIGTERM.  Older trees lack the helper.
+sys.path.insert(0, os.path.dirname(HERE))
+try:
+    from win_shutdown import create_stop_event, set_stop_event, close_stop_event
+except ImportError:
+    create_stop_event = lambda: (None, None)
+    set_stop_event = close_stop_event = lambda h: None
+EVENTS = {}
 CTX = ssl.create_default_context(); CTX.check_hostname = False; CTX.verify_mode = ssl.CERT_NONE
 
 passed = failed = 0
@@ -45,16 +54,25 @@ def start(glon, *flags):
     for _ in range(100):
         if port_free(): break
         time.sleep(0.1)
-    p = subprocess.Popen([glon, "--http-cert", CERT, "--http-keep-alive", "--http-report", *flags, APP],
+    name, handle = create_stop_event()
+    ev = ["--http-stop-event", name] if name else []
+    p = subprocess.Popen([glon, "--http-cert", CERT, "--http-keep-alive", "--http-report", *ev, *flags, APP],
                          stderr=subprocess.PIPE, text=True)
+    EVENTS[p.pid] = handle
     for _ in range(100):
         if not port_free(): return p
         if p.poll() is not None: break
         time.sleep(0.05)
     raise SystemExit("server did not start: " + (p.stderr.read() if p.stderr else ""))
 
+def signal_stop(p, sig):
+    """orderly stop: the named event on Windows, else the signal"""
+    h = EVENTS.get(p.pid)
+    if h: set_stop_event(h)
+    else: p.send_signal(sig)
+
 def stop(p):
-    p.send_signal(2)
+    signal_stop(p, 2)
     try: _, err = p.communicate(timeout=20)
     except subprocess.TimeoutExpired: p.kill(); _, err = p.communicate()
     return err
@@ -90,8 +108,142 @@ def clients(n, path="/status", per=4):
     for t in ts: t.join()
     return sorted(lat), codes, bodies, time.monotonic() - t0
 
+def req(method, path, body=None, timeout=30):
+    """One request on a fresh connection: (status or exception name, body)."""
+    c = http.client.HTTPSConnection("127.0.0.1", PORT, context=CTX, timeout=timeout)
+    try:
+        c.request(method, path, body=body,
+                  headers={"Content-Type": "text/plain"} if body is not None else {})
+        r = c.getresponse(); return r.status, r.read()
+    except Exception as e:
+        return type(e).__name__, b""
+    finally:
+        c.close()
+
+def parallel(fn, n):
+    out, lock = [], threading.Lock()
+    def run(i):
+        v = fn(i)
+        with lock: out.append(v)
+    ts = [threading.Thread(target=run, args=(i,)) for i in range(n)]
+    for t in ts: t.start()
+    for t in ts: t.join()
+    return out
+
+def report(err):
+    rep = [l for l in err.splitlines() if "requests=" in l]
+    return dict(kv.split("=") for kv in rep[-1].split(": ", 2)[-1].split()) if rep else {}
+
+def robustness(a):
+    print("== 5 request isolation: 32 clients x 8 mixed GET/POST /echo")
+    p = start(a.glon)
+    try:
+        def client(i):
+            bad_ = []
+            for k in range(8):
+                tok = "c%d-k%d" % (i, k)
+                if k % 2:
+                    st, b = req("POST", "/echo?id=" + tok, body=("body-" + tok).encode())
+                    want = ("POST|id=%s|body-%s" % (tok, tok)).encode()
+                else:
+                    st, b = req("GET", "/echo?id=" + tok)
+                    want = ("GET|id=%s|" % tok).encode()
+                if st != 200 or b != want: bad_.append((tok, st, b[:60]))
+            return bad_
+        errs = [e for r in parallel(client, 32) for e in r]
+        (ok if not errs else bad)("256 requests each got their own method, query and body back"
+                                  if not errs else "mismatched responses: %s" % errs[:3])
+
+        print("== 6 handler SIN! under load")
+        res = parallel(lambda i: req("GET", "/boom" if i % 4 == 0 else "/status"), 64)
+        codes = {}
+        for s, _ in res: codes[s] = codes.get(s, 0) + 1
+        after = req("GET", "/status")
+        (ok if codes == {500: 16, 200: 48} and after == (200, b"ok") else bad)(
+            "16 x /boom -> 500, 48 x /status -> 200, server still serving (%s)" % codes)
+
+        print("== 7 client disconnects mid-request")
+        def abrupt(i):
+            s = CTX.wrap_socket(socket.create_connection(("127.0.0.1", PORT)))
+            s.sendall(b"GET /echo?gone HTTP/1.1\r\nHost: x\r\n\r\n"); s.close()
+            return req("GET", "/status")
+        res = parallel(abrupt, 24)
+        (ok if all(r == (200, b"ok") for r in res) and req("GET", "/status") == (200, b"ok") else bad)(
+            "24 clients closed right after sending; every following request answered")
+    finally:
+        err = stop(p)
+    f = report(err)
+    (ok if f and p.returncode == 0 and f.get("errors") == "0" else bad)(
+        "server exited %s; report %s" % (p.returncode, {k: f.get(k) for k in ("requests", "completed", "errors", "rejected", "write_failures")}))
+
+    print("== 8 http/stop under concurrent load")
+    p = start(a.glon); stop_res = {}
+    def loader(i):
+        out = []
+        for _ in range(20):
+            out.append(req("GET", "/status", timeout=10)[0])
+        return out
+    t = threading.Thread(target=lambda: stop_res.setdefault("r", parallel(loader, 16)))
+    t.start(); time.sleep(0.3)
+    st = req("GET", "/stop")
+    t.join()
+    try: rc = p.wait(timeout=10)
+    except subprocess.TimeoutExpired: p.kill(); rc = "hung"
+    codes = {}
+    for r in stop_res["r"]:
+        for c in r: codes[c] = codes.get(c, 0) + 1
+    (ok if st == (200, b"stopping") and rc == 0 and 500 not in codes else bad)(
+        "/stop answered %s, server exited %s, other requests %s (200 before the stop; 503 or refused after; no 500)" % (st, rc, codes))
+
+    print("== 9 --http-max-requests is exact under concurrency")
+    p = start(a.glon, "--http-max-requests", "20")
+    res = parallel(lambda i: req("GET", "/count", timeout=10), 48)
+    try: rc = p.wait(timeout=10)
+    except subprocess.TimeoutExpired: p.kill(); rc = "hung"
+    err = p.stderr.read() if p.stderr else ""
+    vals = sorted(int(b) for s, b in res if s == 200)
+    others = sorted(set(str(s) for s, _ in res if s != 200))
+    f = report(err)
+    (ok if vals == list(range(1, 21)) and rc == 0 and f.get("completed") == "20" else bad)(
+        "48 concurrent requests, limit 20: exactly 20 evaluated (1..20), others %s, exit %s, completed %s" % (others, rc, f.get("completed")))
+
+    print("== 10 SIGTERM (Windows: the stop event) under load")
+    p = start(a.glon)
+    t = threading.Thread(target=lambda: parallel(loader, 16)); t.start(); time.sleep(0.3)
+    signal_stop(p, 15)
+    try: rc = p.wait(timeout=10)
+    except subprocess.TimeoutExpired: p.kill(); rc = "hung"
+    t.join()
+    (ok if rc == 0 else bad)("SIGTERM during 16-client load: exit %s" % rc)
+
+def static_files(a):
+    import hashlib
+    print("== 11 static files under load (--http-root %s) with silent connections" % a.static)
+    files = sorted(f for f in os.listdir(a.static) if os.path.isfile(os.path.join(a.static, f)))
+    want = {f: hashlib.sha256(open(os.path.join(a.static, f), "rb").read()).hexdigest() for f in files}
+    p = start(a.glon, "--http-root", a.static); held = []
+    try:
+        silent(7, 0, held)
+        def client(i):
+            errs = []
+            for f in files:
+                st, b = req("GET", "/" + f)
+                if st != 200 or hashlib.sha256(b).hexdigest() != want[f]: errs.append((f, st))
+            return errs
+        t0 = time.monotonic()
+        errs = [e for r in parallel(client, 24) for e in r]
+        dt = time.monotonic() - t0
+        (ok if not errs and dt < 5 else bad)(
+            "24 clients x %d files: all 200 and byte-identical (sha256), %.2f s with 7 silent connections" % (len(files), dt)
+            if not errs else "static errors: %s" % errs[:3])
+    finally:
+        for s in held: s.close()
+        stop(p)
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--glon", required=True); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--glon", required=True)
+    ap.add_argument("--static", help="directory for --http-root (builds with static serving)")
+    a = ap.parse_args()
     print("== 1 control: one worker, one silent connection, 3 s request timeout")
     p = start(a.glon, "--http-threads", "1", "--http-timeout-ms", "3000"); held = []
     try:
@@ -126,6 +278,10 @@ def main():
     fields = dict(kv.split("=") for kv in rep[-1].split(": ", 2)[-1].split()) if rep else {}
     (ok if fields and fields["requests"] == fields["completed"] and fields["errors"] == "0" else bad)(
         "report: %s" % (rep[-1] if rep else "missing"))
+
+    robustness(a)
+    if a.static:
+        static_files(a)
 
     print("HTTPS_STALL %s (%d ok, %d failed)" % ("PASS" if failed == 0 else "FAIL", passed, failed))
     sys.exit(1 if failed else 0)

@@ -404,6 +404,9 @@ small persistent set.
   scheduler feature. Per-connection timeouts bound the wait.
 - `num_threads` must not be raised without an explicit evaluator-ownership
   design. Doing so would enter the same Glon runtime concurrently.
+  **Superseded 2026-12-05:** that design exists
+  (`docs/design/GLON-HTTPS-WORKER-STALL.md`): several transport workers,
+  evaluator entry and shared state serialised by the server mutex.
 - No M1 tasks are used. Network concurrency is not Glon task concurrency.
 
 ### Protocol and application bounds

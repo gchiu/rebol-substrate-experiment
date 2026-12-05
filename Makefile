@@ -595,6 +595,9 @@ CIVETWEB_FLAGS = -std=c17 -O2 -w -pthread -DOPENSSL_API_3_0 -DNO_CGI -DNO_CACHIN
 ifneq ($(OS),Windows_NT)
   CIVETWEB_FLAGS += -DREENTRANT_TIME
 endif
+# CivetWeb's own option: an atomic stop flag shared by mg_stop and the
+# workers (plain volatile int otherwise: a ThreadSanitizer race at shutdown).
+CIVETWEB_FLAGS += -DSTOP_FLAG_NEEDS_LOCK
 # (defined before the rule that lists it: prerequisites expand when read)
 CIVETWEB_STAMP = build/civetweb.flags
 CIVETWEB_BUILT = build/civetweb.built

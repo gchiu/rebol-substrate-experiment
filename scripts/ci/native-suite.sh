@@ -85,6 +85,13 @@ https_posix() {
     make https-g3-test
 }
 
+# GL-OPS-1: several I/O workers; silent connections must not stall others
+https_stall() {
+    make glon MODULES=http || return 1
+    bash tests/https-g1/make-cert.sh || return 1
+    python3 tests/https-stall/stall_test.py --glon "$(glon_bin)"
+}
+
 # GPK-1 R3.3: native host bridge vs source bridge (glon.exe on Windows)
 host_bridge() {
     make host-bridge-dispatch-test || return 1
@@ -154,6 +161,7 @@ else
     run_step https-g1g2g3 https_posix
     run_step https-g3a make https-g3a-test
 fi
+run_step https-stall https_stall
 
 # ---- GLON-VIEW-CORE integration checks (portable; `make test` above already
 # runs test-vocab1).  Function-site and code capacity per profile, the checked

@@ -967,11 +967,21 @@ are transient and rooted in the `http/` globals only for the duration of a
 dispatch. The request id is an integer, never a native pointer; both the Glon
 `http/respond` check and the C bridge reject an id other than the active one.
 
-**[DECISION] One worker, no concurrent evaluator entry.** CivetWeb is
-configured with `num_threads=1`. The main thread loads the application and then
-only polls shutdown/counter state; the single worker owns the Glon session.
-Network connection overlap is not Glon task concurrency. Response completion is
-synchronous: dispatch, `http/take-response`, transport write. There is no
+**[DECISION] Concurrent HTTPS transport workers are permitted. Entry into
+the Glon evaluator and access to shared mutable runtime state must remain
+serialised.** (Owner decision 2026-12-05, replacing G1's "One worker, no
+concurrent evaluator entry"; reason: GL-OPS-1, see the measurement below.)
+CivetWeb runs `glon --http-threads N` workers (default 32; `1` is the former
+serial server, for constrained deployments). Workers perform TLS handshakes,
+request reads, CivetWeb static files and response writes in parallel. Every
+entry into the Glon session (dispatch, `http/take-response`, `http/stopped?`,
+the host pump) and every shared counter or flag is under the server mutex, so
+handlers never run concurrently. The response is copied out of the Glon heap
+into a self-contained C buffer on the worker's stack and written after the
+mutex is released. Requests that arrive after `http/stop` or beyond
+`--http-max-requests` get 503 without entering Glon. The main thread loads the
+application and then only polls shutdown/counter state under the mutex.
+Network connection overlap is not Glon task concurrency. There is no
 asynchronous continuation. A handler `SIN!` is caught by `judge` in
 `http/dispatch` and becomes a 500; a machine fail-stop is not judgeable and
 stops the listener rather than continuing with a possibly inconsistent runtime.
@@ -984,9 +994,16 @@ waits behind it. On loopback, with 12 clients × 4 keep-alive GETs, each such
 connection added 10 s; 7 of them gave p95 71.3 s with 48/48 HTTP 200,
 reproducing GL-OPS-1. Configuration: g3a 492f55f6 + L4A static patch,
 `--http-keep-alive`, GCC 11.4, OpenSSL 3.0.2, WSL2. A change to this decision
-(several I/O workers, evaluation still serialised by the server lock) is
-**proposed, not approved**: `docs/design/GLON-HTTPS-WORKER-STALL.md`, branch
-`fix/https-worker-stall`.
+(several I/O workers, evaluation still serialised by the server lock) was
+approved and implemented: `docs/design/GLON-HTTPS-WORKER-STALL.md`, branch
+`fix/https-worker-stall` (G3A backport: `fix/https-worker-stall-g3a`). Behind
+Caddy 2.11.9 with the GL-OPS-1 classroom load (12 students × 4 real assets,
+browser-like, 8 rounds), the single-worker runtime saturated its listen
+backlog (201) and a fresh connection timed out (60 s); with 32 workers p95 was
+0.10–0.13 s, the backlog stayed at 0, and a fresh connection took 0.045 s.
+Memory under load: 1 worker 8.0 MB RSS, 16 workers 11.9 MB, 32 workers
+16.1 MB, 64 workers 24.4 MB (virtual address space grows ~74 MB per worker:
+stack and malloc-arena reservations, not resident).
 
 **[MEASURED]** Configuration: Linux/WSL2 x86_64, GCC 11.4, default
 `-O0 -g` Glon flags, CivetWeb `-O2`, OpenSSL 3.0.2 dynamic, self-signed cert,
@@ -1049,7 +1066,8 @@ repeated requests, stale accessor/handle rejection, source edit without
 recompilation, retained G1 suite, minimal build, `file,http`, and frozen S1.
 Full results: `docs/design/GLON-HTTPS-SERVER-G2.md`.
 
-**[LIMITATION]** One worker still serializes Glon handlers. `http/query` is raw
+**[LIMITATION]** Glon handlers are serialised (one evaluator; concurrent
+transport workers since 2026-12-05). `http/query` is raw
 (not URL-decoded) and no parameter parser is provided. There is still no request
 body API, and asynchronous file I/O is not drained inside an HTTP handler in the
 combined build. Deployment work from G1 (real certificate/renewal, explicit bind

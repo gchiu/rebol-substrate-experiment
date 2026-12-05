@@ -35,7 +35,7 @@
  * timeout; with a single worker every other connection waited behind it
  * (GL-OPS-1 stall: p95 71 s).  Glon evaluation stays serialised by the
  * server lock whatever the worker count. */
-#define GLON_HTTP_THREADS_DEFAULT 16u
+#define GLON_HTTP_THREADS_DEFAULT 32u
 #define GLON_HTTP_THREADS_MAX     64u
 #define GLON_HTTP_REQUEST_BODY_HARD    4096u /* managed heap is only 7,232 cells */
 #define GLON_HTTP_TYPE_CAP   128u
