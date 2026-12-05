@@ -25,6 +25,7 @@
 #include <strings.h>
 #include <unistd.h>
 #endif
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -497,17 +498,29 @@ static int http_send_response(struct mg_connection *conn,
     return 0;
 }
 
+static void http_fill_text(http_response *r, int status,
+                           const char *ctype, const char *text) {
+    size_t n = strlen(text);
+    if (n > sizeof r->body) n = sizeof r->body;
+    memset(r, 0, offsetof(http_response, body));
+    r->status = status;
+    snprintf(r->ctype, sizeof r->ctype, "%s", ctype);
+    r->body_len = n;
+    memcpy(r->body, text, n);
+}
+
 static int http_send_text(struct mg_connection *conn, int status,
                           const char *ctype, const char *text) {
     http_response r;
-    size_t n = strlen(text);
-    if (n > sizeof r.body) n = sizeof r.body;
-    memset(&r, 0, sizeof r);
-    r.status = status;
-    snprintf(r.ctype, sizeof r.ctype, "%s", ctype);
-    r.body_len = n;
-    memcpy(r.body, text, n);
+    http_fill_text(&r, status, ctype, text);
     return http_send_response(conn, &r);
+}
+
+/* Counters shared by the worker threads are updated under the server lock. */
+static void http_count(unsigned long *counter) {
+    pthread_mutex_lock(&http.lock);
+    (*counter)++;
+    pthread_mutex_unlock(&http.lock);
 }
 
 static int http_begin_request(struct mg_connection *conn) {
@@ -523,7 +536,7 @@ static int http_begin_request(struct mg_connection *conn) {
     if (strlen(method) >= GLON_HTTP_METHOD_CAP ||
         strlen(path) >= GLON_HTTP_URI_CAP ||
         strlen(query) >= GLON_HTTP_QUERY_CAP) {
-        http.rejected++;
+        http_count(&http.rejected);
         return http_send_text(conn, 414, "text/plain; charset=utf-8",
                               "URI or query too long") == 0 ? 414 : 500;
     }
@@ -533,7 +546,7 @@ static int http_begin_request(struct mg_connection *conn) {
                      || strcasecmp(method, "PATCH") == 0;
     if (declared < 0) {
         if (may_have_body) {
-            http.rejected++;
+            http_count(&http.rejected);
             return http_send_text(conn, 411, "text/plain; charset=utf-8",
                                   "Content-Length required") == 0 ? 411 : 500;
         }
@@ -541,7 +554,7 @@ static int http_begin_request(struct mg_connection *conn) {
     }
     if ((unsigned long long)declared > http.cfg.max_body ||
         (unsigned long long)declared > GLON_HTTP_REQUEST_BODY_HARD) {
-        http.rejected++;
+        http_count(&http.rejected);
         return http_send_text(conn, 413, "text/plain; charset=utf-8",
                               "request body too large") == 0 ? 413 : 500;
     }
@@ -552,14 +565,20 @@ static int http_begin_request(struct mg_connection *conn) {
         int n = mg_read(conn, body + body_len,
                         (size_t)declared - body_len);
         if (n <= 0) {
-            http.rejected++;
+            http_count(&http.rejected);
             return http_send_text(conn, 400, "text/plain; charset=utf-8",
                                   "incomplete request body") == 0 ? 400 : 500;
         }
         body_len += (size_t)n;
     }
 
-    int reply_status = 500;
+    /* One Glon evaluation at a time: dispatch, response capture and the host
+     * pump run under the lock.  The response is a self-contained copy
+     * (http_response), sent after the lock is released, so a slow reader
+     * never holds up evaluation for the other workers. */
+    http_response r;
+    int counted = 0;                    /* a Glon response (completed++) */
+    int stopping = 0;
     pthread_mutex_lock(&http.lock);
     unsigned long id = ++http.next_id;
     if (id == 0) id = ++http.next_id;   /* ids are opaque; skip 0 */
@@ -572,40 +591,43 @@ static int http_begin_request(struct mg_connection *conn) {
         fprintf(stderr, "glon: http: dispatch %lu: %s\n", id, err);
         http.errors++;
         http.fatal = 1;
-        if (http_send_text(conn, 500, "text/plain; charset=utf-8",
-                           "Glon dispatch failed") == 0) reply_status = 500;
+        http_fill_text(&r, 500, "text/plain; charset=utf-8", "Glon dispatch failed");
     } else {
-        http_response r;
         int have = 0;
         if (http_take_response(id, &r, &have, err, sizeof err) != 0) {
             fprintf(stderr, "glon: http: response %lu: %s\n", id, err);
             http.errors++;
             http.fatal = 1;
-            if (http_send_text(conn, 500, "text/plain; charset=utf-8",
-                               "Glon response failed") == 0) reply_status = 500;
+            http_fill_text(&r, 500, "text/plain; charset=utf-8", "Glon response failed");
         } else if (!have) {
             http.errors++;
-            if (http_send_text(conn, 500, "text/plain; charset=utf-8",
-                               "no response") == 0) reply_status = 500;
+            http_fill_text(&r, 500, "text/plain; charset=utf-8", "no response");
         } else {
-            reply_status = r.status;
-            if (http_send_response(conn, &r) != 0) {
-                http.write_failures++;   /* usually a client disconnect */
-            }
-            http.completed++;
+            counted = 1;
         }
     }
-    if (!http.fatal && http_app_stopped()) http.stop_requested = 1;
+    if (!http.fatal && http_app_stopped()) stopping = 1;
     http.current_id = 0;
-    pthread_mutex_unlock(&http.lock);
 
     /* Optional host pump (the file module's asynchronous request queue).  It
-     * runs only after the HTTP dispatch turn has completed, so it never enters
-     * the Glon evaluator concurrently. */
+     * runs after the dispatch turn, under the same lock, so it never enters
+     * the Glon evaluator concurrently with another worker. */
     if (http.pump && http.pump(http.pump_user) != 0) {
         http.errors++;
         http.fatal = 1;
     }
+    pthread_mutex_unlock(&http.lock);
+
+    int reply_status = r.status;
+    int send_failed = http_send_response(conn, &r) != 0;
+
+    /* completed and stop_requested end the main loop (max_requests,
+     * http/stop): set them only once this response has been written. */
+    pthread_mutex_lock(&http.lock);
+    if (send_failed && counted) http.write_failures++;   /* usually a client disconnect */
+    if (counted) http.completed++;
+    if (stopping) http.stop_requested = 1;
+    pthread_mutex_unlock(&http.lock);
 
     return reply_status;
 }
@@ -636,6 +658,7 @@ void glon_http_config_default(glon_http_config *cfg) {
     cfg->max_request_size = 8192;
     cfg->max_body = GLON_HTTP_REQUEST_BODY_DEFAULT;
     cfg->keep_alive = 0;
+    cfg->threads = GLON_HTTP_THREADS_DEFAULT;
 }
 
 int glon_http_run(const glon_http_config *cfg, int report,
@@ -677,10 +700,17 @@ int glon_http_run(const glon_http_config *cfg, int report,
     snprintf(timeout, sizeof timeout, "%u", cfg->request_timeout_ms);
     snprintf(maxreq, sizeof maxreq, "%u", cfg->max_request_size);
     int keep_alive = cfg->keep_alive;
+    char threads[16];
+    unsigned nthreads = cfg->threads ? cfg->threads : GLON_HTTP_THREADS_DEFAULT;
+    if (nthreads > GLON_HTTP_THREADS_MAX) nthreads = GLON_HTTP_THREADS_MAX;
+    snprintf(threads, sizeof threads, "%u", nthreads);
 
     const char *options[] = {
         "listening_ports", ports,
-        "num_threads", "1",              /* one Glon evaluator owner */
+        /* I/O workers: TLS handshakes, request reads, static files and
+         * response writes proceed in parallel; Glon evaluation is
+         * serialised by http.lock in http_begin_request */
+        "num_threads", threads,
         "enable_keep_alive", keep_alive ? "yes" : "no",
         "request_timeout_ms", timeout,
         "max_request_size", maxreq,

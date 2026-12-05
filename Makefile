@@ -588,6 +588,13 @@ glon-outputs:
 CIVETWEB_BUILD_DATE := $(or $(shell TZ=UTC0 git log -1 --format=%cd --date=format-local:'%b %e %Y' 2>/dev/null),unknown)
 CIVETWEB_FLAGS = -std=c17 -O2 -w -pthread -DOPENSSL_API_3_0 -DNO_CGI -DNO_CACHING \
 		-DNO_SSL_DL -DBUILD_DATE='"$(CIVETWEB_BUILD_DATE)"' -Ithird_party/civetweb $(OPENSSL_CFLAGS)
+# Several CivetWeb workers (glon --http-threads) format Date/Last-Modified
+# headers concurrently: use gmtime_r/localtime_r, not the shared static buffer
+# of gmtime/localtime (a ThreadSanitizer race).  Windows' CRT keeps that
+# buffer per thread, and MinGW lacks a plain gmtime_r, so POSIX only.
+ifneq ($(OS),Windows_NT)
+  CIVETWEB_FLAGS += -DREENTRANT_TIME
+endif
 # (defined before the rule that lists it: prerequisites expand when read)
 CIVETWEB_STAMP = build/civetweb.flags
 CIVETWEB_BUILT = build/civetweb.built
@@ -752,6 +759,13 @@ io-file-inplace-bench:
 # Build the minimal CLI, the file module, the HTTP module and the combined
 # module set, then run the bounded local HTTPS acceptance tests.  Requires
 # OpenSSL 3 development files (libssl-dev) and the openssl command-line tool.
+# GL-OPS-1: several I/O workers; a connection that sends no request must not
+# stall the others; Glon evaluation stays serialised (tests/https-stall/)
+https-stall-test:
+	$(MAKE) --no-print-directory glon MODULES=http
+	tests/https-g1/make-cert.sh
+	python3 tests/https-stall/stall_test.py --glon ./glon
+
 https-g1-test:
 	$(MAKE) --no-print-directory glon MODULES=
 	@./glon tests/https-g1/minimal-smoke.glon | grep -qx minimal-ok

@@ -30,6 +30,13 @@
 
 #define GLON_HTTP_RESPONSE_CAP (64u * 1024u) /* one Glon-generated response body */
 #define GLON_HTTP_REQUEST_BODY_DEFAULT 2048u
+/* I/O worker threads.  A connection that sends no request (a proxy's spare
+ * upstream connection, a preconnect) holds its worker until the request
+ * timeout; with a single worker every other connection waited behind it
+ * (GL-OPS-1 stall: p95 71 s).  Glon evaluation stays serialised by the
+ * server lock whatever the worker count. */
+#define GLON_HTTP_THREADS_DEFAULT 16u
+#define GLON_HTTP_THREADS_MAX     64u
 #define GLON_HTTP_REQUEST_BODY_HARD    4096u /* managed heap is only 7,232 cells */
 #define GLON_HTTP_TYPE_CAP   128u
 #define GLON_HTTP_URI_CAP    2048u
@@ -48,6 +55,8 @@ typedef struct {
     unsigned max_request_size;     /* CivetWeb header/request bound */
     unsigned max_body;             /* request body cap; 1..4096, default 2048 */
     int keep_alive;                /* 0 = close after each response */
+    unsigned threads;              /* CivetWeb I/O workers, 1..GLON_HTTP_THREADS_MAX;
+                                    * Glon evaluation is serialised regardless */
     const char *stop_event;        /* Windows named event for orderly stop */
     int host_bridge_native;        /* GPK-1 R3: 1 = build the http/dispatch program
                                     * natively (R0S1_HOST_VALUES); 0 = source (default) */

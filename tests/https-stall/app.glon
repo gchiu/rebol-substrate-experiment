@@ -1,0 +1,21 @@
+;; HTTPS concurrency regression app (GL-OPS-1 stall).  /status answers "ok";
+;; /count returns a counter incremented by each request, so concurrent
+;; requests show whether Glon evaluation stayed serialised (every value
+;; appears exactly once).
+[
+  n: 0
+  handler: func [request] [
+    p: http/path request
+    either str-eq p "/count" [
+      n: + n 1
+      http/respond request 200 "text/plain; charset=utf-8" s/from-int n
+    ] [
+      either str-eq p "/status" [
+        http/respond request 200 "text/plain; charset=utf-8" "ok"
+      ] [
+        http/respond request 404 "text/plain; charset=utf-8" "not found"
+      ]
+    ]
+  ]
+  http/listen 8443 :handler
+]

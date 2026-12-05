@@ -976,6 +976,18 @@ asynchronous continuation. A handler `SIN!` is caught by `judge` in
 `http/dispatch` and becomes a 500; a machine fail-stop is not judgeable and
 stops the listener rather than continuing with a possibly inconsistent runtime.
 
+**[MEASURED] 2026-12-05, the cost of one worker (GL-OPS-1).** A connection
+that sends no request (a proxy's spare or pooled upstream connection, a
+preconnect) holds the single worker for the full request timeout (10 s),
+during both the TLS handshake and the request read. Every queued connection
+waits behind it. On loopback, with 12 clients × 4 keep-alive GETs, each such
+connection added 10 s; 7 of them gave p95 71.3 s with 48/48 HTTP 200,
+reproducing GL-OPS-1. Configuration: g3a 492f55f6 + L4A static patch,
+`--http-keep-alive`, GCC 11.4, OpenSSL 3.0.2, WSL2. A change to this decision
+(several I/O workers, evaluation still serialised by the server lock) is
+**proposed, not approved**: `docs/design/GLON-HTTPS-WORKER-STALL.md`, branch
+`fix/https-worker-stall`.
+
 **[MEASURED]** Configuration: Linux/WSL2 x86_64, GCC 11.4, default
 `-O0 -g` Glon flags, CivetWeb `-O2`, OpenSSL 3.0.2 dynamic, self-signed cert,
 loopback. Executable sizes (unstripped / stripped): minimal 185,208 / 104,768 B;
