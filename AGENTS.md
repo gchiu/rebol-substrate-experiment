@@ -303,8 +303,9 @@ not expose the experimental server to the public internet.
   results. Do not claim success you did not observe.
 - Preserve frozen files and the constrained regression target.
 
-Known limits of this preview: HTTPS handlers are serialised; keep-alive
-connection starvation is known; the membership register passed a 200-record
+Known limits of this preview: HTTPS handlers are serialised (transport
+workers are concurrent: `--http-threads N`, default 32; a connection that
+sends no request holds a worker until the request timeout); the membership register passed a 200-record
 restart but not 10,000; 100,000-request endurance is uncompleted; JSON nesting
 and collection sizes are bounded; persistence has no fsync/power-failure
 guarantee; authentication/authorisation/CSRF and production hardening are

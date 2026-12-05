@@ -1,8 +1,15 @@
 The HTTPS server is experimental: do not expose it to the public internet.
 
 THE HTTPS SERVER IS EXPERIMENTAL.  DO NOT EXPOSE IT TO THE PUBLIC INTERNET.
-Requests are handled one at a time (handlers are serialised), keep-alive
-connections can starve other clients, and authentication, authorisation,
-CSRF protection and production hardening are absent.  Use it on your own
-machine or a trusted network; the project's tests use loopback port 8443
-with a local self-signed certificate.
+Connections are handled by a pool of transport workers: 32 by default, set
+when glon starts with --http-threads N (1 to 64; 1 is the former
+single-worker server, for constrained machines).  The worker count is a
+runtime setting, independent of the memory profile.  Glon evaluation stays
+serialised: one request at a time runs your handler, while other workers
+handle TLS, reading requests and writing responses.  A connection that sends
+no request holds a worker until --http-timeout-ms; more such connections
+than workers delay other clients.  Behind a reverse proxy, cap the proxy's
+connections to the backend at the worker count.  Authentication,
+authorisation, CSRF protection and production hardening are absent.  Use it
+on your own machine or a trusted network; the project's tests use loopback
+port 8443 with a local self-signed certificate.
