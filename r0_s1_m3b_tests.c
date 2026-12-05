@@ -461,7 +461,9 @@ static void test_render(void) {
     CHECK(strstr(svg, "<rect") != NULL && strstr(svg, "<text") != NULL,
           "R: SVG contains node rects and text labels");
 
-    FILE *fp = fopen("examples/m3b-genealogy.svg", "w");
+    /* binary mode: the tracked SVG keeps LF line endings on Windows too, so
+     * a test run leaves the checkout clean (RC1: text mode wrote CRLF) */
+    FILE *fp = fopen("examples/m3b-genealogy.svg", "wb");
     if (fp) { fwrite(svg, 1, (size_t)slen, fp); fclose(fp); }
     CHECK(fp != NULL, "R: wrote examples/m3b-genealogy.svg");
 }
