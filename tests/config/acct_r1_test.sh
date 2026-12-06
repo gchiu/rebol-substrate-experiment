@@ -1,8 +1,8 @@
 #!/bin/sh
 # tests/config/acct_r1_test.sh -- ACCT-R R1: the sec and sqlite capabilities
 # (ported from Glon Worlds W5.10) as independently selectable GPK-2 options.
-#   1 existing builds are byte-identical to the base commit (-O2, no -g,
-#     CivetWeb's commit-date stamp pinned on both sides)
+#   1 existing builds are byte-identical to the base commit (-O2, no -g;
+#     the candidate carries the base commit's CivetWeb date stamp)
 #   2 the validator: each needs loop, neither needs the other or file; Linux
 #     only; a missing development package is reported with its fix; no
 #     preset selects either
@@ -19,7 +19,8 @@ cd "$(dirname "$0")/../.."
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/acct-r1.XXXXXX")
 BASE=${ACCT_R1_BASE:-1ca79327}
 O2="-std=c17 -fwrapv -O2"
-PIN="Jan  1 2000"
+# the base commit's CivetWeb BUILD_DATE, computed as the Makefile does
+BASE_DATE=$(TZ=UTC0 git log -1 --format=%cd --date=format-local:'%b %e %Y' "$BASE")
 pass=0; fail=0
 ok()   { pass=$((pass + 1)); echo "  ok: $1"; }
 bad()  { fail=$((fail + 1)); echo "  FAIL: $1"; }
@@ -32,10 +33,11 @@ if git worktree add --detach "$wt" "$BASE" > "$tmp/wt.log" 2>&1; then
     for combo in ":constrained" "file:constrained" "file,http:constrained" "file,loop:general" \
                  "http,loop:general" "file,http,task,loop:server-https" "task:desktop-1m" "loop:large"; do
         m=${combo%%:*} p=${combo#*:}
-        # CivetWeb's BUILD_DATE follows each commit's date (GPK-2): pin it on
-        # both sides so only the code is compared
-        (cd "$wt" && make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" CIVETWEB_BUILD_DATE="$PIN" > "$tmp/b.log" 2>&1) || bad "base build $combo"
-        make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" CIVETWEB_BUILD_DATE="$PIN" > "$tmp/c.log" 2>&1 || bad "build $combo: $(tail -3 "$tmp/c.log")"
+        # CivetWeb's BUILD_DATE is the commit's UTC date (Makefile): the base
+        # is built as it always is, the candidate with the base commit's own
+        # date, so every byte is compared and only that stamp is normalised
+        (cd "$wt" && make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" > "$tmp/b.log" 2>&1) || bad "base build $combo"
+        make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" CIVETWEB_BUILD_DATE="$BASE_DATE" > "$tmp/c.log" 2>&1 || bad "build $combo: $(tail -3 "$tmp/c.log")"
         hb=$(sha256sum "$wt/glon" | cut -c1-16); hc=$(sha256sum glon | cut -c1-16)
         [ "$hb" = "$hc" ] && ok "MODULES='$m' MEM_PROFILE=$p: byte-identical ($hc)" || bad "MODULES='$m' $p: $hb at $BASE, $hc now"
     done

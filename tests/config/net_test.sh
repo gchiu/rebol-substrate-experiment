@@ -94,8 +94,13 @@ elif git worktree add --detach "$wt" "$BASE" > "$tmp/wt.log" 2>&1 &&
     for combo in ":constrained" "file,http:constrained" "file,loop:general"; do
         m=${combo%%:*} p=${combo#*:}
         case ",$m," in *,http,*) bw="$wt-http"; br=$HTTP_BASE ;; *) bw=$wt; br=$BASE ;; esac
+        # CivetWeb's BUILD_DATE is the commit's UTC date (Makefile): the base
+        # is built as it always is, the candidate with the base commit's own
+        # date, so every byte is compared and only that stamp is normalised
+        # (config-date-test checks the stamp itself)
+        bd=$(TZ=UTC0 git log -1 --format=%cd --date=format-local:'%b %e %Y' "$br")
         (cd "$bw" && make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" > "$tmp/b.log" 2>&1) || bad "base build $combo"
-        make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" > "$tmp/c.log" 2>&1 || bad "build $combo: $(tail -3 "$tmp/c.log")"
+        make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" CIVETWEB_BUILD_DATE="$bd" > "$tmp/c.log" 2>&1 || bad "build $combo: $(tail -3 "$tmp/c.log")"
         hb=$(sha256sum "$bw/glon" | cut -c1-16); hc=$(sha256sum glon | cut -c1-16)
         [ "$hb" = "$hc" ] && ok "MODULES='$m' MEM_PROFILE=$p: glon byte-identical to $br ($hc)" || bad "MODULES='$m' $p: $hb at $br, $hc now"
     done
