@@ -15,7 +15,7 @@ itself: `make glon MODULES=… MEM_PROFILE=…` works exactly as before.
 |---|---|---|
 | `../profiles/*.profile` | memory profiles (unchanged; owned by `scripts/glon-profile.sh`) | `CODE_CAP`, `TASKS`, `MEM_CELLS`, … |
 | `options/*.option` | host capabilities (`MODULES=` words) | `NAME KIND ORDER TITLE MODULE LIBRARIES REQUIRES CONFLICTS PROFILE_REQUIRES TARGETS PLATFORMS HOST_DEPS STATUS HELP` |
-| `libraries/*.library` | Glon libraries and their measured costs (after their own dependencies) | `NAME PATH COST_CODE COST_LOADER COST_GLOBALS COST_SYMBOLS COST_SITES REQUIRES_LIBS TITLE`, optional `STATUS=experimental` (the validator then warns, rule `experimental`) |
+| `libraries/*.library` | Glon libraries and their measured costs (after their own dependencies) | `NAME PATH COST_CODE COST_LOADER COST_GLOBALS COST_SYMBOLS COST_SITES REQUIRES_LIBS TITLE`, optional `STATUS=experimental` (the validator then warns, rule `experimental`), optional `LOAD=on-demand` (glon loads it only when a source names its words, not at start: the menu's Review and the manifest's `lib-on-demand` say so) |
 | `capacity.conf` | each profile's measured loader capacity and the runtime's base use (loader, globals, symbols, sites) | `CAP_LOADER_<profile> BASE_LOADER_<profile> BASE_GLOBALS BASE_SYMBOLS BASE_SITES` |
 | `targets/*.target` | what is built: the CLI or a WASM module | `NAME KIND TITLE MAKE_GOAL OUTPUTS PROFILES DEFAULT_PROFILE CAPABILITIES HOST_DEPS EMSDK_VERSION STATUS HELP` |
 | `deps/*.dep` | host build dependencies | `NAME TITLE CHECK VERSION DEBIAN_PKG MSYS2_PKG BREW_PKG VARS HELP` |
@@ -63,6 +63,7 @@ never names a profile, and their relation is expressed only as predicates
 | `sh scripts/glon-config.sh check --config FILE` | validates a selection (no compiler needed) |
 | `make CONFIG=FILE config-build` | builds the target's goal (`glon` or a WASM module) from the selection (C3) |
 | `make CONFIG=FILE config-check` | builds `tests/config/budget_probe.c` with the selection's memory profile, loads its library chain and writes `build/config/<hash>/budget.txt`: free code cells, loader, globals, symbols and sites. A library cost or runtime size that differs from the catalogue is an error; tight code and capacities over 90% used are warnings (C4). |
+| `make CONFIG=FILE config-verify` | whether the files the configuration's manifest records are still the ones on disk: builds write `glon` and `glon-lib/` in place, so a later build (another configuration, or `make glon`) makes an earlier manifest stale. Prints `MANIFEST=current` (exit 0); otherwise names each changed output and prints `MANIFEST=stale`, or `MANIFEST=none` when the configuration as now resolved has not been built (exit 1). |
 | `make config-test` | validator and catalogue tests |
 | `make config-costs-test` | re-measures the runtime size and every library's `COST_CODE` in constrained, desktop-4m, large and server-https |
 | `make config-parity-test` | configuration-file builds are byte-identical to direct builds (slow) |

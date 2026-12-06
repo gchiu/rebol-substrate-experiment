@@ -571,14 +571,20 @@ screen_caps() {
     tcaps=$(kv "$CFG/targets/$S_TARGET.target" CAPABILITIES)
     x="Host features are C code compiled into the glon program; they give Glon programs access to the outside world.  Space ticks, Enter confirms.
 "
+    # a library listed by several options (strings-ext) is counted once in the
+    # budget: each item shows its own cost and names the shared ones
+    shared=$(for o in $(options_ordered); do words "$(kv "$CFG/options/$o.option" LIBRARIES)" | tr ' ' '\n'; done | sort | uniq -d | tr '\n' ' ')
+    for l in $shared; do x="${x}Shared: $l (+$(num "$(lib_cost "$l")") code) is counted once, however many ticked features need it.
+"; done
     set --
     for o in $(options_ordered); do
         of=$CFG/options/$o.option
-        cost=$(lib_cost "$(kv "$of" LIBRARIES)")
+        own=; sh_=; for l in $(words "$(kv "$of" LIBRARIES)"); do if has "$shared" "$l"; then sh_="$sh_ $l"; else own="$own $l"; fi; done
+        cost=$(lib_cost "$own")
         note=; has "$tcaps" "$o" || note=" (not for target $S_TARGET)"
         pr=$(kv "$of" PROFILE_REQUIRES); [ -n "$pr" ] && note="$note (needs $pr)"
         st=off; has "$S_CAPS" "$o" && st=on
-        set -- "$@" "$o" "$(kv "$of" TITLE) [$(kv "$of" STATUS), +$(num $cost) code]$note" "$st"
+        set -- "$@" "$o" "$(kv "$of" TITLE) [$(kv "$of" STATUS), +$(num $cost) code${sh_:+, shares$sh_}]$note" "$st"
         x="$x
 $(printf '%-5s %s' "$o" "$(h_one option-$o)")"
     done
@@ -702,14 +708,21 @@ screen_review() {
         echo
         echo "The build produces"
         if [ "$tk" = wasm ]; then echo "  $(kv "$CFG/targets/$S_TARGET.target" OUTPUTS)   $(h_one target-$S_TARGET)"
-        else echo "  glon        the Glon command for ${S_PLATFORM:-$(f PLATFORM)} (native-cli)"; echo "  glon-lib/   the Glon libraries it loads at start"; fi
+        else echo "  glon        the Glon command for ${S_PLATFORM:-$(f PLATFORM)} (native-cli)"; echo "  glon-lib/   the Glon libraries it loads"; fi
         echo
         echo "Memory profile   $ep: code $(num "$(kv "$pf" CODE_CAP)") cells, $(kv "$pf" TASKS) task slots, $(num "$(kv "$pf" GLOBAL_CAP)") globals, $(num "$(kv "$pf" SYM_CAP)") symbols"
         if [ -n "$S_CAPS" ]; then
             first=Compiled\ in; for c in $S_CAPS; do printf '%-16s %-5s %s\n' "$first" "$c" "$(h_one option-$c)"; first=; done
         else echo "Compiled in      no built-in host features"; fi
-        ch=$(f LIB_CHAIN); st=; for l in $ch; do has "$S_LIBS" "$l" || st="$st $l"; done
+        # LOAD=on-demand (config/libraries): glon loads the library only when a
+        # source names its words, so it is listed apart from those loaded at start
+        ch=$(f LIB_CHAIN); st=; od=; on=
+        for l in $ch; do
+            has "$S_LIBS" "$l" && continue
+            if [ "$(kv "$CFG/libraries/$l.library" LOAD)" = on-demand ]; then od="$od $l"; on="${on:+$on or }$l/"; else st="$st $l"; fi
+        done
         echo "Loaded at start ${st:- (none)}"
+        [ -n "$od" ] && echo "Loaded on use   $od (only when a program names $on)"
         echo "Your program     ${S_LIBS:-(no extra libraries)}$( [ -n "$S_LIBS" ] && echo ' (counted in code space; you load them)')"
         echo "$(code_line)"
         est_line
@@ -851,6 +864,7 @@ build_now() {
             echo "  glon             $ROOT/glon   (with its libraries in $ROOT/glon-lib/)"
         fi
         echo "  manifest         $man   (record: $rec)"
+        echo "                   current until another build replaces these files; check with: make CONFIG=$1 config-verify"
         echo "  code space       $(sed -n 's/^BUDGET code_free=\([-0-9]*\).*/\1/p' "$log" | tail -1) cells free (config-check: RESULT=ok)"
         echo "  build log        $log"
         if [ "$tk" = wasm ]; then echo "  use it           load the module from a web page (see the target's help: Custom build -> What to build)"

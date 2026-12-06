@@ -1237,6 +1237,18 @@ config-build:
 endif
 .PHONY: config-build
 
+# Whether the outputs the configuration's manifest records are still the
+# files on disk: every build writes ./glon and glon-lib/ in place, so a later
+# build leaves an earlier manifest stale.  Exit 1 names each changed output.
+ifneq ($(strip $(CONFIG)),)
+config-verify:
+	@sh scripts/glon-config.sh verify --dir $(CONFIG_DIR)
+else
+config-verify:
+	@echo "config-verify: give CONFIG=FILE (see config/README.md)"; exit 2
+endif
+.PHONY: config-verify
+
 # GPK-2 C6: the configuration menu -- make menuconfig chooses a Glon
 # distribution (or Custom build), writes glon.config (MENUCONFIG_FILE=...) and
 # can build it (make CONFIG=glon.config config-check config-build).  whiptail or dialog when available, else a plain numbered

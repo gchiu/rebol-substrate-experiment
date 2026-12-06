@@ -8,3 +8,5 @@ COST_SYMBOLS=58
 COST_SITES=19
 REQUIRES_LIBS=strings-ext loop
 TITLE=SQLite vocabulary: sqlite/open, prepare, bind-*, step, reset, finalize, exec, close (with the sqlite feature)
+# ACCT-R R1: glon loads it only when a source names sqlite/ (glon.c), not at start
+LOAD=on-demand

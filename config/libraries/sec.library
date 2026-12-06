@@ -8,3 +8,5 @@ COST_SYMBOLS=51
 COST_SITES=11
 REQUIRES_LIBS=strings-ext loop
 TITLE=Security primitives vocabulary: sec/random, sec/sha256, sec/scrypt, sec/ct-eq, sec/time (with the sec feature)
+# ACCT-R R1: glon loads it only when a source names sec/ (glon.c), not at start
+LOAD=on-demand

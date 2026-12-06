@@ -15,6 +15,8 @@
 #   9  presets: every ready preset loads exactly and saves; memory stays
 #      changeable; Intent and Games are explanations only
 #   10 the HTTPS warning: presets with http, Review with http, not without
+#      Review lists sec/sqlite as loaded on use, not at start; the feature
+#      checklist charges a shared library (strings-ext) once, not per feature
 #   11 contextual help: plain ? and ?NAME keep the ticks; help topics
 #   12 code space in detail: the validator's figures, per library
 #   14 the distribution screen and pages (Choose -> Read -> Build/Back)
@@ -210,6 +212,15 @@ grep -q '^- http: run with --host-bridge native' "$tmp/rv1.screen" && grep -q '^
   && ok "Review lists compiled-in features and known limitations" || bad "review contents"
 menu "$tmp/rv.config" "$tmp/rv2.out" 'caps\nfile\nreview\n\nquit\ny\n' --no-host-checks
 screen "$tmp/rv2.out" 'Review configuration' | grep -q 'DO NOT EXPOSE' && bad "warning on Review without http" || ok "Review without http: no warning"
+menu "$tmp/rv.config" "$tmp/rv3.out" 'caps\nhttp loop sec sqlite\nreview\n\nquit\ny\n' --no-host-checks
+screen "$tmp/rv3.out" 'Review configuration' > "$tmp/rv3.screen"
+grep '^Loaded at start' "$tmp/rv3.screen" | grep -q -w -e sec -e sqlite && bad "Review: sec/sqlite listed as loaded at start" \
+  || { grep -q '^Loaded on use    sec sqlite (only when a program names sec/ or sqlite/)$' "$tmp/rv3.screen" \
+       && ok "Review: sec and sqlite are loaded on use, not at start" || bad "Review on-use line: $(grep '^Loaded' "$tmp/rv3.screen" | tr '\n' ' ')"; }
+grep -q '^Shared: strings-ext (+504 code) is counted once' "$tmp/rv3.out" \
+  && grep -q 'sec  .*\[provisional, +0 code, shares strings-ext\]' "$tmp/rv3.out" && grep -q 'task  .*\[supported, +2,276 code, shares strings-ext\]' "$tmp/rv3.out" \
+  && ! grep -q '\[[a-z]*, +504 code' "$tmp/rv3.out" \
+  && ok "feature checklist: each feature's own cost; shared strings-ext counted once" || bad "checklist costs: $(grep -E 'Shared:|\] (sec|task) ' "$tmp/rv3.out" | head -3 | tr '\n' ' ')"
 
 echo "== 11 contextual help"
 menu "$tmp/h.config" "$tmp/h.out" 'caps\n?\n?http\nfile http\nsave\n' --no-host-checks; rc=$?

@@ -7,6 +7,8 @@
 #     output hashes: the build is reproducible);
 #   - the equivalent direct build (make glon MODULES=... MEM_PROFILE=...
 #     [CFLAGS=...]) gives the bytes the manifest records;
+#   - make CONFIG=F config-verify: current for the last build, stale (the
+#     changed output named) for an earlier one whose glon was replaced;
 #   - make glon without CONFIG writes no manifest.
 # With emcc available, the same for the four WASM targets (with
 # GLON_WASM_VALIDATION=FILE the manifests record that result).  An invalid
@@ -23,7 +25,7 @@ ok()  { pass=$((pass + 1)); echo "  ok: $1"; }
 bad() { fail=$((fail + 1)); echo "  FAIL: $1"; }
 fld() { sed -n "s/^    $2: \"\(.*\)\"\$/\1/p" "$1" | head -1; }
 outs() { grep '^    output: ' "$1"; }
-FIELDS="config-hash config-file target target-kind make-goal profile capabilities modules lib-chain platform status record catalogue-sha256 source-commit source-dirty frozen-s1 host build-flags budget"
+FIELDS="config-hash config-file target target-kind make-goal profile capabilities modules lib-chain lib-on-demand platform status record catalogue-sha256 source-commit source-dirty frozen-s1 host build-flags budget"
 
 check_fields() {  # check_fields LABEL MANIFEST
     miss=
@@ -75,6 +77,14 @@ for s in default standard server desktop-loop https-g3 worlds-base; do
         esac; done)
     [ -z "$diffs" ] && ok "$s: direct build (MODULES=$mods MEM_PROFILE=$prof${cf:+ CFLAGS=$cf}) has the recorded bytes" || bad "$s: direct build differs in: $diffs"
 done
+
+echo "== config-verify: a later build makes an earlier manifest stale"
+# the loop built worlds-base last (its direct build has the recorded bytes)
+make -s --no-print-directory CONFIG=config/samples/worlds-base.config config-verify > "$tmp/v1.log" 2>&1 \
+  && grep -q '^MANIFEST=current' "$tmp/v1.log" && ok "worlds-base, built last: MANIFEST=current (exit 0)" || bad "worlds-base verify: $(tail -2 "$tmp/v1.log" | tr '\n' ' ')"
+if make -s --no-print-directory CONFIG=config/samples/default.config config-verify > "$tmp/v2.log" 2>&1; then bad "default verify passed after another build replaced glon"
+else grep -q '^CHANGED glon$' "$tmp/v2.log" && grep -q '^MANIFEST=stale' "$tmp/v2.log" && ok "default, replaced since: CHANGED glon, MANIFEST=stale (exit 1)" || bad "default verify: $(tail -2 "$tmp/v2.log" | tr '\n' ' ')"; fi
+grep -q '^;; the outputs below are current only while their hashes match' "$tmp/manifest-default.glon" && ok "the manifest says how to check it is current" || bad "no config-verify note in the manifest"
 
 echo "== the default build writes no manifest"
 make -n --no-print-directory glon 2>/dev/null | grep -q 'glon-config.sh manifest' && bad "make glon runs the manifest step" || ok "make glon (no CONFIG) has no manifest step"

@@ -7,6 +7,7 @@
 #   sh scripts/glon-config.sh list    [--format=kv]
 #   sh scripts/glon-config.sh measure --dir CONFIG_DIR --probe BUDGET_PROBE
 #   sh scripts/glon-config.sh manifest --dir CONFIG_DIR [--wasm-validation RESULTS]
+#   sh scripts/glon-config.sh verify   --dir CONFIG_DIR
 #
 # SELECTION is either --config FILE (a KEY=VALUE glon.config) or direct
 # options: --target T --profile P --capabilities "a,b" --libraries "x y"
@@ -34,12 +35,22 @@
 # CONFIG_DIR/budget.txt.
 #
 # manifest (run by make CONFIG=... config-build after the build) writes
-# CONFIG_DIR/manifest.glon: the resolved configuration, source revision and
+# CONFIG_DIR/manifest.glon: the resolved configuration (lib-chain: every
+# library counted, in order; lib-on-demand: those of them glon loads only
+# when a source names them, config/libraries LOAD=on-demand), source revision and
 # whether the tree is dirty, the frozen-S1 check, the toolchain and each host
 # dependency's version, the budget (when config-check ran), the WASM
 # validation result (when given) and the sha256 and size of every output.
 # It is Glon data with one "name: value" field per line, deterministic (no
 # dates), so two builds of one configuration compare with diff.
+#
+# verify (make CONFIG=... config-verify) compares every output the manifest
+# records with the file now at that path.  Builds write ./glon and glon-lib/
+# in place, so a later build (another configuration, or a plain make glon)
+# leaves an earlier manifest describing files that are no longer there.  It
+# names each CHANGED or MISSING output and prints MANIFEST=current or
+# MANIFEST=stale (MANIFEST=none: the configuration, as now resolved, has no
+# manifest).  Exit status: 0 current, 1 stale or none, 2 usage.
 set -u
 LC_ALL=C; export LC_ALL
 
@@ -70,7 +81,7 @@ while [ $# -gt 0 ]; do
     *) echo "glon-config: unknown argument '$1'" >&2; exit 2 ;;
     esac
 done
-case $cmd in check|resolve|list|measure|manifest) ;; *) usage ;; esac
+case $cmd in check|resolve|list|measure|manifest|verify) ;; *) usage ;; esac
 
 # ---- reading KEY=VALUE files ----------------------------------------------
 # kv FILE KEY: the last value of KEY.  A trailing " # comment" is dropped,
@@ -181,6 +192,27 @@ if [ "$cmd" = measure ]; then
     [ $bad = 0 ] && exit 0 || exit 1
 fi
 
+# ---- verify ---------------------------------------------------------------
+if [ "$cmd" = verify ]; then
+    MF=$MDIR/manifest.glon
+    [ -n "$MDIR" ] || { echo "glon-config: verify needs --dir CONFIG_DIR" >&2; exit 2; }
+    # the directory is keyed by the selection and the catalogue: none there
+    # means this configuration, as now resolved, was never built
+    [ -f "$MF" ] || { echo "MANIFEST=none (no $MF: this configuration has not been built since it or the catalogue last changed; build with make CONFIG=FILE config-check config-build)"; exit 1; }
+    cd "$ROOT" || exit 2
+    rep=$(sed -n 's/^    output: \["\([^"]*\)" "\([^"]*\)" \([0-9]*\)\]$/\1 \2 \3/p' "$MF" | while read -r p h n; do
+        if [ "$h" = missing ] || [ ! -f "$p" ]; then echo "MISSING $p"
+        elif [ "$(sha256 < "$p")" != "$h" ] || [ "$(wc -c < "$p" | tr -d ' ')" != "$n" ]; then echo "CHANGED $p"
+        else echo "OK $p"; fi
+    done)
+    total=$(printf '%s\n' "$rep" | grep -c .); nbad=$(printf '%s\n' "$rep" | grep -c -v -e '^OK ' -e '^$')
+    printf '%s\n' "$rep" | grep -v -e '^OK ' -e '^$'
+    if [ "$total" -gt 0 ] && [ "$nbad" = 0 ]; then echo "MANIFEST=current ($total outputs match $MF)"; exit 0; fi
+    cf=$(sed -n 's/^    config-file: "\(.*\)"$/\1/p' "$MF")
+    echo "MANIFEST=stale ($nbad of $total outputs differ from $MF; another build has replaced them: rebuild with make CONFIG=${cf:-FILE} config-build)"
+    exit 1
+fi
+
 # ---- manifest -------------------------------------------------------------
 # Field values are Glon strings: a value never contains '"' (replaced by ')
 # and is one line.  CC, EMCC, GLON_CONFIG_FILE, GLON_BUILD_FLAGS and
@@ -208,6 +240,7 @@ if [ "$cmd" = manifest ]; then
     {
         echo ";; manifest.glon -- GPK-2 build manifest (scripts/glon-config.sh manifest; do not edit)"
         echo ";; one 'name: value' field per line: read with sed/awk, or load as Glon data"
+        echo ";; the outputs below are current only while their hashes match: later builds replace them in place (make CONFIG=FILE config-verify)"
         echo "glon-build-manifest: ["
         echo "    format: 1"
         f config-hash "$(kv "$RC" CONFIG_HASH)"
@@ -215,6 +248,9 @@ if [ "$cmd" = manifest ]; then
         f target "$TGT"; f target-kind "$TKIND"; f make-goal "$(kv "$RC" MAKE_GOAL)"
         f profile "$(kv "$RC" PROFILE)"; f capabilities "$(kv "$RC" CAPABILITIES)"; f modules "$(kv "$RC" MODULES)"
         f libraries "$(kv "$RC" LIBRARIES)"; f lib-chain "$(kv "$RC" LIB_CHAIN)"
+        # the chain's LOAD=on-demand libraries: glon loads each only when a
+        # source names its words (sec/, sqlite/), not at start
+        f lib-on-demand "$(for l in $(kv "$RC" LIB_CHAIN); do [ "$(kv "$CFG/libraries/$l.library" LOAD)" = on-demand ] && printf '%s ' "$l"; done)"
         f platform "$(kv "$RC" PLATFORM)"; f cflags-selected "$(kv "$RC" CFLAGS)"
         f status "$STATUS"; f evidence "$(kv "$RC" EVIDENCE)"; f record "$record"
         f catalogue-sha256 "$(kv "$RC" CATALOGUE_SHA256)"

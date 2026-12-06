@@ -10,7 +10,8 @@
 #     each stages only its own library; C unit tests; the Worlds acceptance
 #     programs; the database grant and path confinement
 #   4 a CONFIG build: same bytes as the direct build, the manifest records
-#     openssl3 and sqlite3, a second build gives the same manifest
+#     openssl3 and sqlite3 and sec/sqlite as lib-on-demand, a second build
+#     gives the same manifest
 #   5 MEASURE: binary and shared-library cost (Linux)
 # ACCT_R1_BASE (default 1ca79327, the worker-stall fix this work is based on)
 # is the commit the existing builds are compared with.  Linux only.
@@ -118,6 +119,7 @@ if make --no-print-directory CONFIG="$C" config-build > "$tmp/c1.log" 2>&1; then
         grep -q "dep: \[\"$d\" \"" "$tmp/m1.glon" && ok "the manifest records $(grep "dep: \[\"$d\"" "$tmp/m1.glon" | sed 's/^ *//')" || bad "no $d in the manifest"
     done
     for l in sec sqlite; do grep -q "output: \[\"glon-lib/$l.glon\"" "$tmp/m1.glon" && ok "the manifest hashes glon-lib/$l.glon" || bad "glon-lib/$l.glon not in the manifest"; done
+    grep -q '^    lib-on-demand: "sec sqlite"$' "$tmp/m1.glon" && ok "the manifest records sec and sqlite as loaded on demand" || bad "lib-on-demand: $(grep 'lib-on-demand' "$tmp/m1.glon")"
     touch glon.c
     make --no-print-directory CONFIG="$C" config-build > "$tmp/c2.log" 2>&1 \
       && cmp -s "$tmp/m1.glon" "$(sed -n 's/^manifest: \([^ ]*\) .*/\1/p' "$tmp/c2.log" | tail -1)" \
