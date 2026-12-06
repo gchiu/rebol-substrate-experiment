@@ -14,41 +14,47 @@
 #     gives the same manifest
 #   5 MEASURE: binary and shared-library cost (Linux)
 # ACCT_R1_BASE (default 1ca79327, the worker-stall fix this work is based on)
-# is the commit the existing builds are compared with.  Linux only.
+# is the commit the existing builds are compared with; ACCT_R1_HTTP_BASE
+# (default df73bbf3, ACCT-R R2 --http-bridge, which changed the http builds on
+# purpose: only glon_http.c's functions, its state and main, reviewed at -O2
+# against e4af963f) is the base for the builds with http.  Linux only.
 set -u
 cd "$(dirname "$0")/../.."
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/acct-r1.XXXXXX")
 BASE=${ACCT_R1_BASE:-1ca79327}
+HTTP_BASE=${ACCT_R1_HTTP_BASE:-df73bbf3}
 O2="-std=c17 -fwrapv -O2"
-# the base commit's CivetWeb BUILD_DATE, computed as the Makefile does
-BASE_DATE=$(TZ=UTC0 git log -1 --format=%cd --date=format-local:'%b %e %Y' "$BASE")
 pass=0; fail=0
 ok()   { pass=$((pass + 1)); echo "  ok: $1"; }
 bad()  { fail=$((fail + 1)); echo "  FAIL: $1"; }
 note() { echo "  $1"; }
 chk()  { sh scripts/glon-config.sh check --no-host-checks --format=kv "$@" 2>&1; }
 
-echo "== 1 existing builds unchanged (base $BASE, -O2, no -g)"
+echo "== 1 existing builds unchanged (base $BASE, with http $HTTP_BASE; -O2, no -g)"
 wt=$tmp/base
-if git worktree add --detach "$wt" "$BASE" > "$tmp/wt.log" 2>&1; then
+if git worktree add --detach "$wt" "$BASE" > "$tmp/wt.log" 2>&1 &&
+   git worktree add --detach "$wt-http" "$HTTP_BASE" >> "$tmp/wt.log" 2>&1; then
     for combo in ":constrained" "file:constrained" "file,http:constrained" "file,loop:general" \
                  "http,loop:general" "file,http,task,loop:server-https" "task:desktop-1m" "loop:large"; do
         m=${combo%%:*} p=${combo#*:}
+        case ",$m," in *,http,*) bw="$wt-http"; br=$HTTP_BASE ;; *) bw=$wt; br=$BASE ;; esac
         # CivetWeb's BUILD_DATE is the commit's UTC date (Makefile): the base
         # is built as it always is, the candidate with the base commit's own
         # date, so every byte is compared and only that stamp is normalised
-        (cd "$wt" && make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" > "$tmp/b.log" 2>&1) || bad "base build $combo"
-        make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" CIVETWEB_BUILD_DATE="$BASE_DATE" > "$tmp/c.log" 2>&1 || bad "build $combo: $(tail -3 "$tmp/c.log")"
-        hb=$(sha256sum "$wt/glon" | cut -c1-16); hc=$(sha256sum glon | cut -c1-16)
-        [ "$hb" = "$hc" ] && ok "MODULES='$m' MEM_PROFILE=$p: byte-identical ($hc)" || bad "MODULES='$m' $p: $hb at $BASE, $hc now"
+        bd=$(TZ=UTC0 git log -1 --format=%cd --date=format-local:'%b %e %Y' "$br")
+        (cd "$bw" && make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" > "$tmp/b.log" 2>&1) || bad "base build $combo"
+        make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" CIVETWEB_BUILD_DATE="$bd" > "$tmp/c.log" 2>&1 || bad "build $combo: $(tail -3 "$tmp/c.log")"
+        hb=$(sha256sum "$bw/glon" | cut -c1-16); hc=$(sha256sum glon | cut -c1-16)
+        [ "$hb" = "$hc" ] && ok "MODULES='$m' MEM_PROFILE=$p: byte-identical to $br ($hc)" || bad "MODULES='$m' $p: $hb at $br, $hc now"
     done
     # the cost of sec+sqlite over the same build without them (-O2)
     make --no-print-directory glon MODULES=file,http,task,loop MEM_PROFILE=general CFLAGS="$O2" > "$tmp/c.log" 2>&1 && cp glon "$tmp/glon-without"
     make --no-print-directory glon MODULES=file,http,task,loop,sec,sqlite MEM_PROFILE=general CFLAGS="$O2" > "$tmp/c.log" 2>&1 && cp glon "$tmp/glon-with" \
       || bad "build with sec,sqlite at -O2: $(tail -3 "$tmp/c.log")"
     git worktree remove --force "$wt" > /dev/null 2>&1
+    git worktree remove --force "$wt-http" > /dev/null 2>&1
 else
-    bad "cannot check out $BASE: $(tail -2 "$tmp/wt.log")"
+    bad "cannot check out $BASE / $HTTP_BASE: $(tail -2 "$tmp/wt.log")"
 fi
 
 echo "== 2 the validator"
