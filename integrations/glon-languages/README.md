@@ -80,8 +80,13 @@ replace its `http/listen 8443` port if another port is needed.
 1. Run the staging suite against a fresh temporary database.
 2. Back up the live `users.db`/private directory and current Caddyfile.
 3. Install the new `vps-32m` binary, app, static merge and Caddyfile.
-4. Keep the existing shared student basic-auth layer during the first rollout.
-5. Observe login rate limiting and account migration before removing the
+4. Keep `data/publishing` authoritative: deploy the web files first, then run
+   the existing GL-OPS-1 `python3 tools/sync-content.py` overlay.  The
+   integration patches touch only `web/student/`, `web/classroom/` and
+   `deploy/`; they do not replace curriculum, bundles, audio, teacher drafts
+   or the publishing store.
+5. Keep the existing shared student basic-auth layer during the first rollout.
+6. Observe login rate limiting and account migration before removing the
    shared student authentication.
-6. Roll back by restoring the Caddyfile and old binary; local browser profiles
+7. Roll back by restoring the Caddyfile and old binary; local browser profiles
    and the pre-merge backup remain intact.

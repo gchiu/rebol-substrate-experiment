@@ -156,3 +156,11 @@ A real browser sends more than 16 request headers.  The initial staging run
 dropped `X-CSRF-Token` because `GLON_HTTP_MAX_REQUEST_HEADERS` was 16; it is now
 32, and the browser flow passes.  This is an HTTP host header bound, not a
 runtime/parser/evaluator change.
+
+## Curriculum/audio preservation
+
+The integration patches change only `web/student/`, `web/classroom/` and
+`deploy/`.  `data/publishing` remains authoritative.  Deployment order is:
+static web deploy, then the existing GL-OPS-1 `python3 tools/sync-content.py`
+overlay.  No curriculum, bundle, audio, teacher draft, classroom or authoring
+store is replaced by this work.
