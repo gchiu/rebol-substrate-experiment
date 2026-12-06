@@ -1,0 +1,999 @@
+;; apps/glon-languages-accounts/app.glon
+;; Minimal Glon Languages accounts and progress service (ACCT-R4).
+;;
+;; Scope: individual student login, lesson started/completed/position, the
+;; existing learner profile serialised to JSON (one row per lesson), and a
+;; teacher lesson-completion view.  No attempts, analytics or exercise tables.
+;;
+;; Build:
+;;   make glon MODULES=http,sec,sqlite,loop MEM_PROFILE=server
+;; Run:
+;;   ./glon --http-bridge --host-bridge native --http-cert CERT --http-max-body 65536 \
+;;          --io-root IO --allow-file-read --allow-file-write \
+;;          modules/web.glon apps/glon-languages-accounts/app.glon
+;;
+;; The teacher routes are expected to sit behind the existing Caddy teacher
+;; basic-auth route.  Student routes use application sessions.
+[
+app/db: none
+app/course: "cantonese-foundations"
+app/cookie-name: "glsa_session"
+app/session-ttl: 3600
+app/state-max: 52000
+
+;; Small JSON helpers.  Glon source strings have no escape sequences, so the
+;; characters JSON needs are built as byte strings.
+app/jq: mk-string reduce [ 34 ]
+app/jbs: mk-string reduce [ 92 ]
+app/jesc-quote: s/+ app/jbs app/jq
+app/jesc-bs: s/+ app/jbs app/jbs
+app/jesc-n: s/+ app/jbs mk-string reduce [ 110 ]
+app/jesc-r: s/+ app/jbs mk-string reduce [ 114 ]
+app/jesc-t: s/+ app/jbs mk-string reduce [ 116 ]
+
+app/jstr: func [s] [
+    out: app/jq
+    i: 0
+    loop/while [ < i s/length s ] [
+        b: s/at s i
+        piece: either = b 34 [ app/jesc-quote ] [
+            either = b 92 [ app/jesc-bs ] [
+                either = b 10 [ app/jesc-n ] [
+                    either = b 13 [ app/jesc-r ] [
+                        either = b 9 [ app/jesc-t ] [
+                            either < b 32 [ "?" ] [ mk-string reduce [ b ] ]
+                        ]
+                    ]
+                ]
+            ]
+        ]
+        out: s/+ out piece
+        i: + i 1
+    ]
+    s/+ out app/jq
+]
+
+app/respond-json: func [request status body] [
+    http/respond request status "application/json; charset=utf-8" body
+]
+
+app/error-json: func [request status message] [
+    out: "{"
+    out: s/+ out app/jstr "error"
+    out: s/+ out ":"
+    out: s/+ out app/jstr message
+    app/respond-json request status s/+ out "}"
+]
+
+app/method-not-allowed: func [request allow] [
+    http/respond-with request 405 "text/plain; charset=utf-8"
+        reduce [ "Allow" allow ] "method not allowed"
+]
+
+app/parse-int: func [s] [
+    either s [
+        i: 0
+        n: 0
+        ok: 1
+        loop/while [ < i s/length s ] [
+            b: s/at s i
+            either either >= b 48 [ <= b 57 ] [ 0 ] [
+                n: + * n 10 - b 48
+                i: + i 1
+            ] [
+                ok: 0
+                i: s/length s
+            ]
+        ]
+        either ok [ n ] [ -1 ]
+    ] [ -1 ]
+]
+
+app/name-byte?: func [b] [
+    either either >= b 97 [ <= b 122 ] [ 0 ] [
+        1
+    ] [
+        either either >= b 65 [ <= b 90 ] [ 0 ] [
+            1
+        ] [
+            either either >= b 48 [ <= b 57 ] [ 0 ] [
+                1
+            ] [
+                either = b 95 [ 1 ] [
+                    either = b 45 [ 1 ] [ either = b 46 [ 1 ] [ 0 ] ]
+                ]
+            ]
+        ]
+    ]
+]
+
+app/valid-name: func [s] [
+    either either < s/length s 3 [ 1 ] [ > s/length s 64 ] [ 0 ] [
+        i: 0
+        ok: 1
+        loop/while [ < i s/length s ] [
+            either app/name-byte? s/at s i [ i: + i 1 ] [ ok: 0 i: s/length s ]
+        ]
+        ok
+    ]
+]
+
+app/valid-lesson: func [s] [
+    either either < s/length s 1 [ 1 ] [ > s/length s 96 ] [ 0 ] [
+        i: 0
+        ok: 1
+        loop/while [ < i s/length s ] [
+            either app/name-byte? s/at s i [ i: + i 1 ] [ ok: 0 i: s/length s ]
+        ]
+        ok
+    ]
+]
+
+app/valid-course: func [s] [
+    either either < s/length s 1 [ 1 ] [ > s/length s 96 ] [ 0 ] [
+        i: 0
+        ok: 1
+        loop/while [ < i s/length s ] [
+            either app/name-byte? s/at s i [ i: + i 1 ] [ ok: 0 i: s/length s ]
+        ]
+        ok
+    ]
+]
+
+app/valid-display: func [s] [
+    either either < s/length s 1 [ 1 ] [ > s/length s 96 ] [ 0 ] [
+        i: 0
+        ok: 1
+        loop/while [ < i s/length s ] [
+            b: s/at s i
+            either < b 32 [ ok: 0 i: s/length s ] [ i: + i 1 ]
+        ]
+        ok
+    ]
+]
+
+app/find-byte: func [s from ch] [
+    i: from
+    found: -1
+    loop/while [ < i s/length s ] [
+        either = s/at s i ch [
+            found: i
+            i: s/length s
+        ] [
+            i: + i 1
+        ]
+    ]
+    found
+]
+
+app/cookie-prefix: s/+ app/cookie-name "="
+
+app/cookie-scan: func [s i] [
+    either > + i s/length app/cookie-prefix s/length s [ none ] [
+        either str-eq s/span s i + i s/length app/cookie-prefix app/cookie-prefix [
+            start: + i s/length app/cookie-prefix
+            end: app/find-byte s start 59
+            either < end 0 [ s/span s start s/length s ] [ s/span s start end ]
+        ] [
+            app/cookie-scan s + i 1
+        ]
+    ]
+]
+
+app/cookie-token: func [request] [
+    c: http/header request "Cookie"
+    either c [ app/cookie-scan c 0 ] [ none ]
+]
+
+;; Query lookup for the small metadata fields carried on the URL.  The lesson
+;; JSON itself is the request body and is stored opaquely.
+app/q: func [request key] [
+    wp/form-scan http/query request key 0
+]
+
+app/student-id: func [row] [ block-at row 1 ]
+app/student-name: func [row] [ block-at row 2 ]
+app/student-display: func [row] [ block-at row 3 ]
+app/session-csrf: func [row] [ block-at row 4 ]
+
+app/csrf-ok?: func [request row] [
+    h: http/header request "X-CSRF-Token"
+    either h [ str-eq h app/session-csrf row ] [ 0 ]
+]
+
+app/student-object: func [row] [
+    out: "{"
+    out: s/+ out app/jstr "id"
+    out: s/+ out ":"
+    out: s/+ out s/from-int app/student-id row
+    out: s/+ out ","
+    out: s/+ out app/jstr "username"
+    out: s/+ out ":"
+    out: s/+ out app/jstr app/student-name row
+    out: s/+ out ","
+    out: s/+ out app/jstr "display_name"
+    out: s/+ out ":"
+    out: s/+ out app/jstr app/student-display row
+    s/+ out "}"
+]
+
+app/session-json: func [row] [
+    out: "{"
+    out: s/+ out app/jstr "student"
+    out: s/+ out ":"
+    out: s/+ out app/student-object row
+    out: s/+ out ","
+    out: s/+ out app/jstr "csrf"
+    out: s/+ out ":"
+    out: s/+ out app/jstr app/session-csrf row
+    s/+ out "}"
+]
+
+app/session-lookup: func [request success failure] [
+    token: app/cookie-token request
+    either token [
+        sec/sha256 token
+            func [digest] [
+                th: sec/hex digest
+                sqlite/prepare app/db
+                    "SELECT s.id,s.student_id,u.username,u.display_name,s.csrf_token,s.token_hash FROM sessions s JOIN students u ON u.id=s.student_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at > strftime('%s','now') AND u.status='active'"
+                    func [st] [
+                        sqlite/bind-text st 1 th
+                            func [b] [
+                                sqlite/step st
+                                    func [row] [
+                                        sqlite/finalize st
+                                            func [f] [ success row ]
+                                            func [e] [ failure e ]
+                                    ]
+                                    func [e] [ failure e ]
+                            ]
+                            func [e] [ failure e ]
+                    ]
+                    func [e] [ failure e ]
+            ]
+            func [e] [ failure e ]
+    ] [ success none ]
+]
+
+;; ---- login -----------------------------------------------------------------
+
+app/rate-key: func [username] [ s/+ "u:" username ]
+
+app/login-rate-check: func [request username cont failure] [
+    key: app/rate-key username
+    sqlite/prepare app/db "SELECT failures FROM login_rate WHERE key=? AND expires_at > strftime('%s','now') AND failures >= 5"
+        func [st] [
+            sqlite/bind-text st 1 key
+                func [b] [
+                    sqlite/step st
+                        func [row] [
+                            sqlite/finalize st
+                                func [f] [
+                                    either row [
+                                        app/error-json request 429 "too many login attempts; try again later"
+                                    ] [
+                                        cont
+                                    ]
+                                ]
+                                func [e] [ failure e ]
+                        ]
+                        func [e] [ failure e ]
+                ]
+                func [e] [ failure e ]
+        ]
+        func [e] [ failure e ]
+]
+
+app/login-rate-fail: func [username] [
+    key: app/rate-key username
+    sqlite/prepare app/db "DELETE FROM login_rate WHERE key=? AND expires_at <= strftime('%s','now')"
+        func [st] [
+            sqlite/bind-text st 1 key
+                func [b] [
+                    sqlite/step st
+                        func [x] [
+                            sqlite/finalize st
+                                func [f] [
+                                    sqlite/prepare app/db "INSERT INTO login_rate(key,failures,expires_at) VALUES (?,1,strftime('%s','now')+300) ON CONFLICT(key) DO UPDATE SET failures=login_rate.failures+1,expires_at=strftime('%s','now')+300"
+                                        func [st2] [
+                                            sqlite/bind-text st2 1 key
+                                                func [b2] [
+                                                    sqlite/step st2
+                                                        func [x2] [ sqlite/finalize st2 func [f2] [ none ] func [e2] [ none ] ]
+                                                        func [e2] [ none ]
+                                                ]
+                                                func [e2] [ none ]
+                                        ]
+                                        func [e2] [ none ]
+                                ]
+                                func [e] [ none ]
+                        ]
+                        func [e] [ none ]
+                ]
+                func [e] [ none ]
+        ]
+        func [e] [ none ]
+]
+
+app/login-user-row: func [request username password row] [
+    either str-eq block-at row 3 "active" [
+        sec/scrypt password block-at row 4 block-at row 6 block-at row 7 block-at row 8 32
+            func [digest] [
+                got: sec/hex digest
+                sec/ct-eq got block-at row 5
+                    func [eq] [
+                        either eq [
+                            app/login-ok request row
+                        ] [
+                            app/error-json request 401 "invalid username or password"
+                            app/login-rate-fail username
+                        ]
+                    ]
+                    func [e] [ app/error-json request 500 "password compare failed" ]
+            ]
+            func [e] [ app/error-json request 500 "password hashing failed" ]
+    ] [ app/error-json request 401 "invalid username or password" ]
+]
+
+app/login-lookup: func [request username password] [
+    sqlite/prepare app/db
+        "SELECT id,username,display_name,status,salt,hash,n,r,p FROM students WHERE username=? COLLATE NOCASE"
+        func [st] [
+            sqlite/bind-text st 1 username
+                func [b] [
+                    sqlite/step st
+                        func [row] [
+                            sqlite/finalize st
+                                func [f] [
+                                    either row [
+                                        app/login-user-row request username password row
+                                    ] [
+                                        app/error-json request 401 "invalid username or password"
+                                    ]
+                                ]
+                                func [e] [ app/error-json request 500 "login finalize failed" ]
+                        ]
+                        func [e] [ app/error-json request 500 "login lookup failed" ]
+                ]
+                func [e] [ app/error-json request 500 "login bind failed" ]
+        ]
+        func [e] [ app/error-json request 500 "login prepare failed" ]
+]
+
+app/login-ok: func [request row] [
+    sid: block-at row 0
+    sec/random 48
+        func [tok-raw] [
+            token: sec/hex tok-raw
+            sec/sha256 token
+                func [th-raw] [
+                    th: sec/hex th-raw
+                    sec/random 24
+                        func [csrf-raw] [
+                            csrf: sec/hex csrf-raw
+                            sqlite/prepare app/db
+                                "INSERT INTO sessions(student_id,token_hash,csrf_token,created_at,expires_at,revoked_at) VALUES (?,?,?,strftime('%s','now'),strftime('%s','now')+3600,NULL) RETURNING id"
+                                func [st] [
+                                    sqlite/bind-int st 1 sid
+                                        func [b1] [
+                                            sqlite/bind-text st 2 th
+                                                func [b2] [
+                                                    sqlite/bind-text st 3 csrf
+                                                        func [b3] [
+                                                            sqlite/step st
+                                                                func [created] [
+                                                                    sqlite/finalize st
+                                                                        func [f] [
+                                                                            cookie: s/+ app/cookie-name s/+ "=" s/+ token "; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600"
+                                                                            body: "{"
+                                                                            body: s/+ body app/jstr "student"
+                                                                            body: s/+ body ":{"
+                                                                            body: s/+ body app/jstr "id"
+                                                                            body: s/+ body ":"
+                                                                            body: s/+ body s/from-int sid
+                                                                            body: s/+ body ","
+                                                                            body: s/+ body app/jstr "username"
+                                                                            body: s/+ body ":"
+                                                                            body: s/+ body app/jstr block-at row 1
+                                                                            body: s/+ body ","
+                                                                            body: s/+ body app/jstr "display_name"
+                                                                            body: s/+ body ":"
+                                                                            body: s/+ body app/jstr block-at row 2
+                                                                            body: s/+ body "}"
+                                                                            body: s/+ body ","
+                                                                            body: s/+ body app/jstr "csrf"
+                                                                            body: s/+ body ":"
+                                                                            body: s/+ body app/jstr csrf
+                                                                            body: s/+ body "}"
+                                                                            http/respond-with request 200 "application/json; charset=utf-8"
+                                                                                reduce [ "Set-Cookie" cookie "Cache-Control" "no-store" ] body
+                                                                        ]
+                                                                        func [e] [ app/error-json request 500 "session finalize failed" ]
+                                                                ]
+                                                                func [e] [ app/error-json request 500 "session store failed" ]
+                                                        ]
+                                                        func [e] [ app/error-json request 500 "session bind failed" ]
+                                                ]
+                                                func [e] [ app/error-json request 500 "session bind failed" ]
+                                        ]
+                                        func [e] [ app/error-json request 500 "session bind failed" ]
+                                ]
+                                func [e] [ app/error-json request 500 "session prepare failed" ]
+                        ]
+                        func [e] [ app/error-json request 500 "csrf generation failed" ]
+                ]
+                func [e] [ app/error-json request 500 "session hash failed" ]
+        ]
+        func [e] [ app/error-json request 500 "session token generation failed" ]
+]
+
+app/login: func [request] [
+    body: http/body request
+    checked: judge [ wp/form-check-loop body 0 ]
+    either sin? checked [
+        app/error-json request 400 "malformed form encoding"
+    ] [
+        username: wp/form-scan body "username" 0
+        password: wp/form-scan body "password" 0
+        either either username [ password ] [ 0 ] [
+            app/login-rate-check request username
+                func [] [ app/login-lookup request username password ]
+                func [e] [ app/error-json request 500 "login rate check failed" ]
+        ] [
+            app/error-json request 400 "username and password required"
+        ]
+    ]
+]
+
+;; ---- session / logout ------------------------------------------------------
+
+app/session: func [request] [
+    app/session-lookup request
+        func [row] [
+            either row [
+                app/respond-json request 200 app/session-json row
+            ] [
+                app/respond-json request 200
+                    s/+ s/+ "{" app/jstr "student" ":null}"
+            ]
+        ]
+        func [e] [ app/error-json request 500 "session lookup failed" ]
+]
+
+app/logout: func [request] [
+    app/session-lookup request
+        func [row] [
+            either row [
+                either app/csrf-ok? request row [
+                    sqlite/prepare app/db "UPDATE sessions SET revoked_at=strftime('%s','now') WHERE id=? AND revoked_at IS NULL"
+                        func [st] [
+                            sqlite/bind-int st 1 block-at row 0
+                                func [b] [
+                                    sqlite/step st
+                                        func [x] [
+                                            sqlite/finalize st
+                                                func [f] [
+                                                    http/respond-with request 200 "application/json; charset=utf-8"
+                                                        reduce [ "Set-Cookie" "glsa_session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0" "Cache-Control" "no-store" ]
+                                                        s/+ s/+ "{" app/jstr "ok" ":1}"
+                                                ]
+                                                func [e] [ app/error-json request 500 "logout finalize failed" ]
+                                        ]
+                                        func [e] [ app/error-json request 500 "logout failed" ]
+                                ]
+                                func [e] [ app/error-json request 500 "logout bind failed" ]
+                        ]
+                        func [e] [ app/error-json request 500 "logout prepare failed" ]
+                ] [
+                    app/error-json request 403 "CSRF token required"
+                ]
+            ] [
+                app/error-json request 401 "login required"
+            ]
+        ]
+        func [e] [ app/error-json request 500 "session lookup failed" ]
+]
+
+;; ---- progress sync ---------------------------------------------------------
+
+app/sync-body: ""
+app/sync-count: 0
+app/sync-last: ""
+app/sync-full: 0
+
+app/sync-row-json: func [row] [
+    state: block-at row 5
+    state-json: either > s/length state 0 [ state ] [ "null" ]
+    out: "{"
+    out: s/+ out app/jstr "lesson"
+    out: s/+ out ":"
+    out: s/+ out app/jstr block-at row 0
+    out: s/+ out ","
+    out: s/+ out app/jstr "started"
+    out: s/+ out ":"
+    out: s/+ out s/from-int block-at row 1
+    out: s/+ out ","
+    out: s/+ out app/jstr "completed"
+    out: s/+ out ":"
+    out: s/+ out s/from-int block-at row 2
+    out: s/+ out ","
+    out: s/+ out app/jstr "last_slide"
+    out: s/+ out ":"
+    out: s/+ out s/from-int block-at row 3
+    out: s/+ out ","
+    out: s/+ out app/jstr "version"
+    out: s/+ out ":"
+    out: s/+ out s/from-int block-at row 4
+    out: s/+ out ","
+    out: s/+ out app/jstr "state"
+    out: s/+ out ":"
+    out: s/+ out state-json
+    out: s/+ out ","
+    out: s/+ out app/jstr "updated_at"
+    out: s/+ out ":"
+    out: s/+ out s/from-int block-at row 6
+    s/+ out "}"
+]
+
+app/sync-row: func [row] [
+    either = app/sync-full 1 [ none ] [
+        piece: app/sync-row-json row
+        either either = app/sync-count 0 [ 1 ] [
+            <= + s/length app/sync-body s/length piece 48000
+        ] [
+            app/sync-body: s/+ app/sync-body either = app/sync-count 0 [ piece ] [ s/+ "," piece ]
+            app/sync-count: + app/sync-count 1
+            app/sync-last: block-at row 0
+        ] [
+            app/sync-full: 1
+        ]
+    ]
+]
+
+app/sync-finish: func [request] [
+    done: either = app/sync-full 1 [ 0 ] [
+        either < app/sync-count 8 [ 1 ] [ 0 ]
+    ]
+    body: "{"
+    body: s/+ body app/jstr "rows"
+    body: s/+ body ":["
+    body: s/+ body app/sync-body
+    body: s/+ body "],"
+    body: s/+ body app/jstr "next"
+    body: s/+ body ":"
+    body: s/+ body app/jstr app/sync-last
+    body: s/+ body ","
+    body: s/+ body app/jstr "done"
+    body: s/+ body ":"
+    body: s/+ body s/from-int done
+    body: s/+ body "}"
+    app/respond-json request 200 body
+]
+
+app/sync: func [request row] [
+    after: app/q request "after"
+    either after [ none ] [ after: "" ]
+    course: app/q request "course"
+    either course [
+        either app/valid-course course [ none ] [ app/error-json request 400 "invalid course" ]
+    ] [ course: app/course ]
+    app/sync-body: ""
+    app/sync-count: 0
+    app/sync-last: after
+    app/sync-full: 0
+    sqlite/prepare app/db
+        "SELECT lesson_id,started,completed,last_slide,version,state_json,updated_at FROM student_lessons WHERE student_id=? AND course_id=? AND lesson_id > ? ORDER BY lesson_id LIMIT 8"
+        func [st] [
+            sqlite/bind-int st 1 app/student-id row
+                func [b1] [
+                    sqlite/bind-text st 2 course
+                        func [b2] [
+                            sqlite/bind-text st 3 after
+                                func [b3] [
+                                    sqlite/step st
+                                        func [r] [
+                                            either r [
+                                                app/sync-row r
+                                                app/sync-loop st
+                                            ] [
+                                                sqlite/finalize st
+                                                    func [f] [ app/sync-finish request ]
+                                                    func [e] [ app/error-json request 500 "sync finalize failed" ]
+                                            ]
+                                        ]
+                                        func [e] [ app/error-json request 500 "sync read failed" ]
+                                ]
+                                func [e] [ app/error-json request 500 "sync bind failed" ]
+                        ]
+                        func [e] [ app/error-json request 500 "sync bind failed" ]
+                ]
+                func [e] [ app/error-json request 500 "sync bind failed" ]
+        ]
+        func [e] [ app/error-json request 500 "sync prepare failed" ]
+]
+
+;; Continue a step sequence without recursion per row: each callback queues the
+;; next step and returns; the host's service loop runs the next reply.
+app/sync-loop: func [st] [
+    sqlite/step st
+        func [r] [
+            either r [
+                app/sync-row r
+                app/sync-loop st
+            ] [
+                sqlite/finalize st
+                    func [f] [ app/sync-finish app/sync-request ]
+                    func [e] [ app/error-json app/sync-request 500 "sync finalize failed" ]
+            ]
+        ]
+        func [e] [ app/error-json app/sync-request 500 "sync read failed" ]
+]
+
+;; The first step/finalize must use the request that owns this sync.  Set it
+;; before starting the query; subsequent step callbacks reuse it.
+app/sync-request: none
+
+app/sync-start: func [request row] [
+    app/sync-request: request
+    app/sync request row
+]
+
+;; ---- lesson save -----------------------------------------------------------
+
+app/save-done: func [request version] [
+    out: "{"
+    out: s/+ out app/jstr "ok"
+    out: s/+ out ":1,"
+    out: s/+ out app/jstr "version"
+    out: s/+ out ":"
+    out: s/+ out s/from-int version
+    app/respond-json request 200 s/+ out "}"
+]
+
+app/save-apply: func [request row base] [
+    lesson: app/q request "lesson"
+    course: app/q request "course"
+    either course [
+        either app/valid-course course [ none ] [ app/error-json request 400 "invalid course" ]
+    ] [ course: app/course ]
+    started: app/parse-int app/q request "started"
+    completed: app/parse-int app/q request "completed"
+    slide: app/parse-int app/q request "slide"
+    base: app/parse-int app/q request "version"
+    state: http/body request
+    bad: either app/valid-lesson lesson [ 0 ] [ 1 ]
+    either < started 0 [ bad: 1 ] [ none ]
+    either < completed 0 [ bad: 1 ] [ none ]
+    either < slide 0 [ bad: 1 ] [ none ]
+    either = bad 1 [
+        app/error-json request 400 "invalid lesson fields"
+    ] [
+        either > s/length state app/state-max [
+            app/error-json request 413 "lesson state too large"
+        ] [
+            either < base 0 [
+                app/error-json request 400 "invalid version"
+            ] [
+                sqlite/prepare app/db
+                    "INSERT INTO student_lessons(student_id,course_id,lesson_id,started,completed,last_slide,version,state_json,updated_at) VALUES (?,?,?,?,?,?,1,?,strftime('%s','now')) ON CONFLICT(student_id,course_id,lesson_id) DO UPDATE SET started=excluded.started,completed=excluded.completed,last_slide=excluded.last_slide,version=student_lessons.version+1,state_json=excluded.state_json,updated_at=strftime('%s','now') WHERE student_lessons.version=? RETURNING version"
+                    func [st] [
+                        sqlite/bind-int st 1 app/student-id row
+                            func [b1] [
+                                sqlite/bind-text st 2 course
+                                    func [b2] [
+                                        sqlite/bind-text st 3 lesson
+                                            func [b3] [
+                                                sqlite/bind-int st 4 started
+                                                    func [b4] [
+                                                        sqlite/bind-int st 5 completed
+                                                            func [b5] [
+                                                                sqlite/bind-int st 6 slide
+                                                                    func [b6] [
+                                                                        sqlite/bind-text st 7 state
+                                                                            func [b7] [
+                                                                                sqlite/bind-int st 8 base
+                                                                                    func [b8] [
+                                                                                        sqlite/step st
+                                                                                            func [out] [
+                                                                                                sqlite/finalize st
+                                                                                                    func [f] [
+                                                                                                        either out [
+                                                                                                            app/save-done request block-at out 0
+                                                                                                        ] [
+                                                                                                            app/error-json request 409 "stale lesson version"
+                                                                                                        ]
+                                                                                                    ]
+                                                                                                    func [e] [ app/error-json request 500 "save finalize failed" ]
+                                                                                            ]
+                                                                                            func [e] [ app/error-json request 409 "stale or invalid lesson save" ]
+                                                                                    ]
+                                                                                    func [e] [ app/error-json request 500 "save bind failed" ]
+                                                                        ]
+                                                                        func [e] [ app/error-json request 500 "save bind failed" ]
+                                                                    ]
+                                                                    func [e] [ app/error-json request 500 "save bind failed" ]
+                                                            ]
+                                                            func [e] [ app/error-json request 500 "save bind failed" ]
+                                                    ]
+                                                    func [e] [ app/error-json request 500 "save bind failed" ]
+                                            ]
+                                            func [e] [ app/error-json request 500 "save bind failed" ]
+                                    ]
+                                    func [e] [ app/error-json request 500 "save bind failed" ]
+                            ]
+                            func [e] [ app/error-json request 500 "save bind failed" ]
+                    ]
+                    func [e] [ app/error-json request 500 "save prepare failed" ]
+            ]
+        ]
+    ]
+]
+
+app/save: func [request row] [
+    either app/csrf-ok? request row [
+        app/save-apply request row 0
+    ] [
+        app/error-json request 403 "CSRF token required"
+    ]
+]
+
+;; ---- teacher ---------------------------------------------------------------
+
+app/teacher-ok?: func [request] [
+    h: http/header request "X-Glon-Teacher"
+    either h [ str-eq h "1" ] [ 0 ]
+]
+
+app/teacher-create: func [request] [
+    body: http/body request
+    checked: judge [ wp/form-check-loop body 0 ]
+    either sin? checked [
+        app/error-json request 400 "malformed form encoding"
+    ] [
+        username: wp/form-scan body "username" 0
+        display: wp/form-scan body "display_name" 0
+        password: wp/form-scan body "password" 0
+        required: 0
+        either username [ either display [ either password [ required: 1 ] [ none ] ] [ none ] ] [ none ]
+        either = required 1 [
+            bad: either app/valid-name username [ 0 ] [ 1 ]
+            either app/valid-display display [ none ] [ bad: 1 ]
+            either = bad 1 [
+                app/error-json request 400 "invalid username or display name"
+            ] [
+                either either < s/length password 8 [ 1 ] [ > s/length password 128 ] [
+                    app/error-json request 400 "password must be 8..128 bytes"
+                ] [
+                    app/teacher-create-hash request username display password
+                ]
+            ]
+        ] [
+            app/error-json request 400 "username, display_name and password required"
+        ]
+    ]
+]
+
+app/teacher-create-hash: func [request username display password] [
+    sec/random 16
+        func [salt-raw] [
+            salt: sec/hex salt-raw
+            sec/scrypt password salt 16384 8 1 32
+                func [hash-raw] [
+                    hash: sec/hex hash-raw
+                    sqlite/prepare app/db
+                        "INSERT INTO students(username,display_name,status,created_at,password_algo,salt,hash,n,r,p) VALUES (?,?,'active',strftime('%s','now'),'scrypt',?,?,16384,8,1) RETURNING id"
+                        func [st] [
+                            sqlite/bind-text st 1 username
+                                func [b1] [
+                                    sqlite/bind-text st 2 display
+                                        func [b2] [
+                                            sqlite/bind-text st 3 salt
+                                                func [b3] [
+                                                    sqlite/bind-text st 4 hash
+                                                        func [b4] [
+                                                            sqlite/step st
+                                                                func [created] [
+                                                                    sqlite/finalize st
+                                                                        func [f] [
+                                                                            either created [
+                                                                                out: "{"
+                                                                                out: s/+ out app/jstr "id"
+                                                                                out: s/+ out ":"
+                                                                                out: s/+ out s/from-int block-at created 0
+                                                                                app/respond-json request 201 s/+ out "}"
+                                                                            ] [
+                                                                                app/error-json request 409 "username already exists"
+                                                                            ]
+                                                                        ]
+                                                                        func [e] [ app/error-json request 500 "create finalize failed" ]
+                                                                ]
+                                                                func [e] [ app/error-json request 409 "username already exists" ]
+                                                        ]
+                                                        func [e] [ app/error-json request 500 "create bind failed" ]
+                                                ]
+                                                func [e] [ app/error-json request 500 "create bind failed" ]
+                                        ]
+                                        func [e] [ app/error-json request 500 "create bind failed" ]
+                                ]
+                                func [e] [ app/error-json request 500 "create bind failed" ]
+                        ]
+                        func [e] [ app/error-json request 500 "create prepare failed" ]
+                ]
+                func [e] [ app/error-json request 500 "password hashing failed" ]
+        ]
+        func [e] [ app/error-json request 500 "salt generation failed" ]
+]
+
+app/teacher-progress-body: ""
+app/teacher-progress-count: 0
+app/teacher-progress-request: none
+
+app/teacher-progress-row: func [row] [
+    piece: "{"
+    piece: s/+ piece app/jstr "id"
+    piece: s/+ piece ":"
+    piece: s/+ piece s/from-int block-at row 0
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "username"
+    piece: s/+ piece ":"
+    piece: s/+ piece app/jstr block-at row 1
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "display_name"
+    piece: s/+ piece ":"
+    piece: s/+ piece app/jstr block-at row 2
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "started"
+    piece: s/+ piece ":"
+    piece: s/+ piece s/from-int block-at row 3
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "completed"
+    piece: s/+ piece ":"
+    piece: s/+ piece s/from-int block-at row 4
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "last_updated"
+    piece: s/+ piece ":"
+    piece: s/+ piece s/from-int block-at row 5
+    piece: s/+ piece "}"
+    app/teacher-progress-body: s/+ app/teacher-progress-body either = app/teacher-progress-count 0 [ piece ] [ s/+ "," piece ]
+    app/teacher-progress-count: + app/teacher-progress-count 1
+]
+
+app/teacher-progress-loop: func [st] [
+    sqlite/step st
+        func [r] [
+            either r [
+                app/teacher-progress-row r
+                app/teacher-progress-loop st
+            ] [
+                sqlite/finalize st
+                    func [f] [
+                        out: "{"
+                        out: s/+ out app/jstr "students"
+                        out: s/+ out ":["
+                        out: s/+ out app/teacher-progress-body
+                        app/respond-json app/teacher-progress-request 200 s/+ out "]}"
+                    ]
+                    func [e] [ app/error-json app/teacher-progress-request 500 "progress finalize failed" ]
+            ]
+        ]
+        func [e] [ app/error-json app/teacher-progress-request 500 "progress read failed" ]
+]
+
+app/teacher-progress: func [request] [
+    app/teacher-progress-body: ""
+    app/teacher-progress-count: 0
+    app/teacher-progress-request: request
+    course: app/q request "course"
+    either course [ none ] [ course: "" ]
+    sqlite/prepare app/db
+        "SELECT s.id,s.username,s.display_name,COALESCE(SUM(CASE WHEN l.started=1 THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN l.completed=1 THEN 1 ELSE 0 END),0),COALESCE(MAX(l.updated_at),0) FROM students s LEFT JOIN student_lessons l ON l.student_id=s.id AND (?1='' OR l.course_id=?1) WHERE s.status='active' GROUP BY s.id ORDER BY s.username LIMIT 100"
+        func [st] [
+            sqlite/bind-text st 1 course
+                func [b] [ app/teacher-progress-loop st ]
+                func [e] [ app/error-json request 500 "progress bind failed" ]
+        ]
+        func [e] [ app/error-json request 500 "progress prepare failed" ]
+]
+
+app/teacher-backup: func [request] [
+    sqlite/exec app/db
+        "VACUUM INTO 'accounts-backup-' || strftime('%Y%m%d-%H%M%S','now') || '-' || hex(randomblob(4)) || '.db'"
+        func [x] [ app/respond-json request 200 s/+ s/+ "{" app/jstr "ok" ":1}" ]
+        func [e] [ app/error-json request 500 "backup failed" ]
+]
+
+;; ---- routing and startup ---------------------------------------------------
+
+app/handler: func [request] [
+    p: http/path request
+    m: http/method request
+    either str-eq p "/api/login" [
+        either str-eq m "POST" [ app/login request ] [ app/method-not-allowed request "POST" ]
+    ] [
+    either str-eq p "/api/logout" [
+        either str-eq m "POST" [ app/logout request ] [ app/method-not-allowed request "POST" ]
+    ] [
+    either str-eq p "/api/session" [
+        either str-eq m "GET" [ app/session request ] [ app/method-not-allowed request "GET" ]
+    ] [
+    either str-eq p "/api/sync" [
+        either str-eq m "GET" [
+            app/session-lookup request
+                func [row] [
+                    either row [ app/sync-start request row ] [ app/error-json request 401 "login required" ]
+                ]
+                func [e] [ app/error-json request 500 "session lookup failed" ]
+        ] [ app/method-not-allowed request "GET" ]
+    ] [
+    either str-eq p "/api/lesson" [
+        either str-eq m "PUT" [
+            app/session-lookup request
+                func [row] [
+                    either row [ app/save request row ] [ app/error-json request 401 "login required" ]
+                ]
+                func [e] [ app/error-json request 500 "session lookup failed" ]
+        ] [ app/method-not-allowed request "PUT" ]
+    ] [
+    either str-eq p "/api/teacher/students" [
+        either app/teacher-ok? request [
+            either str-eq m "POST" [ app/teacher-create request ] [ app/method-not-allowed request "POST" ]
+        ] [ app/error-json request 403 "teacher access required" ]
+    ] [
+    either str-eq p "/api/teacher/progress" [
+        either app/teacher-ok? request [
+            either str-eq m "GET" [ app/teacher-progress request ] [ app/method-not-allowed request "GET" ]
+        ] [ app/error-json request 403 "teacher access required" ]
+    ] [
+    either str-eq p "/api/teacher/backup" [
+        either app/teacher-ok? request [
+            either str-eq m "POST" [ app/teacher-backup request ] [ app/method-not-allowed request "POST" ]
+        ] [ app/error-json request 403 "teacher access required" ]
+    ] [
+        app/error-json request 404 "not found"
+    ]]]]]]]]
+]
+
+app/schema1: "CREATE TABLE IF NOT EXISTS students(id INTEGER PRIMARY KEY AUTOINCREMENT,username TEXT NOT NULL UNIQUE COLLATE NOCASE,display_name TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'active',created_at INTEGER NOT NULL,password_algo TEXT NOT NULL,salt TEXT NOT NULL,hash TEXT NOT NULL,n INTEGER NOT NULL,r INTEGER NOT NULL,p INTEGER NOT NULL)"
+app/schema2: "CREATE TABLE IF NOT EXISTS sessions(id INTEGER PRIMARY KEY AUTOINCREMENT,student_id INTEGER NOT NULL,token_hash TEXT NOT NULL UNIQUE,csrf_token TEXT NOT NULL,created_at INTEGER NOT NULL,expires_at INTEGER NOT NULL,revoked_at INTEGER)"
+app/schema3: "CREATE TABLE IF NOT EXISTS student_lessons(student_id INTEGER NOT NULL,course_id TEXT NOT NULL,lesson_id TEXT NOT NULL,started INTEGER NOT NULL DEFAULT 0,completed INTEGER NOT NULL DEFAULT 0,last_slide INTEGER NOT NULL DEFAULT 0,version INTEGER NOT NULL DEFAULT 1,state_json TEXT NOT NULL DEFAULT '',updated_at INTEGER NOT NULL,PRIMARY KEY(student_id,course_id,lesson_id))"
+app/schema4: "CREATE INDEX IF NOT EXISTS student_lessons_student ON student_lessons(student_id)"
+app/schema5: "CREATE TABLE IF NOT EXISTS login_rate(key TEXT PRIMARY KEY,failures INTEGER NOT NULL,expires_at INTEGER NOT NULL)"
+
+app/start: func [] [
+    sqlite/open "accounts.db"
+        func [db] [
+            app/db: db
+            sqlite/exec db "PRAGMA journal_mode=WAL"
+                func [w] [
+                    sqlite/exec db "PRAGMA synchronous=NORMAL"
+                        func [s] [
+                            sqlite/exec db app/schema1
+                                func [x1] [
+                                    sqlite/exec db app/schema2
+                                        func [x2] [
+                                            sqlite/exec db app/schema3
+                                                func [x3] [
+                                                    sqlite/exec db app/schema4
+                                                        func [x4] [
+                                                            sqlite/exec db app/schema5
+                                                                func [x5] [ http/listen 8443 :app/handler ]
+                                                                func [e] [ raise e ]
+                                                        ]
+                                                        func [e] [ raise e ]
+                                                ]
+                                                func [e] [ raise e ]
+                                        ]
+                                        func [e] [ raise e ]
+                                ]
+                                func [e] [ raise e ]
+                        ]
+                        func [e] [ raise e ]
+                ]
+                func [e] [ raise e ]
+        ]
+        func [e] [ raise e ]
+]
+
+app/start
+]

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glon Languages — student progress</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem;color:#172033}
+input,button{font:inherit;padding:.5rem .7rem;margin:.2rem 0}
+input{width:100%;max-width:22rem}
+button{cursor:pointer;border:1px solid #9aa7bd;border-radius:.35rem;background:#fff}
+button.primary{background:#172033;color:#fff;border-color:#172033}
+table{border-collapse:collapse;width:100%;margin-top:1rem}
+th,td{border-bottom:1px solid #dde3ed;padding:.45rem;text-align:left}
+.fine{color:#5d6b82;font-size:.9rem}
+.row{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>Glon Languages</h1>
+<p class="fine">Minimal student progress client for ACCT-R4. The lesson player and
+curriculum are separate; this page demonstrates login, resume position,
+completion and cross-device restore.</p>
+
+<section id="login">
+  <h2>Sign in</h2>
+  <form id="login-form">
+    <input id="username" name="username" placeholder="Username" autocomplete="username" required>
+    <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="primary" type="submit">Sign in</button>
+  </form>
+  <p class="fine" id="teacher-notice">Your teacher can see your individual progress: your name, which
+  lessons you have started and completed, and when you last studied. Your saved
+  progress is stored on the class server and included in the teacher&rsquo;s backups.</p>
+  <p id="login-status" class="fine"></p>
+</section>
+
+<section id="app" class="hidden">
+  <div class="row">
+    <div><strong id="who"></strong><div class="fine" id="sync-status"></div></div>
+    <button id="logout">Sign out</button>
+  </div>
+  <h2>Lessons</h2>
+  <table>
+    <thead><tr><th>Lesson</th><th>Status</th><th>Position</th><th>Actions</th></tr></thead>
+    <tbody id="lessons"></tbody>
+  </table>
+  <p><a href="teacher.html">Teacher progress view</a></p>
+</section>
+
+<script>
+const LESSONS = [
+  {id:"progressive-cur-routine", title:"A routine day"},
+  {id:"progressive-cur-shopping", title:"Shopping"},
+  {id:"progressive-cur-time", title:"Time"}
+];
+let csrf = "";
+let rows = {};
+const $ = (s) => document.querySelector(s);
+const status = (s) => { $("#sync-status").textContent = s; };
+
+async function api(path, options = {}) {
+  const opt = Object.assign({credentials: "same-origin"}, options);
+  opt.headers = Object.assign({}, opt.headers || {});
+  if (csrf) opt.headers["X-CSRF-Token"] = csrf;
+  const r = await fetch(path, opt);
+  const text = await r.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (_) {}
+  if (!r.ok) throw new Error((data && data.error) || ("HTTP " + r.status));
+  return data;
+}
+
+async function loadSync() {
+  status("Loading…");
+  let after = "";
+  rows = {};
+  for (;;) {
+    const q = "?after=" + encodeURIComponent(after);
+    const d = await api("/api/sync" + q);
+    for (const row of d.rows || []) rows[row.lesson] = row;
+    if (d.done || !d.next) break;
+    after = d.next;
+  }
+  status("Progress loaded for this device.");
+  render();
+}
+
+async function save(row, lesson, started, completed, slide) {
+  const state = row.state || {items:{}, history:[]};
+  const q = new URLSearchParams({
+    lesson: lesson, started: started, completed: completed,
+    slide: slide, version: row.version || 0
+  });
+  const d = await api("/api/lesson?" + q.toString(), {
+    method: "PUT",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(state)
+  });
+  row.version = d.version;
+  row.started = started; row.completed = completed; row.last_slide = slide;
+  rows[lesson] = row;
+  status("Saved " + lesson + " (version " + d.version + ").");
+  render();
+}
+
+function render() {
+  const tbody = $("#lessons");
+  tbody.textContent = "";
+  for (const les of LESSONS) {
+    const row = rows[les.id] || {started:0, completed:0, last_slide:0, version:0, state:null};
+    const tr = document.createElement("tr");
+    const name = document.createElement("td"); name.textContent = les.title;
+    const st = document.createElement("td");
+    st.textContent = row.completed ? "Completed" : row.started ? "In progress" : "Not started";
+    const pos = document.createElement("td"); pos.textContent = row.last_slide || 0;
+    const act = document.createElement("td");
+    const resume = document.createElement("button");
+    resume.textContent = row.started ? "Resume" : "Start";
+    resume.onclick = () => save(row, les.id, 1, row.completed ? 1 : 0, (row.last_slide || 0) + 1).catch((e) => status(e.message));
+    const done = document.createElement("button");
+    done.textContent = "Complete";
+    done.onclick = () => {
+      const state = row.state || {items:{}, history:[]};
+      const key = les.id + ":vocab:v1";
+      state.items[key] = state.items[key] || {};
+      state.items[key].reading = {interval: 1, ease100: 250, reps: 1,
+        due: Math.floor(Date.now()/1000) + 86400, lapses: 0,
+        history: [{ts: Math.floor(Date.now()/1000), rating: 3}]};
+      row.state = state;
+      save(row, les.id, 1, 1, row.last_slide || 0).catch((e) => status(e.message));
+    };
+    act.append(resume, document.createTextNode(" "), done);
+    tr.append(name, st, pos, act);
+    tbody.append(tr);
+  }
+}
+
+$("#login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("#login-status").textContent = "";
+  try {
+    const body = new URLSearchParams({
+      username: $("#username").value, password: $("#password").value
+    });
+    const d = await api("/api/login", {
+      method: "POST",
+      headers: {"Content-Type": "application/x-www-form-urlencoded"},
+      body: body.toString()
+    });
+    csrf = d.csrf;
+    $("#who").textContent = d.student.display_name || d.student.username;
+    $("#login").classList.add("hidden");
+    $("#app").classList.remove("hidden");
+    await loadSync();
+  } catch (err) {
+    $("#login-status").textContent = err.message;
+  }
+});
+
+$("#logout").onclick = async () => {
+  try {
+    await api("/api/logout", {
+      method: "POST",
+      headers: {"Content-Type": "application/x-www-form-urlencoded"},
+      body: ""
+    });
+  } catch (_) {}
+  csrf = ""; rows = {};
+  $("#app").classList.add("hidden");
+  $("#login").classList.remove("hidden");
+  $("#login-status").textContent = "Signed out.";
+};
+</script>
+</body>
+</html>

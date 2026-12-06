@@ -1,0 +1,18 @@
+--- a/student/app.js	2026-12-06 07:32:56.000000000 +0000
++++ b/student/app.js	2026-12-06 19:30:17.518668609 +0000
+@@ -65,6 +65,7 @@
+   if (!res.ok) throw new Error("curriculum " + res.status);
+   const data = await res.json();
+   COURSE = data.course;
++  window.__GLON_COURSE_ID = COURSE.id;
+   UNITS = Array.isArray(data.units) ? data.units : [];
+   MAIN_UNITS = Array.isArray(data.mainUnits) && data.mainUnits.length
+     ? data.mainUnits
+@@ -674,6 +675,7 @@
+     const result = await Promise.race([schedulerInit, timeout]);
+     if (result === "timeout") setStatus("Review scheduler is still loading…");
+   } catch (e) { setStatus("Scheduler load failed: " + e.message); }
++  try { if (window.Cloud) await Cloud.start(); } catch (e) { setStatus("Cloud sync failed: " + e.message); }
+   profiles = L.loadProfiles();
+   let changed = false;
+   for (const p of profiles) if (migrateProfile(p)) changed = true;

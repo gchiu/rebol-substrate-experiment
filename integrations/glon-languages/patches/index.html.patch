@@ -1,0 +1,10 @@
+--- a/student/index.html	2026-12-06 07:34:14.000000000 +0000
++++ b/student/index.html	2026-12-06 19:30:17.518668609 +0000
+@@ -77,6 +77,7 @@
+ <script src="../version.js?v=20261204-54"></script>
+ <script src="../register-sw.js?v=20261204-54"></script>
+ <script src="learner.js"></script>
++<script src="cloud.js"></script>
+ <script src="scheduler.js"></script>
+ <script src="app.js?v=20261204-54"></script>
+ </body>

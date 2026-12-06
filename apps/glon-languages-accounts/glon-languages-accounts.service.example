@@ -1,0 +1,26 @@
+# Example only.  Adjust paths and user before installing.
+[Unit]
+Description=Glon Languages accounts and progress
+After=network.target
+
+[Service]
+Type=simple
+User=glon-languages
+WorkingDirectory=/srv/glon-languages/private
+UMask=0077
+ExecStart=/srv/glon-languages/bin/glon \
+  --http-bridge \
+  --host-bridge native \
+  --http-bind 127.0.0.1 \
+  --http-max-body 65536 \
+  --http-cert /srv/glon-languages/private/combined.pem \
+  --http-root /srv/glon-languages/web \
+  --io-root /srv/glon-languages/private \
+  --allow-file-read --allow-file-write \
+  /srv/glon-languages/glon-lib/web.glon \
+  /srv/glon-languages/app.glon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

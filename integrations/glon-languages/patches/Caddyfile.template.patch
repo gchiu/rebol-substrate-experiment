@@ -1,0 +1,35 @@
+--- a/deploy/Caddyfile.template
++++ b/deploy/Caddyfile.template
+@@ -8,6 +8,11 @@
+ __SITE__ {
+     __TLS__
+ 
++    # ACCT-R4: X-Glon-Teacher is set only by the authenticated teacher API
++    # route below (header_up).  A client-supplied copy is removed from every
++    # request first; request_header runs before the handle blocks.
++    request_header -X-Glon-Teacher
++
+     # Canonical directory URLs. These redirects run before authentication, so
+     # they never expose protected content; the target path then passes through
+     # the normal auth/public handlers. Query strings are preserved when present.
+@@ -106,6 +111,20 @@
+         }
+     }
+ 
++    # ACCT-R4 teacher API: teacher-only, and the backend also requires this
++    # internal header.  The student fallback below cannot reach these routes.
++    handle /api/teacher/* {
++        basic_auth bcrypt {
++            __TEACHER_USER__ __TEACHER_AUTH__
++        }
++        reverse_proxy https://127.0.0.1:8443 {
++            header_up X-Glon-Teacher "1"
++            transport http {
++                tls_insecure_skip_verify
++            }
++        }
++    }
++
+     # Classroom presentation / temporary slides / teacher review — TEACHER only.
+     handle /classroom/* {
+         basic_auth bcrypt {

@@ -212,6 +212,12 @@ its request. `--http-root DIR` (ACCT-R R3) serves GET/HEAD for regular files
 under DIR without entering Glon (symlinks confined to DIR, no dot files, no
 listing; anything else, including `/api/...`, reaches the handler).
 `make config-acct-r1-test`, `make https-bridge-test`, `make https-static-test`.
+The Glon Languages pilot service (individual student accounts, lesson
+completion, one teacher's review) is `apps/glon-languages-accounts/`, with its
+browser integration in `integrations/glon-languages/`; it runs with
+`--http-bridge` on `MEM_PROFILE=server` and is tested by `make acct-r4-test`.
+Class enrolment, an administrator role, per-question analytics and study-time
+measurement are deferred.
 
 ## HTTPS vocabulary (built-in with MODULES=http)
 

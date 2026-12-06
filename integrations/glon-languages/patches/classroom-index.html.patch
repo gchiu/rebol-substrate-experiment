@@ -1,0 +1,10 @@
+--- a/classroom/index.html	2026-12-06 07:34:14.000000000 +0000
++++ b/classroom/index.html	2026-12-06 19:35:18.653897471 +0000
+@@ -16,6 +16,7 @@
+   </div>
+   <div class="classroom-bar-actions">
+     <a class="classroom-btn" href="review.html">Teacher review</a>
++    <a class="classroom-btn" href="progress.html">Student progress</a>
+     <a class="classroom-btn" href="../student/">Student path</a>
+     <button id="fullscreen-btn" class="classroom-btn" type="button">⛶ Present</button>
+   </div>

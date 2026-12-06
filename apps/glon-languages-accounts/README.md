@@ -1,0 +1,122 @@
+# Glon Languages accounts and progress (ACCT-R4)
+
+Minimal student account and progress service for the existing Glon Languages
+learner model.  It does not contain the lesson player or curriculum; those stay
+in the Cantonese content application.
+
+## What it does
+
+- Individual student login with scrypt password verifiers.
+- HttpOnly/Secure/SameSite=Lax sessions; tokens stored only as SHA-256 hashes.
+- CSRF token required for logout and lesson writes.
+- One JSON document per student/lesson in SQLite, plus:
+  - started / completed;
+  - resume position (`last_slide`);
+  - a monotonically increasing per-lesson `version`.
+- Cross-device restore through `/api/sync`.
+- Stale writes are refused with HTTP 409 instead of overwriting a newer save.
+- Teacher lesson-completion query.
+- Consistent SQLite backup with `VACUUM INTO`.
+- Existing spaced-repetition JSON is stored opaquely.  The server does not parse
+  or reimplement the scheduler.
+
+No attempt table, exercise table, charts, dashboards or per-question analytics.
+
+## Build
+
+The application runs on the canonical GPK-2 runtime (ACCT-R R2 `--http-bridge`
+and R3 `--http-root`, design/gpk-2-acct-r 26e6f344) with the existing `server`
+memory profile (1,048,576-cell managed heap; measured peak RSS 34.6 MiB with 2
+workers and 44.1 MiB with the default 32 for 30 students).  It needs the
+system SQLite 3 and OpenSSL 3 development files:
+
+```sh
+make glon MODULES=http,sec,sqlite,loop MEM_PROFILE=server
+```
+
+`--http-bridge` is required: handlers answer from sec/SQLite callbacks, which
+run before the response is taken only in bridge mode.  `make acct-r4-test`
+builds this binary and runs `tests/acct-r4/acceptance.py`.
+
+If SQLite is in a non-system prefix, pass `SQLITE_CFLAGS` / `SQLITE_LIBS`.
+
+## Run (isolated development)
+
+```sh
+mkdir -p /path/to/private/io
+cd /path/to/private/io
+/path/to/glon --http-bridge --host-bridge native \
+  --http-cert /path/to/server.pem \
+  --http-bind 127.0.0.1 \
+  --http-max-body 65536 \
+  --http-root /path/to/apps/glon-languages-accounts/web \
+  --io-root /path/to/private/io \
+  --allow-file-read --allow-file-write \
+  /path/to/modules/web.glon \
+  /path/to/apps/glon-languages-accounts/app.glon
+```
+
+Run from the private `--io-root` directory: `VACUUM INTO` uses the process
+working directory for the backup filename.  The backup therefore lands beside
+the database, not in the public web root.  The service unit should set
+`WorkingDirectory` to that private directory.
+
+The app listens on port 8443 in source.  The acceptance test copies the app and
+replaces the port for an isolated loopback test.
+
+See `glon-languages-accounts.service.example`: it uses `WorkingDirectory` equal
+to the private `--io-root` and `UMask=0077`, so the SQLite database and backups
+are not world-readable.  Keep the teacher routes behind Caddy basic auth.
+
+## HTTP surface
+
+Student:
+
+```text
+POST /api/login          username, password
+POST /api/logout         session + CSRF
+GET  /api/session
+GET  /api/sync?course=…&after=…   lesson status + opaque SRS JSON, paged
+PUT  /api/lesson?course=…&...     lesson, started, completed, slide, version;
+                                  body is the lesson's SRS JSON
+```
+
+Teacher (put behind the existing Caddy teacher basic-auth route):
+
+```text
+POST /api/teacher/students   username, display_name, password
+GET  /api/teacher/progress
+POST /api/teacher/backup
+```
+
+The teacher routes require the internal `X-Glon-Teacher: 1` header as well as
+the existing teacher-only Caddy basic-auth route.  Caddy adds that header only
+after teacher authentication; direct loopback requests without it get 403.
+Do not expose them directly.
+
+Login failures are rate-limited per username: five failures lock that username
+for five minutes.  Keep the outer shared student basic-auth during the first
+rollout; remove it only after observing the rate limiter and migration.
+
+## Storage limits and history
+
+`glon_sqlite` limits one value to 64 KiB.  The client sends one lesson's SRS
+JSON, and the server rejects a body over 52,000 bytes.  When syncing the
+existing learner profile, keep all current mastery state (`interval`, `ease100`,
+`reps`, `due`, `lapses`) and retain as much existing history as fits; older
+history may be trimmed from the server copy.  The browser's local profile and
+export remain the full history.  This bounds future review logs without
+changing the scheduler.
+
+## Test
+
+```sh
+make acct-r4-test
+# or, with an already-built binary:
+python3 tests/acct-r4/acceptance.py --glon ./glon --max-rss-mib 100
+```
+
+The test creates 30 students, logs them in, stores lesson completion and
+position, restores from a second device, refuses a stale save, checks teacher
+progress, exercises 10 simultaneous students, creates and verifies a backup,
+revokes a session, and reports peak RSS.
