@@ -1,0 +1,220 @@
+;; ACCT-R4 representative vocabulary (measurement only, not the application).
+;; The shapes GL-ACCT needs: password accounts (scrypt, sessions), exercise
+;; attempts and SM-2 reviews with a progress upsert, and teacher queries
+;; returning JSON.  Continuation-passing over sec/ and sqlite/, as Worlds.
+[
+edu/errors: 0
+edu/scrypt-n: 16384
+edu/session-seconds: 1209600
+
+edu/fail: func [e] [
+    edu/errors: + edu/errors 1
+    s/print "EDU_FAIL"
+]
+
+;; binds: a flat block of tag/value pairs: 'int N, 'text S, 'null none
+edu/bind: func [stmt binds i n success failure] [
+    either >= i n [ success stmt ] [
+        tag: block-at binds i
+        v: block-at binds + i 1
+        col: + 1 / i 2
+        k: func [x] [ edu/bind stmt binds + i 2 n :success :failure ]
+        either = tag 'int [
+            sqlite/bind-int stmt col v :k :failure
+        ] [
+            either = tag 'text [
+                sqlite/bind-text stmt col v :k :failure
+            ] [
+                sqlite/bind-null stmt col :k :failure
+            ]
+        ]
+    ]
+]
+
+edu/collect: func [stmt acc n success failure] [
+    sqlite/step stmt func [row] [
+        either row [
+            edu/collect stmt reduce [ row acc ] + n 1 :success :failure
+        ] [ success acc n ]
+    ] :failure
+]
+
+;; rows arrive as a cons list [row rest], last row first; n = row count
+edu/query: func [db sql binds success failure] [
+    sqlite/prepare db sql func [stmt] [
+        edu/bind stmt binds 0 block-len binds func [b] [
+            edu/collect stmt none 0 func [rows n] [
+                sqlite/finalize stmt func [f] [ success rows n ] :failure
+            ] :failure
+        ] :failure
+    ] :failure
+]
+
+edu/first: func [rows] [ either rows [ block-at rows 0 ] [ none ] ]
+
+edu/exec-all: func [db sqls success failure] [
+    either sqls [
+        sqlite/exec db block-at sqls 0 func [r] [
+            edu/exec-all db block-at sqls 1 :success :failure
+        ] :failure
+    ] [ success none ]
+]
+
+edu/schema: func [db success failure] [
+    edu/exec-all db reduce [
+        "PRAGMA journal_mode=WAL" reduce [
+        "PRAGMA foreign_keys=ON" reduce [
+        "CREATE TABLE users(id INTEGER PRIMARY KEY, login TEXT UNIQUE NOT NULL, display TEXT NOT NULL, role TEXT NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL, created INTEGER NOT NULL)" reduce [
+        "CREATE TABLE sessions(token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), csrf TEXT NOT NULL, expires INTEGER NOT NULL)" reduce [
+        "CREATE TABLE classes(id INTEGER PRIMARY KEY, name TEXT NOT NULL, teacher_id INTEGER NOT NULL REFERENCES users(id))" reduce [
+        "CREATE TABLE enrolments(class_id INTEGER NOT NULL REFERENCES classes(id), user_id INTEGER NOT NULL REFERENCES users(id), informed INTEGER NOT NULL, PRIMARY KEY(class_id, user_id))" reduce [
+        "CREATE TABLE attempts(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), course TEXT NOT NULL, lesson TEXT NOT NULL, exercise TEXT NOT NULL, correct INTEGER NOT NULL, active_ms INTEGER NOT NULL, at INTEGER NOT NULL)" reduce [
+        "CREATE INDEX attempts_user ON attempts(user_id, exercise)" reduce [
+        "CREATE TABLE reviews(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), item TEXT NOT NULL, quality INTEGER NOT NULL, ef_milli INTEGER NOT NULL, interval_days INTEGER NOT NULL, reps INTEGER NOT NULL, due INTEGER NOT NULL, at INTEGER NOT NULL)" reduce [
+        "CREATE INDEX reviews_user ON reviews(user_id, item)" reduce [
+        "CREATE TABLE progress(user_id INTEGER NOT NULL REFERENCES users(id), course TEXT NOT NULL, lesson TEXT NOT NULL, attempts INTEGER NOT NULL, correct INTEGER NOT NULL, active_ms INTEGER NOT NULL, completed INTEGER NOT NULL, last_at INTEGER NOT NULL, PRIMARY KEY(user_id, course, lesson))"
+        none ] ] ] ] ] ] ] ] ] ]
+    ] :success :failure
+]
+
+;; ---- accounts -------------------------------------------------------------
+edu/register: func [db login display role password success failure] [
+    sec/random 16 func [rnd] [
+        salt: sec/hex rnd
+        sec/scrypt password salt edu/scrypt-n 8 1 32 func [h] [
+            hash: sec/hex h
+            sec/time func [now] [
+                edu/query db "INSERT INTO users(login, display, role, salt, hash, created) VALUES (?,?,?,?,?,?)"
+                    reduce [ 'text login 'text display 'text role 'text salt 'text hash 'int now ]
+                    func [rows n] [
+                        edu/query db "SELECT id FROM users WHERE login=?" reduce [ 'text login ]
+                            func [rows2 n2] [ success block-at edu/first rows2 0 ] :failure
+                    ] :failure
+            ] :failure
+        ] :failure
+    ] :failure
+]
+
+edu/new-session: func [db uid role success failure] [
+    sec/random 32 func [traw] [
+        token: sec/hex traw
+        sec/sha256 token func [th] [
+            sec/random 16 func [craw] [
+                csrf: sec/hex craw
+                sec/time func [now] [
+                    edu/query db "INSERT INTO sessions(token_hash, user_id, csrf, expires) VALUES (?,?,?,?)"
+                        reduce [ 'text sec/hex th 'int uid 'text csrf 'int + now edu/session-seconds ]
+                        func [rows n] [ success reduce [ token uid role csrf ] ] :failure
+                ] :failure
+            ] :failure
+        ] :failure
+    ] :failure
+]
+
+;; success gets [token uid role csrf]; a wrong login or password gets
+;; failure 'denied after the same scrypt work
+edu/login: func [db login password success failure] [
+    edu/query db "SELECT id, role, salt, hash FROM users WHERE login=?" reduce [ 'text login ]
+        func [rows n] [
+            row: edu/first rows
+            salt: either row [ block-at row 2 ] [ "00000000000000000000000000000000" ]
+            sec/scrypt password salt edu/scrypt-n 8 1 32 func [h] [
+                either row [
+                    sec/ct-eq sec/hex h block-at row 3 func [eq] [
+                        either eq [
+                            edu/new-session db block-at row 0 block-at row 1 :success :failure
+                        ] [ failure 'denied ]
+                    ] :failure
+                ] [ failure 'denied ]
+            ] :failure
+        ] :failure
+]
+
+;; success gets [uid role csrf]
+edu/session: func [db token success failure] [
+    sec/sha256 token func [th] [
+        sec/time func [now] [
+            edu/query db "SELECT s.user_id, u.role, s.csrf FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires>?"
+                reduce [ 'text sec/hex th 'int now ]
+                func [rows n] [
+                    either rows [ success edu/first rows ] [ failure 'no-session ]
+                ] :failure
+        ] :failure
+    ] :failure
+]
+
+;; ---- learning records -----------------------------------------------------
+edu/record-attempt: func [db uid course lesson exercise correct ms now success failure] [
+    sqlite/exec db "BEGIN" func [b] [
+        edu/query db "INSERT INTO attempts(user_id, course, lesson, exercise, correct, active_ms, at) VALUES (?,?,?,?,?,?,?)"
+            reduce [ 'int uid 'text course 'text lesson 'text exercise 'int correct 'int ms 'int now ]
+            func [r1 n1] [
+                edu/query db "INSERT INTO progress VALUES (?,?,?,1,?,?,0,?) ON CONFLICT(user_id, course, lesson) DO UPDATE SET attempts=attempts+1, correct=correct+excluded.correct, active_ms=active_ms+excluded.active_ms, completed=CASE WHEN attempts+1>=10 THEN 1 ELSE completed END, last_at=excluded.last_at"
+                    reduce [ 'int uid 'text course 'text lesson 'int correct 'int ms 'int now ]
+                    func [r2 n2] [
+                        sqlite/exec db "COMMIT" func [c] [ success none ] :failure
+                    ] :failure
+            ] :failure
+    ] :failure
+]
+
+edu/record-review: func [db uid item quality ef interval reps due now success failure] [
+    edu/query db "INSERT INTO reviews(user_id, item, quality, ef_milli, interval_days, reps, due, at) VALUES (?,?,?,?,?,?,?,?)"
+        reduce [ 'int uid 'text item 'int quality 'int ef 'int interval 'int reps 'int due 'int now ]
+        func [r n] [ success none ] :failure
+]
+
+;; ---- teacher queries --------------------------------------------------------
+edu/row-object: func [keys row] [
+    acc: none
+    i: - block-len keys 1
+    loop/while [ >= i 0 ] [
+        acc: reduce [ reduce [ block-at keys i block-at row i ] acc ]
+        i: - i 1
+    ]
+    json/object acc
+]
+;; rows arrive last-first; consing them back gives the query's order.  A
+;; loop/while walk keeps the return stack constant whatever the row count.
+edu/rows-array: func [keys rows acc] [
+    loop/while [ rows ] [
+        acc: reduce [ edu/row-object keys block-at rows 0 acc ]
+        rows: block-at rows 1
+    ]
+    json/array acc
+]
+
+edu/summary-keys: reduce [ "id" "name" "attempts" "correct" "active_ms" "last_at" "lessons_done" ]
+edu/class-summary: func [db teacher class success failure] [
+    edu/query db "SELECT u.id, u.display, COUNT(a.id), COALESCE(SUM(a.correct),0), COALESCE(SUM(a.active_ms),0), COALESCE(MAX(a.at),0), (SELECT COUNT(*) FROM progress p WHERE p.user_id=u.id AND p.completed=1) FROM classes c JOIN enrolments e ON e.class_id=c.id JOIN users u ON u.id=e.user_id LEFT JOIN attempts a ON a.user_id=u.id WHERE c.id=? AND c.teacher_id=? GROUP BY u.id ORDER BY u.display DESC"
+        reduce [ 'int class 'int teacher ]
+        func [rows n] [
+            either rows [
+                success json/encode edu/rows-array edu/summary-keys rows none
+            ] [ failure 'not-found ]
+        ] :failure
+]
+
+edu/lesson-keys: reduce [ "lesson" "attempts" "correct" "active_ms" "completed" ]
+edu/hard-keys: reduce [ "exercise" "attempts" "correct" ]
+edu/student-detail: func [db teacher student success failure] [
+    edu/query db "SELECT 1 FROM classes c JOIN enrolments e ON e.class_id=c.id WHERE c.teacher_id=? AND e.user_id=?"
+        reduce [ 'int teacher 'int student ]
+        func [ok n] [
+            either ok [
+                edu/query db "SELECT lesson, attempts, correct, active_ms, completed FROM progress WHERE user_id=? ORDER BY lesson DESC"
+                    reduce [ 'int student ]
+                    func [lessons n1] [
+                        edu/query db "SELECT exercise, COUNT(*), SUM(correct) FROM attempts WHERE user_id=? GROUP BY exercise HAVING COUNT(*)>=2 ORDER BY 1.0*SUM(correct)/COUNT(*) DESC, exercise DESC LIMIT 10"
+                            reduce [ 'int student ]
+                            func [hard n2] [
+                                success json/encode json/object reduce [
+                                    reduce [ "lessons" edu/rows-array edu/lesson-keys lessons none ]
+                                    reduce [ reduce [ "difficult" edu/rows-array edu/hard-keys hard none ] none ]
+                                ]
+                            ] :failure
+                    ] :failure
+            ] [ failure 'not-found ]
+        ] :failure
+]
+]

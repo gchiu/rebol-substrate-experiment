@@ -1,0 +1,90 @@
+--- a/glon.c
++++ b/glon.c
+@@ -230,6 +230,23 @@
+ }
+ #endif
+ 
++
++cell asm_here(void);
++/* ACCT-R4 measurement only (scratch copy, never committed) */
++static long r4_loader_peak;
++static long r4_rp_min = 1L<<40;
++static void r4_peak(void) { if ((long)r0_s1_rp_min() < r4_rp_min) r4_rp_min = (long)r0_s1_rp_min(); long u = (long)(M[GC_LOADER_HP] - R0S1_LOAD_BASE); if (u > r4_loader_peak) r4_loader_peak = u; }
++static void r4_report(void) {
++    if (!getenv("R4_REPORT")) return;
++    r4_peak();
++    cell g, gcap, s, scap; r0_s1_global_usage(&g, &gcap); r0_s1_site_usage(&s, &scap);
++    long syms = 0; for (cell id = 0; id < (cell)R0S1_SYM_CAP; id++) if (r0_s1_sym_name(id)) syms++;
++    fprintf(stderr, "R4 code_runtime=%ld code_here=%ld code_limit=%ld loader_used=%ld loader_peak=%ld loader_cap=%ld globals=%ld/%ld symbols=%ld/%ld sites=%ld/%ld rp_min_any=%ld rs_init=%ld ds_init=%ld heap_high=%ld gc_count=%ld live_cells=%ld\n",
++        (long)r0_s1_code_size(), (long)asm_here(), (long)R0S1_CODE_LIMIT, (long)(M[GC_LOADER_HP] - R0S1_LOAD_BASE), r4_loader_peak,
++        (long)(R0S1_HEAP_LIMIT - R0S1_LOAD_BASE), (long)g, (long)gcap, syms, (long)R0S1_SYM_CAP, (long)s, (long)scap,
++        r4_rp_min, (long)R0S1_RS_INIT, (long)R0S1_DS_INIT, r0_s1_heap_high(), r0_s1_gc_count(), r0_s1_gc_live_cells());
++}
++
+ /* ---- outcome reporting --------------------------------------------------- */
+ 
+ static void report_outcome(const r0_s1_outcome *out, const char *path) {
+@@ -515,11 +532,11 @@
+     cell prog = r0_s1_parse(src, &perr);
+     if (perr) {
+         r0_s1_session_parse_error(oc);
+-        M[GC_LOADER_HP] = save_lhp;
++        { r4_peak(); M[GC_LOADER_HP] = save_lhp; }
+         return -1;
+     }
+     int r = r0_s1_session_run_block(prog, oc);
+-    M[GC_LOADER_HP] = save_lhp;
++    { r4_peak(); M[GC_LOADER_HP] = save_lhp; }
+     return r;
+ }
+ 
+@@ -885,9 +902,9 @@
+     cell save_lhp = M[GC_LOADER_HP];
+     int perr = 0;
+     cell prog = r0_s1_parse(src, &perr);
+-    if (perr) { r0_s1_session_parse_error(oc); M[GC_LOADER_HP] = save_lhp; return -1; }
++    if (perr) { r0_s1_session_parse_error(oc); { r4_peak(); M[GC_LOADER_HP] = save_lhp; } return -1; }
+     int r = r0_s1_session_run_block(prog, oc);
+-    M[GC_LOADER_HP] = save_lhp;
++    { r4_peak(); M[GC_LOADER_HP] = save_lhp; }
+     return r;
+ }
+ 
+@@ -1128,11 +1145,11 @@
+     cell prog = r0_s1_parse(src, &perr);
+     if (perr) {
+         r0_s1_session_parse_error(oc);
+-        M[GC_LOADER_HP] = save_lhp;
++        { r4_peak(); M[GC_LOADER_HP] = save_lhp; }
+         return -1;
+     }
+     int r = r0_s1_session_run_block(prog, oc);
+-    M[GC_LOADER_HP] = save_lhp;
++    { r4_peak(); M[GC_LOADER_HP] = save_lhp; }
+     return r;
+ }
+ #endif
+@@ -1149,7 +1166,7 @@
+         return -1;
+     }
+     r0_s1_outcome oc;
+-    (void)r0_s1_session_run_block(prog, &oc);
++    (void)r0_s1_session_run_block(prog, &oc); r4_peak();
+     r0_s1_hv_end(h);
+     if (oc.status != R0S1_OUT_OK) {
+         report_outcome(&oc, what);
+@@ -1903,6 +1920,7 @@
+         else r0_s1_session_run_block(prog, &oc);
+ 
+         report_outcome(&oc, argv[i]);
++        r4_peak();
+         if (oc.status != R0S1_OUT_OK) { rc = 1; break; }
+ 
+ #ifdef GLON_MODULE_FILE
+@@ -2020,5 +2038,6 @@
+     }
+ #endif
+ 
++    r4_report();
+     return rc;
+ }

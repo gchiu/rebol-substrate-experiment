@@ -1,0 +1,134 @@
+;; ACCT-R4 workload: r4/n students register, are enrolled (informed), log in,
+;; check their session, record r4/attempts attempts and r4/reviews SM-2
+;; reviews; then the teacher logs in, reads the class summary and every
+;; student's detail, and a second teacher is refused a student's detail.
+[
+r4/mod: func [a b] [ - a * / a b b ]
+r4/t0: 1767225600
+r4/fail: func [e] [ edu/fail e ]
+
+r4/attempts-loop: func [uid j success] [
+    either > j r4/attempts [ success none ] [
+        lesson: s/+ "yue.l" s/from-int + 1 / - j 1 10
+        ex: s/+ lesson s/+ ".e" s/from-int r4/mod j 10
+        correct: either = 0 r4/mod + * uid 7 * j 3 4 [ 0 ] [ 1 ]
+        ms: + 4000 r4/mod * uid j 9000
+        edu/record-attempt r4/db uid "yue-canto-1" lesson ex correct ms + r4/t0 * j 60
+            func [x] [ r4/attempts-loop uid + j 1 :success ] :r4/fail
+    ]
+]
+r4/reviews-loop: func [uid j success] [
+    either > j r4/reviews [ success none ] [
+        item: s/+ "yue.v" s/from-int j
+        edu/record-review r4/db uid item + 2 r4/mod * uid j 4 2500 + 1 r4/mod j 6 + 1 r4/mod j 3 + r4/t0 86400 + r4/t0 * j 30
+            func [x] [ r4/reviews-loop uid + j 1 :success ] :r4/fail
+    ]
+]
+
+r4/student: func [i] [
+    either > i r4/n [ r4/teacher-phase ] [
+        login: s/+ "student" s/from-int i
+        pw: s/+ "pw-" s/from-int * i 7919
+        edu/register r4/db login s/+ "Student " s/from-int i "student" pw func [uid] [
+            s/print "M reg"
+            edu/query r4/db "INSERT INTO enrolments(class_id, user_id, informed) VALUES (?,?,1)" reduce [ 'int r4/class 'int uid ] func [r n] [
+                edu/login r4/db login pw func [sess] [
+                    s/print "M login"
+                    edu/session r4/db block-at sess 0 func [who] [
+                        either = block-at who 0 uid [ r4/sessions-ok: + r4/sessions-ok 1 ] [ none ]
+                        r4/attempts-loop uid 1 func [a] [
+                            s/print "M attempts"
+                            r4/reviews-loop uid 1 func [b] [ s/print "M reviews" r4/student + i 1 ]
+                        ]
+                    ] :r4/fail
+                ] :r4/fail
+            ] :r4/fail
+        ] :r4/fail
+    ]
+]
+
+r4/detail-loop: func [sid last] [
+    either > sid last [ r4/denied-check ] [
+        edu/student-detail r4/db r4/teacher sid func [txt] [
+            r4/detail-bytes: + r4/detail-bytes s/length txt
+            r4/details: + r4/details 1
+            s/print "M detail"
+            r4/detail-loop + sid 1 last
+        ] :r4/fail
+    ]
+]
+
+r4/denied-check: func [] [
+    edu/student-detail r4/db r4/teacher2 r4/first-student func [txt] [
+        s/print "R4_AUTHZ_LEAK"
+        r4/finish
+    ] func [e] [
+        either = e 'not-found [ s/print "R4_AUTHZ_OK" ] [ s/print "R4_AUTHZ_BAD" ]
+        r4/finish
+    ]
+]
+
+r4/finish: func [] [
+    s/print s/+ "R4_SESSIONS " s/from-int r4/sessions-ok
+    s/print s/+ "R4_SUMMARY_BYTES " s/from-int r4/summary-bytes
+    s/print s/+ "R4_DETAILS " s/from-int r4/details
+    s/print s/+ "R4_DETAIL_BYTES " s/from-int r4/detail-bytes
+    s/print s/+ "R4_ERRORS " s/from-int edu/errors
+    s/print "R4_DONE"
+]
+
+r4/teacher-phase: func [] [
+    s/print "M teacher-start"
+    edu/login r4/db "teacher1" "teacher-pass-1" func [sess] [
+        s/print "M teacher-login"
+        edu/session r4/db block-at sess 0 func [who] [
+            edu/class-summary r4/db block-at who 0 r4/class func [txt] [
+                s/print "M summary"
+                r4/summary-bytes: s/length txt
+                either r4/show [ s/print txt ] [ none ]
+                r4/detail-loop r4/first-student + r4/first-student - r4/n 1
+            ] :r4/fail
+        ] :r4/fail
+    ] :r4/fail
+]
+
+r4/db: none
+r4/teacher: 0
+r4/teacher2: 0
+r4/class: 0
+r4/first-student: 0
+r4/sessions-ok: 0
+r4/summary-bytes: 0
+r4/details: 0
+r4/detail-bytes: 0
+
+either r4/seeded [
+    sqlite/open r4/path func [d] [
+        r4/db: d
+        r4/teacher: 1
+        r4/teacher2: 2
+        r4/class: 1
+        r4/first-student: 3
+        r4/teacher-phase
+    ] :r4/fail
+] [
+sqlite/open r4/path func [d] [
+    r4/db: d
+    edu/schema d func [x] [
+        edu/register d "teacher1" "Teacher One" "teacher" "teacher-pass-1" func [tid] [
+            r4/teacher: tid
+            edu/register d "teacher2" "Teacher Two" "teacher" "teacher-pass-2" func [t2] [
+                r4/teacher2: t2
+                r4/first-student: + t2 1
+                edu/query d "INSERT INTO classes(name, teacher_id) VALUES (?,?)" reduce [ 'text "Cantonese 1" 'int tid ] func [r n] [
+                    edu/query d "SELECT id FROM classes WHERE teacher_id=?" reduce [ 'int tid ] func [rows m] [
+                        r4/class: block-at edu/first rows 0
+                        r4/student 1
+                    ] :r4/fail
+                ] :r4/fail
+            ] :r4/fail
+        ] :r4/fail
+    ] :r4/fail
+] :r4/fail
+]
+]
