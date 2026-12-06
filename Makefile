@@ -816,6 +816,16 @@ https-stall-test:
 # deferred sec/SQLite responses, callback errors, 32 headers, 64 KiB bodies,
 # queue timeout and shutdown (tests/https-bridge/).  Leaves the minimal
 # MODULES=http binary as ./glon.
+# ACCT-R R3: --http-root static files (tests/https-static/), then the stall
+# suite's static-files-under-load check in both modes.
+.PHONY: https-static-test
+https-static-test:
+	$(MAKE) --no-print-directory glon MODULES=http
+	tests/https-g1/make-cert.sh
+	python3 tests/https-static/static_test.py --glon ./glon
+	python3 tests/https-stall/stall_test.py --glon ./glon --static tests/https-static
+	python3 tests/https-stall/stall_test.py --glon ./glon --static tests/https-static --bridge
+
 .PHONY: https-bridge-test
 https-bridge-test:
 	$(MAKE) --no-print-directory glon MODULES=http

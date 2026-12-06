@@ -208,7 +208,10 @@ capability is not required). Values of 512 bytes or more need
 unless the server runs with `--http-bridge` (ACCT-R R2): the main thread then
 runs each request and drains sec/SQLite/file work before taking its response,
 so a callback can call `http/respond`; a callback's uncaught `SIN!` fails only
-its request. `make config-acct-r1-test`, `make https-bridge-test`.
+its request. `--http-root DIR` (ACCT-R R3) serves GET/HEAD for regular files
+under DIR without entering Glon (symlinks confined to DIR, no dot files, no
+listing; anything else, including `/api/...`, reaches the handler).
+`make config-acct-r1-test`, `make https-bridge-test`, `make https-static-test`.
 
 ## HTTPS vocabulary (built-in with MODULES=http)
 

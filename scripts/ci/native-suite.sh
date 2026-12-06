@@ -86,10 +86,13 @@ https_posix() {
 }
 
 # GL-OPS-1: several I/O workers; silent connections must not stall others
+# ACCT-R R2/R3: the same with --http-bridge, and --http-root static files
 https_stall() {
     make glon MODULES=http || return 1
     bash tests/https-g1/make-cert.sh || return 1
-    python3 tests/https-stall/stall_test.py --glon "$(glon_bin)"
+    python3 tests/https-stall/stall_test.py --glon "$(glon_bin)" || return 1
+    python3 tests/https-stall/stall_test.py --glon "$(glon_bin)" --bridge || return 1
+    python3 tests/https-static/static_test.py --glon "$(glon_bin)"
 }
 
 # GPK-1 R3.3: native host bridge vs source bridge (glon.exe on Windows)

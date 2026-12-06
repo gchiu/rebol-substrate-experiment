@@ -73,6 +73,7 @@
 /* The longest request string the source-form bridge can pass: a literal block
  * of more values is refused by the parser. */
 #define GLON_HTTP_SOURCE_STRING_MAX 511u
+#define GLON_HTTP_ROOT_CAP   1024u  /* resolved --http-root path */
 #define GLON_HTTP_TYPE_CAP   128u
 #define GLON_HTTP_URI_CAP    2048u
 #define GLON_HTTP_QUERY_CAP  2048u
@@ -99,6 +100,7 @@ typedef struct {
     int host_bridge_native;        /* GPK-1 R3: 1 = build the http/dispatch program
                                     * natively (R0S1_HOST_VALUES); 0 = source (default) */
     int bridge;                    /* ACCT-R R2: --http-bridge (see above) */
+    const char *root;              /* ACCT-R R3: --http-root DIR; NULL = no static files */
     /* --http-bridge: drains sec/SQLite work before the response is taken;
      * returns 1 if it ran a callback, 0 if none was queued, -1 on failure.
      * The pump passed to glon_http_run then drains file work only. */

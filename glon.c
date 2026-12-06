@@ -353,7 +353,7 @@ static void module_usage(void) {
         " [--http-cert FILE] [--http-bind ADDR] [--http-max-requests N]\n"
         "            [--http-timeout-ms N] [--http-max-request-size N]\n"
         "            [--http-max-body N] [--http-keep-alive] [--http-threads N] [--http-report]\n"
-        "            [--http-stop-event NAME] [--http-bridge]");
+        "            [--http-stop-event NAME] [--http-bridge] [--http-root DIR]");
 #endif
 #ifdef GLON_MODULE_NET
     fprintf(stderr,
@@ -438,6 +438,9 @@ static int parse_module_options(int argc, char **argv, int *first_file,
             o->http.keep_alive = 1;
         } else if (!strcmp(a, "--http-bridge")) {
             o->http.bridge = 1;
+        } else if (!strcmp(a, "--http-root")) {
+            if (++i >= argc) return -1;
+            o->http.root = argv[i];
         } else if (!strcmp(a, "--http-threads")) {
             unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) ||
                            v == 0 || v > GLON_HTTP_THREADS_MAX) return -1;

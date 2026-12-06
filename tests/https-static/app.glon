@@ -1,0 +1,15 @@
+;; ACCT-R R3 --http-root test app: every request that reaches Glon answers
+;; "glon|<method>|<path>", so the test can tell CivetWeb's static files from
+;; the Glon handler.  /stop responds, then http/stop.
+[
+  handler: func [request] [
+    either str-eq http/path request "/stop" [
+      http/respond request 200 "text/plain; charset=utf-8" "stopping"
+      http/stop
+    ] [
+      http/respond request 200 "text/plain; charset=utf-8"
+        reduce [ "glon|" http/method request "|" http/path request ]
+    ]
+  ]
+  http/listen 8443 :handler
+]

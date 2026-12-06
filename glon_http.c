@@ -20,9 +20,11 @@
 #ifdef _WIN32
 #include "glon_win_compat.h"
 #else
+#include <limits.h>
 #include <pthread.h>
 #include <signal.h>
 #include <strings.h>
+#include <sys/stat.h>
 #include <unistd.h>
 #endif
 #include <stddef.h>
@@ -78,6 +80,7 @@ typedef struct {
     unsigned long write_failures;
     unsigned long rejected;
     pthread_cond_t cond;              /* --http-bridge: slot state changed */
+    char root[GLON_HTTP_ROOT_CAP];    /* --http-root, resolved; "" = off */
     http_bridge_slot slot[GLON_HTTP_THREADS_MAX];
 } http_state;
 
@@ -771,6 +774,119 @@ static int http_bridge_request(struct mg_connection *conn, const char *method,
     return reply_status;
 }
 
+/* ---- --http-root static files (ACCT-R R3) -------------------------------- */
+/* From the production L4A patch: a GET or HEAD for an existing file under the
+ * root is served by CivetWeb without entering Glon; anything else (other
+ * methods, missing files, API routes) goes to the Glon handler as before.
+ * Hardened: off unless --http-root is given; regular files only; no
+ * directory listing; no "." / ".." / dot-file components; the resolved path
+ * (symlinks followed) must stay under the resolved root.  A directory with
+ * an index.html is redirected to its slash form and serves that file. */
+
+/* Resolve `in` to a canonical absolute path (symlinks followed); 0 on
+ * success.  *is_dir / *is_reg describe what it names. */
+static int http_resolve(const char *in, char *out, size_t cap,
+                        int *is_dir, int *is_reg) {
+#ifdef _WIN32
+    HANDLE h = CreateFileA(in, 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                           NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+    if (h == INVALID_HANDLE_VALUE) return -1;
+    char buf[MAX_PATH * 2];
+    DWORD n = GetFinalPathNameByHandleA(h, buf, (DWORD)sizeof buf,
+                                        FILE_NAME_NORMALIZED | VOLUME_NAME_DOS);
+    BY_HANDLE_FILE_INFORMATION fi;
+    int got = GetFileInformationByHandle(h, &fi) != 0;
+    DWORD type = GetFileType(h);
+    CloseHandle(h);
+    if (n == 0 || n >= sizeof buf || !got) return -1;
+    const char *b = buf;
+    if (!strncmp(b, "\\\\?\\UNC\\", 8)) return -1;   /* no network roots */
+    if (!strncmp(b, "\\\\?\\", 4)) b += 4;
+    if (strlen(b) >= cap) return -1;
+    strcpy(out, b);
+    *is_dir = (fi.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+    *is_reg = !*is_dir && type == FILE_TYPE_DISK;
+    return 0;
+#else
+    char buf[PATH_MAX];
+    struct stat st;
+    if (!realpath(in, buf) || strlen(buf) >= cap || stat(buf, &st) != 0) return -1;
+    strcpy(out, buf);
+    *is_dir = S_ISDIR(st.st_mode) != 0;
+    *is_reg = S_ISREG(st.st_mode) != 0;
+    return 0;
+#endif
+}
+
+#ifdef _WIN32
+#define HTTP_SEP '\\'
+#define http_prefix_eq _strnicmp
+#else
+#define HTTP_SEP '/'
+#define http_prefix_eq strncmp
+#endif
+
+/* Is the canonical `p` strictly inside the resolved root? */
+static int http_under_root(const char *p) {
+    size_t n = strlen(http.root);
+    if (n == 0 || http_prefix_eq(p, http.root, n) != 0) return 0;
+    if (http.root[n - 1] == HTTP_SEP) return p[n] != 0;    /* a drive or / root */
+    return p[n] == HTTP_SEP && p[n + 1] != 0;
+}
+
+/* `path` names no hidden or parent component and nothing the file system
+ * could read as something else. */
+static int http_static_name_ok(const char *path) {
+    if (path[0] != '/') return 0;
+    for (const char *c = path; *c; c++) {
+        unsigned char u = (unsigned char)*c;
+        if (u < 0x20 || u == 0x7f || u == '\\' || u == ':') return 0;
+        if (u == '/' && (c[1] == '.' || c[1] == '/')) return 0;
+    }
+    return 1;
+}
+
+/* Serve `path` from --http-root if it names a regular file (or a directory
+ * with index.html).  Returns the status sent, or 0 to pass to Glon. */
+static int http_try_static(struct mg_connection *conn, const char *method,
+                           const char *path, const char *query) {
+    if (!http.root[0]) return 0;
+    if (strcmp(method, "GET") != 0 && strcmp(method, "HEAD") != 0) return 0;
+    if (!http_static_name_ok(path)) return 0;
+    size_t pl = strlen(path);
+    int slash = path[pl - 1] == '/';
+    char cand[GLON_HTTP_ROOT_CAP + GLON_HTTP_URI_CAP + 16];
+    char real[GLON_HTTP_ROOT_CAP + GLON_HTTP_URI_CAP + 16];
+    int is_dir = 0, is_reg = 0;
+    int n = snprintf(cand, sizeof cand, "%s%s%s", http.root, path, slash ? "index.html" : "");
+    if (n < 0 || (size_t)n >= sizeof cand) return 0;
+    if (http_resolve(cand, real, sizeof real, &is_dir, &is_reg) != 0 ||
+        !http_under_root(real))
+        return 0;
+    if (is_reg) {
+        mg_send_file(conn, real);
+        return 200;
+    }
+    if (!is_dir || slash) return 0;
+    /* a directory without the slash: redirect when it has an index */
+    char idx[sizeof cand + 16], ireal[sizeof real];
+    int dd = 0, ir = 0;
+    n = snprintf(idx, sizeof idx, "%s/index.html", cand);
+    if (n < 0 || (size_t)n >= sizeof idx ||
+        http_resolve(idx, ireal, sizeof ireal, &dd, &ir) != 0 ||
+        !ir || !http_under_root(ireal))
+        return 0;
+    char loc[GLON_HTTP_URI_CAP + GLON_HTTP_QUERY_CAP + 4];
+    n = snprintf(loc, sizeof loc, "%s/%s%s", path, query[0] ? "?" : "", query);
+    if (n < 0 || (size_t)n >= sizeof loc) return 0;
+    for (const char *c = loc; *c; c++)          /* no header injection */
+        if ((unsigned char)*c < 0x20) return 0;
+    mg_printf(conn, "HTTP/1.1 301 Moved Permanently\r\n"
+                    "Location: %s\r\nContent-Length: 0\r\n"
+                    "Connection: close\r\n\r\n", loc);
+    return 301;
+}
+
 static int http_begin_request(struct mg_connection *conn) {
     const struct mg_request_info *ri = mg_get_request_info(conn);
     if (!ri) return 0;
@@ -788,6 +904,8 @@ static int http_begin_request(struct mg_connection *conn) {
         return http_send_text(conn, 414, "text/plain; charset=utf-8",
                               "URI or query too long") == 0 ? 414 : 500;
     }
+    int st = http_try_static(conn, method, path, query);
+    if (st) return st;
     /* The source-form bridge writes each string as a literal of at most
      * GLON_HTTP_SOURCE_STRING_MAX values; a longer one would fail dispatch
      * (and stop the server), so it is refused here. */
@@ -952,6 +1070,14 @@ int glon_http_run(const glon_http_config *cfg, int report,
     }
 
     memset(&http, 0, sizeof http);
+    if (cfg->root) {                    /* --http-root: an existing directory */
+        int is_dir = 0, is_reg = 0;
+        if (http_resolve(cfg->root, http.root, sizeof http.root, &is_dir, &is_reg) != 0 ||
+            !is_dir) {
+            snprintf(err, errcap, "--http-root %s is not an accessible directory", cfg->root);
+            return -1;
+        }
+    }
     http.cfg = *cfg;
     http.pump = pump;
     http.pump_user = pump_user;
@@ -995,6 +1121,14 @@ int glon_http_run(const glon_http_config *cfg, int report,
         "ssl_certificate", cfg->cert,
         "document_root", ".",
         "decode_url", "yes",
+        /* --http-root: never list a directory; types CivetWeb lacks or
+         * gives a legacy name (checked before its built-in table) */
+        "enable_directory_listing", "no",
+        "extra_mime_types",
+        ".wasm=application/wasm,.mjs=text/javascript,.woff=font/woff,"
+        ".woff2=font/woff2,.ttf=font/ttf,.otf=font/otf,.opus=audio/ogg,"
+        ".m4a=audio/mp4,.aac=audio/aac,.wav=audio/wav,.webp=image/webp,"
+        ".avif=image/avif,.vtt=text/vtt,.webmanifest=application/manifest+json",
         NULL
     };
 

@@ -1000,7 +1000,25 @@ the timeout). With the bridge, a sec/SQLite callback's uncaught `SIN!` is
 reported and fails only its request (the reply bookkeeping is already done);
 a resource error or halt still stops the server. `http/current` now stays set
 until `http/take-response` in both modes. Tests: `make https-bridge-test`
-(the stall suite in both modes, `tests/https-bridge/`). A handler `SIN!` is caught by `judge` in
+(the stall suite in both modes, `tests/https-bridge/`).
+
+**[DECISION] ACCT-R R3 `--http-root DIR` (2026-12-07) [IMPLEMENTED, LOCAL].**
+The production L4A behaviour (`glon-languages/bench/glon-l4a-static.patch`),
+hardened. Off unless given; the root must be an existing directory. In the
+worker, before Glon and in both modes, a GET or HEAD whose decoded path names
+a regular file under the root is sent by CivetWeb (`mg_send_file`: type,
+HEAD, Range); `dir` redirects (301, query kept) to `dir/` and `dir/` serves
+`dir/index.html`. Everything else (other methods, missing files, directories
+without an index, `/api/...`) reaches the Glon handler exactly as without the
+option: there is no application-specific path list, so a file in the root
+would shadow a route of the same name. Refused for static serving: any
+`.`/`..`/dot-file component, `//`, backslashes, colons and control
+characters; the path is resolved with symlinks followed (`realpath`; Windows
+`GetFinalPathNameByHandle`) and must stay under the resolved root. Directory
+listing is off. `extra_mime_types` adds or modernises `.wasm`, `.mjs`, fonts,
+`.opus`/`.m4a`/`.aac`/`.wav`, `.webp`/`.avif`, `.vtt`, `.webmanifest`.
+CivetWeb is built with `NO_CACHING`, so static files are sent `no-store` with
+no 304, as in production. `make https-static-test`. A handler `SIN!` is caught by `judge` in
 `http/dispatch` and becomes a 500; a machine fail-stop is not judgeable and
 stops the listener rather than continuing with a possibly inconsistent runtime.
 
