@@ -350,7 +350,7 @@ static void module_usage(void) {
 #endif
 #ifdef GLON_MODULE_HTTP
     fprintf(stderr,
-        " [--http-cert FILE] [--http-bind ADDR] [--http-max-requests N]\n"
+        " [--http-cert FILE] [--http-bind ADDR] [--http-root DIR] [--http-max-requests N]\n"
         "            [--http-timeout-ms N] [--http-max-request-size N]\n"
         "            [--http-max-body N] [--http-keep-alive] [--http-threads N] [--http-report]\n"
         "            [--http-stop-event NAME]");
@@ -422,6 +422,9 @@ static int parse_module_options(int argc, char **argv, int *first_file,
         } else if (!strcmp(a, "--http-bind")) {
             if (++i >= argc || !argv[i][0]) return -1;
             o->http.bind = argv[i];
+        } else if (!strcmp(a, "--http-root")) {
+            if (++i >= argc || !argv[i][0]) return -1;
+            o->http.root = argv[i];
         } else if (!strcmp(a, "--http-max-requests")) {
             if (++i >= argc || parse_uint_opt(argv[i], &o->http.max_requests)) return -1;
         } else if (!strcmp(a, "--http-timeout-ms")) {

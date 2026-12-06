@@ -30,3 +30,5 @@ COMBO=wasm-kaka:constrained-notask::wasm-validation.sh (GPK-1; CI WASM validatio
 LIBS=native-cli:server-https:file,http,task,loop:json web:verify-base, tag glon-worlds-dev-base-1 (the worlds-base sample)
 LIBS=native-cli:constrained::strings-ext case block list strings-text numbers block-parse:make config-stdlib-test std-64k, make lib1-test (GPK-2 L3)
 LIBS=native-cli:general:file,loop:case block list strings-text numbers block-parse json file-atomic:make config-stdlib-test std-general, config-general-test (GPK-2 P1, run 47236723164)
+COMBO=native-cli:vps-32m:http,loop,sec,sqlite:make acct-r4-test (ACCT-R4, local acceptance, 30 students)
+LIBS=native-cli:vps-32m:http,loop,sec,sqlite:web:make acct-r4-test (ACCT-R4, local acceptance, 30 students)

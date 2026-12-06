@@ -1352,6 +1352,15 @@ config-acct-r1-test:
 	sh tests/config/acct_r1_test.sh
 .PHONY: config-acct-r1-test
 
+# ACCT-R4: the minimal student account/progress service on the VPS profile.
+# Builds one serial binary, then runs the local HTTPS acceptance test (30
+# students, cross-device restore, stale-save refusal, teacher view, backup and
+# peak-RSS check).  SQLITE_CFLAGS/SQLITE_LIBS may point at a non-system SQLite.
+acct-r4-test:
+	$(MAKE) --no-print-directory glon MODULES=http,sec,sqlite,loop MEM_PROFILE=vps-32m
+	python3 tests/acct-r4/acceptance.py --glon ./glon --max-rss-mib 100
+.PHONY: acct-r4-test
+
 sqlite-acceptance-test: sqlite-test
 	$(MAKE) --no-print-directory glon MODULES=sqlite,loop MEM_PROFILE=server-https
 	python3 tests/sqlite-g3d/acceptance.py --glon ./glon

@@ -1,0 +1,8 @@
+VPS application profile: 32 MiB managed heap, 7,168-cell return stack, 2,000,000-cell loader.
+
+For the Glon Languages accounts/progress service on a 2 GB VPS.  It keeps the
+server build's code limit (17,408 cells) so the main return stack stays at
+7,168 cells, and spends memory on a 32 MiB managed heap, a 131,072-entry GC
+worklist, a 2,000,000-cell loader, 2,048 globals, 4,096 symbols and 4,096
+function sites.  Measured peak RSS for 30 students with login, SQLite progress,
+teacher queries, backup and 10 simultaneous students was under 100 MiB.

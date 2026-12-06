@@ -37,7 +37,19 @@
  * server lock whatever the worker count. */
 #define GLON_HTTP_THREADS_DEFAULT 32u
 #define GLON_HTTP_THREADS_MAX     64u
-#define GLON_HTTP_REQUEST_BODY_HARD    4096u /* managed heap is only 7,232 cells */
+/* The 64K map's managed heap is only 7,232 cells, so its body buffer stays
+ * small.  A configured profile with a substantially larger managed heap can
+ * accept a request body up to the SQLite value ceiling (ACCT-R4 stores one
+ * lesson's spaced-repetition JSON per request).  The caller must still set
+ * --http-max-body deliberately; the default remains 2,048 bytes. */
+#ifndef GLON_HTTP_REQUEST_BODY_HARD
+# if defined(R0S1_HEAP_LIMIT) && defined(R0S1_HEAP_BASE) && \
+     (R0S1_HEAP_LIMIT - R0S1_HEAP_BASE) >= 100000L
+#  define GLON_HTTP_REQUEST_BODY_HARD 65536u
+# else
+#  define GLON_HTTP_REQUEST_BODY_HARD 4096u
+# endif
+#endif
 #define GLON_HTTP_TYPE_CAP   128u
 #define GLON_HTTP_URI_CAP    2048u
 #define GLON_HTTP_QUERY_CAP  2048u
@@ -49,11 +61,12 @@
 
 typedef struct {
     const char *bind;              /* listening address; default 127.0.0.1 */
+    const char *root;              /* static document root; default "." */
     const char *cert;              /* combined PEM certificate + private key */
     unsigned max_requests;         /* 0 = run until signal / http/stop */
     unsigned request_timeout_ms;   /* per-connection idle timeout */
     unsigned max_request_size;     /* CivetWeb header/request bound */
-    unsigned max_body;             /* request body cap; 1..4096, default 2048 */
+    unsigned max_body;             /* request body cap; 1..GLON_HTTP_REQUEST_BODY_HARD, default 2048 */
     int keep_alive;                /* 0 = close after each response */
     unsigned threads;              /* CivetWeb I/O workers, 1..GLON_HTTP_THREADS_MAX;
                                     * Glon evaluation is serialised regardless */

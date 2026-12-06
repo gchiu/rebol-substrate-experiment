@@ -204,8 +204,12 @@ authentication policy). `MODULES=sqlite,loop` links the system libsqlite3:
 `--io-root` and need `--allow-file-read --allow-file-write` (the file
 capability is not required). Values of 512 bytes or more need
 `--host-bridge native`. Each library loads only when a source names `sec/` or
-`sqlite/`. In an `http` handler a reply still arrives after the response is
-taken; waiting for it is ACCT-R R2. `make config-acct-r1-test`.
+`sqlite/`. ACCT-R R2 is implemented: an HTTP handler may queue sec/sqlite/file
+work and return without a response; the host pumps the queues and a callback
+may respond while the request is still current. `make config-acct-r1-test`;
+the minimal student account/progress service is under
+`apps/glon-languages-accounts/` and is tested by `make acct-r4-test` on the
+`vps-32m` profile.
 
 ## HTTPS vocabulary (built-in with MODULES=http)
 

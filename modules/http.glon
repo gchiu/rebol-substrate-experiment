@@ -155,6 +155,11 @@ http/stopped?: func [] [
 
 ;; Called by the host for one completed request.  Handler errors become a 500
 ;; response; the host never loses track of the request id.
+;;
+;; ACCT-R R2: the active request stays visible after the handler returns.  A
+;; handler may queue a sec/sqlite/file request and return without responding;
+;; the host pumps those queues and their callbacks may call http/respond while
+;; http/current is still this request.  take-response clears both slots.
 http/dispatch: func [id method path query body headers] [
     http/current: reduce [ id method path query body headers ]
     http/response: none
@@ -164,19 +169,28 @@ http/dispatch: func [id method path query body headers] [
             http/response: reduce [ id 500 "text/plain; charset=utf-8" none "internal error" ]
         ]
     ] [
-        either http/response [ none ] [
-            http/response: reduce [ id 500 "text/plain; charset=utf-8" none "no response" ]
-        ]
+        ;; ACCT-R R2: a normal return without a response is not an error yet.
+        ;; The handler may have queued a sec/sqlite/file request; the host
+        ;; pumps it and the callback responds.  If no response appears after
+        ;; the pump, the host itself reports the 500.
+        none
     ]
-    http/current: none
     none
 ]
 
-;; Consumed by the host immediately after dispatch.  Clearing the stored
-;; response here drops the last Glon reference; the collector reclaims it.
+;; ACCT-R R2: the host asks whether a response exists before deciding to pump
+;; asynchronous service queues.  It does not consume or clear anything.
+http/response-ready: func [] [
+    either http/response [ 1 ] [ 0 ]
+]
+
+;; Consumed by the host after dispatch and any pre-response pump.  Clearing
+;; the stored response here drops the last Glon reference; the collector
+;; reclaims it.  The active request is cleared at the same point.
 http/take-response: func [] [
     r: http/response
     http/response: none
+    http/current: none
     r
 ]
 ]

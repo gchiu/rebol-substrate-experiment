@@ -11,8 +11,8 @@
  */
 
 #define _GNU_SOURCE
-#include "glon_http.h"
 #include "r0_s1.h"
+#include "glon_http.h"
 #include "m1_layout.h"
 
 #include "civetweb.h"
@@ -399,6 +399,24 @@ static int http_take_headers(cell hv, http_response *out,
     return 0;
 }
 
+/* ACCT-R R2: whether the handler (or an already-run callback) has published a
+ * response.  This does not consume the response or clear the active request. */
+static int http_response_ready(int *ready, char *err, size_t errcap) {
+    r0_s1_outcome oc;
+    *ready = 0;
+    if (http_run_expression("[ http/response-ready ]", &oc) != 0 ||
+        oc.status != R0S1_OUT_OK) {
+        http_outcome_text(&oc, err, errcap);
+        return -1;
+    }
+    if (oc.count != 1 || r0_tag(r0_s1_result(0, oc.count)) != T_INT) {
+        snprintf(err, errcap, "http/response-ready did not return one integer");
+        return -1;
+    }
+    *ready = int_val(r0_s1_result(0, oc.count)) != 0;
+    return 0;
+}
+
 static int http_take_response(unsigned long expected, http_response *out,
                               int *have, char *err, size_t errcap) {
     r0_s1_outcome oc;
@@ -525,6 +543,28 @@ static void http_count(unsigned long *counter) {
     pthread_mutex_unlock(&http.lock);
 }
 
+/* Serve a GET/HEAD file from --http-root before entering Glon.  API routes and
+ * any path with a parent component, backslash or NUL are never served this way;
+ * a missing file falls through to the Glon handler (which owns 404/API). */
+static int http_try_static(struct mg_connection *conn, const char *method,
+                           const char *path) {
+    if (strcasecmp(method, "GET") != 0 && strcasecmp(method, "HEAD") != 0)
+        return 0;
+    if (path[0] != '/' || strncmp(path, "/api/", 5) == 0 || strcmp(path, "/api") == 0)
+        return 0;
+    if (strstr(path, "..") || strchr(path, '\\')) return 0;
+    const char *root = http.cfg.root && http.cfg.root[0] ? http.cfg.root : ".";
+    char full[4096];
+    int n = snprintf(full, sizeof full, "%s%s%s", root, path,
+                     (path[0] && path[strlen(path) - 1] == '/') ? "index.html" : "");
+    if (n < 0 || (size_t)n >= sizeof full) return 0;
+    FILE *f = fopen(full, "rb");
+    if (!f) return 0;
+    fclose(f);
+    mg_send_file(conn, full);
+    return 1;
+}
+
 static int http_begin_request(struct mg_connection *conn) {
     const struct mg_request_info *ri = mg_get_request_info(conn);
     if (!ri) return 0;
@@ -542,6 +582,7 @@ static int http_begin_request(struct mg_connection *conn) {
         return http_send_text(conn, 414, "text/plain; charset=utf-8",
                               "URI or query too long") == 0 ? 414 : 500;
     }
+    if (http_try_static(conn, method, path)) return 200;
     long long declared = ri->content_length;
     int may_have_body = strcasecmp(method, "POST") == 0
                      || strcasecmp(method, "PUT") == 0
@@ -606,17 +647,43 @@ static int http_begin_request(struct mg_connection *conn) {
         http.fatal = 1;
         http_fill_text(&r, 500, "text/plain; charset=utf-8", "Glon dispatch failed");
     } else {
+        int ready = 0;
         int have = 0;
-        if (http_take_response(id, &r, &have, err, sizeof err) != 0) {
-            fprintf(stderr, "glon: http: response %lu: %s\n", id, err);
+        /* ACCT-R R2: a handler may queue sec/sqlite/file work and return
+         * without a response.  Pump those queues before deciding there is no
+         * response, so the callback can call http/respond while the request is
+         * still current.  A handler that already responded is not pumped here;
+         * its post-response work keeps the R1 behaviour below. */
+        if (http_response_ready(&ready, err, sizeof err) != 0) {
+            fprintf(stderr, "glon: http: response-ready %lu: %s\n", id, err);
             http.errors++;
             http.fatal = 1;
             http_fill_text(&r, 500, "text/plain; charset=utf-8", "Glon response failed");
-        } else if (!have) {
-            http.errors++;
-            http_fill_text(&r, 500, "text/plain; charset=utf-8", "no response");
-        } else {
-            counted = 1;
+        } else if (!ready && http.pump) {
+            if (http.pump(http.pump_user) != 0) {
+                fprintf(stderr, "glon: http: pre-response pump %lu failed\n", id);
+                http.errors++;
+                http.fatal = 1;
+                http_fill_text(&r, 500, "text/plain; charset=utf-8", "Glon service pump failed");
+            } else if (http_response_ready(&ready, err, sizeof err) != 0) {
+                fprintf(stderr, "glon: http: response-ready %lu: %s\n", id, err);
+                http.errors++;
+                http.fatal = 1;
+                http_fill_text(&r, 500, "text/plain; charset=utf-8", "Glon response failed");
+            }
+        }
+        if (!http.fatal || ready) {
+            if (http_take_response(id, &r, &have, err, sizeof err) != 0) {
+                fprintf(stderr, "glon: http: response %lu: %s\n", id, err);
+                http.errors++;
+                http.fatal = 1;
+                http_fill_text(&r, 500, "text/plain; charset=utf-8", "Glon response failed");
+            } else if (!have) {
+                http.errors++;
+                http_fill_text(&r, 500, "text/plain; charset=utf-8", "no response");
+            } else {
+                counted = 1;
+            }
         }
     }
     if (!http.fatal && http_app_stopped()) stopping = 1;
@@ -669,6 +736,7 @@ static HANDLE http_open_stop_event(const char *name) {
 void glon_http_config_default(glon_http_config *cfg) {
     memset(cfg, 0, sizeof *cfg);
     cfg->bind = "127.0.0.1";
+    cfg->root = ".";
     cfg->max_requests = 0;
     cfg->request_timeout_ms = 10000;
     cfg->max_request_size = 8192;
@@ -731,7 +799,7 @@ int glon_http_run(const glon_http_config *cfg, int report,
         "request_timeout_ms", timeout,
         "max_request_size", maxreq,
         "ssl_certificate", cfg->cert,
-        "document_root", ".",
+        "document_root", cfg->root ? cfg->root : ".",
         "decode_url", "yes",
         NULL
     };

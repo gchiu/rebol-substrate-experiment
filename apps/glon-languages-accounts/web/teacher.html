@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glon Languages — teacher progress</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;color:#172033}
+table{border-collapse:collapse;width:100%;margin-top:1rem}
+th,td{border-bottom:1px solid #dde3ed;padding:.45rem;text-align:left}
+th{font-size:.9rem;color:#5d6b82}
+.fine{color:#5d6b82;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>Teacher progress</h1>
+<p class="fine">In deployment this page and its API stay behind the existing Caddy
+teacher basic-auth route (<code>/classroom/</code> or <code>/author/</code>).</p>
+<p id="status" class="fine">Loading…</p>
+<table>
+  <thead><tr><th>Student</th><th>Started</th><th>Completed</th><th>Last update</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<p><a href="index.html">Student view</a></p>
+<script>
+(async () => {
+  const el = document.getElementById("rows");
+  try {
+    const r = await fetch("/api/teacher/progress", {credentials: "same-origin"});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+    document.getElementById("status").textContent = d.students.length + " students";
+    for (const s of d.students) {
+      const tr = document.createElement("tr");
+      for (const v of [s.display_name || s.username, s.started, s.completed,
+                       s.last_updated ? new Date(s.last_updated * 1000).toLocaleString() : "—"]) {
+        const td = document.createElement("td"); td.textContent = v; tr.append(td);
+      }
+      el.append(tr);
+    }
+  } catch (e) {
+    document.getElementById("status").textContent = "Failed: " + e.message;
+  }
+})();
+</script>
+</body>
+</html>
