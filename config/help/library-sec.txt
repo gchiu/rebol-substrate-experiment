@@ -1,0 +1,5 @@
+Security primitives vocabulary: sec/random, sha256, scrypt, ct-eq, time (sec feature).
+
+Ordinary Glon over the sec feature's host request/reply boundary: it queues
+one request and hands the result, or an error, to the caller's closures;
+sec/hex encodes bytes.  Needs strings-ext and loop.  Source: modules/sec.glon.

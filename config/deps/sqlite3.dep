@@ -1,0 +1,10 @@
+# config/deps/sqlite3.dep -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=sqlite3
+TITLE=SQLite 3 development files (shared, system)
+CHECK=printf '#include <sqlite3.h>\nint main(void){return sqlite3_libversion_number() < 3008000;}\n' | cc $SQLITE_CFLAGS -x c - -x none -o /dev/null ${SQLITE_LIBS:--lsqlite3} 2>/dev/null
+VERSION=(pkg-config --modversion sqlite3 2>/dev/null || sqlite3 --version 2>/dev/null | cut -d' ' -f1) | head -1
+DEBIAN_PKG=libsqlite3-dev
+MSYS2_PKG=mingw-w64-ucrt-x86_64-sqlite3
+BREW_PKG=sqlite
+VARS=SQLITE_CFLAGS SQLITE_LIBS
+HELP=The system's shared libsqlite3; glon links it and does not bundle it.  Or point SQLITE_CFLAGS/SQLITE_LIBS at another installation.

@@ -39,7 +39,14 @@
 #include <stdarg.h>
 #include <time.h>
 #endif
-#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_NET)
+#ifdef GLON_MODULE_SQLITE
+#include "glon_sqlite.h"
+#endif
+#ifdef GLON_MODULE_SEC
+#include "glon_sec.h"
+#include <openssl/crypto.h>
+#endif
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC)
 #define GLON_MODULE_OPTIONS 1
 #endif
 #include <stdio.h>
@@ -162,7 +169,7 @@ static int load_default_libraries(void) {
         if (k == 1) { FILE *f = fopen(path, "r"); if (!f) continue; fclose(f); }
         if (load_library(path) != 0) return -1;
     }
-#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_TASK) || defined(GLON_MODULE_NET)
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_TASK) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC)
     /* strings-ext supplies s/from-int, used by the HTTP status JSON and by
      * file.glon's write loop.  It is staged for every build but loaded only
      * when an optional module needs it (GLON-C3-2: the task module too, as in
@@ -198,6 +205,30 @@ static int load_default_libraries(void) {
 #endif
     return 0;
 }
+
+/* ACCT-R R1: sec.glon and sqlite.glon are loaded when a source names them
+ * (sec/... or sqlite/...), as in Glon Worlds W5.10, so a build with the
+ * capability spends no loader space on programs that do not use it. */
+#ifdef GLON_MODULE_SQLITE
+static int sqlite_loaded;
+static int load_sqlite_library(void) {
+    char path[4096];
+    snprintf(path, sizeof path, "%s/glon-lib/sqlite.glon", exe_dir);
+    if (load_library(path) != 0) return -1;
+    sqlite_loaded = 1;
+    return 0;
+}
+#endif
+#ifdef GLON_MODULE_SEC
+static int sec_loaded;
+static int load_sec_library(void) {
+    char path[4096];
+    snprintf(path, sizeof path, "%s/glon-lib/sec.glon", exe_dir);
+    if (load_library(path) != 0) return -1;
+    sec_loaded = 1;
+    return 0;
+}
+#endif
 
 /* ---- outcome reporting --------------------------------------------------- */
 
@@ -271,8 +302,17 @@ typedef struct {
 #ifdef GLON_MODULE_NET
     glon_net_policy net;
 #endif
+#ifdef GLON_MODULE_SQLITE
+    glon_sqlite_config sqlite;
+    int sqlite_report;
+#endif
 } module_options;
 
+#ifdef GLON_MODULE_SQLITE
+static glon_sqlite_service sqlite_service;
+#endif
+
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_NET)
 static int parse_uint_opt(const char *s, unsigned *out) {
     char *end = NULL;
     unsigned long v = strtoul(s, &end, 10);
@@ -280,6 +320,7 @@ static int parse_uint_opt(const char *s, unsigned *out) {
     *out = (unsigned)v;
     return 0;
 }
+#endif
 
 static void module_options_init(module_options *o) {
     memset(o, 0, sizeof *o);
@@ -291,6 +332,9 @@ static void module_options_init(module_options *o) {
 #endif
 #ifdef GLON_MODULE_NET
     glon_net_policy_default(&o->net);
+#endif
+#ifdef GLON_MODULE_SQLITE
+    glon_sqlite_config_default(&o->sqlite);
 #endif
 }
 
@@ -316,6 +360,13 @@ static void module_usage(void) {
         " [--allow-net] [--net-allow-host HOST]... [--net-ca-file FILE]\n"
         "            [--net-max-body BYTES] [--net-report]");
 #endif
+#ifdef GLON_MODULE_SQLITE
+#ifndef GLON_MODULE_FILE
+    fprintf(stderr,
+        " [--io-root DIR] [--allow-file-read] [--allow-file-write]");
+#endif
+    fprintf(stderr, " [--sqlite-report]");
+#endif
 #ifdef R0S1_HOST_VALUES
     fprintf(stderr, " [--host-bridge source|native]");
 #endif
@@ -324,6 +375,7 @@ static void module_usage(void) {
 
 static int parse_module_options(int argc, char **argv, int *first_file,
                                 module_options *o) {
+    (void)o;            /* a sec-only build has no module options */
     int i = 1;
     while (i < argc && argv[i][0] == '-' && argv[i][1] == '-') {
         const char *a = argv[i];
@@ -409,6 +461,22 @@ static int parse_module_options(int argc, char **argv, int *first_file,
             o->net.max_body_hard = v;
         } else if (!strcmp(a, "--net-report")) {
             o->net.report = 1;
+        }
+#endif
+#if defined(GLON_MODULE_SQLITE) && !defined(GLON_MODULE_FILE)
+        /* without the file module the database grant is SQLite's own */
+        else if (!strcmp(a, "--io-root")) {
+            if (++i >= argc) return -1;
+            o->sqlite.root = argv[i];
+        } else if (!strcmp(a, "--allow-file-read")) {
+            o->sqlite.allow_read = 1;
+        } else if (!strcmp(a, "--allow-file-write")) {
+            o->sqlite.allow_write = 1;
+        }
+#endif
+#ifdef GLON_MODULE_SQLITE
+        else if (!strcmp(a, "--sqlite-report")) {
+            o->sqlite_report = 1;
         }
 #endif
 #ifdef R0S1_HOST_VALUES
@@ -1043,6 +1111,617 @@ static int drain_net(const glon_net_policy *pol, void *io_user, int *progress_do
 }
 #endif /* GLON_MODULE_NET */
 
+/* ---- ACCT-R R1: sec and sqlite host drivers ------------------------------ */
+/* Ported from Glon Worlds W5.10 (development/glon-worlds-w5.10 f9a4bb10,
+ * glon.c) without change to the protocol: each library queues requests, the
+ * CLI takes them with [ sec/take-request ] / [ sqlite/take-request ], runs
+ * them (glon_sec.c over OpenSSL, glon_sqlite.c over the system SQLite) and
+ * delivers [ sec/reply ... ] / [ sqlite/reply ... ] until both queues are
+ * empty.  Replies use the host value builder with --host-bridge native and
+ * Glon source otherwise (the source form cannot carry a value of 512 bytes
+ * or more: the parser's block limit). */
+#if (defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC)) && !defined(GLON_MODULE_FILE)
+/* builds without the file module have no shared runner */
+static int run_expression(const char *src, r0_s1_outcome *oc) {
+    cell save_lhp = M[GC_LOADER_HP];
+    int perr = 0;
+    cell prog = r0_s1_parse(src, &perr);
+    if (perr) {
+        r0_s1_session_parse_error(oc);
+        M[GC_LOADER_HP] = save_lhp;
+        return -1;
+    }
+    int r = r0_s1_session_run_block(prog, oc);
+    M[GC_LOADER_HP] = save_lhp;
+    return r;
+}
+#endif
+
+#if defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC)
+/* Run a natively built reply program exactly where run_expression would run
+ * the equivalent parsed source, then restore the loader frontier. */
+static int run_hv_program(r0_s1_hv *h, cell prog, const char *what,
+                          char *err, size_t errcap) {
+    int kind = r0_s1_hv_failed(h);
+    if (kind) {
+        r0_s1_hv_abort(h);
+        snprintf(err, errcap, "%s: host value build failed (kind %d)", what, kind);
+        return -1;
+    }
+    r0_s1_outcome oc;
+    (void)r0_s1_session_run_block(prog, &oc);
+    r0_s1_hv_end(h);
+    if (oc.status != R0S1_OUT_OK) {
+        report_outcome(&oc, what);
+        snprintf(err, errcap, "%s callback failed (status %d)", what, oc.status);
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+#ifdef GLON_MODULE_SQLITE
+/* ---- optional SQLite host driver ---------------------------------------- */
+
+#define SQLITE_REPLY_SRC_CAP 65536
+
+static int sqlite_append_bytes_expr(char *src, size_t cap, int *used,
+                                    const unsigned char *bytes, size_t len) {
+    int n = *used;
+    if (n < 0 || (size_t)n >= cap) return -1;
+    n += snprintf(src + n, cap - (size_t)n, "mk-string [");
+    if (n < 0 || (size_t)n >= cap) return -1;
+    for (size_t i = 0; i < len; i++) {
+        n += snprintf(src + n, cap - (size_t)n, " %u", (unsigned)bytes[i]);
+        if (n < 0 || (size_t)n >= cap) return -1;
+    }
+    n += snprintf(src + n, cap - (size_t)n, " ]");
+    if (n < 0 || (size_t)n >= cap) return -1;
+    *used = n;
+    return 0;
+}
+
+static int sqlite_append_row_expr(char *src, size_t cap, int *used,
+                                  const unsigned char *row, size_t len) {
+    if (len < 1) return -1;
+    unsigned ncols = row[0];
+    size_t pos = 1;
+    int n = *used;
+    n += snprintf(src + n, cap - (size_t)n, "reduce [");
+    if (n < 0 || (size_t)n >= cap) return -1;
+    for (unsigned col = 0; col < ncols; col++) {
+        if (pos >= len) return -1;
+        unsigned type = row[pos++];
+        n += snprintf(src + n, cap - (size_t)n, " ");
+        if (type == 0) {
+            n += snprintf(src + n, cap - (size_t)n, "none");
+        } else if (type == 1) {
+            if (pos + 8 > len) return -1;
+            uint64_t u = 0;
+            for (int i = 0; i < 8; i++) u = (u << 8) | row[pos + (size_t)i];
+            pos += 8;
+            long long v = (long long)u;
+            /* Glon native integers are about +-2^59 (WASM is smaller).  Keep
+             * SQLite's full int64 range representable without feeding an
+             * out-of-range source literal to the parser. */
+            if (v > 576460752303423487LL || v < -576460752303423488LL) {
+                char dec[32];
+                int dn = snprintf(dec, sizeof dec, "%lld", v);
+                if (dn < 0 || (size_t)dn >= sizeof dec) return -1;
+                n += snprintf(src + n, cap - (size_t)n, "reduce [ 'big-int ");
+                if (n < 0 || (size_t)n >= cap) return -1;
+                if (sqlite_append_bytes_expr(src, cap, &n,
+                                              (const unsigned char *)dec,
+                                              (size_t)dn) != 0) return -1;
+                n += snprintf(src + n, cap - (size_t)n, " ]");
+                if (n < 0 || (size_t)n >= cap) return -1;
+            } else {
+                n += snprintf(src + n, cap - (size_t)n, "%lld", v);
+            }
+        } else if (type == 2 || type == 3 || type == 4) {
+            if (pos + 4 > len) return -1;
+            uint32_t blen = ((uint32_t)row[pos] << 24) |
+                            ((uint32_t)row[pos + 1] << 16) |
+                            ((uint32_t)row[pos + 2] << 8) |
+                            (uint32_t)row[pos + 3];
+            pos += 4;
+            if (blen > len - pos) return -1;
+            if (type == 2) {
+                if (sqlite_append_bytes_expr(src, cap, &n, row + pos, blen) != 0)
+                    return -1;
+            } else {
+                n += snprintf(src + n, cap - (size_t)n, "reduce [ '%s ",
+                              type == 3 ? "blob" : "real");
+                if (n < 0 || (size_t)n >= cap) return -1;
+                if (sqlite_append_bytes_expr(src, cap, &n, row + pos, blen) != 0)
+                    return -1;
+                n += snprintf(src + n, cap - (size_t)n, " ]");
+            }
+            pos += blen;
+        } else {
+            return -1;
+        }
+        if (n < 0 || (size_t)n >= cap) return -1;
+    }
+    n += snprintf(src + n, cap - (size_t)n, " ]");
+    if (n < 0 || (size_t)n >= cap) return -1;
+    *used = n;
+    return 0;
+}
+
+static int take_sqlite_request(glon_sqlite_request *req, uint32_t *id,
+                               int *pending, char *err, size_t errcap) {
+    static const char expr[] = "[ sqlite/take-request ]";
+    r0_s1_outcome oc;
+    (void)run_expression(expr, &oc);
+    *pending = 0;
+    if (oc.status != R0S1_OUT_OK) {
+        snprintf(err, errcap, "sqlite/take-request failed (status %d)", oc.status);
+        return -1;
+    }
+    if (oc.count <= 0 ||
+        (oc.count == 1 && r0_s1_result(0, oc.count) == R0_NONE))
+        return 0;
+    if (oc.count != 1 || r0_tag(r0_s1_result(0, oc.count)) != T_BLOCK) {
+        snprintf(err, errcap, "sqlite/take-request did not return a BLOCK or NONE");
+        return -1;
+    }
+    cell p = r0_untag(r0_s1_result(0, oc.count));
+    if (M[p] != 3) {
+        snprintf(err, errcap, "sqlite/take-request block shape");
+        return -1;
+    }
+    cell idv = M[p + BLK_DATA];
+    cell opv = M[p + BLK_DATA + 1];
+    cell fields = M[p + BLK_DATA + 2];
+    if (r0_tag(idv) != T_INT || r0_tag(opv) != T_INT ||
+        r0_tag(fields) != T_BLOCK) {
+        snprintf(err, errcap, "sqlite/take-request field types");
+        return -1;
+    }
+    uint32_t rid = (uint32_t)int_val(idv);
+    unsigned op = (unsigned)int_val(opv);
+    if (rid == 0 || op < GLON_SQLITE_OP_OPEN || op > GLON_SQLITE_OP_CLOSE) {
+        snprintf(err, errcap, "sqlite/take-request id/op");
+        return -1;
+    }
+    cell fp = r0_untag(fields);
+    cell nf = M[fp];
+    if (nf < 0 || nf > GLON_SQLITE_MAX_FIELDS) {
+        snprintf(err, errcap, "sqlite/take-request too many fields");
+        return -1;
+    }
+    memset(req, 0, sizeof *req);
+    req->op = op;
+    req->nfields = (unsigned)nf;
+    for (cell i = 0; i < nf; i++) {
+        cell sv = M[fp + BLK_DATA + i];
+        if (r0_tag(sv) != T_STRING) {
+            snprintf(err, errcap, "sqlite field is not a STRING!");
+            return -1;
+        }
+        cell sp = r0_untag(sv);
+        cell sl = M[sp];
+        if (sl < 0 || (size_t)sl > GLON_SQLITE_FIELD_CAP) {
+            snprintf(err, errcap, "sqlite field is too large");
+            return -1;
+        }
+        req->field_len[i] = (size_t)sl;
+        for (cell j = 0; j < sl; j++)
+            req->fields[i][j] = (unsigned char)M[sp + 1 + j];
+    }
+    *id = rid;
+    *pending = 1;
+    return 0;
+}
+
+/* GLON-HOST-1: the native form of sqlite_append_row_expr.  A row is
+ * [ncols][type][payload]...; each column becomes, in the row's reduce block:
+ *   0 null  : none
+ *   1 int64 : the integer, or reduce [ 'big-int mk-string <decimal> ] when it
+ *             is outside the native range (as the source form does)
+ *   2 text  : mk-string <bytes>
+ *   3 blob  : reduce [ 'blob mk-string <bytes> ]
+ *   4 real  : reduce [ 'real mk-string <bytes> ]
+ * Values of any length up to GLON_SQLITE_MAX_ROW are delivered (the source
+ * form fails at 512 bytes: the reader's block limit). */
+static cell sqlite_tagged_native(r0_s1_hv *h, const char *tag,
+                                 const unsigned char *bytes, size_t n) {
+    cell t[3];
+    t[0] = r0_s1_hv_lit(h, tag);
+    t[1] = r0_s1_hv_word(h, "mk-string");
+    t[2] = r0_s1_hv_bytes(h, bytes, n);
+    return r0_s1_hv_block(h, t, 3);
+}
+
+static int sqlite_row_native(r0_s1_hv *h, const unsigned char *row, size_t len,
+                             cell *out_word, cell *out_block) {
+    if (len < 1) return -1;
+    unsigned ncols = row[0];
+    if (ncols > GLON_SQLITE_MAX_COLUMNS) return -1;
+    cell cols[2 * GLON_SQLITE_MAX_COLUMNS];
+    size_t n = 0, pos = 1;
+    for (unsigned col = 0; col < ncols; col++) {
+        if (pos >= len) return -1;
+        unsigned type = row[pos++];
+        if (type == 0) {
+            cols[n++] = R0_NONE;
+        } else if (type == 1) {
+            if (pos + 8 > len) return -1;
+            uint64_t u = 0;
+            for (int i = 0; i < 8; i++) u = (u << 8) | row[pos + (size_t)i];
+            pos += 8;
+            long long v = (long long)u;
+            if (v > 576460752303423487LL || v < -576460752303423488LL) {
+                char dec[32];
+                int dn = snprintf(dec, sizeof dec, "%lld", v);
+                if (dn < 0 || (size_t)dn >= sizeof dec) return -1;
+                cols[n++] = r0_s1_hv_word(h, "reduce");
+                cols[n++] = sqlite_tagged_native(h, "big-int",
+                                                 (const unsigned char *)dec, (size_t)dn);
+            } else {
+                cols[n++] = r0_s1_hv_int(h, v);
+            }
+        } else if (type == 2 || type == 3 || type == 4) {
+            if (pos + 4 > len) return -1;
+            uint32_t blen = ((uint32_t)row[pos] << 24) | ((uint32_t)row[pos + 1] << 16) |
+                            ((uint32_t)row[pos + 2] << 8) | (uint32_t)row[pos + 3];
+            pos += 4;
+            if (blen > len - pos) return -1;
+            if (type == 2) {
+                cols[n++] = r0_s1_hv_word(h, "mk-string");
+                cols[n++] = r0_s1_hv_bytes(h, row + pos, blen);
+            } else {
+                cols[n++] = r0_s1_hv_word(h, "reduce");
+                cols[n++] = sqlite_tagged_native(h, type == 3 ? "blob" : "real",
+                                                 row + pos, blen);
+            }
+            pos += blen;
+        } else {
+            return -1;
+        }
+    }
+    *out_word = r0_s1_hv_word(h, "reduce");
+    *out_block = r0_s1_hv_block(h, cols, n);
+    return 0;
+}
+
+static int run_sqlite_reply_native(uint32_t id, const glon_sqlite_result *result,
+                                   char *err, size_t errcap) {
+    r0_s1_hv h;
+    r0_s1_hv_begin(&h);
+    cell e[7];
+    size_t n = 0;
+    e[n++] = r0_s1_hv_word(&h, "sqlite/reply");
+    e[n++] = r0_s1_hv_int(&h, (long long)id);
+    e[n++] = r0_s1_hv_lit(&h, glon_sqlite_status_word(result->status));
+    if (result->status == GLON_SQLITE_ROW) {
+        if (sqlite_row_native(&h, result->data, result->len, &e[n], &e[n + 1]) != 0) {
+            r0_s1_hv_abort(&h);
+            snprintf(err, errcap, "malformed sqlite row");
+            return -1;
+        }
+        n += 2;
+    } else {
+        const unsigned char *b = NULL;
+        size_t bl = 0;
+        if (result->status == GLON_SQLITE_OK) { b = result->data; bl = result->len; }
+        else if (result->status != GLON_SQLITE_DONE) {
+            b = (const unsigned char *)result->error; bl = strlen(result->error);
+        }
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, b, bl);
+    }
+    e[n++] = r0_s1_hv_word(&h, "mk-string");
+    e[n++] = r0_s1_hv_bytes(&h, NULL, 0);
+    cell prog = r0_s1_hv_block(&h, e, n);
+    return run_hv_program(&h, prog, "sqlite/reply", err, errcap);
+}
+
+static int run_sqlite_reply(uint32_t id, int op,
+                            const glon_sqlite_result *result,
+                            char *err, size_t errcap) {
+    if (host_bridge_native) {
+        (void)op;
+        return run_sqlite_reply_native(id, result, err, errcap);
+    }
+    char src[SQLITE_REPLY_SRC_CAP];
+    const char *word = glon_sqlite_status_word(result->status);
+    int n = snprintf(src, sizeof src, "[ sqlite/reply %u '%s ", id, word);
+    if (n < 0 || (size_t)n >= sizeof src) return -1;
+    if (result->status == GLON_SQLITE_ROW) {
+        if (sqlite_append_row_expr(src, sizeof src, &n, result->data, result->len) != 0)
+            return -1;
+    } else if (result->status == GLON_SQLITE_OK) {
+        if (sqlite_append_bytes_expr(src, sizeof src, &n, result->data, result->len) != 0)
+            return -1;
+    } else if (result->status == GLON_SQLITE_DONE) {
+        if (sqlite_append_bytes_expr(src, sizeof src, &n, NULL, 0) != 0) return -1;
+    } else {
+        if (sqlite_append_bytes_expr(src, sizeof src, &n,
+                                     (const unsigned char *)result->error,
+                                     strlen(result->error)) != 0) return -1;
+    }
+    n += snprintf(src + n, sizeof src - (size_t)n, " mk-string [ ] ]");
+    if (n < 0 || (size_t)n >= sizeof src) return -1;
+    (void)op;
+    r0_s1_outcome oc;
+    (void)run_expression(src, &oc);
+    if (oc.status != R0S1_OUT_OK) {
+        report_outcome(&oc, "sqlite/reply");
+        snprintf(err, errcap, "sqlite/reply callback failed (status %d)", oc.status);
+        return -1;
+    }
+    return 0;
+}
+
+static int drain_sqlite(glon_sqlite_service *svc, char *err, size_t errcap) {
+    int processed = 0;
+    for (;;) {
+        glon_sqlite_request req;
+        glon_sqlite_result result;
+        uint32_t id = 0;
+        int pending = 0;
+        if (take_sqlite_request(&req, &id, &pending, err, errcap) != 0)
+            return -1;
+        if (!pending)
+            return processed;
+        (void)glon_sqlite_execute(svc, &req, &result, err, errcap);
+        if (run_sqlite_reply(id, req.op, &result, err, errcap) != 0)
+            return -1;
+        processed = 1;
+    }
+}
+#endif /* GLON_MODULE_SQLITE */
+
+#ifdef GLON_MODULE_SEC
+/* ---- optional security host driver -------------------------------------- */
+
+#define SEC_REPLY_SRC_CAP 16384
+
+static int append_bytes_expr(char *src, size_t cap, int *used,
+                             const unsigned char *bytes, size_t len) {
+    int n = *used;
+    if (n < 0 || (size_t)n >= cap) return -1;
+    n += snprintf(src + n, cap - (size_t)n, "mk-string [");
+    if (n < 0 || (size_t)n >= cap) return -1;
+    for (size_t i = 0; i < len; i++) {
+        n += snprintf(src + n, cap - (size_t)n, " %u", (unsigned)bytes[i]);
+        if (n < 0 || (size_t)n >= cap) return -1;
+    }
+    n += snprintf(src + n, cap - (size_t)n, " ]");
+    if (n < 0 || (size_t)n >= cap) return -1;
+    *used = n;
+    return 0;
+}
+
+static int take_sec_request(glon_sec_request *req, uint32_t *id, int *pending,
+                            char *err, size_t errcap) {
+    static const char expr[] = "[ sec/take-request ]";
+    r0_s1_outcome oc;
+    (void)run_expression(expr, &oc);
+    *pending = 0;
+    if (oc.status != R0S1_OUT_OK) {
+        snprintf(err, errcap, "sec/take-request failed (status %d)", oc.status);
+        return -1;
+    }
+    if (oc.count <= 0 ||
+        (oc.count == 1 && r0_s1_result(0, oc.count) == R0_NONE))
+        return 0;
+    if (oc.count != 1 || r0_tag(r0_s1_result(0, oc.count)) != T_BLOCK) {
+        snprintf(err, errcap, "sec/take-request did not return a BLOCK or NONE");
+        return -1;
+    }
+    cell p = r0_untag(r0_s1_result(0, oc.count));
+    if (M[p] != 3) {
+        snprintf(err, errcap, "sec/take-request block shape");
+        return -1;
+    }
+    cell idv = M[p + BLK_DATA];
+    cell opv = M[p + BLK_DATA + 1];
+    cell fields = M[p + BLK_DATA + 2];
+    if (r0_tag(idv) != T_INT || r0_tag(opv) != T_INT ||
+        r0_tag(fields) != T_BLOCK) {
+        snprintf(err, errcap, "sec/take-request field types");
+        return -1;
+    }
+    uint32_t rid = (uint32_t)int_val(idv);
+    unsigned op = (unsigned)int_val(opv);
+    if (rid == 0 || op < GLON_SEC_OP_RANDOM || op > GLON_SEC_OP_TIME) {
+        snprintf(err, errcap, "sec/take-request id/op");
+        return -1;
+    }
+    cell fp = r0_untag(fields);
+    cell nf = M[fp];
+    if (nf < 0 || nf > GLON_SEC_MAX_FIELDS) {
+        snprintf(err, errcap, "sec/take-request too many fields");
+        return -1;
+    }
+    memset(req, 0, sizeof *req);
+    req->op = op;
+    req->nfields = (unsigned)nf;
+    for (cell i = 0; i < nf; i++) {
+        cell sv = M[fp + BLK_DATA + i];
+        if (r0_tag(sv) != T_STRING) {
+            snprintf(err, errcap, "sec field is not a STRING!");
+            return -1;
+        }
+        cell sp = r0_untag(sv);
+        cell sl = M[sp];
+        if (sl < 0 || (size_t)sl > GLON_SEC_FIELD_CAP) {
+            snprintf(err, errcap, "sec field is too large");
+            return -1;
+        }
+        req->field_len[i] = (size_t)sl;
+        for (cell j = 0; j < sl; j++)
+            req->fields[i][j] = (unsigned char)M[sp + 1 + j];
+    }
+    *id = rid;
+    *pending = 1;
+    return 0;
+}
+
+/* GLON-HOST-1B: the native form of run_sec_reply's source:
+ *   [ sec/reply id 'ok|'error mk-string <v1 bytes> mk-string <v2 bytes> ] */
+static int run_sec_reply_native(uint32_t id, int ok,
+                                const unsigned char *v1, size_t v1len,
+                                const unsigned char *v2, size_t v2len,
+                                char *err, size_t errcap) {
+    r0_s1_hv h;
+    r0_s1_hv_begin(&h);
+    cell e[] = {
+        r0_s1_hv_word(&h, "sec/reply"), r0_s1_hv_int(&h, (long long)id),
+        r0_s1_hv_lit(&h, ok ? "ok" : "error"),
+        r0_s1_hv_word(&h, "mk-string"), r0_s1_hv_bytes(&h, v1, v1len),
+        r0_s1_hv_word(&h, "mk-string"), r0_s1_hv_bytes(&h, v2, v2len) };
+    cell prog = r0_s1_hv_block(&h, e, sizeof e / sizeof e[0]);
+    return run_hv_program(&h, prog, "sec/reply", err, errcap);
+}
+
+static int run_sec_reply(uint32_t id, int ok,
+                         const unsigned char *v1, size_t v1len,
+                         const unsigned char *v2, size_t v2len,
+                         char *err, size_t errcap) {
+    if (host_bridge_native)
+        return run_sec_reply_native(id, ok, v1, v1len, v2, v2len, err, errcap);
+    char src[SEC_REPLY_SRC_CAP];
+    int n = snprintf(src, sizeof src, "[ sec/reply %u '%s ",
+                     id, ok ? "ok" : "error");
+    if (n < 0 || (size_t)n >= sizeof src) {
+        snprintf(err, errcap, "sec reply source too large");
+        return -1;
+    }
+    if (append_bytes_expr(src, sizeof src, &n, v1, v1len) != 0 ||
+        (n += snprintf(src + n, sizeof src - (size_t)n, " "), n < 0) ||
+        append_bytes_expr(src, sizeof src, &n, v2, v2len) != 0) {
+        snprintf(err, errcap, "sec reply source too large");
+        return -1;
+    }
+    n += snprintf(src + n, sizeof src - (size_t)n, " ]");
+    if (n < 0 || (size_t)n >= sizeof src) {
+        snprintf(err, errcap, "sec reply source too large");
+        return -1;
+    }
+    r0_s1_outcome oc;
+    (void)run_expression(src, &oc);
+    if (oc.status != R0S1_OUT_OK) {
+        report_outcome(&oc, "sec/reply");
+        snprintf(err, errcap, "sec/reply callback failed (status %d)", oc.status);
+        return -1;
+    }
+    return 0;
+}
+
+/* Returns -1 on an error, 0 when no request was pending, and 1 after at least
+ * one request/reply turn was completed.  The caller may loop until 0. */
+static int drain_sec(char *err, size_t errcap) {
+    int processed = 0;
+    for (;;) {
+        glon_sec_request req;
+        uint32_t id = 0;
+        int pending = 0;
+        if (take_sec_request(&req, &id, &pending, err, errcap) != 0)
+            return -1;
+        if (!pending)
+            return processed;
+        unsigned char out1[GLON_SEC_OUT_CAP];
+        unsigned char out2[GLON_SEC_OUT_CAP];
+        size_t out1_len = 0, out2_len = 0;
+        char op_err[128] = {0};
+        int ok = glon_sec_execute(&req, out1, &out1_len, out2, &out2_len,
+                                  op_err, sizeof op_err) == 0;
+        OPENSSL_cleanse(&req, sizeof req);
+        int rr = ok
+            ? run_sec_reply(id, 1, out1, out1_len, out2, out2_len, err, errcap)
+            : run_sec_reply(id, 0, (const unsigned char *)op_err,
+                            strlen(op_err), NULL, 0, err, errcap);
+        OPENSSL_cleanse(out1, sizeof out1);
+        OPENSSL_cleanse(out2, sizeof out2);
+        if (rr != 0)
+            return -1;
+        processed = 1;
+    }
+}
+
+#endif /* GLON_MODULE_SEC */
+
+#if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
+/* Drain every pre-response service until all queues are empty.  A callback may
+ * enqueue another service, so both are polled again after each turn. */
+static int drain_pre(char *err, size_t errcap) {
+    int any = 0;
+    for (;;) {
+        int did = 0;
+#ifdef GLON_MODULE_SEC
+        if (sec_loaded) {
+            int r = drain_sec(err, errcap);
+            if (r < 0) return -1;
+            if (r > 0) { did = 1; any = 1; }
+        }
+#endif
+#ifdef GLON_MODULE_SQLITE
+        if (sqlite_loaded) {
+            int q = drain_sqlite(&sqlite_service, err, errcap);
+            if (q < 0) return -1;
+            if (q > 0) { did = 1; any = 1; }
+        }
+#endif
+        if (!did) return any;
+    }
+}
+#endif
+
+#ifdef GLON_MODULE_FILE
+/* Drain file, SQLite and security work until none remains.  W5.7's startup
+ * chain interleaves them (SQLite open -> legacy file scan -> SQLite schema),
+ * so one file pass followed by one service pass is not enough. */
+static int drain_runtime(glon_io_cli *io, const module_options *opts,
+                         int *progress_done, char *err, size_t errcap) {
+    for (int round = 0; round < 100000; round++) {
+        int pre = 0;
+#if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
+        pre = drain_pre(err, errcap);
+        if (pre < 0) return -1;
+#endif
+        if (drain_io(io, opts->io_progress, progress_done, opts->io_report,
+                     opts->io_gc_report, opts->io_cancel) != 0) {
+            snprintf(err, errcap, "file drain failed");
+            return -1;
+        }
+        if (pre == 0) {
+#if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
+            pre = drain_pre(err, errcap);
+            if (pre < 0) return -1;
+            if (pre > 0) continue;
+#endif
+            return 0;
+        }
+    }
+    snprintf(err, errcap, "service drain did not settle");
+    return -1;
+}
+#endif
+
+
+#if defined(GLON_MODULE_HTTP) && (defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE))
+/* R1: the HTTP host pump also drains sec/SQLite work a handler queued (after
+ * the response was taken, under the server lock, as the file pump runs).  A
+ * handler that must wait for a reply before it responds needs the R2 bridge. */
+static int pump_services(void *user) {
+    char err[512];
+    if (drain_pre(err, sizeof err) < 0) {
+        fprintf(stderr, "glon: sec/sqlite: %s\n", err);
+        return -1;
+    }
+#ifdef GLON_MODULE_FILE
+    return pump_file_io(user);
+#else
+    (void)user;
+    return 0;
+#endif
+}
+#endif
+
 #ifdef GLON_MODULE_TASK
 /* ---- optional cooperative-task module (GLON-C3-2) ------------------------ */
 /* task.glon is ordinary Glon over the RAW/S1 task records (the M2 loadable
@@ -1171,6 +1850,23 @@ int main(int argc, char **argv) {
     }
 #endif
 
+#ifdef GLON_MODULE_SQLITE
+#ifdef GLON_MODULE_FILE
+    /* The file and SQLite modules share one --io-root/capability policy. */
+    opts.sqlite.root = opts.io_policy.root;
+    opts.sqlite.allow_read = opts.io_policy.allow_read;
+    opts.sqlite.allow_write = opts.io_policy.allow_write;
+#endif
+    {
+        char sqlite_err[512];
+        if (glon_sqlite_init(&sqlite_service, &opts.sqlite,
+                             sqlite_err, sizeof sqlite_err) != 0) {
+            fprintf(stderr, "glon: sqlite: %s\n", sqlite_err);
+            return 2;
+        }
+    }
+#endif
+
     int rc = 0;
 #ifdef GLON_MODULE_FILE
     int io_reported = 0;
@@ -1180,6 +1876,16 @@ int main(int argc, char **argv) {
         char *src = read_source(argv[i], err, sizeof err);
         if (!src) { fprintf(stderr, "glon: %s: %s\n", argv[i], err); rc = 2; break; }
 
+#ifdef GLON_MODULE_SQLITE
+        if (!sqlite_loaded && strstr(src, "sqlite/")) {
+            if (load_sqlite_library() != 0) { free(src); rc = 2; break; }
+        }
+#endif
+#ifdef GLON_MODULE_SEC
+        if (!sec_loaded && strstr(src, "sec/")) {
+            if (load_sec_library() != 0) { free(src); rc = 2; break; }
+        }
+#endif
         strip_comments(src);
 #ifdef GLON_MODULE_TASK
         if (!task_loaded && source_names_task_word(src) && load_task_library() != 0) {
@@ -1209,10 +1915,20 @@ int main(int argc, char **argv) {
             rc = 1; break;
         }
 #endif
+#if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
+        {   /* file, sec and SQLite work interleave until none remains */
+            char se[512];
+            if (drain_runtime(io, &opts, &progress_done, se, sizeof se) != 0) {
+                fprintf(stderr, "glon: services: %s\n", se);
+                rc = 1; break;
+            }
+        }
+#else
         if (drain_io(io, opts.io_progress, &progress_done, opts.io_report,
                      opts.io_gc_report, opts.io_cancel) != 0) {
             rc = 1; break;
         }
+#endif
         if (opts.io_report) { report_io(io); io_reported = 1; }
         else (void)glon_io_cli_cleanup(io, NULL);
 #else
@@ -1220,6 +1936,15 @@ int main(int argc, char **argv) {
 #endif
 #if defined(GLON_MODULE_NET) && !defined(GLON_MODULE_FILE)
         if (drain_net(&opts.net, NULL, NULL, 0, 0, 0) != 0) { rc = 1; break; }
+#endif
+#if (defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC)) && !defined(GLON_MODULE_FILE)
+        {
+            char se[512];
+            if (drain_pre(se, sizeof se) < 0) {
+                fprintf(stderr, "glon: sec/sqlite: %s\n", se);
+                rc = 1; break;
+            }
+        }
 #endif
     }
 
@@ -1247,7 +1972,15 @@ int main(int argc, char **argv) {
             (void)net_run_expression("[ net/serving: 1 ]", &noc);
         }
 #endif
+#if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
 #ifdef GLON_MODULE_FILE
+        int hr = glon_http_run(&opts.http, opts.http_report,
+                               pump_services, io, http_err, sizeof http_err);
+#else
+        int hr = glon_http_run(&opts.http, opts.http_report,
+                               pump_services, NULL, http_err, sizeof http_err);
+#endif
+#elif defined(GLON_MODULE_FILE)
         int hr = glon_http_run(&opts.http, opts.http_report,
                                pump_file_io, io, http_err, sizeof http_err);
 #else
@@ -1276,6 +2009,15 @@ int main(int argc, char **argv) {
 #endif
 #ifdef GLON_MODULE_NET
     glon_net_global_cleanup();
+#endif
+#ifdef GLON_MODULE_SQLITE
+    {
+        unsigned dbs = 0, stmts = 0;
+        glon_sqlite_destroy(&sqlite_service, &dbs, &stmts);
+        if (opts.sqlite_report)
+            fprintf(stderr, "glon: sqlite: closed_dbs=%u finalized_stmts=%u\n",
+                    dbs, stmts);
+    }
 #endif
 
     return rc;

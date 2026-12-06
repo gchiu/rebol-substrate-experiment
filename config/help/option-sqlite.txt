@@ -1,0 +1,15 @@
+SQLite databases over the system libsqlite3; provisional, Linux only.
+
+Compiles a bounded SQLite vocabulary into glon (from Glon Worlds W5.10).
+Database files are confined to the file grant: glon must run with
+--io-root DIR and --allow-file-read/--allow-file-write, as for the file
+feature (the file feature itself is not required).  Database and statement
+handles are opaque and checked; several requests may be queued and run in
+order on the host.  Values of 512 bytes or more need --host-bridge native.
+Needs the loop feature.  Building it needs the SQLite 3 development files.
+Loads the Glon libraries strings-ext and sqlite when a program names sqlite/.
+
+Limitations:
+- sqlite: Linux only; macOS, Windows and WASM are not supported yet.
+- sqlite: in an http handler, a reply arrives after the response has been
+  taken (a handler cannot yet wait for it before responding).

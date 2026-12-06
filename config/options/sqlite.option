@@ -1,0 +1,15 @@
+# config/options/sqlite.option -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=sqlite
+KIND=capability
+ORDER=70
+TITLE=SQLite databases under the file grant (system libsqlite3)
+MODULE=sqlite
+LIBRARIES=strings-ext sqlite
+REQUIRES=loop
+CONFLICTS=
+PROFILE_REQUIRES=
+TARGETS=native-cli
+PLATFORMS=linux
+HOST_DEPS=sqlite3
+STATUS=provisional
+HELP=ACCT-R (from Glon Worlds W5.10): sqlite/open, prepare, bind, step, exec and close over the system libsqlite3.  Databases live under --io-root and need --allow-file-read/--allow-file-write.  Linux only until the platform matrix.

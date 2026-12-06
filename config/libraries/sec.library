@@ -1,0 +1,10 @@
+# config/libraries/sec.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=sec
+PATH=modules/sec.glon
+COST_CODE=0
+COST_LOADER=901
+COST_GLOBALS=17
+COST_SYMBOLS=51
+COST_SITES=11
+REQUIRES_LIBS=strings-ext loop
+TITLE=Security primitives vocabulary: sec/random, sec/sha256, sec/scrypt, sec/ct-eq, sec/time (with the sec feature)

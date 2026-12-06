@@ -1,0 +1,15 @@
+Security primitives: random, SHA-256, scrypt, compare, clock; provisional, Linux only.
+
+Compiles OpenSSL-backed security primitives into glon (from Glon Worlds
+W5.10).  A Glon program asks for sec/random, sec/sha256, sec/scrypt,
+sec/ct-eq or sec/time and receives the result, or a failure, in its own
+closures.  These are primitives, not an authentication system: password
+storage, sessions and CSRF protection are written in Glon on top of them.
+One request is outstanding at a time; scrypt parameters are checked.
+Needs the loop feature.  Building it needs the OpenSSL 3 development files.
+Loads the Glon libraries strings-ext and sec when a program names sec/.
+
+Limitations:
+- sec: Linux only; macOS, Windows and WASM are not supported yet.
+- sec: in an http handler, a reply arrives after the response has been taken
+  (a handler cannot yet wait for it before responding).

@@ -1,0 +1,15 @@
+# config/options/sec.option -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=sec
+KIND=capability
+ORDER=60
+TITLE=Security primitives (random, SHA-256, scrypt; system OpenSSL 3)
+MODULE=sec
+LIBRARIES=strings-ext sec
+REQUIRES=loop
+CONFLICTS=
+PROFILE_REQUIRES=
+TARGETS=native-cli
+PLATFORMS=linux
+HOST_DEPS=openssl3
+STATUS=provisional
+HELP=ACCT-R (from Glon Worlds W5.10): sec/random, sec/sha256, sec/scrypt, sec/ct-eq and sec/time over the system OpenSSL 3.  Primitives only, no authentication policy.  Linux only until the platform matrix.

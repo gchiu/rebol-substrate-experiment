@@ -1,0 +1,108 @@
+;; K2 M2 acceptance: security primitives over the native host bridge.
+;; Expected: SEC_M2_PASS.
+[
+fail: func [e] [ s/print "SEC_M2_FAIL" ]
+
+sha-expected: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+scrypt-expected: "b632b4ded46f123a8270fc2682d75d324823957ae4f14fdbf6b22f7de04c2827"
+
+sec/sha256 "abc"
+    func [d] [
+        either str-eq sec/hex d sha-expected [
+            s/print "SEC_M2_SHA256_OK"
+        ] [
+            s/print "SEC_M2_SHA256_BAD"
+        ]
+        sec/random 16
+            func [r1] [
+                sec/random 16
+                    func [r2] [
+                        len-ok: either = 16 s/length r1 [
+                            = 16 s/length r2
+                        ] [ 0 ]
+                        either len-ok [
+                            either str-eq r1 r2 [
+                                s/print "SEC_M2_RANDOM_REPEAT"
+                            ] [
+                                s/print "SEC_M2_RANDOM_OK"
+                            ]
+                        ] [
+                            s/print "SEC_M2_RANDOM_LEN_BAD"
+                        ]
+                        sec/scrypt "correct horse battery staple" "0123456789abcdef" 16384 8 1 32
+                            func [h] [
+                                either str-eq sec/hex h scrypt-expected [
+                                    s/print "SEC_M2_SCRYPT_OK"
+                                ] [
+                                    s/print "SEC_M2_SCRYPT_BAD"
+                                ]
+                                sec/ct-eq "same" "same"
+                                    func [eq] [
+                                        either eq [
+                                            s/print "SEC_M2_CTEQ_EQUAL_OK"
+                                        ] [
+                                            s/print "SEC_M2_CTEQ_EQUAL_BAD"
+                                        ]
+                                        sec/ct-eq "same" "diff"
+                                            func [eq2] [
+                                                either = 0 eq2 [
+                                                    s/print "SEC_M2_CTEQ_DIFF_OK"
+                                                ] [
+                                                    s/print "SEC_M2_CTEQ_DIFF_BAD"
+                                                ]
+                                                sec/time
+                                                    func [t] [
+                                                        either > t 1700000000 [
+                                                            s/print "SEC_M2_TIME_OK"
+                                                        ] [
+                                                            s/print "SEC_M2_TIME_BAD"
+                                                        ]
+                                                        sec/random 0
+                                                            func [bad] [
+                                                                s/print "SEC_M2_ERROR_NOT_REJECTED"
+                                                            ]
+                                                            func [e] [
+                                                                s/print "SEC_M2_ERROR_OK"
+                                                                s/print "SEC_M2_PASS"
+                                                            ]
+                                                    ]
+                                                    :fail
+                                            ]
+                                            :fail
+                                    ]
+                                    :fail
+                            ]
+                            :fail
+                    ]
+                    :fail
+            ]
+            :fail
+    ]
+    :fail
+
+;; Error paths: a second outstanding request is 'busy; a wrong reply id is
+;; 'stale-reply.  Both are caught with judge and do not stop the program.
+busy: judge [
+    sec/random 16 func [x] [none] func [e] [none]
+    sec/random 16 func [x] [none] func [e] [none]
+]
+either sin? busy [
+    either = 'busy sin-id busy [
+        s/print "SEC_M2_BUSY_OK"
+    ] [
+        s/print "SEC_M2_BUSY_WRONG_ID"
+    ]
+] [
+    s/print "SEC_M2_BUSY_NOT_RAISED"
+]
+stale: judge [ sec/reply 999 'ok "" "" ]
+either sin? stale [
+    either = 'stale-reply sin-id stale [
+        s/print "SEC_M2_STALE_OK"
+    ] [
+        s/print "SEC_M2_STALE_WRONG_ID"
+    ]
+] [
+    s/print "SEC_M2_STALE_NOT_RAISED"
+]
+]

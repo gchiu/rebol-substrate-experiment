@@ -1,0 +1,10 @@
+# config/libraries/sqlite.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=sqlite
+PATH=modules/sqlite.glon
+COST_CODE=0
+COST_LOADER=1507
+COST_GLOBALS=24
+COST_SYMBOLS=58
+COST_SITES=19
+REQUIRES_LIBS=strings-ext loop
+TITLE=SQLite vocabulary: sqlite/open, prepare, bind-*, step, reset, finalize, exec, close (with the sqlite feature)

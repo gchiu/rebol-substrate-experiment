@@ -1,0 +1,5 @@
+SQLite vocabulary: sqlite/open, prepare, bind-*, step, exec, close (sqlite feature).
+
+Ordinary Glon over the sqlite feature's host request/reply boundary: requests
+wait in a bounded queue and each result row, completion or error is handed to
+the caller's closures.  Needs strings-ext and loop.  Source: modules/sqlite.glon.

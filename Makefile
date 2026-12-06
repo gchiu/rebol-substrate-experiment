@@ -450,14 +450,26 @@ GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB
 #                       with every other module, independent of task)
 #   MODULES=net         GPK-2 HC2: HTTPS client (GET) over the system libcurl
 #                       + net.glon; independent of http; needs loop
+#   MODULES=sec         ACCT-R: OpenSSL security primitives (CSPRNG, SHA-256,
+#                       scrypt, constant-time compare, clock) + sec.glon;
+#                       needs loop.  From Glon Worlds W5.10.
+#   MODULES=sqlite      ACCT-R: bounded SQLite database/statement vocabulary
+#                       over the system libsqlite3 + sqlite.glon; databases are
+#                       confined to the --io-root grant; needs loop.  From
+#                       Glon Worlds W5.10.
 #
 # Unknown names fail at build time.  Modules are additive: a minimal build
 # never compiles or links any module object, source or Glon library.
 comma := ,
 GLON_MODULE_LIST := $(subst $(comma), ,$(strip $(MODULES)))
-GLON_MODULE_UNKNOWN := $(filter-out file http task loop net,$(GLON_MODULE_LIST))
+GLON_MODULE_UNKNOWN := $(filter-out file http task loop net sec sqlite,$(GLON_MODULE_LIST))
 ifneq ($(strip $(GLON_MODULE_UNKNOWN)),)
-  $(error unknown MODULES='$(MODULES)'; supported values: file, http, task, loop, net and combinations)
+  $(error unknown MODULES='$(MODULES)'; supported values: file, http, task, loop, net, sec, sqlite and combinations)
+endif
+ifneq ($(filter sec sqlite,$(GLON_MODULE_LIST)),)
+  ifeq ($(filter loop,$(GLON_MODULE_LIST)),)
+    $(error MODULES=sec and MODULES=sqlite need loop (sec.glon and sqlite.glon use loop/*): use MODULES=$(MODULES),loop)
+  endif
 endif
 ifneq ($(filter net,$(GLON_MODULE_LIST)),)
   ifeq ($(filter loop,$(GLON_MODULE_LIST)),)
@@ -527,6 +539,29 @@ ifneq ($(filter net,$(GLON_MODULE_LIST)),)
   GLON_MODULE_LDLIBS += -pthread $(CURL_LIBS)
 endif
 
+# ACCT-R R1: the security primitives link the system OpenSSL 3 (as http
+# does); SQLite links the system libsqlite3 and reuses the file backend's path
+# confinement, compiled here when the file module itself is not selected.
+ifneq ($(filter sec,$(GLON_MODULE_LIST)),)
+  GLON_MODULE_SRCS += glon_sec.c
+  GLON_MODULE_CFLAGS += -DGLON_MODULE_SEC -DR0S1_HOST_VALUES $(OPENSSL_CFLAGS)
+  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/sec.glon
+  GLON_MODULE_LDLIBS += $(OPENSSL_LIBS)
+endif
+ifneq ($(filter sqlite,$(GLON_MODULE_LIST)),)
+  GLON_MODULE_SRCS += glon_sqlite.c
+  GLON_MODULE_CFLAGS += -DGLON_MODULE_SQLITE -DGLON_IO_RESOLVE_PATH -DR0S1_HOST_VALUES $(SQLITE_CFLAGS)
+  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/sqlite.glon
+  GLON_MODULE_LDLIBS += $(SQLITE_LIBS)
+  ifeq ($(filter file,$(GLON_MODULE_LIST)),)
+    ifeq ($(OS),Windows_NT)
+      GLON_MODULE_SRCS += glon_io_file_windows.c
+    else
+      GLON_MODULE_SRCS += glon_io_file_posix.c
+    endif
+  endif
+endif
+
 # GPK-1 R3: the host value builder (r0_s1_hv_*; no emitted code) behind
 # --host-bridge native in the file and HTTP modules; source stays the default.
 # The net module delivers every response through it (HC2).
@@ -557,7 +592,7 @@ GLON_TARGET_LIBS = $(GLON_LIBS) $(GLON_MODULE_LIBS)
 # glon-lib/<name>.glon beside glon and become glon's outputs, so the C5
 # manifest hashes them.  A program loads them by naming them before its own
 # files (glon glon-lib/list.glon app.glon).  Without CONFIG nothing changes.
-GLON_RULED_LIBS := prelude binding strings strings-ext file file-stream http task loop net
+GLON_RULED_LIBS := prelude binding strings strings-ext file file-stream http task loop net sec sqlite
 glon-stage-name = $(word 1,$(subst :, ,$(1)))
 glon-stage-path = $(word 2,$(subst :, ,$(1)))
 CONFIG_STAGE_EXTRA := $(foreach e,$(CONFIG_STAGE_LIBS),$(if $(filter $(call glon-stage-name,$(e)),$(GLON_RULED_LIBS)),,$(e)))
@@ -697,6 +732,14 @@ $(GLON_LIB_DIR)/task.glon: modules/task.glon
 	cp $< $@
 
 $(GLON_LIB_DIR)/loop.glon: modules/loop.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+$(GLON_LIB_DIR)/sec.glon: modules/sec.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+$(GLON_LIB_DIR)/sqlite.glon: modules/sqlite.glon
 	@mkdir -p $(GLON_LIB_DIR)
 	cp $< $@
 
@@ -1285,6 +1328,34 @@ config-block-parse-test:
 config-net-test:
 	sh tests/config/net_test.sh
 .PHONY: config-net-test
+
+# ACCT-R R1: the sec and sqlite capabilities (ported from Glon Worlds W5.10).
+# C unit tests of the host modules, then the Worlds acceptance programs
+# against a glon built with each capability.  Not part of `make test`.
+sec-test: tests/security-g3c/sec_tests.c glon_sec.c glon_sec.h
+	$(CC) $(CFLAGS) $(OPENSSL_CFLAGS) -I. -o sec-test tests/security-g3c/sec_tests.c glon_sec.c $(OPENSSL_LIBS)
+	./sec-test
+.PHONY: sec-test
+
+sqlite-test: tests/sqlite-g3d/sqlite_tests.c glon_sqlite.c glon_sqlite.h glon_io_file_posix.c glon_io_file.h
+	$(CC) $(CFLAGS) $(SQLITE_CFLAGS) -DGLON_IO_RESOLVE_PATH -I. -o sqlite-test tests/sqlite-g3d/sqlite_tests.c glon_sqlite.c glon_io_file_posix.c $(SQLITE_LIBS)
+	@set -e; d=$$(mktemp -d); ./sqlite-test "$$d"
+.PHONY: sqlite-test
+
+sec-acceptance-test: sec-test
+	$(MAKE) --no-print-directory glon MODULES=sec,loop MEM_PROFILE=server-https
+	python3 tests/security-g3c/acceptance.py --glon ./glon
+.PHONY: sec-acceptance-test
+
+# ACCT-R R1 acceptance (Linux; many builds): sh tests/config/acct_r1_test.sh
+config-acct-r1-test:
+	sh tests/config/acct_r1_test.sh
+.PHONY: config-acct-r1-test
+
+sqlite-acceptance-test: sqlite-test
+	$(MAKE) --no-print-directory glon MODULES=sqlite,loop MEM_PROFILE=server-https
+	python3 tests/sqlite-g3d/acceptance.py --glon ./glon
+.PHONY: sqlite-acceptance-test
 
 # GPK-2 L3: the promoted shop libraries through the native glon command:
 # staging, manifest hashes, independent loading, a functional script, the

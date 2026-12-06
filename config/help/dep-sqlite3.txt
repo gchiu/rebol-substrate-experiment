@@ -1,0 +1,5 @@
+SQLite 3 development files, for the sqlite feature.
+
+On Debian/Ubuntu: apt-get install libsqlite3-dev.  glon links the system's
+shared libsqlite3; nothing is bundled.  Or point SQLITE_CFLAGS and
+SQLITE_LIBS at another installation.

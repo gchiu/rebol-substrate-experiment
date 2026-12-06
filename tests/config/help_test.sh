@@ -6,7 +6,8 @@
 #   - every config/presets/*.config is a validated, buildable selection
 #     (VALID, SUPPORTED) with title, group, order and help; groups are the
 #     documented seven, Intent and Games only as help;
-#   - nothing offers intent or SQLite; Worlds is the development base.
+#   - nothing offers intent; no preset selects SQLite (an optional
+#     capability since ACCT-R); Worlds is the development base.
 # Needs only sh and awk (no compiler).
 set -u
 cd "$(dirname "$0")/../.."
@@ -59,7 +60,7 @@ done
 ls config/presets | grep -q -i -E 'intent|games' && bad "an Intent or Games preset file exists" || ok "Intent and Games have no preset file (help only)"
 grep -r -l -i 'intent' config/presets config/options config/libraries config/deps config/validated.list 2>/dev/null | grep -q . \
   && bad "intent appears in the buildable catalogue" || ok "intent is in no preset, option, library, dependency or validated combination"
-grep -r -l -i 'sqlite' config/presets config/help 2>/dev/null | grep -q . && bad "SQLite is offered" || ok "no preset or help offers SQLite"
+grep -r -l -i 'sqlite' config/presets 2>/dev/null | grep -q . && bad "a preset selects SQLite" || ok "no preset selects SQLite (optional capability only)"
 [ "$(sed -n 's/^# title: //p' config/presets/worlds-base.config)" = "Worlds development base" ] && grep -q 'not a complete Glon Worlds (W5.7) server' config/presets/worlds-base.config \
   && ok "Worlds: 'Worlds development base', not a complete W5.7 server" || bad "Worlds title/wording"
 nh=0; for f in config/presets/*.config; do

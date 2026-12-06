@@ -1,0 +1,78 @@
+;; K2 M2: W5.7-shaped authentication primitive chain.
+;; Mirrors examples/glon-worlds-g3b/server.glon:
+;;   registration: sec/random 16 -> sec/hex salt;
+;;                 sec/scrypt password salt 16384 8 1 32 -> sec/hex hash
+;;   login:        recompute with the stored salt; sec/ct-eq hash/stored
+;;   session:      sec/random 48 -> sec/hex token; sec/sha256 token -> sec/hex
+;; Expected: AUTH_MIRROR_PASS.
+[
+password: "correct horse battery staple"
+fail: func [e] [ s/print "AUTH_MIRROR_FAIL" ]
+
+sec/random 16
+    func [salt-raw] [
+        salt: sec/hex salt-raw
+        either = 32 s/length salt [
+            s/print "AUTH_MIRROR_SALT_OK"
+        ] [
+            s/print "AUTH_MIRROR_SALT_BAD"
+        ]
+        sec/scrypt password salt 16384 8 1 32
+            func [hash] [
+                hash-hex: sec/hex hash
+                either = 64 s/length hash-hex [
+                    s/print "AUTH_MIRROR_HASH_OK"
+                ] [
+                    s/print "AUTH_MIRROR_HASH_BAD"
+                ]
+                sec/scrypt password salt 16384 8 1 32
+                    func [again] [
+                        stored: sec/hex again
+                        sec/ct-eq hash-hex stored
+                            func [eq] [
+                                either eq [
+                                    s/print "AUTH_MIRROR_LOGIN_OK"
+                                ] [
+                                    s/print "AUTH_MIRROR_LOGIN_BAD"
+                                ]
+                                sec/scrypt "wrong password" salt 16384 8 1 32
+                                    func [bad] [
+                                        sec/ct-eq hash-hex sec/hex bad
+                                            func [eq2] [
+                                                either = 0 eq2 [
+                                                    s/print "AUTH_MIRROR_REJECT_OK"
+                                                ] [
+                                                    s/print "AUTH_MIRROR_REJECT_BAD"
+                                                ]
+                                                sec/random 48
+                                                    func [tok] [
+                                                        token-hex: sec/hex tok
+                                                        sec/sha256 token-hex
+                                                            func [th] [
+                                                                th-hex: sec/hex th
+                                                                tok-ok: either = 96 s/length token-hex [
+                                                                    = 64 s/length th-hex
+                                                                ] [ 0 ]
+                                                                either tok-ok [
+                                                                    s/print "AUTH_MIRROR_TOKEN_OK"
+                                                                ] [
+                                                                    s/print "AUTH_MIRROR_TOKEN_BAD"
+                                                                ]
+                                                                s/print "AUTH_MIRROR_PASS"
+                                                            ]
+                                                            :fail
+                                                    ]
+                                                    :fail
+                                            ]
+                                            :fail
+                                    ]
+                                    :fail
+                            ]
+                            :fail
+                    ]
+                    :fail
+            ]
+            :fail
+    ]
+    :fail
+]

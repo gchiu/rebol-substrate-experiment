@@ -192,6 +192,21 @@ refused as `protocol`, since truncation cannot be detected. Run with `--allow-ne
 (optionally `--net-allow-host H`, `--net-ca-file F`, `--net-max-body N`,
 `--net-report`). See `docs/design/GPK-2-HC2-HTTPS-CLIENT.md`.
 
+## Security primitives and SQLite (MODULES=sec / sqlite, ACCT-R, provisional)
+
+Ported unchanged from Glon Worlds W5.10; each is an independent GPK-2
+capability that needs `loop`, Linux only until verified elsewhere.
+`MODULES=sec,loop` links the system OpenSSL 3: `sec/random`, `sec/sha256`,
+`sec/scrypt`, `sec/ct-eq`, `sec/time`, `sec/hex` (primitives only, no
+authentication policy). `MODULES=sqlite,loop` links the system libsqlite3:
+`sqlite/open`, `prepare`, `bind-int|text|null|blob`, `step`, `reset`, `clear`,
+`finalize`, `exec`, `close`, results in closures. Databases are confined to
+`--io-root` and need `--allow-file-read --allow-file-write` (the file
+capability is not required). Values of 512 bytes or more need
+`--host-bridge native`. Each library loads only when a source names `sec/` or
+`sqlite/`. In an `http` handler a reply still arrives after the response is
+taken; waiting for it is ACCT-R R2. `make config-acct-r1-test`.
+
 ## HTTPS vocabulary (built-in with MODULES=http)
 
 `http/listen port handler` installs a handler closure. The handler receives an
