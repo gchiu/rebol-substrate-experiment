@@ -1,0 +1,126 @@
+;; ACCT-R R2 --http-bridge test app.  The SQLite database is bridge.db in the
+;; --io-root directory the test passes.
+;;   /echo      "<method>|<query>|<body>|<X-CSRF-Token>": isolation, headers
+;;   /len       the request body length
+;;   /count     a counter: serialised evaluation shows each value once
+;;   /sha       sec/sha256 of the query, answered from the sec callback
+;;   /scrypt    sec/scrypt of the query (N 1024), answered from the callback
+;;   /put       stores the query in SQLite; the response is the new row count,
+;;              read in a chain of SQLite callbacks
+;;   /cb-boom   the sec callback raises before responding: 500 "no response"
+;;   /cb-late   the sec callback responds, then raises: its 200 stands
+;;   /boom      the handler raises: 500
+;;   /none      the handler never responds: 500 "no response"
+;;   /slow      a busy loop of 10,000 x the query's length, then "slow"
+;;   /stop      responds "stopping", then http/stop
+[
+  n: 0
+  db: none
+  sqlite/open "bridge.db"
+    func [h] [
+      db: h
+      sqlite/exec db "CREATE TABLE IF NOT EXISTS kv(id INTEGER PRIMARY KEY, v TEXT NOT NULL)"
+        func [x] [ none ]
+        func [e] [ s/print "BRIDGE_APP_SCHEMA_FAIL" ]
+    ]
+    func [e] [ s/print "BRIDGE_APP_OPEN_FAIL" ]
+
+  text: "text/plain; charset=utf-8"
+  csrf: func [request] [
+    t: http/header request "X-CSRF-Token"
+    either t [ t ] [ "-" ]
+  ]
+  fail: func [request] [
+    func [e] [ http/respond request 500 text "service failed" ]
+  ]
+  store: func [request value] [
+    sqlite/prepare db "INSERT INTO kv(v) VALUES (?)"
+      func [ins] [
+        sqlite/bind-text ins 1 value
+          func [b] [
+            sqlite/step ins
+              func [d] [
+                sqlite/finalize ins
+                  func [f] [
+                    sqlite/prepare db "SELECT count(*) FROM kv"
+                      func [sel] [
+                        sqlite/step sel
+                          func [row] [
+                            c: block-at row 0
+                            sqlite/finalize sel
+                              func [f2] [
+                                http/respond request 200 text s/from-int c
+                              ]
+                              fail request
+                          ]
+                          fail request
+                      ]
+                      fail request
+                  ]
+                  fail request
+              ]
+              fail request
+          ]
+          fail request
+      ]
+      fail request
+  ]
+  handler: func [request] [
+    p: http/path request
+    either str-eq p "/echo" [
+      http/respond request 200 text
+        reduce [ http/method request "|" http/query request "|" http/body request "|" csrf request ]
+    ] [
+    either str-eq p "/len" [
+      http/respond request 200 text s/from-int s/length http/body request
+    ] [
+    either str-eq p "/count" [
+      n: + n 1
+      http/respond request 200 text s/from-int n
+    ] [
+    either str-eq p "/sha" [
+      sec/sha256 http/query request
+        func [d] [ http/respond request 200 text sec/hex d ]
+        fail request
+    ] [
+    either str-eq p "/scrypt" [
+      sec/scrypt http/query request "bridge-salt" 1024 8 1 32
+        func [d] [ http/respond request 200 text sec/hex d ]
+        fail request
+    ] [
+    either str-eq p "/put" [
+      store request http/query request
+    ] [
+    either str-eq p "/cb-boom" [
+      sec/sha256 "x"
+        func [d] [ raise create-sin 'app 'callback-boom "test failure" ]
+        fail request
+    ] [
+    either str-eq p "/cb-late" [
+      sec/sha256 "x"
+        func [d] [
+          http/respond request 200 text "late"
+          raise create-sin 'app 'callback-late "test failure"
+        ]
+        fail request
+    ] [
+    either str-eq p "/boom" [
+      raise create-sin 'app 'boom "test failure"
+    ] [
+    either str-eq p "/none" [
+      none
+    ] [
+    either str-eq p "/slow" [
+      i: 0
+      loop/repeat * 10000 s/length http/query request [ i: + i 1 ]
+      http/respond request 200 text "slow"
+    ] [
+    either str-eq p "/stop" [
+      http/respond request 200 text "stopping"
+      http/stop
+    ] [
+      http/respond request 404 text "not found"
+    ] ] ] ] ] ] ] ] ] ] ] ]
+  ]
+  http/listen 8443 :handler
+]

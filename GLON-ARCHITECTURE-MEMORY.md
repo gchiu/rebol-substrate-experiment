@@ -982,7 +982,25 @@ mutex is released. Requests that arrive after `http/stop` or beyond
 `--http-max-requests` get 503 without entering Glon. The main thread loads the
 application and then only polls shutdown/counter state under the mutex.
 Network connection overlap is not Glon task concurrency. There is no
-asynchronous continuation. A handler `SIN!` is caught by `judge` in
+asynchronous continuation in the default mode.
+
+**[DECISION] ACCT-R R2 `--http-bridge` (opt-in, 2026-12-07) [IMPLEMENTED,
+LOCAL].** Adapted from Glon Worlds W5.10 H2A onto the same worker pool. A
+worker queues its request in a bounded slot (one per possible worker) and
+waits; the main thread is the only thread that enters Glon. It runs
+`http/dispatch`, drains sec/SQLite and file work until none remains (so a
+callback can still `http/respond` for the current request, replacing the "no
+response" placeholder), then `http/take-response`; the worker writes the
+copy. The mutex guards the slots and counters only and is released while Glon
+runs, so workers keep accepting and queueing. A request still queued after
+`--http-timeout-ms` gets 503 and never enters Glon; a running one is never
+interrupted. Requests queued at `http/stop`, a signal or the stop event get
+503, and answers already made are delivered before CivetWeb stops (bounded by
+the timeout). With the bridge, a sec/SQLite callback's uncaught `SIN!` is
+reported and fails only its request (the reply bookkeeping is already done);
+a resource error or halt still stops the server. `http/current` now stays set
+until `http/take-response` in both modes. Tests: `make https-bridge-test`
+(the stall suite in both modes, `tests/https-bridge/`). A handler `SIN!` is caught by `judge` in
 `http/dispatch` and becomes a 500; a machine fail-stop is not judgeable and
 stops the listener rather than continuing with a possibly inconsistent runtime.
 
@@ -1076,10 +1094,16 @@ and firewall, non-root service unit, dependency maintenance) remains.
 ### HTTPS server G3 (2026-11-20) — [IMPLEMENTED, LOCAL, OPT-IN BUILD]
 
 **[DECISION] Bounded request body and headers, application decoding.** The host
-reads at most `--http-max-body` bytes (default 2,048; hard 4,096) into a bounded
+reads at most `--http-max-body` bytes (default 2,048; hard 4,096, or 65,536 on a
+profile whose managed heap is at least 1,048,576 cells: ACCT-R R2) into a bounded
 buffer and passes them to the persistent session as ordinary managed strings:
 `[ http/dispatch id method path query body headers ]`. Request headers are a
-bounded block of pairs (16 max, 64-byte names, 256-byte values). Glon accessors
+bounded block of pairs (16 max, 32 since ACCT-R R2, which found a browser's
+headers plus `X-CSRF-Token` exceed 16; 64-byte names, 256-byte values). The
+source-form bridge passes strings as literals of at most 511 bytes: a longer
+body is 413, a longer path or query 414 and a longer header 431 before
+dispatch (previously a dispatch failure that stopped the server); larger ones
+need `--host-bridge native`. Glon accessors
 `http/body`, `http/header` and `http/content-type` use the same active-id check
 as G2; stale or foreign handles raise the existing `SIN! 'http 'stale-request`.
 URL-encoded forms and a deliberately restricted flat JSON object of string

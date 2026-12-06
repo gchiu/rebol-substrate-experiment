@@ -154,7 +154,10 @@ http/stopped?: func [] [
 ]
 
 ;; Called by the host for one completed request.  Handler errors become a 500
-;; response; the host never loses track of the request id.
+;; response; the host never loses track of the request id.  The request stays
+;; current until http/take-response: with --http-bridge the host first drains
+;; file/sec/SQLite work, so a callback may still call http/respond for it (its
+;; response replaces the "no response" placeholder).
 http/dispatch: func [id method path query body headers] [
     http/current: reduce [ id method path query body headers ]
     http/response: none
@@ -168,15 +171,16 @@ http/dispatch: func [id method path query body headers] [
             http/response: reduce [ id 500 "text/plain; charset=utf-8" none "no response" ]
         ]
     ]
-    http/current: none
     none
 ]
 
-;; Consumed by the host immediately after dispatch.  Clearing the stored
-;; response here drops the last Glon reference; the collector reclaims it.
+;; Consumed by the host after dispatch (and, with --http-bridge, the drain).
+;; Clearing the stored response here drops the last Glon reference; the
+;; collector reclaims it.  The request is no longer current afterwards.
 http/take-response: func [] [
     r: http/response
     http/response: none
+    http/current: none
     r
 ]
 ]

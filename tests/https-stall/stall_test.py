@@ -18,7 +18,9 @@ Checks (bounded, loopback only, port 8443, the G1 self-signed certificate):
     1..64 exactly once
   4 the server's report: requests = completed, no errors
 
-usage: stall_test.py --glon ./glon
+usage: stall_test.py --glon ./glon [--bridge]
+  --bridge runs every server with --http-bridge (ACCT-R R2): the same checks
+  must hold when the main thread runs Glon for the workers.
 """
 import argparse, http.client, os, socket, ssl, subprocess, sys, threading, time
 
@@ -36,6 +38,7 @@ except ImportError:
     create_stop_event = lambda: (None, None)
     set_stop_event = close_stop_event = lambda h: None
 EVENTS = {}
+EXTRA = []                       # --bridge: ["--http-bridge"]
 CTX = ssl.create_default_context(); CTX.check_hostname = False; CTX.verify_mode = ssl.CERT_NONE
 
 passed = failed = 0
@@ -56,7 +59,7 @@ def start(glon, *flags):
         time.sleep(0.1)
     name, handle = create_stop_event()
     ev = ["--http-stop-event", name] if name else []
-    p = subprocess.Popen([glon, "--http-cert", CERT, "--http-keep-alive", "--http-report", *ev, *flags, APP],
+    p = subprocess.Popen([glon, "--http-cert", CERT, "--http-keep-alive", "--http-report", *ev, *EXTRA, *flags, APP],
                          stderr=subprocess.PIPE, text=True)
     EVENTS[p.pid] = handle
     for _ in range(100):
@@ -243,7 +246,9 @@ def static_files(a):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--glon", required=True)
     ap.add_argument("--static", help="directory for --http-root (builds with static serving)")
+    ap.add_argument("--bridge", action="store_true", help="run every server with --http-bridge")
     a = ap.parse_args()
+    if a.bridge: EXTRA.append("--http-bridge")
     print("== 1 control: one worker, one silent connection, 3 s request timeout")
     p = start(a.glon, "--http-threads", "1", "--http-timeout-ms", "3000"); held = []
     try:

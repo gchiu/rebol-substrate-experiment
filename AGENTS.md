@@ -204,8 +204,11 @@ authentication policy). `MODULES=sqlite,loop` links the system libsqlite3:
 `--io-root` and need `--allow-file-read --allow-file-write` (the file
 capability is not required). Values of 512 bytes or more need
 `--host-bridge native`. Each library loads only when a source names `sec/` or
-`sqlite/`. In an `http` handler a reply still arrives after the response is
-taken; waiting for it is ACCT-R R2. `make config-acct-r1-test`.
+`sqlite/`. In an `http` handler a reply arrives after the response is taken
+unless the server runs with `--http-bridge` (ACCT-R R2): the main thread then
+runs each request and drains sec/SQLite/file work before taking its response,
+so a callback can call `http/respond`; a callback's uncaught `SIN!` fails only
+its request. `make config-acct-r1-test`, `make https-bridge-test`.
 
 ## HTTPS vocabulary (built-in with MODULES=http)
 
@@ -320,7 +323,10 @@ not expose the experimental server to the public internet.
 
 Known limits of this preview: HTTPS handlers are serialised (transport
 workers are concurrent: `--http-threads N`, default 32; a connection that
-sends no request holds a worker until the request timeout); the membership register passed a 200-record
+sends no request holds a worker until the request timeout; at most 32 request
+headers reach Glon; bodies up to 4,096 bytes, or 65,536 on a profile with a
+managed heap of 1,048,576 cells or more, and strings over 511 bytes need
+`--host-bridge native`); the membership register passed a 200-record
 restart but not 10,000; 100,000-request endurance is uncompleted; JSON nesting
 and collection sizes are bounded; persistence has no fsync/power-failure
 guarantee; authentication/authorisation/CSRF and production hardening are

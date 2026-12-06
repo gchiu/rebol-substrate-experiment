@@ -353,7 +353,7 @@ static void module_usage(void) {
         " [--http-cert FILE] [--http-bind ADDR] [--http-max-requests N]\n"
         "            [--http-timeout-ms N] [--http-max-request-size N]\n"
         "            [--http-max-body N] [--http-keep-alive] [--http-threads N] [--http-report]\n"
-        "            [--http-stop-event NAME]");
+        "            [--http-stop-event NAME] [--http-bridge]");
 #endif
 #ifdef GLON_MODULE_NET
     fprintf(stderr,
@@ -436,6 +436,8 @@ static int parse_module_options(int argc, char **argv, int *first_file,
             o->http.max_body = v;
         } else if (!strcmp(a, "--http-keep-alive")) {
             o->http.keep_alive = 1;
+        } else if (!strcmp(a, "--http-bridge")) {
+            o->http.bridge = 1;
         } else if (!strcmp(a, "--http-threads")) {
             unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) ||
                            v == 0 || v > GLON_HTTP_THREADS_MAX) return -1;
@@ -1138,6 +1140,24 @@ static int run_expression(const char *src, r0_s1_outcome *oc) {
 #endif
 
 #if defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC)
+/* ACCT-R R2: with --http-bridge a sec/SQLite callback that raises an uncaught
+ * SIN! fails only its own request: it is reported and the drain goes on
+ * (sqlite/reply and sec/reply finish their bookkeeping before the callback
+ * runs).  Any other failed outcome, and every failure without the bridge,
+ * still stops the CLI. */
+static int contain_callback_sin;
+static int callback_outcome(const r0_s1_outcome *oc, const char *what,
+                            char *err, size_t errcap) {
+    if (oc->status == R0S1_OUT_OK) return 0;
+    report_outcome(oc, what);
+    if (contain_callback_sin && oc->status == R0S1_OUT_UNCAUGHT_SIN) {
+        fprintf(stderr, "glon: %s: callback error contained; the server continues\n", what);
+        return 0;
+    }
+    snprintf(err, errcap, "%s callback failed (status %d)", what, oc->status);
+    return -1;
+}
+
 /* Run a natively built reply program exactly where run_expression would run
  * the equivalent parsed source, then restore the loader frontier. */
 static int run_hv_program(r0_s1_hv *h, cell prog, const char *what,
@@ -1151,12 +1171,7 @@ static int run_hv_program(r0_s1_hv *h, cell prog, const char *what,
     r0_s1_outcome oc;
     (void)r0_s1_session_run_block(prog, &oc);
     r0_s1_hv_end(h);
-    if (oc.status != R0S1_OUT_OK) {
-        report_outcome(&oc, what);
-        snprintf(err, errcap, "%s callback failed (status %d)", what, oc.status);
-        return -1;
-    }
-    return 0;
+    return callback_outcome(&oc, what, err, errcap);
 }
 #endif
 
@@ -1447,12 +1462,7 @@ static int run_sqlite_reply(uint32_t id, int op,
     (void)op;
     r0_s1_outcome oc;
     (void)run_expression(src, &oc);
-    if (oc.status != R0S1_OUT_OK) {
-        report_outcome(&oc, "sqlite/reply");
-        snprintf(err, errcap, "sqlite/reply callback failed (status %d)", oc.status);
-        return -1;
-    }
-    return 0;
+    return callback_outcome(&oc, "sqlite/reply", err, errcap);
 }
 
 static int drain_sqlite(glon_sqlite_service *svc, char *err, size_t errcap) {
@@ -1604,12 +1614,7 @@ static int run_sec_reply(uint32_t id, int ok,
     }
     r0_s1_outcome oc;
     (void)run_expression(src, &oc);
-    if (oc.status != R0S1_OUT_OK) {
-        report_outcome(&oc, "sec/reply");
-        snprintf(err, errcap, "sec/reply callback failed (status %d)", oc.status);
-        return -1;
-    }
-    return 0;
+    return callback_outcome(&oc, "sec/reply", err, errcap);
 }
 
 /* Returns -1 on an error, 0 when no request was pending, and 1 after at least
@@ -1719,6 +1724,17 @@ static int pump_services(void *user) {
     (void)user;
     return 0;
 #endif
+}
+
+/* R2 (--http-bridge): the pre-response drain of sec/SQLite work, reporting
+ * progress (1 ran a callback, 0 nothing queued, -1 failure) so the listener
+ * can alternate it with the file pump until both are empty. */
+static int pump_pre(void *user) {
+    (void)user;
+    char err[512];
+    int r = drain_pre(err, sizeof err);
+    if (r < 0) fprintf(stderr, "glon: sec/sqlite: %s\n", err);
+    return r;
 }
 #endif
 
@@ -1973,12 +1989,19 @@ int main(int argc, char **argv) {
         }
 #endif
 #if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
+        if (opts.http.bridge) {         /* R2: sec/SQLite drain before the response */
+            contain_callback_sin = 1;
+            opts.http.pre_pump = pump_pre;
+            opts.http.pre_pump_user = NULL;
+        }
 #ifdef GLON_MODULE_FILE
         int hr = glon_http_run(&opts.http, opts.http_report,
-                               pump_services, io, http_err, sizeof http_err);
+                               opts.http.bridge ? pump_file_io : pump_services, io,
+                               http_err, sizeof http_err);
 #else
         int hr = glon_http_run(&opts.http, opts.http_report,
-                               pump_services, NULL, http_err, sizeof http_err);
+                               opts.http.bridge ? NULL : pump_services, NULL,
+                               http_err, sizeof http_err);
 #endif
 #elif defined(GLON_MODULE_FILE)
         int hr = glon_http_run(&opts.http, opts.http_report,

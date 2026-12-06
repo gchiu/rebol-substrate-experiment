@@ -812,6 +812,20 @@ https-stall-test:
 	tests/https-g1/make-cert.sh
 	python3 tests/https-stall/stall_test.py --glon ./glon
 
+# ACCT-R R2: --http-bridge.  The stall checks again with the bridge on, then
+# deferred sec/SQLite responses, callback errors, 32 headers, 64 KiB bodies,
+# queue timeout and shutdown (tests/https-bridge/).  Leaves the minimal
+# MODULES=http binary as ./glon.
+.PHONY: https-bridge-test
+https-bridge-test:
+	$(MAKE) --no-print-directory glon MODULES=http
+	tests/https-g1/make-cert.sh
+	python3 tests/https-stall/stall_test.py --glon ./glon
+	python3 tests/https-stall/stall_test.py --glon ./glon --bridge
+	$(MAKE) --no-print-directory glon MODULES=http,loop,sec,sqlite MEM_PROFILE=server
+	python3 tests/https-bridge/bridge_test.py --glon ./glon
+	$(MAKE) --no-print-directory glon MODULES=http
+
 https-g1-test:
 	$(MAKE) --no-print-directory glon MODULES=
 	@./glon tests/https-g1/minimal-smoke.glon | grep -qx minimal-ok

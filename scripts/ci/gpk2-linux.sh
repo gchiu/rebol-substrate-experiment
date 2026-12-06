@@ -106,6 +106,7 @@ run_step config-string-parse env GPK2_STRPARSE_OUT="$(cd "$LOG_DIR" && pwd)/stri
 run_step config-block-parse env GPK2_BLOCKPARSE_OUT="$(cd "$LOG_DIR" && pwd)/block-parse" make config-block-parse-test
 run_step config-menu env GPK2_MENU_BUILD=1 GPK2_MENU_REAL_TUI=1 make menuconfig-test
 run_step acct-r1 make config-acct-r1-test
+run_step https-bridge make https-bridge-test
 # C5: WASM validation (full suite) in a separate worktree of HEAD, so its
 # rebuilt (partly tracked) modules do not dirty this tree; the manifests then
 # record its result.

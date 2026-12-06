@@ -29,6 +29,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #define GLON_HTTP_SRC_CAP 65536
 #define GLON_HTTP_CTYPE_CAP ((size_t)GLON_HTTP_TYPE_CAP)
@@ -43,6 +44,24 @@ typedef struct {
     unsigned char body[GLON_HTTP_RESPONSE_CAP];
 } http_response;
 
+/* --http-bridge (ACCT-R R2): one slot per CivetWeb worker.  The request data
+ * stay on the waiting worker's stack (it cannot return while its slot is
+ * QUEUED or PROCESSING); the main thread writes the response into *resp. */
+enum { BRIDGE_EMPTY = 0, BRIDGE_QUEUED, BRIDGE_PROCESSING, BRIDGE_DONE };
+
+typedef struct {
+    int state;
+    unsigned long id;
+    const char *method, *path, *query;
+    const unsigned char *body;
+    size_t body_len;
+    const struct mg_request_info *ri;
+    http_response *resp;
+    int counted;                      /* a Glon response (completed++) */
+    int stopping;                     /* the application asked to stop */
+    unsigned long long deadline;      /* ms: still QUEUED then -> 503 */
+} http_bridge_slot;
+
 typedef struct {
     glon_http_config cfg;
     glon_http_pump_fn pump;
@@ -54,11 +73,12 @@ typedef struct {
     int stopping;                     /* under lock: no further dispatch (http/stop) */
     unsigned long inflight;           /* under lock: dispatched, response not yet written */
     unsigned long next_id;
-    unsigned long current_id;
     unsigned long requests;
     unsigned long errors;
     unsigned long write_failures;
     unsigned long rejected;
+    pthread_cond_t cond;              /* --http-bridge: slot state changed */
+    http_bridge_slot slot[GLON_HTTP_THREADS_MAX];
 } http_state;
 
 static http_state http;
@@ -525,6 +545,232 @@ static void http_count(unsigned long *counter) {
     pthread_mutex_unlock(&http.lock);
 }
 
+/* --http-bridge: drain sec/SQLite (pre_pump) and file (pump) work until none
+ * remains; a callback of one may queue work for the other.  -1 on failure. */
+static int http_drain_services(void) {
+    for (int round = 0; round < 100000; round++) {
+        int pre = 0;
+        if (http.cfg.pre_pump) {
+            pre = http.cfg.pre_pump(http.cfg.pre_pump_user);
+            if (pre < 0) return -1;
+        }
+        if (http.pump && http.pump(http.pump_user) != 0) return -1;
+        if (pre == 0) {
+            if (http.cfg.pre_pump) {
+                pre = http.cfg.pre_pump(http.cfg.pre_pump_user);
+                if (pre < 0) return -1;
+                if (pre > 0) continue;
+            }
+            return 0;
+        }
+    }
+    return -1;
+}
+
+/* What one Glon turn did; the caller applies it to `http` under http.lock. */
+typedef struct {
+    int counted;                      /* a Glon response (completed++) */
+    int stopping;                     /* the application asked to stop */
+    int error;                        /* http.errors++ */
+    int fatal;                        /* the session can no longer serve */
+} http_turn;
+
+static void http_turn_apply(const http_turn *t) {
+    if (t->error) http.errors++;
+    if (t->fatal) http.fatal = 1;
+    if (t->stopping) http.stopping = 1;
+}
+
+/* One Glon turn for request `id`: http/dispatch, then (with --http-bridge)
+ * the drain, then http/take-response into *r.  Only the thread that may enter
+ * Glon calls it (the lock holder; with --http-bridge, the main thread), and it
+ * touches no shared server state: the outcome goes to *t. */
+static void http_serve(unsigned long id, const char *method, const char *path,
+                       const char *query, const unsigned char *body,
+                       size_t body_len, const struct mg_request_info *ri,
+                       http_response *r, http_turn *t) {
+    char err[256];
+    memset(t, 0, sizeof *t);
+    if (http_dispatch(id, method, path, query, body, body_len, ri,
+                      err, sizeof err) != 0) {
+        fprintf(stderr, "glon: http: dispatch %lu: %s\n", id, err);
+        t->error = t->fatal = 1;
+        http_fill_text(r, 500, "text/plain; charset=utf-8", "Glon dispatch failed");
+    } else if (http.cfg.bridge && http_drain_services() != 0) {
+        fprintf(stderr, "glon: http: request %lu: service drain failed\n", id);
+        t->error = t->fatal = 1;
+        http_fill_text(r, 500, "text/plain; charset=utf-8", "Glon service drain failed");
+    } else {
+        int have = 0;
+        if (http_take_response(id, r, &have, err, sizeof err) != 0) {
+            fprintf(stderr, "glon: http: response %lu: %s\n", id, err);
+            t->error = t->fatal = 1;
+            http_fill_text(r, 500, "text/plain; charset=utf-8", "Glon response failed");
+        } else if (!have) {
+            t->error = 1;
+            http_fill_text(r, 500, "text/plain; charset=utf-8", "no response");
+        } else {
+            t->counted = 1;
+        }
+    }
+    if (!t->fatal && http_app_stopped()) t->stopping = 1;
+}
+
+static unsigned long long http_now_ms(void) {
+#ifdef _WIN32
+    return (unsigned long long)GetTickCount64();
+#else
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (unsigned long long)ts.tv_sec * 1000ull
+         + (unsigned long long)ts.tv_nsec / 1000000ull;
+#endif
+}
+
+/* Wait (http.lock held) until a slot changes or `ms` pass. */
+static void http_bridge_wait(unsigned long long ms) {
+#ifdef _WIN32
+    SleepConditionVariableCS(&http.cond, &http.lock, (DWORD)ms);
+#else
+    struct timespec ts;
+    clock_gettime(CLOCK_REALTIME, &ts);
+    ts.tv_sec += (time_t)(ms / 1000ull);
+    ts.tv_nsec += (long)(ms % 1000ull) * 1000000L;
+    if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
+    pthread_cond_timedwait(&http.cond, &http.lock, &ts);
+#endif
+}
+
+/* Main thread, http.lock held on entry and return: run the oldest queued
+ * request.  Returns 1 if one ran.  One per call, so the caller checks for a
+ * stop between requests.  The lock is released while Glon runs, so workers
+ * keep queueing (and timing out) meanwhile; only this thread enters Glon. */
+static int http_bridge_run(void) {
+    /* A worker cannot take the lock to time itself out while Glon runs, so
+     * the owner expires overdue requests before choosing one. */
+    unsigned long long now = http_now_ms();
+    for (unsigned i = 0; i < GLON_HTTP_THREADS_MAX; i++) {
+        http_bridge_slot *q = &http.slot[i];
+        if (q->state != BRIDGE_QUEUED || now < q->deadline) continue;
+        http.rejected++;
+        http_fill_text(q->resp, 503, "text/plain; charset=utf-8",
+                       "timed out waiting for the Glon evaluator");
+        q->counted = q->stopping = 0;
+        q->state = BRIDGE_DONE;
+        pthread_cond_broadcast(&http.cond);
+    }
+    http_bridge_slot *s = NULL;
+    for (unsigned i = 0; i < GLON_HTTP_THREADS_MAX; i++) {
+        if (http.slot[i].state == BRIDGE_QUEUED && (!s || http.slot[i].id < s->id))
+            s = &http.slot[i];
+    }
+    if (!s) return 0;
+    s->state = BRIDGE_PROCESSING;
+    if (http.stopping || http.fatal) {
+        /* an earlier request asked to stop: this one never enters Glon */
+        http.rejected++;
+        http_fill_text(s->resp, 503, "text/plain; charset=utf-8", "server stopping");
+        s->counted = s->stopping = 0;
+    } else {
+        /* the slot is PROCESSING: its worker waits and no one else uses it */
+        http_turn t;
+        pthread_mutex_unlock(&http.lock);
+        http_serve(s->id, s->method, s->path, s->query, s->body, s->body_len,
+                   s->ri, s->resp, &t);
+        pthread_mutex_lock(&http.lock);
+        http_turn_apply(&t);
+        s->counted = t.counted;
+        s->stopping = t.stopping;
+    }
+    s->state = BRIDGE_DONE;
+    pthread_cond_broadcast(&http.cond);
+    return 1;
+}
+
+/* Main thread at shutdown, http.lock held: queued requests get 503. */
+static void http_bridge_cancel_queued(void) {
+    for (unsigned i = 0; i < GLON_HTTP_THREADS_MAX; i++) {
+        http_bridge_slot *s = &http.slot[i];
+        if (s->state != BRIDGE_QUEUED) continue;
+        http.rejected++;
+        http_fill_text(s->resp, 503, "text/plain; charset=utf-8", "server stopping");
+        s->counted = s->stopping = 0;
+        s->state = BRIDGE_DONE;
+    }
+    pthread_cond_broadcast(&http.cond);
+}
+
+/* Worker: queue the request for the main thread, wait for its response and
+ * write it after the lock is released. */
+static int http_bridge_request(struct mg_connection *conn, const char *method,
+                               const char *path, const char *query,
+                               const unsigned char *body, size_t body_len,
+                               const struct mg_request_info *ri) {
+    http_response r;
+    pthread_mutex_lock(&http.lock);
+    if (http.stopping || http.fatal ||
+        (http.cfg.max_requests &&
+         http.completed + http.inflight >= http.cfg.max_requests)) {
+        http.rejected++;
+        pthread_mutex_unlock(&http.lock);
+        return http_send_text(conn, 503, "text/plain; charset=utf-8",
+                              "server stopping") == 0 ? 503 : 500;
+    }
+    http_bridge_slot *s = NULL;
+    for (unsigned i = 0; i < GLON_HTTP_THREADS_MAX; i++)
+        if (http.slot[i].state == BRIDGE_EMPTY) { s = &http.slot[i]; break; }
+    if (!s) {                           /* more workers than slots: not configured */
+        http.rejected++;
+        pthread_mutex_unlock(&http.lock);
+        return http_send_text(conn, 503, "text/plain; charset=utf-8",
+                              "server busy") == 0 ? 503 : 500;
+    }
+    unsigned long id = ++http.next_id;
+    if (id == 0) id = ++http.next_id;   /* ids are opaque; skip 0 */
+    s->state = BRIDGE_QUEUED;
+    s->id = id;
+    s->method = method; s->path = path; s->query = query;
+    s->body = body; s->body_len = body_len; s->ri = ri;
+    s->resp = &r;
+    s->counted = s->stopping = 0;
+    http.requests++;
+    http.inflight++;
+    unsigned long long deadline = http_now_ms() + http.cfg.request_timeout_ms;
+    s->deadline = deadline;
+    pthread_cond_broadcast(&http.cond);
+    while (s->state != BRIDGE_DONE) {
+        if (s->state == BRIDGE_QUEUED) {
+            unsigned long long now = http_now_ms();
+            if (now >= deadline) {
+                /* never entered Glon: give the slot back */
+                s->state = BRIDGE_EMPTY;
+                http.rejected++;
+                http.inflight--;
+                pthread_mutex_unlock(&http.lock);
+                return http_send_text(conn, 503, "text/plain; charset=utf-8",
+                                      "timed out waiting for the Glon evaluator") == 0 ? 503 : 500;
+            }
+            http_bridge_wait(deadline - now < 1000ull ? deadline - now : 1000ull);
+        } else {
+            http_bridge_wait(1000ull);  /* PROCESSING: Glon work is not interrupted */
+        }
+    }
+    int counted = s->counted, stopping = s->stopping;
+    s->state = BRIDGE_EMPTY;
+    pthread_mutex_unlock(&http.lock);
+
+    int reply_status = r.status;
+    int send_failed = http_send_response(conn, &r) != 0;
+
+    pthread_mutex_lock(&http.lock);
+    if (send_failed && counted) http.write_failures++;   /* usually a client disconnect */
+    if (counted) http.completed++;
+    http.inflight--;
+    if (stopping) http.stop_requested = 1;
+    pthread_mutex_unlock(&http.lock);
+    return reply_status;
+}
+
 static int http_begin_request(struct mg_connection *conn) {
     const struct mg_request_info *ri = mg_get_request_info(conn);
     if (!ri) return 0;
@@ -541,6 +787,33 @@ static int http_begin_request(struct mg_connection *conn) {
         http_count(&http.rejected);
         return http_send_text(conn, 414, "text/plain; charset=utf-8",
                               "URI or query too long") == 0 ? 414 : 500;
+    }
+    /* The source-form bridge writes each string as a literal of at most
+     * GLON_HTTP_SOURCE_STRING_MAX values; a longer one would fail dispatch
+     * (and stop the server), so it is refused here. */
+#ifdef R0S1_HOST_VALUES
+    int source_form = !http.cfg.host_bridge_native;
+#else
+    int source_form = 1;
+#endif
+    if (source_form) {
+        if (strlen(path) > GLON_HTTP_SOURCE_STRING_MAX ||
+            strlen(query) > GLON_HTTP_SOURCE_STRING_MAX) {
+            http_count(&http.rejected);
+            return http_send_text(conn, 414, "text/plain; charset=utf-8",
+                                  "URI or query too long for the source bridge (use --host-bridge native)") == 0 ? 414 : 500;
+        }
+        unsigned nh = (unsigned)ri->num_headers;
+        if (nh > GLON_HTTP_MAX_REQUEST_HEADERS) nh = GLON_HTTP_MAX_REQUEST_HEADERS;
+        for (unsigned i = 0; i < nh; i++) {
+            const char *hn = ri->http_headers[i].name, *hv = ri->http_headers[i].value;
+            if ((hn && strlen(hn) > GLON_HTTP_SOURCE_STRING_MAX) ||
+                (hv && strlen(hv) > GLON_HTTP_SOURCE_STRING_MAX)) {
+                http_count(&http.rejected);
+                return http_send_text(conn, 431, "text/plain; charset=utf-8",
+                                      "request header too long for the source bridge (use --host-bridge native)") == 0 ? 431 : 500;
+            }
+        }
     }
     long long declared = ri->content_length;
     int may_have_body = strcasecmp(method, "POST") == 0
@@ -560,6 +833,11 @@ static int http_begin_request(struct mg_connection *conn) {
         return http_send_text(conn, 413, "text/plain; charset=utf-8",
                               "request body too large") == 0 ? 413 : 500;
     }
+    if (source_form && (unsigned long long)declared > GLON_HTTP_SOURCE_STRING_MAX) {
+        http_count(&http.rejected);
+        return http_send_text(conn, 413, "text/plain; charset=utf-8",
+                              "request body too large for the source bridge (use --host-bridge native)") == 0 ? 413 : 500;
+    }
 
     unsigned char body[GLON_HTTP_REQUEST_BODY_HARD];
     size_t body_len = 0;
@@ -573,6 +851,9 @@ static int http_begin_request(struct mg_connection *conn) {
         }
         body_len += (size_t)n;
     }
+
+    if (http.cfg.bridge)
+        return http_bridge_request(conn, method, path, query, body, body_len, ri);
 
     /* One Glon evaluation at a time: dispatch, response capture and the host
      * pump run under the lock.  The response is a self-contained copy
@@ -595,34 +876,13 @@ static int http_begin_request(struct mg_connection *conn) {
     }
     unsigned long id = ++http.next_id;
     if (id == 0) id = ++http.next_id;   /* ids are opaque; skip 0 */
-    http.current_id = id;
     http.requests++;
-
-    char err[256];
-    if (http_dispatch(id, method, path, query, body, body_len, ri,
-                      err, sizeof err) != 0) {
-        fprintf(stderr, "glon: http: dispatch %lu: %s\n", id, err);
-        http.errors++;
-        http.fatal = 1;
-        http_fill_text(&r, 500, "text/plain; charset=utf-8", "Glon dispatch failed");
-    } else {
-        int have = 0;
-        if (http_take_response(id, &r, &have, err, sizeof err) != 0) {
-            fprintf(stderr, "glon: http: response %lu: %s\n", id, err);
-            http.errors++;
-            http.fatal = 1;
-            http_fill_text(&r, 500, "text/plain; charset=utf-8", "Glon response failed");
-        } else if (!have) {
-            http.errors++;
-            http_fill_text(&r, 500, "text/plain; charset=utf-8", "no response");
-        } else {
-            counted = 1;
-        }
-    }
-    if (!http.fatal && http_app_stopped()) stopping = 1;
-    if (stopping) http.stopping = 1;
+    http_turn t;
+    http_serve(id, method, path, query, body, body_len, ri, &r, &t);
+    http_turn_apply(&t);
+    counted = t.counted;
+    stopping = t.stopping;
     http.inflight++;
-    http.current_id = 0;
 
     /* Optional host pump (the file module's asynchronous request queue).  It
      * runs after the dispatch turn, under the same lock, so it never enters
@@ -696,6 +956,7 @@ int glon_http_run(const glon_http_config *cfg, int report,
     http.pump = pump;
     http.pump_user = pump_user;
     pthread_mutex_init(&http.lock, NULL);
+    pthread_cond_init(&http.cond, NULL);
 #ifdef _WIN32
     HANDLE stop_event = NULL;
     if (cfg->stop_event && cfg->stop_event[0]) {
@@ -704,6 +965,7 @@ int glon_http_run(const glon_http_config *cfg, int report,
             snprintf(err, errcap, "cannot open shutdown event (win32 %lu)",
                      (unsigned long)GetLastError());
             pthread_mutex_destroy(&http.lock);
+            pthread_cond_destroy(&http.cond);
             return -1;
         }
     }
@@ -770,11 +1032,14 @@ int glon_http_run(const glon_http_config *cfg, int report,
         if (stop_event) CloseHandle(stop_event);
 #endif
         pthread_mutex_destroy(&http.lock);
+        pthread_cond_destroy(&http.cond);
         return -1;
     }
     fprintf(stderr, "glon: http: listening on https://%s:%d\n", cfg->bind, port);
 
-    /* The workers update these under http.lock; read them under it too. */
+    /* The workers update these under http.lock; read them under it too.
+     * With --http-bridge this thread is the interpreter owner: it runs the
+     * queued requests between the checks. */
     for (;;) {
         pthread_mutex_lock(&http.lock);
 #ifdef _WIN32
@@ -783,9 +1048,34 @@ int glon_http_run(const glon_http_config *cfg, int report,
 #endif
         int done = signal_stop_flag || http.stop_requested || http.fatal ||
                    (cfg->max_requests && http.completed >= cfg->max_requests);
-        pthread_mutex_unlock(&http.lock);
-        if (done) break;
-        usleep(10000);
+        if (done) {
+            if (http.cfg.bridge) {      /* later arrivals and queued requests: 503 */
+                http.stopping = 1;
+                http_bridge_cancel_queued();
+            }
+            pthread_mutex_unlock(&http.lock);
+            /* mg_stop fails the workers' writes: with --http-bridge first let
+             * them deliver the answers already made (bounded by the request
+             * timeout, which also bounds each write). */
+            if (http.cfg.bridge) {
+                unsigned long long until = http_now_ms() + http.cfg.request_timeout_ms;
+                for (;;) {
+                    pthread_mutex_lock(&http.lock);
+                    unsigned long left = http.inflight;
+                    pthread_mutex_unlock(&http.lock);
+                    if (left == 0 || http_now_ms() >= until) break;
+                    usleep(5000);
+                }
+            }
+            break;
+        }
+        if (http.cfg.bridge) {
+            if (!http_bridge_run()) http_bridge_wait(10);
+            pthread_mutex_unlock(&http.lock);
+        } else {
+            pthread_mutex_unlock(&http.lock);
+            usleep(10000);
+        }
     }
 
     mg_stop(ctx);
@@ -799,11 +1089,13 @@ int glon_http_run(const glon_http_config *cfg, int report,
     sigaction(SIGINT, &old_int, NULL);
     sigaction(SIGTERM, &old_term, NULL);
 #endif
-    if (pump && pump(pump_user) != 0) {
+    if (http.cfg.bridge ? http_drain_services() != 0
+                        : (pump && pump(pump_user) != 0)) {
         http.errors++;
         http.fatal = 1;
     }
     pthread_mutex_destroy(&http.lock);
+    pthread_cond_destroy(&http.cond);
 
     if (report) {
         fprintf(stderr,
