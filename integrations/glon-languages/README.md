@@ -64,9 +64,10 @@ replace its `http/listen 8443` port if another port is needed.
 
 ## Verification performed
 
-- actual `learner.js` + `cloud.js` in Node against the staging HTTPS service:
-  local migration, SRS upload, completion/position upload, version advance,
-  fresh-device restore of completion, position, items and history;
+- actual `learner.js` + `cloud.js` in Node and actual headless Chromium
+  against the staging HTTPS service: local migration, lesson completion,
+  daily review, SRS upload, version advance, logout, fresh-device restore of
+  completion, position, items and history;
 - actual published static tree: `/student/`, curriculum, bundle and audio all
   HTTP 200;
 - Caddy staging: student routes require student auth, `/api/teacher/*`,

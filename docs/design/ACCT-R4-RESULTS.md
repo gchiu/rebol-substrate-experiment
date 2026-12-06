@@ -136,3 +136,23 @@ Staging tree built from the published application with
 
 The integration is staged only.  The live service and Caddy were not changed.
 The existing shared student basic-auth remains in place for rollout.
+
+## Actual browser verification
+
+The staging tree was driven with headless Chromium through Caddy:
+
+- login and migration of an existing browser profile;
+- opening an actual lesson from the existing lesson player, completing it via
+  the player's completion message;
+- starting daily review from the actual review UI, revealing and rating a card,
+  and verifying the review history and SRS state reached SQLite;
+- logout, then `/api/session` with cache disabled returned no student;
+- a second browser context with no local storage logged in and restored
+  lesson completion, position, SRS items and review history;
+- the teacher progress page showed the student and completion;
+- published curriculum, a lesson bundle and audio all returned 200.
+
+A real browser sends more than 16 request headers.  The initial staging run
+dropped `X-CSRF-Token` because `GLON_HTTP_MAX_REQUEST_HEADERS` was 16; it is now
+32, and the browser flow passes.  This is an HTTP host header bound, not a
+runtime/parser/evaluator change.

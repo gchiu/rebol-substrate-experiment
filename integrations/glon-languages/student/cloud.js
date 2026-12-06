@@ -12,6 +12,7 @@
 (function () {
   "use strict";
 
+  const L = window.Learner;
   const ACCOUNT_KEY = "glon-cloud-profile-v1";
   const VERSIONS_KEY = "glon-cloud-versions-v1";
   const BACKUP_KEY = "glon-cloud-backup-v1";

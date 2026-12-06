@@ -57,7 +57,7 @@
 #define GLON_HTTP_MAX_HEADERS 8u
 #define GLON_HTTP_HEADER_NAME_CAP 64u
 #define GLON_HTTP_HEADER_VALUE_CAP 256u
-#define GLON_HTTP_MAX_REQUEST_HEADERS 16u
+#define GLON_HTTP_MAX_REQUEST_HEADERS 32u
 
 typedef struct {
     const char *bind;              /* listening address; default 127.0.0.1 */
