@@ -33,3 +33,8 @@ the Unihan default, for example 名 `meng2` (name), 呀 `aa3` (particle) and 生
 The files here match the published `web/characters/data` set; when the
 curriculum changes, add the missing files and rerun the CantoFont character
 collection described in the integration README.
+
+`makemeahanzi-graphics.txt` lists every character for which the Make Me a Hanzi
+graphics source has stroke geometry. `tools/validate-content.py` uses it to
+distinguish “no source stroke data” (an allowed, explicit fallback) from
+“source data exists but the deployed drawing is missing” (a publication error).

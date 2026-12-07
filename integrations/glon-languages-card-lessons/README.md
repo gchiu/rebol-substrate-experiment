@@ -40,6 +40,7 @@ patches/fix3-style.css.patch          desktop settings width/min-width fix
 patches/fix3-build.patch              build/service-worker bump to presentation3
 tools/subset-canto-font.py    reproducible CantoFont repair/subset builder
 tools/canto-font-chars.txt    characters covered by the current CantoFont subset
+tools/validate-content.py     deterministic per-card resource publication gate
 data/lexicon-additions.json   FSI lexical entries added in staging
 data/curriculum-additions.json  clean active chapter entries
 data/content02-corrections.json  content-02 character/lexicon/audio corrections
@@ -47,6 +48,7 @@ data/content03-corrections.json  content-03 lexical/audio corrections
 data/content04-corrections.json  content-04 lexical/character/audio corrections
 characters/data/              character-exploration data for the 43 active characters
 characters/README.md          provenance and the 佢/喺 stroke-data exception
+characters/makemeahanzi-graphics.txt  characters with Make Me a Hanzi stroke geometry
 curriculum/clean-curriculum.json full clean student curriculum
 archive/pre-cleanup/          pre-cleanup curriculum, lessons, bundles and manifest
 ```
@@ -257,6 +259,41 @@ Verified in the staging student interface at 1280×800 and 390×844:
   animation controls remained reachable by scrolling back.
 - Build `20261207-presentation3`; both `https://127.0.0.1:9446/student/` and
   `https://160.30.240.168:9446/student/` return 200.
+
+---
+
+## Content validation gate
+
+`tools/validate-content.py` is the deterministic publication check. It parses
+every authored card, applies the application's own lexical and audio
+resolution rules, and verifies every resulting local and deployed resource:
+
+```sh
+python3 integrations/glon-languages-card-lessons/tools/validate-content.py \
+  --content /path/to/web \
+  --base-url https://canto.tungjung.nz \
+  --auth user:password \
+  --source-graphics /path/to/makemeahanzi/graphics.txt \
+  --json /tmp/content-audit.json
+```
+
+It reports every finding with one of the five causes:
+
+1. `missing_source_data` — no lexicon word/Jyutping/character entry, or no
+   source stroke geometry;
+2. `missing_deployed_resource` — a file or HTTP resource is absent;
+3. `incorrect_reference` — a lexId/audio/text reference is wrong (including
+   the synthetic `w:<sentence>` reference used when a phrase has no entry);
+4. `defective_resource_resolution` — a resource exists but cannot be resolved
+   or does not match the deployed file;
+5. `defective_player_behaviour` — the rendered card selects or plays the wrong
+   resource, such as a recall answer playing a shorter token.
+
+Only `error` findings fail the gate. `info` findings record expected source
+limits such as 佢/喺 having no Make Me a Hanzi stroke geometry. Use
+`--insecure` only for a self-signed staging host; never for production.
+The JSON output contains the per-card ledger and every finding, so a report is
+exhaustive rather than a sample.
 
 ---
 

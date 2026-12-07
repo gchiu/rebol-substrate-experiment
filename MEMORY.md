@@ -666,6 +666,15 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   production at `https://canto.tungjung.nz/student/` as build
   `20261207-content04`; live 45/45 checks, 11/11 character-exploration checks
   and 12-lesson curriculum verified; cloud progress preserved.
+- `docs/design/GL-CANTONESE-CONTENT-AUDIT-2026-12-07.md` — exhaustive audit of
+  all 296 cards in the 12 live lessons.  Deployed resources are complete
+  (82/82 audio playable and byte-identical, 43/43 character files, 41/41
+  source-backed drawings, all URLs 200), but 122 sentence cards have no phrase
+  lexicon entry (no Jyutping or character popup) and 72/110 recall cards play a
+  shorter token or no answer audio.  Causes separated as missing source data /
+  synthetic references / defective recall selection; full card and resource
+  ledgers plus the reusable `tools/validate-content.py` publication gate added.
+  No content or player fix applied.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and
   host integration), with its measurement tools in
