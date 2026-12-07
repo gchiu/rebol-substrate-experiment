@@ -11,6 +11,9 @@ Cantonese learner application and the ACCT-R4 account service.
 - `patches/index.html.patch` — loads `cloud.js`.
 - `patches/app.js.patch` — exposes the course id and waits for the cloud merge
   before the learner profile is read.
+- `patches/sw.js.patch` — keeps API responses out of the service-worker
+  static cache (otherwise a cached pre-login `/api/session` can survive the
+  login reload).
 - `patches/Caddyfile.template.patch` — teacher-only `/api/teacher/*` route with
   an internal `X-Glon-Teacher: 1` header.  The Glon app rejects teacher routes
   without that header even on loopback.
@@ -103,6 +106,44 @@ curl -sk -u "$TEACHER" "$SITE/api/teacher/progress"                            #
 
 The backend itself listens on loopback only (`--http-bind 127.0.0.1`), so
 the header cannot be sent to it directly from outside the host.
+
+### Staging results, canonical runtime 2026-12-07
+
+Run against Caddy v2.11.9 with the patched template, canonical commit
+`7979586a`, `--http-bridge`, `server` profile and a fresh staging database:
+
+- student + `X-Glon-Teacher: 1` on `/api/teacher/progress`: 401;
+- anonymous + header: 401;
+- student without header: 401;
+- teacher: 200 with progress JSON;
+- all tested path variants (`//`, case, `%2F`, `..`, trailing slash, `//`)
+  with student + header: 401, never teacher JSON;
+- logged-in student + header on `/api/session`: student session only;
+- `/classroom/*` and `/author/*`: student 401, teacher 200;
+- `/api/authoring/*`: student 401, teacher 200;
+- published `/student/`, curriculum, lesson bundle and audio: 200.
+
+Two matching fixes were required in staging:
+
+1. **Canonical bridge header bound vs Caddy's forwarded header.** With the
+   canonical runtime, a Caddy-proxied teacher POST could machine-halt in the
+   bridge because Caddy added `X-Forwarded-For`. The patch now has
+   `header_up -X-Forwarded-For` on the teacher API route. This is a Caddy
+   config change, not a runtime change.
+2. **Service-worker API caching.** `web/sw.js` cached same-origin API GETs,
+   so a cached unauthenticated `/api/session` survived the login reload. The
+   new `sw.js.patch` returns early for `/api/`; `cloud.js` also sends
+   `cache: "no-store"`.
+
+Actual headless-Chromium staging flow passed after these changes: UI login and
+first-profile migration, real lesson completion from the existing player,
+daily review rating, SQLite persistence, logout, second-browser completion/
+position/SRS/history restore, teacher progress page, no page errors.
+
+Known boundary: the backend itself trusts `X-Glon-Teacher: 1`; a direct
+loopback request with that header and no session gets teacher JSON. It is bound
+to `127.0.0.1` and is not reachable from outside the host. Keep it loopback-only
+(and preferably firewall/SSH-tunnel access); do not expose port 8443/9445.
 
 ## Production sequence
 

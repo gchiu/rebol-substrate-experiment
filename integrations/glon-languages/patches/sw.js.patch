@@ -1,0 +1,11 @@
+--- a/sw.js	2026-12-06 07:34:10.000000000 +0000
++++ b/sw.js	2026-12-07 00:32:22.677954416 +0000
+@@ -35,6 +35,8 @@
+   if (req.method !== "GET") return;
+   const url = new URL(req.url);
+   if (url.origin !== self.location.origin) return;
++  // ACCT-R4: API responses (session, login, progress) are never cached.
++  if (url.pathname.startsWith("/api/")) return;
+   const isHtml = req.mode === "navigate" || url.pathname.endsWith(".html");
+   const isManifest = url.pathname.endsWith("/manifest.json");
+   const isCurriculum = url.pathname.endsWith("/student/curriculum.json");

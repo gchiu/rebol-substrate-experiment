@@ -21,6 +21,7 @@ cp "$HERE/classroom/progress.html" "$STAGE/web/classroom/progress.html"
 patch -p1 -d "$STAGE/web" < "$HERE/patches/index.html.patch"
 patch -p1 -d "$STAGE/web" < "$HERE/patches/app.js.patch"
 patch -p1 -d "$STAGE/web" < "$HERE/patches/classroom-index.html.patch"
+patch -p1 -d "$STAGE/web" < "$HERE/patches/sw.js.patch"
 
 mkdir -p "$STAGE/deploy"
 cp "$APP/deploy/Caddyfile.template" "$STAGE/deploy/Caddyfile.template"

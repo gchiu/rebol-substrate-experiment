@@ -43,7 +43,7 @@
   }
 
   async function api(path, options = {}) {
-    const opt = Object.assign({ credentials: "same-origin" }, options);
+    const opt = Object.assign({ credentials: "same-origin", cache: "no-store" }, options);
     opt.headers = Object.assign({}, opt.headers || {});
     if (csrf) opt.headers["X-CSRF-Token"] = csrf;
     const r = await fetch(path, opt);
