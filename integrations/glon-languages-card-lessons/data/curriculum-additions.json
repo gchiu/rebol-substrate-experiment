@@ -1,54 +1,102 @@
 {
-  "mainUnit": {
-    "id": "main-1",
-    "number": 1,
-    "title": "Cantonese Foundations",
-    "status": "preview"
-  },
-  "unit": {
-    "id": "unit-greetings",
-    "mainUnitId": "main-1",
-    "number": 1,
-    "title": "Greetings and introductions",
-    "status": "preview",
-    "lessons": [
-      {
-        "id": "fsi-01-day-01",
-        "title": "Hello and goodbye",
-        "bundle": "fsi-01-day-01",
-        "label": "Lesson 1"
-      },
-      {
-        "id": "fsi-01-day-02",
-        "title": "My surname",
-        "bundle": "fsi-01-day-02",
-        "label": "Lesson 2"
-      },
-      {
-        "id": "fsi-01-day-03",
-        "title": "Polite forms of address",
-        "bundle": "fsi-01-day-03",
-        "label": "Lesson 3"
-      },
-      {
-        "id": "fsi-01-day-04",
-        "title": "Who am I?",
-        "bundle": "fsi-01-day-04",
-        "label": "Lesson 4"
-      },
-      {
-        "id": "fsi-01-day-05",
-        "title": "Sorry and never mind",
-        "bundle": "fsi-01-day-05",
-        "label": "Lesson 5"
-      },
-      {
-        "id": "fsi-01-day-06",
-        "title": "Your first conversation",
-        "bundle": "fsi-01-day-06",
-        "label": "Lesson 6"
-      }
-    ]
-  },
-  "note": "GL-CURRICULUM-CLEANUP: this is the complete active beginner pathway. Old lesson material is archived under archive/pre-cleanup."
+  "mainUnits": [
+    {
+      "id": "main-1",
+      "number": 1,
+      "title": "Cantonese Foundations",
+      "status": "preview"
+    }
+  ],
+  "units": [
+    {
+      "id": "unit-greetings",
+      "mainUnitId": "main-1",
+      "number": 1,
+      "title": "Greetings and introductions",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "fsi-01-day-01",
+          "title": "Hello and goodbye",
+          "bundle": "fsi-01-day-01",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "fsi-01-day-02",
+          "title": "My surname",
+          "bundle": "fsi-01-day-02",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "fsi-01-day-03",
+          "title": "Polite forms of address",
+          "bundle": "fsi-01-day-03",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "fsi-01-day-04",
+          "title": "Who am I?",
+          "bundle": "fsi-01-day-04",
+          "label": "Lesson 4"
+        },
+        {
+          "id": "fsi-01-day-05",
+          "title": "Sorry and never mind",
+          "bundle": "fsi-01-day-05",
+          "label": "Lesson 5"
+        },
+        {
+          "id": "fsi-01-day-06",
+          "title": "Your first conversation",
+          "bundle": "fsi-01-day-06",
+          "label": "Lesson 6"
+        }
+      ]
+    },
+    {
+      "id": "unit-meeting-people",
+      "mainUnitId": "main-1",
+      "number": 2,
+      "title": "Meeting people",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "fsi-02-day-01",
+          "title": "What's your surname?",
+          "bundle": "fsi-02-day-01",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "fsi-02-day-02",
+          "title": "What's your name?",
+          "bundle": "fsi-02-day-02",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "fsi-02-day-03",
+          "title": "Introducing another person",
+          "bundle": "fsi-02-day-03",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "fsi-02-day-04",
+          "title": "Where are you from?",
+          "bundle": "fsi-02-day-04",
+          "label": "Lesson 4"
+        },
+        {
+          "id": "fsi-02-day-05",
+          "title": "Where do you live?",
+          "bundle": "fsi-02-day-05",
+          "label": "Lesson 5"
+        },
+        {
+          "id": "fsi-02-day-06",
+          "title": "Getting acquainted",
+          "bundle": "fsi-02-day-06",
+          "label": "Lesson 6"
+        }
+      ]
+    }
+  ]
 }

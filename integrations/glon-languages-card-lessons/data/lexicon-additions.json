@@ -389,6 +389,270 @@
       ],
       "used": true,
       "audioMissing": false
+    },
+    {
+      "id": "w:名",
+      "traditional": "名",
+      "simplified": "名",
+      "jyutping": "meng2",
+      "gloss": "name",
+      "pos": "noun",
+      "audio": "word-meng2",
+      "note": "GL-CANTONESE-CONTENT-04 lesson entry.",
+      "characters": [
+        {
+          "char": "名",
+          "simplified": "名",
+          "jyutping": "meng2",
+          "gloss": "name"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:咩名",
+      "traditional": "咩名",
+      "simplified": "咩名",
+      "jyutping": "me1 meng2",
+      "gloss": "what name",
+      "pos": "phrase",
+      "audio": "word-me1-meng2",
+      "note": "GL-CANTONESE-CONTENT-04 lesson entry.",
+      "characters": [
+        {
+          "char": "咩",
+          "simplified": "咩",
+          "jyutping": "me1",
+          "gloss": "what"
+        },
+        {
+          "char": "名",
+          "simplified": "名",
+          "jyutping": "meng2",
+          "gloss": "name"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:小明",
+      "traditional": "小明",
+      "simplified": "小明",
+      "jyutping": "siu2 ming4",
+      "gloss": "Siu Ming (example personal name)",
+      "pos": "proper-noun",
+      "audio": "word-siu2-ming4",
+      "note": "GL-CANTONESE-CONTENT-04 lesson entry.",
+      "characters": [
+        {
+          "char": "小",
+          "simplified": "小",
+          "jyutping": "siu2",
+          "gloss": ""
+        },
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:邊度人",
+      "traditional": "邊度人",
+      "simplified": "边度人",
+      "jyutping": "bin1 dou6 jan4",
+      "gloss": "a person from where",
+      "pos": "phrase",
+      "audio": "word-bin1-dou6-jan4",
+      "note": "GL-CANTONESE-CONTENT-04 lesson entry.",
+      "characters": [
+        {
+          "char": "邊",
+          "simplified": "边",
+          "jyutping": "bin1",
+          "gloss": ""
+        },
+        {
+          "char": "度",
+          "simplified": "度",
+          "jyutping": "dou6",
+          "gloss": ""
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "person"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:紐西蘭",
+      "traditional": "紐西蘭",
+      "simplified": "纽西兰",
+      "jyutping": "nau2 sai1 laan4",
+      "gloss": "New Zealand",
+      "pos": "proper-noun",
+      "audio": "word-nau2-sai1-laan4",
+      "note": "GL-CANTONESE-CONTENT-04 lesson entry; existing 新西蘭 entry/audio is a variant and was not substituted.",
+      "characters": [
+        {
+          "char": "紐",
+          "simplified": "纽",
+          "jyutping": "nau2",
+          "gloss": ""
+        },
+        {
+          "char": "西",
+          "simplified": "西",
+          "jyutping": "sai1",
+          "gloss": ""
+        },
+        {
+          "char": "蘭",
+          "simplified": "兰",
+          "jyutping": "laan4",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:紐西蘭人",
+      "traditional": "紐西蘭人",
+      "simplified": "纽西兰人",
+      "jyutping": "nau2 sai1 laan4 jan4",
+      "gloss": "a New Zealander",
+      "pos": "noun",
+      "audio": "word-nau2-sai1-laan4-jan4",
+      "note": "GL-CANTONESE-CONTENT-04 lesson entry.",
+      "characters": [
+        {
+          "char": "紐",
+          "simplified": "纽",
+          "jyutping": "nau2",
+          "gloss": ""
+        },
+        {
+          "char": "西",
+          "simplified": "西",
+          "jyutping": "sai1",
+          "gloss": ""
+        },
+        {
+          "char": "蘭",
+          "simplified": "兰",
+          "jyutping": "laan4",
+          "gloss": ""
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "person"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:香港人",
+      "traditional": "香港人",
+      "simplified": "香港人",
+      "jyutping": "hoeng1 gong2 jan4",
+      "gloss": "a person from Hong Kong",
+      "pos": "noun",
+      "audio": "word-hoeng1-gong2-jan4",
+      "note": "GL-CANTONESE-CONTENT-04 lesson entry.",
+      "characters": [
+        {
+          "char": "香",
+          "simplified": "香",
+          "jyutping": "hoeng1",
+          "gloss": ""
+        },
+        {
+          "char": "港",
+          "simplified": "港",
+          "jyutping": "gong2",
+          "gloss": ""
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "person"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:住喺",
+      "traditional": "住喺",
+      "simplified": "住喺",
+      "jyutping": "zyu6 hai2",
+      "gloss": "to live in",
+      "pos": "verb",
+      "audio": "word-zyu6-hai2",
+      "note": "GL-CANTONESE-CONTENT-04 lesson entry.",
+      "characters": [
+        {
+          "char": "住",
+          "simplified": "住",
+          "jyutping": "zyu6",
+          "gloss": "to live; reside"
+        },
+        {
+          "char": "喺",
+          "simplified": "喺",
+          "jyutping": "hai2",
+          "gloss": "at; in"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:惠靈頓",
+      "traditional": "惠靈頓",
+      "simplified": "惠灵顿",
+      "jyutping": "wai6 ling4 deon6",
+      "gloss": "Wellington",
+      "pos": "proper-noun",
+      "audio": "word-wai6-ling4-deon6",
+      "note": "GL-CANTONESE-CONTENT-04 lesson entry; existing 威靈頓 entry/audio is a variant and was not substituted.",
+      "characters": [
+        {
+          "char": "惠",
+          "simplified": "惠",
+          "jyutping": "wai6",
+          "gloss": ""
+        },
+        {
+          "char": "靈",
+          "simplified": "灵",
+          "jyutping": "ling4",
+          "gloss": ""
+        },
+        {
+          "char": "頓",
+          "simplified": "顿",
+          "jyutping": "deon6",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
     }
   ]
 }

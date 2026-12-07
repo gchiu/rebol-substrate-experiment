@@ -14,6 +14,12 @@ lessons/fsi-01-day-03.glon   Polite forms of address (content 03)
 lessons/fsi-01-day-04.glon   Who am I? (content 03)
 lessons/fsi-01-day-05.glon   Sorry and never mind (content 03)
 lessons/fsi-01-day-06.glon   Your first conversation (content 03)
+lessons/fsi-02-day-01.glon   Lesson 1, Meeting people (content 04)
+lessons/fsi-02-day-02.glon   Lesson 2, Meeting people (content 04)
+lessons/fsi-02-day-03.glon   Lesson 3, Meeting people (content 04)
+lessons/fsi-02-day-04.glon   Lesson 4, Meeting people (content 04)
+lessons/fsi-02-day-05.glon   Lesson 5, Meeting people (content 04)
+lessons/fsi-02-day-06.glon   Lesson 6, Meeting people (content 04)
 lessons/card-fsi-week1.glon   archived multi-sentence FSI card lesson
 lessons/card-fsi-week1-b.glon archived data-only second lesson
 patches/host.js.patch              base card library loading + lexicon/audio resolution
@@ -38,6 +44,9 @@ data/lexicon-additions.json   FSI lexical entries added in staging
 data/curriculum-additions.json  clean active chapter entries
 data/content02-corrections.json  content-02 character/lexicon/audio corrections
 data/content03-corrections.json  content-03 lexical/audio corrections
+data/content04-corrections.json  content-04 lexical/character/audio corrections
+characters/data/              character-exploration data for the 43 active characters
+characters/README.md          provenance and the 佢/喺 stroke-data exception
 curriculum/clean-curriculum.json full clean student curriculum
 archive/pre-cleanup/          pre-cleanup curriculum, lessons, bundles and manifest
 ```

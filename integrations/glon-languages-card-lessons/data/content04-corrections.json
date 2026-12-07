@@ -1,0 +1,195 @@
+{
+  "note": "GL-CANTONESE-CONTENT-04 staging lexical, character, audio and curriculum changes. The staging web tree is authoritative; this file preserves the content-only changes.",
+  "chapter": {
+    "mainUnitId": "main-1",
+    "unitId": "unit-meeting-people",
+    "number": 2,
+    "title": "Meeting people",
+    "lessons": [
+      "fsi-02-day-01",
+      "fsi-02-day-02",
+      "fsi-02-day-03",
+      "fsi-02-day-04",
+      "fsi-02-day-05",
+      "fsi-02-day-06"
+    ],
+    "labelPolicy": "Visible numbering restarts at Lesson 1 inside Chapter 2; lesson IDs are unchanged."
+  },
+  "lesson_counts": {
+    "fsi-02-day-01": 18,
+    "fsi-02-day-02": 24,
+    "fsi-02-day-03": 23,
+    "fsi-02-day-04": 26,
+    "fsi-02-day-05": 27,
+    "fsi-02-day-06": 29
+  },
+  "required_readings": {
+    "咩": "me1",
+    "呀": "aa3",
+    "叫": "giu3",
+    "名": "meng2",
+    "小明": "siu2 ming4",
+    "佢": "keoi5",
+    "人": "jan4",
+    "邊度": "bin1 dou6",
+    "紐西蘭": "nau2 sai1 laan4",
+    "香港": "hoeng1 gong2",
+    "住": "zyu6",
+    "喺": "hai2",
+    "係": "hai6",
+    "惠靈頓": "wai6 ling4 deon6",
+    "奧克蘭": "ou3 hak1 laan4"
+  },
+  "lexicon_updates": [
+    {
+      "id": "w:cm-51",
+      "change": "gloss set to what; character gloss 咩 what"
+    },
+    {
+      "id": "w:呀",
+      "change": "gloss set to sentence-final particle; character gloss particle"
+    },
+    {
+      "id": "w:cm-111",
+      "change": "gloss set to to call; to be called; character gloss to call"
+    },
+    {
+      "id": "w:cm-104",
+      "change": "gloss set to he; she; him; her; character gloss he; she"
+    },
+    {
+      "id": "w:人",
+      "change": "character gloss person; no whole-expression gloss copied"
+    },
+    {
+      "id": "w:邊度",
+      "change": "per-character entries 邊 bin1 and 度 dou6 added with empty glosses"
+    },
+    {
+      "id": "w:香港",
+      "change": "per-character entries 香 hoeng1 and 港 gong2 added with empty glosses"
+    },
+    {
+      "id": "w:住",
+      "change": "character gloss to live; reside"
+    },
+    {
+      "id": "w:喺",
+      "change": "character gloss at; in"
+    },
+    {
+      "id": "w:係",
+      "change": "per-character entry 係 hai6 with gloss to be; simplified form 系"
+    },
+    {
+      "id": "w:cm-8",
+      "change": "per-character entries 奧 ou3, 克 hak1, 蘭 laan4 added with empty glosses"
+    },
+    {
+      "id": "w:cm-12",
+      "change": "existing 新西蘭 variant: per-character entries 新 san1, 西 sai1, 蘭 laan4; recording and reading unchanged"
+    },
+    {
+      "id": "w:cm-7",
+      "change": "existing 威靈頓 variant: per-character entries 威 wai1, 靈 ling4, 頓 deon6; recording and reading unchanged"
+    }
+  ],
+  "new_lexicon_entries": [
+    "w:名",
+    "w:咩名",
+    "w:小明",
+    "w:邊度人",
+    "w:紐西蘭",
+    "w:紐西蘭人",
+    "w:香港人",
+    "w:住喺",
+    "w:惠靈頓"
+  ],
+  "audio_generated": [
+    "word-meng2",
+    "word-me1-meng2",
+    "word-siu2-ming4",
+    "word-bin1-dou6-jan4",
+    "word-nau2-sai1-laan4",
+    "word-nau2-sai1-laan4-jan4",
+    "word-hoeng1-gong2-jan4",
+    "word-zyu6-hai2",
+    "word-wai6-ling4-deon6",
+    "fsi-02-01-p1",
+    "fsi-02-02-p1",
+    "fsi-02-02-p2",
+    "fsi-02-03-p1",
+    "fsi-02-03-p2",
+    "fsi-02-03-p3",
+    "fsi-02-03-p4",
+    "fsi-02-04-p1",
+    "fsi-02-04-p2",
+    "fsi-02-04-p3",
+    "fsi-02-05-p1",
+    "fsi-02-05-p2",
+    "fsi-02-05-p3"
+  ],
+  "audio_aliases": {
+    "word-meng2": "名",
+    "word-me1-meng2": "咩名",
+    "word-siu2-ming4": "小明",
+    "word-bin1-dou6-jan4": "邊度人",
+    "word-nau2-sai1-laan4": "紐西蘭",
+    "word-nau2-sai1-laan4-jan4": "紐西蘭人",
+    "word-hoeng1-gong2-jan4": "香港人",
+    "word-zyu6-hai2": "住喺",
+    "word-wai6-ling4-deon6": "惠靈頓",
+    "fsi-02-01-p1": "你姓咩呀？",
+    "fsi-02-02-p1": "你叫咩名呀？",
+    "fsi-02-02-p2": "我叫小明。",
+    "fsi-02-03-p1": "佢姓陳。",
+    "fsi-02-03-p2": "佢叫小明。",
+    "fsi-02-03-p3": "佢係黃先生。",
+    "fsi-02-03-p4": "佢叫咩名呀？",
+    "fsi-02-04-p1": "你係邊度人呀？",
+    "fsi-02-04-p2": "我係紐西蘭人。",
+    "fsi-02-04-p3": "我係香港人。",
+    "fsi-02-05-p1": "你住喺邊度呀？",
+    "fsi-02-05-p2": "我住喺惠靈頓。",
+    "fsi-02-05-p3": "我住喺奧克蘭。"
+  },
+  "audio_ambiguities": [
+    "太太 w:cm-119 remains taai3 taai2 with the reused recording that may realise taai3 taai3 (inherited from content 03).",
+    "紐西蘭 and 惠靈頓 use new, separately generated recordings. Existing 新西蘭 (w:cm-12, san1 sai1 laan4) and 威靈頓 (w:cm-7, wai1 ling4 deon6) entries and recordings were left unchanged."
+  ],
+  "character_data": {
+    "audit": "All 43 unique CJK characters in the 12 active lesson bundles have a file in web/characters/data.",
+    "imported_from_make_me_a_hanzi": [
+      "姐",
+      "姓",
+      "對",
+      "小",
+      "惠",
+      "李",
+      "趙",
+      "陳",
+      "黃"
+    ],
+    "metadata_completed_from_unihan": [
+      "佢",
+      "喺"
+    ],
+    "no_stroke_geometry": [
+      "佢",
+      "喺"
+    ],
+    "note": "佢 and 喺 are absent from Make Me a Hanzi / hanzi-writer-data 2.0.1. Their files keep strokeData false with empty strokes/medians and show the explicit fallback panel; Unihan supplies radical, stroke count, readings and definition metadata. No stroke geometry, etymology or mnemonic was invented.",
+    "sources": [
+      "hanzi-writer-data 2.0.1 (Make Me a Hanzi graphics), Arphic Public License",
+      "Unicode Unihan database, Unicode License"
+    ]
+  },
+  "canto_font": {
+    "regenerated": true,
+    "glyphs": 576,
+    "characters": 570,
+    "bytes": 333256,
+    "sha256": "c4e0c89ee5251ff7ac8a7d6df14f2117d616dc3cbe39f9ff4d2ceb1ca1cc526c",
+    "reason": "The Chapter 2 lessons introduce 姐 姓 對 小 惠 李 趙 陳 黃 outside the previous subset."
+  }
+}

@@ -25,7 +25,7 @@ cards: reduce [
   introduce "我唔係李太，我姓陳。" "I am not Mrs Lee; my surname is Chan." "" "fsi-01-04-p1"
   listen "我唔係李太，我姓陳。" "I am not Mrs Lee; my surname is Chan." "fsi-01-04-p1"
   recall "Correct the mistaken identity and say your surname is Chan." "我唔係李太，我姓陳。" "I am not Mrs Lee; my surname is Chan." "fsi-01-04-p1"
-  character "係" ""
-  character "唔" ""
+  character "係" "w:係"
+  character "唔" "w:唔"
   explain "Practise introducing yourself using 我係 and correcting a mistaken identity using 我唔係."
 ]
