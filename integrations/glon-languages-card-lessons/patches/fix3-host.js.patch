@@ -1,0 +1,28 @@
+--- a/web/host.js
++++ b/web/host.js
+@@ -1198,7 +1198,14 @@
+   });
+   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeWordPop(); });
+   window.addEventListener("resize", () => { if (wordPop) placeWordPop(); });
+-  document.addEventListener("scroll", () => { if (wordPop) placeWordPop(); }, true);
++  document.addEventListener("scroll", (e) => {
++    if (!wordPop) return;
++    // Scrolling inside the popover (notably the character/stroke panel) must
++    // keep its scroll position.  Re-running placement resizes/repositions the
++    // panel and resets that scroll container to the top.
++    if (e.target === wordPop || (e.target && wordPop.contains(e.target))) return;
++    placeWordPop();
++  }, true);
+ }
+ 
+ function setView(v) {
+@@ -1245,6 +1252,9 @@
+       sBtn.setAttribute("aria-expanded", String(open));
+     });
+     document.addEventListener("click", (e) => {
++      // Ignore programmatic clicks (for example the auto-play click issued by
++      // postRender).  Only a real click outside the panel dismisses it.
++      if (e.isTrusted === false) return;
+       if (!sPop.hidden && !sPop.contains(e.target) && e.target !== sBtn) closeSettings();
+     });
+     const done = document.getElementById("settings-done");

@@ -23,6 +23,9 @@ patches/fix2-preview.html.patch       lesson shells: removes the recall timer co
 patches/fix2-student-app.js.patch     de-duplicates goals, chapter goals dialog, completed flag
 patches/fix2-student-style.css.patch  chapter goal dialog rows
 patches/fix2-version.patch            build/service-worker cache bump
+patches/fix3-host.js.patch            settings dismissal + popup scroll preservation
+patches/fix3-style.css.patch          desktop settings width/min-width fix
+patches/fix3-build.patch              build/service-worker bump to presentation3
 tools/subset-canto-font.py    reproducible CantoFont repair/subset builder
 tools/canto-font-chars.txt    characters covered by the current CantoFont subset
 data/lexicon-additions.json   FSI lexical entries added in staging
@@ -85,6 +88,14 @@ Apply to the staging application tree (not production):
    patch -p1 < integrations/glon-languages-card-lessons/patches/fix2-version.patch
    ```
 
+   Apply the third presentation pass after the second:
+
+   ```sh
+   patch -p1 < integrations/glon-languages-card-lessons/patches/fix3-host.js.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/fix3-style.css.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/fix3-build.patch
+   ```
+
 3. Build the CantoFont webfont. The supplied 34 MB CantoMem TTF carries hinting
    bytecode that FreeType rejects for every glyph, so Chromium draws nothing;
    the full-size webfont was also unreliable in the constrained staging
@@ -121,7 +132,9 @@ Apply to the staging application tree (not production):
    references so the service worker fetches the new student application. The
    second presentation pass uses `20261207-presentation2`; `fix2-version.patch`
    updates `version.js` and `sw.js`, and `fix2-preview.html.patch` updates the
-   lesson player's references.
+   lesson player's references. The third pass uses
+   `20261207-presentation3`; `fix3-build.patch` updates `version.js`, `sw.js`,
+   both lesson shells and `student/index.html`.
 
 7. Restart only the staging services.
 
@@ -191,8 +204,10 @@ Verified in the staging student interface at 1280×800 and 390×844
 - Word popups are placed from the target/Jyutping/audio block, below it when
   there is room and above it otherwise, clamped to the viewport.
 - The character/stroke panel is clamped to the viewport and scrolls internally.
-- Every settings control is reachable at 1280×800; the short-window case
-  scrolls and keeps a sticky Done button. Mobile keeps the bottom sheet.
+- Settings controls were intended to be reachable at 1280×800; the third
+  pass below corrected horizontal clipping that the initial geometry check
+  missed. The short-window case scrolls and keeps a sticky Done button.
+  Mobile keeps the bottom sheet.
 - The recall countdown and its setting are gone.
 - Reopening a completed lesson shows the goals screen with
   "You have already completed this lesson." and a **Start again** button.
@@ -205,6 +220,26 @@ Verified in the staging student interface at 1280×800 and 390×844
 - The character panel credits Make Me a Hanzi / hanzi-writer-data (Arphic
   Public License), Unicode Unihan (Unicode License) and Hanzi Writer (MIT),
   with the mnemonic-versus-etymology disclaimer.
+
+### Third presentation pass (GL-CARD-PRESENTATION-FIX-3)
+
+Verified in the staging student interface at 1280×800 and 390×844:
+
+- The desktop settings panel was 20rem wide, but its rows needed 329 px
+  against a 318 px client width: `scrollWidth` was 361, rows reached x=1290
+  at a 1280 viewport, and the right-hand checkboxes/select arrows sat outside
+  the visible panel. The panel is now 24rem (capped at `100vw - 2rem`) with
+  `min-width:0` rows and capped selects; `scrollWidth` equals `clientWidth`
+  and every control can be clicked. The auto-play programmatic click no
+  longer dismisses the panel (`isTrusted` guard).
+- The mobile character/stroke panel reset to the top on scroll because the
+  document scroll listener re-ran popup placement for the panel's own scroll.
+  Scroll events whose target is inside the popup are now ignored, preserving
+  `scrollTop`, panel geometry and content. An emulated touch swipe scrolled to
+  the attribution (181 px), kept the panel rect and a DOM marker, and the
+  animation controls remained reachable by scrolling back.
+- Build `20261207-presentation3`; both `https://127.0.0.1:9446/student/` and
+  `https://160.30.240.168:9446/student/` return 200.
 
 ---
 

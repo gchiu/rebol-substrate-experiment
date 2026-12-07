@@ -626,6 +626,12 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   suppression, duplicate answer audio, de-duplicated goals and the chapter
   goals dialog, and Make Me a Hanzi/Unihan attribution. Staging only; no
   runtime, lesson content, SRS, account or production change.
+- `docs/design/FSI-01-PRESENTATION-FIX-3-REPORT.md` — 2026-12-07, staging
+  ordered-card presentation, third pass: desktop settings rows no longer
+  overflow the panel (right-hand controls clickable, Auto-play no longer closes
+  it) and mobile character-panel scrolling preserves its position. Build
+  `20261207-presentation3`; external HTTPS verified. No lesson content,
+  review authoring, runtime, SRS, account or production change.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and
   host integration), with its measurement tools in
