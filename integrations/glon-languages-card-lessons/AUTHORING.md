@@ -195,3 +195,36 @@ cards: reduce [
 
 This file is complete. Supplying another file with the same metadata and a
 different `cards` block changes the lesson without code changes.
+
+---
+
+## Installing a lesson without application changes
+
+A lesson is installed entirely as data:
+
+1. Add the `.glon` file under `web/bundles/` using the lesson id as its
+   filename (`<lesson-id>.glon`).
+2. Add one entry to `web/student/curriculum.json` under the chosen chapter,
+   with `id`, `title`, `bundle` and `label`.
+3. Add lexicon entries for any new words/characters. Reuse an existing entry
+   when the surface and reading match; otherwise add a new entry with its
+   Jyutping, gloss, part of speech and audio resource id.
+4. Add every explicitly referenced audio resource to
+   `web/audio/manifest.json` and the audio directory. Per-word audio is
+   resolved from the lexicon; sentence audio is normally explicit.
+5. Add or extend character data if the new content uses characters without
+   verification data. Missing data degrades the character popover; it does not
+   change the lesson flow.
+6. Reload the student application. New lesson content does not require
+   changing `host.js`, `app.js`, `card-engine.glon`, the interpreter or the
+   presentation layer.
+
+The current clean baseline is exactly one lesson:
+
+```text
+unit-greetings -> fsi-01-day-01 "Hello and goodbye"
+```
+
+in `curriculum/clean-curriculum.json`. Supplying another `.glon` file and a
+curriculum entry is enough to make it available; no application code change is
+involved.
