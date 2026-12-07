@@ -95,6 +95,7 @@ Harness and logs:
 | Characters without source stroke geometry documented | 佢 (U+4F62), 喺 (U+55BA); metadata fallback retained |
 | No silent substring audio substitutions | 0; recall values equal the full target/explicit recording |
 | No fabricated lexical references | 0 unresolved final lex refs; 122 cards resolve through alignment |
+| Recall playback (actual clicks) | **12/12** representative lessons played the full answer |
 | No browser errors | **0** page errors, **0** console errors |
 | All lessons complete | **12/12**, all 296 cards traversed |
 

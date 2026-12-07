@@ -49,5 +49,15 @@
     ],
     "validator_errors": 0,
     "browser_errors": 0
+  },
+  "verified": {
+    "validator": "exit 0, 4 informational findings (佢/喺 no source geometry/decomposition), 0 errors",
+    "cards": "296/296 traversed and complete",
+    "target_bearing_jyutping": "257/257, 0 browser mismatches",
+    "recall_audio": "110/110 intended full-target recordings, 0 browser mismatches",
+    "recall_playback_click": "12/12 representative lessons played",
+    "character_drawings": "41/41 source-backed SVG; 14/14 character cards; sentence-token popup tested",
+    "browser_errors": 0,
+    "production_publication": "not published; staging build 20261207-content05"
   }
 }
