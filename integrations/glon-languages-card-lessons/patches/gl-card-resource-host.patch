@@ -1,0 +1,31 @@
+--- a/web/host.js
++++ b/web/host.js
+@@ -777,7 +777,14 @@
+     const sid = +seg.getAttribute("data-seg-id");
+     const toks = bySeg.get(sid);
+     if (!toks || !toks.length) continue;
+-    if (seg.querySelector(".lex")) continue;
++    const existing = seg.querySelector(".lex");
++    if (existing) {
++      // Card-engine targets already carry one synthetic lex span for the
++      // whole target. Replace it only when the recorded lexId is not a real
++      // lexicon word, so genuine word targets keep their existing binding.
++      const ref = existing.getAttribute("data-lex-id");
++      if (ref && Object.prototype.hasOwnProperty.call(LEXICON, ref)) continue;
++    }
+     if (toks.map((t) => t.surface).join("") !== seg.textContent) continue;
+     seg.innerHTML = toks.map((t) => {
+       if (!t.lexId) return escHtml(t.surface);
+@@ -816,8 +823,10 @@
+     if (card.querySelector(".audio [data-glon-event='audio-play']")) continue;
+     const target = answer.querySelector(".target");
+     const text = (target ? target.textContent : answer.textContent).trim();
+-    let token = lessonMeta.tokens.find((t) => t && t.audio && t.surface && text.includes(t.surface))
+-      || lessonMeta.tokens.find((t) => t && t.audio && t.surface === text);
++    // The card's own audio row is authoritative. This fallback exists only
++    // for unrendered legacy cards and must never substitute a component word
++    // recording for the complete answer.
++    const token = lessonMeta.tokens.find((t) => t && t.audio && t.surface === text);
+     if (!token) continue;
+     const row = document.createElement("div");
+     row.className = "audio answer-audio";

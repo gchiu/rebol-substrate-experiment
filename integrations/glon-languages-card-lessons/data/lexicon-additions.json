@@ -654,5 +654,6010 @@
       "used": true,
       "audioMissing": false
     }
-  ]
+  ],
+  "lessons": {
+    "fsi-01-day-02": {
+      "title": "My surname",
+      "phrases": {
+        "10": {
+          "phrase": 10,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        },
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        },
+        "12": {
+          "phrase": 12,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃",
+              "lexId": "w:黃",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓黃。"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃",
+              "lexId": "w:黃",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓黃。"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "趙",
+              "lexId": "w:趙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓趙。"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "趙",
+              "lexId": "w:趙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓趙。"
+        },
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃",
+              "lexId": "w:黃",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓黃。"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "趙",
+              "lexId": "w:趙",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我姓趙"
+        },
+        "22": {
+          "phrase": 22,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        },
+        "25": {
+          "phrase": 25,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        }
+      }
+    },
+    "fsi-01-day-03": {
+      "title": "Polite forms of address",
+      "phrases": {
+        "2": {
+          "phrase": 2,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        },
+        "22": {
+          "phrase": 22,
+          "tokens": [
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "你好",
+              "lexId": "w:你好",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "陳先生，你好。"
+        },
+        "23": {
+          "phrase": 23,
+          "tokens": [
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "你好",
+              "lexId": "w:你好",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "陳先生，你好。"
+        },
+        "24": {
+          "phrase": 24,
+          "tokens": [
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "你好",
+              "lexId": "w:你好",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "陳先生，你好。"
+        },
+        "25": {
+          "phrase": 25,
+          "tokens": [
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "早晨",
+              "lexId": "w:cm-80",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "李太，早晨。"
+        },
+        "26": {
+          "phrase": 26,
+          "tokens": [
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "早晨",
+              "lexId": "w:cm-80",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "李太，早晨。"
+        }
+      }
+    },
+    "fsi-01-day-04": {
+      "title": "Who am I?",
+      "phrases": {
+        "1": {
+          "phrase": 1,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃",
+              "lexId": "w:黃",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓黃。"
+        },
+        "6": {
+          "phrase": 6,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳小姐",
+              "lexId": "w:陳小姐",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係陳小姐。"
+        },
+        "7": {
+          "phrase": 7,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳小姐",
+              "lexId": "w:陳小姐",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係陳小姐。"
+        },
+        "8": {
+          "phrase": 8,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳小姐",
+              "lexId": "w:陳小姐",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係陳小姐。"
+        },
+        "9": {
+          "phrase": 9,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳小姐",
+              "lexId": "w:陳小姐",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係陳小姐。"
+        },
+        "10": {
+          "phrase": 10,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃先生",
+              "lexId": "w:黃先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係黃先生。"
+        },
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃先生",
+              "lexId": "w:黃先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係黃先生。"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我唔係李太。"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我唔係李太。"
+        },
+        "18": {
+          "phrase": 18,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我唔係李太。"
+        },
+        "19": {
+          "phrase": 19,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我唔係李太。"
+        },
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我唔係陳先生。"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我唔係陳先生。"
+        },
+        "22": {
+          "phrase": 22,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ],
+          "target": "我唔係李太，我姓陳。"
+        },
+        "23": {
+          "phrase": 23,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ],
+          "target": "我唔係李太，我姓陳。"
+        },
+        "24": {
+          "phrase": 24,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ],
+          "target": "我唔係李太，我姓陳。"
+        }
+      }
+    },
+    "fsi-01-day-05": {
+      "title": "Sorry and never mind",
+      "phrases": {
+        "2": {
+          "phrase": 2,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我唔係李太。"
+        },
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "對唔住，我唔係李太。"
+        },
+        "12": {
+          "phrase": 12,
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "對唔住，我唔係李太。"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "對唔住，我唔係李太。"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "對唔住，陳先生。"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "對唔住，陳先生。"
+        }
+      }
+    },
+    "fsi-01-day-06": {
+      "title": "Your first conversation",
+      "phrases": {
+        "3": {
+          "phrase": 3,
+          "tokens": [
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "你好",
+              "lexId": "w:你好",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "陳先生，你好。"
+        },
+        "4": {
+          "phrase": 4,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃先生",
+              "lexId": "w:黃先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係黃先生。"
+        },
+        "5": {
+          "phrase": 5,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        },
+        "9": {
+          "phrase": 9,
+          "tokens": [
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "早晨",
+              "lexId": "w:cm-80",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "李太，早晨。"
+        },
+        "10": {
+          "phrase": 10,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我唔係李太。"
+        },
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳小姐",
+              "lexId": "w:陳小姐",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係陳小姐。"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "早晨",
+              "lexId": "w:cm-80",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "李太，早晨。"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我唔係李太。"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳小姐",
+              "lexId": "w:陳小姐",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係陳小姐。"
+        },
+        "23": {
+          "phrase": 23,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "趙",
+              "lexId": "w:趙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓趙。"
+        }
+      }
+    },
+    "fsi-02-day-01": {
+      "title": "What's your surname?",
+      "phrases": {
+        "2": {
+          "phrase": 2,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        },
+        "3": {
+          "phrase": 3,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃",
+              "lexId": "w:黃",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓黃。"
+        },
+        "7": {
+          "phrase": 7,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "8": {
+          "phrase": 8,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "9": {
+          "phrase": 9,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "10": {
+          "phrase": 10,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "12": {
+          "phrase": 12,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "趙",
+              "lexId": "w:趙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓趙。"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        }
+      }
+    },
+    "fsi-02-day-02": {
+      "title": "What's your name?",
+      "phrases": {
+        "1": {
+          "phrase": 1,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "8": {
+          "phrase": 8,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你叫咩名呀？"
+        },
+        "9": {
+          "phrase": 9,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你叫咩名呀？"
+        },
+        "10": {
+          "phrase": 10,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你叫咩名呀？"
+        },
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你叫咩名呀？"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我叫小明。"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我叫小明。"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我叫小明。"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我叫小明。"
+        },
+        "18": {
+          "phrase": 18,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        },
+        "19": {
+          "phrase": 19,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我叫小明。"
+        },
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你叫咩名呀？"
+        }
+      }
+    },
+    "fsi-02-day-03": {
+      "title": "Introducing another person",
+      "phrases": {
+        "1": {
+          "phrase": 1,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你叫咩名呀？"
+        },
+        "2": {
+          "phrase": 2,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我叫小明。"
+        },
+        "7": {
+          "phrase": 7,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢姓陳。"
+        },
+        "8": {
+          "phrase": 8,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢姓陳。"
+        },
+        "9": {
+          "phrase": 9,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢姓陳。"
+        },
+        "10": {
+          "phrase": 10,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢姓陳。"
+        },
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢叫小明。"
+        },
+        "12": {
+          "phrase": 12,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢叫小明。"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢叫小明。"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃先生",
+              "lexId": "w:黃先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢係黃先生。"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃先生",
+              "lexId": "w:黃先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢係黃先生。"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃先生",
+              "lexId": "w:黃先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢係黃先生。"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "佢叫咩名呀？"
+        },
+        "18": {
+          "phrase": 18,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "佢叫咩名呀？"
+        },
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳小姐",
+              "lexId": "w:陳小姐",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係陳小姐。"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃先生",
+              "lexId": "w:黃先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢係黃先生。"
+        }
+      }
+    },
+    "fsi-02-day-04": {
+      "title": "Where are you from?",
+      "phrases": {
+        "1": {
+          "phrase": 1,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你叫咩名呀？"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你係邊度人呀？"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你係邊度人呀？"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你係邊度人呀？"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你係邊度人呀？"
+        },
+        "18": {
+          "phrase": 18,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "紐西蘭人",
+              "lexId": "w:紐西蘭人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係紐西蘭人。"
+        },
+        "19": {
+          "phrase": 19,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "紐西蘭人",
+              "lexId": "w:紐西蘭人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係紐西蘭人。"
+        },
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "紐西蘭人",
+              "lexId": "w:紐西蘭人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係紐西蘭人。"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "紐西蘭人",
+              "lexId": "w:紐西蘭人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係紐西蘭人。"
+        },
+        "22": {
+          "phrase": 22,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "香港人",
+              "lexId": "w:香港人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係香港人。"
+        },
+        "23": {
+          "phrase": 23,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "香港人",
+              "lexId": "w:香港人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係香港人。"
+        },
+        "24": {
+          "phrase": 24,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你係邊度人呀？"
+        }
+      }
+    },
+    "fsi-02-day-05": {
+      "title": "Where do you live?",
+      "phrases": {
+        "1": {
+          "phrase": 1,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你係邊度人呀？"
+        },
+        "2": {
+          "phrase": 2,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "紐西蘭人",
+              "lexId": "w:紐西蘭人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係紐西蘭人。"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你住喺邊度呀？"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你住喺邊度呀？"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你住喺邊度呀？"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你住喺邊度呀？"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "惠靈頓",
+              "lexId": "w:惠靈頓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我住喺惠靈頓。"
+        },
+        "18": {
+          "phrase": 18,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "惠靈頓",
+              "lexId": "w:惠靈頓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我住喺惠靈頓。"
+        },
+        "19": {
+          "phrase": 19,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "惠靈頓",
+              "lexId": "w:惠靈頓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我住喺惠靈頓。"
+        },
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "惠靈頓",
+              "lexId": "w:惠靈頓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我住喺惠靈頓。"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "奧克蘭",
+              "lexId": "w:cm-8",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我住喺奧克蘭。"
+        },
+        "22": {
+          "phrase": 22,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "奧克蘭",
+              "lexId": "w:cm-8",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我住喺奧克蘭。"
+        },
+        "23": {
+          "phrase": 23,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你係邊度人呀？"
+        },
+        "24": {
+          "phrase": 24,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你住喺邊度呀？"
+        }
+      }
+    },
+    "fsi-02-day-06": {
+      "title": "Getting acquainted",
+      "phrases": {
+        "3": {
+          "phrase": 3,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "4": {
+          "phrase": 4,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        },
+        "5": {
+          "phrase": 5,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你叫咩名呀？"
+        },
+        "6": {
+          "phrase": 6,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我叫小明。"
+        },
+        "7": {
+          "phrase": 7,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你係邊度人呀？"
+        },
+        "8": {
+          "phrase": 8,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "紐西蘭人",
+              "lexId": "w:紐西蘭人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我係紐西蘭人。"
+        },
+        "9": {
+          "phrase": 9,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你住喺邊度呀？"
+        },
+        "10": {
+          "phrase": 10,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "惠靈頓",
+              "lexId": "w:惠靈頓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我住喺惠靈頓。"
+        },
+        "12": {
+          "phrase": 12,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你叫咩名呀？"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你住喺邊度呀？"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你係邊度人呀？"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢叫小明。"
+        },
+        "18": {
+          "phrase": 18,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "黃先生",
+              "lexId": "w:黃先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢係黃先生。"
+        },
+        "19": {
+          "phrase": 19,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "佢姓陳。"
+        },
+        "24": {
+          "phrase": 24,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "25": {
+          "phrase": 25,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你叫咩名呀？"
+        },
+        "26": {
+          "phrase": 26,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你係邊度人呀？"
+        },
+        "27": {
+          "phrase": 27,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你住喺邊度呀？"
+        }
+      }
+    }
+  }
 }

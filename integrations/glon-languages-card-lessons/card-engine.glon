@@ -125,6 +125,7 @@ card-recall: func [card] [
     emit-text "<div class='answer'>"
     card-target card
     card-english card
+    card-audio card
     emit-text "</div>"
   ] [ none ]
   e-quiz-buttons "I remembered it" "Show the answer"

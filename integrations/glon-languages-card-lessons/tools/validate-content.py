@@ -7,12 +7,12 @@ deployed resource. It does not modify content.
 
 Checks, for every authored card in the curriculum:
 
-* every target / build token resolves to a lexicon word (or, for phrases,
-  reports the missing phrase entry and the synthetic reference the player
-  would build);
+* every target / build token resolves to a lexicon word, or a sentence target
+  resolves through the lesson's explicit token alignment;
 * every resolved word has Jyutping and per-character entries;
-* every required audio value resolves through the audio manifest (including
-  the empty-target fallback and the recall-answer token selection);
+* every required audio value resolves through the audio manifest, including
+  exact full-target recall audio; component-token substitution is not a valid
+  resolution;
 * the recording text matches the card target;
 * every taught character has metadata and, where Make Me a Hanzi has stroke
   geometry, a deployed drawing resource;
@@ -100,6 +100,7 @@ class Lexicon:
     def __init__(self, data: dict[str, Any]) -> None:
         self.words = [Word(w) for w in data.get("words", [])]
         self.by_id: dict[str, Word] = {w.id: w for w in self.words}
+        self.lesson_phrases: dict[str, Any] = data.get("lessons", {})
         # app.js resolveToken builds bySurface by assignment, so the last
         # duplicate wins.
         self.by_surface_last: dict[str, Word] = {}
@@ -122,6 +123,19 @@ class Lexicon:
         if word:
             return word, word.id
         return None, explicit or ("w:" + surface)
+
+    def alignment(self, lesson_id: str, slide: int, target: str) -> list[dict[str, Any]] | None:
+        phrase = (
+            self.lesson_phrases.get(lesson_id, {})
+            .get("phrases", {})
+            .get(str(slide), {})
+        )
+        tokens = phrase.get("tokens") or []
+        if not tokens:
+            return None
+        if "".join(t.get("surface", "") for t in tokens) != target:
+            return None
+        return tokens
 
     def host_word(self, ref: str) -> Word | None:
         """Return the word host.js would show for a lexId or surface."""
@@ -435,7 +449,12 @@ class Validator:
             "slide": slide,
             "kind": card.kind,
             "target": card.target,
+            "jyutping": "",
+            "lexicalVia": "",
+            "targetBearing": card.kind in ("introduce", "listen", "recall", "build", "character"),
         }
+        readings: list[str] = []
+        lexical_via = ""
         if card.kind == "explain":
             self.used_chars.update(CJK.findall(card.text))
         if card.kind in ("introduce", "listen", "recall", "build", "character"):
@@ -443,7 +462,61 @@ class Validator:
             for surface in surfaces:
                 self.used_chars.update(CJK.findall(surface))
                 word, lex_id = self.lect.app_word(surface, card.lex if card.kind in ("introduce", "character") else "")
-                if not word:
+                alignment = None
+                if not word and card.kind in ("introduce", "listen", "recall"):
+                    alignment = self.lect.alignment(lesson.id, slide, card.target)
+                if alignment:
+                    row["lexicalAlignment"] = True
+                    lexical_via = "alignment"
+                    alignment_ok = True
+                    for token in alignment:
+                        token_surface = token.get("surface", "")
+                        token_lex = token.get("lexId", "")
+                        self.used_chars.update(CJK.findall(token_surface))
+                        if not token_lex:
+                            continue
+                        token_word = self.lect.by_id.get(token_lex)
+                        if not token_word:
+                            alignment_ok = False
+                            self.add(
+                                lesson.id,
+                                slide,
+                                card.kind,
+                                token_surface,
+                                "alignment_lexicon_reference_invalid",
+                                3,
+                                "error",
+                                f"alignment references {token_lex}, which is not a lexicon word",
+                            )
+                            continue
+                        if not token_word.jyutping:
+                            alignment_ok = False
+                            self.add(
+                                lesson.id,
+                                slide,
+                                card.kind,
+                                token_surface,
+                                "alignment_jyutping_missing",
+                                1,
+                                "error",
+                                f"{token_word.id} has empty Jyutping",
+                            )
+                        else:
+                            readings.append(token_word.jyutping)
+                        self.check_word_characters(lesson.id, slide, card.kind, token_surface, token_word)
+                    if not alignment_ok:
+                        self.add(
+                            lesson.id,
+                            slide,
+                            card.kind,
+                            card.target,
+                            "lexical_alignment_invalid",
+                            3,
+                            "error",
+                            "the lesson alignment contains unresolved token references",
+                        )
+                elif not word:
+                    lexical_via = "missing"
                     self.add(
                         lesson.id,
                         slide,
@@ -477,6 +550,8 @@ class Validator:
                             "error",
                             f"{word.id} has empty Jyutping",
                         )
+                    lexical_via = "word"
+                    readings.append(word.jyutping)
                     self.check_word_characters(lesson.id, slide, card.kind, surface, word)
                     for char in CJK.findall(surface):
                         self.used_chars.add(char)
@@ -523,97 +598,46 @@ class Validator:
                         f'{resource} is "{entry.get("text", "")}" but the card target is "{card.target}"',
                     )
         elif card.kind == "recall":
-            token = self.recall_token(card.target, lesson.tokens)
-            row["recallToken"] = token.get("surface") if token else None
-            row["recallTokenAudio"] = token.get("audio") if token else None
-            # The full-target answer is the required recording even when the
-            # current player selects a shorter token. Validate it as well.
-            expected_value = card.audio or card.target
-            expected_resource, expected_entry, _expected_how = self.resolve_audio(expected_value)
-            row["expectedAudioValue"] = expected_value
-            row["expectedAudioId"] = expected_resource
-            if not expected_resource:
+            # The corrected card renders its own audio: explicit audio is
+            # authoritative, otherwise the exact full target is used. No
+            # component-token fallback is permitted.
+            value = card.audio or card.target
+            resource, entry, how = self.resolve_audio(value)
+            row.update(
+                {
+                    "audioValue": value,
+                    "audioId": resource,
+                    "audioHow": how,
+                    "expectedAudioValue": value,
+                    "expectedAudioId": resource,
+                }
+            )
+            if not resource:
                 self.add(
                     lesson.id,
                     slide,
                     card.kind,
                     card.target,
-                    "recall_full_target_audio_unresolved",
+                    "recall_audio_unresolved",
                     3 if card.audio else 4,
                     "error",
-                    f'full-target audio value "{expected_value}" resolves to no manifest entry',
+                    f'answer audio value "{value}" resolves to no manifest entry',
                 )
             else:
-                self.used_audio.add(expected_resource)
-                if norm_text(expected_entry.get("text", "")) != norm_text(card.target):
+                self.used_audio.add(resource)
+                if norm_text(entry.get("text", "")) != norm_text(card.target):
                     self.add(
                         lesson.id,
                         slide,
                         card.kind,
                         card.target,
-                        "recall_full_target_audio_text_mismatch",
+                        "recall_audio_text_mismatch",
                         3,
                         "error",
-                        f'{expected_resource} is "{expected_entry.get("text", "")}" but the card target is "{card.target}"',
+                        f'{resource} is "{entry.get("text", "")}" but the card target is "{card.target}"',
                     )
-            if not token:
-                self.add(
-                    lesson.id,
-                    slide,
-                    card.kind,
-                    card.target,
-                    "recall_audio_token_missing",
-                    5,
-                    "error",
-                    "no lesson token with audio can be selected for the recall answer",
-                )
-            else:
-                if norm_text(token["surface"]) != norm_text(card.target):
-                    self.add(
-                        lesson.id,
-                        slide,
-                        card.kind,
-                        card.target,
-                        "recall_audio_wrong_token",
-                        5,
-                        "error",
-                        f'player selects token "{token["surface"]}" ({token["audio"]}) instead of the full target',
-                    )
-                resource, entry, how = self.resolve_audio(token["audio"])
-                row.update(
-                    {
-                        "audioValue": token["audio"],
-                        "audioId": resource,
-                        "audioHow": how,
-                    }
-                )
-                if not resource:
-                    self.add(
-                        lesson.id,
-                        slide,
-                        card.kind,
-                        card.target,
-                        "recall_audio_unresolved",
-                        5,
-                        "error",
-                        f'selected token audio "{token["audio"]}" does not resolve',
-                    )
-                else:
-                    self.used_audio.add(resource)
-                    if (
-                        norm_text(token["surface"]) == norm_text(card.target)
-                        and norm_text(entry.get("text", "")) != norm_text(card.target)
-                    ):
-                        self.add(
-                            lesson.id,
-                            slide,
-                            card.kind,
-                            card.target,
-                            "recall_audio_text_mismatch",
-                            3,
-                            "error",
-                            f'{resource} is "{entry.get("text", "")}" but the card target is "{card.target}"',
-                        )
+        row["jyutping"] = " ".join(readings).strip()
+        row["lexicalVia"] = lexical_via
         self.card_rows.append(row)
 
     def audit_characters(self) -> None:

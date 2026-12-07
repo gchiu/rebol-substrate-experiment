@@ -1,0 +1,10 @@
+--- a/web/bundles/cards/card-engine.glon
++++ b/web/bundles/cards/card-engine.glon
+@@ -125,6 +125,7 @@
+     emit-text "<div class='answer'>"
+     card-target card
+     card-english card
++    card-audio card
+     emit-text "</div>"
+   ] [ none ]
+   e-quiz-buttons "I remembered it" "Show the answer"

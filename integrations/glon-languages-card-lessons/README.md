@@ -38,6 +38,8 @@ patches/fix2-version.patch            build/service-worker cache bump
 patches/fix3-host.js.patch            settings dismissal + popup scroll preservation
 patches/fix3-style.css.patch          desktop settings width/min-width fix
 patches/fix3-build.patch              build/service-worker bump to presentation3
+patches/gl-card-resource-host.patch   sentence token replacement + exact recall audio fallback
+patches/gl-card-resource-card-engine.patch  render the card's own recall answer audio
 tools/subset-canto-font.py    reproducible CantoFont repair/subset builder
 tools/canto-font-chars.txt    characters covered by the current CantoFont subset
 tools/validate-content.py     deterministic per-card resource publication gate
@@ -46,6 +48,7 @@ data/curriculum-additions.json  clean active chapter entries
 data/content02-corrections.json  content-02 character/lexicon/audio corrections
 data/content03-corrections.json  content-03 lexical/audio corrections
 data/content04-corrections.json  content-04 lexical/character/audio corrections
+data/content05-corrections.json  card resource correction and sentence alignments
 characters/data/              character-exploration data for the 43 active characters
 characters/README.md          provenance and the 佢/喺 stroke-data exception
 characters/makemeahanzi-graphics.txt  characters with Make Me a Hanzi stroke geometry
@@ -113,6 +116,13 @@ Apply to the staging application tree (not production):
    patch -p1 < integrations/glon-languages-card-lessons/patches/fix3-host.js.patch
    patch -p1 < integrations/glon-languages-card-lessons/patches/fix3-style.css.patch
    patch -p1 < integrations/glon-languages-card-lessons/patches/fix3-build.patch
+   ```
+
+   Apply the card-resource correction after the presentation patches:
+
+   ```sh
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-card-resource-host.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-card-resource-card-engine.patch
    ```
 
 3. Build the CantoFont webfont. The supplied 34 MB CantoMem TTF carries hinting
@@ -265,7 +275,7 @@ Verified in the staging student interface at 1280×800 and 390×844:
 ## Content validation gate
 
 `tools/validate-content.py` is the deterministic publication check. It parses
-every authored card, applies the application's own lexical and audio
+every authored card, applies the application's lexical alignment and audio
 resolution rules, and verifies every resulting local and deployed resource:
 
 ```sh
@@ -282,12 +292,11 @@ It reports every finding with one of the five causes:
 1. `missing_source_data` — no lexicon word/Jyutping/character entry, or no
    source stroke geometry;
 2. `missing_deployed_resource` — a file or HTTP resource is absent;
-3. `incorrect_reference` — a lexId/audio/text reference is wrong (including
-   the synthetic `w:<sentence>` reference used when a phrase has no entry);
+3. `incorrect_reference` — a lexId/audio/text reference is wrong;
 4. `defective_resource_resolution` — a resource exists but cannot be resolved
    or does not match the deployed file;
-5. `defective_player_behaviour` — the rendered card selects or plays the wrong
-   resource, such as a recall answer playing a shorter token.
+5. `defective_player_behaviour` — the rendered player selects or plays the wrong
+   resource.
 
 Only `error` findings fail the gate. `info` findings record expected source
 limits such as 佢/喺 having no Make Me a Hanzi stroke geometry. Use

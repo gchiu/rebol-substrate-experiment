@@ -675,6 +675,14 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   synthetic references / defective recall selection; full card and resource
   ledgers plus the reusable `tools/validate-content.py` publication gate added.
   No content or player fix applied.
+- `docs/design/GL-CARD-RESOURCE-CORRECTION-REPORT.md` — 2026-12-07, build
+  `20261207-content05` staging correction: recall answers render the card's
+  own explicit/full-target audio (substring fallback removed); the 122
+  sentence cards now resolve through 135 explicit `lexicon.lessons` word
+  alignments instead of synthetic `w:<sentence>` references.  Validator exit
+  0 (4 info: 佢/喺 no source geometry/decomposition); production browser audit
+  296/296 cards, 257/257 Jyutping, 110/110 full recall audio, 41/41 character
+  drawings, 0 browser errors.  Production not published; staged for review.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and
   host integration), with its measurement tools in

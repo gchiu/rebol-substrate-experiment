@@ -1,0 +1,53 @@
+{
+  "note": "GL-CARD-RESOURCE-CORRECTION staging changes for build 20261207-content05. Read-only audit findings are in GL-CANTONESE-CONTENT-AUDIT-2026-12-07.md.",
+  "build": "20261207-content05",
+  "player": {
+    "recall_audio": [
+      "card-recall now renders the card's own card-audio row inside the revealed answer.",
+      "An explicit card audio field is authoritative; otherwise card-audio uses the exact full target.",
+      "ensureAnswerAudio fallback now accepts only an exact full-target token match; substring matching was removed."
+    ],
+    "sentence_lexical_resolution": [
+      "decorateLexical now replaces a card target's synthetic whole-sentence lex span when the lesson has an explicit token alignment and the existing lexId is not a lexicon word.",
+      "Existing word targets keep their word binding.",
+      "No sentence dictionary entries are required."
+    ],
+    "smallest_corrections": "Three focused edits: two in web/host.js and one in web/bundles/cards/card-engine.glon.",
+    "patch_files": [
+      "patches/gl-card-resource-host.patch",
+      "patches/gl-card-resource-card-engine.patch"
+    ]
+  },
+  "sentence_alignment": {
+    "source": "data/lexicon-additions.json -> lessons",
+    "lessons": [
+      "fsi-01-day-02",
+      "fsi-01-day-03",
+      "fsi-01-day-04",
+      "fsi-01-day-05",
+      "fsi-01-day-06",
+      "fsi-02-day-01",
+      "fsi-02-day-02",
+      "fsi-02-day-03",
+      "fsi-02-day-04",
+      "fsi-02-day-05",
+      "fsi-02-day-06"
+    ],
+    "phrase_alignments": 135,
+    "policy": "Each sentence target is split into existing lexical words plus punctuation using explicit authoring data. Tokens use the existing contextual lexicon readings; no reading is inferred by the player."
+  },
+  "acceptance_expected": {
+    "cards": 296,
+    "target_bearing_cards": 257,
+    "target_bearing_with_jyutping": 257,
+    "recall_cards": 110,
+    "recall_cards_with_complete_answer_audio": 110,
+    "source_backed_character_drawings": 41,
+    "characters_without_source_stroke_geometry": [
+      "佢",
+      "喺"
+    ],
+    "validator_errors": 0,
+    "browser_errors": 0
+  }
+}

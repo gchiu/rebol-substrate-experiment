@@ -1,4 +1,9 @@
 # GL-CANTONESE-CONTENT-AUDIT-2026-12-07 — exhaustive production audit
+
+> **Pre-correction record.** This audit describes build `20261207-content04`.
+> The two systematic causes were corrected in build `20261207-content05`; see
+> `GL-CARD-RESOURCE-CORRECTION-REPORT.md` for the corrected staging result.
+
 Date: 2026-12-07  
 Production: **https://canto.tungjung.nz/student/**, build **20261207-content04**  
 Scope: **12 active lessons, 296 authored cards**. Read-only audit. No content, player, or deployment change was made.
