@@ -17,7 +17,6 @@ cards: reduce [
   character "你好" "w:你好"
   character "早晨" "w:cm-80"
   character "再見" "w:再見"
-  recall "What does this recording mean? Listen on the next card." "再見" "Goodbye." "fsi-01-01-p3"
   listen "早晨" "Good morning." "canto-first-greeting-1"
   recall "Imagine meeting your Cantonese teacher in the morning. What do you say?" "早晨" "Good morning." "canto-first-greeting-1"
   recall "Your teacher greets you. Respond with hello." "你好" "Hello." "fsi-01-01-1"

@@ -18,14 +18,14 @@ before publishing to production.
 ### `fsi-01-day-01` — Hello and goodbye
 
 Replaced with the supplied revised content. The stable lesson ID is unchanged.
-22 cards:
+21 cards:
 
 ```text
 你, 好, 你好, explanation, listen 你好, recall 你好,
 早晨, explanation, listen 早晨, recall 早晨,
 再見, explanation, listen 再見,
 character 你好, character 早晨, character 再見,
-recall 再見, listen 早晨, recall 早晨, recall 你好, recall 再見,
+listen 早晨, recall 早晨, recall 你好, recall 再見,
 closing explanation
 ```
 
@@ -136,7 +136,7 @@ Log: `/var/tmp/fsi-content02-check.log`
 Actual browser checks in the staging student app:
 
 - Build `20261207-content02`; curriculum order exactly day-01 then day-02.
-- Lesson 1: goals, `Slide 1 of 22`, completion; audio playback for 你, 你好,
+- Lesson 1: goals, `Slide 1 of 21`, completion; audio playback for 你, 你好,
   早晨 and 再見; character cards 14–16; 早/晨 popup glosses `early`/`morning`;
   再/見 popup glosses `again`/`see`.
 - Lesson 2: `Slide 1 of 26`, completion; audio playback for 我 and 趙; 我姓趙
