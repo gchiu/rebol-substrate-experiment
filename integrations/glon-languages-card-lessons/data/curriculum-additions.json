@@ -17,6 +17,12 @@
         "title": "Hello and goodbye",
         "bundle": "fsi-01-day-01",
         "label": "Lesson 1"
+      },
+      {
+        "id": "fsi-01-day-02",
+        "title": "My surname",
+        "bundle": "fsi-01-day-02",
+        "label": "Lesson 2"
       }
     ]
   },

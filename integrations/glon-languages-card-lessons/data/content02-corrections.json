@@ -1,0 +1,65 @@
+{
+  "note": "GL-CANTONESE-CONTENT-02 lexical/character/audio corrections applied to the staging lexicon, character data and audio manifest. The full staging lexicon is the authoritative runtime copy; this file preserves the content-only changes.",
+  "character_glosses": {
+    "你": "you",
+    "好": "good; well, in this context",
+    "早": "early",
+    "晨": "morning",
+    "再": "again",
+    "見": "see"
+  },
+  "character_gloss_scope": "Every existing lexical entry whose characters array contains these characters, except the distinct 好 reading hou3, which keeps 'to like; be fond of'.",
+  "character_data": {
+    "6668": {
+      "char": "晨",
+      "jyutping": "san4"
+    },
+    "518D": {
+      "char": "再",
+      "removed": "etymology (unsupported historical explanation about fish); decomposition and stroke data retained"
+    },
+    "65E9": {
+      "char": "早",
+      "removed": "etymology (unsupported historical explanation about first rays); decomposition and stroke data retained"
+    }
+  },
+  "new_lexicon_entries": [
+    {
+      "id": "w:趙",
+      "traditional": "趙",
+      "simplified": "趙",
+      "jyutping": "ziu6",
+      "gloss": "Chiu (surname)",
+      "pos": "proper-noun",
+      "audio": "word-ziu6",
+      "characters": [
+        {
+          "char": "趙",
+          "simplified": "趙",
+          "jyutping": "ziu6",
+          "gloss": "Chiu (surname)"
+        }
+      ]
+    }
+  ],
+  "audio_aliases": {
+    "我姓趙。": "fsi-01-02-p3",
+    "我姓趙": "fsi-01-02-p3"
+  },
+  "audio_alias_note": "The existing fsi-01-02-p3 recording is '我姓趙。'. Aliases wire the lesson's empty target-audio fallbacks without changing the supplied card data.",
+  "verified_audio": {
+    "fsi-01-01-1": "你好！",
+    "canto-first-greeting-1": "早晨！",
+    "fsi-01-01-p3": "再見！",
+    "word-nei5": "你",
+    "word-hou2": "好",
+    "word-ngo5": "我",
+    "word-sing3": "姓",
+    "word-can4": "陳",
+    "word-wong4": "黃",
+    "word-ziu6": "趙",
+    "fsi-01-02-p1": "我姓陳。",
+    "fsi-01-02-p2": "我姓黃。",
+    "fsi-01-02-p3": "我姓趙。"
+  }
+}

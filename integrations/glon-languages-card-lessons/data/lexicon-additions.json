@@ -14,13 +14,13 @@
           "char": "你",
           "simplified": "你",
           "jyutping": "nei5",
-          "gloss": "hello"
+          "gloss": "you"
         },
         {
           "char": "好",
           "simplified": "好",
           "jyutping": "hou2",
-          "gloss": "hello"
+          "gloss": "good; well, in this context"
         }
       ],
       "used": true,
@@ -40,13 +40,13 @@
           "char": "再",
           "simplified": "再",
           "jyutping": "zoi3",
-          "gloss": "goodbye"
+          "gloss": "again"
         },
         {
           "char": "見",
           "simplified": "見",
           "jyutping": "gin3",
-          "gloss": "goodbye"
+          "gloss": "see"
         }
       ],
       "used": true,
@@ -107,6 +107,26 @@
           "simplified": "黃",
           "jyutping": "wong4",
           "gloss": "Wong (surname)"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:趙",
+      "traditional": "趙",
+      "simplified": "趙",
+      "jyutping": "ziu6",
+      "gloss": "Chiu (surname)",
+      "pos": "proper-noun",
+      "audio": "word-ziu6",
+      "note": "FSI Week 1 ordered-card pilot lexicon entry.",
+      "characters": [
+        {
+          "char": "趙",
+          "simplified": "趙",
+          "jyutping": "ziu6",
+          "gloss": "Chiu (surname)"
         }
       ],
       "used": true,

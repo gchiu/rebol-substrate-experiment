@@ -640,6 +640,13 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   audio, character exploration and cross-browser restore verified. Outstanding:
   production Caddy teacher API route and root-only teacher credential;
   accounts teacher-create fail-stop.
+- `docs/design/GL-CANTONESE-CONTENT-02-REPORT.md` — 2026-12-07, staging
+  content update: revised `fsi-01-day-01` (22 cards) and new
+  `fsi-01-day-02` “My surname” (26 cards), clean curriculum now two lessons,
+  per-character gloss corrections, 晨 reading `san4`, removal of unsupported
+  早/再 historical explanations, and 我姓趙 audio aliases to the existing
+  `fsi-01-02-p3` recording.  Staging build `20261207-content02`; awaiting
+  approval, no production change.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and
   host integration), with its measurement tools in

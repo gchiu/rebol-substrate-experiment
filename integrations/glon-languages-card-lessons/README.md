@@ -8,8 +8,10 @@ Contents:
 ```text
 AUTHORING.md                  authoring reference for ChatGPT
 card-engine.glon              shared card interpreter
-lessons/card-fsi-week1.glon   complete multi-sentence FSI card lesson
-lessons/card-fsi-week1-b.glon data-only second lesson
+lessons/fsi-01-day-01.glon   revised Hello and goodbye (content 02)
+lessons/fsi-01-day-02.glon   My surname (content 02)
+lessons/card-fsi-week1.glon   archived multi-sentence FSI card lesson
+lessons/card-fsi-week1-b.glon archived data-only second lesson
 patches/host.js.patch              base card library loading + lexicon/audio resolution
 patches/student-app.patch          base card metadata parsing and instruction parser
 patches/accounts-host.js.patch     same host changes against the accounts staging app
@@ -30,6 +32,7 @@ tools/subset-canto-font.py    reproducible CantoFont repair/subset builder
 tools/canto-font-chars.txt    characters covered by the current CantoFont subset
 data/lexicon-additions.json   FSI lexical entries added in staging
 data/curriculum-additions.json  clean active chapter entries
+data/content02-corrections.json  content-02 character/lexicon/audio corrections
 curriculum/clean-curriculum.json full clean student curriculum
 archive/pre-cleanup/          pre-cleanup curriculum, lessons, bundles and manifest
 ```
