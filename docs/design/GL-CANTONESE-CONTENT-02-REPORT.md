@@ -4,12 +4,13 @@ Date: 2026-12-07
 Scope: staging content only. No application code, interpreter, teaching
 instruction or production change.
 
-Staging build: **`20261207-content02`**
-Preview: **https://127.0.0.1:9446/student/** and
+Build: **`20261207-content02`**
+Live site: **https://canto.tungjung.nz/student/**
+Staging: **https://127.0.0.1:9446/student/** and
 **https://160.30.240.168:9446/student/** (basic auth `canto` / `test`).
 
-Status: both lessons installed and verified in staging; awaiting approval
-before publishing to production.
+Status: both lessons installed, verified and published to production on
+2026-12-07. Content-only deployment; application code is unchanged.
 
 ---
 
@@ -163,8 +164,39 @@ All checks passed.
 - No application code, ordered-card engine, presentation patch, interpreter or
   production file was changed.
 
-## 6. Approval required
+## 6. Production publication
 
-The content is installed and verified in staging only. It has **not** been
-published to production. After approval, the same two bundles, curriculum,
-lexicon corrections, character data and audio aliases can be promoted.
+Published to **https://canto.tungjung.nz/student/** on 2026-12-07.
+
+Live build: **`20261207-content02`**. The build string and service-worker
+cache version were bumped for invalidation; application files are unchanged
+(verified hashes for `host.js`, `student/app.js`, `style.css`,
+`student/style.css` and `card-engine.glon` are identical before and after).
+
+Deployed content:
+
+- `web/bundles/fsi-01-day-01.glon` (21 cards, misplaced recall removed)
+- `web/bundles/fsi-01-day-02.glon` (26 cards)
+- two-lesson curriculum
+- corrected lexicon (`w:趙`, per-character glosses)
+- `characters/data/6668.json`, `518D.json`, `65E9.json`
+- audio manifest aliases for `我姓趙`
+- matching `data/publishing/content` files
+
+Pre-deployment backup:
+
+```text
+/home/graham/glon-languages/backups/gl-languages-content02-20261207T201229Z/
+  web.tar.gz                    72M  (verified)
+  publishing-content.tar.gz     23M  (verified)
+  SHA256SUMS
+```
+
+Live verification: `/var/tmp/fsi-content02-prod-check.log` — 37 PASS, 0 FAIL.
+Both lessons opened and completed on the live site; audio, character data,
+lexicon corrections and the audio alias were verified. The accounts backend
+was not restarted. The existing cloud row for `fsi-01-day-01` remained
+`completed: 1`, `last_slide: 15`, version 9; stable lesson IDs and learner
+progress are preserved.
+
+Approval: publication was explicitly requested by the operator.

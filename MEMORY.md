@@ -645,8 +645,10 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   `fsi-01-day-02` “My surname” (26 cards), clean curriculum now two lessons,
   per-character gloss corrections, 晨 reading `san4`, removal of unsupported
   早/再 historical explanations, and 我姓趙 audio aliases to the existing
-  `fsi-01-02-p3` recording.  Staging build `20261207-content02`; awaiting
-  approval, no production change.
+  `fsi-01-02-p3` recording.  Published to production at
+  `https://canto.tungjung.nz/student/` as build `20261207-content02` after
+  removing the misplaced 再見 recall; live 37/37 checks passed, cloud row and
+  stable lesson IDs preserved.  Application code unchanged.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and
   host integration), with its measurement tools in
