@@ -14,6 +14,9 @@ patches/host.js.patch              base card library loading + lexicon/audio res
 patches/student-app.patch          base card metadata parsing and instruction parser
 patches/accounts-host.js.patch     same host changes against the accounts staging app
 patches/accounts-student-app.patch card changes against the accounts-enabled app
+patches/presentation-host.js.patch    presentation fixes on top of the card host
+patches/presentation-style.css.patch  display-mode, overflow and popup fixes
+patches/presentation-card-engine.patch card render classes, listening feedback and instructions
 data/lexicon-additions.json   FSI lexical entries added in staging
 data/curriculum-additions.json  clean active chapter entries
 curriculum/clean-curriculum.json full clean student curriculum
@@ -47,6 +50,13 @@ Apply to the staging application tree (not production):
    # Base application:
    patch -p1 < integrations/glon-languages-card-lessons/patches/host.js.patch
    patch -p1 < integrations/glon-languages-card-lessons/patches/student-app.patch
+   ```
+
+   Apply the presentation fixes after the card patches:
+
+   ```sh
+   patch -p1 < integrations/glon-languages-card-lessons/patches/presentation-host.js.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/presentation-style.css.patch
    ```
 
    If the existing accounts integration is already applied, use:

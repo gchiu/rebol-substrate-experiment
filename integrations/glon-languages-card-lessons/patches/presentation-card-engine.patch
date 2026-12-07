@@ -1,0 +1,66 @@
+--- a/web/bundles/cards/card-engine.glon
++++ b/web/bundles/cards/card-engine.glon
+@@ -88,17 +88,35 @@
+   emit-text "</div>"
+ ]
+ 
++card-listen-buttons: func [] [
++  either revealed [
++    emit-text "<div class='quiz-outcome'>✓ You heard it. Now say it aloud.</div>"
++    e-continue
++  ] [
++    emit-text "<div class='nav'>"
++    e-prev
++    emit-text "<button class='btn' data-glon-event='remembered'>I heard it</button>"
++    emit-text "<button class='btn reveal' data-glon-event='reveal'>Show the text</button>"
++    emit-text "</div>"
++  ]
++]
++
+ card-listen: func [card] [
+-  emit-text "<div class='card progressive'>"
++  emit-text "<div class='card progressive listen-card'>"
+   emit-text "<div class='teacher'>Listen first. Then reveal the text.</div>"
+   card-audio card
+-  either revealed [ card-target card card-english card ] [ none ]
+-  e-quiz-buttons "I heard it" "Show the text"
++  either revealed [
++    emit-text "<div class='answer'>"
++    card-target card
++    card-english card
++    emit-text "</div>"
++  ] [ none ]
++  card-listen-buttons
+   emit-text "</div>"
+ ]
+ 
+ card-recall: func [card] [
+-  emit-text "<div class='card progressive'>"
++  emit-text "<div class='card progressive recall-card'>"
+   emit-text "<div class='teacher'>Recall from the English cue.</div>"
+   emit-text "<div class='prompt-en'>"
+   emit-text card-field card "prompt"
+@@ -124,7 +142,7 @@
+ ]
+ 
+ card-build: func [card] [
+-  emit-text "<div class='card progressive'>"
++  emit-text "<div class='card progressive build-card'>"
+   emit-text "<div class='teacher'>Build the sentence.</div>"
+   emit-text "<div class='prompt-en'>Use these words:</div>"
+   emit-text "<div class='chips'>"
+@@ -141,12 +159,12 @@
+ ]
+ 
+ card-character: func [card] [
+-  emit-text "<div class='card progressive'>"
++  emit-text "<div class='card progressive character-card'>"
+   emit-text "<div class='teacher'>Character exploration</div>"
+   emit-text "<div class='target'>"
+   e-token card-token card-field card "target" card-field card "lex"
+   emit-text "</div>"
+-  emit-text "<div class='teacher-note'>Tap the character to open stroke order.</div>"
++  emit-text "<div class='teacher-note'>Tap the word, then a character, to see stroke order.</div>"
+   e-continue
+   emit-text "</div>"
+ ]

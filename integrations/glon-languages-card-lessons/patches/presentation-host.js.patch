@@ -1,0 +1,204 @@
+--- a/web/host.js
++++ b/web/host.js
+@@ -203,7 +203,7 @@
+ function updateRecallTimer() {
+   const card = document.querySelector("#glon-root .card");
+   const recall = document.querySelector("#glon-root [data-glon-event='remembered'], #glon-root [data-glon-event='reveal']");
+-  if (goalsVisible || !card || !recall || isRevealed() || recallTimerSeconds <= 0) {
++  if (goalsVisible || !card || !recall || isRevealed() || recallTimerSeconds <= 0 || !card.classList.contains("recall-card")) {
+     resetRecallTimer();
+     return;
+   }
+@@ -268,8 +268,16 @@
+   g.innerHTML = "<div class='goals-card'><div class='goals-hero'><div class='kicker'>Unit " +
+     escHtml(lessonMeta.unitNumber) + " · " + escHtml(lessonMeta.unitTitle) + " · " + escHtml(lessonMeta.lessonLabel) +
+     "</div><h1>" + escHtml(lessonMeta.lessonTitle) + "</h1><div class='sub'>" + escHtml(lessonMeta.courseTitle) + "</div></div>" +
+-    "<div class='goals-grid'><div><h3>Conversational Goals</h3><ul>" + goalList(lessonMeta.conversationalGoals) +
+-    "</ul></div><div><h3>Grammar Goals</h3><ul>" + goalList(lessonMeta.grammarGoals) + "</ul></div></div>" +
++    (() => {
++      const blocks = [];
++      const conv = goalList(lessonMeta.conversationalGoals);
++      const gram = goalList(lessonMeta.grammarGoals);
++      if (conv) blocks.push("<div><h3>Conversational Goals</h3><ul>" + conv + "</ul></div>");
++      if (gram) blocks.push("<div><h3>Grammar Goals</h3><ul>" + gram + "</ul></div>");
++      return blocks.length
++        ? "<div class='goals-grid'>" + blocks.join("") + "</div>"
++        : "<p class='fine goals-empty'>Lesson goals are shown in the cards.</p>";
++    })() +
+     "<div class='goals-actions'><button class='start' id='goals-start'>Start</button></div></div>";
+   const start = document.getElementById("goals-start");
+   if (start) start.addEventListener("click", () => startContentAt(1));
+@@ -356,8 +364,8 @@
+   }
+   navBtn.hidden = false;
+   const cards = [{ type: "Goals", text: "Lesson goals" }].concat(lessonMeta.slides);
+-  list.innerHTML = cards.map((s, i) => "<button class='slide-card' data-slide='" + i + "'><div class='row'><span>Slide " +
+-    (i + 1) + " of " + cards.length + "</span><span>" + escHtml(s.type) + "</span></div><div class='preview'>" +
++  list.innerHTML = cards.map((s, i) => "<button class='slide-card' data-slide='" + i + "'><div class='row'><span>" +
++    (i === 0 ? "Goals" : "Slide " + i + " of " + (cards.length - 1)) + "</span><span>" + escHtml(s.type) + "</span></div><div class='preview'>" +
+     escHtml(s.text) + "</div></button>").join("");
+   list.querySelectorAll("[data-slide]").forEach((b) => {
+     b.addEventListener("click", () => {
+@@ -449,19 +457,19 @@
+     const p = new URLSearchParams(location.search);
+     if (lessonEl) lessonEl.textContent = p.get("title") || p.get("lesson") || "Lesson";
+   }
+-  let display = 1, total = contentTotal + 1, type = "Goals";
++  let display = 1, total = contentTotal, type = "Goals";
+   if (!goalsVisible) {
+     if (eng) currentContentIndex = eng.current;
+     else if (!currentContentIndex) currentContentIndex = 1;
+-    display = currentContentIndex + 1;
+-    total = contentTotal + 1;
++    display = currentContentIndex;
++    total = contentTotal || (eng ? eng.total : 1);
+     const s = lessonMeta && lessonMeta.slides ? lessonMeta.slides[currentContentIndex - 1] : null;
+     type = s ? s.type : (document.querySelector("#glon-root .progress") ? (document.querySelector("#glon-root .progress").getAttribute("data-label") || "Lesson") : "Lesson");
+     if (!lessonMeta) { display = currentContentIndex; total = contentTotal || (eng ? eng.total : 1); }
+     if (complete) { display = total; type = "Complete"; }
+   }
+-  if (subEl) subEl.textContent = complete ? "Lesson complete" : ("Slide " + display + " of " + total + " · " + type);
+-  if (fill) fill.style.width = (100 * Math.min(display, total) / Math.max(total, 1)) + "%";
++  if (subEl) subEl.textContent = goalsVisible ? "Lesson goals" : complete ? "Lesson complete" : ("Slide " + display + " of " + total + " · " + type);
++  if (fill) fill.style.width = goalsVisible ? "0%" : ((100 * Math.min(display, total) / Math.max(total, 1)) + "%");
+   updateSlideNavigator();
+   if (!goalsVisible && !restoring && !classroomMode) {
+     postToParent({ type: "glon-progress", slide: currentContentIndex, total: contentTotal });
+@@ -499,6 +507,7 @@
+   };
+ 
+ function event(token) {
++  if (token === "restart") completionSent = false;
+   if (token === "restart" && !restoring && adaptiveEnabled) clearAdaptiveLog();
+   if (token === "remembered" || token === "reveal") recordScore(token);
+   const [p, n] = put(token);
+@@ -601,11 +610,19 @@
+ let autoPlay = false;
+ 
+ function updateAudioButtons() {
+-  const label = audioState === "playing" ? "⏸ Pause"
+-    : audioState === "paused" ? "▶ Resume"
+-    : audioState === "ended" ? "↻ Replay" : "▶ Play";
+-  const b = document.querySelector("#glon-root [data-glon-event='audio-play']");
+-  if (b) b.textContent = label;
++  const slowRate = !!(currentAudio && Math.abs((currentAudio.playbackRate || 1) - 1) > 0.01);
++  const playing = audioState === "playing";
++  const paused = audioState === "paused";
++  const ended = audioState === "ended";
++  const playLabel = playing && !slowRate ? "⏸ Pause"
++    : playing && slowRate ? "▶ Play 1×"
++    : paused ? "▶ Resume"
++    : ended ? "↻ Replay" : "▶ Play";
++  const slowLabel = playing && slowRate ? "⏸ Pause 0.75×"
++    : paused && slowRate ? "▶ Resume 0.75×"
++    : ended && slowRate ? "↻ Replay 0.75×" : "▶ Slow 0.75×";
++  for (const b of document.querySelectorAll("#glon-root [data-glon-event='audio-play']")) b.textContent = playLabel;
++  for (const b of document.querySelectorAll("#glon-root [data-glon-event='audio-slow']")) b.textContent = slowLabel;
+ }
+ 
+ function resetAudio() {
+@@ -648,15 +665,20 @@
+   }
+   const a = currentAudio;
+   const same = a.dataset.rid === resourceId;
++  const rateChanged = same && Math.abs((a.playbackRate || 1) - rate) > 0.01;
+   const token = ++playToken;
+-  // Toggle: pause while playing, resume when paused, replay when ended.
+-  if (same && audioState === "playing") {
++  // Toggle: pause while playing at this rate; switch rate without pausing.
++  if (same && audioState === "playing" && !rateChanged) {
+     a.pause(); audioState = "paused"; updateAudioButtons(); setStatus("Paused"); return;
+   }
++  if (same && audioState === "playing" && rateChanged) {
++    a.playbackRate = rate; audioState = "playing"; updateAudioButtons();
++    setStatus("Playing " + resourceId + " @ " + rate + "x"); return;
++  }
+   if (same && audioState === "paused") {
+     a.playbackRate = rate; audioState = "playing"; updateAudioButtons();
+     const p = a.play(); if (p && p.catch) p.catch(() => { if (token === playToken) setStatus("Audio failed"); });
+-    setStatus("Resumed"); return;
++    setStatus("Resumed" + (rate !== 1 ? " @ " + rate + "x" : "")); return;
+   }
+   // idle / ended / different resource -> (re)start.
+   a.pause();
+@@ -816,6 +838,43 @@
+   }
+ }
+ 
++function ensureCardJyutping() {
++  for (const card of document.querySelectorAll("#glon-root .card")) {
++    const target = card.querySelector(".target");
++    if (!target || card.querySelector(".jyutping")) continue;
++    let refs = [...card.querySelectorAll(".chips .lex[data-lex-id]")];
++    if (!refs.length) refs = [...target.querySelectorAll(".lex[data-lex-id]")];
++    const readings = [];
++    for (const el of refs) {
++      const w = lexiconWordByRef(el.getAttribute("data-lex-id"));
++      if (w && w.jyutping) readings.push(w.jyutping);
++    }
++    if (!readings.length) continue;
++    const j = document.createElement("div");
++    j.className = "jyutping";
++    j.textContent = readings.join(" ");
++    target.insertAdjacentElement("afterend", j);
++  }
++}
++
++function ensureAnswerAudio() {
++  if (!lessonMeta || !Array.isArray(lessonMeta.tokens)) return;
++  for (const card of document.querySelectorAll("#glon-root .card.recall-card, #glon-root .card.listen-card")) {
++    const answer = card.querySelector(".answer");
++    if (!answer || answer.querySelector("[data-glon-event='audio-play']")) continue;
++    const target = answer.querySelector(".target");
++    const text = (target ? target.textContent : answer.textContent).trim();
++    let token = lessonMeta.tokens.find((t) => t && t.audio && t.surface && text.includes(t.surface))
++      || lessonMeta.tokens.find((t) => t && t.audio && t.surface === text);
++    if (!token) continue;
++    const row = document.createElement("div");
++    row.className = "audio answer-audio";
++    row.innerHTML = "<button class='btn audio-btn' data-glon-event='audio-play' data-glon-value='" + escAttr(token.audio) + "'>▶ Listen</button>" +
++      "<button class='btn audio-btn slow' data-glon-event='audio-slow' data-glon-value='" + escAttr(token.audio) + "'>▶ Slow 0.75×</button>";
++    answer.appendChild(row);
++  }
++}
++
+ function postRender() {
+   // A popover must never outlive the render it describes (e.g. keyboard
+   // navigation to another phrase), otherwise it shows stale lexical data.
+@@ -824,6 +883,8 @@
+   decorateLexical();
+   colouriseEnglish();
+   colouriseTarget();
++  ensureCardJyutping();
++  ensureAnswerAudio();
+   // Add a compact replay control beside the engine's audio controls.
+   const audioRow = document.querySelector("#glon-root .audio");
+   if (audioRow && !audioRow.querySelector("[data-audio-replay]")) {
+@@ -916,9 +977,7 @@
+     "<div class='wp-gloss'>" + escHtml(word.gloss) + "</div>" +
+     (word.pos ? "<div class='wp-pos'>" + escHtml(word.pos) + "</div>" : "") +
+     (chars ? "<div class='wp-char-explore' role='group' aria-label='Stroke order & character formation'><div class='wp-char-title'>Stroke order &amp; character formation</div><div class='wp-char-hint'>Tap a character to see its animated strokes.</div><div class='wp-chars'>" + chars + "</div></div>" : "") +
+-    "<div class='wp-actions'>" + audio + "</div>" +
+-    (word.note ? "<div class='wp-note'>" + escHtml(word.note) + "</div>" : "") +
+-    "<div class='wp-note'>" + escHtml(lexId) + "</div>";
++    "<div class='wp-actions'>" + audio + "</div>";
+   document.body.appendChild(wordPop);
+   placeWordPop(el, ev);
+ }
+@@ -1019,7 +1078,6 @@
+       (memoryAid ? "<div class='char-mnemonic'><strong>Memory aid:</strong> " + escHtml(memoryAid) + "</div>" : "") +
+       "<div><strong>Cantonese:</strong> " + escHtml(data.jyutping || "—") + " · <strong>Mandarin:</strong> " + escHtml(data.mandarin || "—") + "</div>" +
+       (forms ? "<div><strong>Forms:</strong> " + escHtml(forms) + "</div>" : "") +
+-      "<div class='char-source'>Structure from Make Me a Hanzi dictionary; memory aids are learning aids, not verified historical etymology. Graphics: " + escHtml((data.sources || []).join("; ")) + ". " + escHtml(data.license || "") + "</div>" +
+       "</div></div></div>";
+     const back = wordPop.querySelector(".char-back");
+     if (back) back.onclick = () => { wordPop.classList.remove("char-mode"); wordPop.innerHTML = original; };
+@@ -1298,7 +1356,7 @@
+       document.fonts.load("16px CantoFont").catch(() => {});
+     }
+     const apply = (m) => {
+-      root.classList.remove("mode-ordinary", "mode-jyutping", "mode-annotated");
++      root.classList.remove("mode-ordinary", "mode-jyutping", "mode-annotated", "mode-natural");
+       root.classList.add("mode-" + m);
+       if (m === "annotated") ensureFont();
+     };

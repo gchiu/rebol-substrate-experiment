@@ -1,0 +1,66 @@
+--- a/web/style.css
++++ b/web/style.css
+@@ -71,6 +71,7 @@
+   position: absolute; right: 1rem; top: 3.6rem; width: 20rem; max-width: 92vw;
+   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+   box-shadow: var(--shadow); padding: 1rem; display: grid; gap: .8rem; z-index: 10;
++  max-height: calc(100vh - 5rem); overflow: auto;
+ }
+ .settings-popover h3 { margin: 0; font-size: .95rem; color: var(--muted); font-weight: 600; }
+ .settings-popover label { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: .95rem; }
+@@ -131,6 +132,7 @@
+   letter-spacing: .01em; max-width: 100%; overflow-wrap: anywhere;
+ }
+ .seg { padding: 0 .06em; border-radius: 8px; border-bottom: 4px solid var(--cue); white-space: nowrap; }
++.card .target, .card .target .seg { white-space: normal; overflow-wrap: anywhere; }
+ .seg[data-seg-id="1"] { color: var(--seg1); }
+ .seg[data-seg-id="2"] { color: var(--seg2); }
+ .seg[data-seg-id="3"] { color: var(--seg3); }
+@@ -144,6 +146,13 @@
+ .english { font-size: 1.7rem; color: var(--text); font-weight: 500; }
+ 
+ /* display modes */
++.mode-ordinary .target,
++.mode-jyutping .target,
++.mode-annotated .target,
++.mode-natural .target {
++  font-size: var(--target-size);
++  line-height: 1.35;
++}
+ .mode-annotated .target { font-family: 'CantoFont', system-ui, sans-serif; }
+ .mode-annotated .jyutping { display: none; }
+ .mode-ordinary .jyutping { display: none; }
+@@ -237,6 +246,9 @@
+   }
+   .settings-done { display: inline-flex; justify-content: center; width: 100%; height: 3rem; }
+ }
++@media (max-width: 44rem) {
++  .goals-grid { grid-template-columns: 1fr; }
++}
+ @media (max-width: 30rem) {
+   .target { font-size: 2.4rem; }
+   .mode-annotated .target { font-size: 2.8rem; }
+@@ -249,6 +261,7 @@
+   position:fixed; z-index:60; width:18rem; max-width:86vw;
+   background:var(--surface); border:1px solid var(--border); border-radius:14px;
+   box-shadow:var(--shadow); padding:.85rem 1rem; text-align:center;
++  max-height:min(80vh, 40rem); overflow:auto;
+ }
+ .word-pop .wp-target{font-size:2.4rem;font-weight:700;margin-bottom:.25rem}
+ .word-pop .wp-gloss{font-size:1.05rem;color:var(--text)}
+@@ -280,12 +293,14 @@
+ .thin-progress > div{height:100%;width:0;background:#17834c;transition:width .2s ease}
+ .goals-screen{flex:1;overflow:auto;padding:1rem;display:flex;justify-content:center;background:#f0f2f6}
+ .goals-screen.hidden{display:none}
+-.goals-card{background:#fff;border:1px solid var(--border);border-radius:12px;max-width:860px;width:100%;padding:1rem 1.1rem 1.2rem;box-shadow:var(--shadow);align-self:flex-start}
++.goals-card{background:#fff;border:1px solid var(--border);border-radius:12px;max-width:860px;width:100%;padding:1rem 1.1rem 1.2rem;box-shadow:var(--shadow);align-self:flex-start;overflow-wrap:anywhere}
+ .goals-hero{background:linear-gradient(135deg,#20304a,#4c6b96);color:#fff;border-radius:10px;padding:1rem 1.1rem;margin-bottom:.9rem}
+ .goals-hero .kicker{font-size:.76rem;color:#dbe7ff;margin-bottom:.2rem}
+ .goals-hero h1{margin:.1rem 0;font-size:1.7rem}
+ .goals-hero .sub{font-size:.88rem;color:#dbe7ff}
+ .goals-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:.3rem 0 1rem}
++.goals-grid>div{min-width:0}
++.goals-empty{margin:.8rem 0 1rem}
+ .goals-grid h3{font-size:1rem;margin:.15rem 0 .4rem}
+ .goals-grid ul{margin:.2rem 0;padding-left:1.1rem;color:var(--muted);line-height:1.5;font-size:.9rem}
+ .goals-actions{display:flex;gap:.7rem;align-items:center;border-top:1px solid var(--border);padding-top:.8rem}
