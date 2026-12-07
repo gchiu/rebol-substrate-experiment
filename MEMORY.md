@@ -632,6 +632,14 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   it) and mobile character-panel scrolling preserves its position. Build
   `20261207-presentation3`; external HTTPS verified. No lesson content,
   review authoring, runtime, SRS, account or production change.
+- `docs/design/GL-LANGUAGES-PRODUCTION-DEPLOYMENT-20261207.md` — 2026-12-07,
+  production deployment of `20261207-presentation3` at
+  `https://canto.tungjung.nz/`: frozen player baseline, clean curriculum,
+  accounts/SRS backend on loopback `8446` behind a supervised TLS proxy on
+  `8443`, pre-deploy backup and rollback rehearsal. Student login, completion,
+  audio, character exploration and cross-browser restore verified. Outstanding:
+  production Caddy teacher API route and root-only teacher credential;
+  accounts teacher-create fail-stop.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and
   host integration), with its measurement tools in

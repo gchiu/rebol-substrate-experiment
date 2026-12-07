@@ -1,0 +1,23 @@
+{
+    admin off
+    auto_https disable_redirects
+    servers {
+        protocols h1 h2
+    }
+}
+
+https://127.0.0.1:8443 {
+    tls internal
+
+    # The accounts backend requires this internal header for teacher routes.
+    # The production Caddyfile does not yet add it for /api/teacher/*, so strip
+    # any client-supplied copy. This keeps teacher-only routes unreachable
+    # through the public site until the privileged Caddy route is installed.
+    request_header -X-Glon-Teacher
+
+    reverse_proxy https://127.0.0.1:8446 {
+        transport http {
+            tls_insecure_skip_verify
+        }
+    }
+}
