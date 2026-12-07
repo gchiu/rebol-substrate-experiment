@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glon HTTPS Server — Developer Preview 1</title>
+<title>Glon HTTPS Server</title>
 <link rel="stylesheet" href="style.css">
 <style>
   :root { --fg:#16181d; --muted:#5d6470; --bg:#fdfdfc; --panel:#f3f4f6; --line:#d9dce1; --accent:#2456a6; --code:#eceef2; }
@@ -30,6 +30,9 @@
   th,td { text-align:left; padding:.35rem .4rem; border-bottom:1px solid var(--line); }
   .hero { border:1px solid var(--accent); border-radius:10px; padding:1rem 1.2rem; background:var(--panel); }
   .diagram { font-family:ui-monospace,monospace; white-space:pre; overflow-x:auto; }
+  .status { border:1px solid var(--line); border-radius:8px; padding:.6rem 1rem; background:var(--panel); }
+  .tag { display:inline-block; padding:0 .45rem; border-radius:999px; font-size:.78rem; font-weight:600; border:1px solid var(--line); }
+  .tag.ok { border-color:#2e7d32; color:#2e7d32; } .tag.prov { border-color:#b26a00; color:#b26a00; }
   footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); font-size:.85rem; }
 </style>
 </head>
@@ -48,6 +51,32 @@ of application source.</p>
 <p><a href="https://github.com/gchiu/rebol-substrate-experiment/releases/tag/v0.1.0-alpha.2">Glon Developer Preview 1 on GitHub</a>
  · <a href="https://github.com/gchiu/rebol-substrate-experiment">Source repository</a></p>
 </header>
+
+<section class="status">
+<h2 style="margin-top:.4rem">Release and development branch</h2>
+<ul>
+<li><strong>Released:</strong> <a href="https://github.com/gchiu/rebol-substrate-experiment/releases/tag/v0.1.0-alpha.2">Developer Preview 1</a>
+(<code>v0.1.0-alpha.2</code>, a pre-release). The four examples, the membership
+register and the footprint table further down describe this release.</li>
+<li><strong>Development branch, CI-tested, not released:</strong>
+<a href="https://github.com/gchiu/rebol-substrate-experiment/tree/design/gpk-2-acct-r"><code>design/gpk-2-acct-r</code></a> at
+<a href="https://github.com/gchiu/rebol-substrate-experiment/commit/7979586a"><code>7979586a</code></a>. It adds the 32-worker
+transport, <code>--http-bridge</code>, <code>--http-root</code>, the optional
+<code>sec</code> and <code>sqlite</code> capabilities and the GPK-2 build
+configurator, described in <a href="#dev">the next section</a>. None of this is in
+a release yet.</li>
+</ul>
+</section>
+
+<section>
+<h2>What it is for</h2>
+<p>Glon's HTTPS server is a single executable that serves an application written
+in Glon over HTTPS. It suits small, self-contained services: a classroom or club
+web app, an internal tool, a JSON API with a few routes, or a site whose pages are
+static files plus a little dynamic behaviour. Put a reverse proxy such as Caddy in
+front of it for a public site; the Glon server itself listens on loopback by default
+and uses a certificate you supply.</p>
+</section>
 
 <section>
 <h2>Architecture</h2>
@@ -69,11 +98,162 @@ membership fields. The 64K constrained profile and the large profile share the
 same frozen execution semantics; only capacity and address layout differ.</p>
 </section>
 
+<section id="dev">
+<h2>On the development branch: server features <span class="alpha">NOT RELEASED</span></h2>
+<p>Everything in this section is on <code>design/gpk-2-acct-r</code> at
+<code>7979586a</code> and is checked by its CI (links below). It is not in Developer
+Preview 1. Features are opt-in: without the new options the server behaves as before.</p>
+
+<h3>Many connections, one Glon evaluator <span class="tag ok">implemented, CI-tested</span></h3>
+<p>The server runs 32 transport workers by default (<code>--http-threads N</code>,
+1 to 64). Workers handle TLS handshakes, reading requests and writing responses in
+parallel, so an idle or slow connection no longer holds up everyone else.
+Glon code still runs <strong>one request at a time</strong>: your handler never runs
+concurrently with itself, and needs no locks.</p>
+
+<h3><code>--http-bridge</code>: answer after a database or security call <span class="tag ok">implemented, CI-tested</span></h3>
+<p>SQLite and security operations run off the interpreter and deliver their result to
+a callback. With <code>--http-bridge</code>, the server waits for that work to finish
+before it sends the response, so the callback can call <code>http/respond</code>.
+Each request is still handled by one Glon turn at a time; a request that waits in the
+queue longer than <code>--http-timeout-ms</code> gets <code>503</code>. An error in a
+callback fails only its own request. Without <code>--http-bridge</code>, a response
+made in a callback arrives too late: the request gets <code>500</code> and the server
+stops.</p>
+
+<h3><code>--http-root DIR</code>: static files <span class="tag ok">implemented, CI-tested</span></h3>
+<p>Serves the files in <code>DIR</code> for <code>GET</code> and <code>HEAD</code>,
+before Glon is involved: correct content types (including WebAssembly, JavaScript
+modules, fonts, audio and video), byte ranges for media, <code>dir/</code> &rarr;
+<code>dir/index.html</code>. Every other request, including any path that is not an
+existing file (for example your <code>/api/...</code> routes), goes to your Glon
+handler. It is off unless you give the option. Only regular files inside
+<code>DIR</code> are served: no directory listings, no dot files, no
+<code>..</code>, and symbolic links that lead outside <code>DIR</code> are refused.
+Static files are sent with <code>Cache-Control: no-store</code>.</p>
+
+<h3>Optional <code>sec</code> and <code>sqlite</code> <span class="tag prov">provisional</span></h3>
+<p>Two build-time capabilities, each needing <code>loop</code>, Linux only so far:</p>
+<ul>
+<li><code>sec</code> (system OpenSSL 3): <code>sec/random</code>, <code>sec/sha256</code>,
+<code>sec/scrypt</code>, <code>sec/ct-eq</code>, <code>sec/time</code>, <code>sec/hex</code>.
+Primitives only; no login or permission policy is built in.</li>
+<li><code>sqlite</code> (system libsqlite3): <code>sqlite/open</code>, <code>prepare</code>,
+<code>bind-int|text|null|blob</code>, <code>step</code>, <code>finalize</code>,
+<code>exec</code>, <code>close</code> and more. Databases live under
+<code>--io-root</code> and need <code>--allow-file-read --allow-file-write</code>.</li>
+</ul>
+<p>They are tested in CI but marked provisional in the build catalogue, and no
+combination that includes them is yet on the list of validated builds, so the
+configurator warns that the combination is untested.</p>
+
+<h3>Configure and build with <code>make menuconfig</code> <span class="tag ok">implemented, CI-tested</span></h3>
+<p><code>make menuconfig</code> opens a terminal menu (whiptail or dialog). Choose
+<strong>Custom build</strong>, pick the <code>server</code> memory profile and the
+<code>http</code>, <code>loop</code> and <code>sec</code> features (add
+<code>sqlite</code> if you need a database), then <strong>Save and build now</strong>.
+It saves your choices in <code>glon.config</code>, shows the memory budget, builds
+<code>./glon</code> and writes a manifest describing the build. The same selection can
+be written by hand and built without the menu:</p>
+<pre><code># server.config
+TARGET=native-cli
+PROFILE=server
+CAPABILITIES=http loop sec</code></pre>
+<pre><code>make CONFIG=server.config config-check config-build
+make CONFIG=server.config config-verify   # is ./glon still the build the manifest describes?</code></pre>
+<p>Linux dependencies for this build: <code>build-essential</code>, <code>libssl-dev</code>,
+<code>openssl</code> (and <code>libsqlite3-dev</code> for <code>sqlite</code>). See the
+<a href="https://github.com/gchiu/rebol-substrate-experiment/blob/design/gpk-2-acct-r/config/README.md">configuration catalogue README</a>.</p>
+
+<details class="example" open>
+<summary><strong>Example 5 — a static page and a SHA-256 service</strong> <span class="muted">— development branch</span></summary>
+<p><strong>Build.</strong> <code>server.config</code> above. The handler answers from the
+<code>sec/sha256</code> callback, so the server needs <code>--http-bridge</code>; the
+page in <code>public/</code> is served by <code>--http-root</code>.</p>
+<div class="split">
+<div>
+<h3>Source: <code>hash.glon</code></h3>
+<button class="copy" data-copy="5-hash">Copy source</button>
+<pre id="src-5-hash"><code>[
+hash: func [request] [
+    sec/sha256 http/query request
+        func [digest] [
+            http/respond request 200 &quot;text/plain; charset=utf-8&quot; sec/hex digest
+        ]
+        func [error] [
+            http/respond request 500 &quot;text/plain; charset=utf-8&quot; &quot;hash failed&quot;
+        ]
+]
+http/listen 8443 :hash
+]
+</code></pre>
+<h3><code>public/index.html</code></h3>
+<pre><code>&lt;!doctype html&gt;&lt;title&gt;Glon&lt;/title&gt;&lt;h1&gt;Hello from a static file&lt;/h1&gt;</code></pre>
+</div>
+<div>
+<h3>Build and run</h3>
+<pre><code>make CONFIG=server.config config-check config-build
+tests/https-g1/make-cert.sh
+./glon --http-bridge --http-root public \
+    --http-cert tests/https-g1/.cert/server.pem hash.glon</code></pre>
+<h3>Curl test</h3>
+<pre><code>curl -k https://127.0.0.1:8443/
+curl -k -i &#x27;https://127.0.0.1:8443/hash?hello&#x27;</code></pre>
+<h3>Verified output</h3>
+<pre><code>GET /           -&gt; 200 text/html
+                   &lt;h1&gt;Hello from a static file&lt;/h1&gt;
+GET /hash?hello -&gt; 200 text/plain; charset=utf-8
+                   Cache-Control: no-store
+                   2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824</code></pre>
+<p class="muted">Recorded on Linux (WSL2) from <code>7979586a</code>; the digest is the
+SHA-256 of <code>hello</code>.</p>
+</div>
+</div>
+</details>
+
+<h3>Status on the development branch</h3>
+<table>
+<tr><th>Implemented and CI-tested</th><td>32-worker transport with serialised Glon evaluation;
+<code>--http-bridge</code>; <code>--http-root</code>; 32 request headers; request bodies up to
+64 KiB on large-memory profiles with <code>--http-max-body</code> (default 2,048 bytes; strings
+over 511 bytes need <code>--host-bridge native</code>);
+<code>make menuconfig</code> and build manifests. The HTTP acceptance, worker-stall (both modes) and
+static-file tests run on Linux, Windows and macOS; the SQLite and security bridge tests on
+Linux.</td></tr>
+<tr><th>Provisional</th><td><code>sec</code> and <code>sqlite</code> (Linux only); the Glon
+Languages classroom accounts application built on them
+(<a href="https://github.com/gchiu/rebol-substrate-experiment/blob/design/gpk-2-acct-r/apps/glon-languages-accounts/README.md">apps/glon-languages-accounts</a>),
+tested locally and in CI, not deployed.</td></tr>
+<tr><th>Not claimed</th><td>Concurrent Glon request handlers; production readiness or a
+release of these features; built-in authentication or authorisation policy; HTTP caching
+of static files.</td></tr>
+</table>
+
+<h3>Test coverage and CI</h3>
+<ul>
+<li><a href="https://github.com/gchiu/rebol-substrate-experiment/actions/runs/47717662149">GPK-2 Linux check, run 47717662149</a> (<code>7979586a</code>):
+all 22 steps passed. It includes the HTTPS bridge tests (deferred SQLite and security
+responses, callback errors, 256 mixed concurrent requests, queue timeout and shutdown),
+the static-file tests (types, ranges, traversal, symlinks, dot files), the worker-stall
+regression in both modes, the configurator and manifest tests, and the classroom
+application's acceptance test (30 students).</li>
+<li><a href="https://github.com/gchiu/rebol-substrate-experiment/actions/runs/47706734327">Native matrix, run 47706734327</a> (<code>26e6f344</code>, the
+same runtime): Linux x86-64 and AArch64, Windows x86-64, macOS ARM64 and x86-64, all
+passed, including the stall test with <code>--http-bridge</code> and the static-file test.</li>
+</ul>
+<p>Engineering detail:
+<a href="https://github.com/gchiu/rebol-substrate-experiment/blob/design/gpk-2-acct-r/docs/design/GLON-HTTPS-WORKER-STALL.md">worker-stall fix and the 32-worker transport</a> ·
+<a href="https://github.com/gchiu/rebol-substrate-experiment/blob/design/gpk-2-acct-r/GLON-ARCHITECTURE-MEMORY.md">architecture record (ACCT-R R2 and R3 decisions)</a> ·
+<a href="https://github.com/gchiu/rebol-substrate-experiment/blob/design/gpk-2-acct-r/docs/design/GLON-HTTPS-SERVER-G3A.md">G3A server design</a> ·
+<a href="https://github.com/gchiu/rebol-substrate-experiment/blob/design/gpk-2-acct-r/config/README.md">GPK-2 configuration</a>.</p>
+</section>
+
 <section>
-<h2>The four verified HTTPS examples</h2>
+<h2>The four verified HTTPS examples <span class="muted" style="font-size:1rem">— Developer Preview 1</span></h2>
 <p>These are actual sources executed locally during release verification. The
 outputs below are recorded transcripts, not live server responses. Each example
-is also downloadable.</p>
+is also downloadable. All four were checked again, with the same results, on the
+development branch at <code>7979586a</code>.</p>
 
 <details class="example" open>
 <summary><strong>Example 1 — Hello World</strong> <span class="muted">— 6 lines / 125 bytes</span></summary>
@@ -229,7 +409,7 @@ http/listen 8443 :home
 </div>
 <div>
 <h3>Build and run</h3>
-<pre><code>make glon MODULES=http MEM_PROFILE=large MEM_LOADER_CELLS=500000
+<pre><code>make glon MODULES=http MEM_PROFILE=server
 ./glon --http-cert tests/https-g1/.cert/server.pem modules/json.glon 4-post-json.glon</code></pre>
 <h3>Curl test</h3>
 <pre><code>curl -k -X POST -H &#x27;Content-Type: application/json&#x27; --data &#x27;{&quot;name&quot;:&quot;Ada&quot;}&#x27; https://127.0.0.1:8443/
@@ -262,7 +442,7 @@ internet service in this release.</p>
 <li><a href="https-examples/g3a/json.glon" download>json.glon</a> — general JSON vocabulary</li>
 </ul>
 <h3>Launch (Linux)</h3>
-<pre><code>make glon MODULES=file,http MEM_PROFILE=large MEM_LOADER_CELLS=500000
+<pre><code>make glon MODULES=file,http MEM_PROFILE=server
 tests/https-g1/make-cert.sh
 ./glon --http-cert tests/https-g1/.cert/server.pem \
     --allow-file-read --allow-file-write --io-root . \
@@ -285,7 +465,7 @@ release documentation for full measurements and limitations.</p>
 </section>
 
 <section>
-<h2>Measured footprint</h2>
+<h2>Measured footprint <span class="muted" style="font-size:1rem">— Developer Preview 1</span></h2>
 <table>
 <tr><th>Component</th><th>Measured</th></tr>
 <tr><td>Minimal Linux executable, stripped</td><td>~103 KiB</td></tr>
@@ -304,7 +484,7 @@ its BSS is approximately 13.2 MB.</p>
 </section>
 
 <section>
-<h2>Build and certificate instructions</h2>
+<h2>Build and certificate instructions <span class="muted" style="font-size:1rem">— Developer Preview 1</span></h2>
 <p>Linux dependencies: <code>build-essential</code>, <code>libssl-dev</code>, <code>openssl</code>.
 Windows builds in this preview are native x86-64 executables; the constrained
 HTTPS and large HTTPS/JSON packages include the required OpenSSL DLLs. The
@@ -323,7 +503,7 @@ curl.exe -k https://127.0.0.1:8443/</code></pre>
 </section>
 
 <section>
-<h2>Honest status</h2>
+<h2>Honest status <span class="muted" style="font-size:1rem">— Developer Preview 1</span></h2>
 <p><strong>Verified:</strong> native interpreter; constrained and large profiles; M1 multitasking
 on the large profile; HTTPS transport; GET/POST/PUT; HTML responses; forms;
 JSON encode/decode; file-backed persistence on Linux; NDJSON restart; four
@@ -340,6 +520,8 @@ features. UniServe has not been recreated in Glon.</p>
 <footer>
 <p>Glon Developer Preview 1 · <code>v0.1.0-alpha.2</code> · published from commit
 <a href="https://github.com/gchiu/rebol-substrate-experiment/commit/5b4dee9">5b4dee9</a>.</p>
+<p>The <a href="#dev">development-branch section</a> describes
+<code>design/gpk-2-acct-r</code> at <code>7979586a</code>, which is CI-tested but not released.</p>
 <p>Glon is experimental. Application source is synthetic. CivetWeb is MIT;
 OpenSSL is Apache-2.0. See the release <code>THIRD-PARTY-NOTICES.md</code>.</p>
 </footer>
