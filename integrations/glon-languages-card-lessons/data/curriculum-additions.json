@@ -23,6 +23,30 @@
         "title": "My surname",
         "bundle": "fsi-01-day-02",
         "label": "Lesson 2"
+      },
+      {
+        "id": "fsi-01-day-03",
+        "title": "Polite forms of address",
+        "bundle": "fsi-01-day-03",
+        "label": "Lesson 3"
+      },
+      {
+        "id": "fsi-01-day-04",
+        "title": "Who am I?",
+        "bundle": "fsi-01-day-04",
+        "label": "Lesson 4"
+      },
+      {
+        "id": "fsi-01-day-05",
+        "title": "Sorry and never mind",
+        "bundle": "fsi-01-day-05",
+        "label": "Lesson 5"
+      },
+      {
+        "id": "fsi-01-day-06",
+        "title": "Your first conversation",
+        "bundle": "fsi-01-day-06",
+        "label": "Lesson 6"
       }
     ]
   },

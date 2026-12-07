@@ -10,6 +10,10 @@ AUTHORING.md                  authoring reference for ChatGPT
 card-engine.glon              shared card interpreter
 lessons/fsi-01-day-01.glon   revised Hello and goodbye (content 02)
 lessons/fsi-01-day-02.glon   My surname (content 02)
+lessons/fsi-01-day-03.glon   Polite forms of address (content 03)
+lessons/fsi-01-day-04.glon   Who am I? (content 03)
+lessons/fsi-01-day-05.glon   Sorry and never mind (content 03)
+lessons/fsi-01-day-06.glon   Your first conversation (content 03)
 lessons/card-fsi-week1.glon   archived multi-sentence FSI card lesson
 lessons/card-fsi-week1-b.glon archived data-only second lesson
 patches/host.js.patch              base card library loading + lexicon/audio resolution
@@ -33,6 +37,7 @@ tools/canto-font-chars.txt    characters covered by the current CantoFont subset
 data/lexicon-additions.json   FSI lexical entries added in staging
 data/curriculum-additions.json  clean active chapter entries
 data/content02-corrections.json  content-02 character/lexicon/audio corrections
+data/content03-corrections.json  content-03 lexical/audio corrections
 curriculum/clean-curriculum.json full clean student curriculum
 archive/pre-cleanup/          pre-cleanup curriculum, lessons, bundles and manifest
 ```

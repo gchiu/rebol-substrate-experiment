@@ -1,0 +1,156 @@
+{
+  "note": "GL-CANTONESE-CONTENT-03 staging lexical, character and audio changes. The staging web tree is authoritative; this file preserves the content-only changes.",
+  "lesson_counts": {
+    "fsi-01-day-01": 21,
+    "fsi-01-day-02": 26,
+    "fsi-01-day-03": 27,
+    "fsi-01-day-04": 27,
+    "fsi-01-day-05": 21,
+    "fsi-01-day-06": 27
+  },
+  "required_readings": {
+    "先生": "sin1 saang1",
+    "小姐": "siu2 ze2",
+    "太太": "taai3 taai2",
+    "李": "lei5",
+    "李太": "lei5 taai3",
+    "係": "hai6",
+    "唔": "m4",
+    "唔係": "m4 hai6",
+    "對唔住": "deoi3 m4 zyu6",
+    "唔緊要": "m4 gan2 jiu3"
+  },
+  "lexicon_updates": [
+    {
+      "id": "w:cm-120",
+      "change": "contextual gloss Mr; gentleman; per-character glosses left empty"
+    },
+    {
+      "id": "w:cm-119",
+      "change": "reading changed to taai3 taai2 and gloss to Mrs; wife; per-character glosses left empty",
+      "ambiguity": "The existing operator recording word-cm-119 is reused. It may realise taai3 taai3 rather than the required taai3 taai2; the audio pronunciation remains unresolved."
+    },
+    {
+      "id": "w:係",
+      "change": "gloss to be; am, is, are; per-character gloss to be"
+    },
+    {
+      "id": "w:陳小姐",
+      "change": "per-character glosses: 陳 Chan (surname), 小/姐 empty; no whole-expression glosses"
+    },
+    {
+      "id": "w:李太",
+      "change": "per-character glosses: 李 Lee (surname), 太 empty; no whole-expression glosses"
+    },
+    {
+      "id": "w:對唔住",
+      "change": "gloss sorry; per-character glosses 唔 not, 對/住 empty; no whole-expression glosses"
+    },
+    {
+      "id": "w:唔緊要",
+      "change": "gloss never mind; it doesn't matter; per-character glosses 唔 not, 緊/要 empty; no whole-expression glosses"
+    }
+  ],
+  "new_lexicon_entries": [
+    {
+      "id": "w:陳先生",
+      "traditional": "陳先生",
+      "jyutping": "can4 sin1 saang1",
+      "gloss": "Mr Chan",
+      "audio": "word-can4-sin1-saang1",
+      "characters": [["陳", "Chan (surname)"], ["先", ""], ["生", ""]]
+    },
+    {
+      "id": "w:黃先生",
+      "traditional": "黃先生",
+      "jyutping": "wong4 sin1 saang1",
+      "gloss": "Mr Wong",
+      "audio": "word-wong4-sin1-saang1",
+      "characters": [["黃", "Wong (surname)"], ["先", ""], ["生", ""]]
+    },
+    {
+      "id": "w:小姐",
+      "traditional": "小姐",
+      "jyutping": "siu2 ze2",
+      "gloss": "Miss; young lady",
+      "audio": "word-siu2-ze2",
+      "characters": [["小", ""], ["姐", ""]]
+    },
+    {
+      "id": "w:李",
+      "traditional": "李",
+      "jyutping": "lei5",
+      "gloss": "Lee (surname)",
+      "audio": "word-lei5",
+      "characters": [["李", "Lee (surname)"]]
+    },
+    {
+      "id": "w:唔係",
+      "traditional": "唔係",
+      "jyutping": "m4 hai6",
+      "gloss": "am not; is not; are not",
+      "audio": "word-m4-hai6",
+      "characters": [["唔", "not"], ["係", "to be"]]
+    }
+  ],
+  "per_character_policy": "No whole-expression meaning is assigned to a character. Where no teacher-approved standalone character gloss was available, the character gloss is empty rather than invented.",
+  "generated_audio": [
+    {"resourceId": "word-siu2-ze2", "text": "小姐", "reason": "missing word audio"},
+    {"resourceId": "word-lei5", "text": "李", "reason": "missing word audio"},
+    {"resourceId": "word-m4-hai6", "text": "唔係", "reason": "missing word audio"},
+    {"resourceId": "fsi-01-03-p7", "text": "陳先生，你好。", "reason": "missing sentence audio"},
+    {"resourceId": "fsi-01-04-p6", "text": "我係黃先生。", "reason": "missing sentence audio"},
+    {"resourceId": "fsi-01-04-p7", "text": "我唔係李太。", "reason": "missing sentence audio"},
+    {"resourceId": "fsi-01-04-p8", "text": "我唔係陳先生。", "reason": "missing sentence audio"},
+    {"resourceId": "fsi-01-05-p6", "text": "對唔住，陳先生。", "reason": "missing sentence audio"}
+  ],
+  "reused_audio": {
+    "word-cm-120": "先生",
+    "word-can4-sin1-saang1": "陳先生",
+    "word-wong4-sin1-saang1": "黃先生",
+    "word-can4-siu2-ze2": "陳小姐",
+    "word-cm-119": "太太",
+    "word-lei5-taai3": "李太",
+    "word-hai6": "係",
+    "word-m4": "唔",
+    "word-deoi3-m4-zyu6": "對唔住",
+    "word-m4-gan2-jiu3": "唔緊要",
+    "fsi-01-03-p2": "李太，早晨。",
+    "fsi-01-04-p1": "我唔係李太，我姓陳。",
+    "fsi-01-04-p4": "我係陳小姐。",
+    "fsi-01-05-p3": "對唔住，我唔係李太。",
+    "fsi-01-02-p1": "我姓陳。",
+    "fsi-01-02-p2": "我姓黃。",
+    "fsi-01-02-p3": "我姓趙。",
+    "fsi-01-01-1": "你好！",
+    "canto-first-greeting-1": "早晨！",
+    "fsi-01-01-p3": "再見！"
+  },
+  "target_audio_aliases": {
+    "先生": "word-cm-120",
+    "陳先生": "word-can4-sin1-saang1",
+    "黃先生": "word-wong4-sin1-saang1",
+    "小姐": "word-siu2-ze2",
+    "陳小姐": "word-can4-siu2-ze2",
+    "太太": "word-cm-119",
+    "李": "word-lei5",
+    "李太": "word-lei5-taai3",
+    "係": "word-hai6",
+    "唔": "word-m4",
+    "唔係": "word-m4-hai6",
+    "對唔住": "word-deoi3-m4-zyu6",
+    "唔緊要": "word-m4-gan2-jiu3",
+    "陳先生，你好。": "fsi-01-03-p7",
+    "李太，早晨。": "fsi-01-03-p2",
+    "我係黃先生。": "fsi-01-04-p6",
+    "我唔係李太。": "fsi-01-04-p7",
+    "我唔係陳先生。": "fsi-01-04-p8",
+    "對唔住，陳先生。": "fsi-01-05-p6"
+  },
+  "canto_font": {
+    "characters": 566,
+    "cjk": 443,
+    "regenerated": false,
+    "reason": "The updated lexicon and lessons use no character outside the existing subset."
+  }
+}

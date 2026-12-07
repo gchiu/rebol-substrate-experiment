@@ -146,13 +146,13 @@
           "char": "李",
           "simplified": "李",
           "jyutping": "lei5",
-          "gloss": "Mrs Lee"
+          "gloss": "Lee (surname)"
         },
         {
           "char": "太",
           "simplified": "太",
           "jyutping": "taai3",
-          "gloss": "Mrs Lee"
+          "gloss": ""
         }
       ],
       "used": true,
@@ -172,19 +172,19 @@
           "char": "陳",
           "simplified": "陳",
           "jyutping": "can4",
-          "gloss": "Miss Chan"
+          "gloss": "Chan (surname)"
         },
         {
           "char": "小",
           "simplified": "小",
           "jyutping": "siu2",
-          "gloss": "Miss Chan"
+          "gloss": ""
         },
         {
           "char": "姐",
           "simplified": "姐",
           "jyutping": "ze2",
-          "gloss": "Miss Chan"
+          "gloss": ""
         }
       ],
       "used": true,
@@ -202,21 +202,21 @@
       "characters": [
         {
           "char": "對",
-          "simplified": "對",
+          "simplified": "对",
           "jyutping": "deoi3",
-          "gloss": "sorry; excuse me"
+          "gloss": ""
         },
         {
           "char": "唔",
           "simplified": "唔",
           "jyutping": "m4",
-          "gloss": "sorry; excuse me"
+          "gloss": "not"
         },
         {
           "char": "住",
           "simplified": "住",
           "jyutping": "zyu6",
-          "gloss": "sorry; excuse me"
+          "gloss": ""
         }
       ],
       "used": true,
@@ -236,19 +236,155 @@
           "char": "唔",
           "simplified": "唔",
           "jyutping": "m4",
-          "gloss": "that's all right; it doesn't matter"
+          "gloss": "not"
         },
         {
           "char": "緊",
-          "simplified": "緊",
+          "simplified": "紧",
           "jyutping": "gan2",
-          "gloss": "that's all right; it doesn't matter"
+          "gloss": ""
         },
         {
           "char": "要",
           "simplified": "要",
           "jyutping": "jiu3",
-          "gloss": "that's all right; it doesn't matter"
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:陳先生",
+      "traditional": "陳先生",
+      "simplified": "陳先生",
+      "jyutping": "can4 sin1 saang1",
+      "gloss": "Mr Chan",
+      "pos": "noun",
+      "audio": "word-can4-sin1-saang1",
+      "note": "GL-CANTONESE-CONTENT-03 lesson entry.",
+      "characters": [
+        {
+          "char": "陳",
+          "simplified": "陳",
+          "jyutping": "can4",
+          "gloss": "Chan (surname)"
+        },
+        {
+          "char": "先",
+          "simplified": "先",
+          "jyutping": "sin1",
+          "gloss": ""
+        },
+        {
+          "char": "生",
+          "simplified": "生",
+          "jyutping": "saang1",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:黃先生",
+      "traditional": "黃先生",
+      "simplified": "黃先生",
+      "jyutping": "wong4 sin1 saang1",
+      "gloss": "Mr Wong",
+      "pos": "noun",
+      "audio": "word-wong4-sin1-saang1",
+      "note": "GL-CANTONESE-CONTENT-03 lesson entry.",
+      "characters": [
+        {
+          "char": "黃",
+          "simplified": "黃",
+          "jyutping": "wong4",
+          "gloss": "Wong (surname)"
+        },
+        {
+          "char": "先",
+          "simplified": "先",
+          "jyutping": "sin1",
+          "gloss": ""
+        },
+        {
+          "char": "生",
+          "simplified": "生",
+          "jyutping": "saang1",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:小姐",
+      "traditional": "小姐",
+      "simplified": "小姐",
+      "jyutping": "siu2 ze2",
+      "gloss": "Miss; young lady",
+      "pos": "noun",
+      "audio": "word-siu2-ze2",
+      "note": "GL-CANTONESE-CONTENT-03 lesson entry.",
+      "characters": [
+        {
+          "char": "小",
+          "simplified": "小",
+          "jyutping": "siu2",
+          "gloss": ""
+        },
+        {
+          "char": "姐",
+          "simplified": "姐",
+          "jyutping": "ze2",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:李",
+      "traditional": "李",
+      "simplified": "李",
+      "jyutping": "lei5",
+      "gloss": "Lee (surname)",
+      "pos": "proper-noun",
+      "audio": "word-lei5",
+      "note": "GL-CANTONESE-CONTENT-03 lesson entry.",
+      "characters": [
+        {
+          "char": "李",
+          "simplified": "李",
+          "jyutping": "lei5",
+          "gloss": "Lee (surname)"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:唔係",
+      "traditional": "唔係",
+      "simplified": "唔係",
+      "jyutping": "m4 hai6",
+      "gloss": "am not; is not; are not",
+      "pos": "verb",
+      "audio": "word-m4-hai6",
+      "note": "GL-CANTONESE-CONTENT-03 lesson entry.",
+      "characters": [
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "not"
+        },
+        {
+          "char": "係",
+          "simplified": "系",
+          "jyutping": "hai6",
+          "gloss": "to be"
         }
       ],
       "used": true,

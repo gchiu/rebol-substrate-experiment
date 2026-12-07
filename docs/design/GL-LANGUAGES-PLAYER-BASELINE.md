@@ -16,8 +16,9 @@ This baseline includes:
 - the repaired CantoFont subset and annotated/natural sizing;
 - the clean curriculum. At the player freeze it contained only **Hello and
   goodbye** (`fsi-01-day-01`); content update GL-CANTONESE-CONTENT-02 adds
-  `fsi-01-day-02` “My surname” immediately after it. The player baseline is
-  unchanged by that content-only update;
+  `fsi-01-day-02` “My surname” immediately after it; content update
+  GL-CANTONESE-CONTENT-03 adds `fsi-01-day-03` through `fsi-01-day-06`. The
+  player baseline is unchanged by these content-only updates;
 - cloud accounts and SRS integration as deployed to production.
 
 ## Authoring contract
@@ -50,5 +51,6 @@ integrations/glon-languages-card-lessons/tools/subset-canto-font.py
 
 The clean curriculum is byte-identical to the staged
 `web/student/curriculum.json`. After GL-CANTONESE-CONTENT-02 it contains:
-`unit-greetings` → `fsi-01-day-01` “Hello and goodbye”, followed immediately by
-`fsi-01-day-02` “My surname”.
+`unit-greetings` → `fsi-01-day-01` “Hello and goodbye”, followed by
+`fsi-01-day-02` “My surname” through `fsi-01-day-06` “Your first conversation”
+after GL-CANTONESE-CONTENT-03.
