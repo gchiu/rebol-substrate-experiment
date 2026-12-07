@@ -619,6 +619,13 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   original-path replacement, protocol v2, reusable vocabulary, tests and
   performance; sources in `modules/file-replace.glon`,
   `modules/file-atomic.glon` and `tests/io-file/inplace_replacement.py`.
+- `docs/design/FSI-01-PRESENTATION-FIX-2-REPORT.md` — 2026-12-07, staging
+  ordered-card lesson presentation, second pass: repaired/subset CantoFont
+  (79 px hanzi at the 88 px target), popup/stroke-panel/settings bounds,
+  recall timer removal, completed-lesson restart, Start-again hover
+  suppression, duplicate answer audio, de-duplicated goals and the chapter
+  goals dialog, and Make Me a Hanzi/Unihan attribution. Staging only; no
+  runtime, lesson content, SRS, account or production change.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and
   host integration), with its measurement tools in

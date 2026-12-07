@@ -1,0 +1,118 @@
+--- a/web/style.css
++++ b/web/style.css
+@@ -5,8 +5,8 @@
+ 
+ @font-face {
+   font-family: 'CantoFont';
+-  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261204-54') format('truetype');
+-  font-weight: normal; font-style: normal; font-display: swap;
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261207-fix2') format('truetype');
++  font-weight: normal; font-style: normal; font-display: block;
+ }
+ 
+ :root {
+@@ -68,17 +68,26 @@
+ 
+ /* ---- settings popover ---- */
+ .settings-popover {
+-  position: absolute; right: 1rem; top: 3.6rem; width: 20rem; max-width: 92vw;
++  /* Fixed to the viewport (not the top bar) so the panel never grows past the
++     visible area; the Done button stays reachable while the rows scroll. */
++  position: fixed; right: 1rem; top: 3.9rem; width: 20rem; max-width: 92vw;
+   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+-  box-shadow: var(--shadow); padding: 1rem; display: grid; gap: .8rem; z-index: 10;
+-  max-height: calc(100vh - 5rem); overflow: auto;
++  box-shadow: var(--shadow); padding: 1rem; display: grid; gap: .8rem; z-index: 40;
++  max-height: calc(100vh - 4.6rem); max-height: calc(100dvh - 4.6rem);
++  overflow: auto; overscroll-behavior: contain;
+ }
+ .settings-popover h3 { margin: 0; font-size: .95rem; color: var(--muted); font-weight: 600; }
+ .settings-popover label { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: .95rem; }
+ .settings-popover select, .settings-popover input[type="range"] { font-size: .95rem; }
+ .settings-row { display: flex; gap: .5rem; align-items: center; }
+ .settings-row .btn { flex: 0 0 auto; }
+-.settings-done { display: none; }
++/* Desktop and mobile both expose a Done control; it is sticky so it remains
++   clickable when the settings rows scroll on a short window. */
++.settings-done {
++  display: inline-flex; justify-content: center; align-items: center;
++  position: sticky; bottom: 0; width: 100%; min-height: 2.6rem;
++  background: var(--surface); box-shadow: 0 -6px 12px rgba(24, 39, 75, .06);
++}
+ 
+ /* ---- stage + card ---- */
+ .stage {
+@@ -153,6 +162,13 @@
+   font-size: var(--target-size);
+   line-height: 1.35;
+ }
++/* The CantoFont glyph is an annotated unit: Jyutping sits above a smaller
++   hanzi inside one em.  Rendering it at the ordinary target size therefore
++   draws the hanzi at roughly a third of the intended size.  Scale the
++   annotated modes so the hanzi body matches the ordinary target, while the
++   viewport-width caps keep long phrases inside the card on narrow screens. */
++.mode-annotated .target,
++.mode-natural .target { font-size: calc(var(--target-size) * 2.6); }
+ .mode-annotated .target { font-family: 'CantoFont', system-ui, sans-serif; }
+ .mode-annotated .jyutping { display: none; }
+ .mode-ordinary .jyutping { display: none; }
+@@ -231,7 +247,8 @@
+   .stage { padding: .5rem .5rem .25rem; }
+   .card { padding: 1rem .75rem; gap: .45rem; }
+   .target { font-size: clamp(2.6rem, 12vw, 4.2rem); }
+-  .mode-annotated .target { font-size: clamp(3rem, 14vw, 4.6rem); }
++  .mode-annotated .target,
++  .mode-natural .target { font-size: min(calc(var(--target-size) * 2.6), 30vw); }
+   .english { font-size: 1.4rem; }
+   .jyutping { font-size: 1.05rem; }
+   .audio-btn { width: 4.25rem; height: 4.25rem; }
+@@ -251,7 +268,8 @@
+ }
+ @media (max-width: 30rem) {
+   .target { font-size: 2.4rem; }
+-  .mode-annotated .target { font-size: 2.8rem; }
++  .mode-annotated .target,
++  .mode-natural .target { font-size: min(calc(var(--target-size) * 2.6), 26vw); }
+   .lesson-id { max-width: 52vw; }
+   .lesson-id .sub { display: none; }
+ }
+@@ -261,7 +279,7 @@
+   position:fixed; z-index:60; width:18rem; max-width:86vw;
+   background:var(--surface); border:1px solid var(--border); border-radius:14px;
+   box-shadow:var(--shadow); padding:.85rem 1rem; text-align:center;
+-  max-height:min(80vh, 40rem); overflow:auto;
++  max-height:min(80vh, 40rem); overflow:auto; overscroll-behavior:contain;
+ }
+ .word-pop .wp-target{font-size:2.4rem;font-weight:700;margin-bottom:.25rem}
+ .word-pop .wp-gloss{font-size:1.05rem;color:var(--text)}
+@@ -314,10 +332,6 @@
+ .lesson-page .audio-btn{width:3.4rem;height:3.4rem;font-size:.65rem}
+ .lesson-page .audio{flex-wrap:wrap}
+ .lesson-page .audio .replay-audio{width:3.4rem;height:3.4rem;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);font-size:.65rem;font-weight:700;cursor:pointer}
+-.recall-timer{display:flex;flex-direction:column;align-items:center;gap:.15rem;margin:.15rem 0 .1rem;order:3}
+-.recall-ring{width:3.8rem;height:3.8rem;border-radius:50%;border:5px solid #17834c;background:#fff;color:var(--text);font-size:1.05rem;font-weight:800;cursor:pointer;display:grid;place-items:center}
+-.recall-ring.paused{border-color:#946200;color:#946200}
+-.recall-note{font-size:.72rem;color:var(--muted)}
+ .lesson-page .bottom-bar{display:none}
+ .slide-drawer{position:fixed;left:0;top:0;bottom:0;width:19rem;max-width:86vw;background:#fff;border-right:1px solid var(--border);box-shadow:var(--shadow);z-index:70;overflow:auto;padding:.6rem}
+ .slide-drawer.hidden{display:none}
+@@ -340,7 +354,8 @@
+ .word-pop .wp-char{display:grid;grid-template-columns:auto 4.6rem 1fr auto;gap:.45rem;align-items:center;background:transparent;border:0;color:var(--muted);width:100%;text-align:left;cursor:pointer;font-family:inherit;padding:.3rem .3rem;border-radius:6px}
+ .word-pop .wp-char-open{font-size:.68rem;font-weight:700;color:var(--accent);white-space:nowrap}
+ .word-pop .wp-char:hover,.word-pop .wp-char:focus-visible{background:rgba(79,163,255,.12);outline:1px solid var(--accent)}
+-.word-pop.char-mode{width:28rem;max-width:94vw;text-align:left}
++.word-pop.char-mode{width:28rem;max-width:94vw;max-height:min(88vh,44rem);text-align:left}
++.word-pop.char-mode .char-main{min-height:0}
+ .char-detail-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem}
+ .char-kicker{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+ .char-main{display:flex;gap:.8rem;align-items:flex-start}
+@@ -355,6 +370,8 @@
+ .char-facts strong{color:var(--text)}
+ .char-etymology{color:var(--muted)}
+ .char-mnemonic{border-left:3px solid var(--accent);padding:.25rem .45rem;background:rgba(79,163,255,.08);color:var(--text)}
+-.char-source{font-size:.66rem;color:var(--muted);border-top:1px dashed var(--border);padding-top:.25rem;margin-top:.2rem}
++.char-source{font-size:.66rem;color:var(--muted);border-top:1px dashed var(--border);padding-top:.25rem;margin-top:.2rem;line-height:1.4}
++.char-source a{color:var(--accent)}
++.char-disclaimer{font-size:.66rem;color:var(--muted);font-style:italic;line-height:1.4;margin-top:.15rem}
+ .char-loading{padding:1rem;text-align:center;color:var(--muted)}
+ @media(max-width:38rem){.char-main{flex-direction:column}.char-visual{width:min(220px,100%);flex:auto}.char-anim{width:100%;max-width:220px;margin:0 auto}}

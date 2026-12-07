@@ -1,0 +1,379 @@
+--- a/web/host.js
++++ b/web/host.js
+@@ -39,8 +39,6 @@
+ let goalsVisible = false;
+ let completionSent = false;
+ let jumping = false;
+-let recallTimerState = null;
+-let recallTimerSeconds = 10;
+ let adaptiveKey = "";
+ let adaptiveLog = [];
+ let adaptiveEnabled = false;
+@@ -137,8 +135,12 @@
+   setupLessonShell();
+   adaptiveEnabled = !!lessonMeta && !classroomMode;
+   adaptiveLog = adaptiveEnabled ? loadAdaptiveLog() : [];
+-  const savedSlide = adaptiveEnabled ? loadLastSlide() : 0;
+-  const resume = lessonMeta ? Math.max(lessonMeta.resume || 0, savedSlide) : 0;
++  // A completed lesson always reopens on its goals screen with a clear
++  // "Start again" action.  Ignore the adaptive last-slide marker, which would
++  // otherwise drop the learner on the old final card with no obvious restart.
++  const lessonCompleted = !!(lessonMeta && lessonMeta.completed);
++  const savedSlide = adaptiveEnabled && !lessonCompleted ? loadLastSlide() : 0;
++  const resume = lessonCompleted ? 0 : (lessonMeta ? Math.max(lessonMeta.resume || 0, savedSlide) : 0);
+   if (resume > 0) restoreTo(resume);
+   else if (lessonMeta) showGoalsScreen();
+   else route("study");
+@@ -194,72 +196,16 @@
+   saveAdaptiveLog(adaptiveLog);
+ }
+ 
+-function resetRecallTimer() {
+-  if (recallTimerState && recallTimerState.timer) clearInterval(recallTimerState.timer);
+-  recallTimerState = null;
+-  const el = document.getElementById("recall-timer-widget");
+-  if (el) el.remove();
+-}
+-function updateRecallTimer() {
+-  const card = document.querySelector("#glon-root .card");
+-  const recall = document.querySelector("#glon-root [data-glon-event='remembered'], #glon-root [data-glon-event='reveal']");
+-  if (goalsVisible || !card || !recall || isRevealed() || recallTimerSeconds <= 0 || !card.classList.contains("recall-card")) {
+-    resetRecallTimer();
+-    return;
+-  }
+-  if (recallTimerState) return;
+-  const wrap = document.createElement("div");
+-  wrap.id = "recall-timer-widget";
+-  wrap.className = "recall-timer";
+-  wrap.innerHTML = "<button class='recall-ring' id='recall-toggle' aria-label='Pause recall timer'><span id='recall-seconds'>" +
+-    recallTimerSeconds + "</span></button><div class='recall-note'>Recall timer · tap to pause</div>";
+-  const nav = card.querySelector(".nav");
+-  if (nav) card.insertBefore(wrap, nav); else card.appendChild(wrap);
+-  recallTimerState = { remaining: recallTimerSeconds, paused: false, timer: null };
+-  const paint = () => {
+-    const sec = document.getElementById("recall-seconds");
+-    const ring = document.getElementById("recall-toggle");
+-    if (sec) sec.textContent = String(Math.max(0, recallTimerState.remaining));
+-    if (ring) ring.classList.toggle("paused", recallTimerState.paused);
+-    const note = wrap.querySelector(".recall-note");
+-    if (note) note.textContent = recallTimerState.paused ? "Paused · tap to resume" : "Recall timer · tap to pause";
+-  };
+-  recallTimerState.timer = setInterval(() => {
+-    if (!recallTimerState || recallTimerState.paused) return;
+-    recallTimerState.remaining -= 1;
+-    if (recallTimerState.remaining <= 0) {
+-      recallTimerState.remaining = 0;
+-      clearInterval(recallTimerState.timer);
+-      recallTimerState.timer = null;
+-    }
+-    paint();
+-  }, 1000);
+-  const btn = document.getElementById("recall-toggle");
+-  if (btn) btn.addEventListener("click", () => {
+-    if (!recallTimerState) return;
+-    recallTimerState.paused = !recallTimerState.paused;
+-    if (!recallTimerState.paused && recallTimerState.remaining > 0 && !recallTimerState.timer) {
+-      recallTimerState.timer = setInterval(() => {
+-        if (!recallTimerState || recallTimerState.paused) return;
+-        recallTimerState.remaining -= 1;
+-        if (recallTimerState.remaining <= 0) { recallTimerState.remaining = 0; clearInterval(recallTimerState.timer); recallTimerState.timer = null; }
+-        paint();
+-      }, 1000);
+-    }
+-    paint();
+-  });
+-  paint();
+-}
+ function goalList(items) {
+   return (items || []).map((x) => "<li>" + escHtml(x) + "</li>").join("");
+ }
+ function showGoalsScreen() {
+   if (!lessonMeta) { route("study"); return; }
++  const completed = !!lessonMeta.completed;
+   closeSlideDrawer();
+   goalsVisible = true;
+   completionSent = false;
+   currentContentIndex = 0;
+-  resetRecallTimer();
+   const root = document.getElementById("glon-root");
+   if (root) root.classList.add("hidden");
+   const g = document.getElementById("goals-screen");
+@@ -278,7 +224,11 @@
+         ? "<div class='goals-grid'>" + blocks.join("") + "</div>"
+         : "<p class='fine goals-empty'>Lesson goals are shown in the cards.</p>";
+     })() +
+-    "<div class='goals-actions'><button class='start' id='goals-start'>Start</button></div></div>";
++    (completed
++      ? "<p class='fine goals-complete-note'>You have already completed this lesson.</p>"
++      : "") +
++    "<div class='goals-actions'><button class='start' id='goals-start'>" +
++    (completed ? "Start again" : "Start") + "</button></div></div>";
+   const start = document.getElementById("goals-start");
+   if (start) start.addEventListener("click", () => startContentAt(1));
+   updateLessonChrome();
+@@ -291,7 +241,6 @@
+   const root = document.getElementById("glon-root");
+   if (root) root.classList.remove("hidden");
+   closeSlideDrawer();
+-  resetRecallTimer();
+ }
+ function contentCount() { return lessonMeta && lessonMeta.slides ? lessonMeta.slides.length : 0; }
+ function startFreshAt(contentIndex) {
+@@ -306,7 +255,6 @@
+   while (currentContentIndex < target && guard++ < 200 && !document.querySelector("#glon-root .card.complete")) event("next");
+   jumping = false;
+   updateLessonChrome();
+-  updateRecallTimer();
+ }
+ function restoreTo(contentIndex) {
+   enterContentShell();
+@@ -334,7 +282,6 @@
+   restoring = false;
+   jumping = false;
+   updateLessonChrome();
+-  updateRecallTimer();
+   saveLastSlide(currentContentIndex);
+ }
+ function startContentAt(contentIndex) {
+@@ -342,7 +289,7 @@
+   const n = contentCount();
+   const target = n ? Math.min(Math.max(1, contentIndex || 1), n) : 1;
+   const current = currentContentIndex || 1;
+-  if (target === current) { updateLessonChrome(); updateRecallTimer(); return; }
++  if (target === current) { updateLessonChrome(); return; }
+   jumping = true;
+   let guard = 0;
+   if (target > current) {
+@@ -352,7 +299,6 @@
+   }
+   jumping = false;
+   updateLessonChrome();
+-  updateRecallTimer();
+ }
+ function buildSlideNavigator() {
+   const navBtn = document.getElementById("navigator-btn");
+@@ -502,11 +448,14 @@
+     if (rc !== 0) console.error("glon_route(" + token + ") rc=" + rc);
+     if (applyMode) applyMode();
+     resetAudio();
+-    resetRecallTimer();
+     postRender();
+   };
+ 
+ function event(token) {
++  // Any render that replaces the card invalidates the popup and suppresses
++  // stray hover for a moment.
++  suppressWordPopUntil = performance.now() + 500;
++  closeWordPop();
+   if (token === "restart") completionSent = false;
+   if (token === "restart" && !restoring && adaptiveEnabled) clearAdaptiveLog();
+   if (token === "remembered" || token === "reveal") recordScore(token);
+@@ -862,6 +811,9 @@
+   for (const card of document.querySelectorAll("#glon-root .card.recall-card, #glon-root .card.listen-card")) {
+     const answer = card.querySelector(".answer");
+     if (!answer || answer.querySelector("[data-glon-event='audio-play']")) continue;
++    // Listening cards already show the engine's sentence player above the
++    // answer; adding a second row there duplicated the controls.
++    if (card.querySelector(".audio [data-glon-event='audio-play']")) continue;
+     const target = answer.querySelector(".target");
+     const text = (target ? target.textContent : answer.textContent).trim();
+     let token = lessonMeta.tokens.find((t) => t && t.audio && t.surface && text.includes(t.surface))
+@@ -901,7 +853,6 @@
+     }
+   }
+   updateLessonChrome();
+-  updateRecallTimer();
+   if (!jumping && autoPlay && audioState === "idle") {
+     const b = document.querySelector("#glon-root [data-glon-event='audio-play']");
+     if (b) b.click();
+@@ -913,15 +864,67 @@
+ // ---- GL-PED-2 contextual word exploration (hover/click/tap) ----------------
+ let wordPop = null;
+ let wordPinned = false;
++let wordPopAnchor = null;
++// After a navigation/restart render, the pointer can still be over the card
++// when the new DOM appears.  Ignore hover for a moment so the freshly shown
++// word does not immediately open a popover (e.g. after "Start again").
++let suppressWordPopUntil = 0;
+ function closeWordPop() {
+   if (wordPop) { wordPop.remove(); wordPop = null; }
++  wordPopAnchor = null;
+   activeCharWriter = null;
+   wordPinned = false;
+ }
+-function placeWordPop(el, ev) {
+-  const r = el.getBoundingClientRect();
+-  wordPop.style.left = Math.min(window.innerWidth - 300, Math.max(8, (ev && ev.clientX) || r.left)) + "px";
+-  wordPop.style.top = ((ev && ev.clientY) || r.bottom) + "px";
++function expressionBounds(anchor) {
++  const card = anchor.closest ? anchor.closest(".card") : null;
++  if (!card) return anchor.getBoundingClientRect();
++  const rects = [];
++  for (const node of card.querySelectorAll(".target, .jyutping, .audio, .chips, .prompt-en")) {
++    if (node.offsetParent === null) continue;
++    const r = node.getBoundingClientRect();
++    if (r.width || r.height) rects.push(r);
++  }
++  if (!rects.length) return anchor.getBoundingClientRect();
++  return rects.reduce((a, r) => ({
++    left: Math.min(a.left, r.left), top: Math.min(a.top, r.top),
++    right: Math.max(a.right, r.right), bottom: Math.max(a.bottom, r.bottom),
++  }), { left: rects[0].left, top: rects[0].top, right: rects[0].right, bottom: rects[0].bottom });
++}
++function placeWordPop(anchorEl) {
++  if (!wordPop) return;
++  const anchor = anchorEl || wordPopAnchor;
++  if (!anchor || !anchor.isConnected) return;
++  const margin = 8, gap = 10;
++  const vw = window.innerWidth, vh = window.innerHeight;
++  const block = expressionBounds(anchor);
++  // Measure the natural size, then choose the side with the most room.  The
++  // expression block (target + Jyutping + audio) is never covered: the popup
++  // sits below it, or above it when the lower half of the viewport is full.
++  wordPop.style.maxHeight = "none";
++  const width = wordPop.offsetWidth;
++  const height = wordPop.offsetHeight;
++  const belowTop = block.bottom + gap;
++  const belowAvail = vh - belowTop - margin;
++  const aboveBottom = block.top - gap;
++  const aboveAvail = aboveBottom - margin;
++  let top, available;
++  if (Math.min(height, belowAvail) < 160 && aboveAvail > belowAvail) {
++    available = Math.min(height, aboveAvail);
++    top = aboveBottom - available;
++  } else if (belowAvail < 160) {
++    top = margin;
++    available = vh - margin * 2;
++  } else {
++    available = Math.min(height, belowAvail);
++    top = belowTop;
++  }
++  available = Math.max(120, available);
++  top = Math.max(margin, Math.min(top, vh - available - margin));
++  let left = block.left + (block.right - block.left) / 2 - width / 2;
++  left = Math.max(margin, Math.min(left, vw - width - margin));
++  wordPop.style.left = left + "px";
++  wordPop.style.top = top + "px";
++  wordPop.style.maxHeight = available + "px";
+ }
+ 
+ function showWord(el, ev) {
+@@ -952,6 +955,7 @@
+     "<div class='wp-target'>" + chars + "</div>" +
+     (gloss ? "<div class='wp-gloss'>" + escHtml(gloss) + "</div>" : "<div class='wp-gloss wp-none'>Meaning not available</div>") +
+     "<div class='wp-note'>Lexical data not available for this word</div>";
++  wordPopAnchor = el;
+   document.body.appendChild(wordPop);
+   placeWordPop(el, ev);
+ }
+@@ -978,6 +982,7 @@
+     (word.pos ? "<div class='wp-pos'>" + escHtml(word.pos) + "</div>" : "") +
+     (chars ? "<div class='wp-char-explore' role='group' aria-label='Stroke order & character formation'><div class='wp-char-title'>Stroke order &amp; character formation</div><div class='wp-char-hint'>Tap a character to see its animated strokes.</div><div class='wp-chars'>" + chars + "</div></div>" : "") +
+     "<div class='wp-actions'>" + audio + "</div>";
++  wordPopAnchor = el;
+   document.body.appendChild(wordPop);
+   placeWordPop(el, ev);
+ }
+@@ -1078,9 +1083,15 @@
+       (memoryAid ? "<div class='char-mnemonic'><strong>Memory aid:</strong> " + escHtml(memoryAid) + "</div>" : "") +
+       "<div><strong>Cantonese:</strong> " + escHtml(data.jyutping || "—") + " · <strong>Mandarin:</strong> " + escHtml(data.mandarin || "—") + "</div>" +
+       (forms ? "<div><strong>Forms:</strong> " + escHtml(forms) + "</div>" : "") +
++      "<div class='char-source'>Stroke graphics: <a href='https://makemeahanzi.com/' target='_blank' rel='noopener noreferrer'>Make Me a Hanzi</a> " +
++      "(hanzi-writer-data 2.0.1) · <a href='characters/vendor/ARPHICPL.TXT' target='_blank' rel='noopener'>Arphic Public License</a>. " +
++      "Character data: <a href='characters/vendor/UNICODE-LICENSE.txt' target='_blank' rel='noopener'>Unicode Unihan (Unicode License)</a>. " +
++      "Animation: <a href='characters/vendor/HANZI-WRITER-LICENSE.txt' target='_blank' rel='noopener'>Hanzi Writer (MIT)</a>.</div>" +
++      "<div class='char-disclaimer'>Memory aids are learning mnemonics, not historical etymology; structure notes come from the character data.</div>" +
+       "</div></div></div>";
++    placeWordPop();
+     const back = wordPop.querySelector(".char-back");
+-    if (back) back.onclick = () => { wordPop.classList.remove("char-mode"); wordPop.innerHTML = original; };
++    if (back) back.onclick = () => { wordPop.classList.remove("char-mode"); wordPop.innerHTML = original; placeWordPop(); };
+     if (!data.strokeData) return;
+     const Writer = await ensureHanziWriter();
+     const stage = document.getElementById("char-anim");
+@@ -1147,8 +1158,9 @@
+     startAuto();
+   } catch (e) {
+     wordPop.innerHTML = "<div class='char-detail'><div class='char-detail-head'><button type='button' class='btn small char-back'>← Back</button></div><div class='char-status char-unavailable'>Character data unavailable: " + escHtml(e.message) + "</div></div>";
++    placeWordPop();
+     const back = wordPop.querySelector(".char-back");
+-    if (back) back.onclick = () => { wordPop.classList.remove("char-mode"); wordPop.innerHTML = original; };
++    if (back) back.onclick = () => { wordPop.classList.remove("char-mode"); wordPop.innerHTML = original; placeWordPop(); };
+   }
+ }
+ 
+@@ -1169,7 +1181,11 @@
+   const root = document.getElementById("glon-root");
+   if (!root) return;
+   const find = (t) => t.closest(".seg[data-seg-id]");
+-  root.addEventListener("mouseover", (e) => { if (wordPinned) return; const s = find(e.target); if (s && s.getAttribute("data-seg-id") !== "99") showWord(s, e); });
++  root.addEventListener("mouseover", (e) => {
++    if (wordPinned || performance.now() < suppressWordPopUntil) return;
++    const s = find(e.target);
++    if (s && s.getAttribute("data-seg-id") !== "99") showWord(s, e);
++  });
+   root.addEventListener("mouseout", (e) => { if (!wordPinned && wordPop) closeWordPop(); });
+   root.addEventListener("click", (e) => { const s = find(e.target); if (s && s.getAttribute("data-seg-id") !== "99") { e.stopPropagation(); showWord(s, e); wordPinned = true; } });
+   root.addEventListener("touchstart", (e) => { const s = find(e.target); if (s && s.getAttribute("data-seg-id") !== "99") { showWord(s, e); wordPinned = true; } }, { passive: true });
+@@ -1181,6 +1197,8 @@
+     if (wordPop && !wordPop.contains(e.target)) closeWordPop();
+   });
+   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeWordPop(); });
++  window.addEventListener("resize", () => { if (wordPop) placeWordPop(); });
++  document.addEventListener("scroll", () => { if (wordPop) placeWordPop(); }, true);
+ }
+ 
+ function setView(v) {
+@@ -1324,6 +1342,8 @@
+   const applySize = (delta) => {
+     const cur = parseFloat(getComputedStyle(root).getPropertyValue("--target-size")) || 5.5;
+     const next = Math.min(9, Math.max(2, cur + delta));
++    closeWordPop();
++    suppressWordPopUntil = performance.now() + 500;
+     root.style.setProperty("--target-size", next + "rem");
+     localStorage.setItem("glon-target-size", String(next));
+   };
+@@ -1333,32 +1353,27 @@
+   if (savedSize) root.style.setProperty("--target-size", savedSize + "rem");
+   const sp = document.getElementById("speed");
+   if (sp) sp.addEventListener("change", () => { currentRate = parseFloat(sp.value) || 1.0; });
+-  // Adjustable/optional timed recall. Stored separately from display prefs.
+-  const rt = document.getElementById("recall-timer");
+-  const savedTimer = parseInt(localStorage.getItem("glon-recall-timer") || "10", 10);
+-  recallTimerSeconds = classroomMode ? 0 : (isNaN(savedTimer) ? 10 : Math.max(0, savedTimer));
+-  if (rt) {
+-    rt.value = String(recallTimerSeconds);
+-    rt.addEventListener("change", () => {
+-      recallTimerSeconds = Math.max(0, parseInt(rt.value, 10) || 0);
+-      if (!classroomMode) localStorage.setItem("glon-recall-timer", String(recallTimerSeconds));
+-      resetRecallTimer();
+-      updateRecallTimer();
+-    });
+-  }
+   // Display mode: ordinary / jyutping / annotated (Canto font, lazy).
+   const mode = document.getElementById("mode");
+   if (mode) {
+     let fontLoading = false;
+     function ensureFont() {
+-      if (fontLoading || (document.fonts && document.fonts.check("16px CantoFont"))) return;
++      if (fontLoading || !document.fonts) return;
+       fontLoading = true;
+-      document.fonts.load("16px CantoFont").catch(() => {});
++      // Preload at the size the annotated target actually uses: loading a
++      // second, unrelated 16px instance of this large font was wasteful.
++      const target = document.querySelector("#glon-root .card .target");
++      const size = target ? getComputedStyle(target).fontSize : "88px";
++      document.fonts.load(size + " CantoFont").catch(() => {});
+     }
+     const apply = (m) => {
++      // A display change reflows the card under the pointer; drop any popover
++      // and ignore the resulting hover so it does not open by itself.
++      closeWordPop();
++      suppressWordPopUntil = performance.now() + 500;
+       root.classList.remove("mode-ordinary", "mode-jyutping", "mode-annotated", "mode-natural");
+       root.classList.add("mode-" + m);
+-      if (m === "annotated") ensureFont();
++      if (m === "annotated" || m === "natural") ensureFont();
+     };
+     const saved = localStorage.getItem("glon-display-mode");
+     if (saved) mode.value = saved;

@@ -17,6 +17,14 @@ patches/accounts-student-app.patch card changes against the accounts-enabled app
 patches/presentation-host.js.patch    presentation fixes on top of the card host
 patches/presentation-style.css.patch  display-mode, overflow and popup fixes
 patches/presentation-card-engine.patch card render classes, listening feedback and instructions
+patches/fix2-host.js.patch            second presentation pass: font, popup, settings, restart, audio, attribution
+patches/fix2-style.css.patch          second presentation pass: annotated size, settings sheet, popup bounds
+patches/fix2-preview.html.patch       lesson shells: removes the recall timer control, bumps the build
+patches/fix2-student-app.js.patch     de-duplicates goals, chapter goals dialog, completed flag
+patches/fix2-student-style.css.patch  chapter goal dialog rows
+patches/fix2-version.patch            build/service-worker cache bump
+tools/subset-canto-font.py    reproducible CantoFont repair/subset builder
+tools/canto-font-chars.txt    characters covered by the current CantoFont subset
 data/lexicon-additions.json   FSI lexical entries added in staging
 data/curriculum-additions.json  clean active chapter entries
 curriculum/clean-curriculum.json full clean student curriculum
@@ -66,19 +74,56 @@ Apply to the staging application tree (not production):
    patch -p1 < integrations/glon-languages-card-lessons/patches/accounts-student-app.patch
    ```
 
-3. Merge the lexical additions (`data/lexicon-additions.json`) and use
+   Apply the second presentation pass after the first presentation patches:
+
+   ```sh
+   patch -p1 < integrations/glon-languages-card-lessons/patches/fix2-host.js.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/fix2-style.css.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/fix2-preview.html.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/fix2-student-app.js.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/fix2-student-style.css.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/fix2-version.patch
+   ```
+
+3. Build the CantoFont webfont. The supplied 34 MB CantoMem TTF carries hinting
+   bytecode that FreeType rejects for every glyph, so Chromium draws nothing;
+   the full-size webfont was also unreliable in the constrained staging
+   environment. The builder keeps the annotated outlines for the current
+   characters, drops the broken hinting and unused layout tables, and writes a
+   ~322 KB file:
+
+   ```sh
+   python3 integrations/glon-languages-card-lessons/tools/subset-canto-font.py \
+     /path/to/VF-Canto-Large_monochrome.ttf \
+     integrations/glon-languages-card-lessons/tools/canto-font-chars.txt \
+     web/fonts/VF-Canto-Large_monochrome.ttf
+   ```
+
+   `canto-font-chars.txt` is the union of the current lexicon, lesson bundles,
+   `student/curriculum.json`, `script-map.json` and the character-data files.
+   Regenerate it (same collection used to create the committed list) and rerun
+   the builder whenever new lesson content introduces characters outside it.
+   The font binary remains uncommitted, as before. `tools/canto-font-subset.sha256`
+   records the checksum of the staged 329,640-byte output. When the subset is
+   rebuilt, bump the `?v=` value on the `@font-face` `src` in
+   `web/style.css` so browsers do not reuse the old cached font.
+
+4. Merge the lexical additions (`data/lexicon-additions.json`) and use
    `curriculum/clean-curriculum.json` as the complete active student
    curriculum. The pre-cleanup curriculum and lesson material are archived in
    `archive/pre-cleanup/`.
 
-4. If the existing accounts integration is present, keep its `cloud.js` script
+5. If the existing accounts integration is present, keep its `cloud.js` script
    and its `Cloud.start()`/`__GLON_COURSE_ID` additions. The card patches apply
    to the same `student/app.js`; the accounts checks remain unchanged.
 
-5. Bump the static build version in `web/version.js` and in the versioned HTML/JS
-   references so the service worker fetches the new student application.
+6. Bump the static build version in `web/version.js` and in the versioned HTML/JS
+   references so the service worker fetches the new student application. The
+   second presentation pass uses `20261207-presentation2`; `fix2-version.patch`
+   updates `version.js` and `sw.js`, and `fix2-preview.html.patch` updates the
+   lesson player's references.
 
-6. Restart only the staging services.
+7. Restart only the staging services.
 
 ---
 
@@ -133,6 +178,33 @@ error:       null
 
 So the card instruction renders and plays the existing recording, not only an
 audio button.
+
+### Second presentation pass (GL-CARD-PRESENTATION-FIX-2)
+
+Verified in the staging student interface at 1280×800 and 390×844
+(`/var/tmp/fsi-presentation-fix2-check.log`):
+
+- CantoFont now renders: the supplied TTF's hinting bytecode was rejected by
+  FreeType and the 34 MB file also failed to reload; the rebuilt subset loads
+  and the annotated hanzi body measures 79 px at the 88 px target (previously
+  about 33 px), with the Jyutping annotation above it.
+- Word popups are placed from the target/Jyutping/audio block, below it when
+  there is room and above it otherwise, clamped to the viewport.
+- The character/stroke panel is clamped to the viewport and scrolls internally.
+- Every settings control is reachable at 1280×800; the short-window case
+  scrolls and keeps a sticky Done button. Mobile keeps the bottom sheet.
+- The recall countdown and its setting are gone.
+- Reopening a completed lesson shows the goals screen with
+  "You have already completed this lesson." and a **Start again** button.
+- Start again no longer opens the word popup that appears under the pointer
+  after the card is replaced.
+- A revealed listening answer no longer duplicates the sentence audio row; a
+  revealed recall answer still gains one row.
+- Lesson and chapter goals are de-duplicated, and the home-page **Goals**
+  button shows the chapter's real goals rather than a lesson-status list.
+- The character panel credits Make Me a Hanzi / hanzi-writer-data (Arphic
+  Public License), Unicode Unihan (Unicode License) and Hanzi Writer (MIT),
+  with the mnemonic-versus-etymology disclaimer.
 
 ---
 

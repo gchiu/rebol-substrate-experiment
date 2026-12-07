@@ -1,0 +1,78 @@
+--- a/web/preview.html
++++ b/web/preview.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261207-presentation">
++<link rel="stylesheet" href="style.css?v=20261207-presentation2">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -37,15 +37,6 @@
+         <option value="0.5">0.5×</option>
+       </select>
+     </label>
+-    <label>Recall timer
+-      <select id="recall-timer">
+-        <option value="0">Off</option>
+-        <option value="5">5 seconds</option>
+-        <option value="10" selected>10 seconds</option>
+-        <option value="15">15 seconds</option>
+-        <option value="20">20 seconds</option>
+-      </select>
+-    </label>
+     <label>Script
+       <select id="script">
+         <option value="traditional">Traditional</option>
+@@ -66,8 +57,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261207-presentation"></script>
+-<script src="host.js?v=20261207-presentation"></script>
+-<script src="register-sw.js?v=20261207-presentation"></script>
++<script src="version.js?v=20261207-presentation2"></script>
++<script src="host.js?v=20261207-presentation2"></script>
++<script src="register-sw.js?v=20261207-presentation2"></script>
+ </body>
+ </html>
+--- a/web/index.html
++++ b/web/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261204-54">
++<link rel="stylesheet" href="style.css?v=20261207-presentation2">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -37,15 +37,6 @@
+         <option value="0.5">0.5×</option>
+       </select>
+     </label>
+-    <label>Recall timer
+-      <select id="recall-timer">
+-        <option value="0">Off</option>
+-        <option value="5">5 seconds</option>
+-        <option value="10" selected>10 seconds</option>
+-        <option value="15">15 seconds</option>
+-        <option value="20">20 seconds</option>
+-      </select>
+-    </label>
+     <label>Script
+       <select id="script">
+         <option value="traditional">Traditional</option>
+@@ -66,8 +57,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261204-54"></script>
+-<script src="host.js?v=20261204-54"></script>
+-<script src="register-sw.js?v=20261204-54"></script>
++<script src="version.js?v=20261207-presentation2"></script>
++<script src="host.js?v=20261207-presentation2"></script>
++<script src="register-sw.js?v=20261207-presentation2"></script>
+ </body>
+ </html>

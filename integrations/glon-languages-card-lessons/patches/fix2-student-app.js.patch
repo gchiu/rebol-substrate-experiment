@@ -1,0 +1,127 @@
+--- a/web/student/app.js
++++ b/web/student/app.js
+@@ -246,11 +246,36 @@
+   }
+   if (!slides.length) return null;
+   const first = phrases[0] || {};
++  // The same expression appears in introduce/listen/recall slides, so the raw
++  // phrase list repeats English goals.  Keep the first spelling of each goal
++  // and never repeat the objective.
++  const seenConversational = new Set();
++  const conversationalGoals = [];
++  for (const text of [objective, ...phrases.map((p) => p.english || p.target)]) {
++    if (conversationalGoals.length >= 4) break;
++    const value = String(text || "").trim();
++    if (!value) continue;
++    const key = value.toLowerCase();
++    if (seenConversational.has(key)) continue;
++    seenConversational.add(key);
++    conversationalGoals.push(value);
++  }
++  const seenGrammar = new Set();
++  const grammar = [];
++  for (const text of grammarGoals) {
++    if (grammar.length >= 4) break;
++    const value = String(text || "").trim();
++    if (!value) continue;
++    const key = value.toLowerCase();
++    if (seenGrammar.has(key) || seenConversational.has(key)) continue;
++    seenGrammar.add(key);
++    grammar.push(value);
++  }
+   return {
+     courseTitle: COURSE.title, unitTitle: les.unitTitle, unitNumber: les.unitNumber,
+     lessonLabel: les.label, lessonTitle: title, objective,
+-    grammarGoals: grammarGoals.slice(0, 4),
+-    conversationalGoals: [objective, ...phrases.slice(0, 3).map((p) => p.english || p.target)].filter(Boolean).slice(0, 4),
++    grammarGoals: grammar,
++    conversationalGoals,
+     slides, phrases,
+     vocab: tokenList.map((t, i) => ({ id: i + 1, term: t.surface, reading: t.reading, gloss: t.gloss, audio: t.audio, lexId: t.lexId })),
+     tokens: tokenList,
+@@ -278,13 +303,21 @@
+   let grammarGoals = grammar.map((g) => g.note).filter(Boolean);
+   if (!grammarGoals.length && progressive) grammarGoals = progressive.grammarNotes.slice(0, 4);
+   const conversational = [];
+-  if (objective) conversational.push(objective);
+-  if (vocab.length) conversational.push("Learn the new words: " + vocab.slice(0, 4).map((v) => v.term).join("、") + ".");
+-  if (phrases.length && !progressive) conversational.push("Say the complete sentence: " + phrases[0].english);
++  const addConversational = (text) => {
++    const value = String(text || "").trim();
++    if (!value) return;
++    if (conversational.some((item) => item.toLowerCase() === value.toLowerCase())) return;
++    conversational.push(value);
++  };
++  addConversational(objective);
++  if (vocab.length) addConversational("Learn the new words: " + vocab.slice(0, 4).map((v) => v.term).join("、") + ".");
++  if (phrases.length && !progressive) addConversational("Say the complete sentence: " + phrases[0].english);
++  const dedupedGrammar = [...new Set(grammarGoals.map((g) => String(g || "").trim()).filter(Boolean))]
++    .filter((g) => !conversational.some((item) => item.toLowerCase() === g.toLowerCase()));
+   return {
+     courseTitle: COURSE.title, unitTitle: les.unitTitle, unitNumber: les.unitNumber,
+     lessonLabel: les.label, lessonTitle: les.title, objective,
+-    grammarGoals: grammarGoals.slice(0, 4), conversationalGoals: conversational.slice(0, 4),
++    grammarGoals: dedupedGrammar.slice(0, 4), conversationalGoals: conversational.slice(0, 4),
+     slides, phrases, vocab, tokens: progressive ? progressive.tokens : [],
+     english: progressive ? progressive.english : (phrases[0] && phrases[0].english) || "",
+     totalSlides: slides.length,
+@@ -482,12 +515,46 @@
+   document.getElementById("tab-review").classList.toggle("active", !learn);
+   if (!learn) { renderProgress(); }
+ }
+-function showUnitGoals(unit) {
++async function lessonGoalsFor(lesson) {
++  let meta = metaCache[lesson.id];
++  if (!meta) {
++    try {
++      let src = bundleCache[lesson.bundle];
++      if (!src) {
++        const res = await fetch(window.glonVer("../bundles/" + bundleFile(lesson.bundle)));
++        if (!res.ok) throw new Error("lesson bundle " + res.status);
++        src = await res.text();
++        bundleCache[lesson.bundle] = src;
++      }
++      meta = parseLessonMeta(src, lesson);
++      metaCache[lesson.id] = meta;
++    } catch (e) { meta = null; }
++  }
++  if (!meta) return [];
++  const goals = [];
++  for (const text of [...(meta.conversationalGoals || []), ...(meta.grammarGoals || [])]) {
++    const value = String(text || "").trim();
++    if (!value) continue;
++    if (goals.some((item) => item.toLowerCase() === value.toLowerCase())) continue;
++    goals.push(value);
++  }
++  return goals;
++}
++async function showUnitGoals(unit) {
++  if (!unit) return;
+   const body = document.getElementById("unit-goals-body");
+   const p = unitProgress(unit);
+   document.getElementById("unit-goals-title").textContent = "Chapter " + chapterNumber(unit) + " · " + unit.title;
+-  body.innerHTML = `<p class="fine">${p.done} of ${p.total} lessons completed.</p><div class="rows">${unit.lessons.map((l) => `<div class="chapter-row"><div class="body"><div class="kicker">${esc(l.label)}</div><div class="title">${esc(l.title)}</div></div><span class="fine">${(progressFor(l.id) || {}).completed ? "Completed" : (progressFor(l.id) || {}).started ? "In progress" : "Not started"}</span></div>`).join("")}</div>`;
++  body.innerHTML = `<p class="fine">${p.done} of ${p.total} lesson${p.total === 1 ? "" : "s"} completed.</p><p class="fine">Loading goals…</p>`;
+   document.getElementById("unit-goals").classList.remove("hidden");
++  const sections = [];
++  for (const lesson of unit.lessons) {
++    const goals = await lessonGoalsFor(lesson);
++    if (!goals.length) continue;
++    sections.push(`<section class="goal-lesson"><div class="kicker">${esc(lesson.label)} · ${esc(lesson.title)}</div><ul>${goals.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></section>`);
++  }
++  body.innerHTML = `<p class="fine">${p.done} of ${p.total} lesson${p.total === 1 ? "" : "s"} completed.</p>` +
++    (sections.length ? sections.join("") : `<p class="fine">Lesson goals are shown inside each lesson.</p>`);
+ }
+ function closeUnitGoals() { document.getElementById("unit-goals").classList.add("hidden"); }
+ 
+@@ -587,6 +654,10 @@
+     const meta = parseLessonMeta(src, les);
+     metaCache[les.id] = meta;
+     const p = progressFor(les.id) || {};
++    // The lesson player needs to know whether this is a completed lesson so it
++    // reopens on the goals screen with a clear restart instead of restoring the
++    // old final slide from localStorage.
++    meta.completed = !!p.completed;
+     meta.resume = p.completed ? 0 : (p.lastSlide || 0);
+     const metaKey = "glon-meta-" + Date.now() + "-" + les.id;
+     sessionStorage.setItem(metaKey, JSON.stringify(meta));

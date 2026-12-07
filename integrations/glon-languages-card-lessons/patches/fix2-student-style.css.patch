@@ -1,0 +1,13 @@
+--- a/web/student/style.css
++++ b/web/student/style.css
+@@ -97,6 +97,10 @@
+ .modal-head h3{margin:0}
+ .modal .icon-btn{border:0;background:transparent;font-size:1.1rem;cursor:pointer}
+ .modal-body{padding:1rem 1.1rem}
++#unit-goals-body{padding:.9rem 1.1rem 1.1rem}
++.goal-lesson{margin:.9rem 0 0}
++.goal-lesson .kicker{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
++.goal-lesson ul{margin:.25rem 0 0;padding-left:1.1rem;line-height:1.5;font-size:.92rem}
+ @media(max-width:820px){
+   .pathway{grid-template-columns:1fr;min-height:0}
+   .rail{border-right:0;border-bottom:1px solid var(--border);padding:.8rem .75rem 1rem}
