@@ -7,6 +7,12 @@
     "status": "preview",
     "lessons": [
       {
+        "id": "fsi-01-day-01",
+        "title": "Hello and goodbye",
+        "bundle": "fsi-01-day-01",
+        "label": "Lesson 1"
+      },
+      {
         "id": "fsi-01-cards",
         "title": "FSI Week 1 — Morning greetings and names (card lesson)",
         "bundle": "card-fsi-week1",

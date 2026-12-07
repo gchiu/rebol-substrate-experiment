@@ -1,0 +1,19 @@
+lesson-title: "Hello and goodbye"
+lesson-objective: "Greet someone and say goodbye in Cantonese."
+cards: reduce [
+  introduce "你好" "Hello." "" "fsi-01-01-1"
+  explain "你好 is a general greeting. 你 means you and 好 means good."
+  listen "你好" "Hello." "fsi-01-01-1"
+  recall "Say hello." "你好" "Hello." "fsi-01-01-1"
+  introduce "早晨" "Good morning." "w:cm-80" "canto-first-greeting-1"
+  listen "早晨" "Good morning." "canto-first-greeting-1"
+  recall "Say good morning." "早晨" "Good morning." "canto-first-greeting-1"
+  introduce "再見" "Goodbye." "" "fsi-01-01-p3"
+  listen "再見" "Goodbye." "fsi-01-01-p3"
+  recall "Say hello." "你好" "Hello." "fsi-01-01-1"
+  recall "Say goodbye." "再見" "Goodbye." "fsi-01-01-p3"
+  recall "Say good morning." "早晨" "Good morning." "canto-first-greeting-1"
+  character "你好" ""
+  character "早晨" "w:cm-80"
+  review
+]
