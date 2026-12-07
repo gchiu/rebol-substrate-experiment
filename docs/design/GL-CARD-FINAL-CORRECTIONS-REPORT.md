@@ -73,6 +73,9 @@ workload estimates are in the SRS report.
 - A non-zero validator exit raises and blocks the overlay.
 - `tools/sync-content.py` was run for content 06 and visibly invoked the gate
   (`0 errors`, four source-limit infos) before recording the sync.
+- A synthetic failing validator was injected through `GLON_CONTENT_VALIDATOR`;
+  `sync-content.py` exited 1 with `CalledProcessError`, proving the gate blocks
+  publication. The real gate was then rerun successfully.
 - Optional env: `GLON_CONTENT_BASE_URL`, `GLON_CONTENT_AUTH`,
   `GLON_CONTENT_INSECURE`, `GLON_CONTENT_SOURCE_GRAPHICS`; local checks always
   run.
