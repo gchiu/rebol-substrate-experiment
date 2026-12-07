@@ -13,7 +13,7 @@ cards: reduce [
   recall "Say hello." "你好" "Hello." "fsi-01-01-1"
   recall "Say goodbye." "再見" "Goodbye." "fsi-01-01-p3"
   recall "Say good morning." "早晨" "Good morning." "canto-first-greeting-1"
-  character "你好" ""
+  character "你好" "w:你好"
   character "早晨" "w:cm-80"
   review
 ]

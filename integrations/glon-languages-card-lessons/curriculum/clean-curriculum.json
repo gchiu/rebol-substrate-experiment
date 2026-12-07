@@ -1,0 +1,34 @@
+{
+  "course": {
+    "id": "cantonese-foundations",
+    "title": "Cantonese Foundations",
+    "language": "Cantonese"
+  },
+  "defaultUnitId": "unit-greetings",
+  "defaultMainUnitId": "main-1",
+  "mainUnits": [
+    {
+      "id": "main-1",
+      "number": 1,
+      "title": "Cantonese Foundations",
+      "status": "preview"
+    }
+  ],
+  "units": [
+    {
+      "id": "unit-greetings",
+      "mainUnitId": "main-1",
+      "number": 1,
+      "title": "Greetings and introductions",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "fsi-01-day-01",
+          "title": "Hello and goodbye",
+          "bundle": "fsi-01-day-01",
+          "label": "Lesson 1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "units": [
+    {
+      "id": "fsi-01-week-01",
+      "number": 0,
+      "title": "FSI Week 1 — Greetings & names",
+      "status": "preview",
+      "mainUnitId": "main-1"
+    }
+  ]
+}

@@ -1,0 +1,921 @@
+{
+  "course": {
+    "id": "cantonese-foundations",
+    "title": "Cantonese Foundations",
+    "language": "Cantonese"
+  },
+  "defaultUnitId": "fsi-01-week-01",
+  "preview": {
+    "title": "Preview lesson",
+    "text": "Try the step-by-step format with a short conversation.",
+    "lessonId": "progressive-duration-001",
+    "button": "Open preview"
+  },
+  "defaultMainUnitId": "main-1",
+  "mainUnits": [
+    {
+      "id": "main-1",
+      "number": 1,
+      "title": "Building the basics",
+      "status": "preview"
+    },
+    {
+      "id": "main-2",
+      "number": 2,
+      "title": "Food, shopping & routines",
+      "status": "preview"
+    },
+    {
+      "id": "main-3",
+      "number": 3,
+      "title": "Getting around & practical life",
+      "status": "preview"
+    },
+    {
+      "id": "main-4",
+      "number": 4,
+      "title": "Social & intermediate",
+      "status": "preview"
+    }
+  ],
+  "units": [
+    {
+      "id": "fsi-01-week-01",
+      "mainUnitId": "main-1",
+      "number": 0,
+      "title": "FSI Week 1 — Greetings & names",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "fsi-01-day-01",
+          "title": "Hello and goodbye",
+          "bundle": "fsi-01-day-01",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "fsi-01-cards",
+          "title": "FSI Week 1 — Morning greetings and names (card lesson)",
+          "bundle": "card-fsi-week1",
+          "label": "Card lesson"
+        },
+        {
+          "id": "fsi-01-cards-b",
+          "title": "FSI Week 1 — Surnames (card lesson)",
+          "bundle": "card-fsi-week1-b",
+          "label": "Card lesson 2"
+        },
+        {
+          "id": "fsi-01-01",
+          "title": "Hello and goodbye",
+          "bundle": "fsi-01-01.glon",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "fsi-01-02",
+          "title": "My surname is…",
+          "bundle": "fsi-01-02.glon",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "fsi-01-03",
+          "title": "Address someone politely",
+          "bundle": "fsi-01-03.glon",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "fsi-01-04",
+          "title": "That isn't my name",
+          "bundle": "fsi-01-04.glon",
+          "label": "Lesson 4"
+        },
+        {
+          "id": "fsi-01-05",
+          "title": "Sorry; that's all right",
+          "bundle": "fsi-01-05.glon",
+          "label": "Lesson 5"
+        },
+        {
+          "id": "fsi-01-06",
+          "title": "Put it together",
+          "bundle": "fsi-01-06.glon",
+          "label": "Lesson 6"
+        }
+      ]
+    },
+    {
+      "id": "unit-1",
+      "mainUnitId": "main-1",
+      "number": 1,
+      "title": "Everyday basics",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "progressive-duration-003",
+          "title": "How long have you been here?",
+          "bundle": "progressive-duration-003",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "progressive-market-price",
+          "title": "How much are these apples?",
+          "bundle": "progressive-market-price",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "progressive-market-buy",
+          "title": "Two catties, please",
+          "bundle": "progressive-market-buy",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "duration-001",
+          "title": "Talking about duration (review)",
+          "bundle": "duration-001",
+          "label": "Review 1"
+        },
+        {
+          "id": "market-001",
+          "title": "At the market (review)",
+          "bundle": "market-001",
+          "label": "Review 2"
+        },
+        {
+          "id": "prog-example",
+          "title": "Asking about travel duration from origin to destination",
+          "bundle": "prog-example-r3.glon",
+          "label": "Lesson 6"
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "mainUnitId": "main-1",
+      "number": 2,
+      "title": "Building sentences",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "progressive-duration-001",
+          "title": "We live in the same building",
+          "bundle": "progressive-duration-001",
+          "label": "Preview conversation 1",
+          "substitution": "substitution-duration-001"
+        },
+        {
+          "id": "progressive-duration-002",
+          "title": "I have lived here for ten years",
+          "bundle": "progressive-duration-002",
+          "label": "Preview conversation 2"
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "mainUnitId": "main-1",
+      "number": 3,
+      "title": "Introductions & family",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "cur-intro",
+          "title": "This is my younger sister",
+          "bundle": "progressive-cur-intro",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "cur-family",
+          "title": "Four people at home",
+          "bundle": "progressive-cur-family",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "cur-from-hk",
+          "title": "I am from Hong Kong",
+          "bundle": "progressive-cur-from-hk",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "cur-speak-cantonese",
+          "title": "Do you speak Cantonese?",
+          "bundle": "progressive-cur-speak-cantonese",
+          "label": "Lesson 4"
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "mainUnitId": "main-1",
+      "number": 4,
+      "title": "Numbers, time & dates",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "cur-time",
+          "title": "Three thirty",
+          "bundle": "progressive-cur-time",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "cur-date",
+          "title": "My birthday",
+          "bundle": "progressive-cur-date",
+          "label": "Lesson 2"
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "mainUnitId": "main-2",
+      "number": 1,
+      "title": "Shopping & money",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "cur-shopping",
+          "title": "Two apples and the price",
+          "bundle": "progressive-cur-shopping",
+          "label": "Lesson 1"
+        }
+      ]
+    },
+    {
+      "id": "unit-6",
+      "mainUnitId": "main-2",
+      "number": 2,
+      "title": "Yum cha workshop",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "progressive-yumcha-tea",
+          "title": "A pot of tea",
+          "bundle": "progressive-yumcha-tea",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "progressive-yumcha-dimsum",
+          "title": "A basket of shrimp dumplings",
+          "bundle": "progressive-yumcha-dimsum",
+          "label": "Lesson 2",
+          "substitution": "substitution-u3-dimsum"
+        },
+        {
+          "id": "progressive-yumcha-eggtart",
+          "title": "A dish of egg tarts",
+          "bundle": "progressive-yumcha-eggtart",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "progressive-yumcha-bowl",
+          "title": "A bowl, please",
+          "bundle": "progressive-yumcha-bowl",
+          "label": "Lesson 4"
+        },
+        {
+          "id": "progressive-yumcha-bill",
+          "title": "The bill, please",
+          "bundle": "progressive-yumcha-bill",
+          "label": "Lesson 5"
+        }
+      ]
+    },
+    {
+      "id": "unit-7",
+      "mainUnitId": "main-3",
+      "number": 1,
+      "title": "Transport & directions",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "cur-transport",
+          "title": "Getting to the MTR",
+          "bundle": "progressive-cur-transport",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "cur-directions",
+          "title": "Turn left",
+          "bundle": "progressive-cur-directions",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "cur-bus-airport",
+          "title": "Bus to the airport",
+          "bundle": "progressive-cur-bus-airport",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "cur-distance",
+          "title": "Is it far?",
+          "bundle": "progressive-cur-distance",
+          "label": "Lesson 4"
+        }
+      ]
+    },
+    {
+      "id": "unit-8",
+      "mainUnitId": "main-3",
+      "number": 2,
+      "title": "Accommodation & travel",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "cur-hotel",
+          "title": "Booking a room",
+          "bundle": "progressive-cur-hotel",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "cur-breakfast",
+          "title": "Breakfast included?",
+          "bundle": "progressive-cur-breakfast",
+          "label": "Lesson 2"
+        }
+      ]
+    },
+    {
+      "id": "unit-9",
+      "mainUnitId": "main-2",
+      "number": 3,
+      "title": "Daily activities",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "cur-routine",
+          "title": "My morning",
+          "bundle": "progressive-cur-routine",
+          "label": "Lesson 1"
+        }
+      ]
+    },
+    {
+      "id": "unit-10",
+      "mainUnitId": "main-4",
+      "number": 1,
+      "title": "Social conversations",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "cur-invite",
+          "title": "Shall we eat?",
+          "bundle": "progressive-cur-invite",
+          "label": "Lesson 1"
+        }
+      ]
+    },
+    {
+      "id": "unit-11",
+      "mainUnitId": "main-4",
+      "number": 2,
+      "title": "Health",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "cur-headache",
+          "title": "A headache",
+          "bundle": "progressive-cur-headache",
+          "label": "Lesson 1"
+        }
+      ]
+    },
+    {
+      "id": "unit-12",
+      "mainUnitId": "main-3",
+      "number": 3,
+      "title": "Practical situations",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "cur-pharmacy",
+          "title": "The nearest pharmacy",
+          "bundle": "progressive-cur-pharmacy",
+          "label": "Lesson 1"
+        }
+      ]
+    },
+    {
+      "id": "unit-13",
+      "mainUnitId": "main-4",
+      "number": 3,
+      "title": "Intermediate: opinions & plans",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "cur-opinion",
+          "title": "Cantonese is interesting",
+          "bundle": "progressive-cur-opinion",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "cur-rain-plan",
+          "title": "If it does not rain",
+          "bundle": "progressive-cur-rain-plan",
+          "label": "Lesson 2"
+        }
+      ]
+    },
+    {
+      "id": "unit-14",
+      "mainUnitId": "main-4",
+      "number": 4,
+      "title": "Intermediate structures",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "cur-aspect",
+          "title": "I am eating",
+          "bundle": "progressive-cur-aspect",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "cur-particles",
+          "title": "Come along!",
+          "bundle": "progressive-cur-particles",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "cur-comparison",
+          "title": "This one is more expensive",
+          "bundle": "progressive-cur-comparison",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "cur-complement",
+          "title": "You speak too fast",
+          "bundle": "progressive-cur-complement",
+          "label": "Lesson 4"
+        },
+        {
+          "id": "cur-conditional",
+          "title": "If it rains",
+          "bundle": "progressive-cur-conditional",
+          "label": "Lesson 5"
+        },
+        {
+          "id": "cur-chat",
+          "title": "Come out for dim sum",
+          "bundle": "progressive-cur-chat",
+          "label": "Lesson 6"
+        }
+      ]
+    },
+    {
+      "id": "unit-20",
+      "mainUnitId": "main-1",
+      "number": 5,
+      "title": "First steps: sounds, greetings & pronouns",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "canto-first-thanks",
+          "title": "Say thank you and please",
+          "bundle": "progressive-canto-first-thanks",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "canto-first-greeting",
+          "title": "Greet someone in the morning",
+          "bundle": "progressive-canto-first-greeting",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "canto-first-pronouns",
+          "title": "Talk about yourself and others",
+          "bundle": "progressive-canto-first-pronouns",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "canto-first-we",
+          "title": "Talk about us and them",
+          "bundle": "progressive-canto-first-we",
+          "label": "Lesson 4"
+        },
+        {
+          "id": "canto-first-name",
+          "title": "Name",
+          "bundle": "progressive-canto-first-name",
+          "label": "Lesson 5"
+        }
+      ]
+    },
+    {
+      "id": "unit-21",
+      "mainUnitId": "main-2",
+      "number": 4,
+      "title": "CantoMem: tea, food & ordering",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "canto-fo-5",
+          "title": "to drink what kind of tea",
+          "bundle": "progressive-canto-fo-5",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "canto-fo-7",
+          "title": "What kind of tea would you like to drink?",
+          "bundle": "progressive-canto-fo-7",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "canto-fo-8",
+          "title": "Good morning, sir! What kind of tea would you like to drink?",
+          "bundle": "progressive-canto-fo-8",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "canto-fo-11",
+          "title": "Oolong tea, please.",
+          "bundle": "progressive-canto-fo-11",
+          "label": "Lesson 4"
+        },
+        {
+          "id": "canto-fo-12",
+          "title": "I would like to drink oolong tea.",
+          "bundle": "progressive-canto-fo-12",
+          "label": "Lesson 5"
+        },
+        {
+          "id": "canto-fo-14",
+          "title": "I would like to drink water, please",
+          "bundle": "progressive-canto-fo-14",
+          "label": "Lesson 6"
+        },
+        {
+          "id": "canto-fo-27",
+          "title": "half a soy sauce chicken",
+          "bundle": "progressive-canto-fo-27",
+          "label": "Lesson 7"
+        },
+        {
+          "id": "canto-fo-28",
+          "title": "half a roast duck",
+          "bundle": "progressive-canto-fo-28",
+          "label": "Lesson 8"
+        },
+        {
+          "id": "canto-yc-6",
+          "title": "Steamed Pork Ribs in Black Bean Sauce",
+          "bundle": "progressive-canto-yc-6",
+          "label": "Lesson 9"
+        },
+        {
+          "id": "canto-yc-16",
+          "title": "Baked Crispy BBQ Pork Buns",
+          "bundle": "progressive-canto-yc-16",
+          "label": "Lesson 10"
+        },
+        {
+          "id": "canto-yc-19",
+          "title": "Mango Coconut Tapioca Dessert",
+          "bundle": "progressive-canto-yc-19",
+          "label": "Lesson 11"
+        },
+        {
+          "id": "canto-yc-21",
+          "title": "I want to order a pot of tea.",
+          "bundle": "progressive-canto-yc-21",
+          "label": "Lesson 12"
+        },
+        {
+          "id": "canto-yc-22",
+          "title": "I want to order one dish of egg custard tarts.",
+          "bundle": "progressive-canto-yc-22",
+          "label": "Lesson 13"
+        },
+        {
+          "id": "canto-yc-23",
+          "title": "I want to order one basket of steamed pork ribs.",
+          "bundle": "progressive-canto-yc-23",
+          "label": "Lesson 14"
+        },
+        {
+          "id": "canto-yc-24",
+          "title": "Do you have dim sum trolleys?",
+          "bundle": "progressive-canto-yc-24",
+          "label": "Lesson 15"
+        }
+      ]
+    },
+    {
+      "id": "unit-22",
+      "mainUnitId": "main-3",
+      "number": 4,
+      "title": "CantoMem: taxi, airport & travel",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "canto-tr-3",
+          "title": "Where do you want to go?",
+          "bundle": "progressive-canto-tr-3",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "canto-tr-4",
+          "title": "Sir, may I ask, where do you want to go?",
+          "bundle": "progressive-canto-tr-4",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "canto-tr-5",
+          "title": "Baiyuan Airport",
+          "bundle": "progressive-canto-tr-5",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "canto-tr-6",
+          "title": "Baiyuan Airport, please",
+          "bundle": "progressive-canto-tr-6",
+          "label": "Lesson 4"
+        },
+        {
+          "id": "canto-tr-7",
+          "title": "I want to go to Baiyuan Airport, please",
+          "bundle": "progressive-canto-tr-7",
+          "label": "Lesson 5"
+        },
+        {
+          "id": "canto-tr-9",
+          "title": "Where is Baiyun Airport?",
+          "bundle": "progressive-canto-tr-9",
+          "label": "Lesson 6"
+        },
+        {
+          "id": "canto-tr-11",
+          "title": "Where is the train station?",
+          "bundle": "progressive-canto-tr-11",
+          "label": "Lesson 7"
+        },
+        {
+          "id": "canto-tr-12",
+          "title": "I want to go to the train station.",
+          "bundle": "progressive-canto-tr-12",
+          "label": "Lesson 8"
+        },
+        {
+          "id": "canto-tr-14",
+          "title": "I know (how) to get to the train station",
+          "bundle": "progressive-canto-tr-14",
+          "label": "Lesson 9"
+        },
+        {
+          "id": "canto-tr-16",
+          "title": "May I ask, where is the subway station?",
+          "bundle": "progressive-canto-tr-16",
+          "label": "Lesson 10"
+        },
+        {
+          "id": "canto-tr-17",
+          "title": "I know how to get to the subway station.",
+          "bundle": "progressive-canto-tr-17",
+          "label": "Lesson 11"
+        },
+        {
+          "id": "canto-tr-24",
+          "title": "Approximately how long?",
+          "bundle": "progressive-canto-tr-24",
+          "label": "Lesson 12"
+        },
+        {
+          "id": "canto-tr-27",
+          "title": "Approximately how long from here?",
+          "bundle": "progressive-canto-tr-27",
+          "label": "Lesson 13"
+        },
+        {
+          "id": "canto-tr-28",
+          "title": "Approximately how long does it take to go to Baiyun Airport by taxi from the train station?",
+          "bundle": "progressive-canto-tr-28",
+          "label": "Lesson 14"
+        },
+        {
+          "id": "canto-tr-29",
+          "title": "Approximately how long does it take to go to Baiyun Airport by taxi from here?",
+          "bundle": "progressive-canto-tr-29",
+          "label": "Lesson 15"
+        },
+        {
+          "id": "canto-tr-38",
+          "title": "Approximately forty-five minutes.",
+          "bundle": "progressive-canto-tr-38",
+          "label": "Lesson 16"
+        },
+        {
+          "id": "canto-tr-39",
+          "title": "It takes approximately fifty minutes to go to Baiyun Airport by taxi from here.",
+          "bundle": "progressive-canto-tr-39",
+          "label": "Lesson 17"
+        },
+        {
+          "id": "canto-tr-40",
+          "title": "Around fifty minutes.",
+          "bundle": "progressive-canto-tr-40",
+          "label": "Lesson 18"
+        },
+        {
+          "id": "canto-tr-41",
+          "title": "Approximately how much money?",
+          "bundle": "progressive-canto-tr-41",
+          "label": "Lesson 19"
+        },
+        {
+          "id": "canto-tr-42",
+          "title": "Approximately how much does it cost to go to Baiyun Airport by taxi from here?",
+          "bundle": "progressive-canto-tr-42",
+          "label": "Lesson 20"
+        },
+        {
+          "id": "canto-tr-45",
+          "title": "two hundred and fifty (250)",
+          "bundle": "progressive-canto-tr-45",
+          "label": "Lesson 21"
+        },
+        {
+          "id": "canto-tr-46",
+          "title": "Around two hundred and fifty dollars.",
+          "bundle": "progressive-canto-tr-46",
+          "label": "Lesson 22"
+        },
+        {
+          "id": "canto-tr-48",
+          "title": "eight hundred and eighty-eight (888)",
+          "bundle": "progressive-canto-tr-48",
+          "label": "Lesson 23"
+        },
+        {
+          "id": "canto-tr-49",
+          "title": "six hundred and sixty-six (666)",
+          "bundle": "progressive-canto-tr-49",
+          "label": "Lesson 24"
+        },
+        {
+          "id": "canto-tr-50",
+          "title": "Approximately fifty minutes.",
+          "bundle": "progressive-canto-tr-50",
+          "label": "Lesson 25"
+        }
+      ]
+    },
+    {
+      "id": "unit-23",
+      "mainUnitId": "main-4",
+      "number": 5,
+      "title": "CantoMem: people, places & language",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "canto-la-20",
+          "title": "New Zealand (both standard forms)",
+          "bundle": "progressive-canto-la-20",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "canto-la-21",
+          "title": "We speak a little Cantonese",
+          "bundle": "progressive-canto-la-21",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "canto-la-22",
+          "title": "Reading books is difficult",
+          "bundle": "progressive-canto-la-22",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "canto-la-23",
+          "title": "Where do they come from? (Conversational)",
+          "bundle": "progressive-canto-la-23",
+          "label": "Lesson 4"
+        }
+      ]
+    },
+    {
+      "id": "unit-24",
+      "mainUnitId": "main-1",
+      "number": 6,
+      "title": "CantoMem: vocabulary review",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "canto-vocab-01",
+          "title": "Vocabulary review 1",
+          "bundle": "progressive-canto-vocab-01",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "canto-vocab-02",
+          "title": "Vocabulary review 2",
+          "bundle": "progressive-canto-vocab-02",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "canto-vocab-03",
+          "title": "Vocabulary review 3",
+          "bundle": "progressive-canto-vocab-03",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "canto-vocab-04",
+          "title": "Vocabulary review 4",
+          "bundle": "progressive-canto-vocab-04",
+          "label": "Lesson 4"
+        },
+        {
+          "id": "canto-vocab-05",
+          "title": "Vocabulary review 5",
+          "bundle": "progressive-canto-vocab-05",
+          "label": "Lesson 5"
+        },
+        {
+          "id": "canto-vocab-06",
+          "title": "Vocabulary review 6",
+          "bundle": "progressive-canto-vocab-06",
+          "label": "Lesson 6"
+        },
+        {
+          "id": "canto-vocab-07",
+          "title": "Vocabulary review 7",
+          "bundle": "progressive-canto-vocab-07",
+          "label": "Lesson 7"
+        },
+        {
+          "id": "canto-vocab-08",
+          "title": "Vocabulary review 8",
+          "bundle": "progressive-canto-vocab-08",
+          "label": "Lesson 8"
+        },
+        {
+          "id": "canto-vocab-09",
+          "title": "Vocabulary review 9",
+          "bundle": "progressive-canto-vocab-09",
+          "label": "Lesson 9"
+        },
+        {
+          "id": "canto-vocab-10",
+          "title": "Vocabulary review 10",
+          "bundle": "progressive-canto-vocab-10",
+          "label": "Lesson 10"
+        },
+        {
+          "id": "canto-vocab-11",
+          "title": "Vocabulary review 11",
+          "bundle": "progressive-canto-vocab-11",
+          "label": "Lesson 11"
+        },
+        {
+          "id": "canto-vocab-12",
+          "title": "Vocabulary review 12",
+          "bundle": "progressive-canto-vocab-12",
+          "label": "Lesson 12"
+        },
+        {
+          "id": "canto-vocab-13",
+          "title": "Vocabulary review 13",
+          "bundle": "progressive-canto-vocab-13",
+          "label": "Lesson 13"
+        },
+        {
+          "id": "canto-vocab-14",
+          "title": "Vocabulary review 14",
+          "bundle": "progressive-canto-vocab-14",
+          "label": "Lesson 14"
+        },
+        {
+          "id": "canto-vocab-15",
+          "title": "Vocabulary review 15",
+          "bundle": "progressive-canto-vocab-15",
+          "label": "Lesson 15"
+        },
+        {
+          "id": "canto-vocab-16",
+          "title": "Vocabulary review 16",
+          "bundle": "progressive-canto-vocab-16",
+          "label": "Lesson 16"
+        },
+        {
+          "id": "canto-vocab-17",
+          "title": "Vocabulary review 17",
+          "bundle": "progressive-canto-vocab-17",
+          "label": "Lesson 17"
+        },
+        {
+          "id": "canto-vocab-18",
+          "title": "Vocabulary review 18",
+          "bundle": "progressive-canto-vocab-18",
+          "label": "Lesson 18"
+        },
+        {
+          "id": "canto-vocab-19",
+          "title": "Vocabulary review 19",
+          "bundle": "progressive-canto-vocab-19",
+          "label": "Lesson 19"
+        },
+        {
+          "id": "canto-vocab-20",
+          "title": "Vocabulary review 20",
+          "bundle": "progressive-canto-vocab-20",
+          "label": "Lesson 20"
+        }
+      ]
+    }
+  ]
+}

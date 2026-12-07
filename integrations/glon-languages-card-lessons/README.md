@@ -15,7 +15,9 @@ patches/student-app.patch          base card metadata parsing and instruction pa
 patches/accounts-host.js.patch     same host changes against the accounts staging app
 patches/accounts-student-app.patch card changes against the accounts-enabled app
 data/lexicon-additions.json   FSI lexical entries added in staging
-data/curriculum-additions.json  card lesson chapter entries
+data/curriculum-additions.json  clean active chapter entries
+curriculum/clean-curriculum.json full clean student curriculum
+archive/pre-cleanup/          pre-cleanup curriculum, lessons, bundles and manifest
 ```
 
 The interpreter reuses the existing `emit-min.glon` and
@@ -54,9 +56,10 @@ Apply to the staging application tree (not production):
    patch -p1 < integrations/glon-languages-card-lessons/patches/accounts-student-app.patch
    ```
 
-3. Merge the lexical and curriculum additions. The lexical additions are a
-   `words` array to append to `web/lexicon.json`; the curriculum additions are
-   the card chapter/lessons to insert at the beginning of the beginner pathway.
+3. Merge the lexical additions (`data/lexicon-additions.json`) and use
+   `curriculum/clean-curriculum.json` as the complete active student
+   curriculum. The pre-cleanup curriculum and lesson material are archived in
+   `archive/pre-cleanup/`.
 
 4. If the existing accounts integration is present, keep its `cloud.js` script
    and its `Cloud.start()`/`__GLON_COURSE_ID` additions. The card patches apply

@@ -1,0 +1,30 @@
+{
+  "unit": {
+    "id": "fsi-01-week-01",
+    "mainUnitId": "main-1",
+    "number": 0,
+    "title": "FSI Week 1 — Greetings & names",
+    "status": "preview",
+    "lessons": [
+      {
+        "id": "fsi-01-day-01",
+        "title": "Hello and goodbye",
+        "bundle": "fsi-01-day-01",
+        "label": "Lesson 1"
+      },
+      {
+        "id": "fsi-01-cards",
+        "title": "FSI Week 1 — Morning greetings and names (card lesson)",
+        "bundle": "card-fsi-week1",
+        "label": "Card lesson"
+      },
+      {
+        "id": "fsi-01-cards-b",
+        "title": "FSI Week 1 — Surnames (card lesson)",
+        "bundle": "card-fsi-week1-b",
+        "label": "Card lesson 2"
+      }
+    ]
+  },
+  "note": "Insert this unit at the start of the beginner pathway and set defaultUnitId to fsi-01-week-01 when the card lessons should be first."
+}
