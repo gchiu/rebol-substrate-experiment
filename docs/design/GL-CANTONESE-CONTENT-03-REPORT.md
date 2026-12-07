@@ -4,12 +4,14 @@ Date: 2026-12-07
 Scope: staging content only. No application code, interpreter, teaching
 instruction, presentation or production change.
 
-Staging build: **`20261207-content03`**
-Preview: **https://127.0.0.1:9446/student/** and
+Build: **`20261207-content03`**
+Live site: **https://canto.tungjung.nz/student/**
+Staging: **https://127.0.0.1:9446/student/** and
 **https://160.30.240.168:9446/student/** (basic auth `canto` / `test`).
 
-Status: Lessons 3–6 installed and verified in staging; awaiting review before
-publication.
+Status: Lessons 3–6 installed and verified in staging, then published to
+production on 2026-12-07. Content-only deployment; application code is
+unchanged.
 
 ---
 
@@ -135,10 +137,34 @@ Result: **28 PASS, 0 FAIL**.
 Additional log: `/var/tmp/fsi-content03-audio-check.js` (representative
 playback).
 
-## 6. Scope and next step
+## 6. Production publication
 
-- No application code, interpreter, teaching instructions or presentation
-  changes; only content, lexicon/character data, audio resources/manifest and
-  the staging cache version changed.
-- Production remains at content-02. Lessons 3–6 are **not published**.
-- The staging preview is ready for review; publication can follow approval.
+Published to **https://canto.tungjung.nz/student/** on 2026-12-07.
+
+Live build: **`20261207-content03`**. Only content, lexicon/character data,
+audio resources/manifest and the cache version changed. Application hashes
+(`host.js`, `student/app.js`, `style.css`, `student/style.css`,
+`card-engine.glon`) are identical before and after; the backend was not
+restarted.
+
+Pre-publication backup:
+
+```text
+/home/graham/glon-languages/backups/gl-languages-content03-20261207T204156Z/
+  web.tar.gz                    72M  (verified)
+  publishing-content.tar.gz     23M  (verified)
+  SHA256SUMS
+```
+
+Live verification: `/var/tmp/fsi-content03-prod-check.log` — **28 PASS,
+0 FAIL**. Every card in Lessons 3–6 was traversed and completed on the live
+site (`27/27`, `27/27`, `21/21`, `27/27`); all audio references/files exist;
+representative new audio played (`我係黃先生`, `對唔住，陳先生`,
+`李太，早晨。`); the six-lesson curriculum and required readings verified.
+
+Preserved: existing cloud row `fsi-01-day-01` remains `completed: 1`,
+`last_slide: 15`, version 9; stable lesson IDs and all earlier learner
+progress are unchanged. The 太太 `taai3 taai2` reading versus the reused
+`word-cm-119` recording remains the only reported pronunciation ambiguity.
+
+Approval: publication was explicitly requested by the operator.

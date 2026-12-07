@@ -653,9 +653,9 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   content update: Lessons 3–6 (27/27/21/27 cards), six-lesson curriculum,
   required title/surname readings, new 陳先生/黃先生/小姐/李/唔係 entries,
   per-character gloss policy, eight generated audio clips and target-audio
-  aliases.  Staging build `20261207-content03`; 28/28 checks; no production
-  publication.  Pronunciation ambiguity: 太太 taai3 taai2 vs existing
-  word-cm-119 recording may realise taai3 taai3.
+  aliases.  Published to production at `https://canto.tungjung.nz/student/`
+  as build `20261207-content03`; live 28/28 checks.  Pronunciation ambiguity:
+  太太 taai3 taai2 vs existing word-cm-119 recording may realise taai3 taai3.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and
   host integration), with its measurement tools in
