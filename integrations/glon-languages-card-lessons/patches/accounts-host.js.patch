@@ -1,0 +1,60 @@
+--- a/web/host.js
++++ b/web/host.js
+@@ -14,6 +14,7 @@
+ "use strict";
+ 
+ const LIBS = ["libs/prelude.glon", "libs/strings.glon", "libs/strings-ext.glon"];
++const CARD_LIBS = ["bundles/cards/emit-min.glon", "bundles/cards/progressive-engine.glon", "bundles/cards/card-engine.glon"];
+ 
+ // Optional overrides so a page can reuse shared assets at a different base
+ // (used by the public /demo/ player, which shares the root font/wasm/libs but
+@@ -114,6 +115,13 @@
+   } else {
+     bundleSrc = await loadText(glonVer(ASSET_BASE + "bundles/" + lessonName + ".glon"));
+   }
++  if (bundleSrc.indexOf("cards: reduce [") >= 0) {
++    for (const lib of CARD_LIBS) {
++      const [lp, ln] = put(await loadText(glonVer(ASSET_BASE + lib)));
++      const lrc = ex.glon_load(lp, ln);
++      if (lrc !== 0) throw new Error("glon_load " + lib + " rc=" + lrc);
++    }
++  }
+   const [bp, bn] = put(bundleSrc);
+   const brc = ex.glon_load(bp, bn);
+   if (brc !== 0) throw new Error("glon_load bundle rc=" + brc);
+@@ -606,7 +614,26 @@
+   updateAudioButtons();
+ }
+ 
++function lexiconWordByRef(ref) {
++  if (!ref) return null;
++  if (LEXICON[ref]) return LEXICON[ref];
++  const text = String(ref);
++  for (const w of Object.values(LEXICON)) {
++    if (w && (w.traditional === text || w.simplified === text)) return w;
++  }
++  return null;
++}
++
++function resolveAudioResource(ref) {
++  if (!ref) return ref;
++  if (AUDIO_MANIFEST[ref]) return ref;
++  const w = lexiconWordByRef(ref);
++  if (w && w.audio && AUDIO_MANIFEST[w.audio]) return w.audio;
++  return ref;
++}
++
+ function playAudio(resourceId, rate, text) {
++  resourceId = resolveAudioResource(resourceId);
+   const url = resolveAudioUrl(resourceId);
+   if (!url) {
+     if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
+@@ -847,7 +874,7 @@
+     ? ev.target.closest("[data-lex-id]") : null;
+   const lexEl = targetLex || (el.closest ? el.closest("[data-lex-id]") : null);
+   const lexId = lexEl && lexEl.getAttribute("data-lex-id");
+-  const word = lexId ? LEXICON[lexId] : null;
++  const word = lexId ? lexiconWordByRef(lexId) : null;
+   if (word) { showLexWord(el, ev, lexId, word); return; }
+ 
+   // Fallback for a lesson that has not yet been lexically annotated: show the

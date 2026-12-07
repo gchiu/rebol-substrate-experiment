@@ -1,0 +1,114 @@
+--- a/web/student/app.js
++++ b/web/student/app.js
+@@ -166,7 +166,103 @@
+   if (code === 80) return { type: "Practice", text: "Adaptive review" };
+   return { type: "Activity", text: "Activity" };
+ }
++
++function parseCards(src, les) {
++  if (!src.includes("cards: reduce [")) return null;
++  const block = extractBlock(src, "cards: reduce [");
++  if (!block) return null;
++  const titleMatch = src.match(/lesson-title:\s*"((?:[^"\\]|\\.)*)"/);
++  const objectiveMatch = src.match(/lesson-objective:\s*"((?:[^"\\]|\\.)*)"/);
++  const title = titleMatch ? unesc(titleMatch[1]) : les.title;
++  const objective = objectiveMatch ? unesc(objectiveMatch[1]) : "";
++  const lex = reviewLexicon && reviewLexicon.words ? reviewLexicon.words : {};
++  const bySurface = {};
++  for (const w of Object.values(lex)) {
++    if (w.traditional) bySurface[w.traditional] = w;
++    if (w.simplified) bySurface[w.simplified] = w;
++  }
++  const tokenList = [], seen = new Set(), slides = [], phrases = [], grammarGoals = [];
++  function resolveToken(surface, explicitLex, explicitAudio) {
++    const w = (explicitLex && lex[explicitLex]) || bySurface[surface] || null;
++    const lexId = w ? w.id : (explicitLex || ("w:" + surface));
++    return {
++      surface,
++      lexId,
++      segment: tokenList.length + 1,
++      reading: w ? w.jyutping || "" : "",
++      gloss: w ? w.gloss || "" : "",
++      pos: w ? w.pos || "" : "",
++      audio: explicitAudio || (w && w.audio) || "",
++    };
++  }
++  function addToken(t) {
++    if (!t.surface) return;
++    const key = t.lexId || t.surface;
++    if (seen.has(key)) return;
++    seen.add(key);
++    tokenList.push(t);
++  }
++  function addPhrase(target, english) {
++    if (target) phrases.push({ id: phrases.length + 1, target, english: english || "" });
++  }
++  const lines = block.split(/\r?\n/);
++  for (const raw of lines) {
++    const line = raw.trim();
++    if (!line) continue;
++    let m;
++    if ((m = line.match(/^introduce\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s*$/))) {
++      const target = unesc(m[1]), english = unesc(m[2]), lx = unesc(m[3]), audio = unesc(m[4]);
++      slides.push({ type: "Introduce", text: target });
++      addToken(resolveToken(target, lx, audio));
++      addPhrase(target, english);
++    } else if ((m = line.match(/^listen\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s*$/))) {
++      const target = unesc(m[1]), english = unesc(m[2]), audio = unesc(m[3]);
++      slides.push({ type: "Listen", text: english || target });
++      addToken(resolveToken(target, "", audio));
++      addPhrase(target, english);
++    } else if ((m = line.match(/^recall\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s*$/))) {
++      const prompt = unesc(m[1]), target = unesc(m[2]), english = unesc(m[3]), audio = unesc(m[4]);
++      slides.push({ type: "Recall", text: prompt });
++      addToken(resolveToken(target, "", audio));
++      addPhrase(target, english);
++    } else if ((m = line.match(/^explain\s+"((?:[^"\\]|\\.)*)"\s*$/))) {
++      const text = unesc(m[1]);
++      slides.push({ type: "Explain", text });
++      if (text && !grammarGoals.includes(text)) grammarGoals.push(text);
++    } else if ((m = line.match(/^build\s+\[([^\]]*)\]\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s*$/))) {
++      const toks = [...m[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((x) => unesc(x[1]));
++      const target = unesc(m[2]), english = unesc(m[3]), audio = unesc(m[4]);
++      slides.push({ type: "Build", text: target });
++      for (const tok of toks) addToken(resolveToken(tok, "", ""));
++      addPhrase(target, english);
++    } else if ((m = line.match(/^character\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s*$/))) {
++      const target = unesc(m[1]), lx = unesc(m[2]);
++      slides.push({ type: "Character", text: target });
++      addToken(resolveToken(target, lx, ""));
++      addPhrase(target, "");
++    } else if (/^review\s*$/.test(line)) {
++      slides.push({ type: "Review", text: "Review" });
++    }
++  }
++  if (!slides.length) return null;
++  const first = phrases[0] || {};
++  return {
++    courseTitle: COURSE.title, unitTitle: les.unitTitle, unitNumber: les.unitNumber,
++    lessonLabel: les.label, lessonTitle: title, objective,
++    grammarGoals: grammarGoals.slice(0, 4),
++    conversationalGoals: [objective, ...phrases.slice(0, 3).map((p) => p.english || p.target)].filter(Boolean).slice(0, 4),
++    slides, phrases,
++    vocab: tokenList.map((t, i) => ({ id: i + 1, term: t.surface, reading: t.reading, gloss: t.gloss, audio: t.audio, lexId: t.lexId })),
++    tokens: tokenList,
++    english: first.english || first.target || "",
++    totalSlides: slides.length,
++    source: "cards",
++  };
++}
++
+ function parseLessonMeta(src, les) {
++  const cardMeta = parseCards(src, les);
++  if (cardMeta) return cardMeta;
+   const title = (src.match(/'title\s+"((?:[^"\\]|\\.)*)"/) || [])[1] || les.title;
+   const objective = (src.match(/'objective\s+"((?:[^"\\]|\\.)*)"/) || [])[1] || "";
+   const grammar = parseGrammar(src);
+@@ -487,6 +583,7 @@
+       src = await res.text();
+       bundleCache[les.bundle] = src;
+     }
++    await ensureReviewLexicon();
+     const meta = parseLessonMeta(src, les);
+     metaCache[les.id] = meta;
+     const p = progressFor(les.id) || {};

@@ -1,0 +1,245 @@
+;; Minimal ordered-card interpreter.
+;; Loaded after emit-min.glon and progressive-engine.glon.
+;; The existing engine supplies e-token, e-audio-value, e-quiz-buttons,
+;; e-continue, emit-text and the shared state words.
+
+card: func [spec] [ reduce spec ]
+
+introduce: func [target english lex audio] [
+  reduce ["kind" "introduce" "target" target "english" english "lex" lex "audio" audio]
+]
+listen: func [target english audio] [
+  reduce ["kind" "listen" "target" target "english" english "audio" audio]
+]
+recall: func [prompt target english audio] [
+  reduce ["kind" "recall" "prompt" prompt "target" target "english" english "audio" audio]
+]
+explain: func [text] [
+  reduce ["kind" "explain" "text" text]
+]
+build: func [tokens target english audio] [
+  reduce ["kind" "build" "tokens" reduce tokens "target" target "english" english "audio" audio]
+]
+character: func [target lex] [
+  reduce ["kind" "character" "target" target "lex" lex]
+]
+review: func [] [ reduce ["kind" "review"] ]
+
+card-field-loop: func [card key i n] [
+  either < i n [
+    either str-eq block-at card i key [
+      block-at card + i 1
+    ] [
+      card-field-loop card key + i 2 n
+    ]
+  ] [ "" ]
+]
+
+card-field: func [card key] [
+  card-field-loop card key 0 block-len card
+]
+
+card-token: func [surface lex] [
+  reduce ['surface surface 'lexId lex 'segment 1
+          'reading "" 'gloss "" 'pos "" 'audio "" 'recall ""]
+]
+
+card-target: func [card] [
+  t: card-field card "target"
+  l: card-field card "lex"
+  emit-text "<div class='target'>"
+  either s/length l [ e-token card-token t l ] [ e-token card-token t t ]
+  emit-text "</div>"
+]
+
+card-english: func [card] [
+  e: card-field card "english"
+  either s/length e [
+    emit-text "<div class='english'>" emit-text e emit-text "</div>"
+  ] [ none ]
+]
+
+card-audio: func [card] [
+  a: card-field card "audio"
+  either s/length a [ e-audio-value a ] [ e-audio-value card-field card "target" ]
+]
+
+card-tokens-loop: func [ts i n] [
+  either < i n [
+    emit-text "<span class='chip'>"
+    e-token card-token block-at ts i block-at ts i
+    emit-text "</span>"
+    card-tokens-loop ts + i 1 n
+  ] [ none ]
+]
+
+card-tokens: func [card] [
+  ts: card-field card "tokens"
+  card-tokens-loop ts 0 block-len ts
+]
+
+card-introduce: func [card] [
+  emit-text "<div class='card progressive'>"
+  emit-text "<div class='teacher'>New expression</div>"
+  card-target card
+  card-english card
+  card-audio card
+  e-continue
+  emit-text "</div>"
+]
+
+card-listen: func [card] [
+  emit-text "<div class='card progressive'>"
+  emit-text "<div class='teacher'>Listen first. Then reveal the text.</div>"
+  card-audio card
+  either revealed [ card-target card card-english card ] [ none ]
+  e-quiz-buttons "I heard it" "Show the text"
+  emit-text "</div>"
+]
+
+card-recall: func [card] [
+  emit-text "<div class='card progressive'>"
+  emit-text "<div class='teacher'>Recall from the English cue.</div>"
+  emit-text "<div class='prompt-en'>"
+  emit-text card-field card "prompt"
+  emit-text "</div>"
+  either revealed [
+    emit-text "<div class='answer'>"
+    card-target card
+    card-english card
+    emit-text "</div>"
+  ] [ none ]
+  e-quiz-buttons "I remembered it" "Show the answer"
+  emit-text "</div>"
+]
+
+card-explain: func [card] [
+  emit-text "<div class='card progressive'>"
+  emit-text "<div class='teacher'>Explanation</div>"
+  emit-text "<div class='grammar-note'>"
+  emit-text card-field card "text"
+  emit-text "</div>"
+  e-continue
+  emit-text "</div>"
+]
+
+card-build: func [card] [
+  emit-text "<div class='card progressive'>"
+  emit-text "<div class='teacher'>Build the sentence.</div>"
+  emit-text "<div class='prompt-en'>Use these words:</div>"
+  emit-text "<div class='chips'>"
+  card-tokens card
+  emit-text "</div>"
+  either revealed [
+    emit-text "<div class='answer'>"
+    card-target card
+    card-english card
+    emit-text "</div>"
+  ] [ none ]
+  e-quiz-buttons "I said it" "Show the sentence"
+  emit-text "</div>"
+]
+
+card-character: func [card] [
+  emit-text "<div class='card progressive'>"
+  emit-text "<div class='teacher'>Character exploration</div>"
+  emit-text "<div class='target'>"
+  e-token card-token card-field card "target" card-field card "lex"
+  emit-text "</div>"
+  emit-text "<div class='teacher-note'>Tap the character to open stroke order.</div>"
+  e-continue
+  emit-text "</div>"
+]
+
+card-review: func [] [
+  emit-text "<div class='card progressive'>"
+  emit-text "<div class='teacher'>Review</div>"
+  emit-text "<div class='teacher-note'>Review the lesson notes before finishing.</div>"
+  e-continue
+  emit-text "</div>"
+]
+
+card-unknown: func [card] [
+  emit-text "<div class='card progressive'>"
+  emit-text "<div class='teacher'>Unknown card: "
+  emit-text card-field card "kind"
+  emit-text "</div>"
+  e-continue
+  emit-text "</div>"
+]
+
+card-render: func [card] [
+  k: card-field card "kind"
+  either str-eq k "introduce" [ card-introduce card ] [
+    either str-eq k "listen" [ card-listen card ] [
+      either str-eq k "recall" [ card-recall card ] [
+        either str-eq k "explain" [ card-explain card ] [
+          either str-eq k "build" [ card-build card ] [
+            either str-eq k "character" [ card-character card ] [
+              either str-eq k "review" [ card-review ] [ card-unknown card ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+]
+
+card-progress: func [] [
+  emit-text "<div class='progress' data-label='Card'>Card "
+  emit-int + step 1
+  emit-text " / "
+  emit-int block-len cards
+  emit-text "</div>"
+]
+
+card-complete: func [] [
+  emit-text "<div class='card complete progressive-complete'>"
+  emit-text "<h2>Lesson complete</h2><p>You worked through "
+  emit-int block-len cards
+  emit-text " cards.</p>"
+  emit-text "<button class='btn' data-glon-event='restart'>↺ Start again</button>"
+  emit-text "</div>"
+]
+
+route: [
+  emit-clear
+  either completed [
+    card-complete
+  ] [
+    card-progress
+    card-render block-at cards step
+  ]
+  emit-finish
+]
+
+do-event: [
+  emit-clear
+  either = current-event 'next [
+    either < + step 1 block-len cards [
+      step: + step 1
+      revealed: 0
+      outcome: 0
+    ] [
+      completed: 1
+    ]
+  ] [ none ]
+  either = current-event 'prev [
+    either > step 0 [
+      step: - step 1
+      revealed: 0
+      outcome: 0
+      completed: 0
+    ] [ none ]
+  ] [ none ]
+  either = current-event 'reveal [ revealed: 1 outcome: 2 ] [ none ]
+  either = current-event 'remembered [ revealed: 1 outcome: 1 ] [ none ]
+  either = current-event 'restart [
+    step: 0
+    revealed: 0
+    outcome: 0
+    completed: 0
+  ] [ none ]
+  emit-text "ok"
+  emit-finish
+]

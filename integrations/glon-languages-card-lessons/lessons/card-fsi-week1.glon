@@ -1,0 +1,15 @@
+lesson-title: "FSI Week 1 — Morning greetings and names"
+lesson-objective: "Greet someone, give your surname, and correct a mistaken identity."
+cards: reduce [
+  introduce "早晨" "Good morning." "w:cm-80" "canto-first-greeting-1"
+  listen "你好" "Hello." "fsi-01-01-1"
+  recall "Good morning." "早晨" "Good morning." "canto-first-greeting-1"
+  explain "早晨 is a morning greeting. 你好 is a general hello."
+  build ["我" "係" "陳小姐"] "我係陳小姐。" "I am Miss Chan." "fsi-01-04-p4"
+  recall "I am Miss Chan." "我係陳小姐。" "I am Miss Chan." "fsi-01-04-p4"
+  build ["我" "唔" "係" "李太" "我" "姓" "陳"] "我唔係李太，我姓陳。" "I am not Mrs Lee; my surname is Chan." "fsi-01-04-p1"
+  explain "Use 唔 before 係 to correct an identity; then give the correct surname."
+  build ["對唔住" "我" "唔" "係" "李太"] "對唔住，我唔係李太。" "Sorry, I am not Mrs Lee." "fsi-01-05-p3"
+  character "早晨" "w:cm-80"
+  recall "Goodbye." "再見" "Goodbye." "fsi-01-01-p3"
+]

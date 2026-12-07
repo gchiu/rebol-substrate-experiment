@@ -1,0 +1,238 @@
+{
+  "words": [
+    {
+      "id": "w:你好",
+      "traditional": "你好",
+      "simplified": "你好",
+      "jyutping": "nei5 hou2",
+      "gloss": "hello",
+      "pos": "interjection",
+      "audio": "fsi-01-01-1",
+      "note": "FSI Week 1 ordered-card pilot lexicon entry.",
+      "characters": [
+        {
+          "char": "你",
+          "simplified": "你",
+          "jyutping": "nei5",
+          "gloss": "hello"
+        },
+        {
+          "char": "好",
+          "simplified": "好",
+          "jyutping": "hou2",
+          "gloss": "hello"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:再見",
+      "traditional": "再見",
+      "simplified": "再見",
+      "jyutping": "zoi3 gin3",
+      "gloss": "goodbye",
+      "pos": "interjection",
+      "audio": "word-zoi3-gin3",
+      "note": "FSI Week 1 ordered-card pilot lexicon entry.",
+      "characters": [
+        {
+          "char": "再",
+          "simplified": "再",
+          "jyutping": "zoi3",
+          "gloss": "goodbye"
+        },
+        {
+          "char": "見",
+          "simplified": "見",
+          "jyutping": "gin3",
+          "gloss": "goodbye"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:姓",
+      "traditional": "姓",
+      "simplified": "姓",
+      "jyutping": "sing3",
+      "gloss": "to have the surname",
+      "pos": "verb",
+      "audio": "word-sing3",
+      "note": "FSI Week 1 ordered-card pilot lexicon entry.",
+      "characters": [
+        {
+          "char": "姓",
+          "simplified": "姓",
+          "jyutping": "sing3",
+          "gloss": "to have the surname"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:陳",
+      "traditional": "陳",
+      "simplified": "陳",
+      "jyutping": "can4",
+      "gloss": "Chan (surname)",
+      "pos": "proper-noun",
+      "audio": "word-can4",
+      "note": "FSI Week 1 ordered-card pilot lexicon entry.",
+      "characters": [
+        {
+          "char": "陳",
+          "simplified": "陳",
+          "jyutping": "can4",
+          "gloss": "Chan (surname)"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:黃",
+      "traditional": "黃",
+      "simplified": "黃",
+      "jyutping": "wong4",
+      "gloss": "Wong (surname)",
+      "pos": "proper-noun",
+      "audio": "word-wong4",
+      "note": "FSI Week 1 ordered-card pilot lexicon entry.",
+      "characters": [
+        {
+          "char": "黃",
+          "simplified": "黃",
+          "jyutping": "wong4",
+          "gloss": "Wong (surname)"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:李太",
+      "traditional": "李太",
+      "simplified": "李太",
+      "jyutping": "lei5 taai3",
+      "gloss": "Mrs Lee",
+      "pos": "proper-noun",
+      "audio": "word-lei5-taai3",
+      "note": "FSI Week 1 ordered-card pilot lexicon entry.",
+      "characters": [
+        {
+          "char": "李",
+          "simplified": "李",
+          "jyutping": "lei5",
+          "gloss": "Mrs Lee"
+        },
+        {
+          "char": "太",
+          "simplified": "太",
+          "jyutping": "taai3",
+          "gloss": "Mrs Lee"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:陳小姐",
+      "traditional": "陳小姐",
+      "simplified": "陳小姐",
+      "jyutping": "can4 siu2 ze2",
+      "gloss": "Miss Chan",
+      "pos": "proper-noun",
+      "audio": "word-can4-siu2-ze2",
+      "note": "FSI Week 1 ordered-card pilot lexicon entry.",
+      "characters": [
+        {
+          "char": "陳",
+          "simplified": "陳",
+          "jyutping": "can4",
+          "gloss": "Miss Chan"
+        },
+        {
+          "char": "小",
+          "simplified": "小",
+          "jyutping": "siu2",
+          "gloss": "Miss Chan"
+        },
+        {
+          "char": "姐",
+          "simplified": "姐",
+          "jyutping": "ze2",
+          "gloss": "Miss Chan"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:對唔住",
+      "traditional": "對唔住",
+      "simplified": "對唔住",
+      "jyutping": "deoi3 m4 zyu6",
+      "gloss": "sorry; excuse me",
+      "pos": "interjection",
+      "audio": "word-deoi3-m4-zyu6",
+      "note": "FSI Week 1 ordered-card pilot lexicon entry.",
+      "characters": [
+        {
+          "char": "對",
+          "simplified": "對",
+          "jyutping": "deoi3",
+          "gloss": "sorry; excuse me"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "sorry; excuse me"
+        },
+        {
+          "char": "住",
+          "simplified": "住",
+          "jyutping": "zyu6",
+          "gloss": "sorry; excuse me"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:唔緊要",
+      "traditional": "唔緊要",
+      "simplified": "唔緊要",
+      "jyutping": "m4 gan2 jiu3",
+      "gloss": "that's all right; it doesn't matter",
+      "pos": "interjection",
+      "audio": "word-m4-gan2-jiu3",
+      "note": "FSI Week 1 ordered-card pilot lexicon entry.",
+      "characters": [
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "that's all right; it doesn't matter"
+        },
+        {
+          "char": "緊",
+          "simplified": "緊",
+          "jyutping": "gan2",
+          "gloss": "that's all right; it doesn't matter"
+        },
+        {
+          "char": "要",
+          "simplified": "要",
+          "jyutping": "jiu3",
+          "gloss": "that's all right; it doesn't matter"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    }
+  ]
+}
