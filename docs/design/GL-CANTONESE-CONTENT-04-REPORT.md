@@ -136,7 +136,9 @@ console/page errors: none.
 
 Character exploration in the browser: 11/11 PASS. The nine imported characters
 render stroke animation; 佢 and 喺 render the explicit metadata-only fallback,
-not “Character data unavailable”.
+not “Character data unavailable”. The four Chapter 1 character cards whose
+lexical reference was filled in were also opened on production (我, 姓, 係,
+唔): 4/4 PASS.
 
 Production: **45 PASS, 0 FAIL** plus **11/11** character-exploration checks and
 six representative real-playback checks. The live 12-lesson curriculum,

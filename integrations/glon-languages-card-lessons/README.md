@@ -132,9 +132,9 @@ Apply to the staging application tree (not production):
    Regenerate it (same collection used to create the committed list) and rerun
    the builder whenever new lesson content introduces characters outside it.
    The font binary remains uncommitted, as before. `tools/canto-font-subset.sha256`
-   records the checksum of the staged 329,640-byte output. When the subset is
-   rebuilt, bump the `?v=` value on the `@font-face` `src` in
-   `web/style.css` so browsers do not reuse the old cached font.
+   records the checksum of the staged output (333,256 bytes for content 04).
+   When the subset is rebuilt, bump the `?v=` value on the `@font-face` `src`
+   in `web/style.css` so browsers do not reuse the old cached font.
 
 4. Merge the lexical additions (`data/lexicon-additions.json`) and use
    `curriculum/clean-curriculum.json` as the complete active student
