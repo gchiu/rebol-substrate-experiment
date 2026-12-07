@@ -656,6 +656,16 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   aliases.  Published to production at `https://canto.tungjung.nz/student/`
   as build `20261207-content03`; live 28/28 checks.  Pronunciation ambiguity:
   太太 taai3 taai2 vs existing word-cm-119 recording may realise taai3 taai3.
+- `docs/design/GL-CANTONESE-CONTENT-04-REPORT.md` — 2026-12-07, staging
+  content update: Chapter 2 “Meeting people”, six lessons `fsi-02-day-01`–`06`
+  (18/24/23/26/27/29 cards) with visible numbering 1–6, required readings,
+  nine new lexical entries, 22 generated audio clips and aliases.  Character
+  audit of the 12 active lessons imported nine missing MMAH files (姐姓對小惠李趙陳黃)
+  and completed Unihan radical metadata for 佢/喺 (no stroke geometry exists in
+  the source; explicit fallback retained); CantoFont regenerated.  Published to
+  production at `https://canto.tungjung.nz/student/` as build
+  `20261207-content04`; live 45/45 checks, 11/11 character-exploration checks
+  and 12-lesson curriculum verified; cloud progress preserved.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and
   host integration), with its measurement tools in
