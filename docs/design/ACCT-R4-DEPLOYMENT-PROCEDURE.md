@@ -6,7 +6,8 @@ No runtime or Glon Languages rebuild is part of this procedure.
 
 Target site: `/home/graham/glon-languages`
 Target host: the existing development VPS
-Production Caddy: v2.11.9, `/etc/caddy/Caddyfile`, `glon-languages-caddy.service`
+Production Caddy: v2.11.9 with `admin off`, `/etc/caddy/Caddyfile`,
+`glon-languages-caddy.service`
 Production Glon: `glon-languages.service`, loopback `127.0.0.1:8443`
 
 ---
@@ -51,7 +52,11 @@ sudo sha256sum /etc/caddy/Caddyfile \
   /etc/systemd/system/glon-languages.service \
   /etc/systemd/system/glon-languages-caddy.service \
   >> /tmp/acct-r4-before.sha
-systemctl is-active glon-languages.service glon-languages-caddy.service
+systemctl is-active glon-languages.service glon-languages-caddy.service glon-authoring.service
+curl -s -o /dev/null -w 'authoring health %{http_code}\n' \
+  http://127.0.0.1:8444/api/authoring/health
+find data/publishing/lessons -type f | wc -l
+sha256sum data/publishing/release.json data/authoring/usage.json
 ```
 
 If an account database already exists, record its integrity with Python's
@@ -128,12 +133,16 @@ fi
 sudo cp -a /etc/caddy/Caddyfile "$BK/Caddyfile.system"
 sudo cp -a /etc/systemd/system/glon-languages.service "$BK/"
 sudo cp -a /etc/systemd/system/glon-languages-caddy.service "$BK/"
+sudo cp -a /etc/systemd/system/glon-authoring.service "$BK/"
+sudo cp -a "$APP/.env.authoring" "$BK/.env.authoring"
 sudo chown graham:graham "$BK/Caddyfile.system" \
-  "$BK/glon-languages.service" "$BK/glon-languages-caddy.service"
+  "$BK/glon-languages.service" "$BK/glon-languages-caddy.service" \
+  "$BK/glon-authoring.service" "$BK/.env.authoring"
 ```
 
 Do not copy `.caddy-password` or `.caddy-teacher-password` into the release or
-repository. `setup-caddy.sh` reuses them in place.
+repository. `setup-caddy.sh` reuses them in place. Keep `.env.authoring` only
+in the protected backup; it contains the authoring worker's credentials.
 
 ### 3.5 Verify backups
 
@@ -145,7 +154,8 @@ tar -tzf web.tar.gz >/dev/null
 tar -tzf bin.tar.gz >/dev/null
 tar -tzf deploy.tar.gz >/dev/null
 chmod 600 ./*.tar.gz SHA256SUMS Caddyfile.system \
-  glon-languages.service glon-languages-caddy.service
+  glon-languages.service glon-languages-caddy.service \
+  glon-authoring.service .env.authoring
 ```
 
 Confirm `data/publishing/content/student/curriculum.json`,
@@ -169,17 +179,27 @@ make acct-r4-test
 If SQLite is not in the default system prefix, pass `SQLITE_CFLAGS` and
 `SQLITE_LIBS` to both make commands.
 
-Create a release directory under the application:
+### 4.1 Build the staging tree that must pass the checks
+
+Build a staging web tree from the current published tree. This reads production
+`web/` but writes only to `/var/tmp`:
+
+```sh
+STAGE="/var/tmp/glon-languages-acct-r4-$TS"
+sh integrations/glon-languages/install-staging.sh "$APP" "$STAGE"
+```
+
+### 4.2 Create the release directory
+
+Create the runtime and deployment part of the release:
 
 ```sh
 REL="$APP/releases/acct-r4-$TS"
-install -d -m 0755 "$REL/bin" "$REL/web/student" "$REL/web/classroom" "$REL/deploy"
+install -d -m 0755 "$REL/bin" "$REL/deploy" "$REL/evidence"
 cp glon "$REL/bin/glon"
 cp -a glon-lib "$REL/bin/glon-lib"
 cp modules/web.glon "$REL/bin/glon-lib/web.glon"
 cp apps/glon-languages-accounts/app.glon "$REL/accounts.glon"
-cp integrations/glon-languages/student/cloud.js "$REL/web/student/cloud.js"
-cp integrations/glon-languages/classroom/progress.html "$REL/web/classroom/progress.html"
 cp integrations/glon-languages/patches/Caddyfile.template.patch "$REL/deploy/"
 cp integrations/glon-languages/patches/sw.js.patch "$REL/deploy/"
 cp integrations/glon-languages/patches/index.html.patch "$REL/deploy/"
@@ -189,42 +209,46 @@ cp "$APP/deploy/Caddyfile.template" "$REL/deploy/Caddyfile.template"
 patch -p1 -d "$REL" < "$REL/deploy/Caddyfile.template.patch"
 ```
 
-Build a staging web tree from the current published tree and apply the
-integration. This reads production `web/` but writes only to `/var/tmp`:
+### 4.3 Build the final static release tree
 
-```sh
-sh integrations/glon-languages/install-staging.sh \
-  "$APP" "/var/tmp/glon-languages-acct-r4-$TS"
-```
-
-Run the staging Caddy/browser checks against that tree, with a fresh staging
-database, and retain the logs in `$REL/evidence/`.
-
-**Do not copy the staging tree wholesale over production.** Production
-contains current published content.
-
-### 4.1 Apply the integration to a release copy of the current web tree
+The patches do not create `cloud.js` or `classroom/progress.html`; both are new
+files and must be copied into the final tree. Build the static tree in the same
+order as `install-staging.sh`:
 
 ```sh
 cp -a "$APP/web" "$REL/web.live"
+cp integrations/glon-languages/student/cloud.js \
+  "$REL/web.live/student/cloud.js"
+cp integrations/glon-languages/classroom/progress.html \
+  "$REL/web.live/classroom/progress.html"
 patch -p1 -d "$REL/web.live" < "$REL/deploy/index.html.patch"
 patch -p1 -d "$REL/web.live" < "$REL/deploy/app.js.patch"
 patch -p1 -d "$REL/web.live" < "$REL/deploy/classroom-index.html.patch"
 patch -p1 -d "$REL/web.live" < "$REL/deploy/sw.js.patch"
 ```
 
-Check the release copy changed only expected static files:
+Before the build version is bumped, the release tree must be byte-identical to
+the staging tree that passed the checks:
 
 ```sh
-diff -qr "$APP/web" "$REL/web.live" | sed -n '1,120p'
+diff -qr "$STAGE/web" "$REL/web.live"   # must print nothing
 ```
 
-Confirm curriculum, bundles, audio and authoring paths did not change.
+Confirm the integration files are actually present in the final tree:
 
-### 4.2 Bump the static build version
+```sh
+test -f "$REL/web.live/student/cloud.js"
+test -f "$REL/web.live/classroom/progress.html"
+grep -q 'startsWith("/api/")' "$REL/web.live/sw.js"
+grep -q 'window.Cloud' "$REL/web.live/student/app.js"
+grep -q 'cloud.js' "$REL/web.live/student/index.html"
+```
+
+### 4.4 Bump the static build version
 
 The service worker caches `app.js` and other versioned assets. Bump the build
-version so existing browsers fetch the patched `app.js` and `cloud.js`:
+version so existing browsers fetch the patched `app.js`, `cloud.js` and
+`sw.js`:
 
 ```sh
 NEW="20261207-acct-r4"
@@ -235,14 +259,40 @@ sed -i 's#<script src="cloud.js"></script>#<script src="cloud.js?v='"$NEW"'"></s
   "$REL/web.live/student/index.html"
 ```
 
-Verify:
+Verify the version bump and non-JavaScript content:
 
 ```sh
-grep -R "20261204-54" "$REL/web.live" | head
+grep -R "20261204-54" "$REL/web.live" --include='*.html' --include='*.js' | head
 grep -R "cloud.js?v=$NEW" "$REL/web.live/student/index.html"
 grep -n "__GLON_BUILD__" "$REL/web.live/version.js"
 grep -n "const VERSION" "$REL/web.live/sw.js"
+# Curriculum, bundles, audio and other non-HTML/JS files must be unchanged:
+diff -qr --exclude='*.html' --exclude='*.js' "$APP/web" "$REL/web.live"
 ```
+
+`style.css` may still contain the old font query (`?v=20261204-54`). The font
+file itself is unchanged, and `style.css` is not part of the HTML/JS install,
+so this is harmless.
+
+The final installed tree is `$REL/web.live`; there is no separate `$REL/web`
+tree.
+
+### 4.5 Run the staging checks
+
+Run the staging Caddy/browser checks against the final package: backend
+`$REL/accounts.glon`, web root `$REL/web.live`, and the rendered
+`$REL/deploy/Caddyfile.template`, with a fresh staging database. Retain the
+logs in `$REL/evidence/`. The checks must include the browser
+login/lesson/review/logout/restore flow and the authoring checks in section 7.
+If an earlier browser run used `$STAGE/web`, repeat the flow once against
+`$REL/web.live` so the version-bumped tree is the one that was exercised.
+
+For a high-port staging run, copy `$REL/accounts.glon` to a temporary file and
+change `http/listen 8443` to the staging port, and render the Caddy template
+with the same staging backend URL. Do not edit the release files themselves.
+
+**Do not copy the staging tree wholesale over production.** Production contains
+current published content.
 
 ---
 
@@ -323,18 +373,27 @@ The backend must remain loopback-only. Do not expose port 8443.
 
 ### 6.2 Install static integration and preserve content
 
-Copy only HTML and JavaScript from the release copy; this includes the
-patched app, cloud adapter, service worker and version bumps. It deliberately
-excludes `curriculum.json`, bundles, audio, authoring content and publishing
-data:
+Copy only HTML and JavaScript from the release copy; this includes the patched
+app, `cloud.js`, `classroom/progress.html`, the patched service worker and the
+version bumps. It deliberately excludes `curriculum.json`, bundles, audio,
+authoring content and publishing data. This host has no `rsync`, so use `tar`
+with a file list:
 
 ```sh
-rsync -a --include='*/' --include='*.html' --include='*.js' --exclude='*' \
-  "$REL/web.live/" "$APP/web/"
+cd "$REL/web.live"
+find . -type f \( -name '*.html' -o -name '*.js' \) -print0 |
+  tar --null -cf - -T - | tar -C "$APP/web" -xf -
 ```
 
-If `rsync` is unavailable, copy the files reported by
-`diff -qr "$APP/web" "$REL/web.live"` that end in `.html` or `.js`.
+Then confirm the two new files are installed and the integration is active:
+
+```sh
+test -f "$APP/web/student/cloud.js"
+test -f "$APP/web/classroom/progress.html"
+grep -q 'startsWith("/api/")' "$APP/web/sw.js"
+grep -q 'window.Cloud' "$APP/web/student/app.js"
+grep -q 'cloud.js?v=' "$APP/web/student/index.html"
+```
 
 Do not copy `curriculum.json`, `bundles/`, `audio/`, `authoring/` or
 `data/publishing/`.
@@ -352,14 +411,49 @@ Verify `web/deploy-meta.json` and `data/publishing/sync-status.json` show
 
 ### 6.3 Install the Caddy teacher route
 
-Install the prepared template, then render/reload it:
+Install the prepared template and render it. `setup-caddy.sh` reuses the
+existing password files and writes `/etc/caddy/Caddyfile`:
 
 ```sh
 # Keep the old template already in $BK/deploy.tar.gz.
 cp "$REL/deploy/Caddyfile.template" "$APP/deploy/Caddyfile.template"
 sudo ./deploy/setup-caddy.sh
-sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
-sudo systemctl reload glon-languages-caddy.service
+```
+
+The template sets `admin off`. Therefore `caddy reload` (and the service unit's
+`ExecReload`) cannot reach an admin endpoint and `systemctl reload` will fail.
+`setup-caddy.sh` also uses `systemctl enable --now`, which does not restart an
+already-running Caddy. A validated **restart** is required.
+
+Validate the newly rendered configuration before replacing the running
+process. If it is invalid, restore the previous file and restart with it, then
+stop the deployment:
+
+```sh
+if ! sudo /home/graham/.local/bin/caddy validate \
+    --config /etc/caddy/Caddyfile --adapter caddyfile; then
+  echo "new Caddyfile is invalid; restoring previous configuration" >&2
+  sudo cp -a "$BK/Caddyfile.system" /etc/caddy/Caddyfile
+  sudo systemctl restart glon-languages-caddy.service
+  exit 1
+fi
+```
+
+Restart, then check the unit is active:
+
+```sh
+sudo systemctl restart glon-languages-caddy.service
+systemctl is-active glon-languages-caddy.service
+```
+
+If the restart fails, restore the previous configuration and restart again:
+
+```sh
+if ! systemctl is-active --quiet glon-languages-caddy.service; then
+  sudo cp -a "$BK/Caddyfile.system" /etc/caddy/Caddyfile
+  sudo systemctl restart glon-languages-caddy.service
+  systemctl is-active glon-languages-caddy.service
+fi
 ```
 
 The template contains:
@@ -377,13 +471,6 @@ handle /api/teacher/* {
         }
     }
 }
-```
-
-Validate before reloading. If your Caddy unit has no reload action, use:
-
-```sh
-sudo /home/graham/.local/bin/caddy reload \
-  --config /etc/caddy/Caddyfile --adapter caddyfile
 ```
 
 Do not run `rollback-caddy.sh` for this deployment; it removes Caddy rather
@@ -421,7 +508,57 @@ curl -sk -u teacher:PASSWORD \
   https://canto.tungjung.nz/api/teacher/progress -o /dev/null -w '%{http_code}\n'
 ```
 
-3. Actual application:
+3. Authoring API and teacher interface (read-only):
+
+```sh
+# Teacher must get 200 with the real worker's JSON.
+curl -sk -u teacher:PASSWORD -o /tmp/authoring-health.json -w '%{http_code}\n' \
+  https://canto.tungjung.nz/api/authoring/health
+curl -sk -u teacher:PASSWORD -o /tmp/authoring-lessons.json -w '%{http_code}\n' \
+  https://canto.tungjung.nz/api/authoring/lessons
+curl -sk -u teacher:PASSWORD -o /dev/null -w '%{http_code}\n' \
+  https://canto.tungjung.nz/api/authoring/units
+# Student must get 401 on the API and on the authoring page.
+curl -sk -u canto:PASSWORD -o /dev/null -w '%{http_code}\n' \
+  https://canto.tungjung.nz/api/authoring/health
+curl -sk -u teacher:PASSWORD -o /dev/null -w '%{http_code}\n' \
+  https://canto.tungjung.nz/author/
+curl -sk -u canto:PASSWORD -o /dev/null -w '%{http_code}\n' \
+  https://canto.tungjung.nz/author/
+python3 - <<'PY'
+import json
+h = json.load(open("/tmp/authoring-health.json"))
+assert h.get("ok") is True and h.get("service") == "glon-authoring", h
+l = json.load(open("/tmp/authoring-lessons.json"))
+assert isinstance(l.get("lessons"), list), l
+print("authoring API OK:", len(l["lessons"]), "lessons")
+PY
+```
+
+Expected: health/lessons/units **200** for the teacher and **401** for the
+student; `/author/` **200** for the teacher and **401** for the student.
+
+Prove that the accounts application does not intercept the authoring API and
+that the worker remains protected:
+
+```sh
+# Direct loopback to the accounts app: it must not own /api/authoring/*.
+curl -sk -o /dev/null -w '%{http_code}\n' \
+  https://127.0.0.1:8443/api/authoring/health       # expect 404
+
+# Direct loopback to the worker without Caddy's internal header: expect 403.
+curl -s -o /dev/null -w '%{http_code}\n' \
+  http://127.0.0.1:8444/api/authoring/lessons
+```
+
+`/api/authoring/*` is matched by Caddy before the generic Glon handler and is
+proxied directly to the unchanged `glon-authoring.service` on port 8444;
+`accounts.glon` only handles the account/session/progress routes. `/author/`
+is served as a static file by the Glon `--http-root`, not by an accounts route.
+Do not run lesson generation or publish during acceptance; that would change
+authoring data.
+
+4. Actual application:
    - log in with a pilot student account;
    - complete one real Cantonese lesson;
    - perform one daily review;
@@ -430,16 +567,20 @@ curl -sk -u teacher:PASSWORD \
    - open `/classroom/progress.html` with the teacher account and confirm the
      student's completion.
 
-4. Data:
+5. Data:
 
 ```sh
 cd "$APP"
 python3 tools/sync-content.py    # idempotent overlay; no content replacement
 sha256sum data/publishing/content/student/curriculum.json
 find data/publishing/content/audio -type f | wc -l
+find data/publishing/lessons -type f | wc -l
+sha256sum data/publishing/release.json data/authoring/usage.json
 ```
 
-Compare against the pre-deployment values recorded before the change.
+Compare against the pre-deployment values recorded before the change. The
+`sync-content.py` overlay reads `data/publishing` and writes `web/`; it does not
+replace curriculum, lessons, audio, bundles or authoring data.
 
 ---
 
@@ -447,10 +588,10 @@ Compare against the pre-deployment values recorded before the change.
 
 Rollback is for a failed deployment, not for normal content publishing.
 
-1. Stop the new backend:
+1. Stop the new backend and proxy:
 
 ```sh
-sudo systemctl stop glon-languages.service
+sudo systemctl stop glon-languages.service glon-languages-caddy.service
 ```
 
 2. Restore old runtime and service unit:
@@ -469,30 +610,49 @@ systemctl is-active glon-languages.service
 3. Restore old static files from `web.tar.gz` only if the web deployment must
    be undone. Do not restore over `data/` or `data/publishing` if teacher
    authoring changed after the deployment; restore only runtime/static files.
+   The archive restores the old files but does not delete files added by the
+   release, so remove the two integration-only files explicitly:
+
+   ```sh
+   tar -xzf "$BK/web.tar.gz" -C "$APP"
+   rm -f "$APP/web/student/cloud.js" "$APP/web/classroom/progress.html"
+   ```
+
    After restoring `web`, re-run the authoritative content overlay:
 
    ```sh
    python3 tools/sync-content.py
    ```
 
-4. Restore the previous deploy template and Caddyfile, then reload:
+4. Restore the previous deploy template and Caddyfile, validate, then restart
+   (the template sets `admin off`, so reload is not available):
 
 ```sh
 tar -xzf "$BK/deploy.tar.gz" -C "$APP"
 sudo cp -a "$BK/Caddyfile.system" /etc/caddy/Caddyfile
-sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
-sudo systemctl reload glon-languages-caddy.service
+sudo /home/graham/.local/bin/caddy validate \
+  --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo systemctl restart glon-languages-caddy.service
+systemctl is-active glon-languages-caddy.service
 ```
+
+If validation fails, stop and inspect the restored file; do not restart.
 
 5. Keep `$APP/private/accounts.db` and its backup. Do not delete student
    account data during rollback; it may be needed for retry or audit.
 
-6. Verify old site:
+6. Verify old site and authoring service:
 
 ```sh
 curl -sk -u canto:PASSWORD https://canto.tungjung.nz/student/ -o /dev/null -w '%{http_code}\n'
 curl -sk -u teacher:PASSWORD https://canto.tungjung.nz/author/ -o /dev/null -w '%{http_code}\n'
+curl -sk -u teacher:PASSWORD https://canto.tungjung.nz/api/authoring/health -o /dev/null -w '%{http_code}\n'
+curl -sk -u canto:PASSWORD https://canto.tungjung.nz/audio/canto-first-greeting-1.wav -o /dev/null -w '%{http_code}\n'
+systemctl is-active glon-languages.service glon-languages-caddy.service glon-authoring.service
 ```
+
+Expected: student and teacher pages **200**, authoring health **200** with the
+teacher account, audio **200**, and all three services active.
 
 If the rollback needs to remove Caddy entirely and return to SSH-tunnel-only
 access, use `deploy/rollback-caddy.sh`; that is a separate, more drastic
@@ -507,9 +667,51 @@ rollback and is not required for an application rollback.
 - `data/publishing/content/audio/`
 - `data/publishing/lessons/` and teacher drafts/revisions
 - `data/authoring/`
+- `glon-authoring.service` and `.env.authoring`
 - existing web lessons, audio, classroom and authoring assets
 - existing browser-local learner profiles and spaced-repetition state
 - existing account database, if one has already been created
 
 Backups are the recovery path. No production data is deleted or overwritten
 by the deployment procedure itself.
+
+---
+
+## 10. Verification performed for this procedure
+
+Date: 2026-12-07. All checks were run in `/var/tmp` staging on high ports
+`9445`/`9446`; production was not restarted, modified or deployed.
+
+- **Release package.** A release built with the commands above was
+  byte-identical to a fresh `install-staging.sh` tree before the build-version
+  bump (`diff -qr` printed nothing). After the bump, only HTML/JS files
+  differed; `curriculum.json`, bundles, audio and all other non-HTML/JS files
+  were identical. The release contains `web.live/student/cloud.js` and
+  `web.live/classroom/progress.html`.
+- **Content.** `student/curriculum.json` hash `0a6db3d8…c9b99`, lesson bundle
+  hash `581608d0…be22`, and 486 audio files were unchanged.
+- **Caddy.** `caddy reload` against the running staging instance failed with
+  `dial tcp [::1]:2019: connect: connection refused`, confirming `admin off`
+  makes reload invalid. `caddy validate` plus `systemctl`-equivalent restart
+  served the site correctly.
+- **Teacher isolation.** Student + `X-Glon-Teacher: 1`, anonymous + header, and
+  all tested path variants returned `401`; teacher credentials returned `200`.
+- **Browser, final bumped package.** UI login/first-profile migration, real
+  lesson completion, daily review rating, SQLite persistence, logout,
+  second-browser completion/position/SRS/history restore, teacher progress
+  page, and no page errors: all passed.
+- **Authoring.** Through Caddy as teacher: `/api/authoring/health`,
+  `/api/authoring/lessons`, and `/api/authoring/units` returned `200` with real
+  JSON; `/author/` returned `200`. As student: the API and page returned `401`.
+  Direct loopback to the accounts app returned `404` for
+  `/api/authoring/health`; direct loopback to the worker without
+  `X-Glon-Authoring` returned `403`.
+- **Rollback rehearsal.** Backups were created and listed; the old runtime and
+  web tree were restored; the restored web tree was identical to the current
+  published tree; the old Glon binary and `server.glon` hashes matched; the
+  previous Caddyfile validated and restarted. Old `/student/`,
+  `/author/`, curriculum, bundle, audio, and `/api/authoring/health` all
+  returned `200` with the correct account. The account database was retained.
+
+These results describe the staging rehearsal. Production verification in
+section 7 is still required after an approved deployment.
