@@ -6,6 +6,11 @@ Staging: **https://127.0.0.1:9446/student/** and
 **https://160.30.240.168:9446/student/** (basic auth `canto` / `test`)
 Production remains **`20261207-content04`** pending independent review.
 
+> Build content 06 later added the shared build activity, hid the Simplified
+> option and made this validator mandatory in the publication workflow. See
+> `GL-CARD-FINAL-CORRECTIONS-REPORT.md`; the recall/alignment results here
+> remain valid.
+
 This correction implements the two systematic causes found by
 `GL-CANTONESE-CONTENT-AUDIT-2026-12-07.md`. It makes three focused player
 edits, adds explicit sentence token alignments, and reruns the exhaustive

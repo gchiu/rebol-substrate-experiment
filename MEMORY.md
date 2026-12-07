@@ -683,6 +683,18 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   0 (4 info: 佢/喺 no source geometry/decomposition); production browser audit
   296/296 cards, 257/257 Jyutping, 110/110 full recall audio, 41/41 character
   drawings, 0 browser errors.  Production not published; staged for review.
+- `docs/design/GL-CARD-FINAL-CORRECTIONS-REPORT.md` — 2026-12-07, build
+  `20261207-content06` staging: shared build cards now show the English prompt,
+  use shuffled indexed word tiles with assembly/undo/clear, and reveal the
+  complete answer with authoritative audio; Simplified is hidden while its data
+  and conversion code remain.  The resource validator now runs automatically
+  inside `sync_content` and blocks publication on error.  Full staging check:
+  296/296 cards, 257/257 Jyutping, 110/110 recall audio, 13/13 build cards,
+  41/41 source drawings, 0 browser errors.  Production not published.
+- `docs/design/GL-CARD-SRS-AUDIT-2026-12-07.md` — 388 due reviews explained:
+  194 lesson-specific identities × reading/listening; 42 unique words and 26
+  expressions, with 58 synthetic expression identities and 94 duplicate word
+  copies.  All due immediately; scheduler unchanged.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and
   host integration), with its measurement tools in

@@ -1,0 +1,115 @@
+--- a/web/host.js
++++ b/web/host.js
+@@ -836,6 +836,90 @@
+   }
+ }
+ 
++function buildTileOrder(count, seedText) {
++  const order = Array.from({ length: count }, (_, i) => i);
++  let hash = 2166136261;
++  for (const ch of String(seedText || "")) hash = Math.imul(hash ^ ch.codePointAt(0), 16777619) >>> 0;
++  for (let i = count - 1; i > 0; i--) {
++    hash = (Math.imul(hash, 1664525) + 1013904223) >>> 0;
++    const j = hash % (i + 1);
++    [order[i], order[j]] = [order[j], order[i]];
++  }
++  if (count > 1 && order.every((v, i) => v === i)) order.reverse();
++  return order;
++}
++
++// Turn the authored word chips into a shuffled tile bank plus an assembly
++// area. Repeated surfaces stay distinct by source index. The authored lesson
++// data is untouched; the same generic activity serves every build card.
++function enhanceBuildCards() {
++  const card = document.querySelector("#glon-root .build-card");
++  if (!card || card.querySelector(".answer")) return;
++  const bank = card.querySelector(".chips");
++  if (!bank || bank.dataset.buildReady) return;
++  const sourceChips = [...bank.children].filter((el) => el.classList.contains("chip"));
++  if (!sourceChips.length) return;
++  bank.dataset.buildReady = "1";
++  const items = sourceChips.map((el, index) => ({
++    index,
++    surface: el.textContent.trim(),
++    html: el.innerHTML,
++  }));
++  const seed = (card.querySelector(".build-prompt")?.textContent || "") + "|" + items.map((x) => x.surface).join("|");
++  const order = buildTileOrder(items.length, seed);
++  bank.innerHTML = "";
++  bank.classList.add("build-bank");
++  bank.setAttribute("aria-label", "Word tiles");
++  const assembly = document.createElement("div");
++  assembly.className = "build-assembly";
++  assembly.setAttribute("data-build-assembly", "");
++  assembly.innerHTML = "<div class='build-hint'>Tap the tiles in order to build the sentence.</div>";
++  const tools = document.createElement("div");
++  tools.className = "build-tools";
++  const undo = document.createElement("button");
++  undo.type = "button"; undo.className = "btn small"; undo.textContent = "Undo";
++  const clear = document.createElement("button");
++  clear.type = "button"; clear.className = "btn small"; clear.textContent = "Clear";
++  tools.append(undo, clear);
++  bank.insertAdjacentElement("afterend", assembly);
++  assembly.insertAdjacentElement("afterend", tools);
++  const hint = assembly.querySelector(".build-hint");
++  const refresh = () => {
++    const placed = [...assembly.querySelectorAll(".build-tile")];
++    hint.hidden = placed.length > 0;
++  };
++  const makeTile = (item) => {
++    const tile = document.createElement("button");
++    tile.type = "button";
++    tile.className = "chip build-tile";
++    tile.dataset.buildIndex = String(item.index);
++    tile.dataset.buildSurface = item.surface;
++    const holder = document.createElement("span");
++    holder.innerHTML = item.html;
++    holder.querySelectorAll("[data-lex-id]").forEach((el) => el.removeAttribute("data-lex-id"));
++    holder.querySelectorAll("[data-seg-id]").forEach((el) => el.removeAttribute("data-seg-id"));
++    tile.innerHTML = holder.innerHTML;
++    tile.setAttribute("aria-label", "Build tile " + item.surface);
++    tile.addEventListener("click", (event) => {
++      event.preventDefault();
++      event.stopPropagation();
++      if (tile.parentElement === bank) assembly.appendChild(tile);
++      else bank.appendChild(tile);
++      refresh();
++    });
++    return tile;
++  };
++  order.forEach((index) => bank.appendChild(makeTile(items[index])));
++  undo.addEventListener("click", () => {
++    const placed = [...assembly.querySelectorAll(".build-tile")];
++    if (placed.length) { const last = placed[placed.length - 1]; bank.appendChild(last); refresh(); }
++  });
++  clear.addEventListener("click", () => {
++    [...assembly.querySelectorAll(".build-tile")].forEach((tile) => bank.appendChild(tile));
++    refresh();
++  });
++}
++
+ function postRender() {
+   // A popover must never outlive the render it describes (e.g. keyboard
+   // navigation to another phrase), otherwise it shows stale lexical data.
+@@ -846,6 +930,7 @@
+   colouriseTarget();
+   ensureCardJyutping();
+   ensureAnswerAudio();
++  enhanceBuildCards();
+   // Add a compact replay control beside the engine's audio controls.
+   const audioRow = document.querySelector("#glon-root .audio");
+   if (audioRow && !audioRow.querySelector("[data-audio-replay]")) {
+@@ -1312,7 +1397,12 @@
+     colouriseTarget();
+   };
+   loadMap().then(() => {
+-    const saved = localStorage.getItem("glon-script") || "traditional";
++    // Cantonese currently teaches Traditional only. Simplified conversion and
++    // its data remain available, but the option is hidden until explicitly
++    // re-enabled for a course.
++    const simplifiedAvailable = !!(scriptSel && [...scriptSel.options].some((o) => o.value === "simplified"));
++    let saved = localStorage.getItem("glon-script") || "traditional";
++    if (!simplifiedAvailable && saved === "simplified") saved = "traditional";
+     if (scriptSel) scriptSel.value = saved;
+     currentScript = saved;
+     if (scriptSel) scriptSel.addEventListener("change", () => applyScript(scriptSel.value));

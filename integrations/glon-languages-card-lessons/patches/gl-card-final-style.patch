@@ -1,0 +1,54 @@
+--- a/web/style.css
++++ b/web/style.css
+@@ -380,3 +380,51 @@
+ .char-disclaimer{font-size:.66rem;color:var(--muted);font-style:italic;line-height:1.4;margin-top:.15rem}
+ .char-loading{padding:1rem;text-align:center;color:var(--muted)}
+ @media(max-width:38rem){.char-main{flex-direction:column}.char-visual{width:min(220px,100%);flex:auto}.char-anim{width:100%;max-width:220px;margin:0 auto}}
++
++/* GL-CARD-BUILD — shared word-tile assembly activity. */
++.build-card .build-prompt {
++  font-size: 1.15rem;
++  font-weight: 600;
++  margin: 0.35rem 0 0.9rem;
++}
++.build-card .build-bank,
++.build-card .build-assembly {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 0.75rem;
++}
++.build-card .build-bank { margin: 0.5rem 0 0.9rem; }
++.build-card .build-assembly {
++  min-height: 4.6rem;
++  padding: 0.7rem;
++  border: 2px dashed var(--line, #cbd5e1);
++  border-radius: 14px;
++  background: var(--surface, #f8fafc);
++}
++.build-card .build-hint {
++  color: var(--muted, #64748b);
++  font-size: 0.95rem;
++  padding: 0.35rem;
++}
++.build-card .build-tile {
++  font-size: 1.75rem;
++  line-height: 1.15;
++  min-width: 3.2rem;
++  min-height: 3.2rem;
++  padding: 0.45rem 0.8rem;
++  border: 2px solid var(--line, #cbd5e1);
++  border-radius: 12px;
++  background: var(--surface, #fff);
++  color: inherit;
++  cursor: pointer;
++  box-shadow: 0 2px 0 rgba(15, 23, 42, 0.12);
++}
++.build-card .build-tile:hover { border-color: var(--accent, #2563eb); }
++.build-card .build-tile:active { transform: translateY(1px); box-shadow: none; }
++.build-card .build-assembly .build-tile {
++  border-color: var(--accent, #2563eb);
++  background: var(--accent-soft, #eff6ff);
++}
++.build-card .build-tools { display: flex; gap: 0.5rem; margin: 0.55rem 0 0.2rem; }
++.build-card .build-tools .btn { margin: 0; }

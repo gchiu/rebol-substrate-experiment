@@ -1,0 +1,61 @@
+{
+  "note": "GL-CARD-FINAL-CORRECTIONS staging changes for build 20261207-content06.",
+  "build": "20261207-content06",
+  "build_cards": {
+    "source": "web/bundles/cards/card-engine.glon and web/host.js",
+    "behaviour": [
+      "The English production prompt is rendered before reveal.",
+      "Authored Chinese chunks become large, separated, tappable tiles in a deterministic shuffled order.",
+      "Tiles use their authored source index, so repeated surfaces remain distinct.",
+      "Tiles can be placed, removed individually, undone, or cleared.",
+      "The revealed answer shows the complete sentence, Jyutping and the card's authoritative complete-sentence audio.",
+      "No lesson file was changed; all 13 existing build cards use the shared activity."
+    ]
+  },
+  "simplified_script": {
+    "behaviour": "The Simplified option is hidden for the Cantonese course; Traditional is enforced as the course standard.",
+    "preserved": [
+      "web/script-map.json remains present",
+      "host.js conversion functions and SCRIPT_MAP remain present",
+      "lexicon simplified forms and character forms remain intact"
+    ],
+    "re_enable": "Restore the option in web/preview.html; the host gate then permits Simplified again."
+  },
+  "publication_gate": {
+    "file": "tools/authoring/publishing.py",
+    "behaviour": "sync_content() runs tools/validate-content.py after every overlay; a non-zero result raises and blocks publication.",
+    "install": [
+      "copy tools/validate-content.py beside application tools",
+      "copy tools/makemeahanzi-graphics.txt beside application tools",
+      "apply patches/gl-card-publish-validation.patch"
+    ],
+    "optional_http_environment": [
+      "GLON_CONTENT_BASE_URL",
+      "GLON_CONTENT_AUTH",
+      "GLON_CONTENT_INSECURE"
+    ]
+  },
+  "srs_audit_report": "docs/design/GL-CARD-SRS-AUDIT-2026-12-07.md",
+  "srs_summary": {
+    "due_cards": 388,
+    "lesson_lexical_identities": 194,
+    "modalities": {
+      "reading": 194,
+      "listening": 194,
+      "recall": 0,
+      "character": 0
+    },
+    "unique_lexical_words": 42,
+    "unique_complete_expressions": 26,
+    "scheduler_changed": false
+  },
+  "verification": {
+    "validator": "exit 0; 4 informational findings (佢/喺 source limits)",
+    "build_cards": "13/13: English prompt, shuffled tiles, assembly, undo/clear, answer, Jyutping and complete audio passed",
+    "simplified": "only Traditional option rendered; saved Simplified falls back to Traditional; script map still served",
+    "production_publication": "not published; staging build 20261207-content06",
+    "repeated_words": "unit-exercised with two 我 tiles: distinct source indices and separate placement",
+    "publication_gate": "tools/sync-content.py ran validate-content.py and exited 0 for content06 (0 errors; 4 source-limit infos)",
+    "srs": "388 = 194 identities x reading+listening; report completed"
+  }
+}

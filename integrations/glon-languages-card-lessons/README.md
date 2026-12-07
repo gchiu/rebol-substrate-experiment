@@ -40,6 +40,11 @@ patches/fix3-style.css.patch          desktop settings width/min-width fix
 patches/fix3-build.patch              build/service-worker bump to presentation3
 patches/gl-card-resource-host.patch   sentence token replacement + exact recall audio fallback
 patches/gl-card-resource-card-engine.patch  render the card's own recall answer audio
+patches/gl-card-final-host.patch             tile assembly + Traditional-only script fallback
+patches/gl-card-final-card-engine.patch      build prompt and complete-answer audio
+patches/gl-card-final-preview.patch          hide the Simplified script option
+patches/gl-card-final-style.patch             build-tile/assembly styles
+patches/gl-card-publish-validation.patch     run the resource gate from sync_content
 tools/subset-canto-font.py    reproducible CantoFont repair/subset builder
 tools/canto-font-chars.txt    characters covered by the current CantoFont subset
 tools/validate-content.py     deterministic per-card resource publication gate
@@ -49,6 +54,7 @@ data/content02-corrections.json  content-02 character/lexicon/audio corrections
 data/content03-corrections.json  content-03 lexical/audio corrections
 data/content04-corrections.json  content-04 lexical/character/audio corrections
 data/content05-corrections.json  card resource correction and sentence alignments
+data/content06-corrections.json  build activity, script visibility and publish gate
 characters/data/              character-exploration data for the 43 active characters
 characters/README.md          provenance and the 佢/喺 stroke-data exception
 characters/makemeahanzi-graphics.txt  characters with Make Me a Hanzi stroke geometry
@@ -123,6 +129,19 @@ Apply to the staging application tree (not production):
    ```sh
    patch -p1 < integrations/glon-languages-card-lessons/patches/gl-card-resource-host.patch
    patch -p1 < integrations/glon-languages-card-lessons/patches/gl-card-resource-card-engine.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-card-final-host.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-card-final-card-engine.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-card-final-preview.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-card-final-style.patch
+   ```
+
+   Install the mandatory content gate beside the application tools and apply
+   its publication hook:
+
+   ```sh
+   cp integrations/glon-languages-card-lessons/tools/validate-content.py tools/validate-content.py
+   cp integrations/glon-languages-card-lessons/characters/makemeahanzi-graphics.txt tools/makemeahanzi-graphics.txt
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-card-publish-validation.patch
    ```
 
 3. Build the CantoFont webfont. The supplied 34 MB CantoMem TTF carries hinting
@@ -303,6 +322,14 @@ limits such as 佢/喺 having no Make Me a Hanzi stroke geometry. Use
 `--insecure` only for a self-signed staging host; never for production.
 The JSON output contains the per-card ledger and every finding, so a report is
 exhaustive rather than a sample.
+
+The gate is not only documentation. After installation (step 2),
+`tools/authoring/publishing.py` runs it automatically at the end of every
+content overlay (`sync_content`), so a new lesson cannot be published with
+unresolved resources. Set `GLON_CONTENT_BASE_URL`, `GLON_CONTENT_AUTH` and
+optionally `GLON_CONTENT_INSECURE` to include HTTP checks; local
+lexical/audio/character checks always run. A missing validator is itself a
+publication error.
 
 ---
 

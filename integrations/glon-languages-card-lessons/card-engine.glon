@@ -145,6 +145,11 @@ card-explain: func [card] [
 card-build: func [card] [
   emit-text "<div class='card progressive build-card'>"
   emit-text "<div class='teacher'>Build the sentence.</div>"
+  either revealed [ none ] [
+    emit-text "<div class='prompt-en build-prompt'>"
+    emit-text card-field card "english"
+    emit-text "</div>"
+  ]
   emit-text "<div class='prompt-en'>Use these words:</div>"
   emit-text "<div class='chips'>"
   card-tokens card
@@ -153,6 +158,7 @@ card-build: func [card] [
     emit-text "<div class='answer'>"
     card-target card
     card-english card
+    card-audio card
     emit-text "</div>"
   ] [ none ]
   e-quiz-buttons "I said it" "Show the sentence"

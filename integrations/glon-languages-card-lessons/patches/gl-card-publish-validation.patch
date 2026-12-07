@@ -1,0 +1,56 @@
+--- a/tools/authoring/publishing.py
++++ b/tools/authoring/publishing.py
+@@ -10,6 +10,8 @@
+ import os
+ import re
+ import shutil
++import subprocess
++import sys
+ import time
+ from pathlib import Path
+ 
+@@ -77,6 +79,36 @@
+             shutil.copy2(src, CONTENT / "audio/manifest.json")
+ 
+ 
++
++def run_content_validator(root: Path) -> None:
++    """Run the mandatory card-resource gate after the content overlay.
++
++    The validator is installed beside the application tools (see the card
++    integration README). A missing validator is a publication error, not a
++    reason to skip validation. Optional environment variables enable the HTTP
++    half of the gate for staging/production.
++    """
++    validator = Path(os.environ.get("GLON_CONTENT_VALIDATOR", root / "tools" / "validate-content.py"))
++    if not validator.exists():
++        raise RuntimeError(f"content validator missing: {validator}")
++    index = Path(os.environ.get("GLON_CONTENT_SOURCE_INDEX", root / "tools" / "makemeahanzi-graphics.txt"))
++    cmd = [sys.executable, str(validator), "--content", str(root / "web")]
++    if index.exists():
++        cmd.extend(["--source-index", str(index)])
++    graphics = os.environ.get("GLON_CONTENT_SOURCE_GRAPHICS", "")
++    if graphics:
++        cmd.extend(["--source-graphics", graphics])
++    base_url = os.environ.get("GLON_CONTENT_BASE_URL", "")
++    if base_url:
++        cmd.extend(["--base-url", base_url])
++        auth = os.environ.get("GLON_CONTENT_AUTH", "")
++        if auth:
++            cmd.extend(["--auth", auth])
++        if os.environ.get("GLON_CONTENT_INSECURE", "") in ("1", "true", "yes"):
++            cmd.append("--insecure")
++    subprocess.run(cmd, check=True)
++
++
+ def sync_content(root: Path) -> None:
+     """Overlay authoritative mutable content after an immutable web deploy."""
+     _seed_content(root)
+@@ -99,6 +131,7 @@
+             tmp = dst.with_suffix(dst.suffix + ".tmp")
+             shutil.copy2(src_file, tmp)
+             os.replace(tmp, dst)
++    run_content_validator(root)
+     # Explicit deployment/release provenance + synchronisation status.
+     status = {"status": "synced", "syncedAt": _now()}
+     try:

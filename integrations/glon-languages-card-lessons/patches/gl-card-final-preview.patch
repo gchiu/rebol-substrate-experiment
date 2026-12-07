@@ -1,0 +1,10 @@
+--- a/web/preview.html
++++ b/web/preview.html
+@@ -39,7 +39,6 @@
+     <label>Script
+       <select id="script">
+         <option value="traditional">Traditional</option>
+-        <option value="simplified">Simplified</option>
+       </select>
+     </label>
+     <label><span>Auto-play audio</span><input type="checkbox" id="autoplay-toggle"></label>
