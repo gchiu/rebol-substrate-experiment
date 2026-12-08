@@ -281,6 +281,66 @@
           "sourceSession": 6
         }
       ]
+    },
+    {
+      "id": "unit-fsi-original-26",
+      "mainUnitId": "main-2",
+      "number": 2,
+      "title": "FSI 26 — Hiring a cook",
+      "status": "preview",
+      "level": "upper-intermediate",
+      "entryPoint": true,
+      "intendedEntryFrom": "Mango Cantonese completion",
+      "prerequisites": [],
+      "requiresCompletion": false,
+      "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+      "sourceLessonNumber": 26,
+      "sourcePages": "239-261",
+      "description": "Six-session adaptation of FSI Cantonese Basic Course, Volume 2, Lesson 26. The source conversation concerns a woman applying for employment as a cook in the Wong household.",
+      "lessons": [
+        {
+          "id": "fsi-original-26-day-01",
+          "title": "The telephone and the interview",
+          "bundle": "fsi-original-26-day-01",
+          "label": "Session 1",
+          "sourceSession": 1
+        },
+        {
+          "id": "fsi-original-26-day-02",
+          "title": "Actions in progress and completed",
+          "bundle": "fsi-original-26-day-02",
+          "label": "Session 2",
+          "sourceSession": 2
+        },
+        {
+          "id": "fsi-original-26-day-03",
+          "title": "Such work, such pay",
+          "bundle": "fsi-original-26-day-03",
+          "label": "Session 3",
+          "sourceSession": 3
+        },
+        {
+          "id": "fsi-original-26-day-04",
+          "title": "Breakdowns and waiting",
+          "bundle": "fsi-original-26-day-04",
+          "label": "Session 4",
+          "sourceSession": 4
+        },
+        {
+          "id": "fsi-original-26-day-05",
+          "title": "Listening and saying it",
+          "bundle": "fsi-original-26-day-05",
+          "label": "Session 5",
+          "sourceSession": 5
+        },
+        {
+          "id": "fsi-original-26-day-06",
+          "title": "The hiring conversation",
+          "bundle": "fsi-original-26-day-06",
+          "label": "Session 6",
+          "sourceSession": 6
+        }
+      ]
     }
   ]
 }

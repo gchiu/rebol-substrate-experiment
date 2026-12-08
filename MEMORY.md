@@ -757,6 +757,16 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   preview at `https://160.30.240.168:9466/student/` (`canto`/`test`) with
   build `20261208-fsi25-source`.  Production and accounts staging 9456
   untouched.
+- `docs/design/GL-CANTONESE-INTERMEDIATE-03.md` — 2026-12-08, FSI Lesson 26
+  chapter **FSI 26 — Hiring a cook** (base `5d54fc7`, tag
+  `gl-cantonese-intermediate-03`): six sessions, 253 cards across the Wong
+  household cook interview, 緊/完/未, gam/ji ngoih/VO-ge, responsibility and
+  waiting drills, Say it in Cantonese and integrated role-play.  102 new
+  lexicon entries, 169 new audio clips, 279 active characters and a
+  488,288-byte CantoFont.  Validator 37 lessons / 1,146 cards / 0 errors /
+  26 informational findings; preview at `https://160.30.240.168:9466/student/`
+  (`canto`/`test`) with build `20261208-fsi26-source`.  Production and
+  accounts staging 9456 untouched.
 - `docs/design/GL-CARD-SRS-AUDIT-2026-12-07.md` — 388 due reviews explained:
   194 lesson-specific identities × reading/listening; 42 unique words and 26
   expressions, with 58 synthetic expression identities and 94 duplicate word
