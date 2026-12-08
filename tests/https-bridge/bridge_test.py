@@ -272,7 +272,8 @@ def main():
         bad_seen = []
         def attacker():
             k = 0
-            while not stop.is_set():
+            # at least two of each kind, however fast the valid clients finish
+            while k < 8 or not stop.is_set():
                 path, body = [("/putb", b"x" * 9000), ("/put-int", None),
                               ("/shab", b"y" * 2000), ("/bad-ctype", None)][k % 4]
                 bad_seen.append((path, req("POST" if body else "GET", path, body=body)[0])); k += 1
