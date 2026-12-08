@@ -4,7 +4,7 @@ This directory preserves the upper-intermediate adaptation of the original FSI
 Cantonese Basic Course, Volume 2, Lesson 25.
 
 ```text
-FSI source lesson      Volume 2, Lesson 25
+FSI source lesson      Volume 2, Lesson 25, printed pages 219-238
 Chapter title          FSI 25 — Complex conversational patterns
 Main unit              Upper-Intermediate Cantonese (main-2)
 Glon curriculum unit   unit-fsi-original-25
@@ -25,9 +25,11 @@ All six sessions are prepared. Session 1 is preserved unchanged.
 
 ```text
 Session 1  Although... still...
-Session 2  Correcting misunderstandings
-Session 3  Mistaken assumptions
-Session 4  Otherwise and giving advice
-Session 5  Whenever, wherever and whatever
-Session 6  Integrated conversation
+Session 2  Mistaken assumptions
+Session 3  Describing sensations and food
+Session 4  Giving advice
+Session 5  Indefinite question words
+Session 6  Integrated oral practice
 ```
+
+The lesson dialogue is a source-based adaptation of the FSI teaching situation, not a verbatim transcription. Expansion, substitution, transformation, response and open-ended oral exercises are newly authored supplementary practice.

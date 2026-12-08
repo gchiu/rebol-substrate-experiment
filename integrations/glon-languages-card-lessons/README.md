@@ -90,7 +90,7 @@ data/fsi16-01-corrections.json  FSI original Lesson 16, Session 1 record
 data/fsi25-01-corrections.json  FSI original Lesson 25 Session 1 record
 data/fsi25-06-corrections.json  FSI original Lesson 25 Sessions 2-6 record
 data/srs-corrections.json       SRS identity, review, cloud and integrated staging record
-characters/data/              character-exploration data for the 207 active characters
+characters/data/              character-exploration data for the 191 active characters
 characters/README.md          provenance and the 佢/喺/啲 stroke-data exceptions
 characters/makemeahanzi-graphics.txt  characters with Make Me a Hanzi stroke geometry
 curriculum/clean-curriculum.json full clean student curriculum

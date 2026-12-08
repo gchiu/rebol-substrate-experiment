@@ -1,190 +1,94 @@
 {
-  "note": "GL-CANTONESE-INTERMEDIATE-02 extends the FSI 25 upper-intermediate chapter from one session to six. Session 1 is unchanged. Modern FSI-inspired adaptation, not a verbatim textbook transcription.",
+  "note": "GL-CANTONESE-INTERMEDIATE-02 source-based revision. Supersedes the earlier proposed Sessions 2-6 outline and follows the verified objectives of FSI Cantonese Basic Course, Volume 2 (1970), Lesson 25, printed pages 219-238. Modern adaptation, not a verbatim transcription.",
   "base_commit": "5a43da6",
   "base_tag": "gl-cantonese-intermediate-01",
-  "build": "20261208-fsi25-06",
+  "build": "20261208-fsi25-source",
   "tag": "gl-cantonese-intermediate-02",
   "chapter": {
     "id": "unit-fsi-original-25",
     "mainUnitId": "main-2",
     "title": "FSI 25 — Complex conversational patterns",
-    "sourceCourse": "FSI Cantonese Basic Course, Volume 2",
+    "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
     "sourceLessonNumber": 25,
-    "level": "upper-intermediate",
+    "sourcePages": "219-238",
     "sessions": [
-      {
-        "label": "Session 1",
-        "id": "fsi-original-25-day-01",
-        "title": "Although... still...",
-        "cards": 40,
-        "status": "preserved unchanged"
-      },
-      {
-        "label": "Session 2",
-        "id": "fsi-original-25-day-02",
-        "title": "Correcting misunderstandings",
-        "cards": 38
-      },
-      {
-        "label": "Session 3",
-        "id": "fsi-original-25-day-03",
-        "title": "Mistaken assumptions",
-        "cards": 38
-      },
-      {
-        "label": "Session 4",
-        "id": "fsi-original-25-day-04",
-        "title": "Otherwise and giving advice",
-        "cards": 38
-      },
-      {
-        "label": "Session 5",
-        "id": "fsi-original-25-day-05",
-        "title": "Whenever, wherever and whatever",
-        "cards": 39
-      },
-      {
-        "label": "Session 6",
-        "id": "fsi-original-25-day-06",
-        "title": "Integrated conversation",
-        "cards": 40
-      }
+      {"label": "Session 1", "id": "fsi-original-25-day-01", "title": "Although... still...", "cards": 40, "status": "preserved unchanged"},
+      {"label": "Session 2", "id": "fsi-original-25-day-02", "title": "Mistaken assumptions", "cards": 36},
+      {"label": "Session 3", "id": "fsi-original-25-day-03", "title": "Describing sensations and food", "cards": 40},
+      {"label": "Session 4", "id": "fsi-original-25-day-04", "title": "Giving advice", "cards": 38},
+      {"label": "Session 5", "id": "fsi-original-25-day-05", "title": "Indefinite question words", "cards": 38},
+      {"label": "Session 6", "id": "fsi-original-25-day-06", "title": "Integrated oral practice", "cards": 40}
     ]
+  },
+  "source_objectives": {
+    "session_2": ["以為 mistaken belief and uncertain impression", "mother-and-son bedtime conversation", "仲以為", "添", "呀"],
+    "session_3": ["adjective reduplication with 哋 and contextual tone changes", "餓餓哋 凍凍哋 辣辣哋 重重哋", "hunger, sleepiness, refrigerator, spoiled fruit, discarding, crispness, sweetness", "又…又…"],
+    "session_4": ["好 + verb phrase + 啦", "contrast with 唔好", "精神 as energy and feeling well", "如果唔係 and shortened 唔係 otherwise", "囉 with caution", "coffee-and-sleep contrast"],
+    "session_5": ["question word + 都 + predicate", "question word repeated across two clauses with 就", "negative verb + non-interrogative question word", "幾時都得; 你鍾意咩嘢，就買咩嘢啦; 你幾點起身，就幾點叫我啦; 我冇去邊度"],
+    "session_6": ["consolidate mother-and-son conversation", "expansion, substitution, transformation and response drills", "unfamiliar examples", "open-ended oral tasks"]
+  },
+  "source_vs_supplementary": {
+    "source_based": ["以為/仲以為/添/呀 and bedtime situation", "adjective reduplication 哋 and food/sensation vocabulary", "又…又…", "好…啦, 唔好, 精神, 如果唔係/唔係, 囉, coffee-and-sleep contrast", "three indefinite question-word patterns and source examples"],
+    "newly_authored_supplementary": ["exact wording of the adapted mother-and-son dialogue", "additional substitution, transformation, expansion and response drills", "supplementary examples 邊度都得, 咩都得, 我冇買咩嘢, 我以為間舖頭已經閂門，原來仲開住", "open-ended oral tasks"],
+    "note": "The printed FSI dialogue was not reproduced verbatim; the adaptation preserves its teaching situation, vocabulary and structures."
   },
   "curriculum": {
     "lessons": 31,
-    "cards": 894,
-    "fsi25_cards": 233,
-    "new_sessions_cards": 193,
+    "cards": 893,
+    "fsi25_cards": 232,
+    "new_sessions_cards": 192,
     "beginner_lessons_preserved": 25
   },
   "pedagogy": {
-    "focus": "spoken comprehension, oral recall, grammatical substitution and increasingly complex sentences",
+    "focus": "listening and speaking; spoken comprehension, oral recall, substitution and complex sentences",
     "reading": "optional; no character-recognition or written build cards in Sessions 2-6",
-    "card_types": [
-      "explain",
-      "introduce",
-      "listen",
-      "recall"
-    ],
-    "session_6_dialogue": "original eight-turn arrangement dialogue, introduced turn by turn, then reconstructed through listening and recall"
+    "card_types": ["explain", "introduce", "listen", "recall"]
   },
   "lexicon": {
-    "new_entries": 93,
-    "all_new_entries_have_audio": true,
-    "alignment_policy": "explicit lexical tokens plus punctuation; no player-inferred readings",
-    "new_alignment_counts": {
-      "fsi-original-25-day-02": 34,
-      "fsi-original-25-day-03": 34,
-      "fsi-original-25-day-04": 34,
-      "fsi-original-25-day-05": 34,
-      "fsi-original-25-day-06": 34
-    }
+    "new_entries": 61,
+    "alignment_counts": {"fsi-original-25-day-02": 29, "fsi-original-25-day-03": 35, "fsi-original-25-day-04": 29, "fsi-original-25-day-05": 29, "fsi-original-25-day-06": 36},
+    "all_new_entries_have_audio": true
   },
   "audio": {
-    "new_word_clips": 92,
-    "new_sentence_clips": 48,
+    "new_word_clips": 61,
+    "new_sentence_clips": 44,
     "session_1_sentence_clips_preserved": 13,
-    "total_audio_resources_used": 246,
-    "coverage": "every introduce/listen/recall target in Sessions 2-6 has audio; all recall cards have complete answer audio",
-    "reused_word_clips": 1,
-    "note": "93 new vocabulary entries; 92 new word clips plus one reused existing clip (w:留)."
+    "total_audio_resources_used": 234,
+    "coverage": "every introduce/listen/recall target in Sessions 2-6 has audio; all recall cards have complete answer audio"
   },
   "characters": {
-    "active_characters": 207,
-    "new_character_files": 41,
-    "metadata_only_exceptions": [
-      "㗎",
-      "佢",
-      "冇",
-      "咁",
-      "咗",
-      "哋",
-      "啲",
-      "喺",
-      "嚟",
-      "攰"
-    ],
-    "font": {
-      "chars": 702,
-      "glyphs": 708,
-      "bytes": 428036,
-      "sha256": "5ea5cf94dd93a62f79c513a3d56833a06e018cad5fd2ffd8c2a10fc9ad7f3503"
-    }
+    "active_characters": 191,
+    "metadata_only_exceptions": ["㗎", "佢", "冇", "咁", "咗", "哋", "啲", "喺", "嚟", "攰"],
+    "font": {"chars": 724, "glyphs": 730, "bytes": 444372, "sha256": "58c93b2fa8d4b2a723c40b13f901a5b589f6c4194b588ac4218c62b9c6cf2061"}
   },
   "validation": {
-    "command": "python3 tools/validate-content.py --content web --source-index tools/makemeahanzi-graphics.txt --base-url http://127.0.0.1:9950",
+    "command": "python3 tools/validate-content.py --content web --source-index tools/makemeahanzi-graphics.txt --base-url http://127.0.0.1:9951",
     "lessons": 31,
-    "cards": 894,
-    "audio_resources": 246,
-    "characters": 207,
+    "cards": 893,
+    "audio_resources": 234,
+    "characters": 191,
     "errors": 0,
     "informational_findings": 20,
-    "informational_detail": [
-      "10 character_decomposition_missing",
-      "10 character_source_geometry_absent"
-    ],
+    "informational_detail": ["10 character_decomposition_missing", "10 character_source_geometry_absent"],
     "http_check": "temporary loopback static server; all lesson, audio, character, font, JavaScript and manifest URLs resolved",
     "session_audit": [
-      {
-        "session": 1,
-        "cards": 40,
-        "target_bearing": 34,
-        "with_jyutping": 34,
-        "recall": 7,
-        "recall_audio": 7
-      },
-      {
-        "session": 2,
-        "cards": 38,
-        "target_bearing": 34,
-        "with_jyutping": 34,
-        "recall": 11,
-        "recall_audio": 11
-      },
-      {
-        "session": 3,
-        "cards": 38,
-        "target_bearing": 34,
-        "with_jyutping": 34,
-        "recall": 10,
-        "recall_audio": 10
-      },
-      {
-        "session": 4,
-        "cards": 38,
-        "target_bearing": 34,
-        "with_jyutping": 34,
-        "recall": 10,
-        "recall_audio": 10
-      },
-      {
-        "session": 5,
-        "cards": 39,
-        "target_bearing": 34,
-        "with_jyutping": 34,
-        "recall": 10,
-        "recall_audio": 10
-      },
-      {
-        "session": 6,
-        "cards": 40,
-        "target_bearing": 34,
-        "with_jyutping": 34,
-        "recall": 12,
-        "recall_audio": 12
-      }
+      {"session": 1, "cards": 40, "target_bearing": 34, "with_jyutping": 34, "recall": 7, "recall_audio": 7},
+      {"session": 2, "cards": 36, "target_bearing": 29, "with_jyutping": 29, "recall": 10, "recall_audio": 10},
+      {"session": 3, "cards": 40, "target_bearing": 35, "with_jyutping": 35, "recall": 11, "recall_audio": 11},
+      {"session": 4, "cards": 38, "target_bearing": 29, "with_jyutping": 29, "recall": 10, "recall_audio": 10},
+      {"session": 5, "cards": 38, "target_bearing": 29, "with_jyutping": 29, "recall": 10, "recall_audio": 10},
+      {"session": 6, "cards": 40, "target_bearing": 36, "with_jyutping": 36, "recall": 12, "recall_audio": 12}
     ]
   },
   "preview": {
     "url": "https://160.30.240.168:9466/student/",
     "auth": "canto / test",
     "service": "glon-fsi-preview.service",
-    "root": "/var/tmp/glon-fsi-fsi25-06-preview-web",
-    "build": "20261208-fsi25-06",
+    "root": "/var/tmp/glon-fsi-fsi25-source-preview-web",
+    "build": "20261208-fsi25-source",
     "defaultMainUnitId": "main-2",
     "defaultUnitId": "unit-fsi-original-25",
-    "session_6_verified": "goals screen and Slide 1 of 40 loaded with 0 page errors",
+    "verified": "all six sessions opened at Slide 1 with 0 page errors",
     "note": "Preview only. Production and accounts staging on 9456 were not changed."
   },
   "production": "No production deployment.",
