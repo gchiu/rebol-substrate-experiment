@@ -1,5 +1,5 @@
---- base01orig/web/host.js	2026-12-08 23:03:48.119668477 +0000
-+++ finaltree/web/host.js	2026-12-08 23:03:48.119668477 +0000
+--- base01orig/web/host.js	2026-12-08 23:05:20.384557006 +0000
++++ finaltree/web/host.js	2026-12-08 23:05:20.388557044 +0000
 @@ -200,6 +200,7 @@
    return (items || []).map((x) => "<li>" + escHtml(x) + "</li>").join("");
  }
@@ -234,8 +234,8 @@
    updateNarrationBar();
    // A reveal is a one-shot request.  It is deliberately independent of the
    // general slide autoplay preference and can never leak into a later render.
---- base01orig/web/student/app.js	2026-12-08 23:03:48.119668477 +0000
-+++ finaltree/web/student/app.js	2026-12-08 23:03:48.123668516 +0000
+--- base01orig/web/student/app.js	2026-12-08 23:05:20.384557006 +0000
++++ finaltree/web/student/app.js	2026-12-08 23:05:20.392557083 +0000
 @@ -302,7 +302,8 @@
      } else if ((m = line.match(/^explain\s+"((?:[^"\\]|\\.)*)"\s*$/))) {
        const text = unesc(m[1]);
@@ -254,8 +254,8 @@
      lessonLabel: les.label, lessonTitle: title, objective,
      grammarGoals: grammar,
      conversationalGoals,
---- base01orig/web/preview.html	2026-12-08 23:03:48.119668477 +0000
-+++ finaltree/web/preview.html	2026-12-08 23:03:48.123668516 +0000
+--- base01orig/web/preview.html	2026-12-08 23:05:20.384557006 +0000
++++ finaltree/web/preview.html	2026-12-08 23:05:20.392557083 +0000
 @@ -4,7 +4,7 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -277,8 +277,8 @@
 +<script src="register-sw.js?v=20261208-narration-pilot-04"></script>
  </body>
  </html>
---- base01orig/web/style.css	2026-12-08 23:03:48.119668477 +0000
-+++ finaltree/web/style.css	2026-12-08 23:03:48.123668516 +0000
+--- base01orig/web/style.css	2026-12-08 23:05:20.384557006 +0000
++++ finaltree/web/style.css	2026-12-08 23:05:20.392557083 +0000
 @@ -5,7 +5,7 @@
  
  @font-face {
