@@ -66,8 +66,8 @@
 +      const f = new FormData(form);
 +      const h = await fetch("/api/teacher/hash", { method: "POST", body: new URLSearchParams({ password: f.get("password") }) });
 +      const hd = await h.json(); if (!h.ok) throw new Error(hd.error || ("hash HTTP " + h.status));
-+      const q = new URLSearchParams({ salt: hd.salt, hash: hd.hash });
-+      const r = await fetch("/api/teacher/students?" + q, { method: "POST", body: new URLSearchParams({ username: f.get("username"), display_name: f.get("display_name") }) });
++      const q = new URLSearchParams({ username: f.get("username"), display_name: f.get("display_name") });
++      const r = await fetch("/api/teacher/students?" + q, { method: "POST", body: new URLSearchParams({ salt: hd.salt, hash: hd.hash }) });
 +      const rd = await r.json(); if (!r.ok) throw new Error(rd.error || ("create HTTP " + r.status));
 +      status.textContent = "Created #" + rd.id;
 +      form.reset();

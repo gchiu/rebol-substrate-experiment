@@ -695,7 +695,7 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   194 lesson-specific identities × reading/listening; 42 unique words and 26
   expressions, with 58 synthetic expression identities and 94 duplicate word
   copies.  All due immediately; scheduler unchanged.
-- `docs/design/GL-SRS-CORRECTION-REPORT.md` — 2026-12-08, build `20261208-srs4`
+- `docs/design/GL-SRS-CORRECTION-REPORT.md` — 2026-12-08, build `20261208-srs5`
   integrated staging (9456): course-scoped SRS identities (42 words ×3
   modalities +25 expressions ×3 =201 due), versioned migration merging
   duplicate lesson states without summing mastery, 30-card/5-minute review cap,
@@ -704,11 +704,19 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   teacher progress/backup, classroom/progress and a bridge-safe two-step
   teacher creator; the legacy one-call route remains disabled.  Validator 0 errors; cloud
   restore and external teacher boundary verified.
+- `docs/design/GL-LANGUAGES-PERSISTENCE-CORRECTION.md` — 2026-12-08, build
+  `20261208-srs5`: per-item SRS state rows plus bounded history chunks
+  (`__srs_*`, 40 events/row; max tested 4.7 KB), persistent pending-save queue
+  with retry and Synced-only-on-ack, same-day Again retries persisted, sentence
+  production with English cue, body salt/hash account creation with validation,
+  and `best`/`reviewEnrolled` cloud restoration.  Tested 1000-history storage,
+  malformed requests, fresh-browser restore and controlled backend restart.
+  Staging DB backed up; disposable accounts removed.
 - `docs/design/GL-STAGING-RELIABILITY-20261208.md` — 2026-12-08, integrated
   staging 9456 recovery: Caddy 502 was caused by the Glon HTTPS listener
   aborting before bind, leaving no backend on 9455; backend and Caddy now run as
   linger-enabled user systemd units with failure restart, external HTTPS,
-  learner login, teacher dashboard and build `20261208-srs4` verified.  The
+  learner login, teacher dashboard and build `20261208-srs5` verified.  The
   corrupted listener diagnostic is recorded as a separate runtime defect.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and

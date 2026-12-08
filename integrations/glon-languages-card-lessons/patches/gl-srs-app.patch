@@ -1,6 +1,6 @@
 --- a/web/student/app.js
 +++ b/web/student/app.js
-@@ -14,30 +14,63 @@
+@@ -14,30 +14,94 @@
  const metaCache = Object.create(null);
  let reviewLexicon = null;
  let reviewLexiconPromise = null;
@@ -51,6 +51,37 @@
    }
    return reviewLexiconPromise;
  }
++let expressionMeanings = null;
++let expressionMeaningsPromise = null;
++async function ensureExpressionMeanings() {
++  if (expressionMeanings) return expressionMeanings;
++  if (!expressionMeaningsPromise) {
++    expressionMeaningsPromise = (async () => {
++      const map = {};
++      for (const les of ALL_LESSONS) {
++        try {
++          let src = bundleCache[les.bundle];
++          if (!src) {
++            const r = await fetch(window.glonVer("../bundles/" + bundleFile(les.bundle)));
++            if (!r.ok) continue;
++            src = await r.text();
++            bundleCache[les.bundle] = src;
++          }
++          const meta = metaCache[les.id] || parseLessonMeta(src, les);
++          metaCache[les.id] = meta;
++          for (const phrase of meta.phrases || []) {
++            const key = L.normalizeExpression(phrase.target || "");
++            if (key && phrase.english && !map[key]) map[key] = phrase.english;
++          }
++        } catch (_) {}
++      }
++      return map;
++    })();
++    expressionMeaningsPromise = expressionMeaningsPromise.then((map) => { expressionMeanings = map; return map; });
++  }
++  return expressionMeaningsPromise;
++}
++
  function reviewAudioFor(lexId, term, reading) {
    if (lexId) {
      const w = reviewLexicon && reviewLexicon.words[lexId];
@@ -75,18 +106,36 @@
  }
  function isTechnicalWord(pos, gloss) {
    return /particle|classifier|aspect|marker|possessive|relative|structural|auxiliary|conjunction/i.test(String(pos || "") + " " + String(gloss || ""));
-@@ -343,6 +376,7 @@
+@@ -341,8 +405,10 @@
+     changed = true;
+   }
    if (!p.legacyReviewItems) p.legacyReviewItems = {};
++  if (!p.reviewRetries || typeof p.reviewRetries !== 'object') p.reviewRetries = {};
    for (const key of Object.keys(p.items || {})) {
      const lessonId = String(key).split(":")[0];
 +    if (lessonId === COURSE.id) continue; // course-scoped SRS identity
      if (BY_ID[lessonId]) continue;
      // Preserve stale history without letting obsolete identities appear in
      // today's due queue. Current lesson identities remain unchanged.
-@@ -352,6 +386,101 @@
+@@ -352,6 +418,116 @@
    }
    return changed;
  }
++
++function retryId(key, modality) { return key + "|" + modality; }
++function markReviewRetry(profile, key, modality, now) {
++  profile.reviewRetries = profile.reviewRetries || {};
++  const id = retryId(key, modality);
++  const rec = profile.reviewRetries[id] || { attempts: 0, firstDay: now };
++  rec.attempts = (Number(rec.attempts) || 0) + 1;
++  rec.due = now;
++  rec.lastDay = now;
++  profile.reviewRetries[id] = rec;
++}
++function clearReviewRetry(profile, key, modality) {
++  if (!profile.reviewRetries) return;
++  delete profile.reviewRetries[retryId(key, modality)];
++}
 +
 +function canonicalSrsKey(key) {
 +  const parts = String(key).split(":");
@@ -185,7 +234,7 @@
  async function reconcileReviewEnrollment() {
    const anyCompleted = profiles.some((p) => (p.courses || []).some((c) => Object.values(c.lessonProgress || {}).some((x) => x && (x.completed || x.reviewEnrolled))));
    if (!anyCompleted) return;
-@@ -366,20 +495,22 @@
+@@ -366,20 +542,22 @@
          const info = lex.lessons[lessonId];
          const phrases = info && info.phrases ? Object.values(info.phrases) : [];
          const lexIds = new Set();
@@ -215,7 +264,7 @@
  function mainCourse() { return current && current.courses.find((c) => c.courseId === COURSE.id); }
  function progressFor(id) { const c = mainCourse(); return c && c.lessonProgress ? c.lessonProgress[id] : null; }
  function unitProgress(unit) {
-@@ -588,28 +719,26 @@
+@@ -588,28 +766,26 @@
    const now = L.nowDay();
    if (!p.reviewEnrolled) {
      const meta = metaCache[les.id];
@@ -257,7 +306,7 @@
    }
    c.lessonProgress[les.id] = p; save(); renderUnits(); renderMain(); renderProgress();
  }
-@@ -694,6 +823,28 @@
+@@ -694,6 +870,29 @@
  async function reviewContent(key) {
    const parts = String(key).split(":");
    const lessonId = parts[0], kind = parts[1], ref = parts.slice(2).join(":");
@@ -275,9 +324,10 @@
 +    }
 +    if (kind === "expr") {
 +      const expr = (reviewLexicon.expressions && reviewLexicon.expressions[ref]) || { target: ref, reading: "" };
++      const meanings = await ensureExpressionMeanings();
 +      return {
 +        lessonTitle: "Course review", term: expr.target, reading: expr.reading,
-+        gloss: "", pos: "", audio: reviewAudioFor("", expr.target, expr.reading),
++        gloss: meanings[ref] || "", pos: "", audio: reviewAudioFor("", expr.target, expr.reading),
 +        context: "", contextMeaning: "", isTechnical: false,
 +      };
 +    }
@@ -286,7 +336,7 @@
    const les = BY_ID[lessonId];
    if (!les) return null;
    let src = bundleCache[les.bundle];
-@@ -726,77 +877,141 @@
+@@ -726,77 +925,141 @@
    };
  }
  
@@ -430,7 +480,7 @@
      prompt = "Recall the grammatical word from the lesson context.";
    } else {
 -    prompt = content.gloss ? `What is the word for “${esc(content.gloss)}”?` : "Recall this item";
-+    prompt = content.gloss ? `What is the word for “${esc(content.gloss)}”?` : "Say this expression in Cantonese.";
++    prompt = content.gloss ? `Say in Cantonese: “${esc(content.gloss)}”` : "Say this expression in Cantonese.";
    }
 -  const canRate = modality !== "listening" || !!content.audio;
 -  area.innerHTML = `<div class="review-card" data-review-modality="${esc(modality)}"><div class="fine">Card ${cardNumber} of ${reviewSession.total} · ${esc(modality)} · ${esc(content.lessonTitle)}</div>
@@ -461,7 +511,7 @@
    card.querySelector("#review-show").onclick = () => {
      card.querySelector(".review-answer").classList.remove("hidden");
      card.querySelectorAll("[data-r]").forEach((b) => b.classList.remove("hidden"));
-@@ -805,14 +1020,16 @@
+@@ -805,14 +1068,25 @@
    card.querySelectorAll("[data-r]").forEach((b) => {
      b.onclick = () => {
        if (!window.__schedule) { setStatus("Review scheduler unavailable"); return; }
@@ -469,8 +519,17 @@
 -      L.review(current, item.key, item.modality, parseInt(b.dataset.r, 10), now, window.__schedule);
 +      const rating = parseInt(b.dataset.r, 10);
 +      L.review(current, item.key, item.modality, rating, now, window.__schedule);
++      const state = L.itemState(current, item.key, item.modality, now);
++      if (rating === 0) {
++        // Keep a missed card due today and persist retry metadata; the normal
++        // SM-2 interval is retained for longer-term scheduling.
++        state.due = now;
++        markReviewRetry(current, item.key, item.modality, now);
++        reviewSession.retry.push(Object.assign({}, item, { after: reviewSession.done + 3 }));
++      } else {
++        clearReviewRetry(current, item.key, item.modality);
++      }
        reviewSession.done++; reviewSession.card++;
-+      if (rating === 0) reviewSession.retry.push(Object.assign({}, item, { after: reviewSession.done + 3 }));
        save(); renderProgress(); reviewBusy = false; startReview();
      };
    });
@@ -480,7 +539,7 @@
  function quarantineReviewKey(key) {
    if (!current || !current.items || !current.items[key]) return;
    current.legacyReviewItems = current.legacyReviewItems || {};
-@@ -844,9 +1061,13 @@
+@@ -844,9 +1118,13 @@
      if (result === "timeout") setStatus("Review scheduler is still loading…");
    } catch (e) { setStatus("Scheduler load failed: " + e.message); }
    try { if (window.Cloud) await Cloud.start(); } catch (e) { setStatus("Cloud sync failed: " + e.message); }

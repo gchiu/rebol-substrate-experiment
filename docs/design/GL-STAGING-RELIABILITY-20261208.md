@@ -66,7 +66,7 @@ login 200
 dashboard 200
 teacher list 200
 forged 401
-build 20261208-srs4
+build 20261208-srs5
 ```
 
 ## Verification
@@ -80,7 +80,7 @@ https://160.30.240.168:9456/student/             200
 Build:
 
 ```text
-20261208-srs4
+20261208-srs5
 ```
 
 Credentials:

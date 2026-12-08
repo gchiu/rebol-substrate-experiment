@@ -1,7 +1,7 @@
 # GL-SRS-CORRECTION — consolidated review, migration and integrated staging
 
 Date: 2026-12-08
-Staging build: **`20261208-srs4`**
+Staging build: **`20261208-srs5`**
 Integrated staging: **https://160.30.240.168:9456/student/** (student basic auth
 `canto` / `test`; teacher basic auth `teacher` / `test`; disposable learner
 `claudetest` / `password123`)

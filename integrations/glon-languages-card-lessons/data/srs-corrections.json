@@ -1,5 +1,5 @@
 {
-  "note": "GL-SRS-CORRECTION integrated staging changes for build 20261208-srs4.",
+  "note": "GL-SRS-CORRECTION integrated staging changes for build 20261208-srs5.",
   "identity": {
     "lexical": "<courseId>:lex:<lexId>",
     "expression": "<courseId>:expr:<normalized target>",
@@ -50,7 +50,7 @@
     "reviewCapTest": "30 cards, 75 remain due",
     "browserErrors": 0
   },
-  "buildId": "20261208-srs4",
+  "buildId": "20261208-srs5",
   "buildCardCorrections": {
     "correctnessFeedback": true,
     "attemptRetainedOnReveal": true,
