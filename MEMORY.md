@@ -710,6 +710,18 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   including loopback HTTP checks; Lesson 23’s missing 唔 was corrected to
   `唔該講慢啲。` and flagged for teacher review.  Not deployed; no integrated
   staging or production change.
+- `docs/design/GL-CANTONESE-FSI16-01-REPORT.md` — 2026-12-08, first
+  intermediate chapter prepared separately from integrated staging: **FSI 16 —
+  Talking about past activities**, adapted from original FSI Cantonese Basic
+  Course Volume 2 Lesson 16.  FSI source number 16 is kept in the chapter title
+  and metadata; daily chapter position is Chapter 5 and the lesson label is
+  Session 1.  One lesson `fsi-original-16-day-01` (41 cards), 13 contextual
+  readings (no disagreements), 11 new lexical entries, 22 alignments, 19 TTS
+  clips, 10 new character files and a rebuilt 347,620-byte CantoFont.  All 93
+  active character files are now versioned (35 active files had been missing
+  from Git after Week 4).  Validator 0 errors / 8 informational findings,
+  including loopback HTTP checks.  Only Session 1 was generated; not deployed
+  and no production or integrated-staging change.
 - `docs/design/GL-CARD-SRS-AUDIT-2026-12-07.md` — 388 due reviews explained:
   194 lesson-specific identities × reading/listening; 42 unique words and 26
   expressions, with 58 synthetic expression identities and 94 duplicate word

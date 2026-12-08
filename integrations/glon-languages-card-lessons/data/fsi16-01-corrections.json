@@ -1,0 +1,170 @@
+{
+  "note": "GL-CANTONESE-FSI16-01 prepared separately from the integrated staging environment. No application code, production publication or integrated-staging modification.",
+  "build": "20261208-fsi16-01 (prepared, not published)",
+  "chapter": {
+    "id": "unit-fsi-original-16",
+    "dailyChapterNumber": 5,
+    "title": "FSI 16 — Talking about past activities",
+    "sourceCourse": "FSI Cantonese Basic Course, Volume 2",
+    "sourceLessonNumber": 16,
+    "level": "intermediate",
+    "entryPoint": true,
+    "intendedEntryFrom": "Mango Cantonese completion",
+    "lessons": [
+      "fsi-original-16-day-01"
+    ],
+    "labelPolicy": "FSI source lesson 16 is kept in the chapter title and metadata; the daily Glon chapter number is computed from curriculum order (Chapter 5), and the lesson label is Session 1."
+  },
+  "lesson": {
+    "id": "fsi-original-16-day-01",
+    "title": "What did you do yesterday?",
+    "label": "Session 1",
+    "cards": 41,
+    "kinds": {
+      "build": 1,
+      "explain": 5,
+      "introduce": 19,
+      "listen": 6,
+      "recall": 10
+    }
+  },
+  "required_readings": {
+    "琴日": "kam4 jat6",
+    "今日": "gam1 jat6",
+    "聽日": "ting1 jat6",
+    "過海": "gwo3 hoi2",
+    "做": "zou6",
+    "咩嘢": "me1 je5",
+    "屋企": "uk1 kei2",
+    "打麻雀": "daa2 maa4 zoek3",
+    "打牌": "daa2 paai2",
+    "睇戲": "tai2 hei3",
+    "睇電視": "tai2 din6 si6",
+    "游水": "jau4 seoi2",
+    "咗": "zo2"
+  },
+  "contextual_reading_review": {
+    "status": "no reading disagreements",
+    "agreement": "All 13 supplied readings match the lexicon.",
+    "notes": [
+      "聽日 is ting1 jat6 (tomorrow), distinct from 聽 teng1 (to hear) in the Week 3 material.",
+      "咗 is zo2 and is explained as an optional perfective marker; the lesson deliberately teaches that 琴日 alone can establish past time.",
+      "The new compound 過海 uses gwo3 “to cross”, distinct from the existing comparative-marker entry w:過."
+    ]
+  },
+  "new_lexicon_entries": [
+    "w:琴日",
+    "w:過海",
+    "w:做",
+    "w:咩嘢",
+    "w:做咩嘢",
+    "w:喺屋企",
+    "w:打麻雀",
+    "w:打牌",
+    "w:睇戲",
+    "w:睇電視",
+    "w:游水"
+  ],
+  "sentence_alignment": {
+    "source": "data/lexicon-additions.json -> lessons",
+    "lessons": [
+      "fsi-original-16-day-01"
+    ],
+    "phrase_alignments": 22,
+    "policy": "Sentence targets are split into existing lexical words plus punctuation; 喺屋企 is an explicit lexical chunk for the build card and sentence alignment."
+  },
+  "audio_generated": {
+    "word_tts": [
+      "word-kam4-jat6",
+      "word-gwo3-hoi2",
+      "word-zou6",
+      "word-me1-je5",
+      "word-zou6-me1-je5",
+      "word-hai2-uk1-kei2",
+      "word-daa2-maa4-zoek3",
+      "word-daa2-paai2",
+      "word-tai2-hei3",
+      "word-tai2-din6-si6",
+      "word-jau4-seoi2"
+    ],
+    "sentence_tts": [
+      "fsi16-s01",
+      "fsi16-s02",
+      "fsi16-s03",
+      "fsi16-s04",
+      "fsi16-s05",
+      "fsi16-s06",
+      "fsi16-s07",
+      "fsi16-s08"
+    ],
+    "count": 19,
+    "reused": [
+      "word-gam1-jat6",
+      "word-ting1-jat6",
+      "word-uk1-kei2",
+      "word-zo2",
+      "word-heoi3",
+      "word-hai2",
+      "word-ngo5",
+      "word-nei5",
+      "word-bin1-dou6",
+      "word-aa3"
+    ],
+    "note": "Audio binaries remain in the staging web/audio directory and are not versioned in Git, matching previous content passes."
+  },
+  "character_data": {
+    "active_characters": 93,
+    "lesson_new_files": [
+      "做",
+      "嘢",
+      "戲",
+      "打",
+      "游",
+      "牌",
+      "琴",
+      "視",
+      "雀",
+      "麻"
+    ],
+    "radical_fix": "咗 (U+5497) had an empty radical; Unihan kRSUnicode 30.5 supplies 口 and 8 strokes.",
+    "versioning_correction": "35 active character files were absent from the Git active set (a gap left after Week 4). All 93 active character files are now versioned, including the 10 new FSI Lesson 16 files and 咗.",
+    "geometry_exception": "佢, 喺, 啲 and 咗 remain metadata-only; no verified Make Me a Hanzi geometry exists.",
+    "font": {
+      "rebuilt": true,
+      "chars": 589,
+      "glyphs": 595,
+      "bytes": 347620,
+      "sha256": "77e8880c6f1c56eebe44273d0a11bc1b6e778aa28755c25bb82ee24284f3f98a",
+      "note": "The unpublished stage font cache token was not bumped; publication must bump the ?v= token."
+    }
+  },
+  "validator": {
+    "command": "python3 tools/validate-content.py --content web --source-index tools/makemeahanzi-graphics.txt --base-url http://127.0.0.1:9948",
+    "lessons": 25,
+    "cards": 661,
+    "audio_resources": 161,
+    "characters": 93,
+    "errors": 0,
+    "informational_findings": 8,
+    "informational_detail": [
+      "4 character_decomposition_missing",
+      "4 character_source_geometry_absent"
+    ],
+    "lesson_target_bearing_cards": 36,
+    "lesson_target_bearing_with_jyutping": 36,
+    "lesson_recall_cards": 10,
+    "lesson_recall_cards_with_audio": 10,
+    "http_check": "temporary loopback static server; every character, audio, bundle, lexicon and manifest URL resolved; 0 errors",
+    "build_token_note": "The copied application shell reports build 20261208-srs5; this content pass is labelled 20261208-fsi16-01 and was not deployed."
+  },
+  "deployment": {
+    "published": false,
+    "staged_at": "/var/tmp/glon-fsi-fsi16-stage",
+    "integrated_staging_touched": false,
+    "production_touched": false
+  },
+  "scope": {
+    "remaining_sessions_generated": false,
+    "note": "Only the first session of the FSI Lesson 16 adaptation was prepared. No placeholder lessons or later sessions were created."
+  }
+}

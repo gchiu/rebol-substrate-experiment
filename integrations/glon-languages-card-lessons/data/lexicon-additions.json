@@ -1647,6 +1647,310 @@
       ],
       "used": true,
       "audioMissing": false
+    },
+    {
+      "id": "w:琴日",
+      "traditional": "琴日",
+      "simplified": "琴日",
+      "jyutping": "kam4 jat6",
+      "gloss": "yesterday",
+      "pos": "noun",
+      "audio": "word-kam4-jat6",
+      "note": "FSI original Lesson 16, Session 1.",
+      "characters": [
+        {
+          "char": "琴",
+          "simplified": "琴",
+          "jyutping": "kam4",
+          "gloss": ""
+        },
+        {
+          "char": "日",
+          "simplified": "日",
+          "jyutping": "jat6",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:過海",
+      "traditional": "過海",
+      "simplified": "过海",
+      "jyutping": "gwo3 hoi2",
+      "gloss": "cross the harbour",
+      "pos": "verb",
+      "audio": "word-gwo3-hoi2",
+      "note": "FSI original Lesson 16, Session 1.",
+      "characters": [
+        {
+          "char": "過",
+          "simplified": "过",
+          "jyutping": "gwo3",
+          "gloss": "to cross"
+        },
+        {
+          "char": "海",
+          "simplified": "海",
+          "jyutping": "hoi2",
+          "gloss": "sea; harbour"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:做",
+      "traditional": "做",
+      "simplified": "做",
+      "jyutping": "zou6",
+      "gloss": "to do; to make",
+      "pos": "verb",
+      "audio": "word-zou6",
+      "note": "FSI original Lesson 16, Session 1.",
+      "characters": [
+        {
+          "char": "做",
+          "simplified": "做",
+          "jyutping": "zou6",
+          "gloss": "to do; to make"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:咩嘢",
+      "traditional": "咩嘢",
+      "simplified": "咩嘢",
+      "jyutping": "me1 je5",
+      "gloss": "what",
+      "pos": "pronoun",
+      "audio": "word-me1-je5",
+      "note": "FSI original Lesson 16, Session 1.",
+      "characters": [
+        {
+          "char": "咩",
+          "simplified": "咩",
+          "jyutping": "me1",
+          "gloss": "what"
+        },
+        {
+          "char": "嘢",
+          "simplified": "嘢",
+          "jyutping": "je5",
+          "gloss": "thing"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:做咩嘢",
+      "traditional": "做咩嘢",
+      "simplified": "做咩嘢",
+      "jyutping": "zou6 me1 je5",
+      "gloss": "do what",
+      "pos": "phrase",
+      "audio": "word-zou6-me1-je5",
+      "note": "FSI original Lesson 16, Session 1.",
+      "characters": [
+        {
+          "char": "做",
+          "simplified": "做",
+          "jyutping": "zou6",
+          "gloss": "to do"
+        },
+        {
+          "char": "咩",
+          "simplified": "咩",
+          "jyutping": "me1",
+          "gloss": "what"
+        },
+        {
+          "char": "嘢",
+          "simplified": "嘢",
+          "jyutping": "je5",
+          "gloss": "thing"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:喺屋企",
+      "traditional": "喺屋企",
+      "simplified": "喺屋企",
+      "jyutping": "hai2 uk1 kei2",
+      "gloss": "at home",
+      "pos": "phrase",
+      "audio": "word-hai2-uk1-kei2",
+      "note": "FSI original Lesson 16, Session 1.",
+      "characters": [
+        {
+          "char": "喺",
+          "simplified": "喺",
+          "jyutping": "hai2",
+          "gloss": "at; in"
+        },
+        {
+          "char": "屋",
+          "simplified": "屋",
+          "jyutping": "uk1",
+          "gloss": "house"
+        },
+        {
+          "char": "企",
+          "simplified": "企",
+          "jyutping": "kei2",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:打麻雀",
+      "traditional": "打麻雀",
+      "simplified": "打麻雀",
+      "jyutping": "daa2 maa4 zoek3",
+      "gloss": "play mahjong",
+      "pos": "verb phrase",
+      "audio": "word-daa2-maa4-zoek3",
+      "note": "FSI original Lesson 16, Session 1.",
+      "characters": [
+        {
+          "char": "打",
+          "simplified": "打",
+          "jyutping": "daa2",
+          "gloss": "to play"
+        },
+        {
+          "char": "麻",
+          "simplified": "麻",
+          "jyutping": "maa4",
+          "gloss": ""
+        },
+        {
+          "char": "雀",
+          "simplified": "雀",
+          "jyutping": "zoek3",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:打牌",
+      "traditional": "打牌",
+      "simplified": "打牌",
+      "jyutping": "daa2 paai2",
+      "gloss": "play cards or mahjong",
+      "pos": "verb phrase",
+      "audio": "word-daa2-paai2",
+      "note": "FSI original Lesson 16, Session 1.",
+      "characters": [
+        {
+          "char": "打",
+          "simplified": "打",
+          "jyutping": "daa2",
+          "gloss": "to play"
+        },
+        {
+          "char": "牌",
+          "simplified": "牌",
+          "jyutping": "paai2",
+          "gloss": "cards"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:睇戲",
+      "traditional": "睇戲",
+      "simplified": "睇戏",
+      "jyutping": "tai2 hei3",
+      "gloss": "watch a movie",
+      "pos": "verb phrase",
+      "audio": "word-tai2-hei3",
+      "note": "FSI original Lesson 16, Session 1.",
+      "characters": [
+        {
+          "char": "睇",
+          "simplified": "睇",
+          "jyutping": "tai2",
+          "gloss": "to watch"
+        },
+        {
+          "char": "戲",
+          "simplified": "戏",
+          "jyutping": "hei3",
+          "gloss": "movie"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:睇電視",
+      "traditional": "睇電視",
+      "simplified": "睇电视",
+      "jyutping": "tai2 din6 si6",
+      "gloss": "watch television",
+      "pos": "verb phrase",
+      "audio": "word-tai2-din6-si6",
+      "note": "FSI original Lesson 16, Session 1.",
+      "characters": [
+        {
+          "char": "睇",
+          "simplified": "睇",
+          "jyutping": "tai2",
+          "gloss": "to watch"
+        },
+        {
+          "char": "電",
+          "simplified": "电",
+          "jyutping": "din6",
+          "gloss": ""
+        },
+        {
+          "char": "視",
+          "simplified": "视",
+          "jyutping": "si6",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:游水",
+      "traditional": "游水",
+      "simplified": "游水",
+      "jyutping": "jau4 seoi2",
+      "gloss": "go swimming; swim",
+      "pos": "verb phrase",
+      "audio": "word-jau4-seoi2",
+      "note": "FSI original Lesson 16, Session 1.",
+      "characters": [
+        {
+          "char": "游",
+          "simplified": "游",
+          "jyutping": "jau4",
+          "gloss": "to swim"
+        },
+        {
+          "char": "水",
+          "simplified": "水",
+          "jyutping": "seoi2",
+          "gloss": "water"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
     }
   ],
   "lessons": {
@@ -12030,6 +12334,1074 @@
             }
           ],
           "target": "我聽得明。"
+        }
+      }
+    },
+    "fsi-original-16-day-01": {
+      "title": "What did you do yesterday?",
+      "phrases": {
+        "7": {
+          "phrase": 7,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "去",
+              "lexId": "w:去",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "你琴日去邊度呀？"
+        },
+        "8": {
+          "phrase": 8,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "去",
+              "lexId": "w:去",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "你琴日去邊度呀？"
+        },
+        "9": {
+          "phrase": 9,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "去",
+              "lexId": "w:去",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "你琴日去邊度呀？"
+        },
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "過海",
+              "lexId": "w:過海",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我琴日過海。"
+        },
+        "12": {
+          "phrase": 12,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "過海",
+              "lexId": "w:過海",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我琴日過海。"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "做咩嘢",
+              "lexId": "w:做咩嘢",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你琴日做咩嘢呀？"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "做咩嘢",
+              "lexId": "w:做咩嘢",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你琴日做咩嘢呀？"
+        },
+        "19": {
+          "phrase": 19,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "喺屋企",
+              "lexId": "w:喺屋企",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "打麻雀",
+              "lexId": "w:打麻雀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我琴日喺屋企打麻雀。"
+        },
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "喺屋企",
+              "lexId": "w:喺屋企",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "打麻雀",
+              "lexId": "w:打麻雀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我琴日喺屋企打麻雀。"
+        },
+        "24": {
+          "phrase": 24,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "去",
+              "lexId": "w:去",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "睇戲",
+              "lexId": "w:睇戲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我琴日去睇戲。"
+        },
+        "25": {
+          "phrase": 25,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "去",
+              "lexId": "w:去",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "睇戲",
+              "lexId": "w:睇戲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我琴日去睇戲。"
+        },
+        "27": {
+          "phrase": 27,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "喺屋企",
+              "lexId": "w:喺屋企",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "睇電視",
+              "lexId": "w:睇電視",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我琴日喺屋企睇電視。"
+        },
+        "29": {
+          "phrase": 29,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "去",
+              "lexId": "w:去",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "游水",
+              "lexId": "w:游水",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我琴日去游水。"
+        },
+        "30": {
+          "phrase": 30,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "去",
+              "lexId": "w:去",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "游水",
+              "lexId": "w:游水",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我琴日去游水。"
+        },
+        "31": {
+          "phrase": 31,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "喺屋企",
+              "lexId": "w:喺屋企",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "打麻雀",
+              "lexId": "w:打麻雀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我琴日喺屋企打麻雀。"
+        },
+        "32": {
+          "phrase": 32,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "喺屋企",
+              "lexId": "w:喺屋企",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "睇電視",
+              "lexId": "w:睇電視",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我琴日喺屋企睇電視。"
+        },
+        "34": {
+          "phrase": 34,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽日",
+              "lexId": "w:聽日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "去",
+              "lexId": "w:去",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "游水",
+              "lexId": "w:游水",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我聽日去游水。"
+        },
+        "35": {
+          "phrase": 35,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽日",
+              "lexId": "w:聽日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "去",
+              "lexId": "w:去",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "游水",
+              "lexId": "w:游水",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我聽日去游水。"
+        },
+        "36": {
+          "phrase": 36,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "去",
+              "lexId": "w:去",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "游水",
+              "lexId": "w:游水",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我琴日去游水。"
+        },
+        "37": {
+          "phrase": 37,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽日",
+              "lexId": "w:聽日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "去",
+              "lexId": "w:去",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "游水",
+              "lexId": "w:游水",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我聽日去游水。"
+        },
+        "39": {
+          "phrase": 39,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "做咩嘢",
+              "lexId": "w:做咩嘢",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你琴日做咩嘢呀？"
+        },
+        "40": {
+          "phrase": 40,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "琴日",
+              "lexId": "w:琴日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "喺屋企",
+              "lexId": "w:喺屋企",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "打麻雀",
+              "lexId": "w:打麻雀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我琴日喺屋企打麻雀。"
         }
       }
     }

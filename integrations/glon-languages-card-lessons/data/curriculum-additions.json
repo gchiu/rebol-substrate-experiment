@@ -187,6 +187,28 @@
           "label": "Lesson 6"
         }
       ]
+    },
+    {
+      "id": "unit-fsi-original-16",
+      "mainUnitId": "main-1",
+      "number": 5,
+      "title": "FSI 16 — Talking about past activities",
+      "status": "preview",
+      "level": "intermediate",
+      "entryPoint": true,
+      "intendedEntryFrom": "Mango Cantonese completion",
+      "sourceCourse": "FSI Cantonese Basic Course, Volume 2",
+      "sourceLessonNumber": 16,
+      "description": "First intermediate chapter, adapted from original FSI Cantonese Basic Course, Volume 2, Lesson 16. FSI lesson numbering is source numbering and is distinct from the Glon daily lesson sequence.",
+      "lessons": [
+        {
+          "id": "fsi-original-16-day-01",
+          "title": "What did you do yesterday?",
+          "bundle": "fsi-original-16-day-01",
+          "label": "Session 1",
+          "sourceSession": 1
+        }
+      ]
     }
   ]
 }
