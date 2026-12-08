@@ -79,67 +79,6 @@ wp/ci-loop: func [s prefix i] [
 ;; non-hex digit, including at the end) raises
 ;; SIN! 'app 400 "malformed form encoding".
 ;;
-;; Byte sets for s/scan-set (which returns the first byte NOT in its set).
-;; wp/all-bytes holds 0..255; a set without some bytes is two or three spans
-;; of it.
-wp/all-bytes: mk-string reduce [
-    0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
-    16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
-    32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
-    48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
-    64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79
-    80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95
-    96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111
-    112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127
-    128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143
-    144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159
-    160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175
-    176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191
-    192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207
-    208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223
-    224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239
-    240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255
-]
-wp/set-without: func [ch] [
-    s/+ s/span wp/all-bytes 0 ch s/span wp/all-bytes + ch 1 256
-]
-wp/no-pct-set: wp/set-without 37
-wp/no-amp-set: wp/set-without 38
-wp/no-pct-plus-set: s/+ s/+ s/span wp/all-bytes 0 37 s/span wp/all-bytes 38 43
-    s/span wp/all-bytes 44 256
-wp/plus-set: "+"
-;; Hex digit value + 1 for each byte, 0 for a non-hex byte: one native s/at
-;; per digit in the decoding loops (wp/hex-val is unchanged).
-wp/hex1-table: mk-string reduce [
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    1 2 3 4 5 6 7 8 9 10 0 0 0 0 0 0
-    0 11 12 13 14 15 16 0 0 0 0 0 0 0 0 0
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    0 11 12 13 14 15 16 0 0 0 0 0 0 0 0 0
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-]
-;; 512 spaces: a run of '+' decodes to a slice of this.
-wp/spaces: " "
-wp/spaces: s/+ wp/spaces wp/spaces
-wp/spaces: s/+ wp/spaces wp/spaces
-wp/spaces: s/+ wp/spaces wp/spaces
-wp/spaces: s/+ wp/spaces wp/spaces
-wp/spaces: s/+ wp/spaces wp/spaces
-wp/spaces: s/+ wp/spaces wp/spaces
-wp/spaces: s/+ wp/spaces wp/spaces
-wp/spaces: s/+ wp/spaces wp/spaces
-wp/spaces: s/+ wp/spaces wp/spaces
-
 ;; The shared driver.  wp/d-step is the step block; it sets wp/d-done to 1
 ;; when finished.  State is global (as for escaping): the drivers here never
 ;; nest, because each helper finishes its scan before calling another.
@@ -173,6 +112,58 @@ wp/drive: func [step] [
     do wp/d-drive
     none
 ]
+
+;; Byte sets for s/scan-set (which returns the first byte NOT in its set).
+;; wp/all-bytes holds the bytes 0..255, built once at load (a literal table
+;; would cost about 1,000 loader cells); a set without some bytes is two or
+;; three spans of it.
+wp/all-bytes: ""
+wp/ab-n: 0
+wp/ab-step: [
+    wp/all-bytes: s/+ wp/all-bytes mk-string reduce [ wp/ab-n ]
+    wp/ab-n: + wp/ab-n 1
+    either = wp/ab-n 256 [ wp/d-done: 1 ] [ none ]
+]
+wp/drive wp/ab-step
+wp/set-without: func [ch] [
+    s/+ s/span wp/all-bytes 0 ch s/span wp/all-bytes + ch 1 256
+]
+wp/no-pct-set: wp/set-without 37
+wp/no-amp-set: wp/set-without 38
+wp/no-pct-plus-set: s/+ s/+ s/span wp/all-bytes 0 37 s/span wp/all-bytes 38 43
+    s/span wp/all-bytes 44 256
+wp/plus-set: "+"
+;; Hex digit value + 1 for each byte, 0 for a non-hex byte: one native s/at
+;; per digit in the decoding loops (wp/hex-val is unchanged).  Built from
+;; spans: '0'..'9' are bytes 48..57 (values 1..10), 'A'..'F' 65..70 and
+;; 'a'..'f' 97..102 (values 11..16).
+wp/zeros: s/span wp/all-bytes 0 1
+wp/zeros: s/+ wp/zeros wp/zeros
+wp/zeros: s/+ wp/zeros wp/zeros
+wp/zeros: s/+ wp/zeros wp/zeros
+wp/zeros: s/+ wp/zeros wp/zeros
+wp/zeros: s/+ wp/zeros wp/zeros
+wp/zeros: s/+ wp/zeros wp/zeros
+wp/zeros: s/+ wp/zeros wp/zeros
+wp/zeros: s/+ wp/zeros wp/zeros
+wp/hex1-table: s/+ s/+ s/+ s/+ s/+ s/+ s/span wp/zeros 0 48
+    s/span wp/all-bytes 1 11
+    s/span wp/zeros 0 7
+    s/span wp/all-bytes 11 17
+    s/span wp/zeros 0 26
+    s/span wp/all-bytes 11 17
+    s/span wp/zeros 0 153
+;; 512 spaces: a run of '+' decodes to a slice of this.
+wp/spaces: " "
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
 
 ;; Index of the first byte `ch` at or after `from`, or -1 (one native scan).
 wp/find-byte: func [s from ch] [
