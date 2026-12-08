@@ -1,0 +1,115 @@
+--- a/web/index.html
++++ b/web/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261208-srs5">
++<link rel="stylesheet" href="style.css?v=20261208-srs6">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -57,8 +57,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261208-srs5"></script>
+-<script src="host.js?v=20261208-srs5"></script>
+-<script src="register-sw.js?v=20261208-srs5"></script>
++<script src="version.js?v=20261208-srs6"></script>
++<script src="host.js?v=20261208-srs6"></script>
++<script src="register-sw.js?v=20261208-srs6"></script>
+ </body>
+ </html>
+--- a/web/preview.html
++++ b/web/preview.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261208-srs5">
++<link rel="stylesheet" href="style.css?v=20261208-srs6">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -56,8 +56,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261208-srs5"></script>
+-<script src="host.js?v=20261208-srs5"></script>
+-<script src="register-sw.js?v=20261208-srs5"></script>
++<script src="version.js?v=20261208-srs6"></script>
++<script src="host.js?v=20261208-srs6"></script>
++<script src="register-sw.js?v=20261208-srs6"></script>
+ </body>
+ </html>
+--- a/web/student/index.html
++++ b/web/student/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Learn</title>
+-<link rel="stylesheet" href="style.css?v=20261208-srs5">
++<link rel="stylesheet" href="style.css?v=20261208-srs6">
+ </head>
+ <body>
+ <header class="topbar">
+@@ -75,11 +75,11 @@
+   </div>
+ </div>
+ 
+-<script src="../version.js?v=20261208-srs5"></script>
+-<script src="../register-sw.js?v=20261208-srs5"></script>
++<script src="../version.js?v=20261208-srs6"></script>
++<script src="../register-sw.js?v=20261208-srs6"></script>
+ <script src="learner.js"></script>
+-<script src="cloud.js?v=20261208-srs5"></script>
++<script src="cloud.js?v=20261208-srs6"></script>
+ <script src="scheduler.js"></script>
+-<script src="app.js?v=20261208-srs5"></script>
++<script src="app.js?v=20261208-srs6"></script>
+ </body>
+ </html>
+--- a/web/sw.js
++++ b/web/sw.js
+@@ -16,7 +16,7 @@
+ // network, so no private data is stored. The dev basic-auth credential that the
+ // reverse proxy adds is not user data and does not prevent caching.
+ "use strict";
+-const VERSION = "20261208-srs5";
++const VERSION = "20261208-srs6";
+ const CACHE = "glon-static-" + VERSION;
+ 
+ self.addEventListener("install", () => self.skipWaiting());
+--- a/web/version.js
++++ b/web/version.js
+@@ -2,7 +2,7 @@
+ // static asset; the service worker cache name and all versioned asset URLs
+ // derive from it, so a bump invalidates every previously cached asset.
+ "use strict";
+-window.__GLON_BUILD__ = "20261208-srs5";
++window.__GLON_BUILD__ = "20261208-srs6";
+ // Append the build version to a same-origin static asset URL so that the
+ // service worker can cache it immutably and a deploy invalidates it.
+ window.glonVer = function (u) {
+--- a/web/deploy-meta.json
++++ b/web/deploy-meta.json
+@@ -2,5 +2,5 @@
+   "status": "synced",
+   "syncedAt": "2026-12-08T06:09:31Z",
+   "sourceCommit": "b653e75",
+-  "courseReleaseId": "20261208-srs5"
++  "courseReleaseId": "20261208-srs6"
+ }
+--- a/web/style.css
++++ b/web/style.css
+@@ -5,7 +5,7 @@
+ 
+ @font-face {
+   font-family: 'CantoFont';
+-  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-srs5') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-srs6') format('truetype');
+   font-weight: normal; font-style: normal; font-display: block;
+ }
+ 

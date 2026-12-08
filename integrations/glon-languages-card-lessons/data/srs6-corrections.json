@@ -1,0 +1,80 @@
+{
+  "note": "GL-LANGUAGES-SRS6 application persistence corrections. Application/web only; the canonical Glon runtime and frozen S1 files were not modified.",
+  "build": "20261208-srs6",
+  "tag": "gl-srs6",
+  "defects": {
+    "restored_item_history": "Restored SRS item states now receive an empty history array because history remains canonically stored in bounded profile.history chunks. This satisfies learner.review's st.history.push contract without writing per-item history back to SQLite.",
+    "history_identity": "New review events carry stable ids (crypto.randomUUID with a fallback). History merges dedupe by id and merge legacy id-less events as a multiset (maximum occurrence count), preserving repeated legitimate legacy reviews while retransmissions stay idempotent.",
+    "statement_finalization": "The save path now finalizes prepared statements on bind, step and finalize errors. Rejected or stale saves cannot exhaust the SQLite statement slots.",
+    "state_validation": "The server validates UTF-8 with a byte-level validator, validates JSON with SQLite JSON1, restricts top-level and nested record types, checks course/lesson identifiers and item prefixes, and rejects invalid UTF-8, malformed JSON and malformed structures before storage.",
+    "byte_limit": "The save state bound is 8192 bytes, checked with s/length over the request body bytes, not JavaScript character count. Existing legitimate rows are at most 5291 bytes."
+  },
+  "files": [
+    "web/student/learner.js",
+    "web/student/cloud.js",
+    "web/student/app.js",
+    "app9455.glon",
+    "web/index.html",
+    "web/preview.html",
+    "web/student/index.html",
+    "web/sw.js",
+    "web/version.js",
+    "web/deploy-meta.json",
+    "web/style.css"
+  ],
+  "patches": [
+    "gl-srs6-learner.js.patch",
+    "gl-srs6-cloud.js.patch",
+    "gl-srs6-app.js.patch",
+    "gl-srs6-app.patch",
+    "gl-srs6-version.patch"
+  ],
+  "validation": {
+    "server_state_sql": "SQLite JSON1 validation query bound to state, course and lesson",
+    "utf8": "explicit UTF-8 byte validator (overlongs, surrogates and out-of-range sequences rejected)",
+    "top_level_types": ["items", "history", "prefs", "lesson"],
+    "item_modalities": ["reading", "listening", "recall", "character"],
+    "legacy_history": "events without id are accepted and merged by maximum multiplicity",
+    "state_max_bytes": 8192,
+    "actual_largest_live_row_bytes": 5291
+  },
+  "tests": {
+    "isolated_api": {
+      "stale_saves": "100 stale-version saves returned 409, then a valid save returned 200",
+      "invalid_structure": "100 invalid-structure saves returned 400, then a valid save returned 200",
+      "oversized": "1000 oversized saves returned 413 while 20 concurrent legitimate saves returned 200",
+      "malformed_json": "400 without a row",
+      "invalid_utf8": "400 without a row",
+      "invalid_course": "400 without a row",
+      "invalid_lesson": "400 without a row",
+      "legacy_duplicates": "two identical id-less events remained two rows/events"
+    },
+    "browser": {
+      "lesson_sync_reload_grade": "Completed fsi-01-day-01, synced, reloaded, restored 15 item states with history arrays, graded a review; 0 page errors",
+      "stable_event_id": "graded review recorded ev-<uuid> in profile.history",
+      "pending_recovery": "2 pending saves survived a 503 and reload, then uploaded after recovery and cleared",
+      "legacy_migration": "lesson-scoped canonical key migrated; two identical legacy history events preserved; stale identity moved to legacyReviewItems",
+      "chunk_boundary": "41 events uploaded as 40 + 1 history rows; item row contained no history"
+    },
+    "live_staging": {
+      "student": 200,
+      "build": "20261208-srs6",
+      "teacher": 200,
+      "existing_student_login": 200,
+      "valid_probe_save": 200,
+      "malformed_json": 400,
+      "invalid_utf8": 400,
+      "oversized": "100 consecutive 413 responses",
+      "valid_after_flood": 200,
+      "live_browser_lesson_sync_reload_grade": "PASS, 15 restored item states with history arrays, stable event id, 0 page errors",
+      "disposable_accounts_removed": ["srs6live", "srs6live2"],
+      "max_persisted_row_bytes": 5291
+    }
+  },
+  "backups": [
+    "/var/tmp/glon-card-accounts-stage/backups/accounts-20261208T085636Z-pre-srs6.db",
+    "/var/tmp/glon-card-accounts-stage/backups/accounts-20261208T091213Z-pre-srs6-deploy.db"
+  ],
+  "runtime": "Not modified; the srs5 server runtime remains /home/graham/scratch/glon-runtime-281a3d49/glon.",
+  "production": "No production deployment; independent acceptance testing remains pending."
+}

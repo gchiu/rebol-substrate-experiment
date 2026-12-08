@@ -1,0 +1,99 @@
+--- a/web/student/learner.js
++++ b/web/student/learner.js
+@@ -12,6 +12,75 @@
+   return { interval: 0, ease100: 250, reps: 0, due: now, lapses: 0, history: [] };
+ }
+ 
++// Stable identity for a review event.  The id travels with the event through
++// local storage and the cloud history chunks, so a retransmitted event stays
++// idempotent while two legitimate reviews with the same rating and day remain
++// distinct.
++let eventSeq = 0;
++function newEventId() {
++  if (typeof crypto !== "undefined" && crypto.randomUUID) return "ev-" + crypto.randomUUID();
++  eventSeq += 1;
++  return "ev-" + Date.now().toString(36) + "-" + eventSeq.toString(36) + "-" +
++    Math.random().toString(36).slice(2, 10);
++}
++
++// Merge history arrays without collapsing repeated legitimate reviews.
++// Events with an id are unique by id.  Legacy events without an id are merged
++// as a multiset: the maximum occurrence count in either copy survives, which
++// preserves repeated legacy events and makes an identical retransmission
++// idempotent.
++function mergeHistory(a, b) {
++  const left = Array.isArray(a) ? a : [];
++  const right = Array.isArray(b) ? b : [];
++  const countLegacy = (list) => {
++    const counts = new Map();
++    for (const h of list) {
++      if (!h || (typeof h.id === "string" && h.id)) continue;
++      const key = JSON.stringify(h);
++      counts.set(key, (counts.get(key) || 0) + 1);
++    }
++    return counts;
++  };
++  const leftCounts = countLegacy(left);
++  const rightCounts = countLegacy(right);
++  const limit = (key) => Math.max(leftCounts.get(key) || 0, rightCounts.get(key) || 0);
++  const emitted = new Map();
++  const ids = new Set();
++  const out = [];
++  const push = (h) => {
++    if (!h) return;
++    if (typeof h.id === "string" && h.id) {
++      if (ids.has(h.id)) return;
++      ids.add(h.id);
++      out.push(h);
++      return;
++    }
++    const key = JSON.stringify(h);
++    const n = emitted.get(key) || 0;
++    if (n >= limit(key)) return;
++    emitted.set(key, n + 1);
++    out.push(h);
++  };
++  for (const h of left) push(h);
++  for (const h of right) push(h);
++  return out;
++}
++
++// Restored server item states intentionally omit history (history is stored
++// once in bounded profile.history chunks).  The grading path still expects an
++// array, so restore the empty per-item contract without re-uploading history.
++function ensureItemHistory(state) {
++  if (!state || typeof state !== "object") return state;
++  if (!Array.isArray(state.history)) state.history = [];
++  return state;
++}
++
++function ensureItemHistories(profile) {
++  for (const modalities of Object.values((profile && profile.items) || {})) {
++    for (const state of Object.values(modalities || {})) ensureItemHistory(state);
++  }
++}
++
+ function newProfile(name) {
+   const id = "learner-" + Math.random().toString(36).slice(2, 9);
+   return {
+@@ -63,8 +132,8 @@
+   const [interval, ease100, reps, due] = scheduleFn([st.interval, st.ease100, st.reps, st.due], rating, now);
+   st.interval = interval; st.ease100 = ease100; st.reps = reps; st.due = due;
+   if (rating === 0) st.lapses++;
+-  st.history.push({ ts: now, rating });
+-  profile.history.push({ ts: now, itemKey: key, modality, rating, interval, due });
++  st.history.push({ id: newEventId(), ts: now, rating });
++  profile.history.push({ id: newEventId(), ts: now, itemKey: key, modality, rating, interval, due });
+   return st;
+ }
+ 
+@@ -81,7 +150,8 @@
+ 
+ const Learner = {
+   PROFILE_KEY, ACTIVE_KEY, DAY_MS, newProfile, newItemState, itemKey,
+-  courseItemKey, normalizeExpression,
++  courseItemKey, normalizeExpression, newEventId, mergeHistory,
++  ensureItemHistory, ensureItemHistories,
+   loadProfiles, saveProfiles, activeId, setActive, getActive, itemState,
+   review, dueItems, nowDay, setClock,
+ };

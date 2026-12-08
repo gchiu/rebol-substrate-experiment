@@ -733,6 +733,17 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   checks.  Preview at `https://160.30.240.168:9466/student/` (`canto`/`test`)
   via `glon-fsi-preview.service`, defaulting to the new main unit; accounts
   staging 9456 untouched.  Only Session 1 generated; no production change.
+- `docs/design/GL-LANGUAGES-SRS6-PERSISTENCE-CORRECTION.md` — 2026-12-08,
+  build `20261208-srs6` (tag `gl-srs6`): restored SRS item states receive
+  empty history arrays while history stays in bounded chunks; review events
+  carry stable ids and legacy events merge as a multiset; save statements
+  finalize on every error path; server validates UTF-8, JSON structure,
+  record types and course/lesson identifiers and enforces an 8,192-byte
+  state bound.  Tests: 100 stale + 100 invalid + 1,000 oversized saves then
+  valid saves; browser lesson→sync→reload→review grade with 0 errors;
+  pending recovery; 41-event 40+1 chunking; legacy migration.  Staging
+  deployed and backed up; no production deployment pending Claude's
+  independent acceptance.
 - `docs/design/GL-CARD-SRS-AUDIT-2026-12-07.md` — 388 due reviews explained:
   194 lesson-specific identities × reading/listening; 42 unique words and 26
   expressions, with 58 synthetic expression identities and 94 duplicate word

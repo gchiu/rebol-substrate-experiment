@@ -1,0 +1,56 @@
+--- a/web/student/cloud.js
++++ b/web/student/cloud.js
+@@ -294,22 +294,20 @@
+       for (const k of Object.keys(profile.items)) if (k.startsWith(prefix)) delete profile.items[k];
+       if (row.state && row.state.items) Object.assign(profile.items, row.state.items);
+       if (row.state && Array.isArray(row.state.history)) {
+-        profile.history = (profile.history || []).filter((h) => !h || !String(h.itemKey || "").startsWith(prefix));
+-        profile.history.push(...row.state.history);
++        const local = (profile.history || []).filter((h) => !h || !String(h.itemKey || "").startsWith(prefix));
++        profile.history = L.mergeHistory(local, row.state.history);
+       }
+       return true;
+     }
+     if (row.lesson.startsWith(SRS_PREFIX)) {
+       const items = (row.state && row.state.items) || {};
+       profile.items = profile.items || {};
+-      for (const key of Object.keys(items)) profile.items[key] = items[key];
++      for (const key of Object.keys(items)) {
++        profile.items[key] = items[key];
++        for (const state of Object.values(items[key] || {})) L.ensureItemHistory(state);
++      }
+       if (row.state && Array.isArray(row.state.history)) {
+-        const seen = new Set((profile.history || []).map((h) => JSON.stringify(h)));
+-        profile.history = profile.history || [];
+-        for (const h of row.state.history) {
+-          const sig = JSON.stringify(h);
+-          if (!seen.has(sig)) { seen.add(sig); profile.history.push(h); }
+-        }
++        profile.history = L.mergeHistory(profile.history || [], row.state.history);
+       }
+       return true;
+     }
+@@ -330,10 +328,13 @@
+         if (k.startsWith(prefix)) delete profile.items[k];
+       }
+       Object.assign(profile.items, row.state.items);
++      for (const state of Object.values(row.state.items || {})) {
++        for (const modalityState of Object.values(state || {})) L.ensureItemHistory(modalityState);
++      }
+       if (Array.isArray(row.state.history)) {
+-        profile.history = (profile.history || []).filter(
++        const local = (profile.history || []).filter(
+           (h) => !h || !String(h.itemKey || "").startsWith(prefix));
+-        profile.history.push(...row.state.history);
++        profile.history = L.mergeHistory(local, row.state.history);
+       }
+     }
+     return true;
+@@ -403,6 +404,7 @@
+       const keepLocal = !applyServerRow(profile, row);
+       if (keepLocal && uploadLocal) uploads.push([rcourse, row.lesson, row.version]);
+     }
++    L.ensureItemHistories(profile);
+     if (uploadLocal) {
+       const c = courseOf(profile, course, true);
+       for (const lesson of Object.keys(c.lessonProgress || {})) {

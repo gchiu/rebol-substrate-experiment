@@ -1,0 +1,320 @@
+--- a/app9455.glon
++++ b/app9455.glon
+@@ -19,7 +19,7 @@
+ app/course: "cantonese-foundations"
+ app/cookie-name: "glsa_session"
+ app/session-ttl: 3600
+-app/state-max: 52000
++app/state-max: 8192
+ 
+ ;; Small JSON helpers.  Glon source strings have no escape sequences, so the
+ ;; characters JSON needs are built as byte strings.
+@@ -152,6 +152,182 @@
+     ]
+ ]
+ 
++app/utf8-range?: func [b lo hi] [
++    either either >= b lo [ <= b hi ] [ 0 ] [ 1 ] [ 0 ]
++]
++
++app/utf8-cont?: func [b] [
++    app/utf8-range? b 128 191
++]
++
++app/utf8-3?: func [s i] [
++    b: s/at s i
++    b1: s/at s + i 1
++    b2: s/at s + i 2
++    either = b 224 [
++        either app/utf8-range? b1 160 191 [ app/utf8-cont? b2 ] [ 0 ]
++    ] [
++        either = b 237 [
++            either app/utf8-range? b1 128 159 [ app/utf8-cont? b2 ] [ 0 ]
++        ] [
++            either app/utf8-cont? b1 [ app/utf8-cont? b2 ] [ 0 ]
++        ]
++    ]
++]
++
++app/utf8-4?: func [s i] [
++    b: s/at s i
++    b1: s/at s + i 1
++    b2: s/at s + i 2
++    b3: s/at s + i 3
++    either = b 240 [
++        either app/utf8-range? b1 144 191 [
++            either app/utf8-cont? b2 [ app/utf8-cont? b3 ] [ 0 ]
++        ] [ 0 ]
++    ] [
++        either = b 244 [
++            either app/utf8-range? b1 128 143 [
++                either app/utf8-cont? b2 [ app/utf8-cont? b3 ] [ 0 ]
++            ] [ 0 ]
++        ] [
++            either app/utf8-cont? b1 [
++                either app/utf8-cont? b2 [ app/utf8-cont? b3 ] [ 0 ]
++            ] [ 0 ]
++        ]
++    ]
++]
++
++app/utf8-ok?: func [s] [
++    i: 0
++    ok: 1
++    loop/while [ < i s/length s ] [
++        b: s/at s i
++        either < b 128 [
++            i: + i 1
++        ] [
++            either app/utf8-range? b 194 223 [
++                either >= + i 1 s/length s [
++                    ok: 0
++                    i: s/length s
++                ] [
++                    either app/utf8-cont? s/at s + i 1 [ i: + i 2 ] [ ok: 0 i: s/length s ]
++                ]
++            ] [
++                either app/utf8-range? b 224 239 [
++                    either >= + i 2 s/length s [
++                        ok: 0
++                        i: s/length s
++                    ] [
++                        either app/utf8-3? s i [ i: + i 3 ] [ ok: 0 i: s/length s ]
++                    ]
++                ] [
++                    either app/utf8-range? b 240 244 [
++                        either >= + i 3 s/length s [
++                            ok: 0
++                            i: s/length s
++                        ] [
++                            either app/utf8-4? s i [ i: + i 4 ] [ ok: 0 i: s/length s ]
++                        ]
++                    ] [
++                        ok: 0
++                        i: s/length s
++                    ]
++                ]
++            ]
++        ]
++    ]
++    ok
++]
++
++app/state-check-sql: s/+ "SELECT CASE WHEN json_valid(?1) = 1 AND json_type(?1) IS 'object' AND json_type(?1, '$.items') IS 'object' AND json_type(?1, '$.history') IS 'array' AND (json_type(?1, '$.prefs') IS NULL OR json_type(?1, '$.prefs') IS 'object') AND (json_type(?1, '$.lesson') IS NULL OR json_type(?1, '$.lesson') IS 'object') AND NOT EXISTS (SELECT 1 FROM json_each(?1) WHERE key NOT IN ('items', 'history', 'prefs', 'lesson')) AND NOT EXISTS ( SELECT 1 FROM json_each(?1, '$.items') AS " s/+ "i WHERE i.type IS NOT 'object' OR length(i.key) < 1 OR length(i.key) > 512 OR (substr(i.key, 1, length(?2) + 1) <> ?2 || ':' AND substr(i.key, 1, length(?3) + 1) <> ?3 || ':') OR EXISTS ( SELECT 1 FROM json_each(i.value) AS m WHERE m.key NOT IN ('reading', 'listening', 'recall', 'character') OR m.type IS NOT 'object' OR json_type(m.value, '$.interval') IS NULL OR json_type(m.value, '$.interval') NOT IN ('integer', 'real') OR json_type(m.value, '$.ease100') IS NULL " s/+ "OR json_type(m.value, '$.ease100') NOT IN ('integer', 'real') OR json_type(m.value, '$.reps') IS NULL OR json_type(m.value, '$.reps') NOT IN ('integer', 'real') OR json_type(m.value, '$.due') IS NULL OR json_type(m.value, '$.due') NOT IN ('integer', 'real') OR json_type(m.value, '$.lapses') IS NULL OR json_type(m.value, '$.lapses') NOT IN ('integer', 'real') OR (json_type(m.value, '$.history') IS NOT NULL AND json_type(m.value, '$.history') IS NOT 'array') OR EXISTS " s/+ "(SELECT 1 FROM json_each(m.value) WHERE key NOT IN ('interval', 'ease100', 'reps', 'due', 'lapses', 'history')) ) ) AND NOT EXISTS ( SELECT 1 FROM json_each(?1, '$.history') AS h WHERE h.type IS NOT 'object' OR EXISTS (SELECT 1 FROM json_each(h.value) WHERE key NOT IN ('id', 'ts', 'itemKey', 'modality', 'rating', 'interval', 'due')) OR json_type(h.value, '$.ts') IS NULL OR json_type(h.value, '$.ts') NOT IN ('integer', 'real') OR json_type(h.value, '$.rating') IS " s/+ "NULL OR json_type(h.value, '$.rating') NOT IN ('integer', 'real') OR json_type(h.value, '$.itemKey') IS NOT 'text' OR json_type(h.value, '$.modality') IS NOT 'text' OR (json_type(h.value, '$.interval') IS NOT NULL AND json_type(h.value, '$.interval') NOT IN ('integer', 'real')) OR (json_type(h.value, '$.due') IS NOT NULL AND json_type(h.value, '$.due') NOT IN ('integer', 'real')) OR (json_type(h.value, '$.id') IS NOT NULL AND json_type(h.value, '$.id') IS NOT " s/+ "'text') OR (substr(json_extract(h.value, '$.itemKey'), 1, length(?2) + 1) <> ?2 || ':' AND substr(json_extract(h.value, '$.itemKey'), 1, length(?3) + 1) <> ?3 || ':') ) AND (json_type(?1, '$.lesson') IS NULL OR ( NOT EXISTS (SELECT 1 FROM json_each(?1, '$.lesson') WHERE key NOT IN ('best', 'reviewEnrolled')) AND (json_type(?1, '$.lesson.best') IS NULL OR json_type(?1, '$.lesson.best') IN ('text', 'null')) AND (json_type(?1, '$.lesson.reviewEnrolled') IS NULL OR " "json_type(?1, '$.lesson.reviewEnrolled') IN ('true', 'false', 'null')) )) THEN 1 ELSE 0 END"
++
++app/finalize-respond: func [request st status message] [
++    sqlite/finalize st
++        func [f] [ app/error-json request status message ]
++        func [e] [ app/error-json request status message ]
++]
++
++app/state-valid?: func [request state course lesson ok bad] [
++    sqlite/prepare app/db app/state-check-sql
++        func [st] [
++            sqlite/bind-text st 1 state
++                func [b1] [
++                    sqlite/bind-text st 2 course
++                        func [b2] [
++                            sqlite/bind-text st 3 lesson
++                                func [b3] [
++                                    sqlite/step st
++                                        func [row] [
++                                            sqlite/finalize st
++                                                func [f] [
++                                                    either row [
++                                                        either = block-at row 0 1 [ ok ] [ bad ]
++                                                    ] [ bad ]
++                                                ]
++                                                func [e] [ app/error-json request 500 "state validation finalize failed" ]
++                                        ]
++                                        func [e] [ app/finalize-respond request st 500 "state validation failed" ]
++                                ]
++                                func [e] [ app/finalize-respond request st 500 "state validation failed" ]
++                        ]
++                        func [e] [ app/finalize-respond request st 500 "state validation failed" ]
++                ]
++                func [e] [ app/finalize-respond request st 500 "state validation failed" ]
++        ]
++        func [e] [ app/error-json request 500 "state validation prepare failed" ]
++]
++
++app/save-store: func [request row course lesson started completed slide state base] [
++    sqlite/prepare app/db
++        "INSERT INTO student_lessons(student_id,course_id,lesson_id,started,completed,last_slide,version,state_json,updated_at) VALUES (?,?,?,?,?,?,1,?,strftime('%s','now')) ON CONFLICT(student_id,course_id,lesson_id) DO UPDATE SET started=excluded.started,completed=excluded.completed,last_slide=excluded.last_slide,version=student_lessons.version+1,state_json=excluded.state_json,updated_at=strftime('%s','now') WHERE student_lessons.version=? RETURNING version"
++        func [st] [
++            sqlite/bind-int st 1 app/student-id row
++                func [b1] [
++                    sqlite/bind-text st 2 course
++                        func [b2] [
++                            sqlite/bind-text st 3 lesson
++                                func [b3] [
++                                    sqlite/bind-int st 4 started
++                                        func [b4] [
++                                            sqlite/bind-int st 5 completed
++                                                func [b5] [
++                                                    sqlite/bind-int st 6 slide
++                                                        func [b6] [
++                                                            sqlite/bind-text st 7 state
++                                                                func [b7] [
++                                                                    sqlite/bind-int st 8 base
++                                                                        func [b8] [
++                                                                            sqlite/step st
++                                                                                func [out] [
++                                                                                    sqlite/finalize st
++                                                                                        func [f] [
++                                                                                            either out [
++                                                                                                app/save-done request block-at out 0
++                                                                                            ] [ app/error-json request 409 "stale lesson version" ]
++                                                                                        ]
++                                                                                        func [e] [ app/error-json request 500 "save finalize failed" ]
++                                                                                ]
++                                                                                func [e] [ app/finalize-respond request st 409 "stale or invalid lesson save" ]
++                                                                        ]
++                                                                        func [e] [ app/finalize-respond request st 500 "save bind failed" ]
++                                                                ]
++                                                                func [e] [ app/finalize-respond request st 500 "save bind failed" ]
++                                                        ]
++                                                        func [e] [ app/finalize-respond request st 500 "save bind failed" ]
++                                                ]
++                                                func [e] [ app/finalize-respond request st 500 "save bind failed" ]
++                                        ]
++                                        func [e] [ app/finalize-respond request st 500 "save bind failed" ]
++                                ]
++                                func [e] [ app/finalize-respond request st 500 "save bind failed" ]
++                        ]
++                        func [e] [ app/finalize-respond request st 500 "save bind failed" ]
++                ]
++                func [e] [ app/finalize-respond request st 500 "save bind failed" ]
++        ]
++        func [e] [ app/error-json request 500 "save prepare failed" ]
++]
++
+ app/find-byte: func [s from ch] [
+     i: from
+     found: -1
+@@ -576,14 +752,23 @@
+     either after [ none ] [ after: "" ]
+     course: app/q request "course"
+     either course [
+-        either app/valid-course course [ none ] [ app/error-json request 400 "invalid course" ]
+-    ] [ course: app/course ]
++        either app/valid-course course [
++            app/sync-query request row course after
++        ] [
++            app/error-json request 400 "invalid course"
++        ]
++    ] [
++        app/sync-query request row app/course after
++    ]
++]
++
++app/sync-query: func [request row course after] [
+     app/sync-body: ""
+     app/sync-count: 0
+     app/sync-last: after
+     app/sync-full: 0
+     sqlite/prepare app/db
+-        "SELECT lesson_id,started,completed,last_slide,version,state_json,updated_at FROM student_lessons WHERE student_id=? AND course_id=? AND lesson_id > ? ORDER BY lesson_id LIMIT 8"
++        "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=? AND course_id=? AND lesson_id > ? ORDER BY lesson_id LIMIT 8"
+         func [st] [
+             sqlite/bind-int st 1 app/student-id row
+                 func [b1] [
+@@ -655,14 +840,26 @@
+     lesson: app/q request "lesson"
+     course: app/q request "course"
+     either course [
+-        either app/valid-course course [ none ] [ app/error-json request 400 "invalid course" ]
+-    ] [ course: app/course ]
++        either app/valid-course course [
++            app/save-valid request row lesson course base
++        ] [
++            app/error-json request 400 "invalid course"
++        ]
++    ] [
++        app/save-valid request row lesson app/course base
++    ]
++]
++
++app/save-valid: func [request row lesson course base] [
+     started: app/parse-int app/q request "started"
+     completed: app/parse-int app/q request "completed"
+     slide: app/parse-int app/q request "slide"
+     base: app/parse-int app/q request "version"
+     state: http/body request
+-    bad: either app/valid-lesson lesson [ 0 ] [ 1 ]
++    bad: 0
++    either lesson [
++        either app/valid-lesson lesson [ none ] [ bad: 1 ]
++    ] [ bad: 1 ]
+     either < started 0 [ bad: 1 ] [ none ]
+     either < completed 0 [ bad: 1 ] [ none ]
+     either < slide 0 [ bad: 1 ] [ none ]
+@@ -672,59 +869,16 @@
+         either > s/length state app/state-max [
+             app/error-json request 413 "lesson state too large"
+         ] [
+-            either < base 0 [
+-                app/error-json request 400 "invalid version"
++            either = app/utf8-ok? state 0 [
++                app/error-json request 400 "invalid UTF-8"
+             ] [
+-                sqlite/prepare app/db
+-                    "INSERT INTO student_lessons(student_id,course_id,lesson_id,started,completed,last_slide,version,state_json,updated_at) VALUES (?,?,?,?,?,?,1,?,strftime('%s','now')) ON CONFLICT(student_id,course_id,lesson_id) DO UPDATE SET started=excluded.started,completed=excluded.completed,last_slide=excluded.last_slide,version=student_lessons.version+1,state_json=excluded.state_json,updated_at=strftime('%s','now') WHERE student_lessons.version=? RETURNING version"
+-                    func [st] [
+-                        sqlite/bind-int st 1 app/student-id row
+-                            func [b1] [
+-                                sqlite/bind-text st 2 course
+-                                    func [b2] [
+-                                        sqlite/bind-text st 3 lesson
+-                                            func [b3] [
+-                                                sqlite/bind-int st 4 started
+-                                                    func [b4] [
+-                                                        sqlite/bind-int st 5 completed
+-                                                            func [b5] [
+-                                                                sqlite/bind-int st 6 slide
+-                                                                    func [b6] [
+-                                                                        sqlite/bind-text st 7 state
+-                                                                            func [b7] [
+-                                                                                sqlite/bind-int st 8 base
+-                                                                                    func [b8] [
+-                                                                                        sqlite/step st
+-                                                                                            func [out] [
+-                                                                                                sqlite/finalize st
+-                                                                                                    func [f] [
+-                                                                                                        either out [
+-                                                                                                            app/save-done request block-at out 0
+-                                                                                                        ] [
+-                                                                                                            app/error-json request 409 "stale lesson version"
+-                                                                                                        ]
+-                                                                                                    ]
+-                                                                                                    func [e] [ app/error-json request 500 "save finalize failed" ]
+-                                                                                            ]
+-                                                                                            func [e] [ app/error-json request 409 "stale or invalid lesson save" ]
+-                                                                                    ]
+-                                                                                    func [e] [ app/error-json request 500 "save bind failed" ]
+-                                                                        ]
+-                                                                        func [e] [ app/error-json request 500 "save bind failed" ]
+-                                                                    ]
+-                                                                    func [e] [ app/error-json request 500 "save bind failed" ]
+-                                                            ]
+-                                                            func [e] [ app/error-json request 500 "save bind failed" ]
+-                                                    ]
+-                                                    func [e] [ app/error-json request 500 "save bind failed" ]
+-                                            ]
+-                                            func [e] [ app/error-json request 500 "save bind failed" ]
+-                                    ]
+-                                    func [e] [ app/error-json request 500 "save bind failed" ]
+-                            ]
+-                            func [e] [ app/error-json request 500 "save bind failed" ]
+-                    ]
+-                    func [e] [ app/error-json request 500 "save prepare failed" ]
++                either < base 0 [
++                    app/error-json request 400 "invalid version"
++                ] [
++                    app/state-valid? request state course lesson
++                        func [] [ app/save-store request row course lesson started completed slide state base ]
++                        func [] [ app/error-json request 400 "invalid state structure" ]
++                ]
+             ]
+         ]
+     ]

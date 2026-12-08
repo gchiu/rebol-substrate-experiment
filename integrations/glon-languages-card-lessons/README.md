@@ -69,6 +69,11 @@ patches/gl-teacher-bridge-safe.patch         bridge-safe teacher hash/create + G
 patches/gl-teacher-progress-page.patch       classroom/progress dashboard + creation form
 patches/gl-teacher-progress-link.patch       visible Student progress link
 patches/gl-integrated-caddy.patch            external 9456 site address
+patches/gl-srs6-learner.js.patch             stable review event ids + history merge
+patches/gl-srs6-cloud.js.patch               restore item history arrays + idempotent history merge
+patches/gl-srs6-app.js.patch                 migration history merge without duplicate collapse
+patches/gl-srs6-app.patch                    server state validation, 8192-byte bound, statement finalization
+patches/gl-srs6-version.patch                build/cache bump to 20261208-srs6
 tools/subset-canto-font.py    reproducible CantoFont repair/subset builder
 tools/canto-font-chars.txt    characters covered by the current CantoFont subset
 tools/validate-content.py     deterministic per-card resource publication gate
@@ -172,6 +177,16 @@ Apply to the staging application tree (not production):
    patch -p1 < integrations/glon-languages-card-lessons/patches/gl-teacher-progress-page.patch
    patch -p1 < integrations/glon-languages-card-lessons/patches/gl-teacher-progress-link.patch
    patch -p1 < integrations/glon-languages-card-lessons/patches/gl-integrated-caddy.patch
+   ```
+
+   Apply the srs6 persistence corrections after the srs5 patches:
+
+   ```sh
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-srs6-learner.js.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-srs6-cloud.js.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-srs6-app.js.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-srs6-app.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-srs6-version.patch
    ```
 
    Install the mandatory content gate beside the application tools and apply

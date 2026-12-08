@@ -1,0 +1,41 @@
+--- a/web/student/app.js
++++ b/web/student/app.js
+@@ -455,16 +455,7 @@
+     for (let i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return rb[i] - ra[i];
+     return 0;
+   })[0];
+-  const history = [];
+-  const seen = new Set();
+-  for (const state of copies) {
+-    for (const h of state.history || []) {
+-      const sig = JSON.stringify(h);
+-      if (seen.has(sig)) continue;
+-      seen.add(sig); history.push(h);
+-    }
+-  }
+-  base.history = history;
++  base.history = copies.reduce((acc, state) => L.mergeHistory(acc, state.history || []), []);
+   base.lapses = Math.max(0, ...copies.map((s) => Number(s.lapses) || 0));
+   return base;
+ }
+@@ -496,17 +487,13 @@
+     }
+   }
+   p.items = out;
+-  const history = [];
+-  const seen = new Set();
++  const mapped = [];
+   for (const entry of p.history || []) {
+     if (!entry) continue;
+     const canonical = canonicalSrsKey(entry.itemKey);
+-    const next = canonical ? Object.assign({}, entry, { itemKey: canonical }) : entry;
+-    const sig = JSON.stringify(next);
+-    if (seen.has(sig)) continue;
+-    seen.add(sig); history.push(next);
++    mapped.push(canonical ? Object.assign({}, entry, { itemKey: canonical }) : entry);
+   }
+-  p.history = history;
++  p.history = L.mergeHistory([], mapped);
+   p.srsIdentityVersion = 2;
+   p.srsMigratedAt = new Date().toISOString();
+   return true;
