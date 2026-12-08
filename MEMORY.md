@@ -744,6 +744,17 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   pending recovery; 41-event 40+1 chunking; legacy migration.  Staging
   deployed and backed up; no production deployment pending Claude's
   independent acceptance.
+- `docs/design/GL-CANTONESE-INTERMEDIATE-02.md` — 2026-12-08, FSI 25
+  upper-intermediate chapter extended from one to six sessions (base
+  `5a43da6`, tag `gl-cantonese-intermediate-01`; update tag
+  `gl-cantonese-intermediate-02`).  Session 1 preserved; Sessions 2–6 add
+  193 cards across correcting misunderstandings, mistaken assumptions,
+  otherwise/advice, question-word constructions and an integrated dialogue.
+  93 new lexicon entries, 170 phrase alignments, 93 vocabulary and 48 sentence
+  audio clips, 207 active characters and a 428,036-byte CantoFont.  Validator
+  31 lessons / 894 cards / 0 errors / 20 informational findings; preview
+  updated at `https://160.30.240.168:9466/student/` (`canto`/`test`) with
+  build `20261208-fsi25-06`.  Production and accounts staging 9456 untouched.
 - `docs/design/GL-CARD-SRS-AUDIT-2026-12-07.md` — 388 due reviews explained:
   194 lesson-specific identities × reading/listening; 42 unique words and 26
   expressions, with 58 synthetic expression identities and 94 duplicate word

@@ -237,6 +237,41 @@
           "bundle": "fsi-original-25-day-01",
           "label": "Session 1",
           "sourceSession": 1
+        },
+        {
+          "id": "fsi-original-25-day-02",
+          "title": "Correcting misunderstandings",
+          "bundle": "fsi-original-25-day-02",
+          "label": "Session 2",
+          "sourceSession": 2
+        },
+        {
+          "id": "fsi-original-25-day-03",
+          "title": "Mistaken assumptions",
+          "bundle": "fsi-original-25-day-03",
+          "label": "Session 3",
+          "sourceSession": 3
+        },
+        {
+          "id": "fsi-original-25-day-04",
+          "title": "Otherwise and giving advice",
+          "bundle": "fsi-original-25-day-04",
+          "label": "Session 4",
+          "sourceSession": 4
+        },
+        {
+          "id": "fsi-original-25-day-05",
+          "title": "Whenever, wherever and whatever",
+          "bundle": "fsi-original-25-day-05",
+          "label": "Session 5",
+          "sourceSession": 5
+        },
+        {
+          "id": "fsi-original-25-day-06",
+          "title": "Integrated conversation",
+          "bundle": "fsi-original-25-day-06",
+          "label": "Session 6",
+          "sourceSession": 6
         }
       ]
     }

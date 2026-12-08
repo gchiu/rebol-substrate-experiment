@@ -1,0 +1,192 @@
+{
+  "note": "GL-CANTONESE-INTERMEDIATE-02 extends the FSI 25 upper-intermediate chapter from one session to six. Session 1 is unchanged. Modern FSI-inspired adaptation, not a verbatim textbook transcription.",
+  "base_commit": "5a43da6",
+  "base_tag": "gl-cantonese-intermediate-01",
+  "build": "20261208-fsi25-06",
+  "tag": "gl-cantonese-intermediate-02",
+  "chapter": {
+    "id": "unit-fsi-original-25",
+    "mainUnitId": "main-2",
+    "title": "FSI 25 — Complex conversational patterns",
+    "sourceCourse": "FSI Cantonese Basic Course, Volume 2",
+    "sourceLessonNumber": 25,
+    "level": "upper-intermediate",
+    "sessions": [
+      {
+        "label": "Session 1",
+        "id": "fsi-original-25-day-01",
+        "title": "Although... still...",
+        "cards": 40,
+        "status": "preserved unchanged"
+      },
+      {
+        "label": "Session 2",
+        "id": "fsi-original-25-day-02",
+        "title": "Correcting misunderstandings",
+        "cards": 38
+      },
+      {
+        "label": "Session 3",
+        "id": "fsi-original-25-day-03",
+        "title": "Mistaken assumptions",
+        "cards": 38
+      },
+      {
+        "label": "Session 4",
+        "id": "fsi-original-25-day-04",
+        "title": "Otherwise and giving advice",
+        "cards": 38
+      },
+      {
+        "label": "Session 5",
+        "id": "fsi-original-25-day-05",
+        "title": "Whenever, wherever and whatever",
+        "cards": 39
+      },
+      {
+        "label": "Session 6",
+        "id": "fsi-original-25-day-06",
+        "title": "Integrated conversation",
+        "cards": 40
+      }
+    ]
+  },
+  "curriculum": {
+    "lessons": 31,
+    "cards": 894,
+    "fsi25_cards": 233,
+    "new_sessions_cards": 193,
+    "beginner_lessons_preserved": 25
+  },
+  "pedagogy": {
+    "focus": "spoken comprehension, oral recall, grammatical substitution and increasingly complex sentences",
+    "reading": "optional; no character-recognition or written build cards in Sessions 2-6",
+    "card_types": [
+      "explain",
+      "introduce",
+      "listen",
+      "recall"
+    ],
+    "session_6_dialogue": "original eight-turn arrangement dialogue, introduced turn by turn, then reconstructed through listening and recall"
+  },
+  "lexicon": {
+    "new_entries": 93,
+    "all_new_entries_have_audio": true,
+    "alignment_policy": "explicit lexical tokens plus punctuation; no player-inferred readings",
+    "new_alignment_counts": {
+      "fsi-original-25-day-02": 34,
+      "fsi-original-25-day-03": 34,
+      "fsi-original-25-day-04": 34,
+      "fsi-original-25-day-05": 34,
+      "fsi-original-25-day-06": 34
+    }
+  },
+  "audio": {
+    "new_word_clips": 92,
+    "new_sentence_clips": 48,
+    "session_1_sentence_clips_preserved": 13,
+    "total_audio_resources_used": 246,
+    "coverage": "every introduce/listen/recall target in Sessions 2-6 has audio; all recall cards have complete answer audio",
+    "reused_word_clips": 1,
+    "note": "93 new vocabulary entries; 92 new word clips plus one reused existing clip (w:留)."
+  },
+  "characters": {
+    "active_characters": 207,
+    "new_character_files": 41,
+    "metadata_only_exceptions": [
+      "㗎",
+      "佢",
+      "冇",
+      "咁",
+      "咗",
+      "哋",
+      "啲",
+      "喺",
+      "嚟",
+      "攰"
+    ],
+    "font": {
+      "chars": 702,
+      "glyphs": 708,
+      "bytes": 428036,
+      "sha256": "5ea5cf94dd93a62f79c513a3d56833a06e018cad5fd2ffd8c2a10fc9ad7f3503"
+    }
+  },
+  "validation": {
+    "command": "python3 tools/validate-content.py --content web --source-index tools/makemeahanzi-graphics.txt --base-url http://127.0.0.1:9950",
+    "lessons": 31,
+    "cards": 894,
+    "audio_resources": 246,
+    "characters": 207,
+    "errors": 0,
+    "informational_findings": 20,
+    "informational_detail": [
+      "10 character_decomposition_missing",
+      "10 character_source_geometry_absent"
+    ],
+    "http_check": "temporary loopback static server; all lesson, audio, character, font, JavaScript and manifest URLs resolved",
+    "session_audit": [
+      {
+        "session": 1,
+        "cards": 40,
+        "target_bearing": 34,
+        "with_jyutping": 34,
+        "recall": 7,
+        "recall_audio": 7
+      },
+      {
+        "session": 2,
+        "cards": 38,
+        "target_bearing": 34,
+        "with_jyutping": 34,
+        "recall": 11,
+        "recall_audio": 11
+      },
+      {
+        "session": 3,
+        "cards": 38,
+        "target_bearing": 34,
+        "with_jyutping": 34,
+        "recall": 10,
+        "recall_audio": 10
+      },
+      {
+        "session": 4,
+        "cards": 38,
+        "target_bearing": 34,
+        "with_jyutping": 34,
+        "recall": 10,
+        "recall_audio": 10
+      },
+      {
+        "session": 5,
+        "cards": 39,
+        "target_bearing": 34,
+        "with_jyutping": 34,
+        "recall": 10,
+        "recall_audio": 10
+      },
+      {
+        "session": 6,
+        "cards": 40,
+        "target_bearing": 34,
+        "with_jyutping": 34,
+        "recall": 12,
+        "recall_audio": 12
+      }
+    ]
+  },
+  "preview": {
+    "url": "https://160.30.240.168:9466/student/",
+    "auth": "canto / test",
+    "service": "glon-fsi-preview.service",
+    "root": "/var/tmp/glon-fsi-fsi25-06-preview-web",
+    "build": "20261208-fsi25-06",
+    "defaultMainUnitId": "main-2",
+    "defaultUnitId": "unit-fsi-original-25",
+    "session_6_verified": "goals screen and Slide 1 of 40 loaded with 0 page errors",
+    "note": "Preview only. Production and accounts staging on 9456 were not changed."
+  },
+  "production": "No production deployment.",
+  "engineering_staging": "Accounts staging on 9456 and its database were not modified."
+}
