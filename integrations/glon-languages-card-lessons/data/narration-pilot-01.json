@@ -2,20 +2,15 @@
   "schema": "glon-narration-plan",
   "version": 1,
   "lessonId": "narration-pilot-01",
-  "bundleHash": "a0f30259",
+  "bundleHash": "675dcf49",
   "cards": [
     {
       "slide": 1,
       "segments": [
         {
           "lang": "en",
-          "text": "Narration plays the teaching instructions and examples before the answer.",
-          "audio": "nar-en-6cf814c9e8"
-        },
-        {
-          "lang": "en",
-          "text": "Use Replay narration to hear the sequence again.",
-          "audio": "nar-en-68660563eb"
+          "text": "Listen to the spoken narration. Then answer aloud before revealing the model.",
+          "audio": "nar-en-fb1b4c883b"
         }
       ]
     },
@@ -24,18 +19,18 @@
       "segments": [
         {
           "lang": "en",
-          "text": "Alternating English and Cantonese examples.",
-          "audio": "nar-en-23f7fe2f93"
+          "text": "Listen to the example.",
+          "audio": "nar-en-507147cb5c"
         },
         {
           "lang": "yue",
           "text": "咁做啦。",
-          "audio": "咁做啦。"
+          "audio": "nar-yue-gam2-zou6-laa1"
         },
         {
           "lang": "en",
-          "text": "This means do it this way.",
-          "audio": "nar-en-3439665027"
+          "text": "This means: do it this way.",
+          "audio": "nar-en-ac57fea116"
         }
       ]
     },
@@ -44,8 +39,8 @@
       "segments": [
         {
           "lang": "en",
-          "text": "What are you drinking?",
-          "audio": "nar-en-f9a0c3b8ab"
+          "text": "Say: I'm drinking coffee.",
+          "audio": "nar-en-a1cf236123"
         }
       ]
     },
@@ -59,8 +54,8 @@
         },
         {
           "lang": "en",
-          "text": "Answer aloud in Cantonese.",
-          "audio": "nar-en-ef633010f0"
+          "text": "Answer the question in Cantonese.",
+          "audio": "nar-en-b1426156dc"
         }
       ]
     },
@@ -79,8 +74,8 @@
         },
         {
           "lang": "en",
-          "text": "Now say it with tea.",
-          "audio": "nar-en-f083de1911"
+          "text": "Now say it with this word.",
+          "audio": "nar-en-6f0f617ea2"
         }
       ]
     },
@@ -94,8 +89,8 @@
         },
         {
           "lang": "en",
-          "text": "Turn it into a question about what you are drinking.",
-          "audio": "nar-en-cba5df8498"
+          "text": "Ask what someone else is drinking.",
+          "audio": "nar-en-275518b274"
         }
       ]
     },
@@ -104,8 +99,8 @@
       "segments": [
         {
           "lang": "en",
-          "text": "The reveal plays only the model answer. Narration never includes the answer.",
-          "audio": "nar-en-bb119f33d1"
+          "text": "Replay the narration. Answer aloud, and reveal the model only when you have finished.",
+          "audio": "nar-en-bd30d612a3"
         }
       ]
     }

@@ -1,18 +1,18 @@
 lesson-title: "Spoken teaching pilot"
-lesson-objective: "Hear the teaching sequence in English and Cantonese, answer aloud, then reveal the model."
+lesson-objective: "Practise listening to spoken Cantonese, answering aloud, substituting a cued word and changing a statement into a question."
 cards: reduce [
-  explain "Narration plays the teaching instructions and examples before the answer. Use Replay narration to hear the sequence again."
-  narrate [ "en:Narration plays the teaching instructions and examples before the answer." "en:Use Replay narration to hear the sequence again." ]
-  explain "Alternating English and Cantonese: 咁做啦 means do it this way."
-  narrate [ "en:Alternating English and Cantonese examples." "yue:咁做啦。" "en:This means do it this way." ]
-  recall "What are you drinking?" "我飲緊咖啡。" "I'm drinking coffee." "我飲緊咖啡。"
-  narrate [ "en:What are you drinking?" ]
-  recall "Answer aloud in Cantonese." "我飲緊咖啡。" "I'm drinking coffee." "我飲緊咖啡。"
-  narrate [ "yue:你飲緊咩呀？" "en:Answer aloud in Cantonese." ]
+  explain "Instruction: Listen to the spoken narration, then answer aloud before revealing the model."
+  narrate [ "en:Listen to the spoken narration. Then answer aloud before revealing the model." ]
+  explain "咁做啦 (gam2 zou6 laa1) means 'Do it this way'."
+  narrate [ "en:Listen to the example." "yue:咁做啦。" "en:This means: do it this way." ]
+  recall "Say: I'm drinking coffee." "我飲緊咖啡。" "I'm drinking coffee." "我飲緊咖啡。"
+  narrate [ "en:Say: I'm drinking coffee." ]
+  recall "Answer the question in Cantonese." "我飲緊咖啡。" "Example answer: I'm drinking coffee." "我飲緊咖啡。"
+  narrate [ "yue:你飲緊咩呀？" "en:Answer the question in Cantonese." ]
   recall "Substitute the cued word for 'coffee'." "我飲緊茶。" "I'm drinking tea." "nar-yue-wo-drink-tea"
-  narrate [ "yue:我飲緊咖啡。" "yue:茶" "en:Now say it with tea." ]
-  recall "Turn it into a question about what you are drinking." "你飲緊咩呀？" "What are you drinking?" "你飲緊咩呀？"
-  narrate [ "yue:我飲緊咖啡。" "en:Turn it into a question about what you are drinking." ]
-  explain "The reveal plays only the model answer; narration never includes it."
-  narrate [ "en:The reveal plays only the model answer. Narration never includes the answer." ]
+  narrate [ "yue:我飲緊咖啡。" "yue:茶" "en:Now say it with this word." ]
+  recall "Ask what someone else is drinking." "你飲緊咩呀？" "What are you drinking?" "你飲緊咩呀？"
+  narrate [ "yue:我飲緊咖啡。" "en:Ask what someone else is drinking." ]
+  explain "Practice: Replay the narration, answer aloud, and reveal the model only when you have finished."
+  narrate [ "en:Replay the narration. Answer aloud, and reveal the model only when you have finished." ]
 ]
