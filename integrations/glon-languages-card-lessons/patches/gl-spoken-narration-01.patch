@@ -1,6 +1,14 @@
---- a/web/host.js	2026-12-08 20:10:52.345520756 +0000
-+++ b/web/host.js	2026-12-08 20:10:52.353520840 +0000
-@@ -255,6 +255,7 @@
+--- a/web/host.js	2026-12-08 20:12:14.650380996 +0000
++++ /var/tmp/glon-fsi-fsi28-preview-web/host.js	2026-12-08 20:13:23.431099802 +0000
+@@ -200,6 +200,7 @@
+   return (items || []).map((x) => "<li>" + escHtml(x) + "</li>").join("");
+ }
+ function showGoalsScreen() {
++  stopNarration();
+   if (!lessonMeta) { route("study"); return; }
+   const completed = !!lessonMeta.completed;
+   closeSlideDrawer();
+@@ -255,6 +256,7 @@
    while (currentContentIndex < target && guard++ < 200 && !document.querySelector("#glon-root .card.complete")) event("next");
    jumping = false;
    updateLessonChrome();
@@ -8,7 +16,7 @@
  }
  function restoreTo(contentIndex) {
    enterContentShell();
-@@ -282,6 +283,7 @@
+@@ -282,6 +284,7 @@
    restoring = false;
    jumping = false;
    updateLessonChrome();
@@ -16,7 +24,7 @@
    saveLastSlide(currentContentIndex);
  }
  function startContentAt(contentIndex) {
-@@ -299,6 +301,7 @@
+@@ -299,6 +302,7 @@
    }
    jumping = false;
    updateLessonChrome();
@@ -24,7 +32,7 @@
  }
  function buildSlideNavigator() {
    const navBtn = document.getElementById("navigator-btn");
-@@ -429,6 +432,7 @@
+@@ -429,6 +433,7 @@
    }
  }
  function replayAudio(rid) {
@@ -32,7 +40,7 @@
    if (!currentAudio || (rid && currentAudio.dataset.rid !== rid)) { if (rid) playAudio(rid, currentRate); return; }
    if (!currentAudio.dataset.rid) return;
    const token = ++playToken;
-@@ -458,7 +462,11 @@
+@@ -458,7 +463,11 @@
    closeWordPop();
    if (token !== "reveal") pendingRecallReveal = null;
    else if (!restoring && !jumping && !goalsVisible) pendingRecallReveal = { step: currentContentIndex };
@@ -45,7 +53,7 @@
    if (token === "restart") completionSent = false;
    if (token === "restart" && !restoring && adaptiveEnabled) clearAdaptiveLog();
    if (token === "remembered" || token === "reveal") recordScore(token);
-@@ -563,6 +571,15 @@
+@@ -563,6 +572,15 @@
  let audioMuted = false;
  let pendingRecallReveal = null;
  let autoPlayStep = null;
@@ -61,7 +69,7 @@
  
  function updateAudioButtons() {
    const slowRate = !!(currentAudio && Math.abs((currentAudio.playbackRate || 1) - 1) > 0.01);
-@@ -580,9 +597,100 @@
+@@ -580,9 +598,100 @@
    for (const b of document.querySelectorAll("#glon-root [data-glon-event='audio-slow']")) b.textContent = slowLabel;
  }
  
@@ -162,7 +170,7 @@
    updateAudioButtons();
  }
  
-@@ -613,6 +721,7 @@
+@@ -613,6 +722,7 @@
  }
  
  function playAudio(resourceId, rate, text) {
@@ -170,7 +178,7 @@
    if (audioMuted) {
      setStatus("Audio is muted — enable sound in Settings to listen");
      return;
-@@ -1040,6 +1149,14 @@
+@@ -1040,6 +1150,14 @@
    playAudio(rid, 1, card.querySelector(".answer .target")?.textContent || "");
  }
  
@@ -185,7 +193,7 @@
  function postRender() {
    // A popover must never outlive the render it describes (e.g. keyboard
    // navigation to another phrase), otherwise it shows stale lexical data.
-@@ -1058,6 +1175,8 @@
+@@ -1058,6 +1176,8 @@
    // that fail during playback.
    ensureReplayControl();
    updateLessonChrome();
@@ -194,7 +202,7 @@
    // A reveal is a one-shot request.  It is deliberately independent of the
    // general slide autoplay preference and can never leak into a later render.
    if (pendingRecallReveal) {
-@@ -1067,7 +1186,10 @@
+@@ -1067,7 +1187,10 @@
        playRecallAnswerOnce();
      }
    }
@@ -206,7 +214,7 @@
      autoPlayStep = currentContentIndex;
      const b = document.querySelector("#glon-root [data-glon-event='audio-play']");
      if (b) b.click();
-@@ -1503,6 +1625,20 @@
+@@ -1503,6 +1626,20 @@
    autoPlay = localStorage.getItem("glon-autoplay") === "true";
    if (ap) { ap.checked = autoPlay; ap.addEventListener("change", () => { autoPlay = ap.checked; localStorage.setItem("glon-autoplay", String(autoPlay)); if (autoPlay) { autoPlayStep = null; postRender(); } }); }
  
@@ -227,7 +235,7 @@
    // Explicit mute preference.  It suppresses automatic recall playback and
    // manual playback; the replay control stays visible so the student can
    // discover it after turning sound back on.
-@@ -1569,6 +1705,8 @@
+@@ -1569,6 +1706,8 @@
  function phraseText() { const el = document.querySelector(".target"); return el ? el.textContent : ""; }
  
  document.addEventListener("click", (ev) => {
@@ -236,8 +244,8 @@
    const replay = ev.target.closest("[data-audio-replay]");
    if (replay) { replayAudio(replay.getAttribute("data-audio-replay")); return; }
    const t = ev.target.closest("[data-glon-event]");
---- a/web/student/app.js	2026-12-08 20:10:52.345520756 +0000
-+++ b/web/student/app.js	2026-12-08 20:10:52.353520840 +0000
+--- a/web/student/app.js	2026-12-08 20:12:14.654381037 +0000
++++ /var/tmp/glon-fsi-fsi28-preview-web/student/app.js	2026-12-08 20:02:19.464156700 +0000
 @@ -232,6 +232,15 @@
    return { type: "Activity", text: "Activity" };
  }
@@ -340,8 +348,8 @@
      setStatus("Loading " + les.title + "…");
    } catch (e) {
      showLessonLoading("Could not load lesson");
---- a/web/preview.html	2026-12-08 20:10:52.349520798 +0000
-+++ b/web/preview.html	2026-12-08 20:10:52.357520881 +0000
+--- a/web/preview.html	2026-12-08 20:12:14.654381037 +0000
++++ /var/tmp/glon-fsi-fsi28-preview-web/preview.html	2026-12-08 20:11:26.801880902 +0000
 @@ -4,7 +4,7 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -371,8 +379,8 @@
 +<script src="register-sw.js?v=20261208-narration-pilot-02"></script>
  </body>
  </html>
---- a/web/style.css	2026-12-08 20:10:52.349520798 +0000
-+++ b/web/style.css	2026-12-08 20:10:52.357520881 +0000
+--- a/web/style.css	2026-12-08 20:12:14.654381037 +0000
++++ /var/tmp/glon-fsi-fsi28-preview-web/style.css	2026-12-08 20:11:26.801880902 +0000
 @@ -5,7 +5,7 @@
  
  @font-face {
