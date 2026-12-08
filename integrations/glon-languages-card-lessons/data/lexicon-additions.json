@@ -12601,6 +12601,132 @@
       ],
       "used": true,
       "audioMissing": false
+    },
+    {
+      "id": "w:nar-coffee",
+      "traditional": "我飲緊咖啡。",
+      "simplified": "我飲緊咖啡。",
+      "jyutping": "ngo5 jam2 gan2 gaa3 fe1",
+      "gloss": "I am drinking coffee.",
+      "pos": "phrase",
+      "audio": "我飲緊咖啡。",
+      "note": "Narration pilot.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": ""
+        },
+        {
+          "char": "飲",
+          "simplified": "飲",
+          "jyutping": "jam2",
+          "gloss": ""
+        },
+        {
+          "char": "緊",
+          "simplified": "緊",
+          "jyutping": "gan2",
+          "gloss": ""
+        },
+        {
+          "char": "咖",
+          "simplified": "咖",
+          "jyutping": "gaa3",
+          "gloss": ""
+        },
+        {
+          "char": "啡",
+          "simplified": "啡",
+          "jyutping": "fe1",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:nar-what-drink",
+      "traditional": "你飲緊咩呀？",
+      "simplified": "你飲緊咩呀？",
+      "jyutping": "nei5 jam2 gan2 me1 aa3",
+      "gloss": "What are you drinking?",
+      "pos": "phrase",
+      "audio": "你飲緊咩呀？",
+      "note": "Narration pilot.",
+      "characters": [
+        {
+          "char": "你",
+          "simplified": "你",
+          "jyutping": "nei5",
+          "gloss": ""
+        },
+        {
+          "char": "飲",
+          "simplified": "飲",
+          "jyutping": "jam2",
+          "gloss": ""
+        },
+        {
+          "char": "緊",
+          "simplified": "緊",
+          "jyutping": "gan2",
+          "gloss": ""
+        },
+        {
+          "char": "咩",
+          "simplified": "咩",
+          "jyutping": "me1",
+          "gloss": ""
+        },
+        {
+          "char": "呀",
+          "simplified": "呀",
+          "jyutping": "aa3",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:nar-tea",
+      "traditional": "我飲緊茶。",
+      "simplified": "我飲緊茶。",
+      "jyutping": "ngo5 jam2 gan2 caa4",
+      "gloss": "I am drinking tea.",
+      "pos": "phrase",
+      "audio": "nar-yue-wo-drink-tea",
+      "note": "Narration pilot.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": ""
+        },
+        {
+          "char": "飲",
+          "simplified": "飲",
+          "jyutping": "jam2",
+          "gloss": ""
+        },
+        {
+          "char": "緊",
+          "simplified": "緊",
+          "jyutping": "gan2",
+          "gloss": ""
+        },
+        {
+          "char": "茶",
+          "simplified": "茶",
+          "jyutping": "caa4",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
     }
   ],
   "lessons": {

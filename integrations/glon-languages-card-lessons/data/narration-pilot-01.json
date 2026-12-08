@@ -1,0 +1,113 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "narration-pilot-01",
+  "bundleHash": "a0f30259",
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Narration plays the teaching instructions and examples before the answer.",
+          "audio": "nar-en-6cf814c9e8"
+        },
+        {
+          "lang": "en",
+          "text": "Use Replay narration to hear the sequence again.",
+          "audio": "nar-en-68660563eb"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Alternating English and Cantonese examples.",
+          "audio": "nar-en-23f7fe2f93"
+        },
+        {
+          "lang": "yue",
+          "text": "咁做啦。",
+          "audio": "咁做啦。"
+        },
+        {
+          "lang": "en",
+          "text": "This means do it this way.",
+          "audio": "nar-en-3439665027"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "What are you drinking?",
+          "audio": "nar-en-f9a0c3b8ab"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "你飲緊咩呀？",
+          "audio": "你飲緊咩呀？"
+        },
+        {
+          "lang": "en",
+          "text": "Answer aloud in Cantonese.",
+          "audio": "nar-en-ef633010f0"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "我飲緊咖啡。",
+          "audio": "我飲緊咖啡。"
+        },
+        {
+          "lang": "yue",
+          "text": "茶",
+          "audio": "word-caa4"
+        },
+        {
+          "lang": "en",
+          "text": "Now say it with tea.",
+          "audio": "nar-en-f083de1911"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "我飲緊咖啡。",
+          "audio": "我飲緊咖啡。"
+        },
+        {
+          "lang": "en",
+          "text": "Turn it into a question about what you are drinking.",
+          "audio": "nar-en-cba5df8498"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The reveal plays only the model answer. Narration never includes the answer.",
+          "audio": "nar-en-bb119f33d1"
+        }
+      ]
+    }
+  ]
+}

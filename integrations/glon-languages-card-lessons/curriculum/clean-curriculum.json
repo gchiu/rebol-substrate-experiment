@@ -461,6 +461,31 @@
           "sourceSession": 6
         }
       ]
+    },
+    {
+      "id": "unit-narration-pilot",
+      "mainUnitId": "main-2",
+      "number": 5,
+      "title": "Narration pilot — spoken teaching",
+      "status": "preview",
+      "level": "upper-intermediate",
+      "entryPoint": true,
+      "intendedEntryFrom": "Mango Cantonese completion",
+      "prerequisites": [],
+      "requiresCompletion": false,
+      "sourceCourse": "GL-CANTONESE-SPOKEN-NARRATION-IMPLEMENTATION-01 pilot",
+      "sourceLessonNumber": null,
+      "sourcePages": "",
+      "description": "A short pilot of spoken English and Cantonese teaching narration, ordered playback, replay, and four oral response modes.",
+      "lessons": [
+        {
+          "id": "narration-pilot-01",
+          "title": "Spoken teaching pilot",
+          "bundle": "narration-pilot-01",
+          "label": "Pilot",
+          "sourceSession": 1
+        }
+      ]
     }
   ]
 }
