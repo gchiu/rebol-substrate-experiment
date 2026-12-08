@@ -302,8 +302,9 @@ static int http_dispatch(unsigned long id, const char *method,
     }
     hs_text(&b, " ] ]");
     if (b.overflow || b.len + 1 >= b.cap) {
+        /* Nothing reached Glon: refuse this request only (413). */
         snprintf(err, errcap, "dispatch source is too large");
-        return -1;
+        return -2;
     }
     src[b.len] = 0;
 
@@ -422,10 +423,18 @@ static int http_take_headers(cell hv, http_response *out,
     return 0;
 }
 
+/* GL-RUNTIME-REQUEST-ISOLATION: once the response is known to belong to the
+ * active request (a 5-item BLOCK whose id matches), a bad status, content
+ * type, header or body is that response's fault: *rejected is set and the
+ * caller answers the request with a 500 and keeps serving.  A malformed
+ * envelope or a mismatched id remains fatal (the session's request
+ * bookkeeping can no longer be trusted). */
 static int http_take_response(unsigned long expected, http_response *out,
-                              int *have, char *err, size_t errcap) {
+                              int *have, int *rejected,
+                              char *err, size_t errcap) {
     r0_s1_outcome oc;
     *have = 0;
+    *rejected = 0;
     if (http_run_expression("[ http/take-response ]", &oc) != 0 ||
         oc.status != R0S1_OUT_OK) {
         http_outcome_text(&oc, err, errcap);
@@ -465,17 +474,22 @@ static int http_take_response(unsigned long expected, http_response *out,
     long status = (long)int_val(sv);
     if (status < 100 || status > 599) {
         snprintf(err, errcap, "response status %ld is out of range", status);
-        return -1;
+        *rejected = 1;
+        return 0;
     }
     out->status = (int)status;
     size_t tlen = 0;
     if (copy_glon_string(tv, (unsigned char *)out->ctype,
                          GLON_HTTP_CTYPE_CAP - 1, &tlen, err, errcap) != 0) {
-        return -1;
+        *rejected = 1;
+        return 0;
     }
     out->ctype[tlen] = 0;
-    if (http_take_headers(hv, out, err, errcap) != 0) return -1;
-    if (http_take_body(bv, out, err, errcap) != 0) return -1;
+    if (http_take_headers(hv, out, err, errcap) != 0 ||
+        http_take_body(bv, out, err, errcap) != 0) {
+        *rejected = 1;
+        return 0;
+    }
     *have = 1;
     return 0;
 }
@@ -594,8 +608,13 @@ static void http_serve(unsigned long id, const char *method, const char *path,
                        http_response *r, http_turn *t) {
     char err[256];
     memset(t, 0, sizeof *t);
-    if (http_dispatch(id, method, path, query, body, body_len, ri,
-                      err, sizeof err) != 0) {
+    int dr = http_dispatch(id, method, path, query, body, body_len, ri,
+                           err, sizeof err);
+    if (dr == -2) {
+        fprintf(stderr, "glon: http: request %lu rejected: %s\n", id, err);
+        t->error = 1;
+        http_fill_text(r, 413, "text/plain; charset=utf-8", "request too large");
+    } else if (dr != 0) {
         fprintf(stderr, "glon: http: dispatch %lu: %s\n", id, err);
         t->error = t->fatal = 1;
         http_fill_text(r, 500, "text/plain; charset=utf-8", "Glon dispatch failed");
@@ -604,11 +623,15 @@ static void http_serve(unsigned long id, const char *method, const char *path,
         t->error = t->fatal = 1;
         http_fill_text(r, 500, "text/plain; charset=utf-8", "Glon service drain failed");
     } else {
-        int have = 0;
-        if (http_take_response(id, r, &have, err, sizeof err) != 0) {
+        int have = 0, rejected = 0;
+        if (http_take_response(id, r, &have, &rejected, err, sizeof err) != 0) {
             fprintf(stderr, "glon: http: response %lu: %s\n", id, err);
             t->error = t->fatal = 1;
             http_fill_text(r, 500, "text/plain; charset=utf-8", "Glon response failed");
+        } else if (rejected) {
+            fprintf(stderr, "glon: http: response %lu rejected: %s\n", id, err);
+            t->error = 1;
+            http_fill_text(r, 500, "text/plain; charset=utf-8", "invalid response");
         } else if (!have) {
             t->error = 1;
             http_fill_text(r, 500, "text/plain; charset=utf-8", "no response");
@@ -1150,6 +1173,11 @@ int glon_http_run(const glon_http_config *cfg, int report,
     signal_stop_flag = 0;
 #endif
 
+    /* Results the CLI printed while loading the program (a final function
+     * value prints "#[func]") sit in stdout's buffer when it is redirected;
+     * write them now so a log shows them in order with the server's stderr
+     * diagnostics, not after them at exit (GL-RUNTIME-REQUEST-ISOLATION). */
+    fflush(stdout);
     struct mg_context *ctx = mg_start(&callbacks, NULL, options);
     if (!ctx) {
         snprintf(err, errcap,

@@ -1002,6 +1002,30 @@ a resource error or halt still stops the server. `http/current` now stays set
 until `http/take-response` in both modes. Tests: `make https-bridge-test`
 (the stall suite in both modes, `tests/https-bridge/`).
 
+**[DECISION] GL-RUNTIME-REQUEST-ISOLATION (2026-12-08) [IMPLEMENTED, LOCAL].**
+Found by the Glon Languages srs4 acceptance test: a student's progress save
+bound a 9 KB text to SQLite; `take_sqlite_request` refused the field over
+`GLON_SQLITE_FIELD_CAP` (8,192) by failing the whole drain, which the bridge
+treats as fatal, so one request stopped the server for every student
+(systemd restarted it; each retry crashed it again). Rule: an error the host
+can still route to its request is that request's error. Once a sec/SQLite
+request's envelope (`[id op fields]`, valid id and op, built by the library)
+is sound, a field that is not a `STRING!` or exceeds the cap is answered
+through the normal failure closure (SQLite `'malformed`/`'too-large`, sec a
+failure text) and the drain goes on; once a response block's id matches the
+active request, a bad status, content type, header or body gives that request
+500 "invalid response" (`errors` counts it); a source-mode dispatch that
+cannot be built gives 413. Envelope errors, a mismatched id, a corrupt length
+and resource errors remain fatal. The field caps are unchanged: raising them
+would only move the failure. All in the sec/SQLite drivers of `glon.c` and in
+`glon_http.c`; no S1 file changes. The stray `#[func]` lines in server logs are
+the CLI's printed value of the program (its last value is a function), held
+in stdout's buffer until exit; the HTTP start now flushes stdout. The garbled
+line seen once ("bind#[func]figuration") came from a launch that opened the
+log twice (`> log 2> log`); use `>> log 2>&1`. Test: `make https-bridge-test`
+section 12 (32 concurrent valid clients while one sends oversized and
+malformed requests).
+
 **[DECISION] ACCT-R R3 `--http-root DIR` (2026-12-07) [IMPLEMENTED, LOCAL].**
 The production L4A behaviour (`glon-languages/bench/glon-l4a-static.patch`),
 hardened. Off unless given; the root must be an existing directory. In the

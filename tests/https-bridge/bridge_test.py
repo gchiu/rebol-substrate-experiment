@@ -30,6 +30,13 @@ least 1,048,576 cells, e.g. MEM_PROFILE=server):
  10 SIGTERM (Windows: the stop event) while a request runs and others wait:
     it finishes with 200, the queued ones get 503, the server exits 0
  11 the server's report: no errors beyond the deliberate ones
+ 12 request isolation (GL-RUNTIME-REQUEST-ISOLATION; native bridge): an
+    SQLite bind over the 8192-byte field cap, a bind of an INTEGER, a sec
+    input over the 1024-byte field cap and a response with an INTEGER content
+    type each fail only their own request (413, 422, 500, 500) while 32
+    concurrent clients store and hash valid data; every valid SQLite write is
+    kept, the server goes on serving and exits 0, and stderr names each
+    rejected request and never a drain failure
 
 usage: bridge_test.py --glon ./glon
 """
@@ -248,9 +255,62 @@ def main():
         check(st == 413, "65,537-byte body refused with 413 (got %s)" % st)
         check(req("POST", "/echo?n", body=b"x", headers={"X-CSRF-Token": "nat"}) == (200, b"POST|n|x|nat"),
               "native bridge echo")
+
+        print("== 12 request isolation")
+        check(req("POST", "/putb", body=b"v" * 8192) == (200, b"stored"), "8,192-byte SQLite field stored")
+        check(req("POST", "/putb", body=b"v" * 8193) == (413, b"field rejected"),
+              "8,193-byte SQLite field: this request fails (413)")
+        check(req("GET", "/put-int") == (422, b"field rejected"), "INTEGER SQLite field: this request fails (422)")
+        check(req("POST", "/shab", body=b"s" * 1025) == (500, b"service failed"),
+              "1,025-byte sec field: this request fails (500)")
+        check(req("GET", "/bad-ctype") == (500, b"invalid response"), "INTEGER content type: 500 invalid response")
+        st, b = req("GET", "/put?iso-base")
+        if st != 200 or not b.isdigit():
+            raise SystemExit("FAIL: the server stopped serving after the bad requests (%s); HTTPS_BRIDGE FAIL" % (st,))
+        before = int(b)
+        stop = threading.Event()
+        bad_seen = []
+        def attacker():
+            k = 0
+            while not stop.is_set():
+                path, body = [("/putb", b"x" * 9000), ("/put-int", None),
+                              ("/shab", b"y" * 2000), ("/bad-ctype", None)][k % 4]
+                bad_seen.append((path, req("POST" if body else "GET", path, body=body)[0])); k += 1
+        at = threading.Thread(target=attacker); at.start()
+        def good(i):
+            errs = []
+            for k in range(6):
+                tok = "g%dk%d" % (i, k)
+                if k % 2:
+                    st, b = req("GET", "/sha?" + tok)
+                    if (st, b) != (200, hashlib.sha256(tok.encode()).hexdigest().encode()): errs.append((tok, st, b[:40]))
+                else:
+                    st, b = req("POST", "/putb", body=tok.encode() * 50)
+                    if (st, b) != (200, b"stored"): errs.append((tok, st, b[:40]))
+            return errs
+        res = parallel(good, 32)
+        stop.set(); at.join()
+        errs = [e for r in res for e in r]
+        check(not errs, "32 clients x 6 valid requests answered during the bad ones" if not errs
+              else "valid requests failed: %s" % errs[:3])
+        want = {"/putb": 413, "/put-int": 422, "/shab": 500, "/bad-ctype": 500}
+        wrong = [x for x in bad_seen if x[1] != want[x[0]]]
+        check(len(bad_seen) >= 8 and not wrong,
+              "%d concurrent bad requests each failed alone" % len(bad_seen) if not wrong else "bad requests: %s" % wrong[:3])
+        after = int(req("GET", "/put?iso-final")[1])
+        check(after == before + 32 * 3 + 1, "every valid SQLite write kept (%d -> %d)" % (before, after))
+        check(req("POST", "/putb", body=b"z" * 100) == (200, b"stored"), "a valid write after the bad ones succeeds")
+        n_bad_ctype = 1 + sum(1 for x in bad_seen if x[0] == "/bad-ctype")
     finally:
-        rc, _ = finish(p, sig=2)
+        rc, err = finish(p, sig=2)
+    f = report(err)
     check(rc == 0, "native server exited %s" % rc)
+    check("service drain failed" not in err and "dispatch" not in err,
+          "no drain or dispatch failure reported")
+    check(err.count("sqlite: request") >= 2 and "sec: request" in err and "rejected: response field is not a STRING!" in err,
+          "stderr names the rejected SQLite, sec and response requests")
+    check(f.get("errors") == str(n_bad_ctype),
+          "report counts only the %d refused responses as errors (%s)" % (n_bad_ctype, f.get("errors")))
 
     print("== 8 queue timeout")
     p = start(glon, work, "--http-threads", "4")

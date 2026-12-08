@@ -1267,12 +1267,21 @@ static int sqlite_append_row_expr(char *src, size_t cap, int *used,
     return 0;
 }
 
+/* GL-RUNTIME-REQUEST-ISOLATION.  A request whose envelope is sound (a BLOCK of
+ * [id op fields] with a valid id and op, built by sqlite.glon) but whose
+ * application-supplied field is not a STRING! or exceeds the field cap is one
+ * bad request, not a broken runtime: *rejected receives the status to reply
+ * with, err the reason, and the caller answers that id through the normal
+ * failure path.  Envelope errors remain fatal: they mean the library's queue
+ * or the session is corrupt, and no reply could be routed. */
 static int take_sqlite_request(glon_sqlite_request *req, uint32_t *id,
-                               int *pending, char *err, size_t errcap) {
+                               int *pending, int *rejected,
+                               char *err, size_t errcap) {
     static const char expr[] = "[ sqlite/take-request ]";
     r0_s1_outcome oc;
     (void)run_expression(expr, &oc);
     *pending = 0;
+    *rejected = 0;
     if (oc.status != R0S1_OUT_OK) {
         snprintf(err, errcap, "sqlite/take-request failed (status %d)", oc.status);
         return -1;
@@ -1312,17 +1321,27 @@ static int take_sqlite_request(glon_sqlite_request *req, uint32_t *id,
     memset(req, 0, sizeof *req);
     req->op = op;
     req->nfields = (unsigned)nf;
+    *id = rid;
     for (cell i = 0; i < nf; i++) {
         cell sv = M[fp + BLK_DATA + i];
         if (r0_tag(sv) != T_STRING) {
-            snprintf(err, errcap, "sqlite field is not a STRING!");
-            return -1;
+            snprintf(err, errcap, "sqlite field %ld is not a STRING!", (long)i + 1);
+            *rejected = GLON_SQLITE_MALFORMED;
+            *pending = 1;
+            return 0;
         }
         cell sp = r0_untag(sv);
         cell sl = M[sp];
-        if (sl < 0 || (size_t)sl > GLON_SQLITE_FIELD_CAP) {
-            snprintf(err, errcap, "sqlite field is too large");
+        if (sl < 0) {
+            snprintf(err, errcap, "sqlite field %ld has a corrupt length", (long)i + 1);
             return -1;
+        }
+        if ((size_t)sl > GLON_SQLITE_FIELD_CAP) {
+            snprintf(err, errcap, "sqlite field %ld is %ld bytes; the limit is %u",
+                     (long)i + 1, (long)sl, GLON_SQLITE_FIELD_CAP);
+            *rejected = GLON_SQLITE_TOO_LARGE;
+            *pending = 1;
+            return 0;
         }
         req->field_len[i] = (size_t)sl;
         for (cell j = 0; j < sl; j++)
@@ -1474,12 +1493,21 @@ static int drain_sqlite(glon_sqlite_service *svc, char *err, size_t errcap) {
         glon_sqlite_request req;
         glon_sqlite_result result;
         uint32_t id = 0;
-        int pending = 0;
-        if (take_sqlite_request(&req, &id, &pending, err, errcap) != 0)
+        int pending = 0, rejected = 0;
+        if (take_sqlite_request(&req, &id, &pending, &rejected, err, errcap) != 0)
             return -1;
         if (!pending)
             return processed;
-        (void)glon_sqlite_execute(svc, &req, &result, err, errcap);
+        if (rejected) {
+            /* Answer this request's failure closure; the drain goes on. */
+            fprintf(stderr, "glon: sqlite: request %u rejected: %s\n", id, err);
+            result.status = rejected;
+            result.len = 0;
+            snprintf(result.error, sizeof result.error, "%s", err);
+            err[0] = 0;
+        } else {
+            (void)glon_sqlite_execute(svc, &req, &result, err, errcap);
+        }
         if (run_sqlite_reply(id, req.op, &result, err, errcap) != 0)
             return -1;
         processed = 1;
@@ -1508,12 +1536,15 @@ static int append_bytes_expr(char *src, size_t cap, int *used,
     return 0;
 }
 
+/* As take_sqlite_request: a bad application field in a sound envelope sets
+ * *rejected and is answered to its own id; envelope errors stay fatal. */
 static int take_sec_request(glon_sec_request *req, uint32_t *id, int *pending,
-                            char *err, size_t errcap) {
+                            int *rejected, char *err, size_t errcap) {
     static const char expr[] = "[ sec/take-request ]";
     r0_s1_outcome oc;
     (void)run_expression(expr, &oc);
     *pending = 0;
+    *rejected = 0;
     if (oc.status != R0S1_OUT_OK) {
         snprintf(err, errcap, "sec/take-request failed (status %d)", oc.status);
         return -1;
@@ -1553,17 +1584,27 @@ static int take_sec_request(glon_sec_request *req, uint32_t *id, int *pending,
     memset(req, 0, sizeof *req);
     req->op = op;
     req->nfields = (unsigned)nf;
+    *id = rid;
     for (cell i = 0; i < nf; i++) {
         cell sv = M[fp + BLK_DATA + i];
         if (r0_tag(sv) != T_STRING) {
-            snprintf(err, errcap, "sec field is not a STRING!");
-            return -1;
+            snprintf(err, errcap, "sec field %ld is not a STRING!", (long)i + 1);
+            *rejected = 1;
+            *pending = 1;
+            return 0;
         }
         cell sp = r0_untag(sv);
         cell sl = M[sp];
-        if (sl < 0 || (size_t)sl > GLON_SEC_FIELD_CAP) {
-            snprintf(err, errcap, "sec field is too large");
+        if (sl < 0) {
+            snprintf(err, errcap, "sec field %ld has a corrupt length", (long)i + 1);
             return -1;
+        }
+        if ((size_t)sl > GLON_SEC_FIELD_CAP) {
+            snprintf(err, errcap, "sec field %ld is %ld bytes; the limit is %d",
+                     (long)i + 1, (long)sl, GLON_SEC_FIELD_CAP);
+            *rejected = 1;
+            *pending = 1;
+            return 0;
         }
         req->field_len[i] = (size_t)sl;
         for (cell j = 0; j < sl; j++)
@@ -1627,11 +1668,24 @@ static int drain_sec(char *err, size_t errcap) {
     for (;;) {
         glon_sec_request req;
         uint32_t id = 0;
-        int pending = 0;
-        if (take_sec_request(&req, &id, &pending, err, errcap) != 0)
+        int pending = 0, rejected = 0;
+        if (take_sec_request(&req, &id, &pending, &rejected, err, errcap) != 0)
             return -1;
         if (!pending)
             return processed;
+        if (rejected) {
+            /* Answer this request's failure closure; the drain goes on. */
+            char why[128];
+            snprintf(why, sizeof why, "%s", err);
+            err[0] = 0;
+            OPENSSL_cleanse(&req, sizeof req);
+            fprintf(stderr, "glon: sec: request %u rejected: %s\n", id, why);
+            if (run_sec_reply(id, 0, (const unsigned char *)why, strlen(why),
+                              NULL, 0, err, errcap) != 0)
+                return -1;
+            processed = 1;
+            continue;
+        }
         unsigned char out1[GLON_SEC_OUT_CAP];
         unsigned char out2[GLON_SEC_OUT_CAP];
         size_t out1_len = 0, out2_len = 0;

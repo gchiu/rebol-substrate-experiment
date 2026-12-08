@@ -208,7 +208,11 @@ capability is not required). Values of 512 bytes or more need
 unless the server runs with `--http-bridge` (ACCT-R R2): the main thread then
 runs each request and drains sec/SQLite/file work before taking its response,
 so a callback can call `http/respond`; a callback's uncaught `SIN!` fails only
-its request. `--http-root DIR` (ACCT-R R3) serves GET/HEAD for regular files
+its request. A sec/SQLite request whose field is too large (SQLite 8,192
+bytes, sec 1,024) or not a `STRING!`, and a response with a bad status,
+content type, header or body, also fail only their own request (the failure
+closure gets `'too-large`/`'malformed`; a bad response becomes 500): only a
+malformed queue envelope or a mismatched id stops the server. `--http-root DIR` (ACCT-R R3) serves GET/HEAD for regular files
 under DIR without entering Glon (symlinks confined to DIR, no dot files, no
 listing; anything else, including `/api/...`, reaches the handler).
 `make config-acct-r1-test`, `make https-bridge-test`, `make https-static-test`.
