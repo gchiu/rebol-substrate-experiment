@@ -4,7 +4,7 @@ Date: 2026-12-08
 Scope: application and pilot content only. No canonical Glon runtime, frozen S1,
 production or accounts-staging change.
 
-Preview build: **`20261208-narration-pilot-01`**
+Preview build: **`20261208-narration-pilot-02`**
 Preview: **https://160.30.240.168:9466/student/** (`canto` / `test`)
 Application patch: **`patches/gl-spoken-narration-01.patch`**
 
@@ -131,7 +131,7 @@ Observed:
 - No page errors or failed audio requests.
 
 The same test passed through Caddy on `https://127.0.0.1:9466` with the service
-worker enabled and build `20261208-narration-pilot-01`.
+worker enabled and build `20261208-narration-pilot-02`.
 
 ## 6. Content validation
 

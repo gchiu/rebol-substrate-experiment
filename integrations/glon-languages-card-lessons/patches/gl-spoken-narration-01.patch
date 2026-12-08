@@ -347,7 +347,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>Glon Languages — Lesson</title>
 -<link rel="stylesheet" href="style.css?v=20261208-recall-ux-01">
-+<link rel="stylesheet" href="style.css?v=20261208-narration-pilot-01">
++<link rel="stylesheet" href="style.css?v=20261208-narration-pilot-02">
  </head>
  <body class="lesson-page">
  <header class="topbar lesson-topbar">
@@ -366,9 +366,9 @@
 -<script src="version.js?v=20261208-recall-ux-01"></script>
 -<script src="host.js?v=20261208-recall-ux-01"></script>
 -<script src="register-sw.js?v=20261208-recall-ux-01"></script>
-+<script src="version.js?v=20261208-narration-pilot-01"></script>
-+<script src="host.js?v=20261208-narration-pilot-01"></script>
-+<script src="register-sw.js?v=20261208-narration-pilot-01"></script>
++<script src="version.js?v=20261208-narration-pilot-02"></script>
++<script src="host.js?v=20261208-narration-pilot-02"></script>
++<script src="register-sw.js?v=20261208-narration-pilot-02"></script>
  </body>
  </html>
 --- a/web/style.css	2026-12-08 20:10:52.349520798 +0000
@@ -378,7 +378,7 @@
  @font-face {
    font-family: 'CantoFont';
 -  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-recall-ux-01') format('truetype');
-+  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-narration-pilot-01') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-narration-pilot-02') format('truetype');
    font-weight: normal; font-style: normal; font-display: block;
  }
  
