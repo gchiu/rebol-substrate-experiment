@@ -767,6 +767,15 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   26 informational findings; preview at `https://160.30.240.168:9466/student/`
   (`canto`/`test`) with build `20261208-fsi26-source`.  Production and
   accounts staging 9456 untouched.
+- `docs/design/GL-CANTONESE-INTERMEDIATE-05.md` — 2026-12-08, FSI Lesson 28
+  chapter **FSI 28 — The registered letter** (base `7a4458b`, tag
+  `gl-cantonese-intermediate-05`): six sessions, 260 cards on the postman and
+  amah dialogue, 只要/一……就/將, 除咗……之外, 除非, 不如 and practical
+  letter/telegram/phone drills.  181 new lexicon entries, 160 new word clips,
+  79 new sentence clips, 403 active characters and a 563,356-byte CantoFont.
+  Validator 49 lessons / 1,651 cards / 0 errors / 34 informational findings;
+  preview at `https://160.30.240.168:9466/student/` (`canto`/`test`) with build
+  `20261208-fsi28-source`.  Production and accounts staging 9456 untouched.
 - `docs/design/GL-CANTONESE-INTERMEDIATE-04.md` — 2026-12-08, FSI Lesson 27
   chapter **FSI 27 — Comparing languages** (base `bc68c32`, tag
   `gl-cantonese-intermediate-04`): six sessions, 245 cards on the consulate

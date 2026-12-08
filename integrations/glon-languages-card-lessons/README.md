@@ -36,6 +36,7 @@ lessons/fsi-original-16/     FSI original Lesson 16 adaptation (Session 1 only)
 lessons/fsi-original-25/     FSI original Lesson 25 upper-intermediate entry (Sessions 1-6)
 lessons/fsi-original-26/     FSI original Lesson 26 cook-hiring chapter (Sessions 1-6)
 lessons/fsi-original-27/     FSI original Lesson 27 comparing-languages chapter (Sessions 1-6)
+lessons/fsi-original-28/     FSI original Lesson 28 registered-letter chapter (Sessions 1-6)
 lessons/card-fsi-week1.glon   archived multi-sentence FSI card lesson
 lessons/card-fsi-week1-b.glon archived data-only second lesson
 patches/host.js.patch              base card library loading + lexicon/audio resolution
@@ -93,8 +94,9 @@ data/fsi25-01-corrections.json  FSI original Lesson 25 Session 1 record
 data/fsi25-06-corrections.json  FSI original Lesson 25 source revision record
 data/fsi26-corrections.json  FSI original Lesson 26 six-session record
 data/fsi27-corrections.json  FSI original Lesson 27 six-session record
+data/fsi28-corrections.json  FSI original Lesson 28 six-session record
 data/srs-corrections.json       SRS identity, review, cloud and integrated staging record
-characters/data/              character-exploration data for the 330 active characters
+characters/data/              character-exploration data for the 403 active characters
 characters/README.md          provenance and the 佢/喺/啲 stroke-data exceptions
 characters/makemeahanzi-graphics.txt  characters with Make Me a Hanzi stroke geometry
 curriculum/clean-curriculum.json full clean student curriculum

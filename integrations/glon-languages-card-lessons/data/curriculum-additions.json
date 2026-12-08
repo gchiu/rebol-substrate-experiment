@@ -394,6 +394,66 @@
           "sourceSession": 6
         }
       ]
+    },
+    {
+      "id": "unit-fsi-original-28",
+      "mainUnitId": "main-2",
+      "number": 4,
+      "title": "FSI 28 — The registered letter",
+      "status": "preview",
+      "level": "upper-intermediate",
+      "entryPoint": true,
+      "intendedEntryFrom": "Mango Cantonese completion",
+      "prerequisites": [],
+      "requiresCompletion": false,
+      "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+      "sourceLessonNumber": 28,
+      "sourcePages": "282-307",
+      "description": "Six-session adaptation of FSI Cantonese Basic Course, Volume 2, Lesson 28. A postman brings a registered letter to an amah who cannot sign, then the chapter drills necessary conditions, exceptions, immediate sequence and better alternatives.",
+      "lessons": [
+        {
+          "id": "fsi-original-28-day-01",
+          "title": "The registered letter",
+          "bundle": "fsi-original-28-day-01",
+          "label": "Session 1",
+          "sourceSession": 1
+        },
+        {
+          "id": "fsi-original-28-day-02",
+          "title": "As long as, as soon as, take and verb",
+          "bundle": "fsi-original-28-day-02",
+          "label": "Session 2",
+          "sourceSession": 2
+        },
+        {
+          "id": "fsi-original-28-day-03",
+          "title": "Aside from and except",
+          "bundle": "fsi-original-28-day-03",
+          "label": "Session 3",
+          "sourceSession": 3
+        },
+        {
+          "id": "fsi-original-28-day-04",
+          "title": "Unless and only if",
+          "bundle": "fsi-original-28-day-04",
+          "label": "Session 4",
+          "sourceSession": 4
+        },
+        {
+          "id": "fsi-original-28-day-05",
+          "title": "Better plans and messages",
+          "bundle": "fsi-original-28-day-05",
+          "label": "Session 5",
+          "sourceSession": 5
+        },
+        {
+          "id": "fsi-original-28-day-06",
+          "title": "Listening and saying it",
+          "bundle": "fsi-original-28-day-06",
+          "label": "Session 6",
+          "sourceSession": 6
+        }
+      ]
     }
   ]
 }
