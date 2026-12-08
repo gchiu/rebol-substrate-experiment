@@ -1,6 +1,6 @@
 --- a/web/style.css
 +++ b/web/style.css
-@@ -380,3 +380,51 @@
+@@ -380,3 +380,61 @@
  .char-disclaimer{font-size:.66rem;color:var(--muted);font-style:italic;line-height:1.4;margin-top:.15rem}
  .char-loading{padding:1rem;text-align:center;color:var(--muted)}
  @media(max-width:38rem){.char-main{flex-direction:column}.char-visual{width:min(220px,100%);flex:auto}.char-anim{width:100%;max-width:220px;margin:0 auto}}
@@ -52,3 +52,13 @@
 +}
 +.build-card .build-tools { display: flex; gap: 0.5rem; margin: 0.55rem 0 0.2rem; }
 +.build-card .build-tools .btn { margin: 0; }
++.build-card .build-feedback { font-size: .92rem; font-weight: 700; color: var(--muted, #64748b); margin: .15rem 0 .55rem; min-height: 1.2em; }
++.build-card .build-feedback.correct { color: var(--green, #17834c); }
++.build-card .build-feedback.incorrect { color: #a33a1f; }
++.build-card .build-attempt { text-align: center; margin: 0 0 .65rem; padding: .55rem; border-radius: 12px; background: var(--surface, #f8fafc); }
++.build-card .build-attempt-label { font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #64748b); }
++.build-card .build-attempt-tiles { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: .35rem 0; }
++.build-card .build-attempt-tile { cursor: default; font-size: 1.35rem; }
++.build-card .build-attempt-note { font-size: .82rem; font-weight: 700; color: var(--muted, #64748b); }
++.build-card .build-attempt.correct .build-attempt-note { color: var(--green, #17834c); }
++.build-card .build-attempt.incorrect .build-attempt-note { color: #a33a1f; }

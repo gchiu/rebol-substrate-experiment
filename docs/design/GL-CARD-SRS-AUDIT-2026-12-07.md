@@ -1,5 +1,9 @@
 # GL-CARD-SRS-AUDIT — why twelve lessons produce 388 due reviews
 
+> **Historical audit.** The duplicate identities described here were corrected
+> in `GL-SRS-CORRECTION-REPORT.md`; the new course-scoped set is 67 items /
+> 176 due states. This file records the pre-correction cause.
+
 Date: 2026-12-07
 Build: **`20261207-content05`** staging
 Scope: investigation only. The scheduling algorithm and review UI were not

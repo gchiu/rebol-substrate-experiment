@@ -1,0 +1,59 @@
+{
+  "note": "GL-SRS-CORRECTION integrated staging changes for build 20261208-srs3.",
+  "identity": {
+    "lexical": "<courseId>:lex:<lexId>",
+    "expression": "<courseId>:expr:<normalized target>",
+    "lessonScopeRemoved": true,
+    "modalities": {
+      "words": [
+        "reading",
+        "listening",
+        "recall"
+      ],
+      "expressions": [
+        "reading",
+        "listening"
+      ]
+    },
+    "migrationVersion": 2,
+    "migrationPolicy": "Group old lesson-scoped states by canonical key; merge each modality by highest reps/interval/history without summing mastery; rewrite and de-duplicate history.",
+    "expressionCount": 25,
+    "authoredExpressionStrings": 26,
+    "newDueItems": 176
+  },
+  "review": {
+    "audioResolver": "lexicon + audio manifest, same files as lesson player",
+    "missingAudio": "skip the listening modality, report the resource, keep the item due, record no answer",
+    "sessionCap": "30 cards or 5 minutes, whichever comes first",
+    "outstanding": "unrated due items remain for the next session",
+    "presentation": "lesson-scale target, Jyutping, audio controls, concealed answer"
+  },
+  "cloud": {
+    "reservedRow": "__course__",
+    "scope": "course-wide SRS items and history",
+    "verified": "upload from local profile and restore in a fresh browser"
+  },
+  "integratedStaging": {
+    "url": "https://160.30.240.168:9456/student/",
+    "studentAuth": "canto / test",
+    "teacherAuth": "teacher / test",
+    "teacherCreate": "disabled (503) pending a bridge-safe creator; progress and backup enabled",
+    "teacherBoundary": "student and forged X-Glon-Teacher requests 401; authenticated teacher 200"
+  },
+  "validation": {
+    "validator": "exit 0, 0 errors, 4 informational source limits",
+    "cards": 296,
+    "targetBearingJyutping": 257,
+    "recallAudio": 110,
+    "reviewCapTest": "30 cards, 75 remain due",
+    "browserErrors": 0
+  },
+  "buildId": "20261208-srs3",
+  "buildCardCorrections": {
+    "correctnessFeedback": true,
+    "attemptRetainedOnReveal": true,
+    "redundantWordLineHidden": true,
+    "shuffleVaries": true,
+    "navigatorBuildAnswerHidden": true
+  }
+}

@@ -45,6 +45,10 @@ patches/gl-card-final-card-engine.patch      build prompt and complete-answer au
 patches/gl-card-final-preview.patch          hide the Simplified script option
 patches/gl-card-final-style.patch             build-tile/assembly styles
 patches/gl-card-publish-validation.patch     run the resource gate from sync_content
+patches/gl-srs-learner.patch                 course-scoped SRS key helpers
+patches/gl-srs-app.patch                     SRS migration/enrolment, review limits and presentation
+patches/gl-srs-style.patch                   review presentation styles
+patches/gl-srs-cloud.patch                   course-wide __course__ cloud sync row
 tools/subset-canto-font.py    reproducible CantoFont repair/subset builder
 tools/canto-font-chars.txt    characters covered by the current CantoFont subset
 tools/validate-content.py     deterministic per-card resource publication gate
@@ -55,6 +59,7 @@ data/content03-corrections.json  content-03 lexical/audio corrections
 data/content04-corrections.json  content-04 lexical/character/audio corrections
 data/content05-corrections.json  card resource correction and sentence alignments
 data/content06-corrections.json  build activity, script visibility and publish gate
+data/srs-corrections.json       SRS identity, review, cloud and integrated staging record
 characters/data/              character-exploration data for the 43 active characters
 characters/README.md          provenance and the 佢/喺 stroke-data exception
 characters/makemeahanzi-graphics.txt  characters with Make Me a Hanzi stroke geometry
@@ -133,6 +138,10 @@ Apply to the staging application tree (not production):
    patch -p1 < integrations/glon-languages-card-lessons/patches/gl-card-final-card-engine.patch
    patch -p1 < integrations/glon-languages-card-lessons/patches/gl-card-final-preview.patch
    patch -p1 < integrations/glon-languages-card-lessons/patches/gl-card-final-style.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-srs-learner.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-srs-app.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-srs-style.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-srs-cloud.patch
    ```
 
    Install the mandatory content gate beside the application tools and apply

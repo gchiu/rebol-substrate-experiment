@@ -1,0 +1,83 @@
+--- a/web/student/cloud.js
++++ b/web/student/cloud.js
+@@ -17,6 +17,7 @@
+   const VERSIONS_KEY = "glon-cloud-versions-v1";
+   const BACKUP_KEY = "glon-cloud-backup-v1";
+   const PAGE_LESSON_LIMIT = 8;
++  const COURSE_ROW = "__course__";
+   const DEBOUNCE_MS = 600;
+ 
+   let session = null;
+@@ -172,7 +173,18 @@
+   function lessonKey(course, lesson) { return course + "\u0000" + lesson; }
+   function itemPrefix(lesson) { return lesson + ":"; }
+ 
++  function coursePrefix() { return courseId() + ":"; }
++
+   function lessonState(profile, lesson) {
++    if (lesson === COURSE_ROW) {
++      const prefix = coursePrefix();
++      const items = {};
++      for (const k of Object.keys(profile.items || {})) {
++        if (k.startsWith(prefix)) items[k] = profile.items[k];
++      }
++      const history = (profile.history || []).filter((h) => h && String(h.itemKey || "").startsWith(prefix));
++      return { items, history, prefs: profile.prefs || null };
++    }
+     const items = {};
+     const prefix = itemPrefix(lesson);
+     for (const k of Object.keys(profile.items || {})) {
+@@ -232,6 +244,17 @@
+ 
+   function applyServerRow(profile, row) {
+     const c = courseOf(profile, row.course || courseId(), true);
++    if (row.lesson === COURSE_ROW) {
++      const prefix = coursePrefix();
++      profile.items = profile.items || {};
++      for (const k of Object.keys(profile.items)) if (k.startsWith(prefix)) delete profile.items[k];
++      if (row.state && row.state.items) Object.assign(profile.items, row.state.items);
++      if (row.state && Array.isArray(row.state.history)) {
++        profile.history = (profile.history || []).filter((h) => !h || !String(h.itemKey || "").startsWith(prefix));
++        profile.history.push(...row.state.history);
++      }
++      return true;
++    }
+     const local = c.lessonProgress[row.lesson];
+     if (localMoreAdvanced(local, row)) return false; // keep local, upload it
+     c.lessonProgress[row.lesson] = Object.assign({}, local || {}, {
+@@ -273,7 +296,7 @@
+ 
+   async function uploadLesson(profile, course, lesson, version) {
+     const c = courseOf(profile, course, false);
+-    const lp = c && c.lessonProgress ? c.lessonProgress[lesson] : null;
++    const lp = lesson === COURSE_ROW ? null : (c && c.lessonProgress ? c.lessonProgress[lesson] : null);
+     const state = lessonState(profile, lesson);
+     const hasState = Object.keys(state.items).length || state.history.length;
+     if (!lp && !hasState) return null;
+@@ -322,6 +345,7 @@
+       for (const lesson of Object.keys(c.lessonProgress || {})) {
+         if (!seen.has(lesson)) uploads.push([course, lesson, 0]);
+       }
++      if (!seen.has(COURSE_ROW)) uploads.push([course, COURSE_ROW, 0]);
+     }
+     saveJSON(VERSIONS_KEY, versions);
+     suppress = true;
+@@ -347,6 +371,7 @@
+     const c = courseOf(profile, course, false);
+     const lessons = new Set(Object.keys((c && c.lessonProgress) || {}));
+     for (const k of Object.keys(profile.items || {})) {
++      if (String(k).startsWith(coursePrefix())) continue;
+       const i = k.indexOf(":");
+       if (i > 0) lessons.add(k.slice(0, i));
+     }
+@@ -357,6 +382,10 @@
+         state: lessonState(profile, lesson)
+       }));
+     }
++    const courseState = lessonState(profile, COURSE_ROW);
++    if (Object.keys(courseState.items).length || courseState.history.length) {
++      map.set(lessonKey(course, COURSE_ROW), JSON.stringify({ lp: null, state: courseState }));
++    }
+     return map;
+   }
+ 

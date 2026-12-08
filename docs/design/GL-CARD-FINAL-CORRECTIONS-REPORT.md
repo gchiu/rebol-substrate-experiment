@@ -1,7 +1,7 @@
 # GL-CARD-FINAL-CORRECTIONS — build, script visibility, SRS audit and publication gate
 
 Date: 2026-12-07
-Build: **`20261207-content06`** (staging only)
+Build: **`20261207-content06`** (superseded by the SRS and integrated staging build `20261208-srs3`; see `GL-SRS-CORRECTION-REPORT.md`) (staging only)
 Staging: **https://127.0.0.1:9446/student/** and
 **https://160.30.240.168:9446/student/** (basic auth `canto` / `test`)
 Production remains **`20261207-content04`** pending review.

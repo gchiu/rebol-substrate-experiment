@@ -1,0 +1,28 @@
+--- a/web/student/learner.js
++++ b/web/student/learner.js
+@@ -28,9 +28,16 @@
+ function nowDay() { return clock(); }
+ function setClock(fn) { clock = fn; }
+ 
+-// itemKey is a stable curriculum reference: "lessonId:phraseId" or "lessonId:vocabId" or "lessonId:grammarId"
++// Legacy lesson-scoped key. Kept for migration and non-SRS rows.
+ function itemKey(lessonId, kind, id) { return lessonId + ":" + kind + ":" + id; }
+ 
++// Course-scoped learning identity. A word or expression is the same memory
++// item wherever it is encountered in the course.
++function courseItemKey(courseId, kind, id) { return courseId + ":" + kind + ":" + id; }
++function normalizeExpression(text) {
++  return String(text == null ? "" : text).trim().replace(/[。！？!?]+$/u, "");
++}
++
+ function loadProfiles() {
+   try { return JSON.parse(localStorage.getItem(PROFILE_KEY)) || []; } catch (e) { return []; }
+ }
+@@ -74,6 +81,7 @@
+ 
+ const Learner = {
+   PROFILE_KEY, ACTIVE_KEY, DAY_MS, newProfile, newItemState, itemKey,
++  courseItemKey, normalizeExpression,
+   loadProfiles, saveProfiles, activeId, setActive, getActive, itemState,
+   review, dueItems, nowDay, setClock,
+ };

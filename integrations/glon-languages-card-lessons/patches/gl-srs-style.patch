@@ -1,0 +1,38 @@
+--- a/web/student/style.css
++++ b/web/student/style.css
+@@ -111,3 +111,35 @@
+ }
+ body.lesson-open .topbar,body.lesson-open #learn-view,body.lesson-open #review-view,body.lesson-open .statusbar{display:none}
+ body.lesson-open{overflow:hidden}
++/* GL-SRS-CORRECTION: review cards reuse the lesson presentation scale. */
++.review-card .review-target,
++.review-card .review-answer-target {
++  font-size: clamp(2rem, 5vw, 3.2rem);
++  line-height: 1.18;
++  text-align: center;
++  margin: .65rem 0;
++  font-weight: 500;
++}
++.review-card .review-context { font-size: clamp(1.5rem, 4vw, 2.4rem); }
++.review-card .jyutping {
++  font-size: 1.25rem;
++  font-style: italic;
++  color: var(--muted);
++  text-align: center;
++  margin: .25rem 0 .45rem;
++}
++.review-card .review-gloss { font-size: 1rem; text-align: center; color: var(--muted); margin-bottom: .5rem; }
++.review-card .review-audio { justify-content: center; margin: .65rem 0; }
++.review-card .audio-btn {
++  border: 1px solid var(--border);
++  background: var(--surface-2);
++  color: var(--text);
++  border-radius: 8px;
++  padding: .52rem .9rem;
++  font-weight: 700;
++  cursor: pointer;
++}
++.review-card .audio-btn:hover { filter: brightness(1.04); }
++.review-card .audio-btn.slow { background: #fff; color: var(--accent); }
++.review-card .review-answer { text-align: center; margin-top: .5rem; }
++.review-card .review-summary { text-align: center; }

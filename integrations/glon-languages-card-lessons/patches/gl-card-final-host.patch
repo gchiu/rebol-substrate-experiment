@@ -1,9 +1,24 @@
 --- a/web/host.js
 +++ b/web/host.js
-@@ -836,6 +836,90 @@
+@@ -312,7 +312,7 @@
+   const cards = [{ type: "Goals", text: "Lesson goals" }].concat(lessonMeta.slides);
+   list.innerHTML = cards.map((s, i) => "<button class='slide-card' data-slide='" + i + "'><div class='row'><span>" +
+     (i === 0 ? "Goals" : "Slide " + i + " of " + (cards.length - 1)) + "</span><span>" + escHtml(s.type) + "</span></div><div class='preview'>" +
+-    escHtml(s.text) + "</div></button>").join("");
++    (s.type === "Build" ? "" : escHtml(s.text)) + "</div></button>").join("");
+   list.querySelectorAll("[data-slide]").forEach((b) => {
+     b.addEventListener("click", () => {
+       const i = +b.getAttribute("data-slide");
+@@ -836,6 +836,137 @@
    }
  }
  
++let buildRenderSerial = 0;
++const buildAttempts = new Map();
++const buildCorrect = new Map();
++
++function buildCardKey() { return currentLessonId + ":" + currentPhraseNumber(); }
++
 +function buildTileOrder(count, seedText) {
 +  const order = Array.from({ length: count }, (_, i) => i);
 +  let hash = 2166136261;
@@ -28,13 +43,15 @@
 +  const sourceChips = [...bank.children].filter((el) => el.classList.contains("chip"));
 +  if (!sourceChips.length) return;
 +  bank.dataset.buildReady = "1";
++  const key = buildCardKey();
 +  const items = sourceChips.map((el, index) => ({
 +    index,
 +    surface: el.textContent.trim(),
 +    html: el.innerHTML,
 +  }));
-+  const seed = (card.querySelector(".build-prompt")?.textContent || "") + "|" + items.map((x) => x.surface).join("|");
++  const seed = (card.querySelector(".build-prompt")?.textContent || "") + "|" + items.map((x) => x.surface).join("|") + "|" + (buildRenderSerial++);
 +  const order = buildTileOrder(items.length, seed);
++  const targetSurfaces = items.map((x) => x.surface);
 +  bank.innerHTML = "";
 +  bank.classList.add("build-bank");
 +  bank.setAttribute("aria-label", "Word tiles");
@@ -52,9 +69,24 @@
 +  bank.insertAdjacentElement("afterend", assembly);
 +  assembly.insertAdjacentElement("afterend", tools);
 +  const hint = assembly.querySelector(".build-hint");
++  const feedback = document.createElement("div");
++  feedback.className = "build-feedback";
++  tools.insertAdjacentElement("beforebegin", feedback);
 +  const refresh = () => {
 +    const placed = [...assembly.querySelectorAll(".build-tile")];
 +    hint.hidden = placed.length > 0;
++    const surfaces = placed.map((tile) => tile.dataset.buildSurface);
++    if (surfaces.length) buildAttempts.set(key, surfaces); else buildAttempts.delete(key);
++    if (surfaces.length < targetSurfaces.length) {
++      feedback.textContent = "Arrange all the tiles.";
++      feedback.className = "build-feedback";
++      buildCorrect.delete(key);
++    } else {
++      const correct = surfaces.join("\u0000") === targetSurfaces.join("\u0000");
++      buildCorrect.set(key, correct);
++      feedback.textContent = correct ? "✓ Correct order." : "Not quite — remove a tile and adjust the order.";
++      feedback.className = "build-feedback " + (correct ? "correct" : "incorrect");
++    }
 +  };
 +  const makeTile = (item) => {
 +    const tile = document.createElement("button");
@@ -88,18 +120,44 @@
 +  });
 +}
 +
++function showBuildAttempt(card) {
++  const key = buildCardKey();
++  const surfaces = buildAttempts.get(key);
++  const answer = card.querySelector(".answer");
++  if (!answer) return;
++  const bank = card.querySelector(".chips");
++  const assembly = card.querySelector(".build-assembly");
++  const tools = card.querySelector(".build-tools");
++  const prompt = card.querySelector(".prompt-en:not(.build-prompt)");
++  if (bank) bank.hidden = true;
++  if (assembly) assembly.remove();
++  if (tools) tools.remove();
++  if (prompt) prompt.hidden = true;
++  if (!surfaces || !surfaces.length) return;
++  if (answer.querySelector(".build-attempt")) return;
++  const correct = buildCorrect.get(key);
++  const attempt = document.createElement("div");
++  attempt.className = "build-attempt " + (correct === true ? "correct" : correct === false ? "incorrect" : "");
++  attempt.innerHTML = "<div class='build-attempt-label'>Your attempt</div><div class='build-attempt-tiles'>" +
++    surfaces.map((surface) => "<span class='chip build-attempt-tile'>" + escHtml(surface) + "</span>").join("") +
++    "</div>" + (correct === true ? "<div class='build-attempt-note'>✓ Correct order.</div>" : correct === false ? "<div class='build-attempt-note'>Not the target order.</div>" : "");
++  answer.insertAdjacentElement("afterbegin", attempt);
++}
++
  function postRender() {
    // A popover must never outlive the render it describes (e.g. keyboard
    // navigation to another phrase), otherwise it shows stale lexical data.
-@@ -846,6 +930,7 @@
+@@ -846,6 +977,9 @@
    colouriseTarget();
    ensureCardJyutping();
    ensureAnswerAudio();
-+  enhanceBuildCards();
++  const buildCard = document.querySelector("#glon-root .build-card");
++  if (buildCard && buildCard.querySelector(".answer")) showBuildAttempt(buildCard);
++  else enhanceBuildCards();
    // Add a compact replay control beside the engine's audio controls.
    const audioRow = document.querySelector("#glon-root .audio");
    if (audioRow && !audioRow.querySelector("[data-audio-replay]")) {
-@@ -1312,7 +1397,12 @@
+@@ -1312,7 +1446,12 @@
      colouriseTarget();
    };
    loadMap().then(() => {
