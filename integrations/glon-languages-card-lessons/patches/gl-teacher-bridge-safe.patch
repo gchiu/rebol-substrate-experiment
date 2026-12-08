@@ -1,0 +1,167 @@
+--- a/app9455.glon
++++ b/app9455.glon
+@@ -805,6 +805,139 @@
+         func [e] [ app/error-json request 500 "salt generation failed" ]
+ ]
+ 
++
++app/sql-text-expr: func [value] [
++    s/+ "CAST(x'" s/+ s/+ (sec/hex value) "' AS TEXT)"
++]
++
++app/teacher-hash: func [request] [
++    body: http/body request
++    password: wp/form-scan body "password" 0
++    either password [
++        either either < s/length password 8 [ 1 ] [ > s/length password 128 ] [
++            app/error-json request 400 "password must be 8..128 bytes"
++        ] [
++            sec/random 16
++                func [salt-raw] [
++                    salt: sec/hex salt-raw
++                    sec/scrypt password salt 16384 8 1 32
++                        func [hash-raw] [
++                            out: "{"
++                            out: s/+ out app/jstr "salt"
++                            out: s/+ out ":"
++                            out: s/+ out app/jstr salt
++                            out: s/+ out ","
++                            out: s/+ out app/jstr "hash"
++                            out: s/+ out ":"
++                            out: s/+ out app/jstr sec/hex hash-raw
++                            app/respond-json request 200 s/+ out "}"
++                        ]
++                        func [e] [ app/error-json request 500 "password hashing failed" ]
++                ]
++                func [e] [ app/error-json request 500 "salt generation failed" ]
++        ]
++    ] [ app/error-json request 400 "password required" ]
++]
++
++app/teacher-create2: func [request] [
++    body: http/body request
++    username: wp/form-scan body "username" 0
++    display: wp/form-scan body "display_name" 0
++    salt: app/q request "salt"
++    hash: app/q request "hash"
++    either either username [ either display [ either salt [ either hash [ 1 ] [ 0 ] ] [ 0 ] ] [ 0 ] ] [ 0 ] [
++        query: "INSERT INTO students(username,display_name,status,created_at,password_algo,salt,hash,n,r,p) VALUES (?,?,'active',strftime('%s','now'),'scrypt',?,?,16384,8,1) RETURNING id"
++        sqlite/prepare app/db query
++            func [st] [
++                sqlite/bind-text st 1 username
++                    func [b1] [
++                        sqlite/bind-text st 2 display
++                            func [b2] [
++                                sqlite/bind-text st 3 salt
++                                    func [b3] [
++                                        sqlite/bind-text st 4 hash
++                                            func [b4] [
++                                                sqlite/step st
++                                                    func [created] [
++                                                        sqlite/finalize st
++                                                            func [f] [
++                                                                either created [
++                                                                    out: "{"
++                                                                    out: s/+ out app/jstr "id"
++                                                                    out: s/+ out ":"
++                                                                    out: s/+ out s/from-int block-at created 0
++                                                                    app/respond-json request 201 s/+ out "}"
++                                                                ] [ app/error-json request 409 "username already exists" ]
++                                                            ]
++                                                            func [e] [ app/error-json request 500 "create finalize failed" ]
++                                                    ]
++                                                    func [e] [ app/error-json request 409 "username already exists" ]
++                                            ]
++                                            func [e] [ app/error-json request 500 "create bind failed" ]
++                                    ]
++                                    func [e] [ app/error-json request 500 "create bind failed" ]
++                            ]
++                            func [e] [ app/error-json request 500 "create bind failed" ]
++                    ]
++                    func [e] [ app/error-json request 500 "create bind failed" ]
++            ]
++            func [e] [ app/error-json request 500 "create prepare failed" ]
++    ] [ app/error-json request 400 "username, display_name, salt and hash required" ]
++]
++
++app/teacher-list-body: ""
++app/teacher-list-count: 0
++app/teacher-list-request: none
++app/teacher-list-row: func [row] [
++    piece: "{"
++    piece: s/+ piece app/jstr "id"
++    piece: s/+ piece ":"
++    piece: s/+ piece s/from-int block-at row 0
++    piece: s/+ piece ","
++    piece: s/+ piece app/jstr "username"
++    piece: s/+ piece ":"
++    piece: s/+ piece app/jstr block-at row 1
++    piece: s/+ piece ","
++    piece: s/+ piece app/jstr "display_name"
++    piece: s/+ piece ":"
++    piece: s/+ piece app/jstr block-at row 2
++    piece: s/+ piece ","
++    piece: s/+ piece app/jstr "status"
++    piece: s/+ piece ":"
++    piece: s/+ piece app/jstr block-at row 3
++    piece: s/+ piece "}"
++    app/teacher-list-body: s/+ app/teacher-list-body either = app/teacher-list-count 0 [ piece ] [ s/+ "," piece ]
++    app/teacher-list-count: + app/teacher-list-count 1
++]
++app/teacher-list-loop: func [st] [
++    sqlite/step st
++        func [row] [
++            either row [
++                app/teacher-list-row row
++                app/teacher-list-loop st
++            ] [
++                sqlite/finalize st
++                    func [f] [
++                        out: "{"
++                        out: s/+ out app/jstr "students"
++                        out: s/+ out ":["
++                        out: s/+ out app/teacher-list-body
++                        app/respond-json app/teacher-list-request 200 s/+ out "]}"
++                    ]
++                    func [e] [ app/error-json app/teacher-list-request 500 "student list finalize failed" ]
++            ]
++        ]
++        func [e] [ app/error-json app/teacher-list-request 500 "student list read failed" ]
++]
++app/teacher-list: func [request] [
++    app/teacher-list-body: ""
++    app/teacher-list-count: 0
++    app/teacher-list-request: request
++    sqlite/prepare app/db "SELECT id,username,display_name,status FROM students ORDER BY username LIMIT 100"
++        func [st] [ app/teacher-list-loop st ]
++        func [e] [ app/error-json request 500 "student list prepare failed" ]
++]
++
+ app/teacher-progress-body: ""
+ app/teacher-progress-count: 0
+ app/teacher-progress-request: none
+@@ -917,7 +1050,14 @@
+     ] [
+     either str-eq p "/api/teacher/students" [
+         either app/teacher-ok? request [
+-            either str-eq m "POST" [ app/teacher-create request ] [ app/method-not-allowed request "POST" ]
++            either str-eq m "GET" [ app/teacher-list request ] [
++                either str-eq m "POST" [ app/teacher-create2 request ] [ app/method-not-allowed request "GET, POST" ]
++            ]
++        ] [ app/error-json request 403 "teacher access required" ]
++    ] [
++    either str-eq p "/api/teacher/hash" [
++        either app/teacher-ok? request [
++            either str-eq m "POST" [ app/teacher-hash request ] [ app/method-not-allowed request "POST" ]
+         ] [ app/error-json request 403 "teacher access required" ]
+     ] [
+     either str-eq p "/api/teacher/progress" [
+@@ -931,7 +1071,7 @@
+         ] [ app/error-json request 403 "teacher access required" ]
+     ] [
+         app/error-json request 404 "not found"
+-    ]]]]]]]]
++    ]]]]]]]]]
+ ]
+ 
+ app/schema1: "CREATE TABLE IF NOT EXISTS students(id INTEGER PRIMARY KEY AUTOINCREMENT,username TEXT NOT NULL UNIQUE COLLATE NOCASE,display_name TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'active',created_at INTEGER NOT NULL,password_algo TEXT NOT NULL,salt TEXT NOT NULL,hash TEXT NOT NULL,n INTEGER NOT NULL,r INTEGER NOT NULL,p INTEGER NOT NULL)"

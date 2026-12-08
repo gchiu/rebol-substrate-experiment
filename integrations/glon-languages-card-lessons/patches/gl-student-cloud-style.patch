@@ -1,0 +1,12 @@
+--- a/web/student/style.css
++++ b/web/student/style.css
+@@ -143,3 +143,9 @@
+ .review-card .audio-btn.slow { background: #fff; color: var(--accent); }
+ .review-card .review-answer { text-align: center; margin-top: .5rem; }
+ .review-card .review-summary { text-align: center; }
++
++/* Cloud controls live in the home rail, never over lessons or review. */
++.cloud-slot { margin-top: .8rem; }
++.cloud-panel { background:#fff;border:1px solid var(--border);border-radius:8px;padding:.7rem;box-shadow:none;color:var(--text);font:14px/1.35 system-ui,sans-serif;max-width:none; }
++.cloud-panel input { min-width:0; }
++@media (max-width:52rem){.cloud-panel{font-size:.88rem}}

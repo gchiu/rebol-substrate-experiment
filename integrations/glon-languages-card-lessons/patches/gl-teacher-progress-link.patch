@@ -1,0 +1,10 @@
+--- a/web/classroom/index.html
++++ b/web/classroom/index.html
+@@ -15,6 +15,7 @@
+     <button id="load-btn" class="classroom-btn primary">Open lesson</button>
+   </div>
+   <div class="classroom-bar-actions">
++    <a class="classroom-btn" href="progress.html">Student progress</a>
+     <a class="classroom-btn" href="review.html">Teacher review</a>
+     <a class="classroom-btn" href="../student/">Student path</a>
+     <button id="fullscreen-btn" class="classroom-btn" type="button">⛶ Present</button>

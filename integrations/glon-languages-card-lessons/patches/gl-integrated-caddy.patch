@@ -1,0 +1,11 @@
+--- a/Caddyfile
++++ b/Caddyfile
+@@ -5,7 +5,7 @@
+     }
+     	auto_https disable_redirects
+ }
+-127.0.0.1:9456 {
++https://160.30.240.168:9456, https://127.0.0.1:9456 {
+     	tls internal
+ 
+     # ACCT-R4: X-Glon-Teacher is set only by the authenticated teacher API

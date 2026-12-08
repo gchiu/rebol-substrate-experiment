@@ -695,15 +695,14 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   194 lesson-specific identities × reading/listening; 42 unique words and 26
   expressions, with 58 synthetic expression identities and 94 duplicate word
   copies.  All due immediately; scheduler unchanged.
-- `docs/design/GL-SRS-CORRECTION-REPORT.md` — 2026-12-08, build `20261208-srs3`
+- `docs/design/GL-SRS-CORRECTION-REPORT.md` — 2026-12-08, build `20261208-srs4`
   integrated staging (9456): course-scoped SRS identities (42 words ×3
-  modalities +25 expressions ×2 =176 due), versioned migration merging
+  modalities +25 expressions ×3 =201 due), versioned migration merging
   duplicate lesson states without summing mastery, 30-card/5-minute review cap,
   exact lesson audio resolution and missing-audio skip, lesson-style review
-  presentation, cloud `__course__` sync row, and build activity feedback/attempt
-  retention.  Integrated staging has cloud accounts, teacher progress/backup
-  and classroom; teacher create is disabled at Caddy (503) because the legacy
-  sec/scrypt→SQLite route causes a machine fail-stop.  Validator 0 errors; cloud
+  presentation, cloud `__course__` sync row, and build activity feedback/attempt retention.  Integrated staging has cloud accounts, mobile-safe home cloud panel,
+  teacher progress/backup, classroom/progress and a bridge-safe two-step
+  teacher creator; the legacy one-call route remains disabled.  Validator 0 errors; cloud
   restore and external teacher boundary verified.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and

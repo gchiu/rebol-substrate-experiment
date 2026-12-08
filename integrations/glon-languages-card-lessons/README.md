@@ -48,7 +48,13 @@ patches/gl-card-publish-validation.patch     run the resource gate from sync_con
 patches/gl-srs-learner.patch                 course-scoped SRS key helpers
 patches/gl-srs-app.patch                     SRS migration/enrolment, review limits and presentation
 patches/gl-srs-style.patch                   review presentation styles
-patches/gl-srs-cloud.patch                   course-wide __course__ cloud sync row
+patches/gl-srs-cloud.patch                   course-wide __course__ cloud sync row + home panel
+patches/gl-student-cloud-slot.patch          cloud panel slot in the home rail
+patches/gl-student-cloud-style.patch         home cloud panel styles
+patches/gl-teacher-bridge-safe.patch         bridge-safe teacher hash/create + GET students
+patches/gl-teacher-progress-page.patch       classroom/progress dashboard + creation form
+patches/gl-teacher-progress-link.patch       visible Student progress link
+patches/gl-integrated-caddy.patch            external 9456 site address
 tools/subset-canto-font.py    reproducible CantoFont repair/subset builder
 tools/canto-font-chars.txt    characters covered by the current CantoFont subset
 tools/validate-content.py     deterministic per-card resource publication gate
@@ -142,6 +148,12 @@ Apply to the staging application tree (not production):
    patch -p1 < integrations/glon-languages-card-lessons/patches/gl-srs-app.patch
    patch -p1 < integrations/glon-languages-card-lessons/patches/gl-srs-style.patch
    patch -p1 < integrations/glon-languages-card-lessons/patches/gl-srs-cloud.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-student-cloud-slot.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-student-cloud-style.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-teacher-bridge-safe.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-teacher-progress-page.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-teacher-progress-link.patch
+   patch -p1 < integrations/glon-languages-card-lessons/patches/gl-integrated-caddy.patch
    ```
 
    Install the mandatory content gate beside the application tools and apply

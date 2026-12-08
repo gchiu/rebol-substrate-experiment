@@ -1,9 +1,10 @@
 # GL-SRS-CORRECTION — consolidated review, migration and integrated staging
 
 Date: 2026-12-08
-Staging build: **`20261208-srs3`**
+Staging build: **`20261208-srs4`**
 Integrated staging: **https://160.30.240.168:9456/student/** (student basic auth
-`canto` / `test`; teacher basic auth `teacher` / `test`)
+`canto` / `test`; teacher basic auth `teacher` / `test`; disposable learner
+`claudetest` / `password123`)
 Also: **https://127.0.0.1:9456/student/**; student-only content staging remains
 **https://127.0.0.1:9446/student/** (`canto` / `test`).
 Production remains **`20261207-content04`** and was not published.
@@ -36,8 +37,8 @@ After migration the actionable course set is:
 
 ```text
 42 unique lexical words × (reading + listening + recall)
-+ 25 normalized expressions × (reading + listening)
-= 176 learning items
++ 25 normalized expressions × (reading + listening + recall)
+= 201 learning items
 ```
 
 The source contains 26 authored expression strings; `我姓趙` and `我姓趙。`
@@ -60,9 +61,23 @@ Review session complete after 30 cards.
 Start another session
 ```
 
+A session stopped by the time limit reports “Review session stopped at the 5-minute limit …”.
 The scheduler was not changed. All 388 old duplicate states are migrated into
-the course-wide set rather than duplicated; the initial 176-item queue is
+the course-wide set rather than duplicated; the initial 201-item queue is
 approximately six sessions at the 30-card cap.
+
+## 2a. Missed cards, mixing and production expressions
+
+- An **Again** rating records SM-2 as before and adds the card to the current
+  session retry queue. It reappears after three intervening cards. If the
+  session ends first, its normal due/outstanding state is retained.
+- Session order is interleaved across **reading, listening and recall** rather
+  than concatenating modalities. The verified sequence showed
+  `reading → listening → recall → listening → reading (retried)`.
+- Complete expressions now enrol and display production recall as well:
+  `Say this expression in Cantonese.` → sentence + Jyutping + audio.
+- A five-minute stop reports **“Review session stopped at the 5-minute limit
+  after N cards.”**
 
 ## 3. Review resource resolution and presentation
 
@@ -110,6 +125,20 @@ Verified both ways:
 
 No duplicate lesson IDs were created and learner history survived.
 
+## 5a. Mobile cloud controls and teacher dashboard
+
+- Cloud controls are now rendered inside `#cloud-slot` in the student home rail,
+  not as a fixed viewport overlay. They are hidden with the home view during
+  lessons and Review, so signed-out and signed-in mobile learners can navigate
+  and complete lessons without an overlay.
+- `classroom/progress.html` is restored and linked from Classroom as
+  **Student progress**. It uses the existing teacher progress API and adds a
+  two-step create form.
+- Teacher creation is bridge-safe: `/api/teacher/hash` performs scrypt and
+  returns salt/hash; `/api/teacher/students` performs the bound SQLite insert
+  outside the sec callback. `GET /api/teacher/students` is restored
+  independently. Forged `X-Glon-Teacher` and student requests stay 401.
+
 ## 6. Publication validation and integrated staging
 
 `sync_content()` still invokes `tools/validate-content.py` automatically. The
@@ -124,13 +153,15 @@ Teacher boundary on the external staging URL:
 | Student + forged `X-Glon-Teacher: 1` | **401** |
 | Teacher basic auth → `/api/teacher/progress` | **200** |
 | Teacher basic auth → `/classroom/` | **200** |
-| Teacher create | **503** — deliberately closed |
+| Teacher create (two-step) | `/api/teacher/hash` 200, `/api/teacher/students` 201; `GET /api/teacher/students` 200 |
 
 The legacy one-request teacher creator was the source of the production
 machine fail-stop: it entered SQLite from inside the `sec/scrypt` bridge
-callback. The route is now closed at Caddy and the server before it can halt;
-teacher progress and backup remain enabled. Production teacher creation must
-not be enabled until a bridge-safe two-phase creator is implemented.
+callback. The bridge-safe two-step API is now enabled: `/api/teacher/hash`
+computes scrypt only, and `/api/teacher/students` performs the SQLite insert
+with bound parameters outside the sec callback. `GET /api/teacher/students` is
+restored independently. Teacher progress, backup and classroom remain
+available.
 
 ## 7. Verification summary
 
@@ -141,6 +172,11 @@ not be enabled until a bridge-safe two-phase creator is implemented.
 | Review with missing audio | skipped; item remains due; no history entry |
 | 30-card cap | **30/30**, 75 remain due |
 | Duplicate migration | 42 words / 25 normalized expressions canonical; histories merged |
+| Again requeue | missed card reappeared after three intervening cards |
+| Mixed modalities | reading/listening/recall interleaved |
+| Expression production recall | enrolled and exercised |
+| Mobile cloud panel | in home rail only; hidden during lesson/review |
+| Disposable learner login | `claudetest` / `password123` → 200 |
 | Cloud upload/restore fresh browser | passed |
 | Build correct/wrong feedback and attempt retention | passed |
 | Build slide navigator Chinese preview | hidden |

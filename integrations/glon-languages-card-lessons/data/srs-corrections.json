@@ -1,5 +1,5 @@
 {
-  "note": "GL-SRS-CORRECTION integrated staging changes for build 20261208-srs3.",
+  "note": "GL-SRS-CORRECTION integrated staging changes for build 20261208-srs4.",
   "identity": {
     "lexical": "<courseId>:lex:<lexId>",
     "expression": "<courseId>:expr:<normalized target>",
@@ -12,14 +12,15 @@
       ],
       "expressions": [
         "reading",
-        "listening"
+        "listening",
+        "recall"
       ]
     },
     "migrationVersion": 2,
     "migrationPolicy": "Group old lesson-scoped states by canonical key; merge each modality by highest reps/interval/history without summing mastery; rewrite and de-duplicate history.",
     "expressionCount": 25,
     "authoredExpressionStrings": 26,
-    "newDueItems": 176
+    "newDueItems": 201
   },
   "review": {
     "audioResolver": "lexicon + audio manifest, same files as lesson player",
@@ -35,10 +36,11 @@
   },
   "integratedStaging": {
     "url": "https://160.30.240.168:9456/student/",
-    "studentAuth": "canto / test",
+    "studentAuth": "canto / test (site)",
     "teacherAuth": "teacher / test",
-    "teacherCreate": "disabled (503) pending a bridge-safe creator; progress and backup enabled",
-    "teacherBoundary": "student and forged X-Glon-Teacher requests 401; authenticated teacher 200"
+    "teacherCreate": "bridge-safe two-step endpoint enabled",
+    "teacherBoundary": "student and forged X-Glon-Teacher requests 401; authenticated teacher 200",
+    "disposableLearner": "claudetest / password123"
   },
   "validation": {
     "validator": "exit 0, 0 errors, 4 informational source limits",
@@ -48,7 +50,7 @@
     "reviewCapTest": "30 cards, 75 remain due",
     "browserErrors": 0
   },
-  "buildId": "20261208-srs3",
+  "buildId": "20261208-srs4",
   "buildCardCorrections": {
     "correctnessFeedback": true,
     "attemptRetainedOnReveal": true,

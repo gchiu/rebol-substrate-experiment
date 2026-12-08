@@ -1,0 +1,18 @@
+--- a/web/student/index.html
++++ b/web/student/index.html
+@@ -38,6 +38,7 @@
+         <input type="file" id="import-file" accept=".json" hidden>
+       </div>
+     </div>
++    <div id="cloud-slot" class="cloud-slot"></div>
+   </aside>
+   <section id="main-panel" class="path-main"></section>
+ </main>
+@@ -77,6 +78,7 @@
+ <script src="../version.js?v=20261208-srs4"></script>
+ <script src="../register-sw.js?v=20261208-srs4"></script>
+ <script src="learner.js"></script>
++<script src="cloud.js?v=20261208-srs4"></script>
+ <script src="scheduler.js"></script>
+ <script src="app.js?v=20261208-srs4"></script>
+ </body>

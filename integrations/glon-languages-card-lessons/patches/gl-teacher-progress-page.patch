@@ -1,0 +1,79 @@
+--- /dev/null
++++ b/web/classroom/progress.html
+@@ -0,0 +1,76 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Glon Languages — teacher progress</title>
++<style>
++body{font:16px/1.5 system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;color:#172033}
++table{border-collapse:collapse;width:100%;margin-top:1rem}
++th,td{border-bottom:1px solid #dde3ed;padding:.45rem;text-align:left}
++th{font-size:.9rem;color:#5d6b82}
++.fine{color:#5d6b82;font-size:.9rem}
++</style>
++</head>
++<body>
++<h1>Teacher progress</h1>
++<p class="fine">In deployment this page and its API stay behind the existing Caddy
++teacher basic-auth route (<code>/classroom/</code> or <code>/author/</code>).</p>
++<p id="status" class="fine">Loading…</p>
++<table>
++  <thead><tr><th>Student</th><th>Started</th><th>Completed</th><th>Last update</th></tr></thead>
++  <tbody id="rows"></tbody>
++</table>
++<h2>Create student</h2>
++<form id="create-student" class="fine">
++  <input name="username" placeholder="Username" required>
++  <input name="display_name" placeholder="Display name" required>
++  <input name="password" type="password" placeholder="Password (8+)" required minlength="8">
++  <button type="submit">Create</button>
++  <span id="create-status"></span>
++</form>
++<p><a href="index.html">Classroom</a></p>
++<script>
++(async () => {
++  const el = document.getElementById("rows");
++  try {
++    const r = await fetch("/api/teacher/progress", {credentials: "same-origin"});
++    const d = await r.json();
++    if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
++    document.getElementById("status").textContent = d.students.length + " students";
++    for (const s of d.students) {
++      const tr = document.createElement("tr");
++      for (const v of [s.display_name || s.username, s.started, s.completed,
++                       s.last_updated ? new Date(s.last_updated * 1000).toLocaleString() : "—"]) {
++        const td = document.createElement("td"); td.textContent = v; tr.append(td);
++      }
++      el.append(tr);
++    }
++  } catch (e) {
++    document.getElementById("status").textContent = "Failed: " + e.message;
++  }
++})();
++</script>
++<script>
++(async () => {
++  const form = document.getElementById("create-student");
++  const status = document.getElementById("create-status");
++  if (!form) return;
++  form.onsubmit = async (e) => {
++    e.preventDefault();
++    status.textContent = "Creating…";
++    try {
++      const f = new FormData(form);
++      const h = await fetch("/api/teacher/hash", { method: "POST", body: new URLSearchParams({ password: f.get("password") }) });
++      const hd = await h.json(); if (!h.ok) throw new Error(hd.error || ("hash HTTP " + h.status));
++      const q = new URLSearchParams({ salt: hd.salt, hash: hd.hash });
++      const r = await fetch("/api/teacher/students?" + q, { method: "POST", body: new URLSearchParams({ username: f.get("username"), display_name: f.get("display_name") }) });
++      const rd = await r.json(); if (!r.ok) throw new Error(rd.error || ("create HTTP " + r.status));
++      status.textContent = "Created #" + rd.id;
++      form.reset();
++    } catch (err) { status.textContent = "Failed: " + err.message; }
++  };
++})();
++</script>
++</body>
++</html>
