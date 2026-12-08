@@ -15,15 +15,17 @@
 #   5 MEASURE: binary and shared-library cost (Linux)
 # ACCT_R1_BASE (default 1ca79327, the worker-stall fix this work is based on)
 # is the commit the existing builds are compared with; ACCT_R1_HTTP_BASE
-# (default 73d43bae, ACCT-R R3 --http-root; before it df73bbf3, R2
-# --http-bridge: each changed the http builds on purpose, only glon_http.c's
-# functions, its state and main, reviewed at -O2 against the commit before)
+# (default 0c7f0efe, GL-RUNTIME-REQUEST-ISOLATION; before it 73d43bae, ACCT-R
+# R3 --http-root, and df73bbf3, R2 --http-bridge: each changed the http builds
+# on purpose, only glon_http.c's functions, its state and main, reviewed at -O2
+# against the commit before; 0c7f0efe changed only http_serve, .text +240
+# bytes in the http,loop general build)
 # is the base for the builds with http.  Linux only.
 set -u
 cd "$(dirname "$0")/../.."
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/acct-r1.XXXXXX")
 BASE=${ACCT_R1_BASE:-1ca79327}
-HTTP_BASE=${ACCT_R1_HTTP_BASE:-73d43bae}
+HTTP_BASE=${ACCT_R1_HTTP_BASE:-0c7f0efe}
 O2="-std=c17 -fwrapv -O2"
 pass=0; fail=0
 ok()   { pass=$((pass + 1)); echo "  ok: $1"; }
