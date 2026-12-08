@@ -380,6 +380,55 @@ def main():
         expect("session revoked", st == 200 and json.loads(data).get("student") is None,
                (st, data[:120]))
 
+        # GL-RUNTIME-REQUEST-ISOLATION (web.glon): form decoding has bounded
+        # stack depth.  Before the fix, a login form over about 70 bytes or a
+        # lesson id of a few hundred bytes overflowed the stack and halted the
+        # server for every student.
+        def guarded(fn, *a):
+            try:
+                return fn(*a)
+            except (OSError, http.client.HTTPException) as e:
+                return type(e).__name__, b""
+
+        def alive(label):
+            st, _ = guarded(Client(port).session)
+            expect("server still answers after " + label, st == 200, st)
+            if st != 200:
+                print("ACCT_R4 FAIL (%d failed; the server stopped)" % len(FAILS))
+                raise SystemExit(1)
+
+        long_pw = "Long pass+word %&=" + "x" * 100
+        teacher_create(port, "longform", "Long Form", long_pw)
+        st, _ = guarded(Client(port).login, "longform", long_pw)
+        expect("login with a long password containing + % & =", st == 200, st)
+        alive("a long password")
+        for label, body in [
+                ("64-character wrong password",
+                 urllib.parse.urlencode({"username": "longform", "password": "p" * 64})),
+                ("6 KB username",
+                 urllib.parse.urlencode({"username": "u" * 6000, "password": "x"})),
+                ("1,000 percent escapes",
+                 "username=nosuch&password=" + "%41" * 1000),
+                ("2,000 fields before the login fields",
+                 "a=1&" * 2000 + "username=nosuch&password=x")]:
+            st, _ = guarded(Client(port).request, "POST", "/api/login", body,
+                            {"Content-Type": "application/x-www-form-urlencoded"})
+            expect("login with a " + label + " is answered", st in (400, 401, 500), st)
+            alive(label)
+        for label, body in [("%zz in an unused field", "username=nosuch&password=x&junk=%zz"),
+                            ("truncated escape at the end", "username=nosuch&password=x%4")]:
+            st, data = guarded(Client(port).request, "POST", "/api/login", body,
+                               {"Content-Type": "application/x-www-form-urlencoded"})
+            expect("malformed form encoding (" + label + ") gives 400",
+                   st == 400 and b"malformed form encoding" in data, (st, data[:80]))
+        c = Client(port)
+        c.login("longform", long_pw)
+        st, _ = guarded(c.save, "__long_" + "z" * 400, state_for("lesson-01", 1))
+        expect("400-byte lesson id is answered", st in (400, 413, 414), st)
+        alive("400-byte lesson id")
+        st, _ = c.save("lesson-01", state_for("lesson-01", 2))
+        expect("valid save after the long inputs", st == 200, st)
+
         # Login rate limiting: five failures lock the username for 5 minutes.
         teacher_create(port, "rateuser", "Rate User", "password123")
         for i in range(5):

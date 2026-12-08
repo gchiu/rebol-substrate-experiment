@@ -1025,6 +1025,21 @@ line seen once ("bind#[func]figuration") came from a launch that opened the
 log twice (`> log 2> log`); use `>> log 2>&1`. Test: `make https-bridge-test`
 section 12 (32 concurrent valid clients while one sends oversized and
 malformed requests).
+The srs5 acceptance test then found a second route to a halt, in Glon code:
+`modules/web.glon` `wp/form-check-loop`, `wp/url-decode-loop` and
+`wp/find-byte` recursed once per byte and `wp/form-scan` once per field, so a
+login form over about 70 bytes (a 30-character password) or a lesson id of a
+few hundred bytes overflowed the stack and halted the machine (27 staging
+restarts). They now run on the logarithmic `do`-driver of `wp/escape-html`
+(GLON-WORLDS-W1) with `s/scan-set` jumps, so the stack depth is O(log n);
+interfaces and results are unchanged (checked against a reference on 4,396
+inputs). Rule: Glon code on the request path must not recurse per input byte
+or field. Residual cost: each `%HH` escape is about 1 ms of serialized
+evaluator time on a `-O0` build, so a 64 KiB body of escapes holds the
+evaluator for 20-40 s and queued requests time out (503); applications should
+bound form bodies before decoding them. Tests: `make web-forms-test`
+(`tests/web/forms_test.py`) and the long-input section of
+`make acct-r4-test`.
 
 **[DECISION] ACCT-R R3 `--http-root DIR` (2026-12-07) [IMPLEMENTED, LOCAL].**
 The production L4A behaviour (`glon-languages/bench/glon-l4a-static.patch`),

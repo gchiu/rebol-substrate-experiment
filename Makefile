@@ -1393,6 +1393,13 @@ config-acct-r1-test:
 # runtime: --http-bridge, the server profile, 32 transport workers.  30
 # students, cross-device restore, stale-save refusal, teacher view, backup and
 # a peak-RSS check.  SQLITE_CFLAGS/SQLITE_LIBS may point at a non-system SQLite.
+# GL-RUNTIME-REQUEST-ISOLATION: modules/web.glon form decoding matches its
+# reference semantics and has bounded stack depth on long inputs.
+web-forms-test:
+	$(MAKE) --no-print-directory glon MODULES=http MEM_PROFILE=server
+	python3 tests/web/forms_test.py --glon ./glon
+.PHONY: web-forms-test
+
 acct-r4-test:
 	$(MAKE) --no-print-directory glon MODULES=http,sec,sqlite,loop MEM_PROFILE=server
 	tests/https-g1/make-cert.sh

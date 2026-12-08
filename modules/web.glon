@@ -30,15 +30,6 @@ wp/hex-val: func [b] [
     ]
 ]
 
-wp/find-byte: func [s from ch] [
-    either >= from s/length s [ -1 ] [
-        either = s/at s from ch [
-            from
-        ] [
-            wp/find-byte s + from 1 ch
-        ]
-    ]
-]
 wp/match-at?: func [s i sub] [
     end: + i s/length sub
     either > end s/length s [ 0 ] [
@@ -76,64 +67,239 @@ wp/ci-loop: func [s prefix i] [
     ]
 ]
 
-;; application/x-www-form-urlencoded percent decoding.  '+' becomes space.
+;; GL-RUNTIME-REQUEST-ISOLATION: bounded-stack form decoding.  The old
+;; helpers recursed once per byte (wp/url-decode-loop, wp/form-check-loop,
+;; wp/find-byte) or once per field (wp/form-scan), so a login body of about 70
+;; bytes, or a query value of a few hundred, exhausted the stack: a machine
+;; halt, which stops an HTTP server for every client.  They now use the same
+;; logarithmic `do`-driver as wp/escape-html (k nested levels run the step
+;; 2^k times), and s/scan-set jumps to the next special byte, so the stack
+;; depth is O(log n) in the input.  Interfaces and results are unchanged:
+;; '+' decodes to a space, %HH to its byte, any malformed escape (a missing or
+;; non-hex digit, including at the end) raises
+;; SIN! 'app 400 "malformed form encoding".
+;;
+;; Byte sets for s/scan-set (which returns the first byte NOT in its set).
+;; wp/all-bytes holds 0..255; a set without some bytes is two or three spans
+;; of it.
+wp/all-bytes: mk-string reduce [
+    0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+    16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+    32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
+    48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+    64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79
+    80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95
+    96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111
+    112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127
+    128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143
+    144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159
+    160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175
+    176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191
+    192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207
+    208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223
+    224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239
+    240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255
+]
+wp/set-without: func [ch] [
+    s/+ s/span wp/all-bytes 0 ch s/span wp/all-bytes + ch 1 256
+]
+wp/no-pct-set: wp/set-without 37
+wp/no-amp-set: wp/set-without 38
+wp/no-pct-plus-set: s/+ s/+ s/span wp/all-bytes 0 37 s/span wp/all-bytes 38 43
+    s/span wp/all-bytes 44 256
+wp/plus-set: "+"
+;; Hex digit value + 1 for each byte, 0 for a non-hex byte: one native s/at
+;; per digit in the decoding loops (wp/hex-val is unchanged).
+wp/hex1-table: mk-string reduce [
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    1 2 3 4 5 6 7 8 9 10 0 0 0 0 0 0
+    0 11 12 13 14 15 16 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 11 12 13 14 15 16 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+]
+;; 512 spaces: a run of '+' decodes to a slice of this.
+wp/spaces: " "
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+wp/spaces: s/+ wp/spaces wp/spaces
+
+;; The shared driver.  wp/d-step is the step block; it sets wp/d-done to 1
+;; when finished.  State is global (as for escaping): the drivers here never
+;; nest, because each helper finishes its scan before calling another.
+wp/d-step: [ wp/d-done: 1 ]
+wp/d-done: 0
+wp/d-k: 0
+wp/d-level: 0
+wp/d-run: [
+    either = wp/d-done 1 [ none ] [
+        either = wp/d-k 0 [ do wp/d-step ] [
+            wp/d-k: - wp/d-k 1
+            do wp/d-run
+            do wp/d-run
+            wp/d-k: + wp/d-k 1
+        ]
+    ]
+]
+wp/d-drive: [
+    either = wp/d-done 1 [ none ] [
+        wp/d-k: wp/d-level
+        do wp/d-run
+        wp/d-level: + wp/d-level 1
+        do wp/d-drive
+    ]
+]
+wp/drive: func [step] [
+    wp/d-step: step
+    wp/d-done: 0
+    wp/d-k: 0
+    wp/d-level: 0
+    do wp/d-drive
+    none
+]
+
+;; Index of the first byte `ch` at or after `from`, or -1 (one native scan).
+wp/find-byte: func [s from ch] [
+    either either < ch 0 [ 1 ] [ > ch 255 ] [ -1 ] [
+        j: s/scan-set s from wp/set-without ch
+        either >= j s/length s [ -1 ] [ j ]
+    ]
+]
+
+;; application/x-www-form-urlencoded percent decoding of s from index i,
+;; appended to out.  '+' becomes space.
+wp/u-s: ""
+wp/u-i: 0
+wp/u-j: 0
+wp/u-b: none
+wp/u-h: 0
+wp/u-l: 0
+wp/u-out: ""
+wp/u-buf: ""
+wp/u-pending: ""
+wp/u-append: [
+    wp/u-buf: s/+ wp/u-buf wp/u-pending
+    either >= s/length wp/u-buf 512 [
+        wp/u-out: s/+ wp/u-out wp/u-buf
+        wp/u-buf: ""
+    ] [ none ]
+]
+wp/u-step: [
+    either >= wp/u-i s/length wp/u-s [ wp/d-done: 1 ] [
+        wp/u-j: s/scan-set wp/u-s wp/u-i wp/no-pct-plus-set
+        either > wp/u-j wp/u-i [
+            wp/u-pending: s/span wp/u-s wp/u-i wp/u-j
+            do wp/u-append
+        ] [ none ]
+        either >= wp/u-j s/length wp/u-s [ wp/d-done: 1 ] [
+            wp/u-b: s/at wp/u-s wp/u-j
+            either = wp/u-b 37 [
+                either >= + wp/u-j 2 s/length wp/u-s [
+                    raise create-sin 'app 400 "malformed form encoding"
+                ] [ none ]
+                wp/u-h: s/at wp/hex1-table s/at wp/u-s + wp/u-j 1
+                wp/u-l: s/at wp/hex1-table s/at wp/u-s + wp/u-j 2
+                either either = wp/u-h 0 [ 1 ] [ = wp/u-l 0 ] [
+                    raise create-sin 'app 400 "malformed form encoding"
+                ] [
+                    wp/u-h: - + * wp/u-h 16 wp/u-l 17
+                    wp/u-pending: s/span wp/all-bytes wp/u-h + wp/u-h 1
+                    do wp/u-append
+                    wp/u-i: + wp/u-j 3
+                ]
+            ] [
+                ;; a run of '+': up to 512 spaces per step
+                wp/u-i: s/scan-set wp/u-s wp/u-j wp/plus-set
+                either > - wp/u-i wp/u-j 512 [ wp/u-i: + wp/u-j 512 ] [ none ]
+                wp/u-pending: s/span wp/spaces 0 - wp/u-i wp/u-j
+                do wp/u-append
+            ]
+        ]
+    ]
+]
 wp/url-decode-loop: func [s i out] [
-    either >= i s/length s [
-        out
-    ] [
-        b: s/at s i
-        either = b 37 [
-            h: wp/hex-val s/at s + i 1
-            l: wp/hex-val s/at s + i 2
-            either either < h 0 [ 1 ] [ < l 0 ] [
-                raise create-sin 'app 400 "malformed form encoding"
-            ] [
-                wp/url-decode-loop s + i 3
-                    s/+ out mk-string reduce [ + * h 16 l ]
+    wp/u-s: s
+    wp/u-i: i
+    wp/u-out: out
+    wp/u-buf: ""
+    wp/drive wp/u-step
+    either = 0 s/length wp/u-buf [ wp/u-out ] [ s/+ wp/u-out wp/u-buf ]
+]
+
+;; Reject any malformed percent escape anywhere in a form body from index i,
+;; including in fields the application does not use; 1 when there is none.
+wp/c-s: ""
+wp/c-i: 0
+wp/c-j: 0
+wp/c-step: [
+    wp/c-j: s/scan-set wp/c-s wp/c-i wp/no-pct-set
+    either >= wp/c-j s/length wp/c-s [ wp/d-done: 1 ] [
+        either either >= + wp/c-j 2 s/length wp/c-s [ 1 ] [
+            either = 0 s/at wp/hex1-table s/at wp/c-s + wp/c-j 1 [ 1 ] [
+                = 0 s/at wp/hex1-table s/at wp/c-s + wp/c-j 2
             ]
         ] [
-            wp/url-decode-loop s + i 1
-                s/+ out mk-string reduce [ either = b 43 [ 32 ] [ b ] ]
+            raise create-sin 'app 400 "malformed form encoding"
+        ] [
+            wp/c-i: + wp/c-j 3
         ]
     ]
 ]
-
-;; Reject any malformed percent escape anywhere in a form body, including in
-;; fields the application does not use.
 wp/form-check-loop: func [body i] [
-    either >= i s/length body [
-        1
-    ] [
-        either = s/at body i 37 [
-            h: wp/hex-val s/at body + i 1
-            l: wp/hex-val s/at body + i 2
-            either either < h 0 [ 1 ] [ < l 0 ] [
-                raise create-sin 'app 400 "malformed form encoding"
-            ] [
-                wp/form-check-loop body + i 3
-            ]
+    wp/c-s: body
+    wp/c-i: i
+    wp/drive wp/c-step
+    1
+]
+
+;; First value for `key`, or NONE.  Keys occur at `pos` and after each '&'.
+wp/f-s: ""
+wp/f-key: ""
+wp/f-pos: 0
+wp/f-start: -1
+wp/f-end: -1
+wp/f-amp: 0
+wp/f-step: [
+    either >= wp/f-pos s/length wp/f-s [ wp/d-done: 1 ] [
+        either either wp/match-at? wp/f-s wp/f-pos wp/f-key [
+            = s/at wp/f-s + wp/f-pos s/length wp/f-key 61
+        ] [ 0 ] [
+            wp/f-start: + + wp/f-pos s/length wp/f-key 1
+            wp/f-end: s/scan-set wp/f-s wp/f-start wp/no-amp-set
+            wp/d-done: 1
         ] [
-            wp/form-check-loop body + i 1
+            wp/f-amp: s/scan-set wp/f-s wp/f-pos wp/no-amp-set
+            either >= wp/f-amp s/length wp/f-s [ wp/d-done: 1 ] [
+                wp/f-pos: + wp/f-amp 1
+            ]
         ]
     ]
 ]
-
-;; First value for `key`, or NONE.  Keys occur at the start or after '&'.
 wp/form-scan: func [body key pos] [
-    either >= pos s/length body [
-        none
-    ] [
-        either either wp/match-at? body pos key [
-            = s/at body + pos s/length key 61
-        ] [ 0 ] [
-            start: + + pos s/length key 1
-            end: wp/find-byte body start 38
-            either < end 0 [ end: s/length body ] [ none ]
-            wp/url-decode-loop s/span body start end 0 ""
-        ] [
-            amp: wp/find-byte body pos 38
-            either < amp 0 [ none ] [ wp/form-scan body key + amp 1 ]
-        ]
+    wp/f-s: body
+    wp/f-key: key
+    wp/f-pos: pos
+    wp/f-start: -1
+    wp/f-end: -1
+    wp/drive wp/f-step
+    either < wp/f-start 0 [ none ] [
+        wp/url-decode-loop s/span wp/f-s wp/f-start wp/f-end 0 ""
     ]
 ]
 

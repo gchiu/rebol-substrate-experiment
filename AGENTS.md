@@ -212,7 +212,10 @@ its request. A sec/SQLite request whose field is too large (SQLite 8,192
 bytes, sec 1,024) or not a `STRING!`, and a response with a bad status,
 content type, header or body, also fail only their own request (the failure
 closure gets `'too-large`/`'malformed`; a bad response becomes 500): only a
-malformed queue envelope or a mismatched id stops the server. `--http-root DIR` (ACCT-R R3) serves GET/HEAD for regular files
+malformed queue envelope or a mismatched id stops the server. A halt still
+stops it, so request-handling Glon code must not recurse per input byte or
+field: `modules/web.glon` form decoding uses the logarithmic `do`-driver
+(`make web-forms-test`). `--http-root DIR` (ACCT-R R3) serves GET/HEAD for regular files
 under DIR without entering Glon (symlinks confined to DIR, no dot files, no
 listing; anything else, including `/api/...`, reaches the handler).
 `make config-acct-r1-test`, `make https-bridge-test`, `make https-static-test`.
