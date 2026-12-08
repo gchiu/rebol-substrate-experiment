@@ -718,6 +718,13 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   linger-enabled user systemd units with failure restart, external HTTPS,
   learner login, teacher dashboard and build `20261208-srs5` verified.  The
   corrupted listener diagnostic is recorded as a separate runtime defect.
+- `docs/design/GL-SRS5-RUNTIME-INTEGRATION.md` — 2026-12-08, build
+  `20261208-srs5` moved onto clean runtime export `281a3d49` (verified runtime
+  `0c7f0efe`; application retained at `b653e75`). Binary
+  `4b6a250e…1eed3`; bridge test 45/0 **HTTPS_BRIDGE PASS** in an isolated
+  network namespace; 9456 backend now runs the new binary, modules/web.glon and
+  glon-lib under linger-enabled systemd with external HTTPS, learner login,
+  teacher dashboard and a persisted ordinary progress save verified.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and
   host integration), with its measurement tools in
