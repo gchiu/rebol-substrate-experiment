@@ -1023,6 +1023,630 @@
       ],
       "used": true,
       "audioMissing": false
+    },
+    {
+      "id": "w:零",
+      "traditional": "零",
+      "simplified": "零",
+      "jyutping": "ling4",
+      "gloss": "zero; 0",
+      "pos": "numeral",
+      "audio": "word-ling4",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "零",
+          "simplified": "零",
+          "jyutping": "ling4",
+          "gloss": "zero"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:電",
+      "traditional": "電",
+      "simplified": "电",
+      "jyutping": "din6",
+      "gloss": "electricity; electric",
+      "pos": "noun",
+      "audio": "word-din6",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "電",
+          "simplified": "电",
+          "jyutping": "din6",
+          "gloss": "electricity"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:號碼",
+      "traditional": "號碼",
+      "simplified": "号码",
+      "jyutping": "hou6 maa5",
+      "gloss": "number; identifying number",
+      "pos": "noun",
+      "audio": "word-hou6-maa5",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "號",
+          "simplified": "号",
+          "jyutping": "hou6",
+          "gloss": ""
+        },
+        {
+          "char": "碼",
+          "simplified": "码",
+          "jyutping": "maa5",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:電話號碼",
+      "traditional": "電話號碼",
+      "simplified": "电话号码",
+      "jyutping": "din6 waa2 hou6 maa5",
+      "gloss": "telephone number",
+      "pos": "noun",
+      "audio": "word-din6-waa2-hou6-maa5",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "電",
+          "simplified": "电",
+          "jyutping": "din6",
+          "gloss": ""
+        },
+        {
+          "char": "話",
+          "simplified": "话",
+          "jyutping": "waa2",
+          "gloss": ""
+        },
+        {
+          "char": "號",
+          "simplified": "号",
+          "jyutping": "hou6",
+          "gloss": ""
+        },
+        {
+          "char": "碼",
+          "simplified": "码",
+          "jyutping": "maa5",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:十一",
+      "traditional": "十一",
+      "simplified": "十一",
+      "jyutping": "sap6 jat1",
+      "gloss": "eleven; 11",
+      "pos": "numeral",
+      "audio": "word-sap6-jat1",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "十",
+          "simplified": "十",
+          "jyutping": "sap6",
+          "gloss": "ten"
+        },
+        {
+          "char": "一",
+          "simplified": "一",
+          "jyutping": "jat1",
+          "gloss": "one"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:十二",
+      "traditional": "十二",
+      "simplified": "十二",
+      "jyutping": "sap6 ji6",
+      "gloss": "twelve; 12",
+      "pos": "numeral",
+      "audio": "word-sap6-ji6",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "十",
+          "simplified": "十",
+          "jyutping": "sap6",
+          "gloss": "ten"
+        },
+        {
+          "char": "二",
+          "simplified": "二",
+          "jyutping": "ji6",
+          "gloss": "two"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:十五",
+      "traditional": "十五",
+      "simplified": "十五",
+      "jyutping": "sap6 ng5",
+      "gloss": "fifteen; 15",
+      "pos": "numeral",
+      "audio": "word-sap6-ng5",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "十",
+          "simplified": "十",
+          "jyutping": "sap6",
+          "gloss": "ten"
+        },
+        {
+          "char": "五",
+          "simplified": "五",
+          "jyutping": "ng5",
+          "gloss": "five"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:十九",
+      "traditional": "十九",
+      "simplified": "十九",
+      "jyutping": "sap6 gau2",
+      "gloss": "nineteen; 19",
+      "pos": "numeral",
+      "audio": "word-sap6-gau2",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "十",
+          "simplified": "十",
+          "jyutping": "sap6",
+          "gloss": "ten"
+        },
+        {
+          "char": "九",
+          "simplified": "九",
+          "jyutping": "gau2",
+          "gloss": "nine"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:二十一",
+      "traditional": "二十一",
+      "simplified": "二十一",
+      "jyutping": "ji6 sap6 jat1",
+      "gloss": "twenty-one; 21",
+      "pos": "numeral",
+      "audio": "word-ji6-sap6-jat1",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "二",
+          "simplified": "二",
+          "jyutping": "ji6",
+          "gloss": "two"
+        },
+        {
+          "char": "十",
+          "simplified": "十",
+          "jyutping": "sap6",
+          "gloss": "ten"
+        },
+        {
+          "char": "一",
+          "simplified": "一",
+          "jyutping": "jat1",
+          "gloss": "one"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:三十",
+      "traditional": "三十",
+      "simplified": "三十",
+      "jyutping": "saam1 sap6",
+      "gloss": "thirty; 30",
+      "pos": "numeral",
+      "audio": "word-saam1-sap6",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "三",
+          "simplified": "三",
+          "jyutping": "saam1",
+          "gloss": "three"
+        },
+        {
+          "char": "十",
+          "simplified": "十",
+          "jyutping": "sap6",
+          "gloss": "ten"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:三十五",
+      "traditional": "三十五",
+      "simplified": "三十五",
+      "jyutping": "saam1 sap6 ng5",
+      "gloss": "thirty-five; 35",
+      "pos": "numeral",
+      "audio": "word-saam1-sap6-ng5",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "三",
+          "simplified": "三",
+          "jyutping": "saam1",
+          "gloss": "three"
+        },
+        {
+          "char": "十",
+          "simplified": "十",
+          "jyutping": "sap6",
+          "gloss": "ten"
+        },
+        {
+          "char": "五",
+          "simplified": "五",
+          "jyutping": "ng5",
+          "gloss": "five"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:四十六",
+      "traditional": "四十六",
+      "simplified": "四十六",
+      "jyutping": "sei3 sap6 luk6",
+      "gloss": "forty-six; 46",
+      "pos": "numeral",
+      "audio": "word-sei3-sap6-luk6",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "四",
+          "simplified": "四",
+          "jyutping": "sei3",
+          "gloss": "four"
+        },
+        {
+          "char": "十",
+          "simplified": "十",
+          "jyutping": "sap6",
+          "gloss": "ten"
+        },
+        {
+          "char": "六",
+          "simplified": "六",
+          "jyutping": "luk6",
+          "gloss": "six"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:九十九",
+      "traditional": "九十九",
+      "simplified": "九十九",
+      "jyutping": "gau2 sap6 gau2",
+      "gloss": "ninety-nine; 99",
+      "pos": "numeral",
+      "audio": "word-gau2-sap6-gau2",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "九",
+          "simplified": "九",
+          "jyutping": "gau2",
+          "gloss": "nine"
+        },
+        {
+          "char": "十",
+          "simplified": "十",
+          "jyutping": "sap6",
+          "gloss": "ten"
+        },
+        {
+          "char": "九",
+          "simplified": "九",
+          "jyutping": "gau2",
+          "gloss": "nine"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:一個人",
+      "traditional": "一個人",
+      "simplified": "一个人",
+      "jyutping": "jat1 go3 jan4",
+      "gloss": "one person",
+      "pos": "noun",
+      "audio": "word-jat1-go3-jan4",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "一",
+          "simplified": "一",
+          "jyutping": "jat1",
+          "gloss": "one"
+        },
+        {
+          "char": "個",
+          "simplified": "个",
+          "jyutping": "go3",
+          "gloss": "classifier"
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "person"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:兩個人",
+      "traditional": "兩個人",
+      "simplified": "两个人",
+      "jyutping": "loeng5 go3 jan4",
+      "gloss": "two people",
+      "pos": "noun",
+      "audio": "word-loeng5-go3-jan4",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "兩",
+          "simplified": "两",
+          "jyutping": "loeng5",
+          "gloss": "two"
+        },
+        {
+          "char": "個",
+          "simplified": "个",
+          "jyutping": "go3",
+          "gloss": "classifier"
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "person"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:三個人",
+      "traditional": "三個人",
+      "simplified": "三个人",
+      "jyutping": "saam1 go3 jan4",
+      "gloss": "three people",
+      "pos": "noun",
+      "audio": "word-saam1-go3-jan4",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "三",
+          "simplified": "三",
+          "jyutping": "saam1",
+          "gloss": "three"
+        },
+        {
+          "char": "個",
+          "simplified": "个",
+          "jyutping": "go3",
+          "gloss": "classifier"
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "person"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:四個人",
+      "traditional": "四個人",
+      "simplified": "四个人",
+      "jyutping": "sei3 go3 jan4",
+      "gloss": "four people",
+      "pos": "noun",
+      "audio": "word-sei3-go3-jan4",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "四",
+          "simplified": "四",
+          "jyutping": "sei3",
+          "gloss": "four"
+        },
+        {
+          "char": "個",
+          "simplified": "个",
+          "jyutping": "go3",
+          "gloss": "classifier"
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "person"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:五個人",
+      "traditional": "五個人",
+      "simplified": "五个人",
+      "jyutping": "ng5 go3 jan4",
+      "gloss": "five people",
+      "pos": "noun",
+      "audio": "word-ng5-go3-jan4",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "五",
+          "simplified": "五",
+          "jyutping": "ng5",
+          "gloss": "five"
+        },
+        {
+          "char": "個",
+          "simplified": "个",
+          "jyutping": "go3",
+          "gloss": "classifier"
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "person"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:零二一",
+      "traditional": "零二一",
+      "simplified": "零二一",
+      "jyutping": "ling4 ji6 jat1",
+      "gloss": "0-2-1.",
+      "pos": "numeral",
+      "audio": "fsi-04-seq-021",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "零",
+          "simplified": "零",
+          "jyutping": "ling4",
+          "gloss": "zero"
+        },
+        {
+          "char": "二",
+          "simplified": "二",
+          "jyutping": "ji6",
+          "gloss": "two"
+        },
+        {
+          "char": "一",
+          "simplified": "一",
+          "jyutping": "jat1",
+          "gloss": "one"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:三五八",
+      "traditional": "三五八",
+      "simplified": "三五八",
+      "jyutping": "saam1 ng5 baat3",
+      "gloss": "3-5-8.",
+      "pos": "numeral",
+      "audio": "fsi-04-seq-358",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "三",
+          "simplified": "三",
+          "jyutping": "saam1",
+          "gloss": "three"
+        },
+        {
+          "char": "五",
+          "simplified": "五",
+          "jyutping": "ng5",
+          "gloss": "five"
+        },
+        {
+          "char": "八",
+          "simplified": "八",
+          "jyutping": "baat3",
+          "gloss": "eight"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:六七九四",
+      "traditional": "六七九四",
+      "simplified": "六七九四",
+      "jyutping": "luk6 cat1 gau2 sei3",
+      "gloss": "6-7-9-4.",
+      "pos": "numeral",
+      "audio": "fsi-04-seq-6794",
+      "note": "FSI Week 4 lesson entry.",
+      "characters": [
+        {
+          "char": "六",
+          "simplified": "六",
+          "jyutping": "luk6",
+          "gloss": "six"
+        },
+        {
+          "char": "七",
+          "simplified": "七",
+          "jyutping": "cat1",
+          "gloss": "seven"
+        },
+        {
+          "char": "九",
+          "simplified": "九",
+          "jyutping": "gau2",
+          "gloss": "nine"
+        },
+        {
+          "char": "四",
+          "simplified": "四",
+          "jyutping": "sei3",
+          "gloss": "four"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
     }
   ],
   "lessons": {
@@ -10503,6 +11127,875 @@
             }
           ],
           "target": "唔該再講一次。"
+        },
+        "27": {
+          "phrase": 27,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽得明。"
+        }
+      }
+    },
+    "fsi-04-day-01": {
+      "title": "Numbers zero to five",
+      "phrases": {}
+    },
+    "fsi-04-day-02": {
+      "title": "Numbers six to ten",
+      "phrases": {}
+    },
+    "fsi-04-day-03": {
+      "title": "Counting to ninety-nine",
+      "phrases": {}
+    },
+    "fsi-04-day-04": {
+      "title": "How many people?",
+      "phrases": {
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "個",
+              "lexId": "w:個",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "人",
+              "lexId": "w:人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "幾多個人呀？"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "個",
+              "lexId": "w:個",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "人",
+              "lexId": "w:人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "幾多個人呀？"
+        },
+        "22": {
+          "phrase": 22,
+          "tokens": [
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "個",
+              "lexId": "w:個",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "人",
+              "lexId": "w:人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "幾多個人呀？"
+        },
+        "23": {
+          "phrase": 23,
+          "tokens": [
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "個",
+              "lexId": "w:個",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "人",
+              "lexId": "w:人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "幾多個人呀？"
+        }
+      }
+    },
+    "fsi-04-day-05": {
+      "title": "Telephone numbers",
+      "phrases": {
+        "10": {
+          "phrase": 10,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "電話號碼",
+              "lexId": "w:電話號碼",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你電話號碼幾多呀？"
+        },
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "電話號碼",
+              "lexId": "w:電話號碼",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你電話號碼幾多呀？"
+        },
+        "12": {
+          "phrase": 12,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "電話號碼",
+              "lexId": "w:電話號碼",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你電話號碼幾多呀？"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "電話號碼",
+              "lexId": "w:電話號碼",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你電話號碼幾多呀？"
+        },
+        "24": {
+          "phrase": 24,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該再講一次。"
+        },
+        "25": {
+          "phrase": 25,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該講慢啲。"
+        },
+        "26": {
+          "phrase": 26,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "電話號碼",
+              "lexId": "w:電話號碼",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你電話號碼幾多呀？"
+        }
+      }
+    },
+    "fsi-04-day-06": {
+      "title": "Numbers in conversation",
+      "phrases": {
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "個",
+              "lexId": "w:個",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "人",
+              "lexId": "w:人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "幾多個人呀？"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "個",
+              "lexId": "w:個",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "人",
+              "lexId": "w:人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "幾多個人呀？"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "個",
+              "lexId": "w:個",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "人",
+              "lexId": "w:人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "幾多個人呀？"
+        },
+        "18": {
+          "phrase": 18,
+          "tokens": [
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "個",
+              "lexId": "w:個",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "人",
+              "lexId": "w:人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "幾多個人呀？"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "電話號碼",
+              "lexId": "w:電話號碼",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "幾多",
+              "lexId": "w:幾多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你電話號碼幾多呀？"
+        },
+        "23": {
+          "phrase": 23,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該再講一次。"
+        },
+        "25": {
+          "phrase": 25,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該講慢啲。"
         },
         "27": {
           "phrase": 27,

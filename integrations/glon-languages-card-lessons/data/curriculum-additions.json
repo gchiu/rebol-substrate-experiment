@@ -142,6 +142,51 @@
           "label": "Lesson 6"
         }
       ]
+    },
+    {
+      "id": "unit-numbers-counting",
+      "mainUnitId": "main-1",
+      "number": 4,
+      "title": "Numbers, counting and quantities",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "fsi-04-day-01",
+          "title": "Numbers zero to five",
+          "bundle": "fsi-04-day-01",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "fsi-04-day-02",
+          "title": "Numbers six to ten",
+          "bundle": "fsi-04-day-02",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "fsi-04-day-03",
+          "title": "Counting to ninety-nine",
+          "bundle": "fsi-04-day-03",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "fsi-04-day-04",
+          "title": "How many people?",
+          "bundle": "fsi-04-day-04",
+          "label": "Lesson 4"
+        },
+        {
+          "id": "fsi-04-day-05",
+          "title": "Telephone numbers",
+          "bundle": "fsi-04-day-05",
+          "label": "Lesson 5"
+        },
+        {
+          "id": "fsi-04-day-06",
+          "title": "Numbers in conversation",
+          "bundle": "fsi-04-day-06",
+          "label": "Lesson 6"
+        }
+      ]
     }
   ]
 }

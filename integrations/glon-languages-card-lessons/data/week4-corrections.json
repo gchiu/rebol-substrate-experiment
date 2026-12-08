@@ -1,0 +1,232 @@
+{
+  "note": "GL-CANTONESE-CONTENT-06 Week 4 staging content preparation. No application code, integrated staging service or production publication was changed.",
+  "build": "20261208-content08 (prepared, not published)",
+  "chapter": {
+    "mainUnitId": "main-1",
+    "unitId": "unit-numbers-counting",
+    "number": 4,
+    "title": "Numbers, counting and quantities",
+    "lessons": [
+      "fsi-04-day-01",
+      "fsi-04-day-02",
+      "fsi-04-day-03",
+      "fsi-04-day-04",
+      "fsi-04-day-05",
+      "fsi-04-day-06"
+    ],
+    "labelPolicy": "Visible numbering restarts at Lesson 1 inside Chapter 4; lesson IDs are unchanged."
+  },
+  "lesson_counts": {
+    "fsi-04-day-01": 26,
+    "fsi-04-day-02": 28,
+    "fsi-04-day-03": 30,
+    "fsi-04-day-04": 31,
+    "fsi-04-day-05": 28,
+    "fsi-04-day-06": 29
+  },
+  "required_readings": {
+    "零": "ling4",
+    "一": "jat1",
+    "二": "ji6",
+    "三": "saam1",
+    "四": "sei3",
+    "五": "ng5",
+    "六": "luk6",
+    "七": "cat1",
+    "八": "baat3",
+    "九": "gau2",
+    "十": "sap6",
+    "兩": "loeng5",
+    "個": "go3",
+    "人": "jan4",
+    "幾": "gei2",
+    "幾多": "gei2 do1",
+    "電話": "din6 waa2",
+    "號碼": "hou6 maa5",
+    "電話號碼": "din6 waa2 hou6 maa5"
+  },
+  "contextual_reading_review": {
+    "status": "no reading disagreements",
+    "agreement": "All 19 supplied contextual readings match the lexicon exactly.",
+    "gloss_notes": [
+      "二, 六, 九, 十 and 二十 were existing entries with numeric-only glosses; their glosses and character glosses were normalised to word forms.",
+      "幾 was an existing entry glossed \"Quite / Pretty\"; the Week 4 context needed the interrogative sense \"how many (in questions)\".",
+      "兩 was narrowed to \"two (before a classifier)\" without changing its reading.",
+      "電話 already existed; its simplified form was corrected from 電话 to 电话, and per-character glosses were emptied because the whole word carries the meaning.",
+      "號, 碼 and 電話號碼 are new or contextual entries for telephone-number vocabulary."
+    ],
+    "teacher_review": [
+      "Lesson 23 line 25 was authored as \"該講慢啲。\", which omits 唔 and is not the standard polite form. It was prepared as \"唔該講慢啲。\" to match Lesson 24 and the Week 3 phrase. Confirm this correction."
+    ]
+  },
+  "authoring_correction": {
+    "lesson": "fsi-04-day-05",
+    "slide": 25,
+    "authored": "該講慢啲。",
+    "prepared": "唔該講慢啲。",
+    "reason": "The supplied prompt asks the learner to ask someone to speak more slowly; the standard phrase begins with 唔該. Lesson 24 and Week 3 already use 唔該講慢啲。.",
+    "action": "Corrected in the prepared lesson and reported for teacher review."
+  },
+  "lexicon_updates": [
+    {
+      "id": "w:cm-193",
+      "change": "gloss and character gloss set to two; 2"
+    },
+    {
+      "id": "w:cm-31",
+      "change": "gloss and character gloss set to six; 6"
+    },
+    {
+      "id": "w:cm-34",
+      "change": "gloss and character gloss set to nine; 9"
+    },
+    {
+      "id": "w:cm-35",
+      "change": "gloss and character gloss set to ten; 10"
+    },
+    {
+      "id": "w:cm-38",
+      "change": "gloss set to twenty; 20; character glosses two and ten"
+    },
+    {
+      "id": "w:cm-82",
+      "change": "gloss set to how many (in questions); character gloss how many"
+    },
+    {
+      "id": "w:兩",
+      "change": "gloss set to two (before a classifier)"
+    },
+    {
+      "id": "w:電話",
+      "change": "simplified form corrected to 电话; per-character glosses emptied"
+    }
+  ],
+  "new_lexicon_entries": [
+    "w:零",
+    "w:電",
+    "w:號碼",
+    "w:電話號碼",
+    "w:十一",
+    "w:十二",
+    "w:十五",
+    "w:十九",
+    "w:二十一",
+    "w:三十",
+    "w:三十五",
+    "w:四十六",
+    "w:九十九",
+    "w:一個人",
+    "w:兩個人",
+    "w:三個人",
+    "w:四個人",
+    "w:五個人",
+    "w:零二一",
+    "w:三五八",
+    "w:六七九四"
+  ],
+  "sentence_alignment": {
+    "source": "data/lexicon-additions.json -> lessons",
+    "lessons": [
+      "fsi-04-day-01",
+      "fsi-04-day-02",
+      "fsi-04-day-03",
+      "fsi-04-day-04",
+      "fsi-04-day-05",
+      "fsi-04-day-06"
+    ],
+    "phrase_alignments": 19,
+    "policy": "Sentence targets are split into existing lexical words plus punctuation; repeated Week 3 phrases receive lesson-local alignments where the surface lookup needs one."
+  },
+  "audio_generated": {
+    "word_tts": [
+      "word-ling4",
+      "word-din6",
+      "word-hou6-maa5",
+      "word-din6-waa2-hou6-maa5",
+      "word-sap6-jat1",
+      "word-sap6-ji6",
+      "word-sap6-ng5",
+      "word-sap6-gau2",
+      "word-ji6-sap6-jat1",
+      "word-saam1-sap6",
+      "word-saam1-sap6-ng5",
+      "word-sei3-sap6-luk6",
+      "word-gau2-sap6-gau2",
+      "word-jat1-go3-jan4",
+      "word-loeng5-go3-jan4",
+      "word-saam1-go3-jan4",
+      "word-sei3-go3-jan4",
+      "word-ng5-go3-jan4"
+    ],
+    "sentence_tts": [
+      "fsi-04-s01",
+      "fsi-04-s02"
+    ],
+    "digit_sequences": [
+      "fsi-04-seq-021",
+      "fsi-04-seq-358",
+      "fsi-04-seq-6794"
+    ],
+    "count": 23,
+    "sequence_method": "The three telephone-practice clips were assembled by concatenating individual recorded digit clips with 300 ms gaps; they were not synthesised as numerical quantities.",
+    "reused": [
+      "word-jat1",
+      "word-cm-193",
+      "word-saam1",
+      "word-sei3",
+      "word-ng5",
+      "word-cm-31",
+      "word-cat1",
+      "word-baat3",
+      "word-cm-34",
+      "word-cm-38",
+      "word-gei2-do1",
+      "word-go3",
+      "word-jan4",
+      "word-loeng5",
+      "word-din6-waa2"
+    ],
+    "note": "Audio binaries remain in the staging web/audio directory and are not versioned in Git, matching previous content passes."
+  },
+  "character_data": {
+    "added": [
+      "零",
+      "碼"
+    ],
+    "active_characters": 73,
+    "geometry_exception": "佢, 喺 and 啲 remain metadata-only; 零 and 碼 have full Make Me a Hanzi stroke geometry.",
+    "font": {
+      "rebuilt": true,
+      "chars": 576,
+      "glyphs": 582,
+      "bytes": 337672,
+      "sha256": "30846cf659545da170ff158bdddc7f84a0467cf221b6e479293b6b4b329b1004",
+      "note": "The CantoFont cache token in the unpublished stage was not bumped; publication must bump the ?v= token."
+    }
+  },
+  "validator": {
+    "command": "python3 tools/validate-content.py --content web --source-index tools/makemeahanzi-graphics.txt --base-url http://127.0.0.1:9947",
+    "lessons": 24,
+    "cards": 620,
+    "audio_resources": 142,
+    "characters": 73,
+    "errors": 0,
+    "informational_findings": 6,
+    "informational_detail": [
+      "3 character_decomposition_missing",
+      "3 character_source_geometry_absent"
+    ],
+    "target_bearing_cards": 154,
+    "target_bearing_with_jyutping": 154,
+    "recall_cards": 62,
+    "recall_cards_with_audio": 62,
+    "http_check": "temporary loopback static server; every character, audio, bundle, lexicon and manifest URL resolved; 0 errors",
+    "build_token_note": "The copied application shell reports build 20261208-srs5; this content pass is labelled 20261208-content08 and was not deployed."
+  },
+  "deployment": {
+    "published": false,
+    "staged_at": "/var/tmp/glon-fsi-week4-stage",
+    "integrated_staging_touched": false,
+    "production_touched": false
+  }
+}

@@ -700,6 +700,16 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   0 errors / 6 informational findings, including loopback HTTP resource checks.
   Lesson files, curriculum, lexicon data and character files preserved in Git;
   not deployed and no production or integrated-staging change.
+- `docs/design/GL-CANTONESE-CONTENT-06-WEEK4-REPORT.md` — 2026-12-08,
+  Chapter 4 “Numbers, counting and quantities” prepared separately from
+  integrated staging: six lessons `fsi-04-day-01`–`06` (26/28/30/31/28/29
+  cards), 19 contextual readings (no disagreements), 21 new lexicon entries and
+  19 phrase alignments, 20 TTS clips plus three digit-by-digit telephone
+  sequences, 零/碼 character files (73 active characters) and a rebuilt
+  337,672-byte CantoFont.  Validator 0 errors / 6 informational findings,
+  including loopback HTTP checks; Lesson 23’s missing 唔 was corrected to
+  `唔該講慢啲。` and flagged for teacher review.  Not deployed; no integrated
+  staging or production change.
 - `docs/design/GL-CARD-SRS-AUDIT-2026-12-07.md` — 388 due reviews explained:
   194 lesson-specific identities × reading/listening; 42 unique words and 26
   expressions, with 58 synthetic expression identities and 94 duplicate word

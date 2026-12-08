@@ -1,8 +1,8 @@
 # Character data used by the active curriculum
 
 This directory preserves the character-exploration data files for every unique
-CJK character used by the 18 active lesson bundles (`fsi-01-day-01` …
-`fsi-03-day-06`). The live application reads the same files from
+CJK character used by the 24 active lesson bundles (`fsi-01-day-01` …
+`fsi-04-day-06`). The live application reads the same files from
 `web/characters/data/<CODEPOINT>.json`; each file is copied here unchanged so
 the corrected resources are versioned in Git.
 
