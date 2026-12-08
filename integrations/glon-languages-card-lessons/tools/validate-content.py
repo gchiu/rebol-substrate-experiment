@@ -199,6 +199,10 @@ def parse_lesson(path: Path, lesson_id: str, bundle: str) -> Lesson:
             continue
         if line == "]":
             break
+        # narrate is an optional presentation directive; it attaches to the
+        # preceding card and is not a card itself.
+        if re.match(r'narrate\s+\[', line):
+            continue
         m = re.match(
             r'introduce\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s*$',
             line,

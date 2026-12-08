@@ -1,0 +1,394 @@
+--- a/web/host.js	2026-12-08 20:10:52.345520756 +0000
++++ b/web/host.js	2026-12-08 20:10:52.353520840 +0000
+@@ -255,6 +255,7 @@
+   while (currentContentIndex < target && guard++ < 200 && !document.querySelector("#glon-root .card.complete")) event("next");
+   jumping = false;
+   updateLessonChrome();
++  startNarrationIfNeeded();
+ }
+ function restoreTo(contentIndex) {
+   enterContentShell();
+@@ -282,6 +283,7 @@
+   restoring = false;
+   jumping = false;
+   updateLessonChrome();
++  startNarrationIfNeeded();
+   saveLastSlide(currentContentIndex);
+ }
+ function startContentAt(contentIndex) {
+@@ -299,6 +301,7 @@
+   }
+   jumping = false;
+   updateLessonChrome();
++  startNarrationIfNeeded();
+ }
+ function buildSlideNavigator() {
+   const navBtn = document.getElementById("navigator-btn");
+@@ -429,6 +432,7 @@
+   }
+ }
+ function replayAudio(rid) {
++  stopNarration();
+   if (!currentAudio || (rid && currentAudio.dataset.rid !== rid)) { if (rid) playAudio(rid, currentRate); return; }
+   if (!currentAudio.dataset.rid) return;
+   const token = ++playToken;
+@@ -458,7 +462,11 @@
+   closeWordPop();
+   if (token !== "reveal") pendingRecallReveal = null;
+   else if (!restoring && !jumping && !goalsVisible) pendingRecallReveal = { step: currentContentIndex };
+-  if (token === "next" || token === "prev" || token === "restart" || token === "skip" || token === "repeat" || token === "jump") autoPlayStep = null;
++  if (token === "next" || token === "prev" || token === "restart" || token === "skip" || token === "repeat" || token === "jump") {
++    autoPlayStep = null;
++    narrationStartedFor = "";
++    stopNarration();
++  }
+   if (token === "restart") completionSent = false;
+   if (token === "restart" && !restoring && adaptiveEnabled) clearAdaptiveLog();
+   if (token === "remembered" || token === "reveal") recordScore(token);
+@@ -563,6 +571,15 @@
+ let audioMuted = false;
+ let pendingRecallReveal = null;
+ let autoPlayStep = null;
++let narrationAutoplay = true;
++let narrationAudio = null;
++let narrationToken = 0;
++let narrationQueue = [];
++let narrationIndex = 0;
++let narrationPlaying = false;
++let narrationStartedFor = "";
++let narrationPlayedFor = "";
++let narrationPaused = false;
+ 
+ function updateAudioButtons() {
+   const slowRate = !!(currentAudio && Math.abs((currentAudio.playbackRate || 1) - 1) > 0.01);
+@@ -580,9 +597,100 @@
+   for (const b of document.querySelectorAll("#glon-root [data-glon-event='audio-slow']")) b.textContent = slowLabel;
+ }
+ 
++function currentNarrationPlan() {
++  const slide = lessonMeta && Array.isArray(lessonMeta.slides) ? lessonMeta.slides[currentContentIndex - 1] : null;
++  return slide && Array.isArray(slide.narration) ? slide.narration.filter((segment) => segment && segment.audio) : [];
++}
++
++function narrationKey() { return currentLessonId + ":" + currentContentIndex; }
++
++function updateNarrationBar() {
++  const card = document.querySelector("#glon-root .card");
++  if (!card) return;
++  const plan = currentNarrationPlan();
++  let bar = card.querySelector(".narration-bar");
++  if (!plan.length) { if (bar) bar.remove(); return; }
++  if (!bar) {
++    bar = document.createElement("div");
++    bar.className = "narration-bar";
++    bar.innerHTML = "<span class='narration-label'>Teaching narration</span>" +
++      "<button type='button' class='btn narration-btn' data-narration-play>▶ Play narration</button>";
++    card.insertBefore(bar, card.firstChild);
++  }
++  const button = bar.querySelector("[data-narration-play]");
++  if (button) button.textContent = (narrationPlaying || narrationPlayedFor === narrationKey()) ? "↺ Replay narration" : "▶ Play narration";
++}
++
++function stopNarration() {
++  narrationToken++;
++  narrationQueue = [];
++  narrationIndex = 0;
++  narrationPlaying = false;
++  narrationPaused = false;
++  if (narrationAudio) {
++    try { narrationAudio.pause(); } catch (e) {}
++    narrationAudio.onended = null;
++  }
++  updateNarrationBar();
++}
++
++function playNarrationPlan(restart) {
++  const plan = currentNarrationPlan();
++  if (!plan.length) return;
++  if (audioMuted) {
++    setStatus("Audio is muted — enable sound in Settings to listen");
++    return;
++  }
++  // Narration and answer/target audio never overlap.
++  if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
++  audioState = "idle";
++  updateAudioButtons();
++  stopNarration();
++  narrationQueue = plan.slice();
++  narrationIndex = 0;
++  narrationPlaying = true;
++  narrationStartedFor = narrationKey();
++  narrationPlayedFor = narrationKey();
++  const token = ++narrationToken;
++  if (!narrationAudio) {
++    narrationAudio = new Audio();
++    window.narrationAudio = narrationAudio;
++  }
++  const step = () => {
++    if (token !== narrationToken) return;
++    if (narrationIndex >= narrationQueue.length) {
++      narrationPlaying = false;
++      updateNarrationBar();
++      setStatus("Narration finished");
++      return;
++    }
++    const segment = narrationQueue[narrationIndex++];
++    const resource = resolveAudioResource(segment.audio);
++    const url = resolveAudioUrl(resource);
++    if (!url) {
++      console.warn("[narration] missing recording", segment.audio);
++      step();
++      return;
++    }
++    narrationAudio.src = url;
++    narrationAudio.playbackRate = 1;
++    narrationAudio.onended = () => { if (token === narrationToken) step(); };
++    const p = narrationAudio.play();
++    if (p && p.catch) p.catch(() => {
++      if (token !== narrationToken) return;
++      narrationPlaying = false;
++      updateNarrationBar();
++      setStatus("Narration could not play — tap Replay narration");
++    });
++  };
++  updateNarrationBar();
++  step();
++}
++
+ function resetAudio() {
+   audioState = "idle";
+   if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
++  stopNarration();
+   updateAudioButtons();
+ }
+ 
+@@ -613,6 +721,7 @@
+ }
+ 
+ function playAudio(resourceId, rate, text) {
++  stopNarration();
+   if (audioMuted) {
+     setStatus("Audio is muted — enable sound in Settings to listen");
+     return;
+@@ -1040,6 +1149,14 @@
+   playAudio(rid, 1, card.querySelector(".answer .target")?.textContent || "");
+ }
+ 
++function startNarrationIfNeeded() {
++  const plan = currentNarrationPlan();
++  if (jumping || restoring || goalsVisible || !plan.length || !narrationAutoplay || audioMuted) return;
++  if (narrationStartedFor === narrationKey()) return;
++  narrationStartedFor = narrationKey();
++  playNarrationPlan(true);
++}
++
+ function postRender() {
+   // A popover must never outlive the render it describes (e.g. keyboard
+   // navigation to another phrase), otherwise it shows stale lexical data.
+@@ -1058,6 +1175,8 @@
+   // that fail during playback.
+   ensureReplayControl();
+   updateLessonChrome();
++  const narrationPlan = currentNarrationPlan();
++  updateNarrationBar();
+   // A reveal is a one-shot request.  It is deliberately independent of the
+   // general slide autoplay preference and can never leak into a later render.
+   if (pendingRecallReveal) {
+@@ -1067,7 +1186,10 @@
+       playRecallAnswerOnce();
+     }
+   }
+-  if (!jumping && autoPlay && audioState === "idle" && autoPlayStep !== currentContentIndex) {
++  // Narration is the teaching sequence for this card.  It replaces the general
++  // target-audio autoplay so the two cannot overlap.
++  startNarrationIfNeeded();
++  if (!jumping && narrationPlan.length === 0 && autoPlay && audioState === "idle" && autoPlayStep !== currentContentIndex) {
+     autoPlayStep = currentContentIndex;
+     const b = document.querySelector("#glon-root [data-glon-event='audio-play']");
+     if (b) b.click();
+@@ -1503,6 +1625,20 @@
+   autoPlay = localStorage.getItem("glon-autoplay") === "true";
+   if (ap) { ap.checked = autoPlay; ap.addEventListener("change", () => { autoPlay = ap.checked; localStorage.setItem("glon-autoplay", String(autoPlay)); if (autoPlay) { autoPlayStep = null; postRender(); } }); }
+ 
++  // Teaching narration is automatic by default; it is independent of the
++  // optional target-audio autoplay setting.
++  narrationAutoplay = localStorage.getItem("glon-narration") !== "false";
++  const nt = document.getElementById("narrate-toggle");
++  if (nt) {
++    nt.checked = narrationAutoplay;
++    nt.addEventListener("change", () => {
++      narrationAutoplay = nt.checked;
++      localStorage.setItem("glon-narration", String(narrationAutoplay));
++      if (!narrationAutoplay) stopNarration();
++      else postRender();
++    });
++  }
++
+   // Explicit mute preference.  It suppresses automatic recall playback and
+   // manual playback; the replay control stays visible so the student can
+   // discover it after turning sound back on.
+@@ -1569,6 +1705,8 @@
+ function phraseText() { const el = document.querySelector(".target"); return el ? el.textContent : ""; }
+ 
+ document.addEventListener("click", (ev) => {
++  const narration = ev.target.closest("[data-narration-play]");
++  if (narration) { playNarrationPlan(true); return; }
+   const replay = ev.target.closest("[data-audio-replay]");
+   if (replay) { replayAudio(replay.getAttribute("data-audio-replay")); return; }
+   const t = ev.target.closest("[data-glon-event]");
+--- a/web/student/app.js	2026-12-08 20:10:52.345520756 +0000
++++ b/web/student/app.js	2026-12-08 20:10:52.353520840 +0000
+@@ -232,6 +232,15 @@
+   return { type: "Activity", text: "Activity" };
+ }
+ 
++function bundleHash(text) {
++  let h = 2166136261;
++  for (let i = 0; i < text.length; i++) {
++    h ^= text.charCodeAt(i);
++    h = Math.imul(h, 16777619) >>> 0;
++  }
++  return h.toString(16).padStart(8, "0");
++}
++
+ function parseCards(src, les) {
+   if (!src.includes("cards: reduce [")) return null;
+   const block = extractBlock(src, "cards: reduce [");
+@@ -307,6 +316,21 @@
+       addPhrase(target, "");
+     } else if (/^review\s*$/.test(line)) {
+       slides.push({ type: "Review", text: "Review" });
++    } else if ((m = line.match(/^narrate\s+\[([^\]]*)\]\s*$/))) {
++      // A narration directive belongs to the preceding card and never creates
++      // a slide.  Segments are written as "en:text" or "yue:text".
++      const segments = [...m[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)]
++        .map((x) => unesc(x[1]))
++        .map((value) => {
++          const at = value.indexOf(":");
++          if (at < 1) return null;
++          const lang = value.slice(0, at).trim();
++          const text = value.slice(at + 1).trim();
++          return lang && text ? { lang, text } : null;
++        })
++        .filter(Boolean);
++      const previous = slides[slides.length - 1];
++      if (previous && segments.length) previous.narration = (previous.narration || []).concat(segments);
+     }
+   }
+   if (!slides.length) return null;
+@@ -347,9 +371,36 @@
+     english: first.english || first.target || "",
+     totalSlides: slides.length,
+     source: "cards",
++    bundleHash: bundleHash(src),
+   };
+ }
+ 
++async function loadNarrationSidecar(lessonId, meta) {
++  if (!meta || !meta.bundleHash || !Array.isArray(meta.slides)) return;
++  try {
++    const res = await fetch(window.glonVer("../narration/" + encodeURIComponent(lessonId) + ".json"), { cache: "no-cache" });
++    if (!res.ok) return;
++    const plan = await res.json();
++    if (plan.bundleHash !== meta.bundleHash) {
++      console.warn("[narration] sidecar does not match lesson content", lessonId);
++      for (const slide of meta.slides) delete slide.narration;
++      return;
++    }
++    for (const card of (plan.cards || [])) {
++      const slide = meta.slides[(card.slide || 0) - 1];
++      if (!slide || !Array.isArray(slide.narration)) continue;
++      for (let i = 0; i < card.segments.length && i < slide.narration.length; i++) {
++        const planned = card.segments[i], inline = slide.narration[i];
++        if (planned.lang === inline.lang && planned.text === inline.text && planned.audio) inline.audio = planned.audio;
++      }
++      slide.narration = slide.narration.filter((segment) => segment.audio);
++      if (!slide.narration.length) delete slide.narration;
++    }
++  } catch (e) {
++    console.warn("[narration] sidecar unavailable", e.message);
++  }
++}
++
+ function parseLessonMeta(src, les) {
+   const cardMeta = parseCards(src, les);
+   if (cardMeta) return cardMeta;
+@@ -829,6 +880,7 @@
+     }
+     await ensureReviewLexicon();
+     const meta = parseLessonMeta(src, les);
++    await loadNarrationSidecar(les.id, meta);
+     metaCache[les.id] = meta;
+     const p = progressFor(les.id) || {};
+     // The lesson player needs to know whether this is a completed lesson so it
+@@ -839,6 +891,9 @@
+     const metaKey = "glon-meta-" + Date.now() + "-" + les.id;
+     sessionStorage.setItem(metaKey, JSON.stringify(meta));
+     const segs = btoa(unescape(encodeURIComponent(JSON.stringify(parseSegments(src)))));
++    // narrate is a presentation directive consumed by this parser.  Remove it
++    // before the Glon card engine evaluates the bundle so it creates no card.
++    const runtimeSrc = src.replace(/^\s*narrate\s+\[[^\]]*\]\s*$/gm, "");
+     const f = lessonFrame();
+     f.onload = () => { hideLessonLoading(); };
+     f.src = window.glonVer("../preview.html") + "&n=" + Date.now() +
+@@ -846,7 +901,7 @@
+       "&profileId=" + encodeURIComponent(current ? current.id : "") +
+       "&metaKey=" + encodeURIComponent(metaKey) +
+       "&segs=" + encodeURIComponent(segs) +
+-      "#bundle=" + encodeURIComponent(btoa(unescape(encodeURIComponent(src))));
++      "#bundle=" + encodeURIComponent(btoa(unescape(encodeURIComponent(runtimeSrc))));
+     setStatus("Loading " + les.title + "…");
+   } catch (e) {
+     showLessonLoading("Could not load lesson");
+--- a/web/preview.html	2026-12-08 20:10:52.349520798 +0000
++++ b/web/preview.html	2026-12-08 20:10:52.357520881 +0000
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261208-recall-ux-01">
++<link rel="stylesheet" href="style.css?v=20261208-narration-pilot-01">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -43,6 +43,7 @@
+       </select>
+     </label>
+     <label><span>Auto-play audio</span><input type="checkbox" id="autoplay-toggle"></label>
++    <label><span>Narrate cards</span><input type="checkbox" id="narrate-toggle"></label>
+     <label><span>Mute audio</span><input type="checkbox" id="mute-toggle"></label>
+     <label><span>Dark mode</span><input type="checkbox" id="theme-toggle"></label>
+     <button id="settings-done" class="btn primary settings-done">Done</button>
+@@ -57,8 +58,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261208-recall-ux-01"></script>
+-<script src="host.js?v=20261208-recall-ux-01"></script>
+-<script src="register-sw.js?v=20261208-recall-ux-01"></script>
++<script src="version.js?v=20261208-narration-pilot-01"></script>
++<script src="host.js?v=20261208-narration-pilot-01"></script>
++<script src="register-sw.js?v=20261208-narration-pilot-01"></script>
+ </body>
+ </html>
+--- a/web/style.css	2026-12-08 20:10:52.349520798 +0000
++++ b/web/style.css	2026-12-08 20:10:52.357520881 +0000
+@@ -5,7 +5,7 @@
+ 
+ @font-face {
+   font-family: 'CantoFont';
+-  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-recall-ux-01') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-narration-pilot-01') format('truetype');
+   font-weight: normal; font-style: normal; font-display: block;
+ }
+ 
+@@ -338,6 +338,9 @@
+ .lesson-page .audio{flex-wrap:wrap}
+ .lesson-page .audio .replay-audio{width:auto;min-width:3.4rem;height:3.4rem;padding:0 .85rem;border-radius:1.7rem;border:1px solid var(--border);background:var(--surface-2);font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+ .lesson-page .audio .replay-audio:hover{filter:brightness(1.05)}
++.narration-bar{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.45rem .55rem;margin:0 0 .55rem;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
++.narration-label{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
++.narration-btn{font-size:.82rem;padding:.45rem .75rem;min-height:2.2rem}
+ .duplicate-english-hidden{display:none!important}
+ .audio-error{font-size:.9rem;font-weight:700;color:#9b2c2c;flex-basis:100%}
+ .lesson-page .bottom-bar{display:none}

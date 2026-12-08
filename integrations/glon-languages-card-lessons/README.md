@@ -78,6 +78,7 @@ patches/gl-srs6-app.js.patch                 migration history merge without dup
 patches/gl-srs6-app.patch                    server state validation, 8192-byte bound, statement finalization
 patches/gl-srs6-version.patch                build/cache bump to 20261208-srs6
 patches/gl-recall-ux-01.patch                recall reveal autoplay, replay, mute and duplicate-English fixes
+patches/gl-spoken-narration-01.patch           optional narrate directive, ordered sidecar narration and pilot
 tools/subset-canto-font.py    reproducible CantoFont repair/subset builder
 tools/canto-font-chars.txt    characters covered by the current CantoFont subset
 tools/validate-content.py     deterministic per-card resource publication gate
