@@ -653,6 +653,376 @@
       ],
       "used": true,
       "audioMissing": false
+    },
+    {
+      "id": "w:少",
+      "traditional": "少",
+      "simplified": "少",
+      "jyutping": "siu2",
+      "gloss": "little; few",
+      "pos": "word",
+      "audio": "word-siu2",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "少",
+          "simplified": "少",
+          "jyutping": "siu2",
+          "gloss": "little; few"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:明",
+      "traditional": "明",
+      "simplified": "明",
+      "jyutping": "ming4",
+      "gloss": "clear; to understand",
+      "pos": "word",
+      "audio": "word-ming4",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": "clear; understand"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:識講",
+      "traditional": "識講",
+      "simplified": "识讲",
+      "jyutping": "sik1 gong2",
+      "gloss": "know how to speak",
+      "pos": "word",
+      "audio": "word-sik1-gong2",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "to know"
+        },
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "to speak"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:唔識",
+      "traditional": "唔識",
+      "simplified": "唔识",
+      "jyutping": "m4 sik1",
+      "gloss": "do not know how to",
+      "pos": "word",
+      "audio": "word-m4-sik1",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "not"
+        },
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "to know"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:識唔識",
+      "traditional": "識唔識",
+      "simplified": "识唔识",
+      "jyutping": "sik1 m4 sik1",
+      "gloss": "know how or not",
+      "pos": "word",
+      "audio": "word-sik1-m4-sik1",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "to know"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "not"
+        },
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "to know"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:聽得明",
+      "traditional": "聽得明",
+      "simplified": "听得明",
+      "jyutping": "teng1 dak1 ming4",
+      "gloss": "can understand what is heard",
+      "pos": "word",
+      "audio": "word-teng1-dak1-ming4",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "聽",
+          "simplified": "听",
+          "jyutping": "teng1",
+          "gloss": "to hear"
+        },
+        {
+          "char": "得",
+          "simplified": "得",
+          "jyutping": "dak1",
+          "gloss": "can"
+        },
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": "understand"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:聽唔明",
+      "traditional": "聽唔明",
+      "simplified": "听唔明",
+      "jyutping": "teng1 m4 ming4",
+      "gloss": "cannot understand what is heard",
+      "pos": "word",
+      "audio": "word-teng1-m4-ming4",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "聽",
+          "simplified": "听",
+          "jyutping": "teng1",
+          "gloss": "to hear"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "not"
+        },
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": "understand"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:再",
+      "traditional": "再",
+      "simplified": "再",
+      "jyutping": "zoi3",
+      "gloss": "again",
+      "pos": "word",
+      "audio": "word-zoi3",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "再",
+          "simplified": "再",
+          "jyutping": "zoi3",
+          "gloss": "again"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:次",
+      "traditional": "次",
+      "simplified": "次",
+      "jyutping": "ci3",
+      "gloss": "an occurrence; a time",
+      "pos": "word",
+      "audio": "word-ci3",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "次",
+          "simplified": "次",
+          "jyutping": "ci3",
+          "gloss": "occurrence; time"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:一次",
+      "traditional": "一次",
+      "simplified": "一次",
+      "jyutping": "jat1 ci3",
+      "gloss": "once; one time",
+      "pos": "word",
+      "audio": "word-jat1-ci3",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "一",
+          "simplified": "一",
+          "jyutping": "jat1",
+          "gloss": "one"
+        },
+        {
+          "char": "次",
+          "simplified": "次",
+          "jyutping": "ci3",
+          "gloss": "occurrence; time"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:再講一次",
+      "traditional": "再講一次",
+      "simplified": "再讲一次",
+      "jyutping": "zoi3 gong2 jat1 ci3",
+      "gloss": "say it one more time",
+      "pos": "word",
+      "audio": "word-zoi3-gong2-jat1-ci3",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "再",
+          "simplified": "再",
+          "jyutping": "zoi3",
+          "gloss": "again"
+        },
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "to speak"
+        },
+        {
+          "char": "一",
+          "simplified": "一",
+          "jyutping": "jat1",
+          "gloss": "one"
+        },
+        {
+          "char": "次",
+          "simplified": "次",
+          "jyutping": "ci3",
+          "gloss": "occurrence; time"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:啲",
+      "traditional": "啲",
+      "simplified": "啲",
+      "jyutping": "di1",
+      "gloss": "a little; comparative marker",
+      "pos": "word",
+      "audio": "word-di1",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "啲",
+          "simplified": "啲",
+          "jyutping": "di1",
+          "gloss": "a little; comparative marker"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:慢啲",
+      "traditional": "慢啲",
+      "simplified": "慢啲",
+      "jyutping": "maan6 di1",
+      "gloss": "a little slower",
+      "pos": "word",
+      "audio": "word-maan6-di1",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "慢",
+          "simplified": "慢",
+          "jyutping": "maan6",
+          "gloss": "slow"
+        },
+        {
+          "char": "啲",
+          "simplified": "啲",
+          "jyutping": "di1",
+          "gloss": "a little; comparative marker"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:講慢啲",
+      "traditional": "講慢啲",
+      "simplified": "讲慢啲",
+      "jyutping": "gong2 maan6 di1",
+      "gloss": "speak more slowly",
+      "pos": "word",
+      "audio": "word-gong2-maan6-di1",
+      "note": "FSI Week 3 lesson entry.",
+      "characters": [
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "to speak"
+        },
+        {
+          "char": "慢",
+          "simplified": "慢",
+          "jyutping": "maan6",
+          "gloss": "slow"
+        },
+        {
+          "char": "啲",
+          "simplified": "啲",
+          "jyutping": "di1",
+          "gloss": "a little; comparative marker"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
     }
   ],
   "lessons": {
@@ -6656,6 +7026,3517 @@
             }
           ],
           "target": "你住喺邊度呀？"
+        }
+      }
+    },
+    "fsi-03-day-01": {
+      "title": "Do you speak Cantonese?",
+      "phrases": {
+        "1": {
+          "phrase": 1,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你叫咩名呀？"
+        },
+        "2": {
+          "phrase": 2,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你係邊度人呀？"
+        },
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我識講廣東話。"
+        },
+        "12": {
+          "phrase": 12,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我識講廣東話。"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我識講廣東話。"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我識講廣東話。"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔識",
+              "lexId": "w:唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我唔識講廣東話。"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔識",
+              "lexId": "w:唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我唔識講廣東話。"
+        },
+        "18": {
+          "phrase": 18,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔識",
+              "lexId": "w:唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我唔識講廣東話。"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識唔識",
+              "lexId": "w:識唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "你識唔識講廣東話呀？"
+        },
+        "22": {
+          "phrase": 22,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識唔識",
+              "lexId": "w:識唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "你識唔識講廣東話呀？"
+        },
+        "23": {
+          "phrase": 23,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識唔識",
+              "lexId": "w:識唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "你識唔識講廣東話呀？"
+        },
+        "24": {
+          "phrase": 24,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識唔識",
+              "lexId": "w:識唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "你識唔識講廣東話呀？"
+        },
+        "25": {
+          "phrase": 25,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我識講廣東話。"
+        }
+      }
+    },
+    "fsi-03-day-02": {
+      "title": "I speak a little Cantonese",
+      "phrases": {
+        "1": {
+          "phrase": 1,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識唔識",
+              "lexId": "w:識唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "你識唔識講廣東話呀？"
+        },
+        "2": {
+          "phrase": 2,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "我識講廣東話。"
+        },
+        "8": {
+          "phrase": 8,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "我識講少少廣東話。"
+        },
+        "9": {
+          "phrase": 9,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "我識講少少廣東話。"
+        },
+        "10": {
+          "phrase": 10,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "我識講少少廣東話。"
+        },
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "我識講少少廣東話。"
+        },
+        "12": {
+          "phrase": 12,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "佢識講廣東話。"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "佢識講廣東話。"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "佢識講廣東話。"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "佢識講少少廣東話。"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "佢識講少少廣東話。"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識唔識",
+              "lexId": "w:識唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "你識唔識講廣東話呀？"
+        },
+        "18": {
+          "phrase": 18,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "我識講少少廣東話。"
+        },
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "趙",
+              "lexId": "w:趙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓趙。"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "惠靈頓",
+              "lexId": "w:惠靈頓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我住喺惠靈頓。"
+        },
+        "22": {
+          "phrase": 22,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "我識講少少廣東話。"
+        }
+      }
+    },
+    "fsi-03-day-03": {
+      "title": "I understand",
+      "phrases": {
+        "1": {
+          "phrase": 1,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "我識講少少廣東話。"
+        },
+        "9": {
+          "phrase": 9,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽得明。"
+        },
+        "10": {
+          "phrase": 10,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽得明。"
+        },
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽得明。"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽唔明。"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽唔明。"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽唔明。"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽唔明。"
+        },
+        "18": {
+          "phrase": 18,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽得明。"
+        },
+        "19": {
+          "phrase": 19,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽唔明。"
+        },
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽得明。"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽唔明。"
+        },
+        "25": {
+          "phrase": 25,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽唔明。"
+        }
+      }
+    },
+    "fsi-03-day-04": {
+      "title": "Please say that again",
+      "phrases": {
+        "1": {
+          "phrase": 1,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽唔明。"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該再講一次。"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該再講一次。"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該再講一次。"
+        },
+        "18": {
+          "phrase": 18,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該再講一次。"
+        },
+        "19": {
+          "phrase": 19,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽唔明。"
+        },
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該再講一次。"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽得明。"
+        }
+      }
+    },
+    "fsi-03-day-05": {
+      "title": "Please speak more slowly",
+      "phrases": {
+        "1": {
+          "phrase": 1,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該再講一次。"
+        },
+        "2": {
+          "phrase": 2,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽唔明。"
+        },
+        "12": {
+          "phrase": 12,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該講慢啲。"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該講慢啲。"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該講慢啲。"
+        },
+        "15": {
+          "phrase": 15,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該講慢啲。"
+        },
+        "16": {
+          "phrase": 16,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該再講一次。"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該講慢啲。"
+        },
+        "19": {
+          "phrase": 19,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該講慢啲。"
+        },
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該再講一次。"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽得明。"
+        }
+      }
+    },
+    "fsi-03-day-06": {
+      "title": "Managing a conversation",
+      "phrases": {
+        "4": {
+          "phrase": 4,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "5": {
+          "phrase": 5,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓陳。"
+        },
+        "6": {
+          "phrase": 6,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你住喺邊度呀？"
+        },
+        "7": {
+          "phrase": 7,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "惠靈頓",
+              "lexId": "w:惠靈頓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我住喺惠靈頓。"
+        },
+        "8": {
+          "phrase": 8,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識唔識",
+              "lexId": "w:識唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "你識唔識講廣東話呀？"
+        },
+        "9": {
+          "phrase": 9,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "我識講少少廣東話。"
+        },
+        "11": {
+          "phrase": 11,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽唔明。"
+        },
+        "12": {
+          "phrase": 12,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該再講一次。"
+        },
+        "13": {
+          "phrase": 13,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該講慢啲。"
+        },
+        "14": {
+          "phrase": 14,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽得明。"
+        },
+        "17": {
+          "phrase": 17,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你姓咩呀？"
+        },
+        "18": {
+          "phrase": 18,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "趙",
+              "lexId": "w:趙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我姓趙。"
+        },
+        "19": {
+          "phrase": 19,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "target": "你住喺邊度呀？"
+        },
+        "20": {
+          "phrase": 20,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "奧克蘭",
+              "lexId": "w:cm-8",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "target": "我住喺奧克蘭。"
+        },
+        "21": {
+          "phrase": 21,
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識唔識",
+              "lexId": "w:識唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "你識唔識講廣東話呀？"
+        },
+        "22": {
+          "phrase": 22,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識",
+              "lexId": "w:識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "target": "我識講少少廣東話。"
+        },
+        "24": {
+          "phrase": 24,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該講慢啲。"
+        },
+        "25": {
+          "phrase": 25,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽唔明。"
+        },
+        "26": {
+          "phrase": 26,
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "唔該再講一次。"
+        },
+        "27": {
+          "phrase": 27,
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "target": "我聽得明。"
         }
       }
     }

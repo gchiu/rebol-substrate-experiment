@@ -691,6 +691,15 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   inside `sync_content` and blocks publication on error.  Full staging check:
   296/296 cards, 257/257 Jyutping, 110/110 recall audio, 13/13 build cards,
   41/41 source drawings, 0 browser errors.  Production not published.
+- `docs/design/GL-CANTONESE-CONTENT-05-WEEK3-REPORT.md` — 2026-12-08,
+  Chapter 3 “Speaking and understanding Cantonese” prepared separately from
+  integrated staging: six lessons `fsi-03-day-01`–`06` (27/23/26/24/24/28
+  cards), 18 required contextual readings (no disagreements), 14 new lexicon
+  entries and 82 sentence alignments, 24 generated audio clips, and 13
+  character files (56 active characters; 啲 remains metadata-only).  Validator
+  0 errors / 6 informational findings, including loopback HTTP resource checks.
+  Lesson files, curriculum, lexicon data and character files preserved in Git;
+  not deployed and no production or integrated-staging change.
 - `docs/design/GL-CARD-SRS-AUDIT-2026-12-07.md` — 388 due reviews explained:
   194 lesson-specific identities × reading/listening; 42 unique words and 26
   expressions, with 58 synthetic expression identities and 94 duplicate word

@@ -1,0 +1,196 @@
+{
+  "note": "GL-CANTONESE-CONTENT-05 Week 3 staging content preparation. No application code, integrated staging service or production publication was changed.",
+  "build": "20261208-content07 (prepared, not published)",
+  "chapter": {
+    "mainUnitId": "main-1",
+    "unitId": "unit-speaking-understanding",
+    "number": 3,
+    "title": "Speaking and understanding Cantonese",
+    "lessons": [
+      "fsi-03-day-01",
+      "fsi-03-day-02",
+      "fsi-03-day-03",
+      "fsi-03-day-04",
+      "fsi-03-day-05",
+      "fsi-03-day-06"
+    ],
+    "labelPolicy": "Visible numbering restarts at Lesson 1 inside Chapter 3; lesson IDs are unchanged."
+  },
+  "lesson_counts": {
+    "fsi-03-day-01": 27,
+    "fsi-03-day-02": 23,
+    "fsi-03-day-03": 26,
+    "fsi-03-day-04": 24,
+    "fsi-03-day-05": 24,
+    "fsi-03-day-06": 28
+  },
+  "required_readings": {
+    "識": "sik1",
+    "講": "gong2",
+    "廣東話": "gwong2 dung1 waa2",
+    "少": "siu2",
+    "少少": "siu2 siu2",
+    "聽": "teng1",
+    "明": "ming4",
+    "得": "dak1",
+    "聽得明": "teng1 dak1 ming4",
+    "聽唔明": "teng1 m4 ming4",
+    "唔該": "m4 goi1",
+    "再": "zoi3",
+    "一": "jat1",
+    "次": "ci3",
+    "一次": "jat1 ci3",
+    "慢": "maan6",
+    "啲": "di1",
+    "慢啲": "maan6 di1"
+  },
+  "contextual_reading_review": {
+    "status": "no reading disagreements",
+    "agreement": "All 18 supplied contextual readings match the lexicon exactly.",
+    "gloss_notes": [
+      "得: reading dak1 matches; the glossary wording was narrowed from \"complement marker; can\" to \"can; possibility complement\" for the 聽得明 construction.",
+      "唔該: reading m4 goi1 matches; the glossary now records please/excuse me/thanks for a service.",
+      "廣東話: per-character glosses were emptied because the whole word carries the meaning, following the place-name component policy used in Chapter 2.",
+      "少少: reused the existing entry w:cm-93 (siu2 siu2) rather than creating a duplicate surface."
+    ],
+    "teacher_review": []
+  },
+  "lexicon_updates": [
+    {
+      "id": "w:唔該",
+      "change": "gloss set to please; excuse me; thank you for a service"
+    },
+    {
+      "id": "w:廣東話",
+      "change": "per-character glosses emptied; the whole word remains Cantonese"
+    },
+    {
+      "id": "w:得",
+      "change": "gloss set to can; possibility complement; character gloss can; possibility"
+    },
+    {
+      "id": "w:聽",
+      "change": "gloss set to to hear; to listen; character gloss to hear; listen"
+    },
+    {
+      "id": "w:講",
+      "change": "gloss set to to speak; to say; character simplified form 讲; character gloss to speak"
+    },
+    {
+      "id": "w:識",
+      "change": "character simplified form 识; character gloss to know"
+    }
+  ],
+  "new_lexicon_entries": [
+    "w:少",
+    "w:明",
+    "w:識講",
+    "w:唔識",
+    "w:識唔識",
+    "w:聽得明",
+    "w:聽唔明",
+    "w:再",
+    "w:次",
+    "w:一次",
+    "w:再講一次",
+    "w:啲",
+    "w:慢啲",
+    "w:講慢啲"
+  ],
+  "sentence_alignment": {
+    "source": "data/lexicon-additions.json -> lessons",
+    "lessons": [
+      "fsi-03-day-01",
+      "fsi-03-day-02",
+      "fsi-03-day-03",
+      "fsi-03-day-04",
+      "fsi-03-day-05",
+      "fsi-03-day-06"
+    ],
+    "phrase_alignments": 82,
+    "policy": "Each sentence target is split into existing lexical words plus punctuation using explicit authoring data; no reading is inferred by the player."
+  },
+  "audio_generated": {
+    "sentence": [
+      "fsi-03-s01",
+      "fsi-03-s02",
+      "fsi-03-s03",
+      "fsi-03-s04",
+      "fsi-03-s05",
+      "fsi-03-s06",
+      "fsi-03-s07",
+      "fsi-03-s08",
+      "fsi-03-s09",
+      "fsi-03-s10"
+    ],
+    "word": [
+      "word-siu2",
+      "word-ming4",
+      "word-sik1-gong2",
+      "word-m4-sik1",
+      "word-sik1-m4-sik1",
+      "word-teng1-dak1-ming4",
+      "word-teng1-m4-ming4",
+      "word-zoi3",
+      "word-ci3",
+      "word-jat1-ci3",
+      "word-zoi3-gong2-jat1-ci3",
+      "word-di1",
+      "word-maan6-di1",
+      "word-gong2-maan6-di1"
+    ],
+    "count": 24,
+    "source": "Azure Speech through tools/authoring/audio.py; existing sentence clips reused where the target already had a manifest entry.",
+    "note": "Audio binaries remain in the staging web/audio directory and are not versioned in Git, matching previous content passes."
+  },
+  "character_data": {
+    "added": [
+      "一",
+      "啲",
+      "少",
+      "廣",
+      "得",
+      "慢",
+      "東",
+      "次",
+      "聽",
+      "話",
+      "該",
+      "講",
+      "識"
+    ],
+    "active_characters": 56,
+    "geometry_exception": "啲 (U+5572) has no Make Me a Hanzi stroke geometry; it carries Unihan radical 口, 11 strokes and Jyutping di1 with the explicit metadata fallback.",
+    "font": "The committed CantoFont subset already covers all 56 active characters; the staged font checksum is unchanged (c4e0c89e...)."
+  },
+  "validator": {
+    "command": "python3 tools/validate-content.py --content web --source-index tools/makemeahanzi-graphics.txt",
+    "lessons": 18,
+    "cards": 448,
+    "audio_resources": 105,
+    "characters": 56,
+    "errors": 0,
+    "informational_findings": 6,
+    "informational_detail": [
+      "3 character_decomposition_missing",
+      "3 character_source_geometry_absent"
+    ],
+    "target_bearing_cards": 132,
+    "target_bearing_with_jyutping": 132,
+    "recall_cards": 49,
+    "recall_cards_with_audio": 49,
+    "http_check": {
+      "base_url": "http://127.0.0.1:9946",
+      "method": "temporary loopback static server rooted at the prepared web directory",
+      "result": "all character, audio, bundle, lexicon and manifest URLs resolved; 0 errors",
+      "stopped_after": "yes"
+    },
+    "build_token_note": "The copied application shell reports build 20261208-srs5; this content pass is labelled 20261208-content07 and was not deployed."
+  },
+  "deployment": {
+    "published": false,
+    "staged_at": "/var/tmp/glon-fsi-week3-stage",
+    "integrated_staging_touched": false,
+    "production_touched": false
+  }
+}

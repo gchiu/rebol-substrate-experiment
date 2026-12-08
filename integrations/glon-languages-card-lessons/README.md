@@ -20,6 +20,12 @@ lessons/fsi-02-day-03.glon   Lesson 3, Meeting people (content 04)
 lessons/fsi-02-day-04.glon   Lesson 4, Meeting people (content 04)
 lessons/fsi-02-day-05.glon   Lesson 5, Meeting people (content 04)
 lessons/fsi-02-day-06.glon   Lesson 6, Meeting people (content 04)
+lessons/fsi-03-day-01.glon   Lesson 1, Speaking and understanding Cantonese (Week 3)
+lessons/fsi-03-day-02.glon   Lesson 2, Speaking and understanding Cantonese (Week 3)
+lessons/fsi-03-day-03.glon   Lesson 3, Speaking and understanding Cantonese (Week 3)
+lessons/fsi-03-day-04.glon   Lesson 4, Speaking and understanding Cantonese (Week 3)
+lessons/fsi-03-day-05.glon   Lesson 5, Speaking and understanding Cantonese (Week 3)
+lessons/fsi-03-day-06.glon   Lesson 6, Speaking and understanding Cantonese (Week 3)
 lessons/card-fsi-week1.glon   archived multi-sentence FSI card lesson
 lessons/card-fsi-week1-b.glon archived data-only second lesson
 patches/host.js.patch              base card library loading + lexicon/audio resolution
@@ -65,9 +71,10 @@ data/content03-corrections.json  content-03 lexical/audio corrections
 data/content04-corrections.json  content-04 lexical/character/audio corrections
 data/content05-corrections.json  card resource correction and sentence alignments
 data/content06-corrections.json  build activity, script visibility and publish gate
+data/week3-corrections.json     Week 3 chapter, lexicon, audio and character record
 data/srs-corrections.json       SRS identity, review, cloud and integrated staging record
-characters/data/              character-exploration data for the 43 active characters
-characters/README.md          provenance and the 佢/喺 stroke-data exception
+characters/data/              character-exploration data for the 56 active characters
+characters/README.md          provenance and the 佢/喺/啲 stroke-data exceptions
 characters/makemeahanzi-graphics.txt  characters with Make Me a Hanzi stroke geometry
 curriculum/clean-curriculum.json full clean student curriculum
 archive/pre-cleanup/          pre-cleanup curriculum, lessons, bundles and manifest

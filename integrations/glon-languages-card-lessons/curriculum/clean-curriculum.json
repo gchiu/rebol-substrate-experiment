@@ -104,6 +104,51 @@
           "label": "Lesson 6"
         }
       ]
+    },
+    {
+      "id": "unit-speaking-understanding",
+      "mainUnitId": "main-1",
+      "number": 3,
+      "title": "Speaking and understanding Cantonese",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "fsi-03-day-01",
+          "title": "Do you speak Cantonese?",
+          "bundle": "fsi-03-day-01",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "fsi-03-day-02",
+          "title": "I speak a little Cantonese",
+          "bundle": "fsi-03-day-02",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "fsi-03-day-03",
+          "title": "I understand",
+          "bundle": "fsi-03-day-03",
+          "label": "Lesson 3"
+        },
+        {
+          "id": "fsi-03-day-04",
+          "title": "Please say that again",
+          "bundle": "fsi-03-day-04",
+          "label": "Lesson 4"
+        },
+        {
+          "id": "fsi-03-day-05",
+          "title": "Please speak more slowly",
+          "bundle": "fsi-03-day-05",
+          "label": "Lesson 5"
+        },
+        {
+          "id": "fsi-03-day-06",
+          "title": "Managing a conversation",
+          "bundle": "fsi-03-day-06",
+          "label": "Lesson 6"
+        }
+      ]
     }
   ]
 }
