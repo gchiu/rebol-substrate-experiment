@@ -1,0 +1,194 @@
+{
+  "note": "GL-CANTONESE-INTERMEDIATE-01 upper-intermediate entry chapter prepared separately from the integrated staging environment. No application code, production publication or integrated-staging modification.",
+  "build": "20261208-fsi25-01 (prepared, not published)",
+  "chapter": {
+    "mainUnitId": "main-2",
+    "mainUnitTitle": "Upper-Intermediate Cantonese",
+    "unitId": "unit-fsi-original-25",
+    "dailyChapterNumber": 1,
+    "title": "FSI 25 — Complex conversational patterns",
+    "sourceCourse": "FSI Cantonese Basic Course, Volume 2",
+    "sourceLessonNumber": 25,
+    "level": "upper-intermediate",
+    "entryPoint": true,
+    "intendedEntryFrom": "Mango Cantonese graduation",
+    "prerequisites": [],
+    "requiresCompletion": false,
+    "description": "Separate upper-intermediate entry chapter. Listening comprehension and spontaneous spoken Cantonese are the primary objectives; reading Chinese is optional.",
+    "lessons": [
+      "fsi-original-25-day-01"
+    ],
+    "labelPolicy": "FSI source lesson 25 is kept in the chapter title and metadata; it is not used as the daily Glon lesson number. The daily chapter position is Chapter 1 of the separate Upper-Intermediate Cantonese main unit, and the lesson label is Session 1."
+  },
+  "lesson": {
+    "id": "fsi-original-25-day-01",
+    "title": "Although... still...",
+    "label": "Session 1",
+    "cards": 40,
+    "kinds": {
+      "explain": 6,
+      "introduce": 19,
+      "listen": 8,
+      "recall": 7
+    }
+  },
+  "required_readings": {
+    "雖然": "seoi1 jin4",
+    "但係": "daan6 hai6",
+    "仲係": "zung6 hai6",
+    "忙": "mong4",
+    "每日": "mui5 jat6",
+    "練習": "lin6 zaap6",
+    "落雨": "lok6 jyu5",
+    "出去": "ceot1 heoi3",
+    "有時": "jau5 si4",
+    "舒服": "syu1 fuk6",
+    "返工": "faan1 gung1"
+  },
+  "contextual_reading_review": {
+    "status": "no reading disagreements",
+    "agreement": "All 11 supplied readings match the lexicon.",
+    "notes": [
+      "但係 and 落雨 already existed with the supplied readings.",
+      "仲係 is zung6 hai6; the lesson uses it for “still/nevertheless”.",
+      "好 in 我好忙 uses the adverb reading hou2 (existing w:好:hou2), selected explicitly in the sentence alignments rather than the hou3 “to like” entry."
+    ]
+  },
+  "new_lexicon_entries": [
+    "w:雖然",
+    "w:仲係",
+    "w:忙",
+    "w:每日",
+    "w:練習",
+    "w:練習廣東話",
+    "w:出去",
+    "w:有時",
+    "w:舒服",
+    "w:返工",
+    "w:學",
+    "w:兩年",
+    "w:唔舒服"
+  ],
+  "sentence_alignment": {
+    "source": "data/lexicon-additions.json -> lessons",
+    "lessons": [
+      "fsi-original-25-day-01"
+    ],
+    "phrase_alignments": 28,
+    "policy": "Every sentence or clause target uses explicit lexical tokens plus punctuation; no reading is inferred by the player."
+  },
+  "audio_generated": {
+    "word_tts": [
+      "word-seoi1-jin4",
+      "word-zung6-hai6",
+      "word-mong4",
+      "word-mui5-jat6",
+      "word-lin6-zaap6",
+      "word-lin6-zaap6-gwong2-dung1-waa2",
+      "word-ceot1-heoi3",
+      "word-jau5-si4",
+      "word-syu1-fuk6",
+      "word-faan1-gung1",
+      "word-hok6",
+      "word-loeng5-nin4",
+      "word-m4-syu1-fuk6"
+    ],
+    "sentence_tts": [
+      "fsi25-s01",
+      "fsi25-s02",
+      "fsi25-s03",
+      "fsi25-s04",
+      "fsi25-s05",
+      "fsi25-s06",
+      "fsi25-s07",
+      "fsi25-s08",
+      "fsi25-s09",
+      "fsi25-s10",
+      "fsi25-s11",
+      "fsi25-s12",
+      "fsi25-s13"
+    ],
+    "count": 26,
+    "reused": [
+      "word-daan6-hai6",
+      "word-lok6-jyu5",
+      "word-soeng2",
+      "word-gam1-jat6",
+      "word-cm-106",
+      "word-zo2",
+      "word-gwong2-dung1-waa2",
+      "word-teng1-m4-ming4",
+      "word-cm-124",
+      "word-ngo5",
+      "word-hou2",
+      "word-cm-104"
+    ],
+    "note": "Audio binaries remain in the staging web/audio directory and are not versioned in Git, matching previous content passes."
+  },
+  "character_data": {
+    "active_characters": 115,
+    "lesson_new_files": [
+      "仲",
+      "學",
+      "工",
+      "忙",
+      "時",
+      "服",
+      "每",
+      "練",
+      "習",
+      "舒",
+      "返",
+      "雖"
+    ],
+    "radical_fix": "哋 (U+54CB) had an empty radical; Unihan kRSUnicode 30.6 supplies 口 and 9 strokes. 咗 had been corrected in the previous pass.",
+    "versioning_correction": "22 active character files were absent from the Git active set; all 115 active character files are now versioned.",
+    "geometry_exception": "佢, 喺, 啲, 咗 and 哋 remain metadata-only; no verified Make Me a Hanzi geometry exists.",
+    "font": {
+      "rebuilt": true,
+      "chars": 606,
+      "glyphs": 612,
+      "bytes": 359588,
+      "sha256": "d524938ecd73641b7eb7800b3e15db64b2e47c22fb4eff11d33e6c3bd530236e",
+      "note": "The unpublished preview font cache token was not bumped; publication must bump the ?v= token."
+    }
+  },
+  "validator": {
+    "command": "python3 tools/validate-content.py --content web --source-index tools/makemeahanzi-graphics.txt --base-url http://127.0.0.1:9949",
+    "lessons": 26,
+    "cards": 701,
+    "audio_resources": 180,
+    "characters": 115,
+    "errors": 0,
+    "informational_findings": 10,
+    "informational_detail": [
+      "5 character_decomposition_missing",
+      "5 character_source_geometry_absent"
+    ],
+    "lesson_target_bearing_cards": 34,
+    "lesson_target_bearing_with_jyutping": 34,
+    "lesson_recall_cards": 7,
+    "lesson_recall_cards_with_audio": 7,
+    "http_check": "temporary loopback static server; every character, audio, bundle, lexicon and manifest URL resolved; 0 errors",
+    "build_token_note": "The copied application shell reports build 20261208-srs5; this content pass is labelled 20261208-fsi25-01 and was not deployed to production."
+  },
+  "preview": {
+    "url": "https://160.30.240.168:9466/student/",
+    "auth": "canto / test",
+    "service": "glon-fsi-preview.service",
+    "root": "/var/tmp/glon-fsi-intermediate-preview-web",
+    "defaultMainUnitId": "main-2",
+    "defaultUnitId": "unit-fsi-original-25",
+    "note": "The preview copy defaults to the new Upper-Intermediate Cantonese main unit and opens Session 1. The versioned curriculum keeps main-1 as its default so the beginner pathway remains the normal entry. The preview uses a separate Caddy process on port 9466 and does not touch the accounts staging on 9456."
+  },
+  "deployment": {
+    "published": false,
+    "preview_available": true,
+    "integrated_staging_touched": false,
+    "production_touched": false
+  },
+  "scope": {
+    "remaining_sessions_generated": false,
+    "note": "Only the first session of the FSI Lesson 25 adaptation was prepared. No later sessions or placeholders were created."
+  }
+}

@@ -5,6 +5,12 @@
       "number": 1,
       "title": "Cantonese Foundations",
       "status": "preview"
+    },
+    {
+      "id": "main-2",
+      "number": 2,
+      "title": "Upper-Intermediate Cantonese",
+      "status": "preview"
     }
   ],
   "units": [
@@ -205,6 +211,30 @@
           "id": "fsi-original-16-day-01",
           "title": "What did you do yesterday?",
           "bundle": "fsi-original-16-day-01",
+          "label": "Session 1",
+          "sourceSession": 1
+        }
+      ]
+    },
+    {
+      "id": "unit-fsi-original-25",
+      "mainUnitId": "main-2",
+      "number": 1,
+      "title": "FSI 25 — Complex conversational patterns",
+      "status": "preview",
+      "level": "upper-intermediate",
+      "entryPoint": true,
+      "intendedEntryFrom": "Mango Cantonese graduation",
+      "prerequisites": [],
+      "requiresCompletion": false,
+      "sourceCourse": "FSI Cantonese Basic Course, Volume 2",
+      "sourceLessonNumber": 25,
+      "description": "Separate upper-intermediate entry chapter for students graduating from Mango Cantonese. Listening comprehension and spontaneous spoken Cantonese are the primary objectives; reading Chinese is optional. No prerequisite completion is required.",
+      "lessons": [
+        {
+          "id": "fsi-original-25-day-01",
+          "title": "Although... still...",
+          "bundle": "fsi-original-25-day-01",
           "label": "Session 1",
           "sourceSession": 1
         }

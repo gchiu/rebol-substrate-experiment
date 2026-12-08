@@ -722,6 +722,17 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   from Git after Week 4).  Validator 0 errors / 8 informational findings,
   including loopback HTTP checks.  Only Session 1 was generated; not deployed
   and no production or integrated-staging change.
+- `docs/design/GL-CANTONESE-INTERMEDIATE-01-REPORT.md` — 2026-12-08,
+  separate upper-intermediate entry pathway for Mango Cantonese graduates:
+  **FSI 25 — Complex conversational patterns** as `main-2` “Upper-Intermediate
+  Cantonese”, with no prerequisites.  One lesson `fsi-original-25-day-01`
+  (40 cards), 11 contextual readings (no disagreements), 13 new lexical
+  entries, 28 alignments, 26 TTS clips, 12 new character files and a rebuilt
+  359,588-byte CantoFont.  All 115 active character files are versioned.
+  Validator 0 errors / 10 informational findings, including loopback HTTP
+  checks.  Preview at `https://160.30.240.168:9466/student/` (`canto`/`test`)
+  via `glon-fsi-preview.service`, defaulting to the new main unit; accounts
+  staging 9456 untouched.  Only Session 1 generated; no production change.
 - `docs/design/GL-CARD-SRS-AUDIT-2026-12-07.md` — 388 due reviews explained:
   194 lesson-specific identities × reading/listening; 42 unique words and 26
   expressions, with 58 synthetic expression identities and 94 duplicate word
