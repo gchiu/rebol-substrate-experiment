@@ -1,0 +1,251 @@
+--- a/web/host.js	2026-12-08 19:41:50.607202849 +0000
++++ b/web/host.js	2026-12-08 19:41:50.611202892 +0000
+@@ -438,7 +438,7 @@
+   audioState = "playing";
+   updateAudioButtons();
+   const p = currentAudio.play();
+-  if (p && p.catch) p.catch(() => { if (token === playToken) setStatus("Audio failed"); });
++  if (p && p.catch) p.catch(() => audioPlaybackFailed(token));
+   setStatus("Playing " + currentAudio.dataset.rid);
+ }
+ 
+@@ -456,6 +456,9 @@
+   // stray hover for a moment.
+   suppressWordPopUntil = performance.now() + 500;
+   closeWordPop();
++  if (token !== "reveal") pendingRecallReveal = null;
++  else if (!restoring && !jumping && !goalsVisible) pendingRecallReveal = { step: currentContentIndex };
++  if (token === "next" || token === "prev" || token === "restart" || token === "skip" || token === "repeat" || token === "jump") autoPlayStep = null;
+   if (token === "restart") completionSent = false;
+   if (token === "restart" && !restoring && adaptiveEnabled) clearAdaptiveLog();
+   if (token === "remembered" || token === "reveal") recordScore(token);
+@@ -557,6 +560,9 @@
+ let playToken = 0;
+ let audioState = "idle"; // idle | playing | paused | ended
+ let autoPlay = false;
++let audioMuted = false;
++let pendingRecallReveal = null;
++let autoPlayStep = null;
+ 
+ function updateAudioButtons() {
+   const slowRate = !!(currentAudio && Math.abs((currentAudio.playbackRate || 1) - 1) > 0.01);
+@@ -598,13 +604,25 @@
+   return ref;
+ }
+ 
++function audioPlaybackFailed(token) {
++  if (token !== playToken) return;
++  if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
++  audioState = "idle";
++  updateAudioButtons();
++  setStatus("Audio failed to play — use Replay to try again");
++}
++
+ function playAudio(resourceId, rate, text) {
++  if (audioMuted) {
++    setStatus("Audio is muted — enable sound in Settings to listen");
++    return;
++  }
+   resourceId = resolveAudioResource(resourceId);
+   const url = resolveAudioUrl(resourceId);
+   if (!url) {
+     if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
+     audioState = "idle"; updateAudioButtons();
+-    setStatus("No recording available for " + resourceId);
++    setStatus("Audio unavailable for this answer — use Replay to try again");
+     return;
+   }
+   if (!currentAudio) {
+@@ -626,7 +644,7 @@
+   }
+   if (same && audioState === "paused") {
+     a.playbackRate = rate; audioState = "playing"; updateAudioButtons();
+-    const p = a.play(); if (p && p.catch) p.catch(() => { if (token === playToken) setStatus("Audio failed"); });
++    const p = a.play(); if (p && p.catch) p.catch(() => audioPlaybackFailed(token));
+     setStatus("Resumed" + (rate !== 1 ? " @ " + rate + "x" : "")); return;
+   }
+   // idle / ended / different resource -> (re)start.
+@@ -637,10 +655,7 @@
+   audioState = "playing";
+   updateAudioButtons();
+   const p = a.play();
+-  if (p && p.catch) p.catch(() => {
+-    if (token !== playToken) return;
+-    setStatus("Audio failed");
+-  });
++  if (p && p.catch) p.catch(() => audioPlaybackFailed(token));
+   setStatus("Playing " + resourceId + (rate !== 1 ? " @ " + rate + "x" : ""));
+ }
+ 
+@@ -827,11 +842,16 @@
+     // for unrendered legacy cards and must never substitute a component word
+     // recording for the complete answer.
+     const token = lessonMeta.tokens.find((t) => t && t.audio && t.surface === text);
+-    if (!token) continue;
++    const rid = token ? token.audio : (AUDIO_MANIFEST[text] ? text : "");
+     const row = document.createElement("div");
+     row.className = "audio answer-audio";
+-    row.innerHTML = "<button class='btn audio-btn' data-glon-event='audio-play' data-glon-value='" + escAttr(token.audio) + "'>▶ Listen</button>" +
+-      "<button class='btn audio-btn slow' data-glon-event='audio-slow' data-glon-value='" + escAttr(token.audio) + "'>▶ Slow 0.75×</button>";
++    if (!rid) {
++      row.innerHTML = "<div class='audio-error'>Audio unavailable for this answer.</div>" +
++        "<button class='btn audio-btn' data-glon-event='audio-play' data-glon-value='" + escAttr(text) + "'>▶ Try again</button>";
++    } else {
++      row.innerHTML = "<button class='btn audio-btn' data-glon-event='audio-play' data-glon-value='" + escAttr(rid) + "'>▶ Listen</button>" +
++        "<button class='btn audio-btn slow' data-glon-event='audio-slow' data-glon-value='" + escAttr(rid) + "'>▶ Slow 0.75×</button>";
++    }
+     answer.appendChild(row);
+   }
+ }
+@@ -967,6 +987,59 @@
+   answer.insertAdjacentElement("afterbegin", attempt);
+ }
+ 
++function visibleRecallCard() {
++  const cards = [...document.querySelectorAll("#glon-root .card.recall-card")];
++  return cards.find((card) => card.getClientRects().length && card.querySelector(".answer")) || null;
++}
++
++function hideDuplicateEnglish() {
++  // The prompt and the revealed translation are separate source fields and
++  // must stay in the lesson bundle.  When a recall card uses the same text for
++  // both, showing it twice adds no information.
++  for (const card of document.querySelectorAll("#glon-root .card.recall-card")) {
++    const prompt = card.querySelector(".prompt-en");
++    const english = card.querySelector(".answer .english");
++    if (!prompt || !english) continue;
++    const cue = prompt.textContent.replace(/\s+/g, " ").trim();
++    const translation = english.textContent.replace(/\s+/g, " ").trim();
++    if (cue && cue === translation) english.classList.add("duplicate-english-hidden");
++  }
++}
++
++function ensureReplayControl() {
++  for (const row of document.querySelectorAll("#glon-root .card .audio, #glon-root .card .answer .audio")) {
++    if (row.querySelector("[data-audio-replay]")) continue;
++    const play = row.querySelector("[data-glon-event='audio-play']");
++    const rid = play && play.getAttribute("data-glon-value");
++    if (!rid) continue;
++    const b = document.createElement("button");
++    b.type = "button";
++    b.className = "replay-audio";
++    b.setAttribute("data-audio-replay", rid);
++    b.setAttribute("aria-label", "Replay audio");
++    b.textContent = "↺ Replay";
++    row.appendChild(b);
++  }
++}
++
++function playRecallAnswerOnce() {
++  if (jumping || restoring || goalsVisible) return;
++  const card = visibleRecallCard();
++  if (!card) return;
++  const play = card.querySelector(".answer .audio [data-glon-event='audio-play'], .answer [data-glon-event='audio-play']");
++  const rid = play && play.getAttribute("data-glon-value");
++  if (!rid) {
++    setStatus("Audio unavailable for this answer — use Replay to try again");
++    return;
++  }
++  // Restart deterministically.  The ordinary Play button toggles pause/resume;
++  // reveal needs exactly one fresh playback even if the same clip was used on
++  // an earlier card.
++  if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
++  audioState = "idle";
++  playAudio(rid, 1, card.querySelector(".answer .target")?.textContent || "");
++}
++
+ function postRender() {
+   // A popover must never outlive the render it describes (e.g. keyboard
+   // navigation to another phrase), otherwise it shows stale lexical data.
+@@ -980,23 +1053,22 @@
+   const buildCard = document.querySelector("#glon-root .build-card");
+   if (buildCard && buildCard.querySelector(".answer")) showBuildAttempt(buildCard);
+   else enhanceBuildCards();
+-  // Add a compact replay control beside the engine's audio controls.
+-  const audioRow = document.querySelector("#glon-root .audio");
+-  if (audioRow && !audioRow.querySelector("[data-audio-replay]")) {
+-    const play = audioRow.querySelector("[data-glon-event='audio-play']");
+-    const rid = play && play.getAttribute("data-glon-value");
+-    if (rid) {
+-      const b = document.createElement("button");
+-      b.type = "button";
+-      b.className = "replay-audio";
+-      b.setAttribute("data-audio-replay", rid);
+-      b.setAttribute("aria-label", "Replay audio");
+-      b.textContent = "↺";
+-      audioRow.appendChild(b);
++  hideDuplicateEnglish();
++  // Every playable row gets a clearly labelled replay control, including rows
++  // that fail during playback.
++  ensureReplayControl();
++  updateLessonChrome();
++  // A reveal is a one-shot request.  It is deliberately independent of the
++  // general slide autoplay preference and can never leak into a later render.
++  if (pendingRecallReveal) {
++    const pending = pendingRecallReveal;
++    pendingRecallReveal = null;
++    if (!jumping && !restoring && !goalsVisible && pending.step === currentContentIndex) {
++      playRecallAnswerOnce();
+     }
+   }
+-  updateLessonChrome();
+-  if (!jumping && autoPlay && audioState === "idle") {
++  if (!jumping && autoPlay && audioState === "idle" && autoPlayStep !== currentContentIndex) {
++    autoPlayStep = currentContentIndex;
+     const b = document.querySelector("#glon-root [data-glon-event='audio-play']");
+     if (b) b.click();
+   }
+@@ -1429,7 +1501,28 @@
+   // Auto-play audio (optional; disabled by default — classroom mode).
+   const ap = document.getElementById("autoplay-toggle");
+   autoPlay = localStorage.getItem("glon-autoplay") === "true";
+-  if (ap) { ap.checked = autoPlay; ap.addEventListener("change", () => { autoPlay = ap.checked; localStorage.setItem("glon-autoplay", String(autoPlay)); if (autoPlay) postRender(); }); }
++  if (ap) { ap.checked = autoPlay; ap.addEventListener("change", () => { autoPlay = ap.checked; localStorage.setItem("glon-autoplay", String(autoPlay)); if (autoPlay) { autoPlayStep = null; postRender(); } }); }
++
++  // Explicit mute preference.  It suppresses automatic recall playback and
++  // manual playback; the replay control stays visible so the student can
++  // discover it after turning sound back on.
++  audioMuted = localStorage.getItem("glon-audio-muted") === "true";
++  const mt = document.getElementById("mute-toggle");
++  if (mt) {
++    mt.checked = audioMuted;
++    mt.addEventListener("change", () => {
++      audioMuted = mt.checked;
++      localStorage.setItem("glon-audio-muted", String(audioMuted));
++      if (audioMuted) {
++        if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
++        audioState = "idle";
++        updateAudioButtons();
++        setStatus("Audio muted — enable sound in Settings to listen");
++      } else {
++        setStatus("Sound on — use Replay to listen");
++      }
++    });
++  }
+ 
+   // Script (Traditional/Simplified) — independent of font & pronunciation.
+   const loadMap = () => fetch("script-map.json").then((r) => r.json()).then((m) => { SCRIPT_MAP = m.map || []; }).catch(() => {});
+--- a/web/preview.html	2026-12-08 19:41:50.607202849 +0000
++++ b/web/preview.html	2026-12-08 19:41:50.611202892 +0000
+@@ -43,6 +43,7 @@
+       </select>
+     </label>
+     <label><span>Auto-play audio</span><input type="checkbox" id="autoplay-toggle"></label>
++    <label><span>Mute audio</span><input type="checkbox" id="mute-toggle"></label>
+     <label><span>Dark mode</span><input type="checkbox" id="theme-toggle"></label>
+     <button id="settings-done" class="btn primary settings-done">Done</button>
+   </div>
+--- a/web/style.css	2026-12-08 19:41:50.607202849 +0000
++++ b/web/style.css	2026-12-08 19:41:50.615202935 +0000
+@@ -336,7 +336,10 @@
+ .lesson-page .card .nav .btn:last-child{flex:1;background:#182235;border-color:#182235;color:#fff}
+ .lesson-page .audio-btn{width:3.4rem;height:3.4rem;font-size:.65rem}
+ .lesson-page .audio{flex-wrap:wrap}
+-.lesson-page .audio .replay-audio{width:3.4rem;height:3.4rem;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);font-size:.65rem;font-weight:700;cursor:pointer}
++.lesson-page .audio .replay-audio{width:auto;min-width:3.4rem;height:3.4rem;padding:0 .85rem;border-radius:1.7rem;border:1px solid var(--border);background:var(--surface-2);font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
++.lesson-page .audio .replay-audio:hover{filter:brightness(1.05)}
++.duplicate-english-hidden{display:none!important}
++.audio-error{font-size:.9rem;font-weight:700;color:#9b2c2c;flex-basis:100%}
+ .lesson-page .bottom-bar{display:none}
+ .slide-drawer{position:fixed;left:0;top:0;bottom:0;width:19rem;max-width:86vw;background:#fff;border-right:1px solid var(--border);box-shadow:var(--shadow);z-index:70;overflow:auto;padding:.6rem}
+ .slide-drawer.hidden{display:none}
