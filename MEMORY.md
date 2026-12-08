@@ -704,6 +704,12 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   teacher progress/backup, classroom/progress and a bridge-safe two-step
   teacher creator; the legacy one-call route remains disabled.  Validator 0 errors; cloud
   restore and external teacher boundary verified.
+- `docs/design/GL-STAGING-RELIABILITY-20261208.md` — 2026-12-08, integrated
+  staging 9456 recovery: Caddy 502 was caused by the Glon HTTPS listener
+  aborting before bind, leaving no backend on 9455; backend and Caddy now run as
+  linger-enabled user systemd units with failure restart, external HTTPS,
+  learner login, teacher dashboard and build `20261208-srs4` verified.  The
+  corrupted listener diagnostic is recorded as a separate runtime defect.
 - `GLON-EXECUTION-ARCHITECTURE.md` — 2026-11-10 investigation of where
   execution complexity resides (evaluator, GC, primitive set, assembler and
   host integration), with its measurement tools in
