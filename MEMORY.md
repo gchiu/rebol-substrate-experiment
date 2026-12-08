@@ -767,6 +767,15 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   26 informational findings; preview at `https://160.30.240.168:9466/student/`
   (`canto`/`test`) with build `20261208-fsi26-source`.  Production and
   accounts staging 9456 untouched.
+- `docs/design/GL-CANTONESE-INTERMEDIATE-04.md` — 2026-12-08, FSI Lesson 27
+  chapter **FSI 27 — Comparing languages** (base `bc68c32`, tag
+  `gl-cantonese-intermediate-04`): six sessions, 245 cards on the consulate
+  conversation, 似/有啲, duplicated measures/多數, 其實/囉噃/唔同 and
+  comparison drills.  81 new lexicon entries, 151 new audio clips, 330 active
+  characters and a 518,572-byte CantoFont.  Validator 43 lessons / 1,391 cards
+  / 0 errors / 30 informational findings; preview at
+  `https://160.30.240.168:9466/student/` (`canto`/`test`) with build
+  `20261208-fsi27-source`.  Production and accounts staging 9456 untouched.
 - `docs/design/GL-CARD-SRS-AUDIT-2026-12-07.md` — 388 due reviews explained:
   194 lesson-specific identities × reading/listening; 42 unique words and 26
   expressions, with 58 synthetic expression identities and 94 duplicate word

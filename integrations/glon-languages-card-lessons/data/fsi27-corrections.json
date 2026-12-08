@@ -1,0 +1,95 @@
+{
+  "note": "GL-CANTONESE-INTERMEDIATE-04. Six-session chapter based on FSI Cantonese Basic Course, Volume 2 (1970), Lesson 27, printed pages 262-282. Modern traditional characters and contextual Jyutping replace the original FSI romanization. Source dialogue, Notes, Drills, Conversations for Listening and Say it in Cantonese are the authoritative sequence; supplementary additions are labelled.",
+  "base_commit": "bc68c32",
+  "build": "20261208-fsi27-source",
+  "tag": "gl-cantonese-intermediate-04",
+  "chapter": {
+    "id": "unit-fsi-original-27",
+    "mainUnitId": "main-2",
+    "number": 3,
+    "title": "FSI 27 — Comparing languages",
+    "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+    "sourceLessonNumber": 27,
+    "sourcePages": "262-282",
+    "sessions": [
+      {"label": "Session 1", "id": "fsi-original-27-day-01", "title": "Foreigners studying Chinese", "cards": 45, "source_pages": "262-264"},
+      {"label": "Session 2", "id": "fsi-original-27-day-02", "title": "Similar and some", "cards": 40, "source_pages": "265-266, 269-270"},
+      {"label": "Session 3", "id": "fsi-original-27-day-03", "title": "Every, all and most", "cards": 40, "source_pages": "266-267, 275"},
+      {"label": "Session 4", "id": "fsi-original-27-day-04", "title": "Actually, protest and difference", "cards": 40, "source_pages": "268-269, 272-274"},
+      {"label": "Session 5", "id": "fsi-original-27-day-05", "title": "Comparison and structural drills", "cards": 40, "source_pages": "269-277"},
+      {"label": "Session 6", "id": "fsi-original-27-day-06", "title": "Listening and saying it", "cards": 40, "source_pages": "279-282"}
+    ]
+  },
+  "source_mapping": {
+    "262-264": "Buildup and Recapitulation: foreigners studying Cantonese and Mandarin",
+    "265-266": "Notes 1-2: 似 / 好似 / 唔似, 有啲 some / some...others",
+    "266-267": "Notes 3-4: duplicated measures with 都, 多數 most",
+    "268-269": "Notes 5-7: 其實, 囉噃, 唔同 / 一樣",
+    "269-277": "Drills 1-12: comparison, some/all/most, sound/impression, difference",
+    "279-280": "Say it in Cantonese",
+    "281-282": "Vocabulary checklist and lesson consolidation"
+  },
+  "source_vs_supplementary": {
+    "source_based": ["consulate conversation about foreigners studying Cantonese/Mandarin", "似 resemblance; 有啲 some; duplicated measures + 都; 多數", "其實, 囉噃, 唔同 / 一樣", "source comparison, quantity, sound and difference drills", "Say it in Cantonese prompts and source-style replies"],
+    "newly_authored_supplementary": ["additional substitution and expansion combinations", "selected modern examples and role-play", "open-ended oral tasks"],
+    "note": "The printed FSI dialogue was not reproduced verbatim. Romanized source material was transcribed into modern traditional Chinese with contextual Jyutping; supplementary additions are identified in the lesson explain cards."
+  },
+  "curriculum": {
+    "lessons": 43,
+    "cards": 1391,
+    "fsi27_cards": 245,
+    "previous_lessons_preserved": 37,
+    "beginner_lessons_preserved": 25
+  },
+  "lexicon": {
+    "new_entries": 81,
+    "all_new_entries_have_audio": true,
+    "alignment_counts": {"fsi-original-27-day-01": 41, "fsi-original-27-day-02": 36, "fsi-original-27-day-03": 36, "fsi-original-27-day-04": 35, "fsi-original-27-day-05": 36, "fsi-original-27-day-06": 36}
+  },
+  "audio": {
+    "new_word_clips": 81,
+    "new_sentence_clips": 70,
+    "new_clips_total": 151,
+    "total_audio_resources_used": 374,
+    "coverage": "every introduce/listen/recall target in the six sessions has audio; all recall cards have complete answer audio"
+  },
+  "characters": {
+    "active_characters": 330,
+    "new_character_files": 34,
+    "metadata_only_exceptions": ["㗎", "佢", "冇", "咁", "咗", "哋", "啱", "啲", "喺", "嗰", "嗱", "噃", "嚟", "諗", "攰"],
+    "font": {"chars": 826, "glyphs": 832, "bytes": 518572, "sha256": "df9124b23270a4d18c671630b5db9daf6f94f32e2d82b9e691d4a11c27d3c34f"}
+  },
+  "validation": {
+    "command": "python3 tools/validate-content.py --content web --source-index tools/makemeahanzi-graphics.txt --base-url http://127.0.0.1:9953",
+    "lessons": 43,
+    "cards": 1391,
+    "audio_resources": 374,
+    "characters": 330,
+    "errors": 0,
+    "informational_findings": 30,
+    "informational_detail": ["15 character_decomposition_missing", "15 character_source_geometry_absent"],
+    "http_check": "temporary loopback static server; all lesson, audio, character, font, JavaScript and manifest URLs resolved",
+    "session_audit": [
+      {"session": 1, "cards": 45, "target_bearing": 41, "with_jyutping": 41, "recall": 14, "recall_audio": 14},
+      {"session": 2, "cards": 40, "target_bearing": 36, "with_jyutping": 36, "recall": 12, "recall_audio": 12},
+      {"session": 3, "cards": 40, "target_bearing": 36, "with_jyutping": 36, "recall": 12, "recall_audio": 12},
+      {"session": 4, "cards": 40, "target_bearing": 35, "with_jyutping": 35, "recall": 12, "recall_audio": 12},
+      {"session": 5, "cards": 40, "target_bearing": 36, "with_jyutping": 36, "recall": 12, "recall_audio": 12},
+      {"session": 6, "cards": 40, "target_bearing": 36, "with_jyutping": 36, "recall": 12, "recall_audio": 12}
+    ]
+  },
+  "preview": {
+    "url": "https://160.30.240.168:9466/student/",
+    "auth": "canto / test",
+    "service": "glon-fsi-preview.service",
+    "root": "/var/tmp/glon-fsi-fsi27-preview-web",
+    "build": "20261208-fsi27-source",
+    "defaultMainUnitId": "main-2",
+    "defaultUnitId": "unit-fsi-original-27",
+    "verified": "all six FSI 27 sessions opened at Slide 1 with 0 page errors",
+    "note": "Preview only. Production and accounts staging on 9456 were not changed."
+  },
+  "production": "No production deployment.",
+  "engineering_staging": "Accounts staging on 9456 and its database were not modified.",
+  "runtime": "The Glon runtime and application code were not modified."
+}
