@@ -1,0 +1,308 @@
+--- base01orig/web/host.js	2026-12-08 23:03:48.119668477 +0000
++++ finaltree/web/host.js	2026-12-08 23:03:48.119668477 +0000
+@@ -200,6 +200,7 @@
+   return (items || []).map((x) => "<li>" + escHtml(x) + "</li>").join("");
+ }
+ function showGoalsScreen() {
++  stopNarration();
+   if (!lessonMeta) { route("study"); return; }
+   const completed = !!lessonMeta.completed;
+   closeSlideDrawer();
+@@ -211,9 +212,12 @@
+   const g = document.getElementById("goals-screen");
+   if (!g) { route("study"); return; }
+   g.classList.remove("hidden");
+-  g.innerHTML = "<div class='goals-card'><div class='goals-hero'><div class='kicker'>Unit " +
+-    escHtml(lessonMeta.unitNumber) + " · " + escHtml(lessonMeta.unitTitle) + " · " + escHtml(lessonMeta.lessonLabel) +
+-    "</div><h1>" + escHtml(lessonMeta.lessonTitle) + "</h1><div class='sub'>" + escHtml(lessonMeta.courseTitle) + "</div></div>" +
++  const mainLabel = lessonMeta.mainUnitNumber
++    ? "Main Unit " + escHtml(lessonMeta.mainUnitNumber) + " · " + escHtml(lessonMeta.mainUnitTitle) + " · "
++    : "";
++  g.innerHTML = "<div class='goals-card'><div class='goals-hero'><div class='kicker'>" + mainLabel +
++    "Chapter " + escHtml(lessonMeta.unitNumber) + " · " + escHtml(lessonMeta.unitTitle) + " · " + escHtml(lessonMeta.lessonLabel) +
++    "</div><h1>" + escHtml(lessonMeta.lessonTitle) + "</h1><div class='sub'>Chapter " + escHtml(lessonMeta.unitNumber) + " · " + escHtml(lessonMeta.unitTitle) + "</div></div>" +
+     (() => {
+       const blocks = [];
+       const conv = goalList(lessonMeta.conversationalGoals);
+@@ -401,7 +405,9 @@
+   const eng = parsedEngineProgress();
+   const contentTotal = lessonMeta && lessonMeta.slides ? lessonMeta.slides.length : (eng ? eng.total : 0);
+   if (lessonMeta) {
+-    if (lessonEl) lessonEl.textContent = "Unit " + lessonMeta.unitNumber + " · " + lessonMeta.unitTitle + " · " + lessonMeta.lessonLabel;
++    if (lessonEl) lessonEl.textContent = lessonMeta.mainUnitNumber
++      ? "Main Unit " + lessonMeta.mainUnitNumber + " · Chapter " + lessonMeta.unitNumber + " · " + lessonMeta.lessonLabel
++      : "Unit " + lessonMeta.unitNumber + " · " + lessonMeta.unitTitle + " · " + lessonMeta.lessonLabel;
+   } else {
+     const p = new URLSearchParams(location.search);
+     if (lessonEl) lessonEl.textContent = p.get("title") || p.get("lesson") || "Lesson";
+@@ -466,6 +472,7 @@
+     autoPlayStep = null;
+     narrationStartedFor = "";
+     stopNarration();
++    clearNarrationPreload();
+   }
+   if (token === "restart") completionSent = false;
+   if (token === "restart" && !restoring && adaptiveEnabled) clearAdaptiveLog();
+@@ -580,6 +587,8 @@
+ let narrationStartedFor = "";
+ let narrationPlayedFor = "";
+ let narrationPaused = false;
++let narrationPreloaded = [];
++let narrationPreloadKey = "";
+ 
+ function updateAudioButtons() {
+   const slowRate = !!(currentAudio && Math.abs((currentAudio.playbackRate || 1) - 1) > 0.01);
+@@ -593,8 +602,18 @@
+   const slowLabel = playing && slowRate ? "⏸ Pause 0.75×"
+     : paused && slowRate ? "▶ Resume 0.75×"
+     : ended && slowRate ? "↻ Replay 0.75×" : "▶ Slow 0.75×";
+-  for (const b of document.querySelectorAll("#glon-root [data-glon-event='audio-play']")) b.textContent = playLabel;
+-  for (const b of document.querySelectorAll("#glon-root [data-glon-event='audio-slow']")) b.textContent = slowLabel;
++  for (const b of document.querySelectorAll("#glon-root [data-glon-event='audio-play']")) {
++    const inAnswer = !!b.closest(".recall-card .answer");
++    b.textContent = inAnswer
++      ? playLabel.replace("Pause", "Pause answer").replace("Resume", "Resume answer").replace("Replay", "Replay answer").replace("▶ Play", "▶ Play answer")
++      : playLabel;
++  }
++  for (const b of document.querySelectorAll("#glon-root [data-glon-event='audio-slow']")) {
++    const inAnswer = !!b.closest(".recall-card .answer");
++    b.textContent = inAnswer
++      ? (slowRate ? (playing ? "⏸ Pause answer" : paused ? "▶ Resume answer" : ended ? "↻ Replay answer" : "▶ Slow answer") : "▶ Slow answer")
++      : slowLabel;
++  }
+ }
+ 
+ function currentNarrationPlan() {
+@@ -621,6 +640,33 @@
+   if (button) button.textContent = (narrationPlaying || narrationPlayedFor === narrationKey()) ? "↺ Replay narration" : "▶ Play narration";
+ }
+ 
++function clearNarrationPreload() {
++  for (const audio of narrationPreloaded) {
++    if (audio) { try { audio.pause(); } catch (e) {} }
++  }
++  narrationPreloaded = [];
++  narrationPreloadKey = "";
++}
++
++function preloadNarration(plan) {
++  if (!plan || !plan.length) return [];
++  const key = narrationKey();
++  if (narrationPreloadKey === key && narrationPreloaded.length === Math.min(plan.length, 8)) return narrationPreloaded;
++  clearNarrationPreload();
++  narrationPreloadKey = key;
++  narrationPreloaded = plan.slice(0, 8).map((segment) => {
++    const resource = resolveAudioResource(segment.audio);
++    const url = resolveAudioUrl(resource);
++    if (!url) return null;
++    const audio = new Audio();
++    audio.preload = "auto";
++    audio.src = url;
++    try { audio.load(); } catch (e) {}
++    return audio;
++  });
++  return narrationPreloaded;
++}
++
+ function stopNarration() {
+   narrationToken++;
+   narrationQueue = [];
+@@ -631,6 +677,9 @@
+     try { narrationAudio.pause(); } catch (e) {}
+     narrationAudio.onended = null;
+   }
++  for (const audio of narrationPreloaded) {
++    if (audio) { try { audio.pause(); } catch (e) {} }
++  }
+   updateNarrationBar();
+ }
+ 
+@@ -650,12 +699,8 @@
+   narrationIndex = 0;
+   narrationPlaying = true;
+   narrationStartedFor = narrationKey();
+-  narrationPlayedFor = narrationKey();
+   const token = ++narrationToken;
+-  if (!narrationAudio) {
+-    narrationAudio = new Audio();
+-    window.narrationAudio = narrationAudio;
+-  }
++  const preloaded = preloadNarration(plan);
+   const step = () => {
+     if (token !== narrationToken) return;
+     if (narrationIndex >= narrationQueue.length) {
+@@ -664,24 +709,39 @@
+       setStatus("Narration finished");
+       return;
+     }
+-    const segment = narrationQueue[narrationIndex++];
++    const index = narrationIndex++;
++    const segment = narrationQueue[index];
++    const audio = preloaded[index];
+     const resource = resolveAudioResource(segment.audio);
+     const url = resolveAudioUrl(resource);
+-    if (!url) {
++    if (!audio || !url) {
+       console.warn("[narration] missing recording", segment.audio);
+       step();
+       return;
+     }
+-    narrationAudio.src = url;
+-    narrationAudio.playbackRate = 1;
+-    narrationAudio.onended = () => { if (token === narrationToken) step(); };
+-    const p = narrationAudio.play();
+-    if (p && p.catch) p.catch(() => {
+-      if (token !== narrationToken) return;
+-      narrationPlaying = false;
++    narrationAudio = audio;
++    window.narrationAudio = audio;
++    audio.currentTime = 0;
++    audio.playbackRate = 1;
++    audio.onended = () => { if (token === narrationToken) step(); };
++    const p = audio.play();
++    if (p && p.then) {
++      p.then(() => {
++        if (token !== narrationToken) return;
++        narrationPlayedFor = narrationKey();
++        updateNarrationBar();
++        setStatus("Playing narration");
++      }).catch(() => {
++        if (token !== narrationToken) return;
++        narrationPlaying = false;
++        updateNarrationBar();
++        setStatus("Narration could not play — tap Play narration");
++      });
++    } else {
++      narrationPlayedFor = narrationKey();
+       updateNarrationBar();
+-      setStatus("Narration could not play — tap Replay narration");
+-    });
++      setStatus("Playing narration");
++    }
+   };
+   updateNarrationBar();
+   step();
+@@ -717,7 +777,7 @@
+   if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
+   audioState = "idle";
+   updateAudioButtons();
+-  setStatus("Audio failed to play — use Replay to try again");
++  setStatus("Audio failed to play — use the answer controls to try again");
+ }
+ 
+ function playAudio(resourceId, rate, text) {
+@@ -731,7 +791,7 @@
+   if (!url) {
+     if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
+     audioState = "idle"; updateAudioButtons();
+-    setStatus("Audio unavailable for this answer — use Replay to try again");
++    setStatus("Audio unavailable for this answer — use the answer controls to try again");
+     return;
+   }
+   if (!currentAudio) {
+@@ -1138,7 +1198,7 @@
+   const play = card.querySelector(".answer .audio [data-glon-event='audio-play'], .answer [data-glon-event='audio-play']");
+   const rid = play && play.getAttribute("data-glon-value");
+   if (!rid) {
+-    setStatus("Audio unavailable for this answer — use Replay to try again");
++    setStatus("Audio unavailable for this answer — use the answer controls to try again");
+     return;
+   }
+   // Restart deterministically.  The ordinary Play button toggles pause/resume;
+@@ -1152,6 +1212,7 @@
+ function startNarrationIfNeeded() {
+   const plan = currentNarrationPlan();
+   if (jumping || restoring || goalsVisible || !plan.length || !narrationAutoplay || audioMuted) return;
++  preloadNarration(plan);
+   if (narrationStartedFor === narrationKey()) return;
+   narrationStartedFor = narrationKey();
+   playNarrationPlan(true);
+@@ -1171,11 +1232,13 @@
+   if (buildCard && buildCard.querySelector(".answer")) showBuildAttempt(buildCard);
+   else enhanceBuildCards();
+   hideDuplicateEnglish();
+-  // Every playable row gets a clearly labelled replay control, including rows
+-  // that fail during playback.
+-  ensureReplayControl();
+   updateLessonChrome();
+   const narrationPlan = currentNarrationPlan();
++  if (narrationPlan.length) {
++    const recall = document.querySelector("#glon-root .card.recall-card");
++    const heading = recall && recall.querySelector(".teacher");
++    if (heading) heading.remove();
++  }
+   updateNarrationBar();
+   // A reveal is a one-shot request.  It is deliberately independent of the
+   // general slide autoplay preference and can never leak into a later render.
+--- base01orig/web/student/app.js	2026-12-08 23:03:48.119668477 +0000
++++ finaltree/web/student/app.js	2026-12-08 23:03:48.123668516 +0000
+@@ -302,7 +302,8 @@
+     } else if ((m = line.match(/^explain\s+"((?:[^"\\]|\\.)*)"\s*$/))) {
+       const text = unesc(m[1]);
+       slides.push({ type: "Explain", text });
+-      if (text && !grammarGoals.includes(text)) grammarGoals.push(text);
++      const instructional = /^(Instruction|Practice):/.test(text);
++      if (text && !instructional && !grammarGoals.includes(text)) grammarGoals.push(text);
+     } else if ((m = line.match(/^build\s+\[([^\]]*)\]\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s+"((?:[^"\\]|\\.)*)"\s*$/))) {
+       const toks = [...m[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((x) => unesc(x[1]));
+       const target = unesc(m[2]), english = unesc(m[3]), audio = unesc(m[4]);
+@@ -362,6 +363,7 @@
+   }
+   return {
+     courseTitle: COURSE.title, unitTitle: les.unitTitle, unitNumber: les.unitNumber,
++    mainUnitTitle: les.mainUnitTitle || "", mainUnitNumber: les.mainUnitNumber || "",
+     lessonLabel: les.label, lessonTitle: title, objective,
+     grammarGoals: grammar,
+     conversationalGoals,
+--- base01orig/web/preview.html	2026-12-08 23:03:48.119668477 +0000
++++ finaltree/web/preview.html	2026-12-08 23:03:48.123668516 +0000
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261208-narration-pilot-01">
++<link rel="stylesheet" href="style.css?v=20261208-narration-pilot-04">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -58,8 +58,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261208-narration-pilot-01"></script>
+-<script src="host.js?v=20261208-narration-pilot-01"></script>
+-<script src="register-sw.js?v=20261208-narration-pilot-01"></script>
++<script src="version.js?v=20261208-narration-pilot-04"></script>
++<script src="host.js?v=20261208-narration-pilot-04"></script>
++<script src="register-sw.js?v=20261208-narration-pilot-04"></script>
+ </body>
+ </html>
+--- base01orig/web/style.css	2026-12-08 23:03:48.119668477 +0000
++++ finaltree/web/style.css	2026-12-08 23:03:48.123668516 +0000
+@@ -5,7 +5,7 @@
+ 
+ @font-face {
+   font-family: 'CantoFont';
+-  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-narration-pilot-01') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-narration-pilot-04') format('truetype');
+   font-weight: normal; font-style: normal; font-display: block;
+ }
+ 
+@@ -258,6 +258,9 @@
+   .jyutping { font-size: 1.05rem; }
+   .audio-btn { width: 4.25rem; height: 4.25rem; }
+   .nav .btn { height: 2.9rem; min-width: 3rem; padding: 0 .9rem; }
++  .lesson-page .card .nav { gap: .45rem; }
++  .lesson-page .card .nav .btn { min-width: 0; padding: 0 .5rem; font-size: .78rem; white-space: nowrap; flex: 1 1 0; }
++  .lesson-page .card .nav .btn.reveal { padding: 0 .55rem; }
+   .bottom-bar { padding: .4rem .75rem calc(.5rem + env(safe-area-inset-bottom)); }
+   /* settings as a bottom sheet so it never covers the sentence */
+   .settings-popover {
+@@ -335,6 +338,7 @@
+ .lesson-page .card .nav .btn.reveal{background:#182235;border-color:#182235;color:#fff}
+ .lesson-page .card .nav .btn:last-child{flex:1;background:#182235;border-color:#182235;color:#fff}
+ .lesson-page .audio-btn{width:3.4rem;height:3.4rem;font-size:.65rem}
++.lesson-page .answer .audio .audio-btn{width:auto;min-width:3.4rem;padding:0 .7rem;font-size:.78rem;white-space:nowrap}
+ .lesson-page .audio{flex-wrap:wrap}
+ .lesson-page .audio .replay-audio{width:auto;min-width:3.4rem;height:3.4rem;padding:0 .85rem;border-radius:1.7rem;border:1px solid var(--border);background:var(--surface-2);font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+ .lesson-page .audio .replay-audio:hover{filter:brightness(1.05)}
