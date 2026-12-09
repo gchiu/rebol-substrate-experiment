@@ -4,12 +4,12 @@ cards: reduce [
   explain "Today you will learn to say what you are drinking and ask what someone else is drinking."
   narrate [ "en:Today you will learn to say what you are drinking and ask what someone else is drinking." ]
   explain "飲 (jam2) means 'to drink'. Add 緊 (gan2) after a verb to show the action is happening now: 飲緊 (jam2 gan2) = drinking."
-  narrate [ "en:飲 means to drink." "yue:飲。" "en:Add 緊 after a verb to show the action is happening now." "yue:飲緊。" "en:飲緊 means drinking." ]
+  narrate [ "en:The word for to drink is" "yue:飲。" "en:Add this marker after a verb to show the action is happening now." "yue:緊。" "en:Together they form the word for drinking." "yue:飲緊。" "en:This means drinking." ]
   explain "我 (ngo5) = I. 咖啡 (gaa3 fe1) = coffee."
-  narrate [ "en:我 means I." "yue:我。" "en:咖啡 means coffee." "yue:咖啡。" ]
+  narrate [ "en:The word for I is" "yue:我。" "en:The word for coffee is" "yue:咖啡。" ]
   explain "我飲緊咖啡。 (ngo5 jam2 gan2 gaa3 fe1) = I'm drinking coffee."
   narrate [ "en:Listen to the complete sentence." "yue:我飲緊咖啡。" "en:I'm drinking coffee." ]
-  explain "Break it down: 我 (I) + 飲緊 (drinking) + 咖啡 (coffee)."
+  explain "Break it down: 我 (ngo5, I) + 飲緊 (jam2 gan2, drinking) + 咖啡 (gaa3 fe1, coffee)."
   narrate [ "en:Break it down." "yue:我。" "yue:飲緊。" "yue:咖啡。" "en:I. Drinking. Coffee." ]
   recall "Say: I." "我" "I" "word-ngo5"
   narrate [ "en:Say: I." ]
@@ -20,41 +20,45 @@ cards: reduce [
   recall "Say: I'm drinking coffee." "我飲緊咖啡。" "I'm drinking coffee." "我飲緊咖啡。"
   narrate [ "en:Say: I'm drinking coffee." ]
   explain "茶 (caa4) = tea. 水 (seoi2) = water."
-  narrate [ "en:茶 means tea." "yue:茶。" "en:水 means water." "yue:水。" ]
+  narrate [ "en:The word for tea is" "yue:茶。" "en:The word for water is" "yue:水。" ]
   recall "Say: tea." "茶" "tea" "word-caa4"
   narrate [ "en:Say: tea." ]
   recall "Say: water." "水" "water" "word-cm-60"
   narrate [ "en:Say: water." ]
-  explain "Keep 我飲緊 and change the drink: 我飲緊茶。 (I'm drinking tea.) 我飲緊水。 (I'm drinking water.)"
-  narrate [ "en:Keep 我飲緊 and change the drink." "yue:我飲緊茶。" "en:I'm drinking tea." "yue:我飲緊水。" "en:I'm drinking water." ]
+  explain "Keep 我飲緊 (ngo5 jam2 gan2) and change the drink: 我飲緊茶。 (ngo5 jam2 gan2 caa4, I'm drinking tea.) 我飲緊水。 (ngo5 jam2 gan2 seoi2, I'm drinking water.)"
+  narrate [ "en:Keep this frame and change the drink." "yue:我飲緊茶。" "en:I'm drinking tea." "yue:我飲緊水。" "en:I'm drinking water." ]
   recall "Say: I'm drinking tea." "我飲緊茶。" "I'm drinking tea." "nar-yue-wo-drink-tea"
   narrate [ "en:Say: I'm drinking tea." ]
   recall "Say: I'm drinking water." "我飲緊水。" "I'm drinking water." "nar-yue-wo-drink-water"
   narrate [ "en:Say: I'm drinking water." ]
   explain "你 (nei5) = you. 咩 (me1) = what. 呀 (aa3) softens the question."
-  narrate [ "en:你 means you." "yue:你。" "en:咩 means what." "yue:咩。" "en:呀 softens the question." "yue:呀。" ]
+  narrate [ "en:The word for you is" "yue:你。" "en:The word for what is" "yue:咩。" "en:This particle softens the question." "yue:呀。" ]
   explain "你飲緊咩呀？ (nei5 jam2 gan2 me1 aa3) = What are you drinking?"
   narrate [ "en:Listen to the question." "yue:你飲緊咩呀？" "en:What are you drinking?" ]
-  explain "Statement: 我飲緊咖啡。 = I'm drinking coffee. Question: 你飲緊咩呀？ = What are you drinking? 我 (I) becomes 你 (you); 咖啡 (coffee) becomes 咩 (what); 呀 softens the question."
-  narrate [ "en:Compare the statement and the question." "yue:我飲緊咖啡。" "yue:你飲緊咩呀？" "en:我 means I; 你 means you. 咖啡 is the drink; 咩 asks what. 呀 softens the question." ]
+  explain "Statement: 我飲緊咖啡。 (ngo5 jam2 gan2 gaa3 fe1) = I'm drinking coffee. Question: 你飲緊咩呀？ (nei5 jam2 gan2 me1 aa3) = What are you drinking? 我 (ngo5, I) becomes 你 (nei5, you); 咖啡 (gaa3 fe1, coffee) becomes 咩 (me1, what); 呀 (aa3) softens the question."
+  narrate [ "en:Compare the statement and the question." "yue:我飲緊咖啡。" "yue:你飲緊咩呀？" "en:The pronoun changes from I to you. The drink is replaced by the question word for what. The final particle softens the question." ]
   recall "Say: I'm drinking coffee." "我飲緊咖啡。" "I'm drinking coffee." "我飲緊咖啡。"
   narrate [ "en:Say: I'm drinking coffee." ]
   recall "Say: I'm drinking tea." "我飲緊茶。" "I'm drinking tea." "nar-yue-wo-drink-tea"
   narrate [ "en:Say: I'm drinking tea." ]
-  recall "Listen and answer in Cantonese." "我飲緊咖啡。" "Model answer: I'm drinking coffee." "我飲緊咖啡。"
+  recall "Listen and answer in Cantonese." "我飲緊咖啡。" "I'm drinking coffee." "我飲緊咖啡。"
   narrate [ "yue:你飲緊咩呀？" "en:Answer in Cantonese." ]
-  recall "Listen and answer in Cantonese." "我飲緊茶。" "Model answer: I'm drinking tea." "nar-yue-wo-drink-tea"
-  narrate [ "yue:你飲緊咩呀？" "en:Answer in Cantonese." ]
+  recall "Answer for yourself in Cantonese." "我飲緊茶。" "I'm drinking tea." "nar-yue-wo-drink-tea"
+  narrate [ "yue:你飲緊咩呀？" "en:Answer for yourself in Cantonese." ]
   recall "Listen. Substitute the cued drink." "我飲緊水。" "I'm drinking water." "nar-yue-wo-drink-water"
   narrate [ "yue:我飲緊茶。" "yue:水" "en:Now say it with the cued drink." ]
   recall "Listen. Ask what someone else is drinking." "你飲緊咩呀？" "What are you drinking?" "你飲緊咩呀？"
   narrate [ "yue:我飲緊咖啡。" "en:Turn the statement into a question asking what someone else is drinking." ]
-  explain "Exchange: A: 你飲緊咩呀？ B: 我飲緊咖啡。 A: 我都飲緊咖啡。 (I'm drinking coffee too.) 都 (dou1) = also."
+  explain "Exchange: A: 你飲緊咩呀？ (nei5 jam2 gan2 me1 aa3) B: 我飲緊咖啡。 (ngo5 jam2 gan2 gaa3 fe1) A: 我都飲緊咖啡。 (ngo5 dou1 jam2 gan2 gaa3 fe1; I'm drinking coffee too.) 都 (dou1) = also."
   narrate [ "en:Listen to a short exchange." "yue:你飲緊咩呀？" "yue:我飲緊咖啡。" "yue:我都飲緊咖啡。" "en:A asks what B is drinking. B answers. A says: I'm drinking coffee too." ]
-  recall "Answer: I'm drinking water." "我飲緊水。" "I'm drinking water." "nar-yue-wo-drink-water"
-  narrate [ "en:Answer: I'm drinking water." ]
+  recall "Listen and answer in Cantonese." "我飲緊水。" "I'm drinking water." "nar-yue-wo-drink-water"
+  narrate [ "yue:你飲緊咩呀？" "en:Answer in Cantonese." ]
   recall "Ask what someone is drinking." "你飲緊咩呀？" "What are you drinking?" "你飲緊咩呀？"
   narrate [ "en:Ask what someone is drinking." ]
-  explain "Now put it together: ask, answer, and substitute tea, water or coffee. Use 緊 for an action happening now, and 咩 to ask what."
-  narrate [ "en:Now put it together. Ask, answer, and substitute tea, water or coffee. Use 緊 for an action happening now, and 咩 to ask what." ]
+  explain "Now put it together: ask, answer, and substitute tea, water or coffee. Use 緊 (gan2) for an action happening now, and 咩 (me1) to ask what."
+  narrate [ "en:Now put it together. Ask, answer, and substitute tea, water or coffee. Use the progressive marker for an action happening now, and the question word for what." ]
+  explain "Practice: Role-play A and B. A: 你飲緊咩呀？ (nei5 jam2 gan2 me1 aa3) B: 我飲緊咖啡。 (ngo5 jam2 gan2 gaa3 fe1) Say both sides aloud, then swap the drink and repeat."
+  narrate [ "yue:你飲緊咩呀？" "yue:我飲緊咖啡。" "en:Role-play both sides. Ask what the other person is drinking, then answer. Swap the drink and repeat." ]
+  explain "Practice: What are you actually drinking? Answer aloud in Cantonese: 我飲緊… (ngo5 jam2 gan2…)."
+  narrate [ "yue:你飲緊咩呀？" "en:Now answer for yourself. What are you actually drinking?" ]
 ]

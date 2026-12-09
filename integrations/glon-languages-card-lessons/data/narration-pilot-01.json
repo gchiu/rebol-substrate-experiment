@@ -2,12 +2,12 @@
   "schema": "glon-narration-plan",
   "version": 1,
   "lessonId": "narration-pilot-01",
-  "bundleHash": "c732524a",
+  "bundleHash": "81807aab",
   "goals": {
     "conversational": [
       "Say what you are drinking.",
       "Ask what someone else is drinking.",
-      "Respond naturally and swap tea, water or coffee."
+      "Respond naturally, swap drinks, role-play both sides and give a personal answer."
     ],
     "grammar": [
       "Use verb + 緊 for an action happening now.",
@@ -31,8 +31,8 @@
       "segments": [
         {
           "lang": "en",
-          "text": "飲 means to drink.",
-          "audio": "nar-en-fdc66689d2"
+          "text": "The word for to drink is",
+          "audio": "nar-en-645aa8d366"
         },
         {
           "lang": "yue",
@@ -41,8 +41,18 @@
         },
         {
           "lang": "en",
-          "text": "Add 緊 after a verb to show the action is happening now.",
-          "audio": "nar-en-1c486a70fd"
+          "text": "Add this marker after a verb to show the action is happening now.",
+          "audio": "nar-en-9c726e6721"
+        },
+        {
+          "lang": "yue",
+          "text": "緊。",
+          "audio": "nar-yue-0dcf1b2f9f"
+        },
+        {
+          "lang": "en",
+          "text": "Together they form the word for drinking.",
+          "audio": "nar-en-bffb066c64"
         },
         {
           "lang": "yue",
@@ -51,8 +61,8 @@
         },
         {
           "lang": "en",
-          "text": "飲緊 means drinking.",
-          "audio": "nar-en-e09c2ff8c3"
+          "text": "This means drinking.",
+          "audio": "nar-en-36cc49865b"
         }
       ]
     },
@@ -61,8 +71,8 @@
       "segments": [
         {
           "lang": "en",
-          "text": "我 means I.",
-          "audio": "nar-en-c3dbb6be22"
+          "text": "The word for I is",
+          "audio": "nar-en-92114eeeea"
         },
         {
           "lang": "yue",
@@ -71,8 +81,8 @@
         },
         {
           "lang": "en",
-          "text": "咖啡 means coffee.",
-          "audio": "nar-en-4a79bd7f7a"
+          "text": "The word for coffee is",
+          "audio": "nar-en-273271b9fe"
         },
         {
           "lang": "yue",
@@ -180,8 +190,8 @@
       "segments": [
         {
           "lang": "en",
-          "text": "茶 means tea.",
-          "audio": "nar-en-c3bca4b671"
+          "text": "The word for tea is",
+          "audio": "nar-en-2b4ad0dbbd"
         },
         {
           "lang": "yue",
@@ -190,8 +200,8 @@
         },
         {
           "lang": "en",
-          "text": "水 means water.",
-          "audio": "nar-en-2c86482e7a"
+          "text": "The word for water is",
+          "audio": "nar-en-6650e4c3eb"
         },
         {
           "lang": "yue",
@@ -227,8 +237,8 @@
       "segments": [
         {
           "lang": "en",
-          "text": "Keep 我飲緊 and change the drink.",
-          "audio": "nar-en-d22d0a1288"
+          "text": "Keep this frame and change the drink.",
+          "audio": "nar-en-215ee57b48"
         },
         {
           "lang": "yue",
@@ -279,8 +289,8 @@
       "segments": [
         {
           "lang": "en",
-          "text": "你 means you.",
-          "audio": "nar-en-2d275eb9f3"
+          "text": "The word for you is",
+          "audio": "nar-en-bf17a81646"
         },
         {
           "lang": "yue",
@@ -289,8 +299,8 @@
         },
         {
           "lang": "en",
-          "text": "咩 means what.",
-          "audio": "nar-en-cab5f4672b"
+          "text": "The word for what is",
+          "audio": "nar-en-ff0b2b049e"
         },
         {
           "lang": "yue",
@@ -299,8 +309,8 @@
         },
         {
           "lang": "en",
-          "text": "呀 softens the question.",
-          "audio": "nar-en-5fa5066eae"
+          "text": "This particle softens the question.",
+          "audio": "nar-en-7958295441"
         },
         {
           "lang": "yue",
@@ -349,8 +359,8 @@
         },
         {
           "lang": "en",
-          "text": "我 means I; 你 means you. 咖啡 is the drink; 咩 asks what. 呀 softens the question.",
-          "audio": "nar-en-6534df4da1"
+          "text": "The pronoun changes from I to you. The drink is replaced by the question word for what. The final particle softens the question.",
+          "audio": "nar-en-8fe4596034"
         }
       ]
     },
@@ -407,8 +417,8 @@
         },
         {
           "lang": "en",
-          "text": "Answer in Cantonese.",
-          "audio": "nar-en-76782ef815"
+          "text": "Answer for yourself in Cantonese.",
+          "audio": "nar-en-72d12107ba"
         }
       ],
       "answerKind": "model",
@@ -499,12 +509,22 @@
       "slide": 26,
       "segments": [
         {
+          "lang": "yue",
+          "text": "你飲緊咩呀？",
+          "audio": "你飲緊咩呀？"
+        },
+        {
           "lang": "en",
-          "text": "Answer: I'm drinking water.",
-          "audio": "nar-en-2cc62837df"
+          "text": "Answer in Cantonese.",
+          "audio": "nar-en-76782ef815"
         }
       ],
-      "answerKind": "exact"
+      "answerKind": "model",
+      "cue": {
+        "text": "你飲緊咩呀？",
+        "jyutping": "nei5 jam2 gan2 me1 aa3",
+        "english": "What are you drinking?"
+      }
     },
     {
       "slide": 27,
@@ -522,8 +542,43 @@
       "segments": [
         {
           "lang": "en",
-          "text": "Now put it together. Ask, answer, and substitute tea, water or coffee. Use 緊 for an action happening now, and 咩 to ask what.",
-          "audio": "nar-en-dc2864121f"
+          "text": "Now put it together. Ask, answer, and substitute tea, water or coffee. Use the progressive marker for an action happening now, and the question word for what.",
+          "audio": "nar-en-5dd9780d3c"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "你飲緊咩呀？",
+          "audio": "你飲緊咩呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "我飲緊咖啡。",
+          "audio": "我飲緊咖啡。"
+        },
+        {
+          "lang": "en",
+          "text": "Role-play both sides. Ask what the other person is drinking, then answer. Swap the drink and repeat.",
+          "audio": "nar-en-5352625424"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "你飲緊咩呀？",
+          "audio": "你飲緊咩呀？"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer for yourself. What are you actually drinking?",
+          "audio": "nar-en-6b94b3ca5a"
         }
       ]
     }
