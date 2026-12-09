@@ -2,7 +2,7 @@
 
 Date: 2026-12-10
 Task: GL-LANGUAGES-SELECTIVE-REPLAY-01
-Build: `20261210-selective-replay-02`
+Build: `20261210-selective-replay-03`
 Preview: https://preview.canto.tungjung.nz/student/
 
 ## Result
@@ -83,7 +83,7 @@ expected self-signed-certificate warnings from the preview service worker.
 
 - Active root:
   `/var/tmp/glon-fsi-preview-current` →
-  `/var/tmp/glon-fsi-preview-releases/20261210-selective-replay-02`.
+  `/var/tmp/glon-fsi-preview-releases/20261210-selective-replay-03`.
 - Port 9466 serves the build, 52 lessons.
 - Trusted hostname serves the same release behind its existing authentication;
   401 without credentials remains unchanged.
