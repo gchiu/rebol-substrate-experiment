@@ -1,0 +1,594 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-25-day-08",
+  "bundleHash": "14701dbf",
+  "goals": {
+    "conversational": [
+      "Take both sides of the late-night conversation.",
+      "Answer Say It in Cantonese prompts.",
+      "Respond to a short listening passage."
+    ],
+    "grammar": [
+      "Use 以為, 雖然…但係…, adjective + 哋, advice and question-word patterns together.",
+      "Keep the interaction natural with short replies."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Today we put Lesson 25 together. You will hear the late-night conversation again, answer Say It prompts, and do a short listening.",
+          "audio": "nar-en-0b2fa99402"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Recap. Use the verb for a mistaken belief. Use the contrast pattern. Soften an adjective. Give advice. Warn with otherwise. Use question words as indefinites.",
+          "audio": "nar-en-536fec96eb"
+        },
+        {
+          "lang": "yue",
+          "text": "以為。",
+          "audio": "nar-yue-7169b6af83"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然…但係…。",
+          "audio": "nar-yue-9fd295a1a1"
+        },
+        {
+          "lang": "yue",
+          "text": "餓餓哋。",
+          "audio": "nar-yue-c89ad6de19"
+        },
+        {
+          "lang": "yue",
+          "text": "好去瞓啦。",
+          "audio": "fsi25c-s-7e4ee4a195"
+        },
+        {
+          "lang": "yue",
+          "text": "如果唔係。",
+          "audio": "nar-yue-22a0fe68a1"
+        },
+        {
+          "lang": "yue",
+          "text": "邊度都得。",
+          "audio": "邊度都得。"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 1. Listen to the exchange.",
+          "audio": "nar-en-654fe13ddc"
+        },
+        {
+          "lang": "yue",
+          "text": "我仲以為你瞓咗添。",
+          "audio": "fsi25c-s-1c61731a15"
+        },
+        {
+          "lang": "yue",
+          "text": "點解仲未瞓呀？",
+          "audio": "fsi25c-s-18c31231ed"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然眼瞓，但係瞓唔著。",
+          "audio": "fsi25c-s-d164870263"
+        },
+        {
+          "lang": "yue",
+          "text": "你肚餓呀？",
+          "audio": "你肚餓呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲餓餓哋。",
+          "audio": "有啲餓餓哋。"
+        },
+        {
+          "lang": "yue",
+          "text": "你想食啲咩嘢呢？",
+          "audio": "fsi25c-s-5dbe4015ca"
+        },
+        {
+          "lang": "yue",
+          "text": "咩嘢都得。",
+          "audio": "fsi25c-s-fc7a68a3fc"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 2. Listen to the exchange.",
+          "audio": "nar-en-e57caa44d2"
+        },
+        {
+          "lang": "yue",
+          "text": "睇吓雪櫃有咩先。",
+          "audio": "fsi25c-s-32f429ea92"
+        },
+        {
+          "lang": "yue",
+          "text": "呢個橙爛咗喇。",
+          "audio": "fsi25c-s-5669be6dcc"
+        },
+        {
+          "lang": "yue",
+          "text": "咁掉咗佢啦。",
+          "audio": "咁掉咗佢啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "啲紅蘋果又爽又甜——食個啦。",
+          "audio": "nar-yue-b6259ffca1"
+        },
+        {
+          "lang": "yue",
+          "text": "好呀。",
+          "audio": "nar-yue-db25319f50"
+        },
+        {
+          "lang": "yue",
+          "text": "我好攰呀——我去瞓喇。",
+          "audio": "fsi25c-s-55c9845a45"
+        },
+        {
+          "lang": "yue",
+          "text": "係咯。",
+          "audio": "nar-yue-0b50dd4470"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 3. Listen to the exchange.",
+          "audio": "nar-en-dc3626f03d"
+        },
+        {
+          "lang": "yue",
+          "text": "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。",
+          "audio": "fsi25c-s-6602a80435"
+        },
+        {
+          "lang": "yue",
+          "text": "聽日唔使咁早叫我。",
+          "audio": "nar-yue-26f705d600"
+        },
+        {
+          "lang": "yue",
+          "text": "咁幾點叫你呀？",
+          "audio": "fsi25c-s-9924c05b4d"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾點起身，就幾點叫我啦。",
+          "audio": "你幾點起身，就幾點叫我啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "但係唔好太晏——我唔想遲到。",
+          "audio": "fsi25c-s-d602905167"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Who thought the other person had gone to bed? Answer in Cantonese. Take your time.",
+          "audio": "nar-en-1715d314be"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Why can the mother not sleep? Answer in Cantonese. Take your time.",
+          "audio": "nar-en-1a42e0c07f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say It in Cantonese. Answer in Cantonese before you reveal. The model is one possible answer.",
+          "audio": "nar-en-2c6be9162e"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It is hotter than blazes today! Take your time.",
+          "audio": "nar-en-2d41414b6a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: His younger brother has not gotten married yet. Take your time.",
+          "audio": "nar-en-318358f2c8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: What time do you close? Take your time.",
+          "audio": "nar-en-f6e9a30f7a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You had better get to the bank and get some money, otherwise you will not have money to pay the helper. Take your time.",
+          "audio": "nar-en-755e1a1c04"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: How come you are up so early? Take your time.",
+          "audio": "nar-en-daa40e4848"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Which do you like better, Cantonese food or Shanghai food? Take your time.",
+          "audio": "nar-en-a3a45bad5f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Are you thirsty? Take your time.",
+          "audio": "nar-en-c697330eeb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Now the reply side.",
+          "audio": "nar-en-14d43eef62"
+        },
+        {
+          "lang": "yue",
+          "text": "我都係咁話。",
+          "audio": "fsi25c-s-db1a33eef9"
+        },
+        {
+          "lang": "en",
+          "text": "That is what I say too.",
+          "audio": "nar-en-d78a0c241e"
+        },
+        {
+          "lang": "yue",
+          "text": "咁掉咗佢啦！",
+          "audio": "fsi25c-s-13c63fa3c0"
+        },
+        {
+          "lang": "en",
+          "text": "Well then, throw it out.",
+          "audio": "nar-en-29a0c42832"
+        },
+        {
+          "lang": "yue",
+          "text": "我仲以為佢已經結咗婚添。",
+          "audio": "fsi25c-s-9d54d00ec0"
+        },
+        {
+          "lang": "en",
+          "text": "And I thought he had already gotten married.",
+          "audio": "nar-en-4e0f959a09"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Reply: That is what I say too. Take your time.",
+          "audio": "nar-en-a34190eabb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Reply: Well then, throw it out! Take your time.",
+          "audio": "nar-en-403402891e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Reply: And I thought he had already gotten married. Take your time.",
+          "audio": "nar-en-6a5faeea47"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Reply: We close at 5:30. Take your time.",
+          "audio": "nar-en-d0261003a0"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Reply: Well then, do not eat it. Take your time.",
+          "audio": "nar-en-5ef1934c50"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Reply: You are right. Tomorrow is the first. Take your time.",
+          "audio": "nar-en-f07c76a632"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play the whole late-night conversation. Mother is reading. The son comes in. Use the mistaken-belief verb, the contrast pattern, food, and advice. Then swap roles.",
+          "audio": "nar-en-b7d3c97941"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play Mother: And here I thought you had already gone to bed. Take your time.",
+          "audio": "nar-en-7421832875"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play Son: How come you still have not slept? Take your time.",
+          "audio": "nar-en-0a1d4e6c1c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play Mother: Although I am sleepy, I cannot get to sleep. Take your time.",
+          "audio": "nar-en-2136ec6938"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play Son: You had better go to bed, otherwise you will not have energy tomorrow. Take your time.",
+          "audio": "nar-en-f14f1dd69f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我雖然返工好忙，但係我每日都聽廣東話；夜晚有啲餓餓哋，就食個蘋果。",
+          "audio": "fsi25c-s-b991392cd9"
+        },
+        {
+          "lang": "en",
+          "text": "Say two true things about your week.",
+          "audio": "nar-en-ad11b72cdc"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say two true things about your week using Lesson 25 patterns. Take your time.",
+          "audio": "nar-en-07b07ac49b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

@@ -1,0 +1,545 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-25-day-05",
+  "bundleHash": "9cb67ab0",
+  "goals": {
+    "conversational": [
+      "Give friendly advice and warnings.",
+      "Explain the consequence of not following advice.",
+      "Say whether you have energy."
+    ],
+    "grammar": [
+      "Use 好 + verb phrase + 啦 for friendly advice.",
+      "Use 唔好… and 如果唔係 / 唔係 for warnings.",
+      "Use 精神 as a noun and as an adjective."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Today we learn friendly advice and warnings.",
+          "audio": "nar-en-c1690c15ee"
+        },
+        {
+          "lang": "yue",
+          "text": "好去瞓啦。",
+          "audio": "fsi25c-s-7e4ee4a195"
+        },
+        {
+          "lang": "en",
+          "text": "You had better go to bed.",
+          "audio": "nar-en-ccfcefaa03"
+        },
+        {
+          "lang": "yue",
+          "text": "唔好。",
+          "audio": "nar-yue-1139117aee"
+        },
+        {
+          "lang": "en",
+          "text": "Do not.",
+          "audio": "nar-en-afae25b28d"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Mother says:",
+          "audio": "nar-en-fe2f0bf926"
+        },
+        {
+          "lang": "yue",
+          "text": "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。",
+          "audio": "fsi25c-s-6602a80435"
+        },
+        {
+          "lang": "en",
+          "text": "You had better go to bed. Otherwise you will not have enough energy tomorrow.",
+          "audio": "nar-en-dd7c6c78ee"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Build it backward from the end.",
+          "audio": "nar-en-a147336316"
+        },
+        {
+          "lang": "yue",
+          "text": "唔夠精神㗎喇。",
+          "audio": "nar-yue-75decc3c46"
+        },
+        {
+          "lang": "yue",
+          "text": "聽日你就唔夠精神㗎喇。",
+          "audio": "nar-yue-ed7e959855"
+        },
+        {
+          "lang": "yue",
+          "text": "如果唔係，聽日你就唔夠精神㗎喇。",
+          "audio": "nar-yue-b7562a8604"
+        },
+        {
+          "lang": "yue",
+          "text": "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。",
+          "audio": "fsi25c-s-6602a80435"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "This pattern is helpful advice, not a threat. The raised particle is more urgent.",
+          "audio": "nar-en-e9c0531527"
+        },
+        {
+          "lang": "yue",
+          "text": "唔好飲咁多咖啡啦。",
+          "audio": "fsi25c-s-6c0ea98ffb"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You had better go to bed. Take your time.",
+          "audio": "nar-en-0683e3d061"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do not drink so much coffee. Take your time.",
+          "audio": "nar-en-1021b4281c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The phrase for otherwise is:",
+          "audio": "nar-en-4896dc8c49"
+        },
+        {
+          "lang": "yue",
+          "text": "如果唔係。",
+          "audio": "nar-yue-22a0fe68a1"
+        },
+        {
+          "lang": "yue",
+          "text": "唔係。",
+          "audio": "nar-yue-4b53b2a6e5"
+        },
+        {
+          "lang": "en",
+          "text": "Listen to the warning.",
+          "audio": "nar-en-a18668440a"
+        },
+        {
+          "lang": "yue",
+          "text": "你快啲去瞓啦，唔係聽日就唔夠精神㗎喇。",
+          "audio": "fsi25c-s-e5d18db5b7"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Hurry up and go to bed, otherwise you will not have enough energy tomorrow. Take your time.",
+          "audio": "nar-en-a54fbdddde"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "This word means energy, or to feel well.",
+          "audio": "nar-en-37afa40e2e"
+        },
+        {
+          "lang": "yue",
+          "text": "精神。",
+          "audio": "nar-yue-d3bd87f332"
+        },
+        {
+          "lang": "yue",
+          "text": "冇精神。",
+          "audio": "nar-yue-feedbac9e8"
+        },
+        {
+          "lang": "yue",
+          "text": "唔精神。",
+          "audio": "nar-yue-ced8bc51ca"
+        },
+        {
+          "lang": "yue",
+          "text": "好精神。",
+          "audio": "nar-yue-aabadf7be5"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I have no energy today. Take your time.",
+          "audio": "nar-en-dc2af81e3f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: What time should I call you? Take your time.",
+          "audio": "nar-en-aaf68f6146"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Call me whenever you get up. Take your time.",
+          "audio": "nar-en-a0a3ba8984"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: But not too late — I do not want to be late. Take your time.",
+          "audio": "nar-en-1b807eaadf"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Another advice frame.",
+          "audio": "nar-en-9f992af5d5"
+        },
+        {
+          "lang": "yue",
+          "text": "你好去食飯啦。",
+          "audio": "fsi25c-s-0f8a1c13f1"
+        },
+        {
+          "lang": "yue",
+          "text": "你好返工啦。",
+          "audio": "nar-yue-8c0e759a53"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You had better go and eat. Take your time.",
+          "audio": "nar-en-29f1545bcf"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Change the advice into a warning.",
+          "audio": "nar-en-7c3acc9d49"
+        },
+        {
+          "lang": "yue",
+          "text": "你快啲打電話俾佢啦，如果唔係佢就出咗街㗎喇。",
+          "audio": "fsi25c-s-4d5863fd81"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Hurry up and phone him, otherwise he will have gone out. Take your time.",
+          "audio": "nar-en-09a66a1b47"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Hurry up and do it.",
+          "audio": "nar-en-aea7bd08ae"
+        },
+        {
+          "lang": "yue",
+          "text": "快啲飲咗佢啦。",
+          "audio": "fsi25c-s-6796ea9240"
+        },
+        {
+          "lang": "yue",
+          "text": "快啲買咗佢啦。",
+          "audio": "nar-yue-660feae2bf"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Hurry up and drink it. Take your time.",
+          "audio": "nar-en-1996854daa"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Back to the conversation.",
+          "audio": "nar-en-314699a8d2"
+        },
+        {
+          "lang": "yue",
+          "text": "我好攰呀——我去瞓喇。",
+          "audio": "fsi25c-s-55c9845a45"
+        },
+        {
+          "lang": "en",
+          "text": "I am tired. I am going to bed.",
+          "audio": "nar-en-e0f5085b93"
+        },
+        {
+          "lang": "yue",
+          "text": "係咯。",
+          "audio": "nar-yue-0b50dd4470"
+        },
+        {
+          "lang": "en",
+          "text": "That is right. This particle is sympathetic.",
+          "audio": "nar-en-8564459234"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I am tired — I am going to bed. Take your time.",
+          "audio": "nar-en-d6f0764279"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: you had better get to the bank and get some money, otherwise you will not have money to pay the helper.",
+          "audio": "nar-en-ac45d91e70"
+        },
+        {
+          "lang": "yue",
+          "text": "你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。",
+          "audio": "fsi25c-s-25b6c71c6d"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You had better get to the bank and get some money, otherwise you will not have money to pay the helper. Take your time.",
+          "audio": "nar-en-755e1a1c04"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play. A tells B to go to bed. B says he is tired and is going. Then swap.",
+          "audio": "nar-en-4f40f032f2"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play A: tell B to go to bed, otherwise he will not have energy tomorrow. Use the frame on the card. Take your time.",
+          "audio": "nar-en-0a5c2ca5a2"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play B: say you are tired and are going to bed. Use the frame on the card. Take your time.",
+          "audio": "nar-en-fa2c03f69f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我今晚要早啲瞓，如果唔係聽日就冇精神。",
+          "audio": "fsi25c-s-e33df320f8"
+        },
+        {
+          "lang": "en",
+          "text": "Give yourself one piece of advice.",
+          "audio": "nar-en-3ecb7d11be"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Give yourself one piece of advice with the advice pattern and otherwise. Take your time.",
+          "audio": "nar-en-ad7ea0f773"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-25-day-02",
+  "bundleHash": "c223ad26",
+  "goals": {
+    "conversational": [
+      "Say what you thought before learning otherwise.",
+      "React with 仲以為…添.",
+      "Answer a 'not yet' statement naturally."
+    ],
+    "grammar": [
+      "Use 以為 for a mistaken belief or uncertain impression.",
+      "Use 仲以為…添, where 添 marks the surprise, not 'also'."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Today we learn a verb for a belief that turns out wrong.",
+          "audio": "nar-en-8426f7ac78"
+        },
+        {
+          "lang": "yue",
+          "text": "以為。",
+          "audio": "nar-yue-7169b6af83"
+        },
+        {
+          "lang": "en",
+          "text": "It means thought or believed, often wrongly.",
+          "audio": "nar-en-cbe422e472"
+        },
+        {
+          "lang": "yue",
+          "text": "我仲以為你瞓咗添。",
+          "audio": "fsi25c-s-1c61731a15"
+        },
+        {
+          "lang": "en",
+          "text": "And here I thought you had already gone to bed. The final word marks the surprise. It does not mean also.",
+          "audio": "nar-en-add2d7e9cb"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Mother:",
+          "audio": "nar-en-bc3e43e34c"
+        },
+        {
+          "lang": "yue",
+          "text": "我仲以為你瞓咗添。",
+          "audio": "fsi25c-s-1c61731a15"
+        },
+        {
+          "lang": "en",
+          "text": "Son:",
+          "audio": "nar-en-650ff7045c"
+        },
+        {
+          "lang": "yue",
+          "text": "點解仲未瞓呀？",
+          "audio": "fsi25c-s-18c31231ed"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Build it backward from the end.",
+          "audio": "nar-en-a147336316"
+        },
+        {
+          "lang": "yue",
+          "text": "瞓咗添。",
+          "audio": "nar-yue-e25162df65"
+        },
+        {
+          "lang": "yue",
+          "text": "以為你瞓咗添。",
+          "audio": "nar-yue-90e1fda3c2"
+        },
+        {
+          "lang": "yue",
+          "text": "我仲以為你瞓咗添。",
+          "audio": "fsi25c-s-1c61731a15"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: And here I thought you had already gone to bed. Take your time.",
+          "audio": "nar-en-7c24e01c99"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "It can also mark a softer impression.",
+          "audio": "nar-en-c88cd50407"
+        },
+        {
+          "lang": "yue",
+          "text": "我以為佢禮拜六唔返工。",
+          "audio": "fsi25c-s-eb35b1acc0"
+        },
+        {
+          "lang": "en",
+          "text": "I thought he did not work on Saturdays.",
+          "audio": "nar-en-5b22f20764"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I thought he did not work on Saturdays. Take your time.",
+          "audio": "nar-en-d5642dd54a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The other person says something has not happened. Answer: and I thought it already had.",
+          "audio": "nar-en-7b0e25f724"
+        },
+        {
+          "lang": "yue",
+          "text": "仲以為…添。",
+          "audio": "nar-yue-bfc335ac1c"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the statement and answer with the pattern and here I thought. Statement: I have not woken her up yet. Take your time.",
+          "audio": "nar-en-0a1b52b42a"
+        },
+        {
+          "lang": "yue",
+          "text": "我未叫醒佢喎。",
+          "audio": "nar-yue-cb8d30ea7d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "我未叫醒佢喎。",
+        "jyutping": "ngo5 mei6 giu3 sing2 keoi5 wo3.",
+        "english": "I have not woken her up yet."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the statement and answer with the pattern and here I thought. Statement: She has not slept yet. Take your time.",
+          "audio": "nar-en-289ec3b6bb"
+        },
+        {
+          "lang": "yue",
+          "text": "佢未瞓喎。",
+          "audio": "nar-yue-8ef316f63b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢未瞓喎。",
+        "jyutping": "keoi5 mei6 fan3 wo3.",
+        "english": "She has not slept yet."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the statement and answer with the pattern and here I thought. Statement: This place is not open at nine. Take your time.",
+          "audio": "nar-en-3b0d01235d"
+        },
+        {
+          "lang": "yue",
+          "text": "呢度九點未開門喎。",
+          "audio": "nar-yue-d2e36f86b7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "呢度九點未開門喎。",
+        "jyutping": "ni1 dou6 gau2 dim2 mei6 hoi1 mun4 wo3.",
+        "english": "This place is not open at nine."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the statement and answer with the pattern and here I thought. Statement: The office is not closed at ten. Take your time.",
+          "audio": "nar-en-48a6cc48a7"
+        },
+        {
+          "lang": "yue",
+          "text": "公司十點未閂門㗎。",
+          "audio": "nar-yue-e16c2bb2bf"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "公司十點未閂門㗎。",
+        "jyutping": "gung1 si1 sap6 dim2 mei6 saan1 mun4 gaa3.",
+        "english": "The office is not closed at ten."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the statement and answer with the pattern and here I thought. Statement: Your car is not fixed yet. Take your time.",
+          "audio": "nar-en-a736840305"
+        },
+        {
+          "lang": "yue",
+          "text": "你架車未整好喎。",
+          "audio": "nar-yue-d53e89570a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你架車未整好喎。",
+        "jyutping": "nei5 gaa3 ce1 mei6 zing2 hou2 wo3.",
+        "english": "Your car is not fixed yet."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the statement and answer with the pattern and here I thought. Statement: I have not wiped the windowsill clean. Take your time.",
+          "audio": "nar-en-d5c5192dbb"
+        },
+        {
+          "lang": "yue",
+          "text": "我未抹乾淨個窗台喎。",
+          "audio": "nar-yue-ff8abc9cb2"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "我未抹乾淨個窗台喎。",
+        "jyutping": "ngo5 mei6 maat3 gon1 zeng6 go3 coeng1 toi4 wo3.",
+        "english": "I have not wiped the windowsill clean."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "A natural reply starts with a short reaction, then the thought.",
+          "audio": "nar-en-a2036600bc"
+        },
+        {
+          "lang": "yue",
+          "text": "係呀？我仲以為你瞓咗添。",
+          "audio": "fsi25c-s-baa2308746"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the question and answer aloud in Cantonese. Question: I have not slept yet. Answer in Cantonese. Take your time.",
+          "audio": "nar-en-4b43259eae"
+        },
+        {
+          "lang": "yue",
+          "text": "我仲未瞓呀。",
+          "audio": "nar-yue-ef0f24ad72"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "我仲未瞓呀。",
+        "jyutping": "ngo5 zung6 mei6 fan3 aa3.",
+        "english": "I have not slept yet."
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: and I thought he had already gotten married.",
+          "audio": "nar-en-89f009d45e"
+        },
+        {
+          "lang": "yue",
+          "text": "我仲以為佢已經結咗婚添。",
+          "audio": "fsi25c-s-9d54d00ec0"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: And I thought he had already gotten married. Take your time.",
+          "audio": "nar-en-914cbc39b1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play the opening. Mother thinks the son has gone to bed. The son explains he cannot sleep. Then swap.",
+          "audio": "nar-en-e18bc3e7d1"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play Mother: And here I thought you had already gone to bed. Take your time.",
+          "audio": "nar-en-7421832875"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play Son: How come you still have not slept? Take your time.",
+          "audio": "nar-en-0a1d4e6c1c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我以為今日會落雨，原來冇。",
+          "audio": "fsi25c-s-4557c47aee"
+        },
+        {
+          "lang": "en",
+          "text": "Say one thing you thought wrongly today.",
+          "audio": "nar-en-0c78de1ef3"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say one thing you thought wrongly today using the verb for a mistaken belief. Take your time.",
+          "audio": "nar-en-dec9926c2e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

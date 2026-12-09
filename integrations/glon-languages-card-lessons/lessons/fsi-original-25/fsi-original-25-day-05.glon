@@ -1,42 +1,60 @@
-lesson-title: "Indefinite question words"
-lesson-objective: "Use question words with 都, repeated question words with 就, and negative verbs with non-interrogative question words."
+lesson-title: "You had better go to bed"
+lesson-objective: "Give friendly advice and warnings with 好…啦, 唔好… and 如果唔係, and use 精神 for energy."
 cards: reduce [
-  explain "FSI source objective (Lesson 25, printed pages 226–227): three indefinite question-word patterns. Listen to each pattern and identify whether it expresses permission, a matching choice, or a negative indefinite."
-  introduce "幾時都得。" "Any time is fine." "" ""
-  listen "幾時都得。" "Any time is fine." ""
-  recall "Any time is fine." "幾時都得。" "Any time is fine." ""
-  explain "Pattern 1: question word + 都 + predicate. 幾時都得 means any time is acceptable; 邊度都得 means anywhere is fine."
-  introduce "邊度都得。" "Anywhere is fine." "" ""
-  listen "邊度都得。" "Anywhere is fine." ""
-  recall "Anywhere is fine." "邊度都得。" "Anywhere is fine." ""
-  introduce "咩都得。" "Anything is fine." "" ""
-  listen "咩都得。" "Anything is fine." ""
-  recall "Anything is fine." "咩都得。" "Anything is fine." ""
-  introduce "你鍾意咩嘢，就買咩嘢啦。" "Buy whatever you like." "" ""
-  listen "你鍾意咩嘢，就買咩嘢啦。" "Buy whatever you like." ""
-  recall "Buy whatever you like." "你鍾意咩嘢，就買咩嘢啦。" "Buy whatever you like." ""
-  explain "Pattern 2: the same question word appears in two clauses linked by 就. The first clause gives the choice; the second gives the matching action."
-  introduce "你幾點起身，就幾點叫我啦。" "Call me at whatever time you get up." "" ""
-  listen "你幾點起身，就幾點叫我啦。" "Call me at whatever time you get up." ""
-  recall "Call me at whatever time you get up." "你幾點起身，就幾點叫我啦。" "Call me at whatever time you get up." ""
-  introduce "你想去邊度，就去邊度啦。" "Go wherever you want." "" ""
-  listen "你想去邊度，就去邊度啦。" "Go wherever you want." ""
-  recall "Go wherever you want." "你想去邊度，就去邊度啦。" "Go wherever you want." ""
-  explain "Pattern 3: a negative verb followed by a question word that is not asking a question. 我冇去邊度 means I did not go anywhere."
-  introduce "我冇去邊度。" "I didn't go anywhere." "" ""
-  listen "我冇去邊度。" "I didn't go anywhere." ""
-  recall "I didn't go anywhere." "我冇去邊度。" "I didn't go anywhere." ""
-  introduce "我冇買咩嘢。" "I didn't buy anything." "" ""
-  listen "我冇買咩嘢。" "I didn't buy anything." ""
-  recall "I didn't buy anything." "我冇買咩嘢。" "I didn't buy anything." ""
-  explain "In pattern 3 the question word loses its question force. Compare 你去邊度呀? Where did you go? with 我冇去邊度. I didn't go anywhere."
-  introduce "你幾時嚟，我哋就幾時食飯。" "We'll eat whenever you come." "" ""
-  listen "你幾時嚟，我哋就幾時食飯。" "We'll eat whenever you come." ""
-  recall "We'll eat whenever you come." "你幾時嚟，我哋就幾時食飯。" "We'll eat whenever you come." ""
-  explain "Patterns 1 and 2 are source-based teaching points. The specific examples 邊度都得, 咩都得 and 我冇買咩嘢 are newly authored supplementary drills."
-  explain "Oral task: give your partner permission to choose the time, place and food, using 幾時/邊度/咩 + 都."
-  explain "Oral task: make three matching arrangements with 你…就…, then answer three negative questions with 我冇…."
-  explain "Oral task: use 我冇去邊度 and 我冇買咩嘢 in a short account of a quiet day."
-  listen "你鍾意咩嘢，就買咩嘢啦。" "Buy whatever you like." ""
-  recall "Buy whatever you like." "你鍾意咩嘢，就買咩嘢啦。" "Buy whatever you like." ""
+  explain "Today: advice. 好 + verb + 啦 = you had better…, a friendly suggestion. 唔好 + verb = do not…."
+  narrate [ "en:Today we learn friendly advice and warnings." "yue:好去瞓啦。" "en:You had better go to bed." "yue:唔好。" "en:Do not." ]
+  explain "Mother: 好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。 (hou2 heoi3 fan3 laa1 — jyu4 gwo2 m4 hai6, ting1 jat6 nei5 zau6 m4 gau3 zing1 san2 gaa3 laa3.) = You had better go to bed — otherwise you will not have enough energy tomorrow."
+  narrate [ "en:Mother says:" "yue:好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。" "en:You had better go to bed. Otherwise you will not have enough energy tomorrow." ]
+  build [ "好" "去瞓" "啦" "如果唔係" "聽日" "唔夠精神" ] "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。" "You had better go to bed — otherwise you will not have enough energy tomorrow." "fsi25c-s-6602a80435"
+  narrate [ "en:Build it backward from the end." "yue:唔夠精神㗎喇。" "yue:聽日你就唔夠精神㗎喇。" "yue:如果唔係，聽日你就唔夠精神㗎喇。" "yue:好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。" ]
+  explain "Note 5. 好 V 啦 is helpful advice, not a threat. The raised 啦 is more urgent. 唔好 V is the opposite: 唔好飲咁多咖啡啦。 (m4 hou2 jam2 gam3 do1 gaa3 fe1 laa1.) = Do not drink so much coffee."
+  narrate [ "en:This pattern is helpful advice, not a threat. The raised particle is more urgent." "yue:唔好飲咁多咖啡啦。" ]
+  recall "Say: You had better go to bed. Take your time." "好去瞓啦。" "You had better go to bed." "fsi25c-s-7e4ee4a195"
+  narrate [ "en:Say: You had better go to bed. Take your time." "en:Now answer. Take your time." ]
+  recall "Say: Do not drink so much coffee. Take your time." "唔好飲咁多咖啡啦。" "Do not drink so much coffee." "fsi25c-s-6c0ea98ffb"
+  narrate [ "en:Say: Do not drink so much coffee. Take your time." "en:Now answer. Take your time." ]
+  explain "Note 7. 如果唔係 or 唔係 = otherwise. 你快啲去瞓啦，唔係聽日就唔夠精神㗎喇。 (nei5 faai3 di1 heoi3 fan3 laa1, m4 hai6 ting1 jat6 zau6 m4 gau3 zing1 san2 gaa3 laa3.)"
+  narrate [ "en:The phrase for otherwise is:" "yue:如果唔係。" "yue:唔係。" "en:Listen to the warning." "yue:你快啲去瞓啦，唔係聽日就唔夠精神㗎喇。" ]
+  recall "Say: Hurry up and go to bed, otherwise you will not have enough energy tomorrow. Take your time." "你快啲去瞓啦，唔係聽日就唔夠精神㗎喇。" "Hurry up and go to bed, otherwise you will not have enough energy tomorrow." "fsi25c-s-e5d18db5b7"
+  narrate [ "en:Say: Hurry up and go to bed, otherwise you will not have enough energy tomorrow. Take your time." "en:Now answer. Take your time." ]
+  explain "Note 6. 精神 (zing1 san2) = energy, or to feel well. 冇精神 = no energy. 唔精神 = unwell. 好精神 = full of energy."
+  narrate [ "en:This word means energy, or to feel well." "yue:精神。" "yue:冇精神。" "yue:唔精神。" "yue:好精神。" ]
+  recall "Say: I have no energy today. Take your time." "我今日冇精神。" "I have no energy today." "fsi25c-s-805caea469"
+  narrate [ "en:Say: I have no energy today. Take your time." "en:Now answer. Take your time." ]
+  recall "Ask: What time should I call you? Take your time." "咁幾點叫你呀？" "What time should I call you?" "fsi25c-s-9924c05b4d"
+  narrate [ "en:Ask: What time should I call you? Take your time." "en:Now answer. Take your time." ]
+  recall "Say: Call me whenever you get up. Take your time." "你幾點起身，就幾點叫我啦。" "Call me whenever you get up." "你幾點起身，就幾點叫我啦。"
+  narrate [ "en:Say: Call me whenever you get up. Take your time." "en:Now answer. Take your time." ]
+  recall "Say: But not too late — I do not want to be late. Take your time." "但係唔好太晏——我唔想遲到。" "But not too late — I do not want to be late." "fsi25c-s-d602905167"
+  narrate [ "en:Say: But not too late — I do not want to be late. Take your time." "en:Now answer. Take your time." ]
+  explain "FSI Drill 3. 你好…啦 = you had better… 你好去食飯啦。 (nei5 hou2 heoi3 sik6 faan6 laa1.) 你好返工啦。 (nei5 hou2 faan1 gung1 laa1.)"
+  narrate [ "en:Another advice frame." "yue:你好去食飯啦。" "yue:你好返工啦。" ]
+  recall "Say: You had better go and eat. Take your time." "你好去食飯啦。" "You had better go and eat." "fsi25c-s-0f8a1c13f1"
+  narrate [ "en:Say: You had better go and eat. Take your time." "en:Now answer. Take your time." ]
+  explain "FSI Drill 4. Change advice into a warning. 你快啲打電話俾佢啦，如果唔係佢就出咗街㗎喇。 (nei5 faai3 di1 daa2 din6 waa2 bei2 keoi5 laa1, jyu4 gwo2 m4 hai6 keoi5 zau6 ceot1 zo2 gaai1 gaa3 laa3.)"
+  narrate [ "en:Change the advice into a warning." "yue:你快啲打電話俾佢啦，如果唔係佢就出咗街㗎喇。" ]
+  recall "Say: Hurry up and phone him, otherwise he will have gone out. Take your time." "你快啲打電話俾佢啦，如果唔係佢就出咗街㗎喇。" "Hurry up and phone him, otherwise he will have gone out." "fsi25c-s-4d5863fd81"
+  narrate [ "en:Say: Hurry up and phone him, otherwise he will have gone out. Take your time." "en:Now answer. Take your time." ]
+  explain "FSI Drill 11. 快啲 V 咗佢啦 = hurry up and V it. 快啲飲咗佢啦。 (faai3 di1 jam2 zo2 keoi5 laa1.) 快啲買咗佢啦。 (faai3 di1 maai5 zo2 keoi5 laa1.)"
+  narrate [ "en:Hurry up and do it." "yue:快啲飲咗佢啦。" "yue:快啲買咗佢啦。" ]
+  recall "Say: Hurry up and drink it. Take your time." "快啲飲咗佢啦。" "Hurry up and drink it." "fsi25c-s-6796ea9240"
+  narrate [ "en:Say: Hurry up and drink it. Take your time." "en:Now answer. Take your time." ]
+  explain "Back to the conversation. 我好攰呀——我去瞓喇。 (ngo5 hou2 gui6 aa3 — ngo5 heoi3 fan3 laa3.) = I am tired — I am going to bed. 係咯。 (hai6 lo3.) = That is right. 咯 here is a sympathetic particle, not the obvious-option 囉."
+  narrate [ "en:Back to the conversation." "yue:我好攰呀——我去瞓喇。" "en:I am tired. I am going to bed." "yue:係咯。" "en:That is right. This particle is sympathetic." ]
+  recall "Say: I am tired — I am going to bed. Take your time." "我好攰呀——我去瞓喇。" "I am tired — I am going to bed." "fsi25c-s-55c9845a45"
+  narrate [ "en:Say: I am tired — I am going to bed. Take your time." "en:Now answer. Take your time." ]
+  explain "Say It in Cantonese: You had better get to the bank and get some money, otherwise you will not have money to pay the helper. Model: 你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。 (nei5 faai3 di1 heoi3 ngan4 hong4 lo2 cin2 laa1, jyu4 gwo2 m4 hai6 zau6 mou5 cin2 bei2 gaa1 jung4 gaa3 laa3.)"
+  narrate [ "en:Say: you had better get to the bank and get some money, otherwise you will not have money to pay the helper." "yue:你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。" ]
+  recall "Say: You had better get to the bank and get some money, otherwise you will not have money to pay the helper. Take your time." "你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。" "You had better get to the bank and get some money, otherwise you will not have money to pay the helper." "fsi25c-s-25b6c71c6d"
+  narrate [ "en:Say: You had better get to the bank and get some money, otherwise you will not have money to pay the helper. Take your time." "en:Now answer. Take your time." ]
+  explain "Role-play. A tells B to go to bed; B says he is tired and is going. Then swap."
+  narrate [ "en:Role-play. A tells B to go to bed. B says he is tired and is going. Then swap." ]
+  recall "Role-play A: tell B to go to bed, otherwise he will not have energy tomorrow. Use 好…啦 and 如果唔係. Take your time." "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。" "You had better go to bed — otherwise you will not have enough energy tomorrow." "fsi25c-s-6602a80435"
+  narrate [ "en:Role-play A: tell B to go to bed, otherwise he will not have energy tomorrow. Use the frame on the card. Take your time." "en:Now answer. Take your time." ]
+  recall "Role-play B: say you are tired and are going to bed. Use the frame 我好攰呀——我去…喇。 Take your time." "我好攰呀——我去瞓喇。" "I am tired — I am going to bed." "fsi25c-s-55c9845a45"
+  narrate [ "en:Role-play B: say you are tired and are going to bed. Use the frame on the card. Take your time." "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 我今晚要早啲瞓，如果唔係聽日就冇精神。 (ngo5 gam1 maan5 jiu3 zou2 di1 fan3, jyu4 gwo2 m4 hai6 ting1 jat6 zau6 mou5 zing1 san2.) Say one piece of advice for yourself."
+  narrate [ "en:Personal response. Model:" "yue:我今晚要早啲瞓，如果唔係聽日就冇精神。" "en:Give yourself one piece of advice." ]
+  recall "Give yourself one piece of advice with 好…啦 and 如果唔係. Take your time." "我今晚要早啲瞓，如果唔係聽日就冇精神。" "I need to go to bed early tonight, otherwise I will have no energy tomorrow." "fsi25c-s-e33df320f8"
+  narrate [ "en:Give yourself one piece of advice with the advice pattern and otherwise. Take your time." "en:Now answer. Take your time." ]
 ]

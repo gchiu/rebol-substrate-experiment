@@ -1,0 +1,383 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-25-day-07",
+  "bundleHash": "1993b30a",
+  "goals": {
+    "conversational": [
+      "Say that anything, anywhere or any time is fine.",
+      "Let someone choose whatever they like.",
+      "Say you did not go anywhere or do anything."
+    ],
+    "grammar": [
+      "Use question word + 都 + predicate.",
+      "Use the same question word in both clauses with 就.",
+      "Use a question word after a negative verb as a non-question."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "After a negative verb, the question word means not anything or not anywhere.",
+          "audio": "nar-en-1d6b279c26"
+        },
+        {
+          "lang": "yue",
+          "text": "我邊度都冇去。",
+          "audio": "fsi25c-s-676344587f"
+        },
+        {
+          "lang": "yue",
+          "text": "我乜嘢都冇做。",
+          "audio": "fsi25c-s-697d32f34d"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I did not go anywhere. Take your time.",
+          "audio": "nar-en-487c66ad92"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I did not do anything. Take your time.",
+          "audio": "nar-en-8f8b4e3d7d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the question and answer aloud in Cantonese. Question: Where did you go? Answer in Cantonese. Take your time.",
+          "audio": "nar-en-1c10c9f8fc"
+        },
+        {
+          "lang": "yue",
+          "text": "你去咗邊度呀？",
+          "audio": "nar-yue-0261739e39"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你去咗邊度呀？",
+        "jyutping": "nei5 heoi3 zo2 bin1 dou6 aa3?",
+        "english": "Where did you go?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the question and answer aloud in Cantonese. Question: Do you know them? Answer in Cantonese. Take your time.",
+          "audio": "nar-en-5b90dcff10"
+        },
+        {
+          "lang": "yue",
+          "text": "你識唔識佢哋呀？",
+          "audio": "nar-yue-335a65d4ae"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你識唔識佢哋呀？",
+        "jyutping": "nei5 sik1 m4 sik1 keoi5 dei6 aa3?",
+        "english": "Do you know them?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the question and answer aloud in Cantonese. Question: Which one do you want to buy? Answer in Cantonese. Take your time.",
+          "audio": "nar-en-eb8ff20518"
+        },
+        {
+          "lang": "yue",
+          "text": "你想買邊件呀？",
+          "audio": "nar-yue-dae92034cf"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你想買邊件呀？",
+        "jyutping": "nei5 soeng2 maai5 bin1 gin6 aa3?",
+        "english": "Which one do you want to buy?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I do not know anybody. Take your time.",
+          "audio": "nar-en-1a0e521d73"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I am not buying any of them. Take your time.",
+          "audio": "nar-en-2ab8061295"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Do as much as you can.",
+          "audio": "nar-en-22fee87cad"
+        },
+        {
+          "lang": "yue",
+          "text": "我驚做唔晒喎。",
+          "audio": "nar-yue-beb552025a"
+        },
+        {
+          "lang": "yue",
+          "text": "做得到幾多，就做幾多啦。",
+          "audio": "fsi25c-s-44fa719a6e"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the statement and answer with: do as much as you can. Statement: I am afraid I will not get it all done. Take your time.",
+          "audio": "nar-en-a6e9b61e3c"
+        },
+        {
+          "lang": "yue",
+          "text": "我驚做唔晒喎。",
+          "audio": "nar-yue-beb552025a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "我驚做唔晒喎。",
+        "jyutping": "ngo5 geng1 zou6 m4 saai3 wo3.",
+        "english": "I am afraid I will not get it all done."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the question and answer aloud in Cantonese. Question: When do you eat? Repeat the question word in both clauses. Take your time.",
+          "audio": "nar-en-dae2c2aa9d"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾時食飯呀？",
+          "audio": "nar-yue-324ce1b43e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你幾時食飯呀？",
+        "jyutping": "nei5 gei2 si4 sik6 faan6 aa3?",
+        "english": "When do you eat?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the question and answer aloud in Cantonese. Question: When are you going? Repeat the question word in both clauses. Take your time.",
+          "audio": "nar-en-bede29bc4d"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾時去呀？",
+          "audio": "nar-yue-ffa9879e4a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你幾時去呀？",
+        "jyutping": "nei5 gei2 si4 heoi3 aa3?",
+        "english": "When are you going?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The same word can ask how much or mean any amount. Listen for the intonation.",
+          "audio": "nar-en-ba4dcf0285"
+        },
+        {
+          "lang": "yue",
+          "text": "幾多？",
+          "audio": "nar-yue-d20f168642"
+        },
+        {
+          "lang": "yue",
+          "text": "幾多都得。",
+          "audio": "fsi25c-s-d4119dfc35"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: would you wake me up tomorrow whatever time you get up?",
+          "audio": "nar-en-081e917fc1"
+        },
+        {
+          "lang": "yue",
+          "text": "你聽日幾點起身，就幾點叫醒我啦。",
+          "audio": "fsi25c-s-fe6be89f55"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Would you wake me up tomorrow whatever time you get up? Take your time.",
+          "audio": "nar-en-a36a66b14a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: What time would you like to have dinner? Take your time.",
+          "audio": "nar-en-4ba3defc91"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我周末冇乜計劃，邊度都得，幾時都得。",
+          "audio": "fsi25c-s-13c26f4bf8"
+        },
+        {
+          "lang": "en",
+          "text": "Say what you are free to do.",
+          "audio": "nar-en-af5ea7e36c"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say what you are free to do, using a question word with the word for all. Take your time.",
+          "audio": "nar-en-5dd9cf6b46"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

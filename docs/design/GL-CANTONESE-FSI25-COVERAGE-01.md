@@ -59,6 +59,18 @@ explanation: `餓餓哋 ngo6 ngo2 dei2`, `凍凍哋 dung3 dung2 dei2`,
 `辣辣哋 laat6 laat2 dei2`, `重重哋 cung5 cung2 dei2`. The 咁 contrast must be
 taught where 咁 appears: **gam2** for manner/such/then, **gam3** for degree.
 
+### Vocabulary (pp. 219–237, checklist p. 237)
+
+The lesson introduces its vocabulary inside the Basic Conversation and drills,
+with contextual Jyutping and a short gloss. The conversion does not add a
+separate vocabulary-only card set: Mango graduates already know most everyday
+items, and the guideline forbids reteaching established vocabulary without a
+need. Low-frequency or structurally important items are glossed before use:
+`以為`, `添`, `眼瞓`, `瞓唔著`, `肚餓`, `有啲`, `雪櫃`, `爛`, `爽`, `甜`, `過頭`,
+`精神`, `如果唔係`, `幾時`, `邊度`, `邊個`, `幾多`, `做唔晒`. The full checklist is
+covered by these contextual presentations and the production cards that use
+them.
+
 ### III. Drills (pp. 228–235)
 
 | Drill | Type | Source content | Session |
@@ -85,7 +97,7 @@ lesson with the source form noted where it matters (`唔畢得業` →
 ### IV. Conversations for Listening (p. 236)
 
 The printed text supplies only the unfamiliar terms, not a transcript:
-`四川`, `點解咁問`, `冇特別`, `次次`, `酸辣湯`, `糖醋魚`. Session 6 uses a
+`四川`, `點解咁問`, `冇特別`, `次次`, `酸辣湯`, `糖醋魚`. Session 8 uses a
 short reconstructed late-night/restaurant exchange built from this vocabulary
 and from Lesson 25 language, marked as a listening reconstruction. The source
 listening objective (understand a short colloquial conversation) is preserved.
@@ -97,46 +109,59 @@ practise Lesson 25 patterns and does not omit the section:
 
 | Prompts | Content | Session |
 |---|---|---|
-| A1–A3 | weather, rotten orange, unmarried brother | 6 |
-| A4–A6 | closing time, bitter/salty soup, bank warning | 4, 6 |
-| A7–A9 | early riser, food preference, thirsty | 6 |
-| A10–A11 | wake me whenever, dinner time | 5, 6 |
-| B1–B3 | agreement, throw it out, thought he was married | 2, 6 |
-| B4–B15 | closing time, advice, identity, preference, parking, clothes | 6 (selected) |
+| A1, A3 | weather, unmarried brother | 8 |
+| A2 | rotten orange | 4 |
+| A4 | closing time | 8 |
+| A5 | bitter/salty soup | 4 |
+| A6 | bank warning | 5, 8 |
+| A7–A9 | early riser, food preference, thirsty | 8 |
+| A10–A11 | wake me whenever, dinner time | 7 |
+| B1–B3 | agreement, throw it out, thought he was married | 2 (B3), 8 |
+| B4–B6 | closing time, advice, first of the month | 8 |
 
-## Proposed Glon sessions
+## Completed Glon sessions
 
-| Session | Lesson id | Source coverage | Main pattern | Cards (target) |
+The chapter is delivered as **eight sessions, 190 cards**. Eight is the
+teaching count, not an imposed limit: the adjective block (Note 3 + Drills 1,
+2, 13) and the question-word block (Note 8 + Drills 5–9) are split so each
+session remains within 10–15 minutes of learner time.
+
+| Session | Lesson id | Source coverage | Main pattern | Cards |
 |---|---|---|---|---|
-| 1 | fsi-original-25-day-01 | BC line 3; Note 2; Drill 12; Say It B8 | 雖然…但係…, 仲係, 有時, subject omission | 28 |
+| 1 | fsi-original-25-day-01 | BC line 3; Note 2; Drill 12; role-play | 雖然…但係…, 仲係, 有時, subject omission | 28 |
 | 2 | fsi-original-25-day-02 | BC lines 1–2; Note 1; Drill 10; Say It B3 | 以為, 仲以為…添, natural short replies | 22 |
-| 3 | fsi-original-25-day-03 | BC lines 4–13; Note 3; Drills 1, 2, 13; Say It A2, A5 | adjective + 哋, 過頭, 又…又…, food vocabulary | 27 |
-| 4 | fsi-original-25-day-04 | BC lines 14–20; Notes 4–7; Drills 3, 4, 11; Say It A6 | 好…啦, 唔好, 如果唔係, 精神, 咯 lo3 | 27 |
-| 5 | fsi-original-25-day-05 | Note 8; Drills 5–9; Say It A10 | QW + 都; QW…就 QW…; negative verb + QW | 30 |
-| 6 | fsi-original-25-day-06 | BC recapitulation; Listening IV; Say It A/B; role-play | consolidation, listening, free response | 28 |
+| 3 | fsi-original-25-day-03 | BC lines 4–9; Note 3; Drill 2 | 有啲, adjective + 哋, tone change, food | 20 |
+| 4 | fsi-original-25-day-04 | BC lines 10–13; Drills 1 and 13; Say It A2, A5 | Adj + 過頭, 又…又…, food quality | 20 |
+| 5 | fsi-original-25-day-05 | BC lines 14–20; Notes 4–7; Drills 3, 4, 11; Say It A6 | 好…啦, 唔好, 如果唔係, 精神, 咯 lo3 | 28 |
+| 6 | fsi-original-25-day-06 | Note 8 patterns 1–2; Drills 5, 6, 8 | QW + 都; QW…就 QW… | 25 |
+| 7 | fsi-original-25-day-07 | Note 8 pattern 3; Drills 7, 9; Say It A10–A11 | negative verb + QW; V得幾多就幾多 | 18 |
+| 8 | fsi-original-25-day-08 | BC recapitulation (all 20 lines); Listening IV; Say It A/B; role-play | consolidation, listening, free response | 29 |
 
-Total target: 162 cards, six sessions. This is six sessions because the
-chapter divides naturally into six teaching units, not because six was
-predetermined; the map shows every note, drill and BC line has a home. If a
-session exceeds 15 minutes in measured study time, it is split rather than
-compressed.
+Total: **8 sessions, 190 cards**.
 
-**Accessible teaching requirement.** Every production card in these sessions
-must follow `GL-CANTONESE-ACCESSIBLE-TEACHING-01`: show the complete task and
-every source statement in the learner’s home language, narrate the same
-instructions, keep the Cantonese answer and Jyutping hidden until reveal, and
-use the existing prompt, narration and cue mechanisms. Session 1 (sentence
-joining) is the first converted demonstration.
+Every numbered drill appears: 1 and 13 (Session 4); 2 (Session 3); 3, 4, 11
+(Session 5); 5, 6, 8 (Session 6); 7, 9 (Session 7); 10 (Session 2); 12
+(Session 1). Every note appears: 1 (Session 2); 2 (Session 1); 3 (Session 3);
+4–7 (Session 5); 8 (Sessions 6–7). The Basic Conversation is introduced in
+Sessions 1–5 and heard in full in Session 8. The listening passage and Say It
+in Cantonese are in Session 8, with selected Say It prompts in Sessions 1–5
+and 7.
+
+**Accessible teaching requirement.** Every production card follows
+`GL-CANTONESE-ACCESSIBLE-TEACHING-01`: the complete task and every source
+statement are visible in the learner’s home language, the same instructions
+are narrated, the Cantonese answer and Jyutping stay hidden until reveal, and
+the existing prompt, narration and cue mechanisms are used. Session 1 is the
+corrected sentence-joining reference.
 
 ## Progress and identity
 
-- The six lesson identifiers are preserved, so unit membership and completion
-  flags remain valid.
-- Sessions 1–6 keep their existing theme order: contrast, mistaken belief,
-  adjectives/food, advice, indefinite question words, consolidation.
-- The semantic content of Sessions 2–6 is revised but not replaced by an
-  unrelated topic; SRS items remain keyed by expression, so existing review
-  history is retained.
-- Because cards are re-authored, an old `lastSlide` value may resume at a
-  different point. The report records this as the only migration effect; no
-  learner data is deleted.
+- Sessions 1–2 keep their existing identifiers and themes (雖然, 以為).
+- Session 3 keeps the food/adjective theme; the former single session is
+  split into 3 (adjective + 哋) and 4 (過頭 + 又…又…).
+- Session 5 keeps the advice theme (formerly Session 4). Sessions 6–7 split
+  the question-word block (formerly Session 5). Session 8 is the former
+  consolidation session.
+- SRS items remain keyed by expression, so existing review history is kept.
+- Re-authored cards mean an old `lastSlide` value may resume at a different
+  point; no learner data is deleted. The report records this migration effect.

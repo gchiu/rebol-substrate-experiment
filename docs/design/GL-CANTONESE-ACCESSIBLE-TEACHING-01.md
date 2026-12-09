@@ -152,7 +152,8 @@ home language can supply the same prompt and narration fields; the `en:` and
 - Native-speaker approval of the 17 new English instruction clips and the
   reused Cantonese clips.
 - A classroom test with older learners and projection.
-- Sessions 2–6 of FSI 25 still need their own source-faithful authoring; the
-  updated guideline now requires this accessible pattern for that work.
+- The full eight-session FSI 25 conversion is now recorded in
+  `GL-CANTONESE-FSI25-COMPLETE-01.md`; the accessible pattern is used in every
+  session.
 - Physical Android/iPhone smoke test remains recommended; automated checks
   used headless Chromium with viewport and device emulation.

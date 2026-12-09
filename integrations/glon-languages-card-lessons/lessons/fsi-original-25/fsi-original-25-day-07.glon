@@ -1,0 +1,40 @@
+lesson-title: "Nothing, nowhere, nobody"
+lesson-objective: "Use negative verb + question word, V 得幾多就幾多, and question word + adjective + 就."
+cards: reduce [
+  explain "Pattern 3: negative verb + question word = not anything, anyone or anywhere. 我邊度都冇去。 (ngo5 bin1 dou6 dou1 mou5 heoi3.) = I did not go anywhere. 我乜嘢都冇做。 = I did not do anything."
+  narrate [ "en:After a negative verb, the question word means not anything or not anywhere." "yue:我邊度都冇去。" "yue:我乜嘢都冇做。" ]
+  recall "Say: I did not go anywhere. Take your time." "我邊度都冇去。" "I did not go anywhere." "fsi25c-s-676344587f"
+  narrate [ "en:Say: I did not go anywhere. Take your time." "en:Now answer. Take your time." ]
+  recall "Say: I did not do anything. Take your time." "我乜嘢都冇做。" "I did not do anything." "fsi25c-s-697d32f34d"
+  narrate [ "en:Say: I did not do anything. Take your time." "en:Now answer. Take your time." ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: Where did you go? Answer in Cantonese. Take your time; replay the question if you need it." "我邊度都冇去。" "I did not go anywhere." "fsi25c-s-676344587f"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: Where did you go? Answer in Cantonese. Take your time." "yue:你去咗邊度呀？" "en:Now answer. Take your time." ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: Do you know them? Answer in Cantonese. Take your time; replay the question if you need it." "我邊個都唔識。" "I do not know any of them." "fsi25c-s-b275a4d2e7"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: Do you know them? Answer in Cantonese. Take your time." "yue:你識唔識佢哋呀？" "en:Now answer. Take your time." ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: Which one do you want to buy? Answer in Cantonese. Take your time; replay the question if you need it." "我邊件都唔買。" "I am not buying any of them." "fsi25c-s-2fe0b4cea7"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: Which one do you want to buy? Answer in Cantonese. Take your time." "yue:你想買邊件呀？" "en:Now answer. Take your time." ]
+  recall "Say: I do not know anybody. Take your time." "我邊個都唔識。" "I do not know anybody." "fsi25c-s-b275a4d2e7"
+  narrate [ "en:Say: I do not know anybody. Take your time." "en:Now answer. Take your time." ]
+  recall "Say: I am not buying any of them. Take your time." "我邊件都唔買。" "I am not buying any of them." "fsi25c-s-2fe0b4cea7"
+  narrate [ "en:Say: I am not buying any of them. Take your time." "en:Now answer. Take your time." ]
+  explain "FSI Drill 7: V 得幾多就幾多. 我驚做唔晒喎。 (ngo5 geng1 zou6 m4 saai3 wo3.) → 做得到幾多，就做幾多啦。 (zou6 dak1 dou3 gei2 do1, zau6 zou6 gei2 do1 laa1.)"
+  narrate [ "en:Do as much as you can." "yue:我驚做唔晒喎。" "yue:做得到幾多，就做幾多啦。" ]
+  recall "Listen to the statement and answer with: do as much as you can. Statement: I am afraid I will not get it all done. Take your time; replay the statement if you need it." "做得到幾多，就做幾多啦。" "Do as much as you can." "fsi25c-s-44fa719a6e"
+  narrate [ "en:Listen to the statement and answer with: do as much as you can. Statement: I am afraid I will not get it all done. Take your time." "yue:我驚做唔晒喎。" "en:Now answer. Take your time." ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: When do you eat? Repeat the question word in both clauses. Take your time; replay the question if you need it." "幾時煮好，就幾時食啦。" "I eat whenever it is ready." "fsi25c-s-7e4d91e3ae"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: When do you eat? Repeat the question word in both clauses. Take your time." "yue:你幾時食飯呀？" "en:Now answer. Take your time." ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: When are you going? Repeat the question word in both clauses. Take your time; replay the question if you need it." "幾時得閒，就幾時去啦。" "I go whenever I am free." "fsi25c-s-9a3fac1650"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: When are you going? Repeat the question word in both clauses. Take your time." "yue:你幾時去呀？" "en:Now answer. Take your time." ]
+  explain "Note: 幾多 as a question is gei2 do1; as a non-question it has a falling intonation, but Jyutping still writes do1. Listen for the pitch."
+  narrate [ "en:The same word can ask how much or mean any amount. Listen for the intonation." "yue:幾多？" "yue:幾多都得。" ]
+  explain "Say It in Cantonese: Would you wake me up tomorrow whatever time you get up? Model: 你聽日幾點起身，就幾點叫醒我啦。 (nei5 ting1 jat6 gei2 dim2 hei2 san1, zau6 gei2 dim2 giu3 sing2 ngo5 laa1.)"
+  narrate [ "en:Say: would you wake me up tomorrow whatever time you get up?" "yue:你聽日幾點起身，就幾點叫醒我啦。" ]
+  recall "Say: Would you wake me up tomorrow whatever time you get up? Take your time." "你聽日幾點起身，就幾點叫醒我啦。" "Would you wake me up tomorrow whatever time you get up?" "fsi25c-s-fe6be89f55"
+  narrate [ "en:Say: Would you wake me up tomorrow whatever time you get up? Take your time." "en:Now answer. Take your time." ]
+  recall "Say: What time would you like to have dinner? Take your time." "你想幾點食飯呀？" "What time would you like to have dinner?" "fsi25c-s-cf0838fd99"
+  narrate [ "en:Say: What time would you like to have dinner? Take your time." "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 我周末冇乜計劃，邊度都得，幾時都得。 (ngo5 zau1 mut6 mou5 mat1 gai3 waak6, bin1 dou6 dou1 dak1, gei2 si4 dou1 dak1.) Say what you are free to do."
+  narrate [ "en:Personal response. Model:" "yue:我周末冇乜計劃，邊度都得，幾時都得。" "en:Say what you are free to do." ]
+  recall "Say what you are free to do, using a question word + 都. Take your time." "我周末冇乜計劃，邊度都得，幾時都得。" "I have no plans this weekend; anywhere and any time are fine." "fsi25c-s-13c26f4bf8"
+  narrate [ "en:Say what you are free to do, using a question word with the word for all. Take your time." "en:Now answer. Take your time." ]
+]

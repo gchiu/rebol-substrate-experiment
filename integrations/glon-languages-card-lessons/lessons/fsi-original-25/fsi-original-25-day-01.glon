@@ -1,84 +1,60 @@
 lesson-title: "Although… still…"
-lesson-objective: "Use 雖然…但係… to contrast two clauses, place 仲係 before the verb, use 有時 for occasional difficulty, and respond and transform naturally in conversation."
+lesson-objective: "Use 雖然…但係… to contrast two clauses, drop a repeated subject naturally, and combine FSI’s six sentence pairs."
 cards: reduce [
-  explain "A reference lesson for intermediate learners. You already know everyday vocabulary; today you learn the contrast pattern 雖然…但係… and practise it in longer spoken turns."
-  narrate [ "en:A reference lesson for intermediate learners. You already know everyday vocabulary. Today you learn the contrast pattern and practise it in longer spoken turns." ]
-  explain "Although: 雖然 (seoi1 jin4) … but: 但係 (daan6 hai6) … The first clause gives a circumstance; the second gives the contrasting fact."
-  narrate [ "en:The pattern has two parts. Listen to the two conjunctions." "yue:雖然。" "yue:但係。" "en:The first clause gives a circumstance. The second gives the contrasting fact." ]
-  explain "雖然我好忙，但係我每日都練習廣東話。 (seoi1 jin4 ngo5 hou2 mong4, daan6 hai6 ngo5 mui5 jat6 dou1 lin6 zaap6 gwong2 dung1 waa2.) = Although I am very busy, I practise Cantonese every day."
-  narrate [ "en:Listen to the complete sentence." "yue:雖然我好忙，但係我每日都練習廣東話。" "en:Although I am very busy, I practise Cantonese every day." ]
-  explain "Backward build-up: 練習廣東話。 → 每日都練習廣東話。 → 我每日都練習廣東話。 → 雖然我好忙，但係我每日都練習廣東話。"
-  narrate [ "en:Build it backward from the end." "yue:練習廣東話。" "yue:每日都練習廣東話。" "yue:我每日都練習廣東話。" "yue:雖然我好忙，但係我每日都練習廣東話。" ]
-  listen "雖然我好忙，但係我每日都練習廣東話。" "Although I am very busy, I practise Cantonese every day." ""
-  narrate [ "en:Listen to the sentence. Then reveal the text." ]
-  recall "Although I am very busy, I practise Cantonese every day." "雖然我好忙，但係我每日都練習廣東話。" "Although I am very busy, I practise Cantonese every day." ""
-  narrate [ "en:Say the sentence in Cantonese." ]
-  explain "仲係 (zung6 hai6) = still. Put it before the verb: 仲係想出去 (still want to go out), 仲係返工 (still go to work)."
-  narrate [ "en:The word for still is" "yue:仲係。" "en:Put it before the verb." "yue:仲係想出去。" "yue:仲係返工。" ]
-  explain "雖然今日落雨，但係我哋仲係想出去。 (seoi1 jin4 gam1 jat6 lok6 jyu5, daan6 hai6 ngo5 dei6 zung6 hai6 soeng2 ceot1 heoi3.) = Although it is raining today, we still want to go out."
-  narrate [ "en:Listen to the complete sentence." "yue:雖然今日落雨，但係我哋仲係想出去。" "en:Although it is raining today, we still want to go out." ]
-  explain "Backward build-up: 想出去。 → 仲係想出去。 → 我哋仲係想出去。 → 雖然今日落雨，但係我哋仲係想出去。"
-  narrate [ "en:Build it backward from the end." "yue:想出去。" "yue:仲係想出去。" "yue:我哋仲係想出去。" "yue:雖然今日落雨，但係我哋仲係想出去。" ]
-  listen "雖然今日落雨，但係我哋仲係想出去。" "Although it is raining today, we still want to go out." ""
-  narrate [ "en:Listen to the sentence. Then reveal the text." ]
-  recall "Although it is raining today, we still want to go out." "雖然今日落雨，但係我哋仲係想出去。" "Although it is raining today, we still want to go out." ""
-  narrate [ "en:Say the sentence in Cantonese." ]
-  explain "有時 (jau5 si4) = sometimes. 有時仲係聽唔明 = sometimes I still cannot understand."
-  narrate [ "en:The word for sometimes is" "yue:有時。" "en:Sometimes I still cannot understand." "yue:有時仲係聽唔明。" ]
-  explain "雖然我學咗兩年廣東話，但係有時仲係聽唔明。 (seoi1 jin4 ngo5 hok6 zo2 loeng5 nin4 gwong2 dung1 waa2, daan6 hai6 jau5 si4 zung6 hai6 teng1 m4 ming4.) = Although I have studied Cantonese for two years, sometimes I still cannot understand."
-  narrate [ "en:Listen to the complete sentence." "yue:雖然我學咗兩年廣東話，但係有時仲係聽唔明。" "en:Although I have studied Cantonese for two years, sometimes I still cannot understand." ]
-  explain "Backward build-up: 聽唔明。 → 仲係聽唔明。 → 有時仲係聽唔明。 → 雖然我學咗兩年廣東話，但係有時仲係聽唔明。"
-  narrate [ "en:Build it backward from the end." "yue:聽唔明。" "yue:仲係聽唔明。" "yue:有時仲係聽唔明。" "yue:雖然我學咗兩年廣東話，但係有時仲係聽唔明。" ]
-  listen "雖然我學咗兩年廣東話，但係有時仲係聽唔明。" "Although I have studied Cantonese for two years, sometimes I still cannot understand." ""
-  narrate [ "en:Listen to the sentence. Then reveal the text." ]
-  recall "Although I have studied Cantonese for two years, sometimes I still cannot understand." "雖然我學咗兩年廣東話，但係有時仲係聽唔明。" "Although I have studied Cantonese for two years, sometimes I still cannot understand." ""
-  narrate [ "en:Say the sentence in Cantonese." ]
-  explain "雖然佢唔舒服，但係佢仲係返工。 (seoi1 jin4 keoi5 m4 syu1 fuk6, daan6 hai6 keoi5 zung6 hai6 faan1 gung1.) = Although they are unwell, they still go to work."
-  narrate [ "en:Listen to the complete sentence." "yue:雖然佢唔舒服，但係佢仲係返工。" "en:Although they are unwell, they still go to work." ]
-  explain "Backward build-up: 返工。 → 仲係返工。 → 佢仲係返工。 → 雖然佢唔舒服，但係佢仲係返工。"
-  narrate [ "en:Build it backward from the end." "yue:返工。" "yue:仲係返工。" "yue:佢仲係返工。" "yue:雖然佢唔舒服，但係佢仲係返工。" ]
-  listen "雖然佢唔舒服，但係佢仲係返工。" "Although they are unwell, they still go to work." ""
-  narrate [ "en:Listen to the sentence. Then reveal the text." ]
-  recall "Although they are unwell, they still go to work." "雖然佢唔舒服，但係佢仲係返工。" "Although they are unwell, they still go to work." ""
-  narrate [ "en:Say the sentence in Cantonese." ]
-  explain "Contrast the clause order: 雖然 + circumstance, 但係 + contrasting fact. 仲係 goes before the verb; 有時 goes before the predicate. When the subject is the same, you can drop it in the second clause."
-  narrate [ "en:Contrast the clause order." "en:The first clause gives the circumstance. The second gives the contrasting fact." "en:The word for still goes before the verb. The word for sometimes goes before the predicate. When the subject is the same, you can drop it in the second clause." ]
-  recall "Listen to the question and answer aloud in Cantonese. Question: You are so busy — do you still practise Cantonese? Take your time; replay the question if you need it." "雖然我好忙，但係我每日都練習廣東話。" "Model answer: Although I am very busy, I practise Cantonese every day." "雖然我好忙，但係我每日都練習廣東話。"
-  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: You are so busy, do you still practise Cantonese? Take your time. Replay the question if you need it." "yue:你咁忙，仲有冇練習廣東話呀？" "en:Answer in Cantonese. Take your time." ]
-  recall "Listen to the question and answer aloud in Cantonese. Question: It is raining today — do you still want to go out? Take your time; replay the question if you need it." "雖然今日落雨，但係我哋仲係想出去。" "Model answer: Although it is raining today, we still want to go out." "雖然今日落雨，但係我哋仲係想出去。"
-  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: It is raining today, do you still want to go out? Take your time. Replay the question if you need it." "yue:今日落雨，你哋仲想出去呀？" "en:Answer in Cantonese. Take your time." ]
-  recall "Listen to the question and answer aloud in Cantonese. Question: You have studied Cantonese for two years — do you understand everything? Take your time; replay the question if you need it." "雖然我學咗兩年廣東話，但係有時仲係聽唔明。" "Model answer: Although I have studied Cantonese for two years, sometimes I still cannot understand." "雖然我學咗兩年廣東話，但係有時仲係聽唔明。"
-  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: You have studied Cantonese for two years, do you understand everything? Take your time. Replay the question if you need it." "yue:你學咗兩年廣東話，係唔係全部都聽得明呀？" "en:Answer in Cantonese. Take your time." ]
-  recall "Listen to the question and answer aloud in Cantonese. Question: They are unwell — are they still going to work? Take your time; replay the question if you need it." "雖然佢唔舒服，但係佢仲係返工。" "Model answer: Although they are unwell, they still go to work." "雖然佢唔舒服，但係佢仲係返工。"
-  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: They are unwell, are they still going to work? Take your time. Replay the question if you need it." "yue:佢唔舒服，仲返工呀？" "en:Answer in Cantonese. Take your time." ]
+  explain "Today: 雖然…但係… (although… but…). You will combine real sentence pairs and answer in natural spoken Cantonese."
+  narrate [ "en:Today we learn the contrast pattern although but. You will combine real sentence pairs and answer in natural spoken Cantonese." ]
+  explain "Mother is reading late. Her son comes in. She says: 雖然眼瞓，但係瞓唔著。 (seoi1 jin4 ngaan5 fan3, daan6 hai6 fan3 m4 zoek6.) = Although I am sleepy, I cannot get to sleep."
+  narrate [ "en:Mother is reading late. Her son comes in. She says:" "yue:雖然眼瞓，但係瞓唔著。" "en:Although I am sleepy, I cannot get to sleep." ]
+  build [ "雖然" "眼瞓" "但係" "瞓唔著" ] "雖然眼瞓，但係瞓唔著。" "Although I am sleepy, I cannot get to sleep." "fsi25c-s-d164870263"
+  narrate [ "en:Build it backward from the end." "yue:瞓唔著。" "yue:但係瞓唔著。" "yue:雖然眼瞓，但係瞓唔著。" ]
+  explain "Use 雖然 in the first clause and 但係 in the second. The order is fixed. 仲係 (zung6 hai6) = still, before the verb. 有時 (jau5 si4) = sometimes, before the predicate."
+  narrate [ "en:Use the first conjunction in the first clause and the second in the second. The order is fixed." "yue:雖然。" "yue:但係。" "en:The word for still goes before the verb." "yue:仲係。" "en:The word for sometimes goes before the predicate." "yue:有時。" ]
+  recall "Say: Although I am sleepy, I cannot get to sleep. Take your time." "雖然眼瞓，但係瞓唔著。" "Although I am sleepy, I cannot get to sleep." "fsi25c-s-d164870263"
+  narrate [ "en:Say: Although I am sleepy, I cannot get to sleep. Take your time." "en:Now answer. Take your time." ]
+  explain "When the subject is the same in both clauses, drop it in the second: 雖然好忙，但係我每日都練。 (seoi1 jin4 hou2 mong4, daan6 hai6 ngo5 mui5 jat6 dou1 lin6.) This sounds more natural than repeating 我."
+  narrate [ "en:When the subject is the same in both clauses, you can drop it in the second clause." "yue:雖然好忙，但係我每日都練。" "en:This sounds more natural than repeating the subject." ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: You are so busy — do you still practise Cantonese? Answer in Cantonese. Take your time; replay the question if you need it." "有呀，雖然好忙，但係我每日都練。" "Yes — although I am busy, I practise every day." "fsi25c-s-e0aab6bcd2"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: You are so busy — do you still practise Cantonese? Answer in Cantonese. Take your time." "yue:你咁忙，仲有冇練廣東話呀？" "en:Now answer. Take your time." ]
+  explain "FSI Drill 12, first pair: 香港天氣好熱。我唔鍾意游水。 (hoeng1 gong2 tin1 hei3 hou2 jit6. ngo5 m4 zung1 ji3 jau4 seoi2.)"
+  narrate [ "en:First pair." "yue:香港天氣好熱。" "yue:我唔鍾意游水。" ]
+  recall "Combine these two statements into one sentence with 雖然…但係… (although… but…). Hong Kong is very hot. I do not like swimming. Take your time; replay the narration if you need it." "雖然香港天氣好熱，但係我唔鍾意游水。" "Although Hong Kong is very hot, I do not like swimming." "fsi25c-s-dea42b52a8"
+  narrate [ "en:Combine these two statements into one sentence with the pattern although but. Hong Kong is very hot. I do not like swimming. Take your time." "yue:香港天氣好熱。" "yue:我唔鍾意游水。" "en:Now combine them. Take your time." ]
+  explain "Second pair: 啲嘢好貴。佢買咗好多。 (di1 je5 hou2 gwai3. keoi5 maai5 zo2 hou2 do1.)"
+  narrate [ "en:Second pair." "yue:啲嘢好貴。" "yue:佢買咗好多。" ]
+  recall "Combine these two statements into one sentence with 雖然…但係… (although… but…). Things are expensive. He bought a lot. Take your time; replay the narration if you need it." "雖然啲嘢好貴，但係佢買咗好多。" "Although things are expensive, he bought a lot." "fsi25c-s-f39821fc01"
+  narrate [ "en:Combine these two statements into one sentence with the pattern although but. Things are expensive. He bought a lot. Take your time." "yue:啲嘢好貴。" "yue:佢買咗好多。" "en:Now combine them. Take your time." ]
+  explain "Third pair: 佢唔鍾意睇戲。佢好鍾意睇電視。 (keoi5 m4 zung1 ji3 tai2 hei3. keoi5 hou2 zung1 ji3 tai2 din6 si6.)"
+  narrate [ "en:Third pair." "yue:佢唔鍾意睇戲。" "yue:佢好鍾意睇電視。" ]
+  recall "Combine these two statements into one sentence with 雖然…但係… (although… but…). He does not like films. He loves television. Take your time; replay the narration if you need it." "雖然佢唔鍾意睇戲，但係佢好鍾意睇電視。" "Although he does not like films, he loves television." "fsi25c-s-48ba9b1071"
+  narrate [ "en:Combine these two statements into one sentence with the pattern although but. He does not like films. He loves television. Take your time." "yue:佢唔鍾意睇戲。" "yue:佢好鍾意睇電視。" "en:Now combine them. Take your time." ]
+  explain "Fourth pair: 佢識講廣東話。佢好怕講。 (keoi5 sik1 gong2 gwong2 dung1 waa2. keoi5 hou2 paa3 gong2.)"
+  narrate [ "en:Fourth pair." "yue:佢識講廣東話。" "yue:佢好怕講。" ]
+  recall "Combine these two statements into one sentence with 雖然…但係… (although… but…). He can speak Cantonese. He is afraid to speak. Take your time; replay the narration if you need it." "雖然佢識講廣東話，但係佢好怕講。" "Although he can speak Cantonese, he is afraid to speak." "fsi25c-s-1afaa605c5"
+  narrate [ "en:Combine these two statements into one sentence with the pattern although but. He can speak Cantonese. He is afraid to speak. Take your time." "yue:佢識講廣東話。" "yue:佢好怕講。" "en:Now combine them. Take your time." ]
+  explain "Fifth pair: 佢好勤力讀書。佢畢唔到業。 (keoi5 hou2 kan4 lik6 duk6 syu1. keoi5 bat6 m4 dou2 jip6.) FSI's 1970 form is 唔畢得業; today say 畢唔到業."
+  narrate [ "en:Fifth pair." "yue:佢好勤力讀書。" "yue:佢畢唔到業。" "en:FSI's older form is replaced by the modern one." ]
+  recall "Combine these two statements into one sentence with 雖然…但係… (although… but…). He studies hard. He cannot graduate. Take your time; replay the narration if you need it." "雖然佢好勤力讀書，但係佢畢唔到業。" "Although he studies hard, he cannot graduate." "fsi25c-s-833d72de75"
+  narrate [ "en:Combine these two statements into one sentence with the pattern although but. He studies hard. He cannot graduate. Take your time." "yue:佢好勤力讀書。" "yue:佢畢唔到業。" "en:Now combine them. Take your time." ]
+  explain "Sixth pair: 佢已經結咗婚。佢仲有好多女朋友。 (keoi5 ji5 ging1 git3 zo2 fan1. keoi5 zung6 jau5 hou2 do1 neoi5 pang4 jau5.)"
+  narrate [ "en:Sixth pair." "yue:佢已經結咗婚。" "yue:佢仲有好多女朋友。" ]
+  recall "Combine these two statements into one sentence with 雖然…但係… (although… but…). He is already married. He still has many girlfriends. Take your time; replay the narration if you need it." "雖然佢已經結咗婚，但係佢仲有好多女朋友。" "Although he is already married, he still has many girlfriends." "fsi25c-s-15ecb625ab"
+  narrate [ "en:Combine these two statements into one sentence with the pattern although but. He is already married. He still has many girlfriends. Take your time." "yue:佢已經結咗婚。" "yue:佢仲有好多女朋友。" "en:Now combine them. Take your time." ]
+  explain "Substitute. Base: 雖然我學咗兩年廣東話，但係有時仲係聽唔明。 (seoi1 jin4 ngo5 hok6 zo2 loeng5 nin4 gwong2 dung1 waa2, daan6 hai6 jau5 si4 zung6 hai6 teng1 m4 ming4.) Say it with 三年 (three years)."
+  narrate [ "en:Substitute three years for two years." "yue:雖然我學咗兩年廣東話，但係有時仲係聽唔明。" ]
   recall "Change the sentence by substituting three years for two years. Source: Although I have studied Cantonese for two years, sometimes I still cannot understand. New word: three years. Take your time; replay the narration if you need it." "雖然我學咗三年廣東話，但係有時仲係聽唔明。" "Although I have studied Cantonese for three years, sometimes I still cannot understand." "nar-yue-c3"
   narrate [ "en:Change the sentence by substituting three years for two years. Source: Although I have studied Cantonese for two years, sometimes I still cannot understand. New word: three years. Take your time." "yue:雖然我學咗兩年廣東話，但係有時仲係聽唔明。" "yue:三年" "en:Now say the new sentence. Take your time." ]
-  recall "Change the sentence by substituting very tired for unwell. Source: Although they are unwell, they still go to work. New word: very tired. Take your time; replay the narration if you need it." "雖然佢好攰，但係佢仲係返工。" "Although they are very tired, they still go to work." "nar-yue-d2"
-  narrate [ "en:Change the sentence by substituting very tired for unwell. Source: Although they are unwell, they still go to work. New word: very tired. Take your time." "yue:雖然佢唔舒服，但係佢仲係返工。" "yue:好攰" "en:Now say the new sentence. Take your time." ]
-  recall "Combine these two statements into one sentence with 雖然…但係… (although… but…). 1) It is raining today. 2) We still want to go out. Take your time; replay the narration if you need it." "雖然今日落雨，但係我哋仲係想出去。" "Although it is raining today, we still want to go out." "雖然今日落雨，但係我哋仲係想出去。"
-  narrate [ "en:Combine these two statements into one sentence with the pattern although but. First: It is raining today. Second: We still want to go out. Take your time." "yue:今日落雨。" "yue:我哋仲係想出去。" "en:Now combine them. Take your time." ]
-  recall "Combine these two statements into one sentence with 雖然…但係… (although… but…). 1) They are unwell. 2) They still go to work. Take your time; replay the narration if you need it." "雖然佢唔舒服，但係佢仲係返工。" "Although they are unwell, they still go to work." "雖然佢唔舒服，但係佢仲係返工。"
-  narrate [ "en:Combine these two statements into one sentence with the pattern although but. First: They are unwell. Second: They still go to work. Take your time." "yue:佢唔舒服。" "yue:佢仲係返工。" "en:Now combine them. Take your time." ]
-  recall "Combine these two statements into one sentence with 雖然…但係… (although… but…). 1) I am very busy. 2) I practise Cantonese every day. Take your time; replay the narration if you need it." "雖然我好忙，但係我每日都練習廣東話。" "Although I am very busy, I practise Cantonese every day." "雖然我好忙，但係我每日都練習廣東話。"
-  narrate [ "en:Combine these two statements into one sentence with the pattern although but. First: I am very busy. Second: I practise Cantonese every day. Take your time." "yue:我好忙。" "yue:我每日都練習廣東話。" "en:Now combine them. Take your time." ]
-  explain "Role-play A and B. A asks: 你咁忙，仲有冇練習廣東話呀？ (nei5 gam3 mong4, zung6 jau5 mou5 lin6 zaap6 gwong2 dung1 waa2 aa3.) B answers with 雖然…但係…, dropping the second subject if it is the same. The next two cards show each side. Say both sides, then swap."
-  narrate [ "en:Role-play both sides. First ask whether the other person still practises despite being busy. Then answer that although you are busy, you practise every day. The next two cards show each side. Say both sides, then swap." ]
-  recall "Role-play A: ask your partner whether they still practise Cantonese even though they are so busy. Use the frame 你咁忙，仲有冇…呀？ Take your time." "你咁忙，仲有冇練習廣東話呀？" "You're so busy — do you still practise Cantonese?" "nar-yue-q1"
-  narrate [ "en:Role-play A. Ask your partner whether they still practise Cantonese even though they are so busy. Use the frame on the card. Take your time." ]
-  recall "Role-play B: answer that although you are busy, you practise every day. Use 雖然…但係… and drop the second subject if it is the same. Take your time." "雖然我好忙，但係我每日都練習廣東話。" "Although I am very busy, I practise Cantonese every day." "雖然我好忙，但係我每日都練習廣東話。"
-  narrate [ "en:Role-play B. Answer that although you are busy, you practise every day. Use the contrast pattern and drop the second subject if it is the same. Take your time." ]
-  explain "Personal response: think of one real situation in your week. Say one sentence with 雖然…但係…, then add 仲係 or 有時 if it fits."
-  narrate [ "en:Think of one real situation in your week. Say one sentence with the contrast pattern, then add still or sometimes if it fits." ]
-  recall "Say: Although it is raining today, we still want to go out." "雖然今日落雨，但係我哋仲係想出去。" "Although it is raining today, we still want to go out." "雖然今日落雨，但係我哋仲係想出去。"
-  narrate [ "en:Say: Although it is raining today, we still want to go out." ]
-  recall "Say: Although I have studied Cantonese for two years, sometimes I still cannot understand." "雖然我學咗兩年廣東話，但係有時仲係聽唔明。" "Although I have studied Cantonese for two years, sometimes I still cannot understand." "雖然我學咗兩年廣東話，但係有時仲係聽唔明。"
-  narrate [ "en:Say: Although I have studied Cantonese for two years, sometimes I still cannot understand." ]
-  recall "Say: Although they are unwell, they still go to work." "雖然佢唔舒服，但係佢仲係返工。" "Although they are unwell, they still go to work." "雖然佢唔舒服，但係佢仲係返工。"
-  narrate [ "en:Say: Although they are unwell, they still go to work." ]
-  recall "Listen to the question and answer aloud in Cantonese. Question: They are unwell — are they still going to work? Take your time; replay the question if you need it." "雖然佢唔舒服，但係佢仲係返工。" "Model answer: Although they are unwell, they still go to work." "雖然佢唔舒服，但係佢仲係返工。"
-  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: They are unwell, are they still going to work? Take your time. Replay the question if you need it." "yue:佢唔舒服，仲返工呀？" "en:Answer in Cantonese. Take your time." ]
-  explain "Consolidation: use 雖然…但係… for contrast, 仲係 for still, and 有時 for occasional difficulty. When the subject is the same, you can drop it in the second clause. Put 仲係 before the verb."
-  narrate [ "en:Consolidation. Use the contrast pattern for two clauses. Use the word for still before the verb. Use the word for sometimes for occasional difficulty. When the subject is the same, you can drop it in the second clause." ]
-  explain "Final task: describe two real contrasts from your week, then role-play both sides of one exchange. Do it aloud without reading the Chinese."
-  narrate [ "en:Describe two real contrasts from your week. Then role-play both sides of one exchange. Do it aloud without reading the Chinese." ]
+  explain "Substitute. Base: 雖然佢唔舒服，但係佢仲係返工。 (seoi1 jin4 keoi5 m4 syu1 fuk6, daan6 hai6 keoi5 zung6 hai6 faan1 gung1.) Say it with 好攰 (very tired)."
+  narrate [ "en:Substitute very tired for unwell." "yue:雖然佢唔舒服，但係佢仲係返工。" ]
+  recall "Change the sentence by substituting very tired for unwell. Source: Although he is unwell, he still goes to work. New word: very tired. Take your time; replay the narration if you need it." "雖然佢好攰，但係佢仲係返工。" "Although he is very tired, he still goes to work." "nar-yue-d2"
+  narrate [ "en:Change the sentence by substituting very tired for unwell. Source: Although he is unwell, he still goes to work. New word: very tired. Take your time." "yue:雖然佢唔舒服，但係佢仲係返工。" "yue:好攰" "en:Now say the new sentence. Take your time." ]
+  explain "Role-play. A asks whether you still practise despite being busy. B answers with 雖然…但係…, dropping the second subject if you like. Say both sides, then swap."
+  narrate [ "en:Role-play both sides. Ask whether the other person still practises despite being busy, then answer. Swap the detail." ]
+  recall "Role-play A: ask whether the other person still practises despite being busy. Use the frame 你咁忙，仲有冇…呀？ Take your time." "你咁忙，仲有冇練廣東話呀？" "You are so busy — do you still practise Cantonese?" "fsi25c-s-4e45f430aa"
+  narrate [ "en:Role-play A: ask whether the other person still practises despite being busy. Use the frame on the card. Take your time." "en:Now answer. Take your time." ]
+  recall "Role-play B: answer that although you are busy, you practise every day. Use 雖然…但係… and drop the second subject if it is the same. Take your time." "雖然好忙，但係我每日都練。" "Although I am busy, I practise every day." "fsi25c-s-ebe3f2f8ca"
+  narrate [ "en:Role-play B: answer that although you are busy, you practise every day. Use the frame on the card. Take your time." "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 雖然我返工好忙，但係我每晚都聽廣東話。 (seoi1 jin4 ngo5 faan1 gung1 hou2 mong4, daan6 hai6 ngo5 mui5 maan5 dou1 teng1 gwong2 dung1 waa2.) Say one true contrast aloud."
+  narrate [ "en:Personal response. Model:" "yue:雖然我返工好忙，但係我每晚都聽廣東話。" "en:Say one true contrast from your week." ]
+  recall "Say one true contrast from your week with 雖然…但係…. Take your time." "雖然我返工好忙，但係我每晚都聽廣東話。" "Although I am busy at work, I listen to Cantonese every evening." "fsi25c-s-0b087ef273"
+  narrate [ "en:Say one true contrast from your week using the contrast pattern. Take your time." "en:Now answer. Take your time." ]
 ]

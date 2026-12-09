@@ -1,44 +1,54 @@
-lesson-title: "Integrated oral practice"
-lesson-objective: "Consolidate the mother-and-son conversation and use the chapter's patterns in expansion, substitution, transformation and response drills."
+lesson-title: "Anything, anywhere, anytime"
+lesson-objective: "Use question words as indefinites with 都 and in the QW … 就 QW … pattern."
 cards: reduce [
-  explain "Integrated source-based practice. The mother-and-son dialogue is adapted from the FSI Lesson 25 teaching situation. The drills that follow are newly authored supplementary exercises."
-  introduce "你快啲瞓啦，聽日要返學呀。" "Go to sleep earlier; you have school tomorrow." "" ""
-  listen "你快啲瞓啦，聽日要返學呀。" "Go to sleep earlier; you have school tomorrow." ""
-  recall "Go to sleep earlier; you have school tomorrow." "你快啲瞓啦，聽日要返學呀。" "Go to sleep earlier; you have school tomorrow." ""
-  introduce "我以為今日唔使返學添。" "I thought I didn't have school today as well." "" ""
-  listen "我以為今日唔使返學添。" "I thought I didn't have school today as well." ""
-  recall "I thought I didn't have school today as well." "我以為今日唔使返學添。" "I thought I didn't have school today as well." ""
-  introduce "你仲以為今日係星期六呀？" "Did you still think today was Saturday?" "" ""
-  listen "你仲以為今日係星期六呀？" "Did you still think today was Saturday?" ""
-  recall "Did you still think today was Saturday?" "你仲以為今日係星期六呀？" "Did you still think today was Saturday?" ""
-  introduce "我以為係呀。" "I thought so." "" ""
-  listen "我以為係呀。" "I thought so." ""
-  recall "I thought so." "我以為係呀。" "I thought so." ""
-  explain "以為 and 仲以為 carry the mistaken belief. 添 adds the newly realised extra point; 呀 softens the question and answer."
-  introduce "雪櫃有生果，不過有啲爛，唔好食喇。" "There is fruit in the fridge, but some is spoiled; don't eat it." "" ""
-  listen "雪櫃有生果，不過有啲爛，唔好食喇。" "There is fruit in the fridge, but some is spoiled; don't eat it." ""
-  recall "There is fruit in the fridge, but some is spoiled; don't eat it." "雪櫃有生果，不過有啲爛，唔好食喇。" "There is fruit in the fridge, but some is spoiled; don't eat it." ""
-  introduce "咁有冇其他嘢食呀？" "Then is there anything else to eat?" "" ""
-  listen "咁有冇其他嘢食呀？" "Then is there anything else to eat?" ""
-  recall "Then is there anything else to eat?" "咁有冇其他嘢食呀？" "Then is there anything else to eat?" ""
-  introduce "呢個蘋果又脆又甜，你食啦。" "This apple is both crisp and sweet; eat it." "" ""
-  listen "呢個蘋果又脆又甜，你食啦。" "This apple is both crisp and sweet; eat it." ""
-  recall "This apple is both crisp and sweet; eat it." "呢個蘋果又脆又甜，你食啦。" "This apple is both crisp and sweet; eat it." ""
-  introduce "我好眼瞓，食完就瞓。" "I'm very sleepy; I'll sleep after eating." "" ""
-  listen "我好眼瞓，食完就瞓。" "I'm very sleepy; I'll sleep after eating." ""
-  recall "I'm very sleepy; I'll sleep after eating." "我好眼瞓，食完就瞓。" "I'm very sleepy; I'll sleep after eating." ""
-  explain "Expansion: keep the 以為 frame and add the corrected fact with 原來. Substitution: change the person, time or food. Transformation: turn a statement into advice with 好…啦 or a warning with 如果唔係."
-  introduce "我以為今日唔使返學，原來要返學。" "I thought I didn't have school today, but it turns out I do." "" ""
-  listen "我以為今日唔使返學，原來要返學。" "I thought I didn't have school today, but it turns out I do." ""
-  recall "I thought I didn't have school today, but it turns out I do." "我以為今日唔使返學，原來要返學。" "I thought I didn't have school today, but it turns out I do." ""
-  introduce "我以為間舖頭已經閂門，原來仲開住。" "I thought the shop had already closed, but it turns out it is still open." "" ""
-  listen "我以為間舖頭已經閂門，原來仲開住。" "I thought the shop had already closed, but it turns out it is still open." ""
-  recall "I thought the shop had already closed, but it turns out it is still open." "我以為間舖頭已經閂門，原來仲開住。" "I thought the shop had already closed, but it turns out it is still open." ""
-  introduce "你早啲瞓，如果唔係聽日冇精神。" "Go to sleep earlier; otherwise you won't have energy tomorrow." "" ""
-  listen "你早啲瞓，如果唔係聽日冇精神。" "Go to sleep earlier; otherwise you won't have energy tomorrow." ""
-  recall "Go to sleep earlier; otherwise you won't have energy tomorrow." "你早啲瞓，如果唔係聽日冇精神。" "Go to sleep earlier; otherwise you won't have energy tomorrow." ""
-  introduce "你肚餓呀？" "Are you hungry?" "" ""
-  listen "你肚餓呀？" "Are you hungry?" ""
-  recall "Are you hungry?" "你肚餓呀？" "Are you hungry?" ""
-  explain "Response drill: answer 你肚餓呀？ with 有啲餓餓哋, then use 又…又… to describe a food. Unfamiliar example: 我以為間舖頭已經閂門，原來仲開住. Use the patterns, not memorised sentences."
+  explain "Today: question words without a question. 咩嘢 = what; as a non-question, anything. 邊度 = where; anywhere. 幾時 = when; anytime."
+  narrate [ "en:Today we use question words without asking a question." "yue:咩嘢。" "en:What, or anything." "yue:邊度。" "en:Where, or anywhere." "yue:幾時。" "en:When, or anytime." ]
+  explain "Pattern 1: question word + 都 + predicate. 咩嘢都得。 (me1 je5 dou1 dak1.) = Anything is fine. 邊度都得。 = Anywhere is fine. 幾時都得。 = Any time is fine."
+  narrate [ "en:Question word, then the word for all, then the predicate." "yue:咩嘢都得。" "yue:邊度都得。" "yue:幾時都得。" ]
+  recall "Say: Anything is fine. Take your time." "咩嘢都得。" "Anything is fine." "fsi25c-s-fc7a68a3fc"
+  narrate [ "en:Say: Anything is fine. Take your time." "en:Now answer. Take your time." ]
+  recall "Say: Anywhere is fine. Take your time." "邊度都得。" "Anywhere is fine." "邊度都得。"
+  narrate [ "en:Say: Anywhere is fine. Take your time." "en:Now answer. Take your time." ]
+  recall "Say: Any time is fine. Take your time." "幾時都得。" "Any time is fine." "幾時都得。"
+  narrate [ "en:Say: Any time is fine. Take your time." "en:Now answer. Take your time." ]
+  explain "With people: 佢邊個都鍾意。 (keoi5 bin1 go3 dou1 zung1 ji3.) = He likes everybody. 佢邊個都唔鍾意。 = He does not like anybody. The topic can come first."
+  narrate [ "en:The same pattern works with people, and the topic can come first." "yue:佢邊個都鍾意。" "yue:佢邊個都唔鍾意。" ]
+  recall "Say: He likes everybody. Take your time." "佢邊個都鍾意。" "He likes everybody." "fsi25c-s-834a82828f"
+  narrate [ "en:Say: He likes everybody. Take your time." "en:Now answer. Take your time." ]
+  recall "Say: He does not like anybody. Take your time." "佢邊個都唔鍾意。" "He does not like anybody." "fsi25c-s-df80dbc8cd"
+  narrate [ "en:Say: He does not like anybody. Take your time." "en:Now answer. Take your time." ]
+  explain "Pattern 2: question word … 就 question word … = whatever, whenever. 你鍾意食咩嘢，就食咩嘢啦。 (nei5 zung1 ji3 sik6 me1 je5, zau6 sik6 me1 je5 laa1.) = Eat whatever you like."
+  narrate [ "en:Use the same question word in both clauses." "yue:你鍾意食咩嘢，就食咩嘢啦。" ]
+  recall "Say: Eat whatever you like. Take your time." "你鍾意食咩嘢，就食咩嘢啦。" "Eat whatever you like." "fsi25c-s-89167dafb4"
+  narrate [ "en:Say: Eat whatever you like. Take your time." "en:Now answer. Take your time." ]
+  recall "Say: Call me whenever you get up. Take your time." "你幾點起身，就幾點叫我啦。" "Call me whenever you get up." "你幾點起身，就幾點叫我啦。"
+  narrate [ "en:Say: Call me whenever you get up. Take your time." "en:Now answer. Take your time." ]
+  explain "When the question word is the subject of the second clause, 就 follows it: 我指邊個，邊個就講。 (ngo5 zi2 bin1 go3, bin1 go3 zau6 gong2.) = Whoever I point to speaks."
+  narrate [ "en:When the question word is the subject, the word for then follows it." "yue:我指邊個，邊個就講。" ]
+  recall "Say: Whoever I point to speaks. Take your time." "我指邊個，邊個就講。" "Whoever I point to speaks." "fsi25c-s-382f814f35"
+  narrate [ "en:Say: Whoever I point to speaks. Take your time." "en:Now answer. Take your time." ]
+  explain "FSI Drill 5: answer with question word + 都. 你搵邊個聽電話呀？ (nei5 wan2 bin1 go3 teng1 din6 waa2 aa3?) → 邊個都得。 (bin1 go3 dou1 dak1.)"
+  narrate [ "en:Answer with the question word and the word for all." "yue:你搵邊個聽電話呀？" "yue:邊個都得。" ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: Who are you looking for on the phone? Use a question word with 都. Take your time; replay the question if you need it." "邊個都得。" "Anyone will do." "fsi25c-s-d7e921d72e"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: Who are you looking for on the phone? Use a question word with the word for all. Take your time." "yue:你搵邊個聽電話呀？" "en:Now answer. Take your time." ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: Where do you want to go? Use a question word with 都. Take your time; replay the question if you need it." "邊度都得。" "Anywhere will do." "邊度都得。"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: Where do you want to go? Use a question word with the word for all. Take your time." "yue:你想去邊度呀？" "en:Now answer. Take your time." ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: When are you coming? Use a question word with 都. Take your time; replay the question if you need it." "幾時都得。" "Any time will do." "幾時都得。"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: When are you coming? Use a question word with the word for all. Take your time." "yue:你幾時嚟呀？" "en:Now answer. Take your time." ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: Which one do you want? Use a question word with 都. Take your time; replay the question if you need it." "邊件都得。" "Any one will do." "fsi25c-s-ed6f83bea3"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: Which one do you want? Use a question word with the word for all. Take your time." "yue:你要邊件呀？" "en:Now answer. Take your time." ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: How many do you want to buy? Use a question word with 都. Take your time; replay the question if you need it." "幾多都得。" "Any amount will do." "fsi25c-s-d4119dfc35"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: How many do you want to buy? Use a question word with the word for all. Take your time." "yue:你要買幾多呀？" "en:Now answer. Take your time." ]
+  explain "FSI Drills 6 and 8: repeat the question word in both clauses. 你鍾意去邊度呀？ → 你鍾意去邊度，就去邊度啦。 (nei5 zung1 ji3 heoi3 bin1 dou6, zau6 heoi3 bin1 dou6 laa1.)"
+  narrate [ "en:Repeat the question word in both clauses." "yue:你鍾意去邊度呀？" "yue:你鍾意去邊度，就去邊度啦。" ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: Where do you like to go? Repeat the question word in both clauses. Take your time; replay the question if you need it." "你鍾意去邊度，就去邊度啦。" "Go wherever you like." "fsi25c-s-218ca047c5"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: Where do you like to go? Repeat the question word in both clauses. Take your time." "yue:你鍾意去邊度呀？" "en:Now answer. Take your time." ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: What do you like to drink? Repeat the question word in both clauses. Take your time; replay the question if you need it." "你鍾意飲咩嘢，就飲咩嘢啦。" "Drink whatever you like." "fsi25c-s-f5850e375c"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: What do you like to drink? Repeat the question word in both clauses. Take your time." "yue:你鍾意飲咩嘢呀？" "en:Now answer. Take your time." ]
+  explain "FSI Drill 7: V 得幾多就幾多. 我驚做唔晒喎。 (ngo5 geng1 zou6 m4 saai3 wo3.) → 做得到幾多，就做幾多啦。 (zou6 dak1 dou3 gei2 do1, zau6 zou6 gei2 do1 laa1.)"
+  narrate [ "en:Do as much as you can." "yue:我驚做唔晒喎。" "yue:做得到幾多，就做幾多啦。" ]
+  recall "Alter: 我有錢嗰陣，就買。 Change the sentence by using the question word in both clauses with 就. Take your time." "我幾時有錢，就幾時買。" "Whenever I have money, I buy it." "fsi25c-s-716b6aa183"
+  narrate [ "en:Change the sentence by using the question word in both clauses with the word for then. Source: When I have money, I buy it. Take your time." "yue:我有錢嗰陣，就買。" "en:Now say the new sentence. Take your time." ]
+  recall "Alter: 我起身嗰陣，就打電話。 Change the sentence by using the question word in both clauses with 就. Take your time." "我幾時起身，就幾時打電話。" "Whenever I get up, I make the call." "fsi25c-s-3366d87e01"
+  narrate [ "en:Change the sentence by using the question word in both clauses with the word for then. Source: When I get up, I make the call. Take your time." "yue:我起身嗰陣，就打電話。" "en:Now say the new sentence. Take your time." ]
 ]

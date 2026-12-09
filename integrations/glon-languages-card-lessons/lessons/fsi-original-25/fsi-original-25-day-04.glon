@@ -1,42 +1,44 @@
-lesson-title: "Giving advice"
-lesson-objective: "Give friendly advice with 好 + verb phrase + 啦, warn with 如果唔係, and discuss energy and sleep."
+lesson-title: "Too sour, too salty"
+lesson-objective: "Use Adj + 過頭 for “excessively” and 又…又… for two combined qualities while talking about food."
 cards: reduce [
-  explain "FSI source objective (Lesson 25): friendly advice with 好 + verb phrase + 啦, contrast with 唔好, 精神 as energy or feeling well, and 如果唔係 / 唔係 otherwise. The coffee-and-sleep examples are source-based."
-  introduce "你好早啲瞓啦。" "You should go to sleep earlier." "" ""
-  listen "你好早啲瞓啦。" "You should go to sleep earlier." ""
-  recall "You should go to sleep earlier." "你好早啲瞓啦。" "You should go to sleep earlier." ""
-  explain "好 + verb phrase + 啦 is friendly advice, not a command. 啦 softens the suggestion."
-  introduce "你唔好飲咁多咖啡啦。" "Don't drink so much coffee." "" ""
-  listen "你唔好飲咁多咖啡啦。" "Don't drink so much coffee." ""
-  recall "Don't drink so much coffee." "你唔好飲咁多咖啡啦。" "Don't drink so much coffee." ""
-  explain "唔好 + verb phrase is negative advice. With 啦 it sounds caring rather than abrupt."
-  introduce "飲咖啡會精神，但係夜晚會瞓唔着。" "Coffee makes you energetic, but at night you won't be able to sleep." "" ""
-  listen "飲咖啡會精神，但係夜晚會瞓唔着。" "Coffee makes you energetic, but at night you won't be able to sleep." ""
-  recall "Coffee makes you energetic, but at night you won't be able to sleep." "飲咖啡會精神，但係夜晚會瞓唔着。" "Coffee makes you energetic, but at night you won't be able to sleep." ""
-  introduce "精神" "Energetic; energy; feeling well." "" ""
-  listen "精神" "Energetic; energy; feeling well." ""
-  recall "You look very energetic today." "你今日好精神。" "You look very energetic today." ""
-  introduce "你早啲瞓，如果唔係聽日冇精神。" "Go to sleep earlier; otherwise you won't have energy tomorrow." "" ""
-  listen "你早啲瞓，如果唔係聽日冇精神。" "Go to sleep earlier; otherwise you won't have energy tomorrow." ""
-  recall "Go to sleep earlier; otherwise you won't have energy tomorrow." "你早啲瞓，如果唔係聽日冇精神。" "Go to sleep earlier; otherwise you won't have energy tomorrow." ""
-  explain "如果唔係 introduces the bad consequence of not following the advice. In fast conversation it is often shortened to 唔係."
-  introduce "你早啲瞓，唔係聽日會好攰。" "Go to sleep earlier; otherwise you'll be very tired tomorrow." "" ""
-  listen "你早啲瞓，唔係聽日會好攰。" "Go to sleep earlier; otherwise you'll be very tired tomorrow." ""
-  recall "Go to sleep earlier; otherwise you'll be very tired tomorrow." "你早啲瞓，唔係聽日會好攰。" "Go to sleep earlier; otherwise you'll be very tired tomorrow." ""
-  explain "The shortened 唔係 means otherwise here. It is not the ordinary negative 唔係 \"is not\"; the first clause supplies the condition."
-  introduce "咁你飲少啲咖啡囉。" "Then drink less coffee." "" ""
-  listen "咁你飲少啲咖啡囉。" "Then drink less coffee." ""
-  recall "Then drink less coffee." "咁你飲少啲咖啡囉。" "Then drink less coffee." ""
-  explain "囉 can present a suggestion as the obvious or accepted option. Use it cautiously: it can sound impatient if the situation is not relaxed."
-  introduce "你想精神就飲咖啡，你想瞓得好就唔好飲。" "If you want energy, drink coffee; if you want to sleep well, don't." "" ""
-  listen "你想精神就飲咖啡，你想瞓得好就唔好飲。" "If you want energy, drink coffee; if you want to sleep well, don't." ""
-  recall "If you want energy, drink coffee; if you want to sleep well, don't." "你想精神就飲咖啡，你想瞓得好就唔好飲。" "If you want energy, drink coffee; if you want to sleep well, don't." ""
-  introduce "你飲咗咖啡，今晚會瞓唔着㗎。" "If you drink coffee, you won't be able to sleep tonight." "" ""
-  listen "你飲咗咖啡，今晚會瞓唔着㗎。" "If you drink coffee, you won't be able to sleep tonight." ""
-  recall "If you drink coffee, you won't be able to sleep tonight." "你飲咗咖啡，今晚會瞓唔着㗎。" "If you drink coffee, you won't be able to sleep tonight." ""
-  explain "Source-based contrast: coffee gives energy but can prevent sleep. The advice forms and the 囉 warning are presented as a modern adaptation of the original teaching point."
-  explain "Oral task: give three pieces of friendly advice using 好…啦, then give the negative warning with 唔好 or 如果唔係."
-  listen "你唔好飲咁多咖啡啦。" "Don't drink so much coffee." ""
-  recall "Don't drink so much coffee." "你唔好飲咁多咖啡啦。" "Don't drink so much coffee." ""
-  explain "Caution: 囉 is conversational and can sound blunt. Prefer 啦 when you want a warm suggestion; use 囉 only with people and situations where that tone is appropriate."
+  explain "FSI Drill 1: Adjective + 過頭 = excessively. 啲湯太熱喇。 (di1 tong1 taai3 jit6 laa3.) → 啲湯熱過頭喇。 (di1 tong1 jit6 gwo3 tau4 laa3.)"
+  narrate [ "en:The adjective plus the suffix means excessively." "yue:啲湯太熱喇。" "yue:啲湯熱過頭喇。" ]
+  recall "Alter: 啲蘋果太酸喇。 (The apples are too sour.). Change the sentence to mean excessively with 過頭. Take your time." "啲蘋果酸過頭喇。" "The apples are too sour." "fsi25c-s-8638abd2d6"
+  narrate [ "en:Change the sentence to mean excessively. Source: The apples are too sour. Take your time." "yue:啲蘋果太酸喇。" "en:Now say the new sentence. Take your time." ]
+  recall "Alter: 啲牛肉太生喇。 (The beef is too raw.). Change the sentence to mean excessively with 過頭. Take your time." "啲牛肉生過頭喇。" "The beef is too raw." "fsi25c-s-7433d8054f"
+  narrate [ "en:Change the sentence to mean excessively. Source: The beef is too raw. Take your time." "yue:啲牛肉太生喇。" "en:Now say the new sentence. Take your time." ]
+  recall "Alter: 啲魚太鹹喇。 (The fish is too salty.). Change the sentence to mean excessively with 過頭. Take your time." "啲魚鹹過頭喇。" "The fish is too salty." "fsi25c-s-1d858b9c41"
+  narrate [ "en:Change the sentence to mean excessively. Source: The fish is too salty. Take your time." "yue:啲魚太鹹喇。" "en:Now say the new sentence. Take your time." ]
+  recall "Alter: 啲咖啡太苦喇。 (The coffee is too bitter.). Change the sentence to mean excessively with 過頭. Take your time." "啲咖啡苦過頭喇。" "The coffee is too bitter." "fsi25c-s-804f9e16be"
+  narrate [ "en:Change the sentence to mean excessively. Source: The coffee is too bitter. Take your time." "yue:啲咖啡太苦喇。" "en:Now say the new sentence. Take your time." ]
+  explain "Back to the conversation. 呢個橙爛咗喇。 (ni1 go3 caang2 laan6 zo2 laa3.) = This orange is rotten. 啲紅蘋果又爽又甜。 (di1 hung4 ping4 gwo2 jau6 song2 jau6 tim4.) = The red apples are crisp and sweet."
+  narrate [ "en:Back to the conversation." "yue:呢個橙爛咗喇。" "en:This orange is rotten." "yue:啲紅蘋果又爽又甜。" "en:The red apples are crisp and sweet." ]
+  recall "Say: This orange is rotten. Take your time." "呢個橙爛咗喇。" "This orange is rotten." "fsi25c-s-5669be6dcc"
+  narrate [ "en:Say: This orange is rotten. Take your time." "en:Now answer. Take your time." ]
+  recall "Say: The red apples are crisp and sweet. Take your time." "啲紅蘋果又爽又甜。" "The red apples are crisp and sweet." "fsi25c-s-b54df27ae7"
+  narrate [ "en:Say: The red apples are crisp and sweet. Take your time." "en:Now answer. Take your time." ]
+  explain "FSI Drill 13: 又…又… joins two qualities. 啲菜又酸又辣，唔好食。 (di1 coi3 jau6 syun1 jau6 laat6, m4 hou2 sik6.) = The food is sour and spicy — not tasty."
+  narrate [ "en:This pattern joins two qualities." "yue:啲菜又酸又辣，唔好食。" ]
+  recall "Combine these two statements into one sentence with 又…又…. The soup is bitter. The soup is salty. Take your time; replay the narration if you need it." "啲湯又苦又鹹，唔好飲。" "The soup is bitter and salty — not good to drink." "fsi25c-s-b979c9ba6a"
+  narrate [ "en:Combine these two statements into one sentence with the pattern both and. The soup is bitter. The soup is salty. Take your time." "yue:啲湯好苦。" "yue:啲湯好鹹。" "en:Now combine them. Take your time." ]
+  recall "Combine these two statements into one sentence with 又…又…. The beef is raw. The beef is salty. Take your time; replay the narration if you need it." "啲牛肉又生又鹹，唔好食。" "The beef is raw and salty — not good to eat." "fsi25c-s-21ef8ddb83"
+  narrate [ "en:Combine these two statements into one sentence with the pattern both and. The beef is raw. The beef is salty. Take your time." "yue:啲牛肉好生。" "yue:啲牛肉好鹹。" "en:Now combine them. Take your time." ]
+  recall "Combine these two statements into one sentence with 又…又…. The apples are crisp. The apples are sweet. Take your time; replay the narration if you need it." "啲蘋果又爽又甜，好好食。" "The apples are crisp and sweet — really good." "fsi25c-s-4399dca96e"
+  narrate [ "en:Combine these two statements into one sentence with the pattern both and. The apples are crisp. The apples are sweet. Take your time." "yue:The apples are crisp. The apples are sweet." "en:Now combine them. Take your time." ]
+  recall "Combine these two statements into one sentence with 又…又…. The food is sour. The food is spicy. Take your time; replay the narration if you need it." "啲菜又酸又辣，唔好食。" "The food is sour and spicy — not tasty." "fsi25c-s-356f3c32af"
+  narrate [ "en:Combine these two statements into one sentence with the pattern both and. The food is sour. The food is spicy. Take your time." "yue:The food is sour. The food is spicy." "en:Now combine them. Take your time." ]
+  recall "Say: Throw it out. Take your time." "咁掉咗佢啦。" "Well then, throw it out." "咁掉咗佢啦。"
+  narrate [ "en:Say: Throw it out. Take your time." "en:Now answer. Take your time." ]
+  explain "Two tones of 咁. 咁多 (gam3 do1) = so much; 咁樣做 (gam2 joeng2 zou6) = do it this way. Use gam2 for manner and such; gam3 for degree."
+  narrate [ "en:The word for so has two tones." "yue:咁多。" "en:So much. This one is a degree." "yue:咁樣做。" "en:Do it this way. This one is manner." ]
+  recall "Say: Do not do it that way. Take your time." "唔好咁樣做。" "Do not do it that way." "fsi25c-s-afe59a13cb"
+  narrate [ "en:Say: Do not do it that way. Take your time." "en:Now answer. Take your time." ]
+  explain "Say It in Cantonese: This soup is bitter and salty both — not at all tasty. Model: 呢個湯又苦又鹹，一啲都唔好飲。 (ni1 go3 tong1 jau6 fu2 jau6 haam4, jat1 di1 dou1 m4 hou2 jam2.)"
+  narrate [ "en:Say: this soup is bitter and salty both, not at all tasty." "yue:呢個湯又苦又鹹，一啲都唔好飲。" ]
+  recall "Say: This soup is bitter and salty — not at all tasty. Take your time." "呢個湯又苦又鹹，一啲都唔好飲。" "This soup is bitter and salty — not at all tasty." "fsi25c-s-7024ea09d0"
+  narrate [ "en:Say: This soup is bitter and salty — not at all tasty. Take your time." "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。 (ngo5 gam1 jat6 jau5 di1 ngo6 ngo2 dei2, soeng2 sik6 di1 tim4 tim2 dei2 ge3 je5.) Say how you feel and what you want."
+  narrate [ "en:Personal response. Model:" "yue:我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。" "en:Say how you feel and what you want." ]
+  recall "Say how you feel and what you want, using 有啲…哋. Take your time." "我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。" "I am a little hungry today; I want something a little sweet." "fsi25c-s-43d27df76b"
+  narrate [ "en:Say how you feel and what you want, using the little-bit pattern. Take your time." "en:Now answer. Take your time." ]
 ]

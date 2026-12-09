@@ -1,40 +1,48 @@
-lesson-title: "Mistaken assumptions"
-lesson-objective: "Use 以為 for a mistaken belief or an uncertain impression, with 仲以為, 添 and 呀 in a bedtime conversation."
+lesson-title: "I thought you had gone to bed"
+lesson-objective: "Use 以為 for a mistaken belief and 仲以為…添 for “and here I thought…”, with natural short replies."
 cards: reduce [
-  explain "FSI source objective (Lesson 25): 以為 for a mistaken belief or an uncertain impression. The mother-and-son bedtime conversation below is a source-based adaptation, not a verbatim transcription."
-  introduce "你快啲瞓啦，聽日要返學呀。" "Go to sleep earlier; you have school tomorrow." "" ""
-  listen "你快啲瞓啦，聽日要返學呀。" "Go to sleep earlier; you have school tomorrow." ""
-  recall "Go to sleep earlier; you have school tomorrow." "你快啲瞓啦，聽日要返學呀。" "Go to sleep earlier; you have school tomorrow." ""
-  introduce "我以為今日唔使返學添。" "I thought I didn't have school today as well." "" ""
-  listen "我以為今日唔使返學添。" "I thought I didn't have school today as well." ""
-  recall "I thought I didn't have school today as well." "我以為今日唔使返學添。" "I thought I didn't have school today as well." ""
-  explain "以為 marks what someone thought before learning otherwise. It can be a firm mistaken belief or only an uncertain impression."
-  introduce "我以為佢病咗，原來佢只係太攰。" "I thought he was ill, but it turns out he was just too tired." "" ""
-  listen "我以為佢病咗，原來佢只係太攰。" "I thought he was ill, but it turns out he was just too tired." ""
-  recall "I thought he was ill, but it turns out he was just too tired." "我以為佢病咗，原來佢只係太攰。" "I thought he was ill, but it turns out he was just too tired." ""
-  explain "仲以為 adds still or also: the speaker had continued to think something. The particle 添 often adds the same sense of an extra, newly realised point."
-  introduce "仲以為" "Still thought; also thought." "" ""
-  listen "仲以為" "Still thought; also thought." ""
-  recall "I still thought today was Saturday." "我仲以為今日係星期六添。" "I still thought today was Saturday." ""
-  introduce "添" "Also; additionally; a newly realised extra point." "" ""
-  listen "添" "Also; additionally; a newly realised extra point." ""
-  recall "I thought so too." "我以為係添。" "I thought so too." ""
-  introduce "呀" "Sentence-final particle softening a statement or question." "" ""
-  listen "呀" "Sentence-final particle softening a statement or question." ""
-  recall "It's Friday, not Saturday." "今日係星期五，唔係星期六呀。" "It's Friday, not Saturday." ""
-  introduce "我仲以為你唔知添。" "I still thought you didn't know." "" ""
-  listen "我仲以為你唔知添。" "I still thought you didn't know." ""
-  recall "I still thought you didn't know." "我仲以為你唔知添。" "I still thought you didn't know." ""
-  explain "Supplementary practice (newly authored): 以為 can also introduce a softer uncertain impression, not only a clear mistake."
-  introduce "我以為你今日唔會嚟，原來你已經到咗。" "I thought you wouldn't come today, but it turns out you have already arrived." "" ""
-  listen "我以為你今日唔會嚟，原來你已經到咗。" "I thought you wouldn't come today, but it turns out you have already arrived." ""
-  recall "I thought you wouldn't come today, but it turns out you have already arrived." "我以為你今日唔會嚟，原來你已經到咗。" "I thought you wouldn't come today, but it turns out you have already arrived." ""
-  introduce "我以為你識講普通話。" "I thought you could speak Mandarin." "" ""
-  listen "我以為你識講普通話。" "I thought you could speak Mandarin." ""
-  recall "I thought you could speak Mandarin." "我以為你識講普通話。" "I thought you could speak Mandarin." ""
-  explain "Source-based dialogue turns use 以為, 仲以為, 添 and 呀. The examples with 普通話 and the arriving friend are newly authored supplementary practice."
-  explain "Oral task: describe one mistaken belief and one uncertain impression from your own week, then correct each with 原來 or the true fact."
-  explain "Oral task: retell the bedtime conversation from the mother's point of view, then from the son's point of view."
-  listen "我以為係呀。" "I thought so." ""
-  recall "I thought so." "我以為係呀。" "I thought so." ""
+  explain "Today: 以為 (ji5 wai4) = thought or believed, often wrongly. 仲以為…添 = and here I thought… The final 添 marks the surprise; it does not mean also."
+  narrate [ "en:Today we learn a verb for a belief that turns out wrong." "yue:以為。" "en:It means thought or believed, often wrongly." "yue:我仲以為你瞓咗添。" "en:And here I thought you had already gone to bed. The final word marks the surprise. It does not mean also." ]
+  explain "Mother: 我仲以為你瞓咗添。 (ngo5 zung6 ji5 wai4 nei5 fan3 zo2 tim1.) Son: 點解仲未瞓呀？ (dim2 gaai2 zung6 mei6 fan3 aa3.)"
+  narrate [ "en:Mother:" "yue:我仲以為你瞓咗添。" "en:Son:" "yue:點解仲未瞓呀？" ]
+  build [ "我" "仲" "以為" "你" "瞓咗" "添" ] "我仲以為你瞓咗添。" "And here I thought you had already gone to bed." "fsi25c-s-1c61731a15"
+  narrate [ "en:Build it backward from the end." "yue:瞓咗添。" "yue:以為你瞓咗添。" "yue:我仲以為你瞓咗添。" ]
+  recall "Say: And here I thought you had already gone to bed. Take your time." "我仲以為你瞓咗添。" "And here I thought you had already gone to bed." "fsi25c-s-1c61731a15"
+  narrate [ "en:Say: And here I thought you had already gone to bed. Take your time." "en:Now answer. Take your time." ]
+  explain "以為 can also be a softer impression: 我以為佢禮拜六唔返工。 (ngo5 ji5 wai4 keoi5 lai5 baai3 luk6 m4 faan1 gung1.) = I thought he did not work on Saturdays."
+  narrate [ "en:It can also mark a softer impression." "yue:我以為佢禮拜六唔返工。" "en:I thought he did not work on Saturdays." ]
+  recall "Say: I thought he did not work on Saturdays. Take your time." "我以為佢禮拜六唔返工。" "I thought he did not work on Saturdays." "fsi25c-s-eb35b1acc0"
+  narrate [ "en:Say: I thought he did not work on Saturdays. Take your time." "en:Now answer. Take your time." ]
+  explain "FSI Drill 10. The other person says something has not happened. Answer with 仲以為…添: And I thought it already had!"
+  narrate [ "en:The other person says something has not happened. Answer: and I thought it already had." "yue:仲以為…添。" ]
+  recall "Listen to the statement and answer with 仲以為…添 (and here I thought…). Statement: I have not woken her up yet. Take your time; replay the statement if you need it." "我仲以為你叫咗佢添。" "And I thought you had already woken her up." "fsi25c-s-3a570a6ffb"
+  narrate [ "en:Listen to the statement and answer with the pattern and here I thought. Statement: I have not woken her up yet. Take your time." "yue:我未叫醒佢喎。" "en:Now answer. Take your time." ]
+  recall "Listen to the statement and answer with 仲以為…添 (and here I thought…). Statement: She has not slept yet. Take your time; replay the statement if you need it." "我仲以為佢瞓咗添。" "And I thought she had already gone to sleep." "fsi25c-s-da64ec3676"
+  narrate [ "en:Listen to the statement and answer with the pattern and here I thought. Statement: She has not slept yet. Take your time." "yue:佢未瞓喎。" "en:Now answer. Take your time." ]
+  recall "Listen to the statement and answer with 仲以為…添 (and here I thought…). Statement: This place is not open at nine. Take your time; replay the statement if you need it." "我仲以為呢度九點開咗門添。" "And I thought this place opened at nine." "fsi25c-s-d1ea7d577c"
+  narrate [ "en:Listen to the statement and answer with the pattern and here I thought. Statement: This place is not open at nine. Take your time." "yue:呢度九點未開門喎。" "en:Now answer. Take your time." ]
+  recall "Listen to the statement and answer with 仲以為…添 (and here I thought…). Statement: The office is not closed at ten. Take your time; replay the statement if you need it." "我仲以為公司十點閂咗門添。" "And I thought the office closed at ten." "fsi25c-s-a9187eab31"
+  narrate [ "en:Listen to the statement and answer with the pattern and here I thought. Statement: The office is not closed at ten. Take your time." "yue:公司十點未閂門㗎。" "en:Now answer. Take your time." ]
+  recall "Listen to the statement and answer with 仲以為…添 (and here I thought…). Statement: Your car is not fixed yet. Take your time; replay the statement if you need it." "我仲以為你架車整好咗添。" "And I thought your car was already fixed." "fsi25c-s-e7b00bb761"
+  narrate [ "en:Listen to the statement and answer with the pattern and here I thought. Statement: Your car is not fixed yet. Take your time." "yue:你架車未整好喎。" "en:Now answer. Take your time." ]
+  recall "Listen to the statement and answer with 仲以為…添 (and here I thought…). Statement: I have not wiped the windowsill clean. Take your time; replay the statement if you need it." "我仲以為你抹乾淨咗個窗台添。" "And I thought you had wiped the windowsill clean." "fsi25c-s-f883f9993e"
+  narrate [ "en:Listen to the statement and answer with the pattern and here I thought. Statement: I have not wiped the windowsill clean. Take your time." "yue:我未抹乾淨個窗台喎。" "en:Now answer. Take your time." ]
+  explain "Natural reply: start with 係呀？ or 哦，係呀？ then give the 以為 clause. Model: 係呀？我仲以為你瞓咗添。 (hai6 aa4? ngo5 zung6 ji5 wai4 nei5 fan3 zo2 tim1.)"
+  narrate [ "en:A natural reply starts with a short reaction, then the thought." "yue:係呀？我仲以為你瞓咗添。" ]
+  recall "Listen to the question and answer aloud in Cantonese. Question: I have not slept yet. Answer in Cantonese. Take your time; replay the question if you need it." "係呀？我仲以為你瞓咗添。" "Really? And here I thought you had already gone to bed." "fsi25c-s-baa2308746"
+  narrate [ "en:Listen to the question and answer aloud in Cantonese. Question: I have not slept yet. Answer in Cantonese. Take your time." "yue:我仲未瞓呀。" "en:Now answer. Take your time." ]
+  explain "Say It in Cantonese: And I thought he had already gotten married. Use 仲以為…添."
+  narrate [ "en:Say: and I thought he had already gotten married." "yue:我仲以為佢已經結咗婚添。" ]
+  recall "Say: And I thought he had already gotten married. Take your time." "我仲以為佢已經結咗婚添。" "And I thought he had already gotten married." "fsi25c-s-9d54d00ec0"
+  narrate [ "en:Say: And I thought he had already gotten married. Take your time." "en:Now answer. Take your time." ]
+  explain "Role-play the opening. Mother thinks the son has gone to bed; the son explains he cannot sleep. Then swap."
+  narrate [ "en:Role-play the opening. Mother thinks the son has gone to bed. The son explains he cannot sleep. Then swap." ]
+  recall "Role-play Mother: And here I thought you had already gone to bed. Take your time." "我仲以為你瞓咗添。" "And here I thought you had already gone to bed." "fsi25c-s-1c61731a15"
+  narrate [ "en:Role-play Mother: And here I thought you had already gone to bed. Take your time." "en:Now answer. Take your time." ]
+  recall "Role-play Son: How come you still have not slept? Take your time." "點解仲未瞓呀？" "How come you still have not slept?" "fsi25c-s-18c31231ed"
+  narrate [ "en:Role-play Son: How come you still have not slept? Take your time." "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 我以為今日會落雨，原來冇。 (ngo5 ji5 wai4 gam1 jat6 wui5 lok6 jyu5, jyun4 loi4 mou5.) Say one thing you thought wrongly today."
+  narrate [ "en:Personal response. Model:" "yue:我以為今日會落雨，原來冇。" "en:Say one thing you thought wrongly today." ]
+  recall "Say one thing you thought wrongly today, using 以為. Take your time." "我以為今日會落雨，原來冇。" "I thought it would rain today, but it did not." "fsi25c-s-4557c47aee"
+  narrate [ "en:Say one thing you thought wrongly today using the verb for a mistaken belief. Take your time." "en:Now answer. Take your time." ]
 ]

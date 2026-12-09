@@ -229,49 +229,63 @@
       "requiresCompletion": false,
       "sourceCourse": "FSI Cantonese Basic Course, Volume 2",
       "sourceLessonNumber": 25,
-      "description": "Separate upper-intermediate entry chapter for students graduating from Mango Cantonese. Listening comprehension and spontaneous spoken Cantonese are the primary objectives; reading Chinese is optional. No prerequisite completion is required.",
+      "description": "Eight-session upper-intermediate conversion of FSI Lesson 25. Covers the complete Basic Conversation, Notes 1–8, Drills 1–13, the listening passage and Say It in Cantonese, with accessible complete-task prompts.",
       "lessons": [
         {
           "id": "fsi-original-25-day-01",
-          "title": "Although... still...",
+          "title": "Although… still…",
           "bundle": "fsi-original-25-day-01",
           "label": "Session 1",
           "sourceSession": 1
         },
         {
           "id": "fsi-original-25-day-02",
-          "title": "Mistaken assumptions",
+          "title": "I thought you had gone to bed",
           "bundle": "fsi-original-25-day-02",
           "label": "Session 2",
           "sourceSession": 2
         },
         {
           "id": "fsi-original-25-day-03",
-          "title": "Describing sensations and food",
+          "title": "A little hungry, a little sour",
           "bundle": "fsi-original-25-day-03",
           "label": "Session 3",
           "sourceSession": 3
         },
         {
           "id": "fsi-original-25-day-04",
-          "title": "Giving advice",
+          "title": "Too sour, too salty",
           "bundle": "fsi-original-25-day-04",
           "label": "Session 4",
           "sourceSession": 4
         },
         {
           "id": "fsi-original-25-day-05",
-          "title": "Indefinite question words",
+          "title": "You had better go to bed",
           "bundle": "fsi-original-25-day-05",
           "label": "Session 5",
           "sourceSession": 5
         },
         {
           "id": "fsi-original-25-day-06",
-          "title": "Integrated oral practice",
+          "title": "Anything, anywhere, anytime",
           "bundle": "fsi-original-25-day-06",
           "label": "Session 6",
           "sourceSession": 6
+        },
+        {
+          "id": "fsi-original-25-day-07",
+          "title": "Nothing, nowhere, nobody",
+          "bundle": "fsi-original-25-day-07",
+          "label": "Session 7",
+          "sourceSession": 7
+        },
+        {
+          "id": "fsi-original-25-day-08",
+          "title": "Put it together",
+          "bundle": "fsi-original-25-day-08",
+          "label": "Session 8",
+          "sourceSession": 8
         }
       ]
     },

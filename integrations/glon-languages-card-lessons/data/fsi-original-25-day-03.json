@@ -1,0 +1,483 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-25-day-03",
+  "bundleHash": "91fc9f77",
+  "goals": {
+    "conversational": [
+      "Say you are a little hungry or cold.",
+      "Describe food that is too sour, salty or bitter.",
+      "Combine two qualities with 又…又…."
+    ],
+    "grammar": [
+      "Form a softened adjective with duplicated syllable + 哋.",
+      "Apply the high rising tone to the second syllable.",
+      "Use Adj + 過頭 for excessively."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Today we talk about food and mild qualities.",
+          "audio": "nar-en-e074be286f"
+        },
+        {
+          "lang": "yue",
+          "text": "肚餓。",
+          "audio": "nar-yue-db0b7a845b"
+        },
+        {
+          "lang": "en",
+          "text": "Hungry.",
+          "audio": "nar-en-b41c93473a"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲。",
+          "audio": "nar-yue-5eeedc46a4"
+        },
+        {
+          "lang": "en",
+          "text": "A little, or some.",
+          "audio": "nar-en-23f29e82e3"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Mother asks if he is hungry. He says:",
+          "audio": "nar-en-f94016aabd"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲餓餓哋。",
+          "audio": "有啲餓餓哋。"
+        },
+        {
+          "lang": "en",
+          "text": "A little hungry. The second syllable rises.",
+          "audio": "nar-en-eb4c2e9310"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Are you hungry? Take your time.",
+          "audio": "nar-en-562e8eb628"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: What would you like to eat? Take your time.",
+          "audio": "nar-en-5a09971630"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Anything is fine. Take your time.",
+          "audio": "nar-en-22521d6e3a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Let me see what is in the fridge first. Take your time.",
+          "audio": "nar-en-c1cf060ee2"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Build it backward from the end.",
+          "audio": "nar-en-a147336316"
+        },
+        {
+          "lang": "yue",
+          "text": "餓餓哋。",
+          "audio": "nar-yue-c89ad6de19"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲餓餓哋。",
+          "audio": "有啲餓餓哋。"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Repeat the adjective and add the suffix to mean a little bit.",
+          "audio": "nar-en-06fd1e0232"
+        },
+        {
+          "lang": "yue",
+          "text": "餓餓哋。",
+          "audio": "nar-yue-c89ad6de19"
+        },
+        {
+          "lang": "yue",
+          "text": "凍凍哋。",
+          "audio": "nar-yue-d563d6f89f"
+        },
+        {
+          "lang": "yue",
+          "text": "辣辣哋。",
+          "audio": "nar-yue-d6e33ec3aa"
+        },
+        {
+          "lang": "yue",
+          "text": "重重哋。",
+          "audio": "nar-yue-2f05d1ee2a"
+        },
+        {
+          "lang": "en",
+          "text": "The second syllable takes a high rising tone, except after tones one and high falling.",
+          "audio": "nar-en-c5e73a8bff"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to four more.",
+          "audio": "nar-en-4326305dd9"
+        },
+        {
+          "lang": "yue",
+          "text": "長長哋。",
+          "audio": "nar-yue-11793aba5e"
+        },
+        {
+          "lang": "yue",
+          "text": "紅紅哋。",
+          "audio": "nar-yue-9787df9a72"
+        },
+        {
+          "lang": "yue",
+          "text": "鹹鹹哋。",
+          "audio": "nar-yue-dafb09f088"
+        },
+        {
+          "lang": "yue",
+          "text": "甜甜哋。",
+          "audio": "nar-yue-16a52768b6"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Expand the plain adjective.",
+          "audio": "nar-en-30627c78c0"
+        },
+        {
+          "lang": "yue",
+          "text": "我想買條紅裙。",
+          "audio": "nar-yue-c8fc8e64a9"
+        },
+        {
+          "lang": "yue",
+          "text": "我想買條紅紅哋嘅裙。",
+          "audio": "fsi25c-s-56301183d2"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Expand the sentence by softening the adjective. Source: I want to buy a red skirt. Take your time.",
+          "audio": "nar-en-23565cc0ec"
+        },
+        {
+          "lang": "yue",
+          "text": "我想買條紅裙。",
+          "audio": "nar-yue-c8fc8e64a9"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "我想買條紅裙。",
+        "jyutping": "ngo5 soeng2 maai5 tiu4 hung4 kwan4.",
+        "english": "I want to buy a red skirt."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Expand the sentence by softening the adjective. Source: I want to eat a salty cake. Take your time.",
+          "audio": "nar-en-b28fb7f0c8"
+        },
+        {
+          "lang": "yue",
+          "text": "我想食塊鹹餅。",
+          "audio": "nar-yue-9b3e21a8e6"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "我想食塊鹹餅。",
+        "jyutping": "ngo5 soeng2 sik6 faai3 haam4 beng2.",
+        "english": "I want to eat a salty cake."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Expand the sentence by softening the adjective. Source: I want to drink a cup of hot tea. Take your time.",
+          "audio": "nar-en-67d2d7e295"
+        },
+        {
+          "lang": "yue",
+          "text": "我想飲杯熱茶。",
+          "audio": "nar-yue-e3b3706675"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "我想飲杯熱茶。",
+        "jyutping": "ngo5 soeng2 jam2 bui1 jit6 caa4.",
+        "english": "I want to drink a cup of hot tea."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Expand the sentence by softening the adjective. Source: I want to buy a small fridge. Take your time.",
+          "audio": "nar-en-4c24a4fca2"
+        },
+        {
+          "lang": "yue",
+          "text": "我想買個細雪櫃。",
+          "audio": "nar-yue-3d3dc647ad"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "我想買個細雪櫃。",
+        "jyutping": "ngo5 soeng2 maai5 go3 sai3 syut3 gwai6.",
+        "english": "I want to buy a small fridge."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Expand the sentence by softening the adjective. Source: I like to eat sour things. Take your time.",
+          "audio": "nar-en-f853a59f82"
+        },
+        {
+          "lang": "yue",
+          "text": "我鍾意食啲酸嘅嘢。",
+          "audio": "nar-yue-30d6d6389e"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "我鍾意食啲酸嘅嘢。",
+        "jyutping": "ngo5 zung1 ji3 sik6 di1 syun1 ge3 je5.",
+        "english": "I like to eat sour things."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Expand the sentence by softening the adjective. Source: I like to drink cold things. Take your time.",
+          "audio": "nar-en-a6a94676e6"
+        },
+        {
+          "lang": "yue",
+          "text": "我鍾意飲啲凍嘅嘢。",
+          "audio": "nar-yue-e349525ee9"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "我鍾意飲啲凍嘅嘢。",
+        "jyutping": "ngo5 zung1 ji3 jam2 di1 dung3 ge3 je5.",
+        "english": "I like to drink cold things."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Expand the sentence by softening the adjective. Source: I want to buy some cheap cloth. Take your time.",
+          "audio": "nar-en-79a9d3d8b4"
+        },
+        {
+          "lang": "yue",
+          "text": "我想買啲平嘅布。",
+          "audio": "nar-yue-e3f6e36a75"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "我想買啲平嘅布。",
+        "jyutping": "ngo5 soeng2 maai5 di1 peng4 ge3 bou3.",
+        "english": "I want to buy some cheap cloth."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Expand the sentence by softening the adjective. Source: I like to eat spicy things. Take your time.",
+          "audio": "nar-en-60e2a4c121"
+        },
+        {
+          "lang": "yue",
+          "text": "我鍾意食啲辣嘅嘢。",
+          "audio": "nar-yue-09e519e675"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "我鍾意食啲辣嘅嘢。",
+        "jyutping": "ngo5 zung1 ji3 sik6 di1 laat6 ge3 je5.",
+        "english": "I like to eat spicy things."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。",
+          "audio": "fsi25c-s-43d27df76b"
+        },
+        {
+          "lang": "en",
+          "text": "Say how you feel and what you want.",
+          "audio": "nar-en-a4ba7fb74c"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say how you feel and what you want, using the little-bit pattern. Take your time.",
+          "audio": "nar-en-1ca33ad586"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

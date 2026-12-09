@@ -1,0 +1,62 @@
+lesson-title: "Put it together"
+lesson-objective: "Consolidate Lesson 25 with the full Basic Conversation, listening, Say It in Cantonese and role-play."
+cards: reduce [
+  explain "Today: put Lesson 25 together. You will hear the late-night conversation again, answer Say It prompts, and do a short listening."
+  narrate [ "en:Today we put Lesson 25 together. You will hear the late-night conversation again, answer Say It prompts, and do a short listening." ]
+  explain "Recap: 以為 for a mistaken belief; 雖然…但係… for contrast; adjective + 哋 for a little; 好…啦 for advice; 如果唔係 for otherwise; question words as indefinites."
+  narrate [ "en:Recap. Use the verb for a mistaken belief. Use the contrast pattern. Soften an adjective. Give advice. Warn with otherwise. Use question words as indefinites." "yue:以為。" "yue:雖然…但係…。" "yue:餓餓哋。" "yue:好去瞓啦。" "yue:如果唔係。" "yue:邊度都得。" ]
+  explain "Basic Conversation, part 1. Mother: 我仲以為你瞓咗添。 Son: 點解仲未瞓呀？ Mother: 雖然眼瞓，但係瞓唔著。 Mother: 你肚餓呀？ Son: 有啲餓餓哋。 Mother: 你想食啲咩嘢呢？ Son: 咩嘢都得。"
+  narrate [ "en:Basic Conversation, part 1. Listen to the exchange." "yue:我仲以為你瞓咗添。" "yue:點解仲未瞓呀？" "yue:雖然眼瞓，但係瞓唔著。" "yue:你肚餓呀？" "yue:有啲餓餓哋。" "yue:你想食啲咩嘢呢？" "yue:咩嘢都得。" ]
+  explain "Basic Conversation, part 2. Son: 睇吓雪櫃有咩先。 呢個橙爛咗喇。 Mother: 咁掉咗佢啦。 啲紅蘋果又爽又甜——食個啦。 Son: 好呀。 Son: 我好攰呀——我去瞓喇。 Mother: 係咯。"
+  narrate [ "en:Basic Conversation, part 2. Listen to the exchange." "yue:睇吓雪櫃有咩先。" "yue:呢個橙爛咗喇。" "yue:咁掉咗佢啦。" "yue:啲紅蘋果又爽又甜——食個啦。" "yue:好呀。" "yue:我好攰呀——我去瞓喇。" "yue:係咯。" ]
+  explain "Basic Conversation, part 3. Mother: 好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。 Son: 聽日唔使咁早叫我。 Mother: 咁幾點叫你呀？ Son: 你幾點起身，就幾點叫我啦。 但係唔好太晏——我唔想遲到。"
+  narrate [ "en:Basic Conversation, part 3. Listen to the exchange." "yue:好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。" "yue:聽日唔使咁早叫我。" "yue:咁幾點叫你呀？" "yue:你幾點起身，就幾點叫我啦。" "yue:但係唔好太晏——我唔想遲到。" ]
+  recall "Who thought the other person had gone to bed? Answer in Cantonese. Take your time." "個仔以為媽媽瞓咗。" "The son thought the mother had gone to bed." "fsi25c-s-3ffb2e26c7"
+  narrate [ "en:Who thought the other person had gone to bed? Answer in Cantonese. Take your time." "en:Now answer. Take your time." ]
+  recall "Why can the mother not sleep? Answer in Cantonese. Take your time." "佢雖然眼瞓，但係瞓唔著。" "Although she is sleepy, she cannot get to sleep." "fsi25c-s-839c1c053a"
+  narrate [ "en:Why can the mother not sleep? Answer in Cantonese. Take your time." "en:Now answer. Take your time." ]
+  explain "Say It in Cantonese. Answer in Cantonese before you reveal. Use the model as one possible answer."
+  narrate [ "en:Say It in Cantonese. Answer in Cantonese before you reveal. The model is one possible answer." ]
+  recall "Say: It is hotter than blazes today! Take your time." "今日熱到死！" "It is hotter than blazes today!" "fsi25c-s-296e424366"
+  narrate [ "en:Say: It is hotter than blazes today! Take your time." "en:Now answer. Take your time." ]
+  recall "Say: His younger brother has not gotten married yet. Take your time." "佢細佬仲未結婚。" "His younger brother has not gotten married yet." "fsi25c-s-2220d9c28f"
+  narrate [ "en:Say: His younger brother has not gotten married yet. Take your time." "en:Now answer. Take your time." ]
+  recall "Say: What time do you close? Take your time." "你哋幾點閂門呀？" "What time do you close?" "fsi25c-s-5fd0f4f051"
+  narrate [ "en:Say: What time do you close? Take your time." "en:Now answer. Take your time." ]
+  recall "Say: You had better get to the bank and get some money, otherwise you will not have money to pay the helper. Take your time." "你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。" "You had better get to the bank and get some money, otherwise you will not have money to pay the helper." "fsi25c-s-25b6c71c6d"
+  narrate [ "en:Say: You had better get to the bank and get some money, otherwise you will not have money to pay the helper. Take your time." "en:Now answer. Take your time." ]
+  recall "Say: How come you are up so early? Take your time." "點解你咁早起身呀？" "How come you are up so early?" "fsi25c-s-79178f91ad"
+  narrate [ "en:Say: How come you are up so early? Take your time." "en:Now answer. Take your time." ]
+  recall "Say: Which do you like better, Cantonese food or Shanghai food? Take your time." "你鍾意廣東菜定上海菜多啲呀？" "Which do you like better, Cantonese food or Shanghai food?" "fsi25c-s-987f2a9731"
+  narrate [ "en:Say: Which do you like better, Cantonese food or Shanghai food? Take your time." "en:Now answer. Take your time." ]
+  recall "Say: Are you thirsty? Take your time." "你口渴呀？" "Are you thirsty?" "fsi25c-s-e924157b1d"
+  narrate [ "en:Say: Are you thirsty? Take your time." "en:Now answer. Take your time." ]
+  explain "Reply side. That is what I say too: 我都係咁話。 (ngo5 dou1 hai6 gam2 waa6.) Well then, throw it out: 咁掉咗佢啦！ (gam2 diu6 zo2 keoi5 laa1!) And I thought he had already gotten married: 我仲以為佢已經結咗婚添。"
+  narrate [ "en:Now the reply side." "yue:我都係咁話。" "en:That is what I say too." "yue:咁掉咗佢啦！" "en:Well then, throw it out." "yue:我仲以為佢已經結咗婚添。" "en:And I thought he had already gotten married." ]
+  recall "Reply: That is what I say too. Take your time." "我都係咁話。" "That is what I say too." "fsi25c-s-db1a33eef9"
+  narrate [ "en:Reply: That is what I say too. Take your time." "en:Now answer. Take your time." ]
+  recall "Reply: Well then, throw it out! Take your time." "咁掉咗佢啦！" "Well then, throw it out!" "fsi25c-s-13c63fa3c0"
+  narrate [ "en:Reply: Well then, throw it out! Take your time." "en:Now answer. Take your time." ]
+  recall "Reply: And I thought he had already gotten married. Take your time." "我仲以為佢已經結咗婚添。" "And I thought he had already gotten married." "fsi25c-s-9d54d00ec0"
+  narrate [ "en:Reply: And I thought he had already gotten married. Take your time." "en:Now answer. Take your time." ]
+  recall "Reply: We close at 5:30. Take your time." "我哋五點半閂門。" "We close at 5:30." "fsi25c-s-fed801abf8"
+  narrate [ "en:Reply: We close at 5:30. Take your time." "en:Now answer. Take your time." ]
+  recall "Reply: Well then, do not eat it. Take your time." "咁就唔好食啦。" "Well then, do not eat it." "fsi25c-s-fc5b0496ee"
+  narrate [ "en:Reply: Well then, do not eat it. Take your time." "en:Now answer. Take your time." ]
+  recall "Reply: You are right. Tomorrow is the first. Take your time." "你講得啱。聽日一號。" "You are right. Tomorrow is the first." "fsi25c-s-fbf859a710"
+  narrate [ "en:Reply: You are right. Tomorrow is the first. Take your time." "en:Now answer. Take your time." ]
+  explain "Role-play the whole late-night conversation. Mother is reading; the son comes in. Use 以為, 雖然…但係…, food, and advice. Then swap roles."
+  narrate [ "en:Role-play the whole late-night conversation. Mother is reading. The son comes in. Use the mistaken-belief verb, the contrast pattern, food, and advice. Then swap roles." ]
+  recall "Role-play Mother: And here I thought you had already gone to bed. Take your time." "我仲以為你瞓咗添。" "And here I thought you had already gone to bed." "fsi25c-s-1c61731a15"
+  narrate [ "en:Role-play Mother: And here I thought you had already gone to bed. Take your time." "en:Now answer. Take your time." ]
+  recall "Role-play Son: How come you still have not slept? Take your time." "點解仲未瞓呀？" "How come you still have not slept?" "fsi25c-s-18c31231ed"
+  narrate [ "en:Role-play Son: How come you still have not slept? Take your time." "en:Now answer. Take your time." ]
+  recall "Role-play Mother: Although I am sleepy, I cannot get to sleep. Take your time." "雖然眼瞓，但係瞓唔著。" "Although I am sleepy, I cannot get to sleep." "fsi25c-s-d164870263"
+  narrate [ "en:Role-play Mother: Although I am sleepy, I cannot get to sleep. Take your time." "en:Now answer. Take your time." ]
+  recall "Role-play Son: You had better go to bed, otherwise you will not have energy tomorrow. Take your time." "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。" "You had better go to bed — otherwise you will not have enough energy tomorrow." "fsi25c-s-6602a80435"
+  narrate [ "en:Role-play Son: You had better go to bed, otherwise you will not have energy tomorrow. Take your time." "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 我雖然返工好忙，但係我每日都聽廣東話；夜晚有啲餓餓哋，就食個蘋果。 (ngo5 seoi1 jin4 faan1 gung1 hou2 mong4, daan6 hai6 ngo5 mui5 jat6 dou1 teng1 gwong2 dung1 waa2; je6 maan5 jau5 di1 ngo6 ngo2 dei2, zau6 sik6 go3 ping4 gwo2.) Say two true things about your week."
+  narrate [ "en:Personal response. Model:" "yue:我雖然返工好忙，但係我每日都聽廣東話；夜晚有啲餓餓哋，就食個蘋果。" "en:Say two true things about your week." ]
+  recall "Say two true things about your week using Lesson 25 patterns. Take your time." "我雖然返工好忙，但係我每日都聽廣東話；夜晚有啲餓餓哋，就食個蘋果。" "Although I am busy at work, I listen to Cantonese every day; in the evening, if I am a little hungry, I eat an apple." "fsi25c-s-b991392cd9"
+  narrate [ "en:Say two true things about your week using Lesson 25 patterns. Take your time." "en:Now answer. Take your time." ]
+]

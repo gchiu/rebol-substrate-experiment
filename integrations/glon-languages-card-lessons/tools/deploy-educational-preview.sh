@@ -9,6 +9,7 @@
 #   PREVIEW_AUTH        Basic auth for the port-9466 preview (default canto:test)
 #   PREVIEW_TRUST_AUTH  Basic auth for preview.canto.tungjung.nz (if available)
 #   PREVIEW_KEEP        Number of old releases to retain (default 3)
+#   PREVIEW_LESSON_COUNT Expected curriculum lesson count (default 50)
 set -eu
 
 WEB_DIR=${1:?usage: deploy-educational-preview.sh /path/to/prepared/web}
@@ -68,8 +69,9 @@ verify_url() {
     [ "$local_sha" = "$remote_sha" ] || { echo "$label hash mismatch: $rel" >&2; return 1; }
   done
   count=$(curl $curl_args "$base/student/curriculum.json" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(sum(len(u.get("lessons",[])) for u in d.get("units",[])))')
-  [ "$count" = "50" ] || { echo "$label lesson count: $count" >&2; return 1; }
-  echo "$label OK: $BUILD, 50 lessons"
+  expected=${PREVIEW_LESSON_COUNT:-50}
+  [ "$count" = "$expected" ] || { echo "$label lesson count: $count (expected $expected)" >&2; return 1; }
+  echo "$label OK: $BUILD, $count lessons"
 }
 
 echo "active root: $CUR -> $(readlink "$CUR")"

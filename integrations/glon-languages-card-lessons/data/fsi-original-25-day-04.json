@@ -1,0 +1,464 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-25-day-04",
+  "bundleHash": "ab249c32",
+  "goals": {
+    "conversational": [
+      "Say you are a little hungry or cold.",
+      "Describe food that is too sour, salty or bitter.",
+      "Combine two qualities with 又…又…."
+    ],
+    "grammar": [
+      "Form a softened adjective with duplicated syllable + 哋.",
+      "Apply the high rising tone to the second syllable.",
+      "Use Adj + 過頭 for excessively."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The adjective plus the suffix means excessively.",
+          "audio": "nar-en-3282f733b8"
+        },
+        {
+          "lang": "yue",
+          "text": "啲湯太熱喇。",
+          "audio": "nar-yue-88a82b252a"
+        },
+        {
+          "lang": "yue",
+          "text": "啲湯熱過頭喇。",
+          "audio": "nar-yue-e74e7316dd"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Change the sentence to mean excessively. Source: The apples are too sour. Take your time.",
+          "audio": "nar-en-6363904467"
+        },
+        {
+          "lang": "yue",
+          "text": "啲蘋果太酸喇。",
+          "audio": "nar-yue-cba7e296d1"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "啲蘋果太酸喇。",
+        "jyutping": "di1 ping4 gwo2 taai3 syun1 laa3.",
+        "english": "The apples are too sour."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Change the sentence to mean excessively. Source: The beef is too raw. Take your time.",
+          "audio": "nar-en-3295910316"
+        },
+        {
+          "lang": "yue",
+          "text": "啲牛肉太生喇。",
+          "audio": "nar-yue-ab5342cf55"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "啲牛肉太生喇。",
+        "jyutping": "di1 ngau4 juk6 taai3 saang1 laa3.",
+        "english": "The beef is too raw."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Change the sentence to mean excessively. Source: The fish is too salty. Take your time.",
+          "audio": "nar-en-e2bfb4918c"
+        },
+        {
+          "lang": "yue",
+          "text": "啲魚太鹹喇。",
+          "audio": "nar-yue-d2812a6487"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "啲魚太鹹喇。",
+        "jyutping": "di1 jyu2 taai3 haam4 laa3.",
+        "english": "The fish is too salty."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Change the sentence to mean excessively. Source: The coffee is too bitter. Take your time.",
+          "audio": "nar-en-f01c7f7f6f"
+        },
+        {
+          "lang": "yue",
+          "text": "啲咖啡太苦喇。",
+          "audio": "nar-yue-90c00ae694"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "啲咖啡太苦喇。",
+        "jyutping": "di1 gaa3 fe1 taai3 fu2 laa3.",
+        "english": "The coffee is too bitter."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Back to the conversation.",
+          "audio": "nar-en-314699a8d2"
+        },
+        {
+          "lang": "yue",
+          "text": "呢個橙爛咗喇。",
+          "audio": "fsi25c-s-5669be6dcc"
+        },
+        {
+          "lang": "en",
+          "text": "This orange is rotten.",
+          "audio": "nar-en-8c1029ec0c"
+        },
+        {
+          "lang": "yue",
+          "text": "啲紅蘋果又爽又甜。",
+          "audio": "fsi25c-s-b54df27ae7"
+        },
+        {
+          "lang": "en",
+          "text": "The red apples are crisp and sweet.",
+          "audio": "nar-en-3d5cdc904f"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: This orange is rotten. Take your time.",
+          "audio": "nar-en-7ba2bf4f75"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The red apples are crisp and sweet. Take your time.",
+          "audio": "nar-en-9fb3bc4853"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "This pattern joins two qualities.",
+          "audio": "nar-en-f76ecb359f"
+        },
+        {
+          "lang": "yue",
+          "text": "啲菜又酸又辣，唔好食。",
+          "audio": "fsi25c-s-356f3c32af"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Combine these two statements into one sentence with the pattern both and. The soup is bitter. The soup is salty. Take your time.",
+          "audio": "nar-en-55261cc44d"
+        },
+        {
+          "lang": "yue",
+          "text": "啲湯好苦。",
+          "audio": "nar-yue-6ce3bf260c"
+        },
+        {
+          "lang": "yue",
+          "text": "啲湯好鹹。",
+          "audio": "nar-yue-d9eb9e37d8"
+        },
+        {
+          "lang": "en",
+          "text": "Now combine them. Take your time.",
+          "audio": "nar-en-1e5208c113"
+        }
+      ],
+      "cue": {
+        "text": "啲湯好苦。啲湯好鹹。",
+        "jyutping": "di1 tong1 hou2 fu2. di1 tong1 hou2 haam4.",
+        "english": "The soup is bitter. The soup is salty."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Combine these two statements into one sentence with the pattern both and. The beef is raw. The beef is salty. Take your time.",
+          "audio": "nar-en-e5ae10c342"
+        },
+        {
+          "lang": "yue",
+          "text": "啲牛肉好生。",
+          "audio": "nar-yue-530d384d97"
+        },
+        {
+          "lang": "yue",
+          "text": "啲牛肉好鹹。",
+          "audio": "nar-yue-24eef411d9"
+        },
+        {
+          "lang": "en",
+          "text": "Now combine them. Take your time.",
+          "audio": "nar-en-1e5208c113"
+        }
+      ],
+      "cue": {
+        "text": "啲牛肉好生。啲牛肉好鹹。",
+        "jyutping": "di1 ngau4 juk6 hou2 saang1. di1 ngau4 juk6 hou2 haam4.",
+        "english": "The beef is raw. The beef is salty."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Combine these two statements into one sentence with the pattern both and. The apples are crisp. The apples are sweet. Take your time.",
+          "audio": "nar-en-829ea7764e"
+        },
+        {
+          "lang": "yue",
+          "text": "The apples are crisp. The apples are sweet.",
+          "audio": "nar-yue-3235a52724"
+        },
+        {
+          "lang": "en",
+          "text": "Now combine them. Take your time.",
+          "audio": "nar-en-1e5208c113"
+        }
+      ],
+      "cue": {
+        "text": "啲蘋果好爽。啲蘋果好甜。",
+        "jyutping": "di1 ping4 gwo2 hou2 song2. di1 ping4 gwo2 hou2 tim4.",
+        "english": "The apples are crisp. The apples are sweet."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Combine these two statements into one sentence with the pattern both and. The food is sour. The food is spicy. Take your time.",
+          "audio": "nar-en-46bebc1232"
+        },
+        {
+          "lang": "yue",
+          "text": "The food is sour. The food is spicy.",
+          "audio": "nar-yue-a5a52e00a5"
+        },
+        {
+          "lang": "en",
+          "text": "Now combine them. Take your time.",
+          "audio": "nar-en-1e5208c113"
+        }
+      ],
+      "cue": {
+        "text": "啲菜好酸。啲菜好辣。",
+        "jyutping": "di1 coi3 hou2 syun1. di1 coi3 hou2 laat6.",
+        "english": "The food is sour. The food is spicy."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Throw it out. Take your time.",
+          "audio": "nar-en-840aa57665"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The word for so has two tones.",
+          "audio": "nar-en-301d6e44d8"
+        },
+        {
+          "lang": "yue",
+          "text": "咁多。",
+          "audio": "nar-yue-c45a8f2cd3"
+        },
+        {
+          "lang": "en",
+          "text": "So much. This one is a degree.",
+          "audio": "nar-en-8d59d4beb7"
+        },
+        {
+          "lang": "yue",
+          "text": "咁樣做。",
+          "audio": "nar-yue-2063184141"
+        },
+        {
+          "lang": "en",
+          "text": "Do it this way. This one is manner.",
+          "audio": "nar-en-fa56f41d1e"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do not do it that way. Take your time.",
+          "audio": "nar-en-5c5f35c533"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: this soup is bitter and salty both, not at all tasty.",
+          "audio": "nar-en-1e37cd1eda"
+        },
+        {
+          "lang": "yue",
+          "text": "呢個湯又苦又鹹，一啲都唔好飲。",
+          "audio": "fsi25c-s-7024ea09d0"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: This soup is bitter and salty — not at all tasty. Take your time.",
+          "audio": "nar-en-42367f058a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。",
+          "audio": "fsi25c-s-43d27df76b"
+        },
+        {
+          "lang": "en",
+          "text": "Say how you feel and what you want.",
+          "audio": "nar-en-a4ba7fb74c"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say how you feel and what you want, using the little-bit pattern. Take your time.",
+          "audio": "nar-en-1ca33ad586"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

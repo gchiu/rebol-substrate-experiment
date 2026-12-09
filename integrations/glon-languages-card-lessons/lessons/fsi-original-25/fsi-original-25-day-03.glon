@@ -1,44 +1,44 @@
-lesson-title: "Describing sensations and food"
-lesson-objective: "Describe mild sensations with reduplicated adjectives plus 哋, and talk about hunger, sleepiness and food."
+lesson-title: "A little hungry, a little sour"
+lesson-objective: "Talk about hunger and food, and soften adjectives with a duplicated syllable + 哋 and the FSI tone change."
 cards: reduce [
-  explain "FSI source objective (Lesson 25): adjective reduplication with 哋 and the food-and-sensation vocabulary of the mother-and-son conversation. The dialogue below is a source-based adaptation."
-  introduce "你肚餓呀？" "Are you hungry?" "" ""
-  listen "你肚餓呀？" "Are you hungry?" ""
-  recall "Are you hungry?" "你肚餓呀？" "Are you hungry?" ""
-  introduce "有啲餓餓哋。" "A little hungry." "" ""
-  listen "有啲餓餓哋。" "A little hungry." ""
-  recall "A little hungry." "有啲餓餓哋。" "A little hungry." ""
-  explain "Repeating an adjective and adding 哋 softens it: 餓餓哋 is a little hungry, not very hungry. The reduplicated syllable may carry a changed tone in context; listen to the recording rather than inferring the tone from the written form."
-  introduce "餓餓哋" "A little hungry." "" ""
-  listen "餓餓哋" "A little hungry." ""
-  recall "I am a little hungry." "我有啲餓餓哋。" "I am a little hungry." ""
-  introduce "凍凍哋" "A little cold." "" ""
-  listen "凍凍哋" "A little cold." ""
-  recall "My hands are a little cold." "我雙手凍凍哋。" "My hands are a little cold." ""
-  introduce "辣辣哋" "A little spicy." "" ""
-  listen "辣辣哋" "A little spicy." ""
-  recall "This curry is a little spicy." "呢啲咖喱辣辣哋。" "This curry is a little spicy." ""
-  introduce "重重哋" "A little heavy." "" ""
-  listen "重重哋" "A little heavy." ""
-  recall "This bag is a little heavy." "個袋重重哋。" "This bag is a little heavy." ""
-  introduce "雪櫃有生果，不過有啲爛，唔好食喇。" "There is fruit in the fridge, but some is spoiled; don't eat it." "" ""
-  listen "雪櫃有生果，不過有啲爛，唔好食喇。" "There is fruit in the fridge, but some is spoiled; don't eat it." ""
-  recall "There is fruit in the fridge, but some is spoiled; don't eat it." "雪櫃有生果，不過有啲爛，唔好食喇。" "There is fruit in the fridge, but some is spoiled; don't eat it." ""
-  introduce "雪櫃" "Refrigerator." "" ""
-  listen "雪櫃" "Refrigerator." ""
-  introduce "生果" "Fruit." "" ""
-  introduce "爛" "Spoiled; rotten." "" ""
-  recall "The fruit is spoiled; don't eat it." "啲生果爛咗，唔好食喇。" "The fruit is spoiled; don't eat it." ""
-  introduce "咁掉咗佢啦。" "Then throw it away." "" ""
-  listen "咁掉咗佢啦。" "Then throw it away." ""
-  recall "Then throw it away." "咁掉咗佢啦。" "Then throw it away." ""
-  introduce "呢個蘋果又脆又甜，你食啦。" "This apple is both crisp and sweet; eat it." "" ""
-  listen "呢個蘋果又脆又甜，你食啦。" "This apple is both crisp and sweet; eat it." ""
-  recall "This apple is both crisp and sweet; eat it." "呢個蘋果又脆又甜，你食啦。" "This apple is both crisp and sweet; eat it." ""
-  explain "又…又… joins two good or two bad qualities: 又脆又甜 is both crisp and sweet. Use it to describe food, weather or a person."
-  introduce "我好眼瞓，想瞓覺。" "I am very sleepy; I want to sleep." "" ""
-  listen "我好眼瞓，想瞓覺。" "I am very sleepy; I want to sleep." ""
-  recall "I am very sleepy; I want to sleep." "我好眼瞓，想瞓覺。" "I am very sleepy; I want to sleep." ""
-  explain "Source-based dialogue vocabulary: 肚餓, 眼瞓, 雪櫃, 生果, 爛, 掉, 脆, 甜. The reduplicated forms 餓餓哋, 凍凍哋, 辣辣哋 and 重重哋 are newly authored supplementary drills."
-  explain "Oral task: describe three mild sensations using adjective + 哋, then describe a food with 又…又…."
+  explain "Today: food and mild qualities. 肚餓 (tou5 ngo6) = hungry. 有啲 (jau5 di1) = a little, or some."
+  narrate [ "en:Today we talk about food and mild qualities." "yue:肚餓。" "en:Hungry." "yue:有啲。" "en:A little, or some." ]
+  explain "Mother: 你肚餓呀？ Son: 有啲餓餓哋。 (jau5 di1 ngo6 ngo2 dei2.) = A little hungry. Notice the second 餓 rises: ngo6 ngo2 dei2."
+  narrate [ "en:Mother asks if he is hungry. He says:" "yue:有啲餓餓哋。" "en:A little hungry. The second syllable rises." ]
+  recall "Ask: Are you hungry? Take your time." "你肚餓呀？" "Are you hungry?" "你肚餓呀？"
+  narrate [ "en:Ask: Are you hungry? Take your time." "en:Now answer. Take your time." ]
+  recall "Ask: What would you like to eat? Take your time." "你想食啲咩嘢呢？" "What would you like to eat?" "fsi25c-s-5dbe4015ca"
+  narrate [ "en:Ask: What would you like to eat? Take your time." "en:Now answer. Take your time." ]
+  recall "Say: Anything is fine. Take your time." "咩嘢都得。" "Anything is fine." "fsi25c-s-fc7a68a3fc"
+  narrate [ "en:Say: Anything is fine. Take your time." "en:Now answer. Take your time." ]
+  recall "Say: Let me see what is in the fridge first. Take your time." "睇吓雪櫃有咩先。" "Let me see what is in the fridge first." "fsi25c-s-32f429ea92"
+  narrate [ "en:Say: Let me see what is in the fridge first. Take your time." "en:Now answer. Take your time." ]
+  build [ "有啲" "餓" "餓" "哋" ] "有啲餓餓哋。" "A little hungry." "有啲餓餓哋。"
+  narrate [ "en:Build it backward from the end." "yue:餓餓哋。" "yue:有啲餓餓哋。" ]
+  explain "Note 3. Repeat the adjective and add 哋 to mean a little bit. The second syllable takes a high rising tone, except after tones 1 and high falling. 餓 ngo6 → 餓餓哋 ngo6 ngo2 dei2. 凍 dung3 → 凍凍哋 dung3 dung2 dei2. 辣 laat6 → 辣辣哋 laat6 laat2 dei2. 重 cung5 → 重重哋 cung5 cung2 dei2."
+  narrate [ "en:Repeat the adjective and add the suffix to mean a little bit." "yue:餓餓哋。" "yue:凍凍哋。" "yue:辣辣哋。" "yue:重重哋。" "en:The second syllable takes a high rising tone, except after tones one and high falling." ]
+  explain "More examples: 長長哋 (coeng4 coeng2 dei2) fairly long; 紅紅哋 (hung4 hung2 dei2) with some red; 鹹鹹哋 (haam4 haam2 dei2) a little salty; 甜甜哋 (tim4 tim2 dei2) a little sweet."
+  narrate [ "en:Listen to four more." "yue:長長哋。" "yue:紅紅哋。" "yue:鹹鹹哋。" "yue:甜甜哋。" ]
+  explain "FSI Drill 2: expand a plain adjective. 我想買條紅裙。 (ngo5 soeng2 maai5 tiu4 hung4 kwan4.) → 我想買條紅紅哋嘅裙。"
+  narrate [ "en:Expand the plain adjective." "yue:我想買條紅裙。" "yue:我想買條紅紅哋嘅裙。" ]
+  recall "Expand: 我想買條紅裙。 (I want to buy a red skirt.) Say the softened version with a duplicated adjective and 哋. Take your time." "我想買條紅紅哋嘅裙。" "I want to buy a skirt with some red in it." "fsi25c-s-56301183d2"
+  narrate [ "en:Expand the sentence by softening the adjective. Source: I want to buy a red skirt. Take your time." "yue:我想買條紅裙。" "en:Now say the new sentence. Take your time." ]
+  recall "Expand: 我想食塊鹹餅。 (I want to eat a salty cake.) Say the softened version with a duplicated adjective and 哋. Take your time." "我想食塊鹹鹹哋嘅餅。" "I want to eat a cake that is a little salty." "fsi25c-s-c4d11d7cba"
+  narrate [ "en:Expand the sentence by softening the adjective. Source: I want to eat a salty cake. Take your time." "yue:我想食塊鹹餅。" "en:Now say the new sentence. Take your time." ]
+  recall "Expand: 我想飲杯熱茶。 (I want to drink a cup of hot tea.) Say the softened version with a duplicated adjective and 哋. Take your time." "我想飲杯熱熱哋嘅茶。" "I want to drink a cup of tea that is hot but not too hot." "fsi25c-s-33e840088e"
+  narrate [ "en:Expand the sentence by softening the adjective. Source: I want to drink a cup of hot tea. Take your time." "yue:我想飲杯熱茶。" "en:Now say the new sentence. Take your time." ]
+  recall "Expand: 我想買個細雪櫃。 (I want to buy a small fridge.) Say the softened version with a duplicated adjective and 哋. Take your time." "我想買個細細哋嘅雪櫃。" "I want to buy a fairly small fridge." "fsi25c-s-cd3482b63c"
+  narrate [ "en:Expand the sentence by softening the adjective. Source: I want to buy a small fridge. Take your time." "yue:我想買個細雪櫃。" "en:Now say the new sentence. Take your time." ]
+  recall "Expand: 我鍾意食啲酸嘅嘢。 (I like to eat sour things.) Say the softened version with a duplicated adjective and 哋. Take your time." "我鍾意食啲酸酸哋嘅嘢。" "I like to eat things that are a little sour." "fsi25c-s-0a0ca3e12a"
+  narrate [ "en:Expand the sentence by softening the adjective. Source: I like to eat sour things. Take your time." "yue:我鍾意食啲酸嘅嘢。" "en:Now say the new sentence. Take your time." ]
+  recall "Expand: 我鍾意飲啲凍嘅嘢。 (I like to drink cold things.) Say the softened version with a duplicated adjective and 哋. Take your time." "我鍾意飲啲凍凍哋嘅嘢。" "I like to drink things that are a little cold." "fsi25c-s-af67e11ae0"
+  narrate [ "en:Expand the sentence by softening the adjective. Source: I like to drink cold things. Take your time." "yue:我鍾意飲啲凍嘅嘢。" "en:Now say the new sentence. Take your time." ]
+  recall "Expand: 我想買啲平嘅布。 (I want to buy some cheap cloth.) Say the softened version with a duplicated adjective and 哋. Take your time." "我想買啲平平哋嘅布。" "I want to buy some fairly cheap cloth." "fsi25c-s-0e77add6d7"
+  narrate [ "en:Expand the sentence by softening the adjective. Source: I want to buy some cheap cloth. Take your time." "yue:我想買啲平嘅布。" "en:Now say the new sentence. Take your time." ]
+  recall "Expand: 我鍾意食啲辣嘅嘢。 (I like to eat spicy things.) Say the softened version with a duplicated adjective and 哋. Take your time." "我鍾意食啲辣辣哋嘅嘢。" "I like to eat things that are a little spicy." "fsi25c-s-eff8cf6712"
+  narrate [ "en:Expand the sentence by softening the adjective. Source: I like to eat spicy things. Take your time." "yue:我鍾意食啲辣嘅嘢。" "en:Now say the new sentence. Take your time." ]
+  explain "Personal response. Model: 我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。 (ngo5 gam1 jat6 jau5 di1 ngo6 ngo2 dei2, soeng2 sik6 di1 tim4 tim2 dei2 ge3 je5.) Say how you feel and what you want."
+  narrate [ "en:Personal response. Model:" "yue:我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。" "en:Say how you feel and what you want." ]
+  recall "Say how you feel and what you want, using 有啲…哋. Take your time." "我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。" "I am a little hungry today; I want something a little sweet." "fsi25c-s-43d27df76b"
+  narrate [ "en:Say how you feel and what you want, using the little-bit pattern. Take your time." "en:Now answer. Take your time." ]
 ]
