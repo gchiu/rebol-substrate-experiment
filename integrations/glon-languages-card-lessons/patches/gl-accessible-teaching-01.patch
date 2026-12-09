@@ -1,0 +1,134 @@
+--- a/web/style.css
++++ b/web/style.css
+@@ -5,7 +5,7 @@
+ 
+ @font-face {
+   font-family: 'CantoFont';
+-  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261210-layout-fix-01') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261210-accessible-teaching-01') format('truetype');
+   font-weight: normal; font-style: normal; font-display: block;
+ }
+ 
+@@ -129,7 +129,7 @@
+ /* ---- GL-PED-1A progressive teaching sequence ---- */
+ .teacher { font-size: .74rem; color: var(--muted); max-width: 52rem; line-height: 1.5; text-transform: uppercase; letter-spacing: .09em; font-weight: 800; }
+ .teacher-note { font-size: .92rem; color: var(--muted); max-width: 44rem; line-height: 1.45; }
+-.prompt-en { font-size: clamp(1.35rem, 2.4vw, 2rem); color: var(--text); font-weight: 700; max-width: 52rem; line-height: 1.35; }
++.prompt-en { font-size: clamp(1.5rem, 2.7vw, 2.35rem); color: var(--text); font-weight: 700; max-width: 60rem; line-height: 1.45; overflow-wrap: anywhere; }
+ .card.progressive { gap: .8rem; }
+ .target.small { font-size: clamp(2rem, 5vw, 3.2rem); }
+ .prompt-target { margin: .35rem 0 .55rem; }
+@@ -168,7 +168,7 @@
+ .seg[data-seg-id='4'] { border-bottom-style: double; }
+ 
+ .jyutping { font-size: clamp(1.15rem, 1.7vw, 1.65rem); color: var(--muted); font-style: italic; background: var(--surface-2); border-radius: 999px; padding: .12rem .7rem; }
+-.english { font-size: clamp(1.25rem, 2.1vw, 1.85rem); color: var(--muted); font-weight: 500; max-width: 54rem; line-height: 1.5; }
++.english { font-size: clamp(1.35rem, 2.3vw, 2rem); color: var(--muted); font-weight: 500; max-width: 60rem; line-height: 1.55; }
+ 
+ /* display modes */
+ .mode-ordinary .target,
+@@ -265,8 +265,9 @@
+   .target { font-size: clamp(2.6rem, 12vw, 4.2rem); }
+   .mode-annotated .target,
+   .mode-natural .target { font-size: min(calc(var(--target-size) * 2.6), 30vw); }
+-  .english { font-size: clamp(1.15rem, 4.2vw, 1.5rem); }
+-  .jyutping { font-size: clamp(1rem, 3.8vw, 1.3rem); }
++  .prompt-en { font-size: clamp(1.4rem, 5.6vw, 1.9rem); line-height: 1.45; }
++  .english { font-size: clamp(1.2rem, 4.5vw, 1.6rem); }
++  .jyutping { font-size: clamp(1.05rem, 4vw, 1.35rem); }
+   .grammar-note { text-align: left; padding: .85rem 1rem; }
+   .grammar-note .zh { font-size: 1.25em; }
+   .audio-btn { width: 4.25rem; height: 4.25rem; }
+--- a/web/version.js
++++ b/web/version.js
+@@ -2,7 +2,7 @@
+ // static asset; the service worker cache name and all versioned asset URLs
+ // derive from it, so a bump invalidates every previously cached asset.
+ "use strict";
+-window.__GLON_BUILD__ = "20261210-layout-fix-01";
++window.__GLON_BUILD__ = "20261210-accessible-teaching-01";
+ // Append the build version to a same-origin static asset URL so that the
+ // service worker can cache it immutably and a deploy invalidates it.
+ window.glonVer = function (u) {
+--- a/web/sw.js
++++ b/web/sw.js
+@@ -16,7 +16,7 @@
+ // network, so no private data is stored. The dev basic-auth credential that the
+ // reverse proxy adds is not user data and does not prevent caching.
+ "use strict";
+-const VERSION = "20261210-layout-fix-01";
++const VERSION = "20261210-accessible-teaching-01";
+ const CACHE = "glon-static-" + VERSION;
+ 
+ self.addEventListener("install", () => self.skipWaiting());
+--- a/web/index.html
++++ b/web/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261210-layout-fix-01">
++<link rel="stylesheet" href="style.css?v=20261210-accessible-teaching-01">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -57,8 +57,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261210-layout-fix-01"></script>
+-<script src="host.js?v=20261210-layout-fix-01"></script>
+-<script src="register-sw.js?v=20261210-layout-fix-01"></script>
++<script src="version.js?v=20261210-accessible-teaching-01"></script>
++<script src="host.js?v=20261210-accessible-teaching-01"></script>
++<script src="register-sw.js?v=20261210-accessible-teaching-01"></script>
+ </body>
+ </html>
+--- a/web/preview.html
++++ b/web/preview.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261210-layout-fix-01">
++<link rel="stylesheet" href="style.css?v=20261210-accessible-teaching-01">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -58,8 +58,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261210-layout-fix-01"></script>
+-<script src="host.js?v=20261210-layout-fix-01"></script>
+-<script src="register-sw.js?v=20261210-layout-fix-01"></script>
++<script src="version.js?v=20261210-accessible-teaching-01"></script>
++<script src="host.js?v=20261210-accessible-teaching-01"></script>
++<script src="register-sw.js?v=20261210-accessible-teaching-01"></script>
+ </body>
+ </html>
+--- a/web/student/index.html
++++ b/web/student/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Learn</title>
+-<link rel="stylesheet" href="style.css?v=20261210-layout-fix-01">
++<link rel="stylesheet" href="style.css?v=20261210-accessible-teaching-01">
+ </head>
+ <body>
+ <header class="topbar">
+@@ -74,10 +74,10 @@
+   </div>
+ </div>
+ 
+-<script src="../version.js?v=20261210-layout-fix-01"></script>
+-<script src="../register-sw.js?v=20261210-layout-fix-01"></script>
++<script src="../version.js?v=20261210-accessible-teaching-01"></script>
++<script src="../register-sw.js?v=20261210-accessible-teaching-01"></script>
+ <script src="learner.js"></script>
+ <script src="scheduler.js"></script>
+-<script src="app.js?v=20261210-layout-fix-01"></script>
++<script src="app.js?v=20261210-accessible-teaching-01"></script>
+ </body>
+ </html>
