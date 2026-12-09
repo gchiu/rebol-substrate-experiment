@@ -1,5 +1,5 @@
 --- base03/web/host.js	2026-12-09 04:30:50.938589311 +0000
-+++ finaltree4/web/host.js	2026-12-09 04:30:50.942589369 +0000
++++ finaltree5/web/host.js	2026-12-09 06:12:55.176597825 +0000
 @@ -406,7 +406,7 @@
    const contentTotal = lessonMeta && lessonMeta.slides ? lessonMeta.slides.length : (eng ? eng.total : 0);
    if (lessonMeta) {
@@ -75,13 +75,13 @@
    if (!jumping && narrationPlan.length === 0 && autoPlay && audioState === "idle" && autoPlayStep !== currentContentIndex) {
      autoPlayStep = currentContentIndex;
 --- base03/web/preview.html	2026-12-09 04:30:50.938589311 +0000
-+++ finaltree4/web/preview.html	2026-12-09 04:30:50.946589427 +0000
++++ finaltree5/web/preview.html	2026-12-09 06:12:55.180597870 +0000
 @@ -4,7 +4,7 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>Glon Languages — Lesson</title>
 -<link rel="stylesheet" href="style.css?v=20261208-narration-pilot-05">
-+<link rel="stylesheet" href="style.css?v=20261208-card-presentation-01">
++<link rel="stylesheet" href="style.css?v=20261208-narration-final-01">
  </head>
  <body class="lesson-page">
  <header class="topbar lesson-topbar">
@@ -92,19 +92,19 @@
 -<script src="version.js?v=20261208-narration-pilot-05"></script>
 -<script src="host.js?v=20261208-narration-pilot-05"></script>
 -<script src="register-sw.js?v=20261208-narration-pilot-05"></script>
-+<script src="version.js?v=20261208-card-presentation-01"></script>
-+<script src="host.js?v=20261208-card-presentation-01"></script>
-+<script src="register-sw.js?v=20261208-card-presentation-01"></script>
++<script src="version.js?v=20261208-narration-final-01"></script>
++<script src="host.js?v=20261208-narration-final-01"></script>
++<script src="register-sw.js?v=20261208-narration-final-01"></script>
  </body>
  </html>
 --- base03/web/style.css	2026-12-09 04:30:50.938589311 +0000
-+++ finaltree4/web/style.css	2026-12-09 04:30:50.946589427 +0000
++++ finaltree5/web/style.css	2026-12-09 06:12:55.180597870 +0000
 @@ -5,7 +5,7 @@
  
  @font-face {
    font-family: 'CantoFont';
 -  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-narration-pilot-05') format('truetype');
-+  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-card-presentation-01') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-narration-final-01') format('truetype');
    font-weight: normal; font-style: normal; font-display: block;
  }
  

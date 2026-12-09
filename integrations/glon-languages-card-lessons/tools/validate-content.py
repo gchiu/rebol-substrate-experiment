@@ -445,6 +445,7 @@ class Validator:
                 self.audit_card(lesson, slide, card)
         self.audit_characters()
         self.audit_audio()
+        self.audit_narration()
         self.audit_core()
 
     def audit_card(self, lesson: Lesson, slide: int, card: Card) -> None:
@@ -830,6 +831,38 @@ class Validator:
                         "error",
                         f"{type(exc).__name__}: {exc} {url}",
                     )
+
+    def audit_narration(self) -> None:
+        """Reject Han characters in English narration segments.
+
+        English narration is spoken by an English voice.  Chinese words that
+        are meant to be heard must be separate yue: segments.
+        """
+        directory = self.content / "narration"
+        if not directory.exists():
+            return
+        for path in sorted(directory.glob("*.json")):
+            try:
+                plan = json.loads(path.read_text(encoding="utf-8"))
+            except Exception as exc:  # noqa: BLE001 - report, do not crash
+                self.add("all", 0, "narration", path.name, "narration_plan_invalid", 1, "error", str(exc))
+                continue
+            lesson_id = str(plan.get("lessonId") or path.stem)
+            for card in plan.get("cards", []):
+                slide = int(card.get("slide") or 0)
+                for segment in card.get("segments", []):
+                    text = str(segment.get("text") or "")
+                    if str(segment.get("lang") or "") == "en" and CJK.search(text):
+                        self.add(
+                            lesson_id,
+                            slide,
+                            "narration",
+                            text,
+                            "narration_english_han",
+                            5,
+                            "error",
+                            "English narration segment contains Han characters; use a separate yue: segment",
+                        )
 
     def audit_audio(self) -> None:
         for resource in sorted(self.used_audio):

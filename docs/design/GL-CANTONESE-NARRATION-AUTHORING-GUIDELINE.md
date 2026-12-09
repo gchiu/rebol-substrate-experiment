@@ -33,7 +33,32 @@ Use this order for a new spoken pattern:
 12. **Consolidate.** Short exchange with a model answer, then free practice.
 
 **Rule:** every unfamiliar word and construction is taught before it is tested.
-Do not use unrelated expressions merely to demonstrate a feature.
+Do not reteach vocabulary the learner already knows unless it is needed for the
+new pattern. Do not use unrelated expressions merely to demonstrate a feature.
+
+### Session budget and scaling
+
+Target **10–15 minutes of learner time**, not a fixed card count.  A new pattern
+usually needs 12–20 cards; a review or substitution session may need only 8–12.
+Skip presentation and component-recall stages when the vocabulary is already
+established.
+
+### Long expressions
+
+For a long sentence, use progressive or backward build-up:
+
+```text
+咖啡。 → 飲緊咖啡。 → 我飲緊咖啡。
+```
+
+Right-to-left chunking is especially useful for the long FSI dialogue lines.
+Keep the final complete model in one audio segment.
+
+### Source drills
+
+Preserve the original FSI oral structural drills: expansion, substitution,
+transformation, response, combining and alteration.  Narration should present
+the stimulus, then leave the response hidden until reveal.
 
 ## 2. Lesson source pattern
 
@@ -121,10 +146,50 @@ Never build learning objectives from presentation labels such as
 - Reuse existing Cantonese recordings when the text matches.
 - Compress English narration as MP3; use normalised WAV for answer clips that
   the content validator treats as card audio.
+- **Never put Han characters in an `en:` segment.**  Every Chinese expression
+  that is meant to be heard must have its own `yue:` segment.  The validator
+  rejects `narration_english_han`.
+- Apply contextual tone changes in both Jyutping and audio.  Examples:
+  `咁做` is `gam2 zou6` for “do it this way”; reduplicated adjectives take the
+  changed second tone (`餓餓哋 ngo6 ngo2 dei2`).  Such changes require
+  native-speaker confirmation.
+- English narration and Cantonese examples must use distinct voices.
+- Native-speaker approval of generated audio is required before student
+  release.  Unapproved TTS is suitable for a pilot, not for bulk release.
 
-## 5. QA checklist
+## 5. Spaced repetition
+
+Define SRS enrolment deliberately:
+
+- Enrol complete sentence frames and contrastive forms.
+- Do not enrol single-word component cards such as “Say: I.” unless the word
+  is independently useful.
+- Enrol audio-only question → response drills as listening/production items.
+- Keep role-play and personal-answer tasks out of automatic SRS unless a stable
+  model answer exists.
+
+## 6. Validator coverage
+
+The content validator enforces:
+
+- lesson bundle parsing and card counts;
+- audio resource existence and resolution;
+- lexicon Jyutping, gloss and character entries for target surfaces;
+- character data availability and metadata;
+- narration plans parse and load;
+- **no Han characters inside English narration segments**;
+- HTTP availability of deployed resources when a base URL is supplied.
+
+It does **not** enforce taught-before-tested sequencing, cue presence, SRS
+policy, native-speaker approval or pedagogical quality.  Those remain authoring
+and review responsibilities.
+
+## 7. QA checklist
 
 - Every new word is taught before it appears in a recall card.
+- Established vocabulary is not retaught without need.
+- Long expressions use progressive or backward build-up.
+- The session is sized for 10–15 minutes, not a fixed card count.
 - Every audio-only stimulus has a cue.
 - Every open-ended answer is labelled `model`; exact answers are `exact`.
 - Narration disabled, mute, and failed-audio paths remain usable.
@@ -132,4 +197,7 @@ Never build learning objectives from presentation labels such as
 - Navigation stops narration.
 - Mobile “Show answer” and answer controls fit their labels.
 - Goals screen shows only explicit grammar and conversational goals.
+- No Han characters occur in `en:` narration segments.
+- Contextual tone changes have native-speaker confirmation.
+- Generated audio has native-speaker approval before release.
 - Validator reports zero errors.
