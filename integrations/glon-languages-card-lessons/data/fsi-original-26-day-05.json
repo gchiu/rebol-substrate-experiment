@@ -1,0 +1,388 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-26-day-05",
+  "bundleHash": "5f9a8b23",
+  "goals": {
+    "conversational": [
+      "Say who is responsible if something breaks.",
+      "Refuse responsibility.",
+      "Report a broken appliance."
+    ],
+    "grammar": [
+      "Use 如果…我一定負責 / 我唔負責㗎.",
+      "Use 壞咗添 for an unwelcome new problem.",
+      "Use measure words with appliances."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 4. Take, refuse, or ask about responsibility.",
+          "audio": "nar-en-82eee99a51"
+        },
+        {
+          "lang": "yue",
+          "text": "如果爛咗，我一定負責。",
+          "audio": "如果爛咗，我一定負責。"
+        },
+        {
+          "lang": "yue",
+          "text": "如果爛咗，我唔負責㗎！",
+          "audio": "如果爛咗，我唔負責㗎！"
+        },
+        {
+          "lang": "yue",
+          "text": "如果爛咗，你負唔負責㗎？",
+          "audio": "如果爛咗，你負唔負責㗎？"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: If it breaks, I will definitely take responsibility.",
+          "audio": "nar-en-1e4eb875ab"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: If it breaks, I will not take responsibility!",
+          "audio": "nar-en-12d470227d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: If it breaks, will you take responsibility?",
+          "audio": "nar-en-44bc9ebd37"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 5. Report an appliance that has just broken.",
+          "audio": "nar-en-2ecd8ce783"
+        },
+        {
+          "lang": "yue",
+          "text": "哎呀，個電話壞咗添！",
+          "audio": "哎呀，個電話壞咗添！"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Oh no, the telephone is out of order too!",
+          "audio": "nar-en-9e11734de3"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Oh no, the refrigerator is out of order too!",
+          "audio": "nar-en-7607f0be19"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Oh no, the car has broken down too!",
+          "audio": "nar-en-e1e8195fa4"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Oh no, the air conditioner is out of order too!",
+          "audio": "nar-en-fb5c107b0a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Oh no, the radio is out of order too!",
+          "audio": "nar-en-0fb04f219d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Oh no, the typewriter is out of order too!",
+          "audio": "nar-en-b8c5b2b4d4"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask who repairs something, and answer that a company is responsible.",
+          "audio": "nar-en-78ab1aaac3"
+        },
+        {
+          "lang": "yue",
+          "text": "邊個負責整打字機呀？",
+          "audio": "邊個負責整打字機呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "有間公司負責㗎。",
+          "audio": "有間公司負責㗎。"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Who is responsible for fixing the typewriter?",
+          "audio": "nar-en-e9260802ea"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: A company is responsible.",
+          "audio": "nar-en-f7f7562016"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: If it gets wrinkled, I will definitely take responsibility.",
+          "audio": "nar-en-c612502a75"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: If it gets spicy and dirty, I will definitely take responsibility.",
+          "audio": "nar-en-65f672524d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: If it breaks, I will definitely take responsibility.",
+          "audio": "nar-en-1e4eb875ab"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Oh no, the air conditioner is out of order too!",
+          "audio": "nar-en-fb5c107b0a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Oh no, the radio is out of order too!",
+          "audio": "nar-en-0fb04f219d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Oh no, the typewriter is out of order too!",
+          "audio": "nar-en-b8c5b2b4d4"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "如果整壞咗，我會負責。",
+          "audio": "fsi26c-s-67fff028c7"
+        },
+        {
+          "lang": "en",
+          "text": "Say what you would do if you broke something.",
+          "audio": "nar-en-a85b06185e"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say what you would do if you broke something.",
+          "audio": "nar-en-a85b06185e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

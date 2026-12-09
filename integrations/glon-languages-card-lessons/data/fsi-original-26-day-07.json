@@ -1,0 +1,433 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-26-day-07",
+  "bundleHash": "a349311e",
+  "goals": {
+    "conversational": [
+      "Ask who someone is talking to.",
+      "Ask what they are talking about.",
+      "Understand a short household conversation."
+    ],
+    "grammar": [
+      "Use 同邊個傾緊偈呀？",
+      "Use 傾緊 + topic.",
+      "Review X 至 Y."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 14. Ask who someone is talking to and what they are talking about.",
+          "audio": "nar-en-1259b851d4"
+        },
+        {
+          "lang": "yue",
+          "text": "你同邊個傾緊偈呀？",
+          "audio": "fsi26c-s-04e2e913ed"
+        },
+        {
+          "lang": "yue",
+          "text": "同我工人。",
+          "audio": "fsi26c-s-f671dd653b"
+        },
+        {
+          "lang": "yue",
+          "text": "你哋傾緊乜嘢呀？",
+          "audio": "fsi26c-s-9a807b47a9"
+        },
+        {
+          "lang": "yue",
+          "text": "傾緊請客。",
+          "audio": "fsi26c-s-6f36044d00"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Who are you talking to?",
+          "audio": "nar-en-b4087a4b4c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: With my servant.",
+          "audio": "nar-en-4cd3907a05"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: What are you talking about?",
+          "audio": "nar-en-1235b7779a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: About giving a dinner party.",
+          "audio": "nar-en-7f6ff0b74a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Who are you talking to? (Answer: my father.)",
+          "audio": "nar-en-b79f938e6f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: With my father.",
+          "audio": "nar-en-855ed7615f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: What are you talking about? (Answer: about watching a film.)",
+          "audio": "nar-en-314f717a45"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: About watching a film.",
+          "audio": "nar-en-08c8885b40"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listening. A short household conversation. Listen once, then answer.",
+          "audio": "nar-en-6db58ceb63"
+        },
+        {
+          "lang": "yue",
+          "text": "喂，你喺度做咩呀？",
+          "audio": "nar-yue-d7576cb100"
+        },
+        {
+          "lang": "yue",
+          "text": "我喺度湊仔。",
+          "audio": "nar-yue-7fcbf50b4f"
+        },
+        {
+          "lang": "yue",
+          "text": "你個女仔呢？",
+          "audio": "nar-yue-d59c10e6cd"
+        },
+        {
+          "lang": "yue",
+          "text": "佢喺房做功課。",
+          "audio": "fsi26c-s-ddec1b8b29"
+        },
+        {
+          "lang": "yue",
+          "text": "你自己一個人湊呀？",
+          "audio": "nar-yue-b3e8d4ba68"
+        },
+        {
+          "lang": "yue",
+          "text": "係呀，我自己一個人湊。",
+          "audio": "nar-yue-6e6c819cf0"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Who is the woman taking care of?",
+          "audio": "nar-en-606dfd57d5"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Where is the girl?",
+          "audio": "nar-en-38c1d15925"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Is the woman taking care of the children alone?",
+          "audio": "nar-en-6d47304e67"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: How come Mr Chan still has not come?",
+          "audio": "nar-en-7660f832b6"
+        },
+        {
+          "lang": "yue",
+          "text": "陳先生點解仲未嚟呀？",
+          "audio": "陳先生點解仲未嚟呀？"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: How come Mr Chan still has not come?",
+          "audio": "nar-en-7660f832b6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He is on his way now.",
+          "audio": "nar-en-b44001cbaa"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: Who are you talking to? Take your time.",
+          "audio": "nar-en-a364b6dec1"
+        },
+        {
+          "lang": "yue",
+          "text": "你同邊個傾緊偈呀？",
+          "audio": "fsi26c-s-04e2e913ed"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你同邊個傾緊偈呀？",
+        "jyutping": "nei5 tung4 bin1 go3 king1 gan2 gai2 aa3?",
+        "english": "Who are you talking to?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: What are you talking about? Take your time.",
+          "audio": "nar-en-ac832891a2"
+        },
+        {
+          "lang": "yue",
+          "text": "你哋傾緊乜嘢呀？",
+          "audio": "fsi26c-s-9a807b47a9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你哋傾緊乜嘢呀？",
+        "jyutping": "nei5 dei6 king1 gan2 mat1 je5 aa3?",
+        "english": "What are you talking about?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: Did you get the ID card? Take your time.",
+          "audio": "nar-en-0d503f4fc1"
+        },
+        {
+          "lang": "yue",
+          "text": "你攞到身份證未呀？",
+          "audio": "nar-yue-7f35a0eefb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你攞到身份證未呀？",
+        "jyutping": "nei5 lo2 dou3 san1 fan2 zing3 mei6 aa3?",
+        "english": "Did you get the ID card?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play the telephone opening. A says he has come to see Mr Wong. B says Mr Wong is on the phone and asks him to sit down. Then swap.",
+          "audio": "nar-en-d451b429bd"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play A: I have come to see Mr Wong.",
+          "audio": "nar-en-3a7d5982aa"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play B: He is on the phone right now; please have a seat first.",
+          "audio": "nar-en-731dd5a475"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    }
+  ]
+}

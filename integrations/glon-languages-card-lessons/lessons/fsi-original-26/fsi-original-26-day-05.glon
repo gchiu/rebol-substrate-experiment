@@ -1,41 +1,48 @@
-lesson-title: "Listening and saying it"
-lesson-objective: "Respond to the FSI Lesson 26 'Say it in Cantonese' prompts using the source structures."
+lesson-title: "If it breaks"
+lesson-objective: "Take and refuse responsibility with 負責, and report broken appliances with 壞咗添."
 cards: reduce [
-  explain "FSI Lesson 26 Section V, Say it in Cantonese (pages 258–259). These are source prompts and source-style replies. The English prompt is shown first; produce the Cantonese before revealing it."
-  introduce "陳先生點解仲未嚟呀？" "How come Mr. Chan hasn't come yet?" "" ""
-  listen "陳先生點解仲未嚟呀？" "How come Mr. Chan hasn't come yet?" ""
-  recall "How come Mr. Chan hasn't come yet?" "陳先生點解仲未嚟呀？" "How come Mr. Chan hasn't come yet?" ""
-  introduce "佢而家嚟緊㗎喇。" "He's on his way now." "" ""
-  listen "佢而家嚟緊㗎喇。" "He's on his way now." ""
-  recall "He's on his way now." "佢而家嚟緊㗎喇。" "He's on his way now." ""
-  introduce "我嚟見黃先生。" "I've come to see Mr. Wong." "" ""
-  listen "我嚟見黃先生。" "I've come to see Mr. Wong." ""
-  recall "I've come to see Mr. Wong." "我嚟見黃先生。" "I've come to see Mr. Wong." ""
-  introduce "佢而家打緊電話，你坐吓先啦。" "He's on the phone right now; please have a seat first." "" ""
-  listen "佢而家打緊電話，你坐吓先啦。" "He's on the phone right now; please have a seat first." ""
-  recall "He's on the phone right now; please have a seat first." "佢而家打緊電話，你坐吓先啦。" "He's on the phone right now; please have a seat first." ""
-  introduce "媽媽，我喺學校呀，你可唔可以嚟接我呀？" "Mother, I'm at school; can you come and pick me up?" "" ""
-  listen "媽媽，我喺學校呀，你可唔可以嚟接我呀？" "Mother, I'm at school; can you come and pick me up?" ""
-  recall "Mother, I'm at school; can you come and pick me up?" "媽媽，我喺學校呀，你可唔可以嚟接我呀？" "Mother, I'm at school; can you come and pick me up?" ""
-  introduce "我整緊晚飯——你搭巴士返屋企啦。" "I'm fixing dinner — take the bus home." "" ""
-  listen "我整緊晚飯——你搭巴士返屋企啦。" "I'm fixing dinner — take the bus home." ""
-  recall "I'm fixing dinner — take the bus home." "我整緊晚飯——你搭巴士返屋企啦。" "I'm fixing dinner — take the bus home." ""
-  introduce "等我寫完呢封介紹信，我就去。" "Let me finish writing this letter of recommendation, then I'll go." "" ""
-  listen "等我寫完呢封介紹信，我就去。" "Let me finish writing this letter of recommendation, then I'll go." ""
-  recall "Let me finish writing this letter of recommendation, then I'll go." "等我寫完呢封介紹信，我就去。" "Let me finish writing this letter of recommendation, then I'll go." ""
-  introduce "邊個負責整打字機呀？" "Who is responsible for fixing the typewriter?" "" ""
-  listen "邊個負責整打字機呀？" "Who is responsible for fixing the typewriter?" ""
-  recall "Who is responsible for fixing the typewriter?" "邊個負責整打字機呀？" "Who is responsible for fixing the typewriter?" ""
-  introduce "有間公司負責㗎。" "There's a company responsible for it." "" ""
-  listen "有間公司負責㗎。" "There's a company responsible for it." ""
-  recall "There's a company responsible for it." "有間公司負責㗎。" "There's a company responsible for it." ""
-  introduce "如果你整壞咗，你負唔負責呀？" "If you break it, will you take responsibility?" "" ""
-  listen "如果你整壞咗，你負唔負責呀？" "If you break it, will you take responsibility?" ""
-  recall "If you break it, will you take responsibility?" "如果你整壞咗，你負唔負責呀？" "If you break it, will you take responsibility?" ""
-  introduce "係呀。" "Yes." "" ""
-  listen "係呀。" "Yes." ""
-  recall "Yes." "係呀。" "Yes." ""
-  explain "The source replies use 緊 for an action in progress, 完 for completion, 吓先 for a brief wait, and VO-ge for the person responsible. The English prompts are from the source; the Cantonese wording is a source-based transcription."
-  explain "Oral task: cover the Cantonese and respond to each English prompt aloud. Then swap roles and ask the same questions about your own household."
-  explain "Source-page mapping: Lesson 26 Section V, pages 258–259, with supporting structures from Notes 1–6 and Drills 1–12."
+  explain "Drill 4: 如果爛咗，我一定負責。 / 我唔負責㗎！ / 你負唔負責㗎？ = If it breaks, I will definitely take responsibility. / I will not take responsibility! / Will you take responsibility?"
+  narrate [ "en:Drill 4. Take, refuse, or ask about responsibility." "yue:如果爛咗，我一定負責。" "yue:如果爛咗，我唔負責㗎！" "yue:如果爛咗，你負唔負責㗎？" ]
+  recall "Say: If it breaks, I will definitely take responsibility." "如果爛咗，我一定負責。" "If it breaks, I will definitely take responsibility." "如果爛咗，我一定負責。"
+  narrate [ "en:Say: If it breaks, I will definitely take responsibility." "en:Now answer. Take your time." ]
+  recall "Say: If it breaks, I will not take responsibility!" "如果爛咗，我唔負責㗎！" "If it breaks, I will not take responsibility!" "如果爛咗，我唔負責㗎！"
+  narrate [ "en:Say: If it breaks, I will not take responsibility!" "en:Now answer. Take your time." ]
+  recall "Ask: If it breaks, will you take responsibility?" "如果爛咗，你負唔負責㗎？" "If it breaks, will you take responsibility?" "如果爛咗，你負唔負責㗎？"
+  narrate [ "en:Ask: If it breaks, will you take responsibility?" "en:Now answer. Take your time." ]
+  explain "Drill 5: 哎呀，個電話壞咗添！ (aai1 jaa3, go3 din6 waa2 waai6 zo2 tim1!) = Oh no, the telephone is out of order too!"
+  narrate [ "en:Drill 5. Report an appliance that has just broken." "yue:哎呀，個電話壞咗添！" ]
+  recall "Say: Oh no, the telephone is out of order too!" "哎呀，個電話壞咗添！" "Oh no, the telephone is out of order too!" "哎呀，個電話壞咗添！"
+  narrate [ "en:Say: Oh no, the telephone is out of order too!" "en:Now answer. Take your time." ]
+  recall "Say: Oh no, the refrigerator is out of order too!" "哎呀，個雪櫃壞咗添！" "Oh no, the refrigerator is out of order too!" "哎呀，個雪櫃壞咗添！"
+  narrate [ "en:Say: Oh no, the refrigerator is out of order too!" "en:Now answer. Take your time." ]
+  recall "Say: Oh no, the car has broken down too!" "哎呀，架車壞咗添！" "Oh no, the car has broken down too!" "哎呀，架車壞咗添！"
+  narrate [ "en:Say: Oh no, the car has broken down too!" "en:Now answer. Take your time." ]
+  recall "Say: Oh no, the air conditioner is out of order too!" "哎呀，個冷氣機壞咗添！" "Oh no, the air conditioner is out of order too!" "fsi26c-s-e175cd3e8b"
+  narrate [ "en:Say: Oh no, the air conditioner is out of order too!" "en:Now answer. Take your time." ]
+  recall "Say: Oh no, the radio is out of order too!" "哎呀，個收音機壞咗添！" "Oh no, the radio is out of order too!" "fsi26c-s-7205c54c69"
+  narrate [ "en:Say: Oh no, the radio is out of order too!" "en:Now answer. Take your time." ]
+  recall "Say: Oh no, the typewriter is out of order too!" "哎呀，個打字機壞咗添！" "Oh no, the typewriter is out of order too!" "fsi26c-s-6b48232042"
+  narrate [ "en:Say: Oh no, the typewriter is out of order too!" "en:Now answer. Take your time." ]
+  explain "Repair: 邊個負責整打字機呀？ 有間公司負責㗎。 = Who is responsible for fixing the typewriter? A company is responsible."
+  narrate [ "en:Ask who repairs something, and answer that a company is responsible." "yue:邊個負責整打字機呀？" "yue:有間公司負責㗎。" ]
+  recall "Ask: Who is responsible for fixing the typewriter?" "邊個負責整打字機呀？" "Who is responsible for fixing the typewriter?" "邊個負責整打字機呀？"
+  narrate [ "en:Ask: Who is responsible for fixing the typewriter?" "en:Now answer. Take your time." ]
+  recall "Say: A company is responsible." "有間公司負責㗎。" "A company is responsible." "有間公司負責㗎。"
+  narrate [ "en:Say: A company is responsible." "en:Now answer. Take your time." ]
+  recall "Say: If it gets wrinkled, I will definitely take responsibility." "如果皺咗，我一定負責。" "If it gets wrinkled, I will definitely take responsibility." "fsi26c-s-bce89dfedc"
+  narrate [ "en:Say: If it gets wrinkled, I will definitely take responsibility." "en:Now answer. Take your time." ]
+  recall "Say: If it gets spicy and dirty, I will definitely take responsibility." "如果辣撻咗，我一定負責。" "If it gets spicy and dirty, I will definitely take responsibility." "fsi26c-s-8afc6c6dc9"
+  narrate [ "en:Say: If it gets spicy and dirty, I will definitely take responsibility." "en:Now answer. Take your time." ]
+  recall "Say: If it breaks, I will definitely take responsibility." "如果壞咗，我一定負責。" "If it breaks, I will definitely take responsibility." "fsi26c-s-ccf59e86c2"
+  narrate [ "en:Say: If it breaks, I will definitely take responsibility." "en:Now answer. Take your time." ]
+  recall "Say: Oh no, the air conditioner is out of order too!" "哎呀，個冷氣機壞咗添！" "Oh no, the air conditioner is out of order too!" "fsi26c-s-e175cd3e8b"
+  narrate [ "en:Say: Oh no, the air conditioner is out of order too!" "en:Now answer. Take your time." ]
+  recall "Say: Oh no, the radio is out of order too!" "哎呀，個收音機壞咗添！" "Oh no, the radio is out of order too!" "fsi26c-s-7205c54c69"
+  narrate [ "en:Say: Oh no, the radio is out of order too!" "en:Now answer. Take your time." ]
+  recall "Say: Oh no, the typewriter is out of order too!" "哎呀，個打字機壞咗添！" "Oh no, the typewriter is out of order too!" "fsi26c-s-6b48232042"
+  narrate [ "en:Say: Oh no, the typewriter is out of order too!" "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 如果整壞咗，我會負責。 (jyu4 gwo2 zing2 waai6 zo2, ngo5 wui5 fu6 zaak3.) = If I break it, I will take responsibility."
+  narrate [ "en:Personal response. Model:" "yue:如果整壞咗，我會負責。" "en:Say what you would do if you broke something." ]
+  recall "Say what you would do if you broke something." "如果整壞咗，我會負責。" "If I break it, I will take responsibility." "fsi26c-s-67fff028c7"
+  narrate [ "en:Say what you would do if you broke something." "en:Now answer. Take your time." ]
 ]

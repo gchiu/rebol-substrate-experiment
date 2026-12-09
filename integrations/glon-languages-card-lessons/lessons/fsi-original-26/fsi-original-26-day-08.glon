@@ -1,0 +1,54 @@
+lesson-title: "Put it together"
+lesson-objective: "Hear the complete cook-interview conversation, answer Say It prompts, and role-play the interview."
+cards: reduce [
+  explain "Basic Conversation, part 0 (recapitulation opening). Daughter: 咩事呀？ Jyufaan: 我睇報紙話呢度請廚師——係唔係呀？ Daughter: 係呀——入嚟啦。我媽媽打緊電話。你坐吓先啦。等佢講完電話，我就叫佢出嚟。 Jyufaan: 好，唔該。"
+  narrate [ "en:Basic Conversation, part 0. The daughter answers the door. Listen to the exchange." "yue:咩事呀？" "yue:我睇報紙話呢度請廚師——係唔係呀？" "yue:係呀——入嚟啦。" "yue:我媽媽打緊電話。你坐吓先啦。" "yue:等佢講完電話，我就叫佢出嚟。" "yue:好，唔該。" ]
+  explain "Basic Conversation, part 1. Mrs Wong: 你有冇帶介紹信同身份證嚟呀？ Jyufaan: 有。嗱，唔該你睇吓啦。 Mrs Wong: 我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。"
+  narrate [ "en:Basic Conversation, part 1. Listen to the exchange." "yue:你有冇帶介紹信同身份證嚟呀？" "yue:有。嗱，唔該你睇吓啦。" "yue:我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。" ]
+  explain "Basic Conversation, part 2. Mrs Wong: 我哋呢度合共有兩個大人、兩個細路哥。通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。我先生同埋啲細路哥，差唔多成個禮拜都唔返得嚟食。"
+  narrate [ "en:Basic Conversation, part 2. Listen to the exchange." "yue:我哋呢度合共有兩個大人、兩個細路哥。" "yue:通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。" "yue:我先生同埋啲細路哥，差唔多成個禮拜都唔返得嚟食。" ]
+  explain "Basic Conversation, part 3. Mrs Wong: 咁嘅工啱唔啱你呢？ Jyufaan: 得——冇所謂嘅。 Mrs Wong: 咁，你要幾多錢人工呢？ Jyufaan: 四百啦。 Mrs Wong: 你幾時可以嚟上工呢？ Jyufaan: 下個月一號，好嗎？ Mrs Wong: 好喇。我等你喇。"
+  narrate [ "en:Basic Conversation, part 3. Listen to the exchange." "yue:咁嘅工啱唔啱你呢？" "yue:得——冇所謂嘅。" "yue:咁，你要幾多錢人工呢？" "yue:四百啦。" "yue:你幾時可以嚟上工呢？" "yue:下個月一號，好嗎？" "yue:好喇。我等你喇。" ]
+  recall "Who is applying for the job?" "一個女人嚟見工做廚師。" "A woman has come to apply for the cook job." "fsi26c-s-f966e170aa"
+  narrate [ "en:Who is applying for the job?" "en:Now answer. Take your time." ]
+  recall "What two documents did Mrs Wong ask for?" "介紹信同身份證。" "A letter of recommendation and an ID card." "fsi26c-s-58d82d5ccc"
+  narrate [ "en:What two documents did Mrs Wong ask for?" "en:Now answer. Take your time." ]
+  recall "Who is responsible for the work outside the kitchen?" "第二個工人負責。" "Another servant is responsible." "fsi26c-s-0af92251ed"
+  narrate [ "en:Who is responsible for the work outside the kitchen?" "en:Now answer. Take your time." ]
+  explain "Say It in Cantonese: “I have come to see Mr Wong.” Model: 我嚟見黃先生。"
+  narrate [ "en:Say: I have come to see Mr Wong." "yue:我嚟見黃先生。" ]
+  recall "Say: I have come to see Mr Wong." "我嚟見黃先生。" "I have come to see Mr Wong." "我嚟見黃先生。"
+  narrate [ "en:Say: I have come to see Mr Wong." "en:Now answer. Take your time." ]
+  recall "Say: Mother, I am at school; can you come and pick me up?" "媽媽，我喺學校呀，你可唔可以嚟接我呀？" "Mother, I am at school; can you come and pick me up?" "媽媽，我喺學校呀，你可唔可以嚟接我呀？"
+  narrate [ "en:Say: Mother, I am at school; can you come and pick me up?" "en:Now answer. Take your time." ]
+  recall "Say: I am fixing dinner — take the bus home." "我整緊晚飯——你搭巴士返屋企啦。" "I am fixing dinner — take the bus home." "我整緊晚飯——你搭巴士返屋企啦。"
+  narrate [ "en:Say: I am fixing dinner — take the bus home." "en:Now answer. Take your time." ]
+  recall "Say: Let me finish writing this letter of recommendation, then I will go." "等我寫完呢封介紹信，我就去。" "Let me finish writing this letter of recommendation, then I will go." "等我寫完呢封介紹信，我就去。"
+  narrate [ "en:Say: Let me finish writing this letter of recommendation, then I will go." "en:Now answer. Take your time." ]
+  recall "Say: Who is responsible for fixing the typewriter?" "邊個負責整打字機呀？" "Who is responsible for fixing the typewriter?" "邊個負責整打字機呀？"
+  narrate [ "en:Say: Who is responsible for fixing the typewriter?" "en:Now answer. Take your time." ]
+  recall "Say: There is a company responsible for it." "有間公司負責㗎。" "There is a company responsible for it." "有間公司負責㗎。"
+  narrate [ "en:Say: There is a company responsible for it." "en:Now answer. Take your time." ]
+  recall "Reply: He is on his way now." "佢而家嚟緊㗎喇。" "He is on his way now." "佢而家嚟緊㗎喇。"
+  narrate [ "en:Reply: He is on his way now." "en:Now answer. Take your time." ]
+  recall "Reply: He is on the phone right now; please have a seat first." "佢而家打緊電話，你坐吓先啦。" "He is on the phone right now; please have a seat first." "佢而家打緊電話，你坐吓先啦。"
+  narrate [ "en:Reply: He is on the phone right now; please have a seat first." "en:Now answer. Take your time." ]
+  explain "Role-play the whole interview. Mrs Wong asks for the letters and ID, explains the work, the family schedule, the wages and the starting date. Jyufaan answers. Then swap."
+  narrate [ "en:Role-play the whole interview. Mrs Wong asks for the documents, explains the work and family schedule, asks about wages and the starting date. Jyufaan answers. Then swap." ]
+  recall "Role-play Mrs Wong: Did you bring your letters of recommendation and your ID card?" "你有冇帶介紹信同身份證嚟呀？" "Did you bring your letters of recommendation and your ID card?" "你有冇帶介紹信同身份證嚟呀？"
+  narrate [ "en:Role-play Mrs Wong: Did you bring your letters of recommendation and your ID card?" "en:Now answer. Take your time." ]
+  recall "Role-play Jyufaan: Yes. Here — please take a look." "有。嗱，唔該你睇吓啦。" "Yes. Here — please take a look." "有。嗱，唔該你睇吓啦。"
+  narrate [ "en:Role-play Jyufaan: Yes. Here — please take a look." "en:Now answer. Take your time." ]
+  recall "Role-play Mrs Wong: Does this kind of work suit you?" "咁嘅工啱唔啱你呢？" "Does this kind of work suit you?" "咁嘅工啱唔啱你呢？"
+  narrate [ "en:Role-play Mrs Wong: Does this kind of work suit you?" "en:Now answer. Take your time." ]
+  recall "Role-play Jyufaan: It is all right — no complaints." "得——冇所謂嘅。" "It is all right — no complaints." "得——冇所謂嘅。"
+  narrate [ "en:Role-play Jyufaan: It is all right — no complaints." "en:Now answer. Take your time." ]
+  recall "Role-play Mrs Wong: Then how much wages do you want?" "咁，你要幾多錢人工呢？" "Then how much wages do you want?" "咁，你要幾多錢人工呢？"
+  narrate [ "en:Role-play Mrs Wong: Then how much wages do you want?" "en:Now answer. Take your time." ]
+  recall "Role-play Jyufaan: Four hundred." "四百啦。" "Four hundred." "四百啦。"
+  narrate [ "en:Role-play Jyufaan: Four hundred." "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 我屋企人負責煮飯，我負責洗碗；如果整壞咗嘢，我會負責。 Say two true things about your household."
+  narrate [ "en:Personal response. Model:" "yue:我屋企人負責煮飯，我負責洗碗；如果整壞咗嘢，我會負責。" "en:Say two true things about your household." ]
+  recall "Say two true things about your household using Lesson 26 patterns." "我屋企人負責煮飯，我負責洗碗；如果整壞咗嘢，我會負責。" "My family is responsible for cooking; I am responsible for washing the dishes; if I break something, I will take responsibility." "fsi26c-s-1601ae2302"
+  narrate [ "en:Say two true things about your household using Lesson 26 patterns." "en:Now answer. Take your time." ]
+]

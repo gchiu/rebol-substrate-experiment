@@ -1,0 +1,486 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-26-day-08",
+  "bundleHash": "8b8eb831",
+  "goals": {
+    "conversational": [
+      "Retell the cook interview.",
+      "Answer Say It prompts.",
+      "Role-play both sides of the interview."
+    ],
+    "grammar": [
+      "Use -gan, -yuhn, gam2/gam3, 以外, VO-嘅 and 負責 together."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 0. The daughter answers the door. Listen to the exchange.",
+          "audio": "nar-en-3b7bd064ef"
+        },
+        {
+          "lang": "yue",
+          "text": "咩事呀？",
+          "audio": "nar-yue-34239fed85"
+        },
+        {
+          "lang": "yue",
+          "text": "我睇報紙話呢度請廚師——係唔係呀？",
+          "audio": "nar-yue-d127ac04eb"
+        },
+        {
+          "lang": "yue",
+          "text": "係呀——入嚟啦。",
+          "audio": "nar-yue-46f78b4332"
+        },
+        {
+          "lang": "yue",
+          "text": "我媽媽打緊電話。你坐吓先啦。",
+          "audio": "nar-yue-71a88065d9"
+        },
+        {
+          "lang": "yue",
+          "text": "等佢講完電話，我就叫佢出嚟。",
+          "audio": "等佢講完電話，我就叫佢出嚟。"
+        },
+        {
+          "lang": "yue",
+          "text": "好，唔該。",
+          "audio": "nar-yue-0573d2165d"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 1. Listen to the exchange.",
+          "audio": "nar-en-654fe13ddc"
+        },
+        {
+          "lang": "yue",
+          "text": "你有冇帶介紹信同身份證嚟呀？",
+          "audio": "你有冇帶介紹信同身份證嚟呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "有。嗱，唔該你睇吓啦。",
+          "audio": "有。嗱，唔該你睇吓啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。",
+          "audio": "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 2. Listen to the exchange.",
+          "audio": "nar-en-e57caa44d2"
+        },
+        {
+          "lang": "yue",
+          "text": "我哋呢度合共有兩個大人、兩個細路哥。",
+          "audio": "nar-yue-6683e47c36"
+        },
+        {
+          "lang": "yue",
+          "text": "通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。",
+          "audio": "nar-yue-5c5527cc47"
+        },
+        {
+          "lang": "yue",
+          "text": "我先生同埋啲細路哥，差唔多成個禮拜都唔返得嚟食。",
+          "audio": "nar-yue-9bb03ddc31"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 3. Listen to the exchange.",
+          "audio": "nar-en-dc3626f03d"
+        },
+        {
+          "lang": "yue",
+          "text": "咁嘅工啱唔啱你呢？",
+          "audio": "咁嘅工啱唔啱你呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "得——冇所謂嘅。",
+          "audio": "得——冇所謂嘅。"
+        },
+        {
+          "lang": "yue",
+          "text": "咁，你要幾多錢人工呢？",
+          "audio": "咁，你要幾多錢人工呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "四百啦。",
+          "audio": "四百啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾時可以嚟上工呢？",
+          "audio": "你幾時可以嚟上工呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "下個月一號，好嗎？",
+          "audio": "下個月一號，好嗎？"
+        },
+        {
+          "lang": "yue",
+          "text": "好喇。我等你喇。",
+          "audio": "好喇。我等你喇。"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Who is applying for the job?",
+          "audio": "nar-en-852244555a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "What two documents did Mrs Wong ask for?",
+          "audio": "nar-en-be73b6a953"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Who is responsible for the work outside the kitchen?",
+          "audio": "nar-en-60e2ea1999"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I have come to see Mr Wong.",
+          "audio": "nar-en-c3b442887b"
+        },
+        {
+          "lang": "yue",
+          "text": "我嚟見黃先生。",
+          "audio": "我嚟見黃先生。"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I have come to see Mr Wong.",
+          "audio": "nar-en-c3b442887b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Mother, I am at school; can you come and pick me up?",
+          "audio": "nar-en-6c140cdf3a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I am fixing dinner — take the bus home.",
+          "audio": "nar-en-a155d7a93f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Let me finish writing this letter of recommendation, then I will go.",
+          "audio": "nar-en-db0ccfdea9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Who is responsible for fixing the typewriter?",
+          "audio": "nar-en-4436b54847"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: There is a company responsible for it.",
+          "audio": "nar-en-76f4787110"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Reply: He is on his way now.",
+          "audio": "nar-en-7de6c651fb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Reply: He is on the phone right now; please have a seat first.",
+          "audio": "nar-en-c37537e0f0"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play the whole interview. Mrs Wong asks for the documents, explains the work and family schedule, asks about wages and the starting date. Jyufaan answers. Then swap.",
+          "audio": "nar-en-ffc717ad98"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play Mrs Wong: Did you bring your letters of recommendation and your ID card?",
+          "audio": "nar-en-1ddbe49bcc"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play Jyufaan: Yes. Here — please take a look.",
+          "audio": "nar-en-d691809ba8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play Mrs Wong: Does this kind of work suit you?",
+          "audio": "nar-en-68e50a094c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play Jyufaan: It is all right — no complaints.",
+          "audio": "nar-en-bc8e7355b6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play Mrs Wong: Then how much wages do you want?",
+          "audio": "nar-en-1643ce1105"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play Jyufaan: Four hundred.",
+          "audio": "nar-en-e4190f79f5"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我屋企人負責煮飯，我負責洗碗；如果整壞咗嘢，我會負責。",
+          "audio": "fsi26c-s-1601ae2302"
+        },
+        {
+          "lang": "en",
+          "text": "Say two true things about your household.",
+          "audio": "nar-en-1d9b83ab8f"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say two true things about your household using Lesson 26 patterns.",
+          "audio": "nar-en-72276dacb1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

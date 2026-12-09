@@ -1,46 +1,56 @@
-lesson-title: "Such work, such pay"
-lesson-objective: "Use gam 'such/this way', talk about work outside the kitchen, name occupations with VO-ge, and answer with 冇所謂嘅 or 是但啦."
+lesson-title: "Do it this way"
+lesson-objective: "Use 咁 (gam2) for manner and 咁 (gam3) for degree, and practise the “is it OK to do it this way?” and “it’s still too…” drills."
 cards: reduce [
-  explain "FSI Lesson 26 Notes 3–6 and Drills 1–3, 6 (pages 246–253): gam means 'such' or 'this way'; ji ngoih means outside; VO-ge names an occupation; 冇所謂嘅 and 是但啦 express no preference."
-  introduce "咁做啦。" "Do it this way." "" ""
-  listen "咁做啦。" "Do it this way." ""
-  recall "Do it this way." "咁做啦。" "Do it this way." ""
-  introduce "咁講。" "Say it this way." "" ""
-  listen "咁講。" "Say it this way." ""
-  recall "Is it OK to say it this way?" "咁講啱唔啱呀？" "Is it OK to say it this way?" ""
-  introduce "咁寫。" "Write it this way." "" ""
-  listen "咁寫。" "Write it this way." ""
-  recall "Is it OK to write it this way?" "咁寫啱唔啱呀？" "Is it OK to write it this way?" ""
-  explain "Before a noun, gam takes 嘅: 咁嘅工 such work, 咁嘅湯 soup made this way."
-  introduce "咁嘅工" "Such work; this kind of work." "" ""
-  listen "咁嘅工" "Such work; this kind of work." ""
-  recall "Does such work suit you?" "咁嘅工啱唔啱你？" "Does such work suit you?" ""
-  introduce "咁嘅湯" "Soup made this way." "" ""
-  listen "咁嘅湯" "Soup made this way." ""
-  recall "Do you like soup made this way?" "你鍾唔鍾意飲咁嘅湯呀？" "Do you like soup made this way?" ""
-  explain "廚房以外嘅事 means matters outside the kitchen. 以外 is 'outside of, with the exception of'; 以 can be shortened to 已 in fast speech."
-  introduce "廚房以外嘅事" "Matters outside the kitchen." "" ""
-  listen "廚房以外嘅事" "Matters outside the kitchen." ""
-  recall "Another servant is responsible for matters outside the kitchen." "廚房以外嘅事，有第二個工人負責。" "Another servant is responsible for matters outside the kitchen." ""
-  explain "Verb-object plus 嘅 names the person who does that work: 教書嘅 teacher, 賣書嘅 bookseller, 揸車嘅 driver, 煮飯嘅 cook, 聽電話嘅 telephone operator."
-  introduce "教書嘅" "One who teaches; a teacher." "" ""
-  listen "教書嘅" "One who teaches; a teacher." ""
-  recall "He is a teacher." "佢教書嘅。" "He is a teacher." ""
-  introduce "賣書嘅" "One who sells books; a bookseller." "" ""
-  listen "賣書嘅" "One who sells books; a bookseller." ""
-  recall "She is a bookseller." "佢賣書嘅。" "She is a bookseller." ""
-  introduce "揸車嘅" "One who drives; a driver." "" ""
-  listen "揸車嘅" "One who drives; a driver." ""
-  recall "He is a driver." "佢揸車嘅。" "He is a driver." ""
-  introduce "煮飯嘅" "One who cooks; a cook." "" ""
-  listen "煮飯嘅" "One who cooks; a cook." ""
-  recall "Who is responsible for cooking?" "邊個負責煮飯呀？" "Who is responsible for cooking?" ""
-  introduce "聽電話嘅" "One who answers the telephone; a telephone operator." "" ""
-  listen "聽電話嘅" "One who answers the telephone; a telephone operator." ""
-  recall "Who is responsible for answering the telephone?" "邊個負責聽電話呀？" "Who is responsible for answering the telephone?" ""
-  explain "冇所謂嘅 means 'I have no preference / it's all the same'. 是但啦 is the conversational equivalent when choosing between options."
-  introduce "冇所謂嘅。" "It's all the same; I have no preference." "" ""
-  listen "冇所謂嘅。" "It's all the same; I have no preference." ""
-  recall "Either is fine." "是但啦。" "Either is fine." ""
-  explain "Source-page oral task: ask who is responsible for five household jobs, then answer with a VO-ge occupation. End with 冇所謂嘅 or 是但啦 for a choice between two options."
+  explain "Note 3: 咁 gam2 = in such a way, this way, such. 咁 gam3 = so, before an adjective."
+  narrate [ "en:The word for such has two tones. Gam2 is manner or such. Gam3 is degree, so, before an adjective." ]
+  explain "咁做 (gam2 zou6) = do it this way. 咁講 (gam2 gong2) = say it this way. 咁寫 (gam2 se2) = write it this way."
+  narrate [ "en:Listen to three manner phrases." "yue:咁做。" "yue:咁講。" "yue:咁寫。" ]
+  recall "Say: Do it this way." "咁做啦。" "Do it this way." "咁做啦。"
+  narrate [ "en:Say: Do it this way." "en:Now answer. Take your time." ]
+  recall "Say: Say it this way." "咁講。" "Say it this way." "咁講。"
+  narrate [ "en:Say: Say it this way." "en:Now answer. Take your time." ]
+  recall "Say: Write it this way." "咁寫。" "Write it this way." "咁寫。"
+  narrate [ "en:Say: Write it this way." "en:Now answer. Take your time." ]
+  explain "咁嘅 + noun = this kind of noun. 咁嘅工 (gam2 ge3 gung1) = this kind of work. 咁嘅湯 (gam2 ge3 tong1) = soup made this way."
+  narrate [ "en:This kind of plus a noun." "yue:咁嘅工。" "yue:咁嘅湯。" ]
+  recall "Say: Does this kind of work suit you?" "咁嘅工啱唔啱你呢？" "Does this kind of work suit you?" "咁嘅工啱唔啱你呢？"
+  narrate [ "en:Say: Does this kind of work suit you?" "en:Now answer. Take your time." ]
+  explain "Drill 1: 咁做，得唔得呀？ → 咁做，好嗎？ = Is it OK to do it this way? → Is it OK to do it this way?"
+  narrate [ "en:Drill 1. Change the question to a softer question with the particle ma." "yue:咁做，得唔得呀？" "yue:咁做，好嗎？" ]
+  recall "Change to 好嗎: 咁做，得唔得呀？" "咁做，好嗎？" "Is it OK to do it this way?" "fsi26c-s-ce9505ed41"
+  narrate [ "en:Change the question to a softer question with the particle ma. Source: Is it OK to do it this way? Take your time." "yue:咁做，得唔得呀？" "en:Now answer. Take your time." ]
+  recall "Change to 好嗎: 咁講，得唔得呀？" "咁講，好嗎？" "Is it OK to say it this way?" "fsi26c-s-446dbe767d"
+  narrate [ "en:Change the question to a softer question with the particle ma. Source: Is it OK to say it this way? Take your time." "yue:咁講，得唔得呀？" "en:Now answer. Take your time." ]
+  recall "Change to 好嗎: 咁寫，得唔得呀？" "咁寫，好嗎？" "Is it OK to write it this way?" "fsi26c-s-a7787e1136"
+  narrate [ "en:Change the question to a softer question with the particle ma. Source: Is it OK to write it this way? Take your time." "yue:咁寫，得唔得呀？" "en:Now answer. Take your time." ]
+  explain "Drill 2: 咁都話甜呀！ (gam2 dou1 waa6 tim4 aa3!) = Do it that way and you still say it is sweet! The speaker used only a tiny amount."
+  narrate [ "en:Drill 2. Complain that something is still too sweet, even though you did it this way." "yue:咁都話甜呀！" ]
+  recall "Say: Do it that way and you still say it is sweet!" "咁都話甜呀！" "Do it that way and you still say it is sweet!" "fsi26c-s-1e841d44de"
+  narrate [ "en:Say: Do it that way and you still say it is sweet!" "en:Now answer. Take your time." ]
+  recall "Say: Do it that way and you still say it is sour!" "咁都話酸呀！" "Do it that way and you still say it is sour!" "fsi26c-s-f659c602be"
+  narrate [ "en:Say: Do it that way and you still say it is sour!" "en:Now answer. Take your time." ]
+  recall "Say: Do it that way and you still say it is spicy!" "咁都話辣呀！" "Do it that way and you still say it is spicy!" "fsi26c-s-62ef170231"
+  narrate [ "en:Say: Do it that way and you still say it is spicy!" "en:Now answer. Take your time." ]
+  recall "Say: Do it that way and you still say it is dirty!" "咁都話邋遢呀！" "Do it that way and you still say it is dirty!" "fsi26c-s-5deb97f239"
+  narrate [ "en:Say: Do it that way and you still say it is dirty!" "en:Now answer. Take your time." ]
+  explain "Contrast: 咁多 (gam3 do1) = so much; 咁靚 (gam3 leng3) = so pretty. These use gam3 because an adjective follows."
+  narrate [ "en:For degree, use gam3 before an adjective." "yue:咁多。" "yue:咁靚。" ]
+  recall "Say: Do not do it that way." "唔好咁做。" "Do not do it that way." "fsi26c-s-6085b8d4f4"
+  narrate [ "en:Say: Do not do it that way." "en:Now answer. Take your time." ]
+  recall "Say: Do it that way and you still say it is spicy and dirty!" "咁都話辣撻呀！" "Do it that way and you still say it is spicy and dirty!" "fsi26c-s-4e55bf8380"
+  narrate [ "en:Say: Do it that way and you still say it is spicy and dirty!" "en:Now answer. Take your time." ]
+  recall "Say: Do it that way and you still say it is wrinkled!" "咁都話皺呀！" "Do it that way and you still say it is wrinkled!" "fsi26c-s-9695831d7b"
+  narrate [ "en:Say: Do it that way and you still say it is wrinkled!" "en:Now answer. Take your time." ]
+  recall "Say: Do it that way and you still say it is heavy!" "咁都話重呀！" "Do it that way and you still say it is heavy!" "fsi26c-s-fa58a4cfc4"
+  narrate [ "en:Say: Do it that way and you still say it is heavy!" "en:Now answer. Take your time." ]
+  recall "Say: Do it that way and you still say it is clean!" "咁都話乾淨呀！" "Do it that way and you still say it is clean!" "fsi26c-s-b38cc75dce"
+  narrate [ "en:Say: Do it that way and you still say it is clean!" "en:Now answer. Take your time." ]
+  recall "Change to 好嗎: 咁打字，得唔得呀？" "咁打字，好嗎？" "Is it OK to type it this way?" "fsi26c-s-3c6ce05f81"
+  narrate [ "en:Change the question to a softer question with the particle ma. Source: Is it OK to type it this way? Take your time." "yue:咁打字，得唔得呀？" "en:Now answer. Take your time." ]
+  recall "Change to 好嗎: 咁用，得唔得呀？" "咁用，好嗎？" "Is it OK to use it this way?" "fsi26c-s-3056d57f2b"
+  narrate [ "en:Change the question to a softer question with the particle ma. Source: Is it OK to use it this way? Take your time." "yue:咁用，得唔得呀？" "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 我鍾意咁做，因為咁做快啲。 (ngo5 zung1 ji3 gam2 zou6, jan1 wai6 gam2 zou6 faai3 di1.) = I like to do it this way because it is faster."
+  narrate [ "en:Personal response. Model:" "yue:我鍾意咁做，因為咁做快啲。" "en:Say how you like to do something and why." ]
+  recall "Say how you like to do something and why." "我鍾意咁做，因為咁做快啲。" "I like to do it this way because it is faster." "fsi26c-s-fef96c001a"
+  narrate [ "en:Say how you like to do something and why." "en:Now answer. Take your time." ]
 ]

@@ -1,49 +1,58 @@
-lesson-title: "Actions in progress and completed"
-lesson-objective: "Use 緊 for an action in progress, 完 for finishing, and 未 for not yet."
+lesson-title: "Finished, not yet, and when"
+lesson-objective: "Use 完 for a finished action, ask and answer with 未, and talk about time ranges and when someone started or returned."
 cards: reduce [
-  explain "FSI Lesson 26 Notes 1–2 and Drills 9–11 (pages 244–246, 254–256): 緊 marks an action in progress; 完 marks completion; 未 asks or states that something is not yet done."
-  introduce "我媽媽打緊電話。" "My mother is on the telephone." "" ""
-  listen "我媽媽打緊電話。" "My mother is on the telephone." ""
-  recall "My mother is on the telephone." "我媽媽打緊電話。" "My mother is on the telephone." ""
-  introduce "我仲食緊飯。" "I'm still eating." "" ""
-  listen "我仲食緊飯。" "I'm still eating." ""
-  recall "I'm still eating." "我仲食緊飯。" "I'm still eating." ""
-  introduce "你飲緊咩呀？" "What are you drinking?" "" ""
-  listen "你飲緊咩呀？" "What are you drinking?" ""
-  recall "What are you drinking?" "你飲緊咩呀？" "What are you drinking?" ""
-  introduce "我飲緊咖啡。" "I'm drinking coffee." "" ""
-  recall "I'm drinking coffee." "我飲緊咖啡。" "I'm drinking coffee." ""
-  explain "The source notes that 緊 follows the verb, including inside directional compounds: 佢嚟緊㗎喇. He's on his way now."
-  introduce "佢嚟緊㗎喇。" "He's on his way now." "" ""
-  listen "佢嚟緊㗎喇。" "He's on his way now." ""
-  recall "He's on his way now." "佢嚟緊㗎喇。" "He's on his way now." ""
-  explain "完 marks the finishing point of an action. Compare 講完, 食完, 做完, 讀完, 睇完."
-  introduce "等佢講完電話，我就叫佢出嚟。" "When she finishes talking on the telephone, I'll ask her to come out." "" ""
-  listen "等佢講完電話，我就叫佢出嚟。" "When she finishes talking on the telephone, I'll ask her to come out." ""
-  recall "When she finishes talking on the telephone, I'll ask her to come out." "等佢講完電話，我就叫佢出嚟。" "When she finishes talking on the telephone, I'll ask her to come out." ""
-  introduce "我食完飯就會打電話畀你。" "I'll telephone you when I've finished eating." "" ""
-  listen "我食完飯就會打電話畀你。" "I'll telephone you when I've finished eating." ""
-  recall "I'll telephone you when I've finished eating." "我食完飯就會打電話畀你。" "I'll telephone you when I've finished eating." ""
-  introduce "我哋尋日讀完第二十五課。" "We finished Lesson 25 yesterday." "" ""
-  recall "We finished Lesson 25 yesterday." "我哋尋日讀完第二十五課。" "We finished Lesson 25 yesterday." ""
-  explain "未 asks whether an action is complete, or states that it is not yet complete. 仲未 adds 'still not yet'."
-  introduce "你做完嘢未呀？" "Have you finished working yet?" "" ""
-  listen "你做完嘢未呀？" "Have you finished working yet?" ""
-  recall "Have you finished working yet?" "你做完嘢未呀？" "Have you finished working yet?" ""
-  introduce "我仲未做完。" "I haven't finished yet." "" ""
-  listen "我仲未做完。" "I haven't finished yet." ""
-  recall "I haven't finished yet." "我仲未做完。" "I haven't finished yet." ""
-  introduce "你媽媽打完電話未呀？" "Has your mother finished telephoning yet?" "" ""
-  listen "你媽媽打完電話未呀？" "Has your mother finished telephoning yet?" ""
-  recall "Has your mother finished telephoning yet?" "你媽媽打完電話未呀？" "Has your mother finished telephoning yet?" ""
-  introduce "未，仲打緊。" "No, she's still on the phone." "" ""
-  recall "No, she's still on the phone." "未，仲打緊。" "No, she's still on the phone." ""
-  introduce "我睇緊你畀我嗰本書。" "I'm reading the book you gave me." "" ""
-  listen "我睇緊你畀我嗰本書。" "I'm reading the book you gave me." ""
-  recall "I'm reading the book you gave me." "我睇緊你畀我嗰本書。" "I'm reading the book you gave me." ""
-  introduce "我睇完就還畀你。" "I'll return it to you when I've finished reading it." "" ""
-  listen "我睇完就還畀你。" "I'll return it to you when I've finished reading it." ""
-  recall "I'll return it to you when I've finished reading it." "我睇完就還畀你。" "I'll return it to you when I've finished reading it." ""
-  explain "Source drill 11: 佢聽緊收音機，唔得閒打牌. He is listening to the radio and has no free time to play mahjong. Use 緊 plus 唔得閒 for a reason."
-  explain "Oral task: answer three telephone questions with 緊, 完 or 未. Then retell what each person is doing and what they have finished."
+  explain "Note 2: verb + 完 marks a finished action. 我食完飯就會打電話畀你。 (ngo5 sik6 jyun4 faan6 zau6 wui5 daa2 din6 waa2 bei2 nei5.) = I will telephone you when I have finished eating."
+  narrate [ "en:The suffix for a finished action." "yue:我食完飯就會打電話畀你。" "en:I will telephone you when I have finished eating." ]
+  recall "Say: I will telephone you when I have finished eating." "我食完飯就會打電話畀你。" "I will telephone you when I have finished eating." "我食完飯就會打電話畀你。"
+  narrate [ "en:Say: I will telephone you when I have finished eating." "en:Now answer. Take your time." ]
+  explain "你做完嘢未呀？ (nei5 zou6 jyun4 je5 mei6 aa3?) = Have you finished working? 我仲未做完。 (ngo5 zung6 mei6 zou6 jyun4.) = I have not finished yet."
+  narrate [ "en:Ask whether the work is finished, and answer that it is not." "yue:你做完嘢未呀？" "yue:我仲未做完。" ]
+  recall "Answer: 你做完嘢未呀？" "我仲未做完。" "I have not finished yet." "我仲未做完。"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: Have you finished working? Take your time." "yue:你做完嘢未呀？" "en:Now answer. Take your time." ]
+  explain "你媽媽打完電話未呀？ 未，仲打緊。 / 打完喇。 = Has your mother finished telephoning? No, she is still on the phone. / She has finished."
+  narrate [ "en:Ask whether someone has finished telephoning." "yue:你媽媽打完電話未呀？" "yue:未，仲打緊。" "yue:打完喇。" ]
+  recall "Answer: 你媽媽打完電話未呀？ (No, she is still on the phone.)" "未，仲打緊。" "No, she is still on the phone." "未，仲打緊。"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: Has your mother finished telephoning? Take your time." "yue:你媽媽打完電話未呀？" "en:Now answer. Take your time." ]
+  recall "Answer: 你媽媽打完電話未呀？ (Yes, she has finished.)" "打完喇。" "She has finished." "打完喇。"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: Has your mother finished telephoning? Take your time." "yue:你媽媽打完電話未呀？" "en:Now answer. Take your time." ]
+  explain "我睇緊你畀我嗰本書。我睇完就還畀你。 = I am reading the book you gave me. I will return it when I have finished."
+  narrate [ "en:I am reading the book you gave me. I will return it when I have finished." "yue:我睇緊你畀我嗰本書。" "yue:我睇完就還畀你。" ]
+  recall "Say: I am reading the book you gave me. I will return it when I have finished." "我睇緊你畀我嗰本書。我睇完就還畀你。" "I am reading the book you gave me. I will return it when I have finished." "fsi26c-s-7cde149f19"
+  narrate [ "en:Say: I am reading the book you gave me. I will return it when I have finished." "en:Now answer. Take your time." ]
+  explain "Drill 10: ask whether someone has finished, then answer with 未…… or ……完喇. 你爸爸食完飯未呀？ 未，仲食緊。"
+  narrate [ "en:Drill 10. Ask whether someone has finished, then answer yes or not yet." "yue:你爸爸食完飯未呀？" "yue:未，仲食緊。" ]
+  recall "Answer: 你爸爸食完飯未呀？ (No, he is still eating.)" "未，仲食緊。" "No, he is still eating." "fsi26c-s-783c5df43a"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: Has your father finished eating? Take your time." "yue:你爸爸食完飯未呀？" "en:Now answer. Take your time." ]
+  recall "Answer: 你媽媽聽完收音機未呀？ (Yes, she has.)" "聽完喇。" "She has finished listening." "fsi26c-s-e413bdbd2a"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: Has your mother finished listening to the radio? Take your time." "yue:你媽媽聽完收音機未呀？" "en:Now answer. Take your time." ]
+  recall "Answer: 你個女讀完大學未呀？ (No, she is still studying.)" "未，仲讀緊。" "No, she is still studying." "fsi26c-s-e981a3e1e2"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: Has your daughter finished university? Take your time." "yue:你個女讀完大學未呀？" "en:Now answer. Take your time." ]
+  explain "Drill 7: 你去咗邊度嚟呀？ asks where someone was and has now returned. 你成日去咗邊度嚟呀？ = Where were you all day?"
+  narrate [ "en:Drill 7. Ask where someone was, with the returned-from meaning." "yue:你成日去咗邊度嚟呀？" ]
+  recall "Ask: Where were you all day?" "你成日去咗邊度嚟呀？" "Where were you all day?" "fsi26c-s-5c4b07a1e0"
+  narrate [ "en:Ask: Where were you all day?" "en:Now answer. Take your time." ]
+  recall "Ask: Where were you all afternoon?" "你成個下晝去咗邊度嚟呀？" "Where were you all afternoon?" "fsi26c-s-43cb7a94db"
+  narrate [ "en:Ask: Where were you all afternoon?" "en:Now answer. Take your time." ]
+  recall "Ask: Where were you all week?" "你成個禮拜去咗邊度嚟呀？" "Where were you all week?" "fsi26c-s-0573fabf8c"
+  narrate [ "en:Ask: Where were you all week?" "en:Now answer. Take your time." ]
+  explain "Drill 15: X 至 Y = from X to Y. 佢禮拜一至禮拜五要返工。 (keoi5 lai5 baai3 jat1 zi3 lai5 baai3 ng5 jiu3 faan1 gung1.)"
+  narrate [ "en:Drill 15. Use from X to Y." "yue:佢禮拜一至禮拜五要返工。" ]
+  recall "Say: He has to work from Monday to Friday." "佢禮拜一至禮拜五要返工。" "He has to work from Monday to Friday." "fsi26c-s-f05d5c36d0"
+  narrate [ "en:Say: He has to work from Monday to Friday." "en:Now answer. Take your time." ]
+  recall "Say: He has to work from one o’clock to five o’clock." "佢一點至五點要返工。" "He has to work from one o’clock to five o’clock." "fsi26c-s-0fdc35cb38"
+  narrate [ "en:Say: He has to work from one o’clock to five o’clock." "en:Now answer. Take your time." ]
+  recall "Say: I am not free from today to tomorrow." "我今日至聽日都唔得閒。" "I am not free from today to tomorrow." "fsi26c-s-f58762487c"
+  narrate [ "en:Say: I am not free from today to tomorrow." "en:Now answer. Take your time." ]
+  explain "Back to the interview: 咁，你要幾多錢人工呢？ 四百啦。 你幾時可以嚟上工呢？ 下個月一號，好嗎？"
+  narrate [ "en:Back to the interview: wages and starting date." "yue:咁，你要幾多錢人工呢？" "yue:四百啦。" "yue:你幾時可以嚟上工呢？" "yue:下個月一號，好嗎？" ]
+  recall "Ask: Then how much wages do you want?" "咁，你要幾多錢人工呢？" "Then how much wages do you want?" "咁，你要幾多錢人工呢？"
+  narrate [ "en:Ask: Then how much wages do you want?" "en:Now answer. Take your time." ]
+  recall "Say: Four hundred." "四百啦。" "Four hundred." "四百啦。"
+  narrate [ "en:Say: Four hundred." "en:Now answer. Take your time." ]
+  recall "Ask: When can you come to start work?" "你幾時可以嚟上工呢？" "When can you come to start work?" "你幾時可以嚟上工呢？"
+  narrate [ "en:Ask: When can you come to start work?" "en:Now answer. Take your time." ]
+  recall "Say: The first of next month, all right?" "下個月一號，好嗎？" "The first of next month, all right?" "下個月一號，好嗎？"
+  narrate [ "en:Say: The first of next month, all right?" "en:Now answer. Take your time." ]
+  recall "Say: Fine. I will expect you." "好喇。我等你喇。" "Fine. I will expect you." "好喇。我等你喇。"
+  narrate [ "en:Say: Fine. I will expect you." "en:Now answer. Take your time." ]
 ]

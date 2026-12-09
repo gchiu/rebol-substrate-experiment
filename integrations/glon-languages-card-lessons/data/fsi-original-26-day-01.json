@@ -1,0 +1,546 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-26-day-01",
+  "bundleHash": "34f1a90e",
+  "goals": {
+    "conversational": [
+      "Interview for a household job.",
+      "Say what someone is doing right now.",
+      "Say someone is too busy to do something else."
+    ],
+    "grammar": [
+      "Use verb + 緊 for an action in progress.",
+      "Keep 緊 inside directional compounds.",
+      "Use 唔得閒 + verb for “no time to…”."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "FSI Lesson 26. A woman applies to be the cook in the Wong household. Today we learn the interview and the suffix for an action happening now.",
+          "audio": "nar-en-9263e5ce13"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Mrs Wong asks:",
+          "audio": "nar-en-d95ca53035"
+        },
+        {
+          "lang": "yue",
+          "text": "你有冇帶介紹信同身份證嚟呀？",
+          "audio": "你有冇帶介紹信同身份證嚟呀？"
+        },
+        {
+          "lang": "en",
+          "text": "Did you bring your letters of recommendation and your ID card?",
+          "audio": "nar-en-387af87356"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Build it backward from the end.",
+          "audio": "nar-en-a147336316"
+        },
+        {
+          "lang": "yue",
+          "text": "身份證嚟呀。",
+          "audio": "nar-yue-daf5c96bb2"
+        },
+        {
+          "lang": "yue",
+          "text": "介紹信同身份證嚟呀。",
+          "audio": "nar-yue-b565d05455"
+        },
+        {
+          "lang": "yue",
+          "text": "你有冇帶介紹信同身份證嚟呀？",
+          "audio": "你有冇帶介紹信同身份證嚟呀？"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Did you bring your letters of recommendation and your ID card?",
+          "audio": "nar-en-f1e971d6ac"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Yes. Here — please take a look.",
+          "audio": "nar-en-a38869b05d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The work is divided. The cook does the cooking. Another servant is responsible for everything outside the kitchen.",
+          "audio": "nar-en-676d0221e1"
+        },
+        {
+          "lang": "yue",
+          "text": "廚房以外嘅事。",
+          "audio": "nar-yue-329b7d5abe"
+        },
+        {
+          "lang": "en",
+          "text": "Matters outside the kitchen.",
+          "audio": "nar-en-d6576a8b58"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Our work here is divided this way: another servant is responsible for matters outside the kitchen.",
+          "audio": "nar-en-ccf5c93678"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Family and schedule.",
+          "audio": "nar-en-7e88328357"
+        },
+        {
+          "lang": "yue",
+          "text": "我哋呢度合共有兩個大人、兩個細路哥。",
+          "audio": "nar-yue-6683e47c36"
+        },
+        {
+          "lang": "yue",
+          "text": "通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。",
+          "audio": "nar-yue-5c5527cc47"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Altogether there are two adults and two children here; usually from Monday to Friday only I eat lunch at home.",
+          "audio": "nar-en-be7246d2c2"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Mrs Wong asks whether this kind of work suits her. Jyufaan says it is all right, no complaints.",
+          "audio": "nar-en-67b8119b99"
+        },
+        {
+          "lang": "yue",
+          "text": "咁嘅工啱唔啱你呢？",
+          "audio": "咁嘅工啱唔啱你呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "得——冇所謂嘅。",
+          "audio": "得——冇所謂嘅。"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Does this kind of work suit you?",
+          "audio": "nar-en-38eaef55f3"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It is all right — no complaints.",
+          "audio": "nar-en-9ccd4aaeca"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Verb plus the suffix for an action in progress.",
+          "audio": "nar-en-5783a692ae"
+        },
+        {
+          "lang": "yue",
+          "text": "我媽媽打緊電話。",
+          "audio": "我媽媽打緊電話。"
+        },
+        {
+          "lang": "en",
+          "text": "My mother is on the telephone.",
+          "audio": "nar-en-202bdae06e"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: My mother is on the telephone.",
+          "audio": "nar-en-2e0fd2e3cf"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "In a directional compound, the suffix stays before the direction.",
+          "audio": "nar-en-e42ccaf916"
+        },
+        {
+          "lang": "yue",
+          "text": "佢嚟緊㗎喇。",
+          "audio": "佢嚟緊㗎喇。"
+        },
+        {
+          "lang": "en",
+          "text": "He is on his way now.",
+          "audio": "nar-en-9f417bd0c2"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He is on his way now.",
+          "audio": "nar-en-b44001cbaa"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 9. Ask the learner to wait because someone is doing something now.",
+          "audio": "nar-en-458cece78e"
+        },
+        {
+          "lang": "yue",
+          "text": "等陣先啦，陳太而家睇緊書。",
+          "audio": "等陣先啦，陳太而家睇緊書。"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Please wait a moment; Mrs Chan is reading now.",
+          "audio": "nar-en-2c220ae0d7"
+        },
+        {
+          "lang": "yue",
+          "text": "陳太而家睇緊書。",
+          "audio": "nar-yue-5c111f0a15"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "陳太而家睇緊書。",
+        "jyutping": "can4 taai3 ji4 gaa1 tai2 gan2 syu1.",
+        "english": "Mrs Chan is reading now."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Please wait a moment; the children are drinking tea now.",
+          "audio": "nar-en-aed67ca817"
+        },
+        {
+          "lang": "yue",
+          "text": "啲細路哥而家飲緊茶。",
+          "audio": "nar-yue-0029255a28"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "啲細路哥而家飲緊茶。",
+        "jyutping": "di1 sai3 lou6 go1 ji4 gaa1 jam2 gan2 caa4.",
+        "english": "The children are drinking tea now."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Please wait a moment; her daughter is eating now.",
+          "audio": "nar-en-9c86425504"
+        },
+        {
+          "lang": "yue",
+          "text": "佢個女而家食緊飯。",
+          "audio": "nar-yue-d31f944e33"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢個女而家食緊飯。",
+        "jyutping": "keoi5 go3 neoi5 ji4 gaa1 sik6 gan2 faan6.",
+        "english": "Her daughter is eating now."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 11. Say that someone is busy doing something and has no time for something else.",
+          "audio": "nar-en-b64a0a4a11"
+        },
+        {
+          "lang": "yue",
+          "text": "佢聽緊收音機，唔得閒打牌。",
+          "audio": "佢聽緊收音機，唔得閒打牌。"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He is listening to the radio, so he has no time to play mahjong.",
+          "audio": "nar-en-27dfd9fde4"
+        },
+        {
+          "lang": "yue",
+          "text": "佢聽緊收音機。",
+          "audio": "nar-yue-ebbd2caa45"
+        },
+        {
+          "lang": "yue",
+          "text": "打牌。",
+          "audio": "nar-yue-e22a8e2e3a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢聽緊收音機。→ 打牌",
+        "jyutping": "keoi5 teng1 gan2 sau1 jam1 gei1. → daa2 paai2.",
+        "english": "He is listening to the radio. → play mahjong"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: She is writing a letter, so she has no time to watch television.",
+          "audio": "nar-en-5d00aa637e"
+        },
+        {
+          "lang": "yue",
+          "text": "佢寫緊信。",
+          "audio": "nar-yue-18b47a40e3"
+        },
+        {
+          "lang": "yue",
+          "text": "睇電視。",
+          "audio": "nar-yue-c20480672a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢寫緊信。→ 睇電視",
+        "jyutping": "keoi5 se2 gan2 seon3. → tai2 din6 si6.",
+        "english": "She is writing a letter. → watch television"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He is cooking, so he has no time to go and get money.",
+          "audio": "nar-en-5eb815d822"
+        },
+        {
+          "lang": "yue",
+          "text": "佢煮緊飯。",
+          "audio": "nar-yue-abc55e5709"
+        },
+        {
+          "lang": "yue",
+          "text": "去攞錢。",
+          "audio": "nar-yue-75b10505e9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢煮緊飯。→ 去攞錢",
+        "jyutping": "keoi5 zyu2 gan2 faan6. → heoi3 lo2 cin2.",
+        "english": "He is cooking. → go and get money"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play the interview. Ask about the letters and ID, the work division, the family schedule, the wages and the starting date. Then swap.",
+          "audio": "nar-en-f843b12136"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play A: ask whether the applicant brought the letters of recommendation and ID card.",
+          "audio": "nar-en-d07e9137cd"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play B: say yes, and ask Mrs Wong to take a look.",
+          "audio": "nar-en-e7626f0df3"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    }
+  ]
+}

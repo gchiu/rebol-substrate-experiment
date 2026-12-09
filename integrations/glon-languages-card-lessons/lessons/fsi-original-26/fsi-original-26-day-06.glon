@@ -1,47 +1,46 @@
-lesson-title: "The hiring conversation"
-lesson-objective: "Consolidate the FSI Lesson 26 hiring conversation and use its structures in role-play and drills."
+lesson-title: "Whole, often, alone"
+lesson-objective: "Use measure words with 成…都…, frequency adverbs, and 一個人 for doing something alone."
 cards: reduce [
-  explain "FSI Lesson 26 integrated source (pages 239–261): the Wong household cook interview, the telephone recapitulation, the grammar notes and the vocabulary checklist. This session combines the source exchanges with source-based drills."
-  introduce "你有冇帶介紹信同身份證嚟呀？" "Did you bring your letters of recommendation and your ID card?" "" ""
-  listen "你有冇帶介紹信同身份證嚟呀？" "Did you bring your letters of recommendation and your ID card?" ""
-  recall "Did you bring your letters of recommendation and your ID card?" "你有冇帶介紹信同身份證嚟呀？" "Did you bring your letters of recommendation and your ID card?" ""
-  introduce "有。嗱，唔該你睇吓啦。" "Yes. Here — please take a look." "" ""
-  listen "有。嗱，唔該你睇吓啦。" "Yes. Here — please take a look." ""
-  recall "Yes. Here — please take a look." "有。嗱，唔該你睇吓啦。" "Yes. Here — please take a look." ""
-  introduce "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。" "Our work here is divided this way: another servant is responsible for matters outside the kitchen." "" ""
-  listen "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。" "Our work here is divided this way: another servant is responsible for matters outside the kitchen." ""
-  recall "Our work here is divided this way: another servant is responsible for matters outside the kitchen." "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。" "Our work here is divided this way: another servant is responsible for matters outside the kitchen." ""
-  introduce "咁嘅工啱唔啱你呢？" "Does this kind of work suit you?" "" ""
-  listen "咁嘅工啱唔啱你呢？" "Does this kind of work suit you?" ""
-  recall "Does this kind of work suit you?" "咁嘅工啱唔啱你呢？" "Does this kind of work suit you?" ""
-  introduce "得——冇所謂嘅。" "It's all right — no complaints." "" ""
-  listen "得——冇所謂嘅。" "It's all right — no complaints." ""
-  recall "It's all right — no complaints." "得——冇所謂嘅。" "It's all right — no complaints." ""
-  introduce "咁，你要幾多錢人工呢？" "Then how much wages do you want?" "" ""
-  listen "咁，你要幾多錢人工呢？" "Then how much wages do you want?" ""
-  recall "Then how much wages do you want?" "咁，你要幾多錢人工呢？" "Then how much wages do you want?" ""
-  introduce "四百啦。" "Four hundred." "" ""
-  listen "四百啦。" "Four hundred." ""
-  recall "Four hundred." "四百啦。" "Four hundred." ""
-  introduce "你幾時可以嚟上工呢？" "When can you come to start work?" "" ""
-  listen "你幾時可以嚟上工呢？" "When can you come to start work?" ""
-  recall "When can you come to start work?" "你幾時可以嚟上工呢？" "When can you come to start work?" ""
-  introduce "下個月一號，好嗎？" "The first of next month, all right?" "" ""
-  listen "下個月一號，好嗎？" "The first of next month, all right?" ""
-  recall "The first of next month, all right?" "下個月一號，好嗎？" "The first of next month, all right?" ""
-  introduce "好喇。我等你喇。" "Fine. I'll expect you." "" ""
-  listen "好喇。我等你喇。" "Fine. I'll expect you." ""
-  recall "Fine. I'll expect you." "好喇。我等你喇。" "Fine. I'll expect you." ""
-  explain "The telephone recapitulation uses 打緊電話, 坐吓先 and 講完電話. These are source forms; the exchange is a modern-character transcription."
-  introduce "我媽媽打緊電話。" "My mother is on the telephone." "" ""
-  listen "我媽媽打緊電話。" "My mother is on the telephone." ""
-  recall "My mother is on the telephone." "我媽媽打緊電話。" "My mother is on the telephone." ""
-  introduce "你坐吓先啦。" "Have a seat for a while first." "" ""
-  listen "你坐吓先啦。" "Have a seat for a while first." ""
-  recall "Have a seat for a while first." "你坐吓先啦。" "Have a seat for a while first." ""
-  introduce "等佢講完電話，我就叫佢出嚟。" "When she finishes talking on the telephone, I'll ask her to come out." "" ""
-  listen "等佢講完電話，我就叫佢出嚟。" "When she finishes talking on the telephone, I'll ask her to come out." ""
-  recall "When she finishes talking on the telephone, I'll ask her to come out." "等佢講完電話，我就叫佢出嚟。" "When she finishes talking on the telephone, I'll ask her to come out." ""
-  explain "Source-based drills: expand 如果爛咗，我一定負責; substitute broken objects with 壞咗添; transform statements into questions with 未; respond with 仲…緊 or …完喇."
-  explain "Oral task: perform the complete interview with a partner, then reverse the roles. Use the vocabulary checklist for adult, child, wages, start work, responsible, outside the kitchen and no preference."
+  explain "Drill 8: measure words. 成件衫 / 成塊布 / 成條裙 / 成封信 / 成份報紙 / 成條毛巾. 點解成件衫都邋遢晒㗎？ = How come the whole dress is dirty all over?"
+  narrate [ "en:Drill 8. Use a measure word with whole and all over." "yue:點解成件衫都邋遢晒㗎？" ]
+  recall "Ask: How come the whole dress is dirty all over?" "點解成件衫都邋遢晒㗎？" "How come the whole dress is dirty all over?" "fsi26c-s-76492143fd"
+  narrate [ "en:Ask: How come the whole dress is dirty all over?" "en:Now answer. Take your time." ]
+  recall "Ask: How come the whole piece of cloth is dirty all over?" "點解成塊布都邋遢晒㗎？" "How come the whole piece of cloth is dirty all over?" "fsi26c-s-55fbac922d"
+  narrate [ "en:Ask: How come the whole piece of cloth is dirty all over?" "en:Now answer. Take your time." ]
+  recall "Ask: How come the whole letter is dirty all over?" "點解成封信都邋遢晒㗎？" "How come the whole letter is dirty all over?" "fsi26c-s-b6c2a9568c"
+  narrate [ "en:Ask: How come the whole letter is dirty all over?" "en:Now answer. Take your time." ]
+  explain "Drill 12: frequency. 有時 = sometimes; 久唔久 = every now and then; 好多時 = often; 通常 = usually. 我哋有時都食西餐嘅。"
+  narrate [ "en:Drill 12. Frequency adverbs." "yue:我哋有時都食西餐嘅。" "yue:我哋久唔久都食西餐嘅。" "yue:我哋好多時都食西餐嘅。" "yue:我哋通常都食西餐嘅。" ]
+  recall "Say: We sometimes eat Western food too." "我哋有時都食西餐嘅。" "We sometimes eat Western food too." "我哋有時都食西餐嘅。"
+  narrate [ "en:Say: We sometimes eat Western food too." "en:Now answer. Take your time." ]
+  recall "Say: We every now and then eat Western food too." "我哋久唔久都食西餐嘅。" "We every now and then eat Western food too." "fsi26c-s-8809b7b681"
+  narrate [ "en:Say: We every now and then eat Western food too." "en:Now answer. Take your time." ]
+  recall "Say: We often eat Western food too." "我哋好多時都食西餐嘅。" "We often eat Western food too." "fsi26c-s-55dae4e59a"
+  narrate [ "en:Say: We often eat Western food too." "en:Now answer. Take your time." ]
+  recall "Say: We usually eat Western food too." "我哋通常都食西餐嘅。" "We usually eat Western food too." "fsi26c-s-9061829da6"
+  narrate [ "en:Say: We usually eat Western food too." "en:Now answer. Take your time." ]
+  explain "Drill 13: 我阿哥好怕一個人食飯。 (ngo5 aa3 go1 hou2 paa3 jat1 go3 jan4 sik6 faan6.) = My elder brother is very afraid to eat alone."
+  narrate [ "en:Drill 13. Say someone is afraid to do something alone." "yue:我阿哥好怕一個人食飯。" ]
+  recall "Say: My elder brother is very afraid to eat alone." "我阿哥好怕一個人食飯。" "My elder brother is very afraid to eat alone." "fsi26c-s-ab3b772eac"
+  narrate [ "en:Say: My elder brother is very afraid to eat alone." "en:Now answer. Take your time." ]
+  recall "Say: My elder sister is very afraid to go to the Peak alone." "我家姐好怕一個人去山頂。" "My elder sister is very afraid to go to the Peak alone." "fsi26c-s-9fb8e5d253"
+  narrate [ "en:Say: My elder sister is very afraid to go to the Peak alone." "en:Now answer. Take your time." ]
+  recall "Say: My younger brother is very afraid to cross the harbour alone." "我細佬好怕一個人過海。" "My younger brother is very afraid to cross the harbour alone." "fsi26c-s-b7e42c15df"
+  narrate [ "en:Say: My younger brother is very afraid to cross the harbour alone." "en:Now answer. Take your time." ]
+  recall "Say: We sometimes go on outings too." "我哋有時都去旅行嘅。" "We sometimes go on outings too." "fsi26c-s-88ee071de7"
+  narrate [ "en:Say: We sometimes go on outings too." "en:Now answer. Take your time." ]
+  recall "Say: We sometimes play mahjong too." "我哋有時都打牌嘅。" "We sometimes play mahjong too." "fsi26c-s-d32eb78f01"
+  narrate [ "en:Say: We sometimes play mahjong too." "en:Now answer. Take your time." ]
+  recall "Say: We sometimes drink beer too." "我哋有時都飲啤酒嘅。" "We sometimes drink beer too." "fsi26c-s-b088d719a8"
+  narrate [ "en:Say: We sometimes drink beer too." "en:Now answer. Take your time." ]
+  recall "Say: My elder sister is very afraid to go to the Peak alone." "我家姐好怕一個人去山頂。" "My elder sister is very afraid to go to the Peak alone." "fsi26c-s-9fb8e5d253"
+  narrate [ "en:Say: My elder sister is very afraid to go to the Peak alone." "en:Now answer. Take your time." ]
+  recall "Say: My younger brother is very afraid to cross the harbour alone." "我細佬好怕一個人過海。" "My younger brother is very afraid to cross the harbour alone." "fsi26c-s-b7e42c15df"
+  narrate [ "en:Say: My younger brother is very afraid to cross the harbour alone." "en:Now answer. Take your time." ]
+  recall "Say: My helper is very afraid to go out alone." "我工人好怕一個人出街。" "My helper is very afraid to go out alone." "fsi26c-s-2bcce860e9"
+  narrate [ "en:Say: My helper is very afraid to go out alone." "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 我唔怕一個人食飯，但係我怕一個人睇戲。 (ngo5 m4 paa3 jat1 go3 jan4 sik6 faan6, daan6 hai6 ngo5 paa3 jat1 go3 jan4 tai2 hei3.)"
+  narrate [ "en:Personal response. Model:" "yue:我唔怕一個人食飯，但係我怕一個人睇戲。" "en:Say what you are and are not afraid to do alone." ]
+  recall "Say what you are and are not afraid to do alone." "我唔怕一個人食飯，但係我怕一個人睇戲。" "I am not afraid to eat alone, but I am afraid to watch a film alone." "fsi26c-s-72acc206c9"
+  narrate [ "en:Say what you are and are not afraid to do alone." "en:Now answer. Take your time." ]
 ]

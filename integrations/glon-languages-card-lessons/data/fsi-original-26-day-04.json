@@ -1,0 +1,513 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-26-day-04",
+  "bundleHash": "58b9f210",
+  "goals": {
+    "conversational": [
+      "Describe who does which household job.",
+      "Ask who is responsible for something.",
+      "Name occupations with VO-嘅."
+    ],
+    "grammar": [
+      "Use 以外 for outside or aside from.",
+      "Form VO-嘅 nouns for occupations.",
+      "Use 負責 for responsibility."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Outside or aside from.",
+          "audio": "nar-en-ab595a9959"
+        },
+        {
+          "lang": "yue",
+          "text": "廚房以外嘅事。",
+          "audio": "nar-yue-329b7d5abe"
+        },
+        {
+          "lang": "yue",
+          "text": "廚房之外嘅事。",
+          "audio": "nar-yue-7f0effe2c9"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: matters outside the kitchen",
+          "audio": "nar-en-f1985ecc3d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Verb-object plus the possessive particle names an occupation.",
+          "audio": "nar-en-b1a6c31183"
+        },
+        {
+          "lang": "yue",
+          "text": "教書嘅。",
+          "audio": "nar-yue-a567473ff8"
+        },
+        {
+          "lang": "yue",
+          "text": "賣書嘅。",
+          "audio": "nar-yue-7b13eb9c93"
+        },
+        {
+          "lang": "yue",
+          "text": "揸車嘅。",
+          "audio": "nar-yue-1332a4ff90"
+        },
+        {
+          "lang": "yue",
+          "text": "煮飯嘅。",
+          "audio": "nar-yue-9ddeac3278"
+        },
+        {
+          "lang": "yue",
+          "text": "聽電話嘅。",
+          "audio": "nar-yue-7307618faa"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: teacher (one who teaches)",
+          "audio": "nar-en-0ce2e5d62f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: cook (one who cooks)",
+          "audio": "nar-en-239e1d22f9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: telephone operator (one who answers the telephone)",
+          "audio": "nar-en-84f22962dd"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 3. Ask who is responsible for each job.",
+          "audio": "nar-en-a2de1070e0"
+        },
+        {
+          "lang": "yue",
+          "text": "邊個負責煮飯呀？",
+          "audio": "邊個負責煮飯呀？"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Who is responsible for cooking?",
+          "audio": "nar-en-54f65e4fba"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Who is responsible for buying things?",
+          "audio": "nar-en-84ed711c9e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Who is responsible for washing clothes?",
+          "audio": "nar-en-4554cd68c6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 6. Ask what someone does and answer with an occupation.",
+          "audio": "nar-en-68d495bae3"
+        },
+        {
+          "lang": "yue",
+          "text": "佢做咩㗎？",
+          "audio": "nar-yue-9a6ea515e8"
+        },
+        {
+          "lang": "yue",
+          "text": "佢教書嘅。",
+          "audio": "佢教書嘅。"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: What does he do? Take your time.",
+          "audio": "nar-en-48cf14bf5b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢做咩㗎？",
+          "audio": "nar-yue-9a6ea515e8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢做咩㗎？",
+        "jyutping": "keoi5 zou6 me1 gaa3?",
+        "english": "What does he do?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: What does he do? Take your time.",
+          "audio": "nar-en-48cf14bf5b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢做咩㗎？",
+          "audio": "nar-yue-9a6ea515e8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢做咩㗎？",
+        "jyutping": "keoi5 zou6 me1 gaa3?",
+        "english": "What does he do?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: What does he do? Take your time.",
+          "audio": "nar-en-48cf14bf5b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢做咩㗎？",
+          "audio": "nar-yue-9a6ea515e8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢做咩㗎？",
+        "jyutping": "keoi5 zou6 me1 gaa3?",
+        "english": "What does he do?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the sentence in Cantonese using the natural form with the verb for is. Take your time.",
+          "audio": "nar-en-4cb9ef38b7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "No preference, whatever you say. Use this to agree to a suggestion or when you have no preference.",
+          "audio": "nar-en-14740593ec"
+        },
+        {
+          "lang": "yue",
+          "text": "冇所謂嘅。",
+          "audio": "冇所謂嘅。"
+        },
+        {
+          "lang": "en",
+          "text": "Either one is fine, when choosing between options.",
+          "audio": "nar-en-9920fd585a"
+        },
+        {
+          "lang": "yue",
+          "text": "是但啦。",
+          "audio": "是但啦。"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: Would you like shrimp or fish? Take your time.",
+          "audio": "nar-en-dcf07e4b97"
+        },
+        {
+          "lang": "yue",
+          "text": "你鍾意食蝦定食魚呀？",
+          "audio": "nar-yue-a7f8e6c2a9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你鍾意食蝦定食魚呀？",
+        "jyutping": "nei5 zung1 ji3 sik6 haa1 ding6 sik6 jyu2 aa3?",
+        "english": "Would you like shrimp or fish?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: Where would you like to sit? Take your time.",
+          "audio": "nar-en-49e5033ec3"
+        },
+        {
+          "lang": "yue",
+          "text": "你鍾意坐邊度呀？",
+          "audio": "nar-yue-1dabbe8495"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你鍾意坐邊度呀？",
+        "jyutping": "nei5 zung1 ji3 co5 bin1 dou6 aa3?",
+        "english": "Where would you like to sit?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Who is responsible for washing clothes?",
+          "audio": "nar-en-4554cd68c6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Who is responsible for typing?",
+          "audio": "nar-en-cbe5735e84"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: What does he do? Take your time.",
+          "audio": "nar-en-48cf14bf5b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢做咩㗎？",
+          "audio": "nar-yue-9a6ea515e8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢做咩㗎？",
+        "jyutping": "keoi5 zou6 me1 gaa3?",
+        "english": "What does he do?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: What does he do? Take your time.",
+          "audio": "nar-en-48cf14bf5b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢做咩㗎？",
+          "audio": "nar-yue-9a6ea515e8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢做咩㗎？",
+        "jyutping": "keoi5 zou6 me1 gaa3?",
+        "english": "What does he do?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我屋企人負責煮飯，我負責洗碗。",
+          "audio": "fsi26c-s-dc0afd1aae"
+        },
+        {
+          "lang": "en",
+          "text": "Say who is responsible for two jobs in your home.",
+          "audio": "nar-en-cbc70401f4"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say who is responsible for two jobs in your home.",
+          "audio": "nar-en-cbc70401f4"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

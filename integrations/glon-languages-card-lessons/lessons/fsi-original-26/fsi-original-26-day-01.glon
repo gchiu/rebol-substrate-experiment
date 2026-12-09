@@ -1,49 +1,58 @@
-lesson-title: "The telephone and the interview"
-lesson-objective: "Follow the Wong household interview and the telephone opening of the FSI Lesson 26 conversation."
+lesson-title: "The cook interview"
+lesson-objective: "Follow the Wong household interview, use -gan for an action in progress, and say that someone is too busy to do something else."
 cards: reduce [
-  explain "FSI Lesson 26 source (printed pages 239–243): a woman applies for the job of cook in the Wong household. This session follows the Buildup and Recapitulation dialogue. The Cantonese is a modern-character transcription of the source exchanges."
-  introduce "你有冇帶介紹信同身份證嚟呀？" "Did you bring your letters of recommendation and your ID card?" "" ""
-  listen "你有冇帶介紹信同身份證嚟呀？" "Did you bring your letters of recommendation and your ID card?" ""
-  recall "Did you bring your letters of recommendation and your ID card?" "你有冇帶介紹信同身份證嚟呀？" "Did you bring your letters of recommendation and your ID card?" ""
-  introduce "有。嗱，唔該你睇吓啦。" "Yes. Here — please take a look." "" ""
-  listen "有。嗱，唔該你睇吓啦。" "Yes. Here — please take a look." ""
-  recall "Yes. Here — please take a look." "有。嗱，唔該你睇吓啦。" "Yes. Here — please take a look." ""
-  explain "The source divides the work: the cook takes care of cooking; another servant is responsible for work outside the kitchen. 廚房以外嘅事 means matters outside the kitchen."
-  introduce "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。" "Our work here is divided this way: another servant is responsible for matters outside the kitchen." "" ""
-  listen "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。" "Our work here is divided this way: another servant is responsible for matters outside the kitchen." ""
-  recall "Our work here is divided this way: another servant is responsible for matters outside the kitchen." "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。" "Our work here is divided this way: another servant is responsible for matters outside the kitchen." ""
-  introduce "我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。" "Altogether there are two adults and two children here; ordinarily from Monday to Friday only I eat lunch at home." "" ""
-  listen "我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。" "Altogether there are two adults and two children here; ordinarily from Monday to Friday only I eat lunch at home." ""
-  recall "Altogether there are two adults and two children here; ordinarily from Monday to Friday only I eat lunch at home." "我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。" "Altogether there are two adults and two children here; ordinarily from Monday to Friday only I eat lunch at home." ""
-  explain "The source adds that the husband and children are away for almost the whole week and cannot come home for lunch: 我先生同埋啲細路哥，差唔多成個禮拜都唔返得嚟食。"
-  introduce "咁嘅工啱唔啱你呢？" "Does this kind of work suit you?" "" ""
-  listen "咁嘅工啱唔啱你呢？" "Does this kind of work suit you?" ""
-  recall "Does this kind of work suit you?" "咁嘅工啱唔啱你呢？" "Does this kind of work suit you?" ""
-  introduce "得——冇所謂嘅。" "It's all right — no complaints." "" ""
-  listen "得——冇所謂嘅。" "It's all right — no complaints." ""
-  recall "It's all right — no complaints." "得——冇所謂嘅。" "It's all right — no complaints." ""
-  introduce "咁，你要幾多錢人工呢？" "Then how much wages do you want?" "" ""
-  listen "咁，你要幾多錢人工呢？" "Then how much wages do you want?" ""
-  recall "Then how much wages do you want?" "咁，你要幾多錢人工呢？" "Then how much wages do you want?" ""
-  introduce "四百啦。" "Four hundred." "" ""
-  recall "Four hundred." "四百啦。" "Four hundred." ""
-  introduce "你幾時可以嚟上工呢？" "When can you come to start work?" "" ""
-  listen "你幾時可以嚟上工呢？" "When can you come to start work?" ""
-  recall "When can you come to start work?" "你幾時可以嚟上工呢？" "When can you come to start work?" ""
-  introduce "下個月一號，好嗎？" "The first of next month, all right?" "" ""
-  listen "下個月一號，好嗎？" "The first of next month, all right?" ""
-  recall "The first of next month, all right?" "下個月一號，好嗎？" "The first of next month, all right?" ""
-  introduce "好喇。我等你喇。" "Fine. I'll expect you." "" ""
-  recall "Fine. I'll expect you." "好喇。我等你喇。" "Fine. I'll expect you." ""
-  explain "Recapitulation source (pages 242–243): the daughter answers the door. 打緊電話 is 'is on the telephone'; 坐吓先 is 'sit down for a while first'; 講完 is 'finish talking'."
-  introduce "我媽媽打緊電話。" "My mother is on the telephone." "" ""
-  listen "我媽媽打緊電話。" "My mother is on the telephone." ""
-  recall "My mother is on the telephone." "我媽媽打緊電話。" "My mother is on the telephone." ""
-  introduce "你坐吓先啦。" "Have a seat for a while first." "" ""
-  listen "你坐吓先啦。" "Have a seat for a while first." ""
-  recall "Have a seat for a while first." "你坐吓先啦。" "Have a seat for a while first." ""
-  introduce "等佢講完電話，我就叫佢出嚟。" "When she finishes talking on the telephone, I'll ask her to come out." "" ""
-  listen "等佢講完電話，我就叫佢出嚟。" "When she finishes talking on the telephone, I'll ask her to come out." ""
-  recall "When she finishes talking on the telephone, I'll ask her to come out." "等佢講完電話，我就叫佢出嚟。" "When she finishes talking on the telephone, I'll ask her to come out." ""
-  explain "Source-page oral task: retell the interview from the applicant's point of view, then from Mrs. Wong's point of view. Include the work division, the family schedule, the wages and the starting date."
+  explain "FSI Lesson 26, printed pages 239–243. A woman applies to be the cook in the Wong household. Today: the interview, and 緊 for an action happening now."
+  narrate [ "en:FSI Lesson 26. A woman applies to be the cook in the Wong household. Today we learn the interview and the suffix for an action happening now." ]
+  explain "Mrs Wong: 你有冇帶介紹信同身份證嚟呀？ (nei5 jau5 mou5 daai3 gaai3 siu6 seon3 tung4 san1 fan2 zing3 lai4 aa3?) = Did you bring your letters of recommendation and your ID card?"
+  narrate [ "en:Mrs Wong asks:" "yue:你有冇帶介紹信同身份證嚟呀？" "en:Did you bring your letters of recommendation and your ID card?" ]
+  build [ "你" "有冇" "帶" "介紹信" "同" "身份證" "嚟" "呀" ] "你有冇帶介紹信同身份證嚟呀？" "Did you bring your letters of recommendation and your ID card?" "你有冇帶介紹信同身份證嚟呀？"
+  narrate [ "en:Build it backward from the end." "yue:身份證嚟呀。" "yue:介紹信同身份證嚟呀。" "yue:你有冇帶介紹信同身份證嚟呀？" ]
+  recall "Say: Did you bring your letters of recommendation and your ID card?" "你有冇帶介紹信同身份證嚟呀？" "Did you bring your letters of recommendation and your ID card?" "你有冇帶介紹信同身份證嚟呀？"
+  narrate [ "en:Say: Did you bring your letters of recommendation and your ID card?" "en:Now answer. Take your time." ]
+  recall "Say: Yes. Here — please take a look." "有。嗱，唔該你睇吓啦。" "Yes. Here — please take a look." "有。嗱，唔該你睇吓啦。"
+  narrate [ "en:Say: Yes. Here — please take a look." "en:Now answer. Take your time." ]
+  explain "The work is divided: the cook does the cooking; another servant is responsible for everything outside the kitchen. 廚房以外嘅事 (ceoi4 fong2 ji5 ngoi6 ge3 si6) = matters outside the kitchen."
+  narrate [ "en:The work is divided. The cook does the cooking. Another servant is responsible for everything outside the kitchen." "yue:廚房以外嘅事。" "en:Matters outside the kitchen." ]
+  recall "Say: Our work here is divided this way: another servant is responsible for matters outside the kitchen." "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。" "Our work here is divided this way: another servant is responsible for matters outside the kitchen." "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。"
+  narrate [ "en:Say: Our work here is divided this way: another servant is responsible for matters outside the kitchen." "en:Now answer. Take your time." ]
+  explain "Family and schedule: 我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。 = Altogether there are two adults and two children; usually from Monday to Friday only I eat lunch at home."
+  narrate [ "en:Family and schedule." "yue:我哋呢度合共有兩個大人、兩個細路哥。" "yue:通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。" ]
+  recall "Say: Altogether there are two adults and two children here; usually from Monday to Friday only I eat lunch at home." "我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。" "Altogether there are two adults and two children here; usually from Monday to Friday only I eat lunch at home." "我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。"
+  narrate [ "en:Say: Altogether there are two adults and two children here; usually from Monday to Friday only I eat lunch at home." "en:Now answer. Take your time." ]
+  explain "Mrs Wong: 咁嘅工啱唔啱你呢？ (gam2 ge3 gung1 ngaam1 m4 ngaam1 nei5 ne1?) = Does this kind of work suit you? Jyufaan: 得——冇所謂嘅。 (dak1 — mou5 so2 wai6 ge3.) = It is all right — no complaints."
+  narrate [ "en:Mrs Wong asks whether this kind of work suits her. Jyufaan says it is all right, no complaints." "yue:咁嘅工啱唔啱你呢？" "yue:得——冇所謂嘅。" ]
+  recall "Say: Does this kind of work suit you?" "咁嘅工啱唔啱你呢？" "Does this kind of work suit you?" "咁嘅工啱唔啱你呢？"
+  narrate [ "en:Say: Does this kind of work suit you?" "en:Now answer. Take your time." ]
+  recall "Say: It is all right — no complaints." "得——冇所謂嘅。" "It is all right — no complaints." "得——冇所謂嘅。"
+  narrate [ "en:Say: It is all right — no complaints." "en:Now answer. Take your time." ]
+  explain "Note 1: verb + 緊 marks an action in progress. 我媽媽打緊電話。 (ngo5 maa4 maa1 daa2 gan2 din6 waa2.) = My mother is on the telephone."
+  narrate [ "en:Verb plus the suffix for an action in progress." "yue:我媽媽打緊電話。" "en:My mother is on the telephone." ]
+  recall "Say: My mother is on the telephone." "我媽媽打緊電話。" "My mother is on the telephone." "我媽媽打緊電話。"
+  narrate [ "en:Say: My mother is on the telephone." "en:Now answer. Take your time." ]
+  explain "In a directional compound, 緊 stays before the direction: 佢嚟緊㗎喇。 (keoi5 lai4 gan2 gaa3 laa3.) = He is on his way now."
+  narrate [ "en:In a directional compound, the suffix stays before the direction." "yue:佢嚟緊㗎喇。" "en:He is on his way now." ]
+  recall "Say: He is on his way now." "佢嚟緊㗎喇。" "He is on his way now." "佢嚟緊㗎喇。"
+  narrate [ "en:Say: He is on his way now." "en:Now answer. Take your time." ]
+  explain "Drill 9: “Please wait a moment; X is doing something now.” 等陣先啦，陳太而家睇緊書。 (dang2 zan6 sin1 laa1, can4 taai3 ji4 gaa1 tai2 gan2 syu1.)"
+  narrate [ "en:Drill 9. Ask the learner to wait because someone is doing something now." "yue:等陣先啦，陳太而家睇緊書。" ]
+  recall "Say: Please wait a moment; Mrs Chan is reading now." "等陣先啦，陳太而家睇緊書。" "Please wait a moment; Mrs Chan is reading now." "等陣先啦，陳太而家睇緊書。"
+  narrate [ "en:Say: Please wait a moment; Mrs Chan is reading now." "yue:陳太而家睇緊書。" "en:Now answer. Take your time." ]
+  recall "Say: Please wait a moment; the children are drinking tea now." "等陣先啦，啲細路哥而家飲緊茶。" "Please wait a moment; the children are drinking tea now." "fsi26c-s-a4190c1e21"
+  narrate [ "en:Say: Please wait a moment; the children are drinking tea now." "yue:啲細路哥而家飲緊茶。" "en:Now answer. Take your time." ]
+  recall "Say: Please wait a moment; her daughter is eating now." "等陣先啦，佢個女而家食緊飯。" "Please wait a moment; her daughter is eating now." "fsi26c-s-c66cf5c0f3"
+  narrate [ "en:Say: Please wait a moment; her daughter is eating now." "yue:佢個女而家食緊飯。" "en:Now answer. Take your time." ]
+  explain "Drill 11: “X is doing something, so there is no time to do something else.” 佢聽緊收音機，唔得閒打牌。 (keoi5 teng1 gan2 sau1 jam1 gei1, m4 dak1 haan4 daa2 paai2.)"
+  narrate [ "en:Drill 11. Say that someone is busy doing something and has no time for something else." "yue:佢聽緊收音機，唔得閒打牌。" ]
+  recall "Say: He is listening to the radio, so he has no time to play mahjong." "佢聽緊收音機，唔得閒打牌。" "He is listening to the radio, so he has no time to play mahjong." "佢聽緊收音機，唔得閒打牌。"
+  narrate [ "en:Say: He is listening to the radio, so he has no time to play mahjong." "yue:佢聽緊收音機。" "yue:打牌。" "en:Now answer. Take your time." ]
+  recall "Say: She is writing a letter, so she has no time to watch television." "佢寫緊信，唔得閒睇電視。" "She is writing a letter, so she has no time to watch television." "fsi26c-s-8ea317b39a"
+  narrate [ "en:Say: She is writing a letter, so she has no time to watch television." "yue:佢寫緊信。" "yue:睇電視。" "en:Now answer. Take your time." ]
+  recall "Say: He is cooking, so he has no time to go and get money." "佢煮緊飯，唔得閒去攞錢。" "He is cooking, so he has no time to go and get money." "fsi26c-s-b431de3420"
+  narrate [ "en:Say: He is cooking, so he has no time to go and get money." "yue:佢煮緊飯。" "yue:去攞錢。" "en:Now answer. Take your time." ]
+  explain "Role-play: interview for the job. Ask about the letters and ID, the work division, the family schedule, the wages and the starting date. Then swap."
+  narrate [ "en:Role-play the interview. Ask about the letters and ID, the work division, the family schedule, the wages and the starting date. Then swap." ]
+  recall "Role-play A: ask whether the applicant brought the letters of recommendation and ID card." "你有冇帶介紹信同身份證嚟呀？" "Did you bring your letters of recommendation and your ID card?" "你有冇帶介紹信同身份證嚟呀？"
+  narrate [ "en:Role-play A: ask whether the applicant brought the letters of recommendation and ID card." "en:Now answer. Take your time." ]
+  recall "Role-play B: say yes, and ask Mrs Wong to take a look." "有。嗱，唔該你睇吓啦。" "Yes. Here — please take a look." "有。嗱，唔該你睇吓啦。"
+  narrate [ "en:Role-play B: say yes, and ask Mrs Wong to take a look." "en:Now answer. Take your time." ]
 ]

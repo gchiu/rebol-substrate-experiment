@@ -1,0 +1,504 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-26-day-03",
+  "bundleHash": "c9148075",
+  "goals": {
+    "conversational": [
+      "Suggest how to do something.",
+      "Ask whether a way of doing something is OK.",
+      "Complain that something is still too sweet, sour, salty, etc."
+    ],
+    "grammar": [
+      "Use gam2 for manner, such and this way.",
+      "Use gam3 only for degree before adjectives.",
+      "Use 咁嘅 + noun for “this kind of …”."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The word for such has two tones. Gam2 is manner or such. Gam3 is degree, so, before an adjective.",
+          "audio": "nar-en-791cfe5464"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to three manner phrases.",
+          "audio": "nar-en-69ef63d551"
+        },
+        {
+          "lang": "yue",
+          "text": "咁做。",
+          "audio": "nar-yue-ff195f22d4"
+        },
+        {
+          "lang": "yue",
+          "text": "咁講。",
+          "audio": "咁講。"
+        },
+        {
+          "lang": "yue",
+          "text": "咁寫。",
+          "audio": "咁寫。"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do it this way.",
+          "audio": "nar-en-d809e8f9a1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Say it this way.",
+          "audio": "nar-en-8f9ba7bf7c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Write it this way.",
+          "audio": "nar-en-340473ba09"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "This kind of plus a noun.",
+          "audio": "nar-en-fc3219d4a4"
+        },
+        {
+          "lang": "yue",
+          "text": "咁嘅工。",
+          "audio": "nar-yue-12df66ab3d"
+        },
+        {
+          "lang": "yue",
+          "text": "咁嘅湯。",
+          "audio": "nar-yue-24710cd7cd"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Does this kind of work suit you?",
+          "audio": "nar-en-38eaef55f3"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 1. Change the question to a softer question with the particle ma.",
+          "audio": "nar-en-b6a91185a2"
+        },
+        {
+          "lang": "yue",
+          "text": "咁做，得唔得呀？",
+          "audio": "nar-yue-9bf4c20ecb"
+        },
+        {
+          "lang": "yue",
+          "text": "咁做，好嗎？",
+          "audio": "fsi26c-s-ce9505ed41"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Change the question to a softer question with the particle ma. Source: Is it OK to do it this way? Take your time.",
+          "audio": "nar-en-593855ea24"
+        },
+        {
+          "lang": "yue",
+          "text": "咁做，得唔得呀？",
+          "audio": "nar-yue-9bf4c20ecb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "咁做，得唔得呀？",
+        "jyutping": "gam2 zou6, dak1 m4 dak1 aa3?",
+        "english": "Is it OK to do it this way?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Change the question to a softer question with the particle ma. Source: Is it OK to say it this way? Take your time.",
+          "audio": "nar-en-814061a2c7"
+        },
+        {
+          "lang": "yue",
+          "text": "咁講，得唔得呀？",
+          "audio": "nar-yue-ceca62dbb1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "咁講，得唔得呀？",
+        "jyutping": "gam2 gong2, dak1 m4 dak1 aa3?",
+        "english": "Is it OK to say it this way?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Change the question to a softer question with the particle ma. Source: Is it OK to write it this way? Take your time.",
+          "audio": "nar-en-f4968dcd52"
+        },
+        {
+          "lang": "yue",
+          "text": "咁寫，得唔得呀？",
+          "audio": "nar-yue-ad9ddd2cd7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "咁寫，得唔得呀？",
+        "jyutping": "gam2 se2, dak1 m4 dak1 aa3?",
+        "english": "Is it OK to write it this way?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 2. Complain that something is still too sweet, even though you did it this way.",
+          "audio": "nar-en-2771b4f277"
+        },
+        {
+          "lang": "yue",
+          "text": "咁都話甜呀！",
+          "audio": "fsi26c-s-1e841d44de"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do it that way and you still say it is sweet!",
+          "audio": "nar-en-bc6b4bd4dc"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do it that way and you still say it is sour!",
+          "audio": "nar-en-7b3663afd7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do it that way and you still say it is spicy!",
+          "audio": "nar-en-b7095bf718"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do it that way and you still say it is dirty!",
+          "audio": "nar-en-acaa474fb5"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "For degree, use gam3 before an adjective.",
+          "audio": "nar-en-0ac83e7ea0"
+        },
+        {
+          "lang": "yue",
+          "text": "咁多。",
+          "audio": "nar-yue-c45a8f2cd3"
+        },
+        {
+          "lang": "yue",
+          "text": "咁靚。",
+          "audio": "nar-yue-f752f9f895"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do not do it that way.",
+          "audio": "nar-en-3a8b433fc0"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do it that way and you still say it is spicy and dirty!",
+          "audio": "nar-en-55be045e36"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do it that way and you still say it is wrinkled!",
+          "audio": "nar-en-6d3e2ab333"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do it that way and you still say it is heavy!",
+          "audio": "nar-en-428e92ce65"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do it that way and you still say it is clean!",
+          "audio": "nar-en-124356afe0"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Change the question to a softer question with the particle ma. Source: Is it OK to type it this way? Take your time.",
+          "audio": "nar-en-cf1e07bcc0"
+        },
+        {
+          "lang": "yue",
+          "text": "咁打字，得唔得呀？",
+          "audio": "nar-yue-9211c97e15"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "咁打字，得唔得呀？",
+        "jyutping": "gam2 daa2 zi6, dak1 m4 dak1 aa3?",
+        "english": "Is it OK to type it this way?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Change the question to a softer question with the particle ma. Source: Is it OK to use it this way? Take your time.",
+          "audio": "nar-en-fe45d7ce7e"
+        },
+        {
+          "lang": "yue",
+          "text": "咁用，得唔得呀？",
+          "audio": "nar-yue-ad27555a5f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "咁用，得唔得呀？",
+        "jyutping": "gam2 jung6, dak1 m4 dak1 aa3?",
+        "english": "Is it OK to use it this way?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我鍾意咁做，因為咁做快啲。",
+          "audio": "fsi26c-s-fef96c001a"
+        },
+        {
+          "lang": "en",
+          "text": "Say how you like to do something and why.",
+          "audio": "nar-en-ac8b3e9f27"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say how you like to do something and why.",
+          "audio": "nar-en-ac8b3e9f27"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+lesson-title: "Who are you talking to?"
+lesson-objective: "Use the conversation drill for “who are you talking to / what are you talking about”, review time ranges, and listen to a short household conversation."
+cards: reduce [
+  explain "Drill 14: 你同邊個傾緊偈呀？ 同我工人。 你哋傾緊乜嘢呀？ 傾緊請客。 = Who are you talking to? With my servant. What are you talking about? About giving a dinner party."
+  narrate [ "en:Drill 14. Ask who someone is talking to and what they are talking about." "yue:你同邊個傾緊偈呀？" "yue:同我工人。" "yue:你哋傾緊乜嘢呀？" "yue:傾緊請客。" ]
+  recall "Ask: Who are you talking to?" "你同邊個傾緊偈呀？" "Who are you talking to?" "fsi26c-s-04e2e913ed"
+  narrate [ "en:Ask: Who are you talking to?" "en:Now answer. Take your time." ]
+  recall "Say: With my servant." "同我工人。" "With my servant." "fsi26c-s-f671dd653b"
+  narrate [ "en:Say: With my servant." "en:Now answer. Take your time." ]
+  recall "Ask: What are you talking about?" "你哋傾緊乜嘢呀？" "What are you talking about?" "fsi26c-s-9a807b47a9"
+  narrate [ "en:Ask: What are you talking about?" "en:Now answer. Take your time." ]
+  recall "Say: About giving a dinner party." "傾緊請客。" "About giving a dinner party." "fsi26c-s-6f36044d00"
+  narrate [ "en:Say: About giving a dinner party." "en:Now answer. Take your time." ]
+  recall "Ask: Who are you talking to? (Answer: my father.)" "你同邊個傾緊偈呀？" "Who are you talking to?" "fsi26c-s-04e2e913ed"
+  narrate [ "en:Ask: Who are you talking to? (Answer: my father.)" "en:Now answer. Take your time." ]
+  recall "Say: With my father." "同我爸爸。" "With my father." "fsi26c-s-17d664cb2d"
+  narrate [ "en:Say: With my father." "en:Now answer. Take your time." ]
+  recall "Ask: What are you talking about? (Answer: about watching a film.)" "你哋傾緊乜嘢呀？" "What are you talking about?" "fsi26c-s-9a807b47a9"
+  narrate [ "en:Ask: What are you talking about? (Answer: about watching a film.)" "en:Now answer. Take your time." ]
+  recall "Say: About watching a film." "傾緊睇戲。" "About watching a film." "fsi26c-s-29ad17615d"
+  narrate [ "en:Say: About watching a film." "en:Now answer. Take your time." ]
+  explain "Listening. A short household conversation. Unfamiliar terms: 湊仔 (cou3 zai2) take care of children; 湊仔婆 (cou3 zai2 po4) baby amah; 喂 (wai3) hello; 女仔 (neoi5 zai2) girl; 做功課 (zou6 gung1 fo3) do homework; 自己 (zi6 gei2) oneself."
+  narrate [ "en:Listening. A short household conversation. Listen once, then answer." "yue:喂，你喺度做咩呀？" "yue:我喺度湊仔。" "yue:你個女仔呢？" "yue:佢喺房做功課。" "yue:你自己一個人湊呀？" "yue:係呀，我自己一個人湊。" ]
+  recall "Who is the woman taking care of?" "佢喺度湊仔。" "She is taking care of the children." "fsi26c-s-d116e0e079"
+  narrate [ "en:Who is the woman taking care of?" "en:Now answer. Take your time." ]
+  recall "Where is the girl?" "佢喺房做功課。" "She is in her room doing homework." "fsi26c-s-ddec1b8b29"
+  narrate [ "en:Where is the girl?" "en:Now answer. Take your time." ]
+  recall "Is the woman taking care of the children alone?" "係呀，佢自己一個人湊。" "Yes, she is taking care of them alone." "fsi26c-s-35b22c39e0"
+  narrate [ "en:Is the woman taking care of the children alone?" "en:Now answer. Take your time." ]
+  explain "Say It in Cantonese: “How come Mr Chan still has not come?” Model: 陳先生點解仲未嚟呀？ (can4 sin1 saang1 dim2 gaai2 zung6 mei6 lai4 aa3?)"
+  narrate [ "en:Say: How come Mr Chan still has not come?" "yue:陳先生點解仲未嚟呀？" ]
+  recall "Say: How come Mr Chan still has not come?" "陳先生點解仲未嚟呀？" "How come Mr Chan still has not come?" "陳先生點解仲未嚟呀？"
+  narrate [ "en:Say: How come Mr Chan still has not come?" "en:Now answer. Take your time." ]
+  recall "Say: He is on his way now." "佢而家嚟緊㗎喇。" "He is on his way now." "佢而家嚟緊㗎喇。"
+  narrate [ "en:Say: He is on his way now." "en:Now answer. Take your time." ]
+  recall "Answer: 你同邊個傾緊偈呀？ (With the kitchen boy.)" "同我廚房仔。" "With the kitchen boy." "fsi26c-s-f122c9fc2a"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: Who are you talking to? Take your time." "yue:你同邊個傾緊偈呀？" "en:Now answer. Take your time." ]
+  recall "Answer: 你哋傾緊乜嘢呀？ (About cooking.)" "傾緊煮飯。" "About cooking." "fsi26c-s-80386afc74"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: What are you talking about? Take your time." "yue:你哋傾緊乜嘢呀？" "en:Now answer. Take your time." ]
+  recall "Answer: 你攞到身份證未呀？ (No, they said to come back next Tuesday.)" "未呀——佢哋話下個禮拜二再嚟。" "No, they said to come back next Tuesday." "fsi26c-s-f5d4946591"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: Did you get the ID card? Take your time." "yue:你攞到身份證未呀？" "en:Now answer. Take your time." ]
+  explain "Role-play the telephone opening. A: I have come to see Mr Wong. B: He is on the phone; have a seat first. Then swap."
+  narrate [ "en:Role-play the telephone opening. A says he has come to see Mr Wong. B says Mr Wong is on the phone and asks him to sit down. Then swap." ]
+  recall "Role-play A: I have come to see Mr Wong." "我嚟見黃先生。" "I have come to see Mr Wong." "我嚟見黃先生。"
+  narrate [ "en:Role-play A: I have come to see Mr Wong." "en:Now answer. Take your time." ]
+  recall "Role-play B: He is on the phone right now; please have a seat first." "佢而家打緊電話，你坐吓先啦。" "He is on the phone right now; please have a seat first." "佢而家打緊電話，你坐吓先啦。"
+  narrate [ "en:Role-play B: He is on the phone right now; please have a seat first." "en:Now answer. Take your time." ]
+]

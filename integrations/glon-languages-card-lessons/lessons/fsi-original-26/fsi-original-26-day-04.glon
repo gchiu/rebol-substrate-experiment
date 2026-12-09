@@ -1,45 +1,52 @@
-lesson-title: "Breakdowns and waiting"
-lesson-objective: "Use 如果…咗，我一定負責, report broken things with 壞咗添, and ask someone to wait with 等陣先."
+lesson-title: "Outside the kitchen"
+lesson-objective: "Use 以外 for “outside/aside from”, form occupation nouns with VO-嘅, and ask who is responsible for what."
 cards: reduce [
-  explain "FSI Lesson 26 Drills 4–5, 7–12 (pages 250–256). The drills practise responsibility, broken objects, waiting while someone is busy, and repeated or occasional actions."
-  introduce "如果爛咗，我一定負責。" "If it breaks, I will definitely take responsibility." "" ""
-  listen "如果爛咗，我一定負責。" "If it breaks, I will definitely take responsibility." ""
-  recall "If it breaks, I will definitely take responsibility." "如果爛咗，我一定負責。" "If it breaks, I will definitely take responsibility." ""
-  introduce "如果爛咗，我唔負責㗎！" "If it breaks, I won't take responsibility!" "" ""
-  listen "如果爛咗，我唔負責㗎！" "If it breaks, I won't take responsibility!" ""
-  recall "If it breaks, I won't take responsibility!" "如果爛咗，我唔負責㗎！" "If it breaks, I won't take responsibility!" ""
-  introduce "如果爛咗，你負唔負責㗎？" "If it breaks, will you take responsibility?" "" ""
-  listen "如果爛咗，你負唔負責㗎？" "If it breaks, will you take responsibility?" ""
-  recall "If it breaks, will you take responsibility?" "如果爛咗，你負唔負責㗎？" "If it breaks, will you take responsibility?" ""
-  explain "壞咗 means out of order or broken down. 添 adds 'too / as well' with a sense of a newly discovered problem."
-  introduce "哎呀，個電話壞咗添！" "Oh no, the telephone is out of order too!" "" ""
-  listen "哎呀，個電話壞咗添！" "Oh no, the telephone is out of order too!" ""
-  recall "Oh no, the telephone is out of order too!" "哎呀，個電話壞咗添！" "Oh no, the telephone is out of order too!" ""
-  introduce "哎呀，個雪櫃壞咗添！" "Oh no, the refrigerator is out of order too!" "" ""
-  listen "哎呀，個雪櫃壞咗添！" "Oh no, the refrigerator is out of order too!" ""
-  recall "Oh no, the refrigerator is out of order too!" "哎呀，個雪櫃壞咗添！" "Oh no, the refrigerator is out of order too!" ""
-  introduce "哎呀，架車壞咗添！" "Oh no, the car has broken down too!" "" ""
-  listen "哎呀，架車壞咗添！" "Oh no, the car has broken down too!" ""
-  recall "Oh no, the car has broken down too!" "哎呀，架車壞咗添！" "Oh no, the car has broken down too!" ""
-  explain "等陣先 means wait a moment first. The source drill gives a reason with 而家 plus 緊: 陳太而家睇緊書."
-  introduce "等陣先啦，陳太而家睇緊書。" "Please wait a moment; Mrs. Chan is reading now." "" ""
-  listen "等陣先啦，陳太而家睇緊書。" "Please wait a moment; Mrs. Chan is reading now." ""
-  recall "Please wait a moment; Mrs. Chan is reading now." "等陣先啦，陳太而家睇緊書。" "Please wait a moment; Mrs. Chan is reading now." ""
-  introduce "你媽媽打完電話未呀？" "Has your mother finished telephoning yet?" "" ""
-  listen "你媽媽打完電話未呀？" "Has your mother finished telephoning yet?" ""
-  recall "Has your mother finished telephoning yet?" "你媽媽打完電話未呀？" "Has your mother finished telephoning yet?" ""
-  introduce "未，仲打緊。" "No, she's still on the phone." "" ""
-  listen "未，仲打緊。" "No, she's still on the phone." ""
-  recall "No, she's still on the phone." "未，仲打緊。" "No, she's still on the phone." ""
-  introduce "打完喇。" "She's finished." "" ""
-  listen "打完喇。" "She's finished." ""
-  recall "She's finished." "打完喇。" "She's finished." ""
-  explain "Verb + 吓 can present an action as brief or occasional. The source drill uses 有時都… and 吓 for 'from time to time': 我哋有時都食西餐嘅."
-  introduce "我哋有時都食西餐嘅。" "We sometimes eat Western food too." "" ""
-  listen "我哋有時都食西餐嘅。" "We sometimes eat Western food too." ""
-  recall "We sometimes eat Western food too." "我哋有時都食西餐嘅。" "We sometimes eat Western food too." ""
-  introduce "佢聽緊收音機，唔得閒打牌。" "He's listening to the radio and has no free time to play mahjong." "" ""
-  listen "佢聽緊收音機，唔得閒打牌。" "He's listening to the radio and has no free time to play mahjong." ""
-  recall "He's listening to the radio and has no free time to play mahjong." "佢聽緊收音機，唔得閒打牌。" "He's listening to the radio and has no free time to play mahjong." ""
-  explain "Source-page oral task: report three broken objects with 壞咗添, ask who is responsible, and give a reason with 而家…緊."
+  explain "Note 4: 以外 (ji5 ngoi6) = outside, aside from. 廚房以外嘅事 = matters outside the kitchen. 以外 is interchangeable with 之外 (zi1 ngoi6)."
+  narrate [ "en:Outside or aside from." "yue:廚房以外嘅事。" "yue:廚房之外嘅事。" ]
+  recall "Say: matters outside the kitchen" "廚房以外嘅事" "matters outside the kitchen" "廚房以外嘅事"
+  narrate [ "en:Say: matters outside the kitchen" "en:Now answer. Take your time." ]
+  explain "Note 5: VO-嘅 names the person who does that verb-object as an occupation. 教書嘅 = teacher; 賣書嘅 = bookseller; 揸車嘅 = driver; 煮飯嘅 = cook; 聽電話嘅 = telephone operator."
+  narrate [ "en:Verb-object plus the possessive particle names an occupation." "yue:教書嘅。" "yue:賣書嘅。" "yue:揸車嘅。" "yue:煮飯嘅。" "yue:聽電話嘅。" ]
+  recall "Say: teacher (one who teaches)" "教書嘅" "teacher" "教書嘅"
+  narrate [ "en:Say: teacher (one who teaches)" "en:Now answer. Take your time." ]
+  recall "Say: cook (one who cooks)" "煮飯嘅" "cook" "煮飯嘅"
+  narrate [ "en:Say: cook (one who cooks)" "en:Now answer. Take your time." ]
+  recall "Say: telephone operator (one who answers the telephone)" "聽電話嘅" "telephone operator" "聽電話嘅"
+  narrate [ "en:Say: telephone operator (one who answers the telephone)" "en:Now answer. Take your time." ]
+  explain "Drill 3: 邊個負責煮飯呀？ (bin1 go3 fu6 zaak3 zyu2 faan6 aa3?) = Who is responsible for cooking?"
+  narrate [ "en:Drill 3. Ask who is responsible for each job." "yue:邊個負責煮飯呀？" ]
+  recall "Ask: Who is responsible for cooking?" "邊個負責煮飯呀？" "Who is responsible for cooking?" "邊個負責煮飯呀？"
+  narrate [ "en:Ask: Who is responsible for cooking?" "en:Now answer. Take your time." ]
+  recall "Ask: Who is responsible for buying things?" "邊個負責買嘢呀？" "Who is responsible for buying things?" "fsi26c-s-9db969ae01"
+  narrate [ "en:Ask: Who is responsible for buying things?" "en:Now answer. Take your time." ]
+  recall "Ask: Who is responsible for washing clothes?" "邊個負責洗衫呀？" "Who is responsible for washing clothes?" "fsi26c-s-0f3c2de907"
+  narrate [ "en:Ask: Who is responsible for washing clothes?" "en:Now answer. Take your time." ]
+  explain "Drill 6: 佢做咩㗎？ 佢教書嘅。 = What does he do? He is a teacher. (More natural today: 佢係教書嘅。)"
+  narrate [ "en:Drill 6. Ask what someone does and answer with an occupation." "yue:佢做咩㗎？" "yue:佢教書嘅。" ]
+  recall "Answer: 佢做咩㗎？ (He is a teacher.)" "佢教書嘅。" "He is a teacher." "佢教書嘅。"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: What does he do? Take your time." "yue:佢做咩㗎？" "en:Now answer. Take your time." ]
+  recall "Answer: 佢做咩㗎？ (He sells newspapers.)" "佢賣報紙嘅。" "He sells newspapers." "fsi26c-s-77aa5dd42a"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: What does he do? Take your time." "yue:佢做咩㗎？" "en:Now answer. Take your time." ]
+  recall "Answer: 佢做咩㗎？ (He is a mechanic.)" "佢整車嘅。" "He is a mechanic." "fsi26c-s-d1a3dcb5b0"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: What does he do? Take your time." "yue:佢做咩㗎？" "en:Now answer. Take your time." ]
+  recall "Say: He is a teacher. (More natural with 係.)" "佢係教書嘅。" "He is a teacher." "fsi26c-s-3420c215ac"
+  narrate [ "en:Say the sentence in Cantonese using the natural form with the verb for is. Take your time." "en:Now answer. Take your time." ]
+  explain "Note 6: 冇所謂嘅 (mou5 so2 wai6 ge3) = “no preference, whatever you say, no complaints.” 是但啦 (si6 daan6 laa1) = “either one is fine” when choosing between suggested options. Use 冇所謂嘅 to agree to a suggestion or when you have no preference at all."
+  narrate [ "en:No preference, whatever you say. Use this to agree to a suggestion or when you have no preference." "yue:冇所謂嘅。" "en:Either one is fine, when choosing between options." "yue:是但啦。" ]
+  recall "Answer: 你鍾意食蝦定食魚呀？ (Either is fine.)" "是但啦。" "Either is fine." "是但啦。"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: Would you like shrimp or fish? Take your time." "yue:你鍾意食蝦定食魚呀？" "en:Now answer. Take your time." ]
+  recall "Answer: 你鍾意坐邊度呀？ (I have no preference.)" "冇所謂嘅。" "I have no preference." "冇所謂嘅。"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: Where would you like to sit? Take your time." "yue:你鍾意坐邊度呀？" "en:Now answer. Take your time." ]
+  recall "Ask: Who is responsible for washing clothes?" "邊個負責洗衫呀？" "Who is responsible for washing clothes?" "fsi26c-s-0f3c2de907"
+  narrate [ "en:Ask: Who is responsible for washing clothes?" "en:Now answer. Take your time." ]
+  recall "Ask: Who is responsible for typing?" "邊個負責打字呀？" "Who is responsible for typing?" "fsi26c-s-0eecc8106d"
+  narrate [ "en:Ask: Who is responsible for typing?" "en:Now answer. Take your time." ]
+  recall "Answer: 佢做咩㗎？ (He is a cook.)" "佢煮飯嘅。" "He is a cook." "fsi26c-s-f2c6ae0a79"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: What does he do? Take your time." "yue:佢做咩㗎？" "en:Now answer. Take your time." ]
+  recall "Answer: 佢做咩㗎？ (He is a telephone operator.)" "佢聽電話嘅。" "He is a telephone operator." "fsi26c-s-92d01c33b2"
+  narrate [ "en:Answer the question you hear in Cantonese. Question: What does he do? Take your time." "yue:佢做咩㗎？" "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 我屋企人負責煮飯，我負責洗碗。 (ngo5 uk1 kei2 jan4 fu6 zaak3 zyu2 faan6, ngo5 fu6 zaak3 sai2 wun2.) = My family is responsible for cooking; I am responsible for washing the dishes."
+  narrate [ "en:Personal response. Model:" "yue:我屋企人負責煮飯，我負責洗碗。" "en:Say who is responsible for two jobs in your home." ]
+  recall "Say who is responsible for two jobs in your home." "我屋企人負責煮飯，我負責洗碗。" "My family is responsible for cooking; I am responsible for washing the dishes." "fsi26c-s-dc0afd1aae"
+  narrate [ "en:Say who is responsible for two jobs in your home." "en:Now answer. Take your time." ]
 ]

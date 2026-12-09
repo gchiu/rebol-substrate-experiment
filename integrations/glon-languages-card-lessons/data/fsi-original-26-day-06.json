@@ -1,0 +1,372 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-26-day-06",
+  "bundleHash": "d871c40a",
+  "goals": {
+    "conversational": [
+      "Say a whole item is dirty or spoilt.",
+      "Say how often something happens.",
+      "Say someone is afraid to do something alone."
+    ],
+    "grammar": [
+      "Use measure words with 成 + measure + noun + 都….",
+      "Use 有時, 久唔久, 好多時, 通常.",
+      "Use 一個人 before a verb."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 8. Use a measure word with whole and all over.",
+          "audio": "nar-en-631f0d5aaa"
+        },
+        {
+          "lang": "yue",
+          "text": "點解成件衫都邋遢晒㗎？",
+          "audio": "fsi26c-s-76492143fd"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: How come the whole dress is dirty all over?",
+          "audio": "nar-en-ffe35e1f92"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: How come the whole piece of cloth is dirty all over?",
+          "audio": "nar-en-f65aef0041"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: How come the whole letter is dirty all over?",
+          "audio": "nar-en-e633707c56"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 12. Frequency adverbs.",
+          "audio": "nar-en-f311e82a37"
+        },
+        {
+          "lang": "yue",
+          "text": "我哋有時都食西餐嘅。",
+          "audio": "我哋有時都食西餐嘅。"
+        },
+        {
+          "lang": "yue",
+          "text": "我哋久唔久都食西餐嘅。",
+          "audio": "fsi26c-s-8809b7b681"
+        },
+        {
+          "lang": "yue",
+          "text": "我哋好多時都食西餐嘅。",
+          "audio": "fsi26c-s-55dae4e59a"
+        },
+        {
+          "lang": "yue",
+          "text": "我哋通常都食西餐嘅。",
+          "audio": "fsi26c-s-9061829da6"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: We sometimes eat Western food too.",
+          "audio": "nar-en-73cb30ad1f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: We every now and then eat Western food too.",
+          "audio": "nar-en-219d2b7753"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: We often eat Western food too.",
+          "audio": "nar-en-038c4fce80"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: We usually eat Western food too.",
+          "audio": "nar-en-60f4e44025"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 13. Say someone is afraid to do something alone.",
+          "audio": "nar-en-e1fccf3e97"
+        },
+        {
+          "lang": "yue",
+          "text": "我阿哥好怕一個人食飯。",
+          "audio": "fsi26c-s-ab3b772eac"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: My elder brother is very afraid to eat alone.",
+          "audio": "nar-en-118214b1ec"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: My elder sister is very afraid to go to the Peak alone.",
+          "audio": "nar-en-b374e10546"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: My younger brother is very afraid to cross the harbour alone.",
+          "audio": "nar-en-3006ef97a6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: We sometimes go on outings too.",
+          "audio": "nar-en-5ca3546389"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: We sometimes play mahjong too.",
+          "audio": "nar-en-4740bab3f8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: We sometimes drink beer too.",
+          "audio": "nar-en-957c631e4b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: My elder sister is very afraid to go to the Peak alone.",
+          "audio": "nar-en-b374e10546"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: My younger brother is very afraid to cross the harbour alone.",
+          "audio": "nar-en-3006ef97a6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: My helper is very afraid to go out alone.",
+          "audio": "nar-en-fa8aaad22e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔怕一個人食飯，但係我怕一個人睇戲。",
+          "audio": "fsi26c-s-72acc206c9"
+        },
+        {
+          "lang": "en",
+          "text": "Say what you are and are not afraid to do alone.",
+          "audio": "nar-en-96be1bf3f9"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say what you are and are not afraid to do alone.",
+          "audio": "nar-en-96be1bf3f9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

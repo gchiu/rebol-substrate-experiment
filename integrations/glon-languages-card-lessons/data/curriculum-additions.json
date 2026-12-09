@@ -303,49 +303,63 @@
       "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
       "sourceLessonNumber": 26,
       "sourcePages": "239-261",
-      "description": "Six-session adaptation of FSI Cantonese Basic Course, Volume 2, Lesson 26. The source conversation concerns a woman applying for employment as a cook in the Wong household.",
+      "description": "Eight-session upper-intermediate conversion of FSI Lesson 26. Covers the full cook-interview Basic Conversation, Notes 1–6, Drills 1–15, the listening passage and Say It in Cantonese, with accessible complete-task prompts.",
       "lessons": [
         {
           "id": "fsi-original-26-day-01",
-          "title": "The telephone and the interview",
+          "title": "The cook interview",
           "bundle": "fsi-original-26-day-01",
           "label": "Session 1",
           "sourceSession": 1
         },
         {
           "id": "fsi-original-26-day-02",
-          "title": "Actions in progress and completed",
+          "title": "Finished, not yet, and when",
           "bundle": "fsi-original-26-day-02",
           "label": "Session 2",
           "sourceSession": 2
         },
         {
           "id": "fsi-original-26-day-03",
-          "title": "Such work, such pay",
+          "title": "Do it this way",
           "bundle": "fsi-original-26-day-03",
           "label": "Session 3",
           "sourceSession": 3
         },
         {
           "id": "fsi-original-26-day-04",
-          "title": "Breakdowns and waiting",
+          "title": "Outside the kitchen",
           "bundle": "fsi-original-26-day-04",
           "label": "Session 4",
           "sourceSession": 4
         },
         {
           "id": "fsi-original-26-day-05",
-          "title": "Listening and saying it",
+          "title": "If it breaks",
           "bundle": "fsi-original-26-day-05",
           "label": "Session 5",
           "sourceSession": 5
         },
         {
           "id": "fsi-original-26-day-06",
-          "title": "The hiring conversation",
+          "title": "Whole, often, alone",
           "bundle": "fsi-original-26-day-06",
           "label": "Session 6",
           "sourceSession": 6
+        },
+        {
+          "id": "fsi-original-26-day-07",
+          "title": "Who are you talking to?",
+          "bundle": "fsi-original-26-day-07",
+          "label": "Session 7",
+          "sourceSession": 7
+        },
+        {
+          "id": "fsi-original-26-day-08",
+          "title": "Put it together",
+          "bundle": "fsi-original-26-day-08",
+          "label": "Session 8",
+          "sourceSession": 8
         }
       ]
     },

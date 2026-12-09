@@ -1,0 +1,549 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-26-day-02",
+  "bundleHash": "dec57139",
+  "goals": {
+    "conversational": [
+      "Ask whether someone has finished.",
+      "Say you have not finished yet.",
+      "Talk about a time range and about being away."
+    ],
+    "grammar": [
+      "Use verb + 完 for completion.",
+      "Ask with 未呀 and answer 未…… or ……完喇.",
+      "Use X 至 Y for from X to Y."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The suffix for a finished action.",
+          "audio": "nar-en-de61644709"
+        },
+        {
+          "lang": "yue",
+          "text": "我食完飯就會打電話畀你。",
+          "audio": "我食完飯就會打電話畀你。"
+        },
+        {
+          "lang": "en",
+          "text": "I will telephone you when I have finished eating.",
+          "audio": "nar-en-914cd4ec63"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I will telephone you when I have finished eating.",
+          "audio": "nar-en-4d9141b6aa"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask whether the work is finished, and answer that it is not.",
+          "audio": "nar-en-20f7c73106"
+        },
+        {
+          "lang": "yue",
+          "text": "你做完嘢未呀？",
+          "audio": "你做完嘢未呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "我仲未做完。",
+          "audio": "我仲未做完。"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: Have you finished working? Take your time.",
+          "audio": "nar-en-e2ead32199"
+        },
+        {
+          "lang": "yue",
+          "text": "你做完嘢未呀？",
+          "audio": "你做完嘢未呀？"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你做完嘢未呀？",
+        "jyutping": "nei5 zou6 jyun4 je5 mei6 aa3?",
+        "english": "Have you finished working?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask whether someone has finished telephoning.",
+          "audio": "nar-en-8369851193"
+        },
+        {
+          "lang": "yue",
+          "text": "你媽媽打完電話未呀？",
+          "audio": "你媽媽打完電話未呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "未，仲打緊。",
+          "audio": "未，仲打緊。"
+        },
+        {
+          "lang": "yue",
+          "text": "打完喇。",
+          "audio": "打完喇。"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: Has your mother finished telephoning? Take your time.",
+          "audio": "nar-en-d7c07e8595"
+        },
+        {
+          "lang": "yue",
+          "text": "你媽媽打完電話未呀？",
+          "audio": "你媽媽打完電話未呀？"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你媽媽打完電話未呀？",
+        "jyutping": "nei5 maa4 maa1 daa2 jyun4 din6 waa2 mei6 aa3?",
+        "english": "Has your mother finished telephoning?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: Has your mother finished telephoning? Take your time.",
+          "audio": "nar-en-d7c07e8595"
+        },
+        {
+          "lang": "yue",
+          "text": "你媽媽打完電話未呀？",
+          "audio": "你媽媽打完電話未呀？"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你媽媽打完電話未呀？",
+        "jyutping": "nei5 maa4 maa1 daa2 jyun4 din6 waa2 mei6 aa3?",
+        "english": "Has your mother finished telephoning?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "I am reading the book you gave me. I will return it when I have finished.",
+          "audio": "nar-en-df726c117d"
+        },
+        {
+          "lang": "yue",
+          "text": "我睇緊你畀我嗰本書。",
+          "audio": "我睇緊你畀我嗰本書。"
+        },
+        {
+          "lang": "yue",
+          "text": "我睇完就還畀你。",
+          "audio": "我睇完就還畀你。"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I am reading the book you gave me. I will return it when I have finished.",
+          "audio": "nar-en-053f12a358"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 10. Ask whether someone has finished, then answer yes or not yet.",
+          "audio": "nar-en-41f23d1f31"
+        },
+        {
+          "lang": "yue",
+          "text": "你爸爸食完飯未呀？",
+          "audio": "nar-yue-acf057864b"
+        },
+        {
+          "lang": "yue",
+          "text": "未，仲食緊。",
+          "audio": "fsi26c-s-783c5df43a"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: Has your father finished eating? Take your time.",
+          "audio": "nar-en-61139a73b5"
+        },
+        {
+          "lang": "yue",
+          "text": "你爸爸食完飯未呀？",
+          "audio": "nar-yue-acf057864b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你爸爸食完飯未呀？",
+        "jyutping": "nei5 baa4 baa1 sik6 jyun4 faan6 mei6 aa3?",
+        "english": "Has your father finished eating?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: Has your mother finished listening to the radio? Take your time.",
+          "audio": "nar-en-ff385b1d5d"
+        },
+        {
+          "lang": "yue",
+          "text": "你媽媽聽完收音機未呀？",
+          "audio": "nar-yue-23ef53c99e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你媽媽聽完收音機未呀？",
+        "jyutping": "nei5 maa4 maa1 teng1 jyun4 sau1 jam1 gei1 mei6 aa3?",
+        "english": "Has your mother finished listening to the radio?"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese. Question: Has your daughter finished university? Take your time.",
+          "audio": "nar-en-faea69c8cc"
+        },
+        {
+          "lang": "yue",
+          "text": "你個女讀完大學未呀？",
+          "audio": "nar-yue-fbbd146677"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你個女讀完大學未呀？",
+        "jyutping": "nei5 go3 neoi5 duk6 jyun4 daai6 hok6 mei6 aa3?",
+        "english": "Has your daughter finished university?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 7. Ask where someone was, with the returned-from meaning.",
+          "audio": "nar-en-c1c6791f5d"
+        },
+        {
+          "lang": "yue",
+          "text": "你成日去咗邊度嚟呀？",
+          "audio": "fsi26c-s-5c4b07a1e0"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Where were you all day?",
+          "audio": "nar-en-f23b07d13a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Where were you all afternoon?",
+          "audio": "nar-en-ae17f460f5"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Where were you all week?",
+          "audio": "nar-en-e4a7668fb2"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 15. Use from X to Y.",
+          "audio": "nar-en-6eaa82f3cd"
+        },
+        {
+          "lang": "yue",
+          "text": "佢禮拜一至禮拜五要返工。",
+          "audio": "fsi26c-s-f05d5c36d0"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He has to work from Monday to Friday.",
+          "audio": "nar-en-38033df7a5"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He has to work from one o’clock to five o’clock.",
+          "audio": "nar-en-cca4d7d977"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I am not free from today to tomorrow.",
+          "audio": "nar-en-19b5f4f5b9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Back to the interview: wages and starting date.",
+          "audio": "nar-en-bfc3ef01b9"
+        },
+        {
+          "lang": "yue",
+          "text": "咁，你要幾多錢人工呢？",
+          "audio": "咁，你要幾多錢人工呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "四百啦。",
+          "audio": "四百啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾時可以嚟上工呢？",
+          "audio": "你幾時可以嚟上工呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "下個月一號，好嗎？",
+          "audio": "下個月一號，好嗎？"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: Then how much wages do you want?",
+          "audio": "nar-en-62e4e348af"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Four hundred.",
+          "audio": "nar-en-2bd4e1973c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask: When can you come to start work?",
+          "audio": "nar-en-4ec9ecb3ed"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The first of next month, all right?",
+          "audio": "nar-en-ff5aec0010"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Fine. I will expect you.",
+          "audio": "nar-en-2d218dfe73"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    }
+  ]
+}
