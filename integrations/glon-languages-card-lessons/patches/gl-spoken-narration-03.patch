@@ -1,0 +1,144 @@
+--- base02/web/host.js	2026-12-09 04:04:24.053480521 +0000
++++ finaltree3/web/host.js	2026-12-09 04:04:24.057480564 +0000
+@@ -1209,6 +1209,40 @@
+   playAudio(rid, 1, card.querySelector(".answer .target")?.textContent || "");
+ }
+ 
++function renderCue(slide) {
++  const card = document.querySelector("#glon-root .card.recall-card");
++  if (!card) return;
++  let box = card.querySelector(".cue-box");
++  if (!slide || !slide.cue || card.querySelector(".answer")) {
++    if (box) box.remove();
++    return;
++  }
++  if (!box) {
++    box = document.createElement("div");
++    box.className = "cue-box";
++    box.innerHTML = "<button type='button' class='btn small cue-toggle' data-cue-toggle>Show cue</button>" +
++      "<div class='cue-content' hidden></div>";
++    const nav = card.querySelector(".nav");
++    if (nav) card.insertBefore(box, nav); else card.appendChild(box);
++  }
++  const content = box.querySelector(".cue-content");
++  content.innerHTML = "<div class='cue-text'>" + escHtml(slide.cue.text || "") + "</div>" +
++    (slide.cue.jyutping ? "<div class='cue-jyutping'>" + escHtml(slide.cue.jyutping) + "</div>" : "") +
++    (slide.cue.english ? "<div class='cue-english'>" + escHtml(slide.cue.english) + "</div>" : "");
++}
++
++function renderAnswerKind(slide) {
++  const card = document.querySelector("#glon-root .card.recall-card");
++  if (!card || !slide || !slide.answerKind) return;
++  const answer = card.querySelector(".answer");
++  if (!answer) return;
++  if (answer.querySelector(".answer-kind")) return;
++  const badge = document.createElement("div");
++  badge.className = "answer-kind";
++  badge.textContent = slide.answerLabel || (slide.answerKind === "model" ? "Model answer — one possible answer" : "Answer");
++  answer.insertBefore(badge, answer.firstChild);
++}
++
+ function startNarrationIfNeeded() {
+   const plan = currentNarrationPlan();
+   if (jumping || restoring || goalsVisible || !plan.length || !narrationAutoplay || audioMuted) return;
+@@ -1233,7 +1267,10 @@
+   else enhanceBuildCards();
+   hideDuplicateEnglish();
+   updateLessonChrome();
++  const currentSlide = lessonMeta && Array.isArray(lessonMeta.slides) ? lessonMeta.slides[currentContentIndex - 1] : null;
+   const narrationPlan = currentNarrationPlan();
++  renderCue(currentSlide);
++  renderAnswerKind(currentSlide);
+   if (narrationPlan.length) {
+     const recall = document.querySelector("#glon-root .card.recall-card");
+     const heading = recall && recall.querySelector(".teacher");
+@@ -1768,6 +1805,16 @@
+ function phraseText() { const el = document.querySelector(".target"); return el ? el.textContent : ""; }
+ 
+ document.addEventListener("click", (ev) => {
++  const cue = ev.target.closest("[data-cue-toggle]");
++  if (cue) {
++    const box = cue.closest(".cue-box");
++    const content = box && box.querySelector(".cue-content");
++    if (content) {
++      content.hidden = !content.hidden;
++      cue.textContent = content.hidden ? "Show cue" : "Hide cue";
++    }
++    return;
++  }
+   const narration = ev.target.closest("[data-narration-play]");
+   if (narration) { playNarrationPlan(true); return; }
+   const replay = ev.target.closest("[data-audio-replay]");
+--- base02/web/student/app.js	2026-12-09 04:04:24.053480521 +0000
++++ finaltree3/web/student/app.js	2026-12-09 04:04:24.057480564 +0000
+@@ -343,7 +343,7 @@
+   const conversationalGoals = [];
+   for (const text of [objective, ...phrases.map((p) => p.english || p.target)]) {
+     if (conversationalGoals.length >= 4) break;
+-    const value = String(text || "").trim();
++    const value = String(text || "").replace(/^(Example answer|Model answer|Answer):\s*/i, "").trim();
+     if (!value) continue;
+     const key = value.toLowerCase();
+     if (seenConversational.has(key)) continue;
+@@ -397,6 +397,13 @@
+       }
+       slide.narration = slide.narration.filter((segment) => segment.audio);
+       if (!slide.narration.length) delete slide.narration;
++      if (card.cue) slide.cue = card.cue;
++      if (card.answerKind) slide.answerKind = card.answerKind;
++      if (card.answerLabel) slide.answerLabel = card.answerLabel;
++    }
++    if (plan.goals) {
++      if (Array.isArray(plan.goals.conversational)) meta.conversationalGoals = plan.goals.conversational.slice();
++      if (Array.isArray(plan.goals.grammar)) meta.grammarGoals = plan.goals.grammar.slice();
+     }
+   } catch (e) {
+     console.warn("[narration] sidecar unavailable", e.message);
+--- base02/web/preview.html	2026-12-09 04:04:24.053480521 +0000
++++ finaltree3/web/preview.html	2026-12-09 04:04:24.061480606 +0000
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261208-narration-pilot-04">
++<link rel="stylesheet" href="style.css?v=20261208-narration-pilot-05">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -58,8 +58,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261208-narration-pilot-04"></script>
+-<script src="host.js?v=20261208-narration-pilot-04"></script>
+-<script src="register-sw.js?v=20261208-narration-pilot-04"></script>
++<script src="version.js?v=20261208-narration-pilot-05"></script>
++<script src="host.js?v=20261208-narration-pilot-05"></script>
++<script src="register-sw.js?v=20261208-narration-pilot-05"></script>
+ </body>
+ </html>
+--- base02/web/style.css	2026-12-09 04:04:24.053480521 +0000
++++ finaltree3/web/style.css	2026-12-09 04:04:24.061480606 +0000
+@@ -5,7 +5,7 @@
+ 
+ @font-face {
+   font-family: 'CantoFont';
+-  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-narration-pilot-04') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-narration-pilot-05') format('truetype');
+   font-weight: normal; font-style: normal; font-display: block;
+ }
+ 
+@@ -345,6 +345,13 @@
+ .narration-bar{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.45rem .55rem;margin:0 0 .55rem;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+ .narration-label{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+ .narration-btn{font-size:.82rem;padding:.45rem .75rem;min-height:2.2rem}
++.cue-box{margin:.35rem 0 .55rem;display:flex;flex-direction:column;gap:.35rem;align-items:flex-start}
++.cue-toggle{font-size:.8rem;padding:.4rem .7rem}
++.cue-content{padding:.5rem .65rem;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:6px;max-width:100%}
++.cue-text{font-size:1.25rem;font-weight:600}
++.cue-jyutping{font-size:.95rem;color:var(--muted);font-style:italic}
++.cue-english{font-size:.9rem;color:var(--muted)}
++.answer-kind{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+ .duplicate-english-hidden{display:none!important}
+ .audio-error{font-size:.9rem;font-weight:700;color:#9b2c2c;flex-basis:100%}
+ .lesson-page .bottom-bar{display:none}
