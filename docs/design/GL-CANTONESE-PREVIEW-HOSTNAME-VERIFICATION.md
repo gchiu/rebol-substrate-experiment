@@ -126,3 +126,28 @@ Future educational preview reports should use:
 ```text
 https://preview.canto.tungjung.nz/student/
 ```
+
+---
+
+## Follow-up: shared authoritative root
+
+The preview roots are now symlinks to one release:
+
+```text
+/var/tmp/glon-fsi-preview-current -> /var/tmp/glon-fsi-preview-releases/<build>
+/var/tmp/glon-fsi-intermediate-preview-web -> /var/tmp/glon-fsi-preview-current
+/var/tmp/glon-fsi-fsi28-preview-web -> /var/tmp/glon-fsi-preview-current
+```
+
+Future deployments use:
+
+```sh
+integrations/glon-languages-card-lessons/tools/deploy-educational-preview.sh \
+  /path/to/prepared/web
+```
+
+The script repoints the shared root and verifies the served build identifier,
+resource hashes and 50-lesson curriculum on 9466. The trusted hostname's
+authentication is unchanged. Its 401 response for the documented `canto:test`
+credential remains the only unresolved verification item; supply
+`PREVIEW_TRUST_AUTH=user:password` to verify through the trusted hostname.

@@ -251,3 +251,34 @@ issuance or validation fails.
 - The existing preview on 9466 remains available with its self-signed
   certificate until the subdomain is approved and verified.
 - No application code was changed.
+
+---
+
+## Authoritative preview root (2026-12-09)
+
+The trusted hostname and the port-9466 preview now share one authoritative
+document root:
+
+```text
+/var/tmp/glon-fsi-preview-current -> /var/tmp/glon-fsi-preview-releases/<build>
+/var/tmp/glon-fsi-intermediate-preview-web -> /var/tmp/glon-fsi-preview-current
+/var/tmp/glon-fsi-fsi28-preview-web -> /var/tmp/glon-fsi-preview-current
+```
+
+Caddy on 9466 now serves `/var/tmp/glon-fsi-preview-current`. The trusted
+hostname's existing root path is a symlink to the same release, so it follows
+deployments automatically without changing its authentication.
+
+Deploy a prepared web tree with:
+
+```sh
+integrations/glon-languages-card-lessons/tools/deploy-educational-preview.sh \
+  /path/to/prepared/web
+```
+
+The script atomically creates a release, repoints the shared root, keeps the
+last three releases, and verifies the served build identifier, resource
+hashes, curriculum lesson count (50) and key lesson/narration resources on
+9466. If `PREVIEW_TRUST_AUTH=user:password` is supplied it performs the same
+checks through the trusted hostname. The trusted hostname's Basic Auth is not
+modified by the script.

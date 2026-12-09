@@ -85,6 +85,7 @@ patches/gl-spoken-narration-03.patch           full teaching pilot, cue display 
 patches/gl-card-presentation-01.patch         teaching-slide typography, layout and explanation emphasis
 tools/subset-canto-font.py    reproducible CantoFont repair/subset builder
 tools/canto-font-chars.txt    characters covered by the current CantoFont subset
+tools/deploy-educational-preview.sh  shared preview release + served-build verification
 tools/validate-content.py     deterministic per-card resource publication gate
 data/lexicon-additions.json   FSI lexical entries added in staging
 data/curriculum-additions.json  clean active chapter entries
