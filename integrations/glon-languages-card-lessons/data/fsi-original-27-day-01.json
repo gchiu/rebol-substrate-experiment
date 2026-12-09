@@ -1,0 +1,390 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-27-day-01",
+  "bundleHash": "8a51b562",
+  "goals": {
+    "conversational": [
+      "Discuss which Chinese language foreigners study.",
+      "Say who someone resembles."
+    ],
+    "grammar": [
+      "Use 好似/似 for resemblance; 唔似 for not resembling.",
+      "Ask 似唔似…呀？"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "FSI Lesson 27. An American consulate worker talks to a Cantonese friend about foreigners studying Chinese.",
+          "audio": "nar-en-feb6ed9231"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The verb for resembles.",
+          "audio": "nar-en-38576e8de9"
+        },
+        {
+          "lang": "yue",
+          "text": "好似。",
+          "audio": "nar-yue-b6c3cb7fcc"
+        },
+        {
+          "lang": "yue",
+          "text": "唔似。",
+          "audio": "nar-yue-2a15b9e2cc"
+        },
+        {
+          "lang": "yue",
+          "text": "似唔似呀？",
+          "audio": "nar-yue-c2e18503a4"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I hear that most foreigners who study Chinese study Mandarin—",
+          "audio": "nar-en-31577d8141"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Is that true?",
+          "audio": "nar-en-771aeafaf8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Yes, that's right.",
+          "audio": "nar-en-7fa4b9849f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: But in Hong Kong a lot of Americans study Cantonese.",
+          "audio": "nar-en-452a7ace7b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Then do all the Americans who work at the consulate study Cantonese?",
+          "audio": "nar-en-12edd62d59"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: No—",
+          "audio": "nar-en-06e29fc1f8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Some study Cantonese, some study Mandarin, and some study neither.",
+          "audio": "nar-en-54321cf897"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 1. Ask and answer about resemblance.",
+          "audio": "nar-en-dc6d45c7b3"
+        },
+        {
+          "lang": "yue",
+          "text": "你話佢似唔似媽媽呀？",
+          "audio": "nar-yue-4630978685"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好似媽媽。",
+          "audio": "佢好似媽媽。"
+        },
+        {
+          "lang": "yue",
+          "text": "佢唔似媽媽。",
+          "audio": "佢唔似媽媽。"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: She resembles her mother.",
+          "audio": "nar-en-820aedd5dc"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: She doesn't resemble her mother.",
+          "audio": "nar-en-297aee4141"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Does she resemble her mother?",
+          "audio": "nar-en-009d0e0b78"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He looks like a teacher.",
+          "audio": "nar-en-5be45ac72c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He doesn't look like a teacher.",
+          "audio": "nar-en-148edbf682"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He's a teacher.",
+          "audio": "nar-en-849a0fdfd9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "佢似唔似媽媽呀？",
+          "audio": "佢似唔似媽媽呀？"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢似唔似媽媽呀？",
+        "jyutping": "keoi5 ci5 m4 ci5 maa4 maa1 aa3?",
+        "english": "Does she resemble her mother?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "佢似唔似媽媽呀？",
+          "audio": "佢似唔似媽媽呀？"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢似唔似媽媽呀？",
+        "jyutping": "keoi5 ci5 m4 ci5 maa4 maa1 aa3?",
+        "english": "Does she resemble her mother?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "佢似唔似老師呀？",
+          "audio": "nar-yue-81975f6086"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢似唔似老師呀？",
+        "jyutping": "keoi5 ci5 m4 ci5 lou5 si1 aa3?",
+        "english": "Does he look like a teacher?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "佢似唔似老師呀？",
+          "audio": "nar-yue-81975f6086"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢似唔似老師呀？",
+        "jyutping": "keoi5 ci5 m4 ci5 lou5 si1 aa3?",
+        "english": "Does he look like a teacher?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

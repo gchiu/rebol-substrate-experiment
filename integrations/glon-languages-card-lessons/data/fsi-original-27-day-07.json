@@ -1,0 +1,357 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-27-day-07",
+  "bundleHash": "3580201f",
+  "goals": {
+    "conversational": [
+      "Retell the language conversation.",
+      "Role-play both sides.",
+      "Give a personal answer."
+    ],
+    "grammar": [
+      "Use 好似, 有啲, 個個, 多數, 其實, 唔同 and 一樣 together."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 1. Listen.",
+          "audio": "nar-en-969885ab4e"
+        },
+        {
+          "lang": "yue",
+          "text": "聽講話學中文嘅外國人多數都學國語——係唔係真㗎？",
+          "audio": "nar-yue-c666ed8d24"
+        },
+        {
+          "lang": "yue",
+          "text": "係真㗎。",
+          "audio": "係真㗎。"
+        },
+        {
+          "lang": "yue",
+          "text": "但係喺香港就又有好多美國人學廣東話喇。",
+          "audio": "但係喺香港就又有好多美國人學廣東話喇。"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 2. Listen.",
+          "audio": "nar-en-29a6257fa0"
+        },
+        {
+          "lang": "yue",
+          "text": "咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+          "audio": "咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "唔係嘅——",
+          "audio": "唔係嘅——"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲學廣東話，有啲學國語，有啲兩樣都唔學。",
+          "audio": "有啲學廣東話，有啲學國語，有啲兩樣都唔學。"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 3. Listen.",
+          "audio": "nar-en-d6894ad12e"
+        },
+        {
+          "lang": "yue",
+          "text": "對外國人嚟講，呢兩樣話，邊樣難啲呀？",
+          "audio": "對外國人嚟講，呢兩樣話，邊樣難啲呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔知噃，因為我淨係學過廣東話咋。",
+          "audio": "我唔知噃，因為我淨係學過廣東話咋。"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 4. Listen.",
+          "audio": "nar-en-ed4ccc8a8f"
+        },
+        {
+          "lang": "yue",
+          "text": "廣東話同國語又有咩唔同呀？",
+          "audio": "廣東話同國語又有咩唔同呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "其實廣東話同國語又有好多好似嘅。",
+          "audio": "其實廣東話同國語又有好多好似嘅。"
+        },
+        {
+          "lang": "yue",
+          "text": "你即係話，廣東話同國語冇咩大分別囉噃？！",
+          "audio": "你即係話，廣東話同國語冇咩大分別囉噃？！"
+        },
+        {
+          "lang": "yue",
+          "text": "咁又唔係。不過三兩句好難講得完嘅。",
+          "audio": "咁又唔係。不過三兩句好難講得完嘅。"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Who studies Mandarin, according to the first speaker?",
+          "audio": "nar-en-55e042b62a"
+        },
+        {
+          "lang": "yue",
+          "text": "聽講話學中文嘅外國人多數都學國語——係唔係真㗎？",
+          "audio": "nar-yue-c666ed8d24"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Do all the consulate Americans study Cantonese?",
+          "audio": "nar-en-901293d909"
+        },
+        {
+          "lang": "yue",
+          "text": "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+          "audio": "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+        "jyutping": "hai2 ling5 si6 gun2 zou6 je5 go2 di1 mei5 gwok3 jan4 hai6 m4 hai6 go3 go3 dou1 hok6 gwong2 dung1 waa2 gaa3 ni1?",
+        "english": "Do all the Americans who work at the consulate study Cantonese?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play the conversation. A asks about foreigners and language study; B answers with the patterns from the chapter. Then swap.",
+          "audio": "nar-en-9a28831f48"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You speak Cantonese just like a Cantonese person.",
+          "audio": "nar-en-0a99631609"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You praise me too much — I speak very awkwardly.",
+          "audio": "nar-en-e3cee78898"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我學廣東話學咗兩年，有啲難，但係我個個禮拜都練習。",
+          "audio": "nar-yue-293b582dda"
+        },
+        {
+          "lang": "en",
+          "text": "Say how long you have studied, whether it is difficult, and how often you practise.",
+          "audio": "nar-en-c39d4c94ef"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer yes, it is true.",
+          "audio": "nar-en-6b136d02cf"
+        },
+        {
+          "lang": "yue",
+          "text": "聽講話學中文嘅外國人多數都學國語——係唔係真㗎？",
+          "audio": "nar-yue-c666ed8d24"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "聽講話學中文嘅外國人多數都學國語——係唔係真㗎？",
+        "jyutping": "teng1 gong2 waa6 hok6 zung1 man2 ge3 ngoi6 gwok3 jan4 do1 sou3 dou1 hok6 gwok3 jyu5 — hai6 m4 hai6 zan1 gaa3?",
+        "english": "I hear most foreigners who study Chinese study Mandarin — is that true?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+          "audio": "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+        "jyutping": "hai2 ling5 si6 gun2 zou6 je5 go2 di1 mei5 gwok3 jan4 hai6 m4 hai6 go3 go3 dou1 hok6 gwong2 dung1 waa2 gaa3 ni1?",
+        "english": "Do all the Americans who work at the consulate study Cantonese?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "廣東話同國語有咩唔同呀？",
+          "audio": "nar-yue-e0e615032b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "廣東話同國語有咩唔同呀？",
+        "jyutping": "gwong2 dung1 waa2 tung4 gwok3 jyu5 jau5 me1 m4 tung4 aa3?",
+        "english": "How do Cantonese and Mandarin differ?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你個細路識講英文定係廣東話呀？",
+          "audio": "你個細路識講英文定係廣東話呀？"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你個細路識講英文定係廣東話呀？",
+        "jyutping": "nei5 go3 sai3 lou6 sik1 gong2 jing1 man2 ding6 hai6 gwong2 dung1 waa2 aa3?",
+        "english": "Does your child speak English or Cantonese?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "陳小姐似邊個呀？",
+          "audio": "nar-yue-5d5c9affd7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "陳小姐似邊個呀？",
+        "jyutping": "can4 siu2 ze2 ci5 bin1 go3 aa3?",
+        "english": "Who does Miss Chan look like?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

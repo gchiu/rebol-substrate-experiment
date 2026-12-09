@@ -1,0 +1,344 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-27-day-02",
+  "bundleHash": "bcd38e71",
+  "goals": {
+    "conversational": [
+      "Compare the difficulty of two languages.",
+      "Say some people do one thing and others do another."
+    ],
+    "grammar": [
+      "Use 有啲 as some or a little.",
+      "Use paired 有啲…有啲… for some… others…."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Some, and some others.",
+          "audio": "nar-en-e96a4457d5"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲。",
+          "audio": "nar-yue-5eeedc46a4"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲人飲汽水，有啲人飲啤酒。",
+          "audio": "有啲人飲汽水，有啲人飲啤酒。"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: For foreigners, which of these two languages is more difficult?",
+          "audio": "nar-en-e1518f2892"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I don't know, because I've only studied Cantonese.",
+          "audio": "nar-en-2ee494be5f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: How do Cantonese and Mandarin differ?",
+          "audio": "nar-en-d614e5770a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Actually Cantonese and Mandarin have many similarities.",
+          "audio": "nar-en-74e101653b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You're saying Cantonese and Mandarin don't have any big differences?!",
+          "audio": "nar-en-e408423355"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: No, that's not it either. But it's hard to explain in just a few sentences.",
+          "audio": "nar-en-f0f83f3462"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 2. Practise some and some others.",
+          "audio": "nar-en-29f1f1e89c"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲外國人識講廣東話。",
+          "audio": "有啲外國人識講廣東話。"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲識講，但係唔識寫。",
+          "audio": "有啲識講，但係唔識寫。"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Some foreigners can speak Cantonese.",
+          "audio": "nar-en-5e5019f516"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Some can speak, but can't write.",
+          "audio": "nar-en-e35e7090ba"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Some people drink soft drinks, others drink beer.",
+          "audio": "nar-en-5cf464553f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Some cookies are very good; some aren't so good.",
+          "audio": "nar-en-a6768e48c1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do you think he looks like Dad?",
+          "audio": "nar-en-2e0a4685f7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He looks like a foreigner.",
+          "audio": "nar-en-d768ba91c8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He doesn't look like a foreigner.",
+          "audio": "nar-en-621b6b7e70"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲人飲咩呀？",
+          "audio": "nar-yue-2ca8076a85"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "有啲人飲咩呀？",
+        "jyutping": "jau5 di1 jan4 jam2 me1 aa3?",
+        "english": "What do some people drink?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "啲餅好唔好食呀？",
+          "audio": "nar-yue-32e439e39c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "啲餅好唔好食呀？",
+        "jyutping": "di1 beng2 hou2 m4 hou2 sik6 aa3?",
+        "english": "Are the cookies good?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "有冇外國人識講廣東話呀？",
+          "audio": "nar-yue-9ae261a7ef"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "有冇外國人識講廣東話呀？",
+        "jyutping": "jau5 mou5 ngoi6 gwok3 jan4 sik1 gong2 gwong2 dung1 waa2 aa3?",
+        "english": "Do any foreigners speak Cantonese?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

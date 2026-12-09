@@ -1,44 +1,36 @@
-lesson-title: "Comparison and structural drills"
-lesson-objective: "Practise the Lesson 27 comparison and quantification drills with new substitutions."
+lesson-title: "Just like, and how different"
+lesson-objective: "Use 好似…一樣 for just like, and compare two things with 分別."
 cards: reduce [
-  explain "FSI Lesson 27 structural drills 3–5, 9 and 11–12 (pages 269–277): comparison with 好似…一樣, sound/impression with 好似…咁, 唔同/一樣, and 有啲/個個 patterns."
-  introduce "佢英文講得好似美國人一樣。" "He speaks English just like an American." "" ""
-  listen "佢英文講得好似美國人一樣。" "He speaks English just like an American." ""
-  recall "He speaks English just like an American." "佢英文講得好似美國人一樣。" "He speaks English just like an American." ""
-  introduce "佢法文講得好似法國人一樣。" "He speaks French just like a Frenchman." "" ""
-  listen "佢法文講得好似法國人一樣。" "He speaks French just like a Frenchman." ""
-  recall "He speaks French just like a Frenchman." "佢法文講得好似法國人一樣。" "He speaks French just like a Frenchman." ""
-  introduce "佢日文講得好似日本人一樣。" "He speaks Japanese just like a Japanese person." "" ""
-  listen "佢日文講得好似日本人一樣。" "He speaks Japanese just like a Japanese person." ""
-  recall "He speaks Japanese just like a Japanese person." "佢日文講得好似日本人一樣。" "He speaks Japanese just like a Japanese person." ""
-  introduce "佢德文講得好似德國人一樣。" "He speaks German just like a German." "" ""
-  listen "佢德文講得好似德國人一樣。" "He speaks German just like a German." ""
-  recall "He speaks German just like a German." "佢德文講得好似德國人一樣。" "He speaks German just like a German." ""
-  explain "好似…一樣 means just like / the same as. It compares manner or appearance; 好似…咁 compares a sound, feeling or impression."
-  introduce "聲音好似電話咁。" "The sound is like a telephone." "" ""
-  listen "聲音好似電話咁。" "The sound is like a telephone." ""
-  recall "The sound is like a telephone." "聲音好似電話咁。" "The sound is like a telephone." ""
-  introduce "呢個唔似嗰個。" "This one is not like that one." "" ""
-  listen "呢個唔似嗰個。" "This one is not like that one." ""
-  recall "This one is not like that one." "呢個唔似嗰個。" "This one is not like that one." ""
-  introduce "呢個同嗰個一樣。" "This one and that one are the same." "" ""
-  listen "呢個同嗰個一樣。" "This one and that one are the same." ""
-  recall "This one and that one are the same." "呢個同嗰個一樣。" "This one and that one are the same." ""
-  introduce "呢兩樣嘢有咩分別？" "What difference is there between these two things?" "" ""
-  listen "呢兩樣嘢有咩分別？" "What difference is there between these two things?" ""
-  recall "What difference is there between these two things?" "呢兩樣嘢有咩分別？" "What difference is there between these two things?" ""
-  introduce "其實分別好大。" "Actually, the difference is quite big." "" ""
-  listen "其實分別好大。" "Actually, the difference is quite big." ""
-  recall "Actually, the difference is quite big." "其實分別好大。" "Actually, the difference is quite big." ""
-  introduce "你話佢似唔似老師呀？" "Do you think he looks like a teacher?" "" ""
-  listen "你話佢似唔似老師呀？" "Do you think he looks like a teacher?" ""
-  recall "Do you think he looks like a teacher?" "你話佢似唔似老師呀？" "Do you think he looks like a teacher?" ""
-  explain "The source mixes 有啲 some with 個個 every/all. Keep the paired 有啲…有啲… structure and the duplicated measure + 都 structure distinct."
-  introduce "有啲人搭巴士，有啲人搭地鐵。" "Some people take the bus; others take the MTR." "" ""
-  listen "有啲人搭巴士，有啲人搭地鐵。" "Some people take the bus; others take the MTR." ""
-  recall "Some people take the bus; others take the MTR." "有啲人搭巴士，有啲人搭地鐵。" "Some people take the bus; others take the MTR." ""
-  introduce "個個都鍾意飲茶。" "Everyone likes to go for yum cha." "" ""
-  listen "個個都鍾意飲茶。" "Everyone likes to go for yum cha." ""
-  recall "Everyone likes to go for yum cha." "個個都鍾意飲茶。" "Everyone likes to go for yum cha." ""
-  explain "Oral task: use 好似…一樣 with three languages, 好似…咁 with three sounds, and 有啲/個個 with two contrasting groups."
+  explain "Drill 3: 好似…一樣 = just like. 佢英文講得好似美國人一樣。 Drill 5: 好似…咁 = like, in the manner of."
+  narrate [ "en:Just like, and like." "yue:佢英文講得好似美國人一樣。" "yue:聲音好似電話咁。" ]
+  recall "Say: He speaks English just like an American." "佢英文講得好似美國人一樣。" "He speaks English just like an American." "佢英文講得好似美國人一樣。"
+  narrate [ "en:Say: He speaks English just like an American." "en:Now answer. Take your time." ]
+  recall "Say: He speaks French just like a Frenchman." "佢法文講得好似法國人一樣。" "He speaks French just like a Frenchman." "佢法文講得好似法國人一樣。"
+  narrate [ "en:Say: He speaks French just like a Frenchman." "en:Now answer. Take your time." ]
+  recall "Say: He speaks Japanese just like a Japanese person." "佢日文講得好似日本人一樣。" "He speaks Japanese just like a Japanese person." "佢日文講得好似日本人一樣。"
+  narrate [ "en:Say: He speaks Japanese just like a Japanese person." "en:Now answer. Take your time." ]
+  recall "Say: He speaks German just like a German." "佢德文講得好似德國人一樣。" "He speaks German just like a German." "佢德文講得好似德國人一樣。"
+  narrate [ "en:Say: He speaks German just like a German." "en:Now answer. Take your time." ]
+  recall "Say: The sound is like a telephone." "啲聲好似電話響咁。" "The sound is like a telephone." "fsi27c-s-06451c2285"
+  narrate [ "en:Say: The sound is like a telephone." "en:Now answer. Take your time." ]
+  recall "Say: This one is not like that one." "呢個唔似嗰個。" "This one is not like that one." "呢個唔似嗰個。"
+  narrate [ "en:Say: This one is not like that one." "en:Now answer. Take your time." ]
+  recall "Say: This one and that one are the same." "呢個同嗰個一樣。" "This one and that one are the same." "呢個同嗰個一樣。"
+  narrate [ "en:Say: This one and that one are the same." "en:Now answer. Take your time." ]
+  recall "Say: What difference is there between these two things?" "呢兩樣嘢有咩分別？" "What difference is there between these two things?" "呢兩樣嘢有咩分別？"
+  narrate [ "en:Say: What difference is there between these two things?" "en:Now answer. Take your time." ]
+  recall "Say: Actually, the difference is quite big." "其實分別好大。" "Actually, the difference is quite big." "其實分別好大。"
+  narrate [ "en:Say: Actually, the difference is quite big." "en:Now answer. Take your time." ]
+  recall "Say: Do you think he looks like a teacher?" "你話佢似唔似老師呀？" "Do you think he looks like a teacher?" "你話佢似唔似老師呀？"
+  narrate [ "en:Say: Do you think he looks like a teacher?" "en:Now answer. Take your time." ]
+  recall "Say: Some people take the bus; others take the MTR." "有啲人搭巴士，有啲人搭地鐵。" "Some people take the bus; others take the MTR." "有啲人搭巴士，有啲人搭地鐵。"
+  narrate [ "en:Say: Some people take the bus; others take the MTR." "en:Now answer. Take your time." ]
+  recall "Say: Everyone likes to go for yum cha." "個個都鍾意飲茶。" "Everyone likes to go for yum cha." "個個都鍾意飲茶。"
+  narrate [ "en:Say: Everyone likes to go for yum cha." "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "佢英文講得好似美國人一樣。" "He speaks English just like an American." "佢英文講得好似美國人一樣。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:佢英文講成點呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "其實分別好大。" "Actually, the difference is quite big." "其實分別好大。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:呢兩樣嘢有咩分別呀？" "en:Now answer. Take your time." ]
+  recall "Answer yes." "係呀。" "Yes." "係呀。"
+  narrate [ "en:Answer yes." "yue:係唔係個個都鍾意飲茶呀？" "en:Now answer. Take your time." ]
 ]

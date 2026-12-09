@@ -1,0 +1,308 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-27-day-05",
+  "bundleHash": "9edb86db",
+  "goals": {
+    "conversational": [
+      "Say someone does something just like another person.",
+      "Ask and answer about differences."
+    ],
+    "grammar": [
+      "Use 好似…一樣 for just like.",
+      "Use 有咩分別 and 分別好大."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Just like, and like.",
+          "audio": "nar-en-5d450e197a"
+        },
+        {
+          "lang": "yue",
+          "text": "佢英文講得好似美國人一樣。",
+          "audio": "佢英文講得好似美國人一樣。"
+        },
+        {
+          "lang": "yue",
+          "text": "聲音好似電話咁。",
+          "audio": "聲音好似電話咁。"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He speaks English just like an American.",
+          "audio": "nar-en-7f6242c10b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He speaks French just like a Frenchman.",
+          "audio": "nar-en-602a2c278b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He speaks Japanese just like a Japanese person.",
+          "audio": "nar-en-d8e9fffef7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He speaks German just like a German.",
+          "audio": "nar-en-92113d4c5d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The sound is like a telephone.",
+          "audio": "nar-en-c111c8efee"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: This one is not like that one.",
+          "audio": "nar-en-7d18d041fe"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: This one and that one are the same.",
+          "audio": "nar-en-a34c6d6c5a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: What difference is there between these two things?",
+          "audio": "nar-en-f93680c56a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Actually, the difference is quite big.",
+          "audio": "nar-en-0edee6fd55"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do you think he looks like a teacher?",
+          "audio": "nar-en-86905018fe"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Some people take the bus; others take the MTR.",
+          "audio": "nar-en-22e6f7b6ae"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Everyone likes to go for yum cha.",
+          "audio": "nar-en-575da29cac"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "佢英文講成點呀？",
+          "audio": "nar-yue-0894161368"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢英文講成點呀？",
+        "jyutping": "keoi5 jing1 man2 gong2 seng4 dim2 aa3?",
+        "english": "How does he speak English?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "呢兩樣嘢有咩分別呀？",
+          "audio": "nar-yue-359aa01f43"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "呢兩樣嘢有咩分別呀？",
+        "jyutping": "ni1 loeng5 joeng6 je5 jau5 me1 fan1 bit6 aa3?",
+        "english": "What difference is there between these two things?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer yes.",
+          "audio": "nar-en-b980292e73"
+        },
+        {
+          "lang": "yue",
+          "text": "係唔係個個都鍾意飲茶呀？",
+          "audio": "nar-yue-4995ea765d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "係唔係個個都鍾意飲茶呀？",
+        "jyutping": "hai6 m4 hai6 go3 go3 dou1 zung1 ji3 jam2 caa4 aa3?",
+        "english": "Does everyone like yum cha?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

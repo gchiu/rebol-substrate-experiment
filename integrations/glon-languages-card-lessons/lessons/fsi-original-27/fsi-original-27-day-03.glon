@@ -1,44 +1,40 @@
-lesson-title: "Every, all and most"
-lesson-objective: "Use duplicated measures with 都 for every/all and 多數 for most."
+lesson-title: "Every and most"
+lesson-objective: "Use duplicated measures with 都 for every/all, and 多數 for most."
 cards: reduce [
-  explain "FSI Lesson 27 Notes 3–4 and Drill 10 (pages 266–267, 275): duplicated measures plus 都 mean every/all; 多數 means most or the majority."
-  introduce "個個美國人都學廣東話。" "Every American studies Cantonese." "" ""
-  listen "個個美國人都學廣東話。" "Every American studies Cantonese." ""
-  recall "Every American studies Cantonese." "個個美國人都學廣東話。" "Every American studies Cantonese." ""
-  introduce "個個都學廣東話。" "Everyone studies Cantonese." "" ""
-  listen "個個都學廣東話。" "Everyone studies Cantonese." ""
-  recall "Everyone studies Cantonese." "個個都學廣東話。" "Everyone studies Cantonese." ""
-  introduce "個個都鍾意食飯。" "Everyone likes to eat." "" ""
-  listen "個個都鍾意食飯。" "Everyone likes to eat." ""
-  recall "Everyone likes to eat." "個個都鍾意食飯。" "Everyone likes to eat." ""
-  explain "多數 can come before a noun (多數外國人) or before the verb (佢多數講廣東話). It means most / the majority / most of the time."
-  introduce "多數外國人都學國語。" "Most foreigners study Mandarin." "" ""
-  listen "多數外國人都學國語。" "Most foreigners study Mandarin." ""
-  recall "Most foreigners study Mandarin." "多數外國人都學國語。" "Most foreigners study Mandarin." ""
-  introduce "多數細路哥都鍾意飲汽水。" "Most children like to drink soft drinks." "" ""
-  listen "多數細路哥都鍾意飲汽水。" "Most children like to drink soft drinks." ""
-  recall "Most children like to drink soft drinks." "多數細路哥都鍾意飲汽水。" "Most children like to drink soft drinks." ""
-  introduce "佢多數講廣東話。" "He speaks Cantonese most of the time." "" ""
-  listen "佢多數講廣東話。" "He speaks Cantonese most of the time." ""
-  recall "He speaks Cantonese most of the time." "佢多數講廣東話。" "He speaks Cantonese most of the time." ""
-  introduce "我哋多數都係咁講。" "We mostly say it that way." "" ""
-  listen "我哋多數都係咁講。" "We mostly say it that way." ""
-  recall "We mostly say it that way." "我哋多數都係咁講。" "We mostly say it that way." ""
-  introduce "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？" "Do all the Americans who work at the consulate study Cantonese?" "" ""
-  listen "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？" "Do all the Americans who work at the consulate study Cantonese?" ""
-  recall "Do all the Americans who work at the consulate study Cantonese?" "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？" "Do all the Americans who work at the consulate study Cantonese?" ""
-  introduce "個個都唔學。" "None of them study it." "" ""
-  listen "個個都唔學。" "None of them study it." ""
-  recall "None of them study it." "個個都唔學。" "None of them study it." ""
-  introduce "多數中國人都學國語。" "Most Chinese people study Mandarin." "" ""
-  listen "多數中國人都學國語。" "Most Chinese people study Mandarin." ""
-  recall "Most Chinese people study Mandarin." "多數中國人都學國語。" "Most Chinese people study Mandarin." ""
-  introduce "人人都要休息。" "Everyone needs rest." "" ""
-  listen "人人都要休息。" "Everyone needs rest." ""
-  recall "Everyone needs rest." "人人都要休息。" "Everyone needs rest." ""
-  introduce "個個都有自己嘅諗法。" "Everyone has their own way of thinking." "" ""
-  listen "個個都有自己嘅諗法。" "Everyone has their own way of thinking." ""
-  recall "Everyone has their own way of thinking." "個個都有自己嘅諗法。" "Everyone has their own way of thinking." ""
-  explain "Note the source distinction: duplicated measure + 都 is every/all; 多數 is most. 人 can itself be duplicated as 人人 for everybody."
-  explain "Oral task: make three every/all statements about a group, then three 多數 statements about the same group."
+  explain "Note 3: duplicated measure + 都 = every/all. 個個都學廣東話。 人人都要休息。"
+  narrate [ "en:Every and all." "yue:個個都學廣東話。" "yue:人人都要休息。" ]
+  recall "Say: Every American studies Cantonese." "個個美國人都學廣東話。" "Every American studies Cantonese." "個個美國人都學廣東話。"
+  narrate [ "en:Say: Every American studies Cantonese." "en:Now answer. Take your time." ]
+  recall "Say: Everyone studies Cantonese." "個個都學廣東話。" "Everyone studies Cantonese." "個個都學廣東話。"
+  narrate [ "en:Say: Everyone studies Cantonese." "en:Now answer. Take your time." ]
+  recall "Say: Everyone likes to eat." "個個都鍾意食飯。" "Everyone likes to eat." "個個都鍾意食飯。"
+  narrate [ "en:Say: Everyone likes to eat." "en:Now answer. Take your time." ]
+  recall "Say: Do all the Americans who work at the consulate study Cantonese?" "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？" "Do all the Americans who work at the consulate study Cantonese?" "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？"
+  narrate [ "en:Say: Do all the Americans who work at the consulate study Cantonese?" "en:Now answer. Take your time." ]
+  recall "Say: None of them study it." "個個都唔學。" "None of them study it." "個個都唔學。"
+  narrate [ "en:Say: None of them study it." "en:Now answer. Take your time." ]
+  recall "Say: Everyone needs rest." "人人都要休息。" "Everyone needs rest." "人人都要休息。"
+  narrate [ "en:Say: Everyone needs rest." "en:Now answer. Take your time." ]
+  recall "Say: Everyone has their own way of thinking." "個個都有自己嘅諗法。" "Everyone has their own way of thinking." "個個都有自己嘅諗法。"
+  narrate [ "en:Say: Everyone has their own way of thinking." "en:Now answer. Take your time." ]
+  explain "Note 4: 多數 = most, the majority, mostly. 多數外國人都學國語。 佢多數講廣東話。"
+  narrate [ "en:Most and mostly." "yue:多數外國人都學國語。" "yue:佢多數講廣東話。" ]
+  recall "Say: Most foreigners study Mandarin." "多數外國人都學國語。" "Most foreigners study Mandarin." "多數外國人都學國語。"
+  narrate [ "en:Say: Most foreigners study Mandarin." "en:Now answer. Take your time." ]
+  recall "Say: Most children like to drink soft drinks." "多數細路哥都鍾意飲汽水。" "Most children like to drink soft drinks." "多數細路哥都鍾意飲汽水。"
+  narrate [ "en:Say: Most children like to drink soft drinks." "en:Now answer. Take your time." ]
+  recall "Say: He speaks Cantonese most of the time." "佢多數講廣東話。" "He speaks Cantonese most of the time." "佢多數講廣東話。"
+  narrate [ "en:Say: He speaks Cantonese most of the time." "en:Now answer. Take your time." ]
+  recall "Say: We mostly say it that way." "我哋多數都係咁講。" "We mostly say it that way." "我哋多數都係咁講。"
+  narrate [ "en:Say: We mostly say it that way." "en:Now answer. Take your time." ]
+  recall "Say: Most Chinese people study Mandarin." "多數中國人都學國語。" "Most Chinese people study Mandarin." "多數中國人都學國語。"
+  narrate [ "en:Say: Most Chinese people study Mandarin." "en:Now answer. Take your time." ]
+  recall "Answer yes." "係呀。" "Yes." "係呀。"
+  narrate [ "en:Answer yes." "yue:係唔係個個美國人都學廣東話呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "多數外國人都學國語。" "Most foreigners study Mandarin." "多數外國人都學國語。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:多數外國人學咩話呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "佢多數講廣東話。" "He speaks Cantonese most of the time." "佢多數講廣東話。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:佢多數講咩話呀？" "en:Now answer. Take your time." ]
+  recall "Answer yes." "係呀。" "Yes." "係呀。"
+  narrate [ "en:Answer yes." "yue:係唔係人人都要休息呀？" "en:Now answer. Take your time." ]
 ]

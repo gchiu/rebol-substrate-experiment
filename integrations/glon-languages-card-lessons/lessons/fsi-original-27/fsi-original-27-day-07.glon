@@ -1,0 +1,34 @@
+lesson-title: "Put it together"
+lesson-objective: "Hear the full conversation, role-play it, and give personal answers."
+cards: reduce [
+  explain "Basic Conversation, part 1. Bundeihyahn: 聽講話學中文嘅外國人多數都學國語——係唔係真㗎？ Meihgwokyahn: 係真㗎。但係喺香港就又有好多美國人學廣東話喇。"
+  narrate [ "en:Basic Conversation, part 1. Listen." "yue:聽講話學中文嘅外國人多數都學國語——係唔係真㗎？" "yue:係真㗎。" "yue:但係喺香港就又有好多美國人學廣東話喇。" ]
+  explain "Basic Conversation, part 2. Bundeihyahn: 咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？ Meihgwokyahn: 唔係嘅——有啲學廣東話，有啲學國語，有啲兩樣都唔學。"
+  narrate [ "en:Basic Conversation, part 2. Listen." "yue:咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？" "yue:唔係嘅——" "yue:有啲學廣東話，有啲學國語，有啲兩樣都唔學。" ]
+  explain "Basic Conversation, part 3. Bundeihyahn: 對外國人嚟講，呢兩樣話，邊樣難啲呀？ Meihgwokyahn: 我唔知噃，因為我淨係學過廣東話咋。"
+  narrate [ "en:Basic Conversation, part 3. Listen." "yue:對外國人嚟講，呢兩樣話，邊樣難啲呀？" "yue:我唔知噃，因為我淨係學過廣東話咋。" ]
+  explain "Basic Conversation, part 4. 廣東話同國語又有咩唔同呀？ 其實廣東話同國語又有好多好似嘅。 你即係話，廣東話同國語冇咩大分別囉噃？！ 咁又唔係。不過三兩句好難講得完嘅。"
+  narrate [ "en:Basic Conversation, part 4. Listen." "yue:廣東話同國語又有咩唔同呀？" "yue:其實廣東話同國語又有好多好似嘅。" "yue:你即係話，廣東話同國語冇咩大分別囉噃？！" "yue:咁又唔係。不過三兩句好難講得完嘅。" ]
+  recall "Who studies Mandarin, according to the first speaker?" "聽講話學中文嘅外國人多數都學國語。" "Most foreigners who study Chinese study Mandarin." "fsi27c-s-4ad878ce40"
+  narrate [ "en:Who studies Mandarin, according to the first speaker?" "yue:聽講話學中文嘅外國人多數都學國語——係唔係真㗎？" "en:Now answer. Take your time." ]
+  recall "Do all the consulate Americans study Cantonese?" "有啲學廣東話，有啲學國語，有啲兩樣都唔學。" "Some study Cantonese, some Mandarin, some neither." "有啲學廣東話，有啲學國語，有啲兩樣都唔學。"
+  narrate [ "en:Do all the consulate Americans study Cantonese?" "yue:喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？" "en:Now answer. Take your time." ]
+  explain "Role-play the conversation. A asks about foreigners and language study; B answers with 多數, 有啲, 個個, 其實, 唔同 and 一樣. Then swap."
+  narrate [ "en:Role-play the conversation. A asks about foreigners and language study; B answers with the patterns from the chapter. Then swap." ]
+  recall "Say: You speak Cantonese just like a Cantonese person." "你講廣東話好似廣東人一樣。" "You speak Cantonese just like a Cantonese person." "你講廣東話好似廣東人一樣。"
+  narrate [ "en:Say: You speak Cantonese just like a Cantonese person." "en:Now answer. Take your time." ]
+  recall "Say: You praise me too much — I speak very awkwardly." "你太過獎喇——我講得好唔自然。" "You praise me too much — I speak very awkwardly." "fsi27c-s-57b6686658"
+  narrate [ "en:Say: You praise me too much — I speak very awkwardly." "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 我學廣東話學咗兩年，有啲難，但係我個個禮拜都練習。 Say how long you have studied, whether it is difficult, and how often you practise."
+  narrate [ "en:Personal response. Model:" "yue:我學廣東話學咗兩年，有啲難，但係我個個禮拜都練習。" "en:Say how long you have studied, whether it is difficult, and how often you practise." ]
+  recall "Answer yes, it is true." "係真㗎。" "Yes, it is true." "係真㗎。"
+  narrate [ "en:Answer yes, it is true." "yue:聽講話學中文嘅外國人多數都學國語——係唔係真㗎？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "有啲學廣東話，有啲學國語，有啲兩樣都唔學。" "Some study Cantonese, some study Mandarin, and some study neither." "有啲學廣東話，有啲學國語，有啲兩樣都唔學。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "其實廣東話同國語又有好多好似嘅。" "Actually Cantonese and Mandarin have many similarities." "其實廣東話同國語又有好多好似嘅。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:廣東話同國語有咩唔同呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "佢多數講廣東話，但係都識講少少英文。" "He speaks Cantonese mostly, but he can speak a little English too." "佢多數講廣東話，但係都識講少少英文。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:你個細路識講英文定係廣東話呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "陳小姐好似佢細佬。" "Miss Chan looks like her younger brother." "陳小姐好似佢細佬。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:陳小姐似邊個呀？" "en:Now answer. Take your time." ]
+]

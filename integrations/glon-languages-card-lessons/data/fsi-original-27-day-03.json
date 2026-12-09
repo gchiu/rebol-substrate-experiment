@@ -1,0 +1,354 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-27-day-03",
+  "bundleHash": "2b5088b5",
+  "goals": {
+    "conversational": [
+      "Say everyone does something.",
+      "Say most people do something."
+    ],
+    "grammar": [
+      "Use duplicated measure + 都 for every/all.",
+      "Use 多數 before a noun or verb for most."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Every and all.",
+          "audio": "nar-en-627440338d"
+        },
+        {
+          "lang": "yue",
+          "text": "個個都學廣東話。",
+          "audio": "個個都學廣東話。"
+        },
+        {
+          "lang": "yue",
+          "text": "人人都要休息。",
+          "audio": "人人都要休息。"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Every American studies Cantonese.",
+          "audio": "nar-en-cc0fc9e5ff"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Everyone studies Cantonese.",
+          "audio": "nar-en-520a22d4d0"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Everyone likes to eat.",
+          "audio": "nar-en-3f31fd3b4d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do all the Americans who work at the consulate study Cantonese?",
+          "audio": "nar-en-eda9fb68e1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: None of them study it.",
+          "audio": "nar-en-b9665e3016"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Everyone needs rest.",
+          "audio": "nar-en-20ed163f9b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Everyone has their own way of thinking.",
+          "audio": "nar-en-a344089bcd"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Most and mostly.",
+          "audio": "nar-en-6a93a3ca9f"
+        },
+        {
+          "lang": "yue",
+          "text": "多數外國人都學國語。",
+          "audio": "多數外國人都學國語。"
+        },
+        {
+          "lang": "yue",
+          "text": "佢多數講廣東話。",
+          "audio": "佢多數講廣東話。"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Most foreigners study Mandarin.",
+          "audio": "nar-en-86687ef23e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Most children like to drink soft drinks.",
+          "audio": "nar-en-9bd0eb1c66"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He speaks Cantonese most of the time.",
+          "audio": "nar-en-025feb8464"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: We mostly say it that way.",
+          "audio": "nar-en-10155ee19e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Most Chinese people study Mandarin.",
+          "audio": "nar-en-29edf31686"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer yes.",
+          "audio": "nar-en-b980292e73"
+        },
+        {
+          "lang": "yue",
+          "text": "係唔係個個美國人都學廣東話呀？",
+          "audio": "nar-yue-89bc7ec8ed"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "係唔係個個美國人都學廣東話呀？",
+        "jyutping": "hai6 m4 hai6 go3 go3 mei5 gwok3 jan4 dou1 hok6 gwong2 dung1 waa2 aa3?",
+        "english": "Does every American study Cantonese?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "多數外國人學咩話呀？",
+          "audio": "nar-yue-f4622b7143"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "多數外國人學咩話呀？",
+        "jyutping": "do1 sou3 ngoi6 gwok3 jan4 hok6 me1 waa2 aa3?",
+        "english": "What do most foreigners study?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "佢多數講咩話呀？",
+          "audio": "nar-yue-07fc354bb3"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢多數講咩話呀？",
+        "jyutping": "keoi5 do1 sou3 gong2 me1 waa2 aa3?",
+        "english": "What does he mostly speak?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer yes.",
+          "audio": "nar-en-b980292e73"
+        },
+        {
+          "lang": "yue",
+          "text": "係唔係人人都要休息呀？",
+          "audio": "nar-yue-b3a5ac66bf"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "係唔係人人都要休息呀？",
+        "jyutping": "hai6 m4 hai6 jan4 jan4 dou1 jiu3 jau1 sik1 aa3?",
+        "english": "Does everyone need rest?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

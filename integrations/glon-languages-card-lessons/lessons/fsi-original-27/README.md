@@ -8,8 +8,8 @@ FSI source lesson      Volume 2, Lesson 27, pages 262–282
 Chapter title          FSI 27 — Comparing languages
 Main unit              Upper-Intermediate Cantonese (main-2)
 Glon curriculum unit   unit-fsi-original-27
-Sessions               fsi-original-27-day-01.glon … fsi-original-27-day-06.glon
-Session labels         Session 1 … Session 6
+Sessions               fsi-original-27-day-01.glon … fsi-original-27-day-07.glon
+Session labels         Session 1 … Session 7
 Prerequisites          Mango Cantonese / FSI 25–26 structures
 ```
 

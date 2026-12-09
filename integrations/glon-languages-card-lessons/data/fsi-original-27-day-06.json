@@ -1,0 +1,429 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-27-day-06",
+  "bundleHash": "44f38eb9",
+  "goals": {
+    "conversational": [
+      "Understand a short conversation about learning Cantonese.",
+      "Answer Say It prompts."
+    ],
+    "grammar": [
+      "Recycle 好似, 有啲, 個個, 多數, 唔同 and 一樣."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listening. Two friends talk about learning Cantonese. Listen once, then answer.",
+          "audio": "nar-en-6ddf4af222"
+        },
+        {
+          "lang": "yue",
+          "text": "你學咗廣東話幾耐呀？",
+          "audio": "nar-yue-d02f39c4d6"
+        },
+        {
+          "lang": "yue",
+          "text": "我學咗兩年喇。",
+          "audio": "fsi27c-s-c85fc1e397"
+        },
+        {
+          "lang": "yue",
+          "text": "你覺得廣東話難唔難呀？",
+          "audio": "nar-yue-b9ed3c85b6"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲難，但係好好玩。",
+          "audio": "fsi27c-s-c41ed48b59"
+        },
+        {
+          "lang": "yue",
+          "text": "你識唔識講國語呀？",
+          "audio": "nar-yue-2e2a72828d"
+        },
+        {
+          "lang": "yue",
+          "text": "我識講少少。",
+          "audio": "nar-yue-a0deb1075c"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "How long has the second speaker studied Cantonese?",
+          "audio": "nar-en-f7d761c301"
+        },
+        {
+          "lang": "yue",
+          "text": "你學咗廣東話幾耐呀？",
+          "audio": "nar-yue-d02f39c4d6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你學咗廣東話幾耐呀？",
+        "jyutping": "nei5 hok6 zo2 gwong2 dung1 waa2 gei2 noi6 aa3?",
+        "english": "How long have you studied Cantonese?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Does the second speaker find Cantonese difficult?",
+          "audio": "nar-en-1f6a316168"
+        },
+        {
+          "lang": "yue",
+          "text": "你覺得廣東話難唔難呀？",
+          "audio": "nar-yue-b9ed3c85b6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你覺得廣東話難唔難呀？",
+        "jyutping": "nei5 gok3 dak1 gwong2 dung1 waa2 naan4 m4 naan4 aa3?",
+        "english": "Do you find Cantonese difficult?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drills 15 and 16. Compare with the little-more word, and with equally but.",
+          "audio": "nar-en-f622fea4de"
+        },
+        {
+          "lang": "yue",
+          "text": "法文同德文，法文易啲。",
+          "audio": "fsi27c-s-71dcf77535"
+        },
+        {
+          "lang": "yue",
+          "text": "呢本同嗰本一樣咁大，但係呢本貴啲。",
+          "audio": "fsi27c-s-e8029ea132"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: French and German — French is easier.",
+          "audio": "nar-en-fa366eb438"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: This place and that place — this place is taller.",
+          "audio": "nar-en-06d48ec6d9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: This book and that book are equally big, but this book is more expensive.",
+          "audio": "nar-en-43e2786bb0"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Taking a bus and taking a train cost the same, but the bus takes longer.",
+          "audio": "nar-en-e991f3d564"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say It in Cantonese.",
+          "audio": "nar-en-87f105f861"
+        },
+        {
+          "lang": "yue",
+          "text": "中餐同西餐，邊樣貴啲呀？",
+          "audio": "中餐同西餐，邊樣貴啲呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "你個細路識講英文定係廣東話呀？",
+          "audio": "你個細路識講英文定係廣東話呀？"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Which is more expensive, Chinese food or Western food?",
+          "audio": "nar-en-41e4615929"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Western food may be more expensive; but among Chinese food some is cheap and some is expensive.",
+          "audio": "nar-en-63da7b90e6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Does your child speak English or Cantonese?",
+          "audio": "nar-en-f010659200"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He speaks Cantonese mostly, but he can speak a little English too.",
+          "audio": "nar-en-7c2545c999"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Someone said some Americans don't speak English — is that true?",
+          "audio": "nar-en-a189443a78"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It's true. Then do all Chinese people know how to speak Chinese?",
+          "audio": "nar-en-1b2ff5badb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Miss Chan looks like her younger brother.",
+          "audio": "nar-en-310245668d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do you know her mother? She also looks like her mother.",
+          "audio": "nar-en-be631a6ead"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You speak Cantonese just like a Cantonese person.",
+          "audio": "nar-en-0a99631609"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我學廣東話學咗兩年，有啲難，但係好好玩。",
+          "audio": "nar-yue-07b79320ab"
+        },
+        {
+          "lang": "en",
+          "text": "Say how long you have studied and whether it is difficult.",
+          "audio": "nar-en-eb3e261a09"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你個細路識講咩話呀？",
+          "audio": "nar-yue-050da1412b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你個細路識講咩話呀？",
+        "jyutping": "nei5 go3 sai3 lou6 sik1 gong2 me1 waa2 aa3?",
+        "english": "What does your child speak?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "陳小姐似邊個呀？",
+          "audio": "nar-yue-5d5c9affd7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "陳小姐似邊個呀？",
+        "jyutping": "can4 siu2 ze2 ci5 bin1 go3 aa3?",
+        "english": "Who does Miss Chan look like?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

@@ -1,44 +1,46 @@
 lesson-title: "Listening and saying it"
-lesson-objective: "Respond to the FSI Lesson 27 'Say it in Cantonese' prompts using comparison and quantity patterns."
+lesson-objective: "Listen to a short conversation about language learning, then answer Say It prompts."
 cards: reduce [
-  explain "FSI Lesson 27 Section V, Say it in Cantonese (pages 279–280), with supporting Notes and Drills from pages 265–277. The English prompts are from the source; the Cantonese replies are source-based transcriptions."
-  introduce "中餐同西餐，邊樣貴啲呀？" "Which is more expensive, Chinese food or Western food?" "" ""
-  listen "中餐同西餐，邊樣貴啲呀？" "Which is more expensive, Chinese food or Western food?" ""
-  recall "Which is more expensive, Chinese food or Western food?" "中餐同西餐，邊樣貴啲呀？" "Which is more expensive, Chinese food or Western food?" ""
-  introduce "西餐可能貴啲；不過中餐有啲平，有啲貴。" "Western food may be more expensive; but among Chinese food some is cheap and some is expensive." "" ""
-  listen "西餐可能貴啲；不過中餐有啲平，有啲貴。" "Western food may be more expensive; but among Chinese food some is cheap and some is expensive." ""
-  recall "Western food may be more expensive; but among Chinese food some is cheap and some is expensive." "西餐可能貴啲；不過中餐有啲平，有啲貴。" "Western food may be more expensive; but among Chinese food some is cheap and some is expensive." ""
-  introduce "你個細路識講英文定係廣東話呀？" "Does your child speak English or Cantonese?" "" ""
-  listen "你個細路識講英文定係廣東話呀？" "Does your child speak English or Cantonese?" ""
-  recall "Does your child speak English or Cantonese?" "你個細路識講英文定係廣東話呀？" "Does your child speak English or Cantonese?" ""
-  introduce "佢多數講廣東話，但係都識講少少英文。" "He speaks Cantonese mostly, but he can speak a little English too." "" ""
-  listen "佢多數講廣東話，但係都識講少少英文。" "He speaks Cantonese mostly, but he can speak a little English too." ""
-  recall "He speaks Cantonese mostly, but he can speak a little English too." "佢多數講廣東話，但係都識講少少英文。" "He speaks Cantonese mostly, but he can speak a little English too." ""
-  introduce "有人話有啲美國人唔識講英文——係唔係真㗎？" "Someone said some Americans don't speak English — is that true?" "" ""
-  listen "有人話有啲美國人唔識講英文——係唔係真㗎？" "Someone said some Americans don't speak English — is that true?" ""
-  recall "Someone said some Americans don't speak English — is that true?" "有人話有啲美國人唔識講英文——係唔係真㗎？" "Someone said some Americans don't speak English — is that true?" ""
-  introduce "係真㗎。咁係唔係個個中國人都識講中文呀？" "It's true. Then do all Chinese people know how to speak Chinese?" "" ""
-  listen "係真㗎。咁係唔係個個中國人都識講中文呀？" "It's true. Then do all Chinese people know how to speak Chinese?" ""
-  recall "It's true. Then do all Chinese people know how to speak Chinese?" "係真㗎。咁係唔係個個中國人都識講中文呀？" "It's true. Then do all Chinese people know how to speak Chinese?" ""
-  introduce "陳小姐好似佢細佬。" "Miss Chan looks like her younger brother." "" ""
-  listen "陳小姐好似佢細佬。" "Miss Chan looks like her younger brother." ""
-  recall "Miss Chan looks like her younger brother." "陳小姐好似佢細佬。" "Miss Chan looks like her younger brother." ""
-  introduce "你識唔識佢媽媽？佢都好似佢媽媽。" "Do you know her mother? She also looks like her mother." "" ""
-  listen "你識唔識佢媽媽？佢都好似佢媽媽。" "Do you know her mother? She also looks like her mother." ""
-  recall "Do you know her mother? She also looks like her mother." "你識唔識佢媽媽？佢都好似佢媽媽。" "Do you know her mother? She also looks like her mother." ""
-  introduce "你講廣東話好似廣東人一樣。" "You speak Cantonese just like a Cantonese person." "" ""
-  listen "你講廣東話好似廣東人一樣。" "You speak Cantonese just like a Cantonese person." ""
-  recall "You speak Cantonese just like a Cantonese person." "你講廣東話好似廣東人一樣。" "You speak Cantonese just like a Cantonese person." ""
-  introduce "你讚得我太犀利喇——我講得好唔自然。" "You praise me too much — I speak very awkwardly." "" ""
-  listen "你讚得我太犀利喇——我講得好唔自然。" "You praise me too much — I speak very awkwardly." ""
-  recall "You praise me too much — I speak very awkwardly." "你讚得我太犀利喇——我講得好唔自然。" "You praise me too much — I speak very awkwardly." ""
-  introduce "佢係老師。" "He's a teacher." "" ""
-  listen "佢係老師。" "He's a teacher." ""
-  recall "He's a teacher." "佢係老師。" "He's a teacher." ""
-  introduce "佢唔似老師。" "He doesn't look like a teacher." "" ""
-  listen "佢唔似老師。" "He doesn't look like a teacher." ""
-  recall "He doesn't look like a teacher." "佢唔似老師。" "He doesn't look like a teacher." ""
-  explain "The source replies use 多數, 有啲…有啲…, 個個, 好似…一樣, 唔似 and 其實. These are source-based responses; additional role-play is supplementary."
-  explain "Oral task: cover the Cantonese and answer each English prompt aloud. Then ask your partner the same questions about their family and language learning."
-  explain "Integrated task: retell the Lesson 27 conversation and use the vocabulary checklist on pages 281–282 to check the words for foreigner, consulate, majority, some, every, actually, difference and alike."
+  explain "Listening. Two friends talk about learning Cantonese. Listen once, then answer."
+  narrate [ "en:Listening. Two friends talk about learning Cantonese. Listen once, then answer." "yue:你學咗廣東話幾耐呀？" "yue:我學咗兩年喇。" "yue:你覺得廣東話難唔難呀？" "yue:有啲難，但係好好玩。" "yue:你識唔識講國語呀？" "yue:我識講少少。" ]
+  recall "How long has the second speaker studied Cantonese?" "我學咗兩年喇。" "I have studied Cantonese for two years." "fsi27c-s-c85fc1e397"
+  narrate [ "en:How long has the second speaker studied Cantonese?" "yue:你學咗廣東話幾耐呀？" "en:Now answer. Take your time." ]
+  recall "Does the second speaker find Cantonese difficult?" "有啲難，但係好好玩。" "It is a little difficult, but fun." "fsi27c-s-c41ed48b59"
+  narrate [ "en:Does the second speaker find Cantonese difficult?" "yue:你覺得廣東話難唔難呀？" "en:Now answer. Take your time." ]
+  explain "Drills 15–16: compare two things with 啲, and use 一樣咁…但係… for “equally …, but …”. 法文同德文，法文易啲。 呢本同嗰本一樣咁大，但係呢本貴啲。"
+  narrate [ "en:Drills 15 and 16. Compare with the little-more word, and with equally but." "yue:法文同德文，法文易啲。" "yue:呢本同嗰本一樣咁大，但係呢本貴啲。" ]
+  recall "Say: French and German — French is easier." "法文同德文，法文易啲。" "French and German — French is easier." "fsi27c-s-71dcf77535"
+  narrate [ "en:Say: French and German — French is easier." "en:Now answer. Take your time." ]
+  recall "Say: This place and that place — this place is taller." "呢度同嗰度，呢度高啲。" "This place and that place — this place is taller." "fsi27c-s-da9ea5ebfc"
+  narrate [ "en:Say: This place and that place — this place is taller." "en:Now answer. Take your time." ]
+  recall "Say: This book and that book are equally big, but this book is more expensive." "呢本同嗰本一樣咁大，但係呢本貴啲。" "This book and that book are equally big, but this book is more expensive." "fsi27c-s-e8029ea132"
+  narrate [ "en:Say: This book and that book are equally big, but this book is more expensive." "en:Now answer. Take your time." ]
+  recall "Say: Taking a bus and taking a train cost the same, but the bus takes longer." "坐巴士同坐火車一樣咁多錢，但係坐巴士耐啲。" "Taking a bus and taking a train cost the same, but the bus takes longer." "fsi27c-s-3ba9d49b04"
+  narrate [ "en:Say: Taking a bus and taking a train cost the same, but the bus takes longer." "en:Now answer. Take your time." ]
+  explain "Say It in Cantonese: which is more expensive, Chinese or Western food? Does your child speak English or Cantonese?"
+  narrate [ "en:Say It in Cantonese." "yue:中餐同西餐，邊樣貴啲呀？" "yue:你個細路識講英文定係廣東話呀？" ]
+  recall "Say: Which is more expensive, Chinese food or Western food?" "中餐同西餐，邊樣貴啲呀？" "Which is more expensive, Chinese food or Western food?" "中餐同西餐，邊樣貴啲呀？"
+  narrate [ "en:Say: Which is more expensive, Chinese food or Western food?" "en:Now answer. Take your time." ]
+  recall "Say: Western food may be more expensive; but among Chinese food some is cheap and some is expensive." "西餐可能貴啲；不過中餐有啲平，有啲貴。" "Western food may be more expensive; but among Chinese food some is cheap and some is expensive." "西餐可能貴啲；不過中餐有啲平，有啲貴。"
+  narrate [ "en:Say: Western food may be more expensive; but among Chinese food some is cheap and some is expensive." "en:Now answer. Take your time." ]
+  recall "Say: Does your child speak English or Cantonese?" "你個細路識講英文定係廣東話呀？" "Does your child speak English or Cantonese?" "你個細路識講英文定係廣東話呀？"
+  narrate [ "en:Say: Does your child speak English or Cantonese?" "en:Now answer. Take your time." ]
+  recall "Say: He speaks Cantonese mostly, but he can speak a little English too." "佢多數講廣東話，但係都識講少少英文。" "He speaks Cantonese mostly, but he can speak a little English too." "佢多數講廣東話，但係都識講少少英文。"
+  narrate [ "en:Say: He speaks Cantonese mostly, but he can speak a little English too." "en:Now answer. Take your time." ]
+  recall "Say: Someone said some Americans don't speak English — is that true?" "有人話有啲美國人唔識講英文——係唔係真㗎？" "Someone said some Americans don't speak English — is that true?" "有人話有啲美國人唔識講英文——係唔係真㗎？"
+  narrate [ "en:Say: Someone said some Americans don't speak English — is that true?" "en:Now answer. Take your time." ]
+  recall "Say: It's true. Then do all Chinese people know how to speak Chinese?" "係真㗎。咁係唔係個個中國人都識講中文呀？" "It's true. Then do all Chinese people know how to speak Chinese?" "係真㗎。咁係唔係個個中國人都識講中文呀？"
+  narrate [ "en:Say: It's true. Then do all Chinese people know how to speak Chinese?" "en:Now answer. Take your time." ]
+  recall "Say: Miss Chan looks like her younger brother." "陳小姐好似佢細佬。" "Miss Chan looks like her younger brother." "陳小姐好似佢細佬。"
+  narrate [ "en:Say: Miss Chan looks like her younger brother." "en:Now answer. Take your time." ]
+  recall "Say: Do you know her mother? She also looks like her mother." "你識唔識佢媽媽？佢都好似佢媽媽。" "Do you know her mother? She also looks like her mother." "你識唔識佢媽媽？佢都好似佢媽媽。"
+  narrate [ "en:Say: Do you know her mother? She also looks like her mother." "en:Now answer. Take your time." ]
+  recall "Say: You speak Cantonese just like a Cantonese person." "你講廣東話好似廣東人一樣。" "You speak Cantonese just like a Cantonese person." "你講廣東話好似廣東人一樣。"
+  narrate [ "en:Say: You speak Cantonese just like a Cantonese person." "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 我學廣東話學咗兩年，有啲難，但係好好玩。 Say how long you have studied and whether it is difficult."
+  narrate [ "en:Personal response. Model:" "yue:我學廣東話學咗兩年，有啲難，但係好好玩。" "en:Say how long you have studied and whether it is difficult." ]
+  recall "Answer the question you hear in Cantonese." "佢多數講廣東話，但係都識講少少英文。" "He speaks Cantonese mostly, but he can speak a little English too." "佢多數講廣東話，但係都識講少少英文。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:你個細路識講咩話呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "陳小姐好似佢細佬。" "Miss Chan looks like her younger brother." "陳小姐好似佢細佬。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:陳小姐似邊個呀？" "en:Now answer. Take your time." ]
 ]

@@ -1,0 +1,344 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-27-day-04",
+  "bundleHash": "3e6def34",
+  "goals": {
+    "conversational": [
+      "Correct an assumption with 其實.",
+      "Say two things are different or the same."
+    ],
+    "grammar": [
+      "Use 其實 for actually.",
+      "Use 唔同 and 一樣.",
+      "Recognise 囉噃 as a good-natured protest."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Actually, and a good-natured protest.",
+          "audio": "nar-en-e2407d9a46"
+        },
+        {
+          "lang": "yue",
+          "text": "其實。",
+          "audio": "nar-yue-9474f19127"
+        },
+        {
+          "lang": "yue",
+          "text": "囉噃。",
+          "audio": "nar-yue-1737e9de2d"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Actually, I've only studied Cantonese.",
+          "audio": "nar-en-fd962611a1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Actually, he can't write a single character.",
+          "audio": "nar-en-bd251d0aa9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You're saying Cantonese and Mandarin don't have any big differences?!",
+          "audio": "nar-en-e408423355"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Different and the same.",
+          "audio": "nar-en-adf2ffad76"
+        },
+        {
+          "lang": "yue",
+          "text": "唔同。",
+          "audio": "nar-yue-d971b4a32c"
+        },
+        {
+          "lang": "yue",
+          "text": "一樣。",
+          "audio": "nar-yue-4446101137"
+        },
+        {
+          "lang": "yue",
+          "text": "有咩唔同？",
+          "audio": "nar-yue-480b2c910b"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: This one and that one are different.",
+          "audio": "nar-en-a0fd34d95d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: This one and that one are the same.",
+          "audio": "nar-en-a34c6d6c5a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: How are these two things different?",
+          "audio": "nar-en-7a858d3d80"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Are this one and that one alike?",
+          "audio": "nar-en-7a7887fc2e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: This book and that book are the same.",
+          "audio": "nar-en-fef3a8a716"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Taking a bus and taking a train are different.",
+          "audio": "nar-en-95c27fe195"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: A refrigerator and an air conditioner are different.",
+          "audio": "nar-en-dd716aff18"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Taking a plane and taking a boat are different.",
+          "audio": "nar-en-44b6466ecf"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你學過咩話呀？",
+          "audio": "nar-yue-b6faea194d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你學過咩話呀？",
+        "jyutping": "nei5 hok6 gwo3 me1 waa2 aa3?",
+        "english": "What languages have you studied?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "呢件同嗰件一唔一樣呀？",
+          "audio": "nar-yue-15e573e665"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "呢件同嗰件一唔一樣呀？",
+        "jyutping": "ni1 gin6 tung4 go2 gin6 jat1 m4 jat1 joeng6 aa3?",
+        "english": "Are this one and that one the same?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "呢件同嗰件一唔一樣呀？",
+          "audio": "nar-yue-15e573e665"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "呢件同嗰件一唔一樣呀？",
+        "jyutping": "ni1 gin6 tung4 go2 gin6 jat1 m4 jat1 joeng6 aa3?",
+        "english": "Are this one and that one the same?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "坐巴士同坐火車一唔一樣呀？",
+          "audio": "nar-yue-dac7f81223"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "坐巴士同坐火車一唔一樣呀？",
+        "jyutping": "co5 baa1 si2 tung4 co5 fo2 ce1 jat1 m4 jat1 joeng6 aa3?",
+        "english": "Are taking a bus and taking a train the same?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

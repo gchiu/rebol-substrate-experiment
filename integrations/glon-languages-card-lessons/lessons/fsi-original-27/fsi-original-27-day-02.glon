@@ -1,44 +1,40 @@
-lesson-title: "Similar and some"
-lesson-objective: "Use 似 / 好似 / 唔似 for resemblance and 有啲 for some."
+lesson-title: "Some, others, and which is harder"
+lesson-objective: "Continue the conversation about language difficulty and use 有啲 for some and 有啲…有啲… for some… others…."
 cards: reduce [
-  explain "FSI Lesson 27 Notes 1–2 and Drills 1–2 (pages 265–266, 269–270): 好似 means resembles; 唔似 doesn't resemble; 有啲 means some, and paired 有啲…有啲… means some… others…"
-  introduce "佢好似媽媽。" "She resembles her mother." "" ""
-  listen "佢好似媽媽。" "She resembles her mother." ""
-  recall "She resembles her mother." "佢好似媽媽。" "She resembles her mother." ""
-  introduce "佢唔似媽媽。" "She doesn't resemble her mother." "" ""
-  listen "佢唔似媽媽。" "She doesn't resemble her mother." ""
-  recall "She doesn't resemble her mother." "佢唔似媽媽。" "She doesn't resemble her mother." ""
-  introduce "佢似唔似媽媽呀？" "Does she resemble her mother?" "" ""
-  listen "佢似唔似媽媽呀？" "Does she resemble her mother?" ""
-  recall "Does she resemble her mother?" "佢似唔似媽媽呀？" "Does she resemble her mother?" ""
-  explain "有啲 can modify a noun or stand as the subject. Paired 有啲…有啲… divides a group: some… others…"
-  introduce "有啲外國人識講廣東話。" "Some foreigners can speak Cantonese." "" ""
-  listen "有啲外國人識講廣東話。" "Some foreigners can speak Cantonese." ""
-  recall "Some foreigners can speak Cantonese." "有啲外國人識講廣東話。" "Some foreigners can speak Cantonese." ""
-  introduce "有啲識講，但係唔識寫。" "Some can speak, but can't write." "" ""
-  listen "有啲識講，但係唔識寫。" "Some can speak, but can't write." ""
-  recall "Some can speak, but can't write." "有啲識講，但係唔識寫。" "Some can speak, but can't write." ""
-  introduce "有啲人飲汽水，有啲人飲啤酒。" "Some people drink soft drinks, others drink beer." "" ""
-  listen "有啲人飲汽水，有啲人飲啤酒。" "Some people drink soft drinks, others drink beer." ""
-  recall "Some people drink soft drinks, others drink beer." "有啲人飲汽水，有啲人飲啤酒。" "Some people drink soft drinks, others drink beer." ""
-  introduce "有啲餅好好食，有啲唔係幾好食。" "Some cookies are very good; some aren't so good." "" ""
-  listen "有啲餅好好食，有啲唔係幾好食。" "Some cookies are very good; some aren't so good." ""
-  recall "Some cookies are very good; some aren't so good." "有啲餅好好食，有啲唔係幾好食。" "Some cookies are very good; some aren't so good." ""
-  introduce "佢好似老師。" "He looks like a teacher." "" ""
-  listen "佢好似老師。" "He looks like a teacher." ""
-  recall "He looks like a teacher." "佢好似老師。" "He looks like a teacher." ""
-  introduce "佢唔似老師。" "He doesn't look like a teacher." "" ""
-  listen "佢唔似老師。" "He doesn't look like a teacher." ""
-  recall "He doesn't look like a teacher." "佢唔似老師。" "He doesn't look like a teacher." ""
-  introduce "你話佢似唔似爸爸呀？" "Do you think he looks like Dad?" "" ""
-  listen "你話佢似唔似爸爸呀？" "Do you think he looks like Dad?" ""
-  recall "Do you think he looks like Dad?" "你話佢似唔似爸爸呀？" "Do you think he looks like Dad?" ""
-  introduce "佢好似外國人。" "He looks like a foreigner." "" ""
-  listen "佢好似外國人。" "He looks like a foreigner." ""
-  recall "He looks like a foreigner." "佢好似外國人。" "He looks like a foreigner." ""
-  introduce "佢唔似外國人。" "He doesn't look like a foreigner." "" ""
-  listen "佢唔似外國人。" "He doesn't look like a foreigner." ""
-  recall "He doesn't look like a foreigner." "佢唔似外國人。" "He doesn't look like a foreigner." ""
-  explain "Source drill pattern: 你話佢似唔似 X 呀? Answer 好似 X or 唔似 X. Use 有啲 for a group and paired 有啲…有啲… for contrast."
-  explain "Oral task: compare three people you know with 好似/唔似, then divide a group with 有啲…有啲…"
+  explain "Note 2: 有啲 (jau5 di1) = some, some of them. 有啲…有啲… = some… others…. Use 啲 + noun for some + noun in object position."
+  narrate [ "en:Some, and some others." "yue:有啲。" "yue:有啲人飲汽水，有啲人飲啤酒。" ]
+  recall "Say: For foreigners, which of these two languages is more difficult?" "對外國人嚟講，呢兩樣話，邊樣難啲呀？" "For foreigners, which of these two languages is more difficult?" "對外國人嚟講，呢兩樣話，邊樣難啲呀？"
+  narrate [ "en:Say: For foreigners, which of these two languages is more difficult?" "en:Now answer. Take your time." ]
+  recall "Say: I don't know, because I've only studied Cantonese." "我唔知噃，因為我淨係學過廣東話咋。" "I don't know, because I've only studied Cantonese." "我唔知噃，因為我淨係學過廣東話咋。"
+  narrate [ "en:Say: I don't know, because I've only studied Cantonese." "en:Now answer. Take your time." ]
+  recall "Say: How do Cantonese and Mandarin differ?" "廣東話同國語又有咩唔同呀？" "How do Cantonese and Mandarin differ?" "廣東話同國語又有咩唔同呀？"
+  narrate [ "en:Say: How do Cantonese and Mandarin differ?" "en:Now answer. Take your time." ]
+  recall "Say: Actually Cantonese and Mandarin have many similarities." "其實廣東話同國語又有好多好似嘅。" "Actually Cantonese and Mandarin have many similarities." "其實廣東話同國語又有好多好似嘅。"
+  narrate [ "en:Say: Actually Cantonese and Mandarin have many similarities." "en:Now answer. Take your time." ]
+  recall "Say: You're saying Cantonese and Mandarin don't have any big differences?!" "你即係話，廣東話同國語冇咩大分別囉噃？！" "You're saying Cantonese and Mandarin don't have any big differences?!" "你即係話，廣東話同國語冇咩大分別囉噃？！"
+  narrate [ "en:Say: You're saying Cantonese and Mandarin don't have any big differences?!" "en:Now answer. Take your time." ]
+  recall "Say: No, that's not it either. But it's hard to explain in just a few sentences." "咁又唔係。不過三兩句好難講得完嘅。" "No, that's not it either. But it's hard to explain in just a few sentences." "咁又唔係。不過三兩句好難講得完嘅。"
+  narrate [ "en:Say: No, that's not it either. But it's hard to explain in just a few sentences." "en:Now answer. Take your time." ]
+  explain "Drill 2: some foreigners can speak Cantonese; some can speak but not write; some drink soft drinks and others drink beer."
+  narrate [ "en:Drill 2. Practise some and some others." "yue:有啲外國人識講廣東話。" "yue:有啲識講，但係唔識寫。" ]
+  recall "Say: Some foreigners can speak Cantonese." "有啲外國人識講廣東話。" "Some foreigners can speak Cantonese." "有啲外國人識講廣東話。"
+  narrate [ "en:Say: Some foreigners can speak Cantonese." "en:Now answer. Take your time." ]
+  recall "Say: Some can speak, but can't write." "有啲識講，但係唔識寫。" "Some can speak, but can't write." "有啲識講，但係唔識寫。"
+  narrate [ "en:Say: Some can speak, but can't write." "en:Now answer. Take your time." ]
+  recall "Say: Some people drink soft drinks, others drink beer." "有啲人飲汽水，有啲人飲啤酒。" "Some people drink soft drinks, others drink beer." "有啲人飲汽水，有啲人飲啤酒。"
+  narrate [ "en:Say: Some people drink soft drinks, others drink beer." "en:Now answer. Take your time." ]
+  recall "Say: Some cookies are very good; some aren't so good." "有啲餅好好食，有啲唔係幾好食。" "Some cookies are very good; some aren't so good." "有啲餅好好食，有啲唔係幾好食。"
+  narrate [ "en:Say: Some cookies are very good; some aren't so good." "en:Now answer. Take your time." ]
+  recall "Say: Do you think he looks like Dad?" "你話佢似唔似爸爸呀？" "Do you think he looks like Dad?" "你話佢似唔似爸爸呀？"
+  narrate [ "en:Say: Do you think he looks like Dad?" "en:Now answer. Take your time." ]
+  recall "Say: He looks like a foreigner." "佢好似外國人。" "He looks like a foreigner." "佢好似外國人。"
+  narrate [ "en:Say: He looks like a foreigner." "en:Now answer. Take your time." ]
+  recall "Say: He doesn't look like a foreigner." "佢唔似外國人。" "He doesn't look like a foreigner." "佢唔似外國人。"
+  narrate [ "en:Say: He doesn't look like a foreigner." "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "有啲人飲汽水，有啲人飲啤酒。" "Some people drink soft drinks, others drink beer." "有啲人飲汽水，有啲人飲啤酒。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:有啲人飲咩呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "有啲餅好好食，有啲唔係幾好食。" "Some cookies are very good; some aren't so good." "有啲餅好好食，有啲唔係幾好食。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:啲餅好唔好食呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "有啲外國人識講廣東話。" "Some foreigners can speak Cantonese." "有啲外國人識講廣東話。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:有冇外國人識講廣東話呀？" "en:Now answer. Take your time." ]
 ]

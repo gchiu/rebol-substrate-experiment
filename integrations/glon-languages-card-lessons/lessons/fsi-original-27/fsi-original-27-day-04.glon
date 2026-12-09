@@ -1,44 +1,38 @@
-lesson-title: "Actually, protest and difference"
-lesson-objective: "Use 其實 for correction, 囉噃 for good-natured protest, and 唔同 / 一樣 for comparison."
+lesson-title: "Actually, different, the same"
+lesson-objective: "Use 其實 for actually, 囉噃 for protest, and 唔同/一樣 for different/the same."
 cards: reduce [
-  explain "FSI Lesson 27 Notes 5–7 and Drills 6–8 (pages 268–269, 272–274): 其實 corrects an assumption; 囉噃 protests good-naturedly; 唔同 means not alike; 一樣 means the same."
-  introduce "其實我淨係學過廣東話。" "Actually, I've only studied Cantonese." "" ""
-  listen "其實我淨係學過廣東話。" "Actually, I've only studied Cantonese." ""
-  recall "Actually, I've only studied Cantonese." "其實我淨係學過廣東話。" "Actually, I've only studied Cantonese." ""
-  introduce "其實佢一個字都唔識寫。" "Actually, he can't write a single character." "" ""
-  listen "其實佢一個字都唔識寫。" "Actually, he can't write a single character." ""
-  recall "Actually, he can't write a single character." "其實佢一個字都唔識寫。" "Actually, he can't write a single character." ""
-  explain "囉噃 adds a good-natured protest: the speaker thinks the other person has said or done something wrong. It is conversational and can sound blunt if overused."
-  introduce "你即係話，廣東話同國語冇咩大分別囉噃？！" "You're saying Cantonese and Mandarin don't have any big differences?!" "" ""
-  listen "你即係話，廣東話同國語冇咩大分別囉噃？！" "You're saying Cantonese and Mandarin don't have any big differences?!" ""
-  recall "You're saying Cantonese and Mandarin don't have any big differences?!" "你即係話，廣東話同國語冇咩大分別囉噃？！" "You're saying Cantonese and Mandarin don't have any big differences?!" ""
-  explain "唔同 is 'not alike / different'; 一樣 is 'the same'. The source notes that 同 as 'alike' is not used in the affirmative; use 一樣 instead."
-  introduce "呢件同嗰件唔同。" "This one and that one are different." "" ""
-  listen "呢件同嗰件唔同。" "This one and that one are different." ""
-  recall "This one and that one are different." "呢件同嗰件唔同。" "This one and that one are different." ""
-  introduce "呢件同嗰件一樣。" "This one and that one are the same." "" ""
-  listen "呢件同嗰件一樣。" "This one and that one are the same." ""
-  recall "This one and that one are the same." "呢件同嗰件一樣。" "This one and that one are the same." ""
-  introduce "呢兩樣嘢有咩唔同？" "How are these two things different?" "" ""
-  listen "呢兩樣嘢有咩唔同？" "How are these two things different?" ""
-  recall "How are these two things different?" "呢兩樣嘢有咩唔同？" "How are these two things different?" ""
-  introduce "呢個同嗰個似唔似？" "Are this one and that one alike?" "" ""
-  listen "呢個同嗰個似唔似？" "Are this one and that one alike?" ""
-  recall "Are this one and that one alike?" "呢個同嗰個似唔似？" "Are this one and that one alike?" ""
-  introduce "呢本書同嗰本書一樣。" "This book and that book are the same." "" ""
-  listen "呢本書同嗰本書一樣。" "This book and that book are the same." ""
-  recall "This book and that book are the same." "呢本書同嗰本書一樣。" "This book and that book are the same." ""
-  introduce "坐巴士同坐火車唔同。" "Taking a bus and taking a train are different." "" ""
-  listen "坐巴士同坐火車唔同。" "Taking a bus and taking a train are different." ""
-  recall "Taking a bus and taking a train are different." "坐巴士同坐火車唔同。" "Taking a bus and taking a train are different." ""
-  introduce "雪櫃同冷氣機唔同。" "A refrigerator and an air conditioner are different." "" ""
-  listen "雪櫃同冷氣機唔同。" "A refrigerator and an air conditioner are different." ""
-  recall "A refrigerator and an air conditioner are different." "雪櫃同冷氣機唔同。" "A refrigerator and an air conditioner are different." ""
-  introduce "搭飛機同搭船唔同。" "Taking a plane and taking a boat are different." "" ""
-  listen "搭飛機同搭船唔同。" "Taking a plane and taking a boat are different." ""
-  recall "Taking a plane and taking a boat are different." "搭飛機同搭船唔同。" "Taking a plane and taking a boat are different." ""
-  explain "Source drills compare pairs with 呢件/嗰件, 呢個/嗰個, 呢本/嗰本 and verbs of transport. The pattern is X 同 Y 唔同 / 一樣."
-  explain "Oral task: compare three pairs of objects or activities with 唔同, then say which pairs are 一樣."
-  listen "呢件同嗰件一樣。" "This one and that one are the same." ""
-  recall "This one and that one are the same." "呢件同嗰件一樣。" "This one and that one are the same." ""
+  explain "Note 5: 其實 (kei4 sat6) = actually, in fact. Note 6: 囉噃 (lo1 bo3) adds a good-natured protest; use it sparingly."
+  narrate [ "en:Actually, and a good-natured protest." "yue:其實。" "yue:囉噃。" ]
+  recall "Say: Actually, I've only studied Cantonese." "其實我淨係學過廣東話。" "Actually, I've only studied Cantonese." "其實我淨係學過廣東話。"
+  narrate [ "en:Say: Actually, I've only studied Cantonese." "en:Now answer. Take your time." ]
+  recall "Say: Actually, he can't write a single character." "其實佢一個字都唔識寫。" "Actually, he can't write a single character." "其實佢一個字都唔識寫。"
+  narrate [ "en:Say: Actually, he can't write a single character." "en:Now answer. Take your time." ]
+  recall "Say: You're saying Cantonese and Mandarin don't have any big differences?!" "你即係話，廣東話同國語冇咩大分別囉噃？！" "You're saying Cantonese and Mandarin don't have any big differences?!" "你即係話，廣東話同國語冇咩大分別囉噃？！"
+  narrate [ "en:Say: You're saying Cantonese and Mandarin don't have any big differences?!" "en:Now answer. Take your time." ]
+  explain "Note 7: 唔同 (m4 tung4) = not the same, different. 一樣 (jat1 joeng6) = the same. 有咩唔同？ = how are they different?"
+  narrate [ "en:Different and the same." "yue:唔同。" "yue:一樣。" "yue:有咩唔同？" ]
+  recall "Say: This one and that one are different." "呢件同嗰件唔同。" "This one and that one are different." "呢件同嗰件唔同。"
+  narrate [ "en:Say: This one and that one are different." "en:Now answer. Take your time." ]
+  recall "Say: This one and that one are the same." "呢個同嗰個一樣。" "This one and that one are the same." "呢個同嗰個一樣。"
+  narrate [ "en:Say: This one and that one are the same." "en:Now answer. Take your time." ]
+  recall "Say: How are these two things different?" "呢兩樣嘢有咩唔同？" "How are these two things different?" "呢兩樣嘢有咩唔同？"
+  narrate [ "en:Say: How are these two things different?" "en:Now answer. Take your time." ]
+  recall "Say: Are this one and that one alike?" "呢個同嗰個似唔似？" "Are this one and that one alike?" "呢個同嗰個似唔似？"
+  narrate [ "en:Say: Are this one and that one alike?" "en:Now answer. Take your time." ]
+  recall "Say: This book and that book are the same." "呢本書同嗰本書一樣。" "This book and that book are the same." "呢本書同嗰本書一樣。"
+  narrate [ "en:Say: This book and that book are the same." "en:Now answer. Take your time." ]
+  recall "Say: Taking a bus and taking a train are different." "坐巴士同坐火車唔同。" "Taking a bus and taking a train are different." "坐巴士同坐火車唔同。"
+  narrate [ "en:Say: Taking a bus and taking a train are different." "en:Now answer. Take your time." ]
+  recall "Say: A refrigerator and an air conditioner are different." "雪櫃同冷氣機唔同。" "A refrigerator and an air conditioner are different." "雪櫃同冷氣機唔同。"
+  narrate [ "en:Say: A refrigerator and an air conditioner are different." "en:Now answer. Take your time." ]
+  recall "Say: Taking a plane and taking a boat are different." "搭飛機同搭船唔同。" "Taking a plane and taking a boat are different." "搭飛機同搭船唔同。"
+  narrate [ "en:Say: Taking a plane and taking a boat are different." "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "其實我淨係學過廣東話。" "Actually, I've only studied Cantonese." "其實我淨係學過廣東話。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:你學過咩話呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "呢件同嗰件唔同。" "This one and that one are different." "呢件同嗰件唔同。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:呢件同嗰件一唔一樣呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "呢個同嗰個一樣。" "This one and that one are the same." "呢個同嗰個一樣。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:呢件同嗰件一唔一樣呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "坐巴士同坐火車唔同。" "Taking a bus and taking a train are different." "坐巴士同坐火車唔同。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:坐巴士同坐火車一唔一樣呀？" "en:Now answer. Take your time." ]
 ]
