@@ -1,0 +1,201 @@
+--- a/web/style.css
++++ b/web/style.css
+@@ -5,7 +5,7 @@
+ 
+ @font-face {
+   font-family: 'CantoFont';
+-  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-fsi25-reference-01') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261210-layout-fix-01') format('truetype');
+   font-weight: normal; font-style: normal; font-display: block;
+ }
+ 
+@@ -42,11 +42,20 @@
+    (.demo-overlay{display:flex}, .settings-popover{display:grid}). Without this,
+    setting element.hidden = true does not visually hide the element. */
+ [hidden] { display: none !important; }
++/* The lesson shell uses the class `hidden` on the stage while the goals
++   screen is shown.  Without a shared rule the stage remains a flex child and
++   steals half the viewport from the goals screen. */
++.hidden { display: none !important; }
+ html, body { margin: 0; height: 100%; }
+ body {
+   background: var(--bg); color: var(--text);
+   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+-  display: flex; flex-direction: column; height: 100vh;
++  display: flex; flex-direction: column;
++  /* Use the dynamic viewport so mobile browser bars do not leave the bottom
++     controls below the visible area. */
++  height: 100vh;
++  height: 100dvh;
++  min-height: 0;
+   -webkit-font-smoothing: antialiased;
+ }
+ 
+@@ -313,7 +322,7 @@
+ .wp-none{color:var(--muted);font-style:italic}
+ 
+ /* ---- GL-UX-1 lesson player shell (Mango-referenced mockup) ---- */
+-.lesson-page{height:100vh;overflow:hidden}
++.lesson-page{height:100vh;height:100dvh;overflow:hidden}
+ .lesson-page .topbar{background:#fff;border-bottom:1px solid var(--border)}
+ .lesson-topbar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .7rem}
+ .lesson-center{flex:1;text-align:center;min-width:0}
+@@ -321,9 +330,11 @@
+ .lesson-sub{font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .thin-progress{height:.42rem;background:#dfe4ec;flex:0 0 auto}
+ .thin-progress > div{height:100%;width:0;background:#17834c;transition:width .2s ease}
+-.goals-screen{flex:1;overflow:auto;padding:1rem;display:flex;justify-content:center;background:#f0f2f6}
++.goals-screen{flex:1 1 auto;min-height:0;overflow:hidden;padding:1rem;display:flex;justify-content:center;align-items:stretch;background:#f0f2f6}
+ .goals-screen.hidden{display:none}
+-.goals-card{background:#fff;border:1px solid var(--border);border-radius:12px;max-width:860px;width:100%;padding:1rem 1.1rem 1.2rem;box-shadow:var(--shadow);align-self:flex-start;overflow-wrap:anywhere}
++.goals-card{background:#fff;border:1px solid var(--border);border-radius:12px;max-width:860px;width:100%;height:100%;max-height:100%;min-height:0;padding:1rem 1.1rem 1.2rem;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;overflow-wrap:anywhere}
++.goals-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;justify-content:center}
++@supports (justify-content: safe center){.goals-body{justify-content:safe center}}
+ .goals-hero{background:linear-gradient(135deg,#20304a,#4c6b96);color:#fff;border-radius:10px;padding:1rem 1.1rem;margin-bottom:.9rem}
+ .goals-hero .kicker{font-size:.76rem;color:#dbe7ff;margin-bottom:.2rem}
+ .goals-hero h1{margin:.1rem 0;font-size:1.7rem}
+@@ -333,12 +344,17 @@
+ .goals-empty{margin:.8rem 0 1rem}
+ .goals-grid h3{font-size:1rem;margin:.15rem 0 .4rem}
+ .goals-grid ul{margin:.2rem 0;padding-left:1.1rem;color:var(--muted);line-height:1.5;font-size:.9rem}
+-.goals-actions{display:flex;gap:.7rem;align-items:center;border-top:1px solid var(--border);padding-top:.8rem}
++.goals-actions{flex:0 0 auto;display:flex;gap:.7rem;align-items:center;border-top:1px solid var(--border);padding-top:.8rem;position:sticky;bottom:0;background:#fff;z-index:1}
+ .goals-actions .start{flex:1;background:#182235;color:#fff;border:0;border-radius:8px;padding:.8rem 1rem;font-weight:800;font-size:1rem;cursor:pointer}
+-.lesson-page .stage{padding:0;display:flex;align-items:stretch;justify-content:center;background:#f0f2f6;overflow:auto;min-height:0}
+-.lesson-page .card{max-width:72rem;width:100%;margin:0 auto;border-radius:0;border:0;border-left:1px solid var(--border);border-right:1px solid var(--border);box-shadow:none;min-height:calc(100vh - 6.1rem);justify-content:flex-start;padding:clamp(1.25rem,2.5vw,2.5rem) clamp(1rem,2.5vw,2.5rem) 1rem}
+-.lesson-page .card .card-main{flex:1 1 auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.65rem,1.5vw,1.15rem);min-height:0}
+-.lesson-page .card .nav{margin-top:auto;width:100%;border-top:1px solid var(--border);padding-top:.8rem}
++.lesson-page .stage{flex:1 1 auto;padding:0;display:flex;align-items:stretch;justify-content:center;background:#f0f2f6;overflow:hidden;min-height:0}
++.lesson-page .card{max-width:72rem;width:100%;margin:0 auto;border-radius:0;border:0;border-left:1px solid var(--border);border-right:1px solid var(--border);box-shadow:none;height:100%;min-height:0;justify-content:flex-start;padding:clamp(1.25rem,2.5vw,2.5rem) clamp(1rem,2.5vw,2.5rem) 1rem;display:flex;flex-direction:column;overflow:hidden}
++.lesson-page .card .card-main{flex:1 1 auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.65rem,1.5vw,1.15rem);min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:.25rem}
++@supports (justify-content: safe center){.lesson-page .card .card-main{justify-content:safe center}}
++.lesson-page .card .nav{margin-top:0;flex:0 0 auto;width:100%;border-top:1px solid var(--border);padding-top:.8rem;background:var(--surface)}
++/* The completion screen has no .nav; keep its only action visible even when
++   the short-viewport content scrolls. */
++.lesson-page .card.complete .card-main{justify-content:flex-start}
++.lesson-page .card.complete .card-main [data-glon-event="restart"]{position:sticky;bottom:0;margin-top:auto;z-index:1;background:var(--surface);box-shadow:0 -6px 12px rgba(24,39,75,.06)}
+ .lesson-page .card .nav .btn{background:#fff}
+ .lesson-page .card .nav .btn.reveal{background:#182235;border-color:#182235;color:#fff}
+ .lesson-page .card .nav .btn:last-child{flex:1;background:#182235;border-color:#182235;color:#fff}
+@@ -373,7 +389,7 @@
+   .goals-screen{padding:.5rem}
+   .goals-card{padding:.75rem}
+   .goals-grid{grid-template-columns:1fr}
+-  .lesson-page .card{min-height:calc(100vh - 5.7rem);padding:.8rem .65rem .7rem;border-left:0;border-right:0}
++  .lesson-page .card{height:100%;min-height:0;padding:.8rem .65rem .7rem;border-left:0;border-right:0}
+   .lesson-center .lesson-id{font-size:.78rem}
+   .lesson-center .lesson-sub{font-size:.7rem}
+ }
+--- a/web/host.js
++++ b/web/host.js
+@@ -215,7 +215,7 @@
+   const mainLabel = lessonMeta.mainUnitNumber
+     ? "Main Unit " + escHtml(lessonMeta.mainUnitNumber) + " · " + escHtml(lessonMeta.mainUnitTitle) + " · "
+     : "";
+-  g.innerHTML = "<div class='goals-card'><div class='goals-hero'><div class='kicker'>" + mainLabel +
++  g.innerHTML = "<div class='goals-card'><div class='goals-body'><div class='goals-hero'><div class='kicker'>" + mainLabel +
+     "Chapter " + escHtml(lessonMeta.unitNumber) + " · " + escHtml(lessonMeta.unitTitle) + " · " + escHtml(lessonMeta.lessonLabel) +
+     "</div><h1>" + escHtml(lessonMeta.lessonTitle) + "</h1><div class='sub'>Chapter " + escHtml(lessonMeta.unitNumber) + " · " + escHtml(lessonMeta.unitTitle) + "</div></div>" +
+     (() => {
+@@ -231,7 +231,7 @@
+     (completed
+       ? "<p class='fine goals-complete-note'>You have already completed this lesson.</p>"
+       : "") +
+-    "<div class='goals-actions'><button class='start' id='goals-start'>" +
++    "</div><div class='goals-actions'><button class='start' id='goals-start'>" +
+     (completed ? "Start again" : "Start") + "</button></div></div>";
+   const start = document.getElementById("goals-start");
+   if (start) start.addEventListener("click", () => startContentAt(1));
+--- a/web/version.js
++++ b/web/version.js
+@@ -2,7 +2,7 @@
+ // static asset; the service worker cache name and all versioned asset URLs
+ // derive from it, so a bump invalidates every previously cached asset.
+ "use strict";
+-window.__GLON_BUILD__ = "20261208-fsi25-reference-01";
++window.__GLON_BUILD__ = "20261210-layout-fix-01";
+ // Append the build version to a same-origin static asset URL so that the
+ // service worker can cache it immutably and a deploy invalidates it.
+ window.glonVer = function (u) {
+--- a/web/sw.js
++++ b/web/sw.js
+@@ -16,7 +16,7 @@
+ // network, so no private data is stored. The dev basic-auth credential that the
+ // reverse proxy adds is not user data and does not prevent caching.
+ "use strict";
+-const VERSION = "20261208-fsi25-reference-01";
++const VERSION = "20261210-layout-fix-01";
+ const CACHE = "glon-static-" + VERSION;
+ 
+ self.addEventListener("install", () => self.skipWaiting());
+--- a/web/index.html
++++ b/web/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261208-fsi25-reference-01">
++<link rel="stylesheet" href="style.css?v=20261210-layout-fix-01">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -57,8 +57,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261208-fsi25-reference-01"></script>
+-<script src="host.js?v=20261208-fsi25-reference-01"></script>
+-<script src="register-sw.js?v=20261208-fsi25-reference-01"></script>
++<script src="version.js?v=20261210-layout-fix-01"></script>
++<script src="host.js?v=20261210-layout-fix-01"></script>
++<script src="register-sw.js?v=20261210-layout-fix-01"></script>
+ </body>
+ </html>
+--- a/web/preview.html
++++ b/web/preview.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261208-fsi25-reference-01">
++<link rel="stylesheet" href="style.css?v=20261210-layout-fix-01">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -58,8 +58,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261208-fsi25-reference-01"></script>
+-<script src="host.js?v=20261208-fsi25-reference-01"></script>
+-<script src="register-sw.js?v=20261208-fsi25-reference-01"></script>
++<script src="version.js?v=20261210-layout-fix-01"></script>
++<script src="host.js?v=20261210-layout-fix-01"></script>
++<script src="register-sw.js?v=20261210-layout-fix-01"></script>
+ </body>
+ </html>
+--- a/web/student/index.html
++++ b/web/student/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Learn</title>
+-<link rel="stylesheet" href="style.css?v=20261208-fsi25-reference-01">
++<link rel="stylesheet" href="style.css?v=20261210-layout-fix-01">
+ </head>
+ <body>
+ <header class="topbar">
+@@ -74,10 +74,10 @@
+   </div>
+ </div>
+ 
+-<script src="../version.js?v=20261208-fsi25-reference-01"></script>
+-<script src="../register-sw.js?v=20261208-fsi25-reference-01"></script>
++<script src="../version.js?v=20261210-layout-fix-01"></script>
++<script src="../register-sw.js?v=20261210-layout-fix-01"></script>
+ <script src="learner.js"></script>
+ <script src="scheduler.js"></script>
+-<script src="app.js?v=20261208-fsi25-reference-01"></script>
++<script src="app.js?v=20261210-layout-fix-01"></script>
+ </body>
+ </html>
