@@ -785,6 +785,19 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   / 0 errors / 30 informational findings; preview at
   `https://160.30.240.168:9466/student/` (`canto`/`test`) with build
   `20261208-fsi27-source`.  Production and accounts staging 9456 untouched.
+- `docs/design/GL-CANTONESE-FSI28-INTEGRITY-01.md` — 2026-12-10, audit of
+  `20261210-fsi27-complete-01` → `20261210-fsi28-complete-01`: the card drop
+  1,460 → 1,321 is exactly the old six-session FSI 28 draft (260 cards) being
+  replaced by the completed seven-session chapter (121 cards); lessons 55 → 56
+  because only `fsi-original-28-day-07` was added; release diff 0 removed,
+  132 added, 15 changed (6 version-only); characters net −5 (8 left card use,
+  3 entered) with 681 character files and the font unchanged; audio and lexicon
+  are supersets; 76 of 79 old FSI 28 SRS identities match.  Three old FSI 28
+  sentences are no longer taught (audio kept).  Live Jyutping is composed from
+  lexicon word entries, so the plan-level gam2/man6/man2 corrections are not
+  displayed; recorded with a 54-row native review register in
+  `docs/design/GL-CANTONESE-NATIVE-REVIEW-REGISTER-01.md`.  No content change
+  or deployment; 9456, production, runtime and S1 untouched.
 - `docs/design/GL-CARD-SRS-AUDIT-2026-12-07.md` — 388 due reviews explained:
   194 lesson-specific identities × reading/listening; 42 unique words and 26
   expressions, with 58 synthetic expression identities and 94 duplicate word
