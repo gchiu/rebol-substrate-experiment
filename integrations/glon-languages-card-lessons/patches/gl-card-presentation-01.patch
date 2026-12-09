@@ -1,0 +1,213 @@
+--- base03/web/host.js	2026-12-09 04:30:50.938589311 +0000
++++ finaltree4/web/host.js	2026-12-09 04:30:50.942589369 +0000
+@@ -406,7 +406,7 @@
+   const contentTotal = lessonMeta && lessonMeta.slides ? lessonMeta.slides.length : (eng ? eng.total : 0);
+   if (lessonMeta) {
+     if (lessonEl) lessonEl.textContent = lessonMeta.mainUnitNumber
+-      ? "Main Unit " + lessonMeta.mainUnitNumber + " · Chapter " + lessonMeta.unitNumber + " · " + lessonMeta.lessonLabel
++      ? "Main Unit " + lessonMeta.mainUnitNumber + " · Ch " + lessonMeta.unitNumber + " · " + lessonMeta.lessonLabel
+       : "Unit " + lessonMeta.unitNumber + " · " + lessonMeta.unitTitle + " · " + lessonMeta.lessonLabel;
+   } else {
+     const p = new URLSearchParams(location.search);
+@@ -634,7 +634,8 @@
+     bar.className = "narration-bar";
+     bar.innerHTML = "<span class='narration-label'>Teaching narration</span>" +
+       "<button type='button' class='btn narration-btn' data-narration-play>▶ Play narration</button>";
+-    card.insertBefore(bar, card.firstChild);
++    const host = card.querySelector(".card-main") || card;
++    host.insertBefore(bar, host.firstChild);
+   }
+   const button = bar.querySelector("[data-narration-play]");
+   if (button) button.textContent = (narrationPlaying || narrationPlayedFor === narrationKey()) ? "↺ Replay narration" : "▶ Play narration";
+@@ -1209,6 +1210,30 @@
+   playAudio(rid, 1, card.querySelector(".answer .target")?.textContent || "");
+ }
+ 
++function enhanceExplanationText() {
++  for (const note of document.querySelectorAll("#glon-root .grammar-note")) {
++    if (note.dataset.presentationEnhanced) continue;
++    const raw = note.textContent || "";
++    let html = escHtml(raw)
++      .replace(/([\u3400-\u9fff]+)/g, '<span class="zh">$1</span>')
++      .replace(/(\s*\+\s*)/g, ' <span class="op">+</span> ');
++    note.innerHTML = html;
++    note.dataset.presentationEnhanced = "1";
++  }
++}
++
++function wrapCardMain() {
++  const card = document.querySelector("#glon-root .card");
++  if (!card || card.querySelector(".card-main")) return;
++  const main = document.createElement("div");
++  main.className = "card-main";
++  const nav = card.querySelector(".nav");
++  for (const child of [...card.children]) {
++    if (child !== nav) main.appendChild(child);
++  }
++  card.insertBefore(main, nav || null);
++}
++
+ function renderCue(slide) {
+   const card = document.querySelector("#glon-root .card.recall-card");
+   if (!card) return;
+@@ -1222,8 +1247,12 @@
+     box.className = "cue-box";
+     box.innerHTML = "<button type='button' class='btn small cue-toggle' data-cue-toggle>Show cue</button>" +
+       "<div class='cue-content' hidden></div>";
+-    const nav = card.querySelector(".nav");
+-    if (nav) card.insertBefore(box, nav); else card.appendChild(box);
++    const main = card.querySelector(".card-main");
++    if (main) main.appendChild(box);
++    else {
++      const nav = card.querySelector(".nav");
++      if (nav) card.insertBefore(box, nav); else card.appendChild(box);
++    }
+   }
+   const content = box.querySelector(".cue-content");
+   content.innerHTML = "<div class='cue-text'>" + escHtml(slide.cue.text || "") + "</div>" +
+@@ -1288,6 +1317,8 @@
+   }
+   // Narration is the teaching sequence for this card.  It replaces the general
+   // target-audio autoplay so the two cannot overlap.
++  enhanceExplanationText();
++  wrapCardMain();
+   startNarrationIfNeeded();
+   if (!jumping && narrationPlan.length === 0 && autoPlay && audioState === "idle" && autoPlayStep !== currentContentIndex) {
+     autoPlayStep = currentContentIndex;
+--- base03/web/preview.html	2026-12-09 04:30:50.938589311 +0000
++++ finaltree4/web/preview.html	2026-12-09 04:30:50.946589427 +0000
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261208-narration-pilot-05">
++<link rel="stylesheet" href="style.css?v=20261208-card-presentation-01">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -58,8 +58,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261208-narration-pilot-05"></script>
+-<script src="host.js?v=20261208-narration-pilot-05"></script>
+-<script src="register-sw.js?v=20261208-narration-pilot-05"></script>
++<script src="version.js?v=20261208-card-presentation-01"></script>
++<script src="host.js?v=20261208-card-presentation-01"></script>
++<script src="register-sw.js?v=20261208-card-presentation-01"></script>
+ </body>
+ </html>
+--- base03/web/style.css	2026-12-09 04:30:50.938589311 +0000
++++ finaltree4/web/style.css	2026-12-09 04:30:50.946589427 +0000
+@@ -5,7 +5,7 @@
+ 
+ @font-face {
+   font-family: 'CantoFont';
+-  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-narration-pilot-05') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261208-card-presentation-01') format('truetype');
+   font-weight: normal; font-style: normal; font-display: block;
+ }
+ 
+@@ -21,7 +21,7 @@
+   --shadow: 0 10px 30px rgba(24, 39, 75, .08);
+   --seg1: #b06a00; --seg2: #1f7a44; --seg3: #1f5fd0; --seg4: #8a3bbf;
+   --cue: currentColor;
+-  --target-size: 5.5rem;
++  --target-size: clamp(3rem, 7vw, 6.8rem);
+   --radius: 18px;
+ }
+ [data-theme="dark"] {
+@@ -105,10 +105,10 @@
+   box-shadow: var(--shadow); padding: 1.75rem 1.5rem; text-align: center;
+   display: flex; flex-direction: column; align-items: center; gap: .6rem;
+ }
+-/* English above Cantonese; audio then navigation below. */
+-.card .english { order: 1; }
+-.card .target { order: 2; }
+-.card .jyutping { order: 3; }
++/* Chinese first, then Jyutping, then the English meaning. */
++.card .target { order: 1; }
++.card .jyutping { order: 2; }
++.card .english { order: 3; }
+ .card .audio { order: 4; }
+ .card .nav { order: 5; }
+ .card .practice { order: 6; }
+@@ -118,9 +118,9 @@
+ .card.invalid h2 { color: #c22; }
+ 
+ /* ---- GL-PED-1A progressive teaching sequence ---- */
+-.teacher { font-size: 1.05rem; color: var(--muted); max-width: 44rem; line-height: 1.45; }
++.teacher { font-size: .74rem; color: var(--muted); max-width: 52rem; line-height: 1.5; text-transform: uppercase; letter-spacing: .09em; font-weight: 800; }
+ .teacher-note { font-size: .92rem; color: var(--muted); max-width: 44rem; line-height: 1.45; }
+-.prompt-en { font-size: 1.35rem; color: var(--text); font-weight: 600; max-width: 44rem; }
++.prompt-en { font-size: clamp(1.35rem, 2.4vw, 2rem); color: var(--text); font-weight: 700; max-width: 52rem; line-height: 1.35; }
+ .card.progressive { gap: .8rem; }
+ .target.small { font-size: clamp(2rem, 5vw, 3.2rem); }
+ .prompt-target { margin: .35rem 0 .55rem; }
+@@ -135,7 +135,9 @@
+ .word-gloss { font-size: 1.15rem; color: var(--text); }
+ .word-pos { font-size: .8rem; color: var(--muted); text-transform: lowercase; }
+ .word-audio { margin-top: .35rem; }
+-.grammar-note { font-size: 1.05rem; line-height: 1.55; max-width: 46rem; text-align: left; }
++.grammar-note { font-size: clamp(1.15rem, 1.8vw, 1.55rem); line-height: 1.75; max-width: 60rem; text-align: center; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: clamp(.9rem, 1.8vw, 1.5rem) clamp(1rem, 2.4vw, 2rem); margin: .25rem auto; }
++.grammar-note .zh { font-size: 1.35em; font-weight: 600; line-height: 1.45; color: var(--text); }
++.grammar-note .op { color: var(--accent); font-weight: 800; padding: 0 .2em; }
+ .quiz-outcome { font-size: 1rem; color: var(--accent); font-weight: 600; }
+ .answer { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+ 
+@@ -156,8 +158,8 @@
+ .seg[data-seg-id='3'] { border-bottom-style: dotted; }
+ .seg[data-seg-id='4'] { border-bottom-style: double; }
+ 
+-.jyutping { font-size: 1.25rem; color: var(--muted); font-style: italic; }
+-.english { font-size: 1.7rem; color: var(--text); font-weight: 500; }
++.jyutping { font-size: clamp(1.15rem, 1.7vw, 1.65rem); color: var(--muted); font-style: italic; background: var(--surface-2); border-radius: 999px; padding: .12rem .7rem; }
++.english { font-size: clamp(1.25rem, 2.1vw, 1.85rem); color: var(--muted); font-weight: 500; max-width: 54rem; line-height: 1.5; }
+ 
+ /* display modes */
+ .mode-ordinary .target,
+@@ -254,8 +256,10 @@
+   .target { font-size: clamp(2.6rem, 12vw, 4.2rem); }
+   .mode-annotated .target,
+   .mode-natural .target { font-size: min(calc(var(--target-size) * 2.6), 30vw); }
+-  .english { font-size: 1.4rem; }
+-  .jyutping { font-size: 1.05rem; }
++  .english { font-size: clamp(1.15rem, 4.2vw, 1.5rem); }
++  .jyutping { font-size: clamp(1rem, 3.8vw, 1.3rem); }
++  .grammar-note { text-align: left; padding: .85rem 1rem; }
++  .grammar-note .zh { font-size: 1.25em; }
+   .audio-btn { width: 4.25rem; height: 4.25rem; }
+   .nav .btn { height: 2.9rem; min-width: 3rem; padding: 0 .9rem; }
+   .lesson-page .card .nav { gap: .45rem; }
+@@ -275,7 +279,7 @@
+   .goals-grid { grid-template-columns: 1fr; }
+ }
+ @media (max-width: 30rem) {
+-  .target { font-size: 2.4rem; }
++  .target { font-size: clamp(2.3rem, 13vw, 3.8rem); }
+   .mode-annotated .target,
+   .mode-natural .target { font-size: min(calc(var(--target-size) * 2.6), 26vw); }
+   .lesson-id { max-width: 52vw; }
+@@ -332,7 +336,8 @@
+ .goals-actions{display:flex;gap:.7rem;align-items:center;border-top:1px solid var(--border);padding-top:.8rem}
+ .goals-actions .start{flex:1;background:#182235;color:#fff;border:0;border-radius:8px;padding:.8rem 1rem;font-weight:800;font-size:1rem;cursor:pointer}
+ .lesson-page .stage{padding:0;display:flex;align-items:stretch;justify-content:center;background:#f0f2f6;overflow:auto;min-height:0}
+-.lesson-page .card{max-width:860px;width:100%;margin:0 auto;border-radius:0;border:0;border-left:1px solid var(--border);border-right:1px solid var(--border);box-shadow:none;min-height:calc(100vh - 6.1rem);justify-content:flex-start;padding:1.1rem 1rem 1rem}
++.lesson-page .card{max-width:72rem;width:100%;margin:0 auto;border-radius:0;border:0;border-left:1px solid var(--border);border-right:1px solid var(--border);box-shadow:none;min-height:calc(100vh - 6.1rem);justify-content:flex-start;padding:clamp(1.25rem,2.5vw,2.5rem) clamp(1rem,2.5vw,2.5rem) 1rem}
++.lesson-page .card .card-main{flex:1 1 auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.65rem,1.5vw,1.15rem);min-height:0}
+ .lesson-page .card .nav{margin-top:auto;width:100%;border-top:1px solid var(--border);padding-top:.8rem}
+ .lesson-page .card .nav .btn{background:#fff}
+ .lesson-page .card .nav .btn.reveal{background:#182235;border-color:#182235;color:#fff}
+@@ -342,9 +347,9 @@
+ .lesson-page .audio{flex-wrap:wrap}
+ .lesson-page .audio .replay-audio{width:auto;min-width:3.4rem;height:3.4rem;padding:0 .85rem;border-radius:1.7rem;border:1px solid var(--border);background:var(--surface-2);font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+ .lesson-page .audio .replay-audio:hover{filter:brightness(1.05)}
+-.narration-bar{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.45rem .55rem;margin:0 0 .55rem;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+-.narration-label{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+-.narration-btn{font-size:.82rem;padding:.45rem .75rem;min-height:2.2rem}
++.narration-bar{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.4rem .5rem;margin:0 auto .55rem;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);max-width:100%}
++.narration-label{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-left:.35rem}
++.narration-btn{font-size:clamp(.78rem,.9vw,.9rem);padding:.45rem .9rem;min-height:2.35rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-weight:700;cursor:pointer}
+ .cue-box{margin:.35rem 0 .55rem;display:flex;flex-direction:column;gap:.35rem;align-items:flex-start}
+ .cue-toggle{font-size:.8rem;padding:.4rem .7rem}
+ .cue-content{padding:.5rem .65rem;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:6px;max-width:100%}

@@ -82,6 +82,7 @@ patches/gl-recall-ux-01.patch                recall reveal autoplay, replay, mut
 patches/gl-spoken-narration-01.patch           optional narrate directive, ordered sidecar narration and pilot
 patches/gl-spoken-narration-02.patch           pilot content/player corrections and narration preloading
 patches/gl-spoken-narration-03.patch           full teaching pilot, cue display and answer labels
+patches/gl-card-presentation-01.patch         teaching-slide typography, layout and explanation emphasis
 tools/subset-canto-font.py    reproducible CantoFont repair/subset builder
 tools/canto-font-chars.txt    characters covered by the current CantoFont subset
 tools/validate-content.py     deterministic per-card resource publication gate
