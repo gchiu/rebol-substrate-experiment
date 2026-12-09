@@ -12765,6 +12765,740 @@
       ],
       "used": true,
       "audioMissing": false
+    },
+    {
+      "id": "w:雖然我學咗三年廣東話，但係有時仲係聽唔明。",
+      "traditional": "雖然我學咗三年廣東話，但係有時仲係聽唔明。",
+      "simplified": "雖然我學咗三年廣東話，但係有時仲係聽唔明。",
+      "jyutping": "seoi1 jin4 ngo5 hok6 zo2 saam1 nin4 gwong2 dung1 waa2 daan6 hai6 jau5 si4 zung6 hai6 teng1 m4 ming4",
+      "gloss": "Although I have studied Cantonese for three years, sometimes I still cannot understand.",
+      "pos": "phrase",
+      "audio": "nar-yue-c3",
+      "note": "FSI Lesson 25 reference lesson.",
+      "characters": [
+        {
+          "char": "雖",
+          "simplified": "雖",
+          "jyutping": "seoi1",
+          "gloss": ""
+        },
+        {
+          "char": "然",
+          "simplified": "然",
+          "jyutping": "jin4",
+          "gloss": ""
+        },
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": ""
+        },
+        {
+          "char": "學",
+          "simplified": "學",
+          "jyutping": "hok6",
+          "gloss": ""
+        },
+        {
+          "char": "咗",
+          "simplified": "咗",
+          "jyutping": "zo2",
+          "gloss": ""
+        },
+        {
+          "char": "三",
+          "simplified": "三",
+          "jyutping": "saam1",
+          "gloss": ""
+        },
+        {
+          "char": "年",
+          "simplified": "年",
+          "jyutping": "nin4",
+          "gloss": ""
+        },
+        {
+          "char": "廣",
+          "simplified": "廣",
+          "jyutping": "gwong2",
+          "gloss": ""
+        },
+        {
+          "char": "東",
+          "simplified": "東",
+          "jyutping": "dung1",
+          "gloss": ""
+        },
+        {
+          "char": "話",
+          "simplified": "話",
+          "jyutping": "waa2",
+          "gloss": ""
+        },
+        {
+          "char": "但",
+          "simplified": "但",
+          "jyutping": "daan6",
+          "gloss": ""
+        },
+        {
+          "char": "係",
+          "simplified": "係",
+          "jyutping": "hai6",
+          "gloss": ""
+        },
+        {
+          "char": "有",
+          "simplified": "有",
+          "jyutping": "jau5",
+          "gloss": ""
+        },
+        {
+          "char": "時",
+          "simplified": "時",
+          "jyutping": "si4",
+          "gloss": ""
+        },
+        {
+          "char": "仲",
+          "simplified": "仲",
+          "jyutping": "zung6",
+          "gloss": ""
+        },
+        {
+          "char": "係",
+          "simplified": "係",
+          "jyutping": "hai6",
+          "gloss": ""
+        },
+        {
+          "char": "聽",
+          "simplified": "聽",
+          "jyutping": "teng1",
+          "gloss": ""
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": ""
+        },
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:雖然佢好攰，但係佢仲係返工。",
+      "traditional": "雖然佢好攰，但係佢仲係返工。",
+      "simplified": "雖然佢好攰，但係佢仲係返工。",
+      "jyutping": "seoi1 jin4 keoi5 hou2 gui6 daan6 hai6 keoi5 zung6 hai6 faan1 gung1",
+      "gloss": "Although they are very tired, they still go to work.",
+      "pos": "phrase",
+      "audio": "nar-yue-d2",
+      "note": "FSI Lesson 25 reference lesson.",
+      "characters": [
+        {
+          "char": "雖",
+          "simplified": "雖",
+          "jyutping": "seoi1",
+          "gloss": ""
+        },
+        {
+          "char": "然",
+          "simplified": "然",
+          "jyutping": "jin4",
+          "gloss": ""
+        },
+        {
+          "char": "佢",
+          "simplified": "佢",
+          "jyutping": "keoi5",
+          "gloss": ""
+        },
+        {
+          "char": "好",
+          "simplified": "好",
+          "jyutping": "hou2",
+          "gloss": ""
+        },
+        {
+          "char": "攰",
+          "simplified": "攰",
+          "jyutping": "gui6",
+          "gloss": ""
+        },
+        {
+          "char": "但",
+          "simplified": "但",
+          "jyutping": "daan6",
+          "gloss": ""
+        },
+        {
+          "char": "係",
+          "simplified": "係",
+          "jyutping": "hai6",
+          "gloss": ""
+        },
+        {
+          "char": "佢",
+          "simplified": "佢",
+          "jyutping": "keoi5",
+          "gloss": ""
+        },
+        {
+          "char": "仲",
+          "simplified": "仲",
+          "jyutping": "zung6",
+          "gloss": ""
+        },
+        {
+          "char": "係",
+          "simplified": "係",
+          "jyutping": "hai6",
+          "gloss": ""
+        },
+        {
+          "char": "返",
+          "simplified": "返",
+          "jyutping": "faan1",
+          "gloss": ""
+        },
+        {
+          "char": "工",
+          "simplified": "工",
+          "jyutping": "gung1",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:雖然我好忙，但係我每日都練習廣東話。",
+      "traditional": "雖然我好忙，但係我每日都練習廣東話。",
+      "simplified": "雖然我好忙，但係我每日都練習廣東話。",
+      "jyutping": "seoi1 jin4 ngo5 hou2 mong4 daan6 hai6 ngo5 mui5 jat6 dou1 lin6 zaap6 gwong2 dung1 waa2",
+      "gloss": "Although I am very busy, I practise Cantonese every day.",
+      "pos": "phrase",
+      "audio": "雖然我好忙，但係我每日都練習廣東話。",
+      "note": "FSI Lesson 25 reference lesson.",
+      "characters": [
+        {
+          "char": "雖",
+          "simplified": "雖",
+          "jyutping": "seoi1",
+          "gloss": ""
+        },
+        {
+          "char": "然",
+          "simplified": "然",
+          "jyutping": "jin4",
+          "gloss": ""
+        },
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": ""
+        },
+        {
+          "char": "好",
+          "simplified": "好",
+          "jyutping": "hou2",
+          "gloss": ""
+        },
+        {
+          "char": "忙",
+          "simplified": "忙",
+          "jyutping": "mong4",
+          "gloss": ""
+        },
+        {
+          "char": "但",
+          "simplified": "但",
+          "jyutping": "daan6",
+          "gloss": ""
+        },
+        {
+          "char": "係",
+          "simplified": "係",
+          "jyutping": "hai6",
+          "gloss": ""
+        },
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": ""
+        },
+        {
+          "char": "每",
+          "simplified": "每",
+          "jyutping": "mui5",
+          "gloss": ""
+        },
+        {
+          "char": "日",
+          "simplified": "日",
+          "jyutping": "jat6",
+          "gloss": ""
+        },
+        {
+          "char": "都",
+          "simplified": "都",
+          "jyutping": "dou1",
+          "gloss": ""
+        },
+        {
+          "char": "練",
+          "simplified": "練",
+          "jyutping": "lin6",
+          "gloss": ""
+        },
+        {
+          "char": "習",
+          "simplified": "習",
+          "jyutping": "zaap6",
+          "gloss": ""
+        },
+        {
+          "char": "廣",
+          "simplified": "廣",
+          "jyutping": "gwong2",
+          "gloss": ""
+        },
+        {
+          "char": "東",
+          "simplified": "東",
+          "jyutping": "dung1",
+          "gloss": ""
+        },
+        {
+          "char": "話",
+          "simplified": "話",
+          "jyutping": "waa2",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:雖然今日落雨，但係我哋仲係想出去。",
+      "traditional": "雖然今日落雨，但係我哋仲係想出去。",
+      "simplified": "雖然今日落雨，但係我哋仲係想出去。",
+      "jyutping": "seoi1 jin4 gam1 jat6 lok6 jyu5 daan6 hai6 ngo5 dei6 zung6 hai6 soeng2 ceot1 heoi3",
+      "gloss": "Although it is raining today, we still want to go out.",
+      "pos": "phrase",
+      "audio": "雖然今日落雨，但係我哋仲係想出去。",
+      "note": "FSI Lesson 25 reference lesson.",
+      "characters": [
+        {
+          "char": "雖",
+          "simplified": "雖",
+          "jyutping": "seoi1",
+          "gloss": ""
+        },
+        {
+          "char": "然",
+          "simplified": "然",
+          "jyutping": "jin4",
+          "gloss": ""
+        },
+        {
+          "char": "今",
+          "simplified": "今",
+          "jyutping": "gam1",
+          "gloss": ""
+        },
+        {
+          "char": "日",
+          "simplified": "日",
+          "jyutping": "jat6",
+          "gloss": ""
+        },
+        {
+          "char": "落",
+          "simplified": "落",
+          "jyutping": "lok6",
+          "gloss": ""
+        },
+        {
+          "char": "雨",
+          "simplified": "雨",
+          "jyutping": "jyu5",
+          "gloss": ""
+        },
+        {
+          "char": "但",
+          "simplified": "但",
+          "jyutping": "daan6",
+          "gloss": ""
+        },
+        {
+          "char": "係",
+          "simplified": "係",
+          "jyutping": "hai6",
+          "gloss": ""
+        },
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": ""
+        },
+        {
+          "char": "哋",
+          "simplified": "哋",
+          "jyutping": "dei6",
+          "gloss": ""
+        },
+        {
+          "char": "仲",
+          "simplified": "仲",
+          "jyutping": "zung6",
+          "gloss": ""
+        },
+        {
+          "char": "係",
+          "simplified": "係",
+          "jyutping": "hai6",
+          "gloss": ""
+        },
+        {
+          "char": "想",
+          "simplified": "想",
+          "jyutping": "soeng2",
+          "gloss": ""
+        },
+        {
+          "char": "出",
+          "simplified": "出",
+          "jyutping": "ceot1",
+          "gloss": ""
+        },
+        {
+          "char": "去",
+          "simplified": "去",
+          "jyutping": "heoi3",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+      "traditional": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+      "simplified": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+      "jyutping": "seoi1 jin4 ngo5 hok6 zo2 loeng5 nin4 gwong2 dung1 waa2 daan6 hai6 jau5 si4 zung6 hai6 teng1 m4 ming4",
+      "gloss": "Although I have studied Cantonese for two years, sometimes I still cannot understand.",
+      "pos": "phrase",
+      "audio": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+      "note": "FSI Lesson 25 reference lesson.",
+      "characters": [
+        {
+          "char": "雖",
+          "simplified": "雖",
+          "jyutping": "seoi1",
+          "gloss": ""
+        },
+        {
+          "char": "然",
+          "simplified": "然",
+          "jyutping": "jin4",
+          "gloss": ""
+        },
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": ""
+        },
+        {
+          "char": "學",
+          "simplified": "學",
+          "jyutping": "hok6",
+          "gloss": ""
+        },
+        {
+          "char": "咗",
+          "simplified": "咗",
+          "jyutping": "zo2",
+          "gloss": ""
+        },
+        {
+          "char": "兩",
+          "simplified": "兩",
+          "jyutping": "loeng5",
+          "gloss": ""
+        },
+        {
+          "char": "年",
+          "simplified": "年",
+          "jyutping": "nin4",
+          "gloss": ""
+        },
+        {
+          "char": "廣",
+          "simplified": "廣",
+          "jyutping": "gwong2",
+          "gloss": ""
+        },
+        {
+          "char": "東",
+          "simplified": "東",
+          "jyutping": "dung1",
+          "gloss": ""
+        },
+        {
+          "char": "話",
+          "simplified": "話",
+          "jyutping": "waa2",
+          "gloss": ""
+        },
+        {
+          "char": "但",
+          "simplified": "但",
+          "jyutping": "daan6",
+          "gloss": ""
+        },
+        {
+          "char": "係",
+          "simplified": "係",
+          "jyutping": "hai6",
+          "gloss": ""
+        },
+        {
+          "char": "有",
+          "simplified": "有",
+          "jyutping": "jau5",
+          "gloss": ""
+        },
+        {
+          "char": "時",
+          "simplified": "時",
+          "jyutping": "si4",
+          "gloss": ""
+        },
+        {
+          "char": "仲",
+          "simplified": "仲",
+          "jyutping": "zung6",
+          "gloss": ""
+        },
+        {
+          "char": "係",
+          "simplified": "係",
+          "jyutping": "hai6",
+          "gloss": ""
+        },
+        {
+          "char": "聽",
+          "simplified": "聽",
+          "jyutping": "teng1",
+          "gloss": ""
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": ""
+        },
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:雖然佢唔舒服，但係佢仲係返工。",
+      "traditional": "雖然佢唔舒服，但係佢仲係返工。",
+      "simplified": "雖然佢唔舒服，但係佢仲係返工。",
+      "jyutping": "seoi1 jin4 keoi5 m4 syu1 fuk6 daan6 hai6 keoi5 zung6 hai6 faan1 gung1",
+      "gloss": "Although they are unwell, they still go to work.",
+      "pos": "phrase",
+      "audio": "雖然佢唔舒服，但係佢仲係返工。",
+      "note": "FSI Lesson 25 reference lesson.",
+      "characters": [
+        {
+          "char": "雖",
+          "simplified": "雖",
+          "jyutping": "seoi1",
+          "gloss": ""
+        },
+        {
+          "char": "然",
+          "simplified": "然",
+          "jyutping": "jin4",
+          "gloss": ""
+        },
+        {
+          "char": "佢",
+          "simplified": "佢",
+          "jyutping": "keoi5",
+          "gloss": ""
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": ""
+        },
+        {
+          "char": "舒",
+          "simplified": "舒",
+          "jyutping": "syu1",
+          "gloss": ""
+        },
+        {
+          "char": "服",
+          "simplified": "服",
+          "jyutping": "fuk6",
+          "gloss": ""
+        },
+        {
+          "char": "但",
+          "simplified": "但",
+          "jyutping": "daan6",
+          "gloss": ""
+        },
+        {
+          "char": "係",
+          "simplified": "係",
+          "jyutping": "hai6",
+          "gloss": ""
+        },
+        {
+          "char": "佢",
+          "simplified": "佢",
+          "jyutping": "keoi5",
+          "gloss": ""
+        },
+        {
+          "char": "仲",
+          "simplified": "仲",
+          "jyutping": "zung6",
+          "gloss": ""
+        },
+        {
+          "char": "係",
+          "simplified": "係",
+          "jyutping": "hai6",
+          "gloss": ""
+        },
+        {
+          "char": "返",
+          "simplified": "返",
+          "jyutping": "faan1",
+          "gloss": ""
+        },
+        {
+          "char": "工",
+          "simplified": "工",
+          "jyutping": "gung1",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:你咁忙，仲有冇練習廣東話呀？",
+      "traditional": "你咁忙，仲有冇練習廣東話呀？",
+      "simplified": "你咁忙，仲有冇練習廣東話呀？",
+      "jyutping": "nei5 gam3 mong4 zung6 jau5 mou5 lin6 zaap6 gwong2 dung1 waa2 aa3",
+      "gloss": "You're so busy — do you still practise Cantonese?",
+      "pos": "phrase",
+      "audio": "nar-yue-q1",
+      "note": "FSI Lesson 25 reference lesson.",
+      "characters": [
+        {
+          "char": "你",
+          "simplified": "你",
+          "jyutping": "nei5",
+          "gloss": ""
+        },
+        {
+          "char": "咁",
+          "simplified": "咁",
+          "jyutping": "gam3",
+          "gloss": ""
+        },
+        {
+          "char": "忙",
+          "simplified": "忙",
+          "jyutping": "mong4",
+          "gloss": ""
+        },
+        {
+          "char": "仲",
+          "simplified": "仲",
+          "jyutping": "zung6",
+          "gloss": ""
+        },
+        {
+          "char": "有",
+          "simplified": "有",
+          "jyutping": "jau5",
+          "gloss": ""
+        },
+        {
+          "char": "冇",
+          "simplified": "冇",
+          "jyutping": "mou5",
+          "gloss": ""
+        },
+        {
+          "char": "練",
+          "simplified": "練",
+          "jyutping": "lin6",
+          "gloss": ""
+        },
+        {
+          "char": "習",
+          "simplified": "習",
+          "jyutping": "zaap6",
+          "gloss": ""
+        },
+        {
+          "char": "廣",
+          "simplified": "廣",
+          "jyutping": "gwong2",
+          "gloss": ""
+        },
+        {
+          "char": "東",
+          "simplified": "東",
+          "jyutping": "dung1",
+          "gloss": ""
+        },
+        {
+          "char": "話",
+          "simplified": "話",
+          "jyutping": "waa2",
+          "gloss": ""
+        },
+        {
+          "char": "呀",
+          "simplified": "呀",
+          "jyutping": "aa3",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
     }
   ],
   "lessons": {

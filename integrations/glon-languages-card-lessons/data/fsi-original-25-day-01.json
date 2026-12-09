@@ -1,0 +1,749 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-25-day-01",
+  "bundleHash": "871dda1b",
+  "goals": {
+    "conversational": [
+      "Contrast two clauses with 雖然…但係….",
+      "Use 仲係 and 有時 naturally.",
+      "Respond, substitute, transform and role-play in conversation."
+    ],
+    "grammar": [
+      "Use 雖然…但係… to contrast a circumstance and a fact.",
+      "Place 仲係 before the verb.",
+      "Place 有時 before the predicate."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "A reference lesson for intermediate learners. You already know everyday vocabulary. Today you learn the contrast pattern and practise it in longer spoken turns.",
+          "audio": "nar-en-1083385026"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The pattern has two parts. Listen to the two conjunctions.",
+          "audio": "nar-en-bf0e196ca4"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然。",
+          "audio": "nar-yue-961d407a5a"
+        },
+        {
+          "lang": "yue",
+          "text": "但係。",
+          "audio": "nar-yue-892098cf27"
+        },
+        {
+          "lang": "en",
+          "text": "The first clause gives a circumstance. The second gives the contrasting fact.",
+          "audio": "nar-en-78672a95a1"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the complete sentence.",
+          "audio": "nar-en-8c9db7a986"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然我好忙，但係我每日都練習廣東話。",
+          "audio": "雖然我好忙，但係我每日都練習廣東話。"
+        },
+        {
+          "lang": "en",
+          "text": "Although I am very busy, I practise Cantonese every day.",
+          "audio": "nar-en-03687b4209"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Build it backward from the end.",
+          "audio": "nar-en-a147336316"
+        },
+        {
+          "lang": "yue",
+          "text": "練習廣東話。",
+          "audio": "nar-yue-c05323b1dd"
+        },
+        {
+          "lang": "yue",
+          "text": "每日都練習廣東話。",
+          "audio": "nar-yue-0db25cbd73"
+        },
+        {
+          "lang": "yue",
+          "text": "我每日都練習廣東話。",
+          "audio": "我每日都練習廣東話。"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然我好忙，但係我每日都練習廣東話。",
+          "audio": "雖然我好忙，但係我每日都練習廣東話。"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the sentence. Then reveal the text.",
+          "audio": "nar-en-962d6cf2ac"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the sentence in Cantonese.",
+          "audio": "nar-en-2f316e8579"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The word for still is",
+          "audio": "nar-en-7326f3c6d9"
+        },
+        {
+          "lang": "yue",
+          "text": "仲係。",
+          "audio": "nar-yue-02f258b79e"
+        },
+        {
+          "lang": "en",
+          "text": "Put it before the verb.",
+          "audio": "nar-en-242c495b90"
+        },
+        {
+          "lang": "yue",
+          "text": "仲係想出去。",
+          "audio": "nar-yue-b805497513"
+        },
+        {
+          "lang": "yue",
+          "text": "仲係返工。",
+          "audio": "nar-yue-f5e2459fee"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the complete sentence.",
+          "audio": "nar-en-8c9db7a986"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然今日落雨，但係我哋仲係想出去。",
+          "audio": "雖然今日落雨，但係我哋仲係想出去。"
+        },
+        {
+          "lang": "en",
+          "text": "Although it is raining today, we still want to go out.",
+          "audio": "nar-en-b49f87a1ca"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Build it backward from the end.",
+          "audio": "nar-en-a147336316"
+        },
+        {
+          "lang": "yue",
+          "text": "想出去。",
+          "audio": "nar-yue-b5fb500c2f"
+        },
+        {
+          "lang": "yue",
+          "text": "仲係想出去。",
+          "audio": "nar-yue-b805497513"
+        },
+        {
+          "lang": "yue",
+          "text": "我哋仲係想出去。",
+          "audio": "我哋仲係想出去。"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然今日落雨，但係我哋仲係想出去。",
+          "audio": "雖然今日落雨，但係我哋仲係想出去。"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the sentence. Then reveal the text.",
+          "audio": "nar-en-962d6cf2ac"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the sentence in Cantonese.",
+          "audio": "nar-en-2f316e8579"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The word for sometimes is",
+          "audio": "nar-en-0552c4208e"
+        },
+        {
+          "lang": "yue",
+          "text": "有時。",
+          "audio": "nar-yue-8f5f03c510"
+        },
+        {
+          "lang": "en",
+          "text": "Sometimes I still cannot understand.",
+          "audio": "nar-en-141e761058"
+        },
+        {
+          "lang": "yue",
+          "text": "有時仲係聽唔明。",
+          "audio": "有時仲係聽唔明。"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the complete sentence.",
+          "audio": "nar-en-8c9db7a986"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+          "audio": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。"
+        },
+        {
+          "lang": "en",
+          "text": "Although I have studied Cantonese for two years, sometimes I still cannot understand.",
+          "audio": "nar-en-ce114022e2"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Build it backward from the end.",
+          "audio": "nar-en-a147336316"
+        },
+        {
+          "lang": "yue",
+          "text": "聽唔明。",
+          "audio": "nar-yue-efcf7fa2d9"
+        },
+        {
+          "lang": "yue",
+          "text": "仲係聽唔明。",
+          "audio": "nar-yue-d715b480e8"
+        },
+        {
+          "lang": "yue",
+          "text": "有時仲係聽唔明。",
+          "audio": "有時仲係聽唔明。"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+          "audio": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the sentence. Then reveal the text.",
+          "audio": "nar-en-962d6cf2ac"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the sentence in Cantonese.",
+          "audio": "nar-en-2f316e8579"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the complete sentence.",
+          "audio": "nar-en-8c9db7a986"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然佢唔舒服，但係佢仲係返工。",
+          "audio": "雖然佢唔舒服，但係佢仲係返工。"
+        },
+        {
+          "lang": "en",
+          "text": "Although they are unwell, they still go to work.",
+          "audio": "nar-en-3635dd0d41"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Build it backward from the end.",
+          "audio": "nar-en-a147336316"
+        },
+        {
+          "lang": "yue",
+          "text": "返工。",
+          "audio": "nar-yue-f220d34194"
+        },
+        {
+          "lang": "yue",
+          "text": "仲係返工。",
+          "audio": "nar-yue-f5e2459fee"
+        },
+        {
+          "lang": "yue",
+          "text": "佢仲係返工。",
+          "audio": "佢仲係返工。"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然佢唔舒服，但係佢仲係返工。",
+          "audio": "雖然佢唔舒服，但係佢仲係返工。"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the sentence. Then reveal the text.",
+          "audio": "nar-en-962d6cf2ac"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the sentence in Cantonese.",
+          "audio": "nar-en-2f316e8579"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Contrast the clause order. The first clause gives the circumstance. The second gives the contrasting fact. The word for still goes before the verb. The word for sometimes goes before the predicate. Keep both subjects when they differ.",
+          "audio": "nar-en-c7d4a8ded4"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "你咁忙，仲有冇練習廣東話呀？",
+          "audio": "nar-yue-q1"
+        },
+        {
+          "lang": "en",
+          "text": "Answer in Cantonese.",
+          "audio": "nar-en-76782ef815"
+        }
+      ],
+      "answerKind": "model",
+      "cue": {
+        "text": "你咁忙，仲有冇練習廣東話呀？",
+        "jyutping": "nei5 gam3 mong4, zung6 jau5 mou5 lin6 zaap6 gwong2 dung1 waa2 aa3.",
+        "english": "You're so busy — do you still practise Cantonese?"
+      }
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "今日落雨，你哋仲想出去呀？",
+          "audio": "nar-yue-q2"
+        },
+        {
+          "lang": "en",
+          "text": "Answer in Cantonese.",
+          "audio": "nar-en-76782ef815"
+        }
+      ],
+      "answerKind": "model",
+      "cue": {
+        "text": "今日落雨，你哋仲想出去呀？",
+        "jyutping": "gam1 jat6 lok6 jyu5, nei5 dei6 zung6 soeng2 ceot1 heoi3 aa3.",
+        "english": "It's raining today — do you still want to go out?"
+      }
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "你學咗兩年廣東話，係唔係全部都聽得明呀？",
+          "audio": "nar-yue-q3"
+        },
+        {
+          "lang": "en",
+          "text": "Answer in Cantonese.",
+          "audio": "nar-en-76782ef815"
+        }
+      ],
+      "answerKind": "model",
+      "cue": {
+        "text": "你學咗兩年廣東話，係唔係全部都聽得明呀？",
+        "jyutping": "nei5 hok6 zo2 loeng5 nin4 gwong2 dung1 waa2, hai6 m4 hai6 cyun4 bou6 dou1 teng1 dak1 ming4 aa3.",
+        "english": "You've studied Cantonese for two years — can you understand everything?"
+      }
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "佢唔舒服，仲返工呀？",
+          "audio": "nar-yue-q4"
+        },
+        {
+          "lang": "en",
+          "text": "Answer in Cantonese.",
+          "audio": "nar-en-76782ef815"
+        }
+      ],
+      "answerKind": "model",
+      "cue": {
+        "text": "佢唔舒服，仲返工呀？",
+        "jyutping": "keoi5 m4 syu1 fuk6, zung6 faan1 gung1 aa3.",
+        "english": "They're unwell — are they still going to work?"
+      }
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+          "audio": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。"
+        },
+        {
+          "lang": "yue",
+          "text": "三年",
+          "audio": "nar-yue-b13f0b14f6"
+        },
+        {
+          "lang": "en",
+          "text": "Now say it with three years.",
+          "audio": "nar-en-5e13cff775"
+        }
+      ],
+      "answerKind": "exact",
+      "cue": {
+        "text": "兩年 → 三年",
+        "jyutping": "loeng5 nin4 → saam1 nin4",
+        "english": "two years → three years"
+      }
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "雖然佢唔舒服，但係佢仲係返工。",
+          "audio": "雖然佢唔舒服，但係佢仲係返工。"
+        },
+        {
+          "lang": "yue",
+          "text": "好攰",
+          "audio": "nar-yue-c5476f2d58"
+        },
+        {
+          "lang": "en",
+          "text": "Now say it with very tired.",
+          "audio": "nar-en-4d49217599"
+        }
+      ],
+      "answerKind": "exact",
+      "cue": {
+        "text": "唔舒服 → 好攰",
+        "jyutping": "m4 syu1 fuk6 → hou2 gui6",
+        "english": "unwell → very tired"
+      }
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "今日落雨。",
+          "audio": "今日落雨。"
+        },
+        {
+          "lang": "yue",
+          "text": "我哋仲係想出去。",
+          "audio": "我哋仲係想出去。"
+        },
+        {
+          "lang": "en",
+          "text": "Combine them with the contrast pattern.",
+          "audio": "nar-en-6ea469c4d7"
+        }
+      ],
+      "answerKind": "exact",
+      "cue": {
+        "text": "今日落雨。 + 我哋仲係想出去。",
+        "jyutping": "gam1 jat6 lok6 jyu5. + ngo5 dei6 zung6 hai6 soeng2 ceot1 heoi3.",
+        "english": "It's raining today. + We still want to go out."
+      }
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "佢唔舒服。",
+          "audio": "佢唔舒服。"
+        },
+        {
+          "lang": "yue",
+          "text": "佢仲係返工。",
+          "audio": "佢仲係返工。"
+        },
+        {
+          "lang": "en",
+          "text": "Combine them with the contrast pattern.",
+          "audio": "nar-en-6ea469c4d7"
+        }
+      ],
+      "answerKind": "exact",
+      "cue": {
+        "text": "佢唔舒服。 + 佢仲係返工。",
+        "jyutping": "keoi5 m4 syu1 fuk6. + keoi5 zung6 hai6 faan1 gung1.",
+        "english": "They are unwell. + They still go to work."
+      }
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "我好忙。",
+          "audio": "我好忙。"
+        },
+        {
+          "lang": "yue",
+          "text": "我每日都練習廣東話。",
+          "audio": "我每日都練習廣東話。"
+        },
+        {
+          "lang": "en",
+          "text": "Combine them with the contrast pattern.",
+          "audio": "nar-en-6ea469c4d7"
+        }
+      ],
+      "answerKind": "exact",
+      "cue": {
+        "text": "我好忙。 + 我每日都練習廣東話。",
+        "jyutping": "ngo5 hou2 mong4. + ngo5 mui5 jat6 dou1 lin6 zaap6 gwong2 dung1 waa2.",
+        "english": "I am very busy. + I practise Cantonese every day."
+      }
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "你咁忙，仲有冇練習廣東話呀？",
+          "audio": "nar-yue-q1"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然我好忙，但係我每日都練習廣東話。",
+          "audio": "雖然我好忙，但係我每日都練習廣東話。"
+        },
+        {
+          "lang": "en",
+          "text": "Role-play both sides. Ask whether the other person still practises despite being busy, then answer. Swap the detail.",
+          "audio": "nar-en-00e90205e7"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask the question.",
+          "audio": "nar-en-614bc3608b"
+        }
+      ],
+      "answerKind": "exact",
+      "cue": {
+        "text": "你咁忙，仲有冇練習廣東話呀？",
+        "jyutping": "nei5 gam3 mong4, zung6 jau5 mou5 lin6 zaap6 gwong2 dung1 waa2 aa3.",
+        "english": "You're so busy — do you still practise Cantonese?"
+      }
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer as B.",
+          "audio": "nar-en-ed3aaac634"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Think of one real situation in your week. Say one sentence with the contrast pattern, then add still or sometimes if it fits.",
+          "audio": "nar-en-c1c3adcee0"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Although it is raining today, we still want to go out.",
+          "audio": "nar-en-93f6e80e3b"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Although I have studied Cantonese for two years, sometimes I still cannot understand.",
+          "audio": "nar-en-9b2ab26c02"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Although they are unwell, they still go to work.",
+          "audio": "nar-en-ab39d1dc7b"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "佢唔舒服，仲返工呀？",
+          "audio": "nar-yue-q4"
+        },
+        {
+          "lang": "en",
+          "text": "Answer in Cantonese.",
+          "audio": "nar-en-76782ef815"
+        }
+      ],
+      "answerKind": "model",
+      "cue": {
+        "text": "佢唔舒服，仲返工呀？",
+        "jyutping": "keoi5 m4 syu1 fuk6, zung6 faan1 gung1 aa3.",
+        "english": "They're unwell — are they still going to work?"
+      }
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Consolidation. Use the contrast pattern for two clauses. Use the word for still before the verb. Use the word for sometimes for occasional difficulty. Keep the subject in each clause.",
+          "audio": "nar-en-bcc5915d1e"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Describe two real contrasts from your week. Then role-play both sides of one exchange. Do it aloud without reading the Chinese.",
+          "audio": "nar-en-38039adeb2"
+        }
+      ]
+    }
+  ]
+}
