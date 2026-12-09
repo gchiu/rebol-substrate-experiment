@@ -31,7 +31,9 @@ again at the deployed path.
 | Web root | `/var/tmp/glon-card-accounts-stage/web` |
 | Private/IO root | `/var/tmp/glon-card-accounts-stage/private-card-accounts` |
 
-The application file was not rebuilt or modified.
+The application file was not rebuilt or modified. It is the already-deployed
+SRS6 application preserved byte-for-byte; the repository label for that SRS6
+application is `a3d44c9` and the served build is `20261208-srs6`.
 
 ## Running service
 
