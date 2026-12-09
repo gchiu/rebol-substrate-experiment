@@ -1,0 +1,329 @@
+--- a/web/host.js
++++ b/web/host.js
+@@ -584,6 +584,7 @@
+ let narrationQueue = [];
+ let narrationIndex = 0;
+ let narrationPlaying = false;
++let narrationMode = "";
+ let narrationStartedFor = "";
+ let narrationPlayedFor = "";
+ let narrationPaused = false;
+@@ -621,6 +622,20 @@
+   return slide && Array.isArray(slide.narration) ? slide.narration.filter((segment) => segment && segment.audio) : [];
+ }
+ 
++function targetLanguageCode() {
++  return (lessonMeta && lessonMeta.targetLanguage) || "";
++}
++
++function targetLanguageLabel() {
++  return (lessonMeta && lessonMeta.targetLanguageLabel) || "target language";
++}
++
++function targetNarrationSegments(plan) {
++  const lang = targetLanguageCode();
++  if (!lang) return [];
++  return (plan || []).filter((segment) => segment && segment.lang === lang && segment.audio);
++}
++
+ function narrationKey() { return currentLessonId + ":" + currentContentIndex; }
+ 
+ function updateNarrationBar() {
+@@ -629,16 +644,49 @@
+   const plan = currentNarrationPlan();
+   let bar = card.querySelector(".narration-bar");
+   if (!plan.length) { if (bar) bar.remove(); return; }
++  const targetSegments = targetNarrationSegments(plan);
++  const showTarget = targetSegments.length > 0;
++  const showPhrases = targetSegments.length > 1;
++  const label = targetLanguageLabel();
+   if (!bar) {
+     bar = document.createElement("div");
+     bar.className = "narration-bar";
+-    bar.innerHTML = "<span class='narration-label'>Teaching narration</span>" +
+-      "<button type='button' class='btn narration-btn' data-narration-play>▶ Play narration</button>";
++    bar.addEventListener("click", (event) => {
++      const button = event.target.closest("button");
++      if (!button) return;
++      if (button.hasAttribute("data-narration-play")) {
++        playNarrationPlan("all");
++      } else if (button.hasAttribute("data-narration-target")) {
++        playNarrationPlan("target");
++      } else if (button.hasAttribute("data-narration-segment")) {
++        const index = Number(button.getAttribute("data-narration-segment"));
++        const segment = targetNarrationSegments(currentNarrationPlan())[index];
++        if (segment) playNarrationPlan("segment", [segment]);
++      }
++    });
+     const host = card.querySelector(".card-main") || card;
+     host.insertBefore(bar, host.firstChild);
+   }
++  const signature = [narrationKey(), plan.length, targetSegments.length, targetLanguageCode(), label].join("|");
++  if (bar.getAttribute("data-plan-signature") !== signature) {
++    bar.setAttribute("data-plan-signature", signature);
++    bar.innerHTML = "<span class='narration-label'>Teaching narration</span>" +
++      "<button type='button' class='btn narration-btn' data-narration-play aria-label='Replay all narration'>↺ Replay all</button>" +
++      (showTarget
++        ? "<button type='button' class='btn narration-btn narration-target' data-narration-target aria-label='Replay " + escAttr(label) + " only'>↺ Replay " + escHtml(label) + "</button>"
++        : "") +
++      (showPhrases
++        ? "<span class='narration-phrases' role='group' aria-label='Individual " + escAttr(label) + " phrases'>" +
++          targetSegments.map((segment, index) =>
++            "<button type='button' class='btn narration-phrase-btn' data-narration-segment='" + index +
++            "' aria-label='Play " + escAttr(label) + " phrase " + (index + 1) + "'>▶ " + (index + 1) + "</button>"
++          ).join("") + "</span>"
++        : "");
++  }
+   const button = bar.querySelector("[data-narration-play]");
+-  if (button) button.textContent = (narrationPlaying || narrationPlayedFor === narrationKey()) ? "↺ Replay narration" : "▶ Play narration";
++  if (button) button.textContent = "↺ Replay all";
++  const targetButton = bar.querySelector("[data-narration-target]");
++  if (targetButton) targetButton.textContent = "↺ Replay " + label;
+ }
+ 
+ function clearNarrationPreload() {
+@@ -649,9 +697,9 @@
+   narrationPreloadKey = "";
+ }
+ 
+-function preloadNarration(plan) {
++function preloadNarration(plan, key) {
+   if (!plan || !plan.length) return [];
+-  const key = narrationKey();
++  key = key || narrationKey();
+   if (narrationPreloadKey === key && narrationPreloaded.length === Math.min(plan.length, 8)) return narrationPreloaded;
+   clearNarrationPreload();
+   narrationPreloadKey = key;
+@@ -673,6 +721,7 @@
+   narrationQueue = [];
+   narrationIndex = 0;
+   narrationPlaying = false;
++  narrationMode = "";
+   narrationPaused = false;
+   if (narrationAudio) {
+     try { narrationAudio.pause(); } catch (e) {}
+@@ -684,8 +733,9 @@
+   updateNarrationBar();
+ }
+ 
+-function playNarrationPlan(restart) {
+-  const plan = currentNarrationPlan();
++function playNarrationPlan(mode = "all", explicitPlan = null) {
++  const allPlan = currentNarrationPlan();
++  const plan = explicitPlan || (mode === "target" ? targetNarrationSegments(allPlan) : allPlan.slice());
+   if (!plan.length) return;
+   if (audioMuted) {
+     setStatus("Audio is muted — enable sound in Settings to listen");
+@@ -699,15 +749,18 @@
+   narrationQueue = plan.slice();
+   narrationIndex = 0;
+   narrationPlaying = true;
++  narrationMode = mode;
+   narrationStartedFor = narrationKey();
+   const token = ++narrationToken;
+-  const preloaded = preloadNarration(plan);
++  const planKey = narrationKey() + ":" + mode + ":" + plan.map((segment) => segment.audio || "").join(",");
++  const preloaded = preloadNarration(plan, planKey);
+   const step = () => {
+     if (token !== narrationToken) return;
+     if (narrationIndex >= narrationQueue.length) {
+       narrationPlaying = false;
++      narrationMode = "";
+       updateNarrationBar();
+-      setStatus("Narration finished");
++      setStatus(mode === "target" ? "Target-language replay finished" : "Narration finished");
+       return;
+     }
+     const index = narrationIndex++;
+@@ -1278,7 +1331,7 @@
+   preloadNarration(plan);
+   if (narrationStartedFor === narrationKey()) return;
+   narrationStartedFor = narrationKey();
+-  playNarrationPlan(true);
++  playNarrationPlan("all");
+ }
+ 
+ function postRender() {
+@@ -1847,7 +1900,7 @@
+     return;
+   }
+   const narration = ev.target.closest("[data-narration-play]");
+-  if (narration) { playNarrationPlan(true); return; }
++  if (narration) { playNarrationPlan("all"); return; }
+   const replay = ev.target.closest("[data-audio-replay]");
+   if (replay) { replayAudio(replay.getAttribute("data-audio-replay")); return; }
+   const t = ev.target.closest("[data-glon-event]");
+--- a/web/student/app.js
++++ b/web/student/app.js
+@@ -124,6 +124,24 @@
+ let DEFAULT_MAIN_UNIT_ID = "";
+ let PREVIEW = null;
+ 
++// The course carries the target language code explicitly.  The name map is a
++// fallback for older curricula that only carry a human-readable language name;
++// the player itself never assumes Cantonese.
++const LANGUAGE_CODE_BY_NAME = {
++  cantonese: "yue",
++  mandarin: "cmn",
++  chinese: "zh",
++  english: "en",
++};
++function courseTargetLanguage() {
++  if (COURSE && COURSE.targetLanguage) return String(COURSE.targetLanguage);
++  const name = String((COURSE && COURSE.language) || "").trim().toLowerCase();
++  return LANGUAGE_CODE_BY_NAME[name] || "";
++}
++function courseTargetLanguageLabel() {
++  return (COURSE && (COURSE.language || COURSE.targetLanguage)) || "target language";
++}
++
+ async function loadCurriculum() {
+   const res = await fetch(window.glonVer("curriculum.json"));
+   if (!res.ok) throw new Error("curriculum " + res.status);
+@@ -889,6 +907,8 @@
+     }
+     await ensureReviewLexicon();
+     const meta = parseLessonMeta(src, les);
++    meta.targetLanguage = courseTargetLanguage();
++    meta.targetLanguageLabel = courseTargetLanguageLabel();
+     await loadNarrationSidecar(les.id, meta);
+     metaCache[les.id] = meta;
+     const p = progressFor(les.id) || {};
+--- a/web/style.css
++++ b/web/style.css
+@@ -5,7 +5,7 @@
+ 
+ @font-face {
+   font-family: 'CantoFont';
+-  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261210-fsi25-complete-01') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261210-selective-replay-02') format('truetype');
+   font-weight: normal; font-style: normal; font-display: block;
+ }
+ 
+@@ -271,6 +271,10 @@
+   .grammar-note { text-align: left; padding: .85rem 1rem; }
+   .grammar-note .zh { font-size: 1.25em; }
+   .audio-btn { width: 4.25rem; height: 4.25rem; }
++  .narration-bar { gap: .35rem; padding: .35rem .4rem; }
++  .narration-label { font-size: .62rem; padding-left: .2rem; }
++  .narration-btn { font-size: .72rem; padding: .38rem .6rem; min-height: 2.2rem; }
++  .narration-phrase-btn { min-width: 2rem; min-height: 2rem; font-size: .72rem; }
+   .nav .btn { height: 2.9rem; min-width: 3rem; padding: 0 .9rem; }
+   .lesson-page .card .nav { gap: .45rem; }
+   .lesson-page .card .nav .btn { min-width: 0; padding: 0 .5rem; font-size: .78rem; white-space: nowrap; flex: 1 1 0; }
+@@ -367,6 +371,10 @@
+ .narration-bar{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.4rem .5rem;margin:0 auto .55rem;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);max-width:100%}
+ .narration-label{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-left:.35rem}
+ .narration-btn{font-size:clamp(.78rem,.9vw,.9rem);padding:.45rem .9rem;min-height:2.35rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-weight:700;cursor:pointer}
++.narration-target{background:var(--surface-2)}
++.narration-phrases{display:inline-flex;align-items:center;gap:.3rem;flex-wrap:wrap}
++.narration-phrase-btn{min-width:2.2rem;min-height:2.1rem;padding:.25rem .45rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:.78rem;font-weight:800;cursor:pointer}
++.narration-phrase-btn:hover,.narration-target:hover{border-color:var(--accent)}
+ .cue-box{margin:.35rem 0 .55rem;display:flex;flex-direction:column;gap:.35rem;align-items:flex-start}
+ .cue-toggle{font-size:.8rem;padding:.4rem .7rem}
+ .cue-content{padding:.5rem .65rem;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:6px;max-width:100%}
+--- a/web/version.js
++++ b/web/version.js
+@@ -2,7 +2,7 @@
+ // static asset; the service worker cache name and all versioned asset URLs
+ // derive from it, so a bump invalidates every previously cached asset.
+ "use strict";
+-window.__GLON_BUILD__ = "20261210-fsi25-complete-01";
++window.__GLON_BUILD__ = "20261210-selective-replay-02";
+ // Append the build version to a same-origin static asset URL so that the
+ // service worker can cache it immutably and a deploy invalidates it.
+ window.glonVer = function (u) {
+--- a/web/sw.js
++++ b/web/sw.js
+@@ -16,7 +16,7 @@
+ // network, so no private data is stored. The dev basic-auth credential that the
+ // reverse proxy adds is not user data and does not prevent caching.
+ "use strict";
+-const VERSION = "20261210-fsi25-complete-01";
++const VERSION = "20261210-selective-replay-02";
+ const CACHE = "glon-static-" + VERSION;
+ 
+ self.addEventListener("install", () => self.skipWaiting());
+--- a/web/index.html
++++ b/web/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261210-fsi25-complete-01">
++<link rel="stylesheet" href="style.css?v=20261210-selective-replay-02">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -57,8 +57,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261210-fsi25-complete-01"></script>
+-<script src="host.js?v=20261210-fsi25-complete-01"></script>
+-<script src="register-sw.js?v=20261210-fsi25-complete-01"></script>
++<script src="version.js?v=20261210-selective-replay-02"></script>
++<script src="host.js?v=20261210-selective-replay-02"></script>
++<script src="register-sw.js?v=20261210-selective-replay-02"></script>
+ </body>
+ </html>
+--- a/web/preview.html
++++ b/web/preview.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261210-fsi25-complete-01">
++<link rel="stylesheet" href="style.css?v=20261210-selective-replay-02">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -58,8 +58,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261210-fsi25-complete-01"></script>
+-<script src="host.js?v=20261210-fsi25-complete-01"></script>
+-<script src="register-sw.js?v=20261210-fsi25-complete-01"></script>
++<script src="version.js?v=20261210-selective-replay-02"></script>
++<script src="host.js?v=20261210-selective-replay-02"></script>
++<script src="register-sw.js?v=20261210-selective-replay-02"></script>
+ </body>
+ </html>
+--- a/web/student/index.html
++++ b/web/student/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Learn</title>
+-<link rel="stylesheet" href="style.css?v=20261210-fsi25-complete-01">
++<link rel="stylesheet" href="style.css?v=20261210-selective-replay-02">
+ </head>
+ <body>
+ <header class="topbar">
+@@ -74,10 +74,10 @@
+   </div>
+ </div>
+ 
+-<script src="../version.js?v=20261210-fsi25-complete-01"></script>
+-<script src="../register-sw.js?v=20261210-fsi25-complete-01"></script>
++<script src="../version.js?v=20261210-selective-replay-02"></script>
++<script src="../register-sw.js?v=20261210-selective-replay-02"></script>
+ <script src="learner.js"></script>
+ <script src="scheduler.js"></script>
+-<script src="app.js?v=20261210-fsi25-complete-01"></script>
++<script src="app.js?v=20261210-selective-replay-02"></script>
+ </body>
+ </html>
+--- a/web/student/curriculum.json
++++ b/web/student/curriculum.json
+@@ -2,7 +2,8 @@
+   "course": {
+     "id": "cantonese-foundations",
+     "title": "Cantonese Foundations",
+-    "language": "Cantonese"
++    "language": "Cantonese",
++    "targetLanguage": "yue"
+   },
+   "defaultUnitId": "unit-narration-pilot",
+   "defaultMainUnitId": "main-2",
