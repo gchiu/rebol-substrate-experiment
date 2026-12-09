@@ -1,0 +1,411 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-28-day-06",
+  "bundleHash": "4d640191",
+  "goals": {
+    "conversational": [
+      "Open an account and ask the way.",
+      "Answer Say It prompts."
+    ],
+    "grammar": [
+      "Recycle 只要, 一…就, 將, 除咗, 除非 and 不如."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listening. At a bank and then on the street. Listen once, then answer.",
+          "audio": "nar-en-88c2e37f3b"
+        },
+        {
+          "lang": "yue",
+          "text": "唔該，我想開個戶口。",
+          "audio": "nar-yue-a9c17ece36"
+        },
+        {
+          "lang": "yue",
+          "text": "你有冇身份證呀？",
+          "audio": "nar-yue-e36e43fed3"
+        },
+        {
+          "lang": "yue",
+          "text": "有。",
+          "audio": "nar-yue-8a1a804dda"
+        },
+        {
+          "lang": "yue",
+          "text": "請你喺呢度簽個名。",
+          "audio": "nar-yue-0a2b0fb44e"
+        },
+        {
+          "lang": "yue",
+          "text": "呢條路去郵局點行呀？",
+          "audio": "nar-yue-64ee011e69"
+        },
+        {
+          "lang": "yue",
+          "text": "一直行，轉左就係。",
+          "audio": "fsi28c-s-672ff9b2ab"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "What does the customer want to do?",
+          "audio": "nar-en-fe801e9f1c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "What does the clerk ask for?",
+          "audio": "nar-en-39e082f23a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "How does the customer get to the post office?",
+          "audio": "nar-en-be3160e8f4"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say It in Cantonese.",
+          "audio": "nar-en-87f105f861"
+        },
+        {
+          "lang": "yue",
+          "text": "去電報局點行呀？",
+          "audio": "nar-yue-8d78c6ed7a"
+        },
+        {
+          "lang": "yue",
+          "text": "我尋日收到細妹嘅電報。",
+          "audio": "我尋日收到細妹嘅電報。"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Could you please tell me how to get to the telegraph office?",
+          "audio": "nar-en-a8f1cb9833"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I got a telegram from my younger sister yesterday.",
+          "audio": "nar-en-2174f6e400"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Oh no, I've broken the teapot — what'll I do?",
+          "audio": "nar-en-21f6bffa08"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I'll go and get it myself.",
+          "audio": "nar-en-6411b448ba"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I was thinking of going to bed a little later.",
+          "audio": "nar-en-0999c3f1e6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Have you received a letter from your girlfriend recently?",
+          "audio": "nar-en-76364d4b58"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It's already been two weeks — she must have received my letter.",
+          "audio": "nar-en-14ba322d93"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Mr Brown has invited us to dinner, but I don't want to go.",
+          "audio": "nar-en-eac6e10588"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Oh no, I can't find the key!",
+          "audio": "nar-en-26e4419f35"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Please tell Mrs Cheung to call me as soon as she gets in.",
+          "audio": "nar-en-3be10c024a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I have to go to the office as soon as I finish breakfast.",
+          "audio": "nar-en-f723d8e617"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: What kind of alcohol do you like?",
+          "audio": "nar-en-117e255a4e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from beer, I like every kind of alcohol.",
+          "audio": "nar-en-28f304f81a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "去電報局點行呀？",
+          "audio": "nar-yue-8d78c6ed7a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "去電報局點行呀？",
+        "jyutping": "heoi3 din6 bou3 guk2 dim2 haang4 aa3?",
+        "english": "How do I get to the telegraph office?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你打爛咗咩呀？",
+          "audio": "nar-yue-ebdb35a007"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你打爛咗咩呀？",
+        "jyutping": "nei5 daa2 laan6 zo2 me1 aa3?",
+        "english": "What did you break?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你女朋友收到信未呀？",
+          "audio": "nar-yue-b3ad049579"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你女朋友收到信未呀？",
+        "jyutping": "nei5 neoi5 pang4 jau5 sau1 dou2 seon3 mei6 aa3?",
+        "english": "Has your girlfriend received the letter?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

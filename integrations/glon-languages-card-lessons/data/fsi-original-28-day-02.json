@@ -1,0 +1,356 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-28-day-02",
+  "bundleHash": "4db762de",
+  "goals": {
+    "conversational": [
+      "Explain that a chop is locked up.",
+      "Suggest breaking open a drawer."
+    ],
+    "grammar": [
+      "Use 一…就 for as soon as.",
+      "Use 將 + object + verb."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: In that case, do you have a chop?",
+          "audio": "nar-en-9b24ddaba9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: My chop was given to the boss to lock up for me.",
+          "audio": "nar-en-73fa2666dd"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do you have the key?",
+          "audio": "nar-en-45b9a9218c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I don't have the key.",
+          "audio": "nar-en-c7fd8266dd"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Unless we take the drawer and break it open…",
+          "audio": "nar-en-688db922c8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: That is the way it is — thanks a lot.",
+          "audio": "nar-en-aeb8ccfc07"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It would be better to tell your boss to go to the post office and collect it himself.",
+          "audio": "nar-en-c1e9869682"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: All right. As soon as he comes back, I'll tell him to go right away.",
+          "audio": "nar-en-fe7d82e120"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "As soon as, and the object marker.",
+          "audio": "nar-en-f06aee5658"
+        },
+        {
+          "lang": "yue",
+          "text": "一…就。",
+          "audio": "nar-yue-f79f88fc9a"
+        },
+        {
+          "lang": "yue",
+          "text": "將個櫃桶整爛。",
+          "audio": "將個櫃桶整爛。"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Whenever he has free time, he goes to see a film.",
+          "audio": "nar-en-c114c57406"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: As soon as he receives a letter, he replies.",
+          "audio": "nar-en-0e6d283b8e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: As soon as he feels unwell, he goes to see a doctor.",
+          "audio": "nar-en-130ee7d9b0"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Take the drawer and break it open.",
+          "audio": "nar-en-79c92df674"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Put the money away in the drawer.",
+          "audio": "nar-en-4efe28201a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Please clean the kitchen for me right away.",
+          "audio": "nar-en-a8c027da5f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Please go and buy some biscuits and bring them back for me right away.",
+          "audio": "nar-en-7b18f9259f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你個圖章喺邊度呀？",
+          "audio": "nar-yue-d5c400dc9e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你個圖章喺邊度呀？",
+        "jyutping": "nei5 go3 tou4 zoeng1 hai2 bin1 dou6 aa3?",
+        "english": "Where is your chop?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你有冇鎖匙呀？",
+          "audio": "nar-yue-692ef1a606"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你有冇鎖匙呀？",
+        "jyutping": "nei5 jau5 mou5 so2 si4 aa3?",
+        "english": "Do you have the key?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "佢返嚟之後點呀？",
+          "audio": "nar-yue-54fbc644d7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢返嚟之後點呀？",
+        "jyutping": "keoi5 faan1 lai4 zi1 hau6 dim2 aa3?",
+        "english": "What happens when he comes back?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

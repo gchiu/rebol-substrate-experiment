@@ -1,0 +1,358 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-28-day-07",
+  "bundleHash": "a6e38ea7",
+  "goals": {
+    "conversational": [
+      "Retell the registered-letter visit.",
+      "Role-play both sides.",
+      "Give a personal answer."
+    ],
+    "grammar": [
+      "Use 只要, 一…就, 將, 除咗, 除非 and 不如 together."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 1. Listen.",
+          "audio": "nar-en-969885ab4e"
+        },
+        {
+          "lang": "yue",
+          "text": "做咩呀？",
+          "audio": "做咩呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "收掛號信呀。",
+          "audio": "收掛號信呀。"
+        },
+        {
+          "lang": "yue",
+          "text": "要你簽個名喺呢度。",
+          "audio": "要你簽個名喺呢度。"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔識字㗎，又唔知要咩手續，點簽呀？",
+          "audio": "我唔識字㗎，又唔知要咩手續，點簽呀？"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 2. Listen.",
+          "audio": "nar-en-29a6257fa0"
+        },
+        {
+          "lang": "yue",
+          "text": "咁除咗你之外，仲有冇邊個識字㗎？",
+          "audio": "咁除咗你之外，仲有冇邊個識字㗎？"
+        },
+        {
+          "lang": "yue",
+          "text": "咁你有冇圖章呀？",
+          "audio": "咁你有冇圖章呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "我個圖章俾老闆同我收埋咗。",
+          "audio": "我個圖章俾老闆同我收埋咗。"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Basic Conversation, part 3. Listen.",
+          "audio": "nar-en-d6894ad12e"
+        },
+        {
+          "lang": "yue",
+          "text": "你有冇鎖匙㗎？",
+          "audio": "你有冇鎖匙㗎？"
+        },
+        {
+          "lang": "yue",
+          "text": "我冇鎖匙㗎。",
+          "audio": "我冇鎖匙㗎。"
+        },
+        {
+          "lang": "yue",
+          "text": "除非將個櫃桶整爛喇……",
+          "audio": "除非將個櫃桶整爛喇……"
+        },
+        {
+          "lang": "yue",
+          "text": "不如叫老闆自己去郵局攞啦。",
+          "audio": "不如叫老闆自己去郵局攞啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "好喇。佢一返嚟，我就叫佢即刻去喇。",
+          "audio": "好喇。佢一返嚟，我就叫佢即刻去喇。"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Why can the amah not sign?",
+          "audio": "nar-en-0d5d95e932"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "What does the postman suggest at the end?",
+          "audio": "nar-en-8c60933b3c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play the registered-letter visit. Then swap.",
+          "audio": "nar-en-6cc0acf859"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You should make a long-distance call and tell him right away.",
+          "audio": "nar-en-093ee25ec6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Please tell Mrs Cheung to call me as soon as she gets in.",
+          "audio": "nar-en-3be10c024a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔會簽名，因為我唔識字；不如叫老闆自己去攞。",
+          "audio": "nar-yue-c44b05a138"
+        },
+        {
+          "lang": "en",
+          "text": "Say what you would do in the amah’s situation.",
+          "audio": "nar-en-e3be721fba"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "有咩事呀？",
+          "audio": "nar-yue-f1f8b8beeb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "有咩事呀？",
+        "jyutping": "jau5 me1 si6 aa3?",
+        "english": "What is it?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "收咩信呀？",
+          "audio": "nar-yue-2b558cd6b8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "收咩信呀？",
+        "jyutping": "sau1 me1 seon3 aa3?",
+        "english": "What letter is it?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "老闆喺唔喺度呀？",
+          "audio": "nar-yue-47027e16cb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "老闆喺唔喺度呀？",
+        "jyutping": "lou5 baan2 hai2 m4 hai2 dou6 aa3?",
+        "english": "Is the boss here?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "要我做咩呀？",
+          "audio": "nar-yue-80c28e8401"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "要我做咩呀？",
+        "jyutping": "jiu3 ngo5 zou6 me1 aa3?",
+        "english": "What do I have to do?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "咁點算呀？",
+          "audio": "nar-yue-e6a34977c4"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "咁點算呀？",
+        "jyutping": "gam2 dim2 syun3 aa3?",
+        "english": "What should we do then?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "我點同張太講呀？",
+          "audio": "nar-yue-3c6f8dc39f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "我點同張太講呀？",
+        "jyutping": "ngo5 dim2 tung4 zoeng1 taai3 gong2 aa3?",
+        "english": "What should I tell Mrs Cheung?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

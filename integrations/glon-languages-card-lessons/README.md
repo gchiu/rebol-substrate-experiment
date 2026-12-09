@@ -36,7 +36,7 @@ lessons/fsi-original-16/     FSI original Lesson 16 adaptation (Session 1 only)
 lessons/fsi-original-25/     FSI original Lesson 25 complete upper-intermediate chapter (Sessions 1-8)
 lessons/fsi-original-26/     FSI original Lesson 26 complete cook-hiring chapter (Sessions 1-8)
 lessons/fsi-original-27/     FSI original Lesson 27 complete comparing-languages chapter (Sessions 1-7)
-lessons/fsi-original-28/     FSI original Lesson 28 registered-letter chapter (Sessions 1-6)
+lessons/fsi-original-28/     FSI original Lesson 28 complete registered-letter chapter (Sessions 1-7)
 lessons/narration-pilot/    spoken-narration and oral-response pilot
 lessons/card-fsi-week1.glon   archived multi-sentence FSI card lesson
 lessons/card-fsi-week1-b.glon archived data-only second lesson

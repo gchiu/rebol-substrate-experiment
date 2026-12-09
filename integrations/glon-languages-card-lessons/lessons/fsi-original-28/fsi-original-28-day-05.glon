@@ -1,47 +1,38 @@
-lesson-title: "Better plans and messages"
-lesson-objective: "Use 不如……啦 for a better alternative and talk about letters, telegrams and long-distance calls."
+lesson-title: "It would be better to"
+lesson-objective: "Use 不如…啦 to propose a better plan, and 諗住 for what one was thinking of doing."
 cards: reduce [
-  explain "FSI Lesson 28 Note 4 (page 290) with Response Drill 2 and Expansion Drills 13–15, 17 (pages 293–294, 299–302): 不如……啦 proposes a better plan than the one already suggested. The same pages practise 打電報, 寄信, 回信, 長途電話 and 收到……未呀. The telegram and long-distance call are source-era; in contemporary Hong Kong Cantonese one would more often say 傳訊息 and 視像通話."
-  introduce "呢啲太貴，不如買平啲嗰啲啦。" "These are too expensive — it would be better to buy the cheaper ones." "" ""
-  listen "呢啲太貴，不如買平啲嗰啲啦。" "These are too expensive — it would be better to buy the cheaper ones." ""
-  recall "These are too expensive — it would be better to buy the cheaper ones." "呢啲太貴，不如買平啲嗰啲啦。" "These are too expensive — it would be better to buy the cheaper ones." ""
-  introduce "我諗住自己攞㗎喇。" "I was thinking of getting it myself." "" ""
-  listen "我諗住自己攞㗎喇。" "I was thinking of getting it myself." ""
-  recall "I was thinking of getting it myself." "我諗住自己攞㗎喇。" "I was thinking of getting it myself." ""
-  introduce "不如買過個啦。" "It would be better to buy another one." "" ""
-  listen "不如買過個啦。" "It would be better to buy another one." ""
-  recall "It would be better to buy another one." "不如買過個啦。" "It would be better to buy another one." ""
-  introduce "我諗住買件恤衫。" "I was thinking of buying a shirt." "" ""
-  listen "我諗住買件恤衫。" "I was thinking of buying a shirt." ""
-  recall "I was thinking of buying a shirt." "我諗住買件恤衫。" "I was thinking of buying a shirt." ""
-  introduce "不如買兩件啦。" "It would be better to buy two." "" ""
-  listen "不如買兩件啦。" "It would be better to buy two." ""
-  recall "It would be better to buy two." "不如買兩件啦。" "It would be better to buy two." ""
-  introduce "我諗住寫信俾佢。" "I was thinking of writing to him." "" ""
-  listen "我諗住寫信俾佢。" "I was thinking of writing to him." ""
-  recall "I was thinking of writing to him." "我諗住寫信俾佢。" "I was thinking of writing to him." ""
-  introduce "不如打電報啦。" "It would be better to send a telegram." "" ""
-  listen "不如打電報啦。" "It would be better to send a telegram." ""
-  recall "It would be better to send a telegram." "不如打電報啦。" "It would be better to send a telegram." ""
-  explain "The source pairs a stated intention (我諗住……) with a counter-proposal (不如……啦). The counter-proposal is softer than a direct order and is common in everyday planning."
-  introduce "我諗住今晚早啲瞓。" "I was thinking of going to bed earlier tonight." "" ""
-  listen "我諗住今晚早啲瞓。" "I was thinking of going to bed earlier tonight." ""
-  recall "I was thinking of going to bed earlier tonight." "我諗住今晚早啲瞓。" "I was thinking of going to bed earlier tonight." ""
-  introduce "不如而家去瞓啦。" "It would be better to go to bed now." "" ""
-  listen "不如而家去瞓啦。" "It would be better to go to bed now." ""
-  recall "It would be better to go to bed now." "不如而家去瞓啦。" "It would be better to go to bed now." ""
-  introduce "你應該即刻打長途電話話俾佢知。" "You should make a long-distance call and tell him right away." "" ""
-  listen "你應該即刻打長途電話話俾佢知。" "You should make a long-distance call and tell him right away." ""
-  recall "You should make a long-distance call and tell him right away." "你應該即刻打長途電話話俾佢知。" "You should make a long-distance call and tell him right away." ""
-  introduce "我一個禮拜前寄咗封信俾佢，但係佢仲未回我。" "I sent him a letter a week ago, but he still hasn't replied." "" ""
-  listen "我一個禮拜前寄咗封信俾佢，但係佢仲未回我。" "I sent him a letter a week ago, but he still hasn't replied." ""
-  recall "I sent him a letter a week ago, but he still hasn't replied." "我一個禮拜前寄咗封信俾佢，但係佢仲未回我。" "I sent him a letter a week ago, but he still hasn't replied." ""
-  introduce "我兩個禮拜前寄咗封信俾佢，但係佢仲未回我。" "I sent him a letter two weeks ago, but he still hasn't replied." "" ""
-  listen "我兩個禮拜前寄咗封信俾佢，但係佢仲未回我。" "I sent him a letter two weeks ago, but he still hasn't replied." ""
-  recall "I sent him a letter two weeks ago, but he still hasn't replied." "我兩個禮拜前寄咗封信俾佢，但係佢仲未回我。" "I sent him a letter two weeks ago, but he still hasn't replied." ""
-  explain "收到……未呀 asks whether an expected letter or message has arrived yet. The answer can use 仲未收到 still haven't received, or 幾時收到 when did you receive."
-  introduce "你收到李太封信未呀？" "Have you received Mrs Lee's letter yet?" "" ""
-  listen "你收到李太封信未呀？" "Have you received Mrs Lee's letter yet?" ""
-  recall "Have you received Mrs Lee's letter yet?" "你收到李太封信未呀？" "Have you received Mrs Lee's letter yet?" ""
-  explain "Integrated task (Lessons 25–27): a friend proposes an expensive plan. Answer with 不如……啦, then compare the two options with 好似／唔同, and add a 除非 condition. Finally report how long ago you sent your last letter and whether you have had a reply."
+  explain "Note 4: 不如…啦 proposes a better plan. 呢啲太貴，不如買平啲嗰啲啦。 我諗住自己攞㗎喇。"
+  narrate [ "en:It would be better to." "yue:呢啲太貴，不如買平啲嗰啲啦。" "yue:我諗住自己攞㗎喇。" ]
+  recall "Say: These are too expensive — it would be better to buy the cheaper ones." "呢啲太貴，不如買平啲嗰啲啦。" "These are too expensive — it would be better to buy the cheaper ones." "呢啲太貴，不如買平啲嗰啲啦。"
+  narrate [ "en:Say: These are too expensive — it would be better to buy the cheaper ones." "en:Now answer. Take your time." ]
+  recall "Say: I was thinking of getting it myself." "我諗住自己攞㗎喇。" "I was thinking of getting it myself." "我諗住自己攞㗎喇。"
+  narrate [ "en:Say: I was thinking of getting it myself." "en:Now answer. Take your time." ]
+  recall "Say: It would be better to buy another one." "不如買過個啦。" "It would be better to buy another one." "不如買過個啦。"
+  narrate [ "en:Say: It would be better to buy another one." "en:Now answer. Take your time." ]
+  recall "Say: I was thinking of buying a shirt." "我諗住買件恤衫。" "I was thinking of buying a shirt." "我諗住買件恤衫。"
+  narrate [ "en:Say: I was thinking of buying a shirt." "en:Now answer. Take your time." ]
+  recall "Say: It would be better to buy two." "不如買兩件啦。" "It would be better to buy two." "不如買兩件啦。"
+  narrate [ "en:Say: It would be better to buy two." "en:Now answer. Take your time." ]
+  recall "Say: I was thinking of writing to him." "我諗住寫信俾佢。" "I was thinking of writing to him." "我諗住寫信俾佢。"
+  narrate [ "en:Say: I was thinking of writing to him." "en:Now answer. Take your time." ]
+  recall "Say: It would be better to send a telegram." "不如打電報啦。" "It would be better to send a telegram." "不如打電報啦。"
+  narrate [ "en:Say: It would be better to send a telegram." "en:Now answer. Take your time." ]
+  recall "Say: I was thinking of going to bed earlier tonight." "我諗住今晚早啲瞓。" "I was thinking of going to bed earlier tonight." "我諗住今晚早啲瞓。"
+  narrate [ "en:Say: I was thinking of going to bed earlier tonight." "en:Now answer. Take your time." ]
+  recall "Say: It would be better to go to bed now." "不如而家去瞓啦。" "It would be better to go to bed now." "不如而家去瞓啦。"
+  narrate [ "en:Say: It would be better to go to bed now." "en:Now answer. Take your time." ]
+  recall "Say: You should make a long-distance call and tell him right away." "你應該即刻打長途電話話俾佢知。" "You should make a long-distance call and tell him right away." "你應該即刻打長途電話話俾佢知。"
+  narrate [ "en:Say: You should make a long-distance call and tell him right away." "en:Now answer. Take your time." ]
+  recall "Say: I sent him a letter a week ago, but he still hasn't replied." "我一個禮拜前寄咗封信俾佢，但係佢仲未回我。" "I sent him a letter a week ago, but he still hasn't replied." "我一個禮拜前寄咗封信俾佢，但係佢仲未回我。"
+  narrate [ "en:Say: I sent him a letter a week ago, but he still hasn't replied." "en:Now answer. Take your time." ]
+  recall "Say: I sent him a letter two weeks ago, but he still hasn't replied." "我兩個禮拜前寄咗封信俾佢，但係佢仲未回我。" "I sent him a letter two weeks ago, but he still hasn't replied." "我兩個禮拜前寄咗封信俾佢，但係佢仲未回我。"
+  narrate [ "en:Say: I sent him a letter two weeks ago, but he still hasn't replied." "en:Now answer. Take your time." ]
+  recall "Say: Have you received Mrs Lee's letter yet?" "你收到李太封信未呀？" "Have you received Mrs Lee's letter yet?" "你收到李太封信未呀？"
+  narrate [ "en:Say: Have you received Mrs Lee's letter yet?" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "呢啲太貴，不如買平啲嗰啲啦。" "These are too expensive — it would be better to buy the cheaper ones." "呢啲太貴，不如買平啲嗰啲啦。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:呢啲貴唔貴呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "我諗住自己攞㗎喇。" "I was thinking of getting it myself." "我諗住自己攞㗎喇。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:你諗住點呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "你應該即刻打長途電話話俾佢知。" "You should make a long-distance call and tell him right away." "你應該即刻打長途電話話俾佢知。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:我應該點做呀？" "en:Now answer. Take your time." ]
 ]

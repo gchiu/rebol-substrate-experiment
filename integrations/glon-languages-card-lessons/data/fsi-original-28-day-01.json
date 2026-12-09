@@ -1,0 +1,295 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-28-day-01",
+  "bundleHash": "5c4f9acb",
+  "goals": {
+    "conversational": [
+      "Deal with a registered letter.",
+      "Explain a simple condition."
+    ],
+    "grammar": [
+      "Use 只要…就 for as long as… then."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "FSI Lesson 28. A postman brings a registered letter while the amah is alone.",
+          "audio": "nar-en-bcae164221"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: What is it?",
+          "audio": "nar-en-311c3fc191"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: A registered letter to receive.",
+          "audio": "nar-en-04a1177653"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The boss isn't here — what'll we do?",
+          "audio": "nar-en-61c86e559c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You have to sign your name here.",
+          "audio": "nar-en-9a556bdae5"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I can't read or write, and I don't know what procedures are required — how can I sign?",
+          "audio": "nar-en-a4a5bc00b1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Then, aside from you, is there anyone else here who can read and write?",
+          "audio": "nar-en-7df92ba272"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "As long as, then.",
+          "audio": "nar-en-cfe263080b"
+        },
+        {
+          "lang": "yue",
+          "text": "只要有時間，邊度都去得。",
+          "audio": "只要有時間，邊度都去得。"
+        },
+        {
+          "lang": "yue",
+          "text": "只要有錢，咩都買得到。",
+          "audio": "只要有錢，咩都買得到。"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: As long as you have time, you can go anywhere.",
+          "audio": "nar-en-3abc5c19ce"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: As long as you have money, you can buy anything.",
+          "audio": "nar-en-2e77f8d9a2"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: As long as there are enough people, you can carry it no matter how heavy it is.",
+          "audio": "nar-en-35e5585944"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "收咩信呀？",
+          "audio": "nar-yue-2b558cd6b8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "收咩信呀？",
+        "jyutping": "sau1 me1 seon3 aa3?",
+        "english": "What letter is it?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "老闆喺唔喺度呀？",
+          "audio": "nar-yue-47027e16cb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "老闆喺唔喺度呀？",
+        "jyutping": "lou5 baan2 hai2 m4 hai2 dou6 aa3?",
+        "english": "Is the boss here?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "要我做咩呀？",
+          "audio": "nar-yue-80c28e8401"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "要我做咩呀？",
+        "jyutping": "jiu3 ngo5 zou6 me1 aa3?",
+        "english": "What do I have to do?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "只要有錢，可以買咩呀？",
+          "audio": "nar-yue-b9909b7972"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "只要有錢，可以買咩呀？",
+        "jyutping": "zi2 jiu3 jau5 cin2, ho2 ji5 maai5 me1 aa3?",
+        "english": "If you have money, what can you buy?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

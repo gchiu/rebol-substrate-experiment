@@ -1,0 +1,324 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-28-day-04",
+  "bundleHash": "bdb2fd60",
+  "goals": {
+    "conversational": [
+      "State a necessary condition.",
+      "Say what happens otherwise."
+    ],
+    "grammar": [
+      "Use 除非…先.",
+      "Use 唔係 for otherwise."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Only if, unless.",
+          "audio": "nar-en-0dc7976916"
+        },
+        {
+          "lang": "yue",
+          "text": "除非好甜，我先食。",
+          "audio": "除非好甜，我先食。"
+        },
+        {
+          "lang": "yue",
+          "text": "除非好靚——唔係，就唔鍾意。",
+          "audio": "除非好靚——唔係，就唔鍾意。"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Only if it's very sweet will I eat it.",
+          "audio": "nar-en-4a58517fa6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I won't sleep unless I'm very sleepy.",
+          "audio": "nar-en-bae65d32bd"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I'll only wear a sweater if it's very cold.",
+          "audio": "nar-en-f5b7dfd66f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I'll only turn on the air conditioner if it's very hot.",
+          "audio": "nar-en-8e3fc56dd1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I'll only tell you if you ask.",
+          "audio": "nar-en-7d484ef15b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I'll only come if you invite me.",
+          "audio": "nar-en-12ec39bbc1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I'll only get up if you call me.",
+          "audio": "nar-en-06109230f2"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It has to be very pretty — otherwise I won't like it.",
+          "audio": "nar-en-8d1c9e1aea"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It has to be very late — otherwise I won't take a taxi.",
+          "audio": "nar-en-9c2dc555c8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It has to taste good — otherwise I won't eat it.",
+          "audio": "nar-en-7a7d646c01"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He'll have to leave first.",
+          "audio": "nar-en-7de8758609"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He'll have to eat first.",
+          "audio": "nar-en-5f4043ea3e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He'll have to be late for work first.",
+          "audio": "nar-en-345229b24f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你食唔食甜嘢呀？",
+          "audio": "nar-yue-bfcaa7c19a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你食唔食甜嘢呀？",
+        "jyutping": "nei5 sik6 m4 sik6 tim4 je5 aa3?",
+        "english": "Do you eat sweet things?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾時瞓呀？",
+          "audio": "nar-yue-2e114c0c6a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你幾時瞓呀？",
+        "jyutping": "nei5 gei2 si4 fan3 aa3?",
+        "english": "When do you sleep?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "佢要走先呀？",
+          "audio": "nar-yue-bd552064e0"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢要走先呀？",
+        "jyutping": "keoi5 jiu3 zau2 sin1 aa3?",
+        "english": "Does he have to leave first?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

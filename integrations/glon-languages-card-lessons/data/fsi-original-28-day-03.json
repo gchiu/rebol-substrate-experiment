@@ -1,0 +1,324 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-28-day-03",
+  "bundleHash": "7ffcb8d0",
+  "goals": {
+    "conversational": [
+      "Say what else you have done or know.",
+      "Say nothing/nobody else."
+    ],
+    "grammar": [
+      "Use 除咗 X（之外） for aside from X.",
+      "Use 仲有 for also, and negative verb + question word for nothing else."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Aside from.",
+          "audio": "nar-en-aa247f62fb"
+        },
+        {
+          "lang": "yue",
+          "text": "除咗美國之外，我仲去過日本。",
+          "audio": "nar-yue-aba1c2aebb"
+        },
+        {
+          "lang": "yue",
+          "text": "除咗美國之外，我邊度都未去過。",
+          "audio": "除咗美國之外，我邊度都未去過。"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from America, I've also been to Japan.",
+          "audio": "nar-en-3f244ba770"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from Mr Wong, who else do you know?",
+          "audio": "nar-en-99f68f8cf8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from Cantonese, what other languages can you speak?",
+          "audio": "nar-en-de141feed0"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from red, what other colours do you like?",
+          "audio": "nar-en-34f01948fc"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from America, I haven't been anywhere else.",
+          "audio": "nar-en-c3cb5be59c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from fried rice, I didn't eat anything.",
+          "audio": "nar-en-5dcdb2c1f2"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from a pen, I couldn't find anything.",
+          "audio": "nar-en-02a3d3cbbb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from reading, I didn't do anything.",
+          "audio": "nar-en-768af21f2c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from swimming, I like everything.",
+          "audio": "nar-en-5f284687d9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from beef, he eats every kind of meat.",
+          "audio": "nar-en-b42b5402b1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from beef, he doesn't eat any meat.",
+          "audio": "nar-en-4df33fe74e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from beer, he doesn't like drinking any alcohol.",
+          "audio": "nar-en-e5b676618a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Aside from Cantonese, he can't speak any language.",
+          "audio": "nar-en-5a5f9a0992"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你去過邊度呀？",
+          "audio": "nar-yue-791fd61d1b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你去過邊度呀？",
+        "jyutping": "nei5 heoi3 gwo3 bin1 dou6 aa3?",
+        "english": "Where have you been?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你去過邊度呀？",
+          "audio": "nar-yue-791fd61d1b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你去過邊度呀？",
+        "jyutping": "nei5 heoi3 gwo3 bin1 dou6 aa3?",
+        "english": "Where have you been?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "佢食唔食牛肉呀？",
+          "audio": "nar-yue-de776b2f55"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢食唔食牛肉呀？",
+        "jyutping": "keoi5 sik6 m4 sik6 ngau4 juk6 aa3?",
+        "english": "Does he eat beef?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

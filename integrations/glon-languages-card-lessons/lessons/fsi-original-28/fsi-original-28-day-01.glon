@@ -1,49 +1,34 @@
 lesson-title: "The registered letter"
-lesson-objective: "Follow the FSI Lesson 28 conversation between an amah and a postman about a registered letter."
+lesson-objective: "Follow the registered-letter conversation and use 只要…就 for “as long as… then”."
 cards: reduce [
-  explain "FSI Lesson 28 source (printed pages 282–287): a postman brings a registered letter while the amah is alone. She cannot sign, her chop is locked up and she has no key, so the postman suggests the boss collect it himself. This is a modern-character transcription of the Buildup and Recapitulation."
-  introduce "做咩呀？" "What is it?" "" ""
-  listen "做咩呀？" "What is it?" ""
-  recall "What is it?" "做咩呀？" "What is it?" ""
-  introduce "收掛號信呀。" "A registered letter to receive." "" ""
-  listen "收掛號信呀。" "A registered letter to receive." ""
-  recall "A registered letter to receive." "收掛號信呀。" "A registered letter to receive." ""
-  introduce "老闆唔喺度噃，點算呀？" "The boss isn't here — what'll we do?" "" ""
-  listen "老闆唔喺度噃，點算呀？" "The boss isn't here — what'll we do?" ""
-  recall "The boss isn't here — what'll we do?" "老闆唔喺度噃，點算呀？" "The boss isn't here — what'll we do?" ""
-  introduce "要你簽個名喺呢度。" "You have to sign your name here." "" ""
-  listen "要你簽個名喺呢度。" "You have to sign your name here." ""
-  recall "You have to sign your name here." "要你簽個名喺呢度。" "You have to sign your name here." ""
-  introduce "我唔識字㗎，又唔知要咩手續，點簽呀？" "I can't read or write, and I don't know what procedures are required — how can I sign?" "" ""
-  listen "我唔識字㗎，又唔知要咩手續，點簽呀？" "I can't read or write, and I don't know what procedures are required — how can I sign?" ""
-  recall "I can't read or write, and I don't know what procedures are required — how can I sign?" "我唔識字㗎，又唔知要咩手續，點簽呀？" "I can't read or write, and I don't know what procedures are required — how can I sign?" ""
-  introduce "咁除咗你之外，仲有冇邊個識字㗎？" "Then, aside from you, is there anyone else here who can read and write?" "" ""
-  listen "咁除咗你之外，仲有冇邊個識字㗎？" "Then, aside from you, is there anyone else here who can read and write?" ""
-  recall "Then, aside from you, is there anyone else here who can read and write?" "咁除咗你之外，仲有冇邊個識字㗎？" "Then, aside from you, is there anyone else here who can read and write?" ""
-  introduce "咁你有冇圖章呀？" "In that case, do you have a chop?" "" ""
-  listen "咁你有冇圖章呀？" "In that case, do you have a chop?" ""
-  recall "In that case, do you have a chop?" "咁你有冇圖章呀？" "In that case, do you have a chop?" ""
-  introduce "我個圖章俾老闆同我收埋咗。" "My chop was given to the boss to lock up for me." "" ""
-  listen "我個圖章俾老闆同我收埋咗。" "My chop was given to the boss to lock up for me." ""
-  recall "My chop was given to the boss to lock up for me." "我個圖章俾老闆同我收埋咗。" "My chop was given to the boss to lock up for me." ""
-  introduce "你有冇鎖匙㗎？" "Do you have the key?" "" ""
-  listen "你有冇鎖匙㗎？" "Do you have the key?" ""
-  recall "Do you have the key?" "你有冇鎖匙㗎？" "Do you have the key?" ""
-  introduce "我冇鎖匙㗎。" "I don't have the key." "" ""
-  listen "我冇鎖匙㗎。" "I don't have the key." ""
-  recall "I don't have the key." "我冇鎖匙㗎。" "I don't have the key." ""
-  introduce "除非將個櫃桶整爛喇……" "Unless we take the drawer and break it open…" "" ""
-  listen "除非將個櫃桶整爛喇……" "Unless we take the drawer and break it open…" ""
-  recall "Unless we take the drawer and break it open…" "除非將個櫃桶整爛喇……" "Unless we take the drawer and break it open…" ""
-  introduce "係咁話喇。唔該晒。" "That is the way it is — thanks a lot." "" ""
-  listen "係咁話喇。唔該晒。" "That is the way it is — thanks a lot." ""
-  recall "That is the way it is — thanks a lot." "係咁話喇。唔該晒。" "That is the way it is — thanks a lot." ""
-  introduce "不如叫老闆自己去郵局攞啦。" "It would be better to tell your boss to go to the post office and collect it himself." "" ""
-  listen "不如叫老闆自己去郵局攞啦。" "It would be better to tell your boss to go to the post office and collect it himself." ""
-  recall "It would be better to tell your boss to go to the post office and collect it himself." "不如叫老闆自己去郵局攞啦。" "It would be better to tell your boss to go to the post office and collect it himself." ""
-  introduce "好喇。佢一返嚟，我就叫佢即刻去喇。" "All right. As soon as he comes back, I'll tell him to go right away." "" ""
-  listen "好喇。佢一返嚟，我就叫佢即刻去喇。" "All right. As soon as he comes back, I'll tell him to go right away." ""
-  recall "All right. As soon as he comes back, I'll tell him to go right away." "好喇。佢一返嚟，我就叫佢即刻去喇。" "All right. As soon as he comes back, I'll tell him to go right away." ""
-  explain "Source notes on pages 288–291: 除非 unless / only if, 除咗……之外 aside from, 不如……啦 it would be better, 一……就 as soon as, 將 O V take the object and verb it. The next sessions drill these."
-  explain "Oral task: retell the scene from the postman's side. Then say what you would do if you were the amah and had no chop and no key."
+  explain "FSI Lesson 28, pp. 282–287. A postman brings a registered letter while the amah is alone."
+  narrate [ "en:FSI Lesson 28. A postman brings a registered letter while the amah is alone." ]
+  recall "Say: What is it?" "做咩呀？" "What is it?" "做咩呀？"
+  narrate [ "en:Say: What is it?" "en:Now answer. Take your time." ]
+  recall "Say: A registered letter to receive." "收掛號信呀。" "A registered letter to receive." "收掛號信呀。"
+  narrate [ "en:Say: A registered letter to receive." "en:Now answer. Take your time." ]
+  recall "Say: The boss isn't here — what'll we do?" "老闆唔喺度噃，點算呀？" "The boss isn't here — what'll we do?" "老闆唔喺度噃，點算呀？"
+  narrate [ "en:Say: The boss isn't here — what'll we do?" "en:Now answer. Take your time." ]
+  recall "Say: You have to sign your name here." "要你簽個名喺呢度。" "You have to sign your name here." "要你簽個名喺呢度。"
+  narrate [ "en:Say: You have to sign your name here." "en:Now answer. Take your time." ]
+  recall "Say: I can't read or write, and I don't know what procedures are required — how can I sign?" "我唔識字㗎，又唔知要咩手續，點簽呀？" "I can't read or write, and I don't know what procedures are required — how can I sign?" "我唔識字㗎，又唔知要咩手續，點簽呀？"
+  narrate [ "en:Say: I can't read or write, and I don't know what procedures are required — how can I sign?" "en:Now answer. Take your time." ]
+  recall "Say: Then, aside from you, is there anyone else here who can read and write?" "咁除咗你之外，仲有冇邊個識字㗎？" "Then, aside from you, is there anyone else here who can read and write?" "咁除咗你之外，仲有冇邊個識字㗎？"
+  narrate [ "en:Say: Then, aside from you, is there anyone else here who can read and write?" "en:Now answer. Take your time." ]
+  explain "Note 1: 只要…就 = as long as… then. 只要有時間，邊度都去得。 只要有錢，咩都買得到。"
+  narrate [ "en:As long as, then." "yue:只要有時間，邊度都去得。" "yue:只要有錢，咩都買得到。" ]
+  recall "Say: As long as you have time, you can go anywhere." "只要有時間，邊度都去得。" "As long as you have time, you can go anywhere." "只要有時間，邊度都去得。"
+  narrate [ "en:Say: As long as you have time, you can go anywhere." "en:Now answer. Take your time." ]
+  recall "Say: As long as you have money, you can buy anything." "只要有錢，咩都買得到。" "As long as you have money, you can buy anything." "只要有錢，咩都買得到。"
+  narrate [ "en:Say: As long as you have money, you can buy anything." "en:Now answer. Take your time." ]
+  recall "Say: As long as there are enough people, you can carry it no matter how heavy it is." "只要夠人，幾重都拎得。" "As long as there are enough people, you can carry it no matter how heavy it is." "只要夠人，幾重都拎得。"
+  narrate [ "en:Say: As long as there are enough people, you can carry it no matter how heavy it is." "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "收掛號信呀。" "A registered letter to receive." "收掛號信呀。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:收咩信呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "老闆唔喺度噃，點算呀？" "The boss isn't here — what'll we do?" "老闆唔喺度噃，點算呀？"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:老闆喺唔喺度呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "要你簽個名喺呢度。" "You have to sign your name here." "要你簽個名喺呢度。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:要我做咩呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "只要有錢，咩都買得到。" "As long as you have money, you can buy anything." "只要有錢，咩都買得到。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:只要有錢，可以買咩呀？" "en:Now answer. Take your time." ]
 ]

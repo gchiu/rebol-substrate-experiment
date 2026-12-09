@@ -1,47 +1,42 @@
-lesson-title: "As long as, as soon as, take and verb"
-lesson-objective: "Use 只要……就, 一……就 and the 將 O V pattern from Lesson 28."
+lesson-title: "The chop, the key, and the drawer"
+lesson-objective: "Continue the letter conversation and use 一…就 and 將 O V."
 cards: reduce [
-  explain "FSI Lesson 28 Notes 1, 5 and 6 (pages 288, 290–291) with Drills 1, 3 and 16 (pages 292–295, 302–303): 只要……就 means as long as… then; 一……就 means as soon as… then; 將 O V takes the object forward before a two-part verb or a verb with a complement."
-  introduce "只要有時間，邊度都去得。" "As long as you have time, you can go anywhere." "" ""
-  listen "只要有時間，邊度都去得。" "As long as you have time, you can go anywhere." ""
-  recall "As long as you have time, you can go anywhere." "只要有時間，邊度都去得。" "As long as you have time, you can go anywhere." ""
-  introduce "只要有錢，咩都買得到。" "As long as you have money, you can buy anything." "" ""
-  listen "只要有錢，咩都買得到。" "As long as you have money, you can buy anything." ""
-  recall "As long as you have money, you can buy anything." "只要有錢，咩都買得到。" "As long as you have money, you can buy anything." ""
-  introduce "只要夠人，幾重都拎得。" "As long as there are enough people, you can carry it no matter how heavy it is." "" ""
-  listen "只要夠人，幾重都拎得。" "As long as there are enough people, you can carry it no matter how heavy it is." ""
-  recall "As long as there are enough people, you can carry it no matter how heavy it is." "只要夠人，幾重都拎得。" "As long as there are enough people, you can carry it no matter how heavy it is." ""
-  explain "一……就 joins two clauses: the first event happens, then the second follows at once. The source drill uses it for habit and for single past events."
-  introduce "佢一得閒，就去睇戲。" "Whenever he has free time, he goes to see a film." "" ""
-  listen "佢一得閒，就去睇戲。" "Whenever he has free time, he goes to see a film." ""
-  recall "Whenever he has free time, he goes to see a film." "佢一得閒，就去睇戲。" "Whenever he has free time, he goes to see a film." ""
-  introduce "佢一收到信，就回信。" "As soon as he receives a letter, he replies." "" ""
-  listen "佢一收到信，就回信。" "As soon as he receives a letter, he replies." ""
-  recall "As soon as he receives a letter, he replies." "佢一收到信，就回信。" "As soon as he receives a letter, he replies." ""
-  introduce "佢一唔舒服，就去睇醫生。" "As soon as he feels unwell, he goes to see a doctor." "" ""
-  listen "佢一唔舒服，就去睇醫生。" "As soon as he feels unwell, he goes to see a doctor." ""
-  recall "As soon as he feels unwell, he goes to see a doctor." "佢一唔舒服，就去睇醫生。" "As soon as he feels unwell, he goes to see a doctor." ""
-  explain "將 brings the object forward: 整爛個櫃桶 becomes 將個櫃桶整爛. It is used with a two-part verb or a verb plus complement, never with a bare simple verb."
-  introduce "將個櫃桶整爛。" "Take the drawer and break it open." "" ""
-  listen "將個櫃桶整爛。" "Take the drawer and break it open." ""
-  recall "Take the drawer and break it open." "將個櫃桶整爛。" "Take the drawer and break it open." ""
-  introduce "將啲錢收埋喺櫃桶。" "Put the money away in the drawer." "" ""
-  listen "將啲錢收埋喺櫃桶。" "Put the money away in the drawer." ""
-  recall "Put the money away in the drawer." "將啲錢收埋喺櫃桶。" "Put the money away in the drawer." ""
-  introduce "唔該你即刻同我洗乾淨個廚房啦。" "Please clean the kitchen for me right away." "" ""
-  listen "唔該你即刻同我洗乾淨個廚房啦。" "Please clean the kitchen for me right away." ""
-  recall "Please clean the kitchen for me right away." "唔該你即刻同我洗乾淨個廚房啦。" "Please clean the kitchen for me right away." ""
-  introduce "唔該你即刻同我去買啲餅返嚟啦。" "Please go and buy some biscuits and bring them back for me right away." "" ""
-  listen "唔該你即刻同我去買啲餅返嚟啦。" "Please go and buy some biscuits and bring them back for me right away." ""
-  recall "Please go and buy some biscuits and bring them back for me right away." "唔該你即刻同我去買啲餅返嚟啦。" "Please go and buy some biscuits and bring them back for me right away." ""
-  introduce "我打算去電報局打電報俾媽媽。" "I plan to go to the telegraph office to send a telegram to Mother." "" ""
-  listen "我打算去電報局打電報俾媽媽。" "I plan to go to the telegraph office to send a telegram to Mother." ""
-  recall "I plan to go to the telegraph office to send a telegram to Mother." "我打算去電報局打電報俾媽媽。" "I plan to go to the telegraph office to send a telegram to Mother." ""
-  introduce "我要去附近郵局寄信。" "I have to go to the nearby post office to mail a letter." "" ""
-  listen "我要去附近郵局寄信。" "I have to go to the nearby post office to mail a letter." ""
-  recall "I have to go to the nearby post office to mail a letter." "我要去附近郵局寄信。" "I have to go to the nearby post office to mail a letter." ""
-  introduce "我仲未得閒回佢信。" "I still haven't had time to reply to his letter." "" ""
-  listen "我仲未得閒回佢信。" "I still haven't had time to reply to his letter." ""
-  recall "I still haven't had time to reply to his letter." "我仲未得閒回佢信。" "I still haven't had time to reply to his letter." ""
-  explain "Integrated task (Lessons 25–27): combine 只要……就 with comparison and quantity. Example: 只要價錢差唔多，多數人都會買呢隻。 Then retell the registered-letter scene using 一……就 and 將."
+  recall "Say: In that case, do you have a chop?" "咁你有冇圖章呀？" "In that case, do you have a chop?" "咁你有冇圖章呀？"
+  narrate [ "en:Say: In that case, do you have a chop?" "en:Now answer. Take your time." ]
+  recall "Say: My chop was given to the boss to lock up for me." "我個圖章俾老闆同我收埋咗。" "My chop was given to the boss to lock up for me." "我個圖章俾老闆同我收埋咗。"
+  narrate [ "en:Say: My chop was given to the boss to lock up for me." "en:Now answer. Take your time." ]
+  recall "Say: Do you have the key?" "你有冇鎖匙㗎？" "Do you have the key?" "你有冇鎖匙㗎？"
+  narrate [ "en:Say: Do you have the key?" "en:Now answer. Take your time." ]
+  recall "Say: I don't have the key." "我冇鎖匙㗎。" "I don't have the key." "我冇鎖匙㗎。"
+  narrate [ "en:Say: I don't have the key." "en:Now answer. Take your time." ]
+  recall "Say: Unless we take the drawer and break it open…" "除非將個櫃桶整爛喇……" "Unless we take the drawer and break it open…" "除非將個櫃桶整爛喇……"
+  narrate [ "en:Say: Unless we take the drawer and break it open…" "en:Now answer. Take your time." ]
+  recall "Say: That is the way it is — thanks a lot." "係咁話喇。唔該晒。" "That is the way it is — thanks a lot." "係咁話喇。唔該晒。"
+  narrate [ "en:Say: That is the way it is — thanks a lot." "en:Now answer. Take your time." ]
+  recall "Say: It would be better to tell your boss to go to the post office and collect it himself." "不如叫老闆自己去郵局攞啦。" "It would be better to tell your boss to go to the post office and collect it himself." "不如叫老闆自己去郵局攞啦。"
+  narrate [ "en:Say: It would be better to tell your boss to go to the post office and collect it himself." "en:Now answer. Take your time." ]
+  recall "Say: All right. As soon as he comes back, I'll tell him to go right away." "好喇。佢一返嚟，我就叫佢即刻去喇。" "All right. As soon as he comes back, I'll tell him to go right away." "好喇。佢一返嚟，我就叫佢即刻去喇。"
+  narrate [ "en:Say: All right. As soon as he comes back, I'll tell him to go right away." "en:Now answer. Take your time." ]
+  explain "Note 5: 一…就 = as soon as… then. Note 6: 將 + object + verb moves the object forward. 將個櫃桶整爛。"
+  narrate [ "en:As soon as, and the object marker." "yue:一…就。" "yue:將個櫃桶整爛。" ]
+  recall "Say: Whenever he has free time, he goes to see a film." "佢一得閒，就去睇戲。" "Whenever he has free time, he goes to see a film." "佢一得閒，就去睇戲。"
+  narrate [ "en:Say: Whenever he has free time, he goes to see a film." "en:Now answer. Take your time." ]
+  recall "Say: As soon as he receives a letter, he replies." "佢一收到信，就回信。" "As soon as he receives a letter, he replies." "佢一收到信，就回信。"
+  narrate [ "en:Say: As soon as he receives a letter, he replies." "en:Now answer. Take your time." ]
+  recall "Say: As soon as he feels unwell, he goes to see a doctor." "佢一唔舒服，就去睇醫生。" "As soon as he feels unwell, he goes to see a doctor." "佢一唔舒服，就去睇醫生。"
+  narrate [ "en:Say: As soon as he feels unwell, he goes to see a doctor." "en:Now answer. Take your time." ]
+  recall "Say: Take the drawer and break it open." "將個櫃桶整爛。" "Take the drawer and break it open." "將個櫃桶整爛。"
+  narrate [ "en:Say: Take the drawer and break it open." "en:Now answer. Take your time." ]
+  recall "Say: Put the money away in the drawer." "將啲錢收埋喺櫃桶。" "Put the money away in the drawer." "將啲錢收埋喺櫃桶。"
+  narrate [ "en:Say: Put the money away in the drawer." "en:Now answer. Take your time." ]
+  recall "Say: Please clean the kitchen for me right away." "唔該你即刻同我洗乾淨個廚房啦。" "Please clean the kitchen for me right away." "唔該你即刻同我洗乾淨個廚房啦。"
+  narrate [ "en:Say: Please clean the kitchen for me right away." "en:Now answer. Take your time." ]
+  recall "Say: Please go and buy some biscuits and bring them back for me right away." "唔該你即刻同我去買啲餅返嚟啦。" "Please go and buy some biscuits and bring them back for me right away." "唔該你即刻同我去買啲餅返嚟啦。"
+  narrate [ "en:Say: Please go and buy some biscuits and bring them back for me right away." "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "我個圖章俾老闆同我收埋咗。" "My chop was given to the boss to lock up for me." "我個圖章俾老闆同我收埋咗。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:你個圖章喺邊度呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "我冇鎖匙㗎。" "I don't have the key." "我冇鎖匙㗎。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:你有冇鎖匙呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "好喇。佢一返嚟，我就叫佢即刻去喇。" "All right. As soon as he comes back, I'll tell him to go right away." "好喇。佢一返嚟，我就叫佢即刻去喇。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:佢返嚟之後點呀？" "en:Now answer. Take your time." ]
 ]

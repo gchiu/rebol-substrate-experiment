@@ -9,7 +9,7 @@ Chapter title          FSI 28 — The registered letter
 Main unit              Upper-Intermediate Cantonese (main-2)
 Glon curriculum unit   unit-fsi-original-28
 Sessions               fsi-original-28-day-01.glon … fsi-original-28-day-06.glon
-Session labels         Session 1 … Session 6
+Session labels         Session 1 … Session 7
 Prerequisites          Mango Cantonese / FSI 25–27 structures
 ```
 

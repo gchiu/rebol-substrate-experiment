@@ -1,0 +1,324 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-28-day-05",
+  "bundleHash": "543ddaa2",
+  "goals": {
+    "conversational": [
+      "Suggest a better plan.",
+      "Say what you were thinking of doing."
+    ],
+    "grammar": [
+      "Use 不如…啦 for it would be better to.",
+      "Use 諗住 for intending."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "It would be better to.",
+          "audio": "nar-en-e115d5e03f"
+        },
+        {
+          "lang": "yue",
+          "text": "呢啲太貴，不如買平啲嗰啲啦。",
+          "audio": "呢啲太貴，不如買平啲嗰啲啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "我諗住自己攞㗎喇。",
+          "audio": "我諗住自己攞㗎喇。"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: These are too expensive — it would be better to buy the cheaper ones.",
+          "audio": "nar-en-18729767a9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I was thinking of getting it myself.",
+          "audio": "nar-en-5d22ed0b8e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It would be better to buy another one.",
+          "audio": "nar-en-3a96541c5c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I was thinking of buying a shirt.",
+          "audio": "nar-en-3ed460b21e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It would be better to buy two.",
+          "audio": "nar-en-aa214f0014"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I was thinking of writing to him.",
+          "audio": "nar-en-3eaa4ed6ee"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It would be better to send a telegram.",
+          "audio": "nar-en-edada3b0c3"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I was thinking of going to bed earlier tonight.",
+          "audio": "nar-en-03ac2d6922"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It would be better to go to bed now.",
+          "audio": "nar-en-4552c60b5b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You should make a long-distance call and tell him right away.",
+          "audio": "nar-en-093ee25ec6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I sent him a letter a week ago, but he still hasn't replied.",
+          "audio": "nar-en-684df5dcd9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I sent him a letter two weeks ago, but he still hasn't replied.",
+          "audio": "nar-en-283a0eb87f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Have you received Mrs Lee's letter yet?",
+          "audio": "nar-en-6d16aa9399"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "呢啲貴唔貴呀？",
+          "audio": "nar-yue-828c85d8e1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "呢啲貴唔貴呀？",
+        "jyutping": "ni1 di1 gwai3 m4 gwai3 aa3?",
+        "english": "Are these expensive?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你諗住點呀？",
+          "audio": "nar-yue-18b217a4ab"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你諗住點呀？",
+        "jyutping": "nei5 nam2 zyu6 dim2 aa3?",
+        "english": "What were you thinking of doing?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "我應該點做呀？",
+          "audio": "nar-yue-4b295652ba"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "我應該點做呀？",
+        "jyutping": "ngo5 jing1 goi1 dim2 zou6 aa3?",
+        "english": "What should I do?"
+      },
+      "answerKind": "model"
+    }
+  ]
+}

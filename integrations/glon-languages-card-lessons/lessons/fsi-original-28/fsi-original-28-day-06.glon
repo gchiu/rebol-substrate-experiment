@@ -1,47 +1,46 @@
 lesson-title: "Listening and saying it"
-lesson-objective: "Respond to the FSI Lesson 28 'Say it in Cantonese' prompts and integrate the chapter's structures."
+lesson-objective: "Listen to a short post-office/bank conversation and answer Say It prompts."
 cards: reduce [
-  explain "FSI Lesson 28 Section IV and Section V (pages 304–305) with the Vocabulary Checklist (pages 306–307). The English prompts are from the source; the Cantonese replies are natural source-based versions. The listening tape itself is not printed in the student text, so this session uses its listed items — 貨 goods, 唔似 not likely, 麻煩 a nuisance, 開戶口 open an account and 路 road — together with the Say it in Cantonese sequence."
-  introduce "唔該你話俾我知，去電報局點行呀？" "Could you please tell me how to get to the telegraph office?" "" ""
-  listen "唔該你話俾我知，去電報局點行呀？" "Could you please tell me how to get to the telegraph office?" ""
-  recall "Could you please tell me how to get to the telegraph office?" "唔該你話俾我知，去電報局點行呀？" "Could you please tell me how to get to the telegraph office?" ""
-  introduce "我尋日收到細妹嘅電報。" "I got a telegram from my younger sister yesterday." "" ""
-  listen "我尋日收到細妹嘅電報。" "I got a telegram from my younger sister yesterday." ""
-  recall "I got a telegram from my younger sister yesterday." "我尋日收到細妹嘅電報。" "I got a telegram from my younger sister yesterday." ""
-  introduce "弊喇，我打爛咗個茶壺——點算呀？" "Oh no, I've broken the teapot — what'll I do?" "" ""
-  listen "弊喇，我打爛咗個茶壺——點算呀？" "Oh no, I've broken the teapot — what'll I do?" ""
-  recall "Oh no, I've broken the teapot — what'll I do?" "弊喇，我打爛咗個茶壺——點算呀？" "Oh no, I've broken the teapot — what'll I do?" ""
-  introduce "我自己去攞喇。" "I'll go and get it myself." "" ""
-  listen "我自己去攞喇。" "I'll go and get it myself." ""
-  recall "I'll go and get it myself." "我自己去攞喇。" "I'll go and get it myself." ""
-  introduce "我諗住遲少少至瞓。" "I was thinking of going to bed a little later." "" ""
-  listen "我諗住遲少少至瞓。" "I was thinking of going to bed a little later." ""
-  recall "I was thinking of going to bed a little later." "我諗住遲少少至瞓。" "I was thinking of going to bed a little later." ""
-  explain "The source replies recycle 除非, 不如, 除咗……之外 and 一……就. Answer each English prompt aloud before looking at the Cantonese."
-  introduce "你最近有冇收到女朋友嘅信呀？" "Have you received a letter from your girlfriend recently?" "" ""
-  listen "你最近有冇收到女朋友嘅信呀？" "Have you received a letter from your girlfriend recently?" ""
-  recall "Have you received a letter from your girlfriend recently?" "你最近有冇收到女朋友嘅信呀？" "Have you received a letter from your girlfriend recently?" ""
-  introduce "已經兩個禮拜喇——佢一定收到我封信。" "It's already been two weeks — she must have received my letter." "" ""
-  listen "已經兩個禮拜喇——佢一定收到我封信。" "It's already been two weeks — she must have received my letter." ""
-  recall "It's already been two weeks — she must have received my letter." "已經兩個禮拜喇——佢一定收到我封信。" "It's already been two weeks — she must have received my letter." ""
-  introduce "布朗先生請我哋食飯，但係我唔想去。" "Mr Brown has invited us to dinner, but I don't want to go." "" ""
-  listen "布朗先生請我哋食飯，但係我唔想去。" "Mr Brown has invited us to dinner, but I don't want to go." ""
-  recall "Mr Brown has invited us to dinner, but I don't want to go." "布朗先生請我哋食飯，但係我唔想去。" "Mr Brown has invited us to dinner, but I don't want to go." ""
-  introduce "弊喇，我搵唔到鎖匙！" "Oh no, I can't find the key!" "" ""
-  listen "弊喇，我搵唔到鎖匙！" "Oh no, I can't find the key!" ""
-  recall "Oh no, I can't find the key!" "弊喇，我搵唔到鎖匙！" "Oh no, I can't find the key!" ""
-  introduce "唔該你叫張太一返嚟就打電話俾我。" "Please tell Mrs Cheung to call me as soon as she gets in." "" ""
-  listen "唔該你叫張太一返嚟就打電話俾我。" "Please tell Mrs Cheung to call me as soon as she gets in." ""
-  recall "Please tell Mrs Cheung to call me as soon as she gets in." "唔該你叫張太一返嚟就打電話俾我。" "Please tell Mrs Cheung to call me as soon as she gets in." ""
-  introduce "我食完早餐就要去公司。" "I have to go to the office as soon as I finish breakfast." "" ""
-  listen "我食完早餐就要去公司。" "I have to go to the office as soon as I finish breakfast." ""
-  recall "I have to go to the office as soon as I finish breakfast." "我食完早餐就要去公司。" "I have to go to the office as soon as I finish breakfast." ""
-  explain "Vocabulary checklist focus: 掛號信, 圖章, 鎖匙, 櫃桶, 手續, 電報, 郵局, 長途電話, 回信, 得閒, 即刻, 麻煩. Say each word, then use it in a sentence from this chapter."
-  introduce "你鍾意飲咩酒呀？" "What kind of alcohol do you like?" "" ""
-  listen "你鍾意飲咩酒呀？" "What kind of alcohol do you like?" ""
-  recall "What kind of alcohol do you like?" "你鍾意飲咩酒呀？" "What kind of alcohol do you like?" ""
-  introduce "除咗啤酒之外，我咩酒都鍾意飲。" "Aside from beer, I like every kind of alcohol." "" ""
-  listen "除咗啤酒之外，我咩酒都鍾意飲。" "Aside from beer, I like every kind of alcohol." ""
-  recall "Aside from beer, I like every kind of alcohol." "除咗啤酒之外，我咩酒都鍾意飲。" "Aside from beer, I like every kind of alcohol." ""
-  explain "Integrated task (Lessons 25–28): role-play the postman and the amah. Then make a new plan for a friend who has lost a key: state the problem, propose an 不如 alternative, add a 除非 condition, and finish with a 一……就 instruction. Use at least one comparison from Lesson 27."
+  explain "Listening. At a bank and then on the street. Listen once, then answer."
+  narrate [ "en:Listening. At a bank and then on the street. Listen once, then answer." "yue:唔該，我想開個戶口。" "yue:你有冇身份證呀？" "yue:有。" "yue:請你喺呢度簽個名。" "yue:呢條路去郵局點行呀？" "yue:一直行，轉左就係。" ]
+  recall "What does the customer want to do?" "佢想開個戶口。" "He wants to open an account." "fsi28c-s-a3b0540c97"
+  narrate [ "en:What does the customer want to do?" "en:Now answer. Take your time." ]
+  recall "What does the clerk ask for?" "身份證。" "An ID card." "fsi28c-s-20468c8f06"
+  narrate [ "en:What does the clerk ask for?" "en:Now answer. Take your time." ]
+  recall "How does the customer get to the post office?" "一直行，轉左就係。" "Go straight and turn left." "fsi28c-s-672ff9b2ab"
+  narrate [ "en:How does the customer get to the post office?" "en:Now answer. Take your time." ]
+  explain "Say It in Cantonese: could you tell me how to get to the telegraph office? I got a telegram from my sister yesterday."
+  narrate [ "en:Say It in Cantonese." "yue:去電報局點行呀？" "yue:我尋日收到細妹嘅電報。" ]
+  recall "Say: Could you please tell me how to get to the telegraph office?" "唔該你話俾我知，去電報局點行呀？" "Could you please tell me how to get to the telegraph office?" "唔該你話俾我知，去電報局點行呀？"
+  narrate [ "en:Say: Could you please tell me how to get to the telegraph office?" "en:Now answer. Take your time." ]
+  recall "Say: I got a telegram from my younger sister yesterday." "我尋日收到細妹嘅電報。" "I got a telegram from my younger sister yesterday." "我尋日收到細妹嘅電報。"
+  narrate [ "en:Say: I got a telegram from my younger sister yesterday." "en:Now answer. Take your time." ]
+  recall "Say: Oh no, I've broken the teapot — what'll I do?" "弊喇，我打爛咗個茶壺——點算呀？" "Oh no, I've broken the teapot — what'll I do?" "弊喇，我打爛咗個茶壺——點算呀？"
+  narrate [ "en:Say: Oh no, I've broken the teapot — what'll I do?" "en:Now answer. Take your time." ]
+  recall "Say: I'll go and get it myself." "我自己去攞喇。" "I'll go and get it myself." "我自己去攞喇。"
+  narrate [ "en:Say: I'll go and get it myself." "en:Now answer. Take your time." ]
+  recall "Say: I was thinking of going to bed a little later." "我諗住遲少少至瞓。" "I was thinking of going to bed a little later." "我諗住遲少少至瞓。"
+  narrate [ "en:Say: I was thinking of going to bed a little later." "en:Now answer. Take your time." ]
+  recall "Say: Have you received a letter from your girlfriend recently?" "你最近有冇收到女朋友嘅信呀？" "Have you received a letter from your girlfriend recently?" "你最近有冇收到女朋友嘅信呀？"
+  narrate [ "en:Say: Have you received a letter from your girlfriend recently?" "en:Now answer. Take your time." ]
+  recall "Say: It's already been two weeks — she must have received my letter." "已經兩個禮拜喇——佢一定收到我封信。" "It's already been two weeks — she must have received my letter." "已經兩個禮拜喇——佢一定收到我封信。"
+  narrate [ "en:Say: It's already been two weeks — she must have received my letter." "en:Now answer. Take your time." ]
+  recall "Say: Mr Brown has invited us to dinner, but I don't want to go." "布朗先生請我哋食飯，但係我唔想去。" "Mr Brown has invited us to dinner, but I don't want to go." "布朗先生請我哋食飯，但係我唔想去。"
+  narrate [ "en:Say: Mr Brown has invited us to dinner, but I don't want to go." "en:Now answer. Take your time." ]
+  recall "Say: Oh no, I can't find the key!" "弊喇，我搵唔到鎖匙！" "Oh no, I can't find the key!" "弊喇，我搵唔到鎖匙！"
+  narrate [ "en:Say: Oh no, I can't find the key!" "en:Now answer. Take your time." ]
+  recall "Say: Please tell Mrs Cheung to call me as soon as she gets in." "唔該你叫張太一返嚟就打電話俾我。" "Please tell Mrs Cheung to call me as soon as she gets in." "唔該你叫張太一返嚟就打電話俾我。"
+  narrate [ "en:Say: Please tell Mrs Cheung to call me as soon as she gets in." "en:Now answer. Take your time." ]
+  recall "Say: I have to go to the office as soon as I finish breakfast." "我食完早餐就要去公司。" "I have to go to the office as soon as I finish breakfast." "我食完早餐就要去公司。"
+  narrate [ "en:Say: I have to go to the office as soon as I finish breakfast." "en:Now answer. Take your time." ]
+  recall "Say: What kind of alcohol do you like?" "你鍾意飲咩酒呀？" "What kind of alcohol do you like?" "你鍾意飲咩酒呀？"
+  narrate [ "en:Say: What kind of alcohol do you like?" "en:Now answer. Take your time." ]
+  recall "Say: Aside from beer, I like every kind of alcohol." "除咗啤酒之外，我咩酒都鍾意飲。" "Aside from beer, I like every kind of alcohol." "除咗啤酒之外，我咩酒都鍾意飲。"
+  narrate [ "en:Say: Aside from beer, I like every kind of alcohol." "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "唔該你話俾我知，去電報局點行呀？" "Could you please tell me how to get to the telegraph office?" "唔該你話俾我知，去電報局點行呀？"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:去電報局點行呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "弊喇，我打爛咗個茶壺——點算呀？" "Oh no, I've broken the teapot — what'll I do?" "弊喇，我打爛咗個茶壺——點算呀？"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:你打爛咗咩呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "已經兩個禮拜喇——佢一定收到我封信。" "It's already been two weeks — she must have received my letter." "已經兩個禮拜喇——佢一定收到我封信。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:你女朋友收到信未呀？" "en:Now answer. Take your time." ]
 ]

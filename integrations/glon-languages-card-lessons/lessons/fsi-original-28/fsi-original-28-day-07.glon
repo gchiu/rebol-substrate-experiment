@@ -1,0 +1,34 @@
+lesson-title: "Put it together"
+lesson-objective: "Hear the full registered-letter conversation, role-play it, and give personal answers."
+cards: reduce [
+  explain "Basic Conversation, part 1. Postman: 做咩呀？ Amah: 收掛號信呀。 Postman: 要你簽個名喺呢度。 Amah: 我唔識字㗎，又唔知要咩手續，點簽呀？"
+  narrate [ "en:Basic Conversation, part 1. Listen." "yue:做咩呀？" "yue:收掛號信呀。" "yue:要你簽個名喺呢度。" "yue:我唔識字㗎，又唔知要咩手續，點簽呀？" ]
+  explain "Basic Conversation, part 2. Postman: 咁除咗你之外，仲有冇邊個識字㗎？ 咁你有冇圖章呀？ Amah: 我個圖章俾老闆同我收埋咗。"
+  narrate [ "en:Basic Conversation, part 2. Listen." "yue:咁除咗你之外，仲有冇邊個識字㗎？" "yue:咁你有冇圖章呀？" "yue:我個圖章俾老闆同我收埋咗。" ]
+  explain "Basic Conversation, part 3. Postman: 你有冇鎖匙㗎？ Amah: 我冇鎖匙㗎。 Postman: 除非將個櫃桶整爛喇…… 不如叫老闆自己去郵局攞啦。 Amah: 好喇。佢一返嚟，我就叫佢即刻去喇。"
+  narrate [ "en:Basic Conversation, part 3. Listen." "yue:你有冇鎖匙㗎？" "yue:我冇鎖匙㗎。" "yue:除非將個櫃桶整爛喇……" "yue:不如叫老闆自己去郵局攞啦。" "yue:好喇。佢一返嚟，我就叫佢即刻去喇。" ]
+  recall "Why can the amah not sign?" "我唔識字㗎，又唔知要咩手續。" "She cannot read or write and does not know the procedure." "fsi28c-s-f0332b784f"
+  narrate [ "en:Why can the amah not sign?" "en:Now answer. Take your time." ]
+  recall "What does the postman suggest at the end?" "不如叫老闆自己去郵局攞啦。" "He suggests the boss collect it himself." "不如叫老闆自己去郵局攞啦。"
+  narrate [ "en:What does the postman suggest at the end?" "en:Now answer. Take your time." ]
+  explain "Role-play the registered-letter visit. Postman asks for a signature; the amah explains the chop is locked up and there is no key; the postman suggests the boss collect it. Then swap."
+  narrate [ "en:Role-play the registered-letter visit. Then swap." ]
+  recall "Say: You should make a long-distance call and tell him right away." "你應該即刻打長途電話話俾佢知。" "You should make a long-distance call and tell him right away." "你應該即刻打長途電話話俾佢知。"
+  narrate [ "en:Say: You should make a long-distance call and tell him right away." "en:Now answer. Take your time." ]
+  recall "Say: Please tell Mrs Cheung to call me as soon as she gets in." "唔該你叫張太一返嚟就打電話俾我。" "Please tell Mrs Cheung to call me as soon as she gets in." "唔該你叫張太一返嚟就打電話俾我。"
+  narrate [ "en:Say: Please tell Mrs Cheung to call me as soon as she gets in." "en:Now answer. Take your time." ]
+  explain "Personal response. Model: 我唔會簽名，因為我唔識字；不如叫老闆自己去攞。 Say what you would do in the amah’s situation."
+  narrate [ "en:Personal response. Model:" "yue:我唔會簽名，因為我唔識字；不如叫老闆自己去攞。" "en:Say what you would do in the amah’s situation." ]
+  recall "Answer the question you hear in Cantonese." "做咩呀？" "What is it?" "做咩呀？"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:有咩事呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "收掛號信呀。" "A registered letter to receive." "收掛號信呀。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:收咩信呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "老闆唔喺度噃，點算呀？" "The boss isn't here — what'll we do?" "老闆唔喺度噃，點算呀？"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:老闆喺唔喺度呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "要你簽個名喺呢度。" "You have to sign your name here." "要你簽個名喺呢度。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:要我做咩呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "不如叫老闆自己去郵局攞啦。" "It would be better to tell your boss to go to the post office and collect it himself." "不如叫老闆自己去郵局攞啦。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:咁點算呀？" "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "唔該你叫張太一返嚟就打電話俾我。" "Please tell Mrs Cheung to call me as soon as she gets in." "唔該你叫張太一返嚟就打電話俾我。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:我點同張太講呀？" "en:Now answer. Take your time." ]
+]
