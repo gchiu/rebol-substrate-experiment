@@ -2,15 +2,27 @@
   "schema": "glon-narration-plan",
   "version": 1,
   "lessonId": "narration-pilot-01",
-  "bundleHash": "675dcf49",
+  "bundleHash": "c732524a",
+  "goals": {
+    "conversational": [
+      "Say what you are drinking.",
+      "Ask what someone else is drinking.",
+      "Respond naturally and swap tea, water or coffee."
+    ],
+    "grammar": [
+      "Use verb + 緊 for an action happening now.",
+      "Ask questions with 咩.",
+      "Distinguish 我飲緊咖啡。 from 你飲緊咩呀？"
+    ]
+  },
   "cards": [
     {
       "slide": 1,
       "segments": [
         {
           "lang": "en",
-          "text": "Listen to the spoken narration. Then answer aloud before revealing the model.",
-          "audio": "nar-en-fb1b4c883b"
+          "text": "Today you will learn to say what you are drinking and ask what someone else is drinking.",
+          "audio": "nar-en-8bcb02c111"
         }
       ]
     },
@@ -19,18 +31,28 @@
       "segments": [
         {
           "lang": "en",
-          "text": "Listen to the example.",
-          "audio": "nar-en-507147cb5c"
+          "text": "飲 means to drink.",
+          "audio": "nar-en-fdc66689d2"
         },
         {
           "lang": "yue",
-          "text": "咁做啦。",
-          "audio": "nar-yue-gam2-zou6-laa1"
+          "text": "飲。",
+          "audio": "nar-yue-1614e06d18"
         },
         {
           "lang": "en",
-          "text": "This means: do it this way.",
-          "audio": "nar-en-ac57fea116"
+          "text": "Add 緊 after a verb to show the action is happening now.",
+          "audio": "nar-en-1c486a70fd"
+        },
+        {
+          "lang": "yue",
+          "text": "飲緊。",
+          "audio": "nar-yue-b63e496af8"
+        },
+        {
+          "lang": "en",
+          "text": "飲緊 means drinking.",
+          "audio": "nar-en-e09c2ff8c3"
         }
       ]
     },
@@ -39,13 +61,323 @@
       "segments": [
         {
           "lang": "en",
-          "text": "Say: I'm drinking coffee.",
-          "audio": "nar-en-a1cf236123"
+          "text": "我 means I.",
+          "audio": "nar-en-c3dbb6be22"
+        },
+        {
+          "lang": "yue",
+          "text": "我。",
+          "audio": "nar-yue-0fa3aad7ff"
+        },
+        {
+          "lang": "en",
+          "text": "咖啡 means coffee.",
+          "audio": "nar-en-4a79bd7f7a"
+        },
+        {
+          "lang": "yue",
+          "text": "咖啡。",
+          "audio": "nar-yue-5863f5a361"
         }
       ]
     },
     {
       "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the complete sentence.",
+          "audio": "nar-en-8c9db7a986"
+        },
+        {
+          "lang": "yue",
+          "text": "我飲緊咖啡。",
+          "audio": "我飲緊咖啡。"
+        },
+        {
+          "lang": "en",
+          "text": "I'm drinking coffee.",
+          "audio": "nar-en-817d5ce134"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Break it down.",
+          "audio": "nar-en-210224740d"
+        },
+        {
+          "lang": "yue",
+          "text": "我。",
+          "audio": "nar-yue-0fa3aad7ff"
+        },
+        {
+          "lang": "yue",
+          "text": "飲緊。",
+          "audio": "nar-yue-b63e496af8"
+        },
+        {
+          "lang": "yue",
+          "text": "咖啡。",
+          "audio": "nar-yue-5863f5a361"
+        },
+        {
+          "lang": "en",
+          "text": "I. Drinking. Coffee.",
+          "audio": "nar-en-367170346d"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I.",
+          "audio": "nar-en-604a2adeb1"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: drinking.",
+          "audio": "nar-en-3ee0ebff82"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: coffee.",
+          "audio": "nar-en-0e048e7fec"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I'm drinking coffee.",
+          "audio": "nar-en-a1cf236123"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "茶 means tea.",
+          "audio": "nar-en-c3bca4b671"
+        },
+        {
+          "lang": "yue",
+          "text": "茶。",
+          "audio": "nar-yue-83440c4346"
+        },
+        {
+          "lang": "en",
+          "text": "水 means water.",
+          "audio": "nar-en-2c86482e7a"
+        },
+        {
+          "lang": "yue",
+          "text": "水。",
+          "audio": "nar-yue-0cbd0b360a"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: tea.",
+          "audio": "nar-en-3c728f033d"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: water.",
+          "audio": "nar-en-fb153fc14f"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Keep 我飲緊 and change the drink.",
+          "audio": "nar-en-d22d0a1288"
+        },
+        {
+          "lang": "yue",
+          "text": "我飲緊茶。",
+          "audio": "nar-yue-11382cf4d8"
+        },
+        {
+          "lang": "en",
+          "text": "I'm drinking tea.",
+          "audio": "nar-en-dfa105445d"
+        },
+        {
+          "lang": "yue",
+          "text": "我飲緊水。",
+          "audio": "nar-yue-wo-drink-water"
+        },
+        {
+          "lang": "en",
+          "text": "I'm drinking water.",
+          "audio": "nar-en-62331f0019"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I'm drinking tea.",
+          "audio": "nar-en-ce42c546d3"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I'm drinking water.",
+          "audio": "nar-en-c7adefc7f8"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "你 means you.",
+          "audio": "nar-en-2d275eb9f3"
+        },
+        {
+          "lang": "yue",
+          "text": "你。",
+          "audio": "nar-yue-6eb184b0a9"
+        },
+        {
+          "lang": "en",
+          "text": "咩 means what.",
+          "audio": "nar-en-cab5f4672b"
+        },
+        {
+          "lang": "yue",
+          "text": "咩。",
+          "audio": "nar-yue-53949e66cf"
+        },
+        {
+          "lang": "en",
+          "text": "呀 softens the question.",
+          "audio": "nar-en-5fa5066eae"
+        },
+        {
+          "lang": "yue",
+          "text": "呀。",
+          "audio": "nar-yue-ba085d3cd8"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the question.",
+          "audio": "nar-en-545c21ad43"
+        },
+        {
+          "lang": "yue",
+          "text": "你飲緊咩呀？",
+          "audio": "你飲緊咩呀？"
+        },
+        {
+          "lang": "en",
+          "text": "What are you drinking?",
+          "audio": "nar-en-f9a0c3b8ab"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Compare the statement and the question.",
+          "audio": "nar-en-82d2f3f6ef"
+        },
+        {
+          "lang": "yue",
+          "text": "我飲緊咖啡。",
+          "audio": "我飲緊咖啡。"
+        },
+        {
+          "lang": "yue",
+          "text": "你飲緊咩呀？",
+          "audio": "你飲緊咩呀？"
+        },
+        {
+          "lang": "en",
+          "text": "我 means I; 你 means you. 咖啡 is the drink; 咩 asks what. 呀 softens the question.",
+          "audio": "nar-en-6534df4da1"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I'm drinking coffee.",
+          "audio": "nar-en-a1cf236123"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I'm drinking tea.",
+          "audio": "nar-en-ce42c546d3"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
       "segments": [
         {
           "lang": "yue",
@@ -54,13 +386,66 @@
         },
         {
           "lang": "en",
-          "text": "Answer the question in Cantonese.",
-          "audio": "nar-en-b1426156dc"
+          "text": "Answer in Cantonese.",
+          "audio": "nar-en-76782ef815"
         }
-      ]
+      ],
+      "answerKind": "model",
+      "cue": {
+        "text": "你飲緊咩呀？",
+        "jyutping": "nei5 jam2 gan2 me1 aa3",
+        "english": "What are you drinking?"
+      }
     },
     {
-      "slide": 5,
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "你飲緊咩呀？",
+          "audio": "你飲緊咩呀？"
+        },
+        {
+          "lang": "en",
+          "text": "Answer in Cantonese.",
+          "audio": "nar-en-76782ef815"
+        }
+      ],
+      "answerKind": "model",
+      "cue": {
+        "text": "你飲緊咩呀？",
+        "jyutping": "nei5 jam2 gan2 me1 aa3",
+        "english": "What are you drinking?"
+      }
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "yue",
+          "text": "我飲緊茶。",
+          "audio": "nar-yue-11382cf4d8"
+        },
+        {
+          "lang": "yue",
+          "text": "水",
+          "audio": "word-cm-60"
+        },
+        {
+          "lang": "en",
+          "text": "Now say it with the cued drink.",
+          "audio": "nar-en-182cc7820e"
+        }
+      ],
+      "answerKind": "exact",
+      "cue": {
+        "text": "我飲緊茶。 + 水",
+        "jyutping": "ngo5 jam2 gan2 caa4 + seoi2",
+        "english": "I'm drinking tea. + water"
+      }
+    },
+    {
+      "slide": 24,
       "segments": [
         {
           "lang": "yue",
@@ -68,39 +453,77 @@
           "audio": "我飲緊咖啡。"
         },
         {
-          "lang": "yue",
-          "text": "茶",
-          "audio": "word-caa4"
-        },
-        {
           "lang": "en",
-          "text": "Now say it with this word.",
-          "audio": "nar-en-6f0f617ea2"
+          "text": "Turn the statement into a question asking what someone else is drinking.",
+          "audio": "nar-en-449cfd7989"
         }
-      ]
+      ],
+      "answerKind": "exact",
+      "cue": {
+        "text": "我飲緊咖啡。",
+        "jyutping": "ngo5 jam2 gan2 gaa3 fe1",
+        "english": "I'm drinking coffee."
+      }
     },
     {
-      "slide": 6,
+      "slide": 25,
       "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to a short exchange.",
+          "audio": "nar-en-f181071aca"
+        },
+        {
+          "lang": "yue",
+          "text": "你飲緊咩呀？",
+          "audio": "你飲緊咩呀？"
+        },
         {
           "lang": "yue",
           "text": "我飲緊咖啡。",
           "audio": "我飲緊咖啡。"
         },
         {
+          "lang": "yue",
+          "text": "我都飲緊咖啡。",
+          "audio": "nar-yue-also-coffee"
+        },
+        {
           "lang": "en",
-          "text": "Ask what someone else is drinking.",
-          "audio": "nar-en-275518b274"
+          "text": "A asks what B is drinking. B answers. A says: I'm drinking coffee too.",
+          "audio": "nar-en-da94ba5302"
         }
       ]
     },
     {
-      "slide": 7,
+      "slide": 26,
       "segments": [
         {
           "lang": "en",
-          "text": "Replay the narration. Answer aloud, and reveal the model only when you have finished.",
-          "audio": "nar-en-bd30d612a3"
+          "text": "Answer: I'm drinking water.",
+          "audio": "nar-en-2cc62837df"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Ask what someone is drinking.",
+          "audio": "nar-en-69c8f2b0de"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Now put it together. Ask, answer, and substitute tea, water or coffee. Use 緊 for an action happening now, and 咩 to ask what.",
+          "audio": "nar-en-dc2864121f"
         }
       ]
     }

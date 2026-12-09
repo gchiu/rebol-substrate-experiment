@@ -1,41 +1,34 @@
-# Narration pilot — spoken teaching
+# Narration pilot — What are you drinking?
 
-This directory preserves the GL-CANTONESE-SPOKEN-NARRATION-IMPLEMENTATION-01
-pilot. It is preview-only and is not part of the production curriculum.
+This directory preserves the complete spoken-teaching pilot for
+GL-CANTONESE-SPOKEN-NARRATION-03. It remains preview-only.
 
 ```text
 Chapter        Narration pilot — spoken teaching
 Main unit      Upper-Intermediate Cantonese (main-2)
 Unit id        unit-narration-pilot
 Lesson id      narration-pilot-01
-Cards          7
+Cards          28
 Narration      data/narration-pilot-01.json
 ```
 
-The lesson demonstrates:
+The lesson teaches:
 
-1. Spoken English → spoken Cantonese.
-2. Spoken Cantonese → spoken Cantonese.
-3. Oral substitution with a Cantonese cue.
-4. Oral grammatical transformation.
-5. A grammatical explanation alternating English and Cantonese examples.
+1. 我飲緊咖啡。 as a complete sentence.
+2. Its components: 我, 飲, 緊, 咖啡.
+3. Component repetition and reconstruction.
+4. 茶 and 水.
+5. Substitution within 我飲緊 ___.
+6. 你飲緊咩呀？ and the meaning of 你, 咩 and 呀.
+7. The statement/question contrast.
+8. English-to-Cantonese recall.
+9. Cantonese-to-Cantonese responses.
+10. Oral substitution and transformation.
+11. A short exchange using 都.
 
-Each card has a `narrate [...]` block. The block attaches to the preceding card
-and creates no additional slide. The application parser strips the directive
-before the Glon card engine evaluates the bundle; the sidecar supplies ordered
-audio resources.
+Every new word is presented before a recall card tests it. The sidecar supplies
+audio-only cues, exact/model answer labels and explicit goals. English
+narration uses `en-NZ-MollyNeural`; Cantonese uses `zh-HK-WanLungNeural`.
 
-Voices:
-
-```text
-English narrator   en-NZ-MollyNeural
-Cantonese speaker  zh-HK-WanLungNeural
-```
-
-English narration is compressed MP3 and deduplicated by text hash. Cantonese
-examples reuse existing recordings where available; the new model answer
-`我飲緊茶。` has a normalised WAV so the existing answer path remains
-compatible.
-
-The sidecar includes a `bundleHash`. If the lesson changes, the runtime ignores
-the sidecar rather than playing mismatched narration.
+The sidecar includes a `bundleHash`; the runtime ignores it after a lesson
+edit rather than playing mismatched narration.

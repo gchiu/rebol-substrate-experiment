@@ -12727,6 +12727,44 @@
       ],
       "used": true,
       "audioMissing": false
+    },
+    {
+      "id": "w:nar-water",
+      "traditional": "我飲緊水。",
+      "simplified": "我饮紧水。",
+      "jyutping": "ngo5 jam2 gan2 seoi2",
+      "gloss": "I'm drinking water.",
+      "pos": "phrase",
+      "audio": "nar-yue-wo-drink-water",
+      "note": "Narration pilot.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": ""
+        },
+        {
+          "char": "飲",
+          "simplified": "飲",
+          "jyutping": "jam2",
+          "gloss": ""
+        },
+        {
+          "char": "緊",
+          "simplified": "緊",
+          "jyutping": "gan2",
+          "gloss": ""
+        },
+        {
+          "char": "水",
+          "simplified": "水",
+          "jyutping": "seoi2",
+          "gloss": ""
+        }
+      ],
+      "used": true,
+      "audioMissing": false
     }
   ],
   "lessons": {
