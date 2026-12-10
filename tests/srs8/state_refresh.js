@@ -18,5 +18,6 @@ const server=await c.evaluate(async()=>{let after='',rows=[];for(;;){const r=awa
 // B3: long key, 100 events
 const longKey='cantonese-foundations:expr:'+'x'.repeat(70);await add(c,longKey,100);await c.evaluate(()=>{window.__f2=Cloud.flush()});await c.evaluate(()=>window.__f2);await wait0(c);
 const rows=await c.evaluate(async()=>{let after='',rows=[];for(;;){const r=await fetch('/api/sync?course=cantonese-foundations&after='+encodeURIComponent(after));const d=await r.json();rows.push(...(d.rows||[]));if(d.done||!d.next)break;after=d.next;}return rows.filter(r=>r.lesson.startsWith('__srs_h_')||r.lesson.startsWith('__srs_')).map(r=>({lesson:r.lesson,bytes:JSON.stringify(r.state).length,events:(r.state.history||[]).length}));});
+if(!after.item||server.ids!==2||long.maxBytes>=8192||long.pending!==0)throw new Error('state/chunk assertion failed');
 console.log(JSON.stringify({before,after,server,long:{pending:await c.evaluate(()=>Cloud.pendingCount()),debug:await c.evaluate(()=>Cloud.debug),rows:rows.length,maxBytes:Math.max(...rows.map(r=>r.bytes)),events:rows.reduce((n,r)=>n+r.events,0)}},null,1));
 await b.close();})().catch(e=>{console.error(e);process.exit(1)});

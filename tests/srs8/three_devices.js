@@ -13,5 +13,7 @@ await Promise.all(pages.map(p=>p.evaluate(()=>{window.__f=Cloud.flush();})));
 await Promise.all(pages.map(p=>p.evaluate(()=>window.__f)));
 for(const p of pages)await p.waitForFunction(()=>Cloud.pendingCount()===0,null,{timeout:30000});
 const rows=await events(pages[0]);const ev=[];for(const row of rows)for(const h of (row.state&&row.state.history)||[])if(h.itemKey&&h.itemKey.includes('s8-three-'))ev.push(h);
-console.log(JSON.stringify({shared:ev.filter(e=>e.itemKey===shared).length,all:ev.length,unique:new Set(ev.map(e=>e.id)).size,status:await Promise.all(pages.map(p=>p.evaluate(()=>Cloud.status())))},null,1));
+const result={shared:ev.filter(e=>e.itemKey===shared).length,all:ev.length,unique:new Set(ev.map(e=>e.id)).size,status:await Promise.all(pages.map(p=>p.evaluate(()=>Cloud.status())))};
+if(result.shared!==3||result.all!==result.unique||result.status.some(x=>x!=='Synced.'))throw new Error('three-device assertion failed');
+console.log(JSON.stringify(result,null,1));
 await b.close();})().catch(e=>{console.error(e);process.exit(1)});
