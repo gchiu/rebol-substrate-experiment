@@ -430,6 +430,21 @@ individual phrase playback. The logic classifies segments against
 9466 only; the FSI 30 build remains the rollback. See
 `docs/design/GL-LANGUAGES-AUDIO-PREFERENCES-01.md`.
 
+**Player UX refinement (2026-12-10).** Build `20261210-player-ux-01` on the
+curriculum preview (port 9466) separates prompt instruction, English sentence
+and encouragement using per-lesson `prompt-roles` sidecars, so the runtime does
+no English string matching. Recall/build cards now show a muted semibold
+instruction, a large sentence and a softer encouragement line (light-theme
+contrast 5.33:1 and 14.67:1). Word details use a lateral panel on wide desktop,
+a viewport-aware anchored panel on narrow desktop/tablet and a bottom sheet on
+mobile/short viewports; every mode stays above the navigation bar, scrolls
+internally, and has close-button and Escape dismissal. Character explorer is a
+centred 448 px panel. 1,002 cards across 70 lessons have roles. Validated at
+1440×900, 1280×800, 1024×768, 820×1180, 768×1024 and 390×844, plus
+125/150/200% zoom-equivalent viewports, with zero navigation overlap. The
+accepted 9456 pilot, accounts, scheduler and runtime are unchanged. See
+`docs/design/GL-LANGUAGES-PLAYER-UX-REFINEMENT-01.md`.
+
 **Cantonese curriculum audit (2026-12-10).** The 70-lesson release covers 6
 complete FSI chapters (25–30), 5 partial/adapted chapters (1–4 as 24 foundation
 lessons; 16 as one session) and 19 missing chapters (5–15, 17–24). The 1,575
@@ -671,6 +686,10 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
 ## 11. Detailed documents
 
 - `README.md` — project intro.
+- `docs/design/GL-LANGUAGES-PLAYER-UX-REFINEMENT-01.md` — 2026-12-10, build
+  `20261210-player-ux-01`: structured prompt roles (instruction / sentence /
+  encouragement) from sidecars, responsive lateral/anchored/bottom-sheet word
+  details, viewport and zoom matrix, and preview deployment identity.
 - `DESIGN.md` — normative design principles (the Substrate Principle; the
   persistent interpreter/application model).
 - `R0-S1-PHASE1.md`, `R0-S1-RESULTS.md`, `R0-ARCHITECTURE.md` — R0-on-S1.

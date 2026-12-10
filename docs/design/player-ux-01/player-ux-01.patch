@@ -1,0 +1,295 @@
+--- a/web/host.js
++++ b/web/host.js
+@@ -1408,6 +1408,7 @@
+   else enhanceBuildCards();
+   hideDuplicateEnglish();
+   updateLessonChrome();
++  applyPromptRoles();
+   const currentSlide = lessonMeta && Array.isArray(lessonMeta.slides) ? lessonMeta.slides[currentContentIndex - 1] : null;
+   const narrationPlan = currentNarrationPlan();
+   renderCue(currentSlide);
+@@ -1439,11 +1440,34 @@
+   }
+ }
+ 
++function applyPromptRoles() {
++  const slides = lessonMeta && Array.isArray(lessonMeta.slides) ? lessonMeta.slides : [];
++  const slide = slides[currentContentIndex - 1];
++  if (!slide || !slide.promptRoles) return;
++  const card = document.querySelector("#glon-root .card.recall-card, #glon-root .card.build-card");
++  if (!card) return;
++  const prompt = card.querySelector(".prompt-en");
++  if (!prompt || prompt.dataset.structured === "1") return;
++  const roles = slide.promptRoles;
++  const parts = [];
++  const standalone = !roles.sentence;
++  if (roles.instruction) parts.push("<div class='prompt-instruction" + (standalone ? " prompt-instruction-standalone" : "") + "'>" + escHtml(roles.instruction) + "</div>");
++  if (roles.sentence) parts.push("<div class='prompt-sentence'>" + escHtml(roles.sentence) + "</div>");
++  if (roles.encouragement) parts.push("<div class='prompt-encouragement'>" + escHtml(roles.encouragement) + "</div>");
++  if (!parts.length) return;
++  prompt.innerHTML = parts.join("");
++  prompt.classList.add("prompt-structured");
++  prompt.dataset.structured = "1";
++  const teacher = card.querySelector(".teacher");
++  if (teacher) teacher.hidden = true;
++}
++
+ function isRevealed() { return !!document.querySelector("#glon-root .answer, #glon-root .english"); }
+ 
+ // ---- GL-PED-2 contextual word exploration (hover/click/tap) ----------------
+ let wordPop = null;
+ let wordPinned = false;
++let wordOpenedAt = 0;
+ let wordPopAnchor = null;
+ // After a navigation/restart render, the pointer can still be over the card
+ // when the new DOM appears.  Ignore hover for a moment so the freshly shown
+@@ -1454,6 +1478,7 @@
+   wordPopAnchor = null;
+   activeCharWriter = null;
+   wordPinned = false;
++  wordOpenedAt = 0;
+ }
+ function expressionBounds(anchor) {
+   const card = anchor.closest ? anchor.closest(".card") : null;
+@@ -1476,15 +1501,89 @@
+   if (!anchor || !anchor.isConnected) return;
+   const margin = 8, gap = 10;
+   const vw = window.innerWidth, vh = window.innerHeight;
++  const nav = document.querySelector("#glon-root .card .nav");
++  const navRect = nav ? nav.getBoundingClientRect() : null;
++  const bar = document.querySelector(".bottom-bar");
++  const barH = bar ? Math.max(0, bar.getBoundingClientRect().height) : 0;
++  const usableBottom = Math.min(navRect ? navRect.top - gap : vh - barH, vh - barH) - margin;
+   const block = expressionBounds(anchor);
+-  // Measure the natural size, then choose the side with the most room.  The
+-  // expression block (target + Jyutping + audio) is never covered: the popup
+-  // sits below it, or above it when the lower half of the viewport is full.
++  if (!wordPop.querySelector(".wp-close")) {
++    const close = document.createElement("button");
++    close.type = "button";
++    close.className = "wp-close";
++    close.setAttribute("aria-label", "Close word details");
++    close.textContent = "×";
++    close.onclick = () => closeWordPop();
++    wordPop.insertBefore(close, wordPop.firstChild);
++    wordPop.setAttribute("role", "dialog");
++    wordPop.setAttribute("aria-label", "Word details");
++  }
++  wordPop.classList.remove("word-pop-lateral", "word-pop-anchored", "word-pop-sheet");
++  wordPop.style.left = "auto";
++  wordPop.style.right = "auto";
++  wordPop.style.top = "auto";
++  wordPop.style.bottom = "auto";
+   wordPop.style.maxHeight = "none";
+-  const width = wordPop.offsetWidth;
+-  const height = wordPop.offsetHeight;
++  const mobile = vw <= 700 ||
++    (vh < 560 && vw < 1000) ||
++    (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
++  if (mobile) {
++    wordPop.classList.add("word-pop-sheet");
++    wordPop.style.left = "0";
++    wordPop.style.right = "0";
++    wordPop.style.top = "auto";
++    const sheetBottom = navRect ? vh - navRect.top + margin : barH + margin;
++    wordPop.style.bottom = sheetBottom + "px";
++    wordPop.style.width = "100%";
++    wordPop.style.maxWidth = "none";
++    wordPop.style.maxHeight = Math.max(180, Math.min(vh * 0.62, usableBottom - margin)) + "px";
++    return;
++  }
++  wordPop.style.width = "";
++  const naturalW = wordPop.offsetWidth;
++  const naturalH = wordPop.offsetHeight;
++  const isChar = wordPop.classList.contains("char-mode");
++  const width = Math.min(isChar ? 448 : 352, Math.max(isChar ? 280 : 240, naturalW));
++  wordPop.style.width = Math.min(width, vw - margin * 2) + "px";
++  // Character explorer is a reading/study surface, not a word hint.  Give it
++  // a stable, tall panel that stays clear of the navigation bar; it scrolls
++  // internally when the viewport is short.
++  if (isChar) {
++    wordPop.classList.add("word-pop-anchored");
++    const panelW = Math.min(448, vw - margin * 2);
++    const avail = Math.max(200, usableBottom - margin * 2);
++    wordPop.style.width = panelW + "px";
++    wordPop.style.left = Math.max(margin, Math.round((vw - panelW) / 2)) + "px";
++    wordPop.style.top = margin + "px";
++    wordPop.style.maxHeight = avail + "px";
++    return;
++  }
++
++  if (vw >= 1100) {
++    const card = anchor.closest ? anchor.closest(".card") : null;
++    const lateralEl = (card && (card.querySelector(".target") || card.querySelector(".prompt-sentence"))) || anchor;
++    const lateral = lateralEl.getBoundingClientRect();
++    const rightSpace = vw - lateral.right - gap - margin;
++    const leftSpace = lateral.left - gap - margin;
++    const side = Math.max(rightSpace, leftSpace);
++    const sideWidth = Math.min(width, side - gap);
++    if (sideWidth >= (isChar ? 320 : 180)) {
++      const left = rightSpace >= leftSpace ? lateral.right + gap : lateral.left - gap - sideWidth;
++      wordPop.classList.add("word-pop-lateral");
++      wordPop.style.width = sideWidth + "px";
++      const top = Math.max(margin, Math.min(lateral.top, usableBottom - margin - 120));
++      wordPop.style.left = Math.max(margin, Math.min(left, vw - sideWidth - margin)) + "px";
++      wordPop.style.top = top + "px";
++      wordPop.style.maxHeight = Math.max(160, usableBottom - top - margin) + "px";
++      return;
++    }
++  }
++  wordPop.classList.add("word-pop-anchored");
++  const maxW = Math.min(width, vw - margin * 2);
++  wordPop.style.width = maxW + "px";
++  const height = Math.min(naturalH, usableBottom - margin * 2);
+   const belowTop = block.bottom + gap;
+-  const belowAvail = vh - belowTop - margin;
++  const belowAvail = usableBottom - belowTop;
+   const aboveBottom = block.top - gap;
+   const aboveAvail = aboveBottom - margin;
+   let top, available;
+@@ -1493,15 +1592,15 @@
+     top = aboveBottom - available;
+   } else if (belowAvail < 160) {
+     top = margin;
+-    available = vh - margin * 2;
++    available = usableBottom - margin * 2;
+   } else {
+     available = Math.min(height, belowAvail);
+     top = belowTop;
+   }
+   available = Math.max(120, available);
+-  top = Math.max(margin, Math.min(top, vh - available - margin));
+-  let left = block.left + (block.right - block.left) / 2 - width / 2;
+-  left = Math.max(margin, Math.min(left, vw - width - margin));
++  top = Math.max(margin, Math.min(top, usableBottom - available - margin));
++  let left = block.left + (block.right - block.left) / 2 - maxW / 2;
++  left = Math.max(margin, Math.min(left, vw - maxW - margin));
+   wordPop.style.left = left + "px";
+   wordPop.style.top = top + "px";
+   wordPop.style.maxHeight = available + "px";
+@@ -1536,6 +1635,7 @@
+     (gloss ? "<div class='wp-gloss'>" + escHtml(gloss) + "</div>" : "<div class='wp-gloss wp-none'>Meaning not available</div>") +
+     "<div class='wp-note'>Lexical data not available for this word</div>";
+   wordPopAnchor = el;
++  wordOpenedAt = performance.now();
+   document.body.appendChild(wordPop);
+   placeWordPop(el, ev);
+ }
+@@ -1563,6 +1663,7 @@
+     (chars ? "<div class='wp-char-explore' role='group' aria-label='Stroke order & character formation'><div class='wp-char-title'>Stroke order &amp; character formation</div><div class='wp-char-hint'>Tap a character to see its animated strokes.</div><div class='wp-chars'>" + chars + "</div></div>" : "") +
+     "<div class='wp-actions'>" + audio + "</div>";
+   wordPopAnchor = el;
++  wordOpenedAt = performance.now();
+   document.body.appendChild(wordPop);
+   placeWordPop(el, ev);
+ }
+@@ -1761,12 +1862,13 @@
+   const root = document.getElementById("glon-root");
+   if (!root) return;
+   const find = (t) => t.closest(".seg[data-seg-id]");
++  const coarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+   root.addEventListener("mouseover", (e) => {
+-    if (wordPinned || performance.now() < suppressWordPopUntil) return;
++    if (coarsePointer || wordPinned || performance.now() < suppressWordPopUntil) return;
+     const s = find(e.target);
+     if (s && s.getAttribute("data-seg-id") !== "99") showWord(s, e);
+   });
+-  root.addEventListener("mouseout", (e) => { if (!wordPinned && wordPop) closeWordPop(); });
++  root.addEventListener("mouseout", (e) => { if (!coarsePointer && !wordPinned && wordPop) closeWordPop(); });
+   root.addEventListener("click", (e) => { const s = find(e.target); if (s && s.getAttribute("data-seg-id") !== "99") { e.stopPropagation(); showWord(s, e); wordPinned = true; } });
+   root.addEventListener("touchstart", (e) => { const s = find(e.target); if (s && s.getAttribute("data-seg-id") !== "99") { showWord(s, e); wordPinned = true; } }, { passive: true });
+   document.addEventListener("click", (e) => {
+@@ -1774,7 +1876,10 @@
+     if (c && wordPop && wordPop.contains(c)) { e.stopPropagation(); showCharacter(c.getAttribute("data-char")); return; }
+     const b = e.target.closest && e.target.closest("[data-word-audio]");
+     if (b) playWordAudio(b.getAttribute("data-word-audio"));
+-    if (wordPop && !wordPop.contains(e.target)) closeWordPop();
++    if (wordPop && !wordPop.contains(e.target)) {
++      const onSegment = e.target.closest && e.target.closest(".seg[data-seg-id]");
++      if (!onSegment && performance.now() - wordOpenedAt > 120) closeWordPop();
++    }
+   });
+   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeWordPop(); });
+   window.addEventListener("resize", () => { if (wordPop) placeWordPop(); });
+--- a/web/style.css
++++ b/web/style.css
+@@ -5,7 +5,7 @@
+ 
+ @font-face {
+   font-family: 'CantoFont';
+-  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261210-audio-prefs-01') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261210-player-ux-01') format('truetype');
+   font-weight: normal; font-style: normal; font-display: block;
+ }
+ 
+@@ -130,6 +130,12 @@
+ .teacher { font-size: .74rem; color: var(--muted); max-width: 52rem; line-height: 1.5; text-transform: uppercase; letter-spacing: .09em; font-weight: 800; }
+ .teacher-note { font-size: .92rem; color: var(--muted); max-width: 44rem; line-height: 1.45; }
+ .prompt-en { font-size: clamp(1.5rem, 2.7vw, 2.35rem); color: var(--text); font-weight: 700; max-width: 60rem; line-height: 1.45; overflow-wrap: anywhere; }
++.prompt-en.prompt-structured { font-weight: 400; }
++.prompt-instruction { font-size: clamp(1rem, 1.3vw, 1.15rem); font-weight: 600; color: var(--muted); letter-spacing: .01em; line-height: 1.4; margin-bottom: .35rem; }
++.prompt-sentence { font-size: clamp(1.65rem, 3vw, 2.6rem); font-weight: 700; color: var(--text); line-height: 1.4; overflow-wrap: anywhere; }
++.prompt-instruction-standalone { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; color: var(--text); line-height: 1.5; }
++.prompt-encouragement { font-size: clamp(.98rem, 1.2vw, 1.08rem); font-weight: 500; color: var(--muted); line-height: 1.5; margin-top: .55rem; }
++
+ .card.progressive { gap: .8rem; }
+ .target.small { font-size: clamp(2rem, 5vw, 3.2rem); }
+ .prompt-target { margin: .35rem 0 .55rem; }
+@@ -322,6 +328,16 @@
+ .word-pop .wp-actions{margin:.4rem 0}
+ .word-pop .wp-note{font-size:.72rem;color:var(--muted)}
+ .word-pop .wp-audio{margin:0 auto}
++.word-pop{width:min(22rem,calc(100vw - 16px));padding-top:1.7rem}
++.word-pop .wp-close{position:absolute;top:.35rem;right:.45rem;z-index:2;width:2rem;height:2rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted);font-size:1.15rem;line-height:1;cursor:pointer}
++.word-pop .wp-close:hover,.word-pop .wp-close:focus-visible{color:var(--text);border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
++.word-pop.word-pop-lateral{text-align:left;width:min(22rem,32vw)}
++.word-pop.word-pop-lateral .wp-target,.word-pop.word-pop-lateral .wp-actions{text-align:center}
++.word-pop.word-pop-anchored{width:min(20rem,calc(100vw - 16px))}
++.word-pop.word-pop-sheet{left:0!important;right:0!important;top:auto!important;width:100%!important;max-width:none!important;border-radius:16px 16px 0 0;text-align:left;box-shadow:0 -12px 40px rgba(0,0,0,.22)}
++.word-pop.word-pop-sheet .wp-target,.word-pop.word-pop-sheet .wp-actions{text-align:center}
++.word-pop.char-mode.word-pop-sheet{width:100%!important}
++
+ /* Punctuation groups (id 99) carry no semantic colour/underline. */
+ .seg[data-seg-id="99"]{color:inherit;border-bottom:none;padding:0}
+ .wp-none{color:var(--muted);font-style:italic}
+@@ -352,7 +368,7 @@
+ .goals-actions{flex:0 0 auto;display:flex;gap:.7rem;align-items:center;border-top:1px solid var(--border);padding-top:.8rem;position:sticky;bottom:0;background:#fff;z-index:1}
+ .goals-actions .start{flex:1;background:#182235;color:#fff;border:0;border-radius:8px;padding:.8rem 1rem;font-weight:800;font-size:1rem;cursor:pointer}
+ .lesson-page .stage{flex:1 1 auto;padding:0;display:flex;align-items:stretch;justify-content:center;background:#f0f2f6;overflow:hidden;min-height:0}
+-.lesson-page .card{max-width:72rem;width:100%;margin:0 auto;border-radius:0;border:0;border-left:1px solid var(--border);border-right:1px solid var(--border);box-shadow:none;height:100%;min-height:0;justify-content:flex-start;padding:clamp(1.25rem,2.5vw,2.5rem) clamp(1rem,2.5vw,2.5rem) 1rem;display:flex;flex-direction:column;overflow:hidden}
++.lesson-page .card{max-width:64rem;width:100%;margin:0 auto;border-radius:0;border:0;border-left:1px solid var(--border);border-right:1px solid var(--border);box-shadow:none;height:100%;min-height:0;justify-content:flex-start;padding:clamp(1.25rem,2.5vw,2.5rem) clamp(1rem,2.5vw,2.5rem) 1rem;display:flex;flex-direction:column;overflow:hidden}
+ .lesson-page .card .card-main{flex:1 1 auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.65rem,1.5vw,1.15rem);min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:.25rem}
+ @supports (justify-content: safe center){.lesson-page .card .card-main{justify-content:safe center}}
+ .lesson-page .card .nav{margin-top:0;flex:0 0 auto;width:100%;border-top:1px solid var(--border);padding-top:.8rem;background:var(--surface)}
+--- a/web/student/app.js
++++ b/web/student/app.js
+@@ -395,6 +395,21 @@
+   };
+ }
+ 
++async function loadPromptRoles(lessonId, meta) {
++  if (!meta || !Array.isArray(meta.slides)) return;
++  try {
++    const res = await fetch(window.glonVer("../prompt-roles/" + encodeURIComponent(lessonId) + ".json"), { cache: "no-cache" });
++    if (!res.ok) return;
++    const plan = await res.json();
++    for (const card of (plan.cards || [])) {
++      const slide = meta.slides[(card.slide || 0) - 1];
++      if (slide && card.roles) slide.promptRoles = card.roles;
++    }
++  } catch (e) {
++    console.warn("[prompt-roles] unavailable", e.message);
++  }
++}
++
+ async function loadNarrationSidecar(lessonId, meta) {
+   if (!meta || !meta.bundleHash || !Array.isArray(meta.slides)) return;
+   try {
+@@ -909,6 +924,7 @@
+     const meta = parseLessonMeta(src, les);
+     meta.targetLanguage = courseTargetLanguage();
+     meta.targetLanguageLabel = courseTargetLanguageLabel();
++    await loadPromptRoles(les.id, meta);
+     await loadNarrationSidecar(les.id, meta);
+     metaCache[les.id] = meta;
+     const p = progressFor(les.id) || {};

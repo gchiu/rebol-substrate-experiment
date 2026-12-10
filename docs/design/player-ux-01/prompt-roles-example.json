@@ -1,0 +1,119 @@
+{
+  "schema": "glon-prompt-roles",
+  "version": 1,
+  "lessonId": "fsi-original-25-day-01",
+  "cards": [
+    {
+      "slide": 3,
+      "roles": {
+        "instruction": "Build the sentence in Cantonese",
+        "sentence": "Although I am sleepy, I cannot get to sleep.",
+        "encouragement": "Take your time."
+      }
+    },
+    {
+      "slide": 5,
+      "roles": {
+        "instruction": "Say in Cantonese",
+        "sentence": "Although I am sleepy, I cannot get to sleep.",
+        "encouragement": "Take your time."
+      }
+    },
+    {
+      "slide": 7,
+      "roles": {
+        "instruction": "Listen, then answer in Cantonese",
+        "sentence": "You are so busy — do you still practise Cantonese?",
+        "encouragement": "Take your time. Replay the question if you need it."
+      }
+    },
+    {
+      "slide": 9,
+      "roles": {
+        "instruction": "Combine the statements in Cantonese",
+        "sentence": "Hong Kong is very hot. I do not like swimming.",
+        "encouragement": "Take your time. Replay the narration if you need it."
+      }
+    },
+    {
+      "slide": 11,
+      "roles": {
+        "instruction": "Combine the statements in Cantonese",
+        "sentence": "Things are expensive. He bought a lot.",
+        "encouragement": "Take your time. Replay the narration if you need it."
+      }
+    },
+    {
+      "slide": 13,
+      "roles": {
+        "instruction": "Combine the statements in Cantonese",
+        "sentence": "He does not like films. He loves television.",
+        "encouragement": "Take your time. Replay the narration if you need it."
+      }
+    },
+    {
+      "slide": 15,
+      "roles": {
+        "instruction": "Combine the statements in Cantonese",
+        "sentence": "He can speak Cantonese. He is afraid to speak.",
+        "encouragement": "Take your time. Replay the narration if you need it."
+      }
+    },
+    {
+      "slide": 17,
+      "roles": {
+        "instruction": "Combine the statements in Cantonese",
+        "sentence": "He studies hard. He cannot graduate.",
+        "encouragement": "Take your time. Replay the narration if you need it."
+      }
+    },
+    {
+      "slide": 19,
+      "roles": {
+        "instruction": "Combine the statements in Cantonese",
+        "sentence": "He is already married. He still has many girlfriends.",
+        "encouragement": "Take your time. Replay the narration if you need it."
+      }
+    },
+    {
+      "slide": 21,
+      "roles": {
+        "instruction": "Change the sentence in Cantonese",
+        "sentence": "Although I have studied Cantonese for two years, sometimes I still cannot understand.",
+        "encouragement": "Take your time. Replay the narration if you need it."
+      }
+    },
+    {
+      "slide": 23,
+      "roles": {
+        "instruction": "Change the sentence in Cantonese",
+        "sentence": "Although he is unwell, he still goes to work.",
+        "encouragement": "Take your time. Replay the narration if you need it."
+      }
+    },
+    {
+      "slide": 25,
+      "roles": {
+        "instruction": "Role-play A: ask whether the other person still practises despite being busy. Use the frame 你咁忙，仲有冇…呀？",
+        "sentence": null,
+        "encouragement": "Take your time."
+      }
+    },
+    {
+      "slide": 26,
+      "roles": {
+        "instruction": "Role-play B: answer that although you are busy, you practise every day. Use 雖然…但係… and drop the second subject if it is the same.",
+        "sentence": null,
+        "encouragement": "Take your time."
+      }
+    },
+    {
+      "slide": 28,
+      "roles": {
+        "instruction": "Say one true contrast from your week with 雖然…但係….",
+        "sentence": null,
+        "encouragement": "Take your time."
+      }
+    }
+  ]
+}
