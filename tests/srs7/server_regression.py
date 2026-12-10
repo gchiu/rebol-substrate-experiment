@@ -2,7 +2,7 @@ import json, ssl, http.client, urllib.parse, time, statistics, os, base64, secre
 HOST=os.environ.get('S7_HOST','160.30.240.168'); PORT=int(os.environ.get('S7_PORT','9456')); ctx=ssl._create_unverified_context()
 STU='Basic '+base64.b64encode((os.environ.get('S7_BASIC_USER','canto')+':'+os.environ.get('S7_BASIC_PASS','test')).encode()).decode()
 TEA='Basic '+base64.b64encode((os.environ.get('S7_TEACHER_USER','teacher')+':'+os.environ.get('S7_TEACHER_PASS','test')).encode()).decode()
-def req(path, method='GET', body=None, headers=None, auth=None):
+def req(path, method='GET', body=None, headers=None, auth=STU):
     c=http.client.HTTPSConnection(HOST,PORT,context=ctx,timeout=30)
     h=dict(headers or {}); data=body.encode() if isinstance(body,str) else body
     if auth: h['Authorization']=auth
