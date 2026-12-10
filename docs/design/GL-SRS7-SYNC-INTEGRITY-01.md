@@ -167,7 +167,7 @@ is unchanged.
 | Application | `app9457.glon`, SHA-256 `d616d02a47278eba29e2325aa35cc74093ed10fe91b75d4142dfeec647aa7e4e` |
 | `web/student/cloud.js` | SHA-256 `b6634fad821d2430b785a7734a1af405e41feaebcf5e92eb9c2c98095b8ae4fb` |
 | `web/student/learner.js` | SHA-256 `04789591504ef80036ff94bfe6cb0af202b30a5ce9654984178b5b2424444448` |
-| Caddyfile | SHA-256 `0e17e6a38583a1b45b40576f04c9e43df7787cbdf41e6a5b0a6f9d5ba4e42f0a` |
+| Caddyfile | SHA-256 `e40da85e2d44c297d7831da20a103abeb007ae1de2ab09d5d0e72a09e99042a7` |
 | Served build | `20261210-srs7` |
 | Caddy | v2.11.9 |
 
