@@ -1,0 +1,44 @@
+--- a/web/student/scheduler.glon
++++ b/web/student/scheduler.glon
+@@ -19,20 +19,27 @@
+     either < e 130 [ 130 ] [ either > e 300 [ 300 ] [ e ] ]
+ ]
+ sm2-max1: func [n] [ either < n 1 [ 1 ] [ n ] ]
++sm2-cap: func [n] [
++    either < n 1 [ 1 ] [ either > n 3650 [ 3650 ] [ n ] ]
++]
+ sm2-scale: func [interval ease100] [ / * interval ease100 100 ]
+ sm2-scale13: func [interval ease100] [ / * * interval ease100 13 100 10 ]
+ sm2-good: func [interval reps ease100] [
+-    either = reps 0 [ 1 ] [ either = reps 1 [ 6 ] [ sm2-scale interval ease100 ] ]
++    either = reps 0 [ 1 ] [ either = reps 1 [ 6 ] [ sm2-cap sm2-scale interval ease100 ] ]
+ ]
+ sm2-easy: func [interval reps ease100] [
+-    either = reps 0 [ 4 ] [ sm2-scale13 interval ease100 ]
++    either = reps 0 [ 4 ] [ sm2-cap sm2-scale13 interval ease100 ]
+ ]
+-sm2-hard: func [interval] [ sm2-max1 / * interval 12 10 ]
++sm2-hard: func [interval] [ sm2-cap sm2-max1 / * interval 12 10 ]
+ sm2-dec: func [e] [ sm2-clamp-ease - e 20 ]
+ sm2-hard-dec: func [e] [ sm2-clamp-ease - e 15 ]
+ sm2-easy-inc: func [e] [ sm2-clamp-ease + e 15 ]
+-;; due = now + max(1, interval)
+-sm2-due: func [now ni] [ x: do [ sm2-max1 ni ] + now x ]
++;; due = now + max(1, interval), capped at ten years.  SRS8 policy v2.
++sm2-due: func [now ni] [
++    x: do [ sm2-max1 ni ]
++    either > x 3650 [ x: 3650 ] [ none ]
++    + now x
++]
+ 
+ ;; sm2 state rating now -> [interval ease100 reps due]
+ sm2: func [state rating now] [
+@@ -60,6 +67,7 @@
+         ne: do [ sm2-easy-inc ease100 ]
+         nr: do [ + reps 1 ]
+     ]]]
++    ni: do [ sm2-cap ni ]
+     nd: do [ sm2-due now ni ]
+     reduce [ni ne nr nd]
+ ]
+\ No newline at end of file

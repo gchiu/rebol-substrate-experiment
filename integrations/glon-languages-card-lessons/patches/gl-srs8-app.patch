@@ -1,0 +1,204 @@
+--- a/app9457.glon
++++ b/app9457.glon
+@@ -22,6 +22,14 @@
+ app/state-max: 8192
+ app/auth-body-max: 1024
+ 
++app/prefix?: func [s p] [
++    either < s/length s s/length p [ 0 ] [
++        str-eq s/span s 0 s/length p p
++    ]
++]
++app/srs-history?: func [s] [ app/prefix? s "__srs_h_" ]
++app/srs-base?: func [s] [ app/prefix? s "__srs_" ]
++
+ ;; Small JSON helpers.  Glon source strings have no escape sequences, so the
+ ;; characters JSON needs are built as byte strings.
+ app/jq: mk-string reduce [ 34 ]
+@@ -278,11 +286,28 @@
+         func [e] [ app/error-json request 500 "state validation prepare failed" ]
+ ]
+ 
+-app/save-sql-1: s/+ "INSERT INTO student_lessons(student_id,course_id,lesson_id,started,completed,last_slide,version,state_json,updated_at) VALUES (?,?,?,?,?,?,1,?,strftime('%s','now')) ON CONFLICT(student_id,course_id,lesson_id) DO UPDATE SET " "started=CASE WHEN student_lessons.started=1 OR excluded.started=1 THEN 1 ELSE 0 END,completed=CASE WHEN student_lessons.completed=1 OR excluded.completed=1 THEN 1 ELSE 0 END,"
+-app/save-sql: s/+ app/save-sql-1 "last_slide=MAX(student_lessons.last_slide,excluded.last_slide),version=student_lessons.version+1,state_json=excluded.state_json,updated_at=strftime('%s','now') WHERE student_lessons.version=? RETURNING version"
++app/save-head: "INSERT INTO student_lessons(student_id,course_id,lesson_id,started,completed,last_slide,version,state_json,updated_at) VALUES (?,?,?,?,?,?,1,?,strftime('%s','now')) ON CONFLICT(student_id,course_id,lesson_id) DO UPDATE SET "
++app/save-flags: "started=CASE WHEN student_lessons.started=1 OR excluded.started=1 THEN 1 ELSE 0 END,completed=CASE WHEN student_lessons.completed=1 OR excluded.completed=1 THEN 1 ELSE 0 END,last_slide=MAX(student_lessons.last_slide,excluded.last_slide),version=student_lessons.version+1,"
++app/save-sql: s/+ s/+ app/save-head app/save-flags "state_json=excluded.state_json,updated_at=strftime('%s','now') WHERE student_lessons.version=? RETURNING version"
++
++app/save-history-sql: s/+ s/+ app/save-head app/save-flags "state_json=json_set(excluded.state_json,'$.history',(SELECT json_group_array(json(value)) FROM (SELECT value FROM json_each(student_lessons.state_json,'$.history') UNION SELECT value FROM json_each(excluded.state_json,'$.history')))),updated_at=strftime('%s','now') WHERE student_lessons.version=? RETURNING version"
++
++app/save-base-sql: s/+ s/+ app/save-head app/save-flags "state_json=json_patch(student_lessons.state_json,excluded.state_json),updated_at=strftime('%s','now') WHERE student_lessons.version=? RETURNING version"
+ 
+ app/save-store: func [request row course lesson started completed slide state base] [
+-    sqlite/prepare app/db app/save-sql
++    either app/srs-history? lesson [
++        app/save-store-sql request row course lesson started completed slide state base app/save-history-sql
++    ] [
++        either app/srs-base? lesson [
++            app/save-store-sql request row course lesson started completed slide state base app/save-base-sql
++        ] [
++            app/save-store-sql request row course lesson started completed slide state base app/save-sql
++        ]
++    ]
++]
++
++app/save-store-sql: func [request row course lesson started completed slide state base sql] [
++    sqlite/prepare app/db sql
+         func [st] [
+             sqlite/bind-int st 1 app/student-id row
+                 func [b1] [
+@@ -437,8 +462,60 @@
+ 
+ ;; ---- login -----------------------------------------------------------------
+ 
++app/client-ip: func [request] [
++    h: http/header request "X-Forwarded-For"
++    either h [
++        i: app/find-byte h 0 44
++        either < i 0 [ h ] [ s/span h 0 i ]
++    ] [ none ]
++]
++
+ app/rate-key: func [username] [ s/+ "u:" username ]
+ 
++app/ip-rate-check: func [request cont failure] [
++    ip: app/client-ip request
++    either ip [
++        key: s/+ "ip:" ip
++        sqlite/prepare app/db "SELECT failures FROM login_rate WHERE key=? AND expires_at > strftime('%s','now') AND failures >= 30"
++            func [st] [
++                sqlite/bind-text st 1 key
++                    func [b] [
++                        sqlite/step st
++                            func [row] [
++                                sqlite/finalize st
++                                    func [f] [
++                                        either row [
++                                            app/error-json request 429 "too many authentication attempts from this client"
++                                        ] [ cont ]
++                                    ]
++                                    func [e] [ sqlite/finalize st func [f] [ failure e ] func [e2] [ failure e ] ]
++                            ]
++                            func [e] [ sqlite/finalize st func [f] [ failure e ] func [e2] [ failure e ] ]
++                    ]
++                    func [e] [ sqlite/finalize st func [f] [ failure e ] func [e2] [ failure e ] ]
++            ]
++            func [e] [ failure e ]
++    ] [ cont ]
++]
++
++app/ip-rate-fail: func [request] [
++    ip: app/client-ip request
++    either ip [
++        key: s/+ "ip:" ip
++        sqlite/prepare app/db "INSERT INTO login_rate(key,failures,expires_at) VALUES (?,1,strftime('%s','now')+300) ON CONFLICT(key) DO UPDATE SET failures=CASE WHEN login_rate.expires_at <= strftime('%s','now') THEN 1 ELSE login_rate.failures+1 END,expires_at=CASE WHEN login_rate.expires_at <= strftime('%s','now') THEN strftime('%s','now')+300 ELSE login_rate.expires_at END"
++            func [st] [
++                sqlite/bind-text st 1 key
++                    func [b] [
++                        sqlite/step st
++                            func [x] [ sqlite/finalize st func [f] [ none ] func [e] [ none ] ]
++                            func [e] [ sqlite/finalize st func [f] [ none ] func [e2] [ none ] ]
++                    ]
++                    func [e] [ sqlite/finalize st func [f] [ none ] func [e2] [ none ] ]
++            ]
++            func [e] [ none ]
++    ] [ none ]
++]
++
+ app/login-rate-check: func [request username cont failure] [
+     key: app/rate-key username
+     sqlite/prepare app/db "SELECT failures FROM login_rate WHERE key=? AND expires_at > strftime('%s','now') AND failures >= 5"
+@@ -507,6 +584,7 @@
+                         ] [
+                             app/error-json request 401 "invalid username or password"
+                             app/login-rate-fail username
++                            app/ip-rate-fail request
+                         ]
+                     ]
+                     func [e] [ app/error-json request 500 "password compare failed" ]
+@@ -529,6 +607,7 @@
+                                         app/login-user-row request username password row
+                                     ] [
+                                         app/error-json request 401 "invalid username or password"
++                                        app/ip-rate-fail request
+                                     ]
+                                 ]
+                                 func [e] [ app/error-json request 500 "login finalize failed" ]
+@@ -627,9 +706,13 @@
+             either either < s/length username 3 [ 1 ] [ > s/length username 64 ] [
+                 app/error-json request 401 "invalid username or password"
+             ] [
+-                app/login-rate-check request username
+-                    func [] [ app/login-lookup request username password ]
+-                    func [e] [ app/error-json request 500 "login rate check failed" ]
++                app/ip-rate-check request
++                    func [] [
++                        app/login-rate-check request username
++                            func [] [ app/login-lookup request username password ]
++                            func [e] [ app/error-json request 500 "login rate check failed" ]
++                    ]
++                    func [e] [ app/error-json request 500 "IP rate check failed" ]
+             ]
+         ] [
+             app/error-json request 400 "username and password required"
+@@ -690,6 +773,7 @@
+ 
+ app/sync-body: ""
+ app/sync-count: 0
++app/sync-limit: 200
+ app/sync-last: ""
+ app/sync-full: 0
+ 
+@@ -731,7 +815,7 @@
+     either = app/sync-full 1 [ none ] [
+         piece: app/sync-row-json row
+         either either = app/sync-count 0 [ 1 ] [
+-            <= + s/length app/sync-body s/length piece 48000
++            <= + s/length app/sync-body s/length piece 262144
+         ] [
+             app/sync-body: s/+ app/sync-body either = app/sync-count 0 [ piece ] [ s/+ "," piece ]
+             app/sync-count: + app/sync-count 1
+@@ -744,7 +828,7 @@
+ 
+ app/sync-finish: func [request] [
+     done: either = app/sync-full 1 [ 0 ] [
+-        either < app/sync-count 8 [ 1 ] [ 0 ]
++        either < app/sync-count app/sync-limit [ 1 ] [ 0 ]
+     ]
+     body: "{"
+     body: s/+ body app/jstr "rows"
+@@ -766,24 +850,29 @@
+     after: app/q request "after"
+     either after [ none ] [ after: "" ]
+     course: app/q request "course"
++    history: app/q request "history"
++    include: either history [ either str-eq history "0" [ 0 ] [ 1 ] ] [ 1 ]
+     either course [
+         either app/valid-course course [
+-            app/sync-query request row course after
++            app/sync-query request row course after include
+         ] [
+             app/error-json request 400 "invalid course"
+         ]
+     ] [
+-        app/sync-query request row app/course after
++        app/sync-query request row app/course after include
+     ]
+ ]
+ 
+-app/sync-query: func [request row course after] [
++app/sync-sql: "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=? AND course_id=? AND lesson_id > ? ORDER BY lesson_id LIMIT 200"
++app/sync-sql-no-history: "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=? AND course_id=? AND lesson_id > ? AND lesson_id NOT LIKE '__srs_h_%' ORDER BY lesson_id LIMIT 200"
++
++app/sync-query: func [request row course after includeHistory] [
+     app/sync-body: ""
+     app/sync-count: 0
+     app/sync-last: after
+     app/sync-full: 0
+-    sqlite/prepare app/db
+-        "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=? AND course_id=? AND lesson_id > ? ORDER BY lesson_id LIMIT 8"
++    sql: either includeHistory [ app/sync-sql ] [ app/sync-sql-no-history ]
++    sqlite/prepare app/db sql
+         func [st] [
+             sqlite/bind-int st 1 app/student-id row
+                 func [b1] [

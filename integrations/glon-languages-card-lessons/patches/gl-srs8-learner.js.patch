@@ -1,0 +1,73 @@
+--- a/web/student/learner.js
++++ b/web/student/learner.js
+@@ -4,6 +4,7 @@
+ "use strict";
+ 
+ const PROFILE_KEY = "glon-l3-profiles-v1";
++const SCHEDULER_VERSION = 2;
+ const ACTIVE_KEY = "glon-l3-active-v1";
+ const DAY_MS = 86400000;
+ 
+@@ -75,6 +76,12 @@
+   return state;
+ }
+ 
++function notifyStateChanged() {
++  if (typeof window !== "undefined" && typeof window.dispatchEvent === "function" && typeof CustomEvent !== "undefined") {
++    window.dispatchEvent(new CustomEvent("glon-state-changed"));
++  }
++}
++
+ function ensureItemHistories(profile) {
+   for (const modalities of Object.values((profile && profile.items) || {})) {
+     for (const state of Object.values(modalities || {})) ensureItemHistory(state);
+@@ -137,8 +144,9 @@
+ // (day, event id, canonical JSON), then replayed through the same pure
+ // scheduler used for live grading.  Two devices that hold the same event union
+ // therefore derive byte-identical interval/ease/reps/due/lapses values.
+-function rebuildItemStates(profile, scheduleFn) {
++function rebuildItemStates(profile, scheduleFn, only) {
+   if (!profile || typeof scheduleFn !== "function") return false;
++  const allowed = only instanceof Set ? only : (Array.isArray(only) ? new Set(only) : null);
+   const groups = new Map();
+   for (const h of (profile.history || [])) {
+     if (!h || typeof h.itemKey !== "string" || !h.itemKey) continue;
+@@ -147,6 +155,7 @@
+     const ts = Number(h.ts);
+     if (!isFinite(rating) || !isFinite(ts)) continue;
+     const k = h.itemKey + "\u0000" + h.modality;
++    if (allowed && !allowed.has(k)) continue;
+     if (!groups.has(k)) groups.set(k, []);
+     groups.get(k).push(h);
+   }
+@@ -181,7 +190,7 @@
+   const id = "learner-" + Math.random().toString(36).slice(2, 9);
+   return {
+     id, name: name || "Learner", created: nowDay(),
+-    prefs: { dailyNew: 10, showJyutping: true, showEnglish: true, speed: 1.0 },
++    prefs: { dailyNew: 10, showJyutping: true, showEnglish: true, speed: 1.0, schedulerVersion: SCHEDULER_VERSION },
+     courses: [],           // [{courseId, enrolled, lessonProgress:{lessonId:{completed, best}}}]
+     items: {},             // itemKey -> {reading, listening, recall, character} each an itemState
+     history: []            // [{ts, itemKey, modality, rating, interval, due}]
+@@ -225,6 +234,8 @@
+ // Apply a review rating via the injected scheduler function.
+ function review(profile, key, modality, rating, now, scheduleFn) {
+   const st = itemState(profile, key, modality, now);
++  profile.prefs = profile.prefs || {};
++  profile.prefs.schedulerVersion = SCHEDULER_VERSION;
+   const [interval, ease100, reps, due] = scheduleFn([st.interval, st.ease100, st.reps, st.due], rating, now);
+   st.interval = interval; st.ease100 = ease100; st.reps = reps; st.due = due;
+   if (rating === 0) st.lapses++;
+@@ -245,10 +256,10 @@
+ }
+ 
+ const Learner = {
+-  PROFILE_KEY, ACTIVE_KEY, DAY_MS, newProfile, newItemState, itemKey,
++  PROFILE_KEY, ACTIVE_KEY, DAY_MS, SCHEDULER_VERSION, newProfile, newItemState, itemKey,
+   courseItemKey, normalizeExpression, newEventId, mergeHistory,
+   mergeItemState, mergeLessonProgress, rebuildItemStates,
+-  ensureItemHistory, ensureItemHistories,
++  ensureItemHistory, ensureItemHistories, notifyStateChanged,
+   loadProfiles, saveProfiles, activeId, setActive, getActive, itemState,
+   review, dueItems, nowDay, setClock,
+ };

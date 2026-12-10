@@ -1,0 +1,219 @@
+--- a/web/student/cloud.js
++++ b/web/student/cloud.js
+@@ -16,6 +16,7 @@
+   const ACCOUNT_KEY = "glon-cloud-profile-v1";
+   const SESSION_STUDENT_KEY = "glon-cloud-student-v1";
+   const VERSIONS_KEY = "glon-cloud-versions-v1";
++  const QUARANTINE_KEY = "glon-cloud-quarantine-v1";
+   const BACKUP_KEY = "glon-cloud-backup-v1";
+   const PAGE_LESSON_LIMIT = 8;
+   const COURSE_ROW = "__course__";
+@@ -208,6 +209,7 @@
+     pending = new Set();
+     previous = new Map();
+     generation.clear();
++    L.notifyStateChanged();
+     setStatus("Signed out. Local progress remains on this device.");
+     renderUI();
+   }
+@@ -218,6 +220,7 @@
+   function coursePrefix() { return courseId() + ":"; }
+   const SRS_PREFIX = "__srs_";
+   const SRS_HISTORY_CHUNK = 40;
++  const SRS_HISTORY_MAX_BYTES = 7000;
+ 
+   function fnv1a(text, seed) {
+     let h = seed >>> 0;
+@@ -228,6 +231,7 @@
+   function srsRowId(key) { return SRS_PREFIX + srsHash(key); }
+   function srsRows(profile) {
+     const rows = {};
++    const encoder = new TextEncoder();
+     const prefix = coursePrefix();
+     for (const [key, modalities] of Object.entries(profile.items || {})) {
+       if (!key.startsWith(prefix)) continue;
+@@ -241,12 +245,21 @@
+       }
+       rows[id] = { items: { [key]: clean }, history: [] };
+       const hist = (profile.history || []).filter((h) => h && h.itemKey === key);
+-      for (let i = 0; i < hist.length; i += SRS_HISTORY_CHUNK) {
+-        rows["__srs_h_" + hash + "_" + (i / SRS_HISTORY_CHUNK)] = {
+-          items: {},
+-          history: hist.slice(i, i + SRS_HISTORY_CHUNK),
+-        };
++      // Bound each chunk by serialized bytes as well as event count.  A long
++      // item key can make 40 events exceed the 8,192-byte state limit and block
++      // every later save behind that row.
++      let chunk = [], bytes = 0, ci = 0;
++      const flushChunk = () => {
++        if (!chunk.length) return;
++        rows["__srs_h_" + hash + "_" + ci] = { items: {}, history: chunk };
++        ci += 1; chunk = []; bytes = 0;
++      };
++      for (const h of hist) {
++        const size = encoder.encode(JSON.stringify(h)).length + 1;
++        if (chunk.length && (chunk.length >= SRS_HISTORY_CHUNK || bytes + size > SRS_HISTORY_MAX_BYTES)) flushChunk();
++        chunk.push(h); bytes += size;
+       }
++      flushChunk();
+     }
+     return rows;
+   }
+@@ -326,7 +339,7 @@
+     return false;
+   }
+ 
+-  function applyServerRow(profile, row) {
++  function applyServerRow(profile, row, historySink) {
+     const c = courseOf(profile, row.course || courseId(), true);
+     if (row.lesson === COURSE_ROW) {
+       const prefix = coursePrefix();
+@@ -350,7 +363,11 @@
+         for (const state of Object.values(profile.items[key] || {})) L.ensureItemHistory(state);
+       }
+       if (row.state && Array.isArray(row.state.history)) {
+-        profile.history = L.mergeHistory(profile.history || [], row.state.history);
++        if (historySink) {
++          const arr = row.state.history;
++          if (arr.some((h) => h && !h.id)) historySink.groups.push(arr);
++          else historySink.ids.push(...arr);
++        } else profile.history = L.mergeHistory(profile.history || [], row.state.history);
+       }
+       return false;
+     }
+@@ -385,20 +402,27 @@
+         for (const modalityState of Object.values(state || {})) L.ensureItemHistory(modalityState);
+       }
+       if (Array.isArray(row.state.history)) {
+-        const localHist = (profile.history || []).filter(
+-          (h) => !h || !String(h.itemKey || "").startsWith(prefix));
+-        profile.history = L.mergeHistory(localHist, row.state.history);
++        if (historySink) {
++          const arr = row.state.history;
++          if (arr.some((h) => h && !h.id)) historySink.groups.push(arr);
++          else historySink.ids.push(...arr);
++        } else {
++          const localHist = (profile.history || []).filter(
++            (h) => !h || !String(h.itemKey || "").startsWith(prefix));
++          profile.history = L.mergeHistory(localHist, row.state.history);
++        }
+       }
+     }
+     return localContributed;
+   }
+ 
+-  async function fetchRows(course) {
++  async function fetchRows(course, includeHistory) {
+     const rows = [];
+     let after = "";
+     for (;;) {
+       let q = "/api/sync?after=" + encodeURIComponent(after);
+       if (course) q += "&course=" + encodeURIComponent(course);
++      if (includeHistory === false) q += "&history=0";
+       const d = await api(q);
+       rows.push(...(d.rows || []));
+       if (d.done || !d.next) break;
+@@ -473,7 +497,11 @@
+     if (!session) return null;
+     linkedProfile();
+     const course = courseId();
+-    const rows = await fetchRows(course);
++    const preProfiles = L.loadProfiles();
++    const preId = localStorage.getItem(accountKey());
++    const pre = preProfiles.find((p) => p.id === preId) || preProfiles[0];
++    const includeHistory = !!((pre && (pre.history || []).length) || pending.size);
++    const rows = await fetchRows(course, includeHistory);
+     const profiles = L.loadProfiles();
+     const profile = profileFrom(profiles);
+     if (!profile) throw new Error("could not create a local profile");
+@@ -481,14 +509,34 @@
+     const versions = loadJSON(versionsKey(), {});
+     const seen = new Set();
+     const localAdvanced = new Set();
++    const historySink = { groups: [], ids: [] };
++    const hadHistory = (profile.history || []).length > 0;
++    const oldIds = new Set((profile.history || []).map((h) => h && h.id).filter(Boolean));
+     for (const row of rows) {
+       const rcourse = row.course || course;
+       if (rcourse !== course) continue;
+       seen.add(row.lesson);
+       versions[rcourse + "/" + row.lesson] = row.version;
+-      if (applyServerRow(profile, row)) localAdvanced.add(row.lesson);
++      if (applyServerRow(profile, row, historySink)) localAdvanced.add(row.lesson);
++    }
++    if (historySink.ids.length) profile.history = L.mergeHistory(profile.history || [], historySink.ids);
++    for (const group of historySink.groups) profile.history = L.mergeHistory(profile.history || [], group);
++    // Replay only items whose event union gained new events and that already
++    // had local state.  A fresh restore trusts the materialised item rows; it
++    // must not replay thousands of historical events (scheduler exhaustion).
++    const dirty = new Set();
++    const incoming = historySink.ids.concat(...historySink.groups);
++    for (const h of incoming) {
++      if (!h || typeof h.itemKey !== "string" || typeof h.modality !== "string") continue;
++      if (hadHistory && !oldIds.has(h.id) && profile.items && profile.items[h.itemKey]) {
++        dirty.add(h.itemKey + "\u0000" + h.modality);
++      }
++    }
++    const schedulerVersion = (profile.prefs && profile.prefs.schedulerVersion) || 1;
++    if (dirty.size && schedulerVersion >= 2) {
++      try { L.rebuildItemStates(profile, window.__schedule, dirty); }
++      catch (e) { debug.lastError = "rebuild: " + (e && e.message ? e.message : e); }
+     }
+-    L.rebuildItemStates(profile, window.__schedule);
+     L.ensureItemHistories(profile);
+     const uploads = [];
+     if (uploadLocal) {
+@@ -510,8 +558,11 @@
+     suppress = true;
+     try { L.saveProfiles(profiles); } finally { suppress = false; }
+     previous = snapshot(profiles, profile);
++    L.notifyStateChanged();
+     for (const [rcourse, lesson] of uploads) pending.add(lessonKey(rcourse, lesson));
+     persistPending();
++    debug.lastSeen = [...seen].slice(0, 4);
++    debug.lastUploads = uploads.map((u) => u[1]).slice(0, 4);
+     return { profiles, profile, uploads };
+   }
+ 
+@@ -562,6 +613,17 @@
+           }
+         } catch (e) {
+           debug.lastError = String(e.message || e);
++          if (e.status === 400 || e.status === 413) {
++            // Permanent validation failure: quarantine the row so later rows
++            // are not blocked, and keep it visible for recovery/export.
++            pending.delete(key);
++            persistPending();
++            const q = loadJSON(QUARANTINE_KEY, []);
++            q.push({ key, error: String(e.message || e), at: new Date().toISOString() });
++            saveJSON(QUARANTINE_KEY, q.slice(-20));
++            setStatus("A rejected save was quarantined; other changes continue.");
++            continue;
++          }
+           setStatus("Cloud save pending — " + pending.size + " change" + (pending.size === 1 ? "" : "s") + " will retry.");
+           break;
+         }
+@@ -650,6 +712,15 @@
+         } catch (e) {
+           failed = true;
+           debug.lastError = String(e.message || e);
++          if (e.status === 400 || e.status === 413) {
++            pending.delete(key);
++            persistPending();
++            const q = loadJSON(QUARANTINE_KEY, []);
++            q.push({ key, error: String(e.message || e), at: new Date().toISOString() });
++            saveJSON(QUARANTINE_KEY, q.slice(-20));
++            setStatus("A rejected save was quarantined; other changes continue.");
++            continue;
++          }
+           if (e.status === 409) {
+             setStatus("Sync conflict — changes kept; retrying.");
+           } else {
+@@ -716,6 +787,7 @@
+   window.Cloud = {
+     start, pullMerge, flush, syncNow, login: null, logout,
+     pendingCount: () => pending.size,
++    quarantineCount: () => loadJSON(QUARANTINE_KEY, []).length,
+     pendingKeys: () => [...pending],
+     status: () => statusText,
+     debug,
