@@ -390,7 +390,7 @@ scheduler, production, the runtime and frozen S1 were not touched. See
 native-review register.
 
 **Cantonese preview — FSI 30 complete (2026-12-10).** Build
-`20261210-fsi30-complete-01` adds `unit-fsi-original-30`, seven narrated
+`20261210-fsi30-complete-02` adds `unit-fsi-original-30`, seven narrated
 sessions and 159 cards (70 lessons, 1,629 cards on port 9466). Covers the full
 typhoon conversation, Notes 1–6, representative items from Drills 1–16,
 listening vocabulary and Say It. Adds 195 lexicon words, 39 character files,

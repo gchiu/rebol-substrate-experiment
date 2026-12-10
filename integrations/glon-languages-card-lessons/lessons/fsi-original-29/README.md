@@ -22,7 +22,7 @@ the second half of the lesson.
 Session 1  Hit by a car
 Session 2  Was it serious?
 Session 3  Where were you hurt?
-Session 4  Between the bank and the bank
+Session 4  Between two banks
 Session 5  How far is it?
 Session 6  At first I planned to
 Session 7  Listening and saying it

@@ -2,7 +2,7 @@
   "note": "GL-CANTONESE-FSI30-01. Seven-session chapter based on FSI Cantonese Basic Course, Volume 2 (1970), Lesson 30, printed pages 332-353. Modern traditional characters and contextual Jyutping replace the original FSI romanization. The source dialogue, Notes 1-6, representative items from Drills 1-16, Conversations for Listening vocabulary and Say it in Cantonese are the authoritative sequence; supplementary role-play, personal-response and listening-reconstruction cards are labelled.",
   "date": "2026-12-10",
   "base_commit": "38f80e6",
-  "build": "20261210-fsi30-complete-01",
+  "build": "20261210-fsi30-complete-02",
   "tag": "gl-cantonese-fsi30-01",
   "chapter": {
     "id": "unit-fsi-original-30",
@@ -13,13 +13,62 @@
     "sourceLessonNumber": 30,
     "sourcePages": "332-353",
     "sessions": [
-      {"label": "Session 1", "id": "fsi-original-30-day-01", "title": "The typhoon signal", "cards": 20, "source_pages": "332-337; Note 1a; Drill 1", "learner_pace_min": 10.0},
-      {"label": "Session 2", "id": "fsi-original-30-day-02", "title": "The more the more", "cards": 23, "source_pages": "337-338, 341; Notes 1b-1c; Drills 2-3", "learner_pace_min": 11.3},
-      {"label": "Session 3", "id": "fsi-original-30-day-03", "title": "An appointment at the ferry", "cards": 24, "source_pages": "333-338, 346; Note 2; Drills 9, 16", "learner_pace_min": 11.9},
-      {"label": "Session 4", "id": "fsi-original-30-day-04", "title": "Good for you", "cards": 21, "source_pages": "338, 344-346; Note 3; Drills 6-8", "learner_pace_min": 11.0},
-      {"label": "Session 5", "id": "fsi-original-30-day-05", "title": "Including and even", "cards": 22, "source_pages": "339, 342-343, 347; Notes 4a-4b; Drills 4, 11", "learner_pace_min": 11.0},
-      {"label": "Session 6", "id": "fsi-original-30-day-06", "title": "Even though", "cards": 26, "source_pages": "339-340, 344-350; Notes 5-6; Drills 5, 10, 12-15", "learner_pace_min": 12.9},
-      {"label": "Session 7", "id": "fsi-original-30-day-07", "title": "Listening and saying it", "cards": 23, "source_pages": "351-353 Say it in Cantonese; vocabulary checklist", "learner_pace_min": 12.7}
+      {
+        "label": "Session 1",
+        "id": "fsi-original-30-day-01",
+        "title": "The typhoon signal",
+        "cards": 20,
+        "source_pages": "332-337; Note 1a; Drill 1",
+        "learner_pace_min": 10.0
+      },
+      {
+        "label": "Session 2",
+        "id": "fsi-original-30-day-02",
+        "title": "The more the more",
+        "cards": 23,
+        "source_pages": "337-338, 341; Notes 1b-1c; Drills 2-3",
+        "learner_pace_min": 11.3
+      },
+      {
+        "label": "Session 3",
+        "id": "fsi-original-30-day-03",
+        "title": "An appointment at the ferry",
+        "cards": 24,
+        "source_pages": "333-338, 346; Note 2; Drills 9, 16",
+        "learner_pace_min": 11.9
+      },
+      {
+        "label": "Session 4",
+        "id": "fsi-original-30-day-04",
+        "title": "Good for you",
+        "cards": 21,
+        "source_pages": "338, 344-346; Note 3; Drills 6-8",
+        "learner_pace_min": 11.0
+      },
+      {
+        "label": "Session 5",
+        "id": "fsi-original-30-day-05",
+        "title": "Including and even",
+        "cards": 22,
+        "source_pages": "339, 342-343, 347; Notes 4a-4b; Drills 4, 11",
+        "learner_pace_min": 11.0
+      },
+      {
+        "label": "Session 6",
+        "id": "fsi-original-30-day-06",
+        "title": "Even though",
+        "cards": 26,
+        "source_pages": "339-340, 344-350; Notes 5-6; Drills 5, 10, 12-15",
+        "learner_pace_min": 12.9
+      },
+      {
+        "label": "Session 7",
+        "id": "fsi-original-30-day-07",
+        "title": "Listening and saying it",
+        "cards": 23,
+        "source_pages": "351-353 Say it in Cantonese; vocabulary checklist",
+        "learner_pace_min": 12.7
+      }
     ],
     "cards": 159
   },
@@ -45,17 +94,109 @@
     ]
   },
   "curriculum": {
-    "before": {"lessons": 63, "cards": 1470, "lexicon_words": 1380, "used_audio": 665, "used_characters": 512},
-    "after": {"lessons": 70, "cards": 1629, "lexicon_words": 1575, "used_audio": 792, "used_characters": 565},
-    "delta": {"lessons": 7, "cards": 159, "lexicon_words": 195, "used_audio": 127, "used_characters": 53},
+    "before": {
+      "lessons": 63,
+      "cards": 1470,
+      "lexicon_words": 1380,
+      "used_audio": 665,
+      "used_characters": 512
+    },
+    "after": {
+      "lessons": 70,
+      "cards": 1629,
+      "lexicon_words": 1575,
+      "used_audio": 792,
+      "used_characters": 565
+    },
+    "delta": {
+      "lessons": 7,
+      "cards": 159,
+      "lexicon_words": 195,
+      "used_audio": 127,
+      "used_characters": 53
+    },
     "unit": "unit-fsi-original-30 inserted as Chapter 6 of main-2, before the narration pilot",
-    "lesson_ids": ["fsi-original-30-day-01", "fsi-original-30-day-02", "fsi-original-30-day-03", "fsi-original-30-day-04", "fsi-original-30-day-05", "fsi-original-30-day-06", "fsi-original-30-day-07"],
+    "lesson_ids": [
+      "fsi-original-30-day-01",
+      "fsi-original-30-day-02",
+      "fsi-original-30-day-03",
+      "fsi-original-30-day-04",
+      "fsi-original-30-day-05",
+      "fsi-original-30-day-06",
+      "fsi-original-30-day-07"
+    ],
     "progress": "Existing chapter ids, bundle names and expression-keyed SRS keys are unchanged. New sentences enrol normally."
   },
   "lexicon": {
     "added_words": 195,
     "total_words": 1575,
-    "examples": ["風球", "以上", "懶", "流利", "頸渴", "眼瞓", "估", "聽聞", "約", "約好", "一刻", "爭啲", "近排", "啱啱", "時時", "好少", "嗰陣時", "朝早", "下晝", "冇所謂", "有益", "冇益", "負責", "打字", "興趣", "鍾意", "打風", "學費", "細佬哥", "打牌", "唔止", "水費", "電費", "銀錢", "車費", "連埋", "貼士", "冚唪唥", "毫子", "閂", "書房", "盞", "電燈", "工人", "新衫", "倒", "交租", "趕唔切", "聽日", "雖然", "但係", "收音機", "夠錢", "慢過頭", "的士", "著", "薄啲", "方便", "隨時", "麻雀", "一竅不通", "就算", "蠢", "圖書館", "聯絡"]
+    "examples": [
+      "風球",
+      "以上",
+      "懶",
+      "流利",
+      "頸渴",
+      "眼瞓",
+      "估",
+      "聽聞",
+      "約",
+      "約好",
+      "一刻",
+      "爭啲",
+      "近排",
+      "啱啱",
+      "時時",
+      "好少",
+      "嗰陣時",
+      "朝早",
+      "下晝",
+      "冇所謂",
+      "有益",
+      "冇益",
+      "負責",
+      "打字",
+      "興趣",
+      "鍾意",
+      "打風",
+      "學費",
+      "細佬哥",
+      "打牌",
+      "唔止",
+      "水費",
+      "電費",
+      "銀錢",
+      "車費",
+      "連埋",
+      "貼士",
+      "冚唪唥",
+      "毫子",
+      "閂",
+      "書房",
+      "盞",
+      "電燈",
+      "工人",
+      "新衫",
+      "倒",
+      "交租",
+      "趕唔切",
+      "聽日",
+      "雖然",
+      "但係",
+      "收音機",
+      "夠錢",
+      "慢過頭",
+      "的士",
+      "著",
+      "薄啲",
+      "方便",
+      "隨時",
+      "麻雀",
+      "一竅不通",
+      "就算",
+      "蠢",
+      "圖書館",
+      "聯絡"
+    ]
   },
   "audio": {
     "new_clips": 309,
@@ -78,7 +219,10 @@
     "gate": "tools/validate-content.py against the deployed release and live port 9466",
     "errors": 0,
     "warnings": 41,
-    "warning_breakdown": {"character_decomposition_missing": 21, "character_source_geometry_absent": 20},
+    "warning_breakdown": {
+      "character_decomposition_missing": 21,
+      "character_source_geometry_absent": 20
+    },
     "baseline": "The FSI 29 release has 37 warnings and 0 errors. The four extra warnings are the two Unihan-only characters 冚 and 唥 (no decomposition and no Make Me a Hanzi geometry), both in the documented fallback class.",
     "browser": {
       "session_6": "26 of 26 slides traversed; 7 explain, 19 recall with answer audio; 7 Cantonese-only replays",
@@ -88,11 +232,26 @@
     }
   },
   "preview": {
-    "build": "20261210-fsi30-complete-01",
+    "build": "20261210-fsi30-complete-02",
     "lessons": 70,
     "port": 9466,
-    "rollback": ["20261210-fsi29-complete-03", "20261210-fsi29-complete-02", "20261210-fsi29-complete-01", "20261210-fsi28-complete-01"],
-    "retained_releases": ["20261210-fsi26-complete-01", "20261210-fsi27-complete-01", "20261210-fsi28-complete-01", "20261210-fsi29-complete-01", "20261210-fsi29-complete-02", "20261210-fsi29-complete-03", "20261210-fsi30-complete-01"]
+    "rollback": [
+      "20261210-fsi30-complete-01",
+      "20261210-fsi29-complete-03",
+      "20261210-fsi29-complete-02",
+      "20261210-fsi29-complete-01",
+      "20261210-fsi28-complete-01"
+    ],
+    "retained_releases": [
+      "20261210-fsi26-complete-01",
+      "20261210-fsi27-complete-01",
+      "20261210-fsi28-complete-01",
+      "20261210-fsi29-complete-01",
+      "20261210-fsi29-complete-02",
+      "20261210-fsi29-complete-03",
+      "20261210-fsi30-complete-01",
+      "20261210-fsi30-complete-02"
+    ]
   },
   "production": "not deployed; accounts staging 9456, SRS8, the scheduler and production were not touched",
   "runtime": "no change to the Glon runtime, frozen S1 or memory layout"
