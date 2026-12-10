@@ -128,18 +128,19 @@ controls and made the step appear incomplete.
 
 ## 5. Future curriculum conversions
 
-The generator and a new audit guard are preserved in
-`docs/design/player-ux-02/`:
+The canonical conversion tools now live in
+`integrations/glon-languages-card-lessons/tools/`:
 
-- `generate-prompt-roles.py` — classifies situational cues, never invents
-  encouragement, preserves explicit source encouragement, and emits the same
-  schema.
+- `generate-prompt-roles.py WEB_ROOT` — classifies situational cues, never
+  invents encouragement, preserves explicit source encouragement, and emits the
+  same schema.
 - `audit-prompt-roles.py WEB_ROOT` — fails when a lesson is missing a sidecar,
   a situational card is a sentence, a role shape is invalid, or an
   encouragement is not present in the source prompt. It also rejects
   encouragement on build cards.
-- `audit-results.json` — 70 lessons, 1,002 cards, 7 situational, 118 sourced
-  encouragement, 0 errors.
+- Evidence copies and `audit-results.json` remain in
+  `docs/design/player-ux-02/` (70 lessons, 1,002 cards, 7 situational, 118
+  sourced, 0 errors).
 
 Future content conversion must run the audit before publishing a preview or
 classroom build. This is now part of the structured-role build step.
