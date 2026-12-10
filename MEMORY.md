@@ -745,7 +745,7 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   deployed and backed up; no production deployment pending Claude's
   independent acceptance.
 - `docs/design/GL-SRS8-PERSISTENCE-ARCHITECTURE-01.md` — 2026-12-10, build
-  `20261210-srs8` (commit `863c7da`): authoritative client state with an app
+  `20261210-srs8-02` (commit `863c7da`, asset bump `bd06a29`): authoritative client state with an app
   refresh event after cloud merges; server-side history union and base
   `json_patch` so stale clients cannot delete accepted events; byte-bounded
   7,000-byte history chunks; scheduler WASM recycled every 3,000 pure calls

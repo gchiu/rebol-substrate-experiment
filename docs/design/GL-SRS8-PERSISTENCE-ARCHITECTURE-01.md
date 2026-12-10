@@ -1,7 +1,7 @@
 # GL-SRS8-PERSISTENCE-ARCHITECTURE-01
 
 Date: 2026-12-10
-Build: `20261210-srs8`
+Build: `20261210-srs8-02`
 Implementation commit: `863c7da`
 Candidate: accounts staging 9456 only
 Production readiness: **not declared**. Claude must rerun the independent suite.
@@ -267,7 +267,7 @@ students from the earlier baseline are unchanged.
 
 | Item | Value |
 |---|---|
-| Build | `20261210-srs8` |
+| Build | `20261210-srs8-02` |
 | Runtime | `glon-runtime-a4133ff6-o2/glon`, SHA-256 `7010e32e60ada6583e264c54f7135156e4816890e08d842957fb31663099fa0e` |
 | `modules/web.glon` | `d9437ad362e2f82a6d87d9fa93838bc5ebb23b9e1319dfb566400526e145f54b` |
 | `app9457.glon` | `b20f39edffa958e8538435fe23f60a2a6f1a4aa2d032e93230cdbfb288bd9eaf` |
