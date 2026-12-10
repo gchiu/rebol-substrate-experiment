@@ -176,7 +176,8 @@ Every accepted event is preserved; nothing is silently omitted. The live
 | Implementation commit | `699961c` |
 | Base commit | `7979586` |
 | Fixed constrained binary | `e11e7c69475352e4a0acba957d1f55f0d62301cfc88117b2930ff30a361e1310`, 305,616 bytes |
-| Fixed server binary | `bf95cdbf21b70fe70a28975cb6773b86f7dc53fad254447ea2e9c441eee583f2`, 529,336 bytes |
+| Fixed server binary (HTTP test) | `bf95cdbf21b70fe70a28975cb6773b86f7dc53fad254447ea2e9c441eee583f2`, 529,336 bytes |
+| Fixed server rebuild | `d726e78c64eeb0b049e06d708fd7af7c642850c08c74e0c9eacf15c1c50dcb00` (CivetWeb embeds `__DATE__`; the date differs between rebuilds) |
 | Baseline constrained binary | `18820f2c524bdf1d0bec4e136a166536788a8d8ea73192535668655f206c2e57`, 305,544 bytes |
 | Profiles | `constrained` (reproducer), `server` (HTTP) |
 | Frozen S1 | `f90496c26dc45c7a387d8fc8639cd2781507d3d2`, unchanged |
