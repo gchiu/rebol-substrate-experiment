@@ -1,0 +1,24 @@
+{
+  "tutorial": "GL-LANGUAGES-TUTORIAL-UPDATE-02",
+  "asset_version": "tut-20261211",
+  "captured_at": "2026-12-11",
+  "classroom_player": {
+    "build": "20261210-srs9-pilot-04",
+    "served_by": "accounts staging :9456 (canto.tungjung.nz:9456); intended public host learn.tungjung.nz has no DNS record yet",
+    "captured_from": "private local copy on 127.0.0.1:9455 with an empty database",
+    "runtime": "df12b5f7 server profile rebuilt locally at -O2 (the staging binary sha256 196288e4... needs a newer glibc than WSL)",
+    "modules/web.glon": "d9437ad362e2f82a6d87d9fa93838bc5ebb23b9e1319dfb566400526e145f54b",
+    "app9457.glon": "32b3dff9de853d68e4d8666414fe645c5f5584f821331005657a6b1e4b3ee9d1",
+    "student/app.js": "082dcddecc08a185d8077bd9e12357d716a89427db5ea188c7c120c81bbedd77",
+    "student/cloud.js": "1fbb8a91717a16fde51e6f5456a8b78c40c8e06f85460c422c4f0d071bd93554",
+    "student/curriculum.json": "cdeb90b1c91878a6c98d4dbc6b3b210485ee31e2484c87c4f11cba4295dcfc84"
+  },
+  "curriculum_preview": {
+    "build": "20261210-player-ux-01",
+    "served_by": "preview :9466 and preview.canto.tungjung.nz (both roots are symlinks to /var/tmp/glon-fsi-preview-current)",
+    "used_for": "p01-p04 screenshots only, shown in the guide as preview-only",
+    "source_commit": "8f5ab95"
+  },
+  "demo_accounts": "disposable, created by capture.py through the local teacher route; passwords kept only in TUT_WORK outside Git",
+  "checks": "tools/check_tutorial.py: 12/12 on the local classroom copy (desktop 1280x900 and iPhone 13)"
+}
