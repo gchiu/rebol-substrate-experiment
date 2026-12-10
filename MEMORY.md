@@ -460,6 +460,21 @@ segments 150 events into 4 rows (max 5,484 bytes); the repair tool preserves
 runtime; independent acceptance pending. See
 `docs/design/GL-RUNTIME-HTTP-FAILURE-CONTAINMENT-01.md` on the branch.
 
+**SRS9 pilot integrated on accounts staging (2026-12-10).** Build
+`20261210-srs9-pilot-01` runs on the accepted server-profile runtime
+`a0fd4e9c…` (`df12b5f`, baseline `66ebe33`) with the SRS9 app/cloud, the
+70-lesson Cantonese curriculum and the three narration preferences. Live
+history bound 14,336 B; 2,091-event sustained account segmented into 62 rows
+(max 10,404 B), Synced with 0 quarantine and 100/100 successful syncs.
+Oversized disposable histories were repaired after backup: s8pgrow 400/400
+events in 190 rows, s8state 1,218 events/70 item rows preserved, s7stage 55
+events in 46 rows. Genuine `carduser` data unchanged. Teacher hash/create/login
+and `/classroom/` verified; `https://canto.tungjung.nz:9456` presents a
+hostname-matching Caddy local-CA certificate. Final service `NRestarts=0`.
+Production and the canonical runtime were not changed; Claude final acceptance
+pending. See `docs/design/GL-SRS9-PILOT-INTEGRATION-01.md`; the constrained D1
+correction is a separate task.
+
 ## 6. Lessons learned
 
 - The frozen substrate keeps proving sufficient: every milestone (debugger,

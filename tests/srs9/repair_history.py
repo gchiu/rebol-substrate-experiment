@@ -99,6 +99,7 @@ def main() -> int:
     ap.add_argument("--student", default="")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--backup", type=Path, default=None)
+    ap.add_argument("--limit", type=int, default=LIMIT)
     args = ap.parse_args()
 
     if not args.db.exists():
@@ -118,7 +119,7 @@ def main() -> int:
 
     db = sqlite3.connect(args.db)
     where = "lesson_id LIKE '__srs_h_%' AND length(state_json) > ?"
-    params: list[object] = [LIMIT]
+    params: list[object] = [args.limit]
     if args.student:
         where += " AND student_id=(SELECT id FROM students WHERE username=?)"
         params.append(args.student)
