@@ -443,6 +443,23 @@ independent construction tasks, a 40-item placement test and a roadmap that
 completes FSI 5–15 before 17–24. See
 `docs/design/GL-CANTONESE-CURRICULUM-AUDIT-01.md`.
 
+**Runtime SQLite reply containment (2026-12-10).** On branch
+`fix/runtime-http-failure-containment` (worktree
+`/var/tmp/glon-runtime-http-containment`, commits `699961c`, `b91081f`,
+`ee509a6`) the `sqlite/reply` halt is fixed at the request boundary. Root
+cause: `mk-string` allocates one managed STRING! for a row field; the non-moving
+heap can lack a contiguous extent, and `emit_alloc` takes the genuine-OOM
+`HOST_DUMP; HALT` path with no SIN!. `encode_row` now caps a reply at
+min(16,384 bytes, half the managed heap), returning `sqlite 'too-large` through
+the normal failure callback. A constrained 8 KiB reproducer halts on the
+baseline and returns 50 controlled errors plus a successful small query on the
+fix; 50 oversized HTTP requests return 500 while `/ok` stays 200 and the
+process survives. A 14,336-byte SRS9 row is still accepted. SRS9 client
+segments 150 events into 4 rows (max 5,484 bytes); the repair tool preserves
+400/400 events in 190 rows. Frozen S1 passes; not merged into the canonical
+runtime; independent acceptance pending. See
+`docs/design/GL-RUNTIME-HTTP-FAILURE-CONTAINMENT-01.md` on the branch.
+
 ## 6. Lessons learned
 
 - The frozen substrate keeps proving sufficient: every milestone (debugger,
