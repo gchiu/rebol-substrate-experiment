@@ -445,6 +445,23 @@ centred 448 px panel. 1,002 cards across 70 lessons have roles. Validated at
 accepted 9456 pilot, accounts, scheduler and runtime are unchanged. See
 `docs/design/GL-LANGUAGES-PLAYER-UX-REFINEMENT-01.md`.
 
+**Pilot UX promotion (2026-12-10).** Build `20261210-srs9-pilot-05` promotes the
+verified `20261210-player-ux-01` presentation changes into the authenticated
+SRS9 classroom by reviewed diff only: `host.js`, `style.css`, a 15-line
+`student/app.js` prompt-role loader, 70 `prompt-roles` sidecars and version
+bumps. `app9457.glon`, Caddy, cloud/learner/scheduler, curriculum, audio and the
+runtime are unchanged. Focused browser regression passed login, lesson
+progression, instruction/sentence/encouragement roles, answer reveal,
+dictionary lateral/mobile sheet placement, audio (200/206), review grading
+(history 0→1) and cloud saving (`Synced.`), with 0 page errors and 0 5xx in 480
+requests. `pilot05` was used for the test, then returned to quarantine with its
+8 rows and 6 sessions removed; totals returned to 230 students / 1,427 sessions
+/ 17,719 rows, integrity ok. Services active, NRestarts 0. Rollback snapshot
+`backups/pilot-ux-promotion-20261210T204634Z`. Tutorial regeneration against
+pilot-05 remains open. Policy commit `42d7b1c` is local only because this host
+has no GitHub credentials; the operator push is pending. See
+`docs/design/GL-LANGUAGES-PILOT-UX-PROMOTION-01.md`.
+
 **Release governance policy (2026-12-10).** `docs/GLON-LANGUAGES-RELEASE-POLICY.md`
 is now the authoritative release policy, referenced from `AGENTS.md`. It
 consolidates independent acceptance and immutable baselines (`66ebe33e` / tree
@@ -710,6 +727,11 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   `20261210-player-ux-01`: structured prompt roles (instruction / sentence /
   encouragement) from sidecars, responsive lateral/anchored/bottom-sheet word
   details, viewport and zoom matrix, and preview deployment identity.
+- `docs/design/GL-LANGUAGES-PILOT-UX-PROMOTION-01.md` — 2026-12-10, build
+  `20261210-srs9-pilot-05`: diff-only promotion of the player UX into the
+  authenticated classroom, rollback package, focused login/progression/reveal/
+  dictionary/audio/review/cloud tests, preserved account totals, and the open
+  tutorial-generation gate.
 - `DESIGN.md` — normative design principles (the Substrate Principle; the
   persistent interpreter/application model).
 - `R0-S1-PHASE1.md`, `R0-S1-RESULTS.md`, `R0-ARCHITECTURE.md` — R0-on-S1.

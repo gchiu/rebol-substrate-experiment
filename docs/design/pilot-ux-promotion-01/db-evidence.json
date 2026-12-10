@@ -1,0 +1,117 @@
+{
+  "student_id": 251,
+  "rows": [
+    {
+      "lesson_id": "__srs_1b79738c63b2d996",
+      "started": 0,
+      "completed": 0,
+      "last_slide": 0,
+      "version": 2,
+      "bytes": 273,
+      "updated_at": 1796936136
+    },
+    {
+      "lesson_id": "__srs_7d5c8e69828dc073",
+      "started": 0,
+      "completed": 0,
+      "last_slide": 0,
+      "version": 1,
+      "bytes": 277,
+      "updated_at": 1796936080
+    },
+    {
+      "lesson_id": "__srs_89312bcfc6004d55",
+      "started": 0,
+      "completed": 0,
+      "last_slide": 0,
+      "version": 1,
+      "bytes": 273,
+      "updated_at": 1796936081
+    },
+    {
+      "lesson_id": "__srs_ad8cdb28af853f0a",
+      "started": 0,
+      "completed": 0,
+      "last_slide": 0,
+      "version": 1,
+      "bytes": 272,
+      "updated_at": 1796936080
+    },
+    {
+      "lesson_id": "__srs_fa91f75b3fa4c459",
+      "started": 0,
+      "completed": 0,
+      "last_slide": 0,
+      "version": 1,
+      "bytes": 276,
+      "updated_at": 1796936081
+    },
+    {
+      "lesson_id": "__srs_h_1b79738c63b2d996_d92mo2x3ran_0",
+      "started": 0,
+      "completed": 0,
+      "last_slide": 0,
+      "version": 1,
+      "bytes": 200,
+      "updated_at": 1796936136
+    },
+    {
+      "lesson_id": "fsi-01-day-01",
+      "started": 1,
+      "completed": 1,
+      "last_slide": 21,
+      "version": 14,
+      "bytes": 186,
+      "updated_at": 1796936132
+    },
+    {
+      "lesson_id": "fsi-original-25-day-01",
+      "started": 1,
+      "completed": 0,
+      "last_slide": 5,
+      "version": 3,
+      "bytes": 165,
+      "updated_at": 1796936145
+    }
+  ],
+  "sessions": [
+    {
+      "id": 1454,
+      "created_at": 1796935663,
+      "expires_at": 1796939263,
+      "revoked_at": null
+    },
+    {
+      "id": 1455,
+      "created_at": 1796935673,
+      "expires_at": 1796939273,
+      "revoked_at": null
+    },
+    {
+      "id": 1456,
+      "created_at": 1796935710,
+      "expires_at": 1796939310,
+      "revoked_at": null
+    },
+    {
+      "id": 1457,
+      "created_at": 1796936051,
+      "expires_at": 1796939651,
+      "revoked_at": null
+    },
+    {
+      "id": 1458,
+      "created_at": 1796936117,
+      "expires_at": 1796939717,
+      "revoked_at": null
+    },
+    {
+      "id": 1459,
+      "created_at": 1796936142,
+      "expires_at": 1796939742,
+      "revoked_at": null
+    }
+  ],
+  "row_count": 8,
+  "session_count": 6
+}

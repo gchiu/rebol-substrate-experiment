@@ -3,6 +3,15 @@
 Date: 2026-12-10
 Status: **conditions 2–5 complete; condition 1 prepared but blocked on operator DNS and the root edge Caddy**
 Independent acceptance: conditional PASS, report commit `b7acf1db`
+
+**Superseding classroom build (2026-12-10):** `20261210-srs9-pilot-05`
+promotes the verified player UX refinements by diff only. See
+`docs/design/GL-LANGUAGES-PILOT-UX-PROMOTION-01.md`. The identity and smoke
+tables below record the `20261210-srs9-pilot-04` acceptance baseline; the
+runtime, accounts app, Caddy, curriculum, scheduler and persistence are
+unchanged by the promotion. Tutorial regeneration against pilot-05 is still
+open.
+
 Scope: accounts staging 9456 only. Production, preview, the canonical runtime and both independent suites were not changed.
 
 ## 1. Publicly trusted HTTPS — prepared, not completable from this account
