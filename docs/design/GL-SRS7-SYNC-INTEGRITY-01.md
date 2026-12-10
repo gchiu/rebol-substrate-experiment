@@ -3,7 +3,7 @@
 Date: 2026-12-10
 Task: GL-SRS7-SYNC-INTEGRITY-01
 Build: `20261210-srs7`
-Implementation commit: `e8d509e`
+Implementation commit: `ff7be5f` (initial `e8d509e`)
 Deployment metadata commit: `1c29344`
 Candidate: accounts staging only, `https://160.30.240.168:9456`
 Production readiness: **not declared**. Claude's independent acceptance test
@@ -86,7 +86,9 @@ The manual Sync button awaits the same path and cannot report `Synced.` early.
 
 The server is the atomic acceptance point. A save is one UPSERT guarded by
 `WHERE student_lessons.version = ?` and `RETURNING version`; it either commits a
-new version or returns 409. It never accepts a blind overwrite.
+new version or returns 409. It never accepts a blind overwrite. The UPSERT also
+ORs `started`/`completed` and takes `MAX(last_slide)`, so even a matching-version
+write from a stale device cannot lower a completion or move a learner back.
 
 On 409 the client:
 
@@ -116,10 +118,12 @@ not reset. Completed lessons still open on their goals screen as before.
   derived from the event union. Two devices holding the same events converge to
   identical states. Items with no events fall back to a rank merge
   (reps, interval, lapses, due) so legacy records are not discarded.
-- **Lesson progress** is monotonic: `started` and `reviewEnrolled` are OR-ed,
-  `completed` is OR-ed, `lastSlide` is the maximum, and `best` is the earliest
-  non-null completion timestamp. A completion cannot be traded away for a
-  longer slide, and a stale device cannot move a learner backwards.
+- **Lesson progress** is monotonic on both sides: client merge ORs
+  `started`, `completed` and `reviewEnrolled`, takes the maximum `lastSlide`
+  and the earliest `best`; the server UPSERT independently ORs
+  `started`/`completed` and takes `MAX(last_slide)`. A completion cannot be
+  traded away for a longer slide, and a stale device cannot move a learner
+  backwards even if its version matches.
 
 There is no explicit progress-reset operation in the current application, so
 there is no reset semantics to preserve. If one is added later it needs a
@@ -158,8 +162,8 @@ is unchanged.
 | Build | `make glon MODULES=http,sec,sqlite,loop MEM_PROFILE=server CFLAGS="-std=c17 -fwrapv -Wall -Wextra -O2"` |
 | Binary | `/home/graham/scratch/glon-runtime-a4133ff6-o2/glon`, 350,128 bytes, SHA-256 `7010e32e60ada6583e264c54f7135156e4816890e08d842957fb31663099fa0e` |
 | `modules/web.glon` | SHA-256 `d9437ad362e2f82a6d87d9fa93838bc5ebb23b9e1319dfb566400526e145f54b` |
-| Application | `app9457.glon`, SHA-256 `0e92a2516ea74eb0c15d8944275e7497018ef8fafc3d08fcf9a0c8a05824e07d` |
-| `web/student/cloud.js` | SHA-256 `14745a8ee85410361f8f01838ccbea11fc2a7273dddca64f8732754abf40cb22` |
+| Application | `app9457.glon`, SHA-256 `d616d02a47278eba29e2325aa35cc74093ed10fe91b75d4142dfeec647aa7e4e` |
+| `web/student/cloud.js` | SHA-256 `b6634fad821d2430b785a7734a1af405e41feaebcf5e92eb9c2c98095b8ae4fb` |
 | `web/student/learner.js` | SHA-256 `04789591504ef80036ff94bfe6cb0af202b30a5ce9654984178b5b2424444448` |
 | Caddyfile | SHA-256 `117c5e585ace7af5380a18fee2b499f2faf30e757aa80c52d40af3d209218fd1` |
 | Served build | `20261210-srs7` |
@@ -181,9 +185,10 @@ All browser tests used 1.5 s artificial latency on every lesson save.
 | Retained SRS6 unit tests | `LEARNER_TESTS_PASS` and `CLOUD_RESTORE_TESTS_PASS syncCalls=1 history=5` against the SRS7 `learner.js`/`cloud.js` |
 | Lesson completion during its own upload | completion arrived 350 ms into a 1.5 s upload; server kept `completed=1`, `last_slide=20` |
 | Two contexts, same account | desktop and mobile contexts merged; no lost events |
-| Same lesson row conflict | one device completed at slide 20, the other at slide 5; server row `completed=1`, `last_slide=20` |
+| Same lesson row conflict | one device completed at slide 20, the other at slide 5; server row `completed=1`, `last_slide=20` (monotonic UPSERT) |
+| Account switch A → B → A | B saw 0 A events; A's pending rows were restored and uploaded once |
 | Page close, server restart | pending 2 → 0 after reopen; server has 1 event, 1 unique |
-| 1,000 error-path requests | 500 × 409, 500 × 401; login after 200; no restart needed |
+| 1,000 error-path requests | 500 × 409, 500 × 401; 48.0 s; login after 200; no restart needed |
 | 2 KB auth body | 413 application JSON |
 | 20 KB auth body | 413 at the edge/runtime |
 | 9 KB save | 413 application JSON |
@@ -200,7 +205,7 @@ confirms the fix belongs in the application error paths.
 
 ## 5. Measured latency and resources
 
-- 1 KB percent-encoded login: **0.397–0.409 s** on the deployed -O2 candidate
+- 1 KB percent-encoded login: **0.407–0.456 s** on the deployed -O2 candidate
   (the SRS6 -O0 measurement was about 1.0 s; the 8 KB case fell from 6.1 s).
 - Concurrent session probe during a 1 KB login: median **0.39 s**, maximum
   **0.411 s**. The worst malformed request is about 0.44 s, below the 1 s target
@@ -274,6 +279,7 @@ integrations/glon-languages-card-lessons/patches/
 tests/srs7/
   browser_race.js
   lesson_conflict.js
+  account_switch.js
   restart_recovery.js
   server_regression.py
   concurrency.py

@@ -745,7 +745,7 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   deployed and backed up; no production deployment pending Claude's
   independent acceptance.
 - `docs/design/GL-SRS7-SYNC-INTEGRITY-01.md` — 2026-12-10, build
-  `20261210-srs7` (commit `e8d509e`): cloud saves use per-row generations so
+  `20261210-srs7` (commit `ff7be5f`): cloud saves use per-row generations so
   changes made during an upload stay pending and trigger a second upload;
   409 conflicts fetch, merge events by id, rebuild item states through the
   scheduler and retry without reloading; lesson progress merges completion OR,
