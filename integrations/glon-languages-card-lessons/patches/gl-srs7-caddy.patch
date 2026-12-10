@@ -1,6 +1,6 @@
 --- a/Caddyfile
 +++ b/Caddyfile
-@@ -8,6 +8,24 @@
+@@ -8,6 +8,32 @@
  https://160.30.240.168:9456, https://127.0.0.1:9456 {
      	tls internal
  
@@ -19,7 +19,15 @@
 +            roll_size 10MiB
 +            roll_keep 5
 +        }
-+        format json
++        format filter {
++            wrap json
++            fields {
++                request>headers>Cookie delete
++                request>headers>Authorization delete
++                request>headers>X-Csrf-Token delete
++                resp_headers>Set-Cookie delete
++            }
++        }
 +    }
 +
      # ACCT-R4: X-Glon-Teacher is set only by the authenticated teacher API

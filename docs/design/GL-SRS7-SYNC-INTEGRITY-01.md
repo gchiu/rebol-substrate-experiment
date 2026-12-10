@@ -148,10 +148,12 @@ is unchanged.
 - Caddy: `request_body { max_size 12KB }`.
 - Runtime build: **-O2** (`CFLAGS="-std=c17 -fwrapv -Wall -Wextra -O2"`).
 - Caddy access log: `/var/tmp/glon-card-accounts-stage/access.log`, JSON,
-  10 MiB roll, 5 files. Caddy logs method, URI, status, duration, size,
-  user agent and `Authorization: REDACTED`; it does **not** log cookies,
-  session tokens or bodies. A grep for `password`, `csrf`, `glsa_session` and
-  `cookie` in the log returned 0.
+  10 MiB roll, 5 files. The `filter` encoder deletes `Cookie`,
+  `Authorization`, `X-CSRF-Token` and `Set-Cookie`; Caddy does not log bodies.
+  The first sample log from the candidate build was purged after it revealed
+  the CSRF header, the filter was added, and a fresh login/save was recorded.
+  A grep for `password`, `csrf`, `glsa_session` and `cookie` in the new log
+  returns 0.
 - No database schema migration. The schema and all existing rows are unchanged.
 
 ## 3. Runtime and file identities
@@ -165,7 +167,7 @@ is unchanged.
 | Application | `app9457.glon`, SHA-256 `d616d02a47278eba29e2325aa35cc74093ed10fe91b75d4142dfeec647aa7e4e` |
 | `web/student/cloud.js` | SHA-256 `b6634fad821d2430b785a7734a1af405e41feaebcf5e92eb9c2c98095b8ae4fb` |
 | `web/student/learner.js` | SHA-256 `04789591504ef80036ff94bfe6cb0af202b30a5ce9654984178b5b2424444448` |
-| Caddyfile | SHA-256 `117c5e585ace7af5380a18fee2b499f2faf30e757aa80c52d40af3d209218fd1` |
+| Caddyfile | SHA-256 `0e17e6a38583a1b45b40576f04c9e43df7787cbdf41e6a5b0a6f9d5ba4e42f0a` |
 | Served build | `20261210-srs7` |
 | Caddy | v2.11.9 |
 
