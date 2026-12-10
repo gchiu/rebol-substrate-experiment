@@ -149,16 +149,34 @@
  app/sync-last: ""
  app/sync-full: 0
  
-@@ -731,7 +815,7 @@
+@@ -730,21 +814,28 @@
+ app/sync-row: func [row] [
      either = app/sync-full 1 [ none ] [
          piece: app/sync-row-json row
-         either either = app/sync-count 0 [ 1 ] [
+-        either either = app/sync-count 0 [ 1 ] [
 -            <= + s/length app/sync-body s/length piece 48000
-+            <= + s/length app/sync-body s/length piece 60000
-         ] [
-             app/sync-body: s/+ app/sync-body either = app/sync-count 0 [ piece ] [ s/+ "," piece ]
-             app/sync-count: + app/sync-count 1
-@@ -744,7 +828,7 @@
+-        ] [
+-            app/sync-body: s/+ app/sync-body either = app/sync-count 0 [ piece ] [ s/+ "," piece ]
+-            app/sync-count: + app/sync-count 1
++        either > s/length piece 60000 [
++            // Never loop on a record larger than the response budget.  Skip it
++            // and advance the cursor so later rows remain reachable.
+             app/sync-last: block-at row 0
+-        ] [
+             app/sync-full: 1
++        ] [
++            either either = app/sync-count 0 [ 1 ] [
++                <= + s/length app/sync-body s/length piece 60000
++            ] [
++                app/sync-body: s/+ app/sync-body either = app/sync-count 0 [ piece ] [ s/+ "," piece ]
++                app/sync-count: + app/sync-count 1
++                app/sync-last: block-at row 0
++            ] [
++                app/sync-full: 1
++            ]
+         ]
+     ]
+ ]
  
  app/sync-finish: func [request] [
      done: either = app/sync-full 1 [ 0 ] [
@@ -167,7 +185,7 @@
      ]
      body: "{"
      body: s/+ body app/jstr "rows"
-@@ -766,24 +850,29 @@
+@@ -766,24 +857,29 @@
      after: app/q request "after"
      either after [ none ] [ after: "" ]
      course: app/q request "course"
