@@ -128,7 +128,16 @@
        const d = await api(q);
        rows.push(...(d.rows || []));
        if (d.done || !d.next) break;
-@@ -473,7 +505,11 @@
+@@ -433,6 +465,8 @@
+     return d.version;
+   }
+ 
++  function quarantineSize() { try { return loadJSON(QUARANTINE_KEY, []).length; } catch (_) { return 0; } }
++
+   function persistPending() {
+     try { localStorage.setItem(pendingKey(), JSON.stringify([...pending])); } catch (_) {}
+   }
+@@ -473,7 +507,11 @@
      if (!session) return null;
      linkedProfile();
      const course = courseId();
@@ -141,7 +150,7 @@
      const profiles = L.loadProfiles();
      const profile = profileFrom(profiles);
      if (!profile) throw new Error("could not create a local profile");
-@@ -481,14 +517,34 @@
+@@ -481,14 +519,34 @@
      const versions = loadJSON(versionsKey(), {});
      const seen = new Set();
      const localAdvanced = new Set();
@@ -178,7 +187,7 @@
      L.ensureItemHistories(profile);
      const uploads = [];
      if (uploadLocal) {
-@@ -510,8 +566,11 @@
+@@ -510,8 +568,11 @@
      suppress = true;
      try { L.saveProfiles(profiles); } finally { suppress = false; }
      previous = snapshot(profiles, profile);
@@ -190,7 +199,7 @@
      return { profiles, profile, uploads };
    }
  
-@@ -562,6 +621,17 @@
+@@ -562,6 +623,17 @@
            }
          } catch (e) {
            debug.lastError = String(e.message || e);
@@ -208,7 +217,16 @@
            setStatus("Cloud save pending — " + pending.size + " change" + (pending.size === 1 ? "" : "s") + " will retry.");
            break;
          }
-@@ -650,6 +720,15 @@
+@@ -619,7 +691,7 @@
+ 
+   async function flush() {
+     if (!session) return;
+-    if (!pending.size) { setStatus("Synced."); return; }
++    if (!pending.size) { setStatus(quarantineSize() ? "Cloud: " + quarantineSize() + " rejected save(s) quarantined." : "Synced."); return; }
+     if (flushing) { flushAgain = true; return; }
+     flushing = true;
+     flushAgain = false;
+@@ -650,6 +722,15 @@
          } catch (e) {
            failed = true;
            debug.lastError = String(e.message || e);
@@ -224,7 +242,38 @@
            if (e.status === 409) {
              setStatus("Sync conflict — changes kept; retrying.");
            } else {
-@@ -716,6 +795,7 @@
+@@ -658,9 +739,11 @@
+           break;
+         }
+       }
+-      if (!pending.size) {
++      if (!pending.size && !quarantineSize()) {
+         retryMs = 1000;
+         setStatus("Synced.");
++      } else if (quarantineSize()) {
++        setStatus("Cloud: " + quarantineSize() + " rejected save(s) quarantined; other changes synced.");
+       } else {
+         setStatus(`Cloud save pending — ${pending.size} change${pending.size === 1 ? "" : "s"} will retry.`);
+       }
+@@ -684,7 +767,7 @@
+     setStatus("Syncing…");
+     await pullMerge(true);
+     await flush();
+-    if (!pending.size) setStatus("Synced.");
++    if (!pending.size && !quarantineSize()) setStatus("Synced.");
+   }
+ 
+   async function start() {
+@@ -697,7 +780,7 @@
+         return;
+       }
+       await pullMerge(true);
+-      setStatus(pending.size ? "Cloud progress loaded; pending changes queued." : "Cloud progress loaded.");
++      setStatus(pending.size ? "Cloud progress loaded; pending changes queued." : (quarantineSize() ? "Cloud: " + quarantineSize() + " rejected save(s) quarantined." : "Cloud progress loaded."));
+       if (pending.size) { retryMs = 1000; setTimeout(flush, 200); }
+       renderUI();
+     } catch (e) {
+@@ -716,6 +799,7 @@
    window.Cloud = {
      start, pullMerge, flush, syncNow, login: null, logout,
      pendingCount: () => pending.size,
