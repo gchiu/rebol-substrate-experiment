@@ -5,7 +5,7 @@
  // derive from it, so a bump invalidates every previously cached asset.
  "use strict";
 -window.__GLON_BUILD__ = "20261210-srs7";
-+window.__GLON_BUILD__ = "20261210-srs8";
++window.__GLON_BUILD__ = "20261210-srs8-02";
  // Append the build version to a same-origin static asset URL so that the
  // service worker can cache it immutably and a deploy invalidates it.
  window.glonVer = function (u) {
@@ -16,7 +16,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>Glon Languages — Lesson</title>
 -<link rel="stylesheet" href="style.css?v=20261210-srs7">
-+<link rel="stylesheet" href="style.css?v=20261210-srs8">
++<link rel="stylesheet" href="style.css?v=20261210-srs8-02">
  </head>
  <body class="lesson-page">
  <header class="topbar lesson-topbar">
@@ -27,9 +27,9 @@
 -<script src="version.js?v=20261210-srs7"></script>
 -<script src="host.js?v=20261210-srs7"></script>
 -<script src="register-sw.js?v=20261210-srs7"></script>
-+<script src="version.js?v=20261210-srs8"></script>
-+<script src="host.js?v=20261210-srs8"></script>
-+<script src="register-sw.js?v=20261210-srs8"></script>
++<script src="version.js?v=20261210-srs8-02"></script>
++<script src="host.js?v=20261210-srs8-02"></script>
++<script src="register-sw.js?v=20261210-srs8-02"></script>
  </body>
  </html>
 --- a/web/preview.html
@@ -39,7 +39,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>Glon Languages — Lesson</title>
 -<link rel="stylesheet" href="style.css?v=20261210-srs7">
-+<link rel="stylesheet" href="style.css?v=20261210-srs8">
++<link rel="stylesheet" href="style.css?v=20261210-srs8-02">
  </head>
  <body class="lesson-page">
  <header class="topbar lesson-topbar">
@@ -50,9 +50,9 @@
 -<script src="version.js?v=20261210-srs7"></script>
 -<script src="host.js?v=20261210-srs7"></script>
 -<script src="register-sw.js?v=20261210-srs7"></script>
-+<script src="version.js?v=20261210-srs8"></script>
-+<script src="host.js?v=20261210-srs8"></script>
-+<script src="register-sw.js?v=20261210-srs8"></script>
++<script src="version.js?v=20261210-srs8-02"></script>
++<script src="host.js?v=20261210-srs8-02"></script>
++<script src="register-sw.js?v=20261210-srs8-02"></script>
  </body>
  </html>
 --- a/web/student/index.html
@@ -62,7 +62,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1">
  <title>Glon Languages — Learn</title>
 -<link rel="stylesheet" href="style.css?v=20261210-srs7">
-+<link rel="stylesheet" href="style.css?v=20261210-srs8">
++<link rel="stylesheet" href="style.css?v=20261210-srs8-02">
  </head>
  <body>
  <header class="topbar">
@@ -76,12 +76,12 @@
 -<script src="cloud.js?v=20261210-srs7"></script>
 -<script src="scheduler.js?v=20261210-srs7"></script>
 -<script src="app.js?v=20261210-srs7"></script>
-+<script src="../version.js?v=20261210-srs8"></script>
-+<script src="../register-sw.js?v=20261210-srs8"></script>
-+<script src="learner.js?v=20261210-srs8"></script>
-+<script src="cloud.js?v=20261210-srs8"></script>
-+<script src="scheduler.js?v=20261210-srs8"></script>
-+<script src="app.js?v=20261210-srs8"></script>
++<script src="../version.js?v=20261210-srs8-02"></script>
++<script src="../register-sw.js?v=20261210-srs8-02"></script>
++<script src="learner.js?v=20261210-srs8-02"></script>
++<script src="cloud.js?v=20261210-srs8-02"></script>
++<script src="scheduler.js?v=20261210-srs8-02"></script>
++<script src="app.js?v=20261210-srs8-02"></script>
  </body>
  </html>
 --- a/web/sw.js
@@ -91,7 +91,7 @@
  // reverse proxy adds is not user data and does not prevent caching.
  "use strict";
 -const VERSION = "20261210-srs7";
-+const VERSION = "20261210-srs8";
++const VERSION = "20261210-srs8-02";
  const CACHE = "glon-static-" + VERSION;
  
  self.addEventListener("install", () => self.skipWaiting());
@@ -102,7 +102,7 @@
  @font-face {
    font-family: 'CantoFont';
 -  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261210-srs7') format('truetype');
-+  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261210-srs8') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261210-srs8-02') format('truetype');
    font-weight: normal; font-style: normal; font-display: block;
  }
  
@@ -114,7 +114,7 @@
 -  "syncedAt": "2026-12-10T00:13:28Z",
 -  "sourceCommit": "ff7be5f",
 -  "courseReleaseId": "20261210-srs7"
-+  "syncedAt": "2026-12-10T03:06:59Z",
++  "syncedAt": "2026-12-10T03:07:08Z",
 +  "sourceCommit": "863c7da",
-+  "courseReleaseId": "20261210-srs8"
++  "courseReleaseId": "20261210-srs8-02"
  }
