@@ -154,7 +154,7 @@
          piece: app/sync-row-json row
          either either = app/sync-count 0 [ 1 ] [
 -            <= + s/length app/sync-body s/length piece 48000
-+            <= + s/length app/sync-body s/length piece 262144
++            <= + s/length app/sync-body s/length piece 60000
          ] [
              app/sync-body: s/+ app/sync-body either = app/sync-count 0 [ piece ] [ s/+ "," piece ]
              app/sync-count: + app/sync-count 1

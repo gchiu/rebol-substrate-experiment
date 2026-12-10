@@ -1,14 +1,29 @@
 --- a/web/student/cloud.js
 +++ b/web/student/cloud.js
-@@ -16,6 +16,7 @@
+@@ -16,6 +16,8 @@
    const ACCOUNT_KEY = "glon-cloud-profile-v1";
    const SESSION_STUDENT_KEY = "glon-cloud-student-v1";
    const VERSIONS_KEY = "glon-cloud-versions-v1";
 +  const QUARANTINE_KEY = "glon-cloud-quarantine-v1";
++  const DEVICE_KEY = "glon-cloud-device-v1";
    const BACKUP_KEY = "glon-cloud-backup-v1";
    const PAGE_LESSON_LIMIT = 8;
    const COURSE_ROW = "__course__";
-@@ -208,6 +209,7 @@
+@@ -29,6 +31,13 @@
+   function accountKey() { return session ? ACCOUNT_KEY + ":" + session.id : ACCOUNT_KEY; }
+   function pendingKey() { return session ? PENDING_KEY + ":" + session.id : PENDING_KEY; }
+   function versionsKey() { return session ? VERSIONS_KEY + ":" + session.id : VERSIONS_KEY; }
++  function deviceId() {
++    try {
++      let id = localStorage.getItem(DEVICE_KEY);
++      if (!id) { id = "d" + Math.random().toString(36).slice(2, 12); localStorage.setItem(DEVICE_KEY, id); }
++      return id.replace(/[^a-z0-9]/gi, "").slice(0, 16) || "d";
++    } catch (_) { return "d"; }
++  }
+   function loadPending() {
+     try { return new Set(JSON.parse(localStorage.getItem(pendingKey())) || []); }
+     catch (_) { return new Set(); }
+@@ -208,6 +217,7 @@
      pending = new Set();
      previous = new Map();
      generation.clear();
@@ -16,7 +31,7 @@
      setStatus("Signed out. Local progress remains on this device.");
      renderUI();
    }
-@@ -218,6 +220,7 @@
+@@ -218,6 +228,7 @@
    function coursePrefix() { return courseId() + ":"; }
    const SRS_PREFIX = "__srs_";
    const SRS_HISTORY_CHUNK = 40;
@@ -24,7 +39,7 @@
  
    function fnv1a(text, seed) {
      let h = seed >>> 0;
-@@ -228,6 +231,7 @@
+@@ -228,6 +239,7 @@
    function srsRowId(key) { return SRS_PREFIX + srsHash(key); }
    function srsRows(profile) {
      const rows = {};
@@ -32,7 +47,7 @@
      const prefix = coursePrefix();
      for (const [key, modalities] of Object.entries(profile.items || {})) {
        if (!key.startsWith(prefix)) continue;
-@@ -241,12 +245,21 @@
+@@ -241,12 +253,21 @@
        }
        rows[id] = { items: { [key]: clean }, history: [] };
        const hist = (profile.history || []).filter((h) => h && h.itemKey === key);
@@ -47,7 +62,7 @@
 +      let chunk = [], bytes = 0, ci = 0;
 +      const flushChunk = () => {
 +        if (!chunk.length) return;
-+        rows["__srs_h_" + hash + "_" + ci] = { items: {}, history: chunk };
++        rows["__srs_h_" + hash + "_" + deviceId() + "_" + ci] = { items: {}, history: chunk };
 +        ci += 1; chunk = []; bytes = 0;
 +      };
 +      for (const h of hist) {
@@ -59,7 +74,7 @@
      }
      return rows;
    }
-@@ -326,7 +339,7 @@
+@@ -326,7 +347,7 @@
      return false;
    }
  
@@ -68,7 +83,7 @@
      const c = courseOf(profile, row.course || courseId(), true);
      if (row.lesson === COURSE_ROW) {
        const prefix = coursePrefix();
-@@ -350,7 +363,11 @@
+@@ -350,7 +371,11 @@
          for (const state of Object.values(profile.items[key] || {})) L.ensureItemHistory(state);
        }
        if (row.state && Array.isArray(row.state.history)) {
@@ -81,7 +96,7 @@
        }
        return false;
      }
-@@ -385,20 +402,27 @@
+@@ -385,20 +410,27 @@
          for (const modalityState of Object.values(state || {})) L.ensureItemHistory(modalityState);
        }
        if (Array.isArray(row.state.history)) {
@@ -113,7 +128,7 @@
        const d = await api(q);
        rows.push(...(d.rows || []));
        if (d.done || !d.next) break;
-@@ -473,7 +497,11 @@
+@@ -473,7 +505,11 @@
      if (!session) return null;
      linkedProfile();
      const course = courseId();
@@ -126,7 +141,7 @@
      const profiles = L.loadProfiles();
      const profile = profileFrom(profiles);
      if (!profile) throw new Error("could not create a local profile");
-@@ -481,14 +509,34 @@
+@@ -481,14 +517,34 @@
      const versions = loadJSON(versionsKey(), {});
      const seen = new Set();
      const localAdvanced = new Set();
@@ -163,7 +178,7 @@
      L.ensureItemHistories(profile);
      const uploads = [];
      if (uploadLocal) {
-@@ -510,8 +558,11 @@
+@@ -510,8 +566,11 @@
      suppress = true;
      try { L.saveProfiles(profiles); } finally { suppress = false; }
      previous = snapshot(profiles, profile);
@@ -175,7 +190,7 @@
      return { profiles, profile, uploads };
    }
  
-@@ -562,6 +613,17 @@
+@@ -562,6 +621,17 @@
            }
          } catch (e) {
            debug.lastError = String(e.message || e);
@@ -193,7 +208,7 @@
            setStatus("Cloud save pending — " + pending.size + " change" + (pending.size === 1 ? "" : "s") + " will retry.");
            break;
          }
-@@ -650,6 +712,15 @@
+@@ -650,6 +720,15 @@
          } catch (e) {
            failed = true;
            debug.lastError = String(e.message || e);
@@ -209,7 +224,7 @@
            if (e.status === 409) {
              setStatus("Sync conflict — changes kept; retrying.");
            } else {
-@@ -716,6 +787,7 @@
+@@ -716,6 +795,7 @@
    window.Cloud = {
      start, pullMerge, flush, syncNow, login: null, logout,
      pendingCount: () => pending.size,

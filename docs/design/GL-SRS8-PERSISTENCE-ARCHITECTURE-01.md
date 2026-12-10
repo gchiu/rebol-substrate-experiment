@@ -1,7 +1,7 @@
 # GL-SRS8-PERSISTENCE-ARCHITECTURE-01
 
 Date: 2026-12-10
-Build: `20261210-srs8-02`
+Build: `20261210-srs8-03`
 Implementation commit: `863c7da`
 Asset build commit: `bd06a29`
 Docs commit: `767f25f`
@@ -269,11 +269,11 @@ account row changed.
 
 | Item | Value |
 |---|---|
-| Build | `20261210-srs8-02` |
+| Build | `20261210-srs8-03` |
 | Runtime | `glon-runtime-a4133ff6-o2/glon`, SHA-256 `7010e32e60ada6583e264c54f7135156e4816890e08d842957fb31663099fa0e` |
 | `modules/web.glon` | `d9437ad362e2f82a6d87d9fa93838bc5ebb23b9e1319dfb566400526e145f54b` |
-| `app9457.glon` | `b20f39edffa958e8538435fe23f60a2a6f1a4aa2d032e93230cdbfb288bd9eaf` |
-| `cloud.js` | `fee5da9e95a80c33d6ad53e8dd3f57a75a088149f37ca2b30932f9a8e2096497` |
+| `app9457.glon` | `ee42450fb0449969ce32c15e23743e03880ab1e73a8c7936973f6ed9fd59b19e` |
+| `cloud.js` | `ae282562a82bf4e708ee803604b18c4aebb05a160ccbb4af847ff8d676b8373e` |
 | `learner.js` | `9df8902cb7f4ad587a0d46cb5ae9488b54bdb700023f81b320c20235e3dbc801` |
 | `app.js` | `d186ccf9223af33a5283770819361263ab32a5f7fce341f9cd0806baae465214` |
 | `scheduler.js` | `c13fb2863876843d8f271c4a98c70b23406c3dd6b8307e5b920d2f274b8bc9d0` |
