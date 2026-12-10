@@ -485,7 +485,9 @@ selectable; review badges mark foundation (`NEEDS REVIEW`), FSI 16/25–30
 with zero lesson rows; `pilot05` is a quarantined spare. Credentials are in
 mode-0600 files outside Git. The teacher administrator uses the separate Caddy
 basic-auth boundary; Graham's password is in a mode-0600 private file and can
-be changed with the private helper script.
+be changed with the private helper script. The dashboard can edit usernames and
+display names, reset passwords, and disable/enable accounts while preserving
+student ids and progress.
 Pre-enrolment backup `pre-enrolment-final-20261210T184352Z.db` is verified.
 Condition 1 (public 443 HTTPS for `learn.tungjung.nz`) is prepared
 but blocked on an operator DNS A/AAAA record and a root edge Caddy site block;

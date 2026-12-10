@@ -132,9 +132,11 @@ the cleaner enrolment baseline if preferred.
 - **70 lessons** preserved; 1,629 cards; 45 narrated lessons.
 - **All three audio preferences** present and persistent: English narration,
   target-language narration, target-language answers.
-- **Teacher-controlled creation:** teacher hash → student create `201`; login
-  `200`; logout `200`; password reset verified by hash replacement, session
-  revocation and login with the new password.
+- **Teacher-controlled accounts:** create `201`; login/logout `200`; edit
+  username and display name `200`; password reset and disable/enable `200`
+  with session revocation. Editing changes only `students.username` and
+  `students.display_name`; the internal student id, sessions and all
+  `student_lessons` rows are unchanged.
 - **Five participating accounts:** `pilot01`–`pilot04` and `graham`, all
   active with **0 lesson rows**; `pilot05` is a quarantined spare. The request
   to activate the five Cantonese accounts is the operator authorisation for
@@ -144,7 +146,9 @@ the cleaner enrolment baseline if preferred.
   in Git.
 
 **Teacher administrator.** Teacher access remains the existing Caddy basic-auth
-boundary, separate from every student account. Graham's teacher password was
+boundary, separate from every student account. The dashboard can edit an
+existing student's username/display name, reset the password, and disable or
+enable the account without changing its internal id or progress. Graham's teacher password was
 replaced with a private random password; the old shared `teacher:test` value
 now returns 401. The current password is in
 `~/.config/glon-languages/teacher-password.txt` (mode 0600, not Git/OpenViking)
@@ -174,13 +178,17 @@ Student sign-in: `https://learn.tungjung.nz/student/`; the classroom
 hostname does **not** ask for the shared staging basic auth. Logout is the
 “Sign out” control in the cloud panel.
 
-Password reset is performed from the teacher dashboard:
-open **Manage students**, choose **Reset password** on a student row, and enter
-the new password (8–128 bytes). The page computes the scrypt verifier through
-`/api/teacher/hash`, posts it to `/api/teacher/manage?action=reset`, and the
-server revokes the student's sessions. The student then signs in with the new
-password. **Disable** / **Enable** on the same row controls the account status;
-disabling revokes sessions immediately.
+Use the **Manage students** table to:
+- **Edit** a student's username and display name. The internal student id,
+  sessions and learning-progress rows are preserved; only the two identity
+  columns change. The old username stops working and the new one is used at
+  login.
+- **Reset password**: enter the new password (8–128 bytes). The page computes
+  the scrypt verifier through `/api/teacher/hash`, posts it to
+  `/api/teacher/manage?action=reset`, and the server revokes the student's
+  sessions.
+- **Disable / Enable** an account. Disabling revokes sessions immediately;
+  enabling restores login. Progress is retained throughout.
 
 The hash, create and manage endpoints are teacher-basic-auth protected. No
 student self-service reset route was added; reset and disable/enable are
@@ -190,13 +198,13 @@ teacher dashboard actions.
 
 | Test | Result |
 |---|---|
-| Build served | `20261210-srs9-pilot-03` |
+| Build served | `20261210-srs9-pilot-04` |
 | Lessons | 70 / 1,629 cards |
 | Defaults | Unit 1, 5 chapters; Unit 2 selectable, 7 chapters |
 | Review badges | NEEDS REVIEW / TEACHER REVIEW / DRAFT visible |
 | Audio preferences | 3 controls present; defaults on |
 | Teacher create/login/logout | 201 / 200 / 200 |
-| Teacher reset/disable/enable | 200 / 200 / 200; sessions revoked; login rejected while disabled |
+| Teacher edit/reset/disable/enable | edit 200 (id/progress unchanged); reset 200; disable 200 with login rejected; enable 200 |
 | Five participating accounts | pilot01–04 + graham login 200; 0 lesson rows |
 | Password reset | hash replacement + session revocation + new login 200 |
 | SRS9 bound on O2 | 2 accepted batches, third 409; stored 10,404 |
@@ -216,7 +224,7 @@ teacher dashboard actions.
 - **Backup:** `backups/pre-enrolment-final-20261210T185153Z.db`.
 - **Services:** `glon-accounts-staging.service`, `glon-accounts-caddy.service`;
   both enabled and active.
-- **Identity:** build `20261210-srs9-pilot-03`; app `25c6f93e…`; cloud
+- **Identity:** build `20261210-srs9-pilot-04`; app `32b3dff9…`; cloud
   `1fbb8a91…`; curriculum `cdeb90b1…`; runtime `196288e4…` (O2); web module
   `d9437ad3…`; Caddyfile `5950a417…`.
 - **Remaining limitations:** public HTTPS pending DNS/edge; R1 legacy
