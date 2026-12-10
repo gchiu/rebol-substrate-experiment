@@ -340,3 +340,59 @@ restart but not 10,000; 100,000-request endurance is uncompleted; JSON nesting
 and collection sizes are bounded; persistence has no fsync/power-failure
 guarantee; authentication/authorisation/CSRF and production hardening are
 absent.
+
+## Housekeeping and backup retention
+
+Disk cleanup is an operational change; treat it as carefully as a deploy.
+
+### Before deleting anything
+
+1. Run `df -h /` and record used/available before and after.
+2. Enumerate active deployments with `systemctl --user list-units`,
+   `ss -ltnp` and `/proc/<pid>/cwd`. Never delete an active service root, a
+   process working directory, or a directory named by a live Caddy/systemd
+   configuration.
+3. Preserve student databases and their backups, independent acceptance test
+   checkouts, engineering records, OpenViking resources and the frozen S1
+   files.
+4. By default, do not delete `/var/tmp/glon-fsi-preview-releases`,
+   `/var/tmp/glon-fsi-preview-current`, `/var/tmp/glon-fsi-stage` (the active
+   authoring stage), `/var/tmp/glon-fsi-intermediate-preview`,
+   `/var/tmp/glon-card-accounts-stage`, `/var/tmp/glon-prod-release-*`,
+   `/var/tmp/glon-servernew2`, `/var/tmp/glon-srs6-build`,
+   `/var/tmp/glon-srs7-build` or `/var/tmp/glon-srs8-build/srs7-rollback`.
+
+### Website backups (`~/glon-languages/web.bak-*`)
+
+- Keep the active `web` root and the **three newest** recoverable
+  `web.bak-*` directories.
+- Keep only named milestone backups (publication, character coverage,
+  tutorial, audio, UX, full curriculum, curriculum expansion, audit). The
+  current retained set is recorded in
+  `backups/HOUSEKEEPING-20261210.md`.
+- Before deleting any other backup, SHA-256 every file and compare it with the
+  active roots, retained backups, FSI releases, accounts/production web and
+  tracked lesson content. Copy any unmatched file into a dated
+  `backups/unique-*` archive with a manifest.
+- Do not exceed 11 website backups without an explicit milestone. Backup names
+  must include a phase and UTC timestamp; do not create untracked ad-hoc
+  copies.
+
+### `/var/tmp` staging and test trees
+
+- The FSI preview releases (`20261210-fsi25/26/27/28-complete-01`), FSI25
+  complete tree, SRS rollbacks, accounts staging and production are retained.
+- Remove older FSI staging trees only after the same hash comparison and only
+  when no process or service references them.
+- Owner-scoped temporary build/test directories expire after **7 days** unless
+  they are named evidence or an active rollback. Do not remove
+  `/tmp/glon-accept-baseline` or another agent's active worktree.
+- Do not remove `/tmp/opencode` or the shared browser/test toolchain while a
+  suite is running.
+
+### Recording
+
+After cleanup, update this section, the dated record under
+`~/glon-languages/backups/`, and the OpenViking housekeeping resource with:
+before/after disk usage, retained/deleted counts, unique archives, preserved
+services/databases, and rollback locations.

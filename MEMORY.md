@@ -744,6 +744,13 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   pending recovery; 41-event 40+1 chunking; legacy migration.  Staging
   deployed and backed up; no production deployment pending Claude's
   independent acceptance.
+- `docs/design/GL-OPS-HOUSEKEEPING-01.md` — 2026-12-10, development VPS
+  housekeeping: 52 redundant `web.bak-*` directories and 20 obsolete FSI
+  staging trees removed after SHA-256 recovery checks; 1,007 + 855 unique
+  files (87 MB) archived with manifests; 63 backups reduced to 11 (three
+  newest plus milestones); disk 6.4 GB → 14 GB available, `~/glon-languages`
+  5.8 GB → 2.0 GB.  Active services, student databases, independent suite and
+  engineering records preserved.  Retention/temp policy added to `AGENTS.md`.
 - `docs/design/GL-SRS8-PERSISTENCE-ARCHITECTURE-01.md` — 2026-12-10, build
   `20261210-srs8-06` (commits `863c7da`/`33a9f63`, asset bump `bd06a29`): authoritative client state with an app
   refresh event after cloud merges; server-side history union and base
