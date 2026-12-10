@@ -430,6 +430,19 @@ individual phrase playback. The logic classifies segments against
 9466 only; the FSI 30 build remains the rollback. See
 `docs/design/GL-LANGUAGES-AUDIO-PREFERENCES-01.md`.
 
+**Cantonese curriculum audit (2026-12-10).** The 70-lesson release covers 6
+complete FSI chapters (25–30), 5 partial/adapted chapters (1–4 as 24 foundation
+lessons; 16 as one session) and 19 missing chapters (5–15, 17–24). The 1,575
+lexicon entries comprise 1,569 surfaces, 629 sentences, 718 productive and 817
+receptive entries, 40 inactive entries and 5 duplicate surfaces (郵局 has a
+guk6/guk2 reading conflict). All 724 unique production targets have audio; 45
+lack word-level lexicon records. The register holds 78 numbered items plus 5
+unnumbered word entries, and 0 of 3,201 audio clips are approved. The audit
+proposes 8 cumulative revision modules, 5 comprehensible-input passages,
+independent construction tasks, a 40-item placement test and a roadmap that
+completes FSI 5–15 before 17–24. See
+`docs/design/GL-CANTONESE-CURRICULUM-AUDIT-01.md`.
+
 ## 6. Lessons learned
 
 - The frozen substrate keeps proving sufficient: every milestone (debugger,
