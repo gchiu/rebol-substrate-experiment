@@ -1,0 +1,44 @@
+lesson-title: "Was it serious?"
+lesson-objective: "Continue the accident conversation and use 要 + person + verb for making someone do something."
+cards: reduce [
+  explain "The conversation continues. Mr Cheung asks whether the accident was serious."
+  narrate [ "en:The conversation continues. Mr Cheung asks whether the accident was serious." ]
+  recall "Say: It was not serious, was it?" "冇危險吖嘛？" "It was not serious, was it?" "冇危險吖嘛？"
+  narrate [ "en:Say: It was not serious, was it?" "en:Now answer. Take your time." ]
+  recall "Say: No! At first I thought it was very serious." "冇！初初我仲以為好危險添。" "No! At first I thought it was very serious." "冇！初初我仲以為好危險添。"
+  narrate [ "en:Say: No! At first I thought it was very serious." "en:Now answer. Take your time." ]
+  recall "Say: In the end, after the medicine was applied, the doctor said she could go home." "收尾敷咗藥，醫生就話返得屋企喇。" "In the end, after the medicine was applied, the doctor said she could go home." "收尾敷咗藥，醫生就話返得屋企喇。"
+  narrate [ "en:Say: In the end, after the medicine was applied, the doctor said she could go home." "en:Now answer. Take your time." ]
+  explain "Note 2: 要 + person + verb means make or cause someone to do something. 要你等咗咁耐。 佢唔會要我去嘅。 醫生要你食呢啲藥丸呀？"
+  narrate [ "en:Note 2. The word yiu before a person and a verb means make someone do something." "yue:要你等咗咁耐。" "yue:佢唔會要我去嘅。" "yue:醫生要你食呢啲藥丸呀？" ]
+  recall "Say: He will not make me go." "佢唔會要我去嘅。" "He will not make me go." "佢唔會要我去嘅。"
+  narrate [ "en:Say: He will not make me go." "en:Now answer. Take your time." ]
+  recall "Say: He did not make me go." "佢冇要我去。" "He did not make me go." "佢冇要我去。"
+  narrate [ "en:Say: He did not make me go." "en:Now answer. Take your time." ]
+  recall "Say: Is the doctor making you take these pills?" "呢啲藥丸係唔係醫生要你食㗎？" "Is the doctor making you take these pills?" "呢啲藥丸係唔係醫生要你食㗎？"
+  narrate [ "en:Say: Is the doctor making you take these pills?" "en:Now answer. Take your time." ]
+  explain "Drill 1: give the reason someone could not go. Pattern: 佢唔得閒，所以唔去得。"
+  narrate [ "en:Drill 1. Give the reason someone could not go. Pattern: he was busy, so he could not go." "yue:佢唔得閒，所以唔去得。" ]
+  recall "Say: He was not feeling well, so he could not go." "佢唔舒服，所以唔去得。" "He was not feeling well, so he could not go." "佢唔舒服，所以唔去得。"
+  narrate [ "en:Say: He was not feeling well, so he could not go." "yue:唔舒服" "en:Now answer. Take your time." ]
+  recall "Say: He had a fever, so he could not go." "佢發燒，所以唔去得。" "He had a fever, so he could not go." "佢發燒，所以唔去得。"
+  narrate [ "en:Say: He had a fever, so he could not go." "yue:發燒" "en:Now answer. Take your time." ]
+  recall "Say: He had a cold, so he could not go." "佢傷風，所以唔去得。" "He had a cold, so he could not go." "佢傷風，所以唔去得。"
+  narrate [ "en:Say: He had a cold, so he could not go." "yue:傷風" "en:Now answer. Take your time." ]
+  recall "Say: He had a headache, so he could not go." "佢頭痛，所以唔去得。" "He had a headache, so he could not go." "佢頭痛，所以唔去得。"
+  narrate [ "en:Say: He had a headache, so he could not go." "yue:頭痛" "en:Now answer. Take your time." ]
+  recall "Say: He was ill, so he could not go." "佢有病，所以唔去得。" "He was ill, so he could not go." "佢有病，所以唔去得。"
+  narrate [ "en:Say: He was ill, so he could not go." "yue:有病" "en:Now answer. Take your time." ]
+  recall "Say: He got sick, so he could not go." "佢病咗，所以唔去得。" "He got sick, so he could not go." "佢病咗，所以唔去得。"
+  narrate [ "en:Say: He got sick, so he could not go." "yue:病咗" "en:Now answer. Take your time." ]
+  recall "Say: She fell and hurt herself, so she could not go." "佢跌親，所以唔去得。" "She fell and hurt herself, so she could not go." "佢跌親，所以唔去得。"
+  narrate [ "en:Say: She fell and hurt herself, so she could not go." "yue:跌親" "en:Now answer. Take your time." ]
+  explain "Useful words from the conversation: 初初 at first; 收尾 finally, in the end; 以為 mistakenly think; 添 also, in addition."
+  narrate [ "en:Useful words from the conversation: at first, finally, mistakenly think, and also." "yue:初初我仲以為好危險添。" "yue:收尾敷咗藥。" ]
+  recall "Say: At first I thought it was very serious." "初初我仲以為好危險添。" "At first I thought it was very serious." "初初我仲以為好危險添。"
+  narrate [ "en:Say: At first I thought it was very serious." "en:Now answer. Take your time." ]
+  recall "Say: In the end the doctor said she could go home." "收尾醫生就話返得屋企喇。" "In the end the doctor said she could go home." "收尾醫生就話返得屋企喇。"
+  narrate [ "en:Say: In the end the doctor said she could go home." "en:Now answer. Take your time." ]
+  recall "Answer the question you hear in Cantonese." "我女朋友俾車撞親，入咗醫院呀。" "My girlfriend was hit by a car and went to the hospital." "我女朋友俾車撞親，入咗醫院呀。"
+  narrate [ "en:Answer the question you hear in Cantonese." "yue:你女朋友做咩呀？" "en:Now answer. Take your time." ]
+]

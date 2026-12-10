@@ -1,0 +1,544 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-29-day-03",
+  "bundleHash": "9b0a13c7",
+  "goals": {
+    "conversational": [
+      "Ask where someone was hurt.",
+      "Check an assumption with 吖嘛.",
+      "Warn someone to be careful."
+    ],
+    "grammar": [
+      "Use 撞親 + body part and 喺 + place + 撞親.",
+      "Use 吖嘛 to check an assumption."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 4. Where on the body is asked with the body part after the verb. Where in the city is asked with a place phrase before the verb.",
+          "audio": "nar-en-8542e006d4"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Where on the body were you hurt?",
+          "audio": "nar-en-736fa2c730"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I hurt my leg; luckily the bone was not broken.",
+          "audio": "nar-en-5e9f57c908"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Where in the city were you hurt?",
+          "audio": "nar-en-37aa271f01"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I was hurt opposite the post office.",
+          "audio": "nar-en-2cf9945783"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I hurt my head.",
+          "audio": "nar-en-54e7debb6e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 3. The sentence suffix aa maa asks the listener to confirm what the speaker already assumes.",
+          "audio": "nar-en-cf5cc6e5ed"
+        },
+        {
+          "lang": "yue",
+          "text": "冇危險吖嘛？",
+          "audio": "fsi29c-s-4c205f77e9"
+        },
+        {
+          "lang": "yue",
+          "text": "你唔係等我吖嘛？",
+          "audio": "fsi29c-s-481545a81c"
+        },
+        {
+          "lang": "yue",
+          "text": "你六點至放工吖嘛？",
+          "audio": "fsi29c-s-050aa14fd9"
+        },
+        {
+          "lang": "yue",
+          "text": "你仲未裝電話吖嘛？",
+          "audio": "fsi29c-s-2b399df42f"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You are not waiting for me, are you?",
+          "audio": "nar-en-a3b5abdc75"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You get off work at six, do you not?",
+          "audio": "nar-en-761edcdb3c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You still do not have a phone, do you?",
+          "audio": "nar-en-fd0b416833"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "In an answer, the same suffix presents the reason as obvious.",
+          "audio": "nar-en-bcedc5d0a1"
+        },
+        {
+          "lang": "yue",
+          "text": "佢點解今日唔返工呀？",
+          "audio": "nar-yue-fe74a57de7"
+        },
+        {
+          "lang": "yue",
+          "text": "佢病咗吖嘛。",
+          "audio": "nar-yue-f2daf036d4"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer with the obvious reason: she is sick.",
+          "audio": "nar-en-28e2ed6519"
+        },
+        {
+          "lang": "yue",
+          "text": "佢點解今日唔返工呀？",
+          "audio": "nar-yue-fe74a57de7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 2. Warn someone to be careful. Pattern: be careful, do not break the air conditioner!",
+          "audio": "nar-en-1fb56dc975"
+        },
+        {
+          "lang": "yue",
+          "text": "好聲呀，唔好整壞個冷氣機！",
+          "audio": "fsi29c-s-b96e0a2bee"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Be careful, do not break the air conditioner!",
+          "audio": "nar-en-804e425673"
+        },
+        {
+          "lang": "yue",
+          "text": "佢整壞咗個冷氣機。",
+          "audio": "nar-yue-9077794096"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢整壞咗個冷氣機。",
+        "jyutping": "keoi5 zing2 waai6 zo2 go3 laang5 hei3 gei1.",
+        "english": "He broke the air conditioner."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Be careful, do not run over that woman!",
+          "audio": "nar-en-bde415239e"
+        },
+        {
+          "lang": "yue",
+          "text": "佢車親個女人。",
+          "audio": "nar-yue-bae907513e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢車親個女人。",
+        "jyutping": "keoi5 ce1 can1 go3 neoi5 jan2.",
+        "english": "He ran over a woman."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Be careful, do not hit that girl!",
+          "audio": "nar-en-10cd6d634a"
+        },
+        {
+          "lang": "yue",
+          "text": "架車撞親個女仔。",
+          "audio": "nar-yue-6fe035c282"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "架車撞親個女仔。",
+        "jyutping": "gaa3 ce1 zong6 can1 go3 neoi5 zai2.",
+        "english": "The car hit a girl."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Be careful, do not break the cup!",
+          "audio": "nar-en-48a41fd16a"
+        },
+        {
+          "lang": "yue",
+          "text": "佢打爛咗隻杯。",
+          "audio": "nar-yue-dd6178704e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢打爛咗隻杯。",
+        "jyutping": "keoi5 daa2 laan6 zo2 zek3 bui1.",
+        "english": "He broke the cup."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Be careful, do not get the long gown dirty!",
+          "audio": "nar-en-4860ba8f5a"
+        },
+        {
+          "lang": "yue",
+          "text": "佢整邋遢咗件長衫。",
+          "audio": "nar-yue-14ea08dedc"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢整邋遢咗件長衫。",
+        "jyutping": "keoi5 zing2 laat6 taat3 zo2 gin6 coeng4 saam1.",
+        "english": "He got the long gown dirty."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Be careful, do not scorch the white trousers!",
+          "audio": "nar-en-7c051bdfc2"
+        },
+        {
+          "lang": "yue",
+          "text": "佢燙黃咗條白褲。",
+          "audio": "nar-yue-8459347387"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢燙黃咗條白褲。",
+        "jyutping": "keoi5 tong3 wong4 zo2 tiu4 baak6 fu3.",
+        "english": "He scorched the white trousers."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Be careful, do not damage the television!",
+          "audio": "nar-en-9d24b4070d"
+        },
+        {
+          "lang": "yue",
+          "text": "佢撞壞咗個電視。",
+          "audio": "nar-yue-426dc91344"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "佢撞壞咗個電視。",
+        "jyutping": "keoi5 zong6 waai6 zo2 go3 din6 si6.",
+        "english": "He damaged the television."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 9. Ask whether someone did something despite a headache.",
+          "audio": "nar-en-9b9c8a13ed"
+        },
+        {
+          "lang": "yue",
+          "text": "你頭痛有冇返學呀？",
+          "audio": "nar-yue-40a88d21d6"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: With a headache, did you go to see the doctor?",
+          "audio": "nar-en-1c3c70c547"
+        },
+        {
+          "lang": "yue",
+          "text": "睇醫生",
+          "audio": "nar-yue-291a98de96"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "睇醫生",
+        "jyutping": "tai2 ji1 sang1",
+        "english": "see a doctor"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: With a headache, did you take your medicine?",
+          "audio": "nar-en-4f84888987"
+        },
+        {
+          "lang": "yue",
+          "text": "食藥",
+          "audio": "nar-yue-a070a74108"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "食藥",
+        "jyutping": "sik6 joek6",
+        "english": "take medicine"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: With a headache, did you go to work?",
+          "audio": "nar-en-a58b3c51dc"
+        },
+        {
+          "lang": "yue",
+          "text": "返工",
+          "audio": "word-faan1-gung1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "返工",
+        "jyutping": "faan1 gung1",
+        "english": "go to work"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: With a fever, did you go to school?",
+          "audio": "nar-en-3cbff35d55"
+        },
+        {
+          "lang": "yue",
+          "text": "發燒",
+          "audio": "nar-yue-57cd0e78c7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "發燒",
+        "jyutping": "faat3 siu1",
+        "english": "have a fever"
+      },
+      "answerKind": "exact"
+    }
+  ]
+}

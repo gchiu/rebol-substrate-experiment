@@ -1,0 +1,42 @@
+lesson-title: "Hit by a car"
+lesson-objective: "Follow the opening of the accident conversation and use 俾 + agent + verb for something that happened to someone."
+cards: reduce [
+  explain "FSI Lesson 29, pp. 308–331. Mr Ho arrives late to meet Mr Cheung: his girlfriend has been hit by a car."
+  narrate [ "en:FSI Lesson 29. Mr Ho arrives late to meet Mr Cheung: his girlfriend has been hit by a car." ]
+  recall "Say: Mr Cheung, I am so sorry to keep you waiting so long." "張生，要你等咗咁耐，真係唔好意思喇。" "Mr Cheung, I am so sorry to keep you waiting so long." "張生，要你等咗咁耐，真係唔好意思喇。"
+  narrate [ "en:Say: Mr Cheung, I am so sorry to keep you waiting so long." "en:Now answer. Take your time." ]
+  recall "Say: That is all right." "唔緊要。" "That is all right." "唔緊要。"
+  narrate [ "en:Say: That is all right." "en:Now answer. Take your time." ]
+  recall "Say: I was afraid something had happened." "我怕發生咗咩事。" "I was afraid something had happened." "我怕發生咗咩事。"
+  narrate [ "en:Say: I was afraid something had happened." "en:Now answer. Take your time." ]
+  recall "Say: But I know you are seldom late, so I was afraid something had happened." "但係我知你好少遲到嘅，我怕發生咗咩事啫。" "But I know you are seldom late, so I was afraid something had happened." "但係我知你好少遲到嘅，我怕發生咗咩事啫。"
+  narrate [ "en:Say: But I know you are seldom late, so I was afraid something had happened." "en:Now answer. Take your time." ]
+  recall "Say: That is right." "係呀。" "That is right." "係呀。"
+  narrate [ "en:Say: That is right." "en:Now answer. Take your time." ]
+  recall "Say: My girlfriend was hit by a car and went to the hospital." "我女朋友俾車撞親，入咗醫院呀。" "My girlfriend was hit by a car and went to the hospital." "我女朋友俾車撞親，入咗醫院呀。"
+  narrate [ "en:Say: My girlfriend was hit by a car and went to the hospital." "en:Now answer. Take your time." ]
+  recall "Say: Really! When?" "係呀！幾時呀？" "Really! When?" "係呀！幾時呀？"
+  narrate [ "en:Say: Really! When?" "en:Now answer. Take your time." ]
+  recall "Say: Just now, as we were leaving work." "頭先我哋放工嗰陣啫。" "Just now, as we were leaving work." "頭先我哋放工嗰陣啫。"
+  narrate [ "en:Say: Just now, as we were leaving work." "en:Now answer. Take your time." ]
+  explain "Note 1: 俾 + agent + verb. The subject receives the action, and the verb keeps the same form. 個細路仔俾車撞親。 隻錶俾人整爛咗。"
+  narrate [ "en:Note 1. The agent of a harmful action follows the word bei. The subject is the person or thing that suffers the action, and the verb does not change form." "yue:個細路仔俾車撞親。" "yue:隻錶俾人整爛咗。" ]
+  recall "Say: The child was hit by a car." "個細路仔俾車撞親。" "The child was hit by a car." "個細路仔俾車撞親。"
+  narrate [ "en:Say: The child was hit by a car." "en:Now answer. Take your time." ]
+  recall "Say: The watch was broken by someone." "隻錶俾人整爛咗。" "The watch was broken by someone." "隻錶俾人整爛咗。"
+  narrate [ "en:Say: The watch was broken by someone." "en:Now answer. Take your time." ]
+  recall "Say: The spoon was broken by someone." "隻羹俾人打爛咗。" "The spoon was broken by someone." "隻羹俾人打爛咗。"
+  narrate [ "en:Say: The spoon was broken by someone." "en:Now answer. Take your time." ]
+  recall "Say: The key was broken by someone." "條鎖匙俾人整壞咗。" "The key was broken by someone." "條鎖匙俾人整壞咗。"
+  narrate [ "en:Say: The key was broken by someone." "en:Now answer. Take your time." ]
+  recall "Say: The drawer was smashed by someone." "個櫃桶俾人整爛咗。" "The drawer was smashed by someone." "個櫃桶俾人整爛咗。"
+  narrate [ "en:Say: The drawer was smashed by someone." "en:Now answer. Take your time." ]
+  recall "Say: The telephone was dropped and broken by someone." "個電話俾人跌壞咗。" "The telephone was dropped and broken by someone." "個電話俾人跌壞咗。"
+  narrate [ "en:Say: The telephone was dropped and broken by someone." "en:Now answer. Take your time." ]
+  build [ "我女朋友" "俾車" "撞親" "入咗醫院" ] "我女朋友俾車撞親，入咗醫院。" "My girlfriend was hit by a car and went to the hospital." "我女朋友俾車撞親，入咗醫院。"
+  narrate [ "en:Build the sentence: My girlfriend was hit by a car and went to the hospital." "en:Now answer. Take your time." ]
+  explain "Role-play the meeting. Apologise for being late, explain that your girlfriend was hit by a car, and answer the question When? Then swap roles."
+  narrate [ "en:Role-play the meeting. Apologise for being late, explain that your girlfriend was hit by a car, and answer the question When? Then swap roles." ]
+  recall "Say: I am sorry to keep you waiting." "要你等咗咁耐，真係唔好意思喇。" "I am sorry to keep you waiting." "要你等咗咁耐，真係唔好意思喇。"
+  narrate [ "en:Say: I am sorry to keep you waiting." "en:Now answer. Take your time." ]
+]

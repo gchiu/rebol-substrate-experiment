@@ -1,0 +1,418 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-29-day-02",
+  "bundleHash": "d93bb746",
+  "goals": {
+    "conversational": [
+      "Ask whether an injury was serious.",
+      "Describe treatment and going home."
+    ],
+    "grammar": [
+      "Use 要 + person + verb for make someone do something."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The conversation continues. Mr Cheung asks whether the accident was serious.",
+          "audio": "nar-en-559eb1beb3"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It was not serious, was it?",
+          "audio": "nar-en-58a2b3c502"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: No! At first I thought it was very serious.",
+          "audio": "nar-en-b5d828b881"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: In the end, after the medicine was applied, the doctor said she could go home.",
+          "audio": "nar-en-cb70f8c147"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 2. The word yiu before a person and a verb means make someone do something.",
+          "audio": "nar-en-50161c3a4d"
+        },
+        {
+          "lang": "yue",
+          "text": "要你等咗咁耐。",
+          "audio": "nar-yue-1730cc06c7"
+        },
+        {
+          "lang": "yue",
+          "text": "佢唔會要我去嘅。",
+          "audio": "fsi29c-s-f812424ef9"
+        },
+        {
+          "lang": "yue",
+          "text": "醫生要你食呢啲藥丸呀？",
+          "audio": "nar-yue-dfa76c44c2"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He will not make me go.",
+          "audio": "nar-en-dddd8e4bca"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He did not make me go.",
+          "audio": "nar-en-eac1e8fa20"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Is the doctor making you take these pills?",
+          "audio": "nar-en-2a63379f24"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 1. Give the reason someone could not go. Pattern: he was busy, so he could not go.",
+          "audio": "nar-en-f9ca7d8288"
+        },
+        {
+          "lang": "yue",
+          "text": "佢唔得閒，所以唔去得。",
+          "audio": "nar-yue-3de57298d9"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He was not feeling well, so he could not go.",
+          "audio": "nar-en-b29e2058ee"
+        },
+        {
+          "lang": "yue",
+          "text": "唔舒服",
+          "audio": "word-m4-syu1-fuk6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "唔舒服",
+        "jyutping": "m4 syu1 fuk6",
+        "english": "not feeling well"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He had a fever, so he could not go.",
+          "audio": "nar-en-df2ef2b1ff"
+        },
+        {
+          "lang": "yue",
+          "text": "發燒",
+          "audio": "nar-yue-57cd0e78c7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "發燒",
+        "jyutping": "faat3 siu1",
+        "english": "have a fever"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He had a cold, so he could not go.",
+          "audio": "nar-en-b7596d92ca"
+        },
+        {
+          "lang": "yue",
+          "text": "傷風",
+          "audio": "nar-yue-32b8a3bdcf"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "傷風",
+        "jyutping": "soeng1 fung1",
+        "english": "have a cold"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He had a headache, so he could not go.",
+          "audio": "nar-en-28a5bee642"
+        },
+        {
+          "lang": "yue",
+          "text": "頭痛",
+          "audio": "word-tau4-tung3"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "頭痛",
+        "jyutping": "tau4 tung3",
+        "english": "have a headache"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He was ill, so he could not go.",
+          "audio": "nar-en-b131bbd68c"
+        },
+        {
+          "lang": "yue",
+          "text": "有病",
+          "audio": "nar-yue-508d013985"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "有病",
+        "jyutping": "jau5 beng6",
+        "english": "be ill"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He got sick, so he could not go.",
+          "audio": "nar-en-e55eb19ef3"
+        },
+        {
+          "lang": "yue",
+          "text": "病咗",
+          "audio": "nar-yue-a3461441eb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "病咗",
+        "jyutping": "beng6 zo2",
+        "english": "got sick"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: She fell and hurt herself, so she could not go.",
+          "audio": "nar-en-7763081294"
+        },
+        {
+          "lang": "yue",
+          "text": "跌親",
+          "audio": "nar-yue-2df9bdc9e5"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "跌親",
+        "jyutping": "dit3 can1",
+        "english": "fall and hurt oneself"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Useful words from the conversation: at first, finally, mistakenly think, and also.",
+          "audio": "nar-en-dbf6c2a1f4"
+        },
+        {
+          "lang": "yue",
+          "text": "初初我仲以為好危險添。",
+          "audio": "fsi29c-s-280843baab"
+        },
+        {
+          "lang": "yue",
+          "text": "收尾敷咗藥。",
+          "audio": "nar-yue-008333ceb1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: At first I thought it was very serious.",
+          "audio": "nar-en-c51027a8a1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: In the end the doctor said she could go home.",
+          "audio": "nar-en-4c11d5e1b7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer the question you hear in Cantonese.",
+          "audio": "nar-en-2a58eec422"
+        },
+        {
+          "lang": "yue",
+          "text": "你女朋友做咩呀？",
+          "audio": "nar-yue-7e3c4b0a2c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

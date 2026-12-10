@@ -37,6 +37,7 @@ lessons/fsi-original-25/     FSI original Lesson 25 complete upper-intermediate 
 lessons/fsi-original-26/     FSI original Lesson 26 complete cook-hiring chapter (Sessions 1-8)
 lessons/fsi-original-27/     FSI original Lesson 27 complete comparing-languages chapter (Sessions 1-7)
 lessons/fsi-original-28/     FSI original Lesson 28 complete registered-letter chapter (Sessions 1-7)
+lessons/fsi-original-29/     FSI original Lesson 29 complete road-accident chapter (Sessions 1-7)
 lessons/narration-pilot/    spoken-narration and oral-response pilot
 lessons/card-fsi-week1.glon   archived multi-sentence FSI card lesson
 lessons/card-fsi-week1-b.glon archived data-only second lesson
@@ -102,6 +103,7 @@ data/fsi25-06-corrections.json  FSI original Lesson 25 source revision record
 data/fsi26-corrections.json  FSI original Lesson 26 six-session record
 data/fsi27-corrections.json  FSI original Lesson 27 six-session record
 data/fsi28-corrections.json  FSI original Lesson 28 six-session record
+data/fsi29-corrections.json  FSI original Lesson 29 seven-session record
 data/narration-pilot-01.json ordered narration sidecar for the pilot
 data/srs-corrections.json       SRS identity, review, cloud and integrated staging record
 characters/data/              character-exploration data for the 403 active characters

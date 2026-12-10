@@ -1,0 +1,46 @@
+lesson-title: "How far is it?"
+lesson-objective: "Ask and answer how far a place is, and choose between 近 as an adjective and 近住 with an object."
+cards: reduce [
+  explain "Note 6: 離 X gives distance from a place: 酒店離呢度好遠㗎。 The negative and question forms attach to the distance word, not to 離."
+  narrate [ "en:Note 6. The word lei marks distance from a place. The question and negative attach to the distance part." "yue:酒店離呢度好遠㗎。" "yue:酒店離呢度唔係幾遠啫。" "yue:酒店離呢度遠唔遠呀？" ]
+  recall "Say: The American Consulate is quite near here." "美國領事館離呢度好近㗎。" "The American Consulate is quite near here." "美國領事館離呢度好近㗎。"
+  narrate [ "en:Say: The American Consulate is quite near here." "en:Now answer. Take your time." ]
+  recall "Say: The American Consulate is not far from here." "美國領事館離呢度冇幾遠啫。" "The American Consulate is not far from here." "美國領事館離呢度冇幾遠啫。"
+  narrate [ "en:Say: The American Consulate is not far from here." "en:Now answer. Take your time." ]
+  recall "Say: The American Consulate is quite far from here." "美國領事館離呢度好遠㗎。" "The American Consulate is quite far from here." "美國領事館離呢度好遠㗎。"
+  narrate [ "en:Say: The American Consulate is quite far from here." "en:Now answer. Take your time." ]
+  recall "Say: The American Consulate is rather far from here." "美國領事館離呢度都幾遠㗎。" "The American Consulate is rather far from here." "美國領事館離呢度都幾遠㗎。"
+  narrate [ "en:Say: The American Consulate is rather far from here." "en:Now answer. Take your time." ]
+  recall "Say: The American Consulate is not very far from here." "美國領事館離呢度唔係幾遠啫。" "The American Consulate is not very far from here." "美國領事館離呢度唔係幾遠啫。"
+  narrate [ "en:Say: The American Consulate is not very far from here." "en:Now answer. Take your time." ]
+  recall "Say: The American Consulate is not all that near here." "美國領事館離呢度都唔算好近㗎。" "The American Consulate is not all that near here." "美國領事館離呢度都唔算好近㗎。"
+  narrate [ "en:Say: The American Consulate is not all that near here." "en:Now answer. Take your time." ]
+  recall "Say: The American Consulate is not considered far from here." "美國領事館離呢度都唔算得遠嘅。" "The American Consulate is not considered far from here." "美國領事館離呢度都唔算得遠嘅。"
+  narrate [ "en:Say: The American Consulate is not considered far from here." "en:Now answer. Take your time." ]
+  recall "Say: The hotel is far from here." "酒店離呢度好遠㗎。" "The hotel is far from here." "酒店離呢度好遠㗎。"
+  narrate [ "en:Say: The hotel is far from here." "en:Now answer. Take your time." ]
+  recall "Say: The hotel is about three miles from here." "酒店離呢度三英里咁上下。" "The hotel is about three miles from here." "酒店離呢度三英里咁上下。"
+  narrate [ "en:Say: The hotel is about three miles from here." "en:Now answer. Take your time." ]
+  recall "Say: The hotel is not very far from here." "酒店離呢度唔係幾遠啫。" "The hotel is not very far from here." "酒店離呢度唔係幾遠啫。"
+  narrate [ "en:Say: The hotel is not very far from here." "en:Now answer. Take your time." ]
+  recall "Say: Is the hotel far from here?" "酒店離呢度遠唔遠呀？" "Is the hotel far from here?" "酒店離呢度遠唔遠呀？"
+  narrate [ "en:Say: Is the hotel far from here?" "en:Now answer. Take your time." ]
+  recall "Say: His home is quite near here." "佢屋企離呢度好近啫。" "His home is quite near here." "佢屋企離呢度好近啫。"
+  narrate [ "en:Say: His home is quite near here." "en:Now answer. Take your time." ]
+  explain "Note 7: 近 as an adjective takes no object; 近住 takes a place. 間銀行好近啫。 佢屋企近住郵局。"
+  narrate [ "en:Note 7. Near as an adjective takes no object. Near with the verb suffix takes a place." "yue:間銀行好近啫。" "yue:佢屋企近住郵局。" ]
+  recall "Say: The bank is quite near." "間銀行好近啫。" "The bank is quite near." "間銀行好近啫。"
+  narrate [ "en:Say: The bank is quite near." "en:Now answer. Take your time." ]
+  recall "Say: His home is near the post office." "佢屋企近住郵局。" "His home is near the post office." "佢屋企近住郵局。"
+  narrate [ "en:Say: His home is near the post office." "en:Now answer. Take your time." ]
+  recall "Say: Is his home near the post office?" "佢屋企近唔近郵局呀？" "Is his home near the post office?" "佢屋企近唔近郵局呀？"
+  narrate [ "en:Say: Is his home near the post office?" "en:Now answer. Take your time." ]
+  recall "Answer: No, it is near the airport." "唔近——近住機場。" "No, it is near the airport." "唔近——近住機場。"
+  narrate [ "en:Answer: No, it is near the airport." "yue:佢屋企近唔近郵局呀？" "en:Now answer. Take your time." ]
+  recall "Answer: No, it is near the post office." "你間寫字樓近唔近中國銀行呀？——唔近，近住郵政局。" "Is your office near the Bank of China? No, it is near the post office." "你間寫字樓近唔近中國銀行呀？——唔近，近住郵政局。"
+  narrate [ "en:Answer: No, it is near the post office." "yue:你間寫字樓近唔近中國銀行呀？" "en:Now answer. Take your time." ]
+  build [ "萬華酒店" "離呢度" "有幾遠" ] "萬華酒店離呢度有幾遠呀？" "How far is the Mandarin Hotel from here?" "萬華酒店離呢度有幾遠呀？"
+  narrate [ "en:Build the sentence: How far is the Mandarin Hotel from here?" "en:Now answer. Take your time." ]
+  recall "Say: How many blocks is the Mandarin Hotel from here?" "萬華酒店離呢度有幾多個街口呀？" "How many blocks is the Mandarin Hotel from here?" "萬華酒店離呢度有幾多個街口呀？"
+  narrate [ "en:Say: How many blocks is the Mandarin Hotel from here?" "en:Now answer. Take your time." ]
+]

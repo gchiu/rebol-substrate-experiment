@@ -1,0 +1,54 @@
+lesson-title: "Where were you hurt?"
+lesson-objective: "Distinguish where on the body from where in the city, and use 吖嘛 to check an assumption."
+cards: reduce [
+  explain "Note 4: 撞親邊度 asks where on the body; 係邊度撞親 asks where in the city. The place comes before the verb in a 喺 phrase; the body part follows the verb."
+  narrate [ "en:Note 4. Where on the body is asked with the body part after the verb. Where in the city is asked with a place phrase before the verb." ]
+  recall "Say: Where on the body were you hurt?" "撞親邊度呀？" "Where on the body were you hurt?" "撞親邊度呀？"
+  narrate [ "en:Say: Where on the body were you hurt?" "en:Now answer. Take your time." ]
+  recall "Say: I hurt my leg; luckily the bone was not broken." "撞親隻腳——好彩冇斷到骨啫。" "I hurt my leg; luckily the bone was not broken." "撞親隻腳——好彩冇斷到骨啫。"
+  narrate [ "en:Say: I hurt my leg; luckily the bone was not broken." "en:Now answer. Take your time." ]
+  recall "Say: Where in the city were you hurt?" "係邊度撞親㗎？" "Where in the city were you hurt?" "係邊度撞親㗎？"
+  narrate [ "en:Say: Where in the city were you hurt?" "en:Now answer. Take your time." ]
+  recall "Say: I was hurt opposite the post office." "我喺郵局對面撞親。" "I was hurt opposite the post office." "我喺郵局對面撞親。"
+  narrate [ "en:Say: I was hurt opposite the post office." "en:Now answer. Take your time." ]
+  recall "Say: I hurt my head." "我撞親個頭。" "I hurt my head." "我撞親個頭。"
+  narrate [ "en:Say: I hurt my head." "en:Now answer. Take your time." ]
+  explain "Note 3: 吖嘛 checks an assumption. 冇危險吖嘛？ 你唔係等我吖嘛？ 你六點至放工吖嘛？ 你仲未裝電話吖嘛？"
+  narrate [ "en:Note 3. The sentence suffix aa maa asks the listener to confirm what the speaker already assumes." "yue:冇危險吖嘛？" "yue:你唔係等我吖嘛？" "yue:你六點至放工吖嘛？" "yue:你仲未裝電話吖嘛？" ]
+  recall "Say: You are not waiting for me, are you?" "你唔係等我吖嘛？" "You are not waiting for me, are you?" "你唔係等我吖嘛？"
+  narrate [ "en:Say: You are not waiting for me, are you?" "en:Now answer. Take your time." ]
+  recall "Say: You get off work at six, do you not?" "你六點至放工吖嘛？" "You get off work at six, do you not?" "你六點至放工吖嘛？"
+  narrate [ "en:Say: You get off work at six, do you not?" "en:Now answer. Take your time." ]
+  recall "Say: You still do not have a phone, do you?" "你仲未裝電話吖嘛？" "You still do not have a phone, do you?" "你仲未裝電話吖嘛？"
+  narrate [ "en:Say: You still do not have a phone, do you?" "en:Now answer. Take your time." ]
+  explain "In an answer, 吖嘛 adds the obvious reason: 佢點解今日唔返工呀？——佢病咗吖嘛。"
+  narrate [ "en:In an answer, the same suffix presents the reason as obvious." "yue:佢點解今日唔返工呀？" "yue:佢病咗吖嘛。" ]
+  recall "Answer with the obvious reason: she is sick." "佢點解今日唔返工呀？——佢病咗吖嘛。" "Why is she not at work today? Because she is sick, of course." "佢點解今日唔返工呀？——佢病咗吖嘛。"
+  narrate [ "en:Answer with the obvious reason: she is sick." "yue:佢點解今日唔返工呀？" "en:Now answer. Take your time." ]
+  explain "Drill 2: warn someone to be careful. Pattern: 好聲呀，唔好整壞個冷氣機！"
+  narrate [ "en:Drill 2. Warn someone to be careful. Pattern: be careful, do not break the air conditioner!" "yue:好聲呀，唔好整壞個冷氣機！" ]
+  recall "Say: Be careful, do not break the air conditioner!" "好聲呀，唔好整壞個冷氣機！" "Be careful, do not break the air conditioner!" "好聲呀，唔好整壞個冷氣機！"
+  narrate [ "en:Say: Be careful, do not break the air conditioner!" "yue:佢整壞咗個冷氣機。" "en:Now answer. Take your time." ]
+  recall "Say: Be careful, do not run over that woman!" "好聲呀，唔好車親個女人！" "Be careful, do not run over that woman!" "好聲呀，唔好車親個女人！"
+  narrate [ "en:Say: Be careful, do not run over that woman!" "yue:佢車親個女人。" "en:Now answer. Take your time." ]
+  recall "Say: Be careful, do not hit that girl!" "好聲呀，唔好撞親個女仔！" "Be careful, do not hit that girl!" "好聲呀，唔好撞親個女仔！"
+  narrate [ "en:Say: Be careful, do not hit that girl!" "yue:架車撞親個女仔。" "en:Now answer. Take your time." ]
+  recall "Say: Be careful, do not break the cup!" "好聲呀，唔好打爛隻杯！" "Be careful, do not break the cup!" "好聲呀，唔好打爛隻杯！"
+  narrate [ "en:Say: Be careful, do not break the cup!" "yue:佢打爛咗隻杯。" "en:Now answer. Take your time." ]
+  recall "Say: Be careful, do not get the long gown dirty!" "好聲呀，唔好整邋遢件長衫！" "Be careful, do not get the long gown dirty!" "好聲呀，唔好整邋遢件長衫！"
+  narrate [ "en:Say: Be careful, do not get the long gown dirty!" "yue:佢整邋遢咗件長衫。" "en:Now answer. Take your time." ]
+  recall "Say: Be careful, do not scorch the white trousers!" "好聲呀，唔好燙黃條白褲！" "Be careful, do not scorch the white trousers!" "好聲呀，唔好燙黃條白褲！"
+  narrate [ "en:Say: Be careful, do not scorch the white trousers!" "yue:佢燙黃咗條白褲。" "en:Now answer. Take your time." ]
+  recall "Say: Be careful, do not damage the television!" "好聲呀，唔好撞壞個電視！" "Be careful, do not damage the television!" "好聲呀，唔好撞壞個電視！"
+  narrate [ "en:Say: Be careful, do not damage the television!" "yue:佢撞壞咗個電視。" "en:Now answer. Take your time." ]
+  explain "Drill 9: ask whether someone did something despite a headache. Pattern: 你頭痛有冇返學呀？"
+  narrate [ "en:Drill 9. Ask whether someone did something despite a headache." "yue:你頭痛有冇返學呀？" ]
+  recall "Say: With a headache, did you go to see the doctor?" "你頭痛有冇睇醫生呀？" "With a headache, did you go to see the doctor?" "你頭痛有冇睇醫生呀？"
+  narrate [ "en:Say: With a headache, did you go to see the doctor?" "yue:睇醫生" "en:Now answer. Take your time." ]
+  recall "Say: With a headache, did you take your medicine?" "你頭痛有冇食藥呀？" "With a headache, did you take your medicine?" "你頭痛有冇食藥呀？"
+  narrate [ "en:Say: With a headache, did you take your medicine?" "yue:食藥" "en:Now answer. Take your time." ]
+  recall "Say: With a headache, did you go to work?" "你頭痛有冇返工呀？" "With a headache, did you go to work?" "你頭痛有冇返工呀？"
+  narrate [ "en:Say: With a headache, did you go to work?" "yue:返工" "en:Now answer. Take your time." ]
+  recall "Say: With a fever, did you go to school?" "你發燒有冇返學呀？" "With a fever, did you go to school?" "你發燒有冇返學呀？"
+  narrate [ "en:Say: With a fever, did you go to school?" "yue:發燒" "en:Now answer. Take your time." ]
+]

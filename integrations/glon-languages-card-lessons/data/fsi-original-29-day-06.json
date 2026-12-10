@@ -1,0 +1,425 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-29-day-06",
+  "bundleHash": "edb642db",
+  "goals": {
+    "conversational": [
+      "Say what you first intended.",
+      "Ask and answer whether someone has recovered."
+    ],
+    "grammar": [
+      "Use 初初打算…收尾至決定…",
+      "Use 好返晒 / 仲未好返 / 好返未呀."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 8. Say what you first planned and what you decided in the end.",
+          "audio": "nar-en-cba0c340be"
+        },
+        {
+          "lang": "yue",
+          "text": "我初初打算搬屋嘅。",
+          "audio": "fsi29c-s-4914c8e456"
+        },
+        {
+          "lang": "yue",
+          "text": "我初初打算搬屋嘅，收尾至決定唔搬嘅啫。",
+          "audio": "fsi29c-s-ac43a0cd8f"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: At first I planned to move house.",
+          "audio": "nar-en-2bc57f7a7d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: At first I planned to move house, but in the end I decided not to.",
+          "audio": "nar-en-373dd97a3c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: At first I planned to go to Taiwan, but in the end I decided not to.",
+          "audio": "nar-en-77df02a272"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: At first I planned to travel, but in the end I decided not to.",
+          "audio": "nar-en-ec61ae007f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: At first I planned to go into hospital, but in the end I decided not to.",
+          "audio": "nar-en-a29d4ca3fe"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: At first I planned to send the money, but in the end I decided not to.",
+          "audio": "nar-en-85f3b68226"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: At first I planned to take medicine, but in the end I decided not to.",
+          "audio": "nar-en-e222202a4c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 15. Ask why, and answer with the obvious reason.",
+          "audio": "nar-en-ba0b2d342d"
+        },
+        {
+          "lang": "yue",
+          "text": "因為落雨，佢唔去游水喇。",
+          "audio": "nar-yue-89b3c6dae7"
+        },
+        {
+          "lang": "yue",
+          "text": "點解佢唔去游水呀？",
+          "audio": "nar-yue-aab3007daf"
+        },
+        {
+          "lang": "yue",
+          "text": "落雨吖嘛。",
+          "audio": "nar-yue-ca0efe3842"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: because it is raining.",
+          "audio": "nar-en-931a1cfec7"
+        },
+        {
+          "lang": "yue",
+          "text": "因為落雨，佢唔去游水喇。",
+          "audio": "nar-yue-89b3c6dae7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: because he is ill.",
+          "audio": "nar-en-39df0a4943"
+        },
+        {
+          "lang": "yue",
+          "text": "因為佢有病，佢唔返得工。",
+          "audio": "nar-yue-6387be9b97"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: because he does not know how to sign his name.",
+          "audio": "nar-en-d084599bca"
+        },
+        {
+          "lang": "yue",
+          "text": "因為佢唔識簽名，佢要用圖章。",
+          "audio": "nar-yue-938f662782"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 16. Three answers about recovery: already completely well, not yet well, and asking whether he is well now.",
+          "audio": "nar-en-01a136f438"
+        },
+        {
+          "lang": "yue",
+          "text": "已經好返晒喇。",
+          "audio": "nar-yue-11580d076b"
+        },
+        {
+          "lang": "yue",
+          "text": "仲未好返。",
+          "audio": "nar-yue-d77bd0daa9"
+        },
+        {
+          "lang": "yue",
+          "text": "而家好返未呀？",
+          "audio": "nar-yue-7c91ba8415"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He was sick for a few days, and is completely well now.",
+          "audio": "nar-en-604f6bb851"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He was sick for a few days and is still not well.",
+          "audio": "nar-en-9195cf7e2d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He was sick for a few days; is he well now?",
+          "audio": "nar-en-00f4228bba"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I had a headache for a whole week, and am completely well now.",
+          "audio": "nar-en-dfa0fa1d8c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He was uncomfortable for a few days; is he well now?",
+          "audio": "nar-en-45aead84e5"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 13. Add just now to a question about the recent past.",
+          "audio": "nar-en-afdc820926"
+        },
+        {
+          "lang": "yue",
+          "text": "你搵我做咩呀？",
+          "audio": "nar-yue-6e14be6464"
+        },
+        {
+          "lang": "yue",
+          "text": "頭先你搵我做咩呀？",
+          "audio": "fsi29c-s-b9544b838f"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: What did you want me for just now?",
+          "audio": "nar-en-bbfdf35eb4"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Who telephoned just now?",
+          "audio": "nar-en-644a0f118b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 14. Conversation practice: ask whether a place is far, then ask what it is near.",
+          "audio": "nar-en-afa75fa765"
+        },
+        {
+          "lang": "yue",
+          "text": "去郵局遠唔遠呀？",
+          "audio": "nar-yue-66a5c3679f"
+        },
+        {
+          "lang": "yue",
+          "text": "唔遠，好近啫。",
+          "audio": "nar-yue-2700feddd2"
+        },
+        {
+          "lang": "yue",
+          "text": "近住邊度呀？",
+          "audio": "nar-yue-adf544e904"
+        },
+        {
+          "lang": "yue",
+          "text": "近住天星碼頭。",
+          "audio": "nar-yue-9f0108a393"
+        }
+      ]
+    }
+  ]
+}

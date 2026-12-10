@@ -374,6 +374,21 @@ experimental are different things:
   `strings-ext.glon` calls `s/scan-set`; the standard `s/span` extracts a
   range.
 
+**Cantonese preview — FSI 29 complete (2026-12-10).** Build
+`20261210-fsi29-complete-03` adds `unit-fsi-original-29`, seven narrated
+sessions and 149 cards to the port-9466 educational preview (63 lessons, 1,470
+cards). Covers the full road-accident conversation, Notes 1–7, representative
+items from Drills 1–16, listening vocabulary and Say It. Adds 172 lexicon
+words, 41 character files, 320 audio clips (120 sentence WAV, 200 narration
+MP3) and rebuilds the CantoFont subset for 968 characters. Validation against
+the live release reports 0 errors and the same 37 pre-existing warnings as the
+FSI 28 baseline. Rollback releases `20261210-fsi28-complete-01` and
+`20261210-fsi29-complete-01/-02` are retained. Accounts staging 9456, SRS8, the
+scheduler, production, the runtime and frozen S1 were not touched. See
+`docs/design/GL-CANTONESE-FSI29-COVERAGE-01.md`,
+`integrations/glon-languages-card-lessons/data/fsi29-corrections.json` and the
+native-review register.
+
 ## 6. Lessons learned
 
 - The frozen substrate keeps proving sufficient: every milestone (debugger,

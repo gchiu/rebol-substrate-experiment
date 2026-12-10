@@ -113,12 +113,38 @@ currently renders from `lexicon.json`.
 | 身份證 | san1 fan2 zing3 | [word-san1-fan6-zing3](https://preview.canto.tungjung.nz/audio/word-san1-fan6-zing3.wav)<br>`audio/word-san1-fan6-zing3.wav` | Word entry is `san1 fan2 zing3`, but its audio resource id is `word-san1-fan6-zing3`. Check the recorded tone. |
 | 冇所謂 | mou5 so5 wai6 | [word-mou5-so5-wai6](https://preview.canto.tungjung.nz/audio/word-mou5-so5-wai6.wav)<br>`audio/word-mou5-so5-wai6.wav` | Word entry is `mou5 so5 wai6`; the sentence card renders `mou5 so2 wai6`. Decide the correct syllable. |
 
+**9. FSI 29 — accident and distance**
+
+| # | Target | Displayed Jyutping (live) | Lesson · slide | Audio | Why flagged |
+|---:|---|---|---|---|---|
+| 55 | 收尾敷咗藥，醫生就話返得屋企喇。 | sau1 mei5 fu1 zo2 joek6, ji1 sang1 zau6 waa6 faan1 dak1 uk1 kei2 laa3 | FSI 29 · S02 · slide 4 | [fsi29c-s-24a0675465](https://preview.canto.tungjung.nz/audio/fsi29c-s-24a0675465.wav)<br>`audio/fsi29c-s-24a0675465.wav` | 收尾 = finally (source-era); contemporary 最後. Check whether to note or replace. |
+| 56 | 初初我仲以為好危險添。 | co1 co1 ngo5 zung6 ji5 wai4 hou2 ngai4 him2 tim1 | FSI 29 · S02 · slide 18 | [fsi29c-s-280843baab](https://preview.canto.tungjung.nz/audio/fsi29c-s-280843baab.wav)<br>`audio/fsi29c-s-280843baab.wav` | 初初 reduplication for at first; naturalness and tone. |
+| 57 | 撞親隻腳——好彩冇斷到骨啫。 | zong6 can1 zek3 goek3 — hou2 coi2 mou5 tyun5 dou3 gwat1 ze1 | FSI 29 · S03 · slide 3 | [fsi29c-s-5b6d0f75ff](https://preview.canto.tungjung.nz/audio/fsi29c-s-5b6d0f75ff.wav)<br>`audio/fsi29c-s-5b6d0f75ff.wav` | 撞親 resultative; 好彩 sentence adverb; 啫 tone. |
+| 58 | 好聲呀，唔好整邋遢件長衫！ | hou2 seng1 aa3, m4 hou2 zing2 laat6 taat3 gin6 coeng4 saam1 | FSI 29 · S03 · slide 16 | [fsi29c-s-419a47abff](https://preview.canto.tungjung.nz/audio/fsi29c-s-419a47abff.wav)<br>`audio/fsi29c-s-419a47abff.wav` | 好聲 warning formula; 邋遢 laat6 taat3 versus 辣撻; 整 + adjective. |
+| 59 | 好聲呀，唔好燙黃條白褲！ | hou2 seng1 aa3, m4 hou2 tong3 wong4 tiu4 baak6 fu3 | FSI 29 · S03 · slide 18 | [fsi29c-s-8b60052821](https://preview.canto.tungjung.nz/audio/fsi29c-s-8b60052821.wav)<br>`audio/fsi29c-s-8b60052821.wav` | 燙黃 scorch-yellow, source-era ironing term; current speakers may say 燙燶. |
+| 60 | 隻羹俾人打爛咗。 | zek3 gang1 bei2 jan4 daa2 laan6 zo2 | FSI 29 · S01 · slide 13 | [fsi29c-s-bc9a334e07](https://preview.canto.tungjung.nz/audio/fsi29c-s-bc9a334e07.wav)<br>`audio/fsi29c-s-bc9a334e07.wav` | 羹 spoon; contemporary 匙羹. 隻 classifier. |
+| 61 | 你唔係等我吖嘛？ | nei5 m4 hai6 dang2 ngo5 aa1 maa3 | FSI 29 · S03 · slide 8 | [fsi29c-s-481545a81c](https://preview.canto.tungjung.nz/audio/fsi29c-s-481545a81c.wav)<br>`audio/fsi29c-s-481545a81c.wav` | 吖嘛 aa1 maa3 checking an assumption; tone and written form. |
+| 62 | 我喺郵局對面撞親。 | ngo5 hai2 jau4 guk2 deoi3 min6 zong6 can1 | FSI 29 · S03 · slide 5 | [fsi29c-s-609f45247f](https://preview.canto.tungjung.nz/audio/fsi29c-s-609f45247f.wav)<br>`audio/fsi29c-s-609f45247f.wav` | Place phrase before the verb; 對面 as a place noun. |
+| 63 | 呢啲藥丸係唔係醫生要你食㗎？ | ni1 di1 joek6 jyun2 hai6 m4 hai6 ji1 sang1 jiu3 nei5 sik6 gaa3 | FSI 29 · S02 · slide 8 | [fsi29c-s-f1aabedf58](https://preview.canto.tungjung.nz/audio/fsi29c-s-f1aabedf58.wav)<br>`audio/fsi29c-s-f1aabedf58.wav` | 要 + person + verb; 藥丸 classifier; 㗎 gaa3. |
+| 64 | 近住中國銀行嗰度呀？ | gan6 zyu6 zung1 gwok3 ngan4 hong4 go2 dou6 aa3 | FSI 29 · S04 · slide 4 | [fsi29c-s-a42debdf89](https://preview.canto.tungjung.nz/audio/fsi29c-s-a42debdf89.wav)<br>`audio/fsi29c-s-a42debdf89.wav` | 近住 + object versus 近 adjective; 嗰度 place filler. |
+| 65 | 離我哋寫字樓冇幾遠啫。 | lei4 ngo5 dei6 se2 zi6 lau4 mou5 gei2 jyun5 ze1 | FSI 29 · S04 · slide 18 | [fsi29c-s-4a6207da23](https://preview.canto.tungjung.nz/audio/fsi29c-s-4a6207da23.wav)<br>`audio/fsi29c-s-4a6207da23.wav` | 離 distance marker; 冇幾遠 versus 唔係幾遠 nuance. |
+| 66 | 你冇事吖嘛？好彩冇斷到骨。 | nei5 mou5 si6 aa1 maa3? hou2 coi2 mou5 tyun5 dou3 gwat1 | FSI 29 · S07 · slide 23 | [fsi29c-s-82c9bf4e3d](https://preview.canto.tungjung.nz/audio/fsi29c-s-82c9bf4e3d.wav)<br>`audio/fsi29c-s-82c9bf4e3d.wav` | Personal-response model; check whether 你冇事吖嘛 is the most natural concern formula. |
+
+Historical and contemporary usage taught side by side: 收尾 (finally), 圖章
+(chop), 鎖匙 (key), 櫃桶 (drawer), 燙黃 (scorch yellow), 羹 (spoon) and
+寫字樓 (office). The cards keep the source forms; the review question is
+whether to add a contemporary gloss or a modern alternative.
+
+The listening dialogue in FSI 29 Session 7 is a teaching reconstruction from
+the printed vocabulary list, not a printed FSI script. It needs a native check
+for naturalness, and it should not be cited as source text.
+
 ## New TTS
 
-All clips generated for FSI 27 (`fsi27-complete-01`) and FSI 28
-(`fsi28-complete-01`) remain unapproved. The manifest records `approved:
-false`; every audio link above should be checked for pronunciation, tone and
-naturalness before approval.
+All clips generated for FSI 27 (`fsi27-complete-01`), FSI 28
+(`fsi28-complete-01`) and FSI 29 (`fsi29-complete-03`) remain unapproved. The
+manifest records `approved: false`; every audio link above should be checked
+for pronunciation, tone and naturalness before approval.
 
 ## Items with no current playable card
 

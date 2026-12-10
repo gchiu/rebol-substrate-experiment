@@ -1,0 +1,50 @@
+lesson-title: "Listening and saying it"
+lesson-objective: "Hear a visit to an injured child, retell the accident conversation, and answer the Say It prompts."
+cards: reduce [
+  explain "Listening. A visit after an accident. Listen once, then answer. This short dialogue is a teaching reconstruction from the lesson vocabulary list, not a printed FSI script."
+  narrate [ "en:Listening. A visit after an accident. Listen once, then answer." "yue:前幾日我個仔俾車撞親，入咗醫院。" "yue:咁嚴重呀？而家點呀？" "yue:好彩冇斷到骨，醫生開咗啲藥俾佢食。" "yue:咁就好喇。你有心喇。" "yue:佢尋日已經出咗院喇。" "yue:咁快？真係好彩。" ]
+  recall "Answer: What happened a few days ago?" "前幾日我個仔俾車撞親，入咗醫院。" "A few days ago my son was hit by a car and went to the hospital." "前幾日我個仔俾車撞親，入咗醫院。"
+  narrate [ "en:Answer: What happened a few days ago?" "en:Now answer. Take your time." ]
+  recall "Answer: Did he break a bone?" "好彩冇斷到骨。" "Luckily he did not break a bone." "好彩冇斷到骨。"
+  narrate [ "en:Answer: Did he break a bone?" "en:Now answer. Take your time." ]
+  recall "Answer: What did the doctor give him?" "醫生開咗啲藥俾佢食。" "The doctor prescribed some medicine for him to take." "醫生開咗啲藥俾佢食。"
+  narrate [ "en:Answer: What did the doctor give him?" "en:Now answer. Take your time." ]
+  recall "Answer: When did he leave hospital?" "佢尋日已經出咗院喇。" "He left hospital yesterday." "佢尋日已經出咗院喇。"
+  narrate [ "en:Answer: When did he leave hospital?" "en:Now answer. Take your time." ]
+  explain "The full conversation, part 1. Mr Ho apologises; Mr Cheung says it is all right; Mr Ho explains that his girlfriend was hit by a car."
+  narrate [ "en:The full conversation, part 1. Listen." "yue:張生，要你等咗咁耐，真係唔好意思喇。" "yue:唔緊要。" "yue:我怕發生咗咩事。" "yue:但係我知你好少遲到嘅，我怕發生咗咩事啫。" "yue:係呀。" "yue:我女朋友俾車撞親，入咗醫院呀。" ]
+  explain "The full conversation, part 2. The injury is not serious; the leg was hurt but the bone was not broken; it happened between the Bank of China and the Shanghai Bank."
+  narrate [ "en:The full conversation, part 2. Listen." "yue:冇危險吖嘛？" "yue:冇！初初我仲以為好危險添。" "yue:收尾敷咗藥，醫生就話返得屋企喇。" "yue:撞親邊度呀？" "yue:撞親隻腳——好彩冇斷到骨啫。" "yue:係邊度撞親㗎？" "yue:離我哋寫字樓冇幾遠啫。" "yue:近住中國銀行嗰度呀？" "yue:就係中國銀行同上海銀行之間囉。" "yue:冇事都算好彩喇。" "yue:我都係咁話喇。" ]
+  recall "Answer in Cantonese: Why was Mr Ho late?" "因為佢女朋友俾車撞親，入咗醫院。" "Because his girlfriend was hit by a car and went to the hospital." "因為佢女朋友俾車撞親，入咗醫院。"
+  narrate [ "en:Answer in Cantonese: Why was Mr Ho late?" "en:Now answer. Take your time." ]
+  recall "Answer in Cantonese: Where in the city was she hurt?" "喺中國銀行同上海銀行之間。" "Between the Bank of China and the Shanghai Bank." "喺中國銀行同上海銀行之間。"
+  narrate [ "en:Answer in Cantonese: Where in the city was she hurt?" "en:Now answer. Take your time." ]
+  recall "Answer in Cantonese: Was it serious?" "冇危險，好彩冇斷到骨。" "It was not serious; luckily no bone was broken." "冇危險，好彩冇斷到骨。"
+  narrate [ "en:Answer in Cantonese: Was it serious?" "en:Now answer. Take your time." ]
+  explain "Say It in Cantonese. First listen, then answer each prompt. 1 Is the American Consulate far from here? 2 Where is the telegraph office? 3 Where is the post office? 4 Is there a restaurant between here and the Star Ferry pier?"
+  narrate [ "en:Say It in Cantonese. First listen, then answer each prompt." "yue:美國領事館離呢度遠唔遠呀？" "yue:電報局喺邊度呀？" "yue:郵局喺邊度呀？" "yue:呢度同天星碼頭之間有冇餐廳呀？" ]
+  recall "Say: Is the American Consulate far from here?" "美國領事館離呢度遠唔遠呀？" "Is the American Consulate far from here?" "美國領事館離呢度遠唔遠呀？"
+  narrate [ "en:Say: Is the American Consulate far from here?" "en:Now answer. Take your time." ]
+  recall "Say: It is very near — there!" "好近啫——喺嗰度！" "It is very near — there!" "好近啫——喺嗰度！"
+  narrate [ "en:Say: It is very near — there!" "en:Now answer. Take your time." ]
+  recall "Say: Where is the telegraph office?" "電報局喺邊度呀？" "Where is the telegraph office?" "電報局喺邊度呀？"
+  narrate [ "en:Say: Where is the telegraph office?" "en:Now answer. Take your time." ]
+  recall "Say: I am not sure — maybe it is near the post office." "我唔清楚——或者喺郵局附近。" "I am not sure — maybe it is near the post office." "我唔清楚——或者喺郵局附近。"
+  narrate [ "en:Say: I am not sure — maybe it is near the post office." "en:Now answer. Take your time." ]
+  recall "Say: Where is the post office?" "郵局喺邊度呀？" "Where is the post office?" "郵局喺邊度呀？"
+  narrate [ "en:Say: Where is the post office?" "en:Now answer. Take your time." ]
+  recall "Say: It is in Central, between the Bank of China and the Central Market." "喺中環，中國銀行同中央街市之間。" "It is in Central, between the Bank of China and the Central Market." "喺中環，中國銀行同中央街市之間。"
+  narrate [ "en:Say: It is in Central, between the Bank of China and the Central Market." "en:Now answer. Take your time." ]
+  recall "Say: Is there a restaurant between here and the Star Ferry pier?" "呢度同天星碼頭之間有冇餐廳呀？" "Is there a restaurant between here and the Star Ferry pier?" "呢度同天星碼頭之間有冇餐廳呀？"
+  narrate [ "en:Say: Is there a restaurant between here and the Star Ferry pier?" "en:Now answer. Take your time." ]
+  recall "Say: Yes, plenty. What kind of food do you want to eat?" "有，好多。你想食咩菜呀？" "Yes, plenty. What kind of food do you want to eat?" "有，好多。你想食咩菜呀？"
+  narrate [ "en:Say: Yes, plenty. What kind of food do you want to eat?" "en:Now answer. Take your time." ]
+  recall "Say: Why did Miss Chan not come today?" "點解陳小姐今日唔嚟呀？" "Why did Miss Chan not come today?" "點解陳小姐今日唔嚟呀？"
+  narrate [ "en:Say: Why did Miss Chan not come today?" "en:Now answer. Take your time." ]
+  recall "Answer: Because she has a cold." "因為佢傷風吖嘛。" "Because she has a cold, of course." "因為佢傷風吖嘛。"
+  narrate [ "en:Answer: Because she has a cold." "en:Now answer. Take your time." ]
+  explain "Role-play the whole accident conversation. Take Mr Cheung first: ask when it happened, whether it was serious, where on the body and where in the city. Then swap and take Mr Ho."
+  narrate [ "en:Role-play the whole accident conversation. Then swap roles." ]
+  recall "Personal response: a friend telephones to say she was hit by a car. What do you say?" "你冇事吖嘛？好彩冇斷到骨。" "Are you all right? Luckily no bones were broken." "你冇事吖嘛？好彩冇斷到骨。"
+  narrate [ "en:Personal response: a friend telephones to say she was hit by a car. What do you say?" "en:Now answer. Take your time." ]
+]

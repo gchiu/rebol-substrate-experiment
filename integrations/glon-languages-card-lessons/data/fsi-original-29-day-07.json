@@ -1,0 +1,490 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-29-day-07",
+  "bundleHash": "3de6e1cb",
+  "goals": {
+    "conversational": [
+      "Follow a short hospital visit.",
+      "Retell the accident and answer Say It prompts."
+    ],
+    "grammar": [
+      "Recycle 俾, 要, 吖嘛, 之間, 離, 近住, 初初打算 and 好返."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listening. A visit after an accident. Listen once, then answer.",
+          "audio": "nar-en-e7b6f60e7b"
+        },
+        {
+          "lang": "yue",
+          "text": "前幾日我個仔俾車撞親，入咗醫院。",
+          "audio": "fsi29c-s-294609430f"
+        },
+        {
+          "lang": "yue",
+          "text": "咁嚴重呀？而家點呀？",
+          "audio": "nar-yue-9bbb0b74fe"
+        },
+        {
+          "lang": "yue",
+          "text": "好彩冇斷到骨，醫生開咗啲藥俾佢食。",
+          "audio": "nar-yue-b643cc3bad"
+        },
+        {
+          "lang": "yue",
+          "text": "咁就好喇。你有心喇。",
+          "audio": "nar-yue-c2ab8d05a2"
+        },
+        {
+          "lang": "yue",
+          "text": "佢尋日已經出咗院喇。",
+          "audio": "fsi29c-s-a782f11acc"
+        },
+        {
+          "lang": "yue",
+          "text": "咁快？真係好彩。",
+          "audio": "nar-yue-da599af30a"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: What happened a few days ago?",
+          "audio": "nar-en-c912b87d30"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: Did he break a bone?",
+          "audio": "nar-en-e609ea8eed"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: What did the doctor give him?",
+          "audio": "nar-en-a71efc0799"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: When did he leave hospital?",
+          "audio": "nar-en-2142f191f3"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The full conversation, part 1. Listen.",
+          "audio": "nar-en-4c0f9c14ca"
+        },
+        {
+          "lang": "yue",
+          "text": "張生，要你等咗咁耐，真係唔好意思喇。",
+          "audio": "fsi29c-s-82b255d60c"
+        },
+        {
+          "lang": "yue",
+          "text": "唔緊要。",
+          "audio": "fsi-01-05-p2"
+        },
+        {
+          "lang": "yue",
+          "text": "我怕發生咗咩事。",
+          "audio": "fsi29c-s-729cebb244"
+        },
+        {
+          "lang": "yue",
+          "text": "但係我知你好少遲到嘅，我怕發生咗咩事啫。",
+          "audio": "fsi29c-s-42dac9e2e3"
+        },
+        {
+          "lang": "yue",
+          "text": "係呀。",
+          "audio": "係呀。"
+        },
+        {
+          "lang": "yue",
+          "text": "我女朋友俾車撞親，入咗醫院呀。",
+          "audio": "fsi29c-s-96272642eb"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The full conversation, part 2. Listen.",
+          "audio": "nar-en-c5714bb103"
+        },
+        {
+          "lang": "yue",
+          "text": "冇危險吖嘛？",
+          "audio": "fsi29c-s-4c205f77e9"
+        },
+        {
+          "lang": "yue",
+          "text": "冇！初初我仲以為好危險添。",
+          "audio": "fsi29c-s-265fcc84db"
+        },
+        {
+          "lang": "yue",
+          "text": "收尾敷咗藥，醫生就話返得屋企喇。",
+          "audio": "fsi29c-s-24a0675465"
+        },
+        {
+          "lang": "yue",
+          "text": "撞親邊度呀？",
+          "audio": "fsi29c-s-aa98c356be"
+        },
+        {
+          "lang": "yue",
+          "text": "撞親隻腳——好彩冇斷到骨啫。",
+          "audio": "fsi29c-s-5b6d0f75ff"
+        },
+        {
+          "lang": "yue",
+          "text": "係邊度撞親㗎？",
+          "audio": "fsi29c-s-3b7538db0c"
+        },
+        {
+          "lang": "yue",
+          "text": "離我哋寫字樓冇幾遠啫。",
+          "audio": "fsi29c-s-4a6207da23"
+        },
+        {
+          "lang": "yue",
+          "text": "近住中國銀行嗰度呀？",
+          "audio": "fsi29c-s-a42debdf89"
+        },
+        {
+          "lang": "yue",
+          "text": "就係中國銀行同上海銀行之間囉。",
+          "audio": "nar-yue-65af4d2be5"
+        },
+        {
+          "lang": "yue",
+          "text": "冇事都算好彩喇。",
+          "audio": "nar-yue-ed0562a89a"
+        },
+        {
+          "lang": "yue",
+          "text": "我都係咁話喇。",
+          "audio": "nar-yue-51d0a7037f"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer in Cantonese: Why was Mr Ho late?",
+          "audio": "nar-en-506ef4cd97"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer in Cantonese: Where in the city was she hurt?",
+          "audio": "nar-en-82255ffacb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer in Cantonese: Was it serious?",
+          "audio": "nar-en-61ae833772"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say It in Cantonese. First listen, then answer each prompt.",
+          "audio": "nar-en-3f0d0a326d"
+        },
+        {
+          "lang": "yue",
+          "text": "美國領事館離呢度遠唔遠呀？",
+          "audio": "fsi29c-s-e75c6bfc06"
+        },
+        {
+          "lang": "yue",
+          "text": "電報局喺邊度呀？",
+          "audio": "fsi29c-s-f4e726e334"
+        },
+        {
+          "lang": "yue",
+          "text": "郵局喺邊度呀？",
+          "audio": "fsi29c-s-02a2295f5c"
+        },
+        {
+          "lang": "yue",
+          "text": "呢度同天星碼頭之間有冇餐廳呀？",
+          "audio": "fsi29c-s-3adb7a3c96"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Is the American Consulate far from here?",
+          "audio": "nar-en-d50cf5cb24"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It is very near — there!",
+          "audio": "nar-en-4071e14626"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Where is the telegraph office?",
+          "audio": "nar-en-457a3b384d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I am not sure — maybe it is near the post office.",
+          "audio": "nar-en-46d673b364"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Where is the post office?",
+          "audio": "nar-en-7fc08da715"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It is in Central, between the Bank of China and the Central Market.",
+          "audio": "nar-en-1f0ed03777"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Is there a restaurant between here and the Star Ferry pier?",
+          "audio": "nar-en-968eca0bb1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Yes, plenty. What kind of food do you want to eat?",
+          "audio": "nar-en-53f334f3fd"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Why did Miss Chan not come today?",
+          "audio": "nar-en-0266d509b5"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: Because she has a cold.",
+          "audio": "nar-en-2fdf3ccdaf"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play the whole accident conversation. Then swap roles.",
+          "audio": "nar-en-1a44a59f37"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response: a friend telephones to say she was hit by a car. What do you say?",
+          "audio": "nar-en-68e0a43f95"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

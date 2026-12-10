@@ -1,0 +1,391 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-29-day-04",
+  "bundleHash": "a0d37c78",
+  "goals": {
+    "conversational": [
+      "Locate a building between two landmarks.",
+      "Say what lies between two places."
+    ],
+    "grammar": [
+      "Use 喺 X 同 Y 之間 and X 同 Y 之間有."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 5. Between X and Y has two shapes: in a place sentence, and as the subject before the verb for there is.",
+          "audio": "nar-en-86d082696b"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The Bank of China is between the pier and the American Hotel.",
+          "audio": "nar-en-633bca1c0e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Between the pier and the American Hotel there is a bank.",
+          "audio": "nar-en-82a94fb9f5"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Near the Bank of China?",
+          "audio": "nar-en-8439dd9df9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It is between the Bank of China and the Shanghai Bank.",
+          "audio": "nar-en-422014a178"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 11. Answer where a place is. Pattern: where is the company near? It is between the bank and the cinema.",
+          "audio": "nar-en-69226f2ffa"
+        },
+        {
+          "lang": "yue",
+          "text": "間公司近住邊度㗎？",
+          "audio": "nar-yue-fad1bbe8b2"
+        },
+        {
+          "lang": "yue",
+          "text": "係銀行同戲院之間啫。",
+          "audio": "nar-yue-fd86c66800"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: between the bank and the cinema.",
+          "audio": "nar-en-d399489d41"
+        },
+        {
+          "lang": "yue",
+          "text": "間公司近住邊度㗎？",
+          "audio": "nar-yue-fad1bbe8b2"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: between the market and the pier.",
+          "audio": "nar-en-b57ee01717"
+        },
+        {
+          "lang": "yue",
+          "text": "間郵局近住邊度㗎？",
+          "audio": "nar-yue-662178435b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: between the consulate and the teahouse.",
+          "audio": "nar-en-30512c6c18"
+        },
+        {
+          "lang": "yue",
+          "text": "間屋近住邊度㗎？",
+          "audio": "nar-yue-152223e4c2"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: between the airport and the restaurant.",
+          "audio": "nar-en-78493d8504"
+        },
+        {
+          "lang": "yue",
+          "text": "間酒店近住邊度㗎？",
+          "audio": "nar-yue-e41d743633"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 12. Ask what lies between two places. Pattern: from the pier to the cinema, is there a bus stop?",
+          "audio": "nar-en-53df214edf"
+        },
+        {
+          "lang": "yue",
+          "text": "由碼頭到戲院之間，有冇巴士站呀？",
+          "audio": "fsi29c-s-93baf16271"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: From the pier to the cinema, is there a bus stop?",
+          "audio": "nar-en-2486bc1786"
+        },
+        {
+          "lang": "yue",
+          "text": "巴士站",
+          "audio": "word-baa1-si2-zaam6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "巴士站",
+        "jyutping": "baa1 si2 zaam6",
+        "english": "bus stop"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: From the pier to the cinema, is there a market?",
+          "audio": "nar-en-ac91c780c4"
+        },
+        {
+          "lang": "yue",
+          "text": "街市",
+          "audio": "nar-yue-48c28979e0"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "街市",
+        "jyutping": "gaai1 si5",
+        "english": "market"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: From the pier to the cinema, is there a restaurant?",
+          "audio": "nar-en-1a566f9aca"
+        },
+        {
+          "lang": "yue",
+          "text": "酒家",
+          "audio": "nar-yue-4c1777fc06"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "酒家",
+        "jyutping": "zau2 gaa1",
+        "english": "restaurant"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: From the pier to the cinema, is there a bank?",
+          "audio": "nar-en-c1ab423dbd"
+        },
+        {
+          "lang": "yue",
+          "text": "銀行",
+          "audio": "word-cm-128"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "銀行",
+        "jyutping": "ngan4 hong4",
+        "english": "bank"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: From the pier to the cinema, is there a hospital?",
+          "audio": "nar-en-ad8f337af3"
+        },
+        {
+          "lang": "yue",
+          "text": "醫院",
+          "audio": "word-ji1-jyun2"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "醫院",
+        "jyutping": "ji1 jyun2",
+        "english": "hospital"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note. Between, and from X to Y. Both can name two ends of a range of places, times or amounts.",
+          "audio": "nar-en-de6210a434"
+        },
+        {
+          "lang": "yue",
+          "text": "由碼頭到戲院之間。",
+          "audio": "nar-yue-c4f9bf8712"
+        },
+        {
+          "lang": "yue",
+          "text": "由朝早九點至下晝五點。",
+          "audio": "nar-yue-24cfffb171"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Build the phrase: between the Bank of China and the Shanghai Bank.",
+          "audio": "nar-en-b3ab89eae6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say again: It is not far from our office.",
+          "audio": "nar-en-7a4c7aac55"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-29-day-05",
+  "bundleHash": "886f0ef2",
+  "goals": {
+    "conversational": [
+      "Ask how far a place is.",
+      "Say what a place is near."
+    ],
+    "grammar": [
+      "Use 離 X for distance from X.",
+      "Use 近 as an adjective and 近住 with an object."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 6. The word lei marks distance from a place. The question and negative attach to the distance part.",
+          "audio": "nar-en-cf4af277ea"
+        },
+        {
+          "lang": "yue",
+          "text": "酒店離呢度好遠㗎。",
+          "audio": "fsi29c-s-ec83cd6784"
+        },
+        {
+          "lang": "yue",
+          "text": "酒店離呢度唔係幾遠啫。",
+          "audio": "fsi29c-s-c96f343bd3"
+        },
+        {
+          "lang": "yue",
+          "text": "酒店離呢度遠唔遠呀？",
+          "audio": "fsi29c-s-b961db8450"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The American Consulate is quite near here.",
+          "audio": "nar-en-0f1d36687c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The American Consulate is not far from here.",
+          "audio": "nar-en-3a74e6b09a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The American Consulate is quite far from here.",
+          "audio": "nar-en-2c4d469f06"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The American Consulate is rather far from here.",
+          "audio": "nar-en-a5b0a1295b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The American Consulate is not very far from here.",
+          "audio": "nar-en-ab1e1cd882"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The American Consulate is not all that near here.",
+          "audio": "nar-en-3ca3c84694"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The American Consulate is not considered far from here.",
+          "audio": "nar-en-7a823ddb02"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The hotel is far from here.",
+          "audio": "nar-en-8024cb2c57"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The hotel is about three miles from here.",
+          "audio": "nar-en-f45b390964"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The hotel is not very far from here.",
+          "audio": "nar-en-796c8d1ade"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Is the hotel far from here?",
+          "audio": "nar-en-88f0f011d1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: His home is quite near here.",
+          "audio": "nar-en-355c350e11"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 7. Near as an adjective takes no object. Near with the verb suffix takes a place.",
+          "audio": "nar-en-3dd903ac78"
+        },
+        {
+          "lang": "yue",
+          "text": "間銀行好近啫。",
+          "audio": "fsi29c-s-3aa3c1c38f"
+        },
+        {
+          "lang": "yue",
+          "text": "佢屋企近住郵局。",
+          "audio": "fsi29c-s-589a3aa05b"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The bank is quite near.",
+          "audio": "nar-en-a953581518"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: His home is near the post office.",
+          "audio": "nar-en-4ca380e1db"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Is his home near the post office?",
+          "audio": "nar-en-56d205be99"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: No, it is near the airport.",
+          "audio": "nar-en-ca220939ce"
+        },
+        {
+          "lang": "yue",
+          "text": "佢屋企近唔近郵局呀？",
+          "audio": "fsi29c-s-57c7a57482"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: No, it is near the post office.",
+          "audio": "nar-en-17f70dfcfc"
+        },
+        {
+          "lang": "yue",
+          "text": "你間寫字樓近唔近中國銀行呀？",
+          "audio": "nar-yue-278cfb85a4"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Build the sentence: How far is the Mandarin Hotel from here?",
+          "audio": "nar-en-9e9e37a593"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: How many blocks is the Mandarin Hotel from here?",
+          "audio": "nar-en-b4f5d44409"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    }
+  ]
+}

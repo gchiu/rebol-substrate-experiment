@@ -1,0 +1,42 @@
+lesson-title: "Between the bank and the bank"
+lesson-objective: "Say where something is between two places, with 喺 X 同 Y 之間 and X 同 Y 之間有."
+cards: reduce [
+  explain "Note 5: 喺 X 同 Y 之間 means between X and Y in a place sentence; X 同 Y 之間有 means between X and Y there is."
+  narrate [ "en:Note 5. Between X and Y has two shapes: in a place sentence, and as the subject before the verb for there is." ]
+  recall "Say: The Bank of China is between the pier and the American Hotel." "中國銀行喺碼頭同美國酒店之間。" "The Bank of China is between the pier and the American Hotel." "中國銀行喺碼頭同美國酒店之間。"
+  narrate [ "en:Say: The Bank of China is between the pier and the American Hotel." "en:Now answer. Take your time." ]
+  recall "Say: Between the pier and the American Hotel there is a bank." "碼頭同美國酒店之間有一間銀行。" "Between the pier and the American Hotel there is a bank." "碼頭同美國酒店之間有一間銀行。"
+  narrate [ "en:Say: Between the pier and the American Hotel there is a bank." "en:Now answer. Take your time." ]
+  recall "Say: Near the Bank of China?" "近住中國銀行嗰度呀？" "Near the Bank of China?" "近住中國銀行嗰度呀？"
+  narrate [ "en:Say: Near the Bank of China?" "en:Now answer. Take your time." ]
+  recall "Say: It is between the Bank of China and the Shanghai Bank." "係中國銀行同上海銀行之間囉。" "It is between the Bank of China and the Shanghai Bank." "係中國銀行同上海銀行之間囉。"
+  narrate [ "en:Say: It is between the Bank of China and the Shanghai Bank." "en:Now answer. Take your time." ]
+  explain "Drill 11: answer where a place is near. Pattern: 間公司近住邊度㗎？——係銀行同戲院之間啫。"
+  narrate [ "en:Drill 11. Answer where a place is. Pattern: where is the company near? It is between the bank and the cinema." "yue:間公司近住邊度㗎？" "yue:係銀行同戲院之間啫。" ]
+  recall "Answer: between the bank and the cinema." "間公司近住邊度㗎？——係銀行同戲院之間啫。" "Where is the company near? It is between the bank and the cinema." "間公司近住邊度㗎？——係銀行同戲院之間啫。"
+  narrate [ "en:Answer: between the bank and the cinema." "yue:間公司近住邊度㗎？" "en:Now answer. Take your time." ]
+  recall "Answer: between the market and the pier." "間郵局近住邊度㗎？——係街市同碼頭之間啫。" "Where is the post office near? It is between the market and the pier." "間郵局近住邊度㗎？——係街市同碼頭之間啫。"
+  narrate [ "en:Answer: between the market and the pier." "yue:間郵局近住邊度㗎？" "en:Now answer. Take your time." ]
+  recall "Answer: between the consulate and the teahouse." "間屋近住邊度㗎？——係領事館同茶樓之間啫。" "Where is the house near? It is between the consulate and the teahouse." "間屋近住邊度㗎？——係領事館同茶樓之間啫。"
+  narrate [ "en:Answer: between the consulate and the teahouse." "yue:間屋近住邊度㗎？" "en:Now answer. Take your time." ]
+  recall "Answer: between the airport and the restaurant." "間酒店近住邊度㗎？——係機場同酒家之間啫。" "Where is the hotel near? It is between the airport and the restaurant." "間酒店近住邊度㗎？——係機場同酒家之間啫。"
+  narrate [ "en:Answer: between the airport and the restaurant." "yue:間酒店近住邊度㗎？" "en:Now answer. Take your time." ]
+  explain "Drill 12: ask what is between two places. Pattern: 由碼頭到戲院之間，有冇巴士站呀？"
+  narrate [ "en:Drill 12. Ask what lies between two places. Pattern: from the pier to the cinema, is there a bus stop?" "yue:由碼頭到戲院之間，有冇巴士站呀？" ]
+  recall "Say: From the pier to the cinema, is there a bus stop?" "由碼頭到戲院之間，有冇巴士站呀？" "From the pier to the cinema, is there a bus stop?" "由碼頭到戲院之間，有冇巴士站呀？"
+  narrate [ "en:Say: From the pier to the cinema, is there a bus stop?" "yue:巴士站" "en:Now answer. Take your time." ]
+  recall "Say: From the pier to the cinema, is there a market?" "由碼頭到戲院之間，有冇街市呀？" "From the pier to the cinema, is there a market?" "由碼頭到戲院之間，有冇街市呀？"
+  narrate [ "en:Say: From the pier to the cinema, is there a market?" "yue:街市" "en:Now answer. Take your time." ]
+  recall "Say: From the pier to the cinema, is there a restaurant?" "由碼頭到戲院之間，有冇酒家呀？" "From the pier to the cinema, is there a restaurant?" "由碼頭到戲院之間，有冇酒家呀？"
+  narrate [ "en:Say: From the pier to the cinema, is there a restaurant?" "yue:酒家" "en:Now answer. Take your time." ]
+  recall "Say: From the pier to the cinema, is there a bank?" "由碼頭到戲院之間，有冇銀行呀？" "From the pier to the cinema, is there a bank?" "由碼頭到戲院之間，有冇銀行呀？"
+  narrate [ "en:Say: From the pier to the cinema, is there a bank?" "yue:銀行" "en:Now answer. Take your time." ]
+  recall "Say: From the pier to the cinema, is there a hospital?" "由碼頭到戲院之間，有冇醫院呀？" "From the pier to the cinema, is there a hospital?" "由碼頭到戲院之間，有冇醫院呀？"
+  narrate [ "en:Say: From the pier to the cinema, is there a hospital?" "yue:醫院" "en:Now answer. Take your time." ]
+  explain "Note: 之間 between; 由 X 到 Y from X to Y. Both can name two ends of a range of places, times or amounts."
+  narrate [ "en:Note. Between, and from X to Y. Both can name two ends of a range of places, times or amounts." "yue:由碼頭到戲院之間。" "yue:由朝早九點至下晝五點。" ]
+  build [ "中國銀行" "同" "上海銀行" "之間" ] "中國銀行同上海銀行之間" "Between the Bank of China and the Shanghai Bank." "中國銀行同上海銀行之間"
+  narrate [ "en:Build the phrase: between the Bank of China and the Shanghai Bank." "en:Now answer. Take your time." ]
+  recall "Say again: It is not far from our office." "離我哋寫字樓冇幾遠啫。" "It is not far from our office." "離我哋寫字樓冇幾遠啫。"
+  narrate [ "en:Say again: It is not far from our office." "en:Now answer. Take your time." ]
+]

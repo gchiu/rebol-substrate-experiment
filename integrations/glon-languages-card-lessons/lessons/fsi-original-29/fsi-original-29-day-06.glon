@@ -1,0 +1,48 @@
+lesson-title: "At first I planned to"
+lesson-objective: "Say what you first planned and what you decided in the end, and ask whether someone has recovered."
+cards: reduce [
+  explain "Drill 8: say what you first planned and what you decided in the end. Pattern: 我初初打算搬屋嘅。 我初初打算搬屋嘅，收尾至決定唔搬嘅啫。"
+  narrate [ "en:Drill 8. Say what you first planned and what you decided in the end." "yue:我初初打算搬屋嘅。" "yue:我初初打算搬屋嘅，收尾至決定唔搬嘅啫。" ]
+  recall "Say: At first I planned to move house." "我初初打算搬屋嘅。" "At first I planned to move house." "我初初打算搬屋嘅。"
+  narrate [ "en:Say: At first I planned to move house." "en:Now answer. Take your time." ]
+  recall "Say: At first I planned to move house, but in the end I decided not to." "我初初打算搬屋嘅，收尾至決定唔搬嘅啫。" "At first I planned to move house, but in the end I decided not to." "我初初打算搬屋嘅，收尾至決定唔搬嘅啫。"
+  narrate [ "en:Say: At first I planned to move house, but in the end I decided not to." "en:Now answer. Take your time." ]
+  recall "Say: At first I planned to go to Taiwan, but in the end I decided not to." "我初初打算去台灣嘅，收尾至決定唔去嘅啫。" "At first I planned to go to Taiwan, but in the end I decided not to." "我初初打算去台灣嘅，收尾至決定唔去嘅啫。"
+  narrate [ "en:Say: At first I planned to go to Taiwan, but in the end I decided not to." "en:Now answer. Take your time." ]
+  recall "Say: At first I planned to travel, but in the end I decided not to." "我初初打算去旅行嘅，收尾至決定唔去嘅啫。" "At first I planned to travel, but in the end I decided not to." "我初初打算去旅行嘅，收尾至決定唔去嘅啫。"
+  narrate [ "en:Say: At first I planned to travel, but in the end I decided not to." "en:Now answer. Take your time." ]
+  recall "Say: At first I planned to go into hospital, but in the end I decided not to." "我初初打算入醫院嘅，收尾至決定唔入嘅啫。" "At first I planned to go into hospital, but in the end I decided not to." "我初初打算入醫院嘅，收尾至決定唔入嘅啫。"
+  narrate [ "en:Say: At first I planned to go into hospital, but in the end I decided not to." "en:Now answer. Take your time." ]
+  recall "Say: At first I planned to send the money, but in the end I decided not to." "我初初打算匯錢嘅，收尾至決定唔匯嘅啫。" "At first I planned to send the money, but in the end I decided not to." "我初初打算匯錢嘅，收尾至決定唔匯嘅啫。"
+  narrate [ "en:Say: At first I planned to send the money, but in the end I decided not to." "en:Now answer. Take your time." ]
+  recall "Say: At first I planned to take medicine, but in the end I decided not to." "我初初打算食藥嘅，收尾至決定唔食嘅啫。" "At first I planned to take medicine, but in the end I decided not to." "我初初打算食藥嘅，收尾至決定唔食嘅啫。"
+  narrate [ "en:Say: At first I planned to take medicine, but in the end I decided not to." "en:Now answer. Take your time." ]
+  explain "Drill 15: ask why, and answer with 吖嘛. Pattern: 因為落雨，佢唔去游水喇。 點解佢唔去游水呀？ 落雨吖嘛。"
+  narrate [ "en:Drill 15. Ask why, and answer with the obvious reason." "yue:因為落雨，佢唔去游水喇。" "yue:點解佢唔去游水呀？" "yue:落雨吖嘛。" ]
+  recall "Answer: because it is raining." "因為落雨，佢唔去游水喇。——點解佢唔去游水呀？——落雨吖嘛。" "Because it is raining, she is not going swimming. Why? Because it is raining, of course." "因為落雨，佢唔去游水喇。——點解佢唔去游水呀？——落雨吖嘛。"
+  narrate [ "en:Answer: because it is raining." "yue:因為落雨，佢唔去游水喇。" "en:Now answer. Take your time." ]
+  recall "Answer: because he is ill." "因為佢有病，佢唔返得工。——點解佢唔返得工呀？——佢有病吖嘛。" "Because he is ill, he cannot go to work. Why? Because he is ill, of course." "因為佢有病，佢唔返得工。——點解佢唔返得工呀？——佢有病吖嘛。"
+  narrate [ "en:Answer: because he is ill." "yue:因為佢有病，佢唔返得工。" "en:Now answer. Take your time." ]
+  recall "Answer: because he does not know how to sign his name." "因為佢唔識簽名，佢要用圖章。——點解佢要用圖章呀？——佢唔識簽名吖嘛。" "Because he cannot sign his name, he has to use a chop. Why? Because he cannot sign, of course." "因為佢唔識簽名，佢要用圖章。——點解佢要用圖章呀？——佢唔識簽名吖嘛。"
+  narrate [ "en:Answer: because he does not know how to sign his name." "yue:因為佢唔識簽名，佢要用圖章。" "en:Now answer. Take your time." ]
+  explain "Drill 16: three answers about recovery. 已經好返晒喇 is completely well; 仲未好返 is not yet well; 而家好返未呀？ asks whether he is well now."
+  narrate [ "en:Drill 16. Three answers about recovery: already completely well, not yet well, and asking whether he is well now." "yue:已經好返晒喇。" "yue:仲未好返。" "yue:而家好返未呀？" ]
+  recall "Say: He was sick for a few days, and is completely well now." "佢病咗幾日，已經好返晒喇。" "He was sick for a few days, and is completely well now." "佢病咗幾日，已經好返晒喇。"
+  narrate [ "en:Say: He was sick for a few days, and is completely well now." "en:Now answer. Take your time." ]
+  recall "Say: He was sick for a few days and is still not well." "佢病咗幾日，仲未好返。" "He was sick for a few days and is still not well." "佢病咗幾日，仲未好返。"
+  narrate [ "en:Say: He was sick for a few days and is still not well." "en:Now answer. Take your time." ]
+  recall "Say: He was sick for a few days; is he well now?" "佢病咗幾日，而家好返未呀？" "He was sick for a few days; is he well now?" "佢病咗幾日，而家好返未呀？"
+  narrate [ "en:Say: He was sick for a few days; is he well now?" "en:Now answer. Take your time." ]
+  recall "Say: I had a headache for a whole week, and am completely well now." "我頭痛咗成個禮拜，已經好返晒喇。" "I had a headache for a whole week, and am completely well now." "我頭痛咗成個禮拜，已經好返晒喇。"
+  narrate [ "en:Say: I had a headache for a whole week, and am completely well now." "en:Now answer. Take your time." ]
+  recall "Say: He was uncomfortable for a few days; is he well now?" "佢唔舒服咗幾日，而家好返未呀？" "He was uncomfortable for a few days; is he well now?" "佢唔舒服咗幾日，而家好返未呀？"
+  narrate [ "en:Say: He was uncomfortable for a few days; is he well now?" "en:Now answer. Take your time." ]
+  explain "Drill 13: add 頭先 just now to a question about the recent past. 你搵我做咩呀？ 頭先你搵我做咩呀？"
+  narrate [ "en:Drill 13. Add just now to a question about the recent past." "yue:你搵我做咩呀？" "yue:頭先你搵我做咩呀？" ]
+  recall "Say: What did you want me for just now?" "頭先你搵我做咩呀？" "What did you want me for just now?" "頭先你搵我做咩呀？"
+  narrate [ "en:Say: What did you want me for just now?" "en:Now answer. Take your time." ]
+  recall "Say: Who telephoned just now?" "頭先邊個打電話嚟呀？" "Who telephoned just now?" "頭先邊個打電話嚟呀？"
+  narrate [ "en:Say: Who telephoned just now?" "en:Now answer. Take your time." ]
+  explain "Drill 14: conversation practice. Ask whether a place is far, then ask what it is near. 去郵局遠唔遠呀？ 唔遠，好近啫。 近住邊度呀？ 近住天星碼頭。"
+  narrate [ "en:Drill 14. Conversation practice: ask whether a place is far, then ask what it is near." "yue:去郵局遠唔遠呀？" "yue:唔遠，好近啫。" "yue:近住邊度呀？" "yue:近住天星碼頭。" ]
+]

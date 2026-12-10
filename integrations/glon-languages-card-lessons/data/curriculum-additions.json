@@ -498,6 +498,73 @@
       ]
     },
     {
+      "id": "unit-fsi-original-29",
+      "mainUnitId": "main-2",
+      "number": 5,
+      "title": "FSI 29 — Hit by a car",
+      "status": "preview",
+      "level": "upper-intermediate",
+      "entryPoint": true,
+      "intendedEntryFrom": "Mango Cantonese completion",
+      "prerequisites": [],
+      "requiresCompletion": false,
+      "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+      "sourceLessonNumber": 29,
+      "sourcePages": "308-331",
+      "description": "Seven-session upper-intermediate conversion of FSI Lesson 29, covering the full accident conversation, Notes 1–7, representative items from Drills 1–16, listening and Say It in Cantonese.",
+      "lessons": [
+        {
+          "id": "fsi-original-29-day-01",
+          "title": "Hit by a car",
+          "bundle": "fsi-original-29-day-01",
+          "label": "Session 1",
+          "sourceSession": 1
+        },
+        {
+          "id": "fsi-original-29-day-02",
+          "title": "Was it serious?",
+          "bundle": "fsi-original-29-day-02",
+          "label": "Session 2",
+          "sourceSession": 2
+        },
+        {
+          "id": "fsi-original-29-day-03",
+          "title": "Where were you hurt?",
+          "bundle": "fsi-original-29-day-03",
+          "label": "Session 3",
+          "sourceSession": 3
+        },
+        {
+          "id": "fsi-original-29-day-04",
+          "title": "Between the bank and the bank",
+          "bundle": "fsi-original-29-day-04",
+          "label": "Session 4",
+          "sourceSession": 4
+        },
+        {
+          "id": "fsi-original-29-day-05",
+          "title": "How far is it?",
+          "bundle": "fsi-original-29-day-05",
+          "label": "Session 5",
+          "sourceSession": 5
+        },
+        {
+          "id": "fsi-original-29-day-06",
+          "title": "At first I planned to",
+          "bundle": "fsi-original-29-day-06",
+          "label": "Session 6",
+          "sourceSession": 6
+        },
+        {
+          "id": "fsi-original-29-day-07",
+          "title": "Listening and saying it",
+          "bundle": "fsi-original-29-day-07",
+          "label": "Session 7",
+          "sourceSession": 7
+        }
+      ]
+    },
+    {
       "id": "unit-narration-pilot",
       "mainUnitId": "main-2",
       "number": 5,
