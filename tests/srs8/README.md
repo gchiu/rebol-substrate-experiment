@@ -2,12 +2,10 @@
 
 Task: GL-SRS8-PERSISTENCE-ARCHITECTURE-01.
 
-These are new SRS8 tests. Claude's independent suite is not present in this
-working tree: the report points to
-`/mnt/d/repos/diagnostics/gpk-2/acct-r/tests/independent/glon-languages-acceptance/`
-and to a worktree that is not mounted here. The SRS7 report was read from
-OpenViking; the independent suite was **not** modified. Provenance is recorded
-in the implementation report.
+These are new SRS8 tests alongside the immutable independent suite at
+baseline `4d752d4` (`tests/independent/glon-languages-acceptance`). The
+independent suite was reviewed in an isolated worktree and was **not** modified.
+The SRS7 report was read from OpenViking.
 
 ## Tests
 

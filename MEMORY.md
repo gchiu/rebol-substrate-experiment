@@ -745,7 +745,7 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   deployed and backed up; no production deployment pending Claude's
   independent acceptance.
 - `docs/design/GL-SRS8-PERSISTENCE-ARCHITECTURE-01.md` — 2026-12-10, build
-  `20261210-srs8-05` (commits `863c7da`/`33a9f63`, asset bump `bd06a29`): authoritative client state with an app
+  `20261210-srs8-06` (commits `863c7da`/`33a9f63`, asset bump `bd06a29`): authoritative client state with an app
   refresh event after cloud merges; server-side history union and base
   `json_patch` so stale clients cannot delete accepted events; byte-bounded
   7,000-byte history chunks; scheduler WASM recycled every 3,000 pure calls
@@ -753,7 +753,7 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   4,083 calls; scheduler policy v2 with a 3,650-day cap; history-free fresh
   restore (1 request, 44 KB, ~4.3 s for 1k–50k events); per-IP failed-login
   limit; 256-byte login cap rejected because a legitimate encoded login is 595
-  bytes.  SRS7 and SRS6 tests retained; staging-only; no schema migration.
+  bytes.  SRS7 and SRS6 tests retained; immutable suite baseline 4d752d4 critical scenarios (stale, three, lostack, legacy, slide, clocks, offline, errorpath, isolation, authburst) pass; growth 2k/5k and oversize long-key pass; full run interrupted by host restart. Staging-only; no schema migration.
 - `docs/design/GL-SRS7-SYNC-INTEGRITY-01.md` — 2026-12-10, build
   `20261210-srs7` (commit `ff7be5f`): cloud saves use per-row generations so
   changes made during an upload stay pending and trigger a second upload;

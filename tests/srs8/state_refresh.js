@@ -17,7 +17,7 @@ const after=await c.evaluate((keyA)=>({n:__glonState().current.history.length,ha
 const keyB='cantonese-foundations:expr:s8-stale-B-'+RUN;await add(c,keyB);await c.evaluate(()=>{window.__f=Cloud.flush()});await c.evaluate(()=>window.__f);await wait0(c);
 const server=await c.evaluate(async({keyA,keyB})=>{let after='',rows=[];for(;;){const r=await fetch('/api/sync?course=cantonese-foundations&after='+encodeURIComponent(after));const d=await r.json();rows.push(...(d.rows||[]));if(d.done||!d.next)break;after=d.next;}const ev=[];for(const row of rows)for(const h of (row.state&&row.state.history)||[])if(h.itemKey===keyA||h.itemKey===keyB)ev.push(h);return {events:ev.length,ids:[...new Set(ev.map(e=>e.id))].length,items:[...new Set(ev.map(e=>e.itemKey))]};},{keyA,keyB});
 // B3: long key, 100 events
-const longKey='cantonese-foundations:expr:'+'x'.repeat(70);await add(c,longKey,100);await c.evaluate(()=>{window.__f2=Cloud.flush()});await c.evaluate(()=>window.__f2);await wait0(c);
+const longKey='cantonese-foundations:expr:'+'我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。'.repeat(3);await add(c,longKey,100);await c.evaluate(()=>{window.__f2=Cloud.flush()});await c.evaluate(()=>window.__f2);await wait0(c);
 const rows=await c.evaluate(async()=>{let after='',rows=[];for(;;){const r=await fetch('/api/sync?course=cantonese-foundations&after='+encodeURIComponent(after));const d=await r.json();rows.push(...(d.rows||[]));if(d.done||!d.next)break;after=d.next;}return rows.filter(r=>r.lesson.startsWith('__srs_h_')||r.lesson.startsWith('__srs_')).map(r=>({lesson:r.lesson,bytes:JSON.stringify(r.state).length,events:(r.state.history||[]).length}));});
 const device=await c.evaluate(()=>localStorage.getItem('glon-cloud-device-v1'));
 const own=rows.filter(r=>r.lesson.includes(device));

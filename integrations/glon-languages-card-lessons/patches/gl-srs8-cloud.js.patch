@@ -59,7 +59,7 @@
 -        };
 +      const ownPrefix = "ev-" + String(profile.id) + "-";
 +      const hist = (profile.history || []).filter((h) => h && h.itemKey === key &&
-+        (!h.id || !/^ev-learner-/.test(h.id) || String(h.id).startsWith(ownPrefix)));
++        (h.id && (!/^ev-learner-/.test(h.id) || String(h.id).startsWith(ownPrefix))));
 +      // Bound each chunk by serialized bytes as well as event count.  A long
 +      // item key can make 40 events exceed the 8,192-byte state limit and block
 +      // every later save behind that row.
@@ -128,7 +128,7 @@
      for (;;) {
        let q = "/api/sync?after=" + encodeURIComponent(after);
        if (course) q += "&course=" + encodeURIComponent(course);
-+      if (includeHistory === false) q += "&history=0";
++      if (includeHistory === false) q += "&history=auto";
        const d = await api(q);
        rows.push(...(d.rows || []));
        if (d.done || !d.next) break;
@@ -221,7 +221,15 @@
            setStatus("Cloud save pending — " + pending.size + " change" + (pending.size === 1 ? "" : "s") + " will retry.");
            break;
          }
-@@ -619,7 +693,7 @@
+@@ -613,13 +687,15 @@
+     previous = currentMap;
+     persistPending();
+     if (!pending.size) return;
++    // L1/SRS8: pending must be visible immediately, not only once flush starts.
++    setStatus(`Cloud save pending — ${pending.size} change${pending.size === 1 ? "" : "s"} queued.`);
+     clearTimeout(timer);
+     timer = setTimeout(flush, DEBOUNCE_MS);
+   }
  
    async function flush() {
      if (!session) return;
@@ -230,7 +238,7 @@
      if (flushing) { flushAgain = true; return; }
      flushing = true;
      flushAgain = false;
-@@ -650,6 +724,15 @@
+@@ -650,6 +726,15 @@
          } catch (e) {
            failed = true;
            debug.lastError = String(e.message || e);
@@ -246,7 +254,7 @@
            if (e.status === 409) {
              setStatus("Sync conflict — changes kept; retrying.");
            } else {
-@@ -658,9 +741,11 @@
+@@ -658,9 +743,11 @@
            break;
          }
        }
@@ -259,7 +267,7 @@
        } else {
          setStatus(`Cloud save pending — ${pending.size} change${pending.size === 1 ? "" : "s"} will retry.`);
        }
-@@ -684,7 +769,7 @@
+@@ -684,7 +771,7 @@
      setStatus("Syncing…");
      await pullMerge(true);
      await flush();
@@ -268,7 +276,7 @@
    }
  
    async function start() {
-@@ -697,7 +782,7 @@
+@@ -697,7 +784,7 @@
          return;
        }
        await pullMerge(true);
@@ -277,7 +285,7 @@
        if (pending.size) { retryMs = 1000; setTimeout(flush, 200); }
        renderUI();
      } catch (e) {
-@@ -716,6 +801,7 @@
+@@ -716,6 +803,7 @@
    window.Cloud = {
      start, pullMerge, flush, syncNow, login: null, logout,
      pendingCount: () => pending.size,

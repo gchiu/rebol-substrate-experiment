@@ -8,11 +8,11 @@ Docs commit: `767f25f`
 Candidate: accounts staging 9456 only
 Production readiness: **not declared**. Claude must rerun the independent suite.
 
-The independent suite path named in the SRS7 report
-(`/mnt/d/repos/diagnostics/gpk-2/acct-r/tests/independent/glon-languages-acceptance/`)
-is not present in this working tree or mounted filesystem. It was not modified;
-the SRS7 report was read from OpenViking. This report is based on the report's
-blockers B1/B2/B3 and L1–L9 and on the new regression suite in `tests/srs8/`.
+The independent suite is committed at baseline `4d752d41d5644ea88c4da154319e3bdc34edf150`
+on `design/gpk-2-acct-r`. It was reviewed in an isolated worktree and was **not
+modified**. The SRS7 report was also read from OpenViking. This report combines
+the report's blockers B1/B2/B3 and L1–L9, the immutable suite runs below, and
+the implementation regression suite in `tests/srs8/`.
 
 ## 1. Authoritative client state
 
@@ -267,6 +267,28 @@ history-proportional case and is documented below.
 - SRS7 suite: `browser_race`, `lesson_conflict`, `account_switch`,
   `server_regression` pass.
 - SRS6 JSDOM: `LEARNER_TESTS_PASS`, `CLOUD_RESTORE_TESTS_PASS`.
+
+### Immutable independent suite (baseline 4d752d4)
+
+| Scenario | Result |
+|---|---|
+| `sync.py stale` | PASS: 20/20 events, 0 lost, 0 duplicate, 5 Again, completion kept |
+| `sync.py three` | PASS: 75/75, 3 devices, 0 duplicate; fresh restore 75/75 ids |
+| `sync.py lostack` | PASS: 17/17, 6 lost acks, 0 duplicate, no probe violation |
+| `sync.py legacy` | PASS: 15/15, 3 id-less events, 2 identical repeats kept, restore 3 null ids |
+| `sync.py slide` | PASS: server and new device keep furthest slide 9 |
+| `sync.py clocks` | PASS: 30/30; future-dated events preserved; two restores identical |
+| `sync.py offline` | PASS: 55/55, 40 offline + 15 online, no loss/duplicates; status never Synced while pending |
+| `load.py errorpath` | PASS: 1,000 requests, 0 5xx, canaries 20/20 |
+| `isolation.py` | PASS: 38/38 |
+| `authburst.py` | PASS availability: 0 legit failures; 1 KiB attacks all 413; 24 attackers legit p50 0.20 s, max 0.32 s |
+| `growth.py 2,000` | PASS: 2,000 events, 149 rows, max row 6,903 B, scheduler failures 0, working after restore |
+| `growth.py 5,000` | PASS: 5,000 events, 225 rows, max row 7,011 B, scheduler failures 0, working after restore |
+| `oversize_row.py` | PASS: 40-event long-key row, 15 grades, pending 0, status Synced, no 413 |
+
+The full `run_all.sh` was started but interrupted by a host restart during the
+concurrent-student phase; the scenario stages above were then run individually.
+No suite assertion or workload was changed.
 
 Existing data: the pre-SRS8 backup has 77 students / 3,444 lesson rows; the
 live database after tests has 83 students / 3,489 rows, **0 removed**. The five
