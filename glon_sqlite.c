@@ -8,6 +8,7 @@
 #define _POSIX_C_SOURCE 200809L
 #endif
 #include "glon_sqlite.h"
+#include "r0_s1.h"
 #include "glon_io_file.h"
 
 #include <sqlite3.h>
@@ -254,8 +255,16 @@ static void close_db_statements(glon_sqlite_service *svc, unsigned slot) {
 static int encode_row(sqlite3_stmt *stmt, const glon_sqlite_config *cfg,
                       glon_sqlite_result *r) {
     int n = sqlite3_column_count(stmt);
+    /* A reply is copied into one managed STRING!, and the collector is
+     * non-moving: a large allocation can fail even when total free space is
+     * sufficient.  Keep one reply well below the managed heap capacity, and
+     * never above GLON_SQLITE_REPLY_MAX. */
+    size_t heap = (size_t)(R0S1_HEAP_LIMIT - R0S1_HEAP_BASE);
+    size_t reply_cap = heap / 2;
+    if (reply_cap > GLON_SQLITE_REPLY_MAX) reply_cap = GLON_SQLITE_REPLY_MAX;
+    size_t limit = cfg->max_row < reply_cap ? cfg->max_row : reply_cap;
     if (n < 0 || (unsigned)n > GLON_SQLITE_MAX_COLUMNS ||
-        (size_t)n + 1 > cfg->max_row) {
+        (size_t)n + 1 > limit) {
         set_error(r, GLON_SQLITE_TOO_LARGE, "row has too many columns");
         return -1;
     }
@@ -264,13 +273,13 @@ static int encode_row(sqlite3_stmt *stmt, const glon_sqlite_config *cfg,
     out[off++] = (unsigned char)n;
     for (int i = 0; i < n; i++) {
         int type = sqlite3_column_type(stmt, i);
-        if (off + 1 > cfg->max_row) goto too_large;
+        if (off + 1 > limit) goto too_large;
         switch (type) {
         case SQLITE_NULL:
             out[off++] = 0;
             break;
         case SQLITE_INTEGER: {
-            if (off + 9 > cfg->max_row) goto too_large;
+            if (off + 9 > limit) goto too_large;
             uint64_t v = (uint64_t)sqlite3_column_int64(stmt, i);
             out[off++] = 1;
             for (int k = 7; k >= 0; k--) out[off++] = (unsigned char)(v >> (k * 8));
@@ -283,7 +292,7 @@ static int encode_row(sqlite3_stmt *stmt, const glon_sqlite_config *cfg,
                 : sqlite3_column_blob(stmt, i);
             int len = sqlite3_column_bytes(stmt, i);
             if (len < 0 || (size_t)len > cfg->max_value ||
-                off + 5 + (size_t)len > cfg->max_row) goto too_large;
+                off + 5 + (size_t)len > limit) goto too_large;
             out[off++] = (unsigned char)(type == SQLITE_TEXT ? 2 : 3);
             sqlite_put_u32(out + off, (uint32_t)len); off += 4;
             if (len > 0) memcpy(out + off, p, (size_t)len);
@@ -295,7 +304,7 @@ static int encode_row(sqlite3_stmt *stmt, const glon_sqlite_config *cfg,
             int len = snprintf(text, sizeof text, "%.17g",
                                sqlite3_column_double(stmt, i));
             if (len < 0 || (size_t)len > cfg->max_value ||
-                off + 5 + (size_t)len > cfg->max_row) goto too_large;
+                off + 5 + (size_t)len > limit) goto too_large;
             out[off++] = 4;
             sqlite_put_u32(out + off, (uint32_t)len); off += 4;
             memcpy(out + off, text, (size_t)len); off += (size_t)len;

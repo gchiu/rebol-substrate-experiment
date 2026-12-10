@@ -1,0 +1,42 @@
+[
+db: none
+handler: func [req] [
+    either str-eq http/path req "/path" [
+        http/respond req 200 "text/plain; charset=utf-8" http/path req
+    ] [
+    either str-eq http/path req "/ok" [
+        http/respond req 200 "text/plain; charset=utf-8" "ok"
+    ] [
+        either str-eq http/path req "/big" [
+            sqlite/prepare db "SELECT x FROM t LIMIT 1"
+                func [st] [
+                    sqlite/step st
+                        func [row] [
+                            http/respond req 200 "text/plain; charset=utf-8" "row"
+                            sqlite/finalize st
+                                func [f] [ none ]
+                                func [e] [ none ]
+                        ]
+                        func [e] [
+                            http/respond req 500 "text/plain; charset=utf-8" "too-large"
+                            sqlite/finalize st
+                                func [f] [ none ]
+                                func [e] [ none ]
+                        ]
+                ]
+                func [e] [ http/respond req 500 "text/plain; charset=utf-8" "prepare-failed" ]
+        ] [
+            http/respond req 404 "text/plain; charset=utf-8" "no"
+        ]
+    ]
+    ]
+]
+sqlite/open "big.db"
+    func [d] [
+        db: d
+        sqlite/exec db "CREATE TABLE IF NOT EXISTS t(x); DELETE FROM t; INSERT INTO t VALUES (hex(zeroblob(31812)));"
+            func [c] [ http/listen 9460 :handler ]
+            func [e] [ s/print "EXEC-ERR" ]
+    ]
+    func [e] [ s/print "OPEN-ERR" ]
+]
