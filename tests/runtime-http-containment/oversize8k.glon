@@ -1,0 +1,50 @@
+[
+
+small: func [db] [
+    sqlite/prepare db "SELECT 'ok' AS v"
+        func [st] [
+            sqlite/step st
+                func [row] [
+                    s/print block-at row 0
+                    sqlite/finalize st
+                        func [f] [ s/print "DONE" ]
+                        func [e] [ s/print "FIN-ERR" ]
+                ]
+                func [e] [
+                    s/print "SMALL-ERR"
+                    sqlite/finalize st
+                        func [f] [ s/print "DONE" ]
+                        func [e] [ s/print "FIN-ERR" ]
+                ]
+        ]
+        func [e] [ s/print "PREP-ERR" ]
+]
+big: func [db n] [
+    either = n 0 [ small db ] [
+        sqlite/prepare db "SELECT x FROM t LIMIT 1"
+            func [st] [
+                sqlite/step st
+                    func [row] [
+                        s/print "ROW"
+                        sqlite/finalize st
+                            func [f] [ big db - n 1 ]
+                            func [e] [ big db - n 1 ]
+                    ]
+                    func [e] [
+                        s/print "STEP-ERR"
+                        sqlite/finalize st
+                            func [f] [ big db - n 1 ]
+                            func [e] [ big db - n 1 ]
+                    ]
+            ]
+            func [e] [ s/print "PREP-ERR" ]
+    ]
+]
+sqlite/open "test.db"
+func [db] [
+    sqlite/exec db "CREATE TABLE IF NOT EXISTS t(x); DELETE FROM t; INSERT INTO t VALUES (hex(zeroblob(4096)));"
+        func [c] [ s/print "EXEC-OK"  big db 50 ]
+        func [e] [ s/print "EXEC-ERR" ]
+]
+func [e] [ s/print "OPEN-ERR" ]
+]

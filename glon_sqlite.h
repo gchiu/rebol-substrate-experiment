@@ -18,6 +18,7 @@
 #define GLON_SQLITE_MAX_SQL 8192u
 #define GLON_SQLITE_MAX_VALUE 65536u
 #define GLON_SQLITE_MAX_ROW 65536u
+#define GLON_SQLITE_REPLY_MAX 16384u  /* a single row reply must fit the non-moving managed heap */
 #define GLON_SQLITE_MAX_COLUMNS 32u
 #define GLON_SQLITE_PATH_CAP 4096u
 
