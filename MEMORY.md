@@ -744,6 +744,20 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   pending recovery; 41-event 40+1 chunking; legacy migration.  Staging
   deployed and backed up; no production deployment pending Claude's
   independent acceptance.
+- `docs/design/GL-SRS7-SYNC-INTEGRITY-01.md` — 2026-12-10, build
+  `20261210-srs7` (commit `e8d509e`): cloud saves use per-row generations so
+  changes made during an upload stay pending and trigger a second upload;
+  409 conflicts fetch, merge events by id, rebuild item states through the
+  scheduler and retry without reloading; lesson progress merges completion OR,
+  maximum slide and earliest completion; every SQLite error path finalizes;
+  auth bodies are capped at 1,024 bytes before decoding and usernames at 64
+  bytes before SQL.  Deployed only to accounts staging 9456 on the -O2
+  `a4133ff6` build with `--http-max-body 12288` and a 12 KB Caddy limit.
+  Regression: 27/27 unique review events across race/retry/two devices, 0
+  duplicates, completion conflict kept at slide 20, page-close + server
+  restart recovered, 1,000 error requests followed by a 200 login, 1 KB login
+  0.40 s.  SRS6 originals were unrecoverable; report and provenance preserved
+  in `tests/independent/srs6-claude/`.  Production readiness not declared.
 - `docs/design/GL-CANTONESE-INTERMEDIATE-02.md` — 2026-12-08, source-based
   revision of FSI 25 Sessions 2–6 (base `5a43da6`, tag
   `gl-cantonese-intermediate-01`; revision tag `gl-cantonese-intermediate-02`).
