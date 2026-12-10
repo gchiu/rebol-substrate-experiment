@@ -1,0 +1,69 @@
+--- a/web/student/cloud.js
++++ b/web/student/cloud.js
+@@ -253,8 +253,15 @@
+       }
+       rows[id] = { items: { [key]: clean }, history: [] };
+       const ownPrefix = "ev-" + String(profile.id) + "-";
+-      const hist = (profile.history || []).filter((h) => h && h.itemKey === key &&
+-        (h.id && (!/^ev-learner-/.test(h.id) || String(h.id).startsWith(ownPrefix))));
++      const itemHistory = (profile.history || []).filter((h) => h && h.itemKey === key);
++      // SRS8 events belong to the device that created them.  Pre-SRS8 events
++      // have no device prefix, so every device used to re-upload them.  Route
++      // every legacy event (and every id-less event) to one content-addressed
++      // row shared by all devices; the occurrence suffix preserves identical
++      // repeats as a multiset.
++      const ownHist = itemHistory.filter((h) => h.id &&
++        /^ev-learner-/.test(String(h.id)) && String(h.id).startsWith(ownPrefix));
++      const legacyHist = itemHistory.filter((h) => !h.id || !/^ev-learner-/.test(String(h.id)));
+       // Bound each chunk by serialized bytes as well as event count.  A long
+       // item key can make 40 events exceed the 8,192-byte state limit and block
+       // every later save behind that row.
+@@ -264,12 +271,47 @@
+         rows["__srs_h_" + hash + "_" + deviceId() + "_" + ci] = { items: {}, history: chunk };
+         ci += 1; chunk = []; bytes = 0;
+       };
+-      for (const h of hist) {
++      for (const h of ownHist) {
+         const size = encoder.encode(JSON.stringify(h)).length + 1;
+         if (chunk.length && (chunk.length >= SRS_HISTORY_CHUNK || bytes + size > SRS_HISTORY_MAX_BYTES)) flushChunk();
+         chunk.push(h); bytes += size;
+       }
+       flushChunk();
++      // Legacy events with ids are grouped into content-addressed buckets, so
++      // every device computes the same small set of rows instead of uploading
++      // one copy per device.  Id-less events keep one row per occurrence so the
++      // server's union cannot collapse identical repeats.
++      const legacyBuckets = new Map();
++      for (const h of legacyHist.filter((x) => x.id)) {
++        const sig = String(h.id);
++        const bucket = (fnv1a(sig, 2166136261) + fnv1a(sig, 3339675911)).slice(0, 2);
++        if (!legacyBuckets.has(bucket)) legacyBuckets.set(bucket, []);
++        legacyBuckets.get(bucket).push(h);
++      }
++      for (const [bucket, events] of legacyBuckets) {
++        events.sort((a, b) => String(a.id).localeCompare(String(b.id)));
++        let chunk = [], bytes = 0, ci = 0;
++        const flushLegacy = () => {
++          if (!chunk.length) return;
++          rows["__srs_h_" + hash + "_legacy_" + bucket + "_" + ci] = { items: {}, history: chunk };
++          ci += 1; chunk = []; bytes = 0;
++        };
++        for (const h of events) {
++          const size = encoder.encode(JSON.stringify(h)).length + 1;
++          if (chunk.length && (chunk.length >= SRS_HISTORY_CHUNK || bytes + size > SRS_HISTORY_MAX_BYTES)) flushLegacy();
++          chunk.push(h); bytes += size;
++        }
++        flushLegacy();
++      }
++      const legacySeen = new Map();
++      for (const h of legacyHist.filter((x) => !x.id)) {
++        const sig = JSON.stringify(h);
++        const occurrence = (legacySeen.get(sig) || 0) + 1;
++        legacySeen.set(sig, occurrence);
++        const rowId = "__srs_h_" + hash + "_legacy_" +
++          fnv1a(sig, 2166136261) + fnv1a(sig, 3339675911) + "_" + occurrence;
++        rows[rowId] = { items: {}, history: [h] };
++      }
+     }
+     return rows;
+   }

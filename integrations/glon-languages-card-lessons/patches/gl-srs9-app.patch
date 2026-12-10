@@ -1,0 +1,23 @@
+--- a/app9457.glon
++++ b/app9457.glon
+@@ -290,7 +290,7 @@
+ app/save-flags: "started=CASE WHEN student_lessons.started=1 OR excluded.started=1 THEN 1 ELSE 0 END,completed=CASE WHEN student_lessons.completed=1 OR excluded.completed=1 THEN 1 ELSE 0 END,last_slide=MAX(student_lessons.last_slide,excluded.last_slide),version=student_lessons.version+1,"
+ app/save-sql: s/+ s/+ app/save-head app/save-flags "state_json=excluded.state_json,updated_at=strftime('%s','now') WHERE student_lessons.version=? RETURNING version"
+ 
+-app/save-history-sql: s/+ s/+ app/save-head app/save-flags "state_json=json_set(excluded.state_json,'$.history',(SELECT json_group_array(json(value)) FROM (SELECT value FROM json_each(student_lessons.state_json,'$.history') UNION SELECT value FROM json_each(excluded.state_json,'$.history')))),updated_at=strftime('%s','now') WHERE student_lessons.version=? RETURNING version"
++app/save-history-sql: s/+ s/+ app/save-head app/save-flags "state_json=json_set(excluded.state_json,'$.history',(SELECT json_group_array(json(value)) FROM (SELECT value FROM json_each(student_lessons.state_json,'$.history') UNION SELECT value FROM json_each(excluded.state_json,'$.history')))),updated_at=strftime('%s','now') WHERE student_lessons.version=? AND length(student_lessons.state_json) + length(excluded.state_json) <= 14336 RETURNING version"
+ 
+ app/save-base-sql: s/+ s/+ app/save-head app/save-flags "state_json=json_patch(student_lessons.state_json,excluded.state_json),updated_at=strftime('%s','now') WHERE student_lessons.version=? RETURNING version"
+ 
+@@ -873,9 +873,9 @@
+     ]
+ ]
+ 
+-app/sync-sql: "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=? AND course_id=? AND lesson_id > ? ORDER BY lesson_id LIMIT 200"
++app/sync-sql: "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=? AND course_id=? AND lesson_id > ? AND (lesson_id NOT LIKE '__srs_h_%' OR length(state_json) <= 14336) ORDER BY lesson_id LIMIT 200"
+ app/sync-sql-no-history: "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=? AND course_id=? AND lesson_id > ? AND lesson_id NOT LIKE '__srs_h_%' ORDER BY lesson_id LIMIT 200"
+-app/sync-sql-auto-1: "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=?1 AND course_id=?2 AND lesson_id > ?3 AND (lesson_id NOT LIKE '__srs_h_%' OR (SELECT COUNT(*) FROM student_lessons h WHERE h.student_id=?1 AND h.course_id=?2 AND h.lesson_id LIKE '__srs_h_%') <= 20)"
++app/sync-sql-auto-1: "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=?1 AND course_id=?2 AND lesson_id > ?3 AND (lesson_id NOT LIKE '__srs_h_%' OR ((SELECT COUNT(*) FROM student_lessons h WHERE h.student_id=?1 AND h.course_id=?2 AND h.lesson_id LIKE '__srs_h_%') <= 20 AND length(state_json) <= 14336))"
+ app/sync-sql-auto: s/+ app/sync-sql-auto-1 " ORDER BY lesson_id LIMIT 200"
+ 
+ app/sync-query: func [request row course after includeHistory] [

@@ -404,6 +404,21 @@ runtime or frozen S1. See `docs/design/GL-CANTONESE-FSI30-COVERAGE-01.md`,
 `integrations/glon-languages-card-lessons/data/fsi30-corrections.json` and the
 native-review register.
 
+**SRS9 failure containment (2026-12-10).** The SRS8 acceptance report's crash
+attribution is corrected: 23 `** halted` crashes were 21 from Claude's SRS5
+hostile test and 2 from Claude's SRS8 oversized-history probes, none from
+DeepSeek's SRS8 work; section D of the earlier SRS9 draft is withdrawn. SRS9
+bounds history unions to 14,336 bytes, excludes oversized `__srs_h_*` rows from
+every sync query (the known 63,624-byte row is skipped, not deleted), and routes
+pre-SRS8 events into content-addressed shared buckets so one legacy event is no
+longer re-uploaded once per device. `tests/srs9/repair_history.py` splits
+oversized rows offline (400 events preserved in 190 rows on a database copy).
+The oversized-response runtime defect itself remains a release blocker; the
+canonical runtime, frozen S1, scheduler and account schema are unchanged. The
+independent baseline is now `66ebe33e`; both suites are untouched and must be
+rerun before a pilot. Candidate is tested on isolated 9458, not deployed to
+9456. See `docs/design/GL-SRS9-FAILURE-CONTAINMENT-01.md`.
+
 ## 6. Lessons learned
 
 - The frozen substrate keeps proving sufficient: every milestone (debugger,
