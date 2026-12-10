@@ -178,6 +178,7 @@ All browser tests used 1.5 s artificial latency on every lesson save.
 | Change during upload | pending 2, status `Syncing…`; after the in-flight upload, both changes uploaded; pending 0, `Synced.` |
 | Review events after race + failed-save retry + two devices | 27 total, **27 unique**, 6 Again preserved; 0 duplicates |
 | Retry idempotency | Failed save and page reopen uploaded the same events once |
+| Retained SRS6 unit tests | `LEARNER_TESTS_PASS` and `CLOUD_RESTORE_TESTS_PASS syncCalls=1 history=5` against the SRS7 `learner.js`/`cloud.js` |
 | Lesson completion during its own upload | completion arrived 350 ms into a 1.5 s upload; server kept `completed=1`, `last_slide=20` |
 | Two contexts, same account | desktop and mobile contexts merged; no lost events |
 | Same lesson row conflict | one device completed at slide 20, the other at slide 5; server row `completed=1`, `last_slide=20` |

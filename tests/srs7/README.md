@@ -68,6 +68,7 @@ It spawns, stops and restarts the runtime itself.
 | Upload race | pending 2 during 1.5 s upload, `Syncing…`; then pending 0, `Synced.` |
 | Review events after race + retry + two devices | 27 total / 27 unique over three runs, 6 Again events preserved |
 | Duplicate review ids | 0 |
+| Retained SRS6 JSDOM tests | `LEARNER_TESTS_PASS`, `CLOUD_RESTORE_TESTS_PASS` |
 | Lesson completion during its own upload | `completed=1`, `last_slide=20` |
 | Lesson completion conflict | `completed=1`, `last_slide=20` |
 | Page close + server restart | pending 2 → 0; 1 event, 1 unique |
