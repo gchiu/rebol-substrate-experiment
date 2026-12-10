@@ -1,0 +1,113 @@
+--- a/web/student/learner.js
++++ b/web/student/learner.js
+@@ -81,6 +81,102 @@
+   }
+ }
+ 
++// Deterministic merge for two copies of the same SRS item state.  The higher
++// practice rank wins; history is unioned by event id.  This is a fallback for
++// items that have no replayable events (legacy records).  Items with events are
++// rebuilt from the merged event list by rebuildItemStates instead.
++function stateRank(state) {
++  const s = state || {};
++  return [Number(s.reps) || 0, Number(s.interval) || 0, Number(s.lapses) || 0, Number(s.due) || 0];
++}
++function mergeModalityState(a, b) {
++  if (!a) return b;
++  if (!b) return a;
++  const ra = stateRank(a), rb = stateRank(b);
++  let pick = a, other = b;
++  for (let i = 0; i < ra.length; i++) {
++    if (rb[i] !== ra[i]) {
++      if (rb[i] > ra[i]) { pick = b; other = a; }
++      break;
++    }
++  }
++  const out = Object.assign({}, other || {}, pick || {});
++  out.history = mergeHistory(a.history || [], b.history || []);
++  return out;
++}
++
++// An item is a map of modality -> state.  Merge each modality separately; a
++// plain Object.assign at this level would copy a modality named "history" into
++// the item itself and break server validation.
++function mergeItemState(a, b) {
++  if (!a) return b;
++  if (!b) return a;
++  const out = {};
++  for (const modality of ["reading", "listening", "recall", "character"]) {
++    if (a[modality] || b[modality]) out[modality] = mergeModalityState(a[modality], b[modality]);
++  }
++  return out;
++}
++
++// Lesson progress is monotonic: completion and enrolment are OR-ed, the
++// furthest slide wins and the first completion timestamp is kept.  A conflict
++// can therefore never lose a completion or move a learner backwards.
++function mergeLessonProgress(local, remote) {
++  const a = local || {}, b = remote || {};
++  const bests = [a.best, b.best].filter(Boolean).sort();
++  return Object.assign({}, a, b, {
++    started: !!(a.started || b.started),
++    completed: !!(a.completed || b.completed),
++    lastSlide: Math.max(Number(a.lastSlide) || 0, Number(b.lastSlide) || 0),
++    best: bests.length ? bests[0] : null,
++    reviewEnrolled: !!(a.reviewEnrolled || b.reviewEnrolled),
++  });
++}
++
++// Rebuild item states from the accepted review events.  Events are ordered by
++// (day, event id, canonical JSON), then replayed through the same pure
++// scheduler used for live grading.  Two devices that hold the same event union
++// therefore derive byte-identical interval/ease/reps/due/lapses values.
++function rebuildItemStates(profile, scheduleFn) {
++  if (!profile || typeof scheduleFn !== "function") return false;
++  const groups = new Map();
++  for (const h of (profile.history || [])) {
++    if (!h || typeof h.itemKey !== "string" || !h.itemKey) continue;
++    if (typeof h.modality !== "string" || !h.modality) continue;
++    const rating = Number(h.rating);
++    const ts = Number(h.ts);
++    if (!isFinite(rating) || !isFinite(ts)) continue;
++    const k = h.itemKey + "\u0000" + h.modality;
++    if (!groups.has(k)) groups.set(k, []);
++    groups.get(k).push(h);
++  }
++  for (const [k, events] of groups) {
++    const at = k.indexOf("\u0000");
++    const itemKey = k.slice(0, at), modality = k.slice(at + 1);
++    events.sort((x, y) => {
++      const dx = Number(x.ts) || 0, dy = Number(y.ts) || 0;
++      if (dx !== dy) return dx - dy;
++      const ix = typeof x.id === "string" ? x.id : "";
++      const iy = typeof y.id === "string" ? y.id : "";
++      if (ix !== iy) return ix < iy ? -1 : 1;
++      return JSON.stringify(x) < JSON.stringify(y) ? -1 : JSON.stringify(x) > JSON.stringify(y) ? 1 : 0;
++    });
++    let interval = 0, ease100 = 250, reps = 0, due = 0, lapses = 0;
++    let ok = true;
++    for (const e of events) {
++      try {
++        const next = scheduleFn([interval, ease100, reps, due], Number(e.rating) || 0, Number(e.ts) || 0);
++        interval = next[0]; ease100 = next[1]; reps = next[2]; due = next[3];
++        if ((Number(e.rating) || 0) === 0) lapses += 1;
++      } catch (_) { ok = false; break; }
++    }
++    if (!ok) continue;
++    if (!profile.items[itemKey]) profile.items[itemKey] = {};
++    profile.items[itemKey][modality] = { interval, ease100, reps, due, lapses, history: [] };
++  }
++  return true;
++}
++
+ function newProfile(name) {
+   const id = "learner-" + Math.random().toString(36).slice(2, 9);
+   return {
+@@ -151,6 +247,7 @@
+ const Learner = {
+   PROFILE_KEY, ACTIVE_KEY, DAY_MS, newProfile, newItemState, itemKey,
+   courseItemKey, normalizeExpression, newEventId, mergeHistory,
++  mergeItemState, mergeLessonProgress, rebuildItemStates,
+   ensureItemHistory, ensureItemHistories,
+   loadProfiles, saveProfiles, activeId, setActive, getActive, itemState,
+   review, dueItems, nowDay, setClock,

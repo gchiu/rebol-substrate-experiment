@@ -1,0 +1,27 @@
+--- a/Caddyfile
++++ b/Caddyfile
+@@ -8,6 +8,24 @@
+ https://160.30.240.168:9456, https://127.0.0.1:9456 {
+     	tls internal
+ 
++    # SRS7: edge body cap.  Authenticated application bodies are rejected at
++    # 1,024 bytes before form decoding; the largest legitimate save is 8,192
++    # bytes, so 12,288 leaves room for query/form overhead.
++    request_body {
++        max_size 12KB
++    }
++
++    # SRS7 access log: method, URI, status, duration, size and user agent only.
++    # Caddy does not log request headers or bodies, so passwords, cookies,
++    # session tokens and student save bodies are not recorded.
++    log {
++        output file /var/tmp/glon-card-accounts-stage/access.log {
++            roll_size 10MiB
++            roll_keep 5
++        }
++        format json
++    }
++
+     # ACCT-R4: X-Glon-Teacher is set only by the authenticated teacher API
+     # route below (header_up).  A client-supplied copy is removed from every
+     # request first; request_header runs before the handle blocks.

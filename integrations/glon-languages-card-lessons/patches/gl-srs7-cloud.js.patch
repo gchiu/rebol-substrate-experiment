@@ -1,0 +1,426 @@
+--- a/web/student/cloud.js
++++ b/web/student/cloud.js
+@@ -28,9 +28,19 @@
+   let previous = new Map();      // lesson key -> signature
+   let retryMs = 1000;
+   let flushing = false;
++  let flushAgain = false;
+   let suppress = false;
+   let statusText = "";
+   let ui = null;
++  const CONFLICT_RETRIES = 5;
++  // Per-row change generation.  A row is acknowledged only if no save touched
++  // it while its upload was in flight.
++  const generation = new Map();
++  const debug = { uploads: 0, conflicts: 0, retries: 0, lastUploaded: null, lastError: null };
++  function bumpGeneration(key) {
++    generation.set(key, (generation.get(key) || 0) + 1);
++  }
++  function generationOf(key) { return generation.get(key) || 0; }
+ 
+   const courseId = () => window.__GLON_COURSE_ID || "cantonese-foundations";
+   const loadJSON = (key, fallback) => {
+@@ -97,7 +107,7 @@
+       const actions = document.createElement("span");
+       const sync = document.createElement("button");
+       sync.textContent = "Sync";
+-      sync.onclick = () => { pullMerge(true).then(() => setStatus("Synced.")).catch((e) => setStatus(e.message)); };
++      sync.onclick = () => { syncNow().catch((e) => setStatus(e.message)); };
+       const out = document.createElement("button");
+       out.textContent = "Sign out";
+       out.onclick = logout;
+@@ -270,7 +280,6 @@
+     try {
+       localStorage.setItem("glon-l3-profiles-backup-" + Date.now(), JSON.stringify(profiles));
+       localStorage.setItem(key, "1");
+-      setStatus("Local learner profiles backed up before first cloud merge.");
+     } catch (_) {}
+   }
+ 
+@@ -289,7 +298,7 @@
+       const prefix = coursePrefix();
+       // Once per-item SRS rows exist, the legacy whole-course row must not
+       // overwrite local state; the per-item rows are authoritative.
+-      if (Object.keys(profile.items || {}).some((k) => k.startsWith(prefix))) return true;
++      if (Object.keys(profile.items || {}).some((k) => k.startsWith(prefix))) return false;
+       profile.items = profile.items || {};
+       for (const k of Object.keys(profile.items)) if (k.startsWith(prefix)) delete profile.items[k];
+       if (row.state && row.state.items) Object.assign(profile.items, row.state.items);
+@@ -297,30 +306,40 @@
+         const local = (profile.history || []).filter((h) => !h || !String(h.itemKey || "").startsWith(prefix));
+         profile.history = L.mergeHistory(local, row.state.history);
+       }
+-      return true;
++      return false;
+     }
+     if (row.lesson.startsWith(SRS_PREFIX)) {
+       const items = (row.state && row.state.items) || {};
+       profile.items = profile.items || {};
+       for (const key of Object.keys(items)) {
+-        profile.items[key] = items[key];
+-        for (const state of Object.values(items[key] || {})) L.ensureItemHistory(state);
++        profile.items[key] = L.mergeItemState(profile.items[key], items[key]);
++        for (const state of Object.values(profile.items[key] || {})) L.ensureItemHistory(state);
+       }
+       if (row.state && Array.isArray(row.state.history)) {
+         profile.history = L.mergeHistory(profile.history || [], row.state.history);
+       }
+-      return true;
++      return false;
+     }
+-    const local = c.lessonProgress[row.lesson];
+-    if (localMoreAdvanced(local, row)) return false; // keep local, upload it
++    const local = c.lessonProgress[row.lesson] || null;
+     const remoteLesson = (row.state && row.state.lesson) || {};
+-    c.lessonProgress[row.lesson] = Object.assign({}, local || {}, {
++    const remote = {
+       started: !!row.started,
+       completed: !!row.completed,
+-      lastSlide: row.last_slide || 0,
+-      best: remoteLesson.best || (local && local.best) || null,
+-      reviewEnrolled: !!(remoteLesson.reviewEnrolled || (local && local.reviewEnrolled))
+-    });
++      lastSlide: Number(row.last_slide) || 0,
++      best: remoteLesson.best || null,
++      reviewEnrolled: !!remoteLesson.reviewEnrolled,
++    };
++    c.lessonProgress[row.lesson] = L.mergeLessonProgress(local, remote);
++    // Local contributed if it is ahead of the server row in any monotonic
++    // field.  The merged value is what the caller uploads, never the raw local
++    // copy, so a completion cannot be traded away for a longer slide.
++    const localContributed = !!local && (
++      (!!local.started && !remote.started) ||
++      (!!local.completed && !remote.completed) ||
++      ((Number(local.lastSlide) || 0) > remote.lastSlide) ||
++      (!!local.best && !remote.best) ||
++      (!!local.reviewEnrolled && !remote.reviewEnrolled)
++    );
+     if (row.state && row.state.items) {
+       const prefix = itemPrefix(row.lesson);
+       profile.items = profile.items || {};
+@@ -332,12 +351,12 @@
+         for (const modalityState of Object.values(state || {})) L.ensureItemHistory(modalityState);
+       }
+       if (Array.isArray(row.state.history)) {
+-        const local = (profile.history || []).filter(
++        const localHist = (profile.history || []).filter(
+           (h) => !h || !String(h.itemKey || "").startsWith(prefix));
+-        profile.history = L.mergeHistory(local, row.state.history);
++        profile.history = L.mergeHistory(localHist, row.state.history);
+       }
+     }
+-    return true;
++    return localContributed;
+   }
+ 
+   async function fetchRows(course) {
+@@ -368,10 +387,11 @@
+       slide: (lp && lp.lastSlide) || 0,
+       version: version || 0
+     });
++    const serialized = JSON.stringify(state);
+     const d = await api("/api/lesson?" + fields.toString(), {
+       method: "PUT",
+       headers: { "Content-Type": "application/json" },
+-      body: JSON.stringify(state)
++      body: serialized
+     });
+     const versions = loadJSON(VERSIONS_KEY, {});
+     versions[course + "/" + lesson] = d.version;
+@@ -379,61 +399,141 @@
+     return d.version;
+   }
+ 
+-  async function pullMerge(uploadLocal) {
+-    if (!session) return;
++  function persistPending() {
++    try { localStorage.setItem(PENDING_KEY, JSON.stringify([...pending])); } catch (_) {}
++  }
++
++  function profileFrom(profiles) {
++    const id = localStorage.getItem(ACCOUNT_KEY);
++    let p = profiles.find((x) => x.id === id);
++    if (!p) {
++      p = profiles.find((x) => x.id === L.activeId()) || profiles[0];
++      if (!p) {
++        p = L.newProfile((session && (session.display_name || session.username)) || "Learner");
++        profiles.push(p);
++        L.saveProfiles(profiles);
++      }
++      localStorage.setItem(ACCOUNT_KEY, p.id);
++      L.setActive(p.id);
++    }
++    return p;
++  }
++
++  function signatureFor(profile, key) {
++    const parts = String(key).split("\u0000");
++    const course = parts[0], lesson = parts[1];
++    if (!lesson) return "";
++    if (lesson.startsWith(SRS_PREFIX)) {
++      return JSON.stringify({ lp: null, state: srsRowState(profile, lesson) });
++    }
++    const c = courseOf(profile, course, false);
++    const lp = c && c.lessonProgress ? c.lessonProgress[lesson] : null;
++    return JSON.stringify({ lp: lp || null, state: lessonState(profile, lesson) });
++  }
++
++  // Fetch every page first, then reload the profile.  The await is the only
++  // suspension point; merging and saving are synchronous afterwards, so a save
++  // made by the app while the fetch was in flight is included rather than
++  // overwritten by a stale profile object.
++  async function fetchAndMerge(uploadLocal) {
++    if (!session) return null;
+     linkedProfile();
++    const course = courseId();
++    const rows = await fetchRows(course);
+     const profiles = L.loadProfiles();
+-    const profileId = localStorage.getItem(ACCOUNT_KEY);
+-    const profile = profiles.find((p) => p.id === profileId) || profiles[0];
++    const profile = profileFrom(profiles);
+     if (!profile) throw new Error("could not create a local profile");
+     backupOnce(profiles);
+-    const course = courseId();
+-    const rows = await fetchRows(course);
+     const versions = loadJSON(VERSIONS_KEY, {});
+     const seen = new Set();
+-    const uploads = [];
++    const localAdvanced = new Set();
+     for (const row of rows) {
+       const rcourse = row.course || course;
+       if (rcourse !== course) continue;
+       seen.add(row.lesson);
+       versions[rcourse + "/" + row.lesson] = row.version;
+-      if (uploadLocal && pending.has(lessonKey(rcourse, row.lesson))) {
+-        uploads.push([rcourse, row.lesson, row.version]);
+-        continue;
+-      }
+-      const keepLocal = !applyServerRow(profile, row);
+-      if (keepLocal && uploadLocal) uploads.push([rcourse, row.lesson, row.version]);
++      if (applyServerRow(profile, row)) localAdvanced.add(row.lesson);
+     }
++    L.rebuildItemStates(profile, window.__schedule);
+     L.ensureItemHistories(profile);
++    const uploads = [];
+     if (uploadLocal) {
+       const c = courseOf(profile, course, true);
+       for (const lesson of Object.keys(c.lessonProgress || {})) {
+-        if (!seen.has(lesson)) uploads.push([course, lesson, 0]);
++        const key = lessonKey(course, lesson);
++        if (pending.has(key) || localAdvanced.has(lesson) || !seen.has(lesson)) {
++          uploads.push([course, lesson, versions[course + "/" + lesson] || 0]);
++        }
+       }
+       for (const rowId of Object.keys(srsRows(profile))) {
+-        if (!seen.has(rowId)) uploads.push([course, rowId, 0]);
++        const key = lessonKey(course, rowId);
++        if (pending.has(key) || !seen.has(rowId)) {
++          uploads.push([course, rowId, versions[course + "/" + rowId] || 0]);
++        }
+       }
+     }
+     saveJSON(VERSIONS_KEY, versions);
+     suppress = true;
+     try { L.saveProfiles(profiles); } finally { suppress = false; }
+     previous = snapshot(profiles, profile);
+-    for (const [rcourse, lesson, version] of uploads) pending.add(lessonKey(rcourse, lesson));
+-    try { localStorage.setItem(PENDING_KEY, JSON.stringify([...pending])); } catch (_) {}
+-    for (const [rcourse, lesson, version] of uploads) {
++    for (const [rcourse, lesson] of uploads) pending.add(lessonKey(rcourse, lesson));
++    persistPending();
++    return { profiles, profile, uploads };
++  }
++
++  // One row upload with conflict resolution.  A 409 is never resolved by
++  // reloading or by replacing server state with this device's copy: the client
++  // re-fetches, merges event history and lesson progress, then retries against
++  // the new version.  The server's compare-and-swap remains the atomic
++  // acceptance point for every row.
++  async function uploadOne(profile, course, lesson, version) {
++    let lastError = null;
++    for (let attempt = 0; attempt <= CONFLICT_RETRIES; attempt++) {
+       try {
+-        await uploadLesson(profile, rcourse, lesson, version);
+-        pending.delete(lessonKey(rcourse, lesson));
+-        try { localStorage.setItem(PENDING_KEY, JSON.stringify([...pending])); } catch (_) {}
++        const v = await uploadLesson(profile, course, lesson, version);
++        debug.uploads += 1;
++        debug.lastUploaded = { course, lesson, version: v, attempt };
++        return { version: v, profile };
+       } catch (e) {
+-        if (e.status === 409) {
+-          setStatus("Progress changed elsewhere; reloading.");
+-          setTimeout(() => location.reload(), 800);
+-          return;
++        if (e.status !== 409) throw e;
++        debug.conflicts += 1;
++        lastError = e;
++        if (attempt === CONFLICT_RETRIES) break;
++        const merged = await fetchAndMerge(false);
++        if (!merged) throw e;
++        profile = merged.profile;
++        version = loadJSON(VERSIONS_KEY, {})[course + "/" + lesson] || 0;
++        debug.retries += 1;
++        await new Promise((r) => setTimeout(r, 50 * (attempt + 1)));
++      }
++    }
++    throw lastError || new Error("sync conflict could not be resolved");
++  }
++
++  async function pullMerge(uploadLocal) {
++    const merged = await fetchAndMerge(uploadLocal);
++    if (!merged) return;
++    let profile = merged.profile;
++    if (uploadLocal) {
++      for (const [course, lesson, version] of merged.uploads) {
++        const key = lessonKey(course, lesson);
++        const gen = generationOf(key);
++        try {
++          const result = await uploadOne(profile, course, lesson, version);
++          profile = result.profile;
++          if (generationOf(key) === gen) {
++            pending.delete(key);
++            persistPending();
++            previous.set(key, signatureFor(profile, key));
++          }
++        } catch (e) {
++          debug.lastError = String(e.message || e);
++          setStatus("Cloud save pending — " + pending.size + " change" + (pending.size === 1 ? "" : "s") + " will retry.");
++          break;
+         }
+-        throw e;
+       }
+     }
++    return profile;
+   }
+ 
+   function snapshot(profiles, profile) {
+@@ -464,49 +564,68 @@
+     if (!session || suppress) return;
+     const profile = linkedProfile();
+     const currentMap = snapshot(profiles, profile);
+-    const course = courseId();
+     for (const [key, sig] of currentMap) {
+-      if (previous.get(key) !== sig) pending.add(key);
++      if (previous.get(key) !== sig) {
++        pending.add(key);
++        bumpGeneration(key);
++      }
+     }
+     for (const key of previous.keys()) {
+-      if (!currentMap.has(key)) pending.add(key);
++      if (!currentMap.has(key)) {
++        pending.add(key);
++        bumpGeneration(key);
++      }
+     }
+     previous = currentMap;
+-    try { localStorage.setItem(PENDING_KEY, JSON.stringify([...pending])); } catch (_) {}
++    persistPending();
+     if (!pending.size) return;
+     clearTimeout(timer);
+     timer = setTimeout(flush, DEBOUNCE_MS);
+   }
+ 
+   async function flush() {
+-    if (!session || flushing || !pending.size) return;
++    if (!session) return;
++    if (!pending.size) { setStatus("Synced."); return; }
++    if (flushing) { flushAgain = true; return; }
+     flushing = true;
+-    const keys = Array.from(pending);
++    flushAgain = false;
++    setStatus("Syncing…");
++    let madeProgress = false;
+     let failed = false;
+     try {
+-      const profiles = L.loadProfiles();
+-      const profile = linkedProfile();
+-      const versions = loadJSON(VERSIONS_KEY, {});
++      const keys = Array.from(pending);
+       for (const key of keys) {
+-        const [course, lesson] = key.split("\u0000");
+-        if (!lesson) continue;
++        const parts = key.split("\u0000");
++        const course = parts[0], lesson = parts[1];
++        if (!lesson) { pending.delete(key); persistPending(); continue; }
++        const gen = generationOf(key);
+         try {
+-          await uploadLesson(profile, course, lesson, versions[course + "/" + lesson] || 0);
+-          pending.delete(key);
+-          try { localStorage.setItem(PENDING_KEY, JSON.stringify([...pending])); } catch (_) {}
++          // Reload before every row so a save made during the previous await is
++          // uploaded rather than overwritten by this loop's older snapshot.
++          const profiles = L.loadProfiles();
++          let profile = profileFrom(profiles);
++          const version = loadJSON(VERSIONS_KEY, {})[course + "/" + lesson] || 0;
++          const result = await uploadOne(profile, course, lesson, version);
++          profile = result.profile;
++          if (generationOf(key) === gen) {
++            pending.delete(key);
++            persistPending();
++            previous.set(key, signatureFor(profile, key));
++          }
++          madeProgress = true;
+         } catch (e) {
+           failed = true;
++          debug.lastError = String(e.message || e);
+           if (e.status === 409) {
+-            setStatus("Progress changed elsewhere; reloading.");
+-            setTimeout(() => location.reload(), 800);
+-            return;
++            setStatus("Sync conflict — changes kept; retrying.");
++          } else {
++            setStatus("Cloud save pending (will retry): " + e.message);
+           }
+-          setStatus("Cloud save pending (will retry): " + e.message);
++          break;
+         }
+       }
+       if (!pending.size) {
+         retryMs = 1000;
+-        previous = snapshot(profiles, profile);
+         setStatus("Synced.");
+       } else {
+         setStatus(`Cloud save pending — ${pending.size} change${pending.size === 1 ? "" : "s"} will retry.`);
+@@ -515,12 +634,25 @@
+       flushing = false;
+       if (pending.size) {
+         clearTimeout(timer);
+-        timer = setTimeout(flush, retryMs);
+-        retryMs = Math.min(30000, retryMs * 2);
++        const delay = madeProgress && !failed ? 50 : retryMs;
++        if (!madeProgress || failed) retryMs = Math.min(30000, retryMs * 2);
++        timer = setTimeout(flush, delay);
++      }
++      if (flushAgain) {
++        flushAgain = false;
++        if (pending.size) setTimeout(flush, 0);
+       }
+     }
+   }
+ 
++  async function syncNow() {
++    if (!session) return;
++    setStatus("Syncing…");
++    await pullMerge(true);
++    await flush();
++    if (!pending.size) setStatus("Synced.");
++  }
++
+   async function start() {
+     ensureUI();
+     try {
+@@ -547,5 +679,11 @@
+     queueChanges(profiles);
+   };
+ 
+-  window.Cloud = { start, pullMerge, flush, login: null, logout };
++  window.Cloud = {
++    start, pullMerge, flush, syncNow, login: null, logout,
++    pendingCount: () => pending.size,
++    pendingKeys: () => [...pending],
++    status: () => statusText,
++    debug,
++  };
+ })();
