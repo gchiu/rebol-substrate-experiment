@@ -1,0 +1,45 @@
+{
+  "lessons": 70,
+  "cards": 1002,
+  "situational": 7,
+  "situationalCards": [
+    [
+      "fsi-01-day-05",
+      10,
+      "Someone apologises. Tell them it doesn't matter."
+    ],
+    [
+      "fsi-01-day-01",
+      10,
+      "You meet someone in the morning. Greet them."
+    ],
+    [
+      "fsi-01-day-01",
+      19,
+      "Your teacher greets you. Respond with hello."
+    ],
+    [
+      "fsi-01-day-01",
+      20,
+      "The class has finished. Say goodbye."
+    ],
+    [
+      "fsi-01-day-02",
+      24,
+      "You meet someone in the morning. Greet them."
+    ],
+    [
+      "fsi-03-day-05",
+      19,
+      "The speaker is talking too quickly. Politely ask them to slow down."
+    ],
+    [
+      "fsi-03-day-05",
+      20,
+      "You missed what the speaker said. Ask them to repeat it."
+    ]
+  ],
+  "encouragement": 118,
+  "unsourcedEncouragement": 0,
+  "buildWithEncouragement": 0
+}

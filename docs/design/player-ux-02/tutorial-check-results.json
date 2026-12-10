@@ -1,0 +1,25 @@
+{
+  "desktop": {
+    "images": 35,
+    "broken": [],
+    "failed": [],
+    "overflow": 0,
+    "errors": []
+  },
+  "video": {
+    "dur": 77.04,
+    "w": 1280,
+    "h": 900,
+    "cues": 23
+  },
+  "leaks": [],
+  "headerLink": 1,
+  "phone": {
+    "images": 35,
+    "broken": [],
+    "failed": [],
+    "overflow": 0,
+    "errors": []
+  },
+  "pass": true
+}

@@ -1,0 +1,86 @@
+--- a/web/host.js
++++ b/web/host.js
+@@ -1450,8 +1450,9 @@
+   if (!prompt || prompt.dataset.structured === "1") return;
+   const roles = slide.promptRoles;
+   const parts = [];
+-  const standalone = !roles.sentence;
++  const standalone = !roles.sentence && !roles.situation;
+   if (roles.instruction) parts.push("<div class='prompt-instruction" + (standalone ? " prompt-instruction-standalone" : "") + "'>" + escHtml(roles.instruction) + "</div>");
++  if (roles.situation) parts.push("<div class='prompt-situation'>" + escHtml(roles.situation) + "</div>");
+   if (roles.sentence) parts.push("<div class='prompt-sentence'>" + escHtml(roles.sentence) + "</div>");
+   if (roles.encouragement) parts.push("<div class='prompt-encouragement'>" + escHtml(roles.encouragement) + "</div>");
+   if (!parts.length) return;
+@@ -1524,6 +1525,20 @@
+   wordPop.style.top = "auto";
+   wordPop.style.bottom = "auto";
+   wordPop.style.maxHeight = "none";
++  const isChar = wordPop.classList.contains("char-mode");
++  // Character explorer is a reading/study surface, not a word hint.  Give it
++  // a stable, tall panel at every viewport, including short ones, so the
++  // stroke stage and its controls remain usable.
++  if (isChar) {
++    wordPop.classList.add("word-pop-anchored");
++    const panelW = Math.min(448, vw - margin * 2);
++    const avail = Math.max(200, usableBottom - margin * 2);
++    wordPop.style.width = panelW + "px";
++    wordPop.style.left = Math.max(margin, Math.round((vw - panelW) / 2)) + "px";
++    wordPop.style.top = margin + "px";
++    wordPop.style.maxHeight = avail + "px";
++    return;
++  }
+   const mobile = vw <= 700 ||
+     (vh < 560 && vw < 1000) ||
+     (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+@@ -1542,22 +1557,8 @@
+   wordPop.style.width = "";
+   const naturalW = wordPop.offsetWidth;
+   const naturalH = wordPop.offsetHeight;
+-  const isChar = wordPop.classList.contains("char-mode");
+-  const width = Math.min(isChar ? 448 : 352, Math.max(isChar ? 280 : 240, naturalW));
++  const width = Math.min(352, Math.max(240, naturalW));
+   wordPop.style.width = Math.min(width, vw - margin * 2) + "px";
+-  // Character explorer is a reading/study surface, not a word hint.  Give it
+-  // a stable, tall panel that stays clear of the navigation bar; it scrolls
+-  // internally when the viewport is short.
+-  if (isChar) {
+-    wordPop.classList.add("word-pop-anchored");
+-    const panelW = Math.min(448, vw - margin * 2);
+-    const avail = Math.max(200, usableBottom - margin * 2);
+-    wordPop.style.width = panelW + "px";
+-    wordPop.style.left = Math.max(margin, Math.round((vw - panelW) / 2)) + "px";
+-    wordPop.style.top = margin + "px";
+-    wordPop.style.maxHeight = avail + "px";
+-    return;
+-  }
+ 
+   if (vw >= 1100) {
+     const card = anchor.closest ? anchor.closest(".card") : null;
+@@ -1567,7 +1568,7 @@
+     const leftSpace = lateral.left - gap - margin;
+     const side = Math.max(rightSpace, leftSpace);
+     const sideWidth = Math.min(width, side - gap);
+-    if (sideWidth >= (isChar ? 320 : 180)) {
++    if (sideWidth >= 180) {
+       const left = rightSpace >= leftSpace ? lateral.right + gap : lateral.left - gap - sideWidth;
+       wordPop.classList.add("word-pop-lateral");
+       wordPop.style.width = sideWidth + "px";
+--- a/web/style.css
++++ b/web/style.css
+@@ -5,7 +5,7 @@
+ 
+ @font-face {
+   font-family: 'CantoFont';
+-  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261210-player-ux-01') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261210-player-ux-02') format('truetype');
+   font-weight: normal; font-style: normal; font-display: block;
+ }
+ 
+@@ -133,6 +133,7 @@
+ .prompt-en.prompt-structured { font-weight: 400; }
+ .prompt-instruction { font-size: clamp(1rem, 1.3vw, 1.15rem); font-weight: 600; color: var(--muted); letter-spacing: .01em; line-height: 1.4; margin-bottom: .35rem; }
+ .prompt-sentence { font-size: clamp(1.65rem, 3vw, 2.6rem); font-weight: 700; color: var(--text); line-height: 1.4; overflow-wrap: anywhere; }
++.prompt-situation { font-size: clamp(1.25rem, 2.1vw, 1.75rem); font-weight: 600; color: var(--text); line-height: 1.5; max-width: 54rem; overflow-wrap: anywhere; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 8px; padding: .55rem .85rem; }
+ .prompt-instruction-standalone { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; color: var(--text); line-height: 1.5; }
+ .prompt-encouragement { font-size: clamp(.98rem, 1.2vw, 1.08rem); font-weight: 500; color: var(--muted); line-height: 1.5; margin-top: .55rem; }
+ 

@@ -1,12 +1,14 @@
 # GL-LANGUAGES-PILOT-UX-PROMOTION-01
 
 Date: 2026-12-10
-Status: **presentation promotion complete and regression-tested; tutorial gate
-open; GitHub policy publication blocked on operator credentials**
+Status: **reverted from the classroom pending UX corrections and independent
+verification; retained as the historical promotion and test record**
 Policy: `docs/GLON-LANGUAGES-RELEASE-POLICY.md` (commit `42d7b1c`)
 Previous classroom build: `20261210-srs9-pilot-04`
-Promoted classroom build: **`20261210-srs9-pilot-05`**
-Preview source: `docs/design/player-ux-01/` / build `20261210-player-ux-01`
+Promoted-then-reverted classroom build: `20261210-srs9-pilot-05`
+Current classroom: `20261210-srs9-pilot-04`
+Corrected preview: `20261210-player-ux-02`
+See `docs/design/GL-LANGUAGES-PLAYER-UX-CORRECTIONS-02.md`.
 
 ## 1. Scope
 

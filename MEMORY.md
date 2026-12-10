@@ -445,6 +445,23 @@ centred 448 px panel. 1,002 cards across 70 lessons have roles. Validated at
 accepted 9456 pilot, accounts, scheduler and runtime are unchanged. See
 `docs/design/GL-LANGUAGES-PLAYER-UX-REFINEMENT-01.md`.
 
+**Player UX corrections 02 (2026-12-10).** Claude's independent check found
+seven situational cues rendered as sentences, unsolicited encouragement on
+build cards, and 720×450 word-panel/stroke failures. Preview
+`20261210-player-ux-02` adds a `kind: situational` role (`Respond in Cantonese`
+plus a soft situation panel) on exactly seven cards; removes all 36
+automatically inserted build-card encouragement lines while retaining 118
+source-specified lines; reorders character mode before the mobile sheet so the
+720×450 panel is 448×345 and Next stroke advances 4/11→5/11; and installs
+Claude's `tut-20261211` tutorial (35 images, 77 s video, 23 cues, 12/12 check).
+The in-page popup opens in 12–16 ms; the reported 3–4 s was Playwright locator
+actionability and auto-scroll. A generator audit now rejects invented
+encouragement, invalid situational shapes and missing sidecars. The classroom
+was restored to `20261210-srs9-pilot-04` because the earlier pilot-05 promotion
+must not remain while corrections await Claude's independent verification.
+Policy commit `42d7b1c` remains local-only pending an operator GitHub push. See
+`docs/design/GL-LANGUAGES-PLAYER-UX-CORRECTIONS-02.md`.
+
 **Pilot UX promotion (2026-12-10).** Build `20261210-srs9-pilot-05` promotes the
 verified `20261210-player-ux-01` presentation changes into the authenticated
 SRS9 classroom by reviewed diff only: `host.js`, `style.css`, a 15-line
@@ -732,6 +749,12 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   authenticated classroom, rollback package, focused login/progression/reveal/
   dictionary/audio/review/cloud tests, preserved account totals, and the open
   tutorial-generation gate.
+- `docs/design/GL-LANGUAGES-PLAYER-UX-CORRECTIONS-02.md` — 2026-12-10, preview
+  build `20261210-player-ux-02`: situational response role (7 cards), removal
+  of 36 invented build-card encouragements with 118 source lines retained,
+  720×450 timing/stroke correction, prompt-role audit, and Claude tutorial
+  `tut-20261211`; classroom restored to pilot-04 pending independent
+  verification.
 - `DESIGN.md` — normative design principles (the Substrate Principle; the
   persistent interpreter/application model).
 - `R0-S1-PHASE1.md`, `R0-S1-RESULTS.md`, `R0-ARCHITECTURE.md` — R0-on-S1.

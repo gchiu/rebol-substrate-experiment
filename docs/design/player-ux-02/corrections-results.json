@@ -1,0 +1,39 @@
+{
+  "situational": {
+    "instruction": "Respond in Cantonese",
+    "situation": "You meet someone in the morning. Greet them.",
+    "counts": [
+      1,
+      0
+    ]
+  },
+  "build": {
+    "instruction": "Build the sentence in Cantonese",
+    "sentence": "I am Miss Chan.",
+    "enc": null
+  },
+  "genuine": {
+    "instruction": "Say in Cantonese",
+    "sentence": "Although I am sleepy, I cannot get to sleep.",
+    "enc": "Take your time."
+  },
+  "desktopErrors": [],
+  "openTiming": {
+    "ms": 11.899999976158142,
+    "cls": "word-pop word-pop-sheet"
+  },
+  "mouseClickMs": 5.399999976158142,
+  "char": {
+    "cls": "word-pop char-mode word-pop-anchored",
+    "top": 8,
+    "bottom": 353,
+    "h": 345,
+    "status": "Stroke 4 / 11",
+    "step": true,
+    "close": true,
+    "after": "Stroke 5 / 11",
+    "advanced": true
+  },
+  "mobileErrors": [],
+  "pass": true
+}
