@@ -5,6 +5,16 @@ frozen S1 substrate, the memory layout, resource limits or language semantics,
 read **`GLON-ARCHITECTURE-MEMORY.md`** and the authoritative documents it
 cites for the area you are changing.
 
+Before any Glon Languages development, deployment, promotion, acceptance or
+content release, read **`docs/GLON-LANGUAGES-RELEASE-POLICY.md`**. It is the
+authoritative release policy for independent acceptance, immutable baselines,
+pilot and public-production gates, preview/classroom separation, release
+identities and reproducible builds, database backups and rollback,
+authentication and credentials, service persistence and TLS, log/restart
+inspection, curriculum and native review, tutorial verification, and resource
+retention. Any change to a release rule must update that document in the same
+commit.
+
 - **Decisions are not defects.** Entries marked **[DECISION]** there are
   deliberate. To change one, write an explicit proposal that cites the entry,
   and wait for approval.

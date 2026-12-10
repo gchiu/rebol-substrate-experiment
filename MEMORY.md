@@ -445,6 +445,21 @@ centred 448 px panel. 1,002 cards across 70 lessons have roles. Validated at
 accepted 9456 pilot, accounts, scheduler and runtime are unchanged. See
 `docs/design/GL-LANGUAGES-PLAYER-UX-REFINEMENT-01.md`.
 
+**Release governance policy (2026-12-10).** `docs/GLON-LANGUAGES-RELEASE-POLICY.md`
+is now the authoritative release policy, referenced from `AGENTS.md`. It
+consolidates independent acceptance and immutable baselines (`66ebe33e` / tree
+`7ad35789`), pilot versus public-production gates, preview/classroom separation,
+release identities and reproducible runtime builds, database backup/migration/
+rollback, authentication and credential handling, persistent services and
+public TLS, mandatory log/restart inspection, curriculum coverage and native
+review, tutorial verification, resource retention, and the responsibilities of
+implementers, independent auditors and the operator. It records resolved
+conflicts (SRS8 vs SRS9 pilot verdicts, `4d752d41` vs `66ebe33e`, `a4133ff6` vs
+`df12b5f`, local-CA vs public TLS, transient vs persistent units,
+`teacher:test`, preview promotion, the pilot-account prose error, and stale
+tutorial claims) and separates mandatory gates from recommendations and
+deferred work (D1, canonical merge, R1, N1).
+
 **Cantonese curriculum audit (2026-12-10).** The 70-lesson release covers 6
 complete FSI chapters (25–30), 5 partial/adapted chapters (1–4 as 24 foundation
 lessons; 16 as one session) and 19 missing chapters (5–15, 17–24). The 1,575
@@ -686,6 +701,11 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
 ## 11. Detailed documents
 
 - `README.md` — project intro.
+- `docs/GLON-LANGUAGES-RELEASE-POLICY.md` — **authoritative** Glon Languages
+  release policy: mandatory gates, independent acceptance and immutable
+  baselines, pilot/public criteria, preview/classroom separation, release
+  identity, backups/rollback, credentials, services/TLS, logs, curriculum/native
+  review, tutorials, retention and role responsibilities.
 - `docs/design/GL-LANGUAGES-PLAYER-UX-REFINEMENT-01.md` — 2026-12-10, build
   `20261210-player-ux-01`: structured prompt roles (instruction / sentence /
   encouragement) from sidecars, responsive lateral/anchored/bottom-sheet word
