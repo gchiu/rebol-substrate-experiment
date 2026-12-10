@@ -1,0 +1,480 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-30-day-07",
+  "bundleHash": "61fdc480",
+  "goals": {
+    "conversational": [
+      "Follow a short conversation about renting a flat.",
+      "Retell the typhoon conversation and answer Say It prompts."
+    ],
+    "grammar": [
+      "Recycle 越嚟越, 約好, 對, 連埋, 啫…都係 and 雖然…但係."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listening. Renting a flat. Listen once, then answer.",
+          "audio": "nar-en-276d913acb"
+        },
+        {
+          "lang": "yue",
+          "text": "我想睇吓你個單位。",
+          "audio": "nar-yue-22dc807744"
+        },
+        {
+          "lang": "yue",
+          "text": "好呀，三房兩廳，好方便㗎。",
+          "audio": "nar-yue-6dfc10fca8"
+        },
+        {
+          "lang": "yue",
+          "text": "租連唔連埋水費電費呀？",
+          "audio": "fsi30c-s-0232949084"
+        },
+        {
+          "lang": "yue",
+          "text": "連埋嘅，每個月一齊計。",
+          "audio": "fsi30c-s-311d99a332"
+        },
+        {
+          "lang": "yue",
+          "text": "咁我幾時可以搬入嚟呀？",
+          "audio": "nar-yue-c6cf8fb45f"
+        },
+        {
+          "lang": "yue",
+          "text": "隨時都可以。",
+          "audio": "fsi30c-s-4bf777789b"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: How many bedrooms and living rooms?",
+          "audio": "nar-en-23d4f12d85"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: Does the rent include water and electricity?",
+          "audio": "nar-en-bcfa94307b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: Is it convenient?",
+          "audio": "nar-en-c55c5ed730"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: When can he move in?",
+          "audio": "nar-en-7acd91a8fa"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The full conversation, part 1. Listen.",
+          "audio": "nar-en-4c0f9c14ca"
+        },
+        {
+          "lang": "yue",
+          "text": "嘩，啲風越嚟越大添！",
+          "audio": "fsi30c-s-957136efab"
+        },
+        {
+          "lang": "yue",
+          "text": "點出街呀？",
+          "audio": "fsi30c-s-9bd24453be"
+        },
+        {
+          "lang": "yue",
+          "text": "已經掛咗三號風球㗎喇噃——",
+          "audio": "fsi30c-s-7b9717a9f0"
+        },
+        {
+          "lang": "yue",
+          "text": "你仲想出街呀？",
+          "audio": "fsi30c-s-f5e66a5c34"
+        },
+        {
+          "lang": "yue",
+          "text": "如果一轉五號以上，或者就冇車冇船㗎喇。",
+          "audio": "fsi30c-s-74c2e57a2a"
+        },
+        {
+          "lang": "yue",
+          "text": "係呀。",
+          "audio": "係呀。"
+        },
+        {
+          "lang": "yue",
+          "text": "但係我同張小姐約好兩點一刻至兩點半喺碼頭見面。",
+          "audio": "fsi30c-s-dbe60cb67a"
+        },
+        {
+          "lang": "yue",
+          "text": "而家幾點呀？",
+          "audio": "fsi30c-s-7f8f3f10ff"
+        },
+        {
+          "lang": "yue",
+          "text": "爭啲兩點喇。",
+          "audio": "fsi30c-s-6f7e1fcb55"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The full conversation, part 2. Listen.",
+          "audio": "nar-en-c5714bb103"
+        },
+        {
+          "lang": "yue",
+          "text": "你點解唔打個電話俾佢，叫佢改第二日呢？",
+          "audio": "nar-yue-dace56c4ad"
+        },
+        {
+          "lang": "yue",
+          "text": "可惜佢屋企冇電話——冇辦法通知佢。",
+          "audio": "nar-yue-7b0a509a5d"
+        },
+        {
+          "lang": "yue",
+          "text": "而家打緊風，我估張小姐大概都唔出嚟㗎喇。",
+          "audio": "nar-yue-10c9d49e57"
+        },
+        {
+          "lang": "yue",
+          "text": "阿，大概係佢打嚟喇。",
+          "audio": "nar-yue-5d4ab0e11d"
+        },
+        {
+          "lang": "yue",
+          "text": "咁仲好喇——你就唔使出街喇。",
+          "audio": "nar-yue-6c122f002d"
+        },
+        {
+          "lang": "yue",
+          "text": "咁嘅天氣出街對你冇益㗎。",
+          "audio": "nar-yue-d27384b8f7"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer in Cantonese: Why is the sister worried about him going out?",
+          "audio": "nar-en-807262a382"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer in Cantonese: What appointment did the brother make?",
+          "audio": "nar-en-fea19ee28b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer in Cantonese: Why can he not telephone her?",
+          "audio": "nar-en-d030324f64"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say It in Cantonese. First listen, then answer each prompt.",
+          "audio": "nar-en-3f0d0a326d"
+        },
+        {
+          "lang": "yue",
+          "text": "你又話去瞓？點解仲未瞓呀？",
+          "audio": "fsi30c-s-3dbc0fda34"
+        },
+        {
+          "lang": "yue",
+          "text": "你喺邊度同馬小姐見面呀？",
+          "audio": "fsi30c-s-d29cd155dc"
+        },
+        {
+          "lang": "yue",
+          "text": "你學廣東話要俾幾多學費呀？",
+          "audio": "fsi30c-s-a5c337aeb8"
+        },
+        {
+          "lang": "yue",
+          "text": "我聽聞張太約好去陳太度打麻雀。",
+          "audio": "fsi30c-s-3b6e234d9f"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Did you not say you were going to bed? Why are you still up?",
+          "audio": "nar-en-6be8d5020a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Where are you meeting Miss Ma?",
+          "audio": "nar-en-cc8ba992e1"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: How much tuition do you pay for Cantonese lessons?",
+          "audio": "nar-en-27edf9d337"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I hear Mrs Cheung made an appointment to go to Mrs Chan’s to play mahjong.",
+          "audio": "nar-en-fa75b3a711"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Does the rent include water and electricity?",
+          "audio": "nar-en-db0766b232"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Miss Wong has no phone, so how will I get in touch with her?",
+          "audio": "nar-en-8d2ecabc8d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I know nothing at all about playing mahjong.",
+          "audio": "nar-en-ff32e5758b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Even if you taught me, I would still be stupid.",
+          "audio": "nar-en-e8e1efb899"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: After you get off work, let us meet at the Hong Kong University library.",
+          "audio": "nar-en-fc6ee5505c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Is Mr Lau responsible for this matter?",
+          "audio": "nar-en-b2ab7cada8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play the whole typhoon conversation. Then swap roles.",
+          "audio": "nar-en-8ce10ebefe"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response: the typhoon signal is up and a friend still wants to go out. What do you say?",
+          "audio": "nar-en-b4e5380bbe"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

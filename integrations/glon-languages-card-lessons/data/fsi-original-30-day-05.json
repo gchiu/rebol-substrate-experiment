@@ -1,0 +1,396 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-30-day-05",
+  "bundleHash": "71a5c083",
+  "goals": {
+    "conversational": [
+      "Ask whether a price includes something.",
+      "Say you do not even have one."
+    ],
+    "grammar": [
+      "Use 連埋 for including and and.",
+      "Use 連 X 都 for not even X."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 4a. Including, before the rest of the sentence, and and, between two nouns.",
+          "audio": "nar-en-fde223febf"
+        },
+        {
+          "lang": "yue",
+          "text": "連埋佢，我哋有十個人。",
+          "audio": "fsi30c-s-8cbf6e31d3"
+        },
+        {
+          "lang": "yue",
+          "text": "啲書連埋鉛筆要廿幾文。",
+          "audio": "fsi30c-s-4a76c89036"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Including her, there are ten of us.",
+          "audio": "nar-en-7e4fa8a6be"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The books and pencils together cost twenty-some dollars.",
+          "audio": "nar-en-1107997c3f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I do not even have the money to see a doctor.",
+          "audio": "nar-en-3e5b262048"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I cannot speak even one sentence of English.",
+          "audio": "nar-en-7b3745b671"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 4b. The same word as a verb means include.",
+          "audio": "nar-en-7f72d11f45"
+        },
+        {
+          "lang": "yue",
+          "text": "連唔連埋貼士呀？",
+          "audio": "fsi30c-s-43c0ce147d"
+        },
+        {
+          "lang": "yue",
+          "text": "連埋嘅。",
+          "audio": "fsi30c-s-07dfd895f4"
+        },
+        {
+          "lang": "yue",
+          "text": "唔連。",
+          "audio": "fsi30c-s-ea357e0608"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Does that include the tip?",
+          "audio": "nar-en-a6094c5cad"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Yes, it includes it.",
+          "audio": "nar-en-87ce2e0d9d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: No, it does not include it.",
+          "audio": "nar-en-df71557d1d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 4. Build up a bill question.",
+          "audio": "nar-en-d76cff985c"
+        },
+        {
+          "lang": "yue",
+          "text": "連埋電費要俾幾錢呀？",
+          "audio": "fsi30c-s-6ebe90d46d"
+        },
+        {
+          "lang": "yue",
+          "text": "水費連埋電費要俾幾錢呀？",
+          "audio": "fsi30c-s-1e825d98f4"
+        },
+        {
+          "lang": "yue",
+          "text": "每個月水費連埋電費冚唪唥要俾幾錢呀？",
+          "audio": "fsi30c-s-252cff32fe"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: How much is it including electricity?",
+          "audio": "nar-en-f3fa11049b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: How much do you pay for water and electricity?",
+          "audio": "nar-en-e9b82133de"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: How much altogether, for water and electricity?",
+          "audio": "nar-en-e6fd9f8cee"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: How much a month altogether, for water and electricity?",
+          "audio": "nar-en-205e4d2e3c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I really do not have even one dime.",
+          "audio": "nar-en-396e69a220"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Do you not know? I really do not have even one dime.",
+          "audio": "nar-en-29c1a012be"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Please turn off the lamp in the study.",
+          "audio": "nar-en-7b96376f5b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You had better turn off the lamp in the study.",
+          "audio": "nar-en-e53fc33c2d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 11. Not even one.",
+          "audio": "nar-en-c82bb85821"
+        },
+        {
+          "lang": "yue",
+          "text": "佢得一個工人。",
+          "audio": "nar-yue-521b357fc9"
+        },
+        {
+          "lang": "yue",
+          "text": "佢連一個工人都冇。",
+          "audio": "fsi30c-s-ae3f3764a4"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: She does not even have one servant.",
+          "audio": "nar-en-4aad5a1f16"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: She does not even have one new dress.",
+          "audio": "nar-en-dcb57eb6bf"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He does not even have one friend.",
+          "audio": "nar-en-ca6e9867d8"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+lesson-title: "The more the more"
+lesson-objective: "Use 越 + verb + 越 + adjective, and report a guess or an impression with 估, 以為, 話, 覺得, 怕 and 聽聞."
+cards: reduce [
+  explain "Note 1b and 1c: 越 + verb + 越 + adjective means the more you do it, the more adjective it becomes. 越 + adjective + 越 + adjective means the more so, the more so."
+  narrate [ "en:Note 1b and 1c. The more an action continues, the more a quality increases. Two adjectives can also be paired." "yue:佢越講越流利。" "yue:越快越好。" ]
+  recall "Say: The more he talks, the more fluent he gets." "佢越講越流利。" "The more he talks, the more fluent he gets." "佢越講越流利。"
+  narrate [ "en:Say: The more he talks, the more fluent he gets." "en:Now answer. Take your time." ]
+  recall "Say: The longer he sits, the more tired he gets." "佢越坐越攰。" "The longer he sits, the more tired he gets." "佢越坐越攰。"
+  narrate [ "en:Say: The longer he sits, the more tired he gets." "en:Now answer. Take your time." ]
+  recall "Say: The more he studies, the harder it gets." "佢越學越難。" "The more he studies, the harder it gets." "佢越學越難。"
+  narrate [ "en:Say: The more he studies, the harder it gets." "en:Now answer. Take your time." ]
+  recall "Say: The more he drinks, the thirstier he gets." "佢越飲越頸渴。" "The more he drinks, the thirstier he gets." "佢越飲越頸渴。"
+  narrate [ "en:Say: The more he drinks, the thirstier he gets." "en:Now answer. Take your time." ]
+  recall "Say: The longer he reads, the sleepier he gets." "佢越睇越眼瞓。" "The longer he reads, the sleepier he gets." "佢越睇越眼瞓。"
+  narrate [ "en:Say: The longer he reads, the sleepier he gets." "en:Now answer. Take your time." ]
+  recall "Say: The sooner the better." "越快越好。" "The sooner the better." "越快越好。"
+  narrate [ "en:Say: The sooner the better." "en:Now answer. Take your time." ]
+  explain "Drill 2: complete the pair with the cue. Pattern: 越講越快 /流利/ -> 越講越流利。"
+  narrate [ "en:Drill 2. Complete the pair with the cue." "yue:越講越快。" "yue:越講越流利。" ]
+  recall "Say: The more you eat, the better it tastes." "越食越好味。" "The more you eat, the better it tastes." "越食越好味。"
+  narrate [ "en:Say: The more you eat, the better it tastes." "en:Now answer. Take your time." ]
+  recall "Say: The further you walk, the further it gets." "越行越遠。" "The further you walk, the further it gets." "越行越遠。"
+  narrate [ "en:Say: The further you walk, the further it gets." "en:Now answer. Take your time." ]
+  recall "Say: The more he talks, the louder he gets." "越講越大聲。" "The more he talks, the louder he gets." "越講越大聲。"
+  narrate [ "en:Say: The more he talks, the louder he gets." "en:Now answer. Take your time." ]
+  explain "Drill 3: report a guess with a different lead verb. Pattern: 我估佢一定唔嚟。 我以為佢一定唔嚟。"
+  narrate [ "en:Drill 3. Report a guess with a different lead verb." "yue:我估佢一定唔嚟。" "yue:我以為佢一定唔嚟。" ]
+  recall "Say: I guess he is definitely not coming." "我估佢一定唔嚟。" "I guess he is definitely not coming." "我估佢一定唔嚟。"
+  narrate [ "en:Say: I guess he is definitely not coming." "en:Now answer. Take your time." ]
+  recall "Say: I thought he was definitely not coming." "我以為佢一定唔嚟。" "I thought he was definitely not coming." "我以為佢一定唔嚟。"
+  narrate [ "en:Say: I thought he was definitely not coming." "en:Now answer. Take your time." ]
+  recall "Say: I say he is definitely not coming." "我話佢一定唔嚟。" "I say he is definitely not coming." "我話佢一定唔嚟。"
+  narrate [ "en:Say: I say he is definitely not coming." "en:Now answer. Take your time." ]
+  recall "Say: I feel he is definitely not coming." "我覺得佢一定唔嚟。" "I feel he is definitely not coming." "我覺得佢一定唔嚟。"
+  narrate [ "en:Say: I feel he is definitely not coming." "en:Now answer. Take your time." ]
+  recall "Say: I am afraid he is definitely not coming." "我怕佢一定唔嚟。" "I am afraid he is definitely not coming." "我怕佢一定唔嚟。"
+  narrate [ "en:Say: I am afraid he is definitely not coming." "en:Now answer. Take your time." ]
+  recall "Say: I hear he is definitely not coming." "我聽聞佢一定唔嚟。" "I hear he is definitely not coming." "我聽聞佢一定唔嚟。"
+  narrate [ "en:Say: I hear he is definitely not coming." "en:Now answer. Take your time." ]
+  explain "我估 is a plain guess; 我以為 marks what you thought, often wrongly; 我聽聞 reports what you have heard."
+  narrate [ "en:The first is a plain guess; the second marks what you thought, often wrongly; the last reports what you have heard." "yue:我估佢唔嚟。" "yue:我以為佢嚟。" "yue:我聽聞佢唔嚟。" ]
+  recall "Personal response: do you think it will rain tomorrow?" "我估會落雨。" "I guess it will rain." "我估會落雨。"
+  narrate [ "en:Personal response: do you think it will rain tomorrow?" "en:Now answer. Take your time." ]
+  recall "Say: That child is getting lazier and lazier." "嗰個細路越嚟越懶。" "That child is getting lazier and lazier." "嗰個細路越嚟越懶。"
+  narrate [ "en:Say: That child is getting lazier and lazier." "en:Now answer. Take your time." ]
+  recall "Say: The more you speak Cantonese the more fluent you become." "你越講廣東話越流利。" "The more you speak Cantonese the more fluent you become." "你越講廣東話越流利。"
+  narrate [ "en:Say: The more you speak Cantonese the more fluent you become." "en:Now answer. Take your time." ]
+  recall "Say: His illness is getting more and more dangerous." "佢嘅病越嚟越危險。" "His illness is getting more and more dangerous." "佢嘅病越嚟越危險。"
+  narrate [ "en:Say: His illness is getting more and more dangerous." "en:Now answer. Take your time." ]
+]

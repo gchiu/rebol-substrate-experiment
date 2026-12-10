@@ -1,0 +1,44 @@
+lesson-title: "The typhoon signal"
+lesson-objective: "Follow the opening of the typhoon conversation and say that something is getting more and more so."
+cards: reduce [
+  explain "FSI Lesson 30, pp. 332–353. A younger brother and his elder sister discuss an approaching typhoon."
+  narrate [ "en:FSI Lesson 30. A younger brother and his elder sister discuss an approaching typhoon." ]
+  recall "Say: Wow, the wind is getting stronger and stronger!" "嘩，啲風越嚟越大添！" "Wow, the wind is getting stronger and stronger!" "嘩，啲風越嚟越大添！"
+  narrate [ "en:Say: Wow, the wind is getting stronger and stronger!" "en:Now answer. Take your time." ]
+  recall "Say: How can I go out?" "點出街呀？" "How can I go out?" "點出街呀？"
+  narrate [ "en:Say: How can I go out?" "en:Now answer. Take your time." ]
+  recall "Say: They have already put up the Number 3 typhoon signal!" "已經掛咗三號風球㗎喇噃——" "They have already put up the Number 3 typhoon signal!" "已經掛咗三號風球㗎喇噃——"
+  narrate [ "en:Say: They have already put up the Number 3 typhoon signal!" "en:Now answer. Take your time." ]
+  recall "Say: You still plan to go out?" "你仲想出街呀？" "You still plan to go out?" "你仲想出街呀？"
+  narrate [ "en:Say: You still plan to go out?" "en:Now answer. Take your time." ]
+  recall "Say: If it goes up above Number 5, then maybe there will be no buses and no ferries." "如果一轉五號以上，或者就冇車冇船㗎喇。" "If it goes up above Number 5, then maybe there will be no buses and no ferries." "如果一轉五號以上，或者就冇車冇船㗎喇。"
+  narrate [ "en:Say: If it goes up above Number 5, then maybe there will be no buses and no ferries." "en:Now answer. Take your time." ]
+  explain "Note 1a: 越嚟越 + adjective means getting more and more adjective. 啲風越嚟越大添！ 佢越嚟越叻。"
+  narrate [ "en:Note 1a. The pattern yut lai yut before an adjective means getting more and more so." "yue:啲風越嚟越大添！" "yue:佢越嚟越叻。" ]
+  recall "Say: He is getting lazier and lazier." "佢越嚟越懶。" "He is getting lazier and lazier." "佢越嚟越懶。"
+  narrate [ "en:Say: He is getting lazier and lazier." "en:Now answer. Take your time." ]
+  recall "Say: He is getting more and more hard-working." "佢越嚟越勤力。" "He is getting more and more hard-working." "佢越嚟越勤力。"
+  narrate [ "en:Say: He is getting more and more hard-working." "en:Now answer. Take your time." ]
+  recall "Say: The weather is getting hotter and hotter." "天氣越嚟越熱。" "The weather is getting hotter and hotter." "天氣越嚟越熱。"
+  narrate [ "en:Say: The weather is getting hotter and hotter." "en:Now answer. Take your time." ]
+  recall "Say: The rent is getting more and more expensive." "屋租越嚟越貴。" "The rent is getting more and more expensive." "屋租越嚟越貴。"
+  narrate [ "en:Say: The rent is getting more and more expensive." "en:Now answer. Take your time." ]
+  recall "Say: His Cantonese is getting better and better." "佢嘅廣東話越嚟越叻。" "His Cantonese is getting better and better." "佢嘅廣東話越嚟越叻。"
+  narrate [ "en:Say: His Cantonese is getting better and better." "en:Now answer. Take your time." ]
+  recall "Say: He is getting richer and richer." "佢越嚟越有錢。" "He is getting richer and richer." "佢越嚟越有錢。"
+  narrate [ "en:Say: He is getting richer and richer." "en:Now answer. Take your time." ]
+  recall "Say: He is getting more and more afraid." "佢越嚟越怕。" "He is getting more and more afraid." "佢越嚟越怕。"
+  narrate [ "en:Say: He is getting more and more afraid." "en:Now answer. Take your time." ]
+  explain "Typhoon words: 風球 typhoon signal; 掛 put up a signal; 以上 above; 轉 change to a higher signal."
+  narrate [ "en:Typhoon words: typhoon signal, hoist a signal, above, and change to a higher signal." "yue:三號風球" "yue:掛咗三號風球" "yue:五號以上" "yue:一轉五號" ]
+  recall "Say: Number 3 typhoon signal." "三號風球" "Number 3 typhoon signal." "三號風球"
+  narrate [ "en:Say: Number 3 typhoon signal." "en:Now answer. Take your time." ]
+  recall "Say: Above Number 5." "五號以上" "Above Number 5." "五號以上"
+  narrate [ "en:Say: Above Number 5." "en:Now answer. Take your time." ]
+  build [ "如果" "一轉五號以上" "就冇車冇船" ] "如果一轉五號以上，就冇車冇船。" "If it goes above Number 5, there will be no buses and no ferries." "如果一轉五號以上，就冇車冇船。"
+  narrate [ "en:Build the sentence: If it goes above Number 5, there will be no buses and no ferries." "en:Now answer. Take your time." ]
+  recall "Personal response: will you go out on a typhoon day?" "唔會，太危險喇。" "No, it is too dangerous." "唔會，太危險喇。"
+  narrate [ "en:Personal response: will you go out on a typhoon day?" "en:Now answer. Take your time." ]
+  recall "Say: There is a typhoon coming." "打緊風喇。" "There is a typhoon coming." "打緊風喇。"
+  narrate [ "en:Say: There is a typhoon coming." "en:Now answer. Take your time." ]
+]

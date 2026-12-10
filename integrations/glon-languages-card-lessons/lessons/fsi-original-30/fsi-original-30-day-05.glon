@@ -1,0 +1,48 @@
+lesson-title: "Including and even"
+lesson-objective: "Use 連埋 for including and and, and 連 X 都 for not even X."
+cards: reduce [
+  explain "Note 4a: 連埋 means including. It precedes the body of the sentence: 連埋佢，我哋有十個人。 It can also join two nouns: 啲書連埋鉛筆要廿幾文。"
+  narrate [ "en:Note 4a. Including, before the rest of the sentence, and and, between two nouns." "yue:連埋佢，我哋有十個人。" "yue:啲書連埋鉛筆要廿幾文。" ]
+  recall "Say: Including her, there are ten of us." "連埋佢，我哋有十個人。" "Including her, there are ten of us." "連埋佢，我哋有十個人。"
+  narrate [ "en:Say: Including her, there are ten of us." "en:Now answer. Take your time." ]
+  recall "Say: The books and pencils together cost twenty-some dollars." "啲書連埋鉛筆要廿幾文。" "The books and pencils together cost twenty-some dollars." "啲書連埋鉛筆要廿幾文。"
+  narrate [ "en:Say: The books and pencils together cost twenty-some dollars." "en:Now answer. Take your time." ]
+  recall "Say: I do not even have the money to see a doctor." "連睇醫生我都冇錢。" "I do not even have the money to see a doctor." "連睇醫生我都冇錢。"
+  narrate [ "en:Say: I do not even have the money to see a doctor." "en:Now answer. Take your time." ]
+  recall "Say: I cannot speak even one sentence of English." "連一句英文我都唔識講。" "I cannot speak even one sentence of English." "連一句英文我都唔識講。"
+  narrate [ "en:Say: I cannot speak even one sentence of English." "en:Now answer. Take your time." ]
+  explain "Note 4b: 連 as a verb means include. 連唔連埋貼士呀？ 連埋嘅。 唔連。"
+  narrate [ "en:Note 4b. The same word as a verb means include." "yue:連唔連埋貼士呀？" "yue:連埋嘅。" "yue:唔連。" ]
+  recall "Say: Does that include the tip?" "連唔連埋貼士呀？" "Does that include the tip?" "連唔連埋貼士呀？"
+  narrate [ "en:Say: Does that include the tip?" "en:Now answer. Take your time." ]
+  recall "Say: Yes, it includes it." "連埋嘅。" "Yes, it includes it." "連埋嘅。"
+  narrate [ "en:Say: Yes, it includes it." "en:Now answer. Take your time." ]
+  recall "Say: No, it does not include it." "唔連。" "No, it does not include it." "唔連。"
+  narrate [ "en:Say: No, it does not include it." "en:Now answer. Take your time." ]
+  explain "Drill 4: build up a bill. 連埋電費要俾幾錢呀？ 水費連埋電費要俾幾錢呀？ 每個月水費連埋電費冚唪唥要俾幾錢呀？"
+  narrate [ "en:Drill 4. Build up a bill question." "yue:連埋電費要俾幾錢呀？" "yue:水費連埋電費要俾幾錢呀？" "yue:每個月水費連埋電費冚唪唥要俾幾錢呀？" ]
+  recall "Say: How much is it including electricity?" "連埋電費要俾幾錢呀？" "How much is it including electricity?" "連埋電費要俾幾錢呀？"
+  narrate [ "en:Say: How much is it including electricity?" "en:Now answer. Take your time." ]
+  recall "Say: How much do you pay for water and electricity?" "水費連埋電費要俾幾錢呀？" "How much do you pay for water and electricity?" "水費連埋電費要俾幾錢呀？"
+  narrate [ "en:Say: How much do you pay for water and electricity?" "en:Now answer. Take your time." ]
+  recall "Say: How much altogether, for water and electricity?" "水費連埋電費冚唪唥要俾幾錢呀？" "How much altogether, for water and electricity?" "水費連埋電費冚唪唥要俾幾錢呀？"
+  narrate [ "en:Say: How much altogether, for water and electricity?" "en:Now answer. Take your time." ]
+  recall "Say: How much a month altogether, for water and electricity?" "每個月水費連埋電費冚唪唥要俾幾錢呀？" "How much a month altogether, for water and electricity?" "每個月水費連埋電費冚唪唥要俾幾錢呀？"
+  narrate [ "en:Say: How much a month altogether, for water and electricity?" "en:Now answer. Take your time." ]
+  recall "Say: I really do not have even one dime." "我真係連一毫子都冇。" "I really do not have even one dime." "我真係連一毫子都冇。"
+  narrate [ "en:Say: I really do not have even one dime." "en:Now answer. Take your time." ]
+  recall "Say: Do you not know? I really do not have even one dime." "你唔知呀？我真係連一毫子都冇㗎。" "Do you not know? I really do not have even one dime." "你唔知呀？我真係連一毫子都冇㗎。"
+  narrate [ "en:Say: Do you not know? I really do not have even one dime." "en:Now answer. Take your time." ]
+  recall "Say: Please turn off the lamp in the study." "閂咗書房嗰盞電燈喇。" "Please turn off the lamp in the study." "閂咗書房嗰盞電燈喇。"
+  narrate [ "en:Say: Please turn off the lamp in the study." "en:Now answer. Take your time." ]
+  recall "Say: You had better turn off the lamp in the study." "好閂咗書房嗰盞電燈喇。" "You had better turn off the lamp in the study." "好閂咗書房嗰盞電燈喇。"
+  narrate [ "en:Say: You had better turn off the lamp in the study." "en:Now answer. Take your time." ]
+  explain "Drill 11: 連 X 都冇 means not even X. 佢得一個工人。 佢連一個工人都冇。"
+  narrate [ "en:Drill 11. Not even one." "yue:佢得一個工人。" "yue:佢連一個工人都冇。" ]
+  recall "Say: She does not even have one servant." "佢連一個工人都冇。" "She does not even have one servant." "佢連一個工人都冇。"
+  narrate [ "en:Say: She does not even have one servant." "en:Now answer. Take your time." ]
+  recall "Say: She does not even have one new dress." "佢連一件新衫都冇。" "She does not even have one new dress." "佢連一件新衫都冇。"
+  narrate [ "en:Say: She does not even have one new dress." "en:Now answer. Take your time." ]
+  recall "Say: He does not even have one friend." "佢連一個朋友都冇。" "He does not even have one friend." "佢連一個朋友都冇。"
+  narrate [ "en:Say: He does not even have one friend." "en:Now answer. Take your time." ]
+]

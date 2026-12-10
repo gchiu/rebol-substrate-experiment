@@ -389,6 +389,21 @@ scheduler, production, the runtime and frozen S1 were not touched. See
 `integrations/glon-languages-card-lessons/data/fsi29-corrections.json` and the
 native-review register.
 
+**Cantonese preview — FSI 30 complete (2026-12-10).** Build
+`20261210-fsi30-complete-01` adds `unit-fsi-original-30`, seven narrated
+sessions and 159 cards (70 lessons, 1,629 cards on port 9466). Covers the full
+typhoon conversation, Notes 1–6, representative items from Drills 1–16,
+listening vocabulary and Say It. Adds 195 lexicon words, 39 character files,
+309 audio clips (128 sentence WAV, 181 narration MP3) and rebuilds the
+CantoFont subset for 1,005 characters. Live validation reports 0 errors and 41
+warnings: the 37 FSI 29 baseline warnings plus the two Unihan-only characters
+冚 and 唥. Rollback releases `20261210-fsi29-complete-03`,
+`20261210-fsi29-complete-01/-02` and `20261210-fsi28-complete-01` are retained.
+No change to accounts staging 9456, SRS8, the scheduler, production, the
+runtime or frozen S1. See `docs/design/GL-CANTONESE-FSI30-COVERAGE-01.md`,
+`integrations/glon-languages-card-lessons/data/fsi30-corrections.json` and the
+native-review register.
+
 ## 6. Lessons learned
 
 - The frozen substrate keeps proving sufficient: every milestone (debugger,

@@ -1,0 +1,56 @@
+lesson-title: "Even though"
+lesson-objective: "Use 㗎喇噃 for good-natured protest, 啫…都係 for even so, and 雖然…但係 for although."
+cards: reduce [
+  explain "Note 5: 㗎喇噃 adds good-natured protest: that is the way it is, so do not argue. 已經掛咗三號風球㗎喇噃！ 我食咗藥㗎喇噃。"
+  narrate [ "en:Note 5. The sentence ending adds good-natured protest: that is how it is." "yue:已經掛咗三號風球㗎喇噃！" "yue:我食咗藥㗎喇噃。" ]
+  recall "Say: They have already put up the Number 3 signal, you know!" "已經掛咗三號風球㗎喇噃！" "They have already put up the Number 3 signal, you know!" "已經掛咗三號風球㗎喇噃！"
+  narrate [ "en:Say: They have already put up the Number 3 signal, you know!" "en:Now answer. Take your time." ]
+  recall "Say: I have taken my medicine, you know." "我食咗藥㗎喇噃。" "I have taken my medicine, you know." "我食咗藥㗎喇噃。"
+  narrate [ "en:Say: I have taken my medicine, you know." "en:Now answer. Take your time." ]
+  recall "Say: It is ten o’clock, you know!" "十點喇噃！" "It is ten o’clock, you know!" "十點喇噃！"
+  narrate [ "en:Say: It is ten o’clock, you know!" "en:Now answer. Take your time." ]
+  explain "Drill 12: protest that something is already done. 我倒咗喇。 我已經倒咗㗎喇噃。"
+  narrate [ "en:Drill 12. Protest that something is already done." "yue:我倒咗喇。" "yue:我已經倒咗㗎喇噃。" ]
+  recall "Say: I have already thrown it out, you know." "我已經倒咗㗎喇噃。" "I have already thrown it out, you know." "我已經倒咗㗎喇噃。"
+  narrate [ "en:Say: I have already thrown it out, you know." "en:Now answer. Take your time." ]
+  recall "Say: They have already changed to the Number 8 signal, you know." "已經轉咗八號風球㗎喇噃。" "They have already changed to the Number 8 signal, you know." "已經轉咗八號風球㗎喇噃。"
+  narrate [ "en:Say: They have already changed to the Number 8 signal, you know." "en:Now answer. Take your time." ]
+  recall "Say: I have already paid him the rent, you know." "我已經交咗租俾佢㗎喇噃。" "I have already paid him the rent, you know." "我已經交咗租俾佢㗎喇噃。"
+  narrate [ "en:Say: I have already paid him the rent, you know." "en:Now answer. Take your time." ]
+  explain "Note 6: 啫…都係 means even if that is all, the result is still the same. 你等我啫，我都係趕唔切㗎噃。"
+  narrate [ "en:Note 6. Even if it were only that, the result would still be the same." "yue:你等我啫，我都係趕唔切㗎噃。" ]
+  recall "Say: Even if you waited for me, I still could not make it." "你等我啫，我都係趕唔切㗎噃。" "Even if you waited for me, I still could not make it." "你等我啫，我都係趕唔切㗎噃。"
+  narrate [ "en:Say: Even if you waited for me, I still could not make it." "en:Now answer. Take your time." ]
+  recall "Say: Even if you changed it to 2:30, I still could not make it." "你改兩點半啫，我都係趕唔切㗎噃。" "Even if you changed it to 2:30, I still could not make it." "你改兩點半啫，我都係趕唔切㗎噃。"
+  narrate [ "en:Say: Even if you changed it to 2:30, I still could not make it." "en:Now answer. Take your time." ]
+  recall "Say: Even if you did not need it until tomorrow, I still could not make it." "你聽日至要啫，我都係趕唔切㗎噃。" "Even if you did not need it until tomorrow, I still could not make it." "你聽日至要啫，我都係趕唔切㗎噃。"
+  narrate [ "en:Say: Even if you did not need it until tomorrow, I still could not make it." "en:Now answer. Take your time." ]
+  recall "Say: Even if you say there is no danger, I am still afraid." "你話冇危險啫，我都係怕㗎。" "Even if you say there is no danger, I am still afraid." "你話冇危險啫，我都係怕㗎。"
+  narrate [ "en:Say: Even if you say there is no danger, I am still afraid." "en:Now answer. Take your time." ]
+  explain "Drill 15: 雖然…但係… gives the same concession in full form. 雖然你話冇危險啫，但係我都係怕㗎。"
+  narrate [ "en:Drill 15. Although, but: the full concession form." "yue:雖然你話冇危險啫，但係我都係怕㗎。" ]
+  recall "Say: Although you say there is no danger, I am still afraid." "雖然你話冇危險啫，但係我都係怕㗎。" "Although you say there is no danger, I am still afraid." "雖然你話冇危險啫，但係我都係怕㗎。"
+  narrate [ "en:Say: Although you say there is no danger, I am still afraid." "en:Now answer. Take your time." ]
+  recall "Say: Although the television is broken, you can still listen to the radio." "雖然電視壞咗啫，但係你都好睇收音機呀。" "Although the television is broken, you can still listen to the radio." "雖然電視壞咗啫，但係你都好睇收音機呀。"
+  narrate [ "en:Say: Although the television is broken, you can still listen to the radio." "en:Now answer. Take your time." ]
+  recall "Say: Although I have to pay a thousand dollars, I still have enough money." "雖然要俾一千文啫，但係我都夠錢嘅。" "Although I have to pay a thousand dollars, I still have enough money." "雖然要俾一千文啫，但係我都夠錢嘅。"
+  narrate [ "en:Say: Although I have to pay a thousand dollars, I still have enough money." "en:Now answer. Take your time." ]
+  explain "Drill 13: 不如…啦 proposes a better alternative. 巴士慢過頭，不如坐的士啦。"
+  narrate [ "en:Drill 13. It would be better to, as a suggestion." "yue:巴士慢過頭，不如坐的士啦。" ]
+  recall "Say: The bus is much too slow; it would be better to take a taxi." "巴士慢過頭，不如坐的士啦。" "The bus is much too slow; it would be better to take a taxi." "巴士慢過頭，不如坐的士啦。"
+  narrate [ "en:Say: The bus is much too slow; it would be better to take a taxi." "en:Now answer. Take your time." ]
+  recall "Say: It is much too hot; it would be better to wear something thinner." "熱得過頭，不如著薄啲啦。" "It is much too hot; it would be better to wear something thinner." "熱得過頭，不如著薄啲啦。"
+  narrate [ "en:Say: It is much too hot; it would be better to wear something thinner." "en:Now answer. Take your time." ]
+  explain "Drill 5: 你又話…？ means you said… but it is not so. 你又話要出街？ 你又話傷風？"
+  narrate [ "en:Drill 5. You said so, but it is not so, what is up?" "yue:你又話要出街？" "yue:你又話傷風？" ]
+  recall "Say: Did you not say you had to go out?" "你又話要出街？" "Did you not say you had to go out?" "你又話要出街？"
+  narrate [ "en:Say: Did you not say you had to go out?" "en:Now answer. Take your time." ]
+  recall "Say: Did you not say you had a cold?" "你又話傷風？" "Did you not say you had a cold?" "你又話傷風？"
+  narrate [ "en:Say: Did you not say you had a cold?" "en:Now answer. Take your time." ]
+  explain "Drill 10: V-dakchit means there is time enough to do it; V-m-dakchit means there is not. 而家唔係好夜啫，買得切㗎。 而家咁夜喇，買唔切喇。"
+  narrate [ "en:Drill 10. Time enough to do it, and not enough time to do it." "yue:而家唔係好夜啫，買得切㗎。" "yue:而家咁夜喇，買唔切喇。" ]
+  recall "Say: It is not very late; there is still time to buy it." "而家唔係好夜，買得切㗎。" "It is not very late; there is still time to buy it." "而家唔係好夜，買得切㗎。"
+  narrate [ "en:Say: It is not very late; there is still time to buy it." "en:Now answer. Take your time." ]
+  recall "Say: It is so late now; there is not enough time to buy it." "而家咁夜喇，買唔切喇。" "It is so late now; there is not enough time to buy it." "而家咁夜喇，買唔切喇。"
+  narrate [ "en:Say: It is so late now; there is not enough time to buy it." "en:Now answer. Take your time." ]
+]

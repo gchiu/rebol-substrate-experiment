@@ -1,0 +1,50 @@
+lesson-title: "Listening and saying it"
+lesson-objective: "Hear a flat-hunting conversation, retell the typhoon conversation, and answer the Say It prompts."
+cards: reduce [
+  explain "Listening. Renting a flat. Listen once, then answer. This short dialogue is a teaching reconstruction from the lesson vocabulary list, not a printed FSI script."
+  narrate [ "en:Listening. Renting a flat. Listen once, then answer." "yue:我想睇吓你個單位。" "yue:好呀，三房兩廳，好方便㗎。" "yue:租連唔連埋水費電費呀？" "yue:連埋嘅，每個月一齊計。" "yue:咁我幾時可以搬入嚟呀？" "yue:隨時都可以。" ]
+  recall "Answer: How many bedrooms and living rooms?" "三房兩廳。" "Three bedrooms and two living rooms." "三房兩廳。"
+  narrate [ "en:Answer: How many bedrooms and living rooms?" "en:Now answer. Take your time." ]
+  recall "Answer: Does the rent include water and electricity?" "連埋嘅，每個月一齊計。" "Yes, it includes them; they are counted together each month." "連埋嘅，每個月一齊計。"
+  narrate [ "en:Answer: Does the rent include water and electricity?" "en:Now answer. Take your time." ]
+  recall "Answer: Is it convenient?" "好方便。" "Very convenient." "好方便。"
+  narrate [ "en:Answer: Is it convenient?" "en:Now answer. Take your time." ]
+  recall "Answer: When can he move in?" "隨時都可以。" "At any time." "隨時都可以。"
+  narrate [ "en:Answer: When can he move in?" "en:Now answer. Take your time." ]
+  explain "The full conversation, part 1. The brother wants to go out; the sister points to the Number 3 signal; he says he has an appointment with Miss Cheung at the ferry."
+  narrate [ "en:The full conversation, part 1. Listen." "yue:嘩，啲風越嚟越大添！" "yue:點出街呀？" "yue:已經掛咗三號風球㗎喇噃——" "yue:你仲想出街呀？" "yue:如果一轉五號以上，或者就冇車冇船㗎喇。" "yue:係呀。" "yue:但係我同張小姐約好兩點一刻至兩點半喺碼頭見面。" "yue:而家幾點呀？" "yue:爭啲兩點喇。" ]
+  explain "The full conversation, part 2. She suggests telephoning; his friend has no phone; the typhoon means she probably will not come; then the phone rings."
+  narrate [ "en:The full conversation, part 2. Listen." "yue:你點解唔打個電話俾佢，叫佢改第二日呢？" "yue:可惜佢屋企冇電話——冇辦法通知佢。" "yue:而家打緊風，我估張小姐大概都唔出嚟㗎喇。" "yue:阿，大概係佢打嚟喇。" "yue:咁仲好喇——你就唔使出街喇。" "yue:咁嘅天氣出街對你冇益㗎。" ]
+  recall "Answer in Cantonese: Why is the sister worried about him going out?" "因為掛咗三號風球，一轉五號就冇車冇船。" "Because the Number 3 signal is up, and above Number 5 there will be no buses or ferries." "因為掛咗三號風球，一轉五號就冇車冇船。"
+  narrate [ "en:Answer in Cantonese: Why is the sister worried about him going out?" "en:Now answer. Take your time." ]
+  recall "Answer in Cantonese: What appointment did the brother make?" "同張小姐約好兩點一刻至兩點半喺碼頭見面。" "He arranged to meet Miss Cheung at the ferry between 2:15 and 2:30." "同張小姐約好兩點一刻至兩點半喺碼頭見面。"
+  narrate [ "en:Answer in Cantonese: What appointment did the brother make?" "en:Now answer. Take your time." ]
+  recall "Answer in Cantonese: Why can he not telephone her?" "佢屋企冇電話。" "Her home has no telephone." "佢屋企冇電話。"
+  narrate [ "en:Answer in Cantonese: Why can he not telephone her?" "en:Now answer. Take your time." ]
+  explain "Say It in Cantonese. First listen, then answer each prompt. 3 Did you not say you were going to bed? 4 Where are you meeting Miss Ma? 6 How much tuition do you pay for Cantonese lessons? 7 I hear Mrs Cheung made an appointment to play mahjong."
+  narrate [ "en:Say It in Cantonese. First listen, then answer each prompt." "yue:你又話去瞓？點解仲未瞓呀？" "yue:你喺邊度同馬小姐見面呀？" "yue:你學廣東話要俾幾多學費呀？" "yue:我聽聞張太約好去陳太度打麻雀。" ]
+  recall "Say: Did you not say you were going to bed? Why are you still up?" "你又話去瞓？點解仲未瞓呀？" "Did you not say you were going to bed? Why are you still up?" "你又話去瞓？點解仲未瞓呀？"
+  narrate [ "en:Say: Did you not say you were going to bed? Why are you still up?" "en:Now answer. Take your time." ]
+  recall "Say: Where are you meeting Miss Ma?" "你喺邊度同馬小姐見面呀？" "Where are you meeting Miss Ma?" "你喺邊度同馬小姐見面呀？"
+  narrate [ "en:Say: Where are you meeting Miss Ma?" "en:Now answer. Take your time." ]
+  recall "Say: How much tuition do you pay for Cantonese lessons?" "你學廣東話要俾幾多學費呀？" "How much tuition do you pay for Cantonese lessons?" "你學廣東話要俾幾多學費呀？"
+  narrate [ "en:Say: How much tuition do you pay for Cantonese lessons?" "en:Now answer. Take your time." ]
+  recall "Say: I hear Mrs Cheung made an appointment to go to Mrs Chan’s to play mahjong." "我聽聞張太約好去陳太度打麻雀。" "I hear Mrs Cheung made an appointment to go to Mrs Chan’s to play mahjong." "我聽聞張太約好去陳太度打麻雀。"
+  narrate [ "en:Say: I hear Mrs Cheung made an appointment to go to Mrs Chan’s to play mahjong." "en:Now answer. Take your time." ]
+  recall "Say: Does the rent include water and electricity?" "租連唔連埋水費電費呀？" "Does the rent include water and electricity?" "租連唔連埋水費電費呀？"
+  narrate [ "en:Say: Does the rent include water and electricity?" "en:Now answer. Take your time." ]
+  recall "Say: Miss Wong has no phone, so how will I get in touch with her?" "黃小姐冇電話——我點同佢聯絡呀？" "Miss Wong has no phone, so how will I get in touch with her?" "黃小姐冇電話——我點同佢聯絡呀？"
+  narrate [ "en:Say: Miss Wong has no phone, so how will I get in touch with her?" "en:Now answer. Take your time." ]
+  recall "Say: I know nothing at all about playing mahjong." "我對打麻雀一竅不通。" "I know nothing at all about playing mahjong." "我對打麻雀一竅不通。"
+  narrate [ "en:Say: I know nothing at all about playing mahjong." "en:Now answer. Take your time." ]
+  recall "Say: Even if you taught me, I would still be stupid." "就算你教我，我都係蠢嘅。" "Even if you taught me, I would still be stupid." "就算你教我，我都係蠢嘅。"
+  narrate [ "en:Say: Even if you taught me, I would still be stupid." "en:Now answer. Take your time." ]
+  recall "Say: After you get off work, let us meet at the Hong Kong University library." "你放工之後，我哋喺香港大學圖書館見面啦。" "After you get off work, let us meet at the Hong Kong University library." "你放工之後，我哋喺香港大學圖書館見面啦。"
+  narrate [ "en:Say: After you get off work, let us meet at the Hong Kong University library." "en:Now answer. Take your time." ]
+  recall "Say: Is Mr Lau responsible for this matter?" "劉生對呢件事負責呀？" "Is Mr Lau responsible for this matter?" "劉生對呢件事負責呀？"
+  narrate [ "en:Say: Is Mr Lau responsible for this matter?" "en:Now answer. Take your time." ]
+  explain "Role-play the whole typhoon conversation. Take the sister first: raise the signal, ask whether he still plans to go out, suggest telephoning, and answer the phone. Then swap and take the brother."
+  narrate [ "en:Role-play the whole typhoon conversation. Then swap roles." ]
+  recall "Personal response: the typhoon signal is up and a friend still wants to go out. What do you say?" "打緊風喇，唔好出街喇，太危險喇。" "There is a typhoon; do not go out, it is too dangerous." "打緊風喇，唔好出街喇，太危險喇。"
+  narrate [ "en:Personal response: the typhoon signal is up and a friend still wants to go out. What do you say?" "en:Now answer. Take your time." ]
+]

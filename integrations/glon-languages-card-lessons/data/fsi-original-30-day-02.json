@@ -1,0 +1,407 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-30-day-02",
+  "bundleHash": "390fe51e",
+  "goals": {
+    "conversational": [
+      "Describe how something changes as an action continues.",
+      "Report a guess or impression."
+    ],
+    "grammar": [
+      "Use 越 + verb + 越 + adjective.",
+      "Use the guess verbs 估, 以為, 話, 覺得, 怕 and 聽聞."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 1b and 1c. The more an action continues, the more a quality increases. Two adjectives can also be paired.",
+          "audio": "nar-en-ccf7a6e973"
+        },
+        {
+          "lang": "yue",
+          "text": "佢越講越流利。",
+          "audio": "fsi30c-s-4d01129cba"
+        },
+        {
+          "lang": "yue",
+          "text": "越快越好。",
+          "audio": "fsi30c-s-56066213da"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The more he talks, the more fluent he gets.",
+          "audio": "nar-en-4acc6a6a5f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The longer he sits, the more tired he gets.",
+          "audio": "nar-en-267e933887"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The more he studies, the harder it gets.",
+          "audio": "nar-en-82de59d96d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The more he drinks, the thirstier he gets.",
+          "audio": "nar-en-7cc8e996ee"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The longer he reads, the sleepier he gets.",
+          "audio": "nar-en-91bde6629e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The sooner the better.",
+          "audio": "nar-en-91674143cd"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 2. Complete the pair with the cue.",
+          "audio": "nar-en-b45b8e777d"
+        },
+        {
+          "lang": "yue",
+          "text": "越講越快。",
+          "audio": "nar-yue-738f43531b"
+        },
+        {
+          "lang": "yue",
+          "text": "越講越流利。",
+          "audio": "nar-yue-8d6a5cdeb8"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The more you eat, the better it tastes.",
+          "audio": "nar-en-7510bd48af"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The further you walk, the further it gets.",
+          "audio": "nar-en-e7d4928ba6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The more he talks, the louder he gets.",
+          "audio": "nar-en-f911fb5770"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 3. Report a guess with a different lead verb.",
+          "audio": "nar-en-656bc19e22"
+        },
+        {
+          "lang": "yue",
+          "text": "我估佢一定唔嚟。",
+          "audio": "fsi30c-s-b2f192f7f0"
+        },
+        {
+          "lang": "yue",
+          "text": "我以為佢一定唔嚟。",
+          "audio": "fsi30c-s-93cadb6329"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I guess he is definitely not coming.",
+          "audio": "nar-en-83e53716a5"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I thought he was definitely not coming.",
+          "audio": "nar-en-8855082fee"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I say he is definitely not coming.",
+          "audio": "nar-en-99f57384b6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I feel he is definitely not coming.",
+          "audio": "nar-en-33f5539919"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I am afraid he is definitely not coming.",
+          "audio": "nar-en-fadbfa1870"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I hear he is definitely not coming.",
+          "audio": "nar-en-9161ccc68c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The first is a plain guess; the second marks what you thought, often wrongly; the last reports what you have heard.",
+          "audio": "nar-en-fbdcfbdc35"
+        },
+        {
+          "lang": "yue",
+          "text": "我估佢唔嚟。",
+          "audio": "nar-yue-b3a1a6a311"
+        },
+        {
+          "lang": "yue",
+          "text": "我以為佢嚟。",
+          "audio": "nar-yue-2e1633e754"
+        },
+        {
+          "lang": "yue",
+          "text": "我聽聞佢唔嚟。",
+          "audio": "nar-yue-9eb693af55"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response: do you think it will rain tomorrow?",
+          "audio": "nar-en-0704aee6bf"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: That child is getting lazier and lazier.",
+          "audio": "nar-en-6ed911499d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The more you speak Cantonese the more fluent you become.",
+          "audio": "nar-en-62dc570082"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: His illness is getting more and more dangerous.",
+          "audio": "nar-en-f0b4179a57"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    }
+  ]
+}

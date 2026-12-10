@@ -1,0 +1,412 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-30-day-03",
+  "bundleHash": "ca6ecdde",
+  "goals": {
+    "conversational": [
+      "Make an appointment.",
+      "Explain when you are not at home."
+    ],
+    "grammar": [
+      "Use 約 and 約好 for appointments.",
+      "Use X 至 Y 都 for any point in a range."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The conversation turns to an appointment. The brother has arranged to meet Miss Cheung at the ferry between 2:15 and 2:30.",
+          "audio": "nar-en-bd3964df9e"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: But I have arranged to meet Miss Cheung at the ferry between 2:15 and 2:30.",
+          "audio": "nar-en-ca0ff937fa"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: What time is it now?",
+          "audio": "nar-en-d22b191116"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It is almost two o’clock.",
+          "audio": "nar-en-bed3c64999"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 2. The verb yuek asks for an appointment; yuek hou means the time and place have been agreed.",
+          "audio": "nar-en-72c70ac627"
+        },
+        {
+          "lang": "yue",
+          "text": "我想約個時間。",
+          "audio": "fsi30c-s-bf71366a97"
+        },
+        {
+          "lang": "yue",
+          "text": "我同佢約好喺碼頭見面。",
+          "audio": "fsi30c-s-c8c707fb66"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I want to make an appointment.",
+          "audio": "nar-en-7c9fcb1bdd"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I have arranged with him to meet at the ferry.",
+          "audio": "nar-en-e02137f651"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 16. Replace the time expression in the sentence I am not at home.",
+          "audio": "nar-en-e51bc30671"
+        },
+        {
+          "lang": "yue",
+          "text": "我近排唔喺屋企。",
+          "audio": "fsi30c-s-5fb43ba816"
+        },
+        {
+          "lang": "yue",
+          "text": "我頭先唔喺屋企。",
+          "audio": "fsi30c-s-c609352838"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I have not been at home lately.",
+          "audio": "nar-en-a5ca944672"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I was not at home just now.",
+          "audio": "nar-en-9877a85bcd"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I was not at home just this moment.",
+          "audio": "nar-en-2641e799bc"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I am not at home very often.",
+          "audio": "nar-en-565e47fa20"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I am never at home.",
+          "audio": "nar-en-86d25f4143"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Sometimes I am not at home.",
+          "audio": "nar-en-9c2f3c8bd7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I am seldom not at home.",
+          "audio": "nar-en-f8d4db733a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I was not at home at that time.",
+          "audio": "nar-en-7da571b60a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 4. Build up a time phrase.",
+          "audio": "nar-en-49d1a32bf9"
+        },
+        {
+          "lang": "yue",
+          "text": "朝早九點至下晝五點。",
+          "audio": "fsi30c-s-9ea04ee842"
+        },
+        {
+          "lang": "yue",
+          "text": "每日朝早九點至下晝五點都喺寫字樓。",
+          "audio": "fsi30c-s-caf10bb926"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: From nine in the morning to five in the afternoon.",
+          "audio": "nar-en-b5fbd1680d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Every day from nine in the morning to five in the afternoon I am at the office.",
+          "audio": "nar-en-34f0a594a4"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 9. From X to Y, any point, with the word for all.",
+          "audio": "nar-en-d4714bef73"
+        },
+        {
+          "lang": "yue",
+          "text": "七點至十點我都唔得閒。",
+          "audio": "fsi30c-s-dfa07494ce"
+        },
+        {
+          "lang": "yue",
+          "text": "十文至二十文都冇所謂。",
+          "audio": "fsi30c-s-1213b425b6"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: From seven to ten I am not free at any time.",
+          "audio": "nar-en-db32b57444"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Anything from ten to twenty dollars is fine.",
+          "audio": "nar-en-017e11c4cc"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: From July to October I did not see him once.",
+          "audio": "nar-en-e8f65cfdc7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: His wife is over thirty.",
+          "audio": "nar-en-e7cf74e5b6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    }
+  ]
+}

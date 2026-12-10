@@ -1,0 +1,52 @@
+lesson-title: "An appointment at the ferry"
+lesson-objective: "Make and describe an appointment, talk about when you are not at home, and use X 至 Y for a range."
+cards: reduce [
+  explain "The conversation turns to an appointment. The brother has arranged to meet Miss Cheung at the ferry between 2:15 and 2:30."
+  narrate [ "en:The conversation turns to an appointment. The brother has arranged to meet Miss Cheung at the ferry between 2:15 and 2:30." ]
+  recall "Say: But I have arranged to meet Miss Cheung at the ferry between 2:15 and 2:30." "但係我同張小姐約好兩點一刻至兩點半喺碼頭見面。" "But I have arranged to meet Miss Cheung at the ferry between 2:15 and 2:30." "但係我同張小姐約好兩點一刻至兩點半喺碼頭見面。"
+  narrate [ "en:Say: But I have arranged to meet Miss Cheung at the ferry between 2:15 and 2:30." "en:Now answer. Take your time." ]
+  recall "Say: What time is it now?" "而家幾點呀？" "What time is it now?" "而家幾點呀？"
+  narrate [ "en:Say: What time is it now?" "en:Now answer. Take your time." ]
+  recall "Say: It is almost two o’clock." "爭啲兩點喇。" "It is almost two o’clock." "爭啲兩點喇。"
+  narrate [ "en:Say: It is almost two o’clock." "en:Now answer. Take your time." ]
+  explain "Note 2: 約 asks for an appointment; 約好 means the time and place have been agreed. 我想約個時間。 我同佢約好喺碼頭見面。"
+  narrate [ "en:Note 2. The verb yuek asks for an appointment; yuek hou means the time and place have been agreed." "yue:我想約個時間。" "yue:我同佢約好喺碼頭見面。" ]
+  recall "Say: I want to make an appointment." "我想約個時間。" "I want to make an appointment." "我想約個時間。"
+  narrate [ "en:Say: I want to make an appointment." "en:Now answer. Take your time." ]
+  recall "Say: I have arranged with him to meet at the ferry." "我同佢約好喺碼頭見面。" "I have arranged with him to meet at the ferry." "我同佢約好喺碼頭見面。"
+  narrate [ "en:Say: I have arranged with him to meet at the ferry." "en:Now answer. Take your time." ]
+  explain "Drill 16: replace the time expression. Pattern: 我近排唔喺屋企。 我頭先唔喺屋企。"
+  narrate [ "en:Drill 16. Replace the time expression in the sentence I am not at home." "yue:我近排唔喺屋企。" "yue:我頭先唔喺屋企。" ]
+  recall "Say: I have not been at home lately." "我近排唔喺屋企。" "I have not been at home lately." "我近排唔喺屋企。"
+  narrate [ "en:Say: I have not been at home lately." "en:Now answer. Take your time." ]
+  recall "Say: I was not at home just now." "我頭先唔喺屋企。" "I was not at home just now." "我頭先唔喺屋企。"
+  narrate [ "en:Say: I was not at home just now." "en:Now answer. Take your time." ]
+  recall "Say: I was not at home just this moment." "我啱啱唔喺屋企。" "I was not at home just this moment." "我啱啱唔喺屋企。"
+  narrate [ "en:Say: I was not at home just this moment." "en:Now answer. Take your time." ]
+  recall "Say: I am not at home very often." "我好多時都唔喺屋企。" "I am not at home very often." "我好多時都唔喺屋企。"
+  narrate [ "en:Say: I am not at home very often." "en:Now answer. Take your time." ]
+  recall "Say: I am never at home." "我時時都唔喺屋企。" "I am never at home." "我時時都唔喺屋企。"
+  narrate [ "en:Say: I am never at home." "en:Now answer. Take your time." ]
+  recall "Say: Sometimes I am not at home." "我有時唔喺屋企。" "Sometimes I am not at home." "我有時唔喺屋企。"
+  narrate [ "en:Say: Sometimes I am not at home." "en:Now answer. Take your time." ]
+  recall "Say: I am seldom not at home." "我好少唔喺屋企。" "I am seldom not at home." "我好少唔喺屋企。"
+  narrate [ "en:Say: I am seldom not at home." "en:Now answer. Take your time." ]
+  recall "Say: I was not at home at that time." "我嗰陣時唔喺屋企。" "I was not at home at that time." "我嗰陣時唔喺屋企。"
+  narrate [ "en:Say: I was not at home at that time." "en:Now answer. Take your time." ]
+  explain "Drill 4: build up a time phrase. 朝早九點至下晝五點。 每日朝早九點至下晝五點都喺寫字樓。"
+  narrate [ "en:Drill 4. Build up a time phrase." "yue:朝早九點至下晝五點。" "yue:每日朝早九點至下晝五點都喺寫字樓。" ]
+  recall "Say: From nine in the morning to five in the afternoon." "朝早九點至下晝五點。" "From nine in the morning to five in the afternoon." "朝早九點至下晝五點。"
+  narrate [ "en:Say: From nine in the morning to five in the afternoon." "en:Now answer. Take your time." ]
+  recall "Say: Every day from nine in the morning to five in the afternoon I am at the office." "每日朝早九點至下晝五點都喺寫字樓。" "Every day from nine in the morning to five in the afternoon I am at the office." "每日朝早九點至下晝五點都喺寫字樓。"
+  narrate [ "en:Say: Every day from nine in the morning to five in the afternoon I am at the office." "en:Now answer. Take your time." ]
+  explain "Drill 9: X 至 Y 都 means any point from X to Y. 七點至十點我都唔得閒。 十文至二十文都冇所謂。"
+  narrate [ "en:Drill 9. From X to Y, any point, with the word for all." "yue:七點至十點我都唔得閒。" "yue:十文至二十文都冇所謂。" ]
+  recall "Say: From seven to ten I am not free at any time." "七點至十點我都唔得閒。" "From seven to ten I am not free at any time." "七點至十點我都唔得閒。"
+  narrate [ "en:Say: From seven to ten I am not free at any time." "en:Now answer. Take your time." ]
+  recall "Say: Anything from ten to twenty dollars is fine." "十文至二十文都冇所謂。" "Anything from ten to twenty dollars is fine." "十文至二十文都冇所謂。"
+  narrate [ "en:Say: Anything from ten to twenty dollars is fine." "en:Now answer. Take your time." ]
+  recall "Say: From July to October I did not see him once." "七月至十月我都未見過佢。" "From July to October I did not see him once." "七月至十月我都未見過佢。"
+  narrate [ "en:Say: From July to October I did not see him once." "en:Now answer. Take your time." ]
+  recall "Say: His wife is over thirty." "佢老婆三十幾歲喇。" "His wife is over thirty." "佢老婆三十幾歲喇。"
+  narrate [ "en:Say: His wife is over thirty." "en:Now answer. Take your time." ]
+]

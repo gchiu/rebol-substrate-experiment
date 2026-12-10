@@ -565,6 +565,73 @@
       ]
     },
     {
+      "id": "unit-fsi-original-30",
+      "mainUnitId": "main-2",
+      "number": 6,
+      "title": "FSI 30 — The typhoon",
+      "status": "preview",
+      "level": "upper-intermediate",
+      "entryPoint": true,
+      "intendedEntryFrom": "Mango Cantonese completion",
+      "prerequisites": [],
+      "requiresCompletion": false,
+      "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+      "sourceLessonNumber": 30,
+      "sourcePages": "332-353",
+      "description": "Seven-session upper-intermediate conversion of FSI Lesson 30, covering the full typhoon conversation, Notes 1–6, representative items from Drills 1–16, listening and Say It in Cantonese.",
+      "lessons": [
+        {
+          "id": "fsi-original-30-day-01",
+          "title": "The typhoon signal",
+          "bundle": "fsi-original-30-day-01",
+          "label": "Session 1",
+          "sourceSession": 1
+        },
+        {
+          "id": "fsi-original-30-day-02",
+          "title": "The more the more",
+          "bundle": "fsi-original-30-day-02",
+          "label": "Session 2",
+          "sourceSession": 2
+        },
+        {
+          "id": "fsi-original-30-day-03",
+          "title": "An appointment at the ferry",
+          "bundle": "fsi-original-30-day-03",
+          "label": "Session 3",
+          "sourceSession": 3
+        },
+        {
+          "id": "fsi-original-30-day-04",
+          "title": "Good for you",
+          "bundle": "fsi-original-30-day-04",
+          "label": "Session 4",
+          "sourceSession": 4
+        },
+        {
+          "id": "fsi-original-30-day-05",
+          "title": "Including and even",
+          "bundle": "fsi-original-30-day-05",
+          "label": "Session 5",
+          "sourceSession": 5
+        },
+        {
+          "id": "fsi-original-30-day-06",
+          "title": "Even though",
+          "bundle": "fsi-original-30-day-06",
+          "label": "Session 6",
+          "sourceSession": 6
+        },
+        {
+          "id": "fsi-original-30-day-07",
+          "title": "Listening and saying it",
+          "bundle": "fsi-original-30-day-07",
+          "label": "Session 7",
+          "sourceSession": 7
+        }
+      ]
+    },
+    {
       "id": "unit-narration-pilot",
       "mainUnitId": "main-2",
       "number": 5,

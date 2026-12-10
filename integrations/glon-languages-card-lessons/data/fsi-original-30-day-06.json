@@ -1,0 +1,447 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-30-day-06",
+  "bundleHash": "a9b6e74e",
+  "goals": {
+    "conversational": [
+      "Protest good-naturedly.",
+      "Say that even so, the result is the same."
+    ],
+    "grammar": [
+      "Use 㗎喇噃 for protest.",
+      "Use 啫…都係 and 雖然…但係 for concession."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 5. The sentence ending adds good-natured protest: that is how it is.",
+          "audio": "nar-en-11fa145ded"
+        },
+        {
+          "lang": "yue",
+          "text": "已經掛咗三號風球㗎喇噃！",
+          "audio": "fsi30c-s-4b20d1e921"
+        },
+        {
+          "lang": "yue",
+          "text": "我食咗藥㗎喇噃。",
+          "audio": "fsi30c-s-7b8eed7566"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: They have already put up the Number 3 signal, you know!",
+          "audio": "nar-en-28fb1f20f9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I have taken my medicine, you know.",
+          "audio": "nar-en-669b1efb54"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It is ten o’clock, you know!",
+          "audio": "nar-en-e7a88c0eb6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 12. Protest that something is already done.",
+          "audio": "nar-en-6727ef3167"
+        },
+        {
+          "lang": "yue",
+          "text": "我倒咗喇。",
+          "audio": "nar-yue-0c9b9224bc"
+        },
+        {
+          "lang": "yue",
+          "text": "我已經倒咗㗎喇噃。",
+          "audio": "fsi30c-s-4a3ab58fc6"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I have already thrown it out, you know.",
+          "audio": "nar-en-6a2f5d2e35"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: They have already changed to the Number 8 signal, you know.",
+          "audio": "nar-en-a0b26774cd"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: I have already paid him the rent, you know.",
+          "audio": "nar-en-8891973748"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 6. Even if it were only that, the result would still be the same.",
+          "audio": "nar-en-185b55ed46"
+        },
+        {
+          "lang": "yue",
+          "text": "你等我啫，我都係趕唔切㗎噃。",
+          "audio": "fsi30c-s-1dbbc4509d"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Even if you waited for me, I still could not make it.",
+          "audio": "nar-en-238f6fba28"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Even if you changed it to 2:30, I still could not make it.",
+          "audio": "nar-en-dadb24772f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Even if you did not need it until tomorrow, I still could not make it.",
+          "audio": "nar-en-f54c557d8a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Even if you say there is no danger, I am still afraid.",
+          "audio": "nar-en-b0065415b5"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 15. Although, but: the full concession form.",
+          "audio": "nar-en-7ec2b06c76"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然你話冇危險啫，但係我都係怕㗎。",
+          "audio": "fsi30c-s-24d0c9af96"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Although you say there is no danger, I am still afraid.",
+          "audio": "nar-en-a6e5bbf428"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Although the television is broken, you can still listen to the radio.",
+          "audio": "nar-en-6639751d0c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Although I have to pay a thousand dollars, I still have enough money.",
+          "audio": "nar-en-39ca1869d4"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 13. It would be better to, as a suggestion.",
+          "audio": "nar-en-7d7ef5b216"
+        },
+        {
+          "lang": "yue",
+          "text": "巴士慢過頭，不如坐的士啦。",
+          "audio": "fsi30c-s-520e6e726d"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The bus is much too slow; it would be better to take a taxi.",
+          "audio": "nar-en-9db8b448c7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It is much too hot; it would be better to wear something thinner.",
+          "audio": "nar-en-b02f4381c0"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 5. You said so, but it is not so, what is up?",
+          "audio": "nar-en-0246e9f1d9"
+        },
+        {
+          "lang": "yue",
+          "text": "你又話要出街？",
+          "audio": "fsi30c-s-bdd302d2a8"
+        },
+        {
+          "lang": "yue",
+          "text": "你又話傷風？",
+          "audio": "fsi30c-s-a388806a85"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Did you not say you had to go out?",
+          "audio": "nar-en-9932bbe43b"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Did you not say you had a cold?",
+          "audio": "nar-en-0cbb97271e"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 10. Time enough to do it, and not enough time to do it.",
+          "audio": "nar-en-33e6567488"
+        },
+        {
+          "lang": "yue",
+          "text": "而家唔係好夜啫，買得切㗎。",
+          "audio": "nar-yue-4d68488ca6"
+        },
+        {
+          "lang": "yue",
+          "text": "而家咁夜喇，買唔切喇。",
+          "audio": "fsi30c-s-1a1557f014"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It is not very late; there is still time to buy it.",
+          "audio": "nar-en-3db80e105c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: It is so late now; there is not enough time to buy it.",
+          "audio": "nar-en-103d7131a7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-30-day-04",
+  "bundleHash": "490ad03f",
+  "goals": {
+    "conversational": [
+      "Say what is good or bad for someone.",
+      "Correct an amount with 唔止."
+    ],
+    "grammar": [
+      "Use 對 + object + adjective.",
+      "Use 一啲都 for not at all."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 3. The phrase with the word for towards comes before the adjective.",
+          "audio": "nar-en-2071f0bb98"
+        },
+        {
+          "lang": "yue",
+          "text": "游水對你好有益㗎。",
+          "audio": "fsi30c-s-b6378d5ef7"
+        },
+        {
+          "lang": "yue",
+          "text": "今日出街對你冇益㗎。",
+          "audio": "fsi30c-s-fcfbc55c21"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Swimming is very good for you.",
+          "audio": "nar-en-f6ca129132"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Going out today is not good for you.",
+          "audio": "nar-en-1252c5b418"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You are not nice to him.",
+          "audio": "nar-en-e0a2538c3a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He is not clear about this matter.",
+          "audio": "nar-en-790220f2bb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Is he clear about this matter?",
+          "audio": "nar-en-142c130309"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Are you nice to him?",
+          "audio": "nar-en-451e526a3f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Is he responsible for this matter?",
+          "audio": "nar-en-6cfe2aa503"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Is he interested in typing?",
+          "audio": "nar-en-af9ea54b9f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 7. The phrase with the word for towards plus not at all means he does not like it in the least.",
+          "audio": "nar-en-4eb069a274"
+        },
+        {
+          "lang": "yue",
+          "text": "佢對打字，一啲都唔鍾意。",
+          "audio": "fsi30c-s-85b7c10565"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: About typing, he does not like it at all.",
+          "audio": "nar-en-3574f07365"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: About typhoons, he is not afraid at all.",
+          "audio": "nar-en-045d588a2a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: About his mother, he is not afraid at all.",
+          "audio": "nar-en-5f3e47972c"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: About this matter, he knows nothing at all.",
+          "audio": "nar-en-9f135f66ee"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: About his children’s tuition, he takes no responsibility at all.",
+          "audio": "nar-en-0c37bdcea6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: About his younger brother, he does not care at all.",
+          "audio": "nar-en-96cc03d1ac"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: About playing cards, he does not know how at all.",
+          "audio": "nar-en-a606fd1a5d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Drill 8. Correct an amount: not just that much, but more.",
+          "audio": "nar-en-d9ac241617"
+        },
+        {
+          "lang": "yue",
+          "text": "佢每個月要俾四十文水費。",
+          "audio": "nar-yue-a3f9647421"
+        },
+        {
+          "lang": "yue",
+          "text": "唔止，要俾五十文㗎。",
+          "audio": "nar-yue-be88c43ea8"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: not just forty dollars, but fifty.",
+          "audio": "nar-en-ba0283949f"
+        },
+        {
+          "lang": "yue",
+          "text": "佢每個月要俾四十文水費。",
+          "audio": "nar-yue-a3f9647421"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: not just eighty dollars, but one hundred.",
+          "audio": "nar-en-eefbcb3918"
+        },
+        {
+          "lang": "yue",
+          "text": "佢每個月要俾八十文學費。",
+          "audio": "nar-yue-148b979397"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Answer: not just five and a half, but seven and a half.",
+          "audio": "nar-en-ba3c62ba93"
+        },
+        {
+          "lang": "yue",
+          "text": "佢每日要俾五個半銀錢車費。",
+          "audio": "nar-yue-6fc5c2caac"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

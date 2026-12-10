@@ -1,0 +1,46 @@
+lesson-title: "Good for you"
+lesson-objective: "Use 對 + object + adjective to say what is good, bad or clear for someone, and answer with 唔止 to correct an amount."
+cards: reduce [
+  explain "Note 3: 對 + object comes before the adjective: 游水對你好有益㗎。 In English the preposition follows the adjective; in Cantonese it comes first."
+  narrate [ "en:Note 3. The phrase with the word for towards comes before the adjective." "yue:游水對你好有益㗎。" "yue:今日出街對你冇益㗎。" ]
+  recall "Say: Swimming is very good for you." "游水對你好有益㗎。" "Swimming is very good for you." "游水對你好有益㗎。"
+  narrate [ "en:Say: Swimming is very good for you." "en:Now answer. Take your time." ]
+  recall "Say: Going out today is not good for you." "今日出街對你冇益㗎。" "Going out today is not good for you." "今日出街對你冇益㗎。"
+  narrate [ "en:Say: Going out today is not good for you." "en:Now answer. Take your time." ]
+  recall "Say: You are not nice to him." "你對佢唔好㗎。" "You are not nice to him." "你對佢唔好㗎。"
+  narrate [ "en:Say: You are not nice to him." "en:Now answer. Take your time." ]
+  recall "Say: He is not clear about this matter." "佢對呢件事唔清楚噃。" "He is not clear about this matter." "佢對呢件事唔清楚噃。"
+  narrate [ "en:Say: He is not clear about this matter." "en:Now answer. Take your time." ]
+  recall "Say: Is he clear about this matter?" "佢對呢件事清唔清楚呀？" "Is he clear about this matter?" "佢對呢件事清唔清楚呀？"
+  narrate [ "en:Say: Is he clear about this matter?" "en:Now answer. Take your time." ]
+  recall "Say: Are you nice to him?" "你對佢好唔好呀？" "Are you nice to him?" "你對佢好唔好呀？"
+  narrate [ "en:Say: Are you nice to him?" "en:Now answer. Take your time." ]
+  recall "Say: Is he responsible for this matter?" "佢對呢件事負責唔負責呀？" "Is he responsible for this matter?" "佢對呢件事負責唔負責呀？"
+  narrate [ "en:Say: Is he responsible for this matter?" "en:Now answer. Take your time." ]
+  recall "Say: Is he interested in typing?" "佢對打字有冇興趣呀？" "Is he interested in typing?" "佢對打字有冇興趣呀？"
+  narrate [ "en:Say: Is he interested in typing?" "en:Now answer. Take your time." ]
+  explain "Drill 7: 對 + object + 一啲都唔 + verb means not at all. 佢對打字，一啲都唔鍾意。"
+  narrate [ "en:Drill 7. The phrase with the word for towards plus not at all means he does not like it in the least." "yue:佢對打字，一啲都唔鍾意。" ]
+  recall "Say: About typing, he does not like it at all." "佢對打字，一啲都唔鍾意。" "About typing, he does not like it at all." "佢對打字，一啲都唔鍾意。"
+  narrate [ "en:Say: About typing, he does not like it at all." "en:Now answer. Take your time." ]
+  recall "Say: About typhoons, he is not afraid at all." "佢對打風，一啲都唔怕。" "About typhoons, he is not afraid at all." "佢對打風，一啲都唔怕。"
+  narrate [ "en:Say: About typhoons, he is not afraid at all." "en:Now answer. Take your time." ]
+  recall "Say: About his mother, he is not afraid at all." "佢對阿媽，一啲都唔怕。" "About his mother, he is not afraid at all." "佢對阿媽，一啲都唔怕。"
+  narrate [ "en:Say: About his mother, he is not afraid at all." "en:Now answer. Take your time." ]
+  recall "Say: About this matter, he knows nothing at all." "佢對呢件事，一啲都唔知。" "About this matter, he knows nothing at all." "佢對呢件事，一啲都唔知。"
+  narrate [ "en:Say: About this matter, he knows nothing at all." "en:Now answer. Take your time." ]
+  recall "Say: About his children’s tuition, he takes no responsibility at all." "佢對仔女嘅學費，一啲都唔負責。" "About his children’s tuition, he takes no responsibility at all." "佢對仔女嘅學費，一啲都唔負責。"
+  narrate [ "en:Say: About his children’s tuition, he takes no responsibility at all." "en:Now answer. Take your time." ]
+  recall "Say: About his younger brother, he does not care at all." "佢對細佬哥，一啲都唔理。" "About his younger brother, he does not care at all." "佢對細佬哥，一啲都唔理。"
+  narrate [ "en:Say: About his younger brother, he does not care at all." "en:Now answer. Take your time." ]
+  recall "Say: About playing cards, he does not know how at all." "佢對打牌，一啲都唔識。" "About playing cards, he does not know how at all." "佢對打牌，一啲都唔識。"
+  narrate [ "en:Say: About playing cards, he does not know how at all." "en:Now answer. Take your time." ]
+  explain "Drill 8: correct an amount with 唔止, not just. 佢每個月要俾四十文水費。 唔止，要俾五十文㗎。"
+  narrate [ "en:Drill 8. Correct an amount: not just that much, but more." "yue:佢每個月要俾四十文水費。" "yue:唔止，要俾五十文㗎。" ]
+  recall "Answer: not just forty dollars, but fifty." "佢每個月要俾四十文水費。——唔止，要俾五十文㗎。" "His water bill is forty dollars a month. Not just that, it is fifty dollars." "佢每個月要俾四十文水費。——唔止，要俾五十文㗎。"
+  narrate [ "en:Answer: not just forty dollars, but fifty." "yue:佢每個月要俾四十文水費。" "en:Now answer. Take your time." ]
+  recall "Answer: not just eighty dollars, but one hundred." "佢每個月要俾八十文學費。——唔止，要俾一百文㗎。" "His tuition is eighty dollars a month. Not just that, it is one hundred dollars." "佢每個月要俾八十文學費。——唔止，要俾一百文㗎。"
+  narrate [ "en:Answer: not just eighty dollars, but one hundred." "yue:佢每個月要俾八十文學費。" "en:Now answer. Take your time." ]
+  recall "Answer: not just five and a half, but seven and a half." "佢每日要俾五個半銀錢車費。——唔止，要俾七個半銀錢㗎。" "His bus fare is five and a half dollars a day. Not just that, it is seven and a half dollars." "佢每日要俾五個半銀錢車費。——唔止，要俾七個半銀錢㗎。"
+  narrate [ "en:Answer: not just five and a half, but seven and a half." "yue:佢每日要俾五個半銀錢車費。" "en:Now answer. Take your time." ]
+]

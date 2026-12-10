@@ -1,4 +1,4 @@
-# Native-speaker review register — FSI Cantonese 25–28
+# Native-speaker review register — FSI Cantonese 25–30
 
 Date: 2026-12-10 · Task: GL-CANTONESE-FSI28-INTEGRITY-01
 
@@ -139,12 +139,36 @@ The listening dialogue in FSI 29 Session 7 is a teaching reconstruction from
 the printed vocabulary list, not a printed FSI script. It needs a native check
 for naturalness, and it should not be cited as source text.
 
+**10. FSI 30 — typhoon, degree and concession**
+
+| # | Target | Displayed Jyutping (live) | Lesson · slide | Audio | Why flagged |
+|---:|---|---|---|---|---|
+| 67 | 嘩，啲風越嚟越大添！ | waa1, di1 fung1 jyut6 lai4 jyut6 daai6 tim1 | FSI 30 · S01 · slide 2 | [fsi30c-s-957136efab](https://preview.canto.tungjung.nz/audio/fsi30c-s-957136efab.wav)<br>`audio/fsi30c-s-957136efab.wav` | 越嚟越 jyut6 lai4 jyut6; 添 tim1; exclamation 嘩 waa1. Check the vowel in 嚟 and the naturalness of 添. |
+| 68 | 已經掛咗三號風球㗎喇噃—— | ji5 ging1 gwaa3 zo2 saam1 hou6 fung1 kau4 gaa3 laa3 bo3 | FSI 30 · S01 · slide 4 | [fsi30c-s-7b9717a9f0](https://preview.canto.tungjung.nz/audio/fsi30c-s-7b9717a9f0.wav)<br>`audio/fsi30c-s-7b9717a9f0.wav` | 㗎喇噃 gaa3 laa3 bo3 good-natured protest; source-era 風球 for typhoon signal. |
+| 69 | 你越講廣東話越流利。 | nei5 jyut6 gong2 gwong2 dung1 waa2 jyut6 lau4 leoi6 | FSI 30 · S02 · slide 3 | [fsi30c-s-902a281516](https://preview.canto.tungjung.nz/audio/fsi30c-s-902a281516.wav)<br>`audio/fsi30c-s-902a281516.wav` | 越…越 pairing; 流利 lau4 leoi6. |
+| 70 | 但係我同張小姐約好兩點一刻至兩點半喺碼頭見面。 | daan6 hai6 ngo5 tung4 zoeng1 siu2 ze2 joek3 hou2 loeng5 dim2 jat1 hak1 zi3 loeng5 dim2 bun3 hai2 maa5 tau4 gin3 min6 | FSI 30 · S03 · slide 2 | [fsi30c-s-dbe60cb67a](https://preview.canto.tungjung.nz/audio/fsi30c-s-dbe60cb67a.wav)<br>`audio/fsi30c-s-dbe60cb67a.wav` | 約好 joek3 hou2; 一刻 jat1 hak1; 至 zi3 range. Check whether 兩點三 is more natural than 兩點一刻 in speech. |
+| 71 | 水費連埋電費冚唪唥要俾幾錢呀？ | seoi2 fai3 lin4 maai4 din6 fai3 ham6 baang6 laang6 jiu3 bei2 gei2 cin2 aa3 | FSI 30 · S05 · slide 12 | [fsi30c-s-563a13a83d](https://preview.canto.tungjung.nz/audio/fsi30c-s-563a13a83d.wav)<br>`audio/fsi30c-s-563a13a83d.wav` | 冚唪唥 ham6 baang6 laang6; the character panel shows 冚 kam2 from Unihan and 唥 laang6. Check the whole-word reading and whether to gloss it as 全部. |
+| 72 | 你等我啫，我都係趕唔切㗎噃。 | nei5 dang2 ngo5 ze1, ngo5 dou1 hai6 gon2 m4 cit3 gaa3 bo3 | FSI 30 · S06 · slide 10 | [fsi30c-s-1dbbc4509d](https://preview.canto.tungjung.nz/audio/fsi30c-s-1dbbc4509d.wav)<br>`audio/fsi30c-s-1dbbc4509d.wav` | 啫 ze1 concession; 趕唔切 gon2 m4 cit3; 㗎噃 protest. |
+| 73 | 雖然你話冇危險啫，但係我都係怕㗎。 | seoi1 jin4 nei5 waa6 mou5 ngai4 him2 ze1, daan6 hai6 ngo5 dou1 hai6 paa3 gaa3 | FSI 30 · S06 · slide 15 | [fsi30c-s-24d0c9af96](https://preview.canto.tungjung.nz/audio/fsi30c-s-24d0c9af96.wav)<br>`audio/fsi30c-s-24d0c9af96.wav` | 雖然…但係 with 啫 inside the first clause; double concession. Check naturalness. |
+| 74 | 我對打麻雀一竅不通。 | ngo5 deoi3 daa2 maa4 zoek3 jat1 kiu3 bat1 tung1 | FSI 30 · S07 · slide 21 | [fsi30c-s-a4bd5b2550](https://preview.canto.tungjung.nz/audio/fsi30c-s-a4bd5b2550.wav)<br>`audio/fsi30c-s-a4bd5b2550.wav` | 對 + object; idiom 一竅不通 jat1 kiu3 bat1 tung1; 麻雀 maa4 zoek3. Check idiom tone and whether it is too literary for speech. |
+| 75 | 十文至二十文都冇所謂。 | sap6 man1 zi3 ji6 sap6 man1 dou1 mou5 so2 wai6 | FSI 30 · S03 · slide 21 | [fsi30c-s-1213b425b6](https://preview.canto.tungjung.nz/audio/fsi30c-s-1213b425b6.wav)<br>`audio/fsi30c-s-1213b425b6.wav` | The sentence renders 冇所謂 mou5 so2 wai6, but the word entry is `mou5 so5 wai6`. Decide the syllable (so2 or so5) and align the word entry. |
+| 76 | 巴士慢過頭，不如坐的士啦。 | baa1 si2 maan6 gwo3 tau4, bat1 jyu4 co5 dik1 si2 laa1 | FSI 30 · S06 · slide 19 | [fsi30c-s-520e6e726d](https://preview.canto.tungjung.nz/audio/fsi30c-s-520e6e726d.wav)<br>`audio/fsi30c-s-520e6e726d.wav` | 慢過頭 (much too slow) versus 慢得滯; 的士 dik1 si2; 不如…啦. |
+| 77 | 而家咁夜喇，買唔切喇。 | ji4 gaa1 gam3 je6 laa3, maai5 m4 cit3 laa3 | FSI 30 · S06 · slide 25 | [fsi30c-s-1a1557f014](https://preview.canto.tungjung.nz/audio/fsi30c-s-1a1557f014.wav)<br>`audio/fsi30c-s-1a1557f014.wav` | V-唔切 negative potential; 而家 ji4 gaa1 versus 宜家. |
+| 78 | 佢老婆三十幾歲喇。 | keoi5 lou5 po4 saam1 sap6 gei2 seoi3 laa3 | FSI 30 · S03 · slide 23 | [fsi30c-s-0311ef8ccd](https://preview.canto.tungjung.nz/audio/fsi30c-s-0311ef8ccd.wav)<br>`audio/fsi30c-s-0311ef8ccd.wav` | 幾 as indefinite plural after ten; 歲 seoi3. |
+
+Historical and contemporary usage: 風球 (typhoon signal) is source-era; current
+Hong Kong speech also uses 風球, so this is a register question rather than a
+replacement. 銀錢 (money) and 寫字樓 (office) are source-era. The listening
+dialogue in FSI 30 Session 7 is a teaching reconstruction from the printed
+vocabulary list, not a printed FSI script.
+
 ## New TTS
 
 All clips generated for FSI 27 (`fsi27-complete-01`), FSI 28
-(`fsi28-complete-01`) and FSI 29 (`fsi29-complete-03`) remain unapproved. The
-manifest records `approved: false`; every audio link above should be checked
-for pronunciation, tone and naturalness before approval.
+(`fsi28-complete-01`), FSI 29 (`fsi29-complete-03`) and FSI 30
+(`fsi30-complete-01`) remain unapproved. The manifest records `approved:
+false`; every audio link above should be checked for pronunciation, tone and
+naturalness before approval.
 
 ## Items with no current playable card
 

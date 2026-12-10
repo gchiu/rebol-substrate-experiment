@@ -1,0 +1,348 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-30-day-01",
+  "bundleHash": "7c03c194",
+  "goals": {
+    "conversational": [
+      "Discuss an approaching typhoon.",
+      "Warn someone not to go out."
+    ],
+    "grammar": [
+      "Use 越嚟越 + adjective for getting more and more."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "FSI Lesson 30. A younger brother and his elder sister discuss an approaching typhoon.",
+          "audio": "nar-en-65c9c9c796"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Wow, the wind is getting stronger and stronger!",
+          "audio": "nar-en-fdafabfd05"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: How can I go out?",
+          "audio": "nar-en-d3801eb99d"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: They have already put up the Number 3 typhoon signal!",
+          "audio": "nar-en-b8d817b89a"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: You still plan to go out?",
+          "audio": "nar-en-a1174285ac"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: If it goes up above Number 5, then maybe there will be no buses and no ferries.",
+          "audio": "nar-en-73bcee1cc7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Note 1a. The pattern yut lai yut before an adjective means getting more and more so.",
+          "audio": "nar-en-e3b9ed1811"
+        },
+        {
+          "lang": "yue",
+          "text": "啲風越嚟越大添！",
+          "audio": "nar-yue-4f58ba5e08"
+        },
+        {
+          "lang": "yue",
+          "text": "佢越嚟越叻。",
+          "audio": "nar-yue-12c57d1e6f"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He is getting lazier and lazier.",
+          "audio": "nar-en-23aa97a153"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He is getting more and more hard-working.",
+          "audio": "nar-en-c88ca0fb13"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The weather is getting hotter and hotter.",
+          "audio": "nar-en-c173c681b6"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: The rent is getting more and more expensive.",
+          "audio": "nar-en-6d7c970287"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: His Cantonese is getting better and better.",
+          "audio": "nar-en-81b46563b2"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He is getting richer and richer.",
+          "audio": "nar-en-12fb0e7659"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: He is getting more and more afraid.",
+          "audio": "nar-en-5beb49374f"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Typhoon words: typhoon signal, hoist a signal, above, and change to a higher signal.",
+          "audio": "nar-en-d82ea75555"
+        },
+        {
+          "lang": "yue",
+          "text": "三號風球",
+          "audio": "fsi30c-s-a8809379f4"
+        },
+        {
+          "lang": "yue",
+          "text": "掛咗三號風球",
+          "audio": "nar-yue-9e0076c41a"
+        },
+        {
+          "lang": "yue",
+          "text": "五號以上",
+          "audio": "fsi30c-s-d7b9823de0"
+        },
+        {
+          "lang": "yue",
+          "text": "一轉五號",
+          "audio": "nar-yue-7681bc1666"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Number 3 typhoon signal.",
+          "audio": "nar-en-ce74620f13"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Above Number 5.",
+          "audio": "nar-en-6cdfcc9eb9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Build the sentence: If it goes above Number 5, there will be no buses and no ferries.",
+          "audio": "nar-en-f38b1b46ce"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response: will you go out on a typhoon day?",
+          "audio": "nar-en-0a8aaf1749"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: There is a typhoon coming.",
+          "audio": "nar-en-7ad48ca2ec"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    }
+  ]
+}
