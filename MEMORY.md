@@ -475,6 +475,22 @@ Production and the canonical runtime were not changed; Claude final acceptance
 pending. See `docs/design/GL-SRS9-PILOT-INTEGRATION-01.md`; the constrained D1
 correction is a separate task.
 
+**Cantonese pilot release conditions (2026-12-10).** Accounts staging now
+runs build `20261210-srs9-pilot-02` on the accepted runtime rebuilt at `-O2`
+(`196288e4…`), under persistent enabled user units
+`glon-accounts-staging.service` and `glon-accounts-caddy.service` (linger on,
+NRestarts 0 after a controlled restart). Unit 1 is the default; Unit 2 is
+selectable; review badges mark foundation (`NEEDS REVIEW`), FSI 16/25–30
+(`TEACHER REVIEW`) and narration pilot (`DRAFT`). Five pilot accounts
+`pilot01`–`pilot05` are prepared with zero lesson rows and quarantined until
+operator authorisation; credentials are in a mode-0600 file outside Git.
+Pre-enrolment backup `pre-enrolment-final-20261210T184352Z.db` is verified.
+Condition 1 (public 443 HTTPS for `classroom.canto.tungjung.nz`) is prepared
+but blocked on an operator DNS A/AAAA record and a root edge Caddy site block;
+the staging endpoint at `:9456` uses a local-CA certificate. R1 legacy id-less
+duplication and N1 pre-Caddy request loss are recorded separately and not
+fixed. Production, preview, canonical runtime and both suites unchanged.
+
 ## 6. Lessons learned
 
 - The frozen substrate keeps proving sufficient: every milestone (debugger,
