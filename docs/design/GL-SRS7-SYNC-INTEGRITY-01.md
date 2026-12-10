@@ -5,7 +5,7 @@ Task: GL-SRS7-SYNC-INTEGRITY-01
 Build: `20261210-srs7`
 Implementation commits: `e8d509e` (sync base), `86e31d3` (completion race
 test), `ff7be5f` (account isolation + monotonic lesson UPSERT), `c27c8af`
-(Caddy header filter). Final docs: `f91b712`. Deployment metadata: `1c29344`.
+(Caddy header filter). Final docs: `80915f2`. Deployment metadata: `1c29344`.
 Candidate: accounts staging only, `https://160.30.240.168:9456`
 Production readiness: **not declared**. Claude's independent acceptance test
 must rerun against this candidate.
