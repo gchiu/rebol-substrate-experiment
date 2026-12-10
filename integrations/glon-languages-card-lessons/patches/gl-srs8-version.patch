@@ -110,11 +110,11 @@
 +++ b/web/deploy-meta.json
 @@ -1,6 +1,6 @@
  {
--  "status": "synced",
+   "status": "synced",
 -  "syncedAt": "2026-12-10T00:13:28Z",
-+  "status": "candidate",
-+  "syncedAt": "2026-12-10T02:56:08Z",
-   "sourceCommit": "ff7be5f",
+-  "sourceCommit": "ff7be5f",
 -  "courseReleaseId": "20261210-srs7"
++  "syncedAt": "2026-12-10T03:06:59Z",
++  "sourceCommit": "863c7da",
 +  "courseReleaseId": "20261210-srs8"
  }
