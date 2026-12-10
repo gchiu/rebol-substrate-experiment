@@ -210,9 +210,9 @@ confirms the fix belongs in the application error paths.
 
 - 1 KB percent-encoded login: **0.407–0.456 s** on the deployed -O2 candidate
   (the SRS6 -O0 measurement was about 1.0 s; the 8 KB case fell from 6.1 s).
-- Concurrent session probe during a 1 KB login: median **0.39 s**, maximum
-  **0.411 s**. The worst malformed request is about 0.44 s, below the 1 s target
-  on this host.
+- Concurrent session probe during a 1 KB login (staging): median **0.386 s**,
+  maximum **0.389 s**. The worst malformed request is about 0.44 s, below the
+  1 s target on this host.
 - 1,000 error-path requests: 47.2 s wall on staging (~21 req/s with scrypt-free
   paths); login remains available.
 - Staging service memory after the tests: cgroup `MemoryCurrent` 37,969,920
