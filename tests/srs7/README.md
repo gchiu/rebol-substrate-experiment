@@ -19,6 +19,7 @@ disposable account from environment variables.
 | `lesson_conflict.js` | Two devices write the same lesson row: one completes at slide 20, the other is at slide 5. The accepted row has `completed=1`, `last_slide=20`. |
 | `restart_recovery.js` | A failed save stays in `localStorage`, the page closes, the server restarts, and reopening the page uploads the event exactly once. |
 | `server_regression.py` | 1,000 error-path requests (500 duplicate-username 409s and 500 oversized-username 401s) followed by a normal login and save; auth bodies over 1,024 bytes and saves over 8,192 bytes are refused; a 1 KB malformed login is timed. |
+| `account_switch.js` | Pending rows and the local profile are keyed per student. A's unsynced event is not uploaded to B and is restored when A logs back in. |
 | `concurrency.py` | Worst-case 1 KB login request processing time and the latency seen by a concurrent legitimate session probe. |
 
 ## Running
@@ -70,14 +71,15 @@ It spawns, stops and restarts the runtime itself.
 | Duplicate review ids | 0 |
 | Retained SRS6 JSDOM tests | `LEARNER_TESTS_PASS`, `CLOUD_RESTORE_TESTS_PASS` |
 | Lesson completion during its own upload | `completed=1`, `last_slide=20` |
-| Lesson completion conflict | `completed=1`, `last_slide=20` |
+| Lesson completion conflict | `completed=1`, `last_slide=20` (server UPSERT is monotonic) |
+| Account switch A → B → A | B saw 0 A events; A's pending 2 restored and uploaded 1 event, 1 unique |
 | Page close + server restart | pending 2 → 0; 1 event, 1 unique |
-| 1,000 error requests | 500 × 409, 500 × 401; seconds 47.2; login after 200 |
+| 1,000 error requests | 500 × 409, 500 × 401; seconds 48.0; login after 200 |
 | 2 KB auth body | 413 application JSON |
 | 20 KB auth body | 413 edge/runtime |
 | 9 KB save | 413 application JSON |
 | 900-byte username | 401, no SQL |
-| 1 KB malformed login | 0.397–0.409 s |
+| 1 KB malformed login | 0.407–0.456 s |
 | Concurrent session probe during 1 KB request | p50 0.39 s, max 0.411 s |
 | Old SRS6 app, 40 duplicate creates | 32 × 409 then 500 × 8; login 500 — reproduced, no restart |
 

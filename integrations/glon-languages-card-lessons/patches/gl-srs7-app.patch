@@ -8,7 +8,21 @@
  
  ;; Small JSON helpers.  Glon source strings have no escape sequences, so the
  ;; characters JSON needs are built as byte strings.
-@@ -422,9 +423,9 @@
+@@ -277,9 +278,11 @@
+         func [e] [ app/error-json request 500 "state validation prepare failed" ]
+ ]
+ 
++app/save-sql-1: s/+ "INSERT INTO student_lessons(student_id,course_id,lesson_id,started,completed,last_slide,version,state_json,updated_at) VALUES (?,?,?,?,?,?,1,?,strftime('%s','now')) ON CONFLICT(student_id,course_id,lesson_id) DO UPDATE SET " "started=CASE WHEN student_lessons.started=1 OR excluded.started=1 THEN 1 ELSE 0 END,completed=CASE WHEN student_lessons.completed=1 OR excluded.completed=1 THEN 1 ELSE 0 END,"
++app/save-sql: s/+ app/save-sql-1 "last_slide=MAX(student_lessons.last_slide,excluded.last_slide),version=student_lessons.version+1,state_json=excluded.state_json,updated_at=strftime('%s','now') WHERE student_lessons.version=? RETURNING version"
++
+ app/save-store: func [request row course lesson started completed slide state base] [
+-    sqlite/prepare app/db
+-        "INSERT INTO student_lessons(student_id,course_id,lesson_id,started,completed,last_slide,version,state_json,updated_at) VALUES (?,?,?,?,?,?,1,?,strftime('%s','now')) ON CONFLICT(student_id,course_id,lesson_id) DO UPDATE SET started=excluded.started,completed=excluded.completed,last_slide=excluded.last_slide,version=student_lessons.version+1,state_json=excluded.state_json,updated_at=strftime('%s','now') WHERE student_lessons.version=? RETURNING version"
++    sqlite/prepare app/db app/save-sql
+         func [st] [
+             sqlite/bind-int st 1 app/student-id row
+                 func [b1] [
+@@ -422,9 +425,9 @@
                                              func [f] [ success row ]
                                              func [e] [ failure e ]
                                      ]
@@ -20,7 +34,7 @@
                      ]
                      func [e] [ failure e ]
              ]
-@@ -454,9 +455,9 @@
+@@ -454,9 +457,9 @@
                                  ]
                                  func [e] [ failure e ]
                          ]
@@ -32,7 +46,7 @@
          ]
          func [e] [ failure e ]
  ]
-@@ -477,17 +478,17 @@
+@@ -477,17 +480,17 @@
                                                  func [b2] [
                                                      sqlite/step st2
                                                          func [x2] [ sqlite/finalize st2 func [f2] [ none ] func [e2] [ none ] ]
@@ -54,7 +68,7 @@
          ]
          func [e] [ none ]
  ]
-@@ -530,9 +531,9 @@
+@@ -530,9 +533,9 @@
                                  ]
                                  func [e] [ app/error-json request 500 "login finalize failed" ]
                          ]
@@ -66,7 +80,7 @@
          ]
          func [e] [ app/error-json request 500 "login prepare failed" ]
  ]
-@@ -587,13 +588,13 @@
+@@ -587,13 +590,13 @@
                                                                          ]
                                                                          func [e] [ app/error-json request 500 "session finalize failed" ]
                                                                  ]
@@ -84,7 +98,7 @@
                                  ]
                                  func [e] [ app/error-json request 500 "session prepare failed" ]
                          ]
-@@ -606,6 +607,14 @@
+@@ -606,6 +609,14 @@
  
  app/login: func [request] [
      body: http/body request
@@ -99,7 +113,7 @@
      checked: judge [ wp/form-check-loop body 0 ]
      either sin? checked [
          app/error-json request 400 "malformed form encoding"
-@@ -613,9 +622,13 @@
+@@ -613,9 +624,13 @@
          username: wp/form-scan body "username" 0
          password: wp/form-scan body "password" 0
          either either username [ password ] [ 0 ] [
@@ -116,7 +130,7 @@
          ] [
              app/error-json request 400 "username and password required"
          ]
-@@ -656,9 +669,9 @@
+@@ -656,9 +671,9 @@
                                                  ]
                                                  func [e] [ app/error-json request 500 "logout finalize failed" ]
                                          ]
@@ -128,7 +142,7 @@
                          ]
                          func [e] [ app/error-json request 500 "logout prepare failed" ]
                  ] [
-@@ -787,13 +800,13 @@
+@@ -787,13 +802,13 @@
                                                      func [e] [ app/error-json request 500 "sync finalize failed" ]
                                              ]
                                          ]
@@ -146,7 +160,7 @@
          ]
          func [e] [ app/error-json request 500 "sync prepare failed" ]
  ]
-@@ -812,7 +825,7 @@
+@@ -812,7 +827,7 @@
                      func [e] [ app/error-json app/sync-request 500 "sync finalize failed" ]
              ]
          ]
@@ -155,7 +169,7 @@
  ]
  
  ;; The first step/finalize must use the request that owns this sync.  Set it
-@@ -942,15 +955,15 @@
+@@ -942,15 +957,15 @@
                                                                          ]
                                                                          func [e] [ app/error-json request 500 "create finalize failed" ]
                                                                  ]
@@ -176,7 +190,7 @@
                          ]
                          func [e] [ app/error-json request 500 "create prepare failed" ]
                  ]
-@@ -966,6 +979,14 @@
+@@ -966,6 +981,14 @@
  
  app/teacher-hash: func [request] [
      body: http/body request
@@ -191,7 +205,7 @@
      password: wp/form-scan body "password" 0
      either password [
          either either < s/length password 8 [ 1 ] [ > s/length password 128 ] [
-@@ -1012,6 +1033,14 @@
+@@ -1012,6 +1035,14 @@
  ]
  app/teacher-create2: func [request] [
      body: http/body request
@@ -206,7 +220,7 @@
      username: app/q request "username"
      display: app/q request "display_name"
      salt: wp/form-scan body "salt" 0
-@@ -1046,15 +1075,15 @@
+@@ -1046,15 +1077,15 @@
                                                                      ]
                                                                      func [e] [ app/error-json request 500 "create finalize failed" ]
                                                              ]
@@ -227,7 +241,7 @@
                      ]
                      func [e] [ app/error-json request 500 "create prepare failed" ]
              ] [ app/error-json request 400 "invalid username, display_name, salt or hash" ]
-@@ -1104,7 +1133,7 @@
+@@ -1104,7 +1135,7 @@
                      func [e] [ app/error-json app/teacher-list-request 500 "student list finalize failed" ]
              ]
          ]
@@ -236,7 +250,7 @@
  ]
  app/teacher-list: func [request] [
      app/teacher-list-body: ""
-@@ -1167,7 +1196,7 @@
+@@ -1167,7 +1198,7 @@
                      func [e] [ app/error-json app/teacher-progress-request 500 "progress finalize failed" ]
              ]
          ]
@@ -245,7 +259,7 @@
  ]
  
  app/teacher-progress: func [request] [
-@@ -1181,7 +1210,7 @@
+@@ -1181,7 +1212,7 @@
          func [st] [
              sqlite/bind-text st 1 course
                  func [b] [ app/teacher-progress-loop st ]
