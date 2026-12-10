@@ -3,6 +3,8 @@
 Date: 2026-12-10
 Build: `20261210-srs8-02`
 Implementation commit: `863c7da`
+Asset build commit: `bd06a29`
+Docs commit: `767f25f`
 Candidate: accounts staging 9456 only
 Production readiness: **not declared**. Claude must rerun the independent suite.
 
@@ -260,8 +262,8 @@ history-proportional case and is documented below.
 
 Existing data: the pre-SRS8 backup has 77 students / 3,444 lesson rows; the
 live database after tests has 83 students / 3,489 rows, **0 removed**. The five
-changed pre-existing rows belong only to disposable `s7stage`. The 27 real
-students from the earlier baseline are unchanged.
+changed pre-existing rows belong only to disposable `s7stage`; no non-test
+account row changed.
 
 ## 8. Identities and deployment
 
