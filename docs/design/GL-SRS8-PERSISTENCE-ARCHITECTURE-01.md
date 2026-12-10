@@ -2,7 +2,7 @@
 
 Date: 2026-12-10
 Build: `20261210-srs8-03`
-Implementation commit: `863c7da`
+Implementation commits: `863c7da`, `33a9f63`
 Asset build commit: `bd06a29`
 Docs commit: `767f25f`
 Candidate: accounts staging 9456 only
@@ -134,7 +134,9 @@ The SRS8 decision is therefore to make that log **append-only, bounded and
 incremental** rather than to introduce a new schema:
 
 - Each history chunk is limited to 40 events **and 7,000 UTF-8 bytes** of
-  serialized event JSON. A long item key can no longer create an 8 KB+ row.
+  serialized event JSON. Chunk ids also include a stable per-browser device id,
+  so different devices append separate rows and one row cannot grow without
+  bound. A long item key can no longer create an 8 KB+ row.
 - Server history writes union old and new events; a stale client cannot delete
   an accepted event.
 - The client uploads only changed rows (per-row generations), so a new grade
@@ -150,7 +152,7 @@ Test evidence: a 102-event item with a 70+ byte key produced 9 rows, largest
 ### Restore behaviour
 
 `/api/sync` now accepts `history=0` and returns up to 200 rows per page, with a
-256 KiB response cap. On a fresh device `cloud.js` asks for `history=0` and
+60 KiB response cap (the runtime response buffer is 64 KiB). On a fresh device `cloud.js` asks for `history=0` and
 therefore fetches only materialised item rows and lesson progress. A device
 that already has local history asks for history so that merges remain complete.
 

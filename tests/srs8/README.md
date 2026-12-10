@@ -41,7 +41,7 @@ Playwright is at `/var/tmp/pw` in this environment.
 
 | Test | Result |
 |---|---|
-| 72+ byte item key, 102 events | 9 rows, largest 6,894 bytes, 0 × 413, pending 0 |
+| 72+ byte item key, 102 events | 9 rows, largest 6,894 bytes, 0 × 413, pending 0; chunk ids are per-device so rows stay bounded |
 | Stale history save after e1+e2 | server keeps both `e1,e2` once each |
 | Stale base item save | server keeps both item A and item B |
 | Invalid/oversized row | quarantined in `glon-cloud-quarantine-v1`, later rows continue |
