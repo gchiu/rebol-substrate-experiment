@@ -70,6 +70,38 @@ async function waitSynced(page, timeout = 30000) {
   await page.evaluate(() => window.__flushP);
   const after = await waitSynced(page);
   results.race = { before, during, after };
+  // A lesson completion that arrives while its row is being uploaded must not
+  // be deleted with the acknowledged key.
+  await page.evaluate(() => {
+    const L = window.Learner, ps = L.loadProfiles();
+    const id = localStorage.getItem('glon-cloud-profile-v1');
+    const p = ps.find((x) => x.id === id) || ps[0];
+    const c = p.courses.find((x) => x.courseId === 'cantonese-foundations') || (p.courses.push({ courseId: 'cantonese-foundations', enrolled: true, lessonProgress: {} }), p.courses[p.courses.length - 1]);
+    c.lessonProgress['fsi-01-day-05'] = { started: true, completed: false, lastSlide: 1, best: null, reviewEnrolled: false };
+    L.saveProfiles(ps);
+  });
+  await page.evaluate(() => { window.__lessonFlush = window.Cloud.flush(); });
+  await page.waitForTimeout(350);
+  await page.evaluate(() => {
+    const L = window.Learner, ps = L.loadProfiles();
+    const id = localStorage.getItem('glon-cloud-profile-v1');
+    const p = ps.find((x) => x.id === id) || ps[0];
+    const c = p.courses.find((x) => x.courseId === 'cantonese-foundations');
+    c.lessonProgress['fsi-01-day-05'] = { started: true, completed: true, lastSlide: 20, best: '2026-12-09T13:00:00Z', reviewEnrolled: true };
+    L.saveProfiles(ps);
+  });
+  await page.evaluate(() => window.__lessonFlush);
+  await waitSynced(page);
+  results.lessonRace = await page.evaluate(async () => {
+    let after = '', rows = [];
+    for (;;) {
+      const r = await fetch('/api/sync?course=cantonese-foundations&after=' + encodeURIComponent(after));
+      const d = await r.json(); rows.push(...(d.rows || []));
+      if (d.done || !d.next) break; after = d.next;
+    }
+    const x = rows.find((r) => r.lesson === 'fsi-01-day-05');
+    return x && { completed: x.completed, slide: x.last_slide };
+  });
   // Reload recovery: pending survives browser closure.
   await page.route('**/api/lesson?**', async (route) => {
     if (route.request().method() === 'PUT') { await route.abort(); return; }
