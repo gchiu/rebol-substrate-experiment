@@ -2,7 +2,7 @@
 
 Date: 2026-12-10
 Build: `20261210-srs8-05`
-Implementation commits: `863c7da`, `33a9f63`
+Implementation commits: `863c7da`, `33a9f63`, `728b32f`, `0e189d2`, `1893eb5`
 Asset build commit: `bd06a29`
 Docs commit: `767f25f`
 Candidate: accounts staging 9456 only
@@ -134,9 +134,10 @@ The SRS8 decision is therefore to make that log **append-only, bounded and
 incremental** rather than to introduce a new schema:
 
 - Each history chunk is limited to 40 events **and 7,000 UTF-8 bytes** of
-  serialized event JSON. Chunk ids also include a stable per-browser device id,
-  so different devices append separate rows and one row cannot grow without
-  bound. A long item key can no longer create an 8 KB+ row.
+  serialized event JSON. Chunk ids also include a stable per-browser device id, and each chunk
+  contains only events originating from that profile, so different devices
+  append separate rows without duplicating other devices' events and one row
+  cannot grow without bound. A long item key can no longer create an 8 KB+ row.
 - Server history writes union old and new events; a stale client cannot delete
   an accepted event.
 - The client uploads only changed rows (per-row generations), so a new grade
