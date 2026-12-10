@@ -47,15 +47,19 @@
      const prefix = coursePrefix();
      for (const [key, modalities] of Object.entries(profile.items || {})) {
        if (!key.startsWith(prefix)) continue;
-@@ -241,12 +253,21 @@
+@@ -240,13 +252,24 @@
+         clean[modality] = copy;
        }
        rows[id] = { items: { [key]: clean }, history: [] };
-       const hist = (profile.history || []).filter((h) => h && h.itemKey === key);
+-      const hist = (profile.history || []).filter((h) => h && h.itemKey === key);
 -      for (let i = 0; i < hist.length; i += SRS_HISTORY_CHUNK) {
 -        rows["__srs_h_" + hash + "_" + (i / SRS_HISTORY_CHUNK)] = {
 -          items: {},
 -          history: hist.slice(i, i + SRS_HISTORY_CHUNK),
 -        };
++      const ownPrefix = "ev-" + String(profile.id) + "-";
++      const hist = (profile.history || []).filter((h) => h && h.itemKey === key &&
++        (!h.id || !/^ev-learner-/.test(h.id) || String(h.id).startsWith(ownPrefix)));
 +      // Bound each chunk by serialized bytes as well as event count.  A long
 +      // item key can make 40 events exceed the 8,192-byte state limit and block
 +      // every later save behind that row.
@@ -74,7 +78,7 @@
      }
      return rows;
    }
-@@ -326,7 +347,7 @@
+@@ -326,7 +349,7 @@
      return false;
    }
  
@@ -83,7 +87,7 @@
      const c = courseOf(profile, row.course || courseId(), true);
      if (row.lesson === COURSE_ROW) {
        const prefix = coursePrefix();
-@@ -350,7 +371,11 @@
+@@ -350,7 +373,11 @@
          for (const state of Object.values(profile.items[key] || {})) L.ensureItemHistory(state);
        }
        if (row.state && Array.isArray(row.state.history)) {
@@ -96,7 +100,7 @@
        }
        return false;
      }
-@@ -385,20 +410,27 @@
+@@ -385,20 +412,27 @@
          for (const modalityState of Object.values(state || {})) L.ensureItemHistory(modalityState);
        }
        if (Array.isArray(row.state.history)) {
@@ -128,7 +132,7 @@
        const d = await api(q);
        rows.push(...(d.rows || []));
        if (d.done || !d.next) break;
-@@ -433,6 +465,8 @@
+@@ -433,6 +467,8 @@
      return d.version;
    }
  
@@ -137,7 +141,7 @@
    function persistPending() {
      try { localStorage.setItem(pendingKey(), JSON.stringify([...pending])); } catch (_) {}
    }
-@@ -473,7 +507,11 @@
+@@ -473,7 +509,11 @@
      if (!session) return null;
      linkedProfile();
      const course = courseId();
@@ -150,7 +154,7 @@
      const profiles = L.loadProfiles();
      const profile = profileFrom(profiles);
      if (!profile) throw new Error("could not create a local profile");
-@@ -481,14 +519,34 @@
+@@ -481,14 +521,34 @@
      const versions = loadJSON(versionsKey(), {});
      const seen = new Set();
      const localAdvanced = new Set();
@@ -187,7 +191,7 @@
      L.ensureItemHistories(profile);
      const uploads = [];
      if (uploadLocal) {
-@@ -510,8 +568,11 @@
+@@ -510,8 +570,11 @@
      suppress = true;
      try { L.saveProfiles(profiles); } finally { suppress = false; }
      previous = snapshot(profiles, profile);
@@ -199,7 +203,7 @@
      return { profiles, profile, uploads };
    }
  
-@@ -562,6 +623,17 @@
+@@ -562,6 +625,17 @@
            }
          } catch (e) {
            debug.lastError = String(e.message || e);
@@ -217,7 +221,7 @@
            setStatus("Cloud save pending — " + pending.size + " change" + (pending.size === 1 ? "" : "s") + " will retry.");
            break;
          }
-@@ -619,7 +691,7 @@
+@@ -619,7 +693,7 @@
  
    async function flush() {
      if (!session) return;
@@ -226,7 +230,7 @@
      if (flushing) { flushAgain = true; return; }
      flushing = true;
      flushAgain = false;
-@@ -650,6 +722,15 @@
+@@ -650,6 +724,15 @@
          } catch (e) {
            failed = true;
            debug.lastError = String(e.message || e);
@@ -242,7 +246,7 @@
            if (e.status === 409) {
              setStatus("Sync conflict — changes kept; retrying.");
            } else {
-@@ -658,9 +739,11 @@
+@@ -658,9 +741,11 @@
            break;
          }
        }
@@ -255,7 +259,7 @@
        } else {
          setStatus(`Cloud save pending — ${pending.size} change${pending.size === 1 ? "" : "s"} will retry.`);
        }
-@@ -684,7 +767,7 @@
+@@ -684,7 +769,7 @@
      setStatus("Syncing…");
      await pullMerge(true);
      await flush();
@@ -264,7 +268,7 @@
    }
  
    async function start() {
-@@ -697,7 +780,7 @@
+@@ -697,7 +782,7 @@
          return;
        }
        await pullMerge(true);
@@ -273,7 +277,7 @@
        if (pending.size) { retryMs = 1000; setTimeout(flush, 200); }
        renderUI();
      } catch (e) {
-@@ -716,6 +799,7 @@
+@@ -716,6 +801,7 @@
    window.Cloud = {
      start, pullMerge, flush, syncNow, login: null, logout,
      pendingCount: () => pending.size,

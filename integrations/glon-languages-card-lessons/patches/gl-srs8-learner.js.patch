@@ -8,7 +8,22 @@
  const ACTIVE_KEY = "glon-l3-active-v1";
  const DAY_MS = 86400000;
  
-@@ -75,6 +76,12 @@
+@@ -17,10 +18,11 @@
+ // idempotent while two legitimate reviews with the same rating and day remain
+ // distinct.
+ let eventSeq = 0;
+-function newEventId() {
+-  if (typeof crypto !== "undefined" && crypto.randomUUID) return "ev-" + crypto.randomUUID();
++function newEventId(prefix) {
++  const p = prefix ? String(prefix).replace(/[^a-zA-Z0-9-]/g, "") + "-" : "";
++  if (typeof crypto !== "undefined" && crypto.randomUUID) return "ev-" + p + crypto.randomUUID();
+   eventSeq += 1;
+-  return "ev-" + Date.now().toString(36) + "-" + eventSeq.toString(36) + "-" +
++  return "ev-" + p + Date.now().toString(36) + "-" + eventSeq.toString(36) + "-" +
+     Math.random().toString(36).slice(2, 10);
+ }
+ 
+@@ -75,6 +77,12 @@
    return state;
  }
  
@@ -21,7 +36,7 @@
  function ensureItemHistories(profile) {
    for (const modalities of Object.values((profile && profile.items) || {})) {
      for (const state of Object.values(modalities || {})) ensureItemHistory(state);
-@@ -137,8 +144,9 @@
+@@ -137,8 +145,9 @@
  // (day, event id, canonical JSON), then replayed through the same pure
  // scheduler used for live grading.  Two devices that hold the same event union
  // therefore derive byte-identical interval/ease/reps/due/lapses values.
@@ -32,7 +47,7 @@
    const groups = new Map();
    for (const h of (profile.history || [])) {
      if (!h || typeof h.itemKey !== "string" || !h.itemKey) continue;
-@@ -147,6 +155,7 @@
+@@ -147,6 +156,7 @@
      const ts = Number(h.ts);
      if (!isFinite(rating) || !isFinite(ts)) continue;
      const k = h.itemKey + "\u0000" + h.modality;
@@ -40,7 +55,7 @@
      if (!groups.has(k)) groups.set(k, []);
      groups.get(k).push(h);
    }
-@@ -181,7 +190,7 @@
+@@ -181,7 +191,7 @@
    const id = "learner-" + Math.random().toString(36).slice(2, 9);
    return {
      id, name: name || "Learner", created: nowDay(),
@@ -49,7 +64,7 @@
      courses: [],           // [{courseId, enrolled, lessonProgress:{lessonId:{completed, best}}}]
      items: {},             // itemKey -> {reading, listening, recall, character} each an itemState
      history: []            // [{ts, itemKey, modality, rating, interval, due}]
-@@ -225,6 +234,8 @@
+@@ -225,11 +235,14 @@
  // Apply a review rating via the injected scheduler function.
  function review(profile, key, modality, rating, now, scheduleFn) {
    const st = itemState(profile, key, modality, now);
@@ -58,7 +73,15 @@
    const [interval, ease100, reps, due] = scheduleFn([st.interval, st.ease100, st.reps, st.due], rating, now);
    st.interval = interval; st.ease100 = ease100; st.reps = reps; st.due = due;
    if (rating === 0) st.lapses++;
-@@ -245,10 +256,10 @@
+-  st.history.push({ id: newEventId(), ts: now, rating });
+-  profile.history.push({ id: newEventId(), ts: now, itemKey: key, modality, rating, interval, due });
++  const eventId = newEventId(profile.id);
++  st.history.push({ id: eventId, ts: now, rating });
++  profile.history.push({ id: eventId, ts: now, itemKey: key, modality, rating, interval, due });
+   return st;
+ }
+ 
+@@ -245,10 +258,10 @@
  }
  
  const Learner = {
