@@ -467,7 +467,7 @@ runtime; independent acceptance pending. See
 history bound 14,336 B; 2,091-event sustained account segmented into 62 rows
 (max 10,404 B), Synced with 0 quarantine and 100/100 successful syncs.
 Oversized disposable histories were repaired after backup: s8pgrow 400/400
-events in 190 rows, s8state 1,218 events/70 item rows preserved, s7stage 55
+events in 190 rows, s8state 1,212 unique event ids/70 item rows preserved, s7stage 55
 events in 46 rows. Genuine `carduser` data unchanged. Teacher hash/create/login
 and `/classroom/` verified; `https://canto.tungjung.nz:9456` presents a
 hostname-matching Caddy local-CA certificate. Final service `NRestarts=0`.

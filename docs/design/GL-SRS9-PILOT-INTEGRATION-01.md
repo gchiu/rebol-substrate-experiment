@@ -124,10 +124,10 @@ Repair results for the disposable test histories:
 | Account | Before | After |
 |---|---|---|
 | `s8pgrow` | 1 row, 63,624 B, 400 events | 190 rows, 400 events, max 1,137 B |
-| `s8state` | 4 oversized rows, 34,374 B max | 421 history rows, 1,218 events, max 6,894 B |
-| `s7stage` | 1 row, 9,273 B, 55 events | 46 rows, 55 events, max 6,799 B |
+| `s8state` | 132 rows, 1,265 events (1,212 unique), 34,374 B max | 421 rows, 1,218 events (1,212 unique), max 6,894 B; duplicate copies collapsed |
+| `s7stage` | 22 rows, 333 events (103 unique), 9,273 B max | 67 rows, 333 events (103 unique), max 6,799 B |
 
-`s8state` kept all 70 materialised item rows unchanged (20,540 bytes). No
+`s8state` kept all 70 materialised item rows unchanged (20,540 bytes) and all 1,212 unique event ids; only duplicate copies were collapsed. No
 history row anywhere in the live database now exceeds 14,336 bytes; the current
 maximum is 10,404 bytes. `s8pgrow` remains quarantined; its history is preserved
 in bounded rows, not deleted.
