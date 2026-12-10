@@ -74,7 +74,7 @@ history-length term from first restore.
 | Test | Result |
 |---|---|
 | Longest valid login (64-byte username, 128-byte password, all %XX) | 595 bytes; accepted (200) |
-| 256-byte cap | rejected: 595 > 256 |
+| 256-byte cap | rejected: 595 > 256; candidate uses 640 bytes |
 | Per-IP failed login, local | 30 × 401 then 429; another IP 200 |
-| 1 KB malformed login, staging | 0.40–0.45 s |
+| 1 KB malformed login, staging | 413 before decoding; attack p50 ~0.15 s |
 | 1,000 error requests | 500 × 409 + 500 × 401; login after 200 |

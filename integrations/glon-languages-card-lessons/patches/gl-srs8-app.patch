@@ -1,9 +1,12 @@
 --- a/app9457.glon
 +++ b/app9457.glon
-@@ -22,6 +22,14 @@
+@@ -20,7 +20,15 @@
+ app/cookie-name: "glsa_session"
+ app/session-ttl: 3600
  app/state-max: 8192
- app/auth-body-max: 1024
- 
+-app/auth-body-max: 1024
++app/auth-body-max: 640
++
 +app/prefix?: func [s p] [
 +    either < s/length s s/length p [ 0 ] [
 +        str-eq s/span s 0 s/length p p
@@ -11,10 +14,9 @@
 +]
 +app/srs-history?: func [s] [ app/prefix? s "__srs_h_" ]
 +app/srs-base?: func [s] [ app/prefix? s "__srs_" ]
-+
+ 
  ;; Small JSON helpers.  Glon source strings have no escape sequences, so the
  ;; characters JSON needs are built as byte strings.
- app/jq: mk-string reduce [ 34 ]
 @@ -278,11 +286,28 @@
          func [e] [ app/error-json request 500 "state validation prepare failed" ]
  ]
@@ -116,15 +118,7 @@
                          ]
                      ]
                      func [e] [ app/error-json request 500 "password compare failed" ]
-@@ -529,6 +607,7 @@
-                                         app/login-user-row request username password row
-                                     ] [
-                                         app/error-json request 401 "invalid username or password"
-+                                        app/ip-rate-fail request
-                                     ]
-                                 ]
-                                 func [e] [ app/error-json request 500 "login finalize failed" ]
-@@ -627,9 +706,13 @@
+@@ -627,9 +705,13 @@
              either either < s/length username 3 [ 1 ] [ > s/length username 64 ] [
                  app/error-json request 401 "invalid username or password"
              ] [
@@ -141,7 +135,7 @@
              ]
          ] [
              app/error-json request 400 "username and password required"
-@@ -690,6 +773,7 @@
+@@ -690,6 +772,7 @@
  
  app/sync-body: ""
  app/sync-count: 0
@@ -149,7 +143,7 @@
  app/sync-last: ""
  app/sync-full: 0
  
-@@ -730,21 +814,28 @@
+@@ -730,21 +813,28 @@
  app/sync-row: func [row] [
      either = app/sync-full 1 [ none ] [
          piece: app/sync-row-json row
@@ -185,12 +179,16 @@
      ]
      body: "{"
      body: s/+ body app/jstr "rows"
-@@ -766,24 +857,29 @@
+@@ -766,24 +856,37 @@
      after: app/q request "after"
      either after [ none ] [ after: "" ]
      course: app/q request "course"
 +    history: app/q request "history"
-+    include: either history [ either str-eq history "0" [ 0 ] [ 1 ] ] [ 1 ]
++    include: either history [
++        either str-eq history "0" [ 0 ] [
++            either str-eq history "auto" [ 2 ] [ 1 ]
++        ]
++    ] [ 1 ]
      either course [
          either app/valid-course course [
 -            app/sync-query request row course after
@@ -207,6 +205,8 @@
 -app/sync-query: func [request row course after] [
 +app/sync-sql: "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=? AND course_id=? AND lesson_id > ? ORDER BY lesson_id LIMIT 200"
 +app/sync-sql-no-history: "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=? AND course_id=? AND lesson_id > ? AND lesson_id NOT LIKE '__srs_h_%' ORDER BY lesson_id LIMIT 200"
++app/sync-sql-auto-1: "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=?1 AND course_id=?2 AND lesson_id > ?3 AND (lesson_id NOT LIKE '__srs_h_%' OR (SELECT COUNT(*) FROM student_lessons h WHERE h.student_id=?1 AND h.course_id=?2 AND h.lesson_id LIKE '__srs_h_%') <= 20)"
++app/sync-sql-auto: s/+ app/sync-sql-auto-1 " ORDER BY lesson_id LIMIT 200"
 +
 +app/sync-query: func [request row course after includeHistory] [
      app/sync-body: ""
@@ -215,7 +215,9 @@
      app/sync-full: 0
 -    sqlite/prepare app/db
 -        "SELECT lesson_id,started,completed,last_slide,version,CASE WHEN json_valid(state_json) THEN state_json ELSE 'null' END,updated_at FROM student_lessons WHERE student_id=? AND course_id=? AND lesson_id > ? ORDER BY lesson_id LIMIT 8"
-+    sql: either includeHistory [ app/sync-sql ] [ app/sync-sql-no-history ]
++    sql: either = includeHistory 1 [ app/sync-sql ] [
++        either = includeHistory 2 [ app/sync-sql-auto ] [ app/sync-sql-no-history ]
++    ]
 +    sqlite/prepare app/db sql
          func [st] [
              sqlite/bind-int st 1 app/student-id row

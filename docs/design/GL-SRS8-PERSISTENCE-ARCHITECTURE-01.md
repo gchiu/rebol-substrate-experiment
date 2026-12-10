@@ -1,7 +1,7 @@
 # GL-SRS8-PERSISTENCE-ARCHITECTURE-01
 
 Date: 2026-12-10
-Build: `20261210-srs8-05`
+Build: `20261210-srs8-06`
 Implementation commits: `863c7da`, `33a9f63`, `728b32f`, `0e189d2`, `1893eb5`
 Asset build commit: `bd06a29`
 Docs commit: `767f25f`
@@ -152,10 +152,13 @@ Test evidence: a 102-event item with a 70+ byte key produced 9 rows, largest
 
 ### Restore behaviour
 
-`/api/sync` now accepts `history=0` and returns up to 200 rows per page, with a
-60 KiB response cap (the runtime response buffer is 64 KiB). On a fresh device `cloud.js` asks for `history=0` and
-therefore fetches only materialised item rows and lesson progress. A device
-that already has local history asks for history so that merges remain complete.
+`/api/sync` accepts `history=0`, `history=1` and `history=auto`, and returns up
+to 200 rows per page with a 60 KiB response cap (the runtime response buffer is
+64 KiB). On a fresh device `cloud.js` asks for `history=auto`: the server
+also includes history rows only when the account has at most 20 history rows,
+so small accounts restore their event ids for the independent ledger while
+mature accounts skip the history transfer. A device that already has local
+history asks for full history so merges remain complete.
 
 ### Batch/repair rules
 
@@ -194,8 +197,10 @@ byte percent-encoded:
 username= (9) + 64*3 (192) + & (1) + password= (9) + 128*3 (384) = 595 bytes
 ```
 
-A 256-byte cap rejects this valid login. The candidate keeps **1,024 bytes**
-before form decoding; 595-byte login returns 200. The save limit remains 8,192
+A 256-byte cap rejects this valid login. The candidate uses **640 bytes** before
+form decoding: the 595-byte valid login returns 200, while a 1 KiB attack body
+is rejected with 413 before percent-decoding. This is the measured smallest
+round cap above the legitimate worst case, not 256. The save limit remains 8,192
 bytes and the runtime/Caddy limits remain 12,288 / 12KB.
 
 ### Per-client authentication rate limit
@@ -272,11 +277,11 @@ account row changed.
 
 | Item | Value |
 |---|---|
-| Build | `20261210-srs8-05` |
+| Build | `20261210-srs8-06` |
 | Runtime | `glon-runtime-a4133ff6-o2/glon`, SHA-256 `7010e32e60ada6583e264c54f7135156e4816890e08d842957fb31663099fa0e` |
 | `modules/web.glon` | `d9437ad362e2f82a6d87d9fa93838bc5ebb23b9e1319dfb566400526e145f54b` |
-| `app9457.glon` | `cc68941587e7da6e64da4e612c7c9ad820a41cdc2b4eb90ebba4bc3d8a361e96` |
-| `cloud.js` | `f6ce9c57d321726add7a8ef0fb8ba13d013eab97762cfc1b4e09eba153dfd15b` |
+| `app9457.glon` | `2d5224763c0f5c0c43f6f0cfcc080b957e2bf520f334ab11b7325f2ef898d2c9` |
+| `cloud.js` | `5b7ca5149e025033879da8c31e978c1b57252442da2734ec4d89089135756501` |
 | `learner.js` | `b768e02394bd1309cd70c76e5e7dfeb49e941ea8fd5cd50303198a8cf7e27333` |
 | `app.js` | `d186ccf9223af33a5283770819361263ab32a5f7fce341f9cd0806baae465214` |
 | `scheduler.js` | `c13fb2863876843d8f271c4a98c70b23406c3dd6b8307e5b920d2f274b8bc9d0` |
