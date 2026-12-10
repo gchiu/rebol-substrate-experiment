@@ -386,9 +386,29 @@ Disk cleanup is an operational change; treat it as carefully as a deploy.
   when no process or service references them.
 - Owner-scoped temporary build/test directories expire after **7 days** unless
   they are named evidence or an active rollback. Do not remove
-  `/tmp/glon-accept-baseline` or another agent's active worktree.
-- Do not remove `/tmp/opencode` or the shared browser/test toolchain while a
-  suite is running.
+  `/tmp/glon-accept-baseline` (or its repository suite) or another agent's
+  active worktree.
+- Do not remove the shared browser/test toolchain while a suite is running.
+
+### `/tmp` tmpfs and private TMPDIR
+
+- `/tmp` is a small (987 MB) tmpfs for short-lived scratch only. Large builds,
+  Git worktrees, benchmark accounts and acceptance runs must use `/var/tmp` or
+  `~/scratch`; `/tmp` should stay below 25% utilisation.
+- Historical `/tmp/opencode` was moved on 2026-12-10 to
+  `/var/tmp/opencode-archive-20261210`; the old paths are symlinks. Keep the
+  archive and its Git worktrees until every unpushed commit is exported. Do
+  not delete `glon-w56`, `m12-clean` or `m12-clean2` from the archive without
+  checking `git rev-list --all --not --remotes`.
+- Future agent sessions use the private disk-backed TMPDIR
+  `/home/graham/.cache/agent-tmp` (mode 0700), configured in
+  `~/.config/environment.d/90-agent-tmp.conf`, the user systemd environment,
+  and guarded shell-profile exports. The already-running OpenCode daemon was
+  not restarted, so current processes may still see the old TMPDIR; use
+  `/var/tmp` explicitly in this session.
+- Before clearing `/tmp`, check `/proc/*/cwd` and `/proc/*/fd`, verify Git
+  recoverability, preserve unique logs/engineering evidence and record
+  `df -h /`, `df -h /tmp`, `free -h` and swap before/after.
 
 ### Recording
 

@@ -744,6 +744,15 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   pending recovery; 41-event 40+1 chunking; legacy migration.  Staging
   deployed and backed up; no production deployment pending Claude's
   independent acceptance.
+- `docs/design/GL-OPS-HOUSEKEEPING-02.md` — 2026-12-10, `/tmp` tmpfs
+  cleanup: all 1,260 entries/46,490 files under `/tmp/opencode` moved to
+  `/var/tmp/opencode-archive-20261210` (736 MB disk) with original paths left
+  as symlinks; Git worktrees glon-w56 (610 unpushed), m12-clean and m12-clean2
+  (45 each) preserved and verified.  `/tmp` 899 MB/92% → 189 MB/20%; root
+  12 GB free; memory used 1.5→1.3 GiB; swap 1.2 GiB→489 MiB.  Private
+  disk-backed TMPDIR `/home/graham/.cache/agent-tmp` established via
+  environment.d, user systemd and shell profiles.  No SRS8 change, no service
+  restart; independent baseline and active sessions preserved.
 - `docs/design/GL-OPS-HOUSEKEEPING-01.md` — 2026-12-10, development VPS
   housekeeping: 52 redundant `web.bak-*` directories and 20 obsolete FSI
   staging trees removed after SHA-256 recovery checks; 1,007 + 855 unique
