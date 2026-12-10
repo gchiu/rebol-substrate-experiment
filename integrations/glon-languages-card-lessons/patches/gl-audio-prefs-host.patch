@@ -1,0 +1,206 @@
+--- a/host.js
++++ b/host.js
+@@ -578,7 +578,11 @@
+ let audioMuted = false;
+ let pendingRecallReveal = null;
+ let autoPlayStep = null;
+-let narrationAutoplay = true;
++let narrateInstruction = true;
++let autoTargetNarration = true;
++let autoAnswerPlayback = true;
++let narrationCurrentSegment = null;
++let answerAutoplayRid = "";
+ let narrationAudio = null;
+ let narrationToken = 0;
+ let narrationQueue = [];
+@@ -636,6 +640,52 @@
+   return (plan || []).filter((segment) => segment && segment.lang === lang && segment.audio);
+ }
+ 
++function isTargetSegment(segment) {
++  const lang = (segment && segment.lang) || "";
++  const target = targetLanguageCode();
++  if (target) return lang === target;
++  return !!lang && lang !== "en";
++}
++
++function automaticNarrationPlan(plan) {
++  return (plan || []).filter((segment) =>
++    isTargetSegment(segment) ? autoTargetNarration : narrateInstruction);
++}
++
++// Manual replay keeps target-language audio available even when automatic
++// target playback is off, but still honours an explicit request to suppress
++// instruction-language narration.
++function manualNarrationPlan(plan) {
++  return (plan || []).filter((segment) => isTargetSegment(segment) || narrateInstruction);
++}
++
++function onNarrationPreferenceChange() {
++  if (!narrationPlaying) {
++    if (narrateInstruction || autoTargetNarration) {
++      narrationStartedFor = "";
++      postRender();
++    }
++    return;
++  }
++  const segment = narrationCurrentSegment;
++  const wanted = segment ? (isTargetSegment(segment) ? autoTargetNarration : narrateInstruction) : true;
++  if (wanted) return;
++  stopNarration();
++  narrationStartedFor = narrationKey();
++  setStatus("Narration preference changed");
++}
++
++function stopAutomaticAnswer() {
++  if (!answerAutoplayRid || !currentAudio || currentAudio.dataset.rid !== answerAutoplayRid) return;
++  if (audioState === "playing") {
++    try { currentAudio.pause(); } catch (e) {}
++    audioState = "paused";
++    updateAudioButtons();
++    setStatus("Automatic answer playback is off — use Play answer to listen");
++  }
++  answerAutoplayRid = "";
++}
++
+ function narrationKey() { return currentLessonId + ":" + currentContentIndex; }
+ 
+ function updateNarrationBar() {
+@@ -721,6 +771,7 @@
+   narrationPlaying = false;
+   narrationMode = "";
+   narrationPaused = false;
++  narrationCurrentSegment = null;
+   if (narrationAudio) {
+     try { narrationAudio.pause(); } catch (e) {}
+     narrationAudio.onended = null;
+@@ -733,8 +784,15 @@
+ 
+ function playNarrationPlan(mode = "all", explicitPlan = null) {
+   const allPlan = currentNarrationPlan();
+-  const plan = explicitPlan || (mode === "target" ? targetNarrationSegments(allPlan) : allPlan.slice());
+-  if (!plan.length) return;
++  const plan = explicitPlan
++    ? explicitPlan.slice()
++    : mode === "target"
++      ? targetNarrationSegments(allPlan)
++      : manualNarrationPlan(allPlan);
++  if (!plan.length) {
++    setStatus("Narration is off for this card — turn it on in Settings to listen");
++    return;
++  }
+   if (audioMuted) {
+     setStatus("Audio is muted — enable sound in Settings to listen");
+     return;
+@@ -757,12 +815,14 @@
+     if (narrationIndex >= narrationQueue.length) {
+       narrationPlaying = false;
+       narrationMode = "";
++      narrationCurrentSegment = null;
+       updateNarrationBar();
+       setStatus(mode === "target" ? "Target-language replay finished" : "Narration finished");
+       return;
+     }
+     const index = narrationIndex++;
+     const segment = narrationQueue[index];
++    narrationCurrentSegment = segment;
+     const audio = preloaded[index];
+     const resource = resolveAudioResource(segment.audio);
+     const url = resolveAudioUrl(resource);
+@@ -881,8 +941,8 @@
+ }
+ 
+ function handleHostCall(op, arg) {
+-  if (op === "audio/play") playAudio(arg, currentRate);
+-  else if (op === "audio/slow") playAudio(arg, 0.75);
++  if (op === "audio/play") { answerAutoplayRid = ""; playAudio(arg, currentRate); }
++  else if (op === "audio/slow") { answerAutoplayRid = ""; playAudio(arg, 0.75); }
+   else if (op === "audio/stop") { if (currentAudio) { try { currentAudio.pause(); } catch (e) {} } audioState = "idle"; updateAudioButtons(); setStatus("Stopped"); }
+   else console.error("host_call unknown op " + op);
+ }
+@@ -1244,7 +1304,7 @@
+ }
+ 
+ function playRecallAnswerOnce() {
+-  if (jumping || restoring || goalsVisible) return;
++  if (jumping || restoring || goalsVisible || !autoAnswerPlayback) return;
+   const card = visibleRecallCard();
+   if (!card) return;
+   const play = card.querySelector(".answer .audio [data-glon-event='audio-play'], .answer [data-glon-event='audio-play']");
+@@ -1258,6 +1318,7 @@
+   // an earlier card.
+   if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
+   audioState = "idle";
++  answerAutoplayRid = rid;
+   playAudio(rid, 1, card.querySelector(".answer .target")?.textContent || "");
+ }
+ 
+@@ -1324,8 +1385,8 @@
+ }
+ 
+ function startNarrationIfNeeded() {
+-  const plan = currentNarrationPlan();
+-  if (jumping || restoring || goalsVisible || !plan.length || !narrationAutoplay || audioMuted) return;
++  const plan = automaticNarrationPlan(currentNarrationPlan());
++  if (jumping || restoring || goalsVisible || !plan.length || audioMuted) return;
+   preloadNarration(plan);
+   if (narrationStartedFor === narrationKey()) return;
+   narrationStartedFor = narrationKey();
+@@ -1807,17 +1868,46 @@
+   autoPlay = localStorage.getItem("glon-autoplay") === "true";
+   if (ap) { ap.checked = autoPlay; ap.addEventListener("change", () => { autoPlay = ap.checked; localStorage.setItem("glon-autoplay", String(autoPlay)); if (autoPlay) { autoPlayStep = null; postRender(); } }); }
+ 
+-  // Teaching narration is automatic by default; it is independent of the
+-  // optional target-audio autoplay setting.
+-  narrationAutoplay = localStorage.getItem("glon-narration") !== "false";
+-  const nt = document.getElementById("narrate-toggle");
+-  if (nt) {
+-    nt.checked = narrationAutoplay;
+-    nt.addEventListener("change", () => {
+-      narrationAutoplay = nt.checked;
+-      localStorage.setItem("glon-narration", String(narrationAutoplay));
+-      if (!narrationAutoplay) stopNarration();
+-      else postRender();
++  // Audio preferences are language-independent: instruction-language audio is
++  // distinguished from the lesson's target language, not from Cantonese or
++  // English by name.  All three default on, preserving existing behaviour.
++  const legacyNarrationOff = localStorage.getItem("glon-narration") === "false";
++  const hasSplitPreference = localStorage.getItem("glon-narrate-instruction") !== null ||
++    localStorage.getItem("glon-narrate-target") !== null;
++  narrateInstruction = localStorage.getItem("glon-narrate-instruction") !== "false";
++  autoTargetNarration = localStorage.getItem("glon-narrate-target") !== "false";
++  if (legacyNarrationOff && !hasSplitPreference) {
++    narrateInstruction = false;
++    autoTargetNarration = false;
++  }
++  autoAnswerPlayback = localStorage.getItem("glon-auto-answer") !== "false";
++
++  const ni = document.getElementById("narrate-instruction-toggle");
++  if (ni) {
++    ni.checked = narrateInstruction;
++    ni.addEventListener("change", () => {
++      narrateInstruction = ni.checked;
++      localStorage.setItem("glon-narrate-instruction", String(narrateInstruction));
++      onNarrationPreferenceChange();
++    });
++  }
++  const ntg = document.getElementById("narrate-target-toggle");
++  if (ntg) {
++    ntg.checked = autoTargetNarration;
++    ntg.addEventListener("change", () => {
++      autoTargetNarration = ntg.checked;
++      localStorage.setItem("glon-narrate-target", String(autoTargetNarration));
++      onNarrationPreferenceChange();
++    });
++  }
++  const aa = document.getElementById("answer-autoplay-toggle");
++  if (aa) {
++    aa.checked = autoAnswerPlayback;
++    aa.addEventListener("change", () => {
++      autoAnswerPlayback = aa.checked;
++      localStorage.setItem("glon-auto-answer", String(autoAnswerPlayback));
++      if (!autoAnswerPlayback) stopAutomaticAnswer();
++      else if (isRevealed()) playRecallAnswerOnce();
+     });
+   }
+ 

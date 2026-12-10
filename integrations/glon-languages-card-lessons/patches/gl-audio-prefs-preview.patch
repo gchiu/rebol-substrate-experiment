@@ -1,0 +1,37 @@
+--- a/preview.html
++++ b/preview.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261210-fsi30-complete-02">
++<link rel="stylesheet" href="style.css?v=20261210-audio-prefs-01">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -42,8 +42,11 @@
+         <option value="traditional">Traditional</option>
+       </select>
+     </label>
+-    <label><span>Auto-play audio</span><input type="checkbox" id="autoplay-toggle"></label>
+-    <label><span>Narrate cards</span><input type="checkbox" id="narrate-toggle"></label>
++    <label><span>English narration</span><input type="checkbox" id="narrate-instruction-toggle" checked></label>
++    <label><span>Target-language narration</span><input type="checkbox" id="narrate-target-toggle" checked></label>
++    <label><span>Target-language answers</span><input type="checkbox" id="answer-autoplay-toggle" checked></label>
++    <p class="fine">Audio settings never hide written text.</p>
++    <label><span>Auto-play audio without narration</span><input type="checkbox" id="autoplay-toggle"></label>
+     <label><span>Mute audio</span><input type="checkbox" id="mute-toggle"></label>
+     <label><span>Dark mode</span><input type="checkbox" id="theme-toggle"></label>
+     <button id="settings-done" class="btn primary settings-done">Done</button>
+@@ -58,8 +61,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261210-fsi30-complete-02"></script>
+-<script src="host.js?v=20261210-fsi30-complete-02"></script>
+-<script src="register-sw.js?v=20261210-fsi30-complete-02"></script>
++<script src="version.js?v=20261210-audio-prefs-01"></script>
++<script src="host.js?v=20261210-audio-prefs-01"></script>
++<script src="register-sw.js?v=20261210-audio-prefs-01"></script>
+ </body>
+ </html>

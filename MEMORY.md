@@ -419,6 +419,17 @@ independent baseline is now `66ebe33e`; both suites are untouched and must be
 rerun before a pilot. Candidate is tested on isolated 9458, not deployed to
 9456. See `docs/design/GL-SRS9-FAILURE-CONTAINMENT-01.md`.
 
+**Curriculum preview audio preferences (2026-12-10).** Build
+`20261210-audio-prefs-01` replaces the single "Narrate cards" switch with three
+independent preferences: English (instruction-language) narration,
+target-language narration, and target-language answer autoplay. All default on,
+persist in localStorage, take effect immediately (including pausing the
+unwanted active segment), and keep manual replay, selective replay and
+individual phrase playback. The logic classifies segments against
+`lessonMeta.targetLanguage`, not against Cantonese by name. Deployed to port
+9466 only; the FSI 30 build remains the rollback. See
+`docs/design/GL-LANGUAGES-AUDIO-PREFERENCES-01.md`.
+
 ## 6. Lessons learned
 
 - The frozen substrate keeps proving sufficient: every milestone (debugger,
