@@ -115,10 +115,10 @@ student has not signed in online once since this build.
 | Tree | `/var/tmp/glon-card-accounts-stage/candidate-pilot-09/web` |
 | URL | `https://160.30.240.168:9469/student/` (staging auth, self-signed) |
 | Bundle | `docs/design/shared-device-privacy-01/pilot-09-shared-device-candidate.tar.gz` |
-| Bundle SHA-256 | `774324f1af74adabaf9b87a809091bcec218ffd8c8ad806694fbb9daabf4ffc5` |
+| Bundle SHA-256 | `14bdf07c54c0ac91acbe217f61b6da017a53fbf6d0a96128cec7a66f9db641d5` |
 | `student/cloud.js` | `add76d93…` |
 | `student/learner.js` | `2373e3e9…` |
-| `student/app.js` | `81ff1c29…` |
+| `student/app.js` | `c9e81acc…` |
 | `student/tutorial.html` | `bef516a9…`, `tut-20261211e` |
 | `app-pilot-09-live.glon` | `25327974…` (port 9455) |
 

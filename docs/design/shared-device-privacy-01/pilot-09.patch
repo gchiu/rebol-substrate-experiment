@@ -810,16 +810,19 @@
    const p = newProfile("Test");
 --- a/web/student/app.js
 +++ b/web/student/app.js
-@@ -4,7 +4,7 @@
+@@ -4,7 +4,10 @@
  "use strict";
  const L = window.Learner;
  const DAY = L.DAY_MS;
 -let profiles = [], current = null;
 +let profiles = [], current = null, accountLocked = false;
++// A page restored from the back/forward cache may contain the previous
++// account's DOM.  Never trust it: re-enter through the session check.
++window.addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
  let selectedUnitId = "";
  let selectedMainUnitId = "";
  let activeLesson = null;
-@@ -174,7 +174,7 @@
+@@ -174,7 +177,7 @@
  
  function setStatus(s) { const el = document.getElementById("status"); if (el) el.textContent = s; }
  function bundleFile(bundle) { return /\.glon$/.test(bundle || "") ? bundle : bundle + ".glon"; }
@@ -828,7 +831,7 @@
  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
  function unesc(s) { return String(s).replace(/\\"/g, '"').replace(/\\\\/g, "\\"); }
  
-@@ -669,12 +669,21 @@
+@@ -669,12 +672,21 @@
  
  function renderProfiles() {
    const sel = document.getElementById("profile-select");
@@ -853,7 +856,7 @@
  }
  function reviewBadge(item) {
    if (!item) return "";
-@@ -687,6 +696,7 @@
+@@ -687,6 +699,7 @@
  function renderUnits() {
    const ul = document.getElementById("unit-list"); if (!ul) return;
    ul.innerHTML = "";
@@ -861,7 +864,7 @@
    for (const main of MAIN_UNITS) {
      const p = mainUnitProgress(main);
      const ring = p.done === p.total && p.total ? "done" : (p.done || p.started) ? "part" : "";
-@@ -731,6 +741,10 @@
+@@ -731,6 +744,10 @@
  }
  function renderMain() {
    const panel = document.getElementById("main-panel"); if (!panel) return;
@@ -872,7 +875,7 @@
    const main = MAIN_BY_ID[selectedMainUnitId] || MAIN_UNITS[0];
    if (!main) { panel.innerHTML = ""; return; }
    const chapters = chaptersFor(main.id);
-@@ -767,13 +781,21 @@
+@@ -767,13 +784,21 @@
    const due = current ? L.dueItems(current, "reading", now).length + L.dueItems(current, "recall", now).length + L.dueItems(current, "listening", now).length : 0;
    for (const id of ["due-count", "due-count-review"]) { const el = document.getElementById(id); if (el) el.textContent = String(due); }
  }
@@ -895,7 +898,7 @@
    if (!learn) { renderProgress(); }
  }
  async function lessonGoalsFor(lesson) {
-@@ -896,6 +918,7 @@
+@@ -896,6 +921,7 @@
  }
  async function openLesson(les) {
    if (!les) return;
@@ -903,7 +906,7 @@
    activeLesson = les;
    document.body.classList.add("lesson-open");
    lessonStage().classList.remove("hidden");
-@@ -1055,6 +1078,7 @@
+@@ -1055,6 +1081,7 @@
  async function startReview() {
    if (reviewBusy) return;
    const area = document.getElementById("review-area"); if (!area) return;
@@ -911,7 +914,7 @@
    const now = L.nowDay();
    const elapsed = reviewSession.active ? Date.now() - reviewSession.startedAt : 0;
    if (reviewSession.active && (reviewSession.done >= REVIEW_MAX_CARDS || elapsed >= REVIEW_MAX_MS)) {
-@@ -1191,16 +1215,53 @@
+@@ -1191,16 +1218,53 @@
  }
  
  let initStarted = false;
@@ -970,7 +973,7 @@
      } catch (_) {}
    });
    window.addEventListener("message", (e) => {
-@@ -1224,17 +1285,10 @@
+@@ -1224,17 +1288,10 @@
    } catch (e) { setStatus("Scheduler load failed: " + e.message); }
    try { if (window.Cloud) await Cloud.start(); } catch (e) { setStatus("Cloud sync failed: " + e.message); }
    try { await ensureReviewLexicon(); } catch (_) {}
@@ -991,7 +994,7 @@
  
    document.getElementById("tab-learn").onclick = () => switchView("learn");
    document.getElementById("tab-review").onclick = () => switchView("review");
-@@ -1251,16 +1305,19 @@
+@@ -1251,16 +1308,19 @@
      resetReviewSession(); renderAll(); setStatus("Switched to " + current.name);
    };
    document.getElementById("new-profile").onclick = () => {
@@ -1312,7 +1315,7 @@
      "app9457.glon": "32b3dff9de853d68e4d8666414fe645c5f5584f821331005657a6b1e4b3ee9d1",
 -    "student/app.js": "95b593a363f6972dbe7a38fb6880f378c68777cdd8a8959165cfe93b68859a01",
 -    "student/cloud.js": "48ad914f1b6dc07c86ba345a5d45cf7afae22360da9e49f461e9f9b50368b22e",
-+    "student/app.js": "81ff1c295c98bc6c16b804e785ae31cb262294b2d93b92c2d5a2f409268a2fc6",
++    "student/app.js": "c9e81accb288129af28b8a62af9ae4f31b4b852e279b79b14d9c01786a5594f6",
 +    "student/cloud.js": "add76d93440cc68f2efbf0b7aac934dd7cf047f41acd8d1ab01c1dc3892b755e",
      "student/curriculum.json": "cdeb90b1c91878a6c98d4dbc6b3b210485ee31e2484c87c4f11cba4295dcfc84",
 -    "source_commit": "18e8331 + PWA-01 working tree",
@@ -1385,7 +1388,7 @@
      "app9457.glon": "32b3dff9de853d68e4d8666414fe645c5f5584f821331005657a6b1e4b3ee9d1",
 -    "student/app.js": "95b593a363f6972dbe7a38fb6880f378c68777cdd8a8959165cfe93b68859a01",
 -    "student/cloud.js": "48ad914f1b6dc07c86ba345a5d45cf7afae22360da9e49f461e9f9b50368b22e",
-+    "student/app.js": "81ff1c295c98bc6c16b804e785ae31cb262294b2d93b92c2d5a2f409268a2fc6",
++    "student/app.js": "c9e81accb288129af28b8a62af9ae4f31b4b852e279b79b14d9c01786a5594f6",
 +    "student/cloud.js": "add76d93440cc68f2efbf0b7aac934dd7cf047f41acd8d1ab01c1dc3892b755e",
      "student/curriculum.json": "cdeb90b1c91878a6c98d4dbc6b3b210485ee31e2484c87c4f11cba4295dcfc84",
 -    "source_commit": "18e8331 + PWA-01 working tree",
