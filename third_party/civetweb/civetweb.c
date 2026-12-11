@@ -4070,6 +4070,13 @@ send_no_cache_header(struct mg_connection *conn)
 }
 
 
+/* Glon (GLON-WEB-FOUNDATION-01 WF-5): set by glon_http.c for
+ * --http-static-cache revalidate.  Static files then carry
+ * "Cache-Control: no-cache" (storable, revalidate before use) instead of the
+ * NO_CACHING opt-out, so a service worker that respects no-store and private
+ * may keep them.  0 (the default) leaves the behaviour unchanged. */
+int mg_glon_static_revalidate = 0;
+
 static void
 send_static_cache_header(struct mg_connection *conn)
 {
@@ -4113,6 +4120,10 @@ send_static_cache_header(struct mg_connection *conn)
 
 #else  /* NO_CACHING */
 
+	if (mg_glon_static_revalidate) {
+		mg_response_header_add(conn, "Cache-Control", "no-cache", -1);
+		return;
+	}
 	send_no_cache_header(conn);
 #endif /* !NO_CACHING */
 }

@@ -1,0 +1,122 @@
+;; GLON-WEB-FOUNDATION-01 WF-5 test server: web-auth accounts behind the
+;; static pages of tests/web-foundation/sw (served with --http-root and
+;; --http-static-cache revalidate).  Run with --http-bridge.
+;;
+;;   POST /api/login      body "username\npassword" -> "csrf|account-id|username"
+;;   POST /api/logout     (CSRF)
+;;   GET  /api/session    -> "account-id|username" or 401
+;;   GET  /api/progress   -> "username:count:last" (personal; the pilot workers cached this)
+;;   POST /api/progress   (CSRF) body = one event, stored under the session's account
+;;   GET  /personal/config.json  personal JSON answered by Glon (no-store), listed
+;;                        in the test manifest on purpose: must never be stored
+;; Test hooks (harness on loopback): POST /test/create body "user\npassword",
+;; GET /test/events?username -> count, GET /stop.
+[
+app/db: none
+app/text: "text/plain; charset=utf-8"
+app/q: mk-string reduce [ 34 ]
+app/say: func [request status body] [ http/respond request status app/text body ]
+app/split: func [t] [
+    n: s/length t
+    i: 0
+    loop/while [ either < i n [ either = s/at t i 10 [ 0 ] [ 1 ] ] [ 0 ] ] [ i: + i 1 ]
+    either < i n [ reduce [ s/span t 0 i s/span t + i 1 n ] ] [ reduce [ t "" ] ]
+]
+app/fail: func [request e] [ either web-auth/busy? e [ app/say request 503 "busy" ] [ app/say request 500 "error" ] ]
+app/deny: func [request status] [ app/say request status either = status 401 [ "login required" ] [ "csrf" ] ]
+
+app/progress: func [request row] [
+    sqlite/one app/db "SELECT count(*), COALESCE((SELECT body FROM events WHERE user_id = ?1 ORDER BY id DESC LIMIT 1), '') FROM events WHERE user_id = ?1"
+        reduce [ block-at row 1 ]
+        func [r] [
+            app/say request 200 s/+ block-at row 3 s/+ ":" s/+ s/from-int block-at r 0 s/+ ":" block-at r 1
+        ]
+        func [e] [ app/fail request e ]
+]
+
+app/route: func [request] [
+    p: http/path request
+    m: http/method request
+    either str-eq p "/api/login" [
+        f: app/split http/body request
+        web-auth/login app/db request block-at f 0 block-at f 1
+            func [made] [
+                user: block-at made 2
+                http/respond-with request 200 app/text reduce [ "Set-Cookie" block-at made 0 ]
+                    s/+ block-at made 1 s/+ "|" s/+ s/from-int block-at user 0 s/+ "|" block-at user 2
+            ]
+            func [status] [ app/say request status "invalid credentials" ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/api/logout" [
+        web-auth/logout app/db request
+            func [clear] [ http/respond-with request 200 app/text reduce [ "Set-Cookie" clear ] "bye" ]
+            func [status] [ app/deny request status ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/api/session" [
+        web-auth/require app/db request
+            func [row] [ app/say request 200 s/+ s/from-int block-at row 1 s/+ "|" block-at row 3 ]
+            func [status] [ app/deny request status ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/api/progress" [
+        web-auth/require app/db request
+            func [row] [
+                either str-eq m "POST" [
+                    sqlite/do app/db "INSERT INTO events(user_id, body) VALUES (?, ?)" reduce [ block-at row 1 http/body request ]
+                        func [x] [ app/say request 200 "saved" ]
+                        func [e] [ app/fail request e ]
+                ] [ app/progress request row ]
+            ]
+            func [status] [ app/deny request status ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/personal/config.json" [
+        web-auth/require app/db request
+            func [row] [ http/respond request 200 "application/json" s/+ "{" s/+ app/q s/+ "user" s/+ app/q s/+ ":" s/+ app/q s/+ block-at row 3 s/+ app/q "}" ]
+            func [status] [ http/respond request 200 "application/json" s/+ "{" s/+ app/q s/+ "user" s/+ app/q ":null}" ]
+            func [e] [ app/fail request e ]
+    ] [
+        app/test request p
+    ]
+    ]
+    ]
+    ]
+    ]
+]
+
+app/test: func [request p] [
+    either str-eq p "/test/create" [
+        f: app/split http/body request
+        account/create app/db block-at f 0 block-at f 0 block-at f 1
+            func [id] [ app/say request 200 s/from-int id ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/test/events" [
+        sqlite/one app/db "SELECT count(*) FROM events e JOIN web_accounts a ON a.id = e.user_id WHERE a.username = ?" reduce [ http/query request ]
+            func [r] [ app/say request 200 s/from-int block-at r 0 ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/stop" [
+        app/say request 200 "stopping"
+        http/stop
+    ] [ app/say request 404 "no route" ]
+    ]
+    ]
+]
+
+account/scrypt-n: 1024
+sqlite/open "sw.db"
+    func [db] [
+        app/db: db
+        web-auth/setup db
+            func [x] [
+                sqlite/exec db "CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, body TEXT NOT NULL)"
+                    func [y] [ http/listen 8443 :app/route ]
+                    func [e] [ s/print "FAIL: events table" ]
+            ]
+            func [e] [ s/print "FAIL: setup" ]
+    ]
+    func [e] [ s/print "FAIL: open" ]
+]

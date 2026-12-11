@@ -401,7 +401,7 @@ static void module_usage(void) {
         "            [--http-stop-event NAME] [--http-bridge] [--http-root DIR]\n"
         "            [--http-origin ORIGIN] [--http-trusted-origin ORIGIN]...\n"
         "            [--http-cross-origin-path PREFIX]... [--http-trusted-proxy ADDR]...\n"
-        "            [--http-hsts SECONDS]");
+        "            [--http-hsts SECONDS] [--http-static-cache none|revalidate]");
 #endif
 #ifdef GLON_MODULE_NET
     fprintf(stderr,
@@ -504,6 +504,11 @@ static int parse_module_options(int argc, char **argv, int *first_file,
             if (++i >= argc || !argv[i][0] ||
                 o->http.trusted_proxy_count >= GLON_HTTP_POLICY_MAX) return -1;
             o->http.trusted_proxies[o->http.trusted_proxy_count++] = argv[i];
+        } else if (!strcmp(a, "--http-static-cache")) {
+            if (++i >= argc) return -1;
+            if (!strcmp(argv[i], "revalidate")) o->http.static_revalidate = 1;
+            else if (!strcmp(argv[i], "none")) o->http.static_revalidate = 0;
+            else return -1;
         } else if (!strcmp(a, "--http-hsts")) {
             unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v == 0) return -1;
             o->http.hsts = v;

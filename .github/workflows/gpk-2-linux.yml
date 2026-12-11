@@ -57,6 +57,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libssl-dev openssl libsqlite3-dev whiptail dialog libcurl4-openssl-dev
 
+      # WF-5: real browsers for the reference service-worker tests
+      - name: Install Playwright browsers
+        run: |
+          python3 -m pip install --user --break-system-packages playwright==1.63.0
+          python3 -m playwright install --with-deps chromium firefox
+
       # C5: the WASM targets' pinned Emscripten (config/targets/wasm-*.target
       # EMSDK_VERSION) and the Node.js of the WASM validation workflow
       - name: Setup Emscripten

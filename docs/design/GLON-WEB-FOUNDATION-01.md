@@ -1,8 +1,9 @@
 # GLON-WEB-FOUNDATION-01 — secure web application foundation: inventory and design
 
 Date: 2026-12-11. Branch: `web-foundation/01` (from `acct-r/runtime` 5344ec27).
-Status: WF-1 design (approved); WF-2 host policy, WF-3 parameterised SQLite and
-WF-4 web-auth libraries implemented (§7–§9); WF-5 and WF-6 to come.
+Status: WF-1 design (approved); WF-2 host policy, WF-3 parameterised SQLite,
+WF-4 web-auth libraries and WF-5 reference service worker implemented
+(§7–§10); WF-6 to come.
 Inputs: `GLON-HTTPS-INFRASTRUCTURE-AUDIT-01.md` (5344ec27); Glon Worlds W5.10
 (`92d37ec6`); OpenViking `glon/worlds/reusable-abstractions.md`,
 `glon/worlds/callback-activation-lifetime.md`, `glon/engineering-memory/https-*.md`.
@@ -163,6 +164,9 @@ Worlds worker:
   `Set-Cookie` header, `Vary: Cookie`/`Authorization`, or a non-`basic` type;
 - versioned cache name, old caches deleted on activate; a `clear-private`
   message for logout.
+
+As built (§10): `web/glon-sw/glon-sw.js` with a per-app manifest; there is no
+`clear-private` message, because nothing private is ever stored.
 
 ### 2.7 Checks and gates
 
@@ -561,3 +565,85 @@ larger. Nothing is spent until a program names the libraries.
 
 Not in WF-4 (per instruction): batched SQLite fetching (recorded as
 `investigation-sqlite-row-roundtrip`), any live application upgrade.
+
+## 10. WF-5 implementation evidence (reference service worker)
+
+**What was built.**
+
+- `web/glon-sw/glon-sw.js` (9,247 bytes; 3,582 gzipped), from the Worlds
+  W5.10 worker. Applications serve it unchanged and describe themselves in
+  `glon-sw-config.js`: `app`, `version`, `precache`, `assets`,
+  `assetPrefixes`, `navigateFallback`, `networkOnly` (default `/api/`) and
+  `purgeCaches`. Manifest entries that are not same-origin paths, overlap
+  `networkOnly` or make `/` a prefix are dropped and reported as `problems`.
+- Stores only listed same-origin `GET`s whose response is `200`, `basic`,
+  without `no-store` or `private`, and not varying on `Cookie` or
+  `Authorization`. Never intercepts non-GET, cross-origin, `networkOnly` or
+  `Authorization` requests, so an API call made offline fails as a network
+  error. An unlisted page offline gets an explicit offline page (`503`,
+  `X-Glon-Offline: 1`). `Set-Cookie` is not visible to the worker, so the
+  allowlist, not response headers, is what keeps personal data out (§6).
+- Activation deletes the app's older caches and every `purgeCaches` prefix
+  (the pilot workers' `glon-static-*`), claims open pages and posts
+  `glon-sw-activated` with the purged names. `localStorage`, IndexedDB and
+  cookies are not touched.
+- `Range` requests (audio): a miss stores the whole file in the background;
+  later ranges, also offline, are cut from it.
+- `web/glon-sw/glon-sw-client.js`: `status()` (`offlineReady`, `missing`),
+  `serverReachable()` (separate from `offlineReady`), and `queue(account)`,
+  a per-account `localStorage` queue whose items are removed only after the
+  server accepts them.
+- Host: `--http-static-cache none|revalidate`. Default `none` keeps CivetWeb's
+  `NO_CACHING` headers (`no-store`, `private`), so a correct worker stores
+  nothing. `revalidate` sends `Cache-Control: no-cache` for `--http-root`
+  files only, through a 7-line hook in the vendored CivetWeb
+  (`mg_glon_static_revalidate`). Glon answers keep `no-store`. +448 bytes of
+  `.text` at `-O2`.
+
+**Defect found by the tests.** The first version did not read or cancel the
+body of a response it decided not to store. Against a server without
+`revalidate`, each such response held a browser connection, and installation
+stalled once the per-host pool was used up. Unstored bodies are now
+cancelled.
+
+**Tests** (`make web-foundation-sw-test`, `tests/web-foundation/sw/`): a Glon
+server with `web-auth` accounts and a personal `GET /api/progress`, behind a
+test stand-in for Caddy on `http://localhost` (a secure context, so workers
+run without certificate trust). The starting points are the real pilot-04 and
+pilot-06 workers, copied byte for byte (`fixtures/`). 121 checks, passing on 3
+consecutive runs:
+
+| Case | Chromium | Pixel 7 / iPhone 13 (Chromium emulation) | Firefox |
+|---|---|---|---|
+| Negative control: the pilot worker serves alice's `/api/progress` to bob | pilot-04 and pilot-06 | pilot-06 | pilot-06 |
+| Upgrade in the open tab, no reload: pilot cache purged, nothing personal stored, bob sees his own data, his 2 offline events survive and are delivered under bob only | yes | yes | yes |
+| Two open tabs upgraded together, both controlled and live | yes | yes | — |
+| Account switching: alice's 3 pending events are not sent under bob; sent when she returns | yes | — | — |
+| Fresh browser: precache, `offlineReady`; offline lesson page, `/student/` fallback, 503 offline page for unlisted pages; offline API calls and login fail as network errors; `offlineReady` true while `serverReachable` false | yes | yes | API case only |
+| Personal JSON on a listed path (answered by Glon with `no-store`), cross-origin and `POST`: none stored | yes | yes | yes |
+| Audio `Range`: whole file stored after a miss; offline range 100–199 byte-identical | yes | yes | — |
+| Server without `revalidate`: worker installs, stores nothing, reports all 6 precache entries `missing` | yes | — | — |
+
+Firefox: Playwright's Firefox does not route new page loads through a service
+worker (a page is controlled only after `clients.claim()`), so only cases on
+already-open pages run there. WebKit could not be run locally (missing system
+libraries); iPhone 13 is Chromium emulation of size and touch, not Safari.
+
+**Measurements** (Chromium, 200 sequential fetches through the test proxy):
+
+| Request | No worker: median / p95 | Worker: median / p95 |
+|---|---|---|
+| static `style.css` | 48.0 / 51.8 ms | 1.9 / 2.5 ms (from cache) |
+| `/api/session` (pass-through) | 52.0 / 54.7 ms | 52.0 / 56.0 ms |
+
+The 48–52 ms without the worker is mostly the known keep-alive delay
+(`investigation-http-keepalive-44ms`).
+
+**Regression.** `https-static-test`, `https-bridge-test`, `web-foundation-test`,
+`acct-r4-test` and `web-forms-test` pass; frozen S1 is unchanged.
+`config-acct-r1-test`: the three HTTP builds changed (`glon_http.c` and
+CivetWeb), the other five are byte-identical; the baselines move in a separate,
+tests-only commit.
+
+**Migration guidance:** `web/glon-sw/README.md`. Live Languages and Worlds
+deployments were not changed.

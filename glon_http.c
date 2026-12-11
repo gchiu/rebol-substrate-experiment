@@ -1446,6 +1446,12 @@ int glon_http_run(const glon_http_config *cfg, int report,
         }
         fprintf(stderr, "glon: http: cross-origin exception: path %s\n", cfg->cross_origin_paths[i]);
     }
+    {
+        extern int mg_glon_static_revalidate;      /* third_party/civetweb */
+        mg_glon_static_revalidate = cfg->static_revalidate ? 1 : 0;
+        if (cfg->static_revalidate && cfg->root && cfg->root[0])
+            fprintf(stderr, "glon: http: static files: Cache-Control: no-cache (revalidate)\n");
+    }
     snprintf(http.static_headers, sizeof http.static_headers,
              "X-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\n"
              "Referrer-Policy: same-origin\r\n");

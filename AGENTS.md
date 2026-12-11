@@ -241,6 +241,13 @@ them. Gate every authenticated route with `web-auth/require` (session, plus
 `X-CSRF-Token` on every method but GET, HEAD and OPTIONS, which must not change
 state); call `sec/` through `auth/sec` in programs that load them. Design and
 evidence: `docs/design/GLON-WEB-FOUNDATION-01.md` §9.
+Service workers use the reference worker `web/glon-sw/glon-sw.js` unchanged,
+with a per-app manifest `glon-sw-config.js` (WF-5, `web/glon-sw/README.md`): it
+stores only listed public static paths, never `/api/`, non-GET, cross-origin
+or `no-store`/`private` answers. Static files become storable only with
+`--http-static-cache revalidate` (`Cache-Control: no-cache`; Glon answers keep
+`no-store`). Tested in real browsers by `make web-foundation-sw-test`,
+including upgrades from the unsafe Languages pilot-04/06 workers.
 The Glon Languages pilot service (individual student accounts, lesson
 completion, one teacher's review) is `apps/glon-languages-accounts/`, with its
 browser integration in `integrations/glon-languages/`; it runs with
