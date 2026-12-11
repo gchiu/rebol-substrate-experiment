@@ -17,6 +17,41 @@ cites for the area you are changing.
 - **Record new measurements** (dated, with their configuration) and decisions
   in `GLON-ARCHITECTURE-MEMORY.md`; record milestones in `MEMORY.md`.
 
+## REBOL precedent first
+
+Glon is a REBOL-family language. Before designing any **new** language
+facility, library, subsystem or application interface:
+
+1. Investigate how REBOL/Core, REBOL/Command, REBOL/View, REBOL 3, Cheyenne
+   and relevant descendants (Red, Ren-C) addressed the same problem. Read the
+   original documentation or source, not only a summary.
+2. Identify their dialects, vocabulary, semantics and compositional patterns.
+3. Consider whether a dialect or block-based representation fits better than
+   a conventional procedural API.
+4. Prefer established REBOL idioms where they are compatible with Glon's
+   execution semantics, security and constrained deployment objectives.
+5. Explain every significant departure from REBOL precedent.
+6. Do not reproduce historical limitations or insecure practices merely for
+   compatibility (for example creating words from untrusted input, unbounded
+   decoders, string-built SQL, pre-modern web security defaults).
+
+Every new design document must contain a **REBOL precedent** section that
+records this analysis: sources consulted, what is adopted, and each departure
+with its reason. Where precedent and Glon differ, Glon's implementation and
+`GLON-ALPHA-LAWS.md` remain authoritative; do not assume REBOL/Red semantics
+in code (see "Instructions for AI agents" below).
+
+The shared precedent catalogue, with references to original documentation and
+implementations, is kept in engineering memory at
+`viking://resources/glon/rebol-precedent/catalogue.md`. Consult it first, add
+new precedents and references to it, and log each design that applied it. If
+engineering memory is unavailable, cite the primary sources directly in the
+design document.
+
+This principle applies to future development. It does not reopen accepted
+releases or require retrofitting delivered components; precedent notes for
+existing work are added when that work is next changed.
+
 ---
 
 # Glon Developer Preview 1 — guide for AI coding agents
