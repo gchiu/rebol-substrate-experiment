@@ -1466,12 +1466,15 @@ web-foundation-test:
 .PHONY: web-foundation-test
 
 # WF-5: the reference service worker (web/glon-sw) in real browsers, with
-# upgrades from the Glon Languages pilot-04/pilot-06 workers.  Needs Python
-# Playwright with Chromium and Firefox (GLON_SW_BROWSERS selects engines).
+# upgrades from the Glon Languages pilot-04/pilot-06 workers, and the caching
+# headers through a real Caddy.  Needs Python Playwright with Chromium and
+# Firefox (GLON_SW_BROWSERS selects engines) and Caddy (CADDY=path).
 GLON_SW_BROWSERS ?= chromium,pixel,iphone,firefox
+CADDY ?= caddy
 web-foundation-sw-test:
 	$(MAKE) --no-print-directory glon MODULES=http,sec,sqlite,loop,web-auth MEM_PROFILE=server
 	tests/https-g1/make-cert.sh
+	python3 tests/web-foundation/sw/caddy_headers_test.py --glon ./glon --caddy $(CADDY)
 	python3 tests/web-foundation/sw/sw_test.py --glon ./glon --browsers $(GLON_SW_BROWSERS)
 .PHONY: web-foundation-sw-test
 

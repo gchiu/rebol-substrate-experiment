@@ -28,6 +28,18 @@ Chromium desktop, Chromium with Pixel 7 and iPhone 13 emulation:
      are answered from it byte for byte
 Firefox (Playwright's Firefox does not route new page loads through service
 workers, so only cases on already-open, claimed pages run): A (pilot-06), B, F.
+Chromium and Firefox:
+  V  version transitions: an old page (v1) open while v2 activates is told,
+     gets v2 assets (not stale v1), its API calls and queue keep working; an
+     asset dropped from v2 is no longer served from a cache
+Chromium:
+  I  cache isolation: activation deletes only this app's old versions and the
+     listed legacy prefix, never another app's caches on the same origin
+     (glon-sw:other:*, glon-sw:wf5test-old:*, glon-worlds-static-*); a
+     manifest with an invalid app name or sweeping purgeCaches is refused
+  O  offline needs a populated cache: a first visit offline fails
+  P  a protected static file (outside --http-static-public) listed in the
+     manifest by mistake is still never stored
 Finally, a server without --http-static-cache revalidate: the worker stores
 nothing and reports why.
 
@@ -65,6 +77,24 @@ class Site:
         os.makedirs(os.path.join(self.root, "audio"))
         open(os.path.join(self.root, "audio", "a1.mp3"), "wb").write(AUDIO)
         shutil.copy(os.path.join(ROOT, "web", "glon-sw", "glon-sw-client.js"), self.root)
+    MANIFEST = {
+        "app": "wf5test", "version": "1",
+        "precache": ["/student/index.html", "/student/app.js", "/student/style.css",
+                     "/glon-sw-client.js", "/register-sw.js", "/lesson/1.html", "/student/version.txt"],
+        "assets": ["/personal/config.json", "/protected/notes.txt"],
+        "assetPrefixes": ["/audio/"],
+        "navigateFallback": {"/student/": "/student/index.html"},
+        "networkOnly": ["/api/"],
+        "purgeCaches": ["glon-static-"],
+    }
+    def config(self, version="1", **over):
+        """Write the manifest (site/glon-sw-config.js is the documented
+        original of MANIFEST) with a version and replaced entries."""
+        import json
+        m = dict(self.MANIFEST, version=version, **over)
+        open(os.path.join(self.root, "glon-sw-config.js"), "w").write("self.GLON_SW_CONFIG = " + json.dumps(m, indent=2) + ";\n")
+    def write(self, rel, text):
+        open(os.path.join(self.root, rel), "w").write(text)
     def install(self, which):
         if which == "ref":
             shutil.copy(os.path.join(ROOT, "web", "glon-sw", "glon-sw.js"), os.path.join(self.root, "sw.js"))
@@ -80,7 +110,10 @@ def start_server(glon, td, root, revalidate=True):
     args = [glon, "--http-bridge", "--host-bridge", "native", "--http-cert", CERT, "--http-root", root,
             "--http-trusted-proxy", "127.0.0.1", "--http-origin", BASE, "--io-root", td,
             "--allow-file-read", "--allow-file-write"]
-    if revalidate: args += ["--http-static-cache", "revalidate"]
+    if revalidate:
+        args += ["--http-static-cache", "revalidate"]
+        for pub in ("/student/", "/lesson/", "/audio/", "/glon-sw-client.js", "/register-sw.js"):
+            args += ["--http-static-public", pub]
     p = subprocess.Popen(args + [os.path.join(HERE, "sw_app.glon")], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     for _ in range(300):
         try: backend("GET", "/test/events?x"); break
@@ -209,6 +242,95 @@ def case_e_f_h(ctx, site, proxy, tag, nav=True):
         proxy.offline = False
     pg.goto(BASE + "/student/index.html"); pg.evaluate("T.logout()"); pg.close()
 
+def reset(site):
+    site.config("1"); site.write("student/version.txt", "v1\n")
+    shutil.copy(os.path.join(HERE, "site", "lesson", "1.html"), os.path.join(site.root, "lesson", "1.html"))
+
+def case_v(ctx, site, proxy, tag, nav=True):
+    print(f"== {tag}: V version transitions (old page, new worker)")
+    reset(site); site.install("ref")
+    pg, ok = open_student(ctx)
+    check(ok and until(pg, "GlonSW.status().then(s => s.offlineReady && s.version === '1')", "v1", 10), f"{tag}: v1 controls the page, precache complete")
+    check(pg.evaluate("fetch('/student/version.txt').then(r => r.text())").strip() == "v1", f"{tag}: page sees v1 asset")
+    pg.evaluate("T.login('carol', %r)" % PW)
+    pg.evaluate("T.events.length = 0")
+    site.write("student/version.txt", "v2\n")
+    site.config("2", precache=[x for x in site.MANIFEST["precache"] if x != "/lesson/1.html"])
+    pg.evaluate("navigator.serviceWorker.getRegistration().then(r => r.update())")
+    check(until(pg, "T.events.some(e => e.type === 'glon-sw-activated' && e.version === '2')", "v2", 15),
+          f"{tag}: the open v1 page is told that v2 activated")
+    ev = [e for e in pg.evaluate("T.events") if e["type"] == "glon-sw-activated"][-1]
+    check("glon-sw:wf5test:1" in ev["purged"], f"{tag}: v1 cache deleted ({ev['purged']})")
+    check(pg.evaluate("fetch('/student/version.txt').then(r => r.text())").strip() == "v2", f"{tag}: the old page now gets the v2 asset, not stale v1")
+    keys = pg.evaluate("caches.keys()")
+    check(keys == ["glon-sw:wf5test:2"], f"{tag}: one cache left: {keys}")
+    check(pg.evaluate("T.progress()").startswith("200:carol:"), f"{tag}: the old page's API calls still work")
+    c0 = int(backend("GET", "/test/events?carol")[1])
+    pg.evaluate("T.record({v: 'old-page'})")
+    r = pg.evaluate("T.flush()")
+    check(r["sent"] == 1 and int(backend("GET", "/test/events?carol")[1]) == c0 + 1, f"{tag}: the old page's queue is delivered")
+    entries = pg.evaluate("T.cacheEntries()")
+    check(not any(e.endswith(" /lesson/1.html") for e in entries), f"{tag}: /lesson/1.html (dropped from v2 precache) is not in the v2 cache")
+    if nav:
+        site.write("lesson/1.html", "<!doctype html><h1 id=lesson>Lesson 1 v2</h1>")
+        pg.goto(BASE + "/lesson/1.html")
+        check(pg.locator("#lesson").inner_text() == "Lesson 1 v2", f"{tag}: navigation gets the live page, no stale v1 copy")
+    pg.goto(BASE + "/student/index.html"); until(pg, "!!navigator.serviceWorker.controller", "c")
+    pg.evaluate("T.logout()"); pg.close(); reset(site)
+
+def case_i(ctx, site, tag):
+    print(f"== {tag}: I cache isolation on a shared origin")
+    reset(site); site.install("ref")
+    pg = ctx.new_page(); pg.goto(BASE + "/student/style.css")
+    others = ["glon-sw:other:1", "glon-sw:wf5test-old:3", "glon-worlds-static-w5.10", "glon-swx"]
+    mine = ["glon-sw:wf5test:0", "glon-static-20261211-srs9-pilot-06"]
+    pg.evaluate("names => Promise.all(names.map(n => caches.open(n).then(c => c.put('/x', new Response(n)))))", others + mine)
+    pg.goto(BASE + "/student/index.html")
+    check(until(pg, "T.events.some(e => e.type === 'glon-sw-activated')", "act", 15), f"{tag}: activated")
+    keys = set(pg.evaluate("caches.keys()"))
+    check(all(k in keys for k in others), f"{tag}: other apps' caches kept: {sorted(k for k in keys if k in others)}")
+    check(not any(k in keys for k in mine), f"{tag}: own old version and listed legacy cache deleted")
+    pg.close()
+
+def case_i_bad(ctx, site, tag):
+    print(f"== {tag}: I a manifest that could reach other apps is refused")
+    reset(site); site.install("ref")
+    site.config("1", app="wf5test:other", purgeCaches=["glon-", "glon-sw:", "g", "glon-sw:other:"])
+    pg = ctx.new_page(); pg.goto(BASE + "/student/style.css")
+    others = ["glon-sw:other:1", "glon-sw:wf5test:other:9", "glon-worlds-static-w5.10"]
+    pg.evaluate("names => Promise.all(names.map(n => caches.open(n).then(c => c.put('/x', new Response(n)))))", others)
+    pg.goto(BASE + "/student/index.html")
+    check(until(pg, "T.events.some(e => e.type === 'glon-sw-activated')", "act", 15), f"{tag}: activated")
+    ev = [e for e in pg.evaluate("T.events") if e["type"] == "glon-sw-activated"][-1]
+    keys = set(pg.evaluate("caches.keys()"))
+    check(set(others) <= keys and ev["purged"] == [], f"{tag}: nothing of other apps deleted (purged {ev['purged']})")
+    check(sum(1 for x in ev["problems"] if x.startswith("purgeCaches: refused")) == 4 and any(x.startswith("app:") for x in ev["problems"]),
+          f"{tag}: invalid app name and 4 sweeping purge prefixes reported")
+    st = pg.evaluate("GlonSW.status()")
+    check(st["cached"] == 0 and not st["offlineReady"] and keys == set(others), f"{tag}: nothing stored, no cache created")
+    pg.close(); reset(site)
+
+def case_o(ctx, site, proxy, tag):
+    print(f"== {tag}: O offline needs a previously populated cache")
+    reset(site); site.install("ref")
+    pg = ctx.new_page(); proxy.offline = True
+    try:
+        try: pg.goto(BASE + "/student/index.html"); loaded = True
+        except Exception: loaded = False
+        check(not loaded, f"{tag}: a first visit while offline fails (no cache yet)")
+    finally:
+        proxy.offline = False
+    pg.close()
+
+def case_p(ctx, site, tag):
+    print(f"== {tag}: P protected static file listed by mistake")
+    reset(site); site.install("ref")
+    pg, ok = open_student(ctx)
+    t = pg.evaluate("fetch('/protected/notes.txt').then(async r => [r.status, r.headers.get('cache-control'), await r.text()])")
+    check(t[0] == 200 and "no-store" in (t[1] or ""), f"{tag}: /protected/notes.txt served with {t[1]!r}")
+    check(not any("/protected/" in e for e in pg.evaluate("T.cacheEntries()")), f"{tag}: and never stored, although listed")
+    pg.close()
+
 def run_browser(p, kind, site, proxy):
     with tempfile.TemporaryDirectory():
         if kind == "firefox":
@@ -231,12 +353,19 @@ def run_browser(p, kind, site, proxy):
                 check(pg.evaluate("T.progress()") == "NETWORK-ERROR", f"{kind}: offline API call fails as a network error")
                 proxy.offline = False
                 pg.evaluate("T.logout()"); c.close()
+                c = make(); case_v(c, site, proxy, kind, nav=False); c.close()
                 return
             for pilot in (["pilot-04", "pilot-06"] if kind == "chromium" else ["pilot-06"]):
                 c = make(); case_a_b(c, site, proxy, pilot, kind); c.close()
             c = make(); case_c(c, site, kind); c.close()
             if kind == "chromium": c = make(); case_d(c, site, proxy, kind); c.close()
             c = make(); case_e_f_h(c, site, proxy, kind); c.close()
+            c = make(); case_v(c, site, proxy, kind); c.close()
+            if kind == "chromium":
+                c = make(); case_i(c, site, kind); c.close()
+                c = make(); case_i_bad(c, site, kind); c.close()
+                c = make(); case_o(c, site, proxy, kind); c.close()
+                c = make(); case_p(c, site, kind); c.close()
         finally:
             b.close()
 
@@ -247,8 +376,8 @@ def unmarked(p, glon, td, site, proxy):
         b = p.chromium.launch(); c = b.new_context(); site.install("ref"); pg, ok = open_student(c)
         until(pg, "T.events.some(e => e.type === 'glon-sw-activated') || false", "act", 5)
         st = pg.evaluate("GlonSW.status()")
-        check(ok and st["offlineReady"] is False and st["cached"] == 0 and len(st["missing"]) == 6,
-              f"the worker stores nothing and reports the precache as missing ({len(st.get('missing', []))} of 6)")
+        check(ok and st["offlineReady"] is False and st["cached"] == 0 and len(st["missing"]) == 7,
+              f"the worker stores nothing and reports the precache as missing ({len(st.get('missing', []))} of 7)")
         b.close()
     finally:
         backend("GET", "/stop"); q.communicate(timeout=30)

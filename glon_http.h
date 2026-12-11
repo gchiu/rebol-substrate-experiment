@@ -130,10 +130,13 @@ typedef struct {
     const char *trusted_proxies[GLON_HTTP_POLICY_MAX];   /* --http-trusted-proxy */
     unsigned trusted_proxy_count;
     unsigned hsts;                 /* --http-hsts SECONDS; 0 = no HSTS header */
-    /* --http-static-cache revalidate (WF-5): --http-root files carry
-     * "Cache-Control: no-cache" (storable, revalidated) instead of the
-     * no-store opt-out; Glon responses always keep no-store. */
+    /* --http-static-cache revalidate (WF-5): --http-root files under one of
+     * the --http-static-public prefixes carry "Cache-Control: no-cache"
+     * (storable, revalidated) instead of the no-store opt-out; other static
+     * files and every Glon response keep no-store. */
     unsigned static_revalidate;
+    const char *static_public[GLON_HTTP_POLICY_MAX];      /* --http-static-public */
+    unsigned static_public_count;
     /* --http-bridge: drains sec/SQLite work before the response is taken;
      * returns 1 if it ran a callback, 0 if none was queued, -1 on failure.
      * The pump passed to glon_http_run then drains file work only. */

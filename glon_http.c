@@ -379,15 +379,26 @@ static int http_safe_method(const char *m) {
     return strcmp(m, "GET") == 0 || strcmp(m, "HEAD") == 0 || strcmp(m, "OPTIONS") == 0;
 }
 
-static int http_path_excepted(const char *path) {
-    for (unsigned i = 0; i < http.cfg.cross_origin_path_count; i++) {
-        const char *p = http.cfg.cross_origin_paths[i];
+/* PREFIX covers PREFIX itself and PREFIX/...; a PREFIX ending in / covers
+ * everything below it.  /hook never covers /hooks or /hook-admin. */
+static int http_path_in(const char *path, const char *const *list, unsigned count) {
+    for (unsigned i = 0; i < count; i++) {
+        const char *p = list[i];
         size_t n = strlen(p);
         if (n && strncmp(path, p, n) == 0 &&
             (path[n] == 0 || path[n] == '/' || p[n - 1] == '/'))
             return 1;
     }
     return 0;
+}
+
+static int http_path_excepted(const char *path) {
+    return http_path_in(path, http.cfg.cross_origin_paths, http.cfg.cross_origin_path_count);
+}
+
+/* WF-5: --http-static-cache revalidate applies only to these paths. */
+static int http_static_public(const char *path) {
+    return http_path_in(path, http.cfg.static_public, http.cfg.static_public_count);
 }
 
 /* 1 = the public origin, 2 = a --http-trusted-origin exception, 0 = neither. */
@@ -1447,10 +1458,26 @@ int glon_http_run(const glon_http_config *cfg, int report,
         fprintf(stderr, "glon: http: cross-origin exception: path %s\n", cfg->cross_origin_paths[i]);
     }
     {
-        extern int mg_glon_static_revalidate;      /* third_party/civetweb */
-        mg_glon_static_revalidate = cfg->static_revalidate ? 1 : 0;
-        if (cfg->static_revalidate && cfg->root && cfg->root[0])
-            fprintf(stderr, "glon: http: static files: Cache-Control: no-cache (revalidate)\n");
+        extern int (*mg_glon_static_public)(const char *);   /* third_party/civetweb */
+        if (cfg->static_revalidate && cfg->static_public_count == 0) {
+            snprintf(err, errcap, "--http-static-cache revalidate needs at least one "
+                     "--http-static-public PREFIX (the public, non-personal files)");
+            return -1;
+        }
+        if (cfg->static_public_count && !cfg->static_revalidate) {
+            snprintf(err, errcap, "--http-static-public needs --http-static-cache revalidate");
+            return -1;
+        }
+        for (unsigned i = 0; i < cfg->static_public_count; i++) {
+            if (cfg->static_public[i][0] != '/') {
+                snprintf(err, errcap, "--http-static-public %s must start with /",
+                         cfg->static_public[i]);
+                return -1;
+            }
+            fprintf(stderr, "glon: http: static files under %s: Cache-Control: no-cache (revalidate)\n",
+                    cfg->static_public[i]);
+        }
+        mg_glon_static_public = cfg->static_revalidate ? http_static_public : NULL;
     }
     snprintf(http.static_headers, sizeof http.static_headers,
              "X-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\n"

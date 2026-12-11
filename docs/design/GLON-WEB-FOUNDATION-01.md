@@ -647,3 +647,23 @@ tests-only commit.
 
 **Migration guidance:** `web/glon-sw/README.md`. Live Languages and Worlds
 deployments were not changed.
+
+### 10.1 WF-5 follow-up (owner approval of 2026-12-11, with conditions)
+
+The owner approved WF-5 and `--http-static-cache revalidate` (off by
+default), on these conditions:
+
+| Condition | How it is met |
+|---|---|
+| Only public, non-personal files cacheable; protected static files keep `no-store` | `revalidate` now applies only under `--http-static-public PREFIX` (up to 8, same boundary rule as `--http-cross-origin-path`; matched on CivetWeb's cleaned path). Other static files keep the `no-store, private` opt-out. `revalidate` without a prefix, or a prefix without `revalidate`, refuses to start. Tested directly, through `..` and encoded path tricks, and with a protected file listed in the manifest by mistake (served `no-store`, never stored). |
+| Document HTTP-cache revalidation versus the worker's cache | `web/glon-sw/README.md` "Two different caches". Finding: under `NO_CACHING` CivetWeb never answers 304, so HTTP revalidation always re-downloads the file; the worker's cache is what gives speed and offline use. 304 support was left out. |
+| Test version transitions with old pages | Case V (Chromium and Firefox): an open v1 page is told v2 activated, then gets v2 assets rather than stale v1; v1's cache is deleted; its API calls and queue still work; an asset dropped from v2 is fetched live. |
+| One app's cleanup cannot delete another app's caches | `app` must match `[a-z0-9][a-z0-9-]{0,63}` (no `:`). `purgeCaches` entries under 4 characters, or able to match any `glon-sw:` cache, are refused and reported. Case I: `glon-sw:other:1`, `glon-sw:wf5test-old:3`, `glon-worlds-static-*` and `glon-swx` survive activation. A manifest named `wf5test:other` with `purgeCaches` `glon-`, `glon-sw:`, `g` and `glon-sw:other:` deletes nothing, stores nothing and reports 5 problems. |
+| Caddy preserves the intended headers | `caddy_headers_test.py` (24 checks) with Caddy v2.11.9 (the VPS binary) configured like the Languages deployment (`reverse_proxy`, `encode gzip zstd`, `request_header -X-Glon-Teacher`, `basic_auth`). Public files keep exactly `no-cache` (with ETag and Last-Modified) for GET, HEAD, `Range` and gzip. Non-public, protected and Glon answers keep `no-store`. Caddy adds no `Expires`, `Age` or `max-age`. Seven path tricks against the protected route all get 401. CI installs Ubuntu's `caddy` package. |
+| Offline needs a previously populated cache | README "Offline needs a populated cache". Case O: a first visit while offline fails. |
+| Safari/WebKit outstanding | Recorded in the README and as an open engineering issue. Chromium iPhone emulation is not Safari acceptance. |
+
+Cost after the follow-up: `.text` +1,412 bytes at `-O2` in `MODULES=http`
+server relative to WF-4; worker 10,817 bytes (4,110 gzipped).
+`make web-foundation-sw-test`: 24 Caddy checks and 170 browser checks, green
+on 3 consecutive runs.

@@ -8,9 +8,10 @@
  * (exact paths in `precache` and `assets`, or path prefixes in
  * `assetPrefixes`), and only responses that are 200, same-origin ("basic"),
  * without Cache-Control no-store or private, and without Vary on Cookie or
- * Authorization.  A Glon server marks its --http-root files storable with
- * --http-static-cache revalidate; everything a Glon program answers carries
- * no-store and is never kept.
+ * Authorization.  A Glon server marks --http-root files storable only under
+ * its --http-static-public prefixes (--http-static-cache revalidate); other
+ * static files and everything a Glon program answers carry no-store and are
+ * never kept, even if listed here.
  *
  * What it never touches: non-GET requests, other origins, requests carrying
  * Authorization, and every path under `networkOnly` (default /api/).  These go
@@ -31,15 +32,23 @@
 importScripts("glon-sw-config.js");
 
 const CFG = self.GLON_SW_CONFIG || {};
-const APP = String(CFG.app || "app");
-const VERSION = String(CFG.version || "0");
-const PREFIX = "glon-sw:" + APP + ":";
-const CACHE = PREFIX + VERSION;
-
 /* The manifest is checked each time the worker starts; an entry that could
- * reach private data is dropped (and reported to pages as a problem) rather
- * than trusted. */
+ * reach private data, or another application's caches, is dropped (and
+ * reported to pages as a problem) rather than trusted. */
 const problems = [];
+
+/* Cache names are "glon-sw:<app>:<version>".  The app name may not contain
+ * ":", so one app's prefix can never match another app's caches on the same
+ * origin ("glon-sw:lang:" does not match "glon-sw:lang-2:" or
+ * "glon-sw:lang:x:..." of an app named "lang:x").  With an invalid name the
+ * worker stores nothing and deletes only valid purgeCaches. */
+const APP_OK = typeof CFG.app === "string" && /^[a-z0-9][a-z0-9-]{0,63}$/.test(CFG.app);
+if (!APP_OK) problems.push("app: must be 1-64 of a-z 0-9 - (got " + JSON.stringify(CFG.app) + "); nothing is cached");
+const APP = APP_OK ? CFG.app : "";
+const VERSION = String(CFG.version || "0");
+const ROOT_PREFIX = "glon-sw:";
+const PREFIX = ROOT_PREFIX + APP + ":";
+const CACHE = PREFIX + VERSION;
 function paths(list, what) {
   const out = [];
   for (const p of Array.isArray(list) ? list : []) {
@@ -58,13 +67,23 @@ function allowed(list, what) {
     return true;
   });
 }
-const PRECACHE = allowed(CFG.precache, "precache");
-const ASSETS = new Set(PRECACHE.concat(allowed(CFG.assets, "assets")));
-const ASSET_PREFIXES = allowed(CFG.assetPrefixes, "assetPrefixes").filter((p) => {
+const PRECACHE = APP_OK ? allowed(CFG.precache, "precache") : [];
+const ASSETS = new Set(APP_OK ? PRECACHE.concat(allowed(CFG.assets, "assets")) : []);
+const ASSET_PREFIXES = (APP_OK ? allowed(CFG.assetPrefixes, "assetPrefixes") : []).filter((p) => {
   if (!p.endsWith("/") || p === "/") { problems.push("assetPrefixes: must end with / and not be /: " + p); return false; }
   return true;
 });
-const PURGE = (Array.isArray(CFG.purgeCaches) ? CFG.purgeCaches : []).filter((p) => typeof p === "string" && p && !p.startsWith(PREFIX));
+/* purgeCaches names caches of older, non-reference workers of this app (for
+ * example the pilot workers' "glon-static-").  An entry may not reach any
+ * reference-worker cache ("glon-sw:..." of this or another app; this app's
+ * own old versions are deleted anyway) and must be at least 4 characters, so
+ * "", "g" or "glon-sw" cannot sweep the origin. */
+const PURGE = (Array.isArray(CFG.purgeCaches) ? CFG.purgeCaches : []).filter((p) => {
+  if (typeof p !== "string" || p.length < 4 || p.startsWith(ROOT_PREFIX) || ROOT_PREFIX.startsWith(p)) {
+    problems.push("purgeCaches: refused: " + JSON.stringify(p)); return false;
+  }
+  return true;
+});
 const FALLBACKS = CFG.navigateFallback && typeof CFG.navigateFallback === "object" ? CFG.navigateFallback : {};
 const RANGE_FILL = CFG.rangeFill !== false;
 
@@ -82,7 +101,7 @@ function storable(res) {
 }
 
 async function put(req, res) {
-  if (!storable(res)) {
+  if (!APP_OK || !storable(res)) {
     /* release the unread body, or its connection stays held (install then
      * stalls once the browser's per-host connection pool is used up) */
     if (res && res.body) res.body.cancel().catch(() => {});
@@ -113,7 +132,7 @@ self.addEventListener("activate", (event) => {
     const purged = [];
     for (const k of await caches.keys()) {
       if (k === CACHE) continue;
-      if (k.startsWith(PREFIX) || PURGE.some((p) => k.startsWith(p))) { await caches.delete(k); purged.push(k); }
+      if ((APP_OK && k.startsWith(PREFIX)) || PURGE.some((p) => k.startsWith(p))) { await caches.delete(k); purged.push(k); }
     }
     await self.clients.claim();
     for (const c of await self.clients.matchAll({ includeUncontrolled: true, type: "window" }))
@@ -125,6 +144,11 @@ self.addEventListener("message", (event) => {
   const d = event.data || {};
   if (d.type !== "glon-sw-status" || !event.source) return;
   event.waitUntil((async () => {
+    if (!APP_OK) {
+      event.source.postMessage({ type: "glon-sw-status", app: null, version: VERSION, offlineReady: false,
+                                 missing: [], cached: 0, problems: problems.slice() });
+      return;
+    }
     const c = await caches.open(CACHE);
     const missing = [];
     for (const p of PRECACHE) if (!(await c.match(p))) missing.push(p);
@@ -175,6 +199,7 @@ self.addEventListener("fetch", (event) => {
         if (isListed && !url.search) put(path, res.clone()).catch(() => {});
         return res;
       } catch (e) {
+        if (!APP_OK) return offlinePage();
         const c = await caches.open(CACHE);
         const hit = (isListed && await c.match(path)) ||
                     (FALLBACKS[path] && await c.match(FALLBACKS[path])) ||
