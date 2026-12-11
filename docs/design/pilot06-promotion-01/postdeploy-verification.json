@@ -1,0 +1,79 @@
+{
+  "build": "20261211-srs9-pilot-06",
+  "url": "https://learn.tungjung.nz/student/",
+  "https": {
+    "student": 200,
+    "teacher_no_auth": 401,
+    "teacher_api_no_auth": 401,
+    "teacher_auth": 200,
+    "teacher_api_auth": 200,
+    "student_on_teacher_api": 401,
+    "issuer": "Let's Encrypt CN=YE1",
+    "valid_to": "2027-03-11"
+  },
+  "dashboard": {
+    "progress": "5 active students",
+    "default_rows": 5,
+    "inactive_rows": 225,
+    "all_rows": 230
+  },
+  "teacher_api": {
+    "progress": {
+      "status": 200,
+      "students": 5
+    },
+    "students": {
+      "status": 200,
+      "total": 230,
+      "statuses": {
+        "active": 5,
+        "archived": 224,
+        "quarantined": 1
+      }
+    },
+    "enable_pilot05": 200,
+    "disable_pilot05": 200
+  },
+  "student_auth": {
+    "graham_login": 200,
+    "graham_sync": 200,
+    "graham_logout": 200,
+    "pilot05": 401,
+    "editdemo2": 401
+  },
+  "tutorial": {
+    "test": "20/20",
+    "tutorial_html_sha256": "855fe1cdbd5ba2e3753b29e93ac0d6146b97cfff85b7648d571afd08b6ebf87d",
+    "asset_version": "tut-20261211b"
+  },
+  "database": {
+    "students": 230,
+    "statuses": {
+      "active": 5,
+      "archived": 224,
+      "quarantined": 1
+    },
+    "sessions": 1434,
+    "lesson_rows": 17719,
+    "active_sessions": 0,
+    "genuine_credentials_unchanged": true,
+    "integrity": "ok",
+    "candidate_db_used": false
+  },
+  "logs": {
+    "requests_30m": 172,
+    "statuses": {
+      "301": 38,
+      "401": 103,
+      "200": 31
+    },
+    "5xx": 0,
+    "nrestarts": 0
+  },
+  "existing_sites": {
+    "canto.tungjung.nz": 301,
+    "preview.canto.tungjung.nz": 301,
+    "tungjung.nz": 200,
+    "www.tungjung.nz": 200
+  }
+}

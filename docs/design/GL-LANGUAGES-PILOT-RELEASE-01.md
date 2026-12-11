@@ -4,12 +4,11 @@ Date: 2026-12-10
 Status: **conditions 2–5 complete; condition 1 prepared but blocked on operator DNS and the root edge Caddy**
 Independent acceptance: conditional PASS, report commit `b7acf1db`
 
-**UX promotion status (2026-12-10):** the classroom is back on
-`20261210-srs9-pilot-04`. The pilot-05 UX promotion was reverted after
-independent review found situational-role and encouragement defects and a
-720×450 character-panel problem. The corrected preview is
-`20261210-player-ux-02`; classroom re-promotion awaits Claude's independent
-verification. See `docs/design/GL-LANGUAGES-PLAYER-UX-CORRECTIONS-02.md`.
+**Current classroom build (2026-12-11):** `20261211-srs9-pilot-06` with the
+corrected player, Claude final tutorial `tut-20261211b` and the active/archived
+teacher dashboard filter. The five genuine accounts remain active, `pilot05`
+quarantined, and the cleaned live database was preserved. See
+`docs/design/GL-LANGUAGES-PILOT06-PROMOTION-01.md`.
 
 Scope: accounts staging 9456 only. Production, preview, the canonical runtime and both independent suites were not changed.
 

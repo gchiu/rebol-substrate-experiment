@@ -476,6 +476,21 @@ integrity ok); no test rows were deleted. The dashboard filter was copied into
 the pilot-06 candidate and its bundle regenerated. See
 `docs/design/GL-LANGUAGES-PILOT-DATABASE-CLEANUP-01.md`.
 
+**Pilot-06 classroom promotion (2026-12-11).** Build
+`20261211-srs9-pilot-06` is live at `https://learn.tungjung.nz/student/` with
+the corrected player-ux-02, Claude final tutorial `01d1f17a`/`tut-20261211b`,
+70 prompt-role sidecars, active/archived teacher filter and the cleaned live
+database. Preconditions confirmed 5 active genuine students, pilot05
+quarantined, 224 archived, 0 active sessions. Pre-deploy backup
+`backups/pilot06-pre-deploy-20261211T012724Z` (DB `6ade9c4b…`) preserves the
+cleaned live DB; the candidate DB was not used. Six public HTTPS checks pass,
+teacher dashboard defaults to 5 active with 5/225/230 filter counts, genuine
+login/sync/logout 200, pilot05 and archived test login 401, tutorial tests
+20/20, 0 5xx and `NRestarts=0`. Existing canto/preview/apex sites unaffected.
+Candidate 9458/9467 services were stopped; candidate tree/bundle retained.
+Claude independent post-deployment UX/persistence verification and G13 closure
+are pending. See `docs/design/GL-LANGUAGES-PILOT06-PROMOTION-01.md`.
+
 **Pilot UX release 02 candidate (2026-12-11).** Claude independently approved
 player-ux-02 for classroom promotion with conditions: new build id,
 presentation-only diff, tutorial recaptured against the promoted build and
@@ -814,6 +829,10 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   cleanup: 5 genuine active, 224 archived test accounts, pilot05 quarantined,
   sessions revoked, teacher active/archived/all filter, full regression dataset
   archived and genuine credentials/progress preserved.
+- `docs/design/GL-LANGUAGES-PILOT06-PROMOTION-01.md` — 2026-12-11, build
+  `20261211-srs9-pilot-06` deployed with corrected player, Claude final
+  tutorial and dashboard filter; live DB preserved, six HTTPS checks, tutorial
+  20/20, candidate services stopped, Claude post-deploy verification pending.
 - `DESIGN.md` — normative design principles (the Substrate Principle; the
   persistent interpreter/application model).
 - `R0-S1-PHASE1.md`, `R0-S1-RESULTS.md`, `R0-ARCHITECTURE.md` — R0-on-S1.

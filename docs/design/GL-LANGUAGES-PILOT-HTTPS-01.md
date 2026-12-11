@@ -4,7 +4,7 @@ Date: 2026-12-11
 Status: **PASS — public HTTPS operational at learn.tungjung.nz; certificate,
 student access, teacher access and upstream TLS verification verified**
 Policy: `docs/GLON-LANGUAGES-RELEASE-POLICY.md` (G10 public TLS)
-Live classroom upstream: `20261210-srs9-pilot-04` on `127.0.0.1:9456`
+Live classroom upstream: `20261211-srs9-pilot-06` on `127.0.0.1:9456`
 Candidate pilot-06: isolated on `9467`; **not promoted**
 
 ## 1. DNS and current edge
@@ -75,7 +75,7 @@ Live results after the root install and Host correction:
 | Teacher page, teacher auth | 200 |
 | Teacher API, teacher auth | 200 |
 | Teacher API with student credential | 401 |
-| Build behind the edge | `20261210-srs9-pilot-04` |
+| Build behind the edge | `20261211-srs9-pilot-06` |
 
 Transport verification on the temporary edge remains:
 
@@ -178,10 +178,8 @@ student on teacher api 401
 The student host does not show the shared staging basic-auth prompt. The
 teacher dashboard remains behind the teacher credential.
 
-Current classroom build behind the edge is `20261210-srs9-pilot-04`. It will
-change to pilot-06 only after Claude’s final tutorial capture and the gated
-deployment; the edge block itself does not change because it always targets
-9456.
+Current classroom build behind the edge is `20261211-srs9-pilot-06`; the edge
+block itself is unchanged because it always targets 9456.
 
 ## 6. Rollback
 

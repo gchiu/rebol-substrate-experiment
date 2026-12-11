@@ -1,12 +1,12 @@
 # GL-LANGUAGES-PILOT-UX-RELEASE-02
 
 Date: 2026-12-11
-Status: **classroom release candidate prepared and tested; final tutorial installed;
-combined player + tutorial + dashboard deployment pending operator release (G13)**
+Status: **DEPLOYED — classroom pilot-06 with player-ux-02, final tutorial and
+dashboard filter; Claude post-deployment verification pending (G13)**
 Policy: `docs/GLON-LANGUAGES-RELEASE-POLICY.md`
 Claude approval: `viking://resources/glon-languages/player-ux-02-independent-verification.md`
-Live classroom: `20261210-srs9-pilot-04` (unchanged)
-Candidate build: **`20261211-srs9-pilot-06`**
+Live classroom: `20261211-srs9-pilot-06` (unchanged)
+Build: **`20261211-srs9-pilot-06`** (deployed 2026-12-11)
 
 ## 1. Approval and conditions
 

@@ -1,0 +1,44 @@
+{
+  "build_before": "20261210-srs9-pilot-04",
+  "students": 230,
+  "statuses": {
+    "active": 5,
+    "archived": 224,
+    "quarantined": 1
+  },
+  "sessions": 1433,
+  "lesson_rows": 17719,
+  "active_sessions": 0,
+  "genuine": [
+    {
+      "id": 247,
+      "username": "pilot01",
+      "status": "active"
+    },
+    {
+      "id": 248,
+      "username": "pilot02",
+      "status": "active"
+    },
+    {
+      "id": 249,
+      "username": "pilot03",
+      "status": "active"
+    },
+    {
+      "id": 250,
+      "username": "pilot04",
+      "status": "active"
+    },
+    {
+      "id": 251,
+      "username": "pilot05",
+      "status": "quarantined"
+    },
+    {
+      "id": 254,
+      "username": "graham",
+      "status": "active"
+    }
+  ]
+}

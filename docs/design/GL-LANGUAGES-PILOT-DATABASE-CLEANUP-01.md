@@ -168,9 +168,9 @@ Screenshots: `dashboard-active.png`, `dashboard-archived.png`.
   candidate; `tests/tutorial.js` now requires “Reading the prompt” instead of
   the removed “Coming to the classroom” section.
 - Candidate tutorial test: **20/20**.
-- The live classroom remains pilot-04. The combined player + tutorial +
-  dashboard release is prepared but not deployed; it waits for the operator’s
-  coordinated pilot-06 release and Claude’s post-deployment check.
+- The combined player + final tutorial + dashboard release was deployed as
+  `20261211-srs9-pilot-06` on 2026-12-11. The live database was preserved;
+  Claude’s post-deployment UX/persistence check remains open for G13.
 
 ## 8. Rollback
 

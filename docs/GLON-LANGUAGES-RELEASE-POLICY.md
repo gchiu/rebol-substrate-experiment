@@ -641,13 +641,13 @@ This snapshot is context, not a substitute for the release record.
 | Area | Status |
 |---|---|
 | Curriculum preview | Build `20261210-player-ux-02` on 9466; corrected prompt roles, 720×450 character panel and tutorial `tut-20261211` verified |
-| Student classroom pilot | Build `20261210-srs9-pilot-04` on 9456; database cleanup PASS — 5 genuine active, 224 archived test accounts, `pilot05` quarantined; candidate `20261211-srs9-pilot-06` with final tutorial and dashboard filter prepared but not deployed |
+| Student classroom pilot | Build `20261211-srs9-pilot-06` deployed; 5 genuine active, 224 archived test accounts, `pilot05` quarantined; cleaned live DB preserved; final tutorial and dashboard filter live |
 | Pilot runtime | `df12b5f` rebuilt `-O2`, `196288e4…`, server profile |
 | Pilot services | `glon-accounts-staging.service`, `glon-accounts-caddy.service` enabled/active, `NRestarts=0` |
 | Pilot TLS | **PASS** — `learn.tungjung.nz` public HTTPS on Let’s Encrypt; Host-header correction and staging-CA upstream verification verified; canto/preview sites unaffected |
 | Independent acceptance | SRS9 conditional PASS (`b7acf1db`); conditions 2–5 evidenced; final post-condition verification should be recorded |
 | Public production | Old `canto.tungjung.nz` presentation3 deployment; current 70-lesson release **not** accepted for public production |
-| Tutorial | Preview `tut-20261211`; candidate final `tut-20261211b` installed, tests 20/20; G13 pending combined deployment |
+| Tutorial | Final `tut-20261211b` live; tests 20/20; G13 post-deployment Claude UX/persistence check pending |
 | Native review | Register open (78 items + 5 word entries); 0/3,201 audio clips approved; badges mandatory |
 | Canonical runtime | Not merged; D1 open |
 | Open blockers | Final tutorial capture/G13, post-deploy Claude UX/persistence check, public TLS/DNS/edge, R1, N1, native review, D1 for canonical, policy GitHub push |
