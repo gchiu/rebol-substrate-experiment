@@ -4,7 +4,7 @@
   "candidate_url": "https://160.30.240.168:9469/student/",
   "candidate_auth": "outer basic auth canto (staging); self-signed certificate",
   "bundle": "docs/design/shared-device-privacy-01/pilot-09-shared-device-candidate.tar.gz",
-  "bundle_sha256": "14bdf07c54c0ac91acbe217f61b6da017a53fbf6d0a96128cec7a66f9db641d5",
+  "bundle_sha256": "622d36dc1ed2caee495c5feab694044d6a423a56d9f2c8f3e7d6cefadc248fb5",
   "hashes": {
     "version.js": "35deeb50fb3081686b8b46e3ddc8dfd1440acdf3708ef119cf19fab92098a769",
     "sw.js": "106a3f5337aa0c9fddb34e90a02d398eaf9cbbca6666d892c047ad717ce4e5e8",

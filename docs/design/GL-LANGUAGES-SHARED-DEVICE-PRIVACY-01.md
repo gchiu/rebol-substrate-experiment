@@ -81,6 +81,8 @@ read or rendered.
   its queue. Normal pilot-09 clients send the token on every API call.
 - The server check is deliberate defence in depth: it closes the race where a
   tab checks the session and the cookie changes before the pull.
+- A page restored from the back/forward cache reloads through the session check
+  instead of trusting the restored DOM.
 
 ### 2.4 Pending progress is merged, never discarded
 
@@ -115,7 +117,7 @@ student has not signed in online once since this build.
 | Tree | `/var/tmp/glon-card-accounts-stage/candidate-pilot-09/web` |
 | URL | `https://160.30.240.168:9469/student/` (staging auth, self-signed) |
 | Bundle | `docs/design/shared-device-privacy-01/pilot-09-shared-device-candidate.tar.gz` |
-| Bundle SHA-256 | `14bdf07c54c0ac91acbe217f61b6da017a53fbf6d0a96128cec7a66f9db641d5` |
+| Bundle SHA-256 | `622d36dc1ed2caee495c5feab694044d6a423a56d9f2c8f3e7d6cefadc248fb5` |
 | `student/cloud.js` | `add76d93…` |
 | `student/learner.js` | `2373e3e9…` |
 | `student/app.js` | `c9e81acc…` |
@@ -201,6 +203,7 @@ temporary accounts `p09a`, `p09b` and `p09demo` were removed.
 | Stale-tab server fence | **403** with old/missing CSRF | `csrf-fence.txt` |
 | Legacy migration + poisoned binding | PASS | `migration.txt` |
 | Offline unlock (wrong/right password, sync) | PASS | `offline-unlock.txt` |
+| Back/forward-cache restore after sign-out | PASS (locked, no name) | `bfcache.txt` |
 
 Key stale-tab result: A's tab locked when B signed in; B saw no A data; A's
 pending row survived B's sign-in; A's tab synced it after signing back in; B's
