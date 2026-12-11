@@ -53,7 +53,7 @@ Bold (SIL OFL). The font is not shipped; only the raster icons are.
 | Tree | `/var/tmp/glon-card-accounts-stage/candidate-pilot-08/web` |
 | URL | `https://160.30.240.168:9468/student/` (outer `canto` auth, self-signed) |
 | Bundle | `docs/design/pilot-pwa-01/pilot-08-pwa-candidate.tar.gz` |
-| Bundle SHA-256 | `ff99373f68a2472a321622562e5571ba2a288ad5b4966f66ded55f0d39492a30` |
+| Bundle SHA-256 | `fbef73bc2a72df16c5121f6d23f4d968b597249f31faa0bbec7f4263930db484` |
 | `version.js` | `1c45e178…` |
 | `sw.js` | `1bdb36e0…` |
 | `student/cloud.js` | `48ad914f…` (account isolation) |
