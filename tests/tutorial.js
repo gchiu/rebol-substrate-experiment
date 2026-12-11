@@ -32,7 +32,7 @@ const REQUIRED_TEXT = [
   "Building sentences",
   "Daily review",
   "Saving your progress",
-  "Coming to the classroom",
+  "Reading the prompt",
   "On a phone",
 ];
 

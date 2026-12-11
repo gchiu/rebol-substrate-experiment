@@ -1,16 +1,32 @@
 {
   "date": "2026-12-11",
   "dns": "learn.tungjung.nz A 160.30.240.168",
+  "public_https": {
+    "certificate_subject": "CN=learn.tungjung.nz",
+    "issuer": "Let's Encrypt CN=YE1",
+    "valid_from": "2026-12-11T00:05:50Z",
+    "valid_to": "2027-03-11T00:05:49Z",
+    "student_no_auth": 200,
+    "teacher_no_auth": 401,
+    "teacher_api_no_auth": 401,
+    "teacher_auth": 200,
+    "teacher_api_auth": 200,
+    "student_on_teacher_api": 401,
+    "build": "20261210-srs9-pilot-04"
+  },
+  "host_header_correction": {
+    "reason": "Caddy 2.11.9 rewrites the upstream Host; learn-host routing requires the original hostname",
+    "directive": "header_up Host learn.tungjung.nz"
+  },
   "upstream_tls_verification": {
     "trusted_staging_ca": 200,
     "without_staging_ca": 502,
     "note": "temporary edge on 9468 with the same reverse_proxy transport"
   },
-  "edge_access": {
-    "student_no_auth": 200,
-    "teacher_no_auth": 401,
-    "teacher_auth": 200,
-    "teacher_api_student": 401
-  },
-  "public_443": "pending root Caddy install/reload via sudo"
+  "existing_sites": {
+    "canto.tungjung.nz": {"https": 301, "issuer": "Let's Encrypt CN=YE1", "student": 401},
+    "preview.canto.tungjung.nz": {"https": 301, "issuer": "Let's Encrypt CN=YE1", "student": 401},
+    "tungjung.nz": {"https": 200, "ip": "35.185.44.232"},
+    "www.tungjung.nz": {"https": 200, "ip": "35.185.44.232"}
+  }
 }

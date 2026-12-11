@@ -1,0 +1,47 @@
+{
+  "post_cleanup_sha256": "1543b1ff691b985b9ca87b8bc9255990c304c63729a5f7094865f1245945495c",
+  "size": 27291648,
+  "integrity": "ok",
+  "students": 230,
+  "sessions": 1433,
+  "lessons": 17719,
+  "statuses": {
+    "active": 5,
+    "archived": 224,
+    "quarantined": 1
+  },
+  "active_sessions": 0,
+  "genuine": [
+    {
+      "id": 254,
+      "username": "graham",
+      "status": "active"
+    },
+    {
+      "id": 247,
+      "username": "pilot01",
+      "status": "active"
+    },
+    {
+      "id": 248,
+      "username": "pilot02",
+      "status": "active"
+    },
+    {
+      "id": 249,
+      "username": "pilot03",
+      "status": "active"
+    },
+    {
+      "id": 250,
+      "username": "pilot04",
+      "status": "active"
+    },
+    {
+      "id": 251,
+      "username": "pilot05",
+      "status": "quarantined"
+    }
+  ],
+  "genuine_progress": 0
+}

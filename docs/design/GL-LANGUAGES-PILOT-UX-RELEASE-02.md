@@ -1,8 +1,8 @@
 # GL-LANGUAGES-PILOT-UX-RELEASE-02
 
 Date: 2026-12-11
-Status: **classroom release candidate prepared and tested; deployment pending
-Claude’s final tutorial regeneration and verification (G13 open)**
+Status: **classroom release candidate prepared and tested; final tutorial installed;
+combined player + tutorial + dashboard deployment pending operator release (G13)**
 Policy: `docs/GLON-LANGUAGES-RELEASE-POLICY.md`
 Claude approval: `viking://resources/glon-languages/player-ux-02-independent-verification.md`
 Live classroom: `20261210-srs9-pilot-04` (unchanged)
@@ -33,11 +33,12 @@ condition 4 remain open.
 | Candidate tree | `/var/tmp/glon-card-accounts-stage/candidate-pilot-06/web` |
 | Candidate URL | `https://160.30.240.168:9467/student/` |
 | Candidate bundle | `https://160.30.240.168:9466/candidate/pilot-06/pilot-06-presentation.tar.gz` |
-| Bundle SHA-256 | `e8e3764698016c4777f1824ee3910ec2571f1d868982d37eafbe5f087039bd61` |
-| Bundle size | 96 KB, 86 files |
+| Bundle SHA-256 | `3d2638081927fc46a288689dba80b6b4467b516b1fba9f1fa20ef0d0d93b3ade` |
+| Bundle size | 100 KB, 87 files |
 | `host.js` | `7d6333fc…`, 97,215 bytes |
 | `style.css` | `f6544007…`, 31,173 bytes |
 | `student/app.js` | `95b593a3…`, 62,409 bytes |
+| `classroom/progress.html` | `5026d3b6…`, active/archived/all filter |
 | `version.js` | `75354b23…` |
 | `cloud.js` | `1fbb8a91…` (unchanged) |
 | `learner.js` | `b768e023…` (unchanged) |
@@ -57,7 +58,7 @@ Changed relative to pilot-04:
 - `style.css` — player-ux-02 presentation CSS, build stamp updated;
 - `student/app.js` — only the prompt-role loader and its call;
 - `prompt-roles/` — 70 corrected sidecars;
-- tutorial files — Claude `e34ba1e6` placeholder, `tut-20261211`;
+- tutorial files — Claude final `01d1f17a`, `tut-20261211b`;
 - build-version strings in 13 HTML/JS/CSS/JSON files;
 - `deploy-meta.json`.
 
@@ -84,7 +85,7 @@ Run against the isolated candidate on 9467:
 | Genuine encouragement | PASS — retained |
 | 720×450 popup | PASS — 11.8 ms in-page, 5.7 ms mouse |
 | 720×450 stroke | PASS — 4/11 → 5/11 |
-| Tutorial | PASS — 20/20 |
+| Tutorial | PASS — 20/20, final `tut-20261211b` |
 | Page errors | 0 |
 
 Candidate DB after the test was reset to the pre-test copy:
@@ -94,7 +95,9 @@ Evidence: `docs/design/pilot-06/`.
 
 ## 5. Updated tutorial test
 
-`tests/tutorial.js` replaces the obsolete December 4–6 checks. It asserts:
+`tests/tutorial.js` replaces the obsolete December 4–6 checks. The final guide
+removes “Coming to the classroom” and adds “Reading the prompt”; the one-line
+test update is included. It asserts:
 
 - the guide and all assets return 200;
 - at least 30 images, all loaded;
@@ -112,37 +115,31 @@ Result: **20/20 passed** against the preview and the candidate. This is
 stronger than the old file-existence checks and does not weaken a meaningful
 assertion.
 
-## 6. Claude access and final tutorial capture
+## 6. Final tutorial and candidate access
+
+Claude delivered the final tutorial `01d1f17a` / `tut-20261211b`. It is
+installed in the candidate and `TESTED-BUILD.json` names
+`20261211-srs9-pilot-06`. The guide replaces “Coming to the classroom” with
+“Reading the prompt”; `tests/tutorial.js` was updated to the new section and
+passes 20/20.
 
 The candidate bundle is published at the URL above (outer basic auth
-`canto:test`). It contains every changed presentation file, all 70 sidecars,
-the updated tutorial test and the generator/audit tools. Tutorial assets are
-not in the bundle; Claude already has `e34ba1e6` in
-`integrations/glon-languages-tutorial/`.
-
-Claude should:
-
-1. Apply the bundle to a pilot-04 classroom copy, or use the full candidate
-   tree on the host.
-2. Install the tutorial from `e34ba1e6`.
-3. Capture screenshots and the walkthrough against
-   **`20261211-srs9-pilot-06`**, not pilot-04.
-4. Remove the “Coming to the classroom” section and its word-panel sentence.
-5. Update `tutorial/TESTED-BUILD.json` to the candidate build and hashes.
-6. Return the tutorial assets and `TESTED-BUILD.json` for deployment.
+`canto:test`). It contains the changed player files, all 70 sidecars, the
+updated tutorial test, generator/audit tools and the teacher dashboard filter.
 
 The candidate teacher credential is in a mode-0600 file on the candidate host:
 `candidate-pilot-06/private-candidate-teacher.txt`. It is not in Git or
 OpenViking. The operator can relay it if Claude uses the live candidate URL.
 
-## 7. Planned deployment (not performed)
+## 7. Combined deployment plan (not yet performed)
 
-After Claude returns the final tutorial:
+Claude’s final tutorial is now installed in the candidate. The combined release
+is ready:
 
 1. Take a fresh rollback package: web, app, Caddyfile and consistent database
    backup with integrity check and restore rehearsal.
-2. Install the candidate presentation files and final tutorial into the live
-   web root by reviewed diff only.
+2. Install the candidate presentation files, final tutorial and the
+   active/archived teacher filter into the live web root by reviewed diff only.
 3. Keep `app9457.glon`, Caddy, cloud/learner/scheduler, curriculum and runtime
    unchanged.
 4. Restart the persistent backend; verify `NRestarts=0`, `/student/` 200,
@@ -175,4 +172,4 @@ backup; no schema or runtime change is involved.
 - OpenViking: `glon-languages/pilot-06-candidate.md`; release policy snapshot
   updated.
 - Candidate bundle: URL above; SHA-256
-  `e8e3764698016c4777f1824ee3910ec2571f1d868982d37eafbe5f087039bd61`.
+  `3d2638081927fc46a288689dba80b6b4467b516b1fba9f1fa20ef0d0d93b3ade`.

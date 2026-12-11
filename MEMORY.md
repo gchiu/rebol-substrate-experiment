@@ -445,18 +445,36 @@ centred 448 px panel. 1,002 cards across 70 lessons have roles. Validated at
 accepted 9456 pilot, accounts, scheduler and runtime are unchanged. See
 `docs/design/GL-LANGUAGES-PLAYER-UX-REFINEMENT-01.md`.
 
-**Pilot HTTPS edge prepared (2026-12-11).** `learn.tungjung.nz` now resolves
-to `160.30.240.168`. The root edge Caddy (`/etc/caddy/Caddyfile`, root-only,
-no admin endpoint) needs the prepared `learn.tungjung.nz` site block; the old
-snippet used `tls_insecure_skip_verify`, which was replaced with
-`tls_trusted_ca_certs /etc/caddy/glon-staging-root-ca.crt` plus
-`tls_server_name learn.tungjung.nz`. A temporary edge proved trusted upstream
-200 and untrusted 502, student 200, teacher 401 without auth and 200 with
-teacher auth. Exact sudo install/validate/`SIGUSR1` commands and a public-trust
-verifier are in `docs/design/GL-LANGUAGES-PILOT-HTTPS-01.md`; public 443 remains
-pending the operator sudo because this account has no passwordless sudo. The
-edge targets live classroom pilot-04 on 9456; candidate pilot-06 on 9467 is not
-promoted.
+**Pilot HTTPS operational (2026-12-11).** `learn.tungjung.nz` resolves to
+`160.30.240.168` and now serves publicly trusted Let’s Encrypt HTTPS
+(CN=learn.tungjung.nz, valid to 2027-03-11). Caddy 2.11.9 rewrote the upstream
+Host, causing the initial student 401; the root edge now pins
+`header_up Host learn.tungjung.nz`. The block still verifies the staging
+upstream against `/etc/caddy/glon-staging-root-ca.crt` with
+`tls_server_name learn.tungjung.nz`, not `tls_insecure_skip_verify`. All six
+checks pass: student 200, teacher/teacher API 401 without auth and 200 with
+teacher auth, student on teacher API 401. Existing canto and preview sites keep
+their public certificates/redirects; apex and www remain on 35.185.44.232. The
+public edge targets live classroom pilot-04; candidate pilot-06 remains
+isolated on 9467 and unpromoted. See
+`docs/design/GL-LANGUAGES-PILOT-HTTPS-01.md`.
+
+**Pilot database cleanup (2026-12-11).** Before real enrolment, the live
+accounts DB was reduced from 225 active/5 quarantined (230 total) to
+**5 active genuine students** (`graham`, `pilot01`–`pilot04`), **224 archived**
+historical test accounts and **`pilot05` quarantined**. Genuine IDs 247–250 and
+254, credentials, roles and zero progress rows were preserved byte-for-byte;
+224 test accounts were set to `archived` and all their sessions revoked (0
+active sessions). Genuine logins/sync/logout 200 from both IP and
+`learn.tungjung.nz`; pilot05 with its correct password and archived `editdemo2`
+both 401. The teacher dashboard now defaults to the 5 active students with an
+Active / Archived-disabled / All filter (5 / 225 / 230 rows) and teacher
+enable-disable still works. Full pre-cleanup DB and complete 17,719-row
+regression dataset archived at
+`backups/regression-dataset-20261211T011458Z/accounts.db` (SHA-256 `a3b494d6…`,
+integrity ok); no test rows were deleted. The dashboard filter was copied into
+the pilot-06 candidate and its bundle regenerated. See
+`docs/design/GL-LANGUAGES-PILOT-DATABASE-CLEANUP-01.md`.
 
 **Pilot UX release 02 candidate (2026-12-11).** Claude independently approved
 player-ux-02 for classroom promotion with conditions: new build id,
@@ -789,9 +807,13 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   candidate endpoint/bundle for Claude, new 20-check tutorial test, regression
   evidence, and the pending final tutorial/G13 deployment plan.
 - `docs/design/GL-LANGUAGES-PILOT-HTTPS-01.md` — 2026-12-11, `learn.tungjung.nz`
-  DNS verified; root-edge site block with staging-CA upstream verification,
-  exact sudo install/validate/USR1-reload commands, rollback and public-trust
-  verifier; public 443 pending operator sudo.
+  public HTTPS PASS on Let’s Encrypt; `header_up Host` correction for Caddy
+  2.11.9, staging-CA upstream verification, six access checks, existing-site
+  regression and rollback/reinstall commands.
+- `docs/design/GL-LANGUAGES-PILOT-DATABASE-CLEANUP-01.md` — 2026-12-11, live DB
+  cleanup: 5 genuine active, 224 archived test accounts, pilot05 quarantined,
+  sessions revoked, teacher active/archived/all filter, full regression dataset
+  archived and genuine credentials/progress preserved.
 - `DESIGN.md` — normative design principles (the Substrate Principle; the
   persistent interpreter/application model).
 - `R0-S1-PHASE1.md`, `R0-S1-RESULTS.md`, `R0-ARCHITECTURE.md` — R0-on-S1.

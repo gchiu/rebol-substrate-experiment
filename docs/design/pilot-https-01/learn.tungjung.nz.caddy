@@ -3,9 +3,13 @@
 # duplicate this block. The staging Caddy on 9456 presents a certificate for
 # learn.tungjung.nz signed by the Caddy local CA; this edge verifies it against
 # the installed staging root CA (no tls_insecure_skip_verify).
+#
+# Caddy 2.11.9 rewrites the upstream Host to the proxy address.  Learn-host
+# routing/authentication requires the original hostname, so pin it explicitly.
 learn.tungjung.nz {
     encode gzip
     reverse_proxy https://127.0.0.1:9456 {
+        header_up Host learn.tungjung.nz
         transport http {
             tls_trusted_ca_certs /etc/caddy/glon-staging-root-ca.crt
             tls_server_name learn.tungjung.nz

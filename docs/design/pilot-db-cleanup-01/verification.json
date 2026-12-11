@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-11",
+  "database": {
+    "before": {"students": 230, "sessions": 1427, "lesson_rows": 17719, "statuses": {"active": 225, "quarantined": 5}},
+    "after": {"students": 230, "sessions": 1433, "lesson_rows": 17719, "statuses": {"active": 5, "archived": 224, "quarantined": 1}},
+    "active_sessions": 0,
+    "unrevoked_non_genuine_sessions": 0,
+    "genuine_credentials_unchanged": true,
+    "genuine_progress_rows": 0,
+    "integrity": "ok"
+  },
+  "student_auth": {
+    "pilot01": {"login": 200, "sync": 200, "logout": 200},
+    "pilot02": {"login": 200, "sync": 200, "logout": 200},
+    "pilot03": {"login": 200, "sync": 200, "logout": 200},
+    "pilot04": {"login": 200, "sync": 200, "logout": 200},
+    "graham": {"login": 200, "sync": 200, "logout": 200},
+    "pilot05": {"login": 401},
+    "editdemo2_archived": {"login": 401}
+  },
+  "public_auth": {
+    "graham_login": 200,
+    "graham_sync": 200,
+    "graham_logout": 200,
+    "pilot05_login": 401,
+    "editdemo2_login": 401
+  },
+  "teacher": {
+    "progress": {"status": 200, "students": 5},
+    "students": {"status": 200, "total": 230, "statuses": {"active": 5, "archived": 224, "quarantined": 1}},
+    "enable_pilot05": 200,
+    "disable_pilot05": 200,
+    "hash": 200
+  },
+  "dashboard": {
+    "progress_label": "5 active students",
+    "default_manage_rows": 5,
+    "default_filter_label": "Showing 5 of 230 accounts",
+    "archived_manage_rows": 225,
+    "all_manage_rows": 230,
+    "page_errors": 0
+  }
+}

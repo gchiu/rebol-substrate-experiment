@@ -27,19 +27,21 @@ relay it. It is not in this bundle.
 ## What this bundle contains
 
 Changed files from pilot-04 plus all 70 corrected prompt-roles, the updated
-tests/tutorial.js, and the generator/audit tools. Tutorial assets are not in the
-bundle; install Claude's e34ba1e6 `integrations/glon-languages-tutorial/` into
-the tree (the candidate currently carries tut-20261211).
+tests/tutorial.js, generator/audit tools, and the teacher dashboard filter.
+The candidate tree already carries Claude's final tutorial 01d1f17a /
+tut-20261211b; tutorial assets are not duplicated in this bundle.
 
-## Final tutorial capture
+## Dashboard cleanup
 
-Capture against this candidate build, not pilot-04:
-- apply this bundle to a pilot-04 web tree, or use the full candidate tree;
-- install the tutorial from e34ba1e6;
-- remove the "Coming to the classroom" section and its word-panel sentence;
-- capture screenshots and walkthrough against 20261211-srs9-pilot-06;
-- update tutorial/TESTED-BUILD.json to the candidate build and hashes;
-- return the tutorial assets + TESTED-BUILD.json for deployment.
+The bundle now includes `web/classroom/progress.html` with the active/archived/
+all-accounts filter. It must be deployed together with the player so the pilot-06
+release does not restore the old 230-row manage table. The live database cleanup
+is separate from this presentation file.
 
-Deployment will install the returned tutorial and this player together, then
-bump/verify the classroom release and close G13.
+## Final tutorial
+
+Claude's final tutorial 01d1f17a / tut-20261211b is installed in the candidate:
+36 images, 77.04 s video, 23 cues, TESTED-BUILD.json names pilot-06, and
+tests/tutorial.js passes 20/20 after the "Reading the prompt" update.
+Deployment installs this player, the final tutorial and the dashboard filter
+together, then runs the live tutorial/frame checks and closes G13.
