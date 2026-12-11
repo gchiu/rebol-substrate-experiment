@@ -1,0 +1,1440 @@
+--- a/app-pilot-08.glon
++++ b/app-pilot-09.glon
+@@ -1442,7 +1442,9 @@
+         either str-eq m "GET" [
+             app/session-lookup request
+                 func [row] [
+-                    either row [ app/sync-start request row ] [ app/error-json request 401 "login required" ]
++                    either row [
++                        either app/csrf-ok? request row [ app/sync-start request row ] [ app/error-json request 403 "CSRF token required" ]
++                    ] [ app/error-json request 401 "login required" ]
+                 ]
+                 func [e] [ app/error-json request 500 "session lookup failed" ]
+         ] [ app/method-not-allowed request "GET" ]
+@@ -1510,7 +1512,7 @@
+                                                     sqlite/exec db app/schema4
+                                                         func [x4] [
+                                                             sqlite/exec db app/schema5
+-                                                                func [x5] [ http/listen 9459 :app/handler ]
++                                                                func [x5] [ http/listen 9460 :app/handler ]
+                                                                 func [e] [ raise e ]
+                                                         ]
+                                                         func [e] [ raise e ]
+--- a/web/student/cloud.js
++++ b/web/student/cloud.js
+@@ -26,8 +26,121 @@
+   let session = null;
+   let csrf = "";
+   let timer = null;
++  let boundAccountId = null;
++  let locked = false;
++  let offline = false;
++  let lastVerify = 0;
++  const SESSION_MARKER_KEY = "glon-cloud-session-v1";
++  const LAST_ACCOUNT_KEY = "glon-last-account-v1";
++  const OFFLINE_AUTH_KEY = "glon-offline-auth-v1";
++  const TAB_ID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("t" + Math.random().toString(36).slice(2));
+   const PENDING_KEY = "glon-cloud-pending-v1";
+   let pending = new Set();
++  let pendingRemoved = new Set();
++
++  function access() {
++    return {
++      signedIn: !!(session && !locked),
++      offline: !!(session && session.offline),
++      locked,
++      id: session ? String(session.id) : (boundAccountId || null),
++      name: session ? (session.display_name || session.username || "") : "",
++      profileId: session ? localStorage.getItem(accountKey()) : null,
++    };
++  }
++
++  function lockTab(reason) {
++    if (locked) return;
++    locked = true;
++    clearTimeout(timer);
++    session = null;
++    csrf = "";
++    pending = new Set();
++    previous = new Map();
++    generation.clear();
++    flushing = false;
++    setStatus(reason || "Signed out. Progress is hidden until you sign in.");
++    renderUI();
++    window.dispatchEvent(new CustomEvent("glon-account-locked", { detail: { reason: reason || "" } }));
++  }
++
++  function bindAccount(student) {
++    if (!student) return false;
++    const sid = String(student.id);
++    if (boundAccountId && boundAccountId !== sid) {
++      lockTab("Another student signed in on this device. Sign in again to continue.");
++      return false;
++    }
++    if (!boundAccountId) {
++      boundAccountId = sid;
++      L.setStorageAccount(sid);
++    }
++    return true;
++  }
++
++  function writeMarker(student, isOffline) {
++    try {
++      localStorage.setItem(SESSION_MARKER_KEY, JSON.stringify({
++        id: String(student.id),
++        name: student.display_name || student.username || "",
++        offline: !!isOffline,
++        tab: TAB_ID,
++        at: Date.now()
++      }));
++    } catch (_) {}
++  }
++  function clearMarker() {
++    try { localStorage.removeItem(SESSION_MARKER_KEY); } catch (_) {}
++  }
++  function lastAccount() {
++    try { return JSON.parse(localStorage.getItem(LAST_ACCOUNT_KEY)) || null; } catch (_) { return null; }
++  }
++
++  function b64(bytes) {
++    let out = "";
++    const view = new Uint8Array(bytes);
++    for (let i = 0; i < view.length; i++) out += String.fromCharCode(view[i]);
++    return btoa(out);
++  }
++  function unb64(text) {
++    const raw = atob(text || "");
++    const out = new Uint8Array(raw.length);
++    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
++    return out;
++  }
++  async function derivePasswordKey(password, salt, iterations) {
++    const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
++    return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations }, material, 256);
++  }
++  async function storeOfflineAuth(student, password) {
++    if (!password || !window.crypto || !crypto.subtle) return;
++    try {
++      const salt = crypto.getRandomValues(new Uint8Array(16));
++      const iterations = 210000;
++      const bits = await derivePasswordKey(password, salt, iterations);
++      localStorage.setItem(OFFLINE_AUTH_KEY + ":" + student.id, JSON.stringify({
++        salt: b64(salt), hash: b64(bits), iterations, at: Date.now()
++      }));
++      localStorage.setItem(LAST_ACCOUNT_KEY, JSON.stringify({
++        id: String(student.id), name: student.display_name || student.username || "", at: Date.now()
++      }));
++    } catch (_) {}
++  }
++  async function verifyOfflinePassword(rec, password) {
++    if (!password || !window.crypto || !crypto.subtle) return false;
++    let saved = null;
++    try { saved = JSON.parse(localStorage.getItem(OFFLINE_AUTH_KEY + ":" + rec.id)); } catch (_) { return false; }
++    if (!saved || !saved.salt || !saved.hash) return false;
++    try {
++      const want = unb64(saved.hash);
++      const got = new Uint8Array(await derivePasswordKey(password, unb64(saved.salt), saved.iterations || 210000));
++      if (want.length !== got.length) return false;
++      let diff = 0;
++      for (let i = 0; i < want.length; i++) diff |= want[i] ^ got[i];
++      return diff === 0;
++    } catch (_) { return false; }
++  }
++
+   function accountKey() { return session ? ACCOUNT_KEY + ":" + session.id : ACCOUNT_KEY; }
+   function pendingKey() { return session ? PENDING_KEY + ":" + session.id : PENDING_KEY; }
+   function versionsKey() { return session ? VERSIONS_KEY + ":" + session.id : VERSIONS_KEY; }
+@@ -83,46 +196,92 @@
+     if (!r.ok) {
+       const err = new Error((data && data.error) || ("HTTP " + r.status));
+       err.status = r.status;
++      if (r.status === 403 && /^\/api\/(sync|lesson)/.test(path) && boundAccountId) {
++        lockTab("This tab is signed in as a different student. Sign in again to continue.");
++      }
+       throw err;
+     }
+     return data;
+   }
+ 
+   async function checkSession() {
+-    const d = await api("/api/session");
+-    const previousId = session ? String(session.id) : "";
+-    session = d && d.student ? d.student : null;
+-    csrf = d && d.csrf ? d.csrf : "";
+-    if (!session) {
++    let d;
++    try {
++      d = await api("/api/session");
++      offline = false;
++    } catch (e) {
++      offline = true;
++      throw e;
++    }
++    if (locked) return;
++    const student = d && d.student ? d.student : null;
++    if (!student) {
++      if (boundAccountId) {
++        clearMarker();
++        lockTab("Signed out. Progress is hidden until you sign in.");
++        return;
++      }
++      session = null;
++      csrf = "";
+       pending = new Set();
+       previous = new Map();
+       generation.clear();
+       return;
+     }
+-    const sid = String(session.id);
+-    const last = localStorage.getItem(SESSION_STUDENT_KEY) || "";
+-    if ((previousId && previousId !== sid) || (last && last !== sid)) {
+-      // A different student is using this browser.  Keep the previous
+-      // account's pending rows and profile under its own keys, but start the
+-      // new account from its own profile and its own queue.
+-      previous = new Map();
+-      generation.clear();
+-      if (!localStorage.getItem(accountKey())) {
+-        const profiles = L.loadProfiles();
+-        const fresh = L.newProfile(session.display_name || session.username);
+-        profiles.push(fresh);
+-        suppress = true;
+-        try { L.saveProfiles(profiles); } finally { suppress = false; }
+-        localStorage.setItem(accountKey(), fresh.id);
+-        L.setActive(fresh.id);
+-      }
+-    }
++    if (!bindAccount(student)) return;
++    session = student;
++    csrf = d.csrf || "";
+     pending = loadPending();
+-    localStorage.setItem(SESSION_STUDENT_KEY, sid);
+-    // The account's own profile is the active one for this page load.  Doing
+-    // this here (before app.js picks the active profile) keeps the shared
+-    // browser's leftover profile from becoming the visible learner.
++    pendingRemoved = new Set();
++    previous = new Map();
++    generation.clear();
++    localStorage.setItem(SESSION_STUDENT_KEY, String(session.id));
++    // The account's own profile is the active one for this page load.
+     L.setActive(linkedProfile().id);
++    writeMarker(session, false);
++    lastVerify = Date.now();
++  }
++
++  async function verifyAccount() {
++    if (locked) return false;
++    if (!session || !boundAccountId) return false;
++    if (offline) return true;
++    const now = Date.now();
++    if (now - lastVerify < 10000) return true;
++    try {
++      const d = await api("/api/session");
++      const student = d && d.student ? d.student : null;
++      lastVerify = now;
++      if (!student || String(student.id) !== boundAccountId) {
++        lockTab("Another student signed in on this device. Sign in again to continue.");
++        return false;
++      }
++      return true;
++    } catch (_) {
++      return true;
++    }
++  }
++
++  async function resumeOnline() {
++    if (locked || !session || !session.offline) return false;
++    try {
++      const d = await api("/api/session");
++      const student = d && d.student ? d.student : null;
++      if (!student || String(student.id) !== boundAccountId) {
++        lockTab("Sign in again to continue.");
++        return false;
++      }
++      session = student;
++      csrf = d.csrf || "";
++      offline = false;
++      lastVerify = Date.now();
++      writeMarker(student, false);
++      setStatus("Back online. Syncing…");
++      renderUI();
++      return true;
++    } catch (_) {
++      return false;
++    }
+   }
+ 
+   function ensureUI() {
+@@ -146,7 +305,7 @@
+       const row = document.createElement("div");
+       row.style.cssText = "display:flex;gap:.5rem;align-items:center;justify-content:space-between";
+       const who = document.createElement("strong");
+-      who.textContent = "Cloud: " + (session.display_name || session.username);
++      who.textContent = "Cloud: " + (session.display_name || session.username) + (session.offline ? " (offline)" : "");
+       const actions = document.createElement("span");
+       const sync = document.createElement("button");
+       sync.textContent = "Sync";
+@@ -165,65 +324,122 @@
+       notice.style.cssText = "color:#5d6b82;font-size:.8rem;margin-top:.35rem";
+       notice.textContent = TEACHER_NOTICE;
+       ui.append(row, status, notice);
+-    } else {
+-      ui.innerHTML = "";
+-      const title = document.createElement("div");
+-      title.innerHTML = "<strong>Cloud account</strong><div style='color:#5d6b82;font-size:.85rem'>Sign in to restore progress on another device.</div>";
+-      const notice = document.createElement("div");
+-      notice.className = "cloud-notice";
+-      notice.style.cssText = "color:#5d6b82;font-size:.8rem;margin-top:.25rem";
+-      notice.textContent = TEACHER_NOTICE;
++      return;
++    }
++
++    ui.innerHTML = "";
++    const title = document.createElement("div");
++    const notice = document.createElement("div");
++    notice.className = "cloud-notice";
++    notice.style.cssText = "color:#5d6b82;font-size:.8rem;margin-top:.25rem";
++    notice.textContent = TEACHER_NOTICE;
++    const status = document.createElement("div");
++    status.className = "cloud-status";
++    status.style.cssText = "color:#5d6b82;font-size:.85rem;margin-top:.35rem";
++    status.textContent = statusText;
++
++    if (offline) {
++      const rec = lastAccount();
++      const saved = rec && localStorage.getItem(OFFLINE_AUTH_KEY + ":" + rec.id);
++      title.innerHTML = "<strong>Offline</strong><div style='color:#5d6b82;font-size:.85rem'>" +
++        (saved
++          ? "Continue with the account saved on this browser. Enter your password to unlock its progress."
++          : "Connect to the internet to sign in. Offline progress stays hidden.") + "</div>";
+       title.append(notice);
+-      const form = document.createElement("form");
+-      form.style.cssText = "display:flex;gap:.3rem;margin-top:.45rem";
+-      const user = document.createElement("input");
+-      user.placeholder = "Username"; user.autocomplete = "username"; user.required = true;
+-      user.style.cssText = "min-width:0;flex:1;padding:.3rem";
+-      const pass = document.createElement("input");
+-      pass.type = "password"; pass.placeholder = "Password"; pass.autocomplete = "current-password"; pass.required = true;
+-      pass.style.cssText = "min-width:0;flex:1;padding:.3rem";
+-      const go = document.createElement("button");
+-      go.textContent = "Sign in"; go.className = "btn small";
+-      form.append(user, pass, go);
+-      form.onsubmit = async (e) => {
+-        e.preventDefault();
+-        setStatus("Signing in…");
+-        try {
+-          const body = new URLSearchParams({ username: user.value, password: pass.value });
+-          const d = await api("/api/login", {
+-            method: "POST",
+-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+-            body: body.toString()
+-          });
+-          session = d.student; csrf = d.csrf;
+-          await pullMerge(true);
+-          location.reload();
+-        } catch (err) { setStatus(err.message); }
+-      };
+-      const status = document.createElement("div");
+-      status.className = "cloud-status";
+-      status.style.cssText = "color:#5d6b82;font-size:.85rem;margin-top:.35rem";
+-      status.textContent = statusText;
+-      ui.append(title, form, status);
++      ui.append(title);
++      if (saved) {
++        const form = document.createElement("form");
++        form.style.cssText = "display:flex;gap:.3rem;margin-top:.45rem";
++        const pass = document.createElement("input");
++        pass.type = "password"; pass.placeholder = "Password"; pass.autocomplete = "current-password"; pass.required = true;
++        pass.style.cssText = "min-width:0;flex:1;padding:.3rem";
++        const go = document.createElement("button");
++        go.textContent = "Unlock"; go.className = "btn small";
++        form.append(pass, go);
++        form.onsubmit = async (e) => {
++          e.preventDefault();
++          setStatus("Unlocking…");
++          if (!(await verifyOfflinePassword(rec, pass.value))) {
++            setStatus("Password not recognised.");
++            return;
++          }
++          boundAccountId = String(rec.id);
++          locked = false;
++          offline = true;
++          session = { id: rec.id, display_name: rec.name, username: rec.name, offline: true };
++          csrf = "";
++          L.setStorageAccount(boundAccountId);
++          pending = loadPending();
++          previous = new Map();
++          generation.clear();
++          L.setActive(linkedProfile().id);
++          writeMarker(session, true);
++          setStatus("Offline — progress is saved on this device and will sync when you reconnect.");
++          renderUI();
++          window.dispatchEvent(new CustomEvent("glon-account-ready"));
++        };
++        ui.append(form);
++      }
++      ui.append(status);
++      return;
+     }
++
++    title.innerHTML = "<strong>Cloud account</strong><div style='color:#5d6b82;font-size:.85rem'>Sign in to study. Your progress is hidden until you sign in.</div>";
++    title.append(notice);
++    const form = document.createElement("form");
++    form.style.cssText = "display:flex;gap:.3rem;margin-top:.45rem";
++    const user = document.createElement("input");
++    user.placeholder = "Username"; user.autocomplete = "username"; user.required = true;
++    user.style.cssText = "min-width:0;flex:1;padding:.3rem";
++    const pass = document.createElement("input");
++    pass.type = "password"; pass.placeholder = "Password"; pass.autocomplete = "current-password"; pass.required = true;
++    pass.style.cssText = "min-width:0;flex:1;padding:.3rem";
++    const go = document.createElement("button");
++    go.textContent = "Sign in"; go.className = "btn small";
++    form.append(user, pass, go);
++    form.onsubmit = async (e) => {
++      e.preventDefault();
++      setStatus("Signing in…");
++      try {
++        const body = new URLSearchParams({ username: user.value, password: pass.value });
++        const d = await api("/api/login", {
++          method: "POST",
++          headers: { "Content-Type": "application/x-www-form-urlencoded" },
++          body: body.toString()
++        });
++        // Remember a password verifier for offline unlock only; the password
++        // itself is never stored.  Do not merge here: the reloaded page binds
++        // this account and pulls its own data.
++        await storeOfflineAuth(d.student, pass.value);
++        location.reload();
++      } catch (err) { setStatus(err.message); }
++    };
++    ui.append(title, form, status);
++  }
++
++  function escapeHtml(text) {
++    return String(text == null ? "" : text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+   }
+ 
+   async function logout() {
+-    try {
+-      await api("/api/logout", {
+-        method: "POST",
+-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+-        body: ""
+-      });
+-    } catch (_) {}
++    const sid = session && session.id != null ? String(session.id) : null;
++    if (session && !session.offline) {
++      try {
++        await api("/api/logout", {
++          method: "POST",
++          headers: { "Content-Type": "application/x-www-form-urlencoded" },
++          body: ""
++        });
++      } catch (_) {}
++    }
+     persistPending();
+-    session = null; csrf = "";
+-    pending = new Set();
+-    previous = new Map();
+-    generation.clear();
+-    L.notifyStateChanged();
+-    setStatus("Signed out. Local progress remains on this device.");
+-    renderUI();
++    if (sid) {
++      try { localStorage.removeItem(OFFLINE_AUTH_KEY + ":" + sid); } catch (_) {}
++    }
++    try { localStorage.removeItem(LAST_ACCOUNT_KEY); } catch (_) {}
++    clearMarker();
++    L.setStorageAccount(null);
++    lockTab("Signed out. Progress is hidden until you sign in.");
+   }
+ 
+   function lessonKey(course, lesson) { return course + "\u0000" + lesson; }
+@@ -364,9 +580,15 @@
+   // reused the active profile for a newly signed-in account.
+   function boundToOtherAccount(profileId, key) {
+     if (!profileId) return false;
++    // A legacy shared-browser binding can point two account keys at the same
++    // profile.  The lowest session id is the owner (the same rule migration
++    // uses); only a lower id may take the profile away from this account.
++    const mine = Number(key.slice((ACCOUNT_KEY + ":").length));
+     for (let i = 0; i < localStorage.length; i++) {
+       const k = localStorage.key(i);
+-      if (k && k.indexOf(ACCOUNT_KEY + ":") === 0 && k !== key && localStorage.getItem(k) === profileId) return true;
++      if (!k || k.indexOf(ACCOUNT_KEY + ":") !== 0 || k === key || localStorage.getItem(k) !== profileId) continue;
++      const other = Number(k.slice((ACCOUNT_KEY + ":").length));
++      if (!isFinite(mine) || !isFinite(other) || other < mine) return true;
+     }
+     return false;
+   }
+@@ -542,8 +764,16 @@
+   function quarantineSize() { try { return loadJSON(QUARANTINE_KEY, []).length; } catch (_) { return 0; } }
+ 
+   function persistPending() {
+-    try { localStorage.setItem(pendingKey(), JSON.stringify([...pending])); } catch (_) {}
++    // Pending rows are shared by every tab of this account.  Merge with the
++    // stored queue so a tab that loaded an older copy (or a second tab that
++    // signs out) cannot erase progress another tab has not synced yet.
++    const merged = new Set();
++    try { for (const key of JSON.parse(localStorage.getItem(pendingKey())) || []) merged.add(key); } catch (_) {}
++    for (const key of pending) merged.add(key);
++    for (const key of pendingRemoved) merged.delete(key);
++    try { localStorage.setItem(pendingKey(), JSON.stringify([...merged])); } catch (_) {}
+   }
++  function removePending(key) { pending.delete(key); pendingRemoved.add(key); }
+ 
+   function profileFrom(profiles) {
+     const id = localStorage.getItem(accountKey());
+@@ -578,7 +808,8 @@
+   // made by the app while the fetch was in flight is included rather than
+   // overwritten by a stale profile object.
+   async function fetchAndMerge(uploadLocal) {
+-    if (!session) return null;
++    if (!session || locked) return null;
++    if (!(await verifyAccount())) return null;
+     linkedProfile();
+     const course = courseId();
+     const preProfiles = L.loadProfiles();
+@@ -640,10 +871,10 @@
+     }
+     saveJSON(versionsKey(), versions);
+     suppress = true;
+-    try { L.saveProfiles(profiles); } finally { suppress = false; }
++    try { L.saveProfile(profile); } finally { suppress = false; }
+     previous = snapshot(profiles, profile);
+     L.notifyStateChanged();
+-    for (const [rcourse, lesson] of uploads) pending.add(lessonKey(rcourse, lesson));
++    for (const [rcourse, lesson] of uploads) { const key = lessonKey(rcourse, lesson); pending.add(key); pendingRemoved.delete(key); }
+     persistPending();
+     debug.lastSeen = [...seen].slice(0, 4);
+     debug.lastUploads = uploads.map((u) => u[1]).slice(0, 4);
+@@ -691,7 +922,7 @@
+           const result = await uploadOne(profile, course, lesson, version);
+           profile = result.profile;
+           if (generationOf(key) === gen) {
+-            pending.delete(key);
++            removePending(key);
+             persistPending();
+             previous.set(key, signatureFor(profile, key));
+           }
+@@ -700,7 +931,7 @@
+           if (e.status === 400 || e.status === 413) {
+             // Permanent validation failure: quarantine the row so later rows
+             // are not blocked, and keep it visible for recovery/export.
+-            pending.delete(key);
++            removePending(key);
+             persistPending();
+             const q = loadJSON(QUARANTINE_KEY, []);
+             q.push({ key, error: String(e.message || e), at: new Date().toISOString() });
+@@ -741,18 +972,20 @@
+   }
+ 
+   function queueChanges(profiles) {
+-    if (!session || suppress) return;
++    if (!session || locked || suppress) return;
+     const profile = linkedProfile();
+     const currentMap = snapshot(profiles, profile);
+     for (const [key, sig] of currentMap) {
+       if (previous.get(key) !== sig) {
+         pending.add(key);
++        pendingRemoved.delete(key);
+         bumpGeneration(key);
+       }
+     }
+     for (const key of previous.keys()) {
+       if (!currentMap.has(key)) {
+         pending.add(key);
++        pendingRemoved.delete(key);
+         bumpGeneration(key);
+       }
+     }
+@@ -766,7 +999,8 @@
+   }
+ 
+   async function flush() {
+-    if (!session) return;
++    if (!session || locked) return;
++    if (!(await verifyAccount())) return;
+     if (!pending.size) { setStatus(quarantineSize() ? "Cloud: " + quarantineSize() + " rejected save(s) quarantined." : "Synced."); return; }
+     if (flushing) { flushAgain = true; return; }
+     flushing = true;
+@@ -779,7 +1013,7 @@
+       for (const key of keys) {
+         const parts = key.split("\u0000");
+         const course = parts[0], lesson = parts[1];
+-        if (!lesson) { pending.delete(key); persistPending(); continue; }
++        if (!lesson) { removePending(key); persistPending(); continue; }
+         const gen = generationOf(key);
+         try {
+           // Reload before every row so a save made during the previous await is
+@@ -790,7 +1024,7 @@
+           const result = await uploadOne(profile, course, lesson, version);
+           profile = result.profile;
+           if (generationOf(key) === gen) {
+-            pending.delete(key);
++            removePending(key);
+             persistPending();
+             previous.set(key, signatureFor(profile, key));
+           }
+@@ -799,7 +1033,7 @@
+           failed = true;
+           debug.lastError = String(e.message || e);
+           if (e.status === 400 || e.status === 413) {
+-            pending.delete(key);
++            removePending(key);
+             persistPending();
+             const q = loadJSON(QUARANTINE_KEY, []);
+             q.push({ key, error: String(e.message || e), at: new Date().toISOString() });
+@@ -807,6 +1041,10 @@
+             setStatus("A rejected save was quarantined; other changes continue.");
+             continue;
+           }
++          if (e.status === 403) {
++            lockTab("This tab is signed in as a different student. Sign in again to continue.");
++            break;
++          }
+           if (e.status === 409) {
+             setStatus("Sync conflict — changes kept; retrying.");
+           } else {
+@@ -839,7 +1077,12 @@
+   }
+ 
+   async function syncNow() {
+-    if (!session) return;
++    if (!session || locked) return;
++    if (session.offline) {
++      const resumed = await resumeOnline();
++      if (!resumed) { setStatus("Still offline. Saved changes will sync when the connection returns."); return; }
++    }
++    if (!(await verifyAccount())) return;
+     setStatus("Syncing…");
+     await pullMerge(true);
+     await flush();
+@@ -850,9 +1093,11 @@
+     ensureUI();
+     try {
+       await checkSession();
++      if (locked) { renderUI(); return; }
+       if (!session) {
+-        setStatus("Local progress only. Sign in to sync.");
++        setStatus("Sign in to study. Progress is hidden until you sign in.");
+         renderUI();
++        window.dispatchEvent(new CustomEvent("glon-account-ready"));
+         return;
+       }
+       await pullMerge(true);
+@@ -860,6 +1105,12 @@
+       if (pending.size) { retryMs = 1000; setTimeout(flush, 200); }
+       renderUI();
+     } catch (e) {
++      if (offline) {
++        setStatus(lastAccount() ? "Offline. Unlock your saved progress to continue." : "Offline. Connect to the internet to sign in.");
++        renderUI();
++        window.dispatchEvent(new CustomEvent("glon-account-ready"));
++        return;
++      }
+       setStatus("Cloud: " + e.message);
+       if (pending.size) { retryMs = 1000; setTimeout(flush, 1500); }
+       renderUI();
+@@ -871,9 +1122,32 @@
+     originalSave(profiles);
+     queueChanges(profiles);
+   };
++  const originalSaveOne = L.saveProfile;
++  L.saveProfile = function (profile) {
++    originalSaveOne(profile);
++    queueChanges([profile]);
++  };
++
++  window.addEventListener("storage", (e) => {
++    if (e.key !== SESSION_MARKER_KEY || locked || !boundAccountId) return;
++    let marker = null;
++    try { marker = JSON.parse(e.newValue || "null"); } catch (_) { marker = null; }
++    if (!marker || String(marker.id) !== boundAccountId) {
++      lockTab("Another student signed in on this device. Sign in again to continue.");
++    }
++  });
++  function revalidate() {
++    if (locked || !session || session.offline) return;
++    verifyAccount().catch(() => {});
++  }
++  window.addEventListener("focus", revalidate);
++  document.addEventListener("visibilitychange", () => { if (!document.hidden) revalidate(); });
++  window.addEventListener("online", () => {
++    resumeOnline().then((ok) => { if (ok) flush().catch(() => {}); }).catch(() => {});
++  });
+ 
+   window.Cloud = {
+-    start, pullMerge, flush, syncNow, login: null, logout,
++    start, pullMerge, flush, syncNow, login: null, logout, access,
+     pendingCount: () => pending.size,
+     quarantineCount: () => loadJSON(QUARANTINE_KEY, []).length,
+     pendingKeys: () => [...pending],
+--- a/web/student/learner.js
++++ b/web/student/learner.js
+@@ -4,10 +4,87 @@
+ "use strict";
+ 
+ const PROFILE_KEY = "glon-l3-profiles-v1";
++const STORAGE_SCOPE_KEY = "glon-l3-storage-v2";
++const GUEST_SCOPE = "guest";
+ const SCHEDULER_VERSION = 2;
+ const ACTIVE_KEY = "glon-l3-active-v1";
+ const DAY_MS = 86400000;
+ 
++// Local storage is scoped to the signed-in account.  The signed-out and
++// unbound "guest" scope is kept so migrated progress is not destroyed, but the
++// classroom does not display it.
++let storageAccount = null;
++function setStorageAccount(id) {
++  storageAccount = id == null || id === "" ? null : String(id);
++  ensureMigrated();
++}
++function accountScope() { return storageAccount || GUEST_SCOPE; }
++function profilesKey() { return PROFILE_KEY + ":" + accountScope(); }
++function activeKey() { return ACTIVE_KEY + ":" + accountScope(); }
++
++// One-time split of the old single profile array into per-account arrays.
++// A profile bound to more than one session (the old shared-browser bug) is
++// assigned to the lowest session id; the other account will create its own
++// profile on its next sign-in.  Unbound profiles go to the guest scope, which
++// is preserved but hidden while signed out.
++function migrateLegacyProfiles() {
++  try {
++    if (localStorage.getItem(STORAGE_SCOPE_KEY) === "1") return;
++    let legacy = [];
++    try { legacy = JSON.parse(localStorage.getItem(PROFILE_KEY)) || []; } catch (_) { legacy = []; }
++    if (Array.isArray(legacy) && legacy.length) {
++      const bindings = new Map();
++      for (let i = 0; i < localStorage.length; i++) {
++        const key = localStorage.key(i);
++        if (!key || key.indexOf("glon-cloud-profile-v1:") !== 0) continue;
++        const sid = key.slice("glon-cloud-profile-v1:".length);
++        const pid = localStorage.getItem(key);
++        if (!sid || !pid) continue;
++        if (!bindings.has(pid)) bindings.set(pid, []);
++        bindings.get(pid).push(sid);
++      }
++      const targets = new Map();
++      const add = (key, profile) => {
++        const list = targets.get(key) || [];
++        if (!list.some((p) => p.id === profile.id)) list.push(profile);
++        targets.set(key, list);
++      };
++      for (const profile of legacy) {
++        if (!profile || !profile.id) continue;
++        const sids = (bindings.get(profile.id) || []).slice().sort((a, b) => Number(a) - Number(b));
++        add(PROFILE_KEY + ":" + (sids[0] || GUEST_SCOPE), profile);
++      }
++      for (const [key, list] of targets) {
++        let existing = [];
++        try { existing = JSON.parse(localStorage.getItem(key)) || []; } catch (_) { existing = []; }
++        if (!Array.isArray(existing)) existing = [];
++        const merged = existing.slice();
++        for (const profile of list) {
++          const at = merged.findIndex((p) => p.id === profile.id);
++          if (at >= 0) merged[at] = profile; else merged.push(profile);
++        }
++        localStorage.setItem(key, JSON.stringify(merged));
++      }
++      const oldActive = localStorage.getItem(ACTIVE_KEY);
++      if (oldActive) {
++        for (const [key, list] of targets) {
++          if (list.some((p) => p.id === oldActive)) {
++            const scope = key.slice(PROFILE_KEY.length + 1);
++            localStorage.setItem(ACTIVE_KEY + ":" + scope, oldActive);
++            break;
++          }
++        }
++      }
++      localStorage.removeItem(PROFILE_KEY);
++      localStorage.removeItem(ACTIVE_KEY);
++    }
++    localStorage.setItem(STORAGE_SCOPE_KEY, "1");
++  } catch (_) {
++    // Keep the legacy copy if a write failed; the next load retries.
++  }
++}
++function ensureMigrated() { migrateLegacyProfiles(); }
++
+ // A review item's per-modality state: {interval, ease100, reps, due, lapses, history:[]}
+ function newItemState(now) {
+   return { interval: 0, ease100: 250, reps: 0, due: now, lapses: 0, history: [] };
+@@ -214,11 +291,25 @@
+ }
+ 
+ function loadProfiles() {
+-  try { return JSON.parse(localStorage.getItem(PROFILE_KEY)) || []; } catch (e) { return []; }
++  ensureMigrated();
++  try { return JSON.parse(localStorage.getItem(profilesKey())) || []; } catch (e) { return []; }
++}
++function saveProfiles(p) {
++  ensureMigrated();
++  localStorage.setItem(profilesKey(), JSON.stringify(p));
++}
++// Write one profile without replacing the other profiles in this account's
++// scope.  This keeps a stale tab from clobbering a different local profile.
++function saveProfile(profile) {
++  if (!profile || !profile.id) return;
++  ensureMigrated();
++  const list = loadProfiles();
++  const at = list.findIndex((p) => p.id === profile.id);
++  if (at >= 0) list[at] = profile; else list.push(profile);
++  localStorage.setItem(profilesKey(), JSON.stringify(list));
+ }
+-function saveProfiles(p) { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); }
+-function activeId() { return localStorage.getItem(ACTIVE_KEY); }
+-function setActive(id) { localStorage.setItem(ACTIVE_KEY, id); }
++function activeId() { ensureMigrated(); return localStorage.getItem(activeKey()); }
++function setActive(id) { ensureMigrated(); localStorage.setItem(activeKey(), id); }
+ 
+ function getActive() {
+   const id = activeId();
+@@ -262,11 +353,16 @@
+   courseItemKey, normalizeExpression, newEventId, mergeHistory,
+   mergeItemState, mergeLessonProgress, rebuildItemStates,
+   ensureItemHistory, ensureItemHistories, notifyStateChanged,
+-  loadProfiles, saveProfiles, activeId, setActive, getActive, itemState,
++  loadProfiles, saveProfiles, saveProfile, setStorageAccount, migrateLegacyProfiles,
++  activeId, setActive, getActive, itemState,
+   review, dueItems, nowDay, setClock,
+ };
+ if (typeof module !== "undefined" && module.exports) module.exports = Learner;
+-if (typeof window !== "undefined") window.Learner = Learner;
++if (typeof window !== "undefined") {
++  window.Learner = Learner;
++  // Split the legacy single array on load, before any screen can read it.
++  try { migrateLegacyProfiles(); } catch (_) {}
++}
+ 
+ if (typeof require !== "undefined" && require.main === module) {
+   const p = newProfile("Test");
+--- a/web/student/app.js
++++ b/web/student/app.js
+@@ -4,7 +4,7 @@
+ "use strict";
+ const L = window.Learner;
+ const DAY = L.DAY_MS;
+-let profiles = [], current = null;
++let profiles = [], current = null, accountLocked = false;
+ let selectedUnitId = "";
+ let selectedMainUnitId = "";
+ let activeLesson = null;
+@@ -174,7 +174,7 @@
+ 
+ function setStatus(s) { const el = document.getElementById("status"); if (el) el.textContent = s; }
+ function bundleFile(bundle) { return /\.glon$/.test(bundle || "") ? bundle : bundle + ".glon"; }
+-function save() { L.saveProfiles(profiles); }
++function save() { if (accountLocked || !current) return; L.saveProfile(current); }
+ function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+ function unesc(s) { return String(s).replace(/\\"/g, '"').replace(/\\\\/g, "\\"); }
+ 
+@@ -669,12 +669,21 @@
+ 
+ function renderProfiles() {
+   const sel = document.getElementById("profile-select");
++  const box = document.querySelector(".profile-box");
+   if (!sel) return;
+   sel.innerHTML = "";
+-  for (const p of profiles) {
+-    const o = document.createElement("option"); o.value = p.id; o.textContent = p.name; sel.appendChild(o);
++  if (accountLocked || !current) {
++    if (box) box.hidden = true;
++    return;
+   }
+-  if (current) sel.value = current.id;
++  if (box) box.hidden = false;
++  // Only the profile bound to the authenticated account is shown.  Other
++  // local profiles remain stored but are not exposed by the classroom UI.
++  const o = document.createElement("option");
++  o.value = current.id; o.textContent = current.name; sel.appendChild(o);
++  sel.value = current.id;
++  const nu = document.getElementById("new-profile"); if (nu) nu.hidden = true;
++  const imp = document.getElementById("import-btn"); if (imp) imp.hidden = true;
+ }
+ function reviewBadge(item) {
+   if (!item) return "";
+@@ -687,6 +696,7 @@
+ function renderUnits() {
+   const ul = document.getElementById("unit-list"); if (!ul) return;
+   ul.innerHTML = "";
++  if (accountLocked || !current) return;
+   for (const main of MAIN_UNITS) {
+     const p = mainUnitProgress(main);
+     const ring = p.done === p.total && p.total ? "done" : (p.done || p.started) ? "part" : "";
+@@ -731,6 +741,10 @@
+ }
+ function renderMain() {
+   const panel = document.getElementById("main-panel"); if (!panel) return;
++  if (accountLocked || !current) {
++    panel.innerHTML = '<div class="locked-note"><h2>Sign in to study</h2><p>Your lessons, review cards and progress are hidden until you sign in. Use the <strong>Cloud account</strong> panel on this page.</p><p class="fine">On a shared computer, use your own browser profile or sign out when you finish.</p></div>';
++    return;
++  }
+   const main = MAIN_BY_ID[selectedMainUnitId] || MAIN_UNITS[0];
+   if (!main) { panel.innerHTML = ""; return; }
+   const chapters = chaptersFor(main.id);
+@@ -767,13 +781,21 @@
+   const due = current ? L.dueItems(current, "reading", now).length + L.dueItems(current, "recall", now).length + L.dueItems(current, "listening", now).length : 0;
+   for (const id of ["due-count", "due-count-review"]) { const el = document.getElementById(id); if (el) el.textContent = String(due); }
+ }
+-function renderAll() { renderProfiles(); renderUnits(); renderMain(); renderProgress(); }
++function renderAll() {
++  const cont = document.getElementById("continue-btn");
++  if (cont) cont.hidden = accountLocked || !current;
++  renderProfiles(); renderUnits(); renderMain(); renderProgress();
++}
+ function switchView(view) {
+   const learn = view !== "review";
+   document.getElementById("learn-view").classList.toggle("hidden", !learn);
+   document.getElementById("review-view").classList.toggle("hidden", learn);
+   document.getElementById("tab-learn").classList.toggle("active", learn);
+   document.getElementById("tab-review").classList.toggle("active", !learn);
++  if (!learn && (accountLocked || !current)) {
++    const area = document.getElementById("review-area");
++    if (area) area.innerHTML = "<p class='fine'>Sign in to see your review cards. Your progress is private to your account.</p>";
++  }
+   if (!learn) { renderProgress(); }
+ }
+ async function lessonGoalsFor(lesson) {
+@@ -896,6 +918,7 @@
+ }
+ async function openLesson(les) {
+   if (!les) return;
++  if (accountLocked || !current) { setStatus("Sign in to study."); return; }
+   activeLesson = les;
+   document.body.classList.add("lesson-open");
+   lessonStage().classList.remove("hidden");
+@@ -1055,6 +1078,7 @@
+ async function startReview() {
+   if (reviewBusy) return;
+   const area = document.getElementById("review-area"); if (!area) return;
++  if (accountLocked || !current) { area.innerHTML = "<p class='fine'>Sign in to see your review cards.</p>"; return; }
+   const now = L.nowDay();
+   const elapsed = reviewSession.active ? Date.now() - reviewSession.startedAt : 0;
+   if (reviewSession.active && (reviewSession.done >= REVIEW_MAX_CARDS || elapsed >= REVIEW_MAX_MS)) {
+@@ -1191,16 +1215,53 @@
+ }
+ 
+ let initStarted = false;
++function applyAccountView() {
++  if (!window.Cloud || !Cloud.access) { accountLocked = true; profiles = []; current = null; return; }
++  const access = Cloud.access();
++  if (!access || !access.signedIn || access.locked) {
++    accountLocked = true; profiles = []; current = null; return;
++  }
++  accountLocked = false;
++  L.setStorageAccount(access.id);
++  profiles = L.loadProfiles();
++  for (const p of profiles) {
++    let changed = migrateProfile(p);
++    if (migrateSrsIdentity(p)) changed = true;
++    if (changed) L.saveProfile(p);
++  }
++  const bound = access.profileId ? profiles.find((p) => p.id === access.profileId) : null;
++  current = bound || profiles.find((p) => p.id === L.activeId()) || profiles[0] || null;
++  if (current) L.setActive(current.id); else accountLocked = true;
++  if (accountLocked) { profiles = []; current = null; }
++}
++
+ async function init() {
+   if (initStarted) return;
+   initStarted = true;
++  window.addEventListener("glon-account-locked", (ev) => {
++    accountLocked = true; profiles = []; current = null;
++    try { closeLesson(); } catch (_) {}
++    try {
++      const area = document.getElementById("review-area");
++      if (area) area.innerHTML = "";
++      switchView("learn");
++    } catch (_) {}
++    renderAll();
++    setStatus((ev && ev.detail && ev.detail.reason) || "Sign in again to continue.");
++  });
++  window.addEventListener("glon-account-ready", () => {
++    applyAccountView();
++    if (accountLocked) { renderAll(); return; }
++    reconcileReviewEnrollment().catch(() => {});
++    renderAll();
++    const access = window.Cloud ? Cloud.access() : null;
++    setStatus(access && access.offline ? "Offline — progress will sync when you reconnect." : "Ready");
++  });
+   window.addEventListener("glon-state-changed", () => {
++    if (accountLocked) return;
+     try {
+-      const latest = L.loadProfiles();
+-      const id = current && current.id;
+-      profiles = latest;
+-      current = latest.find((p) => p.id === id) || latest.find((p) => p.id === L.activeId()) || latest[0] || null;
+-      if (current) { L.setActive(current.id); renderAll(); }
++      applyAccountView();
++      renderAll();
+     } catch (_) {}
+   });
+   window.addEventListener("message", (e) => {
+@@ -1224,17 +1285,10 @@
+   } catch (e) { setStatus("Scheduler load failed: " + e.message); }
+   try { if (window.Cloud) await Cloud.start(); } catch (e) { setStatus("Cloud sync failed: " + e.message); }
+   try { await ensureReviewLexicon(); } catch (_) {}
+-  profiles = L.loadProfiles();
+-  let changed = false;
+-  for (const p of profiles) {
+-    if (migrateProfile(p)) changed = true;
+-    if (migrateSrsIdentity(p)) changed = true;
+-  }
+-  if (changed) L.saveProfiles(profiles);
+-  if (profiles.length === 0) { current = L.newProfile("Learner 1"); profiles.push(current); L.saveProfiles(profiles); L.setActive(current.id); }
+-  else { current = profiles.find((p) => p.id === L.activeId()) || profiles[0]; }
+-  await reconcileReviewEnrollment();
++  applyAccountView();
++  if (!accountLocked) await reconcileReviewEnrollment();
+   renderAll();
++  if (accountLocked) setStatus("Signed out — sign in to study.");
+ 
+   document.getElementById("tab-learn").onclick = () => switchView("learn");
+   document.getElementById("tab-review").onclick = () => switchView("review");
+@@ -1251,16 +1305,19 @@
+     resetReviewSession(); renderAll(); setStatus("Switched to " + current.name);
+   };
+   document.getElementById("new-profile").onclick = () => {
++    if (accountLocked || !current) return;
+     const name = prompt("Learner name:", "Learner " + (profiles.length + 1)); if (!name) return;
+     current = L.newProfile(name); profiles.push(current); L.setActive(current.id); save();
+     resetReviewSession(); renderAll(); setStatus("Created " + name);
+   };
+   document.getElementById("export-btn").onclick = () => {
++    if (accountLocked || !current) { setStatus("Sign in to export your progress."); return; }
+     const blob = new Blob([JSON.stringify({ format: "glon-learner-progress", version: 1, profile: current }, null, 2)], { type: "application/json" });
+     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = current.id + ".glonprogress.json"; a.click();
+   };
+   document.getElementById("import-btn").onclick = () => document.getElementById("import-file").click();
+   document.getElementById("import-file").onchange = (e) => {
++    if (accountLocked || !current) return;
+     const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+     r.onload = () => { try { const p = JSON.parse(r.result).profile; migrateProfile(p); profiles.push(p); current = p; L.setActive(p.id); save(); resetReviewSession(); renderAll(); setStatus("Imported " + p.name); } catch (err) { setStatus("Import failed: " + err.message); } };
+     r.readAsText(f);
+--- a/web/student/tutorial.html
++++ b/web/student/tutorial.html
+@@ -5,7 +5,7 @@
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Getting started</title>
+ <meta name="description" content="How to use the Glon Languages Cantonese student app: signing in, lessons, audio, display modes, words and characters, sentence building, daily review and saving your progress.">
+-<link rel="stylesheet" href="tutorial/tutorial.css?v=tut-20261211d">
++<link rel="stylesheet" href="tutorial/tutorial.css?v=tut-20261211e">
+ </head>
+ <body>
+ <header class="tutorial-top">
+@@ -18,7 +18,7 @@
+     <p class="eyebrow">Glon Languages · Student guide</p>
+     <h1>Getting started</h1>
+     <p class="lede">How to sign in, choose a lesson, listen and speak, adjust the audio and display, explore words and characters, build sentences, review every day and keep your progress safe.</p>
+-    <p class="note">Screenshots and the walkthrough video come from the classroom player, build <code>20261211-srs9-pilot-08</code>, captured on 11 December 2026 with a demonstration account. No real student names, passwords or records are shown.</p>
++    <p class="note">Screenshots and the walkthrough video come from the classroom player, build <code>20261211-srs9-pilot-09</code>, captured on 11 December 2026 with a demonstration account. No real student names, passwords or records are shown.</p>
+   </section>
+ 
+   <section class="sites" aria-labelledby="which-site">
+@@ -53,10 +53,10 @@
+ 
+   <section class="video-block" aria-labelledby="walkthrough">
+     <h2 id="walkthrough">A short walkthrough</h2>
+-    <video id="tutorial-video" controls preload="metadata" poster="tutorial/video/walkthrough-poster.png?v=tut-20261211d" width="1280" height="900">
+-      <source src="tutorial/video/walkthrough.mp4?v=tut-20261211d" type="video/mp4">
+-      <track kind="captions" src="tutorial/video/walkthrough.vtt?v=tut-20261211d" srclang="en" label="English" default>
+-      Your browser cannot play this video. <a href="tutorial/video/walkthrough.mp4?v=tut-20261211d">Download the walkthrough</a>.
++    <video id="tutorial-video" controls preload="metadata" poster="tutorial/video/walkthrough-poster.png?v=tut-20261211e" width="1280" height="900">
++      <source src="tutorial/video/walkthrough.mp4?v=tut-20261211e" type="video/mp4">
++      <track kind="captions" src="tutorial/video/walkthrough.vtt?v=tut-20261211e" srclang="en" label="English" default>
++      Your browser cannot play this video. <a href="tutorial/video/walkthrough.mp4?v=tut-20261211e">Download the walkthrough</a>.
+     </video>
+     <p class="note">The walkthrough is silent; the captions explain each step. It shows the classroom player.</p>
+   </section>
+@@ -84,11 +84,12 @@
+       <h2>Signing in</h2>
+       <p>On the Learn page, the <strong>Cloud account</strong> panel asks for your <strong>username and password</strong>. Your teacher creates your account; there is no sign-up form. If you forget your password, ask your teacher to reset it.</p>
+       <p>The panel explains what your teacher can see: your name, which lessons you have started and completed, and when you last studied. Your saved progress is stored on the class server and included in the teacher's backups.</p>
+-      <p>After signing in, the panel shows your name with <strong>Sync</strong> and <strong>Sign out</strong>. On a shared computer, always <strong>Sign out</strong> when you finish. Signing out keeps a local copy of your progress in that browser, so on a shared computer also close the browser window.</p>
++      <p>After signing in, the panel shows your name with <strong>Sync</strong> and <strong>Sign out</strong>.</p>
++      <p><strong>Sign in before you start studying.</strong> On a shared computer — for example, two students or a couple using one browser — use your own browser profile where possible, and always <strong>Sign out</strong> when you finish. Progress is saved in this browser for offline study. The classroom hides it when you are signed out and keeps each account separate, but a personal browser profile is the stronger boundary.</p>
+     </div>
+     <div class="gallery">
+-      <figure><img src="tutorial/img/d01-signed-out.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Learn page before signing in, with the Cloud account panel asking for a username and password."><figcaption>Before signing in: the Cloud account panel and the privacy note.</figcaption></figure>
+-      <figure><img src="tutorial/img/d02-signed-in.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Learn page after signing in, showing the student's name, Sync and Sign out."><figcaption>Signed in. Unit 1, Cantonese Foundations, opens first.</figcaption></figure>
++      <figure><img src="tutorial/img/d01-signed-out.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Learn page before signing in, with the Cloud account panel asking for a username and password."><figcaption>Before signing in: the Cloud account panel and the privacy note.</figcaption></figure>
++      <figure><img src="tutorial/img/d02-signed-in.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Learn page after signing in, showing the student's name, Sync and Sign out."><figcaption>Signed in. Unit 1, Cantonese Foundations, opens first.</figcaption></figure>
+     </div>
+   </section>
+ 
+@@ -98,9 +99,9 @@
+       <h2>Learner profiles on the preview</h2>
+       <p>The preview has no accounts. A <strong>learner profile</strong> is created on your first visit and keeps your lessons, review schedule and settings <strong>in this browser only</strong>.</p>
+       <p>Use <strong>New</strong> to add a profile for someone else on the same device. <strong>Export</strong> saves a profile to a file; <strong>Import</strong> loads it on another device. Clearing your browser's site data deletes preview progress, so export first if it matters.</p>
+-      <p>The classroom site also shows the Learner box, but when you are signed in your progress is kept on the class server for you.</p>
++      <p>The classroom site is different: it has accounts. Sign in before studying. It shows only your own learner profile, hides all progress when you are signed out, and keeps other accounts on the same browser separate. The profile selector is therefore not a way to share one classroom account.</p>
+     </div>
+-    <figure><img src="tutorial/img/p01-preview-profiles.png?v=tut-20261211d" width="640" height="900" loading="lazy" alt="The preview's Learn page with the Learner profile selector and New, Export and Import buttons."><figcaption>The preview: learner profile, New, Export and Import. No sign-in.</figcaption></figure>
++    <figure><img src="tutorial/img/p01-preview-profiles.png?v=tut-20261211e" width="640" height="900" loading="lazy" alt="The preview's Learn page with the Learner profile selector and New, Export and Import buttons."><figcaption>The preview: learner profile, New, Export and Import. No sign-in.</figcaption></figure>
+   </section>
+ 
+   <section class="step" id="pathway">
+@@ -111,7 +112,7 @@
+       <p>Choose a unit to see its chapters. Each chapter lists its numbered lessons; <strong>Goals</strong> shows what the chapter teaches. <strong>Continue learning</strong> reopens where you stopped.</p>
+       <p>Labels such as <strong>NEEDS REVIEW</strong>, <strong>TEACHER REVIEW</strong> and <strong>DRAFT</strong> mean that a native-speaking teacher has not finished checking that chapter. You can still study it.</p>
+     </div>
+-    <figure><img src="tutorial/img/d03-unit-2.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Main Unit 2, Upper-Intermediate Cantonese, with its seven chapters."><figcaption>Unit 2 selected: FSI lessons 25–30 and the narration pilot.</figcaption></figure>
++    <figure><img src="tutorial/img/d03-unit-2.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Main Unit 2, Upper-Intermediate Cantonese, with its seven chapters."><figcaption>Unit 2 selected: FSI lessons 25–30 and the narration pilot.</figcaption></figure>
+   </section>
+ 
+   <section class="step" id="lessons">
+@@ -125,13 +126,13 @@
+       <p><strong>◀ Back</strong> returns to the previous card. <strong>▦</strong> lists every card so you can jump around, <strong>⚙</strong> opens settings and <strong>✕</strong> leaves the lesson. Your place is saved.</p>
+     </div>
+     <div class="gallery">
+-      <figure><img src="tutorial/img/d04-goals.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Lesson goals screen for Hello and goodbye with a Start button."><figcaption>Lesson goals.</figcaption></figure>
+-      <figure><img src="tutorial/img/d05-introduce.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="New expression card showing 你好, nei5 hou2, Hello, with Play and Slow buttons."><figcaption>A new expression with Jyutping, meaning and audio.</figcaption></figure>
+-      <figure><img src="tutorial/img/d06-listen.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Listening card with the text hidden and Play, I heard it and Show the text buttons."><figcaption>Listening: the text stays hidden until you reveal it.</figcaption></figure>
+-      <figure><img src="tutorial/img/d08-recall.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Recall card showing the English cue Say hello."><figcaption>Recall: say it first…</figcaption></figure>
+-      <figure><img src="tutorial/img/d09-recall-answer.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Recall card after Show the answer, with 你好, nei5 hou2 and answer audio controls."><figcaption>…then reveal and compare.</figcaption></figure>
+-      <figure><img src="tutorial/img/d16-navigator.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="The card navigator listing every card in the lesson."><figcaption>▦ shows every card in the lesson.</figcaption></figure>
+-      <figure><img src="tutorial/img/d17-complete.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Lesson complete screen with Start again."><figcaption>Finished. Completed lessons are ticked on the pathway.</figcaption></figure>
++      <figure><img src="tutorial/img/d04-goals.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Lesson goals screen for Hello and goodbye with a Start button."><figcaption>Lesson goals.</figcaption></figure>
++      <figure><img src="tutorial/img/d05-introduce.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="New expression card showing 你好, nei5 hou2, Hello, with Play and Slow buttons."><figcaption>A new expression with Jyutping, meaning and audio.</figcaption></figure>
++      <figure><img src="tutorial/img/d06-listen.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Listening card with the text hidden and Play, I heard it and Show the text buttons."><figcaption>Listening: the text stays hidden until you reveal it.</figcaption></figure>
++      <figure><img src="tutorial/img/d08-recall.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Recall card showing the English cue Say hello."><figcaption>Recall: say it first…</figcaption></figure>
++      <figure><img src="tutorial/img/d09-recall-answer.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Recall card after Show the answer, with 你好, nei5 hou2 and answer audio controls."><figcaption>…then reveal and compare.</figcaption></figure>
++      <figure><img src="tutorial/img/d16-navigator.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="The card navigator listing every card in the lesson."><figcaption>▦ shows every card in the lesson.</figcaption></figure>
++      <figure><img src="tutorial/img/d17-complete.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Lesson complete screen with Start again."><figcaption>Finished. Completed lessons are ticked on the pathway.</figcaption></figure>
+     </div>
+   </section>
+ 
+@@ -149,8 +150,8 @@
+       <p>Narrated lessons, such as the narration pilot in Unit 2, also have <strong>↺ Replay all</strong> and <strong>↺ Replay Cantonese</strong> buttons. Your choices are remembered on this device.</p>
+     </div>
+     <div class="gallery">
+-      <figure><img src="tutorial/img/d10-settings.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Lesson settings panel with display, speed, script and audio switches."><figcaption>Lesson settings.</figcaption></figure>
+-      <figure><img src="tutorial/img/d21-narration.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="A narrated card with Teaching narration and Replay all buttons."><figcaption>A narrated card in the narration pilot.</figcaption></figure>
++      <figure><img src="tutorial/img/d10-settings.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Lesson settings panel with display, speed, script and audio switches."><figcaption>Lesson settings.</figcaption></figure>
++      <figure><img src="tutorial/img/d21-narration.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="A narrated card with Teaching narration and Replay all buttons."><figcaption>A narrated card in the narration pilot.</figcaption></figure>
+     </div>
+   </section>
+ 
+@@ -168,9 +169,9 @@
+       <p>The <strong>Jyutping</strong> and <strong>English</strong> switches show or hide those lines. <strong>A− / A+</strong> change the text size, <strong>Script</strong> chooses Traditional or Simplified characters, and <strong>Dark mode</strong> suits evening study. Progress is the same whichever you choose.</p>
+     </div>
+     <div class="gallery">
+-      <figure><img src="tutorial/img/d11-mode-chinese-only.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Recall answer in Chinese only mode, without Jyutping."><figcaption>Chinese only.</figcaption></figure>
+-      <figure><img src="tutorial/img/d12-mode-cantofont.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Recall answer in CantoFont annotated mode, with Jyutping above the characters."><figcaption>CantoFont annotated.</figcaption></figure>
+-      <figure><img src="tutorial/img/d13-mode-natural.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Recall answer in Natural mode."><figcaption>Natural.</figcaption></figure>
++      <figure><img src="tutorial/img/d11-mode-chinese-only.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Recall answer in Chinese only mode, without Jyutping."><figcaption>Chinese only.</figcaption></figure>
++      <figure><img src="tutorial/img/d12-mode-cantofont.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Recall answer in CantoFont annotated mode, with Jyutping above the characters."><figcaption>CantoFont annotated.</figcaption></figure>
++      <figure><img src="tutorial/img/d13-mode-natural.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Recall answer in Natural mode."><figcaption>Natural.</figcaption></figure>
+     </div>
+   </section>
+ 
+@@ -183,8 +184,8 @@
+       <p>On a wide screen the panel opens beside the word; on a smaller screen it opens above or below it; on a phone it slides up from the bottom. It never covers the buttons at the bottom. Close it with <strong>×</strong>, by tapping elsewhere on the card or with <strong>Esc</strong>.</p>
+     </div>
+     <div class="gallery">
+-      <figure><img src="tutorial/img/d14-word.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Word panel for 你好 showing nei5 hou2, hello, interjection and each character."><figcaption>The word panel.</figcaption></figure>
+-      <figure><img src="tutorial/img/d15-stroke.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Character explorer for 你 with stroke animation, strokes, radical, components and memory aid."><figcaption>The character explorer.</figcaption></figure>
++      <figure><img src="tutorial/img/d14-word.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Word panel for 你好 showing nei5 hou2, hello, interjection and each character."><figcaption>The word panel.</figcaption></figure>
++      <figure><img src="tutorial/img/d15-stroke.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Character explorer for 你 with stroke animation, strokes, radical, components and memory aid."><figcaption>The character explorer.</figcaption></figure>
+     </div>
+   </section>
+ 
+@@ -196,9 +197,9 @@
+       <p>When every tile is placed, the card tells you <strong>✓ Correct order</strong> or asks you to adjust it. Say the sentence aloud, then press <strong>Show the sentence</strong> to hear and see the model answer beside your attempt.</p>
+     </div>
+     <div class="gallery">
+-      <figure><img src="tutorial/img/d18-build.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Build the sentence card for I am Miss Chan with three shuffled word tiles."><figcaption>Shuffled tiles.</figcaption></figure>
+-      <figure><img src="tutorial/img/d19-build-correct.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Tiles arranged as 我 係 陳小姐 with the message Correct order."><figcaption>✓ Correct order.</figcaption></figure>
+-      <figure><img src="tutorial/img/d20-build-answer.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="The model sentence 我係陳小姐。 with Jyutping, meaning and audio."><figcaption>The model sentence, with audio.</figcaption></figure>
++      <figure><img src="tutorial/img/d18-build.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Build the sentence card for I am Miss Chan with three shuffled word tiles."><figcaption>Shuffled tiles.</figcaption></figure>
++      <figure><img src="tutorial/img/d19-build-correct.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Tiles arranged as 我 係 陳小姐 with the message Correct order."><figcaption>✓ Correct order.</figcaption></figure>
++      <figure><img src="tutorial/img/d20-build-answer.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="The model sentence 我係陳小姐。 with Jyutping, meaning and audio."><figcaption>The model sentence, with audio.</figcaption></figure>
+     </div>
+   </section>
+ 
+@@ -212,10 +213,10 @@
+       <p>Review is separate from lessons: you can review without starting a new lesson, and lessons stay complete whatever your review score.</p>
+     </div>
+     <div class="gallery">
+-      <figure><img src="tutorial/img/d22-review-start.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Daily Review page showing cards due and Start review."><figcaption>Cards due today.</figcaption></figure>
+-      <figure><img src="tutorial/img/d24-review-reading.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Reading review card for 你 with the answer shown and rating buttons."><figcaption>Reading, answer shown, ready to rate.</figcaption></figure>
+-      <figure><img src="tutorial/img/d23-review-listening.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Listening review card with Listen and Show answer."><figcaption>Listening: the text is hidden until you show the answer.</figcaption></figure>
+-      <figure><img src="tutorial/img/d26-review-recall.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="Recall review card with the Cantonese answer shown."><figcaption>Recall from English.</figcaption></figure>
++      <figure><img src="tutorial/img/d22-review-start.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Daily Review page showing cards due and Start review."><figcaption>Cards due today.</figcaption></figure>
++      <figure><img src="tutorial/img/d24-review-reading.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Reading review card for 你 with the answer shown and rating buttons."><figcaption>Reading, answer shown, ready to rate.</figcaption></figure>
++      <figure><img src="tutorial/img/d23-review-listening.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Listening review card with Listen and Show answer."><figcaption>Listening: the text is hidden until you show the answer.</figcaption></figure>
++      <figure><img src="tutorial/img/d26-review-recall.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="Recall review card with the Cantonese answer shown."><figcaption>Recall from English.</figcaption></figure>
+     </div>
+   </section>
+ 
+@@ -229,12 +230,13 @@
+         <li><strong>Cloud save pending — N changes…</strong> You are offline or the server did not answer. Your work is kept in this browser and sent automatically when the connection returns. Press <strong>Sync</strong> to try straight away.</li>
+       </ul>
+       <p>You can study on more than one computer or phone. Sign in on the new device and your lessons and review schedule are restored.</p>
++      <p>Offline progress is stored in this browser and stays with your account. If you sign out, it is hidden until you sign in again. On a shared computer, use your own browser profile and sign out when you finish.</p>
+       <p>Before you close the browser, wait for <strong>Synced.</strong>, especially after studying offline.</p>
+     </div>
+     <div class="gallery">
+-      <figure class="narrow"><img src="tutorial/img/d27-sync-pending.png?v=tut-20261211d" width="330" height="480" loading="lazy" alt="Cloud panel showing Cloud save pending while offline."><figcaption>Offline: saves are waiting.</figcaption></figure>
+-      <figure class="narrow"><img src="tutorial/img/d28-synced.png?v=tut-20261211d" width="330" height="480" loading="lazy" alt="Cloud panel showing Synced."><figcaption>Back online: Synced.</figcaption></figure>
+-      <figure><img src="tutorial/img/d29-restored.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="A second browser after signing in, showing the completed lessons restored."><figcaption>A second browser after sign-in: progress restored.</figcaption></figure>
++      <figure class="narrow"><img src="tutorial/img/d27-sync-pending.png?v=tut-20261211e" width="330" height="480" loading="lazy" alt="Cloud panel showing Cloud save pending while offline."><figcaption>Offline: saves are waiting.</figcaption></figure>
++      <figure class="narrow"><img src="tutorial/img/d28-synced.png?v=tut-20261211e" width="330" height="480" loading="lazy" alt="Cloud panel showing Synced."><figcaption>Back online: Synced.</figcaption></figure>
++      <figure><img src="tutorial/img/d29-restored.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="A second browser after signing in, showing the completed lessons restored."><figcaption>A second browser after sign-in: progress restored.</figcaption></figure>
+     </div>
+   </section>
+ 
+@@ -251,9 +253,9 @@
+       <p>Some cards describe a <strong>situation</strong> instead, under the instruction “Respond in Cantonese”, for example “You meet someone in the morning. Greet them.” Answer with what you would say in that situation, not a translation of the description.</p>
+     </div>
+     <div class="gallery">
+-      <figure><img src="tutorial/img/d30-prompt-roles.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="An FSI 25 card: the small instruction Say in Cantonese, the large sentence Although I am sleepy, I cannot get to sleep, and Take your time."><figcaption>Instruction, sentence and encouragement.</figcaption></figure>
+-      <figure><img src="tutorial/img/d18-build.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="A build card with the instruction above the sentence I am Miss Chan."><figcaption>The same layout on a build card.</figcaption></figure>
+-      <figure><img src="tutorial/img/d31-situational.png?v=tut-20261211d" width="1280" height="900" loading="lazy" alt="A situational card: the instruction Respond in Cantonese above the situation You meet someone in the morning. Greet them, in a shaded panel."><figcaption>A situation to respond to.</figcaption></figure>
++      <figure><img src="tutorial/img/d30-prompt-roles.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="An FSI 25 card: the small instruction Say in Cantonese, the large sentence Although I am sleepy, I cannot get to sleep, and Take your time."><figcaption>Instruction, sentence and encouragement.</figcaption></figure>
++      <figure><img src="tutorial/img/d18-build.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="A build card with the instruction above the sentence I am Miss Chan."><figcaption>The same layout on a build card.</figcaption></figure>
++      <figure><img src="tutorial/img/d31-situational.png?v=tut-20261211e" width="1280" height="900" loading="lazy" alt="A situational card: the instruction Respond in Cantonese above the situation You meet someone in the morning. Greet them, in a shaded panel."><figcaption>A situation to respond to.</figcaption></figure>
+     </div>
+   </section>
+ 
+@@ -271,7 +273,7 @@
+       <p><strong>Shared devices:</strong> sign out from the cloud panel when you finish, and do not install on a shared computer unless everyone uses their own student account.</p>
+     </div>
+     <div class="gallery">
+-      <figure class="narrow"><img src="icons/icon-192.png?v=tut-20261211d" width="192" height="192" loading="lazy" alt="The gold 粵 application icon on a dark navy background."><figcaption>The installed app icon.</figcaption></figure>
++      <figure class="narrow"><img src="icons/icon-192.png?v=tut-20261211e" width="192" height="192" loading="lazy" alt="The gold 粵 application icon on a dark navy background."><figcaption>The installed app icon.</figcaption></figure>
+     </div>
+   </section>
+ 
+@@ -282,11 +284,11 @@
+       <p>Everything works the same on a phone. Tap words instead of hovering, use the <strong>⚙</strong> button for settings, and turn the phone upright for the most space. Use headphones in public so you can hear the tones clearly.</p>
+     </div>
+     <div class="gallery phones">
+-      <figure><img src="tutorial/img/m01-home.png?v=tut-20261211d" width="390" height="664" loading="lazy" alt="Learn page on a phone."><figcaption>Learn page.</figcaption></figure>
+-      <figure><img src="tutorial/img/m02-recall-answer.png?v=tut-20261211d" width="390" height="664" loading="lazy" alt="Recall answer on a phone."><figcaption>A recall answer.</figcaption></figure>
+-      <figure><img src="tutorial/img/m03-word.png?v=tut-20261211d" width="390" height="664" loading="lazy" alt="The word panel on a phone, as a sheet at the bottom of the screen."><figcaption>The word panel.</figcaption></figure>
+-      <figure><img src="tutorial/img/m04-settings.png?v=tut-20261211d" width="390" height="664" loading="lazy" alt="Lesson settings on a phone."><figcaption>Settings.</figcaption></figure>
+-      <figure><img src="tutorial/img/m05-review.png?v=tut-20261211d" width="390" height="664" loading="lazy" alt="Daily review on a phone."><figcaption>Daily review.</figcaption></figure>
++      <figure><img src="tutorial/img/m01-home.png?v=tut-20261211e" width="390" height="664" loading="lazy" alt="Learn page on a phone."><figcaption>Learn page.</figcaption></figure>
++      <figure><img src="tutorial/img/m02-recall-answer.png?v=tut-20261211e" width="390" height="664" loading="lazy" alt="Recall answer on a phone."><figcaption>A recall answer.</figcaption></figure>
++      <figure><img src="tutorial/img/m03-word.png?v=tut-20261211e" width="390" height="664" loading="lazy" alt="The word panel on a phone, as a sheet at the bottom of the screen."><figcaption>The word panel.</figcaption></figure>
++      <figure><img src="tutorial/img/m04-settings.png?v=tut-20261211e" width="390" height="664" loading="lazy" alt="Lesson settings on a phone."><figcaption>Settings.</figcaption></figure>
++      <figure><img src="tutorial/img/m05-review.png?v=tut-20261211e" width="390" height="664" loading="lazy" alt="Daily review on a phone."><figcaption>Daily review.</figcaption></figure>
+     </div>
+   </section>
+ 
+@@ -297,6 +299,6 @@
+     <p><a class="button" href="index.html">← Back to Learn</a></p>
+   </section>
+ </main>
+-<footer class="tutorial-foot">Glon Languages · Guide tested against classroom player <code>20261211-srs9-pilot-08</code> and preview <code>20261210-player-ux-01</code>, 11 December 2026.</footer>
++<footer class="tutorial-foot">Glon Languages · Guide tested against classroom player <code>20261211-srs9-pilot-09</code> and preview <code>20261210-player-ux-01</code>, 11 December 2026.</footer>
+ </body>
+ </html>
+--- a/web/style.css
++++ b/web/style.css
+@@ -5,7 +5,7 @@
+ 
+ @font-face {
+   font-family: 'CantoFont';
+-  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261211-srs9-pilot-08') format('truetype');
++  src: url('fonts/VF-Canto-Large_monochrome.ttf?v=20261211-srs9-pilot-09') format('truetype');
+   font-weight: normal; font-style: normal; font-display: block;
+ }
+ 
+--- a/web/version.js
++++ b/web/version.js
+@@ -2,7 +2,7 @@
+ // static asset; the service worker cache name and all versioned asset URLs
+ // derive from it, so a bump invalidates every previously cached asset.
+ "use strict";
+-window.__GLON_BUILD__ = "20261211-srs9-pilot-08";
++window.__GLON_BUILD__ = "20261211-srs9-pilot-09";
+ // Append the build version to a same-origin static asset URL so that the
+ // service worker can cache it immutably and a deploy invalidates it.
+ window.glonVer = function (u) {
+--- a/web/sw.js
++++ b/web/sw.js
+@@ -16,7 +16,7 @@
+ // network, so no private data is stored. The dev basic-auth credential that the
+ // reverse proxy adds is not user data and does not prevent caching.
+ "use strict";
+-const VERSION = "20261211-srs9-pilot-08";
++const VERSION = "20261211-srs9-pilot-09";
+ const CACHE = "glon-static-" + VERSION;
+ 
+ self.addEventListener("install", () => self.skipWaiting());
+--- a/web/student/manifest.webmanifest
++++ b/web/student/manifest.webmanifest
+@@ -13,9 +13,9 @@
+   "theme_color": "#182235",
+   "prefer_related_applications": false,
+   "icons": [
+-    {"src": "/student/icons/icon-192.png?v=20261211-srs9-pilot-08", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+-    {"src": "/student/icons/icon-512.png?v=20261211-srs9-pilot-08", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+-    {"src": "/student/icons/icon-192-maskable.png?v=20261211-srs9-pilot-08", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+-    {"src": "/student/icons/icon-512-maskable.png?v=20261211-srs9-pilot-08", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
++    {"src": "/student/icons/icon-192.png?v=20261211-srs9-pilot-09", "sizes": "192x192", "type": "image/png", "purpose": "any"},
++    {"src": "/student/icons/icon-512.png?v=20261211-srs9-pilot-09", "sizes": "512x512", "type": "image/png", "purpose": "any"},
++    {"src": "/student/icons/icon-192-maskable.png?v=20261211-srs9-pilot-09", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
++    {"src": "/student/icons/icon-512-maskable.png?v=20261211-srs9-pilot-09", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+   ]
+ }
+--- a/web/deploy-meta.json
++++ b/web/deploy-meta.json
+@@ -1,6 +1,6 @@
+ {
+   "status": "candidate",
+-  "syncedAt": "2026-12-11T10:33:56Z",
+-  "sourceCommit": "18e8331+PWA-01",
+-  "courseReleaseId": "20261211-srs9-pilot-08"
++  "syncedAt": "2026-12-11T19:08:41Z",
++  "sourceCommit": "shared-device-privacy-01",
++  "courseReleaseId": "20261211-srs9-pilot-09"
+ }
+--- a/web/student/tutorial/TESTED-BUILD.json
++++ b/web/student/tutorial/TESTED-BUILD.json
+@@ -1,22 +1,23 @@
+ {
+   "tutorial": "GL-LANGUAGES-TUTORIAL-UPDATE-02",
+-  "asset_version": "tut-20261211d",
++  "asset_version": "tut-20261211e",
+   "captured_at": "2026-12-11",
+   "classroom_player": {
+-    "build": "20261211-srs9-pilot-08",
+-    "served_by": "candidate 9468 (/var/tmp/glon-card-accounts-stage/candidate-pilot-08/web)",
+-    "captured_from": "pilot-06 tutorial capture (images, video, captions unchanged); install section and icon verified against pilot-08 at 9468 on 2026-12-11",
++    "build": "20261211-srs9-pilot-09",
++    "served_by": "candidate 9469 (/var/tmp/glon-card-accounts-stage/candidate-pilot-09/web)",
++    "captured_from": "pilot-06 lesson capture (unchanged) plus pilot-09 shared-device recaptures on 2026-12-11",
+     "runtime": "df12b5f7 server profile rebuilt locally at -O2 (the staging binary sha256 196288e4... needs a newer glibc than WSL)",
+     "modules/web.glon": "d9437ad362e2f82a6d87d9fa93838bc5ebb23b9e1319dfb566400526e145f54b",
+     "app9457.glon": "32b3dff9de853d68e4d8666414fe645c5f5584f821331005657a6b1e4b3ee9d1",
+-    "student/app.js": "95b593a363f6972dbe7a38fb6880f378c68777cdd8a8959165cfe93b68859a01",
+-    "student/cloud.js": "48ad914f1b6dc07c86ba345a5d45cf7afae22360da9e49f461e9f9b50368b22e",
++    "student/app.js": "81ff1c295c98bc6c16b804e785ae31cb262294b2d93b92c2d5a2f409268a2fc6",
++    "student/cloud.js": "add76d93440cc68f2efbf0b7aac934dd7cf047f41acd8d1ab01c1dc3892b755e",
+     "student/curriculum.json": "cdeb90b1c91878a6c98d4dbc6b3b210485ee31e2484c87c4f11cba4295dcfc84",
+-    "source_commit": "18e8331 + PWA-01 working tree",
++    "source_commit": "9303de3 + shared-device working tree",
+     "host.js": "7d6333fc96ccd018a8c3765bb1f6e5855dd1f1c61f00d5625d1485709f39ba53",
+-    "style.css": "f792b042e5de74d92b2f374444a209ef19ee284245bbf02c0ccd6cb92ccfed65",
+-    "version.js": "1c45e1781158875bf2513d84621f25d202f2a9522ef9b64d62b3492eb8dfb789",
+-    "student/tutorial.html": "329200508a8fa6e71aa8f7d6d1e9c0719a960c1d90edf0f42395daeb3a13cdb3"
++    "style.css": "448405129ab6b1a0ed4e011ff8f47844212c6d6c1fd28ce18171e5989b2c9ea3",
++    "version.js": "35deeb50fb3081686b8b46e3ddc8dfd1440acdf3708ef119cf19fab92098a769",
++    "student/tutorial.html": "bef516a94044fec819e1d91eedf35748aa9962d9698f0290fd151cf9ed6d312b",
++    "student/learner.js": "2373e3e90791881949d26eec08ac75e57bbbda4085cfb15024fc6f7c5d600cfa"
+   },
+   "curriculum_preview": {
+     "build": "20261210-player-ux-02",
+@@ -30,11 +31,11 @@
+     "frame review": "35 screenshots and 23 video caption midpoints reviewed against 20261211-srs9-pilot-06; build cards show no encouragement; situational card shows Respond in Cantonese + situation panel"
+   },
+   "assets": {
+-    "tutorial.html": "329200508a8fa6e71aa8f7d6d1e9c0719a960c1d90edf0f42395daeb3a13cdb3",
+-    "tutorial/TESTED-BUILD.json": "e9135c0f5186513a2b153bb3f85587a3fae627a5f401dfd895fca47a860fa8ef",
+-    "tutorial/img/d01-signed-out.png": "218c2cd5c6248cf71920914dae4aadeba9fe7224428accece907238f009404f7",
+-    "tutorial/img/d02-signed-in.png": "1f3c4c6e57def7746a800d8168e2fc29ba80ffc5526548ceb3f4e8268e72b9e8",
+-    "tutorial/img/d03-unit-2.png": "ab9672ea0931d795e4ce6a6bf0d7935c935877bfdabfbc27a75942b49d3f1ec6",
++    "tutorial.html": "bef516a94044fec819e1d91eedf35748aa9962d9698f0290fd151cf9ed6d312b",
++    "tutorial/TESTED-BUILD.json": "121eb2778477e866701d3ad6705fba31b472007fbeac616ec22c8c7c5ff5283d",
++    "tutorial/img/d01-signed-out.png": "a487a336e3de6385a62de97fc6389c472b5527ca13af5b26f6241db30a3bcedf",
++    "tutorial/img/d02-signed-in.png": "6bf0b02a899b2e68edb08429fe7baca82071f30563eb29bb2877d43a35e552d5",
++    "tutorial/img/d03-unit-2.png": "0387378351e067055b85457514e0a1ef6b3a10e654ffb02914ce56fd864c23fc",
+     "tutorial/img/d04-goals.png": "e41a4ec7251f69115e96d061dc3ab21c95b2dfb5fc478914da9065bd41a8bcd7",
+     "tutorial/img/d05-introduce.png": "8d341b8e4a0a78fca3f055886dcb8dc8d5d9f0edc66fff2126b80307201676ec",
+     "tutorial/img/d06-listen.png": "7ed8592d63fc69d50554418f8a24378b4a90a9bbdcbc28e394fe6df11ab25ce5",
+@@ -56,9 +57,9 @@
+     "tutorial/img/d23-review-listening.png": "793acb22a99b5f591b1e7a2de1cdafbbf2a969554f8d372d2d6f62ff57e05c4e",
+     "tutorial/img/d24-review-reading.png": "5c608785d071758353687357ff87daabc6a3d6b8b01a84085f56aee3769a7e7d",
+     "tutorial/img/d26-review-recall.png": "730c675cb65a0b1f7cb280ab267190986a349c34ac2e630e82a53c7b964269af",
+-    "tutorial/img/d27-sync-pending.png": "e94f41be7db30a0c9497380381a0f52ee6c59943151e04077659680afa6ae994",
+-    "tutorial/img/d28-synced.png": "6327f7712fa67c01df6ab20a0641e475c9e5bfdff718d609f816d522a1a885ea",
+-    "tutorial/img/d29-restored.png": "9a43801c11dc41b61d8c507388900e4ccbc25e7606b3607f3e218346ed04f0c4",
++    "tutorial/img/d27-sync-pending.png": "fe39779df879a18b4efd3c1559ed0381802c20bccabe35fbb3f66e0739f775bc",
++    "tutorial/img/d28-synced.png": "dc505baddc90e850449a1d56592e3eb98f91dee7350d9e7489379a006e959a60",
++    "tutorial/img/d29-restored.png": "960e99d35496cd61d606054d83b46ad7013890867c15baef97e064beb73dee55",
+     "tutorial/img/d30-prompt-roles.png": "d2f7cd7b65d45c8d705efd678c7b6c8734a1a276612b25bc6745d2445306a64d",
+     "tutorial/img/d31-situational.png": "c1c7ae4523f77e1f4d657983e0dde0bcc658550769a978b33a22828cd3908d4e",
+     "tutorial/img/m01-home.png": "bb68bfec51016cc8cf321ddd77f048fd545adc8e18a47f0c96171710aa893c99",
+@@ -73,5 +74,5 @@
+     "tutorial/video/walkthrough.vtt": "a429bb98d0760afc37725a71e003d4f02f7ef382fa9c8a37a9fb5448569a4ea3"
+   },
+   "updated_at": "2026-12-11",
+-  "note": "Addition of the \"Install Glon Cantonese as an app\" section and the \u7cb5 icon; tutorial visuals, video and captions are unchanged from the pilot-06 capture, whose player UI is identical to pilot-08."
++  "note": "Shared-device privacy build: signed-out/locked UI and account-only profile box; d01, d02, d03, d27, d28 and d29 recaptured. Lesson/card screenshots are unchanged from the pilot-06 capture."
+ }
+--- a/TESTED-BUILD.json
++++ b/TESTED-BUILD.json
+@@ -1,22 +1,23 @@
+ {
+   "tutorial": "GL-LANGUAGES-TUTORIAL-UPDATE-02",
+-  "asset_version": "tut-20261211d",
++  "asset_version": "tut-20261211e",
+   "captured_at": "2026-12-11",
+   "classroom_player": {
+-    "build": "20261211-srs9-pilot-08",
+-    "served_by": "candidate 9468 (/var/tmp/glon-card-accounts-stage/candidate-pilot-08/web)",
+-    "captured_from": "pilot-06 tutorial capture (images, video, captions unchanged); install section and icon verified against pilot-08 at 9468 on 2026-12-11",
++    "build": "20261211-srs9-pilot-09",
++    "served_by": "candidate 9469 (/var/tmp/glon-card-accounts-stage/candidate-pilot-09/web)",
++    "captured_from": "pilot-06 lesson capture (unchanged) plus pilot-09 shared-device recaptures on 2026-12-11",
+     "runtime": "df12b5f7 server profile rebuilt locally at -O2 (the staging binary sha256 196288e4... needs a newer glibc than WSL)",
+     "modules/web.glon": "d9437ad362e2f82a6d87d9fa93838bc5ebb23b9e1319dfb566400526e145f54b",
+     "app9457.glon": "32b3dff9de853d68e4d8666414fe645c5f5584f821331005657a6b1e4b3ee9d1",
+-    "student/app.js": "95b593a363f6972dbe7a38fb6880f378c68777cdd8a8959165cfe93b68859a01",
+-    "student/cloud.js": "48ad914f1b6dc07c86ba345a5d45cf7afae22360da9e49f461e9f9b50368b22e",
++    "student/app.js": "81ff1c295c98bc6c16b804e785ae31cb262294b2d93b92c2d5a2f409268a2fc6",
++    "student/cloud.js": "add76d93440cc68f2efbf0b7aac934dd7cf047f41acd8d1ab01c1dc3892b755e",
+     "student/curriculum.json": "cdeb90b1c91878a6c98d4dbc6b3b210485ee31e2484c87c4f11cba4295dcfc84",
+-    "source_commit": "18e8331 + PWA-01 working tree",
++    "source_commit": "9303de3 + shared-device working tree",
+     "host.js": "7d6333fc96ccd018a8c3765bb1f6e5855dd1f1c61f00d5625d1485709f39ba53",
+-    "style.css": "f792b042e5de74d92b2f374444a209ef19ee284245bbf02c0ccd6cb92ccfed65",
+-    "version.js": "1c45e1781158875bf2513d84621f25d202f2a9522ef9b64d62b3492eb8dfb789",
+-    "student/tutorial.html": "329200508a8fa6e71aa8f7d6d1e9c0719a960c1d90edf0f42395daeb3a13cdb3"
++    "style.css": "448405129ab6b1a0ed4e011ff8f47844212c6d6c1fd28ce18171e5989b2c9ea3",
++    "version.js": "35deeb50fb3081686b8b46e3ddc8dfd1440acdf3708ef119cf19fab92098a769",
++    "student/tutorial.html": "bef516a94044fec819e1d91eedf35748aa9962d9698f0290fd151cf9ed6d312b",
++    "student/learner.js": "2373e3e90791881949d26eec08ac75e57bbbda4085cfb15024fc6f7c5d600cfa"
+   },
+   "curriculum_preview": {
+     "build": "20261210-player-ux-02",
+@@ -30,11 +31,11 @@
+     "frame review": "35 screenshots and 23 video caption midpoints reviewed against 20261211-srs9-pilot-06; build cards show no encouragement; situational card shows Respond in Cantonese + situation panel"
+   },
+   "assets": {
+-    "tutorial.html": "329200508a8fa6e71aa8f7d6d1e9c0719a960c1d90edf0f42395daeb3a13cdb3",
+-    "tutorial/TESTED-BUILD.json": "e9135c0f5186513a2b153bb3f85587a3fae627a5f401dfd895fca47a860fa8ef",
+-    "tutorial/img/d01-signed-out.png": "218c2cd5c6248cf71920914dae4aadeba9fe7224428accece907238f009404f7",
+-    "tutorial/img/d02-signed-in.png": "1f3c4c6e57def7746a800d8168e2fc29ba80ffc5526548ceb3f4e8268e72b9e8",
+-    "tutorial/img/d03-unit-2.png": "ab9672ea0931d795e4ce6a6bf0d7935c935877bfdabfbc27a75942b49d3f1ec6",
++    "tutorial.html": "bef516a94044fec819e1d91eedf35748aa9962d9698f0290fd151cf9ed6d312b",
++    "tutorial/TESTED-BUILD.json": "121eb2778477e866701d3ad6705fba31b472007fbeac616ec22c8c7c5ff5283d",
++    "tutorial/img/d01-signed-out.png": "a487a336e3de6385a62de97fc6389c472b5527ca13af5b26f6241db30a3bcedf",
++    "tutorial/img/d02-signed-in.png": "6bf0b02a899b2e68edb08429fe7baca82071f30563eb29bb2877d43a35e552d5",
++    "tutorial/img/d03-unit-2.png": "0387378351e067055b85457514e0a1ef6b3a10e654ffb02914ce56fd864c23fc",
+     "tutorial/img/d04-goals.png": "e41a4ec7251f69115e96d061dc3ab21c95b2dfb5fc478914da9065bd41a8bcd7",
+     "tutorial/img/d05-introduce.png": "8d341b8e4a0a78fca3f055886dcb8dc8d5d9f0edc66fff2126b80307201676ec",
+     "tutorial/img/d06-listen.png": "7ed8592d63fc69d50554418f8a24378b4a90a9bbdcbc28e394fe6df11ab25ce5",
+@@ -56,9 +57,9 @@
+     "tutorial/img/d23-review-listening.png": "793acb22a99b5f591b1e7a2de1cdafbbf2a969554f8d372d2d6f62ff57e05c4e",
+     "tutorial/img/d24-review-reading.png": "5c608785d071758353687357ff87daabc6a3d6b8b01a84085f56aee3769a7e7d",
+     "tutorial/img/d26-review-recall.png": "730c675cb65a0b1f7cb280ab267190986a349c34ac2e630e82a53c7b964269af",
+-    "tutorial/img/d27-sync-pending.png": "e94f41be7db30a0c9497380381a0f52ee6c59943151e04077659680afa6ae994",
+-    "tutorial/img/d28-synced.png": "6327f7712fa67c01df6ab20a0641e475c9e5bfdff718d609f816d522a1a885ea",
+-    "tutorial/img/d29-restored.png": "9a43801c11dc41b61d8c507388900e4ccbc25e7606b3607f3e218346ed04f0c4",
++    "tutorial/img/d27-sync-pending.png": "fe39779df879a18b4efd3c1559ed0381802c20bccabe35fbb3f66e0739f775bc",
++    "tutorial/img/d28-synced.png": "dc505baddc90e850449a1d56592e3eb98f91dee7350d9e7489379a006e959a60",
++    "tutorial/img/d29-restored.png": "960e99d35496cd61d606054d83b46ad7013890867c15baef97e064beb73dee55",
+     "tutorial/img/d30-prompt-roles.png": "d2f7cd7b65d45c8d705efd678c7b6c8734a1a276612b25bc6745d2445306a64d",
+     "tutorial/img/d31-situational.png": "c1c7ae4523f77e1f4d657983e0dde0bcc658550769a978b33a22828cd3908d4e",
+     "tutorial/img/m01-home.png": "bb68bfec51016cc8cf321ddd77f048fd545adc8e18a47f0c96171710aa893c99",
+@@ -73,5 +74,5 @@
+     "tutorial/video/walkthrough.vtt": "a429bb98d0760afc37725a71e003d4f02f7ef382fa9c8a37a9fb5448569a4ea3"
+   },
+   "updated_at": "2026-12-11",
+-  "note": "Addition of the \"Install Glon Cantonese as an app\" section and the \u7cb5 icon; tutorial visuals, video and captions are unchanged from the pilot-06 capture, whose player UI is identical to pilot-08."
++  "note": "Shared-device privacy build: signed-out/locked UI and account-only profile box; d01, d02, d03, d27, d28 and d29 recaptured. Lesson/card screenshots are unchanged from the pilot-06 capture."
+ }

@@ -1,0 +1,4 @@
+A session 257 true
+B session 258
+stale A csrf under B cookie 403 {"error":"CSRF token required"}
+missing csrf under B cookie 403 {"error":"CSRF token required"}

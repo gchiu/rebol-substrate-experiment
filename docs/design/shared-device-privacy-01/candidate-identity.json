@@ -1,0 +1,45 @@
+{
+  "build": "20261211-srs9-pilot-09",
+  "base": "20261211-srs9-pilot-08",
+  "candidate_url": "https://160.30.240.168:9469/student/",
+  "candidate_auth": "outer basic auth canto (staging); self-signed certificate",
+  "bundle": "docs/design/shared-device-privacy-01/pilot-09-shared-device-candidate.tar.gz",
+  "bundle_sha256": "774324f1af74adabaf9b87a809091bcec218ffd8c8ad806694fbb9daabf4ffc5",
+  "hashes": {
+    "version.js": "35deeb50fb3081686b8b46e3ddc8dfd1440acdf3708ef119cf19fab92098a769",
+    "sw.js": "106a3f5337aa0c9fddb34e90a02d398eaf9cbbca6666d892c047ad717ce4e5e8",
+    "host.js": "7d6333fc96ccd018a8c3765bb1f6e5855dd1f1c61f00d5625d1485709f39ba53",
+    "style.css": "448405129ab6b1a0ed4e011ff8f47844212c6d6c1fd28ce18171e5989b2c9ea3",
+    "student/app.js": "81ff1c295c98bc6c16b804e785ae31cb262294b2d93b92c2d5a2f409268a2fc6",
+    "student/cloud.js": "add76d93440cc68f2efbf0b7aac934dd7cf047f41acd8d1ab01c1dc3892b755e",
+    "student/learner.js": "2373e3e90791881949d26eec08ac75e57bbbda4085cfb15024fc6f7c5d600cfa",
+    "student/tutorial.html": "bef516a94044fec819e1d91eedf35748aa9962d9698f0290fd151cf9ed6d312b",
+    "student/manifest.webmanifest": "55fbae326d1aeaac1f3f79ed1dfea48b0445edfd0c829394f1276c4dd12dfef7",
+    "classroom/progress.html": "5026d3b683b98b8d614a6dfeb1b7cf3d121882a10b02cf4ac42e048e50192dc7",
+    "app-pilot-09-live.glon": "25327974c5dfb55bb4dc8e2620ee599fc521aacdd8fd020909b82030407d038d"
+  },
+  "fixes": [
+    "account-scoped local storage and migration",
+    "signed-out/locked UI hides all progress",
+    "account-only profile selector",
+    "stale-tab session marker and focus revalidation",
+    "CSRF fence on GET /api/sync",
+    "pending-queue merge",
+    "PBKDF2 offline unlock",
+    "shared-device tutorial guidance and screenshot recaptures"
+  ],
+  "database": "isolated candidate copy: 5 active / 224 archived / 2 quarantined; temporary test accounts removed; not deployed",
+  "services": {
+    "backend": "glon-pilot-09-backend transient user unit on 9460",
+    "caddy": "candidate caddy process on 9469"
+  },
+  "not_executed": [
+    "iOS Safari device verification",
+    "installed standalone window",
+    "full tutorial frame review"
+  ],
+  "tutorial": {
+    "asset_version": "tut-20261211e",
+    "tests": "20/20"
+  }
+}

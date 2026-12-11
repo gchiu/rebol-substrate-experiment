@@ -1,0 +1,66 @@
+{
+  "build": "20261211-srs9-pilot-09",
+  "base": "20261211-srs9-pilot-08",
+  "not_deployed": true,
+  "live": "20261211-srs9-pilot-06 contained",
+  "finding": "local offline progress visible across accounts on one browser profile; stale tabs could display/write another account and erase pending rows",
+  "suites": [
+    {
+      "name": "tests/pwa.js",
+      "checks": 58,
+      "passed": 58
+    },
+    {
+      "name": "tests/tutorial.js",
+      "checks": 20,
+      "passed": 20
+    },
+    {
+      "name": "PWA update rehearsal",
+      "checks": 8,
+      "passed": 8
+    },
+    {
+      "name": "persistence (lesson + review)",
+      "checks": 17,
+      "passed": 17
+    },
+    {
+      "name": "signed-out hiding",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "name": "A -> B -> A isolation",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "name": "stale tab account switch + pending preservation",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "name": "stale-tab CSRF fence",
+      "checks": 2,
+      "passed": 2
+    },
+    {
+      "name": "legacy migration + poisoned binding",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "name": "offline unlock and resync",
+      "checks": 1,
+      "passed": 1
+    }
+  ],
+  "test_conditions": "two tabs in one browser context, one browser profile and one IP (localhost); temporary accounts removed after testing",
+  "not_executed": [
+    "iOS Safari device behaviour",
+    "installed standalone window",
+    "full tutorial frame review"
+  ],
+  "assessment": "offline reauthentication implemented; at-rest encryption deferred to GLON-WEB-FOUNDATION; local data remains plaintext to devtools"
+}

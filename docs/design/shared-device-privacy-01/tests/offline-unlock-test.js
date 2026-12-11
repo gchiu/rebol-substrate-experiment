@@ -1,0 +1,15 @@
+const { chromium } = require('playwright');
+const BASE=(process.env.SHARED_BASE||'https://127.0.0.1:9469').replace(/\/$/,'');
+const USER_A=process.env.SHARED_USER_A||'';
+const USER_B=process.env.SHARED_USER_B||'';
+const PW=process.env.SHARED_PASS||'';
+async function login(p,u,pw){await p.locator('#cloud-slot input[placeholder="Username"]').fill(u);await p.locator('#cloud-slot input[placeholder="Password"]').fill(pw);await Promise.all([p.waitForNavigation({waitUntil:'networkidle'}).catch(()=>{}),p.getByRole('button',{name:'Sign in'}).click()]);await p.waitForTimeout(1500);}
+(async()=>{const b=await chromium.launch({headless:true,args:['--no-sandbox','--ignore-certificate-errors']});const ctx=await b.newContext({ignoreHTTPSErrors:true,httpCredentials:{username:'canto',password:'test'},viewport:{width:390,height:844},isMobile:true,hasTouch:true});let p=await ctx.newPage();await p.goto(BASE+'/student/',{waitUntil:'networkidle'});await p.waitForTimeout(700);await login(p,USER_A,PW);
+const ver=await p.evaluate(()=>({auth:!!localStorage.getItem('glon-offline-auth-v1:257'),last:JSON.parse(localStorage.getItem('glon-last-account-v1')||'null')}));console.log('verifier',ver.auth,'last',ver.last&&ver.last.name);
+await p.close(); await ctx.setOffline(true); p=await ctx.newPage(); await p.goto(BASE+'/student/',{waitUntil:'domcontentloaded'}); await p.waitForTimeout(2000);
+const before=await p.evaluate(()=>({locked:!!document.querySelector('.locked-note'),current:window.__glonState?window.__glonState().current:null,units:document.querySelectorAll('#unit-list li').length,body:document.body.innerText,cloud:document.querySelector('#cloud-slot')?.innerText}));console.log('offline locked',before.locked,'current',before.current,'units',before.units,'hasName',/P09|Demo Student|Learner 1/.test(before.body),'unlockForm',/Unlock/.test(before.cloud||''));
+await p.locator('#cloud-slot input[placeholder="Password"]').fill('wrong-password');await p.getByRole('button',{name:'Unlock'}).click();await p.waitForTimeout(800);console.log('wrong',await p.locator('#cloud-slot .cloud-status').innerText(),'locked',await p.locator('.locked-note').count());
+await p.locator('#cloud-slot input[placeholder="Password"]').fill(PW);await p.getByRole('button',{name:'Unlock'}).click();await p.waitForTimeout(1500);
+const unlocked=await p.evaluate(()=>{const s=window.__glonState?window.__glonState():null;const c=s&&s.current?s.current.courses[0]:null;return {locked:!!document.querySelector('.locked-note'),name:s&&s.current?s.current.name:null,completed:!!(c&&c.lessonProgress['fsi-01-day-01']&&c.lessonProgress['fsi-01-day-01'].completed),day2:c&&c.lessonProgress['fsi-01-day-02']||null,cloud:document.querySelector('#cloud-slot')?.innerText.split('\n')[0]};});console.log('unlocked',JSON.stringify(unlocked));
+await ctx.setOffline(false); await p.getByRole('button',{name:'Sync'}).click(); await p.waitForTimeout(2500);console.log('sync',await p.locator('#cloud-slot .cloud-status').innerText());
+await b.close();})().catch(e=>{console.error('FAIL',e);process.exit(1)});

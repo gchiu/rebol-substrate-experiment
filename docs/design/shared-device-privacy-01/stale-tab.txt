@@ -1,0 +1,8 @@
+pending after offline step 0 []
+p2 sees A locked? 0 cloud Cloud: Demo Student
+p1 locked after p2 signout 1 hasA false
+p2 after B Cloud: P09 B hasA false
+p1 still locked 1 pending kept 0
+p1 after A signin {"name":"Demo Student","lp":{"started":true,"completed":false,"lastSlide":1,"best":null,"reviewEnrolled":false},"items":5} pending 0
+p2 locked after A signin 1 hasA false
+errors []

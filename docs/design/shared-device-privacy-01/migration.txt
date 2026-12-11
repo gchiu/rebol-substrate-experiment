@@ -1,0 +1,6 @@
+signed out keys [
+  [ 'glon-l3-profiles-v1:guest', [ 'Guest' ] ],
+  [ 'glon-l3-profiles-v1:257', [ 'Legacy A' ] ]
+]
+A after migration {"name":"Legacy A","id":"learner-legacyA","marker":{"started":true,"completed":false,"lastSlide":2,"best":null,"reviewEnrolled":false},"keys":[["glon-l3-profiles-v1:guest",["Guest"]],["glon-l3-profiles-v1:257",["Legacy A"]]]}
+B after migration {"name":"P09 B","id":"learner-ead6x4y","marker":null,"keys":[["glon-l3-profiles-v1:guest",["Guest"]],["glon-l3-profiles-v1:258",["P09 B"]],["glon-l3-profiles-v1:257",["Legacy A"]]],"old":null}

@@ -863,6 +863,13 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   rehearsal, installability checks with zero errors; found and fixed PWA-A1
   account-profile inheritance; 58/58 PWA checks via both Caddy and the Glon
   host; not deployed, iOS/standalone device checks open.
+- `docs/design/GL-LANGUAGES-SHARED-DEVICE-PRIVACY-01.md` — 2026-12-11,
+  pilot-09 shared-device candidate: per-account local profiles and migration,
+  signed-out lock that hides all progress, account-only profile UI, stale-tab
+  session marker/focus/CSRF fence, pending-queue merge, PBKDF2 offline unlock,
+  and shared-device tutorial guidance; 58/58 PWA, 20/20 tutorial, 8/8 update,
+  two-tab A/B isolation and pending preservation pass; not deployed,
+  independent acceptance required.
 - `DESIGN.md` — normative design principles (the Substrate Principle; the
   persistent interpreter/application model).
 - `R0-S1-PHASE1.md`, `R0-S1-RESULTS.md`, `R0-ARCHITECTURE.md` — R0-on-S1.

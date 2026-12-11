@@ -1,0 +1,5 @@
+verifier true last Demo Student
+offline locked true current null units 0 hasName false unlockForm true
+wrong Password not recognised. locked 1
+unlocked {"locked":false,"name":"Demo Student","completed":true,"day2":{"started":true,"completed":false,"lastSlide":1,"best":null,"reviewEnrolled":false},"cloud":"Cloud: Demo Student (offline)"}
+sync Synced.

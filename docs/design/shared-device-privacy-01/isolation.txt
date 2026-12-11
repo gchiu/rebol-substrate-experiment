@@ -1,0 +1,5 @@
+A {"locked":false,"cloud":"Cloud: Demo Student","name":"Demo Student","completed":true,"items":5,"keys":[["glon-l3-profiles-v1:257",["Demo Student"]]],"active":{"a":"learner-90ma9t0","b":null}}
+OUT {"locked":true,"name":null,"hasA":false,"hasCompleted":false,"keys":[["glon-l3-profiles-v1:257",["Demo Student"]]]}
+B {"locked":false,"cloud":"Cloud: P09 B","name":"P09 B","completed":false,"items":0,"hasA":false,"keys":[["glon-l3-profiles-v1:258",["P09 B"]],["glon-l3-profiles-v1:257",["Demo Student"]]],"active":{"a":"learner-90ma9t0","b":"learner-p13fkn0"}}
+A2 {"locked":false,"cloud":"Cloud: Demo Student","name":"Demo Student","completed":true,"items":5,"keys":[["glon-l3-profiles-v1:258",["P09 B"]],["glon-l3-profiles-v1:257",["Demo Student"]]]}
+errors []

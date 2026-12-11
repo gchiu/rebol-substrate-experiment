@@ -1,0 +1,3 @@
+fresh {"hasState":true,"current":null,"locked":true,"units":0,"due":"0","profileHidden":true} hasName false
+in Demo Student 2 due 13
+out {"hasState":true,"current":null,"locked":true,"units":0,"due":"0","profileHidden":true} hasName false hasProgress false
