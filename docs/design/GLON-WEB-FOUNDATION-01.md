@@ -230,12 +230,30 @@ Each increment: one or more commits on `web-foundation/01`, pushed to
 `design/gpk-2-web-foundation` for the GPK-2 runner; results recorded in Git
 and OpenViking.
 
-## 6. Decisions requested before WF-2
+## 6. Decisions (approved 2026-12-11) and resulting design changes
 
-1. The origin gate is **on by default for every HTTP build**. Known users
-   (Worlds, Languages, examples) send same-origin requests only. Confirm.
-2. `Sec-Fetch-Site: same-site` refused by default. Confirm.
-3. CI branch name `design/gpk-2-web-foundation`. Confirm.
-4. Base: this branch starts from `acct-r/runtime` (5344ec27), not from the
-   unmerged SQLite-reply-containment integration (df12b5f7). The containment
-   fix stays separate unless you want it as the base.
+1. Cross-origin protection is **on by default in every HTTP build**.
+2. Same-site but cross-origin state-changing requests are **refused by
+   default**; explicit, narrow exceptions only.
+3. CI branch: `design/gpk-2-web-foundation`.
+4. Base stays `acct-r/runtime`; the SQLite-reply containment (df12b5f7) is not
+   incorporated until its open runtime issues are independently resolved;
+   integration testing later.
+
+Additional requirements and how the design meets them:
+
+| Requirement | Design |
+|---|---|
+| Validate the complete public origin (scheme, host, port) | `--http-origin https://host[:port]` compared exactly after normalisation (lower-case scheme and host, default port 443 removed). Without it, `https://` + `Host`. |
+| No global disabling; narrow exceptions | **No global opt-out flag.** Exceptions: `--http-trusted-origin ORIGIN` (another origin allowed to send state-changing requests, e.g. a same-site sibling) and `--http-cross-origin-path PREFIX` (paths that accept any origin, e.g. a webhook). Both repeatable, both logged at startup. |
+| Forwarded headers only from trusted proxies | `--http-trusted-proxy ADDR` (repeatable, default none). From any other peer the host **removes** `Forwarded`, `X-Forwarded-*`, `X-Real-IP` and every `X-Glon-*` header before Glon sees the request, so an app cannot trust them by accident. Deployments that pass identity headers from a local proxy must name it (`--http-trusted-proxy 127.0.0.1`). |
+| Transport peer distinct from resolved client | Request fields `peer` (socket address, `http/peer`) and `client` (`http/client-addr`: right-most `X-Forwarded-For` entry from a trusted proxy, else the peer). |
+| Missing browser headers are not authentication | Gate passes header-less requests, documented as "not an exemption"; the auth modules require session + CSRF regardless; tests send header-less forged requests at protected routes. |
+| GET/HEAD/OPTIONS never change state | Documented rule; the example app and the auth modules only change state on POST/PUT/PATCH/DELETE; the SQL lint flags `INSERT/UPDATE/DELETE` reached from a handler branch that tests only `"GET"` (best-effort, reviewed). |
+| Applications cannot weaken defaults accidentally | App-supplied `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` are accepted only if at least as strict as the default (otherwise the default is sent and the event counted); every app `Set-Cookie` gets `Secure` and `SameSite=Lax` added when missing; `Strict-Transport-Security` from the app is ignored unless `--http-hsts` is set. |
+| Service worker: explicit public-static allowlist; `Set-Cookie` not visible to fetch | The reference worker caches **only** listed public static paths (and `?v=`-versioned copies of them); response-header checks (`no-store`, `private`) are a second line only. A migration test installs an old unsafe worker with poisoned `/api/` entries, then the new worker, and asserts the poisoned caches are gone and sign-in works. |
+| Secure sessions | `session/` issues `HttpOnly; Secure; SameSite=Lax; Path=/` cookies, stores only token hashes, enforces absolute expiry, rotates the token on login and privilege change, revokes on logout, password change and disable. |
+| Shared-IP rate limiting | Per-username lockout (5 failures / 5 min) does not affect other users; the per-client-address limit is a much higher ceiling (default 50 / 5 min) and counts only failures for distinct usernames, so one classroom IP is not locked out by one student. |
+| `sql-ok` exceptions justified and reviewed | `;; sql-ok: <reason>` with a non-empty reason; the lint lists every exception with its reason; `scripts/sql-ok-allowlist.txt` records reviewed exceptions by file and hash of the line, so a new or changed exception fails CI until reviewed. |
+| Optional modules cost nothing when unused | `web-auth` modules load on demand like `sec`; the host gate, headers and peer fields are C and fixed-size (measured per profile). |
+| Independent acceptance | On completion, acceptance is run by an agent other than the implementer (DeepSeek or a fresh session) against the committed suite and the design. |
