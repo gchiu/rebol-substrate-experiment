@@ -1,0 +1,12 @@
+# config/libraries/rate.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=rate
+PATH=modules/rate.glon
+COST_CODE=0
+COST_LOADER=1850
+COST_GLOBALS=7
+COST_SYMBOLS=12
+COST_SITES=10
+REQUIRES_LIBS=strings-ext loop http sec sqlite auth
+TITLE=Login rate limits per username and per client (distinct usernames) (with the web-auth feature)
+# GLON-WEB-FOUNDATION-01 WF-4: glon loads it only when a source names its words (glon.c)
+LOAD=on-demand

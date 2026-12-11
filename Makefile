@@ -453,6 +453,10 @@ GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB
 #   MODULES=sec         ACCT-R: OpenSSL security primitives (CSPRNG, SHA-256,
 #                       scrypt, constant-time compare, clock) + sec.glon;
 #                       needs loop.  From Glon Worlds W5.10.
+#   MODULES=web-auth    GLON-WEB-FOUNDATION-01 WF-4: session, CSRF, account and
+#                       login rate-limit libraries (Glon only), loaded when a
+#                       source names auth/ session/ csrf/ account/ rate/ or
+#                       web-auth/; needs http, sec, sqlite and loop.
 #   MODULES=sqlite      ACCT-R: bounded SQLite database/statement vocabulary
 #                       over the system libsqlite3 + sqlite.glon; databases are
 #                       confined to the --io-root grant; needs loop.  From
@@ -462,9 +466,16 @@ GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB
 # never compiles or links any module object, source or Glon library.
 comma := ,
 GLON_MODULE_LIST := $(subst $(comma), ,$(strip $(MODULES)))
-GLON_MODULE_UNKNOWN := $(filter-out file http task loop net sec sqlite,$(GLON_MODULE_LIST))
+GLON_MODULE_UNKNOWN := $(filter-out file http task loop net sec sqlite web-auth,$(GLON_MODULE_LIST))
 ifneq ($(strip $(GLON_MODULE_UNKNOWN)),)
-  $(error unknown MODULES='$(MODULES)'; supported values: file, http, task, loop, net, sec, sqlite and combinations)
+  $(error unknown MODULES='$(MODULES)'; supported values: file, http, task, loop, net, sec, sqlite, web-auth and combinations)
+endif
+# GLON-WEB-FOUNDATION-01 WF-4: web-auth is Glon libraries only (auth, session,
+# csrf, account, rate, web-auth) over http, sec and sqlite, loaded on demand.
+ifneq ($(filter web-auth,$(GLON_MODULE_LIST)),)
+  ifneq ($(words $(filter http sec sqlite loop,$(GLON_MODULE_LIST))),4)
+    $(error MODULES=web-auth needs http, sec, sqlite and loop: use MODULES=http,sec,sqlite,loop,web-auth)
+  endif
 endif
 ifneq ($(filter sec sqlite,$(GLON_MODULE_LIST)),)
   ifeq ($(filter loop,$(GLON_MODULE_LIST)),)
@@ -585,6 +596,12 @@ ifneq ($(filter loop,$(GLON_MODULE_LIST)),)
   GLON_MODULE_LIBS += $(GLON_LIB_DIR)/loop.glon
 endif
 
+ifneq ($(filter web-auth,$(GLON_MODULE_LIST)),)
+  GLON_MODULE_CFLAGS += -DGLON_MODULE_WEB_AUTH
+  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/auth.glon $(GLON_LIB_DIR)/session.glon \
+                      $(GLON_LIB_DIR)/csrf.glon $(GLON_LIB_DIR)/account.glon \
+                      $(GLON_LIB_DIR)/rate.glon $(GLON_LIB_DIR)/web-auth.glon
+endif
 GLON_TARGET_LIBS = $(GLON_LIBS) $(GLON_MODULE_LIBS)
 
 # GPK-2 L2: a configuration's further Glon libraries (its LIBRARIES and what
@@ -592,7 +609,7 @@ GLON_TARGET_LIBS = $(GLON_LIBS) $(GLON_MODULE_LIBS)
 # glon-lib/<name>.glon beside glon and become glon's outputs, so the C5
 # manifest hashes them.  A program loads them by naming them before its own
 # files (glon glon-lib/list.glon app.glon).  Without CONFIG nothing changes.
-GLON_RULED_LIBS := prelude binding strings strings-ext file file-stream http task loop net sec sqlite
+GLON_RULED_LIBS := prelude binding strings strings-ext file file-stream http task loop net sec sqlite auth session csrf account rate web-auth
 glon-stage-name = $(word 1,$(subst :, ,$(1)))
 glon-stage-path = $(word 2,$(subst :, ,$(1)))
 CONFIG_STAGE_EXTRA := $(foreach e,$(CONFIG_STAGE_LIBS),$(if $(filter $(call glon-stage-name,$(e)),$(GLON_RULED_LIBS)),,$(e)))
@@ -742,6 +759,31 @@ $(GLON_LIB_DIR)/sec.glon: modules/sec.glon
 $(GLON_LIB_DIR)/sqlite.glon: modules/sqlite.glon
 	@mkdir -p $(GLON_LIB_DIR)
 	cp $< $@
+
+$(GLON_LIB_DIR)/auth.glon: modules/auth.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+$(GLON_LIB_DIR)/session.glon: modules/session.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+$(GLON_LIB_DIR)/csrf.glon: modules/csrf.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+$(GLON_LIB_DIR)/account.glon: modules/account.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+$(GLON_LIB_DIR)/rate.glon: modules/rate.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+$(GLON_LIB_DIR)/web-auth.glon: modules/web-auth.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
 
 $(GLON_LIB_DIR)/net.glon: modules/net.glon
 	@mkdir -p $(GLON_LIB_DIR)
@@ -1414,6 +1456,13 @@ web-foundation-test:
 	$(MAKE) --no-print-directory glon MODULES=http,sqlite,loop MEM_PROFILE=server; \
 	python3 tests/web-foundation/sqlite_test.py --glon ./glon --glon-file "$$d/glon"
 	sh tests/web-foundation/sql_lint_test.sh
+	@set -e; d=$$(mktemp -d); \
+	$(MAKE) --no-print-directory glon MODULES=http,file,sec,sqlite,loop MEM_PROFILE=server; \
+	cp glon "$$d/glon-plain"; \
+	$(MAKE) --no-print-directory glon MODULES=http,file,sec,sqlite,loop,web-auth MEM_PROFILE=server; \
+	cp glon "$$d/glon-gc"; cp -R glon-lib "$$d/glon-lib"; \
+	$(MAKE) --no-print-directory glon MODULES=http,sec,sqlite,loop,web-auth MEM_PROFILE=server; \
+	python3 tests/web-foundation/auth_test.py --glon ./glon --glon-gc "$$d/glon-gc" --glon-plain "$$d/glon-plain"
 .PHONY: web-foundation-test
 
 # WF-3 measurement (not run in CI): sqlite/do, one, run against direct chains.
@@ -1421,6 +1470,9 @@ web-foundation-bench:
 	$(MAKE) --no-print-directory glon MODULES=sqlite,loop MEM_PROFILE=server
 	python3 tests/web-foundation/bench/sqlite_bench.py --glon ./glon --bridge native
 	python3 tests/web-foundation/bench/sqlite_bench.py --glon ./glon --bridge source
+	$(MAKE) --no-print-directory glon MODULES=http,sec,sqlite,loop,web-auth MEM_PROFILE=server
+	tests/https-g1/make-cert.sh
+	python3 tests/web-foundation/bench/auth_bench.py --glon ./glon
 .PHONY: web-foundation-bench
 
 acct-r4-test:

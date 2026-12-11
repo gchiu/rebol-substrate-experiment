@@ -1,0 +1,5 @@
+Login rate limits per username and per client (web-auth feature).
+
+Locks a username after repeated failed logins, and limits a client address
+that fails logins for many different usernames, without locking out students
+who share one address.  Needs auth.  Source: modules/rate.glon.

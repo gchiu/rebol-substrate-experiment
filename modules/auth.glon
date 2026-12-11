@@ -1,0 +1,158 @@
+;; modules/auth.glon - GLON-WEB-FOUNDATION-01 WF-4: shared web-auth core.
+;;
+;; Loaded on demand (GPK-2 option web-auth) when a source names auth/,
+;; session/, csrf/, account/, rate/ or web-auth/.  Needs sec, sqlite, loop and
+;; strings-ext.  Policy-free helpers used by the other web-auth modules:
+;;
+;;   auth/sec start on-ok on-err     run one sec/ operation, queued in order.
+;;        sec allows one operation in flight; concurrent logins would otherwise
+;;        raise.  `start` is func [ok bad] [ sec/... :ok :bad ].  At most
+;;        auth/sec-max wait; beyond that on-err gets SIN! 'auth 'busy.  Apps
+;;        that load web-auth should call sec/ through these helpers only.
+;;   auth/sha256 s ok bad            the raw 32-byte SHA-256 of s
+;;   auth/sha256-hex s ok bad        its hex form (hex encoding is done in Glon:
+;;                                   about 1.5 ms at -O2; avoid it per request)
+;;   auth/tokens n1 n2 ok bad        two random hex tokens (n1, n2 bytes) from
+;;                                   one CSPRNG call: ok gets [ t1 t2 ]
+;;   auth/random-hex n ok bad
+;;   auth/scrypt-hex pw salt n r p ok bad
+;;   auth/ct-eq a b ok bad           constant-time compare: ok gets 1 or 0
+;;   auth/cookie request name        the value of cookie `name`, or none
+;;   auth/username? s                1 if s is 3..32 bytes of [A-Za-z0-9._-]
+;;   auth/hex? s n                   1 if s is exactly n lower-case hex digits
+;;   auth/state-changing? request    0 for GET, HEAD and OPTIONS, else 1
+;;
+;; Ported from Glon Worlds W5.10 (examples/glon-worlds-g3b/server.glon, 92d37ec6):
+;; the sec chains, hex tokens and cookie parsing.  New: the sec queue (Worlds
+;; answered 503 "authentication busy" whenever sec was in use).
+[
+auth/sec-max: 64
+auth/sec-q: none            ;; waiting operations, newest first
+auth/sec-n: 0
+
+auth/sec: func [start on-ok on-err] [
+    either either sec/pending [ 1 ] [ > auth/sec-n 0 ] [
+        either >= auth/sec-n auth/sec-max [
+            on-err create-sin 'auth 'busy auth/sec-n
+        ] [
+            auth/sec-q: reduce [ reduce [ :start :on-ok :on-err ] auth/sec-q ]
+            auth/sec-n: + auth/sec-n 1
+            auth/sec-next
+            none
+        ]
+    ] [ auth/sec-start :start :on-ok :on-err ]
+]
+auth/sec-start: func [start on-ok on-err] [
+    start func [v] [ auth/sec-next  on-ok v ] func [e] [ auth/sec-next  on-err e ]
+]
+;; the oldest waiting operation: the last cell of the newest-first list
+auth/sec-next: func [] [
+    either either = auth/sec-n 0 [ 0 ] [ either sec/pending [ 0 ] [ 1 ] ] [
+        rest: none
+        xs: auth/sec-q
+        loop/while [ block-at xs 1 ] [
+            rest: reduce [ block-at xs 0 rest ]
+            xs: block-at xs 1
+        ]
+        rec: block-at xs 0
+        keep: none
+        loop/while [ rest ] [
+            keep: reduce [ block-at rest 0 keep ]
+            rest: block-at rest 1
+        ]
+        auth/sec-q: keep
+        auth/sec-n: - auth/sec-n 1
+        s: block-at rec 0
+        o: block-at rec 1
+        b: block-at rec 2
+        auth/sec-start :s :o :b
+    ] [ none ]
+]
+
+auth/sha256: func [s ok bad] [
+    auth/sec func [o b] [ sec/sha256 s :o :b ] :ok :bad
+]
+auth/sha256-hex: func [s ok bad] [
+    auth/sec func [o b] [ sec/sha256 s :o :b ] func [d] [ ok sec/hex d ] :bad
+]
+auth/random-hex: func [n ok bad] [
+    auth/sec func [o b] [ sec/random n :o :b ] func [d] [ ok sec/hex d ] :bad
+]
+auth/tokens: func [n1 n2 ok bad] [
+    auth/sec func [o b] [ sec/random + n1 n2 :o :b ]
+        func [d] [ ok reduce [ sec/hex s/slice d 0 n1 sec/hex s/slice d n1 n2 ] ]
+        :bad
+]
+auth/scrypt-hex: func [pw salt n r p ok bad] [
+    auth/sec func [o b] [ sec/scrypt pw salt n r p 32 :o :b ] func [d] [ ok sec/hex d ] :bad
+]
+auth/ct-eq: func [a b ok bad] [
+    auth/sec func [o x] [ sec/ct-eq a b :o :x ] :ok :bad
+]
+
+auth/username-set: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-"
+auth/hex-set: "0123456789abcdef"
+auth/is-string: masm 1 [ LIT 16 MOD LIT 12 EQ LIT 16 MUL ARITY 1 EXIT ]
+auth/is-int: masm 1 [ LIT 16 MOD LIT 0 EQ LIT 16 MUL ARITY 1 EXIT ]
+
+auth/username?: func [s] [
+    either auth/is-string s [
+        n: s/length s
+        either either < n 3 [ 0 ] [ <= n 32 ] [ = s/scan-set s 0 auth/username-set n ] [ 0 ]
+    ] [ 0 ]
+]
+auth/hex?: func [s n] [
+    either auth/is-string s [
+        either = s/length s n [ = s/scan-set s 0 auth/hex-set n ] [ 0 ]
+    ] [ 0 ]
+]
+
+;; Cookie: a=1; b=2   ->  value of the first pair named `name`.  The scans
+;; use s/scan-set over the byte sets below (every byte but ';', and every byte
+;; but '=' and ';'), so the work per byte is done by the host.
+auth/all-but: func [skip1 skip2] [
+    bs: none
+    b: 255
+    loop/while [ >= b 0 ] [
+        either either = b skip1 [ 1 ] [ = b skip2 ] [ none ] [ bs: reduce [ b bs ] ]
+        b: - b 1
+    ]
+    out: ""
+    loop/while [ bs ] [ out: s/+ out mk-string reduce [ block-at bs 0 ] bs: block-at bs 1 ]
+    out
+]
+;; built on first use, not at load (loading stays cheap on small profiles)
+auth/not-semi: none
+auth/not-eq-semi: none
+auth/cookie: func [request name] [
+    h: http/header request "Cookie"
+    either = h none [ none ] [
+        either = auth/not-semi none [
+            auth/not-semi: auth/all-but 59 59
+            auth/not-eq-semi: auth/all-but 61 59
+        ] [ none ]
+        found: none
+        i: 0
+        n: s/length h
+        loop/while [ either = found none [ < i n ] [ 0 ] ] [
+            i: s/scan-set h i " "
+            k: s/scan-set h i auth/not-eq-semi
+            j: s/scan-set h k auth/not-semi
+            either either < k j [ str-eq s/span h i k name ] [ 0 ] [
+                found: s/span h + k 1 j
+            ] [ none ]
+            i: + j 1
+        ]
+        found
+    ]
+]
+
+auth/state-changing?: func [request] [
+    m: http/method request
+    either str-eq m "GET" [ 0 ] [
+        either str-eq m "HEAD" [ 0 ] [
+            either str-eq m "OPTIONS" [ 0 ] [ 1 ]
+        ]
+    ]
+]
+]

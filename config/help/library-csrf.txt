@@ -1,0 +1,4 @@
+CSRF tokens checked in constant time (web-auth feature).
+
+Checks the X-CSRF-Token request header against the session's token with
+sec/ct-eq.  Needs auth.  Source: modules/csrf.glon.

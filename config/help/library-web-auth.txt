@@ -1,0 +1,5 @@
+Composed login, require and logout flows (web-auth feature).
+
+web-auth/setup, web-auth/login, web-auth/require (session and CSRF) and
+web-auth/logout, built from auth, session, csrf, account and rate.
+Source: modules/web-auth.glon.

@@ -1,0 +1,15 @@
+# config/options/web-auth.option -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=web-auth
+KIND=capability
+ORDER=80
+TITLE=Web accounts: sessions, CSRF, passwords, login rate limits (Glon libraries)
+MODULE=web-auth
+LIBRARIES=auth session csrf account rate web-auth
+REQUIRES=http sec sqlite loop
+CONFLICTS=
+PROFILE_REQUIRES=
+TARGETS=native-cli
+PLATFORMS=linux
+HOST_DEPS=
+STATUS=provisional
+HELP=GLON-WEB-FOUNDATION-01 WF-4 (from Glon Worlds W5.10): session/, csrf/, account/, rate/ and web-auth/ libraries over http, sec and sqlite.  Loaded only when a program names them, so selecting it costs nothing until used.  No C code.

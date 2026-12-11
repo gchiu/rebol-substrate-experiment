@@ -1,0 +1,6 @@
+Accounts with scrypt passwords (web-auth feature).
+
+Accounts in the table web_accounts: scrypt password verifiers, dummy hashing
+for unknown and disabled users, password change, enable and disable (each
+ending every session at once), bounded listing.  Needs auth.
+Source: modules/account.glon.

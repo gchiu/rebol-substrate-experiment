@@ -1,0 +1,12 @@
+# config/libraries/web-auth.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=web-auth
+PATH=modules/web-auth.glon
+COST_CODE=0
+COST_LOADER=814
+COST_GLOBALS=5
+COST_SYMBOLS=11
+COST_SITES=19
+REQUIRES_LIBS=strings-ext loop http sec sqlite auth session csrf account rate
+TITLE=Composed login, require (session + CSRF) and logout flows (with the web-auth feature)
+# GLON-WEB-FOUNDATION-01 WF-4: glon loads it only when a source names its words (glon.c)
+LOAD=on-demand

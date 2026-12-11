@@ -1,0 +1,160 @@
+;; GLON-WEB-FOUNDATION-01 WF-4: web-auth libraries without HTTP.
+;; Run by tests/web-foundation/auth_test.py with --sqlite-report and, in a
+;; build with the file module, --gc-report.  Requests are built by hand (the
+;; record http/dispatch makes).  Prints "ok: ..." / "FAIL: ..." and a final
+;; WF4_GLON_DONE ok=N bad=M.
+;;   1 the sec queue: five operations started at once from one handler with
+;;     auth/sec-max 2: one runs, two wait and finish in order, two get
+;;     'auth 'busy at once; results are correct; the queue ends empty
+;;   2 40 rounds of create, verify, session create/lookup, CSRF right and
+;;     wrong, rate fail/check, password change and lookup after it, with
+;;     allocation pressure, nested several callbacks deep
+[
+t/ok: 0
+t/bad: 0
+t/check: func [c msg] [
+    either c [ t/ok: + t/ok 1 ] [ t/bad: + t/bad 1  s/print s/+ "FAIL: " msg ]
+]
+t/churn: func [] [
+    i: 0
+    loop/while [ < i 300 ] [
+        g: s/+ "garbage-garbage-garbage-garbage-garbage-garbage-garbage-garbage-" s/from-int i
+        i: + i 1
+    ]
+    none
+]
+t/n: 0
+;; a request record as http/dispatch builds it; it becomes http/current
+t/request: func [method headers] [
+    t/n: + t/n 1
+    http/current: reduce [ t/n method "/x" "" "" headers "127.0.0.1" "192.0.2.9" ]
+    http/current
+]
+t/with-session: func [method cookie csrf] [
+    t/request method reduce [ "Cookie" s/+ "a=1; glon_session=" s/+ cookie "; b=2" "X-CSRF-Token" csrf ]
+]
+
+;; ---- 1 the sec queue ------------------------------------------------------
+t/order: none
+t/busy: 0
+t/queue: func [next] [
+    auth/sec-max: 2
+    t/order: ""
+    t/sha: func [x tag] [
+        auth/sha256-hex x
+            func [h] [
+                t/order: s/+ t/order tag
+                either str-eq tag "a" [ t/check str-eq h "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb" "sha256 a" ] [ none ]
+                either str-eq tag "c" [
+                    t/check str-eq h "2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6" "sha256 c"
+                    t/check str-eq t/order "abc" "queued operations finish in order"
+                    t/check = t/busy 2 "two beyond the bound refused at once"
+                    t/check = auth/sec-n 0 "the queue is empty"
+                    auth/sec-max: 64
+                    next
+                ] [ none ]
+            ]
+            func [e] [
+                either = web-auth/busy? e 1 [ t/busy: + t/busy 1 ] [ t/check 0 "unexpected sec error" ]
+            ]
+    ]
+    t/sha "a" "a"
+    t/sha "b" "b"
+    t/sha "c" "c"
+    t/sha "d" "d"
+    t/sha "e" "e"
+    t/check = auth/sec-n 2 "two operations waiting"
+]
+
+;; ---- 2 rounds -------------------------------------------------------------
+t/db: none
+t/fail: func [what] [ func [e] [ t/check 0 what  t/round-next ] ]
+t/i: 0
+t/rounds: 40
+t/done: none
+t/round-next: func [] [
+    t/i: + t/i 1
+    either < t/i t/rounds [ t/round t/i ] [ t/done ]
+]
+t/round: func [i] [
+    t/churn
+    u: s/+ "user" s/from-int i
+    account/create t/db u u "password-one"
+        func [id] [
+            account/verify t/db u "password-one"
+                func [user] [
+                    t/check = block-at user 0 id "verify returns the id"
+                    session/create t/db t/request "POST" reduce [] id block-at user 1
+                        func [made] [
+                            t/churn
+                            ck: block-at made 0
+                            tok: s/span ck 13 77
+                            cs: block-at made 1
+                            web-auth/require t/db t/with-session "POST" tok cs
+                                func [row] [
+                                    t/check str-eq block-at row 3 u "require with the right token"
+                                    web-auth/require t/db t/with-session "DELETE" tok "00000000000000000000000000000000"
+                                        func [row] [ t/check 0 "wrong CSRF accepted"  t/round-next ]
+                                        func [status] [
+                                            t/check = status 403 "wrong CSRF: 403"
+                                            t/rest i u id tok cs
+                                        ]
+                                        t/fail "require 2"
+                                ]
+                                func [status] [ t/check 0 "require refused"  t/round-next ]
+                                t/fail "require"
+                        ]
+                        t/fail "session/create"
+                ]
+                func [] [ t/check 0 "verify refused"  t/round-next ]
+                t/fail "verify"
+        ]
+        t/fail "create"
+]
+t/rest: func [i u id tok cs] [
+    ip: s/+ "192.0.2." s/from-int i
+    rate/fail t/db u ip
+        func [x] [
+            rate/check t/db u ip
+                func [] [
+                    account/set-password t/db id "password-two"
+                        func [x] [
+                            t/churn
+                            session/lookup t/db t/with-session "GET" tok cs
+                                func [row] [ t/check 0 "session survived a password change"  t/round-next ]
+                                func [] [
+                                    account/verify t/db u "password-one"
+                                        func [user] [ t/check 0 "old password accepted"  t/round-next ]
+                                        func [] [ t/round-next ]
+                                        t/fail "verify old"
+                                ]
+                                t/fail "lookup"
+                        ]
+                        t/fail "set-password"
+                ]
+                func [which] [ t/check 0 "one failure limited"  t/round-next ]
+                t/fail "rate/check"
+        ]
+        t/fail "rate/fail"
+]
+
+t/finish: func [] [
+    s/print s/+ "WF4_GLON_DONE ok=" s/+ s/from-int t/ok s/+ " bad=" s/from-int t/bad
+    sqlite/close t/db func [x] [ none ] func [e] [ none ]
+]
+
+account/scrypt-n: 1024
+sqlite/open "unit.db"
+    func [db] [
+        t/db: db
+        web-auth/setup db
+            func [x] [
+                t/queue func [] [
+                    t/done: :t/finish
+                    t/round 0
+                ]
+            ]
+            func [e] [ s/print "FAIL: setup" ]
+    ]
+    func [e] [ s/print "FAIL: open" ]
+]

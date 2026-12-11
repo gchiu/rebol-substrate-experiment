@@ -234,6 +234,13 @@ Forwarded and `X-Glon-*` headers reach Glon only from a `--http-trusted-proxy`;
 every path; `scripts/check-sql-construction.sh` (CI) flags SQL joined to
 non-literals, and a `;; sql-ok: <reason>` exception must be recorded in
 `scripts/sql-ok-allowlist.txt` after review.
+Accounts and sessions use the opt-in `web-auth` option (WF-4;
+`MODULES=http,sec,sqlite,loop,web-auth`): the `auth`, `session`, `csrf`,
+`account`, `rate` and `web-auth` libraries load only when a program names
+them. Gate every authenticated route with `web-auth/require` (session, plus
+`X-CSRF-Token` on every method but GET, HEAD and OPTIONS, which must not change
+state); call `sec/` through `auth/sec` in programs that load them. Design and
+evidence: `docs/design/GLON-WEB-FOUNDATION-01.md` §9.
 The Glon Languages pilot service (individual student accounts, lesson
 completion, one teacher's review) is `apps/glon-languages-accounts/`, with its
 browser integration in `integrations/glon-languages/`; it runs with

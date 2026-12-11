@@ -1,0 +1,12 @@
+# config/libraries/csrf.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=csrf
+PATH=modules/csrf.glon
+COST_CODE=0
+COST_LOADER=223
+COST_GLOBALS=3
+COST_SYMBOLS=9
+COST_SITES=3
+REQUIRES_LIBS=strings-ext loop http sec sqlite auth
+TITLE=CSRF: X-CSRF-Token header checked in constant time (with the web-auth feature)
+# GLON-WEB-FOUNDATION-01 WF-4: glon loads it only when a source names its words (glon.c)
+LOAD=on-demand

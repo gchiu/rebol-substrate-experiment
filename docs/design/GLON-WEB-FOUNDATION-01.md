@@ -1,7 +1,8 @@
 # GLON-WEB-FOUNDATION-01 — secure web application foundation: inventory and design
 
 Date: 2026-12-11. Branch: `web-foundation/01` (from `acct-r/runtime` 5344ec27).
-Status: **WF-1 design and inventory only.** No runtime, library or test code yet.
+Status: WF-1 design (approved); WF-2 host policy, WF-3 parameterised SQLite and
+WF-4 web-auth libraries implemented (§7–§9); WF-5 and WF-6 to come.
 Inputs: `GLON-HTTPS-INFRASTRUCTURE-AUDIT-01.md` (5344ec27); Glon Worlds W5.10
 (`92d37ec6`); OpenViking `glon/worlds/reusable-abstractions.md`,
 `glon/worlds/callback-activation-lifetime.md`, `glon/engineering-memory/https-*.md`.
@@ -146,8 +147,9 @@ reassign. All SQL inside the modules uses `sqlite/run`/`one`/`do`. Usernames are
 validated (`[a-z0-9._-]`, 3–32) before reaching SQL.
 
 GPK-2: one option `web-auth` (requires `http`, `sec`, `sqlite`, `loop`) that
-loads `csrf`, `session`, `account`, `rate` on demand, like `sec`. Constrained
-profiles may select it; sizes are recorded by the configurator.
+loads `csrf`, `session`, `account`, `rate` on demand, like `sec`. Sizes are
+recorded by the configurator (as built, the set does not fit the 64K
+constrained profile; see §9).
 
 ### 2.6 Reference service worker
 
@@ -455,3 +457,107 @@ Worlds W5.10 server (92d37ec6) it reports all six SQL joins there (lines 1797,
 review but each would need a recorded exception) and passes line 1723's
 literal-only join. The checker is a heuristic review aid: it supplements code
 review and the injection regression tests and does not replace them.
+
+### 8.1 Worlds W5.10 SQL warnings: review (WF-4 request)
+
+The six joins the checker reports in `examples/glon-worlds-g3b/server.glon`
+(92d37ec6) were reviewed by hand. None is exploitable; two are worth
+parameterising when Worlds is next changed. The live Worlds deployment was not
+modified.
+
+| Line(s) | What is joined | Source of the value | Classification |
+|---|---|---|---|
+| 1797, 1799 | a world slug and a suid into an `INSERT` | built only with `s/from-int` from integer database ids | **safe**; remediation recommended as hygiene: bind them, so safety does not depend on how the slug is built |
+| 2940, 2972, 2977, 2993 | `users-cols` into `SELECT` statements | a constant column-list literal (line 2937), assigned once, in the loopback-only G3H user registry | **safe**; no remediation needed (a recorded `sql-ok` exception if Worlds ever runs the checker) |
+
+## 9. WF-4 implementation evidence (web-auth libraries)
+
+Six Glon libraries under one GPK-2 option, `web-auth` (`MODULES=...,web-auth`;
+requires `http`, `sec`, `sqlite`, `loop`). No C code beyond the loader: glon
+loads each library only when a program names its words (`auth/`, `session/`,
+`csrf/`, `account/`, `rate/`, `web-auth/`), after comments are stripped and
+only at a word start, bringing `sec`, `sqlite` and `auth` first. A build
+without the option compiles nothing new, so its binaries are byte-identical.
+
+| Library | Provides | Ported from Worlds W5.10 / new |
+|---|---|---|
+| `auth` | ordered, bounded `sec` queue (`auth/sec`); `sha256`, tokens, `ct-eq`; cookie parsing; username and hex checks | sec chains, cookie parsing / **new** queue (Worlds answered 503 when `sec` was in use) |
+| `session` | `web_sessions`: token stored as raw SHA-256 (BLOB), per-session CSRF token, absolute expiry, rotation at login, logout, per-user cap, `revoke-user` | `auth_sessions_v2` / **new** epoch binding, rotation, cap, BLOB hash |
+| `csrf` | `X-CSRF-Token` header checked with `sec/ct-eq` | `gw/auth-request-csrf` (header form only) |
+| `account` | `web_accounts`: scrypt (16384/8/1) verifier, dummy hashing for unknown and disabled users, `epoch`, set-password/status/revoke-all, bounded `list` | `users` + `user_passwords`, dummy scrypt / **new** single table, epoch, bounded listing |
+| `rate` | per-username lock (5 failures / 300 s) and per-client limit on **distinct usernames** (50 / 300 s) | `auth_rate` / **new** distinct-username client limit |
+| `web-auth` | `setup`, `login`, `require` (session + CSRF on every state-changing method), `logout`, `busy?` | composed from the above |
+
+**Departures from §2.5** (all narrower or safer):
+- `session/create` takes the request and the account epoch and rotates any
+  presented session; its insert succeeds only if the account is still active at
+  that epoch (one `INSERT ... SELECT ... WHERE EXISTS`), so a password change or
+  disable racing a login cannot leave a live session.
+- Revocation of all of a user's sessions is atomic: `set-password`,
+  `set-status` and `revoke-all` bump the account's `epoch` in the same
+  statement that changes it, and `session/lookup` joins on the epoch.
+- `csrf/check` takes an error callback (the comparison is a `sec` operation),
+  and accepts only the header, not a JSON body field.
+- `rate/check|fail|clear` take a username and a client address, not a key
+  list; the client limit counts distinct usernames, so one student's repeated
+  mistakes count once against a shared classroom address, while a client
+  trying many usernames is limited.
+- Usernames are `[A-Za-z0-9._-]`, 3–32 bytes, unique without regard to case.
+- The session cookie is `glon_session`; Worlds' one-entry token cache (which
+  compared raw tokens with `str-eq`) was not ported.
+
+**Finding: the host already serialises whole requests.** After dispatching a
+request, glon drains its `sec` and SQLite chain to completion before taking the
+next request, so concurrent logins never find `sec` busy and Worlds' 503
+"authentication busy" path was unreachable from separate requests. The queue in
+`auth/sec` still matters when one handler starts several `sec` operations at
+once; it is tested directly (`auth_unit.glon`). The consequence for capacity is
+that every request's CPU is serial: see the measurements.
+
+**Tests** (`make web-foundation-test`, `tests/web-foundation/auth_test.py`,
+95/95, plus 126 Glon checks in `auth_unit.glon` per bridge):
+cookie attributes; only the token's digest stored; CSRF refused when missing,
+wrong, malformed, from another session or from a header-less (non-browser)
+client, on POST, PUT and DELETE, with nothing written; forged Origin refused by
+the host gate first; GET needs no token; rotation; logout needs CSRF and clears
+the cookie; expiry; password change, disable and revoke-all end every session,
+re-enabling revives none; per-user cap; username, duplicate (case) and password
+validation, 5,000-byte password and 3,000-byte username at login (invalid usernames reach the rate table only as one shared key); dummy hashing (wrong password 74 ms,
+unknown user 73 ms, disabled 74 ms, scrypt N=16384, `-O0`); rate limits (one
+student of 30 on one address locked alone, the other 29 unaffected, the lock
+holds from every address, a client spraying 50 usernames limited, other clients
+not); 32 simultaneous logins; 32 clients x 20 protected writes, each stored
+under its own user; bounded listing (limits 0 and 101 refused); the `sec`
+queue bound (two waiting operations finish in order, two beyond the bound are
+refused at once); 40 nested rounds of every call on both bridges; the same
+under garbage collection (19 collections); no statement left open at exit;
+clean stop; equal heap high-water mark (34,720 cells) for a program that does
+not name the libraries, with and without the option, and none loaded by words
+in comments.
+
+**Measurements** (server CPU per request from `/proc`, sequential HTTPS
+requests, `make web-foundation-bench`):
+
+| Request | `-O0` | `-O2` | over an unauthenticated read (`-O2`) |
+|---|---|---|---|
+| unauthenticated read (one `sqlite/one`) | 4.75 ms | 3.30 ms | — |
+| authenticated read (`web-auth/require`) | 11.40 ms | 6.75 ms | +3.45 ms |
+| CSRF-protected write (+ one `INSERT`) | 23.05 ms | 12.80 ms | +9.50 ms |
+| login (scrypt N=16384, rate, session) | 96.75 ms | 66.75 ms | +63.45 ms |
+
+Peak RSS 44 MiB in both. Two changes made during WF-4 after measuring: the
+session token's digest is stored raw (hex encoding in Glon cost about 1.5 ms
+per request) and cookies are scanned with `s/scan-set` over byte sets built on
+first use (the byte loop cost about 2 ms); together they cut the authenticated
+read from +13.1 ms to +3.45 ms at `-O2`. Because requests are serial, one login
+holds the evaluator for about 67 ms at `-O2`: 30 students logging in at once
+wait up to about 2 s.
+
+Code space (loader cells, measured on every profile): auth 2,172 (+62 code),
+session 3,244, csrf 223, account 3,117, rate 1,850, web-auth 814; 11,420 in
+all, on top of `sec` (901) and `sqlite` (3,069). The whole set does not fit the
+64K constrained profile, and the validator says so; it fits desktop-4m and
+larger. Nothing is spent until a program names the libraries.
+
+Not in WF-4 (per instruction): batched SQLite fetching (recorded as
+`investigation-sqlite-row-roundtrip`), any live application upgrade.

@@ -1,0 +1,181 @@
+;; GLON-WEB-FOUNDATION-01 WF-4 test application: the web-auth libraries behind
+;; real HTTP routes.  Run with --http-bridge (handlers answer from callbacks).
+;;
+;;   POST /api/login        body "username\npassword" -> 200 {csrf} + Set-Cookie,
+;;                          401 wrong, 429 limited, 503 busy
+;;   GET  /api/me           web-auth/require -> "username|display|role"
+;;   POST|PUT|DELETE /api/note   web-auth/require (CSRF) -> sqlite/do insert
+;;   GET  /api/notes        count of notes (bounded)
+;;   POST /api/logout       web-auth/logout (CSRF)
+;;   POST /api/password     body = new password; require (CSRF); ends all sessions
+;; Test hooks (this app only; the harness is on loopback):
+;;   POST /test/create      body "username\ndisplay\npassword"
+;;   POST /test/status?u    body "active" | "disabled"
+;;   POST /test/revoke-all?u
+;;   GET  /test/list?OFFSET,LIMIT
+;;   POST /test/set?NAME=N  ttl, scrypt-n, sec-max, user-limit, client-limit, max-per-user
+;;   GET  /test/sec         "n|pending" of the auth sec queue
+;;   /stop
+[
+app/db: none
+app/text: "text/plain; charset=utf-8"
+app/say: func [request status body] [ http/respond request status app/text body ]
+app/fail: func [request e] [
+    either web-auth/busy? e [ app/say request 503 "busy" ] [ app/say request 500 "error" ]
+]
+app/deny: func [request status] [ app/say request status either = status 401 [ "login required" ] [ "csrf" ] ]
+app/split: func [t] [ app/split-at t 10 ]
+;; split at the first byte c: "a<c>b" -> [ a b ]
+app/split-at: func [t c] [
+    n: s/length t
+    i: 0
+    loop/while [ either < i n [ either = s/at t i c [ 0 ] [ 1 ] ] [ 0 ] ] [ i: + i 1 ]
+    either < i n [ reduce [ s/span t 0 i s/span t + i 1 n ] ] [ reduce [ t "" ] ]
+]
+app/int: func [t] [
+    n: 0
+    i: 0
+    loop/while [ < i s/length t ] [ n: + * n 10 - s/at t i 48  i: + i 1 ]
+    n
+]
+app/user-id: func [username ok err] [
+    sqlite/one app/db "SELECT id FROM web_accounts WHERE username = ?" reduce [ username ]
+        func [row] [ either = row none [ ok none ] [ ok block-at row 0 ] ] :err
+]
+
+app/route: func [request] [
+    p: http/path request
+    m: http/method request
+    either str-eq p "/api/login" [
+        f: app/split http/body request
+        web-auth/login app/db request block-at f 0 block-at f 1
+            func [made] [
+                http/respond-with request 200 app/text reduce [ "Set-Cookie" block-at made 0 ] block-at made 1
+            ]
+            func [status] [ app/say request status either = status 429 [ "limited" ] [ "invalid credentials" ] ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/api/me" [
+        web-auth/require app/db request
+            func [row] [
+                app/say request 200 s/+ block-at row 3 s/+ "|" s/+ block-at row 4 s/+ "|" block-at row 5
+            ]
+            func [status] [ app/deny request status ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/api/note" [
+        web-auth/require app/db request
+            func [row] [
+                sqlite/do app/db "INSERT INTO notes(user_id, method, body) VALUES (?,?,?)"
+                    reduce [ block-at row 1 m http/body request ]
+                    func [x] [ app/say request 200 "noted" ]
+                    func [e] [ app/fail request e ]
+            ]
+            func [status] [ app/deny request status ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/api/notes" [
+        sqlite/one app/db "SELECT count(*) FROM notes" none
+            func [row] [ app/say request 200 s/from-int block-at row 0 ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/api/logout" [
+        web-auth/logout app/db request
+            func [clear] [ http/respond-with request 200 app/text reduce [ "Set-Cookie" clear ] "bye" ]
+            func [status] [ app/deny request status ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/api/password" [
+        web-auth/require app/db request
+            func [row] [
+                account/set-password app/db block-at row 1 http/body request
+                    func [x] [ app/say request 200 "changed" ]
+                    func [e] [ either = sin-type e 'account [ app/say request 400 "bad password" ] [ app/fail request e ] ]
+            ]
+            func [status] [ app/deny request status ]
+            func [e] [ app/fail request e ]
+    ] [
+        app/test request p
+    ]
+    ]
+    ]
+    ]
+    ]
+    ]
+]
+
+app/test: func [request p] [
+    q: http/query request
+    either str-eq p "/test/create" [
+        f: app/split http/body request
+        g: app/split block-at f 1
+        account/create app/db block-at f 0 block-at g 0 block-at g 1
+            func [id] [ app/say request 200 s/from-int id ]
+            func [e] [
+                either = sin-type e 'account [ app/say request 400 either = sin-id e 'exists [ "exists" ] [ "invalid" ] ] [ app/fail request e ]
+            ]
+    ] [
+    either str-eq p "/test/status" [
+        app/user-id q
+            func [id] [
+                account/set-status app/db id http/body request
+                    func [x] [ app/say request 200 "ok" ] func [e] [ app/fail request e ]
+            ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/test/revoke-all" [
+        app/user-id q
+            func [id] [ account/revoke-all app/db id func [x] [ app/say request 200 "ok" ] func [e] [ app/fail request e ] ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/test/list" [
+        f: app/split-at q 44
+        account/list app/db app/int block-at f 0 app/int block-at f 1
+            func [r] [
+                n: 0
+                sqlite/each block-at r 0 func [row] [ n: + n 1 ]
+                app/say request 200 s/+ s/from-int n s/+ "|" s/from-int block-at r 1
+            ]
+            func [e] [ either = sin-id e 'bad-limit [ app/say request 400 "bad limit" ] [ app/fail request e ] ]
+    ] [
+    either str-eq p "/test/set" [
+        f: app/split-at q 61
+        v: app/int block-at f 1
+        k: block-at f 0
+        either str-eq k "ttl" [ session/ttl: v ] [
+        either str-eq k "scrypt-n" [ account/scrypt-n: v ] [
+        either str-eq k "sec-max" [ auth/sec-max: v ] [
+        either str-eq k "user-limit" [ rate/user-limit: v ] [
+        either str-eq k "client-limit" [ rate/client-limit: v ] [
+        either str-eq k "max-per-user" [ session/max-per-user: v ] [ none ]
+        ] ] ] ] ]
+        app/say request 200 "set"
+    ] [
+    either str-eq p "/test/sec" [
+        app/say request 200 s/+ s/from-int auth/sec-n s/+ "|" either sec/pending [ "1" ] [ "0" ]
+    ] [
+    either str-eq p "/stop" [
+        app/say request 200 "stopping"
+        http/stop
+    ] [ app/say request 404 "no route" ]
+    ]
+    ]
+    ]
+    ]
+    ]
+    ]
+]
+
+sqlite/open "auth.db"
+    func [db] [
+        app/db: db
+        web-auth/setup db
+            func [x] [
+                sqlite/exec db "CREATE TABLE IF NOT EXISTS notes(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, method TEXT NOT NULL, body TEXT NOT NULL)"
+                    func [y] [ http/listen 8443 :app/route ]
+                    func [e] [ s/print "FAIL: notes table" ]
+            ]
+            func [e] [ s/print "FAIL: setup" ]
+    ]
+    func [e] [ s/print "FAIL: open" ]
+]

@@ -1,0 +1,166 @@
+;; modules/account.glon - GLON-WEB-FOUNDATION-01 WF-4: accounts and passwords.
+;;
+;; Needs auth.glon.  Passwords are stored only as a random salt and an scrypt
+;; verifier (account/scrypt-n, -r, -p).  Each account has an `epoch`; every
+;; session records the epoch it was made at and is valid only while they are
+;; equal (session/lookup), so changing a password, disabling an account or
+;; account/revoke-all ends every session in ONE statement.
+;;
+;;   account/schema db ok err
+;;   account/create db username display password ok err      ok gets the id
+;;        'account 'bad-username, 'bad-password or 'exists on err
+;;   account/verify db username password ok fail err
+;;        ok gets [ id epoch username display role ]; fail runs for an
+;;        unknown or disabled user or a wrong password.  Unknown and disabled
+;;        users still pay one scrypt with the same parameters (dummy hashing),
+;;        and the verifier comparison is constant time.
+;;   account/set-password db user-id password ok err   + ends all sessions
+;;   account/set-status   db user-id status ok err     "active" | "disabled";
+;;                                                     ends all sessions
+;;   account/revoke-all   db user-id ok err            ends all sessions
+;;   account/get  db user-id ok err      [ id username display role status ] or none
+;;   account/list db offset limit ok err
+;;        ok gets [ rows more ]: at most `limit` rows (a cons list) and 1 if
+;;        more exist.  limit is 1..account/max-list.
+;;
+;; Usernames: 3..32 of [A-Za-z0-9._-], unique without regard to case.
+;; Passwords: account/min-password..1024 bytes (the scrypt input bound).
+;; Ported from Glon Worlds W5.10 (users, user_passwords, dummy scrypt,
+;; gw/auth-login-password-row); new: one table, the epoch, bounded listing.
+[
+account/scrypt-n: 16384
+account/scrypt-r: 8
+account/scrypt-p: 1
+account/min-password: 8
+account/max-list: 100
+account/dummy-salt: "0123456789abcdef0123456789abcdef"
+
+account/schema: func [db ok err] [
+    sqlite/exec db "CREATE TABLE IF NOT EXISTS web_accounts(id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE COLLATE NOCASE, display TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'user', status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','disabled')), salt TEXT NOT NULL, verifier TEXT NOT NULL, n INTEGER NOT NULL, r INTEGER NOT NULL, p INTEGER NOT NULL, epoch INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL)"
+        func [x] [ ok none ] :err
+]
+
+account/password?: func [p] [
+    either auth/is-string p [
+        either < s/length p account/min-password [ 0 ] [ <= s/length p 1024 ]
+    ] [ 0 ]
+]
+
+;; salt and verifier for a new password: ok gets [ salt verifier ]
+account/hash-new: func [password ok err] [
+    auth/random-hex 16
+        func [salt] [
+            auth/scrypt-hex password salt account/scrypt-n account/scrypt-r account/scrypt-p
+                func [v] [ ok reduce [ salt v ] ] :err
+        ]
+        :err
+]
+
+account/create: func [db username display password ok err] [
+    either = auth/username? username 0 [ err create-sin 'account 'bad-username none ] [
+    either = account/password? password 0 [ err create-sin 'account 'bad-password none ] [
+        account/hash-new password
+            func [sv] [
+                sqlite/run db "INSERT INTO web_accounts(username, display, salt, verifier, n, r, p, created_at) VALUES (?,?,?,?,?,?,?, strftime('%s','now')) ON CONFLICT(username) DO NOTHING RETURNING id"
+                    reduce [ username display block-at sv 0 block-at sv 1 account/scrypt-n account/scrypt-r account/scrypt-p ] 1
+                    func [rows] [
+                        either = rows none [ err create-sin 'account 'exists username ] [ ok block-at block-at rows 0 0 ]
+                    ]
+                    :err
+            ]
+            :err
+    ]
+    ]
+]
+
+account/verify: func [db username password ok fail err] [
+    either either = auth/username? username 0 [ 1 ] [ = auth/is-string password 0 ] [
+        account/dummy password :fail :err
+    ] [
+        either > s/length password 1024 [ account/dummy "" :fail :err ] [
+            sqlite/one db "SELECT id, epoch, username, display, role, status, salt, verifier, n, r, p FROM web_accounts WHERE username = ?"
+                reduce [ username ]
+                func [row] [
+                    either either = row none [ 1 ] [ = str-eq block-at row 5 "active" 0 ] [
+                        account/dummy password :fail :err
+                    ] [
+                        auth/scrypt-hex password block-at row 6 block-at row 8 block-at row 9 block-at row 10
+                            func [v] [
+                                auth/ct-eq v block-at row 7
+                                    func [eq] [
+                                        either = eq 1 [
+                                            ok reduce [ block-at row 0 block-at row 1 block-at row 2 block-at row 3 block-at row 4 ]
+                                        ] [ fail ]
+                                    ]
+                                    :err
+                            ]
+                            :err
+                    ]
+                ]
+                :err
+        ]
+    ]
+]
+;; the same work as a real verification, then fail
+account/dummy: func [password fail err] [
+    auth/scrypt-hex password account/dummy-salt account/scrypt-n account/scrypt-r account/scrypt-p
+        func [v] [
+            auth/ct-eq v account/dummy-salt func [eq] [ fail ] :err
+        ]
+        :err
+]
+
+account/set-password: func [db user-id password ok err] [
+    either = account/password? password 0 [ err create-sin 'account 'bad-password none ] [
+        account/hash-new password
+            func [sv] [
+                sqlite/run db "UPDATE web_accounts SET salt = ?, verifier = ?, n = ?, r = ?, p = ?, epoch = epoch + 1 WHERE id = ? RETURNING id"
+                    reduce [ block-at sv 0 block-at sv 1 account/scrypt-n account/scrypt-r account/scrypt-p user-id ] 1
+                    func [rows] [ either = rows none [ err create-sin 'account 'unknown user-id ] [ ok none ] ]
+                    :err
+            ]
+            :err
+    ]
+]
+
+account/set-status: func [db user-id status ok err] [
+    either either str-eq status "active" [ 1 ] [ str-eq status "disabled" ] [
+        sqlite/run db "UPDATE web_accounts SET status = ?, epoch = epoch + 1 WHERE id = ? RETURNING id"
+            reduce [ status user-id ] 1
+            func [rows] [ either = rows none [ err create-sin 'account 'unknown user-id ] [ ok none ] ]
+            :err
+    ] [ err create-sin 'account 'bad-status status ]
+]
+
+account/revoke-all: func [db user-id ok err] [
+    sqlite/run db "UPDATE web_accounts SET epoch = epoch + 1 WHERE id = ? RETURNING id"
+        reduce [ user-id ] 1
+        func [rows] [ either = rows none [ err create-sin 'account 'unknown user-id ] [ ok none ] ]
+        :err
+]
+
+account/get: func [db user-id ok err] [
+    sqlite/one db "SELECT id, username, display, role, status FROM web_accounts WHERE id = ?"
+        reduce [ user-id ] :ok :err
+]
+
+account/list: func [db offset limit ok err] [
+    either either either = auth/is-int limit 0 [ 1 ] [ < limit 1 ] [ 1 ] [ > limit account/max-list ] [
+        err create-sin 'account 'bad-limit limit
+    ] [
+        ;; read one row more than asked for: its presence means "more"
+        sqlite/run db "SELECT id, username, display, role, status FROM web_accounts ORDER BY id LIMIT ? OFFSET ?"
+            reduce [ + limit 1 offset ] + limit 1
+            func [rows] [
+                keep: none
+                n: 0
+                more: 0
+                sqlite/each rows func [r] [
+                    either < n limit [ keep: reduce [ r keep ] n: + n 1 ] [ more: 1 ]
+                ]
+                ok reduce [ sqlite/reverse keep more ]
+            ]
+            :err
+    ]
+]
+]

@@ -1,0 +1,18 @@
+Web accounts: sessions, CSRF, passwords, login rate limits (Glon libraries).
+
+Adds the Glon libraries auth, session, csrf, account, rate and web-auth
+(GLON-WEB-FOUNDATION-01 WF-4, ported from Glon Worlds W5.10).  They store
+accounts and sessions in the application's own SQLite database, with
+parameterised statements only.  No C code: glon loads each library when a
+program names its words (auth/, session/, csrf/, account/, rate/,
+web-auth/), so selecting this feature costs nothing until a program uses it.
+Gate every authenticated route with web-auth/require: a valid session, and an
+X-CSRF-Token header on every method except GET, HEAD and OPTIONS.
+Needs the http, sec, sqlite and loop features.
+
+Limitations:
+- provisional, Linux only (as sec and sqlite).
+- the whole set needs about 11,400 loader cells: it does not fit the 64K
+  constrained profile.
+- requests are handled one at a time, so simultaneous logins (about 67 ms
+  each at -O2) wait for one another.

@@ -1,0 +1,12 @@
+# config/libraries/auth.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=auth
+PATH=modules/auth.glon
+COST_CODE=62
+COST_LOADER=2172
+COST_GLOBALS=23
+COST_SYMBOLS=53
+COST_SITES=26
+REQUIRES_LIBS=strings-ext loop http sec sqlite
+TITLE=Web-auth core: ordered sec queue, tokens, cookie parsing, username checks (with the web-auth feature)
+# GLON-WEB-FOUNDATION-01 WF-4: glon loads it only when a source names its words (glon.c)
+LOAD=on-demand

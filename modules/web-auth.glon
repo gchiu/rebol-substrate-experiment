@@ -1,0 +1,86 @@
+;; modules/web-auth.glon - GLON-WEB-FOUNDATION-01 WF-4: the composed flows.
+;;
+;; Needs auth, session, csrf, account and rate (loaded with it).
+;;
+;;   web-auth/setup db ok err           all schemas, in order
+;;   web-auth/login db request username password ok fail err
+;;        rate check -> account/verify (dummy hashing for unknown users) ->
+;;        on success: rate/clear and session/create (rotating any presented
+;;        session); ok gets [ set-cookie-value csrf user ] where user is
+;;        [ id epoch username display role ].  fail gets 401 (wrong
+;;        credentials, counted by rate/fail) or 429 (limited; not counted).
+;;   web-auth/require db request ok deny err
+;;        the gate for every authenticated route: a valid session, and for
+;;        every state-changing method (anything but GET, HEAD, OPTIONS) a
+;;        matching X-CSRF-Token.  ok gets the session row
+;;        [ session-id user-id csrf username display role ]; deny gets 401
+;;        (no valid session) or 403 (CSRF).  GET, HEAD and OPTIONS handlers
+;;        must not change state: the CSRF check is skipped for them.
+;;   web-auth/logout db request ok deny err
+;;        require (so logout needs the CSRF token), then session/revoke; ok
+;;        gets the clearing Set-Cookie value
+;;   web-auth/busy? e                   1 if e is the bounded sec queue being
+;;                                      full (answer 503), else 0
+[
+web-auth/setup: func [db ok err] [
+    account/schema db
+        func [a] [
+            session/schema db
+                func [b] [ rate/schema db :ok :err ]
+                :err
+        ]
+        :err
+]
+
+web-auth/login: func [db request username password ok fail err] [
+    client: http/client-addr request
+    either = auth/is-string username 0 [ fail 401 ] [
+        ;; an invalid username never reaches the rate tables as itself: all
+        ;; such attempts share one key (they still cost a dummy hash)
+        key: either = auth/username? username 1 [ username ] [ "?invalid" ]
+        rate/check db key client
+            func [] [
+                account/verify db username password
+                    func [user] [
+                        rate/clear db key client
+                            func [x] [
+                                session/create db request block-at user 0 block-at user 1
+                                    func [made] [ ok reduce [ block-at made 0 block-at made 1 user ] ]
+                                    :err
+                            ]
+                            :err
+                    ]
+                    func [] [
+                        rate/fail db key client func [x] [ fail 401 ] :err
+                    ]
+                    :err
+            ]
+            func [which] [ fail 429 ]
+            :err
+    ]
+]
+
+web-auth/require: func [db request ok deny err] [
+    session/lookup db request
+        func [row] [
+            either = auth/state-changing? request 1 [
+                csrf/check request block-at row 2
+                    func [] [ ok row ]
+                    func [] [ deny 403 ]
+                    :err
+            ] [ ok row ]
+        ]
+        func [] [ deny 401 ]
+        :err
+]
+
+web-auth/logout: func [db request ok deny err] [
+    web-auth/require db request
+        func [row] [ session/revoke db request :ok :err ]
+        :deny :err
+]
+
+web-auth/busy?: func [e] [
+    either = sin-type e 'auth [ = sin-id e 'busy ] [ 0 ]
+]
+]

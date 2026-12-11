@@ -1,0 +1,6 @@
+Sessions with hashed tokens, rotation, expiry and revocation (web-auth feature).
+
+Server-side sessions in the table web_sessions: only each token's SHA-256 is
+stored; HttpOnly, Secure, SameSite cookies; a CSRF token per session; absolute
+expiry; rotation at login; logout; a per-user cap.  Needs auth.
+Source: modules/session.glon.

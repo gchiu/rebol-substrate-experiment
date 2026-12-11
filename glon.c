@@ -230,6 +230,51 @@ static int load_sec_library(void) {
 }
 #endif
 
+#ifdef GLON_MODULE_WEB_AUTH
+#include <ctype.h>
+/* GLON-WEB-FOUNDATION-01 WF-4: the web-auth libraries (auth, session, csrf,
+ * account, rate, web-auth) load when a source names their words, like sec and
+ * sqlite, so an application that does not use them spends nothing.  Each
+ * brings its dependencies first: sec and sqlite, then auth.  A prefix counts
+ * only at a word start ("rate/" in "accurate/x" does not). */
+static unsigned web_auth_loaded;          /* bit per library below */
+static const char *const web_auth_libs[] = {
+    "auth", "session", "csrf", "account", "rate", "web-auth" };
+/* the libraries each prefix needs, as bits of web_auth_libs (auth first) */
+static const struct { const char *prefix; unsigned needs; } web_auth_prefixes[] = {
+    { "auth/", 1u },  { "session/", 1u | 2u }, { "csrf/", 1u | 4u },
+    { "account/", 1u | 8u }, { "rate/", 1u | 16u }, { "web-auth/", 63u } };
+
+static int names_prefix(const char *src, const char *prefix) {
+    for (const char *p = strstr(src, prefix); p; p = strstr(p + 1, prefix)) {
+        if (p == src) return 1;
+        unsigned char c = (unsigned char)p[-1];
+        if (!(isalnum(c) || c == '-' || c == '_' || c == '/' || c == '?' ||
+              c == '!' || c == '.' || c == '*' || c == '+' || c == '=' || c == '<' || c == '>'))
+            return 1;
+    }
+    return 0;
+}
+
+static int load_web_auth_for(const char *src) {
+    unsigned want = 0;
+    for (size_t i = 0; i < sizeof web_auth_prefixes / sizeof web_auth_prefixes[0]; i++)
+        if (names_prefix(src, web_auth_prefixes[i].prefix)) want |= web_auth_prefixes[i].needs;
+    want &= ~web_auth_loaded;
+    if (!want) return 0;
+    if (!sec_loaded && load_sec_library() != 0) return -1;
+    if (!sqlite_loaded && load_sqlite_library() != 0) return -1;
+    for (unsigned b = 0; b < sizeof web_auth_libs / sizeof web_auth_libs[0]; b++) {
+        if (!(want & (1u << b))) continue;
+        char path[4096];
+        snprintf(path, sizeof path, "%s/glon-lib/%s.glon", exe_dir, web_auth_libs[b]);
+        if (load_library(path) != 0) return -1;
+        web_auth_loaded |= 1u << b;
+    }
+    return 0;
+}
+#endif
+
 /* ---- outcome reporting --------------------------------------------------- */
 
 static void report_outcome(const r0_s1_outcome *out, const char *path) {
@@ -1981,6 +2026,9 @@ int main(int argc, char **argv) {
         }
 #endif
         strip_comments(src);
+#ifdef GLON_MODULE_WEB_AUTH
+        if (load_web_auth_for(src) != 0) { free(src); rc = 2; break; }
+#endif
 #ifdef GLON_MODULE_TASK
         if (!task_loaded && source_names_task_word(src) && load_task_library() != 0) {
             free(src);

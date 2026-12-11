@@ -1,0 +1,147 @@
+;; modules/session.glon - GLON-WEB-FOUNDATION-01 WF-4: server-side sessions.
+;;
+;; Needs auth.glon (loaded with it).  Tables live in the application's own
+;; SQLite database; every statement is parameterised (sqlite/run|one|do).
+;;
+;;   session/schema db ok err
+;;   session/create db request user-id epoch ok err
+;;        new random token (only its SHA-256 is stored) and CSRF token;
+;;        ok gets [ set-cookie-value csrf ].  Rotation: a session presented
+;;        with the request is revoked.  With session/with-accounts = 1 (the
+;;        default) the insert succeeds only if web_accounts still has that
+;;        user active at that epoch, in the same statement, so a password
+;;        change or disable racing with a login cannot leave a live session
+;;        (err gets 'session 'stale).  Expired and revoked rows of the user are
+;;        removed and at most session/max-per-user stay active (oldest revoked).
+;;   session/lookup db request found none err
+;;        found gets [ session-id user-id csrf username display role ] (with
+;;        accounts) or [ session-id user-id csrf ] (without); none runs for a
+;;        missing, malformed, unknown, revoked, expired or stale session
+;;   session/revoke db request ok err       logout: ok gets the clearing cookie
+;;   session/revoke-user db user-id ok err  every session of a user (one statement)
+;;   session/cookie token / session/clear-cookie
+;;        HttpOnly; Secure; SameSite (session/same-site, Lax or Strict); Path=/;
+;;        Max-Age.  The host adds Secure and SameSite if an app omits them.
+;;
+;; Expiry is absolute (session/ttl seconds from creation).  Ported from Glon
+;; Worlds W5.10 auth_sessions_v2 (hashed bearer tokens, per-session CSRF,
+;; HttpOnly/Secure/SameSite=Lax cookie); new: epoch binding, rotation, the
+;; per-user cap and the bounded queries.  Worlds' in-memory token cache is
+;; not ported (it compared raw tokens with str-eq).
+[
+session/cookie-name: "glon_session"
+session/ttl: 3600
+session/same-site: "Lax"
+session/max-per-user: 10
+session/with-accounts: 1
+
+session/schema: func [db ok err] [
+    sqlite/exec db "CREATE TABLE IF NOT EXISTS web_sessions(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, epoch INTEGER NOT NULL, token_hash BLOB NOT NULL UNIQUE, csrf TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, revoked_at INTEGER); CREATE INDEX IF NOT EXISTS web_sessions_user ON web_sessions(user_id, revoked_at)"
+        func [x] [ ok none ] :err
+]
+
+session/cookie: func [token] [
+    s/+ session/cookie-name s/+ "=" s/+ token s/+ "; HttpOnly; Secure; SameSite=" s/+ session/same-site
+        s/+ "; Path=/; Max-Age=" s/from-int session/ttl
+]
+session/clear-cookie: func [] [
+    s/+ session/cookie-name s/+ "=; HttpOnly; Secure; SameSite=" s/+ session/same-site "; Path=/; Max-Age=0"
+]
+
+;; the presented token, if it has the shape this module issues (64 hex)
+session/token: func [request] [
+    t: auth/cookie request session/cookie-name
+    either auth/hex? t 64 [ t ] [ none ]
+]
+
+session/create: func [db request user-id epoch ok err] [
+    old: session/token request
+    auth/tokens 32 16
+        func [pair] [
+            token: block-at pair 0
+            csrf: block-at pair 1
+            auth/sha256 token
+                func [th] [
+                    session/insert db user-id epoch th csrf
+                        func [sid] [
+                            session/after-create db old user-id
+                                func [x] [ ok reduce [ session/cookie token csrf ] ]
+                                :err
+                        ]
+                        :err
+                ]
+                :err
+        ]
+        :err
+]
+session/insert: func [db user-id epoch th csrf ok err] [
+    either = session/with-accounts 1 [
+        sqlite/run db "INSERT INTO web_sessions(user_id,epoch,token_hash,csrf,created_at,expires_at) SELECT ?1,?2,?3,?4,strftime('%s','now'),strftime('%s','now') + ?5 WHERE EXISTS (SELECT 1 FROM web_accounts WHERE id = ?1 AND epoch = ?2 AND status = 'active') RETURNING id"
+            reduce [ user-id epoch reduce [ 'blob th ] csrf session/ttl ] 1
+            func [rows] [
+                either = rows none [ err create-sin 'session 'stale user-id ] [ ok block-at block-at rows 0 0 ]
+            ]
+            :err
+    ] [
+        sqlite/run db "INSERT INTO web_sessions(user_id,epoch,token_hash,csrf,created_at,expires_at) VALUES (?1,?2,?3,?4,strftime('%s','now'),strftime('%s','now') + ?5) RETURNING id"
+            reduce [ user-id epoch reduce [ 'blob th ] csrf session/ttl ] 1
+            func [rows] [ ok block-at block-at rows 0 0 ]
+            :err
+    ]
+]
+;; rotation, pruning and the per-user cap; each step is one statement
+session/after-create: func [db old user-id ok err] [
+    session/revoke-token db old
+        func [x] [
+            sqlite/do db "DELETE FROM web_sessions WHERE user_id = ? AND (revoked_at IS NOT NULL OR expires_at <= strftime('%s','now'))"
+                reduce [ user-id ]
+                func [y] [
+                    sqlite/do db "UPDATE web_sessions SET revoked_at = strftime('%s','now') WHERE user_id = ?1 AND revoked_at IS NULL AND id NOT IN (SELECT id FROM web_sessions WHERE user_id = ?1 AND revoked_at IS NULL ORDER BY id DESC LIMIT ?2)"
+                        reduce [ user-id session/max-per-user ]
+                        :ok :err
+                ]
+                :err
+        ]
+        :err
+]
+session/revoke-token: func [db token ok err] [
+    either = token none [ ok none ] [
+        auth/sha256 token
+            func [th] [
+                sqlite/do db "UPDATE web_sessions SET revoked_at = strftime('%s','now') WHERE token_hash = ? AND revoked_at IS NULL"
+                    reduce [ reduce [ 'blob th ] ] :ok :err
+            ]
+            :err
+    ]
+]
+
+session/lookup: func [db request found none-fn err] [
+    token: session/token request
+    either = token none [ none-fn ] [
+        auth/sha256 token
+            func [th] [
+                either = session/with-accounts 1 [
+                    sqlite/one db "SELECT s.id, s.user_id, s.csrf, a.username, a.display, a.role FROM web_sessions s JOIN web_accounts a ON a.id = s.user_id AND a.epoch = s.epoch AND a.status = 'active' WHERE s.token_hash = ? AND s.revoked_at IS NULL AND s.expires_at > strftime('%s','now')"
+                        reduce [ reduce [ 'blob th ] ]
+                        func [row] [ either = row none [ none-fn ] [ found row ] ]
+                        :err
+                ] [
+                    sqlite/one db "SELECT id, user_id, csrf FROM web_sessions WHERE token_hash = ? AND revoked_at IS NULL AND expires_at > strftime('%s','now')"
+                        reduce [ reduce [ 'blob th ] ]
+                        func [row] [ either = row none [ none-fn ] [ found row ] ]
+                        :err
+                ]
+            ]
+            :err
+    ]
+]
+
+session/revoke: func [db request ok err] [
+    session/revoke-token db session/token request
+        func [x] [ ok session/clear-cookie ] :err
+]
+session/revoke-user: func [db user-id ok err] [
+    sqlite/do db "UPDATE web_sessions SET revoked_at = strftime('%s','now') WHERE user_id = ? AND revoked_at IS NULL"
+        reduce [ user-id ] :ok :err
+]
+]

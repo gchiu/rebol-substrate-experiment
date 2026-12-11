@@ -1,0 +1,32 @@
+;; modules/csrf.glon - GLON-WEB-FOUNDATION-01 WF-4: CSRF tokens.
+;;
+;; Needs auth.glon.  The token is the per-session value session/create
+;; returns; the browser sends it back in the X-CSRF-Token request header on
+;; every state-changing request.
+;;
+;;   csrf/token-of request                 the X-CSRF-Token header or none
+;;   csrf/check request expected ok fail err
+;;        constant-time comparison (sec/ct-eq); fail runs for a missing,
+;;        malformed or wrong token
+;;
+;; A custom header (not a form field or cookie) is required on purpose: a
+;; cross-site HTML form cannot set it, and a cross-site fetch() that sets it
+;; needs a CORS preflight the server never grants.  The host's cross-origin
+;; gate (WF-2) is a second, independent layer; neither replaces the other.
+;; web-auth/require applies this check to every state-changing request.
+;; Ported from Glon Worlds W5.10 gw/auth-request-csrf and gw/auth-require-csrf
+;; (header form; the JSON-body fallback is not carried over).
+[
+csrf/header: "X-CSRF-Token"
+
+csrf/token-of: func [request] [ http/header request csrf/header ]
+
+csrf/check: func [request expected ok fail err] [
+    given: csrf/token-of request
+    either either auth/hex? given 32 [ auth/hex? expected 32 ] [ 0 ] [
+        auth/ct-eq given expected
+            func [eq] [ either = eq 1 [ ok ] [ fail ] ]
+            :err
+    ] [ fail ]
+]
+]

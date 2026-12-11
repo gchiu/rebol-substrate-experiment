@@ -1,0 +1,12 @@
+# config/libraries/account.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
+NAME=account
+PATH=modules/account.glon
+COST_CODE=0
+COST_LOADER=3117
+COST_GLOBALS=17
+COST_SYMBOLS=33
+COST_SITES=27
+REQUIRES_LIBS=strings-ext loop http sec sqlite auth
+TITLE=Accounts: scrypt passwords, dummy hashing, epochs, bounded listing (with the web-auth feature)
+# GLON-WEB-FOUNDATION-01 WF-4: glon loads it only when a source names its words (glon.c)
+LOAD=on-demand

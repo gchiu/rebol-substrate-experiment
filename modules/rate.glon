@@ -1,0 +1,75 @@
+;; modules/rate.glon - GLON-WEB-FOUNDATION-01 WF-4: login rate limiting.
+;;
+;; Two limits, both over a sliding window of rate/window seconds:
+;;   per username   rate/user-limit failed logins (default 5) lock only that
+;;                  username, from every address;
+;;   per client     rate/client-limit (default 50) DISTINCT usernames with a
+;;                  failed login from one client address.  Repeated mistakes
+;;                  by one student count once, so thirty students behind one
+;;                  classroom address are not locked out by one of them; a
+;;                  client trying many usernames (password spraying) is.
+;; The client address is http/client-addr (WF-2: the transport peer, or the
+;; X-Forwarded-For entry from a --http-trusted-proxy).
+;;
+;; Known trade-off: anyone who knows a username can lock that one account for
+;; a window by failing five times; other accounts are unaffected.
+;;
+;;   rate/schema db ok err
+;;   rate/check db username client ok limited err   limited gets 'user or 'client
+;;   rate/fail  db username client ok err
+;;   rate/clear db username client ok err           after a successful login
+;;
+;; Usernames are compared case-insensitively, as web_accounts stores them.
+;; Every statement is parameterised and atomic; expired rows are pruned on
+;; each failure (indexed), so the tables stay bounded by the window.
+;; Ported from Glon Worlds W5.10 auth_rate (5 failures / 300 s per client
+;; and per username); new: the per-client count of distinct usernames.
+[
+rate/window: 300
+rate/user-limit: 5
+rate/client-limit: 50
+
+rate/schema: func [db ok err] [
+    sqlite/exec db "CREATE TABLE IF NOT EXISTS web_rate_user(username TEXT PRIMARY KEY COLLATE NOCASE, failures INTEGER NOT NULL, expires_at INTEGER NOT NULL); CREATE INDEX IF NOT EXISTS web_rate_user_exp ON web_rate_user(expires_at); CREATE TABLE IF NOT EXISTS web_rate_client(client TEXT NOT NULL, username TEXT NOT NULL COLLATE NOCASE, expires_at INTEGER NOT NULL, PRIMARY KEY(client, username)); CREATE INDEX IF NOT EXISTS web_rate_client_exp ON web_rate_client(expires_at)"
+        func [x] [ ok none ] :err
+]
+
+rate/check: func [db username client ok limited err] [
+    sqlite/one db "SELECT COALESCE((SELECT failures FROM web_rate_user WHERE username = ?1 AND expires_at > strftime('%s','now')), 0), (SELECT count(*) FROM web_rate_client WHERE client = ?2 AND expires_at > strftime('%s','now'))"
+        reduce [ username client ]
+        func [row] [
+            either >= block-at row 0 rate/user-limit [ limited 'user ] [
+                either >= block-at row 1 rate/client-limit [ limited 'client ] [ ok ]
+            ]
+        ]
+        :err
+]
+
+rate/fail: func [db username client ok err] [
+    sqlite/do db "DELETE FROM web_rate_user WHERE expires_at <= strftime('%s','now')" none
+        func [a] [
+            sqlite/do db "DELETE FROM web_rate_client WHERE expires_at <= strftime('%s','now')" none
+                func [b] [
+                    sqlite/do db "INSERT INTO web_rate_user(username, failures, expires_at) VALUES (?1, 1, strftime('%s','now') + ?2) ON CONFLICT(username) DO UPDATE SET failures = failures + 1, expires_at = strftime('%s','now') + ?2"
+                        reduce [ username rate/window ]
+                        func [c] [
+                            sqlite/do db "INSERT INTO web_rate_client(client, username, expires_at) VALUES (?1, ?2, strftime('%s','now') + ?3) ON CONFLICT(client, username) DO UPDATE SET expires_at = strftime('%s','now') + ?3"
+                                reduce [ client username rate/window ]
+                                :ok :err
+                        ]
+                        :err
+                ]
+                :err
+        ]
+        :err
+]
+
+rate/clear: func [db username client ok err] [
+    sqlite/do db "DELETE FROM web_rate_user WHERE username = ?" reduce [ username ]
+        func [a] [
+            sqlite/do db "DELETE FROM web_rate_client WHERE client = ? AND username = ?" reduce [ client username ]
+                :ok :err
+        ]
+        :err
+]
+]

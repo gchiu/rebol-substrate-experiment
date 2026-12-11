@@ -1,0 +1,6 @@
+Web-auth core: ordered sec queue, tokens, cookie parsing (web-auth feature).
+
+Runs sec/ operations one after another in a bounded queue (auth/sec),
+returns SHA-256 digests, random hex tokens and constant-time comparisons, reads
+cookies and checks usernames.  Needs strings-ext, loop, http, sec and sqlite.
+Source: modules/auth.glon.
