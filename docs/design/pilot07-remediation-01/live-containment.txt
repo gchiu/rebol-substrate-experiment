@@ -1,0 +1,11 @@
+date: 2026-12-11
+live build: 20261211-srs9-pilot-06
+public student: 200
+public teacher GET: 200 with teacher auth
+public teacher manage POST: 403 with teacher auth
+public teacher hash POST: 403 with teacher auth
+public teacher create POST: 403
+public teacher GET API: 200 with teacher auth
+containment: path /api/teacher/* + method POST -> teacher basic auth -> 403
+applies to both IP/canto site block and learn hostname site block
+Caddyfile backup: backups/Caddyfile.pre-pilot07-containment-20261211T035227Z

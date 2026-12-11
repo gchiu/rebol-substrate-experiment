@@ -1,0 +1,44 @@
+--- a/Caddyfile
++++ b/Caddyfile
+@@ -137,6 +137,21 @@
+         }
+     }
+ 
++    # P06-B2/B3 containment (2026-12-11): public teacher mutations are
++    # disabled until pilot-07 binds parameters and enforces same-origin/CSRF.
++    # Teacher GET/read access stays available; management is temporarily
++    # restricted to operator database work or a private tunnel.
++    @teacher_mutation_containment {
++        path /api/teacher/*
++        method POST
++    }
++    handle @teacher_mutation_containment {
++        basic_auth bcrypt {
++            teacher $2a$14$b61ohNRqZjeVEgoMV1yRF.YJJJ0LZNuo63amiDK.FXSGsymXVnpaq
++        }
++        respond 403
++    }
++
+     # ACCT-R4 teacher API: teacher-only, and the backend also requires this
+     # internal header.  The student fallback below cannot reach these routes.
+     handle /api/teacher/* {
+@@ -195,6 +210,19 @@
+     tls internal
+     request_header -X-Glon-Teacher
+ 
++    # P06-B2/B3 containment: public teacher mutations are disabled until
++    # pilot-07 binds parameters and enforces same-origin/CSRF.
++    @teacher_mutation_containment {
++        path /api/teacher/*
++        method POST
++    }
++    handle @teacher_mutation_containment {
++        basic_auth bcrypt {
++            teacher $2a$14$b61ohNRqZjeVEgoMV1yRF.YJJJ0LZNuo63amiDK.FXSGsymXVnpaq
++        }
++        respond 403
++    }
++
+     @teacher path /classroom/* /api/teacher/* /author/*
+     handle @teacher {
+         basic_auth bcrypt {

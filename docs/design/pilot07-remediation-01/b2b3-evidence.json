@@ -1,0 +1,45 @@
+{
+  "initial": {
+    "p07a": "active",
+    "p07b2": "active"
+  },
+  "same_origin_disable": 200,
+  "after_disable": {
+    "p07a": "quarantined",
+    "p07b2": "active"
+  },
+  "same_origin_enable": 200,
+  "after_enable": {
+    "p07a": "active",
+    "p07b2": "active"
+  },
+  "foreign_origin": 403,
+  "after_foreign": {
+    "p07a": "active",
+    "p07b2": "active"
+  },
+  "missing_origin": 403,
+  "after_missing": {
+    "p07a": "active",
+    "p07b2": "active"
+  },
+  "null_origin": 403,
+  "after_null": {
+    "p07a": "active",
+    "p07b2": "active"
+  },
+  "injection_disable": 400,
+  "after_injection": {
+    "p07a": "active",
+    "p07b2": "active"
+  },
+  "malicious_reset": 400,
+  "after_bad_reset": {
+    "p07a": "active",
+    "p07b2": "active"
+  },
+  "cross_site_create": 403,
+  "cross_site_hash": 403,
+  "cross_site_backup": 403,
+  "pass": true
+}

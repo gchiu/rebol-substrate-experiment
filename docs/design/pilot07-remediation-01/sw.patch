@@ -1,0 +1,21 @@
+--- a/web/sw.js
++++ b/web/sw.js
+@@ -16,7 +16,7 @@
+ // network, so no private data is stored. The dev basic-auth credential that the
+ // reverse proxy adds is not user data and does not prevent caching.
+ "use strict";
+-const VERSION = "20261211-srs9-pilot-06";
++const VERSION = "20261211-srs9-pilot-07";
+ const CACHE = "glon-static-" + VERSION;
+ 
+ self.addEventListener("install", () => self.skipWaiting());
+@@ -35,6 +35,9 @@
+   if (req.method !== "GET") return;
+   const url = new URL(req.url);
+   if (url.origin !== self.location.origin) return;
++  // P06-B1: never cache API responses (session, login, sync, teacher data).
++  // They are per-account and must always hit the network.
++  if (url.pathname === "/api" || url.pathname.startsWith("/api/")) return;
+   const isHtml = req.mode === "navigate" || url.pathname.endsWith(".html");
+   const isManifest = url.pathname.endsWith("/manifest.json");
+   const isCurriculum = url.pathname.endsWith("/student/curriculum.json");

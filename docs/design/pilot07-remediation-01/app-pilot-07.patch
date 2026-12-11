@@ -1,0 +1,218 @@
+--- a/app9457.glon
++++ b/app-pilot-07-live.glon
+@@ -63,7 +63,8 @@
+ ]
+ 
+ app/respond-json: func [request status body] [
+-    http/respond request status "application/json; charset=utf-8" body
++    http/respond-with request status "application/json; charset=utf-8"
++        reduce [ "Cache-Control" "no-store" ] body
+ ]
+ 
+ app/error-json: func [request status message] [
+@@ -1012,9 +1013,28 @@
+ 
+ ;; ---- teacher ---------------------------------------------------------------
+ 
++app/teacher-origin-ok?: func [request] [
++    origin: http/header request "Origin"
++    host: http/header request "X-Forwarded-Host"
++    either host [ none ] [ host: http/header request "Host" ]
++    site: http/header request "Sec-Fetch-Site"
++    either origin [
++        either str-eq origin "null" [ 0 ] [
++            expected: s/+ "https://" host
++            either str-eq origin expected [
++                either site [ either str-eq site "same-origin" [ 1 ] [ 0 ] ] [ 1 ]
++            ] [ 0 ]
++        ]
++    ] [ 0 ]
++]
++
+ app/teacher-ok?: func [request] [
+     h: http/header request "X-Glon-Teacher"
+-    either h [ str-eq h "1" ] [ 0 ]
++    either h [
++        either str-eq h "1" [
++            either str-eq http/method request "POST" [ app/teacher-origin-ok? request ] [ 1 ]
++        ] [ 0 ]
++    ] [ 0 ]
+ ]
+ 
+ app/sql-text-expr: func [value] [
+@@ -1068,12 +1088,7 @@
+     ]
+ ]
+ app/hex-value?: func [value] [
+-    ok: 1
+-    i: 0
+-    loop/repeat s/length value [
+-        either app/hex-char? s/at value i [ i: + i 1 ] [ ok: 0 i: s/length value ]
+-    ]
+-    ok
++    = s/scan-set value 0 "0123456789abcdefABCDEF" s/length value
+ ]
+ app/teacher-create2: func [request] [
+     body: http/body request
+@@ -1167,62 +1182,114 @@
+     ] [ app/error-json request 400 "invalid username" ]
+ ]
+ 
+-app/teacher-manage-run: func [request username q] [
+-    sqlite/exec app/db q
+-        func [changes] [
+-            either changes [
+-                revoke: "UPDATE sessions SET revoked_at=strftime('%s','now') WHERE student_id=(SELECT id FROM students WHERE username='"
+-                revoke: s/+ revoke username
+-                revoke: s/+ revoke "') AND revoked_at IS NULL"
+-                sqlite/exec app/db revoke
+-                    func [c] [ app/respond-json request 200 "{}" ]
+-                    func [e] [ app/error-json request 500 "session revoke failed" ]
+-            ] [ app/error-json request 404 "student not found" ]
++app/teacher-revoke: func [request username cont] [
++    sqlite/prepare app/db "UPDATE sessions SET revoked_at=strftime('%s','now') WHERE student_id=(SELECT id FROM students WHERE username=?) AND revoked_at IS NULL"
++        func [st] [
++            sqlite/bind-text st 1 username
++                func [b] [
++                    sqlite/step st
++                        func [x] [
++                            sqlite/finalize st
++                                func [f] [ cont ]
++                                func [e] [ app/error-json request 500 "session revoke failed" ]
++                        ]
++                        func [e] [ app/finalize-respond request st 500 "session revoke failed" ]
++                ]
++                func [e] [ app/error-json request 500 "session revoke failed" ]
++        ]
++        func [e] [ app/error-json request 500 "session revoke failed" ]
++]
++
++app/teacher-manage-status: func [request username status] [
++    sqlite/prepare app/db "UPDATE students SET status=? WHERE username=? RETURNING id"
++        func [st] [
++            sqlite/bind-text st 1 status
++                func [b1] [
++                    sqlite/bind-text st 2 username
++                        func [b2] [
++                            sqlite/step st
++                                func [row] [
++                                    sqlite/finalize st
++                                        func [f] [
++                                            either row [
++                                                app/teacher-revoke request username func [] [ app/respond-json request 200 "{}" ]
++                                            ] [ app/error-json request 404 "student not found" ]
++                                        ]
++                                        func [e] [ app/error-json request 500 "status finalize failed" ]
++                                ]
++                                func [e] [ app/finalize-respond request st 500 "status bind failed" ]
++                        ]
++                        func [e] [ app/error-json request 500 "status bind failed" ]
++                ]
++                func [e] [ app/error-json request 500 "status bind failed" ]
+         ]
+-        func [e] [ app/error-json request 500 "student update failed" ]
++        func [e] [ app/error-json request 500 "status prepare failed" ]
++]
++
++app/teacher-manage-reset: func [request username salt hash] [
++    sqlite/prepare app/db "UPDATE students SET salt=?1,hash=?2 WHERE username=?3 AND length(?1)=32 AND length(?2)=64 AND ?1 NOT GLOB '*[^0-9a-fA-F]*' AND ?2 NOT GLOB '*[^0-9a-fA-F]*' RETURNING id"
++        func [st] [
++            sqlite/bind-text st 1 salt
++                func [b1] [
++                    sqlite/bind-text st 2 hash
++                        func [b2] [
++                            sqlite/bind-text st 3 username
++                                func [b3] [
++                                    sqlite/step st
++                                        func [row] [
++                                            sqlite/finalize st
++                                                func [f] [
++                                                    either row [
++                                                        app/teacher-revoke request username func [] [ app/respond-json request 200 "{}" ]
++                                                    ] [ app/error-json request 400 "student not found or invalid salt or hash" ]
++                                                ]
++                                                func [e] [ app/error-json request 500 "reset finalize failed" ]
++                                        ]
++                                        func [e] [ app/finalize-respond request st 500 "reset bind failed" ]
++                                ]
++                                func [e] [ app/error-json request 500 "reset bind failed" ]
++                        ]
++                        func [e] [ app/error-json request 500 "reset bind failed" ]
++                ]
++                func [e] [ app/error-json request 500 "reset bind failed" ]
++        ]
++        func [e] [ app/error-json request 500 "reset prepare failed" ]
++]
++
++app/teacher-reset-request: func [request username body] [
++    salt: wp/form-scan body "salt" 0
++    hash: wp/form-scan body "hash" 0
++    either salt [
++        either hash [
++            app/teacher-manage-reset request username salt hash
++        ] [ app/error-json request 400 "salt and hash required" ]
++    ] [ app/error-json request 400 "salt and hash required" ]
+ ]
+ 
+ app/teacher-manage: func [request] [
+     username: app/q request "username"
+     action: app/q request "action"
+     either username [
+-        either str-eq action "reset" [
+-            body: http/body request
+-            salt: wp/form-scan body "salt" 0
+-            hash: wp/form-scan body "hash" 0
+-            either salt [
+-                either hash [
+-                    q: "UPDATE students SET salt='"
+-                    q: s/+ q salt
+-                    q: s/+ q "',hash='"
+-                    q: s/+ q hash
+-                    q: s/+ q "' WHERE username='"
+-                    q: s/+ q username
+-                    q: s/+ q "'"
+-                    app/teacher-manage-run request username q
+-                ] [ app/error-json request 400 "salt and hash required" ]
+-            ] [ app/error-json request 400 "salt and hash required" ]
+-        ] [
+-            either str-eq action "edit" [
+-                newname: app/q request "new_username"
+-                display: app/q request "display_name"
+-                app/teacher-edit request username newname display
++        either app/valid-name username [
++            either str-eq action "reset" [
++                body: http/body request
++                app/teacher-reset-request request username body
+             ] [
+-            either str-eq action "disable" [
+-                q: "UPDATE students SET status='quarantined' WHERE username='"
+-                q: s/+ q username
+-                q: s/+ q "'"
+-                app/teacher-manage-run request username q
+-            ] [
+-                either str-eq action "enable" [
+-                    q: "UPDATE students SET status='active' WHERE username='"
+-                    q: s/+ q username
+-                    q: s/+ q "'"
+-                    app/teacher-manage-run request username q
+-                ] [ app/error-json request 400 "action must be reset, edit, disable or enable" ]
+-            ]
++                either str-eq action "edit" [
++                    newname: app/q request "new_username"
++                    display: app/q request "display_name"
++                    app/teacher-edit request username newname display
++                ] [
++                    either str-eq action "disable" [
++                        app/teacher-manage-status request username "quarantined"
++                    ] [
++                        either str-eq action "enable" [
++                            app/teacher-manage-status request username "active"
++                        ] [ app/error-json request 400 "action must be reset, edit, disable or enable" ]
++                    ]
++                ]
+             ]
+-        ]
++        ] [ app/error-json request 400 "invalid username" ]
+     ] [ app/error-json request 400 "username required" ]
+ ]
+ 

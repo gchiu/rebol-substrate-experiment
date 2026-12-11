@@ -641,16 +641,16 @@ This snapshot is context, not a substitute for the release record.
 | Area | Status |
 |---|---|
 | Curriculum preview | Build `20261210-player-ux-02` on 9466; corrected prompt roles, 720×450 character panel and tutorial `tut-20261211` verified |
-| Student classroom pilot | Build `20261211-srs9-pilot-06` deployed; 5 genuine active, 224 archived test accounts, `pilot05` quarantined; cleaned live DB preserved; final tutorial and dashboard filter live |
+| Student classroom pilot | Build `20261211-srs9-pilot-06` deployed and contained: public teacher API POSTs 403 (GET/dashboard 200); 5 genuine active, 224 archived, 2 quarantined; cleaned live DB preserved; pilot-07 candidate prepared, not deployed |
 | Pilot runtime | `df12b5f` rebuilt `-O2`, `196288e4…`, server profile |
 | Pilot services | `glon-accounts-staging.service`, `glon-accounts-caddy.service` enabled/active, `NRestarts=0` |
 | Pilot TLS | **PASS** — `learn.tungjung.nz` public HTTPS on Let’s Encrypt; Host-header correction and staging-CA upstream verification verified; canto/preview sites unaffected |
 | Independent acceptance | SRS9 conditional PASS (`b7acf1db`); conditions 2–5 evidenced; final post-condition verification should be recorded |
 | Public production | Old `canto.tungjung.nz` presentation3 deployment; current 70-lesson release **not** accepted for public production |
-| Tutorial | Final `tut-20261211b` live; tests 20/20; G13 post-deployment Claude UX/persistence check pending |
+| Tutorial | Live `tut-20261211b`; pilot-07 candidate `tut-20261211c` tests 20/20; G13 blocked by pilot-06 B1/B2/B3 until pilot-07 verification/deployment |
 | Native review | Register open (78 items + 5 word entries); 0/3,201 audio clips approved; badges mandatory |
 | Canonical runtime | Not merged; D1 open |
-| Open blockers | Final tutorial capture/G13, post-deploy Claude UX/persistence check, public TLS/DNS/edge, R1, N1, native review, D1 for canonical, policy GitHub push |
+| Open blockers | Pilot-06 B1/B2/B3; pilot-07 independent verification/deployment; G13; R1, N1, native review, D1 for canonical, policy GitHub push |
 
 References: `AGENTS.md`, `MEMORY.md`,
 `docs/design/GL-LANGUAGES-PILOT-RELEASE-01.md`,

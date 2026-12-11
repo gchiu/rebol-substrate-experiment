@@ -1,0 +1,180 @@
+{
+  "build": "20261211-srs9-pilot-07",
+  "checks": {
+    "login": true,
+    "lessonOpened": true,
+    "progressionReachedRecall": true,
+    "instructionOnlyRoles": true,
+    "instructionText": "Say hello.",
+    "answerReveal": true,
+    "answerAudioClicked": true,
+    "answerAudioRequests": 0,
+    "dictionary": true,
+    "wordAudioRequests": 1,
+    "escapeDismiss": true,
+    "lessonCompleted": true,
+    "reviewItemsCreated": true,
+    "lessonState": {
+      "started": true,
+      "completed": true,
+      "lastSlide": 21,
+      "best": "2026-12-11T04:16:15.944Z",
+      "reviewEnrolled": true
+    },
+    "cloudSavedLesson": true,
+    "reviewCard": true,
+    "reviewGradeVisible": true,
+    "reviewGradeSaved": true,
+    "cloudSavedReview": true,
+    "threeRoleExample": true,
+    "mobileSheet": true
+  },
+  "errors": [],
+  "audio": [
+    {
+      "status": 206,
+      "url": "fsi-01-01-1.wav?v=2026-12-07T01:50:59Z"
+    },
+    {
+      "status": 206,
+      "url": "fsi-01-01-1.wav?v=2026-12-07T01:50:59Z"
+    },
+    {
+      "status": 206,
+      "url": "canto-first-greeting-1.wav?v=2026-12-06T04:26:51Z"
+    },
+    {
+      "status": 206,
+      "url": "canto-first-greeting-1.wav?v=2026-12-06T04:26:51Z"
+    },
+    {
+      "status": 206,
+      "url": "fsi-01-01-1.wav?v=2026-12-07T01:50:59Z"
+    },
+    {
+      "status": 206,
+      "url": "fsi-01-01-p3.wav?v=2026-12-07T01:51:35Z"
+    },
+    {
+      "status": 206,
+      "url": "nar-en-253e263545.mp3?v=2026-12-09T21:53:45Z"
+    },
+    {
+      "status": 206,
+      "url": "nar-en-253e263545.mp3?v=2026-12-09T21:53:45Z"
+    },
+    {
+      "status": 206,
+      "url": "nar-en-c90dc00352.mp3?v=2026-12-09T21:53:58Z"
+    },
+    {
+      "status": 206,
+      "url": "nar-en-c90dc00352.mp3?v=2026-12-09T21:53:58Z"
+    },
+    {
+      "status": 206,
+      "url": "nar-en-1f04b4dee7.mp3?v=2026-12-09T21:53:57Z"
+    },
+    {
+      "status": 206,
+      "url": "nar-en-1f04b4dee7.mp3?v=2026-12-09T21:53:57Z"
+    },
+    {
+      "status": 206,
+      "url": "nar-en-c90dc00352.mp3?v=2026-12-09T21:53:58Z"
+    },
+    {
+      "status": 206,
+      "url": "nar-en-1f04b4dee7.mp3?v=2026-12-09T21:53:57Z"
+    },
+    {
+      "status": 206,
+      "url": "nar-en-c90dc00352.mp3?v=2026-12-09T21:53:58Z"
+    },
+    {
+      "status": 206,
+      "url": "nar-en-1f04b4dee7.mp3?v=2026-12-09T21:53:57Z"
+    },
+    {
+      "status": 206,
+      "url": "nar-en-c90dc00352.mp3?v=2026-12-09T21:53:58Z"
+    },
+    {
+      "status": 206,
+      "url": "nar-en-1f04b4dee7.mp3?v=2026-12-09T21:53:57Z"
+    },
+    {
+      "status": 206,
+      "url": "fsi25c-s-d164870263.wav?v=2026-12-09T21:53:52Z"
+    }
+  ],
+  "popup": {
+    "popup": true,
+    "cls": "word-pop word-pop-lateral",
+    "left": 798,
+    "top": 309,
+    "right": 1150,
+    "bottom": 614,
+    "inViewport": true,
+    "navOverlap": 0,
+    "close": true,
+    "scroll": false,
+    "jyut": true,
+    "audio": true,
+    "chars": 2
+  },
+  "review": {
+    "due": "15",
+    "modality": "reading",
+    "history": [
+      0,
+      1
+    ]
+  },
+  "sync": {
+    "afterLesson": "Synced.",
+    "afterReview": "Synced."
+  },
+  "threeRoles": {
+    "instruction": "Say in Cantonese",
+    "sentence": "Although I am sleepy, I cannot get to sleep.",
+    "encouragement": "Take your time.",
+    "counts": [
+      1,
+      1,
+      1
+    ]
+  },
+  "mobile": {
+    "popup": true,
+    "cls": "word-pop word-pop-sheet",
+    "left": 0,
+    "top": 241,
+    "right": 390,
+    "bottom": 765,
+    "vw": 390,
+    "vh": 844,
+    "inViewport": true,
+    "close": true
+  },
+  "pass": true,
+  "checksSummary": {
+    "login": true,
+    "lessonOpened": true,
+    "progressionReachedRecall": true,
+    "instructionOnlyRoles": true,
+    "answerReveal": true,
+    "answerAudioClicked": true,
+    "dictionary": true,
+    "escapeDismiss": true,
+    "lessonCompleted": true,
+    "reviewItemsCreated": true,
+    "cloudSavedLesson": true,
+    "reviewCard": true,
+    "reviewGradeVisible": true,
+    "reviewGradeSaved": true,
+    "cloudSavedReview": true,
+    "threeRoleExample": true,
+    "mobileSheet": true
+  }
+}

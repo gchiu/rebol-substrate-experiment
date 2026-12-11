@@ -491,6 +491,25 @@ Candidate 9458/9467 services were stopped; candidate tree/bundle retained.
 Claude independent post-deployment UX/persistence verification and G13 closure
 are pending. See `docs/design/GL-LANGUAGES-PILOT06-PROMOTION-01.md`.
 
+**Pilot-06 blockers and pilot-07 remediation (2026-12-11).** Claude's
+independent acceptance FAILED pilot-06 on three blockers: the service worker
+cached `/api/session` and `/api/sync`; teacher management spliced username/
+salt/hash into SQL; and teacher POSTs accepted cross-site origins. Live
+containment now returns 403 for all public teacher API POSTs while preserving
+teacher GET/dashboard access; backup
+`backups/Caddyfile.pre-pilot07-containment-20261211T035227Z`. Candidate
+`20261211-srs9-pilot-07` (isolated 9458/9467) excludes every `/api/` from SW
+caching, bumps cache to pilot-07, adds `Cache-Control: no-store` to JSON APIs,
+parameterises status/reset/revoke, validates salt/hash in SQL, and requires
+same-origin teacher POSTs. Tests: fresh/upgrade caches from pilot-04/06 purged,
+account switch/logout no API cache, offline static reload, lesson/review
+Synced., fresh restore, B2 injection/malformed inputs 400 with no changes, B3
+missing/null/foreign/cross-site 403, same-origin management 200, tutorial
+20/20. Candidate bundle SHA `c8f6e066…`; live remains pilot-06, not promoted.
+Claude's literal 38-check scripts were unavailable locally; an equivalent
+38-check suite and the reconstructed reproducers pass. See
+`docs/design/GL-LANGUAGES-PILOT07-BLOCKER-REMEDIATION.md`.
+
 **Pilot UX release 02 candidate (2026-12-11).** Claude independently approved
 player-ux-02 for classroom promotion with conditions: new build id,
 presentation-only diff, tutorial recaptured against the promoted build and
@@ -833,6 +852,11 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   `20261211-srs9-pilot-06` deployed with corrected player, Claude final
   tutorial and dashboard filter; live DB preserved, six HTTPS checks, tutorial
   20/20, candidate services stopped, Claude post-deploy verification pending.
+- `docs/design/GL-LANGUAGES-PILOT07-BLOCKER-REMEDIATION.md` — 2026-12-11,
+  pilot-06 containment and pilot-07 candidate: SW API exclusion/cache purge,
+  no-store JSON, parameterised teacher management and same-origin CSRF,
+  candidate bundle and 38-check equivalent evidence; live pilot-06 contained,
+  pilot-07 not promoted.
 - `DESIGN.md` — normative design principles (the Substrate Principle; the
   persistent interpreter/application model).
 - `R0-S1-PHASE1.md`, `R0-S1-RESULTS.md`, `R0-ARCHITECTURE.md` — R0-on-S1.

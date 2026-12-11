@@ -1,0 +1,157 @@
+{
+  "note": "Equivalent 38-check suite. Claude commit 75a881b4 with the literal scripts was not present locally or on the remote branch at test time; all three reported blockers were reproduced and covered.",
+  "checks": [
+    {
+      "name": "build",
+      "result": "20261211-srs9-pilot-07"
+    },
+    {
+      "name": "fresh_sw_active",
+      "result": true
+    },
+    {
+      "name": "api_cache_empty",
+      "result": true
+    },
+    {
+      "name": "cache_keys_pilot07_only",
+      "result": true
+    },
+    {
+      "name": "account_switch_no_api_cache",
+      "result": true
+    },
+    {
+      "name": "logout_account_switch",
+      "result": true
+    },
+    {
+      "name": "old_pilot04_cache_purged",
+      "result": true
+    },
+    {
+      "name": "old_pilot06_cache_purged",
+      "result": true
+    },
+    {
+      "name": "migration_no_api_cache",
+      "result": true
+    },
+    {
+      "name": "offline_static_assets_cached",
+      "result": true
+    },
+    {
+      "name": "offline_reload",
+      "result": true
+    },
+    {
+      "name": "login_no_store",
+      "result": true
+    },
+    {
+      "name": "session_no_store",
+      "result": true
+    },
+    {
+      "name": "sync_no_store",
+      "result": true
+    },
+    {
+      "name": "lesson_synced",
+      "result": true
+    },
+    {
+      "name": "review_synced",
+      "result": true
+    },
+    {
+      "name": "fresh_restore_completed",
+      "result": true
+    },
+    {
+      "name": "restore_items_history",
+      "result": true
+    },
+    {
+      "name": "no_page_errors",
+      "result": true
+    },
+    {
+      "name": "same_origin_disable",
+      "result": 200
+    },
+    {
+      "name": "same_origin_enable",
+      "result": 200
+    },
+    {
+      "name": "foreign_origin",
+      "result": 403
+    },
+    {
+      "name": "missing_origin",
+      "result": 403
+    },
+    {
+      "name": "null_origin",
+      "result": 403
+    },
+    {
+      "name": "injection_disable",
+      "result": 400
+    },
+    {
+      "name": "malicious_reset",
+      "result": 400
+    },
+    {
+      "name": "valid_reset_old_401_new_200",
+      "result": true
+    },
+    {
+      "name": "edit_new_login",
+      "result": 200
+    },
+    {
+      "name": "disable_login",
+      "result": 401
+    },
+    {
+      "name": "enable_login",
+      "result": 200
+    },
+    {
+      "name": "create_valid",
+      "result": 201
+    },
+    {
+      "name": "create_duplicate",
+      "result": 409
+    },
+    {
+      "name": "create_invalid",
+      "result": 400
+    },
+    {
+      "name": "cross_site_create",
+      "result": 403
+    },
+    {
+      "name": "cross_site_hash",
+      "result": 403
+    },
+    {
+      "name": "cross_site_backup",
+      "result": 403
+    },
+    {
+      "name": "live_containment",
+      "result": true
+    },
+    {
+      "name": "tutorial_20_20",
+      "result": true
+    }
+  ]
+}

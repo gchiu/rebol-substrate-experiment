@@ -1,0 +1,15 @@
+cached paths sample [
+  '/libs/strings-ext.glon',
+  '/student/scheduler.glon',
+  '/lexicon.json',
+  '/student/',
+  '/student/style.css',
+  '/version.js',
+  '/student/learner.js',
+  '/student/cloud.js',
+  '/register-sw.js',
+  '/student/scheduler.js',
+  '/student/app.js',
+  '/student/curriculum.json'
+] count 16
+offline reload true title Glon Languages — Learn
