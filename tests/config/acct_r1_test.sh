@@ -15,7 +15,7 @@
 #   5 MEASURE: binary and shared-library cost (Linux)
 # ACCT_R1_BASE (default 1ca79327, the worker-stall fix this work is based on)
 # is the commit the existing builds are compared with; ACCT_R1_HTTP_BASE
-# (default f722ff4b, GLON-WEB-FOUNDATION-01 WF-2: glon_http.c's functions, its
+# (default 0c5db27b, GLON-WEB-FOUNDATION-01 WF-2 and its follow-up: glon_http.c's functions, its
 # state and main only, .text +7,358 bytes at -O2 in MODULES=http server,
 # reviewed against 6ad61d09; before it 0c7f0efe,
 # GL-RUNTIME-REQUEST-ISOLATION; before that 73d43bae, ACCT-R
@@ -23,12 +23,17 @@
 # on purpose, only glon_http.c's functions, its state and main, reviewed at -O2
 # against the commit before; 0c7f0efe changed only http_serve, .text +240
 # bytes in the http,loop general build)
-# is the base for the builds with http.  Linux only.
+# is the base for the builds with http.  ACCT_R1_HTTP_REF (default 0c7f0efe,
+# the last http runtime before the web foundation) is kept as a historical
+# performance reference: section 5 reports the http,loop general and
+# http server builds' size against it (informational, never a failure).
+# Linux only.
 set -u
 cd "$(dirname "$0")/../.."
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/acct-r1.XXXXXX")
 BASE=${ACCT_R1_BASE:-1ca79327}
-HTTP_BASE=${ACCT_R1_HTTP_BASE:-f722ff4b}
+HTTP_BASE=${ACCT_R1_HTTP_BASE:-0c5db27b}
+HTTP_REF=${ACCT_R1_HTTP_REF:-0c7f0efe}
 O2="-std=c17 -fwrapv -O2"
 pass=0; fail=0
 ok()   { pass=$((pass + 1)); echo "  ok: $1"; }
@@ -57,6 +62,17 @@ if git worktree add --detach "$wt" "$BASE" > "$tmp/wt.log" 2>&1 &&
     make --no-print-directory glon MODULES=file,http,task,loop MEM_PROFILE=general CFLAGS="$O2" > "$tmp/c.log" 2>&1 && cp glon "$tmp/glon-without"
     make --no-print-directory glon MODULES=file,http,task,loop,sec,sqlite MEM_PROFILE=general CFLAGS="$O2" > "$tmp/c.log" 2>&1 && cp glon "$tmp/glon-with" \
       || bad "build with sec,sqlite at -O2: $(tail -3 "$tmp/c.log")"
+    # historical performance reference (section 5)
+    if git worktree add --detach "$wt-ref" "$HTTP_REF" >> "$tmp/wt.log" 2>&1; then
+        for combo in "http,loop:general" "http:server"; do
+            m=${combo%%:*} p=${combo#*:}; tag=$(echo "$m-$p" | tr ',' '_')
+            (cd "$wt-ref" && make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" > "$tmp/r.log" 2>&1) && cp "$wt-ref/glon" "$tmp/ref-$tag"
+            make --no-print-directory glon MODULES="$m" MEM_PROFILE="$p" CFLAGS="$O2" > "$tmp/c.log" 2>&1 && cp glon "$tmp/cur-$tag"
+        done
+        git worktree remove --force "$wt-ref" > /dev/null 2>&1
+    else
+        note "historical reference $HTTP_REF not available: $(tail -1 "$tmp/wt.log")"
+    fi
     git worktree remove --force "$wt" > /dev/null 2>&1
     git worktree remove --force "$wt-http" > /dev/null 2>&1
 else
@@ -149,6 +165,12 @@ if [ -f "$tmp/glon-with" ] && [ -f "$tmp/glon-without" ]; then
     note "MEASURE shared libraries: $(wc -l < "$tmp/l0") -> $(wc -l < "$tmp/l1"); new: $(comm -13 "$tmp/l0" "$tmp/l1" | tr '\n' ' ')"
     ldd "$tmp/glon-with" | grep -q libsqlite3 && ok "glon links the system's shared libsqlite3 (not bundled)" || bad "no libsqlite3 in ldd"
 fi
+for tag in http_loop-general http-server; do
+    if [ -f "$tmp/ref-$tag" ] && [ -f "$tmp/cur-$tag" ]; then
+        tr=$(size -A "$tmp/ref-$tag" | awk '$1 == ".text" { print $2 }'); tc=$(size -A "$tmp/cur-$tag" | awk '$1 == ".text" { print $2 }')
+        note "MEASURE http reference ($tag, -O2): .text $tr at $HTTP_REF -> $tc now ($((tc - tr)) bytes)"
+    fi
+done
 note "MEASURE library costs (catalogue): sec loader $(awk -F= '$1=="COST_LOADER"{print $2}' config/libraries/sec.library), sqlite loader $(awk -F= '$1=="COST_LOADER"{print $2}' config/libraries/sqlite.library) cells; code 0 each"
 
 echo "ACCT_R1 $([ $fail = 0 ] && echo PASS || echo FAIL) ($pass ok, $fail failed)"
