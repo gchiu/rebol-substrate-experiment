@@ -15,7 +15,7 @@
 #   5 MEASURE: binary and shared-library cost (Linux)
 # ACCT_R1_BASE (default 1ca79327, the worker-stall fix this work is based on)
 # is the commit the existing builds are compared with; ACCT_R1_HTTP_BASE
-# (default 825576a4, GLON-WEB-FOUNDATION-01 WF-5 --http-static-cache: reviewed
+# (default a1711506, WF-5 follow-up --http-static-public; before it 825576a4, GLON-WEB-FOUNDATION-01 WF-5 --http-static-cache: reviewed
 # at -O2 against 683d9a08, only glon_http_run, main, the http state and the
 # CivetWeb functions that inline send_static_cache_header changed, plus the
 # new mg_glon_static_revalidate; .text +448 bytes in MODULES=http server;
@@ -36,7 +36,7 @@ set -u
 cd "$(dirname "$0")/../.."
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/acct-r1.XXXXXX")
 BASE=${ACCT_R1_BASE:-1ca79327}
-HTTP_BASE=${ACCT_R1_HTTP_BASE:-825576a4}
+HTTP_BASE=${ACCT_R1_HTTP_BASE:-a1711506}
 HTTP_REF=${ACCT_R1_HTTP_REF:-0c7f0efe}
 O2="-std=c17 -fwrapv -O2"
 pass=0; fail=0
