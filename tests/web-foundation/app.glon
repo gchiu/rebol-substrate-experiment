@@ -3,7 +3,7 @@
 ;;   /strict   app headers that tighten them (kept)
 ;;   /cookie   two Set-Cookie headers, one without Secure/SameSite
 ;;   /stop     responds, then http/stop
-;;   anything  "method|peer|client|X-Forwarded-For|X-Real-IP|Forwarded|X-Glon-Teacher"
+;;   anything  "method|peer|client|X-Forwarded-For|X-Real-IP|Forwarded|X-Glon-Teacher|path"
 ;;             with "-" for a header the handler did not receive
 [
   hv: func [request name] [
@@ -37,7 +37,7 @@
       http/respond request 200 "text/plain; charset=utf-8"
         reduce [ http/method request "|" http/peer request "|" http/client-addr request "|"
                  hv request "X-Forwarded-For" "|" hv request "X-Real-IP" "|"
-                 hv request "Forwarded" "|" hv request "X-Glon-Teacher" ]
+                 hv request "Forwarded" "|" hv request "X-Glon-Teacher" "|" p ]
     ]
     ]
     ]

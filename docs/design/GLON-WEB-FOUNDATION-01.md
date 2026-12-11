@@ -282,8 +282,13 @@ entries each) and `modules/http.glon` (`http/dispatch` now takes `peer` and
   `additional_header` (and `strict_transport_security_max_age` with
   `--http-hsts`); the static 301 is written by Glon's host and carries them too.
 - **Peer/client:** `peer` is the transport address (`::ffff:` mapping
-  removed); `client` is the right-most `X-Forwarded-For` entry when the peer is
-  a trusted proxy and the entry is a well-formed address, otherwise the peer.
+  removed). From a trusted proxy, `client` is found by reading every
+  `X-Forwarded-For` line (joined in order) right to left and skipping entries
+  that are themselves trusted proxies; the first other entry is the client. A
+  malformed entry stops the walk and the nearest trusted hop is used.
+  `Forwarded` and `X-Real-IP` never set the client. From any other peer,
+  `client` is the peer. (The right-to-left walk for proxy chains was added in
+  the WF-2 follow-up after the owner asked for multi-proxy tests.)
   From untrusted peers `Forwarded`, `X-Forwarded-*`, `X-Real-IP` and `X-Glon-*`
   are removed before the header block is built (source and native bridges).
 - **Compatibility:** the Glon Languages accounts app reads `X-Glon-Teacher`
@@ -319,3 +324,36 @@ entries each) and `modules/http.glon` (`http/dispatch` now takes `peer` and
   Latency is dominated by an existing ~44 ms delayed-ACK interaction on
   keep-alive connections in both builds, so the per-request policy cost is
   measured as server CPU time instead.
+
+### 7.1 WF-2 follow-up (owner requests of 2026-12-11)
+
+- **Direct backend access:** with `--http-trusted-proxy 127.0.0.1` and the
+  listener on every address, requests connecting from 127.0.0.2 and from the
+  host's own network address had every forwarded and `X-Glon-*` header removed
+  (including mixed-case and repeated lines) and could not choose their client
+  address. The boundary is the transport peer, so a backend reachable directly
+  is protected; deployments should still bind to loopback behind their proxy.
+- **Conflicts and chains:** repeated `X-Forwarded-For` lines are joined in
+  order; a conflicting `Forwarded` is ignored; with two trusted proxies the
+  client is the right-most untrusted entry and client-written entries to its
+  left are ignored; a long run of trusted entries cannot shift it; chains are
+  bounded (the right-most 32 entries are read). With the default source
+  bridge, headers over 511 bytes are refused with 431 (existing limit);
+  `--host-bridge native` handles a 201-entry chain.
+- **Path exceptions:** `/hook` covers `/hook` and `/hook/...` only — not
+  `/hooks`, `/hook-admin`, `/hook.json`, `/HOOK`, `/api/hook` or dot-segment
+  and percent-encoded escapes such as `/hook/..%2fapi`. An exception ending in
+  `/` (`/in/`) does not cover `/in`. CivetWeb decodes and normalises the path
+  before the gate (`//hook` and `/a/../hook` are the `/hook` route), and the
+  test confirms Glon receives exactly the path the gate checked.
+- **Tests:** `host_test.py` sections 6–8; 199/199.
+- **Baselines:** `ACCT_R1_HTTP_BASE`/`HC2_HTTP_BASE` (functional, byte
+  identity) follow the current HTTP runtime; `ACCT_R1_HTTP_REF` keeps 0c7f0efe,
+  the last HTTP runtime before this work, as a fixed size reference reported in
+  `config-acct-r1-test` section 5 (`.text` +6,096 bytes at -O2 in both
+  `http,loop general` and `http server`, informational). The request benchmark
+  in §7 was taken against 6ad61d09, whose runtime source is identical to
+  0c7f0efe, so it is also the historical performance reference.
+- **Not part of WF-2:** the ~44 ms keep-alive latency is recorded as a
+  separate investigation (OpenViking
+  `glon/engineering-memory/investigation-http-keepalive-44ms.md`).

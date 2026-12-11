@@ -23,6 +23,18 @@ Checks (loopback, port 8443, the G1 certificate, tests/web-foundation/app.glon):
     --http-trusted-proxy the right-most X-Forwarded-For entry is the client,
     a malformed entry falls back to the peer, IPv6 entries are accepted
   5 sections 1 and 4 again with --http-bridge and with --host-bridge native
+  6 direct backend access: with --http-trusted-proxy 127.0.0.1 and the
+    listener on every address, a client connecting from another address
+    (127.0.0.2, and the host's own non-loopback address when it has one)
+    cannot inject forwarded or X-Glon-* headers or choose its client address
+  7 forwarded-header conflicts and proxy chains: repeated X-Forwarded-For
+    lines are joined in order; Forwarded and X-Real-IP never set the client;
+    with two trusted proxies the right-most untrusted entry is the client and
+    entries left of it (client-supplied) are ignored; a malformed entry
+    falls back to the nearest trusted hop; very long chains are bounded
+  8 cross-origin path exceptions do not reach neighbouring routes: prefix
+    boundary, trailing slash, case, doubled slashes, dot segments and
+    percent-encoded separators; the gate and Glon see the same path
 
 usage: host_test.py --glon ./glon
 """
@@ -72,8 +84,9 @@ def finish(p):
     except subprocess.TimeoutExpired: p.kill(); out, err = p.communicate()
     return p.returncode, err
 
-def req(method, path, headers=None, body=None):
-    c = http.client.HTTPSConnection("127.0.0.1", PORT, context=CTX, timeout=30)
+def req(method, path, headers=None, body=None, host="127.0.0.1", source=None):
+    c = http.client.HTTPSConnection(host, PORT, context=CTX, timeout=30,
+                                    source_address=(source, 0) if source else None)
     try:
         h = dict(headers or {})
         if body is None and method in ("POST", "PUT", "PATCH", "DELETE"):
@@ -84,7 +97,7 @@ def req(method, path, headers=None, body=None):
     finally:
         c.close()
 
-def raw(lines):
+def raw(lines, body=False):
     """Send a request with exactly these header lines (duplicates allowed)."""
     s = CTX.wrap_socket(socket.create_connection(("127.0.0.1", PORT), timeout=30))
     try:
@@ -97,6 +110,8 @@ def raw(lines):
     finally:
         s.close()
     head = data.split(b"\r\n", 1)[0]
+    if body:
+        return int(head.split()[1]), data.partition(b"\r\n\r\n")[2].decode("utf-8", "replace")
     return int(head.split()[1])
 
 def hdrs(h, name):
@@ -142,7 +157,7 @@ def peer_checks(tag, trusted):
     f = body.split("|")
     if not trusted:
         check(st == 200 and f[1] == "127.0.0.1" and f[2] == "127.0.0.1", f"{tag}: untrusted peer: client is the peer ({body})")
-        check(f[3:] == ["-", "-", "-", "-"], f"{tag}: forwarded and X-Glon-* headers removed from an untrusted peer")
+        check(f[3:7] == ["-", "-", "-", "-"], f"{tag}: forwarded and X-Glon-* headers removed from an untrusted peer")
     else:
         check(st == 200 and f[1] == "127.0.0.1" and f[2] == "203.0.113.7", f"{tag}: trusted proxy: right-most X-Forwarded-For is the client ({body})")
         check(f[3] == "9.9.9.9, 203.0.113.7" and f[6] == "1", f"{tag}: trusted proxy headers reach Glon")
@@ -152,6 +167,111 @@ def peer_checks(tag, trusted):
         check(body.split("|")[2] == "2001:db8::1", f"{tag}: IPv6 client address accepted and normalised")
         st, body, _ = req("GET", "/echo")
         check(body.split("|")[2] == "127.0.0.1", f"{tag}: no X-Forwarded-For: client is the peer")
+
+def local_addr():
+    """A non-loopback IPv4 address of this host, or None."""
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("192.0.2.1", 9)); a = s.getsockname()[0]; s.close()
+        return None if a.startswith("127.") else a
+    except OSError:
+        return None
+
+FWD = {"X-Forwarded-For": "203.0.113.7", "X-Real-IP": "198.51.100.1",
+       "Forwarded": "for=192.0.2.60", "X-Glon-Teacher": "1", "X-Forwarded-Host": "learn.example"}
+
+def direct_access(g):
+    p = start(g, "--http-bind", "0.0.0.0", "--http-trusted-proxy", "127.0.0.1")
+    st, body, _ = req("GET", "/echo", FWD)
+    check(body.split("|")[2] == "203.0.113.7" and body.split("|")[6] == "1",
+          "control: the trusted proxy (127.0.0.1) passes forwarded headers")
+    paths = [("127.0.0.1", "127.0.0.2", "loopback alias 127.0.0.2")]
+    la = local_addr()
+    if la: paths.append((la, la, "host address " + la))
+    else: print("  (no non-loopback address: host-address case skipped)")
+    for host, src, what in paths:
+        for m in ("GET", "POST"):
+            st, body, _ = req(m, "/echo", FWD, host=host, source=src)
+            f = body.split("|")
+            check(st == 200 and f[1] == src and f[2] == src and f[3:7] == ["-", "-", "-", "-"],
+                  f"direct {m} from {what}: headers removed, client is the peer ({body})")
+        s = CTX.wrap_socket(socket.create_connection((host, PORT), timeout=30, source_address=(src, 0)))
+        s.sendall(b"GET /echo HTTP/1.1\r\nHost: x\r\nx-glon-teacher: 1\r\nX-GLON-TEACHER: 1\r\n"
+                  b"x-forwarded-for: 203.0.113.7\r\nX-Forwarded-Proto: http\r\nConnection: close\r\n\r\n")
+        data = b""
+        while True:
+            d = s.recv(65536)
+            if not d: break
+            data += d
+        s.close()
+        f = data.partition(b"\r\n\r\n")[2].decode().split("|")
+        check(f[2] == src and f[3:7] == ["-", "-", "-", "-"],
+              f"direct request from {what} with mixed-case and repeated headers: all removed")
+    finish(p)
+
+def chains(g):
+    p = start(g, "--http-trusted-proxy", "127.0.0.1", "--http-trusted-proxy", "10.0.0.5")
+    C = lambda **h: req("GET", "/echo", h)[1].split("|")[2]
+    check(C(**{"X-Forwarded-For": "198.51.100.9, 10.0.0.5"}) == "198.51.100.9",
+          "two trusted proxies: the client is left of the inner proxy")
+    check(C(**{"X-Forwarded-For": "1.1.1.1, 198.51.100.9, 10.0.0.5"}) == "198.51.100.9",
+          "a client-supplied entry left of the real client is ignored")
+    check(C(**{"X-Forwarded-For": "10.0.0.5, 127.0.0.1"}) == "10.0.0.5",
+          "every entry trusted: the left-most trusted hop is used")
+    check(C(**{"X-Forwarded-For": "evil, 10.0.0.5"}) == "10.0.0.5",
+          "malformed entry behind a trusted hop: the hop is used")
+    check(C(**{"X-Forwarded-For": "198.51.100.9, junk"}) == "127.0.0.1",
+          "malformed right-most entry: the peer is used")
+    check(C(**{"X-Forwarded-For": ""}) == "127.0.0.1", "empty X-Forwarded-For: the peer is used")
+    check(C(**{"X-Forwarded-For": "1234"}) == "127.0.0.1", "entry without separators rejected")
+    check(C(**{"Forwarded": "for=198.51.100.1", "X-Real-IP": "198.51.100.2"}) == "127.0.0.1",
+          "Forwarded and X-Real-IP never set the client")
+    check(C(**{"X-Forwarded-For": "203.0.113.7", "Forwarded": "for=198.51.100.1"}) == "203.0.113.7",
+          "conflicting Forwarded is ignored; X-Forwarded-For wins")
+    st, body = raw(["GET /echo HTTP/1.1", "Host: x", "X-Forwarded-For: 198.51.100.9",
+                    "X-Forwarded-For: 203.0.113.7, 10.0.0.5", "Connection: close"], body=True)
+    check(st == 200 and body.split("|")[2] == "203.0.113.7",
+          f"repeated X-Forwarded-For lines joined in order ({body})")
+    st, body = raw(["GET /echo HTTP/1.1", "Host: x", "X-Forwarded-For: 203.0.113.7, 10.0.0.5",
+                    "X-Forwarded-For: 198.51.100.9", "Connection: close"], body=True)
+    check(st == 200 and body.split("|")[2] == "198.51.100.9",
+          f"later X-Forwarded-For line is nearer the server ({body})")
+    long = ", ".join("10.9.%d.%d" % (i // 250, i % 250) for i in range(200)) + ", 198.51.100.9"
+    st = req("GET", "/echo", {"X-Forwarded-For": long})[0]
+    check(st == 431, f"2.3 KB chain refused by the source bridge's 511-byte limit ({st})")
+    check(C(**{"X-Forwarded-For": "::ffff:198.51.100.9"}) == "198.51.100.9", "IPv4-mapped IPv6 entry normalised")
+    finish(p)
+    p = start(g, "--host-bridge", "native", "--http-trusted-proxy", "127.0.0.1", "--http-trusted-proxy", "10.0.0.5")
+    check(C(**{"X-Forwarded-For": long}) == "198.51.100.9", "native bridge: 201-entry chain bounded, right-most entry used")
+    spoof = ", ".join(["10.0.0.5"] * 40) + ", 198.51.100.9, 10.0.0.5"
+    check(C(**{"X-Forwarded-For": spoof}) == "198.51.100.9", "native bridge: long run of trusted entries cannot shift the client")
+    finish(p)
+
+def exceptions(g):
+    p = start(g, "--http-cross-origin-path", "/hook", "--http-cross-origin-path", "/in/")
+    def P(path):
+        st, body = raw(["POST %s HTTP/1.1" % path, "Host: 127.0.0.1:%d" % PORT,
+                        "Origin: https://evil.example", "Sec-Fetch-Site: cross-site",
+                        "Content-Length: 0", "Connection: close"], body=True)
+        return st, body
+    for path, want in (("/hook", 200), ("/hook/a", 200), ("/hook?x=/api", 200),
+                       ("/hooks", 403), ("/hook-admin", 403), ("/hook.json", 403), ("/HOOK", 403),
+                       ("/api/hook", 403), ("/x/hook", 403),
+                       ("/hook/../api/teacher", 403), ("/hook/%2e%2e/api/teacher", 403),
+                       ("/hook%2f..%2fapi%2fteacher", 403), ("/hook/..%2fapi", 403),
+                       ("/in/", 200), ("/in/x", 200), ("/in", 403), ("/inbox", 403), ("/inx/", 403)):
+        st, body = P(path)
+        check(st == want, f"exception check {path!r} -> {st} (want {want})")
+        if st == 200:
+            f = body.split("|")
+            check(f[0] == "POST" and (f[-1] == path.split("?")[0]), f"  {path!r} reached Glon as {f[-1]!r}")
+    # CivetWeb normalises before the gate: "//hook" and "/a/../hook" are the
+    # /hook route itself (excepted), and the gate and Glon see the same path.
+    for path, want in (("/hook/../api/teacher", "/api/teacher"), ("/hook%2f..%2fapi", "/api"),
+                       ("/a/../hook", "/hook"), ("//hook", "/hook"), ("//api//teacher", "/api/teacher")):
+        st, body = raw(["GET %s HTTP/1.1" % path, "Host: x", "Connection: close"], body=True)
+        check(body.split("|")[-1] == want, f"Glon sees {path!r} as {want!r} (the gate's path) ({body.split('|')[-1]})")
+    finish(p)
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--glon", required=True); a = ap.parse_args()
@@ -234,6 +354,13 @@ def main():
         tag = " ".join(flags)
         p = start(g, *flags); gate_matrix(tag); peer_checks(tag, False); finish(p)
         p = start(g, *flags, "--http-trusted-proxy", "127.0.0.1"); peer_checks(tag + " trusted", True); finish(p)
+
+    print("== 6 direct backend access cannot cross the trusted-proxy boundary")
+    direct_access(g)
+    print("== 7 forwarded-header conflicts and proxy chains")
+    chains(g)
+    print("== 8 cross-origin path exceptions and neighbouring routes")
+    exceptions(g)
 
     print(f"\nWEB_FOUNDATION_HOST {'PASS' if not failed else 'FAIL'}: {passed} ok, {failed} failed")
     sys.exit(1 if failed else 0)

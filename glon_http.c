@@ -304,38 +304,75 @@ static void http_addr_norm(const char *in, char *out, size_t cap) {
     out[i] = 0;
 }
 
-static int http_peer_trusted(const struct mg_request_info *ri) {
-    if (!ri || !http.cfg.trusted_proxy_count) return 0;
-    char peer[GLON_HTTP_ADDR_CAP], t[GLON_HTTP_ADDR_CAP];
-    http_addr_norm(ri->remote_addr, peer, sizeof peer);
+static int http_addr_trusted(const char *addr) {
+    char a[GLON_HTTP_ADDR_CAP], t[GLON_HTTP_ADDR_CAP];
+    http_addr_norm(addr, a, sizeof a);
     for (unsigned i = 0; i < http.cfg.trusted_proxy_count; i++) {
         http_addr_norm(http.cfg.trusted_proxies[i], t, sizeof t);
-        if (strcmp(peer, t) == 0) return 1;
+        if (strcmp(a, t) == 0) return 1;
     }
     return 0;
 }
 
-/* The resolved client address: the right-most X-Forwarded-For entry when the
- * peer is a trusted proxy and that entry is a well-formed address, otherwise
- * the transport peer. */
-static void http_client_addr(const struct mg_request_info *ri, int trusted,
-                             char *out, size_t cap) {
-    http_addr_norm(ri ? ri->remote_addr : "", out, cap);
-    if (!trusted) return;
-    const char *xff = http_req_header(ri, "X-Forwarded-For", NULL);
-    if (!xff) return;
-    const char *s = strrchr(xff, ',');
-    s = s ? s + 1 : xff;
-    while (*s == ' ' || *s == '\t') s++;
-    size_t n = strlen(s);
+static int http_peer_trusted(const struct mg_request_info *ri) {
+    return ri && http.cfg.trusted_proxy_count && http_addr_trusted(ri->remote_addr);
+}
+
+/* One X-Forwarded-For entry, trimmed, copied to out if it is a well-formed
+ * IPv4/IPv6 literal (hex digits, ':' and '.', at least one digit).  1 = ok. */
+static int http_xff_entry(const char *s, size_t n, char *out, size_t cap) {
+    while (n && (*s == ' ' || *s == '\t')) { s++; n--; }
     while (n && (s[n - 1] == ' ' || s[n - 1] == '\t')) n--;
-    if (n == 0 || n >= GLON_HTTP_ADDR_CAP || n >= cap) return;
-    for (size_t i = 0; i < n; i++)
-        if (!isxdigit((unsigned char)s[i]) && s[i] != ':' && s[i] != '.') return;
+    if (n == 0 || n >= GLON_HTTP_ADDR_CAP || n >= cap) return 0;
+    int sep = 0;
+    for (size_t i = 0; i < n; i++) {
+        if (s[i] == ':' || s[i] == '.') sep = 1;
+        else if (!isxdigit((unsigned char)s[i])) return 0;
+    }
+    if (!sep) return 0;
     char tmp[GLON_HTTP_ADDR_CAP];
     memcpy(tmp, s, n);
     tmp[n] = 0;
     http_addr_norm(tmp, out, cap);
+    return 1;
+}
+
+/* The resolved client address.  From an untrusted peer: the peer.  From a
+ * --http-trusted-proxy: X-Forwarded-For (every occurrence, joined in order)
+ * is read right to left, skipping entries that are themselves trusted
+ * proxies; the first other entry is the client.  A malformed entry stops the
+ * walk and the nearest trusted hop is used instead.  Forwarded and X-Real-IP
+ * are never used to resolve the client. */
+static void http_client_addr(const struct mg_request_info *ri, int trusted,
+                             char *out, size_t cap) {
+    http_addr_norm(ri ? ri->remote_addr : "", out, cap);
+    if (!trusted) return;
+    enum { MAXE = 32 };
+    const char *es[MAXE];
+    size_t el[MAXE];
+    int ne = 0;
+    for (int i = 0; i < ri->num_headers; i++) {
+        const char *hn = ri->http_headers[i].name, *v = ri->http_headers[i].value;
+        if (!hn || !v || strcasecmp(hn, "X-Forwarded-For") != 0) continue;
+        for (;;) {
+            const char *c = strchr(v, ',');
+            size_t n = c ? (size_t)(c - v) : strlen(v);
+            if (ne == MAXE) {                     /* keep the right-most MAXE */
+                memmove(es, es + 1, sizeof es[0] * (MAXE - 1));
+                memmove(el, el + 1, sizeof el[0] * (MAXE - 1));
+                ne--;
+            }
+            es[ne] = v; el[ne] = n; ne++;
+            if (!c) break;
+            v = c + 1;
+        }
+    }
+    char e[GLON_HTTP_ADDR_CAP];
+    for (int k = ne - 1; k >= 0; k--) {
+        if (!http_xff_entry(es[k], el[k], e, sizeof e)) return;   /* nearest trusted hop */
+        snprintf(out, cap, "%s", e);
+        if (!http_addr_trusted(e)) return;
+    }
 }
 
 static int http_safe_method(const char *m) {
