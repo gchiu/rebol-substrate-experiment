@@ -467,7 +467,7 @@ alone is not evidence of health.
 2. Before a classroom or public release that exposes the tutorial:
    - regenerate or recapture the tutorial against the **exact student
      classroom build**, not the preview;
-   - run `tests/tutorial.js` (currently 14 checks) and record the result;
+   - run `tests/tutorial.js` (currently 20 checks) and record the result;
    - perform a timestamped frame review of the encoded video and screenshots;
    - record the tutorial asset hashes and the build id it was generated
      against;
@@ -640,17 +640,17 @@ This snapshot is context, not a substitute for the release record.
 
 | Area | Status |
 |---|---|
-| Curriculum preview | Build `20261210-player-ux-01` on 9466; player UX and prompt roles verified |
-| Student classroom pilot | Build `20261210-srs9-pilot-04` on 9456; five accounts active; `pilot05` quarantined |
+| Curriculum preview | Build `20261210-player-ux-02` on 9466; corrected prompt roles, 720×450 character panel and tutorial `tut-20261211` verified |
+| Student classroom pilot | Build `20261210-srs9-pilot-04` on 9456; five accounts active; `pilot05` quarantined; candidate `20261211-srs9-pilot-06` prepared but not deployed |
 | Pilot runtime | `df12b5f` rebuilt `-O2`, `196288e4…`, server profile |
 | Pilot services | `glon-accounts-staging.service`, `glon-accounts-caddy.service` enabled/active, `NRestarts=0` |
 | Pilot TLS | Staging local CA on 9456; `learn.tungjung.nz` public 443 pending DNS and root edge |
 | Independent acceptance | SRS9 conditional PASS (`b7acf1db`); conditions 2–5 evidenced; final post-condition verification should be recorded |
 | Public production | Old `canto.tungjung.nz` presentation3 deployment; current 70-lesson release **not** accepted for public production |
-| Tutorial | Stale relative to the current player; regeneration required before classroom/public exposure |
+| Tutorial | Preview tutorial `tut-20261211` installed; final capture against candidate `20261211-srs9-pilot-06` pending before classroom deployment |
 | Native review | Register open (78 items + 5 word entries); 0/3,201 audio clips approved; badges mandatory |
 | Canonical runtime | Not merged; D1 open |
-| Open blockers | Public TLS/DNS/edge, R1, N1, tutorial regeneration, native review, D1 for canonical |
+| Open blockers | Final tutorial capture/G13, post-deploy Claude UX/persistence check, public TLS/DNS/edge, R1, N1, native review, D1 for canonical, policy GitHub push |
 
 References: `AGENTS.md`, `MEMORY.md`,
 `docs/design/GL-LANGUAGES-PILOT-RELEASE-01.md`,

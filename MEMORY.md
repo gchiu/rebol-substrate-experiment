@@ -445,6 +445,22 @@ centred 448 px panel. 1,002 cards across 70 lessons have roles. Validated at
 accepted 9456 pilot, accounts, scheduler and runtime are unchanged. See
 `docs/design/GL-LANGUAGES-PLAYER-UX-REFINEMENT-01.md`.
 
+**Pilot UX release 02 candidate (2026-12-11).** Claude independently approved
+player-ux-02 for classroom promotion with conditions: new build id,
+presentation-only diff, tutorial recaptured against the promoted build and
+shipped together, obsolete tutorial checks updated, and a post-deploy
+disposable-account check. Candidate `20261211-srs9-pilot-06` is built from
+pilot-04 plus the corrected player and prompt roles, with unchanged
+cloud/learner/scheduler, curriculum, app, Caddy and runtime. It is served
+isolated on 9467 and published as a 96 KB presentation bundle at
+`https://160.30.240.168:9466/candidate/pilot-06/pilot-06-presentation.tar.gz`
+(SHA-256 `e8e37646…`). Candidate regression passed login/progression/reveal/
+dictionary/audio/review/cloud, situational/build/genuine encouragement, 720×450
+popup and stroke, and the new 20-check `tests/tutorial.js`. The live classroom
+remains pilot-04; deployment waits for Claude's final tutorial capture against
+pilot-06 so G13 can close with player and tutorial shipped together. See
+`docs/design/GL-LANGUAGES-PILOT-UX-RELEASE-02.md`.
+
 **Player UX corrections 02 (2026-12-10).** Claude's independent check found
 seven situational cues rendered as sentences, unsolicited encouragement on
 build cards, and 720×450 word-panel/stroke failures. Preview
@@ -755,6 +771,10 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   720×450 timing/stroke correction, prompt-role audit, and Claude tutorial
   `tut-20261211`; classroom restored to pilot-04 pending independent
   verification.
+- `docs/design/GL-LANGUAGES-PILOT-UX-RELEASE-02.md` — 2026-12-11, candidate
+  `20261211-srs9-pilot-06`: presentation-only classroom candidate, isolated
+  candidate endpoint/bundle for Claude, new 20-check tutorial test, regression
+  evidence, and the pending final tutorial/G13 deployment plan.
 - `DESIGN.md` — normative design principles (the Substrate Principle; the
   persistent interpreter/application model).
 - `R0-S1-PHASE1.md`, `R0-S1-RESULTS.md`, `R0-ARCHITECTURE.md` — R0-on-S1.
