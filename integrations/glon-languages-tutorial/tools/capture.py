@@ -420,31 +420,28 @@ def preview(p):
         f.write(build + "\n")
     br.close()
 
-    # Preview-only player features (structured prompts, responsive word panel).
-    for name, dev, lid, n, word in (("p02-prompt-roles", {"viewport": {"width": 1440, "height": 900}}, "fsi-original-25-day-01", 5, None),
-                                    ("p03-word-panel-desktop", {"viewport": {"width": 1440, "height": 900}}, LESSON, 6, "你好"),
-                                    ("p04-word-panel-phone", p.devices["iPhone 13"], LESSON, 6, "你好")):
-        br = p.chromium.launch()
-        pg = br.new_context(**ctx_kw(dev, **extra)).new_page()
-        pg.goto(base.rstrip("/") + "/student/", wait_until="networkidle")
-        pg.wait_for_timeout(2000)
-        if lid.startswith("fsi-original"):
-            pg.locator(".unit-item", has_text="Upper-Intermediate").first.click()
-            pg.wait_for_timeout(800)
-        else:
-            pg.locator(".unit-item", has_text="Foundations").first.click()
-            pg.wait_for_timeout(800)
-        fr = open_lesson(pg, lid)
-        fr = goto_slide(pg, n)
-        if word:
-            click_text(fr, "Show the answer")
-            pg.wait_for_timeout(900)
-            fr.locator("#glon-root .card").locator("text=" + word).first.click()
-            pg.wait_for_timeout(1500)
-        else:
-            pg.wait_for_timeout(1500)
-        shot(pg, name)
-        br.close()
+
+
+def prompts(p):
+    """Classroom: a structured prompt (instruction, sentence, encouragement) on an FSI 25 card."""
+    br = p.chromium.launch()
+    pg = br.new_context(**ctx_kw()).new_page()
+    pg.goto(BASE + "/student/", wait_until="networkidle")
+    pg.wait_for_timeout(2000)
+    pg.locator(".unit-item", has_text="Upper-Intermediate").first.click()
+    pg.wait_for_timeout(800)
+    open_lesson(pg, "fsi-original-25-day-01")
+    goto_slide(pg, 5)
+    pg.wait_for_timeout(1500)
+    shot(pg, "d30-prompt-roles")
+    close_lesson(pg)
+    pg.locator(".unit-item", has_text="Foundations").first.click()
+    pg.wait_for_timeout(800)
+    open_lesson(pg, LESSON)
+    goto_slide(pg, 10)
+    pg.wait_for_timeout(1500)
+    shot(pg, "d31-situational")
+    br.close()
 
 
 # ---------------------------------------------------------------- video
@@ -564,6 +561,7 @@ def main():
         desktop(p, user, pw)
         fresh_browser(p, user, pw)
         mobile(p, user, pw)
+        prompts(p)
         preview(p)
         if os.environ.get("TUT_SKIP_VIDEO") != "1":
             # A second, untouched account, so the video starts from a new learner.

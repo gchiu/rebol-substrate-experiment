@@ -9,7 +9,7 @@ player.
 ```
 site/student/tutorial.html          the guide (one page for both sites)
 site/student/tutorial/tutorial.css
-site/student/tutorial/img/          35 screenshots (d* classroom desktop, m* phone, p* preview)
+site/student/tutorial/img/          35 screenshots (d* classroom desktop, m* phone, p01 preview)
 site/student/tutorial/video/        walkthrough.mp4 (silent, 77 s), walkthrough.vtt, poster
 tools/serve-local.sh                private local copy of the classroom player for capture
 tools/capture.py                    screenshots + walkthrough frames, with disposable demo accounts
@@ -27,12 +27,12 @@ lesson; lesson cards (introduce, listen, recall, navigator, completion); audio
 preferences; the four display modes and other display settings; the word panel
 and character explorer; sentence-building cards; daily review (three card
 kinds, ratings, Again after three cards, 30 cards or five minutes); cloud
-saving (Synced., pending, restoring on another device); a clearly labelled
-"Coming to the classroom" section for preview-only features; phones.
+saving (Synced., pending, restoring on another device); reading a card's
+prompt (instruction, sentence, encouragement); phones.
 
 The classroom and preview have separate account and progress instructions.
-Features that exist only on the preview (`player-ux-01`: structured prompts and
-the responsive word panel) appear only in that labelled section.
+The guide describes the classroom build in `TESTED-BUILD.json`; anything that
+exists only on the preview must be labelled as such.
 
 ## Regenerating
 
@@ -76,8 +76,15 @@ no longer linked and are moved into the backup folder by `install.sh`.
 
 ## When the player changes
 
-When `player-ux-01` reaches the classroom, rerun the capture against the new
-classroom build, then remove the "Coming to the classroom" section and the
-sentence about the word panel covering the bottom buttons. The
-independent UI check for that promotion is
+The release policy (G13) treats any player interface change as making the guide
+stale. Rerun the capture against the exact new classroom build, review the
+contact sheets and video frames, rerun `check_tutorial.py`, update
+`TESTED-BUILD.json`, and bump `tut-YYYYMMDD`.
+
+`tests/tutorial.js` (DeepSeek, cc9bd3d) is the release test for this guide.
+Its required-section list must match the guide's headings: for pilot-06 the
+entry "Coming to the classroom" becomes "Reading the prompt". It waits only
+1.2 s for images, so run it close to the server (not over an SSH tunnel).
+
+The independent UI check of `player-ux-01` is
 `tests/independent/glon-languages-acceptance/player-ux/`.
