@@ -357,3 +357,101 @@ entries each) and `modules/http.glon` (`http/dispatch` now takes `peer` and
 - **Not part of WF-2:** the ~44 ms keep-alive latency is recorded as a
   separate investigation (OpenViking
   `glon/engineering-memory/investigation-http-keepalive-44ms.md`).
+
+## 8. WF-3 implementation evidence (parameterised SQLite and the SQL checker)
+
+**API** (`modules/sqlite.glon`, loaded only when a program names `sqlite/`):
+
+```
+sqlite/run db sql params max-rows on-rows on-error   ; rows: cons list [row rest] | none
+sqlite/one db sql params on-row on-error              ; first row or none
+sqlite/do  db sql params on-done on-error             ; none; a row is an error
+sqlite/each rows f                                    ; walk rows in order
+```
+
+`params` is a block (or `none`); integers bind as integers, strings as text,
+`none` as NULL and `[ 'blob bytes ]` as a BLOB (the form a row uses); anything
+else fails with `'sqlite 'bad-param`. The statement is finalized on every path
+before `on-error` runs, and a finalize failure never replaces the original
+error. Exactly one callback runs, once. All callbacks are literal closures, the
+supported form for continuations that outlive their helper (laws §4; see
+OpenViking `glon/worlds/callback-activation-lifetime`).
+
+Compared with the hand-written chain in pilot-06 (prepare, bind each value,
+step, finalize, an error callback at every level), a lookup is now one call:
+
+```
+sqlite/one db "SELECT id FROM students WHERE username=?" reduce [ username ]
+    func [row] [ ... ] func [e] [ ... ]
+```
+
+**Departures from §2.4, and why:**
+
+- Rows are a cons list `[row rest]`, not a block of rows. Glon has no word that
+  builds a block of a length known only at run time; the cons list is the
+  existing library convention (`json.glon`, `sqlite/remove`). `sqlite/each`
+  walks it.
+- `sqlite/do` answers `none`, not the number of changed rows. The host has no
+  atomic "changes" operation, and a following `SELECT changes()` could
+  interleave with other queued requests. `UPDATE … RETURNING` with
+  `sqlite/run` is the atomic way to learn what changed; `sqlite/do` refuses a
+  row (`'unexpected-row`) so the two are not confused.
+- Floating-point parameters are not supported (Glon has no float values).
+
+**Tests** (`make web-foundation-test`, CI step `web-foundation`):
+
+- `tests/web-foundation/sqlite_run.glon` via `sqlite_test.py`, with the source
+  and native bridges: types (NULL, BLOB with NUL and 0xFF), result order, empty
+  results, the pilot-06 B2 injection shape and a `DROP TABLE` inside a value
+  stored as data, nine error paths (prepare, three kinds of bad parameter, too
+  many parameters, UNIQUE, row limit, bad `max-rows`, a row from `sqlite/do`)
+  each calling `on-error` exactly once, three levels of nesting, 300 mixed
+  operations and errors (more than the 32 statement slots), 10 concurrent
+  calls. `--sqlite-report` shows `finalized_stmts=0` (no statement left open);
+  the database is read back with Python's `sqlite3`. 25 Glon checks; 12 harness
+  checks.
+- Garbage collection: the same program in a build with the file module and
+  `--gc-report`: 49 collections during the run, every check passes.
+- Bridged HTTP handlers (`sqlite_http.glon`, `--http-bridge`): handlers return
+  before the database answers and the callbacks respond; 32 clients × 25 rounds
+  of insert, hit, miss, bad parameter and a bounded list; all 3,200+ responses
+  correct, every insert stored, no statement left open, clean stop.
+- Existing suites green: sqlite-acceptance, acct-r4, config-costs,
+  config-test, config-manifest, config-acct-r1 (44/44; no C changed, binaries
+  byte-identical). Frozen S1 unchanged.
+
+**Measurements** (`make web-foundation-bench`; WSL2, `-O0` development build,
+400 operations per variant, median of 5 runs, per operation):
+
+| operation | direct chain | helper | overhead |
+|---|---|---|---|
+| insert (native bridge) | 7.30 ms | `sqlite/do` 7.95 ms | +0.65 ms (+8.9%) |
+| lookup (native) | 2.83 ms | `sqlite/one` 3.18 ms | +0.35 ms (+12.5%) |
+| 10-row read (native) | 9.73 ms | `sqlite/run` 11.17 ms | +1.44 ms (+14.8%) |
+| insert (source bridge) | 7.30 ms | 8.23 ms | +12.7% |
+| lookup (source) | 2.83 ms | 3.12 ms | +10.2% |
+| 10-row read (source) | 9.88 ms | 11.03 ms | +11.6% |
+
+Code space: the sqlite library grows from 1,507 to 3,069 loader cells (+11
+globals, +27 code cells for the parameter type test). It is loaded only by
+programs that name `sqlite/`.
+
+**Observation, not addressed in WF-3:** every row is one host round trip
+(about 0.7 ms at `-O0`), whether stepped by hand or by `sqlite/run`. An early
+version of the HTTP test listed a table growing to 800 rows from 32 clients and
+got correct 503 queue timeouts. Handlers should bound reads with `LIMIT` and
+`max-rows`; a host operation that returns several rows per round trip would be
+a separate runtime change.
+
+**SQL construction checker** (`scripts/check-sql-construction.sh`, CI step
+`sql-construction`; fixtures `tests/web-foundation/sql_lint_test.sh`, 11/11):
+flags `s/+` joins where SQL text (or a variable built from SQL text) meets a
+non-literal. An exception needs `;; sql-ok: <reason>` and an entry in
+`scripts/sql-ok-allowlist.txt` (path, SHA-256 of the line, reviewer note); a
+new, edited or removed exception fails until reviewed, and every exception is
+listed with its reason. The repository currently has none. Run against the
+Worlds W5.10 server (92d37ec6) it reports all six SQL joins there (lines 1797,
+1799, 2940, 2972, 2977, 2993: integer ids and a constant column list, safe on
+review but each would need a recorded exception) and passes line 1723's
+literal-only join. The checker is a heuristic review aid: it supplements code
+review and the injection regression tests and does not replace them.

@@ -1,0 +1,2 @@
+# fixture allowlist for tests/web-foundation/sql_lint_test.sh
+tests/web-foundation/sql-lint/good/reviewed.glon	4671d8d6ca3e21844ed59fc8f54377fc390e99270fe4b78c635f703eb334d411	fixture: reviewed 2026-12-11 (integer ids only)

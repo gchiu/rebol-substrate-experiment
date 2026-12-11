@@ -1,12 +1,12 @@
 # config/libraries/sqlite.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
 NAME=sqlite
 PATH=modules/sqlite.glon
-COST_CODE=0
-COST_LOADER=1507
-COST_GLOBALS=24
-COST_SYMBOLS=58
-COST_SITES=19
+COST_CODE=27
+COST_LOADER=3069
+COST_GLOBALS=35
+COST_SYMBOLS=90
+COST_SITES=47
 REQUIRES_LIBS=strings-ext loop
-TITLE=SQLite vocabulary: sqlite/open, prepare, bind-*, step, reset, finalize, exec, close (with the sqlite feature)
+TITLE=SQLite vocabulary: sqlite/run, one, do (parameterised), open, prepare, bind-*, step, reset, finalize, exec, close (with the sqlite feature)
 # ACCT-R R1: glon loads it only when a source names sqlite/ (glon.c), not at start
 LOAD=on-demand

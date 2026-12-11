@@ -1,0 +1,9 @@
+;; long SQL split into joined literals, and joins that are not SQL (clean)
+[
+f: func [db] [
+    sqlite/prepare db s/+ "WITH page AS (SELECT id FROM users LIMIT 33 OFFSET ?1) " "SELECT COUNT(*) FROM page"
+        func [s] [ none ] func [e] [ none ]
+]
+key: func [username] [ s/+ "u:" username ]
+greet: func [name] [ s/+ "Hello from " name ]
+]

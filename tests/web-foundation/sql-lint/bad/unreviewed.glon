@@ -1,0 +1,5 @@
+;; sql-ok with a reason but not in the allowlist (must be flagged)
+[
+f: func [db cols] [ sqlite/prepare db s/+ "SELECT " s/+ cols " FROM users" ;; sql-ok: cols is a constant column list
+    func [s] [ none ] func [e] [ none ] ]
+]

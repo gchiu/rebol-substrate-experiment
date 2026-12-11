@@ -163,4 +163,142 @@ sqlite/exec: func [db sql success failure] [
 sqlite/close: func [db success failure] [
     sqlite/request 12 reduce [ db ] :success :failure
 ]
+;; ---- GLON-WEB-FOUNDATION-01 WF-3: parameterised statements ---------------
+;;
+;;   sqlite/run db sql params max-rows on-rows on-error
+;;   sqlite/one db sql params on-row on-error
+;;   sqlite/do  db sql params on-done on-error
+;;
+;; One call prepares SQL, binds `params`, steps and finalizes.  The SQL text is
+;; a fixed string with ? placeholders; values never enter it.  `params` is a
+;; block (or none for no values); each value binds by type:
+;;   integer -> bind-int    string -> bind-text    none -> bind-null
+;;   [ 'blob bytes ] -> bind-blob (the same form a row uses for a BLOB column)
+;; Any other value fails with SIN! 'sqlite 'bad-param.
+;;
+;; on-rows receives the rows in result order as a cons list [row rest] (or
+;; none), the convention of json.glon; walk it with sqlite/each.  More than
+;; max-rows rows fails with 'sqlite 'too-many-rows.  sqlite/one answers the
+;; first row or none (later rows are not read).  sqlite/do answers none and
+;; fails with 'sqlite 'unexpected-row if the statement yields a row (use
+;; sqlite/run for RETURNING).  Each row is a block: none, integer, string,
+;; [ 'blob s ], [ 'real s ] or [ 'big-int s ].
+;;
+;; The statement is finalized on every path (bind, step and row-limit errors
+;; included) before on-error runs; a finalize error never replaces the
+;; original error.  Exactly one of the success callback and on-error runs,
+;; exactly once.  Callbacks are literal closures, so the helpers may return
+;; before the chain completes (GLON-ALPHA-LAWS §4).
+
+sqlite/param-tag: masm 1 [ LIT 16 MOD LIT 16 MUL ARITY 1 EXIT ]
+
+sqlite/fail-after: func [st err on-error] [
+    sqlite/finalize st func [f] [ on-error err ] func [e] [ on-error err ]
+]
+
+sqlite/bind-each: func [st params i on-bound on-error] [
+    either >= i block-len params [ on-bound none ] [
+        sqlite/bind-value st params i block-at params i
+            func [b] [ sqlite/bind-each st params + i 1 :on-bound :on-error ]
+            func [e] [ sqlite/fail-after st e :on-error ]
+    ]
+]
+
+sqlite/bind-value: func [st params i v ok bad] [
+    t: sqlite/param-tag v
+    either = t 0 [ sqlite/bind-int st + i 1 v :ok :bad ] [
+    either = t 12 [ sqlite/bind-text st + i 1 v :ok :bad ] [
+    either = t 1 [ sqlite/bind-null st + i 1 :ok :bad ] [
+    either either = t 6 [ either = block-len v 2 [ = block-at v 0 'blob ] [ 0 ] ] [ 0 ] [
+        either = sqlite/param-tag block-at v 1 12 [
+            sqlite/bind-blob st + i 1 block-at v 1 :ok :bad
+        ] [ bad create-sin 'sqlite 'bad-param i ]
+    ] [ bad create-sin 'sqlite 'bad-param i ]
+    ]
+    ]
+    ]
+]
+
+sqlite/prepared: func [db sql params on-ready on-error] [
+    either either = sqlite/param-tag params 1 [ 1 ] [ = sqlite/param-tag params 6 ] [
+        sqlite/prepare db sql
+            func [st] [
+                either = params none [ on-ready st ] [
+                    sqlite/bind-each st params 0 func [b] [ on-ready st ] :on-error
+                ]
+            ]
+            :on-error
+    ] [ on-error create-sin 'sqlite 'bad-param params ]
+]
+
+sqlite/reverse: func [xs] [
+    out: none
+    loop/while [ xs ] [
+        out: reduce [ block-at xs 0 out ]
+        xs: block-at xs 1
+    ]
+    out
+]
+
+sqlite/collect: func [st max-rows n acc on-rows on-error] [
+    sqlite/step st
+        func [row] [
+            either = row none [
+                sqlite/finalize st
+                    func [f] [ on-rows sqlite/reverse acc ]
+                    :on-error
+            ] [
+                either >= n max-rows [
+                    sqlite/fail-after st create-sin 'sqlite 'too-many-rows max-rows :on-error
+                ] [
+                    sqlite/collect st max-rows + n 1 reduce [ row acc ] :on-rows :on-error
+                ]
+            ]
+        ]
+        func [e] [ sqlite/fail-after st e :on-error ]
+]
+
+sqlite/run: func [db sql params max-rows on-rows on-error] [
+    either either = sqlite/param-tag max-rows 0 [ >= max-rows 0 ] [ 0 ] [
+        sqlite/prepared db sql params
+            func [st] [ sqlite/collect st max-rows 0 none :on-rows :on-error ]
+            :on-error
+    ] [ on-error create-sin 'sqlite 'bad-max-rows max-rows ]
+]
+
+sqlite/one: func [db sql params on-row on-error] [
+    sqlite/prepared db sql params
+        func [st] [
+            sqlite/step st
+                func [row] [
+                    sqlite/finalize st func [f] [ on-row row ] :on-error
+                ]
+                func [e] [ sqlite/fail-after st e :on-error ]
+        ]
+        :on-error
+]
+
+sqlite/do: func [db sql params on-done on-error] [
+    sqlite/prepared db sql params
+        func [st] [
+            sqlite/step st
+                func [row] [
+                    either = row none [
+                        sqlite/finalize st func [f] [ on-done none ] :on-error
+                    ] [
+                        sqlite/fail-after st create-sin 'sqlite 'unexpected-row none :on-error
+                    ]
+                ]
+                func [e] [ sqlite/fail-after st e :on-error ]
+        ]
+        :on-error
+]
+
+sqlite/each: func [rows f] [
+    loop/while [ rows ] [
+        f block-at rows 0
+        rows: block-at rows 1
+    ]
+    none
+]
 ]

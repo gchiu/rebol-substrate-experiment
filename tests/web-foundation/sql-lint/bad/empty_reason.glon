@@ -1,0 +1,5 @@
+;; sql-ok with no reason (must be flagged)
+[
+f: func [db cols] [ sqlite/prepare db s/+ "SELECT " s/+ cols " FROM users" ;; sql-ok:
+    func [s] [ none ] func [e] [ none ] ]
+]

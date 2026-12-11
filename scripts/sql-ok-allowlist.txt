@@ -1,0 +1,4 @@
+# scripts/sql-ok-allowlist.txt -- reviewed ";; sql-ok:" exceptions for
+# scripts/check-sql-construction.sh.  One per line:
+#   path<TAB>sha256 of the trimmed source line<TAB>reviewer and date
+# A new or changed exception fails CI until it is reviewed and recorded here.

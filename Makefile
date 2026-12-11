@@ -1402,11 +1402,26 @@ web-forms-test:
 
 # GLON-WEB-FOUNDATION-01: independent security regression tests for the web
 # foundation (WF-2: cross-origin gate, default headers, peer/client, proxies).
+# WF-3: sqlite/run, sqlite/one, sqlite/do (a build with the file module is
+# kept aside for --gc-report) and the SQL construction checker's fixtures.
 web-foundation-test:
 	$(MAKE) --no-print-directory glon MODULES=http MEM_PROFILE=server
 	tests/https-g1/make-cert.sh
 	python3 tests/web-foundation/host_test.py --glon ./glon
+	@set -e; d=$$(mktemp -d); \
+	$(MAKE) --no-print-directory glon MODULES=file,sqlite,loop MEM_PROFILE=server; \
+	cp glon "$$d/glon"; cp -R glon-lib "$$d/glon-lib"; \
+	$(MAKE) --no-print-directory glon MODULES=http,sqlite,loop MEM_PROFILE=server; \
+	python3 tests/web-foundation/sqlite_test.py --glon ./glon --glon-file "$$d/glon"
+	sh tests/web-foundation/sql_lint_test.sh
 .PHONY: web-foundation-test
+
+# WF-3 measurement (not run in CI): sqlite/do, one, run against direct chains.
+web-foundation-bench:
+	$(MAKE) --no-print-directory glon MODULES=sqlite,loop MEM_PROFILE=server
+	python3 tests/web-foundation/bench/sqlite_bench.py --glon ./glon --bridge native
+	python3 tests/web-foundation/bench/sqlite_bench.py --glon ./glon --bridge source
+.PHONY: web-foundation-bench
 
 acct-r4-test:
 	$(MAKE) --no-print-directory glon MODULES=http,sec,sqlite,loop MEM_PROFILE=server

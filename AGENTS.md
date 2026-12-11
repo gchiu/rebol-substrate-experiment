@@ -229,7 +229,11 @@ Referrer-Policy and (from Glon) one `Cache-Control: no-store`; an app may only
 tighten them, and app Set-Cookie headers gain Secure and SameSite=Lax.
 Forwarded and `X-Glon-*` headers reach Glon only from a `--http-trusted-proxy`;
 `http/peer` and `http/client-addr` give the transport and resolved addresses.
-`make web-foundation-test`.
+`make web-foundation-test`. SQL values go in parameters:
+`sqlite/run|one|do db sql params ...` (WF-3) bind them by type and finalize on
+every path; `scripts/check-sql-construction.sh` (CI) flags SQL joined to
+non-literals, and a `;; sql-ok: <reason>` exception must be recorded in
+`scripts/sql-ok-allowlist.txt` after review.
 The Glon Languages pilot service (individual student accounts, lesson
 completion, one teacher's review) is `apps/glon-languages-accounts/`, with its
 browser integration in `integrations/glon-languages/`; it runs with

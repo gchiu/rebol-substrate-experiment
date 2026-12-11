@@ -1,0 +1,10 @@
+;; SQL accumulated across lines, a value joined on a later line (must be flagged)
+[
+f: func [db name id] [
+    sql: s/+ "INSERT INTO groups(slug,created_by) VALUES('" name
+    sql: s/+ sql "',"
+    sql: s/+ sql s/from-int id
+    sql: s/+ sql ")"
+    sqlite/exec db sql func [x] [ none ] func [e] [ none ]
+]
+]

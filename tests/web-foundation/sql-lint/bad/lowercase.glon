@@ -1,0 +1,4 @@
+;; lower-case statement start (must be flagged)
+[
+f: func [db q] [ sqlite/prepare db s/+ "select id from t where name = '" s/+ q "'" func [s] [ none ] func [e] [ none ] ]
+]

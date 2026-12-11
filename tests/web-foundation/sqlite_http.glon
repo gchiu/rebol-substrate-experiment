@@ -1,0 +1,78 @@
+;; WF-3: sqlite/run, one and do from bridged HTTP handlers (the activation
+;; lifetime case of glon/worlds/callback-activation-lifetime).  The handler
+;; returns before the database answers; the callbacks respond.
+;;   POST /add?N     inserts row N (sqlite/do), answers "added"
+;;   GET  /get?N     sqlite/one, answers the name or "none"
+;;   GET  /list      sqlite/run (the newest 20 rows, max-rows 20), answers the row count
+;;   GET  /count     sqlite/one count(*)
+;;   GET  /bad       a bad parameter, answers 400 from on-error
+;;   /stop           responds, then http/stop
+[
+app/db: none
+app/int: func [t] [
+    n: 0
+    i: 0
+    loop/while [ < i s/length t ] [
+        n: + * n 10 - s/at t i 48
+        i: + i 1
+    ]
+    n
+]
+app/fail: func [request e] [
+    http/respond request 400 "text/plain; charset=utf-8" s/+ "error " s/from-int either = sin-type e 'sqlite [ 1 ] [ 0 ]
+]
+handler: func [request] [
+    p: http/path request
+    either str-eq p "/stop" [
+        http/respond request 200 "text/plain; charset=utf-8" "stopping"
+        http/stop
+    ] [
+    either str-eq p "/add" [
+        sqlite/do app/db "INSERT INTO t(n,name) VALUES (?,?)"
+            reduce [ app/int http/query request s/+ "name-" http/query request ]
+            func [x] [ http/respond request 200 "text/plain; charset=utf-8" "added" ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/get" [
+        sqlite/one app/db "SELECT name FROM t WHERE n=?" reduce [ app/int http/query request ]
+            func [row] [
+                http/respond request 200 "text/plain; charset=utf-8" either = row none [ "none" ] [ block-at row 0 ]
+            ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/list" [
+        sqlite/run app/db "SELECT n FROM t ORDER BY n DESC LIMIT ?" reduce [ 20 ] 20
+            func [rows] [
+                n: 0
+                sqlite/each rows func [r] [ n: + n 1 ]
+                http/respond request 200 "text/plain; charset=utf-8" s/from-int n
+            ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/count" [
+        sqlite/one app/db "SELECT count(*) FROM t" none
+            func [row] [ http/respond request 200 "text/plain; charset=utf-8" s/from-int block-at row 0 ]
+            func [e] [ app/fail request e ]
+    ] [
+    either str-eq p "/bad" [
+        sqlite/one app/db "SELECT name FROM t WHERE n=?" reduce [ 'oops ]
+            func [row] [ http/respond request 200 "text/plain; charset=utf-8" "accepted" ]
+            func [e] [ app/fail request e ]
+    ] [
+        http/respond request 404 "text/plain; charset=utf-8" "no route"
+    ]
+    ]
+    ]
+    ]
+    ]
+    ]
+]
+sqlite/open "wf3http.db"
+    func [db] [
+        app/db: db
+        sqlite/do db "CREATE TABLE t(n INTEGER PRIMARY KEY, name TEXT)" none
+            func [x] [ http/listen 8443 :handler ]
+            func [e] [ s/print "FAIL: create" ]
+    ]
+    func [e] [ s/print "FAIL: open" ]
+]

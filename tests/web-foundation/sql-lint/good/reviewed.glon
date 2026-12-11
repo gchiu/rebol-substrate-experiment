@@ -1,0 +1,9 @@
+;; Worlds W5.10 integer-id join, annotated and reviewed (clean with the fixture allowlist)
+[
+f: func [db a b] [
+    slug: s/+ "@pm-" s/+ s/from-int a s/+ "-" s/from-int b
+    sql: s/+ "INSERT INTO groups(slug) VALUES('" slug ;; sql-ok: slug is built only from two integer database ids
+    sql: s/+ sql "') ON CONFLICT(slug) DO NOTHING"
+    sqlite/exec db sql func [x] [ none ] func [e] [ none ]
+]
+]

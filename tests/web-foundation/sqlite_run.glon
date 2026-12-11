@@ -1,0 +1,233 @@
+;; GLON-WEB-FOUNDATION-01 WF-3: sqlite/run, sqlite/one, sqlite/do.
+;; Run by tests/web-foundation/sqlite_test.py with --sqlite-report and
+;; --gc-report.  Every check prints "ok: ..." or "FAIL: ..."; the harness also
+;; reads the database back and checks that no statement was left open.
+[
+t/ok: 0
+t/bad: 0
+t/check: func [c msg] [
+    either c [ t/ok: + t/ok 1  s/print s/+ "ok: " msg ] [ t/bad: + t/bad 1  s/print s/+ "FAIL: " msg ]
+]
+t/err-is: func [e type] [ either = sin-type e 'sqlite [ = sin-id e type ] [ 0 ] ]
+t/count: func [rows] [
+    n: 0
+    sqlite/each rows func [r] [ n: + n 1 ]
+    n
+]
+;; allocation pressure: about 40 KB of short-lived strings
+t/churn: func [] [
+    i: 0
+    loop/while [ < i 400 ] [
+        g: s/+ "garbage-garbage-garbage-garbage-garbage-garbage-garbage-garbage-garbage-" s/from-int i
+        i: + i 1
+    ]
+    none
+]
+t/calls: 0
+
+;; ---- 1 basic use -----------------------------------------------------------
+t/basic: func [db next] [
+    sqlite/do db "CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT UNIQUE, note TEXT, data BLOB)" none
+        func [x] [
+            sqlite/do db "INSERT INTO t(id,name,note,data) VALUES (?,?,?,?)"
+                reduce [ 1 "alice" none reduce [ 'blob mk-string reduce [ 0 98 255 99 ] ] ]
+                func [x] [
+                    sqlite/do db "INSERT INTO t(id,name,note) VALUES (?,?,?)" reduce [ 2 "bob" "hi" ]
+                        func [x] [
+                            sqlite/run db "SELECT id,name,note,data FROM t ORDER BY id" none 10
+                                func [rows] [
+                                    t/check = t/count rows 2 "run: two rows"
+                                    r1: block-at rows 0
+                                    r2: block-at block-at rows 1 0
+                                    t/check = block-at r1 0 1 "run: rows in result order"
+                                    t/check str-eq block-at r1 1 "alice" "run: text column"
+                                    t/check = block-at r1 2 none "run: null column"
+                                    b: block-at r1 3
+                                    t/check either = block-at b 0 'blob [ = s/length block-at b 1 4 ] [ 0 ] "run: blob column round trip (4 bytes incl. NUL)"
+                                    t/check str-eq block-at r2 2 "hi" "run: second row"
+                                    sqlite/one db "SELECT name FROM t WHERE id=?" reduce [ 2 ]
+                                        func [row] [
+                                            t/check str-eq block-at row 0 "bob" "one: hit"
+                                            sqlite/one db "SELECT name FROM t WHERE id=?" reduce [ 99 ]
+                                                func [row] [
+                                                    t/check = row none "one: miss answers none"
+                                                    sqlite/run db "SELECT id FROM t WHERE id > ?" reduce [ 100 ] 5
+                                                        func [rows] [
+                                                            t/check = rows none "run: no rows answers none"
+                                                            next
+                                                        ]
+                                                        func [e] [ t/check 0 "run: empty" next ]
+                                                ]
+                                                func [e] [ t/check 0 "one: miss" next ]
+                                        ]
+                                        func [e] [ t/check 0 "one: hit" next ]
+                                ]
+                                func [e] [ t/check 0 "run: select" next ]
+                        ]
+                        func [e] [ t/check 0 "do: insert 2" next ]
+                ]
+                func [e] [ t/check 0 "do: insert with blob and null" next ]
+        ]
+        func [e] [ t/check 0 "do: create" next ]
+]
+
+;; ---- 2 injection regression --------------------------------------------------
+t/injection: func [db next] [
+    sqlite/one db "SELECT id FROM t WHERE name=?" reduce [ "nobody' OR name='alice" ]
+        func [row] [
+            t/check = row none "injection: pilot-06 B2 shape binds as a literal (no row)"
+            sqlite/do db "INSERT INTO t(id,name) VALUES (?,?)" reduce [ 3 "x'); DROP TABLE t; --" ]
+                func [x] [
+                    sqlite/one db "SELECT count(*) FROM t" none
+                        func [row] [
+                            t/check = block-at row 0 3 "injection: DROP in a value is stored, table intact"
+                            next
+                        ]
+                        func [e] [ t/check 0 "injection: count" next ]
+                ]
+                func [e] [ t/check 0 "injection: insert" next ]
+        ]
+        func [e] [ t/check 0 "injection: lookup" next ]
+]
+
+;; ---- 3 errors: each finalizes and calls on-error exactly once ----------------
+t/expect-error: func [label type next] [
+    func [e] [
+        t/calls: + t/calls 1
+        t/check either type [ t/err-is e type ] [ = sin-type e 'sqlite ] label
+        next
+    ]
+]
+t/errors: func [db next] [
+    t/calls: 0
+    sqlite/run db "SELEC broken" none 5
+        func [r] [ t/check 0 "prepare error not reported" next ]
+        t/expect-error "prepare error -> on-error" none func [] [
+    sqlite/do db "INSERT INTO t(id,name) VALUES (?,?)" reduce [ 4 'word ]
+        func [r] [ t/check 0 "bad param accepted" next ]
+        t/expect-error "bad param (word) -> 'bad-param" 'bad-param func [] [
+    sqlite/do db "INSERT INTO t(id,name) VALUES (?,?)" reduce [ 4 reduce [ 1 2 ] ]
+        func [r] [ t/check 0 "bad block param accepted" next ]
+        t/expect-error "bad param (non-blob block) -> 'bad-param" 'bad-param func [] [
+    sqlite/do db "INSERT INTO t(id,name) VALUES (?,?)" "not a block"
+        func [r] [ t/check 0 "string params accepted" next ]
+        t/expect-error "params not a block -> 'bad-param" 'bad-param func [] [
+    sqlite/do db "INSERT INTO t(id,name) VALUES (?,?)" reduce [ 5 "e" 6 ]
+        func [r] [ t/check 0 "extra param accepted" next ]
+        t/expect-error "too many params -> bind error" none func [] [
+    sqlite/do db "INSERT INTO t(id,name) VALUES (?,?)" reduce [ 6 "alice" ]
+        func [r] [ t/check 0 "unique violation accepted" next ]
+        t/expect-error "step error (UNIQUE) -> on-error" none func [] [
+    sqlite/run db "SELECT id FROM t" none 1
+        func [r] [ t/check 0 "row limit not enforced" next ]
+        t/expect-error "more than max-rows -> 'too-many-rows" 'too-many-rows func [] [
+    sqlite/run db "SELECT id FROM t" none -1
+        func [r] [ t/check 0 "negative max-rows accepted" next ]
+        t/expect-error "negative max-rows -> 'bad-max-rows" 'bad-max-rows func [] [
+    sqlite/do db "UPDATE t SET note=? WHERE id=? RETURNING id" reduce [ "r" 1 ]
+        func [r] [ t/check 0 "do accepted a row" next ]
+        t/expect-error "do with a row -> 'unexpected-row" 'unexpected-row func [] [
+    sqlite/run db "UPDATE t SET note=? WHERE id=? RETURNING id" reduce [ "r" 2 ] 5
+        func [rows] [
+            t/check = block-at block-at rows 0 0 2 "run with RETURNING answers the row"
+            t/check = t/calls 9 "each error called on-error exactly once (9)"
+            next
+        ]
+        func [e] [ t/check 0 "run RETURNING" next ]
+    ]
+    ]
+    ]
+    ]
+    ]
+    ]
+    ]
+    ]
+    ]
+]
+
+;; ---- 4 nesting: a call from inside another call's callbacks -------------------
+t/nested: func [db next] [
+    sqlite/run db "SELECT id FROM t ORDER BY id" none 10
+        func [rows] [
+            sqlite/one db "SELECT name FROM t WHERE id=?" reduce [ block-at block-at rows 0 0 ]
+                func [row] [
+                    sqlite/do db "UPDATE t SET note=? WHERE id=?" reduce [ s/+ "seen-" block-at row 0 1 ]
+                        func [x] [
+                            sqlite/one db "SELECT note FROM t WHERE id=1" none
+                                func [r] [
+                                    t/check str-eq block-at r 0 "seen-alice" "nested: three levels deep"
+                                    next
+                                ]
+                                func [e] [ t/check 0 "nested 4" next ]
+                        ]
+                        func [e] [ t/check 0 "nested 3" next ]
+                ]
+                func [e] [ t/check 0 "nested 2" next ]
+        ]
+        func [e] [ t/check 0 "nested 1" next ]
+]
+
+;; ---- 5 many operations, errors and garbage: more than the 32 statement slots --
+t/loop: func [db i n next] [
+    either >= i n [ next ] [
+        t/churn
+        either = 0 - i * / i 3 3 [
+            sqlite/do db "INSERT INTO t(id,name) VALUES (?,?)" reduce [ + 1000 i s/+ "n" s/from-int i ]
+                func [x] [ t/loop db + i 1 n :next ]
+                func [e] [ t/check 0 s/+ "loop insert " s/from-int i  next ]
+        ] [
+            either = 1 - i * / i 3 3 [
+                sqlite/run db "SELECT id FROM t WHERE id >= ?" reduce [ 0 ] 2
+                    func [r] [ t/check 0 "loop: row limit" next ]
+                    func [e] [ t/loop db + i 1 n :next ]
+            ] [
+                sqlite/one db "SELECT name FROM t WHERE id=?" reduce [ 'bad ]
+                    func [r] [ t/check 0 "loop: bad param" next ]
+                    func [e] [ t/loop db + i 1 n :next ]
+            ]
+        ]
+    ]
+]
+
+;; ---- 6 several statements outstanding at once --------------------------------
+t/fanout: func [db next] [
+    t/done: 0
+    k: 0
+    loop/while [ < k 10 ] [
+        sqlite/one db "SELECT ? + 1" reduce [ k ]
+            func [row] [
+                t/done: + t/done 1
+                either = t/done 10 [ t/check 1 "fan-out: 10 concurrent calls all answered" next ] [ none ]
+            ]
+            func [e] [ t/check 0 "fan-out" ]
+        k: + k 1
+    ]
+]
+
+sqlite/open "wf3.db"
+    func [db] [
+        t/basic db func [] [
+        t/injection db func [] [
+        t/errors db func [] [
+        t/nested db func [] [
+        t/loop db 0 300 func [] [
+        sqlite/one db "SELECT count(*) FROM t WHERE id >= 1000" none
+            func [row] [
+                t/check = block-at row 0 100 "loop: 100 inserts, 200 errors, 300 operations"
+                t/fanout db func [] [
+                    sqlite/close db
+                        func [c] [
+                            s/print s/+ "WF3_GLON_DONE ok=" s/+ s/from-int t/ok s/+ " bad=" s/from-int t/bad
+                        ]
+                        func [e] [ s/print "FAIL: close" ]
+                ]
+            ]
+            func [e] [ s/print "FAIL: count" ]
+        ]
+        ]
+        ]
+        ]
+        ]
+    ]
+    func [e] [ s/print "FAIL: open" ]
+]

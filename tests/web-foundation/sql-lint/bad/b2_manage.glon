@@ -1,0 +1,7 @@
+;; pilot-06 B2 shape: a request value spliced into SQL (must be flagged)
+[
+app/manage: func [request username] [
+    sqlite/exec app/db s/+ "UPDATE students SET status='disabled' WHERE username='" s/+ username "'"
+        func [x] [ none ] func [e] [ none ]
+]
+]

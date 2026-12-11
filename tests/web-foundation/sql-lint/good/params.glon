@@ -1,0 +1,9 @@
+;; values as parameters (clean)
+[
+f: func [db username] [
+    sqlite/one db "SELECT id FROM students WHERE username=?" reduce [ username ]
+        func [row] [ none ] func [e] [ none ]
+    sqlite/do db "UPDATE students SET status=? WHERE username=?" reduce [ "disabled" username ]
+        func [x] [ none ] func [e] [ none ]
+]
+]
