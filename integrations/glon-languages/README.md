@@ -31,6 +31,10 @@ sh integrations/glon-languages/install-staging.sh \
 
 Then run the ACCT-R4 server from the staging private directory:
 
+Since WF-2 (GLON-WEB-FOUNDATION-01) the runtime removes `X-Glon-*` and
+forwarded headers unless the peer is a `--http-trusted-proxy`; name the local
+Caddy (`127.0.0.1`) or teacher routes stop working.
+
 ```sh
 IC=/home/graham/repos/glon-acct-r
 mkdir -p /var/tmp/glon-languages-acct-r4-stage/private
@@ -38,6 +42,7 @@ cd /var/tmp/glon-languages-acct-r4-stage/private
 "$IC/glon" --http-bridge --host-bridge native \
   --http-cert "$IC/tests/https-g1/.cert/server.pem" \
   --http-bind 127.0.0.1 \
+  --http-trusted-proxy 127.0.0.1 \
   --http-max-body 65536 \
   --http-root /var/tmp/glon-languages-acct-r4-stage/web \
   --io-root /var/tmp/glon-languages-acct-r4-stage/private \

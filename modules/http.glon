@@ -5,11 +5,15 @@
 ;; application owns the handler and the response bytes.
 ;;
 ;; Host -> Glon:  http/dispatch <id> <method> <path> <query> <body> <headers>
+;;                               <peer> <client>
 ;; Glon -> host:  http/take-response
 ;;                => [id status content-type headers body] | NONE
 ;;
 ;; The request passed to the handler is an opaque block
-;; [id method path query body headers].  `body` is a bounded STRING! (empty
+;; [id method path query body headers peer client].  `peer` is the transport
+;; address; `client` is the right-most X-Forwarded-For entry when the peer is a
+;; --http-trusted-proxy, otherwise the peer (WF-2).  Forwarded and X-Glon-*
+;; headers from untrusted peers never reach the handler.  `body` is a bounded STRING! (empty
 ;; when absent); `headers` is a block of alternating STRING! name/value pairs.
 ;; The id is an integer, never a native pointer.  A response is accepted only
 ;; for the request currently being dispatched, so a stale or fabricated handle
@@ -73,6 +77,8 @@ http/method: func [request] [ http/request-field request 1 ]
 http/path: func [request] [ http/request-field request 2 ]
 http/query: func [request] [ http/request-field request 3 ]
 http/body: func [request] [ http/request-field request 4 ]
+http/peer: func [request] [ http/request-field request 6 ]
+http/client-addr: func [request] [ http/request-field request 7 ]
 
 ;; Header names are compared case-insensitively.  The first matching header is
 ;; returned; duplicate request headers are not merged.
@@ -158,8 +164,8 @@ http/stopped?: func [] [
 ;; current until http/take-response: with --http-bridge the host first drains
 ;; file/sec/SQLite work, so a callback may still call http/respond for it (its
 ;; response replaces the "no response" placeholder).
-http/dispatch: func [id method path query body headers] [
-    http/current: reduce [ id method path query body headers ]
+http/dispatch: func [id method path query body headers peer client] [
+    http/current: reduce [ id method path query body headers peer client ]
     http/response: none
     result: judge [ http/handler :http/current ]
     either sin? result [

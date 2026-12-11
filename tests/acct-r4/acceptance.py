@@ -62,6 +62,9 @@ class Server:
         self.p = subprocess.Popen(
             [str(glon), "--http-bridge", "--host-bridge", "native",
              "--http-cert", str(CERT), "--http-bind", "127.0.0.1",
+             # WF-2: X-Glon-Teacher reaches the app only from a named proxy;
+             # this test plays the proxy from loopback, as Caddy does.
+             "--http-trusted-proxy", "127.0.0.1",
              "--http-max-body", str(max_body), "--http-threads", str(threads),
              "--http-max-requests", "100000",
              "--io-root", str(io), "--allow-file-read", "--allow-file-write",

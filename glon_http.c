@@ -27,6 +27,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #endif
+#include <ctype.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -79,6 +80,11 @@ typedef struct {
     unsigned long errors;
     unsigned long write_failures;
     unsigned long rejected;
+    unsigned long cross_origin_refused;   /* WF-2 gate (403) */
+    unsigned long weakened;               /* app header values replaced by defaults */
+    char origin[GLON_HTTP_ORIGIN_CAP];    /* normalised --http-origin; "" = from Host */
+    char trusted_origin[GLON_HTTP_POLICY_MAX][GLON_HTTP_ORIGIN_CAP];
+    char static_headers[512];             /* CivetWeb additional_header */
     pthread_cond_t cond;              /* --http-bridge: slot state changed */
     char root[GLON_HTTP_ROOT_CAP];    /* --http-root, resolved; "" = off */
     http_bridge_slot slot[GLON_HTTP_THREADS_MAX];
@@ -208,6 +214,217 @@ int glon_http_take_listen(int *port, char *err, size_t errcap) {
     return 1;
 }
 
+/* ---- WF-2 request policy (GLON-WEB-FOUNDATION-01) ------------------------ */
+
+static int http_ci_prefix(const char *s, const char *p) {
+    return strncasecmp(s, p, strlen(p)) == 0;
+}
+
+/* Normalise an origin "scheme://host[:port]" (scheme https or http, host
+ * lower-cased, the scheme's default port dropped, one trailing "/" allowed in
+ * configuration).  Path, query, fragment and user info are refused.  0 on
+ * success. */
+static int http_origin_normalise(const char *in, char *out, size_t cap) {
+    const char *scheme, *p;
+    unsigned long defport;
+    if (http_ci_prefix(in, "https://")) { scheme = "https"; p = in + 8; defport = 443; }
+    else if (http_ci_prefix(in, "http://")) { scheme = "http"; p = in + 7; defport = 80; }
+    else return -1;
+    size_t n = strlen(p);
+    if (n && p[n - 1] == '/') n--;
+    if (n == 0 || n >= GLON_HTTP_ORIGIN_CAP) return -1;
+    char host[GLON_HTTP_ORIGIN_CAP];
+    size_t hl = n;
+    const char *port = NULL;
+    if (p[0] == '[') {                              /* [IPv6] */
+        const char *rb = memchr(p, ']', n);
+        if (!rb) return -1;
+        hl = (size_t)(rb - p) + 1;
+        if (hl < n) {
+            if (p[hl] != ':') return -1;
+            port = p + hl + 1;
+        }
+        for (size_t i = 1; i + 1 < hl; i++)
+            if (!isxdigit((unsigned char)p[i]) && p[i] != ':' && p[i] != '.') return -1;
+    } else {
+        const char *c = memchr(p, ':', n);
+        if (c) { hl = (size_t)(c - p); port = c + 1; }
+        for (size_t i = 0; i < hl; i++)
+            if (!isalnum((unsigned char)p[i]) && p[i] != '.' && p[i] != '-') return -1;
+    }
+    if (hl == 0) return -1;
+    for (size_t i = 0; i < hl; i++) host[i] = (char)tolower((unsigned char)p[i]);
+    host[hl] = 0;
+    unsigned long pv = defport;
+    if (port) {
+        size_t pl = n - (size_t)(port - p);
+        if (pl == 0 || pl > 5) return -1;
+        pv = 0;
+        for (size_t i = 0; i < pl; i++) {
+            if (port[i] < '0' || port[i] > '9') return -1;
+            pv = pv * 10 + (unsigned long)(port[i] - '0');
+        }
+        if (pv == 0 || pv > 65535) return -1;
+    }
+    int w = pv == defport ? snprintf(out, cap, "%s://%s", scheme, host)
+                          : snprintf(out, cap, "%s://%s:%lu", scheme, host, pv);
+    return (w < 0 || (size_t)w >= cap) ? -1 : 0;
+}
+
+/* The value of request header `name` (the last occurrence) and how many times
+ * it occurs.  Scans every parsed header, not only those passed to Glon. */
+static const char *http_req_header(const struct mg_request_info *ri,
+                                   const char *name, int *count) {
+    const char *v = NULL;
+    int c = 0;
+    for (int i = 0; ri && i < ri->num_headers; i++) {
+        const char *hn = ri->http_headers[i].name;
+        if (hn && strcasecmp(hn, name) == 0) {
+            v = ri->http_headers[i].value ? ri->http_headers[i].value : "";
+            c++;
+        }
+    }
+    if (count) *count = c;
+    return v;
+}
+
+/* Forwarded and proxy-identity headers: passed to Glon only from a trusted
+ * proxy. */
+static int http_forwarded_header(const char *name) {
+    return strcasecmp(name, "Forwarded") == 0
+        || strcasecmp(name, "X-Real-IP") == 0
+        || http_ci_prefix(name, "X-Forwarded-")
+        || http_ci_prefix(name, "X-Glon-");
+}
+
+static void http_addr_norm(const char *in, char *out, size_t cap) {
+    if (strncasecmp(in, "::ffff:", 7) == 0 && strchr(in + 7, '.')) in += 7;
+    size_t i = 0;
+    for (; in[i] && i + 1 < cap; i++) out[i] = (char)tolower((unsigned char)in[i]);
+    out[i] = 0;
+}
+
+static int http_peer_trusted(const struct mg_request_info *ri) {
+    if (!ri || !http.cfg.trusted_proxy_count) return 0;
+    char peer[GLON_HTTP_ADDR_CAP], t[GLON_HTTP_ADDR_CAP];
+    http_addr_norm(ri->remote_addr, peer, sizeof peer);
+    for (unsigned i = 0; i < http.cfg.trusted_proxy_count; i++) {
+        http_addr_norm(http.cfg.trusted_proxies[i], t, sizeof t);
+        if (strcmp(peer, t) == 0) return 1;
+    }
+    return 0;
+}
+
+/* The resolved client address: the right-most X-Forwarded-For entry when the
+ * peer is a trusted proxy and that entry is a well-formed address, otherwise
+ * the transport peer. */
+static void http_client_addr(const struct mg_request_info *ri, int trusted,
+                             char *out, size_t cap) {
+    http_addr_norm(ri ? ri->remote_addr : "", out, cap);
+    if (!trusted) return;
+    const char *xff = http_req_header(ri, "X-Forwarded-For", NULL);
+    if (!xff) return;
+    const char *s = strrchr(xff, ',');
+    s = s ? s + 1 : xff;
+    while (*s == ' ' || *s == '\t') s++;
+    size_t n = strlen(s);
+    while (n && (s[n - 1] == ' ' || s[n - 1] == '\t')) n--;
+    if (n == 0 || n >= GLON_HTTP_ADDR_CAP || n >= cap) return;
+    for (size_t i = 0; i < n; i++)
+        if (!isxdigit((unsigned char)s[i]) && s[i] != ':' && s[i] != '.') return;
+    char tmp[GLON_HTTP_ADDR_CAP];
+    memcpy(tmp, s, n);
+    tmp[n] = 0;
+    http_addr_norm(tmp, out, cap);
+}
+
+static int http_safe_method(const char *m) {
+    return strcmp(m, "GET") == 0 || strcmp(m, "HEAD") == 0 || strcmp(m, "OPTIONS") == 0;
+}
+
+static int http_path_excepted(const char *path) {
+    for (unsigned i = 0; i < http.cfg.cross_origin_path_count; i++) {
+        const char *p = http.cfg.cross_origin_paths[i];
+        size_t n = strlen(p);
+        if (n && strncmp(path, p, n) == 0 &&
+            (path[n] == 0 || path[n] == '/' || p[n - 1] == '/'))
+            return 1;
+    }
+    return 0;
+}
+
+/* 1 = the public origin, 2 = a --http-trusted-origin exception, 0 = neither. */
+static int http_origin_kind(const char *norm, const struct mg_request_info *ri) {
+    if (http.origin[0]) {
+        if (strcmp(norm, http.origin) == 0) return 1;
+    } else {
+        const char *host = http_req_header(ri, "Host", NULL);
+        char own[GLON_HTTP_ORIGIN_CAP + 8], ownn[GLON_HTTP_ORIGIN_CAP];
+        if (host && snprintf(own, sizeof own, "https://%s", host) < (int)sizeof own &&
+            http_origin_normalise(own, ownn, sizeof ownn) == 0 &&
+            strcmp(norm, ownn) == 0)
+            return 1;
+    }
+    for (unsigned i = 0; i < http.cfg.trusted_origin_count; i++)
+        if (strcmp(norm, http.trusted_origin[i]) == 0) return 2;
+    return 0;
+}
+
+/* NULL lets the request through; otherwise the reason it is refused (403).
+ * Requests without Origin and Sec-Fetch-Site (non-browser clients) pass: the
+ * gate stops browsers from carrying a user's ambient credentials across
+ * origins and is never a substitute for authentication or CSRF tokens. */
+static const char *http_cross_origin_refusal(const struct mg_request_info *ri,
+                                             const char *method, const char *path) {
+    if (http_safe_method(method) || http_path_excepted(path)) return NULL;
+    int no = 0, ns = 0;
+    const char *origin = http_req_header(ri, "Origin", &no);
+    const char *site = http_req_header(ri, "Sec-Fetch-Site", &ns);
+    if (no > 1 || ns > 1) return "duplicate Origin or Sec-Fetch-Site header";
+    int kind = 0;
+    if (origin) {
+        char norm[GLON_HTTP_ORIGIN_CAP];
+        if (strcmp(origin, "null") == 0 ||
+            http_origin_normalise(origin, norm, sizeof norm) != 0)
+            return "opaque or malformed Origin";
+        kind = http_origin_kind(norm, ri);
+        if (!kind) return "Origin not allowed";
+    }
+    if (site) {
+        if (strcasecmp(site, "same-origin") == 0 || strcasecmp(site, "none") == 0)
+            return NULL;
+        if (strcasecmp(site, "same-site") == 0 || strcasecmp(site, "cross-site") == 0)
+            return kind == 2 ? NULL : "cross-origin request";
+        return "unknown Sec-Fetch-Site";
+    }
+    return NULL;
+}
+
+/* An application Set-Cookie value with Secure and SameSite=Lax added when
+ * missing (the server is TLS-only). */
+static void http_cookie_harden(const char *v, char *out, size_t cap) {
+    int secure = 0, samesite = 0;
+    const char *s = strchr(v, ';');
+    while (s) {
+        s++;
+        while (*s == ' ' || *s == '\t') s++;
+        const char *e = strchr(s, ';');
+        size_t n = e ? (size_t)(e - s) : strlen(s);
+        while (n && (s[n - 1] == ' ' || s[n - 1] == '\t')) n--;
+        if (n == 6 && strncasecmp(s, "secure", 6) == 0) secure = 1;
+        if (n > 8 && strncasecmp(s, "samesite=", 9) == 0) samesite = 1;
+        s = e;
+    }
+    snprintf(out, cap, "%s%s%s", v, secure ? "" : "; Secure",
+             samesite ? "" : "; SameSite=Lax");
+}
+
+static int http_value_in(const char *v, const char *const *set) {
+    for (; *set; set++)
+        if (strcasecmp(v, *set) == 0) return 1;
+    return 0;
+}
+
 /* ---- request dispatch and response extraction --------------------------- */
 
 #ifdef R0S1_HOST_VALUES
@@ -227,8 +444,12 @@ static int http_dispatch_native(unsigned long id, const char *method,
                                 char *err, size_t errcap) {
     r0_s1_hv h;
     r0_s1_hv_begin(&h);
-    cell e[12], hs[4 * GLON_HTTP_MAX_REQUEST_HEADERS];
+    cell e[16], hs[4 * GLON_HTTP_MAX_REQUEST_HEADERS];
     int n = 0, nh = 0;
+    int trusted = http_peer_trusted(ri);
+    char peer[GLON_HTTP_ADDR_CAP], client[GLON_HTTP_ADDR_CAP];
+    http_addr_norm(ri ? ri->remote_addr : "", peer, sizeof peer);
+    http_client_addr(ri, trusted, client, sizeof client);
     e[n++] = r0_s1_hv_word(&h, "http/dispatch");
     e[n++] = r0_s1_hv_int(&h, (long long)id);
     hv_text(&h, e, &n, (const unsigned char *)method, strlen(method));
@@ -236,16 +457,18 @@ static int http_dispatch_native(unsigned long id, const char *method,
     hv_text(&h, e, &n, (const unsigned char *)query, strlen(query));
     hv_text(&h, e, &n, body, body_len);
     e[n++] = r0_s1_hv_word(&h, "reduce");
-    unsigned count = ri ? ri->num_headers : 0;
-    if (count > GLON_HTTP_MAX_REQUEST_HEADERS)
-        count = GLON_HTTP_MAX_REQUEST_HEADERS;
-    for (unsigned i = 0; i < count; i++) {
+    unsigned count = ri ? (unsigned)ri->num_headers : 0, passed = 0;
+    for (unsigned i = 0; i < count && passed < GLON_HTTP_MAX_REQUEST_HEADERS; i++) {
         const char *name = ri->http_headers[i].name ? ri->http_headers[i].name : "";
         const char *value = ri->http_headers[i].value ? ri->http_headers[i].value : "";
+        if (!trusted && http_forwarded_header(name)) continue;
         hv_text(&h, hs, &nh, (const unsigned char *)name, strlen(name));
         hv_text(&h, hs, &nh, (const unsigned char *)value, strlen(value));
+        passed++;
     }
     e[n++] = r0_s1_hv_block(&h, hs, (size_t)nh);
+    hv_text(&h, e, &n, (const unsigned char *)peer, strlen(peer));
+    hv_text(&h, e, &n, (const unsigned char *)client, strlen(client));
     cell prog = r0_s1_hv_block(&h, e, (size_t)n);
     r0_s1_outcome oc;
     int kind = r0_s1_hv_failed(&h);
@@ -289,18 +512,26 @@ static int http_dispatch(unsigned long id, const char *method,
     hs_string(&b, body, body_len);
     hs_byte(&b, ' ');
     hs_text(&b, "reduce [");
-    unsigned nh = ri ? ri->num_headers : 0;
-    if (nh > GLON_HTTP_MAX_REQUEST_HEADERS)
-        nh = GLON_HTTP_MAX_REQUEST_HEADERS;
-    for (unsigned i = 0; i < nh; i++) {
+    int trusted = http_peer_trusted(ri);
+    unsigned nh = ri ? (unsigned)ri->num_headers : 0, passed = 0;
+    for (unsigned i = 0; i < nh && passed < GLON_HTTP_MAX_REQUEST_HEADERS; i++) {
         const char *name = ri->http_headers[i].name ? ri->http_headers[i].name : "";
         const char *value = ri->http_headers[i].value ? ri->http_headers[i].value : "";
+        if (!trusted && http_forwarded_header(name)) continue;
         hs_byte(&b, ' ');
         hs_string(&b, (const unsigned char *)name, strlen(name));
         hs_byte(&b, ' ');
         hs_string(&b, (const unsigned char *)value, strlen(value));
+        passed++;
     }
-    hs_text(&b, " ] ]");
+    char peer[GLON_HTTP_ADDR_CAP], client[GLON_HTTP_ADDR_CAP];
+    http_addr_norm(ri ? ri->remote_addr : "", peer, sizeof peer);
+    http_client_addr(ri, trusted, client, sizeof client);
+    hs_text(&b, " ] ");
+    hs_string(&b, (const unsigned char *)peer, strlen(peer));
+    hs_byte(&b, ' ');
+    hs_string(&b, (const unsigned char *)client, strlen(client));
+    hs_text(&b, " ]");
     if (b.overflow || b.len + 1 >= b.cap) {
         /* Nothing reached Glon: refuse this request only (413). */
         snprintf(err, errcap, "dispatch source is too large");
@@ -507,27 +738,73 @@ static int http_app_stopped(void) {
 
 /* ---- HTTP transport ------------------------------------------------------ */
 
+/* Headers the host always writes itself; an application value is dropped. */
 static int http_header_managed(const char *name) {
     return strcasecmp(name, "Content-Type") == 0
         || strcasecmp(name, "Content-Length") == 0
         || strcasecmp(name, "Connection") == 0
-        || strcasecmp(name, "Transfer-Encoding") == 0;
+        || strcasecmp(name, "Transfer-Encoding") == 0
+        || strcasecmp(name, "Cache-Control") == 0
+        || strcasecmp(name, "X-Content-Type-Options") == 0
+        || strcasecmp(name, "Strict-Transport-Security") == 0;
 }
+
+/* WF-2 defaults an application may only tighten. */
+static const char *const http_xfo_strict[] = { "DENY", "SAMEORIGIN", NULL };
+static const char *const http_referrer_strict[] = {
+    "no-referrer", "same-origin", "strict-origin",
+    "strict-origin-when-cross-origin", NULL };
 
 static int http_send_response(struct mg_connection *conn,
                               const http_response *r) {
     char len[32];
     snprintf(len, sizeof len, "%lu", (unsigned long)r->body_len);
+    const char *xfo = "DENY", *referrer = "same-origin";
+    unsigned weakened = 0;
     if (mg_response_header_start(conn, r->status) < 0) return -1;
     if (mg_response_header_add(conn, "Content-Type", r->ctype, -1) < 0) return -1;
     if (mg_response_header_add(conn, "Content-Length", len, -1) < 0) return -1;
     if (!http.cfg.keep_alive &&
         mg_response_header_add(conn, "Connection", "close", -1) < 0) return -1;
-    if (mg_response_header_add(conn, "Cache-Control", "no-store", -1) < 0) return -1;
     for (unsigned i = 0; i < r->header_count; i++) {
-        if (http_header_managed(r->header_names[i])) continue;
-        if (mg_response_header_add(conn, r->header_names[i],
-                                   r->header_values[i], -1) < 0) return -1;
+        const char *name = r->header_names[i], *value = r->header_values[i];
+        if (http_header_managed(name)) {
+            if ((strcasecmp(name, "Cache-Control") == 0 && strcasecmp(value, "no-store") != 0) ||
+                (strcasecmp(name, "X-Content-Type-Options") == 0 && strcasecmp(value, "nosniff") != 0) ||
+                strcasecmp(name, "Strict-Transport-Security") == 0)
+                weakened++;
+            continue;
+        }
+        if (strcasecmp(name, "X-Frame-Options") == 0) {
+            if (http_value_in(value, http_xfo_strict)) xfo = value; else weakened++;
+            continue;
+        }
+        if (strcasecmp(name, "Referrer-Policy") == 0) {
+            if (http_value_in(value, http_referrer_strict)) referrer = value; else weakened++;
+            continue;
+        }
+        if (strcasecmp(name, "Set-Cookie") == 0) {
+            char cookie[GLON_HTTP_HEADER_VALUE_CAP + 32];
+            http_cookie_harden(value, cookie, sizeof cookie);
+            if (mg_response_header_add(conn, name, cookie, -1) < 0) return -1;
+            continue;
+        }
+        if (mg_response_header_add(conn, name, value, -1) < 0) return -1;
+    }
+    if (mg_response_header_add(conn, "Cache-Control", "no-store", -1) < 0 ||
+        mg_response_header_add(conn, "X-Content-Type-Options", "nosniff", -1) < 0 ||
+        mg_response_header_add(conn, "X-Frame-Options", xfo, -1) < 0 ||
+        mg_response_header_add(conn, "Referrer-Policy", referrer, -1) < 0)
+        return -1;
+    if (http.cfg.hsts) {
+        char hsts[48];
+        snprintf(hsts, sizeof hsts, "max-age=%u", http.cfg.hsts);
+        if (mg_response_header_add(conn, "Strict-Transport-Security", hsts, -1) < 0) return -1;
+    }
+    if (weakened) {
+        pthread_mutex_lock(&http.lock);
+        http.weakened += weakened;
+        pthread_mutex_unlock(&http.lock);
     }
     if (mg_response_header_send(conn) < 0) return -1;
     if (r->body_len > 0) {
@@ -905,8 +1182,8 @@ static int http_try_static(struct mg_connection *conn, const char *method,
     for (const char *c = loc; *c; c++)          /* no header injection */
         if ((unsigned char)*c < 0x20) return 0;
     mg_printf(conn, "HTTP/1.1 301 Moved Permanently\r\n"
-                    "Location: %s\r\nContent-Length: 0\r\n"
-                    "Connection: close\r\n\r\n", loc);
+                    "Location: %s\r\nContent-Length: 0\r\n%s"
+                    "Connection: close\r\n\r\n", loc, http.static_headers);
     return 301;
 }
 
@@ -926,6 +1203,14 @@ static int http_begin_request(struct mg_connection *conn) {
         http_count(&http.rejected);
         return http_send_text(conn, 414, "text/plain; charset=utf-8",
                               "URI or query too long") == 0 ? 414 : 500;
+    }
+    const char *refusal = http_cross_origin_refusal(ri, method, path);
+    if (refusal) {
+        pthread_mutex_lock(&http.lock);
+        http.cross_origin_refused++;
+        pthread_mutex_unlock(&http.lock);
+        return http_send_text(conn, 403, "text/plain; charset=utf-8",
+                              "cross-origin request refused") == 0 ? 403 : 500;
     }
     int st = http_try_static(conn, method, path, query);
     if (st) return st;
@@ -1101,6 +1386,41 @@ int glon_http_run(const glon_http_config *cfg, int report,
             return -1;
         }
     }
+    /* WF-2 request policy: validate and normalise before anything listens. */
+    http.origin[0] = 0;
+    if (cfg->origin && http_origin_normalise(cfg->origin, http.origin, sizeof http.origin) != 0) {
+        snprintf(err, errcap, "--http-origin %s is not scheme://host[:port]", cfg->origin);
+        return -1;
+    }
+    for (unsigned i = 0; i < cfg->trusted_origin_count; i++) {
+        if (http_origin_normalise(cfg->trusted_origins[i], http.trusted_origin[i],
+                                  sizeof http.trusted_origin[i]) != 0) {
+            snprintf(err, errcap, "--http-trusted-origin %s is not scheme://host[:port]",
+                     cfg->trusted_origins[i]);
+            return -1;
+        }
+        fprintf(stderr, "glon: http: cross-origin exception: origin %s\n", http.trusted_origin[i]);
+    }
+    for (unsigned i = 0; i < cfg->cross_origin_path_count; i++) {
+        if (cfg->cross_origin_paths[i][0] != '/') {
+            snprintf(err, errcap, "--http-cross-origin-path %s must start with /",
+                     cfg->cross_origin_paths[i]);
+            return -1;
+        }
+        fprintf(stderr, "glon: http: cross-origin exception: path %s\n", cfg->cross_origin_paths[i]);
+    }
+    snprintf(http.static_headers, sizeof http.static_headers,
+             "X-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\n"
+             "Referrer-Policy: same-origin\r\n");
+    char hsts_age[16];
+    snprintf(hsts_age, sizeof hsts_age, "%u", cfg->hsts);
+    if (cfg->hsts) {
+        size_t sl = strlen(http.static_headers);
+        snprintf(http.static_headers + sl, sizeof http.static_headers - sl,
+                 "Strict-Transport-Security: max-age=%u\r\n", cfg->hsts);
+    }
+    http.cross_origin_refused = 0;
+    http.weakened = 0;
     http.cfg = *cfg;
     http.pump = pump;
     http.pump_user = pump_user;
@@ -1152,6 +1472,10 @@ int glon_http_run(const glon_http_config *cfg, int report,
         ".woff2=font/woff2,.ttf=font/ttf,.otf=font/otf,.opus=audio/ogg,"
         ".m4a=audio/mp4,.aac=audio/aac,.wav=audio/wav,.webp=image/webp,"
         ".avif=image/avif,.vtt=text/vtt,.webmanifest=application/manifest+json",
+        /* WF-2 defaults on CivetWeb's own responses (static files, errors) */
+        "additional_header", "X-Content-Type-Options: nosniff\r\n"
+                             "X-Frame-Options: DENY\r\nReferrer-Policy: same-origin",
+        cfg->hsts ? "strict_transport_security_max_age" : NULL, hsts_age,
         NULL
     };
 
@@ -1263,11 +1587,13 @@ int glon_http_run(const glon_http_config *cfg, int report,
         fprintf(stderr,
                 "glon: http: requests=%lu completed=%lu errors=%lu "
                 "rejected=%lu write_failures=%lu gc=%ld live_cells=%ld "
-                "live_objs=%ld heap_high=%ld free_cells=%ld\n",
+                "live_objs=%ld heap_high=%ld free_cells=%ld "
+                "cross_origin_refused=%lu weakened=%lu\n",
                 http.requests, http.completed, http.errors, http.rejected,
                 http.write_failures, r0_s1_gc_count(),
                 r0_s1_gc_live_cells(), r0_s1_gc_live_objs(),
-                r0_s1_heap_high(), r0_s1_gc_free_cells());
+                r0_s1_heap_high(), r0_s1_gc_free_cells(),
+                http.cross_origin_refused, http.weakened);
     }
 
     snprintf(err, errcap, "stopped");

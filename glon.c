@@ -353,7 +353,10 @@ static void module_usage(void) {
         " [--http-cert FILE] [--http-bind ADDR] [--http-max-requests N]\n"
         "            [--http-timeout-ms N] [--http-max-request-size N]\n"
         "            [--http-max-body N] [--http-keep-alive] [--http-threads N] [--http-report]\n"
-        "            [--http-stop-event NAME] [--http-bridge] [--http-root DIR]");
+        "            [--http-stop-event NAME] [--http-bridge] [--http-root DIR]\n"
+        "            [--http-origin ORIGIN] [--http-trusted-origin ORIGIN]...\n"
+        "            [--http-cross-origin-path PREFIX]... [--http-trusted-proxy ADDR]...\n"
+        "            [--http-hsts SECONDS]");
 #endif
 #ifdef GLON_MODULE_NET
     fprintf(stderr,
@@ -441,6 +444,24 @@ static int parse_module_options(int argc, char **argv, int *first_file,
         } else if (!strcmp(a, "--http-root")) {
             if (++i >= argc) return -1;
             o->http.root = argv[i];
+        } else if (!strcmp(a, "--http-origin")) {
+            if (++i >= argc || !argv[i][0]) return -1;
+            o->http.origin = argv[i];
+        } else if (!strcmp(a, "--http-trusted-origin")) {
+            if (++i >= argc || !argv[i][0] ||
+                o->http.trusted_origin_count >= GLON_HTTP_POLICY_MAX) return -1;
+            o->http.trusted_origins[o->http.trusted_origin_count++] = argv[i];
+        } else if (!strcmp(a, "--http-cross-origin-path")) {
+            if (++i >= argc || !argv[i][0] ||
+                o->http.cross_origin_path_count >= GLON_HTTP_POLICY_MAX) return -1;
+            o->http.cross_origin_paths[o->http.cross_origin_path_count++] = argv[i];
+        } else if (!strcmp(a, "--http-trusted-proxy")) {
+            if (++i >= argc || !argv[i][0] ||
+                o->http.trusted_proxy_count >= GLON_HTTP_POLICY_MAX) return -1;
+            o->http.trusted_proxies[o->http.trusted_proxy_count++] = argv[i];
+        } else if (!strcmp(a, "--http-hsts")) {
+            unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v == 0) return -1;
+            o->http.hsts = v;
         } else if (!strcmp(a, "--http-threads")) {
             unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) ||
                            v == 0 || v > GLON_HTTP_THREADS_MAX) return -1;

@@ -110,6 +110,7 @@ run_step https-bridge make https-bridge-test
 run_step https-static make https-static-test
 run_step web-forms make web-forms-test
 run_step acct-r4 make acct-r4-test
+run_step web-foundation make web-foundation-test
 # C5: WASM validation (full suite) in a separate worktree of HEAD, so its
 # rebuilt (partly tracked) modules do not dirty this tree; the manifests then
 # record its result.

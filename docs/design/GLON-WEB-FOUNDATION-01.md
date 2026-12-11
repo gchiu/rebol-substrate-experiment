@@ -257,3 +257,65 @@ Additional requirements and how the design meets them:
 | `sql-ok` exceptions justified and reviewed | `;; sql-ok: <reason>` with a non-empty reason; the lint lists every exception with its reason; `scripts/sql-ok-allowlist.txt` records reviewed exceptions by file and hash of the line, so a new or changed exception fails CI until reviewed. |
 | Optional modules cost nothing when unused | `web-auth` modules load on demand like `sec`; the host gate, headers and peer fields are C and fixed-size (measured per profile). |
 | Independent acceptance | On completion, acceptance is run by an agent other than the implementer (DeepSeek or a fresh session) against the committed suite and the design. |
+
+## 7. WF-2 implementation evidence (host request policy)
+
+Implemented as approved in §6: `glon_http.c`, `glon_http.h`, `glon.c` (flags
+`--http-origin`, `--http-trusted-origin`, `--http-cross-origin-path`,
+`--http-trusted-proxy`, `--http-hsts`; the three list flags take up to 8
+entries each) and `modules/http.glon` (`http/dispatch` now takes `peer` and
+`client`; accessors `http/peer`, `http/client-addr`).
+
+- **Gate:** runs in `http_begin_request` before static files and before the
+  request enters Glon. Order: safe method or excepted path passes; duplicate
+  `Origin`/`Sec-Fetch-Site` refused; `Origin: null` or malformed refused; Origin
+  must normalise to the public origin or a trusted origin;
+  `Sec-Fetch-Site: same-site|cross-site` requires a trusted origin; other values
+  refused; no browser headers passes. Refusals answer 403 with the default
+  headers and are counted (`cross_origin_refused=` in `--http-report`).
+- **Headers:** host-managed Cache-Control (one `no-store`; the app's value is
+  dropped, removing the G2 duplicate), X-Content-Type-Options and
+  Strict-Transport-Security; X-Frame-Options and Referrer-Policy keep only
+  stricter app values. Set-Cookie gains `Secure` and `SameSite=Lax` when
+  missing. Replaced app values are counted (`weakened=`). CivetWeb's own
+  responses (static files, its errors) get the same headers through
+  `additional_header` (and `strict_transport_security_max_age` with
+  `--http-hsts`); the static 301 is written by Glon's host and carries them too.
+- **Peer/client:** `peer` is the transport address (`::ffff:` mapping
+  removed); `client` is the right-most `X-Forwarded-For` entry when the peer is
+  a trusted proxy and the entry is a well-formed address, otherwise the peer.
+  From untrusted peers `Forwarded`, `X-Forwarded-*`, `X-Real-IP` and `X-Glon-*`
+  are removed before the header block is built (source and native bridges).
+- **Compatibility:** the Glon Languages accounts app reads `X-Glon-Teacher`
+  set by the local Caddy; its launch commands and `tests/acct-r4` now name
+  `--http-trusted-proxy 127.0.0.1`. No other in-tree HTTP app reads forwarded
+  headers. The live classroom and Worlds deployments are unchanged; they run
+  older runtimes and must add the flag when they adopt this one.
+- **Tests:** `tests/web-foundation/host_test.py` (`make web-foundation-test`,
+  CI step `web-foundation`): 149 checks, including non-browser clients,
+  missing, forged, null, duplicate and mismatched (scheme, host, port) origins,
+  same-site refusal, both exception kinds and their boundaries, invalid
+  configuration, headers on Glon/403/static/redirect responses, weakening
+  attempts, cookie hardening, HSTS, untrusted and trusted proxies, malformed
+  and IPv6 X-Forwarded-For; repeated with `--http-bridge`, `--host-bridge
+  native` and both. Existing suites green: https-g1, g2, g3, g3a, static,
+  bridge (stall 11+11), web-forms, host-values, acct-r4, config-costs,
+  config-test, config-manifest. `config-acct-r1-test`: only the three HTTP
+  builds differ from 0c7f0efe (expected; baselines move in a separate
+  tests-only commit).
+- **Measurements** (WSL2, `MODULES=http MEM_PROFILE=server`, base 6ad61d09):
+
+  | | base | WF-2 | delta |
+  |---|---|---|---|
+  | `.text` -O0 | 286,487 | 296,655 | +10,168 B |
+  | `.text` -O2 | 270,777 | 278,135 | +7,358 B |
+  | `.data`+`.bss` | 14,445,640 | 14,448,792 | +3,152 B (policy tables) |
+  | `http.glon` loader cells | 1,620 | 1,692 | +72 (+2 globals) |
+  | server CPU per request, -O2, 16 clients, GET/POST mix with Origin, Sec-Fetch-Site and X-Forwarded-For | ~785 µs | ~880 µs | +~95 µs |
+  | p50 / p95 latency, 16 clients | 44.2 / 49.1 ms | 44.3 / 49.5 ms | within noise |
+  | throughput, 16 clients | 353 req/s | 351 req/s | within noise |
+  | peak RSS | 25.9 MiB | 26.0 MiB | +0.1 MiB |
+
+  Latency is dominated by an existing ~44 ms delayed-ACK interaction on
+  keep-alive connections in both builds, so the per-request policy cost is
+  measured as server CPU time instead.

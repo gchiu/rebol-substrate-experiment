@@ -42,12 +42,17 @@ If SQLite is in a non-system prefix, pass `SQLITE_CFLAGS` / `SQLITE_LIBS`.
 
 ## Run (isolated development)
 
+Since WF-2 (GLON-WEB-FOUNDATION-01) the runtime removes `X-Glon-*` and
+forwarded headers unless the peer is a `--http-trusted-proxy`; name the local
+Caddy (`127.0.0.1`) or teacher routes stop working.
+
 ```sh
 mkdir -p /path/to/private/io
 cd /path/to/private/io
 /path/to/glon --http-bridge --host-bridge native \
   --http-cert /path/to/server.pem \
   --http-bind 127.0.0.1 \
+  --http-trusted-proxy 127.0.0.1 \
   --http-max-body 65536 \
   --http-root /path/to/apps/glon-languages-accounts/web \
   --io-root /path/to/private/io \

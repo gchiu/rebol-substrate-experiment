@@ -7,7 +7,8 @@
  *
  * The bridge is the existing persistent-session request/reply pattern:
  *
- *   host -> Glon   [ http/dispatch <id> <method> <path> <query> <body> <headers> ]
+ *   host -> Glon   [ http/dispatch <id> <method> <path> <query> <body> <headers>
+ *                                  <peer> <client> ]
  *   Glon -> host   [ http/take-response ]
  *                  => [id status ctype headers body] | NONE
  *
@@ -17,6 +18,15 @@
  * body may be a STRING! or a nested block of STRING!/BLOCK! parts; the host
  * flattens it in order into one bounded transport buffer.  The host adds
  * Content-Type, Content-Length and Connection itself.
+ *
+ * WF-2 (GLON-WEB-FOUNDATION-01): `peer` is the transport address; `client` is
+ * the right-most X-Forwarded-For entry when the peer is a --http-trusted-proxy,
+ * otherwise the peer.  Forwarded and X-Glon-* request headers from untrusted
+ * peers are removed before Glon sees them.  State-changing requests from
+ * another origin get 403 before Glon runs.  Every response carries
+ * X-Content-Type-Options: nosniff, X-Frame-Options, Referrer-Policy and (Glon
+ * responses) Cache-Control: no-store; an application may only tighten them,
+ * and its Set-Cookie headers gain Secure and SameSite=Lax when missing.
  *
  * No new S1 primitive, HOST id, parser/evaluator change or parallel error
  * system is introduced.  The request id is an opaque integer; native pointers
@@ -84,6 +94,11 @@
 /* Request headers passed to Glon; more are dropped.  A browser's ordinary
  * headers plus cookies and X-CSRF-Token exceeded 16 (ACCT-R browser test). */
 #define GLON_HTTP_MAX_REQUEST_HEADERS 32u
+/* Entries per WF-2 policy list (--http-trusted-origin, --http-cross-origin-path,
+ * --http-trusted-proxy). */
+#define GLON_HTTP_POLICY_MAX 8u
+#define GLON_HTTP_ORIGIN_CAP 256u
+#define GLON_HTTP_ADDR_CAP   64u
 
 typedef struct {
     const char *bind;              /* listening address; default 127.0.0.1 */
@@ -101,6 +116,20 @@ typedef struct {
                                     * natively (R0S1_HOST_VALUES); 0 = source (default) */
     int bridge;                    /* ACCT-R R2: --http-bridge (see above) */
     const char *root;              /* ACCT-R R3: --http-root DIR; NULL = no static files */
+    /* WF-2 request policy (GLON-WEB-FOUNDATION-01).  State-changing requests
+     * (any method but GET/HEAD/OPTIONS) from another origin are refused with
+     * 403 before Glon runs; there is no global opt-out. */
+    const char *origin;            /* --http-origin https://host[:port]; NULL =
+                                    * https:// + the request Host header */
+    const char *trusted_origins[GLON_HTTP_POLICY_MAX];   /* --http-trusted-origin */
+    unsigned trusted_origin_count;
+    const char *cross_origin_paths[GLON_HTTP_POLICY_MAX]; /* --http-cross-origin-path */
+    unsigned cross_origin_path_count;
+    /* Forwarded headers (Forwarded, X-Forwarded-*, X-Real-IP, X-Glon-*) reach
+     * Glon only from these peers; from any other peer they are removed. */
+    const char *trusted_proxies[GLON_HTTP_POLICY_MAX];   /* --http-trusted-proxy */
+    unsigned trusted_proxy_count;
+    unsigned hsts;                 /* --http-hsts SECONDS; 0 = no HSTS header */
     /* --http-bridge: drains sec/SQLite work before the response is taken;
      * returns 1 if it ran a callback, 0 if none was queued, -1 on failure.
      * The pump passed to glon_http_run then drains file work only. */

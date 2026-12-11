@@ -1400,6 +1400,14 @@ web-forms-test:
 	python3 tests/web/forms_test.py --glon ./glon
 .PHONY: web-forms-test
 
+# GLON-WEB-FOUNDATION-01: independent security regression tests for the web
+# foundation (WF-2: cross-origin gate, default headers, peer/client, proxies).
+web-foundation-test:
+	$(MAKE) --no-print-directory glon MODULES=http MEM_PROFILE=server
+	tests/https-g1/make-cert.sh
+	python3 tests/web-foundation/host_test.py --glon ./glon
+.PHONY: web-foundation-test
+
 acct-r4-test:
 	$(MAKE) --no-print-directory glon MODULES=http,sec,sqlite,loop MEM_PROFILE=server
 	tests/https-g1/make-cert.sh

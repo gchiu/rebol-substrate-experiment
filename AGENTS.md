@@ -219,6 +219,17 @@ field: `modules/web.glon` form decoding uses the logarithmic `do`-driver
 under DIR without entering Glon (symlinks confined to DIR, no dot files, no
 listing; anything else, including `/api/...`, reaches the handler).
 `make config-acct-r1-test`, `make https-bridge-test`, `make https-static-test`.
+Since WF-2 (GLON-WEB-FOUNDATION-01) the host refuses state-changing requests
+(any method but GET/HEAD/OPTIONS) from another origin with 403 before Glon runs;
+the origin is `--http-origin` or `https://` + Host, and exceptions are only
+`--http-trusted-origin` and `--http-cross-origin-path` (no global opt-out).
+Requests without Origin/Sec-Fetch-Site pass the gate; it never replaces
+authentication or CSRF tokens. Responses always carry nosniff, X-Frame-Options,
+Referrer-Policy and (from Glon) one `Cache-Control: no-store`; an app may only
+tighten them, and app Set-Cookie headers gain Secure and SameSite=Lax.
+Forwarded and `X-Glon-*` headers reach Glon only from a `--http-trusted-proxy`;
+`http/peer` and `http/client-addr` give the transport and resolved addresses.
+`make web-foundation-test`.
 The Glon Languages pilot service (individual student accounts, lesson
 completion, one teacher's review) is `apps/glon-languages-accounts/`, with its
 browser integration in `integrations/glon-languages/`; it runs with
