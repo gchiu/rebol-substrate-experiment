@@ -32,7 +32,7 @@
 #  12 the default build is unchanged (profile and outputs)
 # It builds glon about ten times: run it on the GPK-2 Linux runner.
 # HC2_BASE names the commit before HC2 (default 3b1f29b9).  HC2_HTTP_BASE
-# (default 0c7f0efe; before GL-RUNTIME-REQUEST-ISOLATION 73d43bae, before
+# (default f722ff4b; before WF-2 0c7f0efe, before GL-RUNTIME-REQUEST-ISOLATION 73d43bae, before
 # ACCT-R R3 df73bbf3, before R2 0035e86f) is the base for builds with the http feature: the GL-OPS-1
 # change (concurrent transport workers, owner decision 2026-12-05) altered
 # them on purpose.  Reviewed 2026-12-05 at -O2: only glon_http.c's functions,
@@ -47,7 +47,10 @@
 # and main only (.text +1,168..1,200 bytes), the rest byte-identical to
 # ee066c53.  GL-RUNTIME-REQUEST-ISOLATION (0c7f0efe): only http_serve in
 # glon_http.c changed (.text +240 bytes at -O2 in http,loop general); the
-# builds without http are byte-identical.  HC2_SKIP_BUILDS=1
+# builds without http are byte-identical.  GLON-WEB-FOUNDATION-01 WF-2
+# (f722ff4b, owner approval 2026-12-11): only glon_http.c's functions, its
+# state and main changed (.text +7,358 bytes at -O2 in MODULES=http server);
+# no CivetWeb function changed.  HC2_SKIP_BUILDS=1
 # (development only) runs sections 3-9 and 11 against the glon already built
 # (file + loop + net, with glon-lib/json.glon staged).
 set -u
@@ -61,7 +64,7 @@ OUT=${GPK2_NET_OUT:-}
 [ -n "$OUT" ] && mkdir -p "$OUT"
 note() { echo "  $1"; [ -n "$OUT" ] && echo "$1" >> "$OUT/measurements.txt"; return 0; }
 BASE=${HC2_BASE:-3b1f29b9}
-HTTP_BASE=${HC2_HTTP_BASE:-0c7f0efe}
+HTTP_BASE=${HC2_HTTP_BASE:-f722ff4b}
 O2="-std=c17 -fwrapv -O2"
 
 # ---- test servers ------------------------------------------------------------
