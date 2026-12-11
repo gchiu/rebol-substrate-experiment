@@ -1,0 +1,135 @@
+{
+  "build": "20261211-srs9-pilot-08",
+  "base": "20261211-srs9-pilot-07",
+  "candidate_url": "https://160.30.240.168:9468/student/",
+  "manifest": {
+    "path": "/student/manifest.webmanifest",
+    "id": "/student/",
+    "name": "Glon Cantonese",
+    "short_name": "Glon Cantonese",
+    "start_url": "/student/",
+    "scope": "/student/",
+    "display": "standalone",
+    "display_override": [
+      "standalone",
+      "minimal-ui"
+    ],
+    "theme_color": "#182235",
+    "background_color": "#182235",
+    "icons": [
+      {
+        "sizes": "192x192",
+        "purpose": "any"
+      },
+      {
+        "sizes": "512x512",
+        "purpose": "any"
+      },
+      {
+        "sizes": "192x192",
+        "purpose": "maskable"
+      },
+      {
+        "sizes": "512x512",
+        "purpose": "maskable"
+      }
+    ]
+  },
+  "apple_metadata": {
+    "apple-mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-status-bar-style": "default",
+    "apple-mobile-web-app-title": "Glon Cantonese",
+    "apple-touch-icon": "/student/icons/apple-touch-icon.png (180x180, opaque)"
+  },
+  "chromium": {
+    "manifest_parsed": true,
+    "manifest_errors": [],
+    "display": "kStandalone",
+    "start_url": "https://127.0.0.1:9468/student/",
+    "scope": "https://127.0.0.1:9468/student/",
+    "installability_errors": [],
+    "beforeinstallprompt": "not observed in headless; requires an installed/device browser"
+  },
+  "service_worker": {
+    "scope": "/",
+    "controller": true,
+    "api_cached": false,
+    "current_cache": "glon-static-20261211-srs9-pilot-08",
+    "old_caches_purged": [
+      "pilot-04",
+      "pilot-06",
+      "pilot-07"
+    ],
+    "update_rehearsal": "8/8"
+  },
+  "flows": {
+    "login": true,
+    "lesson_completed": true,
+    "review_graded": true,
+    "sync": "Synced. after lesson and after review",
+    "fresh_restore": true,
+    "offline_reload": true,
+    "account_isolation": "A -> B -> A: B empty, A restored, no A rows in B",
+    "stale_binding_repair": true
+  },
+  "suites": {
+    "tests/pwa.js candidate edge": {
+      "checks": 58,
+      "passed": 58
+    },
+    "tests/pwa.js Glon host": {
+      "checks": 58,
+      "passed": 58
+    },
+    "tests/pwa.js final clean DB": {
+      "checks": 58,
+      "passed": 58
+    },
+    "service-worker update rehearsal": {
+      "checks": 8,
+      "passed": 8
+    },
+    "tests/tutorial.js": {
+      "checks": 20,
+      "passed": 20
+    },
+    "persistence": {
+      "checks": 17,
+      "passed": 17
+    },
+    "account isolation": {
+      "checks": 7,
+      "passed": 7
+    },
+    "stale binding repair": {
+      "checks": 5,
+      "passed": 5
+    }
+  },
+  "not_executed": [
+    {
+      "item": "iOS Safari Add to Home Screen and standalone launch",
+      "reason": "no iOS device or Safari/WebKit runtime on this host; WebKit system libraries cannot be installed without root"
+    },
+    {
+      "item": "installed standalone window on Chromium",
+      "reason": "no display/Xvfb and no app-window support in the headless shell; CDP display-mode override unsupported"
+    }
+  ],
+  "defects_found_and_fixed": [
+    {
+      "id": "PWA-A1",
+      "summary": "a newly signed-in account inherited the browser's previous local profile and uploaded its progress to the new cloud account",
+      "fixed_in": "web/student/cloud.js",
+      "evidence": [
+        "isolation.txt",
+        "stale-binding.txt"
+      ]
+    }
+  ],
+  "residual_limits": [
+    "local device profiles remain visible in the profile selector by design",
+    "candidate uses a self-signed staging certificate and an outer basic-auth prompt",
+    "exact Claude 38-check pilot-07 suite still required for independent acceptance"
+  ]
+}

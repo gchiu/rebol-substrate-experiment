@@ -1,0 +1,4 @@
+A {"cloud":"Cloud: P08 A","currentId":"learner-3yz23md","completed":true,"items":5,"bindings":[["glon-cloud-profile-v1:257","learner-3yz23md"]]}
+B {"cloud":"Cloud: P08 B","currentId":"learner-bozkusb","completed":false,"items":0,"bindings":[["glon-cloud-profile-v1:258","learner-bozkusb"],["glon-cloud-profile-v1:257","learner-3yz23md"]]}
+A again {"cloud":"Cloud: P08 A","currentId":"learner-3yz23md","completed":true,"items":5,"bindings":[["glon-cloud-profile-v1:258","learner-bozkusb"],["glon-cloud-profile-v1:257","learner-3yz23md"]]}
+checks {"aHadProgress":true,"poisonedBindingRebound":true,"bStartsClean":true,"aStillOnItsOwnProfile":true,"noErrors":true} errors []

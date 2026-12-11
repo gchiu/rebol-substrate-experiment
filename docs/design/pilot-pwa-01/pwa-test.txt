@@ -1,0 +1,60 @@
+PASS document links a web app manifest "https://127.0.0.1:9468/student/manifest.webmanifest?v=20261211-srs9-pilot-08"
+PASS manifest is served from the student scope "/student/manifest.webmanifest"
+PASS document declares a theme colour "#182235"
+PASS manifest fetch succeeds 200
+PASS manifest has a JSON content type "application/manifest+json"
+PASS manifest parses as JSON 14
+PASS manifest has a stable application id "/student/"
+PASS manifest name is Glon Cantonese "Glon Cantonese"
+PASS manifest has a short name "Glon Cantonese"
+PASS manifest start URL is student-only "/student/"
+PASS manifest scope is the student application "/student/"
+PASS manifest display is standalone "standalone"
+PASS manifest theme colour matches the document ["#182235","#182235"]
+PASS manifest declares a background colour "#182235"
+PASS manifest does not prefer a related native app
+PASS tutorial icon is versioned 4
+PASS manifest has 192x192 any icon "/student/icons/icon-192.png?v=20261211-srs9-pilot-08"
+PASS 192x192 any icon is a 192x192 PNG {"status":200,"type":"image/png","size":[192,192]}
+PASS 192x192 any icon is opaque to its edges {"opaqueRing":true,"uniformRing":true}
+PASS 192x192 any icon contains the 粵 mark true
+PASS manifest has 512x512 any icon "/student/icons/icon-512.png?v=20261211-srs9-pilot-08"
+PASS 512x512 any icon is a 512x512 PNG {"status":200,"type":"image/png","size":[512,512]}
+PASS 512x512 any icon is opaque to its edges {"opaqueRing":true,"uniformRing":true}
+PASS 512x512 any icon contains the 粵 mark true
+PASS manifest has 192x192 maskable icon "/student/icons/icon-192-maskable.png?v=20261211-srs9-pilot-08"
+PASS 192x192 maskable icon is a 192x192 PNG {"status":200,"type":"image/png","size":[192,192]}
+PASS 192x192 maskable icon is opaque to its edges {"opaqueRing":true,"uniformRing":true}
+PASS 192x192 maskable icon contains the 粵 mark true
+PASS manifest has 512x512 maskable icon "/student/icons/icon-512-maskable.png?v=20261211-srs9-pilot-08"
+PASS 512x512 maskable icon is a 512x512 PNG {"status":200,"type":"image/png","size":[512,512]}
+PASS 512x512 maskable icon is opaque to its edges {"opaqueRing":true,"uniformRing":true}
+PASS 512x512 maskable icon contains the 粵 mark true
+PASS iOS standalone capability is declared "yes"
+PASS iOS status-bar style is declared "default"
+PASS iOS home-screen title is declared "Glon Cantonese"
+PASS Apple touch icon is linked "https://127.0.0.1:9468/student/icons/apple-touch-icon.png?v=20261211-srs9-pilot-08"
+PASS Apple touch icon is an opaque 180x180 PNG {"status":200,"type":"image/png","size":[180,180],"opaqueRing":true}
+PASS favicon is linked ["https://127.0.0.1:9468/student/icons/favicon-32.png?v=20261211-srs9-pilot-08","https://127.0.0.1:9468/student/icons/favicon-16.png?v=20261211-srs9-pilot-08","https://127.0.0.1:9468/student/icons/favicon.ico?v=20261211-srs9-pilot-08"]
+PASS favicon loads (/student/icons/favicon-32.png) {"status":200,"type":"image/png"}
+PASS favicon loads (/student/icons/favicon-16.png) {"status":200,"type":"image/png"}
+PASS favicon loads (/student/icons/favicon.ico) {"status":200,"type":"image/vnd.microsoft.icon"}
+PASS browser fetches and parses the manifest {"url":"https://127.0.0.1:9468/student/manifest.webmanifest?v=20261211-srs9-pilot-08","errors":[]}
+PASS browser resolves standalone display "kStandalone"
+PASS browser resolves the student start URL "https://127.0.0.1:9468/student/"
+PASS browser reports no installability errors []
+PASS service worker controls the student scope ["https://127.0.0.1:9468/"]
+PASS service worker is active true
+PASS version.js names the build "20261211-srs9-pilot-08"
+PASS only the current build cache exists ["glon-static-20261211-srs9-pilot-08"]
+PASS no API response is cached []
+PASS static assets are cached for offline use 26
+PASS manifest and icons are cached ["/student/manifest.webmanifest","/student/icons/icon-192.png","/student/icons/icon-512.png","/student/icons/icon-192-maskable.png","/student/icons/icon-512-maskable.png","/student/icons/apple-touch-icon.png","/student/icons/favicon-32.png","/student/icons/favicon-16.png","/student/icons/favicon.ico
+PASS student application reloads offline {"offlineOk":true,"offlineTitle":"Glon Languages — Learn"}
+PASS tutorial has an install section {"status":200,"installSection":true,"heading":true,"android":true,"ios":true,"desktop":true,"icon":true,"anchor":true,"toc":true}
+PASS tutorial covers Android, iOS and desktop installation {"status":200,"installSection":true,"heading":true,"android":true,"ios":true,"desktop":true,"icon":true,"anchor":true,"toc":true}
+PASS tutorial links the install section from its contents {"toc":true,"anchor":true}
+PASS no page errors []
+PASS no failed static asset requests []
+
+58/58 passed

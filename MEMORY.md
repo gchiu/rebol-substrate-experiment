@@ -857,6 +857,12 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   no-store JSON, parameterised teacher management and same-origin CSRF,
   candidate bundle and 38-check equivalent evidence; live pilot-06 contained,
   pilot-07 not promoted.
+- `docs/design/GL-LANGUAGES-PWA-01.md` — 2026-12-11, pilot-08 PWA candidate:
+  student-only manifest, 粵 icon set (192/512 any+maskable, Apple, favicon),
+  standalone and iOS metadata, tutorial install section (20/20), offline/update
+  rehearsal, installability checks with zero errors; found and fixed PWA-A1
+  account-profile inheritance; 58/58 PWA checks via both Caddy and the Glon
+  host; not deployed, iOS/standalone device checks open.
 - `DESIGN.md` — normative design principles (the Substrate Principle; the
   persistent interpreter/application model).
 - `R0-S1-PHASE1.md`, `R0-S1-RESULTS.md`, `R0-ARCHITECTURE.md` — R0-on-S1.

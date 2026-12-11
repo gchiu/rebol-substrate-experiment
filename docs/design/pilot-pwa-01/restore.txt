@@ -1,0 +1,13 @@
+cloud Cloud: P08 A
+state {
+  lesson: {
+    started: true,
+    completed: true,
+    lastSlide: 21,
+    best: '2026-12-11T10:48:54.669Z',
+    reviewEnrolled: true
+  },
+  items: 5,
+  history: 1
+}
+cache { 'glon-static-20261211-srs9-pilot-08': [] }

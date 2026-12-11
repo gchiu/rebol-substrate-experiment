@@ -1,0 +1,77 @@
+{
+  "build": "20261211-srs9-pilot-08",
+  "base": "20261211-srs9-pilot-07",
+  "not_deployed": true,
+  "live": "20261211-srs9-pilot-06 contained",
+  "note": "PWA candidate over pilot-07's B1/B2/B3 fixes. Regression-tested here; the literal Claude 38-check suite at 75a881b4 still requires independent execution.",
+  "suites": [
+    {
+      "name": "tests/pwa.js (candidate edge 9468)",
+      "checks": 58,
+      "passed": 58
+    },
+    {
+      "name": "tests/pwa.js (Glon host 9459)",
+      "checks": 58,
+      "passed": 58
+    },
+    {
+      "name": "tests/pwa.js (final clean DB)",
+      "checks": 58,
+      "passed": 58
+    },
+    {
+      "name": "service-worker update rehearsal",
+      "checks": 8,
+      "passed": 8
+    },
+    {
+      "name": "tests/tutorial.js",
+      "checks": 20,
+      "passed": 20
+    },
+    {
+      "name": "persistence (lesson + review sync)",
+      "checks": 17,
+      "passed": 17
+    },
+    {
+      "name": "fresh-browser restore",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "name": "SW scope, API exclusion, old-cache migration",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "name": "offline reload",
+      "checks": 1,
+      "passed": 1
+    },
+    {
+      "name": "account isolation A -> B -> A",
+      "checks": 7,
+      "passed": 7
+    },
+    {
+      "name": "poisoned shared-profile repair",
+      "checks": 5,
+      "passed": 5
+    }
+  ],
+  "manifest": {
+    "display": "kStandalone",
+    "installability_errors": [],
+    "icons": 4,
+    "apple_touch_icon": true
+  },
+  "not_executed": [
+    "iOS Safari device behaviour",
+    "installed standalone window"
+  ],
+  "defect_fixed": [
+    "PWA-A1 account profile inheritance"
+  ]
+}

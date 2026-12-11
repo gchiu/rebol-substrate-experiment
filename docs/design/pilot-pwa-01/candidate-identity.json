@@ -1,0 +1,44 @@
+{
+  "build": "20261211-srs9-pilot-08",
+  "base": "20261211-srs9-pilot-07",
+  "candidate_url": "https://160.30.240.168:9468/student/",
+  "candidate_auth": "outer basic auth canto (staging); self-signed certificate",
+  "bundle": "docs/design/pilot-pwa-01/pilot-08-pwa-candidate.tar.gz",
+  "bundle_sha256": "ff99373f68a2472a321622562e5571ba2a288ad5b4966f66ded55f0d39492a30",
+  "hashes": {
+    "version.js": "1c45e1781158875bf2513d84621f25d202f2a9522ef9b64d62b3492eb8dfb789",
+    "sw.js": "1bdb36e0b4507a78ae10cb8a2c15e658a72f923de838c2f4ca3741543f6c8ae2",
+    "host.js": "7d6333fc96ccd018a8c3765bb1f6e5855dd1f1c61f00d5625d1485709f39ba53",
+    "style.css": "f792b042e5de74d92b2f374444a209ef19ee284245bbf02c0ccd6cb92ccfed65",
+    "student/app.js": "95b593a363f6972dbe7a38fb6880f378c68777cdd8a8959165cfe93b68859a01",
+    "student/cloud.js": "48ad914f1b6dc07c86ba345a5d45cf7afae22360da9e49f461e9f9b50368b22e",
+    "student/tutorial.html": "329200508a8fa6e71aa8f7d6d1e9c0719a960c1d90edf0f42395daeb3a13cdb3",
+    "student/manifest.webmanifest": "4e240833b2c5eab440c0f3cd2c953d7454fe3cb7a00e53c00de52748a6259a97",
+    "classroom/progress.html": "5026d3b683b98b8d614a6dfeb1b7cf3d121882a10b02cf4ac42e048e50192dc7",
+    "icon-192.png": "9ad1bf27c1fa8a4e7de9e73e26f36f7441acfab651d45647c24e3be7d043b656",
+    "icon-512.png": "a5ec9cde687314983e891ff9cd66771377f5184ca99f32e71da38dae8f6b5b8b",
+    "icon-192-maskable.png": "939b13710fb09ee3c23de4ad28894ae97cfafd3ca7bd21f1cf737f2951913c4f",
+    "icon-512-maskable.png": "8cd7a9c4a427ff8278276556b949b073ffa162c35ba82a22bb999f69b007479e",
+    "apple-touch-icon.png": "28e5ad414f9032c55fb8b00659ba79eccb39bb22772b9f077f6738ad9bc1200f",
+    "favicon.ico": "60d32bfdef10feaf4705429014f6ecc45abdd142a6a0781908e53c5871ca59cb",
+    "app-pilot-08-live.glon": "3718679d853ae0c0943503c9fe5848f1af2b940cae1b00c7aece8c9f83f600f0"
+  },
+  "database": "isolated candidate copy: 5 active / 224 archived / 2 quarantined; temporary test accounts removed; not deployed",
+  "fixes": [
+    "PWA manifest/icons/iOS metadata/tutorial install guidance",
+    "PWA-A1 account profile inheritance and stale-binding repair",
+    "pilot-07 B1/B2/B3"
+  ],
+  "services": {
+    "backend": "glon-pilot-08-backend transient user unit on 9459",
+    "caddy": "candidate caddy process on 9468"
+  },
+  "not_executed": [
+    "iOS Safari device verification",
+    "installed standalone window"
+  ],
+  "tutorial": {
+    "asset_version": "tut-20261211d",
+    "tests": "20/20"
+  }
+}

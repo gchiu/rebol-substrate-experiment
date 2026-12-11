@@ -1,0 +1,5 @@
+A first {"cloud":"Cloud: P08 A","completed":true,"items":5,"history":1,"username":null}
+B {"cloud":"Cloud: P08 B","completed":false,"items":0,"history":0,"username":null}
+A again {"cloud":"Cloud: P08 A","completed":true,"items":5,"history":1,"username":null}
+api cached [] caches glon-static-20261211-srs9-pilot-08
+checks {"aCompleted":true,"bIsolated":true,"bOwnAccount":true,"bNoProgressInUi":true,"aRestored":true,"noApiCache":true,"noErrors":true} errors []

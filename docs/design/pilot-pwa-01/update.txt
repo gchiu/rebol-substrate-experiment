@@ -1,0 +1,10 @@
+PASS v1 worker controls the page {"controller":true,"caches":["glon-static-20261211-srs9-pilot-08"]}
+PASS v1 cache is present ["glon-static-20261211-srs9-pilot-08"]
+PASS v1 cache holds the student shell 16
+PASS updated worker takes control "controllerchange"
+PASS old build cache is removed on activation []
+PASS new build cache is created for the updated app ["glon-static-20261211-srs9-pilot-08-update-test"]
+PASS updated application boots offline true
+PASS no page errors during the update []
+
+8/8 passed
