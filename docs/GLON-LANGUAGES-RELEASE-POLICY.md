@@ -644,7 +644,7 @@ This snapshot is context, not a substitute for the release record.
 | Student classroom pilot | Build `20261210-srs9-pilot-04` on 9456; five accounts active; `pilot05` quarantined; candidate `20261211-srs9-pilot-06` prepared but not deployed |
 | Pilot runtime | `df12b5f` rebuilt `-O2`, `196288e4…`, server profile |
 | Pilot services | `glon-accounts-staging.service`, `glon-accounts-caddy.service` enabled/active, `NRestarts=0` |
-| Pilot TLS | Staging local CA on 9456; `learn.tungjung.nz` public 443 pending DNS and root edge |
+| Pilot TLS | DNS `learn.tungjung.nz` → 160.30.240.168 correct; root edge block prepared with staging-CA upstream verification; public 443 install/reload pending operator sudo |
 | Independent acceptance | SRS9 conditional PASS (`b7acf1db`); conditions 2–5 evidenced; final post-condition verification should be recorded |
 | Public production | Old `canto.tungjung.nz` presentation3 deployment; current 70-lesson release **not** accepted for public production |
 | Tutorial | Preview tutorial `tut-20261211` installed; final capture against candidate `20261211-srs9-pilot-06` pending before classroom deployment |

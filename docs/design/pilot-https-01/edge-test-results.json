@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11",
+  "dns": "learn.tungjung.nz A 160.30.240.168",
+  "upstream_tls_verification": {
+    "trusted_staging_ca": 200,
+    "without_staging_ca": 502,
+    "note": "temporary edge on 9468 with the same reverse_proxy transport"
+  },
+  "edge_access": {
+    "student_no_auth": 200,
+    "teacher_no_auth": 401,
+    "teacher_auth": 200,
+    "teacher_api_student": 401
+  },
+  "public_443": "pending root Caddy install/reload via sudo"
+}

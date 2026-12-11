@@ -1,0 +1,14 @@
+# GLON-LEARN-PILOT-EDGE
+# Learn-host public pilot edge. Appended by install-learn-edge.sh; do not
+# duplicate this block. The staging Caddy on 9456 presents a certificate for
+# learn.tungjung.nz signed by the Caddy local CA; this edge verifies it against
+# the installed staging root CA (no tls_insecure_skip_verify).
+learn.tungjung.nz {
+    encode gzip
+    reverse_proxy https://127.0.0.1:9456 {
+        transport http {
+            tls_trusted_ca_certs /etc/caddy/glon-staging-root-ca.crt
+            tls_server_name learn.tungjung.nz
+        }
+    }
+}

@@ -445,6 +445,19 @@ centred 448 px panel. 1,002 cards across 70 lessons have roles. Validated at
 accepted 9456 pilot, accounts, scheduler and runtime are unchanged. See
 `docs/design/GL-LANGUAGES-PLAYER-UX-REFINEMENT-01.md`.
 
+**Pilot HTTPS edge prepared (2026-12-11).** `learn.tungjung.nz` now resolves
+to `160.30.240.168`. The root edge Caddy (`/etc/caddy/Caddyfile`, root-only,
+no admin endpoint) needs the prepared `learn.tungjung.nz` site block; the old
+snippet used `tls_insecure_skip_verify`, which was replaced with
+`tls_trusted_ca_certs /etc/caddy/glon-staging-root-ca.crt` plus
+`tls_server_name learn.tungjung.nz`. A temporary edge proved trusted upstream
+200 and untrusted 502, student 200, teacher 401 without auth and 200 with
+teacher auth. Exact sudo install/validate/`SIGUSR1` commands and a public-trust
+verifier are in `docs/design/GL-LANGUAGES-PILOT-HTTPS-01.md`; public 443 remains
+pending the operator sudo because this account has no passwordless sudo. The
+edge targets live classroom pilot-04 on 9456; candidate pilot-06 on 9467 is not
+promoted.
+
 **Pilot UX release 02 candidate (2026-12-11).** Claude independently approved
 player-ux-02 for classroom promotion with conditions: new build id,
 presentation-only diff, tutorial recaptured against the promoted build and
@@ -775,6 +788,10 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   `20261211-srs9-pilot-06`: presentation-only classroom candidate, isolated
   candidate endpoint/bundle for Claude, new 20-check tutorial test, regression
   evidence, and the pending final tutorial/G13 deployment plan.
+- `docs/design/GL-LANGUAGES-PILOT-HTTPS-01.md` — 2026-12-11, `learn.tungjung.nz`
+  DNS verified; root-edge site block with staging-CA upstream verification,
+  exact sudo install/validate/USR1-reload commands, rollback and public-trust
+  verifier; public 443 pending operator sudo.
 - `DESIGN.md` — normative design principles (the Substrate Principle; the
   persistent interpreter/application model).
 - `R0-S1-PHASE1.md`, `R0-S1-RESULTS.md`, `R0-ARCHITECTURE.md` — R0-on-S1.
