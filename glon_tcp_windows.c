@@ -310,6 +310,7 @@ static void job_unref(resolver_job *j) {
     pthread_mutex_unlock(&j->lock);
     if (n > 0) return;
     if (j->ai) freeaddrinfo(j->ai);
+    res_pipe_close(j->write_fd);
     pthread_mutex_destroy(&j->lock);
     free(j);
 }
@@ -441,7 +442,8 @@ static void abandon_resolver(tcp_conn *c) {
         pthread_mutex_unlock(&j->lock);
     }
     res_pipe_close(c->res_pipe[0]);
-    res_pipe_close(c->res_pipe[1]);
+    /* The write end belongs to the job; a worker may still be about to send.
+     * job_unref closes it when the last owner drops the job. */
     c->res_pipe[0] = c->res_pipe[1] = TCP_INVALID;
     c->resolving = 0;
     c->resolver = NULL;
@@ -595,6 +597,9 @@ static int open_conn(glon_tcp_service *svc, const glon_tcp_request *q,
 
     resolver_job *j = calloc(1, sizeof *j);
     if (!j) {
+        res_pipe_close(c->res_pipe[0]);
+        res_pipe_close(c->res_pipe[1]);
+        c->res_pipe[0] = c->res_pipe[1] = TCP_INVALID;
         close_conn(c);
         set_error(out, GLON_TCP_IO, "out of memory");
         return 1;
@@ -815,7 +820,7 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
         tcp_conn *c = &svc->conns[i];
         if (!c->used || !c->busy_op) continue;
         short ev = 0;
-        tcp_sock pfd;
+        tcp_sock pfd = c->fd;
         if (c->resolving) { ev = TCP_POLLIN; pfd = c->res_pipe[0]; }
         else if (c->busy_op == GLON_TCP_OP_OPEN || c->busy_op == GLON_TCP_OP_WRITE) ev = TCP_POLLOUT;
         else if (c->busy_op == GLON_TCP_OP_READ) ev = TCP_POLLIN;
@@ -835,7 +840,7 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
 
     int pr = WSAPoll(pfds, n, wait);
     if (pr < 0) {
-        if (errno == EINTR) return 0;
+        if (tcp_lasterr() == WSAEINTR) return 0;
         snprintf(err, errcap, "poll: %s", win_error(tcp_lasterr()));
         return -1;
     }
@@ -886,7 +891,6 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 pthread_mutex_unlock(&j->lock);
             }
             res_pipe_close(c->res_pipe[0]);
-            res_pipe_close(c->res_pipe[1]);
             c->res_pipe[0] = c->res_pipe[1] = TCP_INVALID;
             c->resolving = 0;
             c->resolver = NULL;

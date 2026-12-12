@@ -231,6 +231,7 @@ static void job_unref(resolver_job *j) {
     pthread_mutex_unlock(&j->lock);
     if (n > 0) return;
     if (j->ai) freeaddrinfo(j->ai);
+    if (j->write_fd >= 0) close(j->write_fd);
     pthread_mutex_destroy(&j->lock);
     free(j);
 }
@@ -376,7 +377,8 @@ static void abandon_resolver(tcp_conn *c) {
         pthread_mutex_unlock(&j->lock);
     }
     if (c->res_pipe[0] >= 0) close(c->res_pipe[0]);
-    if (c->res_pipe[1] >= 0) close(c->res_pipe[1]);
+    /* The write end belongs to the job: a worker may still be about to
+     * write.  job_unref closes it when the last owner drops the job. */
     c->res_pipe[0] = c->res_pipe[1] = -1;
     c->resolving = 0;
     c->resolver = NULL;
@@ -537,6 +539,9 @@ static int open_conn(glon_tcp_service *svc, const glon_tcp_request *q,
 
     resolver_job *j = calloc(1, sizeof *j);
     if (!j) {
+        if (c->res_pipe[0] >= 0) close(c->res_pipe[0]);
+        if (c->res_pipe[1] >= 0) close(c->res_pipe[1]);
+        c->res_pipe[0] = c->res_pipe[1] = -1;
         close_conn(c);
         set_error(out, GLON_TCP_IO, "out of memory");
         return 1;
@@ -820,7 +825,6 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 pthread_mutex_unlock(&j->lock);
             }
             if (c->res_pipe[0] >= 0) close(c->res_pipe[0]);
-            if (c->res_pipe[1] >= 0) close(c->res_pipe[1]);
             c->res_pipe[0] = c->res_pipe[1] = -1;
             c->resolving = 0;
             c->resolver = NULL;

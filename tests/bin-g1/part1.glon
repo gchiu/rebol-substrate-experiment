@@ -56,4 +56,8 @@ bin/t-check "i64-from-min-hi" = bin/t-hi bin/t-v 2147483648
 bin/t-check "i64-from-min-lo" = bin/t-lo bin/t-v 0
 bin/t-v: bin/i64-from-text "-0"
 bin/t-check "i64-from--0" = bin/t-hi bin/t-v 0
+bin/t-v: bin/i64-from-text "9223372036854775807"
+bin/t-check "i64-max-hi" = bin/t-hi bin/t-v 2147483647
+bin/t-check "i64-overflow" sin? judge [ bin/i64-from-text "9223372036854775808" ]
+bin/t-check "i64-underflow" sin? judge [ bin/i64-from-text "-9223372036854775809" ]
 ]

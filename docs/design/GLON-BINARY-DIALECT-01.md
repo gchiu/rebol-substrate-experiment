@@ -1,7 +1,7 @@
 # GLON-BINARY-DIALECT-01 — reusable binary codec
 
 Status: implemented in ordinary Glon as `modules/bin.glon`; tested by
-`make bin-test` (**63 checks**). No C code, no Firebird protocol, no frozen S1
+`make bin-test` (**66 checks**). No C code, no Firebird protocol, no frozen S1
 change. Part of the TCP-03 acceptance line.
 
 ## 1. REBOL precedent
@@ -66,13 +66,16 @@ accepts a signed native integer and writes two's complement.
 ### Lossless 64-bit values
 
 A 64-bit value is always **two unsigned 32-bit halves** `[hi lo]`, never one
-native integer. This is exact on native (±2^59) and WASM (±2^27) builds.
+native integer. This is exact on native builds. Each half is a `u32`, so
+the WASM profile's ±2^27 integer range cannot represent the constants; the
+codec is native-only (the constrained 64K profile is likewise not a target).
 
 ```
 bin/u64-text hi lo          exact decimal text, 0 .. 18446744073709551615
 bin/i64-text hi lo          signed decimal text, -9223372036854775808 ..
 bin/u64-from-text s         -> [hi lo], raises 'range on overflow
-bin/i64-from-text s         -> [hi lo], two's complement, accepts "-"
+bin/i64-from-text s         -> [hi lo], two's complement, accepts "-";
+                            raises 'range outside i64
 ```
 
 The arithmetic uses at most `9 * 2^32 + 2^32` per step, safely below the native
@@ -154,7 +157,7 @@ Exceeding a chunk or byte limit raises `SIN! 'bin 'limit`.
 ## 4. Tests
 
 `make bin-test` builds `MODULES=loop MEM_PROFILE=general` and runs three
-bounded vector files (`part1..3`) under `glon-lib/bin.glon`. 63 checks cover:
+bounded vector files (`part1..3`) under `glon-lib/bin.glon`. 66 checks cover:
 
 - BE/LE u16/u32/u64 and signed i8/i16/i32;
 - decode round trips including high halves and negatives;

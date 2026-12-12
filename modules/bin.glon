@@ -11,7 +11,8 @@
 ;;
 ;; Integers: u8/u16/u32 fit the native integer.  A 64-bit value is passed and
 ;; returned as two unsigned 32-bit halves [hi lo]; this is lossless on both
-;; native (+/-2^59) and WASM (+/-2^27) builds.  i64 uses two'v complement.
+;; native builds; the WASM profile cannot represent the u32 constants, so this
+;; codec is native-only.  i64 uses two's complement.
 ;; Decimal text helpers convert a 64-bit value to/from its exact decimal form.
 ;;
 ;; The builder holds at most 32 chunks and 65536 bytes.  The parser is a
@@ -406,16 +407,29 @@ bin/negative-text?: func [v] [
 bin/zero-halves?: func [m] [
     either = block-at m 0 0 [ = block-at m 1 0 ] [ 0 ]
 ]
+bin/i64-pos-ok?: func [m] [
+    either > block-at m 0 2147483647 [ 0 ] [ 1 ]
+]
+bin/i64-neg-ok?: func [m] [
+    either > block-at m 0 2147483648 [ 0 ] [
+        either = block-at m 0 2147483648 [ = block-at m 1 0 ] [ 1 ]
+    ]
+]
 bin/i64-from-text: func [v] [
     either bin/negative-text? v [
         bin-m: bin/u64-from-text s/span v 1 s/length v
-        either bin/zero-halves? bin-m [ reduce [ 0 0 ] ] [
-            either = block-at bin-m 1 0 [
-                reduce [ - bin/two32 block-at bin-m 0 0 ]
-            ] [
-                reduce [ - bin/max-u32 block-at bin-m 0  - bin/two32 block-at bin-m 1 ]
+        either bin/i64-neg-ok? bin-m [
+            either bin/zero-halves? bin-m [ reduce [ 0 0 ] ] [
+                either = block-at bin-m 1 0 [
+                    reduce [ - bin/two32 block-at bin-m 0 0 ]
+                ] [
+                    reduce [ - bin/max-u32 block-at bin-m 0  - bin/two32 block-at bin-m 1 ]
+                ]
             ]
-        ]
-    ] [ bin/u64-from-text v ]
+        ] [ bin/fail 'range 'i64 ]
+    ] [
+        bin-m: bin/u64-from-text v
+        either bin/i64-pos-ok? bin-m [ bin-m ] [ bin/fail 'range 'i64 ]
+    ]
 ]
 ]
