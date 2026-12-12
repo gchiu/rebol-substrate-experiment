@@ -33,6 +33,7 @@ exec(compile(head, SWP, "exec"), g)          # starts the proxy on 8491; defines
 gl, state, BASE, check, results = g["gl"], g["state"], g["BASE"], g["check"], g["results"]
 W = sys.argv[1]
 OLD = sys.argv[2] if len(sys.argv) > 2 else None
+BUILD = os.environ.get("GLA_BUILD", "pilot-08")   # candidate build name expected in version.js and cache names
 
 
 def png_size(b):
@@ -100,7 +101,7 @@ with g["sync_playwright"]() as p:
         pg.reload(wait_until="load", timeout=90000)
         time.sleep(3)
     ver = pg.evaluate("fetch('/version.js',{cache:'no-store'}).then(r=>r.text())")
-    check("U page now runs the candidate build", "pilot-08" in ver, version=ver[:120])
+    check("U page now runs the candidate build", BUILD in ver, version=ver[:120], build=BUILD)
     cdp = ctx.new_cdp_session(pg)
     am = cdp.send("Page.getAppManifest")
     check("C Chromium parses the manifest without errors", not am.get("errors") and am.get("url", "").split("?")[0].endswith("/student/manifest.webmanifest"),
@@ -114,7 +115,7 @@ with g["sync_playwright"]() as p:
     check("C Chromium reports no installability errors", not ie.get("installabilityErrors"), errors=ie.get("installabilityErrors"))
     keys = pg.evaluate("caches.keys()")
     api = g["api_entries"](pg)
-    check("C caches belong to the candidate build, no /api/ entries", all("pilot-08" in k for k in keys) and not api, caches=keys, api=api)
+    check("C caches belong to the candidate build, no /api/ entries", all(BUILD in k for k in keys) and not api, caches=keys, api=api)
     ctx.close()
 
 g["srv"].shutdown()

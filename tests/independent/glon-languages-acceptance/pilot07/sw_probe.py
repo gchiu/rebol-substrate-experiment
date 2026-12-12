@@ -257,13 +257,16 @@ try:
         mark = {"items": {"fsi-01-day-01:p07:secret-a": {"reading": {"interval": 1, "ease100": 250, "reps": 1, "due": 1, "lapses": 0}}}, "history": []}
         st, _ = pg.evaluate(JS_API, ["/api/lesson?" + urllib.parse.urlencode({"course": gl.COURSE, "lesson": "fsi-01-day-01", "version": 0, "started": 1, "completed": 0, "slide": 0}),
                                      {"method": "PUT", "headers": {"X-CSRF-Token": sess.get("csrf", ""), "Content-Type": "application/json"}, "body": json.dumps(mark)}])
-        a_sync = pg.evaluate(JS_API, ["/api/sync", {}])
+        # pilot-09 requires the session's CSRF token on GET /api/sync (stale-tab fence); harmless before.
+        a_sync = pg.evaluate(JS_API, ["/api/sync", {"headers": {"X-CSRF-Token": sess.get("csrf", "")}}])
         check("S4 A saved a marked row", st == 200 and "secret-a" in a_sync[1], put=st)
         logout(pg)
         pg.reload(wait_until="load")
         st, txt = login_reload(pg, ub, pb)
-        b_sync = pg.evaluate(JS_API, ["/api/sync", {}])
-        check("S4 B signed in sees B, never A", session_user(pg) == ub and "secret-a" not in b_sync[1], user=session_user(pg), status=txt)
+        b_csrf = json.loads(pg.evaluate(JS_API, ["/api/session", {}])[1]).get("csrf", "")
+        b_sync = pg.evaluate(JS_API, ["/api/sync", {"headers": {"X-CSRF-Token": b_csrf}}])
+        check("S4 B signed in sees B, never A", session_user(pg) == ub and b_sync[0] == 200 and "secret-a" not in b_sync[1],
+              user=session_user(pg), status=txt, sync=b_sync[0])
         check("S4 no /api/ entry after switching", not api_entries(pg), api=api_entries(pg))
         logout(pg)
 
