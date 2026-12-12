@@ -39,8 +39,8 @@ after deployment: **identical**. Counts remain 5 active / 224 archived /
    validated the Caddyfile and restarted `glon-accounts-caddy.service`
    (active, `NRestarts=0`).
 
-The candidate database was not copied. Old open tabs must reload because
-`/api/sync` now requires the session CSRF token.
+The candidate database was not copied. Old open tabs must reload to receive the
+privacy build; `/api/sync` now also requires the session CSRF token.
 
 ## 3. Deployed source provenance
 
