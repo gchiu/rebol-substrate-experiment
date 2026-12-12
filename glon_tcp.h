@@ -67,6 +67,7 @@ typedef struct {
     unsigned max_read;
     unsigned max_write;
     unsigned short_write;       /* test hook: cap one send, 0 = no cap */
+    unsigned resolver_delay_ms; /* test hook: simulated DNS latency */
     unsigned connect_timeout_ms;
     unsigned io_timeout_ms;
     int report;
@@ -93,7 +94,8 @@ typedef struct {
     unsigned op;
     int status;
     char error[256];
-    unsigned char data[GLON_TCP_RESULT_CAP];
+    unsigned char *data;          /* owned read bytes, freed by result_free */
+    size_t data_cap;
     size_t len;                   /* READ bytes or WRITE count (in count) */
     size_t count;                 /* WRITE bytes accepted */
     char state[16];               /* state/read/eof/closed/connecting */
@@ -102,6 +104,7 @@ typedef struct {
 
 void glon_tcp_config_default(glon_tcp_config *cfg);
 const char *glon_tcp_status_word(int status);
+void glon_tcp_result_free(glon_tcp_result *r);
 
 typedef struct glon_tcp_service glon_tcp_service;
 

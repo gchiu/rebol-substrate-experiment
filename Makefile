@@ -553,6 +553,9 @@ ifneq ($(filter tcp,$(GLON_MODULE_LIST)),)
   GLON_MODULE_SRCS += glon_tcp.c
   GLON_MODULE_CFLAGS += -DGLON_MODULE_TCP -DR0S1_HOST_VALUES
   GLON_MODULE_LIBS += $(GLON_LIB_DIR)/tcp.glon
+  ifneq ($(OS),Windows_NT)
+    GLON_MODULE_LDLIBS += -pthread
+  endif
 endif
 
 # ACCT-R R1: the security primitives link the system OpenSSL 3 (as http
@@ -1390,6 +1393,17 @@ tcp-test:
 	$(MAKE) --no-print-directory glon MODULES=tcp,loop
 	python3 tests/tcp-g1/run.py ./glon
 .PHONY: tcp-test
+
+# GLON-TCP-02: HTTPS handlers issuing TCP requests and cross-service callbacks.
+tcp-g2-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,tcp,loop
+	python3 tests/tcp-g2/run.py
+.PHONY: tcp-g2-test
+
+tcp-http-test:
+	$(MAKE) --no-print-directory glon MODULES=http,tcp,loop
+	python3 tests/tcp-g2/run.py --no-file
+.PHONY: tcp-http-test
 config-net-test:
 	sh tests/config/net_test.sh
 .PHONY: config-net-test
