@@ -46,11 +46,11 @@ def fixed_b():
     return int.from_bytes(hashlib.sha256(b"glon-b").digest() * 4, "big") % N
 
 
-def vectors():
+def vectors(user=USER, password=PASSWORD, salt=SALT):
     k = k_multiplier()
     a, b = fixed_a(), fixed_b()
     A = pow(G, a, N)
-    x = int.from_bytes(h1(SALT.encode() + h1((USER + ":" + PASSWORD).encode())), "big")
+    x = int.from_bytes(h1(salt.encode() + h1(((user.upper()) + ":" + password).encode())), "big")
     v = pow(G, x, N)
     B = (k * v + pow(G, b, N)) % N
     u = int.from_bytes(h1(bmin(A) + bmin(B)), "big")
@@ -58,8 +58,8 @@ def vectors():
     K = h1(bmin(S))
     n3 = pow(int.from_bytes(h1(bmin(N)), "big"),
              int.from_bytes(h1(bmin(G)), "big"), N)
-    n4 = int.from_bytes(h1(USER.upper().encode()), "big")
-    m1 = h256(bmin(n3) + bmin(n4) + SALT.encode() + bmin(A) + bmin(B) + K)
+    n4 = int.from_bytes(h1(user.upper().encode()), "big")
+    m1 = h256(bmin(n3) + bmin(n4) + salt.encode() + bmin(A) + bmin(B) + K)
     return {
         "k": k,
         "a_hex": format(a, "x"),

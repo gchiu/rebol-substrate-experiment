@@ -594,9 +594,19 @@ static int srp_proof(glon_fb_service *svc, const glon_fb_request *q,
             set_error(r, GLON_FB_IO, "user proof hash");
             goto done;
         }
+        /* H(I) is a BigInteger in Firebird: leading zero bytes are stripped. */
+        BIGNUM *hubn = BN_bin2bn(hub, 20, NULL);
+        unsigned char humin[20];
+        size_t huminlen = 0;
+        if (!hubn || bn_min_bytes(hubn, humin, sizeof humin, &huminlen) != 0) {
+            BN_free(hubn);
+            set_error(r, GLON_FB_IO, "user proof bytes");
+            goto done;
+        }
+        BN_free(hubn);
         span parts[6] = {
             { n3b, n3len },
-            { hub, 20 },
+            { humin, huminlen },
             { (const unsigned char *)q->salt, strlen(q->salt) },
             { abuf, alen },
             { bbuf, blen },
@@ -611,6 +621,7 @@ static int srp_proof(glon_fb_service *svc, const glon_fb_request *q,
         sodium_memzero(proof, sizeof proof);
         sodium_memzero(n3b, sizeof n3b);
         sodium_memzero(hub, sizeof hub);
+        sodium_memzero(humin, sizeof humin);
     }
 
     {

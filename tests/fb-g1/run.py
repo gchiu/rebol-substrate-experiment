@@ -98,6 +98,22 @@ fb/srp-begin "SYSDBA" "masterkey"
     fails += 0 if check("handles wiped", "wipes=" in err and "closed_handles=0" in err,
                         err.strip()) else 1
 
+    v2 = ref.vectors("USER171")
+    edge = f"""
+fb/srp-begin "USER171" "masterkey"
+  func [r] [
+    fb/srp-proof block-at r 0 "{ref.SALT}" "{v2['B_hex']}"
+      func [p] [ s/print s/+ "M1=" block-at p 0 ]
+      func [e] [ s/print "ERR" ]
+    fb/close block-at r 0 func [z] [none] func [e] [s/print "ERR"]
+  ]
+  func [e] [ s/print "ERR" ]
+"""
+    rc, out, err = run(edge, ["--fb-test-a", v2["a_hex"]])
+    fails += 0 if check("M1 with leading-zero H(user)",
+                        (value(out, "M1") or "").lower() == v2["M1_hex"] and rc == 0,
+                        f"rc={rc}") else 1
+
     rfc = f"""
 fb/chacha-open "0000000000000000" "ChaCha" "{ref.RFC_IV}"
   func [c] [

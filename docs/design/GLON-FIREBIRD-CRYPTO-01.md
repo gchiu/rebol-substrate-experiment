@@ -195,7 +195,7 @@ Files:
 - `glon_fb_crypto.c` / `.h` — OpenSSL BIGNUM/SHA and libsodium ChaCha;
 - `modules/fb.glon` — request queue and opaque-handle vocabulary;
 - `tests/fb-g1/reference.py` — independent Python SRP256 reference;
-- `tests/fb-g1/run.py` — 15-check acceptance harness;
+- `tests/fb-g1/run.py` — 16-check acceptance harness;
 - `config/options/firebird.option`, `config/libraries/fb.library`,
   `config/deps/libsodium.dep` and help files;
 - Makefile `MODULES=firebird` and `make fb-test`.
@@ -231,9 +231,10 @@ K  0de855361e61d9d8f8c130358b4fd40cc63ecd47   (never returned)
 
 ### 11.3 Lifecycle, fallback and cleanup
 
-`make fb-test`: **15/15**. It checks:
+`make fb-test`: **16/16**. It checks:
 
 - A/M1/session ChaCha ciphertext and round trip;
+- M1 for a user whose SHA-1 starts 0x00 (minimal H(user) bytes);
 - RFC 8439 and both ChaCha64 counters;
 - Arc4 → `SIN! 'fb 'unsupported` (never selected);
 - close then close → `'stale-handle`;
