@@ -20,6 +20,10 @@ Configuration (environment):
   TUT_OUT             Screenshot folder.  Default ../site/student/tutorial/img.
   TUT_WORK            Scratch folder for the raw recording, caption timeline and
                       the demo password (kept out of Git).  Required.
+  TUT_SITE_USER / TUT_SITE_PASS
+                      Optional shared site basic auth in front of the student
+                      pages (a staging candidate).  The teacher login, when
+                      given, is used instead for the teacher dashboard.
   TUT_VERIFY_TLS      "1" to require trusted certificates.
   TUT_SKIP_VIDEO      "1" to capture screenshots only.
   TUT_ONLY_VIDEO      "1" to re-record only the video (with a new demo account).
@@ -61,6 +65,8 @@ def shot(pg, name, **kw):
 
 def ctx_kw(device=None, **extra):
     kw = dict(ignore_https_errors=not VERIFY, **(device or DESKTOP))
+    if os.environ.get("TUT_SITE_USER"):
+        kw["http_credentials"] = {"username": os.environ["TUT_SITE_USER"], "password": os.environ.get("TUT_SITE_PASS", "")}
     kw.update(extra)
     return kw
 
@@ -118,6 +124,14 @@ def open_lesson(pg, lid):
         raise RuntimeError("lesson circle missing: " + lid)
     c.first.evaluate("e=>e.click()")
     pg.wait_for_timeout(2500)
+    # A slow server can leave the lesson on "Loading…"; never capture that.
+    for _ in range(60):
+        try:
+            if "Loading" not in frame(pg).evaluate("document.body.innerText"):
+                break
+        except Exception:  # noqa: BLE001 - frame navigating
+            pass
+        pg.wait_for_timeout(500)
     return frame(pg)
 
 
@@ -370,11 +384,11 @@ def mobile(p, user, pw):
     br = p.chromium.launch()
     ctx = br.new_context(**ctx_kw(p.devices["iPhone 13"]))
     pg = ctx.new_page()
-    pg.goto(BASE + "/student/", wait_until="networkidle")
-    pg.wait_for_timeout(2500)
-    shot(pg, "m01-home")
+    # Signed in: since pilot-09 the signed-out page shows only "Sign in to
+    # study" (d01-signed-out), so the phone Learn page is captured after sign-in.
     sign_in(pg, user, pw)
     pg.wait_for_timeout(1500)
+    shot(pg, "m01-home")
     fr = open_lesson(pg, LESSON)
     fr = goto_slide(pg, 6)
     click_text(fr, "Show the answer")

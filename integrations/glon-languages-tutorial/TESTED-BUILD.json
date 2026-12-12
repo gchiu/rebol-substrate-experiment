@@ -1,38 +1,41 @@
 {
   "tutorial": "GL-LANGUAGES-TUTORIAL-UPDATE-02",
-  "asset_version": "tut-20261211b",
-  "captured_at": "2026-12-11",
+  "asset_version": "tut-20261212a",
+  "captured_at": "2026-12-11 (lesson screens, pilot-06 capture; shared-device screens, pilot-09) and 2026-12-12 (pilot-09 phone Learn page and walkthrough video)",
   "classroom_player": {
-    "build": "20261211-srs9-pilot-06",
-    "served_by": "candidate 9467 (/var/tmp/glon-card-accounts-stage/candidate-pilot-06/web); live classroom 9456 stays pilot-04 until deployment",
-    "captured_from": "private local copy of the candidate web tree (all 4,395 files checksum-identical, 2026-12-11) with app-pilot-06.glon (= app9457.glon apart from port) on 127.0.0.1:9455 and an empty database",
+    "build": "20261211-srs9-pilot-09",
+    "served_by": "candidate 9469 (/var/tmp/glon-card-accounts-stage/candidate-pilot-09/web)",
+    "captured_from": "pilot-06 lesson capture (unchanged); pilot-09 shared-device recaptures d01, d02, d03, d27, d28, d29 (2026-12-11); pilot-09 phone Learn page m01-home and the walkthrough video re-recorded against candidate 9469 (2026-12-12), because the earlier m01 and video opening showed the pre-pilot-09 signed-out page with lessons and learner controls",
     "runtime": "df12b5f7 server profile rebuilt locally at -O2 (the staging binary sha256 196288e4... needs a newer glibc than WSL)",
     "modules/web.glon": "d9437ad362e2f82a6d87d9fa93838bc5ebb23b9e1319dfb566400526e145f54b",
     "app9457.glon": "32b3dff9de853d68e4d8666414fe645c5f5584f821331005657a6b1e4b3ee9d1",
-    "student/app.js": "95b593a363f6972dbe7a38fb6880f378c68777cdd8a8959165cfe93b68859a01",
-    "student/cloud.js": "1fbb8a91717a16fde51e6f5456a8b78c40c8e06f85460c422c4f0d071bd93554",
+    "student/app.js": "c9e81accb288129af28b8a62af9ae4f31b4b852e279b79b14d9c01786a5594f6",
+    "student/cloud.js": "add76d93440cc68f2efbf0b7aac934dd7cf047f41acd8d1ab01c1dc3892b755e",
     "student/curriculum.json": "cdeb90b1c91878a6c98d4dbc6b3b210485ee31e2484c87c4f11cba4295dcfc84",
-    "source_commit": "cc9bd3d (DeepSeek, candidate)",
+    "source_commit": "9303de3 + shared-device working tree",
     "host.js": "7d6333fc96ccd018a8c3765bb1f6e5855dd1f1c61f00d5625d1485709f39ba53",
-    "style.css": "f6544007b6900883 (prefix, verified on the candidate)",
-    "version.js": "75354b23fcdbe614 (prefix, verified on the candidate)"
+    "style.css": "448405129ab6b1a0ed4e011ff8f47844212c6d6c1fd28ce18171e5989b2c9ea3",
+    "version.js": "35deeb50fb3081686b8b46e3ddc8dfd1440acdf3708ef119cf19fab92098a769",
+    "student/tutorial.html": "b7aa9eeea19f18a755c5af76ea714e578206a10955542dafeb8b9c58fdccff0e",
+    "student/learner.js": "2373e3e90791881949d26eec08ac75e57bbbda4085cfb15024fc6f7c5d600cfa"
   },
   "curriculum_preview": {
     "build": "20261210-player-ux-02",
     "served_by": "preview :9466 and preview.canto.tungjung.nz",
     "used_for": "p01 screenshot only (learner profiles)"
   },
-  "demo_accounts": "disposable, created by capture.py through the local teacher route; passwords kept only in TUT_WORK outside Git",
+  "demo_accounts": "disposable demo.* accounts on the isolated candidate, created through the teacher dashboard and quarantined afterwards; passwords only in TUT_WORK outside Git",
   "checks": {
-    "tests/tutorial.js (cc9bd3d)": "18/20 unchanged: the two failures are the required text 'Coming to the classroom', which this release removes; 20/20 with that entry changed to 'Reading the prompt' (one-line update for DeepSeek). Run from the VPS against a static copy; over an SSH tunnel two image checks also time out at 1.2 s, with no failed request.",
-    "tools/check_tutorial.py": "12/12 on the local candidate copy",
-    "frame review": "35 screenshots and 23 video caption midpoints reviewed against 20261211-srs9-pilot-06; build cards show no encouragement; situational card shows Respond in Cantonese + situation panel"
+    "tools/check_tutorial.py": "12/12 on the candidate web tree with this tutorial overlaid (local static server, 2026-12-12)",
+    "tests/tutorial.js": "not run here (no Node in WSL); its assertions were checked directly: 15/15 required headings, 37 images (>=30), video 1280x900, 77.04 s, 23 cues. DeepSeek runs it after installation (G13).",
+    "frame review": "all 24 caption frames of the new video and all 37 images reviewed against pilot-09 on 2026-12-12"
   },
   "assets": {
-    "tutorial.html": "855fe1cdbd5ba2e3753b29e93ac0d6146b97cfff85b7648d571afd08b6ebf87d",
-    "tutorial/img/d01-signed-out.png": "218c2cd5c6248cf71920914dae4aadeba9fe7224428accece907238f009404f7",
-    "tutorial/img/d02-signed-in.png": "1f3c4c6e57def7746a800d8168e2fc29ba80ffc5526548ceb3f4e8268e72b9e8",
-    "tutorial/img/d03-unit-2.png": "ab9672ea0931d795e4ce6a6bf0d7935c935877bfdabfbc27a75942b49d3f1ec6",
+    "tutorial.html": "bef516a94044fec819e1d91eedf35748aa9962d9698f0290fd151cf9ed6d312b",
+    "tutorial/TESTED-BUILD.json": "121eb2778477e866701d3ad6705fba31b472007fbeac616ec22c8c7c5ff5283d",
+    "tutorial/img/d01-signed-out.png": "a487a336e3de6385a62de97fc6389c472b5527ca13af5b26f6241db30a3bcedf",
+    "tutorial/img/d02-signed-in.png": "6bf0b02a899b2e68edb08429fe7baca82071f30563eb29bb2877d43a35e552d5",
+    "tutorial/img/d03-unit-2.png": "0387378351e067055b85457514e0a1ef6b3a10e654ffb02914ce56fd864c23fc",
     "tutorial/img/d04-goals.png": "e41a4ec7251f69115e96d061dc3ab21c95b2dfb5fc478914da9065bd41a8bcd7",
     "tutorial/img/d05-introduce.png": "8d341b8e4a0a78fca3f055886dcb8dc8d5d9f0edc66fff2126b80307201676ec",
     "tutorial/img/d06-listen.png": "7ed8592d63fc69d50554418f8a24378b4a90a9bbdcbc28e394fe6df11ab25ce5",
@@ -54,9 +57,9 @@
     "tutorial/img/d23-review-listening.png": "793acb22a99b5f591b1e7a2de1cdafbbf2a969554f8d372d2d6f62ff57e05c4e",
     "tutorial/img/d24-review-reading.png": "5c608785d071758353687357ff87daabc6a3d6b8b01a84085f56aee3769a7e7d",
     "tutorial/img/d26-review-recall.png": "730c675cb65a0b1f7cb280ab267190986a349c34ac2e630e82a53c7b964269af",
-    "tutorial/img/d27-sync-pending.png": "e94f41be7db30a0c9497380381a0f52ee6c59943151e04077659680afa6ae994",
-    "tutorial/img/d28-synced.png": "6327f7712fa67c01df6ab20a0641e475c9e5bfdff718d609f816d522a1a885ea",
-    "tutorial/img/d29-restored.png": "9a43801c11dc41b61d8c507388900e4ccbc25e7606b3607f3e218346ed04f0c4",
+    "tutorial/img/d27-sync-pending.png": "fe39779df879a18b4efd3c1559ed0381802c20bccabe35fbb3f66e0739f775bc",
+    "tutorial/img/d28-synced.png": "dc505baddc90e850449a1d56592e3eb98f91dee7350d9e7489379a006e959a60",
+    "tutorial/img/d29-restored.png": "960e99d35496cd61d606054d83b46ad7013890867c15baef97e064beb73dee55",
     "tutorial/img/d30-prompt-roles.png": "d2f7cd7b65d45c8d705efd678c7b6c8734a1a276612b25bc6745d2445306a64d",
     "tutorial/img/d31-situational.png": "c1c7ae4523f77e1f4d657983e0dde0bcc658550769a978b33a22828cd3908d4e",
     "tutorial/img/m01-home.png": "bb68bfec51016cc8cf321ddd77f048fd545adc8e18a47f0c96171710aa893c99",
@@ -68,6 +71,14 @@
     "tutorial/tutorial.css": "ddbcd88f313037b074394678f924abbde504573fc39da98491cd4d321e83a566",
     "tutorial/video/walkthrough-poster.png": "0c614ab8e88d8b2dfe9c290bfbf2ac4671720e6e199753274081bcd99fd28048",
     "tutorial/video/walkthrough.mp4": "7312fb6ddba069d14d33202733192b973cbf6527646d193a67737ed288497b0b",
+    "tutorial/video/walkthrough.vtt": "a429bb98d0760afc37725a71e003d4f02f7ef382fa9c8a37a9fb5448569a4ea3"
+  },
+  "updated_at": "2026-12-11",
+  "note": "Shared-device privacy build: signed-out/locked UI and account-only profile box; d01, d02, d03, d27, d28 and d29 recaptured. Lesson/card screenshots are unchanged from the pilot-06 capture.",
+  "assets_changed_2026_12_12": {
+    "tutorial/img/m01-home.png": "f642d11cbacc28f0760f5f9fc6137f14fac1e77622d9550da336c213c8800e52",
+    "tutorial/video/walkthrough.mp4": "4255e6b7cca63b687d9dae8565423c39a6027d3249b1e5b1a3f702ee58aaf40a",
+    "tutorial/video/walkthrough-poster.png": "0c614ab8e88d8b2dfe9c290bfbf2ac4671720e6e199753274081bcd99fd28048",
     "tutorial/video/walkthrough.vtt": "a429bb98d0760afc37725a71e003d4f02f7ef382fa9c8a37a9fb5448569a4ea3"
   }
 }
