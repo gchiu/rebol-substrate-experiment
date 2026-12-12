@@ -714,7 +714,9 @@ void glon_tcp_destroy(glon_tcp_service *svc, unsigned *closed, unsigned *cancell
     if (closed) *closed = nc;
     if (cancelled) *cancelled = nx;
     free(svc);
-    WSACleanup();
+    /* Do not WSACleanup here: detached resolver workers may still be in
+     * getaddrinfo.  The process exit reclaims Winsock; a future pool-owned
+     * cleanup can run after the last worker exits. */
 }
 
 unsigned glon_tcp_connections(const glon_tcp_service *svc) {
