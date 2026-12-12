@@ -1,0 +1,16 @@
+{
+  "student_public": 200,
+  "teacher_page_noauth": 401,
+  "teacher_api_noauth": 401,
+  "teacher_api_student_basic": 401,
+  "teacher_api_teacher_get": 200,
+  "teacher_hash_same_origin": 200,
+  "teacher_hash_foreign_origin": 403,
+  "teacher_hash_missing_origin": 403,
+  "manage_nonexistent": 400,
+  "injection": 400,
+  "injection_foreign_origin": 403,
+  "genuine_rows_unchanged": true,
+  "pilot01_status": "active",
+  "pilot02_status": "active"
+}

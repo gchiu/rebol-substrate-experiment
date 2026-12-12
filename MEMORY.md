@@ -870,6 +870,12 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   and shared-device tutorial guidance; 58/58 PWA, 20/20 tutorial, 8/8 update,
   two-tab A/B isolation and pending preservation pass; not deployed,
   independent acceptance required.
+- `docs/design/GL-LANGUAGES-PILOT09-PROMOTION-01.md` — 2026-12-12, pilot-09
+  deployed live with Claude's tutorial `f85c557c` (`tut-20261212a`): fresh
+  DB/app backup, accepted web/app files, containment removed after same-origin
+  teacher checks, live tutorial 20/20 and PWA 58/58, public TLS verified,
+  genuine accounts unchanged; superseded candidates stopped and their copied
+  genuine accounts disabled; G13/final live acceptance handed to Claude.
 - `DESIGN.md` — normative design principles (the Substrate Principle; the
   persistent interpreter/application model).
 - `R0-S1-PHASE1.md`, `R0-S1-RESULTS.md`, `R0-ARCHITECTURE.md` — R0-on-S1.

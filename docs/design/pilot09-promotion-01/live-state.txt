@@ -1,0 +1,18 @@
+deployed_at=2026-12-12T05:03:27Z
+build=20261211-srs9-pilot-09
+tutorial=tut-20261212a
+backup=/var/tmp/glon-card-accounts-stage/backups/pilot09-pre-deploy-20261212T045738Z
+NRestarts=0
+ExecMainPID=1866237
+ActiveState=active
+NRestarts=0
+ExecMainPID=1866443
+ActiveState=active
+backend_log_tail:
+glon: http: listening on https://127.0.0.1:9455
+#[func]
+glon: http: listening on https://127.0.0.1:9455
+caddy_log_tail:
+{"level":"info","ts":1797051796.1856842,"logger":"http.log.access","msg":"handled request","request":{"remote_ip":"127.0.0.1","remote_port":"41518","client_ip":"127.0.0.1","proto":"HTTP/2.0","method":"GET","host":"learn.tungjung.nz","uri":"/student/","headers":{"Via":["2.0 Caddy"],"User-Agent":["curl/8.14.1"],"Accept":["*/*"],"Accept-Encoding":["gzip"],"X-Forwarded-For":["160.30.240.168"],"X-Forwarded-Proto":["https"],"X-Forwarded-Host":["learn.tungjung.nz"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"learn.tungjung.nz","ech":false}},"bytes_read":0,"user_id":"","duration":0.0078708,"size":4485,"status":200,"resp_headers":{"Cache-Control":["no-cache, no-store, must-revalidate, private, max-age=0"],"Pragma":["no-cache"],"Content-Type":["text/html"],"Last-Modified":["Fri, 11 Dec 2026 18:53:01 GMT"],"Accept-Ranges":["bytes"],"Date":["Sat, 12 Dec 2026 05:03:16 GMT"],"Expires":["0"],"Via":["1.1 Caddy"],"Content-Length":["4485"],"Etag":["\"6b1c468d.4485\""]}}
+{"level":"info","ts":1797051808.2890444,"logger":"http.log.access","msg":"handled request","request":{"remote_ip":"127.0.0.1","remote_port":"41518","client_ip":"127.0.0.1","proto":"HTTP/2.0","method":"GET","host":"learn.tungjung.nz","uri":"/version.js","headers":{"User-Agent":["curl/8.14.1"],"Accept-Encoding":["gzip"],"Accept":["*/*"],"X-Forwarded-For":["160.30.240.168"],"X-Forwarded-Proto":["https"],"X-Forwarded-Host":["learn.tungjung.nz"],"Via":["2.0 Caddy"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"learn.tungjung.nz","ech":false}},"bytes_read":0,"user_id":"","duration":0.025859767,"size":684,"status":200,"resp_headers":{"Etag":["\"6b1c468d.684\""],"Date":["Sat, 12 Dec 2026 05:03:28 GMT"],"Content-Type":["application/javascript"],"Content-Length":["684"],"Cache-Control":["no-cache, no-store, must-revalidate, private, max-age=0"],"Last-Modified":["Fri, 11 Dec 2026 18:53:01 GMT"],"Accept-Ranges":["bytes"],"Via":["1.1 Caddy"],"Expires":["0"],"Pragma":["no-cache"]}}
+{"level":"info","ts":1797051808.3700392,"logger":"http.log.access","msg":"handled request","request":{"remote_ip":"127.0.0.1","remote_port":"41518","client_ip":"127.0.0.1","proto":"HTTP/2.0","method":"GET","host":"learn.tungjung.nz","uri":"/student/tutorial.html","headers":{"Accept-Encoding":["gzip"],"X-Forwarded-Proto":["https"],"X-Forwarded-Host":["learn.tungjung.nz"],"Via":["2.0 Caddy"],"User-Agent":["curl/8.14.1"],"Accept":["*/*"],"X-Forwarded-For":["160.30.240.168"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"learn.tungjung.nz","ech":false}},"bytes_read":0,"user_id":"","duration":0.044031632,"size":27603,"status":200,"resp_headers":{"Accept-Ranges":["bytes"],"Cache-Control":["no-cache, no-store, must-revalidate, private, max-age=0"],"Pragma":["no-cache"],"Content-Type":["text/html"],"Last-Modified":["Sat, 12 Dec 2026 05:00:21 GMT"],"Etag":["\"6b1cd4e5.27603\""],"Content-Length":["27603"],"Via":["1.1 Caddy"],"Date":["Sat, 12 Dec 2026 05:03:28 GMT"],"Expires":["0"]}}

@@ -1,0 +1,5 @@
+2026-12-12: pilot-07, pilot-08 and pilot-09 candidate backends and Caddy edges
+stopped (ports 9458/9467, 9459/9468, 9460/9469 closed). Trees, databases,
+logs, hashes and bundles retained. The five copied genuine accounts in each
+retained candidate database were set to status=disabled; the live records were
+not changed. Candidate test accounts were left for evidence.

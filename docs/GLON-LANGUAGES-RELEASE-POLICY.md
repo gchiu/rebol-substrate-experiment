@@ -641,18 +641,18 @@ This snapshot is context, not a substitute for the release record.
 | Area | Status |
 |---|---|
 | Curriculum preview | Build `20261210-player-ux-02` on 9466; corrected prompt roles, 720×450 character panel and tutorial `tut-20261211` verified |
-| Student classroom pilot | Build `20261211-srs9-pilot-06` deployed and contained: public teacher API POSTs 403 (GET/dashboard 200); 5 genuine active, 224 archived, 2 quarantined; cleaned live DB preserved; pilot-07 security, pilot-08 PWA and pilot-09 shared-device candidates prepared, not deployed; pilot-08 promotion paused on the shared-device finding |
-| Shared-device privacy | pilot-09 candidate: per-account local profiles with migration, signed-out lock hiding all progress, account-only profile UI, stale-tab session/CSRF fence, pending-queue merge and PBKDF2 offline unlock; two-tab A/B isolation passes; independent acceptance required |
+| Student classroom pilot | Build `20261211-srs9-pilot-09` deployed 2026-12-12 with teacher management restored (same-origin POST 200, foreign 403); 5 genuine active, 224 archived, 2 quarantined; pre-deployment backup retained; old tabs must reload |
+| Shared-device privacy | pilot-09 deployed: per-account local profiles with migration, signed-out lock hiding all progress, account-only profile UI, stale-tab session/CSRF fence, pending-queue merge and PBKDF2 offline unlock; independent acceptance PASS `4fc001a0`; superseded candidates stopped and copied accounts disabled |
 | Student PWA | pilot-08 candidate: student-only manifest and `粵` icon set (192/512 any+maskable, Apple, favicon), standalone display, iOS metadata; Chromium installability errors 0; offline, update, persistence and account isolation PASS; iOS/standalone device checks open |
 | Pilot runtime | `df12b5f` rebuilt `-O2`, `196288e4…`, server profile |
 | Pilot services | `glon-accounts-staging.service`, `glon-accounts-caddy.service` enabled/active, `NRestarts=0` |
 | Pilot TLS | **PASS** — `learn.tungjung.nz` public HTTPS on Let’s Encrypt; Host-header correction and staging-CA upstream verification verified; canto/preview sites unaffected |
-| Independent acceptance | SRS9 conditional PASS (`b7acf1db`); conditions 2–5 evidenced; final post-condition verification should be recorded; pilot-07 38-check sign-in verification and pilot-08 PWA acceptance pending |
+| Independent acceptance | SRS9 conditional PASS (`b7acf1db`); pilot-09 browser-enrolment PASS (`4fc001a0`) with tutorial `f85c557c`; final live acceptance and G13 closure pending Claude |
 | Public production | Old `canto.tungjung.nz` presentation3 deployment; current 70-lesson release **not** accepted for public production |
-| Tutorial | Live `tut-20261211b`; pilot-07 `tut-20261211c` 20/20; pilot-08 `tut-20261211d` 20/20; pilot-09 `tut-20261211e` 20/20 with shared-device guidance and recaptured signed-out/signed-in screens; G13 open until promotion and full frame review |
+| Tutorial | Live `tut-20261212a` (Claude `f85c557c`); live `tests/tutorial.js` 20/20; G13 open pending Claude's final live frame/live check |
 | Native review | Register open (78 items + 5 word entries); 0/3,201 audio clips approved; badges mandatory |
 | Canonical runtime | Not merged; D1 open |
-| Open blockers | Pilot-06 B1/B2/B3; pilot-07 independent verification; pilot-08 PWA/account-isolation acceptance; pilot-09 shared-device independent acceptance and deployment; iOS/standalone device checks; G13; R1, N1, native review, D1 for canonical, policy GitHub push |
+| Open blockers | G13 final live acceptance; physical-device PWA checks (separate gate); R1, N1, native review, D1 for canonical, policy GitHub push |
 
 References: `AGENTS.md`, `MEMORY.md`,
 `docs/design/GL-LANGUAGES-PILOT-RELEASE-01.md`,

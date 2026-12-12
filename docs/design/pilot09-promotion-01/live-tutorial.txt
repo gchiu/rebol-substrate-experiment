@@ -1,0 +1,22 @@
+PASS desktop: at least 30 tutorial images {"imageCount":37}
+PASS desktop: every image loads {"brokenImages":[]}
+PASS desktop: no failed asset requests {"badResponses":[]}
+PASS desktop: no horizontal scrolling {"overflow":0}
+PASS desktop: required guide sections {"missingText":[]}
+PASS desktop: every in-page link resolves {"missingAnchors":[]}
+PASS desktop: no credentials or private names {"leaks":[]}
+PASS desktop: no page errors {"pageErrors":[]}
+PASS video is the 1280x900 walkthrough {"duration":77.04,"width":1280,"height":900,"cues":23}
+PASS video duration is 60–120 s {"duration":77.04}
+PASS caption track has at least 20 cues {"cues":23}
+PASS student header links to the tutorial {"headerLinks":1}
+PASS phone: at least 30 tutorial images {"imageCount":37}
+PASS phone: every image loads {"brokenImages":[]}
+PASS phone: no failed asset requests {"badResponses":[]}
+PASS phone: no horizontal scrolling {"overflow":0}
+PASS phone: required guide sections {"missingText":[]}
+PASS phone: every in-page link resolves {"missingAnchors":[]}
+PASS phone: no credentials or private names {"leaks":[]}
+PASS phone: no page errors {"pageErrors":[]}
+
+20/20 passed

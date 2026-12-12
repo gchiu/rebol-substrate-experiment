@@ -1,9 +1,9 @@
 # GL-LANGUAGES-SHARED-DEVICE-PRIVACY-01
 
 Date: 2026-12-11
-Status: **candidate `20261211-srs9-pilot-09` prepared and tested; NOT deployed.
-Live remains `20261211-srs9-pilot-06` with teacher mutations contained.
-Independent acceptance is required before deployment. G13 remains open.**
+Status: **DEPLOYED to live on 2026-12-12 as `20261211-srs9-pilot-09`;
+see `GL-LANGUAGES-PILOT09-PROMOTION-01.md`. G13 and final live acceptance are
+handed to Claude. Physical-device PWA testing remains a separate gate.**
 Policy: `docs/GLON-LANGUAGES-RELEASE-POLICY.md`
 Evidence: `docs/design/shared-device-privacy-01/`
 

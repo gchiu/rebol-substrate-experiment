@@ -1,0 +1,7 @@
+tutorial_commit=f85c557cb50332f962806c209685eb7dc5c4dc12
+commit=f85c557cb50332f962806c209685eb7dc5c4dc12
+subject=docs(glon-languages): tutorial for classroom candidate pilot-09 (tut-20261212a)
+date=2026-12-12T16:11:32+13:00
+tutorial_html=b7aa9eeea19f18a755c5af76ea714e578206a10955542dafeb8b9c58fdccff0e
+video=4255e6b7cca63b687d9dae8565423c39a6027d3249b1e5b1a3f702ee58aaf40a
+m01=f642d11cbacc28f0760f5f9fc6137f14fac1e77622d9550da336c213c8800e52

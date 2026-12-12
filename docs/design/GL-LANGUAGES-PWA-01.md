@@ -5,8 +5,9 @@ Status: **candidate `20261211-srs9-pilot-08` prepared and tested; not deployed.
 Live remains `20261211-srs9-pilot-06` with teacher mutations contained.
 Independent acceptance and the iOS/standalone device checks remain open.
 Promotion was paused on 2026-12-11 when shared-device local-progress visibility
-was found; pilot-09 (`GL-LANGUAGES-SHARED-DEVICE-PRIVACY-01`) supersedes this
-candidate and must pass independent acceptance before deployment.**
+was found; pilot-09 superseded this candidate and was deployed on 2026-12-12.
+See `GL-LANGUAGES-PILOT09-PROMOTION-01.md`. Physical-device PWA testing remains
+a separate gate.**
 Policy: `docs/GLON-LANGUAGES-RELEASE-POLICY.md`
 Candidate evidence: `docs/design/pilot-pwa-01/`
 
