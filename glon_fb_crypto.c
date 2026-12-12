@@ -42,6 +42,8 @@ typedef struct {
             int plugin;            /* 1 ChaCha, 2 ChaCha64 */
             uint64_t enc_ctr;
             uint64_t dec_ctr;
+            unsigned char ks[2][64]; /* per-direction keystream block */
+            size_t ks_pos[2];        /* 64 = no buffered block */
         } cipher;
     } u;
 } fb_handle;
@@ -95,6 +97,7 @@ static void set_error(glon_fb_result *r, int status, const char *msg) {
 
 void glon_fb_result_free(glon_fb_result *r) {
     if (!r) return;
+    if (r->data && r->len) sodium_memzero(r->data, r->len);
     free(r->data);
     r->data = NULL;
     r->len = 0;
@@ -269,11 +272,24 @@ static int bn_to_hex_lower(const BIGNUM *b, char *out, size_t cap) {
     return 0;
 }
 
-static int ascii_upper(char *s, size_t n) {
+/* Firebird's dpbItemUpper: uppercase only when every character is
+ * [A-Za-z0-9_$]; otherwise the name is used verbatim.  Quoted-name
+ * unquoting happens before this layer. */
+static int firebird_user_upper(char *s, size_t n) {
+    if (n == 0) return -1;
+    int simple = 1;
+    for (size_t i = 0; i < n; i++) {
+        unsigned char c = (unsigned char)s[i];
+        if (c == 0) return -1;
+        if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
+              (c >= '0' && c <= '9') || c == '_' || c == '$')) {
+            simple = 0;
+        }
+    }
+    if (!simple) return 0;
     for (size_t i = 0; i < n; i++) {
         unsigned char c = (unsigned char)s[i];
         if (c >= 'a' && c <= 'z') s[i] = (char)(c - 'a' + 'A');
-        if (c == 0) return -1;
     }
     return 0;
 }
@@ -329,7 +345,7 @@ static int srp_begin(glon_fb_service *svc, const glon_fb_request *q,
 
     snprintf(h->u.srp.user, sizeof h->u.srp.user, "%s", q->user);
     h->u.srp.user_len = ulen;
-    if (ascii_upper(h->u.srp.user, ulen) != 0) {
+    if (firebird_user_upper(h->u.srp.user, ulen) != 0) {
         set_error(r, GLON_FB_BAD_SPEC, "user encoding");
         handle_clear(svc, h);
         return 1;
@@ -410,6 +426,11 @@ static int srp_begin(glon_fb_service *svc, const glon_fb_request *q,
         BN_nnmod(h->u.srp.a, tr, svc->N, svc->ctx);
         BN_clear_free(tr);
     }
+    if (BN_is_one(h->u.srp.A) || BN_is_zero(h->u.srp.A)) {
+        set_error(r, GLON_FB_IO, "trivial public key after retries");
+        handle_clear(svc, h);
+        return 1;
+    }
 
     char ahex[300];
     if (bn_to_hex_lower(h->u.srp.A, ahex, sizeof ahex) != 0) {
@@ -442,7 +463,7 @@ static int srp_proof(glon_fb_service *svc, const glon_fb_request *q,
     unsigned char *Kbuf = NULL;
     unsigned char *session_k = NULL;
     unsigned char ubuf[20];
-    int rc = 1;
+    unsigned char smin[256], kraw[20];
 
     B = BN_new(); u = BN_new(); x = BN_new(); gx = BN_new(); kgx = BN_new();
     diff = BN_new(); ux = BN_new(); aux = BN_new(); S = BN_new();
@@ -533,7 +554,6 @@ static int srp_proof(glon_fb_service *svc, const glon_fb_request *q,
 
     /* K = SHA1(min(S)) */
     {
-        unsigned char smin[256], kraw[20];
         size_t slen;
         if (bn_min_bytes(S, smin, sizeof smin, &slen) != 0) {
             set_error(r, GLON_FB_IO, "session secret bytes");
@@ -550,8 +570,6 @@ static int srp_proof(glon_fb_service *svc, const glon_fb_request *q,
             goto done;
         }
         memcpy(Kbuf, kraw, 20);
-        sodium_memzero(kraw, sizeof kraw);
-        sodium_memzero(smin, sizeof smin);
     }
 
     /* n3 = H1(N)^H1(g) mod N (Firebird's modPow, not XOR) */
@@ -640,24 +658,17 @@ static int srp_proof(glon_fb_service *svc, const glon_fb_request *q,
     h->u.srp.password_len = 0;
     BN_clear_free(h->u.srp.a);
     h->u.srp.a = NULL;
-    rc = 0;
 
 done:
     sodium_memzero(ubuf, sizeof ubuf);
+    sodium_memzero(smin, sizeof smin);
+    sodium_memzero(kraw, sizeof kraw);
     if (B) BN_free(B);
     BN_clear_free(u); BN_clear_free(x); BN_clear_free(gx); BN_clear_free(kgx);
     BN_clear_free(diff); BN_clear_free(ux); BN_clear_free(aux); BN_clear_free(S);
     BN_free(HN); BN_free(Hg); BN_free(n3);
     secret_free(&Kbuf, 20);
     secret_free(&session_k, 20);
-    if (rc != 0) {
-        /* failure paths leave the SRP handle open only for a fatal host error;
-         * a bad B/salt is not fatal to the handle, but the request failed. */
-        if (r->status == GLON_FB_AUTH || r->status == GLON_FB_BAD_SPEC ||
-            r->status == GLON_FB_USED) {
-            /* caller may retry with a new challenge; keep password/a */
-        }
-    }
     return 1;
 }
 
@@ -725,6 +736,8 @@ static int chacha_open(glon_fb_service *svc, const glon_fb_request *q,
     }
     if (svc->cfg.test_counter_set) h->u.cipher.enc_ctr = svc->cfg.test_counter;
     h->u.cipher.dec_ctr = h->u.cipher.enc_ctr;
+    h->u.cipher.ks_pos[0] = 64;
+    h->u.cipher.ks_pos[1] = 64;
     memcpy(r->handle, token, 16);
     return 1;
 }
@@ -742,39 +755,54 @@ static int chacha_crypt(glon_fb_service *svc, const glon_fb_request *q,
         return 1;
     }
 
+    int dir = enc ? 0 : 1;
     uint64_t *ctr = enc ? &h->u.cipher.enc_ctr : &h->u.cipher.dec_ctr;
-    uint64_t blocks = (q->bytes_len + 63u) / 64u;
-    uint64_t limit = (h->u.cipher.plugin == 1) ? 0x100000000ULL : 0ULL;
-    if (h->u.cipher.plugin == 2 && *ctr > UINT64_MAX - blocks) {
-        set_error(r, GLON_FB_OVERFLOW, "chacha64 counter");
-        return 1;
-    }
-    if (h->u.cipher.plugin == 1 && (*ctr > limit || blocks > limit - *ctr)) {
-        set_error(r, GLON_FB_OVERFLOW, "chacha counter");
-        return 1;
-    }
-
     size_t n = q->bytes_len;
     unsigned char *out = malloc(n ? n : 1);
     if (!out) { set_error(r, GLON_FB_MEMORY, "crypt output"); return 1; }
-    if (n) {
-        int rc;
-        if (h->u.cipher.plugin == 1) {
-            rc = crypto_stream_chacha20_ietf_xor_ic(out, q->bytes, (unsigned long long)n,
-                                                    h->u.cipher.nonce,
-                                                    (uint32_t)*ctr, h->u.cipher.key);
-        } else {
-            rc = crypto_stream_chacha20_xor_ic(out, q->bytes, (unsigned long long)n,
-                                               h->u.cipher.nonce,
-                                               *ctr, h->u.cipher.key);
+
+    const unsigned char *in = q->bytes;
+    size_t off = 0;
+    while (off < n) {
+        if (h->u.cipher.ks_pos[dir] == 64) {
+            if (h->u.cipher.plugin == 1 && *ctr >= 0xffffffffULL) {
+                free(out);
+                set_error(r, GLON_FB_OVERFLOW, "chacha counter");
+                return 1;
+            }
+            if (h->u.cipher.plugin == 2 && *ctr == UINT64_MAX) {
+                free(out);
+                set_error(r, GLON_FB_OVERFLOW, "chacha64 counter");
+                return 1;
+            }
+            unsigned char zeros[64];
+            memset(zeros, 0, sizeof zeros);
+            int rc;
+            if (h->u.cipher.plugin == 1) {
+                rc = crypto_stream_chacha20_ietf_xor_ic(
+                    h->u.cipher.ks[dir], zeros, 64,
+                    h->u.cipher.nonce, (uint32_t)*ctr, h->u.cipher.key);
+            } else {
+                rc = crypto_stream_chacha20_xor_ic(
+                    h->u.cipher.ks[dir], zeros, 64,
+                    h->u.cipher.nonce, *ctr, h->u.cipher.key);
+            }
+            sodium_memzero(zeros, sizeof zeros);
+            if (rc != 0) {
+                free(out);
+                set_error(r, GLON_FB_IO, "chacha keystream");
+                return 1;
+            }
+            (*ctr)++;
+            h->u.cipher.ks_pos[dir] = 0;
         }
-        if (rc != 0) {
-            free(out);
-            set_error(r, GLON_FB_IO, "chacha transform");
-            return 1;
-        }
+        size_t take = 64 - h->u.cipher.ks_pos[dir];
+        if (take > n - off) take = n - off;
+        for (size_t i = 0; i < take; i++)
+            out[off + i] = in[off + i] ^ h->u.cipher.ks[dir][h->u.cipher.ks_pos[dir] + i];
+        h->u.cipher.ks_pos[dir] += take;
+        off += take;
     }
-    *ctr += blocks;
     r->data = out;
     r->len = n;
     return 1;

@@ -2316,6 +2316,11 @@ static int run_fb_reply(unsigned id, int op, const glon_fb_result *r,
     return run_hv_program(&h, prog, "fb/reply", err, errcap);
 }
 
+static void fb_wipe(void *p, size_t n) {
+    volatile unsigned char *v = (volatile unsigned char *)p;
+    while (n--) *v++ = 0;
+}
+
 static int drain_fb(glon_fb_service *svc, int report,
                     char *err, size_t errcap) {
     int processed = 0;
@@ -2329,6 +2334,8 @@ static int drain_fb(glon_fb_service *svc, int report,
         if (glon_fb_execute(svc, &req, &r, err, errcap) != 1) return -1;
         int rr = run_fb_reply(id, req.op, &r, err, errcap);
         glon_fb_result_free(&r);
+        fb_wipe(req.password, sizeof req.password);
+        if (req.bytes_len) fb_wipe(req.payload, req.bytes_len);
         if (rr != 0) return -1;
         processed++;
     }

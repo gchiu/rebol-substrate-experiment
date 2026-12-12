@@ -46,6 +46,10 @@ fb/append: func [node rec] [
                [ reduce [ rec none ] ]
 ]
 
+fb/check-len: func [s max what] [
+    either > s/length s max [ raise create-sin 'fb 'too-large what ] [ none ]
+]
+
 fb/request: func [op fields success failure] [
     either >= fb/count fb/max-pending [
         raise create-sin 'fb 'capacity none
@@ -109,6 +113,8 @@ fb/reply: func [id status v1 v2] [
 fb/srp-begin: func [user password success failure] [
     either s/raw-string? user [ none ] [ raise create-sin 'fb 'bad-spec 'user ]
     either s/raw-string? password [ none ] [ raise create-sin 'fb 'bad-spec 'password ]
+    fb/check-len user 63 'user
+    fb/check-len password 255 'password
     fb/request 1 reduce [ user password ] :success :failure
 ]
 
@@ -116,6 +122,8 @@ fb/srp-proof: func [handle salt b success failure] [
     either s/raw-string? handle [ none ] [ raise create-sin 'fb 'bad-spec 'handle ]
     either s/raw-string? salt [ none ] [ raise create-sin 'fb 'bad-spec 'salt ]
     either s/raw-string? b [ none ] [ raise create-sin 'fb 'bad-spec 'b ]
+    fb/check-len salt 256 'salt
+    fb/check-len b 512 'b
     fb/request 2 reduce [ handle salt b ] :success :failure
 ]
 
@@ -128,6 +136,8 @@ fb/chacha-open: func [session plugin iv success failure] [
     either s/raw-string? session [ none ] [ raise create-sin 'fb 'bad-spec 'session ]
     either s/raw-string? plugin [ none ] [ raise create-sin 'fb 'bad-spec 'plugin ]
     either s/raw-string? iv [ none ] [ raise create-sin 'fb 'bad-spec 'iv ]
+    fb/check-len plugin 16 'plugin
+    fb/check-len iv 64 'iv
     fb/request 4 reduce [ session plugin iv ] :success :failure
 ]
 
@@ -135,6 +145,8 @@ fb/chacha-crypt: func [cipher direction bytes success failure] [
     either s/raw-string? cipher [ none ] [ raise create-sin 'fb 'bad-spec 'cipher ]
     either s/raw-string? direction [ none ] [ raise create-sin 'fb 'bad-spec 'direction ]
     either s/raw-string? bytes [ none ] [ raise create-sin 'fb 'bad-spec 'bytes ]
+    fb/check-len direction 7 'direction
+    fb/check-len bytes 65536 'bytes
     fb/request 5 reduce [ cipher direction bytes ] :success :failure
 ]
 ]

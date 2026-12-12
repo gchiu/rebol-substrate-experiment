@@ -127,6 +127,58 @@ fb/chacha-open "0000000000000000" "ChaCha" "{ref.RFC_IV}"
     fails += 0 if check("RFC 8439 ChaCha20", value(out, "CT") == ref.RFC_CT_1 and rc == 0,
                         f"rc={rc}") else 1
 
+    split = f"""
+fb/chacha-open "0000000000000000" "ChaCha" "{ref.RFC_IV}"
+  func [c] [
+    fb/chacha-crypt c "enc" s/span "{ref.RFC_PT}" 0 33
+      func [a] [
+        fb/chacha-crypt c "enc" s/span "{ref.RFC_PT}" 33 s/length "{ref.RFC_PT}"
+          func [b] [ s/print s/+ "CT=" s/+ bin/hex a bin/hex b ]
+          func [e] [ s/print "ERR" ]
+      ]
+      func [e] [ s/print "ERR" ]
+  ]
+  func [e] [ s/print "ERR" ]
+"""
+    rc, out, err = run(split, ["--fb-test-k", ref.RFC_KEY,
+                               "--fb-test-counter", "1"])
+    fails += 0 if check("RFC 8439 split 33+81", value(out, "CT") == ref.RFC_CT_1 and rc == 0,
+                        f"rc={rc}") else 1
+
+    split64 = f"""
+fb/chacha-open "0000000000000000" "ChaCha64" "{ref.C64_IV}"
+  func [c] [
+    fb/chacha-crypt c "enc" s/span "{ref.RFC_PT}" 0 13
+      func [a] [
+        fb/chacha-crypt c "enc" s/span "{ref.RFC_PT}" 13 s/length "{ref.RFC_PT}"
+          func [b] [ s/print s/+ "CT=" s/+ bin/hex a bin/hex b ]
+          func [e] [ s/print "ERR" ]
+      ]
+      func [e] [ s/print "ERR" ]
+  ]
+  func [e] [ s/print "ERR" ]
+"""
+    rc, out, err = run(split64, ["--fb-test-k", ref.RFC_KEY,
+                                 "--fb-test-counter", "0"])
+    fails += 0 if check("ChaCha64 split 13+101", value(out, "CT") == ref.C64_CT_0 and rc == 0,
+                        f"rc={rc}") else 1
+
+    v3 = ref.vectors("sys.dba")
+    dotted = f"""
+fb/srp-begin "sys.dba" "masterkey"
+  func [r] [
+    fb/srp-proof block-at r 0 "{ref.SALT}" "{v3['B_hex']}"
+      func [p] [ s/print s/+ "M1=" block-at p 0 ]
+      func [e] [ s/print "ERR" ]
+    fb/close block-at r 0 func [z] [none] func [e] [s/print "ERR"]
+  ]
+  func [e] [ s/print "ERR" ]
+"""
+    rc, out, err = run(dotted, ["--fb-test-a", v3["a_hex"]])
+    fails += 0 if check("M1 with non-simple login case",
+                        (value(out, "M1") or "").lower() == v3["M1_hex"] and rc == 0,
+                        f"rc={rc}") else 1
+
     for ctr, expected, label in ((0, ref.C64_CT_0, "0"), (1, ref.C64_CT_1, "1")):
         c64 = f"""
 fb/chacha-open "0000000000000000" "ChaCha64" "{ref.C64_IV}"
@@ -167,6 +219,16 @@ fb/srp-begin "SYSDBA" "masterkey"
                   "OLD-REJECTED", "LOWB-REJECTED"):
         fails += 0 if check(token, token in out, f"rc={rc}") else 1
     fails += 0 if check("rejection exit", rc == 0 and "ERR" not in out and "halt" not in err,
+                        f"rc={rc} err={err!r}") else 1
+
+    big = """
+s/print either sin? judge [ fb/srp-begin mk-string [ 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 ] "x" func [r] [none] func [e] [none] ] [ "BIG-REJECTED" ] [ "BIG-ACCEPTED" ]
+s/print either sin? judge [ fb/chacha-crypt "0000000000000000" "enc" bin/zeros 65537 func [r] [none] func [e] [none] ] [ "BIGBYTES-REJECTED" ] [ "BIGBYTES-ACCEPTED" ]
+"""
+    rc, out, err = run(big)
+    fails += 0 if check("oversized user -> SIN", "BIG-REJECTED" in out and rc == 0,
+                        f"rc={rc} err={err!r}") else 1
+    fails += 0 if check("oversized payload -> SIN", "BIGBYTES-REJECTED" in out and rc == 0,
                         f"rc={rc} err={err!r}") else 1
 
     print(f"\n{CHECKS - fails}/{CHECKS} checks passed")
