@@ -297,3 +297,28 @@ The seven questions in `GLON-BINARY-DIALECT-01-SQL-COORDINATION.md` remain
 open. This capability does not choose SQL value representations; it only
 supplies authentication and wire encryption. Firebird driver work still waits
 for agreement on the binary/SQL interface and Claude's independent acceptance.
+
+## 12. Independent review
+
+An independent reviewer compared the code with the official Firebird sources
+and RFC 8439, and rejected the first implementation for one HIGH and two
+MEDIUM defects:
+
+1. ChaCha restarted at block boundaries, while Firebird's libtomcrypt cipher
+   continues mid-block. Fixed with per-direction 64-byte keystream buffers;
+   the counter advances only when a block is exhausted. Added 33+81 and
+   13+101 split KATs.
+2. The login was uppercased too broadly. Fixed to Firebird's `dpbItemUpper`
+   rule (only ASCII `[A-Za-z0-9_$]`, not starting with a digit; otherwise
+   verbatim). Added `sys.dba` and `1user` vectors.
+3. Oversized fields aborted the CLI. `fb.glon` now checks lengths and handles
+   and raises `SIN! 'fb 'too-large`/`'bad-spec` before queueing; malformed
+   handles and NUL text are also SINs. Request passwords/payloads and result
+   buffers are wiped after use.
+
+The reviewer re-checked and **accepted** the crypto construction and lifecycle;
+the remaining LOW items were then fixed. Final state: `make fb-test` 24/24,
+ASan+UBSan+LSan clean, frozen S1 unchanged, config-test 98/98.
+
+Not verified: a live Firebird 5 server (none available), and actual
+in-memory zeroization beyond code review + sanitizers.
