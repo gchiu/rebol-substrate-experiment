@@ -1,6 +1,6 @@
 # GLON-TCP-03 — acceptance packet
 
-Prepared: 2026-12-12. Branch `tcp-03` = `255c9d9` (design starts at
+Prepared: 2026-12-12. Branch `tcp-03` = `cabcfbd` (design starts at
 `305515f`; TCP-02 `bd4f4cc` accepted as the milestone). No Firebird protocol.
 
 ## Commits
@@ -12,6 +12,7 @@ Prepared: 2026-12-12. Branch `tcp-03` = `255c9d9` (design starts at
 | `41d100f` | GLON-BINARY-DIALECT-01 module, vectors, docs |
 | `963b36d` | acceptance/publication packet |
 | `255c9d9` | defer Windows WSACleanup while resolver workers may run |
+| `cabcfbd` | independent-acceptance errata: resolver write end, Winsock pfd, i64 range |
 
 ## Environment
 
@@ -104,7 +105,7 @@ minimal 130,104; `loop` 130,144; `tcp,loop` 162,472; `http,tcp,loop`
 No push credential is available. Artifacts for publication:
 
 - this packet;
-- `git bundle` of branch `tcp-03` at `255c9d9`;
+- `git bundle` of branch `tcp-03` at `cabcfbd`;
 - the design records under `docs/design/` and the OpenViking resources.
 
 ## Independent acceptance checklist for Claude
@@ -119,3 +120,25 @@ No push credential is available. Artifacts for publication:
 - [ ] Answer the seven coordination questions in
       `GLON-BINARY-DIALECT-01-SQL-COORDINATION.md`.
 - [ ] Approve or reject the binary/dialect interface before Firebird work.
+
+## Independent acceptance errata (fixed in `cabcfbd`)
+
+An independent reviewer reproduced every Linux figure and found:
+
+1. **Resolver write-end race (D1).** The worker could write one byte after
+   the service closed both pipe ends, potentially into a reused descriptor.
+   Fixed: abandon/collect close only the read end; the job owns the write end
+   and `job_unref` closes it when the last owner drops the job.  The job
+   allocation failure path closes both ends itself.
+2. **Winsock uninitialised poll handle (W1).** `tcp_sock pfd` was assigned
+   only in the resolving branch.  Fixed: `tcp_sock pfd = c->fd;`.  The source
+   now cross-compiles with `-O2 -Werror`.
+3. **Winsock EINTR (W2).** Use `WSAGetLastError()` rather than `errno`.
+4. **WASM claim.** `[hi lo]` is native-only because each half is a `u32` and
+   the WASM profile's ±2^27 range cannot represent the constants.  Corrected.
+5. **i64 decimal range.** `i64-from-text` now rejects `2^63` and
+   `-2^63-1` (three added vectors; 66 total).
+
+Windows remains **cross-compiled only**: no Windows runtime was available.
+The Windows workflow is still the acceptance gate.  The Firebird/binary
+interface remains a proposal awaiting a SQL dialect document.
