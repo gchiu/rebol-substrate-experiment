@@ -1,6 +1,6 @@
 # GLON-TCP-03 — acceptance packet
 
-Prepared: 2026-12-12. Branch `tcp-03` = `41d100f` (design starts at
+Prepared: 2026-12-12. Branch `tcp-03` = `255c9d9` (design starts at
 `305515f`; TCP-02 `bd4f4cc` accepted as the milestone). No Firebird protocol.
 
 ## Commits
@@ -10,6 +10,8 @@ Prepared: 2026-12-12. Branch `tcp-03` = `41d100f` (design starts at
 | `305515f` | TCP-03 acceptance/Windows design |
 | `9fbeec5` | bounded resolver pool, Winsock source, tcp-g3 + stress, CI |
 | `41d100f` | GLON-BINARY-DIALECT-01 module, vectors, docs |
+| `963b36d` | acceptance/publication packet |
+| `255c9d9` | defer Windows WSACleanup while resolver workers may run |
 
 ## Environment
 
@@ -24,7 +26,7 @@ Prepared: 2026-12-12. Branch `tcp-03` = `41d100f` (design starts at
 ## Reproduce
 
 ```sh
-cd <checkout of 41d100f>
+cd <checkout of 255c9d9>
 ./check-frozen-s1.sh
 
 make tcp-test            # tcp,loop
@@ -62,8 +64,9 @@ Combined builds (all PASS): full `file,http,tcp,sec,sqlite,net,loop`;
 `http,sec,tcp,loop`; `file,http,tcp,loop`; `sec,sqlite,tcp,loop`;
 `file,sec,sqlite,tcp,loop`.
 
-Independent clean worktree at `41d100f`: frozen, g1, g2, g3, stress, bin,
-config, and the MinGW cross-build all passed with matching sizes.
+Independent clean worktree at `963b36d`/`41d100f`: frozen, g1, g2, g3,
+stress, bin, config, and the MinGW cross-build all passed with matching
+sizes.  `255c9d9` only defers Winsock cleanup on Windows.
 
 ## S1 baseline
 
@@ -101,7 +104,7 @@ minimal 130,104; `loop` 130,144; `tcp,loop` 162,472; `http,tcp,loop`
 No push credential is available. Artifacts for publication:
 
 - this packet;
-- `git bundle` of branch `tcp-03` at `41d100f`;
+- `git bundle` of branch `tcp-03` at `255c9d9`;
 - the design records under `docs/design/` and the OpenViking resources.
 
 ## Independent acceptance checklist for Claude
