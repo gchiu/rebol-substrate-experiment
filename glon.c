@@ -42,11 +42,14 @@
 #ifdef GLON_MODULE_SQLITE
 #include "glon_sqlite.h"
 #endif
+#ifdef GLON_MODULE_TCP
+#include "glon_tcp.h"
+#endif
 #ifdef GLON_MODULE_SEC
 #include "glon_sec.h"
 #include <openssl/crypto.h>
 #endif
-#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC)
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP)
 #define GLON_MODULE_OPTIONS 1
 #endif
 #include <stdio.h>
@@ -169,7 +172,7 @@ static int load_default_libraries(void) {
         if (k == 1) { FILE *f = fopen(path, "r"); if (!f) continue; fclose(f); }
         if (load_library(path) != 0) return -1;
     }
-#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_TASK) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC)
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_TASK) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP)
     /* strings-ext supplies s/from-int, used by the HTTP status JSON and by
      * file.glon's write loop.  It is staged for every build but loaded only
      * when an optional module needs it (GLON-C3-2: the task module too, as in
@@ -226,6 +229,16 @@ static int load_sec_library(void) {
     snprintf(path, sizeof path, "%s/glon-lib/sec.glon", exe_dir);
     if (load_library(path) != 0) return -1;
     sec_loaded = 1;
+    return 0;
+}
+#endif
+#ifdef GLON_MODULE_TCP
+static int tcp_loaded;
+static int load_tcp_library(void) {
+    char path[4096];
+    snprintf(path, sizeof path, "%s/glon-lib/tcp.glon", exe_dir);
+    if (load_library(path) != 0) return -1;
+    tcp_loaded = 1;
     return 0;
 }
 #endif
@@ -306,13 +319,20 @@ typedef struct {
     glon_sqlite_config sqlite;
     int sqlite_report;
 #endif
+#ifdef GLON_MODULE_TCP
+    glon_tcp_config tcp;
+    int tcp_report;
+#endif
 } module_options;
 
 #ifdef GLON_MODULE_SQLITE
 static glon_sqlite_service sqlite_service;
 #endif
+#ifdef GLON_MODULE_TCP
+static glon_tcp_service *tcp_service;
+#endif
 
-#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_NET)
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_TCP)
 static int parse_uint_opt(const char *s, unsigned *out) {
     char *end = NULL;
     unsigned long v = strtoul(s, &end, 10);
@@ -335,6 +355,9 @@ static void module_options_init(module_options *o) {
 #endif
 #ifdef GLON_MODULE_SQLITE
     glon_sqlite_config_default(&o->sqlite);
+#endif
+#ifdef GLON_MODULE_TCP
+    glon_tcp_config_default(&o->tcp);
 #endif
 }
 
@@ -366,6 +389,12 @@ static void module_usage(void) {
         " [--io-root DIR] [--allow-file-read] [--allow-file-write]");
 #endif
     fprintf(stderr, " [--sqlite-report]");
+#endif
+#ifdef GLON_MODULE_TCP
+    fprintf(stderr,
+        " [--allow-tcp] [--tcp-allow-host HOST]... [--tcp-allow-port PORT]...\n"
+        "            [--tcp-max-conns N] [--tcp-max-read BYTES] [--tcp-connect-timeout MS]\n"
+        "            [--tcp-io-timeout MS] [--tcp-short-write BYTES] [--tcp-report]");
 #endif
 #ifdef R0S1_HOST_VALUES
     fprintf(stderr, " [--host-bridge source|native]");
@@ -466,6 +495,36 @@ static int parse_module_options(int argc, char **argv, int *first_file,
             o->net.max_body_hard = v;
         } else if (!strcmp(a, "--net-report")) {
             o->net.report = 1;
+        }
+#endif
+#ifdef GLON_MODULE_TCP
+        else if (!strcmp(a, "--allow-tcp")) {
+            o->tcp.allow = 1;
+        } else if (!strcmp(a, "--tcp-allow-host")) {
+            if (++i >= argc || !argv[i][0] || o->tcp.nhosts >= GLON_TCP_MAX_ALLOW_HOSTS) return -1;
+            o->tcp.hosts[o->tcp.nhosts++] = argv[i];
+        } else if (!strcmp(a, "--tcp-allow-port")) {
+            unsigned v;
+            if (++i >= argc || parse_uint_opt(argv[i], &v) || v == 0 || v > 65535 ||
+                o->tcp.nports >= GLON_TCP_MAX_ALLOW_PORTS) return -1;
+            o->tcp.ports[o->tcp.nports++] = v;
+        } else if (!strcmp(a, "--tcp-max-conns")) {
+            unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v == 0) return -1;
+            o->tcp.max_conns = v;
+        } else if (!strcmp(a, "--tcp-max-read")) {
+            unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v == 0) return -1;
+            o->tcp.max_read = v;
+        } else if (!strcmp(a, "--tcp-connect-timeout")) {
+            unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v > GLON_TCP_TIMEOUT_MAX) return -1;
+            o->tcp.connect_timeout_ms = v;
+        } else if (!strcmp(a, "--tcp-io-timeout")) {
+            unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v > GLON_TCP_TIMEOUT_MAX) return -1;
+            o->tcp.io_timeout_ms = v;
+        } else if (!strcmp(a, "--tcp-short-write")) {
+            unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v == 0) return -1;
+            o->tcp.short_write = v;
+        } else if (!strcmp(a, "--tcp-report")) {
+            o->tcp_report = 1;
         }
 #endif
 #if defined(GLON_MODULE_SQLITE) && !defined(GLON_MODULE_FILE)
@@ -1125,7 +1184,7 @@ static int drain_net(const glon_net_policy *pol, void *io_user, int *progress_do
  * empty.  Replies use the host value builder with --host-bridge native and
  * Glon source otherwise (the source form cannot carry a value of 512 bytes
  * or more: the parser's block limit). */
-#if (defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC)) && !defined(GLON_MODULE_FILE)
+#if (defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP)) && !defined(GLON_MODULE_FILE)
 /* builds without the file module have no shared runner */
 static int run_expression(const char *src, r0_s1_outcome *oc) {
     cell save_lhp = M[GC_LOADER_HP];
@@ -1142,7 +1201,7 @@ static int run_expression(const char *src, r0_s1_outcome *oc) {
 }
 #endif
 
-#if defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC)
+#if defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP)
 /* ACCT-R R2: with --http-bridge a sec/SQLite callback that raises an uncaught
  * SIN! fails only its own request: it is reported and the drain goes on
  * (sqlite/reply and sec/reply finish their bookkeeping before the callback
@@ -1653,6 +1712,357 @@ static int drain_sec(char *err, size_t errcap) {
 
 #endif /* GLON_MODULE_SEC */
 
+#ifdef GLON_MODULE_TCP
+/* ---- optional TCP transport host driver --------------------------------- */
+
+#define TCP_MAX_FIELDS 7
+#define TCP_REPLY_SRC_CAP 8192
+
+static int tcp_cell_len(cell v, size_t *n, char *err, size_t errcap, const char *what) {
+    if (r0_tag(v) != T_STRING) {
+        snprintf(err, errcap, "tcp %s is not a STRING!", what);
+        return -1;
+    }
+    cell sp = r0_untag(v);
+    cell sl = M[sp];
+    if (sl < 0) {
+        snprintf(err, errcap, "tcp %s length", what);
+        return -1;
+    }
+    *n = (size_t)sl;
+    return 0;
+}
+
+static int tcp_cell_copy(cell v, unsigned char *dst, size_t cap, size_t *out,
+                         char *err, size_t errcap, const char *what) {
+    size_t n = 0;
+    if (tcp_cell_len(v, &n, err, errcap, what) != 0) return -1;
+    if (n > cap) {
+        snprintf(err, errcap, "tcp %s too large", what);
+        return -1;
+    }
+    cell sp = r0_untag(v);
+    for (size_t i = 0; i < n; i++) dst[i] = (unsigned char)M[sp + 1 + i];
+    *out = n;
+    return 0;
+}
+
+static int tcp_cell_u32(cell v, unsigned *out, char *err, size_t errcap,
+                        const char *what) {
+    size_t n = 0;
+    if (tcp_cell_len(v, &n, err, errcap, what) != 0) return -1;
+    if (n == 0 || n > 10) {
+        snprintf(err, errcap, "tcp %s integer", what);
+        return -1;
+    }
+    cell sp = r0_untag(v);
+    unsigned long vv = 0;
+    for (size_t i = 0; i < n; i++) {
+        unsigned c = (unsigned)M[sp + 1 + i];
+        if (c < '0' || c > '9') {
+            snprintf(err, errcap, "tcp %s integer", what);
+            return -1;
+        }
+        vv = vv * 10u + (c - '0');
+        if (vv > 0xfffffffful) {
+            snprintf(err, errcap, "tcp %s integer", what);
+            return -1;
+        }
+    }
+    *out = (unsigned)vv;
+    return 0;
+}
+
+static int tcp_copy_handle(glon_tcp_request *req, cell v, char *err, size_t errcap) {
+    size_t n = 0;
+    if (tcp_cell_copy(v, req->handle, 16, &n, err, errcap, "handle") != 0) return -1;
+    if (n != 16) {
+        snprintf(err, errcap, "tcp handle must be 16 hex bytes");
+        return -1;
+    }
+    return 0;
+}
+
+static int take_tcp_request(glon_tcp_request *req, unsigned *id,
+                            int *pending, char *err, size_t errcap) {
+    static const char expr[] = "[ tcp/take-request ]";
+    r0_s1_outcome oc;
+    (void)run_expression(expr, &oc);
+    *pending = 0;
+    if (oc.status != R0S1_OUT_OK) {
+        snprintf(err, errcap, "tcp/take-request failed (status %d)", oc.status);
+        return -1;
+    }
+    if (oc.count <= 0 ||
+        (oc.count == 1 && r0_s1_result(0, oc.count) == R0_NONE))
+        return 0;
+    if (oc.count != 1 || r0_tag(r0_s1_result(0, oc.count)) != T_BLOCK) {
+        snprintf(err, errcap, "tcp/take-request did not return a BLOCK or NONE");
+        return -1;
+    }
+    cell p = r0_untag(r0_s1_result(0, oc.count));
+    if (M[p] != 3) {
+        snprintf(err, errcap, "tcp/take-request block shape");
+        return -1;
+    }
+    cell idv = M[p + BLK_DATA];
+    cell opv = M[p + BLK_DATA + 1];
+    cell fields = M[p + BLK_DATA + 2];
+    if (r0_tag(idv) != T_INT || r0_tag(opv) != T_INT || r0_tag(fields) != T_BLOCK) {
+        snprintf(err, errcap, "tcp/take-request field types");
+        return -1;
+    }
+    uint32_t rid = (uint32_t)int_val(idv);
+    unsigned op = (unsigned)int_val(opv);
+    if (rid == 0 || op < GLON_TCP_OP_OPEN || op > GLON_TCP_OP_SET_TIMEOUT) {
+        snprintf(err, errcap, "tcp/take-request id/op");
+        return -1;
+    }
+    cell fp = r0_untag(fields);
+    cell nf = M[fp];
+    if (nf < 0 || nf > TCP_MAX_FIELDS) {
+        snprintf(err, errcap, "tcp/take-request too many fields");
+        return -1;
+    }
+    memset(req, 0, sizeof *req);
+    req->op = op;
+    req->id = rid;
+    unsigned v = 0;
+    switch (op) {
+    case GLON_TCP_OP_OPEN: {
+        if (nf != 7) { snprintf(err, errcap, "tcp/open field count"); return -1; }
+        size_t hn = 0;
+        if (tcp_cell_copy(M[fp + BLK_DATA], (unsigned char *)req->host,
+                          GLON_TCP_HOST_CAP, &hn, err, errcap, "host") != 0)
+            return -1;
+        if (hn == 0) { snprintf(err, errcap, "tcp/open host"); return -1; }
+        for (size_t i = 0; i < hn; i++)
+            if (req->host[i] == 0) { snprintf(err, errcap, "tcp/open host"); return -1; }
+        req->host[hn] = 0;
+        if (tcp_cell_u32(M[fp + BLK_DATA + 1], &v, err, errcap, "port") ||
+            v == 0 || v > 65535) {
+            snprintf(err, errcap, "tcp/open port"); return -1;
+        }
+        req->port = v;
+        if (tcp_cell_u32(M[fp + BLK_DATA + 2], &v, err, errcap, "timeout") ||
+            v > GLON_TCP_TIMEOUT_MAX) {
+            snprintf(err, errcap, "tcp/open timeout"); return -1;
+        }
+        req->timeout_ms = v;
+        if (tcp_cell_u32(M[fp + BLK_DATA + 3], &v, err, errcap, "connect-timeout") ||
+            v > GLON_TCP_TIMEOUT_MAX) {
+            snprintf(err, errcap, "tcp/open connect-timeout"); return -1;
+        }
+        req->connect_timeout_ms = v;
+        if (tcp_cell_u32(M[fp + BLK_DATA + 4], &v, err, errcap, "max-read") || v == 0) {
+            snprintf(err, errcap, "tcp/open max-read"); return -1;
+        }
+        req->max_read = v;
+        if (tcp_cell_u32(M[fp + BLK_DATA + 5], &v, err, errcap, "nodelay") || v > 1) {
+            snprintf(err, errcap, "tcp/open nodelay"); return -1;
+        }
+        req->nodelay = (int)v;
+        if (tcp_cell_u32(M[fp + BLK_DATA + 6], &v, err, errcap, "keepalive") || v > 1) {
+            snprintf(err, errcap, "tcp/open keepalive"); return -1;
+        }
+        req->keepalive = (int)v;
+        break;
+    }
+    case GLON_TCP_OP_READ:
+        if (nf != 2) { snprintf(err, errcap, "tcp/read field count"); return -1; }
+        if (tcp_copy_handle(req, M[fp + BLK_DATA], err, errcap) != 0) return -1;
+        if (tcp_cell_u32(M[fp + BLK_DATA + 1], &v, err, errcap, "max") || v == 0) {
+            snprintf(err, errcap, "tcp/read max"); return -1;
+        }
+        req->max_read = v;
+        break;
+    case GLON_TCP_OP_WRITE: {
+        if (nf != 2) { snprintf(err, errcap, "tcp/write field count"); return -1; }
+        if (tcp_copy_handle(req, M[fp + BLK_DATA], err, errcap) != 0) return -1;
+        size_t bn = 0;
+        if (tcp_cell_copy(M[fp + BLK_DATA + 1], req->payload, GLON_TCP_MAX_WRITE,
+                          &bn, err, errcap, "write payload") != 0)
+            return -1;
+        req->bytes = req->payload;
+        req->bytes_len = bn;
+        break;
+    }
+    case GLON_TCP_OP_CLOSE:
+    case GLON_TCP_OP_CANCEL:
+    case GLON_TCP_OP_STATE:
+        if (nf != 1) { snprintf(err, errcap, "tcp handle field count"); return -1; }
+        if (tcp_copy_handle(req, M[fp + BLK_DATA], err, errcap) != 0) return -1;
+        break;
+    case GLON_TCP_OP_SET_TIMEOUT:
+        if (nf != 2) { snprintf(err, errcap, "tcp/set-timeout field count"); return -1; }
+        if (tcp_copy_handle(req, M[fp + BLK_DATA], err, errcap) != 0) return -1;
+        if (tcp_cell_u32(M[fp + BLK_DATA + 1], &v, err, errcap, "ms") ||
+            v > GLON_TCP_TIMEOUT_MAX) {
+            snprintf(err, errcap, "tcp/set-timeout ms"); return -1;
+        }
+        req->timeout_ms = v;
+        break;
+    default:
+        snprintf(err, errcap, "tcp unknown op");
+        return -1;
+    }
+    *id = rid;
+    *pending = 1;
+    return 0;
+}
+
+static int tcp_append_bytes_expr(char *src, size_t cap, int *used,
+                                 const unsigned char *bytes, size_t len) {
+    int n = *used;
+    if (n < 0 || (size_t)n >= cap) return -1;
+    n += snprintf(src + n, cap - (size_t)n, "mk-string [");
+    if (n < 0 || (size_t)n >= cap) return -1;
+    for (size_t i = 0; i < len; i++) {
+        n += snprintf(src + n, cap - (size_t)n, " %u", (unsigned)bytes[i]);
+        if (n < 0 || (size_t)n >= cap) return -1;
+    }
+    n += snprintf(src + n, cap - (size_t)n, " ]");
+    if (n < 0 || (size_t)n >= cap) return -1;
+    *used = n;
+    return 0;
+}
+
+#ifdef R0S1_HOST_VALUES
+static int run_tcp_reply_native(unsigned id, int op, const glon_tcp_result *r,
+                                char *err, size_t errcap) {
+    r0_s1_hv h;
+    r0_s1_hv_begin(&h);
+    cell e[7];
+    size_t n = 0;
+    e[n++] = r0_s1_hv_word(&h, "tcp/reply");
+    e[n++] = r0_s1_hv_int(&h, (long long)id);
+    e[n++] = r0_s1_hv_lit(&h, glon_tcp_status_word(r->status));
+    if (r->status == GLON_TCP_OK && op == GLON_TCP_OP_OPEN) {
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, r->handle, 16);
+        e[n++] = r0_s1_hv_lit(&h, "open");
+    } else if (r->status == GLON_TCP_OK && op == GLON_TCP_OP_READ) {
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, r->data, r->len);
+        e[n++] = r0_s1_hv_lit(&h, r->state[0] ? r->state : "open");
+    } else if (r->status == GLON_TCP_OK && op == GLON_TCP_OP_WRITE) {
+        e[n++] = r0_s1_hv_int(&h, (long long)r->count);
+        e[n++] = r0_s1_hv_lit(&h, r->state[0] ? r->state : "open");
+    } else if (r->status == GLON_TCP_OK && op == GLON_TCP_OP_STATE) {
+        e[n++] = r0_s1_hv_lit(&h, r->state[0] ? r->state : "closed");
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, NULL, 0);
+    } else if (r->status == GLON_TCP_OK) {
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, NULL, 0);
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, NULL, 0);
+    } else {
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, (const unsigned char *)r->error, strlen(r->error));
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, NULL, 0);
+    }
+    cell prog = r0_s1_hv_block(&h, e, n);
+    return run_hv_program(&h, prog, "tcp/reply", err, errcap);
+}
+#endif
+
+static int run_tcp_reply(unsigned id, int op, const glon_tcp_result *r,
+                         char *err, size_t errcap) {
+#ifdef R0S1_HOST_VALUES
+    /* TCP is binary-safe by default: never route arbitrary payloads through
+     * the source parser's block limit. */
+    return run_tcp_reply_native(id, op, r, err, errcap);
+#endif
+    char src[TCP_REPLY_SRC_CAP];
+    int n = snprintf(src, sizeof src, "[ tcp/reply %u '%s ",
+                     id, glon_tcp_status_word(r->status));
+    if (n < 0 || (size_t)n >= sizeof src) return -1;
+    if (r->status != GLON_TCP_OK) {
+        if (r->len > 480 || strlen(r->error) > 480) return -1;
+        if (tcp_append_bytes_expr(src, sizeof src, &n, (const unsigned char *)r->error,
+                                  strlen(r->error)) != 0) return -1;
+        n += snprintf(src + n, sizeof src - (size_t)n, " mk-string [ ]");
+    } else if (op == GLON_TCP_OP_OPEN) {
+        if (tcp_append_bytes_expr(src, sizeof src, &n, r->handle, 16) != 0) return -1;
+        n += snprintf(src + n, sizeof src - (size_t)n, " 'open");
+    } else if (op == GLON_TCP_OP_READ) {
+        if (r->len > 480) {
+            snprintf(err, errcap, "tcp read over 480 bytes needs --host-bridge native");
+            return -1;
+        }
+        if (tcp_append_bytes_expr(src, sizeof src, &n, r->data, r->len) != 0) return -1;
+        n += snprintf(src + n, sizeof src - (size_t)n, " '%s", r->state[0] ? r->state : "open");
+    } else if (op == GLON_TCP_OP_WRITE) {
+        n += snprintf(src + n, sizeof src - (size_t)n, " %zu '%s",
+                      r->count, r->state[0] ? r->state : "open");
+    } else if (op == GLON_TCP_OP_STATE) {
+        n += snprintf(src + n, sizeof src - (size_t)n, " '%s mk-string [ ]",
+                      r->state[0] ? r->state : "closed");
+    } else {
+        n += snprintf(src + n, sizeof src - (size_t)n, " mk-string [ ] mk-string [ ]");
+    }
+    if (n < 0 || (size_t)n >= sizeof src) return -1;
+    n += snprintf(src + n, sizeof src - (size_t)n, " ]");
+    if (n < 0 || (size_t)n >= sizeof src) return -1;
+    r0_s1_outcome oc;
+    (void)run_expression(src, &oc);
+    return callback_outcome(&oc, "tcp/reply", err, errcap);
+}
+
+/* One operation at a time.  The Glon module queues requests; a callback may
+ * queue the next one, which this loop picks up after replying. */
+static int drain_tcp(glon_tcp_service *svc, int report, char *err, size_t errcap) {
+    int processed = 0;
+    for (;;) {
+        int submitted = 0;
+        glon_tcp_result r;
+        /* Submit every request the callbacks have queued.  This is what lets a
+         * cancel/close overtake a pending read on the same connection and lets
+         * several connections be opened before any one completes. */
+        for (;;) {
+            glon_tcp_request req;
+            unsigned id = 0;
+            int pending = 0;
+            if (take_tcp_request(&req, &id, &pending, err, errcap) != 0)
+                return -1;
+            if (!pending) break;
+            submitted = 1;
+            int ready = glon_tcp_execute(svc, &req, &r, err, errcap);
+            if (ready < 0) return -1;
+            if (ready) {
+                if (run_tcp_reply(id, req.op, &r, err, errcap) != 0) return -1;
+                processed = 1;
+            }
+        }
+        /* Deliver completions already queued (cancel/close or immediate ops). */
+        while (glon_tcp_pop(svc, &r)) {
+            if (run_tcp_reply(r.id, r.op, &r, err, errcap) != 0) return -1;
+            processed = 1;
+        }
+        if (!glon_tcp_busy(svc)) {
+            if (report && processed)
+                fprintf(stderr, "glon: tcp: connections=%u pending=%u\n",
+                        glon_tcp_connections(svc), glon_tcp_pending(svc));
+            return processed;
+        }
+        if (!submitted) {
+            int n = glon_tcp_step(svc, -1, err, errcap);
+            if (n < 0) return -1;
+            if (n == 0 && !glon_tcp_busy(svc) && !glon_tcp_pending(svc)) {
+                /* deadline handling may have queued nothing; loop to pop. */
+                continue;
+            }
+        }
+        while (glon_tcp_pop(svc, &r)) {
+            if (run_tcp_reply(r.id, r.op, &r, err, errcap) != 0) return -1;
+            processed = 1;
+        }
+    }
+}
+#endif /* GLON_MODULE_TCP */
+
 #if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
 /* Drain every pre-response service until all queues are empty.  A callback may
  * enqueue another service, so both are polled again after each turn. */
@@ -1885,6 +2295,19 @@ int main(int argc, char **argv) {
         }
     }
 #endif
+#ifdef GLON_MODULE_TCP
+    {
+        char tcp_err[256];
+        if (glon_tcp_init(&tcp_service, &opts.tcp, tcp_err, sizeof tcp_err) != 0) {
+            fprintf(stderr, "glon: tcp: %s\n", tcp_err);
+            return 2;
+        }
+        if (opts.tcp_report)
+            fprintf(stderr, "glon: tcp: %s; max_conns=%u max_read=%u\n",
+                    opts.tcp.allow ? "allowed" : "denied (no --allow-tcp)",
+                    opts.tcp.max_conns, opts.tcp.max_read);
+    }
+#endif
 
     int rc = 0;
 #ifdef GLON_MODULE_FILE
@@ -1903,6 +2326,11 @@ int main(int argc, char **argv) {
 #ifdef GLON_MODULE_SEC
         if (!sec_loaded && strstr(src, "sec/")) {
             if (load_sec_library() != 0) { free(src); rc = 2; break; }
+        }
+#endif
+#ifdef GLON_MODULE_TCP
+        if (!tcp_loaded && strstr(src, "tcp/")) {
+            if (load_tcp_library() != 0) { free(src); rc = 2; break; }
         }
 #endif
         strip_comments(src);
@@ -1961,6 +2389,15 @@ int main(int argc, char **argv) {
             char se[512];
             if (drain_pre(se, sizeof se) < 0) {
                 fprintf(stderr, "glon: sec/sqlite: %s\n", se);
+                rc = 1; break;
+            }
+        }
+#endif
+#ifdef GLON_MODULE_TCP
+        if (tcp_loaded) {
+            char te[512];
+            if (drain_tcp(tcp_service, opts.tcp_report, te, sizeof te) < 0) {
+                fprintf(stderr, "glon: tcp: %s\n", te);
                 rc = 1; break;
             }
         }
@@ -2043,6 +2480,14 @@ int main(int argc, char **argv) {
         if (opts.sqlite_report)
             fprintf(stderr, "glon: sqlite: closed_dbs=%u finalized_stmts=%u\n",
                     dbs, stmts);
+    }
+#endif
+#ifdef GLON_MODULE_TCP
+    {
+        unsigned closed = 0, cancelled = 0;
+        glon_tcp_destroy(tcp_service, &closed, &cancelled);
+        if (opts.tcp_report)
+            fprintf(stderr, "glon: tcp: closed=%u cancelled=%u\n", closed, cancelled);
     }
 #endif
 

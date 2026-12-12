@@ -1,0 +1,8 @@
+tcp — native TCP transport vocabulary
+
+The Glon side of the optional tcp capability: open, read, write, state, close,
+cancel and set-timeout. It keeps one outstanding operation per connection,
+surfaces partial reads and writes, and never parses a protocol.
+
+The host owns non-blocking sockets and opaque handles; framing belongs to the
+module above it. The capability is denied by default.
