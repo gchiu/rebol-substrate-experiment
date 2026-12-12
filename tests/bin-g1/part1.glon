@@ -1,0 +1,59 @@
+;; tests/bin-g1/tests.glon - GLON-BIN-01 acceptance vectors.
+;; Run after strings-ext, loop and modules/bin.glon.
+[
+bin/t-fails: 0
+bin/t-count: 0
+bin/t-check: func [name cond] [
+    bin/t-count: + bin/t-count 1
+    either cond [ s/print s/+ "ok " name ] [
+        bin/t-fails: + bin/t-fails 1
+        s/print s/+ "FAIL " name
+    ]
+]
+
+bin/t-hi: func [v] [ block-at v 0 ]
+bin/t-lo: func [v] [ block-at v 1 ]
+
+;; integers, both byte orders
+bin/t-check "u16be" str-eq bin/hex bin/u16be 4660 "1234"
+bin/t-check "u16le" str-eq bin/hex bin/u16le 4660 "3412"
+bin/t-check "u32be" str-eq bin/hex bin/u32be 2309737967 "89abcdef"
+bin/t-check "u32le" str-eq bin/hex bin/u32le 2309737967 "efcdab89"
+bin/t-check "u64be" str-eq bin/hex bin/u64be 19088743 2309737967 "0123456789abcdef"
+bin/t-check "u64le" str-eq bin/hex bin/u64le 19088743 2309737967 "efcdab8967452301"
+bin/t-check "i8" str-eq bin/hex bin/i8 -1 "ff"
+bin/t-check "i16be" str-eq bin/hex bin/i16be -2 "fffe"
+bin/t-check "i32le" str-eq bin/hex bin/i32le -2 "feffffff"
+
+;; decoding
+bin/t-check "get-u16be" = bin/get-u16be bin/unhex "1234" 0 4660
+bin/t-check "get-u16le" = bin/get-u16le bin/unhex "3412" 0 4660
+bin/t-check "get-u32be" = bin/get-u32be bin/unhex "89abcdef" 0 2309737967
+bin/t-check "get-u32le" = bin/get-u32le bin/unhex "efcdab89" 0 2309737967
+bin/t-v: bin/get-u64be bin/unhex "0123456789abcdef" 0
+bin/t-check "get-u64be-hi" = bin/t-hi bin/t-v 19088743
+bin/t-check "get-u64be-lo" = bin/t-lo bin/t-v 2309737967
+bin/t-v: bin/get-u64le bin/unhex "efcdab8967452301" 0
+bin/t-check "get-u64le-hi" = bin/t-hi bin/t-v 19088743
+bin/t-check "get-u64le-lo" = bin/t-lo bin/t-v 2309737967
+bin/t-check "get-i16be" = bin/get-i16be bin/unhex "fffe" 0 -2
+bin/t-check "get-i32le" = bin/get-i32le bin/unhex "feffffff" 0 -2
+
+
+;; lossless 64-bit decimal text
+bin/t-check "u64-text-0" str-eq bin/u64-text 0 0 "0"
+bin/t-check "u64-text-32" str-eq bin/u64-text 0 4294967295 "4294967295"
+bin/t-check "u64-text-2^32" str-eq bin/u64-text 1 0 "4294967296"
+bin/t-check "u64-text-max" str-eq bin/u64-text 4294967295 4294967295 "18446744073709551615"
+bin/t-check "i64-text--1" str-eq bin/i64-text 4294967295 4294967295 "-1"
+bin/t-check "i64-text--2^32" str-eq bin/i64-text 4294967295 0 "-4294967296"
+bin/t-check "i64-text-min" str-eq bin/i64-text 2147483648 0 "-9223372036854775808"
+bin/t-v: bin/u64-from-text "18446744073709551615"
+bin/t-check "u64-from-max-hi" = bin/t-hi bin/t-v 4294967295
+bin/t-check "u64-from-max-lo" = bin/t-lo bin/t-v 4294967295
+bin/t-v: bin/i64-from-text "-9223372036854775808"
+bin/t-check "i64-from-min-hi" = bin/t-hi bin/t-v 2147483648
+bin/t-check "i64-from-min-lo" = bin/t-lo bin/t-v 0
+bin/t-v: bin/i64-from-text "-0"
+bin/t-check "i64-from--0" = bin/t-hi bin/t-v 0
+]

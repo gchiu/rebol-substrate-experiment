@@ -1,0 +1,28 @@
+[
+;; builder: bounded chunks and bytes
+bin/t-b: bin/builder
+bin/add bin/t-b bin/u16be 1
+bin/add bin/t-b bin/u64be 2 3
+bin/add bin/t-b bin/xdr "abc"
+bin/t-check "builder-length" = bin/length bin/t-b 18
+bin/t-check "builder-bytes" str-eq bin/hex bin/bytes bin/t-b "000100000002000000030000000361626300"
+bin/t-e: judge [ bin/add bin/t-b bin/zeros 65536 ]
+bin/t-check "builder-byte-limit" sin? bin/t-e
+bin/t-b: bin/builder
+bin/t-e: judge [
+    loop/repeat 33 [ bin/add bin/t-b "" ]
+]
+bin/t-check "builder-chunk-limit" sin? bin/t-e
+
+
+;; hexadecimal and embedded NUL / high bytes
+bin/t-check "hex-embedded" str-eq bin/hex mk-string [ 0 1 255 ] "0001ff"
+bin/t-check "unhex-embedded" str-eq bin/hex bin/unhex "0001FF" "0001ff"
+bin/t-check "unhex-odd" sin? judge [ bin/unhex "abc" ]
+bin/t-check "xdr-padding-check" sin? judge [ bin/get-xdr bin/unhex "0000000161000001" 0 ]
+bin/t-check "u64-overflow" sin? judge [ bin/u64-from-text "18446744073709551616" ]
+
+
+s/print s/+ "BIN-TESTS " either = bin/t-fails 0 [ "PASS " ] [ "FAIL " ]
+s/print s/from-int bin/t-count
+]
