@@ -50,6 +50,18 @@ fb/check-len: func [s max what] [
     either > s/length s max [ raise create-sin 'fb 'too-large what ] [ none ]
 ]
 
+fb/check-handle: func [s what] [
+    either = 16 s/length s [ none ] [ raise create-sin 'fb 'bad-spec what ]
+]
+
+fb/check-text: func [s what] [
+    fb-i: 0
+    loop/repeat s/length s [
+        either = 0 s/at s fb-i [ raise create-sin 'fb 'bad-spec what ] [ none ]
+        fb-i: + fb-i 1
+    ]
+]
+
 fb/request: func [op fields success failure] [
     either >= fb/count fb/max-pending [
         raise create-sin 'fb 'capacity none
@@ -115,6 +127,8 @@ fb/srp-begin: func [user password success failure] [
     either s/raw-string? password [ none ] [ raise create-sin 'fb 'bad-spec 'password ]
     fb/check-len user 63 'user
     fb/check-len password 255 'password
+    fb/check-text user 'user
+    fb/check-text password 'password
     fb/request 1 reduce [ user password ] :success :failure
 ]
 
@@ -122,13 +136,17 @@ fb/srp-proof: func [handle salt b success failure] [
     either s/raw-string? handle [ none ] [ raise create-sin 'fb 'bad-spec 'handle ]
     either s/raw-string? salt [ none ] [ raise create-sin 'fb 'bad-spec 'salt ]
     either s/raw-string? b [ none ] [ raise create-sin 'fb 'bad-spec 'b ]
+    fb/check-handle handle 'handle
     fb/check-len salt 256 'salt
     fb/check-len b 512 'b
+    fb/check-text salt 'salt
+    fb/check-text b 'b
     fb/request 2 reduce [ handle salt b ] :success :failure
 ]
 
 fb/close: func [handle success failure] [
     either s/raw-string? handle [ none ] [ raise create-sin 'fb 'bad-spec 'handle ]
+    fb/check-handle handle 'handle
     fb/request 3 reduce [ handle ] :success :failure
 ]
 
@@ -136,8 +154,11 @@ fb/chacha-open: func [session plugin iv success failure] [
     either s/raw-string? session [ none ] [ raise create-sin 'fb 'bad-spec 'session ]
     either s/raw-string? plugin [ none ] [ raise create-sin 'fb 'bad-spec 'plugin ]
     either s/raw-string? iv [ none ] [ raise create-sin 'fb 'bad-spec 'iv ]
+    fb/check-handle session 'session
     fb/check-len plugin 16 'plugin
     fb/check-len iv 64 'iv
+    fb/check-text plugin 'plugin
+    fb/check-text iv 'iv
     fb/request 4 reduce [ session plugin iv ] :success :failure
 ]
 
@@ -145,8 +166,10 @@ fb/chacha-crypt: func [cipher direction bytes success failure] [
     either s/raw-string? cipher [ none ] [ raise create-sin 'fb 'bad-spec 'cipher ]
     either s/raw-string? direction [ none ] [ raise create-sin 'fb 'bad-spec 'direction ]
     either s/raw-string? bytes [ none ] [ raise create-sin 'fb 'bad-spec 'bytes ]
+    fb/check-handle cipher 'cipher
     fb/check-len direction 7 'direction
     fb/check-len bytes 65536 'bytes
+    fb/check-text direction 'direction
     fb/request 5 reduce [ cipher direction bytes ] :success :failure
 ]
 ]

@@ -47,9 +47,10 @@ def fixed_b():
 
 
 def fb_upper(name):
-    if all((c.isascii() and (c.isalnum() or c in "_$")) for c in name):
-        return name.upper()
-    return name
+    simple = all((c.isascii() and (c.isalnum() or c in "_$")) for c in name)
+    if name and name[0].isdigit():
+        simple = False
+    return name.upper() if simple else name
 
 
 def vectors(user=USER, password=PASSWORD, salt=SALT):

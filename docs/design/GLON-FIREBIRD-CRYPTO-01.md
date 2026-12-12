@@ -55,8 +55,8 @@ M1 = H256(min(H1(N)^H1(g) mod N) || min(H1(UPPER(user))) ||
 - The exponent `a + u*x` is reduced modulo N, deviating from the RFC. Reproduce.
 - `a` is 128 random bytes reduced modulo N; A must be > 1.
 - The login follows Firebird's `dpbItemUpper`: it is uppercased only when
-  every character is ASCII `[A-Za-z0-9_$]`; otherwise the name is hashed
-  verbatim. Quoted names are unquoted before this layer. The password is raw
+  every character is ASCII `[A-Za-z0-9_$]` and it does **not** start with a
+  digit; otherwise the name is hashed verbatim. Quoted names are unquoted before this layer. The password is raw
   bytes, never case-folded.
 - Salt on the wire is an **ASCII hex string**, not raw salt bytes; it is hashed
   as that text. B is an ASCII hex string.
@@ -117,7 +117,7 @@ fb/chacha-open session_handle plugin iv_hex success failure
     -> success cipher_handle               ; key stays in the host
 
 fb/chacha-crypt cipher_handle direction bytes success failure
-    direction: 'enc | 'dec; returns same-length bytes; counter advances
+    direction: "enc" | "dec"; returns same-length bytes; counter advances
 ```
 
 `fb/close` is the single close operation for SRP, session and cipher handles.
@@ -131,7 +131,9 @@ fb/chacha-crypt cipher_handle direction bytes success failure
 
 ## 6. Secret lifecycle
 
-- Secrets live in `sodium_malloc` guarded memory, not ordinary heap copies.
+- Secrets live in `sodium_malloc` guarded memory; request copies are transient
+and wiped after every call.  The originating Glon string itself is managed
+memory that the host cannot wipe.
 - `sodium_memzero` runs before `sodium_free` on every secret buffer, BIGNUM
   (`BN_clear_free`) and digest context.
 - `fb/srp-proof` wipes the password, `a`, `x`, `u`, and `S` immediately after
@@ -201,7 +203,7 @@ Files:
 - `glon_fb_crypto.c` / `.h` — OpenSSL BIGNUM/SHA and libsodium ChaCha;
 - `modules/fb.glon` — request queue and opaque-handle vocabulary;
 - `tests/fb-g1/reference.py` — independent Python SRP256 reference;
-- `tests/fb-g1/run.py` — 21-check acceptance harness;
+- `tests/fb-g1/run.py` — 24-check acceptance harness;
 - `config/options/firebird.option`, `config/libraries/fb.library`,
   `config/deps/libsodium.dep` and help files;
 - Makefile `MODULES=firebird` and `make fb-test`.
@@ -237,13 +239,15 @@ K  0de855361e61d9d8f8c130358b4fd40cc63ecd47   (never returned)
 
 ### 11.3 Lifecycle, fallback and cleanup
 
-`make fb-test`: **21/21**. It checks:
+`make fb-test`: **24/24**. It checks:
 
 - A/M1/session ChaCha ciphertext and round trip;
 - M1 for a user whose SHA-1 starts 0x00 (minimal H(user) bytes);
-- M1 for a non-simple login (`sys.dba`), which Firebird does not uppercase;
+- M1 for non-simple logins (`sys.dba`, `1user`), which Firebird does not
+  uppercase;
 - RFC 8439 split 33+81 and ChaCha64 split 13+101 calls (mid-block carry);
-- oversized user/payload rejected as `SIN!`, not a process abort;
+- oversized user/payload, short handles and NUL credentials rejected as
+  `SIN!`, not a process abort;
 - RFC 8439 and both ChaCha64 counters;
 - Arc4 → `SIN! 'fb 'unsupported` (never selected);
 - close then close → `'stale-handle`;
@@ -267,8 +271,8 @@ the password or the cipher key from the Glon side.
 
 The capability adds **32,728 bytes** over `loop`; OpenSSL and libsodium are
 shared libraries, not bundled. `config-check` with `firebird loop` passes;
-the library costs are 0 code cells, 1,720 loader cells, 17 globals,
-57 symbols and 12 sites. `config-test` passes 98/98.
+the library costs are 0 code cells, 1,920 loader cells, 19 globals,
+61 symbols and 14 sites. `config-test` passes 98/98.
 
 ### 11.5 Limits
 

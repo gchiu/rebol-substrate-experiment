@@ -362,6 +362,14 @@ static int parse_uint_opt(const char *s, unsigned *out) {
 #endif
 
 #ifdef GLON_MODULE_FIREBIRD
+static int parse_u64_opt(const char *s, uint64_t *out) {
+    char *end = NULL;
+    unsigned long long v = strtoull(s, &end, 10);
+    if (!s[0] || !end || *end) return -1;
+    *out = (uint64_t)v;
+    return 0;
+}
+
 static int parse_hex_bytes(const char *s, unsigned char *out, size_t cap, size_t *n) {
     size_t len = strlen(s);
     if (len == 0 || (len & 1) || len / 2 > cap) return -1;
@@ -594,8 +602,8 @@ static int parse_module_options(int argc, char **argv, int *first_file,
                 return -1;
             o->fb.test_k_set = 1;
         } else if (!strcmp(a, "--fb-test-counter")) {
-            unsigned v;
-            if (++i >= argc || parse_uint_opt(argv[i], &v)) return -1;
+            uint64_t v;
+            if (++i >= argc || parse_u64_opt(argv[i], &v)) return -1;
             o->fb.test_counter = v;
             o->fb.test_counter_set = 1;
         }

@@ -282,7 +282,8 @@ static int firebird_user_upper(char *s, size_t n) {
         unsigned char c = (unsigned char)s[i];
         if (c == 0) return -1;
         if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
-              (c >= '0' && c <= '9') || c == '_' || c == '$')) {
+              (c >= '0' && c <= '9') || c == '_' || c == '$') ||
+            (i == 0 && c >= '0' && c <= '9')) {
             simple = 0;
         }
     }

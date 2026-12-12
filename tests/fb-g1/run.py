@@ -221,6 +221,32 @@ fb/srp-begin "SYSDBA" "masterkey"
     fails += 0 if check("rejection exit", rc == 0 and "ERR" not in out and "halt" not in err,
                         f"rc={rc} err={err!r}") else 1
 
+    v4 = ref.vectors("1user")
+    lead = f"""
+fb/srp-begin "1user" "masterkey"
+  func [r] [
+    fb/srp-proof block-at r 0 "{ref.SALT}" "{v4['B_hex']}"
+      func [p] [ s/print s/+ "M1=" block-at p 0 ]
+      func [e] [ s/print "ERR" ]
+    fb/close block-at r 0 func [z] [none] func [e] [s/print "ERR"]
+  ]
+  func [e] [ s/print "ERR" ]
+"""
+    rc, out, err = run(lead, ["--fb-test-a", v4["a_hex"]])
+    fails += 0 if check("M1 with leading-digit login",
+                        (value(out, "M1") or "").lower() == v4["M1_hex"] and rc == 0,
+                        f"rc={rc}") else 1
+
+    badargs = """
+s/print either sin? judge [ fb/close "abc" func [r] [none] func [e] [none] ] [ "BADHANDLE-REJECTED" ] [ "BADHANDLE-ACCEPTED" ]
+s/print either sin? judge [ fb/srp-begin mk-string [ 65 0 66 ] "x" func [r] [none] func [e] [none] ] [ "NULUSER-REJECTED" ] [ "NULUSER-ACCEPTED" ]
+"""
+    rc, out, err = run(badargs)
+    fails += 0 if check("short handle -> SIN", "BADHANDLE-REJECTED" in out and rc == 0,
+                        f"rc={rc} err={err!r}") else 1
+    fails += 0 if check("NUL user -> SIN", "NULUSER-REJECTED" in out and rc == 0,
+                        f"rc={rc} err={err!r}") else 1
+
     big = """
 s/print either sin? judge [ fb/srp-begin mk-string [ 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 ] "x" func [r] [none] func [e] [none] ] [ "BIG-REJECTED" ] [ "BIG-ACCEPTED" ]
 s/print either sin? judge [ fb/chacha-crypt "0000000000000000" "enc" bin/zeros 65537 func [r] [none] func [e] [none] ] [ "BIGBYTES-REJECTED" ] [ "BIGBYTES-ACCEPTED" ]
