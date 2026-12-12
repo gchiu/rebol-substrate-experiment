@@ -11,7 +11,7 @@ make bin-test
     tests/bin-g1/part1.glon tests/bin-g1/part2.glon tests/bin-g1/part3.glon
 ```
 
-63 checks cover BE/LE integers, signed values, lossless 64-bit halves and
+66 checks cover BE/LE integers, signed values, lossless 64-bit halves and
 decimal text, length prefixes, XDR padding, alignment, a bounds-checked
 parser, a bounded builder, and hex round trips with embedded NUL/0xFF.
 The target uses `MEM_PROFILE=general`; the constrained profile is not a target.

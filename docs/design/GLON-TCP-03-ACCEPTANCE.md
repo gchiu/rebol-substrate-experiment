@@ -46,7 +46,7 @@ Expected:
 | `tcp-g2-test` | 5/5 (HTTPS→TCP, pair, TCP→file, abort, 8 clients) |
 | `tcp-g3-test` | 3/3 (SQLite→TCP→file→sec, slow-TCP latency ~875 ms, DB row) |
 | `tcp-stress-test` | PASS, peak 5 threads, RSS ~9 MB (loop) / ~19 MB (server) |
-| `bin-test` | 63/63 |
+| `bin-test` | 66/66 |
 | `config-test` | 95/95 |
 | `gc-worklist-overflow-test`, `global-ctx-hash-constrained`, primer, `test-vocab1` | PASS |
 

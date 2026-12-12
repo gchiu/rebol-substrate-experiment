@@ -13,7 +13,7 @@ FILES = [os.path.join(ROOT, "glon-lib", "strings-ext.glon"),
          os.path.join(HERE, "part1.glon"),
          os.path.join(HERE, "part2.glon"),
          os.path.join(HERE, "part3.glon")]
-EXPECTED = 63
+EXPECTED = 66
 
 
 def main():
