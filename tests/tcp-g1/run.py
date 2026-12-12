@@ -71,7 +71,8 @@ def run_glon(script, port=None, extra=None):
         args += ["--allow-tcp", "--tcp-allow-host", "127.0.0.1",
                  "--tcp-allow-port", str(port)]
     args += extra
-    fd, path = tempfile.mkstemp(prefix="glon-tcp-", suffix=".glon", dir="/var/tmp")
+    tmp = "/var/tmp" if os.path.isdir("/var/tmp") else tempfile.gettempdir()
+    fd, path = tempfile.mkstemp(prefix="glon-tcp-", suffix=".glon", dir=tmp)
     with os.fdopen(fd, "w") as f:
         f.write(script)
     try:

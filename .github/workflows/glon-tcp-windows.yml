@@ -1,0 +1,62 @@
+# Glon TCP on Windows — experimental Winsock acceptance.
+#
+# GLON-TCP-03 adds a separate Winsock implementation (glon_tcp_windows.c).
+# It is not part of the default native matrix yet: a Windows runner must pass
+# this workflow before the transport is advertised there.  Manual dispatch is
+# available for acceptance runs.
+name: Glon TCP Windows (experimental)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'glon_tcp_windows.c'
+      - 'glon_tcp.h'
+      - 'modules/tcp.glon'
+      - 'tests/tcp-g1/**'
+      - '.github/workflows/glon-tcp-windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  winsock:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git
+            make
+            diffutils
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-python
+
+      - name: Prepare Python alias
+        run: |
+          mkdir -p /usr/local/bin
+          printf '#!/bin/sh\nexec /ucrt64/bin/python.exe "$@"\n' > /usr/local/bin/python3
+          chmod +x /usr/local/bin/python3
+          python3 --version
+
+      - name: Frozen S1
+        run: bash check-frozen-s1.sh
+
+      - name: Build and run TCP acceptance
+        run: |
+          make glon MODULES=tcp,loop
+          python3 tests/tcp-g1/run.py ./glon.exe
+
+      - name: Build without TCP (unchanged baseline)
+        run: make glon MODULES=

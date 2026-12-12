@@ -155,3 +155,115 @@ Firebird-specific protocol work waits for agreement on both interfaces.
 | T5 | Windows is a separate source/lib increment; no-TCP builds unchanged |
 | T6 | S1 stall is compared with the pre-TCP baseline before any claim |
 | T7 | Binary dialect is a separate Glon module, no Firebird logic |
+
+## 11. Implementation results
+
+### 11.1 Bounded resolver pool
+
+`glon_tcp.c` now owns a fixed pool of **4 detached resolver workers** and one
+FIFO job queue. Each connecting slot owns one job (≤64). A worker skips a job
+that is already abandoned before calling `getaddrinfo`; timeout/cancel/close
+closes the signal pipe and drops the service reference, and the worker frees
+the `addrinfo`/job. The pool is reference-counted by the service and workers,
+so `glon_tcp_destroy` cannot free memory a worker still uses. Shutdown marks
+the pool stopped, drains queued jobs as abandoned and never joins a worker
+blocked in `getaddrinfo`.
+
+Resolver stress (`tests/tcp-g3/resolver_stress.py`): 5 rounds × 48 opens,
+300 ms simulated resolver delay, 50 ms connect deadline. Result:
+`STRESS-DONE`, **peak 5 threads** (main + 4 workers), peak RSS ~9 MB on a
+loop-only build and ~19 MB on the combined server profile. Increasing the
+burst to 64 opens in one Glon batch exceeds the evaluator's context/return
+budget and fail-stops; the host itself is not involved. The stress uses 48.
+
+### 11.2 Combined builds
+
+Using Debian development headers unpacked under `/var/tmp/tcp03-deps/root`:
+
+| Modules | Result |
+|---|---|
+| `file,http,tcp,sec,sqlite,net,loop` (`server`) | build PASS |
+| `http,sec,tcp,loop` | build PASS |
+| `file,http,tcp,loop` | build PASS |
+| `sec,sqlite,tcp,loop` | build PASS |
+| `file,sec,sqlite,tcp,loop` | build PASS |
+| `tcp,loop` / `http,tcp,loop` / no-TCP minimal/loop | build PASS |
+
+`net` is linked but still refused inside a handler (`net/serving`).
+
+`-O2` sizes: minimal **130,104**; `loop` **130,144**; `tcp,loop`
+**162,472**; `http,tcp,loop` **335,208**; combined
+`file,http,tcp,sec,sqlite,net,loop` (`server`) **404,032**. The bounded
+resolver pool adds about 4.4 KB over the per-connection TCP-02 transport.
+
+### 11.3 Cross-service composition
+
+`tests/tcp-g3/run.py` (port 9444) drives one HTTPS request through:
+
+```
+sqlite/open -> sqlite/exec(schema) -> sqlite/exec(insert)
+  -> tcp/open -> tcp/write -> tcp/read
+    -> file/read -> sec/sha256("abc") -> sec/hex
+      -> sqlite/close -> http/respond
+```
+
+Result: **PASS**. The on-disk SQLite row `tcp03` is verified with Python's
+`sqlite3` after shutdown. A second check measures the serialized evaluator:
+with a 1 s slow TCP peer and a fast request sent 150 ms later, the fast
+request completes after **~875 ms**, i.e. the slow wait is additive and
+bounded, not a deadlock. Eight concurrent clients and the aborted-client case
+remain covered by `tcp-g2`.
+
+### 11.4 Windows Winsock increment
+
+`glon_tcp_windows.c` implements the same API with:
+
+- `WSAStartup`/`WSACleanup`, `SOCKET`, `closesocket`, `ioctlsocket(FIONBIO)`;
+- `WSAPoll` with `POLLRDNORM`/`POLLWRNORM`;
+- WSA error mapping (`WSAEWOULDBLOCK`, `WSAEINPROGRESS`, reset/closed);
+- a loopback TCP socket pair in place of `pipe(2)`;
+- `CreateThread` workers and `CRITICAL_SECTION`/`CONDITION_VARIABLE` for the
+  same 4-worker pool;
+- no `SIGPIPE`.
+
+The Makefile selects it for `OS=Windows_NT` and links `-lws2_32`; POSIX builds
+are untouched. Cross-compiled with MinGW (`x86_64-w64-mingw32-gcc -Werror`) as
+`MODULES=tcp,loop`, producing a PE executable. **No Windows runner was
+available in this session, so it is cross-compiled only, not runtime-tested.**
+`.github/workflows/glon-tcp-windows.yml` runs `tcp-g1` on `windows-2025` for
+manual/CI acceptance.
+
+### 11.5 S1 baseline
+
+Bounded 60 s `./s1` at the pre-TCP baseline `717a330` and at TCP-03 both stop
+at the same point:
+
+```
+ok: 7: after 200 ticks the ring is in uniform flow (min-v == max-v)
+ok: 8: uniform flow has no collisions (mi
+```
+
+0 FAIL lines in both. This matches the D1 record (`GLON-CORE-C1-RESULTS.md`:
+956 checks, 0 FAIL, known NaSch stall). It is a baseline defect, not a TCP
+regression.
+
+### 11.6 Regression and CI
+
+Individually run: frozen S1 PASS; `gc-worklist-overflow-test` PASS;
+`global-ctx-hash-constrained` PASS; primer `--check` PASS; `test-vocab1` PASS;
+`config-test` 95/95 PASS; `tcp-g1` 13/13; `tcp-g2` 5/5; `tcp-g3` 3/3; resolver
+stress PASS; `bin-test` 63/63; ASan `tcp-g3` and resolver stress clean.
+
+`scripts/ci/native-suite.sh` runs `tcp-test`, `tcp-g2-test`, `tcp-g3-test`,
+`tcp-stress-test` and `bin-test` on Linux/macOS; the Windows TCP workflow is
+separate and experimental. The Linux workflow installs `libcurl4-openssl-dev`
+for the combined build. No GitHub run was possible from this session.
+
+### 11.7 Publication and independent acceptance
+
+`git ls-remote origin` succeeds read-only; `git push` fails because no HTTPS
+credential is available (`could not read Username for github.com`). No `gh`
+CLI is installed. A `git bundle` and this acceptance packet are the publication
+artifacts; pushing requires credentials outside this session. An independent
+verification worktree was built and run for the TCP-02 milestone; TCP-03 uses
+the same procedure in the acceptance packet for Claude.
