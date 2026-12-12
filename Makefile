@@ -435,7 +435,7 @@ $(KAKA_TARGETS): $(KAKA_PROFILE_HEADER)
 
 GLON_SRCS = glon.c r0_s1_session.c r0_s1_show.c r0_s1_runtime.c $(GLON_S1_SRC)
 GLON_LIB_DIR = glon-lib
-GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB_DIR)/strings.glon $(GLON_LIB_DIR)/strings-ext.glon
+GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB_DIR)/strings.glon $(GLON_LIB_DIR)/strings-ext.glon $(GLON_LIB_DIR)/bin.glon
 
 # Optional modules are compile-time selected. MODULES is empty for the
 # unchanged minimal CLI.  The list is comma-separated:
@@ -550,12 +550,15 @@ endif
 # GLON-TCP-01: native non-blocking TCP transport.  No TLS and no database
 # client; all framing stays in tcp.glon.  Denied unless --allow-tcp.
 ifneq ($(filter tcp,$(GLON_MODULE_LIST)),)
-  GLON_MODULE_SRCS += glon_tcp.c
-  GLON_MODULE_CFLAGS += -DGLON_MODULE_TCP -DR0S1_HOST_VALUES
-  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/tcp.glon
-  ifneq ($(OS),Windows_NT)
+  ifeq ($(OS),Windows_NT)
+    GLON_MODULE_SRCS += glon_tcp_windows.c
+    GLON_MODULE_LDLIBS += -lws2_32
+  else
+    GLON_MODULE_SRCS += glon_tcp.c
     GLON_MODULE_LDLIBS += -pthread
   endif
+  GLON_MODULE_CFLAGS += -DGLON_MODULE_TCP -DR0S1_HOST_VALUES
+  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/tcp.glon
 endif
 
 # ACCT-R R1: the security primitives link the system OpenSSL 3 (as http
@@ -731,6 +734,11 @@ $(GLON_LIB_DIR)/binding.glon: demo/shop/binding.glon
 # strings-ext.glon is distributed beside the core libraries but NOT loaded by
 # default (glon.c loads prelude + strings): load it explicitly when needed.
 $(GLON_LIB_DIR)/strings-ext.glon: demo/shop/strings-ext.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+# GLON-BIN-01: pure Glon binary codec; loaded explicitly after loop.
+$(GLON_LIB_DIR)/bin.glon: modules/bin.glon
 	@mkdir -p $(GLON_LIB_DIR)
 	cp $< $@
 
@@ -1404,6 +1412,23 @@ tcp-http-test:
 	$(MAKE) --no-print-directory glon MODULES=http,tcp,loop
 	python3 tests/tcp-g2/run.py --no-file
 .PHONY: tcp-http-test
+
+# GLON-TCP-03: combined HTTPS + SQLite + TCP + file + sec composition.
+tcp-g3-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,tcp,sec,sqlite,net,loop MEM_PROFILE=server
+	python3 tests/tcp-g3/run.py
+.PHONY: tcp-g3-test
+
+tcp-stress-test:
+	$(MAKE) --no-print-directory glon MODULES=tcp,loop MEM_PROFILE=general
+	python3 tests/tcp-g3/resolver_stress.py ./glon
+.PHONY: tcp-stress-test
+
+# GLON-BIN-01: pure Glon binary encoding/decoding dialect.
+bin-test:
+	$(MAKE) --no-print-directory glon MODULES=loop MEM_PROFILE=general
+	python3 tests/bin-g1/run.py ./glon
+.PHONY: bin-test
 config-net-test:
 	sh tests/config/net_test.sh
 .PHONY: config-net-test

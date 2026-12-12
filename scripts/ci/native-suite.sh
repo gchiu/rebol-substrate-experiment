@@ -100,7 +100,14 @@ https_stall() {
 # separate, not-yet-accepted increment.
 tcp_transport() {
     make tcp-test || return 1
-    make tcp-g2-test
+    make tcp-g2-test || return 1
+    make tcp-g3-test || return 1
+    make tcp-stress-test
+}
+
+# GLON-BIN-01: pure Glon binary codec (loop + strings-ext + bin).
+bin_codec() {
+    make bin-test
 }
 
 # GPK-1 R3.3: native host bridge vs source bridge (glon.exe on Windows)
@@ -180,6 +187,7 @@ run_step https-stall https_stall
 if [ "$PLATFORM" != windows ]; then
     run_step tcp tcp_transport
 fi
+run_step bin bin_codec
 
 # ---- GLON-VIEW-CORE integration checks (portable; `make test` above already
 # runs test-vocab1).  Function-site and code capacity per profile, the checked

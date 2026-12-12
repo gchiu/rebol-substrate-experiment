@@ -48,9 +48,25 @@ typedef struct resolver_job {
     int err;
     pthread_mutex_t lock;
     int abandoned;
-    int refs;                  /* thread + service; freed at zero */
+    int refs;                  /* service + worker; freed at zero */
     unsigned delay_ms;         /* test hook: simulated resolver latency */
+    struct resolver_job *next;
 } resolver_job;
+
+#define RESOLVER_WORKERS 4u
+
+/* Fixed resolver pool: a bounded FIFO of jobs and four detached workers.  A
+ * timeout never increases the thread count; expired jobs are skipped before
+ * getaddrinfo.  The pool is reference counted by the service and its workers,
+ * so service destruction cannot free memory a worker still uses. */
+typedef struct resolver_pool {
+    resolver_job *head, *tail;
+    pthread_mutex_t lock;
+    pthread_cond_t cond;
+    int stop;
+    int refs;
+    unsigned workers;
+} resolver_pool;
 
 typedef struct {
     int used;
@@ -74,6 +90,7 @@ typedef struct {
 
 struct glon_tcp_service {
     glon_tcp_config cfg;
+    resolver_pool *pool;
     tcp_conn conns[GLON_TCP_MAX_CONNS];
     uint32_t next_generation;
     glon_tcp_result done[TCP_DONE_CAP];
@@ -218,49 +235,136 @@ static void job_unref(resolver_job *j) {
     free(j);
 }
 
-static void *resolver_main(void *arg) {
-    resolver_job *j = (resolver_job *)arg;
-    if (j->delay_ms) {
-        struct timespec ts;
-        ts.tv_sec = j->delay_ms / 1000u;
-        ts.tv_nsec = (long)(j->delay_ms % 1000u) * 1000000L;
-        nanosleep(&ts, NULL);
-    }
-    struct addrinfo hints;
-    memset(&hints, 0, sizeof hints);
-    hints.ai_family = AF_UNSPEC;
-    hints.ai_socktype = SOCK_STREAM;
-    hints.ai_protocol = IPPROTO_TCP;
-    struct addrinfo *ai = NULL;
-    int gr = getaddrinfo(j->host, j->port, &hints, &ai);
+static void pool_unref(resolver_pool *p) {
+    if (!p) return;
+    pthread_mutex_lock(&p->lock);
+    int n = --p->refs;
+    pthread_mutex_unlock(&p->lock);
+    if (n > 0) return;
+    pthread_cond_destroy(&p->cond);
+    pthread_mutex_destroy(&p->lock);
+    free(p);
+}
+
+static void *resolver_worker(void *arg) {
+    resolver_pool *p = (resolver_pool *)arg;
 
     sigset_t block, old;
     sigemptyset(&block);
     sigaddset(&block, SIGPIPE);
     pthread_sigmask(SIG_BLOCK, &block, &old);
 
-    pthread_mutex_lock(&j->lock);
-    if (j->abandoned) {
-        pthread_mutex_unlock(&j->lock);
-        if (ai) freeaddrinfo(ai);
-        pthread_sigmask(SIG_SETMASK, &old, NULL);
-        job_unref(j);
-        return NULL;
-    }
-    j->ai = ai;
-    j->err = gr;
-    pthread_mutex_unlock(&j->lock);
-    if (write(j->write_fd, "x", 1) != 1) {
+    for (;;) {
+        pthread_mutex_lock(&p->lock);
+        while (!p->stop && !p->head) pthread_cond_wait(&p->cond, &p->lock);
+        if (!p->head) {
+            pthread_mutex_unlock(&p->lock);
+            break;
+        }
+        resolver_job *j = p->head;
+        p->head = j->next;
+        if (!p->head) p->tail = NULL;
+        pthread_mutex_unlock(&p->lock);
+
         pthread_mutex_lock(&j->lock);
-        j->abandoned = 1;
-        struct addrinfo *lost = j->ai;
-        j->ai = NULL;
+        int skip = j->abandoned;
         pthread_mutex_unlock(&j->lock);
-        if (lost) freeaddrinfo(lost);
+        if (!skip) {
+            if (j->delay_ms) {
+                struct timespec ts;
+                ts.tv_sec = j->delay_ms / 1000u;
+                ts.tv_nsec = (long)(j->delay_ms % 1000u) * 1000000L;
+                nanosleep(&ts, NULL);
+            }
+            struct addrinfo hints;
+            memset(&hints, 0, sizeof hints);
+            hints.ai_family = AF_UNSPEC;
+            hints.ai_socktype = SOCK_STREAM;
+            hints.ai_protocol = IPPROTO_TCP;
+            struct addrinfo *ai = NULL;
+            int gr = getaddrinfo(j->host, j->port, &hints, &ai);
+
+            pthread_mutex_lock(&j->lock);
+            if (j->abandoned) {
+                pthread_mutex_unlock(&j->lock);
+                if (ai) freeaddrinfo(ai);
+            } else {
+                j->ai = ai;
+                j->err = gr;
+                pthread_mutex_unlock(&j->lock);
+                if (write(j->write_fd, "x", 1) != 1) {
+                    pthread_mutex_lock(&j->lock);
+                    j->abandoned = 1;
+                    struct addrinfo *lost = j->ai;
+                    j->ai = NULL;
+                    pthread_mutex_unlock(&j->lock);
+                    if (lost) freeaddrinfo(lost);
+                }
+            }
+        }
+        job_unref(j);
     }
     pthread_sigmask(SIG_SETMASK, &old, NULL);
-    job_unref(j);
+    pool_unref(p);
     return NULL;
+}
+
+static resolver_pool *pool_new(char *err, size_t errcap) {
+    resolver_pool *p = calloc(1, sizeof *p);
+    if (!p) { snprintf(err, errcap, "out of memory"); return NULL; }
+    if (pthread_mutex_init(&p->lock, NULL) != 0) {
+        free(p); snprintf(err, errcap, "resolver mutex"); return NULL;
+    }
+    if (pthread_cond_init(&p->cond, NULL) != 0) {
+        pthread_mutex_destroy(&p->lock);
+        free(p); snprintf(err, errcap, "resolver cond"); return NULL;
+    }
+    p->refs = 1;                        /* the service */
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
+    for (unsigned i = 0; i < RESOLVER_WORKERS; i++) {
+        pthread_t th;
+        p->refs++;                      /* the worker, even if create fails */
+        if (pthread_create(&th, &attr, resolver_worker, p) == 0) {
+            p->workers++;
+        } else {
+            p->refs--;
+        }
+    }
+    pthread_attr_destroy(&attr);
+    if (p->workers == 0) {
+        pthread_cond_destroy(&p->cond);
+        pthread_mutex_destroy(&p->lock);
+        free(p);
+        snprintf(err, errcap, "resolver workers could not start");
+        return NULL;
+    }
+    return p;
+}
+
+static int pool_enqueue(resolver_pool *p, resolver_job *j) {
+    if (!p) return 0;
+    pthread_mutex_lock(&p->lock);
+    if (p->stop) {
+        pthread_mutex_unlock(&p->lock);
+        return 0;
+    }
+    j->next = NULL;
+    if (p->tail) p->tail->next = j;
+    else p->head = j;
+    p->tail = j;
+    pthread_cond_signal(&p->cond);
+    pthread_mutex_unlock(&p->lock);
+    return 1;
+}
+
+static void pool_stop(resolver_pool *p) {
+    if (!p) return;
+    pthread_mutex_lock(&p->lock);
+    p->stop = 1;
+    pthread_cond_broadcast(&p->cond);
+    pthread_mutex_unlock(&p->lock);
 }
 
 static void abandon_resolver(tcp_conn *c) {
@@ -446,20 +550,12 @@ static int open_conn(glon_tcp_service *svc, const glon_tcp_request *q,
     c->resolver = j;
     c->resolving = 1;
 
-    pthread_attr_t attr;
-    pthread_attr_init(&attr);
-    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
-    pthread_t th;
-    int tr = pthread_create(&th, &attr, resolver_main, j);
-    pthread_attr_destroy(&attr);
-    if (tr != 0) {
-        /* No thread owns the job: reclaim it here. */
-        c->resolving = 0;
-        c->resolver = NULL;
-        pthread_mutex_destroy(&j->lock);
-        free(j);
+    if (!pool_enqueue(svc->pool, j)) {
+        /* Service is stopping: drop the worker reference, then let
+         * close_conn/abandon_resolver drop the service reference. */
+        job_unref(j);
         close_conn(c);
-        set_error(out, GLON_TCP_IO, "resolver thread failed");
+        set_error(out, GLON_TCP_IO, "resolver unavailable");
         return 1;
     }
     return 0;
@@ -527,6 +623,8 @@ int glon_tcp_init(glon_tcp_service **out, const glon_tcp_config *cfg,
         svc->cfg.max_read = GLON_TCP_MAX_READ;
     if (svc->cfg.max_write == 0 || svc->cfg.max_write > GLON_TCP_MAX_WRITE)
         svc->cfg.max_write = GLON_TCP_MAX_WRITE;
+    svc->pool = pool_new(err, errcap);
+    if (!svc->pool) { free(svc); return -1; }
     for (unsigned i = 0; i < GLON_TCP_MAX_CONNS; i++) svc->conns[i].fd = -1;
     *out = svc;
     return 0;
@@ -543,6 +641,12 @@ void glon_tcp_destroy(glon_tcp_service *svc, unsigned *closed, unsigned *cancell
         if (c->busy_op) nx++;
         close_conn(c);
         nc++;
+    }
+    if (svc->pool) {
+        resolver_pool *p = svc->pool;
+        svc->pool = NULL;
+        pool_stop(p);
+        pool_unref(p);              /* workers keep it alive until they exit */
     }
     if (closed) *closed = nc;
     if (cancelled) *cancelled = nx;

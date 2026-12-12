@@ -1,0 +1,72 @@
+;; tests/tcp-g3/app.glon -- combined HTTPS + SQLite + TCP + file + sec.
+;; Run with --http-bridge.  /all proves every callback queues the next service
+;; and the response is still taken by the bridge.
+[
+tcp/port-num: _PORT_
+
+tcp/roundtrip: func [payload done failed] [
+    tcp/open reduce [ 'host "127.0.0.1" 'port tcp/port-num 'timeout 5000 'connect-timeout 3000 ]
+        func [h] [
+            tcp/write h payload
+                func [n] [
+                    tcp/read h 4096
+                        func [r] [
+                            tcp/close h func [z] [none] func [e] [none]
+                            done block-at r 0
+                        ]
+                        func [e] [ tcp/close h func [z] [none] func [e] [none] failed e ]
+                ]
+                func [e] [ failed e ]
+        ]
+        func [e] [ failed e ]
+]
+
+http/route: func [req] [
+    p: http/path req
+    either str-eq p "/all" [
+        sqlite/open "chain.db"
+            func [db] [
+                sqlite/exec db "CREATE TABLE IF NOT EXISTS t(v TEXT)"
+                    func [z] [
+                        sqlite/exec db "INSERT INTO t VALUES('tcp03')"
+                            func [z2] [
+                                tcp/roundtrip "chain-all"
+                                    func [b] [
+                                        file/read "chain.txt"
+                                            func [t] [
+                                                sec/sha256 "abc"
+                                                    func [h] [
+                                                        sqlite/close db
+                                                            func [zc] [
+                                                                http/respond req 200 "text/plain; charset=utf-8" s/+ b s/+ "|" s/+ t s/+ "|" sec/hex h
+                                                            ]
+                                                            func [e] [ http/respond req 502 "text/plain" "sqlite close" ]
+                                                    ]
+                                                    func [e] [ http/respond req 502 "text/plain" "sec sha256" ]
+                                            ]
+                                            func [e] [ http/respond req 502 "text/plain" "file read" ]
+                                    ]
+                                    func [e] [ http/respond req 502 "text/plain" "tcp" ]
+                            ]
+                            func [e] [ http/respond req 502 "text/plain" "sqlite insert" ]
+                    ]
+                    func [e] [ http/respond req 502 "text/plain" "sqlite schema" ]
+            ]
+            func [e] [ http/respond req 502 "text/plain" "sqlite open" ]
+    ] [
+    either str-eq p "/echo" [
+        tcp/roundtrip http/body req
+            func [b] [ http/respond req 200 "text/plain; charset=utf-8" b ]
+            func [e] [ http/respond req 502 "text/plain" "echo failed" ]
+    ] [
+    either str-eq p "/slow" [
+        tcp/roundtrip "slow"
+            func [b] [ http/respond req 200 "text/plain; charset=utf-8" b ]
+            func [e] [ http/respond req 502 "text/plain" "slow failed" ]
+    ] [
+        http/respond req 404 "text/plain; charset=utf-8" "not found"
+    ] ] ]
+]
+
+http/listen 9444 :http/route
+]
