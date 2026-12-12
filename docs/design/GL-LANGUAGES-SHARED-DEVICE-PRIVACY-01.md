@@ -235,6 +235,13 @@ Tutorial asset version is `tut-20261211e`. Screenshots `d01` (signed out),
 unchanged. A full frame review and live tutorial verification remain part of
 G13; G13 stays open until independent acceptance and deployment.
 
+## 8.9 Superseded candidates
+
+On 2026-12-12 the pilot-07 and pilot-08 candidate backends (9458/9459) and
+Caddy edges (9467/9468) were stopped. Their trees, databases, logs, hashes and
+bundles remain intact as evidence. Pilot-09 on 9460/9469 remains available for
+independent acceptance. Live remains pilot-06.
+
 ## 9. Deployment gate
 
 This candidate is **not deployed**. The pilot-08 promotion was paused before
