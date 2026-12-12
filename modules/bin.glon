@@ -371,7 +371,7 @@ bin/i64-text: func [hi lo] [
     ] [ bin/u64-text hi lo ]
 ]
 bin/dec-digit: func [c] [
-    either either >= c 48 [ <= c 57 ] [ 1 ] [ - c 48 ] [ bin/fail 'hex 'digit ]
+    either bin/in-range? c 48 57 [ - c 48 ] [ bin/fail 'hex 'digit ]
 ]
 bin/leading-zero?: func [v i] [
     either < i - s/length v 1 [ = 48 s/at v i ] [ 0 ]
