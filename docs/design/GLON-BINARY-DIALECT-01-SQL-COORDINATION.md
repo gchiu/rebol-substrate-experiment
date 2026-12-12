@@ -53,3 +53,11 @@ human/SQL representation and a fallback for NUMERIC/INT128.
 
 Until these are answered, the binary module makes no SQL-compatibility claim
 and Firebird-specific protocol work does not start.
+
+## Status after GLON-FIREBIRD-CRYPTO-01
+
+SRP256 and ChaCha/ChaCha64 primitives are implemented and tested (branch
+`firebird-crypto-01`).  The seven questions above are still unanswered: no
+`GLON-SQL-DIALECT-01` owner has responded, and no Firebird driver, packet
+builder or SQL adapter has been started.  Firebird work waits for the dialect
+owner to approve or revise this value map and the binary interface.
