@@ -1,0 +1,24 @@
+;; Independent GLON-TCP-03 / BINARY-DIALECT-01 probes for modules/bin.glon.
+;; Load after strings-ext, loop, bin and probe_prelude.glon.  Each line prints
+;; "raised" or "returned".  Expected results on b9c7adc are in README.md:
+;; B1-B4 below are defects (they should all raise).
+[
+s/print "== B1 bounds check wraps: get-u16be at max int (expect raised)"
+r: pr/try "get-u16be 2^59-1" [ bin/get-u16be "abc" 576460752303423487 ]
+s/print "== B2 non-integer accepted as 0 (expect raised)"
+r: pr/try "u32be none" [ bin/u32be none ]
+s/print "== B3 empty decimal text parses as 0 (expect raised)"
+r: pr/try "u64-from-text empty" [ bin/u64-from-text "" ]
+s/print "== B3b i64-text with hi out of range (expect raised)"
+r: pr/try "i64-text 2^32 0" [ bin/i64-text 4294967296 0 ]
+s/print "== B4 zeros/pad not capped by max-bytes (expect raised)"
+r: pr/try "zeros 70000" [ bin/zeros 70000 ]
+s/print "== correct i64 edges (expect returned, then raised x3)"
+r: pr/try "-2^63" [ bin/i64-from-text "-9223372036854775808" ]
+s/print bin/i64-text block-at r 0 block-at r 1
+r: pr/try "2^63-1" [ bin/i64-from-text "9223372036854775807" ]
+s/print bin/i64-text block-at r 0 block-at r 1
+r: pr/try "2^63" [ bin/i64-from-text "9223372036854775808" ]
+r: pr/try "-2^63-1" [ bin/i64-from-text "-9223372036854775809" ]
+r: pr/try "2^64" [ bin/u64-from-text "18446744073709551616" ]
+]

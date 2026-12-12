@@ -1,0 +1,10 @@
+[
+pr/show: func [name r] [
+    either sin? r [ s/print s/+ s/+ name " -> SIN " s/+ s/from-int 0 "" ] [ s/print s/+ name " -> ok" ]
+]
+pr/try: func [name blk] [
+    r: judge blk
+    either sin? r [ s/print s/+ name " -> raised" ] [ s/print s/+ name " -> returned" ]
+    r
+]
+]

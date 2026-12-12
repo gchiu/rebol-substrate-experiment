@@ -1,0 +1,36 @@
+[
+tcp/port-num: _PORT_
+http/route: func [req] [
+    p: http/path req
+    either str-eq p "/boom" [
+        tcp/open reduce [ 'host "127.0.0.1" 'port tcp/port-num 'timeout 3000 'connect-timeout 3000 ]
+            func [h] [ raise create-sin 'probe 'boom none ]
+            func [e] [ http/respond req 502 "text/plain" "open failed" ]
+    ] [
+    either str-eq p "/stale" [
+        tcp/open reduce [ 'host "127.0.0.1" 'port tcp/port-num 'timeout 3000 'connect-timeout 3000 ]
+            func [h] [
+                tcp/close h
+                    func [z] [
+                        tcp/read h 16
+                            func [r] [ http/respond req 200 "text/plain" "stale-read-ok?" ]
+                            func [e] [ http/respond req 200 "text/plain" s/+ "stale-err " s/from-int 0 ]
+                    ]
+                    func [e] [ http/respond req 502 "text/plain" "close failed" ]
+            ]
+            func [e] [ http/respond req 502 "text/plain" "open failed" ]
+    ] [
+    either str-eq p "/echo" [
+        tcp/open reduce [ 'host "127.0.0.1" 'port tcp/port-num 'timeout 3000 'connect-timeout 3000 ]
+            func [h] [
+                tcp/write h "ping"
+                    func [n] [ tcp/read h 64
+                        func [r] [ tcp/close h func [z] [none] func [e] [none]  http/respond req 200 "text/plain" block-at r 0 ]
+                        func [e] [ http/respond req 502 "text/plain" "read failed" ] ]
+                    func [e] [ http/respond req 502 "text/plain" "write failed" ]
+            ]
+            func [e] [ http/respond req 502 "text/plain" "open failed" ]
+    ] [ http/respond req 404 "text/plain" "nf" ] ] ]
+]
+http/listen 9443 :http/route
+]
