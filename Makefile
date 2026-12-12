@@ -457,12 +457,15 @@ GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB
 #                       over the system libsqlite3 + sqlite.glon; databases are
 #                       confined to the --io-root grant; needs loop.  From
 #                       Glon Worlds W5.10.
+#   MODULES=tcp         GLON-TCP-01: native non-blocking TCP transport,
+#                       tcp.glon + glon_tcp.c; needs loop.  Denied unless
+#                       --allow-tcp; optional host/port allow-list.
 #
 # Unknown names fail at build time.  Modules are additive: a minimal build
 # never compiles or links any module object, source or Glon library.
 comma := ,
 GLON_MODULE_LIST := $(subst $(comma), ,$(strip $(MODULES)))
-GLON_MODULE_UNKNOWN := $(filter-out file http task loop net sec sqlite,$(GLON_MODULE_LIST))
+GLON_MODULE_UNKNOWN := $(filter-out file http task loop net sec sqlite tcp,$(GLON_MODULE_LIST))
 ifneq ($(strip $(GLON_MODULE_UNKNOWN)),)
   $(error unknown MODULES='$(MODULES)'; supported values: file, http, task, loop, net, sec, sqlite and combinations)
 endif
@@ -474,6 +477,11 @@ endif
 ifneq ($(filter net,$(GLON_MODULE_LIST)),)
   ifeq ($(filter loop,$(GLON_MODULE_LIST)),)
     $(error MODULES=net needs loop (net.glon uses loop/while): use MODULES=$(MODULES),loop)
+  endif
+endif
+ifneq ($(filter tcp,$(GLON_MODULE_LIST)),)
+  ifeq ($(filter loop,$(GLON_MODULE_LIST)),)
+    $(error MODULES=tcp needs loop (tcp.glon uses loop/while): use MODULES=$(MODULES),loop)
   endif
 endif
 
@@ -539,6 +547,14 @@ ifneq ($(filter net,$(GLON_MODULE_LIST)),)
   GLON_MODULE_LDLIBS += -pthread $(CURL_LIBS)
 endif
 
+# GLON-TCP-01: native non-blocking TCP transport.  No TLS and no database
+# client; all framing stays in tcp.glon.  Denied unless --allow-tcp.
+ifneq ($(filter tcp,$(GLON_MODULE_LIST)),)
+  GLON_MODULE_SRCS += glon_tcp.c
+  GLON_MODULE_CFLAGS += -DGLON_MODULE_TCP -DR0S1_HOST_VALUES
+  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/tcp.glon
+endif
+
 # ACCT-R R1: the security primitives link the system OpenSSL 3 (as http
 # does); SQLite links the system libsqlite3 and reuses the file backend's path
 # confinement, compiled here when the file module itself is not selected.
@@ -565,7 +581,7 @@ endif
 # GPK-1 R3: the host value builder (r0_s1_hv_*; no emitted code) behind
 # --host-bridge native in the file and HTTP modules; source stays the default.
 # The net module delivers every response through it (HC2).
-ifneq ($(filter file http net,$(GLON_MODULE_LIST)),)
+ifneq ($(filter file http net tcp,$(GLON_MODULE_LIST)),)
   GLON_MODULE_CFLAGS += -DR0S1_HOST_VALUES
 endif
 
@@ -592,7 +608,7 @@ GLON_TARGET_LIBS = $(GLON_LIBS) $(GLON_MODULE_LIBS)
 # glon-lib/<name>.glon beside glon and become glon's outputs, so the C5
 # manifest hashes them.  A program loads them by naming them before its own
 # files (glon glon-lib/list.glon app.glon).  Without CONFIG nothing changes.
-GLON_RULED_LIBS := prelude binding strings strings-ext file file-stream http task loop net sec sqlite
+GLON_RULED_LIBS := prelude binding strings strings-ext file file-stream http task loop net sec sqlite tcp
 glon-stage-name = $(word 1,$(subst :, ,$(1)))
 glon-stage-path = $(word 2,$(subst :, ,$(1)))
 CONFIG_STAGE_EXTRA := $(foreach e,$(CONFIG_STAGE_LIBS),$(if $(filter $(call glon-stage-name,$(e)),$(GLON_RULED_LIBS)),,$(e)))
@@ -744,6 +760,10 @@ $(GLON_LIB_DIR)/sqlite.glon: modules/sqlite.glon
 	cp $< $@
 
 $(GLON_LIB_DIR)/net.glon: modules/net.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+$(GLON_LIB_DIR)/tcp.glon: modules/tcp.glon
 	@mkdir -p $(GLON_LIB_DIR)
 	cp $< $@
 
@@ -1361,6 +1381,15 @@ config-block-parse-test:
 # net; existing builds byte-identical to the base; binary, library and RSS
 # costs.  Needs libcurl development files, python3 and openssl.  Builds glon
 # about ten times: run it on the runner.
+
+# GLON-TCP-01: the optional native TCP transport.  Loopback servers exercise
+# fragmented reads, embedded NULs, disconnects, timeouts, cancellation,
+# limits, nested callbacks, multiple connections and repeated close/reuse.
+# No TLS and no protocol parser; see docs/design/GLON-TCP-01.md.
+tcp-test:
+	$(MAKE) --no-print-directory glon MODULES=tcp,loop
+	python3 tests/tcp-g1/run.py ./glon
+.PHONY: tcp-test
 config-net-test:
 	sh tests/config/net_test.sh
 .PHONY: config-net-test

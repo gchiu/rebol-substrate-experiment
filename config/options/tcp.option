@@ -1,0 +1,15 @@
+# config/options/tcp.option -- GLON-TCP-01 catalogue entry (provisional)
+NAME=tcp
+KIND=capability
+ORDER=55
+TITLE=Native TCP transport (non-blocking, optional)
+MODULE=tcp
+LIBRARIES=strings-ext tcp
+REQUIRES=loop
+CONFLICTS=
+PROFILE_REQUIRES=
+TARGETS=native-cli
+PLATFORMS=linux
+HOST_DEPS=
+STATUS=provisional
+HELP=GLON-TCP-01: tcp/open, read, write, state, close, cancel and set-timeout over a non-blocking host socket.  Denied unless --allow-tcp; optional host/port allow-list.  No TLS and no protocol parser.  Linux only in this foundation.

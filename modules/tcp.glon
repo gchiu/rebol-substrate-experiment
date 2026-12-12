@@ -1,0 +1,198 @@
+;; modules/tcp.glon - optional native TCP transport (GLON-TCP-01).
+;;
+;; Host protocol (decoded by glon_tcp.c):
+;;   tcp/take-request -> [id op fields] | NONE
+;;   tcp/reply id status v1 v2
+;;
+;; The host owns non-blocking sockets and byte buffers.  Glon sees only
+;; opaque 16-byte handles (slot + generation), never a native pointer.  One
+;; operation may be outstanding per connection; many connections may be
+;; outstanding.  Callbacks may queue the next operation.
+;;
+;; open spec keys: host, port, timeout, connect-timeout, max-read, nodelay,
+;; keepalive.  Timeouts are milliseconds.  The host enforces --allow-tcp and
+;; the optional host/port allow-list; loading this module grants no authority.
+;;
+;; This module does no protocol framing.  It deliberately exposes partial
+;; reads and writes so a protocol module can frame its own bytes.
+;;
+;; Requires prelude, strings, strings-ext and loop.
+[
+tcp/next-id: 0
+tcp/count: 0
+tcp/max-pending: 64
+tcp/queue: none
+tcp/inflight: none
+tcp/keys: [ host port timeout connect-timeout max-read nodelay keepalive ]
+
+tcp/block?: masm 1 [ LIT 16 MOD LIT T_BLOCK EQ LIT 16 MUL ARITY 1 EXIT ]
+
+tcp/known-key?: func [key] [
+    tcp-kk: 0
+    tcp-kf: 0
+    loop/while [ < tcp-kk block-len tcp/keys ] [
+        either = block-at tcp/keys tcp-kk key [ tcp-kf: 1 tcp-kk: block-len tcp/keys ] [ tcp-kk: + tcp-kk 1 ]
+    ]
+    tcp-kf
+]
+
+tcp/check-spec: func [spec] [
+    either tcp/block? spec [ none ] [ raise create-sin 'tcp 'bad-spec spec ]
+    either = 0 - block-len spec * 2 / block-len spec 2 [ none ] [ raise create-sin 'tcp 'bad-spec 'odd-length ]
+    tcp-ck: 0
+    loop/while [ < tcp-ck block-len spec ] [
+        either tcp/known-key? block-at spec tcp-ck [ none ] [ raise create-sin 'tcp 'bad-spec block-at spec tcp-ck ]
+        tcp-ck: + tcp-ck 2
+    ]
+    none
+]
+
+tcp/opt: func [spec key] [
+    tcp-ok: 0
+    tcp-ov: none
+    loop/while [ < tcp-ok block-len spec ] [
+        either = block-at spec tcp-ok key [ tcp-ov: block-at spec + tcp-ok 1 tcp-ok: block-len spec ] [ tcp-ok: + tcp-ok 2 ]
+    ]
+    tcp-ov
+]
+
+tcp/int-opt: func [spec key] [
+    tcp-iv: tcp/opt spec key
+    either = tcp-iv none [ none ] [
+        either s/raw-int? tcp-iv [ tcp-iv ] [ raise create-sin 'tcp 'bad-spec key ]
+    ]
+]
+
+tcp/str-opt: func [spec key] [
+    tcp-sv: tcp/opt spec key
+    either = tcp-sv none [ none ] [
+        either s/raw-string? tcp-sv [ tcp-sv ] [ raise create-sin 'tcp 'bad-spec key ]
+    ]
+]
+
+tcp/find: func [xs id] [
+    found: none
+    loop/while [ xs ] [
+        rec: block-at xs 0
+        either = block-at rec 0 id [ found: rec xs: none ] [ xs: block-at xs 1 ]
+    ]
+    found
+]
+
+tcp/remove: func [xs id] [
+    out: none
+    loop/while [ xs ] [
+        rec: block-at xs 0
+        either = block-at rec 0 id [ none ] [ out: reduce [ rec out ] ]
+        xs: block-at xs 1
+    ]
+    rev: none
+    loop/while [ out ] [
+        rev: reduce [ block-at out 0 rev ]
+        out: block-at out 1
+    ]
+    rev
+]
+
+tcp/append: func [node rec] [
+    either node [
+        reduce [ block-at node 0 tcp/append block-at node 1 rec ]
+    ] [ reduce [ rec none ] ]
+]
+
+tcp/request: func [op fields success failure] [
+    either >= tcp/count tcp/max-pending [
+        raise create-sin 'tcp 'capacity none
+    ] [
+        tcp/next-id: + tcp/next-id 1
+        rec: reduce [ tcp/next-id op fields :success :failure ]
+        tcp/queue: either tcp/queue [ tcp/append tcp/queue rec ] [ reduce [ rec none ] ]
+        tcp/count: + tcp/count 1
+        none
+    ]
+]
+
+tcp/take-request: func [] [
+    either tcp/queue [
+        node: tcp/queue
+        rec: block-at node 0
+        tcp/queue: block-at node 1
+        tcp/inflight: reduce [ rec tcp/inflight ]
+        reduce [ block-at rec 0 block-at rec 1 block-at rec 2 ]
+    ] [ none ]
+]
+
+tcp/deliver: func [op success failure status v1 v2] [
+    either = status 'ok [
+        either = op 1 [ success v1 ] [
+            either = op 2 [ success reduce [ v1 v2 ] ] [
+                either = op 3 [ success v1 ] [
+                    either = op 6 [ success v1 ] [ success none ]
+                ]
+            ]
+        ]
+    ] [
+        failure create-sin 'tcp status v1
+    ]
+]
+
+tcp/reply: func [id status v1 v2] [
+    rec: tcp/find tcp/inflight id
+    either rec [
+        tcp/inflight: tcp/remove tcp/inflight id
+        tcp/count: - tcp/count 1
+        tcp/deliver block-at rec 1 block-at rec 3 block-at rec 4 status v1 v2
+    ] [
+        raise create-sin 'tcp 'stale-reply id
+    ]
+]
+
+tcp/open: func [spec success failure] [
+    tcp/check-spec spec
+    tcp-h: tcp/str-opt spec 'host
+    either = tcp-h none [ raise create-sin 'tcp 'bad-spec 'host ] [ none ]
+    tcp-p: tcp/int-opt spec 'port
+    either = tcp-p none [ raise create-sin 'tcp 'bad-spec 'port ] [ none ]
+    tcp-t: tcp/int-opt spec 'timeout
+    tcp-c: tcp/int-opt spec 'connect-timeout
+    tcp-m: tcp/int-opt spec 'max-read
+    tcp-n: tcp/int-opt spec 'nodelay
+    tcp-k: tcp/int-opt spec 'keepalive
+    either = tcp-t none [ tcp-t: 0 ] [ none ]
+    either = tcp-c none [ tcp-c: 0 ] [ none ]
+    either = tcp-m none [ tcp-m: 65536 ] [ none ]
+    either = tcp-n none [ tcp-n: 0 ] [ none ]
+    either = tcp-k none [ tcp-k: 0 ] [ none ]
+    tcp/request 1 reduce [
+        tcp-h s/from-int tcp-p s/from-int tcp-t s/from-int tcp-c
+        s/from-int tcp-m s/from-int tcp-n s/from-int tcp-k
+    ] :success :failure
+]
+
+tcp/read: func [conn max success failure] [
+    either s/raw-int? max [ none ] [ raise create-sin 'tcp 'bad-spec 'max ]
+    tcp/request 2 reduce [ conn s/from-int max ] :success :failure
+]
+
+tcp/write: func [conn bytes success failure] [
+    either s/raw-string? bytes [ none ] [ raise create-sin 'tcp 'bad-spec 'bytes ]
+    tcp/request 3 reduce [ conn bytes ] :success :failure
+]
+
+tcp/close: func [conn success failure] [
+    tcp/request 4 reduce [ conn ] :success :failure
+]
+
+tcp/cancel: func [conn success failure] [
+    tcp/request 5 reduce [ conn ] :success :failure
+]
+
+tcp/state: func [conn success failure] [
+    tcp/request 6 reduce [ conn ] :success :failure
+]
+
+tcp/set-timeout: func [conn ms success failure] [
+    either s/raw-int? ms [ none ] [ raise create-sin 'tcp 'bad-spec 'timeout ]
+    tcp/request 7 reduce [ conn s/from-int ms ] :success :failure
+]
+]

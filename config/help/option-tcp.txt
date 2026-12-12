@@ -1,0 +1,19 @@
+tcp — native TCP transport (provisional)
+
+Adds an optional, non-blocking byte-stream capability:
+
+  tcp/open spec success failure
+  tcp/read conn max success failure
+  tcp/write conn bytes success failure
+  tcp/state conn success failure
+  tcp/close conn success failure
+  tcp/cancel conn success failure
+  tcp/set-timeout conn ms success failure
+
+Reads and writes are binary-safe and may be partial. Handles are opaque and
+generation-checked. Network access is denied unless --allow-tcp is given;
+--tcp-allow-host H and --tcp-allow-port N restrict it further.
+
+This is a transport only. It has no TLS, no HTTP parser and no database
+protocol. It is intended as the byte stream under protocol modules such as a
+future Firebird driver. Linux in this foundation. Requires loop.
