@@ -1,6 +1,6 @@
 # GLON-TCP-03 — acceptance packet
 
-Prepared: 2026-12-12. Branch `tcp-03` = `cabcfbd` (design starts at
+Prepared: 2026-12-12. Branch `tcp-03` = `8636c9d` (design starts at
 `305515f`; TCP-02 `bd4f4cc` accepted as the milestone). No Firebird protocol.
 
 ## Commits
@@ -13,6 +13,7 @@ Prepared: 2026-12-12. Branch `tcp-03` = `cabcfbd` (design starts at
 | `963b36d` | acceptance/publication packet |
 | `255c9d9` | defer Windows WSACleanup while resolver workers may run |
 | `cabcfbd` | independent-acceptance errata: resolver write end, Winsock pfd, i64 range |
+| `8636c9d` | review nits: dec-digit guard, resolver-pipe wording |
 
 ## Environment
 
@@ -105,7 +106,7 @@ minimal 130,104; `loop` 130,144; `tcp,loop` 162,472; `http,tcp,loop`
 No push credential is available. Artifacts for publication:
 
 - this packet;
-- `git bundle` of branch `tcp-03` at `cabcfbd`;
+- `git bundle` of branch `tcp-03` at `8636c9d`;
 - the design records under `docs/design/` and the OpenViking resources.
 
 ## Independent acceptance checklist for Claude
