@@ -36,7 +36,7 @@ TCP-03 replaces this with a fixed resolver pool:
 
 - **4 worker threads** and one FIFO job queue in the TCP service;
 - each connecting slot owns one job; at most 64 jobs (the slot bound);
-- a worker skips a job already abandoned or expired before calling
+- a worker skips a job already abandoned before calling
   `getaddrinfo`;
 - a two-reference job (service + worker) is freed by the last owner; an
   abandoned job's `addrinfo` is freed by the worker;
@@ -163,8 +163,10 @@ Firebird-specific protocol work waits for agreement on both interfaces.
 `glon_tcp.c` now owns a fixed pool of **4 detached resolver workers** and one
 FIFO job queue. Each connecting slot owns one job (≤64). A worker skips a job
 that is already abandoned before calling `getaddrinfo`; timeout/cancel/close
-closes the signal pipe and drops the service reference, and the worker frees
-the `addrinfo`/job. The pool is reference-counted by the service and workers,
+closes the read end of the signal pipe and drops the service reference.  The
+job owns the write end and closes it when the last owner drops the job, so a
+worker racing a timeout cannot write into a reused descriptor.  The worker
+frees the `addrinfo`/job. The pool is reference-counted by the service and workers,
 so `glon_tcp_destroy` cannot free memory a worker still uses. Shutdown marks
 the pool stopped, drains queued jobs as abandoned and never joins a worker
 blocked in `getaddrinfo`.
