@@ -1,0 +1,10 @@
+# config/deps/libsodium.dep -- GLON-FIREBIRD-CRYPTO-01 (provisional)
+NAME=libsodium
+TITLE=libsodium development files (ChaCha20 and guarded secret memory)
+CHECK=printf '#include <sodium.h>\nint main(void){return sodium_init() < 0;}\n' | cc $LIBSODIUM_CFLAGS -x c - -x none -o /dev/null ${LIBSODIUM_LIBS:--lsodium} 2>/dev/null
+VERSION=pkg-config --modversion libsodium 2>/dev/null | head -1
+DEBIAN_PKG=libsodium-dev
+MSYS2_PKG=mingw-w64-ucrt-x86_64-libsodium
+BREW_PKG=libsodium
+VARS=LIBSODIUM_CFLAGS LIBSODIUM_LIBS
+HELP=libsodium 1.0.18 or later; glon links the system library.  Or point LIBSODIUM_CFLAGS/LIBSODIUM_LIBS at another installation.

@@ -1,0 +1,140 @@
+;; modules/fb.glon - optional Firebird crypto primitives (SRP256 + ChaCha).
+;;
+;; Host protocol:
+;;   fb/take-request -> [id op fields] | NONE
+;;   fb/reply id status v1 v2
+;;
+;; The host owns only primitives.  Packets, auth-data framing, op_connect /
+;; op_cont_auth / op_crypt and wire state belong to the future Firebird module.
+;;
+;; Srp256 only: there is no Srp, Legacy_Auth or Arc4 path.  ChaCha/ChaCha64
+;; are the only wire ciphers; an unknown plugin is an error, never a fallback.
+;; Keys never return to Glon: SRP/session/cipher values are opaque handles.
+[
+fb/next-id: 0
+fb/count: 0
+fb/max-pending: 16
+fb/queue: none
+fb/inflight: none
+
+fb/find: func [xs id] [
+    found: none
+    loop/while [ xs ] [
+        rec: block-at xs 0
+        either = block-at rec 0 id [ found: rec xs: none ] [ xs: block-at xs 1 ]
+    ]
+    found
+]
+
+fb/remove: func [xs id] [
+    out: none
+    loop/while [ xs ] [
+        rec: block-at xs 0
+        either = block-at rec 0 id [ none ] [ out: reduce [ rec out ] ]
+        xs: block-at xs 1
+    ]
+    rev: none
+    loop/while [ out ] [
+        rev: reduce [ block-at out 0 rev ]
+        out: block-at out 1
+    ]
+    rev
+]
+
+fb/append: func [node rec] [
+    either node [ reduce [ block-at node 0 fb/append block-at node 1 rec ] ]
+               [ reduce [ rec none ] ]
+]
+
+fb/request: func [op fields success failure] [
+    either >= fb/count fb/max-pending [
+        raise create-sin 'fb 'capacity none
+    ] [
+        fb/next-id: + fb/next-id 1
+        rec: reduce [ fb/next-id op fields :success :failure ]
+        fb/queue: either fb/queue [ fb/append fb/queue rec ] [ reduce [ rec none ] ]
+        fb/count: + fb/count 1
+        none
+    ]
+]
+
+fb/take-request: func [] [
+    either fb/queue [
+        node: fb/queue
+        rec: block-at node 0
+        fb/queue: block-at node 1
+        fb/inflight: reduce [ rec fb/inflight ]
+        reduce [ block-at rec 0 block-at rec 1 block-at rec 2 ]
+    ] [ none ]
+]
+
+fb/reply: func [id status v1 v2] [
+    rec: fb/find fb/inflight id
+    either rec [
+        fb/inflight: fb/remove fb/inflight id
+        fb/count: - fb/count 1
+        op: block-at rec 1
+        either = status 'ok [
+            either = op 1 [
+                fn: block-at rec 3
+                fn reduce [ v1 v2 ]
+            ] [
+                either = op 2 [
+                    fn: block-at rec 3
+                    fn reduce [ v1 v2 ]
+                ] [
+                    either = op 4 [
+                        fn: block-at rec 3
+                        fn v1
+                    ] [
+                        either = op 5 [
+                            fn: block-at rec 3
+                            fn v1
+                        ] [
+                            fn: block-at rec 3
+                            fn none
+                        ]
+                    ]
+                ]
+            ]
+        ] [
+            fn: block-at rec 4
+            fn create-sin 'fb status v1
+        ]
+    ] [
+        raise create-sin 'fb 'stale-reply id
+    ]
+]
+
+fb/srp-begin: func [user password success failure] [
+    either s/raw-string? user [ none ] [ raise create-sin 'fb 'bad-spec 'user ]
+    either s/raw-string? password [ none ] [ raise create-sin 'fb 'bad-spec 'password ]
+    fb/request 1 reduce [ user password ] :success :failure
+]
+
+fb/srp-proof: func [handle salt b success failure] [
+    either s/raw-string? handle [ none ] [ raise create-sin 'fb 'bad-spec 'handle ]
+    either s/raw-string? salt [ none ] [ raise create-sin 'fb 'bad-spec 'salt ]
+    either s/raw-string? b [ none ] [ raise create-sin 'fb 'bad-spec 'b ]
+    fb/request 2 reduce [ handle salt b ] :success :failure
+]
+
+fb/close: func [handle success failure] [
+    either s/raw-string? handle [ none ] [ raise create-sin 'fb 'bad-spec 'handle ]
+    fb/request 3 reduce [ handle ] :success :failure
+]
+
+fb/chacha-open: func [session plugin iv success failure] [
+    either s/raw-string? session [ none ] [ raise create-sin 'fb 'bad-spec 'session ]
+    either s/raw-string? plugin [ none ] [ raise create-sin 'fb 'bad-spec 'plugin ]
+    either s/raw-string? iv [ none ] [ raise create-sin 'fb 'bad-spec 'iv ]
+    fb/request 4 reduce [ session plugin iv ] :success :failure
+]
+
+fb/chacha-crypt: func [cipher direction bytes success failure] [
+    either s/raw-string? cipher [ none ] [ raise create-sin 'fb 'bad-spec 'cipher ]
+    either s/raw-string? direction [ none ] [ raise create-sin 'fb 'bad-spec 'direction ]
+    either s/raw-string? bytes [ none ] [ raise create-sin 'fb 'bad-spec 'bytes ]
+    fb/request 5 reduce [ cipher direction bytes ] :success :failure
+]
+]

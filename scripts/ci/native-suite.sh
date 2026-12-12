@@ -110,6 +110,11 @@ bin_codec() {
     make bin-test
 }
 
+# GLON-FIREBIRD-CRYPTO-01: SRP256/ChaCha KATs (OpenSSL + libsodium).
+fb_crypto() {
+    make fb-test
+}
+
 # GPK-1 R3.3: native host bridge vs source bridge (glon.exe on Windows)
 host_bridge() {
     make host-bridge-dispatch-test || return 1
@@ -188,6 +193,9 @@ if [ "$PLATFORM" != windows ]; then
     run_step tcp tcp_transport
 fi
 run_step bin bin_codec
+if [ "$PLATFORM" != windows ]; then
+    run_step fb-crypto fb_crypto
+fi
 
 # ---- GLON-VIEW-CORE integration checks (portable; `make test` above already
 # runs test-vocab1).  Function-site and code capacity per profile, the checked

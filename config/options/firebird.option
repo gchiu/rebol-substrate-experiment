@@ -1,0 +1,15 @@
+# config/options/firebird.option -- GLON-FIREBIRD-CRYPTO-01 (provisional)
+NAME=firebird
+KIND=capability
+ORDER=60
+TITLE=Firebird SRP256 authentication and ChaCha wire primitives
+MODULE=firebird
+LIBRARIES=strings-ext fb
+REQUIRES=loop
+CONFLICTS=
+PROFILE_REQUIRES=
+TARGETS=native-cli
+PLATFORMS=linux macos
+HOST_DEPS=openssl3 libsodium
+STATUS=provisional
+HELP=GLON-FIREBIRD-CRYPTO-01: opaque SRP256 and ChaCha/ChaCha64 handles.  OpenSSL BIGNUM/SHA and libsodium ChaCha; no Firebird packet or protocol code.  Srp256, ChaCha and ChaCha64 only; Arc4/Srp/Legacy are rejected, never selected as fallback.

@@ -185,3 +185,101 @@ crypto.
 | F6 | Host computes primitives; Glon owns packets/state |
 | F7 | Fixed test hooks for KATs, never production arguments |
 | F8 | Firebird interface still needs Claude's SQL/binary answers |
+
+## 11. Implementation results
+
+Branch `firebird-crypto-01` at the commit that adds this section.
+
+Files:
+
+- `glon_fb_crypto.c` / `.h` — OpenSSL BIGNUM/SHA and libsodium ChaCha;
+- `modules/fb.glon` — request queue and opaque-handle vocabulary;
+- `tests/fb-g1/reference.py` — independent Python SRP256 reference;
+- `tests/fb-g1/run.py` — 15-check acceptance harness;
+- `config/options/firebird.option`, `config/libraries/fb.library`,
+  `config/deps/libsodium.dep` and help files;
+- Makefile `MODULES=firebird` and `make fb-test`.
+
+### 11.1 SRP256 KAT
+
+Fixed test private key `a = SHA256("glon-a")*4 mod N`, server
+`b = SHA256("glon-b")*4 mod N`, salt
+`02E268...0054F`, user `SYSDBA`, password `masterkey`.
+
+The host produced exactly the independent Python values:
+
+```
+A  9478ffb790...3278cd64
+M1 8bd6872da28c6db4778596f7ca262ecbe0414210dffb20d120f0f4a08dbfc53c
+K  0de855361e61d9d8f8c130358b4fd40cc63ecd47   (never returned)
+```
+
+`k` was recomputed at init and checked against
+`1277432915985975349439481660349303019122249719989`.
+
+### 11.2 ChaCha KAT
+
+- Firebird ChaCha with the SRP-derived key:
+  `SHA256(K)`, IV `000102...0b00000000`, plaintext `glon-firebird`
+  → ciphertext `412792f6fbbd497d818da8e07f`; decryption returns the plaintext.
+- RFC 8439 §2.4.2, counter 1, key `00..1f`, nonce
+  `000000000000004a00000000`: exact 114-byte ciphertext match.
+- ChaCha64 (8-byte nonce `000000000000004a`, key `00..1f`):
+  counter 0 → `2c305157...d7a6e5`; counter 1 → `1d196a04...488165`.
+  References generated with Node/OpenSSL's 64-bit-counter mapping used by
+  node-firebird.
+
+### 11.3 Lifecycle, fallback and cleanup
+
+`make fb-test`: **15/15**. It checks:
+
+- A/M1/session ChaCha ciphertext and round trip;
+- RFC 8439 and both ChaCha64 counters;
+- Arc4 → `SIN! 'fb 'unsupported` (never selected);
+- close then close → `'stale-handle`;
+- slot reuse does not accept the old handle;
+- B ≤ 1 → `'auth`;
+- `--fb-report` shows `handles=0 wipes=3` and `closed_handles=0` after the
+  KAT (SRP, session, cipher all wiped).
+
+ASan + LeakSanitizer over the same harness: clean. Secrets are held in
+`sodium_malloc`; every close and service destroy does `sodium_memzero` before
+`sodium_free`; `BN_clear_free` clears private BIGNUMs. The KAT never sees K,
+the password or the cipher key from the Glon side.
+
+### 11.4 Packaging and size
+
+| Build (`-O2`) | Bytes |
+|---|---:|
+| minimal | 130,104 |
+| `loop` | 130,144 |
+| `firebird,loop` | 158,776 |
+
+The capability adds **28,632 bytes** over `loop`; OpenSSL and libsodium are
+shared libraries, not bundled. `config-check` with `firebird loop` passes;
+the library costs are 0 code cells, 1,652 loader cells, 16 globals,
+53 symbols and 11 sites. `config-test` passes 98/98.
+
+### 11.5 Limits
+
+1. **No Firebird driver yet.** Packet framing, op_connect/op_cont_auth/
+   op_crypt and protocol state remain future Glon work.
+2. **No live Firebird server test.** The KAT is against official-source
+   formulas and independent implementations; a Firebird 5 instance is the
+   next acceptance gate.
+3. **Windows is not built** for this capability; libsodium/OpenSSL exist
+   there, but no runner was used.
+4. **Srp256 only.** `Srp`, `Legacy_Auth` and `Arc4` are absent by design.
+5. **No M2.** Firebird's server returns success after M1; there is no server
+   proof to verify in this protocol.
+6. **Same key/IV both directions** is Firebird's plugin design; the client
+   mirrors it for interoperability rather than inventing a different scheme.
+7. **Test hooks** `--fb-test-a`, `--fb-test-k`, `--fb-test-counter` are
+   explicit KAT inputs, not production API.
+
+### 11.6 SQL/binary coordination
+
+The seven questions in `GLON-BINARY-DIALECT-01-SQL-COORDINATION.md` remain
+open. This capability does not choose SQL value representations; it only
+supplies authentication and wire encryption. Firebird driver work still waits
+for agreement on the binary/SQL interface and Claude's independent acceptance.

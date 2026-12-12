@@ -45,11 +45,14 @@
 #ifdef GLON_MODULE_TCP
 #include "glon_tcp.h"
 #endif
+#ifdef GLON_MODULE_FIREBIRD
+#include "glon_fb_crypto.h"
+#endif
 #ifdef GLON_MODULE_SEC
 #include "glon_sec.h"
 #include <openssl/crypto.h>
 #endif
-#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP)
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP) || defined(GLON_MODULE_FIREBIRD)
 #define GLON_MODULE_OPTIONS 1
 #endif
 #include <stdio.h>
@@ -172,7 +175,7 @@ static int load_default_libraries(void) {
         if (k == 1) { FILE *f = fopen(path, "r"); if (!f) continue; fclose(f); }
         if (load_library(path) != 0) return -1;
     }
-#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_TASK) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP)
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_TASK) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP) || defined(GLON_MODULE_FIREBIRD)
     /* strings-ext supplies s/from-int, used by the HTTP status JSON and by
      * file.glon's write loop.  It is staged for every build but loaded only
      * when an optional module needs it (GLON-C3-2: the task module too, as in
@@ -239,6 +242,16 @@ static int load_tcp_library(void) {
     snprintf(path, sizeof path, "%s/glon-lib/tcp.glon", exe_dir);
     if (load_library(path) != 0) return -1;
     tcp_loaded = 1;
+    return 0;
+}
+#endif
+#ifdef GLON_MODULE_FIREBIRD
+static int fb_loaded;
+static int load_fb_library(void) {
+    char path[4096];
+    snprintf(path, sizeof path, "%s/glon-lib/fb.glon", exe_dir);
+    if (load_library(path) != 0) return -1;
+    fb_loaded = 1;
     return 0;
 }
 #endif
@@ -323,6 +336,9 @@ typedef struct {
     glon_tcp_config tcp;
     int tcp_report;
 #endif
+#ifdef GLON_MODULE_FIREBIRD
+    glon_fb_config fb;
+#endif
 } module_options;
 
 #ifdef GLON_MODULE_SQLITE
@@ -331,13 +347,38 @@ static glon_sqlite_service sqlite_service;
 #ifdef GLON_MODULE_TCP
 static glon_tcp_service *tcp_service;
 #endif
+#ifdef GLON_MODULE_FIREBIRD
+static glon_fb_service *fb_service;
+#endif
 
-#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_TCP)
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_HTTP) || defined(GLON_MODULE_NET) || defined(GLON_MODULE_TCP) || defined(GLON_MODULE_FIREBIRD)
 static int parse_uint_opt(const char *s, unsigned *out) {
     char *end = NULL;
     unsigned long v = strtoul(s, &end, 10);
     if (!s[0] || !end || *end || v > 0x7ffffffful) return -1;
     *out = (unsigned)v;
+    return 0;
+}
+#endif
+
+#ifdef GLON_MODULE_FIREBIRD
+static int parse_hex_bytes(const char *s, unsigned char *out, size_t cap, size_t *n) {
+    size_t len = strlen(s);
+    if (len == 0 || (len & 1) || len / 2 > cap) return -1;
+    for (size_t i = 0; i < len / 2; i++) {
+        int hi, lo;
+        unsigned char a = (unsigned char)s[2 * i], b = (unsigned char)s[2 * i + 1];
+        if (a >= '0' && a <= '9') hi = a - '0';
+        else if (a >= 'a' && a <= 'f') hi = a - 'a' + 10;
+        else if (a >= 'A' && a <= 'F') hi = a - 'A' + 10;
+        else return -1;
+        if (b >= '0' && b <= '9') lo = b - '0';
+        else if (b >= 'a' && b <= 'f') lo = b - 'a' + 10;
+        else if (b >= 'A' && b <= 'F') lo = b - 'A' + 10;
+        else return -1;
+        out[i] = (unsigned char)((hi << 4) | lo);
+    }
+    *n = len / 2;
     return 0;
 }
 #endif
@@ -358,6 +399,9 @@ static void module_options_init(module_options *o) {
 #endif
 #ifdef GLON_MODULE_TCP
     glon_tcp_config_default(&o->tcp);
+#endif
+#ifdef GLON_MODULE_FIREBIRD
+    glon_fb_config_default(&o->fb);
 #endif
 }
 
@@ -395,6 +439,9 @@ static void module_usage(void) {
         " [--allow-tcp] [--tcp-allow-host HOST]... [--tcp-allow-port PORT]...\n"
         "            [--tcp-max-conns N] [--tcp-max-read BYTES] [--tcp-connect-timeout MS]\n"
         "            [--tcp-io-timeout MS] [--tcp-short-write BYTES] [--tcp-resolver-delay MS] [--tcp-report]");
+#endif
+#ifdef GLON_MODULE_FIREBIRD
+    fprintf(stderr, " [--fb-report]");
 #endif
 #ifdef R0S1_HOST_VALUES
     fprintf(stderr, " [--host-bridge source|native]");
@@ -528,6 +575,29 @@ static int parse_module_options(int argc, char **argv, int *first_file,
             o->tcp.resolver_delay_ms = v;
         } else if (!strcmp(a, "--tcp-report")) {
             o->tcp_report = 1;
+        }
+#endif
+#ifdef GLON_MODULE_FIREBIRD
+        else if (!strcmp(a, "--fb-report")) {
+            o->fb.report = 1;
+        } else if (!strcmp(a, "--fb-test-a")) {
+            if (++i >= argc ||
+                parse_hex_bytes(argv[i], o->fb.test_a, sizeof o->fb.test_a,
+                                &o->fb.test_a_len) != 0)
+                return -1;
+            o->fb.test_a_set = 1;
+        } else if (!strcmp(a, "--fb-test-k")) {
+            size_t n = 0;
+            if (++i >= argc ||
+                parse_hex_bytes(argv[i], o->fb.test_k, sizeof o->fb.test_k, &n) != 0 ||
+                n != 32)
+                return -1;
+            o->fb.test_k_set = 1;
+        } else if (!strcmp(a, "--fb-test-counter")) {
+            unsigned v;
+            if (++i >= argc || parse_uint_opt(argv[i], &v)) return -1;
+            o->fb.test_counter = v;
+            o->fb.test_counter_set = 1;
         }
 #endif
 #if defined(GLON_MODULE_SQLITE) && !defined(GLON_MODULE_FILE)
@@ -1187,7 +1257,7 @@ static int drain_net(const glon_net_policy *pol, void *io_user, int *progress_do
  * empty.  Replies use the host value builder with --host-bridge native and
  * Glon source otherwise (the source form cannot carry a value of 512 bytes
  * or more: the parser's block limit). */
-#if (defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP)) && !defined(GLON_MODULE_FILE)
+#if (defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP) || defined(GLON_MODULE_FIREBIRD)) && !defined(GLON_MODULE_FILE)
 /* builds without the file module have no shared runner */
 static int run_expression(const char *src, r0_s1_outcome *oc) {
     cell save_lhp = M[GC_LOADER_HP];
@@ -1204,7 +1274,7 @@ static int run_expression(const char *src, r0_s1_outcome *oc) {
 }
 #endif
 
-#if defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP)
+#if defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP) || defined(GLON_MODULE_FIREBIRD)
 /* ACCT-R R2: with --http-bridge a sec/SQLite callback that raises an uncaught
  * SIN! fails only its own request: it is reported and the drain goes on
  * (sqlite/reply and sec/reply finish their bookkeeping before the callback
@@ -2072,6 +2142,204 @@ static int drain_tcp(glon_tcp_service *svc, int report, char *err, size_t errcap
 }
 #endif /* GLON_MODULE_TCP */
 
+#ifdef GLON_MODULE_FIREBIRD
+/* ---- optional Firebird crypto primitives host driver -------------------- */
+#ifndef R0S1_HOST_VALUES
+#error "the firebird module needs R0S1_HOST_VALUES for binary-safe replies"
+#endif
+
+static int fb_cell_copy(cell v, unsigned char *dst, size_t cap, size_t *out,
+                        char *err, size_t errcap, const char *what) {
+    if (r0_tag(v) != T_STRING) {
+        snprintf(err, errcap, "fb %s is not a STRING!", what);
+        return -1;
+    }
+    cell sp = r0_untag(v);
+    cell sl = M[sp];
+    if (sl < 0) { snprintf(err, errcap, "fb %s length", what); return -1; }
+    size_t n = (size_t)sl;
+    if (n > cap) { snprintf(err, errcap, "fb %s too large", what); return -1; }
+    for (size_t i = 0; i < n; i++) dst[i] = (unsigned char)M[sp + 1 + i];
+    *out = n;
+    return 0;
+}
+
+static int fb_copy_text(cell v, char *dst, size_t cap, char *err, size_t errcap,
+                        const char *what) {
+    size_t n = 0;
+    if (fb_cell_copy(v, (unsigned char *)dst, cap, &n, err, errcap, what) != 0)
+        return -1;
+    for (size_t i = 0; i < n; i++) {
+        if (dst[i] == 0) { snprintf(err, errcap, "fb %s has NUL", what); return -1; }
+    }
+    dst[n] = 0;
+    return 0;
+}
+
+static int fb_copy_handle(glon_fb_request *req, cell v, char *err, size_t errcap) {
+    size_t n = 0;
+    if (fb_cell_copy(v, req->handle, 16, &n, err, errcap, "handle") != 0) return -1;
+    if (n != 16) { snprintf(err, errcap, "fb handle must be 16 hex bytes"); return -1; }
+    return 0;
+}
+
+static int take_fb_request(glon_fb_request *req, unsigned *id,
+                           int *pending, char *err, size_t errcap) {
+    static const char expr[] = "[ fb/take-request ]";
+    r0_s1_outcome oc;
+    (void)run_expression(expr, &oc);
+    *pending = 0;
+    if (oc.status != R0S1_OUT_OK) {
+        snprintf(err, errcap, "fb/take-request failed (status %d)", oc.status);
+        return -1;
+    }
+    if (oc.count <= 0 ||
+        (oc.count == 1 && r0_s1_result(0, oc.count) == R0_NONE))
+        return 0;
+    if (oc.count != 1 || r0_tag(r0_s1_result(0, oc.count)) != T_BLOCK) {
+        snprintf(err, errcap, "fb/take-request did not return a BLOCK or NONE");
+        return -1;
+    }
+    cell p = r0_untag(r0_s1_result(0, oc.count));
+    if (M[p] != 3) { snprintf(err, errcap, "fb/take-request block shape"); return -1; }
+    cell idv = M[p + BLK_DATA], opv = M[p + BLK_DATA + 1], fields = M[p + BLK_DATA + 2];
+    if (r0_tag(idv) != T_INT || r0_tag(opv) != T_INT || r0_tag(fields) != T_BLOCK) {
+        snprintf(err, errcap, "fb/take-request field types");
+        return -1;
+    }
+    uint32_t rid = (uint32_t)int_val(idv);
+    unsigned op = (unsigned)int_val(opv);
+    if (rid == 0 || op < GLON_FB_OP_SRP_BEGIN || op > GLON_FB_OP_CHACHA_CRYPT) {
+        snprintf(err, errcap, "fb/take-request id/op");
+        return -1;
+    }
+    cell fp = r0_untag(fields);
+    cell nf = M[fp];
+    memset(req, 0, sizeof *req);
+    req->op = op;
+    req->id = rid;
+    switch (op) {
+    case GLON_FB_OP_SRP_BEGIN: {
+        if (nf != 2) { snprintf(err, errcap, "fb/srp-begin field count"); return -1; }
+        if (fb_copy_text(M[fp + BLK_DATA], req->user, GLON_FB_MAX_USER,
+                         err, errcap, "user") != 0) return -1;
+        size_t pn = 0;
+        if (fb_cell_copy(M[fp + BLK_DATA + 1], (unsigned char *)req->password,
+                         GLON_FB_MAX_PASSWORD, &pn, err, errcap, "password") != 0)
+            return -1;
+        req->password_len = pn;
+        req->password[pn] = 0;
+        break;
+    }
+    case GLON_FB_OP_SRP_PROOF:
+        if (nf != 3) { snprintf(err, errcap, "fb/srp-proof field count"); return -1; }
+        if (fb_copy_handle(req, M[fp + BLK_DATA], err, errcap) != 0) return -1;
+        if (fb_copy_text(M[fp + BLK_DATA + 1], req->salt, GLON_FB_MAX_SALT,
+                         err, errcap, "salt") != 0) return -1;
+        if (fb_copy_text(M[fp + BLK_DATA + 2], req->bhex, GLON_FB_MAX_BHEX,
+                         err, errcap, "b") != 0) return -1;
+        break;
+    case GLON_FB_OP_CLOSE:
+        if (nf != 1) { snprintf(err, errcap, "fb/close field count"); return -1; }
+        if (fb_copy_handle(req, M[fp + BLK_DATA], err, errcap) != 0) return -1;
+        break;
+    case GLON_FB_OP_CHACHA_OPEN:
+        if (nf != 3) { snprintf(err, errcap, "fb/chacha-open field count"); return -1; }
+        if (fb_copy_handle(req, M[fp + BLK_DATA], err, errcap) != 0) return -1;
+        if (fb_copy_text(M[fp + BLK_DATA + 1], req->plugin, GLON_FB_MAX_PLUGIN,
+                         err, errcap, "plugin") != 0) return -1;
+        if (fb_copy_text(M[fp + BLK_DATA + 2], req->ivhex, GLON_FB_MAX_IVHEX,
+                         err, errcap, "iv") != 0) return -1;
+        break;
+    case GLON_FB_OP_CHACHA_CRYPT: {
+        if (nf != 3) { snprintf(err, errcap, "fb/chacha-crypt field count"); return -1; }
+        if (fb_copy_handle(req, M[fp + BLK_DATA], err, errcap) != 0) return -1;
+        if (fb_copy_text(M[fp + BLK_DATA + 1], req->direction, sizeof req->direction - 1,
+                         err, errcap, "direction") != 0) return -1;
+        size_t bn = 0;
+        if (fb_cell_copy(M[fp + BLK_DATA + 2], req->payload, GLON_FB_MAX_DATA,
+                         &bn, err, errcap, "bytes") != 0) return -1;
+        req->bytes = req->payload;
+        req->bytes_len = bn;
+        break;
+    }
+    default:
+        snprintf(err, errcap, "fb unknown op");
+        return -1;
+    }
+    *id = rid;
+    *pending = 1;
+    return 0;
+}
+
+static int run_fb_reply(unsigned id, int op, const glon_fb_result *r,
+                        char *err, size_t errcap) {
+    r0_s1_hv h;
+    r0_s1_hv_begin(&h);
+    cell e[9];
+    size_t n = 0;
+    e[n++] = r0_s1_hv_word(&h, "fb/reply");
+    e[n++] = r0_s1_hv_int(&h, (long long)id);
+    e[n++] = r0_s1_hv_lit(&h, glon_fb_status_word(r->status));
+    if (r->status != GLON_FB_OK) {
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, (const unsigned char *)r->error, strlen(r->error));
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, NULL, 0);
+    } else if (op == GLON_FB_OP_SRP_BEGIN) {
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, r->handle, 16);
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, (const unsigned char *)r->hex, strlen(r->hex));
+    } else if (op == GLON_FB_OP_SRP_PROOF) {
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, (const unsigned char *)r->hex, strlen(r->hex));
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, r->handle, 16);
+    } else if (op == GLON_FB_OP_CHACHA_OPEN) {
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, r->handle, 16);
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, NULL, 0);
+    } else if (op == GLON_FB_OP_CHACHA_CRYPT) {
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, r->data, r->len);
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, NULL, 0);
+    } else {
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, NULL, 0);
+        e[n++] = r0_s1_hv_word(&h, "mk-string");
+        e[n++] = r0_s1_hv_bytes(&h, NULL, 0);
+    }
+    cell prog = r0_s1_hv_block(&h, e, n);
+    return run_hv_program(&h, prog, "fb/reply", err, errcap);
+}
+
+static int drain_fb(glon_fb_service *svc, int report,
+                    char *err, size_t errcap) {
+    int processed = 0;
+    for (;;) {
+        glon_fb_request req;
+        unsigned id = 0;
+        int pending = 0;
+        if (take_fb_request(&req, &id, &pending, err, errcap) != 0) return -1;
+        if (!pending) break;
+        glon_fb_result r;
+        if (glon_fb_execute(svc, &req, &r, err, errcap) != 1) return -1;
+        int rr = run_fb_reply(id, req.op, &r, err, errcap);
+        glon_fb_result_free(&r);
+        if (rr != 0) return -1;
+        processed++;
+    }
+    if (report && processed) {
+        fprintf(stderr, "glon: fb: handles=%u wipes=%u\n",
+                glon_fb_open_handles(svc), glon_fb_wipes(svc));
+    }
+    return processed;
+}
+#endif /* GLON_MODULE_FIREBIRD */
+
 #if defined(GLON_MODULE_HTTP) && (defined(GLON_MODULE_FILE) || defined(GLON_MODULE_TCP))
 /* --http-bridge pump: alternate file and TCP until a TCP drain reports no
  * progress.  File requests can queue TCP work and vice versa; sec/SQLite are
@@ -2352,6 +2620,15 @@ int main(int argc, char **argv) {
                     opts.tcp.max_conns, opts.tcp.max_read);
     }
 #endif
+#ifdef GLON_MODULE_FIREBIRD
+    {
+        char fb_err[256];
+        if (glon_fb_init(&fb_service, &opts.fb, fb_err, sizeof fb_err) != 0) {
+            fprintf(stderr, "glon: fb: %s\n", fb_err);
+            return 2;
+        }
+    }
+#endif
 
     int rc = 0;
 #ifdef GLON_MODULE_FILE
@@ -2375,6 +2652,11 @@ int main(int argc, char **argv) {
 #ifdef GLON_MODULE_TCP
         if (!tcp_loaded && strstr(src, "tcp/")) {
             if (load_tcp_library() != 0) { free(src); rc = 2; break; }
+        }
+#endif
+#ifdef GLON_MODULE_FIREBIRD
+        if (!fb_loaded && strstr(src, "fb/")) {
+            if (load_fb_library() != 0) { free(src); rc = 2; break; }
         }
 #endif
         strip_comments(src);
@@ -2442,6 +2724,15 @@ int main(int argc, char **argv) {
             char te[512];
             if (drain_tcp(tcp_service, opts.tcp_report, te, sizeof te) < 0) {
                 fprintf(stderr, "glon: tcp: %s\n", te);
+                rc = 1; break;
+            }
+        }
+#endif
+#ifdef GLON_MODULE_FIREBIRD
+        if (fb_loaded && fb_service) {
+            char fe[512];
+            if (drain_fb(fb_service, opts.fb.report, fe, sizeof fe) < 0) {
+                fprintf(stderr, "glon: fb: %s\n", fe);
                 rc = 1; break;
             }
         }
@@ -2541,6 +2832,16 @@ int main(int argc, char **argv) {
         glon_tcp_destroy(tcp_service, &closed, &cancelled);
         if (opts.tcp_report)
             fprintf(stderr, "glon: tcp: closed=%u cancelled=%u\n", closed, cancelled);
+    }
+#endif
+#ifdef GLON_MODULE_FIREBIRD
+    if (fb_service) {
+        unsigned open = glon_fb_open_handles(fb_service);
+        unsigned wipes = glon_fb_wipes(fb_service);
+        glon_fb_destroy(fb_service);
+        fb_service = NULL;
+        if (opts.fb.report)
+            fprintf(stderr, "glon: fb: closed_handles=%u wipes=%u\n", open, wipes);
     }
 #endif
 

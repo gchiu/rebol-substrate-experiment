@@ -1,0 +1,6 @@
+fb — Firebird crypto vocabulary
+
+The Glon side of the optional firebird capability: SRP begin/proof and
+ChaCha open/crypt/close.  It queues host requests, returns only opaque handles
+(never passwords or keys), and refuses unsupported plugins.  Firebird packet
+framing belongs to a future driver module, not here.

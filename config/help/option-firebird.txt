@@ -1,0 +1,17 @@
+firebird — Firebird SRP256 and ChaCha wire primitives (provisional)
+
+Adds host-managed cryptographic primitives for a native Firebird client:
+
+  fb/srp-begin user password success failure
+  fb/srp-proof handle salt_hex B_hex success failure
+  fb/chacha-open session plugin iv_hex success failure
+  fb/chacha-crypt cipher direction bytes success failure
+  fb/close handle success failure
+
+SRP256 follows Firebird's mixed SHA-1/SHA-256 construction.  ChaCha and
+ChaCha64 use libsodium; Arc4, Srp and Legacy_Auth are not implemented and are
+never selected as a fallback.  Keys and passwords stay in opaque host handles;
+no packet construction or protocol state is in C.
+
+Requires loop, OpenSSL 3 (libcrypto) and libsodium.  No Firebird driver or
+network authority is included.

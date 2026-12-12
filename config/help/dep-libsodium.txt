@@ -1,0 +1,7 @@
+libsodium development files, for the Firebird crypto feature.
+
+On Debian/Ubuntu: apt-get install libsodium-dev; macOS: brew install
+libsodium; MSYS2: mingw-w64-ucrt-x86_64-libsodium (Windows is not yet a
+firebird target).  glon links the system's shared libsodium; nothing is
+bundled.  Or point LIBSODIUM_CFLAGS and LIBSODIUM_LIBS at another
+installation.  Version 1.0.18 or later.

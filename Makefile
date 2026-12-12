@@ -465,7 +465,7 @@ GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB
 # never compiles or links any module object, source or Glon library.
 comma := ,
 GLON_MODULE_LIST := $(subst $(comma), ,$(strip $(MODULES)))
-GLON_MODULE_UNKNOWN := $(filter-out file http task loop net sec sqlite tcp,$(GLON_MODULE_LIST))
+GLON_MODULE_UNKNOWN := $(filter-out file http task loop net sec sqlite tcp firebird,$(GLON_MODULE_LIST))
 ifneq ($(strip $(GLON_MODULE_UNKNOWN)),)
   $(error unknown MODULES='$(MODULES)'; supported values: file, http, task, loop, net, sec, sqlite and combinations)
 endif
@@ -482,6 +482,11 @@ endif
 ifneq ($(filter tcp,$(GLON_MODULE_LIST)),)
   ifeq ($(filter loop,$(GLON_MODULE_LIST)),)
     $(error MODULES=tcp needs loop (tcp.glon uses loop/while): use MODULES=$(MODULES),loop)
+  endif
+endif
+ifneq ($(filter firebird,$(GLON_MODULE_LIST)),)
+  ifeq ($(filter loop,$(GLON_MODULE_LIST)),)
+    $(error MODULES=firebird needs loop (fb.glon uses loop/while): use MODULES=$(MODULES),loop)
   endif
 endif
 
@@ -509,6 +514,12 @@ endif
 # point at an unpacked development package without editing the Makefile.
 OPENSSL_CFLAGS ?=
 OPENSSL_LIBS ?= -lssl -lcrypto
+
+# GLON-FIREBIRD-CRYPTO-01: libsodium supplies ChaCha20 with both Firebird
+# nonce/counter layouts and guarded secret memory.  Linux: libsodium-dev;
+# macOS: Homebrew libsodium; MSYS2: mingw-w64-ucrt-x86_64-libsodium.
+LIBSODIUM_CFLAGS ?=
+LIBSODIUM_LIBS ?= -lsodium
 
 # GLON-C3: SQLite 3 development files are the build dependency of the Glon
 # Worlds Native storage module (ported in a later C3 stage).  Linux:
@@ -559,6 +570,15 @@ ifneq ($(filter tcp,$(GLON_MODULE_LIST)),)
   endif
   GLON_MODULE_CFLAGS += -DGLON_MODULE_TCP -DR0S1_HOST_VALUES
   GLON_MODULE_LIBS += $(GLON_LIB_DIR)/tcp.glon
+endif
+
+# GLON-FIREBIRD-CRYPTO-01: SRP256 + ChaCha primitives.  No packet code and no
+# Firebird driver; OpenSSL BIGNUM/SHA and libsodium ChaCha behind handles.
+ifneq ($(filter firebird,$(GLON_MODULE_LIST)),)
+  GLON_MODULE_SRCS += glon_fb_crypto.c
+  GLON_MODULE_CFLAGS += -DGLON_MODULE_FIREBIRD -DR0S1_HOST_VALUES $(OPENSSL_CFLAGS) $(LIBSODIUM_CFLAGS)
+  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/fb.glon
+  GLON_MODULE_LDLIBS += $(OPENSSL_LIBS) $(LIBSODIUM_LIBS)
 endif
 
 # ACCT-R R1: the security primitives link the system OpenSSL 3 (as http
@@ -775,6 +795,10 @@ $(GLON_LIB_DIR)/net.glon: modules/net.glon
 	cp $< $@
 
 $(GLON_LIB_DIR)/tcp.glon: modules/tcp.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+
+$(GLON_LIB_DIR)/fb.glon: modules/fb.glon
 	@mkdir -p $(GLON_LIB_DIR)
 	cp $< $@
 
@@ -1429,6 +1453,12 @@ bin-test:
 	$(MAKE) --no-print-directory glon MODULES=loop MEM_PROFILE=general
 	python3 tests/bin-g1/run.py ./glon
 .PHONY: bin-test
+
+# GLON-FIREBIRD-CRYPTO-01: SRP256 and ChaCha primitive KATs.
+fb-test:
+	$(MAKE) --no-print-directory glon MODULES=firebird,loop MEM_PROFILE=general
+	python3 tests/fb-g1/run.py ./glon
+.PHONY: fb-test
 config-net-test:
 	sh tests/config/net_test.sh
 .PHONY: config-net-test

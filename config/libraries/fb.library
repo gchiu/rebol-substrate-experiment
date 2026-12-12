@@ -1,0 +1,10 @@
+# config/libraries/fb.library -- GLON-FIREBIRD-CRYPTO-01 (provisional)
+NAME=fb
+PATH=modules/fb.glon
+COST_CODE=0
+COST_LOADER=1652
+COST_GLOBALS=16
+COST_SYMBOLS=53
+COST_SITES=11
+REQUIRES_LIBS=strings-ext loop
+TITLE=Firebird SRP256/ChaCha opaque-handle vocabulary

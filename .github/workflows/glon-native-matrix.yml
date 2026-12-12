@@ -89,13 +89,13 @@ jobs:
         shell: bash
         run: |
           sudo apt-get update
-          sudo apt-get install -y libssl-dev openssl libsqlite3-dev libcurl4-openssl-dev
+          sudo apt-get install -y libssl-dev openssl libsqlite3-dev libcurl4-openssl-dev libsodium-dev
 
       - name: Install macOS OpenSSL 3
         if: matrix.platform == 'macos'
         shell: bash
         run: |
-          brew install openssl@3
+          brew install openssl@3 libsodium
           prefix="$(brew --prefix openssl@3)"
           echo "OPENSSL_CFLAGS=-I$prefix/include" >> "$GITHUB_ENV"
           echo "OPENSSL_LIBS=-L$prefix/lib -lssl -lcrypto" >> "$GITHUB_ENV"
