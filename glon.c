@@ -394,7 +394,7 @@ static void module_usage(void) {
     fprintf(stderr,
         " [--allow-tcp] [--tcp-allow-host HOST]... [--tcp-allow-port PORT]...\n"
         "            [--tcp-max-conns N] [--tcp-max-read BYTES] [--tcp-connect-timeout MS]\n"
-        "            [--tcp-io-timeout MS] [--tcp-short-write BYTES] [--tcp-report]");
+        "            [--tcp-io-timeout MS] [--tcp-short-write BYTES] [--tcp-resolver-delay MS] [--tcp-report]");
 #endif
 #ifdef R0S1_HOST_VALUES
     fprintf(stderr, " [--host-bridge source|native]");
@@ -523,6 +523,9 @@ static int parse_module_options(int argc, char **argv, int *first_file,
         } else if (!strcmp(a, "--tcp-short-write")) {
             unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v == 0) return -1;
             o->tcp.short_write = v;
+        } else if (!strcmp(a, "--tcp-resolver-delay")) {
+            unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v > GLON_TCP_TIMEOUT_MAX) return -1;
+            o->tcp.resolver_delay_ms = v;
         } else if (!strcmp(a, "--tcp-report")) {
             o->tcp_report = 1;
         }
@@ -2032,13 +2035,17 @@ static int drain_tcp(glon_tcp_service *svc, int report, char *err, size_t errcap
             int ready = glon_tcp_execute(svc, &req, &r, err, errcap);
             if (ready < 0) return -1;
             if (ready) {
-                if (run_tcp_reply(id, req.op, &r, err, errcap) != 0) return -1;
+                int rr = run_tcp_reply(id, req.op, &r, err, errcap);
+                glon_tcp_result_free(&r);
+                if (rr != 0) return -1;
                 processed = 1;
             }
         }
         /* Deliver completions already queued (cancel/close or immediate ops). */
         while (glon_tcp_pop(svc, &r)) {
-            if (run_tcp_reply(r.id, r.op, &r, err, errcap) != 0) return -1;
+            int rr = run_tcp_reply(r.id, r.op, &r, err, errcap);
+            glon_tcp_result_free(&r);
+            if (rr != 0) return -1;
             processed = 1;
         }
         if (!glon_tcp_busy(svc)) {
@@ -2056,12 +2063,49 @@ static int drain_tcp(glon_tcp_service *svc, int report, char *err, size_t errcap
             }
         }
         while (glon_tcp_pop(svc, &r)) {
-            if (run_tcp_reply(r.id, r.op, &r, err, errcap) != 0) return -1;
+            int rr = run_tcp_reply(r.id, r.op, &r, err, errcap);
+            glon_tcp_result_free(&r);
+            if (rr != 0) return -1;
             processed = 1;
         }
     }
 }
 #endif /* GLON_MODULE_TCP */
+
+#if defined(GLON_MODULE_HTTP) && (defined(GLON_MODULE_FILE) || defined(GLON_MODULE_TCP))
+/* --http-bridge pump: alternate file and TCP until a TCP drain reports no
+ * progress.  File requests can queue TCP work and vice versa; sec/SQLite are
+ * drained by pre_pump around this call, and the listener loops while that
+ * reports progress.  Returns 0 on success, -1 on failure (the listener then
+ * fails the request rather than waiting forever). */
+static int pump_async(void *user) {
+    (void)user;
+    for (int round = 0; round < 100000; round++) {
+        int did = 0;
+#ifdef GLON_MODULE_FILE
+        if (pump_file_io(user) != 0) return -1;
+#endif
+#ifdef GLON_MODULE_TCP
+        if (tcp_service) {
+            char err[256];
+            int r = drain_tcp(tcp_service, 0, err, sizeof err);
+            if (r < 0) {
+                fprintf(stderr, "glon: tcp: %s\n", err);
+                return -1;
+            }
+            if (r > 0) did = 1;
+        }
+#endif
+#ifndef GLON_MODULE_TCP
+        return 0;
+#else
+        if (!did) return 0;
+#endif
+    }
+    fprintf(stderr, "glon: async pump did not settle\n");
+    return -1;
+}
+#endif
 
 #if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
 /* Drain every pre-response service until all queues are empty.  A callback may
@@ -2428,16 +2472,22 @@ int main(int argc, char **argv) {
             (void)net_run_expression("[ net/serving: 1 ]", &noc);
         }
 #endif
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_TCP) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
+        if (opts.http.bridge) contain_callback_sin = 1;
+#endif
 #if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
         if (opts.http.bridge) {         /* R2: sec/SQLite drain before the response */
-            contain_callback_sin = 1;
             opts.http.pre_pump = pump_pre;
             opts.http.pre_pump_user = NULL;
         }
-#ifdef GLON_MODULE_FILE
+#if defined(GLON_MODULE_FILE)
         int hr = glon_http_run(&opts.http, opts.http_report,
-                               opts.http.bridge ? pump_file_io : pump_services, io,
-                               http_err, sizeof http_err);
+                               opts.http.bridge ? pump_async : pump_services,
+                               io, http_err, sizeof http_err);
+#elif defined(GLON_MODULE_TCP)
+        int hr = glon_http_run(&opts.http, opts.http_report,
+                               opts.http.bridge ? pump_async : pump_services,
+                               NULL, http_err, sizeof http_err);
 #else
         int hr = glon_http_run(&opts.http, opts.http_report,
                                opts.http.bridge ? NULL : pump_services, NULL,
@@ -2445,7 +2495,10 @@ int main(int argc, char **argv) {
 #endif
 #elif defined(GLON_MODULE_FILE)
         int hr = glon_http_run(&opts.http, opts.http_report,
-                               pump_file_io, io, http_err, sizeof http_err);
+                               pump_async, io, http_err, sizeof http_err);
+#elif defined(GLON_MODULE_TCP)
+        int hr = glon_http_run(&opts.http, opts.http_report,
+                               pump_async, NULL, http_err, sizeof http_err);
 #else
         int hr = glon_http_run(&opts.http, opts.http_report,
                                NULL, NULL, http_err, sizeof http_err);

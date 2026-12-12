@@ -15,6 +15,8 @@
 #include <fcntl.h>
 #include <netdb.h>
 #include <poll.h>
+#include <pthread.h>
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -34,6 +36,22 @@
 
 #define TCP_DONE_CAP (GLON_TCP_MAX_CONNS)
 
+/* Asynchronous DNS job.  The resolver thread calls getaddrinfo and publishes
+ * its result under `lock', then writes one byte to the pipe.  The service
+ * never joins a resolver: on timeout/cancel/close it marks the job abandoned
+ * and the thread frees its own result. */
+typedef struct resolver_job {
+    char host[GLON_TCP_HOST_CAP + 1];
+    char port[16];
+    int write_fd;
+    struct addrinfo *ai;
+    int err;
+    pthread_mutex_t lock;
+    int abandoned;
+    int refs;                  /* thread + service; freed at zero */
+    unsigned delay_ms;         /* test hook: simulated resolver latency */
+} resolver_job;
+
 typedef struct {
     int used;
     int fd;
@@ -45,7 +63,13 @@ typedef struct {
     unsigned char *wbuf;
     size_t wlen;
     unsigned timeout_ms;
+    unsigned connect_timeout_ms;
+    int nodelay;
+    int keepalive;
     uint64_t deadline_ms;
+    int resolving;             /* busy OPEN resolving DNS */
+    int res_pipe[2];           /* resolver -> service readiness pipe */
+    resolver_job *resolver;
 } tcp_conn;
 
 struct glon_tcp_service {
@@ -63,6 +87,14 @@ void glon_tcp_config_default(glon_tcp_config *cfg) {
     cfg->max_write = GLON_TCP_MAX_WRITE;
     cfg->connect_timeout_ms = GLON_TCP_CONNECT_TIMEOUT;
     cfg->io_timeout_ms = GLON_TCP_IO_TIMEOUT;
+}
+
+void glon_tcp_result_free(glon_tcp_result *r) {
+    if (!r) return;
+    free(r->data);
+    r->data = NULL;
+    r->data_cap = 0;
+    r->len = 0;
 }
 
 const char *glon_tcp_status_word(int status) {
@@ -175,6 +207,78 @@ static int conn_index_for(glon_tcp_service *svc, const unsigned char handle[16],
     return 0;
 }
 
+static void job_unref(resolver_job *j) {
+    if (!j) return;
+    pthread_mutex_lock(&j->lock);
+    int n = --j->refs;
+    pthread_mutex_unlock(&j->lock);
+    if (n > 0) return;
+    if (j->ai) freeaddrinfo(j->ai);
+    pthread_mutex_destroy(&j->lock);
+    free(j);
+}
+
+static void *resolver_main(void *arg) {
+    resolver_job *j = (resolver_job *)arg;
+    if (j->delay_ms) {
+        struct timespec ts;
+        ts.tv_sec = j->delay_ms / 1000u;
+        ts.tv_nsec = (long)(j->delay_ms % 1000u) * 1000000L;
+        nanosleep(&ts, NULL);
+    }
+    struct addrinfo hints;
+    memset(&hints, 0, sizeof hints);
+    hints.ai_family = AF_UNSPEC;
+    hints.ai_socktype = SOCK_STREAM;
+    hints.ai_protocol = IPPROTO_TCP;
+    struct addrinfo *ai = NULL;
+    int gr = getaddrinfo(j->host, j->port, &hints, &ai);
+
+    sigset_t block, old;
+    sigemptyset(&block);
+    sigaddset(&block, SIGPIPE);
+    pthread_sigmask(SIG_BLOCK, &block, &old);
+
+    pthread_mutex_lock(&j->lock);
+    if (j->abandoned) {
+        pthread_mutex_unlock(&j->lock);
+        if (ai) freeaddrinfo(ai);
+        pthread_sigmask(SIG_SETMASK, &old, NULL);
+        job_unref(j);
+        return NULL;
+    }
+    j->ai = ai;
+    j->err = gr;
+    pthread_mutex_unlock(&j->lock);
+    if (write(j->write_fd, "x", 1) != 1) {
+        pthread_mutex_lock(&j->lock);
+        j->abandoned = 1;
+        struct addrinfo *lost = j->ai;
+        j->ai = NULL;
+        pthread_mutex_unlock(&j->lock);
+        if (lost) freeaddrinfo(lost);
+    }
+    pthread_sigmask(SIG_SETMASK, &old, NULL);
+    job_unref(j);
+    return NULL;
+}
+
+static void abandon_resolver(tcp_conn *c) {
+    if (!c->resolving) return;
+    resolver_job *j = c->resolver;
+    if (j) {
+        pthread_mutex_lock(&j->lock);
+        j->abandoned = 1;
+        pthread_mutex_unlock(&j->lock);
+    }
+    if (c->res_pipe[0] >= 0) close(c->res_pipe[0]);
+    if (c->res_pipe[1] >= 0) close(c->res_pipe[1]);
+    c->res_pipe[0] = c->res_pipe[1] = -1;
+    c->resolving = 0;
+    c->resolver = NULL;
+    if (j) job_unref(j);
+}
+
 static const char *state_word(const tcp_conn *c) {
     if (!c || !c->used) return "closed";
     if (c->state == 1) return "connecting";
@@ -184,10 +288,12 @@ static const char *state_word(const tcp_conn *c) {
 
 static void close_conn(tcp_conn *c) {
     if (!c) return;
+    abandon_resolver(c);
     if (c->fd >= 0) close(c->fd);
     free(c->wbuf);
     memset(c, 0, sizeof *c);
     c->fd = -1;
+    c->res_pipe[0] = c->res_pipe[1] = -1;
 }
 
 static int done_push(glon_tcp_service *svc, const glon_tcp_result *r) {
@@ -205,6 +311,7 @@ static tcp_conn *alloc_conn(glon_tcp_service *svc) {
             memset(c, 0, sizeof *c);
             c->used = 1;
             c->fd = -1;
+            c->res_pipe[0] = c->res_pipe[1] = -1;
             c->generation = next_generation(svc);
             c->timeout_ms = svc->cfg.io_timeout_ms;
             return c;
@@ -228,49 +335,23 @@ static int finish_open_ok(glon_tcp_service *svc, tcp_conn *c, unsigned id) {
     return done_push(svc, &r);
 }
 
-static void apply_socket_flags(tcp_conn *c, const glon_tcp_request *q) {
+static void apply_socket_flags(tcp_conn *c) {
     int one = 1;
 #if defined(__linux__)
-    if (q->nodelay) (void)setsockopt(c->fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
-#else
-    (void)q;
+    if (c->nodelay) (void)setsockopt(c->fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
 #endif
 #if defined(SO_KEEPALIVE)
-    if (q->keepalive) (void)setsockopt(c->fd, SOL_SOCKET, SO_KEEPALIVE, &one, sizeof one);
+    if (c->keepalive) (void)setsockopt(c->fd, SOL_SOCKET, SO_KEEPALIVE, &one, sizeof one);
+#endif
+#if defined(SO_NOSIGPIPE)
+    /* macOS has no MSG_NOSIGNAL; suppress SIGPIPE per socket. */
+    (void)setsockopt(c->fd, SOL_SOCKET, SO_NOSIGPIPE, &one, sizeof one);
 #endif
 }
 
-static int open_conn(glon_tcp_service *svc, const glon_tcp_request *q,
-                     glon_tcp_result *out) {
-    if (!host_allowed(&svc->cfg, q->host)) {
-        set_error(out, GLON_TCP_DENIED, "host denied (use --allow-tcp/--tcp-allow-host)");
-        return 1;
-    }
-    if (q->port == 0 || q->port > 65535 || !port_allowed(&svc->cfg, q->port)) {
-        set_error(out, GLON_TCP_DENIED, "port denied");
-        return 1;
-    }
-    tcp_conn *c = alloc_conn(svc);
-    if (!c) {
-        set_error(out, GLON_TCP_LIMIT, "connection limit");
-        return 1;
-    }
-
-    char port[16];
-    snprintf(port, sizeof port, "%u", q->port);
-    struct addrinfo hints;
-    memset(&hints, 0, sizeof hints);
-    hints.ai_family = AF_UNSPEC;
-    hints.ai_socktype = SOCK_STREAM;
-    hints.ai_protocol = IPPROTO_TCP;
-    struct addrinfo *ai = NULL;
-    int gr = getaddrinfo(q->host, port, &hints, &ai);
-    if (gr != 0 || !ai) {
-        close_conn(c);
-        set_error(out, GLON_TCP_DNS, gai_strerror(gr));
-        return 1;
-    }
-
+static int begin_connect(glon_tcp_service *svc, tcp_conn *c,
+                         struct addrinfo *ai, unsigned id,
+                         glon_tcp_result *out) {
     int fd = -1, rc = -1, last_errno = 0;
     for (struct addrinfo *p = ai; p; p = p->ai_next) {
         fd = socket(p->ai_family, p->ai_socktype, p->ai_protocol);
@@ -289,32 +370,98 @@ static int open_conn(glon_tcp_service *svc, const glon_tcp_request *q,
         close(fd);
         fd = -1;
     }
-    freeaddrinfo(ai);
-
     if (fd < 0) {
         close_conn(c);
         set_error(out, GLON_TCP_CONNECT, strerror(last_errno));
         return 1;
     }
     c->fd = fd;
-    apply_socket_flags(c, q);
-    c->timeout_ms = q->timeout_ms ? q->timeout_ms : svc->cfg.io_timeout_ms;
+    apply_socket_flags(c);
     if (rc == 0) {
         c->state = 2;
         glon_tcp_result r;
         memset(&r, 0, sizeof r);
-        r.id = q->id;
+        r.id = id;
         r.op = GLON_TCP_OP_OPEN;
         r.status = GLON_TCP_OK;
         pack_handle(r.handle, conn_slot(svc, c), c->generation);
         snprintf(r.state, sizeof r.state, "open");
         *out = r;
+        c->busy_op = 0;
+        c->busy_id = 0;
+        c->deadline_ms = 0;
         return 1;
     }
     c->state = 1;
     c->busy_op = GLON_TCP_OP_OPEN;
+    c->busy_id = id;
+    return 0;
+}
+
+static int open_conn(glon_tcp_service *svc, const glon_tcp_request *q,
+                     glon_tcp_result *out) {
+    if (!host_allowed(&svc->cfg, q->host)) {
+        set_error(out, GLON_TCP_DENIED, "host denied (use --allow-tcp/--tcp-allow-host)");
+        return 1;
+    }
+    if (q->port == 0 || q->port > 65535 || !port_allowed(&svc->cfg, q->port)) {
+        set_error(out, GLON_TCP_DENIED, "port denied");
+        return 1;
+    }
+    tcp_conn *c = alloc_conn(svc);
+    if (!c) {
+        set_error(out, GLON_TCP_LIMIT, "connection limit");
+        return 1;
+    }
+    c->nodelay = q->nodelay;
+    c->keepalive = q->keepalive;
+    c->connect_timeout_ms = q->connect_timeout_ms ? q->connect_timeout_ms
+                                                  : svc->cfg.connect_timeout_ms;
+    c->timeout_ms = q->timeout_ms ? q->timeout_ms : svc->cfg.io_timeout_ms;
+    c->state = 1;
+    c->busy_op = GLON_TCP_OP_OPEN;
     c->busy_id = q->id;
-    c->deadline_ms = now_ms() + (q->connect_timeout_ms ? q->connect_timeout_ms : svc->cfg.connect_timeout_ms);
+    c->deadline_ms = now_ms() + c->connect_timeout_ms;
+
+    if (pipe(c->res_pipe) != 0) {
+        close_conn(c);
+        set_error(out, GLON_TCP_IO, "pipe failed");
+        return 1;
+    }
+    int fl = fcntl(c->res_pipe[0], F_GETFL, 0);
+    if (fl >= 0) (void)fcntl(c->res_pipe[0], F_SETFL, fl | O_NONBLOCK);
+
+    resolver_job *j = calloc(1, sizeof *j);
+    if (!j) {
+        close_conn(c);
+        set_error(out, GLON_TCP_IO, "out of memory");
+        return 1;
+    }
+    snprintf(j->host, sizeof j->host, "%s", q->host);
+    snprintf(j->port, sizeof j->port, "%u", q->port);
+    j->write_fd = c->res_pipe[1];
+    j->delay_ms = svc->cfg.resolver_delay_ms;
+    j->refs = 2;
+    pthread_mutex_init(&j->lock, NULL);
+    c->resolver = j;
+    c->resolving = 1;
+
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
+    pthread_t th;
+    int tr = pthread_create(&th, &attr, resolver_main, j);
+    pthread_attr_destroy(&attr);
+    if (tr != 0) {
+        /* No thread owns the job: reclaim it here. */
+        c->resolving = 0;
+        c->resolver = NULL;
+        pthread_mutex_destroy(&j->lock);
+        free(j);
+        close_conn(c);
+        set_error(out, GLON_TCP_IO, "resolver thread failed");
+        return 1;
+    }
     return 0;
 }
 
@@ -388,6 +535,8 @@ int glon_tcp_init(glon_tcp_service **out, const glon_tcp_config *cfg,
 void glon_tcp_destroy(glon_tcp_service *svc, unsigned *closed, unsigned *cancelled) {
     unsigned nc = 0, nx = 0;
     if (!svc) return;
+    for (unsigned i = 0; i < TCP_DONE_CAP; i++)
+        glon_tcp_result_free(&svc->done[i]);
     for (unsigned i = 0; i < GLON_TCP_MAX_CONNS; i++) {
         tcp_conn *c = &svc->conns[i];
         if (!c->used) continue;
@@ -496,10 +645,12 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
         tcp_conn *c = &svc->conns[i];
         if (!c->used || !c->busy_op) continue;
         short ev = 0;
-        if (c->busy_op == GLON_TCP_OP_OPEN || c->busy_op == GLON_TCP_OP_WRITE) ev = POLLOUT;
+        int pfd = c->fd;
+        if (c->resolving) { ev = POLLIN; pfd = c->res_pipe[0]; }
+        else if (c->busy_op == GLON_TCP_OP_OPEN || c->busy_op == GLON_TCP_OP_WRITE) ev = POLLOUT;
         else if (c->busy_op == GLON_TCP_OP_READ) ev = POLLIN;
         else continue;
-        pfds[n].fd = c->fd;
+        pfds[n].fd = pfd;
         pfds[n].events = ev;
         pfds[n].revents = 0;
         map[n] = c;
@@ -549,6 +700,51 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
             completed++;
             continue;
         }
+        if (c->resolving) {
+            if (!(pfds[i].revents & (POLLIN | POLLHUP | POLLERR | POLLNVAL)))
+                continue;
+            char scratch[32];
+            while (read(c->res_pipe[0], scratch, sizeof scratch) > 0) { }
+            resolver_job *j = c->resolver;
+            struct addrinfo *ai = NULL;
+            int gr = 0;
+            if (j) {
+                pthread_mutex_lock(&j->lock);
+                ai = j->ai;
+                gr = j->err;
+                j->ai = NULL;
+                pthread_mutex_unlock(&j->lock);
+            }
+            if (c->res_pipe[0] >= 0) close(c->res_pipe[0]);
+            if (c->res_pipe[1] >= 0) close(c->res_pipe[1]);
+            c->res_pipe[0] = c->res_pipe[1] = -1;
+            c->resolving = 0;
+            c->resolver = NULL;
+            if (j) job_unref(j);
+
+            glon_tcp_result r;
+            memset(&r, 0, sizeof r);
+            r.id = id;
+            r.op = GLON_TCP_OP_OPEN;
+            if (gr != 0 || !ai) {
+                r.status = GLON_TCP_DNS;
+                snprintf(r.error, sizeof r.error, "%s",
+                         gr ? gai_strerror(gr) : "resolver failed");
+                snprintf(r.state, sizeof r.state, "closed");
+                (void)done_push(svc, &r);
+                close_conn(c);
+                completed++;
+            } else {
+                int ready2 = begin_connect(svc, c, ai, id, &r);
+                freeaddrinfo(ai);
+                if (ready2) {
+                    (void)done_push(svc, &r);
+                    completed++;
+                }
+            }
+            continue;
+        }
+
         if (!ready) continue;
 
         if ((pfds[i].revents & (POLLERR | POLLNVAL)) ||
@@ -599,15 +795,28 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
             memset(&r, 0, sizeof r);
             r.id = id;
             r.op = c->busy_op;
-            ssize_t got = recv(c->fd, r.data, c->read_max, 0);
-            if (got > 0) {
-                r.status = GLON_TCP_OK;
-                r.len = (size_t)got;
+            unsigned char *buf = malloc(c->read_max ? c->read_max : 1);
+            if (!buf) {
+                r.status = GLON_TCP_IO;
+                snprintf(r.error, sizeof r.error, "out of memory");
                 snprintf(r.state, sizeof r.state, "%s", state_word(c));
                 (void)done_push(svc, &r);
                 c->busy_op = 0; c->busy_id = 0; c->deadline_ms = 0;
                 completed++;
+                continue;
+            }
+            ssize_t got = recv(c->fd, buf, c->read_max, 0);
+            if (got > 0) {
+                r.status = GLON_TCP_OK;
+                r.data = buf;
+                r.data_cap = c->read_max;
+                r.len = (size_t)got;
+                snprintf(r.state, sizeof r.state, "%s", state_word(c));
+                if (done_push(svc, &r) != 0) glon_tcp_result_free(&r);
+                c->busy_op = 0; c->busy_id = 0; c->deadline_ms = 0;
+                completed++;
             } else if (got == 0) {
+                free(buf);
                 c->state = 3;
                 r.status = GLON_TCP_OK;
                 r.len = 0;
@@ -616,12 +825,15 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 c->busy_op = 0; c->busy_id = 0; c->deadline_ms = 0;
                 completed++;
             } else if (errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR) {
+                free(buf);
                 r.status = GLON_TCP_RESET;
                 snprintf(r.error, sizeof r.error, "%s", strerror(errno));
                 snprintf(r.state, sizeof r.state, "closed");
                 (void)done_push(svc, &r);
                 close_conn(c);
                 completed++;
+            } else {
+                free(buf);
             }
         } else if (c->busy_op == GLON_TCP_OP_WRITE) {
             glon_tcp_result r;
@@ -663,6 +875,7 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
 int glon_tcp_pop(glon_tcp_service *svc, glon_tcp_result *out) {
     if (!svc || svc->done_count == 0) return 0;
     *out = svc->done[svc->done_head];
+    memset(&svc->done[svc->done_head], 0, sizeof svc->done[0]);
     svc->done_head = (svc->done_head + 1) % TCP_DONE_CAP;
     svc->done_count--;
     return 1;

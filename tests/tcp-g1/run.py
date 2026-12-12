@@ -372,6 +372,22 @@ tcp/open reduce [ 'host "127.0.0.1" 'port {srv.port} ]
           f"rc={rc} out={out!r} err={err!r}")
 
 
+def test_resolver_timeout():
+    script = """
+tcp/open reduce [ 'host "127.0.0.1" 'port 9 'connect-timeout 200 ]
+    func [h] [ s/print "UNEXPECTED-OPEN" tcp/close h func [z] [none] func [e] [none] ]
+    func [e] [ s/print "RESOLVER-TIMEOUT" ]
+"""
+    t0 = time.monotonic()
+    rc, out, err = run_glon(script, extra=[
+        "--allow-tcp", "--tcp-allow-host", "127.0.0.1", "--tcp-allow-port", "9",
+        "--tcp-resolver-delay", "2000"])
+    elapsed = time.monotonic() - t0
+    check("async DNS bounded by connect deadline",
+          rc == 0 and "RESOLVER-TIMEOUT" in out and "UNEXPECTED-OPEN" not in out and elapsed < 1.5,
+          f"rc={rc} elapsed={elapsed:.2f}s out={out!r} err={err!r}")
+
+
 def main():
     if not os.path.exists(GLON):
         print("missing binary: " + GLON)
@@ -388,6 +404,7 @@ def main():
     test_gc()
     test_binary_echo()
     test_256_echo()
+    test_resolver_timeout()
     failures = [name for name, ok, _ in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(failures)}/{len(RESULTS)} passed")
     if failures:

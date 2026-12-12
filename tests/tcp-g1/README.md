@@ -28,7 +28,10 @@ The harness starts loopback TCP servers and runs the real `glon` built with
 10. a read above the host cap fails with `SIN! 'tcp 'too-large`;
 11. ten open/close cycles reuse slots without a stale handle or leak;
 12. a 256-byte write/read path with `--tcp-short-write 64` exercises the
-    partial-write loop.
+    partial-write loop;
+13. a simulated slow resolver (`--tcp-resolver-delay 2000`) with a 200 ms
+    connect deadline reports `timeout` in about 0.2 s, so DNS never blocks the
+    evaluator (GLON-TCP-02).
 
 The tests use only loopback addresses and ephemeral ports. They do not require
 root, Docker, TLS or a database. They are not part of `make test`; the TCP
@@ -41,10 +44,10 @@ module is optional.
 - `tcp/write` returns the bytes accepted by one send; callers must loop with
   the remainder. The public API never hides a partial write.
 - `--tcp-max-conns` is bounded by the compile-time 64-slot table.
-- Each completed read can be up to 64 KiB; the service reserves a bounded
-  completion queue (64 entries, about 4 MiB worst case). Profiles that cannot
-  afford it should not select `tcp`.
-- DNS resolution is synchronous in this foundation; the tests use numeric
-  loopback addresses. Moving resolution to a worker is a follow-up.
+- Each completed read can be up to 64 KiB. TCP-02 pays for read data only
+  while a completion waits: the idle queue is about 21 KiB, with a bounded
+  transient worst case of about 4 MiB (64 completed reads).
+- DNS runs on a detached resolver thread with a bounded connect deadline
+  (TCP-02); `--tcp-resolver-delay` is a test hook, not a production option.
 - There is no finalizer. Call `tcp/close`; the service also closes all
   remaining sockets at process exit.

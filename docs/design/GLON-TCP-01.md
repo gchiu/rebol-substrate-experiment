@@ -3,7 +3,9 @@
 Date: 2026-12-12
 Status: **foundation implemented on `tcp-01`**, optional
 `MODULES=tcp,loop`. No TLS and no Firebird protocol. Frozen S1 untouched.
-Tests: `make tcp-test` — **12/12**.
+Tests: `make tcp-test` — **12/12** at TCP-01 acceptance; TCP-02 raises it to
+13 and supersedes the synchronous-DNS and fixed-completion-memory notes below
+(see `GLON-TCP-02.md`).
 
 Files:
 
@@ -174,10 +176,9 @@ Worst-case service memory is bounded by the completion queue: 64 entries ×
 
 ## 7. Known limitations / follow-ups
 
-1. **DNS is synchronous.** `getaddrinfo` runs in the drain path. A slow
-   resolver blocks the CLI, though socket I/O is non-blocking. The next
-   milestone should move resolution to a worker/`getaddrinfo_a` with timeout
-   and cancellation.
+1. **DNS is synchronous (superseded by TCP-02).** TCP-01 called
+   `getaddrinfo` in the drain path. TCP-02 moves it to a detached resolver
+   thread with a pipe and the connect deadline.
 2. **No finalizer.** A dropped handle leaves a socket until process exit. The
    public contract is explicit `tcp/close`; service destruction closes all.
    A future GC-aware handle table must not hold managed pointers.
@@ -190,9 +191,9 @@ Worst-case service memory is bounded by the completion queue: 64 entries ×
 5. **HTTP server integration.** The TCP module is drained between top-level
    evaluations; `http` handlers run later. A server-side TCP client would need
    the HTTP pump to include the TCP service (a separate increment).
-6. **Memory.** The completion queue reserves about 4 MiB; not suitable for the
-   constrained profile. Could be reduced with pointer-based completions if a
-   smaller profile is required.
+6. **Memory (superseded by TCP-02).** TCP-01 reserved about 4 MiB. TCP-02
+   makes read data dynamically owned: the idle queue is about 21 KiB, with a
+   bounded transient worst case.
 7. **No socket options beyond nodelay/keepalive.** Fine for the transport
    foundation; a database driver may later request keepalive tuning.
 

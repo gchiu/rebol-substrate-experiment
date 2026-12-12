@@ -95,6 +95,14 @@ https_stall() {
     python3 tests/https-static/static_test.py --glon "$(glon_bin)"
 }
 
+# GLON-TCP-01/02: native non-blocking transport and the HTTPS service pump.
+# POSIX only: the host uses poll(2), pipes and pthreads; a Winsock port is a
+# separate, not-yet-accepted increment.
+tcp_transport() {
+    make tcp-test || return 1
+    make tcp-g2-test
+}
+
 # GPK-1 R3.3: native host bridge vs source bridge (glon.exe on Windows)
 host_bridge() {
     make host-bridge-dispatch-test || return 1
@@ -123,6 +131,10 @@ sizes() {
     record_size minimal MODULES= || rc=1
     record_size file MODULES=file || rc=1
     record_size combined MODULES=file,http || rc=1
+    if [ "$PLATFORM" != windows ]; then
+        record_size tcp MODULES=tcp,loop || rc=1
+        record_size http-tcp MODULES=http,tcp,loop || rc=1
+    fi
     record_size large MODULES=file,http MEM_PROFILE=server || rc=1
     return $rc
 }
@@ -165,6 +177,9 @@ else
     run_step https-g3a make https-g3a-test
 fi
 run_step https-stall https_stall
+if [ "$PLATFORM" != windows ]; then
+    run_step tcp tcp_transport
+fi
 
 # ---- GLON-VIEW-CORE integration checks (portable; `make test` above already
 # runs test-vocab1).  Function-site and code capacity per profile, the checked
