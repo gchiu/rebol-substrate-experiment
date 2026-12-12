@@ -1,0 +1,421 @@
+;; modules/bin.glon - bounded binary encoding/decoding dialect (GLON-BIN-01).
+;;
+;; Load after strings-ext and loop:
+;;   ./glon glon-lib/strings-ext.glon glon-lib/loop.glon glon-lib/bin.glon app.glon
+;;
+;; REBOL precedent: binary! is a byte series, to-binary uses network (big
+;; endian) order, enbase/debase convert base 2/16/64, and parse works over
+;; binary.  Glon has no binary! type: a STRING! is an immutable byte sequence
+;; (one byte per managed cell), so this module returns and consumes STRING!
+;; bytes directly.  Embedded NUL bytes are ordinary bytes.
+;;
+;; Integers: u8/u16/u32 fit the native integer.  A 64-bit value is passed and
+;; returned as two unsigned 32-bit halves [hi lo]; this is lossless on both
+;; native (+/-2^59) and WASM (+/-2^27) builds.  i64 uses two'v complement.
+;; Decimal text helpers convert a 64-bit value to/from its exact decimal form.
+;;
+;; The builder holds at most 32 chunks and 65536 bytes.  The parser is a
+;; three-cell block [bytes offset limit] updated in place with bin/block-set!.
+;; Every read is bounds checked and raises SIN! 'bin 'short (or 'range,
+;; 'limit, 'hex, 'type).
+[
+bin/max-u16: 65535
+bin/max-u32: 4294967295
+bin/two32: 4294967296
+bin/max-chunks: 32
+bin/max-bytes: 65536
+bin/zero: mk-string [ 0 ]
+
+bin/fail: func [id arg] [ raise create-sin 'bin id arg ]
+
+bin/mod: func [a b] [ - a * / a b b ]
+
+bin/out-of-range?: func [n lo hi] [
+    either < n lo [ 1 ] [ > n hi ]
+]
+bin/check: func [n lo hi what] [
+    either bin/out-of-range? n lo hi [ bin/fail 'range what ] [ none ]
+]
+
+bin/block-set!: masm 3 [
+    LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A !
+    LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD !
+    ARITY 0 EXIT
+]
+
+bin/u8: func [n] [ bin/check n 0 255 'u8  mk-string reduce [ n ] ]
+bin/u16be: func [n] [
+    bin/check n 0 bin/max-u16 'u16
+    mk-string reduce [ / n 256  bin/mod n 256 ]
+]
+bin/u16le: func [n] [
+    bin/check n 0 bin/max-u16 'u16
+    mk-string reduce [ bin/mod n 256  / n 256 ]
+]
+bin/u32be: func [n] [
+    bin/check n 0 bin/max-u32 'u32
+    mk-string reduce [
+        / n 16777216
+        bin/mod / n 65536 256
+        bin/mod / n 256 256
+        bin/mod n 256
+    ]
+]
+bin/u32le: func [n] [
+    bin/check n 0 bin/max-u32 'u32
+    mk-string reduce [
+        bin/mod n 256
+        bin/mod / n 256 256
+        bin/mod / n 65536 256
+        / n 16777216
+    ]
+]
+bin/u64be: func [hi lo] [ s/+ bin/u32be hi bin/u32be lo ]
+bin/u64le: func [hi lo] [ s/+ bin/u32le lo bin/u32le hi ]
+
+bin/i8: func [n] [ bin/check n -128 127 'i8  either < n 0 [ bin/u8 + n 256 ] [ bin/u8 n ] ]
+bin/i16be: func [n] [ bin/check n -32768 32767 'i16  bin/u16be either < n 0 [ + n 65536 ] [ n ] ]
+bin/i16le: func [n] [ bin/check n -32768 32767 'i16  bin/u16le either < n 0 [ + n 65536 ] [ n ] ]
+bin/i32be: func [n] [ bin/check n -2147483648 2147483647 'i32  bin/u32be either < n 0 [ + n bin/two32 ] [ n ] ]
+bin/i32le: func [n] [ bin/check n -2147483648 2147483647 'i32  bin/u32le either < n 0 [ + n bin/two32 ] [ n ] ]
+bin/i64be: func [hi lo] [ bin/u64be hi lo ]
+bin/i64le: func [hi lo] [ bin/u64le hi lo ]
+
+bin/bad-span?: func [v i n] [
+    either < i 0 [ 1 ] [
+        either < n 0 [ 1 ] [ > + i n s/length v ]
+    ]
+]
+bin/need: func [v i n] [
+    either bin/bad-span? v i n [
+        bin/fail 'short reduce [ i n s/length v ]
+    ] [ none ]
+]
+
+bin/get-u8: func [v i] [ bin/need v i 1  s/at v i ]
+bin/get-u16be: func [v i] [
+    bin/need v i 2
+    + * s/at v i 256 s/at v + i 1
+]
+bin/get-u16le: func [v i] [
+    bin/need v i 2
+    + s/at v i * s/at v + i 1 256
+]
+bin/get-u32be: func [v i] [
+    bin/need v i 4
+    + * s/at v i 16777216 + * s/at v + i 1 65536 + * s/at v + i 2 256 s/at v + i 3
+]
+bin/get-u32le: func [v i] [
+    bin/need v i 4
+    + s/at v i + * s/at v + i 1 256 + * s/at v + i 2 65536 * s/at v + i 3 16777216
+]
+bin/get-u64be: func [v i] [
+    bin/need v i 8
+    reduce [ bin/get-u32be v i bin/get-u32be v + i 4 ]
+]
+bin/get-u64le: func [v i] [
+    bin/need v i 8
+    reduce [ bin/get-u32le v + i 4 bin/get-u32le v i ]
+]
+bin/get-i16be: func [v i] [
+    bin-n: bin/get-u16be v i
+    either >= bin-n 32768 [ - bin-n 65536 ] [ bin-n ]
+]
+bin/get-i16le: func [v i] [
+    bin-n: bin/get-u16le v i
+    either >= bin-n 32768 [ - bin-n 65536 ] [ bin-n ]
+]
+bin/get-i32be: func [v i] [
+    bin-n: bin/get-u32be v i
+    either >= bin-n 2147483648 [ - bin-n bin/two32 ] [ bin-n ]
+]
+bin/get-i32le: func [v i] [
+    bin-n: bin/get-u32le v i
+    either >= bin-n 2147483648 [ - bin-n bin/two32 ] [ bin-n ]
+]
+
+bin/slice: func [v i n] [ bin/need v i n  s/span v i + i n ]
+bin/zeros: func [n] [
+    either < n 1 [ "" ] [
+        bin-z: bin/zero
+        bin-k: 1
+        loop/while [ < bin-k n ] [ bin-z: s/+ bin-z bin-z  bin-k: * bin-k 2 ]
+        s/span bin-z 0 n
+    ]
+]
+bin/pad-right: func [v n] [
+    either > s/length v n [ bin/fail 'range 'pad-right ] [
+        s/+ v bin/zeros - n s/length v
+    ]
+]
+bin/pad-left: func [v n] [
+    either > s/length v n [ bin/fail 'range 'pad-left ] [
+        s/+ bin/zeros - n s/length v v
+    ]
+]
+bin/align: func [v n] [
+    either < n 1 [ bin/fail 'range 'align ] [
+        bin-p: bin/mod s/length v n
+        either = bin-p 0 [ v ] [ s/+ v bin/zeros - n bin-p ]
+    ]
+]
+
+bin/lp8: func [v] [
+    either > s/length v 255 [ bin/fail 'range 'lp8 ] [
+        s/+ bin/u8 s/length v v
+    ]
+]
+bin/lp16be: func [v] [
+    either > s/length v bin/max-u16 [ bin/fail 'range 'lp16 ] [
+        s/+ bin/u16be s/length v v
+    ]
+]
+bin/lp16le: func [v] [
+    either > s/length v bin/max-u16 [ bin/fail 'range 'lp16 ] [
+        s/+ bin/u16le s/length v v
+    ]
+]
+bin/lp32be: func [v] [ s/+ bin/u32be s/length v v ]
+bin/lp32le: func [v] [ s/+ bin/u32le s/length v v ]
+
+bin/xdr: func [v] [
+    bin-pad: bin/mod - 4 bin/mod s/length v 4 4
+    s/+ s/+ bin/u32be s/length v v bin/zeros bin-pad
+]
+
+bin/get-lp8: func [v i] [
+    bin-n: bin/get-u8 v i
+    reduce [ bin/slice v + i 1 bin-n  + + i 1 bin-n ]
+]
+bin/get-lp16be: func [v i] [
+    bin-n: bin/get-u16be v i
+    reduce [ bin/slice v + i 2 bin-n  + + i 2 bin-n ]
+]
+bin/get-lp16le: func [v i] [
+    bin-n: bin/get-u16le v i
+    reduce [ bin/slice v + i 2 bin-n  + + i 2 bin-n ]
+]
+bin/get-lp32be: func [v i] [
+    bin-n: bin/get-u32be v i
+    reduce [ bin/slice v + i 4 bin-n  + + i 4 bin-n ]
+]
+bin/get-lp32le: func [v i] [
+    bin-n: bin/get-u32le v i
+    reduce [ bin/slice v + i 4 bin-n  + + i 4 bin-n ]
+]
+bin/get-xdr: func [v i] [
+    bin-n: bin/get-u32be v i
+    bin-pad: bin/mod - 4 bin/mod bin-n 4 4
+    bin-end: + + + i 4 bin-n bin-pad
+    bin/need v i + 4 bin-n
+    bin/need v i - bin-end i
+    bin-k: 0
+    loop/repeat bin-pad [
+        either = 0 s/at v + + + i 4 bin-n bin-k [ none ] [ bin/fail 'xdr 'padding ]
+        bin-k: + bin-k 1
+    ]
+    reduce [ bin/slice v + i 4 bin-n  bin-end ]
+]
+
+bin/parser: func [v] [ reduce [ v 0 s/length v ] ]
+bin/p-offset: func [p] [ block-at p 1 ]
+bin/p-left: func [p] [ - block-at p 2 block-at p 1 ]
+bin/p-skip: func [p n] [
+    bin/need block-at p 0 block-at p 1 n
+    bin/block-set! p 1 + block-at p 1 n
+    none
+]
+bin/p-bytes: func [p n] [
+    bin-v: bin/slice block-at p 0 block-at p 1 n
+    bin/block-set! p 1 + block-at p 1 n
+    bin-v
+]
+bin/p-u8: func [p] [
+    bin-v: bin/get-u8 block-at p 0 block-at p 1
+    bin/block-set! p 1 + block-at p 1 1
+    bin-v
+]
+bin/p-u16be: func [p] [
+    bin-v: bin/get-u16be block-at p 0 block-at p 1
+    bin/block-set! p 1 + block-at p 1 2
+    bin-v
+]
+bin/p-u16le: func [p] [
+    bin-v: bin/get-u16le block-at p 0 block-at p 1
+    bin/block-set! p 1 + block-at p 1 2
+    bin-v
+]
+bin/p-u32be: func [p] [
+    bin-v: bin/get-u32be block-at p 0 block-at p 1
+    bin/block-set! p 1 + block-at p 1 4
+    bin-v
+]
+bin/p-u32le: func [p] [
+    bin-v: bin/get-u32le block-at p 0 block-at p 1
+    bin/block-set! p 1 + block-at p 1 4
+    bin-v
+]
+bin/p-u64be: func [p] [
+    bin-v: bin/get-u64be block-at p 0 block-at p 1
+    bin/block-set! p 1 + block-at p 1 8
+    bin-v
+]
+bin/p-u64le: func [p] [
+    bin-v: bin/get-u64le block-at p 0 block-at p 1
+    bin/block-set! p 1 + block-at p 1 8
+    bin-v
+]
+bin/p-lp8: func [p] [
+    bin-r: bin/get-lp8 block-at p 0 block-at p 1
+    bin/block-set! p 1 block-at bin-r 1
+    block-at bin-r 0
+]
+bin/p-lp32be: func [p] [
+    bin-r: bin/get-lp32be block-at p 0 block-at p 1
+    bin/block-set! p 1 block-at bin-r 1
+    block-at bin-r 0
+]
+bin/p-xdr: func [p] [
+    bin-r: bin/get-xdr block-at p 0 block-at p 1
+    bin/block-set! p 1 block-at bin-r 1
+    block-at bin-r 0
+]
+
+bin/builder: func [] [
+    reduce [ 0 0 none none none none none none none none none none none none none none none none none none none none none none none none none none none none none none none none none ]
+]
+bin/add: func [b v] [
+    either >= block-at b 1 bin/max-chunks [ bin/fail 'limit 'chunks ] [
+        either > + block-at b 0 s/length v bin/max-bytes [ bin/fail 'limit 'bytes ] [
+            bin/block-set! b + block-at b 1 2 v
+            bin/block-set! b 0 + block-at b 0 s/length v
+            bin/block-set! b 1 + block-at b 1 1
+            none
+        ]
+    ]
+]
+bin/length: func [b] [ block-at b 0 ]
+bin/reset: func [b] [ bin/block-set! b 0 0  bin/block-set! b 1 0  none ]
+bin/bytes: func [b] [
+    bin-out: ""
+    bin-i: 0
+    loop/repeat block-at b 1 [
+        bin-out: s/+ bin-out block-at b + bin-i 2
+        bin-i: + bin-i 1
+    ]
+    bin-out
+]
+
+bin/hex-digit: func [n] [
+    mk-string reduce [ either < n 10 [ + 48 n ] [ + 87 n ] ]
+]
+bin/hex: func [v] [
+    bin-out: ""
+    bin-i: 0
+    loop/repeat s/length v [
+        bin-b: s/at v bin-i
+        bin-out: s/+ bin-out s/+ bin/hex-digit / bin-b 16 bin/hex-digit bin/mod bin-b 16
+        bin-i: + bin-i 1
+    ]
+    bin-out
+]
+bin/in-range?: func [c lo hi] [
+    either < c lo [ 0 ] [ <= c hi ]
+]
+bin/hex-val: func [c] [
+    either bin/in-range? c 48 57 [ - c 48 ] [
+        either bin/in-range? c 97 102 [ - c 87 ] [
+            either bin/in-range? c 65 70 [ - c 55 ] [ bin/fail 'hex 'digit ]
+        ]
+    ]
+]
+bin/unhex: func [h] [
+    either = 0 bin/mod s/length h 2 [ none ] [ bin/fail 'hex 'odd ]
+    bin-out: ""
+    bin-i: 0
+    loop/repeat / s/length h 2 [
+        bin-out: s/+ bin-out mk-string reduce [
+            + * bin/hex-val s/at h bin-i 16 bin/hex-val s/at h + bin-i 1
+        ]
+        bin-i: + bin-i 2
+    ]
+    bin-out
+]
+
+bin/u64-more?: func [hi lo] [
+    either = hi 0 [ > lo 0 ] [ 1 ]
+]
+bin/u64-text: func [hi lo] [
+    either = hi 0 [ s/from-int lo ] [
+        bin-out: ""
+        bin-h: hi
+        bin-l: lo
+        loop/while [ bin/u64-more? bin-h bin-l ] [
+            bin-r: bin/mod bin-h 10
+            bin-h: / bin-h 10
+            bin-cur: + * bin-r bin/two32 bin-l
+            bin-l: / bin-cur 10
+            bin-out: s/+ s/from-int bin/mod bin-cur 10 bin-out
+        ]
+        bin-out
+    ]
+]
+bin/i64-text: func [hi lo] [
+    either >= hi 2147483648 [
+        either = lo 0 [
+            s/+ "-" bin/u64-text - bin/two32 hi 0
+        ] [
+            s/+ "-" bin/u64-text - bin/max-u32 hi - bin/two32 lo
+        ]
+    ] [ bin/u64-text hi lo ]
+]
+bin/dec-digit: func [c] [
+    either either >= c 48 [ <= c 57 ] [ 1 ] [ - c 48 ] [ bin/fail 'hex 'digit ]
+]
+bin/leading-zero?: func [v i] [
+    either < i - s/length v 1 [ = 48 s/at v i ] [ 0 ]
+]
+bin/norm-dec: func [v] [
+    bin-i: 0
+    loop/while [ bin/leading-zero? v bin-i ] [
+        bin-i: + bin-i 1
+    ]
+    either = bin-i s/length v [ "0" ] [ s/span v bin-i s/length v ]
+]
+bin/u64-too-long?: func [v] [
+    either = 0 s/length v [ 1 ] [ > s/length v 20 ]
+]
+bin/u64-from-text: func [v] [
+    bin-s: bin/norm-dec v
+    either bin/u64-too-long? bin-s [ bin/fail 'range 'u64 ] [ none ]
+    bin-h: 0
+    bin-l: 0
+    bin-i: 0
+    loop/repeat s/length bin-s [
+        bin-d: bin/dec-digit s/at bin-s bin-i
+        bin-t: + * bin-l 10 bin-d
+        bin-h: bin/mod + * bin-h 10 / bin-t bin/two32 bin/two32
+        bin-l: bin/mod bin-t bin/two32
+        bin-i: + bin-i 1
+    ]
+    either str-eq bin-s bin/u64-text bin-h bin-l [ reduce [ bin-h bin-l ] ] [ bin/fail 'range 'u64 ]
+]
+bin/negative-text?: func [v] [
+    either > s/length v 1 [ = 45 s/at v 0 ] [ 0 ]
+]
+bin/zero-halves?: func [m] [
+    either = block-at m 0 0 [ = block-at m 1 0 ] [ 0 ]
+]
+bin/i64-from-text: func [v] [
+    either bin/negative-text? v [
+        bin-m: bin/u64-from-text s/span v 1 s/length v
+        either bin/zero-halves? bin-m [ reduce [ 0 0 ] ] [
+            either = block-at bin-m 1 0 [
+                reduce [ - bin/two32 block-at bin-m 0 0 ]
+            ] [
+                reduce [ - bin/max-u32 block-at bin-m 0  - bin/two32 block-at bin-m 1 ]
+            ]
+        ]
+    ] [ bin/u64-from-text v ]
+]
+]

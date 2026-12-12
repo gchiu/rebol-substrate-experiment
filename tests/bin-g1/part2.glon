@@ -1,0 +1,35 @@
+[
+;; length-prefixed fields and XDR
+bin/t-check "lp8" str-eq bin/hex bin/lp8 "abc" "03616263"
+bin/t-check "lp16be" str-eq bin/hex bin/lp16be "abc" "0003616263"
+bin/t-check "lp16le" str-eq bin/hex bin/lp16le "abc" "0300616263"
+bin/t-check "lp32be" str-eq bin/hex bin/lp32be "abc" "00000003616263"
+bin/t-check "lp32le" str-eq bin/hex bin/lp32le "abc" "03000000616263"
+bin/t-check "xdr-pad1" str-eq bin/hex bin/xdr "abc" "0000000361626300"
+bin/t-check "xdr-pad0" str-eq bin/hex bin/xdr "abcd" "0000000461626364"
+bin/t-v: bin/get-lp8 bin/unhex "03616263" 0
+bin/t-check "get-lp8" str-eq block-at bin/t-v 0 "abc"
+bin/t-check "get-lp8-next" = block-at bin/t-v 1 4
+bin/t-v: bin/get-xdr bin/unhex "0000000361626300" 0
+bin/t-check "get-xdr" str-eq block-at bin/t-v 0 "abc"
+bin/t-check "get-xdr-next" = block-at bin/t-v 1 8
+
+
+;; padding and fixed width
+bin/t-check "pad-right" str-eq bin/hex bin/pad-right "ab" 4 "61620000"
+bin/t-check "pad-left" str-eq bin/hex bin/pad-left "ab" 4 "00006162"
+bin/t-check "align4" str-eq bin/hex bin/align "abc" 4 "61626300"
+bin/t-check "align4-exact" str-eq bin/hex bin/align "abcd" 4 "61626364"
+
+;; parser: sequential fields, offsets, bounds
+bin/t-p: bin/parser bin/unhex "0001000000020178"
+bin/t-check "p-u16be" = bin/p-u16be bin/t-p 1
+bin/t-check "p-u32be" = bin/p-u32be bin/t-p 2
+bin/t-check "p-lp8" str-eq bin/p-lp8 bin/t-p "x"
+bin/t-check "p-left" = bin/p-left bin/t-p 0
+bin/t-e: judge [ bin/p-u32be bin/parser bin/unhex "01" ]
+bin/t-check "short-is-sin" sin? bin/t-e
+bin/t-check "short-id" = sin-id bin/t-e 'short
+bin/t-check "range-is-sin" sin? judge [ bin/u16be 65536 ]
+bin/t-check "pad-too-long" sin? judge [ bin/pad-right "abcd" 2 ]
+]
