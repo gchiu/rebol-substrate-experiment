@@ -29,6 +29,15 @@ http/route: func [req] [
             ]
             func [e] [ http/respond req 502 "text/plain" "open failed" ]
     ] [
+    either str-eq p "/fail-timeout" [
+        tcp/open-one
+            func [h] [
+                tcp/set-timeout h 500
+                    func [z] [ raise create-sin 'probe 'set-timeout-callback ]
+                    func [e] [ http/respond req 502 "text/plain" "set-timeout failed" ]
+            ]
+            func [e] [ http/respond req 502 "text/plain" "open failed" ]
+    ] [
     either str-eq p "/ok" [
         tcp/open-one
             func [h] [
@@ -67,7 +76,7 @@ http/route: func [req] [
             func [e] [ http/respond req 200 "text/plain" either = sin-id e 'stale-handle [ "IDLE-RECLAIMED" ] [ "IDLE-OTHER" ] ]
     ] [
         http/respond req 404 "text/plain" "not found"
-    ] ] ] ] ] ] ]
+    ] ] ] ] ] ] ] ]
 ]
 
 http/listen 9451 :http/route

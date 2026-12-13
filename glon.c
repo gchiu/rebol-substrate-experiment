@@ -2791,7 +2791,7 @@ int main(int argc, char **argv) {
             (void)net_run_expression("[ net/serving: 1 ]", &noc);
         }
 #endif
-#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_TCP) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
+#if defined(GLON_MODULE_TCP) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
         if (opts.http.bridge) contain_callback_sin = 1;
 #endif
 #if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
