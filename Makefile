@@ -1419,6 +1419,17 @@ tcp-g4-test:
 	python3 tests/tcp-g4/run.py
 .PHONY: tcp-g4-test
 
+# GLON-IO-HARDENING-01: T2 (an HTTPS app without TCP on a tcp build), F2
+# (file callback errors contained under --http-bridge, handles released) and
+# F1 (pooled-connection idle timeout separate from --tcp-io-timeout).
+io-hardening-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,tcp,loop
+	python3 tests/io-hardening/run.py ./glon
+	python3 tests/io-hardening/idle.py ./glon
+	$(MAKE) --no-print-directory glon MODULES=file,http,loop
+	python3 tests/io-hardening/run.py ./glon
+.PHONY: io-hardening-test
+
 # GLON-TCP-03: combined HTTPS + SQLite + TCP + file + sec composition.
 tcp-g3-test:
 	$(MAKE) --no-print-directory glon MODULES=file,http,tcp,sec,sqlite,net,loop MEM_PROFILE=server

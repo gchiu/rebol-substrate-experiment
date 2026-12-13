@@ -1,0 +1,29 @@
+;; tests/io-hardening/idle_app.glon -- GLON-IO-HARDENING-01 (F1).
+;; /hold opens a pooled connection with the 'idle value the test substitutes
+;; (_IDLE_ = 0 omits it) and keeps the handle in a global; /use writes and
+;; reads on it in a later HTTP request.
+[
+tcp/port-num: _PORT_
+pool/h: none
+pool/spec: either = _IDLE_ 0 [
+    reduce [ 'host "127.0.0.1" 'port tcp/port-num 'connect-timeout 3000 ]
+] [
+    reduce [ 'host "127.0.0.1" 'port tcp/port-num 'connect-timeout 3000 'idle _IDLE_ ]
+]
+http/route: func [req] [
+    p: http/path req
+    either str-eq p "/hold" [
+        tcp/open pool/spec
+            func [h] [ pool/h: h  http/respond req 200 "text/plain" "held" ]
+            func [e] [ http/respond req 502 "text/plain" "open failed" ]
+    ] [
+    either str-eq p "/use" [
+        tcp/write pool/h "ping"
+            func [n] [ tcp/read pool/h 64
+                func [r] [ http/respond req 200 "text/plain" "used" ]
+                func [e] [ http/respond req 200 "text/plain" "read-err" ] ]
+            func [e] [ http/respond req 200 "text/plain" "stale" ]
+    ] [ http/respond req 404 "text/plain" "nf" ] ]
+]
+http/listen 9443 :http/route
+]

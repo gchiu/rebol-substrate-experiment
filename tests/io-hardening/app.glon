@@ -1,0 +1,66 @@
+;; tests/io-hardening/app.glon -- GLON-IO-HARDENING-01 (T2, F2).
+;; An HTTPS application that uses files and never names the TCP module, run
+;; under --http-bridge.  Each /fail-* route raises inside a file completion
+;; callback; the server must answer 500 for that request only, release the
+;; handle the completion named, and keep serving.
+[
+held: none
+
+http/route: func [req] [
+    p: http/path req
+    either str-eq p "/ok" [
+        file/read "data.txt"
+            func [t] [ http/respond req 200 "text/plain; charset=utf-8" t ]
+            func [e] [ http/respond req 502 "text/plain" "read failed" ]
+    ] [
+    either str-eq p "/fail-read" [
+        ;; whole-file read: the success callback raises (no handle remains)
+        file/read "data.txt"
+            func [t] [ raise create-sin 'probe 'fail-read none ]
+            func [e] [ http/respond req 502 "text/plain" "read failed" ]
+    ] [
+    either str-eq p "/fail-open" [
+        ;; raises right after OPEN: the host must close the new handle
+        io/open "data.txt" 'read
+            func [h] [ raise create-sin 'probe 'fail-open none ]
+            func [e] [ http/respond req 502 "text/plain" s/+ "open failed " form-err e ]
+    ] [
+    either str-eq p "/fail-chunk" [
+        ;; raises in a READ completion on an open handle, keeping the handle
+        ;; in a global: the host must close it; later use is a stale handle
+        io/open "data.txt" 'read
+            func [h] [
+                held: h
+                io/read h 4
+                    func [c] [ raise create-sin 'probe 'fail-chunk none ]
+                    func [e] [ http/respond req 502 "text/plain" "chunk failed" ]
+            ]
+            func [e] [ http/respond req 502 "text/plain" "open failed" ]
+    ] [
+    either str-eq p "/use-held" [
+        io/read held 4
+            func [c] [ http/respond req 200 "text/plain" s/+ "still open " c ]
+            func [e] [ http/respond req 200 "text/plain" s/+ "stale " form-err e ]
+    ] [
+    either str-eq p "/fail-temp" [
+        ;; raises right after TEMP_OPEN: the host must discard the temp file
+        io/temp-open "data.txt"
+            func [h] [ raise create-sin 'probe 'fail-temp none ]
+            func [e] [ http/respond req 502 "text/plain" s/+ "temp failed " form-err e ]
+    ] [
+    either str-eq p "/open-close" [
+        ;; a handle is still available: open and close normally
+        io/open "data.txt" 'read
+            func [h] [ io/close h
+                func [x] [ http/respond req 200 "text/plain" "opened" ]
+                func [e] [ http/respond req 502 "text/plain" "close failed" ] ]
+            func [e] [ http/respond req 503 "text/plain" s/+ "no handle " form-err e ]
+    ] [
+        http/respond req 404 "text/plain" "not found"
+    ] ] ] ] ] ] ]
+]
+
+form-err: func [e] [ either sin? e [ s/+ "sin " s/from-int 0 ] [ "?" ] ]
+
+http/listen 9443 :http/route
+]

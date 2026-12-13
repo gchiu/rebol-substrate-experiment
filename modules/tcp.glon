@@ -23,7 +23,7 @@ tcp/count: 0
 tcp/max-pending: 64
 tcp/queue: none
 tcp/inflight: none
-tcp/keys: [ host port timeout connect-timeout max-read nodelay keepalive ]
+tcp/keys: [ host port timeout connect-timeout max-read nodelay keepalive idle ]
 
 tcp/block?: masm 1 [ LIT 16 MOD LIT T_BLOCK EQ LIT 16 MUL ARITY 1 EXIT ]
 
@@ -158,14 +158,16 @@ tcp/open: func [spec success failure] [
     tcp-m: tcp/int-opt spec 'max-read
     tcp-n: tcp/int-opt spec 'nodelay
     tcp-k: tcp/int-opt spec 'keepalive
+    tcp-i: tcp/int-opt spec 'idle
     either = tcp-t none [ tcp-t: 0 ] [ none ]
     either = tcp-c none [ tcp-c: 0 ] [ none ]
     either = tcp-m none [ tcp-m: 65536 ] [ none ]
     either = tcp-n none [ tcp-n: 0 ] [ none ]
     either = tcp-k none [ tcp-k: 0 ] [ none ]
+    either = tcp-i none [ tcp-i: 0 ] [ none ]
     tcp/request 1 reduce [
         tcp-h s/from-int tcp-p s/from-int tcp-t s/from-int tcp-c
-        s/from-int tcp-m s/from-int tcp-n s/from-int tcp-k
+        s/from-int tcp-m s/from-int tcp-n s/from-int tcp-k s/from-int tcp-i
     ] :success :failure
 ]
 

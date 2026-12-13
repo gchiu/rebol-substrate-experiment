@@ -84,6 +84,7 @@ typedef struct {
     int keepalive;
     uint64_t deadline_ms;
     uint64_t last_used_ms;
+    unsigned idle_ms;
     int resolving;             /* busy OPEN resolving DNS */
     int res_pipe[2];           /* resolver -> service readiness pipe */
     resolver_job *resolver;
@@ -418,11 +419,13 @@ int glon_tcp_close_handle(glon_tcp_service *svc, const unsigned char handle[16])
 void glon_tcp_sweep_idle(glon_tcp_service *svc) {
     if (!svc) return;
     uint64_t now = now_ms();
+    uint64_t ceiling = svc->cfg.idle_timeout_ms ? svc->cfg.idle_timeout_ms
+                                                : svc->cfg.io_timeout_ms;
     for (unsigned i = 0; i < GLON_TCP_MAX_CONNS; i++) {
         tcp_conn *c = &svc->conns[i];
         if (!c->used || c->busy_op || c->resolving) continue;
-        uint64_t limit = svc->cfg.io_timeout_ms;
-        if (c->timeout_ms && c->timeout_ms < limit) limit = c->timeout_ms;
+        uint64_t limit = c->idle_ms ? c->idle_ms : c->timeout_ms;
+        if (!limit || limit > ceiling) limit = ceiling;
         if (c->last_used_ms && now - c->last_used_ms > limit)
             close_conn(c);
     }
@@ -560,6 +563,7 @@ static int open_conn(glon_tcp_service *svc, const glon_tcp_request *q,
     c->connect_timeout_ms = q->connect_timeout_ms ? q->connect_timeout_ms
                                                   : svc->cfg.connect_timeout_ms;
     c->timeout_ms = q->timeout_ms ? q->timeout_ms : svc->cfg.io_timeout_ms;
+    c->idle_ms = q->idle_ms;
     c->state = 1;
     c->busy_op = GLON_TCP_OP_OPEN;
     c->busy_id = q->id;

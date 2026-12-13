@@ -290,6 +290,32 @@ static void report_outcome(const r0_s1_outcome *out, const char *path) {
     }
 }
 
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP)
+/* GLON-IO-HARDENING-01 (F2): one containment rule for every asynchronous
+ * service (file, sec, sqlite, tcp).  With --http-bridge a completion callback
+ * that raises an uncaught SIN! fails only its own request: it is reported,
+ * callback_contained tells the service to release the resource that the
+ * completion named, and the drain goes on.  Each service clears its own
+ * bookkeeping before the callback runs.  The owning request answers 500 if it
+ * has not responded.  Any other failed outcome (parse/resource errors, machine
+ * halts), and every failure without the bridge, still stops the CLI. */
+static int contain_callback_sin;
+static int callback_contained;
+static int callback_outcome(const r0_s1_outcome *oc, const char *what,
+                            char *err, size_t errcap) {
+    if (oc->status == R0S1_OUT_OK) return 0;
+    report_outcome(oc, what);
+    if (contain_callback_sin && oc->status == R0S1_OUT_UNCAUGHT_SIN) {
+        fprintf(stderr, "glon: %s: callback error contained; the server continues\n", what);
+        callback_contained = 1;
+        return 0;
+    }
+    snprintf(err, errcap, "%s callback failed (status %d)", what, oc->status);
+    return -1;
+}
+#endif
+
+
 #ifdef GLON_MODULE_OPTIONS
 /* ---- optional module options -------------------------------------------- */
 
@@ -394,7 +420,7 @@ static void module_usage(void) {
     fprintf(stderr,
         " [--allow-tcp] [--tcp-allow-host HOST]... [--tcp-allow-port PORT]...\n"
         "            [--tcp-max-conns N] [--tcp-max-read BYTES] [--tcp-connect-timeout MS]\n"
-        "            [--tcp-io-timeout MS] [--tcp-short-write BYTES] [--tcp-resolver-delay MS] [--tcp-report]");
+        "            [--tcp-io-timeout MS] [--tcp-idle-timeout MS] [--tcp-short-write BYTES] [--tcp-resolver-delay MS] [--tcp-report]");
 #endif
 #ifdef R0S1_HOST_VALUES
     fprintf(stderr, " [--host-bridge source|native]");
@@ -520,6 +546,9 @@ static int parse_module_options(int argc, char **argv, int *first_file,
         } else if (!strcmp(a, "--tcp-io-timeout")) {
             unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v > GLON_TCP_TIMEOUT_MAX) return -1;
             o->tcp.io_timeout_ms = v;
+        } else if (!strcmp(a, "--tcp-idle-timeout")) {
+            unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v > GLON_TCP_IDLE_MAX) return -1;
+            o->tcp.idle_timeout_ms = v;
         } else if (!strcmp(a, "--tcp-short-write")) {
             unsigned v; if (++i >= argc || parse_uint_opt(argv[i], &v) || v == 0) return -1;
             o->tcp.short_write = v;
@@ -736,12 +765,7 @@ static int run_io_reply_native(const uint8_t *frame, size_t len, uint32_t id,
         r0_s1_session_run_block(prog, &oc);
         r0_s1_hv_end(&h);
     }
-    if (oc.status != R0S1_OUT_OK) {
-        report_outcome(&oc, "io/reply");
-        snprintf(err, errcap, "io/reply callback failed (status %d)", oc.status);
-        return -1;
-    }
-    return 0;
+    return callback_outcome(&oc, "io/reply", err, errcap);
 }
 #endif
 
@@ -823,12 +847,7 @@ static int run_io_reply(const uint8_t *frame, size_t len, uint32_t expected_id,
 
     r0_s1_outcome oc;
     (void)run_expression(src, &oc);
-    if (oc.status != R0S1_OUT_OK) {
-        report_outcome(&oc, "io/reply");
-        snprintf(err, errcap, "io/reply callback failed (status %d)", oc.status);
-        return -1;
-    }
-    return 0;
+    return callback_outcome(&oc, "io/reply", err, errcap);
 }
 
 static int run_source(const char *path) {
@@ -854,6 +873,52 @@ static void gc_report(const char *tag) {
             r0_s1_gc_live_objs(), r0_s1_gc_free_cells(),
             r0_s1_gc_free_blocks(), r0_s1_heap_high(),
             r0_s1_gc_reclaimed());
+}
+
+/* GLON-IO-HARDENING-01 (F2): a contained callback error abandons the handle
+ * its completion named (an OPEN/TEMP_OPEN result, or the handle a READ/WRITE
+ * used), so the host releases it, as TCP closes the connection (T1).  A temp
+ * handle is discarded (its file removed); any other handle is closed.  A stale
+ * handle is ignored.  The release is a host request with an id no Glon request
+ * uses (ids start at 1 and io/reply never sees this one). */
+static void io_release_contained(glon_io_cli *io, const glon_io_request *q,
+                                 const uint8_t *rep, size_t rep_len) {
+    uint8_t h[8];
+    int have = 0;
+    if ((q->op == GLON_IO_OP_OPEN || q->op == GLON_IO_OP_TEMP_OPEN) &&
+        rep_len > 5 && rep[5] == GLON_IO_OK) {
+        const uint8_t *a, *b; uint32_t al, bl;
+        if (reply_field(rep, rep_len, 0, &a, &al) == 0 &&
+            reply_field(rep, rep_len, 1, &b, &bl) == 0 && al == 4 && bl == 4) {
+            memcpy(h, a, 4); memcpy(h + 4, b, 4); have = 1;
+        }
+    } else if ((q->op == GLON_IO_OP_READ || q->op == GLON_IO_OP_WRITE) &&
+               q->field_count >= 1 && q->fields[0].len == 8) {
+        memcpy(h, q->fields[0].bytes, 8); have = 1;
+    }
+    if (!have) return;
+    static const uint8_t ops[2] = { GLON_IO_OP_DISCARD, GLON_IO_OP_CLOSE };
+    for (int k = 0; k < 2; k++) {
+        uint8_t frame[7 + 4 + 8], reply[GLON_IO_MAX_FRAME];
+        size_t off = 0, rl = 0;
+        char err[256];
+        frame[off++] = GLON_IO_REQUEST_MAGIC;
+        frame[off++] = ops[k];
+        glon_io_put_u32(frame + off, 0xFFFFFFFFu); off += 4;
+        frame[off++] = 1;
+        glon_io_put_u32(frame + off, 8); off += 4;
+        memcpy(frame + off, h, 8); off += 8;
+        if (glon_io_cli_submit(io, frame, off, err, sizeof err) != GLON_IO_OK ||
+            glon_io_cli_wait(io, reply, sizeof reply, &rl, err, sizeof err) != 0) {
+            fprintf(stderr, "glon: io: release after contained error failed: %s\n", err);
+            return;
+        }
+        unsigned st = rl > 5 ? reply[5] : GLON_IO_IO_ERROR;
+        if (k == 0 && st == GLON_IO_INVALID_HANDLE) continue;   /* not a temp handle */
+        fprintf(stderr, "glon: io: %s handle after contained callback error (%s)\n",
+                k == 0 ? "discarded temp" : "closed", glon_io_status_word(st));
+        return;
+    }
 }
 
 static int drain_io(glon_io_cli *io, const char *progress,
@@ -913,10 +978,15 @@ static int drain_io(glon_io_cli *io, const char *progress,
         }
         if (report)
             fprintf(stderr, "glon: io: reply %u status %u\n", q.request_id, rep[5]);
+        callback_contained = 0;
         if (run_io_reply(rep, rep_len, q.request_id, q.op, err, sizeof err) != 0) {
             if (gc_report_enabled) gc_report("failure");
             fprintf(stderr, "glon: io: %s\n", err);
             return -1;
+        }
+        if (callback_contained) {
+            callback_contained = 0;
+            io_release_contained(io, &q, rep, rep_len);
         }
     }
 }
@@ -1205,26 +1275,6 @@ static int run_expression(const char *src, r0_s1_outcome *oc) {
 #endif
 
 #if defined(GLON_MODULE_SQLITE) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_TCP)
-/* ACCT-R R2: with --http-bridge a sec/SQLite callback that raises an uncaught
- * SIN! fails only its own request: it is reported and the drain goes on
- * (sqlite/reply and sec/reply finish their bookkeeping before the callback
- * runs).  Any other failed outcome, and every failure without the bridge,
- * still stops the CLI. */
-static int contain_callback_sin;
-static int callback_contained;
-static int callback_outcome(const r0_s1_outcome *oc, const char *what,
-                            char *err, size_t errcap) {
-    if (oc->status == R0S1_OUT_OK) return 0;
-    report_outcome(oc, what);
-    if (contain_callback_sin && oc->status == R0S1_OUT_UNCAUGHT_SIN) {
-        fprintf(stderr, "glon: %s: callback error contained; the server continues\n", what);
-        callback_contained = 1;
-        return 0;
-    }
-    snprintf(err, errcap, "%s callback failed (status %d)", what, oc->status);
-    return -1;
-}
-
 /* Run a natively built reply program exactly where run_expression would run
  * the equivalent parsed source, then restore the loader frontier. */
 static int run_hv_program(r0_s1_hv *h, cell prog, const char *what,
@@ -1720,7 +1770,7 @@ static int drain_sec(char *err, size_t errcap) {
 #ifdef GLON_MODULE_TCP
 /* ---- optional TCP transport host driver --------------------------------- */
 
-#define TCP_MAX_FIELDS 7
+#define TCP_MAX_FIELDS 8
 #define TCP_REPLY_SRC_CAP 8192
 
 static int tcp_cell_len(cell v, size_t *n, char *err, size_t errcap, const char *what) {
@@ -1835,7 +1885,7 @@ static int take_tcp_request(glon_tcp_request *req, unsigned *id,
     unsigned v = 0;
     switch (op) {
     case GLON_TCP_OP_OPEN: {
-        if (nf != 7) { snprintf(err, errcap, "tcp/open field count"); return -1; }
+        if (nf != 8) { snprintf(err, errcap, "tcp/open field count"); return -1; }
         size_t hn = 0;
         if (tcp_cell_copy(M[fp + BLK_DATA], (unsigned char *)req->host,
                           GLON_TCP_HOST_CAP, &hn, err, errcap, "host") != 0)
@@ -1871,6 +1921,11 @@ static int take_tcp_request(glon_tcp_request *req, unsigned *id,
             snprintf(err, errcap, "tcp/open keepalive"); return -1;
         }
         req->keepalive = (int)v;
+        if (tcp_cell_u32(M[fp + BLK_DATA + 7], &v, err, errcap, "idle") ||
+            v > GLON_TCP_IDLE_MAX) {
+            snprintf(err, errcap, "tcp/open idle"); return -1;
+        }
+        req->idle_ms = v;
         break;
     }
     case GLON_TCP_OP_READ:
@@ -2099,7 +2154,9 @@ static int pump_async(void *user) {
         if (pump_file_io(user) != 0) return -1;
 #endif
 #ifdef GLON_MODULE_TCP
-        if (tcp_service) {
+        /* T2: tcp/take-request exists only once tcp.glon is loaded (when a
+         * source names tcp/); an application without TCP has nothing to drain */
+        if (tcp_service && tcp_loaded) {
             char err[256];
             int r = drain_tcp(tcp_service, 0, err, sizeof err);
             if (r < 0) {
@@ -2485,7 +2542,7 @@ int main(int argc, char **argv) {
             (void)net_run_expression("[ net/serving: 1 ]", &noc);
         }
 #endif
-#if defined(GLON_MODULE_TCP) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
+#if defined(GLON_MODULE_FILE) || defined(GLON_MODULE_TCP) || defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
         if (opts.http.bridge) contain_callback_sin = 1;
 #endif
 #if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)

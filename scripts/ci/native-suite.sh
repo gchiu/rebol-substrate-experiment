@@ -103,6 +103,7 @@ tcp_transport() {
     make tcp-g2-test || return 1
     make tcp-g3-test || return 1
     make tcp-g4-test || return 1
+    make io-hardening-test || return 1
     make tcp-stress-test
 }
 

@@ -26,6 +26,11 @@
 #define GLON_TCP_CONNECT_TIMEOUT  10000u
 #define GLON_TCP_IO_TIMEOUT       30000u
 #define GLON_TCP_TIMEOUT_MAX      300000u
+/* GLON-IO-HARDENING-01 (F1): idle reclamation is separate from the I/O
+ * timeout, so a pooled connection may stay open between requests.  The
+ * operator ceiling (--tcp-idle-timeout, 0 = the I/O timeout) bounds the
+ * per-connection 'idle value an application asks for. */
+#define GLON_TCP_IDLE_MAX         3600000u
 #define GLON_TCP_RESULT_CAP       (GLON_TCP_MAX_READ + 1u)
 
 enum {
@@ -70,6 +75,7 @@ typedef struct {
     unsigned resolver_delay_ms; /* test hook: simulated DNS latency */
     unsigned connect_timeout_ms;
     unsigned io_timeout_ms;
+    unsigned idle_timeout_ms;   /* ceiling for idle reclaim; 0 = io_timeout_ms */
     int report;
 } glon_tcp_config;
 
@@ -81,6 +87,7 @@ typedef struct {
     unsigned port;
     unsigned timeout_ms;
     unsigned connect_timeout_ms;
+    unsigned idle_ms;             /* OPEN: idle reclaim, 0 = use timeout_ms */
     unsigned max_read;
     int nodelay;
     int keepalive;
@@ -123,7 +130,8 @@ int  glon_tcp_busy(const glon_tcp_service *svc);
 /* Close a connection identified by an opaque handle (used when a completion
  * callback fails after losing ownership).  A stale handle is ignored. */
 int  glon_tcp_close_handle(glon_tcp_service *svc, const unsigned char handle[16]);
-/* Close connections idle longer than their per-connection timeout. */
+/* Close connections with no outstanding operation that have been idle longer
+ * than min(per-connection idle (or timeout), the idle ceiling). */
 void glon_tcp_sweep_idle(glon_tcp_service *svc);
 unsigned glon_tcp_connections(const glon_tcp_service *svc);
 unsigned glon_tcp_pending(const glon_tcp_service *svc);
