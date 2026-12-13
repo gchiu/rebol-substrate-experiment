@@ -1437,6 +1437,12 @@ tcp-http-test:
 	python3 tests/tcp-g2/run.py --no-file
 .PHONY: tcp-http-test
 
+# GLON-TCP-03A: callback ownership, unrelated connections, idle reclaim.
+tcp-g4-test:
+	$(MAKE) --no-print-directory glon MODULES=file,http,tcp,loop
+	python3 tests/tcp-g4/run.py
+.PHONY: tcp-g4-test
+
 # GLON-TCP-03: combined HTTPS + SQLite + TCP + file + sec composition.
 tcp-g3-test:
 	$(MAKE) --no-print-directory glon MODULES=file,http,tcp,sec,sqlite,net,loop MEM_PROFILE=server
@@ -1459,6 +1465,12 @@ fb-test:
 	$(MAKE) --no-print-directory glon MODULES=firebird,loop MEM_PROFILE=general
 	python3 tests/fb-g1/run.py ./glon
 .PHONY: fb-test
+
+# GLON-TCP-03A B6: hex/unhex scaling at 1..64 KiB.
+bin-bench:
+	$(MAKE) --no-print-directory glon MODULES=loop MEM_PROFILE=general
+	python3 tests/bin-g1/bench.py ./glon
+.PHONY: bin-bench
 config-net-test:
 	sh tests/config/net_test.sh
 .PHONY: config-net-test

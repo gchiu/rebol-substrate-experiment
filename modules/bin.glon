@@ -35,7 +35,14 @@ bin/out-of-range?: func [n lo hi] [
     either < n lo [ 1 ] [ > n hi ]
 ]
 bin/check: func [n lo hi what] [
-    either bin/out-of-range? n lo hi [ bin/fail 'range what ] [ none ]
+    either s/raw-int? n [
+        either bin/out-of-range? n lo hi [ bin/fail 'range what ] [ none ]
+    ] [ raise create-sin 'type what ]
+]
+bin/check-size: func [n min what] [
+    either s/raw-int? n [ none ] [ raise create-sin 'type what ]
+    either < n min [ bin/fail 'range what ] [ none ]
+    either > n bin/max-bytes [ bin/fail 'limit what ] [ none ]
 ]
 
 bin/block-set!: masm 3 [
@@ -71,8 +78,16 @@ bin/u32le: func [n] [
         / n 16777216
     ]
 ]
-bin/u64be: func [hi lo] [ s/+ bin/u32be hi bin/u32be lo ]
-bin/u64le: func [hi lo] [ s/+ bin/u32le lo bin/u32le hi ]
+bin/u64be: func [hi lo] [
+    bin/check hi 0 bin/max-u32 'hi
+    bin/check lo 0 bin/max-u32 'lo
+    s/+ bin/u32be hi bin/u32be lo
+]
+bin/u64le: func [hi lo] [
+    bin/check hi 0 bin/max-u32 'hi
+    bin/check lo 0 bin/max-u32 'lo
+    s/+ bin/u32le lo bin/u32le hi
+]
 
 bin/i8: func [n] [ bin/check n -128 127 'i8  either < n 0 [ bin/u8 + n 256 ] [ bin/u8 n ] ]
 bin/i16be: func [n] [ bin/check n -32768 32767 'i16  bin/u16be either < n 0 [ + n 65536 ] [ n ] ]
@@ -84,13 +99,21 @@ bin/i64le: func [hi lo] [ bin/u64le hi lo ]
 
 bin/bad-span?: func [v i n] [
     either < i 0 [ 1 ] [
-        either < n 0 [ 1 ] [ > + i n s/length v ]
+        either > i s/length v [ 1 ] [
+            either < n 0 [ 1 ] [ > n - s/length v i ]
+        ]
     ]
 ]
 bin/need: func [v i n] [
-    either bin/bad-span? v i n [
-        bin/fail 'short reduce [ i n s/length v ]
-    ] [ none ]
+    either s/raw-string? v [
+        either s/raw-int? i [
+            either s/raw-int? n [
+                either bin/bad-span? v i n [
+                    bin/fail 'short reduce [ i n s/length v ]
+                ] [ none ]
+            ] [ raise create-sin 'type 'length ]
+        ] [ raise create-sin 'type 'offset ]
+    ] [ raise create-sin 'type 'bytes ]
 ]
 
 bin/get-u8: func [v i] [ bin/need v i 1  s/at v i ]
@@ -137,7 +160,8 @@ bin/get-i32le: func [v i] [
 
 bin/slice: func [v i n] [ bin/need v i n  s/span v i + i n ]
 bin/zeros: func [n] [
-    either < n 1 [ "" ] [
+    bin/check-size n 0 'zeros
+    either = n 0 [ "" ] [
         bin-z: bin/zero
         bin-k: 1
         loop/while [ < bin-k n ] [ bin-z: s/+ bin-z bin-z  bin-k: * bin-k 2 ]
@@ -145,43 +169,68 @@ bin/zeros: func [n] [
     ]
 ]
 bin/pad-right: func [v n] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'pad-right ]
+    bin/check-size n 0 'pad-right
     either > s/length v n [ bin/fail 'range 'pad-right ] [
         s/+ v bin/zeros - n s/length v
     ]
 ]
 bin/pad-left: func [v n] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'pad-left ]
+    bin/check-size n 0 'pad-left
     either > s/length v n [ bin/fail 'range 'pad-left ] [
         s/+ bin/zeros - n s/length v v
     ]
 ]
 bin/align: func [v n] [
-    either < n 1 [ bin/fail 'range 'align ] [
-        bin-p: bin/mod s/length v n
-        either = bin-p 0 [ v ] [ s/+ v bin/zeros - n bin-p ]
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'align ]
+    bin/check-size n 1 'align
+    bin-p: bin/mod s/length v n
+    either = bin-p 0 [ v ] [
+        either > + s/length v - n bin-p bin/max-bytes
+            [ bin/fail 'limit 'align ] [ s/+ v bin/zeros - n bin-p ]
     ]
 ]
 
 bin/lp8: func [v] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'lp8 ]
     either > s/length v 255 [ bin/fail 'range 'lp8 ] [
         s/+ bin/u8 s/length v v
     ]
 ]
 bin/lp16be: func [v] [
-    either > s/length v bin/max-u16 [ bin/fail 'range 'lp16 ] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'lp16 ]
+    either > s/length v bin/max-u16 [ bin/fail 'range 'lp16 ] [ none ]
+    either > + s/length v 2 bin/max-bytes [ bin/fail 'limit 'lp16 ] [
         s/+ bin/u16be s/length v v
     ]
 ]
 bin/lp16le: func [v] [
-    either > s/length v bin/max-u16 [ bin/fail 'range 'lp16 ] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'lp16 ]
+    either > s/length v bin/max-u16 [ bin/fail 'range 'lp16 ] [ none ]
+    either > + s/length v 2 bin/max-bytes [ bin/fail 'limit 'lp16 ] [
         s/+ bin/u16le s/length v v
     ]
 ]
-bin/lp32be: func [v] [ s/+ bin/u32be s/length v v ]
-bin/lp32le: func [v] [ s/+ bin/u32le s/length v v ]
+bin/lp32be: func [v] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'lp32 ]
+    either > + s/length v 4 bin/max-bytes [ bin/fail 'limit 'lp32 ] [
+        s/+ bin/u32be s/length v v
+    ]
+]
+bin/lp32le: func [v] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'lp32 ]
+    either > + s/length v 4 bin/max-bytes [ bin/fail 'limit 'lp32 ] [
+        s/+ bin/u32le s/length v v
+    ]
+]
 
 bin/xdr: func [v] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'xdr ]
     bin-pad: bin/mod - 4 bin/mod s/length v 4 4
-    s/+ s/+ bin/u32be s/length v v bin/zeros bin-pad
+    either > + + s/length v 4 bin-pad bin/max-bytes
+        [ bin/fail 'limit 'xdr ]
+        [ s/+ s/+ bin/u32be s/length v v bin/zeros bin-pad ]
 ]
 
 bin/get-lp8: func [v i] [
@@ -218,7 +267,9 @@ bin/get-xdr: func [v i] [
     reduce [ bin/slice v + i 4 bin-n  bin-end ]
 ]
 
-bin/parser: func [v] [ reduce [ v 0 s/length v ] ]
+bin/parser: func [v] [
+    either s/raw-string? v [ reduce [ v 0 s/length v ] ] [ raise create-sin 'type 'parser ]
+]
 bin/p-offset: func [p] [ block-at p 1 ]
 bin/p-left: func [p] [ - block-at p 2 block-at p 1 ]
 bin/p-skip: func [p n] [
@@ -286,6 +337,8 @@ bin/builder: func [] [
     reduce [ 0 0 none none none none none none none none none none none none none none none none none none none none none none none none none none none none none none none none none ]
 ]
 bin/add: func [b v] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'add ]
+    either > s/length v bin/max-bytes [ bin/fail 'limit 'bytes ] [ none ]
     either >= block-at b 1 bin/max-chunks [ bin/fail 'limit 'chunks ] [
         either > + block-at b 0 s/length v bin/max-bytes [ bin/fail 'limit 'bytes ] [
             bin/block-set! b + block-at b 1 2 v
@@ -297,28 +350,40 @@ bin/add: func [b v] [
 ]
 bin/length: func [b] [ block-at b 0 ]
 bin/reset: func [b] [ bin/block-set! b 0 0  bin/block-set! b 1 0  none ]
-bin/bytes: func [b] [
-    bin-out: ""
-    bin-i: 0
-    loop/repeat block-at b 1 [
-        bin-out: s/+ bin-out block-at b + bin-i 2
-        bin-i: + bin-i 1
+bin/bytes: func [b] [ bin/join-range b 2 block-at b 1 ]
+
+bin/join-range: func [b base count] [
+    either = count 0 [ "" ] [
+        either = count 1 [ block-at b base ] [
+            s/+ bin/join-range b base / count 2
+                bin/join-range b + base / count 2 - count / count 2
+        ]
     ]
-    bin-out
 ]
 
 bin/hex-digit: func [n] [
     mk-string reduce [ either < n 10 [ + 48 n ] [ + 87 n ] ]
 ]
-bin/hex: func [v] [
-    bin-out: ""
-    bin-i: 0
-    loop/repeat s/length v [
-        bin-b: s/at v bin-i
-        bin-out: s/+ bin-out s/+ bin/hex-digit / bin-b 16 bin/hex-digit bin/mod bin-b 16
-        bin-i: + bin-i 1
+bin/hex-range: func [v lo hi] [
+    either <= - hi lo 64 [
+        bin-out: ""
+        bin-i: lo
+        bin-n: - hi lo
+        loop/repeat bin-n [
+            bin-b: s/at v bin-i
+            bin-out: s/+ bin-out s/+ bin/hex-digit / bin-b 16 bin/hex-digit bin/mod bin-b 16
+            bin-i: + bin-i 1
+        ]
+        bin-out
+    ] [
+        s/+ bin/hex-range v lo + lo / - hi lo 2
+            bin/hex-range v + lo / - hi lo 2 hi
     ]
-    bin-out
+]
+bin/hex: func [v] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'hex ]
+    either > s/length v bin/max-bytes [ bin/fail 'limit 'hex ] [ none ]
+    bin/hex-range v 0 s/length v
 ]
 bin/in-range?: func [c lo hi] [
     either < c lo [ 0 ] [ <= c hi ]
@@ -330,23 +395,34 @@ bin/hex-val: func [c] [
         ]
     ]
 ]
-bin/unhex: func [h] [
-    either = 0 bin/mod s/length h 2 [ none ] [ bin/fail 'hex 'odd ]
-    bin-out: ""
-    bin-i: 0
-    loop/repeat / s/length h 2 [
-        bin-out: s/+ bin-out mk-string reduce [
-            + * bin/hex-val s/at h bin-i 16 bin/hex-val s/at h + bin-i 1
+bin/unhex-range: func [h lo count] [
+    either <= count 64 [
+        bin-out: ""
+        bin-i: lo
+        loop/repeat count [
+            bin-out: s/+ bin-out mk-string reduce [
+                + * bin/hex-val s/at h bin-i 16 bin/hex-val s/at h + bin-i 1
+            ]
+            bin-i: + bin-i 2
         ]
-        bin-i: + bin-i 2
+        bin-out
+    ] [
+        s/+ bin/unhex-range h lo / count 2
+            bin/unhex-range h + lo * / count 2 2 - count / count 2
     ]
-    bin-out
 ]
-
+bin/unhex: func [h] [
+    either s/raw-string? h [ none ] [ raise create-sin 'type 'unhex ]
+    either = 0 bin/mod s/length h 2 [ none ] [ bin/fail 'hex 'odd ]
+    either > / s/length h 2 bin/max-bytes [ bin/fail 'limit 'unhex ] [ none ]
+    bin/unhex-range h 0 / s/length h 2
+]
 bin/u64-more?: func [hi lo] [
     either = hi 0 [ > lo 0 ] [ 1 ]
 ]
 bin/u64-text: func [hi lo] [
+    bin/check hi 0 bin/max-u32 'hi
+    bin/check lo 0 bin/max-u32 'lo
     either = hi 0 [ s/from-int lo ] [
         bin-out: ""
         bin-h: hi
@@ -362,6 +438,8 @@ bin/u64-text: func [hi lo] [
     ]
 ]
 bin/i64-text: func [hi lo] [
+    bin/check hi 0 bin/max-u32 'hi
+    bin/check lo 0 bin/max-u32 'lo
     either >= hi 2147483648 [
         either = lo 0 [
             s/+ "-" bin/u64-text - bin/two32 hi 0
@@ -387,6 +465,8 @@ bin/u64-too-long?: func [v] [
     either = 0 s/length v [ 1 ] [ > s/length v 20 ]
 ]
 bin/u64-from-text: func [v] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'u64 ]
+    either = 0 s/length v [ bin/fail 'range 'u64 ] [ none ]
     bin-s: bin/norm-dec v
     either bin/u64-too-long? bin-s [ bin/fail 'range 'u64 ] [ none ]
     bin-h: 0
@@ -416,6 +496,10 @@ bin/i64-neg-ok?: func [m] [
     ]
 ]
 bin/i64-from-text: func [v] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'i64 ]
+    either = 0 s/length v [ bin/fail 'range 'i64 ] [ none ]
+    either either = 1 s/length v [ = 45 s/at v 0 ] [ 0 ]
+        [ bin/fail 'range 'i64 ] [ none ]
     either bin/negative-text? v [
         bin-m: bin/u64-from-text s/span v 1 s/length v
         either bin/i64-neg-ok? bin-m [

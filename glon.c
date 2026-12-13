@@ -1289,12 +1289,14 @@ static int run_expression(const char *src, r0_s1_outcome *oc) {
  * runs).  Any other failed outcome, and every failure without the bridge,
  * still stops the CLI. */
 static int contain_callback_sin;
+static int callback_contained;
 static int callback_outcome(const r0_s1_outcome *oc, const char *what,
                             char *err, size_t errcap) {
     if (oc->status == R0S1_OUT_OK) return 0;
     report_outcome(oc, what);
     if (contain_callback_sin && oc->status == R0S1_OUT_UNCAUGHT_SIN) {
         fprintf(stderr, "glon: %s: callback error contained; the server continues\n", what);
+        callback_contained = 1;
         return 0;
     }
     snprintf(err, errcap, "%s callback failed (status %d)", what, oc->status);
@@ -2092,10 +2094,20 @@ static int run_tcp_reply(unsigned id, int op, const glon_tcp_result *r,
     return callback_outcome(&oc, "tcp/reply", err, errcap);
 }
 
+static int tcp_reply_result(glon_tcp_service *svc, glon_tcp_result *r,
+                            char *err, size_t errcap) {
+    callback_contained = 0;
+    int rr = run_tcp_reply(r->id, r->op, r, err, errcap);
+    if (callback_contained && r->handle[0])
+        (void)glon_tcp_close_handle(svc, r->handle);
+    return rr;
+}
+
 /* One operation at a time.  The Glon module queues requests; a callback may
  * queue the next one, which this loop picks up after replying. */
 static int drain_tcp(glon_tcp_service *svc, int report, char *err, size_t errcap) {
     int processed = 0;
+    glon_tcp_sweep_idle(svc);
     for (;;) {
         int submitted = 0;
         glon_tcp_result r;
@@ -2113,7 +2125,7 @@ static int drain_tcp(glon_tcp_service *svc, int report, char *err, size_t errcap
             int ready = glon_tcp_execute(svc, &req, &r, err, errcap);
             if (ready < 0) return -1;
             if (ready) {
-                int rr = run_tcp_reply(id, req.op, &r, err, errcap);
+                int rr = tcp_reply_result(svc, &r, err, errcap);
                 glon_tcp_result_free(&r);
                 if (rr != 0) return -1;
                 processed = 1;
@@ -2121,12 +2133,13 @@ static int drain_tcp(glon_tcp_service *svc, int report, char *err, size_t errcap
         }
         /* Deliver completions already queued (cancel/close or immediate ops). */
         while (glon_tcp_pop(svc, &r)) {
-            int rr = run_tcp_reply(r.id, r.op, &r, err, errcap);
+            int rr = tcp_reply_result(svc, &r, err, errcap);
             glon_tcp_result_free(&r);
             if (rr != 0) return -1;
             processed = 1;
         }
         if (!glon_tcp_busy(svc)) {
+            glon_tcp_sweep_idle(svc);
             if (report && processed)
                 fprintf(stderr, "glon: tcp: connections=%u pending=%u\n",
                         glon_tcp_connections(svc), glon_tcp_pending(svc));
@@ -2141,7 +2154,7 @@ static int drain_tcp(glon_tcp_service *svc, int report, char *err, size_t errcap
             }
         }
         while (glon_tcp_pop(svc, &r)) {
-            int rr = run_tcp_reply(r.id, r.op, &r, err, errcap);
+            int rr = tcp_reply_result(svc, &r, err, errcap);
             glon_tcp_result_free(&r);
             if (rr != 0) return -1;
             processed = 1;

@@ -102,12 +102,14 @@ tcp_transport() {
     make tcp-test || return 1
     make tcp-g2-test || return 1
     make tcp-g3-test || return 1
+    make tcp-g4-test || return 1
     make tcp-stress-test
 }
 
 # GLON-BIN-01: pure Glon binary codec (loop + strings-ext + bin).
 bin_codec() {
-    make bin-test
+    make bin-test || return 1
+    make bin-bench
 }
 
 # GLON-FIREBIRD-CRYPTO-01: SRP256/ChaCha KATs (OpenSSL + libsodium).

@@ -120,6 +120,11 @@ int  glon_tcp_step(glon_tcp_service *svc, int timeout_ms,
                    char *err, size_t errcap);
 int  glon_tcp_pop(glon_tcp_service *svc, glon_tcp_result *out);
 int  glon_tcp_busy(const glon_tcp_service *svc);
+/* Close a connection identified by an opaque handle (used when a completion
+ * callback fails after losing ownership).  A stale handle is ignored. */
+int  glon_tcp_close_handle(glon_tcp_service *svc, const unsigned char handle[16]);
+/* Close connections idle longer than their per-connection timeout. */
+void glon_tcp_sweep_idle(glon_tcp_service *svc);
 unsigned glon_tcp_connections(const glon_tcp_service *svc);
 unsigned glon_tcp_pending(const glon_tcp_service *svc);
 

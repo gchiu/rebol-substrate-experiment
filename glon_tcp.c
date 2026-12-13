@@ -83,6 +83,7 @@ typedef struct {
     int nodelay;
     int keepalive;
     uint64_t deadline_ms;
+    uint64_t last_used_ms;
     int resolving;             /* busy OPEN resolving DNS */
     int res_pipe[2];           /* resolver -> service readiness pipe */
     resolver_job *resolver;
@@ -402,12 +403,45 @@ static void close_conn(tcp_conn *c) {
     c->res_pipe[0] = c->res_pipe[1] = -1;
 }
 
+int glon_tcp_close_handle(glon_tcp_service *svc, const unsigned char handle[16]) {
+    if (!svc || !handle) return -1;
+    unsigned slot;
+    uint32_t gen;
+    if (parse_handle(handle, &slot, &gen) != 0 || slot >= GLON_TCP_MAX_CONNS)
+        return -1;
+    tcp_conn *c = &svc->conns[slot];
+    if (!c->used || c->generation != gen) return -1;
+    close_conn(c);
+    return 0;
+}
+
+void glon_tcp_sweep_idle(glon_tcp_service *svc) {
+    if (!svc) return;
+    uint64_t now = now_ms();
+    for (unsigned i = 0; i < GLON_TCP_MAX_CONNS; i++) {
+        tcp_conn *c = &svc->conns[i];
+        if (!c->used || c->busy_op || c->resolving) continue;
+        uint64_t limit = svc->cfg.io_timeout_ms;
+        if (c->timeout_ms && c->timeout_ms < limit) limit = c->timeout_ms;
+        if (c->last_used_ms && now - c->last_used_ms > limit)
+            close_conn(c);
+    }
+}
+
 static int done_push(glon_tcp_service *svc, const glon_tcp_result *r) {
     if (svc->done_count >= TCP_DONE_CAP) return -1;
     svc->done[svc->done_tail] = *r;
     svc->done_tail = (svc->done_tail + 1) % TCP_DONE_CAP;
     svc->done_count++;
     return 0;
+}
+
+static unsigned conn_slot(glon_tcp_service *svc, const tcp_conn *c);
+
+static int done_push_conn(glon_tcp_service *svc, tcp_conn *c,
+                          glon_tcp_result *r) {
+    pack_handle(r->handle, conn_slot(svc, c), c->generation);
+    return done_push(svc, r);
 }
 
 static tcp_conn *alloc_conn(glon_tcp_service *svc) {
@@ -438,7 +472,7 @@ static int finish_open_ok(glon_tcp_service *svc, tcp_conn *c, unsigned id) {
     r.status = GLON_TCP_OK;
     pack_handle(r.handle, conn_slot(svc, c), c->generation);
     snprintf(r.state, sizeof r.state, "open");
-    return done_push(svc, &r);
+    return done_push_conn(svc, c, &r);
 }
 
 static void apply_socket_flags(tcp_conn *c) {
@@ -483,6 +517,7 @@ static int begin_connect(glon_tcp_service *svc, tcp_conn *c,
     }
     c->fd = fd;
     apply_socket_flags(c);
+    c->last_used_ms = now_ms();
     if (rc == 0) {
         c->state = 2;
         glon_tcp_result r;
@@ -492,6 +527,7 @@ static int begin_connect(glon_tcp_service *svc, tcp_conn *c,
         r.status = GLON_TCP_OK;
         pack_handle(r.handle, conn_slot(svc, c), c->generation);
         snprintf(r.state, sizeof r.state, "open");
+        c->last_used_ms = now_ms();
         *out = r;
         c->busy_op = 0;
         c->busy_id = 0;
@@ -586,6 +622,7 @@ static int start_read(glon_tcp_service *svc, tcp_conn *c, const glon_tcp_request
     c->busy_op = GLON_TCP_OP_READ;
     c->busy_id = q->id;
     c->read_max = q->max_read;
+    c->last_used_ms = now_ms();
     c->deadline_ms = now_ms() + c->timeout_ms;
     return 0;
 }
@@ -613,6 +650,7 @@ static int start_write(glon_tcp_service *svc, tcp_conn *c, const glon_tcp_reques
     c->wlen = q->bytes_len;
     c->busy_op = GLON_TCP_OP_WRITE;
     c->busy_id = q->id;
+    c->last_used_ms = now_ms();
     c->deadline_ms = now_ms() + c->timeout_ms;
     return 0;
 }
@@ -697,10 +735,13 @@ int glon_tcp_execute(glon_tcp_service *svc, const glon_tcp_request *q,
         return start_write(svc, c, q, out) ? 1 : 0;
     case GLON_TCP_OP_STATE:
         out->status = GLON_TCP_OK;
+        pack_handle(out->handle, conn_slot(svc, c), c->generation);
+        c->last_used_ms = now_ms();
         snprintf(out->state, sizeof out->state, "%s", state_word(c));
         return 1;
     case GLON_TCP_OP_SET_TIMEOUT:
         c->timeout_ms = q->timeout_ms ? q->timeout_ms : svc->cfg.io_timeout_ms;
+        c->last_used_ms = now_ms();
         if (c->busy_op) c->deadline_ms = now_ms() + c->timeout_ms;
         return 1;
     case GLON_TCP_OP_CANCEL:
@@ -712,7 +753,7 @@ int glon_tcp_execute(glon_tcp_service *svc, const glon_tcp_request *q,
             pending.status = GLON_TCP_CANCELLED;
             snprintf(pending.error, sizeof pending.error, "cancelled");
             snprintf(pending.state, sizeof pending.state, "%s", state_word(c));
-            if (done_push(svc, &pending) != 0) { set_error(out, GLON_TCP_LIMIT, "result queue full"); return 1; }
+            if (done_push_conn(svc, c, &pending) != 0) { set_error(out, GLON_TCP_LIMIT, "result queue full"); return 1; }
             c->busy_op = 0;
             c->busy_id = 0;
             free(c->wbuf);
@@ -730,7 +771,7 @@ int glon_tcp_execute(glon_tcp_service *svc, const glon_tcp_request *q,
             pending.status = GLON_TCP_CANCELLED;
             snprintf(pending.error, sizeof pending.error, "connection closed");
             snprintf(pending.state, sizeof pending.state, "closed");
-            if (done_push(svc, &pending) != 0) { set_error(out, GLON_TCP_LIMIT, "result queue full"); return 1; }
+            if (done_push_conn(svc, c, &pending) != 0) { set_error(out, GLON_TCP_LIMIT, "result queue full"); return 1; }
         }
         close_conn(c);
         return 1;
@@ -794,7 +835,7 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 r.id = id; r.op = c->busy_op; r.status = GLON_TCP_TIMEOUT;
                 snprintf(r.error, sizeof r.error, "connect timeout");
                 snprintf(r.state, sizeof r.state, "closed");
-                (void)done_push(svc, &r);
+                (void)done_push_conn(svc, c, &r);
                 close_conn(c);
             } else {
                 glon_tcp_result r;
@@ -802,7 +843,7 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 r.id = id; r.op = c->busy_op; r.status = GLON_TCP_TIMEOUT;
                 snprintf(r.error, sizeof r.error, "operation timeout");
                 snprintf(r.state, sizeof r.state, "%s", state_word(c));
-                (void)done_push(svc, &r);
+                (void)done_push_conn(svc, c, &r);
                 free(c->wbuf); c->wbuf = NULL; c->wlen = 0;
                 c->busy_op = 0; c->busy_id = 0; c->deadline_ms = 0;
             }
@@ -839,14 +880,14 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 snprintf(r.error, sizeof r.error, "%s",
                          gr ? gai_strerror(gr) : "resolver failed");
                 snprintf(r.state, sizeof r.state, "closed");
-                (void)done_push(svc, &r);
+                (void)done_push_conn(svc, c, &r);
                 close_conn(c);
                 completed++;
             } else {
                 int ready2 = begin_connect(svc, c, ai, id, &r);
                 freeaddrinfo(ai);
                 if (ready2) {
-                    (void)done_push(svc, &r);
+                    (void)done_push_conn(svc, c, &r);
                     completed++;
                 }
             }
@@ -866,7 +907,7 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 r.id = id; r.op = c->busy_op; r.status = GLON_TCP_CONNECT;
                 snprintf(r.error, sizeof r.error, "%s", soerr ? strerror(soerr) : "connect failed");
                 snprintf(r.state, sizeof r.state, "closed");
-                (void)done_push(svc, &r);
+                (void)done_push_conn(svc, c, &r);
                 close_conn(c);
             } else {
                 glon_tcp_result r;
@@ -874,7 +915,7 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 r.id = id; r.op = c->busy_op; r.status = (pfds[i].revents & POLLHUP) ? GLON_TCP_CLOSED : GLON_TCP_RESET;
                 snprintf(r.error, sizeof r.error, "%s", soerr ? strerror(soerr) : "peer disconnected");
                 snprintf(r.state, sizeof r.state, "closed");
-                (void)done_push(svc, &r);
+                (void)done_push_conn(svc, c, &r);
                 close_conn(c);
             }
             completed++;
@@ -890,7 +931,7 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 r.id = id; r.op = c->busy_op; r.status = GLON_TCP_CONNECT;
                 snprintf(r.error, sizeof r.error, "%s", soerr ? strerror(soerr) : "connect failed");
                 snprintf(r.state, sizeof r.state, "closed");
-                (void)done_push(svc, &r);
+                (void)done_push_conn(svc, c, &r);
                 close_conn(c);
             } else {
                 c->state = 2;
@@ -908,7 +949,7 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 r.status = GLON_TCP_IO;
                 snprintf(r.error, sizeof r.error, "out of memory");
                 snprintf(r.state, sizeof r.state, "%s", state_word(c));
-                (void)done_push(svc, &r);
+                (void)done_push_conn(svc, c, &r);
                 c->busy_op = 0; c->busy_id = 0; c->deadline_ms = 0;
                 completed++;
                 continue;
@@ -920,7 +961,8 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 r.data_cap = c->read_max;
                 r.len = (size_t)got;
                 snprintf(r.state, sizeof r.state, "%s", state_word(c));
-                if (done_push(svc, &r) != 0) glon_tcp_result_free(&r);
+                c->last_used_ms = now_ms();
+                if (done_push_conn(svc, c, &r) != 0) glon_tcp_result_free(&r);
                 c->busy_op = 0; c->busy_id = 0; c->deadline_ms = 0;
                 completed++;
             } else if (got == 0) {
@@ -929,7 +971,7 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 r.status = GLON_TCP_OK;
                 r.len = 0;
                 snprintf(r.state, sizeof r.state, "eof");
-                (void)done_push(svc, &r);
+                (void)done_push_conn(svc, c, &r);
                 c->busy_op = 0; c->busy_id = 0; c->deadline_ms = 0;
                 completed++;
             } else if (errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR) {
@@ -937,7 +979,7 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 r.status = GLON_TCP_RESET;
                 snprintf(r.error, sizeof r.error, "%s", strerror(errno));
                 snprintf(r.state, sizeof r.state, "closed");
-                (void)done_push(svc, &r);
+                (void)done_push_conn(svc, c, &r);
                 close_conn(c);
                 completed++;
             } else {
@@ -956,7 +998,7 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 r.status = GLON_TCP_OK;
                 r.count = (size_t)sent;
                 snprintf(r.state, sizeof r.state, "%s", state_word(c));
-                (void)done_push(svc, &r);
+                (void)done_push_conn(svc, c, &r);
                 free(c->wbuf); c->wbuf = NULL; c->wlen = 0;
                 c->busy_op = 0; c->busy_id = 0; c->deadline_ms = 0;
                 completed++;
@@ -964,14 +1006,14 @@ int glon_tcp_step(glon_tcp_service *svc, int timeout_ms, char *err, size_t errca
                 r.status = GLON_TCP_CLOSED;
                 snprintf(r.error, sizeof r.error, "peer closed");
                 snprintf(r.state, sizeof r.state, "closed");
-                (void)done_push(svc, &r);
+                (void)done_push_conn(svc, c, &r);
                 close_conn(c);
                 completed++;
             } else if (errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR) {
                 r.status = GLON_TCP_RESET;
                 snprintf(r.error, sizeof r.error, "%s", strerror(errno));
                 snprintf(r.state, sizeof r.state, "closed");
-                (void)done_push(svc, &r);
+                (void)done_push_conn(svc, c, &r);
                 close_conn(c);
                 completed++;
             }
