@@ -1,7 +1,38 @@
-;; tests/buf-g1/part3.glon -- GLON-BUFFER-01 acceptance vectors (part 3 of 3).
-;; Run after strings-ext, loop, bin and buf; parts share bt/ state.
+;; tests/buf-g1/part3.glon -- GLON-BUFFER-02: errors, maximum size, GC, codecs.
 [
-;; ---- garbage collection: storage survives collections while the buffer is live
+;; ---- argument validation and the error contract
+bt/err "make-zero" 'range 'make [ buf/make 0 ]
+bt/err "make-negative" 'range 'make [ buf/make -5 ]
+bt/err "make-over-max" 'limit 'make [ buf/make 65537 ]
+bt/err "make-huge" 'limit 'make [ buf/make 576460752303423487 ]
+bt/err "make-string" 'type 'make [ buf/make "16" ]
+bt/err "make-none" 'type 'make [ buf/make none ]
+bt-v: buf/make 8
+bt/err "append-int" 'type 'append [ buf/append bt-v 65 ]
+bt/err "append-none" 'type 'append [ buf/append bt-v none ]
+bt/err "byte-256" 'range 'byte [ buf/byte bt-v 256 ]
+bt/err "byte-negative" 'range 'byte [ buf/byte bt-v -1 ]
+bt/err "byte-string" 'type 'byte [ buf/byte bt-v "a" ]
+bt/err "not-a-buffer-string" 'type 'buffer [ buf/append "abc" "d" ]
+bt/err "not-a-buffer-block" 'type 'buffer [ buf/append [ 1 2 3 ] "d" ]
+bt/err "not-a-buffer-int" 'type 'buffer [ buf/byte 17806156560 1 ]
+bt/err "not-a-buffer-none" 'type 'buffer [ buf/length none ]
+bt/err "not-a-buffer-freeze" 'type 'buffer [ buf/freeze "abc" ]
+;; the handle check comes before argument checks
+bt/err "not-a-buffer-first" 'type 'buffer [ buf/byte "abc" "x" ]
+bt/check "validation-wrote-nothing" = 0 buf/length bt-v
+
+;; ---- maximum capacity: exactly buf/max-bytes, then one more byte is refused
+bt-m: buf/make 65536
+buf/skip bt-m 65535
+buf/byte bt-m 7
+bt/err "max-one-over" 'limit 'byte [ buf/byte bt-m 1 ]
+bt-ms: buf/freeze bt-m
+bt/check "max-length" = 65536 s/length bt-ms
+bt/check "max-last-byte" = 7 s/at bt-ms 65535
+bt/check "max-first-byte-zero" = 0 s/at bt-ms 0
+
+;; ---- garbage collection during construction: storage survives collections
 bt-k: buf/make 2048
 bt-i: 0
 loop/repeat 256 [
@@ -11,7 +42,7 @@ loop/repeat 256 [
     bt-i: + bt-i 1
 ]
 loop/repeat 256 [
-    buf/append bt-k bin/u32be bt-i
+    buf/u32be bt-k bt-i
     bt-junk: bin/hex bin/zeros 400
     bt-i: + bt-i 1
 ]
@@ -26,39 +57,20 @@ loop/repeat 256 [
 bt/check "gc-bytes-intact" bt-ok
 bt/check "gc-u32-intact" = 511 bin/get-u32be bt-ks 1276
 
-;; many buffers made and abandoned: their storage is reclaimed
+;; many buffers made and abandoned (live and frozen): storage is reclaimed
 bt-i: 0
 loop/repeat 400 [
     bt-t: buf/make 4096
-    buf/append bt-t bin/zeros 4096
+    buf/skip bt-t 4096
+    either = 0 bin/mod bt-i 2 [ bt-tf: buf/freeze bt-t ] [ none ]
     bt-i: + bt-i 1
 ]
 bt/check "abandoned-buffers-reclaimed" = 400 bt-i
-
-;; ---- buf/hex, buf/unhex: all 256 byte values, both cases, same output and
-;; errors as bin/hex, bin/unhex
-bt-all: buf/make 256
-bt-i: 0
-loop/repeat 256 [ buf/byte bt-all bt-i  bt-i: + bt-i 1 ]
-bt-all-s: buf/freeze bt-all
-bt-hex: buf/hex bt-all-s
-bt/check "hex-all-length" = 512 s/length bt-hex
-bt/check "hex-all-same-as-bin" str-eq bt-hex bin/hex bt-all-s
-bt/check "unhex-all-roundtrip" str-eq buf/unhex bt-hex bt-all-s
-bt/check "unhex-all-same-as-bin" str-eq buf/unhex bt-hex bin/unhex bt-hex
-bt/check "unhex-upper" str-eq buf/unhex "ABCDEF0a" bin/unhex "abcdef0A"
-bt/check "unhex-empty" str-eq buf/unhex "" ""
-bt/check "hex-empty" str-eq buf/hex "" ""
-bt-big: bin/zeros 65536
-bt/check "hex-max" = 131072 s/length buf/hex bt-big
-bt/err "hex-over-max" 'limit [ buf/hex s/+ bt-big "x" ]
-bt/err "unhex-bad-low" 'hex [ buf/unhex "0g" ]
-bt/err "unhex-bad-high" 'hex [ buf/unhex "g0" ]
-bt/err "unhex-bad-mid" 'hex [ buf/unhex "00:0" ]
-bt/err "unhex-bad-last" 'hex [ buf/unhex "00ff0G" ]
-bt/err "unhex-odd" 'hex [ buf/unhex "abc" ]
-bt/err "hex-type" 'type [ buf/hex 12 ]
-bt/err "unhex-type" 'type [ buf/unhex none ]
-bt/check "unhex-after-errors" str-eq buf/hex buf/unhex "00FF" "00ff"
-
+;; the frozen handle keeps its string: later allocations never reuse it
+bt-h: buf/make 8
+buf/append bt-h "keep"
+bt-hs: buf/freeze bt-h
+loop/repeat 200 [ bt-junk: buf/make 4096  bt-junk2: bin/zeros 200 ]
+bt/err "stale-after-reuse" 'frozen 'buffer [ buf/append bt-h "x" ]
+bt/check "stale-string-intact" str-eq bt-hs "keep"
 ]

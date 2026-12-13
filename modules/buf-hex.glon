@@ -1,0 +1,104 @@
+;; modules/buf-hex.glon -- GLON-BUFFER-02: whole-string hex codecs, the
+;; optional companion of buf.glon (REBOL enbase/debase base 16).
+;;
+;;   buf/hex s     lower-case hex of a STRING! of at most 65,536 bytes; the
+;;                 result is twice as long (at most 131,072 bytes)
+;;   buf/unhex h   the bytes of an even-length hex STRING!, either case
+;;
+;; Output is byte-identical to bin/hex, and buf/unhex accepts exactly what
+;; bin/unhex accepts; each makes one allocation of the final size.  Errors:
+;; 'buf 'type 'hex / 'type 'unhex (not a STRING!), 'limit 'hex (input over
+;; 65,536 bytes), 'limit 'unhex (output over 65,536 bytes), 'hex 'unhex (odd
+;; length or a non-hex character).
+;;
+;; A separate module so that the buffer builder fits beside the full Firebird
+;; driver on the general profile (masm code space); bin.glon does not depend
+;; on it.  Load after buf.glon (it uses buf/fail and buf/max-bytes).
+[
+;; ---- whole-string hex codecs (REBOL enbase/debase base 16): one allocation
+;; each.  The output is allocated at its final size and filled in place
+;; (lower-case digits: 48 + d + 39 * (d / 10)); the input stays on the data
+;; stack across the allocation, as in s/raw-cat.  Output is byte-identical to
+;; bin/hex, and buf/unhex accepts what bin/unhex accepts.
+buf/raw-hex: masm 1 [
+    LIT SCRATCH_A !
+    LIT SCRATCH_A @
+    LIT SCRATCH_A @ LIT T_STRING SUB @ LIT 2 MUL LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 16 ADD LIT 16 DIV LIT 16 MUL LIT GC_KIND_STRING CALL alloc LIT SCRATCH_C !
+    LIT SCRATCH_A !
+    LIT SCRATCH_F @ LIT SCRATCH_C @ !
+    LIT SCRATCH_C @ LIT T_STRING ADD
+    LIT SCRATCH_A @ LIT T_STRING SUB LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_B !
+  buf-hex-loop:
+    LIT SCRATCH_B @ ZBRANCH buf-hex-done
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_F !
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    LIT SCRATCH_F @ LIT 16 DIV DUP LIT 10 DIV LIT 39 MUL ADD LIT 48 ADD LIT SCRATCH_C @ !
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    LIT SCRATCH_F @ LIT 16 MOD DUP LIT 10 DIV LIT 39 MUL ADD LIT 48 ADD LIT SCRATCH_C @ !
+    LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
+    BRANCH buf-hex-loop
+  buf-hex-done:
+    ARITY 1 EXIT
+]
+
+;; ( even-length string! -- string! | 0 ): 0 when a character is not a hex
+;; digit (the caller raises 'buf 'hex 'unhex).  Upper and lower case accepted.
+buf/raw-unhex: masm 1 [
+    LIT SCRATCH_A !
+    LIT SCRATCH_A @
+    LIT SCRATCH_A @ LIT T_STRING SUB @ LIT 2 DIV LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 16 ADD LIT 16 DIV LIT 16 MUL LIT GC_KIND_STRING CALL alloc LIT SCRATCH_C !
+    LIT SCRATCH_A !
+    LIT SCRATCH_F @ LIT SCRATCH_C @ !
+    LIT SCRATCH_F @ LIT 2 MUL LIT SCRATCH_B !
+    LIT SCRATCH_C @ LIT T_STRING ADD
+    LIT SCRATCH_A @ LIT T_STRING SUB LIT SCRATCH_A !
+  buf-uh-loop:
+    LIT SCRATCH_B @ ZBRANCH buf-uh-done
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 97 GE ZBRANCH buf-uh-case
+    LIT SCRATCH_F @ LIT 32 SUB LIT SCRATCH_F !
+  buf-uh-case:
+    LIT SCRATCH_F @ LIT 48 GE LIT SCRATCH_F @ LIT 57 LE MUL ZBRANCH buf-uh-alpha
+    LIT SCRATCH_F @ LIT 48 SUB BRANCH buf-uh-got
+  buf-uh-alpha:
+    LIT SCRATCH_F @ LIT 65 GE LIT SCRATCH_F @ LIT 70 LE MUL ZBRANCH buf-uh-bad
+    LIT SCRATCH_F @ LIT 55 SUB
+  buf-uh-got:
+    LIT SCRATCH_B @ LIT 2 MOD ZBRANCH buf-uh-high
+    ADD
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    LIT SCRATCH_C @ !
+    BRANCH buf-uh-next
+  buf-uh-high:
+    LIT 16 MUL
+  buf-uh-next:
+    LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
+    BRANCH buf-uh-loop
+  buf-uh-bad:
+    LIT SCRATCH_B @ LIT 2 MOD ZBRANCH buf-uh-bad1
+    DROP
+  buf-uh-bad1:
+    DROP LIT 0
+  buf-uh-done:
+    ARITY 1 EXIT
+]
+
+buf/hex: func [v] [
+    either s/raw-string? v [ none ] [ buf/fail 'type 'hex ]
+    either > s/length v buf/max-bytes [ buf/fail 'limit 'hex ] [ none ]
+    buf/raw-hex v
+]
+
+buf/unhex: func [h] [
+    either s/raw-string? h [ none ] [ buf/fail 'type 'unhex ]
+    either = 0 - s/length h * 2 / s/length h 2 [ none ] [ buf/fail 'hex 'unhex ]
+    either > / s/length h 2 buf/max-bytes [ buf/fail 'limit 'unhex ] [ none ]
+    buf-uh: buf/raw-unhex h
+    either s/raw-string? buf-uh [ buf-uh ] [ buf/fail 'hex 'unhex ]
+]
+]

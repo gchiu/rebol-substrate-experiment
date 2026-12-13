@@ -1,0 +1,57 @@
+;; tests/buf-g1/part5.glon -- GLON-BUFFER-02 ownership: forged handles,
+;; aliases, privileged words and altered metadata.
+[
+;; ---- forged buffers: a block laid out like the old buffer, around ordinary
+;; strings, is refused by every operation and the strings never change
+bt-abcd: s/+ "AB" "CD"
+bt-hello: "HELLO"
+bt-fake: reduce [ 'buf bt-abcd 100000 ]
+bt-fake2: reduce [ 'buf bt-hello 8 ]
+bt/err "forged-append" 'type 'buffer [ buf/append bt-fake "XY" ]
+bt/err "forged-byte" 'type 'buffer [ buf/byte bt-fake 65 ]
+bt/err "forged-u32be" 'type 'buffer [ buf/u32be bt-fake 1 ]
+bt/err "forged-skip" 'type 'buffer [ buf/skip bt-fake 2 ]
+bt/err "forged-patch" 'type 'buffer [ buf/patch bt-fake2 0 "J" ]
+bt/err "forged-patch-u32be" 'type 'buffer [ buf/patch-u32be bt-fake2 0 0 ]
+bt/err "forged-reset" 'type 'buffer [ buf/reset bt-fake ]
+bt/err "forged-freeze" 'type 'buffer [ buf/freeze bt-fake2 ]
+bt/err "forged-at" 'type 'buffer [ buf/at bt-fake2 0 ]
+bt/err "forged-cap-type" 'type 'buffer [ buf/byte reduce [ 'buf s/+ "a" "b" "8" ] 1 ]
+bt/check "forged-abcd-unchanged" str-eq bt-abcd "ABCD"
+bt/check "forged-hello-unchanged" str-eq bt-hello "HELLO"
+
+;; ---- aliases: bytes are copied in and out; the source strings and frozen
+;; results never change afterwards
+bt-src: s/+ "ab" "c"
+bt-a: buf/make 16
+buf/append bt-a bt-src
+buf/patch bt-a 0 "X"
+bt/check "append-copies" str-eq bt-src "abc"
+buf/patch bt-a 0 bt-src
+buf/reset bt-a
+bt/check "patch-copies" str-eq bt-src "abc"
+buf/append bt-a "frozen"
+bt-af: buf/freeze bt-a
+bt/err "frozen-alias-append" 'frozen 'buffer [ buf/append bt-a "!" ]
+bt/err "frozen-alias-reset" 'frozen 'buffer [ buf/reset bt-a ]
+bt/check "frozen-result-unchanged" str-eq bt-af "frozen"
+;; a buffer appended to itself through its frozen string: no alias remains
+bt-a2: buf/make 32
+buf/append bt-a2 bt-af
+buf/append bt-a2 bt-af
+bt/check "copy-from-frozen" str-eq buf/freeze bt-a2 "frozenfrozen"
+
+;; ---- privileged words: buf/raw-write refuses any ordinary string (literal,
+;; managed, frozen); buf/raw-open with mode 0 is the live storage, an alias
+;; that public words never return
+bt/check "raw-write-literal" = -1 buf/raw-write "HELLO" -1 "x" -1
+bt/check "raw-write-managed" = -1 buf/raw-write bt-abcd -1 "x" -1
+bt/check "raw-write-frozen" = -1 buf/raw-write bt-af 0 "x" -1
+bt/check "raw-write-patch" = -1 buf/raw-write bt-hello 0 "J" -1
+bt/check "raw-write-strings-unchanged" str-eq s/+ bt-hello bt-abcd "HELLOABCD"
+bt/check "raw-open-forged" = -1 buf/raw-open bt-fake 0 0
+bt-l: buf/make 8
+bt-st: buf/raw-open bt-l 0 0
+buf/append bt-l "ab"
+bt/check "raw-open-is-live-alias" = 2 s/length bt-st
+]

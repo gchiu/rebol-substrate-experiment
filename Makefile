@@ -605,9 +605,9 @@ endif
 ifneq ($(filter loop,$(GLON_MODULE_LIST)),)
   GLON_MODULE_CFLAGS += -DGLON_MODULE_LOOP
   GLON_MODULE_LIBS += $(GLON_LIB_DIR)/loop.glon
-  # GLON-BIN-01 / GLON-BUFFER-01: bin and buf need loop; staged only with it,
-  # so the default build's outputs stay unchanged
-  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/bin.glon $(GLON_LIB_DIR)/buf.glon
+  # GLON-BIN-01 / GLON-BUFFER-01/02: bin, buf and buf-hex need loop; staged
+  # only with it, so the default build's outputs stay unchanged
+  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/bin.glon $(GLON_LIB_DIR)/buf.glon $(GLON_LIB_DIR)/buf-hex.glon
 endif
 
 GLON_TARGET_LIBS = $(GLON_LIBS) $(GLON_MODULE_LIBS)
@@ -745,6 +745,9 @@ $(GLON_LIB_DIR)/bin.glon: modules/bin.glon
 	@mkdir -p $(GLON_LIB_DIR)
 	cp $< $@
 $(GLON_LIB_DIR)/buf.glon: modules/buf.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+$(GLON_LIB_DIR)/buf-hex.glon: modules/buf-hex.glon
 	@mkdir -p $(GLON_LIB_DIR)
 	cp $< $@
 
@@ -1453,7 +1456,8 @@ bin-test:
 	python3 tests/bin-g1/run.py ./glon
 .PHONY: bin-test
 
-# GLON-BUFFER-01: bounded byte buffer (modules/buf.glon) and hex codecs.
+# GLON-BUFFER-01/02: bounded byte buffer (modules/buf.glon) and hex codecs
+# (modules/buf-hex.glon).
 buf-test:
 	$(MAKE) --no-print-directory glon MODULES=loop MEM_PROFILE=general
 	python3 tests/buf-g1/run.py ./glon

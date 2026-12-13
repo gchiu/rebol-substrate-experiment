@@ -1,5 +1,11 @@
 # GLON-BUFFER-01 — bounded byte-buffer builder and whole-string hex codecs
 
+> Superseded in part by `GLON-BUFFER-02.md`: buffers are now opaque owned
+> handles, the error contract is `'buf <class> <operation>`, the protocol
+> words (u16be/u16le/u32be, skip, pad, patch-u32be, at, reset) were added and
+> the codecs moved to `modules/buf-hex.glon`.  This record is kept as the 01
+> history.
+
 Status: implemented as the optional library `modules/buf.glon` on branch
 `io-hardening/01`; tested by `make buf-test` (84 checks + heap-exhaustion
 record).  Pure Glon over masm: **no C change, no host id, no frozen S1

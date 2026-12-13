@@ -1,53 +1,82 @@
-;; tests/buf-g1/part2.glon -- GLON-BUFFER-01 acceptance vectors (part 2 of 3).
-;; Run after strings-ext, loop, bin and buf; parts share bt/ state.
+;; tests/buf-g1/part2.glon -- GLON-BUFFER-02: protocol words and patch.
 [
-;; ---- patch (length prefix written after the body)
+;; ---- integers: big-endian and little-endian, edges
+bt-n: buf/make 64
+buf/u16be bt-n 0
+buf/u16be bt-n 65535
+buf/u16be bt-n 258
+buf/u16le bt-n 258
+buf/u16le bt-n 65535
+buf/u32be bt-n 0
+buf/u32be bt-n 4294967295
+buf/u32be bt-n 16909060
+bt/check "int-hex" str-eq bin/hex buf/freeze bt-n "0000ffff01020201ffff00000000ffffffff01020304"
+bt/check "u32be-same-as-bin" str-eq buf/freeze buf/u32be buf/make 4 305419896 bin/u32be 305419896
+bt-v: buf/make 8
+bt/err "u16be-over" 'range 'u16be [ buf/u16be bt-v 65536 ]
+bt/err "u16be-negative" 'range 'u16be [ buf/u16be bt-v -1 ]
+bt/err "u16le-over" 'range 'u16le [ buf/u16le bt-v 65536 ]
+bt/err "u16le-type" 'type 'u16le [ buf/u16le bt-v "a" ]
+bt/err "u32be-over" 'range 'u32be [ buf/u32be bt-v 4294967296 ]
+bt/err "u32be-negative" 'range 'u32be [ buf/u32be bt-v -1 ]
+bt/err "u32be-type" 'type 'u32be [ buf/u32be bt-v none ]
+bt/check "int-errors-wrote-nothing" = 0 buf/length bt-v
+
+;; ---- skip and pad: reserved bytes are zeros; the old content of reused
+;; storage is never visible
+bt-z: buf/make 16
+buf/append bt-z "XXXXXXXXXXXXXXXX"
+buf/reset bt-z
+bt/check "reset-length" = 0 buf/length bt-z
+bt/check "reset-capacity" = 16 buf/capacity bt-z
+buf/byte bt-z 1
+buf/skip bt-z 3
+buf/pad bt-z 4
+buf/byte bt-z 2
+buf/pad bt-z 4
+buf/skip bt-z 0
+buf/pad bt-z 1
+bt/check "skip-pad-zeros" str-eq bin/hex buf/freeze bt-z "0100000002000000"
+bt-x: buf/make 8
+bt/check "pad-empty" = 0 buf/length buf/pad bt-x 4
+buf/byte bt-x 9
+bt/check "pad-256" = 256 buf/length buf/pad buf/byte buf/make 300 1 256
+bt/check "pad-aligned-noop" = 256 buf/length buf/pad buf/skip buf/make 300 256 4
+bt/err "pad-zero" 'range 'pad [ buf/pad bt-x 0 ]
+bt/err "pad-257" 'range 'pad [ buf/pad bt-x 257 ]
+bt/err "pad-type" 'type 'pad [ buf/pad bt-x "4" ]
+bt/err "pad-limit" 'limit 'pad [ buf/pad bt-x 16 ]
+bt/err "skip-negative" 'range 'skip [ buf/skip bt-x -1 ]
+bt/err "skip-over-max" 'range 'skip [ buf/skip bt-x 65537 ]
+bt/err "skip-type" 'type 'skip [ buf/skip bt-x none ]
+bt/err "skip-limit" 'limit 'skip [ buf/skip bt-x 8 ]
+bt/check "pad-skip-errors-wrote-nothing" = 1 buf/length bt-x
+
+;; ---- patch: a length word written after the body
 bt-p: buf/make 64
-buf/append bt-p bin/u32be 0
+buf/skip bt-p 4
 buf/append bt-p "payload"
-buf/patch bt-p 0 bin/u32be - buf/length bt-p 4
-bt/check "patch-prefix" str-eq bin/hex buf/freeze bt-p "000000077061796c6f6164"
+buf/patch-u32be bt-p 0 - buf/length bt-p 4
+bt/check "patch-u32be-prefix" str-eq bin/hex buf/freeze bt-p "000000077061796c6f6164"
 bt-q: buf/make 8
 buf/append bt-q "abcd"
 buf/patch bt-q 2 "XY"
 bt/check "patch-end" str-eq buf/freeze bt-q "abXY"
 bt-r: buf/make 8
 buf/append bt-r "abcd"
-bt/err "patch-past-end" 'range [ buf/patch bt-r 3 "XY" ]
-bt/err "patch-offset-past-length" 'range [ buf/patch bt-r 5 "" ]
-bt/err "patch-negative" 'range [ buf/patch bt-r -1 "a" ]
-bt/err "patch-huge-offset" 'range [ buf/patch bt-r 576460752303423487 "a" ]
-bt/err "patch-at-end" 'range [ buf/patch bt-r 4 "a" ]
+bt/err "patch-past-end" 'range 'patch [ buf/patch bt-r 3 "XY" ]
+bt/err "patch-offset-past-length" 'range 'patch [ buf/patch bt-r 5 "" ]
+bt/err "patch-negative" 'range 'patch [ buf/patch bt-r -1 "a" ]
+bt/err "patch-huge-offset" 'range 'patch [ buf/patch bt-r 576460752303423487 "a" ]
+bt/err "patch-at-end" 'range 'patch [ buf/patch bt-r 4 "a" ]
+bt/err "patch-offset-type" 'type 'patch [ buf/patch bt-r "0" "a" ]
+bt/err "patch-value-type" 'type 'patch [ buf/patch bt-r 0 65 ]
+bt/err "patch-u32be-past-end" 'range 'patch-u32be [ buf/patch-u32be bt-r 1 0 ]
+bt/err "patch-u32be-negative" 'range 'patch-u32be [ buf/patch-u32be bt-r -1 0 ]
+bt/err "patch-u32be-value" 'range 'patch-u32be [ buf/patch-u32be bt-r 0 4294967296 ]
 bt/check "patch-empty-at-end" = bt-r buf/patch bt-r 4 ""
+bt/err "at-past-end" 'range 'at [ buf/at bt-r 4 ]
+bt/err "at-negative" 'range 'at [ buf/at bt-r -1 ]
+bt/err "at-type" 'type 'at [ buf/at bt-r "0" ]
 bt/check "patch-errors-wrote-nothing" str-eq buf/freeze bt-r "abcd"
-
-;; ---- argument validation
-bt/err "make-zero" 'range [ buf/make 0 ]
-bt/err "make-negative" 'range [ buf/make -5 ]
-bt/err "make-over-max" 'limit [ buf/make 65537 ]
-bt/err "make-huge" 'limit [ buf/make 576460752303423487 ]
-bt/err "make-string" 'type [ buf/make "16" ]
-bt/err "make-none" 'type [ buf/make none ]
-bt-v: buf/make 8
-bt/err "append-int" 'type [ buf/append bt-v 65 ]
-bt/err "append-none" 'type [ buf/append bt-v none ]
-bt/err "byte-256" 'range [ buf/byte bt-v 256 ]
-bt/err "byte-negative" 'range [ buf/byte bt-v -1 ]
-bt/err "byte-string" 'type [ buf/byte bt-v "a" ]
-bt/err "patch-offset-type" 'type [ buf/patch bt-v "0" "a" ]
-bt/err "not-a-buffer-string" 'type [ buf/append "abc" "d" ]
-bt/err "not-a-buffer-block" 'type [ buf/append [ 1 2 3 ] "d" ]
-bt/err "not-a-buffer-tag" 'type [ buf/append reduce [ 'bin "x" 8 ] "d" ]
-bt/err "not-a-buffer-none" 'type [ buf/length none ]
-bt/check "validation-wrote-nothing" = 0 buf/length bt-v
-
-;; ---- maximum capacity: exactly buf/max-bytes, then one more byte is refused
-bt-m: buf/make 65536
-buf/append bt-m bin/zeros 65535
-buf/byte bt-m 7
-bt/err "max-one-over" 'limit [ buf/byte bt-m 1 ]
-bt-ms: buf/freeze bt-m
-bt/check "max-length" = 65536 s/length bt-ms
-bt/check "max-last-byte" = 7 s/at bt-ms 65535
-
 ]

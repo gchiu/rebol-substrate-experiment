@@ -1,0 +1,65 @@
+;; tests/buf-g1/part6.glon -- GLON-BUFFER-02 altered metadata.  bin/block-set!
+;; writes raw cells of any value: privileged, outside the library guarantee.
+;; Whatever it alters, buf never writes an ordinary string or past the
+;; storage allocation, and a malformed buffer is refused ('type 'buffer).
+[
+;; the object's storage field replaced by an ordinary string: refused
+bt-o: buf/make 8
+bt-hi: s/+ "HE" "LLO"
+bin/block-set! bt-o 0 bt-hi
+bt/err "swapped-storage-string" 'frozen 'buffer [ buf/append bt-o "x" ]
+bt/err "swapped-storage-patch" 'frozen 'buffer [ buf/patch bt-o 0 "J" ]
+bt/check "swapped-string-unchanged" str-eq bt-hi "HELLO"
+bin/block-set! bt-o 0 [ 1 2 ]
+bt/err "swapped-storage-block" 'type 'buffer [ buf/append bt-o "x" ]
+;; the field count or magic altered: refused
+bt-o2: buf/make 8
+bin/block-set! bt-o2 -1 2
+bt/err "altered-count" 'type 'buffer [ buf/byte bt-o2 1 ]
+bt-o3: buf/make 8
+bin/block-set! bt-o3 -2 0
+bt/err "altered-magic" 'type 'buffer [ buf/byte bt-o3 1 ]
+
+;; the recorded capacity raised past the real allocation (capacity 16 -> a
+;; 32-cell payload, 30 bytes of room, capacity cell at index 29): the buffer
+;; is corrupt and every operation refuses it; nothing is written
+bt-t: buf/make 16
+buf/append bt-t "ab"
+bt-tst: buf/raw-open bt-t 0 0
+bin/block-set! bt-tst 29 100000
+bt/err "raised-cap-append" 'type 'buffer [ buf/append bt-t "y" ]
+bt/err "raised-cap-skip" 'type 'buffer [ buf/skip bt-t 40 ]
+bt/err "raised-cap-capacity" 'type 'buffer [ buf/capacity bt-t ]
+bt/err "raised-cap-freeze" 'type 'buffer [ buf/freeze bt-t ]
+bt/check "raised-cap-raw-write" = -1 buf/raw-write bt-tst -1 "y" none
+bt/check "raised-cap-wrote-nothing" = 2 s/length bt-tst
+;; lowered below the length: also refused
+bin/block-set! bt-tst 29 0
+bt/err "cap-below-length" 'type 'buffer [ buf/length bt-t ]
+;; restored (tagged 1 reads as 16): the buffer works again
+bin/block-set! bt-tst 29 1
+bt/check "cap-restored" = 3 buf/length buf/append bt-t "c"
+;; lowered (capacity 64 -> an 80-cell payload, capacity cell at index 77;
+;; bin/block-set! stores the tagged cell, so integer 1 reads as 16): the lower
+;; value applies
+bt-u: buf/make 64
+bin/block-set! buf/raw-open bt-u 0 0 77 1
+bt/check "lowered-cap" = 16 buf/capacity bt-u
+buf/skip bt-u 16
+bt/err "lowered-cap-limit" 'limit 'byte [ buf/byte bt-u 1 ]
+;; the length cell past the real room (tagged 2 reads as 32 > 30), or
+;; negative: refused, nothing written
+bt-w: buf/make 16
+;; take the storage while the buffer is valid: afterwards buf/raw-open refuses it
+bt-wst: buf/raw-open bt-w 0 0
+bin/block-set! bt-wst -2 2
+bt/err "length-past-room" 'type 'buffer [ buf/byte bt-w 1 ]
+bt/err "length-past-room-at" 'type 'buffer [ buf/at bt-w 30 ]
+bin/block-set! bt-wst -2 -1
+bt/err "length-negative" 'type 'buffer [ buf/append bt-w "x" ]
+bin/block-set! bt-wst -2 0
+bt/check "length-restored" = 1 buf/length buf/byte bt-w 1
+
+either = bt/fails 0 [ s/print "BUF-TESTS PASS" ] [ s/print "BUF-TESTS FAIL" ]
+s/print s/from-int bt/count
+]

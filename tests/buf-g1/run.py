@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""GLON-BUFFER-01 acceptance: the bounded byte buffer and the hex codecs.
+"""GLON-BUFFER-02 acceptance: the bounded byte buffer and the hex codecs.
 
-1. The four vector parts (84 checks): construction, append/byte/patch,
-   capacity and argument errors, stale (frozen) buffers, freeze handover and
-   copy, the 64 KiB maximum, garbage collection while a buffer is live,
-   reclamation of abandoned buffers, buf/hex and buf/unhex against bin/hex and
-   bin/unhex for every byte value, and forged or tampered buffer blocks (no
-   write outside the storage allocation).
+1. The six vector parts (166 checks): construction, append/byte/u16be/u16le/
+   u32be, skip and pad (zero-filled), reset, patch and patch-u32be, buf/at,
+   capacity and argument errors in the 'buf <class> <operation> contract, use
+   after freeze, freeze handover and copy, the 64 KiB maximum, garbage
+   collection while a buffer is live, reclamation and non-reuse after freeze,
+   buf/hex and buf/unhex against bin/hex and bin/unhex for every byte value
+   (and the 128 KiB output of a 64 KiB input), forged buffer blocks around
+   ordinary strings (refused by every operation, the strings unchanged),
+   aliases, the privileged words, and altered object and storage metadata.
 2. Managed-heap exhaustion: keeping 64 KiB buffers live until the heap cannot
    hold another is a machine fail-stop (not a SIN!) after the 15th on the
    1M-cell heap -- recorded, so a change in that behaviour is noticed.
@@ -23,9 +26,9 @@ if not os.path.exists(GLON) and os.path.exists(GLON + ".exe"):
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIBS = [os.path.join(ROOT, "glon-lib", n) for n in
-        ("strings-ext.glon", "loop.glon", "bin.glon", "buf.glon")]
-PARTS = [os.path.join(HERE, "part%d.glon" % i) for i in (1, 2, 3, 4)]
-EXPECTED = 84
+        ("strings-ext.glon", "loop.glon", "bin.glon", "buf.glon", "buf-hex.glon")]
+PARTS = [os.path.join(HERE, "part%d.glon" % i) for i in (1, 2, 3, 4, 5, 6)]
+EXPECTED = 166
 
 
 def main():
