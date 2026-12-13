@@ -90,9 +90,12 @@ def main():
             st, body = request("/fail")
             if st != 500:
                 print("FAIL /fail", i, st, body); return 1
+        st, body = request("/fail-read")
+        if st != 500:
+            print("FAIL read callback failure", st, body); return 1
         st, body = request("/ok")
         if (st, body) != (200, b"OK"):
-            print("FAIL slots exhausted after 64 callback failures", st, body); return 1
+            print("FAIL slots exhausted after callback failures", st, body); return 1
         st, body = request("/hold-read")
         if (st, body) != (200, b"held"):
             print("FAIL unrelated held connection lost", st, body); return 1
