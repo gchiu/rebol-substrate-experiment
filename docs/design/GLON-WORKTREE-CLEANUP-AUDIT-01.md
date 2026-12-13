@@ -93,11 +93,52 @@ Kept: `acct-r`, `tcp-03`, `g3a-fix`, `rc1`; `glon-avp-g6f2`, `glon-avp-g6j2`,
 `glon-gcs13-lighting-probes`, `glon-game-kit-gk0`, `glon-language-spec`;
 host-1/1b/1c, issue5-asset-parts, review-a. All branches and tags.
 
-Obstructions: T5 worktrees have modified tracked files, so `git worktree remove`
-refuses them without `--force`, which is not authorised. T1 is not a Git
-worktree. Both need an owner decision.
+Obstructions found during execution: T5 worktrees have modified tracked
+files, so `git worktree remove` refused them; T1 is not a Git worktree. The
+owner approved narrow exceptions for exactly these (force removal of the 11
+named T5 worktrees after checksum verification; deletion of
+`.tools/glon-eng` only).
 
-## Full audit table
+## Results (executed 2026-12-14)
+
+Status: **complete.** 63 worktrees removed, all with `git worktree remove`.
+D: free space rose from 12,795 MB to **35,247 MB** (+22,452 MB).
+
+| Order | Tier | Removed | Blocked | Free after (MB) | Recovered (MB) |
+|---|---|---|---|---|---|
+| 1 | T2 superseded AVP and gui-paint | 25 | 0 | 21,519 | 8,724 |
+| 2 | T6 completed diagnostics worktrees | 11 | 0 | 22,059 | 539 |
+| 3 | T5 verification worktrees (attempt without `--force`) | 0 | 11 | 22,059 | 0 |
+| 4 | T5 after owner-approved force exception | 11 | 0 | 23,619 | 1,559 |
+| 5 | T1 cookbook `.tools/glon-eng` (owner-approved deletion) | 1 folder | 0 | 23,644 | 25 |
+| 6 | T3 game track contained in gk0 | 13 | 0 | 33,327 | 9,682 |
+| 7 | T4 remaining game tips | 3 | 0 | 35,247 | 1,920 |
+
+T1 freed 25 MB rather than its apparent 685 MB: it was cloned from the local
+repository path, so its object files were hard links into the main repository.
+It is rebuilt by `scripts/build-interpreter.sh` at the published pin 935e9f75.
+
+### Verified preservation
+
+- **Archive publication.** The owner pushed the six tips to `archive/*`.
+  `git ls-remote origin 'refs/heads/archive/*'` returned exactly the six local
+  hashes listed above (6/6 match), and all 115 game-track commits are
+  reachable from them. This was checked before T3 and T4.
+- **Records folder.** `MANIFEST.sha256` (899 files) passed `sha256sum -c` when
+  created and again immediately before the T5 force removal.
+- **T5 byte comparison.** Before force removal, each of the 11 worktrees was
+  compared with its preserved copy: HEAD, the regenerated source patch
+  (byte-identical to the saved `uncommitted-source.patch`), every untracked
+  file and every ignored evidence file. 11/11 matched.
+- **T1.** Confirmed git-ignored (`.gitignore:1:.tools/`); all 170 of its refs
+  exist in the main repository; no stash.
+- **After removal.** All 168 local branches and the `glon-vs-alien-v0.1` tag
+  remain. Kept worktrees and the records folder are present.
+
+Not done (not authorised): `git worktree prune` of the 28 stale entries,
+`git gc`, review of the loose `diagnostics` export folders, WSL compaction.
+
+## Full audit table (before cleanup)
 
 Sizes in MB. unpub = commits not reachable from any GitHub branch tip. mod/untr = modified/untracked files. ign = git-ignored (build, dist, evidence).
 

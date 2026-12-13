@@ -52,6 +52,35 @@ This principle applies to future development. It does not reopen accepted
 releases or require retrofitting delivered components; precedent notes for
 existing work are added when that work is next changed.
 
+## Worktrees and disk use
+
+Development happens in Git worktrees of `rebol-substrate-experiment` on a disk
+that is short of space. In every task:
+
+1. **Reuse existing worktrees where practical.** Check `git worktree list`
+   before creating one; prefer switching an idle worktree of the same line of
+   work to a new branch over adding another checkout.
+2. **Retire redundant worktrees after milestone acceptance and verified
+   publication.** A worktree is redundant once its milestone is accepted, its
+   commits are on GitHub (confirm the tip with `git ls-remote`) and a newer
+   worktree or the accepted baseline supersedes it. Remove it with
+   `git worktree remove` (never `--force`); the branch and its commits stay.
+3. **Preserve unique material before removal:** uncommitted or untracked
+   source changes (as patches or copies), assets, and engineering evidence
+   such as screenshots, captures and logs, including git-ignored evidence.
+   Record what was kept, where, and a checksum manifest.
+4. **Report disk consumption** (size and free space on the drive) whenever you
+   create a substantial new development environment: a worktree, clone, build
+   tree, toolchain download or large test artefact set.
+
+The deletion restrictions still apply: do not delete files or folders, use
+`rm`, force-remove a worktree, delete branches or tags, prune or `gc` Git
+objects, rewrite history or compact the WSL disk without the owner's explicit
+approval for that specific action. Proposing a retirement is expected;
+carrying it out needs that approval. Precedent and procedure:
+`docs/design/GLON-WORKTREE-CLEANUP-AUDIT-01.md` and
+`viking://resources/glon/engineering-memory/worktree-policy.md`.
+
 ---
 
 # Glon Developer Preview 1 — guide for AI coding agents
