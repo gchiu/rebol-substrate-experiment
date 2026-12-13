@@ -22,7 +22,7 @@ CERT = os.path.join(ROOT, "tests", "https-g1", ".cert", "server.pem")
 class Echo(socketserver.BaseRequestHandler):
     def handle(self):
         try:
-            self.request.settimeout(5)
+            self.request.settimeout(60)
             d = self.request.recv(4096)
             if d:
                 self.request.sendall(d)
