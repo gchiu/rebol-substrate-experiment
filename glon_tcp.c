@@ -727,6 +727,7 @@ int glon_tcp_execute(glon_tcp_service *svc, const glon_tcp_request *q,
 
     tcp_conn *c = NULL;
     if (conn_index_for(svc, q->handle, &c, out) != 0) return 1;
+    pack_handle(out->handle, conn_slot(svc, c), c->generation);
 
     switch (q->op) {
     case GLON_TCP_OP_READ:
