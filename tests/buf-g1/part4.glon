@@ -1,0 +1,40 @@
+;; tests/buf-g1/part4.glon -- GLON-BUFFER-01 forged and tampered buffers.
+;; A buffer is an ordinary block, so code can forge one or alter its capacity
+;; cell.  Whatever it does, no write may land outside the storage allocation.
+[
+;; forged: a string literal (the parser allocates it on the managed heap: a
+;; 16-cell block, 15 bytes of room) with a huge recorded capacity.  Writes
+;; stay inside that allocation; past it they are refused.
+bt-lit: "x"
+bt-fake: reduce [ 'buf bt-lit 100000 ]
+bt/err "forged-literal-overrun" 'type [ buf/append bt-fake bin/zeros 40 ]
+bt/check "forged-literal-not-grown" = 1 s/length bt-lit
+buf/append bt-fake bin/zeros 14
+bt/check "forged-literal-bounded" = 15 s/length bt-lit
+bt/err "forged-literal-one-past" 'type [ buf/byte bt-fake 65 ]
+bt/check "forged-literal-stays-15" = 15 s/length bt-lit
+;; forged: small managed string, huge recorded capacity
+bt-small: s/+ "a" "b"
+bt-fake2: reduce [ 'buf bt-small 100000 ]
+bt/err "forged-managed-overrun" 'type [ buf/append bt-fake2 bin/zeros 40 ]
+bt/check "forged-managed-length" = 2 s/length bt-small
+;; forged: capacity that is not an integer
+bt/err "forged-cap-type" 'type [ buf/byte reduce [ 'buf s/+ "a" "b" "8" ] 1 ]
+;; a genuine buffer whose capacity cell is raised: writes stop at the real
+;; allocation (capacity 16 -> 32 payload cells -> 31 bytes)
+bt-t: buf/make 16
+bin/block-set! bt-t 2 100000
+buf/append bt-t bin/zeros 31
+bt/check "tampered-fills-allocation" = 31 buf/length bt-t
+bt/err "tampered-overrun-append" 'type [ buf/append bt-t "y" ]
+bt/err "tampered-overrun-byte" 'type [ buf/byte bt-t 1 ]
+bt/check "tampered-length-unchanged" = 31 buf/length bt-t
+;; a genuine buffer whose capacity cell is lowered: the lower value applies
+bt-u: buf/make 64
+bin/block-set! bt-u 2 2
+buf/append bt-u "ab"
+bt/err "lowered-cap" 'limit [ buf/byte bt-u 1 ]
+
+either = bt/fails 0 [ s/print "BUF-TESTS PASS" ] [ s/print "BUF-TESTS FAIL" ]
+s/print s/from-int bt/count
+]

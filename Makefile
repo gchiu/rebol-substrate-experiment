@@ -435,7 +435,7 @@ $(KAKA_TARGETS): $(KAKA_PROFILE_HEADER)
 
 GLON_SRCS = glon.c r0_s1_session.c r0_s1_show.c r0_s1_runtime.c $(GLON_S1_SRC)
 GLON_LIB_DIR = glon-lib
-GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB_DIR)/strings.glon $(GLON_LIB_DIR)/strings-ext.glon $(GLON_LIB_DIR)/bin.glon
+GLON_LIBS = $(GLON_LIB_DIR)/prelude.glon $(GLON_LIB_DIR)/binding.glon $(GLON_LIB_DIR)/strings.glon $(GLON_LIB_DIR)/strings-ext.glon
 
 # Optional modules are compile-time selected. MODULES is empty for the
 # unchanged minimal CLI.  The list is comma-separated:
@@ -605,6 +605,9 @@ endif
 ifneq ($(filter loop,$(GLON_MODULE_LIST)),)
   GLON_MODULE_CFLAGS += -DGLON_MODULE_LOOP
   GLON_MODULE_LIBS += $(GLON_LIB_DIR)/loop.glon
+  # GLON-BIN-01 / GLON-BUFFER-01: bin and buf need loop; staged only with it,
+  # so the default build's outputs stay unchanged
+  GLON_MODULE_LIBS += $(GLON_LIB_DIR)/bin.glon $(GLON_LIB_DIR)/buf.glon
 endif
 
 GLON_TARGET_LIBS = $(GLON_LIBS) $(GLON_MODULE_LIBS)
@@ -739,6 +742,9 @@ $(GLON_LIB_DIR)/strings-ext.glon: demo/shop/strings-ext.glon
 
 # GLON-BIN-01: pure Glon binary codec; loaded explicitly after loop.
 $(GLON_LIB_DIR)/bin.glon: modules/bin.glon
+	@mkdir -p $(GLON_LIB_DIR)
+	cp $< $@
+$(GLON_LIB_DIR)/buf.glon: modules/buf.glon
 	@mkdir -p $(GLON_LIB_DIR)
 	cp $< $@
 
@@ -1446,6 +1452,17 @@ bin-test:
 	$(MAKE) --no-print-directory glon MODULES=loop MEM_PROFILE=general
 	python3 tests/bin-g1/run.py ./glon
 .PHONY: bin-test
+
+# GLON-BUFFER-01: bounded byte buffer (modules/buf.glon) and hex codecs.
+buf-test:
+	$(MAKE) --no-print-directory glon MODULES=loop MEM_PROFILE=general
+	python3 tests/buf-g1/run.py ./glon
+.PHONY: buf-test
+
+# GLON-BUFFER-01: buffer and codec timings beside bin/hex (not a gate).
+buf-bench:
+	$(MAKE) --no-print-directory glon MODULES=loop MEM_PROFILE=general
+	sh tests/buf-g1/bench.sh ./glon
 
 # GLON-TCP-03A B6: hex/unhex scaling at 1..64 KiB.
 bin-bench:

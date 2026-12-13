@@ -1,0 +1,302 @@
+;; modules/buf.glon -- GLON-BUFFER-01: optional bounded byte-buffer builder.
+;;
+;; REBOL builds binary data in a mutable series (make binary! N, append,
+;; change).  Glon strings stay immutable; a buffer is the one mutable place a
+;; byte string is assembled, and buf/freeze ends it, returning an ordinary
+;; immutable STRING!.  Pure Glon over masm; no C, no host id, no frozen S1
+;; change.  Load it only when needed (glon ... modules/buf.glon app.glon):
+;; programs that do not load it pay nothing.
+;;
+;;   b: buf/make 4096         capacity in bytes, 1 .. buf/max-bytes
+;;   buf/append b "bytes"     append a STRING!'s bytes; returns b
+;;   buf/byte b 255           append one byte 0..255; returns b
+;;   buf/patch b 0 "abcd"     overwrite bytes already written (length prefix)
+;;   buf/length b             bytes written so far
+;;   buf/capacity b
+;;   s: buf/freeze b          the bytes as an immutable STRING!; b is then dead
+;;
+;; Storage is one managed-heap allocation of `capacity` byte cells, made by
+;; buf/make; appends write in place, so building N bytes costs O(N) with no
+;; intermediate strings.  buf/freeze hands over the storage itself when at
+;; least half of it is used (no copy) and otherwise copies the used bytes into
+;; an exact-size string, so a frozen result never holds more than twice its
+;; length.  Either way the buffer gives up its storage first: any later use of
+;; b raises SIN! 'buf 'frozen, so the returned string can never change.
+;;
+;; Errors (all recoverable SIN! 'buf ...): 'type (not a buffer / wrong argument
+;; type), 'range (bad byte, offset or capacity), 'limit (an append past
+;; capacity: nothing is written), 'frozen (stale buffer).  Allocation itself is
+;; the managed heap's: a capacity the heap cannot hold is a machine resource
+;; failure, as for any large string, so applications size buffers within
+;; their memory profile (one cell per byte).
+;;
+;; The value b is a three-cell block [ 'buf storage capacity ].  Glon has no
+;; private values, so code can reach the storage with block-at, or forge or
+;; alter such a block.  That is unsupported and can change a string the code
+;; already holds, but it can never write outside an allocation: every write
+;; that grows a buffer is checked against the storage's real managed-heap
+;; allocation (buf/raw-try-put).
+;;
+;; Hex codecs: buf/hex and buf/unhex convert a whole string in one allocation
+;; (REBOL enbase/debase base 16), byte-identical to bin/hex and bin/unhex.
+;;
+;; Requires strings-ext (s/slice).  It needs an estimated 1,000 masm code cells, so the
+;; library fits beside strings-ext, loop and bin on the general and
+;; server-https profiles, not on server, desktop, large or constrained
+;; (docs/design/GLON-BUFFER-01.md, section 4).
+[
+buf/max-bytes: 65536
+
+buf/fail: func [id arg] [ raise create-sin 'buf id arg ]
+
+buf/block?: masm 1 [ LIT 16 MOD LIT T_BLOCK EQ LIT 16 MUL ARITY 1 EXIT ]
+
+;; ( block index value -- ): store value in cell `index` of a block
+buf/raw-set!: masm 3 [
+    LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A !
+    LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD !
+    ARITY 0 EXIT
+]
+
+;; ( capacity -- string! ): one allocation of `capacity` byte cells, length 0
+buf/raw-alloc: masm 1 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 16 ADD LIT 16 DIV LIT 16 MUL LIT GC_KIND_STRING CALL alloc LIT SCRATCH_C !
+    LIT 0 LIT SCRATCH_C @ !
+    LIT SCRATCH_C @ LIT T_STRING ADD
+    ARITY 1 EXIT
+]
+
+;; ( storage offset string! -- ): overwrite bytes [offset, offset+len) in place
+buf/raw-patch: masm 3 [
+    LIT T_STRING SUB LIT SCRATCH_B !
+    LIT 16 DIV LIT SCRATCH_C !
+    LIT T_STRING SUB LIT SCRATCH_C @ ADD LIT SCRATCH_C !
+    LIT SCRATCH_B @ @ LIT SCRATCH_F !
+  buf-patch-loop:
+    LIT SCRATCH_F @ ZBRANCH buf-patch-done
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    LIT SCRATCH_B @ @ LIT SCRATCH_C @ !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH buf-patch-loop
+  buf-patch-done:
+    ARITY 0 EXIT
+]
+
+;; The only writer that grows a buffer.  ( buffer arg 'buf -- 1 | 0 ), where
+;; arg is a byte (INTEGER!) or bytes (STRING!): in
+;; order, the value must be a three-cell block whose first cell is the word
+;; buf, with STRING! storage and an integer capacity; the storage must be an
+;; allocated string-kind block of the managed heap ([GC_HEAP_BASE, REG_HP),
+;; header 16 cells before it), and the usable capacity is the smaller of the
+;; recorded one and the allocation's real payload, so a forged or altered
+;; buffer block can never write outside its storage; then the argument's type
+;; and range and the room left.  On success the bytes are written and 1 is
+;; returned; otherwise nothing is written and 0 sends the caller to the
+;; checked path, which names the error ('type 'buffer when only the storage
+;; check failed).  No allocation.  GC_HEAP_BASE is 32,768 in every profile.
+buf/raw-try-put: masm 3 [
+    LIT SCRATCH_F ! LIT SCRATCH_B ! LIT SCRATCH_A !
+    LIT SCRATCH_A @ LIT 16 MOD LIT T_BLOCK EQ ZBRANCH buf-tp-no
+    LIT SCRATCH_A @ LIT T_BLOCK SUB LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT 3 EQ ZBRANCH buf-tp-no
+    LIT SCRATCH_A @ LIT 2 ADD @ LIT SCRATCH_F @ EQ ZBRANCH buf-tp-no
+    LIT SCRATCH_A @ LIT 4 ADD @ LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 16 MOD LIT 0 EQ ZBRANCH buf-tp-no
+    LIT SCRATCH_F @ LIT 16 DIV LIT SCRATCH_F !
+    LIT SCRATCH_A @ LIT 3 ADD @ LIT SCRATCH_C !
+    LIT SCRATCH_C @ LIT 16 MOD LIT T_STRING EQ ZBRANCH buf-tp-no
+    LIT SCRATCH_C @ LIT T_STRING SUB LIT SCRATCH_C !
+    LIT SCRATCH_C @ LIT 32784 GE ZBRANCH buf-tp-no
+    LIT SCRATCH_C @ LIT REG_HP @ LT ZBRANCH buf-tp-no
+    LIT SCRATCH_C @ LIT 15 SUB @ LIT 4 DIV LIT GC_KIND_STRING EQ ZBRANCH buf-tp-no
+    LIT SCRATCH_C @ LIT 15 SUB @ LIT 2 MOD LIT 1 EQ ZBRANCH buf-tp-no
+    LIT SCRATCH_C @ LIT 16 SUB @ LIT 17 SUB
+    DUP LIT SCRATCH_F @ LT ZBRANCH buf-tp-capok
+    LIT SCRATCH_F ! BRANCH buf-tp-capdone
+  buf-tp-capok:
+    DROP
+  buf-tp-capdone:
+    LIT SCRATCH_B @ LIT 16 MOD LIT T_STRING EQ ZBRANCH buf-tp-byte
+    LIT SCRATCH_B @ LIT T_STRING SUB LIT SCRATCH_B !
+    LIT SCRATCH_C @ @ LIT SCRATCH_B @ @ ADD LIT SCRATCH_F @ LE ZBRANCH buf-tp-no
+    LIT SCRATCH_C @ @ LIT SCRATCH_C @ ADD LIT SCRATCH_A !
+    LIT SCRATCH_C @ @ LIT SCRATCH_B @ @ ADD LIT SCRATCH_C @ !
+    LIT SCRATCH_B @ @ LIT SCRATCH_F !
+  buf-tp-loop:
+    LIT SCRATCH_F @ ZBRANCH buf-tp-yes
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_B @ @ LIT SCRATCH_A @ !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH buf-tp-loop
+  buf-tp-byte:
+    LIT SCRATCH_B @ LIT 16 MOD LIT 0 EQ ZBRANCH buf-tp-no
+    LIT SCRATCH_B @ LIT 16 DIV LIT SCRATCH_B !
+    LIT SCRATCH_B @ LIT 0 GE ZBRANCH buf-tp-no
+    LIT SCRATCH_B @ LIT 255 LE ZBRANCH buf-tp-no
+    LIT SCRATCH_C @ @ LIT SCRATCH_F @ LT ZBRANCH buf-tp-no
+    LIT SCRATCH_C @ @ LIT 1 ADD LIT SCRATCH_C @ !
+    LIT SCRATCH_B @ LIT SCRATCH_C @ LIT SCRATCH_C @ @ ADD !
+  buf-tp-yes:
+    LIT 16 ARITY 1 EXIT
+  buf-tp-no:
+    LIT 0 ARITY 1 EXIT
+]
+
+buf/int?: func [n] [ s/raw-int? n ]
+
+buf/make: func [cap] [
+    either buf/int? cap [ none ] [ buf/fail 'type 'capacity ]
+    either < cap 1 [ buf/fail 'range 'capacity ] [ none ]
+    either > cap buf/max-bytes [ buf/fail 'limit 'capacity ] [ none ]
+    reduce [ 'buf buf/raw-alloc cap cap ]
+]
+
+;; the live storage of a buffer, or a SIN!
+buf/storage: func [b] [
+    either buf/block? b [ none ] [ buf/fail 'type 'buffer ]
+    either = 3 block-len b [ none ] [ buf/fail 'type 'buffer ]
+    either = 'buf block-at b 0 [ none ] [ buf/fail 'type 'buffer ]
+    buf-st: block-at b 1
+    either s/raw-string? buf-st [ buf-st ] [ buf/fail 'frozen 'buffer ]
+]
+
+buf/length: func [b] [ s/length buf/storage b ]
+buf/capacity: func [b] [ buf/storage b  block-at b 2 ]
+
+buf/append: func [b v] [
+    either s/raw-string? v [
+        either = 1 buf/raw-try-put b v 'buf [ b ] [ buf/append-checked b v ]
+    ] [ buf/append-checked b v ]
+]
+buf/append-checked: func [b v] [
+    buf-st: buf/storage b
+    either s/raw-string? v [ none ] [ buf/fail 'type 'bytes ]
+    either > s/length v - block-at b 2 s/length buf-st [ buf/fail 'limit 'append ] [ none ]
+    buf/fail 'type 'buffer
+]
+
+buf/byte: func [b n] [
+    either s/raw-int? n [
+        either = 1 buf/raw-try-put b n 'buf [ b ] [ buf/byte-checked b n ]
+    ] [ buf/byte-checked b n ]
+]
+buf/byte-checked: func [b n] [
+    buf-st: buf/storage b
+    either buf/int? n [ none ] [ buf/fail 'type 'byte ]
+    either < n 0 [ buf/fail 'range 'byte ] [ none ]
+    either > n 255 [ buf/fail 'range 'byte ] [ none ]
+    either >= s/length buf-st block-at b 2 [ buf/fail 'limit 'byte ] [ none ]
+    buf/fail 'type 'buffer
+]
+
+buf/patch: func [b off v] [
+    buf-st: buf/storage b
+    either buf/int? off [ none ] [ buf/fail 'type 'offset ]
+    either s/raw-string? v [ none ] [ buf/fail 'type 'bytes ]
+    either < off 0 [ buf/fail 'range 'offset ] [ none ]
+    ;; off <= length and len(v) <= length - off, so off + len(v) cannot wrap
+    either > off s/length buf-st [ buf/fail 'range 'offset ] [ none ]
+    either > s/length v - s/length buf-st off [ buf/fail 'range 'patch ] [ none ]
+    buf/raw-patch buf-st off v
+    b
+]
+
+buf/freeze: func [b] [
+    buf-st: buf/storage b
+    buf/raw-set! b 1 none
+    either >= * 2 s/length buf-st block-at b 2 [
+        buf-st
+    ] [
+        s/slice buf-st 0 s/length buf-st
+    ]
+]
+;; ---- whole-string hex codecs (REBOL enbase/debase base 16): one allocation
+;; each.  The output is allocated at its final size and filled in place
+;; (lower-case digits: 48 + d + 39 * (d / 10)); the input stays on the data
+;; stack across the allocation, as in s/raw-cat.  Output is byte-identical to
+;; bin/hex, and buf/unhex accepts what bin/unhex accepts.
+buf/raw-hex: masm 1 [
+    LIT SCRATCH_A !
+    LIT SCRATCH_A @
+    LIT SCRATCH_A @ LIT T_STRING SUB @ LIT 2 MUL LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 16 ADD LIT 16 DIV LIT 16 MUL LIT GC_KIND_STRING CALL alloc LIT SCRATCH_C !
+    LIT SCRATCH_A !
+    LIT SCRATCH_F @ LIT SCRATCH_C @ !
+    LIT SCRATCH_C @ LIT T_STRING ADD
+    LIT SCRATCH_A @ LIT T_STRING SUB LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_B !
+  buf-hex-loop:
+    LIT SCRATCH_B @ ZBRANCH buf-hex-done
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_F !
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    LIT SCRATCH_F @ LIT 16 DIV DUP LIT 10 DIV LIT 39 MUL ADD LIT 48 ADD LIT SCRATCH_C @ !
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    LIT SCRATCH_F @ LIT 16 MOD DUP LIT 10 DIV LIT 39 MUL ADD LIT 48 ADD LIT SCRATCH_C @ !
+    LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
+    BRANCH buf-hex-loop
+  buf-hex-done:
+    ARITY 1 EXIT
+]
+
+;; ( even-length string! -- string! | 0 ): 0 when a character is not a hex
+;; digit (the caller raises 'buf 'hex 'digit).  Upper and lower case accepted.
+buf/raw-unhex: masm 1 [
+    LIT SCRATCH_A !
+    LIT SCRATCH_A @
+    LIT SCRATCH_A @ LIT T_STRING SUB @ LIT 2 DIV LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 16 ADD LIT 16 DIV LIT 16 MUL LIT GC_KIND_STRING CALL alloc LIT SCRATCH_C !
+    LIT SCRATCH_A !
+    LIT SCRATCH_F @ LIT SCRATCH_C @ !
+    LIT SCRATCH_F @ LIT 2 MUL LIT SCRATCH_B !
+    LIT SCRATCH_C @ LIT T_STRING ADD
+    LIT SCRATCH_A @ LIT T_STRING SUB LIT SCRATCH_A !
+  buf-uh-loop:
+    LIT SCRATCH_B @ ZBRANCH buf-uh-done
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 97 GE ZBRANCH buf-uh-case
+    LIT SCRATCH_F @ LIT 32 SUB LIT SCRATCH_F !
+  buf-uh-case:
+    LIT SCRATCH_F @ LIT 48 GE LIT SCRATCH_F @ LIT 57 LE MUL ZBRANCH buf-uh-alpha
+    LIT SCRATCH_F @ LIT 48 SUB BRANCH buf-uh-got
+  buf-uh-alpha:
+    LIT SCRATCH_F @ LIT 65 GE LIT SCRATCH_F @ LIT 70 LE MUL ZBRANCH buf-uh-bad
+    LIT SCRATCH_F @ LIT 55 SUB
+  buf-uh-got:
+    LIT SCRATCH_B @ LIT 2 MOD ZBRANCH buf-uh-high
+    ADD
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    LIT SCRATCH_C @ !
+    BRANCH buf-uh-next
+  buf-uh-high:
+    LIT 16 MUL
+  buf-uh-next:
+    LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
+    BRANCH buf-uh-loop
+  buf-uh-bad:
+    LIT SCRATCH_B @ LIT 2 MOD ZBRANCH buf-uh-bad1
+    DROP
+  buf-uh-bad1:
+    DROP LIT 0
+  buf-uh-done:
+    ARITY 1 EXIT
+]
+
+buf/hex: func [v] [
+    either s/raw-string? v [ none ] [ buf/fail 'type 'hex ]
+    either > s/length v buf/max-bytes [ buf/fail 'limit 'hex ] [ none ]
+    buf/raw-hex v
+]
+
+buf/unhex: func [h] [
+    either s/raw-string? h [ none ] [ buf/fail 'type 'unhex ]
+    either = 0 - s/length h * 2 / s/length h 2 [ none ] [ buf/fail 'hex 'odd ]
+    either > / s/length h 2 buf/max-bytes [ buf/fail 'limit 'unhex ] [ none ]
+    buf-uh: buf/raw-unhex h
+    either s/raw-string? buf-uh [ buf-uh ] [ buf/fail 'hex 'digit ]
+]
+]

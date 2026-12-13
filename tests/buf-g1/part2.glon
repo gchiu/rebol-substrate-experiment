@@ -1,0 +1,53 @@
+;; tests/buf-g1/part2.glon -- GLON-BUFFER-01 acceptance vectors (part 2 of 3).
+;; Run after strings-ext, loop, bin and buf; parts share bt/ state.
+[
+;; ---- patch (length prefix written after the body)
+bt-p: buf/make 64
+buf/append bt-p bin/u32be 0
+buf/append bt-p "payload"
+buf/patch bt-p 0 bin/u32be - buf/length bt-p 4
+bt/check "patch-prefix" str-eq bin/hex buf/freeze bt-p "000000077061796c6f6164"
+bt-q: buf/make 8
+buf/append bt-q "abcd"
+buf/patch bt-q 2 "XY"
+bt/check "patch-end" str-eq buf/freeze bt-q "abXY"
+bt-r: buf/make 8
+buf/append bt-r "abcd"
+bt/err "patch-past-end" 'range [ buf/patch bt-r 3 "XY" ]
+bt/err "patch-offset-past-length" 'range [ buf/patch bt-r 5 "" ]
+bt/err "patch-negative" 'range [ buf/patch bt-r -1 "a" ]
+bt/err "patch-huge-offset" 'range [ buf/patch bt-r 576460752303423487 "a" ]
+bt/err "patch-at-end" 'range [ buf/patch bt-r 4 "a" ]
+bt/check "patch-empty-at-end" = bt-r buf/patch bt-r 4 ""
+bt/check "patch-errors-wrote-nothing" str-eq buf/freeze bt-r "abcd"
+
+;; ---- argument validation
+bt/err "make-zero" 'range [ buf/make 0 ]
+bt/err "make-negative" 'range [ buf/make -5 ]
+bt/err "make-over-max" 'limit [ buf/make 65537 ]
+bt/err "make-huge" 'limit [ buf/make 576460752303423487 ]
+bt/err "make-string" 'type [ buf/make "16" ]
+bt/err "make-none" 'type [ buf/make none ]
+bt-v: buf/make 8
+bt/err "append-int" 'type [ buf/append bt-v 65 ]
+bt/err "append-none" 'type [ buf/append bt-v none ]
+bt/err "byte-256" 'range [ buf/byte bt-v 256 ]
+bt/err "byte-negative" 'range [ buf/byte bt-v -1 ]
+bt/err "byte-string" 'type [ buf/byte bt-v "a" ]
+bt/err "patch-offset-type" 'type [ buf/patch bt-v "0" "a" ]
+bt/err "not-a-buffer-string" 'type [ buf/append "abc" "d" ]
+bt/err "not-a-buffer-block" 'type [ buf/append [ 1 2 3 ] "d" ]
+bt/err "not-a-buffer-tag" 'type [ buf/append reduce [ 'bin "x" 8 ] "d" ]
+bt/err "not-a-buffer-none" 'type [ buf/length none ]
+bt/check "validation-wrote-nothing" = 0 buf/length bt-v
+
+;; ---- maximum capacity: exactly buf/max-bytes, then one more byte is refused
+bt-m: buf/make 65536
+buf/append bt-m bin/zeros 65535
+buf/byte bt-m 7
+bt/err "max-one-over" 'limit [ buf/byte bt-m 1 ]
+bt-ms: buf/freeze bt-m
+bt/check "max-length" = 65536 s/length bt-ms
+bt/check "max-last-byte" = 7 s/at bt-ms 65535
+
+]

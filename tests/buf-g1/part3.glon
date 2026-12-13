@@ -1,0 +1,64 @@
+;; tests/buf-g1/part3.glon -- GLON-BUFFER-01 acceptance vectors (part 3 of 3).
+;; Run after strings-ext, loop, bin and buf; parts share bt/ state.
+[
+;; ---- garbage collection: storage survives collections while the buffer is live
+bt-k: buf/make 2048
+bt-i: 0
+loop/repeat 256 [
+    buf/byte bt-k bin/mod bt-i 256
+    bt-junk: bin/zeros 300
+    bt-junk: s/+ bt-junk bin/hex bt-junk
+    bt-i: + bt-i 1
+]
+loop/repeat 256 [
+    buf/append bt-k bin/u32be bt-i
+    bt-junk: bin/hex bin/zeros 400
+    bt-i: + bt-i 1
+]
+bt-ks: buf/freeze bt-k
+bt/check "gc-length" = 1280 s/length bt-ks
+bt-i: 0
+bt-ok: 1
+loop/repeat 256 [
+    either = s/at bt-ks bt-i bin/mod bt-i 256 [ none ] [ bt-ok: 0 ]
+    bt-i: + bt-i 1
+]
+bt/check "gc-bytes-intact" bt-ok
+bt/check "gc-u32-intact" = 511 bin/get-u32be bt-ks 1276
+
+;; many buffers made and abandoned: their storage is reclaimed
+bt-i: 0
+loop/repeat 400 [
+    bt-t: buf/make 4096
+    buf/append bt-t bin/zeros 4096
+    bt-i: + bt-i 1
+]
+bt/check "abandoned-buffers-reclaimed" = 400 bt-i
+
+;; ---- buf/hex, buf/unhex: all 256 byte values, both cases, same output and
+;; errors as bin/hex, bin/unhex
+bt-all: buf/make 256
+bt-i: 0
+loop/repeat 256 [ buf/byte bt-all bt-i  bt-i: + bt-i 1 ]
+bt-all-s: buf/freeze bt-all
+bt-hex: buf/hex bt-all-s
+bt/check "hex-all-length" = 512 s/length bt-hex
+bt/check "hex-all-same-as-bin" str-eq bt-hex bin/hex bt-all-s
+bt/check "unhex-all-roundtrip" str-eq buf/unhex bt-hex bt-all-s
+bt/check "unhex-all-same-as-bin" str-eq buf/unhex bt-hex bin/unhex bt-hex
+bt/check "unhex-upper" str-eq buf/unhex "ABCDEF0a" bin/unhex "abcdef0A"
+bt/check "unhex-empty" str-eq buf/unhex "" ""
+bt/check "hex-empty" str-eq buf/hex "" ""
+bt-big: bin/zeros 65536
+bt/check "hex-max" = 131072 s/length buf/hex bt-big
+bt/err "hex-over-max" 'limit [ buf/hex s/+ bt-big "x" ]
+bt/err "unhex-bad-low" 'hex [ buf/unhex "0g" ]
+bt/err "unhex-bad-high" 'hex [ buf/unhex "g0" ]
+bt/err "unhex-bad-mid" 'hex [ buf/unhex "00:0" ]
+bt/err "unhex-bad-last" 'hex [ buf/unhex "00ff0G" ]
+bt/err "unhex-odd" 'hex [ buf/unhex "abc" ]
+bt/err "hex-type" 'type [ buf/hex 12 ]
+bt/err "unhex-type" 'type [ buf/unhex none ]
+bt/check "unhex-after-errors" str-eq buf/hex buf/unhex "00FF" "00ff"
+
+]

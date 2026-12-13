@@ -107,9 +107,11 @@ tcp_transport() {
     make tcp-stress-test
 }
 
-# GLON-BIN-01: pure Glon binary codec (loop + strings-ext + bin).
+# GLON-BIN-01: pure Glon binary codec (loop + strings-ext + bin); GLON-BUFFER-01
+# byte buffer and hex codecs (buf).
 bin_codec() {
     make bin-test || return 1
+    make buf-test || return 1
     make bin-bench
 }
 

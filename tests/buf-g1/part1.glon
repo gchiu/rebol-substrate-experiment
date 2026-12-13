@@ -1,0 +1,60 @@
+;; tests/buf-g1/part1.glon -- GLON-BUFFER-01 acceptance vectors (part 1 of 3).
+;; Run after strings-ext, loop, bin and buf; parts share bt/ state.
+[
+bt/fails: 0
+bt/count: 0
+bt/check: func [name cond] [
+    bt/count: + bt/count 1
+    either cond [ none ] [ bt/fails: + bt/fails 1  s/print s/+ "FAIL " name ]
+]
+;; the block raises SIN! 'buf id
+bt/err: func [name id blk] [
+    bt-e: judge blk
+    bt/check name either sin? bt-e [ either = sin-type bt-e 'buf [ = sin-id bt-e id ] [ 0 ] ] [ 0 ]
+]
+
+;; ---- construction and ordinary use
+bt-b: buf/make 16
+bt/check "new-length" = 0 buf/length bt-b
+bt/check "new-capacity" = 16 buf/capacity bt-b
+bt/check "append-returns-buffer" = bt-b buf/append bt-b "ab"
+buf/byte bt-b 0
+buf/byte bt-b 255
+buf/append bt-b ""
+buf/append bt-b "cd"
+bt/check "length-after" = 6 buf/length bt-b
+bt-s: buf/freeze bt-b
+
+bt/check "frozen-hex" str-eq bin/hex bt-s "616200ff6364"
+bt/check "frozen-length" = 6 s/length bt-s
+bt/check "frozen-is-string" s/raw-string? bt-s
+
+;; ---- stale handles: every use after freeze is 'frozen, the string is unchanged
+bt/err "stale-append" 'frozen [ buf/append bt-b "x" ]
+bt/err "stale-byte" 'frozen [ buf/byte bt-b 1 ]
+bt/err "stale-patch" 'frozen [ buf/patch bt-b 0 "x" ]
+bt/err "stale-freeze" 'frozen [ buf/freeze bt-b ]
+bt/err "stale-length" 'frozen [ buf/length bt-b ]
+bt/check "frozen-unchanged" str-eq bin/hex bt-s "616200ff6364"
+
+;; ---- freeze: handover when at least half full, exact copy otherwise
+bt-f: buf/make 4
+buf/append bt-f "abcd"
+bt/check "full-freeze" str-eq buf/freeze bt-f "abcd"
+bt-g: buf/make 100
+buf/append bt-g "xy"
+bt-gs: buf/freeze bt-g
+bt/check "sparse-freeze" str-eq bt-gs "xy"
+bt/check "sparse-freeze-length" = 2 s/length bt-gs
+bt/check "empty-freeze" str-eq buf/freeze buf/make 8 ""
+
+;; ---- capacity: an append past capacity raises and writes nothing
+bt-c: buf/make 4
+buf/append bt-c "abc"
+bt/err "limit-append" 'limit [ buf/append bt-c "de" ]
+bt/check "limit-append-nothing-written" = 3 buf/length bt-c
+buf/byte bt-c 100
+bt/err "limit-byte" 'limit [ buf/byte bt-c 1 ]
+bt/check "limit-exact-fill" str-eq buf/freeze bt-c "abcd"
+
+]

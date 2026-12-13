@@ -1,0 +1,12 @@
+;; tests/buf-g1/exhaust.glon -- keep 64 KiB buffers live until the managed heap
+;; cannot hold another; records how the runtime reports it (not a SIN!).
+[
+bx-keep: reduce [ none none none none none none none none none none none none none none none none none none none none none none none none ]
+bx-i: 0
+loop/repeat 24 [
+    bin/block-set! bx-keep bx-i buf/make 65536
+    bx-i: + bx-i 1
+    s/print s/+ "made " s/from-int bx-i
+]
+s/print "all made"
+]
