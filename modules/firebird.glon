@@ -1,0 +1,643 @@
+;; modules/firebird.glon - Firebird 5 native wire protocol (GLON-FIREBIRD-WIRE-02).
+;;
+;; Protocol construction and parsing live here.  TCP, binary/XDR and the
+;; SRP256/ChaCha primitives are the accepted optional capabilities; no C
+;; protocol code.  Only protocol 17 (Firebird 5), Srp256 and ChaCha64/ChaCha
+;; are used.  Legacy_Auth/Srp/Arc4 are never negotiated.
+;;
+;; This increment implements connect, SRP256, ChaCha64/ChaCha wire encryption,
+;; attach/detach, transactions, execute-immediate and a one-column integer
+;; SELECT/FETCH.  It needs a profile with at least 6,144 main return-stack
+;; cells (MEM_PROFILE=general): Firebird's lazy-send statement pipeline plus
+;; the buffered response path exceeds the 4,096-cell minimum that
+;; server-https provides.  See docs/design/GLON-FIREBIRD-WIRE-02.md.
+[
+fdb/op-connect: 1
+fdb/op-accept: 3
+fdb/op-response: 9
+fdb/op-attach: 19
+fdb/op-detach: 21
+fdb/op-transaction: 29
+fdb/op-commit: 30
+fdb/op-rollback: 31
+fdb/op-allocate-statement: 62
+fdb/op-execute: 63
+fdb/op-exec-immediate: 64
+fdb/op-fetch: 65
+fdb/op-fetch-response: 66
+fdb/op-free-statement: 67
+fdb/op-prepare-statement: 68
+fdb/op-dummy: 71
+fdb/op-cont-auth: 92
+fdb/op-cond-accept: 98
+fdb/op-crypt: 96
+fdb/mailbox: reduce [ none ]
+
+fdb/p32: func [n] [ bin/u32be n ]
+fdb/pack: func [v] [ bin/xdr v ]
+fdb/opt: func [spec key] [
+    fdb-i: 0
+    fdb-v: none
+    loop/while [ < fdb-i block-len spec ] [
+        either = block-at spec fdb-i key [
+            fdb-v: block-at spec + fdb-i 1
+            fdb-i: block-len spec
+        ] [ fdb-i: + fdb-i 2 ]
+    ]
+    fdb-v
+]
+fdb/need-str: func [spec key] [
+    fdb-v: fdb/opt spec key
+    either s/raw-string? fdb-v [ fdb-v ] [ raise create-sin 'firebird 'bad-spec key ]
+]
+fdb/need-int: func [spec key default] [
+    fdb-v: fdb/opt spec key
+    either = fdb-v none [ default ] [
+        either s/raw-int? fdb-v [ fdb-v ] [ raise create-sin 'firebird 'bad-spec key ]
+    ]
+]
+
+fdb/new: func [h] [ reduce [ h "" none 0 0 ] ]
+fdb/set-buf: func [c v] [ bin/block-set! c 1 v none ]
+fdb/buf: func [c] [ block-at c 1 ]
+fdb/set-cipher: func [c v] [ bin/block-set! c 2 v none ]
+fdb/set-db: func [c v] [ bin/block-set! c 3 v none ]
+fdb/set-trans: func [c v] [ bin/block-set! c 4 v none ]
+
+;; ---- packet helpers -----------------------------------------------------
+fdb/cnct: func [k v] [
+    either = k 7 [
+        either > s/length v 254 [
+            fdb-r: s/+ bin/u8 7 bin/u8 255
+            fdb-r: s/+ fdb-r bin/u8 0
+            fdb-r: s/+ fdb-r s/span v 0 254
+            fdb-r: s/+ fdb-r bin/u8 7
+            fdb-r: s/+ fdb-r bin/u8 + 1 - s/length v 254
+            fdb-r: s/+ fdb-r bin/u8 1
+            s/+ fdb-r s/span v 254 s/length v
+        ] [
+            fdb-r: s/+ bin/u8 7 bin/u8 + 1 s/length v
+            fdb-r: s/+ fdb-r bin/u8 0
+            s/+ fdb-r v
+        ]
+    ] [
+        fdb-r: s/+ bin/u8 k bin/u8 s/length v
+        s/+ fdb-r v
+    ]
+]
+
+fdb/uid: func [user ahex] [
+    fdb-r: fdb/cnct 9 user
+    fdb-r: s/+ fdb-r fdb/cnct 8 "Srp256"
+    fdb-r: s/+ fdb-r fdb/cnct 10 "Srp256"
+    fdb-r: s/+ fdb-r fdb/cnct 7 ahex
+    fdb-r: s/+ fdb-r fdb/cnct 11 mk-string [ 1 0 0 0 ]
+    fdb-r: s/+ fdb-r fdb/cnct 1 "glon"
+    fdb-r: s/+ fdb-r fdb/cnct 4 "glon"
+    s/+ fdb-r fdb/cnct 6 ""
+]
+
+fdb/connect-packet: func [db user ahex] [
+    fdb-proto: s/+ bin/u32be 4294934545 bin/u32be 1
+    fdb-proto: s/+ fdb-proto bin/u32be 0
+    fdb-proto: s/+ fdb-proto bin/u32be 5
+    fdb-proto: s/+ fdb-proto bin/u32be 16
+    fdb-r: s/+ bin/u32be 1 bin/u32be 19
+    fdb-r: s/+ fdb-r bin/u32be 3
+    fdb-r: s/+ fdb-r bin/u32be 1
+    fdb-r: s/+ fdb-r fdb/pack db
+    fdb-r: s/+ fdb-r bin/u32be 1
+    fdb-r: s/+ fdb-r fdb/pack fdb/uid user ahex
+    s/+ fdb-r fdb-proto
+]
+
+fdb/dpb-param: func [tag v] [
+    fdb-r: s/+ bin/u8 tag bin/u8 s/length v
+    s/+ fdb-r v
+]
+fdb/dpb-int: func [tag n] [
+    fdb-r: s/+ bin/u8 tag bin/u8 4
+    s/+ fdb-r bin/u32le n
+]
+fdb/dpb: func [user] [
+    fdb-r: mk-string [ 1 ]
+    fdb-r: s/+ fdb-r fdb/dpb-param 48 "UTF8"
+    fdb-r: s/+ fdb-r fdb/dpb-param 28 user
+    fdb-r: s/+ fdb-r fdb/dpb-int 71 1
+    s/+ fdb-r fdb/dpb-param 74 "glon"
+]
+fdb/attach-packet: func [db user] [
+    fdb-r: s/+ bin/u32be 19 bin/u32be 0
+    fdb-r: s/+ fdb-r fdb/pack db
+    s/+ fdb-r fdb/pack fdb/dpb user
+]
+fdb/cont-packet: func [data] [
+    fdb-r: s/+ bin/u32be 92 fdb/pack data
+    fdb-r: s/+ fdb-r fdb/pack "Srp256"
+    fdb-r: s/+ fdb-r fdb/pack "Srp256,Srp,Legacy_Auth"
+    s/+ fdb-r fdb/pack ""
+]
+fdb/crypt-packet: func [plugin] [
+    fdb-r: s/+ bin/u32be 96 fdb/pack plugin
+    s/+ fdb-r fdb/pack "Symmetric"
+]
+fdb/tpb: func [] [ mk-string [ 3 9 6 15 17 ] ]
+fdb/blr-int: func [] [ mk-string [ 5 2 4 0 2 0 8 0 7 0 255 76 ] ]
+
+;; ---- transport ----------------------------------------------------------
+fdb/send-plain: func [c bytes ok err] [
+    tcp/write block-at c 0 bytes
+        func [n] [ ok n ]
+        :err
+]
+fdb/send: func [c bytes ok err] [
+    either block-at c 2 [
+        fb/chacha-crypt block-at c 2 "enc" bytes
+            func [enc] [ tcp/write block-at c 0 enc func [n] [ ok n ] :err ]
+            :err
+    ] [ fdb/send-plain c bytes :ok :err ]
+]
+
+fdb/buf-add: func [c chunk] [
+    fdb/set-buf c s/+ fdb/buf c chunk
+    none
+]
+fdb/take-exact: func [c n] [
+    fdb-b: fdb/buf c
+    fdb-out: s/span fdb-b 0 n
+    fdb/set-buf c s/span fdb-b n s/length fdb-b
+    fdb-out
+]
+fdb/read-exact: func [c n ok err] [
+    fdb-b: fdb/buf c
+    either >= s/length fdb-b n [
+        ok fdb/take-exact c n
+    ] [
+        fdb-h: block-at c 0
+        tcp/read fdb-h 65536
+            func [r] [
+                fdb-st: block-at r 1
+                fdb-data: block-at r 0
+                either = 0 s/length fdb-data [
+                    either = fdb-st 'eof
+                        [ err create-sin 'firebird 'closed none ]
+                        [ fdb/read-exact c n :ok :err ]
+                ] [
+                    either block-at c 2 [
+                        fb/chacha-crypt block-at c 2 "dec" fdb-data
+                            func [dec] [
+                                fdb/buf-add c dec
+                                either >= s/length fdb/buf c n
+                                    [ ok fdb/take-exact c n ]
+                                    [ fdb/read-exact c n :ok :err ]
+                            ]
+                            :err
+                    ] [
+                        fdb/buf-add c fdb-data
+                        either >= s/length fdb/buf c n
+                            [ ok fdb/take-exact c n ]
+                            [ fdb/read-exact c n :ok :err ]
+                    ]
+                ]
+            ]
+            :err
+    ]
+]
+fdb/read-packed: func [c ok err] [
+    fdb/read-exact c 4
+        func [lb] [
+            fdb-n: bin/get-u32be lb 0
+            fdb-pad: bin/mod - 4 bin/mod fdb-n 4 4
+            fdb/read-exact c + fdb-n fdb-pad
+                func [body] [ ok bin/slice body 0 fdb-n ]
+                :err
+        ]
+        :err
+]
+fdb/read-op: func [c ok err] [
+    fdb/read-exact c 4
+        func [b] [
+            ok bin/get-u32be b 0
+        ]
+        :err
+]
+
+fdb/status-len?: func [t] [
+    either either = t 2 [ 1 ] [ either = t 5 [ 1 ] [ either = t 19 [ 1 ] [ = t 3 ] ] ]
+        [ 1 ] [ 0 ]
+]
+fdb/status-value: func [c ok err] [
+    fdb/read-exact c 4
+        func [tb] [
+            fdb-t: bin/get-u32be tb 0
+            either = fdb-t 0 [ ok none ] [
+                either = fdb-t 1 [
+                    fdb/read-exact c 4
+                        func [cb] [
+                            fdb-code: bin/get-u32be cb 0
+                            either = fdb-code 0
+                                [ fdb/status-value c :ok :err ]
+                                [ err create-sin 'firebird 'gds fdb-code ]
+                        ]
+                        :err
+                ] [
+                    either = fdb-t 18 [
+                        fdb/read-exact c 4
+                            func [cb] [ fdb/status-value c :ok :err ]
+                            :err
+                    ] [
+                        either fdb/status-len? fdb-t [
+                            fdb/read-exact c 4
+                                func [lb] [
+                                    fdb-n: bin/get-u32be lb 0
+                                    fdb-pad: bin/mod - 4 bin/mod fdb-n 4 4
+                                    fdb/read-exact c + fdb-n fdb-pad
+                                        func [x] [ fdb/status-value c :ok :err ]
+                                        :err
+                                ]
+                                :err
+                        ] [
+                            either = fdb-t 4 [
+                                fdb/read-exact c 4
+                                    func [x] [ fdb/status-value c :ok :err ]
+                                    :err
+                            ] [ err create-sin 'firebird 'status fdb-t ]
+                        ]
+                    ]
+                ]
+            ]
+        ]
+        :err
+]
+
+fdb/recv-response: func [c ok err] [
+    fdb/read-op c
+        func [op] [
+            either = op fdb/op-response [
+                fdb/read-exact c 16
+                    func [hdr] [
+                        fdb-h: bin/get-u32be hdr 0
+                        fdb-bl: bin/get-u32be hdr 12
+                        fdb-pad: bin/mod - 4 bin/mod fdb-bl 4 4
+                        fdb/read-exact c + fdb-bl fdb-pad
+                            func [buf] [
+                                fdb-body: bin/slice buf 0 fdb-bl
+                                fdb/status-value c
+                                    func [z] [ ok reduce [ fdb-h fdb-body ] ]
+                                    :err
+                            ]
+                            :err
+                    ]
+                    :err
+            ] [
+                either = op fdb/op-dummy
+                    [ fdb/recv-response c :ok :err ]
+                    [ err create-sin 'firebird 'protocol op ]
+            ]
+        ]
+        :err
+]
+
+;; ---- authentication -----------------------------------------------------
+fdb/recv-cond: func [c ok err] [
+    fdb/read-exact c 12
+        func [hdr] [
+            fdb/read-packed c
+                func [data] [
+                    fdb/read-packed c
+                        func [plugin] [
+                            fdb/read-exact c 4
+                                func [ab] [
+                                    fdb/read-packed c
+                                        func [keys] [ ok reduce [ data plugin bin/get-u32be ab 0 keys ] ]
+                                        :err
+                                ]
+                                :err
+                        ]
+                        :err
+                ]
+                :err
+        ]
+        :err
+]
+fdb/recv-cont: func [c ok err] [
+    fdb/read-packed c
+        func [data] [
+            fdb/read-packed c
+                func [plugin] [
+                    fdb/read-packed c
+                        func [list] [
+                            fdb/read-packed c
+                                func [keys] [ ok reduce [ data plugin list keys ] ]
+                                :err
+                        ]
+                        :err
+                ]
+                :err
+        ]
+        :err
+]
+
+fdb/wire-pick: func [keys] [
+    fdb-i: 0
+    fdb-c64: none
+    fdb-c: none
+    loop/while [ < + fdb-i 2 s/length keys ] [
+        fdb-t: s/at keys fdb-i
+        fdb-l: s/at keys + fdb-i 1
+        fdb-v: s/span keys + fdb-i 2 + + fdb-i 2 fdb-l
+        either = fdb-t 3 [
+            fdb-n9: none
+            fdb-n7: none
+            either >= fdb-l 9 [ fdb-n9: s/span fdb-v 0 9 ] [ none ]
+            either >= fdb-l 7 [ fdb-n7: s/span fdb-v 0 7 ] [ none ]
+            either either fdb-n9 [ str-eq fdb-n9 mk-string [ 67 104 97 67 104 97 54 52 0 ] ] [ 0 ] [
+                either fdb-c64 [ none ] [ fdb-c64: s/span fdb-v 9 fdb-l ]
+            ] [
+                either either fdb-n7 [ str-eq fdb-n7 mk-string [ 67 104 97 67 104 97 0 ] ] [ 0 ] [
+                    either fdb-c [ none ] [ fdb-c: s/span fdb-v 7 fdb-l ]
+                ] [ none ]
+            ]
+        ] [ none ]
+        fdb-i: + + fdb-i 2 fdb-l
+    ]
+    either fdb-c64 [ reduce [ "ChaCha64" bin/hex fdb-c64 ] ] [
+        either fdb-c [ reduce [ "ChaCha" bin/hex fdb-c ] ] [ none ]
+    ]
+]
+
+fdb/c: none
+fdb-host: ""
+fdb-port: 0
+fdb-timeout: 10000
+fdb-pass: ""
+fdb-user: ""
+fdb-db: ""
+fdb-srp: none
+fdb-session: none
+fdb-a: ""
+fdb-plugin: ""
+fdb-pkt: ""
+fdb-wire: none
+fdb-pending: 0
+fdb/success: none
+fdb/failure: none
+fdb/fail: func [e] [ fdb/failure e ]
+fdb/ignore: func [z] [ none ]
+
+fdb/auth-step: func [data] [
+    fdb-sl: bin/get-u16le data 0
+    fdb-salt: bin/slice data 2 fdb-sl
+    fdb-kl: bin/get-u16le data + 2 fdb-sl
+    fdb-b: bin/slice data + 4 fdb-sl fdb-kl
+    fb/srp-proof fdb-srp fdb-salt fdb-b :fdb/proof-ok :fdb/fail
+]
+fdb/proof-ok: func [p] [
+    fdb-proof: block-at p 0
+    fdb-session: block-at p 1
+    fdb-pkt: fdb/cont-packet fdb-proof
+    fdb/send-plain fdb/c fdb-pkt :fdb/proof-sent :fdb/fail
+]
+fdb/proof-sent: func [z] [
+    fdb/recv-response fdb/c :fdb/keys-ok :fdb/fail
+]
+fdb/keys-ok: func [r] [
+    fdb-wire: fdb/wire-pick block-at r 1
+    either fdb-wire [
+        fdb-plugin: block-at fdb-wire 0
+        fdb-iv: block-at fdb-wire 1
+        fb/chacha-open fdb-session fdb-plugin fdb-iv :fdb/cipher-ok :fdb/fail
+    ] [ fdb/fail create-sin 'firebird 'wirecrypt none ]
+]
+fdb/cipher-ok: func [cipher] [
+    fdb/set-cipher fdb/c cipher
+    fdb-pkt: fdb/crypt-packet fdb-plugin
+    fb/close fdb-srp :fdb/ignore :fdb/ignore
+    fb/close fdb-session :fdb/ignore :fdb/ignore
+    fdb/send-plain fdb/c fdb-pkt :fdb/crypt-sent :fdb/fail
+]
+fdb/crypt-sent: func [z] [
+    fdb/recv-response fdb/c :fdb/crypt-ok :fdb/fail
+]
+fdb/crypt-ok: func [r] [
+    fdb-pkt: fdb/attach-packet fdb-db fdb-user
+    fdb/send fdb/c fdb-pkt :fdb/attach-sent :fdb/fail
+]
+fdb/attach-sent: func [z] [
+    fdb/recv-response fdb/c :fdb/attach-ok :fdb/fail
+]
+fdb/attach-ok: func [r] [
+    fdb/set-db fdb/c block-at r 0
+    fdb/success fdb/c
+]
+
+fdb/cond-ok: func [r] [
+    fdb-data: block-at r 0
+    fdb-plugin: block-at r 1
+    either str-eq fdb-plugin "Srp256" [
+        either = 0 s/length fdb-data [
+            fdb-pkt: fdb/cont-packet fdb-a
+            fdb/send-plain fdb/c fdb-pkt :fdb/cont-sent :fdb/fail
+        ] [ fdb/auth-step fdb-data ]
+    ] [ fdb/fail create-sin 'firebird 'auth fdb-plugin ]
+]
+fdb/cont-sent: func [z] [
+    fdb/read-op fdb/c :fdb/cont-op :fdb/fail
+]
+fdb/cont-op: func [op] [
+    either = op fdb/op-cont-auth
+        [ fdb/recv-cont fdb/c :fdb/cont-ok :fdb/fail ]
+        [ fdb/fail create-sin 'firebird 'auth op ]
+]
+fdb/cont-ok: func [r] [
+    fdb/auth-step block-at r 0
+]
+fdb/op: func [op] [
+    either = op fdb/op-cond-accept
+        [ fdb/recv-cond fdb/c :fdb/cond-ok :fdb/fail ]
+        [ fdb/fail create-sin 'firebird 'rejected op ]
+]
+fdb/sent: func [z] [
+    fdb/read-op fdb/c :fdb/op :fdb/fail
+]
+fdb/tcp-ok: func [h] [
+    fdb/c: fdb/new h
+    fb/srp-begin fdb-user fdb-pass :fdb/srp-ok :fdb/fail
+]
+fdb/srp-ok: func [r] [
+    fdb-srp: block-at r 0
+    fdb-a: block-at r 1
+    bin/block-set! fdb/mailbox 0 fdb/connect-packet fdb-db fdb-user fdb-a
+    fdb/send-plain fdb/c block-at fdb/mailbox 0 :fdb/sent :fdb/fail
+]
+
+fdb/connect: func [spec success failure] [
+    fdb-host: fdb/need-str spec 'host
+    fdb-db: fdb/need-str spec 'database
+    fdb-user: fdb/need-str spec 'user
+    fdb-pass: fdb/need-str spec 'password
+    fdb-port: fdb/need-int spec 'port 3050
+    fdb-timeout: fdb/need-int spec 'timeout 10000
+    fdb/success: :success
+    fdb/failure: :failure
+    tcp/open reduce [ 'host fdb-host 'port fdb-port 'timeout fdb-timeout 'connect-timeout fdb-timeout ]
+        :fdb/tcp-ok :fdb/fail
+]
+
+;; ---- transactions and statements ---------------------------------------
+fdb/start: func [c ok err] [
+    fdb-r: s/+ bin/u32be 29 fdb/p32 block-at c 3
+    fdb-r: s/+ fdb-r fdb/pack fdb/tpb
+    fdb/send c fdb-r
+        func [z] [
+            fdb/recv-response c
+                func [r] [ fdb/set-trans c block-at r 0  ok block-at r 0 ]
+                :err
+        ]
+        :err
+]
+fdb/commit: func [c ok err] [
+    fdb-r: s/+ bin/u32be 30 fdb/p32 block-at c 4
+    fdb-n: + 1 fdb-pending
+    fdb-pending: 0
+    fdb/send c fdb-r
+        func [z] [ fdb/recv-count c fdb-n func [r] [ ok none ] :err ]
+        :err
+]
+fdb/exec: func [c sql ok err] [
+    fdb-r: s/+ bin/u32be 64 fdb/p32 block-at c 4
+    fdb-r: s/+ fdb-r fdb/p32 block-at c 3
+    fdb-r: s/+ fdb-r bin/u32be 3
+    fdb-r: s/+ fdb-r fdb/pack sql
+    fdb-r: s/+ fdb-r fdb/pack ""
+    fdb-r: s/+ fdb-r bin/u32be 0
+    fdb/send c fdb-r
+        func [z] [ fdb/recv-response c func [r] [ ok block-at r 0 ] :err ]
+        :err
+]
+fdb/desc-items: func [] [
+    mk-string [ 21 4 7 9 11 12 13 14 15 16 17 18 19 8 5 7 9 11 12 13 14 15 16 17 18 19 8 ]
+]
+fdb/prepare-packet: func [c stmt sql] [
+    fdb-r: s/+ bin/u32be 68 fdb/p32 block-at c 4
+    fdb-r: s/+ fdb-r fdb/p32 stmt
+    fdb-r: s/+ fdb-r bin/u32be 3
+    fdb-r: s/+ fdb-r fdb/pack sql
+    fdb-r: s/+ fdb-r fdb/pack fdb/desc-items
+    s/+ fdb-r bin/u32be 1024
+]
+fdb/prepare: func [c stmt sql ok err] [
+    fdb-r: fdb/prepare-packet c stmt sql
+    fdb/send c fdb-r
+        func [z] [ fdb/recv-response c func [r] [ ok block-at r 0 ] :err ]
+        :err
+]
+fdb/execute: func [c stmt ok err] [
+    fdb-r: s/+ bin/u32be 63 fdb/p32 stmt
+    fdb-r: s/+ fdb-r fdb/p32 block-at c 4
+    fdb-r: s/+ fdb-r fdb/pack ""
+    fdb-r: s/+ fdb-r bin/u32be 0
+    fdb-r: s/+ fdb-r bin/u32be 0
+    fdb-r: s/+ fdb-r bin/u32be 0
+    fdb/send c fdb-r
+        func [z] [ fdb/recv-response c func [r] [ ok none ] :err ]
+        :err
+]
+fdb/free-stmt: func [c stmt ok err] [
+    fdb-r: s/+ bin/u32be 67 fdb/p32 stmt
+    fdb-r: s/+ fdb-r bin/u32be 2
+    fdb-pending: + fdb-pending 1
+    fdb/send c fdb-r
+        func [z] [ ok none ]
+        :err
+]
+fdb/recv-count: func [c n ok err] [
+    either <= n 0 [ ok none ] [
+        fdb/recv-response c
+            func [r] [ fdb/recv-count c - n 1 :ok :err ]
+            :err
+    ]
+]
+fdb/fetch: func [c stmt ok err] [
+    fdb-r: s/+ bin/u32be 65 fdb/p32 stmt
+    fdb-r: s/+ fdb-r fdb/pack fdb/blr-int
+    fdb-r: s/+ fdb-r bin/u32be 0
+    fdb-r: s/+ fdb-r bin/u32be 1
+    fdb/send c fdb-r
+        func [z] [
+            fdb/read-op c
+                func [op] [
+                    either = op fdb/op-fetch-response [
+                        fdb/read-exact c 8
+                            func [sc] [
+                                fdb-count: bin/get-u32be sc 4
+                                either = 0 fdb-count [ ok none ] [
+                                    fdb/read-exact c 8
+                                        func [row] [
+                                            fdb-val: bin/get-i32be row 4
+                                            fdb/read-op c
+                                                func [op2] [
+                                                    either = op2 fdb/op-fetch-response [
+                                                        fdb/read-exact c 8
+                                                            func [sc2] [ fdb/free-stmt c stmt func [z] [ ok fdb-val ] :err ]
+                                                            :err
+                                                    ] [ fdb/free-stmt c stmt func [z] [ ok fdb-val ] :err ]
+                                                ]
+                                                :err
+                                        ]
+                                        :err
+                                ]
+                            ]
+                            :err
+                    ] [
+                        either = op fdb/op-response [
+                            fdb/read-exact c 16
+                                func [hdr] [
+                                    fdb-bl: bin/get-u32be hdr 12
+                                    fdb-pad: bin/mod - 4 bin/mod fdb-bl 4 4
+                                    fdb/read-exact c + fdb-bl fdb-pad
+                                        func [buf] [ fdb/status-value c func [z] [ err create-sin 'firebird 'fetch none ] :err ]
+                                        :err
+                                ]
+                                :err
+                        ] [ err create-sin 'firebird 'protocol op ]
+                    ]
+                ]
+                :err
+        ]
+        :err
+]
+
+fdb/query-int: func [c sql ok err] [
+    fdb-alloc: s/+ bin/u32be 62 fdb/p32 block-at c 3
+    fdb-prep: fdb/prepare-packet c 4294967295 sql
+    fdb-batch: s/+ fdb-alloc fdb-prep
+    fdb/send c fdb-batch
+        func [z] [
+            fdb/recv-response c
+                func [ra] [
+                    fdb/recv-response c
+                        func [rp] [
+                            fdb-stmt: block-at ra 0
+                            fdb/execute c fdb-stmt
+                                func [z3] [ fdb/fetch c fdb-stmt :ok :err ]
+                                :err
+                        ]
+                        :err
+                ]
+                :err
+        ]
+        :err
+]
+
+fdb/close: func [c ok err] [
+    fdb-r: s/+ bin/u32be 21 fdb/p32 block-at c 3
+    fdb/send c fdb-r
+        func [z] [
+            tcp/close block-at c 0
+                func [z2] [ ok none ]
+                :err
+        ]
+        :err
+]
+]

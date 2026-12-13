@@ -2765,6 +2765,28 @@ int main(int argc, char **argv) {
             }
         }
 #endif
+#if defined(GLON_MODULE_FIREBIRD) && defined(GLON_MODULE_TCP)
+        /* A crypto callback may queue TCP work (and a TCP callback may queue
+         * cryptography); alternate until neither service makes progress. */
+        if (fb_loaded && tcp_loaded) {
+            for (int round = 0; round < 100000; round++) {
+                int did = 0;
+                char ce[512];
+                if (fb_service) {
+                    int r = drain_fb(fb_service, opts.fb.report, ce, sizeof ce);
+                    if (r < 0) { fprintf(stderr, "glon: fb: %s\n", ce); rc = 1; break; }
+                    if (r > 0) did = 1;
+                }
+                if (tcp_service) {
+                    int r = drain_tcp(tcp_service, opts.tcp_report, ce, sizeof ce);
+                    if (r < 0) { fprintf(stderr, "glon: tcp: %s\n", ce); rc = 1; break; }
+                    if (r > 0) did = 1;
+                }
+                if (!did) break;
+            }
+            if (rc) break;
+        }
+#endif
     }
 
 #ifdef GLON_MODULE_TASK
