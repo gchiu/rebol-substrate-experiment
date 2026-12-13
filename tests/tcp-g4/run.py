@@ -93,6 +93,10 @@ def main():
         st, body = request("/fail-read")
         if st != 500:
             print("FAIL read callback failure", st, body); return 1
+        for i in range(64):
+            st, body = request("/fail-timeout")
+            if st != 500:
+                print("FAIL set-timeout callback failure", i, st, body); return 1
         st, body = request("/ok")
         if (st, body) != (200, b"OK"):
             print("FAIL slots exhausted after callback failures", st, body); return 1
