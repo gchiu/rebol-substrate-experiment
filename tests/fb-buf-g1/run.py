@@ -20,20 +20,22 @@ import sys
 GLON = os.path.abspath(sys.argv[1])
 BUF = os.path.abspath(sys.argv[2])
 LIVE = "--live" in sys.argv[3:]
+ADAPTER = "--adapter" in sys.argv[3:]
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.join(ROOT, "tests", "fb-buf-g1")
 LIBS = [os.path.join(ROOT, "glon-lib", n) for n in
         ("strings-ext.glon", "loop.glon", "bin.glon", "tcp.glon", "fb.glon")]
-COMMON = LIBS + [BUF, os.path.join(ROOT, "modules", "firebird.glon"),
-                 os.path.join(HERE, "benchlib.glon")]
+BASE = LIBS + [BUF, os.path.join(ROOT, "modules", "firebird.glon")]
+BENCH = BASE + [os.path.join(HERE, "benchlib.glon")]
+ADAPT = BASE + [os.path.join(ROOT, "modules", "firebird-buf.glon")]
 
 
-def run(script, tcp=False):
+def run(script, tcp=False, adapter=False):
     args = [GLON]
     if tcp:
         args += ["--allow-tcp", "--tcp-allow-host", "127.0.0.1",
                  "--tcp-allow-port", "3051"]
-    args += COMMON + [script]
+    args += (ADAPT if adapter else BENCH) + [script]
     p = subprocess.run(args, cwd=ROOT, stdout=subprocess.PIPE,
                        stderr=subprocess.PIPE, text=True, timeout=120)
     return p.returncode, p.stdout, p.stderr
@@ -52,11 +54,12 @@ def main():
         print(err[-1000:])
 
     if LIVE:
-        rc, out, err = run(os.path.join(HERE, "live.glon"), tcp=True)
+        script = "live-adapter.glon" if ADAPTER else "live.glon"
+        rc, out, err = run(os.path.join(HERE, script), tcp=True, adapter=ADAPTER)
         ok = (rc == 0 and "BUF-VAL=1" in out and "BUF-COMMITTED" in out
               and "BUF-CLOSED" in out and "halted" not in err)
         print(("PASS" if ok else "FAIL"),
-              "live buf-built connect/auth/attach: rc=%d" % rc)
+              "live buf-built connect/auth/attach (%s): rc=%d" % (script, rc))
         if not ok:
             fails += 1
             print(out[-2000:])

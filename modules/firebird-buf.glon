@@ -1,0 +1,108 @@
+;; modules/firebird-buf.glon -- optional GLON-BUFFER-02 packet builders.
+;;
+;; Load after modules/firebird.glon and modules/buf.glon:
+;;   glon ... glon-lib/buf.glon modules/firebird.glon modules/firebird-buf.glon app.glon
+;;
+;; It replaces the four packet builders with one-buffer builders that append
+;; whole fields (buf/u32be, buf/append) and align with buf/pad, then freeze
+;; once per packet.  The bytes are identical to fdb/connect-packet,
+;; fdb/cont-packet, fdb/crypt-packet and fdb/attach-packet.  The core driver
+;; keeps its s/+ builders, so it still loads without buf; this adapter is
+;; optional and experimental until GLON-BUFFER-02 is merged.
+[
+fdb-buf/xdr: func [b s] [
+    buf/u32be b s/length s
+    buf/append b s
+    buf/pad b 4
+]
+fdb-buf/cnct: func [b k v] [
+    either = k 7 [
+        either > s/length v 254 [
+            buf/byte b 7
+            buf/byte b 255
+            buf/byte b 0
+            s1: s/span v 0 254
+            buf/append b s1
+            buf/byte b 7
+            buf/byte b + 1 - s/length v 254
+            buf/byte b 1
+            s2: s/span v 254 s/length v
+            buf/append b s2
+        ] [
+            buf/byte b 7
+            buf/byte b + 1 s/length v
+            buf/byte b 0
+            buf/append b v
+        ]
+    ] [
+        buf/byte b k
+        buf/byte b s/length v
+        buf/append b v
+    ]
+    b
+]
+fdb-buf/uid: func [b user ahex] [
+    fdb-buf/cnct b 9 user
+    fdb-buf/cnct b 8 "Srp256"
+    fdb-buf/cnct b 10 "Srp256"
+    fdb-buf/cnct b 7 ahex
+    fdb-buf/cnct b 11 mk-string [ 1 0 0 0 ]
+    fdb-buf/cnct b 1 "glon"
+    fdb-buf/cnct b 4 "glon"
+    fdb-buf/cnct b 6 ""
+    b
+]
+fdb-buf/proto: func [b] [
+    buf/u32be b 4294934545
+    buf/u32be b 1
+    buf/u32be b 0
+    buf/u32be b 5
+    buf/u32be b 16
+    b
+]
+fdb-buf/connect: func [db user ahex] [
+    b: buf/make 512
+    buf/u32be b 1
+    buf/u32be b 19
+    buf/u32be b 3
+    buf/u32be b 1
+    fdb-buf/xdr b db
+    buf/u32be b 1
+    ub: buf/make 384
+    fdb-buf/uid ub user ahex
+    ubs: buf/freeze ub
+    fdb-buf/xdr b ubs
+    fdb-buf/proto b
+    buf/freeze b
+]
+fdb-buf/cont: func [proof] [
+    b: buf/make 256
+    buf/u32be b 92
+    fdb-buf/xdr b proof
+    fdb-buf/xdr b "Srp256"
+    fdb-buf/xdr b "Srp256,Srp,Legacy_Auth"
+    fdb-buf/xdr b ""
+    buf/freeze b
+]
+fdb-buf/crypt: func [plugin] [
+    b: buf/make 32
+    buf/u32be b 96
+    fdb-buf/xdr b plugin
+    fdb-buf/xdr b "Symmetric"
+    buf/freeze b
+]
+fdb-buf/attach: func [db user] [
+    b: buf/make 256
+    buf/u32be b 19
+    buf/u32be b 0
+    fdb-buf/xdr b db
+    dpb: fdb/dpb user
+    fdb-buf/xdr b dpb
+    buf/freeze b
+]
+
+fdb/connect-packet: func [db user ahex] [ fdb-buf/connect db user ahex ]
+fdb/cont-packet: func [data] [ fdb-buf/cont data ]
+fdb/crypt-packet: func [plugin] [ fdb-buf/crypt plugin ]
+fdb/attach-packet: func [db user] [ fdb-buf/attach db user ]
+]

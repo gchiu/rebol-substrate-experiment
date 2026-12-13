@@ -1,0 +1,17 @@
+;; tests/fb-buf-g1/live-adapter.glon -- live query with modules/firebird-buf.glon
+;; loaded (it replaces the driver's four packet builders with buf-02 ones).
+fdb/connect reduce [ 'host "127.0.0.1" 'port 3051 'database "/var/tmp/fb5/test.fdb" 'user "SYSDBA" 'password "masterkey" ]
+  func [c] [
+    s/print "BUF-CONNECTED"
+    fdb/start c func [t] [
+      fdb/query-int c "SELECT 1 FROM RDB$DATABASE"
+        func [v] [
+          s/print s/+ "BUF-VAL=" s/from-int v
+          fdb/commit c
+            func [z] [ s/print "BUF-COMMITTED" fdb/close c func [q] [ s/print "BUF-CLOSED" ] func [q] [ s/print "BUF-CLOSEFAIL" ] ]
+            func [e] [ s/print "BUF-CFAIL" ]
+        ]
+        func [e] [ s/print "BUF-QFAIL" ]
+    ] func [e] [ s/print "BUF-SFAIL" ]
+  ]
+  func [e] [ s/print "BUF-CONNFAIL" ]

@@ -32,11 +32,11 @@ fbt/align 5
 ;; ---- 2. backfilled length word ------------------------------------------
 fbt/len-patch: func [] [
     b: buf/make 32
-    buf/append b bin/u32be 0
+    buf/skip b 4
     off: 0
     buf/append b "hello"
     fbt/pad b
-    buf/patch b off bin/u32be 5
+    buf/patch-u32be b off 5
     got: buf/freeze b
     t1: s/+ bin/u32be 5 "hello"
     ref: s/+ t1 mk-string [ 0 0 0 ]
@@ -59,7 +59,7 @@ fbt/check "connect-packet-256-hex-identical" str-eq fbt/connect256 fbt/connect25
 
 fbt/cont: func [proof] [
     b: buf/make 256
-    buf/append b bin/u32be 92
+    buf/u32be b 92
     fbt/xdr b proof
     fbt/xdr b "Srp256"
     fbt/xdr b "Srp256,Srp,Legacy_Auth"
@@ -72,7 +72,7 @@ fbt/check "cont-auth-byte-identical" str-eq fbt/cont-got fbt/cont-ref
 
 fbt/crypt: func [plugin] [
     b: buf/make 32
-    buf/append b bin/u32be 96
+    buf/u32be b 96
     fbt/xdr b plugin
     fbt/xdr b "Symmetric"
     buf/freeze b
@@ -83,8 +83,8 @@ fbt/check "crypt-byte-identical" str-eq fbt/crypt-got fbt/crypt-ref
 
 fbt/attach: func [db user] [
     b: buf/make 256
-    buf/append b bin/u32be 19
-    buf/append b bin/u32be 0
+    buf/u32be b 19
+    buf/u32be b 0
     fbt/xdr b db
     dpb: fdb/dpb user
     fbt/xdr b dpb
@@ -97,14 +97,14 @@ fbt/check "attach-byte-identical" str-eq fbt/attach-got fbt/attach-ref
 ;; ---- 4. synthetic op_fetch_response batch --------------------------------
 fbt/batch: func [rows use-buf] [
     either use-buf [ b: buf/make + 12 * 8 rows ] [ b: bin/builder ]
-    either use-buf [ buf/append b bin/u32be 66 ] [ bin/add b bin/u32be 66 ]
-    either use-buf [ buf/append b bin/u32be 0 ] [ bin/add b bin/u32be 0 ]
-    either use-buf [ buf/append b bin/u32be rows ] [ bin/add b bin/u32be rows ]
+    either use-buf [ buf/u32be b 66 ] [ bin/add b bin/u32be 66 ]
+    either use-buf [ buf/u32be b 0 ] [ bin/add b bin/u32be 0 ]
+    either use-buf [ buf/u32be b rows ] [ bin/add b bin/u32be rows ]
     i: 0
     loop/while [ < i rows ] [
         either use-buf [
             buf/append b mk-string [ 0 0 0 0 ]
-            buf/append b bin/u32be i
+            buf/u32be b i
         ] [
             row: s/+ mk-string [ 0 0 0 0 ] bin/u32be i
             bin/add b row
@@ -118,7 +118,7 @@ fbt/batch-bin: fbt/batch 16 0
 fbt/check "fetch-batch-16-byte-identical" str-eq fbt/batch-buf fbt/batch-bin
 
 ;; ---- 5. freeze + whole-string hex ---------------------------------------
-fbt/hex-got: buf/hex fbt/connect-packet
+fbt/hex-got: bin/hex fbt/connect-packet
 fbt/hex-ref: bin/hex fbt/connect-ref
 fbt/check "freeze-hex-matches-bin-hex" str-eq fbt/hex-got fbt/hex-ref
 

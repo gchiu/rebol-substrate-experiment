@@ -2,11 +2,10 @@
 ;; Test-only; uses the published modules/buf.glon as a dependency.
 [
 fbt/pad: func [b] [
-    loop/while [ > bin/mod buf/length b 4 0 ] [ buf/byte b 0 ]
-    b
+    buf/pad b 4
 ]
 fbt/xdr: func [b s] [
-    buf/append b bin/u32be s/length s
+    buf/u32be b s/length s
     buf/append b s
     fbt/pad b
 ]
@@ -48,21 +47,21 @@ fbt/uid: func [b user ahex] [
     b
 ]
 fbt/proto: func [b] [
-    buf/append b bin/u32be 4294934545
-    buf/append b bin/u32be 1
-    buf/append b bin/u32be 0
-    buf/append b bin/u32be 5
-    buf/append b bin/u32be 16
+    buf/u32be b 4294934545
+    buf/u32be b 1
+    buf/u32be b 0
+    buf/u32be b 5
+    buf/u32be b 16
     b
 ]
 fbt/connect: func [db user ahex] [
     b: buf/make 512
-    buf/append b bin/u32be 1
-    buf/append b bin/u32be 19
-    buf/append b bin/u32be 3
-    buf/append b bin/u32be 1
+    buf/u32be b 1
+    buf/u32be b 19
+    buf/u32be b 3
+    buf/u32be b 1
     fbt/xdr b db
-    buf/append b bin/u32be 1
+    buf/u32be b 1
     ub: buf/make 384
     fbt/uid ub user ahex
     ubs: buf/freeze ub
@@ -72,7 +71,7 @@ fbt/connect: func [db user ahex] [
 ]
 fbt/cont: func [proof] [
     b: buf/make 256
-    buf/append b bin/u32be 92
+    buf/u32be b 92
     fbt/xdr b proof
     fbt/xdr b "Srp256"
     fbt/xdr b "Srp256,Srp,Legacy_Auth"
@@ -81,15 +80,15 @@ fbt/cont: func [proof] [
 ]
 fbt/crypt: func [plugin] [
     b: buf/make 32
-    buf/append b bin/u32be 96
+    buf/u32be b 96
     fbt/xdr b plugin
     fbt/xdr b "Symmetric"
     buf/freeze b
 ]
 fbt/attach: func [db user] [
     b: buf/make 256
-    buf/append b bin/u32be 19
-    buf/append b bin/u32be 0
+    buf/u32be b 19
+    buf/u32be b 0
     fbt/xdr b db
     dpb: fdb/dpb user
     fbt/xdr b dpb

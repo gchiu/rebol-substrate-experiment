@@ -39,23 +39,21 @@ CASES = [
      '[ x: s/+ x bin/u32be i i: + i 1 ] j: + j 1 ]'),
     ("4KiB u32be buf x20",
      'j: 0 loop/repeat 20 [ b: buf/make 4096 i: 0 loop/repeat 1024 '
-     '[ buf/append b bin/u32be i i: + i 1 ] x: buf/freeze b j: + j 1 ]'),
+     '[ buf/u32be b i i: + i 1 ] x: buf/freeze b j: + j 1 ]'),
     ("16KiB u32be s/+ x1",
      'x: "" i: 0 loop/repeat 4096 [ x: s/+ x bin/u32be i i: + i 1 ]'),
     ("16KiB u32be buf x5",
      'j: 0 loop/repeat 5 [ b: buf/make 16384 i: 0 loop/repeat 4096 '
-     '[ buf/append b bin/u32be i i: + i 1 ] x: buf/freeze b j: + j 1 ]'),
+     '[ buf/u32be b i i: + i 1 ] x: buf/freeze b j: + j 1 ]'),
     ("64KiB single append x50",
      'p: bin/zeros 65536 i: 0 loop/repeat 50 '
      '[ b: buf/make 65536 buf/append b p x: buf/freeze b i: + i 1 ]'),
     ("64KiB byte-by-byte x1",
      'b: buf/make 65536 loop/repeat 65536 [ buf/byte b 7 ] x: buf/freeze b'),
-    ("64KiB freeze+hex x5",
-     'p: bin/zeros 65536 i: 0 loop/repeat 5 '
-     '[ b: buf/make 65536 buf/append b p f: buf/freeze b h: buf/hex f i: + i 1 ]'),
+    ("64KiB freeze+bin-hex x1",
+     'p: bin/zeros 65536 b: buf/make 65536 buf/append b p f: buf/freeze b h: bin/hex f'),
     ("64KiB bin/hex x1", 'h: bin/hex bin/zeros 65536'),
-    ("64KiB bin/unhex x1", 'h: buf/hex bin/zeros 65536 x: bin/unhex h'),
-    ("64KiB buf/unhex x1", 'h: buf/hex bin/zeros 65536 x: buf/unhex h'),
+    ("64KiB bin/unhex x1", 'h: bin/hex bin/zeros 65536 x: bin/unhex h'),
 ]
 
 
