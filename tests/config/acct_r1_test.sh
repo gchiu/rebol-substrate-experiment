@@ -18,12 +18,18 @@
 # (default 73d43bae, ACCT-R R3 --http-root; before it df73bbf3, R2
 # --http-bridge: each changed the http builds on purpose, only glon_http.c's
 # functions, its state and main, reviewed at -O2 against the commit before)
-# is the base for the builds with http.  Linux only.
+# is the base for the builds with http.  ACCT_R1_FILE_BASE (default ff1def9d,
+# GLON-IO-HARDENING-01 F2: file callbacks share the containment rule, which
+# changed every file build on purpose -- reviewed at -O2 against 12a2a0ef:
+# only callback_outcome, io_release_contained, drain_io, run_io_reply,
+# run_io_reply_native and, with http, main differ) is the base for the builds
+# with file.  Linux only.
 set -u
 cd "$(dirname "$0")/../.."
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/acct-r1.XXXXXX")
 BASE=${ACCT_R1_BASE:-1ca79327}
 HTTP_BASE=${ACCT_R1_HTTP_BASE:-73d43bae}
+FILE_BASE=${ACCT_R1_FILE_BASE:-ff1def9d}
 O2="-std=c17 -fwrapv -O2"
 pass=0; fail=0
 ok()   { pass=$((pass + 1)); echo "  ok: $1"; }
@@ -31,14 +37,15 @@ bad()  { fail=$((fail + 1)); echo "  FAIL: $1"; }
 note() { echo "  $1"; }
 chk()  { sh scripts/glon-config.sh check --no-host-checks --format=kv "$@" 2>&1; }
 
-echo "== 1 existing builds unchanged (base $BASE, with http $HTTP_BASE; -O2, no -g)"
+echo "== 1 existing builds unchanged (base $BASE, with http $HTTP_BASE, with file $FILE_BASE; -O2, no -g)"
 wt=$tmp/base
 if git worktree add --detach "$wt" "$BASE" > "$tmp/wt.log" 2>&1 &&
-   git worktree add --detach "$wt-http" "$HTTP_BASE" >> "$tmp/wt.log" 2>&1; then
+   git worktree add --detach "$wt-http" "$HTTP_BASE" >> "$tmp/wt.log" 2>&1 &&
+   git worktree add --detach "$wt-file" "$FILE_BASE" >> "$tmp/wt.log" 2>&1; then
     for combo in ":constrained" "file:constrained" "file,http:constrained" "file,loop:general" \
                  "http,loop:general" "file,http,task,loop:server-https" "task:desktop-1m" "loop:large"; do
         m=${combo%%:*} p=${combo#*:}
-        case ",$m," in *,http,*) bw="$wt-http"; br=$HTTP_BASE ;; *) bw=$wt; br=$BASE ;; esac
+        case ",$m," in *,file,*) bw="$wt-file"; br=$FILE_BASE ;; *,http,*) bw="$wt-http"; br=$HTTP_BASE ;; *) bw=$wt; br=$BASE ;; esac
         # CivetWeb's BUILD_DATE is the commit's UTC date (Makefile): the base
         # is built as it always is, the candidate with the base commit's own
         # date, so every byte is compared and only that stamp is normalised
@@ -54,8 +61,9 @@ if git worktree add --detach "$wt" "$BASE" > "$tmp/wt.log" 2>&1 &&
       || bad "build with sec,sqlite at -O2: $(tail -3 "$tmp/c.log")"
     git worktree remove --force "$wt" > /dev/null 2>&1
     git worktree remove --force "$wt-http" > /dev/null 2>&1
+    git worktree remove --force "$wt-file" > /dev/null 2>&1
 else
-    bad "cannot check out $BASE / $HTTP_BASE: $(tail -2 "$tmp/wt.log")"
+    bad "cannot check out $BASE / $HTTP_BASE / $FILE_BASE: $(tail -2 "$tmp/wt.log")"
 fi
 
 echo "== 2 the validator"

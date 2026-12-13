@@ -2,9 +2,9 @@
 NAME=tcp
 PATH=modules/tcp.glon
 COST_CODE=31
-COST_LOADER=2328
+COST_LOADER=2391
 COST_GLOBALS=26
-COST_SYMBOLS=90
+COST_SYMBOLS=93
 COST_SITES=19
 REQUIRES_LIBS=strings-ext loop
 TITLE=Native TCP transport vocabulary: open, read, write, state, close, cancel

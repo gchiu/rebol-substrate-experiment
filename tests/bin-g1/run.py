@@ -5,6 +5,8 @@ import subprocess
 import sys
 
 GLON = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "./glon")
+if not os.path.exists(GLON) and os.path.exists(GLON + ".exe"):
+    GLON += ".exe"  # Windows (MinGW) builds glon.exe
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = [os.path.join(ROOT, "glon-lib", "strings-ext.glon"),

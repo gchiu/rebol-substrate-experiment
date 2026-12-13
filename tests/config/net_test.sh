@@ -44,7 +44,11 @@
 # build); no CivetWeb function changed and builds without http stayed
 # byte-identical.  ACCT-R R3 (73d43bae, --http-root) likewise: glon_http.c
 # and main only (.text +1,168..1,200 bytes), the rest byte-identical to
-# ee066c53.  HC2_SKIP_BUILDS=1
+# ee066c53.  HC2_FILE_BASE (default ff1def9d, GLON-IO-HARDENING-01 F2) is the
+# base for builds with file: file callbacks now share the containment rule,
+# reviewed at -O2 against 12a2a0ef (only callback_outcome,
+# io_release_contained, drain_io, run_io_reply, run_io_reply_native and, with
+# http, main differ).  HC2_SKIP_BUILDS=1
 # (development only) runs sections 3-9 and 11 against the glon already built
 # (file + loop + net, with glon-lib/json.glon staged).
 set -u
@@ -59,6 +63,7 @@ OUT=${GPK2_NET_OUT:-}
 note() { echo "  $1"; [ -n "$OUT" ] && echo "$1" >> "$OUT/measurements.txt"; return 0; }
 BASE=${HC2_BASE:-3b1f29b9}
 HTTP_BASE=${HC2_HTTP_BASE:-73d43bae}
+FILE_BASE=${HC2_FILE_BASE:-ff1def9d}
 O2="-std=c17 -fwrapv -O2"
 
 # ---- test servers ------------------------------------------------------------
@@ -97,10 +102,11 @@ wt=$tmp/base
 if [ "$SKIP" = 1 ]; then
     echo "  (skipped: HC2_SKIP_BUILDS=1)"
 elif git worktree add --detach "$wt" "$BASE" > "$tmp/wt.log" 2>&1 &&
-     git worktree add --detach "$wt-http" "$HTTP_BASE" >> "$tmp/wt.log" 2>&1; then
+     git worktree add --detach "$wt-http" "$HTTP_BASE" >> "$tmp/wt.log" 2>&1 &&
+     git worktree add --detach "$wt-file" "$FILE_BASE" >> "$tmp/wt.log" 2>&1; then
     for combo in ":constrained" "file,http:constrained" "file,loop:general"; do
         m=${combo%%:*} p=${combo#*:}
-        case ",$m," in *,http,*) bw="$wt-http"; br=$HTTP_BASE ;; *) bw=$wt; br=$BASE ;; esac
+        case ",$m," in *,file,*) bw="$wt-file"; br=$FILE_BASE ;; *,http,*) bw="$wt-http"; br=$HTTP_BASE ;; *) bw=$wt; br=$BASE ;; esac
         # CivetWeb's BUILD_DATE is the commit's UTC date (Makefile): the base
         # is built as it always is, the candidate with the base commit's own
         # date, so every byte is compared and only that stamp is normalised
@@ -130,8 +136,9 @@ elif git worktree add --detach "$wt" "$BASE" > "$tmp/wt.log" 2>&1 &&
     ldd "$tmp/glon-net" | grep -q libcurl && ok "glon links the system's shared libcurl" || bad "no libcurl in ldd"
     git worktree remove --force "$wt" > /dev/null 2>&1
     git worktree remove --force "$wt-http" > /dev/null 2>&1
+    git worktree remove --force "$wt-file" > /dev/null 2>&1
 else
-    bad "cannot check out $BASE / $HTTP_BASE: $(tail -2 "$tmp/wt.log")"
+    bad "cannot check out $BASE / $HTTP_BASE / $FILE_BASE: $(tail -2 "$tmp/wt.log")"
 fi
 
 echo "== 2 CONFIG builds, parity, manifests"
