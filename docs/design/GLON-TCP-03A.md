@@ -18,15 +18,18 @@ connections are untouched.
 
 A connection is host-owned from successful open until an explicit
 `tcp/close`, a callback-failure close, or idle reclamation.  Idle means no
-outstanding operation; the host closes it after the smaller of
-`--tcp-io-timeout` and the per-connection timeout.  A later operation on the
+outstanding operation; the host closes it on the next pump after the smaller
+of `--tcp-io-timeout` and the per-connection timeout (sweeping is lazy, so an
+idle socket may remain until the next request/drain, but no new operation is
+served on it).  A later operation on the
 reclaimed handle is `SIN! 'tcp 'stale-handle`; it never reaches a dead fd.
 
-Probe (`tests/tcp-g4`): 64 HTTPS requests whose TCP open callback raises;
-then `/ok` opens again (slots free), `/hold-read` uses a connection opened
-before the failures (unrelated connection preserved), and an idle connection
-opened with a 300 ms timeout is reclaimed after 0.8 s.  All pass, including
-under ASan.
+Probe (`tests/tcp-g4`): 64 HTTPS requests whose TCP open callback raises,
+then a read-callback failure, then 64 raising `set-timeout` callbacks (an
+immediate completion); `/ok` opens again (slots free), `/hold-read` uses a
+connection opened before the failures (unrelated connection preserved), and
+an idle connection opened with a 300 ms timeout is reclaimed after 0.8 s.
+All pass, including under ASan.
 
 ## B1 — bounds arithmetic
 
@@ -99,3 +102,10 @@ Claude's seven answers are adopted in
 one placeholder per value occurrence; transaction lease proposal pending D6;
 `['blob s]` with backend caps; `bin.glon` is a driver dependency only, not
 the dialect and not a constrained build.
+
+## Build regression corrected
+
+`contain_callback_sin` is declared for SEC/SQLite/TCP only, but the main()
+assignment had been widened to FILE; this broke `MODULES=file,http` and
+`https-g3a-test`.  The use guard now matches the declaration.  Verified:
+`MODULES=file,http`, `file,http,loop`, and `file,http,net,loop` build.
