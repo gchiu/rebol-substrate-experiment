@@ -36,7 +36,19 @@ def main():
     if bad:
         print("--- stdout\n" + out)
         print("--- stderr\n" + err)
-    return 0 if not bad else 1
+
+    adv = subprocess.run([GLON] + FILES[:3] + [os.path.join(HERE, "adv.glon")],
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         text=True, timeout=60)
+    adv_ok = (adv.returncode == 0 and "ADV PASS" in adv.stdout
+              and "ADV-FAIL" not in adv.stdout and "ADV FAIL" not in adv.stdout
+              and ("32" in adv.stdout.splitlines()[-1:] or "32" in adv.stdout))
+    print(("PASS" if adv_ok else "FAIL"),
+          f"adversarial bounds/types: rc={adv.returncode}")
+    if not adv_ok:
+        print("--- stdout\n" + adv.stdout)
+        print("--- stderr\n" + adv.stderr)
+    return 0 if (not bad and adv_ok) else 1
 
 
 if __name__ == "__main__":

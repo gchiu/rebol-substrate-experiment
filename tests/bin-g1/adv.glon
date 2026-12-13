@@ -1,0 +1,60 @@
+;; tests/bin-g1/adv.glon - GLON-TCP-03A adversarial binary probes.
+[
+bin/a-fails: 0
+bin/a-count: 0
+bin/a: func [name cond] [
+    bin/a-count: + bin/a-count 1
+    either cond [ none ] [ bin/a-fails: + bin/a-fails 1  s/print s/+ "ADV-FAIL " name ]
+]
+
+;; B1: overflow-safe bounds arithmetic, before any read
+bin/a "b1-max-offset" sin? judge [ bin/get-u16be "abc" 576460752303423487 ]
+bin/a "b1-max-offset-n" sin? judge [ bin/slice "abc" 2 576460752303423487 ]
+bin/a "b1-negative-offset" sin? judge [ bin/get-u16be "abc" -1 ]
+bin/a "b1-negative-length" sin? judge [ bin/slice "abc" 0 -1 ]
+bin/a "b1-offset-type" sin? judge [ bin/get-u16be "abc" 'x ]
+bin/a "b1-slice-overflow" sin? judge [ bin/slice "abc" 576460752303423487 2 ]
+bin/a "b1-xdr-huge-length" sin? judge [ bin/get-xdr bin/unhex "ffffffff" 0 ]
+
+;; B4/B5: 64 KiB limit before allocation
+bin/a "b4-zeros-huge" sin? judge [ bin/zeros 100000000 ]
+bin/a "b4-zeros-one-over" sin? judge [ bin/zeros 65537 ]
+bin/a "b4-pad-one-over" sin? judge [ bin/pad-right "a" 65537 ]
+bin/a "b4-pad-left-one-over" sin? judge [ bin/pad-left "a" 65537 ]
+bin/a "b4-align-one-over" sin? judge [ bin/align "a" 65537 ]
+bin/a "b4-align-max" = 65536 s/length bin/align bin/zeros 65535 16
+bin/a "b5-builder-one-over" sin? judge [
+    bin-b: bin/builder
+    bin/add bin-b bin/zeros 65536
+    bin/add bin-b "x"
+]
+bin/a "b5-builder-oversize-chunk" sin? judge [ bin/add bin/builder bin/zeros 65537 ]
+bin/a "b5-xdr-over" sin? judge [ bin/xdr bin/zeros 65533 ]
+bin/a "b5-lp32-over" sin? judge [ bin/lp32be bin/zeros 65533 ]
+
+;; B2: type validation
+bin/a "b2-u32-none" sin? judge [ bin/u32be none ]
+bin/a "b2-u8-string" sin? judge [ bin/u8 "1" ]
+bin/a "b2-zeros-string" sin? judge [ bin/zeros "3" ]
+bin/a "b2-hex-none" sin? judge [ bin/hex none ]
+bin/a "b2-unhex-int" sin? judge [ bin/unhex 12 ]
+bin/a "b2-u64-halves" sin? judge [ bin/u64be 4294967296 0 ]
+
+;; B3: empty numeric input and half ranges
+bin/a "b3-u64-empty" sin? judge [ bin/u64-from-text "" ]
+bin/a "b3-i64-dash" sin? judge [ bin/i64-from-text "-" ]
+bin/a "b3-i64-empty" sin? judge [ bin/i64-from-text "" ]
+bin/a "b3-u64-text-hi" sin? judge [ bin/u64-text 4294967296 0 ]
+bin/a "b3-i64-text-lo" sin? judge [ bin/i64-text 0 4294967296 ]
+
+;; Valid maxima still work
+bin/a "max-zeros" = 65536 s/length bin/zeros 65536
+bin/a "max-pad" = 65536 s/length bin/pad-right "" 65536
+bin-b: bin/builder
+bin/add bin-b bin/zeros 65536
+bin/a "max-builder" = 65536 s/length bin/bytes bin-b
+bin/a "empty-u64" = block-at bin/u64-from-text "0" 0 0
+
+s/print s/+ "ADV " either = bin/a-fails 0 [ "PASS " ] [ "FAIL " ]
+s/print s/from-int bin/a-count
+]
