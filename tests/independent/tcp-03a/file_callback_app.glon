@@ -1,0 +1,18 @@
+;; File-callback containment probe: /boom reads a file and raises in the
+;; success callback; /ok reads it and responds.
+[
+http/route: func [req] [
+    p: http/path req
+    either str-eq p "/boom" [
+        file/read "f.txt"
+            func [t] [ raise create-sin 'probe 'file-boom none ]
+            func [e] [ http/respond req 502 "text/plain" "read failed" ]
+    ] [
+    either str-eq p "/ok" [
+        file/read "f.txt"
+            func [t] [ http/respond req 200 "text/plain" t ]
+            func [e] [ http/respond req 502 "text/plain" "read failed" ]
+    ] [ http/respond req 404 "text/plain" "nf" ] ]
+]
+http/listen 9443 :http/route
+]

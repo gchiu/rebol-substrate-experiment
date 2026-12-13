@@ -1,0 +1,24 @@
+;; Persistent-connection ownership probe: /hold opens a connection and keeps
+;; the handle in a global; /use writes on it later.  _TIMEOUT_ is the
+;; per-connection timeout the application asks for.
+[
+tcp/port-num: _PORT_
+own/h: none
+http/route: func [req] [
+    p: http/path req
+    either str-eq p "/hold" [
+        tcp/open reduce [ 'host "127.0.0.1" 'port tcp/port-num 'timeout _TIMEOUT_ 'connect-timeout 3000 ]
+            func [h] [ own/h: h  http/respond req 200 "text/plain" "held" ]
+            func [e] [ http/respond req 502 "text/plain" "open failed" ]
+    ] [
+    either str-eq p "/use" [
+        tcp/write own/h "ping"
+            func [n] [ tcp/read own/h 64
+                func [r] [ http/respond req 200 "text/plain" s/+ "used " block-at r 0 ]
+                func [e] [ http/respond req 200 "text/plain" s/+ "read-err " s/from-int 0 ] ]
+            func [e] [ http/respond req 200 "text/plain" s/+ "write-err " form-sin e ]
+    ] [ http/respond req 404 "text/plain" "nf" ] ]
+]
+form-sin: func [e] [ either sin? e [ "sin" ] [ "?" ] ]
+http/listen 9443 :http/route
+]

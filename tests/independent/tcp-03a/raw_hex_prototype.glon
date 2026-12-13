@@ -1,0 +1,31 @@
+;; Scratch prototype (not runtime code): hex encoding with one allocation and
+;; an in-place masm fill, the pattern a bounded byte builder would use.
+[
+proto/raw-hex: masm 1 [
+    LIT SCRATCH_A !
+    LIT SCRATCH_A @
+    LIT SCRATCH_A @ LIT T_STRING SUB @ LIT 2 MUL LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 16 ADD LIT 16 DIV LIT 16 MUL LIT GC_KIND_STRING CALL alloc LIT SCRATCH_C !
+    LIT SCRATCH_A !
+    LIT SCRATCH_F @ LIT SCRATCH_C @ !
+    LIT SCRATCH_C @ LIT T_STRING ADD
+    LIT SCRATCH_A @ LIT T_STRING SUB LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_B !
+  p-hex-loop:
+    LIT SCRATCH_B @ ZBRANCH p-hex-done
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_F !
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    LIT SCRATCH_F @ LIT 16 DIV DUP LIT 10 DIV LIT 39 MUL ADD LIT 48 ADD LIT SCRATCH_C @ !
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    LIT SCRATCH_F @ LIT 16 MOD DUP LIT 10 DIV LIT 39 MUL ADD LIT 48 ADD LIT SCRATCH_C @ !
+    LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
+    BRANCH p-hex-loop
+  p-hex-done:
+    ARITY 1 EXIT
+]
+proto/hex: func [v] [
+    either s/raw-string? v [ none ] [ raise create-sin 'type 'hex ]
+    either > s/length v bin/max-bytes [ bin/fail 'limit 'hex ] [ proto/raw-hex v ]
+]
+]
