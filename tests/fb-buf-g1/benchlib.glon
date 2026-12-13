@@ -1,0 +1,98 @@
+;; tests/fb-buf-g1/benchlib.glon -- packet helpers for the buffer evaluation.
+;; Test-only; uses the published modules/buf.glon as a dependency.
+[
+fbt/pad: func [b] [
+    loop/while [ > bin/mod buf/length b 4 0 ] [ buf/byte b 0 ]
+    b
+]
+fbt/xdr: func [b s] [
+    buf/append b bin/u32be s/length s
+    buf/append b s
+    fbt/pad b
+]
+fbt/cnct: func [b k v] [
+    either = k 7 [
+        either > s/length v 254 [
+            buf/byte b 7
+            buf/byte b 255
+            buf/byte b 0
+            s1: s/span v 0 254
+            buf/append b s1
+            buf/byte b 7
+            buf/byte b + 1 - s/length v 254
+            buf/byte b 1
+            s2: s/span v 254 s/length v
+            buf/append b s2
+        ] [
+            buf/byte b 7
+            buf/byte b + 1 s/length v
+            buf/byte b 0
+            buf/append b v
+        ]
+    ] [
+        buf/byte b k
+        buf/byte b s/length v
+        buf/append b v
+    ]
+    b
+]
+fbt/uid: func [b user ahex] [
+    fbt/cnct b 9 user
+    fbt/cnct b 8 "Srp256"
+    fbt/cnct b 10 "Srp256"
+    fbt/cnct b 7 ahex
+    fbt/cnct b 11 mk-string [ 1 0 0 0 ]
+    fbt/cnct b 1 "glon"
+    fbt/cnct b 4 "glon"
+    fbt/cnct b 6 ""
+    b
+]
+fbt/proto: func [b] [
+    buf/append b bin/u32be 4294934545
+    buf/append b bin/u32be 1
+    buf/append b bin/u32be 0
+    buf/append b bin/u32be 5
+    buf/append b bin/u32be 16
+    b
+]
+fbt/connect: func [db user ahex] [
+    b: buf/make 512
+    buf/append b bin/u32be 1
+    buf/append b bin/u32be 19
+    buf/append b bin/u32be 3
+    buf/append b bin/u32be 1
+    fbt/xdr b db
+    buf/append b bin/u32be 1
+    ub: buf/make 384
+    fbt/uid ub user ahex
+    ubs: buf/freeze ub
+    fbt/xdr b ubs
+    fbt/proto b
+    buf/freeze b
+]
+fbt/cont: func [proof] [
+    b: buf/make 256
+    buf/append b bin/u32be 92
+    fbt/xdr b proof
+    fbt/xdr b "Srp256"
+    fbt/xdr b "Srp256,Srp,Legacy_Auth"
+    fbt/xdr b ""
+    buf/freeze b
+]
+fbt/crypt: func [plugin] [
+    b: buf/make 32
+    buf/append b bin/u32be 96
+    fbt/xdr b plugin
+    fbt/xdr b "Symmetric"
+    buf/freeze b
+]
+fbt/attach: func [db user] [
+    b: buf/make 256
+    buf/append b bin/u32be 19
+    buf/append b bin/u32be 0
+    fbt/xdr b db
+    dpb: fdb/dpb user
+    fbt/xdr b dpb
+    buf/freeze b
+]
+]

@@ -1,0 +1,144 @@
+;; tests/fb-buf-g1/packets.glon -- GLON-BUFFER-01 against Firebird packets.
+;;
+;; Uses the published modules/buf.glon (not a copy) to build representative
+;; Firebird protocol packets, and compares them byte-for-byte with the
+;; driver's existing bin/xdr + s/+ builders.  Also covers XDR alignment,
+;; backfilled length words, a synthetic op_fetch_response batch, freeze/hex,
+;; and the no-write-on-error guarantee.
+[
+fbt/pass: 0
+fbt/fail: 0
+fbt/check: func [name ok] [
+    either ok [ fbt/pass: + fbt/pass 1 s/print s/+ "PASS " name ] [
+        fbt/fail: + fbt/fail 1 s/print s/+ "FAIL " name ]
+]
+
+;; ---- 1. XDR alignment on 0..5 byte payloads ----------------------------
+fbt/align: func [n] [
+    b: buf/make 16
+    s: s/slice "ABCDE" 0 n
+    fbt/xdr b s
+    got: buf/freeze b
+    ref: bin/xdr s
+    fbt/check s/+ "xdr-align-" s/from-int n str-eq got ref
+]
+fbt/align 0
+fbt/align 1
+fbt/align 2
+fbt/align 3
+fbt/align 4
+fbt/align 5
+
+;; ---- 2. backfilled length word ------------------------------------------
+fbt/len-patch: func [] [
+    b: buf/make 32
+    buf/append b bin/u32be 0
+    off: 0
+    buf/append b "hello"
+    fbt/pad b
+    buf/patch b off bin/u32be 5
+    got: buf/freeze b
+    t1: s/+ bin/u32be 5 "hello"
+    ref: s/+ t1 mk-string [ 0 0 0 ]
+    fbt/check "length-word-backfill" str-eq got ref
+]
+fbt/len-patch
+
+;; ---- 3. connect, cont-auth, crypt and attach packets --------------------
+fbt/hex64: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+fbt/db: "/var/tmp/fb5/test.fdb"
+fbt/user: "SYSDBA"
+fbt/connect-packet: fbt/connect fbt/db fbt/user fbt/hex64
+fbt/connect-ref: fdb/connect-packet fbt/db fbt/user fbt/hex64
+fbt/check "connect-packet-byte-identical" str-eq fbt/connect-packet fbt/connect-ref
+;; the live SRP A is 256 hex characters: Firebird's long DPB parameter form
+fbt/hex256: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+fbt/connect256: fbt/connect fbt/db fbt/user fbt/hex256
+fbt/connect256-ref: fdb/connect-packet fbt/db fbt/user fbt/hex256
+fbt/check "connect-packet-256-hex-identical" str-eq fbt/connect256 fbt/connect256-ref
+
+fbt/cont: func [proof] [
+    b: buf/make 256
+    buf/append b bin/u32be 92
+    fbt/xdr b proof
+    fbt/xdr b "Srp256"
+    fbt/xdr b "Srp256,Srp,Legacy_Auth"
+    fbt/xdr b ""
+    buf/freeze b
+]
+fbt/cont-got: fbt/cont fbt/hex64
+fbt/cont-ref: fdb/cont-packet fbt/hex64
+fbt/check "cont-auth-byte-identical" str-eq fbt/cont-got fbt/cont-ref
+
+fbt/crypt: func [plugin] [
+    b: buf/make 32
+    buf/append b bin/u32be 96
+    fbt/xdr b plugin
+    fbt/xdr b "Symmetric"
+    buf/freeze b
+]
+fbt/crypt-got: fbt/crypt "ChaCha64"
+fbt/crypt-ref: fdb/crypt-packet "ChaCha64"
+fbt/check "crypt-byte-identical" str-eq fbt/crypt-got fbt/crypt-ref
+
+fbt/attach: func [db user] [
+    b: buf/make 256
+    buf/append b bin/u32be 19
+    buf/append b bin/u32be 0
+    fbt/xdr b db
+    dpb: fdb/dpb user
+    fbt/xdr b dpb
+    buf/freeze b
+]
+fbt/attach-got: fbt/attach fbt/db fbt/user
+fbt/attach-ref: fdb/attach-packet fbt/db fbt/user
+fbt/check "attach-byte-identical" str-eq fbt/attach-got fbt/attach-ref
+
+;; ---- 4. synthetic op_fetch_response batch --------------------------------
+fbt/batch: func [rows use-buf] [
+    either use-buf [ b: buf/make + 12 * 8 rows ] [ b: bin/builder ]
+    either use-buf [ buf/append b bin/u32be 66 ] [ bin/add b bin/u32be 66 ]
+    either use-buf [ buf/append b bin/u32be 0 ] [ bin/add b bin/u32be 0 ]
+    either use-buf [ buf/append b bin/u32be rows ] [ bin/add b bin/u32be rows ]
+    i: 0
+    loop/while [ < i rows ] [
+        either use-buf [
+            buf/append b mk-string [ 0 0 0 0 ]
+            buf/append b bin/u32be i
+        ] [
+            row: s/+ mk-string [ 0 0 0 0 ] bin/u32be i
+            bin/add b row
+        ]
+        i: + i 1
+    ]
+    either use-buf [ buf/freeze b ] [ bin/bytes b ]
+]
+fbt/batch-buf: fbt/batch 16 1
+fbt/batch-bin: fbt/batch 16 0
+fbt/check "fetch-batch-16-byte-identical" str-eq fbt/batch-buf fbt/batch-bin
+
+;; ---- 5. freeze + whole-string hex ---------------------------------------
+fbt/hex-got: buf/hex fbt/connect-packet
+fbt/hex-ref: bin/hex fbt/connect-ref
+fbt/check "freeze-hex-matches-bin-hex" str-eq fbt/hex-got fbt/hex-ref
+
+;; ---- 6. errors leave the packet unchanged -------------------------------
+fbt/no-write: func [] [
+    b: buf/make 4
+    buf/append b "abc"
+    before: buf/length b
+    e1: judge [ buf/append b "xy" ]
+    fbt/check "limit-is-sin" sin? e1
+    fbt/check "limit-wrote-nothing" = before buf/length b
+    e2: judge [ buf/patch b 3 "z" ]
+    fbt/check "patch-at-length-is-sin" sin? e2
+    e3: judge [ buf/patch b 2 "zz" ]
+    fbt/check "patch-overrun-is-sin" sin? e3
+    frozen: buf/freeze b
+    fbt/check "patch-wrote-nothing" str-eq "abc" frozen
+]
+fbt/no-write
+
+s/print either = fbt/fail 0 [ "FB-BUF-TESTS PASS" ] [ "FB-BUF-TESTS FAIL" ]
+s/print s/from-int fbt/pass
+]
