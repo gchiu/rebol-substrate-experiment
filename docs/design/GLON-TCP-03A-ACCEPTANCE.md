@@ -7,9 +7,9 @@ Prepared: 2026-12-13.  Independent re-acceptance requested from Claude.
 - Repository base: canonical runtime `7979586`
   (`acct-r4: Glon Languages accounts app on the canonical runtime`).
 - Branch: **`integration/tcp-bin-03a`**
-- Code tip: **`089b8a2`** (TCP-03A corrections).
-- History: **14 commits** from `7979586`, only the TCP/BIN work:
-  `ad720e1` … `089b8a2`.  No Glon Languages history or Glon Languages files
+- Code tip: **`6039f27`** (TCP-03A corrections + immediate-result handles).
+- History: **16 commits** from `7979586`, only the TCP/BIN work and its
+  acceptance packet/handle fix: `ad720e1` … `6039f27`.  No Glon Languages history or Glon Languages files
   were brought over.
 - Worktree: `/var/tmp/glon-tcp-bin-integration` (temporary; the branch is the
   deliverable).
