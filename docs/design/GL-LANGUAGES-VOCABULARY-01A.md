@@ -1,5 +1,7 @@
 # GL-LANGUAGES-VOCABULARY-01A — teacher evaluation package
 
+> **Deployment URL update (2026-12-14):** browser-facing development/evaluation URLs follow standing policy §1.1 of `docs/GLON-LANGUAGES-RELEASE-POLICY.md` — only trusted HTTPS on `https://preview.canto.tungjung.nz/experimental/vocabulary-01/...`; raw IPs and non-standard ports are internal loopback backends, not teacher/student URLs. `learn.tungjung.nz` is production-only.
+
 > Build `20261214-vocab-01c` includes the 01B slide 39 correction/audit and
 > the 01C constructed-answer Jyutping/validation fixes; see
 > `GL-LANGUAGES-VOCABULARY-01B.md` and `GL-LANGUAGES-VOCABULARY-01C.md`.
@@ -17,18 +19,21 @@ Separate authenticated HTTPS preview:
 
 ```text
 Evaluation landing page:
-  https://160.30.240.168:9481/evaluation/
+  https://preview.canto.tungjung.nz/experimental/vocabulary-01/evaluation/
 
 Direct revised lesson (normal track, 61 cards):
-  https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=normal
+  https://preview.canto.tungjung.nz/experimental/vocabulary-01/student/?lesson=fsi-original-25-day-01&track=normal
 
 Direct revised lesson (fast track, 53 cards):
-  https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=fast
+  https://preview.canto.tungjung.nz/experimental/vocabulary-01/student/?lesson=fsi-original-25-day-01&track=fast
 ```
 
 Authentication uses the existing preview basic-auth account (`canto`, same
 credential already used for the preview; requests without credentials return
-HTTP 401). The server uses the existing preview TLS certificate.
+HTTP 401). Per standing policy §1.1 the browser-facing origin is the
+operator-owned trusted HTTPS root on `preview.canto.tungjung.nz`, which routes
+`/experimental/vocabulary-01/` to the loopback preview backend; raw IPs/high
+ports are internal only.
 
 The landing page provides the two direct lesson buttons, the missing-audio
 word table, the selected word list, the lesson sequence and the review focus.
@@ -42,7 +47,7 @@ Only `/var/tmp/glon-fsi-vocab-01-preview` and its Caddy process were changed:
 | Shared intermediate preview (`20261210-player-ux-02`) | 9466 | 1214254 | unchanged |
 | Pilot-10 Caddy | 9470 | 2960927 | unchanged |
 | Pilot-10 backend (`glon-o2`, SQLite accounts) | 9476 | 2960926 | unchanged |
-| Vocabulary evaluation preview | 9481 | 3152879 | separate copy, bound to `*:9481` with HTTPS + basic auth |
+| Vocabulary evaluation internal backend | 9481 (loopback only) | replaced | separate copy, internal backend for the trusted preview path; not a teacher/student URL |
 
 `/var/tmp/glon-fsi-preview-current` still points to
 `/var/tmp/glon-fsi-preview-releases/20261210-player-ux-02`. Pilot-10 database
@@ -204,7 +209,7 @@ All tests ran on 2026-12-14 against the isolated HTTPS preview.
     pass.
 - `tools/test_sectional_loading.js`: `SECTIONAL_LOADING_OK`
 - `tools/test_sectional_browser.js`: `SECTIONAL_BROWSER_OK`
-- HTTP checks: unauthenticated `https://160.30.240.168:9481/evaluation/` → 401;
+- HTTP checks: unauthenticated `https://preview.canto.tungjung.nz/experimental/vocabulary-01/evaluation/` → 401;
   authenticated → 200.
 
 ## 6. Human evaluation

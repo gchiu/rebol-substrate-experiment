@@ -1,0 +1,55 @@
+# GL-LANGUAGES-VOCABULARY-01 experimental preview path
+# Additive routes to paste INSIDE the existing operator-owned
+# `preview.canto.tungjung.nz { ... }` site block in /etc/caddy/Caddyfile.
+# The trusted certificate on 443 and the shared preview setup are owned by the
+# operator's root Caddy. Do not expose raw IP addresses or non-standard ports.
+#
+# If the existing site block has a site-wide basic_auth/root/file_server,
+# move that shared-preview configuration into a final catch-all `handle { ... }`
+# so these more-specific path handlers run before it. The shared preview paths
+# (/student/, /audio/, /bundles/, etc.) remain unchanged. Then validate and
+# reload the root edge as the operator (see docs/GLON-LANGUAGES-RELEASE-POLICY.md).
+#
+# Preview-only credentials: canto = existing preview student credential;
+# teacher = existing preview teacher credential. Replace hashes from the
+# operator's mode-0600 credential store for any real deployment if rotated.
+
+    redir /experimental/vocabulary-01 /experimental/vocabulary-01/evaluation/ permanent
+    redir /experimental/vocabulary-01/ /experimental/vocabulary-01/evaluation/ permanent
+
+    # Teacher-only recording upload/draft API (strip prefix; inject trusted header).
+    handle /experimental/vocabulary-01/pronunciation-review/api/recording/* {
+        uri strip_prefix /experimental/vocabulary-01
+        request_header -X-Glon-Recording-Auth
+        basic_auth {
+            teacher $2a$14$9r5iGJWq56mZvUqRYvuvVe7oH2uDe7TBi1jwSNW9yRkfPeu7nKdJ2
+        }
+        reverse_proxy 127.0.0.1:9482 {
+            header_up X-Glon-Recording-Auth "teacher"
+        }
+    }
+
+    # Pronunciation review decision API (preview/teacher credentials).
+    handle /experimental/vocabulary-01/pronunciation-review/api/* {
+        uri strip_prefix /experimental/vocabulary-01
+        basic_auth {
+            canto $2a$14$tvkB1ryN9vmLgFeBAP/V0.0OLrSGOHzSBhQDQS/t6HoGndGremLf6
+            teacher $2a$14$9r5iGJWq56mZvUqRYvuvVe7oH2uDe7TBi1jwSNW9yRkfPeu7nKdJ2
+        }
+        reverse_proxy 127.0.0.1:9482
+    }
+
+    # Static experimental preview (student/evaluation/review pages and assets),
+    # proxied to the isolated loopback preview backend with the path stripped.
+    handle /experimental/vocabulary-01/* {
+        uri strip_prefix /experimental/vocabulary-01
+        basic_auth {
+            canto $2a$14$tvkB1ryN9vmLgFeBAP/V0.0OLrSGOHzSBhQDQS/t6HoGndGremLf6
+            teacher $2a$14$9r5iGJWq56mZvUqRYvuvVe7oH2uDe7TBi1jwSNW9yRkfPeu7nKdJ2
+        }
+        reverse_proxy https://127.0.0.1:9481 {
+            transport http {
+                tls_insecure_skip_verify
+            }
+        }
+    }

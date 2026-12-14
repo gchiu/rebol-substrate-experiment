@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const assert = require('assert');
-const BASE = process.env.GLON_VOCAB_BASE || 'https://160.30.240.168:9481';
+const BASE = process.env.GLON_VOCAB_BASE || 'https://preview.canto.tungjung.nz/experimental/vocabulary-01';
 (async () => {
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--ignore-certificate-errors'] });
   const ctx = await browser.newContext({ ignoreHTTPSErrors: true, httpCredentials: { username: 'canto', password: 'test' }, viewport: { width: 1360, height: 950 } });
@@ -10,7 +10,9 @@ const BASE = process.env.GLON_VOCAB_BASE || 'https://160.30.240.168:9481';
   page.on('pageerror', e => errs.push('PAGEERR ' + e.message));
   await page.goto(BASE + '/pronunciation-review/', { waitUntil: 'networkidle' });
   await page.waitForSelector('details.group', { timeout: 10000 });
-  assert((await page.locator('a[href="/pronunciation-review/record.html"]').count()) >= 1, 'recording link on review page');
+  const reviewHtml = await page.content();
+  assert(!reviewHtml.includes('160.30.240.168') && !/:9481\b/.test(reviewHtml), 'review page must not expose raw IP/high port');
+  assert((await page.locator('a[href$="record.html"]').count()) >= 1, 'recording link on review page');
   const groups = page.locator('details.group');
   const count = await groups.count();
   console.log('rendered groups', count);
@@ -33,7 +35,12 @@ const BASE = process.env.GLON_VOCAB_BASE || 'https://160.30.240.168:9481';
   assert(zhDiff.includes('咁'));
   assert(jyutDiff.includes('gam2'));
   assert(baseDiff.join(' ').includes('gam3'));
-  assert((await audio.getAttribute('src') || '').startsWith('/audio/'));
+  const audioSrc = await audio.getAttribute('src') || '';
+  assert(audioSrc.startsWith('../audio/'), audioSrc);
+  const resolvedAudio = await audio.evaluate((el) => new URL(el.getAttribute('src'), location.href).pathname);
+  if (new URL(BASE).pathname !== '/') {
+    assert(resolvedAudio.startsWith(new URL(BASE).pathname.replace(/\/$/, '') + '/audio/'), resolvedAudio);
+  }
   // Ensure non-diff contextual tokens are not highlighted (highlight only differing syllables).
   const allJyut = await entry.locator('.jyut').locator('span.diff').count();
   assert(allJyut === jyutDiff.length);
@@ -48,9 +55,9 @@ const BASE = process.env.GLON_VOCAB_BASE || 'https://160.30.240.168:9481';
   assert(tJyutDiff.includes('teng1') && tBaseDiff.join(' ').includes('ting1'));
   // Landing page link.
   await page.goto(BASE + '/evaluation/', { waitUntil: 'networkidle' });
-  const link = await page.locator('a[href="/pronunciation-review/"]').count();
+  const link = await page.locator('a[href$="pronunciation-review/"]').count();
   assert(link >= 1);
-  assert((await page.locator('a[href="/pronunciation-review/record.html"]').count()) >= 1, 'recording link on evaluation page');
+  assert((await page.locator('a[href$="record.html"]').count()) >= 1, 'recording link on evaluation page');
   console.log('logs', errs);
   assert.equal(errs.filter(x => /PAGEERR|Error/.test(x)).length, 0);
   await browser.close();

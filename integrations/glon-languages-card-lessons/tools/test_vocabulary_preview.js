@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const assert = require('assert');
-const BASE = process.env.GLON_VOCAB_BASE || 'https://127.0.0.1:9481';
+const BASE = process.env.GLON_VOCAB_BASE || 'https://preview.canto.tungjung.nz/experimental/vocabulary-01';
 const EVIDENCE_DIR = process.env.GLON_VOCAB_EVIDENCE || '/tmp';
 
 async function newPage(browser) {

@@ -15,6 +15,12 @@ inspection, curriculum and native review, tutorial verification, and resource
 retention. Any change to a release rule must update that document in the same
 commit.
 
+Standing deployment policy (§1.1): all browser-facing development, preview and
+evaluation URLs use `https://preview.canto.tungjung.nz/...` on trusted HTTPS
+443; experimental features use separate `/experimental/<feature>/` paths
+without replacing shared preview; never expose raw IP addresses or
+non-standard ports to teachers/students; `learn.tungjung.nz` is production-only.
+
 - **Decisions are not defects.** Entries marked **[DECISION]** there are
   deliberate. To change one, write an explicit proposal that cites the entry,
   and wait for approval.

@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const assert = require('assert');
-const BASE = process.env.GLON_VOCAB_BASE || 'https://160.30.240.168:9481';
+const BASE = process.env.GLON_VOCAB_BASE || 'https://preview.canto.tungjung.nz/experimental/vocabulary-01';
 const SHOTS = process.env.GLON_VOCAB_EVIDENCE || null;
 async function waitForCard(page, needle) {
   await page.waitForFunction((n) => {
@@ -22,6 +22,11 @@ async function waitForCard(page, needle) {
   await page.goto(BASE + '/evaluation/', { waitUntil: 'networkidle' });
   const title = await page.locator('h1').innerText();
   assert(title.includes('Vocabulary-first'));
+  const htmlText = await page.content();
+  assert(!htmlText.includes('160.30.240.168'), 'evaluation page must not expose raw IP');
+  assert(!/:9481\b/.test(htmlText), 'evaluation page must not expose non-standard port URL');
+  const directLinks = await page.locator('.direct-link').allInnerTexts();
+  assert(directLinks.some(x => x.includes('https://preview.canto.tungjung.nz/experimental/vocabulary-01/student/?lesson=fsi-original-25-day-01&track=normal')), 'corrected domain lesson URL');
   const table = await page.locator('table tbody tr').allInnerTexts();
   console.log('audio-gap rows', table.length, table.map(x => x.replace(/\t/g, ' | ')));
   assert.equal(table.length, 8);

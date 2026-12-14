@@ -10,9 +10,10 @@ const PREVIEW = '/var/tmp/glon-fsi-vocab-01-preview';
 const CADDY = process.env.GLON_CADDY || '/home/graham/.local/bin/caddy';
 const CERT = '/var/tmp/glon-fsi-intermediate-preview/cert.pem';
 const KEY = '/var/tmp/glon-fsi-intermediate-preview/key.pem';
-const UI_PORT = 9581;
-const API_PORT = 9592;
-const BASE = process.env.GLON_VOCAB_BASE || `https://127.0.0.1:${UI_PORT}`;
+const UI_PORT = 9583;
+const API_PORT = 9593;
+const PREVIEW_PATH = '/experimental/vocabulary-01';
+const BASE = process.env.GLON_VOCAB_BASE || `https://127.0.0.1:${UI_PORT}${PREVIEW_PATH}`;
 const USE_EXTERNAL = !!process.env.GLON_VOCAB_BASE;
 
 function sleep(ms) {
@@ -54,6 +55,10 @@ async function waitReady(url, timeoutMs) {
 
 function makeFixture() {
   const root = fs.mkdtempSync('/var/tmp/glon-teacher-audio-ui-');
+  const sharedDir = path.join(root, 'shared-preview');
+  fs.mkdirSync(path.join(sharedDir, 'student'), { recursive: true });
+  fs.writeFileSync(path.join(sharedDir, 'student', 'index.html'),
+    '<!doctype html><title>shared preview</title><script>try{localStorage.setItem("glon-l3-profiles-v1","shared-value")}catch(_){}</script><h1>SHARED_PREVIEW_OK</h1>');
   const prDir = path.join(root, 'pronunciation-review');
   const audioDir = path.join(root, 'audio');
   fs.mkdirSync(prDir, { recursive: true });
@@ -64,6 +69,13 @@ function makeFixture() {
   }
   fs.copyFileSync(path.join(PREVIEW, 'lexicon.json'), path.join(root, 'lexicon.json'));
   fs.copyFileSync(path.join(PREVIEW, 'audio/manifest.json'), path.join(audioDir, 'manifest.json'));
+  for (const fn of ['version.js', 'register-sw.js', 'sw.js']) {
+    fs.copyFileSync(path.join(PREVIEW, fn), path.join(root, fn));
+  }
+  const pathTestDir = path.join(root, 'path-test');
+  fs.mkdirSync(pathTestDir, { recursive: true });
+  fs.writeFileSync(path.join(pathTestDir, 'index.html'),
+    '<!doctype html><title>path isolation</title><script src="../version.js"></script><script src="../register-sw.js"></script><h1>PATH_TEST_OK</h1>');
   for (const fn of fs.readdirSync(path.join(PREVIEW, 'audio'))) {
     if (fn.endsWith('.wav')) {
       fs.symlinkSync(path.join(PREVIEW, 'audio', fn), path.join(audioDir, fn));
@@ -81,7 +93,10 @@ function makeFixture() {
 }
 https://127.0.0.1:${UI_PORT} {
     tls ${CERT} ${KEY}
-    handle /pronunciation-review/api/recording/* {
+    redir /experimental/vocabulary-01 /experimental/vocabulary-01/evaluation/ permanent
+    redir /experimental/vocabulary-01/ /experimental/vocabulary-01/evaluation/ permanent
+    handle /experimental/vocabulary-01/pronunciation-review/api/recording/* {
+        uri strip_prefix /experimental/vocabulary-01
         request_header -X-Glon-Recording-Auth
         basic_auth {
             teacher ${teacherHash}
@@ -90,15 +105,18 @@ https://127.0.0.1:${UI_PORT} {
             header_up X-Glon-Recording-Auth "teacher"
         }
     }
-    handle /pronunciation-review/api/* {
+    handle /experimental/vocabulary-01/pronunciation-review/api/* {
+        uri strip_prefix /experimental/vocabulary-01
         basic_auth {
             canto ${cantoHash}
             teacher ${teacherHash}
         }
         reverse_proxy 127.0.0.1:${API_PORT}
     }
-    handle /pronunciation-review/record* {
+    handle /experimental/vocabulary-01/* {
+        uri strip_prefix /experimental/vocabulary-01
         basic_auth {
+            canto ${cantoHash}
             teacher ${teacherHash}
         }
         root * ${root}
@@ -110,7 +128,7 @@ https://127.0.0.1:${UI_PORT} {
             canto ${cantoHash}
             teacher ${teacherHash}
         }
-        root * ${root}
+        root * ${sharedDir}
         file_server
         encode gzip
     }
@@ -157,6 +175,8 @@ async function runChecks() {
     page.on('pageerror', e => errs.push('PAGEERR ' + e.message));
     await page.goto(BASE + '/pronunciation-review/record.html', { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.getElementById('current-han').textContent.trim().length > 0, null, { timeout: 10000 });
+    const recordHtml = await page.content();
+    assert(!recordHtml.includes('160.30.240.168') && !/:9481\b/.test(recordHtml), 'record page must not expose raw IP/high port');
     console.log('initial:', await page.locator('#queue-pos').innerText(), '|', await page.locator('#current-han').innerText(), '|', await page.locator('#current-gloss').innerText());
     assert.equal(await page.locator('#current-han').innerText(), '勤力');
     assert.equal(await page.locator('#jyutping-input').inputValue(), 'kan4 lik6');
@@ -211,6 +231,13 @@ async function runChecks() {
     assert(/0\s+DRAFTS PENDING APPROVAL/i.test(stats2));
     assert(/1\s+APPROVED/i.test(stats2));
     assert((await page.locator('#approved').innerText()).includes('勤力'));
+    const publishedButton = page.locator('#approved [data-published-listen]').first();
+    const publishedHref = await publishedButton.getAttribute('data-published-listen');
+    assert(publishedHref.startsWith('../audio/'), publishedHref);
+    const publishedPath = await publishedButton.evaluate((el) => new URL(el.getAttribute('data-published-listen'), location.href).pathname);
+    assert(publishedPath.includes(PREVIEW_PATH + '/audio/'), publishedPath);
+    const publishedStatus = await page.evaluate(async (u) => (await fetch(u)).status, publishedHref);
+    assert.equal(publishedStatus, 200);
 
     // Record next (讀書), save draft, then use draft Re-record to discard and reselect it.
     await page.locator('#btn-record').click();
@@ -264,6 +291,26 @@ async function runChecks() {
     await mp.waitForFunction(() => document.getElementById('rec-status').textContent.includes('Recording ready'), null, { timeout: 8000 });
     assert(await mp.locator('#btn-save').isEnabled());
     console.log('mobile recording ready:', await mp.locator('#record-meta').innerText());
+
+    // Path isolation: the experimental path must not overwrite shared preview
+    // storage at /student/, while /student/ continues serving shared preview.
+    await mp.goto(BASE.replace(PREVIEW_PATH, '') + '/student/', { waitUntil: 'networkidle' });
+    assert((await mp.locator('h1').innerText()).includes('SHARED_PREVIEW_OK'));
+    await mp.evaluate(() => localStorage.setItem('glon-l3-profiles-v1', 'shared-value'));
+    await mp.goto(BASE + '/path-test/', { waitUntil: 'networkidle' });
+    await mp.evaluate(() => localStorage.setItem('glon-l3-profiles-v1', 'experimental-value'));
+    const scopedKeys = await mp.evaluate(() => Object.keys(localStorage));
+    assert(scopedKeys.some((k) => k.startsWith('glon-scope:experimental_vocabulary-01:glon-l3-profiles-v1')), JSON.stringify(scopedKeys));
+    await mp.waitForTimeout(500);
+    const regs = await mp.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).map(r => r.scope));
+    console.log('service worker scopes:', regs);
+    assert(regs.some((sc) => sc.endsWith('/experimental/vocabulary-01/')), JSON.stringify(regs));
+    assert(!regs.some((sc) => new URL(sc).pathname === '/'), JSON.stringify(regs));
+    await mp.goto(BASE.replace(PREVIEW_PATH, '') + '/student/', { waitUntil: 'networkidle' });
+    assert.equal(await mp.evaluate(() => localStorage.getItem('glon-l3-profiles-v1')), 'shared-value');
+    await mp.goto(BASE + '/path-test/', { waitUntil: 'networkidle' });
+    assert.equal(await mp.evaluate(() => localStorage.getItem('glon-l3-profiles-v1')), 'experimental-value');
+    console.log('path isolation: shared /student/ preserved; experimental storage and SW scope isolated');
   } finally {
     await browser.close();
   }

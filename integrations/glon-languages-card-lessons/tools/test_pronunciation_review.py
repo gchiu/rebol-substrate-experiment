@@ -64,7 +64,7 @@ def main():
         assert sample["traditional"] == "雖然我返工好忙，但係我每晚都聽廣東話。"
         diffs = [t for t in sample["contextualTokens"] if t.get("differs")]
         assert len(diffs) == 1 and diffs[0]["syllable"] == "teng1" and diffs[0]["baseReading"] == "ting1", diffs
-        assert sample["audio"]["url"].startswith("/audio/"), sample["audio"]
+        assert sample["audio"]["url"].startswith("../audio/"), sample["audio"]
         print("state: 209 entries / 281 occurrences / 64 groups; sample diff/audio payload OK")
 
         # Accept a repeated group (30 occurrences) without changing contextual text.

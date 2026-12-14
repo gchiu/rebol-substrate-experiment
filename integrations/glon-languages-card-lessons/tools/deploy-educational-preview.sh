@@ -6,8 +6,11 @@
 #   tools/deploy-educational-preview.sh /path/to/prepared/web
 #
 # Environment:
-#   PREVIEW_AUTH        Basic auth for the port-9466 preview (default canto:test)
-#   PREVIEW_TRUST_AUTH  Basic auth for preview.canto.tungjung.nz (if available)
+#   PREVIEW_AUTH        Basic auth for the internal loopback preview (default canto:test)
+#   PREVIEW_TRUST_AUTH  Basic auth for the trusted preview.canto.tungjung.nz URL (if available)
+#   PREVIEW_LOOPBACK    Internal loopback preview URL (default https://127.0.0.1:9466)
+# Browser-facing URLs are always https://preview.canto.tungjung.nz (trusted 443);
+# loopback/high-port checks are internal operations only.
 #   PREVIEW_KEEP        Number of old releases to retain (default 3)
 #   PREVIEW_LESSON_COUNT Expected curriculum lesson count (default 50)
 set -eu
@@ -18,7 +21,7 @@ PREVIEW_KEEP=${PREVIEW_KEEP:-3}
 CUR=/var/tmp/glon-fsi-preview-current
 RELROOT=/var/tmp/glon-fsi-preview-releases
 TRUSTED=https://preview.canto.tungjung.nz
-PORT9466=https://160.30.240.168:9466
+PORT9466=${PREVIEW_LOOPBACK:-https://127.0.0.1:9466}
 
 [ -f "$WEB_DIR/version.js" ] || { echo "missing $WEB_DIR/version.js" >&2; exit 2; }
 BUILD=$(sed -n 's/.*__GLON_BUILD__ = "\([^"]*\)".*/\1/p' "$WEB_DIR/version.js" | head -1)
@@ -75,13 +78,13 @@ verify_url() {
 }
 
 echo "active root: $CUR -> $(readlink "$CUR")"
-verify_url "$PORT9466" "$PREVIEW_AUTH" "port-9466"
+verify_url "$PORT9466" "$PREVIEW_AUTH" "internal-loopback"
 if [ -n "${PREVIEW_TRUST_AUTH:-}" ]; then
   verify_url "$TRUSTED" "$PREVIEW_TRUST_AUTH" "trusted-hostname"
 else
   code=$(curl -sS -o /dev/null -w '%{http_code}' "$TRUSTED/version.js" || true)
   if [ "$code" = "401" ]; then
-    echo "trusted-hostname: authentication not supplied; skipped (401 preserved)" >&2
+    echo "trusted-hostname (https://preview.canto.tungjung.nz): authentication not supplied; skipped (401 preserved)" >&2
   else
     echo "trusted-hostname: unexpected status $code without credentials" >&2
     exit 1

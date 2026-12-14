@@ -1,12 +1,14 @@
 # GL-LANGUAGES-PRONUNCIATION-REVIEW-01 — teacher pronunciation-review facility
 
+> **Deployment URL update (2026-12-14):** browser-facing development/evaluation URLs follow standing policy §1.1 of `docs/GLON-LANGUAGES-RELEASE-POLICY.md` — only trusted HTTPS on `https://preview.canto.tungjung.nz/experimental/vocabulary-01/...`; raw IPs and non-standard ports are internal loopback backends, not teacher/student URLs. `learn.tungjung.nz` is production-only.
+
 > Extended by `GL-LANGUAGES-TEACHER-AUDIO-01.md` with the teacher-only browser
 > recording facility for missing vocabulary audio
-> (`/pronunciation-review/record.html`, build `20261214-teacher-audio-01`).
+> (`/pronunciation-review/record.html`, build `20261214-preview-path-01`).
 
 Date: 2026-12-14
 Branch: `vocabulary-01`
-Preview build: `20261214-vocab-01d`
+Preview build: `20261214-preview-path-01`
 Scope: isolated vocabulary preview only; shared preview (9466), live pilot-10
 classroom/SQLite (9470/9476), runtime and canonical lesson source unchanged.
 No other lessons were regenerated or converted.
@@ -16,10 +18,10 @@ No other lessons were regenerated or converted.
 Authenticated HTTPS URL (same preview basic-auth credentials):
 
 ```text
-https://160.30.240.168:9481/pronunciation-review/
+https://preview.canto.tungjung.nz/experimental/vocabulary-01/pronunciation-review/
 ```
 
-It is linked from the evaluation landing page `/evaluation/`.
+It is linked from the vocabulary evaluation landing page under the same `/experimental/vocabulary-01/` preview path.
 
 ### Queue shape
 
@@ -64,8 +66,8 @@ entries / 281 occurrences are pending.
 ### Persistence and provenance
 
 The isolated preview service (`pronunciation-review/server.py`, bound to
-`127.0.0.1:9482`, reverse-proxied by Caddy under
-`/pronunciation-review/api/*`) writes atomically to:
+`127.0.0.1:9482`, reverse-proxied by the trusted preview path
+`/experimental/vocabulary-01/pronunciation-review/api/*`) writes atomically to:
 
 - `/var/tmp/glon-fsi-vocab-01-preview/lexicon.json`
 - `/var/tmp/glon-fsi-vocab-01-preview/pronunciation-decisions.json`

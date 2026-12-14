@@ -1,8 +1,10 @@
 # GL-LANGUAGES-TEACHER-AUDIO-01 — browser recording for missing vocabulary audio
 
+> **Deployment URL update (2026-12-14):** browser-facing development/evaluation URLs follow standing policy §1.1 of `docs/GLON-LANGUAGES-RELEASE-POLICY.md` — only trusted HTTPS on `https://preview.canto.tungjung.nz/experimental/vocabulary-01/...`; raw IPs and non-standard ports are internal loopback backends, not teacher/student URLs. `learn.tungjung.nz` is production-only.
+
 Date: 2026-12-14
 Branch: `vocabulary-01`
-Preview build: `20261214-teacher-audio-01`
+Preview build: `20261214-preview-path-01`
 Scope: isolated vocabulary preview only. Shared preview (9466), live pilot-10
 classroom/SQLite (9470/9476), runtime and canonical curriculum were not changed.
 
@@ -11,13 +13,14 @@ classroom/SQLite (9470/9476), runtime and canonical curriculum were not changed.
 Teacher-reviewed recording page (teacher authentication required):
 
 ```text
-https://160.30.240.168:9481/pronunciation-review/record.html
+https://preview.canto.tungjung.nz/experimental/vocabulary-01/pronunciation-review/record.html
 ```
 
-It is linked from `/evaluation/` and `/pronunciation-review/`. The existing
-pronunciation-review page `/pronunciation-review/` continues to use the
-preview credential (`canto`/`test`); the recording page and recording endpoints
-require the teacher credential (`teacher`/`test`) on this isolated preview.
+It is linked from the vocabulary evaluation landing page and pronunciation
+review page under the same `/experimental/vocabulary-01/` path. The existing
+pronunciation-review page continues to use the preview credential
+(`canto`/`test`); the recording page and recording endpoints require the
+teacher credential (`teacher`/`test`) on this preview.
 
 ### Initial queue
 
@@ -178,21 +181,20 @@ HTTPS/device notes:
 - capture uses Web Audio/MediaRecorder APIs present on current desktop Chrome,
   Android Chrome and iPhone Safari; the fallback path covers browsers without
   `createScriptProcessor`/raw capture;
-- the isolated preview URL uses the existing preview certificate (IP SAN
-  `160.30.240.168` plus localhost); for real iPhone/Android microphone use the
-  device must trust the preview certificate (or the page must be hosted under
-  the trusted `preview.canto.tungjung.nz` hostname). The shared trusted
-  hostname currently serves the shared preview root and its root Caddy auth is
-  operator-managed; it was not modified in this isolated task. **Trusted
-  public HTTPS is therefore an operator deployment step for this isolated
-  preview**: install an operator route/certificate for
-  `/pronunciation-review/record*` and `/pronunciation-review/api/recording/*`
-  on the trusted hostname (keeping the teacher basic-auth and internal
-  `X-Glon-Recording-Auth` header), or install/trust the preview certificate on
-  the teacher test devices. The browser tests used HTTPS with Chromium desktop
-  and Android-like mobile emulation and fake microphone capture; physical
-  iPhone Safari remains for teacher acceptance once certificate trust is in
-  place.
+- under the standing deployment policy (§1.1 of
+  `docs/GLON-LANGUAGES-RELEASE-POLICY.md`), the teacher URL is the trusted
+  domain path above on standard HTTPS 443. Raw IP addresses and non-standard
+  ports are never teacher/student URLs. The loopback preview backend
+  (`127.0.0.1:9481`) and recording API (`127.0.0.1:9482`) are internal only;
+  the operator-owned root Caddy on `preview.canto.tungjung.nz` routes
+  `/experimental/vocabulary-01/` with teacher auth and the internal
+  `X-Glon-Recording-Auth` header using
+  `vocabulary/evaluation/preview.canto.tungjung.nz.caddy`;
+- the path and API changes were verified on a loopback path-prefix fixture
+  (Chromium desktop + Android-like mobile emulation, fake microphone, plus
+  same-origin shared-preview storage/SW isolation). Applying/reloading the
+  root Caddy route is the operator-owned live step; physical iPhone Safari
+  acceptance follows on the trusted hostname path once the route is live.
 
 ## 5. Verification
 
@@ -208,24 +210,30 @@ HTTPS/device notes:
   - subsequent builder run preserves approved recording/pronunciation and
     mandatory validator passes.
 - `test_teacher_audio_ui.js` (self-contained temp preview copy + Caddy HTTPS
-  teacher route; Chromium desktop + Android-like mobile emulation, fake
-  microphone) → `TEACHER_AUDIO_UI_OK`:
+  `/experimental/vocabulary-01/` path fixture; Chromium desktop + Android-like
+  mobile emulation, fake microphone) → `TEACHER_AUDIO_UI_OK`:
   - exact eight-entry queue, control buttons, Record/Stop/Listen/Re-record,
     editable Jyutping before save, Save & Next advances to 讀書, correction
     badge/provenance in draft, draft Listen, Approve & publish, approved card,
     draft Re-record returns entry to queue with form refreshed, second draft
     discard returns queue, mobile no horizontal overflow and microphone capture
-    ready.
+    ready;
+  - same-origin path isolation: shared `/student/` still serves shared preview,
+    shared preview storage value preserved, experimental storage key namespaced
+    (`glon-scope:experimental_vocabulary-01:`), service-worker scope limited to
+    `/experimental/vocabulary-01/`.
 - Existing pronunciation-review API/UI tests were re-run after integration:
   `PRONUNCIATION_REVIEW_API_OK` (209/281/64, decisions, builder) and
   `PRONUNCIATION_REVIEW_UI_OK` (64 groups, highlights, audio, links).
-- Live isolated preview checks (after copying server/UI/Caddyfile and
-  restarting only the isolated API and Caddy):
+- Live isolated backend checks (loopback-only after path policy update):
   - teacher recording page/state: 200 with `teacher:test`, 401 with
     `canto:test`/no auth; direct API 127.0.0.1:9482 without header 403;
   - recording state: scope 22, missing 8, drafts 0, approved 0, 139 missing
     outside scope; clean preview has no `recordings.json` and no drafts;
-  - shared preview 9466, pilot-10 9470/9476 and runtime files untouched.
+  - path-prefix loopback fixture verified evaluation, student, pronunciation
+    review and teacher recording pages under `/experimental/vocabulary-01/`;
+  - shared preview, pilot-10 and runtime files untouched; live root-edge route
+    application/reload remains operator-owned per §1.1.
 
 ### Commands
 
@@ -244,7 +252,8 @@ NODE_PATH=/var/tmp/pw/node_modules \
 - `.../pronunciation-review/index.html` (link added)
 - `.../pronunciation-review/selection.json`
 - `.../evaluation/index.html` (facility card + link)
-- `.../evaluation/Caddyfile` (teacher-only recording path)
+- `.../evaluation/Caddyfile` (internal loopback backend)
+- `.../evaluation/preview.canto.tungjung.nz.caddy` (additive trusted preview path routes)
 - `.../tools/test_teacher_audio.py`, `.../tools/test_teacher_audio_ui.js`
 - `integrations/glon-languages-card-lessons/tools/build_vocabulary_preview.py`
   (approved teacher recording replay + pronunciation propagation; mandatory

@@ -1,3 +1,8 @@
+# Internal loopback backend for the isolated vocabulary experimental preview.
+# This is NOT a teacher/student URL: raw IPs and non-standard ports are not
+# browser-facing. The trusted browser-facing route is the additive path snippet
+# in preview.canto.tungjung.nz.caddy, applied to the operator-owned root Caddy
+# on preview.canto.tungjung.nz (443).
 {
     admin off
     auto_https off
@@ -5,7 +10,8 @@
         protocols h1 h2
     }
 }
-https://160.30.240.168:9481, https://127.0.0.1:9481 {
+https://127.0.0.1:9481 {
+    bind 127.0.0.1
     tls /var/tmp/glon-fsi-intermediate-preview/cert.pem /var/tmp/glon-fsi-intermediate-preview/key.pem
 
     handle /pronunciation-review/api/recording/* {

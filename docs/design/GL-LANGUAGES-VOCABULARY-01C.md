@@ -1,5 +1,7 @@
 # GL-LANGUAGES-VOCABULARY-01C — constructed-answer Jyutping audit and validation
 
+> **Deployment URL update (2026-12-14):** browser-facing development/evaluation URLs follow standing policy §1.1 of `docs/GLON-LANGUAGES-RELEASE-POLICY.md` — only trusted HTTPS on `https://preview.canto.tungjung.nz/experimental/vocabulary-01/...`; raw IPs and non-standard ports are internal loopback backends, not teacher/student URLs. `learn.tungjung.nz` is production-only.
+
 > Teacher-facing review facility for the 209 flagged entries:
 > `GL-LANGUAGES-PRONUNCIATION-REVIEW-01.md` (build `20261214-vocab-01d`).
 
@@ -204,9 +206,9 @@ lessons / 1,354 target cards:
 Preview remains at the same authenticated HTTPS URLs, now build
 `20261214-vocab-01c`:
 
-- `https://160.30.240.168:9481/evaluation/`
-- `https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=normal`
-- `https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=fast`
+- `https://preview.canto.tungjung.nz/experimental/vocabulary-01/evaluation/`
+- `https://preview.canto.tungjung.nz/experimental/vocabulary-01/student/?lesson=fsi-original-25-day-01&track=normal`
+- `https://preview.canto.tungjung.nz/experimental/vocabulary-01/student/?lesson=fsi-original-25-day-01&track=fast`
 
 Cumulative player/deployment patch:
 `integrations/glon-languages-card-lessons/vocabulary/player-vocab-01c.patch`.

@@ -1,8 +1,8 @@
 # Glon Languages release policy
 
 Status: **authoritative**
-Version: 1.0
-Date: 2026-12-10
+Version: 1.1
+Date: 2026-12-14
 Owner: human operator
 Applies to: Glon Languages curriculum preview, accounts staging/student
 classroom, public production, runtime integration used by those releases, and
@@ -11,7 +11,7 @@ all tutorial, account, persistence and content changes.
 This document consolidates the release rules previously spread across
 `AGENTS.md`, `MEMORY.md`, design reports, independent acceptance reports and
 OpenViking records. Where this policy and an older instruction disagree, this
-policy wins and the older instruction is recorded in §12 as resolved.
+policy wins and the older instruction is recorded in §15 as resolved.
 
 Git is the authoritative version-controlled source for this policy and its
 evidence. OpenViking is the discovery and engineering-context index. A
@@ -26,9 +26,10 @@ A release that changes a rule without updating this policy is not compliant.
 
 | Class | Purpose | Authentication | Current example |
 |---|---|---|---|
-| **Curriculum preview** | Present and review lessons and player changes without student accounts | Optional shared preview credential | `https://160.30.240.168:9466/student/` |
-| **Student classroom / pilot** | Real learners, accounts, progress, SRS, teacher administration | Student app login; separate teacher boundary | `https://learn.tungjung.nz:9456/student/` |
-| **Public production** | Publicly reachable service on standard HTTPS | Student app login; separate teacher boundary | `https://canto.tungjung.nz/` |
+| **Curriculum preview** | Present and review lessons and player changes without student accounts | Optional shared preview credential | `https://preview.canto.tungjung.nz/student/` |
+| **Experimental preview** | Isolated development/evaluation feature mounted on a separate path without replacing shared preview | Preview credential; teacher-only paths require teacher auth | `https://preview.canto.tungjung.nz/experimental/vocabulary-01/` |
+| **Student classroom / pilot** | Real learners, accounts, progress, SRS, teacher administration | Student app login; separate teacher boundary | `https://learn.tungjung.nz/student/` (production hostname only) |
+| **Public production** | Publicly reachable service on standard HTTPS | Student app login; separate teacher boundary | `https://learn.tungjung.nz/` |
 | **Runtime integration** | Build and accept the Glon runtime used by a release | Not a learner service | `integration/runtime-sqlite-reply-containment` |
 
 The preview and the classroom are **separate releases with separate build
@@ -38,6 +39,76 @@ The classroom must never be replaced wholesale by the preview tree. See §7.
 “Release” below means a named build and all of its static assets, application
 code, curriculum, content, runtime binary, Caddy configuration and service
 units. A change to any of those is a new release.
+
+### 1.1 Standing deployment and URL policy (2026-12-14)
+
+This subsection is normative for every Glon Languages development, preview,
+evaluation, teacher and student interface.
+
+1. **Trusted preview origin only.** All browser-facing development, preview
+   and evaluation URLs use `https://preview.canto.tungjung.nz/...` on standard
+   HTTPS port 443 with a publicly trusted certificate. The shared preview
+   remains at `https://preview.canto.tungjung.nz/student/` and its existing
+   paths and functionality are preserved.
+2. **Separate experimental paths.** An experimental feature that needs its own
+   assets, API or auth boundary is mounted under a path-isolated prefix:
+   `https://preview.canto.tungjung.nz/experimental/<feature>/`. It must not
+   replace the shared preview root, its `/student/` application, its service
+   worker scope, its storage keys or its credentials. The current vocabulary
+   experiment uses `/experimental/vocabulary-01/`.
+3. **Trusted HTTPS for every teacher/student interface.** No teacher or
+   student is asked to accept a self-signed certificate, use `-k`, ignore a
+   certificate warning, or browse an app over plain HTTP. Certificate-ignoring
+   browsers are permitted only inside isolated automated tests against a
+   loopback fixture, never as a user-facing URL.
+4. **No raw IPs or non-standard ports in browser-facing URLs.** Never publish,
+   link, document or hand a teacher/student an address such as
+   `https://160.30.240.168:9481/...`, `:9466`, `:9456` or `:9470`. Loopback
+   and high-port listeners are internal implementation/test backends only;
+   they must bind loopback where practical and must not appear in UI, lesson,
+   evaluation, teacher or student URLs. Standard `:443` is omitted from URLs.
+5. **`learn.tungjung.nz` is production-only.** Do not host preview,
+   experimental, staging, evaluation or test-account flows on
+   `learn.tungjung.nz` and do not use it as a development URL. Production
+   remains `https://learn.tungjung.nz/`; existing legacy production hostnames
+   must not be used for development or evaluation either.
+6. **Path isolation mechanics.** Experimental features on the shared preview
+   origin must use relative asset/API URLs under their prefix, a path-scoped
+   service-worker registration and cache namespace, namespaced
+   `localStorage`/`sessionStorage` keys so shared preview state is not
+   overwritten, and path-specific auth boundaries (teacher-only recording
+   routes keep teacher basic auth and the internal recording header).
+7. **Operator-owned edge.** The root Caddy on port 443 is operator-owned.
+   Implementation agents prepare reviewed additive Caddy snippets in Git, e.g.
+   `integrations/glon-languages-card-lessons/vocabulary/evaluation/preview.canto.tungjung.nz.caddy`.
+   Live completion requires the operator to apply/reload the root edge and
+   verify the trusted hostname path; a loopback fixture or self-signed check
+   does not satisfy that live gate.
+
+Canonical vocabulary experiment URLs after this policy:
+
+```text
+Evaluation landing:
+  https://preview.canto.tungjung.nz/experimental/vocabulary-01/evaluation/
+
+Normal lesson (61 cards):
+  https://preview.canto.tungjung.nz/experimental/vocabulary-01/student/?lesson=fsi-original-25-day-01&track=normal
+
+Fast lesson (53 cards):
+  https://preview.canto.tungjung.nz/experimental/vocabulary-01/student/?lesson=fsi-original-25-day-01&track=fast
+
+Teacher pronunciation review:
+  https://preview.canto.tungjung.nz/experimental/vocabulary-01/pronunciation-review/
+
+Teacher audio recording:
+  https://preview.canto.tungjung.nz/experimental/vocabulary-01/pronunciation-review/record.html
+
+Shared curriculum preview (existing, preserved):
+  https://preview.canto.tungjung.nz/student/
+
+Production only (never development/evaluation):
+  https://learn.tungjung.nz/student/
+```
 
 ---
 
@@ -79,15 +150,17 @@ improvement (not a gate for the class shown unless stated).
 | G7 | Rollback snapshot and rehearsed rollback path | M | M | M | §8 |
 | G8 | Authentication/isolation checks; no shared teacher credential | M | M | M | §9 |
 | G9 | Persistent service units, enabled at boot, restart count recorded | R | M | M | §10 |
-| G10 | Publicly trusted TLS on 443 verified in an ordinary browser | — | D* | M | §10 |
+| G10 | Publicly trusted TLS on 443 verified in an ordinary browser | M | M | M | §1.1, §10 |
 | G11 | Service-log and restart-count inspection after deployment | M | M | M | §11 |
 | G12 | Curriculum coverage statement and native-review register | R | M | M | §12 |
 | G13 | Tutorial regenerated and verified against the exact build | R | M** | M | §13 |
 | G14 | Resource and backup-retention check | R | M | M | §14 |
 | G15 | Operator authorisation and recorded release decision | — | M | M | §2 |
 
-\* The five-student pilot may run on a high-port staging certificate only while
-it is explicitly a pilot. It must never be described as publicly trusted.
+\* High-port staging listeners are internal backends only and are never a
+teacher/student URL. Every teacher/student interface must present a publicly
+trusted 443 certificate; internal loopback fixtures are exempt from user-facing
+URL checks.
 \** Mandatory if the tutorial is linked or shown to pilot students. If the
 tutorial is hidden, the release record must say so and G13 remains open for
 public production.
@@ -242,9 +315,9 @@ A pilot is approved only when:
    if it is linked to students.
 10. The operator authorises the pilot in writing.
 
-A high-port staging certificate is acceptable for a pilot only. It is not a
-public release, must not be called publicly trusted, and must not be indexed as
-a public learner endpoint.
+A high-port staging certificate is not acceptable for any teacher/student
+interface under §1.1; it may be used only for internal loopback services that
+users never browse. `learn.tungjung.nz` remains production-only.
 
 ### 6.2 Public production
 
@@ -304,6 +377,10 @@ production site, or by a passing implementation test.
    review grading and cloud saving.
 7. A preview build may be newer than the classroom. That is normal. It is not
    evidence that the classroom has the change.
+8. Experimental previews on `preview.canto.tungjung.nz` use separate
+   `/experimental/<feature>/` paths and isolated storage/service-worker scopes
+   as required by §1.1; they must not overwrite the shared preview root or
+   promote content to production/`learn.tungjung.nz` without the normal gates.
 
 ---
 
@@ -363,9 +440,12 @@ student login. Static-only rollback does not require a database restore.
 
 1. Student authentication is the application login. Teacher authentication is
    the Caddy basic-auth boundary. They are separate.
-2. The teacher-only paths (`/classroom/*`, `/api/teacher/*`, `/author/*`) must
-   require the teacher credential. Caddy sets `X-Glon-Teacher` only after
-   authentication and strips client-supplied copies.
+2. The teacher-only paths (`/classroom/*`, `/api/teacher/*`, `/author/*`, and
+   experimental teacher recording routes such as
+   `/experimental/vocabulary-01/pronunciation-review/api/recording/*` and
+   `/pronunciation-review/record*`) must require the teacher credential. Caddy
+   strips client-supplied internal headers and injects them only after
+   authentication (for example `X-Glon-Teacher` / `X-Glon-Recording-Auth`).
 3. The backend trusts that internal header only on loopback. It must remain
    bound to loopback and must never be exposed publicly. A stronger app-level
    teacher credential is a recommendation, not a pilot substitute for the
@@ -397,14 +477,16 @@ student login. Static-only rollback does not require a database restore.
 3. Record `ActiveState`, `NRestarts`, `ExecStart`, unit-file hash and the
    controlled-restart result. `NRestarts=0` after a deliberate restart is the
    expected baseline; an unexplained increase blocks sign-off.
-4. The five-student pilot may use a hostname-matching certificate from the
-   staging Caddy local CA on a high port. The public hostname requires a
-   publicly trusted certificate on 443, obtained by the root edge, with an
-   ordinary-browser check.
-5. The public edge configuration is operator-owned. Implementation agents may
-   prepare a site block but may not claim public completion until DNS resolves,
-   the root edge is reloaded and a browser validates the certificate and the
-   student/teacher boundaries.
+4. Every teacher/student browser interface uses a publicly trusted certificate
+   on standard HTTPS port 443, verified in an ordinary browser against a
+   domain name (`preview.canto.tungjung.nz` for preview/evaluation;
+   `learn.tungjung.nz` for production only). Self-signed/high-port listeners
+   are internal loopback backends only and must not be exposed in URLs (§1.1).
+5. The root edge configuration is operator-owned. Implementation agents may
+   prepare additive path/site snippets in Git but may not claim live completion
+   until DNS resolves, the operator reloads the root edge, and a browser
+   validates the trusted certificate, path isolation, shared-preview
+   preservation and the student/teacher boundaries.
 6. Certificate expiry and renewal are monitored. A certificate with only hours
    of life is a staging certificate, not a public release certificate.
 7. After a reboot or restart, verify the service, the database, one student
@@ -519,7 +601,8 @@ instructions rather than silently choosing one.
 | **Acceptance baseline** | `4d752d41` (SRS7/SRS8) vs `66ebe33e` (SRS8/SRS9) vs `828adf11` (runtime integration) | `66ebe33e` / tree `7ad35789` is the frozen gate. `4d752d41` is historical. `48d7ad02` and `828adf11` are additive evidence, not a replacement gate. |
 | **Runtime identity** | `a4133ff6` (SRS6–SRS8) vs `df12b5f` (SRS9 integration) vs older production `c94eb7e2` | The current pilot uses `df12b5f` rebuilt at `-O2` with the `server` profile. `a4133ff6` is historical. The old production runtime is not the current release. No canonical merge without D1 correction and approval. |
 | **D1** | Runtime containment gives PASS for the SRS9 pilot server profile; D1 is still uncorrected | PASS applies only to the `server` profile. Constrained and canonical profiles remain blocked until D1 uses the managed-heap limit. Do not generalise the pilot PASS to a canonical runtime. |
-| **TLS** | Staging local CA vs production Let's Encrypt vs future `learn.tungjung.nz` | A local CA is acceptable only for a high-port pilot and must be labelled as such. Public production and the public learner hostname require a publicly trusted 443 certificate verified in an ordinary browser. |
+| **Browser-facing URLs / domains** | Older docs use `https://160.30.240.168:9481`, `https://160.30.240.168:9466`, `learn.tungjung.nz:9456` and other high ports | Superseded by §1.1 (2026-12-14): browser-facing development/evaluation uses only `https://preview.canto.tungjung.nz/...` on trusted 443; experimental features use `/experimental/<feature>/` paths; no raw IPs or non-standard ports in teacher/student URLs; `learn.tungjung.nz` is production-only. |
+| **TLS** | Staging local CA / high-port pilot vs trusted 443 everywhere | Every teacher/student interface requires a publicly trusted 443 certificate under §1.1; self-signed/high-port listeners are internal loopback backends only. Production uses `learn.tungjung.nz`; preview/evaluation uses `preview.canto.tungjung.nz`. |
 | **Service units** | Early deployments used transient `systemd-run`; later deployments use persistent units | Persistent, enabled units are mandatory for pilot and public. Transient units may be used only for disposable experiments, never described as a release service. |
 | **Teacher credentials** | Older docs use `teacher:test` / `canto:test`; current setup has a private teacher password | `teacher:test` is disabled and must not return. The teacher credential is private and separate. `canto:test` is staging-only and must not be the public student credential. |
 | **Pilot account state** | One pilot record says the five accounts are active; a later safety paragraph says they are quarantined | The database and teacher dashboard are authoritative: `pilot01`–`pilot04` and `graham` active with zero rows; `pilot05` quarantined. The prose error must be corrected in the release record. |
@@ -546,6 +629,7 @@ a link to evidence.
 [ ] Database backup, integrity_check, counts and SHA-256 recorded
 [ ] Restore rehearsal on an isolated copy passed
 [ ] Rollback package and rollback rehearsal recorded
+[ ] Domain/URL policy: trusted https://preview.canto.tungjung.nz path (no raw IP/port); learn.tungjung.nz production-only
 [ ] Student login, teacher login and teacher-path isolation tested
 [ ] Lesson progression, reveal, dictionary, audio tested
 [ ] Review grading and cloud save/reload tested
@@ -640,7 +724,7 @@ This snapshot is context, not a substitute for the release record.
 
 | Area | Status |
 |---|---|
-| Curriculum preview | Build `20261210-player-ux-02` on 9466; corrected prompt roles, 720×450 character panel and tutorial `tut-20261211` verified |
+| Curriculum preview | Shared root build `20261210-player-ux-02` remains at `https://preview.canto.tungjung.nz/student/`; vocabulary experiment build `20261214-preview-path-01` is path-ready under `https://preview.canto.tungjung.nz/experimental/vocabulary-01/` (root-edge route operator-owned; no IP/high-port user URLs) |
 | Student classroom pilot | Build `20261211-srs9-pilot-09` deployed 2026-12-12 with teacher management restored (same-origin POST 200, foreign 403); 5 genuine active, 224 archived, 2 quarantined; pre-deployment backup retained; old tabs must reload |
 | Shared-device privacy | pilot-09 deployed: per-account local profiles with migration, signed-out lock hiding all progress, account-only profile UI, stale-tab session/CSRF fence, pending-queue merge and PBKDF2 offline unlock; independent acceptance PASS `4fc001a0`; superseded candidates stopped and copied accounts disabled |
 | Student PWA | pilot-08 candidate: student-only manifest and `粵` icon set (192/512 any+maskable, Apple, favicon), standalone display, iOS metadata; Chromium installability errors 0; offline, update, persistence and account isolation PASS; iOS/standalone device checks open |

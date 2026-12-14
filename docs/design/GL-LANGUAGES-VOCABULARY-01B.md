@@ -1,5 +1,7 @@
 # GL-LANGUAGES-VOCABULARY-01B — slide 39 correction and lesson audit
 
+> **Deployment URL update (2026-12-14):** browser-facing development/evaluation URLs follow standing policy §1.1 of `docs/GLON-LANGUAGES-RELEASE-POLICY.md` — only trusted HTTPS on `https://preview.canto.tungjung.nz/experimental/vocabulary-01/...`; raw IPs and non-standard ports are internal loopback backends, not teacher/student URLs. `learn.tungjung.nz` is production-only.
+
 > Continued by `GL-LANGUAGES-VOCABULARY-01C.md` (constructed-answer Jyutping
 > alignment, validator and 畢唔到業 `bat1` correction; build
 > `20261214-vocab-01c`).
@@ -151,9 +153,9 @@ AUDIT_OK: source text, alignment, lexicon/Jyutping and audio manifest consistent
 
 Preview remains at the same authenticated HTTPS URLs:
 
-- `https://160.30.240.168:9481/evaluation/`
-- `https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=normal`
-- `https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=fast`
+- `https://preview.canto.tungjung.nz/experimental/vocabulary-01/evaluation/`
+- `https://preview.canto.tungjung.nz/experimental/vocabulary-01/student/?lesson=fsi-original-25-day-01&track=normal`
+- `https://preview.canto.tungjung.nz/experimental/vocabulary-01/student/?lesson=fsi-original-25-day-01&track=fast`
 - Build: `20261214-vocab-01b`.
 
 Player/deployment changes for 01B are recorded cumulatively in

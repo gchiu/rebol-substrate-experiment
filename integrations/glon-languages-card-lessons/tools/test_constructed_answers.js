@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const assert = require('assert');
-const BASE = process.env.GLON_VOCAB_BASE || 'https://160.30.240.168:9481';
+const BASE = process.env.GLON_VOCAB_BASE || 'https://preview.canto.tungjung.nz/experimental/vocabulary-01';
 
 async function info(f) {
   return await f.evaluate(() => {

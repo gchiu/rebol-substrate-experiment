@@ -2,13 +2,15 @@
 
 ## Teacher evaluation (GL-LANGUAGES-VOCABULARY-01A/01B/01C, 2026-12-14)
 
+Standing deployment policy (`docs/GLON-LANGUAGES-RELEASE-POLICY.md` §1.1): browser-facing development/evaluation URLs use only trusted `https://preview.canto.tungjung.nz/...`; no raw IP addresses or non-standard ports; `learn.tungjung.nz` is production-only.
+
 Evaluation landing page:
-`https://160.30.240.168:9481/evaluation/` (separate authenticated HTTPS preview,
-build `20261214-teacher-audio-01`).
+`https://preview.canto.tungjung.nz/experimental/vocabulary-01/evaluation/` (separate authenticated HTTPS preview,
+build `20261214-preview-path-01`).
 
 Direct lesson links:
-- Normal (61 cards): `https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=normal`
-- Fast (53 cards): `https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=fast`
+- Normal (61 cards): `https://preview.canto.tungjung.nz/experimental/vocabulary-01/student/?lesson=fsi-original-25-day-01&track=normal`
+- Fast (53 cards): `https://preview.canto.tungjung.nz/experimental/vocabulary-01/student/?lesson=fsi-original-25-day-01&track=fast`
 
 The evaluation page lists the eight missing-audio words and provides direct
 lesson buttons. The lesson has a persistent in-lesson Track switch
@@ -18,14 +20,16 @@ evaluation package and sectional-loading investigation,
 audio update and lesson-wide audit, and
 `docs/design/GL-LANGUAGES-VOCABULARY-01C.md` for the constructed-answer
 Jyutping/validator work and 畢唔到業 `bat1` correction.
-`player-vocab-01d.patch` is the current cumulative player patch from the base
-preview release; `player-vocab-01a.patch` / `01b` / `01c` are prior versions;
-`evaluation/` contains the landing page source and Caddyfile.
+`player-vocab-01e.patch` is the current cumulative player/path patch from the
+base preview release; `player-vocab-01a.patch` / `01b` / `01c` / `01d` are
+prior versions; `evaluation/` contains the landing page source, the internal
+loopback backend Caddyfile and the additive trusted-root path snippet
+`preview.canto.tungjung.nz.caddy`.
 
 ### Teacher audio recording (GL-LANGUAGES-TEACHER-AUDIO-01)
 
 Teacher recording page (teacher authentication `teacher`/`test` on the isolated
-preview): `https://160.30.240.168:9481/pronunciation-review/record.html`.
+preview): `https://preview.canto.tungjung.nz/experimental/vocabulary-01/pronunciation-review/record.html`.
 
 Automatically lists the 8 FSI 25 Session 1 vocabulary entries missing isolated
 audio (勤力, 讀書, 畢唔到業, 結咗婚, 好多, 怕, 每晚, 三年) with Traditional
@@ -37,11 +41,12 @@ teacher approval and provenance only after approval. `pronunciation-review/`
 now contains `record.html`, the extended `server.py` endpoints (teacher-only
 via Caddy basic auth + `X-Glon-Recording-Auth`), `selection.json`, and
 `/evaluation/` links to the facility. See
-`docs/design/GL-LANGUAGES-TEACHER-AUDIO-01.md`.
+`docs/design/GL-LANGUAGES-TEACHER-AUDIO-01.md` and
+`docs/design/GL-LANGUAGES-DEPLOYMENT-DOMAINS-01.md`.
 
 ### Teacher pronunciation review (GL-LANGUAGES-PRONUNCIATION-REVIEW-01)
 
-Open `https://160.30.240.168:9481/pronunciation-review/` (linked from the
+Open `https://preview.canto.tungjung.nz/experimental/vocabulary-01/pronunciation-review/` (linked from the
 evaluation page). It reviews the 209 flagged sentence lexicon entries grouped
 into 64 repeated discrepancy groups (281 occurrences), with group-level and
 per-entry Accept / Correct / Defer decisions, original audio, highlighted
@@ -149,7 +154,7 @@ from `/var/tmp/glon-fsi-vocab-01-preview` with `canto:test`:
 Run the acceptance check against it:
 
 ```sh
-GLON_VOCAB_BASE=https://127.0.0.1:9481 \
+GLON_VOCAB_BASE=https://preview.canto.tungjung.nz/experimental/vocabulary-01 \
 GLON_VOCAB_EVIDENCE=docs/design/vocabulary-01 \
 LD_LIBRARY_PATH=/var/tmp/acct-r4-browser-libs/root/usr/lib/x86_64-linux-gnu \
 NODE_PATH=/var/tmp/pw/node_modules \

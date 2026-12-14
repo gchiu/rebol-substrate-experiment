@@ -187,7 +187,11 @@ def resolve_audio(word, words_by_surface, manifest, manifest_by_text):
     if not entry:
         return {"resourceId": "", "url": ""}
     ver = entry.get("generatedAt") or entry.get("revision") or ""
-    url = "/" + entry.get("url", "")
+    rel = entry.get("url", "")
+    if re.match(r"^https?://", rel):
+        url = rel
+    else:
+        url = "../" + rel.lstrip("/")
     if ver:
         url += ("&" if "?" in url else "?") + "v=" + ver
     return {"resourceId": entry.get("resourceId", ""), "url": url}
@@ -509,8 +513,8 @@ def draft_payload(entry):
         "reviewer": entry.get("reviewer"),
         "approvedBy": entry.get("approvedBy"),
         "approvedAt": entry.get("approvedAt"),
-        "draftUrl": "/pronunciation-review/api/recording/draft?lexId=" + __import__("urllib.parse", fromlist=["quote"]).quote(entry.get("lexId", "")) + "&v=" + str(entry.get("revision", 1)),
-        "publishedUrl": ("/" + entry.get("publishedFile", "") + "?v=" + str(entry.get("approvedAt", ""))) if entry.get("publishedFile") else "",
+        "draftUrl": "api/recording/draft?lexId=" + __import__("urllib.parse", fromlist=["quote"]).quote(entry.get("lexId", "")) + "&v=" + str(entry.get("revision", 1)),
+        "publishedUrl": ("../" + entry.get("publishedFile", "") + "?v=" + str(entry.get("approvedAt", ""))) if entry.get("publishedFile") else "",
     }
 
 
@@ -795,7 +799,7 @@ def approve_recording(root, payload):
     entry["manifestResourceId"] = resource_id
     entry["provenance"] = provenance
     save_recordings(root, reg)
-    return {"ok": True, "entry": draft_payload(entry), "publishedUrl": "/" + pub_rel + "?v=" + stamp,
+    return {"ok": True, "entry": draft_payload(entry), "publishedUrl": "../" + pub_rel + "?v=" + stamp,
             "state": build_recording_state(root)}
 
 

@@ -4,7 +4,7 @@
 const fs = require('fs');
 const { chromium } = require('playwright');
 
-const BASE = process.env.GLON_VOCAB_BASE || 'https://160.30.240.168:9481';
+const BASE = process.env.GLON_VOCAB_BASE || 'https://preview.canto.tungjung.nz/experimental/vocabulary-01';
 const SECTIONS = process.env.GLON_VOCAB_SECTIONS || '/tmp/vocab-01a-sections';
 const strip = s => s.replace(/^\s*narrate\s+\[[^\]]*\]\s*$/gm, '');
 

@@ -87,7 +87,7 @@
     <div><div class="brand">Glon Languages · Cantonese pronunciation review</div>
       <div class="fine" style="color:#b8c4d4">Isolated vocabulary preview · <span class="pill">GL-LANGUAGES-PRONUNCIATION-REVIEW-01</span></div>
     </div>
-    <div class="bar" style="margin:0"><a class="btn small" href="/pronunciation-review/record.html" style="text-decoration:none">🎙 Record missing audio</a><a class="btn small" href="/evaluation/" style="text-decoration:none">← Evaluation page</a></div>
+    <div class="bar" style="margin:0"><a class="btn small" href="record.html" style="text-decoration:none">🎙 Record missing audio</a><a class="btn small" href="../evaluation/" style="text-decoration:none">← Evaluation page</a></div>
   </div>
 </header>
 <main class="wrap">
@@ -117,7 +117,8 @@
 <script>
 "use strict";
 let STATE = null;
-let REVIEWER_KEY = "glon-pronunciation-reviewer";
+const PATH_SCOPE = (location.pathname.match(/^\/experimental\/[^/]+\//) || ["/"])[0];
+let REVIEWER_KEY = (PATH_SCOPE === "/" ? "" : "glon-scope:" + PATH_SCOPE + ":") + "glon-pronunciation-reviewer";
 const reviewerEl = document.getElementById("reviewer");
 try { const saved = localStorage.getItem(REVIEWER_KEY); if (saved) reviewerEl.value = saved; } catch (_) {}
 
@@ -132,7 +133,7 @@ function toast(msg, isErr) {
   toast._t = setTimeout(() => { t.style.display = "none"; }, 3800);
 }
 async function fetchState() {
-  const r = await fetch("/pronunciation-review/api/state?ts=" + Date.now(), { cache: "no-store" });
+  const r = await fetch("api/state?ts=" + Date.now(), { cache: "no-store" });
   if (!r.ok) throw new Error("state HTTP " + r.status);
   STATE = await r.json();
   render();
@@ -260,7 +261,7 @@ async function postDecision(payload) {
   const reviewer = reviewerEl.value.trim() || "Teacher";
   try { localStorage.setItem(REVIEWER_KEY, reviewer); } catch (_) {}
   const body = Object.assign({ reviewer }, payload);
-  const r = await fetch("/pronunciation-review/api/decision", {
+  const r = await fetch("api/decision", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
   });
   const data = await r.json();
