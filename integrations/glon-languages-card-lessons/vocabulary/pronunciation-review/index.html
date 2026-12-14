@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GL-LANGUAGES-PRONUNCIATION-REVIEW-01 — Teacher pronunciation review</title>
+<style>
+  :root{--bg:#f4f6f9;--surface:#fff;--surface-2:#edf1f6;--text:#172131;--muted:#5c6878;--accent:#2563c9;--border:#dde4ee;--shadow:0 8px 22px rgba(20,34,60,.08);--green:#17834c;--green-bg:#e5f5ec;--amber:#946200;--amber-bg:#fff2cf;--purple:#6436aa;--purple-bg:#efe8fc;--red:#b42318;--red-bg:#fdecea}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+  header.top{background:#121a25;color:#fff;padding:.85rem 1.1rem;position:sticky;top:0;z-index:20}
+  .wrap{max-width:1180px;margin:0 auto}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+  .brand{font-weight:800;font-size:1rem}
+  .pill{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:.18rem .55rem;background:var(--purple-bg);color:var(--purple)}
+  main{padding:1.1rem 1.1rem 3rem}
+  h1{font-size:1.55rem;margin:.2rem 0 .35rem}
+  h2{font-size:1.05rem;margin:.2rem 0}
+  .fine{font-size:.8rem;color:var(--muted)}
+  .toolbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.8rem 0}
+  .btn{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:8px;padding:.42rem .72rem;font-size:.8rem;font-weight:700;cursor:pointer}
+  .btn:hover{filter:brightness(.98)}
+  .btn.primary{background:#182235;border-color:#182235;color:#fff}
+  .btn.accept{background:var(--green-bg);border-color:#b7dfc8;color:var(--green)}
+  .btn.defer{background:var(--amber-bg);border-color:#edd9a2;color:var(--amber)}
+  .btn.correct{background:var(--purple-bg);border-color:#d7c4f5;color:var(--purple)}
+  .btn.small{padding:.28rem .55rem;font-size:.73rem}
+  .stats{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.45rem .65rem;min-width:5.4rem}
+  .stat b{display:block;font-size:1.1rem}
+  .stat span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .bar{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.7rem 0 1rem}
+  .bar input[type=text]{border:1px solid var(--border);border-radius:8px;padding:.4rem .55rem;font-size:.82rem;background:#fff;color:var(--text)}
+  .group{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);margin:.75rem 0;overflow:hidden}
+  .group summary{list-style:none;cursor:pointer;padding:.8rem .9rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+  .group summary::-webkit-details-marker{display:none}
+  .group summary:hover{background:#fbfcfe}
+  .sig{font-size:1.35rem;font-weight:700;min-width:1.7rem;text-align:center}
+  .sigsmall{font-size:.8rem;font-weight:700;line-height:1.35}
+  .arrow{color:var(--muted);font-weight:400}
+  .basepill{background:var(--surface-2);border-radius:6px;padding:.1rem .35rem;font-style:italic}
+  .ctxpill{background:var(--amber-bg);border-radius:6px;padding:.1rem .35rem;font-style:italic;color:#6b4700}
+  .counts{font-size:.76rem;color:var(--muted);margin-left:auto;text-align:right}
+  .badge{display:inline-block;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;border-radius:999px;padding:.12rem .45rem;margin:.1rem .15rem .1rem 0}
+  .badge.pending{background:var(--surface-2);color:var(--muted)}
+  .badge.accepted{background:var(--green-bg);color:var(--green)}
+  .badge.corrected{background:var(--purple-bg);color:var(--purple)}
+  .badge.deferred{background:var(--amber-bg);color:var(--amber)}
+  .badge.partial{background:var(--amber-bg);color:var(--amber)}
+  .badge.mixed{background:var(--surface-2);color:var(--text)}
+  .groupbody{border-top:1px solid var(--border);padding:.75rem .9rem .9rem}
+  .group-actions{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;background:#fafbfd;border:1px solid var(--border);border-radius:9px;padding:.5rem .55rem;margin-bottom:.6rem}
+  .group-actions input[type=text],.entry-actions input[type=text]{width:6.5rem;border:1px solid var(--border);border-radius:7px;padding:.28rem .4rem;font-size:.78rem}
+  .entry{border:1px solid var(--border);border-radius:10px;padding:.65rem .7rem;margin:.55rem 0;background:#fff}
+  .entry-head{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.35rem}
+  .entry-id{font-size:.72rem;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .zh{font-size:1.35rem;line-height:1.65;margin:.25rem 0}
+  .zh .diff{background:#fff0a8;border-radius:4px;padding:0 .12em;box-shadow:0 0 0 1px #e7c95c inset}
+  .line-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:.32rem}
+  .jyut{font-size:1.03rem;font-style:italic;line-height:1.7}
+  .jyut .diff{background:#fff0a8;border-radius:4px;padding:.02rem .22rem;font-style:normal;font-weight:800;box-shadow:0 0 0 1px #e7c95c inset}
+  .base-line{display:flex;gap:.35rem;flex-wrap:wrap;font-size:.85rem}
+  .base-unit{border-radius:6px;padding:.08rem .3rem;background:#fafbfd;border:1px solid transparent}
+  .base-unit.diff{background:#fff0a8;border-color:#e7c95c}
+  .base-unit .han{font-weight:700;margin-right:.22rem}
+  .base-unit .read{font-style:italic;color:var(--muted)}
+  .base-unit.diff .read{color:#6b4700;font-weight:700}
+  .audio-row{margin:.45rem 0 .25rem;display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+  audio{height:2rem;max-width:100%}
+  .entry-actions{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;margin-top:.35rem}
+  .prov{font-size:.74rem;color:var(--muted);margin-top:.3rem;border-top:1px dashed var(--border);padding-top:.3rem}
+  .prov b{color:var(--text)}
+  .toast{position:fixed;right:1rem;bottom:1rem;background:#172131;color:#fff;padding:.6rem .8rem;border-radius:9px;box-shadow:var(--shadow);font-size:.82rem;z-index:50;display:none}
+  .toast.err{background:var(--red)}
+  .empty{padding:1rem;color:var(--muted)}
+  .logbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.7rem .9rem;margin-top:1rem}
+  .logbox summary{cursor:pointer;font-weight:700}
+  table.log{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:.5rem}
+  table.log th,table.log td{border-bottom:1px solid var(--border);padding:.35rem;text-align:left;vertical-align:top}
+  .audio-missing{font-size:.75rem;color:var(--red)}
+  @media(max-width:700px){.counts{margin-left:0;text-align:left}.group summary{align-items:flex-start}.entry-actions input[type=text]{width:5.8rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div><div class="brand">Glon Languages · Cantonese pronunciation review</div>
+      <div class="fine" style="color:#b8c4d4">Isolated vocabulary preview · <span class="pill">GL-LANGUAGES-PRONUNCIATION-REVIEW-01</span></div>
+    </div>
+    <div><a class="btn small" href="/evaluation/" style="text-decoration:none">← Evaluation page</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Teacher pronunciation review</h1>
+  <p class="fine">209 flagged sentence lexicon entries are grouped by repeated discrepancy signature. Accept legitimate contextual readings, correct a reading, or defer. Decisions are saved in the isolated preview lexicon with provenance. Nothing is accepted or overwritten automatically.</p>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <label class="fine">Reviewer <input type="text" id="reviewer" value="Teacher" aria-label="Reviewer name"></label>
+    <label class="fine">Show
+      <select id="filter" class="btn small" style="font-weight:500">
+        <option value="pending">Pending / deferred groups</option>
+        <option value="all">All groups</option>
+        <option value="reviewed">Reviewed groups</option>
+      </select>
+    </label>
+    <button class="btn small" id="expand-all">Expand visible</button>
+    <button class="btn small" id="collapse-all">Collapse all</button>
+    <button class="btn small" id="refresh">↻ Refresh</button>
+  </div>
+  <div id="groups"></div>
+  <details class="logbox" id="logbox">
+    <summary id="log-title">Reviewed decisions log</summary>
+    <div id="log"></div>
+  </details>
+</main>
+<div id="toast" class="toast"></div>
+<script>
+"use strict";
+let STATE = null;
+let REVIEWER_KEY = "glon-pronunciation-reviewer";
+const reviewerEl = document.getElementById("reviewer");
+try { const saved = localStorage.getItem(REVIEWER_KEY); if (saved) reviewerEl.value = saved; } catch (_) {}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function toast(msg, isErr) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.className = "toast" + (isErr ? " err" : "");
+  t.style.display = "block";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.style.display = "none"; }, 3800);
+}
+async function fetchState() {
+  const r = await fetch("/pronunciation-review/api/state?ts=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error("state HTTP " + r.status);
+  STATE = await r.json();
+  render();
+}
+function statusLabel(s) { return s || "pending"; }
+function badge(status) {
+  return '<span class="badge ' + esc(status) + '">' + esc(statusLabel(status)) + '</span>';
+}
+function renderStats() {
+  const s = STATE.stats;
+  const items = [
+    ["Flagged entries", s.flaggedEntries],
+    ["Occurrences", s.occurrences],
+    ["Groups", s.groups],
+    ["Pending", s.pendingOccurrences],
+    ["Accepted", s.acceptedOccurrences],
+    ["Corrected", s.correctedOccurrences],
+    ["Deferred", s.deferredOccurrences],
+    ["With provenance", s.entriesWithProvenance],
+  ];
+  document.getElementById("stats").innerHTML = items.map(([k, v]) =>
+    '<div class="stat"><b>' + esc(v) + '</b><span>' + esc(k) + '</span></div>').join("");
+}
+function renderEntry(entry, group) {
+  const charHtml = entry.charParts.map(p => p.differs
+    ? '<span class="diff">' + esc(p.text) + '</span>'
+    : esc(p.text)).join("");
+  const ctxHtml = entry.contextualTokens.map(t => {
+    if (!t.syllable) return esc(t.suffix || t.text || "");
+    return esc(t.prefix) + (t.differs
+      ? '<span class="diff">' + esc(t.syllable) + '</span>'
+      : esc(t.syllable)) + esc(t.suffix);
+  }).join(" ");
+  const baseHtml = entry.baseReadings.map(u =>
+    '<span class="base-unit' + (u.differs ? ' diff' : '') + '">' +
+      '<span class="han">' + esc(u.char) + '</span>' +
+      '<span class="read">' + esc(u.reading) + '</span></span>').join("");
+  const audio = entry.audio && entry.audio.url
+    ? '<audio controls preload="none" src="' + esc(entry.audio.url) + '"></audio>'
+    : '<span class="audio-missing">Original audio unavailable</span>';
+  const diffs = entry.diffs.filter(d => group.occurrences.some(o => o.entryId === entry.id && o.charIndex === d.charIndex));
+  const provLines = [];
+  for (const d of diffs) {
+    if (!d.decision) continue;
+    provLines.push('<div><b>' + esc(d.char) + '</b> ' + esc(d.baseReading) + ' → ' + esc(d.contextualReading) +
+      ' · <b>' + esc(d.decision) + '</b>' +
+      (d.correctedReading ? ' → ' + esc(d.correctedReading) : '') +
+      (d.reviewer ? ' · ' + esc(d.reviewer) : '') +
+      (d.reviewedAt ? ' · ' + esc(d.reviewedAt) : '') +
+      (d.note ? ' · ' + esc(d.note) : '') + '</div>');
+  }
+  const prov = provLines.length ? '<div class="prov">' + provLines.join("") + '</div>' : "";
+  const charIdx = diffs.length ? diffs[0].charIndex : "";
+  return '<div class="entry" data-entry="' + esc(entry.id) + '">' +
+    '<div class="entry-head"><span class="entry-id">' + esc(entry.id) + '</span>' +
+      '<span>' + entry.diffs.map(d => badge(d.decision || "pending")).join("") + '</span></div>' +
+    '<div class="zh">' + charHtml + '</div>' +
+    '<div class="line-label">Contextual Jyutping</div><div class="jyut">' + ctxHtml + '</div>' +
+    '<div class="line-label">Base character readings</div><div class="base-line">' + baseHtml + '</div>' +
+    '<div class="audio-row"><span class="fine">Original audio</span>' + audio + '</div>' +
+    '<div class="entry-actions">' +
+      '<button class="btn small accept" data-entry-action="accept" data-entry-id="' + esc(entry.id) + '" data-group="' + esc(group.key) + '">Accept this entry</button>' +
+      '<input type="text" placeholder="corrected syllable" value="' + esc(diffs[0] ? diffs[0].contextualReading : "") + '" data-entry-input="' + esc(entry.id) + '" data-group="' + esc(group.key) + '" aria-label="Corrected reading for ' + esc(entry.id) + '">' +
+      '<button class="btn small correct" data-entry-action="correct" data-entry-id="' + esc(entry.id) + '" data-group="' + esc(group.key) + '">Correct this entry</button>' +
+      '<button class="btn small defer" data-entry-action="defer" data-entry-id="' + esc(entry.id) + '" data-group="' + esc(group.key) + '">Defer this entry</button>' +
+    '</div>' + prov + '</div>';
+}
+function renderGroup(g) {
+  const counts = g.statusCounts;
+  const statusSummary = ['pending','accepted','corrected','deferred'].filter(k => counts[k])
+    .map(k => badge(k) + ' <span class="fine">' + counts[k] + '</span>').join(" ");
+  const open = g.pending > 0 && !renderGroup._opened ? true : false;
+  if (open) renderGroup._opened = true;
+  const entries = g.entryIds.map(id => {
+    const e = STATE.entries[id]; if (!e) return "";
+    return renderEntry(e, g);
+  }).join("");
+  const example = g.entryIds.length && STATE.entries[g.entryIds[0]]
+    ? STATE.entries[g.entryIds[0]].traditional : "";
+  return '<details class="group" data-group="' + esc(g.key) + '"' + (open ? ' open' : '') + '>' +
+    '<summary>' +
+      '<span class="sig">' + esc(g.char) + '</span>' +
+      '<span class="sigsmall"><span class="basepill">base ' + esc(g.baseReading) + '</span> ' +
+        '<span class="arrow">→</span> <span class="ctxpill">contextual ' + esc(g.contextualReading) + '</span></span>' +
+      '<span class="counts">' + g.occurrenceCount + ' occurrence' + (g.occurrenceCount === 1 ? '' : 's') +
+        ' · ' + g.entryCount + ' entr' + (g.entryCount === 1 ? 'y' : 'ies') +
+        '<br>' + statusSummary + '</span>' +
+    '</summary>' +
+    '<div class="groupbody">' +
+      '<div class="fine">Example: ' + esc(example) + '</div>' +
+      '<div class="group-actions">' +
+        '<strong class="fine">Group decision:</strong>' +
+        '<button class="btn small accept" data-group-action="accept" data-group="' + esc(g.key) + '">Accept contextual (' + g.occurrenceCount + ')</button>' +
+        '<input type="text" value="' + esc(g.contextualReading) + '" data-group-input="' + esc(g.key) + '" aria-label="Corrected reading for group ' + esc(g.char) + '">' +
+        '<button class="btn small correct" data-group-action="correct" data-group="' + esc(g.key) + '">Correct all</button>' +
+        '<button class="btn small defer" data-group-action="defer" data-group="' + esc(g.key) + '">Defer all</button>' +
+      '</div>' +
+      entries +
+    '</div></details>';
+}
+function render() {
+  renderStats();
+  const filter = document.getElementById("filter").value;
+  renderGroup._opened = false;
+  const groups = STATE.groups.filter(g => {
+    if (filter === "all") return true;
+    const reviewed = g.statusCounts.accepted + g.statusCounts.corrected === g.occurrenceCount && g.pending === 0;
+    if (filter === "pending") return g.pending > 0;
+    return reviewed;
+  });
+  document.getElementById("groups").innerHTML = groups.length
+    ? groups.map(renderGroup).join("") + (filter === "pending" && STATE.groups.length ? '' : '')
+    : '<div class="empty">No groups match this filter' + (filter === "pending" && STATE.groups.length === 0 ? '' : '') + '.</div>';
+  // decisions log
+  const logs = STATE.decisionsLog || [];
+  document.getElementById("log-title").textContent = "Reviewed decisions log (" + logs.length + " entries)";
+  document.getElementById("log").innerHTML = logs.length ? (
+    '<table class="log"><thead><tr><th>Entry</th><th>Status</th><th>Current contextual Jyutping</th><th>Decisions</th></tr></thead><tbody>' +
+    logs.map(l => '<tr><td>' + esc(l.traditional) + '</td><td>' + esc(l.status) + '</td><td class="jyut">' + esc(l.contextualJyutping) + '</td><td>' +
+      l.decisions.map(d => esc(d.char) + ': ' + esc(d.baseReading) + '→' + esc(d.contextualReading) + ' [' + esc(d.decision) + (d.correctedReading ? '→' + esc(d.correctedReading) : '') + '] ' + esc(d.reviewer) + ' ' + esc(d.reviewedAt)).join('<br>') +
+      '</td></tr>').join("") + '</tbody></table>'
+  ) : '<p class="fine">No decisions recorded yet.</p>';
+}
+async function postDecision(payload) {
+  const reviewer = reviewerEl.value.trim() || "Teacher";
+  try { localStorage.setItem(REVIEWER_KEY, reviewer); } catch (_) {}
+  const body = Object.assign({ reviewer }, payload);
+  const r = await fetch("/pronunciation-review/api/decision", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+  });
+  const data = await r.json();
+  if (!r.ok || !data.ok) { toast(data.error || ("HTTP " + r.status), true); return; }
+  STATE = data.state;
+  render();
+  toast("Saved " + payload.action + " decision (" + data.updated + " occurrence" + (data.updated === 1 ? "" : "s") + ")");
+}
+document.getElementById("groups").addEventListener("click", (e) => {
+  const gb = e.target.closest("[data-group-action]");
+  if (gb) {
+    const key = gb.getAttribute("data-group");
+    const action = gb.getAttribute("data-group-action");
+    const input = document.querySelector('[data-group-input="' + CSS.escape(key) + '"]');
+    const payload = { scope: "group", groupKey: key, action };
+    if (action === "correct") payload.correctedReading = input ? input.value.trim() : "";
+    postDecision(payload); return;
+  }
+  const eb = e.target.closest("[data-entry-action]");
+  if (eb) {
+    const eid = eb.getAttribute("data-entry-id");
+    const key = eb.getAttribute("data-group");
+    const action = eb.getAttribute("data-entry-action");
+    const input = document.querySelector('[data-entry-input="' + CSS.escape(eid) + '"][data-group="' + CSS.escape(key) + '"]');
+    const payload = { scope: "entry", entryId: eid, groupKey: key, action };
+    if (action === "correct") payload.correctedReading = input ? input.value.trim() : "";
+    postDecision(payload);
+  }
+});
+document.getElementById("filter").onchange = render;
+document.getElementById("refresh").onclick = () => fetchState().catch(e => toast(e.message, true));
+document.getElementById("expand-all").onclick = () => document.querySelectorAll("#groups details.group").forEach(d => d.open = true);
+document.getElementById("collapse-all").onclick = () => document.querySelectorAll("#groups details.group").forEach(d => d.open = false);
+fetchState().catch(e => toast("Could not load review state: " + e.message, true));
+</script>
+</body>
+</html>

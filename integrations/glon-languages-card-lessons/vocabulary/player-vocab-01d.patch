@@ -1,0 +1,1425 @@
+--- a/web/host.js
++++ b/web/host.js
+@@ -1653,6 +1653,7 @@
+   const audio = word.audio
+     ? "<button class='btn small wp-audio' data-word-audio='" + escAttr(word.audio) + "'>▶ Word audio</button>"
+     : "<div class='wp-note wp-none'>Word audio not available</div>";
++  const practice = "<button class='btn small wp-practice' data-word-practice='" + escAttr(lexId) + "'>Practice</button>";
+   closeWordPop();
+   wordPop = document.createElement("div");
+   wordPop.className = "word-pop";
+@@ -1662,7 +1663,7 @@
+     "<div class='wp-gloss'>" + escHtml(word.gloss) + "</div>" +
+     (word.pos ? "<div class='wp-pos'>" + escHtml(word.pos) + "</div>" : "") +
+     (chars ? "<div class='wp-char-explore' role='group' aria-label='Stroke order & character formation'><div class='wp-char-title'>Stroke order &amp; character formation</div><div class='wp-char-hint'>Tap a character to see its animated strokes.</div><div class='wp-chars'>" + chars + "</div></div>" : "") +
+-    "<div class='wp-actions'>" + audio + "</div>";
++    "<div class='wp-actions'>" + audio + practice + "</div>";
+   wordPopAnchor = el;
+   wordOpenedAt = performance.now();
+   document.body.appendChild(wordPop);
+@@ -1670,6 +1671,29 @@
+ }
+ 
+ 
++function showWordPractice(lexId, word) {
++  if (!word) return;
++  const audio = word.audio
++    ? "<button class='btn small wp-audio' data-word-audio='" + escAttr(word.audio) + "'>▶ Word audio</button>"
++    : "<div class='wp-note wp-none'>Word audio not available</div>";
++  wordPop.className = "word-pop";
++  wordPop.innerHTML =
++    "<div class='wp-target' style='font-size:1rem'>Say this in Cantonese</div>" +
++    "<div class='wp-gloss'>" + escHtml(word.gloss || "") + "</div>" +
++    "<div class='wp-note'>Listen, say the word aloud, then show the answer.</div>" +
++    "<div class='wp-actions'>" + audio +
++      "<button class='btn small' data-word-reveal>Show answer</button>" +
++      "<button class='btn small' data-word-practice='" + escAttr(lexId) + "'>Practice again</button>" +
++    "</div>" +
++    "<div class='wp-practice-answer' style='display:none'>" +
++      "<div class='wp-target'>" + escHtml(displayedText(word.traditional)) + "</div>" +
++      "<div class='wp-jyut'>" + escHtml(word.jyutping) + "</div>" +
++      "<div class='wp-gloss'>" + escHtml(word.gloss) + "</div>" +
++      (word.pos ? "<div class='wp-pos'>" + escHtml(word.pos) + "</div>" : "") +
++      "<div class='wp-actions'>" + audio + "</div>" +
++    "</div>";
++}
++
+ let hanziWriterPromise = null;
+ const charDataCache = Object.create(null);
+ let activeCharWriter = null;
+@@ -1877,6 +1901,18 @@
+     if (c && wordPop && wordPop.contains(c)) { e.stopPropagation(); showCharacter(c.getAttribute("data-char")); return; }
+     const b = e.target.closest && e.target.closest("[data-word-audio]");
+     if (b) playWordAudio(b.getAttribute("data-word-audio"));
++    const pr = e.target.closest && e.target.closest("[data-word-practice]");
++    if (pr && wordPop && wordPop.contains(pr)) {
++      const id = pr.getAttribute("data-word-practice");
++      showWordPractice(id, lexiconWordByRef(id));
++      return;
++    }
++    const rv = e.target.closest && e.target.closest("[data-word-reveal]");
++    if (rv && wordPop && wordPop.contains(rv)) {
++      const ans = wordPop.querySelector(".wp-practice-answer");
++      if (ans) { ans.style.display = "block"; rv.textContent = "Answer shown"; rv.disabled = true; }
++      return;
++    }
+     if (wordPop && !wordPop.contains(e.target)) {
+       const onSegment = e.target.closest && e.target.closest(".seg[data-seg-id]");
+       if (!onSegment && performance.now() - wordOpenedAt > 120) closeWordPop();
+--- a/web/student/app.js
++++ b/web/student/app.js
+@@ -18,6 +18,28 @@
+ let reviewAudioByText = {};
+ const REVIEW_MAX_CARDS = 30;
+ const REVIEW_MAX_MS = 5 * 60 * 1000;
++const TRACK_KEY = "glon-vocab-track";
++let lessonTrack = "normal";
++try { if (localStorage.getItem(TRACK_KEY) === "fast") lessonTrack = "fast"; } catch (_) {}
++function trackInfo(les) {
++  const t = les && les.tracks;
++  if (!t) return { track: "normal", bundle: les.bundle, contentId: les.id };
++  if (lessonTrack === "fast" && t.fast) return { track: "fast", bundle: t.fast, contentId: t.fast };
++  const normalBundle = t.normal || les.bundle;
++  return { track: "normal", bundle: normalBundle, contentId: normalBundle };
++}
++function syncTrackControls() {
++  const sel = document.getElementById("track-select");
++  if (sel) sel.value = lessonTrack;
++  const sw = document.getElementById("lesson-track-switch");
++  if (!sw) return;
++  sw.classList.toggle("hidden", !activeLesson);
++  sw.querySelectorAll("[data-track]").forEach((b) => {
++    const on = b.getAttribute("data-track") === lessonTrack;
++    b.classList.toggle("active", on);
++    b.setAttribute("aria-pressed", String(on));
++  });
++}
+ let reviewSession = { active: false, total: 0, done: 0, card: 1, startedAt: 0, queue: [], retry: [] };
+ async function ensureReviewLexicon() {
+   if (reviewLexicon) return reviewLexicon;
+@@ -894,7 +916,7 @@
+   document.body.classList.remove("lesson-open");
+   const stage = lessonStage(); if (stage) stage.classList.add("hidden");
+   const f = lessonFrame(); if (f) f.src = "about:blank";
+-  activeLesson = null; hideLessonLoading(); renderAll(); setStatus("Ready");
++  activeLesson = null; hideLessonLoading(); syncTrackControls(); renderAll(); setStatus("Ready");
+ }
+ function resetLessonLoading(title) {
+   const l = document.getElementById("lesson-loading");
+@@ -908,24 +930,26 @@
+ async function openLesson(les) {
+   if (!les) return;
+   activeLesson = les;
++  syncTrackControls();
+   document.body.classList.add("lesson-open");
+   lessonStage().classList.remove("hidden");
+   resetLessonLoading("Loading " + les.title + "…");
+   beginLesson(les);
+   try {
+-    let src = bundleCache[les.bundle];
++    const tr = trackInfo(les);
++    let src = bundleCache[tr.bundle];
+     if (!src) {
+-      const res = await fetch(window.glonVer("../bundles/" + bundleFile(les.bundle)));
++      const res = await fetch(window.glonVer("../bundles/" + bundleFile(tr.bundle)));
+       if (!res.ok) throw new Error("lesson bundle " + res.status);
+       src = await res.text();
+-      bundleCache[les.bundle] = src;
++      bundleCache[tr.bundle] = src;
+     }
+     await ensureReviewLexicon();
+     const meta = parseLessonMeta(src, les);
+     meta.targetLanguage = courseTargetLanguage();
+     meta.targetLanguageLabel = courseTargetLanguageLabel();
+-    await loadPromptRoles(les.id, meta);
+-    await loadNarrationSidecar(les.id, meta);
++    await loadPromptRoles(tr.contentId, meta);
++    await loadNarrationSidecar(tr.contentId, meta);
+     metaCache[les.id] = meta;
+     const p = progressFor(les.id) || {};
+     // The lesson player needs to know whether this is a completed lesson so it
+@@ -942,7 +966,7 @@
+     const f = lessonFrame();
+     f.onload = () => { hideLessonLoading(); };
+     f.src = window.glonVer("../preview.html") + "&n=" + Date.now() +
+-      "&lessonId=" + encodeURIComponent(les.id) +
++      "&lessonId=" + encodeURIComponent(tr.contentId) +
+       "&profileId=" + encodeURIComponent(current ? current.id : "") +
+       "&metaKey=" + encodeURIComponent(metaKey) +
+       "&segs=" + encodeURIComponent(segs) +
+@@ -1228,8 +1252,39 @@
+   if (changed) L.saveProfiles(profiles);
+   if (profiles.length === 0) { current = L.newProfile("Learner 1"); profiles.push(current); L.saveProfiles(profiles); L.setActive(current.id); }
+   else { current = profiles.find((p) => p.id === L.activeId()) || profiles[0]; }
++  const linkParams = new URLSearchParams(location.search);
++  const linkTrack = linkParams.get("track");
++  if (linkTrack === "normal" || linkTrack === "fast") {
++    lessonTrack = linkTrack;
++    try { localStorage.setItem(TRACK_KEY, lessonTrack); } catch (_) {}
++  }
+   await reconcileReviewEnrollment();
+   renderAll();
++  const trackSel = document.getElementById("track-select");
++  if (trackSel) {
++    trackSel.value = lessonTrack;
++    trackSel.onchange = () => {
++      lessonTrack = trackSel.value === "fast" ? "fast" : "normal";
++      try { localStorage.setItem(TRACK_KEY, lessonTrack); } catch (_) {}
++      syncTrackControls();
++      setStatus(lessonTrack === "fast"
++        ? "Fast track: familiar word exercises will be skipped."
++        : "Normal track: all new words are taught first.");
++    };
++  }
++  document.querySelectorAll("#lesson-track-switch [data-track]").forEach((b) => {
++    b.onclick = () => {
++      const next = b.getAttribute("data-track") === "fast" ? "fast" : "normal";
++      if (next === lessonTrack) return;
++      lessonTrack = next;
++      try { localStorage.setItem(TRACK_KEY, lessonTrack); } catch (_) {}
++      syncTrackControls();
++      setStatus(lessonTrack === "fast"
++        ? "Fast track selected — reopening lesson at the fast-track goals."
++        : "Normal track selected — reopening lesson at the normal-track goals.");
++      if (activeLesson) openLesson(activeLesson);
++    };
++  });
+ 
+   document.getElementById("tab-learn").onclick = () => switchView("learn");
+   document.getElementById("tab-review").onclick = () => switchView("review");
+@@ -1260,6 +1315,9 @@
+     r.onload = () => { try { const p = JSON.parse(r.result).profile; migrateProfile(p); profiles.push(p); current = p; L.setActive(p.id); save(); resetReviewSession(); renderAll(); setStatus("Imported " + p.name); } catch (err) { setStatus("Import failed: " + err.message); } };
+     r.readAsText(f);
+   };
++  syncTrackControls();
++  const linkedLesson = linkParams.get("lesson");
++  if (linkedLesson && BY_ID[linkedLesson]) openLesson(BY_ID[linkedLesson]);
+ }
+ if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+ window.addEventListener("load", init);
+--- a/web/student/index.html
++++ b/web/student/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Learn</title>
+-<link rel="stylesheet" href="style.css?v=20261210-player-ux-02">
++<link rel="stylesheet" href="style.css?v=20261214-vocab-01d">
+ </head>
+ <body>
+ <header class="topbar">
+@@ -23,6 +23,12 @@
+   <aside class="rail">
+     <h1>Learn</h1>
+     <button id="continue-btn" class="resume"><span>▶</span> Continue learning</button>
++    <label class="track-picker fine">Lesson track
++      <select id="track-select" aria-label="Lesson track">
++        <option value="normal">Normal — learn every new word</option>
++        <option value="fast">Fast — skip familiar words</option>
++      </select>
++    </label>
+     <div class="review-box">
+       <div class="review-row"><div class="due" id="due-count">0</div><div class="fine">Cards due for Review.</div><button id="review-btn" class="btn small">Start</button></div>
+     </div>
+@@ -65,6 +71,11 @@
+     <button id="lesson-cancel" class="btn">Cancel</button>
+   </div>
+   <iframe id="lesson-frame" class="lesson-frame" title="Lesson player"></iframe>
++  <div id="lesson-track-switch" class="lesson-track-switch hidden" role="group" aria-label="Lesson track switch">
++    <span class="track-switch-label">Track</span>
++    <button type="button" class="track-switch-btn" data-track="normal" aria-pressed="false" title="Normal: learn every new word">Normal · all words</button>
++    <button type="button" class="track-switch-btn" data-track="fast" aria-pressed="false" title="Fast: skip familiar vocabulary">Fast · skip familiar</button>
++  </div>
+ </div>
+ 
+ <div id="unit-goals" class="modal-backdrop hidden">
+@@ -74,10 +85,10 @@
+   </div>
+ </div>
+ 
+-<script src="../version.js?v=20261210-player-ux-02"></script>
+-<script src="../register-sw.js?v=20261210-player-ux-02"></script>
++<script src="../version.js?v=20261214-vocab-01d"></script>
++<script src="../register-sw.js?v=20261214-vocab-01d"></script>
+ <script src="learner.js"></script>
+ <script src="scheduler.js"></script>
+-<script src="app.js?v=20261210-player-ux-02"></script>
++<script src="app.js?v=20261214-vocab-01d"></script>
+ </body>
+ </html>
+--- a/web/student/style.css
++++ b/web/student/style.css
+@@ -143,3 +143,15 @@
+ .review-card .audio-btn.slow { background: #fff; color: var(--accent); }
+ .review-card .review-answer { text-align: center; margin-top: .5rem; }
+ .review-card .review-summary { text-align: center; }
++
++.track-picker{display:block;margin:.65rem 0 .2rem;font-size:.82rem;color:var(--muted,#5d6b82)}
++.track-picker select{display:block;width:100%;margin-top:.25rem;background:#fff;color:var(--text,#172033);border:1px solid var(--border,#dde3ed);border-radius:8px;padding:.4rem .5rem;font-size:.84rem}
++.word-pop .wp-practice-answer{margin-top:.6rem;padding-top:.55rem;border-top:1px solid #dde3ed}
++
++.lesson-track-switch{position:absolute;top:4.1rem;right:.85rem;z-index:106;display:flex;align-items:center;gap:.35rem;background:rgba(18,26,37,.94);color:#fff;border-radius:999px;padding:.35rem .45rem .35rem .75rem;box-shadow:0 8px 22px rgba(10,18,30,.28);font-size:.76rem;max-width:calc(100vw - 1.7rem);flex-wrap:wrap}
++.lesson-track-switch.hidden{display:none}
++.track-switch-label{font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#b8c4d4;font-size:.68rem}
++.track-switch-btn{border:1px solid rgba(255,255,255,.28);background:transparent;color:#dbe4ef;border-radius:999px;padding:.3rem .65rem;font-size:.74rem;font-weight:700;cursor:pointer}
++.track-switch-btn.active{background:#fff;color:#152033;border-color:#fff}
++.track-switch-btn:hover{filter:brightness(1.06)}
++@media(max-width:640px){.lesson-track-switch{top:auto;bottom:2.5rem;right:.5rem;left:.5rem;justify-content:center}}
+--- a/web/bundles/cards/card-engine.glon
++++ b/web/bundles/cards/card-engine.glon
+@@ -80,7 +80,7 @@
+ 
+ card-introduce: func [card] [
+   emit-text "<div class='card progressive'>"
+-  emit-text "<div class='teacher'>New expression</div>"
++  emit-text "<div class='teacher'>New word</div>"
+   card-target card
+   card-english card
+   card-audio card
+--- a/web/index.html
++++ b/web/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261210-player-ux-02">
++<link rel="stylesheet" href="style.css?v=20261214-vocab-01d">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -57,8 +57,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261210-player-ux-02"></script>
+-<script src="host.js?v=20261210-player-ux-02"></script>
+-<script src="register-sw.js?v=20261210-player-ux-02"></script>
++<script src="version.js?v=20261214-vocab-01d"></script>
++<script src="host.js?v=20261214-vocab-01d"></script>
++<script src="register-sw.js?v=20261214-vocab-01d"></script>
+ </body>
+ </html>
+--- a/web/preview.html
++++ b/web/preview.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261210-player-ux-02">
++<link rel="stylesheet" href="style.css?v=20261214-vocab-01d">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -61,8 +61,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261210-player-ux-02"></script>
+-<script src="host.js?v=20261210-player-ux-02"></script>
+-<script src="register-sw.js?v=20261210-player-ux-02"></script>
++<script src="version.js?v=20261214-vocab-01d"></script>
++<script src="host.js?v=20261214-vocab-01d"></script>
++<script src="register-sw.js?v=20261214-vocab-01d"></script>
+ </body>
+ </html>
+--- a/web/version.js
++++ b/web/version.js
+@@ -2,7 +2,7 @@
+ // static asset; the service worker cache name and all versioned asset URLs
+ // derive from it, so a bump invalidates every previously cached asset.
+ "use strict";
+-window.__GLON_BUILD__ = "20261210-player-ux-02";
++window.__GLON_BUILD__ = "20261214-vocab-01d";
+ // Append the build version to a same-origin static asset URL so that the
+ // service worker can cache it immutably and a deploy invalidates it.
+ window.glonVer = function (u) {
+--- a/web/sw.js
++++ b/web/sw.js
+@@ -16,7 +16,7 @@
+ // network, so no private data is stored. The dev basic-auth credential that the
+ // reverse proxy adds is not user data and does not prevent caching.
+ "use strict";
+-const VERSION = "20261210-player-ux-02";
++const VERSION = "20261214-vocab-01d";
+ const CACHE = "glon-static-" + VERSION;
+ 
+ self.addEventListener("install", () => self.skipWaiting());
+--- a/web/student/tutorial.html
++++ b/web/student/tutorial.html
+@@ -241,7 +241,7 @@
+     <div class="copy">
+       <p class="kicker">11 · Preview only for now</p>
+       <h2>Coming to the classroom</h2>
+-      <p class="notice">These improvements are on the <strong>curriculum preview</strong> (build <code>20261210-player-ux-02</code>). They are <strong>not yet</strong> in the classroom player.</p>
++      <p class="notice">These improvements are on the <strong>curriculum preview</strong> (build <code>20261214-vocab-01d</code>). They are <strong>not yet</strong> in the classroom player.</p>
+       <ul>
+         <li><strong>Clearer prompts.</strong> The instruction (for example “Say in Cantonese”) is small and grey, the sentence to say is large, and encouragement such as “Take your time.” sits on its own line.</li>
+         <li><strong>A better word panel.</strong> On wide screens it opens beside the answer; on smaller screens above or below it; on phones it is a sheet at the bottom. It never covers the bottom buttons, scrolls when needed and has a <strong>×</strong> close button.</li>
+@@ -275,6 +275,6 @@
+     <p><a class="button" href="index.html">← Back to Learn</a></p>
+   </section>
+ </main>
+-<footer class="tutorial-foot">Glon Languages · Guide tested against classroom player <code>20261210-srs9-pilot-04</code> and preview <code>20261210-player-ux-02</code>, 11 December 2026.</footer>
++<footer class="tutorial-foot">Glon Languages · Guide tested against classroom player <code>20261210-srs9-pilot-04</code> and preview <code>20261214-vocab-01d</code>, 11 December 2026.</footer>
+ </body>
+ </html>
+--- a/web/deploy-meta.json
++++ b/web/deploy-meta.json
+@@ -1,6 +1,9 @@
+ {
+-  "status": "synced",
+-  "syncedAt": "2026-12-10T21:11:35Z",
++  "status": "evaluation-prototype",
++  "syncedAt": "2026-12-14T21:35:00Z",
+   "sourceCommit": "",
+-  "courseReleaseId": "20261210-player-ux-02"
++  "courseReleaseId": "20261214-vocab-01d",
++  "evaluationId": "GL-LANGUAGES-VOCABULARY-01A",
++  "correctionBuild": "GL-LANGUAGES-VOCABULARY-01C",
++  "facility": "GL-LANGUAGES-PRONUNCIATION-REVIEW-01"
+ }
+--- a/web/evaluation/index.html
++++ b/web/evaluation/index.html
+@@ -0,0 +1,171 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>GL-LANGUAGES-VOCABULARY-01A — Teacher evaluation</title>
++<style>
++  :root{
++    --bg:#f4f6f9;--surface:#fff;--surface-2:#edf1f6;--text:#172131;--muted:#5c6878;
++    --accent:#2563c9;--accent-2:#1b4fa8;--border:#dde4ee;--shadow:0 10px 28px rgba(20,34,60,.09);
++    --green:#17834c;--green-bg:#e5f5ec;--amber:#946200;--amber-bg:#fff2cf;--purple:#6436aa;--purple-bg:#efe8fc;
++  }
++  *{box-sizing:border-box}
++  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
++  header.top{background:#121a25;color:#fff;padding:1rem 1.25rem}
++  header.top .wrap{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
++  .brand{font-weight:800;font-size:1rem;letter-spacing:.02em}
++  .pill{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:.18rem .55rem;background:var(--purple-bg);color:var(--purple);vertical-align:middle}
++  main{max-width:980px;margin:0 auto;padding:1.4rem 1.25rem 3rem}
++  h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0 .4rem}
++  h2{font-size:1.2rem;margin:1.6rem 0 .55rem}
++  p{margin:.45rem 0}
++  .fine{font-size:.82rem;color:var(--muted)}
++  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.15rem 1.2rem;box-shadow:var(--shadow);margin:1rem 0}
++  .hero-card{border-top:4px solid #182235}
++  .launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-top:.8rem}
++  .launch{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;color:inherit;border:1px solid var(--border);border-radius:10px;padding:.95rem 1rem;background:#fbfcfe}
++  .launch:hover{border-color:#9fb6dc;background:#fff}
++  .launch strong{font-size:1rem}
++  .launch .tag{font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--green)}
++  .launch.fast .tag{color:var(--accent)}
++  .launch small{font-size:.8rem;color:var(--muted);line-height:1.35}
++  .direct-link{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:.55rem .65rem;overflow-wrap:anywhere;margin-top:.5rem}
++  .note{background:var(--amber-bg);border:1px solid #edd9a2;border-radius:10px;padding:.8rem .9rem;margin:.8rem 0;font-size:.9rem}
++  .note.green{background:var(--green-bg);border-color:#b7dfc8}
++  .steps{margin:.4rem 0 0;padding-left:1.25rem;font-size:.9rem}
++  .steps li{margin:.28rem 0}
++  table{width:100%;border-collapse:collapse;margin-top:.5rem;font-size:.9rem}
++  th,td{text-align:left;padding:.55rem .55rem;border-bottom:1px solid var(--border);vertical-align:top}
++  th{font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#fafbfd}
++  td.han{font-size:1.15rem;font-weight:600;white-space:nowrap}
++  td.jyut{font-style:italic;white-space:nowrap}
++  .track-note{font-size:.86rem;color:var(--muted)}
++  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
++  ul.compact{margin:.3rem 0 0;padding-left:1.15rem;font-size:.9rem}
++  ul.compact li{margin:.22rem 0}
++  code{background:var(--surface-2);border-radius:5px;padding:.05rem .3rem;font-size:.85em}
++  footer{max-width:980px;margin:0 auto;padding:0 1.25rem 2rem;font-size:.78rem;color:var(--muted)}
++  @media(max-width:720px){
++    .launch-grid,.cols{grid-template-columns:1fr}
++    h1{font-size:1.55rem}
++    td.han,td.jyut{white-space:normal}
++  }
++</style>
++</head>
++<body>
++<header class="top">
++  <div class="wrap">
++    <div class="brand">Glon Languages · Cantonese</div>
++    <div><span class="pill">Evaluation prototype · 20261214-vocab-01d</span></div>
++  </div>
++</header>
++<main>
++  <h1>Vocabulary-first upper-intermediate lesson</h1>
++  <p class="fine">FSI Lesson 25 Session 1 · <strong>Although… still…</strong> · lesson id <code>fsi-original-25-day-01</code></p>
++
++  <section class="card hero-card">
++    <h2 style="margin-top:0">Open the revised FSI 25 Session 1 lesson</h2>
++    <p>Both links open the same revised lesson with the chosen track already selected. The lesson starts on its goals screen; press <strong>Start</strong> to begin. Normal and fast share the same curriculum lesson, word identifiers, sentence cards, progress record and SRS items.</p>
++    <div class="launch-grid">
++      <a class="launch" href="/student/?lesson=fsi-original-25-day-01&amp;track=normal">
++        <span class="tag">Normal track · 61 cards</span>
++        <strong>Learn all selected new words</strong>
++        <small>10 core words + 4 familiar words, each with recognition and recall cards, followed by phrase builds and the original 28 sentence cards.</small>
++      </a>
++      <a class="launch fast" href="/student/?lesson=fsi-original-25-day-01&amp;track=fast">
++        <span class="tag">Fast track · 53 cards</span>
++        <strong>Skip familiar vocabulary</strong>
++        <small>Same lesson and sentence cards, but omits the four familiar word pairs (忙, 每日, 返工, 學) and teaches only the 10 core words.</small>
++      </a>
++    </div>
++    <p class="fine" style="margin-top:.8rem">Direct normal-track URL:</p>
++    <div class="direct-link">https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&amp;track=normal</div>
++    <div class="direct-link">https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&amp;track=fast</div>
++  </section>
++
++  <section class="card">
++    <h2 style="margin-top:0">Switching between normal and fast</h2>
++    <p class="track-note">A persistent <strong>Track</strong> switch is shown at the upper right inside the lesson. Choose <strong>Normal · all words</strong> or <strong>Fast · skip familiar</strong> to reload the same lesson in that track. The chosen track is also available in the pathway sidebar before opening a lesson. Switching tracks preserves lesson progress and SRS items.</p>
++    <p class="track-note">Direct links always set the requested track: use the buttons above, or add <code>&amp;track=normal</code> or <code>&amp;track=fast</code> to the student URL.</p>
++  </section>
++
++  <section class="card">
++    <h2 style="margin-top:0">Eight words missing isolated audio</h2>
++    <p>These eight unfamiliar words occur in the lesson material but do not have an isolated word recording in the current preview manifest. They are shown only in the gloss-only explanation bank and are <strong>not</strong> taught as audio-backed word cards. They need a teacher decision: keep read-only for now, exclude, or approve/record word audio before adding them to vocabulary practice.</p>
++    <table>
++      <thead><tr><th>Traditional Chinese</th><th>Jyutping</th><th>English meaning</th></tr></thead>
++      <tbody>
++        <tr><td class="han">勤力</td><td class="jyut">kan4 lik6</td><td>hard-working</td></tr>
++        <tr><td class="han">讀書</td><td class="jyut">duk6 syu1</td><td>to study; to read</td></tr>
++        <tr><td class="han">畢唔到業</td><td class="jyut">bat1 m4 dou2 jip6</td><td>cannot graduate</td></tr>
++        <tr><td class="han">結咗婚</td><td class="jyut">git3 zo2 fan1</td><td>got married</td></tr>
++        <tr><td class="han">好多</td><td class="jyut">hou2 do1</td><td>many; a lot</td></tr>
++        <tr><td class="han">怕</td><td class="jyut">paa3</td><td>afraid</td></tr>
++        <tr><td class="han">每晚</td><td class="jyut">mui5 maan5</td><td>every evening</td></tr>
++        <tr><td class="han">三年</td><td class="jyut">saam1 nin4</td><td>three years</td></tr>
++      </tbody>
++    </table>
++    <p class="fine">Note: FSI 25 Session 1 uses the source form 畢唔到業; the older source spelling 唔畢得業 is the same item.</p>
++  </section>
++
++  <div class="cols">
++    <section class="card">
++      <h2 style="margin-top:0">Selected taught words</h2>
++      <p class="fine">All 14 have independent word audio; Traditional Chinese, Jyutping and English are shown.</p>
++      <p><strong>Core (10, both tracks):</strong> 雖然 (seoi1 jin4, although), 但係 (daan6 hai6, but), 眼瞓 (ngaan5 fan3, sleepy), 瞓唔著 (fan3 m4 zoek6, cannot sleep), 仲係 (zung6 hai6, still), 有時 (jau5 si4, sometimes), 練習 (lin6 zaap6, to practise), 唔舒服 (m4 syu1 fuk6, unwell), 兩年 (loeng5 nin4, two years), 女朋友 (neoi5 pang4 jau5, girlfriend).</p>
++      <p><strong>Familiar (4, normal only):</strong> 忙 (mong4, busy), 每日 (mui5 jat6, every day), 返工 (faan1 gung1, go to work), 學 (hok6, to learn).</p>
++      <p class="fine">瞓唔著 uses existing recording <code>word-fan3-m4-zoek6</code> (manifest source text 瞓唔着).</p>
++    </section>
++    <section class="card">
++      <h2 style="margin-top:0">Lesson sequence to evaluate</h2>
++      <ol class="steps">
++        <li>Short orientation: new words first.</li>
++        <li>For each taught word: see/hear <strong>New word</strong>, then English-cued <strong>Recall</strong> with reveal of Traditional + Jyutping + English + audio.</li>
++        <li>Gloss-only bank above.</li>
++        <li>Two phrase-build cards: 雖然 + 眼瞓; 但係 + 瞓唔著.</li>
++        <li>Original 28 sentence cards (explanation, build, recall, substitution) with narration and prompt roles; one added full-sentence build for Drill 12 pair 1.</li>
++        <li>Tap any aligned word during sentence/build work for word details and <strong>Practice</strong> (English cue → speak → show answer).</li>
++        <li>Complete the lesson to see the words in individual SRS reading, listening and recall review cards.</li>
++      </ol>
++    </section>
++  </div>
++
++  <section class="card">
++    <h2 style="margin-top:0">Content corrections in builds 01B–01C</h2>
++    <p><strong>01B:</strong> Slide 39 of the normal track (slide 31 of the fast track) is corrected to <strong>有呀，雖然好忙，但係我每日都練習。</strong> with matching <em>lin6 zaap6</em> Jyutping and a new recording matching 練習. The remaining short-form 練 cards (你咁忙，仲有冇練廣東話呀？ and 雖然好忙，但係我每日都練。) render <em>lin6</em> from a dedicated short-form lexicon entry.</p>
++    <p><strong>01C:</strong> Constructed-answer alignment now covers every Chinese character with a lexicon reading, including 雖然佢好勤力讀書，但係佢畢唔到業。 (<em>seoi1 jin4 keoi5 hou2 kan4 lik6 duk6 syu1, daan6 hai6 keoi5 bat1 m4 dou2 jip6</em>). The vocabulary-bank entry for 畢唔到業 is corrected to <em>bat1 m4 dou2 jip6</em>. All constructed answers are checked by the automated Jyutping validator.</p>
++  </section>
++
++  <section class="card hero-card">
++    <h2 style="margin-top:0">Teacher pronunciation review facility</h2>
++    <p>209 flagged sentence lexicon entries are grouped into <strong>64 repeated discrepancy groups</strong> (281 character occurrences). Review Traditional Chinese, contextual Jyutping, base character readings, highlighted differing syllables and original audio; accept contextual readings, correct them or defer, with decisions persisted in the isolated preview lexicon and provenance.</p>
++    <div class="launch-grid">
++      <a class="launch" href="/pronunciation-review/">
++        <span class="tag">Open review facility</span>
++        <strong>Pronunciation review queue</strong>
++        <small>Group-level actions plus per-entry overrides; no automatic acceptance or overwrite of legitimate tone changes.</small>
++      </a>
++      <div class="card" style="margin:0;box-shadow:none">
++        <strong>Direct link</strong>
++        <div class="direct-link">https://160.30.240.168:9481/pronunciation-review/</div>
++        <p class="fine" style="margin-top:.4rem">Teacher decisions are stored in the isolated preview lexicon with provenance and are respected by future lesson generation; the live classroom is unchanged.</p>
++      </div>
++    </div>
++  </section>
++
++  <section class="card">
++    <h2 style="margin-top:0">Review focus</h2>
++    <ul class="compact">
++      <li>Is the 14-word selection right for FSI 25 Session 1, and are the four familiar words appropriate to skip in fast?</li>
++      <li>Does the <strong>New word → Recall</strong> cadence work without a separate blind-listen card? (The preview WASM loader's 511-cell card-block limit is why the prototype uses two cards per word.)</li>
++      <li>Are the phrase builds and the Drill 12 build in the right places?</li>
++      <li>Should the eight missing-audio words stay gloss-only, be excluded, or receive approved recordings?</li>
++    </ul>
++    <div class="note green">Evaluation prototype only. The shared preview on port 9466, the live pilot-10 classroom on ports 9470/9476, its SQLite database, and the Glon runtime are unchanged. No other lessons have been converted.</div>
++    <p class="fine">Basic authentication is required for this preview URL. The source report and reproducible tools are committed on branch <code>vocabulary-01</code>; see <code>docs/design/GL-LANGUAGES-VOCABULARY-01A.md</code>.</p>
++  </section>
++</main>
++<footer>GL-LANGUAGES-VOCABULARY-01A · prepared for Graham and the Cantonese teacher · 2026-12-14</footer>
++</body>
++</html>
+--- a/web/pronunciation-review/index.html
++++ b/web/pronunciation-review/index.html
+@@ -0,0 +1,300 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>GL-LANGUAGES-PRONUNCIATION-REVIEW-01 — Teacher pronunciation review</title>
++<style>
++  :root{--bg:#f4f6f9;--surface:#fff;--surface-2:#edf1f6;--text:#172131;--muted:#5c6878;--accent:#2563c9;--border:#dde4ee;--shadow:0 8px 22px rgba(20,34,60,.08);--green:#17834c;--green-bg:#e5f5ec;--amber:#946200;--amber-bg:#fff2cf;--purple:#6436aa;--purple-bg:#efe8fc;--red:#b42318;--red-bg:#fdecea}
++  *{box-sizing:border-box}
++  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
++  header.top{background:#121a25;color:#fff;padding:.85rem 1.1rem;position:sticky;top:0;z-index:20}
++  .wrap{max-width:1180px;margin:0 auto}
++  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
++  .brand{font-weight:800;font-size:1rem}
++  .pill{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:.18rem .55rem;background:var(--purple-bg);color:var(--purple)}
++  main{padding:1.1rem 1.1rem 3rem}
++  h1{font-size:1.55rem;margin:.2rem 0 .35rem}
++  h2{font-size:1.05rem;margin:.2rem 0}
++  .fine{font-size:.8rem;color:var(--muted)}
++  .toolbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.8rem 0}
++  .btn{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:8px;padding:.42rem .72rem;font-size:.8rem;font-weight:700;cursor:pointer}
++  .btn:hover{filter:brightness(.98)}
++  .btn.primary{background:#182235;border-color:#182235;color:#fff}
++  .btn.accept{background:var(--green-bg);border-color:#b7dfc8;color:var(--green)}
++  .btn.defer{background:var(--amber-bg);border-color:#edd9a2;color:var(--amber)}
++  .btn.correct{background:var(--purple-bg);border-color:#d7c4f5;color:var(--purple)}
++  .btn.small{padding:.28rem .55rem;font-size:.73rem}
++  .stats{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}
++  .stat{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.45rem .65rem;min-width:5.4rem}
++  .stat b{display:block;font-size:1.1rem}
++  .stat span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
++  .bar{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.7rem 0 1rem}
++  .bar input[type=text]{border:1px solid var(--border);border-radius:8px;padding:.4rem .55rem;font-size:.82rem;background:#fff;color:var(--text)}
++  .group{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);margin:.75rem 0;overflow:hidden}
++  .group summary{list-style:none;cursor:pointer;padding:.8rem .9rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
++  .group summary::-webkit-details-marker{display:none}
++  .group summary:hover{background:#fbfcfe}
++  .sig{font-size:1.35rem;font-weight:700;min-width:1.7rem;text-align:center}
++  .sigsmall{font-size:.8rem;font-weight:700;line-height:1.35}
++  .arrow{color:var(--muted);font-weight:400}
++  .basepill{background:var(--surface-2);border-radius:6px;padding:.1rem .35rem;font-style:italic}
++  .ctxpill{background:var(--amber-bg);border-radius:6px;padding:.1rem .35rem;font-style:italic;color:#6b4700}
++  .counts{font-size:.76rem;color:var(--muted);margin-left:auto;text-align:right}
++  .badge{display:inline-block;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;border-radius:999px;padding:.12rem .45rem;margin:.1rem .15rem .1rem 0}
++  .badge.pending{background:var(--surface-2);color:var(--muted)}
++  .badge.accepted{background:var(--green-bg);color:var(--green)}
++  .badge.corrected{background:var(--purple-bg);color:var(--purple)}
++  .badge.deferred{background:var(--amber-bg);color:var(--amber)}
++  .badge.partial{background:var(--amber-bg);color:var(--amber)}
++  .badge.mixed{background:var(--surface-2);color:var(--text)}
++  .groupbody{border-top:1px solid var(--border);padding:.75rem .9rem .9rem}
++  .group-actions{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;background:#fafbfd;border:1px solid var(--border);border-radius:9px;padding:.5rem .55rem;margin-bottom:.6rem}
++  .group-actions input[type=text],.entry-actions input[type=text]{width:6.5rem;border:1px solid var(--border);border-radius:7px;padding:.28rem .4rem;font-size:.78rem}
++  .entry{border:1px solid var(--border);border-radius:10px;padding:.65rem .7rem;margin:.55rem 0;background:#fff}
++  .entry-head{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.35rem}
++  .entry-id{font-size:.72rem;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
++  .zh{font-size:1.35rem;line-height:1.65;margin:.25rem 0}
++  .zh .diff{background:#fff0a8;border-radius:4px;padding:0 .12em;box-shadow:0 0 0 1px #e7c95c inset}
++  .line-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:.32rem}
++  .jyut{font-size:1.03rem;font-style:italic;line-height:1.7}
++  .jyut .diff{background:#fff0a8;border-radius:4px;padding:.02rem .22rem;font-style:normal;font-weight:800;box-shadow:0 0 0 1px #e7c95c inset}
++  .base-line{display:flex;gap:.35rem;flex-wrap:wrap;font-size:.85rem}
++  .base-unit{border-radius:6px;padding:.08rem .3rem;background:#fafbfd;border:1px solid transparent}
++  .base-unit.diff{background:#fff0a8;border-color:#e7c95c}
++  .base-unit .han{font-weight:700;margin-right:.22rem}
++  .base-unit .read{font-style:italic;color:var(--muted)}
++  .base-unit.diff .read{color:#6b4700;font-weight:700}
++  .audio-row{margin:.45rem 0 .25rem;display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
++  audio{height:2rem;max-width:100%}
++  .entry-actions{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;margin-top:.35rem}
++  .prov{font-size:.74rem;color:var(--muted);margin-top:.3rem;border-top:1px dashed var(--border);padding-top:.3rem}
++  .prov b{color:var(--text)}
++  .toast{position:fixed;right:1rem;bottom:1rem;background:#172131;color:#fff;padding:.6rem .8rem;border-radius:9px;box-shadow:var(--shadow);font-size:.82rem;z-index:50;display:none}
++  .toast.err{background:var(--red)}
++  .empty{padding:1rem;color:var(--muted)}
++  .logbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.7rem .9rem;margin-top:1rem}
++  .logbox summary{cursor:pointer;font-weight:700}
++  table.log{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:.5rem}
++  table.log th,table.log td{border-bottom:1px solid var(--border);padding:.35rem;text-align:left;vertical-align:top}
++  .audio-missing{font-size:.75rem;color:var(--red)}
++  @media(max-width:700px){.counts{margin-left:0;text-align:left}.group summary{align-items:flex-start}.entry-actions input[type=text]{width:5.8rem}}
++</style>
++</head>
++<body>
++<header class="top">
++  <div class="wrap">
++    <div><div class="brand">Glon Languages · Cantonese pronunciation review</div>
++      <div class="fine" style="color:#b8c4d4">Isolated vocabulary preview · <span class="pill">GL-LANGUAGES-PRONUNCIATION-REVIEW-01</span></div>
++    </div>
++    <div><a class="btn small" href="/evaluation/" style="text-decoration:none">← Evaluation page</a></div>
++  </div>
++</header>
++<main class="wrap">
++  <h1>Teacher pronunciation review</h1>
++  <p class="fine">209 flagged sentence lexicon entries are grouped by repeated discrepancy signature. Accept legitimate contextual readings, correct a reading, or defer. Decisions are saved in the isolated preview lexicon with provenance. Nothing is accepted or overwritten automatically.</p>
++  <div class="stats" id="stats"></div>
++  <div class="bar">
++    <label class="fine">Reviewer <input type="text" id="reviewer" value="Teacher" aria-label="Reviewer name"></label>
++    <label class="fine">Show
++      <select id="filter" class="btn small" style="font-weight:500">
++        <option value="pending">Pending / deferred groups</option>
++        <option value="all">All groups</option>
++        <option value="reviewed">Reviewed groups</option>
++      </select>
++    </label>
++    <button class="btn small" id="expand-all">Expand visible</button>
++    <button class="btn small" id="collapse-all">Collapse all</button>
++    <button class="btn small" id="refresh">↻ Refresh</button>
++  </div>
++  <div id="groups"></div>
++  <details class="logbox" id="logbox">
++    <summary id="log-title">Reviewed decisions log</summary>
++    <div id="log"></div>
++  </details>
++</main>
++<div id="toast" class="toast"></div>
++<script>
++"use strict";
++let STATE = null;
++let REVIEWER_KEY = "glon-pronunciation-reviewer";
++const reviewerEl = document.getElementById("reviewer");
++try { const saved = localStorage.getItem(REVIEWER_KEY); if (saved) reviewerEl.value = saved; } catch (_) {}
++
++function esc(s) {
++  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
++}
++function toast(msg, isErr) {
++  const t = document.getElementById("toast");
++  t.textContent = msg; t.className = "toast" + (isErr ? " err" : "");
++  t.style.display = "block";
++  clearTimeout(toast._t);
++  toast._t = setTimeout(() => { t.style.display = "none"; }, 3800);
++}
++async function fetchState() {
++  const r = await fetch("/pronunciation-review/api/state?ts=" + Date.now(), { cache: "no-store" });
++  if (!r.ok) throw new Error("state HTTP " + r.status);
++  STATE = await r.json();
++  render();
++}
++function statusLabel(s) { return s || "pending"; }
++function badge(status) {
++  return '<span class="badge ' + esc(status) + '">' + esc(statusLabel(status)) + '</span>';
++}
++function renderStats() {
++  const s = STATE.stats;
++  const items = [
++    ["Flagged entries", s.flaggedEntries],
++    ["Occurrences", s.occurrences],
++    ["Groups", s.groups],
++    ["Pending", s.pendingOccurrences],
++    ["Accepted", s.acceptedOccurrences],
++    ["Corrected", s.correctedOccurrences],
++    ["Deferred", s.deferredOccurrences],
++    ["With provenance", s.entriesWithProvenance],
++  ];
++  document.getElementById("stats").innerHTML = items.map(([k, v]) =>
++    '<div class="stat"><b>' + esc(v) + '</b><span>' + esc(k) + '</span></div>').join("");
++}
++function renderEntry(entry, group) {
++  const charHtml = entry.charParts.map(p => p.differs
++    ? '<span class="diff">' + esc(p.text) + '</span>'
++    : esc(p.text)).join("");
++  const ctxHtml = entry.contextualTokens.map(t => {
++    if (!t.syllable) return esc(t.suffix || t.text || "");
++    return esc(t.prefix) + (t.differs
++      ? '<span class="diff">' + esc(t.syllable) + '</span>'
++      : esc(t.syllable)) + esc(t.suffix);
++  }).join(" ");
++  const baseHtml = entry.baseReadings.map(u =>
++    '<span class="base-unit' + (u.differs ? ' diff' : '') + '">' +
++      '<span class="han">' + esc(u.char) + '</span>' +
++      '<span class="read">' + esc(u.reading) + '</span></span>').join("");
++  const audio = entry.audio && entry.audio.url
++    ? '<audio controls preload="none" src="' + esc(entry.audio.url) + '"></audio>'
++    : '<span class="audio-missing">Original audio unavailable</span>';
++  const diffs = entry.diffs.filter(d => group.occurrences.some(o => o.entryId === entry.id && o.charIndex === d.charIndex));
++  const provLines = [];
++  for (const d of diffs) {
++    if (!d.decision) continue;
++    provLines.push('<div><b>' + esc(d.char) + '</b> ' + esc(d.baseReading) + ' → ' + esc(d.contextualReading) +
++      ' · <b>' + esc(d.decision) + '</b>' +
++      (d.correctedReading ? ' → ' + esc(d.correctedReading) : '') +
++      (d.reviewer ? ' · ' + esc(d.reviewer) : '') +
++      (d.reviewedAt ? ' · ' + esc(d.reviewedAt) : '') +
++      (d.note ? ' · ' + esc(d.note) : '') + '</div>');
++  }
++  const prov = provLines.length ? '<div class="prov">' + provLines.join("") + '</div>' : "";
++  const charIdx = diffs.length ? diffs[0].charIndex : "";
++  return '<div class="entry" data-entry="' + esc(entry.id) + '">' +
++    '<div class="entry-head"><span class="entry-id">' + esc(entry.id) + '</span>' +
++      '<span>' + entry.diffs.map(d => badge(d.decision || "pending")).join("") + '</span></div>' +
++    '<div class="zh">' + charHtml + '</div>' +
++    '<div class="line-label">Contextual Jyutping</div><div class="jyut">' + ctxHtml + '</div>' +
++    '<div class="line-label">Base character readings</div><div class="base-line">' + baseHtml + '</div>' +
++    '<div class="audio-row"><span class="fine">Original audio</span>' + audio + '</div>' +
++    '<div class="entry-actions">' +
++      '<button class="btn small accept" data-entry-action="accept" data-entry-id="' + esc(entry.id) + '" data-group="' + esc(group.key) + '">Accept this entry</button>' +
++      '<input type="text" placeholder="corrected syllable" value="' + esc(diffs[0] ? diffs[0].contextualReading : "") + '" data-entry-input="' + esc(entry.id) + '" data-group="' + esc(group.key) + '" aria-label="Corrected reading for ' + esc(entry.id) + '">' +
++      '<button class="btn small correct" data-entry-action="correct" data-entry-id="' + esc(entry.id) + '" data-group="' + esc(group.key) + '">Correct this entry</button>' +
++      '<button class="btn small defer" data-entry-action="defer" data-entry-id="' + esc(entry.id) + '" data-group="' + esc(group.key) + '">Defer this entry</button>' +
++    '</div>' + prov + '</div>';
++}
++function renderGroup(g) {
++  const counts = g.statusCounts;
++  const statusSummary = ['pending','accepted','corrected','deferred'].filter(k => counts[k])
++    .map(k => badge(k) + ' <span class="fine">' + counts[k] + '</span>').join(" ");
++  const open = g.pending > 0 && !renderGroup._opened ? true : false;
++  if (open) renderGroup._opened = true;
++  const entries = g.entryIds.map(id => {
++    const e = STATE.entries[id]; if (!e) return "";
++    return renderEntry(e, g);
++  }).join("");
++  const example = g.entryIds.length && STATE.entries[g.entryIds[0]]
++    ? STATE.entries[g.entryIds[0]].traditional : "";
++  return '<details class="group" data-group="' + esc(g.key) + '"' + (open ? ' open' : '') + '>' +
++    '<summary>' +
++      '<span class="sig">' + esc(g.char) + '</span>' +
++      '<span class="sigsmall"><span class="basepill">base ' + esc(g.baseReading) + '</span> ' +
++        '<span class="arrow">→</span> <span class="ctxpill">contextual ' + esc(g.contextualReading) + '</span></span>' +
++      '<span class="counts">' + g.occurrenceCount + ' occurrence' + (g.occurrenceCount === 1 ? '' : 's') +
++        ' · ' + g.entryCount + ' entr' + (g.entryCount === 1 ? 'y' : 'ies') +
++        '<br>' + statusSummary + '</span>' +
++    '</summary>' +
++    '<div class="groupbody">' +
++      '<div class="fine">Example: ' + esc(example) + '</div>' +
++      '<div class="group-actions">' +
++        '<strong class="fine">Group decision:</strong>' +
++        '<button class="btn small accept" data-group-action="accept" data-group="' + esc(g.key) + '">Accept contextual (' + g.occurrenceCount + ')</button>' +
++        '<input type="text" value="' + esc(g.contextualReading) + '" data-group-input="' + esc(g.key) + '" aria-label="Corrected reading for group ' + esc(g.char) + '">' +
++        '<button class="btn small correct" data-group-action="correct" data-group="' + esc(g.key) + '">Correct all</button>' +
++        '<button class="btn small defer" data-group-action="defer" data-group="' + esc(g.key) + '">Defer all</button>' +
++      '</div>' +
++      entries +
++    '</div></details>';
++}
++function render() {
++  renderStats();
++  const filter = document.getElementById("filter").value;
++  renderGroup._opened = false;
++  const groups = STATE.groups.filter(g => {
++    if (filter === "all") return true;
++    const reviewed = g.statusCounts.accepted + g.statusCounts.corrected === g.occurrenceCount && g.pending === 0;
++    if (filter === "pending") return g.pending > 0;
++    return reviewed;
++  });
++  document.getElementById("groups").innerHTML = groups.length
++    ? groups.map(renderGroup).join("") + (filter === "pending" && STATE.groups.length ? '' : '')
++    : '<div class="empty">No groups match this filter' + (filter === "pending" && STATE.groups.length === 0 ? '' : '') + '.</div>';
++  // decisions log
++  const logs = STATE.decisionsLog || [];
++  document.getElementById("log-title").textContent = "Reviewed decisions log (" + logs.length + " entries)";
++  document.getElementById("log").innerHTML = logs.length ? (
++    '<table class="log"><thead><tr><th>Entry</th><th>Status</th><th>Current contextual Jyutping</th><th>Decisions</th></tr></thead><tbody>' +
++    logs.map(l => '<tr><td>' + esc(l.traditional) + '</td><td>' + esc(l.status) + '</td><td class="jyut">' + esc(l.contextualJyutping) + '</td><td>' +
++      l.decisions.map(d => esc(d.char) + ': ' + esc(d.baseReading) + '→' + esc(d.contextualReading) + ' [' + esc(d.decision) + (d.correctedReading ? '→' + esc(d.correctedReading) : '') + '] ' + esc(d.reviewer) + ' ' + esc(d.reviewedAt)).join('<br>') +
++      '</td></tr>').join("") + '</tbody></table>'
++  ) : '<p class="fine">No decisions recorded yet.</p>';
++}
++async function postDecision(payload) {
++  const reviewer = reviewerEl.value.trim() || "Teacher";
++  try { localStorage.setItem(REVIEWER_KEY, reviewer); } catch (_) {}
++  const body = Object.assign({ reviewer }, payload);
++  const r = await fetch("/pronunciation-review/api/decision", {
++    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
++  });
++  const data = await r.json();
++  if (!r.ok || !data.ok) { toast(data.error || ("HTTP " + r.status), true); return; }
++  STATE = data.state;
++  render();
++  toast("Saved " + payload.action + " decision (" + data.updated + " occurrence" + (data.updated === 1 ? "" : "s") + ")");
++}
++document.getElementById("groups").addEventListener("click", (e) => {
++  const gb = e.target.closest("[data-group-action]");
++  if (gb) {
++    const key = gb.getAttribute("data-group");
++    const action = gb.getAttribute("data-group-action");
++    const input = document.querySelector('[data-group-input="' + CSS.escape(key) + '"]');
++    const payload = { scope: "group", groupKey: key, action };
++    if (action === "correct") payload.correctedReading = input ? input.value.trim() : "";
++    postDecision(payload); return;
++  }
++  const eb = e.target.closest("[data-entry-action]");
++  if (eb) {
++    const eid = eb.getAttribute("data-entry-id");
++    const key = eb.getAttribute("data-group");
++    const action = eb.getAttribute("data-entry-action");
++    const input = document.querySelector('[data-entry-input="' + CSS.escape(eid) + '"][data-group="' + CSS.escape(key) + '"]');
++    const payload = { scope: "entry", entryId: eid, groupKey: key, action };
++    if (action === "correct") payload.correctedReading = input ? input.value.trim() : "";
++    postDecision(payload);
++  }
++});
++document.getElementById("filter").onchange = render;
++document.getElementById("refresh").onclick = () => fetchState().catch(e => toast(e.message, true));
++document.getElementById("expand-all").onclick = () => document.querySelectorAll("#groups details.group").forEach(d => d.open = true);
++document.getElementById("collapse-all").onclick = () => document.querySelectorAll("#groups details.group").forEach(d => d.open = false);
++fetchState().catch(e => toast("Could not load review state: " + e.message, true));
++</script>
++</body>
++</html>
+--- a/web/pronunciation-review/server.py
++++ b/web/pronunciation-review/server.py
+@@ -0,0 +1,565 @@
++#!/usr/bin/env python3
++"""Teacher pronunciation-review persistence service (isolated preview only).
++
++Bound to loopback by default and reverse-proxied by the preview Caddy under
++/pronunciation-review/api/. Reads/writes the isolated preview lexicon.json and
++pronunciation-decisions.json atomically. Does not touch the live classroom.
++"""
++from __future__ import annotations
++
++import argparse
++import copy
++import datetime
++import json
++import os
++import re
++import sys
++import threading
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++
++REVIEW_ID = "GL-LANGUAGES-PRONUNCIATION-REVIEW-01"
++PUNCT = ",.;:!?，。！？；：、—–-()[]「」『』…“”‘’\"'"
++HAN = re.compile(r"[\u3400-\u9fff]")
++SYLLABLE = re.compile(r"^[a-z]+[1-6]$")
++TOKEN_RE = re.compile(r"^([^A-Za-z0-9]*)([A-Za-z0-9]+)([^A-Za-z0-9]*)$")
++LOCK = threading.Lock()
++
++
++def now_utc():
++    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
++
++
++def clip(s):
++    return (s or "").strip(PUNCT)
++
++
++def syllables(jyutping):
++    out = []
++    for tok in re.split(r"\s+", (jyutping or "").strip()):
++        tok = clip(tok)
++        if tok and re.search(r"[A-Za-z]", tok):
++            out.append(tok)
++    return out
++
++
++def token_parts(raw):
++    m = TOKEN_RE.match(raw)
++    if not m:
++        return {"prefix": "", "syllable": "", "suffix": raw}
++    return {"prefix": m.group(1), "syllable": m.group(2), "suffix": m.group(3)}
++
++
++def contextual_tokens(jyutping, chars):
++    raw_tokens = [t for t in re.split(r"\s+", (jyutping or "").strip()) if t]
++    tokens = []
++    ci = 0
++    for raw in raw_tokens:
++        parts = token_parts(raw)
++        syll = clip(parts["syllable"])
++        if syll and re.search(r"[A-Za-z]", syll):
++            ch = chars[ci] if ci < len(chars) else None
++            base = clean_char_jyutping(ch) if ch else ""
++            tokens.append({
++                "text": raw,
++                "prefix": parts["prefix"],
++                "syllable": syll,
++                "suffix": parts["suffix"],
++                "charIndex": ci if ch else None,
++                "char": ch.get("char") if ch else None,
++                "baseReading": base,
++                "contextualReading": syll,
++                "differs": bool(ch and base != syll),
++            })
++            ci += 1
++        else:
++            tokens.append({
++                "text": raw, "prefix": "", "syllable": "", "suffix": raw,
++                "charIndex": None, "char": None, "baseReading": "",
++                "contextualReading": "", "differs": False,
++            })
++    return tokens
++
++
++def clean_char_jyutping(c):
++    return clip((c or {}).get("jyutping"))
++
++
++def replace_syllable(jyutping, char_index, new_syllable):
++    """Replace the char_index-th letter-syllable in a sentence Jyutping string."""
++    pieces = []
++    ci = 0
++    replaced = False
++    for raw in re.split(r"\s+", (jyutping or "").strip()):
++        if not raw:
++            continue
++        parts = token_parts(raw)
++        clean = clip(parts["syllable"])
++        if clean and re.search(r"[A-Za-z]", clean):
++            if ci == char_index:
++                raw = parts["prefix"] + new_syllable + parts["suffix"]
++                replaced = True
++            ci += 1
++        pieces.append(raw)
++    if not replaced:
++        raise ValueError("charIndex %d not found in Jyutping" % char_index)
++    return " ".join(pieces)
++
++
++def parse_han_chars(traditional):
++    return HAN.findall(traditional or "")
++
++
++class Store:
++    def __init__(self, root):
++        self.root = os.path.abspath(root)
++        self.lexicon_path = os.path.join(self.root, "lexicon.json")
++        self.manifest_path = os.path.join(self.root, "audio", "manifest.json")
++        self.decisions_path = os.path.join(self.root, "pronunciation-decisions.json")
++        self.review_dir = os.path.join(self.root, "pronunciation-review")
++        os.makedirs(self.review_dir, exist_ok=True)
++
++    def load(self):
++        with open(self.lexicon_path, encoding="utf-8") as f:
++            lex = json.load(f)
++        with open(self.manifest_path, encoding="utf-8") as f:
++            manifest = json.load(f)
++        return lex, manifest
++
++    def save(self, lex, manifest):
++        # Atomic lexicon write.
++        tmp = self.lexicon_path + ".tmp"
++        with open(tmp, "w", encoding="utf-8") as f:
++            json.dump(lex, f, ensure_ascii=False, indent=2)
++            f.write("\n")
++        os.replace(tmp, self.lexicon_path)
++        decisions = {
++            "schema": "glon-pronunciation-decisions",
++            "version": 1,
++            "reviewId": REVIEW_ID,
++            "updatedAt": now_utc(),
++            "entries": {},
++        }
++        for w in lex.get("words", []):
++            pr = w.get("pronunciationReview")
++            if pr and pr.get("decisions"):
++                decisions["entries"][w["id"]] = {
++                    "status": pr.get("status"),
++                    "reviewId": pr.get("reviewId", REVIEW_ID),
++                    "reviewedBy": pr.get("reviewedBy", ""),
++                    "reviewedAt": pr.get("reviewedAt", ""),
++                    "originalJyutping": pr.get("originalJyutping", ""),
++                    "jyutping": w.get("jyutping", ""),
++                    "decisions": pr.get("decisions", []),
++                }
++        for path in (self.decisions_path, os.path.join(self.review_dir, "decisions.json")):
++            tmp = path + ".tmp"
++            with open(tmp, "w", encoding="utf-8") as f:
++                json.dump(decisions, f, ensure_ascii=False, indent=2)
++                f.write("\n")
++            os.replace(tmp, path)
++        return decisions
++
++
++def resolve_audio(word, words_by_surface, manifest, manifest_by_text):
++    ref = word.get("audio") or word.get("traditional") or ""
++    entry = manifest.get(ref)
++    if not entry:
++        w = words_by_surface.get(ref)
++        if w and w.get("audio") in manifest:
++            entry = manifest[w["audio"]]
++        elif w and w.get("traditional") in manifest:
++            entry = manifest[w["traditional"]]
++    if not entry:
++        entry = manifest_by_text.get(word.get("traditional"))
++    if not entry:
++        return {"resourceId": "", "url": ""}
++    ver = entry.get("generatedAt") or entry.get("revision") or ""
++    url = "/" + entry.get("url", "")
++    if ver:
++        url += ("&" if "?" in url else "?") + "v=" + ver
++    return {"resourceId": entry.get("resourceId", ""), "url": url}
++
++
++def find_decision(word, char_index, contextual, base):
++    pr = word.get("pronunciationReview") or {}
++    for d in reversed(pr.get("decisions", [])):
++        if d.get("charIndex") == char_index and d.get("contextualReading") == contextual:
++            return d
++        # a corrected decision whose result is still different from base keeps
++        # the same charIndex; match by char/base/index when contextual changed
++        if d.get("charIndex") == char_index and d.get("baseReading") == base and \
++                d.get("decision") == "corrected" and d.get("resultReading") == contextual:
++            return d
++    return None
++
++
++def entry_payload(word, words_by_surface, manifest, manifest_by_text, words_by_id):
++    trad = word.get("traditional", "")
++    chars = word.get("characters") or []
++    han = parse_han_chars(trad)
++    base_readings = [clean_char_jyutping(c) for c in chars]
++    ctx_sylls = syllables(word.get("jyutping", ""))
++    tokens = contextual_tokens(word.get("jyutping", ""), chars)
++    diffs = []
++    if len(base_readings) == len(ctx_sylls):
++        for i, (c, base, ctx) in enumerate(zip(chars, base_readings, ctx_sylls)):
++            if base != ctx:
++                dec = find_decision(word, i, ctx, base)
++                if dec and dec.get("decision") in ("accepted", "corrected", "deferred"):
++                    decision = dec.get("decision")
++                    corrected = dec.get("correctedReading")
++                    reviewed_by = dec.get("reviewer", "")
++                    reviewed_at = dec.get("reviewedAt", "")
++                    note = dec.get("note", "")
++                else:
++                    decision, corrected, reviewed_by, reviewed_at, note = None, None, "", "", ""
++                diffs.append({
++                    "entryId": word["id"],
++                    "charIndex": i,
++                    "char": c.get("char"),
++                    "baseReading": base,
++                    "contextualReading": ctx,
++                    "decision": decision,
++                    "correctedReading": corrected,
++                    "resultReading": corrected if decision == "corrected" else ctx,
++                    "reviewer": reviewed_by,
++                    "reviewedAt": reviewed_at,
++                    "note": note,
++                })
++    # Chinese display segments preserving punctuation.
++    char_parts = []
++    hi = 0
++    diff_indices = {d["charIndex"] for d in diffs}
++    for ch in trad:
++        if HAN.match(ch):
++            idx = hi
++            hi += 1
++            char_parts.append({"text": ch, "charIndex": idx,
++                               "differs": idx in diff_indices})
++        else:
++            char_parts.append({"text": ch, "charIndex": None, "differs": False})
++    base_display = []
++    if len(base_readings) == len(han):
++        for i, (ch, base) in enumerate(zip(han, base_readings)):
++            base_display.append({"char": ch, "reading": base,
++                                 "differs": i in diff_indices})
++    else:
++        for i, c in enumerate(chars):
++            base_display.append({"char": c.get("char"), "reading": base_readings[i],
++                                 "differs": i in diff_indices})
++    audio = resolve_audio(word, words_by_surface, manifest, manifest_by_text)
++    decisions = (word.get("pronunciationReview") or {}).get("decisions", [])
++    # review state for this entry given active diffs
++    active_states = [d["decision"] for d in diffs]
++    if not diffs:
++        state = "reviewed" if decisions else "clean"
++    elif any(s is None for s in active_states):
++        state = "partial" if any(s is not None for s in active_states) else "pending"
++    elif all(s == "deferred" for s in active_states):
++        state = "deferred"
++    elif all(s == "accepted" for s in active_states):
++        state = "accepted"
++    elif all(s == "corrected" for s in active_states):
++        state = "corrected"
++    else:
++        state = "mixed"
++    return {
++        "id": word["id"],
++        "traditional": trad,
++        "contextualJyutping": word.get("jyutping", ""),
++        "baseJyutping": " ".join(base_readings),
++        "chars": chars,
++        "charParts": char_parts,
++        "contextualTokens": tokens,
++        "baseReadings": base_display,
++        "diffs": diffs,
++        "reviewState": state,
++        "audio": audio,
++        "audioText": word.get("text", ""),
++        "provenance": word.get("pronunciationReview"),
++        "decisions": decisions,
++    }
++
++
++def build_state(root):
++    with open(os.path.join(root, "lexicon.json"), encoding="utf-8") as f:
++        lex = json.load(f)
++    with open(os.path.join(root, "audio", "manifest.json"), encoding="utf-8") as f:
++        manifest = json.load(f)
++    manifest_by_id = {e["resourceId"]: e for e in manifest.get("entries", [])}
++    manifest_by_text = {}
++    for e in manifest.get("entries", []):
++        if e.get("text") and e["text"] not in manifest_by_text:
++            manifest_by_text[e["text"]] = e
++    words_by_surface = {}
++    words_by_id = {}
++    for w in lex.get("words", []):
++        if w.get("id"):
++            words_by_id[w["id"]] = w
++        for key in ("traditional", "simplified"):
++            if w.get(key) and w[key] not in words_by_surface:
++                words_by_surface[w[key]] = w
++    entries = {}
++    groups = {}
++    for w in lex.get("words", []):
++        if w.get("pos") != "sentence" or not w.get("characters"):
++            continue
++        payload = entry_payload(w, words_by_surface, manifest_by_id, manifest_by_text, words_by_id)
++        # Include entries with current discrepancies or prior pronunciation provenance.
++        if not payload["diffs"] and not w.get("pronunciationReview"):
++            continue
++        entries[w["id"]] = payload
++        for d in payload["diffs"]:
++            key = "%s|%s|%s" % (d["char"], d["baseReading"], d["contextualReading"])
++            g = groups.setdefault(key, {
++                "key": key,
++                "char": d["char"],
++                "baseReading": d["baseReading"],
++                "contextualReading": d["contextualReading"],
++                "occurrences": [],
++                "entryIds": [],
++            })
++            g["occurrences"].append({
++                "entryId": w["id"],
++                "charIndex": d["charIndex"],
++                "decision": d["decision"],
++                "correctedReading": d["correctedReading"],
++                "reviewer": d["reviewer"],
++                "reviewedAt": d["reviewedAt"],
++            })
++            if w["id"] not in g["entryIds"]:
++                g["entryIds"].append(w["id"])
++    group_list = []
++    for g in groups.values():
++        states = [o["decision"] for o in g["occurrences"]]
++        g["occurrenceCount"] = len(g["occurrences"])
++        g["entryCount"] = len(g["entryIds"])
++        g["statusCounts"] = {
++            "pending": sum(1 for s in states if s is None),
++            "accepted": sum(1 for s in states if s == "accepted"),
++            "corrected": sum(1 for s in states if s == "corrected"),
++            "deferred": sum(1 for s in states if s == "deferred"),
++        }
++        g["pending"] = g["statusCounts"]["pending"] + g["statusCounts"]["deferred"]
++        group_list.append(g)
++    group_list.sort(key=lambda g: (-g["occurrenceCount"], g["key"]))
++    # Decisions log (including corrected-to-base entries that left active groups).
++    decisions_log = []
++    for wid, payload in entries.items():
++        if payload.get("provenance") and payload["provenance"].get("decisions"):
++            decisions_log.append({
++                "id": wid,
++                "traditional": payload["traditional"],
++                "contextualJyutping": payload["contextualJyutping"],
++                "status": payload["provenance"].get("status", ""),
++                "reviewedBy": payload["provenance"].get("reviewedBy", ""),
++                "reviewedAt": payload["provenance"].get("reviewedAt", ""),
++                "decisions": payload["provenance"].get("decisions", []),
++            })
++    active_entries = {wid for wid, p in entries.items() if p["diffs"]}
++    all_decisions = [d for p in entries.values() for d in p["diffs"] if d["decision"]]
++    stats = {
++        "flaggedEntries": len(active_entries),
++        "entriesWithProvenance": len(decisions_log),
++        "occurrences": sum(len(p["diffs"]) for p in entries.values()),
++        "groups": len(group_list),
++        "pendingOccurrences": sum(1 for p in entries.values() for d in p["diffs"] if not d["decision"]),
++        "acceptedOccurrences": sum(1 for p in entries.values() for d in p["diffs"] if d["decision"] == "accepted"),
++        "correctedOccurrences": sum(1 for p in entries.values() for d in p["diffs"] if d["decision"] == "corrected"),
++        "deferredOccurrences": sum(1 for p in entries.values() for d in p["diffs"] if d["decision"] == "deferred"),
++    }
++    return {
++        "schema": "glon-pronunciation-review-state",
++        "version": 1,
++        "reviewId": REVIEW_ID,
++        "generatedAt": now_utc(),
++        "stats": stats,
++        "groups": group_list,
++        "entries": entries,
++        "decisionsLog": decisions_log,
++    }
++
++
++def apply_decision(root, payload):
++    action = payload.get("action")
++    scope = payload.get("scope", "group")
++    reviewer = str(payload.get("reviewer") or "Teacher").strip()[:80] or "Teacher"
++    note = str(payload.get("note") or "").strip()[:500]
++    corrected = str(payload.get("correctedReading") or "").strip()
++    if action not in ("accept", "correct", "defer"):
++        raise ValueError("invalid action")
++    if action == "correct" and not SYLLABLE.match(corrected):
++        raise ValueError("correctedReading must be a Jyutping syllable with tone 1-6 (for example gam2)")
++    with open(os.path.join(root, "lexicon.json"), encoding="utf-8") as f:
++        lex = json.load(f)
++    words = lex.get("words", [])
++    by_id = {w.get("id"): w for w in words}
++    # Build current occurrences map grouped by signature.
++    occurrences = []
++    for w in words:
++        if w.get("pos") != "sentence" or not w.get("characters"):
++            continue
++        base = [clean_char_jyutping(c) for c in w["characters"]]
++        ctx = syllables(w.get("jyutping", ""))
++        if len(base) != len(ctx):
++            continue
++        for i, (b, c) in enumerate(zip(base, ctx)):
++            if b != c:
++                char = w["characters"][i].get("char")
++                occurrences.append({
++                    "word": w, "entryId": w["id"], "charIndex": i,
++                    "char": char, "baseReading": b, "contextualReading": c,
++                    "groupKey": "%s|%s|%s" % (char, b, c),
++                })
++    targets = []
++    if scope == "group":
++        gkey = payload.get("groupKey", "")
++        targets = [o for o in occurrences if o["groupKey"] == gkey]
++        if not targets:
++            raise ValueError("no unresolved occurrences for group")
++    elif scope == "entry":
++        eid = payload.get("entryId", "")
++        gkey = payload.get("groupKey", "")
++        if gkey:
++            targets = [o for o in occurrences if o["entryId"] == eid and o["groupKey"] == gkey]
++        else:
++            ci = payload.get("charIndex")
++            try:
++                ci = int(ci)
++            except Exception:
++                raise ValueError("charIndex or groupKey required")
++            targets = [o for o in occurrences if o["entryId"] == eid and o["charIndex"] == ci]
++        if not targets:
++            raise ValueError("no unresolved occurrence for entry")
++    else:
++        raise ValueError("invalid scope")
++    stamp = now_utc()
++    touched = set()
++    for o in targets:
++        w = o["word"]
++        pr = w.get("pronunciationReview") or {}
++        pr.setdefault("reviewId", REVIEW_ID)
++        pr.setdefault("originalJyutping", w.get("jyutping", ""))
++        pr.setdefault("decisions", [])
++        # remove prior decision for same char index (replace decision)
++        pr["decisions"] = [d for d in pr["decisions"] if d.get("charIndex") != o["charIndex"]]
++        result = o["contextualReading"]
++        corrected_reading = None
++        if action == "correct":
++            corrected_reading = corrected
++            result = corrected
++            w["jyutping"] = replace_syllable(w["jyutping"], o["charIndex"], corrected)
++        decision = {
++            "charIndex": o["charIndex"],
++            "char": o["char"],
++            "baseReading": o["baseReading"],
++            "contextualReading": o["contextualReading"],
++            "decision": {"accept": "accepted", "correct": "corrected", "defer": "deferred"}[action],
++            "correctedReading": corrected_reading,
++            "resultReading": result,
++            "groupKey": o["groupKey"],
++            "reviewer": reviewer,
++            "reviewedAt": stamp,
++            "note": note,
++        }
++        pr["decisions"].append(decision)
++        pr["decisions"].sort(key=lambda d: d.get("charIndex", 0))
++        pr["reviewedBy"] = reviewer
++        pr["reviewedAt"] = stamp
++        w["pronunciationReview"] = pr
++        touched.add(w["id"])
++    # Recompute provenance status for touched entries based on remaining diffs.
++    for wid in touched:
++        w = by_id[wid]
++        pr = w["pronunciationReview"]
++        base = [clean_char_jyutping(c) for c in w.get("characters") or []]
++        ctx = syllables(w.get("jyutping", ""))
++        active = []
++        for i, (b, c) in enumerate(zip(base, ctx)):
++            if b == c:
++                continue
++            dec = next((d for d in reversed(pr.get("decisions", []))
++                        if d.get("charIndex") == i), None)
++            active.append(dec.get("decision") if dec else None)
++        decs = pr.get("decisions", [])
++        if not active:
++            pr["status"] = "corrected" if any(d.get("decision") == "corrected" for d in decs) else "reviewed"
++        elif any(s is None for s in active):
++            pr["status"] = "partial"
++        elif all(s == "deferred" for s in active):
++            pr["status"] = "deferred"
++        elif all(s == "accepted" for s in active):
++            pr["status"] = "accepted"
++        elif all(s == "corrected" for s in active):
++            pr["status"] = "corrected"
++        else:
++            pr["status"] = "mixed"
++    store = Store(root)
++    with open(os.path.join(root, "audio", "manifest.json"), encoding="utf-8") as f:
++        manifest = json.load(f)
++    store.save(lex, manifest)
++    return {"ok": True, "updated": len(targets), "touchedEntries": sorted(touched), "state": build_state(root)}
++
++
++class Handler(BaseHTTPRequestHandler):
++    root = "/var/tmp/glon-fsi-vocab-01-preview"
++
++    def log_message(self, fmt, *args):
++        sys.stderr.write("[pron-review] " + fmt % args + "\n")
++
++    def send_json(self, obj, status=200):
++        data = json.dumps(obj, ensure_ascii=False).encode("utf-8")
++        self.send_response(status)
++        self.send_header("Content-Type", "application/json; charset=utf-8")
++        self.send_header("Content-Length", str(len(data)))
++        self.send_header("Cache-Control", "no-store")
++        self.end_headers()
++        self.wfile.write(data)
++
++    def do_GET(self):
++        path = self.path.split("?", 1)[0]
++        if path == "/pronunciation-review/api/state":
++            try:
++                with LOCK:
++                    self.send_json(build_state(self.root))
++            except Exception as e:
++                self.send_json({"ok": False, "error": str(e)}, 500)
++            return
++        if path in ("/pronunciation-review/api/health", "/pronunciation-review/api/health/"):
++            self.send_json({"ok": True, "reviewId": REVIEW_ID})
++            return
++        self.send_json({"ok": False, "error": "not found"}, 404)
++
++    def do_POST(self):
++        path = self.path.split("?", 1)[0]
++        if path != "/pronunciation-review/api/decision":
++            self.send_json({"ok": False, "error": "not found"}, 404)
++            return
++        try:
++            length = int(self.headers.get("Content-Length", "0"))
++            if length <= 0 or length > 65536:
++                raise ValueError("invalid body size")
++            payload = json.loads(self.rfile.read(length).decode("utf-8"))
++            with LOCK:
++                result = apply_decision(self.root, payload)
++            self.send_json(result)
++        except ValueError as e:
++            self.send_json({"ok": False, "error": str(e)}, 400)
++        except Exception as e:
++            self.send_json({"ok": False, "error": str(e)}, 500)
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--root", default="/var/tmp/glon-fsi-vocab-01-preview")
++    ap.add_argument("--host", default="127.0.0.1")
++    ap.add_argument("--port", type=int, default=9482)
++    args = ap.parse_args()
++    Handler.root = args.root
++    srv = ThreadingHTTPServer((args.host, args.port), Handler)
++    print("pronunciation review API listening on http://%s:%d root=%s" % (args.host, args.port, args.root), flush=True)
++    srv.serve_forever()
++
++
++if __name__ == "__main__":
++    main()

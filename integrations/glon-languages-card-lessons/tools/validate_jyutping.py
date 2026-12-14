@@ -402,24 +402,69 @@ def main():
                                            "%s lexicon=%r required=%r" %
                                            (term, w.get("jyutping"), reading)))
 
+    # Validate teacher pronunciation-review provenance and count remaining
+    # unresolved sentence-level discrepancies. Accepted/corrected decisions
+    # are honoured; deferred ones remain visibly pending.
+    for w in lex.get("words", []):
+        pr = w.get("pronunciationReview")
+        if not pr:
+            continue
+        cj = [clip(c.get("jyutping")) for c in (w.get("characters") or [])]
+        sj = syllables(w.get("jyutping", ""))
+        for dec in pr.get("decisions", []):
+            idx = dec.get("charIndex")
+            if not isinstance(idx, int) or idx < 0 or idx >= len(cj):
+                errors.append((w.get("id"), "pronunciation_provenance_bad_index", str(dec)))
+                continue
+            if dec.get("char") and w["characters"][idx].get("char") != dec.get("char"):
+                errors.append((w.get("id"), "pronunciation_provenance_char_mismatch", str(dec)))
+            if dec.get("decision") not in ("accepted", "corrected", "deferred"):
+                errors.append((w.get("id"), "pronunciation_provenance_bad_decision", str(dec)))
+            expected_result = dec.get("resultReading")
+            if expected_result and idx < len(sj) and sj[idx] != expected_result:
+                errors.append((w.get("id"), "pronunciation_provenance_reading_mismatch",
+                               "charIndex=%s stored=%r decision=%r" % (idx, sj[idx], expected_result)))
+
     # Wider-curriculum warnings: sentence entries whose stored Jyutping differs
     # from their per-character base readings; many are legitimate tone changes.
-    sentence_warnings = 0
+    sentence_unresolved = 0
+    sentence_deferred = 0
+    sentence_reviewed = 0
     examples = []
     for w in lex.get("words", []):
         if w.get("pos") != "sentence" or not w.get("characters"):
             continue
         cj = [clip(c.get("jyutping")) for c in w["characters"]]
         sj = syllables(w.get("jyutping", ""))
-        if cj != sj:
-            sentence_warnings += 1
+        if cj == sj:
+            continue
+        dec_by_idx = {}
+        for d in (w.get("pronunciationReview") or {}).get("decisions", []):
+            if isinstance(d.get("charIndex"), int):
+                dec_by_idx[d["charIndex"]] = d
+        unresolved = []
+        entry_deferred = False
+        entry_reviewed = False
+        for i in range(min(len(cj), len(sj))):
+            if cj[i] == sj[i]:
+                continue
+            dec = dec_by_idx.get(i)
+            if dec and dec.get("decision") in ("accepted", "corrected") and dec.get("resultReading") == sj[i]:
+                entry_reviewed = True
+            elif dec and dec.get("decision") == "deferred":
+                entry_deferred = True
+            else:
+                unresolved.append((w["characters"][i].get("char"), cj[i], sj[i]))
+        if entry_reviewed and not unresolved and not entry_deferred:
+            sentence_reviewed += 1
+        elif entry_deferred:
+            sentence_deferred += 1
             if len(examples) < 12:
-                diffs = [(w["characters"][i].get("char"),
-                          cj[i] if i < len(cj) else None,
-                          sj[i] if i < len(sj) else None)
-                         for i in range(max(len(cj), len(sj)))
-                         if (cj[i] if i < len(cj) else None) != (sj[i] if i < len(sj) else None)]
-                examples.append((w.get("id"), diffs))
+                examples.append((w.get("id"), "deferred", unresolved or [(w["characters"][i].get("char"), cj[i], sj[i]) for i in range(min(len(cj), len(sj))) if cj[i] != sj[i]]))
+        else:
+            sentence_unresolved += 1
+            if len(examples) < 12:
+                examples.append((w.get("id"), "unresolved", unresolved))
 
     for w in warnings:
         print("WARN", w[0], w[1], w[2])
@@ -431,13 +476,17 @@ def main():
         if len(errors) <= 40:
             print("ERROR", e[0], e[1], e[2])
     print("Validated %d lesson(s), %d target cards." % (stats["lessons"], stats["target_cards"]))
-    print("Sentence lexicon entries whose Jyutping differs from base per-character readings: %d (review candidates, many are tone changes)" % sentence_warnings)
+    print("Sentence lexicon pronunciation review: %d accepted/corrected entries, %d deferred, %d unresolved (of %d differing entries; many differences are legitimate tone changes)" %
+          (sentence_reviewed, sentence_deferred, sentence_unresolved,
+           sentence_reviewed + sentence_deferred + sentence_unresolved))
     for ex in examples:
         print("  REVIEW", ex)
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump({"stats": stats, "errors": errors, "warnings": warnings,
-                       "sentence_review_candidates": sentence_warnings,
+                       "sentence_review_candidates": sentence_unresolved,
+                       "sentence_review_deferred": sentence_deferred,
+                       "sentence_review_reviewed": sentence_reviewed,
                        "examples": examples}, f, ensure_ascii=False, indent=2)
             f.write("\n")
     if errors:

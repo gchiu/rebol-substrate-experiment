@@ -17,6 +17,8 @@ the same lexicon word ids.  The fast track omits the familiar-word exercise
 triplets only.
 """
 import argparse
+import copy
+import hashlib
 import json
 import os
 import re
@@ -283,7 +285,31 @@ def tokenize_target(target, entries):
     return out
 
 
-def alignment_for(cards, old_align, entries):
+def apply_pronunciation_decisions(lex, decisions_path):
+    """Merge teacher-reviewed contextual readings/provenance into the lexicon."""
+    if not decisions_path or not os.path.exists(decisions_path):
+        return {}
+    data = load(decisions_path)
+    entries = data.get("entries") or {}
+    by_id = {w.get("id"): w for w in lex["words"]}
+    for wid, rec in entries.items():
+        word = by_id.get(wid)
+        if not word:
+            raise SystemExit("pronunciation decision entry missing from lexicon: %s" % wid)
+        if rec.get("jyutping"):
+            word["jyutping"] = rec["jyutping"]
+        word["pronunciationReview"] = {
+            "reviewId": rec.get("reviewId", "GL-LANGUAGES-PRONUNCIATION-REVIEW-01"),
+            "status": rec.get("status", ""),
+            "reviewedBy": rec.get("reviewedBy", ""),
+            "reviewedAt": rec.get("reviewedAt", ""),
+            "originalJyutping": rec.get("originalJyutping", ""),
+            "decisions": rec.get("decisions", []),
+        }
+    return entries
+
+
+def alignment_for(cards, old_align, entries, lex, lex_by_sentence):
     phrases = {}
     for idx, card in enumerate(cards, 1):
         target = card.get("target") or ""
@@ -295,13 +321,63 @@ def alignment_for(cards, old_align, entries):
         missing = [t["surface"] for t in toks if HAN.search(t["surface"]) and not t["lexId"]]
         if missing:
             raise SystemExit("unlexiconized Han token(s) on slide %d %r: %r" % (idx, target, missing))
+        # Apply teacher-reviewed contextual readings from an exact sentence
+        # lexicon entry by creating a deterministic contextual word variant
+        # when the base word's reading differs at a reviewed character.
+        lex_by_id = {w["id"]: w for w in lex["words"]}
+        sent = lex_by_sentence.get(target)
+        review_decisions = {}
+        if sent:
+            for dec in (sent.get("pronunciationReview") or {}).get("decisions", []):
+                if dec.get("decision") in ("accepted", "corrected"):
+                    result = dec.get("resultReading")
+                    if dec.get("decision") == "corrected" and dec.get("correctedReading"):
+                        result = dec.get("correctedReading")
+                    if result:
+                        review_decisions[int(dec.get("charIndex", -1))] = result
+        offset = 0
+        for t in toks:
+            surf_han = HAN.findall(t["surface"])
+            n = len(surf_han)
+            if t.get("lexId") and n:
+                word = lex_by_id.get(t["lexId"])
+                if not word:
+                    raise SystemExit("alignment token lexId missing from lexicon: %r" % t["lexId"])
+                base_syls = [x for x in word.get("jyutping", "").split() if x]
+                if len(base_syls) != n:
+                    raise SystemExit("character-to-syllable mismatch before override: %s" % word["id"])
+                changed = False
+                new_syls = list(base_syls)
+                for j in range(n):
+                    desired = review_decisions.get(offset + j)
+                    if desired and desired != new_syls[j]:
+                        if not re.match(r"^[a-z]+[1-6]$", desired):
+                            raise SystemExit("invalid reviewed syllable %r for %s" % (desired, word["id"]))
+                        new_syls[j] = desired
+                        changed = True
+                if changed:
+                    base_id = word["id"]
+                    vid = "w:ctx-" + hashlib.sha1((base_id + "|" + " ".join(new_syls)).encode("utf-8")).hexdigest()[:10]
+                    if vid not in lex_by_id:
+                        variant = copy.deepcopy(word)
+                        variant["id"] = vid
+                        variant["jyutping"] = " ".join(new_syls)
+                        variant["audio"] = ""
+                        variant["note"] = "Contextual reading approved by teacher pronunciation review (%s)" % base_id
+                        if variant.get("characters"):
+                            for c, syl in zip(variant["characters"], new_syls):
+                                c["jyutping"] = syl
+                        lex["words"].append(variant)
+                        lex_by_id[vid] = variant
+                    t["lexId"] = vid
+            offset += n
         syllables = 0
         han_chars = len(HAN.findall(target))
         for t in toks:
             if not t["lexId"]:
                 continue
-            word = entries.get(t["surface"])
-            if not word or word["id"] != t["lexId"]:
+            word = lex_by_id.get(t["lexId"])
+            if not word or t["surface"] not in (word.get("traditional"), word.get("simplified")):
                 raise SystemExit("alignment token %r maps to unexpected lexicon entry on slide %d" %
                                  (t["surface"], idx))
             if not word.get("jyutping"):
@@ -347,6 +423,8 @@ def main():
     ap.add_argument("--curriculum", required=True)
     ap.add_argument("--preview", required=True)
     ap.add_argument("--vocab-dir", required=True)
+    ap.add_argument("--pronunciation-decisions", default=None,
+                    help="Teacher pronunciation decisions JSON (default: <preview>/pronunciation-decisions.json if present)")
     args = ap.parse_args()
 
     selection = load(args.selection)
@@ -377,10 +455,18 @@ def main():
         if addition.get("id") and addition["id"] not in existing_ids:
             lex["words"].append(addition)
             existing_ids.add(addition["id"])
+    decisions_path = args.pronunciation_decisions
+    if decisions_path is None:
+        candidate = os.path.join(args.preview, "pronunciation-decisions.json")
+        if os.path.exists(candidate):
+            decisions_path = candidate
+    review_entries = apply_pronunciation_decisions(lex, decisions_path)
     lex_by_word = {}
     for w in lex["words"]:
         if w.get("traditional") and w["traditional"] not in lex_by_word:
             lex_by_word[w["traditional"]] = w
+    lex_by_sentence = {w.get("traditional"): w for w in lex["words"]
+                       if w.get("pos") == "sentence" and w.get("traditional")}
     entries = build_dictionary(lex["words"])
 
     old_sidecar = apply_corrections_deep(old_sidecar, selection)
@@ -400,8 +486,8 @@ def main():
     fast_roles = map_roles(old_roles, fast_map, fast_id)
 
     old_align = (lex.get("lessons") or {}).get(normal_id) or {"title": selection.get("title", "")}
-    normal_align = alignment_for(normal_cards, old_align, entries)
-    fast_align = alignment_for(fast_cards, old_align, entries)
+    normal_align = alignment_for(normal_cards, old_align, entries, lex, lex_by_sentence)
+    fast_align = alignment_for(fast_cards, old_align, entries, lex, lex_by_sentence)
     lex.setdefault("lessons", {})[normal_id] = normal_align
     lex["lessons"][fast_id] = fast_align
 
@@ -441,6 +527,7 @@ def main():
         "lexiconUpdates": selection.get("lexiconUpdates", []),
         "lexiconAdditions": selection.get("lexiconAdditions", []),
         "audioCorrections": selection.get("audioCorrections", []),
+        "pronunciationDecisionsApplied": sorted(review_entries.keys()),
         "lessons": {normal_id: normal_align, fast_id: fast_align},
     })
 
@@ -454,6 +541,24 @@ def main():
     save(os.path.join(pv, "prompt-roles", fast_id + ".json"), fast_roles)
     save(os.path.join(pv, "lexicon.json"), lex)
     save(os.path.join(pv, "student", "curriculum.json"), cur)
+
+    # Mandatory structural/Jyutping validation for every generated lesson.
+    import validate_jyutping as vj
+    vlex = load(os.path.join(pv, "lexicon.json"))
+    vmanifest = {e["resourceId"]: e for e in
+                 load(os.path.join(pv, "audio", "manifest.json")).get("entries", [])}
+    vwords = {w["id"]: w for w in vlex.get("words", [])}
+    variant_map = {r["word"]: r["sourceText"] for r in selection.get("audioRelink", [])
+                   if r.get("word") and r.get("sourceText")}
+    verrors, vwarnings = [], []
+    vstats = {"lessons": 0, "target_cards": 0}
+    for vid in (normal_id, fast_id):
+        vj.validate_lesson(pv, vlex, vwords, vmanifest, vid, variant_map,
+                           selection, verrors, vwarnings, vstats)
+    if verrors:
+        for err in verrors:
+            print("VALIDATION ERROR", err, file=sys.stderr)
+        raise SystemExit("mandatory structural/Jyutping validation failed: %d error(s)" % len(verrors))
 
     print("normal cards %d (hash %s), fast cards %d (hash %s)" %
           (len(normal_cards), normal_hash, len(fast_cards), fast_hash))

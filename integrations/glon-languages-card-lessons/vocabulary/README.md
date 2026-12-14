@@ -22,6 +22,20 @@ Jyutping/validator work and 畢唔到業 `bat1` correction.
 preview release; `player-vocab-01a.patch` / `player-vocab-01b.patch` are prior
 versions; `evaluation/` contains the landing page source and Caddyfile.
 
+### Teacher pronunciation review (GL-LANGUAGES-PRONUNCIATION-REVIEW-01)
+
+Open `https://160.30.240.168:9481/pronunciation-review/` (linked from the
+evaluation page). It reviews the 209 flagged sentence lexicon entries grouped
+into 64 repeated discrepancy groups (281 occurrences), with group-level and
+per-entry Accept / Correct / Defer decisions, original audio, highlighted
+differing syllables/tones, and persisted lexicon provenance. The API service
+`pronunciation-review/server.py` is bound to `127.0.0.1:9482` and proxied by
+Caddy at `/pronunciation-review/api/*`; decisions are written atomically to
+`lexicon.json` and `pronunciation-decisions.json` in the isolated preview copy.
+Subsequent `build_vocabulary_preview.py` runs read those decisions and enforce
+`validate_jyutping.py` as a mandatory post-generation gate. See
+`docs/design/GL-LANGUAGES-PRONUNCIATION-REVIEW-01.md`.
+
 Content-correction and validation notes:
 - `selection.json` `sourceCorrections` applies `…都練。` → `…都練習。` on slide
   39 normal / slide 31 fast, with new audio `fsi25c-s-7eb64cceb6`.

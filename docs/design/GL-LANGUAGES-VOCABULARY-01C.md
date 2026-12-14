@@ -1,5 +1,8 @@
 # GL-LANGUAGES-VOCABULARY-01C — constructed-answer Jyutping audit and validation
 
+> Teacher-facing review facility for the 209 flagged entries:
+> `GL-LANGUAGES-PRONUNCIATION-REVIEW-01.md` (build `20261214-vocab-01d`).
+
 Date: 2026-12-14
 Branch: `vocabulary-01`
 Build / course release id: `20261214-vocab-01c`
