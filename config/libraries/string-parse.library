@@ -1,7 +1,7 @@
 # config/libraries/string-parse.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
 NAME=string-parse
 PATH=experiments/glon-parse-r2/parse.glon
-COST_CODE=58
+COST_CODE=34
 COST_LOADER=5573
 COST_GLOBALS=55
 COST_SYMBOLS=124

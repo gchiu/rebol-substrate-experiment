@@ -1,7 +1,7 @@
 # config/libraries/task.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
 NAME=task
 PATH=modules/task.glon
-COST_CODE=2276
+COST_CODE=2060
 COST_LOADER=494
 COST_GLOBALS=20
 COST_SYMBOLS=23

@@ -1,7 +1,7 @@
 # config/libraries/list.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
 NAME=list
 PATH=demo/shop/list.glon
-COST_CODE=131
+COST_CODE=107
 COST_LOADER=7209
 COST_GLOBALS=55
 COST_SYMBOLS=75

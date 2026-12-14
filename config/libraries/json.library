@@ -1,7 +1,7 @@
 # config/libraries/json.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
 NAME=json
 PATH=modules/json.glon
-COST_CODE=1214
+COST_CODE=1118
 COST_LOADER=9785
 COST_GLOBALS=73
 COST_SYMBOLS=200

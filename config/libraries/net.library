@@ -1,7 +1,7 @@
 # config/libraries/net.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
 NAME=net
 PATH=modules/net.glon
-COST_CODE=31
+COST_CODE=19
 COST_LOADER=1933
 COST_GLOBALS=24
 COST_SYMBOLS=93

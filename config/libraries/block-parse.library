@@ -1,7 +1,7 @@
 # config/libraries/block-parse.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
 NAME=block-parse
 PATH=demo/shop/parse.glon
-COST_CODE=153
+COST_CODE=117
 COST_LOADER=822
 COST_GLOBALS=9
 COST_SYMBOLS=32

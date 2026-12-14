@@ -1,7 +1,7 @@
 # config/libraries/strings-text.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
 NAME=strings-text
 PATH=demo/shop/strings-text.glon
-COST_CODE=170
+COST_CODE=146
 COST_LOADER=2059
 COST_GLOBALS=20
 COST_SYMBOLS=44

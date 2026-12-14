@@ -1,7 +1,7 @@
 # config/libraries/loop.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
 NAME=loop
 PATH=modules/loop.glon
-COST_CODE=778
+COST_CODE=610
 COST_LOADER=161
 COST_GLOBALS=5
 COST_SYMBOLS=6

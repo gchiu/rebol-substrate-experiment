@@ -1,7 +1,7 @@
 # config/libraries/prelude.library -- GPK-2 catalogue (KEY=VALUE; see config/README.md)
 NAME=prelude
 PATH=jupyter/prelude.glon
-COST_CODE=416
+COST_CODE=308
 COST_LOADER=457
 COST_GLOBALS=11
 COST_SYMBOLS=21
