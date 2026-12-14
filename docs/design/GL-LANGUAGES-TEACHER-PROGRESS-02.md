@@ -1,6 +1,7 @@
 # GL-LANGUAGES-TEACHER-PROGRESS-02 — dashboard and account-state corrections
 
-Status: **implemented and tested on an isolated staging candidate; not deployed.**
+Status: **implemented and tested on an isolated staging candidate; awaiting independent acceptance; not deployed.**
+See "Final acceptance work" at the end for the PILOT-10 follow-up (P7 resolved, VPS cleanup, tutorial, deployment procedure).
 Date: 2026-12-14. Follows the diagnosis in GL-LANGUAGES-TEACHER-PROGRESS-01 (dea79d70).
 
 ## Candidate
@@ -57,8 +58,7 @@ No change to the runtime, authentication, persistence format, scheduler or SQL s
 |---|---|
 | `tests/apitest.py` (API, run on the VPS and remotely) | **12/12** |
 | `tests/browser_test.py` (Chromium, desktop 1280×900 and phone 390×844) | **25/25** |
-| `pilot09/privacy_probe.py` (independent suite, unchanged) P1–P6 | **47/47 pass** |
-| `pilot09/privacy_probe.py` P7 (offline unlock through a local proxy) | fails identically on the pilot-09 baseline files — see below |
+| `pilot09/privacy_probe.py` (independent suite, unchanged) P1–P7 | **58/58** after the VPS cleanup, through `pilot10/run_status_all.py` — see "Final acceptance work" |
 
 Timings on the candidate (5 active of 237, later 252 with probe accounts):
 - default student list 0.12–0.40 s (live: 2.9–3.0 s warm, 10.3 s cold, 503 at 10 s);
@@ -88,6 +88,8 @@ not caused by these changes. Before live deployment P7 should pass against the c
 re-run on live after deployment, as with pilot-09. The files were restored to pilot-10 afterwards.
 
 ## 7. Graham's upper-intermediate lesson
+
+Decision (2026-12-14): no import mechanism; Graham repeats the lesson while signed in. The analysis below is kept for the record.
 
 - The `graham` account (and all five active accounts) has no lesson rows on live; the database has
   not been written since 2026-12-12 06:18 UTC. On 13 Dec there were two failed sign-ins (401) at
@@ -139,3 +141,106 @@ evidence (results already recorded in PROGRESS-01). Deleted; confirmed absent.
 3. Re-run `apitest.py` (read-only parts), the dashboard checks, the badge checks with a disposable
    student, and `pilot09/privacy_probe.py` P1–P7 on live; disable the disposable accounts afterwards.
 4. Tutorial screenshots do not show the new badge; regenerate them after deployment (G13).
+
+## Final acceptance work (GL-LANGUAGES-PILOT-10, 2026-12-14)
+
+### VPS cleanup
+
+Each target was checked first. The checks:
+- the process identity and listening port matched the audit;
+- no Caddy configuration readable by the user routes to it;
+- no TCP connections and no read/write I/O over a 60 s sample;
+- no unique data: logs untouched for days, and the folders are left in place.
+
+They were then stopped with `kill -TERM` by exact PID, after re-checking each command line. No pkill was used,
+and no service file or folder was deleted.
+
+| Stopped | What it was |
+|---|---|
+| 329787 | `python3 -` from `~/repos/glon-worlds-w5.7.3`, 100% CPU for 13 days |
+| 1422691, 1495670 | `http.server` 9461 (SRS9 segment test), 9471 (player-UX preview) |
+| 1250624, 1251304, 1260830, 1132769, 1138690 | `http.server` 9477, 9478, 9479, 9957, 9958 (folders already deleted) |
+| 1943823, 1944131 | `tcp-close-many.py` 19015, 19017 (TCP-01 tests) |
+| 1068341 | SRS6 test Glon on 9545 (database last written 8 Dec; files kept) |
+
+**Kept, not stopped:**
+- **FSI authoring stage (9445, 9446, 9447):** the live classroom Caddyfile sends `/api/authoring/*`
+  to 9447, the system Caddyfile copy of 7 Dec routes public demo paths to 9445, and DeepSeek's session
+  database references it.
+- **The 8482 server** (`glon-prod-release` + `glon-servernew2`): it is recorded as production in
+  GL-OPS-HOUSEKEEPING-01, and the current root-owned edge Caddyfile cannot be read to rule out a route.
+
+The owner should decide both, with root access to `/etc/caddy/Caddyfile`.
+
+| | Before (01:05 UTC) | After (01:51 UTC) |
+|---|---|---|
+| RAM used / available | 1,288 / 685 MB | 949 / 1,023 MB |
+| Swap used | 1,124 MB | 1,219 MB (pages stay in swap until touched) |
+| Load average | 1.00 | 0.15 |
+| CPU idle | 68% | 96% |
+| Listening TCP ports | 34 | 24 |
+
+### P7 resolved
+
+The unchanged probe now passes all seven scenarios on pilot-10. Two separate causes:
+1. **Timing.** P7 waits a fixed 9 s for sign-in through its local proxy. Before the cleanup the VPS was
+   swapping with a runaway process on one CPU, and the sign-in did not finish in time. With pilot-09 files
+   it failed identically. After the cleanup an instrumented run passed every P7 check, and the unchanged
+   probe passed 58/58.
+2. **API change.** The probe's final clean-up check lists students with a plain
+   `GET /api/teacher/students`, which from pilot-10 returns active students only, so it could not see its
+   quarantined accounts. They were quarantined, as the server confirmed with `?status=all`.
+
+   `tests/independent/glon-languages-acceptance/pilot10/run_status_all.py` adds `status=all` to such GET
+   requests and runs the unchanged probe. pilot06–pilot09 probes that list students need the same shim
+   against pilot-10.
+
+| Test, after the cleanup | Result |
+|---|---|
+| `pilot10/run_status_all.py pilot09/privacy_probe.py` (P1–P7) | **58/58** |
+| `tests/apitest.py` | 11/12 on the first run: one default list took 1.02 s, just over the 1 s limit, right after the cleanup. Then **12/12 three times** (0.34–0.39 s) |
+| `tests/browser_test.py` (dashboard and student sync, desktop and phone) | **25/25** |
+
+### Five genuine accounts (live, read-only)
+
+The live database files have not been written since 2026-12-12 06:18 UTC. The live accounts:
+- 5 active (IDs 247, 248, 249, 250 and 254), 224 archived, 8 quarantined;
+- no lesson rows for the active students.
+
+They are unchanged.
+
+### Tutorial `tut-20261214a`
+
+Recaptured from candidate 9470:
+- all classroom screenshots, the walkthrough video and its captions;
+- new close-ups `d32-badge-pending` and `d33-badge-saved`;
+- the text of Signing in, Saving your progress and the Quick start, plus two captions, now describe the indicator.
+
+`p01` (preview) is kept, because the preview is unchanged. `capture.py` changes:
+- its prompts step now signs in, since the signed-out page has hidden the units since pilot-09;
+- `TUT_RESUME=prompts` resumes an interrupted run.
+
+Checks on the candidate:
+- `tools/check_tutorial.py`: **12/12**;
+- `tests/tutorial.js` assertions: **20/20**, through a line-for-line Python port, because Chromium cannot
+  start on the VPS (missing libraries) and WSL has no Node;
+- all 23 caption frames reviewed.
+
+The demo accounts were disabled afterwards.
+
+### Deployment and rollback
+
+`deploy/DEPLOY-ROLLBACK.md` with `deploy-pilot10.sh` and `rollback-pilot10.sh`, rehearsed on a hard-linked
+copy of live. The rehearsal found and fixed an ordering bug (tutorial installed after the build-string pass).
+Live files and the database were unchanged throughout. **Not deployed.**
+
+### Left on the VPS
+
+- the candidate on 9470 and 9476;
+- the rehearsal copies `/var/tmp/glon-p10-rehearsal.vfMu` and `.hqGA` (hard links plus a synthetic database);
+- upload folders `~/.cache/agent-tmp/pilot10.1kP8`, `tut10.ci83` and `p10src.tqlB`.
+
+### Independent acceptance
+
+Requested from another agent through OpenViking (`glon-languages/pilot10-acceptance-request.md`).
+The implementer's results above are not a substitute.
