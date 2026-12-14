@@ -1,0 +1,658 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "fsi-original-25-day-01-fast",
+  "bundleHash": "ebb0c2d8",
+  "goals": {
+    "conversational": [
+      "Learn the new words before they appear in sentences.",
+      "Contrast two clauses with 雖然…但係….",
+      "Drop a repeated subject in the second clause.",
+      "Combine two statements and answer naturally."
+    ],
+    "grammar": [
+      "Use 雖然 in the first clause and 但係 in the second.",
+      "Place 仲係 before the verb and 有時 before the predicate."
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Today we learn the contrast pattern although but. You will combine real sentence pairs and answer in natural spoken Cantonese.",
+          "audio": "nar-en-253e263545"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Mother is reading late. Her son comes in. She says:",
+          "audio": "nar-en-4ef86b0dfb"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然眼瞓，但係瞓唔著。",
+          "audio": "fsi25c-s-d164870263"
+        },
+        {
+          "lang": "en",
+          "text": "Although I am sleepy, I cannot get to sleep.",
+          "audio": "nar-en-be66232253"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Build it backward from the end.",
+          "audio": "nar-en-a147336316"
+        },
+        {
+          "lang": "yue",
+          "text": "瞓唔著。",
+          "audio": "nar-yue-4a79f3fdec"
+        },
+        {
+          "lang": "yue",
+          "text": "但係瞓唔著。",
+          "audio": "nar-yue-945d7efa1c"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然眼瞓，但係瞓唔著。",
+          "audio": "fsi25c-s-d164870263"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Use the first conjunction in the first clause and the second in the second. The order is fixed.",
+          "audio": "nar-en-440a457bdc"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然。",
+          "audio": "nar-yue-961d407a5a"
+        },
+        {
+          "lang": "yue",
+          "text": "但係。",
+          "audio": "nar-yue-892098cf27"
+        },
+        {
+          "lang": "en",
+          "text": "The word for still goes before the verb.",
+          "audio": "nar-en-1fab41c728"
+        },
+        {
+          "lang": "yue",
+          "text": "仲係。",
+          "audio": "nar-yue-02f258b79e"
+        },
+        {
+          "lang": "en",
+          "text": "The word for sometimes goes before the predicate.",
+          "audio": "nar-en-25de787c80"
+        },
+        {
+          "lang": "yue",
+          "text": "有時。",
+          "audio": "nar-yue-8f5f03c510"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say: Although I am sleepy, I cannot get to sleep. Take your time.",
+          "audio": "nar-en-1f04b4dee7"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "When the subject is the same in both clauses, you can drop it in the second clause.",
+          "audio": "nar-en-1fa4c5f665"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然好忙，但係我每日都練。",
+          "audio": "fsi25c-s-ebe3f2f8ca"
+        },
+        {
+          "lang": "en",
+          "text": "This sounds more natural than repeating the subject.",
+          "audio": "nar-en-fbb3855e2b"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the question and answer aloud in Cantonese. Question: You are so busy — do you still practise Cantonese? Answer in Cantonese. Take your time.",
+          "audio": "nar-en-20a9f1072a"
+        },
+        {
+          "lang": "yue",
+          "text": "你咁忙，仲有冇練廣東話呀？",
+          "audio": "fsi25c-s-4e45f430aa"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "cue": {
+        "text": "你咁忙，仲有冇練廣東話呀？",
+        "jyutping": "nei5 gam3 mong4, zung6 jau5 mou5 lin6 gwong2 dung1 waa2 aa3.",
+        "english": "You are so busy — do you still practise Cantonese?"
+      },
+      "answerKind": "model"
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "First pair.",
+          "audio": "nar-en-7142f4d956"
+        },
+        {
+          "lang": "yue",
+          "text": "香港天氣好熱。",
+          "audio": "nar-yue-c49ef94b28"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔鍾意游水。",
+          "audio": "nar-yue-32ddb217f3"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Combine these two statements into one sentence with the pattern although but. Hong Kong is very hot. I do not like swimming. Take your time.",
+          "audio": "nar-en-ec9fbb3619"
+        },
+        {
+          "lang": "yue",
+          "text": "香港天氣好熱。",
+          "audio": "nar-yue-c49ef94b28"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔鍾意游水。",
+          "audio": "nar-yue-32ddb217f3"
+        },
+        {
+          "lang": "en",
+          "text": "Now combine them. Take your time.",
+          "audio": "nar-en-1e5208c113"
+        }
+      ],
+      "cue": {
+        "text": "香港天氣好熱。我唔鍾意游水。",
+        "jyutping": "hoeng1 gong2 tin1 hei3 hou2 jit6. ngo5 m4 zung1 ji3 jau4 seoi2.",
+        "english": "Hong Kong is very hot. I do not like swimming."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Second pair.",
+          "audio": "nar-en-3d6c11a671"
+        },
+        {
+          "lang": "yue",
+          "text": "啲嘢好貴。",
+          "audio": "nar-yue-de5654cc78"
+        },
+        {
+          "lang": "yue",
+          "text": "佢買咗好多。",
+          "audio": "nar-yue-843b027baf"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Combine these two statements into one sentence with the pattern although but. Things are expensive. He bought a lot. Take your time.",
+          "audio": "nar-en-bd981d05d9"
+        },
+        {
+          "lang": "yue",
+          "text": "啲嘢好貴。",
+          "audio": "nar-yue-de5654cc78"
+        },
+        {
+          "lang": "yue",
+          "text": "佢買咗好多。",
+          "audio": "nar-yue-843b027baf"
+        },
+        {
+          "lang": "en",
+          "text": "Now combine them. Take your time.",
+          "audio": "nar-en-1e5208c113"
+        }
+      ],
+      "cue": {
+        "text": "啲嘢好貴。佢買咗好多。",
+        "jyutping": "di1 je5 hou2 gwai3. keoi5 maai5 zo2 hou2 do1.",
+        "english": "Things are expensive. He bought a lot."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Third pair.",
+          "audio": "nar-en-179a1c0d6c"
+        },
+        {
+          "lang": "yue",
+          "text": "佢唔鍾意睇戲。",
+          "audio": "nar-yue-21967f1fe2"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好鍾意睇電視。",
+          "audio": "nar-yue-6a6d94c61b"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Combine these two statements into one sentence with the pattern although but. He does not like films. He loves television. Take your time.",
+          "audio": "nar-en-61e4fe67c4"
+        },
+        {
+          "lang": "yue",
+          "text": "佢唔鍾意睇戲。",
+          "audio": "nar-yue-21967f1fe2"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好鍾意睇電視。",
+          "audio": "nar-yue-6a6d94c61b"
+        },
+        {
+          "lang": "en",
+          "text": "Now combine them. Take your time.",
+          "audio": "nar-en-1e5208c113"
+        }
+      ],
+      "cue": {
+        "text": "佢唔鍾意睇戲。佢好鍾意睇電視。",
+        "jyutping": "keoi5 m4 zung1 ji3 tai2 hei3. keoi5 hou2 zung1 ji3 tai2 din6 si6.",
+        "english": "He does not like films. He loves television."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Fourth pair.",
+          "audio": "nar-en-a976b83775"
+        },
+        {
+          "lang": "yue",
+          "text": "佢識講廣東話。",
+          "audio": "佢識講廣東話。"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好怕講。",
+          "audio": "nar-yue-1a317b8296"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Combine these two statements into one sentence with the pattern although but. He can speak Cantonese. He is afraid to speak. Take your time.",
+          "audio": "nar-en-6b3762ad13"
+        },
+        {
+          "lang": "yue",
+          "text": "佢識講廣東話。",
+          "audio": "佢識講廣東話。"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好怕講。",
+          "audio": "nar-yue-1a317b8296"
+        },
+        {
+          "lang": "en",
+          "text": "Now combine them. Take your time.",
+          "audio": "nar-en-1e5208c113"
+        }
+      ],
+      "cue": {
+        "text": "佢識講廣東話。佢好怕講。",
+        "jyutping": "keoi5 sik1 gong2 gwong2 dung1 waa2. keoi5 hou2 paa3 gong2.",
+        "english": "He can speak Cantonese. He is afraid to speak."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Fifth pair.",
+          "audio": "nar-en-5636a996ba"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好勤力讀書。",
+          "audio": "nar-yue-2015f49c0b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢畢唔到業。",
+          "audio": "nar-yue-e0e57d397d"
+        },
+        {
+          "lang": "en",
+          "text": "FSI's older form is replaced by the modern one.",
+          "audio": "nar-en-f5ac5b5dc7"
+        }
+      ]
+    },
+    {
+      "slide": 42,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Combine these two statements into one sentence with the pattern although but. He studies hard. He cannot graduate. Take your time.",
+          "audio": "nar-en-a3af40f6d6"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好勤力讀書。",
+          "audio": "nar-yue-2015f49c0b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢畢唔到業。",
+          "audio": "nar-yue-e0e57d397d"
+        },
+        {
+          "lang": "en",
+          "text": "Now combine them. Take your time.",
+          "audio": "nar-en-1e5208c113"
+        }
+      ],
+      "cue": {
+        "text": "佢好勤力讀書。佢畢唔到業。",
+        "jyutping": "keoi5 hou2 kan4 lik6 duk6 syu1. keoi5 bat6 m4 dou2 jip6.",
+        "english": "He studies hard. He cannot graduate."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 43,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Sixth pair.",
+          "audio": "nar-en-0983e52ed0"
+        },
+        {
+          "lang": "yue",
+          "text": "佢已經結咗婚。",
+          "audio": "nar-yue-42a9bba265"
+        },
+        {
+          "lang": "yue",
+          "text": "佢仲有好多女朋友。",
+          "audio": "nar-yue-852f0f9afc"
+        }
+      ]
+    },
+    {
+      "slide": 44,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Combine these two statements into one sentence with the pattern although but. He is already married. He still has many girlfriends. Take your time.",
+          "audio": "nar-en-b937bab03d"
+        },
+        {
+          "lang": "yue",
+          "text": "佢已經結咗婚。",
+          "audio": "nar-yue-42a9bba265"
+        },
+        {
+          "lang": "yue",
+          "text": "佢仲有好多女朋友。",
+          "audio": "nar-yue-852f0f9afc"
+        },
+        {
+          "lang": "en",
+          "text": "Now combine them. Take your time.",
+          "audio": "nar-en-1e5208c113"
+        }
+      ],
+      "cue": {
+        "text": "佢已經結咗婚。佢仲有好多女朋友。",
+        "jyutping": "keoi5 ji5 ging1 git3 zo2 fan1. keoi5 zung6 jau5 hou2 do1 neoi5 pang4 jau5.",
+        "english": "He is already married. He still has many girlfriends."
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 45,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Substitute three years for two years.",
+          "audio": "nar-en-36b6be85bb"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+          "audio": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。"
+        }
+      ]
+    },
+    {
+      "slide": 46,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Change the sentence by substituting three years for two years. Source: Although I have studied Cantonese for two years, sometimes I still cannot understand. New word: three years. Take your time.",
+          "audio": "nar-en-fa2f3a58a1"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+          "audio": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。"
+        },
+        {
+          "lang": "yue",
+          "text": "三年",
+          "audio": "nar-yue-b13f0b14f6"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。→ 三年",
+        "jyutping": "seoi1 jin4 ngo5 hok6 zo2 loeng5 nin4 gwong2 dung1 waa2, daan6 hai6 jau5 si4 zung6 hai6 teng1 m4 ming4. → saam1 nin4",
+        "english": "Although I have studied Cantonese for two years, sometimes I still cannot understand. → three years"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 47,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Substitute very tired for unwell.",
+          "audio": "nar-en-36913eeb11"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然佢唔舒服，但係佢仲係返工。",
+          "audio": "雖然佢唔舒服，但係佢仲係返工。"
+        }
+      ]
+    },
+    {
+      "slide": 48,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Change the sentence by substituting very tired for unwell. Source: Although he is unwell, he still goes to work. New word: very tired. Take your time.",
+          "audio": "nar-en-6fe1d4725d"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然佢唔舒服，但係佢仲係返工。",
+          "audio": "雖然佢唔舒服，但係佢仲係返工。"
+        },
+        {
+          "lang": "yue",
+          "text": "好攰",
+          "audio": "nar-yue-c5476f2d58"
+        },
+        {
+          "lang": "en",
+          "text": "Now say the new sentence. Take your time.",
+          "audio": "nar-en-11c8dfda97"
+        }
+      ],
+      "cue": {
+        "text": "雖然佢唔舒服，但係佢仲係返工。→ 好攰",
+        "jyutping": "seoi1 jin4 keoi5 m4 syu1 fuk6, daan6 hai6 keoi5 zung6 hai6 faan1 gung1. → hou2 gui6",
+        "english": "Although he is unwell, he still goes to work. → very tired"
+      },
+      "answerKind": "exact"
+    },
+    {
+      "slide": 49,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play both sides. Ask whether the other person still practises despite being busy, then answer. Swap the detail.",
+          "audio": "nar-en-00e90205e7"
+        }
+      ]
+    },
+    {
+      "slide": 50,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play A: ask whether the other person still practises despite being busy. Use the frame on the card. Take your time.",
+          "audio": "nar-en-d72f5cfa30"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 51,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play B: answer that although you are busy, you practise every day. Use the frame on the card. Take your time.",
+          "audio": "nar-en-47c365c5d9"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "exact"
+    },
+    {
+      "slide": 52,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Personal response. Model:",
+          "audio": "nar-en-b0ae68e0e9"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然我返工好忙，但係我每晚都聽廣東話。",
+          "audio": "fsi25c-s-0b087ef273"
+        },
+        {
+          "lang": "en",
+          "text": "Say one true contrast from your week.",
+          "audio": "nar-en-7ffb58bbeb"
+        }
+      ]
+    },
+    {
+      "slide": 53,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say one true contrast from your week using the contrast pattern. Take your time.",
+          "audio": "nar-en-a446571acb"
+        },
+        {
+          "lang": "en",
+          "text": "Now answer. Take your time.",
+          "audio": "nar-en-c90dc00352"
+        }
+      ],
+      "answerKind": "model"
+    }
+  ]
+}

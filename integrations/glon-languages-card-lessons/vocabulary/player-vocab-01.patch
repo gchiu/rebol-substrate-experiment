@@ -1,0 +1,295 @@
+--- a/web/host.js
++++ b/web/host.js
+@@ -1653,6 +1653,7 @@
+   const audio = word.audio
+     ? "<button class='btn small wp-audio' data-word-audio='" + escAttr(word.audio) + "'>▶ Word audio</button>"
+     : "<div class='wp-note wp-none'>Word audio not available</div>";
++  const practice = "<button class='btn small wp-practice' data-word-practice='" + escAttr(lexId) + "'>Practice</button>";
+   closeWordPop();
+   wordPop = document.createElement("div");
+   wordPop.className = "word-pop";
+@@ -1662,7 +1663,7 @@
+     "<div class='wp-gloss'>" + escHtml(word.gloss) + "</div>" +
+     (word.pos ? "<div class='wp-pos'>" + escHtml(word.pos) + "</div>" : "") +
+     (chars ? "<div class='wp-char-explore' role='group' aria-label='Stroke order & character formation'><div class='wp-char-title'>Stroke order &amp; character formation</div><div class='wp-char-hint'>Tap a character to see its animated strokes.</div><div class='wp-chars'>" + chars + "</div></div>" : "") +
+-    "<div class='wp-actions'>" + audio + "</div>";
++    "<div class='wp-actions'>" + audio + practice + "</div>";
+   wordPopAnchor = el;
+   wordOpenedAt = performance.now();
+   document.body.appendChild(wordPop);
+@@ -1670,6 +1671,29 @@
+ }
+ 
+ 
++function showWordPractice(lexId, word) {
++  if (!word) return;
++  const audio = word.audio
++    ? "<button class='btn small wp-audio' data-word-audio='" + escAttr(word.audio) + "'>▶ Word audio</button>"
++    : "<div class='wp-note wp-none'>Word audio not available</div>";
++  wordPop.className = "word-pop";
++  wordPop.innerHTML =
++    "<div class='wp-target' style='font-size:1rem'>Say this in Cantonese</div>" +
++    "<div class='wp-gloss'>" + escHtml(word.gloss || "") + "</div>" +
++    "<div class='wp-note'>Listen, say the word aloud, then show the answer.</div>" +
++    "<div class='wp-actions'>" + audio +
++      "<button class='btn small' data-word-reveal>Show answer</button>" +
++      "<button class='btn small' data-word-practice='" + escAttr(lexId) + "'>Practice again</button>" +
++    "</div>" +
++    "<div class='wp-practice-answer' style='display:none'>" +
++      "<div class='wp-target'>" + escHtml(displayedText(word.traditional)) + "</div>" +
++      "<div class='wp-jyut'>" + escHtml(word.jyutping) + "</div>" +
++      "<div class='wp-gloss'>" + escHtml(word.gloss) + "</div>" +
++      (word.pos ? "<div class='wp-pos'>" + escHtml(word.pos) + "</div>" : "") +
++      "<div class='wp-actions'>" + audio + "</div>" +
++    "</div>";
++}
++
+ let hanziWriterPromise = null;
+ const charDataCache = Object.create(null);
+ let activeCharWriter = null;
+@@ -1877,6 +1901,18 @@
+     if (c && wordPop && wordPop.contains(c)) { e.stopPropagation(); showCharacter(c.getAttribute("data-char")); return; }
+     const b = e.target.closest && e.target.closest("[data-word-audio]");
+     if (b) playWordAudio(b.getAttribute("data-word-audio"));
++    const pr = e.target.closest && e.target.closest("[data-word-practice]");
++    if (pr && wordPop && wordPop.contains(pr)) {
++      const id = pr.getAttribute("data-word-practice");
++      showWordPractice(id, lexiconWordByRef(id));
++      return;
++    }
++    const rv = e.target.closest && e.target.closest("[data-word-reveal]");
++    if (rv && wordPop && wordPop.contains(rv)) {
++      const ans = wordPop.querySelector(".wp-practice-answer");
++      if (ans) { ans.style.display = "block"; rv.textContent = "Answer shown"; rv.disabled = true; }
++      return;
++    }
+     if (wordPop && !wordPop.contains(e.target)) {
+       const onSegment = e.target.closest && e.target.closest(".seg[data-seg-id]");
+       if (!onSegment && performance.now() - wordOpenedAt > 120) closeWordPop();
+--- a/web/student/app.js
++++ b/web/student/app.js
+@@ -18,6 +18,16 @@
+ let reviewAudioByText = {};
+ const REVIEW_MAX_CARDS = 30;
+ const REVIEW_MAX_MS = 5 * 60 * 1000;
++const TRACK_KEY = "glon-vocab-track";
++let lessonTrack = "normal";
++try { if (localStorage.getItem(TRACK_KEY) === "fast") lessonTrack = "fast"; } catch (_) {}
++function trackInfo(les) {
++  const t = les && les.tracks;
++  if (!t) return { track: "normal", bundle: les.bundle, contentId: les.id };
++  if (lessonTrack === "fast" && t.fast) return { track: "fast", bundle: t.fast, contentId: t.fast };
++  const normalBundle = t.normal || les.bundle;
++  return { track: "normal", bundle: normalBundle, contentId: normalBundle };
++}
+ let reviewSession = { active: false, total: 0, done: 0, card: 1, startedAt: 0, queue: [], retry: [] };
+ async function ensureReviewLexicon() {
+   if (reviewLexicon) return reviewLexicon;
+@@ -913,19 +923,20 @@
+   resetLessonLoading("Loading " + les.title + "…");
+   beginLesson(les);
+   try {
+-    let src = bundleCache[les.bundle];
++    const tr = trackInfo(les);
++    let src = bundleCache[tr.bundle];
+     if (!src) {
+-      const res = await fetch(window.glonVer("../bundles/" + bundleFile(les.bundle)));
++      const res = await fetch(window.glonVer("../bundles/" + bundleFile(tr.bundle)));
+       if (!res.ok) throw new Error("lesson bundle " + res.status);
+       src = await res.text();
+-      bundleCache[les.bundle] = src;
++      bundleCache[tr.bundle] = src;
+     }
+     await ensureReviewLexicon();
+     const meta = parseLessonMeta(src, les);
+     meta.targetLanguage = courseTargetLanguage();
+     meta.targetLanguageLabel = courseTargetLanguageLabel();
+-    await loadPromptRoles(les.id, meta);
+-    await loadNarrationSidecar(les.id, meta);
++    await loadPromptRoles(tr.contentId, meta);
++    await loadNarrationSidecar(tr.contentId, meta);
+     metaCache[les.id] = meta;
+     const p = progressFor(les.id) || {};
+     // The lesson player needs to know whether this is a completed lesson so it
+@@ -942,7 +953,7 @@
+     const f = lessonFrame();
+     f.onload = () => { hideLessonLoading(); };
+     f.src = window.glonVer("../preview.html") + "&n=" + Date.now() +
+-      "&lessonId=" + encodeURIComponent(les.id) +
++      "&lessonId=" + encodeURIComponent(tr.contentId) +
+       "&profileId=" + encodeURIComponent(current ? current.id : "") +
+       "&metaKey=" + encodeURIComponent(metaKey) +
+       "&segs=" + encodeURIComponent(segs) +
+@@ -1230,6 +1241,17 @@
+   else { current = profiles.find((p) => p.id === L.activeId()) || profiles[0]; }
+   await reconcileReviewEnrollment();
+   renderAll();
++  const trackSel = document.getElementById("track-select");
++  if (trackSel) {
++    trackSel.value = lessonTrack;
++    trackSel.onchange = () => {
++      lessonTrack = trackSel.value === "fast" ? "fast" : "normal";
++      try { localStorage.setItem(TRACK_KEY, lessonTrack); } catch (_) {}
++      setStatus(lessonTrack === "fast"
++        ? "Fast track: familiar word exercises will be skipped."
++        : "Normal track: all new words are taught first.");
++    };
++  }
+ 
+   document.getElementById("tab-learn").onclick = () => switchView("learn");
+   document.getElementById("tab-review").onclick = () => switchView("review");
+--- a/web/student/index.html
++++ b/web/student/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Learn</title>
+-<link rel="stylesheet" href="style.css?v=20261210-player-ux-02">
++<link rel="stylesheet" href="style.css?v=20261214-vocab-01">
+ </head>
+ <body>
+ <header class="topbar">
+@@ -23,6 +23,12 @@
+   <aside class="rail">
+     <h1>Learn</h1>
+     <button id="continue-btn" class="resume"><span>▶</span> Continue learning</button>
++    <label class="track-picker fine">Lesson track
++      <select id="track-select" aria-label="Lesson track">
++        <option value="normal">Normal — learn every new word</option>
++        <option value="fast">Fast — skip familiar words</option>
++      </select>
++    </label>
+     <div class="review-box">
+       <div class="review-row"><div class="due" id="due-count">0</div><div class="fine">Cards due for Review.</div><button id="review-btn" class="btn small">Start</button></div>
+     </div>
+@@ -74,10 +80,10 @@
+   </div>
+ </div>
+ 
+-<script src="../version.js?v=20261210-player-ux-02"></script>
+-<script src="../register-sw.js?v=20261210-player-ux-02"></script>
++<script src="../version.js?v=20261214-vocab-01"></script>
++<script src="../register-sw.js?v=20261214-vocab-01"></script>
+ <script src="learner.js"></script>
+ <script src="scheduler.js"></script>
+-<script src="app.js?v=20261210-player-ux-02"></script>
++<script src="app.js?v=20261214-vocab-01"></script>
+ </body>
+ </html>
+--- a/web/student/style.css
++++ b/web/student/style.css
+@@ -143,3 +143,7 @@
+ .review-card .audio-btn.slow { background: #fff; color: var(--accent); }
+ .review-card .review-answer { text-align: center; margin-top: .5rem; }
+ .review-card .review-summary { text-align: center; }
++
++.track-picker{display:block;margin:.65rem 0 .2rem;font-size:.82rem;color:var(--muted,#5d6b82)}
++.track-picker select{display:block;width:100%;margin-top:.25rem;background:#fff;color:var(--text,#172033);border:1px solid var(--border,#dde3ed);border-radius:8px;padding:.4rem .5rem;font-size:.84rem}
++.word-pop .wp-practice-answer{margin-top:.6rem;padding-top:.55rem;border-top:1px solid #dde3ed}
+--- a/web/bundles/cards/card-engine.glon
++++ b/web/bundles/cards/card-engine.glon
+@@ -80,7 +80,7 @@
+ 
+ card-introduce: func [card] [
+   emit-text "<div class='card progressive'>"
+-  emit-text "<div class='teacher'>New expression</div>"
++  emit-text "<div class='teacher'>New word</div>"
+   card-target card
+   card-english card
+   card-audio card
+--- a/web/index.html
++++ b/web/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261210-player-ux-02">
++<link rel="stylesheet" href="style.css?v=20261214-vocab-01">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -57,8 +57,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261210-player-ux-02"></script>
+-<script src="host.js?v=20261210-player-ux-02"></script>
+-<script src="register-sw.js?v=20261210-player-ux-02"></script>
++<script src="version.js?v=20261214-vocab-01"></script>
++<script src="host.js?v=20261214-vocab-01"></script>
++<script src="register-sw.js?v=20261214-vocab-01"></script>
+ </body>
+ </html>
+--- a/web/preview.html
++++ b/web/preview.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261210-player-ux-02">
++<link rel="stylesheet" href="style.css?v=20261214-vocab-01">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -61,8 +61,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261210-player-ux-02"></script>
+-<script src="host.js?v=20261210-player-ux-02"></script>
+-<script src="register-sw.js?v=20261210-player-ux-02"></script>
++<script src="version.js?v=20261214-vocab-01"></script>
++<script src="host.js?v=20261214-vocab-01"></script>
++<script src="register-sw.js?v=20261214-vocab-01"></script>
+ </body>
+ </html>
+--- a/web/version.js
++++ b/web/version.js
+@@ -2,7 +2,7 @@
+ // static asset; the service worker cache name and all versioned asset URLs
+ // derive from it, so a bump invalidates every previously cached asset.
+ "use strict";
+-window.__GLON_BUILD__ = "20261210-player-ux-02";
++window.__GLON_BUILD__ = "20261214-vocab-01";
+ // Append the build version to a same-origin static asset URL so that the
+ // service worker can cache it immutably and a deploy invalidates it.
+ window.glonVer = function (u) {
+--- a/web/sw.js
++++ b/web/sw.js
+@@ -16,7 +16,7 @@
+ // network, so no private data is stored. The dev basic-auth credential that the
+ // reverse proxy adds is not user data and does not prevent caching.
+ "use strict";
+-const VERSION = "20261210-player-ux-02";
++const VERSION = "20261214-vocab-01";
+ const CACHE = "glon-static-" + VERSION;
+ 
+ self.addEventListener("install", () => self.skipWaiting());
+--- a/web/student/tutorial.html
++++ b/web/student/tutorial.html
+@@ -241,7 +241,7 @@
+     <div class="copy">
+       <p class="kicker">11 · Preview only for now</p>
+       <h2>Coming to the classroom</h2>
+-      <p class="notice">These improvements are on the <strong>curriculum preview</strong> (build <code>20261210-player-ux-02</code>). They are <strong>not yet</strong> in the classroom player.</p>
++      <p class="notice">These improvements are on the <strong>curriculum preview</strong> (build <code>20261214-vocab-01</code>). They are <strong>not yet</strong> in the classroom player.</p>
+       <ul>
+         <li><strong>Clearer prompts.</strong> The instruction (for example “Say in Cantonese”) is small and grey, the sentence to say is large, and encouragement such as “Take your time.” sits on its own line.</li>
+         <li><strong>A better word panel.</strong> On wide screens it opens beside the answer; on smaller screens above or below it; on phones it is a sheet at the bottom. It never covers the bottom buttons, scrolls when needed and has a <strong>×</strong> close button.</li>
+@@ -275,6 +275,6 @@
+     <p><a class="button" href="index.html">← Back to Learn</a></p>
+   </section>
+ </main>
+-<footer class="tutorial-foot">Glon Languages · Guide tested against classroom player <code>20261210-srs9-pilot-04</code> and preview <code>20261210-player-ux-02</code>, 11 December 2026.</footer>
++<footer class="tutorial-foot">Glon Languages · Guide tested against classroom player <code>20261210-srs9-pilot-04</code> and preview <code>20261214-vocab-01</code>, 11 December 2026.</footer>
+ </body>
+ </html>
+--- a/web/deploy-meta.json
++++ b/web/deploy-meta.json
+@@ -2,5 +2,5 @@
+   "status": "synced",
+   "syncedAt": "2026-12-10T21:11:35Z",
+   "sourceCommit": "",
+-  "courseReleaseId": "20261210-player-ux-02"
++  "courseReleaseId": "20261214-vocab-01"
+ }

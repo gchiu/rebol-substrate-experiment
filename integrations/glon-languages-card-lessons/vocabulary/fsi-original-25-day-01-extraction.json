@@ -1,0 +1,889 @@
+{
+  "lessonId": "fsi-original-25-day-01",
+  "curriculumIndex": 25,
+  "priorLessons": 25,
+  "dictionaryEntries": 920,
+  "knownWordCount": 118,
+  "newCandidates": [
+    {
+      "lexId": "w:但係",
+      "word": "但係",
+      "jyutping": "daan6 hai6",
+      "gloss": "but",
+      "pos": "conjunction",
+      "audio": "word-daan6-hai6",
+      "slides": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28
+      ],
+      "count": 40,
+      "audioFile": "word-daan6-hai6.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:雖然",
+      "word": "雖然",
+      "jyutping": "seoi1 jin4",
+      "gloss": "although",
+      "pos": "conjunction",
+      "audio": "word-seoi1-jin4",
+      "slides": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28
+      ],
+      "count": 39,
+      "audioFile": "word-seoi1-jin4.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:瞓唔著",
+      "word": "瞓唔著",
+      "jyutping": "fan3 m4 zoek6",
+      "gloss": "cannot get to sleep",
+      "pos": "phrase",
+      "audio": "",
+      "slides": [
+        2,
+        3,
+        5
+      ],
+      "count": 8,
+      "audioFile": "",
+      "audioExists": false
+    },
+    {
+      "lexId": "w:眼瞓",
+      "word": "眼瞓",
+      "jyutping": "ngaan5 fan3",
+      "gloss": "sleepy",
+      "pos": "adjective",
+      "audio": "word-ngaan5-fan3",
+      "slides": [
+        2,
+        3,
+        5
+      ],
+      "count": 6,
+      "audioFile": "word-ngaan5-fan3.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:仲係",
+      "word": "仲係",
+      "jyutping": "zung6 hai6",
+      "gloss": "still; nevertheless",
+      "pos": "adverb",
+      "audio": "word-zung6-hai6",
+      "slides": [
+        4,
+        20,
+        21,
+        22,
+        23
+      ],
+      "count": 10,
+      "audioFile": "word-zung6-hai6.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:有時",
+      "word": "有時",
+      "jyutping": "jau5 si4",
+      "gloss": "sometimes",
+      "pos": "adverb",
+      "audio": "word-jau5-si4",
+      "slides": [
+        4,
+        20,
+        21
+      ],
+      "count": 6,
+      "audioFile": "word-jau5-si4.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:忙",
+      "word": "忙",
+      "jyutping": "mong4",
+      "gloss": "busy",
+      "pos": "adjective",
+      "audio": "word-mong4",
+      "slides": [
+        6,
+        7,
+        25,
+        26,
+        27,
+        28
+      ],
+      "count": 10,
+      "audioFile": "word-mong4.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:cm-124",
+      "word": "都",
+      "jyutping": "dou1",
+      "gloss": "Too / Also",
+      "pos": "word",
+      "audio": "word-cm-124",
+      "slides": [
+        6,
+        7,
+        26,
+        27,
+        28
+      ],
+      "count": 7,
+      "audioFile": "word-cm-124.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:每日",
+      "word": "每日",
+      "jyutping": "mui5 jat6",
+      "gloss": "every day",
+      "pos": "adverb",
+      "audio": "word-mui5-jat6",
+      "slides": [
+        6,
+        7,
+        26
+      ],
+      "count": 4,
+      "audioFile": "word-mui5-jat6.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:仲",
+      "word": "仲",
+      "jyutping": "zung6",
+      "gloss": "still",
+      "pos": "adverb",
+      "audio": "word-zung6",
+      "slides": [
+        7,
+        18,
+        19,
+        25
+      ],
+      "count": 7,
+      "audioFile": "word-zung6.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:有",
+      "word": "有",
+      "jyutping": "jau5",
+      "gloss": "to have",
+      "pos": "verb",
+      "audio": "word-jau5",
+      "slides": [
+        7,
+        18,
+        19
+      ],
+      "count": 5,
+      "audioFile": "word-jau5.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:咁",
+      "word": "咁",
+      "jyutping": "gam3",
+      "gloss": "so; then",
+      "pos": "adverb",
+      "audio": "word-gam3",
+      "slides": [
+        7,
+        25
+      ],
+      "count": 3,
+      "audioFile": "word-gam3.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:有冇",
+      "word": "有冇",
+      "jyutping": "jau5 mou5",
+      "gloss": "have or not",
+      "pos": "verb",
+      "audio": "word-jau5-mou5",
+      "slides": [
+        7,
+        25
+      ],
+      "count": 3,
+      "audioFile": "word-jau5-mou5.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:鍾意",
+      "word": "鍾意",
+      "jyutping": "zung1 ji3",
+      "gloss": "to like",
+      "pos": "verb",
+      "audio": "word-zung1-ji3",
+      "slides": [
+        8,
+        9,
+        12,
+        13
+      ],
+      "count": 12,
+      "audioFile": "word-zung1-ji3.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:cm-84",
+      "word": "天氣",
+      "jyutping": "tin1 hei3",
+      "gloss": "Weather",
+      "pos": "word",
+      "audio": "word-cm-84",
+      "slides": [
+        8,
+        9
+      ],
+      "count": 4,
+      "audioFile": "word-cm-84.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:熱",
+      "word": "熱",
+      "jyutping": "jit6",
+      "gloss": "hot",
+      "pos": "character",
+      "audio": "word-jit6",
+      "slides": [
+        8,
+        9
+      ],
+      "count": 4,
+      "audioFile": "word-jit6.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:多",
+      "word": "多",
+      "jyutping": "do1",
+      "gloss": "many; much",
+      "pos": "adverb",
+      "audio": "word-do1",
+      "slides": [
+        10,
+        11,
+        18,
+        19
+      ],
+      "count": 8,
+      "audioFile": "word-do1.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:嘢",
+      "word": "嘢",
+      "jyutping": "je5",
+      "gloss": "thing",
+      "pos": "noun",
+      "audio": "word-je5",
+      "slides": [
+        10,
+        11
+      ],
+      "count": 4,
+      "audioFile": "word-je5.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:貴",
+      "word": "貴",
+      "jyutping": "gwai3",
+      "gloss": "expensive",
+      "pos": "adjective",
+      "audio": "word-gwai3",
+      "slides": [
+        10,
+        11
+      ],
+      "count": 4,
+      "audioFile": "word-gwai3.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:買",
+      "word": "買",
+      "jyutping": "maai5",
+      "gloss": "to buy",
+      "pos": "verb",
+      "audio": "word-maai5",
+      "slides": [
+        10,
+        11
+      ],
+      "count": 4,
+      "audioFile": "word-maai5.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:到",
+      "word": "到",
+      "jyutping": "dou3",
+      "gloss": "to arrive; reach",
+      "pos": "verb",
+      "audio": "word-dou3",
+      "slides": [
+        16,
+        17
+      ],
+      "count": 5,
+      "audioFile": "word-dou3.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:cm-95",
+      "word": "書",
+      "jyutping": "syu1",
+      "gloss": "Book",
+      "pos": "word",
+      "audio": "word-cm-95",
+      "slides": [
+        16,
+        17
+      ],
+      "count": 4,
+      "audioFile": "word-cm-95.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:勤力",
+      "word": "勤力",
+      "jyutping": "kan4 lik6",
+      "gloss": "hard-working",
+      "pos": "adjective",
+      "audio": "",
+      "slides": [
+        16,
+        17
+      ],
+      "count": 4,
+      "audioFile": "",
+      "audioExists": false
+    },
+    {
+      "lexId": "w:女朋友",
+      "word": "女朋友",
+      "jyutping": "neoi5 pang4 jau5",
+      "gloss": "girlfriend",
+      "pos": "noun",
+      "audio": "word-neoi5-pang4-jau5",
+      "slides": [
+        18,
+        19
+      ],
+      "count": 4,
+      "audioFile": "word-neoi5-pang4-jau5.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:已經",
+      "word": "已經",
+      "jyutping": "ji5 ging1",
+      "gloss": "already",
+      "pos": "adverb",
+      "audio": "word-ji5-ging1",
+      "slides": [
+        18,
+        19
+      ],
+      "count": 4,
+      "audioFile": "word-ji5-ging1.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:學",
+      "word": "學",
+      "jyutping": "hok6",
+      "gloss": "to study; to learn",
+      "pos": "verb",
+      "audio": "word-hok6",
+      "slides": [
+        20,
+        21
+      ],
+      "count": 4,
+      "audioFile": "word-hok6.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:兩年",
+      "word": "兩年",
+      "jyutping": "loeng5 nin4",
+      "gloss": "two years",
+      "pos": "noun phrase",
+      "audio": "word-loeng5-nin4",
+      "slides": [
+        20,
+        21
+      ],
+      "count": 3,
+      "audioFile": "word-loeng5-nin4.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:返工",
+      "word": "返工",
+      "jyutping": "faan1 gung1",
+      "gloss": "go to work",
+      "pos": "verb",
+      "audio": "word-faan1-gung1",
+      "slides": [
+        22,
+        23,
+        27,
+        28
+      ],
+      "count": 7,
+      "audioFile": "word-faan1-gung1.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:唔舒服",
+      "word": "唔舒服",
+      "jyutping": "m4 syu1 fuk6",
+      "gloss": "unwell; uncomfortable",
+      "pos": "adjective",
+      "audio": "word-m4-syu1-fuk6",
+      "slides": [
+        22,
+        23
+      ],
+      "count": 3,
+      "audioFile": "word-m4-syu1-fuk6.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:攰",
+      "word": "攰",
+      "jyutping": "gui6",
+      "gloss": "tired",
+      "pos": "adjective",
+      "audio": "word-gui6",
+      "slides": [
+        22,
+        23
+      ],
+      "count": 3,
+      "audioFile": "word-gui6.wav",
+      "audioExists": true
+    },
+    {
+      "lexId": "w:晚",
+      "word": "晚",
+      "jyutping": "maan5",
+      "gloss": "night",
+      "pos": "noun",
+      "audio": "word-maan5",
+      "slides": [
+        27,
+        28
+      ],
+      "count": 3,
+      "audioFile": "word-maan5.wav",
+      "audioExists": true
+    }
+  ],
+  "familiar": [
+    {
+      "lexId": "w:好:hou2",
+      "word": "好",
+      "jyutping": "hou2",
+      "gloss": "good; well",
+      "pos": "adjective",
+      "audio": "word-hou2",
+      "slides": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        22,
+        23,
+        26,
+        27,
+        28
+      ],
+      "count": 38,
+      "audioFile": "word-hou2.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-01-day-01"
+    },
+    {
+      "lexId": "w:我",
+      "word": "我",
+      "jyutping": "ngo5",
+      "gloss": "I; me",
+      "pos": "pronoun",
+      "audio": "word-ngo5",
+      "slides": [
+        6,
+        7,
+        8,
+        9,
+        20,
+        21,
+        26,
+        27,
+        28
+      ],
+      "count": 19,
+      "audioFile": "word-ngo5.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-original-16-day-01"
+    },
+    {
+      "lexId": "w:廣東話",
+      "word": "廣東話",
+      "jyutping": "gwong2 dung1 waa2",
+      "gloss": "Cantonese",
+      "pos": "noun",
+      "audio": "word-gwong2-dung1-waa2",
+      "slides": [
+        7,
+        14,
+        15,
+        20,
+        21,
+        25,
+        27,
+        28
+      ],
+      "count": 13,
+      "audioFile": "word-gwong2-dung1-waa2.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-03-day-06"
+    },
+    {
+      "lexId": "w:呀",
+      "word": "呀",
+      "jyutping": "aa3",
+      "gloss": "sentence-final particle",
+      "pos": "particle",
+      "audio": "word-aa3",
+      "slides": [
+        7,
+        25
+      ],
+      "count": 4,
+      "audioFile": "word-aa3.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-original-16-day-01"
+    },
+    {
+      "lexId": "w:你",
+      "word": "你",
+      "jyutping": "nei5",
+      "gloss": "you",
+      "pos": "pronoun",
+      "audio": "word-nei5",
+      "slides": [
+        7,
+        25
+      ],
+      "count": 3,
+      "audioFile": "word-nei5.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-original-16-day-01"
+    },
+    {
+      "lexId": "w:唔",
+      "word": "唔",
+      "jyutping": "m4",
+      "gloss": "not",
+      "pos": "adverb",
+      "audio": "word-m4",
+      "slides": [
+        8,
+        9,
+        12,
+        13,
+        16,
+        17
+      ],
+      "count": 14,
+      "audioFile": "word-m4.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-03-day-03"
+    },
+    {
+      "lexId": "w:游水",
+      "word": "游水",
+      "jyutping": "jau4 seoi2",
+      "gloss": "go swimming; swim",
+      "pos": "verb phrase",
+      "audio": "word-jau4-seoi2",
+      "slides": [
+        8,
+        9
+      ],
+      "count": 4,
+      "audioFile": "word-jau4-seoi2.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-original-16-day-01"
+    },
+    {
+      "lexId": "w:香港",
+      "word": "香港",
+      "jyutping": "hoeng1 gong2",
+      "gloss": "Hong Kong",
+      "pos": "noun",
+      "audio": "word-hoeng1-gong2",
+      "slides": [
+        8,
+        9
+      ],
+      "count": 4,
+      "audioFile": "word-hoeng1-gong2.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-02-day-04"
+    },
+    {
+      "lexId": "w:cm-104",
+      "word": "佢",
+      "jyutping": "keoi5",
+      "gloss": "he; she; him; her",
+      "pos": "word",
+      "audio": "word-cm-104",
+      "slides": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        22,
+        23
+      ],
+      "count": 44,
+      "audioFile": "word-cm-104.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-03-day-02"
+    },
+    {
+      "lexId": "w:咗",
+      "word": "咗",
+      "jyutping": "zo2",
+      "gloss": "perfective aspect particle",
+      "pos": "particle",
+      "audio": "word-zo2",
+      "slides": [
+        10,
+        11,
+        18,
+        19,
+        20,
+        21
+      ],
+      "count": 12,
+      "audioFile": "word-zo2.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-original-16-day-01"
+    },
+    {
+      "lexId": "w:啲",
+      "word": "啲",
+      "jyutping": "di1",
+      "gloss": "a little; comparative marker",
+      "pos": "word",
+      "audio": "word-di1",
+      "slides": [
+        10,
+        11
+      ],
+      "count": 4,
+      "audioFile": "word-di1.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-03-day-05"
+    },
+    {
+      "lexId": "w:睇戲",
+      "word": "睇戲",
+      "jyutping": "tai2 hei3",
+      "gloss": "watch a movie",
+      "pos": "verb phrase",
+      "audio": "word-tai2-hei3",
+      "slides": [
+        12,
+        13
+      ],
+      "count": 4,
+      "audioFile": "word-tai2-hei3.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-original-16-day-01"
+    },
+    {
+      "lexId": "w:睇電視",
+      "word": "睇電視",
+      "jyutping": "tai2 din6 si6",
+      "gloss": "watch television",
+      "pos": "verb phrase",
+      "audio": "word-tai2-din6-si6",
+      "slides": [
+        12,
+        13
+      ],
+      "count": 4,
+      "audioFile": "word-tai2-din6-si6.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-original-16-day-01"
+    },
+    {
+      "lexId": "w:講",
+      "word": "講",
+      "jyutping": "gong2",
+      "gloss": "to speak; to say",
+      "pos": "verb",
+      "audio": "word-gong2",
+      "slides": [
+        14,
+        15
+      ],
+      "count": 4,
+      "audioFile": "word-gong2.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-03-day-06"
+    },
+    {
+      "lexId": "w:識講",
+      "word": "識講",
+      "jyutping": "sik1 gong2",
+      "gloss": "know how to speak",
+      "pos": "word",
+      "audio": "word-sik1-gong2",
+      "slides": [
+        14,
+        15
+      ],
+      "count": 4,
+      "audioFile": "word-sik1-gong2.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-03-day-06"
+    },
+    {
+      "lexId": "w:得",
+      "word": "得",
+      "jyutping": "dak1",
+      "gloss": "can; possibility complement",
+      "pos": "particle",
+      "audio": "word-dak1",
+      "slides": [
+        16
+      ],
+      "count": 1,
+      "audioFile": "word-dak1.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-03-day-03"
+    },
+    {
+      "lexId": "w:聽唔明",
+      "word": "聽唔明",
+      "jyutping": "teng1 m4 ming4",
+      "gloss": "cannot understand what is heard",
+      "pos": "word",
+      "audio": "word-teng1-m4-ming4",
+      "slides": [
+        20,
+        21
+      ],
+      "count": 4,
+      "audioFile": "word-teng1-m4-ming4.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-03-day-06"
+    },
+    {
+      "lexId": "w:三",
+      "word": "三",
+      "jyutping": "saam1",
+      "gloss": "three",
+      "pos": "numeral",
+      "audio": "word-saam1",
+      "slides": [
+        20,
+        21
+      ],
+      "count": 3,
+      "audioFile": "word-saam1.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-04-day-04"
+    },
+    {
+      "lexId": "w:聽",
+      "word": "聽",
+      "jyutping": "teng1",
+      "gloss": "to hear; to listen",
+      "pos": "verb",
+      "audio": "word-teng1",
+      "slides": [
+        27,
+        28
+      ],
+      "count": 3,
+      "audioFile": "word-teng1.wav",
+      "audioExists": true,
+      "firstKnownLesson": "fsi-03-day-03"
+    }
+  ],
+  "note": "Advisory extraction. The author selects the lesson vocabulary; words only in explain text and words without an existing lexicon/audio entry need curation."
+}

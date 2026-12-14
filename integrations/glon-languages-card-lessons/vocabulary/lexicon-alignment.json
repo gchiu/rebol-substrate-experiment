@@ -1,0 +1,3876 @@
+{
+  "note": "Apply these entries to the preview lexicon.json (not the canonical source lexicon).",
+  "audioRelink": [
+    {
+      "lexId": "w:瞓唔著",
+      "word": "瞓唔著",
+      "audio": "word-fan3-m4-zoek6",
+      "sourceText": "瞓唔着",
+      "reason": "The preview audio manifest has the word clip under 瞓唔着; the lexicon entry has no audio link."
+    }
+  ],
+  "lessons": {
+    "fsi-original-25-day-01": {
+      "title": "Although… still…",
+      "phrases": {
+        "3": {
+          "phrase": 3,
+          "target": "雖然",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "4": {
+          "phrase": 4,
+          "target": "雖然",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "5": {
+          "phrase": 5,
+          "target": "但係",
+          "tokens": [
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "6": {
+          "phrase": 6,
+          "target": "但係",
+          "tokens": [
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "7": {
+          "phrase": 7,
+          "target": "眼瞓",
+          "tokens": [
+            {
+              "surface": "眼瞓",
+              "lexId": "w:眼瞓",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "8": {
+          "phrase": 8,
+          "target": "眼瞓",
+          "tokens": [
+            {
+              "surface": "眼瞓",
+              "lexId": "w:眼瞓",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "9": {
+          "phrase": 9,
+          "target": "瞓唔著",
+          "tokens": [
+            {
+              "surface": "瞓唔著",
+              "lexId": "w:瞓唔著",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "10": {
+          "phrase": 10,
+          "target": "瞓唔著",
+          "tokens": [
+            {
+              "surface": "瞓唔著",
+              "lexId": "w:瞓唔著",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "11": {
+          "phrase": 11,
+          "target": "仲係",
+          "tokens": [
+            {
+              "surface": "仲係",
+              "lexId": "w:仲係",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "12": {
+          "phrase": 12,
+          "target": "仲係",
+          "tokens": [
+            {
+              "surface": "仲係",
+              "lexId": "w:仲係",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "13": {
+          "phrase": 13,
+          "target": "有時",
+          "tokens": [
+            {
+              "surface": "有時",
+              "lexId": "w:有時",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "14": {
+          "phrase": 14,
+          "target": "有時",
+          "tokens": [
+            {
+              "surface": "有時",
+              "lexId": "w:有時",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "15": {
+          "phrase": 15,
+          "target": "練習",
+          "tokens": [
+            {
+              "surface": "練習",
+              "lexId": "w:練習",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "16": {
+          "phrase": 16,
+          "target": "練習",
+          "tokens": [
+            {
+              "surface": "練習",
+              "lexId": "w:練習",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "17": {
+          "phrase": 17,
+          "target": "唔舒服",
+          "tokens": [
+            {
+              "surface": "唔舒服",
+              "lexId": "w:唔舒服",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "18": {
+          "phrase": 18,
+          "target": "唔舒服",
+          "tokens": [
+            {
+              "surface": "唔舒服",
+              "lexId": "w:唔舒服",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "19": {
+          "phrase": 19,
+          "target": "兩年",
+          "tokens": [
+            {
+              "surface": "兩年",
+              "lexId": "w:兩年",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "20": {
+          "phrase": 20,
+          "target": "兩年",
+          "tokens": [
+            {
+              "surface": "兩年",
+              "lexId": "w:兩年",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "21": {
+          "phrase": 21,
+          "target": "女朋友",
+          "tokens": [
+            {
+              "surface": "女朋友",
+              "lexId": "w:女朋友",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "22": {
+          "phrase": 22,
+          "target": "女朋友",
+          "tokens": [
+            {
+              "surface": "女朋友",
+              "lexId": "w:女朋友",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "23": {
+          "phrase": 23,
+          "target": "忙",
+          "tokens": [
+            {
+              "surface": "忙",
+              "lexId": "w:忙",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "24": {
+          "phrase": 24,
+          "target": "忙",
+          "tokens": [
+            {
+              "surface": "忙",
+              "lexId": "w:忙",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "25": {
+          "phrase": 25,
+          "target": "每日",
+          "tokens": [
+            {
+              "surface": "每日",
+              "lexId": "w:每日",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "26": {
+          "phrase": 26,
+          "target": "每日",
+          "tokens": [
+            {
+              "surface": "每日",
+              "lexId": "w:每日",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "27": {
+          "phrase": 27,
+          "target": "返工",
+          "tokens": [
+            {
+              "surface": "返工",
+              "lexId": "w:返工",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "28": {
+          "phrase": 28,
+          "target": "返工",
+          "tokens": [
+            {
+              "surface": "返工",
+              "lexId": "w:返工",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "29": {
+          "phrase": 29,
+          "target": "學",
+          "tokens": [
+            {
+              "surface": "學",
+              "lexId": "w:學",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "30": {
+          "phrase": 30,
+          "target": "學",
+          "tokens": [
+            {
+              "surface": "學",
+              "lexId": "w:學",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "32": {
+          "phrase": 32,
+          "target": "雖然眼瞓",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "眼瞓",
+              "lexId": "w:眼瞓",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "33": {
+          "phrase": 33,
+          "target": "但係瞓唔著",
+          "tokens": [
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "瞓唔著",
+              "lexId": "w:瞓唔著",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "35": {
+          "phrase": 35,
+          "target": "雖然眼瞓，但係瞓唔著。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "眼瞓",
+              "lexId": "w:眼瞓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "瞓唔著",
+              "lexId": "w:瞓唔著",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        "37": {
+          "phrase": 37,
+          "target": "雖然眼瞓，但係瞓唔著。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "眼瞓",
+              "lexId": "w:眼瞓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "瞓唔著",
+              "lexId": "w:瞓唔著",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        "39": {
+          "phrase": 39,
+          "target": "有呀，雖然好忙，但係我每日都練。",
+          "tokens": [
+            {
+              "surface": "有",
+              "lexId": "w:有",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "忙",
+              "lexId": "w:忙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "每日",
+              "lexId": "w:每日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "都",
+              "lexId": "w:cm-124",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "練",
+              "lexId": "w:練習",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        },
+        "41": {
+          "phrase": 41,
+          "target": "雖然香港天氣好熱，但係我唔鍾意游水。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "香港",
+              "lexId": "w:香港",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "天氣",
+              "lexId": "w:cm-84",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "熱",
+              "lexId": "w:熱",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔",
+              "lexId": "w:唔",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "鍾意",
+              "lexId": "w:鍾意",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "游水",
+              "lexId": "w:游水",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            }
+          ]
+        },
+        "42": {
+          "phrase": 42,
+          "target": "雖然香港天氣好熱，但係我唔鍾意游水。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "香港",
+              "lexId": "w:香港",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "天氣",
+              "lexId": "w:cm-84",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "熱",
+              "lexId": "w:熱",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔",
+              "lexId": "w:唔",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "鍾意",
+              "lexId": "w:鍾意",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "游水",
+              "lexId": "w:游水",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            }
+          ]
+        },
+        "44": {
+          "phrase": 44,
+          "target": "雖然啲嘢好貴，但係佢買咗好多。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "啲",
+              "lexId": "w:啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "嘢",
+              "lexId": "w:嘢",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "貴",
+              "lexId": "w:貴",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "買",
+              "lexId": "w:買",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咗",
+              "lexId": "w:咗",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "多",
+              "lexId": "w:多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        },
+        "46": {
+          "phrase": 46,
+          "target": "雖然佢唔鍾意睇戲，但係佢好鍾意睇電視。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔",
+              "lexId": "w:唔",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "鍾意",
+              "lexId": "w:鍾意",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "睇戲",
+              "lexId": "w:睇戲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "鍾意",
+              "lexId": "w:鍾意",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "睇電視",
+              "lexId": "w:睇電視",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            }
+          ]
+        },
+        "48": {
+          "phrase": 48,
+          "target": "雖然佢識講廣東話，但係佢好怕講。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識講",
+              "lexId": "w:識講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "怕",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          ]
+        },
+        "50": {
+          "phrase": 50,
+          "target": "雖然佢好勤力讀書，但係佢畢唔到業。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "勤力",
+              "lexId": "w:勤力",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "讀",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "書",
+              "lexId": "w:cm-95",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "畢",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "唔",
+              "lexId": "w:唔",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "到",
+              "lexId": "w:到",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "業",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ]
+            }
+          ]
+        },
+        "52": {
+          "phrase": 52,
+          "target": "雖然佢已經結咗婚，但係佢仲有好多女朋友。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "已經",
+              "lexId": "w:已經",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "結",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "咗",
+              "lexId": "w:咗",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "婚",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "仲",
+              "lexId": "w:仲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "有",
+              "lexId": "w:有",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "多",
+              "lexId": "w:多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "女朋友",
+              "lexId": "w:女朋友",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+              ]
+            }
+          ]
+        },
+        "54": {
+          "phrase": 54,
+          "target": "雖然我學咗三年廣東話，但係有時仲係聽唔明。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "學",
+              "lexId": "w:學",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咗",
+              "lexId": "w:咗",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "三",
+              "lexId": "w:三",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "年",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "有時",
+              "lexId": "w:有時",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "仲係",
+              "lexId": "w:仲係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        },
+        "56": {
+          "phrase": 56,
+          "target": "雖然佢好攰，但係佢仲係返工。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "攰",
+              "lexId": "w:攰",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "仲係",
+              "lexId": "w:仲係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "返工",
+              "lexId": "w:返工",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        "58": {
+          "phrase": 58,
+          "target": "你咁忙，仲有冇練廣東話呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咁",
+              "lexId": "w:咁",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "忙",
+              "lexId": "w:忙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "仲",
+              "lexId": "w:仲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "有冇",
+              "lexId": "w:有冇",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "練",
+              "lexId": "w:練習",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        "59": {
+          "phrase": 59,
+          "target": "雖然好忙，但係我每日都練。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "忙",
+              "lexId": "w:忙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "每日",
+              "lexId": "w:每日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "都",
+              "lexId": "w:cm-124",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "練",
+              "lexId": "w:練習",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        "61": {
+          "phrase": 61,
+          "target": "雖然我返工好忙，但係我每晚都聽廣東話。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "返工",
+              "lexId": "w:返工",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "忙",
+              "lexId": "w:忙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "每",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "晚",
+              "lexId": "w:晚",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "都",
+              "lexId": "w:cm-124",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽",
+              "lexId": "w:聽",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "fsi-original-25-day-01-fast": {
+      "title": "Although… still…",
+      "phrases": {
+        "3": {
+          "phrase": 3,
+          "target": "雖然",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "4": {
+          "phrase": 4,
+          "target": "雖然",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "5": {
+          "phrase": 5,
+          "target": "但係",
+          "tokens": [
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "6": {
+          "phrase": 6,
+          "target": "但係",
+          "tokens": [
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "7": {
+          "phrase": 7,
+          "target": "眼瞓",
+          "tokens": [
+            {
+              "surface": "眼瞓",
+              "lexId": "w:眼瞓",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "8": {
+          "phrase": 8,
+          "target": "眼瞓",
+          "tokens": [
+            {
+              "surface": "眼瞓",
+              "lexId": "w:眼瞓",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "9": {
+          "phrase": 9,
+          "target": "瞓唔著",
+          "tokens": [
+            {
+              "surface": "瞓唔著",
+              "lexId": "w:瞓唔著",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "10": {
+          "phrase": 10,
+          "target": "瞓唔著",
+          "tokens": [
+            {
+              "surface": "瞓唔著",
+              "lexId": "w:瞓唔著",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "11": {
+          "phrase": 11,
+          "target": "仲係",
+          "tokens": [
+            {
+              "surface": "仲係",
+              "lexId": "w:仲係",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "12": {
+          "phrase": 12,
+          "target": "仲係",
+          "tokens": [
+            {
+              "surface": "仲係",
+              "lexId": "w:仲係",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "13": {
+          "phrase": 13,
+          "target": "有時",
+          "tokens": [
+            {
+              "surface": "有時",
+              "lexId": "w:有時",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "14": {
+          "phrase": 14,
+          "target": "有時",
+          "tokens": [
+            {
+              "surface": "有時",
+              "lexId": "w:有時",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "15": {
+          "phrase": 15,
+          "target": "練習",
+          "tokens": [
+            {
+              "surface": "練習",
+              "lexId": "w:練習",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "16": {
+          "phrase": 16,
+          "target": "練習",
+          "tokens": [
+            {
+              "surface": "練習",
+              "lexId": "w:練習",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "17": {
+          "phrase": 17,
+          "target": "唔舒服",
+          "tokens": [
+            {
+              "surface": "唔舒服",
+              "lexId": "w:唔舒服",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "18": {
+          "phrase": 18,
+          "target": "唔舒服",
+          "tokens": [
+            {
+              "surface": "唔舒服",
+              "lexId": "w:唔舒服",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "19": {
+          "phrase": 19,
+          "target": "兩年",
+          "tokens": [
+            {
+              "surface": "兩年",
+              "lexId": "w:兩年",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "20": {
+          "phrase": 20,
+          "target": "兩年",
+          "tokens": [
+            {
+              "surface": "兩年",
+              "lexId": "w:兩年",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "21": {
+          "phrase": 21,
+          "target": "女朋友",
+          "tokens": [
+            {
+              "surface": "女朋友",
+              "lexId": "w:女朋友",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "22": {
+          "phrase": 22,
+          "target": "女朋友",
+          "tokens": [
+            {
+              "surface": "女朋友",
+              "lexId": "w:女朋友",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "24": {
+          "phrase": 24,
+          "target": "雖然眼瞓",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "眼瞓",
+              "lexId": "w:眼瞓",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "25": {
+          "phrase": 25,
+          "target": "但係瞓唔著",
+          "tokens": [
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "瞓唔著",
+              "lexId": "w:瞓唔著",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "27": {
+          "phrase": 27,
+          "target": "雖然眼瞓，但係瞓唔著。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "眼瞓",
+              "lexId": "w:眼瞓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "瞓唔著",
+              "lexId": "w:瞓唔著",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        "29": {
+          "phrase": 29,
+          "target": "雖然眼瞓，但係瞓唔著。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "眼瞓",
+              "lexId": "w:眼瞓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "瞓唔著",
+              "lexId": "w:瞓唔著",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        "31": {
+          "phrase": 31,
+          "target": "有呀，雖然好忙，但係我每日都練。",
+          "tokens": [
+            {
+              "surface": "有",
+              "lexId": "w:有",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "忙",
+              "lexId": "w:忙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "每日",
+              "lexId": "w:每日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "都",
+              "lexId": "w:cm-124",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "練",
+              "lexId": "w:練習",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        },
+        "33": {
+          "phrase": 33,
+          "target": "雖然香港天氣好熱，但係我唔鍾意游水。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "香港",
+              "lexId": "w:香港",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "天氣",
+              "lexId": "w:cm-84",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "熱",
+              "lexId": "w:熱",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔",
+              "lexId": "w:唔",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "鍾意",
+              "lexId": "w:鍾意",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "游水",
+              "lexId": "w:游水",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            }
+          ]
+        },
+        "34": {
+          "phrase": 34,
+          "target": "雖然香港天氣好熱，但係我唔鍾意游水。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "香港",
+              "lexId": "w:香港",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "天氣",
+              "lexId": "w:cm-84",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "熱",
+              "lexId": "w:熱",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔",
+              "lexId": "w:唔",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "鍾意",
+              "lexId": "w:鍾意",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "游水",
+              "lexId": "w:游水",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            }
+          ]
+        },
+        "36": {
+          "phrase": 36,
+          "target": "雖然啲嘢好貴，但係佢買咗好多。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "啲",
+              "lexId": "w:啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "嘢",
+              "lexId": "w:嘢",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "貴",
+              "lexId": "w:貴",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "買",
+              "lexId": "w:買",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咗",
+              "lexId": "w:咗",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "多",
+              "lexId": "w:多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        },
+        "38": {
+          "phrase": 38,
+          "target": "雖然佢唔鍾意睇戲，但係佢好鍾意睇電視。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔",
+              "lexId": "w:唔",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "鍾意",
+              "lexId": "w:鍾意",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "睇戲",
+              "lexId": "w:睇戲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "鍾意",
+              "lexId": "w:鍾意",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "睇電視",
+              "lexId": "w:睇電視",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            }
+          ]
+        },
+        "40": {
+          "phrase": 40,
+          "target": "雖然佢識講廣東話，但係佢好怕講。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識講",
+              "lexId": "w:識講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "怕",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          ]
+        },
+        "42": {
+          "phrase": 42,
+          "target": "雖然佢好勤力讀書，但係佢畢唔到業。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "勤力",
+              "lexId": "w:勤力",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "讀",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "書",
+              "lexId": "w:cm-95",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "畢",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "唔",
+              "lexId": "w:唔",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "到",
+              "lexId": "w:到",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "業",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ]
+            }
+          ]
+        },
+        "44": {
+          "phrase": 44,
+          "target": "雖然佢已經結咗婚，但係佢仲有好多女朋友。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "已經",
+              "lexId": "w:已經",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "結",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "咗",
+              "lexId": "w:咗",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "婚",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "仲",
+              "lexId": "w:仲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "有",
+              "lexId": "w:有",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "多",
+              "lexId": "w:多",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "女朋友",
+              "lexId": "w:女朋友",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+              ]
+            }
+          ]
+        },
+        "46": {
+          "phrase": 46,
+          "target": "雖然我學咗三年廣東話，但係有時仲係聽唔明。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "學",
+              "lexId": "w:學",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咗",
+              "lexId": "w:咗",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "三",
+              "lexId": "w:三",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "年",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "有時",
+              "lexId": "w:有時",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "仲係",
+              "lexId": "w:仲係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        },
+        "48": {
+          "phrase": 48,
+          "target": "雖然佢好攰，但係佢仲係返工。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "攰",
+              "lexId": "w:攰",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "仲係",
+              "lexId": "w:仲係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "返工",
+              "lexId": "w:返工",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        "50": {
+          "phrase": 50,
+          "target": "你咁忙，仲有冇練廣東話呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咁",
+              "lexId": "w:咁",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "忙",
+              "lexId": "w:忙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "仲",
+              "lexId": "w:仲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "有冇",
+              "lexId": "w:有冇",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "練",
+              "lexId": "w:練習",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        "51": {
+          "phrase": 51,
+          "target": "雖然好忙，但係我每日都練。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "忙",
+              "lexId": "w:忙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "每日",
+              "lexId": "w:每日",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "都",
+              "lexId": "w:cm-124",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "練",
+              "lexId": "w:練習",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        "53": {
+          "phrase": 53,
+          "target": "雖然我返工好忙，但係我每晚都聽廣東話。",
+          "tokens": [
+            {
+              "surface": "雖然",
+              "lexId": "w:雖然",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "返工",
+              "lexId": "w:返工",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "好",
+              "lexId": "w:好:hou2",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "忙",
+              "lexId": "w:忙",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "但係",
+              "lexId": "w:但係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "每",
+              "lexId": "",
+              "role": "other",
+              "segment": 1
+            },
+            {
+              "surface": "晚",
+              "lexId": "w:晚",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "都",
+              "lexId": "w:cm-124",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽",
+              "lexId": "w:聽",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

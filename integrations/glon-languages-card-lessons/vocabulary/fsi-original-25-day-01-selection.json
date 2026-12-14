@@ -1,0 +1,223 @@
+{
+  "lessonId": "fsi-original-25-day-01",
+  "title": "Although… still…",
+  "source": "FSI Cantonese Basic Course Vol. 2 Lesson 25 Session 1; shared lexicon and authoring records",
+  "audioRelink": [
+    {
+      "lexId": "w:瞓唔著",
+      "word": "瞓唔著",
+      "audio": "word-fan3-m4-zoek6",
+      "sourceText": "瞓唔着",
+      "reason": "The preview audio manifest has the word clip under 瞓唔着; the lexicon entry has no audio link."
+    }
+  ],
+  "core": [
+    {
+      "lexId": "w:雖然",
+      "word": "雖然",
+      "jyutping": "seoi1 jin4",
+      "gloss": "although",
+      "pos": "conjunction",
+      "audio": "word-seoi1-jin4",
+      "role": "core",
+      "note": "contrast conjunction",
+      "short": "although"
+    },
+    {
+      "lexId": "w:但係",
+      "word": "但係",
+      "jyutping": "daan6 hai6",
+      "gloss": "but",
+      "pos": "conjunction",
+      "audio": "word-daan6-hai6",
+      "role": "core",
+      "note": "contrast conjunction",
+      "short": "but"
+    },
+    {
+      "lexId": "w:眼瞓",
+      "word": "眼瞓",
+      "jyutping": "ngaan5 fan3",
+      "gloss": "sleepy",
+      "pos": "adjective",
+      "audio": "word-ngaan5-fan3",
+      "role": "core",
+      "note": "first sentence",
+      "short": "sleepy"
+    },
+    {
+      "lexId": "w:瞓唔著",
+      "word": "瞓唔著",
+      "jyutping": "fan3 m4 zoek6",
+      "gloss": "cannot get to sleep",
+      "pos": "phrase",
+      "audio": "word-fan3-m4-zoek6",
+      "role": "core",
+      "note": "first sentence; audio relinked from word-fan3-m4-zoek6",
+      "short": "cannot sleep"
+    },
+    {
+      "lexId": "w:仲係",
+      "word": "仲係",
+      "jyutping": "zung6 hai6",
+      "gloss": "still; nevertheless",
+      "pos": "adverb",
+      "audio": "word-zung6-hai6",
+      "role": "core",
+      "note": "still; before the verb",
+      "short": "still"
+    },
+    {
+      "lexId": "w:有時",
+      "word": "有時",
+      "jyutping": "jau5 si4",
+      "gloss": "sometimes",
+      "pos": "adverb",
+      "audio": "word-jau5-si4",
+      "role": "core",
+      "note": "sometimes; before the predicate",
+      "short": "sometimes"
+    },
+    {
+      "lexId": "w:練習",
+      "word": "練習",
+      "jyutping": "lin6 zaap6",
+      "gloss": "to practise; practice",
+      "pos": "verb",
+      "audio": "word-lin6-zaap6",
+      "role": "core",
+      "note": "lesson theme; the role-play uses the short form 練",
+      "short": "to practise"
+    },
+    {
+      "lexId": "w:唔舒服",
+      "word": "唔舒服",
+      "jyutping": "m4 syu1 fuk6",
+      "gloss": "unwell; uncomfortable",
+      "pos": "adjective",
+      "audio": "word-m4-syu1-fuk6",
+      "role": "core",
+      "note": "substitution pair",
+      "short": "unwell"
+    },
+    {
+      "lexId": "w:兩年",
+      "word": "兩年",
+      "jyutping": "loeng5 nin4",
+      "gloss": "two years",
+      "pos": "noun phrase",
+      "audio": "word-loeng5-nin4",
+      "role": "core",
+      "note": "substitution; three years uses 三 + 年",
+      "short": "two years"
+    },
+    {
+      "lexId": "w:女朋友",
+      "word": "女朋友",
+      "jyutping": "neoi5 pang4 jau5",
+      "gloss": "girlfriend",
+      "pos": "noun",
+      "audio": "word-neoi5-pang4-jau5",
+      "role": "core",
+      "note": "Drill 12 pair 6",
+      "short": "girlfriend"
+    }
+  ],
+  "familiar": [
+    {
+      "lexId": "w:忙",
+      "word": "忙",
+      "jyutping": "mong4",
+      "gloss": "busy",
+      "pos": "adjective",
+      "audio": "word-mong4",
+      "role": "familiar",
+      "note": "everyday; skipped in fast track",
+      "short": "busy"
+    },
+    {
+      "lexId": "w:每日",
+      "word": "每日",
+      "jyutping": "mui5 jat6",
+      "gloss": "every day",
+      "pos": "adverb",
+      "audio": "word-mui5-jat6",
+      "role": "familiar",
+      "note": "everyday; skipped in fast track",
+      "short": "every day"
+    },
+    {
+      "lexId": "w:返工",
+      "word": "返工",
+      "jyutping": "faan1 gung1",
+      "gloss": "go to work",
+      "pos": "verb",
+      "audio": "word-faan1-gung1",
+      "role": "familiar",
+      "note": "everyday; skipped in fast track",
+      "short": "go to work"
+    },
+    {
+      "lexId": "w:學",
+      "word": "學",
+      "jyutping": "hok6",
+      "gloss": "to study; to learn",
+      "pos": "verb",
+      "audio": "word-hok6",
+      "role": "familiar",
+      "note": "everyday; skipped in fast track",
+      "short": "to learn"
+    }
+  ],
+  "glossOnly": [
+    {
+      "word": "勤力",
+      "jyutping": "kan4 lik6",
+      "gloss": "hard-working",
+      "note": "word audio missing"
+    },
+    {
+      "word": "讀書",
+      "jyutping": "duk6 syu1",
+      "gloss": "to study; to read",
+      "note": "no lexicon/audio entry yet"
+    },
+    {
+      "word": "畢唔到業",
+      "jyutping": "bat6 m4 dou2 jip6",
+      "gloss": "cannot graduate",
+      "note": "FSI 1970 form 唔畢得業; no lexicon/audio entry yet"
+    },
+    {
+      "word": "結咗婚",
+      "jyutping": "git3 zo2 fan1",
+      "gloss": "got married",
+      "note": "no lexicon/audio entry yet"
+    },
+    {
+      "word": "好多",
+      "jyutping": "hou2 do1",
+      "gloss": "many; a lot",
+      "note": "no lexicon/audio entry yet"
+    },
+    {
+      "word": "怕",
+      "jyutping": "paa3",
+      "gloss": "afraid",
+      "note": "no lexicon/audio entry yet"
+    },
+    {
+      "word": "每晚",
+      "jyutping": "mui5 maan5",
+      "gloss": "every evening",
+      "note": "no lexicon/audio entry yet"
+    },
+    {
+      "word": "三年",
+      "jyutping": "saam1 nin4",
+      "gloss": "three years",
+      "note": "no lexicon/audio entry yet"
+    }
+  ],
+  "extractionNote": "The extractor lists 31 new-to-foundation candidates for this lesson; the selection above is the teacher-facing prototype set (14 with independent word audio, plus a gloss-only pre-teaching bank for 8 items without approved word audio)."
+}
