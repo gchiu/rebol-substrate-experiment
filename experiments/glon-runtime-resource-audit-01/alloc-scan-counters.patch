@@ -1,0 +1,34 @@
+--- a/r0_s1_runtime.c	2026-12-14 17:52:35.442011183 +1300
++++ b/r0_s1_runtime.c	2026-12-14 17:54:29.652315149 +1300
+@@ -2572,6 +2572,7 @@
+     cell rscan = asm_here();
+     e_cell(GC_T2); asm_lit(REG_HP); asm_fetch(); asm_host(HOST_LT);
+     cell j_noscan = asm_zbranch_fwd();
++    e_cell(24685); asm_lit(1); asm_host(HOST_ADD); e_setc(24685); /* AP: blocks visited */
+     e_cell(GC_T2); asm_lit(GC_HDR_FLAGS); asm_host(HOST_ADD); asm_fetch(); e_setc(GC_T3);
+     e_cell(GC_T2); asm_fetch(); e_setc(GC_T4);       /* size */
+     e_cell(GC_T3); asm_lit(0); asm_host(HOST_EQ);    /* free? */
+@@ -2580,6 +2581,7 @@
+     cell j_nb = asm_zbranch_fwd();
+     cell fw_found = asm_branch_fwd();
+     asm_patch_here(j_nb);
++    e_cell(24686); asm_lit(1); asm_host(HOST_ADD); e_setc(24686); e_cell(GC_T4); e_setc(24687); e_cell(GC_T2); e_setc(24688); /* AP: free too small */
+ #if !defined(R0S1_ALLOC_SCAN_FROM_BASE) && !defined(R0S1_ALLOC_HINT_MEM2)
+     asm_lit(0); e_setc(GC_T8);                       /* GLON-MEM-3: a free block passed */
+ #endif
+@@ -2592,6 +2594,7 @@
+     asm_lit(GC_HEAP_LIMIT); asm_host(HOST_LE);
+     cell j_nobump = asm_zbranch_fwd();
+     asm_lit(REG_HP); asm_fetch(); e_setc(GC_T2);     /* addr = HP */
++    e_cell(24689); asm_lit(1); asm_host(HOST_ADD); e_setc(24689); 
+     asm_lit(REG_HP); asm_fetch(); e_cell(GC_A1); asm_host(HOST_ADD); asm_lit(REG_HP); asm_store();
+ #ifndef R0S1_ALLOC_SCAN_FROM_BASE
+ #ifdef R0S1_ALLOC_HINT_MEM2
+@@ -2625,6 +2628,7 @@
+     asm_host(HOST_DUMP); asm_halt();
+ 
+     asm_patch_here(fw_found);
++    e_cell(24690); asm_lit(1); asm_host(HOST_ADD); e_setc(24690); 
+     /* split if remainder >= 32 */
+     e_cell(GC_T4); e_cell(GC_A1); asm_host(HOST_SUB); e_setc(GC_T5); /* remainder */
+     e_cell(GC_T5); asm_lit(2 * GC_HDR_STRIDE); asm_host(HOST_GE);

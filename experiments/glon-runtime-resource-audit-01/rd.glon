@@ -1,0 +1,4 @@
+[
+ap/rd: masm 1 [ LIT 16 DIV @ LIT 16 MUL ARITY 1 EXIT ]
+ap/zero: masm 0 [ LIT 0 LIT 24685 ! LIT 0 LIT 24686 ! LIT 0 LIT 24689 ! LIT 0 LIT 24690 ! LIT 0 ARITY 1 EXIT ]
+]

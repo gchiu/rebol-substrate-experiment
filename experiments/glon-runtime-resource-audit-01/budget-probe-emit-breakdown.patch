@@ -1,0 +1,18 @@
+--- src/tests/config/budget_probe.c	2026-12-14 08:05:59.000000000 +1300
++++ probe.c	2026-12-14 17:52:35.494969277 +1300
+@@ -19,6 +19,7 @@
+ #include <string.h>
+ 
+ cell asm_here(void);
++extern const char *r0s1_gcprof_name[]; extern cell r0s1_gcprof_lo[], r0s1_gcprof_hi[]; extern int r0s1_gcprof_n;
+ 
+ static long symbols_used(void) {
+     long n = 0;
+@@ -46,6 +47,7 @@
+         printf("RUNTIME code=%ld code_limit=%ld free=%ld loader_cap=%ld globals_cap=%ld symbols_cap=%ld sites_cap=%ld\n",
+                (long)r0_s1_code_size(), (long)R0S1_CODE_LIMIT, (long)R0S1_CODE_LIMIT - (long)asm_here(),
+                (long)(R0S1_HEAP_LIMIT - R0S1_LOAD_BASE), (long)gcap, (long)R0S1_SYM_CAP, (long)scap);
++        for (int k = 0; k < r0s1_gcprof_n; k++) printf("EMIT %s %ld\n", r0s1_gcprof_name[k], (long)(r0s1_gcprof_hi[k]-r0s1_gcprof_lo[k]));
+         usage_line("START", "-", 1, 0);
+     }
+     static char buf[400000];
