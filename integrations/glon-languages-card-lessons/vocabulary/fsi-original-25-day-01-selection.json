@@ -219,5 +219,61 @@
       "note": "no lexicon/audio entry yet"
     }
   ],
-  "extractionNote": "The extractor lists 31 new-to-foundation candidates for this lesson; the selection above is the teacher-facing prototype set (14 with independent word audio, plus a gloss-only pre-teaching bank for 8 items without approved word audio)."
+  "extractionNote": "The extractor lists 31 new-to-foundation candidates for this lesson; the selection above is the teacher-facing prototype set (14 with independent word audio, plus a gloss-only pre-teaching bank for 8 items without approved word audio).",
+  "sourceCorrections": [
+    {
+      "id": "slide-39-model-answer",
+      "normalSlide": 39,
+      "fastSlide": 31,
+      "from": "有呀，雖然好忙，但係我每日都練。",
+      "to": "有呀，雖然好忙，但係我每日都練習。",
+      "fromAudio": "fsi25c-s-e0aab6bcd2",
+      "toAudio": "fsi25c-s-7eb64cceb6",
+      "reason": "Source-content error: model answer used short-form 練 while the alignment/lexicon token was 練習 (lin6 zaap6). Corrected to 練習 per teacher review; new audio matches 練習."
+    }
+  ],
+  "lexiconAdditions": [
+    {
+      "id": "w:練",
+      "traditional": "練",
+      "simplified": "练",
+      "jyutping": "lin6",
+      "gloss": "to practise (short form)",
+      "pos": "verb",
+      "audio": "",
+      "note": "Preview-only short-form entry for FSI 25 Session 1 sentences using 練廣東話 / 每日都練; distinguishes lin6 from 練習 lin6 zaap6.",
+      "characters": [
+        {
+          "char": "練",
+          "simplified": "练",
+          "jyutping": "lin6",
+          "gloss": "to practise"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    }
+  ],
+  "audioCorrections": [
+    {
+      "resourceId": "fsi25c-s-7eb64cceb6",
+      "replaces": "fsi25c-s-e0aab6bcd2",
+      "text": "有呀，雖然好忙，但係我每日都練習。",
+      "textHash": "7eb64cceb6ab5a7565a7ae2c783d42315fa572887ec31d0ce5212b6eaeab6343",
+      "file": "fsi25c-s-7eb64cceb6.wav",
+      "url": "audio/fsi25c-s-7eb64cceb6.wav",
+      "bytes": 217396,
+      "sha256": "ee42b548956f0bac80e7ca34823eb9e745ebd213893b1f60a444f1a5c2e86330",
+      "durationSec": 4.528,
+      "source": "tts",
+      "provider": "azure",
+      "voice": "zh-HK-WanLungNeural",
+      "rate": "-10%",
+      "region": "eastus",
+      "revision": "fsi25-vocab-01b",
+      "generatedAt": "2026-12-14T20:10:00Z",
+      "approved": false,
+      "note": "Generated with the existing Azure Cantonese voice and preview loudness normalisation into the isolated preview only."
+    }
+  ]
 }

@@ -1,5 +1,9 @@
 # GL-LANGUAGES-VOCABULARY-01A — teacher evaluation package
 
+> Build `20261214-vocab-01b` applies the slide 39 content/alignment/audio
+> correction and lesson-wide audit; see `GL-LANGUAGES-VOCABULARY-01B.md`.
+> URLs below remain unchanged.
+
 Date: 2026-12-14
 Branch: `vocabulary-01`
 Build / course release id: `20261214-vocab-01a`

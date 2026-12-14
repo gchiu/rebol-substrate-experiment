@@ -1,9 +1,10 @@
 # Vocabulary pre-teaching prototype — FSI 25 Session 1
 
-## Teacher evaluation (GL-LANGUAGES-VOCABULARY-01A, 2026-12-14)
+## Teacher evaluation (GL-LANGUAGES-VOCABULARY-01A/01B, 2026-12-14)
 
 Evaluation landing page:
-`https://160.30.240.168:9481/evaluation/` (separate authenticated HTTPS preview).
+`https://160.30.240.168:9481/evaluation/` (separate authenticated HTTPS preview,
+build `20261214-vocab-01b`).
 
 Direct lesson links:
 - Normal (61 cards): `https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=normal`
@@ -11,10 +12,21 @@ Direct lesson links:
 
 The evaluation page lists the eight missing-audio words and provides direct
 lesson buttons. The lesson has a persistent in-lesson Track switch
-(Normal/Fast). See `docs/design/GL-LANGUAGES-VOCABULARY-01A.md` for the full
-report and the sectional-loading investigation; `player-vocab-01a.patch` is the
-cumulative player patch from the base preview release; `evaluation/` contains
-the landing page source and Caddyfile.
+(Normal/Fast). See `docs/design/GL-LANGUAGES-VOCABULARY-01A.md` for the
+evaluation package and sectional-loading investigation, and
+`docs/design/GL-LANGUAGES-VOCABULARY-01B.md` for the slide 39 correction,
+audio update and lesson-wide audit. `player-vocab-01b.patch` is the current
+cumulative player patch from the base preview release; `player-vocab-01a.patch`
+is the prior 01A version; `evaluation/` contains the landing page source and
+Caddyfile.
+
+Content-correction notes:
+- `selection.json` `sourceCorrections` applies `…都練。` → `…都練習。` on slide
+  39 normal / slide 31 fast, with new audio `fsi25c-s-7eb64cceb6`.
+- `selection.json` `lexiconAdditions` adds preview-only `w:練` (`lin6`) so the
+  remaining short-form `練` cards render `lin6`, not `lin6 zaap6`.
+- `tools/audit_vocabulary_lesson.py` audits source text, alignment, lexicon/
+  Jyutping and audio manifest (run it against the preview copy).
 
 ## Original prototype record
 

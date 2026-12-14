@@ -44,6 +44,17 @@ def q(text):
     return str(text).replace('"', "'").replace("\\", "/")
 
 
+def apply_source_corrections(text, selection):
+    """Apply prototype-only source-content corrections (see selection JSON)."""
+    out = str(text)
+    for corr in selection.get("sourceCorrections", []):
+        if corr.get("from") and corr["from"] in out:
+            out = out.replace(corr["from"], corr["to"])
+        if corr.get("fromAudio") and corr["fromAudio"] in out:
+            out = out.replace(corr["fromAudio"], corr["toAudio"])
+    return out
+
+
 def quoted(line):
     return [m.group(1).replace('\\"', '"').replace("\\\\", "\\")
             for m in re.finditer(r'"((?:[^"\\]|\\.)*)"', line)]
@@ -142,7 +153,9 @@ def build_track(old_cards, selection, familiar):
 
     def add_old(idx):
         src = old_cards[idx - 1]
-        c = card_from_line(src["line"], src["narrate"])
+        line = apply_source_corrections(src["line"], selection)
+        narrate = [apply_source_corrections(n, selection) for n in src["narrate"]]
+        c = card_from_line(line, narrate)
         c["old_index"] = idx
         new.append(c)
         mapping[idx] = len(new)
@@ -245,9 +258,6 @@ def tokenize_target(target, entries):
             w = entries[hit]
             out.append({"surface": hit, "lexId": w["id"], "role": "word", "segment": 1})
             i += len(hit)
-        elif ch == "練":
-            out.append({"surface": ch, "lexId": "w:練習", "role": "word", "segment": 1})
-            i += 1
         else:
             out.append({"surface": ch, "lexId": "", "role": "other", "segment": 1})
             i += 1
@@ -297,6 +307,12 @@ def main():
             if w["id"] == relink["lexId"]:
                 w["audio"] = relink["audio"]
                 w["audioMissing"] = False
+    # Add preview-only lexicon entries needed for prototype corrections.
+    existing_ids = {w["id"] for w in lex["words"]}
+    for addition in selection.get("lexiconAdditions", []):
+        if addition.get("id") and addition["id"] not in existing_ids:
+            lex["words"].append(addition)
+            existing_ids.add(addition["id"])
     entries = build_dictionary(lex["words"])
 
     normal_cards, normal_map = build_track(old_cards, selection, familiar=True)
@@ -350,6 +366,9 @@ def main():
     save(os.path.join(vdir, "lexicon-alignment.json"), {
         "note": "Apply these entries to the preview lexicon.json (not the canonical source lexicon).",
         "audioRelink": selection.get("audioRelink", []),
+        "sourceCorrections": selection.get("sourceCorrections", []),
+        "lexiconAdditions": selection.get("lexiconAdditions", []),
+        "audioCorrections": selection.get("audioCorrections", []),
         "lessons": {normal_id: normal_align, fast_id: fast_align},
     })
 
