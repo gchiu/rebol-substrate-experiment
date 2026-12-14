@@ -52,7 +52,20 @@ def apply_source_corrections(text, selection):
             out = out.replace(corr["from"], corr["to"])
         if corr.get("fromAudio") and corr["fromAudio"] in out:
             out = out.replace(corr["fromAudio"], corr["toAudio"])
+    for corr in selection.get("textCorrections", []):
+        if corr.get("from") and corr["from"] in out:
+            out = out.replace(corr["from"], corr["to"])
     return out
+
+
+def apply_corrections_deep(obj, selection):
+    if isinstance(obj, str):
+        return apply_source_corrections(obj, selection)
+    if isinstance(obj, list):
+        return [apply_corrections_deep(x, selection) for x in obj]
+    if isinstance(obj, dict):
+        return {k: apply_corrections_deep(v, selection) for k, v in obj.items()}
+    return obj
 
 
 def quoted(line):
@@ -146,7 +159,7 @@ def lesson_text(prefix, cards):
     return "\n".join(lines) + "\n"
 
 
-def build_track(old_cards, selection, familiar):
+def build_track(old_cards, selection, familiar, lex_by_word):
     """Return (new_cards, old_to_new). familiar=True keeps all words."""
     new = []
     mapping = {}
@@ -176,7 +189,13 @@ def build_track(old_cards, selection, familiar):
     if selection.get("glossOnly"):
         parts = []
         for g in selection["glossOnly"]:
-            parts.append("%s (%s) %s" % (g["word"], g["jyutping"], g["gloss"]))
+            word = lex_by_word.get(g["word"])
+            if not word or not word.get("jyutping"):
+                raise SystemExit("gloss-only word missing from lexicon: %s" % g["word"])
+            if g.get("jyutping") and g["jyutping"] != word["jyutping"]:
+                raise SystemExit("gloss-only Jyutping mismatch for %s: selection %r != lexicon %r" %
+                                 (g["word"], g["jyutping"], word["jyutping"]))
+            parts.append("%s (%s) %s" % (g["word"], word["jyutping"], g["gloss"]))
         text = "Also in this lesson: " + "; ".join(parts) + "."
         add('explain "%s"' % q(text))
     add('build [ "雖然" "眼瞓" ] "雖然眼瞓" "although sleepy" ""')
@@ -273,6 +292,42 @@ def alignment_for(cards, old_align, entries):
         toks = tokenize_target(target, entries)
         if "".join(t["surface"] for t in toks) != target:
             raise SystemExit("token alignment mismatch for slide %d: %r" % (idx, target))
+        missing = [t["surface"] for t in toks if HAN.search(t["surface"]) and not t["lexId"]]
+        if missing:
+            raise SystemExit("unlexiconized Han token(s) on slide %d %r: %r" % (idx, target, missing))
+        syllables = 0
+        han_chars = len(HAN.findall(target))
+        for t in toks:
+            if not t["lexId"]:
+                continue
+            word = entries.get(t["surface"])
+            if not word or word["id"] != t["lexId"]:
+                raise SystemExit("alignment token %r maps to unexpected lexicon entry on slide %d" %
+                                 (t["surface"], idx))
+            if not word.get("jyutping"):
+                raise SystemExit("lexicon entry %s has no Jyutping on slide %d" % (word["id"], idx))
+            syls = [x for x in word["jyutping"].split() if x]
+            surf_han = HAN.findall(t["surface"])
+            if len(syls) != len(surf_han):
+                raise SystemExit("character-to-syllable mismatch for %s on slide %d: %r vs %r" %
+                                 (word["id"], idx, t["surface"], word["jyutping"]))
+            for syl in syls:
+                if not re.search(r"[1-6]$", syl):
+                    raise SystemExit("Jyutping syllable without valid tone 1-6: %s in %s" %
+                                     (syl, word["id"]))
+            chars = word.get("characters") or []
+            if chars:
+                if [c.get("char") for c in chars] != surf_han:
+                    raise SystemExit("character-list mismatch for %s on slide %d: %r vs %r" %
+                                     (word["id"], idx, [c.get("char") for c in chars], surf_han))
+                char_syls = [re.sub(r"^[^A-Za-z]+|[^A-Za-z0-9]+$", "", c.get("jyutping") or "") for c in chars]
+                if char_syls != syls:
+                    raise SystemExit("per-character Jyutping mismatch for %s on slide %d: %r vs %r" %
+                                     (word["id"], idx, char_syls, syls))
+            syllables += len(syls)
+        if syllables != han_chars:
+            raise SystemExit("missing syllables on slide %d %r: %d Han chars vs %d syllables" %
+                             (idx, target, han_chars, syllables))
         phrases[str(idx)] = {
             "phrase": idx,
             "target": target,
@@ -307,16 +362,31 @@ def main():
             if w["id"] == relink["lexId"]:
                 w["audio"] = relink["audio"]
                 w["audioMissing"] = False
+    # Apply preview lexicon updates (source-data corrections).
+    for update in selection.get("lexiconUpdates", []):
+        matched = False
+        for w in lex["words"]:
+            if w.get("id") == update.get("id"):
+                w.update(update.get("set") or {})
+                matched = True
+        if not matched:
+            raise SystemExit("lexicon update target not found: %s" % update.get("id"))
     # Add preview-only lexicon entries needed for prototype corrections.
     existing_ids = {w["id"] for w in lex["words"]}
     for addition in selection.get("lexiconAdditions", []):
         if addition.get("id") and addition["id"] not in existing_ids:
             lex["words"].append(addition)
             existing_ids.add(addition["id"])
+    lex_by_word = {}
+    for w in lex["words"]:
+        if w.get("traditional") and w["traditional"] not in lex_by_word:
+            lex_by_word[w["traditional"]] = w
     entries = build_dictionary(lex["words"])
 
-    normal_cards, normal_map = build_track(old_cards, selection, familiar=True)
-    fast_cards, fast_map = build_track(old_cards, selection, familiar=False)
+    old_sidecar = apply_corrections_deep(old_sidecar, selection)
+    old_roles = apply_corrections_deep(old_roles, selection)
+    normal_cards, normal_map = build_track(old_cards, selection, True, lex_by_word)
+    fast_cards, fast_map = build_track(old_cards, selection, False, lex_by_word)
     normal_text = lesson_text(prefix, normal_cards)
     fast_text = lesson_text(prefix, fast_cards)
     normal_hash = fnv_bundle_hash(normal_text)
@@ -367,6 +437,8 @@ def main():
         "note": "Apply these entries to the preview lexicon.json (not the canonical source lexicon).",
         "audioRelink": selection.get("audioRelink", []),
         "sourceCorrections": selection.get("sourceCorrections", []),
+        "textCorrections": selection.get("textCorrections", []),
+        "lexiconUpdates": selection.get("lexiconUpdates", []),
         "lexiconAdditions": selection.get("lexiconAdditions", []),
         "audioCorrections": selection.get("audioCorrections", []),
         "lessons": {normal_id: normal_align, fast_id: fast_align},

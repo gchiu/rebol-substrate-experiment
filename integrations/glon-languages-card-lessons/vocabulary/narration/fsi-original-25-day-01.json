@@ -2,7 +2,7 @@
   "schema": "glon-narration-plan",
   "version": 1,
   "lessonId": "fsi-original-25-day-01",
-  "bundleHash": "9d54b7f4",
+  "bundleHash": "e45e98d2",
   "goals": {
     "conversational": [
       "Learn the new words before they appear in sentences.",
@@ -428,7 +428,7 @@
       ],
       "cue": {
         "text": "佢好勤力讀書。佢畢唔到業。",
-        "jyutping": "keoi5 hou2 kan4 lik6 duk6 syu1. keoi5 bat6 m4 dou2 jip6.",
+        "jyutping": "keoi5 hou2 kan4 lik6 duk6 syu1. keoi5 bat1 m4 dou2 jip6.",
         "english": "He studies hard. He cannot graduate."
       },
       "answerKind": "exact"

@@ -174,52 +174,52 @@
       "word": "勤力",
       "jyutping": "kan4 lik6",
       "gloss": "hard-working",
-      "note": "word audio missing"
+      "note": "no isolated word audio; existing lexicon reading kan4 lik6"
     },
     {
       "word": "讀書",
       "jyutping": "duk6 syu1",
       "gloss": "to study; to read",
-      "note": "no lexicon/audio entry yet"
+      "note": "no isolated word audio; lexicon entry added in preview for constructed-answer alignment"
     },
     {
       "word": "畢唔到業",
-      "jyutping": "bat6 m4 dou2 jip6",
+      "jyutping": "bat1 m4 dou2 jip6",
       "gloss": "cannot graduate",
-      "note": "FSI 1970 form 唔畢得業; no lexicon/audio entry yet"
+      "note": "no isolated word audio; lexicon entry added in preview for alignment; FSI 1970 form 唔畢得業"
     },
     {
       "word": "結咗婚",
       "jyutping": "git3 zo2 fan1",
       "gloss": "got married",
-      "note": "no lexicon/audio entry yet"
+      "note": "no isolated word audio; lexicon entry added in preview for constructed-answer alignment"
     },
     {
       "word": "好多",
       "jyutping": "hou2 do1",
       "gloss": "many; a lot",
-      "note": "no lexicon/audio entry yet"
+      "note": "no isolated word audio; lexicon entry added in preview for constructed-answer alignment"
     },
     {
       "word": "怕",
       "jyutping": "paa3",
       "gloss": "afraid",
-      "note": "no lexicon/audio entry yet"
+      "note": "no isolated word audio; lexicon entry added in preview for constructed-answer alignment"
     },
     {
       "word": "每晚",
       "jyutping": "mui5 maan5",
       "gloss": "every evening",
-      "note": "no lexicon/audio entry yet"
+      "note": "no isolated word audio; lexicon entry added in preview for constructed-answer alignment"
     },
     {
       "word": "三年",
       "jyutping": "saam1 nin4",
       "gloss": "three years",
-      "note": "no lexicon/audio entry yet"
+      "note": "no isolated word audio; lexicon entry added in preview for constructed-answer alignment"
     }
   ],
-  "extractionNote": "The extractor lists 31 new-to-foundation candidates for this lesson; the selection above is the teacher-facing prototype set (14 with independent word audio, plus a gloss-only pre-teaching bank for 8 items without approved word audio).",
+  "extractionNote": "The extractor lists 31 new-to-foundation candidates for this lesson; the selection above is the teacher-facing prototype set (14 with independent word audio, plus a gloss-only pre-teaching bank for 8 items without approved word audio; all eight now have preview lexicon entries for alignment and vocabulary-bank consistency).",
   "sourceCorrections": [
     {
       "id": "slide-39-model-answer",
@@ -252,6 +252,200 @@
       ],
       "used": true,
       "audioMissing": false
+    },
+    {
+      "id": "w:怕",
+      "traditional": "怕",
+      "simplified": "怕",
+      "jyutping": "paa3",
+      "gloss": "afraid; to fear",
+      "pos": "verb",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio.",
+      "characters": [
+        {
+          "char": "怕",
+          "simplified": "怕",
+          "jyutping": "paa3",
+          "gloss": "afraid"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
+    },
+    {
+      "id": "w:讀書",
+      "traditional": "讀書",
+      "simplified": "读书",
+      "jyutping": "duk6 syu1",
+      "gloss": "to study; to read",
+      "pos": "verb phrase",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio.",
+      "characters": [
+        {
+          "char": "讀",
+          "simplified": "读",
+          "jyutping": "duk6",
+          "gloss": "to read; to study"
+        },
+        {
+          "char": "書",
+          "simplified": "书",
+          "jyutping": "syu1",
+          "gloss": "book"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
+    },
+    {
+      "id": "w:畢唔到業",
+      "traditional": "畢唔到業",
+      "simplified": "毕唔到业",
+      "jyutping": "bat1 m4 dou2 jip6",
+      "gloss": "cannot graduate",
+      "pos": "verb phrase",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio. FSI 1970 form 唔畢得業.",
+      "characters": [
+        {
+          "char": "畢",
+          "simplified": "毕",
+          "jyutping": "bat1",
+          "gloss": "to finish; to graduate"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "not"
+        },
+        {
+          "char": "到",
+          "simplified": "到",
+          "jyutping": "dou2",
+          "gloss": "able to reach/achieve (potential complement)"
+        },
+        {
+          "char": "業",
+          "simplified": "业",
+          "jyutping": "jip6",
+          "gloss": "studies; graduation"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
+    },
+    {
+      "id": "w:結咗婚",
+      "traditional": "結咗婚",
+      "simplified": "结咗婚",
+      "jyutping": "git3 zo2 fan1",
+      "gloss": "got married",
+      "pos": "verb phrase",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio.",
+      "characters": [
+        {
+          "char": "結",
+          "simplified": "结",
+          "jyutping": "git3",
+          "gloss": "to tie; to marry"
+        },
+        {
+          "char": "咗",
+          "simplified": "咗",
+          "jyutping": "zo2",
+          "gloss": "perfective particle"
+        },
+        {
+          "char": "婚",
+          "simplified": "婚",
+          "jyutping": "fan1",
+          "gloss": "marriage"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
+    },
+    {
+      "id": "w:好多",
+      "traditional": "好多",
+      "simplified": "好多",
+      "jyutping": "hou2 do1",
+      "gloss": "many; a lot",
+      "pos": "phrase",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio.",
+      "characters": [
+        {
+          "char": "好",
+          "simplified": "好",
+          "jyutping": "hou2",
+          "gloss": "very"
+        },
+        {
+          "char": "多",
+          "simplified": "多",
+          "jyutping": "do1",
+          "gloss": "many; much"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
+    },
+    {
+      "id": "w:每晚",
+      "traditional": "每晚",
+      "simplified": "每晚",
+      "jyutping": "mui5 maan5",
+      "gloss": "every evening",
+      "pos": "noun",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio.",
+      "characters": [
+        {
+          "char": "每",
+          "simplified": "每",
+          "jyutping": "mui5",
+          "gloss": "every"
+        },
+        {
+          "char": "晚",
+          "simplified": "晚",
+          "jyutping": "maan5",
+          "gloss": "evening"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
+    },
+    {
+      "id": "w:三年",
+      "traditional": "三年",
+      "simplified": "三年",
+      "jyutping": "saam1 nin4",
+      "gloss": "three years",
+      "pos": "noun phrase",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio.",
+      "characters": [
+        {
+          "char": "三",
+          "simplified": "三",
+          "jyutping": "saam1",
+          "gloss": "three"
+        },
+        {
+          "char": "年",
+          "simplified": "年",
+          "jyutping": "nin4",
+          "gloss": "year"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
     }
   ],
   "audioCorrections": [
@@ -274,6 +468,22 @@
       "generatedAt": "2026-12-14T20:10:00Z",
       "approved": false,
       "note": "Generated with the existing Azure Cantonese voice and preview loudness normalisation into the isolated preview only."
+    }
+  ],
+  "textCorrections": [
+    {
+      "from": "keoi5 hou2 kan4 lik6 duk6 syu1. keoi5 bat6 m4 dou2 jip6.",
+      "to": "keoi5 hou2 kan4 lik6 duk6 syu1. keoi5 bat1 m4 dou2 jip6.",
+      "reason": "Correct 畢 in 畢唔到業 to tone 1 (bat1) in the constructed-answer explanation and narration cue."
+    }
+  ],
+  "lexiconUpdates": [
+    {
+      "id": "w:雖然佢好勤力讀書，但係佢畢唔到業。",
+      "set": {
+        "jyutping": "seoi1 jin4 keoi5 hou2 kan4 lik6 duk6 syu1, daan6 hai6 keoi5 bat1 m4 dou2 jip6."
+      },
+      "reason": "Sentence-level entry incorrectly had bat6; its own character data and the corrected constructed answer use bat1."
     }
   ]
 }

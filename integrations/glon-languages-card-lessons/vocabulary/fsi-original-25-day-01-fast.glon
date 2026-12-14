@@ -24,7 +24,7 @@ cards: reduce [
   recall "two years" "兩年" "two years" "word-loeng5-nin4"
   introduce "女朋友" "girlfriend" "w:女朋友" "word-neoi5-pang4-jau5"
   recall "girlfriend" "女朋友" "girlfriend" "word-neoi5-pang4-jau5"
-  explain "Also in this lesson: 勤力 (kan4 lik6) hard-working; 讀書 (duk6 syu1) to study; to read; 畢唔到業 (bat6 m4 dou2 jip6) cannot graduate; 結咗婚 (git3 zo2 fan1) got married; 好多 (hou2 do1) many; a lot; 怕 (paa3) afraid; 每晚 (mui5 maan5) every evening; 三年 (saam1 nin4) three years."
+  explain "Also in this lesson: 勤力 (kan4 lik6) hard-working; 讀書 (duk6 syu1) to study; to read; 畢唔到業 (bat1 m4 dou2 jip6) cannot graduate; 結咗婚 (git3 zo2 fan1) got married; 好多 (hou2 do1) many; a lot; 怕 (paa3) afraid; 每晚 (mui5 maan5) every evening; 三年 (saam1 nin4) three years."
   build [ "雖然" "眼瞓" ] "雖然眼瞓" "although sleepy" ""
   build [ "但係" "瞓唔著" ] "但係瞓唔著" "but cannot get to sleep" ""
   explain "Mother is reading late. Her son comes in. She says: 雖然眼瞓，但係瞓唔著。 (seoi1 jin4 ngaan5 fan3, daan6 hai6 fan3 m4 zoek6.) = Although I am sleepy, I cannot get to sleep."
@@ -56,7 +56,7 @@ cards: reduce [
   narrate [ "en:Fourth pair." "yue:佢識講廣東話。" "yue:佢好怕講。" ]
   recall "Combine these two statements into one sentence with 雖然…但係… (although… but…). He can speak Cantonese. He is afraid to speak. Take your time; replay the narration if you need it." "雖然佢識講廣東話，但係佢好怕講。" "Although he can speak Cantonese, he is afraid to speak." "fsi25c-s-1afaa605c5"
   narrate [ "en:Combine these two statements into one sentence with the pattern although but. He can speak Cantonese. He is afraid to speak. Take your time." "yue:佢識講廣東話。" "yue:佢好怕講。" "en:Now combine them. Take your time." ]
-  explain "Fifth pair: 佢好勤力讀書。佢畢唔到業。 (keoi5 hou2 kan4 lik6 duk6 syu1. keoi5 bat6 m4 dou2 jip6.) FSI's 1970 form is 唔畢得業; today say 畢唔到業."
+  explain "Fifth pair: 佢好勤力讀書。佢畢唔到業。 (keoi5 hou2 kan4 lik6 duk6 syu1. keoi5 bat1 m4 dou2 jip6.) FSI's 1970 form is 唔畢得業; today say 畢唔到業."
   narrate [ "en:Fifth pair." "yue:佢好勤力讀書。" "yue:佢畢唔到業。" "en:FSI's older form is replaced by the modern one." ]
   recall "Combine these two statements into one sentence with 雖然…但係… (although… but…). He studies hard. He cannot graduate. Take your time; replay the narration if you need it." "雖然佢好勤力讀書，但係佢畢唔到業。" "Although he studies hard, he cannot graduate." "fsi25c-s-833d72de75"
   narrate [ "en:Combine these two statements into one sentence with the pattern although but. He studies hard. He cannot graduate. Take your time." "yue:佢好勤力讀書。" "yue:佢畢唔到業。" "en:Now combine them. Take your time." ]

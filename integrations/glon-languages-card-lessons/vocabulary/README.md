@@ -1,10 +1,10 @@
 # Vocabulary pre-teaching prototype — FSI 25 Session 1
 
-## Teacher evaluation (GL-LANGUAGES-VOCABULARY-01A/01B, 2026-12-14)
+## Teacher evaluation (GL-LANGUAGES-VOCABULARY-01A/01B/01C, 2026-12-14)
 
 Evaluation landing page:
 `https://160.30.240.168:9481/evaluation/` (separate authenticated HTTPS preview,
-build `20261214-vocab-01b`).
+build `20261214-vocab-01c`).
 
 Direct lesson links:
 - Normal (61 cards): `https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=normal`
@@ -13,20 +13,28 @@ Direct lesson links:
 The evaluation page lists the eight missing-audio words and provides direct
 lesson buttons. The lesson has a persistent in-lesson Track switch
 (Normal/Fast). See `docs/design/GL-LANGUAGES-VOCABULARY-01A.md` for the
-evaluation package and sectional-loading investigation, and
+evaluation package and sectional-loading investigation,
 `docs/design/GL-LANGUAGES-VOCABULARY-01B.md` for the slide 39 correction,
-audio update and lesson-wide audit. `player-vocab-01b.patch` is the current
-cumulative player patch from the base preview release; `player-vocab-01a.patch`
-is the prior 01A version; `evaluation/` contains the landing page source and
-Caddyfile.
+audio update and lesson-wide audit, and
+`docs/design/GL-LANGUAGES-VOCABULARY-01C.md` for the constructed-answer
+Jyutping/validator work and 畢唔到業 `bat1` correction.
+`player-vocab-01c.patch` is the current cumulative player patch from the base
+preview release; `player-vocab-01a.patch` / `player-vocab-01b.patch` are prior
+versions; `evaluation/` contains the landing page source and Caddyfile.
 
-Content-correction notes:
+Content-correction and validation notes:
 - `selection.json` `sourceCorrections` applies `…都練。` → `…都練習。` on slide
   39 normal / slide 31 fast, with new audio `fsi25c-s-7eb64cceb6`.
-- `selection.json` `lexiconAdditions` adds preview-only `w:練` (`lin6`) so the
-  remaining short-form `練` cards render `lin6`, not `lin6 zaap6`.
-- `tools/audit_vocabulary_lesson.py` audits source text, alignment, lexicon/
-  Jyutping and audio manifest (run it against the preview copy).
+- `selection.json` `lexiconAdditions` adds preview-only `w:練` (`lin6`) and
+  entries for `怕`, `讀書`, `畢唔到業` (`bat1 m4 dou2 jip6`), `結咗婚`,
+  `好多`, `每晚`, `三年`; `textCorrections`/`lexiconUpdates` fix the `bat6`
+  explanation, narration cue and sentence lexicon entry to `bat1`.
+- `tools/validate_jyutping.py` is the reusable automated validator (missing
+  characters/syllables, character-to-syllable alignment, tone numbers, word
+  `characters` readings, English meaning, audio/narration); it supports
+  `--lesson` and `--all-lessons`. `tools/audit_vocabulary_lesson.py` wraps it
+  for the prototype lesson. The builder now fails fast on unlexiconized Han
+  characters or reading/count/tone mismatches.
 
 ## Original prototype record
 

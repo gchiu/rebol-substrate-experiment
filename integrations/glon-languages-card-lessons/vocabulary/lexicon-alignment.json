@@ -21,6 +21,22 @@
       "reason": "Source-content error: model answer used short-form 練 while the alignment/lexicon token was 練習 (lin6 zaap6). Corrected to 練習 per teacher review; new audio matches 練習."
     }
   ],
+  "textCorrections": [
+    {
+      "from": "keoi5 hou2 kan4 lik6 duk6 syu1. keoi5 bat6 m4 dou2 jip6.",
+      "to": "keoi5 hou2 kan4 lik6 duk6 syu1. keoi5 bat1 m4 dou2 jip6.",
+      "reason": "Correct 畢 in 畢唔到業 to tone 1 (bat1) in the constructed-answer explanation and narration cue."
+    }
+  ],
+  "lexiconUpdates": [
+    {
+      "id": "w:雖然佢好勤力讀書，但係佢畢唔到業。",
+      "set": {
+        "jyutping": "seoi1 jin4 keoi5 hou2 kan4 lik6 duk6 syu1, daan6 hai6 keoi5 bat1 m4 dou2 jip6."
+      },
+      "reason": "Sentence-level entry incorrectly had bat6; its own character data and the corrected constructed answer use bat1."
+    }
+  ],
   "lexiconAdditions": [
     {
       "id": "w:練",
@@ -41,6 +57,200 @@
       ],
       "used": true,
       "audioMissing": false
+    },
+    {
+      "id": "w:怕",
+      "traditional": "怕",
+      "simplified": "怕",
+      "jyutping": "paa3",
+      "gloss": "afraid; to fear",
+      "pos": "verb",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio.",
+      "characters": [
+        {
+          "char": "怕",
+          "simplified": "怕",
+          "jyutping": "paa3",
+          "gloss": "afraid"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
+    },
+    {
+      "id": "w:讀書",
+      "traditional": "讀書",
+      "simplified": "读书",
+      "jyutping": "duk6 syu1",
+      "gloss": "to study; to read",
+      "pos": "verb phrase",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio.",
+      "characters": [
+        {
+          "char": "讀",
+          "simplified": "读",
+          "jyutping": "duk6",
+          "gloss": "to read; to study"
+        },
+        {
+          "char": "書",
+          "simplified": "书",
+          "jyutping": "syu1",
+          "gloss": "book"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
+    },
+    {
+      "id": "w:畢唔到業",
+      "traditional": "畢唔到業",
+      "simplified": "毕唔到业",
+      "jyutping": "bat1 m4 dou2 jip6",
+      "gloss": "cannot graduate",
+      "pos": "verb phrase",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio. FSI 1970 form 唔畢得業.",
+      "characters": [
+        {
+          "char": "畢",
+          "simplified": "毕",
+          "jyutping": "bat1",
+          "gloss": "to finish; to graduate"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "not"
+        },
+        {
+          "char": "到",
+          "simplified": "到",
+          "jyutping": "dou2",
+          "gloss": "able to reach/achieve (potential complement)"
+        },
+        {
+          "char": "業",
+          "simplified": "业",
+          "jyutping": "jip6",
+          "gloss": "studies; graduation"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
+    },
+    {
+      "id": "w:結咗婚",
+      "traditional": "結咗婚",
+      "simplified": "结咗婚",
+      "jyutping": "git3 zo2 fan1",
+      "gloss": "got married",
+      "pos": "verb phrase",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio.",
+      "characters": [
+        {
+          "char": "結",
+          "simplified": "结",
+          "jyutping": "git3",
+          "gloss": "to tie; to marry"
+        },
+        {
+          "char": "咗",
+          "simplified": "咗",
+          "jyutping": "zo2",
+          "gloss": "perfective particle"
+        },
+        {
+          "char": "婚",
+          "simplified": "婚",
+          "jyutping": "fan1",
+          "gloss": "marriage"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
+    },
+    {
+      "id": "w:好多",
+      "traditional": "好多",
+      "simplified": "好多",
+      "jyutping": "hou2 do1",
+      "gloss": "many; a lot",
+      "pos": "phrase",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio.",
+      "characters": [
+        {
+          "char": "好",
+          "simplified": "好",
+          "jyutping": "hou2",
+          "gloss": "very"
+        },
+        {
+          "char": "多",
+          "simplified": "多",
+          "jyutping": "do1",
+          "gloss": "many; much"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
+    },
+    {
+      "id": "w:每晚",
+      "traditional": "每晚",
+      "simplified": "每晚",
+      "jyutping": "mui5 maan5",
+      "gloss": "every evening",
+      "pos": "noun",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio.",
+      "characters": [
+        {
+          "char": "每",
+          "simplified": "每",
+          "jyutping": "mui5",
+          "gloss": "every"
+        },
+        {
+          "char": "晚",
+          "simplified": "晚",
+          "jyutping": "maan5",
+          "gloss": "evening"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
+    },
+    {
+      "id": "w:三年",
+      "traditional": "三年",
+      "simplified": "三年",
+      "jyutping": "saam1 nin4",
+      "gloss": "three years",
+      "pos": "noun phrase",
+      "audio": "",
+      "note": "Preview lexicon entry for FSI 25 Session 1 constructed answers and vocabulary bank; no isolated word audio.",
+      "characters": [
+        {
+          "char": "三",
+          "simplified": "三",
+          "jyutping": "saam1",
+          "gloss": "three"
+        },
+        {
+          "char": "年",
+          "simplified": "年",
+          "jyutping": "nin4",
+          "gloss": "year"
+        }
+      ],
+      "used": true,
+      "audioMissing": true
     }
   ],
   "audioCorrections": [
@@ -1156,14 +1366,8 @@
               "segment": 1
             },
             {
-              "surface": "好",
-              "lexId": "w:好:hou2",
-              "role": "word",
-              "segment": 1
-            },
-            {
-              "surface": "多",
-              "lexId": "w:多",
+              "surface": "好多",
+              "lexId": "w:好多",
               "role": "word",
               "segment": 1
             },
@@ -1189,8 +1393,7 @@
                 8,
                 9,
                 10,
-                11,
-                12
+                11
               ]
             }
           ]
@@ -1346,8 +1549,8 @@
             },
             {
               "surface": "怕",
-              "lexId": "",
-              "role": "other",
+              "lexId": "w:怕",
+              "role": "word",
               "segment": 1
             },
             {
@@ -1411,14 +1614,8 @@
               "segment": 1
             },
             {
-              "surface": "讀",
-              "lexId": "",
-              "role": "other",
-              "segment": 1
-            },
-            {
-              "surface": "書",
-              "lexId": "w:cm-95",
+              "surface": "讀書",
+              "lexId": "w:讀書",
               "role": "word",
               "segment": 1
             },
@@ -1441,27 +1638,9 @@
               "segment": 1
             },
             {
-              "surface": "畢",
-              "lexId": "",
-              "role": "other",
-              "segment": 1
-            },
-            {
-              "surface": "唔",
-              "lexId": "w:唔",
+              "surface": "畢唔到業",
+              "lexId": "w:畢唔到業",
               "role": "word",
-              "segment": 1
-            },
-            {
-              "surface": "到",
-              "lexId": "w:到",
-              "role": "word",
-              "segment": 1
-            },
-            {
-              "surface": "業",
-              "lexId": "",
-              "role": "other",
               "segment": 1
             },
             {
@@ -1484,11 +1663,7 @@
                 6,
                 7,
                 8,
-                9,
-                10,
-                11,
-                12,
-                13
+                9
               ]
             }
           ]
@@ -1516,21 +1691,9 @@
               "segment": 1
             },
             {
-              "surface": "結",
-              "lexId": "",
-              "role": "other",
-              "segment": 1
-            },
-            {
-              "surface": "咗",
-              "lexId": "w:咗",
+              "surface": "結咗婚",
+              "lexId": "w:結咗婚",
               "role": "word",
-              "segment": 1
-            },
-            {
-              "surface": "婚",
-              "lexId": "",
-              "role": "other",
               "segment": 1
             },
             {
@@ -1564,14 +1727,8 @@
               "segment": 1
             },
             {
-              "surface": "好",
-              "lexId": "w:好:hou2",
-              "role": "word",
-              "segment": 1
-            },
-            {
-              "surface": "多",
-              "lexId": "w:多",
+              "surface": "好多",
+              "lexId": "w:好多",
               "role": "word",
               "segment": 1
             },
@@ -1603,10 +1760,7 @@
                 8,
                 9,
                 10,
-                11,
-                12,
-                13,
-                14
+                11
               ]
             }
           ]
@@ -1640,15 +1794,9 @@
               "segment": 1
             },
             {
-              "surface": "三",
-              "lexId": "w:三",
+              "surface": "三年",
+              "lexId": "w:三年",
               "role": "word",
-              "segment": 1
-            },
-            {
-              "surface": "年",
-              "lexId": "",
-              "role": "other",
               "segment": 1
             },
             {
@@ -1709,8 +1857,7 @@
                 8,
                 9,
                 10,
-                11,
-                12
+                11
               ]
             }
           ]
@@ -2017,14 +2164,8 @@
               "segment": 1
             },
             {
-              "surface": "每",
-              "lexId": "",
-              "role": "other",
-              "segment": 1
-            },
-            {
-              "surface": "晚",
-              "lexId": "w:晚",
+              "surface": "每晚",
+              "lexId": "w:每晚",
               "role": "word",
               "segment": 1
             },
@@ -2069,8 +2210,7 @@
                 9,
                 10,
                 11,
-                12,
-                13
+                12
               ]
             }
           ]
@@ -3007,14 +3147,8 @@
               "segment": 1
             },
             {
-              "surface": "好",
-              "lexId": "w:好:hou2",
-              "role": "word",
-              "segment": 1
-            },
-            {
-              "surface": "多",
-              "lexId": "w:多",
+              "surface": "好多",
+              "lexId": "w:好多",
               "role": "word",
               "segment": 1
             },
@@ -3040,8 +3174,7 @@
                 8,
                 9,
                 10,
-                11,
-                12
+                11
               ]
             }
           ]
@@ -3197,8 +3330,8 @@
             },
             {
               "surface": "怕",
-              "lexId": "",
-              "role": "other",
+              "lexId": "w:怕",
+              "role": "word",
               "segment": 1
             },
             {
@@ -3262,14 +3395,8 @@
               "segment": 1
             },
             {
-              "surface": "讀",
-              "lexId": "",
-              "role": "other",
-              "segment": 1
-            },
-            {
-              "surface": "書",
-              "lexId": "w:cm-95",
+              "surface": "讀書",
+              "lexId": "w:讀書",
               "role": "word",
               "segment": 1
             },
@@ -3292,27 +3419,9 @@
               "segment": 1
             },
             {
-              "surface": "畢",
-              "lexId": "",
-              "role": "other",
-              "segment": 1
-            },
-            {
-              "surface": "唔",
-              "lexId": "w:唔",
+              "surface": "畢唔到業",
+              "lexId": "w:畢唔到業",
               "role": "word",
-              "segment": 1
-            },
-            {
-              "surface": "到",
-              "lexId": "w:到",
-              "role": "word",
-              "segment": 1
-            },
-            {
-              "surface": "業",
-              "lexId": "",
-              "role": "other",
               "segment": 1
             },
             {
@@ -3335,11 +3444,7 @@
                 6,
                 7,
                 8,
-                9,
-                10,
-                11,
-                12,
-                13
+                9
               ]
             }
           ]
@@ -3367,21 +3472,9 @@
               "segment": 1
             },
             {
-              "surface": "結",
-              "lexId": "",
-              "role": "other",
-              "segment": 1
-            },
-            {
-              "surface": "咗",
-              "lexId": "w:咗",
+              "surface": "結咗婚",
+              "lexId": "w:結咗婚",
               "role": "word",
-              "segment": 1
-            },
-            {
-              "surface": "婚",
-              "lexId": "",
-              "role": "other",
               "segment": 1
             },
             {
@@ -3415,14 +3508,8 @@
               "segment": 1
             },
             {
-              "surface": "好",
-              "lexId": "w:好:hou2",
-              "role": "word",
-              "segment": 1
-            },
-            {
-              "surface": "多",
-              "lexId": "w:多",
+              "surface": "好多",
+              "lexId": "w:好多",
               "role": "word",
               "segment": 1
             },
@@ -3454,10 +3541,7 @@
                 8,
                 9,
                 10,
-                11,
-                12,
-                13,
-                14
+                11
               ]
             }
           ]
@@ -3491,15 +3575,9 @@
               "segment": 1
             },
             {
-              "surface": "三",
-              "lexId": "w:三",
+              "surface": "三年",
+              "lexId": "w:三年",
               "role": "word",
-              "segment": 1
-            },
-            {
-              "surface": "年",
-              "lexId": "",
-              "role": "other",
               "segment": 1
             },
             {
@@ -3560,8 +3638,7 @@
                 8,
                 9,
                 10,
-                11,
-                12
+                11
               ]
             }
           ]
@@ -3868,14 +3945,8 @@
               "segment": 1
             },
             {
-              "surface": "每",
-              "lexId": "",
-              "role": "other",
-              "segment": 1
-            },
-            {
-              "surface": "晚",
-              "lexId": "w:晚",
+              "surface": "每晚",
+              "lexId": "w:每晚",
               "role": "word",
               "segment": 1
             },
@@ -3920,8 +3991,7 @@
                 9,
                 10,
                 11,
-                12,
-                13
+                12
               ]
             }
           ]

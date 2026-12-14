@@ -1,5 +1,9 @@
 # GL-LANGUAGES-VOCABULARY-01B — slide 39 correction and lesson audit
 
+> Continued by `GL-LANGUAGES-VOCABULARY-01C.md` (constructed-answer Jyutping
+> alignment, validator and 畢唔到業 `bat1` correction; build
+> `20261214-vocab-01c`).
+
 Date: 2026-12-14
 Branch: `vocabulary-01`
 Build / course release id: `20261214-vocab-01b`
