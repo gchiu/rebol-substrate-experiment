@@ -96,7 +96,8 @@ Memory use (max RSS) is the same.
 | Test 13, shared variant | each shipped library emits exactly the reference size less 12 cells per `EXIT` and per `CALL` counted in its source. The count includes masm blocks without an arity (`masm [ … ]`) |
 | masm bound tests | parameterised on `TAIL` = 4 + `R0S1_MASM_EXIT_CELLS`; pass on both builds. With inline linkage they reproduce the original numbers exactly (24-cell word, 30-cell remainder). |
 | Behaviour | `traffic`, `linda`, `tuple-space` and `nasch` produce identical output on both builds |
-| Wider regression targets | see `EFFICIENCY-A-RESULTS` in the commit message and §6 |
+| Wider regression targets (shared build) | 24 targets pass: `task-iter`, `task-iter-cli`, `json`, `json-j1`, `json-j2`, `iterators`, `host-values`, `lib1`, `task-runtime`, `mem-diff`, `https-bridge`, `sqlite`, `sec`, `patrol`, `kaka`, `machine-integrity`, `config`, `config-parity`, `config-general`, `desktop`, `site-capacity` (9 profiles), `config-costs` (124/124 after the catalogue commit), `config-manifest` (35/35, clean tree) |
+| Frozen S1 | `check-frozen-s1.sh`: all frozen files unchanged (f90496c2) |
 
 **Tests changed deliberately**, without weakening any assertion:
 1. **`r0_s1_masm_bound_tests.c`:** the literal 21-cell tail became `TAIL`.
@@ -201,6 +202,12 @@ remedy.
 2. **Owner decision on option C:** shared linkage in cold runtime routines,
    with a benchmark gate.
 3. **Owner decision on §6:** the second code area.
-4. **Before merging:** the GPK-2 code-size baselines change on purpose. The
-   `config-parity`/`config-costs` baseline update would be a separate commit,
-   as with earlier runtime changes.
+4. **Code-size catalogue:** the GPK-2 catalogue (`config/runtime.conf`,
+   `config/libraries/*.library` `COST_CODE`) is updated in its own commit,
+   separate from the runtime change. Before it, `config-costs` and
+   `config-check` fail only on the changed code sizes.
+5. **Pre-existing manifest issue, separate from this milestone:** a dirty
+   tree's `source-dirty` manifest field can exceed Glon's 512-byte string
+   literal limit, making the manifest unloadable (`too_large`). It was found
+   with 18 uncommitted files and passes on a clean tree. Record it as a GPK-2
+   follow-up: truncate or count the list.
