@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glon Languages — teacher progress</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;color:#172033}
+table{border-collapse:collapse;width:100%;margin-top:1rem}
+th,td{border-bottom:1px solid #dde3ed;padding:.45rem;text-align:left}
+th{font-size:.9rem;color:#5d6b82}
+.fine{color:#5d6b82;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>Teacher progress</h1>
+<p class="fine">In deployment this page and its API stay behind the existing Caddy
+teacher basic-auth route (<code>/classroom/</code> or <code>/author/</code>).</p>
+<p id="status" class="fine">Loading…</p>
+<table>
+  <thead><tr><th>Student</th><th>Started</th><th>Completed</th><th>Last update</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<h2>Manage students</h2>
+<p id="manage-status" class="fine">Loading…</p>
+<label class="fine">Show
+  <select id="manage-filter">
+    <option value="active">Active students</option>
+    <option value="inactive">Archived / disabled</option>
+    <option value="all">All accounts</option>
+  </select>
+</label>
+<table>
+  <thead><tr><th>Student</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody id="manage-rows"></tbody>
+</table>
+<h2>Create student</h2>
+<form id="create-student" class="fine">
+  <input name="username" placeholder="Username" required>
+  <input name="display_name" placeholder="Display name" required>
+  <input name="password" type="password" placeholder="Password (8+)" required minlength="8">
+  <button type="submit">Create</button>
+  <span id="create-status"></span>
+</form>
+<p><a href="index.html">Classroom</a></p>
+<script>
+(async () => {
+  const el = document.getElementById("rows");
+  try {
+    const r = await fetch("/api/teacher/progress", {credentials: "same-origin"});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+    document.getElementById("status").textContent = d.students.length + " active students";
+    for (const s of d.students) {
+      const tr = document.createElement("tr");
+      for (const v of [s.display_name || s.username, s.started, s.completed,
+                       s.last_updated ? new Date(s.last_updated * 1000).toLocaleString() : "—"]) {
+        const td = document.createElement("td"); td.textContent = v; tr.append(td);
+      }
+      el.append(tr);
+    }
+  } catch (e) {
+    document.getElementById("status").textContent = "Failed: " + e.message;
+  }
+})();
+</script>
+<script>
+(async () => {
+  const form = document.getElementById("create-student");
+  const status = document.getElementById("create-status");
+  if (!form) return;
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    status.textContent = "Creating…";
+    try {
+      const f = new FormData(form);
+      const h = await fetch("/api/teacher/hash", { method: "POST", body: new URLSearchParams({ password: f.get("password") }) });
+      const hd = await h.json(); if (!h.ok) throw new Error(hd.error || ("hash HTTP " + h.status));
+      const q = new URLSearchParams({ username: f.get("username"), display_name: f.get("display_name") });
+      const r = await fetch("/api/teacher/students?" + q, { method: "POST", body: new URLSearchParams({ salt: hd.salt, hash: hd.hash }) });
+      const rd = await r.json(); if (!r.ok) throw new Error(rd.error || ("create HTTP " + r.status));
+      status.textContent = "Created #" + rd.id;
+      form.reset();
+    } catch (err) { status.textContent = "Failed: " + err.message; }
+  };
+})();
+</script>
+<script>
+(async () => {
+  const body = document.getElementById("manage-rows");
+  const status = document.getElementById("manage-status");
+  async function hashPassword(password) {
+    const r = await fetch("/api/teacher/hash", { method: "POST", body: new URLSearchParams({ password }) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.error || ("hash HTTP " + r.status)); return d;
+  }
+  async function manage(username, action, extra = {}, query = {}) {
+    const q = new URLSearchParams(Object.assign({ username, action }, query));
+    const r = await fetch("/api/teacher/manage?" + q, { method: "POST", body: new URLSearchParams(extra) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.error || ("manage HTTP " + r.status)); return d;
+  }
+  const filterEl = document.getElementById("manage-filter");
+  let allStudents = [];
+  let filter = "active";
+  function render() {
+    body.innerHTML = "";
+    const list = allStudents.filter((s) => filter === "all" || (filter === "active" ? s.status === "active" : s.status !== "active"));
+    for (const s of list) {
+        const tr = document.createElement("tr");
+        const name = document.createElement("td"); name.textContent = s.display_name || s.username;
+        const st = document.createElement("td"); st.textContent = s.status;
+        const act = document.createElement("td");
+        const toggle = document.createElement("button");
+        toggle.textContent = s.status === "active" ? "Disable" : "Enable";
+        toggle.onclick = async () => {
+          try { await manage(s.username, s.status === "active" ? "disable" : "enable"); await load(); }
+          catch (e) { status.textContent = "Failed: " + e.message; }
+        };
+        const edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.onclick = async () => {
+          const newName = prompt("New username for " + s.username, s.username);
+          if (!newName) return;
+          const newDisplay = prompt("New display name", s.display_name || s.username);
+          if (!newDisplay) return;
+          try { await manage(s.username, "edit", {}, { new_username: newName, display_name: newDisplay }); await load(); }
+          catch (e) { status.textContent = "Failed: " + e.message; }
+        };
+        const reset = document.createElement("button");
+        reset.textContent = "Reset password";
+        reset.onclick = async () => {
+          const pw = prompt("New password for " + s.username + " (8–128 bytes)");
+          if (!pw) return;
+          try { const h = await hashPassword(pw); await manage(s.username, "reset", { salt: h.salt, hash: h.hash }); status.textContent = "Password reset for " + s.username; }
+          catch (e) { status.textContent = "Failed: " + e.message; }
+        };
+        act.append(edit, document.createTextNode(" "), toggle, document.createTextNode(" "), reset);
+        tr.append(name, st, act); body.append(tr);
+    }
+    status.textContent = "Showing " + list.length + " of " + allStudents.length + " accounts";
+  }
+  async function load() {
+    status.textContent = "Loading…";
+    try {
+      const r = await fetch("/api/teacher/students", { credentials: "same-origin" });
+      const d = await r.json(); if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+      allStudents = d.students;
+      render();
+    } catch (e) { status.textContent = "Failed: " + e.message; }
+  }
+  filterEl.onchange = () => { filter = filterEl.value; render(); };
+  load();
+})();
+</script>
+</body>
+</html>
