@@ -1,5 +1,9 @@
 # GL-LANGUAGES-PRONUNCIATION-REVIEW-01 — teacher pronunciation-review facility
 
+> Extended by `GL-LANGUAGES-TEACHER-AUDIO-01.md` with the teacher-only browser
+> recording facility for missing vocabulary audio
+> (`/pronunciation-review/record.html`, build `20261214-teacher-audio-01`).
+
 Date: 2026-12-14
 Branch: `vocabulary-01`
 Preview build: `20261214-vocab-01d`

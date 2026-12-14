@@ -275,6 +275,8 @@
       "note": "Generated with the existing Azure Cantonese voice and preview loudness normalisation into the isolated preview only."
     }
   ],
+  "pronunciationDecisionsApplied": [],
+  "teacherRecordingsApplied": [],
   "lessons": {
     "fsi-original-25-day-01": {
       "title": "Although… still…",

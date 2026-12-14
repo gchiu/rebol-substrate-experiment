@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GL-LANGUAGES-TEACHER-AUDIO-01 — Teacher audio recording</title>
+<style>
+  :root{--bg:#f4f6f9;--surface:#fff;--surface-2:#edf1f6;--text:#172131;--muted:#5c6878;--accent:#2563c9;--border:#dde4ee;--shadow:0 8px 22px rgba(20,34,60,.08);--green:#17834c;--green-bg:#e5f5ec;--amber:#946200;--amber-bg:#fff2cf;--purple:#6436aa;--purple-bg:#efe8fc;--red:#b42318;--red-bg:#fdecea}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;padding-bottom:2rem}
+  header.top{background:#121a25;color:#fff;padding:.85rem 1rem;position:sticky;top:0;z-index:20}
+  .wrap{max-width:1120px;margin:0 auto}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+  .brand{font-weight:800;font-size:1rem}
+  .pill{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:.18rem .55rem;background:var(--purple-bg);color:var(--purple)}
+  main{padding:1rem .9rem 2rem}
+  h1{font-size:1.45rem;margin:.2rem 0 .35rem}
+  h2{font-size:1.02rem;margin:.1rem 0 .55rem}
+  .fine{font-size:.78rem;color:var(--muted)}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:.9rem;margin:.75rem 0}
+  .stats{display:flex;gap:.45rem;flex-wrap:wrap;margin:.7rem 0}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.42rem .62rem;min-width:5rem}
+  .stat b{display:block;font-size:1.05rem}
+  .stat span{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .btn{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:9px;padding:.55rem .8rem;font-size:.84rem;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .btn:disabled{opacity:.42;cursor:not-allowed}
+  .btn.primary{background:#182235;border-color:#182235;color:#fff}
+  .btn.record{background:var(--red-bg);border-color:#f3b5ae;color:var(--red)}
+  .btn.stop{background:var(--amber-bg);border-color:#edd9a2;color:var(--amber)}
+  .btn.accept{background:var(--green-bg);border-color:#b7dfc8;color:var(--green)}
+  .btn.small{padding:.35rem .6rem;font-size:.76rem}
+  .bar{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+  .bar input[type=text],.jyut-input{border:1px solid var(--border);border-radius:8px;padding:.48rem .55rem;font-size:.9rem;background:#fff;color:var(--text);min-width:0}
+  .rec-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:.75rem;align-items:start}
+  .queue-pos{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .han{font-size:2.35rem;font-weight:600;line-height:1.25;margin:.35rem 0 .2rem;word-break:break-word}
+  .field{margin:.65rem 0}
+  .field label{display:block;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:.25rem}
+  .jyut-input{width:100%;font-size:1.08rem;font-style:italic}
+  .jyut-input.changed{border-color:#d7c4f5;background:#fbf7ff}
+  .gloss{font-size:1.02rem;margin:.35rem 0}
+  .lexid{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}
+  .controls{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 .55rem}
+  .controls .btn{min-height:2.65rem;flex:1 1 auto;min-width:6.4rem}
+  .rec-status{font-size:.85rem;font-weight:600;margin:.35rem 0;min-height:1.3em}
+  .rec-status.err{color:var(--red)}
+  .rec-status.ok{color:var(--green)}
+  .meter{height:.48rem;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:.35rem 0}
+  .meter span{display:block;height:100%;width:0;background:var(--green);transition:width .06s linear}
+  .preview-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.35rem}
+  audio{max-width:100%;height:2.15rem}
+  .draft-card{border:1px solid var(--border);border-radius:10px;padding:.6rem .65rem;margin:.5rem 0;background:#fafbfd}
+  .draft-card .han{font-size:1.45rem;margin:.1rem 0}
+  .draft-card .actions{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem}
+  .badge{display:inline-block;font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;border-radius:999px;padding:.12rem .45rem;margin-right:.25rem}
+  .badge.draft{background:var(--amber-bg);color:var(--amber)}
+  .badge.approved{background:var(--green-bg);color:var(--green)}
+  .badge.corrected{background:var(--purple-bg);color:var(--purple)}
+  .empty{font-size:.84rem;color:var(--muted);padding:.35rem 0}
+  .notice{background:var(--amber-bg);border:1px solid #edd9a2;border-radius:10px;padding:.65rem .75rem;font-size:.82rem;margin:.6rem 0}
+  .notice.ok{background:var(--green-bg);border-color:#b7dfc8}
+  .notice.err{background:var(--red-bg);border-color:#f3b5ae;color:var(--red)}
+  .toast{position:fixed;right:.75rem;bottom:.75rem;left:.75rem;max-width:28rem;margin-left:auto;background:#172131;color:#fff;padding:.65rem .8rem;border-radius:10px;box-shadow:var(--shadow);font-size:.84rem;z-index:50;display:none}
+  .toast.err{background:var(--red)}
+  .format-note{font-size:.72rem;color:var(--muted);margin-top:.35rem}
+  @media(max-width:780px){.rec-layout{grid-template-columns:1fr}.han{font-size:2rem}.controls .btn{flex:1 1 42%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div><div class="brand">Glon Languages · Teacher audio recording</div>
+      <div class="fine" style="color:#b8c4d4">Isolated preview · <span class="pill">GL-LANGUAGES-TEACHER-AUDIO-01</span></div>
+    </div>
+    <div class="bar" style="margin:0">
+      <a class="btn small" href="/pronunciation-review/" style="text-decoration:none">← Pronunciation review</a>
+      <a class="btn small" href="/evaluation/" style="text-decoration:none">Evaluation</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Record missing vocabulary audio</h1>
+  <p class="fine">Teacher-only recording facility. Recordings stay in draft state until you approve them for publication. Each recording is normalised to 24 kHz mono 16-bit PCM WAV and associated with its stable lexical identifier.</p>
+  <div id="security-note" class="notice" hidden></div>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <label class="fine">Teacher <input type="text" id="reviewer" value="Teacher" aria-label="Teacher name"></label>
+    <button class="btn small" id="refresh">↻ Refresh queue</button>
+    <span class="fine" id="scope-label"></span>
+  </div>
+  <div class="rec-layout">
+    <section class="card" id="queue-card">
+      <div id="queue-current">
+        <div class="queue-pos" id="queue-pos"></div>
+        <div class="han" id="current-han"></div>
+        <div class="field">
+          <label for="jyutping-input">Pronunciation (Jyutping) — editable before recording</label>
+          <input class="jyut-input" id="jyutping-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Pronunciation Jyutping">
+          <div class="fine" id="jyutping-help"></div>
+        </div>
+        <div class="gloss" id="current-gloss"></div>
+        <div class="lexid" id="current-lexid"></div>
+        <div class="controls">
+          <button class="btn record" id="btn-record">● Record</button>
+          <button class="btn stop" id="btn-stop" disabled>■ Stop</button>
+          <button class="btn" id="btn-listen" disabled>▶ Listen</button>
+          <button class="btn" id="btn-rerecord" disabled>↻ Re-record</button>
+          <button class="btn primary" id="btn-save" disabled>Save &amp; Next</button>
+        </div>
+        <div class="meter"><span id="meter-bar"></span></div>
+        <div class="rec-status" id="rec-status"></div>
+        <div class="preview-row">
+          <audio id="playback" controls preload="none" hidden></audio>
+          <span class="fine" id="record-meta"></span>
+        </div>
+        <div class="format-note">Output on save: normalised WAV · PCM 16-bit · 24000 Hz · mono. Draft is stored separately from the published student manifest until approval.</div>
+      </div>
+      <div id="queue-empty" class="empty" hidden></div>
+    </section>
+    <section class="card">
+      <h2>Drafts awaiting approval</h2>
+      <div id="drafts"></div>
+      <h2 style="margin-top:1.1rem">Approved recordings</h2>
+      <div id="approved"></div>
+    </section>
+  </div>
+</main>
+<div id="toast" class="toast"></div>
+<script>
+"use strict";
+let STATE = null;
+let currentEntry = null;
+let recordingActive = false;
+let recordingMode = null;
+let raw = null;
+let mediaRecorder = null;
+let mediaChunks = [];
+let mediaStream = null;
+let recordedBlob = null;
+let recordedUrl = null;
+let recordTimer = null;
+let recordStartedAt = 0;
+let saving = false;
+let playback = null;
+const reviewerEl = document.getElementById("reviewer");
+const REVIEWER_KEY = "glon-recording-reviewer";
+try { const saved = localStorage.getItem(REVIEWER_KEY); if (saved) reviewerEl.value = saved; } catch (_) {}
+const audioEl = document.getElementById("playback");
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function toast(msg, isErr) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.className = "toast" + (isErr ? " err" : "");
+  t.style.display = "block";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.style.display = "none"; }, 4200);
+}
+function setStatus(msg, cls) {
+  const el = document.getElementById("rec-status");
+  el.textContent = msg || ""; el.className = "rec-status" + (cls ? " " + cls : "");
+}
+function setMeter(level) {
+  const pct = Math.max(0, Math.min(100, Math.round(level * 320)));
+  document.getElementById("meter-bar").style.width = pct + "%";
+}
+function reviewerName() {
+  const name = reviewerEl.value.trim() || "Teacher";
+  try { localStorage.setItem(REVIEWER_KEY, name); } catch (_) {}
+  return name;
+}
+function bytesToBase64(u8) {
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < u8.length; i += chunk) {
+    binary += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+function resampleLinear(input, inRate, outRate) {
+  if (inRate === outRate) return input;
+  const ratio = inRate / outRate;
+  const len = Math.max(1, Math.round(input.length * outRate / inRate));
+  const out = new Float32Array(len);
+  for (let i = 0; i < len; i++) {
+    const pos = i * ratio;
+    const left = Math.floor(pos);
+    const right = Math.min(left + 1, input.length - 1);
+    const frac = pos - left;
+    out[i] = input[left] * (1 - frac) + input[right] * frac;
+  }
+  return out;
+}
+function encodeWav24kMono(float32) {
+  const sampleRate = 24000;
+  const bytesPerSample = 2;
+  const dataLen = float32.length * bytesPerSample;
+  const buf = new ArrayBuffer(44 + dataLen);
+  const view = new DataView(buf);
+  const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+  writeStr(0, "RIFF"); view.setUint32(4, 36 + dataLen, true); writeStr(8, "WAVE");
+  writeStr(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true); view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * bytesPerSample, true); view.setUint16(32, bytesPerSample, true);
+  view.setUint16(34, 16, true); writeStr(36, "data"); view.setUint32(40, dataLen, true);
+  for (let i = 0; i < float32.length; i++) {
+    let s = Math.max(-1, Math.min(1, float32[i]));
+    s = s < 0 ? s * 32768 : s * 32767;
+    view.setInt16(44 + i * 2, Math.round(s), true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+async function blobToWav24k(blob) {
+  const ab = await blob.arrayBuffer();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AC();
+  try {
+    if (ctx.decodeAudioData.length >= 2) {
+      return await new Promise((resolve, reject) => {
+        const maybe = ctx.decodeAudioData(ab, resolve, reject);
+        if (maybe && maybe.then) maybe.then(resolve, reject);
+      });
+    }
+    return await ctx.decodeAudioData(ab);
+  } finally {
+    try { await ctx.close(); } catch (_) {}
+  }
+}
+async function finishBlob(blob, durationSec) {
+  if (recordedUrl) { try { URL.revokeObjectURL(recordedUrl); } catch (_) {} }
+  recordedBlob = blob; recordedUrl = URL.createObjectURL(blob);
+  audioEl.src = recordedUrl; audioEl.hidden = false;
+  document.getElementById("record-meta").textContent =
+    "Recorded " + (durationSec ? durationSec.toFixed(2) + " s · " : "") +
+    (blob.size / 1024).toFixed(0) + " KB · WAV ready";
+  updateButtons();
+  setStatus("Recording ready — Listen, Re-record or Save & Next.", "ok");
+}
+function clearRecording(keepStatus) {
+  stopStream();
+  if (recordTimer) { clearTimeout(recordTimer); recordTimer = null; }
+  if (recordedUrl) { try { URL.revokeObjectURL(recordedUrl); } catch (_) {} }
+  recordedBlob = null; recordedUrl = null;
+  audioEl.pause(); audioEl.removeAttribute("src"); audioEl.load();
+  audioEl.hidden = true;
+  document.getElementById("record-meta").textContent = "";
+  setMeter(0);
+  updateButtons();
+  if (!keepStatus) setStatus("");
+}
+function stopStream() {
+  if (mediaStream) {
+    mediaStream.getTracks().forEach((t) => { try { t.stop(); } catch (_) {} });
+    mediaStream = null;
+  }
+  if (raw) {
+    try { raw.proc.onaudioprocess = null; raw.proc.disconnect(); } catch (_) {}
+    try { raw.source.disconnect(); } catch (_) {}
+    try { raw.mute.disconnect(); } catch (_) {}
+    try { raw.ctx.close(); } catch (_) {}
+    raw = null;
+  }
+  if (mediaRecorder) { try { if (mediaRecorder.state !== "inactive") mediaRecorder.stop(); } catch (_) {} mediaRecorder = null; }
+}
+function updateButtons() {
+  const hasEntry = !!currentEntry;
+  const recording = recordingActive;
+  document.getElementById("btn-record").disabled = !hasEntry || recording || !!recordedBlob;
+  document.getElementById("btn-stop").disabled = !recording;
+  document.getElementById("btn-listen").disabled = !recordedBlob;
+  document.getElementById("btn-rerecord").disabled = !hasEntry || recording || !recordedBlob;
+  document.getElementById("btn-save").disabled = !hasEntry || recording || !recordedBlob || saving;
+}
+function fillCurrent(entry) {
+  currentEntry = entry || null;
+  const cur = document.getElementById("queue-current");
+  const empty = document.getElementById("queue-empty");
+  if (!entry) {
+    cur.hidden = true; empty.hidden = false;
+    empty.textContent = STATE && STATE.drafts.length
+      ? "All vocabulary entries in this scope have drafts. Listen and approve drafts to publish them."
+      : "No missing vocabulary audio remains in this scope.";
+    updateButtons();
+    return;
+  }
+  cur.hidden = false; empty.hidden = true;
+  document.getElementById("queue-pos").textContent =
+    "Missing audio " + (STATE.missing.findIndex(x => x.lexId === entry.lexId) + 1) + " of " + STATE.missing.length;
+  document.getElementById("current-han").textContent = entry.traditional || "";
+  const jy = document.getElementById("jyutping-input");
+  jy.value = entry.jyutping || "";
+  jy.classList.remove("changed");
+  jy.dataset.original = entry.jyutping || "";
+  document.getElementById("jyutping-help").textContent =
+    "One syllable per Chinese character, valid tone 1–6 (e.g. " + (entry.jyutping || "paa3") + "). Edit if the pronunciation needs correction before recording.";
+  document.getElementById("current-gloss").textContent = entry.gloss || "";
+  document.getElementById("current-lexid").textContent = "Stable lexical identifier: " + entry.lexId + (entry.pos ? " · " + entry.pos : "");
+  updateButtons();
+  setStatus("Ready to record.", "");
+}
+function render() {
+  if (!STATE) return;
+  const s = STATE.stats;
+  const stats = [
+    ["Missing in scope", s.missing], ["Drafts pending approval", s.drafts],
+    ["Approved", s.approved], ["Scope vocabulary", s.scopeTotal],
+    ["All lexicon missing", s.allMissingOutsideDraft],
+  ];
+  document.getElementById("stats").innerHTML = stats.map(([k, v]) =>
+    '<div class="stat"><b>' + esc(v) + '</b><span>' + esc(k) + '</span></div>').join("");
+  document.getElementById("scope-label").textContent = STATE.scope.title + " · " + STATE.scope.id;
+  // Drafts
+  const draftsEl = document.getElementById("drafts");
+  draftsEl.innerHTML = STATE.drafts.length ? STATE.drafts.map((d) =>
+    '<div class="draft-card">' +
+      '<div><span class="badge draft">draft</span>' + (d.jyutpingCorrected ? '<span class="badge corrected">pronunciation corrected</span>' : '') +
+        '<span class="lexid">' + esc(d.lexId) + '</span></div>' +
+      '<div class="han">' + esc(d.traditional) + '</div>' +
+      '<div class="jyut" style="font-style:italic">' + esc(d.jyutping) +
+        (d.jyutpingCorrected ? ' <span class="fine">(original ' + esc(d.originalJyutping) + ')</span>' : '') + '</div>' +
+      '<div>' + esc(d.gloss || '') + '</div>' +
+      '<div class="fine">' + esc(d.durationSec) + ' s · ' + esc(d.bytes) + ' bytes · recorded by ' + esc(d.recordedBy) + ' · ' + esc(d.recordedAt) + ' · rev ' + esc(d.revision) + '</div>' +
+      '<div class="actions">' +
+        '<button class="btn small" data-draft-listen="' + esc(d.lexId) + '">▶ Listen draft</button>' +
+        '<button class="btn small accept" data-approve="' + esc(d.lexId) + '">Approve &amp; publish</button>' +
+        '<button class="btn small" data-rerecord-draft="' + esc(d.lexId) + '">↻ Re-record</button>' +
+        '<button class="btn small" data-discard="' + esc(d.lexId) + '">Discard draft</button>' +
+      '</div>' +
+    '</div>').join("") : '<div class="empty">No drafts awaiting approval.</div>';
+  // Approved
+  const apprEl = document.getElementById("approved");
+  apprEl.innerHTML = STATE.approved.length ? STATE.approved.map((d) =>
+    '<div class="draft-card">' +
+      '<div><span class="badge approved">approved</span><span class="lexid">' + esc(d.lexId) + '</span></div>' +
+      '<div class="han">' + esc(d.traditional) + '</div>' +
+      '<div style="font-style:italic">' + esc(d.jyutping) + ' · ' + esc(d.gloss || '') + '</div>' +
+      '<div class="fine">approved by ' + esc(d.approvedBy) + ' · ' + esc(d.approvedAt) + ' · resource ' + esc(d.resourceId) + '</div>' +
+      '<div class="actions"><button class="btn small" data-published-listen="' + esc(d.publishedUrl) + '">▶ Listen published</button></div>' +
+    '</div>').join("") : '<div class="empty">No approved recordings in this scope yet.</div>';
+  const keep = currentEntry && STATE.missing.find(x => x.lexId === currentEntry.lexId);
+  if (keep) {
+    // Keep unsaved edits/recording intact when side panels refresh.
+    currentEntry = keep;
+    document.getElementById("queue-pos").textContent =
+      "Missing audio " + (STATE.missing.findIndex(x => x.lexId === keep.lexId) + 1) + " of " + STATE.missing.length;
+    updateButtons();
+  } else if (STATE.missing.length) {
+    fillCurrent(STATE.missing[0]);
+  } else {
+    fillCurrent(null);
+  }
+}
+async function fetchState() {
+  const r = await fetch("/pronunciation-review/api/recording/state?ts=" + Date.now(), { cache: "no-store", credentials: "same-origin" });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || ("HTTP " + r.status));
+  STATE = data;
+  render();
+}
+async function startRecording() {
+  if (recordingActive || !currentEntry) return;
+  clearRecording(true);
+  setStatus("Requesting microphone permission…", "");
+  if (!window.isSecureContext) {
+    setStatus("Microphone requires a trusted HTTPS context.", "err");
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    setStatus("This browser does not expose microphone recording (getUserMedia unavailable).", "err");
+    return;
+  }
+  try {
+    mediaStream = await navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+    });
+  } catch (e) {
+    setStatus("Microphone unavailable: " + e.message + ". Check HTTPS certificate trust and browser permission.", "err");
+    return;
+  }
+  // Prefer direct Web Audio PCM capture so the output is always PCM WAV on
+  // desktop, Android and iPhone; fall back to MediaRecorder + decodeAudioData.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (AC && AC.prototype.createMediaStreamSource && AC.prototype.createScriptProcessor) {
+    try {
+      await startRawCapture(mediaStream);
+      return;
+    } catch (e) {
+      console.warn("raw capture failed, trying MediaRecorder", e);
+      stopStream();
+      try { mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e2) {
+        setStatus("Microphone unavailable: " + e2.message, "err"); return;
+      }
+    }
+  }
+  await startMediaRecorderCapture(mediaStream);
+}
+async function startRawCapture(stream) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AC();
+  if (ctx.state === "suspended") { try { await ctx.resume(); } catch (_) {} }
+  if (ctx.state !== "running") {
+    try { await ctx.close(); } catch (_) {}
+    throw new Error("AudioContext is not running (suspended by browser)");
+  }
+  const source = ctx.createMediaStreamSource(stream);
+  const proc = ctx.createScriptProcessor(4096, 1, 1);
+  const mute = ctx.createGain(); mute.gain.value = 0;
+  source.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+  raw = { ctx, source, proc, mute, sampleRate: ctx.sampleRate, chunks: [], total: 0 };
+  recordingActive = true; recordingMode = "raw";
+  proc.onaudioprocess = (ev) => {
+    if (!recordingActive || !raw) return;
+    const input = ev.inputBuffer.getChannelData(0);
+    const copy = new Float32Array(input.length);
+    copy.set(input);
+    raw.chunks.push(copy); raw.total += copy.length;
+    let sum = 0; for (let i = 0; i < copy.length; i++) sum += copy[i] * copy[i];
+    setMeter(Math.sqrt(sum / copy.length));
+  };
+  beginRecordTimer();
+  setStatus("Recording… speak the word now, then press Stop.", "");
+  updateButtons();
+}
+async function startMediaRecorderCapture(stream) {
+  if (!window.MediaRecorder) {
+    stopStream();
+    setStatus("This browser does not support in-browser audio recording.", "err");
+    return;
+  }
+  const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/mp4;codecs=mp4a.40.2", "audio/ogg;codecs=opus"];
+  let mime = "";
+  for (const c of candidates) { try { if (MediaRecorder.isTypeSupported(c)) { mime = c; break; } } catch (_) {} }
+  try {
+    mediaRecorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+  } catch (e) {
+    stopStream(); setStatus("Could not start recorder: " + e.message, "err"); return;
+  }
+  mediaChunks = [];
+  mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size) mediaChunks.push(e.data); };
+  mediaRecorder.onerror = (e) => { setStatus("Recorder error: " + (e.error && e.error.message ? e.error.message : "unknown"), "err"); recordingActive = false; updateButtons(); };
+  mediaRecorder.onstop = async () => {
+    const blob = new Blob(mediaChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+    const dur = (performance.now() - recordStartedAt) / 1000;
+    stopStream(); recordingActive = false; recordingMode = null;
+    setStatus("Converting recording to WAV…", "");
+    try {
+      const buffer = await blobToWav24k(blob);
+      const mono = buffer.getChannelData(0);
+      const res = resampleLinear(mono, buffer.sampleRate, 24000);
+      const wav = encodeWav24kMono(res);
+      await finishBlob(wav, dur);
+    } catch (e) {
+      setStatus("Could not convert this browser recording to WAV: " + e.message + ". Please Re-record; raw Web Audio capture is used when available.", "err");
+    }
+  };
+  recordingActive = true; recordingMode = "mediarecorder";
+  mediaRecorder.start();
+  beginRecordTimer();
+  setStatus("Recording… speak the word now, then press Stop.", "");
+  updateButtons();
+}
+function beginRecordTimer() {
+  recordStartedAt = performance.now();
+  if (recordTimer) clearTimeout(recordTimer);
+  recordTimer = setTimeout(() => { if (recordingActive) stopRecording(); }, 15000);
+}
+async function stopRecording() {
+  if (!recordingActive) return;
+  recordingActive = false;
+  if (recordTimer) { clearTimeout(recordTimer); recordTimer = null; }
+  const dur = (performance.now() - recordStartedAt) / 1000;
+  if (recordingMode === "raw" && raw) {
+    const st = raw; raw = null;
+    try { st.proc.onaudioprocess = null; st.proc.disconnect(); } catch (_) {}
+    try { st.source.disconnect(); } catch (_) {}
+    try { st.mute.disconnect(); } catch (_) {}
+    try { await st.ctx.close(); } catch (_) {}
+    stopStream();
+    setMeter(0);
+    let combined = new Float32Array(st.total);
+    let off = 0;
+    for (const c of st.chunks) { combined.set(c, off); off += c.length; }
+    if (!combined.length) { setStatus("No audio captured — please Re-record.", "err"); updateButtons(); return; }
+    const res = resampleLinear(combined, st.sampleRate, 24000);
+    const wav = encodeWav24kMono(res);
+    await finishBlob(wav, dur);
+  } else if (recordingMode === "mediarecorder" && mediaRecorder) {
+    try { mediaRecorder.stop(); } catch (_) {}
+  } else {
+    stopStream(); updateButtons();
+  }
+}
+async function saveAndNext() {
+  if (!currentEntry || !recordedBlob || saving) return;
+  const jyut = document.getElementById("jyutping-input").value.trim().replace(/\s+/g, " ");
+  const reviewer = reviewerName();
+  if (!jyut) { setStatus("Pronunciation (Jyutping) is required.", "err"); return; }
+  saving = true; updateButtons(); setStatus("Saving draft recording…", "");
+  try {
+    const ab = await recordedBlob.arrayBuffer();
+    const b64 = bytesToBase64(new Uint8Array(ab));
+    const payload = {
+      lexId: currentEntry.lexId, jyutping: jyut, reviewer,
+      audioBase64: b64, scopeId: STATE.scope.id, userAgent: navigator.userAgent
+    };
+    const r = await fetch("/pronunciation-review/api/recording/save", {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+    });
+    const data = await r.json();
+    if (!r.ok || !data.ok) throw new Error(data.error || ("HTTP " + r.status));
+    const savedLexId = currentEntry.lexId;
+    STATE = data.state;
+    saving = false;
+    clearRecording(true);
+    // Advance to next missing entry automatically.
+    const next = STATE.missing.length ? STATE.missing[0] : null;
+    fillCurrent(next);
+    render();
+    toast(next ? "Saved draft for " + savedLexId + ". Next: " + next.traditional
+                : "Saved draft for " + savedLexId + ". All missing entries now have drafts; approve below.");
+  } catch (e) {
+    saving = false; updateButtons();
+    setStatus("Save failed: " + e.message, "err");
+    toast("Save failed: " + e.message, true);
+  }
+}
+async function approveDraft(lexId) {
+  const reviewer = reviewerName();
+  const r = await fetch("/pronunciation-review/api/recording/approve", {
+    method: "POST", credentials: "same-origin",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lexId, reviewer })
+  });
+  const data = await r.json();
+  if (!r.ok || !data.ok) { toast(data.error || ("HTTP " + r.status), true); return; }
+  STATE = data.state; render();
+  toast("Approved and published " + lexId + " (" + data.publishedUrl + ")");
+}
+async function discardDraft(lexId, selectAfter) {
+  const r = await fetch("/pronunciation-review/api/recording/discard", {
+    method: "POST", credentials: "same-origin",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lexId, reviewer: reviewerName() })
+  });
+  const data = await r.json();
+  if (!r.ok || !data.ok) { toast(data.error || ("HTTP " + r.status), true); return; }
+  STATE = data.state;
+  if (selectAfter) {
+    const entry = STATE.missing.find(x => x.lexId === lexId);
+    clearRecording(true);
+    if (entry) fillCurrent(entry);
+  }
+  render();
+  toast(selectAfter ? "Draft discarded — ready to re-record " + lexId : "Draft discarded " + lexId);
+}
+async function playDraft(lexId) {
+  try {
+    const r = await fetch("/pronunciation-review/api/recording/draft?lexId=" + encodeURIComponent(lexId) + "&ts=" + Date.now(), { credentials: "same-origin", cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const blob = await r.blob();
+    if (playback) { try { playback.pause(); } catch (_) {} URL.revokeObjectURL(playback._url || ""); }
+    playback = new Audio(URL.createObjectURL(blob));
+    playback._url = playback.src;
+    await playback.play().catch(() => {});
+    toast("Playing draft " + lexId);
+  } catch (e) { toast("Could not play draft: " + e.message, true); }
+}
+async function playPublished(url) {
+  if (playback) { try { playback.pause(); } catch (_) {} }
+  playback = new Audio(url);
+  try { await playback.play(); } catch (_) {}
+}
+function updateSecurityNote() {
+  const note = document.getElementById("security-note");
+  const msgs = [];
+  if (!window.isSecureContext) msgs.push("This page is not a secure context; microphone access requires HTTPS.");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) msgs.push("getUserMedia is not available in this browser.");
+  if (msgs.length) {
+    note.hidden = false; note.className = "notice err";
+    note.textContent = msgs.join(" ");
+  } else {
+    note.hidden = false; note.className = "notice ok";
+    note.textContent = "Secure HTTPS context detected. Microphone capture is available for this browser (" +
+      (("MediaRecorder" in window) ? "MediaRecorder fallback available" : "Web Audio PCM capture") +
+      "). Recordings are teacher-only and remain drafts until approved.";
+  }
+}
+document.getElementById("btn-record").onclick = startRecording;
+document.getElementById("btn-stop").onclick = stopRecording;
+document.getElementById("btn-listen").onclick = () => { if (recordedUrl) { audioEl.currentTime = 0; audioEl.play().catch(() => {}); } };
+document.getElementById("btn-rerecord").onclick = async () => { clearRecording(true); await startRecording(); };
+document.getElementById("btn-save").onclick = saveAndNext;
+document.getElementById("jyutping-input").addEventListener("input", (e) => {
+  e.target.classList.toggle("changed", e.target.value.trim() !== (e.target.dataset.original || ""));
+});
+document.getElementById("refresh").onclick = () => fetchState().then(() => toast("Queue refreshed")).catch(e => toast(e.message, true));
+document.getElementById("drafts").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const lid = b.getAttribute("data-approve") || b.getAttribute("data-rerecord-draft") || b.getAttribute("data-discard");
+  if (b.hasAttribute("data-approve")) { approveDraft(lid); return; }
+  if (b.hasAttribute("data-rerecord-draft")) { discardDraft(lid, true); return; }
+  if (b.hasAttribute("data-discard")) { discardDraft(lid, false); return; }
+  if (b.hasAttribute("data-draft-listen")) { playDraft(b.getAttribute("data-draft-listen")); return; }
+});
+document.getElementById("approved").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-published-listen]"); if (!b) return;
+  playPublished(b.getAttribute("data-published-listen"));
+});
+updateSecurityNote();
+fetchState().then(() => { if (STATE && STATE.missing.length) fillCurrent(STATE.missing[0]); }).catch(e => toast("Could not load recording queue: " + e.message, true));
+window.addEventListener("beforeunload", () => { stopStream(); if (recordedUrl) try { URL.revokeObjectURL(recordedUrl); } catch (_) {} });
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 Evaluation landing page:
 `https://160.30.240.168:9481/evaluation/` (separate authenticated HTTPS preview,
-build `20261214-vocab-01c`).
+build `20261214-teacher-audio-01`).
 
 Direct lesson links:
 - Normal (61 cards): `https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=normal`
@@ -18,9 +18,26 @@ evaluation package and sectional-loading investigation,
 audio update and lesson-wide audit, and
 `docs/design/GL-LANGUAGES-VOCABULARY-01C.md` for the constructed-answer
 Jyutping/validator work and 畢唔到業 `bat1` correction.
-`player-vocab-01c.patch` is the current cumulative player patch from the base
-preview release; `player-vocab-01a.patch` / `player-vocab-01b.patch` are prior
-versions; `evaluation/` contains the landing page source and Caddyfile.
+`player-vocab-01d.patch` is the current cumulative player patch from the base
+preview release; `player-vocab-01a.patch` / `01b` / `01c` are prior versions;
+`evaluation/` contains the landing page source and Caddyfile.
+
+### Teacher audio recording (GL-LANGUAGES-TEACHER-AUDIO-01)
+
+Teacher recording page (teacher authentication `teacher`/`test` on the isolated
+preview): `https://160.30.240.168:9481/pronunciation-review/record.html`.
+
+Automatically lists the 8 FSI 25 Session 1 vocabulary entries missing isolated
+audio (勤力, 讀書, 畢唔到業, 結咗婚, 好多, 怕, 每晚, 三年) with Traditional
+Chinese, editable Jyutping and English meaning. Controls: Record, Stop, Listen,
+Re-record, Save & Next; drafts are stored separately until Approve & publish.
+Recordings are normalised server-side to 24 kHz mono 16-bit PCM WAV, associated
+with the stable `lexId`, and published to the preview manifest/lexicon with
+teacher approval and provenance only after approval. `pronunciation-review/`
+now contains `record.html`, the extended `server.py` endpoints (teacher-only
+via Caddy basic auth + `X-Glon-Recording-Auth`), `selection.json`, and
+`/evaluation/` links to the facility. See
+`docs/design/GL-LANGUAGES-TEACHER-AUDIO-01.md`.
 
 ### Teacher pronunciation review (GL-LANGUAGES-PRONUNCIATION-REVIEW-01)
 
@@ -69,6 +86,7 @@ prompt-roles/*.json                     remapped prompt-role sidecars
 lexicon-alignment.json                  word-level lesson alignment and audio relink
 player-vocab-01.patch                   first-stage (01) player changes
 player-vocab-01a.patch                  cumulative (01A) player changes + evaluation page
+pronunciation-review/                   teacher pronunciation review + missing-audio recording pages/server
 evaluation/                             teacher evaluation landing page + Caddyfile
 ```
 
@@ -80,6 +98,11 @@ Tools (in `../tools/`):
   applies them to a preview copy.
 - `test_vocabulary_preview.js` — Playwright acceptance check for the isolated
   preview.
+- `test_pronunciation_review.py` / `test_pronunciation_review_ui.js` —
+  pronunciation-review API/builder and browser checks.
+- `test_teacher_audio.py` / `test_teacher_audio_ui.js` — teacher recording
+  API/normalisation/provenance/builder and browser checks (the UI check builds
+  its own temporary preview + Caddy fixture).
 
 ## Rebuild
 

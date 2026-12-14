@@ -195,9 +195,12 @@ def build_track(old_cards, selection, familiar, lex_by_word):
             if not word or not word.get("jyutping"):
                 raise SystemExit("gloss-only word missing from lexicon: %s" % g["word"])
             if g.get("jyutping") and g["jyutping"] != word["jyutping"]:
-                raise SystemExit("gloss-only Jyutping mismatch for %s: selection %r != lexicon %r" %
-                                 (g["word"], g["jyutping"], word["jyutping"]))
-            parts.append("%s (%s) %s" % (g["word"], word["jyutping"], g["gloss"]))
+                teacher_corrected = bool(word.get("audioApproved")) and bool(
+                    (word.get("audioProvenance") or {}).get("jyutpingCorrected"))
+                if not teacher_corrected:
+                    raise SystemExit("gloss-only Jyutping mismatch for %s: selection %r != lexicon %r" %
+                                     (g["word"], g["jyutping"], word["jyutping"]))
+            parts.append("%s (%s) %s" % (g["word"], word["jyutping"], word["gloss"]))
         text = "Also in this lesson: " + "; ".join(parts) + "."
         add('explain "%s"' % q(text))
     add('build [ "雖然" "眼瞓" ] "雖然眼瞓" "although sleepy" ""')
@@ -307,6 +310,154 @@ def apply_pronunciation_decisions(lex, decisions_path):
             "decisions": rec.get("decisions", []),
         }
     return entries
+
+
+def _tokenised_syllables(jyutping):
+    """Return (raw tokens, parsed (prefix, syllable, suffix) per token)."""
+    raw_tokens = [p for p in (jyutping or "").split() if p]
+    parsed = []
+    for raw in raw_tokens:
+        m = re.match(r"^([^A-Za-z0-9]*)([A-Za-z0-9]+)([^A-Za-z0-9]*)$", raw)
+        if m and re.search(r"[A-Za-z]", m.group(2)):
+            parsed.append((m.group(1), m.group(2), m.group(3)))
+        else:
+            parsed.append((None, None, None))
+    return raw_tokens, parsed
+
+
+def _replace_syllables_preserve(jyutping, replacements):
+    """Replace selected character-index syllables, preserving punctuation/spacing."""
+    raw_tokens, parsed = _tokenised_syllables(jyutping)
+    out = []
+    ci = 0
+    for raw, (prefix, syl, suffix) in zip(raw_tokens, parsed):
+        if syl is not None:
+            if ci in replacements:
+                raw = prefix + replacements[ci] + suffix
+            ci += 1
+        out.append(raw)
+    return " ".join(out)
+
+
+def propagate_word_pronunciation_to_sentences(lex, word, provenance):
+    """Apply a teacher-approved word reading to sentence lexicon entries containing it.
+
+    Only occurrences whose current sentence reading still matches the word's
+    original reading are updated. Occurrences with an existing contextual
+    reading difference (for example a legitimate Cantonese tone change) are
+    preserved and recorded in provenance; they are never auto-overwritten.
+    """
+    if not provenance.get("jyutpingCorrected"):
+        return
+    surface = word.get("traditional") or ""
+    new_syls = [x for x in (word.get("jyutping") or "").split() if x]
+    old_syls = [x for x in (provenance.get("originalJyutping") or "").split() if x]
+    word_han = HAN.findall(surface)
+    if not surface or not new_syls or len(word_han) != len(new_syls) or len(old_syls) != len(new_syls):
+        return
+    needle = "".join(word_han)
+    for sent in lex["words"]:
+        if sent.get("pos") != "sentence" or not sent.get("characters"):
+            continue
+        han = HAN.findall(sent.get("traditional", ""))
+        hay = "".join(han)
+        old_jy = sent.get("jyutping", "")
+        raw_tokens, parsed = _tokenised_syllables(old_jy)
+        current_syls = [syl for _, syl, _ in parsed if syl is not None]
+        replacements = {}
+        preserved = []
+        start = 0
+        while True:
+            idx = hay.find(needle, start)
+            if idx < 0:
+                break
+            start = idx + max(1, len(needle))
+            if len(current_syls) != len(han):
+                break
+            current = current_syls[idx:idx + len(needle)]
+            if current == new_syls:
+                # Already updated by an earlier application of this approval.
+                continue
+            if current == old_syls:
+                for k, syl in enumerate(new_syls):
+                    if idx + k < len(han):
+                        replacements[idx + k] = syl
+            else:
+                preserved.append({
+                    "charIndex": idx,
+                    "sentenceReading": " ".join(current),
+                    "wordOriginalReading": " ".join(old_syls),
+                    "wordApprovedReading": " ".join(new_syls),
+                })
+        if not replacements and not preserved:
+            continue
+        new_jy = _replace_syllables_preserve(old_jy, replacements)
+        changed = new_jy != old_jy
+        for pos, syl in replacements.items():
+            if pos < len(sent["characters"]):
+                if sent["characters"][pos].get("jyutping") != syl:
+                    sent["characters"][pos]["jyutping"] = syl
+                    changed = True
+        update = {
+            "lexId": word.get("id"), "word": surface,
+            "reviewedBy": provenance.get("approvedBy", ""),
+            "reviewedAt": provenance.get("approvedAt", ""),
+            "resourceId": provenance.get("resourceId", ""),
+            "jyutping": " ".join(new_syls),
+        }
+        if preserved:
+            update["preservedContextualOccurrences"] = preserved
+        if changed:
+            sent["jyutping"] = new_jy
+            sent.setdefault("contextualPronunciationUpdates", []).append(update)
+        if preserved:
+            existing = sent.setdefault("contextualPronunciationPreserved", [])
+            if not any(x.get("resourceId") == update["resourceId"] and
+                       x.get("lexId") == update["lexId"] for x in existing):
+                existing.append(update)
+
+
+def apply_approved_teacher_recordings(lex, preview_root):
+    """Re-apply teacher-approved recordings/provenance to generated lexicon."""
+    path = os.path.join(preview_root, "pronunciation-review", "recordings.json")
+    if not os.path.exists(path):
+        return []
+    data = load(path)
+    applied = []
+    by_id = {w.get("id"): w for w in lex["words"]}
+    for lex_id, rec in (data.get("entries") or {}).items():
+        if rec.get("status") != "approved" or not rec.get("approved"):
+            continue
+        word = by_id.get(lex_id)
+        if not word:
+            continue
+        syls = (rec.get("jyutping") or "").split()
+        if syls:
+            word["jyutping"] = " ".join(syls)
+            chars = word.get("characters") or []
+            if len(chars) == len(syls):
+                for c, syl in zip(chars, syls):
+                    c["jyutping"] = syl
+        word["audio"] = rec.get("resourceId", "")
+        word["audioMissing"] = False
+        word["audioSource"] = "teacher"
+        word["audioApproved"] = True
+        word["audioApprovedAt"] = rec.get("approvedAt", "")
+        word["audioApprovedBy"] = rec.get("approvedBy", "")
+        word["audioStatus"] = "approved"
+        word["audioProvenance"] = rec.get("provenance") or {
+            "source": "teacher", "method": rec.get("method", "browser-recording-wav"),
+            "resourceId": rec.get("resourceId", ""), "lexId": lex_id,
+            "recordedBy": rec.get("recordedBy", ""), "recordedAt": rec.get("recordedAt", ""),
+            "approvedBy": rec.get("approvedBy", ""), "approvedAt": rec.get("approvedAt", ""),
+            "originalJyutping": rec.get("originalJyutping", ""),
+            "recordedJyutping": rec.get("jyutping", ""),
+            "jyutpingCorrected": bool(rec.get("jyutpingCorrected")),
+            "revision": rec.get("revision", 1), "draft": False,
+        }
+        propagate_word_pronunciation_to_sentences(lex, word, word.get("audioProvenance") or {})
+        applied.append(lex_id)
+    return sorted(applied)
 
 
 def alignment_for(cards, old_align, entries, lex, lex_by_sentence):
@@ -461,6 +612,7 @@ def main():
         if os.path.exists(candidate):
             decisions_path = candidate
     review_entries = apply_pronunciation_decisions(lex, decisions_path)
+    approved_recordings = apply_approved_teacher_recordings(lex, args.preview)
     lex_by_word = {}
     for w in lex["words"]:
         if w.get("traditional") and w["traditional"] not in lex_by_word:
@@ -528,6 +680,7 @@ def main():
         "lexiconAdditions": selection.get("lexiconAdditions", []),
         "audioCorrections": selection.get("audioCorrections", []),
         "pronunciationDecisionsApplied": sorted(review_entries.keys()),
+        "teacherRecordingsApplied": approved_recordings,
         "lessons": {normal_id: normal_align, fast_id: fast_align},
     })
 
