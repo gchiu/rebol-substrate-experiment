@@ -1,5 +1,9 @@
 # GL-LANGUAGES-VOCABULARY-01 — vocabulary pre-teaching prototype
 
+> See `GL-LANGUAGES-VOCABULARY-01A.md` for the teacher-evaluation access URL,
+> direct lesson links, missing-audio word table, track-switch UX and the
+> sectional-loading investigation.
+
 Date: 2026-12-14
 Branch: `vocabulary-01` (unmerged prototype)
 Scope: preview-only evaluation lesson for Graham/teacher; accepted pilot-10

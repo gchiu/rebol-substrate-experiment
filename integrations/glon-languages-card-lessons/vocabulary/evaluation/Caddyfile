@@ -1,0 +1,18 @@
+{
+    admin off
+    auto_https off
+    servers {
+        protocols h1 h2
+    }
+}
+https://160.30.240.168:9481, https://127.0.0.1:9481 {
+    tls /var/tmp/glon-fsi-intermediate-preview/cert.pem /var/tmp/glon-fsi-intermediate-preview/key.pem
+
+    basic_auth {
+        canto $2a$14$tvkB1ryN9vmLgFeBAP/V0.0OLrSGOHzSBhQDQS/t6HoGndGremLf6
+    }
+
+    root * /var/tmp/glon-fsi-vocab-01-preview
+    file_server
+    encode gzip
+}

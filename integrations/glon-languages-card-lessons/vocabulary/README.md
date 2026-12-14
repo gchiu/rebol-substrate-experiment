@@ -1,5 +1,23 @@
 # Vocabulary pre-teaching prototype — FSI 25 Session 1
 
+## Teacher evaluation (GL-LANGUAGES-VOCABULARY-01A, 2026-12-14)
+
+Evaluation landing page:
+`https://160.30.240.168:9481/evaluation/` (separate authenticated HTTPS preview).
+
+Direct lesson links:
+- Normal (61 cards): `https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=normal`
+- Fast (53 cards): `https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&track=fast`
+
+The evaluation page lists the eight missing-audio words and provides direct
+lesson buttons. The lesson has a persistent in-lesson Track switch
+(Normal/Fast). See `docs/design/GL-LANGUAGES-VOCABULARY-01A.md` for the full
+report and the sectional-loading investigation; `player-vocab-01a.patch` is the
+cumulative player patch from the base preview release; `evaluation/` contains
+the landing page source and Caddyfile.
+
+## Original prototype record
+
 This directory contains the generated prototype for
 `fsi-original-25-day-01` (FSI Lesson 25 Session 1, “Although… still…”).
 It is a preview-only experiment; the accepted pilot-10 classroom, database,
@@ -15,7 +33,9 @@ fsi-original-25-day-01-fast.glon        fast-track lesson bundle (53 cards)
 narration/*.json                        remapped narration sidecars (hash-matched)
 prompt-roles/*.json                     remapped prompt-role sidecars
 lexicon-alignment.json                  word-level lesson alignment and audio relink
-player-vocab-01.patch                   player changes applied to the preview copy
+player-vocab-01.patch                   first-stage (01) player changes
+player-vocab-01a.patch                  cumulative (01A) player changes + evaluation page
+evaluation/                             teacher evaluation landing page + Caddyfile
 ```
 
 Tools (in `../tools/`):
@@ -53,13 +73,15 @@ python3 integrations/glon-languages-card-lessons/tools/build_vocabulary_preview.
   --vocab-dir integrations/glon-languages-card-lessons/vocabulary
 ```
 
-Apply `player-vocab-01.patch` to the copy (from the preview release root use
-`patch -p2 < .../player-vocab-01.patch`; from a root containing `web/` use
-`-p1`), then bump the preview copy version to `20261214-vocab-01` as recorded
-by the patch.
+For the 01A evaluation copy, apply the cumulative `player-vocab-01a.patch` to
+a fresh copy of the base preview release (from the preview release root use
+`patch -p2 < .../player-vocab-01a.patch`; from a root containing `web/` use
+`-p1`), copy `evaluation/index.html` if needed (also included in the patch) and
+use the 01A `Caddyfile`. The first-stage `player-vocab-01.patch` is retained
+for history and targets build `20261214-vocab-01`.
 
-The prototype preview copy is served on loopback port 9481 from
-`/var/tmp/glon-fsi-vocab-01-preview` with `canto:test`:
+The evaluation preview copy is served on HTTPS port 9481 (IP and loopback)
+from `/var/tmp/glon-fsi-vocab-01-preview` with `canto:test`:
 
 ```sh
 /home/graham/.local/bin/caddy run \

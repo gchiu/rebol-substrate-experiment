@@ -1,0 +1,529 @@
+--- a/web/host.js
++++ b/web/host.js
+@@ -1653,6 +1653,7 @@
+   const audio = word.audio
+     ? "<button class='btn small wp-audio' data-word-audio='" + escAttr(word.audio) + "'>▶ Word audio</button>"
+     : "<div class='wp-note wp-none'>Word audio not available</div>";
++  const practice = "<button class='btn small wp-practice' data-word-practice='" + escAttr(lexId) + "'>Practice</button>";
+   closeWordPop();
+   wordPop = document.createElement("div");
+   wordPop.className = "word-pop";
+@@ -1662,7 +1663,7 @@
+     "<div class='wp-gloss'>" + escHtml(word.gloss) + "</div>" +
+     (word.pos ? "<div class='wp-pos'>" + escHtml(word.pos) + "</div>" : "") +
+     (chars ? "<div class='wp-char-explore' role='group' aria-label='Stroke order & character formation'><div class='wp-char-title'>Stroke order &amp; character formation</div><div class='wp-char-hint'>Tap a character to see its animated strokes.</div><div class='wp-chars'>" + chars + "</div></div>" : "") +
+-    "<div class='wp-actions'>" + audio + "</div>";
++    "<div class='wp-actions'>" + audio + practice + "</div>";
+   wordPopAnchor = el;
+   wordOpenedAt = performance.now();
+   document.body.appendChild(wordPop);
+@@ -1670,6 +1671,29 @@
+ }
+ 
+ 
++function showWordPractice(lexId, word) {
++  if (!word) return;
++  const audio = word.audio
++    ? "<button class='btn small wp-audio' data-word-audio='" + escAttr(word.audio) + "'>▶ Word audio</button>"
++    : "<div class='wp-note wp-none'>Word audio not available</div>";
++  wordPop.className = "word-pop";
++  wordPop.innerHTML =
++    "<div class='wp-target' style='font-size:1rem'>Say this in Cantonese</div>" +
++    "<div class='wp-gloss'>" + escHtml(word.gloss || "") + "</div>" +
++    "<div class='wp-note'>Listen, say the word aloud, then show the answer.</div>" +
++    "<div class='wp-actions'>" + audio +
++      "<button class='btn small' data-word-reveal>Show answer</button>" +
++      "<button class='btn small' data-word-practice='" + escAttr(lexId) + "'>Practice again</button>" +
++    "</div>" +
++    "<div class='wp-practice-answer' style='display:none'>" +
++      "<div class='wp-target'>" + escHtml(displayedText(word.traditional)) + "</div>" +
++      "<div class='wp-jyut'>" + escHtml(word.jyutping) + "</div>" +
++      "<div class='wp-gloss'>" + escHtml(word.gloss) + "</div>" +
++      (word.pos ? "<div class='wp-pos'>" + escHtml(word.pos) + "</div>" : "") +
++      "<div class='wp-actions'>" + audio + "</div>" +
++    "</div>";
++}
++
+ let hanziWriterPromise = null;
+ const charDataCache = Object.create(null);
+ let activeCharWriter = null;
+@@ -1877,6 +1901,18 @@
+     if (c && wordPop && wordPop.contains(c)) { e.stopPropagation(); showCharacter(c.getAttribute("data-char")); return; }
+     const b = e.target.closest && e.target.closest("[data-word-audio]");
+     if (b) playWordAudio(b.getAttribute("data-word-audio"));
++    const pr = e.target.closest && e.target.closest("[data-word-practice]");
++    if (pr && wordPop && wordPop.contains(pr)) {
++      const id = pr.getAttribute("data-word-practice");
++      showWordPractice(id, lexiconWordByRef(id));
++      return;
++    }
++    const rv = e.target.closest && e.target.closest("[data-word-reveal]");
++    if (rv && wordPop && wordPop.contains(rv)) {
++      const ans = wordPop.querySelector(".wp-practice-answer");
++      if (ans) { ans.style.display = "block"; rv.textContent = "Answer shown"; rv.disabled = true; }
++      return;
++    }
+     if (wordPop && !wordPop.contains(e.target)) {
+       const onSegment = e.target.closest && e.target.closest(".seg[data-seg-id]");
+       if (!onSegment && performance.now() - wordOpenedAt > 120) closeWordPop();
+--- a/web/student/app.js
++++ b/web/student/app.js
+@@ -18,6 +18,28 @@
+ let reviewAudioByText = {};
+ const REVIEW_MAX_CARDS = 30;
+ const REVIEW_MAX_MS = 5 * 60 * 1000;
++const TRACK_KEY = "glon-vocab-track";
++let lessonTrack = "normal";
++try { if (localStorage.getItem(TRACK_KEY) === "fast") lessonTrack = "fast"; } catch (_) {}
++function trackInfo(les) {
++  const t = les && les.tracks;
++  if (!t) return { track: "normal", bundle: les.bundle, contentId: les.id };
++  if (lessonTrack === "fast" && t.fast) return { track: "fast", bundle: t.fast, contentId: t.fast };
++  const normalBundle = t.normal || les.bundle;
++  return { track: "normal", bundle: normalBundle, contentId: normalBundle };
++}
++function syncTrackControls() {
++  const sel = document.getElementById("track-select");
++  if (sel) sel.value = lessonTrack;
++  const sw = document.getElementById("lesson-track-switch");
++  if (!sw) return;
++  sw.classList.toggle("hidden", !activeLesson);
++  sw.querySelectorAll("[data-track]").forEach((b) => {
++    const on = b.getAttribute("data-track") === lessonTrack;
++    b.classList.toggle("active", on);
++    b.setAttribute("aria-pressed", String(on));
++  });
++}
+ let reviewSession = { active: false, total: 0, done: 0, card: 1, startedAt: 0, queue: [], retry: [] };
+ async function ensureReviewLexicon() {
+   if (reviewLexicon) return reviewLexicon;
+@@ -894,7 +916,7 @@
+   document.body.classList.remove("lesson-open");
+   const stage = lessonStage(); if (stage) stage.classList.add("hidden");
+   const f = lessonFrame(); if (f) f.src = "about:blank";
+-  activeLesson = null; hideLessonLoading(); renderAll(); setStatus("Ready");
++  activeLesson = null; hideLessonLoading(); syncTrackControls(); renderAll(); setStatus("Ready");
+ }
+ function resetLessonLoading(title) {
+   const l = document.getElementById("lesson-loading");
+@@ -908,24 +930,26 @@
+ async function openLesson(les) {
+   if (!les) return;
+   activeLesson = les;
++  syncTrackControls();
+   document.body.classList.add("lesson-open");
+   lessonStage().classList.remove("hidden");
+   resetLessonLoading("Loading " + les.title + "…");
+   beginLesson(les);
+   try {
+-    let src = bundleCache[les.bundle];
++    const tr = trackInfo(les);
++    let src = bundleCache[tr.bundle];
+     if (!src) {
+-      const res = await fetch(window.glonVer("../bundles/" + bundleFile(les.bundle)));
++      const res = await fetch(window.glonVer("../bundles/" + bundleFile(tr.bundle)));
+       if (!res.ok) throw new Error("lesson bundle " + res.status);
+       src = await res.text();
+-      bundleCache[les.bundle] = src;
++      bundleCache[tr.bundle] = src;
+     }
+     await ensureReviewLexicon();
+     const meta = parseLessonMeta(src, les);
+     meta.targetLanguage = courseTargetLanguage();
+     meta.targetLanguageLabel = courseTargetLanguageLabel();
+-    await loadPromptRoles(les.id, meta);
+-    await loadNarrationSidecar(les.id, meta);
++    await loadPromptRoles(tr.contentId, meta);
++    await loadNarrationSidecar(tr.contentId, meta);
+     metaCache[les.id] = meta;
+     const p = progressFor(les.id) || {};
+     // The lesson player needs to know whether this is a completed lesson so it
+@@ -942,7 +966,7 @@
+     const f = lessonFrame();
+     f.onload = () => { hideLessonLoading(); };
+     f.src = window.glonVer("../preview.html") + "&n=" + Date.now() +
+-      "&lessonId=" + encodeURIComponent(les.id) +
++      "&lessonId=" + encodeURIComponent(tr.contentId) +
+       "&profileId=" + encodeURIComponent(current ? current.id : "") +
+       "&metaKey=" + encodeURIComponent(metaKey) +
+       "&segs=" + encodeURIComponent(segs) +
+@@ -1228,8 +1252,39 @@
+   if (changed) L.saveProfiles(profiles);
+   if (profiles.length === 0) { current = L.newProfile("Learner 1"); profiles.push(current); L.saveProfiles(profiles); L.setActive(current.id); }
+   else { current = profiles.find((p) => p.id === L.activeId()) || profiles[0]; }
++  const linkParams = new URLSearchParams(location.search);
++  const linkTrack = linkParams.get("track");
++  if (linkTrack === "normal" || linkTrack === "fast") {
++    lessonTrack = linkTrack;
++    try { localStorage.setItem(TRACK_KEY, lessonTrack); } catch (_) {}
++  }
+   await reconcileReviewEnrollment();
+   renderAll();
++  const trackSel = document.getElementById("track-select");
++  if (trackSel) {
++    trackSel.value = lessonTrack;
++    trackSel.onchange = () => {
++      lessonTrack = trackSel.value === "fast" ? "fast" : "normal";
++      try { localStorage.setItem(TRACK_KEY, lessonTrack); } catch (_) {}
++      syncTrackControls();
++      setStatus(lessonTrack === "fast"
++        ? "Fast track: familiar word exercises will be skipped."
++        : "Normal track: all new words are taught first.");
++    };
++  }
++  document.querySelectorAll("#lesson-track-switch [data-track]").forEach((b) => {
++    b.onclick = () => {
++      const next = b.getAttribute("data-track") === "fast" ? "fast" : "normal";
++      if (next === lessonTrack) return;
++      lessonTrack = next;
++      try { localStorage.setItem(TRACK_KEY, lessonTrack); } catch (_) {}
++      syncTrackControls();
++      setStatus(lessonTrack === "fast"
++        ? "Fast track selected — reopening lesson at the fast-track goals."
++        : "Normal track selected — reopening lesson at the normal-track goals.");
++      if (activeLesson) openLesson(activeLesson);
++    };
++  });
+ 
+   document.getElementById("tab-learn").onclick = () => switchView("learn");
+   document.getElementById("tab-review").onclick = () => switchView("review");
+@@ -1260,6 +1315,9 @@
+     r.onload = () => { try { const p = JSON.parse(r.result).profile; migrateProfile(p); profiles.push(p); current = p; L.setActive(p.id); save(); resetReviewSession(); renderAll(); setStatus("Imported " + p.name); } catch (err) { setStatus("Import failed: " + err.message); } };
+     r.readAsText(f);
+   };
++  syncTrackControls();
++  const linkedLesson = linkParams.get("lesson");
++  if (linkedLesson && BY_ID[linkedLesson]) openLesson(BY_ID[linkedLesson]);
+ }
+ if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+ window.addEventListener("load", init);
+--- a/web/student/index.html
++++ b/web/student/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Learn</title>
+-<link rel="stylesheet" href="style.css?v=20261210-player-ux-02">
++<link rel="stylesheet" href="style.css?v=20261214-vocab-01a">
+ </head>
+ <body>
+ <header class="topbar">
+@@ -23,6 +23,12 @@
+   <aside class="rail">
+     <h1>Learn</h1>
+     <button id="continue-btn" class="resume"><span>▶</span> Continue learning</button>
++    <label class="track-picker fine">Lesson track
++      <select id="track-select" aria-label="Lesson track">
++        <option value="normal">Normal — learn every new word</option>
++        <option value="fast">Fast — skip familiar words</option>
++      </select>
++    </label>
+     <div class="review-box">
+       <div class="review-row"><div class="due" id="due-count">0</div><div class="fine">Cards due for Review.</div><button id="review-btn" class="btn small">Start</button></div>
+     </div>
+@@ -65,6 +71,11 @@
+     <button id="lesson-cancel" class="btn">Cancel</button>
+   </div>
+   <iframe id="lesson-frame" class="lesson-frame" title="Lesson player"></iframe>
++  <div id="lesson-track-switch" class="lesson-track-switch hidden" role="group" aria-label="Lesson track switch">
++    <span class="track-switch-label">Track</span>
++    <button type="button" class="track-switch-btn" data-track="normal" aria-pressed="false" title="Normal: learn every new word">Normal · all words</button>
++    <button type="button" class="track-switch-btn" data-track="fast" aria-pressed="false" title="Fast: skip familiar vocabulary">Fast · skip familiar</button>
++  </div>
+ </div>
+ 
+ <div id="unit-goals" class="modal-backdrop hidden">
+@@ -74,10 +85,10 @@
+   </div>
+ </div>
+ 
+-<script src="../version.js?v=20261210-player-ux-02"></script>
+-<script src="../register-sw.js?v=20261210-player-ux-02"></script>
++<script src="../version.js?v=20261214-vocab-01a"></script>
++<script src="../register-sw.js?v=20261214-vocab-01a"></script>
+ <script src="learner.js"></script>
+ <script src="scheduler.js"></script>
+-<script src="app.js?v=20261210-player-ux-02"></script>
++<script src="app.js?v=20261214-vocab-01a"></script>
+ </body>
+ </html>
+--- a/web/student/style.css
++++ b/web/student/style.css
+@@ -143,3 +143,15 @@
+ .review-card .audio-btn.slow { background: #fff; color: var(--accent); }
+ .review-card .review-answer { text-align: center; margin-top: .5rem; }
+ .review-card .review-summary { text-align: center; }
++
++.track-picker{display:block;margin:.65rem 0 .2rem;font-size:.82rem;color:var(--muted,#5d6b82)}
++.track-picker select{display:block;width:100%;margin-top:.25rem;background:#fff;color:var(--text,#172033);border:1px solid var(--border,#dde3ed);border-radius:8px;padding:.4rem .5rem;font-size:.84rem}
++.word-pop .wp-practice-answer{margin-top:.6rem;padding-top:.55rem;border-top:1px solid #dde3ed}
++
++.lesson-track-switch{position:absolute;top:4.1rem;right:.85rem;z-index:106;display:flex;align-items:center;gap:.35rem;background:rgba(18,26,37,.94);color:#fff;border-radius:999px;padding:.35rem .45rem .35rem .75rem;box-shadow:0 8px 22px rgba(10,18,30,.28);font-size:.76rem;max-width:calc(100vw - 1.7rem);flex-wrap:wrap}
++.lesson-track-switch.hidden{display:none}
++.track-switch-label{font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#b8c4d4;font-size:.68rem}
++.track-switch-btn{border:1px solid rgba(255,255,255,.28);background:transparent;color:#dbe4ef;border-radius:999px;padding:.3rem .65rem;font-size:.74rem;font-weight:700;cursor:pointer}
++.track-switch-btn.active{background:#fff;color:#152033;border-color:#fff}
++.track-switch-btn:hover{filter:brightness(1.06)}
++@media(max-width:640px){.lesson-track-switch{top:auto;bottom:2.5rem;right:.5rem;left:.5rem;justify-content:center}}
+--- a/web/bundles/cards/card-engine.glon
++++ b/web/bundles/cards/card-engine.glon
+@@ -80,7 +80,7 @@
+ 
+ card-introduce: func [card] [
+   emit-text "<div class='card progressive'>"
+-  emit-text "<div class='teacher'>New expression</div>"
++  emit-text "<div class='teacher'>New word</div>"
+   card-target card
+   card-english card
+   card-audio card
+--- a/web/index.html
++++ b/web/index.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261210-player-ux-02">
++<link rel="stylesheet" href="style.css?v=20261214-vocab-01a">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -57,8 +57,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261210-player-ux-02"></script>
+-<script src="host.js?v=20261210-player-ux-02"></script>
+-<script src="register-sw.js?v=20261210-player-ux-02"></script>
++<script src="version.js?v=20261214-vocab-01a"></script>
++<script src="host.js?v=20261214-vocab-01a"></script>
++<script src="register-sw.js?v=20261214-vocab-01a"></script>
+ </body>
+ </html>
+--- a/web/preview.html
++++ b/web/preview.html
+@@ -4,7 +4,7 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Glon Languages — Lesson</title>
+-<link rel="stylesheet" href="style.css?v=20261210-player-ux-02">
++<link rel="stylesheet" href="style.css?v=20261214-vocab-01a">
+ </head>
+ <body class="lesson-page">
+ <header class="topbar lesson-topbar">
+@@ -61,8 +61,8 @@
+ </aside>
+ <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+ <footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+-<script src="version.js?v=20261210-player-ux-02"></script>
+-<script src="host.js?v=20261210-player-ux-02"></script>
+-<script src="register-sw.js?v=20261210-player-ux-02"></script>
++<script src="version.js?v=20261214-vocab-01a"></script>
++<script src="host.js?v=20261214-vocab-01a"></script>
++<script src="register-sw.js?v=20261214-vocab-01a"></script>
+ </body>
+ </html>
+--- a/web/version.js
++++ b/web/version.js
+@@ -2,7 +2,7 @@
+ // static asset; the service worker cache name and all versioned asset URLs
+ // derive from it, so a bump invalidates every previously cached asset.
+ "use strict";
+-window.__GLON_BUILD__ = "20261210-player-ux-02";
++window.__GLON_BUILD__ = "20261214-vocab-01a";
+ // Append the build version to a same-origin static asset URL so that the
+ // service worker can cache it immutably and a deploy invalidates it.
+ window.glonVer = function (u) {
+--- a/web/sw.js
++++ b/web/sw.js
+@@ -16,7 +16,7 @@
+ // network, so no private data is stored. The dev basic-auth credential that the
+ // reverse proxy adds is not user data and does not prevent caching.
+ "use strict";
+-const VERSION = "20261210-player-ux-02";
++const VERSION = "20261214-vocab-01a";
+ const CACHE = "glon-static-" + VERSION;
+ 
+ self.addEventListener("install", () => self.skipWaiting());
+--- a/web/student/tutorial.html
++++ b/web/student/tutorial.html
+@@ -241,7 +241,7 @@
+     <div class="copy">
+       <p class="kicker">11 · Preview only for now</p>
+       <h2>Coming to the classroom</h2>
+-      <p class="notice">These improvements are on the <strong>curriculum preview</strong> (build <code>20261210-player-ux-02</code>). They are <strong>not yet</strong> in the classroom player.</p>
++      <p class="notice">These improvements are on the <strong>curriculum preview</strong> (build <code>20261214-vocab-01a</code>). They are <strong>not yet</strong> in the classroom player.</p>
+       <ul>
+         <li><strong>Clearer prompts.</strong> The instruction (for example “Say in Cantonese”) is small and grey, the sentence to say is large, and encouragement such as “Take your time.” sits on its own line.</li>
+         <li><strong>A better word panel.</strong> On wide screens it opens beside the answer; on smaller screens above or below it; on phones it is a sheet at the bottom. It never covers the bottom buttons, scrolls when needed and has a <strong>×</strong> close button.</li>
+@@ -275,6 +275,6 @@
+     <p><a class="button" href="index.html">← Back to Learn</a></p>
+   </section>
+ </main>
+-<footer class="tutorial-foot">Glon Languages · Guide tested against classroom player <code>20261210-srs9-pilot-04</code> and preview <code>20261210-player-ux-02</code>, 11 December 2026.</footer>
++<footer class="tutorial-foot">Glon Languages · Guide tested against classroom player <code>20261210-srs9-pilot-04</code> and preview <code>20261214-vocab-01a</code>, 11 December 2026.</footer>
+ </body>
+ </html>
+--- a/web/deploy-meta.json
++++ b/web/deploy-meta.json
+@@ -1,6 +1,7 @@
+ {
+-  "status": "synced",
+-  "syncedAt": "2026-12-10T21:11:35Z",
++  "status": "evaluation-prototype",
++  "syncedAt": "2026-12-14T12:45:00Z",
+   "sourceCommit": "",
+-  "courseReleaseId": "20261210-player-ux-02"
++  "courseReleaseId": "20261214-vocab-01a",
++  "evaluationId": "GL-LANGUAGES-VOCABULARY-01A"
+ }
+--- a/web/evaluation/index.html
++++ b/web/evaluation/index.html
+@@ -0,0 +1,148 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>GL-LANGUAGES-VOCABULARY-01A — Teacher evaluation</title>
++<style>
++  :root{
++    --bg:#f4f6f9;--surface:#fff;--surface-2:#edf1f6;--text:#172131;--muted:#5c6878;
++    --accent:#2563c9;--accent-2:#1b4fa8;--border:#dde4ee;--shadow:0 10px 28px rgba(20,34,60,.09);
++    --green:#17834c;--green-bg:#e5f5ec;--amber:#946200;--amber-bg:#fff2cf;--purple:#6436aa;--purple-bg:#efe8fc;
++  }
++  *{box-sizing:border-box}
++  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
++  header.top{background:#121a25;color:#fff;padding:1rem 1.25rem}
++  header.top .wrap{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
++  .brand{font-weight:800;font-size:1rem;letter-spacing:.02em}
++  .pill{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:.18rem .55rem;background:var(--purple-bg);color:var(--purple);vertical-align:middle}
++  main{max-width:980px;margin:0 auto;padding:1.4rem 1.25rem 3rem}
++  h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0 .4rem}
++  h2{font-size:1.2rem;margin:1.6rem 0 .55rem}
++  p{margin:.45rem 0}
++  .fine{font-size:.82rem;color:var(--muted)}
++  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.15rem 1.2rem;box-shadow:var(--shadow);margin:1rem 0}
++  .hero-card{border-top:4px solid #182235}
++  .launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-top:.8rem}
++  .launch{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;color:inherit;border:1px solid var(--border);border-radius:10px;padding:.95rem 1rem;background:#fbfcfe}
++  .launch:hover{border-color:#9fb6dc;background:#fff}
++  .launch strong{font-size:1rem}
++  .launch .tag{font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--green)}
++  .launch.fast .tag{color:var(--accent)}
++  .launch small{font-size:.8rem;color:var(--muted);line-height:1.35}
++  .direct-link{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:.55rem .65rem;overflow-wrap:anywhere;margin-top:.5rem}
++  .note{background:var(--amber-bg);border:1px solid #edd9a2;border-radius:10px;padding:.8rem .9rem;margin:.8rem 0;font-size:.9rem}
++  .note.green{background:var(--green-bg);border-color:#b7dfc8}
++  .steps{margin:.4rem 0 0;padding-left:1.25rem;font-size:.9rem}
++  .steps li{margin:.28rem 0}
++  table{width:100%;border-collapse:collapse;margin-top:.5rem;font-size:.9rem}
++  th,td{text-align:left;padding:.55rem .55rem;border-bottom:1px solid var(--border);vertical-align:top}
++  th{font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#fafbfd}
++  td.han{font-size:1.15rem;font-weight:600;white-space:nowrap}
++  td.jyut{font-style:italic;white-space:nowrap}
++  .track-note{font-size:.86rem;color:var(--muted)}
++  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
++  ul.compact{margin:.3rem 0 0;padding-left:1.15rem;font-size:.9rem}
++  ul.compact li{margin:.22rem 0}
++  code{background:var(--surface-2);border-radius:5px;padding:.05rem .3rem;font-size:.85em}
++  footer{max-width:980px;margin:0 auto;padding:0 1.25rem 2rem;font-size:.78rem;color:var(--muted)}
++  @media(max-width:720px){
++    .launch-grid,.cols{grid-template-columns:1fr}
++    h1{font-size:1.55rem}
++    td.han,td.jyut{white-space:normal}
++  }
++</style>
++</head>
++<body>
++<header class="top">
++  <div class="wrap">
++    <div class="brand">Glon Languages · Cantonese</div>
++    <div><span class="pill">Evaluation prototype · 20261214-vocab-01a</span></div>
++  </div>
++</header>
++<main>
++  <h1>Vocabulary-first upper-intermediate lesson</h1>
++  <p class="fine">FSI Lesson 25 Session 1 · <strong>Although… still…</strong> · lesson id <code>fsi-original-25-day-01</code></p>
++
++  <section class="card hero-card">
++    <h2 style="margin-top:0">Open the revised FSI 25 Session 1 lesson</h2>
++    <p>Both links open the same revised lesson with the chosen track already selected. The lesson starts on its goals screen; press <strong>Start</strong> to begin. Normal and fast share the same curriculum lesson, word identifiers, sentence cards, progress record and SRS items.</p>
++    <div class="launch-grid">
++      <a class="launch" href="/student/?lesson=fsi-original-25-day-01&amp;track=normal">
++        <span class="tag">Normal track · 61 cards</span>
++        <strong>Learn all selected new words</strong>
++        <small>10 core words + 4 familiar words, each with recognition and recall cards, followed by phrase builds and the original 28 sentence cards.</small>
++      </a>
++      <a class="launch fast" href="/student/?lesson=fsi-original-25-day-01&amp;track=fast">
++        <span class="tag">Fast track · 53 cards</span>
++        <strong>Skip familiar vocabulary</strong>
++        <small>Same lesson and sentence cards, but omits the four familiar word pairs (忙, 每日, 返工, 學) and teaches only the 10 core words.</small>
++      </a>
++    </div>
++    <p class="fine" style="margin-top:.8rem">Direct normal-track URL:</p>
++    <div class="direct-link">https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&amp;track=normal</div>
++    <div class="direct-link">https://160.30.240.168:9481/student/?lesson=fsi-original-25-day-01&amp;track=fast</div>
++  </section>
++
++  <section class="card">
++    <h2 style="margin-top:0">Switching between normal and fast</h2>
++    <p class="track-note">A persistent <strong>Track</strong> switch is shown at the upper right inside the lesson. Choose <strong>Normal · all words</strong> or <strong>Fast · skip familiar</strong> to reload the same lesson in that track. The chosen track is also available in the pathway sidebar before opening a lesson. Switching tracks preserves lesson progress and SRS items.</p>
++    <p class="track-note">Direct links always set the requested track: use the buttons above, or add <code>&amp;track=normal</code> or <code>&amp;track=fast</code> to the student URL.</p>
++  </section>
++
++  <section class="card">
++    <h2 style="margin-top:0">Eight words missing isolated audio</h2>
++    <p>These eight unfamiliar words occur in the lesson material but do not have an isolated word recording in the current preview manifest. They are shown only in the gloss-only explanation bank and are <strong>not</strong> taught as audio-backed word cards. They need a teacher decision: keep read-only for now, exclude, or approve/record word audio before adding them to vocabulary practice.</p>
++    <table>
++      <thead><tr><th>Traditional Chinese</th><th>Jyutping</th><th>English meaning</th></tr></thead>
++      <tbody>
++        <tr><td class="han">勤力</td><td class="jyut">kan4 lik6</td><td>hard-working</td></tr>
++        <tr><td class="han">讀書</td><td class="jyut">duk6 syu1</td><td>to study; to read</td></tr>
++        <tr><td class="han">畢唔到業</td><td class="jyut">bat6 m4 dou2 jip6</td><td>cannot graduate</td></tr>
++        <tr><td class="han">結咗婚</td><td class="jyut">git3 zo2 fan1</td><td>got married</td></tr>
++        <tr><td class="han">好多</td><td class="jyut">hou2 do1</td><td>many; a lot</td></tr>
++        <tr><td class="han">怕</td><td class="jyut">paa3</td><td>afraid</td></tr>
++        <tr><td class="han">每晚</td><td class="jyut">mui5 maan5</td><td>every evening</td></tr>
++        <tr><td class="han">三年</td><td class="jyut">saam1 nin4</td><td>three years</td></tr>
++      </tbody>
++    </table>
++    <p class="fine">Note: FSI 25 Session 1 uses the source form 畢唔到業; the older source spelling 唔畢得業 is the same item.</p>
++  </section>
++
++  <div class="cols">
++    <section class="card">
++      <h2 style="margin-top:0">Selected taught words</h2>
++      <p class="fine">All 14 have independent word audio; Traditional Chinese, Jyutping and English are shown.</p>
++      <p><strong>Core (10, both tracks):</strong> 雖然 (seoi1 jin4, although), 但係 (daan6 hai6, but), 眼瞓 (ngaan5 fan3, sleepy), 瞓唔著 (fan3 m4 zoek6, cannot sleep), 仲係 (zung6 hai6, still), 有時 (jau5 si4, sometimes), 練習 (lin6 zaap6, to practise), 唔舒服 (m4 syu1 fuk6, unwell), 兩年 (loeng5 nin4, two years), 女朋友 (neoi5 pang4 jau5, girlfriend).</p>
++      <p><strong>Familiar (4, normal only):</strong> 忙 (mong4, busy), 每日 (mui5 jat6, every day), 返工 (faan1 gung1, go to work), 學 (hok6, to learn).</p>
++      <p class="fine">瞓唔著 uses existing recording <code>word-fan3-m4-zoek6</code> (manifest source text 瞓唔着).</p>
++    </section>
++    <section class="card">
++      <h2 style="margin-top:0">Lesson sequence to evaluate</h2>
++      <ol class="steps">
++        <li>Short orientation: new words first.</li>
++        <li>For each taught word: see/hear <strong>New word</strong>, then English-cued <strong>Recall</strong> with reveal of Traditional + Jyutping + English + audio.</li>
++        <li>Gloss-only bank above.</li>
++        <li>Two phrase-build cards: 雖然 + 眼瞓; 但係 + 瞓唔著.</li>
++        <li>Original 28 sentence cards (explanation, build, recall, substitution) with narration and prompt roles; one added full-sentence build for Drill 12 pair 1.</li>
++        <li>Tap any aligned word during sentence/build work for word details and <strong>Practice</strong> (English cue → speak → show answer).</li>
++        <li>Complete the lesson to see the words in individual SRS reading, listening and recall review cards.</li>
++      </ol>
++    </section>
++  </div>
++
++  <section class="card">
++    <h2 style="margin-top:0">Review focus</h2>
++    <ul class="compact">
++      <li>Is the 14-word selection right for FSI 25 Session 1, and are the four familiar words appropriate to skip in fast?</li>
++      <li>Does the <strong>New word → Recall</strong> cadence work without a separate blind-listen card? (The preview WASM loader's 511-cell card-block limit is why the prototype uses two cards per word.)</li>
++      <li>Are the phrase builds and the Drill 12 build in the right places?</li>
++      <li>Should the eight missing-audio words stay gloss-only, be excluded, or receive approved recordings?</li>
++    </ul>
++    <div class="note green">Evaluation prototype only. The shared preview on port 9466, the live pilot-10 classroom on ports 9470/9476, its SQLite database, and the Glon runtime are unchanged. No other lessons have been converted.</div>
++    <p class="fine">Basic authentication is required for this preview URL. The source report and reproducible tools are committed on branch <code>vocabulary-01</code>; see <code>docs/design/GL-LANGUAGES-VOCABULARY-01A.md</code>.</p>
++  </section>
++</main>
++<footer>GL-LANGUAGES-VOCABULARY-01A · prepared for Graham and the Cantonese teacher · 2026-12-14</footer>
++</body>
++</html>
