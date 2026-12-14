@@ -14,7 +14,9 @@
  * current end of emitted code (asm_here()).
  *
  * Code of exact sizes is built from 3-cell (LIT 0 DROP) and 4-cell (LIT 0 @
- * DROP) units around a 21-cell tail (LIT 0 ARITY 1 EXIT).
+ * DROP) units around a TAIL-cell tail (LIT 0 ARITY 1 EXIT).  TAIL is 4 +
+ * R0S1_MASM_EXIT_CELLS: 9 with the shared masm linkage, 21 with
+ * -DR0S1_MASM_INLINE_LINKAGE (GLON-RUNTIME-EFFICIENCY-A).
  */
 
 #include "r0_s1.h"
@@ -22,6 +24,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#define TAIL (4L + R0S1_MASM_EXIT_CELLS)   /* LIT 0 ARITY 1 EXIT */
 
 static int failures = 0;
 static char src[1 << 17];
@@ -62,9 +66,9 @@ static int load(const char *path) {
     return r0_s1_ran_cleanly() ? 0 : -2;
 }
 
-/* "[ name: masm 0 [ ... ] ]" emitting exactly `cells` (>= 21, cells - 21 not 1, 2 or 5) */
+/* "[ name: masm 0 [ ... ] ]" emitting exactly `cells` (>= TAIL, cells - TAIL not 1, 2 or 5) */
 static int word_src(char *out, size_t cap, const char *name, long cells) {
-    long e = cells - 21, b = 0;
+    long e = cells - TAIL, b = 0;
     while (e - 4 * b >= 0 && (e - 4 * b) % 3 != 0) b++;
     if (e < 0 || e - 4 * b < 0) return -1;
     long a = (e - 4 * b) / 3;
@@ -85,11 +89,11 @@ static int fill_to_limit(void) {
         if (room == 0) return k;
         long size;
         if (room > 420) size = 400;
-        else if (representable(room - 21)) size = room;
+        else if (representable(room - TAIL)) size = room;
         else {      /* a small word first, so that what remains can be filled exactly */
             size = 0;
-            for (long s = 24; s < 40; s++)
-                if (representable(s - 21) && representable(room - s - 21)) { size = s; break; }
+            for (long s = TAIL + 3; s < TAIL + 19; s++)
+                if (representable(s - TAIL) && representable(room - s - TAIL)) { size = s; break; }
             if (!size) return -1;
         }
         char name[32]; snprintf(name, sizeof name, "fill-%d", k);
@@ -129,11 +133,11 @@ int run_r0_s1_masm_bound_tests(void) {
     unsigned long sum0 = checksum(256, here0);
     cell used0, cap; r0_s1_global_usage(&used0, &cap);
     poison_stacks();
-    word_src(w, sizeof w, "over", 24);
+    word_src(w, sizeof w, "over", TAIL + 3);
     CHECK(eval(w) == -1 && r0_s1_parse_error_kind() == R0S1_PARSE_TOO_LARGE,
-          "2: a 24-cell word past the limit is refused as a parse failure (too_large)");
+          "2: a word (TAIL + 3 cells) past the limit is refused as a parse failure (too_large)");
     CHECK(eval("[ tiny: masm 0 [ LIT 0 ARITY 1 EXIT ] ]") == -1,
-          "2: even the smallest word (21 cells) is refused when no room remains");
+          "2: even the smallest word (TAIL cells) is refused when no room remains");
     CHECK(stacks_poisoned(), "3: refusal writes nothing to the data-stack reserve or the return stack");
     CHECK(checksum(256, here0) == sum0, "4: refusal changes no existing code (runtime and libraries)");
     CHECK(asm_here() == here0, "6: the code cursor is unchanged by the refusals");
@@ -151,15 +155,18 @@ int run_r0_s1_masm_bound_tests(void) {
     fresh();
     {
         static char big[1 << 15];
-        for (;;) {   /* fill to exactly limit - 30 */
-            long room = R0S1_CODE_LIMIT - 30 - (long)asm_here();
+        /* LEFT = the size of a2 below: a1 (TAIL + 3) fits, a1 + a2 does not;
+         * 30 with the inline linkage, as originally */
+        const long LEFT = TAIL + 9;
+        for (;;) {   /* fill to exactly limit - LEFT */
+            long room = R0S1_CODE_LIMIT - LEFT - (long)asm_here();
             if (room == 0) break;
             long size = room > 420 ? 400 : room;
-            if (!representable(size - 21)) size = 24;
+            if (!representable(size - TAIL)) size = TAIL + 3;
             word_src(big, sizeof big, "pad", size);
             if (eval(big) != 0) break;
         }
-        CHECK(asm_here() == R0S1_CODE_LIMIT - 30, "6b: code filled to 30 cells below the limit");
+        CHECK(asm_here() == R0S1_CODE_LIMIT - LEFT, "6b: code filled to LEFT (TAIL + 9) cells below the limit");
         r0_s1_global_usage(&used0, &cap);
         cell before = asm_here();
         CHECK(eval("[ a1: masm 0 [ LIT 0 LIT 0 DROP ARITY 1 EXIT ] "
@@ -169,7 +176,7 @@ int run_r0_s1_masm_bound_tests(void) {
         CHECK(asm_here() == before, "6b: the refused source emitted no code (not even its first block)");
         CHECK(used1 == used0, "6b: no binding from the refused source (not a1, a2 or a3)");
         CHECK(eval("[ fits: masm 0 [ LIT 0 ARITY 1 EXIT ] fits ]") == 0 && got() == 0,
-              "6b: the 30 cells left are all still usable (a 21-cell word fits and runs)");
+              "6b: the cells left are all still usable (a TAIL-cell word fits and runs)");
     }
 
     /* ---- 7: data-stack growth into loaded code is prevented --------------- */

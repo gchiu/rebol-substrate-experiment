@@ -42,6 +42,15 @@ static cell code_begin, code_end;
  * RAW assembler's symbolic CALL targets (alloc/collect/lookup). Defined later
  * by emit_gc/emit_alloc/emit_lookup. */
 static cell r_alloc, r_collect, r_lookup;
+
+/* GLON-RUNTIME-EFFICIENCY-A: shared masm linkage (see R0S1_MASM_EXIT_CELLS in
+ * r0_s1.h).  r_masm_exit holds one copy of the frozen S1 EXIT; r_masm_call
+ * pushes the return address passed on the data stack and jumps to the callee. */
+#define MASM_EXIT_CELLS R0S1_MASM_EXIT_CELLS
+#define MASM_CALL_CELLS R0S1_MASM_CALL_CELLS
+#ifndef R0S1_MASM_INLINE_LINKAGE
+static cell r_masm_exit, r_masm_call;
+#endif
 static cell r_set;                          /* GLON-VOCAB-1: masm CALL set */
 static cell r_run_block;                    /* TASK-ITER-1: masm CALL run-block */
 
@@ -960,6 +969,8 @@ static int masm_read_block(parser_t *P) {
  * token; the per-form sizes are those of the frozen s1.c assembler (LIT, HOST
  * and ZBRANCH 2 cells; DUP DROP @ ! 1; asm_branch / asm_branch_fwd 5; asm_toR /
  * asm_fromR 14; asm_exit 17; asm_call / emit_call_fwd 21), which cannot change.
+ * GLON-RUNTIME-EFFICIENCY-A: masm EXIT and CALL use the shared linkage
+ * (MASM_EXIT_CELLS 5, MASM_CALL_CELLS 9) unless R0S1_MASM_INLINE_LINKAGE.
  * The parser checks the result against R0S1_CODE_LIMIT before assembling, and
  * after assembling that the emitted size is exactly this. */
 static cell raw_size(const masm_tok_t *tk, int n) {
@@ -979,11 +990,11 @@ static cell raw_size(const masm_tok_t *tk, int n) {
                 if (ok) size += 2;                          /* unresolved: nothing emitted */
             } else if (mt_is(tok, "ZBRANCH")) size += 2;
             else if (mt_is(tok, "BRANCH")) size += 5;
-            else size += 21;                                /* CALL, every form */
+            else size += MASM_CALL_CELLS;                   /* CALL, every form */
             continue;
         }
         if (mt_is(tok, "DUP") || mt_is(tok, "DROP") || mt_is(tok, "@") || mt_is(tok, "!")) size += 1;
-        else if (mt_is(tok, "EXIT")) size += 17;
+        else if (mt_is(tok, "EXIT")) size += MASM_EXIT_CELLS;
         else if (mt_is(tok, ">R") || mt_is(tok, "R>")) size += 14;
         else if (mt_is(tok, "NONE") || mt_is(tok, "ADD") || mt_is(tok, "SUB") || mt_is(tok, "MUL")
                  || mt_is(tok, "DIV") || mt_is(tok, "MOD") || mt_is(tok, "EQ") || mt_is(tok, "NE")
@@ -1115,6 +1126,26 @@ static int raw_validate(const masm_tok_t *tk, int n) {
     return 0;
 }
 
+/* GLON-RUNTIME-EFFICIENCY-A: the masm forms of EXIT and CALL (see
+ * MASM_EXIT_CELLS).  masm_call_fwd returns the callee literal's cell for a
+ * label reference to patch. */
+static cell emit_call_fwd(void);
+#ifndef R0S1_MASM_INLINE_LINKAGE
+static void masm_exit(void) { asm_branch(r_masm_exit); }
+static cell masm_call_fwd(void) {
+    cell callee = asm_lit_fwd();          /* ( callee ) */
+    cell ret = asm_lit_fwd();             /* ( callee ret ) */
+    asm_branch(r_masm_call);
+    s1_set_mem(ret, asm_here());          /* return address: after the branch */
+    return callee;
+}
+static void masm_call(cell callee) { s1_set_mem(masm_call_fwd(), callee); }
+#else
+static void masm_exit(void) { asm_exit(); }
+static cell masm_call_fwd(void) { return emit_call_fwd(); }
+static void masm_call(cell callee) { asm_call(callee); }
+#endif
+
 static cell assemble_raw(const masm_tok_t *tk, int n) {
     const masm_tok_t none_tok = { MT_OTHER, int_val(R0_NONE), "", 0 };
     raw_nlabels = 0; raw_nrefs = 0;
@@ -1158,19 +1189,19 @@ static cell assemble_raw(const masm_tok_t *tk, int n) {
             } else if (mt_is(tok, "CALL")) {
                 if (op->kind == MT_WORD) {
                     /* symbolic managed-heap entry points (G1 STRING! primitives) */
-                    if (mt_is(op, "alloc")) asm_call(r_alloc);
-                    else if (mt_is(op, "collect")) asm_call(r_collect);
-                    else if (mt_is(op, "lookup")) asm_call(r_lookup);
-                    else if (mt_is(op, "set")) asm_call(r_set);         /* GLON-VOCAB-1 */
+                    if (mt_is(op, "alloc")) masm_call(r_alloc);
+                    else if (mt_is(op, "collect")) masm_call(r_collect);
+                    else if (mt_is(op, "lookup")) masm_call(r_lookup);
+                    else if (mt_is(op, "set")) masm_call(r_set);         /* GLON-VOCAB-1 */
                     /* TASK-ITER-1: ( block -- results.. count*16 ) the evaluator's own
                      * RUN-BLOCK (do's routine), so a library loop evaluates its
                      * blocks in the caller's context at constant return-stack depth */
-                    else if (mt_is(op, "run-block")) asm_call(r_run_block);
-                    else if (mt_is(op, "ESC_ANY")) asm_call(r_esc_any);
-                    else if (mt_is(op, "ESC_TRANSPORT")) asm_call(r_esc_transport);
-                    else raw_add_ref(emit_call_fwd(), op);
+                    else if (mt_is(op, "run-block")) masm_call(r_run_block);
+                    else if (mt_is(op, "ESC_ANY")) masm_call(r_esc_any);
+                    else if (mt_is(op, "ESC_TRANSPORT")) masm_call(r_esc_transport);
+                    else raw_add_ref(masm_call_fwd(), op);
                 }
-                else asm_call((int)op->ival);
+                else masm_call((int)op->ival);
             }
             continue;
         }
@@ -1178,7 +1209,7 @@ static cell assemble_raw(const masm_tok_t *tk, int n) {
         else if (mt_is(tok, "DROP")) asm_drop();
         else if (mt_is(tok, "@")) asm_fetch();
         else if (mt_is(tok, "!")) asm_store();
-        else if (mt_is(tok, "EXIT")) asm_exit();
+        else if (mt_is(tok, "EXIT")) masm_exit();
         else if (mt_is(tok, ">R")) asm_toR();
         else if (mt_is(tok, "R>")) asm_fromR();
         else if (mt_is(tok, "NONE")) asm_lit(R0_NONE);
@@ -4778,6 +4809,14 @@ cell r0_s1_init(void) {
     GCPROF_EMIT("subexpr", emit_subexpr());
     GCPROF_EMIT("block_eval", emit_block_eval());
     GCPROF_EMIT("main", emit_main());
+#ifndef R0S1_MASM_INLINE_LINKAGE
+    /* GLON-RUNTIME-EFFICIENCY-A: shared masm linkage (17 + 17 cells) */
+    r_masm_exit = asm_here();
+    asm_exit();                                   /* the frozen S1 EXIT */
+    r_masm_call = asm_here();                     /* ( callee ret -- ) */
+    asm_toR();                                    /* R.push(ret) */
+    asm_lit(REG_IP); asm_store();                 /* IP = callee */
+#endif
     emit_esc_any();
     emit_esc_transport();
     emit_esc_eq();

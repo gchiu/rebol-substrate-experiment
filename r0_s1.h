@@ -276,6 +276,20 @@ _Static_assert(GC_HEAP_LIMIT == R0S1_HEAP_BASE,
  * experiments/glon-masm). Not a memory-map change: no region moves. */
 #define R0S1_DS_RESERVE 256L
 #define R0S1_CODE_LIMIT (R0S1_DS_INIT - R0S1_DS_RESERVE)
+
+/* GLON-RUNTIME-EFFICIENCY-A: code cells of one masm EXIT and one masm CALL.
+ * By default masm code links through two shared runtime routines (a masm EXIT
+ * is a 5-cell branch to one copy of the frozen S1 EXIT; a masm CALL is
+ * `LIT callee LIT ret` and that branch, 9 cells) instead of the inline frozen
+ * sequences (17 and 21 cells).  -DR0S1_MASM_INLINE_LINKAGE restores the inline
+ * forms.  The runtime's own emitted code is unaffected. */
+#ifndef R0S1_MASM_INLINE_LINKAGE
+#define R0S1_MASM_EXIT_CELLS 5
+#define R0S1_MASM_CALL_CELLS 9
+#else
+#define R0S1_MASM_EXIT_CELLS 17
+#define R0S1_MASM_CALL_CELLS 21
+#endif
 /* Data-stack guard (2026-11-10). Every evaluation step enters the
  * evaluator's SUBEXPR routine; on entry it fail-stops (R0S1_HALT_DS_EXHAUSTED)
  * if SP is below the current world's floor: for the main world the end of

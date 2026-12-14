@@ -126,6 +126,44 @@ static int masm_emission(const char *path, long *cells, unsigned *fnv) {
     return 1;
 }
 
+#ifndef R0S1_MASM_INLINE_LINKAGE
+/* GLON-RUNTIME-EFFICIENCY-A: count the EXIT and CALL instructions inside the
+ * masm/raw blocks of the comment-stripped source in src (as masm_emission
+ * leaves it).  Strings are skipped; a masm block is `masm [ ... ]`,
+ * `masm N [ ... ]`, `raw [ ... ]` or `raw N [ ... ]` and holds no nested
+ * brackets. */
+static void count_linkage(long *exits, long *calls) {
+    *exits = 0; *calls = 0;
+    const char *p = src;
+    char prev[16] = "", prev2[16] = "";
+    int in_block = 0;
+    while (*p) {
+        if (*p == '"') { p++; while (*p && *p != '"') p++; if (*p) p++; continue; }
+        if (*p == '[' || *p == ']') {
+            if (*p == '[' && !in_block
+                && (!strcmp(prev, "raw") || !strcmp(prev, "masm") || ((!strcmp(prev2, "masm") || !strcmp(prev2, "raw"))
+                                             && prev[0] >= '0' && prev[0] <= '9')))
+                in_block = 1;
+            else if (*p == ']' && in_block) in_block = 0;
+            prev[0] = prev2[0] = 0;
+            p++;
+            continue;
+        }
+        if (*p == ' ' || *p == '\n' || *p == '\t' || *p == '\r') { p++; continue; }
+        const char *t = p;
+        while (*p && *p != ' ' && *p != '\n' && *p != '\t' && *p != '\r' && *p != '[' && *p != ']' && *p != '"') p++;
+        size_t len = (size_t)(p - t);
+        if (in_block) {
+            if (len == 4 && !strncmp(t, "EXIT", 4)) (*exits)++;
+            if (len == 4 && !strncmp(t, "CALL", 4)) (*calls)++;
+        }
+        strcpy(prev2, prev);
+        size_t k = len < sizeof prev - 1 ? len : sizeof prev - 1;
+        memcpy(prev, t, k); prev[k] = 0;
+    }
+}
+#endif
+
 int run_r0_s1_masm_tests(void) {
     r0_s1_init();
 
@@ -252,13 +290,85 @@ int run_r0_s1_masm_tests(void) {
             long cells = 0; unsigned fnv = 0;
             if (!masm_emission(lib[i].path, &cells, &fnv)) { printf("  13: cannot parse %s\n", lib[i].path); ok = 0; continue; }
             seen++;
+#ifndef R0S1_MASM_INLINE_LINKAGE
+            /* GLON-RUNTIME-EFFICIENCY-A: with the shared masm linkage the code
+             * differs from the reference by design.  The reference (inline)
+             * size, less 12 cells per EXIT (17 -> 5) and per CALL (21 -> 9)
+             * counted in the source, must be the emitted size exactly.  The
+             * inline build (-DR0S1_MASM_INLINE_LINKAGE) still checks the
+             * reference checksums below. */
+            {
+                long exits, calls;
+                count_linkage(&exits, &calls);
+                long want = lib[i].cells - (17 - R0S1_MASM_EXIT_CELLS) * exits - (21 - R0S1_MASM_CALL_CELLS) * calls;
+                if (cells != want) {
+                    printf("  13: %s emitted %ld cells, expected %ld (reference %ld, %ld EXIT, %ld CALL)\n",
+                           lib[i].path, cells, want, lib[i].cells, exits, calls);
+                    ok = 0;
+                }
+                continue;
+            }
+#endif
             if (cells != lib[i].cells || fnv != lib[i].fnv) {
                 printf("  13: %s emitted %ld cells fnv %08x, expected %ld %08x\n",
                        lib[i].path, cells, fnv, lib[i].cells, lib[i].fnv);
                 ok = 0;
             }
         }
+#ifndef R0S1_MASM_INLINE_LINKAGE
+        CHECK(ok && seen == 12 && probes_ok, "13: masm-emitted code for the shipped libraries is the reference size less 12 cells per EXIT and CALL (shared linkage)");
+#else
         CHECK(ok && seen == 12 && probes_ok, "13: masm-emitted code for the shipped libraries is identical to the pre-fix assembler (up to relocation)");
+#endif
+    }
+
+    /* 14: GLON-RUNTIME-EFFICIENCY-A linkage: masm CALL and EXIT keep the
+     * frozen calling convention (the same return-stack effect) in both the
+     * shared and the inline forms.  Run in a fresh session. */
+    r0_s1_init();
+    {
+        /* nested calls: f -> a -> b, each returning through EXIT */
+        eval("[ f: masm 1 [ LIT 16 DIV LIT SCRATCH_A ! CALL a LIT SCRATCH_A @ LIT 16 MUL ARITY 1 EXIT "
+             "  a: LIT SCRATCH_A @ LIT 10 MUL LIT SCRATCH_A ! CALL b LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A ! EXIT "
+             "  b: LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_A ! EXIT ] "
+             "  f 4 ]");
+        CHECK(N == 1 && got(0) == 43 && r0_s1_ran_cleanly(), "14a: nested masm calls return in order (((4*10)+2)+1 = 43)");
+
+        /* recursion through a label: depth n, counted on the way back */
+        eval("[ r: masm 1 [ LIT 16 DIV LIT SCRATCH_A ! LIT 0 LIT SCRATCH_B ! CALL down LIT SCRATCH_B @ LIT 16 MUL ARITY 1 EXIT "
+             "  down: LIT SCRATCH_A @ ZBRANCH down-done "
+             "    LIT SCRATCH_A @ LIT 1 SUB LIT SCRATCH_A ! CALL down "
+             "    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B ! "
+             "  down-done: EXIT ] "
+             "  r 200 ]");
+        CHECK(N == 1 && got(0) == 200 && r0_s1_ran_cleanly(), "14b: label recursion 200 deep unwinds through every EXIT (count 200)");
+
+        /* the return stack is balanced: the same RP before and after a run of
+         * the recursive word, repeated */
+        cell rp0 = s1_mem(REG_RP);
+        int same = 1;
+        for (int k = 0; k < 5; k++) {
+            eval("[ r 50 ]");
+            if (!(N == 1 && got(0) == 50 && s1_mem(REG_RP) == rp0)) same = 0;
+        }
+        CHECK(same, "14c: the return stack pointer is the same after each run (no leaked return addresses)");
+
+        /* masm -> CALL run-block -> Glon -> masm (re-entry through the evaluator) */
+        eval("[ g: masm 1 [ LIT 16 DIV LIT 1 ADD LIT 16 MUL ARITY 1 EXIT ] "
+             "  each: masm 1 [ CALL run-block DROP ARITY 1 EXIT ] "
+             "  each [ g g 40 ] ]");
+        CHECK(N == 1 && got(0) == 42 && r0_s1_ran_cleanly(), "14d: a masm word running a block that calls masm words returns correctly (42)");
+        CHECK(s1_mem(REG_RP) == rp0, "14d: the return stack is balanced after re-entry");
+
+        /* the linkage sizes are what raw_size assumes: a word of one EXIT
+         * after LIT/ARITY emits 4 + R0S1_MASM_EXIT_CELLS cells */
+        cell h0 = asm_here();
+        eval("[ tiny: masm 0 [ LIT 0 ARITY 1 EXIT ] ]");
+        CHECK(asm_here() - h0 == 4 + R0S1_MASM_EXIT_CELLS, "14e: EXIT emits R0S1_MASM_EXIT_CELLS cells");
+        h0 = asm_here();
+        eval("[ tc: masm 0 [ CALL tc-x LIT 0 ARITY 1 EXIT tc-x: EXIT ] ]");
+        CHECK(asm_here() - h0 == R0S1_MASM_CALL_CELLS + 4 + 2 * R0S1_MASM_EXIT_CELLS, "14e: CALL emits R0S1_MASM_CALL_CELLS cells");
+        CHECK(one("[ tc ]") == 0, "14e: the measured word runs");
     }
 
     if (failures == 0) printf("all MASM-surface tests passed\n");
