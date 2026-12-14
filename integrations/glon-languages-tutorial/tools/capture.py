@@ -232,6 +232,16 @@ def settings(fr, **changes):
     fr.page.wait_for_timeout(500)
 
 
+def badge_shot(pg, name):
+    """Close-up of the account indicator at the top of the page (pilot-10)."""
+    b = pg.locator("#account-badge").bounding_box()
+    if not b:
+        print("no account badge for", name)
+        return
+    x = max(0, b["x"] - 16)
+    shot(pg, name, clip={"x": x, "y": 0, "width": min(1280 - x, b["width"] + 32), "height": b["y"] + b["height"] + 12})
+
+
 def desktop(p, user, pw):
     br = p.chromium.launch()
     ctx = br.new_context(**ctx_kw())
@@ -361,10 +371,12 @@ def desktop(p, user, pw):
     pg.wait_for_timeout(1500)
     print("offline status", pg.evaluate("Cloud.status()"))
     shot(pg, "d27-sync-pending", clip={"x": 0, "y": 420, "width": 330, "height": 480})
+    badge_shot(pg, "d32-badge-pending")
     ctx.set_offline(False)
     pg.locator("button:visible", has_text="Sync").first.click()
     print("online status", wait_cloud(pg, ("Synced.",)))
     shot(pg, "d28-synced", clip={"x": 0, "y": 420, "width": 330, "height": 480})
+    badge_shot(pg, "d33-badge-saved")
     ctx.storage_state(path=os.path.join(WORK, "desktop-state.json"))
     br.close()
 
@@ -436,12 +448,13 @@ def preview(p):
 
 
 
-def prompts(p):
-    """Classroom: a structured prompt (instruction, sentence, encouragement) on an FSI 25 card."""
+def prompts(p, user, pw):
+    """Classroom: a structured prompt (instruction, sentence, encouragement) on an FSI 25 card.
+    Signs in first: since pilot-09 the signed-out Learn page hides the units."""
     br = p.chromium.launch()
     pg = br.new_context(**ctx_kw()).new_page()
-    pg.goto(BASE + "/student/", wait_until="networkidle")
-    pg.wait_for_timeout(2000)
+    print("prompts status", sign_in(pg, user, pw))
+    pg.wait_for_timeout(1000)
     pg.locator(".unit-item", has_text="Upper-Intermediate").first.click()
     pg.wait_for_timeout(800)
     open_lesson(pg, "fsi-original-25-day-01")
@@ -499,7 +512,7 @@ def video(p, user, pw):
     pg.locator("button", has_text="Sign in").first.click()
     pg.wait_for_timeout(6000)
     wait_cloud(pg)
-    say("Signed in. Your progress is saved to the class server.", 3)
+    say("Signed in: your name is at the top. Your progress is saved to the class server.", 3)
     say("Main units are on the left. Chapters and lessons are on the right.", 3)
     open_lesson(pg, LESSON)
     say("Each lesson starts with its goals. Press Start.", 3)
@@ -559,7 +572,7 @@ def video(p, user, pw):
     say("A session ends after 30 cards or five minutes. Again cards come back a few cards later.", 4.5)
     pg.click("#tab-learn")
     wait_cloud(pg, ("Synced.",))
-    say("When the cloud panel says Synced., everything is saved on the class server.", 4)
+    say("When the box at the top says ✓ Saved to your account, everything is on the class server.", 4)
     br.close()
     with open(os.path.join(WORK, "frames.json"), "w") as f:
         json.dump(frames, f, ensure_ascii=False, indent=1)
@@ -571,11 +584,15 @@ def main():
         if os.environ.get("TUT_ONLY_VIDEO") == "1":  # re-record the video only
             video(p, *create_demo(p, "demo-account-video.json"))
             return
-        user, pw = create_demo(p)
-        desktop(p, user, pw)
-        fresh_browser(p, user, pw)
-        mobile(p, user, pw)
-        prompts(p)
+        if os.environ.get("TUT_RESUME") == "prompts":  # continue an interrupted run with its demo account
+            d = json.load(open(os.path.join(WORK, "demo-account.json")))
+            user, pw = d["username"], d["password"]
+        else:
+            user, pw = create_demo(p)
+            desktop(p, user, pw)
+            fresh_browser(p, user, pw)
+            mobile(p, user, pw)
+        prompts(p, user, pw)
         preview(p)
         if os.environ.get("TUT_SKIP_VIDEO") != "1":
             # A second, untouched account, so the video starts from a new learner.
