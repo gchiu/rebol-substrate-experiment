@@ -1,0 +1,10 @@
+preflight ok: live 20261214-srs9-pilot-10, candidate 20261215-srs9-pilot-11, 13394 MB free
+plan: build /var/tmp/glon-card-accounts-stage/web.pilot11-20261215T212126Z with tutorial tut-20261216a; back up DB and app; stop glon-accounts-staging.service; swap app and web; start; smoke test
+source: /home/graham/.cache/agent-tmp/p11dep.d2CU/src/tutorial/site/student
+target: /var/tmp/glon-card-accounts-stage/web.pilot11-20261215T212126Z/student
+installed; previous tutorial kept in /var/tmp/glon-card-accounts-stage/web.pilot11-20261215T212126Z/student/tutorial.bak-20261215T212127Z
+d096412f480816d9cf91c7dd32ede38cca17393500dde9539d14e7c1ac0fc531  /var/tmp/glon-card-accounts-stage/web.pilot11-20261215T212126Z/student/tutorial.html
+db backup ok [('active', 5), ('archived', 224), ('quarantined', 17)]
+active
+20261215-srs9-pilot-11
+deployed 20261215-srs9-pilot-11 at 20261215T212126Z. Rollback: rollback-pilot11.sh 20261215T212126Z

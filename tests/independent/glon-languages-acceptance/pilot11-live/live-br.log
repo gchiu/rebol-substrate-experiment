@@ -1,0 +1,78 @@
+== U. port of the candidate's browser.js
+PASS U student signed in
+PASS U seed progress
+PASS U progress visible
+PASS U account settings shows Change password
+PASS U empty form: 'Enter your current password'
+PASS U short password: '8-128 bytes'
+PASS U mismatch: 'do not match'
+PASS U same password: 'different from your current password'
+PASS U badge still names the student
+PASS U session and progress kept after the change
+PASS U offline verifier removed after the change
+PASS U signed out: 'Sign in to study'
+PASS U signed out: name not visible
+PASS U old password refused in the UI
+PASS U new password signs in
+PASS U second student sees nothing of the first
+PASS U first student's local scope kept separately
+PASS U no page errors (student)
+PASS U reset student progress seeded
+PASS U teacher row shows active
+PASS U teacher prompt asks for a temporary password
+PASS U teacher status: sessions revoked, must change
+PASS U teacher page shows neither password
+PASS U old tab locked after the reset
+PASS U forced change: mustChangePassword
+PASS U forced change panel
+PASS U forced change hides progress
+PASS U forced change: no 'Saved to your account'
+PASS U forced change: sync refused 403 'password change required'
+PASS U forced form: mismatch message
+PASS U forced change cleared
+PASS U progress view back
+PASS U progress kept after forced change
+PASS U no offline verifier after forced change
+PASS U temporary password no longer works
+PASS U final password works
+PASS U no page errors (reset)
+== X1 another device after a self-service change
+PASS X1 device X: service worker controls the page
+PASS X1 device X signed in
+  lesson fsi-01-day-01 complete 28 s
+PASS X1 device X completes a lesson online
+PASS X1 device X holds an offline verifier
+PASS X1 device Y changed the password
+PASS X1 device X offline: unlock form offered
+  unlock with the NEW password on device X: {'signedIn': False, 'offline': False, 'locked': False, 'mustChangePassword': False, 'id': None, 'name': '', 'profileId': None}
+  unlock with the OLD password on device X: {'signedIn': True, 'offline': True, 'locked': False, 'mustChangePassword': False, 'id': '275', 'name': 'X One aa0ed5', 'profileId': 'learner-4ni1mra'}
+FINDING X1 limitation: after a password change on another device, device X still unlocks offline with the OLD password (its verifier cannot be revoked until it reconnects); the new password does not unlock it {"new_unlocks": false, "old_unlocks": true}
+  lesson fsi-01-day-02 NOT-COMPLETE 110 s
+  offline lesson finished: False
+PASS X1 device X studied offline and queued the progress
+  device X back online: {'signedIn': False, 'offline': False, 'locked': False, 'mustChangePassword': False, 'id': None, 'name': '', 'profileId': None} Sign in to study. Progress is hidden until you sign in.
+PASS X1 device X back online: revoked session is not treated as signed in
+PASS X1 device X never claims Synced. with a revoked session
+PASS X1 device X keeps the offline queue while signed out
+FINDING X1 limitation: device X keeps the stale offline verifier after reconnecting with a revoked session (until it next signs in) {}
+PASS X1 lesson completed before the change is on the server
+PASS X1 progress studied offline on device X reaches the account after signing in with the new password
+PASS X1 device X queue empties
+  device X verifier after signing in again: True
+== X2 teacher reset while the device has unsynchronised progress
+  lesson fsi-01-day-01 complete 27 s
+PASS X2 lesson completed while saves fail
+PASS X2 device has queued changes
+PASS X2 teacher reset
+PASS X2 after reset the device is signed out
+PASS X2 queue kept after the revoked session
+PASS X2 forced change screen
+PASS X2 queue kept during the forced change
+PASS X2 the queued lesson reaches the account after the forced change
+PASS X2 queue empties
+== X3 forced change on a phone
+PASS X3 phone: forced-change form fits the screen
+PASS X3 phone: forced change completes
+PASS disposable accounts quarantined
+
+AM01_BROWSER PASS: 62 ok, 0 failed, 2 findings
