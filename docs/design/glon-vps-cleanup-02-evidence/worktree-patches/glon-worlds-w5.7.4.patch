@@ -1,0 +1,2088 @@
+diff --git a/deploy/glon-worlds/pwa/app.css b/deploy/glon-worlds/pwa/app.css
+index 6ffcda2d..0134559c 100644
+--- a/deploy/glon-worlds/pwa/app.css
++++ b/deploy/glon-worlds/pwa/app.css
+@@ -606,7 +606,7 @@
+     background: var(--panel);
+     color: var(--text);
+   }
+-  .member-list { display: grid; gap: .3rem; max-height: 14rem; overflow: auto; }
++  .member-list { display: grid; gap: .3rem; }
+   .member-row {
+     display: flex;
+     align-items: center;
+@@ -625,6 +625,94 @@
+   .member-row .member-role { color: var(--muted); font-size: .7rem; }
+   .admin-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+   #admin-hint { margin: 0; color: var(--muted); font-size: .75rem; }
++  .admin-home { display: grid; gap: .5rem; }
++  .admin-home-grid { display: grid; gap: .45rem; }
++  .admin-action {
++    display: grid;
++    gap: .15rem;
++    text-align: left;
++    padding: .55rem .65rem;
++    border: 1px solid #3a6488;
++    border-radius: .4rem;
++    background: var(--panel);
++    color: var(--text);
++    cursor: pointer;
++  }
++  .admin-action strong { font-size: .9rem; }
++  .admin-action span { color: var(--muted); font-size: .75rem; }
++  .admin-action.primary { border-color: #5aa9df; background: #17384f; }
++  .admin-workspace { display: grid; gap: .6rem; }
++  .admin-workspace[hidden], .admin-home[hidden] { display: none; }
++  .admin-lead { margin: 0; color: var(--muted); font-size: .8rem; }
++  .admin-pane-head, .admin-pane-subhead {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: .5rem;
++  }
++  .admin-pane-subhead { margin-top: .2rem; }
++  .admin-pane-head h3, .admin-pane-subhead h4 { margin: 0; font-size: .95rem; }
++  .admin-message { margin: 0; padding: .35rem .45rem; border-radius: .3rem; font-size: .78rem; }
++  .admin-message.info { color: #cfe8ff; background: #173247; }
++  .admin-message.success { color: #c9f7d4; background: #173d25; }
++  .admin-message.error { color: #ffd1d1; background: #4a2020; }
++  .admin-message[hidden] { display: none; }
++  .admin-list { display: grid; gap: .35rem; }
++  .admin-list-row { align-items: flex-start; }
++  .admin-list-row .member-name {
++    flex: 1 1 8rem;
++    white-space: normal;
++    overflow-wrap: anywhere;
++  }
++  .admin-list-row .member-role { flex: 1 1 10rem; }
++  .admin-form { display: grid; gap: .45rem; }
++  .admin-inline-form { margin-top: .4rem; }
++  .admin-advanced {
++    border: 1px solid #223445;
++    border-radius: .3rem;
++    padding: .35rem .45rem;
++  }
++  .admin-advanced summary { cursor: pointer; color: #b9cce0; font-size: .8rem; }
++  .admin-advanced label { margin-top: .35rem; }
++  .admin-primary { width: 100%; }
++  .admin-small { font-size: .78rem; padding: .25rem .45rem; }
++  .admin-small.danger { border-color: #8a4a4a; color: #ffd1d1; }
++  .admin-link-button {
++    justify-self: start;
++    background: transparent;
++    border: 0;
++    color: #8ecbf3;
++    padding: 0;
++    text-decoration: underline;
++    cursor: pointer;
++    font-size: .8rem;
++  }
++  .admin-invite-link { width: 100%; }
++  .admin-result {
++    display: grid;
++    gap: .4rem;
++    padding: .5rem;
++    border: 1px solid #2e5a7a;
++    border-radius: .4rem;
++    background: #102a3c;
++  }
++  .admin-result[hidden] { display: none; }
++  .admin-result h4 { margin: 0; font-size: .85rem; }
++  .admin-muted { margin: 0; color: var(--muted); font-size: .78rem; }
++  .admin-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
++  .admin-detail {
++    display: grid;
++    gap: .45rem;
++    margin-top: .5rem;
++    padding-top: .5rem;
++    border-top: 1px solid #223445;
++  }
++  @media (max-width: 40rem) {
++    .admin-home-grid, .admin-workspace, .admin-form { grid-template-columns: 1fr; }
++    .admin-action { width: 100%; }
++    .admin-pane-head, .admin-pane-subhead { flex-wrap: wrap; }
++    .admin-list-row { flex-wrap: wrap; }
++  }
+   @media (max-width: 48rem) {
+     .workspace { flex-direction: column; }
+     #groups-panel {
+diff --git a/deploy/glon-worlds/pwa/index.html b/deploy/glon-worlds/pwa/index.html
+index 9d9319ed..5c79e928 100644
+--- a/deploy/glon-worlds/pwa/index.html
++++ b/deploy/glon-worlds/pwa/index.html
+@@ -72,28 +72,12 @@
+ <div id="admin-panel" hidden>
+   <div class="admin-card" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+     <div class="admin-head">
+-      <h2 id="admin-title">Group administration</h2>
++      <h2 id="admin-title">Administration</h2>
+       <button id="admin-close" type="button">Close</button>
+     </div>
+     <p id="admin-hint" hidden></p>
+-    <form id="create-group-form">
+-      <h3>Create group</h3>
+-      <label>Name<input id="new-group-name" maxlength="64" required></label>
+-      <label>Slug<input id="new-group-slug" maxlength="32" pattern="[a-z0-9-]+" required></label>
+-      <label>Description<textarea id="new-group-desc" rows="2" maxlength="200"></textarea></label>
+-      <button type="submit" id="create-group-button">Create group</button>
+-    </form>
+-    <div id="members-section">
+-      <h3>Members of <span id="admin-group-name">general</span></h3>
+-      <div id="member-list" class="member-list"></div>
+-      <form id="add-member-form">
+-        <label>Username<input id="member-username" maxlength="64" autocomplete="off"></label>
+-        <button type="submit" id="add-member-button">Add member</button>
+-      </form>
+-      <div class="admin-actions">
+-        <button id="archive-group" type="button">Archive group</button>
+-      </div>
+-    </div>
++    <div id="admin-home" class="admin-home"></div>
++    <div id="admin-workspace" class="admin-workspace" hidden></div>
+   </div>
+ </div>
+ </div>
+@@ -162,18 +146,6 @@ const groupManageEl = document.getElementById("group-manage");
+ const adminPanelEl = document.getElementById("admin-panel");
+ const adminCloseEl = document.getElementById("admin-close");
+ const adminHintEl = document.getElementById("admin-hint");
+-const createGroupFormEl = document.getElementById("create-group-form");
+-const createGroupBtn = document.getElementById("create-group-button");
+-const newGroupNameEl = document.getElementById("new-group-name");
+-const newGroupSlugEl = document.getElementById("new-group-slug");
+-const newGroupDescEl = document.getElementById("new-group-desc");
+-const membersSectionEl = document.getElementById("members-section");
+-const adminGroupNameEl = document.getElementById("admin-group-name");
+-const memberListEl = document.getElementById("member-list");
+-const addMemberFormEl = document.getElementById("add-member-form");
+-const addMemberBtn = document.getElementById("add-member-button");
+-const memberUsernameEl = document.getElementById("member-username");
+-const archiveGroupEl = document.getElementById("archive-group");
+ let replyTarget = null;
+ 
+ function status(message, kind) {
+@@ -308,6 +280,16 @@ function renderReplyBanner() {
+   replyBannerEl.hidden = false;
+ }
+ 
++async function apiFetch(url, opts) {
++  if (typeof gwWorkerResponse === "function") {
++    try {
++      const res = await gwWorkerResponse(url, opts);
++      if (res) return res;
++    } catch (_) {}
++  }
++  return fetch(url, opts);
++}
++
+ async function readJson(res) {
+   if (!res.ok) throw await parseError(res);
+   return res.json();
+@@ -370,136 +352,12 @@ function clearAdmin() {
+   adminHintEl.hidden = true;
+ }
+ 
+-async function openAdmin() {
++async function openAdmin(pane) {
+   if (!isAdmin() || !currentGroupInfo) return;
+   adminPanelEl.hidden = false;
+-  newGroupNameEl.value = "";
+-  newGroupSlugEl.value = "";
+-  newGroupDescEl.value = "";
+-  adminGroupNameEl.textContent = groupName(currentGroupInfo);
+-  addMemberFormEl.hidden = currentGroup === DEFAULT_GROUP;
+-  archiveGroupEl.hidden = currentGroup === DEFAULT_GROUP || currentGroupInfo.archived;
+-  await loadMembers();
+-  if (typeof loadAdminUsers === "function") await loadAdminUsers();
+-  if (typeof loadInvites === "function") await loadInvites();
+-  newGroupNameEl.focus();
+-}
+-
+-async function loadMembers() {
+-  memberListEl.replaceChildren();
+-  try {
+-    const res = await fetch("/api/groups?members=" + encodeURIComponent(currentGroup), {
+-      cache: "no-store", headers: { Accept: "application/json" }
+-    });
+-    const data = await readJson(res);
+-    const members = Array.isArray(data.members) ? data.members : [];
+-    if (!members.length) {
+-      const p = document.createElement("p");
+-      p.textContent = currentGroup === DEFAULT_GROUP
+-        ? "No explicit member rows." : "No members.";
+-      memberListEl.append(p);
+-      return;
+-    }
+-    for (const m of members) {
+-      const row = document.createElement("div");
+-      row.className = "member-row";
+-      const name = document.createElement("span");
+-      name.className = "member-name";
+-      name.textContent = String(m.display_name || m.username || m.user_id);
+-      const role = document.createElement("span");
+-      role.className = "member-role";
+-      role.textContent = String(m.role || "member");
+-      row.append(name, role);
+-      if (currentGroup !== DEFAULT_GROUP) {
+-        const remove = document.createElement("button");
+-        remove.type = "button";
+-        remove.textContent = "Remove";
+-        remove.addEventListener("click", function () {
+-          removeMember(String(m.username || ""));
+-        });
+-        row.append(remove);
+-      }
+-      memberListEl.append(row);
+-    }
+-  } catch (e) {
+-    adminHintEl.hidden = false;
+-    adminHintEl.textContent = "Members unavailable: " + String(e.message || e);
+-  }
+-}
+-
+-async function groupPost(payload) {
+-  const res = await fetch("/api/groups", {
+-    method: "POST",
+-    cache: "no-store",
+-    headers: {
+-      "Content-Type": "application/json",
+-      Accept: "application/json",
+-      "X-CSRF-Token": String(csrfToken || "")
+-    },
+-    body: JSON.stringify(Object.assign({ csrf: csrfToken }, payload))
+-  });
+-  return readJson(res);
+-}
+-
+-async function createGroup() {
+-  const name = newGroupNameEl.value.trim();
+-  const slug = newGroupSlugEl.value.trim().toLowerCase();
+-  const description = newGroupDescEl.value.trim();
+-  if (!name) { adminHintEl.hidden = false; adminHintEl.textContent = "Name is required."; return; }
+-  if (!/^[a-z0-9-]{1,32}$/.test(slug)) {
+-    adminHintEl.hidden = false;
+-    adminHintEl.textContent = "Slug must be 1–32 characters: a-z, 0-9 or -.";
+-    return;
+-  }
+-  createGroupBtn.disabled = true;
+-  adminHintEl.hidden = false;
+-  adminHintEl.textContent = "Creating group…";
+-  try {
+-    await groupPost({ action: "create", slug, name, description });
+-    await loadGroups();
+-    clearAdmin();
+-    await selectGroup(slug, { force: true });
+-    status("Group created.", "success");
+-  } catch (e) {
+-    adminHintEl.textContent = String(e.message || e);
+-  } finally {
+-    createGroupBtn.disabled = false;
+-  }
+-}
+-
+-async function removeMember(username) {
+-  if (!username || !isAdmin()) return;
+-  adminHintEl.hidden = false;
+-  adminHintEl.textContent = "Removing " + username + "…";
+-  try {
+-    await groupPost({ action: "remove", group: currentGroup, username });
+-    adminHintEl.textContent = "Member removed.";
+-    await loadMembers();
+-  } catch (e) {
+-    adminHintEl.textContent = String(e.message || e);
+-  }
+-}
+-
+-async function archiveCurrent() {
+-  if (!isAdmin() || currentGroup === DEFAULT_GROUP) return;
+-  if (!window.confirm("Archive “" + groupName(currentGroupInfo) +
+-                      "”? It becomes read-only for members.")) return;
+-  archiveGroupEl.disabled = true;
+-  adminHintEl.hidden = false;
+-  adminHintEl.textContent = "Archiving…";
+-  try {
+-    await groupPost({ action: "archive", slug: currentGroup });
+-    await loadGroups();
+-    currentGroupInfo = groupBySlug(currentGroup);
+-    renderGroups();
+-    renderGroupChrome();
+-    adminHintEl.textContent = "Group archived. It is now read-only.";
+-    await selectGroup(currentGroup, { force: true });
+-  } catch (e) {
+-    adminHintEl.textContent = String(e.message || e);
+-  } finally {
+-    archiveGroupEl.disabled = false;
+-  }
++  adminHintEl.hidden = true;
++  if (typeof renderAdminHome === "function") renderAdminHome();
++  if (pane && typeof showAdminPane === "function") showAdminPane(pane);
+ }
+ 
+ function clearReply() {
+@@ -1744,12 +1602,11 @@ async function doLogout() {
+   setAuthBusy(true);
+   logoutEl.disabled = true;
+   try {
+-    await fetch("/api/auth/logout", {
++    await apiFetch("/api/auth/logout", {
+       method: "POST",
+       headers: {
+         "Content-Type": "application/json",
+-        Accept: "application/json",
+-        "X-CSRF-Token": String(csrfToken || "")
++        Accept: "application/json"
+       },
+       body: JSON.stringify({ csrf: csrfToken })
+     });
+@@ -1835,13 +1692,12 @@ async function older() {
+ }
+ 
+ async function uploadImage(file) {
+-  const prepRes = await fetch("/api/images/prepare", {
++  const prepRes = await apiFetch("/api/images/prepare", {
+     method: "POST",
+     cache: "no-store",
+     headers: {
+       "Content-Type": "application/json",
+-      Accept: "application/json",
+-      "X-CSRF-Token": String(csrfToken || "")
++      Accept: "application/json"
+     },
+     body: JSON.stringify({ csrf: csrfToken })
+   });
+@@ -1850,7 +1706,7 @@ async function uploadImage(file) {
+   if (!prep || typeof prep.upload !== "string") {
+     throw new Error("Malformed upload preparation.");
+   }
+-  const upRes = await fetch(prep.upload, {
++  const upRes = await apiFetch(prep.upload, {
+     method: "PUT",
+     cache: "no-store",
+     headers: {
+@@ -1900,11 +1756,10 @@ async function send() {
+     if (image) payload.image = image;
+     if (preview) payload.preview = preview;
+     if (replyTarget) payload.reply_to = replyTarget.id;
+-    const res = await fetch(`/api/messages`, {
++    const res = await apiFetch(`/api/messages`, {
+       method: "POST",
+       headers: {
+-        "Content-Type": "application/json", Accept: "application/json",
+-        "X-CSRF-Token": String(csrfToken || "")
++        "Content-Type": "application/json", Accept: "application/json"
+       },
+       body: JSON.stringify(payload)
+     });
+@@ -1935,21 +1790,12 @@ async function send() {
+ olderEl.addEventListener("click", older);
+ refreshEl.addEventListener("click", () => refresh());
+ replyCancelEl.addEventListener("click", clearReply);
+-groupNewEl.addEventListener("click", openAdmin);
+-groupManageEl.addEventListener("click", openAdmin);
++groupNewEl.addEventListener("click", () => openAdmin("create"));
++groupManageEl.addEventListener("click", () => openAdmin());
+ adminCloseEl.addEventListener("click", clearAdmin);
+ adminPanelEl.addEventListener("click", (ev) => {
+   if (ev.target === adminPanelEl) clearAdmin();
+ });
+-createGroupFormEl.addEventListener("submit", (ev) => {
+-  ev.preventDefault();
+-  createGroup();
+-});
+-addMemberFormEl.addEventListener("submit", (ev) => {
+-  ev.preventDefault();
+-  if (typeof addMember === "function") addMember();
+-});
+-archiveGroupEl.addEventListener("click", archiveCurrent);
+ document.addEventListener("keydown", (ev) => {
+   if (ev.key !== "Escape") return;
+   if (!adminPanelEl.hidden) clearAdmin();
+diff --git a/deploy/glon-worlds/pwa/sw.js b/deploy/glon-worlds/pwa/sw.js
+index 759948b9..9fd4e89f 100644
+--- a/deploy/glon-worlds/pwa/sw.js
++++ b/deploy/glon-worlds/pwa/sw.js
+@@ -10,7 +10,7 @@
+  */
+ "use strict";
+ 
+-const CACHE_VERSION = "w5.7-c-4";
++const CACHE_VERSION = "w5.7-c-5";
+ const CACHE_NAME = "glon-worlds-static-" + CACHE_VERSION;
+ const PRECACHE = [
+   "/",
+diff --git a/examples/glon-worlds-g3b/web/app-admin.js b/examples/glon-worlds-g3b/web/app-admin.js
+index 24dea06e..e5ad931b 100644
+--- a/examples/glon-worlds-g3b/web/app-admin.js
++++ b/examples/glon-worlds-g3b/web/app-admin.js
+@@ -1,373 +1,892 @@
+ "use strict";
+-(function () {
+-  const card = document.querySelector("#admin-panel .admin-card");
+-  if (!card) return;
+-  const section = document.createElement("div");
+-  section.id = "registered-users-section";
+-  const heading = document.createElement("h3");
+-  heading.textContent = "Registered users";
+-  const label = document.createElement("label");
+-  label.textContent = "Search";
+-  const search = document.createElement("input");
+-  search.id = "user-search";
+-  search.maxLength = 64;
+-  search.autocomplete = "off";
+-  search.placeholder = "Username or display name";
+-  label.append(search);
+-  const list = document.createElement("div");
+-  list.id = "user-list";
+-  list.className = "member-list";
+-  section.append(heading, label, list);
+-  card.append(section);
+-
+-  const inviteSection = document.createElement("div");
+-  inviteSection.id = "invite-section";
+-  const inviteHeading = document.createElement("h3");
+-  inviteHeading.textContent = "Invite user";
+-  const inviteLabelLabel = document.createElement("label");
+-  inviteLabelLabel.textContent = "Label (optional)";
+-  const inviteLabel = document.createElement("input");
+-  inviteLabel.id = "invite-label";
+-  inviteLabel.maxLength = 64;
+-  inviteLabel.autocomplete = "off";
+-  inviteLabelLabel.append(inviteLabel);
+-  const inviteDaysLabel = document.createElement("label");
+-  inviteDaysLabel.textContent = "Expiry (days)";
+-  const inviteDays = document.createElement("input");
+-  inviteDays.id = "invite-days";
+-  inviteDays.type = "number";
+-  inviteDays.min = "1";
+-  inviteDays.max = "365";
+-  inviteDays.value = "7";
+-  inviteDaysLabel.append(inviteDays);
+-  const inviteGroupLabel = document.createElement("label");
+-  inviteGroupLabel.textContent = "Add to group";
+-  const inviteGroup = document.createElement("select");
+-  inviteGroup.id = "invite-group";
+-  inviteGroupLabel.append(inviteGroup);
+-  const inviteCreate = document.createElement("button");
+-  inviteCreate.type = "button";
+-  inviteCreate.id = "invite-create";
+-  inviteCreate.textContent = "Generate invitation";
+-  const inviteResult = document.createElement("div");
+-  inviteResult.id = "invite-result";
+-  inviteResult.hidden = true;
+-  const inviteCode = document.createElement("input");
+-  inviteCode.id = "invite-code";
+-  inviteCode.readOnly = true;
+-  const inviteLink = document.createElement("input");
+-  inviteLink.id = "invite-link";
+-  inviteLink.readOnly = true;
+-  const inviteCopyCode = document.createElement("button");
+-  inviteCopyCode.type = "button";
+-  inviteCopyCode.textContent = "Copy code";
+-  const inviteCopyLink = document.createElement("button");
+-  inviteCopyLink.type = "button";
+-  inviteCopyLink.textContent = "Copy link";
+-  inviteResult.append(inviteCode, inviteLink, inviteCopyCode, inviteCopyLink);
+-  const inviteList = document.createElement("div");
+-  inviteList.id = "invite-list";
+-  inviteList.className = "member-list";
+-  inviteSection.append(inviteHeading, inviteLabelLabel, inviteDaysLabel,
+-    inviteGroupLabel, inviteCreate, inviteResult, inviteList);
+-  card.append(inviteSection);
+-})();
+-
+-let adminSearchTimer = null;
+-
+-function adminUserSearch() {
+-  return document.getElementById("user-search");
+-}
+-
+-function adminUserList() {
+-  return document.getElementById("user-list");
+-}
+-
+-async function addMemberToGroup(username) {
+-  const name = String(username || "").trim();
+-  if (!name) {
+-    adminHintEl.hidden = false;
+-    adminHintEl.textContent = "Username is required.";
+-    return;
++
++/* POST/PUT transport through a tiny same-origin worker.  Chromium adds enough
++ * client-hint headers that a normal POST can exceed the Glon HTTP host's
++ * 16-request-header cap, dropping the session cookie.  A worker request carries
++ * no referrer/client hints and stays under the cap.  The normal fetch remains
++ * the fallback when workers are unavailable. */
++const gwWorkerSource = [
++  "onmessage=async function(e){",
++  "var d=e.data;",
++  "try{",
++  "var r=await fetch(d.url,{method:d.method||'POST',credentials:'include',headers:d.headers||{},body:d.body});",
++  "var text=await r.text();",
++  "postMessage({id:d.id,status:r.status,text:text});",
++  "}catch(err){postMessage({id:d.id,error:String(err)});}",
++  "};"
++].join("");
++let gwWorker = null;
++let gwWorkerSeq = 0;
++const gwWorkerPending = new Map();
++
++function gwGetWorker() {
++  if (gwWorker) return gwWorker;
++  if (typeof Worker === "undefined" || typeof Blob === "undefined") return null;
++  try {
++    const url = URL.createObjectURL(new Blob([gwWorkerSource], { type: "text/javascript" }));
++    gwWorker = new Worker(url);
++    gwWorker.onmessage = function (event) {
++      const pending = gwWorkerPending.get(event.data.id);
++      if (!pending) return;
++      gwWorkerPending.delete(event.data.id);
++      pending(event.data.error ? null : { status: event.data.status, text: event.data.text });
++    };
++    gwWorker.onerror = function () {
++      const pending = Array.from(gwWorkerPending.values());
++      gwWorkerPending.clear();
++      gwWorker = null;
++      for (const done of pending) done(null);
++    };
++  } catch (e) {
++    gwWorker = null;
+   }
+-  if (!currentGroupInfo || currentGroupInfo.archived) {
+-    adminHintEl.hidden = false;
+-    adminHintEl.textContent = "This group is archived and read-only.";
+-    return;
++  return gwWorker;
++}
++
++async function gwWorkerResponse(url, init) {
++  init = init || {};
++  const method = String(init.method || "GET").toUpperCase();
++  if (method === "GET" || method === "HEAD") return null;
++  const worker = gwGetWorker();
++  if (!worker) return null;
++  const id = ++gwWorkerSeq;
++  const result = await new Promise(function (resolve) {
++    const timer = setTimeout(function () {
++      gwWorkerPending.delete(id);
++      resolve(null);
++    }, 15000);
++    gwWorkerPending.set(id, function (value) {
++      clearTimeout(timer);
++      resolve(value);
++    });
++    try {
++      worker.postMessage({
++        id: id,
++        url: String(url),
++        method: method,
++        headers: init.headers || {},
++        body: init.body === undefined ? null : init.body
++      });
++    } catch (e) {
++      gwWorkerPending.delete(id);
++      clearTimeout(timer);
++      resolve(null);
++    }
++  });
++  if (!result) return null;
++  return {
++    ok: result.status >= 200 && result.status < 300,
++    status: result.status,
++    headers: { get: function () { return null; } },
++    json: async function () { return JSON.parse(result.text); },
++    text: async function () { return result.text; }
++  };
++}
++if (typeof window !== "undefined") window.gwWorkerResponse = gwWorkerResponse;
++
++let adminState = {
++  pane: "home",
++  selectedUser: null,
++  selectedGroup: null,
++  messageEl: null,
++  searchTimer: null
++};
++
++function adminEl(tag, cls, text) {
++  const node = document.createElement(tag);
++  if (cls) node.className = cls;
++  if (text !== undefined && text !== null) node.textContent = String(text);
++  return node;
++}
++
++function adminButton(text, cls) {
++  const button = document.createElement("button");
++  button.type = "button";
++  if (cls) button.className = cls;
++  button.textContent = text;
++  return button;
++}
++
++function adminSetMessage(node, text, kind) {
++  if (!node) return;
++  node.hidden = !text;
++  node.textContent = text || "";
++  node.className = "admin-message" + (kind ? " " + kind : "");
++}
++
++async function adminError(res) {
++  let message = "Request failed (" + res.status + ")";
++  try {
++    const data = await res.json();
++    if (data && data.error) message = String(data.error);
++  } catch (e) {}
++  const error = new Error(message);
++  error.status = res.status;
++  return error;
++}
++
++async function adminJson(res) {
++  if (!res.ok) throw await adminError(res);
++  return res.json();
++}
++
++async function adminGroupPost(payload) {
++  const options = {
++    method: "POST",
++    cache: "no-store",
++    headers: {
++      "Content-Type": "application/json",
++      Accept: "application/json"
++    },
++    body: JSON.stringify(Object.assign({ csrf: csrfToken }, payload))
++  };
++  const res = (await gwWorkerResponse("/api/groups", options)) || await fetch("/api/groups", options);
++  return adminJson(res);
++}
++
++async function adminInvitePost(payload) {
++  const options = {
++    method: "POST",
++    cache: "no-store",
++    headers: {
++      "Content-Type": "application/json",
++      Accept: "application/json"
++    },
++    body: JSON.stringify(Object.assign({ csrf: csrfToken }, payload))
++  };
++  const res = (await gwWorkerResponse("/api/invites", options)) || await fetch("/api/invites", options);
++  return adminJson(res);
++}
++
++function adminGroups() {
++  return typeof groups !== "undefined" && Array.isArray(groups) ? groups : [];
++}
++
++function adminGroupInfo(slug) {
++  return adminGroups().find(function (g) { return g && g.slug === slug; }) || null;
++}
++
++function adminGroupLabel(slug) {
++  if (!slug) return "General only";
++  const info = adminGroupInfo(slug);
++  return info ? String(info.name || slug) : String(slug);
++}
++
++function adminActiveGroups() {
++  return adminGroups().filter(function (g) { return g && g.slug && !g.archived; });
++}
++
++function adminAllGroups() {
++  return adminGroups().filter(function (g) { return g && g.slug; });
++}
++
++function adminAddOptions(select, includeGeneral) {
++  if (includeGeneral) select.append(new Option("General only", ""));
++  for (const g of adminActiveGroups()) {
++    if (g.slug === "general") continue;
++    select.append(new Option(String(g.name || g.slug), String(g.slug)));
+   }
+-  adminHintEl.hidden = false;
+-  adminHintEl.textContent = "Adding " + name + "…";
++}
++
++function adminOptionExists(select, value) {
++  return Array.from(select.options).some(function (o) { return o.value === value; });
++}
++
++async function adminCopy(text) {
++  if (!text) return false;
+   try {
+-    await groupPost({ action: "add", group: currentGroup, username: name });
+-    adminHintEl.textContent = "Added " + name + " to " + groupName(currentGroupInfo) + ".";
+-    status(adminHintEl.textContent, "success");
+-    memberUsernameEl.value = "";
+-    await loadMembers();
+-    await loadAdminUsers();
+-  } catch (e) {
+-    adminHintEl.textContent = String(e.message || e);
++    await navigator.clipboard.writeText(text);
++    return true;
++  } catch (e) {}
++  const area = document.createElement("textarea");
++  area.value = text;
++  area.setAttribute("readonly", "");
++  area.style.position = "fixed";
++  area.style.opacity = "0";
++  document.body.append(area);
++  area.select();
++  try { return document.execCommand("copy"); }
++  catch (e) { return false; }
++  finally { area.remove(); }
++}
++
++function renderAdminHome() {
++  const home = document.getElementById("admin-home");
++  const workspace = document.getElementById("admin-workspace");
++  if (!home || !workspace) return;
++  adminState.pane = "home";
++  adminState.messageEl = null;
++  home.hidden = false;
++  workspace.hidden = true;
++  workspace.replaceChildren();
++  home.replaceChildren();
++  home.append(adminEl("p", "admin-lead",
++    "Choose a task. Only the form you need will open."));
++  const grid = adminEl("div", "admin-home-grid");
++  const actions = [
++    {
++      title: "Invite new user",
++      desc: "Create a one-time link for someone who does not have an account yet.",
++      primary: true,
++      run: function () { showAdminPane("invite"); }
++    },
++    {
++      title: "Manage users",
++      desc: "Find a registered person and add or remove their groups.",
++      run: function () { showAdminPane("users"); }
++    },
++    {
++      title: "Create group",
++      desc: "Start a new discussion group and add or invite members.",
++      run: function () { showAdminPane("create"); }
++    },
++    {
++      title: "Manage groups",
++      desc: "See members, add people, invite someone, or archive a group.",
++      run: function () { showAdminPane("groups"); }
++    }
++  ];
++  for (const action of actions) {
++    const button = adminButton("", "admin-action" + (action.primary ? " primary" : ""));
++    button.append(adminEl("strong", "", action.title),
++      adminEl("span", "", action.desc));
++    button.addEventListener("click", action.run);
++    grid.append(button);
+   }
++  home.append(grid);
+ }
+ 
+-async function addAdminUser(username) {
+-  await addMemberToGroup(username);
++function showAdminPane(name) {
++  const home = document.getElementById("admin-home");
++  const workspace = document.getElementById("admin-workspace");
++  if (!home || !workspace) return;
++  if (typeof adminPanelEl !== "undefined") adminPanelEl.hidden = false;
++  adminState.pane = name;
++  home.hidden = true;
++  workspace.hidden = false;
++  workspace.replaceChildren();
++  const titles = {
++    invite: "Invite new user",
++    users: "Manage users",
++    create: "Create group",
++    groups: "Manage groups"
++  };
++  const head = adminEl("div", "admin-pane-head");
++  const title = adminEl("h3", "", titles[name] || "Administration");
++  const back = adminButton("Back to administration", "admin-back");
++  back.addEventListener("click", renderAdminHome);
++  head.append(title, back);
++  workspace.append(head);
++  const message = adminEl("p", "admin-message");
++  message.hidden = true;
++  message.setAttribute("role", "status");
++  message.setAttribute("aria-live", "polite");
++  workspace.append(message);
++  adminState.messageEl = message;
++  if (name === "invite") adminPaneInvite(workspace, message);
++  else if (name === "users") adminPaneUsers(workspace, message);
++  else if (name === "create") adminPaneCreate(workspace, message);
++  else if (name === "groups") adminPaneGroups(workspace, message);
++  setTimeout(function () {
++    const field = workspace.querySelector("input:not([readonly]), select, textarea");
++    if (field) field.focus();
++  }, 0);
++}
++
++/* ---------- Invite new user ---------- */
++
++function adminPaneInvite(workspace, message) {
++  workspace.append(adminEl("p", "admin-lead",
++    "Create a one-time invitation link. The recipient opens it and creates their own account; you do not set a password."));
++  const form = adminEl("div", "admin-form");
++  const groupLabel = adminEl("label", "", "Add to group after registration");
++  const group = document.createElement("select");
++  group.id = "invite-group";
++  adminAddOptions(group, true);
++  let preferred = adminState.selectedGroup ||
++    (typeof currentGroup !== "undefined" ? currentGroup : "");
++  if (preferred === "general" || !adminOptionExists(group, preferred)) preferred = "";
++  group.value = preferred;
++  groupLabel.append(group);
++  form.append(groupLabel);
++
++  const advanced = document.createElement("details");
++  advanced.className = "admin-advanced";
++  advanced.append(adminEl("summary", "", "Advanced invitation settings"));
++  const labelLabel = adminEl("label", "", "Label (optional)");
++  const label = document.createElement("input");
++  label.id = "invite-label";
++  label.maxLength = 64;
++  label.autocomplete = "off";
++  label.placeholder = "e.g. CHIU pilot";
++  labelLabel.append(label);
++  const daysLabel = adminEl("label", "", "Expires after (days)");
++  const days = document.createElement("input");
++  days.id = "invite-days";
++  days.type = "number";
++  days.min = "1";
++  days.max = "365";
++  days.value = "7";
++  daysLabel.append(days);
++  advanced.append(labelLabel, daysLabel);
++  form.append(advanced);
++
++  const create = adminButton("Create invitation", "admin-primary");
++  create.id = "invite-create";
++  create.addEventListener("click", function () {
++    createInvite(group, label, days, create, message);
++  });
++  form.append(create);
++  workspace.append(form);
++
++  const result = adminEl("div", "admin-result");
++  result.id = "invite-result";
++  result.hidden = true;
++  result.append(adminEl("h4", "", "Invitation ready"));
++  const link = document.createElement("input");
++  link.id = "invite-link";
++  link.readOnly = true;
++  link.className = "admin-invite-link";
++  result.append(link);
++  const copyLink = adminButton("Copy invitation link", "admin-primary");
++  copyLink.id = "invite-copy-link";
++  copyLink.addEventListener("click", async function () {
++    const ok = await adminCopy(link.value);
++    adminSetMessage(message, ok
++      ? "Invitation link copied. Send it to the recipient."
++      : "Could not copy automatically; select and copy the link.", ok ? "success" : "error");
++  });
++  result.append(copyLink);
++  const codeLine = adminEl("p", "admin-muted", "Invitation code: ");
++  const code = document.createElement("code");
++  code.id = "invite-code";
++  codeLine.append(code);
++  result.append(codeLine);
++  const copyCode = adminButton("Copy invitation code", "admin-small");
++  copyCode.addEventListener("click", async function () {
++    const ok = await adminCopy(code.textContent || "");
++    adminSetMessage(message, ok
++      ? "Invitation code copied."
++      : "Could not copy automatically; select and copy the code.", ok ? "success" : "error");
++  });
++  result.append(copyCode, adminEl("p", "admin-muted",
++    "The link works once. It is shown only now; the server stores only a hash."));
++  workspace.append(result);
++
++  const historyHead = adminEl("div", "admin-pane-subhead");
++  historyHead.append(adminEl("h4", "", "Invitation history"));
++  const refresh = adminButton("Refresh", "admin-small");
++  refresh.addEventListener("click", function () { loadInvites(null, message); });
++  historyHead.append(refresh);
++  workspace.append(historyHead);
++  const list = adminEl("div", "admin-list");
++  list.id = "invite-list";
++  workspace.append(list);
++  loadInvites(list, message);
+ }
+ 
+-async function addMember() {
+-  const username = memberUsernameEl.value.trim();
+-  if (!username) {
+-    adminHintEl.hidden = false;
+-    adminHintEl.textContent = "Username is required.";
++async function createInvite(group, label, days, button, message) {
++  const value = Number(days.value || "7");
++  if (!Number.isInteger(value) || value < 1 || value > 365) {
++    adminSetMessage(message, "Expiry must be 1 to 365 days.", "error");
++    days.focus();
+     return;
+   }
+-  addMemberBtn.disabled = true;
++  button.disabled = true;
++  adminSetMessage(message, "Creating invitation…", "info");
+   try {
+-    await addMemberToGroup(username);
++    const data = await adminInvitePost({
++      action: "create",
++      label: String(label.value || "").trim() || "Invitation",
++      days: value,
++      group: String(group.value || "")
++    });
++    const code = String(data.code || "");
++    const link = document.getElementById("invite-link");
++    const codeEl = document.getElementById("invite-code");
++    const result = document.getElementById("invite-result");
++    if (link) link.value = location.origin + String(data.link || ("/?invite=" + code));
++    if (codeEl) codeEl.textContent = code;
++    if (result) result.hidden = false;
++    label.value = "";
++    adminSetMessage(message, "Invitation created. Copy the link and send it to the recipient.", "success");
++    await loadInvites(null, message);
++  } catch (e) {
++    adminSetMessage(message, String(e.message || e), "error");
+   } finally {
+-    addMemberBtn.disabled = false;
++    button.disabled = false;
+   }
+ }
+ 
+-async function loadAdminUsers() {
+-  const list = adminUserList();
++async function loadInvites(list, message) {
++  list = list || document.getElementById("invite-list");
+   if (!list) return;
+-  list.replaceChildren();
++  list.replaceChildren(adminEl("p", "admin-muted", "Loading invitations…"));
+   try {
+-    const q = adminUserSearch().value.trim();
+-    const res = await fetch("/api/groups?users=1&q=" + encodeURIComponent(q), {
++    const res = await fetch("/api/invites", {
+       cache: "no-store", headers: { Accept: "application/json" }
+     });
+-    const data = await readJson(res);
+-    const users = Array.isArray(data.users) ? data.users : [];
+-    if (!users.length) {
+-      const p = document.createElement("p");
+-      p.textContent = q ? "No matching users." : "No registered users.";
+-      list.append(p);
++    const data = await adminJson(res);
++    const invites = Array.isArray(data.invitations) ? data.invitations : [];
++    list.replaceChildren();
++    if (!invites.length) {
++      list.append(adminEl("p", "admin-muted", "No invitations yet."));
+       return;
+     }
+-    for (const u of users) {
+-      const memberGroups = String(u.groups || "").split(",").filter(Boolean);
+-      const already = memberGroups.includes(currentGroup);
+-      const row = document.createElement("div");
+-      row.className = "member-row";
+-      const name = document.createElement("span");
+-      name.className = "member-name";
+-      name.textContent = String(u.username || "");
+-      const meta = document.createElement("span");
+-      meta.className = "member-role";
+-      const parts = [String(u.display_name || ""), String(u.status || "")];
+-      parts.push(memberGroups.length ? memberGroups.join(", ") : "no groups");
++    for (const inv of invites) {
++      const row = adminEl("div", "member-row admin-list-row");
++      const name = adminEl("span", "member-name", String(inv.label || "Invitation"));
++      const meta = adminEl("span", "member-role");
++      const parts = [
++        inv.group ? "Group " + adminGroupLabel(inv.group) : "General only",
++        inviteStatusLabel(inv.status)
++      ];
++      if (inv.used_by) parts.push("by " + inv.used_by);
++      if (inv.status === "used" && inv.used_at) parts.push(inviteDate(inv.used_at));
++      else if (inv.expires_at) parts.push("expires " + inviteDate(inv.expires_at));
+       meta.textContent = parts.filter(Boolean).join(" · ");
+       row.append(name, meta);
+-      if (currentGroup !== DEFAULT_GROUP && !isReadOnly()) {
+-        if (already) {
+-          const tag = document.createElement("span");
+-          tag.className = "member-role";
+-          tag.textContent = "member";
+-          row.append(tag);
+-        } else {
+-          const add = document.createElement("button");
+-          add.type = "button";
+-          add.textContent = "Add";
+-          add.addEventListener("click", function () {
+-            addAdminUser(String(u.username || ""));
+-          });
+-          row.append(add);
+-        }
++      if (inv.status === "pending" || inv.status === "expired") {
++        const revoke = adminButton("Revoke", "admin-small danger");
++        revoke.addEventListener("click", function () {
++          revokeInvite(Number(inv.id), message);
++        });
++        row.append(revoke);
+       }
+       list.append(row);
+     }
+   } catch (e) {
+-    adminHintEl.hidden = false;
+-    adminHintEl.textContent = "Users unavailable: " + String(e.message || e);
++    list.replaceChildren(adminEl("p", "admin-muted",
++      "Invitations unavailable: " + String(e.message || e)));
++  }
++}
++
++function inviteStatusLabel(value) {
++  const text = String(value || "");
++  if (text === "pending") return "Pending";
++  if (text === "used") return "Used";
++  if (text === "expired") return "Expired";
++  if (text === "revoked") return "Revoked";
++  return text || "Unknown";
++}
++
++function inviteDate(value) {
++  const n = Number(value);
++  if (!Number.isFinite(n) || n <= 0) return "";
++  return new Date(n * 1000).toLocaleString();
++}
++
++async function revokeInvite(id, message) {
++  if (!Number.isInteger(id) || id < 1) return;
++  if (!window.confirm("Revoke this unused invitation?")) return;
++  adminSetMessage(message, "Revoking invitation…", "info");
++  try {
++    await adminInvitePost({ action: "revoke", id: id });
++    adminSetMessage(message, "Invitation revoked.", "success");
++    await loadInvites(null, message);
++  } catch (e) {
++    adminSetMessage(message, String(e.message || e), "error");
+   }
+ }
+ 
+-const searchEl = adminUserSearch();
+-if (searchEl) {
+-  searchEl.addEventListener("input", function () {
+-    if (adminSearchTimer) clearTimeout(adminSearchTimer);
+-    adminSearchTimer = setTimeout(loadAdminUsers, 200);
++/* ---------- Manage users ---------- */
++
++function adminPaneUsers(workspace, message) {
++  workspace.append(adminEl("p", "admin-lead",
++    "Search registered accounts. People who still need an account are not listed here."));
++  const invite = adminButton("Invite new user instead", "admin-link-button");
++  invite.addEventListener("click", function () { showAdminPane("invite"); });
++  workspace.append(invite);
++  const label = adminEl("label", "", "Search by username or display name");
++  const search = document.createElement("input");
++  search.id = "user-search";
++  search.maxLength = 64;
++  search.autocomplete = "off";
++  search.placeholder = "Username or display name";
++  label.append(search);
++  workspace.append(label);
++  const list = adminEl("div", "admin-list");
++  list.id = "user-list";
++  workspace.append(list);
++  const detail = adminEl("div", "admin-detail");
++  detail.id = "user-detail";
++  detail.hidden = true;
++  workspace.append(detail);
++  search.addEventListener("input", function () {
++    if (adminState.searchTimer) clearTimeout(adminState.searchTimer);
++    adminState.searchTimer = setTimeout(loadAdminUsers, 200);
+   });
++  loadAdminUsers();
++}
++
++async function loadAdminUsers() {
++  const list = document.getElementById("user-list");
++  const search = document.getElementById("user-search");
++  if (!list) return;
++  const query = search ? search.value.trim() : "";
++  list.replaceChildren(adminEl("p", "admin-muted", "Loading users…"));
++  try {
++    const res = await fetch("/api/groups?users=1&q=" + encodeURIComponent(query), {
++      cache: "no-store", headers: { Accept: "application/json" }
++    });
++    const data = await adminJson(res);
++    const users = Array.isArray(data.users) ? data.users : [];
++    list.replaceChildren();
++    if (!users.length) {
++      list.append(adminEl("p", "admin-muted",
++        query ? "No matching registered users. They may still need an invitation."
++              : "No registered users."));
++      return;
++    }
++    for (const user of users) {
++      const row = adminEl("div", "member-row admin-list-row");
++      const name = adminEl("span", "member-name", String(user.username || ""));
++      const meta = adminEl("span", "member-role");
++      const groupsText = String(user.groups || "").split(",").filter(Boolean);
++      meta.textContent = [
++        String(user.display_name || ""),
++        String(user.status || ""),
++        groupsText.length ? groupsText.join(", ") : "no groups"
++      ].filter(Boolean).join(" · ");
++      const manage = adminButton("Manage", "admin-small");
++      manage.addEventListener("click", function () { selectAdminUser(user); });
++      row.append(name, meta, manage);
++      list.append(row);
++    }
++  } catch (e) {
++    list.replaceChildren(adminEl("p", "admin-muted",
++      "Users unavailable: " + String(e.message || e)));
++  }
+ }
+ 
+-function inviteEl(id) {
+-  return document.getElementById(id);
++function selectAdminUser(user) {
++  adminState.selectedUser = user;
++  renderAdminUserDetail(user);
+ }
+ 
+-function fillInviteGroups() {
+-  const select = inviteEl("invite-group");
+-  if (!select) return;
+-  const keep = select.value;
+-  select.replaceChildren(new Option("General only", ""));
+-  if (typeof groups !== "undefined" && Array.isArray(groups)) {
+-    for (const g of groups) {
+-      if (!g || !g.slug || g.slug === "general" || g.archived) continue;
+-      select.append(new Option(String(g.name || g.slug), String(g.slug)));
++function renderAdminUserDetail(user) {
++  const detail = document.getElementById("user-detail");
++  if (!detail) return;
++  detail.hidden = false;
++  detail.replaceChildren();
++  const head = adminEl("div", "admin-pane-subhead");
++  head.append(adminEl("h4", "", "Manage " + String(user.username || "")));
++  const close = adminButton("Back to results", "admin-small");
++  close.addEventListener("click", function () {
++    detail.hidden = true;
++    detail.replaceChildren();
++    adminState.selectedUser = null;
++  });
++  head.append(close);
++  detail.append(head);
++  detail.append(adminEl("p", "admin-muted",
++    [String(user.display_name || ""), String(user.status || "")]
++      .filter(Boolean).join(" · ")));
++  const memberGroups = String(user.groups || "").split(",").filter(Boolean);
++  const list = adminEl("div", "admin-list");
++  const groups = adminAllGroups();
++  if (!groups.length) {
++    list.append(adminEl("p", "admin-muted", "No groups available."));
++  }
++  for (const group of groups) {
++    const row = adminEl("div", "member-row admin-list-row");
++    const name = adminEl("span", "member-name", String(group.name || group.slug));
++    const meta = adminEl("span", "member-role");
++    const isMember = memberGroups.includes(group.slug);
++    if (group.slug === "general") meta.textContent = "Automatic";
++    else if (group.archived) meta.textContent = "Archived";
++    else meta.textContent = isMember ? "Member" : "Not a member";
++    row.append(name, meta);
++    if (group.slug !== "general" && !group.archived) {
++      const action = adminButton(isMember ? "Remove from group" : "Add to group",
++        "admin-small" + (isMember ? " danger" : ""));
++      action.addEventListener("click", function () {
++        changeMembership(group.slug, String(user.username || ""),
++          isMember ? "remove" : "add");
++      });
++      row.append(action);
+     }
++    list.append(row);
+   }
+-  if (keep && Array.from(select.options).some(function (o) { return o.value === keep; })) {
+-    select.value = keep;
+-  } else if (typeof currentGroup !== "undefined" && currentGroup &&
+-             currentGroup !== "general" &&
+-             Array.from(select.options).some(function (o) { return o.value === currentGroup; })) {
+-    select.value = currentGroup;
++  detail.append(list);
++}
++
++async function changeMembership(group, username, action) {
++  const message = adminState.messageEl;
++  adminSetMessage(message,
++    (action === "add" ? "Adding " : "Removing ") + username + "…", "info");
++  try {
++    await adminGroupPost({ action: action, group: group, username: username });
++    adminSetMessage(message,
++      action === "add"
++        ? "Added " + username + " to " + adminGroupLabel(group) + "."
++        : "Removed " + username + " from " + adminGroupLabel(group) + ".",
++      "success");
++    await loadAdminUsers();
++    await refreshAdminUser(username);
++  } catch (e) {
++    adminSetMessage(message, String(e.message || e), "error");
+   }
+ }
+ 
+-function inviteDate(value) {
+-  const n = Number(value);
+-  if (!Number.isFinite(n) || n <= 0) return "";
+-  return new Date(n * 1000).toLocaleString();
++async function refreshAdminUser(username) {
++  const detail = document.getElementById("user-detail");
++  if (!detail || detail.hidden) return;
++  try {
++    const res = await fetch("/api/groups?users=1&q=" + encodeURIComponent(username), {
++      cache: "no-store", headers: { Accept: "application/json" }
++    });
++    const data = await adminJson(res);
++    const users = Array.isArray(data.users) ? data.users : [];
++    const user = users.find(function (u) {
++      return String(u.username || "").toLowerCase() === username.toLowerCase();
++    });
++    if (user) renderAdminUserDetail(user);
++    else detail.hidden = true;
++  } catch (e) {}
+ }
+ 
+-function inviteStatusLabel(value) {
+-  const text = String(value || "");
+-  if (text === "pending") return "Pending";
+-  if (text === "used") return "Used";
+-  if (text === "expired") return "Expired";
+-  if (text === "revoked") return "Revoked";
+-  return text || "Unknown";
++/* ---------- Create group ---------- */
++
++function adminPaneCreate(workspace, message) {
++  workspace.append(adminEl("p", "admin-lead",
++    "Create a discussion group. You can add existing members or invite new ones immediately afterwards."));
++  const form = document.createElement("form");
++  form.id = "create-group-form";
++  form.className = "admin-form";
++  const nameLabel = adminEl("label", "", "Name");
++  const name = document.createElement("input");
++  name.id = "new-group-name";
++  name.maxLength = 64;
++  name.required = true;
++  nameLabel.append(name);
++  const slugLabel = adminEl("label", "", "Slug (lowercase letters, numbers and hyphens)");
++  const slug = document.createElement("input");
++  slug.id = "new-group-slug";
++  slug.maxLength = 32;
++  slug.pattern = "[a-z0-9-]+";
++  slug.required = true;
++  slugLabel.append(slug);
++  const descLabel = adminEl("label", "", "Description (optional)");
++  const desc = document.createElement("textarea");
++  desc.id = "new-group-desc";
++  desc.rows = 2;
++  desc.maxLength = 200;
++  descLabel.append(desc);
++  const submit = document.createElement("button");
++  submit.type = "submit";
++  submit.id = "create-group-button";
++  submit.textContent = "Create group";
++  form.append(nameLabel, slugLabel, descLabel, submit);
++  form.addEventListener("submit", async function (ev) {
++    ev.preventDefault();
++    const value = name.value.trim();
++    const slugValue = slug.value.trim().toLowerCase();
++    const description = desc.value.trim();
++    if (!value) {
++      adminSetMessage(message, "Name is required.", "error");
++      name.focus();
++      return;
++    }
++    if (!/^[a-z0-9-]{1,32}$/.test(slugValue)) {
++      adminSetMessage(message, "Slug must be 1–32 characters: a-z, 0-9 or -.", "error");
++      slug.focus();
++      return;
++    }
++    submit.disabled = true;
++    adminSetMessage(message, "Creating group…", "info");
++    try {
++      await adminGroupPost({
++        action: "create", slug: slugValue, name: value, description: description
++      });
++      if (typeof loadGroups === "function") await loadGroups();
++      adminState.selectedGroup = slugValue;
++      name.value = "";
++      slug.value = "";
++      desc.value = "";
++      adminSetMessage(message, "Created " + value + ".", "success");
++      const previous = workspace.querySelector(".admin-create-next");
++      if (previous) previous.remove();
++      const next = adminEl("div", "admin-actions admin-create-next");
++      const add = adminButton("Add existing members", "admin-small");
++      add.addEventListener("click", function () { showAdminPane("groups"); });
++      const invite = adminButton("Invite someone", "admin-small");
++      invite.addEventListener("click", function () { showAdminPane("invite"); });
++      next.append(add, invite);
++      workspace.append(next);
++    } catch (e) {
++      adminSetMessage(message, String(e.message || e), "error");
++    } finally {
++      submit.disabled = false;
++    }
++  });
++  workspace.append(form);
+ }
+ 
+-async function loadInvites() {
+-  const list = inviteEl("invite-list");
+-  if (!list) return;
+-  fillInviteGroups();
+-  list.replaceChildren();
++/* ---------- Manage groups ---------- */
++
++function adminPaneGroups(workspace, message) {
++  workspace.append(adminEl("p", "admin-lead",
++    "Choose a group to see its members and manage access."));
++  const groups = adminAllGroups();
++  if (!groups.length) {
++    workspace.append(adminEl("p", "admin-muted", "No groups available."));
++    return;
++  }
++  let selected = adminState.selectedGroup;
++  if (!selected || !adminGroupInfo(selected)) {
++    selected = (typeof currentGroup !== "undefined" && adminGroupInfo(currentGroup))
++      ? currentGroup : (groups[0] ? groups[0].slug : "");
++  }
++  adminState.selectedGroup = selected;
++  const label = adminEl("label", "", "Group");
++  const select = document.createElement("select");
++  select.id = "admin-group-select";
++  for (const group of groups) {
++    const name = String(group.name || group.slug) +
++      (group.archived ? " (archived)" : "");
++    select.append(new Option(name, String(group.slug)));
++  }
++  select.value = selected;
++  label.append(select);
++  workspace.append(label);
++  const detail = adminEl("div", "admin-group-detail");
++  detail.id = "admin-group-detail";
++  workspace.append(detail);
++  select.addEventListener("change", function () {
++    adminState.selectedGroup = select.value;
++    loadAdminGroupDetail(select.value, detail, message);
++  });
++  loadAdminGroupDetail(selected, detail, message);
++}
++
++async function loadAdminGroupDetail(slug, detail, message) {
++  detail.replaceChildren(adminEl("p", "admin-muted", "Loading members…"));
++  const info = adminGroupInfo(slug);
++  if (!info) {
++    detail.replaceChildren(adminEl("p", "admin-muted", "Group not found."));
++    return;
++  }
++  const archived = info.archived === true;
++  const general = slug === "general";
++  const head = adminEl("div", "admin-pane-subhead");
++  head.append(adminEl("h4", "", "Members of " + String(info.name || slug)));
++  detail.replaceChildren(head);
++  if (general) detail.append(adminEl("p", "admin-muted",
++    "General membership is automatic. Add and remove are disabled."));
++  if (archived) detail.append(adminEl("p", "admin-muted",
++    "This group is archived and read-only."));
+   try {
+-    const res = await fetch("/api/invites", {
++    const res = await fetch("/api/groups?members=" + encodeURIComponent(slug), {
+       cache: "no-store", headers: { Accept: "application/json" }
+     });
+-    const data = await readJson(res);
+-    const invites = Array.isArray(data.invitations) ? data.invitations : [];
+-    if (!invites.length) {
+-      const p = document.createElement("p");
+-      p.textContent = "No invitations yet.";
+-      list.append(p);
+-      return;
++    const data = await adminJson(res);
++    const members = Array.isArray(data.members) ? data.members : [];
++    const list = adminEl("div", "admin-list");
++    list.id = "member-list";
++    if (!members.length) {
++      list.append(adminEl("p", "admin-muted", "No members."));
+     }
+-    for (const inv of invites) {
+-      const row = document.createElement("div");
+-      row.className = "member-row";
+-      const name = document.createElement("span");
+-      name.className = "member-name";
+-      name.textContent = String(inv.label || "Invitation");
+-      const meta = document.createElement("span");
+-      meta.className = "member-role";
+-      const parts = [inv.group ? "Group " + inv.group : "General only",
+-                     inviteStatusLabel(inv.status)];
+-      if (inv.used_by) parts.push("by " + inv.used_by);
+-      if (inv.status === "used" && inv.used_at) parts.push(inviteDate(inv.used_at));
+-      else if (inv.expires_at) parts.push("expires " + inviteDate(inv.expires_at));
+-      meta.textContent = parts.filter(Boolean).join(" · ");
++    for (const member of members) {
++      const row = adminEl("div", "member-row admin-list-row");
++      const name = adminEl("span", "member-name",
++        String(member.display_name || member.username || member.user_id));
++      const meta = adminEl("span", "member-role", String(member.role || "member"));
+       row.append(name, meta);
+-      if (inv.status === "pending" || inv.status === "expired") {
+-        const revoke = document.createElement("button");
+-        revoke.type = "button";
+-        revoke.textContent = "Revoke";
+-        revoke.addEventListener("click", function () {
+-          revokeInvite(Number(inv.id));
++      if (!general && !archived) {
++        const remove = adminButton("Remove", "admin-small danger");
++        remove.addEventListener("click", function () {
++          removeGroupMember(slug, String(member.username || ""), detail, message);
+         });
+-        row.append(revoke);
++        row.append(remove);
+       }
+       list.append(row);
+     }
++    detail.append(list);
++    if (!general && !archived) {
++      const addForm = document.createElement("form");
++      addForm.className = "admin-form admin-inline-form";
++      const addLabel = adminEl("label", "", "Add existing member");
++      const username = document.createElement("input");
++      username.id = "admin-member-username";
++      username.maxLength = 64;
++      username.autocomplete = "off";
++      username.placeholder = "Username";
++      addLabel.append(username);
++      const add = document.createElement("button");
++      add.type = "submit";
++      add.textContent = "Add existing member";
++      addForm.append(addLabel, add);
++      addForm.addEventListener("submit", function (ev) {
++        ev.preventDefault();
++        addGroupMember(slug, username, add, detail, message);
++      });
++      detail.append(addForm);
++      const actions = adminEl("div", "admin-actions");
++      const invite = adminButton("Invite someone to this group", "admin-small");
++      invite.addEventListener("click", function () {
++        adminState.selectedGroup = slug;
++        showAdminPane("invite");
++      });
++      const archive = adminButton("Archive group", "admin-small danger");
++      archive.addEventListener("click", function () {
++        archiveGroup(slug, message);
++      });
++      actions.append(invite, archive);
++      detail.append(actions);
++    }
+   } catch (e) {
+-    adminHintEl.hidden = false;
+-    adminHintEl.textContent = "Invitations unavailable: " + String(e.message || e);
++    detail.append(adminEl("p", "admin-muted",
++      "Members unavailable: " + String(e.message || e)));
+   }
+ }
+ 
+-async function invitePost(payload) {
+-  const res = await fetch("/api/invites", {
+-    method: "POST",
+-    cache: "no-store",
+-    headers: {
+-      "Content-Type": "application/json",
+-      Accept: "application/json",
+-      "X-CSRF-Token": String(csrfToken || "")
+-    },
+-    body: JSON.stringify(Object.assign({ csrf: csrfToken }, payload))
+-  });
+-  return readJson(res);
+-}
+-
+-async function createInvite() {
+-  const button = inviteEl("invite-create");
+-  if (!button) return;
+-  const label = inviteEl("invite-label").value.trim();
+-  const days = Number(inviteEl("invite-days").value || "7");
+-  const group = inviteEl("invite-group").value;
+-  if (!Number.isInteger(days) || days < 1 || days > 365) {
+-    adminHintEl.hidden = false;
+-    adminHintEl.textContent = "Expiry must be 1 to 365 days.";
++async function addGroupMember(slug, username, button, detail, message) {
++  const name = username.value.trim();
++  if (!name) {
++    adminSetMessage(message, "Username is required.", "error");
++    username.focus();
+     return;
+   }
+   button.disabled = true;
+-  adminHintEl.hidden = false;
+-  adminHintEl.textContent = "Creating invitation…";
++  adminSetMessage(message, "Adding " + name + "…", "info");
+   try {
+-    const data = await invitePost({
+-      action: "create", label: label || "Invitation", days: days, group: group
+-    });
+-    const code = String(data.code || "");
+-    inviteEl("invite-code").value = code;
+-    inviteEl("invite-link").value = location.origin + String(data.link || ("/?invite=" + code));
+-    inviteEl("invite-result").hidden = false;
+-    inviteEl("invite-label").value = "";
+-    adminHintEl.textContent = "Invitation created. The code is shown once.";
+-    await loadInvites();
++    await adminGroupPost({ action: "add", group: slug, username: name });
++    adminSetMessage(message, "Added " + name + " to " + adminGroupLabel(slug) + ".", "success");
++    username.value = "";
++    await loadAdminGroupDetail(slug, detail, message);
+   } catch (e) {
+-    adminHintEl.textContent = String(e.message || e);
++    adminSetMessage(message, String(e.message || e), "error");
+   } finally {
+     button.disabled = false;
+   }
+ }
+ 
+-async function revokeInvite(id) {
+-  if (!Number.isInteger(id) || id < 1) return;
+-  if (!window.confirm("Revoke this unused invitation?")) return;
+-  adminHintEl.hidden = false;
+-  adminHintEl.textContent = "Revoking invitation…";
++async function removeGroupMember(slug, username, detail, message) {
++  if (!username) return;
++  adminSetMessage(message, "Removing " + username + "…", "info");
+   try {
+-    await invitePost({ action: "revoke", id: id });
+-    adminHintEl.textContent = "Invitation revoked.";
+-    await loadInvites();
++    await adminGroupPost({ action: "remove", group: slug, username: username });
++    adminSetMessage(message, "Removed " + username + " from " + adminGroupLabel(slug) + ".", "success");
++    await loadAdminGroupDetail(slug, detail, message);
+   } catch (e) {
+-    adminHintEl.textContent = String(e.message || e);
++    adminSetMessage(message, String(e.message || e), "error");
+   }
+ }
+ 
+-async function copyInviteText(text) {
+-  if (!text) return;
+-  let copied = false;
++async function archiveGroup(slug, message) {
++  if (slug === "general") return;
++  if (!window.confirm("Archive “" + adminGroupLabel(slug) +
++                      "”? It becomes read-only for members.")) return;
++  adminSetMessage(message, "Archiving…", "info");
+   try {
+-    await navigator.clipboard.writeText(text);
+-    copied = true;
+-  } catch (e) {}
+-  if (!copied) {
+-    const area = document.createElement("textarea");
+-    area.value = text;
+-    area.setAttribute("readonly", "");
+-    area.style.position = "fixed";
+-    area.style.opacity = "0";
+-    document.body.append(area);
+-    area.select();
+-    try { document.execCommand("copy"); } finally { area.remove(); }
++    await adminGroupPost({ action: "archive", slug: slug });
++    if (typeof loadGroups === "function") await loadGroups();
++    adminState.selectedGroup = slug;
++    showAdminPane("groups");
++    adminSetMessage(adminState.messageEl,
++      "Group archived. It is now read-only.", "success");
++  } catch (e) {
++    adminSetMessage(message, String(e.message || e), "error");
+   }
+-  adminHintEl.hidden = false;
+-  adminHintEl.textContent = "Invitation copied.";
+-}
+-
+-const inviteCreateButton = inviteEl("invite-create");
+-if (inviteCreateButton) inviteCreateButton.addEventListener("click", createInvite);
+-const inviteCopyCodeButton = inviteEl("invite-result");
+-if (inviteCopyCodeButton) {
+-  inviteCopyCodeButton.children[2].addEventListener("click", function () {
+-    copyInviteText(inviteEl("invite-code").value);
+-  });
+-  inviteCopyCodeButton.children[3].addEventListener("click", function () {
+-    copyInviteText(inviteEl("invite-link").value);
+-  });
+ }
+diff --git a/examples/glon-worlds-g3b/web/app.css b/examples/glon-worlds-g3b/web/app.css
+index 6ffcda2d..0134559c 100644
+--- a/examples/glon-worlds-g3b/web/app.css
++++ b/examples/glon-worlds-g3b/web/app.css
+@@ -606,7 +606,7 @@
+     background: var(--panel);
+     color: var(--text);
+   }
+-  .member-list { display: grid; gap: .3rem; max-height: 14rem; overflow: auto; }
++  .member-list { display: grid; gap: .3rem; }
+   .member-row {
+     display: flex;
+     align-items: center;
+@@ -625,6 +625,94 @@
+   .member-row .member-role { color: var(--muted); font-size: .7rem; }
+   .admin-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+   #admin-hint { margin: 0; color: var(--muted); font-size: .75rem; }
++  .admin-home { display: grid; gap: .5rem; }
++  .admin-home-grid { display: grid; gap: .45rem; }
++  .admin-action {
++    display: grid;
++    gap: .15rem;
++    text-align: left;
++    padding: .55rem .65rem;
++    border: 1px solid #3a6488;
++    border-radius: .4rem;
++    background: var(--panel);
++    color: var(--text);
++    cursor: pointer;
++  }
++  .admin-action strong { font-size: .9rem; }
++  .admin-action span { color: var(--muted); font-size: .75rem; }
++  .admin-action.primary { border-color: #5aa9df; background: #17384f; }
++  .admin-workspace { display: grid; gap: .6rem; }
++  .admin-workspace[hidden], .admin-home[hidden] { display: none; }
++  .admin-lead { margin: 0; color: var(--muted); font-size: .8rem; }
++  .admin-pane-head, .admin-pane-subhead {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: .5rem;
++  }
++  .admin-pane-subhead { margin-top: .2rem; }
++  .admin-pane-head h3, .admin-pane-subhead h4 { margin: 0; font-size: .95rem; }
++  .admin-message { margin: 0; padding: .35rem .45rem; border-radius: .3rem; font-size: .78rem; }
++  .admin-message.info { color: #cfe8ff; background: #173247; }
++  .admin-message.success { color: #c9f7d4; background: #173d25; }
++  .admin-message.error { color: #ffd1d1; background: #4a2020; }
++  .admin-message[hidden] { display: none; }
++  .admin-list { display: grid; gap: .35rem; }
++  .admin-list-row { align-items: flex-start; }
++  .admin-list-row .member-name {
++    flex: 1 1 8rem;
++    white-space: normal;
++    overflow-wrap: anywhere;
++  }
++  .admin-list-row .member-role { flex: 1 1 10rem; }
++  .admin-form { display: grid; gap: .45rem; }
++  .admin-inline-form { margin-top: .4rem; }
++  .admin-advanced {
++    border: 1px solid #223445;
++    border-radius: .3rem;
++    padding: .35rem .45rem;
++  }
++  .admin-advanced summary { cursor: pointer; color: #b9cce0; font-size: .8rem; }
++  .admin-advanced label { margin-top: .35rem; }
++  .admin-primary { width: 100%; }
++  .admin-small { font-size: .78rem; padding: .25rem .45rem; }
++  .admin-small.danger { border-color: #8a4a4a; color: #ffd1d1; }
++  .admin-link-button {
++    justify-self: start;
++    background: transparent;
++    border: 0;
++    color: #8ecbf3;
++    padding: 0;
++    text-decoration: underline;
++    cursor: pointer;
++    font-size: .8rem;
++  }
++  .admin-invite-link { width: 100%; }
++  .admin-result {
++    display: grid;
++    gap: .4rem;
++    padding: .5rem;
++    border: 1px solid #2e5a7a;
++    border-radius: .4rem;
++    background: #102a3c;
++  }
++  .admin-result[hidden] { display: none; }
++  .admin-result h4 { margin: 0; font-size: .85rem; }
++  .admin-muted { margin: 0; color: var(--muted); font-size: .78rem; }
++  .admin-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
++  .admin-detail {
++    display: grid;
++    gap: .45rem;
++    margin-top: .5rem;
++    padding-top: .5rem;
++    border-top: 1px solid #223445;
++  }
++  @media (max-width: 40rem) {
++    .admin-home-grid, .admin-workspace, .admin-form { grid-template-columns: 1fr; }
++    .admin-action { width: 100%; }
++    .admin-pane-head, .admin-pane-subhead { flex-wrap: wrap; }
++    .admin-list-row { flex-wrap: wrap; }
++  }
+   @media (max-width: 48rem) {
+     .workspace { flex-direction: column; }
+     #groups-panel {
+diff --git a/examples/glon-worlds-g3b/web/index.html b/examples/glon-worlds-g3b/web/index.html
+index 9d9319ed..5c79e928 100644
+--- a/examples/glon-worlds-g3b/web/index.html
++++ b/examples/glon-worlds-g3b/web/index.html
+@@ -72,28 +72,12 @@
+ <div id="admin-panel" hidden>
+   <div class="admin-card" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+     <div class="admin-head">
+-      <h2 id="admin-title">Group administration</h2>
++      <h2 id="admin-title">Administration</h2>
+       <button id="admin-close" type="button">Close</button>
+     </div>
+     <p id="admin-hint" hidden></p>
+-    <form id="create-group-form">
+-      <h3>Create group</h3>
+-      <label>Name<input id="new-group-name" maxlength="64" required></label>
+-      <label>Slug<input id="new-group-slug" maxlength="32" pattern="[a-z0-9-]+" required></label>
+-      <label>Description<textarea id="new-group-desc" rows="2" maxlength="200"></textarea></label>
+-      <button type="submit" id="create-group-button">Create group</button>
+-    </form>
+-    <div id="members-section">
+-      <h3>Members of <span id="admin-group-name">general</span></h3>
+-      <div id="member-list" class="member-list"></div>
+-      <form id="add-member-form">
+-        <label>Username<input id="member-username" maxlength="64" autocomplete="off"></label>
+-        <button type="submit" id="add-member-button">Add member</button>
+-      </form>
+-      <div class="admin-actions">
+-        <button id="archive-group" type="button">Archive group</button>
+-      </div>
+-    </div>
++    <div id="admin-home" class="admin-home"></div>
++    <div id="admin-workspace" class="admin-workspace" hidden></div>
+   </div>
+ </div>
+ </div>
+@@ -162,18 +146,6 @@ const groupManageEl = document.getElementById("group-manage");
+ const adminPanelEl = document.getElementById("admin-panel");
+ const adminCloseEl = document.getElementById("admin-close");
+ const adminHintEl = document.getElementById("admin-hint");
+-const createGroupFormEl = document.getElementById("create-group-form");
+-const createGroupBtn = document.getElementById("create-group-button");
+-const newGroupNameEl = document.getElementById("new-group-name");
+-const newGroupSlugEl = document.getElementById("new-group-slug");
+-const newGroupDescEl = document.getElementById("new-group-desc");
+-const membersSectionEl = document.getElementById("members-section");
+-const adminGroupNameEl = document.getElementById("admin-group-name");
+-const memberListEl = document.getElementById("member-list");
+-const addMemberFormEl = document.getElementById("add-member-form");
+-const addMemberBtn = document.getElementById("add-member-button");
+-const memberUsernameEl = document.getElementById("member-username");
+-const archiveGroupEl = document.getElementById("archive-group");
+ let replyTarget = null;
+ 
+ function status(message, kind) {
+@@ -308,6 +280,16 @@ function renderReplyBanner() {
+   replyBannerEl.hidden = false;
+ }
+ 
++async function apiFetch(url, opts) {
++  if (typeof gwWorkerResponse === "function") {
++    try {
++      const res = await gwWorkerResponse(url, opts);
++      if (res) return res;
++    } catch (_) {}
++  }
++  return fetch(url, opts);
++}
++
+ async function readJson(res) {
+   if (!res.ok) throw await parseError(res);
+   return res.json();
+@@ -370,136 +352,12 @@ function clearAdmin() {
+   adminHintEl.hidden = true;
+ }
+ 
+-async function openAdmin() {
++async function openAdmin(pane) {
+   if (!isAdmin() || !currentGroupInfo) return;
+   adminPanelEl.hidden = false;
+-  newGroupNameEl.value = "";
+-  newGroupSlugEl.value = "";
+-  newGroupDescEl.value = "";
+-  adminGroupNameEl.textContent = groupName(currentGroupInfo);
+-  addMemberFormEl.hidden = currentGroup === DEFAULT_GROUP;
+-  archiveGroupEl.hidden = currentGroup === DEFAULT_GROUP || currentGroupInfo.archived;
+-  await loadMembers();
+-  if (typeof loadAdminUsers === "function") await loadAdminUsers();
+-  if (typeof loadInvites === "function") await loadInvites();
+-  newGroupNameEl.focus();
+-}
+-
+-async function loadMembers() {
+-  memberListEl.replaceChildren();
+-  try {
+-    const res = await fetch("/api/groups?members=" + encodeURIComponent(currentGroup), {
+-      cache: "no-store", headers: { Accept: "application/json" }
+-    });
+-    const data = await readJson(res);
+-    const members = Array.isArray(data.members) ? data.members : [];
+-    if (!members.length) {
+-      const p = document.createElement("p");
+-      p.textContent = currentGroup === DEFAULT_GROUP
+-        ? "No explicit member rows." : "No members.";
+-      memberListEl.append(p);
+-      return;
+-    }
+-    for (const m of members) {
+-      const row = document.createElement("div");
+-      row.className = "member-row";
+-      const name = document.createElement("span");
+-      name.className = "member-name";
+-      name.textContent = String(m.display_name || m.username || m.user_id);
+-      const role = document.createElement("span");
+-      role.className = "member-role";
+-      role.textContent = String(m.role || "member");
+-      row.append(name, role);
+-      if (currentGroup !== DEFAULT_GROUP) {
+-        const remove = document.createElement("button");
+-        remove.type = "button";
+-        remove.textContent = "Remove";
+-        remove.addEventListener("click", function () {
+-          removeMember(String(m.username || ""));
+-        });
+-        row.append(remove);
+-      }
+-      memberListEl.append(row);
+-    }
+-  } catch (e) {
+-    adminHintEl.hidden = false;
+-    adminHintEl.textContent = "Members unavailable: " + String(e.message || e);
+-  }
+-}
+-
+-async function groupPost(payload) {
+-  const res = await fetch("/api/groups", {
+-    method: "POST",
+-    cache: "no-store",
+-    headers: {
+-      "Content-Type": "application/json",
+-      Accept: "application/json",
+-      "X-CSRF-Token": String(csrfToken || "")
+-    },
+-    body: JSON.stringify(Object.assign({ csrf: csrfToken }, payload))
+-  });
+-  return readJson(res);
+-}
+-
+-async function createGroup() {
+-  const name = newGroupNameEl.value.trim();
+-  const slug = newGroupSlugEl.value.trim().toLowerCase();
+-  const description = newGroupDescEl.value.trim();
+-  if (!name) { adminHintEl.hidden = false; adminHintEl.textContent = "Name is required."; return; }
+-  if (!/^[a-z0-9-]{1,32}$/.test(slug)) {
+-    adminHintEl.hidden = false;
+-    adminHintEl.textContent = "Slug must be 1–32 characters: a-z, 0-9 or -.";
+-    return;
+-  }
+-  createGroupBtn.disabled = true;
+-  adminHintEl.hidden = false;
+-  adminHintEl.textContent = "Creating group…";
+-  try {
+-    await groupPost({ action: "create", slug, name, description });
+-    await loadGroups();
+-    clearAdmin();
+-    await selectGroup(slug, { force: true });
+-    status("Group created.", "success");
+-  } catch (e) {
+-    adminHintEl.textContent = String(e.message || e);
+-  } finally {
+-    createGroupBtn.disabled = false;
+-  }
+-}
+-
+-async function removeMember(username) {
+-  if (!username || !isAdmin()) return;
+-  adminHintEl.hidden = false;
+-  adminHintEl.textContent = "Removing " + username + "…";
+-  try {
+-    await groupPost({ action: "remove", group: currentGroup, username });
+-    adminHintEl.textContent = "Member removed.";
+-    await loadMembers();
+-  } catch (e) {
+-    adminHintEl.textContent = String(e.message || e);
+-  }
+-}
+-
+-async function archiveCurrent() {
+-  if (!isAdmin() || currentGroup === DEFAULT_GROUP) return;
+-  if (!window.confirm("Archive “" + groupName(currentGroupInfo) +
+-                      "”? It becomes read-only for members.")) return;
+-  archiveGroupEl.disabled = true;
+-  adminHintEl.hidden = false;
+-  adminHintEl.textContent = "Archiving…";
+-  try {
+-    await groupPost({ action: "archive", slug: currentGroup });
+-    await loadGroups();
+-    currentGroupInfo = groupBySlug(currentGroup);
+-    renderGroups();
+-    renderGroupChrome();
+-    adminHintEl.textContent = "Group archived. It is now read-only.";
+-    await selectGroup(currentGroup, { force: true });
+-  } catch (e) {
+-    adminHintEl.textContent = String(e.message || e);
+-  } finally {
+-    archiveGroupEl.disabled = false;
+-  }
++  adminHintEl.hidden = true;
++  if (typeof renderAdminHome === "function") renderAdminHome();
++  if (pane && typeof showAdminPane === "function") showAdminPane(pane);
+ }
+ 
+ function clearReply() {
+@@ -1744,12 +1602,11 @@ async function doLogout() {
+   setAuthBusy(true);
+   logoutEl.disabled = true;
+   try {
+-    await fetch("/api/auth/logout", {
++    await apiFetch("/api/auth/logout", {
+       method: "POST",
+       headers: {
+         "Content-Type": "application/json",
+-        Accept: "application/json",
+-        "X-CSRF-Token": String(csrfToken || "")
++        Accept: "application/json"
+       },
+       body: JSON.stringify({ csrf: csrfToken })
+     });
+@@ -1835,13 +1692,12 @@ async function older() {
+ }
+ 
+ async function uploadImage(file) {
+-  const prepRes = await fetch("/api/images/prepare", {
++  const prepRes = await apiFetch("/api/images/prepare", {
+     method: "POST",
+     cache: "no-store",
+     headers: {
+       "Content-Type": "application/json",
+-      Accept: "application/json",
+-      "X-CSRF-Token": String(csrfToken || "")
++      Accept: "application/json"
+     },
+     body: JSON.stringify({ csrf: csrfToken })
+   });
+@@ -1850,7 +1706,7 @@ async function uploadImage(file) {
+   if (!prep || typeof prep.upload !== "string") {
+     throw new Error("Malformed upload preparation.");
+   }
+-  const upRes = await fetch(prep.upload, {
++  const upRes = await apiFetch(prep.upload, {
+     method: "PUT",
+     cache: "no-store",
+     headers: {
+@@ -1900,11 +1756,10 @@ async function send() {
+     if (image) payload.image = image;
+     if (preview) payload.preview = preview;
+     if (replyTarget) payload.reply_to = replyTarget.id;
+-    const res = await fetch(`/api/messages`, {
++    const res = await apiFetch(`/api/messages`, {
+       method: "POST",
+       headers: {
+-        "Content-Type": "application/json", Accept: "application/json",
+-        "X-CSRF-Token": String(csrfToken || "")
++        "Content-Type": "application/json", Accept: "application/json"
+       },
+       body: JSON.stringify(payload)
+     });
+@@ -1935,21 +1790,12 @@ async function send() {
+ olderEl.addEventListener("click", older);
+ refreshEl.addEventListener("click", () => refresh());
+ replyCancelEl.addEventListener("click", clearReply);
+-groupNewEl.addEventListener("click", openAdmin);
+-groupManageEl.addEventListener("click", openAdmin);
++groupNewEl.addEventListener("click", () => openAdmin("create"));
++groupManageEl.addEventListener("click", () => openAdmin());
+ adminCloseEl.addEventListener("click", clearAdmin);
+ adminPanelEl.addEventListener("click", (ev) => {
+   if (ev.target === adminPanelEl) clearAdmin();
+ });
+-createGroupFormEl.addEventListener("submit", (ev) => {
+-  ev.preventDefault();
+-  createGroup();
+-});
+-addMemberFormEl.addEventListener("submit", (ev) => {
+-  ev.preventDefault();
+-  if (typeof addMember === "function") addMember();
+-});
+-archiveGroupEl.addEventListener("click", archiveCurrent);
+ document.addEventListener("keydown", (ev) => {
+   if (ev.key !== "Escape") return;
+   if (!adminPanelEl.hidden) clearAdmin();
+diff --git a/tests/glon-worlds-w5.6-pwa/pwa.py b/tests/glon-worlds-w5.6-pwa/pwa.py
+index 4b0f58ee..f9032f10 100644
+--- a/tests/glon-worlds-w5.6-pwa/pwa.py
++++ b/tests/glon-worlds-w5.6-pwa/pwa.py
+@@ -232,7 +232,7 @@ function run(type, event) {
+   await inst._p;
+   const keys = [...store.keys()];
+   const cacheName = keys.find(k => k.endsWith("|/manifest.webmanifest")).split("|")[0];
+-  if (!/^glon-worlds-static-w5\.7-c-4$/.test(cacheName)) throw new Error("cache name " + cacheName);
++  if (!/^glon-worlds-static-w5\.7-c-5$/.test(cacheName)) throw new Error("cache name " + cacheName);
+   for (const p of ["/", "/index.html", "/app.css", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png"])
+     if (!keys.some(k => k.endsWith("|" + p))) throw new Error("precache missing " + p);
+   for (const u of ["https://worlds.example/api/messages", "https://worlds.example/media/abc"]) {
+diff --git a/tests/glon-worlds-w5.7/invitations.py b/tests/glon-worlds-w5.7/invitations.py
+index c11004f9..566b9549 100644
+--- a/tests/glon-worlds-w5.7/invitations.py
++++ b/tests/glon-worlds-w5.7/invitations.py
+@@ -373,14 +373,14 @@ def main():
+         # UI and W5.7.2 regression markers.
+         pwa = (ROOT / "deploy/glon-worlds/pwa/index.html").read_text()
+         admin_js = (WEB / "app-admin.js").read_text()
+-        expect("invite UI section", "Invite user" in admin_js and
++        expect("invite UI section", "Invite new user" in admin_js and
+                "invite-create" in admin_js and "loadInvites" in admin_js)
+         expect("registration link prefill",
+                "URLSearchParams(location.search).get(\"invite\")" in pwa)
+         expect("invite API route", 'str-eq path "/api/invites"' in APP.read_text())
+         expect("W5.7.2 external admin asset", 'src="/app-admin.js"' in pwa)
+         sw = (ROOT / "deploy/glon-worlds/pwa/sw.js").read_text()
+-        expect("service-worker cache bumped", 'CACHE_VERSION = "w5.7-c-4"' in sw)
++        expect("service-worker cache bumped", 'CACHE_VERSION = "w5.7-c-5"' in sw)
+     finally:
+         if srv is not None:
+             try:
+diff --git a/tests/glon-worlds-w5.7/registration_groups.py b/tests/glon-worlds-w5.7/registration_groups.py
+index 312f7f7a..07ce3fa5 100644
+--- a/tests/glon-worlds-w5.7/registration_groups.py
++++ b/tests/glon-worlds-w5.7/registration_groups.py
+@@ -234,7 +234,7 @@ def main():
+         expect("W5.7.1 keyboard viewport", "interactive-widget=resizes-content" in pwa)
+         expect("W5.7.2 external admin asset", 'src="/app-admin.js"' in pwa and
+                "loadAdminUsers" in (WEB / "app-admin.js").read_text())
+-        expect("W5.7.3 cache version", 'CACHE_VERSION = "w5.7-c-4"' in sw and
++        expect("W5.7.3 cache version", 'CACHE_VERSION = "w5.7-c-5"' in sw and
+                '"/app-admin.js"' in sw)
+     finally:
+         if srv is not None:
+diff --git a/tests/glon-worlds-w5.7/ui.py b/tests/glon-worlds-w5.7/ui.py
+index 74d1626c..8bf7483b 100644
+--- a/tests/glon-worlds-w5.7/ui.py
++++ b/tests/glon-worlds-w5.7/ui.py
+@@ -19,6 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
+ SCRIPT = ROOT / "scripts" / "w5.7-migrate.py"
+ APP = ROOT / "examples" / "glon-worlds-g3b" / "server.glon"
+ WEB = ROOT / "examples" / "glon-worlds-g3b" / "web" / "index.html"
++ADMIN_JS = ROOT / "examples" / "glon-worlds-g3b" / "web" / "app-admin.js"
+ PWA_SHELL = ROOT / "deploy" / "glon-worlds" / "pwa" / "index.html"
+ CERT = ROOT / "tests" / "https-g1" / ".cert" / "server.pem"
+ HARNESS = ROOT / "tests" / "glon-worlds-w5.7" / "group_ui_harness.js"
+@@ -154,8 +155,8 @@ def static_checks():
+     html = WEB.read_text()
+     for marker in (
+         'id="group-list"', 'id="group-new"', 'id="group-manage"',
+-        'id="admin-panel"', 'id="create-group-form"', 'id="member-list"',
+-        'id="archive-group"', 'id="group-archived"',
++        'id="admin-panel"', 'id="admin-home"', 'id="admin-workspace"',
++        'id="group-archived"',
+         "function selectGroup(", "const groupStates = new Map()",
+         "saveView()", "loadView(", "aria-current", "dataset.slug",
+         "Archived group — read-only", "not a member",
+@@ -163,6 +164,12 @@ def static_checks():
+     ):
+         if marker not in html:
+             fail(f"UI marker missing: {marker!r}")
++    admin_js = ADMIN_JS.read_text() if ADMIN_JS.is_file() else ""
++    for marker in ("Invite new user", "Manage users", "Create group",
++                   "Manage groups", "loadAdminUsers", "/api/invites",
++                   "Copy invitation link", "Add existing member"):
++        if marker not in admin_js:
++            fail(f"admin UI marker missing: {marker!r}")
+     if re.search(r"\.(?:innerHTML|outerHTML)\s*=|insertAdjacentHTML\s*\(", html):
+         fail("group UI must not use HTML string interpolation")
+     if "invite" in html.lower() and "invite_to_group" in html.lower():

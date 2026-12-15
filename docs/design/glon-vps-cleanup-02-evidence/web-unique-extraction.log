@@ -1,0 +1,41 @@
+retained root done /home/graham/glon-languages/web total files 1353 sec 1.6
+retained root done /var/tmp/glon-fsi-preview-releases total files 4638 sec 64.2
+retained root done /var/tmp/glon-fsi25-complete total files 4659 sec 68.2
+retained root done /var/tmp/glon-fsi-stage/web total files 4669 sec 71.1
+retained root done /var/tmp/glon-card-accounts-stage/web total files 4768 sec 74.7
+retained root done /var/tmp/glon-card-accounts-stage/candidate-pilot-10/web total files 4770 sec 75.1
+retained root done /var/tmp/glon-account-management-01-preview/web total files 4788 sec 75.4
+retained root done /var/tmp/glon-fsi-vocab-01-preview total files 4818 sec 80.8
+retained root done /var/tmp/glon-srs6-build/web total files 4831 sec 82.7
+retained root done /home/graham/glon-languages/web.bak-audio-20261205-132435 total files 4891 sec 83.6
+retained root done /home/graham/glon-languages/web.bak-audit1-20261206-185943 total files 4915 sec 85.2
+retained root done /home/graham/glon-languages/web.bak-audit1-daily-20261206-192551 total files 4928 sec 86.9
+retained root done /home/graham/glon-languages/web.bak-audit1-final-20261206-204029 total files 4941 sec 88.6
+retained root done /home/graham/glon-languages/web.bak-char1a-20261205-215157 total files 5342 sec 89.9
+retained root done /home/graham/glon-languages/web.bak-char2-20261206-094155 total files 5365 sec 91.2
+retained root done /home/graham/glon-languages/web.bak-cur2-final-20261206-183650 total files 5366 sec 92.6
+retained root done /home/graham/glon-languages/web.bak-ped5-20261205-065725 total files 5389 sec 93.2
+retained root done /home/graham/glon-languages/web.bak-publish-20261205-194216 total files 5413 sec 94.1
+retained root done /home/graham/glon-languages/web.bak-tutorial1b-20261206-145800 total files 5437 sec 95.3
+retained root done /home/graham/glon-languages/web.bak-ux1-20261204-044720 total files 5473 sec 95.8
+patchtest files 2490 unique 19 bytes 4693961 sample ['audio/manifest.json', 'bundles/fsi-original-25-day-01.glon', 'bundles/fsi-original-25-day-02.glon', 'bundles/fsi-original-25-day-03.glon', 'bundles/fsi-original-25-day-04.glon', 'bundles/fsi-original-25-day-05.glon', 'bundles/fsi-original-25-day-06.glon', 'deploy-meta.json']
+accessible-patchtest files 2490 unique 18 bytes 4609156 sample ['audio/manifest.json', 'bundles/fsi-original-25-day-01.glon', 'bundles/fsi-original-25-day-02.glon', 'bundles/fsi-original-25-day-03.glon', 'bundles/fsi-original-25-day-04.glon', 'bundles/fsi-original-25-day-05.glon', 'bundles/fsi-original-25-day-06.glon', 'deploy-meta.json']
+selective-patchtest files 2992 unique 0 bytes 0 sample []
+glon-selective-replay files 2992 unique 7 bytes 59035 sample ['index.html', 'preview.html', 'student/curriculum.json', 'student/index.html', 'style.css', 'sw.js', 'version.js']
+acct-r4-languages-staging files 1194 unique 9 bytes 88277 sample ['deploy-meta.json', 'index.html', 'preview.html', 'student/app.js', 'student/cloud.js', 'student/index.html', 'style.css', 'sw.js']
+acct-r4-languages-staging2 files 1194 unique 10 bytes 95676 sample ['classroom/index.html', 'deploy-meta.json', 'index.html', 'preview.html', 'student/app.js', 'student/cloud.js', 'student/index.html', 'style.css']
+acct-r4-stage-verify files 1194 unique 9 bytes 80856 sample ['classroom/index.html', 'deploy-meta.json', 'index.html', 'preview.html', 'student/app.js', 'student/index.html', 'style.css', 'sw.js']
+acct-r4-release-verify files 1194 unique 14 bytes 107140 sample ['author/index.html', 'classroom/index.html', 'classroom/review.html', 'classroom/substitution.html', 'demo/index.html', 'deploy-meta.json', 'index.html', 'preview.html']
+glon-acct-r4-canonical files 1194 unique 10 bytes 96469 sample ['classroom/index.html', 'deploy-meta.json', 'index.html', 'preview.html', 'student/app.js', 'student/cloud.js', 'student/index.html', 'style.css']
+glon-acct-r4-pilot files 1194 unique 9 bytes 80856 sample ['classroom/index.html', 'deploy-meta.json', 'index.html', 'preview.html', 'student/app.js', 'student/index.html', 'style.css', 'sw.js']
+glon-acct-r4-patchcheck files 1194 unique 9 bytes 80856 sample ['classroom/index.html', 'deploy-meta.json', 'index.html', 'preview.html', 'student/app.js', 'student/index.html', 'style.css', 'sw.js']
+glon-srs9-deploy files 4361 unique 16 bytes 185944 sample ['author/index.html', 'classroom/index.html', 'classroom/review.html', 'classroom/substitution.html', 'demo/index.html', 'deploy-meta.json', 'index.html', 'preview.html']
+glon-player-ux files 4392 unique 0 bytes 0 sample []
+glon-srs9-stage files 1396 unique 10 bytes 142698 sample ['deploy-meta.json', 'index.html', 'preview.html', 'student/app.js', 'student/cloud.js', 'student/index.html', 'student/learner.js', 'style.css']
+glon-srs9-segtest files 1396 unique 10 bytes 142723 sample ['deploy-meta.json', 'index.html', 'preview.html', 'student/app.js', 'student/cloud.js', 'student/index.html', 'student/learner.js', 'style.css']
+glon-srs6-runtime-test files 1396 unique 0 bytes 0 sample []
+candidate-pilot-06 files 4395 unique 19 bytes 772948 sample ['author/index.html', 'classroom/index.html', 'classroom/progress.html', 'classroom/review.html', 'classroom/substitution.html', 'demo/index.html', 'deploy-meta.json', 'index.html']
+candidate-pilot-07 files 4396 unique 20 bytes 779983 sample ['author/index.html', 'classroom/index.html', 'classroom/progress.html', 'classroom/review.html', 'classroom/substitution.html', 'demo/index.html', 'deploy-meta.json', 'index.html']
+candidate-pilot-08 files 4405 unique 21 bytes 784805 sample ['author/index.html', 'classroom/index.html', 'classroom/progress.html', 'classroom/review.html', 'classroom/substitution.html', 'demo/index.html', 'deploy-meta.json', 'index.html']
+candidate-pilot-09 files 4405 unique 20 bytes 734213 sample ['author/index.html', 'classroom/index.html', 'classroom/progress.html', 'classroom/review.html', 'classroom/substitution.html', 'demo/index.html', 'deploy-meta.json', 'index.html']
+TOTAL sec 147.5

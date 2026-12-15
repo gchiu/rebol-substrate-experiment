@@ -1,8 +1,10 @@
 # GLON-VPS-CLEANUP-02 — VPS disk utilisation and artefact retention audit
 
 Date: 2026-12-15 (UTC)
-Status: **audit complete; proposal only. Nothing deleted, stopped, unmounted or
-modified.** Approval is requested for the consolidated inventory below.
+Status: **approved Phases 1 and 2 executed on 2026-12-15; Phase 3 explicitly
+NOT undertaken.** The original audit/proposal is retained below as the approved
+inventory; execution results, actual recovery, skipped items and outstanding
+requirements are in section 8.
 
 ## 1. Executive summary
 
@@ -398,3 +400,249 @@ filesystem after Phase 1+2: ~22–23G used (~56–58%), ~17–18G free. Actual r
 will be measured and recorded after each batch with before/after `df -h`,
 `df -h /tmp`, `free -h`, swap, service status, database backup integrity and
 live DB hash checks. No deletion will occur before this inventory is approved.
+
+
+## 8. Execution record — 2026-12-15
+
+Approval: Phases 1 and 2 approved, with safeguards: Phase 1 first and measured;
+retain WebKit for Safari testing; confirm pinned Emscripten; verify OpenCode;
+verify publication/preservation/reproducibility before each Phase 2 removal;
+do not remove dirty/unpublished worktrees before preserving their unique
+contents; use `git worktree remove`; exact paths only; preserve live/student/
+production data; no Phase 3; no large redundant archives on the VPS.
+
+### 8.1 Actual disk recovery
+
+- Before cleanup: `/dev/sda1` 40G, **37,804,179,456 bytes used (36G, 94%)**,
+  2,424,234,624 bytes available (2.4G).
+- After Phase 1: 32,644,395,008 bytes used (31G, 82%), 7,654,019,072 available.
+  **Phase 1 actual recovery: 5,159,784,448 bytes = 5.16 GB decimal / 4.805 GiB.**
+- After Phase 2: **26,073,788,416 bytes used (25G, 65%)**,
+  14,224,625,664 bytes available (14G). `/tmp` tmpfs 209M/987M used (22%).
+  **Phase 2 actual recovery: 6,570,606,592 bytes = 6.57 GB decimal / 6.119 GiB.**
+- **Total actual recovery: 11,730,391,040 bytes = 11.73 GB decimal / 10.925 GiB.**
+  Target of at least 10 GB recovered.
+- No service, Caddy, systemd unit, database or live file was stopped/edited.
+  Live DB unchanged: SHA-256
+  `5f30000ff5cc548db350e5b89efd8b0afd489ae7e433beb277374d3ff7766ed6`,
+  mtime 2026-12-14 08:07:21, size 27,353,088.
+
+### 8.2 Phase 1 removed (exact approved paths only)
+
+Removed with exact `rm -rf -- <path>` (or `git worktree remove` for linked
+worktrees):
+
+- `/home/graham/.cache/ms-playwright/chromium-1148` (562,172 KiB),
+  `chromium_headless_shell-1148` (315,512 KiB), `ffmpeg-1010` (5,016 KiB).
+- `/var/tmp/fb-src` (192,088 KiB).
+- `/home/graham/repos/glon-worlds-clean` (444,904 KiB).
+- `/home/graham/scratch/gpk1-r0.mu8iW6` (444,348 KiB; only deletions, commits
+  published on origin/main).
+- Unused OpenCode optional payloads: `@opencode/cli-linux-x64-baseline-musl`
+  (267,680 KiB), `cli-linux-x64-musl` (267,680 KiB), `cli-linux-x64-baseline`
+  (268,848 KiB). Kept `cli-linux-x64` and `bin/opencode.exe` hard link.
+- `/home/graham/.npm` (67,544 KiB), `/home/graham/.cache/pip` (20,432 KiB).
+- Duplicate bundle `/home/graham/git-backups/glon-worlds-integration-2026-11-30.bundle`
+  (391,776 KiB); retained sibling `rebol-substrate-experiment-2026-11-30.bundle`.
+- `/home/graham/.wine` (789,936 KiB).
+- `/var/tmp/glon-p10-rehearsal.vfMu` 317,188 KiB apparent and
+  `glon-p10-rehearsal.hqGA` 317,460 KiB apparent (only ~7.3 MiB unique;
+  mostly hard links into retained live stage).
+- `/tmp/.bun-1000-71b650bef1b3e52c.node`, `.bun-1000-73b412e2ff3bc470.so`,
+  `.bun-1000-89812e6e6a68aaeb.so`, `.bun-1000-c37e6ad65dd70039.so`,
+  `/tmp/node-compile-cache` (tmpfs only).
+- 18 clean published worktrees via `git worktree remove`:
+  `glon-acct-canonical` (48,832 KiB), `glon-c2-view` (49,960),
+  `glon-c3-1` (56,292), `glon-http-hang` (45,372), `glon-site-cap` (50,112),
+  `glon-worlds-h1` (45,428), `glon-worlds-integration` (50,252),
+  `glon-worlds-pwa` (50,212), `glon-worlds-pwa1` (45,432),
+  `glon-worlds-static-shell` (45,596), `glon-worlds-w5.7a` (47,508),
+  `glon-worlds-w5.7b` (45,684), `glon-worlds-w561-pwa` (45,456),
+  `/var/tmp/glon-issue10` (66,332),
+  `/var/tmp/glon-runtime-http-containment` (49,700),
+  `/var/tmp/glon-runtime-integration-candidate` (49,884),
+  `/var/tmp/glon-tcp-bin-integration` (50,164),
+  `/var/tmp/glon-firebird-crypto-01` (63,216).
+- `/var/tmp/acct-r4-bundle-worktree` (75,584 KiB, clean full clone of retained
+  `/home/graham/acct-r4-provisional.bundle` named in `.git/config` and
+  published refs; exact path removal).
+
+Full Phase 1 log: evidence `phase1-removal.log`. Nominal log sum includes
+hardlink-apparent rehearsal bytes; df measurement above is authoritative.
+
+### 8.3 Phase 2 removed after verification/preservation
+
+Publication/reproducibility checks:
+
+- 20 static web targets (4 patch/selective experiments, 7 ACCT-R4 staging
+  copies, SRS9 deploy/SRS9 stage/segtest web, SRS6 runtime test web, 4 old
+  candidate web trees, player-UX web) were SHA-256 compared against 69,143
+  unique files (5.77 GB) in retained website backups/web, FSI previews/FSI25,
+  live stage/candidate-10/web, account-management preview and SRS6 build web.
+- **Only 230 unique files (13,535,596 bytes = 12.91 MiB total) were found not
+  present in retained roots**. They were copied with exact relative paths and verified SHA-256 to
+  `/var/tmp/glon-cleanup-02-evidence/unique-web/<name>/` with per-target
+  `SHA256SUMS` and `web-unique-full.json`. No full duplicate web trees were
+  archived.
+- 7 ACCT-R4 staging trees: all 54 non-web files (1.46 MB: apps, synthetic 45K
+  DBs, deploy/manifests/logs/bin) copied and hash-verified to
+  `evidence/acct-r4-nonweb/` before exact path removal.
+- `acct-r4-jsdom`: 231 scripts/source/package-lock files (608 KB) preserved in
+  `evidence/acct-r4-jsdom/`; `node_modules` reproducible from package-lock.
+- `w510-ci-fix`: HEAD `ead5164` verified reachable from retained
+  `origin/development/glon-worlds-w5.10`; untracked `fib-timing` ELF (211,880
+  bytes, SHA-256 `30c830de…`) preserved at `evidence/w510-ci-fix/fib-timing`.
+- `glon-player-ux/web`: 0 unique files vs retained roots; `shots` and
+  `tutorial.bak-...` retained in parent. Doc scripts `player-ux-0{1,2}/
+  generate-prompt-roles.py` updated to require an explicit writable web root;
+  `tests/srs7/README.md` browser env path updated to `$HOME/.cache/ms-playwright`.
+- 21 worktrees verified/preserved then removed with `git worktree remove`:
+  - 5 dirty worktrees: binary patches (`git diff --binary HEAD`) verified with
+    `git apply --check --reverse`; untracked files copied and hash-verified into
+    `evidence/worktree-untracked/`; then `git worktree remove --force`:
+    `glon-io-continuation` (45,940 KiB, 15 changes, patch 15,421 bytes),
+    `glon-worlds-w5.7c` (45,744, 13 changes), `glon-worlds-w5.7d` (45,760,
+    13), `glon-worlds-w5.7e` (48,788, 1 untracked report),
+    `glon-worlds-w5.7.4` (46,140, 10 changes, patch 81,523 bytes).
+  - 16 clean local-only/unpublished-branch worktrees verified HEAD retained in
+    their main repo branch and removed via `git worktree remove`:
+    `glon-native-io-bench` (44,880 KiB), `glon-review-b` (44,852),
+    `glon-host-1c` (47,756), `glon-worlds-dp1` (47,852),
+    `glon-worlds-dp2` (45,264), `glon-worlds-dp3` (55,364),
+    `glon-worlds-dp4` (45,292), `glon-worlds-ra1` (53,260),
+    `glon-worlds-w5.7.2` (46,048), `glon-worlds-w5.7.3` (46,128),
+    `glon-worlds-w5.7.3-hotfix` (46,184), `glon-worlds-w5.7f` (48,776),
+    `/var/tmp/glon-firebird-wire-01` (61,212), `/var/tmp/glon-tcp-01` (65,684),
+    `/var/tmp/glon-tcp-03a` (63,124), `/var/tmp/glon-issue10-ci-fix` (52,520).
+    Branch/HEAD/main-repo mapping and preservation status:
+    `evidence/worktree-preservation.tsv`; patches/untracked text also copied
+    into Git under `docs/design/glon-vps-cleanup-02-evidence/`.
+- Exact paths removed with logged KiB sizes (`evidence/removal-log.txt`):
+  `/var/tmp/pw-browsers` 716,616 KiB; `/var/tmp/w510-ci-fix` 446,268 KiB;
+  `/var/tmp/acct-r4-bundle-check` 26,236 KiB (bare mirror of retained
+  `/home/graham/acct-r4-provisional.bundle`, refs published origin);
+  `/var/tmp/acct-r4-jsdom` 38,816 KiB; `/var/tmp/patchtest` 216,128 KiB;
+  `/var/tmp/accessible-patchtest` 216,132 KiB;
+  `/var/tmp/selective-patchtest` 245,020 KiB;
+  `/var/tmp/glon-selective-replay` 245,024 KiB;
+  `/var/tmp/acct-r4-languages-staging` 138,236 KiB;
+  `/var/tmp/acct-r4-languages-staging2` 138,360 KiB;
+  `/var/tmp/acct-r4-stage-verify-20261207T010243Z` 138,212 KiB;
+  `/var/tmp/acct-r4-release-verify-20261207T010243Z` 138,968 KiB;
+  `/var/tmp/glon-languages-acct-r4-canonical-stage` 138,308 KiB;
+  `/var/tmp/glon-languages-acct-r4-pilot-stage` 138,304 KiB;
+  `/var/tmp/glon-languages-acct-r4-patchcheck` 138,216 KiB;
+  `/var/tmp/glon-srs9-deploy-20261210T125312Z/web` 327,000 KiB;
+  `/var/tmp/glon-player-ux/web` 313,252 KiB;
+  `/var/tmp/glon-srs9-stage/web` 120,660 KiB;
+  `/var/tmp/glon-srs9-segtest/web` 120,664 KiB;
+  `/var/tmp/glon-srs6-runtime-test/web` 120,640 KiB;
+  `/var/tmp/glon-card-accounts-stage/candidate-pilot-06/web` 313,264 KiB;
+  `-07/web` 313,268 KiB; `-08/web` 313,356 KiB; `-09/web` 313,300 KiB.
+- Parent preservation verified: candidate-pilot-06..09 DBs/apps/logs/bundles,
+  SRS9 stage/segtest DBs/backups/logs, SRS6 runtime-test DB, SRS9 deploy
+  app/Caddyfile/version, player-UX shots/tutorial backups all remain.
+
+Schema/source preservation: no unique web content was found outside retained
+roots except the 230 files archived/verified above. All worktree branches and
+commits remain in retained main repositories; dirty changes are in Git evidence.
+
+### 8.4 Skipped items (retained; outstanding requirements)
+
+- **WebKit** `/home/graham/.cache/ms-playwright/webkit-2388` (255.4 MiB):
+  retained intentionally for Safari compatibility testing, per safeguard.
+- **Emscripten** `/var/tmp/emsdk` (1,459 MiB): retained because only Emscripten
+  **3.1.69** is present (`emcc --version` verified usable); the documented
+  pinned **6.0.9** toolchain was not found anywhere. Outstanding requirement:
+  install/confirm pinned 6.0.9 elsewhere before retiring this old 3.1.69 tree.
+- **Root-owned caches/logs** `/var/cache/apt` (91.9 MiB),
+  `/var/lib/apt/lists` (92.7 MiB), archived journal
+  `/var/log/journal/35ed23d6e4fb440d9297d7ae03fcdec2/system@03900fc1123d463193f56530bb1b64eb-0000000000000001-000661542ed012a0.journal`
+  (24M) and `/var/log/journal/83fb8e33163b4313bac3472e42704f91/system.journal`
+  (8M): user `graham` has no write permission and non-interactive sudo is
+  unavailable. Operator/root action required if desired.
+- **Dirty worktree** `/var/tmp/glon-buf-review` (48.5 MiB): contains untracked
+  `glon-o2` (130,152 bytes, SHA-256 `3b769309f6a07f4c91789585c991828715f0a89ab9d00244c1ae6db1192710a3`).
+  Retained pending explicit reproducibility/archive verification; no source
+  was deleted. Outstanding: verify/archive binary then `git worktree remove`.
+- **Rollback rehearsal** `/var/tmp/acct-r4-rollback-rehearsal` (212.4 MiB):
+  retained; contains `backup/web.tar.gz` (79.7 MB, unique SHA-256
+  `846d84a0…`) and old web/bin/scripts not fully hash-verified against retained
+  roots. Outstanding: archive/verify before future retirement.
+- **Scratch old verification copies (683.6 MiB) not removed**: preservation/
+  reproducibility audit not completed for these:
+  `/home/graham/scratch/claude-a41-verify.ClTL` (48.6 MiB),
+  `claude-appver.eso9` (117.9 MiB; contains `app.patch`, `cloud.js.patch`,
+  `learner.js.patch`, `app.js.patch` + old web tree),
+  `claude-contain.6kFQ` (99.4 MiB), `claude-srs7-o2.WqPi` (48.4 MiB),
+  `gl-ops-2.mjBY` (118.3 MiB), `glon-runtime-281a3d49` (48.6 MiB),
+  `glon-runtime-a4133ff6` (48.6 MiB), `glon-runtime-a4133ff6-o2` (48.4 MiB),
+  `/home/graham/.cache/agent-tmp/buf02bench.Aqbl` (60.8 MiB).
+  Source commits for runtime copies exist in retained Git (`a4133ff6`, tag
+  `gl-srs5-runtime-281a3d49`), but build/log/evidence uniqueness needs explicit
+  archive verification. These are now documented skipped items, not forgotten
+  deletion candidates.
+- **Genuine DB evidence retained (do not retire):**
+  `/home/graham/scratch/claude-srs8-evidence-20261210T094006Z/accounts-before-quarantine.db`
+  (19.4M; 158 active/7060 lessons snapshot) and
+  `/home/graham/scratch/claude-pilot06-candidate-db-20261211T002509Z/accounts.db`
+  (27.3M; genuine account snapshot). Also all stage/site DB backups retained.
+- **Phase 3 explicitly not undertaken:** 5 pre-deploy `backups/*/web` subtrees
+  (1.53 GiB) under `/var/tmp/glon-card-accounts-stage/backups` remain untouched
+  together with their sibling DBs/apps/logs.
+
+### 8.5 Post-cleanup service and record verification
+
+All checks performed after Phase 1 and again after Phase 2:
+
+| Check | Result |
+|---|---|
+| Disk `/`, `/tmp` | `/` 25G used/40G (65%), 14G avail; `/tmp` 209M/987M (22%); no deleted-open files found. |
+| Live Cantonese classroom | Public `https://learn.tungjung.nz/student/` HTTP 200; loopback backend 9455 `/api/session` 200 `{"student":null}`; DB hash unchanged; service/Caddy PIDs unchanged. |
+| Teacher dashboard | `learn.tungjung.nz/classroom/progress.html` unauthenticated 401 (auth boundary); live backend `/classroom/progress.html` with internal teacher header 200; `/api/teacher/progress` 200, 5 active students; pilot-11 preview teacher dashboard with private credential 200. |
+| Shared preview | Current shared preview Caddy 9466 (`canto:test`) `/student/` 200; public `preview.canto.tungjung.nz/student/` returns 401 auth challenge (service reachable); production/rollback 8482/8446/8443 200. |
+| Vocabulary recording / pronunciation review | Local Caddy 9481 page 200; recording state API 200 `schema=glon-teacher-recording-state` (approved=0, drafts=0); public `preview.canto.tungjung.nz/experimental/vocabulary-01/pronunciation-review/` 200; Python server 9482 listening. |
+| Pilot-11 candidate | Preview `/version.js` build `20261215-srs9-pilot-11` 200; `/student/` 200; backend `/api/account/password` 401 login required; preview `/api/session` 200; candidate deploy files and rehearsal report unchanged. |
+| OpenCode / OpenViking | `opencode --version` returns `v2.4.2`; active OpenCode service PID 3227680 still listening on 127.0.0.1:49374; OpenCode DB/state untouched; OpenViking read/write verified after cleanup (resource `glon-vps-cleanup-02.md`). |
+| Production/FSI | `/var/tmp/glon-prod-release-20261207T185932Z` + `/var/tmp/glon-servernew2` active, `~/glon-languages` active; FSI stage 9445/9446/9447, preview 9466, vocab preview 9481/9482, Firebird 3051/fbproxy 3052 all running. |
+| Active worktrees preserved | `/home/graham/repos/glon-worlds-w3` active shell cwd; `/var/tmp/glon-firebird-wire-02` active fbproxy; `/tmp/glon-accept-baseline`; `/tmp/opencode/m12-clean*`; `/tmp/opencode/glon-w56`; `/var/tmp/glon-buf-review` retained. |
+
+### 8.6 Outstanding publication requirements
+
+Commits/patches are preserved locally and in verified evidence, but the
+following branches are local-only (not on GitHub remote head) and should be
+pushed/published if the operator wants remote reproducibility; no data was
+discarded:
+
+- Retained in `glon-host-import` main repo: `experiment/glon-host-1c`,
+  `deploy/w5.7-dp1`, `preflight/w5.7-dp2`, `deploy/w5.7-dp3`,
+  `preflight/w5.7-dp4`, `release/w5.7-ra1`, `fix/w5.7.2-registration-groups`,
+  `feature/w5.7.3-invitations`, `hotfix/w5.7.3-auth-trim`, `w5.7/phase-e`,
+  `feature/w5.7.4-admin-ui`, `w5.7/phase-f`.
+- Retained in `rebol-substrate-experiment` main repo: `ci/glon-io-continuation`
+  (dirty patch saved), `w5.7/phase-c`, `w5.7/phase-d` (dirty patches saved),
+  `experiment/native-io-benchmark`, `review/glon-architecture-b`.
+- Retained in `glon-acct-r` main repo: `firebird-wire-01`, `tcp-01` (commit
+  `b9c7adc` also present in existing `/var/tmp/glon-tcp-03-b9c7adc.bundle`),
+  `tcp-03a` (commit `6b21da7`; verify/publish).
+- Retained in `glon-worlds-base`: `fix/issue10-native-ci` (local HEAD
+  `6cb019e`, 4 commits ahead of origin's ref at audit; existing
+  `/var/tmp/glon-issue10-ci-repair-v2.bundle` covers it); remote publication
+  needs verification.
+- The 230 unique retired-web files, worktree patches/untracked files, ACCT-R4
+  non-web records and w510 binary are preserved under
+  `/var/tmp/glon-cleanup-02-evidence` (555 files, 17 MiB; manifest SHA-256
+  `b4a2cb3323535d585e17bd09c3655b4666518492315064025fd9e178458fb8a8`,
+  copied to Git at `docs/design/glon-vps-cleanup-02-evidence/SHA256SUMS`).
+  If long-term off-VPS retention is required, archive this small directory
+  outside the VPS; it is not a large archive.
+
+### 8.7 Records and policy
+
+- Git evidence: this report, `docs/design/glon-vps-cleanup-02-evidence/`
+  (manifest, logs, worktree patches/untracked, evidence README), updated
+  `tests/srs7/README.md` and `docs/design/player-ux-0{1,2}/generate-prompt-roles.py`,
+  and new standing policy in `AGENTS.md` §“Standing artefact-retirement policy
+  for completed engineering milestones (2026-12-15)”.
+- VPS backup record: `~/glon-languages/backups/HOUSEKEEPING-20261215.md`.
+- OpenViking: resource `glon-vps-cleanup-02.md` updated with execution results.

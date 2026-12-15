@@ -435,3 +435,58 @@ After cleanup, update this section, the dated record under
 `~/glon-languages/backups/`, and the OpenViking housekeeping resource with:
 before/after disk usage, retained/deleted counts, unique archives, preserved
 services/databases, and rollback locations.
+
+### Standing artefact-retirement policy for completed engineering milestones (2026-12-15)
+
+A completed milestone artefact (staging tree, candidate web copy, experiment
+worktree, build/toolchain checkout or temporary evidence copy) is eligible for
+retirement only after its milestone is recorded in Git and/or OpenViking and
+the following checks are complete.
+
+1. **Exact inventory first.** Record exact paths, `du -sk` sizes, purpose, last
+   use and a classification: **1 Safe to remove** (no unique records; no
+   dependency; reproducible/regenerable), **2 Archive or publish before
+   removal**, or **3 Retain** (live/production/rollback, genuine student data,
+   current previews, active sessions, OpenViking, unpublished work, protected
+   roots). No broad or wildcard deletion: execute only exact approved paths.
+2. **Dependency proof.** Check `systemctl --user`, `ss -ltnp`, `/proc/*/cwd`,
+   `/proc/*/fd` (including deleted-but-open files), live Caddy/systemd configs
+   and active tmux/shell/agent sessions immediately before removal. Never
+   remove a service root, process cwd, route target or active worktree.
+3. **Preserve student data and production material.** Never remove genuine
+   `accounts.db`/WAL/SHM copies, student progress/SRS, teacher recordings,
+   pronunciation decisions, production/rollback releases, the live pilot-10
+   classroom, current previews, OpenViking data or `/tmp/glon-accept-baseline`.
+   Database copies require separate explicit operator approval; do not archive
+   or delete them as ordinary cache.
+4. **Publication and preservation proof.** Before retiring a Git worktree,
+   verify its commits are published on a remote or safely retained in a
+   main repository/approved bundle. Dirty or untracked changes must be saved
+   as binary diffs/patches and verified copies first; then remove with
+   `git worktree remove` (use `--force` only after verified preservation).
+   For static web trees, SHA-256 compare against retained roots; preserve only
+   small unique files and manifests, never duplicate hundreds of MB of
+   already-retained assets. Do not create large redundant archives on the VPS.
+5. **Platform safeguards.** Retain WebKit for Safari compatibility testing
+   unless a working replacement is confirmed. Keep the documented pinned
+   Emscripten toolchain usable; if the pinned version is absent, retain the
+   existing checkout and record the missing pin. After changing toolchains,
+   verify OpenCode CLI/service and OpenViking availability.
+6. **Phase-based execution and verification.** Execute in approved phases
+   (safe first, then archive/publish-then-remove), measure `df -h /`,
+   `df -h /tmp`, `free -h` and swap before and after each phase, and record
+   actual recovered space and skipped items. After each phase verify: disk
+   utilisation, live Cantonese classroom, teacher dashboard, shared preview,
+   vocabulary recording/pronunciation review, current pilot candidate,
+   OpenCode and OpenViking. Never undertake optional backup-subtree phases
+   without explicit approval.
+7. **Evidence and records.** Preserve small unique patches/files and SHA-256
+   manifests in a named evidence directory; record exact removed/skipped paths,
+   actual recovery, outstanding publication requirements and rollback details
+   in Git (`docs/design/GLON-VPS-CLEANUP-02*.md` or successor) and OpenViking,
+   and update the dated record under `~/glon-languages/backups/`.
+8. **Default retention.** Temporary owner-scoped dirs still expire after 7
+   days, but active/unpublished work, named evidence and active rollbacks are
+   retained until classified. Current previews and rollback environments are
+   retained; old completed milestone stags/candidates are retired only through
+   this policy.

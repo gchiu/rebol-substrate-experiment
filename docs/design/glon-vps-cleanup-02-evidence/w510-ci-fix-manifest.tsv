@@ -1,0 +1,2 @@
+path	size_bytes	sha256	purpose
+/var/tmp/w510-ci-fix/fib-timing	211880	b29f24920ee504646faeaa729243183b4e60ea6ba18bdfe030e3ae8e1afcda47	Untracked ELF build/timing artifact from old W5.10 clone; source repo/commit published on origin/development/glon-worlds-w5.10; preserved before clone removal

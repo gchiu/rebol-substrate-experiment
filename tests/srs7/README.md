@@ -28,7 +28,7 @@ Browser tests need Playwright and a Chromium build:
 
 ```sh
 export NODE_PATH=/var/tmp/pw/node_modules
-export PLAYWRIGHT_BROWSERS_PATH=/var/tmp/pw-browsers
+export PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright"
 export LD_LIBRARY_PATH=/var/tmp/acct-r4-browser-libs/root/usr/lib/x86_64-linux-gnu
 ```
 

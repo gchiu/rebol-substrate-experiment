@@ -1,0 +1,30 @@
+REMOVED 716616KiB /var/tmp/pw-browsers
+REMOVED 446268KiB /var/tmp/w510-ci-fix
+REMOVED 26236KiB /var/tmp/acct-r4-bundle-check (bare mirror of retained bundle /home/graham/acct-r4-provisional.bundle; refs published origin)
+REMOVED 38816KiB /var/tmp/acct-r4-jsdom (scripts/manifest preserved in evidence/acct-r4-jsdom; node_modules reproducible from package-lock)
+13992	/var/tmp/glon-cleanup-02-evidence/unique-web
+1668	/var/tmp/glon-cleanup-02-evidence/acct-r4-nonweb
+1160	/var/tmp/glon-cleanup-02-evidence/acct-r4-jsdom
+124	/var/tmp/glon-cleanup-02-evidence/worktree-patches
+68	/var/tmp/glon-cleanup-02-evidence/worktree-untracked
+216	/var/tmp/glon-cleanup-02-evidence/w510-ci-fix
+REMOVED_PHASE2 216128KiB /var/tmp/patchtest
+REMOVED_PHASE2 216132KiB /var/tmp/accessible-patchtest
+REMOVED_PHASE2 245020KiB /var/tmp/selective-patchtest
+REMOVED_PHASE2 245024KiB /var/tmp/glon-selective-replay
+REMOVED_PHASE2 138236KiB /var/tmp/acct-r4-languages-staging
+REMOVED_PHASE2 138360KiB /var/tmp/acct-r4-languages-staging2
+REMOVED_PHASE2 138212KiB /var/tmp/acct-r4-stage-verify-20261207T010243Z
+REMOVED_PHASE2 138968KiB /var/tmp/acct-r4-release-verify-20261207T010243Z
+REMOVED_PHASE2 138308KiB /var/tmp/glon-languages-acct-r4-canonical-stage
+REMOVED_PHASE2 138304KiB /var/tmp/glon-languages-acct-r4-pilot-stage
+REMOVED_PHASE2 138216KiB /var/tmp/glon-languages-acct-r4-patchcheck
+REMOVED_PHASE2 327000KiB /var/tmp/glon-srs9-deploy-20261210T125312Z/web
+REMOVED_PHASE2 313252KiB /var/tmp/glon-player-ux/web
+REMOVED_PHASE2 120660KiB /var/tmp/glon-srs9-stage/web
+REMOVED_PHASE2 120664KiB /var/tmp/glon-srs9-segtest/web
+REMOVED_PHASE2 120640KiB /var/tmp/glon-srs6-runtime-test/web
+REMOVED_PHASE2 313264KiB /var/tmp/glon-card-accounts-stage/candidate-pilot-06/web
+REMOVED_PHASE2 313268KiB /var/tmp/glon-card-accounts-stage/candidate-pilot-07/web
+REMOVED_PHASE2 313356KiB /var/tmp/glon-card-accounts-stage/candidate-pilot-08/web
+REMOVED_PHASE2 313300KiB /var/tmp/glon-card-accounts-stage/candidate-pilot-09/web

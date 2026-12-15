@@ -1,0 +1,389 @@
+{
+  "patchtest": {
+    "root": "/var/tmp/patchtest/web",
+    "files": 2490,
+    "unique_files": 19,
+    "unique_bytes": 4693961,
+    "unique_paths": [
+      "audio/manifest.json",
+      "bundles/fsi-original-25-day-01.glon",
+      "bundles/fsi-original-25-day-02.glon",
+      "bundles/fsi-original-25-day-03.glon",
+      "bundles/fsi-original-25-day-04.glon",
+      "bundles/fsi-original-25-day-05.glon",
+      "bundles/fsi-original-25-day-06.glon",
+      "deploy-meta.json",
+      "fonts/VF-Canto-Large_monochrome.ttf",
+      "host.js",
+      "index.html",
+      "lexicon.json",
+      "narration/fsi-original-25-day-01.json",
+      "preview.html",
+      "student/curriculum.json",
+      "student/index.html",
+      "style.css",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "accessible-patchtest": {
+    "root": "/var/tmp/accessible-patchtest/web",
+    "files": 2490,
+    "unique_files": 18,
+    "unique_bytes": 4609156,
+    "unique_paths": [
+      "audio/manifest.json",
+      "bundles/fsi-original-25-day-01.glon",
+      "bundles/fsi-original-25-day-02.glon",
+      "bundles/fsi-original-25-day-03.glon",
+      "bundles/fsi-original-25-day-04.glon",
+      "bundles/fsi-original-25-day-05.glon",
+      "bundles/fsi-original-25-day-06.glon",
+      "deploy-meta.json",
+      "fonts/VF-Canto-Large_monochrome.ttf",
+      "index.html",
+      "lexicon.json",
+      "narration/fsi-original-25-day-01.json",
+      "preview.html",
+      "student/curriculum.json",
+      "student/index.html",
+      "style.css",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "selective-patchtest": {
+    "root": "/var/tmp/selective-patchtest/web",
+    "files": 2992,
+    "unique_files": 0,
+    "unique_bytes": 0,
+    "unique_paths": []
+  },
+  "glon-selective-replay": {
+    "root": "/var/tmp/glon-selective-replay/web",
+    "files": 2992,
+    "unique_files": 7,
+    "unique_bytes": 59035,
+    "unique_paths": [
+      "index.html",
+      "preview.html",
+      "student/curriculum.json",
+      "student/index.html",
+      "style.css",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "acct-r4-languages-staging": {
+    "root": "/var/tmp/acct-r4-languages-staging/web",
+    "files": 1194,
+    "unique_files": 9,
+    "unique_bytes": 88277,
+    "unique_paths": [
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/cloud.js",
+      "student/index.html",
+      "style.css",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "acct-r4-languages-staging2": {
+    "root": "/var/tmp/acct-r4-languages-staging2/web",
+    "files": 1194,
+    "unique_files": 10,
+    "unique_bytes": 95676,
+    "unique_paths": [
+      "classroom/index.html",
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/cloud.js",
+      "student/index.html",
+      "style.css",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "acct-r4-stage-verify": {
+    "root": "/var/tmp/acct-r4-stage-verify-20261207T010243Z/web",
+    "files": 1194,
+    "unique_files": 9,
+    "unique_bytes": 80856,
+    "unique_paths": [
+      "classroom/index.html",
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/index.html",
+      "style.css",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "acct-r4-release-verify": {
+    "root": "/var/tmp/acct-r4-release-verify-20261207T010243Z/web.live",
+    "files": 1194,
+    "unique_files": 14,
+    "unique_bytes": 107140,
+    "unique_paths": [
+      "author/index.html",
+      "classroom/index.html",
+      "classroom/review.html",
+      "classroom/substitution.html",
+      "demo/index.html",
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/index.html",
+      "style.css",
+      "sw-demo.js",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "glon-acct-r4-canonical": {
+    "root": "/var/tmp/glon-languages-acct-r4-canonical-stage/web",
+    "files": 1194,
+    "unique_files": 10,
+    "unique_bytes": 96469,
+    "unique_paths": [
+      "classroom/index.html",
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/cloud.js",
+      "student/index.html",
+      "style.css",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "glon-acct-r4-pilot": {
+    "root": "/var/tmp/glon-languages-acct-r4-pilot-stage/web",
+    "files": 1194,
+    "unique_files": 9,
+    "unique_bytes": 80856,
+    "unique_paths": [
+      "classroom/index.html",
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/index.html",
+      "style.css",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "glon-acct-r4-patchcheck": {
+    "root": "/var/tmp/glon-languages-acct-r4-patchcheck/web",
+    "files": 1194,
+    "unique_files": 9,
+    "unique_bytes": 80856,
+    "unique_paths": [
+      "classroom/index.html",
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/index.html",
+      "style.css",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "glon-srs9-deploy": {
+    "root": "/var/tmp/glon-srs9-deploy-20261210T125312Z/web",
+    "files": 4361,
+    "unique_files": 16,
+    "unique_bytes": 185944,
+    "unique_paths": [
+      "author/index.html",
+      "classroom/index.html",
+      "classroom/review.html",
+      "classroom/substitution.html",
+      "demo/index.html",
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/cloud.js",
+      "student/index.html",
+      "student/learner.js",
+      "style.css",
+      "sw-demo.js",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "glon-player-ux": {
+    "root": "/var/tmp/glon-player-ux/web",
+    "files": 4392,
+    "unique_files": 0,
+    "unique_bytes": 0,
+    "unique_paths": []
+  },
+  "glon-srs9-stage": {
+    "root": "/var/tmp/glon-srs9-stage/web",
+    "files": 1396,
+    "unique_files": 10,
+    "unique_bytes": 142698,
+    "unique_paths": [
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/cloud.js",
+      "student/index.html",
+      "student/learner.js",
+      "style.css",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "glon-srs9-segtest": {
+    "root": "/var/tmp/glon-srs9-segtest/web",
+    "files": 1396,
+    "unique_files": 10,
+    "unique_bytes": 142723,
+    "unique_paths": [
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/cloud.js",
+      "student/index.html",
+      "student/learner.js",
+      "style.css",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "glon-srs6-runtime-test": {
+    "root": "/var/tmp/glon-srs6-runtime-test/web",
+    "files": 1396,
+    "unique_files": 0,
+    "unique_bytes": 0,
+    "unique_paths": []
+  },
+  "candidate-pilot-06": {
+    "root": "/var/tmp/glon-card-accounts-stage/candidate-pilot-06/web",
+    "files": 4395,
+    "unique_files": 19,
+    "unique_bytes": 772948,
+    "unique_paths": [
+      "author/index.html",
+      "classroom/index.html",
+      "classroom/progress.html",
+      "classroom/review.html",
+      "classroom/substitution.html",
+      "demo/index.html",
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/cloud.js",
+      "student/index.html",
+      "student/learner.js",
+      "student/tutorial.html",
+      "student/tutorial/video/walkthrough.mp4",
+      "style.css",
+      "sw-demo.js",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "candidate-pilot-07": {
+    "root": "/var/tmp/glon-card-accounts-stage/candidate-pilot-07/web",
+    "files": 4396,
+    "unique_files": 20,
+    "unique_bytes": 779983,
+    "unique_paths": [
+      "author/index.html",
+      "classroom/index.html",
+      "classroom/progress.html",
+      "classroom/review.html",
+      "classroom/substitution.html",
+      "demo/index.html",
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/cloud.js",
+      "student/index.html",
+      "student/learner.js",
+      "student/tutorial.html",
+      "student/tutorial/TESTED-BUILD.json",
+      "student/tutorial/video/walkthrough.mp4",
+      "style.css",
+      "sw-demo.js",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "candidate-pilot-08": {
+    "root": "/var/tmp/glon-card-accounts-stage/candidate-pilot-08/web",
+    "files": 4405,
+    "unique_files": 21,
+    "unique_bytes": 784805,
+    "unique_paths": [
+      "author/index.html",
+      "classroom/index.html",
+      "classroom/progress.html",
+      "classroom/review.html",
+      "classroom/substitution.html",
+      "demo/index.html",
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/app.js",
+      "student/cloud.js",
+      "student/index.html",
+      "student/learner.js",
+      "student/manifest.webmanifest",
+      "student/tutorial.html",
+      "student/tutorial/TESTED-BUILD.json",
+      "student/tutorial/video/walkthrough.mp4",
+      "style.css",
+      "sw-demo.js",
+      "sw.js",
+      "version.js"
+    ]
+  },
+  "candidate-pilot-09": {
+    "root": "/var/tmp/glon-card-accounts-stage/candidate-pilot-09/web",
+    "files": 4405,
+    "unique_files": 20,
+    "unique_bytes": 734213,
+    "unique_paths": [
+      "author/index.html",
+      "classroom/index.html",
+      "classroom/progress.html",
+      "classroom/review.html",
+      "classroom/substitution.html",
+      "demo/index.html",
+      "deploy-meta.json",
+      "index.html",
+      "preview.html",
+      "student/cloud.js",
+      "student/index.html",
+      "student/manifest.webmanifest",
+      "student/style.css",
+      "student/tutorial.html",
+      "student/tutorial/TESTED-BUILD.json",
+      "student/tutorial/video/walkthrough.mp4",
+      "style.css",
+      "sw-demo.js",
+      "sw.js",
+      "version.js"
+    ]
+  }
+}

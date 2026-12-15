@@ -1,0 +1,53 @@
+PHASE1 START 2026-12-15T18:53:21Z
+42058584064 37804179456 2494234624  94%
+REMOVED 562172KiB /home/graham/.cache/ms-playwright/chromium-1148
+REMOVED 315512KiB /home/graham/.cache/ms-playwright/chromium_headless_shell-1148
+REMOVED 5016KiB /home/graham/.cache/ms-playwright/ffmpeg-1010
+REMOVED 192088KiB /var/tmp/fb-src
+REMOVED 444904KiB /home/graham/repos/glon-worlds-clean
+REMOVED 444348KiB /home/graham/scratch/gpk1-r0.mu8iW6
+REMOVED 267680KiB /home/graham/.nvm/versions/node/v24.22.3/lib/node_modules/@opencode/cli/node_modules/@opencode/cli-linux-x64-baseline-musl
+REMOVED 267680KiB /home/graham/.nvm/versions/node/v24.22.3/lib/node_modules/@opencode/cli/node_modules/@opencode/cli-linux-x64-musl
+REMOVED 268848KiB /home/graham/.nvm/versions/node/v24.22.3/lib/node_modules/@opencode/cli/node_modules/@opencode/cli-linux-x64-baseline
+REMOVED 67544KiB /home/graham/.npm
+REMOVED 20432KiB /home/graham/.cache/pip
+REMOVED 391776KiB /home/graham/git-backups/glon-worlds-integration-2026-11-30.bundle
+REMOVED 789936KiB /home/graham/.wine
+REMOVED 317188KiB /var/tmp/glon-p10-rehearsal.vfMu
+REMOVED 317460KiB /var/tmp/glon-p10-rehearsal.hqGA
+REMOVED 504KiB /tmp/.bun-1000-71b650bef1b3e52c.node
+REMOVED 13424KiB /tmp/.bun-1000-73b412e2ff3bc470.so
+REMOVED 12548KiB /tmp/.bun-1000-89812e6e6a68aaeb.so
+REMOVED 8708KiB /tmp/.bun-1000-c37e6ad65dd70039.so
+REMOVED 2700KiB /tmp/node-compile-cache
+REMOVED_WT 48832KiB /home/graham/repos/glon-acct-canonical (main=/home/graham/repos/glon-acct-r)
+REMOVED_WT 49960KiB /home/graham/repos/glon-c2-view (main=/home/graham/repos/rebol-substrate-experiment)
+REMOVED_WT 56292KiB /home/graham/repos/glon-c3-1 (main=/home/graham/repos/rebol-substrate-experiment)
+REMOVED_WT 45372KiB /home/graham/repos/glon-http-hang (main=/home/graham/repos/rebol-substrate-experiment)
+REMOVED_WT 50112KiB /home/graham/repos/glon-site-cap (main=/home/graham/repos/rebol-substrate-experiment)
+REMOVED_WT 45428KiB /home/graham/repos/glon-worlds-h1 (main=/home/graham/repos/rebol-substrate-experiment)
+REMOVED_WT 50252KiB /home/graham/repos/glon-worlds-integration (main=/home/graham/repos/rebol-substrate-experiment)
+REMOVED_WT 50212KiB /home/graham/repos/glon-worlds-pwa (main=/home/graham/repos/rebol-substrate-experiment)
+REMOVED_WT 45432KiB /home/graham/repos/glon-worlds-pwa1 (main=/home/graham/repos/rebol-substrate-experiment)
+REMOVED_WT 45596KiB /home/graham/repos/glon-worlds-static-shell (main=/home/graham/repos/rebol-substrate-experiment)
+REMOVED_WT 47508KiB /home/graham/repos/glon-worlds-w5.7a (main=/home/graham/repos/rebol-substrate-experiment)
+REMOVED_WT 45684KiB /home/graham/repos/glon-worlds-w5.7b (main=/home/graham/repos/rebol-substrate-experiment)
+REMOVED_WT 45456KiB /home/graham/repos/glon-worlds-w561-pwa (main=/home/graham/repos/rebol-substrate-experiment)
+REMOVED_WT 66332KiB /var/tmp/glon-issue10 (main=/home/graham/repos/glon-worlds-base)
+REMOVED_WT 49700KiB /var/tmp/glon-runtime-http-containment (main=/home/graham/repos/glon-acct-r)
+REMOVED_WT 49884KiB /var/tmp/glon-runtime-integration-candidate (main=/home/graham/repos/glon-acct-r)
+REMOVED_WT 50164KiB /var/tmp/glon-tcp-bin-integration (main=/home/graham/repos/glon-acct-r)
+REMOVED_WT 63216KiB /var/tmp/glon-firebird-crypto-01 (main=/home/graham/repos/glon-acct-r)
+REMOVED 75584KiB /var/tmp/acct-r4-bundle-worktree
+SKIPPED_SAFEGUARD_RETAIN /home/graham/.cache/ms-playwright/webkit-2388 (WebKit retained for Safari compatibility testing)
+SKIPPED_SAFEGUARD_EMSDK /var/tmp/emsdk (only 3.1.69 present; pinned 6.0.9 toolchain is not installed anywhere found; retain until pinned toolchain confirmed usable)
+SKIPPED_DIRTY_WT /var/tmp/glon-buf-review (untracked glon-o2 130152 bytes sha256 3b769309...; not removed until verified)
+SKIPPED_ROOT /var/cache/apt (root-owned; user lacks write permission and sudo unavailable)
+SKIPPED_ROOT /var/lib/apt/lists (root-owned; user lacks write permission and sudo unavailable)
+SKIPPED_ROOT /var/log/journal/35ed23d6e4fb440d9297d7ae03fcdec2/system@03900fc1123d463193f56530bb1b64eb-0000000000000001-000661542ed012a0.journal (root/systemd-journal owned; no sudo)
+SKIPPED_ROOT /var/log/journal/83fb8e33163b4313bac3472e42704f91/system.journal (root/systemd-journal owned; no sudo)
+PHASE1 END 2026-12-15T18:53:33Z
+42058584064 32644395008 7654019072  82%
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        40G   31G  7.2G  82% /
+tmpfs           987M  198M  790M  20% /tmp

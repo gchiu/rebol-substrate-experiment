@@ -1,0 +1,374 @@
+diff --git a/GLON-ARCHITECTURE-MEMORY.md b/GLON-ARCHITECTURE-MEMORY.md
+index 2429d1e3..79a74b6f 100644
+--- a/GLON-ARCHITECTURE-MEMORY.md
++++ b/GLON-ARCHITECTURE-MEMORY.md
+@@ -241,6 +241,30 @@ runtime and exhausted its heap after 6 operator terms in the Pratt parser,
+ where native and CI-built WASM handle 25. **Test WASM behaviour against a
+ build of the current sources.**
+ 
++### 6.1 Static site capacity, 640 → 1,024 (2026-11-29, experiment)
++
++Branch `ci/glon-site-cap` (from `99e7aefc`), not merged. The static func-site
++parent table was fixed at 640 cells in the low gap (`SITE_PARENT_BASE 32024`,
++ends 32663) below `GC_HEAP_BASE 32768`; the gap is ~750 cells, so a larger table
++cannot fit without moving the frozen heap base.
++
++Implementation: `SITE_CAP` is a profile key (default 640). A profile with
++`SITE_CAP > 640` (currently `server-https` = 1024) places the table in a new
++tail region after the M1 task table; `scripts/glon-profile.sh` emits
++`R0S1_SITE_PARENT_BASE/CAP` and grows `MEM_CELLS` by the table size. The low
++map, `GC_HEAP_BASE`, `RV_ESC_*`, the G1 buffer, GC and task layout are
++unchanged. `r0_s1.h`/`r0_s1_layout.h` assert either the low-gap placement or the
++tail placement (`>= task table end`, `+ CAP <= MEM_CELLS`).
++
++Measured (server-https, W5.6 app + vocabularies): **537 sites used**. Old cap
++640 → 103 free; new cap 1024 → 487 free. (The earlier ~582/58 estimate
++over-counted vocabularies; the compact W5.7 spike's startup failure was
++context/structure, not `site_table_full`.) Memory: `MEM_CELLS` 1,633,104 →
++1,634,128 (+1,024 cells, 8 KiB); managed heap/loader/arena unchanged. Startup
++~210–280 ms and RSS ~13.6–17.8 MiB on both builds (no measurable regression).
++`make profile-check` PASS (8 profiles), frozen S1 OK, W5.6/W5.6.1 tests PASS on
++the 1024 profile. Parse-time only: no data/schema/API change; binaries rebuilt.
++
+ ## 7. Vocabularies and experiments (status)
+ 
+ | Item | Status | Where |
+diff --git a/glon.c b/glon.c
+index 07fe8ab6..40faed8b 100644
+--- a/glon.c
++++ b/glon.c
+@@ -265,7 +265,10 @@ static void report_outcome(const r0_s1_outcome *out, const char *path) {
+ }
+ 
+ #if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
++static int drain_pre(char *err, size_t errcap);
++#endif
+ #ifdef GLON_MODULE_HTTP
++#if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
+ static int pump_pre(void *user);
+ #endif
+ #endif
+@@ -689,8 +692,9 @@ static void gc_report(const char *tag) {
+ 
+ static int drain_io(glon_io_cli *io, const char *progress,
+                     int *progress_done, int report, int gc_report_enabled,
+-                    int cancel_before_reply) {
++                    int cancel_before_reply, int *did) {
+     long requests = 0;
++    if (did) *did = 0;
+     for (;;) {
+         uint8_t req[GLON_IO_MAX_FRAME], rep[GLON_IO_MAX_FRAME];
+         size_t req_len = 0, rep_len = 0;
+@@ -706,6 +710,7 @@ static int drain_io(glon_io_cli *io, const char *progress,
+             return 0;
+         }
+         requests++;
++        if (did) *did = 1;
+         if (gc_report_enabled && requests % 100 == 0) gc_report("stream");
+ 
+         glon_io_request q;
+@@ -765,7 +770,23 @@ static void report_io(glon_io_cli *io) {
+  * after an HTTP dispatch turn has completed. */
+ static int pump_file_io(void *user) {
+     int progress_done = 1;
+-    return drain_io((glon_io_cli *)user, NULL, &progress_done, 0, 0, 0);
++    for (;;) {
++        int did = 0;
++        if (drain_io((glon_io_cli *)user, NULL, &progress_done, 0, 0, 0, &did) != 0)
++            return -1;
++#if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
++        {
++            char pe[512];
++            int pr = drain_pre(pe, sizeof pe);
++            if (pr < 0) {
++                fprintf(stderr, "glon: service pump: %s\n", pe);
++                return -1;
++            }
++            if (pr > 0) did = 1;
++        }
++#endif
++        if (!did) return 0;
++    }
+ }
+ #endif /* GLON_MODULE_FILE */
+ 
+@@ -1196,12 +1217,13 @@ static int pump_tasks(const module_options *opts, char *err, size_t errcap) {
+ #ifdef GLON_MODULE_FILE
+         {
+             int pd = 0;
++            int io_did = 0;
+             if (drain_io(g_task_io, opts->io_progress, &pd, opts->io_report,
+-                         opts->io_gc_report, opts->io_cancel) != 0) {
++                         opts->io_gc_report, opts->io_cancel, &io_did) != 0) {
+                 snprintf(err, errcap, "file drain failed");
+                 return -1;
+             }
+-            if (pd) did = 1;
++            if (io_did) did = 1;
+         }
+ #endif
+ #if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
+@@ -1338,26 +1360,32 @@ int main(int argc, char **argv) {
+ 
+ #ifdef GLON_MODULE_FILE
+         int progress_done = 0;
+-        if (drain_io(io, opts.io_progress, &progress_done, opts.io_report,
+-                     opts.io_gc_report, opts.io_cancel) != 0) {
+-            rc = 1; break;
+-        }
++        int turn;
++        do {
++            int did = 0;
++            if (drain_io(io, opts.io_progress, &progress_done, opts.io_report,
++                         opts.io_gc_report, opts.io_cancel, &did) != 0) {
++                rc = 1; break;
++            }
++#if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
++            {
++                char pre_err[512];
++                int pr = drain_pre(pre_err, sizeof pre_err);
++                if (pr < 0) {
++                    fprintf(stderr, "glon: service pump: %s\n", pre_err);
++                    rc = 1; break;
++                }
++                if (pr > 0) did = 1;
++            }
++#endif
++            turn = did;
++        } while (turn);
++        if (rc != 0) break;
+         if (opts.io_report) { report_io(io); io_reported = 1; }
+         else (void)glon_io_cli_cleanup(io, NULL);
+ #else
+         /* minimal build: no file module, no request/reply driver */
+ #endif
+-
+-#if defined(GLON_MODULE_SEC) || defined(GLON_MODULE_SQLITE)
+-        {
+-            char pre_err[512];
+-            if (drain_pre(pre_err, sizeof pre_err) < 0) {
+-                fprintf(stderr, "glon: service pump: %s\n", pre_err);
+-                rc = 1;
+-                break;
+-            }
+-        }
+-#endif
+     }
+ 
+ #ifdef GLON_MODULE_TASK
+diff --git a/profiles/constrained-notask.profile b/profiles/constrained-notask.profile
+index 4e956b00..7accc945 100644
+--- a/profiles/constrained-notask.profile
++++ b/profiles/constrained-notask.profile
+@@ -25,3 +25,4 @@ TASK_DS_OFF=400
+ TASK_RS_OFF=3400
+ GLOBAL_CAP=256
+ SYM_CAP=512
++SITE_CAP=640
+diff --git a/profiles/constrained.profile b/profiles/constrained.profile
+index f1c6f6ec..0b8ed86a 100644
+--- a/profiles/constrained.profile
++++ b/profiles/constrained.profile
+@@ -16,3 +16,4 @@ TASK_DS_OFF=400
+ TASK_RS_OFF=3400
+ GLOBAL_CAP=256
+ SYM_CAP=512
++SITE_CAP=640
+diff --git a/profiles/desktop-1m.profile b/profiles/desktop-1m.profile
+index 695eae70..a0b4bd96 100644
+--- a/profiles/desktop-1m.profile
++++ b/profiles/desktop-1m.profile
+@@ -15,3 +15,4 @@ TASK_DS_OFF=400
+ TASK_RS_OFF=3400
+ GLOBAL_CAP=4096
+ SYM_CAP=8192
++SITE_CAP=640
+diff --git a/profiles/desktop-256k.profile b/profiles/desktop-256k.profile
+index a3d63fe2..5b4a1cf6 100644
+--- a/profiles/desktop-256k.profile
++++ b/profiles/desktop-256k.profile
+@@ -19,3 +19,4 @@ TASK_DS_OFF=400
+ TASK_RS_OFF=3400
+ GLOBAL_CAP=1024
+ SYM_CAP=2048
++SITE_CAP=640
+diff --git a/profiles/desktop-4m.profile b/profiles/desktop-4m.profile
+index 23fc5481..5b3b6116 100644
+--- a/profiles/desktop-4m.profile
++++ b/profiles/desktop-4m.profile
+@@ -15,3 +15,4 @@ TASK_DS_OFF=400
+ TASK_RS_OFF=3400
+ GLOBAL_CAP=16384
+ SYM_CAP=32768
++SITE_CAP=640
+diff --git a/profiles/large.profile b/profiles/large.profile
+index 79b93c1e..4b9faa88 100644
+--- a/profiles/large.profile
++++ b/profiles/large.profile
+@@ -16,3 +16,4 @@ TASK_DS_OFF=400
+ TASK_RS_OFF=3400
+ GLOBAL_CAP=256
+ SYM_CAP=512
++SITE_CAP=640
+diff --git a/profiles/server-https.profile b/profiles/server-https.profile
+index 12bf0a8e..7b54200b 100644
+--- a/profiles/server-https.profile
++++ b/profiles/server-https.profile
+@@ -18,3 +18,4 @@ TASK_DS_OFF=400
+ TASK_RS_OFF=3400
+ GLOBAL_CAP=512
+ SYM_CAP=1024
++SITE_CAP=1024
+diff --git a/profiles/server.profile b/profiles/server.profile
+index f99489c0..b89f4f7c 100644
+--- a/profiles/server.profile
++++ b/profiles/server.profile
+@@ -19,3 +19,4 @@ TASK_DS_OFF=400
+ TASK_RS_OFF=3400
+ GLOBAL_CAP=256
+ SYM_CAP=512
++SITE_CAP=640
+diff --git a/r0_s1.h b/r0_s1.h
+index 69961b8e..2e01a7c1 100644
+--- a/r0_s1.h
++++ b/r0_s1.h
+@@ -470,11 +470,25 @@ enum { BLK_COUNT = 0, BLK_SITE = 1, BLK_DATA = 2 };
+ #define CTX_ESCSITE (CTX_DATA + 3 * R0S1_CTX_CAP)   /* 51 */
+ 
+ /* Static site-parent metadata for the escape law. M[SITE_PARENT_BASE + sid] is
+- * the lexical enclosing func-site of site sid (site 0 is the root). It lives in
+- * the free gap above the G1 visual buffer and below the managed heap
+- * ([32018,32768)), holds raw site ids only, and is never GC-scanned. */
++ * the lexical enclosing func-site of site sid (site 0 is the root). The default
++ * 640-entry table lives in the free gap above the G1 visual buffer and below
++ * the managed heap ([32024,32664)); a profile with SITE_CAP > 640 places it in
++ * a generated tail region after the M1 task table instead, leaving the frozen
++ * low map untouched. It holds raw site ids only and is never GC-scanned. */
++#ifndef SITE_PARENT_BASE
++#ifdef R0S1_SITE_PARENT_BASE
++#define SITE_PARENT_BASE R0S1_SITE_PARENT_BASE
++#else
+ #define SITE_PARENT_BASE 32024
+-#define SITE_PARENT_CAP  640
++#endif
++#endif
++#ifndef SITE_PARENT_CAP
++#ifdef R0S1_SITE_PARENT_CAP
++#define SITE_PARENT_CAP R0S1_SITE_PARENT_CAP
++#else
++#define SITE_PARENT_CAP 640
++#endif
++#endif
+ 
+ /* Private scratch cells for the escape-law enforcement helpers. They live in
+  * the authoritative free gap after the site-parent table and before the managed
+@@ -496,12 +510,14 @@ enum { BLK_COUNT = 0, BLK_SITE = 1, BLK_DATA = 2 };
+  * region overlap its neighbours. The site-parent table must sit above the G1
+  * visual buffer and below the managed heap; the escape scratch must sit above
+  * the site-parent table and below the managed heap. */
++#if SITE_PARENT_BASE == 32024
+ _Static_assert(SITE_PARENT_BASE >= G1_VIS + 2 + G1_VIS_CAP,
+                "SITE_PARENT table overlaps the G1 visual buffer");
+ _Static_assert(SITE_PARENT_BASE + SITE_PARENT_CAP <= GC_HEAP_BASE,
+                "SITE_PARENT table overlaps the managed heap");
+ _Static_assert(RV_ESC_A >= SITE_PARENT_BASE + SITE_PARENT_CAP,
+                "RV_ESC_* overlaps the site-parent table");
++#endif
+ _Static_assert(RV_ESC_W < GC_HEAP_BASE,
+                "RV_ESC_* overlaps the managed heap");
+ 
+diff --git a/r0_s1_layout.h b/r0_s1_layout.h
+index 2544c204..8178dd80 100644
+--- a/r0_s1_layout.h
++++ b/r0_s1_layout.h
+@@ -20,6 +20,8 @@
+  *   [R0S1_LOAD_BASE, R0S1_HEAP_LIMIT) loader heap
+  *   [M1_ARENA_BASE, M1_TASK_TABLE) M1 task stacks (none when M1_MAX_TASKS is 0)
+  *   [M1_TASK_TABLE, +536)          task records and wrapper blocks
++ *   [SITE_PARENT_BASE, +CAP)       static func-site parents when a profile
++ *                                  places them in the tail (cap > 640)
+  * The frozen S1 fixes code base 256, RS top 24576 and heap base 32768. */
+ #ifndef R0S1_LAYOUT_H
+ #define R0S1_LAYOUT_H
+@@ -64,6 +66,15 @@ _Static_assert(GC_HEAP_BASE == 32768L,
+ _Static_assert(G1_OUT_DATA + G1_OUT_CAP <= G1_VIS && G1_VIS_DATA + G1_VIS_CAP <= SITE_PARENT_BASE
+                && RV_ESC_W < GC_HEAP_BASE,
+                "layout: the fixed runtime-state buffers overlap or reach the managed heap");
++/* A profile that needs more than the 640 sites of the low gap places the
++ * site-parent table in the tail, after the M1 task table.  The frozen low map
++ * is unchanged for that profile. */
++#if SITE_PARENT_BASE != 32024
++_Static_assert(SITE_PARENT_BASE >= M1_TASK_TABLE + R0S1_TASK_TABLE_CELLS,
++               "layout: the site-parent table overlaps the task table");
++_Static_assert(SITE_PARENT_BASE + SITE_PARENT_CAP <= R0S1_MEM_CELLS,
++               "layout: the site-parent table ends beyond MEM_CELLS");
++#endif
+ 
+ /* ---- managed heap, worklist, loader ---------------------------------------- */
+ _Static_assert(R0S1_HEAP_BASE > GC_HEAP_BASE,
+diff --git a/scripts/glon-profile.sh b/scripts/glon-profile.sh
+index 7fb25150..9b79d453 100644
+--- a/scripts/glon-profile.sh
++++ b/scripts/glon-profile.sh
+@@ -35,7 +35,7 @@ out=$2
+ here=$(cd "$(dirname "$0")/.." && pwd)
+ 
+ # ---- read KEY=VALUE (values: integers, 'auto', words) ----------------------
+-keys="NAME STATUS MEM_CELLS CODE_CAP MANAGED_CELLS WORKLIST WORKLIST_CELLS LOADER_CELLS TAIL_CELLS TASKS TASK_CELLS TASK_DS_OFF TASK_RS_OFF GLOBAL_CAP SYM_CAP"
++keys="NAME STATUS MEM_CELLS CODE_CAP MANAGED_CELLS WORKLIST WORKLIST_CELLS LOADER_CELLS TAIL_CELLS TASKS TASK_CELLS TASK_DS_OFF TASK_RS_OFF GLOBAL_CAP SYM_CAP SITE_CAP"
+ for k in $keys; do eval "P_$k="; done
+ lineno=0
+ while IFS= read -r line || [ -n "$line" ]; do
+@@ -63,7 +63,7 @@ done
+ num() {  # num KEY VALUE: VALUE must be a non-negative integer
+     case "$2" in ''|*[!0-9]*) die "$pf: $1 must be a non-negative integer, not '$2'" ;; esac
+ }
+-for k in CODE_CAP MANAGED_CELLS WORKLIST_CELLS TAIL_CELLS TASKS TASK_CELLS TASK_DS_OFF TASK_RS_OFF GLOBAL_CAP SYM_CAP; do
++for k in CODE_CAP MANAGED_CELLS WORKLIST_CELLS TAIL_CELLS TASKS TASK_CELLS TASK_DS_OFF TASK_RS_OFF GLOBAL_CAP SYM_CAP SITE_CAP; do
+     eval "num $k \${P_$k}"
+ done
+ case "$P_WORKLIST" in fixed|after-heap) ;; *) die "$pf: WORKLIST must be 'fixed' or 'after-heap'" ;; esac
+@@ -95,7 +95,19 @@ else
+ fi
+ arena_base=$((load_base + loader))
+ task_table=$((arena_base + arena_cells))
+-end=$((task_table + TABLE_CELLS + P_TAIL_CELLS))
++# The static func-site parent table lives in the fixed low gap for the legacy
++# 640-site layout.  A profile that needs more sites places it in a dedicated
++# region after the M1 task table, leaving the frozen low map untouched.
++if [ "$P_SITE_CAP" -le 640 ]; then
++    [ "$P_SITE_CAP" -eq 640 ] || die "SITE_CAP below 640 is not supported (the low table is fixed at 640)"
++    site_base=32024
++    site_cells=640
++    end=$((task_table + TABLE_CELLS + P_TAIL_CELLS))
++else
++    site_base=$((task_table + TABLE_CELLS))
++    site_cells=$P_SITE_CAP
++    end=$((site_base + site_cells + P_TAIL_CELLS))
++fi
+ if [ "$P_MEM_CELLS" = auto ]; then
+     mem=$end
+ else
+@@ -135,6 +147,8 @@ tmp="$out/glon_profile.h.tmp"
+     echo "#define M1_RS_OFF ${P_TASK_RS_OFF}"
+     echo "#define R0S1_GLOBAL_CAP ${P_GLOBAL_CAP}L"
+     echo "#define R0S1_SYM_CAP ${P_SYM_CAP}L"
++    echo "#define R0S1_SITE_PARENT_BASE ${site_base}L"
++    echo "#define R0S1_SITE_PARENT_CAP ${site_cells}L"
+     echo "#endif"
+ } > "$tmp"
+ mv "$tmp" "$out/glon_profile.h"
+@@ -173,7 +187,12 @@ mv "$out/s1_profile.c.tmp" "$out/s1_profile.c"
+     else
+         echo "    (no M1 tasks: no task arena and no task table)"
+     fi
+-    if [ "$P_TAIL_CELLS" -gt 0 ]; then row "tail" $((task_table + TABLE_CELLS)) "$end"; fi
++    if [ "$site_base" -ne 32024 ]; then
++        row "site parent table" "$site_base" $((site_base + site_cells))
++        if [ "$P_TAIL_CELLS" -gt 0 ]; then row "tail" $((site_base + site_cells)) "$end"; fi
++    else
++        if [ "$P_TAIL_CELLS" -gt 0 ]; then row "tail" $((task_table + TABLE_CELLS)) "$end"; fi
++    fi
+     if [ "$end" -lt "$mem" ]; then row "unused" "$end" "$mem"; fi
+     echo "  globals $P_GLOBAL_CAP, symbols $P_SYM_CAP, hash radix $P_GLOBAL_CAP"
+ } > "$out/layout.txt"

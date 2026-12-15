@@ -1,0 +1,32 @@
+[
+next-row: func [st] [
+    sqlite/step st
+        func [row] [
+            either = row none [
+                sqlite/finalize st
+                    func [x] [ print 90 ]
+                    func [e] [ print 91 ]
+            ] [
+                x: block-at row 0
+                print x
+                name: either = x 2 [ "missing.txt" ] [ "data.txt" ]
+                io/open name 'read
+                    func [h] [
+                        io/read h 64
+                            func [c] [
+                                s/print c
+                                io/close h
+                                    func [y] [ next-row st ]
+                                    func [e] [ print 80 ]
+                            ] func [e] [ print 81 ]
+                    ] func [e] [ print 82 next-row st ]
+            ]
+        ] func [e] [ print 83 ]
+]
+sqlite/open "test.db"
+    func [db] [
+        sqlite/prepare db "SELECT x FROM t ORDER BY x"
+            func [st] [ next-row st ]
+            func [e] [ print 84 ]
+    ] func [e] [ print 86 ]
+]

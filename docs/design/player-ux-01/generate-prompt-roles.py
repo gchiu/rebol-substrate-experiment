@@ -11,7 +11,9 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else "/var/tmp/glon-player-ux/web")
+if len(sys.argv) <= 1:
+    raise SystemExit("usage: generate-prompt-roles.py WEB_ROOT (a writable retained web root; historical /var/tmp/glon-player-ux/web was retired in GLON-VPS-CLEANUP-02)")
+ROOT = Path(sys.argv[1])
 ENCOURAGEMENT = "Take your time."
 REPLAY = "Replay the narration if you need it."
 
