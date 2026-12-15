@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glon Languages — teacher progress</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;color:#172033}
+table{border-collapse:collapse;width:100%;margin-top:1rem}
+th,td{border-bottom:1px solid #dde3ed;padding:.45rem;text-align:left}
+th{font-size:.9rem;color:#5d6b82}
+.fine{color:#5d6b82;font-size:.9rem}
+.problem{color:#9a2f1f}
+.problem button{margin-left:.5rem}
+</style>
+</head>
+<body>
+<h1>Teacher progress</h1>
+<p id="status" class="fine">Loading…</p>
+<table>
+  <thead><tr><th>Student</th><th>Started</th><th>Completed</th><th>Last update</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<h2>Manage students</h2>
+<p class="fine">A password reset issues a temporary password: all existing sessions are revoked, and the student must choose a new password at next sign-in. Existing passwords are never displayed or recovered.</p>
+<p id="manage-status" class="fine">Loading…</p>
+<label class="fine">Show
+  <select id="manage-filter">
+    <option value="active">Active students</option>
+    <option value="inactive">Archived / disabled</option>
+    <option value="all">All accounts</option>
+  </select>
+</label>
+<table>
+  <thead><tr><th>Student</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody id="manage-rows"></tbody>
+</table>
+<h2>Create student</h2>
+<form id="create-student" class="fine">
+  <input name="username" placeholder="Username" required>
+  <input name="display_name" placeholder="Display name" required>
+  <input name="password" type="password" placeholder="Password (8+)" required minlength="8">
+  <button type="submit">Create</button>
+  <span id="create-status"></span>
+</form>
+<p><a href="index.html">Classroom</a></p>
+<script>
+// TEACHER-PROGRESS-02: one request at a time, status checked before parsing,
+// and messages a teacher can act on.  The server answers one request at a
+// time, so the dashboard never sends two together.
+window.teacherApi = async function (path, options = {}) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 30000);
+  let r;
+  try {
+    r = await fetch(path, Object.assign({ credentials: "same-origin", cache: "no-store", signal: ctl.signal }, options));
+  } catch (e) {
+    throw new Error(e.name === "AbortError"
+      ? "The server did not answer within 30 seconds. Please try again."
+      : "Cannot reach the server. Check your internet connection and try again.");
+  } finally { clearTimeout(timer); }
+  const type = r.headers.get("Content-Type") || "";
+  let data = null;
+  if (type.includes("application/json")) { try { data = await r.json(); } catch (_) { data = null; } }
+  if (r.ok && data) return data;
+  if (r.status === 503 || r.status === 504) throw new Error("The server is busy and took too long to answer. Please try again in a moment.");
+  if (r.status === 401 || r.status === 403) throw new Error("Your teacher sign-in is not accepted. Reload the page and sign in again.");
+  if (data && data.error) throw new Error(data.error);
+  throw new Error(r.ok ? "The server sent an unexpected reply. Please try again." : "The server reported a problem (HTTP " + r.status + "). Please try again.");
+};
+window.teacherProblem = function (el, message, retry) {
+  el.textContent = "";
+  el.className = "fine problem";
+  el.append(document.createTextNode(message));
+  if (retry) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "Try again"; b.onclick = retry;
+    el.append(b);
+  }
+};
+window.loadProgress = async function () {
+  const el = document.getElementById("rows");
+  const status = document.getElementById("status");
+  status.className = "fine";
+  status.textContent = "Loading progress…";
+  try {
+    const d = await teacherApi("/api/teacher/progress");
+    el.innerHTML = "";
+    status.textContent = d.students.length + " active students";
+    for (const s of d.students) {
+      const tr = document.createElement("tr");
+      for (const v of [s.display_name || s.username, s.started, s.completed,
+                       s.last_updated ? new Date(s.last_updated * 1000).toLocaleString() : "—"]) {
+        const td = document.createElement("td"); td.textContent = v; tr.append(td);
+      }
+      el.append(tr);
+    }
+    return true;
+  } catch (e) {
+    teacherProblem(status, "Progress could not be loaded. " + e.message, () => loadProgress());
+    return false;
+  }
+};
+</script>
+<script>
+(async () => {
+  const form = document.getElementById("create-student");
+  const status = document.getElementById("create-status");
+  if (!form) return;
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    status.textContent = "Creating…";
+    try {
+      const f = new FormData(form);
+      const hd = await teacherApi("/api/teacher/hash", { method: "POST", body: new URLSearchParams({ password: f.get("password") }) });
+      const q = new URLSearchParams({ username: f.get("username"), display_name: f.get("display_name") });
+      const rd = await teacherApi("/api/teacher/students?" + q, { method: "POST", body: new URLSearchParams({ salt: hd.salt, hash: hd.hash }) });
+      status.textContent = "Created #" + rd.id;
+      form.reset();
+      await window.reloadStudents();
+    } catch (err) { status.textContent = "Failed: " + err.message; }
+  };
+})();
+</script>
+<script>
+(async () => {
+  const body = document.getElementById("manage-rows");
+  const status = document.getElementById("manage-status");
+  async function hashPassword(password) {
+    return teacherApi("/api/teacher/hash", { method: "POST", body: new URLSearchParams({ password }) });
+  }
+  async function manage(username, action, extra = {}, query = {}) {
+    const q = new URLSearchParams(Object.assign({ username, action }, query));
+    return teacherApi("/api/teacher/manage?" + q, { method: "POST", body: new URLSearchParams(extra) });
+  }
+  const filterEl = document.getElementById("manage-filter");
+  let shown = [];
+  let counts = { total: 0, active: 0 };
+  let filter = "active";
+  function render() {
+    body.innerHTML = "";
+    const list = shown;
+    for (const s of list) {
+        const tr = document.createElement("tr");
+        const name = document.createElement("td"); name.textContent = s.display_name || s.username;
+        const st = document.createElement("td"); st.textContent = s.status;
+        const act = document.createElement("td");
+        const toggle = document.createElement("button");
+        toggle.textContent = s.status === "active" ? "Disable" : "Enable";
+        toggle.onclick = async () => {
+          try { await manage(s.username, s.status === "active" ? "disable" : "enable"); await load(); await loadProgress(); }
+          catch (e) { status.textContent = "Failed: " + e.message; }
+        };
+        const edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.onclick = async () => {
+          const newName = prompt("New username for " + s.username, s.username);
+          if (!newName) return;
+          const newDisplay = prompt("New display name", s.display_name || s.username);
+          if (!newDisplay) return;
+          try { await manage(s.username, "edit", {}, { new_username: newName, display_name: newDisplay }); await load(); }
+          catch (e) { status.textContent = "Failed: " + e.message; }
+        };
+        const reset = document.createElement("button");
+        reset.textContent = "Reset password";
+        reset.title = "Issue a temporary password; the student must change it at next sign-in";
+        reset.onclick = async () => {
+          const pw = prompt("Temporary password for " + s.username + " (8–128 bytes). All existing sessions will be revoked and the student must change it at next sign-in.");
+          if (!pw) return;
+          try {
+            const h = await hashPassword(pw);
+            await manage(s.username, "reset", { salt: h.salt, hash: h.hash });
+            status.className = "fine";
+            status.textContent = "Temporary password set for " + s.username + ". Existing sessions revoked; the student must change it at next sign-in.";
+          } catch (e) { status.textContent = "Failed: " + e.message; }
+        };
+        act.append(edit, document.createTextNode(" "), toggle, document.createTextNode(" "), reset);
+        tr.append(name, st, act); body.append(tr);
+    }
+    status.className = "fine";
+    status.textContent = "Showing " + list.length + " " + (filter === "active" ? "active" : filter === "inactive" ? "archived or disabled" : "") +
+      " of " + counts.total + " accounts (" + counts.active + " active)";
+  }
+  async function load() {
+    status.className = "fine";
+    status.textContent = filter === "active" ? "Loading students…" : "Loading accounts (this list is longer and can take a few seconds)…";
+    try {
+      const d = await teacherApi("/api/teacher/students?status=" + encodeURIComponent(filter));
+      shown = d.students;
+      counts = { total: d.total, active: d.active };
+      render();
+    } catch (e) { teacherProblem(status, "The student list could not be loaded. " + e.message, () => load()); }
+  }
+  window.reloadStudents = load;
+  filterEl.onchange = () => { filter = filterEl.value; load(); };
+  // Sequential: progress first, then the student list.
+  (async () => { await loadProgress(); await load(); })();
+})();
+</script>
+</body>
+</html>

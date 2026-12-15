@@ -790,314 +790,346 @@ app/logout: func [request] [
 ;; ---- account password self-service ----------------------------------------
 
 do [
+
     app/password-body-max: 2048
     app/student-must-change: func [row] [ block-at row 6 ]
-app/nonempty?: func [s] [
-    either s [ > s/length s 0 ] [ 0 ]
-]
 
-app/password-valid?: func [p] [
-    either app/nonempty? p [
-        either either < s/length p 8 [ 1 ] [ > s/length p 128 ] [ 0 ] [ app/utf8-ok? p ]
-    ] [ 0 ]
-]
+    ;; Existing SQLite transaction support: sqlite/exec executes BEGIN/COMMIT/
+    ;; ROLLBACK and the host already supports multiple statements in one
+    ;; connection (tests/sqlite-g3d, tests/acct-r4/edu.glon).  Under
+    ;; --http-bridge only one HTTP request enters Glon at a time and every
+    ;; sec/SQLite callback is drained before the next request, so a request's
+    ;; BEGIN IMMEDIATE ... COMMIT/ROLLBACK cannot interleave with another
+    ;; request on the single shared connection.
+    app/tx-begin: func [success failure] [
+        sqlite/exec app/db "BEGIN IMMEDIATE"
+            func [x] [ success ]
+            func [e] [ failure e ]
+    ]
+    app/tx-commit: func [success failure] [
+        sqlite/exec app/db "COMMIT"
+            func [x] [ success ]
+            func [e] [
+                sqlite/exec app/db "ROLLBACK"
+                    func [x] [ failure e ]
+                    func [e2] [ failure e ]
+            ]
+    ]
+    app/tx-rollback: func [success failure] [
+        sqlite/exec app/db "ROLLBACK"
+            func [x] [ success ]
+            func [e] [ failure e ]
+    ]
+    app/tx-abort-respond: func [request status message] [
+        app/tx-rollback
+            func [] [ app/error-json request status message ]
+            func [e] [ app/error-json request status message ]
+    ]
 
-app/origin-ok?: func [request] [
-    origin: http/header request "Origin"
-    either origin [
-        host: http/header request "X-Forwarded-Host"
-        either host [ none ] [ host: http/header request "Host" ]
-        either host [ str-eq origin s/+ "https://" host ] [ 0 ]
-    ] [ 1 ]
-]
-
-app/hash-password: func [password success failure] [
-    sec/random 16
-        func [salt-raw] [
-            salt: sec/hex salt-raw
-            sec/scrypt password salt 16384 8 1 32
-                func [hash-raw] [ success reduce [ salt sec/hex hash-raw ] ]
-                func [e] [ failure e ]
-        ]
-        func [e] [ failure e ]
-]
-
-app/pw-rate-key: func [username] [ s/+ "pw:" username ]
-
-app/pw-rate-check: func [request username cont failure] [
-    key: app/pw-rate-key username
-    sqlite/prepare app/db "SELECT failures FROM login_rate WHERE key=? AND expires_at > strftime('%s','now') AND failures >= 5"
-        func [st] [
-            sqlite/bind-text st 1 key
-                func [b] [
-                    sqlite/step st
-                        func [row] [
-                            sqlite/finalize st
-                                func [f] [
-                                    either row [
-                                        app/error-json request 429 "too many password attempts; try again later"
-                                    ] [ cont ]
-                                ]
-                                func [e] [ failure e ]
-                        ]
-                        func [e] [ app/finalize-respond request st 500 "password rate check failed" ]
-                ]
-                func [e] [ app/finalize-respond request st 500 "password rate check failed" ]
-        ]
-        func [e] [ app/error-json request 500 "password rate check prepare failed" ]
-]
-
-app/pw-rate-fail: func [username] [
-    key: app/pw-rate-key username
-    sqlite/prepare app/db "INSERT INTO login_rate(key,failures,expires_at) VALUES (?,1,strftime('%s','now')+300) ON CONFLICT(key) DO UPDATE SET failures=CASE WHEN login_rate.expires_at <= strftime('%s','now') THEN 1 ELSE login_rate.failures+1 END, expires_at=strftime('%s','now')+300"
-        func [st] [
-            sqlite/bind-text st 1 key
-                func [b] [
-                    sqlite/step st
-                        func [x] [ sqlite/finalize st func [f] [ none ] func [e] [ none ] ]
-                        func [e] [ sqlite/finalize st func [f] [ none ] func [e2] [ none ] ]
-                ]
-                func [e] [ sqlite/finalize st func [f] [ none ] func [e2] [ none ] ]
-        ]
-        func [e] [ none ]
-]
-
-app/rate-clear-user: func [request username cont] [
-    sqlite/prepare app/db "DELETE FROM login_rate WHERE key=? OR key=?"
-        func [st] [
-            sqlite/bind-text st 1 app/rate-key username
-                func [b1] [
-                    sqlite/bind-text st 2 app/pw-rate-key username
-                        func [b2] [
-                            sqlite/step st
-                                func [x] [
-                                    sqlite/finalize st
-                                        func [f] [ cont ]
-                                        func [e] [ app/error-json request 500 "rate limit reset failed" ]
-                                ]
-                                func [e] [ app/finalize-respond request st 500 "rate limit reset failed" ]
-                        ]
-                        func [e] [ app/finalize-respond request st 500 "rate limit reset failed" ]
-                ]
-                func [e] [ app/finalize-respond request st 500 "rate limit reset failed" ]
-        ]
-        func [e] [ app/error-json request 500 "rate limit reset prepare failed" ]
-]
-
-app/password-state-set: func [request sid flag cont] [
-    sqlite/prepare app/db "INSERT INTO student_password_state(student_id,must_change_password,updated_at) VALUES (?,?,strftime('%s','now')) ON CONFLICT(student_id) DO UPDATE SET must_change_password=excluded.must_change_password,updated_at=strftime('%s','now')"
-        func [st] [
-            sqlite/bind-int st 1 sid
-                func [b1] [
-                    sqlite/bind-int st 2 flag
-                        func [b2] [
-                            sqlite/step st
-                                func [x] [
-                                    sqlite/finalize st
-                                        func [f] [ cont ]
-                                        func [e] [ app/error-json request 500 "password state update failed" ]
-                                ]
-                                func [e] [ app/finalize-respond request st 500 "password state update failed" ]
-                        ]
-                        func [e] [ app/finalize-respond request st 500 "password state bind failed" ]
-                ]
-                func [e] [ app/finalize-respond request st 500 "password state bind failed" ]
-        ]
-        func [e] [ app/error-json request 500 "password state update prepare failed" ]
-]
-
-app/password-event-add: func [request sid event-type actor detail cont] [
-    sqlite/prepare app/db "INSERT INTO password_events(student_id,event_type,actor,created_at,detail) VALUES (?,?,?,strftime('%s','now'),?)"
-        func [st] [
-            sqlite/bind-int st 1 sid
-                func [b1] [
-                    sqlite/bind-text st 2 event-type
-                        func [b2] [
-                            sqlite/bind-text st 3 actor
-                                func [b3] [
-                                    sqlite/bind-text st 4 detail
-                                        func [b4] [
-                                            sqlite/step st
-                                                func [x] [
-                                                    sqlite/finalize st
-                                                        func [f] [ cont ]
-                                                        func [e] [ app/error-json request 500 "password event record failed" ]
-                                                ]
-                                                func [e] [ app/finalize-respond request st 500 "password event record failed" ]
-                                        ]
-                                        func [e] [ app/finalize-respond request st 500 "password event bind failed" ]
-                                ]
-                                func [e] [ app/finalize-respond request st 500 "password event bind failed" ]
-                        ]
-                        func [e] [ app/finalize-respond request st 500 "password event bind failed" ]
-                ]
-                func [e] [ app/finalize-respond request st 500 "password event bind failed" ]
-        ]
-        func [e] [ app/error-json request 500 "password event prepare failed" ]
-]
-
-app/revoke-other-sessions: func [request sid keep-sid cont] [
-    sqlite/prepare app/db "UPDATE sessions SET revoked_at=strftime('%s','now') WHERE student_id=? AND id<>? AND revoked_at IS NULL"
-        func [st] [
-            sqlite/bind-int st 1 sid
-                func [b1] [
-                    sqlite/bind-int st 2 keep-sid
-                        func [b2] [
-                            sqlite/step st
-                                func [x] [
-                                    sqlite/finalize st
-                                        func [f] [ cont ]
-                                        func [e] [ app/error-json request 500 "other session revoke failed" ]
-                                ]
-                                func [e] [ app/finalize-respond request st 500 "other session revoke failed" ]
-                        ]
-                        func [e] [ app/finalize-respond request st 500 "other session revoke bind failed" ]
-                ]
-                func [e] [ app/finalize-respond request st 500 "other session revoke bind failed" ]
-        ]
-        func [e] [ app/error-json request 500 "other session revoke prepare failed" ]
-]
-
-app/student-password-store: func [request session-row row newpw] [
-    app/hash-password newpw
-        func [hashed] [
-            salt: block-at hashed 0
-            hash: block-at hashed 1
-            sid: block-at row 0
-            username: block-at row 1
-            detail: either = block-at row 9 1 [ "temporary_password_changed" ] [ "self_service" ]
-            sqlite/prepare app/db "UPDATE students SET salt=?,hash=?,password_algo='scrypt',n=16384,r=8,p=1 WHERE id=?"
-                func [st] [
-                    sqlite/bind-text st 1 salt
-                        func [b1] [
-                            sqlite/bind-text st 2 hash
-                                func [b2] [
-                                    sqlite/bind-int st 3 sid
-                                        func [b3] [
-                                            sqlite/step st
-                                                func [x] [
-                                                    sqlite/finalize st
-                                                        func [f] [
-                                                            app/password-state-set request sid 0
-                                                                func [] [
-                                                                    app/revoke-other-sessions request sid block-at session-row 0
-                                                                        func [] [
-                                                                            app/rate-clear-user request username
-                                                                                func [] [
-                                                                                    app/password-event-add request sid "student_change" username detail
-                                                                                        func [] [
-                                                                                            out: "{"
-                                                                                            out: s/+ out app/jstr "ok"
-                                                                                            out: s/+ out ":1,"
-                                                                                            out: s/+ out app/jstr "must_change_password"
-                                                                                            out: s/+ out ":0}"
-                                                                                            app/respond-json request 200 out
-                                                                                        ]
-                                                                                ]
-                                                                        ]
-                                                                ]
-                                                        ]
-                                                        func [e] [ app/error-json request 500 "password update failed" ]
-                                                ]
-                                                func [e] [ app/finalize-respond request st 500 "password update failed" ]
-                                        ]
-                                        func [e] [ app/finalize-respond request st 500 "password update bind failed" ]
-                                ]
-                                func [e] [ app/finalize-respond request st 500 "password update bind failed" ]
-                        ]
-                        func [e] [ app/finalize-respond request st 500 "password update bind failed" ]
-                ]
-                func [e] [ app/error-json request 500 "password update prepare failed" ]
-        ]
-        func [e] [ app/error-json request 500 "password hashing failed" ]
-]
-
-app/student-password-verify: func [request session-row row current newpw] [
-    sec/scrypt current block-at row 4 block-at row 6 block-at row 7 block-at row 8 32
-        func [digest] [
-            got: sec/hex digest
-            sec/ct-eq got block-at row 5
-                func [eq] [
-                    either eq [
-                        app/student-password-store request session-row row newpw
-                    ] [
-                        app/error-json request 401 "current password is incorrect"
-                        app/pw-rate-fail block-at row 1
-                    ]
-                ]
-                func [e] [ app/error-json request 500 "password compare failed" ]
-        ]
-        func [e] [ app/error-json request 500 "password hashing failed" ]
-]
-
-app/student-password-change: func [request session-row current newpw] [
-    sqlite/prepare app/db "SELECT u.id,u.username,u.display_name,u.status,u.salt,u.hash,u.n,u.r,u.p,COALESCE(ps.must_change_password,0) FROM students u LEFT JOIN student_password_state ps ON ps.student_id=u.id WHERE u.id=? AND u.status='active'"
-        func [st] [
-            sqlite/bind-int st 1 app/student-id session-row
-                func [b] [
-                    sqlite/step st
-                        func [row] [
-                            sqlite/finalize st
-                                func [f] [
-                                    either row [
-                                        app/student-password-verify request session-row row current newpw
-                                    ] [ app/error-json request 401 "login required" ]
-                                ]
-                                func [e] [ app/error-json request 500 "password lookup finalize failed" ]
-                        ]
-                        func [e] [ app/finalize-respond request st 500 "password lookup failed" ]
-                ]
-                func [e] [ app/finalize-respond request st 500 "password lookup bind failed" ]
-        ]
-        func [e] [ app/error-json request 500 "password lookup prepare failed" ]
-]
-
-app/account-password-body: func [request row body] [
-    current: wp/form-scan body "current_password" 0
-    newpw: wp/form-scan body "new_password" 0
-    confirm: wp/form-scan body "confirm_password" 0
-    either either app/nonempty? current [ either app/nonempty? newpw [ app/nonempty? confirm ] [ 0 ] ] [ 0 ] [
-        either app/password-valid? newpw [
-            either str-eq newpw confirm [
-                either str-eq newpw current [
-                    app/error-json request 400 "new password must be different from current password"
+    ;; Bind a flat block of tag/value pairs: 'int N, 'text S, 'null none.
+    app/db-bind: func [stmt binds i n success failure] [
+        either >= i n [ success stmt ] [
+            tag: block-at binds i
+            v: block-at binds + i 1
+            col: + 1 / i 2
+            k: func [x] [ app/db-bind stmt binds + i 2 n :success :failure ]
+            either = tag 'int [
+                sqlite/bind-int stmt col v :k :failure
+            ] [
+                either = tag 'text [
+                    sqlite/bind-text stmt col v :k :failure
                 ] [
-                    app/pw-rate-check request app/student-name row
-                        func [] [ app/student-password-change request row current newpw ]
-                        func [e] [ app/error-json request 500 "password rate check failed" ]
+                    sqlite/bind-null stmt col :k :failure
                 ]
-            ] [ app/error-json request 400 "new password and confirmation do not match" ]
-        ] [ app/error-json request 400 "new password must be 8..128 bytes" ]
-    ] [ app/error-json request 400 "current password, new password and confirmation are required" ]
-]
-
-app/account-password: func [request] [
-    app/session-lookup request
-        func [row] [
-            either row [
-                either app/csrf-ok? request row [
-                    either app/origin-ok? request [
-                        body: http/body request
-                        either > s/length body app/password-body-max [
-                            app/error-json request 413 "request body too large"
-                        ] [
-                            checked: judge [ wp/form-check-loop body 0 ]
-                            either sin? checked [
-                                app/error-json request 400 "malformed form encoding"
-                            ] [
-                                app/account-password-body request row body
-                            ]
-                        ]
-                    ] [ app/error-json request 403 "invalid request origin" ]
-                ] [ app/error-json request 403 "CSRF token required" ]
-            ] [ app/error-json request 401 "login required" ]
+            ]
         ]
-        func [e] [ app/error-json request 500 "session lookup failed" ]
-]
+    ]
+
+    ;; Prepare, bind, step once, finalize.  success gets the first row or none.
+    app/db-step-one: func [sql binds success failure] [
+        sqlite/prepare app/db sql
+            func [st] [
+                app/db-bind st binds 0 block-len binds
+                    func [b] [
+                        sqlite/step st
+                            func [row] [
+                                sqlite/finalize st
+                                    func [f] [ success row ]
+                                    func [e] [ failure e ]
+                            ]
+                            func [e] [
+                                sqlite/finalize st
+                                    func [f] [ failure e ]
+                                    func [e2] [ failure e ]
+                            ]
+                    ]
+                    func [e] [
+                        sqlite/finalize st
+                            func [f] [ failure e ]
+                            func [e2] [ failure e ]
+                    ]
+            ]
+            func [e] [ failure e ]
+    ]
+
+    ;; A write with no returned rows.
+    app/db-write: func [sql binds success failure] [
+        app/db-step-one sql binds func [row] [ success ] :failure
+    ]
+
+    app/password-state-set: func [sid flag success failure] [
+        app/db-write
+            "INSERT INTO student_password_state(student_id,must_change_password,updated_at) VALUES (?,?,strftime('%s','now')) ON CONFLICT(student_id) DO UPDATE SET must_change_password=excluded.must_change_password,updated_at=strftime('%s','now')"
+            reduce [ 'int sid 'int flag ]
+            :success :failure
+    ]
+
+    app/password-event-add: func [sid event-type actor detail success failure] [
+        app/db-write
+            "INSERT INTO password_events(student_id,event_type,actor,created_at,detail) VALUES (?,?,?,strftime('%s','now'),?)"
+            reduce [ 'int sid 'text event-type 'text actor 'text detail ]
+            :success :failure
+    ]
+
+    app/rate-clear-user: func [username success failure] [
+        app/db-write
+            "DELETE FROM login_rate WHERE key=? OR key=?"
+            reduce [ 'text app/rate-key username 'text app/pw-rate-key username ]
+            :success :failure
+    ]
+
+    app/revoke-other-sessions: func [sid keep-sid success failure] [
+        app/db-write
+            "UPDATE sessions SET revoked_at=strftime('%s','now') WHERE student_id=? AND id<>? AND revoked_at IS NULL"
+            reduce [ 'int sid 'int keep-sid ]
+            :success :failure
+    ]
+
+    app/revoke-all-sessions: func [sid success failure] [
+        app/db-write
+            "UPDATE sessions SET revoked_at=strftime('%s','now') WHERE student_id=? AND revoked_at IS NULL"
+            reduce [ 'int sid ]
+            :success :failure
+    ]
+
+    app/nonempty?: func [s] [
+        either s [ > s/length s 0 ] [ 0 ]
+    ]
+
+    app/password-valid?: func [p] [
+        either app/nonempty? p [
+            either either < s/length p 8 [ 1 ] [ > s/length p 128 ] [ 0 ] [ app/utf8-ok? p ]
+        ] [ 0 ]
+    ]
+
+    app/origin-ok?: func [request] [
+        origin: http/header request "Origin"
+        either origin [
+            host: http/header request "X-Forwarded-Host"
+            either host [ none ] [ host: http/header request "Host" ]
+            either host [ str-eq origin s/+ "https://" host ] [ 0 ]
+        ] [ 1 ]
+    ]
+
+    app/hash-password: func [password success failure] [
+        sec/random 16
+            func [salt-raw] [
+                salt: sec/hex salt-raw
+                sec/scrypt password salt 16384 8 1 32
+                    func [hash-raw] [ success reduce [ salt sec/hex hash-raw ] ]
+                    func [e] [ failure e ]
+            ]
+            func [e] [ failure e ]
+    ]
+
+    app/pw-rate-key: func [username] [ s/+ "pw:" username ]
+
+    app/pw-rate-check: func [request username cont failure] [
+        key: app/pw-rate-key username
+        sqlite/prepare app/db "SELECT failures FROM login_rate WHERE key=? AND expires_at > strftime('%s','now') AND failures >= 5"
+            func [st] [
+                sqlite/bind-text st 1 key
+                    func [b] [
+                        sqlite/step st
+                            func [row] [
+                                sqlite/finalize st
+                                    func [f] [
+                                        either row [
+                                            app/error-json request 429 "too many password attempts; try again later"
+                                        ] [ cont ]
+                                    ]
+                                    func [e] [ failure e ]
+                            ]
+                            func [e] [ app/finalize-respond request st 500 "password rate check failed" ]
+                    ]
+                    func [e] [ app/finalize-respond request st 500 "password rate check failed" ]
+            ]
+            func [e] [ app/error-json request 500 "password rate check prepare failed" ]
+    ]
+
+    app/pw-rate-fail: func [username] [
+        key: app/pw-rate-key username
+        sqlite/prepare app/db "INSERT INTO login_rate(key,failures,expires_at) VALUES (?,1,strftime('%s','now')+300) ON CONFLICT(key) DO UPDATE SET failures=CASE WHEN login_rate.expires_at <= strftime('%s','now') THEN 1 ELSE login_rate.failures+1 END, expires_at=strftime('%s','now')+300"
+            func [st] [
+                sqlite/bind-text st 1 key
+                    func [b] [
+                        sqlite/step st
+                            func [x] [ sqlite/finalize st func [f] [ none ] func [e] [ none ] ]
+                            func [e] [ sqlite/finalize st func [f] [ none ] func [e2] [ none ] ]
+                    ]
+                    func [e] [ sqlite/finalize st func [f] [ none ] func [e2] [ none ] ]
+            ]
+            func [e] [ none ]
+    ]
+
+    ;; Self-service transaction.  The verifier update is a compare-and-swap on
+    ;; the salt/hash/parameters that were verified above; if a concurrent reset
+    ;; or password change replaced them, nothing is overwritten and the request
+    ;; returns 409.  Any failure after BEGIN rolls the whole change back.
+    app/student-password-writes: func [request session-row row salt hash] [
+        sid: block-at row 0
+        username: block-at row 1
+        detail: either = block-at row 9 1 [ "temporary_password_changed" ] [ "self_service" ]
+        app/db-step-one
+            "UPDATE students SET salt=?1,hash=?2,password_algo='scrypt',n=16384,r=8,p=1 WHERE id=?3 AND status='active' AND password_algo='scrypt' AND salt=?4 AND hash=?5 AND n=?6 AND r=?7 AND p=?8 RETURNING id"
+            reduce [ 'text salt 'text hash 'int sid
+                     'text block-at row 4 'text block-at row 5
+                     'int block-at row 6 'int block-at row 7 'int block-at row 8 ]
+            func [updated] [
+                either updated [
+                    app/password-state-set sid 0
+                        func [] [
+                            app/revoke-other-sessions sid block-at session-row 0
+                                func [] [
+                                    app/rate-clear-user username
+                                        func [] [
+                                            app/password-event-add sid "student_change" username detail
+                                                func [] [
+                                                    app/tx-commit
+                                                        func [] [
+                                                            out: "{"
+                                                            out: s/+ out app/jstr "ok"
+                                                            out: s/+ out ":1,"
+                                                            out: s/+ out app/jstr "must_change_password"
+                                                            out: s/+ out ":0}"
+                                                            app/respond-json request 200 out
+                                                        ]
+                                                        func [e] [ app/error-json request 500 "password update commit failed" ]
+                                                ]
+                                                func [e] [ app/tx-abort-respond request 500 "password event record failed" ]
+                                        ]
+                                        func [e] [ app/tx-abort-respond request 500 "rate limit reset failed" ]
+                                ]
+                                func [e] [ app/tx-abort-respond request 500 "other session revoke failed" ]
+                        ]
+                        func [e] [ app/tx-abort-respond request 500 "password state update failed" ]
+                ] [
+                    app/tx-abort-respond request 409 "password changed concurrently; sign in again"
+                ]
+            ]
+            func [e] [ app/tx-abort-respond request 500 "password update failed" ]
+    ]
+
+    app/student-password-store: func [request session-row row newpw] [
+        app/hash-password newpw
+            func [hashed] [
+                app/tx-begin
+                    func [] [
+                        app/student-password-writes request session-row row
+                            block-at hashed 0 block-at hashed 1
+                    ]
+                    func [e] [ app/error-json request 500 "password update transaction failed" ]
+            ]
+            func [e] [ app/error-json request 500 "password hashing failed" ]
+    ]
+
+    app/student-password-verify: func [request session-row row current newpw] [
+        sec/scrypt current block-at row 4 block-at row 6 block-at row 7 block-at row 8 32
+            func [digest] [
+                got: sec/hex digest
+                sec/ct-eq got block-at row 5
+                    func [eq] [
+                        either eq [
+                            app/student-password-store request session-row row newpw
+                        ] [
+                            app/error-json request 401 "current password is incorrect"
+                            app/pw-rate-fail block-at row 1
+                        ]
+                    ]
+                    func [e] [ app/error-json request 500 "password compare failed" ]
+            ]
+            func [e] [ app/error-json request 500 "password hashing failed" ]
+    ]
+
+    app/student-password-change: func [request session-row current newpw] [
+        sqlite/prepare app/db "SELECT u.id,u.username,u.display_name,u.status,u.salt,u.hash,u.n,u.r,u.p,COALESCE(ps.must_change_password,0) FROM students u LEFT JOIN student_password_state ps ON ps.student_id=u.id WHERE u.id=? AND u.status='active'"
+            func [st] [
+                sqlite/bind-int st 1 app/student-id session-row
+                    func [b] [
+                        sqlite/step st
+                            func [row] [
+                                sqlite/finalize st
+                                    func [f] [
+                                        either row [
+                                            app/student-password-verify request session-row row current newpw
+                                        ] [ app/error-json request 401 "login required" ]
+                                    ]
+                                    func [e] [ app/error-json request 500 "password lookup finalize failed" ]
+                            ]
+                            func [e] [ app/finalize-respond request st 500 "password lookup failed" ]
+                    ]
+                    func [e] [ app/finalize-respond request st 500 "password lookup bind failed" ]
+            ]
+            func [e] [ app/error-json request 500 "password lookup prepare failed" ]
+    ]
+
+    app/account-password-body: func [request row body] [
+        current: wp/form-scan body "current_password" 0
+        newpw: wp/form-scan body "new_password" 0
+        confirm: wp/form-scan body "confirm_password" 0
+        either either app/nonempty? current [ either app/nonempty? newpw [ app/nonempty? confirm ] [ 0 ] ] [ 0 ] [
+            either app/password-valid? newpw [
+                either str-eq newpw confirm [
+                    either str-eq newpw current [
+                        app/error-json request 400 "new password must be different from current password"
+                    ] [
+                        app/pw-rate-check request app/student-name row
+                            func [] [ app/student-password-change request row current newpw ]
+                            func [e] [ app/error-json request 500 "password rate check failed" ]
+                    ]
+                ] [ app/error-json request 400 "new password and confirmation do not match" ]
+            ] [ app/error-json request 400 "new password must be 8..128 bytes" ]
+        ] [ app/error-json request 400 "current password, new password and confirmation are required" ]
+    ]
+
+    app/account-password: func [request] [
+        app/session-lookup request
+            func [row] [
+                either row [
+                    either app/csrf-ok? request row [
+                        either app/origin-ok? request [
+                            body: http/body request
+                            either > s/length body app/password-body-max [
+                                app/error-json request 413 "request body too large"
+                            ] [
+                                checked: judge [ wp/form-check-loop body 0 ]
+                                either sin? checked [
+                                    app/error-json request 400 "malformed form encoding"
+                                ] [
+                                    app/account-password-body request row body
+                                ]
+                            ]
+                        ] [ app/error-json request 403 "invalid request origin" ]
+                    ] [ app/error-json request 403 "CSRF token required" ]
+                ] [ app/error-json request 401 "login required" ]
+            ]
+            func [e] [ app/error-json request 500 "session lookup failed" ]
+    ]
 
     app/schema6: "CREATE TABLE IF NOT EXISTS student_password_state(student_id INTEGER PRIMARY KEY,must_change_password INTEGER NOT NULL DEFAULT 0,updated_at INTEGER NOT NULL DEFAULT 0)"
     app/schema7: "CREATE TABLE IF NOT EXISTS password_events(id INTEGER PRIMARY KEY AUTOINCREMENT,student_id INTEGER NOT NULL,event_type TEXT NOT NULL,actor TEXT NOT NULL,created_at INTEGER NOT NULL,detail TEXT NOT NULL DEFAULT '')"
     app/schema8: "CREATE INDEX IF NOT EXISTS password_events_student ON password_events(student_id)"
+
 ]
 
 ;; ---- progress sync ---------------------------------------------------------
@@ -1561,52 +1593,74 @@ app/teacher-manage-status: func [request username status] [
         func [e] [ app/error-json request 500 "status prepare failed" ]
 ]
 
-app/teacher-manage-reset: func [request username salt hash] [
-    sqlite/prepare app/db "UPDATE students SET salt=?1,hash=?2,password_algo='scrypt',n=16384,r=8,p=1 WHERE username=?3 AND length(?1)=32 AND length(?2)=64 AND ?1 NOT GLOB '*[^0-9a-fA-F]*' AND ?2 NOT GLOB '*[^0-9a-fA-F]*' RETURNING id"
-        func [st] [
-            sqlite/bind-text st 1 salt
-                func [b1] [
-                    sqlite/bind-text st 2 hash
-                        func [b2] [
-                            sqlite/bind-text st 3 username
-                                func [b3] [
-                                    sqlite/step st
-                                        func [row] [
-                                            sqlite/finalize st
-                                                func [f] [
-                                                    either row [
-                                                        sid: block-at row 0
-                                                        app/password-state-set request sid 1
-                                                            func [] [
-                                                                app/teacher-revoke request username
-                                                                    func [] [
-                                                                        app/rate-clear-user request username
-                                                                            func [] [
-                                                                                app/password-event-add request sid "teacher_reset" "teacher" "temporary_password"
-                                                                                    func [] [
-                                                                                        out: "{"
-                                                                                        out: s/+ out app/jstr "ok"
-                                                                                        out: s/+ out ":1,"
-                                                                                        out: s/+ out app/jstr "must_change_password"
-                                                                                        out: s/+ out ":1}"
-                                                                                        app/respond-json request 200 out
-                                                                                    ]
-                                                                            ]
-                                                                    ]
-                                                            ]
-                                                    ] [ app/error-json request 400 "student not found or invalid salt or hash" ]
-                                                ]
-                                                func [e] [ app/error-json request 500 "reset finalize failed" ]
-                                        ]
-                                        func [e] [ app/finalize-respond request st 500 "reset bind failed" ]
-                                ]
-                                func [e] [ app/finalize-respond request st 500 "reset bind failed" ]
-                        ]
-                        func [e] [ app/finalize-respond request st 500 "reset bind failed" ]
-                ]
-                func [e] [ app/finalize-respond request st 500 "reset bind failed" ]
+do [
+    app/teacher-reset-valid?: func [salt hash] [
+        either either = s/length salt 32 [ = s/length hash 64 ] [ 0 ] [
+            either app/hex-value? salt [ app/hex-value? hash ] [ 0 ]
         ]
-        func [e] [ app/error-json request 500 "reset prepare failed" ]
+    ]
+
+    ;; Administrator temporary-password reset, atomic in one transaction.  The
+    ;; order is revoke sessions, flag must-change, replace the verifier, clear
+    ;; rate keys, record the event; any failure rolls all five back.
+    app/teacher-reset-writes: func [request sid username salt hash] [
+        app/revoke-all-sessions sid
+            func [] [
+                app/password-state-set sid 1
+                    func [] [
+                        app/db-step-one
+                            "UPDATE students SET salt=?1,hash=?2,password_algo='scrypt',n=16384,r=8,p=1 WHERE id=?3 RETURNING id"
+                            reduce [ 'text salt 'text hash 'int sid ]
+                            func [updated] [
+                                either updated [
+                                    app/rate-clear-user username
+                                        func [] [
+                                            app/password-event-add sid "teacher_reset" "teacher" "temporary_password"
+                                                func [] [
+                                                    app/tx-commit
+                                                        func [] [
+                                                            out: "{"
+                                                            out: s/+ out app/jstr "ok"
+                                                            out: s/+ out ":1,"
+                                                            out: s/+ out app/jstr "must_change_password"
+                                                            out: s/+ out ":1}"
+                                                            app/respond-json request 200 out
+                                                        ]
+                                                        func [e] [ app/error-json request 500 "reset commit failed" ]
+                                                ]
+                                                func [e] [ app/tx-abort-respond request 500 "reset event record failed" ]
+                                        ]
+                                        func [e] [ app/tx-abort-respond request 500 "rate limit reset failed" ]
+                                ] [ app/tx-abort-respond request 500 "reset student update failed" ]
+                            ]
+                            func [e] [ app/tx-abort-respond request 500 "reset password update failed" ]
+                    ]
+                    func [e] [ app/tx-abort-respond request 500 "password state update failed" ]
+            ]
+            func [e] [ app/tx-abort-respond request 500 "session revoke failed" ]
+    ]
+
+    app/teacher-reset-lookup: func [request username salt hash] [
+        app/db-step-one
+            "SELECT id FROM students WHERE username=?"
+            reduce [ 'text username ]
+            func [row] [
+                either row [
+                    app/teacher-reset-writes request block-at row 0 username salt hash
+                ] [
+                    app/tx-abort-respond request 400 "student not found or invalid salt or hash"
+                ]
+            ]
+            func [e] [ app/tx-abort-respond request 500 "reset lookup failed" ]
+    ]
+
+    app/teacher-manage-reset: func [request username salt hash] [
+        either app/teacher-reset-valid? salt hash [
+            app/tx-begin
+                func [] [ app/teacher-reset-lookup request username salt hash ]
+                func [e] [ app/error-json request 500 "reset transaction failed" ]
+        ] [ app/error-json request 400 "student not found or invalid salt or hash" ]
+    ]
 ]
 
 app/teacher-reset-request: func [request username body] [

@@ -102,7 +102,13 @@ Student login reports `must_change_password`; while set, sync/lesson writes are
 rejected with 403 until `POST /api/account/password` succeeds. Additive tables
 `student_password_state` and `password_events` are created on startup with
 `CREATE TABLE IF NOT EXISTS`; existing student/progress/session rows are not
-altered. See `docs/design/GL-LANGUAGES-ACCOUNT-MANAGEMENT-01.md`.
+altered. Both password change and administrator reset run in a single
+SQLite `BEGIN IMMEDIATE` transaction with rollback on any write failure; the
+self-service verifier update is conditional on the previously verified
+salt/hash/parameters (stale updates return 409). These writes rely on the
+existing `--http-bridge` single-request serialization of the SQLite
+connection. See `docs/design/GL-LANGUAGES-ACCOUNT-MANAGEMENT-01.md` and the
+corrected pilot-11 candidate report `docs/design/GL-LANGUAGES-ACCOUNT-MANAGEMENT-01A.md`.
 
 Login failures are rate-limited per username: five failures lock that username
 for five minutes.  Keep the outer shared student basic-auth during the first

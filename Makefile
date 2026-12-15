@@ -1405,6 +1405,13 @@ account-management-01-test:
 	python3 tests/account-management-01/acceptance.py --glon ./glon
 .PHONY: account-management-01-test
 
+account-management-01a-test:
+	$(MAKE) --no-print-directory glon MODULES=http,sec,sqlite,loop MEM_PROFILE=server
+	tests/https-g1/make-cert.sh
+	python3 tests/account-management-01/acceptance.py --glon ./glon
+	python3 tests/account-management-01a/resilience.py --glon ./glon
+.PHONY: account-management-01a-test
+
 sqlite-acceptance-test: sqlite-test
 	$(MAKE) --no-print-directory glon MODULES=sqlite,loop MEM_PROFILE=server-https
 	python3 tests/sqlite-g3d/acceptance.py --glon ./glon

@@ -79,6 +79,13 @@ replace its `http/listen 8443` port if another port is needed.
   `docs/design/GL-LANGUAGES-ACCOUNT-MANAGEMENT-01.md`,
   `tests/account-management-01/acceptance.py`,
   `tests/account-management-01/browser.js`.
+- Corrected pilot-11 candidate (`GL-LANGUAGES-ACCOUNT-MANAGEMENT-01A`) adds
+  atomic SQLite transactions, conditional verifier CAS, database-write failure
+  injection coverage, unsynchronised-progress preservation through forced
+  change, safe rollback for must-change accounts, pilot-10 baseline
+  reconciliation and reproducible deploy/rollback scripts:
+  `docs/design/GL-LANGUAGES-ACCOUNT-MANAGEMENT-01A.md`,
+  `tests/account-management-01a/`.
 
 ## Verification performed
 

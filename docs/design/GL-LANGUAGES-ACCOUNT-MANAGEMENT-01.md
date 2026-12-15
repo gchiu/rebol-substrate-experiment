@@ -2,8 +2,10 @@
 
 Date: 2026-12-15
 Branch: `account-management-01`
-Status: **isolated preview implementation and acceptance complete; production
-not deployed; pending operator/independent approval.**
+Status: **initial 01 implementation accepted conditionally for the five-student
+classroom; corrected by `GL-LANGUAGES-ACCOUNT-MANAGEMENT-01A`
+(`docs/design/GL-LANGUAGES-ACCOUNT-MANAGEMENT-01A.md`) for atomicity, CAS,
+rollback safety and pilot-10 baseline reconciliation. Production not deployed.**
 Scope: isolated account preview only. The live classroom database, genuine
 student accounts/progress, live web root/app, production runtime and SQLite
 were not modified.
