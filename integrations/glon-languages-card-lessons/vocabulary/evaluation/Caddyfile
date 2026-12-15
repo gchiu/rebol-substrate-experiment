@@ -17,7 +17,7 @@ https://127.0.0.1:9481 {
     handle /pronunciation-review/api/recording/* {
         request_header -X-Glon-Recording-Auth
         basic_auth {
-            teacher $2a$14$9r5iGJWq56mZvUqRYvuvVe7oH2uDe7TBi1jwSNW9yRkfPeu7nKdJ2
+            teacher $2a$14$uJtHoX4qcj1z45fBvYdFR.hF9L7XtqqSnzT6WQV6pO7/zpCYULaCq
         }
         reverse_proxy 127.0.0.1:9482 {
             header_up X-Glon-Recording-Auth "teacher"
@@ -26,13 +26,13 @@ https://127.0.0.1:9481 {
     handle /pronunciation-review/api/* {
         basic_auth {
             canto $2a$14$tvkB1ryN9vmLgFeBAP/V0.0OLrSGOHzSBhQDQS/t6HoGndGremLf6
-            teacher $2a$14$9r5iGJWq56mZvUqRYvuvVe7oH2uDe7TBi1jwSNW9yRkfPeu7nKdJ2
+            teacher $2a$14$uJtHoX4qcj1z45fBvYdFR.hF9L7XtqqSnzT6WQV6pO7/zpCYULaCq
         }
         reverse_proxy 127.0.0.1:9482
     }
     handle /pronunciation-review/record* {
         basic_auth {
-            teacher $2a$14$9r5iGJWq56mZvUqRYvuvVe7oH2uDe7TBi1jwSNW9yRkfPeu7nKdJ2
+            teacher $2a$14$uJtHoX4qcj1z45fBvYdFR.hF9L7XtqqSnzT6WQV6pO7/zpCYULaCq
         }
         root * /var/tmp/glon-fsi-vocab-01-preview
         file_server
@@ -41,7 +41,7 @@ https://127.0.0.1:9481 {
     handle {
         basic_auth {
             canto $2a$14$tvkB1ryN9vmLgFeBAP/V0.0OLrSGOHzSBhQDQS/t6HoGndGremLf6
-            teacher $2a$14$9r5iGJWq56mZvUqRYvuvVe7oH2uDe7TBi1jwSNW9yRkfPeu7nKdJ2
+            teacher $2a$14$uJtHoX4qcj1z45fBvYdFR.hF9L7XtqqSnzT6WQV6pO7/zpCYULaCq
         }
         root * /var/tmp/glon-fsi-vocab-01-preview
         file_server

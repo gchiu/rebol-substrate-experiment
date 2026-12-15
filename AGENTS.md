@@ -20,6 +20,9 @@ evaluation URLs use `https://preview.canto.tungjung.nz/...` on trusted HTTPS
 443; experimental features use separate `/experimental/<feature>/` paths
 without replacing shared preview; never expose raw IP addresses or
 non-standard ports to teachers/students; `learn.tungjung.nz` is production-only.
+Root Caddy runs with `admin off`: graceful reload is `SIGUSR1` to the
+`glon-languages-caddy.service` `MainPID`, never a restart; see release policy
+§10.8.
 
 - **Decisions are not defects.** Entries marked **[DECISION]** there are
   deliberate. To change one, write an explicit proposal that cites the entry,

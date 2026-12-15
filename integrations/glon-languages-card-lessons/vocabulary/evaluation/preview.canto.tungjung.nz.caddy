@@ -22,7 +22,7 @@
         uri strip_prefix /experimental/vocabulary-01
         request_header -X-Glon-Recording-Auth
         basic_auth {
-            teacher $2a$14$9r5iGJWq56mZvUqRYvuvVe7oH2uDe7TBi1jwSNW9yRkfPeu7nKdJ2
+            teacher $2a$14$uJtHoX4qcj1z45fBvYdFR.hF9L7XtqqSnzT6WQV6pO7/zpCYULaCq
         }
         reverse_proxy 127.0.0.1:9482 {
             header_up X-Glon-Recording-Auth "teacher"
@@ -34,7 +34,7 @@
         uri strip_prefix /experimental/vocabulary-01
         basic_auth {
             canto $2a$14$tvkB1ryN9vmLgFeBAP/V0.0OLrSGOHzSBhQDQS/t6HoGndGremLf6
-            teacher $2a$14$9r5iGJWq56mZvUqRYvuvVe7oH2uDe7TBi1jwSNW9yRkfPeu7nKdJ2
+            teacher $2a$14$uJtHoX4qcj1z45fBvYdFR.hF9L7XtqqSnzT6WQV6pO7/zpCYULaCq
         }
         reverse_proxy 127.0.0.1:9482
     }
@@ -45,7 +45,7 @@
         uri strip_prefix /experimental/vocabulary-01
         basic_auth {
             canto $2a$14$tvkB1ryN9vmLgFeBAP/V0.0OLrSGOHzSBhQDQS/t6HoGndGremLf6
-            teacher $2a$14$9r5iGJWq56mZvUqRYvuvVe7oH2uDe7TBi1jwSNW9yRkfPeu7nKdJ2
+            teacher $2a$14$uJtHoX4qcj1z45fBvYdFR.hF9L7XtqqSnzT6WQV6pO7/zpCYULaCq
         }
         reverse_proxy https://127.0.0.1:9481 {
             transport http {

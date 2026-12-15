@@ -1,0 +1,19 @@
+# Proposed correction for operator approval (not installed by the implementation
+# agent). Root Caddy v2.11.9 runs with admin off; SIGUSR1 makes Caddy reload
+# /etc/caddy/Caddyfile in-process, preserving MainPID and admin off. The old
+# `caddy reload` ExecReload calls the disabled admin API and failed with status 1.
+[Unit]
+Description=Caddy reverse proxy for glon-languages (canto.tungjung.nz)
+After=network.target glon-languages.service
+Wants=glon-languages.service
+
+[Service]
+Type=simple
+ExecStart=/home/graham/.local/bin/caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+ExecReload=/bin/kill -USR1 $MAINPID
+Restart=on-failure
+RestartSec=2
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

@@ -2,8 +2,10 @@
 
 Date: 2026-12-14
 Status: standing policy adopted; preview content/path-isolation changes built
-and verified on a loopback path fixture; operator-owned root Caddy route on
-`preview.canto.tungjung.nz` remains to be applied/reloaded by the operator.
+and verified; operator activated the trusted `preview.canto.tungjung.nz` route
+with SIGUSR1 on 2026-12-14/15 and live domain acceptance passed. Preview
+teacher credential rotated; root hash activation and proposed systemd
+ExecReload correction await operator action.
 Branch: `vocabulary-01`
 Build: `20261214-preview-path-01`
 
@@ -101,16 +103,17 @@ Frontend and API path-isolation changes:
   localStorage/sessionStorage at `/student/` is not overwritten; shared preview
   at root is unchanged.
 
-## 4. Live root-edge status and operator step
+## 4. Live root-edge status
 
-`/etc/caddy/Caddyfile` is root-owned mode 0600 and the root Caddy process is
-operator-managed; this session can commit the additive snippet and verify the
-path behavior on a loopback fixture, but cannot reload the root edge or claim
-the trusted domain path is live until the operator applies the snippet to the
-`preview.canto.tungjung.nz` site block, validates config, and reloads the root
-Caddy. After operator reload, verify with an ordinary browser (no `-k`) that
-the certificate is trusted, the corrected URLs work, the shared preview
-`/student/` is unchanged, and recording/review endpoints require teacher auth.
+Activated 2026-12-14/15 by the operator: the committed snippet was inserted
+into the root `preview.canto.tungjung.nz` block and Caddy reloaded with
+`SIGUSR1` (Caddy v2.11.9, `admin off`, MainPID `1181096` preserved,
+`NRestarts=0`). Live trusted-path acceptance passed; see
+`docs/design/GL-LANGUAGES-CADDY-SIGUSR1-RELOAD-01.md` for evidence.
+`systemctl reload` via the old `caddy reload` ExecReload fails with status 1
+because admin is off; `SIGUSR1` is now the standard graceful reload
+(§10.8 of the release policy). The proposed `ExecReload=/bin/kill -USR1 $MAINPID`
+unit correction is committed for operator approval.
 
 ## 5. Verification
 
@@ -139,78 +142,27 @@ routes as the root snippet) plus self-contained teacher-audio path fixture:
   and bound to loopback only; shared preview/pilot processes and files were
   not changed.
 
-**Remaining operator step:** `/etc/caddy/Caddyfile` is root-owned mode 0600
-and root Caddy is operator-managed; this session could not edit/reload it. The
-trusted `https://preview.canto.tungjung.nz/experimental/vocabulary-01/...`
-URLs become live once the operator inserts
-`integrations/glon-languages-card-lessons/vocabulary/evaluation/preview.canto.tungjung.nz.caddy`
-into the existing `preview.canto.tungjung.nz` site block (moving existing
-site-wide shared preview auth/root/file_server into a final catch-all handle),
-validates, reloads root Caddy, and verifies with an ordinary browser. Raw
-IP/non-standard port URLs are no longer defaults in browser tests or active
-docs; tests use domain-path defaults or loopback fixture overrides.
+**Live verification and remaining operator actions:** the root route is live
+on trusted 443 (see `GL-LANGUAGES-CADDY-SIGUSR1-RELOAD-01.md`). The rotated
+preview teacher credential is active on the loopback backend, but the
+root-owned `/etc/caddy/Caddyfile` still needs the committed teacher-hash
+replacement + SIGUSR1 activation before inviting the teacher. The proposed
+systemd `ExecReload=/bin/kill -USR1 $MAINPID` unit correction awaits operator
+approval. Raw IP/non-standard port URLs are no longer defaults in browser tests
+or active docs; tests use domain-path defaults or loopback fixture overrides.
 
-## 6. Operator activation and rollback runbook
+## 6. Operator activation, rotation and rollback runbook
 
-The route helper is committed at
-`integrations/glon-languages-card-lessons/tools/prepare-preview-caddy-route.py`.
-It never edits `/etc/caddy/Caddyfile`; it writes a candidate and prints the
-diff. For the historical simple `preview.canto.tungjung.nz` block it moves the
-shared `basic_auth`/`root`/`file_server` (and shared redirect/header) into a
-final catch-all `handle { ... }` so existing preview behaviour is preserved
-while the experimental path handlers run first.
+Use the maintained runbook:
+`docs/design/GL-LANGUAGES-PREVIEW-CADDY-ACTIVATION-01.md`.
 
-```sh
-REPO=/home/graham/repos/glon-acct-r
-SNIPPET="$REPO/integrations/glon-languages-card-lessons/vocabulary/evaluation/preview.canto.tungjung.nz.caddy"
-HELPER="$REPO/integrations/glon-languages-card-lessons/tools/prepare-preview-caddy-route.py"
-CADDY=/home/graham/.local/bin/caddy
-STAMP=$(date -u +%Y%m%dT%H%M%SZ)
-BACKUP="/etc/caddy/Caddyfile.pre-vocab-path-$STAMP"
-
-# 1. Back up and inspect.
-sudo cp -a /etc/caddy/Caddyfile "$BACKUP"
-sudo sha256sum /etc/caddy/Caddyfile "$BACKUP"
-sudo awk '/^[[:space:]]*(https?:\/\/)?preview\.canto\.tungjung\.nz[[:space:]]*\{/{f=1} f{print} f&&/^}$/{exit}' /etc/caddy/Caddyfile
-
-# 2. Prepare candidate only (prints diff; root Caddyfile unchanged).
-sudo python3 "$HELPER" --input /etc/caddy/Caddyfile --snippet "$SNIPPET" --output /etc/caddy/Caddyfile.new
-sudo diff -u /etc/caddy/Caddyfile /etc/caddy/Caddyfile.new || true
-
-# 3. Validate candidate.
-sudo "$CADDY" validate --config /etc/caddy/Caddyfile.new --adapter caddyfile
-sudo systemctl is-active glon-languages-caddy.service
-ss -ltnp | grep -E '127\.0\.0\.1:(9481|9482)\b'
-
-# 4. Install candidate and reload gracefully; record MainPID/NRestarts before/after.
-BEFORE_PID=$(systemctl show glon-languages-caddy.service -p MainPID --value)
-BEFORE_RESTARTS=$(systemctl show glon-languages-caddy.service -p NRestarts --value)
-sudo install -o root -g root -m 0600 /etc/caddy/Caddyfile.new /etc/caddy/Caddyfile
-sudo rm -f /etc/caddy/Caddyfile.new
-sudo systemctl reload glon-languages-caddy.service
-sleep 1
-AFTER_PID=$(systemctl show glon-languages-caddy.service -p MainPID --value)
-AFTER_RESTARTS=$(systemctl show glon-languages-caddy.service -p NRestarts --value)
-echo "Caddy MainPID $BEFORE_PID -> $AFTER_PID; NRestarts $BEFORE_RESTARTS -> $AFTER_RESTARTS"
-sudo systemctl is-active glon-languages-caddy.service
-```
-
-If `systemctl reload` fails, the old config remains active and the service is
-still running; do not run a blind restart during active sessions. The unit
-uses `caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile`; inspect
-`sudo journalctl -u glon-languages-caddy -n 80 --no-pager` and the Caddy admin
-endpoint/socket before retrying. If a restart is the only option, schedule it
-and re-verify all shared/production checks below immediately afterwards.
-
-Rollback:
-
-```sh
-sudo install -o root -g root -m 0600 "$BACKUP" /etc/caddy/Caddyfile
-sudo rm -f /etc/caddy/Caddyfile.new
-sudo "$CADDY" validate --config /etc/caddy/Caddyfile --adapter caddyfile
-sudo systemctl reload glon-languages-caddy.service
-systemctl show glon-languages-caddy.service -p ActiveState -p NRestarts -p MainPID
-```
-
-Live verification and rollback checks are also described in the operator
-handoff commands.
+- Standard graceful reload: `sudo kill -USR1 "$(systemctl show glon-languages-caddy.service -p MainPID --value)"`
+  (preserve PID/admin off; never restart when SIGUSR1 suffices).
+- Proposed systemd correction:
+  `integrations/glon-languages-card-lessons/vocabulary/evaluation/glon-languages-caddy.service.sigusr1`
+  (`ExecReload=/bin/kill -USR1 $MAINPID`) pending operator approval.
+- Root teacher credential hash activation/rollback commands are in the runbook;
+  the new secret is stored only in mode-0600
+  `/home/graham/glon-languages/private/.preview-teacher-password` outside Git.
+- Rollback uses the latest `/etc/caddy/Caddyfile.pre-vocab-path-*` backup,
+  validates it, installs mode 0600, and reloads with SIGUSR1 (no restart).

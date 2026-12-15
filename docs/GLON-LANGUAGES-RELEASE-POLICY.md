@@ -1,8 +1,8 @@
 # Glon Languages release policy
 
 Status: **authoritative**
-Version: 1.1
-Date: 2026-12-14
+Version: 1.2
+Date: 2026-12-15
 Owner: human operator
 Applies to: Glon Languages curriculum preview, accounts staging/student
 classroom, public production, runtime integration used by those releases, and
@@ -491,6 +491,16 @@ student login. Static-only rollback does not require a database restore.
    of life is a staging certificate, not a public release certificate.
 7. After a reboot or restart, verify the service, the database, one student
    login and the teacher boundary.
+8. **Standard root Caddy graceful reload is `SIGUSR1`.** The root Caddy
+   (`glon-languages-caddy.service`, Caddy v2.11.9) runs with `admin off`, so
+   `caddy reload` / `systemctl reload` via the admin API fails. Apply a
+   validated config change in place, then send `SIGUSR1` to the service's
+   `MainPID` (`sudo kill -USR1 "$(systemctl show glon-languages-caddy.service -p MainPID --value)"`).
+   Verify `MainPID` and `NRestarts` are unchanged and the service remains
+   active. Do not restart Caddy when a SIGUSR1 reload suffices. The proposed
+   `ExecReload=/bin/kill -USR1 $MAINPID` unit correction is in
+   `integrations/glon-languages-card-lessons/vocabulary/evaluation/glon-languages-caddy.service.sigusr1`
+   pending operator approval/install.
 
 ---
 
@@ -724,7 +734,7 @@ This snapshot is context, not a substitute for the release record.
 
 | Area | Status |
 |---|---|
-| Curriculum preview | Shared root build `20261210-player-ux-02` remains at `https://preview.canto.tungjung.nz/student/`; vocabulary experiment build `20261214-preview-path-01` is path-ready under `https://preview.canto.tungjung.nz/experimental/vocabulary-01/` (root-edge route operator-owned; no IP/high-port user URLs) |
+| Curriculum preview | Shared root build `20261210-player-ux-02` remains at `https://preview.canto.tungjung.nz/student/`; vocabulary experiment build `20261214-preview-path-01` is live on the trusted path `https://preview.canto.tungjung.nz/experimental/vocabulary-01/` after operator SIGUSR1 reload (root Caddy PID preserved; no IP/high-port user URLs); preview teacher credential rotated, root hash activation pending operator |
 | Student classroom pilot | Build `20261211-srs9-pilot-09` deployed 2026-12-12 with teacher management restored (same-origin POST 200, foreign 403); 5 genuine active, 224 archived, 2 quarantined; pre-deployment backup retained; old tabs must reload |
 | Shared-device privacy | pilot-09 deployed: per-account local profiles with migration, signed-out lock hiding all progress, account-only profile UI, stale-tab session/CSRF fence, pending-queue merge and PBKDF2 offline unlock; independent acceptance PASS `4fc001a0`; superseded candidates stopped and copied accounts disabled |
 | Student PWA | pilot-08 candidate: student-only manifest and `粵` icon set (192/512 any+maskable, Apple, favicon), standalone display, iOS metadata; Chromium installability errors 0; offline, update, persistence and account isolation PASS; iOS/standalone device checks open |

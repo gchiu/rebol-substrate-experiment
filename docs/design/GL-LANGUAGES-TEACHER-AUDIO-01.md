@@ -18,9 +18,11 @@ https://preview.canto.tungjung.nz/experimental/vocabulary-01/pronunciation-revie
 
 It is linked from the vocabulary evaluation landing page and pronunciation
 review page under the same `/experimental/vocabulary-01/` path. The existing
-pronunciation-review page continues to use the preview credential
+pronunciation-review page continues to use the preview student credential
 (`canto`/`test`); the recording page and recording endpoints require the
-teacher credential (`teacher`/`test`) on this preview.
+teacher credential, rotated out of band and stored only in the mode-0600 file
+`/home/graham/glon-languages/private/.preview-teacher-password` outside Git
+(the temporary `teacher:test` credential is retired).
 
 ### Initial queue
 
@@ -165,8 +167,9 @@ contextual tone change.
 Caddy on the isolated preview uses path-specific authentication:
 
 - `/pronunciation-review/api/recording/*` and
-  `/pronunciation-review/record*`: **teacher only** (`teacher`/`test` for the
-  isolated preview); Caddy injects `X-Glon-Recording-Auth: teacher` and strips
+  `/pronunciation-review/record*`: **teacher only** (rotated preview teacher
+  credential stored in the mode-0600 file outside Git; temporary `teacher:test`
+  retired); Caddy injects `X-Glon-Recording-Auth: teacher` and strips
   any client-supplied copy. The server also rejects missing/wrong header with
   HTTP 403, so direct loopback access without the teacher proxy header fails.
 - existing preview/review/decision endpoints and static pages: existing
@@ -226,8 +229,9 @@ HTTPS/device notes:
   `PRONUNCIATION_REVIEW_API_OK` (209/281/64, decisions, builder) and
   `PRONUNCIATION_REVIEW_UI_OK` (64 groups, highlights, audio, links).
 - Live isolated backend checks (loopback-only after path policy update):
-  - teacher recording page/state: 200 with `teacher:test`, 401 with
-    `canto:test`/no auth; direct API 127.0.0.1:9482 without header 403;
+  - teacher recording page/state: 200 with the rotated teacher credential, 401
+    with retired `teacher:test` / `canto:test` / no auth; direct API
+    127.0.0.1:9482 without header 403;
   - recording state: scope 22, missing 8, drafts 0, approved 0, 139 missing
     outside scope; clean preview has no `recordings.json` and no drafts;
   - path-prefix loopback fixture verified evaluation, student, pronunciation
