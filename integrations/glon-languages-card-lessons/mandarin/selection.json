@@ -1,0 +1,432 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-01-day-01",
+  "bundle": "mandarin-01-day-01",
+  "lessonTitle": "第一课：问候和自我介绍",
+  "objective": "用粤语打招呼、介绍自己，并询问姓名、来自哪里和会不会说广东话。",
+  "targetExpressions": [
+    "你好",
+    "早晨",
+    "唔該",
+    "多謝",
+    "再見",
+    "你叫咩名呀？",
+    "我叫小明。",
+    "你係邊度人呀？",
+    "我係香港人。",
+    "你識唔識講廣東話呀？",
+    "我識講少少廣東話。",
+    "我聽唔明。"
+  ],
+  "substitutionVariants": [
+    "佢叫小明。",
+    "我係紐西蘭人。",
+    "佢識講少少廣東話。"
+  ],
+  "goals": {
+    "conversational": [
+      "用粤语打招呼、道别并礼貌致谢。",
+      "询问并回答姓名、来自哪里。",
+      "询问并回答会不会说广东话，表示听不懂。"
+    ],
+    "grammar": [
+      "区分唔該（服务/请求）和多謝（礼物/好意）。",
+      "认识粤语“A-唔-A”正反疑问（識唔識）和句末语气词“呀”。",
+      "用“係 + 地方 + 人”表达来自哪里，并做名词和代词替换。"
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "你好",
+      "id": "w:你好",
+      "jyutping": "nei5 hou2",
+      "gloss": "你好",
+      "pos": "问候语",
+      "audio": "你好"
+    },
+    {
+      "surface": "早晨",
+      "id": "w:cm-80",
+      "jyutping": "zou2 san4",
+      "gloss": "早上好（粤语日常问候）",
+      "pos": "问候语",
+      "audio": "word-cm-80"
+    },
+    {
+      "surface": "唔該",
+      "id": "w:唔該",
+      "jyutping": "m4 goi1",
+      "gloss": "谢谢（服务/请求）；麻烦你",
+      "pos": "短语",
+      "audio": "word-m4-goi1"
+    },
+    {
+      "surface": "多謝",
+      "id": "w:cm-1",
+      "jyutping": "do1 ze6",
+      "gloss": "谢谢（礼物/好意）",
+      "pos": "短语",
+      "audio": "word-cm-1"
+    },
+    {
+      "surface": "再見",
+      "id": "w:再見",
+      "jyutping": "zoi3 gin3",
+      "gloss": "再见",
+      "pos": "问候语",
+      "audio": "word-zoi3-gin3"
+    },
+    {
+      "surface": "你",
+      "id": "w:你",
+      "jyutping": "nei5",
+      "gloss": "你",
+      "pos": "代词",
+      "audio": "word-nei5"
+    },
+    {
+      "surface": "我",
+      "id": "w:我",
+      "jyutping": "ngo5",
+      "gloss": "我",
+      "pos": "代词",
+      "audio": "word-ngo5"
+    },
+    {
+      "surface": "佢",
+      "id": "w:cm-104",
+      "jyutping": "keoi5",
+      "gloss": "他/她/它",
+      "pos": "代词",
+      "audio": "word-cm-104"
+    },
+    {
+      "surface": "叫",
+      "id": "w:cm-111",
+      "jyutping": "giu3",
+      "gloss": "叫；名叫",
+      "pos": "动词",
+      "audio": "word-cm-111"
+    },
+    {
+      "surface": "咩",
+      "id": "w:cm-51",
+      "jyutping": "me1",
+      "gloss": "什么（粤语口语）",
+      "pos": "疑问词",
+      "audio": "word-cm-51"
+    },
+    {
+      "surface": "名",
+      "id": "w:名",
+      "jyutping": "meng2",
+      "gloss": "名字",
+      "pos": "名词",
+      "audio": "word-meng2"
+    },
+    {
+      "surface": "咩名",
+      "id": "w:咩名",
+      "jyutping": "me1 meng2",
+      "gloss": "什么名字",
+      "pos": "短语",
+      "audio": "word-me1-meng2"
+    },
+    {
+      "surface": "呀",
+      "id": "w:呀",
+      "jyutping": "aa3",
+      "gloss": "疑问语气词（呀）",
+      "pos": "语气词",
+      "audio": "word-aa3"
+    },
+    {
+      "surface": "係",
+      "id": "w:係",
+      "jyutping": "hai6",
+      "gloss": "是",
+      "pos": "动词",
+      "audio": "word-hai6"
+    },
+    {
+      "surface": "邊度",
+      "id": "w:邊度",
+      "jyutping": "bin1 dou6",
+      "gloss": "哪里",
+      "pos": "疑问词",
+      "audio": "word-bin1-dou6"
+    },
+    {
+      "surface": "邊度人",
+      "id": "w:邊度人",
+      "jyutping": "bin1 dou6 jan4",
+      "gloss": "哪里人",
+      "pos": "短语",
+      "audio": "word-bin1-dou6-jan4"
+    },
+    {
+      "surface": "人",
+      "id": "w:人",
+      "jyutping": "jan4",
+      "gloss": "人",
+      "pos": "名词",
+      "audio": "word-jan4"
+    },
+    {
+      "surface": "香港",
+      "id": "w:香港",
+      "jyutping": "hoeng1 gong2",
+      "gloss": "香港",
+      "pos": "专有名词",
+      "audio": "word-hoeng1-gong2"
+    },
+    {
+      "surface": "香港人",
+      "id": "w:香港人",
+      "jyutping": "hoeng1 gong2 jan4",
+      "gloss": "香港人",
+      "pos": "名词",
+      "audio": "word-hoeng1-gong2-jan4"
+    },
+    {
+      "surface": "廣東話",
+      "id": "w:廣東話",
+      "jyutping": "gwong2 dung1 waa2",
+      "gloss": "广东话；粤语",
+      "pos": "名词",
+      "audio": "word-gwong2-dung1-waa2"
+    },
+    {
+      "surface": "識",
+      "id": "w:識",
+      "jyutping": "sik1",
+      "gloss": "会；懂",
+      "pos": "动词",
+      "audio": "word-sik1"
+    },
+    {
+      "surface": "識講",
+      "id": "w:識講",
+      "jyutping": "sik1 gong2",
+      "gloss": "会说",
+      "pos": "动词短语",
+      "audio": "word-sik1-gong2"
+    },
+    {
+      "surface": "識唔識",
+      "id": "w:識唔識",
+      "jyutping": "sik1 m4 sik1",
+      "gloss": "会不会",
+      "pos": "疑问短语",
+      "audio": "word-sik1-m4-sik1"
+    },
+    {
+      "surface": "講",
+      "id": "w:講",
+      "jyutping": "gong2",
+      "gloss": "说；讲",
+      "pos": "动词",
+      "audio": "word-gong2"
+    },
+    {
+      "surface": "少少",
+      "id": "w:cm-93",
+      "jyutping": "siu2 siu2",
+      "gloss": "一点点",
+      "pos": "短语",
+      "audio": "word-cm-93"
+    },
+    {
+      "surface": "聽",
+      "id": "w:聽",
+      "jyutping": "teng1",
+      "gloss": "听",
+      "pos": "动词",
+      "audio": "word-teng1"
+    },
+    {
+      "surface": "聽唔明",
+      "id": "w:聽唔明",
+      "jyutping": "teng1 m4 ming4",
+      "gloss": "听不懂",
+      "pos": "动词短语",
+      "audio": "word-teng1-m4-ming4"
+    },
+    {
+      "surface": "唔",
+      "id": "w:唔",
+      "jyutping": "m4",
+      "gloss": "不（粤语否定词）",
+      "pos": "副词",
+      "audio": "word-m4"
+    },
+    {
+      "surface": "明",
+      "id": "w:明",
+      "jyutping": "ming4",
+      "gloss": "明白；懂",
+      "pos": "动词",
+      "audio": "word-ming4"
+    },
+    {
+      "surface": "小明",
+      "id": "w:小明",
+      "jyutping": "siu2 ming4",
+      "gloss": "小明（示例名字）",
+      "pos": "专有名词",
+      "audio": "word-siu2-ming4"
+    },
+    {
+      "surface": "紐西蘭",
+      "id": "w:紐西蘭",
+      "jyutping": "nau2 sai1 laan4",
+      "gloss": "新西兰",
+      "pos": "专有名词",
+      "audio": "word-nau2-sai1-laan4"
+    },
+    {
+      "surface": "紐西蘭人",
+      "id": "w:紐西蘭人",
+      "jyutping": "nau2 sai1 laan4 jan4",
+      "gloss": "新西兰人",
+      "pos": "名词",
+      "audio": "word-nau2-sai1-laan4-jan4"
+    },
+    {
+      "surface": "你叫咩名呀？",
+      "id": "w:你叫咩名呀？",
+      "jyutping": "nei5 giu3 me1 meng2 aa3",
+      "gloss": "你叫什么名字？",
+      "pos": "句子",
+      "audio": "fsi-02-02-p1"
+    },
+    {
+      "surface": "我叫小明。",
+      "id": "w:我叫小明。",
+      "jyutping": "ngo5 giu3 siu2 ming4",
+      "gloss": "我叫小明。",
+      "pos": "句子",
+      "audio": "fsi-02-02-p2"
+    },
+    {
+      "surface": "佢叫小明。",
+      "id": "w:佢叫小明。",
+      "jyutping": "keoi5 giu3 siu2 ming4",
+      "gloss": "他/她叫小明。",
+      "pos": "句子",
+      "audio": "fsi-02-03-p2"
+    },
+    {
+      "surface": "你係邊度人呀？",
+      "id": "w:你係邊度人呀？",
+      "jyutping": "nei5 hai6 bin1 dou6 jan4 aa3",
+      "gloss": "你是哪里人？",
+      "pos": "句子",
+      "audio": "fsi-02-04-p1"
+    },
+    {
+      "surface": "我係香港人。",
+      "id": "w:我係香港人。",
+      "jyutping": "ngo5 hai6 hoeng1 gong2 jan4",
+      "gloss": "我是香港人。",
+      "pos": "句子",
+      "audio": "fsi-02-04-p3"
+    },
+    {
+      "surface": "我係紐西蘭人。",
+      "id": "w:我係紐西蘭人。",
+      "jyutping": "ngo5 hai6 nau2 sai1 laan4 jan4",
+      "gloss": "我是新西兰人。",
+      "pos": "句子",
+      "audio": "fsi-02-04-p2"
+    },
+    {
+      "surface": "你識唔識講廣東話呀？",
+      "id": "w:你識唔識講廣東話呀？",
+      "jyutping": "nei5 sik1 m4 sik1 gong2 gwong2 dung1 waa2 aa3",
+      "gloss": "你会不会说广东话？",
+      "pos": "句子",
+      "audio": "你識唔識講廣東話呀？"
+    },
+    {
+      "surface": "我識講少少廣東話。",
+      "id": "w:我識講少少廣東話。",
+      "jyutping": "ngo5 sik1 gong2 siu2 siu2 gwong2 dung1 waa2",
+      "gloss": "我会说一点广东话。",
+      "pos": "句子",
+      "audio": "我識講少少廣東話。"
+    },
+    {
+      "surface": "佢識講少少廣東話。",
+      "id": "w:佢識講少少廣東話。",
+      "jyutping": "keoi5 sik1 gong2 siu2 siu2 gwong2 dung1 waa2",
+      "gloss": "他/她会说一点广东话。",
+      "pos": "句子",
+      "audio": "佢識講少少廣東話。"
+    },
+    {
+      "surface": "我聽唔明。",
+      "id": "w:我聽唔明。",
+      "jyutping": "ngo5 teng1 m4 ming4",
+      "gloss": "我听不懂。",
+      "pos": "句子",
+      "audio": "我聽唔明。"
+    }
+  ],
+  "alignments": {
+    "你好": ["你好"],
+    "早晨": ["早晨"],
+    "唔該": ["唔該"],
+    "多謝": ["多謝"],
+    "再見": ["再見"],
+    "你叫咩名呀？": ["你", "叫", "咩名", "呀", "？"],
+    "我叫小明。": ["我", "叫", "小明", "。"],
+    "佢叫小明。": ["佢", "叫", "小明", "。"],
+    "你係邊度人呀？": ["你", "係", "邊度人", "呀", "？"],
+    "我係香港人。": ["我", "係", "香港人", "。"],
+    "我係紐西蘭人。": ["我", "係", "紐西蘭人", "。"],
+    "你識唔識講廣東話呀？": ["你", "識唔識", "講", "廣東話", "呀", "？"],
+    "我識講少少廣東話。": ["我", "識講", "少少", "廣東話", "。"],
+    "佢識講少少廣東話。": ["佢", "識講", "少少", "廣東話", "。"],
+    "我聽唔明。": ["我", "聽唔明", "。"]
+  },
+  "charGlosses": {
+    "你": "你",
+    "好": "好",
+    "早": "早",
+    "晨": "早晨",
+    "唔": "不（粤语否定词）",
+    "該": "应该（简体“该”）",
+    "多": "多",
+    "謝": "谢谢（简体“谢”）",
+    "再": "再",
+    "見": "见",
+    "叫": "叫；名叫",
+    "咩": "什么（粤语）",
+    "名": "名字",
+    "呀": "疑问语气词",
+    "我": "我",
+    "小": "小",
+    "明": "明白；明亮",
+    "佢": "他/她/它（粤语）",
+    "係": "是（粤语）",
+    "邊": "边（哪里）",
+    "度": "度；地方",
+    "人": "人",
+    "香": "香",
+    "港": "港",
+    "廣": "广",
+    "東": "东",
+    "話": "话",
+    "識": "会；懂",
+    "講": "说；讲",
+    "少": "少",
+    "紐": "纽",
+    "西": "西",
+    "蘭": "兰",
+    "聽": "听"
+  }
+}

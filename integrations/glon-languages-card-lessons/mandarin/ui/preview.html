@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>普通话使用者学粤语 — 课程</title>
+<link rel="stylesheet" href="style.css?v=__BUILD__">
+</head>
+<body class="lesson-page">
+<header class="topbar lesson-topbar">
+  <button id="exit-btn" class="icon-btn" aria-label="退出课程">✕</button>
+  <div class="lesson-center"><div class="lesson-id" id="lesson-id">课程</div><div class="lesson-sub" id="lesson-sub">正在加载…</div></div>
+  <div class="top-actions">
+    <button id="navigator-btn" class="icon-btn" aria-label="幻灯片列表" hidden>▦</button>
+    <button id="settings-btn" class="icon-btn" aria-label="设置" aria-expanded="false">⚙</button>
+  </div>
+  <div class="settings-popover" id="settings" hidden>
+    <h3>设置</h3>
+    <label>显示
+      <select id="mode">
+        <option value="jyutping">中文 + 粤拼</option>
+        <option value="ordinary">仅中文</option>
+        <option value="annotated">汉字字体（标音）</option>
+        <option value="natural">汉字字体（下划线）</option>
+      </select>
+    </label>
+    <label><span>粤拼</span><input type="checkbox" id="toggle-jyutping" checked></label>
+    <label><span>释义与讲解</span><input type="checkbox" id="toggle-english" checked></label>
+    <div class="settings-row">
+      <span>字号</span>
+      <button class="btn small" id="size-dec">A-</button><button class="btn small" id="size-inc">A+</button>
+    </div>
+    <label>速度
+      <select id="speed">
+        <option value="1" selected>1×</option>
+        <option value="0.75">0.75×</option>
+        <option value="0.5">0.5×</option>
+      </select>
+    </label>
+    <label>字形
+      <select id="script">
+        <option value="traditional">繁体（粤语）</option>
+      </select>
+    </label>
+    <label><span>说明旁白</span><input type="checkbox" id="narrate-instruction-toggle" checked></label>
+    <label><span>粤语旁白</span><input type="checkbox" id="narrate-target-toggle" checked></label>
+    <label><span>自动播放粤语答案</span><input type="checkbox" id="answer-autoplay-toggle" checked></label>
+    <p class="fine">音频设置不会隐藏文字。</p>
+    <label><span>无旁白时自动播放音频</span><input type="checkbox" id="autoplay-toggle"></label>
+    <label><span>静音</span><input type="checkbox" id="mute-toggle"></label>
+    <label><span>深色模式</span><input type="checkbox" id="theme-toggle"></label>
+    <button id="settings-done" class="btn primary settings-done">完成</button>
+  </div>
+</header>
+<div class="thin-progress"><div id="thin-progress-fill"></div></div>
+<div id="goals-screen" class="goals-screen hidden"></div>
+<main id="glon-root" class="stage lesson-root" data-glon-id="1" aria-live="polite"></main>
+<aside id="slide-drawer" class="slide-drawer hidden" aria-label="幻灯片">
+  <div class="drawer-head"><span>幻灯片</span><button id="drawer-close" class="icon-btn" aria-label="关闭幻灯片">✕</button></div>
+  <div id="slide-list"></div>
+</aside>
+<div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+<footer class="bottom-bar"><div class="status" id="status">正在加载课程…</div></footer>
+<script src="version.js?v=__BUILD__"></script>
+<script src="host.js?v=__BUILD__"></script>
+<script src="register-sw.js?v=__BUILD__"></script>
+</body>
+</html>

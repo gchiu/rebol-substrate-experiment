@@ -1,0 +1,48 @@
+# Isolated loopback backend and local path fixture for GL-LANGUAGES-MANDARIN-01.
+# Browser-facing development/evaluation uses trusted HTTPS on the root edge at
+# https://preview.canto.tungjung.nz/experimental/mandarin-01/ ; ports 9483/9484
+# are internal loopback-only test/serving backends, never user-facing URLs.
+{
+    admin off
+    auto_https off
+    servers {
+        protocols h1 h2
+    }
+}
+
+https://127.0.0.1:9483 {
+    bind 127.0.0.1
+    tls /var/tmp/glon-fsi-intermediate-preview/cert.pem /var/tmp/glon-fsi-intermediate-preview/key.pem
+    basic_auth {
+        canto $2a$14$tvkB1ryN9vmLgFeBAP/V0.0OLrSGOHzSBhQDQS/t6HoGndGremLf6
+        teacher $2a$14$uJtHoX4qcj1z45fBvYdFR.hF9L7XtqqSnzT6WQV6pO7/zpCYULaCq
+    }
+    root * __PREVIEW_ROOT__
+    file_server
+    encode gzip
+}
+
+# Local path fixture mirroring the additive operator route snippet.
+https://127.0.0.1:9484 {
+    bind 127.0.0.1
+    tls /var/tmp/glon-fsi-intermediate-preview/cert.pem /var/tmp/glon-fsi-intermediate-preview/key.pem
+
+    redir /experimental/mandarin-01 /experimental/mandarin-01/student/ permanent
+    redir /experimental/mandarin-01/ /experimental/mandarin-01/student/ permanent
+
+    handle /experimental/mandarin-01/* {
+        uri strip_prefix /experimental/mandarin-01
+        basic_auth {
+            canto $2a$14$tvkB1ryN9vmLgFeBAP/V0.0OLrSGOHzSBhQDQS/t6HoGndGremLf6
+            teacher $2a$14$uJtHoX4qcj1z45fBvYdFR.hF9L7XtqqSnzT6WQV6pO7/zpCYULaCq
+        }
+        reverse_proxy https://127.0.0.1:9483 {
+            transport http {
+                tls_insecure_skip_verify
+            }
+        }
+    }
+    handle {
+        respond "Not Found" 404
+    }
+}

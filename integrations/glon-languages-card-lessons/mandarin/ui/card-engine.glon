@@ -1,0 +1,269 @@
+;; Minimal ordered-card interpreter for the Simplified-Chinese Mandarin edition.
+;; UI labels are Simplified Chinese; lesson data keeps Traditional Chinese for
+;; Cantonese targets, Jyutping and Mandarin explanations. Behaviour is the same
+;; as the shared English card engine.
+card: func [spec] [ reduce spec ]
+
+introduce: func [target english lex audio] [
+  reduce ["kind" "introduce" "target" target "english" english "lex" lex "audio" audio]
+]
+listen: func [target english audio] [
+  reduce ["kind" "listen" "target" target "english" english "audio" audio]
+]
+recall: func [prompt target english audio] [
+  reduce ["kind" "recall" "prompt" prompt "target" target "english" english "audio" audio]
+]
+explain: func [text] [
+  reduce ["kind" "explain" "text" text]
+]
+build: func [tokens target english audio] [
+  reduce ["kind" "build" "tokens" reduce tokens "target" target "english" english "audio" audio]
+]
+character: func [target lex] [
+  reduce ["kind" "character" "target" target "lex" lex]
+]
+review: func [] [ reduce ["kind" "review"] ]
+
+card-field-loop: func [card key i n] [
+  either < i n [
+    either str-eq block-at card i key [
+      block-at card + i 1
+    ] [
+      card-field-loop card key + i 2 n
+    ]
+  ] [ "" ]
+]
+
+card-field: func [card key] [
+  card-field-loop card key 0 block-len card
+]
+
+card-token: func [surface lex] [
+  reduce ['surface surface 'lexId lex 'segment 1
+          'reading "" 'gloss "" 'pos "" 'audio "" 'recall ""]
+]
+
+card-target: func [card] [
+  t: card-field card "target"
+  l: card-field card "lex"
+  emit-text "<div class='target'>"
+  either s/length l [ e-token card-token t l ] [ e-token card-token t t ]
+  emit-text "</div>"
+]
+
+card-english: func [card] [
+  e: card-field card "english"
+  either s/length e [
+    emit-text "<div class='english'>" emit-text e emit-text "</div>"
+  ] [ none ]
+]
+
+card-audio: func [card] [
+  a: card-field card "audio"
+  either s/length a [ e-audio-value a ] [ e-audio-value card-field card "target" ]
+]
+
+card-tokens-loop: func [ts i n] [
+  either < i n [
+    emit-text "<span class='chip'>"
+    e-token card-token block-at ts i block-at ts i
+    emit-text "</span>"
+    card-tokens-loop ts + i 1 n
+  ] [ none ]
+]
+
+card-tokens: func [card] [
+  ts: card-field card "tokens"
+  card-tokens-loop ts 0 block-len ts
+]
+
+card-introduce: func [card] [
+  emit-text "<div class='card progressive'>"
+  emit-text "<div class='teacher'>新表达</div>"
+  card-target card
+  card-english card
+  card-audio card
+  e-continue
+  emit-text "</div>"
+]
+
+card-listen-buttons: func [] [
+  either revealed [
+    emit-text "<div class='quiz-outcome'>✓ 你听到了。现在请跟读。</div>"
+    e-continue
+  ] [
+    emit-text "<div class='nav'>"
+    e-prev
+    emit-text "<button class='btn' data-glon-event='remembered'>我听到了</button>"
+    emit-text "<button class='btn reveal' data-glon-event='reveal'>显示文字</button>"
+    emit-text "</div>"
+  ]
+]
+
+card-listen: func [card] [
+  emit-text "<div class='card progressive listen-card'>"
+  emit-text "<div class='teacher'>先听录音，再显示文字。</div>"
+  card-audio card
+  either revealed [
+    emit-text "<div class='answer'>"
+    card-target card
+    card-english card
+    emit-text "</div>"
+  ] [ none ]
+  card-listen-buttons
+  emit-text "</div>"
+]
+
+card-recall: func [card] [
+  emit-text "<div class='card progressive recall-card'>"
+  emit-text "<div class='teacher'>根据提示回忆粤语表达。</div>"
+  emit-text "<div class='prompt-en'>"
+  emit-text card-field card "prompt"
+  emit-text "</div>"
+  either revealed [
+    emit-text "<div class='answer'>"
+    card-target card
+    card-english card
+    card-audio card
+    emit-text "</div>"
+  ] [ none ]
+  e-quiz-buttons "我记住了" "显示答案"
+  emit-text "</div>"
+]
+
+card-explain: func [card] [
+  emit-text "<div class='card progressive'>"
+  emit-text "<div class='teacher'>讲解</div>"
+  emit-text "<div class='grammar-note'>"
+  emit-text card-field card "text"
+  emit-text "</div>"
+  e-continue
+  emit-text "</div>"
+]
+
+card-build: func [card] [
+  emit-text "<div class='card progressive build-card'>"
+  emit-text "<div class='teacher'>组装句子。</div>"
+  either revealed [ none ] [
+    emit-text "<div class='prompt-en build-prompt'>"
+    emit-text card-field card "english"
+    emit-text "</div>"
+  ]
+  emit-text "<div class='prompt-en'>使用这些词块：</div>"
+  emit-text "<div class='chips'>"
+  card-tokens card
+  emit-text "</div>"
+  either revealed [
+    emit-text "<div class='answer'>"
+    card-target card
+    card-english card
+    card-audio card
+    emit-text "</div>"
+  ] [ none ]
+  e-quiz-buttons "我说出来了" "显示句子"
+  emit-text "</div>"
+]
+
+card-character: func [card] [
+  emit-text "<div class='card progressive character-card'>"
+  emit-text "<div class='teacher'>汉字探索</div>"
+  emit-text "<div class='target'>"
+  e-token card-token card-field card "target" card-field card "lex"
+  emit-text "</div>"
+  emit-text "<div class='teacher-note'>点击词语，再点击汉字查看笔顺。</div>"
+  e-continue
+  emit-text "</div>"
+]
+
+card-review: func [] [
+  emit-text "<div class='card progressive'>"
+  emit-text "<div class='teacher'>复习</div>"
+  emit-text "<div class='teacher-note'>完成前复习本课要点；需要时点击播放或慢速重听。</div>"
+  e-continue
+  emit-text "</div>"
+]
+
+card-unknown: func [card] [
+  emit-text "<div class='card progressive'>"
+  emit-text "<div class='teacher'>未知卡片："
+  emit-text card-field card "kind"
+  emit-text "</div>"
+  e-continue
+  emit-text "</div>"
+]
+
+card-render: func [card] [
+  k: card-field card "kind"
+  either str-eq k "introduce" [ card-introduce card ] [
+    either str-eq k "listen" [ card-listen card ] [
+      either str-eq k "recall" [ card-recall card ] [
+        either str-eq k "explain" [ card-explain card ] [
+          either str-eq k "build" [ card-build card ] [
+            either str-eq k "character" [ card-character card ] [
+              either str-eq k "review" [ card-review ] [ card-unknown card ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+]
+
+card-progress: func [] [
+  emit-text "<div class='progress' data-label='卡片'>卡片 "
+  emit-int + step 1
+  emit-text " / "
+  emit-int block-len cards
+  emit-text "</div>"
+]
+
+card-complete: func [] [
+  emit-text "<div class='card complete progressive-complete'>"
+  emit-text "<h2>完成本课</h2><p>你完成了 "
+  emit-int block-len cards
+  emit-text " 张卡片。</p>"
+  emit-text "<button class='btn' data-glon-event='restart'>↺ 重新开始</button>"
+  emit-text "</div>"
+]
+
+route: [
+  emit-clear
+  either completed [
+    card-complete
+  ] [
+    card-progress
+    card-render block-at cards step
+  ]
+  emit-finish
+]
+
+do-event: [
+  emit-clear
+  either = current-event 'next [
+    either < + step 1 block-len cards [
+      step: + step 1
+      revealed: 0
+      outcome: 0
+    ] [
+      completed: 1
+    ]
+  ] [ none ]
+  either = current-event 'prev [
+    either > step 0 [
+      step: - step 1
+      revealed: 0
+      outcome: 0
+      completed: 0
+    ] [ none ]
+  ] [ none ]
+  either = current-event 'reveal [ revealed: 1 outcome: 2 ] [ none ]
+  either = current-event 'remembered [ revealed: 1 outcome: 1 ] [ none ]
+  either = current-event 'restart [
+    step: 0
+    revealed: 0
+    outcome: 0
+    completed: 0
+  ] [ none ]
+  emit-text "ok"
+  emit-finish
+]

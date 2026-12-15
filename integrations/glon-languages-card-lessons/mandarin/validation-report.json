@@ -1,0 +1,37 @@
+{
+  "schema": "glon-mandarin-validation",
+  "experiment": "GL-LANGUAGES-MANDARIN-01",
+  "build": "20261215-mandarin-01",
+  "lessonId": "mandarin-01-day-01",
+  "courseId": "yue-for-mandarin-01",
+  "cards": 40,
+  "cardKinds": {
+    "build": 3,
+    "explain": 4,
+    "introduce": 12,
+    "listen": 8,
+    "recall": 12,
+    "review": 1
+  },
+  "targetExpressions": 12,
+  "substitutionVariants": 3,
+  "lexiconEntries": 42,
+  "alignedSlides": 35,
+  "requiredAudioResources": 42,
+  "audioFilesLinked": 42,
+  "missingAudio": [],
+  "bundleHash": "992b4048",
+  "lessonSha256": "aaabeb0188e5727cca17d6f6b3e7bca54fbb910dfded53a70fbee577f987d8e9",
+  "baseline": "/var/tmp/glon-fsi-vocab-01-preview",
+  "checks": [
+    "card count in 25..40",
+    "target expressions in 8..12 and all introduced",
+    "all Han characters covered by lexicon tokens with Jyutping 1-6",
+    "syllable count equals Han character count for every entry/target",
+    "alignment tokens concatenate exactly to every card target",
+    "every target/lexicon audio resource exists in shared manifest with matching text",
+    "every audio file exists on disk",
+    "Simplified Chinese instruction fields present; no untranslated English prose",
+    "no new recordings generated; shared audio referenced read-only"
+  ]
+}

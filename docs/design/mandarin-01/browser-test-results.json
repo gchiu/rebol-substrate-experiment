@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "base": "https://127.0.0.1:9484/experimental/mandarin-01",
+  "fixture": true,
+  "startedAt": "2026-12-15T22:19:05.529Z",
+  "desktop": {
+    "base": "https://127.0.0.1:9484/experimental/mandarin-01",
+    "fixture": true,
+    "cards": 40,
+    "targetsVerified": 35,
+    "builds": 3,
+    "wordPopover": true,
+    "courseId": "yue-for-mandarin-01",
+    "lessonId": "mandarin-01-day-01",
+    "storagePrefix": "glon-scope:experimental_mandarin-01:",
+    "srsItems": 24,
+    "dueReview": 71,
+    "scopedKeys": 7,
+    "audioRequests": 32,
+    "consoleErrors": 0
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "noOverflowHome": true,
+    "noOverflowLesson": true,
+    "target": "你好",
+    "jyutping": "nei5 hou2",
+    "wordSheet": true,
+    "darkMode": true,
+    "consoleErrors": 0
+  },
+  "serviceWorker": {
+    "scope": "https://127.0.0.1:9484/experimental/mandarin-01/",
+    "logs": 0
+  },
+  "finishedAt": "2026-12-15T22:19:30.226Z"
+}

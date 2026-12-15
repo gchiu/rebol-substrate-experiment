@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glon Languages — 学习粤语</title>
+<link rel="stylesheet" href="style.css?v=__BUILD__">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">粤</span> 普通话使用者学粤语</div>
+  <div class="top-actions">
+    <div class="tabs">
+      <button id="tab-learn" class="tab active">学习</button>
+      <button id="tab-review" class="tab">复习</button>
+    </div>
+  </div>
+</header>
+
+<main id="learn-view" class="pathway">
+  <aside class="rail">
+    <h1>学习</h1>
+    <button id="continue-btn" class="resume"><span>▶</span> 继续学习</button>
+    <div class="review-box">
+      <div class="review-row"><div class="due" id="due-count">0</div><div class="fine">张卡片到期，需要复习。</div><button id="review-btn" class="btn small">开始</button></div>
+    </div>
+    <h2>课程单元</h2>
+    <ul id="unit-list" class="unit-list"></ul>
+    <div class="profile-box">
+      <h2>学习者</h2>
+      <select id="profile-select" aria-label="学习者档案"></select>
+      <div class="profile-actions">
+        <button id="new-profile" class="btn small">新建</button>
+        <button id="export-btn" class="btn small">导出</button>
+        <button id="import-btn" class="btn small">导入</button>
+        <input type="file" id="import-file" accept=".json" hidden>
+      </div>
+    </div>
+  </aside>
+  <section id="main-panel" class="path-main"></section>
+</main>
+
+<section id="review-view" class="review-page hidden">
+  <div class="fine">粤语 / 复习</div>
+  <div class="review-head">
+    <div><h1>每日复习</h1><p class="fine">复习来自你学过的课程，与课程进度分开记录。</p></div>
+    <button id="review-back" class="btn">← 返回学习路径</button>
+  </div>
+  <div class="review-box wide">
+    <div class="review-row"><div class="due" id="due-count-review">0</div><div class="fine">张卡片到期，需要复习。</div><button id="review-start" class="btn primary">开始复习</button></div>
+  </div>
+  <div id="review-area"></div>
+  <p class="note">本实验版本不包含录音对比功能，只显示已提供的播放控件。</p>
+</section>
+
+<footer class="statusbar"><span id="status">准备就绪</span></footer>
+
+<div id="lesson-stage" class="lesson-stage hidden">
+  <div id="lesson-loading" class="lesson-loading">
+    <div class="spinner"></div>
+    <div class="row-title" id="lesson-loading-title">正在加载课程…</div>
+    <p class="fine">首次打开可能需要几秒钟加载课程播放器。</p>
+    <button id="lesson-cancel" class="btn">取消</button>
+  </div>
+  <iframe id="lesson-frame" class="lesson-frame" title="课程播放器"></iframe>
+</div>
+
+<div id="unit-goals" class="modal-backdrop hidden">
+  <div class="modal card">
+    <div class="modal-head"><h3 id="unit-goals-title">单元目标</h3><button id="unit-goals-close" class="icon-btn">✕</button></div>
+    <div id="unit-goals-body"></div>
+  </div>
+</div>
+
+<script src="../version.js?v=__BUILD__"></script>
+<script src="../register-sw.js?v=__BUILD__"></script>
+<script src="learner.js"></script>
+<script src="scheduler.js"></script>
+<script src="app.js?v=__BUILD__"></script>
+</body>
+</html>

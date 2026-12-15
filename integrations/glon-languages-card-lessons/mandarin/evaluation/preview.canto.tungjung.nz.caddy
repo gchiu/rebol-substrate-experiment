@@ -1,0 +1,29 @@
+# GL-LANGUAGES-MANDARIN-01 experimental preview path.
+# Additive routes to insert INSIDE the existing operator-owned
+# preview.canto.tungjung.nz site block in /etc/caddy/Caddyfile.  The trusted
+# certificate on 443 and the shared preview setup remain owned by the
+# operator's root Caddy.  Do not expose raw IP addresses or non-standard ports.
+#
+# The isolated loopback backend listens only on https://127.0.0.1:9483 and
+# serves /var/tmp/glon-fsi-mandarin-01-preview.  It does not touch the shared
+# preview (9466) or the vocabulary experimental preview (9481/9482).
+#
+# Preview-only credentials: canto = existing preview student credential;
+# teacher = existing preview teacher credential.  Replace hashes from the
+# operator's mode-0600 credential store if rotated.
+
+    redir /experimental/mandarin-01 /experimental/mandarin-01/student/ permanent
+    redir /experimental/mandarin-01/ /experimental/mandarin-01/student/ permanent
+
+    handle /experimental/mandarin-01/* {
+        uri strip_prefix /experimental/mandarin-01
+        basic_auth {
+            canto $2a$14$tvkB1ryN9vmLgFeBAP/V0.0OLrSGOHzSBhQDQS/t6HoGndGremLf6
+            teacher $2a$14$uJtHoX4qcj1z45fBvYdFR.hF9L7XtqqSnzT6WQV6pO7/zpCYULaCq
+        }
+        reverse_proxy https://127.0.0.1:9483 {
+            transport http {
+                tls_insecure_skip_verify
+            }
+        }
+    }
