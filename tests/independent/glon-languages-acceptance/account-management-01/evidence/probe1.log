@@ -1,0 +1,68 @@
+== 1. concurrent student change and teacher reset
+  trial 0: student 200, teacher 200; student pw works=False, temp works=True, must_change=1, events=[('student_change', 'self_service'), ('teacher_reset', 'temporary_password')]
+  trial 1: student 200, teacher 200; student pw works=False, temp works=True, must_change=1, events=[('student_change', 'self_service'), ('teacher_reset', 'temporary_password')]
+  trial 2: student 200, teacher 200; student pw works=False, temp works=True, must_change=1, events=[('student_change', 'self_service'), ('teacher_reset', 'temporary_password')]
+  trial 3: student 200, teacher 200; student pw works=False, temp works=True, must_change=1, events=[('student_change', 'self_service'), ('teacher_reset', 'temporary_password')]
+  trial 4: student 200, teacher 200; student pw works=False, temp works=True, must_change=1, events=[('student_change', 'self_service'), ('teacher_reset', 'temporary_password')]
+  trial 5: student 200, teacher 200; student pw works=False, temp works=True, must_change=1, events=[('student_change', 'self_service'), ('teacher_reset', 'temporary_password')]
+PASS: no teacher reset was overridden by an overlapping student change (6 trials)
+== 2. two devices change the password at the same time
+  trial 0: A 200 B 401; A pw works=True B pw works=False; A session 200, B session 200
+  trial 1: A 200 B 401; A pw works=True B pw works=False; A session 200, B session 200
+  trial 2: A 401 B 200; A pw works=False B pw works=True; A session 200, B session 200
+  trial 3: A 401 B 200; A pw works=False B pw works=True; A session 200, B session 200
+PASS: concurrent device changes: at most one succeeded
+== 3. atomicity: a step fails part-way
+  self change with the audit insert failing: HTTP 500 b'{"error":"password event record failed"}'; new works=True old works=False; B session 200; events []
+FINDING: D2: the self-service change is not atomic: when the audit-event insert fails the client gets 500, but the password HAS changed (new works, old does not) and other sessions were revoked, with no audit event
+  teacher reset with session revocation failing: HTTP 500 {'error': 'session revoke failed'}; old session 200; temp works=True; must=1; events []
+FINDING: D2: the teacher reset is not atomic and fails unsafe: when session revocation fails the teacher gets 500, but the password is already replaced and the student's existing session stays valid (the case a reset after a compromised password must close)
+== 4. password policy, long and Unicode passwords
+PASS: policy: 7 bytes -> 400
+PASS: policy: 8 bytes -> 200
+PASS: policy: 129-byte Unicode password refused (400)
+PASS: policy: 128-byte Unicode password accepted
+PASS: policy: login with the 128-byte Unicode password works
+PASS: policy: 128 bytes of form metacharacters accepted and round-trip
+PASS: policy: login with metacharacter password works
+FINDING: L: passwords are compared as bytes without Unicode normalisation: 'Café' typed as NFC works, the same text in NFD does not (devices that send NFD would fail)
+PASS: policy: invalid UTF-8 new password refused (400)
+  NUL-containing password: HTTP 200 b'{"ok":1,"must_change_password":0}'
+FINDING: L: a password containing NUL is accepted (8..128 bytes, valid UTF-8); harmless but unusual
+PASS: policy: 3,000-byte body refused (413)
+PASS: policy: malformed percent-encoding refused (400)
+PASS: teacher: 128-byte Unicode temporary password accepted
+PASS: teacher: login with that temporary password works
+  teacher reset with a 5-byte temporary password: HTTP 400 b'{"error":"password must be 8..128 bytes"}'
+== 5. authentication, CSRF, origin and rate limit
+PASS: change without a session -> 401
+PASS: change without CSRF token -> 403
+PASS: change with a wrong CSRF token -> 403
+PASS: change with a foreign Origin -> 403
+  foreign Origin with a matching client-sent X-Forwarded-Host (direct to backend): HTTP 400
+FINDING: L: origin-ok? trusts X-Forwarded-Host. Through Caddy the header is overwritten, and the backend is loopback-only, so this is safe only while that deployment assumption holds; CSRF still applies
+PASS: teacher reset without the teacher header -> refused
+PASS: five wrong current passwords then 429
+PASS: correct current password is also refused while locked (429)
+PASS: the password lock does not block ordinary login
+== 6. stale sessions, forced change and progress
+PASS: progress saved before reset
+PASS: reset ok
+PASS: stale device's save after reset -> 401 (not silently accepted)
+PASS: forced-change session cannot save (403)
+PASS: forced change succeeds
+FAIL: progress written before the reset is intact after the forced change (200, [{'lesson': 'am01-lesson-1', 'started': 1, 'completed': 0, 'last_slide': 3, 'version': 1, 'state': {'prefs': {'dailyNew': 10}, 'items': {'am01-lesson-1:vocab:v1:0': {'reading': {'interval': 1, 'ease100': 250, 'reps': 3, 'due': 1790000000, 'lapses': 0, 'history': [{'ts': 1790000000, 'rating': 0}, {'ts': 1790086400, 'rating': 1}, {'ts': 1790172800, 'rating': 2}]}}, 'am01-lesson-1:vocab:v1:1': {'reading': {'interval': 1, 'ease100': 250, 'reps': 3, 'due': 1790000000, 'lapses': 0, 'history': [{'ts': 1790000000, 'rating': 1}, {'ts': 1790086400, 'rating': 2}, {'ts': 1790172800, 'rating': 3}]}}, 'am01-lesson-1:vocab:v1:2': {'reading': {'interval': 1, 'ease100': 250, 'reps': 3, 'due': 1790000000, 'lapses': 0, 'history': [{'ts': 1790000000, 'rating': 2}, {'ts': 1790086400, 'rating': 3}, {'ts': 1790172800, 'rating': 0}]}}}, 'history': [{'ts': 1790000000, 'itemKey': 'am01-lesson-1:vocab:v1', 'modality': 'reading', 'rating': 3, 'interval': 1, 'due': 1790000000}], 'lesson': {'best': 'A', 'reviewEnrolled': True}}, 'updated_at': 1797333799}])
+PASS: after the forced change the queued save can be uploaded
+== 7. plaintext passwords
+PASS: no probe password appears in the database, WAL or server log
+PASS: password_events has no secret-bearing column
+== 8. scrypt cost and memory
+MEASURE one self-service change (two scrypt N=16384 r=8): 0.19 s, HTTP 200
+MEASURE 4 concurrent logins: 0.51 s, all ok=True, server VmHWM 36.6 MiB (before 36.6)
+MEASURE 8 concurrent logins: 1.00 s, all ok=True, server VmHWM 36.6 MiB (before 36.6)
+== 9. rollback to pilot-10
+PASS: candidate: reset before rollback
+  pilot-10 after rollback: temp login True, sync 200
+PASS: pilot-10 starts on the migrated database and keeps progress
+FINDING: L: after rollback to pilot-10 an account awaiting a forced change signs in with the temporary password and is not asked to change it; the operator must notify affected students or reset again
+RESULT pass=32 fail=1 finding=6

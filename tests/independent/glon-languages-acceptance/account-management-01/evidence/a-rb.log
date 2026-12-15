@@ -1,0 +1,36 @@
+PASS: pilot-11 preflight dry run succeeds
+PASS: pilot-11 deploy rehearsal applies
+PASS: rehearsal installed candidate app
+PASS: rehearsal installed candidate web files and build string
+PASS: rehearsal db backup created
+PASS: rehearsal baseline app backup kept
+PASS: pilot-11 creates normal account
+PASS: pilot-11 creates flagged account
+PASS: normal login
+PASS: normal progress saved
+PASS: flagged login before reset
+PASS: flagged progress saved
+PASS: pilot-11 admin temporary reset succeeds
+PASS: pilot-11 temporary login works with must_change=1
+PASS: pilot-11 progress still present before rollback
+PASS: pilot-11 rollback rehearsal applies
+PASS: rollback restored published pilot-10 app
+PASS: rollback restored pilot-10 web build
+PASS: rollback installed must-change guard trigger
+PASS: rollback preserved must-change state for redeploy
+PASS: rollback revoked flagged account sessions
+PASS: rollback preserved progress/SRS
+PASS: pilot-10 rollback blocks flagged account login
+PASS: pilot-10 rollback creates no session for flagged account
+PASS: pilot-10 rollback still admits unflagged normal account
+PASS: pilot-10 normal progress preserved after rollback
+PASS: pilot-11 re-deploy succeeds
+PASS: pilot-11 redeploy drops rollback guard
+PASS: pilot-11 redeploy preserves must-change state and progress
+PASS: redeployed pilot-11 temporary login works again
+PASS: redeployed pilot-11 still blocks sync before forced change
+PASS: redeployed pilot-11 forced change succeeds
+PASS: redeployed pilot-11 restores flagged progress after forced change
+PASS: live DB and files unchanged throughout rehearsal
+PASSED 34 checks
+PILOT11_ROLLBACK_REHEARSAL_OK

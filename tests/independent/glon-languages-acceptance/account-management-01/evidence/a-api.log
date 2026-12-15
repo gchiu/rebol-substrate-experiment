@@ -1,0 +1,74 @@
+PASS: isolated server started on loopback port 56361
+PASS: teacher list requires internal teacher header
+PASS: password change requires authentication
+PASS: new password-state and event tables created idempotently
+PASS: teacher creates acct1
+PASS: teacher creates acct2
+PASS: teacher creates acct3
+PASS: acct1 login returns must_change_password=0
+PASS: session reports must_change_password=0
+PASS: second acct1 device login
+PASS: acct2 login
+PASS: acct1 saves progress/SRS
+PASS: acct2 saves distinct progress/SRS
+PASS: baseline sync rows for both accounts
+PASS: missing current/confirm rejected clearly
+PASS: short new password rejected
+PASS: new password confirmation mismatch rejected
+PASS: same password rejected
+PASS: missing CSRF rejected
+PASS: wrong CSRF rejected
+PASS: foreign Origin rejected
+PASS: wrong current password rejected
+PASS: self password change succeeds
+PASS: current session remains valid after self change
+PASS: other self-change session revoked
+PASS: acct2 session unaffected by acct1 password change
+PASS: progress and SRS preserved for acct1 after self change
+PASS: progress and SRS preserved for acct2 after acct1 change
+PASS: old password fails login after self change
+PASS: new password works login after self change
+PASS: scrypt scheme preserved (16384/8/1, 32-byte salt/64-byte hash)
+PASS: no plaintext password stored in database file
+PASS: self password change event recorded without password
+PASS: acct3 login
+PASS: sixth password attempt rate-limited with 429
+PASS: teacher reset requires teacher header
+PASS: teacher reset requires same-origin
+PASS: teacher reset rejects invalid salt/hash
+PASS: teacher reset succeeds without returning password/hash/salt
+PASS: existing acct1 sessions revoked after reset
+PASS: old password rejected after admin reset
+PASS: temporary password login works and reports must_change_password=1
+PASS: temporary session active with must_change_password=1
+PASS: temporary session cannot sync progress
+PASS: temporary session cannot save lessons
+PASS: wrong current temp password rejected
+PASS: forced password change succeeds
+PASS: must_change_password cleared after forced change
+PASS: progress/SRS preserved after admin reset and forced change
+PASS: temporary password rejected after change
+PASS: new password works after forced change
+PASS: admin reset and temporary-password change events recorded
+PASS: database contains no plaintext newpass123
+PASS: database contains no plaintext temppass123
+PASS: database contains no plaintext finalpass123
+PASS: teacher progress remains readable and lists no password material
+PASS: acct3 session still isolated after acct1 reset/change
+PASS: account isolation: acct1's new row is not visible to acct2
+PASS: acct2 progress unchanged after acct1 reset/change
+PASS: teacher creates acct4
+PASS: existing login rate limiter still locks after five failures
+PASS: teacher reset works for a rate-locked student
+PASS: admin reset clears login/password rate lock
+PASS: logout client login
+PASS: existing logout revokes current session
+PASS: teacher backup still works
+PASS: server log contains no password values
+PASS: server starts against copied live accounts database
+PASS: migration preserves all existing student/auth rows and progress/SRS rows
+PASS: migration preserves active genuine student count
+PASS: migration creates password tables without dropping existing tables
+PASS: migration check used a read-only backup copy of the live DB; live DB was not modified
+MEASURE server process RSS/HWM: 36.8 MiB
+ACCOUNT_MANAGEMENT_API_OK

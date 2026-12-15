@@ -1,0 +1,91 @@
+PASS: create self-service student
+PASS: self login 1
+PASS: self login 2
+PASS: seed progress before self failures
+PASS: self-change students_update returns 500
+PASS: self-change students_update rolls back verifier/sessions/state/rates/events/progress
+PASS: self-change students_update: no transaction left open
+PASS: old password still works after rollback (resetself)
+PASS: self-change state_insert returns 500
+PASS: self-change state_insert rolls back verifier/sessions/state/rates/events/progress
+PASS: self-change state_insert: no transaction left open
+PASS: old password still works after rollback (resetself)
+PASS: self-change revoke_other returns 500
+PASS: self-change revoke_other rolls back verifier/sessions/state/rates/events/progress
+PASS: self-change revoke_other: no transaction left open
+PASS: old password still works after rollback (resetself)
+PASS: self-change rate_clear returns 500
+PASS: self-change rate_clear rolls back verifier/sessions/state/rates/events/progress
+PASS: self-change rate_clear: no transaction left open
+PASS: old password still works after rollback (resetself)
+PASS: self-change event_insert returns 500
+PASS: self-change event_insert rolls back verifier/sessions/state/rates/events/progress
+PASS: self-change event_insert: no transaction left open
+PASS: old password still works after rollback (resetself)
+PASS: self-change event_insert_rollback_trigger returns 500
+PASS: self-change event_insert_rollback_trigger rolls back verifier/sessions/state/rates/events/progress
+PASS: self-change event_insert_rollback_trigger: no transaction left open
+PASS: old password still works after rollback (resetself)
+PASS: create admin-reset student
+PASS: reset student login
+PASS: reset student second login
+PASS: seed progress before reset failures
+PASS: admin reset students_update returns 500
+PASS: admin reset students_update rolls back verifier/sessions/state/rates/events/progress
+PASS: server responsive after reset rollback students_update
+PASS: admin reset students_update: no transaction left open
+PASS: existing session still valid after reset failure students_update
+PASS: old password still valid after reset failure students_update
+PASS: admin reset state_insert returns 500
+PASS: admin reset state_insert rolls back verifier/sessions/state/rates/events/progress
+PASS: server responsive after reset rollback state_insert
+PASS: admin reset state_insert: no transaction left open
+PASS: existing session still valid after reset failure state_insert
+PASS: old password still valid after reset failure state_insert
+PASS: admin reset revoke_all returns 500
+PASS: admin reset revoke_all rolls back verifier/sessions/state/rates/events/progress
+PASS: server responsive after reset rollback revoke_all
+PASS: admin reset revoke_all: no transaction left open
+PASS: existing session still valid after reset failure revoke_all
+PASS: old password still valid after reset failure revoke_all
+PASS: admin reset rate_clear returns 500
+PASS: admin reset rate_clear rolls back verifier/sessions/state/rates/events/progress
+PASS: server responsive after reset rollback rate_clear
+PASS: admin reset rate_clear: no transaction left open
+PASS: existing session still valid after reset failure rate_clear
+PASS: old password still valid after reset failure rate_clear
+PASS: admin reset event_insert returns 500
+PASS: admin reset event_insert rolls back verifier/sessions/state/rates/events/progress
+PASS: server responsive after reset rollback event_insert
+PASS: admin reset event_insert: no transaction left open
+PASS: existing session still valid after reset failure event_insert
+PASS: old password still valid after reset failure event_insert
+PASS: admin reset event_insert_rollback_trigger returns 500
+PASS: admin reset event_insert_rollback_trigger rolls back verifier/sessions/state/rates/events/progress
+PASS: server responsive after reset rollback event_insert_rollback_trigger
+PASS: admin reset event_insert_rollback_trigger: no transaction left open
+PASS: existing session still valid after reset failure event_insert_rollback_trigger
+PASS: old password still valid after reset failure event_insert_rollback_trigger
+PASS: admin reset succeeds after failure injections
+PASS: temporary login after reset
+PASS: second temp login
+PASS: forced-change state update failure returns 500
+PASS: forced-change state failure rolls back complete transaction
+PASS: temp session remains active after forced-change failure
+PASS: temp password still works after forced-change failure
+PASS: forced-change state update: no transaction left open
+PASS: create CAS student
+PASS: CAS login
+PASS: seed CAS progress
+PASS: stale verified verifier update returns 409
+PASS: newer winner verifier was not overwritten by stale change
+PASS: old password rejected after CAS winner
+PASS: stale-change new password rejected after CAS
+PASS: winner password works after CAS
+PASS: CAS failure leaves session intact
+PASS: CAS failure leaves no password event
+PASS: CAS failure preserves progress/SRS
+PASS: CAS failure: no transaction left open
+PASS: server log contains no test passwords
+PASSED 89 checks
+ACCOUNT_MANAGEMENT_RESILIENCE_OK
