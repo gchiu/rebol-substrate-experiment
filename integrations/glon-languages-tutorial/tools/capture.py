@@ -242,6 +242,106 @@ def badge_shot(pg, name):
     shot(pg, name, clip={"x": x, "y": 0, "width": min(1280 - x, b["width"] + 32), "height": b["y"] + b["height"] + 12})
 
 
+def el_shot(pg, sel, name):
+    """Screenshot of one element (scrolled into view), e.g. the Cloud account panel."""
+    pg.wait_for_timeout(400)
+    loc = pg.locator(sel).first
+    loc.scroll_into_view_if_needed()
+    loc.screenshot(path=os.path.join(OUT, name + ".png"))
+    shots.append(name)
+    print("shot", name, flush=True)
+
+
+def teacher_reset(p, user, temp):
+    """The teacher's Reset password button on the dashboard (pilot-11), with a temporary password."""
+    extra = {}
+    if os.environ.get("TUT_TEACHER_HEADER") == "1":
+        extra["extra_http_headers"] = {"X-Glon-Teacher": "1"}
+    else:
+        extra["http_credentials"] = {"username": os.environ["TUT_TEACHER_USER"], "password": os.environ["TUT_TEACHER_PASS"]}
+    br = p.chromium.launch()
+    pg = br.new_context(**ctx_kw(**extra)).new_page()
+    pg.goto(BASE + "/classroom/progress.html", wait_until="networkidle")
+    pg.wait_for_selector("#manage-rows tr", timeout=20000)
+    # Rows show display names only (all demo accounts are "Demo Student"); the
+    # reset prompt names the username, so accept only the prompt for `user`.
+    hit = {"ok": False}
+
+    def on_dialog(d):
+        if (" " + user + " ") in d.message:
+            hit["ok"] = True
+            d.accept(temp)
+        else:
+            d.dismiss()
+    pg.on("dialog", on_dialog)
+    buttons = pg.locator("#manage-rows tr button", has_text="Reset password")
+    for i in range(buttons.count()):
+        buttons.nth(i).click()
+        pg.wait_for_timeout(300)
+        if hit["ok"]:
+            break
+    if not hit["ok"]:
+        sys.exit("no dashboard row for " + user)
+    pg.wait_for_function("(u) => (document.getElementById('manage-status').textContent || '').includes('Temporary password set for ' + u)", arg=user, timeout=20000)
+    br.close()
+
+
+def change_password(pg, current, new):
+    """Fill the Change password form in the Cloud account panel and wait for the result."""
+    if current is not None:
+        pg.fill("#cloud-current-password", current)
+    pg.fill("#cloud-new-password", new)
+    pg.fill("#cloud-confirm-password", new)
+    pg.click(".cloud-password-form button[type=submit]")
+    pg.wait_for_timeout(3000)
+
+
+def account(p, user, pw):
+    """Account settings, changing a password, and a teacher reset with the forced change (pilot-11)."""
+    br = p.chromium.launch()
+    pg = br.new_context(**ctx_kw()).new_page()
+    sign_in(pg, user, pw)
+    pg.click("#cloud-settings-btn")
+    pg.wait_for_selector("#cloud-current-password")
+    el_shot(pg, "#cloud-ui", "d34-account-settings")
+    new = secrets.token_urlsafe(14)
+    change_password(pg, pw, new)
+    if "Password changed" not in pg.locator("#cloud-ui").inner_text():
+        sys.exit("password change was not confirmed")
+    el_shot(pg, "#cloud-ui", "d35-password-changed")
+    br.close()
+    with open(os.path.join(WORK, "demo-account.json"), "w") as f:
+        json.dump({"username": user, "password": new, "site": BASE}, f)
+    temp = secrets.token_urlsafe(10)
+    teacher_reset(p, user, temp)
+    br = p.chromium.launch()
+    pg = br.new_context(**ctx_kw()).new_page()
+    sign_in(pg, user, temp)
+    pg.wait_for_selector("#cloud-current-password", timeout=20000)
+    shot(pg, "d36-forced-change")
+    el_shot(pg, "#cloud-ui", "d37-forced-change-panel")
+    final = secrets.token_urlsafe(14)
+    change_password(pg, temp, final)
+    pg.wait_for_selector("#account-badge.state-synced", timeout=30000)
+    pg.wait_for_timeout(1500)
+    shot(pg, "d38-after-forced-change")
+    br.close()
+    # The same screen on a phone, after a second reset.
+    temp2 = secrets.token_urlsafe(10)
+    teacher_reset(p, user, temp2)
+    br = p.chromium.launch()
+    pg = br.new_context(**ctx_kw(p.devices["iPhone 13"])).new_page()
+    sign_in(pg, user, temp2)
+    pg.wait_for_selector("#cloud-current-password", timeout=20000)
+    pg.locator("#cloud-current-password").scroll_into_view_if_needed()
+    shot(pg, "m06-forced-change")
+    change_password(pg, temp2, final + "x")
+    br.close()
+    with open(os.path.join(WORK, "demo-account.json"), "w") as f:
+        json.dump({"username": user, "password": final + "x", "site": BASE}, f)
+    os.chmod(os.path.join(WORK, "demo-account.json"), 0o600)
+
+
 def desktop(p, user, pw):
     br = p.chromium.launch()
     ctx = br.new_context(**ctx_kw())
@@ -491,17 +591,18 @@ def video(p, user, pw):
     ctx = br.new_context(**ctx_kw())
     pg = ctx.new_page()
     frames = []
+    frames_page = [pg]
 
     def say(text, hold=3.5, burst=0):
         """One caption: a screenshot held for `hold` seconds (or a short burst of frames)."""
-        pg.wait_for_timeout(500)
+        frames_page[0].wait_for_timeout(500)
         n = max(1, burst)
         for k in range(n):
             f = os.path.join(rec, f"{len(frames):03d}.png")
-            pg.screenshot(path=f)
+            frames_page[0].screenshot(path=f)
             frames.append({"file": f, "dur": hold / n, "text": text if k == 0 else None})
             if k < n - 1:
-                pg.wait_for_timeout(int(hold * 1000 / n))
+                frames_page[0].wait_for_timeout(int(hold * 1000 / n))
 
     pg.goto(BASE + "/student/", wait_until="networkidle")
     pg.wait_for_timeout(1500)
@@ -573,6 +674,32 @@ def video(p, user, pw):
     pg.click("#tab-learn")
     wait_cloud(pg, ("Synced.",))
     say("When the box at the top says ✓ Saved to your account, everything is on the class server.", 4)
+    pg.click("#cloud-settings-btn")
+    pg.wait_for_selector("#cloud-current-password")
+    pg.locator("#cloud-ui").scroll_into_view_if_needed()
+    say("Account settings: change your password at any time. You need your current password.", 4)
+    br.close()
+    temp = secrets.token_urlsafe(10)
+    teacher_reset(p, user, temp)
+    br = p.chromium.launch()
+    pg = br.new_context(**ctx_kw()).new_page()
+    frames_page[0] = pg
+    pg.goto(BASE + "/student/", wait_until="networkidle")
+    pg.wait_for_timeout(1500)
+    pg.fill("input[placeholder=Username]", user)
+    pg.fill("input[placeholder=Password]", temp)
+    pg.locator("button", has_text="Sign in").first.click()
+    pg.wait_for_selector("#cloud-current-password", timeout=20000)
+    pg.locator("#cloud-ui").scroll_into_view_if_needed()
+    say("If you forget it, your teacher gives you a temporary password. Sign in with it, then choose a new one.", 4.5)
+    pg.fill("#cloud-current-password", temp)
+    final = secrets.token_urlsafe(14)
+    pg.fill("#cloud-new-password", final)
+    pg.fill("#cloud-confirm-password", final)
+    pg.click(".cloud-password-form button[type=submit]")
+    pg.wait_for_selector("#account-badge.state-synced", timeout=30000)
+    pg.wait_for_timeout(1500)
+    say("Your lessons and progress come back as soon as the new password is set.", 3.5)
     br.close()
     with open(os.path.join(WORK, "frames.json"), "w") as f:
         json.dump(frames, f, ensure_ascii=False, indent=1)
@@ -593,6 +720,7 @@ def main():
             fresh_browser(p, user, pw)
             mobile(p, user, pw)
         prompts(p, user, pw)
+        account(p, user, pw)
         preview(p)
         if os.environ.get("TUT_SKIP_VIDEO") != "1":
             # A second, untouched account, so the video starts from a new learner.

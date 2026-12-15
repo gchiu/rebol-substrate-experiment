@@ -83,7 +83,8 @@ contact sheets and video frames, rerun `check_tutorial.py`, update
 
 `tests/tutorial.js` (DeepSeek, cc9bd3d) is the release test for this guide.
 Its required-section list must match the guide's headings: for pilot-06 the
-entry "Coming to the classroom" becomes "Reading the prompt". It waits only
+entry "Coming to the classroom" becomes "Reading the prompt". For pilot-11 (tut-20261216a) the guide adds
+"Your password"; add it to the list when the test is next updated. It waits only
 1.2 s for images, so run it close to the server (not over an SSH tunnel).
 
 The independent UI check of `player-ux-01` is
