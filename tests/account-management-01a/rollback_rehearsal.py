@@ -36,6 +36,8 @@ CERT = ROOT / "tests/https-g1/.cert/server.pem"
 DEPLOY = ROOT / "docs/design/account-management-01a/deploy/deploy-pilot11.sh"
 ROLLBACK = ROOT / "docs/design/account-management-01a/deploy/rollback-pilot11.sh"
 CANDIDATE = ROOT / "docs/design/account-management-01a/candidate"
+# The pilot-11 tutorial (integrations/glon-languages-tutorial from design/gpk-2-acct-r).
+TUTORIAL = pathlib.Path(os.environ.get("GLON_TUTORIAL_SRC", str(ROOT / "integrations/glon-languages-tutorial")))
 FAILS = []
 PASSES = 0
 
@@ -151,6 +153,7 @@ def main():
     src = td / "src"
     src.mkdir()
     shutil.copytree(CANDIDATE, src / "candidate")
+    shutil.copytree(TUTORIAL, src / "tutorial")
     live_watch = [LIVE_DB] + [STAGE / f for f in [
         "app9457.glon", "web/student/cloud.js", "web/classroom/progress.html",
         "web/version.js", "web/student/index.html", "web/student/style.css", "web/sw.js"]]
@@ -177,6 +180,9 @@ def main():
                and sha256(root / "web/classroom/progress.html") == sha256(CANDIDATE / "web/classroom/progress.html")
                and "20261215-srs9-pilot-11" in (root / "web/version.js").read_text()
                and "20261214-srs9-pilot-10" not in (root / "web/student/index.html").read_text())
+        expect("rehearsal installed the pilot-11 tutorial",
+               "tut-20261216a" in (root / "web/student/tutorial.html").read_text()
+               and "20261215-srs9-pilot-11" in (root / "web/student/tutorial.html").read_text())
         backups = list((root / "backups").glob("accounts-pre-pilot11-*.db"))
         expect("rehearsal db backup created", len(backups) == 1, backups)
         expect("rehearsal baseline app backup kept",
@@ -221,6 +227,8 @@ def main():
                sha256(root / "app9457.glon") == sha256(STAGE / "app9457.glon"))
         expect("rollback restored pilot-10 web build",
                "20261214-srs9-pilot-10" in (root / "web/version.js").read_text())
+        expect("rollback restored the pilot-10 tutorial",
+               "tut-20261216a" not in (root / "web/student/tutorial.html").read_text())
         expect("rollback installed must-change guard trigger", trigger_exists(root, "rollback_must_change_guard"))
         db = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))
         flag_id = db.execute("SELECT id FROM students WHERE username='p11flag'").fetchone()[0]

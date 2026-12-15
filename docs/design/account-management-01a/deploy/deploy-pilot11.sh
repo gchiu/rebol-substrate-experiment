@@ -7,6 +7,8 @@
 #
 # SRC is a folder made from Git (see DEPLOY-ROLLBACK.md):
 #   SRC/candidate/           docs/design/account-management-01a/candidate
+#   SRC/tutorial/            integrations/glon-languages-tutorial from acct-r/runtime
+#                            (design/gpk-2-acct-r), tutorial tut-20261216a
 #
 # Nothing is deleted. The new web tree is a hard-linked copy of the live one in
 # which changed files are replaced (never edited in place), so live files are
@@ -50,11 +52,15 @@ for f in app9457.glon web/classroom/progress.html web/student/cloud.js web/stude
   [ -f "$SRC/candidate/$f" ] || fail "missing $SRC/candidate/$f"
 done
 grep -q "$NEW" "$SRC/candidate/web/version.js" || fail "candidate version.js is not $NEW"
+TUT=tut-20261216a
+[ -f "$SRC/tutorial/tools/install.sh" ] || fail "missing $SRC/tutorial (the pilot-11 tutorial)"
+grep -q "$TUT" "$SRC/tutorial/site/student/tutorial.html" || fail "tutorial is not $TUT"
+grep -q "$NEW" "$SRC/tutorial/site/student/tutorial.html" || fail "tutorial does not name $NEW"
 grep -q "http/listen 9455" "$SRC/candidate/app9457.glon" || fail "candidate app does not listen on 9455"
 (cd "$SRC/candidate" && sha256sum -c SHA256SUMS >/dev/null) || fail "candidate SHA256SUMS does not match"
 avail=$(df --output=avail -m /var/tmp | tail -1); [ "$avail" -gt 300 ] || fail "only ${avail} MB free"
 say "preflight ok: live $OLD, candidate $NEW, ${avail} MB free"
-say "plan: build $NEWWEB; back up DB and app; stop $UNIT; swap app and web; start; smoke test"
+say "plan: build $NEWWEB with tutorial $TUT; back up DB and app; stop $UNIT; swap app and web; start; smoke test"
 [ "$APPLY" = "--apply" ] || { say "dry run: nothing changed"; exit 0; }
 
 # ---- build the new tree beside the live one
@@ -63,6 +69,10 @@ cp -al "$S/web" "$NEWWEB"
 for f in classroom/progress.html student/cloud.js student/index.html student/style.css version.js sw.js; do
   cp --remove-destination "$SRC/candidate/web/$f" "$NEWWEB/$f"
 done
+# The pilot-11 tutorial (release gate G13), installed before the build-string
+# pass; install.sh moves the old tutorial aside inside NEWWEB, never in live.
+bash "$SRC/tutorial/tools/install.sh" "$NEWWEB" --apply
+grep -q "$TUT" "$NEWWEB/student/tutorial.html" || fail "tutorial $TUT not installed in $NEWWEB (live untouched)"
 # Build string in the remaining static pages (sed -i writes a new file, so
 # live hard links are untouched).
 for f in author/index.html classroom/index.html classroom/review.html classroom/substitution.html demo/index.html \

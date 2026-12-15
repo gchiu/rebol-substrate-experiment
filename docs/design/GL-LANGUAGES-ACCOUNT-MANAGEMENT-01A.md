@@ -178,7 +178,9 @@ baseline.
 Prepared under `docs/design/account-management-01a/deploy/`:
 
 - `deploy-pilot11.sh` SHA-256
-  `0816958e4abad14efbbf0d25e8d90befcade4c24d618492f8d05c5836576c87c`;
+  `55c30d97a0a1fa51c77367bede9e351443a3a23d01b389ccde995a5e3a976ee3`
+  (release update: installs tutorial `tut-20261216a`; first version
+  `0816958e…`);
 - `rollback-pilot11.sh` SHA-256
   `dd49aeaa84ae2ed22694e1b6b1833c12652dd3baf3226c899a59fd4bc313e00f`;
 - `DEPLOY-ROLLBACK.md` with `git archive` inputs, dry-run/apply, SQLite backup,
@@ -197,9 +199,15 @@ Rehearsal on a disposable hard-linked copy with synthetic DB:
 (`evidence/acceptance-rollback-rehearsal.txt`), including live DB/files
 unchanged.
 
-Tutorial: pilot-11 does not replace `tut-20261214a`; build references are
-bumped but the normal release-policy tutorial review/recapture gate remains
-before student exposure.
+Tutorial (release update, 2026-12-16): the deploy script now installs the
+pilot-11 tutorial `tut-20261216a` (`design/gpk-2-acct-r` 9280c0a1,
+`integrations/glon-languages-tutorial`) into the new web tree before the
+build-string pass, as pilot-10 did, so the guide is no longer relabelled.
+The rehearsal checks it is installed on deploy and restored on rollback:
+**36/36 — `PILOT11_ROLLBACK_REHEARSAL_OK`**
+(`evidence/acceptance-rollback-rehearsal-tutorial.txt`). The rollback
+restriction for accounts awaiting a forced change is documented in
+`deploy/DEPLOY-ROLLBACK.md`.
 
 ## 7. Isolated preview status
 
