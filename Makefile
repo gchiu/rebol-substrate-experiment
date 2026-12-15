@@ -1399,6 +1399,12 @@ acct-r4-test:
 	python3 tests/acct-r4/acceptance.py --glon ./glon --max-rss-mib 100
 .PHONY: acct-r4-test
 
+account-management-01-test:
+	$(MAKE) --no-print-directory glon MODULES=http,sec,sqlite,loop MEM_PROFILE=server
+	tests/https-g1/make-cert.sh
+	python3 tests/account-management-01/acceptance.py --glon ./glon
+.PHONY: account-management-01-test
+
 sqlite-acceptance-test: sqlite-test
 	$(MAKE) --no-print-directory glon MODULES=sqlite,loop MEM_PROFILE=server-https
 	python3 tests/sqlite-g3d/acceptance.py --glon ./glon

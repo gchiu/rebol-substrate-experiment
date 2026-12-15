@@ -76,6 +76,8 @@ Student:
 POST /api/login          username, password
 POST /api/logout         session + CSRF
 GET  /api/session
+POST /api/account/password       current_password, new_password, confirm_password
+                                 (requires session + CSRF; revokes other sessions)
 GET  /api/sync?course=…&after=…   lesson status + opaque SRS JSON, paged
 PUT  /api/lesson?course=…&...     lesson, started, completed, slide, version;
                                   body is the lesson's SRS JSON
@@ -92,7 +94,15 @@ POST /api/teacher/backup
 The teacher routes require the internal `X-Glon-Teacher: 1` header as well as
 the existing teacher-only Caddy basic-auth route.  Caddy adds that header only
 after teacher authentication; direct loopback requests without it get 403.
-Do not expose them directly.
+Do not expose them directly. `POST /api/teacher/manage?username=...&action=reset`
+issues a temporary password (salt/hash from `/api/teacher/hash`), sets the
+student's `must_change_password` flag, revokes all existing sessions, clears
+rate limits, and records a `password_events` row without any password material.
+Student login reports `must_change_password`; while set, sync/lesson writes are
+rejected with 403 until `POST /api/account/password` succeeds. Additive tables
+`student_password_state` and `password_events` are created on startup with
+`CREATE TABLE IF NOT EXISTS`; existing student/progress/session rows are not
+altered. See `docs/design/GL-LANGUAGES-ACCOUNT-MANAGEMENT-01.md`.
 
 Login failures are rate-limited per username: five failures lock that username
 for five minutes.  Keep the outer shared student basic-auth during the first

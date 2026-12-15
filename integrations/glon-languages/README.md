@@ -65,6 +65,21 @@ replace its `http/listen 8443` port if another port is needed.
 - Progress is stored per course and stable lesson id.  The current course id
   comes from the existing `curriculum.json` (`COURSE.id`).
 
+## Account management (GL-LANGUAGES-ACCOUNT-MANAGEMENT-01)
+
+- `student/cloud.js` Account settings provides current/new/confirm password
+  change with client/server validation, CSRF/session checks and removal of the
+  old offline verifier; server clears must-change state and keeps current
+  session while revoking other sessions.
+- Temporary-password login and forced change screen hide progress and block
+  sync/writes until changed; teacher `classroom/progress.html` resets issue a
+  temporary password, revoke all existing sessions and require change next
+  sign-in.
+- API/schema/security review and isolated preview acceptance:
+  `docs/design/GL-LANGUAGES-ACCOUNT-MANAGEMENT-01.md`,
+  `tests/account-management-01/acceptance.py`,
+  `tests/account-management-01/browser.js`.
+
 ## Verification performed
 
 - actual `learner.js` + `cloud.js` in Node and actual headless Chromium
