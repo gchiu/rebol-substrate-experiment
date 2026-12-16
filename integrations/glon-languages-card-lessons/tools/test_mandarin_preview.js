@@ -14,6 +14,9 @@ const RESULT_FILE = process.env.GLON_MANDARIN_RESULT || '';
 const PREFIX = 'glon-scope:experimental_mandarin-01:';
 const COURSE = 'yue-for-mandarin-01';
 const LESSON = 'mandarin-01-day-01';
+const COURSE_JSON = path.join(__dirname, '..', 'mandarin', 'course.json');
+const COURSE_DATA = JSON.parse(fs.readFileSync(COURSE_JSON, 'utf8'));
+const LESSONS = COURSE_DATA.lessons.map((l) => l.id);
 
 // Expected target-bearing cards and shared-audio alignment, in slide order.
 const EXPECTED = {
@@ -78,6 +81,9 @@ async function pageFor(browser, viewport = { width: 1280, height: 900 }, mobile 
     ...(blockSW ? { serviceWorkers: 'block' } : {}),
   });
   const page = await ctx.newPage();
+  await ctx.addInitScript(() => {
+    try { if (!window.__testNativeGetItem) window.__testNativeGetItem = Storage.prototype.getItem; } catch (e) {}
+  });
   page.setDefaultTimeout(15000);
   const logs = [];
   page.on('console', (m) => {
@@ -115,15 +121,17 @@ async function cardInfo(frame) {
   });
 }
 
-async function openLesson(page) {
+async function openLesson(page, lessonId = LESSON) {
   await page.goto(BASE + '/', { waitUntil: 'load' });
   await page.waitForFunction(() => window.__GLON_COURSE_ID === 'yue-for-mandarin-01', null, { timeout: 10000 });
   await page.locator('[data-lesson-id]').first().waitFor({ timeout: 10000 });
-  assert.equal(await page.locator('[data-lesson-id]').count(), 1, 'one Mandarin lesson');
-  await page.locator(`[data-lesson-id="${LESSON}"]`).first().click();
+  const ids = await page.locator('[data-lesson-id]').evaluateAll((els) => els.map((e) => e.dataset.lessonId));
+  assert.equal(ids.length, LESSONS.length, 'four Mandarin lessons on home: ' + ids.join(','));
+  assert.deepEqual(ids, LESSONS, 'stable lesson ids/order');
+  await page.locator(`[data-lesson-id="${lessonId}"]`).first().click();
   await page.waitForTimeout(1200);
-  const frame = page.frames().find((f) => f.url().includes('preview.html') && f.url().includes(LESSON));
-  assert(frame, 'lesson iframe opened');
+  const frame = page.frames().find((f) => f.url().includes('preview.html') && f.url().includes(lessonId));
+  assert(frame, 'lesson iframe opened: ' + lessonId);
   await frame.locator('#goals-start').waitFor({ timeout: 10000 });
   return frame;
 }
@@ -209,7 +217,7 @@ async function desktopJourney(browser, evidence, result) {
   assert.equal(await page.evaluate(() => window.__GLON_STORAGE_PREFIX__), PREFIX, 'path-scoped storage prefix');
   assert.equal(await page.evaluate(() => window.__GLON_PATH_SCOPE__), '/experimental/mandarin-01/', 'path scope');
   const homeText = await page.locator('body').innerText();
-  for (const zh of ['普通话使用者学粤语', '学习', '复习', '继续学习', '课程单元', '第一课：问候和自我介绍']) {
+  for (const zh of ['普通话使用者学粤语', '学习', '复习', '继续学习', '课程单元', '第一课：问候和自我介绍', '第二课：姓氏与住处', '第三课：称呼与道歉', '第四课：请求重复与表达能力']) {
     assert(homeText.includes(zh), 'home Simplified UI: ' + zh);
   }
   for (const en of ENGLISH_UI) assert(!homeText.includes(en), 'home has no untranslated UI: ' + en);
@@ -399,6 +407,158 @@ async function desktopJourney(browser, evidence, result) {
   await ctx.close();
 }
 
+function parseLessonFile(file) {
+  const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+  const cards = [];
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line.startsWith('explain ') && !line.startsWith('introduce ') &&
+        !line.startsWith('listen ') && !line.startsWith('recall ') &&
+        !line.startsWith('build [') && line !== 'review') continue;
+    if (line === 'review') { cards.push({ kind: 'review' }); continue; }
+    if (line.startsWith('explain ')) { cards.push({ kind: 'explain' }); continue; }
+    if (line.startsWith('build [')) {
+      const tokens = [...line.match(/^build \[([^\]]*)\]/)[1].matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+      const rest = line.slice(line.indexOf(']') + 1);
+      const qs = [...rest.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+      cards.push({ kind: 'build', tokens, target: qs[0], audio: qs[2] });
+      continue;
+    }
+    const qs = [...line.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+    if (line.startsWith('introduce ')) cards.push({ kind: 'introduce', target: qs[0], audio: qs[3] });
+    else if (line.startsWith('listen ')) cards.push({ kind: 'listen', target: qs[0], audio: qs[2] });
+    else if (line.startsWith('recall ')) cards.push({ kind: 'recall', prompt: qs[0], target: qs[1], audio: qs[3] });
+  }
+  return cards;
+}
+
+async function multiLessonJourney(browser, evidence, result) {
+  const { ctx, page, logs, audioRequests } = await pageFor(browser);
+  const perLesson = {};
+  for (const entry of COURSE_DATA.lessons.slice(1)) {
+    const lid = entry.id;
+    const spec = parseLessonFile(path.join(__dirname, '..', 'mandarin', entry.lesson));
+    assert.equal(spec.length, 40, 'source lesson has 40 cards: ' + lid);
+    const frame = await openLesson(page, lid);
+    const goals = await frame.locator('#goals-screen').innerText();
+    for (const zh of ['会话目标', '语法目标', '开始']) assert(goals.includes(zh), 'goals Simplified on ' + lid + ': ' + zh);
+    await frame.locator('#goals-start').click();
+    await page.waitForTimeout(400);
+    let builds = 0, recalls = 0, listens = 0, introduces = 0, reviews = 0, explains = 0;
+    for (let n = 1; n <= 40; n++) {
+      await frame.locator('#glon-root .card').first().waitFor({ timeout: 5000 });
+      let info = await cardInfo(frame);
+      assert(info.progress === `卡片 ${n} / 40`, `${lid} progress ${n}: ${info.progress}`);
+      assert(info.bar.includes('教学旁白') && info.bar.includes('重听全部'), `${lid} card ${n} narration bar`);
+      for (const en of ENGLISH_UI) assert(!info.text.includes(en), `${lid} card ${n} English UI: ${en}`);
+      const exp = spec[n - 1];
+      if (exp.kind === 'explain') {
+        assert.equal(info.teacher, '讲解', `${lid} explain card ${n}`);
+        explains++;
+      } else if (exp.kind === 'review') {
+        assert.equal(info.teacher, '复习', `${lid} review card ${n}`);
+        reviews++;
+      } else if (exp.kind === 'introduce') {
+        assert.equal(info.teacher, '新表达', `${lid} introduce card ${n}`);
+        assert.equal(info.target, exp.target, `${lid} introduce target ${n}: ${info.target}`);
+        assert(info.jyutping.length > 0, `${lid} introduce jyutping ${n}`);
+        assert(info.audios.includes(exp.audio), `${lid} introduce audio ${n}: ${info.audios.join(',')}`);
+        introduces++;
+      } else if (exp.kind === 'listen') {
+        assert(info.teacher.includes('先听录音'), `${lid} listen label ${n}`);
+        assert(info.audios.includes(exp.audio), `${lid} listen audio ${n}: ${info.audios.join(',')}`);
+        const reveal = info.buttons.find((b) => b.ev === 'reveal');
+        assert(reveal && reveal.text === '显示文字', `${lid} listen reveal label ${n}`);
+        await frame.evaluate(() => document.querySelector('#glon-root [data-glon-event="reveal"]').click());
+        await page.waitForTimeout(140);
+        info = await cardInfo(frame);
+        assert.equal(info.target, exp.target, `${lid} listen target ${n}: ${info.target}`);
+        assert(info.jyutping.length > 0, `${lid} listen jyutping ${n}`);
+        listens++;
+      } else if (exp.kind === 'recall') {
+        assert(!info.target, `${lid} recall answer hidden ${n}`);
+        const show = info.buttons.find((b) => b.ev === 'reveal');
+        assert(show && show.text === '显示答案', `${lid} recall reveal label ${n}`);
+        await frame.evaluate(() => document.querySelector('#glon-root [data-glon-event="reveal"]').click());
+        await page.waitForTimeout(150);
+        info = await cardInfo(frame);
+        assert.equal(info.target, exp.target, `${lid} recall target ${n}: ${info.target}`);
+        assert(info.jyutping.length > 0, `${lid} recall jyutping ${n}`);
+        assert(info.audios.includes(exp.audio), `${lid} recall audio ${n}: ${info.audios.join(',')}`);
+        recalls++;
+      } else if (exp.kind === 'build') {
+        assert.equal(info.teacher, '组装句子。', `${lid} build label ${n}`);
+        for (const t of exp.tokens) assert(info.text.includes(t), `${lid} build chip ${n}: ${t}`);
+        await assembleBuild(page, frame, exp.tokens);
+        await frame.evaluate(() => document.querySelector('#glon-root [data-glon-event="reveal"]').click());
+        await page.waitForTimeout(170);
+        info = await cardInfo(frame);
+        assert.equal(info.target, exp.target, `${lid} build target ${n}: ${info.target}`);
+        assert(info.jyutping.length > 0, `${lid} build jyutping ${n}`);
+        assert(info.audios.includes(exp.audio), `${lid} build audio ${n}: ${info.audios.join(',')}`);
+        builds++;
+      }
+      if (n !== 40) await advance(page, frame);
+    }
+    await advance(page, frame);
+    await frame.locator('#glon-root .card.complete').waitFor({ timeout: 5000 });
+    const completeText = await frame.locator('#glon-root .card.complete').innerText();
+    assert(completeText.includes('完成本课') && completeText.includes('40 张卡片'), `${lid} completion Chinese: ${completeText}`);
+    await page.screenshot({ path: path.join(evidence, `desktop-${lid}-complete.png`) });
+    await page.waitForFunction((lessonId) => {
+      try {
+        const raw = window.__testNativeGetItem.call(localStorage, 'glon-scope:experimental_mandarin-01:glon-l3-profiles-v1');
+        const profiles = raw ? JSON.parse(raw) : [];
+        return profiles.some((p) => p.courses && p.courses.some((c) => c.courseId === 'yue-for-mandarin-01' &&
+          c.lessonProgress && c.lessonProgress[lessonId] && c.lessonProgress[lessonId].completed));
+      } catch (e) { return false; }
+    }, lid, { timeout: 8000 }).catch(() => {});
+    const stored = await page.evaluate(() => JSON.parse(window.__testNativeGetItem.call(localStorage, 'glon-scope:experimental_mandarin-01:glon-l3-profiles-v1') || 'null'));
+    const prof = stored && stored.find((p) => p.courses && p.courses.some((c) => c.courseId === COURSE));
+    assert(prof, 'profile created for lesson ' + lid + '; keys=' + await page.evaluate(() => Object.keys(localStorage).join(',')) + ' raw=' + JSON.stringify(stored));
+    const mandarin = prof.courses.find((c) => c.courseId === COURSE);
+    const lp = mandarin.lessonProgress[lid];
+    assert(lp && lp.completed && lp.reviewEnrolled, lid + ' progress completed + review enrolled');
+    for (const prevEntry of COURSE_DATA.lessons.slice(1)) {
+      if (prevEntry.id === lid) break;
+      const prevLp = mandarin.lessonProgress[prevEntry.id];
+      assert(prevLp && prevLp.completed, 'earlier lesson progress preserved: ' + prevEntry.id);
+    }
+    assert(!prof.courses.some((c) => c.courseId === 'cantonese-foundations'), 'no English course progress created');
+    perLesson[lid] = { explains, introduces, listens, recalls, builds, reviews, completed: true };
+  }
+  const stored = await page.evaluate(() => ({
+    profiles: JSON.parse(window.__testNativeGetItem.call(localStorage, 'glon-scope:experimental_mandarin-01:glon-l3-profiles-v1') || 'null'),
+    keys: Object.keys(localStorage).filter((k) => k.startsWith('glon-scope:experimental_mandarin-01:')).sort(),
+  }));
+  const prof = stored.profiles[0];
+  const course = prof.courses.find((c) => c.courseId === COURSE);
+  for (const lid of ['mandarin-02-day-01', 'mandarin-03-day-01', 'mandarin-04-day-01']) {
+    assert(course.lessonProgress[lid] && course.lessonProgress[lid].completed, 'all three new lessons completed: ' + lid);
+  }
+  const keys = Object.keys(prof.items).filter((k) => k.startsWith(COURSE + ':'));
+  for (const key of [
+    'yue-for-mandarin-01:lex:w:姓', 'yue-for-mandarin-01:lex:w:你姓咩呀？', 'yue-for-mandarin-01:lex:w:我住喺奧克蘭。',
+    'yue-for-mandarin-01:lex:w:陳先生', 'yue-for-mandarin-01:lex:w:對唔住', 'yue-for-mandarin-01:lex:w:對唔住，我唔係李太。',
+    'yue-for-mandarin-01:lex:w:再講一次', 'yue-for-mandarin-01:lex:w:我唔識講廣東話。', 'yue-for-mandarin-01:lex:w:我聽得明。',
+  ]) assert(keys.includes(key), 'new lesson SRS key present: ' + key);
+  assert(!keys.some((k) => k.startsWith('cantonese-foundations:')), 'no cross-course SRS keys');
+  assert(!audioRequests.some((u) => /nar-en-/.test(u)), 'no English narration requested in new lessons');
+  for (const reused of ['fsi-01-01-1.wav', 'word-m4-goi1.wav']) {
+    assert(audioRequests.some((u) => u.includes(reused)), 'cumulative review requests existing audio: ' + reused);
+  }
+  assert(logs.filter((l) => !/Service Worker registration blocked/.test(l)).length === 0, 'multi-lesson console errors: ' + logs.join(' | '));
+  result.multiLesson = {
+    lessons: perLesson,
+    srsKeys: keys.length,
+    cumulativeReusedAudio: ['fsi-01-01-1.wav', 'word-m4-goi1.wav'],
+    separateLessonProgress: true,
+    courseSeparation: true,
+    consoleErrors: 0,
+  };
+  await ctx.close();
+}
+
 async function mobileJourney(browser, evidence, result) {
   const { ctx, page, logs } = await pageFor(browser, { width: 390, height: 844 }, true);
   await page.goto(BASE + '/', { waitUntil: 'load' });
@@ -408,6 +568,10 @@ async function mobileJourney(browser, evidence, result) {
   assert(noOverflowHome, 'mobile home no horizontal overflow');
   const homeText = await page.locator('body').innerText();
   assert(homeText.includes('继续学习') && homeText.includes('普通话使用者学粤语'), 'mobile home Chinese');
+  for (const zh of ['第一课：问候和自我介绍', '第二课：姓氏与住处', '第三课：称呼与道歉', '第四课：请求重复与表达能力']) {
+    assert(homeText.includes(zh), 'mobile home lesson title: ' + zh);
+  }
+  assert.equal(await page.locator('[data-lesson-id]').count(), 4, 'mobile home lists four lessons');
   await page.screenshot({ path: path.join(EVIDENCE_DIR, 'mobile-home.png'), fullPage: true });
 
   const frame = await openLesson(page);
@@ -447,8 +611,26 @@ async function mobileJourney(browser, evidence, result) {
   assert(dark, 'dark mode applied');
   await page.screenshot({ path: path.join(EVIDENCE_DIR, 'mobile-dark-settings.png') });
   await frame.locator('#settings-done').click();
+  // New lesson on mobile: second lesson vocabulary card and Cantonese-only replay.
+  const frame2 = await openLesson(page, 'mandarin-02-day-01');
+  await frame2.locator('#goals-start').click();
+  await page.waitForTimeout(400);
+  await advance(page, frame2); // card 2: introduce 姓
+  const info2 = await cardInfo(frame2);
+  assert.equal(info2.target, '姓', 'mobile L2 card 2 target');
+  assert.equal(info2.jyutping, 'sing3', 'mobile L2 card 2 jyutping');
+  assert(info2.bar.includes('教学旁白') && info2.bar.includes('重听粤语'), 'mobile L2 narration bar');
+  const noOverflowLesson2 = await frame2.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+  assert(noOverflowLesson2, 'mobile L2 lesson no horizontal overflow');
+  const l2TargetReq = page.waitForRequest((r) => r.url().includes('word-sing3.wav'), { timeout: 2500 }).catch(() => null);
+  await frame2.locator('#glon-root [data-narration-target]').click();
+  await l2TargetReq;
+  await page.waitForTimeout(250);
+  const l2Narr = await frame2.evaluate(() => window.narrationAudio && window.narrationAudio.src);
+  assert(l2Narr && l2Narr.includes('word-sing3.wav'), 'mobile L2 independent Cantonese replay: ' + l2Narr);
+  await page.screenshot({ path: path.join(EVIDENCE_DIR, 'mobile-lesson2.png') });
   assert(logs.filter((l) => !/Service Worker registration blocked/.test(l)).length === 0, 'mobile console errors: ' + logs.join(' | '));
-  result.mobile = { viewport: '390x844', noOverflowHome, noOverflowLesson, target: '你好', jyutping: 'nei5 hou2', wordSheet: true, darkMode: true, consoleErrors: 0 };
+  result.mobile = { viewport: '390x844', noOverflowHome, noOverflowLesson, noOverflowLesson2, target: '你好', jyutping: 'nei5 hou2', l2Target: '姓', l2Jyutping: 'sing3', wordSheet: true, darkMode: true, consoleErrors: 0 };
   await ctx.close();
 }
 
@@ -481,6 +663,7 @@ async function serviceWorkerCheck(browser, result) {
   try {
     fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
     await desktopJourney(browser, EVIDENCE_DIR, result);
+    await multiLessonJourney(browser, EVIDENCE_DIR, result);
     await mobileJourney(browser, EVIDENCE_DIR, result);
     await serviceWorkerCheck(browser, result);
     result.ok = true;

@@ -1,19 +1,27 @@
 # GL-LANGUAGES-MANDARIN-01 source
 
-This directory contains the first Simplified-Chinese/Mandarin edition lesson
-for native Mandarin speakers learning Cantonese.
+This directory contains the four-lesson Simplified-Chinese/Mandarin edition
+course for native Mandarin speakers learning Cantonese.
 
-- `lessons/mandarin-01-day-01.glon` — 40-card data-only lesson (12 introduced
-  target expressions, 3 build cards, 3 substitution variants).
-- `selection.json` — course/lesson ids, target list, Mandarin glosses, shared
-  audio ids and per-slide token alignments.
-- `audio/narration/` — 50 generated Mandarin narration MP3 clips (`zh-CN-XiaoxiaoNeural`, 24 kHz 48 kbps mono MP3) for 01A.
-- `narration/` — generation report, Mandarin narration manifest and the ordered
-  Mandarin+Cantonese narration sidecar.
+- `course.json` — four-lesson course manifest (`yue-for-mandarin-01`),
+  lesson/bundle ids, titles, source and selection paths.
+- `lessons/mandarin-01-day-01.glon` … `mandarin-04-day-01.glon` — 40-card
+  data-only lessons: L1 greetings/self-introduction, L2 surnames/residence,
+  L3 polite titles/apology, L4 requests/repetition and ability. Combined 160
+  cards, 46 introduced target expressions, 16 substitution variants, 15 build
+  cards and cumulative review.
+- `selection.json`, `selection-02.json`, `selection-03.json`,
+  `selection-04.json` — course/lesson ids, target lists, Mandarin glosses,
+  shared audio ids, per-slide token alignments and character glosses.
+- `audio/narration/` — 173 generated Mandarin narration MP3 clips
+  (`zh-CN-XiaoxiaoNeural`, 24 kHz 48 kbps mono MP3; 50 reused from 01A and 123
+  generated for 02).
+- `narration/` — generation report, Mandarin narration manifest and ordered
+  Mandarin+Cantonese narration sidecar for each lesson.
 - `ui/` — Simplified-Chinese UI templates and localized card/progressive engine
   sources used by the build tool.
 - `evaluation/` — operator root Caddy snippet and loopback fixture config.
-- `validation-report.json` — generated validation evidence.
+- `validation-report.json` — generated course-level validation evidence.
 
 Build and test:
 
@@ -25,13 +33,14 @@ python3 integrations/glon-languages-card-lessons/tools/build_mandarin_preview.py
   --report integrations/glon-languages-card-lessons/mandarin/validation-report.json
 ```
 
-See `docs/design/GL-LANGUAGES-MANDARIN-01.md` and
-`docs/design/GL-LANGUAGES-MANDARIN-01A.md` for the implementation report,
-spoken narration architecture, browser/offline evidence, limitations, generation
-cost and measured disk usage, and
+See `docs/design/GL-LANGUAGES-MANDARIN-02.md` for the four-lesson delivery
+report (browser/offline evidence, incremental storage, audio generation cost,
+identifiers and validation), `docs/design/GL-LANGUAGES-MANDARIN-01.md` and
+`docs/design/GL-LANGUAGES-MANDARIN-01A.md` for the earlier milestones, and
 `docs/design/GL-LANGUAGES-MANDARIN-01-ACTIVATION.md` for the operator root
-Caddy activation runbook. The target public URL is
-`https://preview.canto.tungjung.nz/experimental/mandarin-01/`; it awaits
-operator root Caddy activation (the isolated loopback path fixture
-`https://127.0.0.1:9484/experimental/mandarin-01` was used for pre-activation
-browser tests and is not a browser-facing user URL).
+Caddy activation runbook. The public URL is active at
+`https://preview.canto.tungjung.nz/experimental/mandarin-01/` on trusted HTTPS;
+loopback `9483/9484` ports are internal backends only and are never
+browser-facing user URLs. Teacher-controlled class edition assignment is
+described as a design proposal only in
+`docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01-PROPOSAL.md`.

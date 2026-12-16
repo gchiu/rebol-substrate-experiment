@@ -1,0 +1,605 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-02-day-01",
+  "bundleHash": "de9876fd",
+  "goals": {
+    "conversational": [
+      "询问并回答对方的姓氏。",
+      "询问并回答对方住在哪里。",
+      "复习第一课的问候和感谢表达。"
+    ],
+    "grammar": [
+      "区分“系”和“在”的读音与用法。",
+      "用“我姓 + 姓氏”回答姓氏。",
+      "用“我住喺 + 地名”说明住处，并做地名和代词替换。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "第二课复习第一课学过的问候和自我介绍，并学习怎样询问对方的姓氏和居住的地方。",
+          "audio": "nar-zh-48a583c445"
+        },
+        {
+          "lang": "zh",
+          "text": "先听新词语的粤语录音，再把这些词语放进句子里，最后复习第一课学过的表达。",
+          "audio": "nar-zh-5255c81f96"
+        },
+        {
+          "lang": "zh",
+          "text": "粤语里表示“是”和表示“在”的词发音不同，意思也不同，请留意声调和用法。",
+          "audio": "nar-zh-2877e9b913"
+        },
+        {
+          "lang": "zh",
+          "text": "点击播放可以重听，点击慢速可以放慢；也可以只重听粤语示范。",
+          "audio": "nar-zh-15950f8776"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语词语。",
+          "audio": "nar-zh-c6dbe2e8e6"
+        },
+        {
+          "lang": "yue",
+          "text": "姓",
+          "audio": "word-sing3"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是询问或说明家族的姓氏。普通话里也用这个字，但粤语的声调不同，请注意。",
+          "audio": "nar-zh-27ce7a0f9b"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语词语，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-1097bcaea8"
+        },
+        {
+          "lang": "yue",
+          "text": "姓",
+          "audio": "word-sing3"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "你想问对方姓什么，请先想一想这个粤语词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-9f0115b1f8"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语词语。",
+          "audio": "nar-zh-c6dbe2e8e6"
+        },
+        {
+          "lang": "yue",
+          "text": "住",
+          "audio": "word-zyu6"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是居住、住在某个地方。请留意它的低平调。",
+          "audio": "nar-zh-9b9c85a837"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语词语，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-1097bcaea8"
+        },
+        {
+          "lang": "yue",
+          "text": "住",
+          "audio": "word-zyu6"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "表示“居住”的粤语词语怎么说？想好后，请点击显示答案。",
+          "audio": "nar-zh-b294e87990"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语词语。",
+          "audio": "nar-zh-c6dbe2e8e6"
+        },
+        {
+          "lang": "yue",
+          "text": "喺",
+          "audio": "word-hai2"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是“在”或者“在某个地方”，用来引出地点。请留意它的声调和短促的元音。",
+          "audio": "nar-zh-183d41ceb7"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "表示“在某个地方”的粤语词语怎么说？想好后，请点击显示答案。",
+          "audio": "nar-zh-dd95bc8ea7"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语姓氏的读音。",
+          "audio": "nar-zh-17da3f6fe8"
+        },
+        {
+          "lang": "yue",
+          "text": "陳",
+          "audio": "word-can4"
+        },
+        {
+          "lang": "zh",
+          "text": "这是粤语里一个常见的姓氏，读音和普通话不同，请注意声母和声调。",
+          "audio": "nar-zh-59167f2c62"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听另一个粤语姓氏的读音。",
+          "audio": "nar-zh-9c540bde8a"
+        },
+        {
+          "lang": "yue",
+          "text": "黃",
+          "audio": "word-wong4"
+        },
+        {
+          "lang": "zh",
+          "text": "这也是一个常见的姓氏，普通话和粤语的读音不同，请注意声调和声母。",
+          "audio": "nar-zh-e36eebccb5"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个城市名称的粤语读音。",
+          "audio": "nar-zh-fbb2901374"
+        },
+        {
+          "lang": "yue",
+          "text": "奧克蘭",
+          "audio": "word-cm-8"
+        },
+        {
+          "lang": "zh",
+          "text": "它是新西兰最大的城市，普通话叫奥克兰。粤语的声调和音节长度与普通话不同，请留意。",
+          "audio": "nar-zh-5c672231d9"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听另一个城市名称的粤语读音。",
+          "audio": "nar-zh-c97d0450fa"
+        },
+        {
+          "lang": "yue",
+          "text": "惠靈頓",
+          "audio": "word-wai6-ling4-deon6"
+        },
+        {
+          "lang": "zh",
+          "text": "它是新西兰的首都，普通话叫惠灵顿。请留意三个音节的声调变化。",
+          "audio": "nar-zh-c829a5ac68"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语短语。",
+          "audio": "nar-zh-c5c2c9b364"
+        },
+        {
+          "lang": "yue",
+          "text": "住喺",
+          "audio": "word-zyu6-hai2"
+        },
+        {
+          "lang": "zh",
+          "text": "它由表示“居住”的词语和表示“在”的词语组成，后面可以直接接地点。普通话里通常说“住在”，语序和粤语接近，但用词不同。",
+          "audio": "nar-zh-b09fe9d042"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语短语，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-0a118a10ec"
+        },
+        {
+          "lang": "yue",
+          "text": "住喺",
+          "audio": "word-zyu6-hai2"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "表示“住在某个地方”的粤语短语怎么说？想好后，请点击显示答案。",
+          "audio": "nar-zh-6caff6416c"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "我们学习了表示姓氏和居住的词语，也认识了两个常见姓氏和两个新西兰城市名称。",
+          "audio": "nar-zh-dbb1a93f3f"
+        },
+        {
+          "lang": "zh",
+          "text": "请记住：询问姓氏和询问住处的时候，都可以用句末语气词让问题更自然。",
+          "audio": "nar-zh-7dee14c603"
+        },
+        {
+          "lang": "zh",
+          "text": "下面把词语放进句子里练习。",
+          "audio": "nar-zh-251c6de84e"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问句。",
+          "audio": "nar-zh-d5e14928a2"
+        },
+        {
+          "lang": "yue",
+          "text": "你姓咩呀？",
+          "audio": "fsi-02-01-p1"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是，你姓什么。粤语口语问姓氏时，会用表示“什么”的词和句末语气词；普通话里通常说“姓什么”或者“贵姓”。请注意每个字的声调和句子的语气。",
+          "audio": "nar-zh-0362ec29d6"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问句，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-7b7fe1fe66"
+        },
+        {
+          "lang": "yue",
+          "text": "你姓咩呀？",
+          "audio": "fsi-02-01-p1"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组装出询问对方姓氏的问句。完成后请点击显示句子，查看顺序是否正确，并听一遍粤语读音。",
+          "audio": "nar-zh-0bb07dd97e"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "你想问对方姓什么，请用粤语提问。想好后，请点击显示答案。",
+          "audio": "nar-zh-735a427783"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语表达。",
+          "audio": "nar-zh-7b11a0313c"
+        },
+        {
+          "lang": "yue",
+          "text": "我姓陳。",
+          "audio": "fsi-01-02-p1"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是，我姓陈。回答姓氏的时候，先说“我”，再说表示姓氏的动词，最后说自己的姓氏。练习时，请把示例姓氏换成你自己的姓氏。",
+          "audio": "nar-zh-5d214d4328"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组装出回答姓氏的句子。完成后请点击显示句子，查看顺序是否正确，并听一遍粤语读音。",
+          "audio": "nar-zh-7063672cdc"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "别人问你的姓氏，请用粤语回答“我姓陈”。想好后，请点击显示答案。",
+          "audio": "nar-zh-577d9f76c1"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语表达。粤语里的第三人称不分男女，也不区分人和物，都用同一个说法。听完以后，请想一想这句话是什么意思。",
+          "audio": "nar-zh-2cd88e2b0f"
+        },
+        {
+          "lang": "yue",
+          "text": "佢姓陳。",
+          "audio": "fsi-02-03-p1"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把句子的主语换成第三人称，表达“他姓陈”。想好后，请点击显示答案。",
+          "audio": "nar-zh-155adcfe63"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问句。",
+          "audio": "nar-zh-d5e14928a2"
+        },
+        {
+          "lang": "yue",
+          "text": "你住喺邊度呀？",
+          "audio": "fsi-02-05-p1"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是，你住在哪里。普通话里说“你住在哪里”，粤语里表示“居住”和“在”的词语连在一起，后面直接跟询问地点的词，句末再加语气词。请留意整句的节奏和声调。",
+          "audio": "nar-zh-f5fc99ad07"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问句，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-7b7fe1fe66"
+        },
+        {
+          "lang": "yue",
+          "text": "你住喺邊度呀？",
+          "audio": "fsi-02-05-p1"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组装出询问对方住处的问句。完成后请点击显示句子，查看顺序是否正确，并听一遍粤语读音。",
+          "audio": "nar-zh-238db8eadd"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "你想问对方住在哪里，请用粤语提问。想好后，请点击显示答案。",
+          "audio": "nar-zh-296228ef36"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语表达。",
+          "audio": "nar-zh-7b11a0313c"
+        },
+        {
+          "lang": "yue",
+          "text": "我住喺奧克蘭。",
+          "audio": "fsi-02-05-p3"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是，我住在新西兰最大的城市。句子的顺序是：先说自己，再说表示“住在”的短语，最后说地点。普通话里通常说“我住在奥克兰”，粤语的语序和它很接近，但用词不同。",
+          "audio": "nar-zh-837245d8ed"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组装出说明自己住处的句子。完成后请点击显示句子，查看顺序是否正确，并听一遍粤语读音。",
+          "audio": "nar-zh-ead706dd0b"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回答你住在新西兰最大的城市。想好后，请点击显示答案。",
+          "audio": "nar-zh-b659aaa54e"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "地名替换。把句子中表示城市的词换成新西兰的首都，句子仍然成立。请先听替换后的粤语说法。",
+          "audio": "nar-zh-bacc2dd518"
+        },
+        {
+          "lang": "yue",
+          "text": "我住喺惠靈頓。",
+          "audio": "fsi-02-05-p2"
+        },
+        {
+          "lang": "zh",
+          "text": "注意，新的城市名称有三个音节，请留意中间的声调和结尾的声调。",
+          "audio": "nar-zh-9597499625"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把句子中的城市换成新西兰的首都，说出“我住在惠灵顿”。想好后，请点击显示答案。",
+          "audio": "nar-zh-cfe6485906"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在复习第一课学过的内容。下面几道题会用到问候、感谢和询问名字的表达；请先听题目，再想一想第一课学过的句子。",
+          "audio": "nar-zh-f93de26174"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "见到朋友，请用粤语说一句问候语。想好后，请点击显示答案。",
+          "audio": "nar-zh-ab5c67e516"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "早上见到老师或朋友，请用粤语打招呼。想好后，请点击显示答案。",
+          "audio": "nar-zh-e63fcb8476"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "别人帮你递东西，或者为你提供服务，请用粤语礼貌地表示感谢。想好后，请点击显示答案。",
+          "audio": "nar-zh-010b67bc1f"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "你已经完成第二课。请复习今天学过的姓氏、居住地点和第一课的问候表达，并用播放和慢速按钮独立重听粤语词语和句子。准备好以后，可以开始下一课。",
+          "audio": "nar-zh-fd371ad1df"
+        }
+      ]
+    }
+  ]
+}

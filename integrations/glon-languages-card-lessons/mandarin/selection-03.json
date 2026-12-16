@@ -1,0 +1,260 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-03-day-01",
+  "bundle": "mandarin-03-day-01",
+  "lessonTitle": "第三课：称呼与道歉",
+  "objective": "学习粤语的礼貌称呼、道歉和回应道歉，并复习前两课的姓氏、住处和问候表达。",
+  "targetExpressions": [
+    "先生",
+    "小姐",
+    "太太",
+    "陳先生",
+    "陳小姐",
+    "李太",
+    "對唔住",
+    "唔緊要",
+    "陳先生，你好。",
+    "李太，早晨。",
+    "我係陳小姐。",
+    "對唔住，我唔係李太。"
+  ],
+  "substitutionVariants": [
+    "我唔係李太，我姓陳。",
+    "對唔住，陳先生。",
+    "你住喺邊度呀？",
+    "你叫咩名呀？"
+  ],
+  "goals": {
+    "conversational": [
+      "用粤语礼貌地称呼男性和女性。",
+      "向别人道歉，并回应别人的道歉。",
+      "用粤语在问候中正确使用称呼，并复习前两课内容。"
+    ],
+    "grammar": [
+      "掌握“姓氏 + 称呼”的顺序，区分不同称呼的使用对象。",
+      "用“唔係”否定身份，并先道歉再纠正误会。",
+      "把称呼和道歉语放在自然、礼貌的句子中。"
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "先生",
+      "id": "w:cm-120",
+      "jyutping": "sin1 saang1",
+      "gloss": "对男性的礼貌称呼",
+      "pos": "名词",
+      "audio": "word-cm-120"
+    },
+    {
+      "surface": "小姐",
+      "id": "w:小姐",
+      "jyutping": "siu2 ze2",
+      "gloss": "对年轻未婚女性的礼貌称呼",
+      "pos": "名词",
+      "audio": "word-siu2-ze2"
+    },
+    {
+      "surface": "太太",
+      "id": "w:cm-119",
+      "jyutping": "taai3 taai2",
+      "gloss": "对已婚女性的称呼",
+      "pos": "名词",
+      "audio": "word-cm-119"
+    },
+    {
+      "surface": "陳先生",
+      "id": "w:陳先生",
+      "jyutping": "can4 sin1 saang1",
+      "gloss": "陈先生",
+      "pos": "名词",
+      "audio": "word-can4-sin1-saang1"
+    },
+    {
+      "surface": "陳小姐",
+      "id": "w:陳小姐",
+      "jyutping": "can4 siu2 ze2",
+      "gloss": "陈小姐",
+      "pos": "专有名词",
+      "audio": "word-can4-siu2-ze2"
+    },
+    {
+      "surface": "李太",
+      "id": "w:李太",
+      "jyutping": "lei5 taai3",
+      "gloss": "李太太",
+      "pos": "专有名词",
+      "audio": "word-lei5-taai3"
+    },
+    {
+      "surface": "對唔住",
+      "id": "w:對唔住",
+      "jyutping": "deoi3 m4 zyu6",
+      "gloss": "对不起；道歉",
+      "pos": "感叹语",
+      "audio": "word-deoi3-m4-zyu6"
+    },
+    {
+      "surface": "唔緊要",
+      "id": "w:唔緊要",
+      "jyutping": "m4 gan2 jiu3",
+      "gloss": "没关系；不要紧",
+      "pos": "感叹语",
+      "audio": "word-m4-gan2-jiu3"
+    },
+    {
+      "surface": "唔係",
+      "id": "w:唔係",
+      "jyutping": "m4 hai6",
+      "gloss": "不是",
+      "pos": "动词",
+      "audio": "word-m4-hai6"
+    },
+    {
+      "surface": "陳先生，你好。",
+      "id": "w:陳先生，你好。",
+      "jyutping": "can4 sin1 saang1 nei5 hou2",
+      "gloss": "陈先生，你好。",
+      "pos": "句子",
+      "audio": "fsi-01-03-p7"
+    },
+    {
+      "surface": "李太，早晨。",
+      "id": "w:李太，早晨。",
+      "jyutping": "lei5 taai3 zou2 san4",
+      "gloss": "李太太，早上好。",
+      "pos": "句子",
+      "audio": "fsi-01-03-p2"
+    },
+    {
+      "surface": "我係陳小姐。",
+      "id": "w:我係陳小姐。",
+      "jyutping": "ngo5 hai6 can4 siu2 ze2",
+      "gloss": "我是陈小姐。",
+      "pos": "句子",
+      "audio": "fsi-01-04-p4"
+    },
+    {
+      "surface": "我唔係李太，我姓陳。",
+      "id": "w:我唔係李太，我姓陳。",
+      "jyutping": "ngo5 m4 hai6 lei5 taai3 ngo5 sing3 can4",
+      "gloss": "我不是李太太，我姓陈。",
+      "pos": "句子",
+      "audio": "fsi-01-04-p1"
+    },
+    {
+      "surface": "對唔住，我唔係李太。",
+      "id": "w:對唔住，我唔係李太。",
+      "jyutping": "deoi3 m4 zyu6 ngo5 m4 hai6 lei5 taai3",
+      "gloss": "对不起，我不是李太太。",
+      "pos": "句子",
+      "audio": "fsi-01-05-p3"
+    },
+    {
+      "surface": "對唔住，陳先生。",
+      "id": "w:對唔住，陳先生。",
+      "jyutping": "deoi3 m4 zyu6 can4 sin1 saang1",
+      "gloss": "对不起，陈先生。",
+      "pos": "句子",
+      "audio": "fsi-01-05-p6"
+    }
+  ],
+  "alignments": {
+    "先生": [
+      "先生"
+    ],
+    "小姐": [
+      "小姐"
+    ],
+    "太太": [
+      "太太"
+    ],
+    "陳先生": [
+      "陳先生"
+    ],
+    "陳小姐": [
+      "陳小姐"
+    ],
+    "李太": [
+      "李太"
+    ],
+    "唔緊要": [
+      "唔緊要"
+    ],
+    "對唔住": [
+      "對唔住"
+    ],
+    "唔係": [
+      "唔係"
+    ],
+    "陳先生，你好。": [
+      "陳先生",
+      "，",
+      "你好",
+      "。"
+    ],
+    "李太，早晨。": [
+      "李太",
+      "，",
+      "早晨",
+      "。"
+    ],
+    "我係陳小姐。": [
+      "我",
+      "係",
+      "陳小姐",
+      "。"
+    ],
+    "我唔係李太，我姓陳。": [
+      "我",
+      "唔係",
+      "李太",
+      "，",
+      "我",
+      "姓",
+      "陳",
+      "。"
+    ],
+    "對唔住，我唔係李太。": [
+      "對唔住",
+      "，",
+      "我",
+      "唔係",
+      "李太",
+      "。"
+    ],
+    "對唔住，陳先生。": [
+      "對唔住",
+      "，",
+      "陳先生",
+      "。"
+    ],
+    "你住喺邊度呀？": [
+      "你",
+      "住喺",
+      "邊度",
+      "呀",
+      "？"
+    ],
+    "你叫咩名呀？": [
+      "你",
+      "叫",
+      "咩名",
+      "呀",
+      "？"
+    ]
+  },
+  "charGlosses": {
+    "先": "先",
+    "生": "先生；（称呼）",
+    "小": "小",
+    "姐": "姐（称呼）",
+    "太": "太；太太",
+    "對": "对",
+    "緊": "紧",
+    "要": "要",
+    "李": "李（姓氏）"
+  }
+}

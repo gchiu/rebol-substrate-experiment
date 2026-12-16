@@ -1,0 +1,243 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-02-day-01",
+  "bundle": "mandarin-02-day-01",
+  "lessonTitle": "第二课：姓氏与住处",
+  "objective": "询问并回答姓氏和住处，复习第一课的问候与自我介绍。",
+  "targetExpressions": [
+    "姓",
+    "住",
+    "喺",
+    "陳",
+    "黃",
+    "奧克蘭",
+    "惠靈頓",
+    "住喺",
+    "你姓咩呀？",
+    "我姓陳。",
+    "你住喺邊度呀？",
+    "我住喺奧克蘭。"
+  ],
+  "substitutionVariants": [
+    "佢姓陳。",
+    "我住喺惠靈頓。",
+    "你好",
+    "早晨",
+    "唔該"
+  ],
+  "goals": {
+    "conversational": [
+      "询问并回答对方的姓氏。",
+      "询问并回答对方住在哪里。",
+      "复习第一课的问候和感谢表达。"
+    ],
+    "grammar": [
+      "区分“系”和“在”的读音与用法。",
+      "用“我姓 + 姓氏”回答姓氏。",
+      "用“我住喺 + 地名”说明住处，并做地名和代词替换。"
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "姓",
+      "id": "w:姓",
+      "jyutping": "sing3",
+      "gloss": "姓",
+      "pos": "动词",
+      "audio": "word-sing3"
+    },
+    {
+      "surface": "住",
+      "id": "w:住",
+      "jyutping": "zyu6",
+      "gloss": "住；居住",
+      "pos": "动词",
+      "audio": "word-zyu6"
+    },
+    {
+      "surface": "喺",
+      "id": "w:喺",
+      "jyutping": "hai2",
+      "gloss": "在；在某个地方",
+      "pos": "动词",
+      "audio": "word-hai2"
+    },
+    {
+      "surface": "陳",
+      "id": "w:陳",
+      "jyutping": "can4",
+      "gloss": "陈（粤语常见姓氏）",
+      "pos": "专有名词",
+      "audio": "word-can4"
+    },
+    {
+      "surface": "黃",
+      "id": "w:黃",
+      "jyutping": "wong4",
+      "gloss": "黄（粤语常见姓氏）",
+      "pos": "专有名词",
+      "audio": "word-wong4"
+    },
+    {
+      "surface": "奧克蘭",
+      "id": "w:cm-8",
+      "jyutping": "ou3 hak1 laan4",
+      "gloss": "奥克兰（新西兰城市）",
+      "pos": "专有名词",
+      "audio": "word-cm-8"
+    },
+    {
+      "surface": "惠靈頓",
+      "id": "w:惠靈頓",
+      "jyutping": "wai6 ling4 deon6",
+      "gloss": "惠灵顿（新西兰首都）",
+      "pos": "专有名词",
+      "audio": "word-wai6-ling4-deon6"
+    },
+    {
+      "surface": "住喺",
+      "id": "w:住喺",
+      "jyutping": "zyu6 hai2",
+      "gloss": "住在",
+      "pos": "动词短语",
+      "audio": "word-zyu6-hai2"
+    },
+    {
+      "surface": "你姓咩呀？",
+      "id": "w:你姓咩呀？",
+      "jyutping": "nei5 sing3 me1 aa3",
+      "gloss": "你姓什么？",
+      "pos": "句子",
+      "audio": "fsi-02-01-p1"
+    },
+    {
+      "surface": "我姓陳。",
+      "id": "w:我姓陳。",
+      "jyutping": "ngo5 sing3 can4",
+      "gloss": "我姓陈。",
+      "pos": "句子",
+      "audio": "fsi-01-02-p1"
+    },
+    {
+      "surface": "你住喺邊度呀？",
+      "id": "w:你住喺邊度呀？",
+      "jyutping": "nei5 zyu6 hai2 bin1 dou6 aa3",
+      "gloss": "你住在哪里？",
+      "pos": "句子",
+      "audio": "fsi-02-05-p1"
+    },
+    {
+      "surface": "我住喺奧克蘭。",
+      "id": "w:我住喺奧克蘭。",
+      "jyutping": "ngo5 zyu6 hai2 ou3 hak1 laan4",
+      "gloss": "我住在奥克兰。",
+      "pos": "句子",
+      "audio": "fsi-02-05-p3"
+    },
+    {
+      "surface": "佢姓陳。",
+      "id": "w:佢姓陳。",
+      "jyutping": "keoi5 sing3 can4",
+      "gloss": "他/她姓陈。",
+      "pos": "句子",
+      "audio": "fsi-02-03-p1"
+    },
+    {
+      "surface": "我住喺惠靈頓。",
+      "id": "w:我住喺惠靈頓。",
+      "jyutping": "ngo5 zyu6 hai2 wai6 ling4 deon6",
+      "gloss": "我住在惠灵顿。",
+      "pos": "句子",
+      "audio": "fsi-02-05-p2"
+    }
+  ],
+  "alignments": {
+    "姓": [
+      "姓"
+    ],
+    "住": [
+      "住"
+    ],
+    "喺": [
+      "喺"
+    ],
+    "陳": [
+      "陳"
+    ],
+    "黃": [
+      "黃"
+    ],
+    "奧克蘭": [
+      "奧克蘭"
+    ],
+    "惠靈頓": [
+      "惠靈頓"
+    ],
+    "住喺": [
+      "住喺"
+    ],
+    "你姓咩呀？": [
+      "你",
+      "姓",
+      "咩",
+      "呀",
+      "？"
+    ],
+    "我姓陳。": [
+      "我",
+      "姓",
+      "陳",
+      "。"
+    ],
+    "你住喺邊度呀？": [
+      "你",
+      "住喺",
+      "邊度",
+      "呀",
+      "？"
+    ],
+    "我住喺奧克蘭。": [
+      "我",
+      "住喺",
+      "奧克蘭",
+      "。"
+    ],
+    "佢姓陳。": [
+      "佢",
+      "姓",
+      "陳",
+      "。"
+    ],
+    "我住喺惠靈頓。": [
+      "我",
+      "住喺",
+      "惠靈頓",
+      "。"
+    ],
+    "你好": [
+      "你好"
+    ],
+    "早晨": [
+      "早晨"
+    ],
+    "唔該": [
+      "唔該"
+    ]
+  },
+  "charGlosses": {
+    "姓": "姓",
+    "住": "居住；住",
+    "喺": "在（粤语）",
+    "陳": "陈（姓氏）",
+    "黃": "黄（姓氏）",
+    "奧": "奥",
+    "克": "克",
+    "蘭": "兰",
+    "惠": "惠",
+    "靈": "灵",
+    "頓": "顿"
+  }
+}

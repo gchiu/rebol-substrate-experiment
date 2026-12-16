@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate GL-LANGUAGES-MANDARIN-01 lesson source, readings and audio alignment."""
+"""Validate all GL-LANGUAGES-MANDARIN-02 lessons, readings, narration and audio."""
 import importlib.util
 import json
 import sys
@@ -13,12 +13,11 @@ spec.loader.exec_module(mod)
 
 
 def main():
-    selection = mod.load_json(ROOT / "mandarin/selection.json")
-    lesson = mod.parse_lesson(ROOT / "mandarin/lessons/mandarin-01-day-01.glon")
     baseline = Path("/var/tmp/glon-fsi-vocab-01-preview")
-    derived = mod.build_derived_data(
-        lesson,
-        selection,
+    course_meta, records = mod.load_course_records()
+    derived = mod.build_course_derived(
+        course_meta,
+        records,
         mod.load_json(baseline / "lexicon.json"),
         mod.load_json(baseline / "audio/manifest.json"),
         baseline,
@@ -28,13 +27,30 @@ def main():
         for e in derived["errors"]:
             print(" -", e)
         return 1
+    lessons = []
+    for rec in derived["lessonRecords"]:
+        entry = rec["entry"]
+        d = rec["derived"]
+        sel = rec["selection"]
+        lessons.append({
+            "lessonId": entry["id"],
+            "cards": len(rec["lesson"]["cards"]),
+            "targetExpressions": len(sel["targetExpressions"]),
+            "narrationCards": d["narrationStats"]["cardsWithNarration"],
+            "narrationSegments": d["narrationStats"]["totalSegments"],
+            "mandarinSegments": d["narrationStats"]["mandarinSegments"],
+            "mandarinUniqueClips": d["narrationStats"]["mandarinUniqueClips"],
+            "cantoneseSegments": d["narrationStats"]["cantoneseSegments"],
+            "cantoneseUniqueClips": d["narrationStats"]["cantoneseUniqueClips"],
+            "bundleHash": rec["bundleHash"],
+        })
     ns = derived["narrationStats"]
     report = {
-        "cards": len(lesson["cards"]),
-        "targetExpressions": len(selection["targetExpressions"]),
+        "lessons": lessons,
+        "cards": sum(x["cards"] for x in lessons),
+        "targetExpressions": sum(x["targetExpressions"] for x in lessons),
         "lexiconEntries": len(derived["lexicon"]["words"]),
-        "alignedSlides": len(derived["lessonPhrases"]),
-        "requiredAudioResources": len(derived["neededAudio"]),
+        "requiredAudioResources": len(derived["audioFiles"]),
         "audioFilesLinked": len(derived["audioFiles"]),
         "missingAudio": derived["missingAudio"],
         "narrationCards": ns["cardsWithNarration"],
@@ -43,7 +59,7 @@ def main():
         "mandarinUniqueClips": ns["mandarinUniqueClips"],
         "cantoneseSegments": ns["cantoneseSegments"],
         "cantoneseUniqueClips": ns["cantoneseUniqueClips"],
-        "bundleHash": mod.fnv1a32(lesson["source"]),
+        "mandarinNarrationBytes": ns["mandarinBytes"],
     }
     print(json.dumps(report, ensure_ascii=False))
     print("MANDARIN_VALIDATION_OK")

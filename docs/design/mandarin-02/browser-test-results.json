@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "base": "https://preview.canto.tungjung.nz/experimental/mandarin-01",
+  "fixture": false,
+  "startedAt": "2026-12-16T01:21:03.192Z",
+  "desktopNarrationZhRequested": 50,
+  "desktop": {
+    "base": "https://preview.canto.tungjung.nz/experimental/mandarin-01",
+    "fixture": false,
+    "cards": 40,
+    "targetsVerified": 35,
+    "builds": 3,
+    "wordPopover": true,
+    "courseId": "yue-for-mandarin-01",
+    "lessonId": "mandarin-01-day-01",
+    "storagePrefix": "glon-scope:experimental_mandarin-01:",
+    "srsItems": 24,
+    "dueReview": 71,
+    "scopedKeys": 7,
+    "audioRequests": 235,
+    "consoleErrors": 0
+  },
+  "multiLesson": {
+    "lessons": {
+      "mandarin-02-day-01": {
+        "explains": 4,
+        "introduces": 12,
+        "listens": 6,
+        "recalls": 13,
+        "builds": 4,
+        "reviews": 1,
+        "completed": true
+      },
+      "mandarin-03-day-01": {
+        "explains": 3,
+        "introduces": 14,
+        "listens": 5,
+        "recalls": 13,
+        "builds": 4,
+        "reviews": 1,
+        "completed": true
+      },
+      "mandarin-04-day-01": {
+        "explains": 3,
+        "introduces": 10,
+        "listens": 8,
+        "recalls": 14,
+        "builds": 4,
+        "reviews": 1,
+        "completed": true
+      }
+    },
+    "srsKeys": 89,
+    "cumulativeReusedAudio": [
+      "fsi-01-01-1.wav",
+      "word-m4-goi1.wav"
+    ],
+    "separateLessonProgress": true,
+    "courseSeparation": true,
+    "consoleErrors": 0
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "noOverflowHome": true,
+    "noOverflowLesson": true,
+    "noOverflowLesson2": true,
+    "target": "你好",
+    "jyutping": "nei5 hou2",
+    "l2Target": "姓",
+    "l2Jyutping": "sing3",
+    "wordSheet": true,
+    "darkMode": true,
+    "consoleErrors": 0
+  },
+  "serviceWorker": {
+    "scope": "https://preview.canto.tungjung.nz/experimental/mandarin-01/",
+    "logs": 0
+  },
+  "finishedAt": "2026-12-16T01:22:10.357Z"
+}

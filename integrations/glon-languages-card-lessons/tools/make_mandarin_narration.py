@@ -27,6 +27,7 @@ import xml.sax.saxutils as sx
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
+COURSE = HERE / "mandarin/course.json"
 LESSON = HERE / "mandarin/lessons/mandarin-01-day-01.glon"
 AUDIO_DIR = HERE / "mandarin/audio/narration"
 MANIFEST = HERE / "mandarin/narration/manifest.json"
@@ -42,7 +43,7 @@ ENDPOINT = f"https://{REGION}.tts.speech.microsoft.com/cognitiveservices/v1"
 OUTPUT_FORMAT = "audio-24khz-48kbitrate-mono-mp3"
 REVISION = "mandarin-01a-narration-01"
 AZ_F0_LIMIT = 500_000
-LESSON_ID = "mandarin-01-day-01"
+COURSE_ID = "yue-for-mandarin-01"
 
 
 def sha256_text(text: str) -> str:
@@ -53,8 +54,8 @@ def resource_id(text: str) -> str:
     return "nar-zh-" + sha256_text(text)[:10]
 
 
-def parse_narration(lesson_path: Path):
-    """Return ordered list of (card_index, lang, text) from narrate directives."""
+def parse_narration(lesson_path: Path, lesson_id: str):
+    """Return ordered list of (lesson_id, card_index, lang, text) from narrate directives."""
     cards = 0
     out = []
     for raw in lesson_path.read_text(encoding="utf-8").splitlines():
@@ -75,11 +76,20 @@ def parse_narration(lesson_path: Path):
                 if ":" not in value:
                     raise SystemExit("narrate segment missing lang prefix: %r" % value)
                 lang, text = value.split(":", 1)
-                out.append((cards, lang.strip(), text.strip()))
+                out.append((lesson_id, cards, lang.strip(), text.strip()))
             continue
-        # Count card instructions by their known leading keywords.
         if re.match(r"^(explain|introduce|listen|recall|build|character|review)\b", line):
             cards += 1
+    return out
+
+
+def load_course_lessons():
+    data = json.loads(COURSE.read_text(encoding="utf-8"))
+    out = []
+    for entry in data.get("lessons", []):
+        out.append((entry["id"], HERE / "mandarin" / entry["lesson"]))
+    if not out:
+        raise SystemExit("course.json has no lessons")
     return out
 
 
@@ -142,23 +152,36 @@ def synthesize(text: str, out: Path, key: str, attempts: int = 6) -> float:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--lesson", default=str(LESSON))
+    ap.add_argument("--lesson", default="", help="optional single lesson path (default: all course.json lessons)")
     ap.add_argument("--force", action="store_true",
                     help="regenerate unapproved Mandarin narration clips (never teacher/approved)")
     ap.add_argument("--audit", action="store_true")
     args = ap.parse_args()
-    lesson = Path(args.lesson)
-    segments = parse_narration(lesson)
+    lesson_files = [(None, Path(args.lesson))] if args.lesson else load_course_lessons()
+    segments = []
+    per_lesson = {}
+    for lesson_id, lesson_path in lesson_files:
+        lid = lesson_id or "single-lesson"
+        parsed = parse_narration(Path(lesson_path), lid)
+        segments.extend(parsed)
+        per_lesson[lid] = {
+            "file": str(lesson_path),
+            "segments": len(parsed),
+            "mandarinSegments": sum(1 for _, _, l, _ in parsed if l == "zh"),
+            "cantoneseSegments": sum(1 for _, _, l, _ in parsed if l == "yue"),
+        }
     zh_texts = []
+    zh_first_lesson = {}
     seen = set()
     segment_chars = 0
-    for _, lang, text in segments:
+    for lesson_id, _, lang, text in segments:
         if lang != "zh":
             continue
         segment_chars += len(text)
         if text not in seen:
             seen.add(text)
             zh_texts.append(text)
+            zh_first_lesson[text] = lesson_id
     if not zh_texts:
         raise SystemExit("no zh narration segments found")
 
@@ -180,7 +203,7 @@ def main() -> int:
         if not entry or not path.exists() or path.stat().st_size <= 0 or entry.get("textHash") != sha256_text(text):
             missing.append(rid)
     if args.audit:
-        print(f"audit: {len(segments)} narration segments, {len(zh_texts)} unique Mandarin clips, "
+        print(f"audit: {len(lesson_files)} lessons, {len(segments)} narration segments, {len(zh_texts)} unique Mandarin clips, "
               f"{len(missing)} missing or mismatched")
         return 1 if missing else 0
 
@@ -195,6 +218,8 @@ def main() -> int:
     entries = []
     generated = []
     skipped = []
+    generated_chars = 0
+    generated_bytes = 0
     elapsed_total = 0.0
     requests = 0
     t_all = time.perf_counter()
@@ -236,7 +261,7 @@ def main() -> int:
             "region": REGION,
             "model": "",
             "revision": REVISION,
-            "lesson": LESSON_ID,
+            "lesson": zh_first_lesson[text],
             "phraseId": 0,
             "text": text,
             "textHash": th,
@@ -254,6 +279,8 @@ def main() -> int:
         }
         entries.append(entry)
         generated.append(rid)
+        generated_chars += len(text)
+        generated_bytes += len(data)
         print(f"  {rid}: {len(data)} bytes, {len(text)} chars, synth {synth_s:.2f}s", flush=True)
 
     # Keep entries for current zh_texts only, deterministic order.
@@ -285,8 +312,10 @@ def main() -> int:
     total_bytes = sum(int(e.get("bytes", 0)) for e in ordered)
     report = {
         "schema": "glon-mandarin-narration-generation-report",
-        "experiment": "GL-LANGUAGES-MANDARIN-01A",
-        "lessonId": LESSON_ID,
+        "experiment": "GL-LANGUAGES-MANDARIN-02",
+        "courseId": COURSE_ID,
+        "lessonCount": len(lesson_files),
+        "perLesson": per_lesson,
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "provider": "azure",
         "voice": VOICE,
@@ -295,17 +324,20 @@ def main() -> int:
         "region": REGION,
         "outputFormat": OUTPUT_FORMAT,
         "segmentCount": len(segments),
-        "mandarinSegmentCount": sum(1 for _, l, _ in segments if l == "zh"),
-        "cantoneseSegmentCount": sum(1 for _, l, _ in segments if l == "yue"),
+        "mandarinSegmentCount": sum(1 for _, _, l, _ in segments if l == "zh"),
+        "cantoneseSegmentCount": sum(1 for _, _, l, _ in segments if l == "yue"),
         "uniqueMandarinClips": len(zh_texts),
         "segmentCharacters": segment_chars,
         "uniqueClipCharacters": sum(len(t) for t in zh_texts),
+        "totalClips": len(ordered),
+        "totalBytes": total_bytes,
         "generatedClips": len(generated),
+        "generatedCharacters": generated_chars,
+        "generatedBytes": generated_bytes,
         "skippedClips": len(skipped),
         "apiRequests": requests,
         "elapsedSec": round(time.perf_counter() - t_all, 3),
         "synthesisSec": round(elapsed_total, 3),
-        "totalBytes": total_bytes,
         "estimatedDurationSec": round(sum(float(e.get("durationSec", 0)) for e in ordered), 3),
         "azureUsageBefore": usage_before,
         "azureUsageAfter": usage,
@@ -316,8 +348,8 @@ def main() -> int:
     }
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"\nwrote {len(ordered)} Mandarin narration entries -> {MANIFEST}")
-    print(f"generated {len(generated)}, skipped {len(skipped)}, unique chars {report['uniqueClipCharacters']}, "
-          f"bytes {total_bytes}, elapsed {report['elapsedSec']}s, usage {usage}")
+    print(f"lessons {len(lesson_files)}, generated {len(generated)}, skipped {len(skipped)}, "
+          f"new chars {generated_chars}, total bytes {total_bytes}, elapsed {report['elapsedSec']}s, usage {usage}")
     return 0
 
 

@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "base": "https://preview.canto.tungjung.nz/experimental/mandarin-01",
+  "fixture": false,
+  "startedAt": "2026-12-16T01:19:40.090Z",
+  "api": {
+    "lessons": [
+      "mandarin-01-day-01",
+      "mandarin-02-day-01",
+      "mandarin-03-day-01",
+      "mandarin-04-day-01"
+    ],
+    "perLesson": {
+      "mandarin-01-day-01": {
+        "cards": 40,
+        "zhSegments": 58,
+        "yueSegments": 27,
+        "zhClips": 50,
+        "yueClips": 15,
+        "bundleHash": "db74ac31"
+      },
+      "mandarin-02-day-01": {
+        "cards": 40,
+        "zhSegments": 58,
+        "yueSegments": 19,
+        "zhClips": 52,
+        "yueClips": 14,
+        "bundleHash": "de9876fd"
+      },
+      "mandarin-03-day-01": {
+        "cards": 40,
+        "zhSegments": 58,
+        "yueSegments": 19,
+        "zhClips": 47,
+        "yueClips": 14,
+        "bundleHash": "fb060219"
+      },
+      "mandarin-04-day-01": {
+        "cards": 40,
+        "zhSegments": 54,
+        "yueSegments": 18,
+        "zhClips": 42,
+        "yueClips": 10,
+        "bundleHash": "88dc1caf"
+      }
+    },
+    "sidecarCards": 160,
+    "zhSegments": 228,
+    "yueSegments": 83,
+    "zhClips": 173,
+    "yueClips": 53,
+    "manifestEntries": 253,
+    "voices": {
+      "experiment": "GL-LANGUAGES-MANDARIN-02",
+      "instructionLang": "zh",
+      "instructionVoice": "zh-CN-XiaoxiaoNeural",
+      "instructionRate": "-5%",
+      "instructionFormat": "audio-24khz-48kbitrate-mono-mp3",
+      "targetLang": "yue",
+      "targetVoice": "zh-HK-WanLungNeural",
+      "lessonCount": 4,
+      "cardsWithNarration": 160,
+      "totalSegments": 311,
+      "mandarinSegments": 228,
+      "mandarinUniqueClips": 173,
+      "cantoneseSegments": 83,
+      "cantoneseUniqueClips": 53,
+      "mandarinBytes": 9684432
+    },
+    "audioUrlsVerified": 226
+  },
+  "desktop": {
+    "card1Narration": "nar-zh-7bcf262572",
+    "speed075Narration": true,
+    "independentCantoneseReplay": true,
+    "recallPauseBeforeReveal": true,
+    "separateRevealAnswerAudio": true,
+    "instructionToggleSeparation": true,
+    "noEnglishNarration": true,
+    "consoleErrors": 0
+  },
+  "desktopNewLessons": {
+    "mandarin-02-day-01": {
+      "card1Narration": true,
+      "targetOnlyReplay": true,
+      "targetAudio": "word-sing3.wav",
+      "consoleErrors": 0
+    },
+    "mandarin-03-day-01": {
+      "card1Narration": true,
+      "targetOnlyReplay": true,
+      "targetAudio": "word-cm-120.wav",
+      "consoleErrors": 0
+    },
+    "mandarin-04-day-01": {
+      "card1Narration": true,
+      "targetOnlyReplay": true,
+      "targetAudio": "word-zoi3-gong2-jat1-ci3.wav",
+      "consoleErrors": 0
+    }
+  },
+  "mobile": {
+    "noOverflow": true,
+    "narrationPlays": true,
+    "targetOnlyReplay": true,
+    "speed075": true,
+    "settingsSeparated": true
+  },
+  "offline": {
+    "cache": {
+      "name": "glon-path-experimental_mandarin-01-20261216-mandarin-02",
+      "count": 32,
+      "narration": 6,
+      "target": true,
+      "controller": true
+    },
+    "malformed": false,
+    "narrationReplay": true,
+    "cantoneseReplay": true
+  },
+  "offlineNewLesson": {
+    "lessonId": "mandarin-02-day-01",
+    "cache": {
+      "name": "glon-path-experimental_mandarin-01-20261216-mandarin-02",
+      "count": 32,
+      "narration": 6,
+      "target": true,
+      "controller": true
+    },
+    "narrationReplay": true,
+    "cantoneseReplay": "word-sing3.wav"
+  },
+  "finishedAt": "2026-12-16T01:20:56.764Z"
+}

@@ -1,5 +1,13 @@
 # GL-LANGUAGES-MANDARIN-01 — 普通话使用者学粤语 (first-lesson prototype)
 
+> **Update 2026-12-16 — GL-LANGUAGES-MANDARIN-02:** the same preview tree now
+> contains lessons 1–4 (build `20261216-mandarin-02`, 160 cards, 46 targets,
+> 173 Mandarin narration clips, 80 shared Cantonese resources). See
+> `docs/design/GL-LANGUAGES-MANDARIN-02.md` for the current four-lesson state.
+> The 01/01A details below remain as historical milestone records where not
+> superseded.
+
+
 > **Update 2026-12-16 — GL-LANGUAGES-MANDARIN-01A:** spoken Mandarin
 > instructional narration is now included in the same preview tree (build
 > `20261216-mandarin-01a`), and the operator root route is active. See

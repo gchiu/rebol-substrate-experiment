@@ -1,5 +1,12 @@
 # GL-LANGUAGES-MANDARIN-01 — operator root Caddy activation runbook
 
+> **Update 2026-12-16 — GL-LANGUAGES-MANDARIN-02:** the preview root now holds
+> four lessons and build `20261216-mandarin-02`; the root Caddy route itself is
+> unchanged and was not reloaded for the content update. Where §4 asserts one
+> lesson, the current check expects four lessons (`mandarin-01-day-01` through
+> `mandarin-04-day-01`); see `docs/design/GL-LANGUAGES-MANDARIN-02.md`.
+
+
 Date: 2026-12-15
 Build: `20261215-mandarin-01`
 Target: `https://preview.canto.tungjung.nz/experimental/mandarin-01/`
@@ -132,7 +139,7 @@ check_code 200 "$EXP_STUDENT_AUTH" "$EXP/audio/fsi-01-01-1.wav"
 check_code 200 "$EXP_STUDENT_AUTH" "$EXP/bundles/mandarin-01-day-01.glon"
 
 curl -sS -u "$EXP_STUDENT_AUTH" "$EXP/student/curriculum.json" |
-  python3 -c 'import sys,json; d=json.load(sys.stdin); assert d["course"]["id"]=="yue-for-mandarin-01"; assert len(d["units"][0]["lessons"])==1; assert d["units"][0]["lessons"][0]["id"]=="mandarin-01-day-01"; print("mandarin curriculum OK")'
+  python3 -c 'import sys,json; d=json.load(sys.stdin); assert d["course"]["id"]=="yue-for-mandarin-01"; assert len(d["units"][0]["lessons"])==4; assert [x["id"] for x in d["units"][0]["lessons"]]==["mandarin-01-day-01","mandarin-02-day-01","mandarin-03-day-01","mandarin-04-day-01"]; print("mandarin curriculum OK")'
 
 # Existing vocabulary preview, shared preview and production must remain healthy.
 check_code 200 "$EXP_STUDENT_AUTH" "$BASE/experimental/vocabulary-01/student/"
