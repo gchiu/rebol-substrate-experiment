@@ -1,0 +1,10 @@
+== before 10:36:52
+24861M 13572M  65%
+tmp 210M 22%
+Mem: used 1283 avail 690
+Swap: used 1343 avail 
+== after 10:37:28
+24843M 13589M  65%
+tmp 210M 22%
+Mem: used 1277 avail 696
+Swap: used 1298 avail 

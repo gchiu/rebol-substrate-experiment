@@ -1,0 +1,34 @@
+== before 10:36:52
+24861M 13572M  65%
+tmp 210M 22%
+Mem: used 1283 avail 690
+Swap: used 1343 avail 
+still running: 0
+0
+  db glon-card-accounts-stage/candidate-pilot-10/private-card-accounts/accounts.db ok
+candidate-pilot-10: {"target": "/var/tmp/glon-card-accounts-stage/candidate-pilot-10", "files": 4465, "counts": {"archive": 9, "retained-copy": 4452, "git": 0, "dropped-throwaway": 4, "symlink": 0}, "bytes": {"archive": 9798621, "retained-copy": 314623096, "git": 0, "dropped-throwaway": 1745, "symlink": 0}}
+  archived 519178 bytes (8 files), verified byte-identical
+  removed /var/tmp/glon-card-accounts-stage/candidate-pilot-10
+  db glon-account-management-01-preview/private-card-accounts/accounts.db ok
+glon-account-management-01-preview: {"target": "/var/tmp/glon-account-management-01-preview", "files": 4458, "counts": {"archive": 10, "retained-copy": 4445, "git": 0, "dropped-throwaway": 3, "symlink": 0}, "bytes": {"archive": 1667250, "retained-copy": 314530250, "git": 0, "dropped-throwaway": 41, "symlink": 0}}
+  archived 106703 bytes (10 files), verified byte-identical
+  removed /var/tmp/glon-account-management-01-preview
+== after 10:37:28
+24843M 13589M  65%
+tmp 210M 22%
+Mem: used 1277 avail 696
+Swap: used 1298 avail 
+drwx------ 4096 .
+drwxrwxr-x 4096 ..
+-rw------- 25828067 candidate-pilot-06-unique.tar.gz
+-rw------- 4712552 candidate-pilot-07-unique.tar.gz
+-rw------- 4767114 candidate-pilot-08-unique.tar.gz
+-rw------- 4923262 candidate-pilot-09-unique.tar.gz
+-rw------- 519178 candidate-pilot-10-unique.tar.gz
+-rw------- 106703 glon-account-management-01-preview-unique.tar.gz
+-rw------- 521238 manifest-candidate-pilot-10.txt
+-rw------- 520518 manifest-glon-account-management-01-preview.txt
+-rw------- 32862 manifest-pilot-06.txt
+-rw------- 5317 manifest-pilot-07.txt
+-rw------- 1957 manifest-pilot-08.txt
+-rw------- 1758 manifest-pilot-09.txt
