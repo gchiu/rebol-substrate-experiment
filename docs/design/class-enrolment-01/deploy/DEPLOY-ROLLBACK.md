@@ -1,23 +1,26 @@
-# Class enrolment candidate — deployment, tutorial and rollback procedure (prepared, not deployed)
+# Class enrolment candidate — deployment, tutorial, rollback and recovery procedure (prepared, not deployed)
 
-Candidate: `docs/design/class-enrolment-01/candidate` (build `20261216-srs9-pilot-12`, extended by GL-LANGUAGES-CLASS-ENROLMENT-01A with supplementary access and mutable-inode isolation enforcement, and by GL-LANGUAGES-MANDARIN-03 with the integrated `/courses/mandarin/` Mandarin edition shell).
+Candidate: `docs/design/class-enrolment-01/candidate` (build `20261216-srs9-pilot-12`, extended by GL-LANGUAGES-CLASS-ENROLMENT-01A with supplementary access and mutable-inode isolation enforcement, GL-LANGUAGES-MANDARIN-03 with `/courses/mandarin/`, and final release corrections F1–F6).
 Baseline: independently accepted published Pilot-11 (`20261215-srs9-pilot-11`).
 No production/live deployment has been performed for this candidate.
 
-## Genuine versioned tutorial packages (required before deploy)
+## Genuine versioned tutorial packages (production validation; F1/F6)
 
-The deploy script **requires** genuine Pilot-12 tutorial packages in the candidate overlay and verifies them with `deploy/validate_tutorial.py`; it never `sed`-relabels the Pilot-11 tutorial. The final Pilot-12 tutorial content is produced/verified separately (Claude) and installed into these exact paths before a classroom deploy:
+The candidate overlay carries both genuine Claude tutorial packages (copied from
+`acct-r/runtime` `71e6b6d9`; the final Pilot-12 captures, `tut-20261217a` English
+and `tut-20261217a-zh` Simplified-Chinese Mandarin, with real screenshots, real
+MP4 walkthroughs and VTT captions):
 
 ```text
 candidate/web/student/tutorial.html
 candidate/web/student/tutorial/TESTED-BUILD.json
 candidate/web/student/tutorial/tutorial.css
-candidate/web/student/tutorial/img/*.png                 # >= 30 screenshots
-candidate/web/student/tutorial/video/walkthrough.mp4
+candidate/web/student/tutorial/img/*.png                 # real screenshots
+candidate/web/student/tutorial/video/walkthrough.mp4     # real video stream
 candidate/web/student/tutorial/video/walkthrough-poster.png
 candidate/web/student/tutorial/video/walkthrough.vtt     # captions
 
-candidate/web/courses/mandarin/student/tutorial.html     # separate Simplified-Chinese Mandarin tutorial
+candidate/web/courses/mandarin/student/tutorial.html
 candidate/web/courses/mandarin/student/tutorial/TESTED-BUILD.json
 candidate/web/courses/mandarin/student/tutorial/tutorial.css
 candidate/web/courses/mandarin/student/tutorial/img/*.png
@@ -26,28 +29,64 @@ candidate/web/courses/mandarin/student/tutorial/video/walkthrough-poster.png
 candidate/web/courses/mandarin/student/tutorial/video/walkthrough.vtt
 ```
 
-Validation requirements (enforced by `validate_tutorial.py`):
+The Mandarin edition header in
+`candidate/web/courses/mandarin/student/index.html` has a visible working
+Simplified-Chinese `教程` link to `tutorial.html`.
 
-- Both `tutorial.html` files name the exact classroom build `20261216-srs9-pilot-12` and contain neither `20261215-srs9-pilot-11` nor the old tutorial asset version `tut-20261216a`.
-- English required sections include the password section (`Your password`, `Changing your password`, `If you forget your password`, `Change temporary password`, `Password change required before studying`, `Devices that are offline`) plus `Your class` and `Supplementary course`, as well as the existing guide sections in `tests/tutorial.js`.
-- Mandarin tutorial is Simplified Chinese (`<html lang="zh-Hans">`, metadata `"language": "zh-Hans"`) and contains the class, supplementary and password sections (`班级`, `补充`, `密码`).
-- Mandarin metadata declares the operator-approved Mandarin narration voice: `"narration": {"voice": "zh-CN-XiaoxiaoNeural", "rate": "-5%", "lang": "zh"}`.
-- Each `TESTED-BUILD.json` has a new `asset_version` (not `tut-20261216a`), `"classroom_player": {"build": "20261216-srs9-pilot-12"}`, a title not naming Pilot-11, and `checks` recording passing `tests/tutorial.js` and `tools/check_tutorial.py` results.
-- Each `TESTED-BUILD.json` `assets` map uses paths relative to the student directory (`tutorial.html`, `tutorial/img/...`, `tutorial/video/...`, `tutorial/tutorial.css`) with matching SHA-256 for every listed file; required video/poster/captions/CSS/HTML and at least 30 screenshot PNGs are present and referenced by the HTML.
-- Deploy copies both packages into the new web tree (`web/student/...` and `web/courses/mandarin/student/...`) without mutating the live tree until the swap, then validates the installed copies again and smoke-tests both served tutorials.
+`deploy/validate_tutorial.py` in production mode (the default used by
+`deploy-class-enrolment-01.sh`) requires:
+
+- exact classroom build id (`20261216-srs9-pilot-12`), a new `asset_version`
+  (not `tut-20261216a`), no Pilot-11 build/asset strings;
+- every asset SHA-256 in `TESTED-BUILD.json` relative to `student/`; required
+  HTML/CSS/video/poster/captions and >=30 referenced screenshots; >=20 distinct
+  screenshot hashes;
+- real PNG dimensions/file sizes (rejects 1x1 synthetic PNGs);
+- real MP4 boxes (`ftyp`/`moov`/`mdat`), duration 60–120 s English or 60–240 s
+  Mandarin, recognised video codec/samples, and a real Mandarin narration audio
+  stream (codec/samples); rejects fake/short MP4 fixtures;
+- real WEBVTT captions: >=20 ordered, non-overlapping cues with non-empty text,
+  covering the video duration; Mandarin captions contain Chinese text;
+- required English sections (password terms plus `Your class` and
+  `Supplementary course`) and Simplified-Chinese Mandarin `lang="zh-Hans"`,
+  language `zh-Hans`, Chinese class/supplementary/password content and accepted
+  narration metadata `voice: zh-CN-XiaoxiaoNeural`, `rate: -5%`, `lang: zh`;
+- `checks`: passing full `tests/tutorial.js` (>=20) and
+  `tools/check_tutorial.py` (>=12) results with no FAIL, plus `frame_review`;
+- `browser_evidence`: JSON object with `result: PASS`, `browser`, `url` ending
+  at the matching tutorial path, `build` equal to the classroom build,
+  `captured_at`, `checks_passed == checks_total >= 20`, `log_path` (under
+  `tutorial/`, included in `assets` with `log_sha256`) and a hashed browser log
+  containing PASS and the check count;
+- rejection of synthetic/rehearsal fixture markers and fixture asset names.
+
+**Rehearsal fixtures are separate**: `--rehearsal-fixture` accepts only packages
+explicitly marked `"rehearsal_fixture": true` with `REHEARSAL FIXTURE ONLY -
+NOT PRODUCTION EVIDENCE` checks, performing structural/hash checks without
+media/browser evidence. The production deployment path never passes that flag
+and rejects synthetic fixtures before any change. Deployment mechanics
+rehearsal sets `DEPLOY_REHEARSAL_FIXTURES=1` only with an empty `DEPLOY_UNIT` and
+non-live root; production deploy must not set it.
+
+**Claude refresh pending after F6/F5 header/message changes**: the genuine
+packages need affected screenshots (Mandarin header pages and English
+`d41-mandarin-edition.png`/`d44-supplementary-revoked.png` as applicable),
+`classroom_player.application_sha256` hashes (`student/cloud.js`,
+`courses/mandarin/student/cloud.js`, `courses/mandarin/student/index.html`),
+fresh passing Mandarin check results and the new hashed `browser_evidence` logs
+for both packages, then regenerated `TESTED-BUILD.json` and candidate
+`SHA256SUMS`. Do not fabricate or relabel verification evidence. Until that
+refresh, production preflight correctly refuses the candidate.
 
 ## Integrated Mandarin edition (`/courses/mandarin/`)
 
-The candidate overlay contains the mutable Simplified-Chinese Mandarin edition shell under `web/courses/mandarin/` (student/account/cloud/lesson scripts, four existing lesson bundles, curriculum/lexicon/narration sidecars, audio manifest and deploy metadata) but does **not** duplicate shared audio, fonts, characters, libs, WASM or the 173 Mandarin narration MP3s. Preflight verifies the shell metadata (four accepted lessons, course id/path, narration voice/rate/format), candidate `SHA256SUMS`, the builder tool and the 173 source narration clips.
-
-During build the script copies the shell into `NEWWEB`, runs mutable-inode isolation `ensure`, then runs:
-
-```sh
-python3 integrations/glon-languages-card-lessons/tools/build_mandarin_edition.py \
-  --web-root NEWWEB --install-assets-only
-```
-
-That installs the 80 shared Cantonese audio files and WASM/libs/fonts/characters as immutable hard links from `NEWWEB` and copies the 173 accepted narration MP3s from the repository source. The post-build isolation `check` covers the edition too. The smoke test verifies `/courses/mandarin/student/curriculum.json` and `/courses/mandarin/audio/manifest.json` after restart (in addition to the build string, password endpoint, class API and tutorial checks). Rollback restores the Pilot-11 web tree (removing `/courses/mandarin/`).
+The candidate shell contains the mutable Simplified-Chinese account/client and
+four accepted lessons (`deploy-meta.json`), but not duplicated shared audio,
+fonts, characters, libs, WASM or 173 narration MP3s. Build copies the shell into
+`NEWWEB`, runs mutable-inode isolation `ensure`, installs shared assets + 173
+narration copies with `build_mandarin_edition.py --install-assets-only`, runs
+isolation `check`, and smoke-tests `/courses/mandarin/` lessons/audio and both
+tutorials. Rollback restores Pilot-11 web (removing `/courses/mandarin/`).
 
 ## Preflight (no changes)
 
@@ -56,45 +95,100 @@ bash docs/design/class-enrolment-01/deploy/deploy-class-enrolment-01.sh \
   docs/design/class-enrolment-01/deploy/LIVE-SRC-TREE
 ```
 
-`LIVE-SRC-TREE` is built from Git and must contain the full candidate overlay plus the genuine English and Mandarin tutorial packages. Preflight verifies:
+Preflight refuses if an incomplete deploy/rollback marker exists. It verifies
+candidate inputs, tutorial packages (production validator by default), build
+string, Mandarin metadata and 173 narration source clips, candidate
+`SHA256SUMS`, live baseline (published Pilot-11 upgrade OR known Pilot-12
+candidate forward-recovery), free space; then prints plan and exits without
+changes unless `--apply`.
 
-- live files are the exact published Pilot-11 baseline (or a known deployed Pilot-12 candidate for forward recovery);
-- candidate `SHA256SUMS`, build string, Mandarin metadata and source narration;
-- both tutorial packages pass `validate_tutorial.py`;
-- `/var/tmp` free space.
+## Fail-closed deploy / forward recovery (F2/F4)
 
-The script shares only immutable assets and runs `scripts/glon_mutable_isolation.py ensure` on the new web tree before any mutable edit, `check` after edits, and verifies the installed app has an independent inode (see `docs/design/GL-LANGUAGES-PREVIEW-ISOLATION-RULE.md`). It then prints the plan and exits without touching anything unless `--apply` is given.
+Deploy (`--apply`) ordering:
 
-## Deploy / forward recovery
+1. Build `NEWWEB` beside live with immutable hardlinks and independent mutable
+   copies; verify isolation and installed tutorials; live still untouched.
+2. Back up the existing app to `app9457.glon.pre-class-enrolment-TS`, then write
+   atomic `DEPLOY-INCOMPLETE.json` (mode, TS, new build/app hash, previous
+   app/version hashes, backup/new-web paths, `allow_complete_forward: false`).
+3. Stop service; back up DB with SQLite backup API + integrity check.
+4. Atomically replace app with candidate app (candidate enforces auth even
+   before web swap). If interrupted here, no unguarded Pilot-11 is introduced.
+5. Swap web by rename: live `web` → `web.pre-class-enrolment-TS`, then `NEWWEB`
+   → `web`. A gap has no live web tree (fail closed).
+6. Start and smoke-test version, password endpoint, class API, Mandarin edition
+   and served tutorials. Smoke failure stops the service and leaves the marker
+   for recovery. After smoke passes, marker is atomically updated
+   `allow_complete_forward: true`.
+7. Drop rollback guards last (after new app/web installed/smoke-verified).
+8. Write `LAST-DEPLOY-class-enrolment`, `LAST-DEPLOY-MODE`; only a
+   `pilot-11-upgrade` writes `LAST-PILOT11-ROLLBACK-TIMESTAMP`. Remove marker.
+9. Output: `pilot-11-upgrade` prints the matching Pilot-11 rollback timestamp;
+   `forward-recovery` explicitly prints **no new Pilot-11 rollback point
+   created** and preserves the previous Pilot-11 backup timestamp, never
+   recommending the candidate backup as a Pilot-11 rollback (F2).
 
-Deploy backs up the live DB with SQLite's backup API and integrity check, backs up the live app, verifies the live app/web baseline hashes did not drift while building, drops any `rollback_must_change_guard` / `rollback_course_enrolment_guard_*` (including `_del`) triggers from an earlier rollback, swaps app and web by rename, starts the service and checks the build, password endpoint, class API, Mandarin edition and genuine served tutorial packages.
+Production recovery strategy: production has historical progress for 224
+archived and 28 quarantined accounts, so Pilot-11 rollback is always refused by
+the B1 eligibility guard; **forward recovery** (`deploy-class-enrolment-01.sh
+SRC --apply` over the existing candidate, preserving the DB) is the production
+recovery path. No student/account/credential/enrolment/progress records are
+changed by deploy or recovery.
 
-**Forward recovery over an existing candidate**: the same deploy script accepts a live known Pilot-12 candidate (`forward-recovery` mode) as well as Pilot-11. After a refused unsafe rollback, keep the corrected candidate running or re-run the deploy with the corrected candidate source to replace app/web while preserving the database. No student status is changed.
+## Rollback (B1 guard; F3 fail-closed)
 
-## Rollback (preserves data, refuses read/write exposure unconditionally)
+`rollback-class-enrolment-01.sh TS [--allow-active-nonenglish] [--allow-supplementary]`
+validates that `TS` names a real published Pilot-11 app/web backup BEFORE
+stopping the candidate (a forward-recovery backup is refused as not a Pilot-11
+rollback point). It then performs read-only B1 eligibility preflight while the
+candidate runs; refusal leaves candidate files/DB/sessions/service untouched.
 
-`rollback-class-enrolment-01.sh TS [--allow-active-nonenglish] [--allow-supplementary]` restores Pilot-11 app/web by rename and keeps the failed tree as `web.failed-class-enrolment-TS` and failed app as `app9457.glon.failed-class-enrolment-TS`. The DB is not restored; student records, passwords, sessions history, primary/supplementary enrolments, progress and SRS rows remain. **Student account status is never temporarily changed.**
+B1 unconditional refusal: any preserved `student_lessons` row belonging to an
+inactive/quarantined/missing account, or to an active student outside every
+active authorised course (active primary in active class/active edition, or
+active supplementary with active edition), blocks rollback with no flag
+override. Student status is never changed; records, passwords, enrolments,
+supplementary history and progress are preserved. Flags are acknowledgements
+only for otherwise-safe fully authorised configurations.
 
-Because Pilot-11 has no class/course-access enforcement (including read-side `/api/sync?course=`), rollback **unconditionally refuses, with no override flag**, when any preserved `student_lessons` row:
+After stopping the service, `rollback_guard.py apply`:
 
-- belongs to an inactive/quarantined or missing student account (a later teacher reactivation would expose it); or
-- belongs to an active student and is outside every active authorised course: active primary enrolment in an active class with an active course edition, or active supplementary grant with an active course edition.
+1. Writes atomic `ROLLBACK-INCOMPLETE.json`.
+2. Opens SQLite with `PRAGMA locking_mode=EXCLUSIVE`, `BEGIN EXCLUSIVE`; repeats
+   eligibility check under lock. Refusal rolls back and removes the marker
+   (shell restarts the candidate).
+3. Revokes all active sessions and installs INSERT/UPDATE/DELETE
+   `student_lessons` guards, then **COMMITs while retaining the exclusive SQLite
+   lock**. Guards/session revocation are durable BEFORE any Pilot-11 file
+   appears.
+4. Atomically replaces app with Pilot-11 app (preserving failed candidate app),
+   then renames web to failed and Pilot-11 web into place, still holding the
+   SQLite lock. Interruption before COMMIT leaves candidate files untouched;
+   interruption after COMMIT leaves Pilot-11 guarded and sessions revoked — it
+   can never serve unguarded Pilot-11 (F3). Marker remains for recovery.
+5. On success removes marker; shell starts Pilot-11 and smoke-checks endpoints.
 
-This explicitly covers ended primary enrolments, transferred-back / previous-primary-course history, revoked supplementary progress, archived classes and unassigned students. This reproduces and blocks the two independent B1 exposure cases (`/api/sync?course=` could serve ended-enrolment or transferred-back history). No allow flag can override exposure.
+## Explicit interrupted-operation recovery (F4)
 
-The acknowledgement flags apply **only** to otherwise-safe preserved configurations (all progress authorised) and never override exposure:
+`recover-class-enrolment-01.sh` (dry-run plan) /
+`recover-class-enrolment-01.sh --apply` reads `DEPLOY-INCOMPLETE.json` or
+`ROLLBACK-INCOMPLETE.json`:
 
-- `--allow-active-nonenglish`: active primary enrolment uses a non-default course;
-- `--allow-supplementary`: `supplementary_course_access` rows (active or historical) or authorised supplementary-course progress exist.
+- Interrupted deploy before allowed completion: restores previous app and web
+  from pre-deploy backups (keeping any rollback guards intact), moves partial/new
+  trees aside, removes marker, leaves service stopped; rerun the deploy.
+  Interrupted deploy after smoke (`allow_complete_forward: true`): finishes
+  forward deployment (drops guards, writes markers, removes marker).
+- Interrupted rollback before COMMIT: no Pilot-11 file was switched; verifies
+  candidate files, removes marker; retry rollback or forward deploy.
+  Interrupted rollback after COMMIT: completes guarded Pilot-11 switch,
+  re-asserts session revocation and all 3 guards atomically, removes marker.
 
-Atomicity: a read-only preflight refuses while the candidate is still running and untouched. After stopping the service, `rollback_guard.py apply` acquires SQLite `BEGIN EXCLUSIVE`, repeats the eligibility check on the live DB, then revokes **all active sessions**, installs `student_lessons` BEFORE INSERT/UPDATE/DELETE triggers that admit writes only for an active student with an active primary or active supplementary course authorisation, and switches app/web by rename while the exclusive lock is held; only then commits. If the locked re-check or file switch fails, files/DB are left unchanged (and the service is restarted) and refusal leaves the candidate intact. If a lock-time refusal occurs the candidate files remain untouched.
-
-Re-deploying the corrected Pilot-12 candidate (forward recovery) drops the guards and restores HTTP 403 read/write enforcement.
-
-The rehearsal covers:
-
-- the two Claude B1 exposure cases plus revoked supplementary progress, inactive/quarantined progress, archived-class/unassigned history and teacher reactivation;
-- every flag combination refused without changing candidate files/triggers/DB/sessions;
-- locked eligibility change detected under `BEGIN EXCLUSIVE` and refused atomically;
-- safe allowed rollback with only authorised configurations, all active sessions revoked, old sessions invalid, fresh logins working, write guards blocking unassigned/revoked-course writes and DELETE, all records/passwords/enrolments/progress preserved, and inactive status unchanged;
-- forward recovery over existing candidate after refused rollback and forward re-deploy over rolled-back Pilot-11 (guards dropped, 403 restored, progress preserved).
+Recovery leaves the service stopped (fail closed). Rehearsal
+`tests/class-enrolment-01/rollback_rehearsal.py` interrupts deploy at
+marker/db-backup/app-swap/web-old-move/web-swap/after-smoke/before- and
+after-guard-drop points and rollback at before-commit/after-commit/app-swap/
+web-old-move/web-swap points, verifying fail-closed state, recovery, rerun,
+forward recovery after rollback recovery, preserved accounts/credentials/
+enrolments/progress, and rehearsal-only fixture rejection by production
+validation.

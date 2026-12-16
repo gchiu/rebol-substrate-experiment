@@ -19,9 +19,13 @@ PASS: tutorial regression requirements include: Password change required before 
 PASS: tutorial regression requirements include: Devices that are offline
 PASS: tutorial regression requirements include: Your class
 PASS: tutorial regression requirements include: Supplementary course
-PASS: genuine tutorial package validator exists with build/hash/video/caption/Mandarin checks
+PASS: genuine tutorial package validator exists with build/hash/media/browser/Mandarin checks
+PASS: candidate carries both genuine Claude tutorial packages and Mandarin header link
+PASS: genuine tutorial metadata names Pilot-12 build/assets: student
+PASS: genuine tutorial metadata names Pilot-12 build/assets: student
 PASS: deploy never sed-relabels student/tutorial.html
 PASS: deploy requires verified English and Simplified-Chinese Mandarin tutorial packages
+PASS: edition-lock messages omit empty brackets
 PASS: preview web tree contains no symlinks (shared assets are direct/hardlinked)
 PASS: preview root and Mandarin edition required shared assets all present
 PASS: Mandarin edition manifest/audio counts intact in preview
@@ -31,9 +35,12 @@ PASS: Mandarin builder source narration/curriculum assets complete
 PASS: preview config/web has no references to obsolete environments
 PASS: preview database is the clean independent synthetic baseline
 PASS: deploy preflight checks live baseline and Mandarin assets and supports forward recovery
+PASS: deploy writes atomic incomplete marker and drops guards only after smoke
+PASS: recovery procedure script/helper exists with explicit apply
 PASS: rollback unconditionally refuses inactive/unauthorised read exposure with no flag override
+PASS: rollback commits guards/session revocation before file switch (F3 fail-closed)
 PASS: rollback script uses read-only preflight then locked atomic apply
-PASS: rollback rehearsal proves Claude B1 cases, locked recheck, guards and forward recovery
+PASS: rollback rehearsal proves Claude B1, synthetic rejection, interruptions and recovery
 PASS: final acceptance preparation report exists with G13 checklist
-PASSED 37 checks
+PASSED 44 checks
 CLASS_MANDARIN_PRE_ACCEPTANCE_OK

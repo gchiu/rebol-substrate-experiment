@@ -1,8 +1,14 @@
-== deploy preflight against repository candidate (final tutorial packages not yet produced) ==
-STOP: missing /home/graham/repos/glon-acct-r/docs/design/class-enrolment-01/candidate/web/student/tutorial.html
+== production validator + production deploy preflight against repository candidate ==
+STOP: tutorial package invalid: English TESTED-BUILD.json has no actual browser_evidence object
+STOP: tutorial package invalid: English TESTED-BUILD.json has no actual browser_evidence object
+STOP: candidate tutorial package is not a genuine versioned Pilot-12 package with valid media and browser/test evidence (English + Simplified-Chinese Mandarin)
 
-== deploy preflight dry run with synthetic contract-valid English+Mandarin tutorial fixture (rehearsal only; not final content) ==
-tutorial packages ok: English asset_version=tut-20261216p12; Mandarin asset_version=tut-20261216p12-zh
-preflight ok: live pilot-11-upgrade, candidate 20261216-srs9-pilot-12, genuine English+Mandarin tutorial packages verified, 13104 MB free
-plan: build /var/tmp/p12-deploy-evidence-isfa_hsy/root/web.pilot12-20261216T203759Z from candidate + verified tutorial packages; back up app and DB; drop rollback guards; swap app/web; start; smoke test
+== production path rejects synthetic rehearsal fixture; rehearsal-only mode is separate ==
+-- production deploy preflight (no rehearsal env) rc 1
+STOP: tutorial package invalid: English package contains synthetic/rehearsal fixture marker 'rehearsal_fixture'; production deployment requires genuine tutorial packages
+STOP: candidate tutorial package is not a genuine versioned Pilot-12 package with valid media and browser/test evidence (English + Simplified-Chinese Mandarin)
+-- rehearsal-fixture deploy preflight (DEPLOY_REHEARSAL_FIXTURES=1, empty unit, temp root) rc 0
+REHEARSAL-ONLY tutorial fixture validated (NOT production evidence): English asset_version=tut-20261216p12; Mandarin asset_version=tut-20261216p12-zh
+preflight ok: live pilot-11-upgrade, candidate 20261216-srs9-pilot-12, REHEARSAL-ONLY tutorial fixture validated (NOT production evidence), 12464 MB free
+plan: build /var/tmp/p12-f1-evidence-7a0twfwh/root/web.pilot12-20261216T221304Z; back up app/DB; install candidate app atomically; swap web; start; smoke test; drop rollback guards last
 dry run: nothing changed

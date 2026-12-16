@@ -56,6 +56,8 @@ PASS: Chinese lesson player UI contains: 深色模式
 PASS: Chinese lesson player UI contains: 显示答案
 PASS: Chinese lesson player UI contains: 完成本课
 PASS: index is zh-Hans with account badge, cloud slot and cloud.js
+PASS: Mandarin header has visible working Simplified-Chinese tutorial link
+PASS: edition-lock messages omit empty brackets in English and Mandarin
 PASS: Mandarin path-scoped service worker registration and cache
 PASS: deploy preflight/install includes Mandarin shell, asset installer and smoke tests
 PASS: rollback keeps supplementary/revoked/inactive read-side refusal and INSERT/UPDATE/DELETE write guards
@@ -68,6 +70,6 @@ PASS: preview edition shares immutable asset hardlink: glon-constrained.wasm
 PASS: preview edition shares immutable asset hardlink: fonts/VF-Canto-Large_monochrome.ttf
 PASS: preview edition shares immutable asset hardlink: characters/vendor/hanzi-writer.min.js
 PASS: preview full-tree mutable isolation check passes
-PASS: preview edition incremental independent storage < 15 MiB
-PASSED 71 checks
+PASS: preview edition incremental independent storage < 25 MiB
+PASSED 73 checks
 CLASS_MANDARIN_EDITION_OK

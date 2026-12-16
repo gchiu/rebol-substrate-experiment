@@ -51,12 +51,17 @@ WEB_FILES = ["classroom/progress.html", "student/app.js", "student/cloud.js",
              "student/index.html", "student/style.css", "version.js", "sw.js"]
 DEPLOY = ROOT / "docs/design/class-enrolment-01/deploy/deploy-class-enrolment-01.sh"
 ROLLBACK = ROOT / "docs/design/class-enrolment-01/deploy/rollback-class-enrolment-01.sh"
+RECOVER = ROOT / "docs/design/class-enrolment-01/deploy/recover-class-enrolment-01.sh"
 GUARD = ROOT / "docs/design/class-enrolment-01/deploy/rollback_guard.py"
 VALIDATOR = ROOT / "docs/design/class-enrolment-01/deploy/validate_tutorial.py"
+REHEARSAL_ENV = {"DEPLOY_REHEARSAL_FIXTURES": "1", "DEPLOY_REHEARSAL": "1"}
 CANDIDATE = ROOT / "docs/design/class-enrolment-01/candidate"
 PILOT11_APP = ROOT / "docs/design/account-management-01a/candidate/app9457.glon"
 NEW = "20261216-srs9-pilot-12"
 OLD = "20261215-srs9-pilot-11"
+APP11 = "0c2f97dd1db741b3eae7d6f3d3121eb89663b0a0ea42ce8bf9e9b0888f7acfb8"
+CORE_TABLES = ["students", "class_enrolments", "classes", "student_lessons",
+               "supplementary_course_access", "student_password_state", "password_events"]
 FAILS = []
 PASSES = 0
 
@@ -134,11 +139,13 @@ class Server:
         self.out.close()
 
 
-def run_script(script, args, root, allow_fail=False):
+def run_script(script, args, root, allow_fail=False, extra_env=None):
     env = dict(os.environ)
     env["DEPLOY_ROOT"] = str(root)
     env["DEPLOY_UNIT"] = ""
     env["DEPLOY_PORT"] = "0"
+    if extra_env:
+        env.update({k: str(v) for k, v in extra_env.items()})
     p = subprocess.run(["bash", str(script), *[str(a) for a in args]], env=env, text=True,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if p.returncode != 0 and not allow_fail:
@@ -146,9 +153,34 @@ def run_script(script, args, root, allow_fail=False):
     return p
 
 
-def run_guard(args, allow_fail=False):
+def run_deploy(args, root, allow_fail=False, production=False, extra_env=None):
+    env = {} if production else dict(REHEARSAL_ENV)
+    if extra_env:
+        env.update(extra_env)
+    return run_script(DEPLOY, args, root, allow_fail=allow_fail, extra_env=env)
+
+
+def run_recover(root, apply=True, allow_fail=False):
+    args = ["--apply"] if apply else []
+    return run_script(RECOVER, args, root, allow_fail=allow_fail)
+
+
+def run_validator(web_root, rehearsal=False, allow_fail=False):
+    args = ([sys.executable, "-I", str(VALIDATOR)] +
+            (["--rehearsal-fixture"] if rehearsal else []) +
+            [str(web_root), NEW])
+    p = subprocess.run(args, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if p.returncode != 0 and not allow_fail:
+        raise RuntimeError(f"validator failed: {p.stdout}")
+    return p
+
+
+def run_guard(args, allow_fail=False, extra_env=None):
+    env = dict(os.environ)
+    if extra_env:
+        env.update({k: str(v) for k, v in extra_env.items()})
     p = subprocess.run([sys.executable, "-I", str(GUARD), *[str(a) for a in args]], text=True,
-                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
     if p.returncode != 0 and not allow_fail:
         raise RuntimeError(f"{GUARD} failed: {p.stdout}")
     return p
@@ -275,9 +307,11 @@ def write_tutorial_package(student_dir, base_name, lang, build, asset_version, t
         "asset_version": asset_version,
         "captured_at": "2026-12-16 UTC synthetic deployment fixture",
         "classroom_player": {"build": build},
+        "rehearsal_fixture": True,
         "checks": {
-            "tests/tutorial.js": "PASS synthetic fixture (not final tutorial)",
-            "tools/check_tutorial.py": "PASS synthetic fixture (not final tutorial)",
+            "tests/tutorial.js": "REHEARSAL FIXTURE ONLY - NOT PRODUCTION EVIDENCE",
+            "tools/check_tutorial.py": "REHEARSAL FIXTURE ONLY - NOT PRODUCTION EVIDENCE",
+            "frame_review": "REHEARSAL FIXTURE ONLY - NOT PRODUCTION EVIDENCE",
         },
         "assets": assets,
     }
@@ -296,6 +330,11 @@ def make_src(td, name="src"):
                            "tut-20261216p12-zh", "GL-LANGUAGES-PILOT-12 简明中文教程（合成测试）",
                            {"language": "zh-Hans",
                             "narration": {"voice": "zh-CN-XiaoxiaoNeural", "rate": "-5%", "lang": "zh"}})
+    cand = src / "candidate"
+    lines = []
+    for f in sorted(p for p in cand.rglob("*") if p.is_file() and p.name != "SHA256SUMS"):
+        lines.append("%s  %s" % (sha256(f), f.relative_to(cand).as_posix()))
+    (cand / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return src
 
 
@@ -339,18 +378,74 @@ def seed_and_deploy(root, src, port):
 
 
 def check_tutorial_preflight(td, root, src):
-    """Tutorial package validation before deploy (no server needed)."""
-    repo_candidate = ROOT / "docs/design/class-enrolment-01"
-    p = run_script(DEPLOY, [repo_candidate, ""], root, allow_fail=True)
-    expect("deploy preflight rejects repository candidate without genuine tutorial packages",
-           p.returncode != 0 and "tutorial" in p.stdout.lower() and "STOP:" in p.stdout, p.stdout)
-    p = run_script(DEPLOY, [src, ""], root, allow_fail=True)
-    expect("deploy preflight dry run succeeds with genuine English+Mandarin tutorial fixture",
-           p.returncode == 0 and "dry run" in p.stdout and "tutorial packages verified" in p.stdout, p.stdout)
-    expect("dry run did not change root", sha256(root / "app9457.glon") == sha256(PILOT11_APP))
+    """Tutorial validation separation (no server needed)."""
+    # Repository candidate carries both genuine Claude tutorial packages.
+    repo_cand = ROOT / "docs/design/class-enrolment-01/candidate/web"
+    for rel in ("student/tutorial.html", "student/tutorial/TESTED-BUILD.json",
+                "courses/mandarin/student/tutorial.html",
+                "courses/mandarin/student/tutorial/TESTED-BUILD.json"):
+        expect("repository candidate contains genuine tutorial file: " + rel, (repo_cand / rel).is_file())
+    for pth in (repo_cand / "student/tutorial/TESTED-BUILD.json",
+                repo_cand / "courses/mandarin/student/tutorial/TESTED-BUILD.json"):
+        meta = json.loads(pth.read_text(encoding="utf-8"))
+        expect("genuine tutorial metadata names Pilot-12 build: " + pth.parent.parent.name,
+               meta.get("classroom_player", {}).get("build") == NEW and
+               meta.get("asset_version", "").startswith("tut-") and
+               len(meta.get("assets") or {}) >= 30, meta.get("asset_version"))
 
-    # Invalid variants: stale metadata build, corrupted asset hash, missing video,
-    # missing Mandarin narration voice, and missing Mandarin tutorial package.
+    # Production validation rejects the rehearsal-only synthetic fixture.
+    p = run_validator(src / "candidate/web", rehearsal=False, allow_fail=True)
+    expect("production tutorial validator rejects synthetic rehearsal fixture",
+           p.returncode != 0 and "STOP:" in p.stdout and
+           ("fixture" in p.stdout.lower() or "synthetic" in p.stdout.lower()), p.stdout)
+    p = run_validator(src / "candidate/web", rehearsal=True, allow_fail=True)
+    expect("rehearsal-fixture mode accepts the explicitly marked rehearsal fixture only",
+           p.returncode == 0 and "REHEARSAL-ONLY" in p.stdout and "NOT production evidence" in p.stdout, p.stdout)
+    q = run_validator(repo_cand, rehearsal=True, allow_fail=True)
+    expect("rehearsal-fixture mode refuses genuine package not marked as rehearsal fixture",
+           q.returncode != 0 and "not marked rehearsal_fixture" in q.stdout, q.stdout)
+    p = run_deploy([src, ""], root, allow_fail=True, production=True)
+    expect("production deploy path rejects synthetic rehearsal fixture before any change",
+           p.returncode != 0 and "STOP:" in p.stdout and "tutorial" in p.stdout.lower() and
+           ("fixture" in p.stdout.lower() or "synthetic" in p.stdout.lower()), p.stdout)
+    expect("rejected production deploy left root unchanged", sha256(root / "app9457.glon") == sha256(PILOT11_APP))
+
+    # Rehearsal-only mode is explicitly separate and dry-run still changes nothing.
+    p = run_deploy([src, ""], root, allow_fail=True)
+    expect("rehearsal deploy preflight dry run succeeds with marked fixture only",
+           p.returncode == 0 and "dry run" in p.stdout and "REHEARSAL-ONLY" in p.stdout, p.stdout)
+    expect("rehearsal dry run did not change root", sha256(root / "app9457.glon") == sha256(PILOT11_APP))
+
+    # Real media validation rejects 1x1 PNG even when asset hashes/metadata say PASS.
+    media_src = td / "variant-media"
+    shutil.copytree(ROOT / "docs/design/class-enrolment-01", media_src,
+                    ignore=shutil.ignore_patterns("evidence", "__pycache__"))
+    img_rel = "tutorial/img/d01-signed-out.png"
+    img = media_src / "candidate/web/student" / img_rel
+    img.write_bytes(make_png())  # 1x1 PNG
+    mp = media_src / "candidate/web/student/tutorial/TESTED-BUILD.json"
+    m = json.loads(mp.read_text())
+    m["assets"][img_rel] = sha256(img)
+    mp.write_text(json.dumps(m, indent=2))
+    q = run_validator(media_src / "candidate/web", rehearsal=False, allow_fail=True)
+    expect("production tutorial validator rejects synthetic 1x1 PNG even with matching hashes",
+           q.returncode != 0 and "PNG is too small/synthetic" in q.stdout, q.stdout)
+    # Fake MP4 is rejected by media validation too.
+    media_src2 = td / "variant-media-mp4"
+    shutil.copytree(ROOT / "docs/design/class-enrolment-01", media_src2,
+                    ignore=shutil.ignore_patterns("evidence", "__pycache__"))
+    vid_rel = "tutorial/video/walkthrough.mp4"
+    vid = media_src2 / "candidate/web/student" / vid_rel
+    vid.write_bytes(b"\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom" + b"FAKE")
+    mp = media_src2 / "candidate/web/student/tutorial/TESTED-BUILD.json"
+    m = json.loads(mp.read_text())
+    m["assets"][vid_rel] = sha256(vid)
+    mp.write_text(json.dumps(m, indent=2))
+    q = run_validator(media_src2 / "candidate/web", rehearsal=False, allow_fail=True)
+    expect("production tutorial validator rejects fake MP4 even with matching hashes",
+           q.returncode != 0 and "MP4" in q.stdout, q.stdout)
+
+    # Structural rejection variants in rehearsal-fixture mode.
     def clone_src(tag):
         dst = td / ("variant-" + tag)
         shutil.copytree(src, dst)
@@ -361,8 +456,8 @@ def check_tutorial_preflight(td, root, src):
     m = json.loads(mp.read_text())
     m["classroom_player"]["build"] = OLD
     mp.write_text(json.dumps(m))
-    q = run_script(DEPLOY, [v, ""], root, allow_fail=True)
-    expect("deploy preflight rejects stale tutorial metadata build", q.returncode != 0 and "STOP:" in q.stdout, q.stdout)
+    q = run_validator(v / "candidate/web", rehearsal=True, allow_fail=True)
+    expect("validator rejects stale tutorial metadata build", q.returncode != 0 and "old build" in q.stdout, q.stdout)
 
     v = clone_src("badhash")
     mp = v / "candidate/web/student/tutorial/TESTED-BUILD.json"
@@ -370,28 +465,28 @@ def check_tutorial_preflight(td, root, src):
     first = sorted(k for k in m["assets"] if k.startswith("tutorial/img/"))[0]
     m["assets"][first] = "0" * 64
     mp.write_text(json.dumps(m))
-    q = run_script(DEPLOY, [v, ""], root, allow_fail=True)
-    expect("deploy preflight rejects tutorial asset hash mismatch", q.returncode != 0 and "hash mismatch" in q.stdout, q.stdout)
+    q = run_validator(v / "candidate/web", rehearsal=True, allow_fail=True)
+    expect("validator rejects tutorial asset hash mismatch", q.returncode != 0 and "hash mismatch" in q.stdout, q.stdout)
 
     v = clone_src("novideo")
     (v / "candidate/web/student/tutorial/video/walkthrough.mp4").unlink()
-    q = run_script(DEPLOY, [v, ""], root, allow_fail=True)
-    expect("deploy preflight rejects missing tutorial video", q.returncode != 0 and "STOP:" in q.stdout, q.stdout)
+    q = run_validator(v / "candidate/web", rehearsal=True, allow_fail=True)
+    expect("validator rejects missing tutorial video", q.returncode != 0 and "STOP:" in q.stdout, q.stdout)
 
     v = clone_src("zhvoice")
     mp = v / "candidate/web/courses/mandarin/student/tutorial/TESTED-BUILD.json"
     m = json.loads(mp.read_text())
     m["narration"]["voice"] = "en-US-WrongVoice"
     mp.write_text(json.dumps(m))
-    q = run_script(DEPLOY, [v, ""], root, allow_fail=True)
-    expect("deploy preflight rejects wrong Mandarin narration voice", q.returncode != 0 and "voice" in q.stdout, q.stdout)
+    q = run_validator(v / "candidate/web", rehearsal=True, allow_fail=True)
+    expect("validator rejects wrong Mandarin narration voice", q.returncode != 0 and "voice" in q.stdout, q.stdout)
 
     v = clone_src("nozh")
     shutil.rmtree(v / "candidate/web/courses/mandarin/student/tutorial")
     (v / "candidate/web/courses/mandarin/student/tutorial.html").unlink()
-    q = run_script(DEPLOY, [v, ""], root, allow_fail=True)
-    expect("deploy preflight rejects missing Simplified-Chinese Mandarin tutorial", q.returncode != 0 and "STOP:" in q.stdout, q.stdout)
-
+    q = run_validator(v / "candidate/web", rehearsal=True, allow_fail=True)
+    expect("validator rejects missing Simplified-Chinese Mandarin tutorial",
+           q.returncode != 0 and "STOP:" in q.stdout, q.stdout)
 
 def scenario_unsafe_refusal(td, src):
     print("\n== unsafe rollback refusal: B1 read exposure + reactivation, flags cannot override ==")
@@ -414,7 +509,7 @@ def scenario_unsafe_refusal(td, src):
         clients[u] = c
     srv.stop(); srv = None
 
-    p = run_script(DEPLOY, [src, "--apply"], root)
+    p = run_deploy([src, "--apply"], root)
     expect("unsafe scenario candidate deploy applies", "deployed " + NEW in p.stdout, p.stdout)
     ts = (root / "LAST-DEPLOY-class-enrolment").read_text().strip()
     port = free_port(); srv = Server(port, root)
@@ -505,14 +600,27 @@ def scenario_unsafe_refusal(td, src):
     srv.stop(); srv = None
 
     # Forward recovery over existing candidate after refused rollback preserves DB.
-    p = run_script(DEPLOY, [src, "--apply"], root)
+    p = run_deploy([src, "--apply"], root)
     expect("forward recovery deploy over refused candidate succeeds", "deployed " + NEW in p.stdout and "forward-recovery" in p.stdout, p.stdout)
+    ts_forward = (root / "LAST-DEPLOY-class-enrolment").read_text().strip()
+    expect("forward recovery output gives no misleading Pilot-11 rollback timestamp",
+           ("Rollback (" not in p.stdout and "rollback-class-enrolment-01.sh " + ts_forward not in p.stdout and
+            "no new Pilot-11 rollback point" in p.stdout), p.stdout)
+    expect("forward recovery records mode and keeps original Pilot-11 rollback timestamp",
+           (root / "LAST-DEPLOY-MODE").read_text().strip() == "forward-recovery" and
+           (root / "LAST-PILOT11-ROLLBACK-TIMESTAMP").read_text().strip() == ts,
+           ((root / "LAST-DEPLOY-MODE").read_text(), (root / "LAST-PILOT11-ROLLBACK-TIMESTAMP").read_text(), ts))
     expect("forward recovery preserves all DB records and keeps guards empty",
            table_snapshot(root, ["students", "class_enrolments", "classes", "student_lessons",
                                  "supplementary_course_access", "student_password_state", "password_events"]) == snap_before and
            triggers(root) == [])
     port = free_port(); srv = Server(port, root)
     expect("candidate starts after forward recovery", srv.wait())
+    p = run_script(ROLLBACK, [ts_forward, "--allow-active-nonenglish", "--allow-supplementary"], root, allow_fail=True)
+    expect("rollback refuses forward-recovery backup timestamp before stopping candidate",
+           p.returncode != 0 and "not the published Pilot-11 app" in p.stdout and "STOP:" in p.stdout, p.stdout)
+    st, data, _ = api.Client(port).request("GET", "/version.js")
+    expect("misleading-rollback refusal left candidate running", st == 200 and NEW.encode() in data, (st, data[:80]))
     ctr = api.Client(port); st, _ = ctr.login("p12trans", "p12transpass")
     expect("p12trans fresh login after forward recovery", st == 200, st)
     st, data = sync_course(ctr, "cantonese-foundations")
@@ -539,7 +647,7 @@ def scenario_safe_rollback(td, src):
     expect("seed safeplain English progress", st == 200, st)
     srv.stop(); srv = None
 
-    p = run_script(DEPLOY, [src, "--apply"], root)
+    p = run_deploy([src, "--apply"], root)
     expect("safe scenario candidate deploy applies", "deployed " + NEW in p.stdout, p.stdout)
     ts = (root / "LAST-DEPLOY-class-enrolment").read_text().strip()
     port = free_port(); srv = Server(port, root)
@@ -687,8 +795,26 @@ def scenario_safe_rollback(td, src):
            table_snapshot(root, ["students", "class_enrolments", "classes", "student_lessons",
                                  "supplementary_course_access", "student_password_state", "password_events"]) == snap_post_rollback)
 
+    # Interrupted forward deploy over guarded Pilot-11 must fail closed (guards intact);
+    # recovery restores guarded Pilot-11, then deploy completes forward.
+    snap_guarded = table_snapshot(root, CORE_TABLES)
+    p = run_deploy([src, "--apply"], root, allow_fail=True, extra_env={"DEPLOY_TEST_FAULT": "after_app_swap"})
+    expect("guarded forward deploy interrupted at after_app_swap",
+           p.returncode != 0 and (root / "DEPLOY-INCOMPLETE.json").is_file() and
+           {"rollback_course_enrolment_guard_ins", "rollback_course_enrolment_guard_upd",
+            "rollback_course_enrolment_guard_del"}.issubset(set(triggers(root))), (p.stdout, triggers(root)))
+    p = run_recover(root, apply=True)
+    expect("recovery restores guarded Pilot-11 after interrupted deploy",
+           p.returncode == 0 and not (root / "DEPLOY-INCOMPLETE.json").exists() and
+           sha256(root / "app9457.glon") == sha256(PILOT11_APP) and
+           OLD in (root / "web/version.js").read_text() and
+           {"rollback_course_enrolment_guard_ins", "rollback_course_enrolment_guard_upd",
+            "rollback_course_enrolment_guard_del"}.issubset(set(triggers(root))), (p.stdout, triggers(root)))
+    expect("interrupted guarded deploy recovery preserved all DB records",
+           table_snapshot(root, CORE_TABLES) == snap_guarded)
+
     # Forward re-deploy over rolled-back Pilot-11 drops guards and restores candidate.
-    p = run_script(DEPLOY, [src, "--apply"], root)
+    p = run_deploy([src, "--apply"], root)
     expect("forward re-deploy over rolled-back Pilot-11 succeeds", "deployed " + NEW in p.stdout and "pilot-11-upgrade" in p.stdout, p.stdout)
     expect("re-deploy dropped all rollback course guards", triggers(root) == [], triggers(root))
     expect("re-deploy restored candidate app and genuine tutorial packages",
@@ -721,6 +847,148 @@ def scenario_safe_rollback(td, src):
     srv.stop(); srv = None
 
 
+def scenario_deploy_interruptions(td, src):
+    print("\n== interrupted deployment points fail closed; explicit recovery; data preserved ==")
+    points = ["after_marker_write", "after_db_backup", "after_app_swap",
+              "after_web_old_moved", "after_web_swap", "after_smoke",
+              "before_guard_drop", "after_guard_drop"]
+    for point in points:
+        root = make_fresh_root(td, "deploy-" + point)
+        port = free_port()
+        srv = Server(port, root)
+        expect("deploy-interrupt seed server starts " + point, srv.wait())
+        st, r = create_student(port, "dint", "Deploy Interrupt", "dintpass123")
+        expect("deploy-interrupt seed student " + point, st == 201, (st, r))
+        c = api.Client(port); st, _ = c.login("dint", "dintpass123")
+        st, _, _ = c.save("dint-lesson", api.state_for("dint-lesson", 2), version=0, slide=2)
+        expect("deploy-interrupt seed progress " + point, st == 200, st)
+        srv.stop(); srv = None
+        snap = table_snapshot(root, CORE_TABLES)
+        p = run_deploy([src, "--apply"], root, allow_fail=True,
+                       extra_env={"DEPLOY_TEST_FAULT": point})
+        expect("deploy interrupted at " + point,
+               p.returncode != 0 and (root / "DEPLOY-INCOMPLETE.json").is_file(), p.stdout)
+        # Fail-closed check at the interruption point: never unguarded Pilot-11 app
+        # with new web, and no service root missing where web should be.
+        app_now = sha256(root / "app9457.glon")
+        web_exists = (root / "web/version.js").is_file()
+        if point == "after_app_swap":
+            expect("interrupted after_app_swap has candidate app (auth enforcing)",
+                   app_now == sha256(src / "candidate/app9457.glon"), app_now)
+        if point == "after_web_old_moved":
+            expect("interrupted mid web swap has no live web tree (fails closed)",
+                   not (root / "web").exists() and app_now == sha256(src / "candidate/app9457.glon"))
+        if point in ("after_web_swap", "after_smoke", "before_guard_drop", "after_guard_drop"):
+            expect("interrupted post-swap deploy has candidate app + new web",
+                   app_now == sha256(src / "candidate/app9457.glon") and web_exists and
+                   NEW in (root / "web/version.js").read_text())
+        expect("interrupted deploy preserved all accounts/passwords/enrolments/progress " + point,
+               table_snapshot(root, CORE_TABLES) == snap)
+        p = run_recover(root, apply=False, allow_fail=True)
+        expect("recovery dry run changes nothing " + point,
+               p.returncode == 0 and "dry run" in p.stdout and (root / "DEPLOY-INCOMPLETE.json").is_file(), p.stdout)
+        p = run_recover(root, apply=True)
+        expect("recovery succeeds " + point,
+               p.returncode == 0 and not (root / "DEPLOY-INCOMPLETE.json").exists(), p.stdout)
+        if point in ("after_smoke", "before_guard_drop", "after_guard_drop"):
+            expect("recovery completed forward for " + point,
+                   sha256(root / "app9457.glon") == sha256(src / "candidate/app9457.glon") and
+                   NEW in (root / "web/version.js").read_text() and triggers(root) == [] and
+                   (root / "LAST-DEPLOY-MODE").read_text().strip() == "pilot-11-upgrade", p.stdout)
+        else:
+            # Pre-smoke interruption restores previous files so rerunning deploy works.
+            expect("recovery restored previous Pilot-11 files for " + point,
+                   sha256(root / "app9457.glon") == sha256(PILOT11_APP) and
+                   OLD in (root / "web/version.js").read_text() and triggers(root) == [], p.stdout)
+            p = run_deploy([src, "--apply"], root)
+            expect("rerun deploy succeeds after interrupted deploy recovery " + point,
+                   "deployed " + NEW in p.stdout and
+                   sha256(root / "app9457.glon") == sha256(src / "candidate/app9457.glon") and
+                   NEW in (root / "web/version.js").read_text(), p.stdout)
+        expect("deploy interruption/recovery preserved all DB records " + point,
+               table_snapshot(root, CORE_TABLES) == snap)
+
+
+def scenario_rollback_interruptions(td, src):
+    print("\n== interrupted rollback cannot leave unguarded Pilot-11; recovery ==")
+    template = make_fresh_root(td, "rb-template")
+    port = free_port(); srv = Server(port, template)
+    expect("rollback-interrupt seed server starts", srv.wait())
+    for u, pw in [("rbeng", "rbengpass123"), ("rbman", "rbmanpass123"), ("rbplain", "rbplainpass123")]:
+        st, r = create_student(port, u, "Rollback Interrupt " + u, pw)
+        expect("rollback-interrupt seed student " + u, st == 201, (st, r))
+    ce = api.Client(port); st, _ = ce.login("rbeng", "rbengpass123")
+    st, _, _ = ce.save("rb-eng-1", api.state_for("rb-eng-1", 2), version=0, slide=2)
+    cp = api.Client(port); st, _ = cp.login("rbplain", "rbplainpass123")
+    st, _, _ = cp.save("rb-plain-1", api.state_for("rb-plain-1", 2), version=0, slide=2)
+    srv.stop(); srv = None
+    p = run_deploy([src, "--apply"], template)
+    expect("rollback-interrupt template deploy applies", "deployed " + NEW in p.stdout, p.stdout)
+    ts = (template / "LAST-DEPLOY-class-enrolment").read_text().strip()
+    port = free_port(); srv = Server(port, template)
+    expect("rollback-interrupt candidate server starts", srv.wait())
+    st, mand = tpost(port, "/api/teacher/classes", {"name": "RB Mandarin", "course_id": "yue-for-mandarin-01"})
+    expect("rollback-interrupt create Mandarin", st == 201, (st, mand))
+    st, _ = tpost(port, "/api/teacher/enrolments", {"username": "rbman", "action": "assign", "class_id": mand["id"]})
+    cm = api.Client(port); st, _ = cm.login("rbman", "rbmanpass123")
+    st, _, _ = cm.save("rb-man-1", api.state_for("rb-man-1", 2), version=0, slide=2, course="yue-for-mandarin-01")
+    expect("rollback-interrupt rbman Mandarin progress", st == 200, st)
+    st, _ = tpost(port, "/api/teacher/supplementary", {"username": "rbeng", "action": "grant", "course_id": "yue-for-mandarin-01"})
+    ce2 = api.Client(port); st, _ = ce2.login("rbeng", "rbengpass123")
+    st, _, _ = ce2.save("rb-eng-zh", api.state_for("rb-eng-zh", 2), version=0, slide=2, course="yue-for-mandarin-01")
+    expect("rollback-interrupt rbeng supplementary progress", st == 200, st)
+    srv.stop(); srv = None
+    snap_template = table_snapshot(template, CORE_TABLES)
+    points = ["before_commit", "after_commit", "after_app_swap", "after_web_old_moved", "after_web_swap"]
+    for point in points:
+        root = td / ("rb-" + point)
+        shutil.copytree(template, root)
+        p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish", "--allow-supplementary"], root,
+                       allow_fail=True, extra_env={"GLON_ROLLBACK_FAULT": point, "GLON_REHEARSAL_FAULT_OK": "1"})
+        expect("rollback interrupted at " + point,
+               p.returncode != 0 and (root / "ROLLBACK-INCOMPLETE.json").is_file(), p.stdout)
+        if point == "before_commit":
+            expect("interrupted pre-commit rollback left candidate files and no triggers",
+                   sha256(root / "app9457.glon") == sha256(src / "candidate/app9457.glon") and
+                   NEW in (root / "web/version.js").read_text() and triggers(root) == [],
+                   (triggers(root), p.stdout))
+        else:
+            expect("interrupted post-commit rollback has durable guards and revoked sessions " + point,
+                   {"rollback_course_enrolment_guard_ins", "rollback_course_enrolment_guard_upd",
+                    "rollback_course_enrolment_guard_del"}.issubset(set(triggers(root))) and
+                   sessions_unrevoked(root) == 0,
+                   (point, triggers(root), sessions_unrevoked(root)))
+        p = run_recover(root, apply=False, allow_fail=True)
+        expect("rollback recovery dry run changes nothing " + point,
+               p.returncode == 0 and "dry run" in p.stdout and (root / "ROLLBACK-INCOMPLETE.json").is_file(), p.stdout)
+        p = run_recover(root, apply=True)
+        expect("rollback recovery succeeds " + point,
+               p.returncode == 0 and not (root / "ROLLBACK-INCOMPLETE.json").exists(), p.stdout)
+        if point == "before_commit":
+            expect("pre-commit rollback recovery leaves candidate intact and unguarded",
+                   sha256(root / "app9457.glon") == sha256(src / "candidate/app9457.glon") and
+                   NEW in (root / "web/version.js").read_text() and triggers(root) == [], triggers(root))
+            p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish", "--allow-supplementary"], root)
+            expect("retrying rollback after pre-commit recovery applies safely",
+                   "app is pilot-11" in p.stdout and sha256(root / "app9457.glon") == sha256(PILOT11_APP), p.stdout)
+        else:
+            expect("post-commit rollback recovery completed guarded Pilot-11 " + point,
+                   sha256(root / "app9457.glon") == sha256(PILOT11_APP) and
+                   OLD in (root / "web/version.js").read_text() and
+                   {"rollback_course_enrolment_guard_ins", "rollback_course_enrolment_guard_upd",
+                    "rollback_course_enrolment_guard_del"}.issubset(set(triggers(root))) and
+                   sessions_unrevoked(root) == 0,
+                   (point, triggers(root), sessions_unrevoked(root)))
+        expect("interrupted rollback recovery preserved all accounts/passwords/enrolments/progress " + point,
+               table_snapshot(root, CORE_TABLES) == snap_template)
+        if point == "after_web_swap":
+            p = run_deploy([src, "--apply"], root)
+            expect("forward recovery succeeds after interrupted-rollback recovery",
+                   "deployed " + NEW in p.stdout and triggers(root) == [] and
+                   sha256(root / "app9457.glon") == sha256(src / "candidate/app9457.glon") and
+                   table_snapshot(root, CORE_TABLES) == snap_template, p.stdout)
+
+
 def main():
     td = pathlib.Path(tempfile.mkdtemp(prefix="class-p12-rehearsal-", dir="/var/tmp"))
     live_before = {str(p): file_state(p) if p.exists() else None for p in LIVE_WATCH}
@@ -730,6 +998,8 @@ def main():
         check_tutorial_preflight(td, pre_root, src)
         scenario_unsafe_refusal(td, src)
         scenario_safe_rollback(td, src)
+        scenario_deploy_interruptions(td, src)
+        scenario_rollback_interruptions(td, src)
         live_after = {str(p): file_state(p) if p.exists() else None for p in LIVE_WATCH}
         expect("live DB and files unchanged throughout rehearsal", live_before == live_after,
                {k: (live_before[k], live_after[k]) for k in live_before if live_before[k] != live_after[k]})

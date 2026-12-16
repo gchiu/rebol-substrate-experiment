@@ -1759,7 +1759,7 @@
         const list = authorisedCourses();
         const e = primaryEnrolment() || list[0];
         const reason = list.length > 1
-          ? "已授权课程版本：" + list.map((c) => courseLabel(c) + " (" + (c.editionPath || "") + ")").join(", ") + "。"
+          ? "已授权课程版本：" + list.map((c) => courseLabel(c) + (c.editionPath ? " (" + c.editionPath + ")" : "")).join(", ") + "。"
           : "你的班级已分配至 " + courseLabel(e) + "。请打开 " + (e.editionPath || "你的课程版本") + "。";
         accessWasBlocked = true;
         setStatus(reason);

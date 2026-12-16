@@ -18,21 +18,30 @@ Commands:
   rollback_guard.py apply DB STAGE TS APP11 OLD [flags]
 
 `apply` stops no service itself.  The caller stops the service, then `apply`
-holds SQLite BEGIN EXCLUSIVE across the eligibility re-check, session
-revocation, INSERT/UPDATE/DELETE write guards and the app/web switch, so no
-authorisation row can change between the final check and the switch.
+holds SQLite BEGIN EXCLUSIVE (and exclusive locking mode across COMMIT) while
+re-checking eligibility, revoking sessions, installing INSERT/UPDATE/DELETE
+write guards and committing.  Only after those guards are durable does it
+switch app/web files, still holding the SQLite lock.  An interruption before
+COMMIT leaves candidate files untouched; an interruption after COMMIT leaves
+Pilot-11 guarded and sessions revoked, never unguarded Pilot-11.  A rollback
+journal (ROLLBACK-INCOMPLETE.json) records the operation for explicit recovery.
 """
 import hashlib
+import json
 import os
 import pathlib
 import shutil
+import signal
 import sqlite3
 import sys
+import tempfile
 
 DEFAULT_COURSE = "cantonese-foundations"
 TRIGGERS = ("rollback_course_enrolment_guard_ins",
             "rollback_course_enrolment_guard_upd",
             "rollback_course_enrolment_guard_del")
+ROLLBACK_MARKER = "ROLLBACK-INCOMPLETE.json"
+DEPLOY_MARKER = "DEPLOY-INCOMPLETE.json"
 
 
 def table_exists(db, name):
@@ -192,6 +201,52 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def atomic_copy_file(src, dst):
+    src = pathlib.Path(src)
+    dst = pathlib.Path(dst)
+    fd, tmp = tempfile.mkstemp(prefix=".rollback-", dir=str(dst.parent))
+    try:
+        with os.fdopen(fd, "wb") as out, open(src, "rb") as inp:
+            shutil.copyfileobj(inp, out)
+            out.flush()
+            os.fsync(out.fileno())
+        shutil.copystat(src, tmp)
+        os.replace(tmp, dst)
+    finally:
+        if os.path.exists(tmp):
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+
+
+def write_json_atomic(path, obj):
+    path = pathlib.Path(path)
+    fd, tmp = tempfile.mkstemp(prefix=".marker-", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w") as f:
+            json.dump(obj, f, indent=2, sort_keys=True)
+            f.write("\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+
+
+def fault_point(name, env_name):
+    if os.environ.get(env_name) != name:
+        return
+    if os.environ.get("GLON_REHEARSAL_FAULT_OK") != "1":
+        raise RuntimeError("fault injection %s requires GLON_REHEARSAL_FAULT_OK=1" % name)
+    print("FAULT-INJECTED:" + name, flush=True)
+    os.kill(os.getpid(), signal.SIGKILL)
+
+
 def write_guards(db):
     missing = [t for t in ("students", "sessions", "student_lessons", "class_enrolments",
                            "classes", "course_editions", "supplementary_course_access")
@@ -230,6 +285,14 @@ def write_guards(db):
 
 def run_apply(db_path, stage, ts, app11_hash, old_build, allow_noneng, allow_supp):
     stage = pathlib.Path(stage)
+    app_marker = stage / DEPLOY_MARKER
+    rb_marker = stage / ROLLBACK_MARKER
+    if app_marker.exists():
+        print("STOP: incomplete deployment marker exists (%s); run recover-class-enrolment-01.sh --apply first" % app_marker)
+        return 2
+    if rb_marker.exists():
+        print("STOP: incomplete rollback marker exists (%s); run recover-class-enrolment-01.sh --apply first" % rb_marker)
+        return 2
     pre_app = stage / ("app9457.glon.pre-class-enrolment-" + ts)
     pre_web = stage / ("web.pre-class-enrolment-" + ts)
     failed_app = stage / ("app9457.glon.failed-class-enrolment-" + ts)
@@ -241,9 +304,6 @@ def run_apply(db_path, stage, ts, app11_hash, old_build, allow_noneng, allow_sup
         if not p.exists():
             print("STOP: missing %s (%s)" % (label, p))
             return 2
-    if failed_web.exists() or failed_app.exists():
-        print("STOP: rolled-back/failed paths already exist for TS %s" % ts)
-        return 2
     if sha256_file(pre_app) != app11_hash:
         print("STOP: backup app is not the published Pilot-11 app (refusing non-Pilot-11 rollback backup)")
         return 2
@@ -252,20 +312,34 @@ def run_apply(db_path, stage, ts, app11_hash, old_build, allow_noneng, allow_sup
         print("STOP: backup web tree is not the published Pilot-11 build %s" % old_build)
         return 2
 
+    journal = {
+        "type": "rollback",
+        "ts": ts,
+        "stage": str(stage),
+        "app11_sha256": app11_hash,
+        "old_build": old_build,
+        "pre_app": str(pre_app),
+        "pre_web": str(pre_web),
+        "failed_app": str(failed_app),
+        "failed_web": str(failed_web),
+    }
+    write_json_atomic(rb_marker, journal)
+
     db = open_db(db_path, readonly=False)
-    swapped_web = False
-    swapped_app = False
-    created_failed_app = False
+    committed = False
     try:
+        db.execute("PRAGMA locking_mode=EXCLUSIVE")
         try:
             db.execute("BEGIN EXCLUSIVE")
         except sqlite3.OperationalError as e:
             print("STOP: could not acquire exclusive database lock: %s" % e)
+            rb_marker.unlink(missing_ok=True)
             return 2
         blocked, summary, exposure = analyze(db, allow_noneng, allow_supp)
         print("rollback final locked preflight: " + summary)
         if blocked:
             db.execute("ROLLBACK")
+            rb_marker.unlink(missing_ok=True)
             print("STOP: " + "; ".join(blocked) + ".")
             print("Pilot-11 cannot enforce primary/supplementary course access (including read-side /api/sync?course= restriction).")
             if exposure:
@@ -276,60 +350,42 @@ def run_apply(db_path, stage, ts, app11_hash, old_build, allow_noneng, allow_sup
             "UPDATE sessions SET revoked_at=strftime('%s','now') WHERE revoked_at IS NULL"
         ).rowcount
         write_guards(db)
-
-        # Switch app and web while the exclusive write lock is still held.
-        try:
-            shutil.copy2(str(current_app), str(failed_app))
-            created_failed_app = True
-            os.rename(str(current_web), str(failed_web))
-            swapped_web = True
-            os.rename(str(pre_web), str(current_web))
-            tmp_app = stage / (".app9457.glon.rollback-" + ts)
-            shutil.copy2(str(pre_app), str(tmp_app))
-            os.replace(str(tmp_app), str(current_app))
-            swapped_app = True
-            if sha256_file(current_app) != app11_hash:
-                raise RuntimeError("restored app hash mismatch")
-            if old_build not in (current_web / "version.js").read_text(encoding="utf-8", errors="ignore"):
-                raise RuntimeError("restored web version mismatch")
-        except Exception as e:
-            # Restore the pre-rollback filesystem state before releasing the lock.
-            try:
-                if swapped_app:
-                    shutil.copy2(str(failed_app), str(current_app))
-                if swapped_web:
-                    if current_web.exists() and not pre_web.exists():
-                        os.rename(str(current_web), str(pre_web))
-                    if failed_web.exists():
-                        os.rename(str(failed_web), str(current_web))
-                if created_failed_app and failed_app.exists():
-                    failed_app.unlink()
-            except Exception:
-                pass
-            db.execute("ROLLBACK")
-            print("STOP: file switch failed while locked: %s" % e)
-            return 2
-
+        fault_point("before_commit", "GLON_ROLLBACK_FAULT")
         try:
             db.execute("COMMIT")
         except Exception as e:
             try:
-                if swapped_app and failed_app.exists():
-                    shutil.copy2(str(failed_app), str(current_app))
-                if swapped_web and current_web.exists() and not pre_web.exists():
-                    os.rename(str(current_web), str(pre_web))
-                if failed_web.exists():
-                    os.rename(str(failed_web), str(current_web))
-                if created_failed_app and failed_app.exists():
-                    failed_app.unlink()
-            except Exception:
-                pass
-            try:
                 db.execute("ROLLBACK")
             except Exception:
                 pass
-            print("STOP: database commit failed; restored files: %s" % e)
+            print("STOP: database commit failed; candidate unchanged: %s" % e)
+            rb_marker.unlink(missing_ok=True)
             return 2
+        committed = True
+        # Exclusive locking mode keeps the SQLite file lock held after COMMIT
+        # until this connection closes, so eligibility cannot change while files swap.
+        fault_point("after_commit", "GLON_ROLLBACK_FAULT")
+
+        # The write guards and session revocation are now durable BEFORE any
+        # Pilot-11 file appears.  Swap app first (atomic replace), then web.
+        if not failed_app.exists():
+            atomic_copy_file(current_app, failed_app)
+        if sha256_file(current_app) != app11_hash:
+            atomic_copy_file(pre_app, current_app)
+            if sha256_file(current_app) != app11_hash:
+                raise RuntimeError("restored app hash mismatch")
+        fault_point("after_app_swap", "GLON_ROLLBACK_FAULT")
+        if pre_web.exists():
+            if current_web.exists():
+                if failed_web.exists():
+                    raise RuntimeError("both current web and failed web exist during rollback")
+                os.rename(str(current_web), str(failed_web))
+            fault_point("after_web_old_moved", "GLON_ROLLBACK_FAULT")
+            os.rename(str(pre_web), str(current_web))
+        fault_point("after_web_swap", "GLON_ROLLBACK_FAULT")
+        if not current_web.exists() or old_build not in (current_web / "version.js").read_text(encoding="utf-8", errors="ignore"):
+            raise RuntimeError("restored web version mismatch")
+        rb_marker.unlink(missing_ok=True)
     finally:
         db.close()
     print("rollback guards installed; all active sessions revoked: %d" % revoked)

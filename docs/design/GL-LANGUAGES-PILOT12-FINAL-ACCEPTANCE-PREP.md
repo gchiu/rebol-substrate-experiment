@@ -15,7 +15,11 @@ change, new S1 primitive or curriculum expansion.**
 > inactive-account supplementary grant rejection, password-flow assertion fix
 > and refreshed evidence. Where this earlier preparation note describes the
 > relabelled Pilot-11 preview tutorial or the weaker rollback overrides, the
-> corrections document and current scripts/evidence supersede it.
+> corrections document and current scripts/evidence supersede it. See also
+> `docs/design/GL-LANGUAGES-PILOT12-FINAL-RELEASE-CORRECTIONS.md` for F1–F6
+> (strict tutorial validation/media/browser evidence, Mandarin header tutorial
+> link, fail-closed deploy/rollback, explicit recovery and production forward
+> recovery).
 
 ## 1. Retirement report and obsolete-environment dependency removal
 

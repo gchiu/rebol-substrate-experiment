@@ -1712,7 +1712,7 @@
         const list = authorisedCourses();
         const e = primaryEnrolment() || list[0];
         const reason = list.length > 1
-          ? "Authorised course editions: " + list.map((c) => (c.courseTitle || c.courseId) + " (" + (c.editionPath || "") + ")").join(", ") + "."
+          ? "Authorised course editions: " + list.map((c) => (c.courseTitle || c.courseId) + (c.editionPath ? " (" + c.editionPath + ")" : "")).join(", ") + "."
           : "Your class is assigned to " + (e.courseTitle || e.courseId) + ". Open " + (e.editionPath || "your class edition") + ".";
         accessWasBlocked = true;
         setStatus(reason);

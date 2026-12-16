@@ -165,6 +165,16 @@ def main():
            'lang="zh-Hans"' in index_text and "cloud-slot" in index_text and
            "account-badge" in index_text and 'src="cloud.js' in index_text and
            "20261216-srs9-pilot-12" in index_text)
+    expect("Mandarin header has visible working Simplified-Chinese tutorial link",
+           'class="tab tutorial-access" href="tutorial.html"' in index_text and
+           ">教程</a>" in index_text and (ED / "student/tutorial.html").is_file() and
+           (ED / "student/tutorial/TESTED-BUILD.json").is_file())
+    en_cloud = (CAND / "web/student/cloud.js").read_text(encoding="utf-8")
+    expect("edition-lock messages omit empty brackets in English and Mandarin",
+           "(c.editionPath || \"\") + \")\"" not in cloud_text and
+           "(c.editionPath || \"\") + \")\"" not in en_cloud and
+           "c.editionPath ? \" (\" + c.editionPath + \")\" : \"\"" in cloud_text and
+           "c.editionPath ? \" (\" + c.editionPath + \")\" : \"\"" in en_cloud)
     expect("Mandarin path-scoped service worker registration and cache",
            "/courses/mandarin/sw.js" in (ED / "register-sw.js").read_text(encoding="utf-8") and
            "glon-path-" in (ED / "sw.js").read_text(encoding="utf-8") and
@@ -218,15 +228,15 @@ def main():
                p.returncode == 0 and res.get("problems") == [] and res.get("mutable", 0) >= 450,
                (p.returncode, p.stderr[-300:], res.get("problems")))
         # Resolved block usage is measured separately; check sparse/independent
-        # incremental edition size stays under 15 MiB excluding shared links.
+        # incremental edition size (including genuine Mandarin tutorial) stays under 25 MiB excluding shared links.
         independent = 0
         for base, dirs, files in os.walk(edp):
             for f in files:
                 st = os.lstat(os.path.join(base, f))
                 if st.st_nlink == 1:
                     independent += st.st_blocks * 512
-        expect("preview edition incremental independent storage < 15 MiB",
-               0 < independent < 15 * 1024 * 1024, independent)
+        expect("preview edition incremental independent storage < 25 MiB",
+               0 < independent < 25 * 1024 * 1024, independent)
 
     if FAILS:
         print("CLASS_MANDARIN_EDITION_FAILED (%d failed)" % len(FAILS))

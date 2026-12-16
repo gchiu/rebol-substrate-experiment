@@ -469,7 +469,22 @@ must not expose preserved learner data or allow unauthorised writes:
    rolled-back tree with guards dropped) preserving all records and progress.
    Rehearse ended/previous courses, active/revoked supplementary access, archived
    classes, unassigned accounts, existing sessions, fresh logins and teacher
-   reactivation on synthetic data.
+   reactivation on synthetic data. When the production database has historical
+   progress for archived/quarantined accounts, Pilot-11 rollback is prohibited
+   there and forward recovery (re-deploying the corrected candidate) is the
+   production recovery strategy.
+6. Incomplete deployment and rollback must fail closed. Write an atomic
+   incomplete-operation marker before stopping/changing service files; install
+   the candidate app atomically before web swap; preserve a complete previous
+   app/web backup; keep rollback guards until the new app/web is installed and
+   smoke-verified; drop guards last; only remove the marker after all checks.
+   On rollback, commit session revocation and write guards before any Pilot-11
+   file appears and hold the SQLite lock across the filesystem switch so an
+   interruption cannot serve unguarded Pilot-11. Provide and rehearse an
+   explicit recovery script covering interruption at database and filesystem
+   transition points, preserving accounts, credentials, enrolments and
+   progress. Do not print a Pilot-11 rollback timestamp that refers to a
+   Pilot-12 forward-recovery backup.
 
 ---
 
@@ -606,20 +621,29 @@ alone is not evidence of health.
    - record the tutorial asset hashes and the build id it was generated
      against in a new-version `TESTED-BUILD.json` (a new `asset_version`, not
      reused from an earlier build) together with passing `tests/tutorial.js`
-     and `tools/check_tutorial.py` evidence;
+     and `tools/check_tutorial.py` evidence and **actual browser evidence**
+     (JSON result/browser/url/build/captured_at/check counts and a hashed
+     browser log recording the PASS run);
    - install the genuine versioned tutorial package: `student/tutorial.html`,
      `student/tutorial/{TESTED-BUILD.json,tutorial.css,img/,video/}` with
      screenshots, walkthrough video, poster and captions. The deployment script
-     must verify build id, metadata, asset SHA-256 values, required sections and
-     presence of screenshots/video/captions before deploy, and must never
-     `sed`-relabel an earlier build's tutorial material;
+     must verify build id, metadata, asset SHA-256 values, required sections,
+     real PNG dimensions/file sizes, valid MP4 structure/duration/video/audio
+     streams, VTT cue count/timing/coverage and passing test/browser evidence
+     before deploy, and must never `sed`-relabel an earlier build's tutorial
+     material;
    - provide the separate operator-approved Simplified-Chinese Mandarin tutorial
      as its own versioned package under
      `courses/mandarin/student/tutorial.html` and
-     `courses/mandarin/student/tutorial/` with `lang="zh-Hans"`, Simplified-
-     Chinese class/supplementary/password sections, accepted Mandarin narration
+     `courses/mandarin/student/tutorial/` with `lang="zh-Hans"`, a visible
+     working Simplified-Chinese tutorial link in the Mandarin header
+     (`/courses/mandarin/student/index.html`), Simplified-Chinese
+     class/supplementary/password sections, accepted Mandarin narration
      (`zh-CN-XiaoxiaoNeural`, rate `-5%`) declared in its metadata, screenshots,
      video, captions and verified `TESTED-BUILD.json`;
+   - keep rehearsal-only synthetic fixtures explicitly marked and separate from
+     production validation; the production deployment path must reject
+     synthetic/fixture packages and 1x1/fake media;
    - verify the guide, video, captions and screenshots return 200 from the
      classroom host.
 3. A tutorial generated against a preview build, an earlier build id, an

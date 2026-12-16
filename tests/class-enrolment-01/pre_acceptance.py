@@ -158,11 +158,30 @@ def main():
                  "Devices that are offline", "Your class", "Supplementary course"]:
         expect("tutorial regression requirements include: " + term, term in tut_test)
     validator_path = ROOT / "docs/design/class-enrolment-01/deploy/validate_tutorial.py"
-    expect("genuine tutorial package validator exists with build/hash/video/caption/Mandarin checks",
+    validator_text = validator_path.read_text(encoding="utf-8") if validator_path.is_file() else ""
+    expect("genuine tutorial package validator exists with build/hash/media/browser/Mandarin checks",
            validator_path.is_file() and
-           all(x in validator_path.read_text(encoding="utf-8") for x in [
+           all(x in validator_text for x in [
                "TESTED-BUILD.json", "walkthrough.mp4", "walkthrough.vtt", "classroom_player",
-               "zh-Hans", "zh-CN-XiaoxiaoNeural", "assets"]))
+               "zh-Hans", "zh-CN-XiaoxiaoNeural", "assets", "parse_png", "parse_mp4",
+               "parse_vtt", "browser_evidence", "rehearsal_fixture", "--rehearsal-fixture",
+               "PNG is too small/synthetic", "MP4 mdat payload is too small", "VTT cues"]))
+    cand_web = CANDIDATE / "web"
+    expect("candidate carries both genuine Claude tutorial packages and Mandarin header link",
+           (cand_web / "student/tutorial.html").is_file() and
+           (cand_web / "student/tutorial/TESTED-BUILD.json").is_file() and
+           (cand_web / "courses/mandarin/student/tutorial.html").is_file() and
+           (cand_web / "courses/mandarin/student/tutorial/TESTED-BUILD.json").is_file() and
+           'class="tab tutorial-access" href="tutorial.html"' in
+           (cand_web / "courses/mandarin/student/index.html").read_text(encoding="utf-8") and
+           ">教程</a>" in (cand_web / "courses/mandarin/student/index.html").read_text(encoding="utf-8"))
+    for pth in (cand_web / "student/tutorial/TESTED-BUILD.json",
+                cand_web / "courses/mandarin/student/tutorial/TESTED-BUILD.json"):
+        meta = json.loads(pth.read_text(encoding="utf-8"))
+        expect("genuine tutorial metadata names Pilot-12 build/assets: " + pth.parent.parent.name,
+               meta.get("classroom_player", {}).get("build") == "20261216-srs9-pilot-12" and
+               len(meta.get("assets") or {}) >= 30 and
+               str(meta.get("asset_version", "")).startswith("tut-"))
     deploy_pre = (ROOT / "docs/design/class-enrolment-01/deploy/deploy-class-enrolment-01.sh").read_text(encoding="utf-8")
     loop_lines = [ln for ln in deploy_pre.splitlines() if "for f in author/index.html" in ln]
     expect("deploy never sed-relabels student/tutorial.html",
@@ -173,7 +192,15 @@ def main():
            "web/student/tutorial/TESTED-BUILD.json" in deploy_pre and
            "web/courses/mandarin/student/tutorial.html" in deploy_pre and
            "web/courses/mandarin/student/tutorial/TESTED-BUILD.json" in deploy_pre and
-           "rm -rf \"$NEWWEB/student/tutorial\"" in deploy_pre)
+           "rm -rf \"$NEWWEB/student/tutorial\"" in deploy_pre and
+           "DEPLOY_REHEARSAL_FIXTURES" in deploy_pre and
+           "--rehearsal-fixture" in deploy_pre and
+           "DEPLOY_REHEARSAL_FIXTURES requires empty DEPLOY_UNIT" in deploy_pre)
+    expect("edition-lock messages omit empty brackets",
+           "(c.editionPath || \"\") + \")\"" not in
+           (CANDIDATE / "web/student/cloud.js").read_text(encoding="utf-8") and
+           "(c.editionPath || \"\") + \")\"" not in
+           (CANDIDATE / "web/courses/mandarin/student/cloud.js").read_text(encoding="utf-8"))
 
     # ---- shared asset dependencies ----------------------------------------
     web = PREVIEW / "web"
@@ -255,20 +282,43 @@ def main():
            "TUTORIAL11=" in deploy_text and "Your password" in deploy_text and
            "build_mandarin_edition.py" in deploy_text and "--install-assets-only" in deploy_text and
            "forward-recovery" in deploy_text and "rollback_course_enrolment_guard_del" in deploy_text)
+    expect("deploy writes atomic incomplete marker and drops guards only after smoke",
+           "DEPLOY-INCOMPLETE.json" in deploy_text and "allow_complete_forward" in deploy_text and
+           "fault_point()" in deploy_text and "after_app_swap" in deploy_text and
+           "after_web_old_moved" in deploy_text and "after_web_swap" in deploy_text and
+           deploy_text.index("smoke_ok=1") < deploy_text.index("rollback_must_change_guard") and
+           "LAST-PILOT11-ROLLBACK-TIMESTAMP" in deploy_text and
+           "no new Pilot-11 rollback point created" in deploy_text)
+    expect("recovery procedure script/helper exists with explicit apply",
+           (ROOT / "docs/design/class-enrolment-01/deploy/recover-class-enrolment-01.sh").is_file() and
+           (ROOT / "docs/design/class-enrolment-01/deploy/recover_guard.py").is_file())
     expect("rollback unconditionally refuses inactive/unauthorised read exposure with no flag override",
            "inactive/quarantined" in guard_text and "off-primary/unauthorised progress" in guard_text and
            "if not exposure:" in guard_text and "Pilot-11 would let" in guard_text and
            "rollback_course_enrolment_guard_del" in guard_text and
            "BEGIN EXCLUSIVE" in rollback_text + guard_text and
+           "PRAGMA locking_mode=EXCLUSIVE" in guard_text and
+           "COMMIT" in guard_text and
            "students.status" in guard_text)
+    expect("rollback commits guards/session revocation before file switch (F3 fail-closed)",
+           guard_text.index("db.execute(\"COMMIT\")") < guard_text.index("atomic_copy_file(pre_app, current_app)") and
+           "ROLLBACK-INCOMPLETE.json" in guard_text and
+           "backup for $TS is not the published Pilot-11 app" in rollback_text)
     expect("rollback script uses read-only preflight then locked atomic apply",
            "check" in rollback_text and "apply" in rollback_text and
-           "rollback_guard.py" in rollback_text and "systemctl --user stop" in rollback_text)
+           "rollback_guard.py" in rollback_text and "systemctl --user stop" in rollback_text and
+           "recover-class-enrolment-01.sh --apply" in rollback_text)
     rehearsal_text = (ROOT / "tests/class-enrolment-01/rollback_rehearsal.py").read_text(encoding="utf-8")
-    expect("rollback rehearsal proves Claude B1 cases, locked recheck, guards and forward recovery",
+    expect("rollback rehearsal proves Claude B1, synthetic rejection, interruptions and recovery",
            "Claude B1 case 1" in rehearsal_text and "Claude B1 case 2" in rehearsal_text and
            "both allow flags" in rehearsal_text and "locked refusal left candidate" in rehearsal_text and
            "DELETE guard blocks" in rehearsal_text and
+           "production deploy path rejects synthetic rehearsal fixture" in rehearsal_text and
+           "production tutorial validator rejects synthetic 1x1 PNG" in rehearsal_text and
+           "production tutorial validator rejects fake MP4" in rehearsal_text and
+           "deploy interrupted at " in rehearsal_text and
+           "rollback interrupted at " in rehearsal_text and
+           "recovery completed forward" in rehearsal_text and
            "forward recovery deploy over refused candidate" in rehearsal_text and
            "forward re-deploy over rolled-back Pilot-11" in rehearsal_text)
 

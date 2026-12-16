@@ -11,6 +11,8 @@ PASS: teacher grant adds supplementary Mandarin while primary stays English
 PASS: English cloud panel presents teacher-authorised Mandarin link
 PASS: supplementary navigation link targets actual /courses/mandarin/
 PASS: navigation opens actual /courses/mandarin/ edition without signing in again
+PASS: Mandarin header exposes visible Simplified-Chinese 教程 tutorial link
+PASS: Mandarin tutorial link opens the working Simplified-Chinese tutorial page
 PASS: Mandarin page reuses same account/session without re-login
 PASS: Mandarin edition account panel is Simplified Chinese and marks current supplementary edition
 PASS: Mandarin account badge Simplified Chinese
@@ -146,7 +148,7 @@ PASS: Mandarin SRS keys created under yue-for-mandarin-01: 23
 PASS: English primary progress remains in its own course row
 PASS: Mandarin lesson completion and SRS synced under yue-for-mandarin-01
 PASS: English primary server progress unchanged and excludes Mandarin
-PASS: teacher historical course progress view shows completed Mandarin lesson: {"status":200,"row":{"id":302,"username":"maruiqlaqnd","display_name":"Mar UI qlaqnd","started":1,"completed":1,"last_updated":1797453352,"class_id":1,"class_name":"English (default)","course_id":"cantonese-foundations","course_title":"Cantonese Foundations","edition_path":"/student/"}}
+PASS: teacher historical course progress view shows completed Mandarin lesson: {"status":200,"row":{"id":304,"username":"maruiqol7gz","display_name":"Mar UI qol7gz","started":1,"completed":1,"last_updated":1797458881,"class_id":1,"class_name":"English (default)","course_id":"cantonese-foundations","course_title":"Cantonese Foundations","edition_path":"/student/"}}
 PASS: Mandarin panel links back to primary English class edition
 PASS: navigation returns to primary English page while still signed in
 PASS: second device signed in on Mandarin supplementary edition
@@ -199,4 +201,4 @@ PASS: root English service worker registration retained alongside Mandarin scope
 PASS: Mandarin path-scoped cache holds narration + shared Cantonese audio: {"nar":6,"canto":1}
 PASS: cached Mandarin narration and shared Cantonese audio replay offline through the path-scoped service worker: {"nar":{"status":200,"bytes":44352},"canto":{"status":200,"bytes":87404}}
 PASS: no page errors across Mandarin account flows:
-CLASS_MANDARIN_BROWSER_OK checks=201
+CLASS_MANDARIN_BROWSER_OK checks=203

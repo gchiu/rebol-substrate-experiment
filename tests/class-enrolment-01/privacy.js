@@ -353,12 +353,16 @@ async function seedProgress(page, course, lesson, slide, completed) {
       'P6 offline progress queued under originating account');
     await ctxOff.setOffline(false);
     await po.getByRole('button', { name: 'Sync' }).click();
-    await po.waitForTimeout(2500);
-    const offSync = await po.evaluate(async () => {
-      const ses = await fetch('/api/session', { credentials: 'same-origin', cache: 'no-store' }).then((r) => r.json());
-      const r = await fetch('/api/sync?after=&course=cantonese-foundations', { credentials: 'same-origin', cache: 'no-store', headers: { 'X-CSRF-Token': ses.csrf || '' } });
-      return { status: r.status, text: await r.text() };
-    });
+    let offSync = { status: 0, text: '' };
+    for (let i = 0; i < 40; i++) {
+      await po.waitForTimeout(500);
+      offSync = await po.evaluate(async () => {
+        const ses = await fetch('/api/session', { credentials: 'same-origin', cache: 'no-store' }).then((r) => r.json());
+        const r = await fetch('/api/sync?after=&course=cantonese-foundations', { credentials: 'same-origin', cache: 'no-store', headers: { 'X-CSRF-Token': ses.csrf || '' } });
+        return { status: r.status, text: await r.text() };
+      });
+      if (offSync.status === 200 && offSync.text.includes(offlineLesson)) break;
+    }
     ok(offSync.status === 200 && offSync.text.includes(offlineLesson), 'P6 offline progress syncs after reconnect');
     await ctxOff.close();
 

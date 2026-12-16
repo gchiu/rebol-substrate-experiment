@@ -1,11 +1,23 @@
-PASS: deploy preflight rejects repository candidate without genuine tutorial packages
-PASS: deploy preflight dry run succeeds with genuine English+Mandarin tutorial fixture
-PASS: dry run did not change root
-PASS: deploy preflight rejects stale tutorial metadata build
-PASS: deploy preflight rejects tutorial asset hash mismatch
-PASS: deploy preflight rejects missing tutorial video
-PASS: deploy preflight rejects wrong Mandarin narration voice
-PASS: deploy preflight rejects missing Simplified-Chinese Mandarin tutorial
+PASS: repository candidate contains genuine tutorial file: student/tutorial.html
+PASS: repository candidate contains genuine tutorial file: student/tutorial/TESTED-BUILD.json
+PASS: repository candidate contains genuine tutorial file: courses/mandarin/student/tutorial.html
+PASS: repository candidate contains genuine tutorial file: courses/mandarin/student/tutorial/TESTED-BUILD.json
+PASS: genuine tutorial metadata names Pilot-12 build: student
+PASS: genuine tutorial metadata names Pilot-12 build: student
+PASS: production tutorial validator rejects synthetic rehearsal fixture
+PASS: rehearsal-fixture mode accepts the explicitly marked rehearsal fixture only
+PASS: rehearsal-fixture mode refuses genuine package not marked as rehearsal fixture
+PASS: production deploy path rejects synthetic rehearsal fixture before any change
+PASS: rejected production deploy left root unchanged
+PASS: rehearsal deploy preflight dry run succeeds with marked fixture only
+PASS: rehearsal dry run did not change root
+PASS: production tutorial validator rejects synthetic 1x1 PNG even with matching hashes
+PASS: production tutorial validator rejects fake MP4 even with matching hashes
+PASS: validator rejects stale tutorial metadata build
+PASS: validator rejects tutorial asset hash mismatch
+PASS: validator rejects missing tutorial video
+PASS: validator rejects wrong Mandarin narration voice
+PASS: validator rejects missing Simplified-Chinese Mandarin tutorial
 
 == unsafe rollback refusal: B1 read exposure + reactivation, flags cannot override ==
 PASS: unsafe seed pilot-11 server starts
@@ -57,8 +69,12 @@ PASS: all refused rollback attempts left candidate files/triggers/DB/sessions un
 PASS: refused rollback left candidate running
 PASS: running candidate still rejects de-authorised save
 PASS: forward recovery deploy over refused candidate succeeds
+PASS: forward recovery output gives no misleading Pilot-11 rollback timestamp
+PASS: forward recovery records mode and keeps original Pilot-11 rollback timestamp
 PASS: forward recovery preserves all DB records and keeps guards empty
 PASS: candidate starts after forward recovery
+PASS: rollback refuses forward-recovery backup timestamp before stopping candidate
+PASS: misleading-rollback refusal left candidate running
 PASS: p12trans fresh login after forward recovery
 PASS: forward-recovered candidate still denies old English history 403
 
@@ -112,6 +128,9 @@ PASS: guard blocks English-primary student without grant writing Mandarin
 PASS: quarantined account still cannot sign in after rollback
 PASS: DELETE guard blocks deleting progress for a no-longer-authorised course
 PASS: rollback snapshot preserved after DELETE guard test
+PASS: guarded forward deploy interrupted at after_app_swap
+PASS: recovery restores guarded Pilot-11 after interrupted deploy
+PASS: interrupted guarded deploy recovery preserved all DB records
 PASS: forward re-deploy over rolled-back Pilot-11 succeeds
 PASS: re-deploy dropped all rollback course guards
 PASS: re-deploy restored candidate app and genuine tutorial packages
@@ -123,6 +142,134 @@ PASS: forward-redeployed candidate allows supplementary save
 PASS: safeman primary Mandarin restored
 PASS: forward-redeployed candidate rejects old English course 403
 PASS: forward-redeployed candidate allows assigned Mandarin save
+
+== interrupted deployment points fail closed; explicit recovery; data preserved ==
+PASS: deploy-interrupt seed server starts after_marker_write
+PASS: deploy-interrupt seed student after_marker_write
+PASS: deploy-interrupt seed progress after_marker_write
+PASS: deploy interrupted at after_marker_write
+PASS: interrupted deploy preserved all accounts/passwords/enrolments/progress after_marker_write
+PASS: recovery dry run changes nothing after_marker_write
+PASS: recovery succeeds after_marker_write
+PASS: recovery restored previous Pilot-11 files for after_marker_write
+PASS: rerun deploy succeeds after interrupted deploy recovery after_marker_write
+PASS: deploy interruption/recovery preserved all DB records after_marker_write
+PASS: deploy-interrupt seed server starts after_db_backup
+PASS: deploy-interrupt seed student after_db_backup
+PASS: deploy-interrupt seed progress after_db_backup
+PASS: deploy interrupted at after_db_backup
+PASS: interrupted deploy preserved all accounts/passwords/enrolments/progress after_db_backup
+PASS: recovery dry run changes nothing after_db_backup
+PASS: recovery succeeds after_db_backup
+PASS: recovery restored previous Pilot-11 files for after_db_backup
+PASS: rerun deploy succeeds after interrupted deploy recovery after_db_backup
+PASS: deploy interruption/recovery preserved all DB records after_db_backup
+PASS: deploy-interrupt seed server starts after_app_swap
+PASS: deploy-interrupt seed student after_app_swap
+PASS: deploy-interrupt seed progress after_app_swap
+PASS: deploy interrupted at after_app_swap
+PASS: interrupted after_app_swap has candidate app (auth enforcing)
+PASS: interrupted deploy preserved all accounts/passwords/enrolments/progress after_app_swap
+PASS: recovery dry run changes nothing after_app_swap
+PASS: recovery succeeds after_app_swap
+PASS: recovery restored previous Pilot-11 files for after_app_swap
+PASS: rerun deploy succeeds after interrupted deploy recovery after_app_swap
+PASS: deploy interruption/recovery preserved all DB records after_app_swap
+PASS: deploy-interrupt seed server starts after_web_old_moved
+PASS: deploy-interrupt seed student after_web_old_moved
+PASS: deploy-interrupt seed progress after_web_old_moved
+PASS: deploy interrupted at after_web_old_moved
+PASS: interrupted mid web swap has no live web tree (fails closed)
+PASS: interrupted deploy preserved all accounts/passwords/enrolments/progress after_web_old_moved
+PASS: recovery dry run changes nothing after_web_old_moved
+PASS: recovery succeeds after_web_old_moved
+PASS: recovery restored previous Pilot-11 files for after_web_old_moved
+PASS: rerun deploy succeeds after interrupted deploy recovery after_web_old_moved
+PASS: deploy interruption/recovery preserved all DB records after_web_old_moved
+PASS: deploy-interrupt seed server starts after_web_swap
+PASS: deploy-interrupt seed student after_web_swap
+PASS: deploy-interrupt seed progress after_web_swap
+PASS: deploy interrupted at after_web_swap
+PASS: interrupted post-swap deploy has candidate app + new web
+PASS: interrupted deploy preserved all accounts/passwords/enrolments/progress after_web_swap
+PASS: recovery dry run changes nothing after_web_swap
+PASS: recovery succeeds after_web_swap
+PASS: recovery restored previous Pilot-11 files for after_web_swap
+PASS: rerun deploy succeeds after interrupted deploy recovery after_web_swap
+PASS: deploy interruption/recovery preserved all DB records after_web_swap
+PASS: deploy-interrupt seed server starts after_smoke
+PASS: deploy-interrupt seed student after_smoke
+PASS: deploy-interrupt seed progress after_smoke
+PASS: deploy interrupted at after_smoke
+PASS: interrupted post-swap deploy has candidate app + new web
+PASS: interrupted deploy preserved all accounts/passwords/enrolments/progress after_smoke
+PASS: recovery dry run changes nothing after_smoke
+PASS: recovery succeeds after_smoke
+PASS: recovery completed forward for after_smoke
+PASS: deploy interruption/recovery preserved all DB records after_smoke
+PASS: deploy-interrupt seed server starts before_guard_drop
+PASS: deploy-interrupt seed student before_guard_drop
+PASS: deploy-interrupt seed progress before_guard_drop
+PASS: deploy interrupted at before_guard_drop
+PASS: interrupted post-swap deploy has candidate app + new web
+PASS: interrupted deploy preserved all accounts/passwords/enrolments/progress before_guard_drop
+PASS: recovery dry run changes nothing before_guard_drop
+PASS: recovery succeeds before_guard_drop
+PASS: recovery completed forward for before_guard_drop
+PASS: deploy interruption/recovery preserved all DB records before_guard_drop
+PASS: deploy-interrupt seed server starts after_guard_drop
+PASS: deploy-interrupt seed student after_guard_drop
+PASS: deploy-interrupt seed progress after_guard_drop
+PASS: deploy interrupted at after_guard_drop
+PASS: interrupted post-swap deploy has candidate app + new web
+PASS: interrupted deploy preserved all accounts/passwords/enrolments/progress after_guard_drop
+PASS: recovery dry run changes nothing after_guard_drop
+PASS: recovery succeeds after_guard_drop
+PASS: recovery completed forward for after_guard_drop
+PASS: deploy interruption/recovery preserved all DB records after_guard_drop
+
+== interrupted rollback cannot leave unguarded Pilot-11; recovery ==
+PASS: rollback-interrupt seed server starts
+PASS: rollback-interrupt seed student rbeng
+PASS: rollback-interrupt seed student rbman
+PASS: rollback-interrupt seed student rbplain
+PASS: rollback-interrupt template deploy applies
+PASS: rollback-interrupt candidate server starts
+PASS: rollback-interrupt create Mandarin
+PASS: rollback-interrupt rbman Mandarin progress
+PASS: rollback-interrupt rbeng supplementary progress
+PASS: rollback interrupted at before_commit
+PASS: interrupted pre-commit rollback left candidate files and no triggers
+PASS: rollback recovery dry run changes nothing before_commit
+PASS: rollback recovery succeeds before_commit
+PASS: pre-commit rollback recovery leaves candidate intact and unguarded
+PASS: retrying rollback after pre-commit recovery applies safely
+PASS: interrupted rollback recovery preserved all accounts/passwords/enrolments/progress before_commit
+PASS: rollback interrupted at after_commit
+PASS: interrupted post-commit rollback has durable guards and revoked sessions after_commit
+PASS: rollback recovery dry run changes nothing after_commit
+PASS: rollback recovery succeeds after_commit
+PASS: post-commit rollback recovery completed guarded Pilot-11 after_commit
+PASS: interrupted rollback recovery preserved all accounts/passwords/enrolments/progress after_commit
+PASS: rollback interrupted at after_app_swap
+PASS: interrupted post-commit rollback has durable guards and revoked sessions after_app_swap
+PASS: rollback recovery dry run changes nothing after_app_swap
+PASS: rollback recovery succeeds after_app_swap
+PASS: post-commit rollback recovery completed guarded Pilot-11 after_app_swap
+PASS: interrupted rollback recovery preserved all accounts/passwords/enrolments/progress after_app_swap
+PASS: rollback interrupted at after_web_old_moved
+PASS: interrupted post-commit rollback has durable guards and revoked sessions after_web_old_moved
+PASS: rollback recovery dry run changes nothing after_web_old_moved
+PASS: rollback recovery succeeds after_web_old_moved
+PASS: post-commit rollback recovery completed guarded Pilot-11 after_web_old_moved
+PASS: interrupted rollback recovery preserved all accounts/passwords/enrolments/progress after_web_old_moved
+PASS: rollback interrupted at after_web_swap
+PASS: interrupted post-commit rollback has durable guards and revoked sessions after_web_swap
+PASS: rollback recovery dry run changes nothing after_web_swap
+PASS: rollback recovery succeeds after_web_swap
+PASS: post-commit rollback recovery completed guarded Pilot-11 after_web_swap
+PASS: interrupted rollback recovery preserved all accounts/passwords/enrolments/progress after_web_swap
+PASS: forward recovery succeeds after interrupted-rollback recovery
 PASS: live DB and files unchanged throughout rehearsal
-PASSED 122 checks
+PASSED 265 checks
 CLASS_ENROLMENT_ROLLBACK_REHEARSAL_OK

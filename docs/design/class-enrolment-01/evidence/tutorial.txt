@@ -1,20 +1,33 @@
-Pilot-12 final tutorial status: PENDING (Claude produces/verifies the genuine versioned
-English + Simplified-Chinese Mandarin packages after application corrections).
+Pilot-12 final tutorial integration status (2026-12-16/17 corrections):
 
-The older evidence recorded here for tut-20261216a was Pilot-11 material
-string-relabelled by the previous preview/deploy script; it is NOT accepted for
-Pilot-12 (independent acceptance blocker B2).
-
-Current deployment gate:
-- deploy/validate_tutorial.py requires genuine English and Simplified-Chinese
-  Mandarin tutorial packages with screenshots, walkthrough video, captions,
-  TESTED-BUILD.json build/hash/test evidence and accepted Mandarin narration
-  (zh-CN-XiaoxiaoNeural, rate -5%).
-- deploy-class-enrolment-01.sh preflight refuses the repository candidate until
-  those packages are supplied (see evidence/deploy-preflight.txt).
-- Synthetic contract-valid fixtures pass preflight, and stale build/hash,
-  missing video, wrong Mandarin voice and missing Mandarin tutorial controls
-  are rejected (see evidence/rollback-rehearsal.txt).
-- tests/tutorial.js now requires 'Your class' and 'Supplementary course' in
-  addition to the password section; run it against the final deployed classroom
-  tutorial when the final packages are installed.
+- Genuine Claude packages from acct-r/runtime 71e6b6d9 are integrated into
+  docs/design/class-enrolment-01/candidate/web/student/ (English tut-20261217a)
+  and candidate/web/courses/mandarin/student/ (Simplified-Chinese Mandarin
+  tut-20261217a-zh, language zh-Hans, accepted narration voice
+  zh-CN-XiaoxiaoNeural rate -5%). Candidate SHA256SUMS includes all files.
+- F6: Mandarin header now has a visible working 教程 link to tutorial.html;
+  candidate mandarin_edition check and browser acceptance (203 checks) pass.
+- Actual browser run of tests/tutorial.js against the updated isolated preview
+  English tutorial: 20/20 passed (50 images, 98.56 s 1280x900 video, 28 cues).
+  Log: /var/tmp/tutorial-browser.out (not edited into TESTED-BUILD.json by
+  DeepSeek; final verification evidence belongs to Claude).
+- Production validation is strict: validate_tutorial.py verifies real PNG
+  dimensions/file sizes, MP4 structure/duration/video+audio streams/codecs, VTT
+  cue count/timing/coverage, passing tests/tutorial.js + check_tutorial.py
+  results, actual browser_evidence object + hashed PASS log, and rejects
+  synthetic/rehearsal fixture markers/1x1/fake media. Rehearsal-only fixtures
+  require --rehearsal-fixture and are rejected by the production deploy path
+  (see evidence/deploy-preflight.txt and evidence/rollback-rehearsal.txt).
+- PENDING CLAUDE REFRESH (no fabrication/relabelling): after DeepSeek's F6
+  header link and F5 edition-lock message change, Claude must recapture
+  affected screenshots (Mandarin header pages in both packages, including
+  English d41/d44 as applicable), refresh classroom_player.application_sha256
+  hashes (student/cloud.js, courses/mandarin/student/cloud.js,
+  courses/mandarin/student/index.html), regenerate passing Mandarin check
+  results, add hashed browser_evidence logs for both packages, regenerate both
+  TESTED-BUILD.json files and candidate/SHA256SUMS, then re-run
+  validate_tutorial.py and the deployment preflight.
+- Current repository candidate production validator output (expected pending
+  refresh):
+  STOP: tutorial package invalid: English TESTED-BUILD.json has no actual
+  browser_evidence object

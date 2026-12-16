@@ -376,6 +376,19 @@ async function completeLesson1(page, frame) {
     await pageA.waitForFunction((c) => window.Cloud.access().signedIn === true && window.Cloud.access().courseId === c, COURSE, { timeout: 20000 });
     await pageA.waitForTimeout(450);
     ok(pageA.url().includes('/courses/mandarin/student/'), 'navigation opens actual /courses/mandarin/ edition without signing in again');
+    const tutLink = pageA.locator('header a.tutorial-access[href="tutorial.html"]');
+    ok(await tutLink.count() === 1 && (await tutLink.innerText()).trim() === '教程' && await tutLink.isVisible(),
+      'Mandarin header exposes visible Simplified-Chinese 教程 tutorial link');
+    const tutResp = await rawRequest('GET', '/courses/mandarin/student/tutorial.html', { student: true });
+    await Promise.all([pageA.waitForNavigation({ waitUntil: 'load' }), tutLink.click()]);
+    ok(pageA.url().includes('/courses/mandarin/student/tutorial.html') && tutResp.status === 200 &&
+       tutResp.text.includes('入门教程') && tutResp.text.includes('lang="zh-Hans"') &&
+       (await pageA.locator('html').getAttribute('lang')) === 'zh-Hans',
+      'Mandarin tutorial link opens the working Simplified-Chinese tutorial page');
+    await pageA.goBack({ waitUntil: 'load' });
+    await waitCloud(pageA);
+    await pageA.waitForFunction((c) => window.Cloud.access().signedIn === true && window.Cloud.access().courseId === c, COURSE, { timeout: 20000 });
+    await pageA.waitForTimeout(500);
     a = await pageA.evaluate(() => Cloud.access());
     ok(a.signedIn && a.courseId === COURSE && a.primaryCourseId === 'cantonese-foundations' &&
        a.profileId && a.supplementaryCourses.length === 1, 'Mandarin page reuses same account/session without re-login');
