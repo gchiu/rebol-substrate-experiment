@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "base": "https://preview.canto.tungjung.nz/experimental/mandarin-01",
+  "fixture": false,
+  "startedAt": "2026-12-16T00:37:15.498Z",
+  "api": {
+    "sidecarCards": 40,
+    "bundleHash": "db74ac31",
+    "zhSegments": 58,
+    "yueSegments": 27,
+    "zhClips": 50,
+    "yueClips": 15,
+    "manifestEntries": 92,
+    "voices": {
+      "experiment": "GL-LANGUAGES-MANDARIN-01A",
+      "instructionLang": "zh",
+      "instructionVoice": "zh-CN-XiaoxiaoNeural",
+      "instructionRate": "-5%",
+      "instructionFormat": "audio-24khz-48kbitrate-mono-mp3",
+      "targetLang": "yue",
+      "targetVoice": "zh-HK-WanLungNeural",
+      "cardsWithNarration": 40,
+      "totalSegments": 85,
+      "mandarinSegments": 58,
+      "mandarinUniqueClips": 50,
+      "cantoneseSegments": 27,
+      "cantoneseUniqueClips": 15,
+      "mandarinBytes": 2847456
+    },
+    "audioUrlsVerified": 65
+  },
+  "desktop": {
+    "card1Narration": "nar-zh-7bcf262572",
+    "speed075Narration": true,
+    "independentCantoneseReplay": true,
+    "recallPauseBeforeReveal": true,
+    "separateRevealAnswerAudio": true,
+    "instructionToggleSeparation": true,
+    "noEnglishNarration": true,
+    "consoleErrors": 0
+  },
+  "mobile": {
+    "noOverflow": true,
+    "narrationPlays": true,
+    "targetOnlyReplay": true,
+    "speed075": true,
+    "settingsSeparated": true
+  },
+  "offline": {
+    "cache": {
+      "name": "glon-path-experimental_mandarin-01-20261216-mandarin-01a",
+      "count": 32,
+      "narration": 6,
+      "target": true,
+      "controller": true
+    },
+    "malformed": false,
+    "narrationReplay": true,
+    "cantoneseReplay": true
+  },
+  "finishedAt": "2026-12-16T00:38:07.694Z"
+}

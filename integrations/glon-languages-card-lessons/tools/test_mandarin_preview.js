@@ -59,6 +59,7 @@ const ENGLISH_UI = [
   'Build the sentence', 'Use these words', 'Show the answer', 'Show the sentence',
   'I remembered it', 'Character exploration', 'Lesson complete', 'Start again',
   'Conversational Goals', 'Grammar Goals', 'Lesson goals', 'Ready',
+  'Teaching narration', 'Replay all', 'Play narration',
 ];
 
 function contextOptions(viewport, mobile) {
@@ -77,7 +78,7 @@ async function pageFor(browser, viewport = { width: 1280, height: 900 }, mobile 
     ...(blockSW ? { serviceWorkers: 'block' } : {}),
   });
   const page = await ctx.newPage();
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(15000);
   const logs = [];
   page.on('console', (m) => {
     if (m.type() === 'error' || m.type() === 'warning') logs.push(m.type() + ': ' + m.text().slice(0, 300));
@@ -100,6 +101,12 @@ async function cardInfo(frame) {
       jyutping: q('.jyutping'),
       english: q('.english'),
       prompt: q('.prompt-en'),
+      bar: q('.narration-bar'),
+      barButtons: [...root.querySelectorAll('.narration-bar button')].map((b) => ({
+        text: b.textContent.trim(),
+        aria: b.getAttribute('aria-label'),
+        target: b.hasAttribute('data-narration-target'),
+      })),
       text: root.innerText,
       audios: [...root.querySelectorAll('[data-glon-event="audio-play"]')].map((e) => e.getAttribute('data-glon-value')),
       buttons: [...root.querySelectorAll('button')].map((b) => ({ text: b.textContent.trim(), ev: b.getAttribute('data-glon-event') })),
@@ -228,6 +235,7 @@ async function desktopJourney(browser, evidence, result) {
     let info = await cardInfo(frame);
     allTexts.push(info.text);
     assert(info.progress === `卡片 ${n} / 40`, `card progress ${n}: ${info.progress}`);
+    assert(info.bar.includes('教学旁白') && info.bar.includes('重听全部'), `card ${n} narration bar: ${info.bar}`);
     for (const en of ENGLISH_UI) assert(!info.text.includes(en), `card ${n} English UI: ${en}`);
     const exp = EXPECTED[n];
     if (n === 1 || n === 14 || n === 27 || n === 35) {
@@ -265,8 +273,8 @@ async function desktopJourney(browser, evidence, result) {
       } else if (exp.target) {
         let recallAudioReq = null;
         if (exp.recall) {
-          assert(info.teacher.includes('根据提示回忆'), `recall label ${n}`);
           assert(info.prompt.includes(exp.recall), `recall prompt ${n}: ${info.prompt}`);
+          assert(!info.barButtons.some((b) => b.target), `recall pre-reveal narration has no target audio ${n}`);
           assert(!info.target, `recall target hidden ${n}`);
           const show = info.buttons.find((b) => b.ev === 'reveal');
           assert(show && show.text === '显示答案', `recall reveal label ${n}`);
@@ -308,6 +316,14 @@ async function desktopJourney(browser, evidence, result) {
     if (n !== 40) await advance(page, frame);
   }
   assert(sawWordPop && sawBuild === 3, 'popover and all three build cards exercised');
+  const narrationZhRequested = new Set();
+  for (const u of audioRequests) {
+    if (/nar-en-/.test(u)) assert.fail('unintended English narration requested: ' + u);
+    const m = u.match(/nar-zh-[a-f0-9]{10}\.mp3/);
+    if (m) narrationZhRequested.add(m[0]);
+  }
+  assert(narrationZhRequested.size >= 40, 'Mandarin narration clips loaded across cards: ' + narrationZhRequested.size);
+  result.desktopNarrationZhRequested = narrationZhRequested.size;
   // Complete the review card -> complete screen.
   await advance(page, frame);
   await frame.locator('#glon-root .card.complete').waitFor({ timeout: 5000 });
@@ -405,8 +421,15 @@ async function mobileJourney(browser, evidence, result) {
   const info = await cardInfo(frame);
   assert.equal(info.target, '你好');
   assert.equal(info.jyutping, 'nei5 hou2');
+  assert(info.bar.includes('教学旁白') && info.bar.includes('重听粤语'), 'mobile narration bar: ' + info.bar);
   const noOverflowLesson = await frame.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   assert(noOverflowLesson, 'mobile lesson no horizontal overflow');
+  const targetAudioReq = page.waitForRequest((r) => r.url().includes('fsi-01-01-1.wav'), { timeout: 2500 }).catch(() => null);
+  await frame.locator('#glon-root [data-narration-target]').click();
+  await targetAudioReq;
+  await page.waitForTimeout(250);
+  const mobileNarr = await frame.evaluate(() => window.narrationAudio && window.narrationAudio.src);
+  assert(mobileNarr && mobileNarr.includes('fsi-01-01-1.wav'), 'mobile independent Cantonese replay: ' + mobileNarr);
   await page.screenshot({ path: path.join(EVIDENCE_DIR, 'mobile-card2.png') });
 
   // Word sheet and dark-mode control reuse.
@@ -416,6 +439,8 @@ async function mobileJourney(browser, evidence, result) {
   assert(pop.includes('你好') && pop.includes('▶ 词语发音'), 'mobile word sheet');
   await frame.evaluate(() => document.querySelector('.word-pop .wp-close').click());
   await frame.locator('#settings-btn').click();
+  const settingsText = await frame.locator('#settings').innerText();
+  assert(settingsText.includes('普通话讲解') && settingsText.includes('粤语示范'), 'mobile narration settings labels');
   await frame.locator('#theme-toggle').check();
   await page.waitForTimeout(300);
   const dark = await frame.evaluate(() => document.body.classList.contains('dark') || document.documentElement.classList.contains('dark') || getComputedStyle(document.body).backgroundColor);

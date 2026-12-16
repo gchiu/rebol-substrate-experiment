@@ -1,0 +1,37 @@
+{
+  "schema": "glon-mandarin-narration-generation-report",
+  "experiment": "GL-LANGUAGES-MANDARIN-01A",
+  "lessonId": "mandarin-01-day-01",
+  "generatedAt": "2026-12-16T00:27:19Z",
+  "provider": "azure",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "locale": "zh-CN",
+  "rate": "-5%",
+  "region": "eastus",
+  "outputFormat": "audio-24khz-48kbitrate-mono-mp3",
+  "segmentCount": 85,
+  "mandarinSegmentCount": 58,
+  "cantoneseSegmentCount": 27,
+  "uniqueMandarinClips": 50,
+  "segmentCharacters": 2224,
+  "uniqueClipCharacters": 2102,
+  "generatedClips": 50,
+  "skippedClips": 0,
+  "apiRequests": 50,
+  "elapsedSec": 74.802,
+  "synthesisSec": 74.642,
+  "totalBytes": 2847456,
+  "estimatedDurationSec": 474.576,
+  "azureUsageBefore": {
+    "month": "2026-12",
+    "characters": 893
+  },
+  "azureUsageAfter": {
+    "month": "2026-12",
+    "characters": 2995
+  },
+  "f0MonthlyCharacterLimit": 500000,
+  "f0CharactersRemaining": 497005,
+  "incrementalAzureCostUsd": 0.0,
+  "costNote": "Azure Speech F0 free tier (500,000 characters/month); generated characters remain inside the free quota, so incremental monetary cost is 0 USD. Compute/API time and storage bytes are reported."
+}

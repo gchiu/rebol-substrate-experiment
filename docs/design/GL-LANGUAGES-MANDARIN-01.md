@@ -1,44 +1,44 @@
 # GL-LANGUAGES-MANDARIN-01 — 普通话使用者学粤语 (first-lesson prototype)
 
+> **Update 2026-12-16 — GL-LANGUAGES-MANDARIN-01A:** spoken Mandarin
+> instructional narration is now included in the same preview tree (build
+> `20261216-mandarin-01a`), and the operator root route is active. See
+> `docs/design/GL-LANGUAGES-MANDARIN-01A.md` for narration architecture,
+> voices, offline/speed/replay verification, storage/cost and updated browser
+> evidence. The base-lesson details below remain as the 01 record except
+> where superseded by the 01A note.
+
 Date: 2026-12-15
 Branch: `mandarin-01`
-Build: `20261215-mandarin-01`
-Status: **experimental evaluation lesson prepared and browser-tested on the
-isolated path fixture; public path route activation awaits operator action.**
-Runtime, frozen S1, shared preview, vocabulary preview, production classroom
-and live databases were not changed.
+Build: `20261215-mandarin-01` (updated by 01A to `20261216-mandarin-01a`)
+Status: **experimental evaluation lesson; public route active; spoken Mandarin
+narration added in 01A.** Runtime, frozen S1, shared preview, vocabulary
+preview, production classroom and live databases were not changed.
 
 ## 1. Preview URL and current activation status
 
-Target browser-facing URL (trusted HTTPS 443, existing preview credentials,
+Browser-facing URL (trusted HTTPS 443, existing preview credentials,
 redirects to `/student/`):
 
 ```text
 https://preview.canto.tungjung.nz/experimental/mandarin-01/
 ```
 
-The isolated loopback backend is running on `https://127.0.0.1:9483`
-(configuration `/var/tmp/glon-fsi-mandarin-01-preview/Caddyfile`). The local
-path fixture on `https://127.0.0.1:9484` mirrors the exact path-stripping and
-auth behaviour of the intended root route and was used for the browser tests.
+The operator root route is active (verified 2026-12-16: authenticated
+`https://preview.canto.tungjung.nz/experimental/mandarin-01/` follows to
+`/student/` with HTTP 200 over the publicly trusted certificate). The isolated
+loopback backend remains on internal `https://127.0.0.1:9483` (configuration
+`/var/tmp/glon-fsi-mandarin-01-preview/Caddyfile`); loopback ports are internal
+test backends only and are not user-facing URLs.
 
-**Operator activation is still required for the public hostname.**
-`/etc/caddy/Caddyfile` is root-owned mode 0600 and this agent cannot use
-`sudo`; therefore the root `preview.canto.tungjung.nz` block does not yet
-contain `/experimental/mandarin-01/`. The public URL currently falls through to
-the shared preview handler and returns `401` even with the experimental
-student credential. Prepared operator artefacts:
+Committed route artefacts remain in the repository for audit/rollback:
 
 - additive route snippet:
   `integrations/glon-languages-card-lessons/mandarin/evaluation/preview.canto.tungjung.nz.caddy`
 - candidate-Caddyfile helper:
   `integrations/glon-languages-card-lessons/tools/prepare-mandarin-caddy-route.py`
-- exact activation/rollback runbook:
+- activation/rollback runbook:
   `docs/design/GL-LANGUAGES-MANDARIN-01-ACTIVATION.md`
-
-Once the operator applies the snippet and reloads root Caddy with `SIGUSR1`,
-the URL above is the only browser-facing Mandarin URL; loopback ports are
-internal test backends only and are not user-facing URLs.
 
 ## 2. What was reused and what was added
 
@@ -57,11 +57,11 @@ contains only:
 | `bundles/mandarin-01-day-01.glon` | 40-card data-only lesson |
 | `bundles/cards/card-engine.glon`, `progressive-engine.glon` | Chinese UI label copies; `emit-min.glon` shared symlink |
 | `lexicon.json` | small derived 42-entry lexicon with Mandarin glosses, per-character readings and slide token alignments (65.9 KB) |
-| `audio/manifest.json` + 42 file symlinks | subset manifest (45.8 KB); audio files are read-only references to shared preview clips |
+| `audio/manifest.json` + 42 file symlinks + 50 Mandarin narration MP3s | 01A manifest (92 entries: 42 shared target/word resources + 50 generated `zh-CN` narration clips); target clips are read-only shared references |
 | `student/index.html`, `app.js`, `curriculum.json` | Simplified-Chinese learner shell and one-lesson curriculum |
 | `preview.html`, `host.js` | Simplified-Chinese lesson player chrome; shared player behaviour preserved |
 | `version.js`, `sw.js` | path-scoped storage prefix and service-worker cache for `/experimental/mandarin-01/` |
-| `narration/`, `prompt-roles/` | small goal/sidecar JSONs matched to the lesson hash; no synthetic narration audio |
+| `narration/`, `prompt-roles/` | 01A ordered Mandarin+Cantonese narration sidecar (`db74ac31`) and goal/prompt sidecars matched to the lesson hash |
 | symlinks | `audio` files, `fonts`, `characters`, `libs`, `glon.wasm`, `glon-constrained.wasm`, `style.css`, `student/style.css`, `learner.js`, `scheduler.js`, `scheduler.glon`, `script-map.json`, `language-profiles.json`, `register-sw.js` |
 
 No English course source, shared preview copy, vocabulary preview copy,
@@ -144,7 +144,7 @@ questions, sentence-final `呀`, `係/邊度`, `佢` covering he/she/it, and
   `mandarin-01-day-01`.
 - Service worker cache scope:
   `https://…/experimental/mandarin-01/` with cache prefix
-  `glon-path-experimental_mandarin_01-20261215-mandarin-01`.
+  `glon-path-experimental_mandarin-01-20261215-mandarin-01`.
 - No production account/SQLite/classroom integration was added. The accounts
   app still hardcodes `app/course: "cantonese-foundations"` and was not
   modified. Browser tests used isolated synthetic local profiles only; the
@@ -270,17 +270,19 @@ Incremental preview storage is well under the 50 MB target.
   metadata/attribution strings, tutorial/classroom views and other shared
   player strings outside the lesson flow remain inherited English (the
   tutorial/classroom links are not included in this one-lesson shell).
-- No Mandarin audio narration is produced or claimed; explanations are text +
-  existing Cantonese audio. No new recordings or TTS substitutions were
-  generated.
+- 01A supersedes the original text-only explanation limitation: spoken
+  Mandarin narration is now generated for instructions, explanations, prompts
+  and feedback using `zh-CN-XiaoxiaoNeural` (see `GL-LANGUAGES-MANDARIN-01A.md`),
+  while all Cantonese target audio remains the existing shared recordings.
 - The Glon parser's 511-cell block cap still applies to `cards: reduce [...]`;
   this 40-card bundle loads in the frozen runtime, but adding many more cards
   or long explanations would need a content split or an explicitly approved
   parser change. No runtime/capacity change was made.
 - No accounts/cloud integration: profiles and SRS are local to the path-scoped
   browser storage only; production account functionality was not added.
-- No public root Caddy activation has occurred (see §1); until operator
-  activation the URL is not available at `preview.canto.tungjung.nz`.
+- The public root Caddy route is now active (2026-12-16, see §1 and the
+  activation runbook); the earlier pre-activation fixture is retained only in
+  the activation record.
 
 ## 9. Reproduce / source files
 

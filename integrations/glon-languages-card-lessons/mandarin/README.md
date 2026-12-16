@@ -7,6 +7,9 @@ for native Mandarin speakers learning Cantonese.
   target expressions, 3 build cards, 3 substitution variants).
 - `selection.json` — course/lesson ids, target list, Mandarin glosses, shared
   audio ids and per-slide token alignments.
+- `audio/narration/` — 50 generated Mandarin narration MP3 clips (`zh-CN-XiaoxiaoNeural`, 24 kHz 48 kbps mono MP3) for 01A.
+- `narration/` — generation report, Mandarin narration manifest and the ordered
+  Mandarin+Cantonese narration sidecar.
 - `ui/` — Simplified-Chinese UI templates and localized card/progressive engine
   sources used by the build tool.
 - `evaluation/` — operator root Caddy snippet and loopback fixture config.
@@ -15,14 +18,17 @@ for native Mandarin speakers learning Cantonese.
 Build and test:
 
 ```sh
+python3 integrations/glon-languages-card-lessons/tools/make_mandarin_narration.py --audit
 python3 integrations/glon-languages-card-lessons/tools/validate_mandarin_lesson.py
 python3 integrations/glon-languages-card-lessons/tools/build_mandarin_preview.py \
   --preview-root /var/tmp/glon-fsi-mandarin-01-preview \
   --report integrations/glon-languages-card-lessons/mandarin/validation-report.json
 ```
 
-See `docs/design/GL-LANGUAGES-MANDARIN-01.md` for the implementation report,
-browser evidence, limitations and measured disk usage, and
+See `docs/design/GL-LANGUAGES-MANDARIN-01.md` and
+`docs/design/GL-LANGUAGES-MANDARIN-01A.md` for the implementation report,
+spoken narration architecture, browser/offline evidence, limitations, generation
+cost and measured disk usage, and
 `docs/design/GL-LANGUAGES-MANDARIN-01-ACTIVATION.md` for the operator root
 Caddy activation runbook. The target public URL is
 `https://preview.canto.tungjung.nz/experimental/mandarin-01/`; it awaits

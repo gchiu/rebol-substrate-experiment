@@ -1,7 +1,7 @@
 {
   "schema": "glon-mandarin-validation",
-  "experiment": "GL-LANGUAGES-MANDARIN-01",
-  "build": "20261215-mandarin-01",
+  "experiment": "GL-LANGUAGES-MANDARIN-01A",
+  "build": "20261216-mandarin-01a",
   "lessonId": "mandarin-01-day-01",
   "courseId": "yue-for-mandarin-01",
   "cards": 40,
@@ -20,8 +20,30 @@
   "requiredAudioResources": 42,
   "audioFilesLinked": 42,
   "missingAudio": [],
-  "bundleHash": "992b4048",
-  "lessonSha256": "aaabeb0188e5727cca17d6f6b3e7bca54fbb910dfded53a70fbee577f987d8e9",
+  "narrationCards": 40,
+  "narrationTotalSegments": 85,
+  "mandarinNarrationSegments": 58,
+  "mandarinNarrationUniqueClips": 50,
+  "mandarinNarrationAudioFiles": 50,
+  "mandarinNarrationBytes": 2847456,
+  "cantoneseNarrationSegments": 27,
+  "cantoneseNarrationUniqueClips": 15,
+  "narrationVoices": {
+    "instruction": {
+      "lang": "zh",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-5%"
+    },
+    "target": {
+      "lang": "yue",
+      "voice": "zh-HK-WanLungNeural",
+      "rate": "-10%"
+    }
+  },
+  "unintendedEnglishNarrationSegments": 0,
+  "mandarinPronunciationOfCantoneseTargetSegments": 0,
+  "bundleHash": "db74ac31",
+  "lessonSha256": "e9c49fbfb220bee089860beffedf533d0bdf39c88ef4a4f65ae8be64ab7c2751",
   "baseline": "/var/tmp/glon-fsi-vocab-01-preview",
   "checks": [
     "card count in 25..40",
@@ -32,6 +54,11 @@
     "every target/lexicon audio resource exists in shared manifest with matching text",
     "every audio file exists on disk",
     "Simplified Chinese instruction fields present; no untranslated English prose",
-    "no new recordings generated; shared audio referenced read-only"
+    "every card has Mandarin narration; no en segments",
+    "Mandarin narration text has no Latin/digits, no Cantonese target expression, no Cantonese-specific characters",
+    "every Mandarin narration clip uses generated zh-CN-XiaoxiaoNeural manifest entry and exists on disk",
+    "every Cantonese narration segment resolves to exactly one existing shared zh-HK-WanLungNeural recording",
+    "no new Cantonese recordings generated; target audio referenced read-only",
+    "new Mandarin narration MP3s generated via shared Azure REST narration pipeline"
   ]
 }

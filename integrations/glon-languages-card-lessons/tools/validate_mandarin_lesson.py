@@ -28,6 +28,7 @@ def main():
         for e in derived["errors"]:
             print(" -", e)
         return 1
+    ns = derived["narrationStats"]
     report = {
         "cards": len(lesson["cards"]),
         "targetExpressions": len(selection["targetExpressions"]),
@@ -36,6 +37,12 @@ def main():
         "requiredAudioResources": len(derived["neededAudio"]),
         "audioFilesLinked": len(derived["audioFiles"]),
         "missingAudio": derived["missingAudio"],
+        "narrationCards": ns["cardsWithNarration"],
+        "narrationSegments": ns["totalSegments"],
+        "mandarinSegments": ns["mandarinSegments"],
+        "mandarinUniqueClips": ns["mandarinUniqueClips"],
+        "cantoneseSegments": ns["cantoneseSegments"],
+        "cantoneseUniqueClips": ns["cantoneseUniqueClips"],
         "bundleHash": mod.fnv1a32(lesson["source"]),
     }
     print(json.dumps(report, ensure_ascii=False))

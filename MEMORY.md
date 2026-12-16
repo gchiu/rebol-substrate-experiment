@@ -876,15 +876,7 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   teacher checks, live tutorial 20/20 and PWA 58/58, public TLS verified,
   genuine accounts unchanged; superseded candidates stopped and their copied
   genuine accounts disabled; G13/final live acceptance handed to Claude.
-- `docs/design/GL-LANGUAGES-MANDARIN-01.md` — 2026-12-15, build
-  `20261215-mandarin-01`: experimental Simplified-Chinese Mandarin edition of
-  one Cantonese lesson (40 cards, 12 target expressions, 3 substitution
-  variants, 42 shared audio references, 0 missing), isolated
-  `/var/tmp/glon-fsi-mandarin-01-preview` using 440 KiB incremental disk with
-  read-only symlinks, distinct course `yue-for-mandarin-01`, path-scoped
-  storage/SW, Simplified learner UI overlay, browser acceptance on loopback
-  path fixture and operator activation runbook for root route (root Caddy not
-  yet activated; no runtime/S1/shared/vocabulary/production/DB changes).
+- `docs/design/GL-LANGUAGES-MANDARIN-01.md` + `docs/design/GL-LANGUAGES-MANDARIN-01A.md` — 2026-12-15/16, builds `20261215-mandarin-01` and `20261216-mandarin-01a`: experimental Simplified-Chinese Mandarin edition of one Cantonese lesson (40 cards, 12 target expressions, 3 substitution variants, 42 shared Cantonese audio references, 0 missing) with spoken Mandarin instructional narration added in 01A (40/40 cards, 58 `zh` + 27 `yue` segments, 50 unique Mandarin MP3 clips, 50/50 clips loaded), isolated `/var/tmp/glon-fsi-mandarin-01-preview` growing 440 KiB → 3,392 KiB with read-only shared symlinks, distinct course `yue-for-mandarin-01`, path-scoped storage/SW and range-safe isolated audio cache, Simplified learner UI overlay, speed controls/independent Cantonese replay/pauses verified on public trusted URL desktop+mobile+offline, generation cost 2,102 unique chars / 50 requests / 74.8 s / 2.85 MB / $0 F0 quota, operator root route active 2026-12-16; no runtime/S1/shared/vocabulary/production/DB changes.
 - `DESIGN.md` — normative design principles (the Substrate Principle; the
   persistent interpreter/application model).
 - `R0-S1-PHASE1.md`, `R0-S1-RESULTS.md`, `R0-ARCHITECTURE.md` — R0-on-S1.

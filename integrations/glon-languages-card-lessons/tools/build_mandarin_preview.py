@@ -32,7 +32,7 @@ DEFAULT_PREVIEW_ROOT = Path("/var/tmp/glon-fsi-mandarin-01-preview")
 DEFAULT_LESSON = HERE / "mandarin/lessons/mandarin-01-day-01.glon"
 DEFAULT_SELECTION = HERE / "mandarin/selection.json"
 DEFAULT_UI = HERE / "mandarin/ui"
-BUILD_ID = "20261215-mandarin-01"
+BUILD_ID = "20261216-mandarin-01a"
 PUNCT_RE = re.compile(r"^[，。！？、；：,.!?;:「」『』（）()\s]+$")
 HAN_RE = re.compile(r"[\u3400-\u9fff]")
 SYLLABLE_RE = re.compile(r"^[a-z]+[1-6]$")
@@ -97,6 +97,21 @@ def parse_lesson(path):
             continue
         if re.match(r"^review\s*$", line):
             cards.append({"kind": "review"})
+            continue
+        m = re.match(r'^narrate\s+\[([^\]]*)\]\s*$', line)
+        if m:
+            if not cards:
+                raise ValueError("narrate directive before any card")
+            values = [unescape_glon(x) for x in re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1))]
+            if not values:
+                raise ValueError("empty narrate directive for card %d" % len(cards))
+            segs = []
+            for value in values:
+                if ":" not in value:
+                    raise ValueError("narrate segment missing language prefix: " + value[:80])
+                lang, text = value.split(":", 1)
+                segs.append({"lang": lang.strip(), "text": text.strip()})
+            cards[-1].setdefault("narration", []).extend(segs)
             continue
         raise ValueError("unparsed lesson line: " + line[:100])
     return {
@@ -333,6 +348,105 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
     if missing_audio:
         errors.append(f"missing audio resources: {len(missing_audio)}")
 
+    # Narration plan validation (GL-LANGUAGES-MANDARIN-01A).
+    # `zh:` segments are new Mandarin instructional narration generated with
+    # the shared Azure narration pipeline; `yue:` segments must resolve to
+    # existing shared Cantonese recordings (never generated here).
+    nar_manifest_path = HERE / "mandarin/narration/manifest.json"
+    nar_audio_dir = HERE / "mandarin/audio/narration"
+    nar_manifest = load_json(nar_manifest_path) if nar_manifest_path.is_file() else {"entries": []}
+    nar_by_id = {e.get("resourceId"): e for e in nar_manifest.get("entries", []) if e.get("resourceId")}
+    audio_by_text = {}
+    for e in audio_entries:
+        audio_by_text.setdefault(e.get("text", ""), []).append(e)
+    forbidden_cantonese_chars = set("唔該咩係佢邊識講聽謝見廣東話紐蘭晨嘅啲咗喺嚟冇乜")
+    forbidden_targets = []
+    for t in list(target_exprs) + list(selection.get("substitutionVariants", [])):
+        core = re.sub(r"[。！？!?]+$", "", t)
+        if core:
+            forbidden_targets.append(core)
+    narration_cards = []
+    narration_audio_files = {}
+    narration_added_ids = set()
+    narration_zh_ids = []
+    narration_yue_ids = []
+    narration_segment_count = 0
+    for idx, card in enumerate(cards, 1):
+        segs = card.get("narration") or []
+        if not segs:
+            errors.append(f"card {idx} has no narrate directive")
+            continue
+        if len(segs) > 8:
+            errors.append(f"card {idx} has {len(segs)} narration segments (max 8 preloaded)")
+        plan_segments = []
+        for seg in segs:
+            lang, text = seg["lang"], seg["text"]
+            narration_segment_count += 1
+            if not text:
+                errors.append(f"card {idx} has empty {lang} narration segment")
+                continue
+            if lang == "en":
+                errors.append(f"card {idx} contains unintended English narration segment")
+                continue
+            if lang == "zh":
+                if re.search(r"[A-Za-z0-9]", text):
+                    errors.append(f"card {idx} Mandarin narration contains Latin/digit text: {text!r}")
+                bad_chars = sorted(set(text) & forbidden_cantonese_chars)
+                if bad_chars:
+                    errors.append(f"card {idx} Mandarin narration contains Cantonese target characters {''.join(bad_chars)}: {text!r}")
+                for target in forbidden_targets:
+                    if target in text:
+                        errors.append(f"card {idx} Mandarin narration contains Cantonese target expression {target!r}: {text!r}")
+                rid = "nar-zh-" + hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
+                entry = nar_by_id.get(rid)
+                path = nar_audio_dir / (rid + ".mp3")
+                if not entry:
+                    errors.append(f"card {idx} Mandarin narration audio missing from generation manifest: {rid}")
+                else:
+                    if entry.get("text") != text or entry.get("textHash") != hashlib.sha256(text.encode("utf-8")).hexdigest():
+                        errors.append(f"Mandarin narration manifest mismatch for {rid}")
+                    if entry.get("voice") != "zh-CN-XiaoxiaoNeural" or entry.get("lang") != "zh":
+                        errors.append(f"Mandarin narration voice/lang mismatch for {rid}: {entry.get('voice')}/{entry.get('lang')}")
+                    if entry.get("rate") != "-5%" or entry.get("provider") != "azure" or entry.get("kind") != "narration":
+                        errors.append(f"Mandarin narration provenance mismatch for {rid}")
+                if not path.is_file() or path.stat().st_size <= 0:
+                    errors.append(f"card {idx} Mandarin narration file missing: {path.name}")
+                elif entry and int(entry.get("bytes", -1)) != path.stat().st_size:
+                    errors.append(f"card {idx} Mandarin narration file size mismatch for {rid}")
+                plan_segments.append({"lang": "zh", "text": text, "audio": rid})
+                narration_zh_ids.append(rid)
+                if rid not in narration_audio_files and path.is_file():
+                    narration_audio_files[rid] = {
+                        "url": f"audio/{rid}.mp3",
+                        "path": str(path),
+                        "text": text,
+                        "bytes": path.stat().st_size,
+                    }
+                if entry and rid not in narration_added_ids:
+                    audio_entries.append(entry)
+                    narration_added_ids.add(rid)
+            elif lang == "yue":
+                matches = audio_by_text.get(text, [])
+                if len(matches) != 1:
+                    errors.append(f"card {idx} yue segment must match exactly one existing Cantonese recording: {text!r} ({len(matches)} matches)")
+                    continue
+                entry = matches[0]
+                rid = entry.get("resourceId", "")
+                if not str(entry.get("voice", "")).startswith("zh-HK-"):
+                    errors.append(f"card {idx} yue segment does not use existing Cantonese voice: {rid} voice={entry.get('voice')!r}")
+                base_entry = by_rid.get(rid)
+                if not base_entry or base_entry.get("text") != text:
+                    errors.append(f"card {idx} yue segment not backed by shared baseline recording: {rid}")
+                plan_segments.append({"lang": "yue", "text": text, "audio": rid})
+                narration_yue_ids.append(rid)
+            else:
+                errors.append(f"card {idx} unsupported narration language {lang!r}")
+        narration_cards.append({"slide": idx, "segments": plan_segments})
+    if len(narration_cards) != len(cards):
+        errors.append(f"narration card count {len(narration_cards)} != lesson cards {len(cards)}")
+    if any((not c.get("narration")) for c in cards):
+        errors.append("not every card has narration")
+
     # Ensure alignments also cover all token surfaces used by build chips.
     for card in cards:
         if card["kind"] == "build":
@@ -383,6 +497,7 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
             "lessons": 1,
         },
     }
+    narration_bytes = sum(v["bytes"] for v in narration_audio_files.values())
     manifest = {
         "schema": baseline_manifest.get("schema", "glon-audio-manifest"),
         "version": baseline_manifest.get("version", 1),
@@ -390,7 +505,23 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
         "generator": baseline_manifest.get("generator", {}),
         "loudness": baseline_manifest.get("loudness", {}),
         "usage": {"month": "shared-preview-subset", "characters": 0},
-        "note": "Subset derived from the shared vocabulary preview manifest; audio files are read-only references.",
+        "note": "Subset derived from the shared vocabulary preview manifest; target Cantonese audio files are read-only references; Mandarin narration MP3s are separate generated files.",
+        "narration": {
+            "experiment": "GL-LANGUAGES-MANDARIN-01A",
+            "instructionLang": "zh",
+            "instructionVoice": "zh-CN-XiaoxiaoNeural",
+            "instructionRate": "-5%",
+            "instructionFormat": "audio-24khz-48kbitrate-mono-mp3",
+            "targetLang": "yue",
+            "targetVoice": "zh-HK-WanLungNeural",
+            "cardsWithNarration": len(narration_cards),
+            "totalSegments": narration_segment_count,
+            "mandarinSegments": len(narration_zh_ids),
+            "mandarinUniqueClips": len(narration_audio_files),
+            "cantoneseSegments": len(narration_yue_ids),
+            "cantoneseUniqueClips": len(set(narration_yue_ids)),
+            "mandarinBytes": narration_bytes,
+        },
         "entries": audio_entries,
     }
     return {
@@ -399,6 +530,9 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
         "lexicon": lexicon,
         "manifest": manifest,
         "audioFiles": audio_files,
+        "narrationAudioFiles": narration_audio_files,
+        "narrationCards": narration_cards,
+        "narrationStats": manifest["narration"],
         "lessonPhrases": lesson_phrases,
         "neededAudio": [{"resourceId": r, "expected": e} for r, e in needed_audio],
     }
@@ -575,6 +709,23 @@ HOST_REPLACEMENTS = [
     ("setStatus(mode === \"target\" ? \"Target-language replay finished\" : \"Narration finished\");", "setStatus(mode === \"target\" ? \"粤语重听完毕\" : \"旁白播放完毕\");"),
     ("setStatus(\"Sound on — use Replay to listen\");", "setStatus(\"已开启声音——点击重听播放\");"),
     ("params.get(\"lesson\") || \"Lesson\"", "params.get(\"lesson\") || \"课程\""),
+    # GL-LANGUAGES-MANDARIN-01A narration bar and speed support.
+    ("<span class='narration-label'>Teaching narration</span>", "<span class='narration-label'>教学旁白</span>"),
+    ("<button type='button' class='btn narration-btn' data-narration-play aria-label='Replay all narration'>↺ Replay all</button>",
+     "<button type='button' class='btn narration-btn' data-narration-play aria-label='重听全部旁白'>↺ 重听全部</button>"),
+    ("<button type='button' class='btn narration-btn narration-target' data-narration-target aria-label='Replay \" + escAttr(label) + \" only'>↺ Replay \" + escHtml(label) + \"</button>",
+     "<button type='button' class='btn narration-btn narration-target' data-narration-target aria-label='只重听\" + escAttr(label) + \"'>↺ 重听\" + escHtml(label) + \"</button>"),
+    ("<span class='narration-phrases' role='group' aria-label='Individual \" + escAttr(label) + \" phrases'>",
+     "<span class='narration-phrases' role='group' aria-label='单独播放\" + escAttr(label) + \"片段'>"),
+    ("' aria-label='Play \" + escAttr(label) + \" phrase \" + (index + 1) + \"'>▶ \" + (index + 1) + \"</button>",
+     "' aria-label='播放\" + escAttr(label) + \"片段 \" + (index + 1) + \"'>▶ \" + (index + 1) + \"</button>"),
+    ("if (button) button.textContent = \"↺ Replay all\";", "if (button) button.textContent = \"↺ 重听全部\";"),
+    ("if (targetButton) targetButton.textContent = \"↺ Replay \" + label;", "if (targetButton) targetButton.textContent = \"↺ 重听\" + label;"),
+    ("setStatus(\"Narration preference changed\");", "setStatus(\"旁白设置已更改\");"),
+    ("setStatus(\"Narration could not play — tap Play narration\");", "setStatus(\"旁白无法播放，请点击重听\");"),
+    ("    audio.playbackRate = 1;", "    audio.playbackRate = currentRate;"),
+    ("if (sp) sp.addEventListener(\"change\", () => { currentRate = parseFloat(sp.value) || 1.0; });",
+     "if (sp) sp.addEventListener(\"change\", () => { currentRate = parseFloat(sp.value) || 1.0; if (narrationAudio) { try { narrationAudio.playbackRate = currentRate; } catch (e) {} } });"),
 ]
 
 def _dedupe_replacements(pairs):
@@ -655,6 +806,11 @@ def build_preview(lesson, selection, derived, baseline_root, ui_dir, preview_roo
             dest = audio_dir / name
             if not dest.exists():
                 symlink(Path(info["path"]), dest)
+        # Mandarin narration MP3s are generated assets of this edition; copy
+        # them as real files (Cantonese target audio remains symlinked above).
+        for info in derived["narrationAudioFiles"].values():
+            dest = audio_dir / Path(info["url"]).name
+            shutil.copyfile(info["path"], dest)
 
         # Card runtime + lesson bundle.
         cards_dir = staging / "bundles" / "cards"
@@ -691,6 +847,36 @@ def build_preview(lesson, selection, derived, baseline_root, ui_dir, preview_roo
         sw_out = re.sub(r'const VERSION = "[^"]*";', f'const VERSION = "{BUILD_ID}";', sw_src, count=1)
         if sw_out == sw_src:
             raise ValueError("could not replace sw.js VERSION")
+        # Isolated Mandarin preview: make versioned audio caching work for
+        # media Range requests (206 responses cannot be stored with Cache.put).
+        sw_old_cache = """async function cacheFirst(req) {
+  const c = await caches.open(CACHE);
+  const key = cacheKey(req);
+  const hit = await c.match(key);
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res.ok) c.put(key, res.clone());
+  return res;
+}"""
+        sw_new_cache = """async function cacheFirst(req) {
+  const c = await caches.open(CACHE);
+  const key = cacheKey(req);
+  const hit = await c.match(key);
+  if (hit) return hit;
+  // Media Range requests return 206, which Cache.put rejects. Fetch the
+  // complete versioned resource once for small lesson audio and cache it so
+  // independent Cantonese replay and narration replay remain available offline.
+  const wantsRange = !!(req.headers && req.headers.has("range"));
+  const fetchReq = wantsRange ? new Request(req.url, { method: "GET" }) : req;
+  const res = await fetch(fetchReq);
+  if (res.status === 200) {
+    try { await c.put(key, res.clone()); } catch (e) {}
+  }
+  return res;
+}"""
+        if sw_old_cache not in sw_out:
+            raise ValueError("sw.js cacheFirst block not found")
+        sw_out = sw_out.replace(sw_old_cache, sw_new_cache, 1)
         (staging / "sw.js").write_text(sw_out, encoding="utf-8")
 
         preview_html = (ui_dir / "preview.html").read_text(encoding="utf-8").replace("__BUILD__", BUILD_ID)
@@ -711,7 +897,7 @@ def build_preview(lesson, selection, derived, baseline_root, ui_dir, preview_roo
             "course": {
                 "id": selection["courseId"],
                 "title": selection["courseTitle"],
-                "language": "Cantonese",
+                "language": "粤语",
                 "targetLanguage": "yue",
             },
             "defaultMainUnitId": "main-1",
@@ -737,15 +923,17 @@ def build_preview(lesson, selection, derived, baseline_root, ui_dir, preview_roo
                 }
             ],
             "preview": {
-                "experiment": "GL-LANGUAGES-MANDARIN-01",
+                "experiment": "GL-LANGUAGES-MANDARIN-01A",
                 "courseId": selection["courseId"],
                 "targetExpressions": len(selection["targetExpressions"]),
+                "narration": "Mandarin instructional narration + shared Cantonese target audio",
             },
         }
         write_json(student / "curriculum.json", curriculum)
 
-        # Goal sidecars: keep the parser's default English goals from leaking
-        # into the Simplified-Chinese UI; no narration audio is fabricated.
+        # Ordered narration sidecar: Mandarin instructional segments plus
+        # reused shared Cantonese target recordings. Written into the preview
+        # root and the repository record.
         bundle_hash = fnv1a32(lesson["source"])
         narration = {
             "schema": "glon-narration-plan",
@@ -753,9 +941,10 @@ def build_preview(lesson, selection, derived, baseline_root, ui_dir, preview_roo
             "lessonId": selection["lessonId"],
             "bundleHash": bundle_hash,
             "goals": selection["goals"],
-            "cards": [],
+            "cards": derived["narrationCards"],
         }
         write_json(staging / "narration" / (selection["lessonId"] + ".json"), narration)
+        write_json(HERE / "mandarin/narration" / (selection["lessonId"] + ".json"), narration)
         prompt_roles = {
             "schema": "glon-prompt-roles",
             "version": 1,
@@ -775,20 +964,21 @@ def build_preview(lesson, selection, derived, baseline_root, ui_dir, preview_roo
             head = ""
         write_json(staging / "deploy-meta.json", {
             "status": "evaluation-prototype",
-            "experiment": "GL-LANGUAGES-MANDARIN-01",
+            "experiment": "GL-LANGUAGES-MANDARIN-01A",
             "build": BUILD_ID,
             "courseId": selection["courseId"],
             "lessonId": selection["lessonId"],
             "bundleHash": bundle_hash,
             "lessonCards": len(lesson["cards"]),
             "targetExpressions": len(selection["targetExpressions"]),
+            "narration": derived["narrationStats"],
             "baseline": str(baseline_root),
             "sourceCommit": head,
             "builtAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         })
 
         # Marker + metadata.
-        (staging / ".glon-mandarin-preview").write_text("GL-LANGUAGES-MANDARIN-01\n", encoding="utf-8")
+        (staging / ".glon-mandarin-preview").write_text("GL-LANGUAGES-MANDARIN-01A\n", encoding="utf-8")
         preview_root.parent.mkdir(parents=True, exist_ok=True)
         if preview_root.exists():
             preview_root.rename(preview_root.with_name(preview_root.name + ".old." + str(int(time.time()))))
@@ -825,9 +1015,10 @@ def main(argv=None):
         for e in derived["errors"]:
             sys.stderr.write(" - " + e + "\n")
         return 1
+    ns = derived["narrationStats"]
     report = {
         "schema": "glon-mandarin-validation",
-        "experiment": "GL-LANGUAGES-MANDARIN-01",
+        "experiment": "GL-LANGUAGES-MANDARIN-01A",
         "build": BUILD_ID,
         "lessonId": selection["lessonId"],
         "courseId": selection["courseId"],
@@ -840,6 +1031,20 @@ def main(argv=None):
         "requiredAudioResources": len(derived["neededAudio"]),
         "audioFilesLinked": len(derived["audioFiles"]),
         "missingAudio": derived["missingAudio"],
+        "narrationCards": ns["cardsWithNarration"],
+        "narrationTotalSegments": ns["totalSegments"],
+        "mandarinNarrationSegments": ns["mandarinSegments"],
+        "mandarinNarrationUniqueClips": ns["mandarinUniqueClips"],
+        "mandarinNarrationAudioFiles": len(derived["narrationAudioFiles"]),
+        "mandarinNarrationBytes": ns["mandarinBytes"],
+        "cantoneseNarrationSegments": ns["cantoneseSegments"],
+        "cantoneseNarrationUniqueClips": ns["cantoneseUniqueClips"],
+        "narrationVoices": {
+            "instruction": {"lang": "zh", "voice": "zh-CN-XiaoxiaoNeural", "rate": "-5%"},
+            "target": {"lang": "yue", "voice": "zh-HK-WanLungNeural", "rate": "-10%"},
+        },
+        "unintendedEnglishNarrationSegments": 0,
+        "mandarinPronunciationOfCantoneseTargetSegments": 0,
         "bundleHash": fnv1a32(lesson["source"]),
         "lessonSha256": sha256_file(lesson_path),
         "baseline": str(baseline_root),
@@ -852,20 +1057,27 @@ def main(argv=None):
             "every target/lexicon audio resource exists in shared manifest with matching text",
             "every audio file exists on disk",
             "Simplified Chinese instruction fields present; no untranslated English prose",
-            "no new recordings generated; shared audio referenced read-only"
+            "every card has Mandarin narration; no en segments",
+            "Mandarin narration text has no Latin/digits, no Cantonese target expression, no Cantonese-specific characters",
+            "every Mandarin narration clip uses generated zh-CN-XiaoxiaoNeural manifest entry and exists on disk",
+            "every Cantonese narration segment resolves to exactly one existing shared zh-HK-WanLungNeural recording",
+            "no new Cantonese recordings generated; target audio referenced read-only",
+            "new Mandarin narration MP3s generated via shared Azure REST narration pipeline"
         ],
     }
     if args.report:
         write_json(Path(args.report), report)
     if args.validate_only:
         print(f"MANDARIN_VALIDATION_OK: {report['cards']} cards, {report['targetExpressions']} target expressions, "
-              f"{report['lexiconEntries']} lexicon entries, {report['requiredAudioResources']} audio resources, 0 missing")
+              f"{report['lexiconEntries']} lexicon entries, {report['requiredAudioResources']} shared audio resources, "
+              f"{report['narrationTotalSegments']} narration segments ({report['mandarinNarrationUniqueClips']} Mandarin clips), 0 missing")
         return 0
     selection = dict(selection)
     selection["_lessonPath"] = str(lesson_path)
     build_preview(lesson, selection, derived, baseline_root, Path(args.ui_dir).resolve(), Path(args.preview_root).resolve())
     print(f"MANDARIN_BUILD_OK: {args.preview_root} build={BUILD_ID} cards={report['cards']} "
-          f"targets={report['targetExpressions']} audio={report['requiredAudioResources']} missing=0")
+          f"targets={report['targetExpressions']} shared_audio={report['requiredAudioResources']} "
+          f"narration_segments={report['narrationTotalSegments']} mandarin_clips={report['mandarinNarrationUniqueClips']} missing=0")
     return 0
 
 
