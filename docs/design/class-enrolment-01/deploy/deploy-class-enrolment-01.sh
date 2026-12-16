@@ -12,12 +12,14 @@
 # dropped so this build can enforce class enrolment and temporary-password flow.
 set -euo pipefail
 SRC=$(cd "$1" && pwd); APPLY=${2:-}
+REPO=$(cd "$(dirname "$0")/../../../.." && pwd)
 S=${DEPLOY_ROOT:-/var/tmp/glon-card-accounts-stage}
 UNIT=${DEPLOY_UNIT-glon-accounts-staging.service}
 PORT=${DEPLOY_PORT:-9455}
 OLD=20261215-srs9-pilot-11; NEW=20261216-srs9-pilot-12
 TS=$(date -u +%Y%m%dT%H%M%SZ)
 NEWWEB=$S/web.pilot12-$TS
+MANDARIN_TOOL=$REPO/integrations/glon-languages-card-lessons/tools/build_mandarin_edition.py
 say() { printf '%s\n' "$*"; }
 fail() { say "STOP: $*"; exit 1; }
 sha256() { sha256sum < "$1" | cut -c1-64; }
@@ -40,12 +42,28 @@ APPJS11=c9e81accb288129af28b8a62af9ae4f31b4b852e279b79b14d9c01786a5594f6
 [ "$(sha256 "$S/web/sw.js")" = "$SW11" ] || fail "live sw.js is not published pilot-11"
 [ "$(sha256 "$S/web/student/app.js")" = "$APPJS11" ] || fail "live app.js is not published pilot-11"
 grep -q "$OLD" "$S/web/version.js" || fail "live build is not $OLD"
-for f in app9457.glon web/classroom/progress.html web/student/app.js web/student/cloud.js web/student/index.html web/student/style.css web/version.js web/sw.js; do
+for f in app9457.glon web/classroom/progress.html web/student/app.js web/student/cloud.js web/student/index.html web/student/style.css web/version.js web/sw.js \
+         web/courses/mandarin/deploy-meta.json web/courses/mandarin/student/index.html web/courses/mandarin/student/app.js web/courses/mandarin/student/cloud.js web/courses/mandarin/audio/manifest.json; do
   [ -f "$SRC/candidate/$f" ] || fail "missing $SRC/candidate/$f"
 done
 grep -q "$NEW" "$SRC/candidate/web/version.js" || fail "candidate version.js is not $NEW"
 grep -q "http/listen 9455" "$SRC/candidate/app9457.glon" || fail "candidate app does not listen on 9455"
+python3 -I - "$SRC/candidate/web/courses/mandarin" <<'PY' || fail "candidate Mandarin edition shell is invalid"
+import json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+meta = json.loads((root / "deploy-meta.json").read_text(encoding="utf-8"))
+assert meta.get("courseId") == "yue-for-mandarin-01", meta
+assert meta.get("editionPath") == "/courses/mandarin/", meta
+assert meta.get("build") == "20261216-srs9-pilot-12", meta
+assert len(meta.get("lessons") or []) == 4, meta
+man = json.loads((root / "audio/manifest.json").read_text(encoding="utf-8"))
+assert len(man.get("entries") or []) == 253, len(man.get("entries") or [])
+assert man.get("narration", {}).get("instructionVoice") == "zh-CN-XiaoxiaoNeural"
+assert man.get("narration", {}).get("instructionRate") == "-5%"
+PY
 (cd "$SRC/candidate" && sha256sum -c SHA256SUMS >/dev/null) || fail "candidate SHA256SUMS does not match"
+[ -f "$MANDARIN_TOOL" ] || fail "missing Mandarin edition asset installer: $MANDARIN_TOOL"
+[ "$(find "$REPO/integrations/glon-languages-card-lessons/mandarin/audio/narration" -maxdepth 1 -name 'nar-zh-*.mp3' | wc -l)" = "173" ] || fail "Mandarin narration audio source incomplete"
 avail=$(df --output=avail -m /var/tmp | tail -1); [ "$avail" -gt 300 ] || fail "only ${avail} MB free in /var/tmp"
 say "preflight ok: live $OLD, candidate $NEW, ${avail} MB free"
 say "plan: build $NEWWEB; back up app and DB; drop rollback guards; swap app/web; start; smoke test"
@@ -62,7 +80,13 @@ cp -al "$S/web" "$NEWWEB"
 for f in classroom/progress.html student/app.js student/cloud.js student/index.html student/style.css version.js sw.js; do
   cp --remove-destination "$SRC/candidate/web/$f" "$NEWWEB/$f"
 done
+mkdir -p "$NEWWEB/courses"
+rm -rf "$NEWWEB/courses/mandarin"
+cp -a "$SRC/candidate/web/courses/mandarin" "$NEWWEB/courses/mandarin"
 python3 "$ISO_TOOL" ensure "$NEWWEB" --compare "$S/web" || fail "mutable inode isolation check failed (live untouched)"
+# Install only shared immutable assets and the accepted Mandarin narration audio
+# into the candidate shell; mutable edition files remain independent copies.
+python3 "$MANDARIN_TOOL" --web-root "$NEWWEB" --install-assets-only >/dev/null || fail "Mandarin edition asset installation failed (live untouched)"
 for f in author/index.html classroom/index.html classroom/review.html classroom/substitution.html demo/index.html \
          deploy-meta.json index.html preview.html style.css sw-demo.js student/manifest.webmanifest student/tutorial.html; do
   [ -f "$NEWWEB/$f" ] && sed -i "s/$OLD/$NEW/g" "$NEWWEB/$f"
@@ -115,5 +139,7 @@ if [ -n "$UNIT" ]; then
   body=$(curl -sk --max-time 10 -X POST -H 'Content-Type: application/x-www-form-urlencoded' --data '' "https://127.0.0.1:$PORT/api/account/password")
   printf '%s' "$body" | grep -q 'login required' || fail "password endpoint missing — rollback-class-enrolment-01.sh $TS"
   curl -sk --max-time 10 -H 'X-Glon-Teacher: 1' "https://127.0.0.1:$PORT/api/teacher/classes" | grep -q 'yue-for-mandarin-01' || fail "class endpoint missing — rollback-class-enrolment-01.sh $TS"
+  curl -sk --max-time 10 "https://127.0.0.1:$PORT/courses/mandarin/student/curriculum.json" | grep -q 'yue-for-mandarin-01' || fail "Mandarin edition curriculum missing — rollback-class-enrolment-01.sh $TS"
+  curl -sk --max-time 10 "https://127.0.0.1:$PORT/courses/mandarin/audio/manifest.json" | grep -q 'nar-zh-' || fail "Mandarin edition audio manifest missing — rollback-class-enrolment-01.sh $TS"
 fi
 say "deployed $NEW at $TS. Rollback: rollback-class-enrolment-01.sh $TS"

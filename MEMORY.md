@@ -5,6 +5,18 @@ detailed documents remain authoritative for their own subjects and are linked
 at the bottom. Do not treat this file as a substitute for the source or the
 detailed reports.
 
+- `docs/design/GL-LANGUAGES-MANDARIN-03.md` — 2026-12-16, Pilot-12 candidate
+  `20261216-srs9-pilot-12`: integrated four-lesson Mandarin edition at
+  `/courses/mandarin/` under the shared account/session/sync service with
+  Simplified-Chinese account/cloud/student UI, shared-asset hardlink builder
+  (`build_mandarin_edition.py`), path-scoped offline SW cache, teacher
+  grant/revoke/regrant and revoked read/write 403, shared-device privacy across
+  editions, password/temporary-password recovery, and rollback refusal/guards
+  preventing revoked students regaining reads. Verified 69 static / 200 browser
+  checks plus 124 parent acceptance, 72 supplementary API, 68 rollback
+  rehearsal, 14 isolation, 49/31/26 browser/privacy and Pilot-11 regressions;
+  no live deployment, DB/S1/runtime change or curriculum expansion.
+
 ## 1. What this project is
 
 GLON is a tiny embeddable REBOL-family runtime built as an experiment in how

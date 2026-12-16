@@ -128,6 +128,36 @@ def triggers(root):
     db.close(); return rows
 
 
+def seed_shared_assets(root):
+    """Provide the immutable shared assets the isolated rehearsal web root
+    normally inherits from the live Pilot-11 tree. Mutable files are never
+    hard-linked/shared with the live tree; only immutable assets are linked."""
+    manifest = json.loads((CANDIDATE / "web/courses/mandarin/audio/manifest.json").read_text(encoding="utf-8"))
+    audio_dst = root / "web/audio"
+    audio_dst.mkdir(parents=True, exist_ok=True)
+    for entry in manifest["entries"]:
+        if str(entry.get("resourceId", "")).startswith("nar-zh-"):
+            continue
+        name = pathlib.Path(entry["url"]).name
+        src = STAGE / "web/audio" / name
+        dst = audio_dst / name
+        if not dst.exists():
+            os.link(src, dst)
+    for name in ("glon.wasm", "glon-constrained.wasm"):
+        dst = root / "web" / name
+        if not dst.exists():
+            os.link(STAGE / "web" / name, dst)
+    for dirname in ("libs", "fonts", "characters"):
+        src_root = STAGE / "web" / dirname
+        for src in src_root.rglob("*"):
+            if not src.is_file():
+                continue
+            dst = root / "web" / dirname / src.relative_to(src_root)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            if not dst.exists():
+                os.link(src, dst)
+
+
 def create_student(port, username, display, password):
     h = api.teacher_hash(port, password)
     assert h[0] == 200, h
@@ -145,6 +175,7 @@ def main():
     shutil.copy2(PILOT11_APP, root / "app9457.glon")
     for f in WEB_FILES:
         shutil.copy2(STAGE / "web" / f, root / "web" / f)
+    seed_shared_assets(root)
     live_before = {str(p): file_state(p) if p.exists() else None for p in LIVE_WATCH}
     srv = None
     try:
@@ -181,6 +212,10 @@ def main():
         expect("class-enrolment deploy rehearsal applies", "deployed 20261216-srs9-pilot-12" in p.stdout, p.stdout)
         expect("candidate app installed", sha256(root / "app9457.glon") == sha256(CANDIDATE / "app9457.glon"))
         expect("candidate web build installed", "20261216-srs9-pilot-12" in (root / "web/version.js").read_text())
+        expect("Mandarin edition shell installed at /courses/mandarin/",
+               (root / "web/courses/mandarin/student/index.html").is_file() and
+               json.loads((root / "web/courses/mandarin/student/curriculum.json").read_text(encoding="utf-8"))["course"]["id"] == "yue-for-mandarin-01" and
+               len(list((root / "web/courses/mandarin/audio").glob("nar-zh-*.mp3"))) == 173)
         expect("deploy recorded LAST-DEPLOY-class-enrolment", (root / "LAST-DEPLOY-class-enrolment").exists())
 
         # Start candidate on deployed root, create Mandarin class/enrolments, bridge progress.
@@ -202,12 +237,26 @@ def main():
                                 version=0, slide=4, course="yue-for-mandarin-01")
         expect("p12eng saves supplementary Mandarin progress", st == 200, (st, data[:100]))
         eng_supp_cookie, eng_supp_csrf = ceng.cookie, ceng.csrf
+        # Revoke supplementary access: read and write both return 403. The
+        # historical revoked row and preserved progress must still block a
+        # Pilot-11 rollback because Pilot-11 would allow reading that course.
+        st, rv = api.teacher_api(port, "POST", "/api/teacher/supplementary?" + api.urllib.parse.urlencode(
+            {"username": "p12eng", "action": "revoke", "course_id": "yue-for-mandarin-01"}), {})
+        expect("revoke supplementary Mandarin before rollback check", st == 200, (st, rv))
+        st, data, _ = ceng.request("GET", "/api/sync?after=&course=yue-for-mandarin-01")
+        expect("revoked supplementary student read denied 403", st == 403 and b"course not assigned" in data, (st, data[:120]))
+        st, data, _ = ceng.save("p12-revoked-write", api.state_for("p12-revoked-write", 4),
+                                version=0, slide=4, course="yue-for-mandarin-01")
+        expect("revoked supplementary student write denied 403", st == 403 and b"course not assigned" in data, (st, data[:120]))
         srv.stop(); srv = None
         ts = (root / "LAST-DEPLOY-class-enrolment").read_text().strip()
 
         # Supplementary/read-side refusal before non-default primary exists.
+        # The grant is revoked but its history/progress row remains, so a
+        # safe rollback must still refuse: Pilot-11 would let the revoked
+        # student regain read access to the supplementary course.
         p = run_script(ROLLBACK, [ts], root, allow_fail=True)
-        expect("rollback refuses supplementary access without flag (read-side protection)",
+        expect("rollback refuses revoked supplementary history/progress (read-side protection)",
                p.returncode != 0 and "STOP:" in p.stdout and "supplementary" in p.stdout and "off-primary" in p.stdout, p.stdout)
         p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish"], root, allow_fail=True)
         expect("non-English flag alone does not bypass supplementary/read-side refusal",
@@ -220,6 +269,9 @@ def main():
         # Resume candidate to set non-default primary and ended primary.
         port = free_port(); srv = Server(port, root)
         expect("candidate rehearsal server restarts after refusal", srv.wait())
+        st, regrant = api.teacher_api(port, "POST", "/api/teacher/supplementary?" + api.urllib.parse.urlencode(
+            {"username": "p12eng", "action": "grant", "course_id": "yue-for-mandarin-01"}), {})
+        expect("regrant supplementary Mandarin after revocation refusal check", st == 201, (st, regrant))
         st, _ = api.teacher_api(port, "POST", "/api/teacher/enrolments?" + api.urllib.parse.urlencode(
             {"username": "p12man", "action": "assign", "class_id": mand["id"]}), {})
         expect("transfer p12man to Mandarin in rehearsal", st == 200, st)
@@ -249,6 +301,7 @@ def main():
         expect("rollback restored pilot-11 app/web",
                sha256(root / "app9457.glon") == sha256(PILOT11_APP) and
                "20261215-srs9-pilot-11" in (root / "web/version.js").read_text())
+        expect("rollback removes the Mandarin edition static path", not (root / "web/courses/mandarin").exists())
         expect("rollback installed course enrolment write guards",
                {"rollback_course_enrolment_guard_ins", "rollback_course_enrolment_guard_upd"}.issubset(set(triggers(root))), triggers(root))
         db = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))

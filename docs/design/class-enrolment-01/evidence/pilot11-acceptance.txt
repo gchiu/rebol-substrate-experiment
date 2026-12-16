@@ -1,4 +1,4 @@
-PASS: isolated server started on loopback port 58771
+PASS: isolated server started on loopback port 52425
 PASS: teacher list requires internal teacher header
 PASS: password change requires authentication
 PASS: new password-state and event tables created idempotently
@@ -70,5 +70,5 @@ PASS: migration preserves all existing student/auth rows and progress/SRS rows
 PASS: migration preserves active genuine student count
 PASS: migration creates password tables without dropping existing tables
 PASS: migration check used a read-only backup copy of the live DB; live DB was not modified
-MEASURE server process RSS/HWM: 36.7 MiB
+MEASURE server process RSS/HWM: 36.8 MiB
 ACCOUNT_MANAGEMENT_API_OK

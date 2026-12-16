@@ -19,6 +19,26 @@ Cantonese learner application and the ACCT-R4 account service.
   without that header even on loopback.
 - `classroom/progress.html` and `patches/classroom-index.html.patch` — the
   teacher lesson-completion page and its Classroom link.
+- `student/mandarin-index.html` — Simplified-Chinese integrated Mandarin
+  student shell template (account badge, profile suppression, cloud slot and
+  `cloud.js`); used by
+  `integrations/glon-languages-card-lessons/tools/build_mandarin_edition.py`.
+
+## Integrated Mandarin edition (GL-LANGUAGES-MANDARIN-03)
+
+`integrations/glon-languages-card-lessons/tools/build_mandarin_edition.py`
+builds the authenticated `/courses/mandarin/` edition from the existing four
+Mandarin lesson sources under the same Pilot-12 account/session/sync service.
+It writes a Simplified-Chinese localized account/cloud/student/lesson UI and
+keeps the accepted `zh-CN-XiaoxiaoNeural` / `-5%` / 24 kHz 48 kbps mono MP3
+narration plus shared Cantonese audio. Immutable assets (WASM, libs, fonts,
+characters, 80 shared Cantonese recordings) are hard-linked from the target
+web root; the 173 Mandarin narration MP3s come from the existing repo source;
+all mutable shell files are independent inodes. Candidate overlay files live at
+`docs/design/class-enrolment-01/candidate/web/courses/mandarin/` (no duplicated
+audio/fonts/characters/libs/WASM); deployment runs
+`--install-assets-only` into the staged tree. See
+`docs/design/GL-LANGUAGES-MANDARIN-03.md`.
 
 The account service itself is in `apps/glon-languages-accounts/`.
 

@@ -1,8 +1,36 @@
 # Class enrolment candidate — deployment and rollback procedure (prepared, not deployed)
 
-Candidate: `docs/design/class-enrolment-01/candidate` (build `20261216-srs9-pilot-12`, extended by GL-LANGUAGES-CLASS-ENROLMENT-01A with supplementary access and mutable-inode isolation enforcement).
+Candidate: `docs/design/class-enrolment-01/candidate` (build `20261216-srs9-pilot-12`, extended by GL-LANGUAGES-CLASS-ENROLMENT-01A with supplementary access and mutable-inode isolation enforcement, and by GL-LANGUAGES-MANDARIN-03 with the integrated `/courses/mandarin/` Mandarin edition shell).
 Baseline: independently accepted published Pilot-11 (`20261215-srs9-pilot-11`).
 No production/live deployment has been performed for this candidate.
+
+## Integrated Mandarin edition (`/courses/mandarin/`)
+
+The candidate overlay contains the mutable Simplified-Chinese Mandarin edition
+shell under `web/courses/mandarin/` (student/account/cloud/lesson scripts,
+four existing lesson bundles, curriculum/lexicon/narration sidecars, audio
+manifest and deploy metadata) but does **not** duplicate shared audio, fonts,
+characters, libs, WASM or the 173 Mandarin narration MP3s. Preflight verifies
+the shell metadata (four accepted lessons, course id/path, narration
+voice/rate/format), candidate `SHA256SUMS`, the builder tool and the 173 source
+narration clips.
+
+During build the script copies the shell into `NEWWEB`, runs mutable-inode
+isolation `ensure`, then runs:
+
+```sh
+python3 integrations/glon-languages-card-lessons/tools/build_mandarin_edition.py \
+  --web-root NEWWEB --install-assets-only
+```
+
+That installs the 80 shared Cantonese audio files and WASM/libs/fonts/characters
+as immutable hard links from `NEWWEB` and copies the 173 accepted narration
+MP3s from the repository source. The post-build isolation `check` covers the
+edition too. The smoke test verifies `/courses/mandarin/student/curriculum.json`
+and `/courses/mandarin/audio/manifest.json` after restart (in addition to the
+build string, password endpoint and class API checks). Rollback restores the
+Pilot-11 web tree (removing `/courses/mandarin/`) and keeps the supplementary
+read-side refusal/write guards described below.
 
 ## Preflight (no changes)
 
@@ -38,10 +66,15 @@ Because Pilot-11 has no class/course-access enforcement (including read-side
 `/api/sync?course=` restriction), rollback **refuses**:
 - while any active primary class enrolment uses a non-default course unless
   `--allow-active-nonenglish` is passed;
-- while any `supplementary_course_access` row (active or historical) or any
-  progress row outside active primary/supplementary authorisation exists unless
-  `--allow-supplementary` is passed explicitly (otherwise Pilot-11 could read
-  revoked/previous-course progress via an explicit course query).
+- while any `supplementary_course_access` row (active or historical,
+  including revoked grants) or any progress row outside active
+  primary/supplementary authorisation exists unless `--allow-supplementary`
+  is passed explicitly (otherwise Pilot-11 could let a revoked/previous-course
+  student regain reads via an explicit course query). The rehearsal covers
+  this with the integrated `/courses/mandarin/` edition: revoke denies
+  read/write 403, normal rollback refuses while revoked history/progress
+  remains, forced rollback removes the static edition path and installs write
+  guards, re-deploy removes the guards and restores 403 enforcement.
 Rollback installs `student_lessons` INSERT/UPDATE triggers admitting a matching
 active primary OR active supplementary grant, so Pilot-11 cannot silently save
 progress for unassigned students/courses; forced rollback revokes affected

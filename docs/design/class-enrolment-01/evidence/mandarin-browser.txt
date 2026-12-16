@@ -1,0 +1,201 @@
+PASS: teacher created student with primary English class
+PASS: integrated Mandarin audio manifest served at /courses/mandarin/
+PASS: integrated Mandarin deploy-meta identifies real /courses/mandarin/ four-lesson edition
+PASS: accepted Mandarin narration voice/rate/format and 173 clips + 53 shared Cantonese clips preserved
+PASS: four existing Mandarin lessons served at /courses/mandarin/
+PASS: all 253 manifest audio files (80 shared Cantonese + 173 Mandarin narration) served: 253
+PASS: primary-only student starts with simple English access
+PASS: English primary progress queued before Mandarin grant
+PASS: English primary progress synced
+PASS: teacher grant adds supplementary Mandarin while primary stays English
+PASS: English cloud panel presents teacher-authorised Mandarin link
+PASS: supplementary navigation link targets actual /courses/mandarin/
+PASS: navigation opens actual /courses/mandarin/ edition without signing in again
+PASS: Mandarin page reuses same account/session without re-login
+PASS: Mandarin edition account panel is Simplified Chinese and marks current supplementary edition
+PASS: Mandarin account badge Simplified Chinese
+PASS: Mandarin home Simplified UI: 普通话使用者学粤语
+PASS: Mandarin home Simplified UI: 学习
+PASS: Mandarin home Simplified UI: 复习
+PASS: Mandarin home Simplified UI: 继续学习
+PASS: Mandarin home Simplified UI: 课程单元
+PASS: Mandarin home Simplified UI: 第一课：问候和自我介绍
+PASS: Mandarin home Simplified UI: 第二课：姓氏与住处
+PASS: Mandarin home Simplified UI: 第三课：称呼与道歉
+PASS: Mandarin home Simplified UI: 第四课：请求重复与表达能力
+PASS: Mandarin home no English student UI: Sign in to study
+PASS: Mandarin home no English student UI: Continue learning
+PASS: Mandarin home no English student UI: Daily Review
+PASS: Mandarin home no English student UI: Learner name
+PASS: Mandarin home lists four real lessons
+PASS: Mandarin goals Simplified Chinese: 会话目标
+PASS: Mandarin goals Simplified Chinese: 语法目标
+PASS: Mandarin goals Simplified Chinese: 用粤语打招呼
+PASS: Mandarin goals Simplified Chinese: 开始
+PASS: Mandarin goals no English: Conversational Goals
+PASS: Mandarin goals no English: Grammar Goals
+PASS: Mandarin goals no English: Start
+PASS: Mandarin lesson card 1/40
+PASS: Mandarin card 1 narration bar Simplified Chinese
+PASS: Mandarin card 1 label Simplified (讲解)
+PASS: Mandarin lesson settings Simplified Chinese
+PASS: Mandarin lesson dark mode applies
+PASS: Mandarin lesson card 2/40
+PASS: Mandarin card 2 narration bar Simplified Chinese
+PASS: Mandarin card 2 real target and Jyutping
+PASS: Mandarin card 2 offers independent Cantonese replay
+PASS: independent Cantonese replay requested shared Cantonese recording fsi-01-01-1.wav
+PASS: Cantonese replay uses shared target audio control
+PASS: independent Cantonese replay does not request Mandarin narration (new requests=0)
+PASS: lesson media replay stays in lesson
+PASS: Mandarin lesson card 3/40
+PASS: Mandarin card 3 narration bar Simplified Chinese
+PASS: Mandarin lesson card 4/40
+PASS: Mandarin card 4 narration bar Simplified Chinese
+PASS: Mandarin lesson card 5/40
+PASS: Mandarin card 5 narration bar Simplified Chinese
+PASS: Mandarin lesson card 6/40
+PASS: Mandarin card 6 narration bar Simplified Chinese
+PASS: Mandarin lesson card 7/40
+PASS: Mandarin card 7 narration bar Simplified Chinese
+PASS: Mandarin lesson card 8/40
+PASS: Mandarin card 8 narration bar Simplified Chinese
+PASS: Mandarin lesson card 9/40
+PASS: Mandarin card 9 narration bar Simplified Chinese
+PASS: Mandarin lesson card 10/40
+PASS: Mandarin card 10 narration bar Simplified Chinese
+PASS: Mandarin lesson card 11/40
+PASS: Mandarin card 11 narration bar Simplified Chinese
+PASS: Mandarin lesson card 12/40
+PASS: Mandarin card 12 narration bar Simplified Chinese
+PASS: Mandarin lesson card 13/40
+PASS: Mandarin card 13 narration bar Simplified Chinese
+PASS: Mandarin lesson card 14/40
+PASS: Mandarin card 14 narration bar Simplified Chinese
+PASS: Mandarin card 14 label Simplified (讲解)
+PASS: Mandarin lesson card 15/40
+PASS: Mandarin card 15 narration bar Simplified Chinese
+PASS: Mandarin lesson card 16/40
+PASS: Mandarin card 16 narration bar Simplified Chinese
+PASS: Mandarin lesson card 17/40
+PASS: Mandarin card 17 narration bar Simplified Chinese
+PASS: Mandarin lesson card 18/40
+PASS: Mandarin card 18 narration bar Simplified Chinese
+PASS: Mandarin lesson card 19/40
+PASS: Mandarin card 19 narration bar Simplified Chinese
+PASS: Mandarin build card 19 label Simplified
+PASS: Mandarin build card 19 target revealed: 我叫小明。
+PASS: Mandarin lesson card 20/40
+PASS: Mandarin card 20 narration bar Simplified Chinese
+PASS: Mandarin lesson card 21/40
+PASS: Mandarin card 21 narration bar Simplified Chinese
+PASS: Mandarin lesson card 22/40
+PASS: Mandarin card 22 narration bar Simplified Chinese
+PASS: Mandarin lesson card 23/40
+PASS: Mandarin card 23 narration bar Simplified Chinese
+PASS: Mandarin lesson card 24/40
+PASS: Mandarin card 24 narration bar Simplified Chinese
+PASS: Mandarin lesson card 25/40
+PASS: Mandarin card 25 narration bar Simplified Chinese
+PASS: Mandarin lesson card 26/40
+PASS: Mandarin card 26 narration bar Simplified Chinese
+PASS: Mandarin build card 26 label Simplified
+PASS: Mandarin build card 26 target revealed: 我係香港人。
+PASS: Mandarin lesson card 27/40
+PASS: Mandarin card 27 narration bar Simplified Chinese
+PASS: Mandarin card 27 label Simplified (讲解)
+PASS: Mandarin lesson card 28/40
+PASS: Mandarin card 28 narration bar Simplified Chinese
+PASS: Mandarin lesson card 29/40
+PASS: Mandarin card 29 narration bar Simplified Chinese
+PASS: Mandarin lesson card 30/40
+PASS: Mandarin card 30 narration bar Simplified Chinese
+PASS: Mandarin lesson card 31/40
+PASS: Mandarin card 31 narration bar Simplified Chinese
+PASS: Mandarin lesson card 32/40
+PASS: Mandarin card 32 narration bar Simplified Chinese
+PASS: Mandarin lesson card 33/40
+PASS: Mandarin card 33 narration bar Simplified Chinese
+PASS: Mandarin build card 33 label Simplified
+PASS: Mandarin build card 33 target revealed: 我識講少少廣東話。
+PASS: Mandarin lesson card 34/40
+PASS: Mandarin card 34 narration bar Simplified Chinese
+PASS: Mandarin lesson card 35/40
+PASS: Mandarin card 35 narration bar Simplified Chinese
+PASS: Mandarin card 35 label Simplified (讲解)
+PASS: Mandarin lesson card 36/40
+PASS: Mandarin card 36 narration bar Simplified Chinese
+PASS: Mandarin lesson card 37/40
+PASS: Mandarin card 37 narration bar Simplified Chinese
+PASS: Mandarin lesson card 38/40
+PASS: Mandarin card 38 narration bar Simplified Chinese
+PASS: Mandarin lesson card 39/40
+PASS: Mandarin card 39 narration bar Simplified Chinese
+PASS: Mandarin lesson card 40/40
+PASS: Mandarin card 40 narration bar Simplified Chinese
+PASS: Mandarin review card label Simplified (复习)
+PASS: Mandarin lesson 1 exercised all three build cards
+PASS: Mandarin completion screen Simplified Chinese
+PASS: Mandarin completion screen no English
+PASS: real Mandarin narration MP3s loaded during lesson 1: 50
+PASS: shared Cantonese target recordings loaded during lesson 1
+PASS: no English narration requested in Mandarin edition
+PASS: no Mandarin/shared audio request failed during lesson 1
+PASS: actual Mandarin lesson 1 completion recorded with review enrollment
+PASS: Mandarin SRS keys created under yue-for-mandarin-01: 23
+PASS: English primary progress remains in its own course row
+PASS: Mandarin lesson completion and SRS synced under yue-for-mandarin-01
+PASS: English primary server progress unchanged and excludes Mandarin
+PASS: teacher historical course progress view shows completed Mandarin lesson: {"status":200,"row":{"id":334,"username":"maruiptj6vk","display_name":"Mar UI ptj6vk","started":1,"completed":1,"last_updated":1797406759,"class_id":1,"class_name":"English (default)","course_id":"cantonese-foundations","course_title":"Cantonese Foundations","edition_path":"/student/"}}
+PASS: Mandarin panel links back to primary English class edition
+PASS: navigation returns to primary English page while still signed in
+PASS: second device signed in on Mandarin supplementary edition
+PASS: fresh device restores Mandarin lesson completion and SRS from server
+PASS: Mandarin page syncs its current course only (English progress not mixed into Mandarin profile)
+PASS: fresh device creates its own account-scoped local profile
+PASS: concurrent Device A English progress stays separate from Mandarin
+PASS: concurrent Device B Mandarin progress stays separate from English
+PASS: offline Mandarin study queues Mandarin lesson pending key: ["yue-for-mandarin-01\u0000mandarin-02-day-01"]
+PASS: offline Mandarin lesson progress retained locally
+PASS: offline Mandarin pending persisted in account-scoped storage
+PASS: offline Mandarin study syncs to yue-for-mandarin-01 when reconnected
+PASS: English progress unchanged after offline Mandarin sync
+PASS: second offline Mandarin pending queued
+PASS: teacher revokes supplementary Mandarin access
+PASS: revoked Mandarin edition locks page and preserves course context
+PASS: revoked Mandarin page shows Simplified Chinese edition-lock message
+PASS: revoked Mandarin page preserves unsynchronised pending count
+PASS: unsynchronised offline Mandarin pending preserved after revoke
+PASS: server rejects revoked student read/sync for yue-for-mandarin-01 with 403
+PASS: server rejects revoked student write for yue-for-mandarin-01 with 403: {"error":"course not assigned"}
+PASS: revoked Mandarin local progress retained under its course
+PASS: regrant restores Mandarin progress and uploads preserved offline pending only to Mandarin course
+PASS: preserved offline Mandarin pending drained after regrant
+PASS: English primary progress unaffected throughout offline/revoke/regrant flow
+PASS: Mandarin signed-out page shows Simplified Chinese privacy lock
+PASS: Mandarin signed-out page hides lessons and previous learner name
+PASS: signed-out Mandarin page has no active profile progress visible
+PASS: Mandarin authentication error localized to Simplified Chinese
+PASS: second student on same Mandarin device gets a fresh profile with no previous progress
+PASS: shared Mandarin device does not expose previous student name/progress
+PASS: other device session remains healthy while second student signs in here
+PASS: returning student on shared Mandarin device restores own lesson completion
+PASS: returning student does not see second student identity
+PASS: Mandarin account settings/password panel Simplified Chinese
+PASS: Mandarin password confirmation mismatch error localized
+PASS: Mandarin self-service password change succeeds with Simplified Chinese status
+PASS: new self-chosen password logs in on Mandarin and restores progress
+PASS: teacher resets password to temporary password while Mandarin grant active
+PASS: Mandarin temporary-password forced change UI Simplified Chinese
+PASS: temporary-password state hides Mandarin lesson content/progress
+PASS: temporary-password recovery preserves supplementary grant, Mandarin completion and session
+PASS: Mandarin sync works after temporary-password recovery
+PASS: English primary progress unaffected by password recovery
+PASS: Mandarin edition registers path-scoped service worker at /courses/mandarin/
+PASS: Mandarin page is controlled by the Mandarin service worker
+PASS: Mandarin service worker cache is path-scoped and separate from English cache: ["glon-path-courses_mandarin-20261216-srs9-pilot-12"]
+PASS: root English service worker registration retained alongside Mandarin scope
+PASS: Mandarin path-scoped cache holds narration + shared Cantonese audio: {"nar":6,"canto":1}
+PASS: cached Mandarin narration and shared Cantonese audio replay offline through the path-scoped service worker: {"nar":{"status":200,"bytes":58176},"canto":{"status":200,"bytes":87404}}
+PASS: no page errors across Mandarin account flows: 
+CLASS_MANDARIN_BROWSER_OK checks=200

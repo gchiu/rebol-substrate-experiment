@@ -1,0 +1,71 @@
+PASS: candidate SHA256SUMS includes Mandarin edition shell
+PASS: candidate SHA256SUMS verifies all overlay files
+PASS: candidate deploy-meta courseId/editionPath/build
+PASS: candidate deploy-meta has exactly four lessons and no expansion
+PASS: candidate lesson titles are the accepted Simplified-Chinese titles
+PASS: accepted Mandarin narration metadata preserved
+PASS: candidate has no duplicated wasm/fonts/characters/libs/shared audio
+PASS: candidate audio contains only manifest.json (audio installed at deploy/preview)
+PASS: manifest has 253 entries = 80 shared Cantonese + 173 Mandarin narration
+PASS: manifest narration summary matches accepted MAR-02 provenance
+PASS: all 173 Mandarin narration clips match repository source size/voice/rate
+PASS: all shared audio references keep accepted shared Cantonese WAV/MP3 URLs
+PASS: source course still contains exactly four accepted lessons
+PASS: candidate bundles contain the four accepted Mandarin lessons
+PASS: four narration sidecars have 40 cards each and matching bundle hashes
+PASS: Chinese cloud/account UI contains: 云账户
+PASS: Chinese cloud/account UI contains: 用户名
+PASS: Chinese cloud/account UI contains: 密码
+PASS: Chinese cloud/account UI contains: 登录
+PASS: Chinese cloud/account UI contains: 退出登录
+PASS: Chinese cloud/account UI contains: 账户设置
+PASS: Chinese cloud/account UI contains: 修改密码
+PASS: Chinese cloud/account UI contains: 修改临时密码
+PASS: Chinese cloud/account UI contains: 已登录
+PASS: Chinese cloud/account UI contains: 已授权课程
+PASS: Chinese cloud/account UI contains: 主修班级
+PASS: Chinese cloud/account UI contains: 补充自学
+PASS: Chinese cloud/account UI contains: 云端保存等待中
+PASS: Chinese cloud/account UI contains: 已同步
+PASS: Chinese cloud/account UI contains: 用户名或密码不正确
+PASS: Chinese cloud/account UI contains: 课程版本
+PASS: Chinese cloud/account UI contains: 重新登录后继续
+PASS: Mandarin cloud client has no untranslated UI phrase: "Cloud account"
+PASS: Mandarin cloud client has no untranslated UI phrase: Sign in to study
+PASS: Mandarin cloud client has no untranslated UI phrase: Not signed in
+PASS: Mandarin cloud client has no untranslated UI phrase: Change password
+PASS: Mandarin cloud client has no untranslated UI phrase: Account settings
+PASS: Mandarin cloud client has no untranslated UI phrase: No class assigned. Ask your teacher
+PASS: Mandarin cloud client has no untranslated UI phrase: Your teacher can see
+PASS: Mandarin cloud client retains multi-course/session/sync/privacy logic
+PASS: Chinese app locked/status UI contains: 登录后学习
+PASS: Chinese app locked/status UI contains: 尚未分配班级
+PASS: Chinese app locked/status UI contains: 课程版本
+PASS: Chinese app locked/status UI contains: 云同步失败
+PASS: Chinese app locked/status UI contains: 请重新登录后继续
+PASS: Mandarin app retains accountLocked/state/session handling
+PASS: Chinese lesson player UI contains: 教学旁白
+PASS: Chinese lesson player UI contains: 重听全部
+PASS: Chinese lesson player UI contains: ↺ 重听
+PASS: Chinese lesson player UI contains: 粤语重听完毕
+PASS: Chinese lesson player UI contains: 普通话讲解
+PASS: Chinese lesson player UI contains: 粤语示范
+PASS: Chinese lesson player UI contains: 深色模式
+PASS: Chinese lesson player UI contains: 显示答案
+PASS: Chinese lesson player UI contains: 完成本课
+PASS: index is zh-Hans with account badge, cloud slot and cloud.js
+PASS: Mandarin path-scoped service worker registration and cache
+PASS: deploy preflight/install includes Mandarin shell, asset installer and smoke tests
+PASS: rollback keeps supplementary/revoked read-side refusal and write guards
+PASS: integrated builder exists and declares immutable-only sharing
+PASS: isolated preview serves real Mandarin edition shell
+PASS: isolated preview edition shell matches candidate byte-for-byte
+PASS: preview has all 173 narration audio copies and 80 shared audio hardlinks
+PASS: preview edition shares immutable asset hardlink: glon.wasm
+PASS: preview edition shares immutable asset hardlink: glon-constrained.wasm
+PASS: preview edition shares immutable asset hardlink: fonts/VF-Canto-Large_monochrome.ttf
+PASS: preview edition shares immutable asset hardlink: characters/vendor/hanzi-writer.min.js
+PASS: preview full-tree mutable isolation check passes
+PASS: preview edition incremental independent storage < 15 MiB
+PASSED 69 checks
+CLASS_MANDARIN_EDITION_OK

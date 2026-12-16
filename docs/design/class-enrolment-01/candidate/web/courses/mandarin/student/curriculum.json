@@ -1,0 +1,60 @@
+{
+  "course": {
+    "id": "yue-for-mandarin-01",
+    "title": "普通话使用者学粤语",
+    "language": "粤语",
+    "targetLanguage": "yue"
+  },
+  "defaultMainUnitId": "main-1",
+  "defaultUnitId": "unit-1",
+  "mainUnits": [
+    {
+      "id": "main-1",
+      "number": 1,
+      "title": "普通话使用者学粤语",
+      "status": "preview"
+    }
+  ],
+  "units": [
+    {
+      "id": "unit-1",
+      "mainUnitId": "main-1",
+      "number": 1,
+      "title": "基础粤语会话",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "mandarin-01-day-01",
+          "title": "第一课：问候和自我介绍",
+          "bundle": "mandarin-01-day-01",
+          "label": "第 1 课"
+        },
+        {
+          "id": "mandarin-02-day-01",
+          "title": "第二课：姓氏与住处",
+          "bundle": "mandarin-02-day-01",
+          "label": "第 2 课"
+        },
+        {
+          "id": "mandarin-03-day-01",
+          "title": "第三课：称呼与道歉",
+          "bundle": "mandarin-03-day-01",
+          "label": "第 3 课"
+        },
+        {
+          "id": "mandarin-04-day-01",
+          "title": "第四课：请求重复与表达能力",
+          "bundle": "mandarin-04-day-01",
+          "label": "第 4 课"
+        }
+      ]
+    }
+  ],
+  "preview": {
+    "experiment": "GL-LANGUAGES-MANDARIN-02",
+    "courseId": "yue-for-mandarin-01",
+    "lessons": 4,
+    "targetExpressions": 46,
+    "narration": "Mandarin instructional narration + shared Cantonese target audio"
+  }
+}

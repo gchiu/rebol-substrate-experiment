@@ -152,6 +152,19 @@ primary class membership and all historical progress/SRS; revoking denies
 read/sync and writes with 403 while preserving rows, and regranting restores
 previous progress. See `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01A.md`.
 
+### Integrated Mandarin edition (GL-LANGUAGES-MANDARIN-03)
+
+The server's existing `course_editions` allowlist entry
+`yue-for-mandarin-01` → `/courses/mandarin/` is now backed by the real
+four-lesson Mandarin edition shell built by
+`integrations/glon-languages-card-lessons/tools/build_mandarin_edition.py`.
+The same account server, session cookie, CSRF/password handling and per-course
+sync/SRS are used; the Mandarin student/cloud UI is Simplified Chinese, with
+independent progress/pending under `yue-for-mandarin-01`, shared teacher
+grant/revoke authorization and rollback read-side safeguards. No additional
+server schema/API is required for this milestone. See
+`docs/design/GL-LANGUAGES-MANDARIN-03.md`.
+
 Login failures are rate-limited per username: five failures lock that username
 for five minutes.  Keep the outer shared student basic-auth during the first
 rollout; remove it only after observing the rate limiter and migration.

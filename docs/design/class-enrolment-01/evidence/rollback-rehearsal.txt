@@ -13,6 +13,7 @@ PASS: dry run did not change root
 PASS: class-enrolment deploy rehearsal applies
 PASS: candidate app installed
 PASS: candidate web build installed
+PASS: Mandarin edition shell installed at /courses/mandarin/
 PASS: deploy recorded LAST-DEPLOY-class-enrolment
 PASS: candidate rehearsal server starts after deploy
 PASS: candidate classes API works after migration
@@ -20,10 +21,14 @@ PASS: create Mandarin class in rehearsal
 PASS: grant supplementary Mandarin access to p12eng
 PASS: p12eng login with supplementary
 PASS: p12eng saves supplementary Mandarin progress
-PASS: rollback refuses supplementary access without flag (read-side protection)
+PASS: revoke supplementary Mandarin before rollback check
+PASS: revoked supplementary student read denied 403
+PASS: revoked supplementary student write denied 403
+PASS: rollback refuses revoked supplementary history/progress (read-side protection)
 PASS: non-English flag alone does not bypass supplementary/read-side refusal
 PASS: refused rollback left candidate files/triggers untouched
 PASS: candidate rehearsal server restarts after refusal
+PASS: regrant supplementary Mandarin after revocation refusal check
 PASS: transfer p12man to Mandarin in rehearsal
 PASS: end p12end enrolment in rehearsal
 PASS: rollback refuses while primary + supplementary restrictions active without flags
@@ -31,6 +36,7 @@ PASS: rollback still refuses supplementary without allow-supplementary
 PASS: refused rollback left candidate files/triggers untouched again
 PASS: explicit guarded rollback applies
 PASS: rollback restored pilot-11 app/web
+PASS: rollback removes the Mandarin edition static path
 PASS: rollback installed course enrolment write guards
 PASS: forced rollback revoked non-default primary and supplementary sessions
 PASS: pilot-11 rehearsal server starts after rollback
@@ -60,5 +66,5 @@ PASS: re-deployed candidate allows supplementary Mandarin save
 PASS: re-deployed candidate preserves supplementary progress
 PASS: re-deployed candidate rejects unassigned student save with 403 no class assigned
 PASS: live DB and files unchanged throughout rehearsal
-PASSED 62 checks
+PASSED 68 checks
 CLASS_ENROLMENT_ROLLBACK_REHEARSAL_OK

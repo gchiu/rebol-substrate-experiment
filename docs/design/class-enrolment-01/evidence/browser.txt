@@ -2,34 +2,34 @@ PASS: Student A signed in to server-assigned English edition
 PASS: Student A sees normal learner view
 PASS: seed English progress saved: {"ok":1,"version":1}
 PASS: Student A second device signed in to English
-PASS: offline English progress queued on Device A: {"pending":1,"keys":["cantonese-foundations\u0000offline-eng-ppgnix"],"id":"300"}
+PASS: offline English progress queued on Device A: {"pending":1,"keys":["cantonese-foundations\u0000offline-eng-ptmldt"],"id":"336"}
 PASS: pending queue persisted in account scope
 PASS: offline English progress kept in local profile under previous course
 PASS: teacher transfers Student A to Mandarin class
 PASS: Device 2 session revalidates to Mandarin enrolment
-PASS: Device 2 stale English requests rejected 403: {"enrolment":{"classId":2,"className":"Mandarin UI ppgnix","courseId":"yue-for-mandarin-01","courseTitle":"Mandarin Edition","editionPath":"/courses/mandarin/"},"syncStatus":403,"saveStatus":403,"saveBody":"{\"error\":\"course not assigned\"}"}
-PASS: assigned edition displayed with path, no selector: Signed in as Student A ppgnix
+PASS: Device 2 stale English requests rejected 403: {"enrolment":{"classId":5,"className":"Mandarin UI ptmldt","courseId":"yue-for-mandarin-01","courseTitle":"Mandarin Edition","editionPath":"/courses/mandarin/"},"syncStatus":403,"saveStatus":403,"saveBody":"{\"error\":\"course not assigned\"}"}
+PASS: assigned edition displayed with path, no selector: Signed in as Student A ptmldt
 Sign out
 Your class is assigned to Mandarin Edition. Open /courses/mandarin/.
-Your teacher can see your individual progress: your
+Your teacher can see your individual progress: your 
 PASS: no student language/course selector in mismatch panel
 PASS: mismatched edition locks English progress view
 PASS: English lesson title not rendered while assigned elsewhere
-PASS: offline pending progress from previous course preserved (not discarded/relabelled): {"keys":["cantonese-foundations\u0000offline-eng-ppgnix"],"preserved":1,"active":0,"stored":"[\"cantonese-foundations\\u0000offline-eng-ppgnix\"]"}
+PASS: offline pending progress from previous course preserved (not discarded/relabelled): {"keys":["cantonese-foundations\u0000offline-eng-ptmldt"],"preserved":1,"active":0,"stored":"[\"cantonese-foundations\\u0000offline-eng-ptmldt\"]"}
 PASS: offline old-course pending not written/merged into newly assigned course
 PASS: local profile keeps previous-course progress separate from new course
 PASS: teacher transfers Student A back to English class
-PASS: returning to former class restores old progress and uploads preserved offline pending: {"rows":[{"lesson":"offline-eng-ppgnix","started":1,"completed":0,"last_slide":7,"version":1,"state":{"items":{},"history":[],"prefs":{"dailyNew":10,"showJyutping":true,"showEnglish":true,"speed":1,"schedulerVersion":2},"lesson":{"best":nul
+PASS: returning to former class restores old progress and uploads preserved offline pending: {"rows":[{"lesson":"offline-eng-ptmldt","started":1,"completed":0,"last_slide":7,"version":1,"state":{"items":{},"history":[],"prefs":{"dailyNew":10,"showJyutping":true,"showEnglish":true,"speed":1,"schedulerVersion":2},"lesson":{"best":nul
 PASS: pending queue drained after returning to former class
 PASS: Student A page active again on English edition
 PASS: Mandarin class has no migrated old progress from Student A
-PASS: unassigned student sees explanatory message: Signed in as Student B ppgnix
+PASS: unassigned student sees explanatory message: Signed in as Student B ptmldt
 Sign out
 No class assigned. Ask your teacher to add you to a class.
 Your teacher can see your individual progress: your name, whic
 PASS: main panel explains missing class assignment: No class assigned
 
-No class assigned. Ask your teacher to add you to a class.
+No class is assigned to this account. Ask your teacher to add you to a class. Your lessons, review ca
 PASS: unassigned panel has no course/language selector text
 PASS: unassigned student has no selector control
 PASS: unassigned student progress hidden
@@ -37,20 +37,20 @@ PASS: unassigned student API returns 403 no class assigned
 PASS: ended enrolment account still signs in to unassigned message
 PASS: assigned edition message shows after assignment
 PASS: Student B active again after returning to English class
-PASS: dashboard shows class course edition and path: English (default)	Cantonese Foundations (cantonese-foundations) · /student/	active	6 active / 11 total	Rename Archive
-English UI ppgnix	Cantonese Foundations (cantonese-foundations) · /student/	active
+PASS: dashboard shows class course edition and path: Class UI Renamed pt8vi7	Cantonese Foundations (cantonese-foundations) · /student/	active	0 active / 0 total	Rename Archive
+English (default)	Cantonese Foundations (cantonese-foundations) · /student/	a
 PASS: dashboard shows default English class edition
 PASS: UI-created class displays edition path and enrolment counts
 PASS: renamed class retains immutable course edition
 PASS: dashboard archive and reactivate class controls work
 PASS: create student form lists class with course edition
-PASS: created student row shows selected class and edition: Student C ppgnix (clscppgnix)	active	Primary: Mandarin UI ppgnix — Mandarin Edition (yue-for-mandarin-01)
+PASS: created student row shows selected class and edition: Student C ptmldt (clscptmldt)	active	Primary: Mandarin UI ptmldt — Mandarin Edition (yue-for-mandarin-01)	
 None
 Grant supplementary…
 Cantonese Foundations (cantonese-foundations)
 M
 PASS: class enrolment count updated: {"active":1,"total":3}
-PASS: class-specific student view filters roster: Student C ppgnix (clscppgnix)	active	Primary: Mandarin UI ppgnix — Mandarin Edition (yue-for-mandarin-01)
+PASS: class-specific student view filters roster: Student C ptmldt (clscptmldt)	active	Primary: Mandarin UI ptmldt — Mandarin Edition (yue-for-mandarin-01)	
 None
 Grant supplementary…
 Cantonese Foundations (cant
@@ -61,7 +61,7 @@ PASS: dashboard assign/transfer moves student class
 PASS: dashboard end enrolment leaves account active and unassigned
 PASS: ended enrolment retained in historical total count: {"active":1,"total":3}
 PASS: unassigned class filter lists unassigned account
-PASS: no teacher page errors:
-PASS: no Student A page errors: CONSOLE Failed to load resource: net::ERR_INTERNET_DISCONNECTED | CONSOLE Failed to load resource: net::ERR_INTERNET_DISCONNECTED | CONSOLE Failed to load resource: net::ERR_INTERNET_DISCONNECTED | CONSOLE Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+PASS: no teacher page errors: 
+PASS: no Student A page errors: CONSOLE Failed to load resource: net::ERR_INTERNET_DISCONNECTED | CONSOLE Failed to load resource: net::ERR_INTERNET_DISCONNECTED
 PASS: browser checks complete: 48
 CLASS_ENROLMENT_BROWSER_OK checks=49

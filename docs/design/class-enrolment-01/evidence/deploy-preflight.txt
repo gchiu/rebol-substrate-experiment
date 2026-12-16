@@ -1,3 +1,3 @@
-preflight ok: live 20261215-srs9-pilot-11, candidate 20261216-srs9-pilot-12, 13473 MB free
-plan: build /var/tmp/glon-card-accounts-stage/web.pilot12-20261216T054403Z; back up app and DB; drop rollback guards; swap app/web; start; smoke test
+preflight ok: live 20261215-srs9-pilot-11, candidate 20261216-srs9-pilot-12, 13583 MB free
+plan: build /var/tmp/glon-card-accounts-stage/web.pilot12-20261216T073755Z; back up app and DB; drop rollback guards; swap app/web; start; smoke test
 dry run: nothing changed

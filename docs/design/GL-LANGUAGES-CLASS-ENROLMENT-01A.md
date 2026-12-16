@@ -218,11 +218,12 @@ Key supplemental test details:
 
 - Ready for independent acceptance of Pilot-12 including supplementary access
   and isolation hardening.
-- Mandarin cloud static shell at `/courses/mandarin/` is still not deployed;
-  the candidate presents/links the authorised edition and its client supports
-  it (browser test simulates the supplementary edition by route-overriding the
-  curriculum course id). Physical/real Mandarin cloud integration remains the
-  subsequent approved milestone; no beginner curriculum was expanded.
+- Mandarin cloud static shell at `/courses/mandarin/` is delivered
+  subsequently by `docs/design/GL-LANGUAGES-MANDARIN-03.md` (real four-lesson
+  edition under the same account/sync service, localized Simplified-Chinese
+  account UI, integrated browser acceptance and rollback read safeguards); the
+  pilot-12 candidate/preview now serves the actual edition. No beginner
+  curriculum was expanded.
 - Forced Pilot-11 rollback with `--allow-supplementary` explicitly
   acknowledges the read-side limitation of Pilot-11; normal rollback refuses
   whenever supplementary/off-primary access data exists.

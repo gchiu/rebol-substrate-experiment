@@ -6,6 +6,13 @@
 > extended rollback read/write safeguards) and the preview mutable-inode
 > isolation rule/tool are delivered in the same isolated Pilot-12 candidate.
 > See `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01A.md`.
+>
+> **Update 2026-12-16 — GL-LANGUAGES-MANDARIN-03:** the approved
+> `/courses/mandarin/` path is now the actual integrated four-lesson Mandarin
+> edition shell with Simplified-Chinese account/cloud UI, shared Pilot-12
+> authentication/sync, per-course progress/SRS/pending, offline service-worker
+> cache and rollback read restrictions. See
+> `docs/design/GL-LANGUAGES-MANDARIN-03.md`.
 
 
 Date: 2026-12-16

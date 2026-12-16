@@ -1,0 +1,7611 @@
+{
+  "schema": "glon-lexicon",
+  "version": 1,
+  "canonical": "MANDARIN-02-COURSE-DERIVED",
+  "source": "GL-LANGUAGES-MANDARIN-02 derived union of Mandarin lesson selections and shared vocabulary preview lexicon",
+  "words": [
+    {
+      "id": "w:cm-1",
+      "traditional": "多謝",
+      "simplified": "多謝",
+      "jyutping": "do1 ze6",
+      "gloss": "谢谢（礼物/好意）",
+      "pos": "短语",
+      "audio": "word-cm-1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "多",
+          "simplified": "多",
+          "jyutping": "do1",
+          "gloss": "多"
+        },
+        {
+          "char": "謝",
+          "simplified": "謝",
+          "jyutping": "ze6",
+          "gloss": "谢谢（简体“谢”）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:cm-104",
+      "traditional": "佢",
+      "simplified": "佢",
+      "jyutping": "keoi5",
+      "gloss": "他/她/它",
+      "pos": "代词",
+      "audio": "word-cm-104",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "佢",
+          "simplified": "佢",
+          "jyutping": "keoi5",
+          "gloss": "他/她/它（粤语）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:cm-111",
+      "traditional": "叫",
+      "simplified": "叫",
+      "jyutping": "giu3",
+      "gloss": "叫；名叫",
+      "pos": "动词",
+      "audio": "word-cm-111",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "叫",
+          "simplified": "叫",
+          "jyutping": "giu3",
+          "gloss": "叫；名叫"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:cm-119",
+      "traditional": "太太",
+      "simplified": "太太",
+      "jyutping": "taai3 taai2",
+      "gloss": "对已婚女性的称呼",
+      "pos": "名词",
+      "audio": "word-cm-119",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "太",
+          "simplified": "太",
+          "jyutping": "taai3",
+          "gloss": "太；太太"
+        },
+        {
+          "char": "太",
+          "simplified": "太",
+          "jyutping": "taai2",
+          "gloss": "太；太太"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:cm-120",
+      "traditional": "先生",
+      "simplified": "先生",
+      "jyutping": "sin1 saang1",
+      "gloss": "对男性的礼貌称呼",
+      "pos": "名词",
+      "audio": "word-cm-120",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "先",
+          "simplified": "先",
+          "jyutping": "sin1",
+          "gloss": "先"
+        },
+        {
+          "char": "生",
+          "simplified": "生",
+          "jyutping": "saang1",
+          "gloss": "先生；（称呼）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:cm-51",
+      "traditional": "咩",
+      "simplified": "咩",
+      "jyutping": "me1",
+      "gloss": "什么（粤语口语）",
+      "pos": "疑问词",
+      "audio": "word-cm-51",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "咩",
+          "simplified": "咩",
+          "jyutping": "me1",
+          "gloss": "什么（粤语）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:cm-8",
+      "traditional": "奧克蘭",
+      "simplified": "奥克蘭",
+      "jyutping": "ou3 hak1 laan4",
+      "gloss": "奥克兰（新西兰城市）",
+      "pos": "专有名词",
+      "audio": "word-cm-8",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "奧",
+          "simplified": "奥",
+          "jyutping": "ou3",
+          "gloss": "奥"
+        },
+        {
+          "char": "克",
+          "simplified": "克",
+          "jyutping": "hak1",
+          "gloss": "克"
+        },
+        {
+          "char": "蘭",
+          "simplified": "蘭",
+          "jyutping": "laan4",
+          "gloss": "兰"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:cm-80",
+      "traditional": "早晨",
+      "simplified": "早晨",
+      "jyutping": "zou2 san4",
+      "gloss": "早上好（粤语日常问候）",
+      "pos": "问候语",
+      "audio": "word-cm-80",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "早",
+          "simplified": "早",
+          "jyutping": "zou2",
+          "gloss": "早"
+        },
+        {
+          "char": "晨",
+          "simplified": "晨",
+          "jyutping": "san4",
+          "gloss": "早晨"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:cm-93",
+      "traditional": "少少",
+      "simplified": "少少",
+      "jyutping": "siu2 siu2",
+      "gloss": "一点点",
+      "pos": "短语",
+      "audio": "word-cm-93",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "少",
+          "simplified": "少",
+          "jyutping": "siu2",
+          "gloss": "少"
+        },
+        {
+          "char": "少",
+          "simplified": "少",
+          "jyutping": "siu2",
+          "gloss": "少"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:人",
+      "traditional": "人",
+      "simplified": "人",
+      "jyutping": "jan4",
+      "gloss": "人",
+      "pos": "名词",
+      "audio": "word-jan4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "人"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:住",
+      "traditional": "住",
+      "simplified": "住",
+      "jyutping": "zyu6",
+      "gloss": "住；居住",
+      "pos": "动词",
+      "audio": "word-zyu6",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "住",
+          "simplified": "住",
+          "jyutping": "zyu6",
+          "gloss": "居住；住"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:住喺",
+      "traditional": "住喺",
+      "simplified": "住喺",
+      "jyutping": "zyu6 hai2",
+      "gloss": "住在",
+      "pos": "动词短语",
+      "audio": "word-zyu6-hai2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "住",
+          "simplified": "住",
+          "jyutping": "zyu6",
+          "gloss": "居住；住"
+        },
+        {
+          "char": "喺",
+          "simplified": "喺",
+          "jyutping": "hai2",
+          "gloss": "在（粤语）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:你",
+      "traditional": "你",
+      "simplified": "你",
+      "jyutping": "nei5",
+      "gloss": "你",
+      "pos": "代词",
+      "audio": "word-nei5",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "你",
+          "simplified": "你",
+          "jyutping": "nei5",
+          "gloss": "你"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:你住喺邊度呀？",
+      "traditional": "你住喺邊度呀？",
+      "simplified": "你住喺边度呀？",
+      "jyutping": "nei5 zyu6 hai2 bin1 dou6 aa3",
+      "gloss": "你住在哪里？",
+      "pos": "句子",
+      "audio": "fsi-02-05-p1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "你",
+          "simplified": "你",
+          "jyutping": "nei5",
+          "gloss": "你"
+        },
+        {
+          "char": "住",
+          "simplified": "住",
+          "jyutping": "zyu6",
+          "gloss": "居住；住"
+        },
+        {
+          "char": "喺",
+          "simplified": "喺",
+          "jyutping": "hai2",
+          "gloss": "在（粤语）"
+        },
+        {
+          "char": "邊",
+          "simplified": "边",
+          "jyutping": "bin1",
+          "gloss": "边（哪里）"
+        },
+        {
+          "char": "度",
+          "simplified": "度",
+          "jyutping": "dou6",
+          "gloss": "度；地方"
+        },
+        {
+          "char": "呀",
+          "simplified": "呀",
+          "jyutping": "aa3",
+          "gloss": "疑问语气词"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:你係邊度人呀？",
+      "traditional": "你係邊度人呀？",
+      "simplified": "你系边度人呀？",
+      "jyutping": "nei5 hai6 bin1 dou6 jan4 aa3",
+      "gloss": "你是哪里人？",
+      "pos": "句子",
+      "audio": "fsi-02-04-p1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "你",
+          "simplified": "你",
+          "jyutping": "nei5",
+          "gloss": "你"
+        },
+        {
+          "char": "係",
+          "simplified": "系",
+          "jyutping": "hai6",
+          "gloss": "是（粤语）"
+        },
+        {
+          "char": "邊",
+          "simplified": "边",
+          "jyutping": "bin1",
+          "gloss": "边（哪里）"
+        },
+        {
+          "char": "度",
+          "simplified": "度",
+          "jyutping": "dou6",
+          "gloss": "度；地方"
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "人"
+        },
+        {
+          "char": "呀",
+          "simplified": "呀",
+          "jyutping": "aa3",
+          "gloss": "疑问语气词"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:你叫咩名呀？",
+      "traditional": "你叫咩名呀？",
+      "simplified": "你叫咩名呀？",
+      "jyutping": "nei5 giu3 me1 meng2 aa3",
+      "gloss": "你叫什么名字？",
+      "pos": "句子",
+      "audio": "fsi-02-02-p1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "你",
+          "simplified": "你",
+          "jyutping": "nei5",
+          "gloss": "你"
+        },
+        {
+          "char": "叫",
+          "simplified": "叫",
+          "jyutping": "giu3",
+          "gloss": "叫；名叫"
+        },
+        {
+          "char": "咩",
+          "simplified": "咩",
+          "jyutping": "me1",
+          "gloss": "什么（粤语）"
+        },
+        {
+          "char": "名",
+          "simplified": "名",
+          "jyutping": "meng2",
+          "gloss": "名字"
+        },
+        {
+          "char": "呀",
+          "simplified": "呀",
+          "jyutping": "aa3",
+          "gloss": "疑问语气词"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:你好",
+      "traditional": "你好",
+      "simplified": "你好",
+      "jyutping": "nei5 hou2",
+      "gloss": "你好",
+      "pos": "问候语",
+      "audio": "你好",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "你",
+          "simplified": "你",
+          "jyutping": "nei5",
+          "gloss": "你"
+        },
+        {
+          "char": "好",
+          "simplified": "好",
+          "jyutping": "hou2",
+          "gloss": "好"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:你姓咩呀？",
+      "traditional": "你姓咩呀？",
+      "simplified": "你姓咩呀？",
+      "jyutping": "nei5 sing3 me1 aa3",
+      "gloss": "你姓什么？",
+      "pos": "句子",
+      "audio": "fsi-02-01-p1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "你",
+          "simplified": "你",
+          "jyutping": "nei5",
+          "gloss": "你"
+        },
+        {
+          "char": "姓",
+          "simplified": "姓",
+          "jyutping": "sing3",
+          "gloss": "姓"
+        },
+        {
+          "char": "咩",
+          "simplified": "咩",
+          "jyutping": "me1",
+          "gloss": "什么（粤语）"
+        },
+        {
+          "char": "呀",
+          "simplified": "呀",
+          "jyutping": "aa3",
+          "gloss": "疑问语气词"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:你識唔識講廣東話呀？",
+      "traditional": "你識唔識講廣東話呀？",
+      "simplified": "你识唔识讲广东话呀？",
+      "jyutping": "nei5 sik1 m4 sik1 gong2 gwong2 dung1 waa2 aa3",
+      "gloss": "你会不会说广东话？",
+      "pos": "句子",
+      "audio": "你識唔識講廣東話呀？",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "你",
+          "simplified": "你",
+          "jyutping": "nei5",
+          "gloss": "你"
+        },
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "会；懂"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "会；懂"
+        },
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "说；讲"
+        },
+        {
+          "char": "廣",
+          "simplified": "广",
+          "jyutping": "gwong2",
+          "gloss": "广"
+        },
+        {
+          "char": "東",
+          "simplified": "东",
+          "jyutping": "dung1",
+          "gloss": "东"
+        },
+        {
+          "char": "話",
+          "simplified": "话",
+          "jyutping": "waa2",
+          "gloss": "话"
+        },
+        {
+          "char": "呀",
+          "simplified": "呀",
+          "jyutping": "aa3",
+          "gloss": "疑问语气词"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:佢叫小明。",
+      "traditional": "佢叫小明。",
+      "simplified": "佢叫小明。",
+      "jyutping": "keoi5 giu3 siu2 ming4",
+      "gloss": "他/她叫小明。",
+      "pos": "句子",
+      "audio": "fsi-02-03-p2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "佢",
+          "simplified": "佢",
+          "jyutping": "keoi5",
+          "gloss": "他/她/它（粤语）"
+        },
+        {
+          "char": "叫",
+          "simplified": "叫",
+          "jyutping": "giu3",
+          "gloss": "叫；名叫"
+        },
+        {
+          "char": "小",
+          "simplified": "小",
+          "jyutping": "siu2",
+          "gloss": "小"
+        },
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": "明白；明亮"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:佢姓陳。",
+      "traditional": "佢姓陳。",
+      "simplified": "佢姓陳。",
+      "jyutping": "keoi5 sing3 can4",
+      "gloss": "他/她姓陈。",
+      "pos": "句子",
+      "audio": "fsi-02-03-p1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "佢",
+          "simplified": "佢",
+          "jyutping": "keoi5",
+          "gloss": "他/她/它（粤语）"
+        },
+        {
+          "char": "姓",
+          "simplified": "姓",
+          "jyutping": "sing3",
+          "gloss": "姓"
+        },
+        {
+          "char": "陳",
+          "simplified": "陳",
+          "jyutping": "can4",
+          "gloss": "陈（姓氏）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:佢識講少少廣東話。",
+      "traditional": "佢識講少少廣東話。",
+      "simplified": "佢识讲少少广东话。",
+      "jyutping": "keoi5 sik1 gong2 siu2 siu2 gwong2 dung1 waa2",
+      "gloss": "他/她会说一点广东话。",
+      "pos": "句子",
+      "audio": "佢識講少少廣東話。",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "佢",
+          "simplified": "佢",
+          "jyutping": "keoi5",
+          "gloss": "他/她/它（粤语）"
+        },
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "会；懂"
+        },
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "说；讲"
+        },
+        {
+          "char": "少",
+          "simplified": "少",
+          "jyutping": "siu2",
+          "gloss": "少"
+        },
+        {
+          "char": "少",
+          "simplified": "少",
+          "jyutping": "siu2",
+          "gloss": "少"
+        },
+        {
+          "char": "廣",
+          "simplified": "广",
+          "jyutping": "gwong2",
+          "gloss": "广"
+        },
+        {
+          "char": "東",
+          "simplified": "东",
+          "jyutping": "dung1",
+          "gloss": "东"
+        },
+        {
+          "char": "話",
+          "simplified": "话",
+          "jyutping": "waa2",
+          "gloss": "话"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:係",
+      "traditional": "係",
+      "simplified": "系",
+      "jyutping": "hai6",
+      "gloss": "是",
+      "pos": "动词",
+      "audio": "word-hai6",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "係",
+          "simplified": "系",
+          "jyutping": "hai6",
+          "gloss": "是（粤语）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:再見",
+      "traditional": "再見",
+      "simplified": "再見",
+      "jyutping": "zoi3 gin3",
+      "gloss": "再见",
+      "pos": "问候语",
+      "audio": "word-zoi3-gin3",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "再",
+          "simplified": "再",
+          "jyutping": "zoi3",
+          "gloss": "再"
+        },
+        {
+          "char": "見",
+          "simplified": "見",
+          "jyutping": "gin3",
+          "gloss": "见"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:再講一次",
+      "traditional": "再講一次",
+      "simplified": "再讲一次",
+      "jyutping": "zoi3 gong2 jat1 ci3",
+      "gloss": "再说一次",
+      "pos": "动词短语",
+      "audio": "word-zoi3-gong2-jat1-ci3",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "再",
+          "simplified": "再",
+          "jyutping": "zoi3",
+          "gloss": "再"
+        },
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "说；讲"
+        },
+        {
+          "char": "一",
+          "simplified": "一",
+          "jyutping": "jat1",
+          "gloss": "一"
+        },
+        {
+          "char": "次",
+          "simplified": "次",
+          "jyutping": "ci3",
+          "gloss": "次"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:名",
+      "traditional": "名",
+      "simplified": "名",
+      "jyutping": "meng2",
+      "gloss": "名字",
+      "pos": "名词",
+      "audio": "word-meng2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "名",
+          "simplified": "名",
+          "jyutping": "meng2",
+          "gloss": "名字"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:呀",
+      "traditional": "呀",
+      "simplified": "呀",
+      "jyutping": "aa3",
+      "gloss": "疑问语气词（呀）",
+      "pos": "语气词",
+      "audio": "word-aa3",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "呀",
+          "simplified": "呀",
+          "jyutping": "aa3",
+          "gloss": "疑问语气词"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:咩名",
+      "traditional": "咩名",
+      "simplified": "咩名",
+      "jyutping": "me1 meng2",
+      "gloss": "什么名字",
+      "pos": "短语",
+      "audio": "word-me1-meng2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "咩",
+          "simplified": "咩",
+          "jyutping": "me1",
+          "gloss": "什么（粤语）"
+        },
+        {
+          "char": "名",
+          "simplified": "名",
+          "jyutping": "meng2",
+          "gloss": "名字"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:唔",
+      "traditional": "唔",
+      "simplified": "唔",
+      "jyutping": "m4",
+      "gloss": "不（粤语否定词）",
+      "pos": "副词",
+      "audio": "word-m4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:唔係",
+      "traditional": "唔係",
+      "simplified": "唔系",
+      "jyutping": "m4 hai6",
+      "gloss": "不是",
+      "pos": "动词",
+      "audio": "word-m4-hai6",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "係",
+          "simplified": "系",
+          "jyutping": "hai6",
+          "gloss": "是（粤语）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:唔緊要",
+      "traditional": "唔緊要",
+      "simplified": "唔緊要",
+      "jyutping": "m4 gan2 jiu3",
+      "gloss": "没关系；不要紧",
+      "pos": "感叹语",
+      "audio": "word-m4-gan2-jiu3",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "緊",
+          "simplified": "緊",
+          "jyutping": "gan2",
+          "gloss": "紧"
+        },
+        {
+          "char": "要",
+          "simplified": "要",
+          "jyutping": "jiu3",
+          "gloss": "要"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:唔該",
+      "traditional": "唔該",
+      "simplified": "唔该",
+      "jyutping": "m4 goi1",
+      "gloss": "谢谢（服务/请求）；麻烦你",
+      "pos": "短语",
+      "audio": "word-m4-goi1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "該",
+          "simplified": "该",
+          "jyutping": "goi1",
+          "gloss": "应该（简体“该”）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:唔該再講一次。",
+      "traditional": "唔該再講一次。",
+      "simplified": "唔该再讲一次。",
+      "jyutping": "m4 goi1 zoi3 gong2 jat1 ci3",
+      "gloss": "麻烦你再说一次。",
+      "pos": "句子",
+      "audio": "唔該再講一次。",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "該",
+          "simplified": "该",
+          "jyutping": "goi1",
+          "gloss": "应该（简体“该”）"
+        },
+        {
+          "char": "再",
+          "simplified": "再",
+          "jyutping": "zoi3",
+          "gloss": "再"
+        },
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "说；讲"
+        },
+        {
+          "char": "一",
+          "simplified": "一",
+          "jyutping": "jat1",
+          "gloss": "一"
+        },
+        {
+          "char": "次",
+          "simplified": "次",
+          "jyutping": "ci3",
+          "gloss": "次"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:唔該講慢啲。",
+      "traditional": "唔該講慢啲。",
+      "simplified": "唔该讲慢啲。",
+      "jyutping": "m4 goi1 gong2 maan6 di1",
+      "gloss": "麻烦你说慢一点。",
+      "pos": "句子",
+      "audio": "唔該講慢啲。",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "該",
+          "simplified": "该",
+          "jyutping": "goi1",
+          "gloss": "应该（简体“该”）"
+        },
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "说；讲"
+        },
+        {
+          "char": "慢",
+          "simplified": "慢",
+          "jyutping": "maan6",
+          "gloss": "慢"
+        },
+        {
+          "char": "啲",
+          "simplified": "啲",
+          "jyutping": "di1",
+          "gloss": "一点"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:唔識",
+      "traditional": "唔識",
+      "simplified": "唔识",
+      "jyutping": "m4 sik1",
+      "gloss": "不会；不懂得",
+      "pos": "动词短语",
+      "audio": "word-m4-sik1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "会；懂"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:喺",
+      "traditional": "喺",
+      "simplified": "喺",
+      "jyutping": "hai2",
+      "gloss": "在；在某个地方",
+      "pos": "动词",
+      "audio": "word-hai2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "喺",
+          "simplified": "喺",
+          "jyutping": "hai2",
+          "gloss": "在（粤语）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:姓",
+      "traditional": "姓",
+      "simplified": "姓",
+      "jyutping": "sing3",
+      "gloss": "姓",
+      "pos": "动词",
+      "audio": "word-sing3",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "姓",
+          "simplified": "姓",
+          "jyutping": "sing3",
+          "gloss": "姓"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:對唔住",
+      "traditional": "對唔住",
+      "simplified": "对唔住",
+      "jyutping": "deoi3 m4 zyu6",
+      "gloss": "对不起；道歉",
+      "pos": "感叹语",
+      "audio": "word-deoi3-m4-zyu6",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "對",
+          "simplified": "对",
+          "jyutping": "deoi3",
+          "gloss": "对"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "住",
+          "simplified": "住",
+          "jyutping": "zyu6",
+          "gloss": "居住；住"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:對唔住，我唔係李太。",
+      "traditional": "對唔住，我唔係李太。",
+      "simplified": "对唔住，我唔系李太。",
+      "jyutping": "deoi3 m4 zyu6 ngo5 m4 hai6 lei5 taai3",
+      "gloss": "对不起，我不是李太太。",
+      "pos": "句子",
+      "audio": "fsi-01-05-p3",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "對",
+          "simplified": "对",
+          "jyutping": "deoi3",
+          "gloss": "对"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "住",
+          "simplified": "住",
+          "jyutping": "zyu6",
+          "gloss": "居住；住"
+        },
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "係",
+          "simplified": "系",
+          "jyutping": "hai6",
+          "gloss": "是（粤语）"
+        },
+        {
+          "char": "李",
+          "simplified": "李",
+          "jyutping": "lei5",
+          "gloss": "李（姓氏）"
+        },
+        {
+          "char": "太",
+          "simplified": "太",
+          "jyutping": "taai3",
+          "gloss": "太；太太"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:對唔住，陳先生。",
+      "traditional": "對唔住，陳先生。",
+      "simplified": "对唔住，陳先生。",
+      "jyutping": "deoi3 m4 zyu6 can4 sin1 saang1",
+      "gloss": "对不起，陈先生。",
+      "pos": "句子",
+      "audio": "fsi-01-05-p6",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "對",
+          "simplified": "对",
+          "jyutping": "deoi3",
+          "gloss": "对"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "住",
+          "simplified": "住",
+          "jyutping": "zyu6",
+          "gloss": "居住；住"
+        },
+        {
+          "char": "陳",
+          "simplified": "陳",
+          "jyutping": "can4",
+          "gloss": "陈（姓氏）"
+        },
+        {
+          "char": "先",
+          "simplified": "先",
+          "jyutping": "sin1",
+          "gloss": "先"
+        },
+        {
+          "char": "生",
+          "simplified": "生",
+          "jyutping": "saang1",
+          "gloss": "先生；（称呼）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:小姐",
+      "traditional": "小姐",
+      "simplified": "小姐",
+      "jyutping": "siu2 ze2",
+      "gloss": "对年轻未婚女性的礼貌称呼",
+      "pos": "名词",
+      "audio": "word-siu2-ze2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "小",
+          "simplified": "小",
+          "jyutping": "siu2",
+          "gloss": "小"
+        },
+        {
+          "char": "姐",
+          "simplified": "姐",
+          "jyutping": "ze2",
+          "gloss": "姐（称呼）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:小明",
+      "traditional": "小明",
+      "simplified": "小明",
+      "jyutping": "siu2 ming4",
+      "gloss": "小明（示例名字）",
+      "pos": "专有名词",
+      "audio": "word-siu2-ming4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "小",
+          "simplified": "小",
+          "jyutping": "siu2",
+          "gloss": "小"
+        },
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": "明白；明亮"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:廣東話",
+      "traditional": "廣東話",
+      "simplified": "广东话",
+      "jyutping": "gwong2 dung1 waa2",
+      "gloss": "广东话；粤语",
+      "pos": "名词",
+      "audio": "word-gwong2-dung1-waa2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "廣",
+          "simplified": "广",
+          "jyutping": "gwong2",
+          "gloss": "广"
+        },
+        {
+          "char": "東",
+          "simplified": "东",
+          "jyutping": "dung1",
+          "gloss": "东"
+        },
+        {
+          "char": "話",
+          "simplified": "话",
+          "jyutping": "waa2",
+          "gloss": "话"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:惠靈頓",
+      "traditional": "惠靈頓",
+      "simplified": "惠灵顿",
+      "jyutping": "wai6 ling4 deon6",
+      "gloss": "惠灵顿（新西兰首都）",
+      "pos": "专有名词",
+      "audio": "word-wai6-ling4-deon6",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "惠",
+          "simplified": "惠",
+          "jyutping": "wai6",
+          "gloss": "惠"
+        },
+        {
+          "char": "靈",
+          "simplified": "灵",
+          "jyutping": "ling4",
+          "gloss": "灵"
+        },
+        {
+          "char": "頓",
+          "simplified": "顿",
+          "jyutping": "deon6",
+          "gloss": "顿"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我",
+      "traditional": "我",
+      "simplified": "我",
+      "jyutping": "ngo5",
+      "gloss": "我",
+      "pos": "代词",
+      "audio": "word-ngo5",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我住喺奧克蘭。",
+      "traditional": "我住喺奧克蘭。",
+      "simplified": "我住喺奥克蘭。",
+      "jyutping": "ngo5 zyu6 hai2 ou3 hak1 laan4",
+      "gloss": "我住在奥克兰。",
+      "pos": "句子",
+      "audio": "fsi-02-05-p3",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "住",
+          "simplified": "住",
+          "jyutping": "zyu6",
+          "gloss": "居住；住"
+        },
+        {
+          "char": "喺",
+          "simplified": "喺",
+          "jyutping": "hai2",
+          "gloss": "在（粤语）"
+        },
+        {
+          "char": "奧",
+          "simplified": "奥",
+          "jyutping": "ou3",
+          "gloss": "奥"
+        },
+        {
+          "char": "克",
+          "simplified": "克",
+          "jyutping": "hak1",
+          "gloss": "克"
+        },
+        {
+          "char": "蘭",
+          "simplified": "蘭",
+          "jyutping": "laan4",
+          "gloss": "兰"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我住喺惠靈頓。",
+      "traditional": "我住喺惠靈頓。",
+      "simplified": "我住喺惠灵顿。",
+      "jyutping": "ngo5 zyu6 hai2 wai6 ling4 deon6",
+      "gloss": "我住在惠灵顿。",
+      "pos": "句子",
+      "audio": "fsi-02-05-p2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "住",
+          "simplified": "住",
+          "jyutping": "zyu6",
+          "gloss": "居住；住"
+        },
+        {
+          "char": "喺",
+          "simplified": "喺",
+          "jyutping": "hai2",
+          "gloss": "在（粤语）"
+        },
+        {
+          "char": "惠",
+          "simplified": "惠",
+          "jyutping": "wai6",
+          "gloss": "惠"
+        },
+        {
+          "char": "靈",
+          "simplified": "灵",
+          "jyutping": "ling4",
+          "gloss": "灵"
+        },
+        {
+          "char": "頓",
+          "simplified": "顿",
+          "jyutping": "deon6",
+          "gloss": "顿"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我係紐西蘭人。",
+      "traditional": "我係紐西蘭人。",
+      "simplified": "我系紐西蘭人。",
+      "jyutping": "ngo5 hai6 nau2 sai1 laan4 jan4",
+      "gloss": "我是新西兰人。",
+      "pos": "句子",
+      "audio": "fsi-02-04-p2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "係",
+          "simplified": "系",
+          "jyutping": "hai6",
+          "gloss": "是（粤语）"
+        },
+        {
+          "char": "紐",
+          "simplified": "紐",
+          "jyutping": "nau2",
+          "gloss": "纽"
+        },
+        {
+          "char": "西",
+          "simplified": "西",
+          "jyutping": "sai1",
+          "gloss": "西"
+        },
+        {
+          "char": "蘭",
+          "simplified": "蘭",
+          "jyutping": "laan4",
+          "gloss": "兰"
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "人"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我係陳小姐。",
+      "traditional": "我係陳小姐。",
+      "simplified": "我系陳小姐。",
+      "jyutping": "ngo5 hai6 can4 siu2 ze2",
+      "gloss": "我是陈小姐。",
+      "pos": "句子",
+      "audio": "fsi-01-04-p4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "係",
+          "simplified": "系",
+          "jyutping": "hai6",
+          "gloss": "是（粤语）"
+        },
+        {
+          "char": "陳",
+          "simplified": "陳",
+          "jyutping": "can4",
+          "gloss": "陈（姓氏）"
+        },
+        {
+          "char": "小",
+          "simplified": "小",
+          "jyutping": "siu2",
+          "gloss": "小"
+        },
+        {
+          "char": "姐",
+          "simplified": "姐",
+          "jyutping": "ze2",
+          "gloss": "姐（称呼）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我係香港人。",
+      "traditional": "我係香港人。",
+      "simplified": "我系香港人。",
+      "jyutping": "ngo5 hai6 hoeng1 gong2 jan4",
+      "gloss": "我是香港人。",
+      "pos": "句子",
+      "audio": "fsi-02-04-p3",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "係",
+          "simplified": "系",
+          "jyutping": "hai6",
+          "gloss": "是（粤语）"
+        },
+        {
+          "char": "香",
+          "simplified": "香",
+          "jyutping": "hoeng1",
+          "gloss": "香"
+        },
+        {
+          "char": "港",
+          "simplified": "港",
+          "jyutping": "gong2",
+          "gloss": "港"
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "人"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我叫小明。",
+      "traditional": "我叫小明。",
+      "simplified": "我叫小明。",
+      "jyutping": "ngo5 giu3 siu2 ming4",
+      "gloss": "我叫小明。",
+      "pos": "句子",
+      "audio": "fsi-02-02-p2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "叫",
+          "simplified": "叫",
+          "jyutping": "giu3",
+          "gloss": "叫；名叫"
+        },
+        {
+          "char": "小",
+          "simplified": "小",
+          "jyutping": "siu2",
+          "gloss": "小"
+        },
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": "明白；明亮"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我唔係李太，我姓陳。",
+      "traditional": "我唔係李太，我姓陳。",
+      "simplified": "我唔系李太，我姓陳。",
+      "jyutping": "ngo5 m4 hai6 lei5 taai3 ngo5 sing3 can4",
+      "gloss": "我不是李太太，我姓陈。",
+      "pos": "句子",
+      "audio": "fsi-01-04-p1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "係",
+          "simplified": "系",
+          "jyutping": "hai6",
+          "gloss": "是（粤语）"
+        },
+        {
+          "char": "李",
+          "simplified": "李",
+          "jyutping": "lei5",
+          "gloss": "李（姓氏）"
+        },
+        {
+          "char": "太",
+          "simplified": "太",
+          "jyutping": "taai3",
+          "gloss": "太；太太"
+        },
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "姓",
+          "simplified": "姓",
+          "jyutping": "sing3",
+          "gloss": "姓"
+        },
+        {
+          "char": "陳",
+          "simplified": "陳",
+          "jyutping": "can4",
+          "gloss": "陈（姓氏）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我唔識講廣東話。",
+      "traditional": "我唔識講廣東話。",
+      "simplified": "我唔识讲广东话。",
+      "jyutping": "ngo5 m4 sik1 gong2 gwong2 dung1 waa2",
+      "gloss": "我不会说广东话。",
+      "pos": "句子",
+      "audio": "我唔識講廣東話。",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "会；懂"
+        },
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "说；讲"
+        },
+        {
+          "char": "廣",
+          "simplified": "广",
+          "jyutping": "gwong2",
+          "gloss": "广"
+        },
+        {
+          "char": "東",
+          "simplified": "东",
+          "jyutping": "dung1",
+          "gloss": "东"
+        },
+        {
+          "char": "話",
+          "simplified": "话",
+          "jyutping": "waa2",
+          "gloss": "话"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我姓陳。",
+      "traditional": "我姓陳。",
+      "simplified": "我姓陳。",
+      "jyutping": "ngo5 sing3 can4",
+      "gloss": "我姓陈。",
+      "pos": "句子",
+      "audio": "fsi-01-02-p1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "姓",
+          "simplified": "姓",
+          "jyutping": "sing3",
+          "gloss": "姓"
+        },
+        {
+          "char": "陳",
+          "simplified": "陳",
+          "jyutping": "can4",
+          "gloss": "陈（姓氏）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我聽唔明。",
+      "traditional": "我聽唔明。",
+      "simplified": "我听唔明。",
+      "jyutping": "ngo5 teng1 m4 ming4",
+      "gloss": "我听不懂。",
+      "pos": "句子",
+      "audio": "我聽唔明。",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "聽",
+          "simplified": "听",
+          "jyutping": "teng1",
+          "gloss": "听"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": "明白；明亮"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我聽得明。",
+      "traditional": "我聽得明。",
+      "simplified": "我听得明。",
+      "jyutping": "ngo5 teng1 dak1 ming4",
+      "gloss": "我听懂了；我能听懂。",
+      "pos": "句子",
+      "audio": "我聽得明。",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "聽",
+          "simplified": "听",
+          "jyutping": "teng1",
+          "gloss": "听"
+        },
+        {
+          "char": "得",
+          "simplified": "得",
+          "jyutping": "dak1",
+          "gloss": "能"
+        },
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": "明白；明亮"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我識講少少廣東話。",
+      "traditional": "我識講少少廣東話。",
+      "simplified": "我识讲少少广东话。",
+      "jyutping": "ngo5 sik1 gong2 siu2 siu2 gwong2 dung1 waa2",
+      "gloss": "我会说一点广东话。",
+      "pos": "句子",
+      "audio": "我識講少少廣東話。",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "会；懂"
+        },
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "说；讲"
+        },
+        {
+          "char": "少",
+          "simplified": "少",
+          "jyutping": "siu2",
+          "gloss": "少"
+        },
+        {
+          "char": "少",
+          "simplified": "少",
+          "jyutping": "siu2",
+          "gloss": "少"
+        },
+        {
+          "char": "廣",
+          "simplified": "广",
+          "jyutping": "gwong2",
+          "gloss": "广"
+        },
+        {
+          "char": "東",
+          "simplified": "东",
+          "jyutping": "dung1",
+          "gloss": "东"
+        },
+        {
+          "char": "話",
+          "simplified": "话",
+          "jyutping": "waa2",
+          "gloss": "话"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:我識講廣東話。",
+      "traditional": "我識講廣東話。",
+      "simplified": "我识讲广东话。",
+      "jyutping": "ngo5 sik1 gong2 gwong2 dung1 waa2",
+      "gloss": "我会说广东话。",
+      "pos": "句子",
+      "audio": "我識講廣東話。",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "我",
+          "simplified": "我",
+          "jyutping": "ngo5",
+          "gloss": "我"
+        },
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "会；懂"
+        },
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "说；讲"
+        },
+        {
+          "char": "廣",
+          "simplified": "广",
+          "jyutping": "gwong2",
+          "gloss": "广"
+        },
+        {
+          "char": "東",
+          "simplified": "东",
+          "jyutping": "dung1",
+          "gloss": "东"
+        },
+        {
+          "char": "話",
+          "simplified": "话",
+          "jyutping": "waa2",
+          "gloss": "话"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:明",
+      "traditional": "明",
+      "simplified": "明",
+      "jyutping": "ming4",
+      "gloss": "明白；懂",
+      "pos": "动词",
+      "audio": "word-ming4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": "明白；明亮"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:李太",
+      "traditional": "李太",
+      "simplified": "李太",
+      "jyutping": "lei5 taai3",
+      "gloss": "李太太",
+      "pos": "专有名词",
+      "audio": "word-lei5-taai3",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "李",
+          "simplified": "李",
+          "jyutping": "lei5",
+          "gloss": "李（姓氏）"
+        },
+        {
+          "char": "太",
+          "simplified": "太",
+          "jyutping": "taai3",
+          "gloss": "太；太太"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:李太，早晨。",
+      "traditional": "李太，早晨。",
+      "simplified": "李太，早晨。",
+      "jyutping": "lei5 taai3 zou2 san4",
+      "gloss": "李太太，早上好。",
+      "pos": "句子",
+      "audio": "fsi-01-03-p2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "李",
+          "simplified": "李",
+          "jyutping": "lei5",
+          "gloss": "李（姓氏）"
+        },
+        {
+          "char": "太",
+          "simplified": "太",
+          "jyutping": "taai3",
+          "gloss": "太；太太"
+        },
+        {
+          "char": "早",
+          "simplified": "早",
+          "jyutping": "zou2",
+          "gloss": "早"
+        },
+        {
+          "char": "晨",
+          "simplified": "晨",
+          "jyutping": "san4",
+          "gloss": "早晨"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:紐西蘭",
+      "traditional": "紐西蘭",
+      "simplified": "紐西蘭",
+      "jyutping": "nau2 sai1 laan4",
+      "gloss": "新西兰",
+      "pos": "专有名词",
+      "audio": "word-nau2-sai1-laan4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "紐",
+          "simplified": "紐",
+          "jyutping": "nau2",
+          "gloss": "纽"
+        },
+        {
+          "char": "西",
+          "simplified": "西",
+          "jyutping": "sai1",
+          "gloss": "西"
+        },
+        {
+          "char": "蘭",
+          "simplified": "蘭",
+          "jyutping": "laan4",
+          "gloss": "兰"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:紐西蘭人",
+      "traditional": "紐西蘭人",
+      "simplified": "紐西蘭人",
+      "jyutping": "nau2 sai1 laan4 jan4",
+      "gloss": "新西兰人",
+      "pos": "名词",
+      "audio": "word-nau2-sai1-laan4-jan4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "紐",
+          "simplified": "紐",
+          "jyutping": "nau2",
+          "gloss": "纽"
+        },
+        {
+          "char": "西",
+          "simplified": "西",
+          "jyutping": "sai1",
+          "gloss": "西"
+        },
+        {
+          "char": "蘭",
+          "simplified": "蘭",
+          "jyutping": "laan4",
+          "gloss": "兰"
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "人"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:聽",
+      "traditional": "聽",
+      "simplified": "听",
+      "jyutping": "teng1",
+      "gloss": "听",
+      "pos": "动词",
+      "audio": "word-teng1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "聽",
+          "simplified": "听",
+          "jyutping": "teng1",
+          "gloss": "听"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:聽唔明",
+      "traditional": "聽唔明",
+      "simplified": "听唔明",
+      "jyutping": "teng1 m4 ming4",
+      "gloss": "听不懂",
+      "pos": "动词短语",
+      "audio": "word-teng1-m4-ming4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "聽",
+          "simplified": "听",
+          "jyutping": "teng1",
+          "gloss": "听"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": "明白；明亮"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:聽得明",
+      "traditional": "聽得明",
+      "simplified": "听得明",
+      "jyutping": "teng1 dak1 ming4",
+      "gloss": "听得懂",
+      "pos": "动词短语",
+      "audio": "word-teng1-dak1-ming4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "聽",
+          "simplified": "听",
+          "jyutping": "teng1",
+          "gloss": "听"
+        },
+        {
+          "char": "得",
+          "simplified": "得",
+          "jyutping": "dak1",
+          "gloss": "能"
+        },
+        {
+          "char": "明",
+          "simplified": "明",
+          "jyutping": "ming4",
+          "gloss": "明白；明亮"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:講",
+      "traditional": "講",
+      "simplified": "讲",
+      "jyutping": "gong2",
+      "gloss": "说；讲",
+      "pos": "动词",
+      "audio": "word-gong2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "说；讲"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:講慢啲",
+      "traditional": "講慢啲",
+      "simplified": "讲慢啲",
+      "jyutping": "gong2 maan6 di1",
+      "gloss": "说慢一点",
+      "pos": "动词短语",
+      "audio": "word-gong2-maan6-di1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "说；讲"
+        },
+        {
+          "char": "慢",
+          "simplified": "慢",
+          "jyutping": "maan6",
+          "gloss": "慢"
+        },
+        {
+          "char": "啲",
+          "simplified": "啲",
+          "jyutping": "di1",
+          "gloss": "一点"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:識",
+      "traditional": "識",
+      "simplified": "识",
+      "jyutping": "sik1",
+      "gloss": "会；懂",
+      "pos": "动词",
+      "audio": "word-sik1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "会；懂"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:識唔識",
+      "traditional": "識唔識",
+      "simplified": "识唔识",
+      "jyutping": "sik1 m4 sik1",
+      "gloss": "会不会",
+      "pos": "疑问短语",
+      "audio": "word-sik1-m4-sik1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "会；懂"
+        },
+        {
+          "char": "唔",
+          "simplified": "唔",
+          "jyutping": "m4",
+          "gloss": "不（粤语否定词）"
+        },
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "会；懂"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:識講",
+      "traditional": "識講",
+      "simplified": "识讲",
+      "jyutping": "sik1 gong2",
+      "gloss": "会说",
+      "pos": "动词短语",
+      "audio": "word-sik1-gong2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "識",
+          "simplified": "识",
+          "jyutping": "sik1",
+          "gloss": "会；懂"
+        },
+        {
+          "char": "講",
+          "simplified": "讲",
+          "jyutping": "gong2",
+          "gloss": "说；讲"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:邊度",
+      "traditional": "邊度",
+      "simplified": "边度",
+      "jyutping": "bin1 dou6",
+      "gloss": "哪里",
+      "pos": "疑问词",
+      "audio": "word-bin1-dou6",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "邊",
+          "simplified": "边",
+          "jyutping": "bin1",
+          "gloss": "边（哪里）"
+        },
+        {
+          "char": "度",
+          "simplified": "度",
+          "jyutping": "dou6",
+          "gloss": "度；地方"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:邊度人",
+      "traditional": "邊度人",
+      "simplified": "边度人",
+      "jyutping": "bin1 dou6 jan4",
+      "gloss": "哪里人",
+      "pos": "短语",
+      "audio": "word-bin1-dou6-jan4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "邊",
+          "simplified": "边",
+          "jyutping": "bin1",
+          "gloss": "边（哪里）"
+        },
+        {
+          "char": "度",
+          "simplified": "度",
+          "jyutping": "dou6",
+          "gloss": "度；地方"
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "人"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:陳",
+      "traditional": "陳",
+      "simplified": "陳",
+      "jyutping": "can4",
+      "gloss": "陈（粤语常见姓氏）",
+      "pos": "专有名词",
+      "audio": "word-can4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "陳",
+          "simplified": "陳",
+          "jyutping": "can4",
+          "gloss": "陈（姓氏）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:陳先生",
+      "traditional": "陳先生",
+      "simplified": "陳先生",
+      "jyutping": "can4 sin1 saang1",
+      "gloss": "陈先生",
+      "pos": "名词",
+      "audio": "word-can4-sin1-saang1",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "陳",
+          "simplified": "陳",
+          "jyutping": "can4",
+          "gloss": "陈（姓氏）"
+        },
+        {
+          "char": "先",
+          "simplified": "先",
+          "jyutping": "sin1",
+          "gloss": "先"
+        },
+        {
+          "char": "生",
+          "simplified": "生",
+          "jyutping": "saang1",
+          "gloss": "先生；（称呼）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:陳先生，你好。",
+      "traditional": "陳先生，你好。",
+      "simplified": "陳先生，你好。",
+      "jyutping": "can4 sin1 saang1 nei5 hou2",
+      "gloss": "陈先生，你好。",
+      "pos": "句子",
+      "audio": "fsi-01-03-p7",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "陳",
+          "simplified": "陳",
+          "jyutping": "can4",
+          "gloss": "陈（姓氏）"
+        },
+        {
+          "char": "先",
+          "simplified": "先",
+          "jyutping": "sin1",
+          "gloss": "先"
+        },
+        {
+          "char": "生",
+          "simplified": "生",
+          "jyutping": "saang1",
+          "gloss": "先生；（称呼）"
+        },
+        {
+          "char": "你",
+          "simplified": "你",
+          "jyutping": "nei5",
+          "gloss": "你"
+        },
+        {
+          "char": "好",
+          "simplified": "好",
+          "jyutping": "hou2",
+          "gloss": "好"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:陳小姐",
+      "traditional": "陳小姐",
+      "simplified": "陳小姐",
+      "jyutping": "can4 siu2 ze2",
+      "gloss": "陈小姐",
+      "pos": "专有名词",
+      "audio": "word-can4-siu2-ze2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "陳",
+          "simplified": "陳",
+          "jyutping": "can4",
+          "gloss": "陈（姓氏）"
+        },
+        {
+          "char": "小",
+          "simplified": "小",
+          "jyutping": "siu2",
+          "gloss": "小"
+        },
+        {
+          "char": "姐",
+          "simplified": "姐",
+          "jyutping": "ze2",
+          "gloss": "姐（称呼）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:香港",
+      "traditional": "香港",
+      "simplified": "香港",
+      "jyutping": "hoeng1 gong2",
+      "gloss": "香港",
+      "pos": "专有名词",
+      "audio": "word-hoeng1-gong2",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "香",
+          "simplified": "香",
+          "jyutping": "hoeng1",
+          "gloss": "香"
+        },
+        {
+          "char": "港",
+          "simplified": "港",
+          "jyutping": "gong2",
+          "gloss": "港"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:香港人",
+      "traditional": "香港人",
+      "simplified": "香港人",
+      "jyutping": "hoeng1 gong2 jan4",
+      "gloss": "香港人",
+      "pos": "名词",
+      "audio": "word-hoeng1-gong2-jan4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "香",
+          "simplified": "香",
+          "jyutping": "hoeng1",
+          "gloss": "香"
+        },
+        {
+          "char": "港",
+          "simplified": "港",
+          "jyutping": "gong2",
+          "gloss": "港"
+        },
+        {
+          "char": "人",
+          "simplified": "人",
+          "jyutping": "jan4",
+          "gloss": "人"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    },
+    {
+      "id": "w:黃",
+      "traditional": "黃",
+      "simplified": "黃",
+      "jyutping": "wong4",
+      "gloss": "黄（粤语常见姓氏）",
+      "pos": "专有名词",
+      "audio": "word-wong4",
+      "note": "GL-LANGUAGES-MANDARIN-01 preview lexicon entry; pronunciation/audio verified against shared source.",
+      "characters": [
+        {
+          "char": "黃",
+          "simplified": "黃",
+          "jyutping": "wong4",
+          "gloss": "黄（姓氏）"
+        }
+      ],
+      "used": true,
+      "audioMissing": false
+    }
+  ],
+  "override": {},
+  "lessons": {
+    "mandarin-01-day-01": {
+      "title": "第一课：问候和自我介绍",
+      "phrases": {
+        "2": {
+          "phrase": 2,
+          "target": "你好",
+          "tokens": [
+            {
+              "surface": "你好",
+              "lexId": "w:你好",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "3": {
+          "phrase": 3,
+          "target": "你好",
+          "tokens": [
+            {
+              "surface": "你好",
+              "lexId": "w:你好",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "4": {
+          "phrase": 4,
+          "target": "你好",
+          "tokens": [
+            {
+              "surface": "你好",
+              "lexId": "w:你好",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "5": {
+          "phrase": 5,
+          "target": "早晨",
+          "tokens": [
+            {
+              "surface": "早晨",
+              "lexId": "w:cm-80",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "6": {
+          "phrase": 6,
+          "target": "早晨",
+          "tokens": [
+            {
+              "surface": "早晨",
+              "lexId": "w:cm-80",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "7": {
+          "phrase": 7,
+          "target": "早晨",
+          "tokens": [
+            {
+              "surface": "早晨",
+              "lexId": "w:cm-80",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "8": {
+          "phrase": 8,
+          "target": "唔該",
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "9": {
+          "phrase": 9,
+          "target": "唔該",
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "10": {
+          "phrase": 10,
+          "target": "多謝",
+          "tokens": [
+            {
+              "surface": "多謝",
+              "lexId": "w:cm-1",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "11": {
+          "phrase": 11,
+          "target": "多謝",
+          "tokens": [
+            {
+              "surface": "多謝",
+              "lexId": "w:cm-1",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "12": {
+          "phrase": 12,
+          "target": "再見",
+          "tokens": [
+            {
+              "surface": "再見",
+              "lexId": "w:再見",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "13": {
+          "phrase": 13,
+          "target": "再見",
+          "tokens": [
+            {
+              "surface": "再見",
+              "lexId": "w:再見",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "15": {
+          "phrase": 15,
+          "target": "你叫咩名呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "16": {
+          "phrase": 16,
+          "target": "你叫咩名呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "17": {
+          "phrase": 17,
+          "target": "你叫咩名呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "18": {
+          "phrase": 18,
+          "target": "我叫小明。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "19": {
+          "phrase": 19,
+          "target": "我叫小明。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "20": {
+          "phrase": 20,
+          "target": "佢叫小明。",
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "21": {
+          "phrase": 21,
+          "target": "佢叫小明。",
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "小明",
+              "lexId": "w:小明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "22": {
+          "phrase": 22,
+          "target": "你係邊度人呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "23": {
+          "phrase": 23,
+          "target": "你係邊度人呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "24": {
+          "phrase": 24,
+          "target": "你係邊度人呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度人",
+              "lexId": "w:邊度人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "25": {
+          "phrase": 25,
+          "target": "我係香港人。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "香港人",
+              "lexId": "w:香港人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "26": {
+          "phrase": 26,
+          "target": "我係香港人。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "香港人",
+              "lexId": "w:香港人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "28": {
+          "phrase": 28,
+          "target": "我係紐西蘭人。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "紐西蘭人",
+              "lexId": "w:紐西蘭人",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "29": {
+          "phrase": 29,
+          "target": "你識唔識講廣東話呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識唔識",
+              "lexId": "w:識唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        "30": {
+          "phrase": 30,
+          "target": "你識唔識講廣東話呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識唔識",
+              "lexId": "w:識唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        "31": {
+          "phrase": 31,
+          "target": "你識唔識講廣東話呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識唔識",
+              "lexId": "w:識唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        "32": {
+          "phrase": 32,
+          "target": "我識講少少廣東話。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識講",
+              "lexId": "w:識講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "33": {
+          "phrase": 33,
+          "target": "我識講少少廣東話。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識講",
+              "lexId": "w:識講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "34": {
+          "phrase": 34,
+          "target": "我識講少少廣東話。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識講",
+              "lexId": "w:識講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "36": {
+          "phrase": 36,
+          "target": "佢識講少少廣東話。",
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識講",
+              "lexId": "w:識講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "37": {
+          "phrase": 37,
+          "target": "我聽唔明。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "38": {
+          "phrase": 38,
+          "target": "我聽唔明。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "39": {
+          "phrase": 39,
+          "target": "我聽唔明。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "mandarin-02-day-01": {
+      "title": "第二课：姓氏与住处",
+      "phrases": {
+        "2": {
+          "phrase": 2,
+          "target": "姓",
+          "tokens": [
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "3": {
+          "phrase": 3,
+          "target": "姓",
+          "tokens": [
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "4": {
+          "phrase": 4,
+          "target": "姓",
+          "tokens": [
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "5": {
+          "phrase": 5,
+          "target": "住",
+          "tokens": [
+            {
+              "surface": "住",
+              "lexId": "w:住",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "6": {
+          "phrase": 6,
+          "target": "住",
+          "tokens": [
+            {
+              "surface": "住",
+              "lexId": "w:住",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "7": {
+          "phrase": 7,
+          "target": "住",
+          "tokens": [
+            {
+              "surface": "住",
+              "lexId": "w:住",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "8": {
+          "phrase": 8,
+          "target": "喺",
+          "tokens": [
+            {
+              "surface": "喺",
+              "lexId": "w:喺",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "9": {
+          "phrase": 9,
+          "target": "喺",
+          "tokens": [
+            {
+              "surface": "喺",
+              "lexId": "w:喺",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "10": {
+          "phrase": 10,
+          "target": "陳",
+          "tokens": [
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "11": {
+          "phrase": 11,
+          "target": "黃",
+          "tokens": [
+            {
+              "surface": "黃",
+              "lexId": "w:黃",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "12": {
+          "phrase": 12,
+          "target": "奧克蘭",
+          "tokens": [
+            {
+              "surface": "奧克蘭",
+              "lexId": "w:cm-8",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "13": {
+          "phrase": 13,
+          "target": "惠靈頓",
+          "tokens": [
+            {
+              "surface": "惠靈頓",
+              "lexId": "w:惠靈頓",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "14": {
+          "phrase": 14,
+          "target": "住喺",
+          "tokens": [
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "15": {
+          "phrase": 15,
+          "target": "住喺",
+          "tokens": [
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "16": {
+          "phrase": 16,
+          "target": "住喺",
+          "tokens": [
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "18": {
+          "phrase": 18,
+          "target": "你姓咩呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "19": {
+          "phrase": 19,
+          "target": "你姓咩呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "20": {
+          "phrase": 20,
+          "target": "你姓咩呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "21": {
+          "phrase": 21,
+          "target": "你姓咩呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩",
+              "lexId": "w:cm-51",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "22": {
+          "phrase": 22,
+          "target": "我姓陳。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "23": {
+          "phrase": 23,
+          "target": "我姓陳。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "24": {
+          "phrase": 24,
+          "target": "我姓陳。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "25": {
+          "phrase": 25,
+          "target": "佢姓陳。",
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "26": {
+          "phrase": 26,
+          "target": "佢姓陳。",
+          "tokens": [
+            {
+              "surface": "佢",
+              "lexId": "w:cm-104",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "27": {
+          "phrase": 27,
+          "target": "你住喺邊度呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "28": {
+          "phrase": 28,
+          "target": "你住喺邊度呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "29": {
+          "phrase": 29,
+          "target": "你住喺邊度呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "30": {
+          "phrase": 30,
+          "target": "你住喺邊度呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "31": {
+          "phrase": 31,
+          "target": "我住喺奧克蘭。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "奧克蘭",
+              "lexId": "w:cm-8",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "32": {
+          "phrase": 32,
+          "target": "我住喺奧克蘭。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "奧克蘭",
+              "lexId": "w:cm-8",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "33": {
+          "phrase": 33,
+          "target": "我住喺奧克蘭。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "奧克蘭",
+              "lexId": "w:cm-8",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "35": {
+          "phrase": 35,
+          "target": "我住喺惠靈頓。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "惠靈頓",
+              "lexId": "w:惠靈頓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "37": {
+          "phrase": 37,
+          "target": "你好",
+          "tokens": [
+            {
+              "surface": "你好",
+              "lexId": "w:你好",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "38": {
+          "phrase": 38,
+          "target": "早晨",
+          "tokens": [
+            {
+              "surface": "早晨",
+              "lexId": "w:cm-80",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "39": {
+          "phrase": 39,
+          "target": "唔該",
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "mandarin-03-day-01": {
+      "title": "第三课：称呼与道歉",
+      "phrases": {
+        "2": {
+          "phrase": 2,
+          "target": "先生",
+          "tokens": [
+            {
+              "surface": "先生",
+              "lexId": "w:cm-120",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "3": {
+          "phrase": 3,
+          "target": "先生",
+          "tokens": [
+            {
+              "surface": "先生",
+              "lexId": "w:cm-120",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "4": {
+          "phrase": 4,
+          "target": "先生",
+          "tokens": [
+            {
+              "surface": "先生",
+              "lexId": "w:cm-120",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "5": {
+          "phrase": 5,
+          "target": "小姐",
+          "tokens": [
+            {
+              "surface": "小姐",
+              "lexId": "w:小姐",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "6": {
+          "phrase": 6,
+          "target": "小姐",
+          "tokens": [
+            {
+              "surface": "小姐",
+              "lexId": "w:小姐",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "7": {
+          "phrase": 7,
+          "target": "太太",
+          "tokens": [
+            {
+              "surface": "太太",
+              "lexId": "w:cm-119",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "8": {
+          "phrase": 8,
+          "target": "太太",
+          "tokens": [
+            {
+              "surface": "太太",
+              "lexId": "w:cm-119",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "9": {
+          "phrase": 9,
+          "target": "陳先生",
+          "tokens": [
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "10": {
+          "phrase": 10,
+          "target": "陳先生",
+          "tokens": [
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "11": {
+          "phrase": 11,
+          "target": "陳小姐",
+          "tokens": [
+            {
+              "surface": "陳小姐",
+              "lexId": "w:陳小姐",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "12": {
+          "phrase": 12,
+          "target": "李太",
+          "tokens": [
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "14": {
+          "phrase": 14,
+          "target": "對唔住",
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "15": {
+          "phrase": 15,
+          "target": "對唔住",
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "16": {
+          "phrase": 16,
+          "target": "對唔住",
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "17": {
+          "phrase": 17,
+          "target": "唔緊要",
+          "tokens": [
+            {
+              "surface": "唔緊要",
+              "lexId": "w:唔緊要",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "18": {
+          "phrase": 18,
+          "target": "唔緊要",
+          "tokens": [
+            {
+              "surface": "唔緊要",
+              "lexId": "w:唔緊要",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "19": {
+          "phrase": 19,
+          "target": "唔緊要",
+          "tokens": [
+            {
+              "surface": "唔緊要",
+              "lexId": "w:唔緊要",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "21": {
+          "phrase": 21,
+          "target": "陳先生，你好。",
+          "tokens": [
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "你好",
+              "lexId": "w:你好",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "22": {
+          "phrase": 22,
+          "target": "陳先生，你好。",
+          "tokens": [
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "你好",
+              "lexId": "w:你好",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "23": {
+          "phrase": 23,
+          "target": "陳先生，你好。",
+          "tokens": [
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "你好",
+              "lexId": "w:你好",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "24": {
+          "phrase": 24,
+          "target": "陳先生，你好。",
+          "tokens": [
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "你好",
+              "lexId": "w:你好",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "25": {
+          "phrase": 25,
+          "target": "李太，早晨。",
+          "tokens": [
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "早晨",
+              "lexId": "w:cm-80",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "26": {
+          "phrase": 26,
+          "target": "李太，早晨。",
+          "tokens": [
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "早晨",
+              "lexId": "w:cm-80",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "27": {
+          "phrase": 27,
+          "target": "李太，早晨。",
+          "tokens": [
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "早晨",
+              "lexId": "w:cm-80",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "28": {
+          "phrase": 28,
+          "target": "我係陳小姐。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳小姐",
+              "lexId": "w:陳小姐",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "29": {
+          "phrase": 29,
+          "target": "我係陳小姐。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳小姐",
+              "lexId": "w:陳小姐",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "30": {
+          "phrase": 30,
+          "target": "我係陳小姐。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "係",
+              "lexId": "w:係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳小姐",
+              "lexId": "w:陳小姐",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "31": {
+          "phrase": 31,
+          "target": "我唔係李太，我姓陳。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ]
+        },
+        "32": {
+          "phrase": 32,
+          "target": "我唔係李太，我姓陳。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "姓",
+              "lexId": "w:姓",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "陳",
+              "lexId": "w:陳",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ]
+        },
+        "33": {
+          "phrase": 33,
+          "target": "對唔住，我唔係李太。",
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        "34": {
+          "phrase": 34,
+          "target": "對唔住，我唔係李太。",
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        "35": {
+          "phrase": 35,
+          "target": "對唔住，我唔係李太。",
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔係",
+              "lexId": "w:唔係",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "李太",
+              "lexId": "w:李太",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        "36": {
+          "phrase": 36,
+          "target": "對唔住，陳先生。",
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "37": {
+          "phrase": 37,
+          "target": "對唔住，陳先生。",
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "38": {
+          "phrase": 38,
+          "target": "你住喺邊度呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "住喺",
+              "lexId": "w:住喺",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "邊度",
+              "lexId": "w:邊度",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "39": {
+          "phrase": 39,
+          "target": "你叫咩名呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "叫",
+              "lexId": "w:cm-111",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "咩名",
+              "lexId": "w:咩名",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "mandarin-04-day-01": {
+      "title": "第四课：请求重复与表达能力",
+      "phrases": {
+        "2": {
+          "phrase": 2,
+          "target": "再講一次",
+          "tokens": [
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "3": {
+          "phrase": 3,
+          "target": "再講一次",
+          "tokens": [
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "4": {
+          "phrase": 4,
+          "target": "再講一次",
+          "tokens": [
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "5": {
+          "phrase": 5,
+          "target": "講慢啲",
+          "tokens": [
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "6": {
+          "phrase": 6,
+          "target": "講慢啲",
+          "tokens": [
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "7": {
+          "phrase": 7,
+          "target": "講慢啲",
+          "tokens": [
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "8": {
+          "phrase": 8,
+          "target": "識講",
+          "tokens": [
+            {
+              "surface": "識講",
+              "lexId": "w:識講",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "9": {
+          "phrase": 9,
+          "target": "識講",
+          "tokens": [
+            {
+              "surface": "識講",
+              "lexId": "w:識講",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "10": {
+          "phrase": 10,
+          "target": "識講",
+          "tokens": [
+            {
+              "surface": "識講",
+              "lexId": "w:識講",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "11": {
+          "phrase": 11,
+          "target": "唔識",
+          "tokens": [
+            {
+              "surface": "唔識",
+              "lexId": "w:唔識",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "12": {
+          "phrase": 12,
+          "target": "唔識",
+          "tokens": [
+            {
+              "surface": "唔識",
+              "lexId": "w:唔識",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "13": {
+          "phrase": 13,
+          "target": "唔識",
+          "tokens": [
+            {
+              "surface": "唔識",
+              "lexId": "w:唔識",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "14": {
+          "phrase": 14,
+          "target": "聽得明",
+          "tokens": [
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "15": {
+          "phrase": 15,
+          "target": "聽得明",
+          "tokens": [
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "16": {
+          "phrase": 16,
+          "target": "聽得明",
+          "tokens": [
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0
+              ]
+            }
+          ]
+        },
+        "18": {
+          "phrase": 18,
+          "target": "唔該再講一次。",
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "19": {
+          "phrase": 19,
+          "target": "唔該再講一次。",
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "20": {
+          "phrase": 20,
+          "target": "唔該再講一次。",
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "21": {
+          "phrase": 21,
+          "target": "唔該再講一次。",
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "再講一次",
+              "lexId": "w:再講一次",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "22": {
+          "phrase": 22,
+          "target": "唔該講慢啲。",
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "23": {
+          "phrase": 23,
+          "target": "唔該講慢啲。",
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "24": {
+          "phrase": 24,
+          "target": "唔該講慢啲。",
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "25": {
+          "phrase": 25,
+          "target": "唔該講慢啲。",
+          "tokens": [
+            {
+              "surface": "唔該",
+              "lexId": "w:唔該",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講慢啲",
+              "lexId": "w:講慢啲",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "26": {
+          "phrase": 26,
+          "target": "我唔識講廣東話。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔識",
+              "lexId": "w:唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "27": {
+          "phrase": 27,
+          "target": "我唔識講廣東話。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔識",
+              "lexId": "w:唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "28": {
+          "phrase": 28,
+          "target": "我唔識講廣東話。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔識",
+              "lexId": "w:唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "29": {
+          "phrase": 29,
+          "target": "我唔識講廣東話。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "唔識",
+              "lexId": "w:唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "30": {
+          "phrase": 30,
+          "target": "我識講廣東話。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識講",
+              "lexId": "w:識講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "31": {
+          "phrase": 31,
+          "target": "我識講廣東話。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識講",
+              "lexId": "w:識講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "32": {
+          "phrase": 32,
+          "target": "我聽得明。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "33": {
+          "phrase": 33,
+          "target": "我聽得明。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "34": {
+          "phrase": 34,
+          "target": "我聽得明。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽得明",
+              "lexId": "w:聽得明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "36": {
+          "phrase": 36,
+          "target": "我識講少少廣東話。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識講",
+              "lexId": "w:識講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "少少",
+              "lexId": "w:cm-93",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "37": {
+          "phrase": 37,
+          "target": "你識唔識講廣東話呀？",
+          "tokens": [
+            {
+              "surface": "你",
+              "lexId": "w:你",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "識唔識",
+              "lexId": "w:識唔識",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "講",
+              "lexId": "w:講",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "廣東話",
+              "lexId": "w:廣東話",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "呀",
+              "lexId": "w:呀",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "？",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        "38": {
+          "phrase": 38,
+          "target": "我聽唔明。",
+          "tokens": [
+            {
+              "surface": "我",
+              "lexId": "w:我",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "聽唔明",
+              "lexId": "w:聽唔明",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "39": {
+          "phrase": 39,
+          "target": "對唔住，陳先生。",
+          "tokens": [
+            {
+              "surface": "對唔住",
+              "lexId": "w:對唔住",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "，",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            },
+            {
+              "surface": "陳先生",
+              "lexId": "w:陳先生",
+              "role": "word",
+              "segment": 1
+            },
+            {
+              "surface": "。",
+              "lexId": "",
+              "role": "punctuation",
+              "segment": 1
+            }
+          ],
+          "components": [
+            {
+              "role": "phrase",
+              "tokens": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "expressions": {
+    "邊度人": {
+      "target": "邊度人",
+      "reading": "bin1 dou6 jan4"
+    },
+    "香港人": {
+      "target": "香港人",
+      "reading": "hoeng1 gong2 jan4"
+    },
+    "廣東話": {
+      "target": "廣東話",
+      "reading": "gwong2 dung1 waa2"
+    },
+    "識唔識": {
+      "target": "識唔識",
+      "reading": "sik1 m4 sik1"
+    },
+    "聽唔明": {
+      "target": "聽唔明",
+      "reading": "teng1 m4 ming4"
+    },
+    "紐西蘭": {
+      "target": "紐西蘭",
+      "reading": "nau2 sai1 laan4"
+    },
+    "紐西蘭人": {
+      "target": "紐西蘭人",
+      "reading": "nau2 sai1 laan4 jan4"
+    },
+    "你叫咩名呀": {
+      "target": "你叫咩名呀？",
+      "reading": "nei5 giu3 me1 meng2 aa3"
+    },
+    "我叫小明": {
+      "target": "我叫小明。",
+      "reading": "ngo5 giu3 siu2 ming4"
+    },
+    "佢叫小明": {
+      "target": "佢叫小明。",
+      "reading": "keoi5 giu3 siu2 ming4"
+    },
+    "你係邊度人呀": {
+      "target": "你係邊度人呀？",
+      "reading": "nei5 hai6 bin1 dou6 jan4 aa3"
+    },
+    "我係香港人": {
+      "target": "我係香港人。",
+      "reading": "ngo5 hai6 hoeng1 gong2 jan4"
+    },
+    "我係紐西蘭人": {
+      "target": "我係紐西蘭人。",
+      "reading": "ngo5 hai6 nau2 sai1 laan4 jan4"
+    },
+    "你識唔識講廣東話呀": {
+      "target": "你識唔識講廣東話呀？",
+      "reading": "nei5 sik1 m4 sik1 gong2 gwong2 dung1 waa2 aa3"
+    },
+    "我識講少少廣東話": {
+      "target": "我識講少少廣東話。",
+      "reading": "ngo5 sik1 gong2 siu2 siu2 gwong2 dung1 waa2"
+    },
+    "佢識講少少廣東話": {
+      "target": "佢識講少少廣東話。",
+      "reading": "keoi5 sik1 gong2 siu2 siu2 gwong2 dung1 waa2"
+    },
+    "我聽唔明": {
+      "target": "我聽唔明。",
+      "reading": "ngo5 teng1 m4 ming4"
+    },
+    "奧克蘭": {
+      "target": "奧克蘭",
+      "reading": "ou3 hak1 laan4"
+    },
+    "惠靈頓": {
+      "target": "惠靈頓",
+      "reading": "wai6 ling4 deon6"
+    },
+    "你姓咩呀": {
+      "target": "你姓咩呀？",
+      "reading": "nei5 sing3 me1 aa3"
+    },
+    "我姓陳": {
+      "target": "我姓陳。",
+      "reading": "ngo5 sing3 can4"
+    },
+    "你住喺邊度呀": {
+      "target": "你住喺邊度呀？",
+      "reading": "nei5 zyu6 hai2 bin1 dou6 aa3"
+    },
+    "我住喺奧克蘭": {
+      "target": "我住喺奧克蘭。",
+      "reading": "ngo5 zyu6 hai2 ou3 hak1 laan4"
+    },
+    "佢姓陳": {
+      "target": "佢姓陳。",
+      "reading": "keoi5 sing3 can4"
+    },
+    "我住喺惠靈頓": {
+      "target": "我住喺惠靈頓。",
+      "reading": "ngo5 zyu6 hai2 wai6 ling4 deon6"
+    },
+    "陳先生": {
+      "target": "陳先生",
+      "reading": "can4 sin1 saang1"
+    },
+    "陳小姐": {
+      "target": "陳小姐",
+      "reading": "can4 siu2 ze2"
+    },
+    "對唔住": {
+      "target": "對唔住",
+      "reading": "deoi3 m4 zyu6"
+    },
+    "唔緊要": {
+      "target": "唔緊要",
+      "reading": "m4 gan2 jiu3"
+    },
+    "陳先生，你好": {
+      "target": "陳先生，你好。",
+      "reading": "can4 sin1 saang1 nei5 hou2"
+    },
+    "李太，早晨": {
+      "target": "李太，早晨。",
+      "reading": "lei5 taai3 zou2 san4"
+    },
+    "我係陳小姐": {
+      "target": "我係陳小姐。",
+      "reading": "ngo5 hai6 can4 siu2 ze2"
+    },
+    "我唔係李太，我姓陳": {
+      "target": "我唔係李太，我姓陳。",
+      "reading": "ngo5 m4 hai6 lei5 taai3 ngo5 sing3 can4"
+    },
+    "對唔住，我唔係李太": {
+      "target": "對唔住，我唔係李太。",
+      "reading": "deoi3 m4 zyu6 ngo5 m4 hai6 lei5 taai3"
+    },
+    "對唔住，陳先生": {
+      "target": "對唔住，陳先生。",
+      "reading": "deoi3 m4 zyu6 can4 sin1 saang1"
+    },
+    "再講一次": {
+      "target": "再講一次",
+      "reading": "zoi3 gong2 jat1 ci3"
+    },
+    "講慢啲": {
+      "target": "講慢啲",
+      "reading": "gong2 maan6 di1"
+    },
+    "聽得明": {
+      "target": "聽得明",
+      "reading": "teng1 dak1 ming4"
+    },
+    "唔該再講一次": {
+      "target": "唔該再講一次。",
+      "reading": "m4 goi1 zoi3 gong2 jat1 ci3"
+    },
+    "唔該講慢啲": {
+      "target": "唔該講慢啲。",
+      "reading": "m4 goi1 gong2 maan6 di1"
+    },
+    "我唔識講廣東話": {
+      "target": "我唔識講廣東話。",
+      "reading": "ngo5 m4 sik1 gong2 gwong2 dung1 waa2"
+    },
+    "我識講廣東話": {
+      "target": "我識講廣東話。",
+      "reading": "ngo5 sik1 gong2 gwong2 dung1 waa2"
+    },
+    "我聽得明": {
+      "target": "我聽得明。",
+      "reading": "ngo5 teng1 dak1 ming4"
+    }
+  },
+  "stats": {
+    "words": 80,
+    "usedWords": 80,
+    "missingAudio": 0,
+    "lessons": 4
+  }
+}
