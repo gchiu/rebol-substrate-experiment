@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+:root{--ink:#172131;--muted:#5c6878;--line:#dce3ec;--paper:#fff;--bg:#f4f6f9;--accent:#2563c9;--navy:#121a25;--green:#17834c;--amber:#8a5a00;--amber-bg:#fff6e0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#eef2f7;border-radius:4px;padding:.05em .3em}
+.tutorial-top{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 1.2rem;position:sticky;top:0;z-index:5}
+.tutorial-top .brand{display:flex;align-items:center;gap:.55rem;color:#fff;text-decoration:none;font-weight:700}
+.tutorial-top .mark{width:2rem;height:2rem;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:.8rem}
+.tutorial-top nav a{color:#cfe0ff;text-decoration:none;font-weight:700;font-size:.9rem}
+.tutorial{max-width:1120px;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+.hero{padding:.4rem 0 1rem}
+.eyebrow,.kicker{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 .3rem}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:.1rem 0 .7rem}
+h2{font-size:clamp(1.25rem,2.2vw,1.65rem);margin:.1rem 0 .45rem}
+h3{font-size:1.1rem;margin:.1rem 0 .4rem}
+.lede{font-size:1.08rem;max-width:60rem;color:var(--muted)}
+.note{font-size:.82rem;color:var(--muted);max-width:60rem}
+.sites,.quick,.video-block{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:.9rem 0}
+.site-cards{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.site-card{border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;background:#fbfcfe}
+.site-card p{color:var(--muted);margin:.35rem 0}
+.site-card p strong{color:var(--ink)}
+.site-card a,.step a{color:var(--accent);font-weight:600}
+.quick ol{margin:.3rem 0 .2rem;padding-left:1.3rem}
+.quick li{margin:.3rem 0}
+video{display:block;width:100%;height:auto;margin:.6rem auto 0;background:#0c1118;border-radius:12px;box-shadow:0 12px 30px rgba(20,34,60,.16)}
+.toc{display:flex;flex-wrap:wrap;gap:.45rem .9rem;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:.4rem 0 1.2rem;font-size:.86rem}
+.toc a{color:var(--accent);text-decoration:none;font-weight:600}
+.step{display:grid;grid-template-columns:minmax(18rem,1fr) minmax(20rem,1.35fr);gap:1.3rem;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1rem;margin:.9rem 0;scroll-margin-top:5rem}
+.step .copy{padding:.3rem .2rem}
+.step p,.step li{color:var(--muted)}
+.step p strong,.step li strong{color:var(--ink)}
+.step ul{padding-left:1.2rem;margin:.3rem 0 .6rem}
+.step li{margin:.2rem 0}
+.coming{border-color:#f0d9a6;background:linear-gradient(#fff,#fffdf7)}
+.notice{background:var(--amber-bg);border:1px solid #f0d9a6;border-radius:8px;padding:.55rem .7rem;color:var(--amber)!important}
+.notice strong{color:var(--amber)!important}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:9px;background:#fff}
+figure.narrow img{max-width:330px}
+figcaption{font-size:.78rem;color:var(--muted);padding:.35rem .1rem 0}
+.gallery{display:grid;gap:.75rem}
+.gallery.phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery.phones img{max-width:260px}
+.finish{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.6rem 1rem;margin-top:1.1rem}
+.finish p{color:var(--muted);max-width:44rem;margin-left:auto;margin-right:auto}
+.button{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff!important;text-decoration:none;border-radius:8px;padding:.6rem 1rem;font-weight:800}
+.tutorial-foot{text-align:center;color:var(--muted);font-size:.76rem;padding:0 1rem 2rem}
+@media(max-width:760px){.step{grid-template-columns:1fr}.site-cards{grid-template-columns:1fr}.tutorial{padding:1rem .75rem 2rem}.tutorial-top{padding:.65rem .8rem}.toc{font-size:.8rem}.gallery.phones img{max-width:100%}}
+@media(prefers-color-scheme:dark){:root{--ink:#e9eef6;--muted:#a9b6c8;--line:#2b3646;--paper:#161e2a;--bg:#0f151e;--amber:#f2c66d;--amber-bg:#2a2210}body{background:var(--bg)}.site-card{background:#111925}code{background:#223044}.coming{background:var(--paper)}figure img{border-color:#2b3646}}

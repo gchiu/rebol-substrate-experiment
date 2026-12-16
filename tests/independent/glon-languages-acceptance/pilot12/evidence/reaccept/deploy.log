@@ -1,0 +1,7 @@
+tutorial packages ok: English asset_version=tut-20261216p12; Mandarin asset_version=tut-20261216p12-zh
+preflight ok: live pilot-11-upgrade, candidate 20261216-srs9-pilot-12, genuine English+Mandarin tutorial packages verified, 12719 MB free
+plan: build /home/graham/.cache/agent-tmp/p12re.tC49/stage/web.pilot12-20261216T204842Z from candidate + verified tutorial packages; back up app and DB; drop rollback guards; swap app/web; start; smoke test
+{"fixed": 411, "immutable": 4095, "mutable": 458, "problems": [], "root": "/home/graham/.cache/agent-tmp/p12re.tC49/stage/web.pilot12-20261216T204842Z", "sharedImmutable": 4030}
+tutorial packages ok: English asset_version=tut-20261216p12; Mandarin asset_version=tut-20261216p12-zh
+db backup ok [('active', 5), ('quarantined', 3)]
+deployed 20261216-srs9-pilot-12 at 20261216T204842Z. Rollback: rollback-class-enrolment-01.sh 20261216T204842Z

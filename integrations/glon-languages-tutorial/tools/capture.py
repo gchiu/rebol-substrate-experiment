@@ -193,10 +193,16 @@ def create_demo(p, record="demo-account.json"):
     t = br.new_context(**ctx_kw(**extra))
     pg = t.new_page()
     pg.goto(BASE + "/classroom/progress.html", wait_until="networkidle")
-    pg.fill("input[name=username]", name)
-    pg.fill("input[name=display_name]", "Demo Student")
-    pg.fill("input[name=password]", pw)
-    pg.click("button[type=submit]")
+    pg.fill("#create-student input[name=username]", name)
+    pg.fill("#create-student input[name=display_name]", "Demo Student")
+    pg.fill("#create-student input[name=password]", pw)
+    # Pilot-12: every new student is created in a class (default: the English class).
+    sel = "#create-student select[name=class_id]"
+    if pg.locator(sel).count():
+        want = os.environ.get("TUT_CLASS_COURSE", "cantonese-foundations")
+        val = pg.evaluate("([s, w]) => { const o = [...document.querySelectorAll(s + ' option')].find(o => o.value && o.textContent.includes('(' + w + ')')); return o ? o.value : ''; }", [sel, want])
+        pg.select_option(sel, val)
+    pg.click("#create-student button[type=submit]")
     pg.wait_for_timeout(2500)
     if "Created" not in pg.inner_text("body"):
         sys.exit("teacher dashboard did not confirm the demo account")

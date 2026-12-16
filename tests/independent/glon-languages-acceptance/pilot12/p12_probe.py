@@ -209,6 +209,7 @@ check("foreign_key_check clean", q("PRAGMA foreign_key_check") == [])
 check("archive a class with active enrolments refused", s.teacher("POST", "/api/teacher/classes/manage?action=archive&class_id=%d" % ZHC)[0] in (400, 409))
 
 # ---------------------------------------------------------------- must-change student
+check("teacher sets a temporary password for synthreal5", s.reset("synthreal5", "Temp-pass-5555")[0] == 200)
 m = s.student("synthreal5", "Temp-pass-5555")
 check("must-change student signs in with the temporary password", m.login()[0] == 200)
 st, j = m.sync()
