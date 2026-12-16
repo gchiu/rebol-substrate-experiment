@@ -1,0 +1,12 @@
+app_meta 2 c472a74e2da7d2e3
+class_enrolments 5 d1358afe3fa1ebc7
+classes 1 6b24af962ae67d96
+course_editions 2 58286b4a7e8b4523
+login_rate 0 4f53cda18c2baa0c
+password_events 1 eb7408768dd3b540
+sessions 9 21b155b6a52c9955
+student_lessons 24 2957c962f4b1c49d
+student_password_state 1 ebb36ef069739d4c
+students 8 e91a558ce39e6f41
+supplementary_course_access 0 4f53cda18c2baa0c
+triggers []

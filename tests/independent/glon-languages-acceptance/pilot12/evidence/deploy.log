@@ -1,0 +1,5 @@
+preflight ok: live 20261215-srs9-pilot-11, candidate 20261216-srs9-pilot-12, 13199 MB free
+plan: build /home/graham/.cache/agent-tmp/p12acc.53Za/stage/web.pilot12-20261216T104405Z; back up app and DB; drop rollback guards; swap app/web; start; smoke test
+{"fixed": 415, "immutable": 4075, "mutable": 454, "problems": [], "root": "/home/graham/.cache/agent-tmp/p12acc.53Za/stage/web.pilot12-20261216T104405Z", "sharedImmutable": 4074}
+db backup ok [('active', 5), ('quarantined', 3)]
+deployed 20261216-srs9-pilot-12 at 20261216T104405Z. Rollback: rollback-class-enrolment-01.sh 20261216T104405Z

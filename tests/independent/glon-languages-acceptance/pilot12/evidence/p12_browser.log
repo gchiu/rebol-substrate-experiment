@@ -1,0 +1,35 @@
+PASS: A forced change: main panel says 'Change temporary password'
+PASS: A forced change: main panel says the student is signed in
+PASS: A forced change: no 'Sign in to study' (N5 fixed)
+PASS: A forced change: lessons hidden
+PASS: B English page lists both authorised courses
+PASS: B link to the Mandarin edition shown
+PASS: B no course/language selector on the English page
+PASS: B Mandarin edition opens signed in without a second login
+PASS: B Mandarin edition UI is Simplified Chinese
+PASS: C Mandarin lesson 1 opens in the lesson frame
+PASS: C card 1 shows the Simplified narration bar
+PASS: C card 1 plays Mandarin narration (nar-zh request)
+PASS: C card 2 is 你好 with a Cantonese-only replay control
+INFO Cantonese-only replay play() calls: ['https://127.0.0.1:39027/courses/mandarin/audio/fsi-01-01-1.wav?v=2026-12-07T01:50:59Z']
+PASS: C Cantonese-only replay calls play() only on Cantonese audio
+PASS: C Cantonese-only replay requests no Mandarin narration
+PASS: C recall card 卡片 3 / 40: Cantonese answer not visible before reveal
+PASS: C recall card 卡片 3 / 40: no Cantonese answer audio before reveal
+PASS: C a recall card was reached
+PASS: D offline: revealed answer audio did not fail to load
+PASS: E Mandarin study saved to the Mandarin course
+PASS: E English course has no Mandarin lesson
+PASS: F teacher revokes Mandarin
+PASS: F revoked: Mandarin page locked
+PASS: F revoked: server refuses Mandarin read
+PASS: F revoked: local Mandarin progress kept on the device
+PASS: F regrant: Mandarin page unlocked and server progress back
+PASS: I signed out on Mandarin -> English page signed out too
+PASS: I signed out: English page shows no lessons/progress
+PASS: G Mandarin-primary student on /student/ sees the edition lock with its path
+PASS: G no course selector offered
+PASS: G English lessons not shown
+PASS: H unassigned student sees 'No class assigned'
+RESULT pass=32 fail=0 findings=0
+P12_BROWSER PASS

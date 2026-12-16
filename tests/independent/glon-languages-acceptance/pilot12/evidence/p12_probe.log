@@ -1,0 +1,88 @@
+PASS: migrated student signs in
+PASS: session reports primary English enrolment
+PASS: session has no supplementary courses yet
+PASS: omitted-course read returns the primary course's migrated progress
+PASS: explicit English read returns the same 3 rows
+PASS: read of an unassigned course -> 403 course not assigned
+PASS: read with forged course 'nonexistent-course' -> 403
+PASS: read with forged course 'cantonese-foundations|yue-for-mandarin-01' -> 403
+PASS: read with forged course '|cantonese-foundations|' -> 403
+PASS: read with forged course 'cantonese-foundations ' -> 403
+PASS: read with forged course 'CANTONESE-FOUNDATIONS' -> 403
+PASS: write without course -> 403 course required
+PASS: write to an unassigned course -> 403
+PASS: write to the primary course -> 200
+PASS: rejected writes left no rows
+PASS: edge: forged X-Glon-Teacher without basic auth -> 401
+PASS: edge: student session on a teacher route -> 401
+PASS: backend direct without teacher header -> 403
+PASS: teacher POST with a foreign Origin -> refused
+PASS: foreign-origin class was not created
+PASS: default English class listed
+PASS: create a Mandarin class
+PASS: duplicate class name (case-insensitive) refused
+PASS: class for a course outside the allowlist refused
+PASS: SQL-like class name stored literally
+PASS: teacher creates a student directly in the Mandarin class
+PASS: Mandarin student signs in
+PASS: Mandarin student session primary = Mandarin edition
+PASS: Mandarin student cannot read English -> 403
+PASS: Mandarin student cannot write English -> 403
+PASS: Mandarin student writes Mandarin -> 200
+PASS: create student with an unknown class refused
+PASS: failed create left no account
+PASS: grant Mandarin supplementary to synthreal1 (201 Created)
+PASS: second identical grant does not create a second active row
+PASS: grant of an unknown course refused
+FINDING: supplementary grant accepted for a quarantined account (synthold1); harmless while it cannot sign in
+PASS: existing session sees the grant without re-login
+PASS: supplementary read allowed
+PASS: supplementary write allowed
+PASS: progress is per course: English 4 rows, Mandarin 1 row
+PASS: omitted-course read still returns the primary course only
+PASS: second device signs in
+PASS: 16 concurrent saves from two devices across both courses all 200
+PASS: all 16 rows landed in the right course
+PASS: same lesson, same base version from two devices: exactly one wins
+PASS: revoke by grant id
+PASS: revoked: read 403 on the same live session
+PASS: revoked: write 403 on the same live session
+PASS: revoked: second device also 403
+PASS: revoked: English unaffected
+PASS: revoked: Mandarin rows preserved byte-for-byte
+PASS: revoked: session no longer lists the course
+PASS: teacher can still see historical Mandarin progress
+PASS: revoke of an already revoked grant is not a silent success
+PASS: regrant
+PASS: regrant restores the previous Mandarin progress
+PASS: grant history keeps the revoked row
+PASS: transfer synthreal2 to the Mandarin class
+PASS: one active enrolment after transfer
+PASS: transferred: old-course read 403
+PASS: transferred: stale old-course write 403
+PASS: transferred: new-course write 200
+PASS: transferred: old English rows untouched
+PASS: transfer back to English
+PASS: back: Mandarin now 403 again
+PASS: enrolment history retained (3 rows, 1 active)
+PASS: end synthreal3's enrolment
+PASS: ended: session enrolment null
+PASS: ended: read 403 no class assigned
+PASS: ended: write 403
+PASS: ended: account still active and password change works
+PASS: 12 concurrent assignments: exactly one active enrolment remains
+PASS: 12 concurrent assignments: no 500s
+PASS: history rows all consistent (ended rows have ended_at)
+PASS: foreign_key_check clean
+PASS: archive a class with active enrolments refused
+PASS: must-change student signs in with the temporary password
+PASS: must-change: sync 403 password change required
+PASS: must-change: write 403
+PASS: must-change: change, then English works
+PASS: restart: enrolments, classes, meta, students and progress unchanged (no re-migration)
+PASS: restart: renamed default not recreated, ended enrolment not restored
+PASS: after restart: sessions survive and grants still enforced
+PASS: end state: synthreal4 has revoked Mandarin progress
+PASS: end state: synthreal3 unassigned with English progress
+RESULT pass=85 fail=0 findings=1
+P12_PROBE PASS

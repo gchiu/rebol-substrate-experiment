@@ -1,0 +1,37 @@
+PASS: A1 rollback without flags refuses
+PASS: A2 rollback with both flags still refuses while revoked-grant progress exists
+PASS: A3 refusals changed nothing (pilot-12 app/web, no triggers)
+INFO A2 preflight output: STOP: 1 off-primary progress row(s) remain for revoked supplementary grants (2 revoked historical row(s)); Pilot-11 would let revoked students regain reads.
+PASS: A4 operator regrants synthreal4 (clears the non-overridable condition)
+PASS: B1 overridden rollback proceeds
+INFO B1: rollback preflight: active non-default primary=1 supplementary_total=5 active_supp=3 revoked_supp=2 off_primary_progress=13 revoked_off_primary=0 flags=True/True | rollback guards installed; affected sessions revoked: 8
+PASS: B2 stage now serves pilot-11
+INFO unrevoked sessions after rollback: [('synthreal2', 2), ('synthreal3', 1), ('synthreal5', 1)]
+PASS: B3 ended-enrolment student can sign in to pilot-11
+FINDING: B3 EXPOSURE: after the overridden rollback, synthreal3 (enrolment ended, no authorised course) reads 3 English progress rows via pilot-11 /api/sync; the guards only block writes
+PASS: B4 ended-enrolment student cannot write (guard)
+FINDING: B5 EXPOSURE: after the overridden rollback, synthreal2 (transferred back to English; Mandarin no longer authorised) reads 1 Mandarin rows via pilot-11 /api/sync?course=yue-for-mandarin-01
+PASS: B6 transferred-back student cannot write Mandarin (guard)
+PASS: B7 authorised supplementary read still works under pilot-11
+INFO p12zh1 under pilot-11: login 200 English read 200 rows 0
+PASS: B8 rollback preserved all progress rows
+PASS: C1 re-deploy pilot-12 after rollback
+PASS: C2 rollback guards dropped
+PASS: C3 enforcement restored: ended student 403
+PASS: C4 enforcement restored: de-authorised course 403
+PASS: C5 no progress lost across rollback + re-deploy
+INFO affected accounts: ['synthreal2', 'synthreal3']
+PASS: D1 affected-account query finds synthreal2 and synthreal3
+PASS: D2 disable synthreal2 before rollback
+PASS: D2 disable synthreal3 before rollback
+PASS: D3 contained rollback proceeds
+PASS: D4 disabled synthreal2 cannot sign in to pilot-11 (no exposure)
+PASS: D4 disabled synthreal3 cannot sign in to pilot-11 (no exposure)
+PASS: D5 unaffected students keep studying under pilot-11
+PASS: D6 re-deploy after contained rollback
+PASS: D7 re-enable synthreal2 after re-deploy
+PASS: D7 re-enable synthreal3 after re-deploy
+PASS: D8 re-enabled transferred-back student sees English, Mandarin still 403
+PASS: D9 no progress lost through the contained cycle
+RESULT pass=28 fail=0 findings=2
+P12_ROLLBACK_PROBE PASS

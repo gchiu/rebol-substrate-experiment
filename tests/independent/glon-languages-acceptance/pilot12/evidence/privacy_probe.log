@@ -1,0 +1,71 @@
+PASS account A created {"status": 201}
+PASS account B created {"status": 201}
+PASS account C created {"status": 201}
+PASS account F created {"status": 201}
+PASS account G created {"status": 201}
+PASS F has a lower id than G (migration owner rule) {"f": 19, "g": 20}
+== P1 fresh browser, signed out
+PASS P1 desktop: signed-out view hides lessons and profile {"view": {"locked": true, "circles": 0, "current": null, "done": [], "profiles": [], "cloud": "Cloud account"}}
+PASS P1 desktop: sign-in form offered {}
+PASS P1 phone: signed-out view hides lessons and profile {"view": {"locked": true, "circles": 0, "current": null, "done": [], "profiles": [], "cloud": "Cloud account"}}
+PASS P1 phone: sign-in form offered {}
+== P2 shared browser A -> B -> A (phone)
+PASS P2 A signed in sees its own profile only {"view": {"locked": false, "circles": 6, "current": "ProbeA1814", "done": [], "profiles": ["ProbeA1814"], "cloud": "Signed in as ProbeA1814"}}
+  lesson fsi-01-day-01 complete 25 s
+PASS P2 A lesson completed in browser {}
+PASS P2 A lesson reached A {"server": {"status": 200, "completed": ["fsi-01-day-01"], "started": ["fsi-01-day-01"], "items": 5, "events": 0}}
+PASS P2 after sign-out nothing is visible {"view": {"locked": true, "circles": 0, "current": null, "done": [], "profiles": [], "cloud": "Cloud account"}, "leaks": []}
+PASS P2 B sees only B's profile {"view": {"locked": false, "circles": 6, "current": "ProbeBa82b", "done": [], "profiles": ["ProbeBa82b"], "cloud": "Signed in as ProbeBa82b"}}
+PASS P2 B's server holds nothing of A {"server": {"status": 200, "completed": [], "started": [], "items": 0, "events": 0}}
+PASS P2 A signs in again and sees its lesson {"view": {"locked": false, "circles": 6, "current": "ProbeA1814", "done": ["fsi-01-day-01"], "profiles": ["ProbeA1814"], "cloud": "Signed in as ProbeA1814"}}
+== P3 unsynchronised progress at sign-out
+  lesson fsi-01-day-02 complete 36 s
+PASS P3 A completes a lesson while saves fail {}
+PASS P3 A has pending changes {"pending": {"glon-cloud-pending-v1:16": 9, "glon-cloud-pending-v1:17": 0}, "blocked": 41}
+PASS P3 signed out with pending changes: nothing visible {"view": {"locked": true, "circles": 0, "current": null, "done": [], "profiles": [], "cloud": "Cloud account"}}
+PASS P3 none of A's pending lesson reached B {"server": {"status": 200, "completed": [], "started": [], "items": 0, "events": 0}}
+PASS P3 A's queue kept under A while B is signed in {"pending": {"glon-cloud-pending-v1:16": 9, "glon-cloud-pending-v1:17": 0}}
+PASS P3 A's pending lesson reaches A on its next sign-in {"server": {"status": 200, "completed": ["fsi-01-day-01", "fsi-01-day-02"], "started": ["fsi-01-day-01", "fsi-01-day-02"], "items": 13, "events": 0}}
+PASS P3 A's queue empties after it syncs {"pending": {"glon-cloud-pending-v1:16": 0, "glon-cloud-pending-v1:17": 0}}
+== P4 two tabs with real pending changes
+PASS P4 A's CSRF token captured in tab 1 {}
+  lesson fsi-01-day-03 complete 34 s
+PASS P4 tab 1 (A) completes a lesson while saves fail {}
+PASS P4 A has real pending changes in tab 1 {"pending": 11, "blocked": 42}
+PASS P4 stale tab 1 locks after B signs in elsewhere {"view": {"locked": true, "circles": 0, "current": null, "done": [], "profiles": [], "cloud": "Cloud account"}, "leaks": []}
+PASS P4 A's queue survives in the locked tab {"pending": {"glon-cloud-pending-v1:16": 11, "glon-cloud-pending-v1:17": 0}}
+PASS P4 A's queued lesson not delivered while A's tab is locked {"server": {"status": 200, "completed": ["fsi-01-day-01", "fsi-01-day-02"], "started": ["fsi-01-day-01", "fsi-01-day-02"], "items": 13, "events": 0}}
+PASS P4 stale A token under B's cookie: GET /api/sync refused {"got": [403, "{\"error\":\"CSRF token required\"}"]}
+PASS P4 no token under B's cookie: GET /api/sync refused {"got": [403, "{\"error\":\"CSRF token required\"}"]}
+PASS P4 stale A token under B's cookie: PUT /api/lesson refused {"got": [403, "{\"error\":\"CSRF token required\"}"]}
+PASS P4 nothing from the stale tab reached B {"server": {"status": 200, "completed": [], "started": [], "items": 0, "events": 0}}
+PASS P4 A signed in again on tab 1 {"view": {"locked": false, "circles": 6, "current": "ProbeA1814", "done": ["fsi-01-day-01", "fsi-01-day-02", "fsi-01-day-03"], "profiles": ["ProbeA1814"], "cloud": "Signed in as ProbeA1814"}}
+PASS P4 A's pending lesson reaches A after A signs in again {"server": {"status": 200, "completed": ["fsi-01-day-01", "fsi-01-day-02", "fsi-01-day-03"], "started": ["fsi-01-day-01", "fsi-01-day-02", "fsi-01-day-03"], "items": 23, "events": 0}, "pending": {"glon-cloud-pending-v1:16": 0, "glon-cloud-pending-v1:17": 0}}
+PASS P4 tab 2 (B) locks after A signs in on tab 1 {"view": {"locked": true, "circles": 0, "current": null, "done": [], "profiles": [], "cloud": "Cloud account"}}
+PASS P4 B still holds nothing {}
+== P5 back navigation after sign-out
+PASS P5 A signed in before navigating {"view": {"locked": false, "circles": 6, "current": "ProbeA1814", "done": ["fsi-01-day-01", "fsi-01-day-02", "fsi-01-day-03"], "profiles": ["ProbeA1814"], "cloud": "Signed in as ProbeA1814"}}
+PASS P5 Back after sign-out shows nothing of A {"view": {"locked": true, "circles": 0, "current": null, "done": [], "profiles": [], "cloud": "Cloud account"}}
+== P6 legacy migration with a poisoned shared binding
+PASS P6 after migration, signed out: nothing visible (legacy and guest hidden) {"view": {"locked": true, "circles": 0, "current": null, "done": [], "profiles": [], "cloud": "Cloud account"}}
+PASS P6 guest profile kept in the guest scope {"scoped": {"glon-l3-profiles-v1:guest": ["GuestLegacye327"], "glon-l3-profiles-v1:19": ["LegacyF"]}}
+PASS P6 old global profile key removed {"legacy": ""}
+PASS P6 F (lower id) keeps the legacy profile {"view": {"locked": false, "circles": 6, "current": "LegacyF", "done": ["fsi-01-day-01"], "profiles": ["LegacyF"], "cloud": "Signed in as ProbeF3271"}}
+PASS P6 G gets a fresh profile, nothing of F's {"view": {"locked": false, "circles": 6, "current": "ProbeG9517", "done": [], "profiles": ["ProbeG9517"], "cloud": "Signed in as ProbeG9517"}}
+PASS P6 G's server holds nothing {"server": {"status": 200, "completed": [], "started": [], "items": 0, "events": 0}}
+== P7 offline unlock through a local secure-context proxy
+PASS P7 service worker controls the page {}
+PASS P7 C signed in through the proxy {"view": {"locked": false, "circles": 6, "current": "ProbeC54c4", "done": [], "profiles": ["ProbeC54c4"], "cloud": "Signed in as ProbeC54c4"}}
+  lesson fsi-01-day-01 complete 27 s
+PASS P7 C completes a lesson online {}
+PASS P7 offline verifier stored, password itself not stored {"verifier_fields": ["at", "hash", "iterations", "salt"]}
+PASS P7 offline: page loads, locked, anonymous {"view": {"locked": true, "circles": 0, "current": null, "done": [], "profiles": [], "cloud": "Offline"}}
+PASS P7 offline: unlock form offered {"cloud": "Offline"}
+PASS P7 wrong password refused {"view": {"locked": true, "circles": 0, "current": null, "done": [], "profiles": [], "cloud": "Offline"}, "status": "Password not recognised."}
+PASS P7 another student's password refused {"view": {"locked": true, "circles": 0, "current": null, "done": [], "profiles": [], "cloud": "Offline"}}
+PASS P7 correct password unlocks C's progress {"view": {"locked": false, "circles": 6, "current": "ProbeC54c4", "done": ["fsi-01-day-01"], "profiles": ["ProbeC54c4"], "cloud": "Signed in as ProbeC54c4 (offline)"}}
+PASS P7 Sync after reconnecting reports Synced. {"status": "Synced."}
+PASS P7 C's lesson is on the server {"server": {"status": 200, "completed": ["fsi-01-day-01"], "started": ["fsi-01-day-01"], "items": 5, "events": 0}}
+PASS disposable accounts quarantined {"state": {"p12pa3f22": "quarantined", "p12pb993e": "quarantined", "p12pca044": "quarantined", "p12pf0067": "quarantined", "p12pgb855": "quarantined"}}
+
+PILOT09_PRIVACY PASS: 58 ok, 0 failed
