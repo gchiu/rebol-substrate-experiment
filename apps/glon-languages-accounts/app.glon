@@ -406,6 +406,44 @@ app/csrf-ok?: func [request row] [
     either h [ str-eq h app/session-csrf row ] [ 0 ]
 ]
 
+do [
+app/row-enrolment-id: func [row] [ block-at row 7 ]
+app/row-course-id: func [row] [ block-at row 10 ]
+
+app/enrolment-json-cols: func [eid class-id class-name course-id course-title edition-path] [
+    either > eid 0 [
+        out: "{"
+        out: s/+ out app/jstr "classId"
+        out: s/+ out ":"
+        out: s/+ out s/from-int class-id
+        out: s/+ out ","
+        out: s/+ out app/jstr "className"
+        out: s/+ out ":"
+        out: s/+ out app/jstr class-name
+        out: s/+ out ","
+        out: s/+ out app/jstr "courseId"
+        out: s/+ out ":"
+        out: s/+ out app/jstr course-id
+        out: s/+ out ","
+        out: s/+ out app/jstr "courseTitle"
+        out: s/+ out ":"
+        out: s/+ out app/jstr course-title
+        out: s/+ out ","
+        out: s/+ out app/jstr "editionPath"
+        out: s/+ out ":"
+        out: s/+ out app/jstr edition-path
+        s/+ out "}"
+    ] [ "null" ]
+]
+
+app/row-enrolment-json: func [row] [
+    app/enrolment-json-cols
+        block-at row 7 block-at row 8 block-at row 9
+        block-at row 10 block-at row 11 block-at row 12
+]
+
+]
+
 app/student-object: func [row] [
     out: "{"
     out: s/+ out app/jstr "id"
@@ -440,6 +478,10 @@ app/session-json: func [row] [
     out: s/+ out app/jstr "csrf"
     out: s/+ out ":"
     out: s/+ out app/jstr app/session-csrf row
+    out: s/+ out ","
+    out: s/+ out app/jstr "enrolment"
+    out: s/+ out ":"
+    out: s/+ out app/row-enrolment-json row
     s/+ out "}"
 ]
 
@@ -450,7 +492,7 @@ app/session-lookup: func [request success failure] [
             func [digest] [
                 th: sec/hex digest
                 sqlite/prepare app/db
-                    "SELECT s.id,s.student_id,u.username,u.display_name,s.csrf_token,s.token_hash,COALESCE(ps.must_change_password,0) FROM sessions s JOIN students u ON u.id=s.student_id LEFT JOIN student_password_state ps ON ps.student_id=u.id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at > strftime('%s','now') AND u.status='active'"
+                    s/+ "SELECT s.id,s.student_id,u.username,u.display_name,s.csrf_token,s.token_hash,COALESCE(ps.must_change_password,0),COALESCE(e.id,0),COALESCE(e.class_id,0),COALESCE(c.name,''),COALESCE(c.course_id,''),COALESCE(ce.title,''),COALESCE(ce.edition_path,'') FROM sessions s JOIN students u ON u.id=s.student_id LEFT JOIN student_password_state ps ON ps.student_id=u.id " "LEFT JOIN class_enrolments e ON e.student_id=u.id AND e.status='active' LEFT JOIN classes c ON c.id=e.class_id LEFT JOIN course_editions ce ON ce.course_id=c.course_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at > strftime('%s','now') AND u.status='active'"
                     func [st] [
                         sqlite/bind-text st 1 th
                             func [b] [
@@ -746,8 +788,12 @@ app/session: func [request] [
             either row [
                 app/respond-json request 200 app/session-json row
             ] [
-                app/respond-json request 200
-                    s/+ s/+ "{" app/jstr "student" ":null}"
+                body: "{"
+                body: s/+ body app/jstr "student"
+                body: s/+ body ":null,"
+                body: s/+ body app/jstr "enrolment"
+                body: s/+ body ":null}"
+                app/respond-json request 200 body
             ]
         ]
         func [e] [ app/error-json request 500 "session lookup failed" ]
@@ -824,6 +870,9 @@ do [
         app/tx-rollback
             func [] [ app/error-json request status message ]
             func [e] [ app/error-json request status message ]
+    ]
+    app/tx-abort: func [failure e] [
+        app/tx-rollback func [] [ failure e ] func [e2] [ failure e ]
     ]
 
     ;; Bind a flat block of tag/value pairs: 'int N, 'text S, 'null none.
@@ -1219,21 +1268,24 @@ app/sync-finish: func [request] [
 app/sync: func [request row] [
     after: app/q request "after"
     either after [ none ] [ after: "" ]
-    course: app/q request "course"
     history: app/q request "history"
     include: either history [
         either str-eq history "0" [ 0 ] [
             either str-eq history "auto" [ 2 ] [ 1 ]
         ]
     ] [ 1 ]
-    either course [
-        either app/valid-course course [
-            app/sync-query request row course after include
-        ] [
-            app/error-json request 400 "invalid course"
-        ]
+    either = app/row-enrolment-id row 0 [
+        app/error-json request 403 "no class assigned"
     ] [
-        app/sync-query request row app/course after include
+        assigned: app/row-course-id row
+        course: app/q request "course"
+        either course [
+            either str-eq course assigned [
+                app/sync-query request row assigned after include
+            ] [ app/error-json request 403 "course not assigned" ]
+        ] [
+            app/sync-query request row assigned after include
+        ]
     ]
 ]
 
@@ -1320,15 +1372,16 @@ app/save-done: func [request version] [
 
 app/save-apply: func [request row base] [
     lesson: app/q request "lesson"
-    course: app/q request "course"
-    either course [
-        either app/valid-course course [
-            app/save-valid request row lesson course base
-        ] [
-            app/error-json request 400 "invalid course"
-        ]
+    either = app/row-enrolment-id row 0 [
+        app/error-json request 403 "no class assigned"
     ] [
-        app/save-valid request row lesson app/course base
+        assigned: app/row-course-id row
+        course: app/q request "course"
+        either course [
+            either str-eq course assigned [
+                app/save-valid request row lesson assigned base
+            ] [ app/error-json request 403 "course not assigned" ]
+        ] [ app/error-json request 403 "course required" ]
     ]
 ]
 
@@ -1376,6 +1429,281 @@ app/save: func [request row] [
     ] [
         app/error-json request 403 "CSRF token required"
     ]
+]
+
+do [
+;; ---- classes, course editions and enrolments -------------------------------
+
+app/valid-class-name?: func [s] [
+    either s [
+        either either < s/length s 2 [ 1 ] [ > s/length s 64 ] [ 0 ] [
+            either app/utf8-ok? s [ app/valid-display s ] [ 0 ]
+        ]
+    ] [ 0 ]
+]
+
+app/default-class-id: func [success failure] [
+    app/db-step-one
+        "SELECT CAST(value AS INTEGER) FROM app_meta WHERE key='default_class_id'"
+        reduce []
+        func [row] [
+            either row [ success block-at row 0 ] [ success 0 ]
+        ]
+        failure
+]
+
+app/teacher-classes: func [request] [
+    sql: s/+ "SELECT (SELECT json_group_array(json_object('course_id',course_id,'title',title,'edition_path',edition_path,'status',status)) FROM (SELECT course_id,title,edition_path,status FROM course_editions ORDER BY course_id)), " "(SELECT json_group_array(json_object('id',id,'name',name,'course_id',course_id,'course_title',course_title,'edition_path',edition_path,'status',status,'active_students',active_students,'enrolments',enrolments,'created_at',created_at,'updated_at',updated_at)) FROM "
+    sql: s/+ sql "(SELECT c.id,c.name,c.course_id,ce.title AS course_title,ce.edition_path,c.status,(SELECT COUNT(*) FROM class_enrolments e WHERE e.class_id=c.id AND e.status='active') AS active_students,(SELECT COUNT(*) FROM class_enrolments e WHERE e.class_id=c.id) AS enrolments,c.created_at,c.updated_at "
+    sql: s/+ sql "FROM classes c JOIN course_editions ce ON ce.course_id=c.course_id ORDER BY CASE c.status WHEN 'active' THEN 0 ELSE 1 END,c.name COLLATE NOCASE))"
+    app/db-step-one
+        sql
+        reduce []
+        func [row] [
+            either row [
+                out: "{"
+                out: s/+ out app/jstr "editions"
+                out: s/+ out ":"
+                out: s/+ out block-at row 0
+                out: s/+ out ","
+                out: s/+ out app/jstr "classes"
+                out: s/+ out ":"
+                out: s/+ out block-at row 1
+                app/respond-json request 200 s/+ out "}"
+            ] [ app/error-json request 500 "class list empty result" ]
+        ]
+        func [e] [ app/error-json request 500 "class list failed" ]
+]
+
+app/teacher-class-create: func [request] [
+    name: app/q request "name"
+    course_id: app/q request "course_id"
+    either either app/valid-class-name? name [ either course_id [ app/valid-course course_id ] [ 0 ] ] [ 0 ] [
+        app/db-step-one
+            "INSERT INTO classes(name,course_id,status,created_at,updated_at) SELECT ?,course_id,'active',strftime('%s','now'),strftime('%s','now') FROM course_editions WHERE course_id=? AND status='active' RETURNING id"
+            reduce [ 'text name 'text course_id ]
+            func [created] [
+                either created [
+                    out: "{"
+                    out: s/+ out app/jstr "id"
+                    out: s/+ out ":"
+                    out: s/+ out s/from-int block-at created 0
+                    out: s/+ out ","
+                    out: s/+ out app/jstr "name"
+                    out: s/+ out ":"
+                    out: s/+ out app/jstr name
+                    out: s/+ out ","
+                    out: s/+ out app/jstr "course_id"
+                    out: s/+ out ":"
+                    out: s/+ out app/jstr course_id
+                    app/respond-json request 201 s/+ out "}"
+                ] [ app/error-json request 400 "unknown course edition" ]
+            ]
+            func [e] [ app/error-json request 409 "class name already exists" ]
+    ] [ app/error-json request 400 "valid class name and course_id required" ]
+]
+
+app/teacher-class-manage-rename: func [request cid] [
+    name: app/q request "name"
+    either app/valid-class-name? name [
+        app/db-step-one
+            "UPDATE classes SET name=?,updated_at=strftime('%s','now') WHERE id=? RETURNING id"
+            reduce [ 'text name 'int cid ]
+            func [row] [
+                either row [ app/respond-json request 200 "{}" ] [ app/error-json request 404 "class not found" ]
+            ]
+            func [e] [ app/error-json request 409 "class name already exists or update failed" ]
+    ] [ app/error-json request 400 "valid class name required" ]
+]
+
+app/teacher-class-archive: func [request cid] [
+    app/db-step-one
+        "UPDATE classes SET status='archived',updated_at=strftime('%s','now') WHERE id=? AND status='active' AND NOT EXISTS (SELECT 1 FROM class_enrolments e WHERE e.class_id=classes.id AND e.status='active') RETURNING id"
+        reduce [ 'int cid ]
+        func [row] [
+            either row [ app/respond-json request 200 "{}" ] [ app/error-json request 409 "class not found, already archived, or has active enrolments" ]
+        ]
+        func [e] [ app/error-json request 500 "class archive failed" ]
+]
+
+app/teacher-class-reactivate: func [request cid] [
+    app/db-step-one
+        "UPDATE classes SET status='active',updated_at=strftime('%s','now') WHERE id=? AND status='archived' RETURNING id"
+        reduce [ 'int cid ]
+        func [row] [
+            either row [ app/respond-json request 200 "{}" ] [ app/error-json request 409 "class not found or already active" ]
+        ]
+        func [e] [ app/error-json request 500 "class reactivate failed" ]
+]
+
+app/teacher-class-manage: func [request] [
+    action: app/q request "action"
+    cid: app/parse-int app/q request "class_id"
+    either < cid 1 [
+        app/error-json request 400 "valid class_id required"
+    ] [
+        either str-eq action "rename" [ app/teacher-class-manage-rename request cid ] [
+            either str-eq action "archive" [ app/teacher-class-archive request cid ] [
+                either str-eq action "reactivate" [ app/teacher-class-reactivate request cid ] [
+                    app/error-json request 400 "action must be rename, archive or reactivate"
+                ]
+            ]
+        ]
+    ]
+]
+
+app/enrolment-insert: func [request sid cid previous-cid] [
+    app/db-step-one
+        "INSERT INTO class_enrolments(class_id,student_id,status,assigned_at,ended_at,assigned_by) VALUES (?,?,'active',strftime('%s','now'),NULL,'teacher') RETURNING id"
+        reduce [ 'int cid 'int sid ]
+        func [erow] [
+            either erow [
+                app/tx-commit
+                    func [] [
+                        out: "{"
+                        out: s/+ out app/jstr "ok"
+                        out: s/+ out ":1,"
+                        out: s/+ out app/jstr "student_id"
+                        out: s/+ out ":"
+                        out: s/+ out s/from-int sid
+                        out: s/+ out ","
+                        out: s/+ out app/jstr "class_id"
+                        out: s/+ out ":"
+                        out: s/+ out s/from-int cid
+                        out: s/+ out ","
+                        out: s/+ out app/jstr "previous_class_id"
+                        out: s/+ out ":"
+                        out: s/+ out s/from-int previous-cid
+                        app/respond-json request 200 s/+ out "}"
+                    ]
+                    func [e] [ app/error-json request 500 "enrolment commit failed" ]
+            ] [ app/tx-abort-respond request 500 "enrolment insert failed" ]
+        ]
+        func [e] [ app/tx-abort-respond request 500 "enrolment insert failed" ]
+]
+
+app/enrolment-assign: func [request username cid] [
+    either < cid 1 [
+        app/error-json request 400 "valid class_id required"
+    ] [
+        app/tx-begin
+            func [] [
+                app/db-step-one "SELECT id FROM students WHERE username=? COLLATE NOCASE" reduce [ 'text username ]
+                    func [srow] [
+                        either srow [
+                            sid: block-at srow 0
+                            app/db-step-one "SELECT id,course_id,status FROM classes WHERE id=?" reduce [ 'int cid ]
+                                func [crow] [
+                                    either crow [
+                                        either str-eq block-at crow 2 "active" [
+                                            app/db-step-one
+                                                "SELECT e.id,e.class_id,c.course_id FROM class_enrolments e JOIN classes c ON c.id=e.class_id WHERE e.student_id=? AND e.status='active'"
+                                                reduce [ 'int sid ]
+                                                func [erow] [
+                                                    either erow [
+                                                        either = block-at erow 1 cid [
+                                                            app/tx-commit
+                                                                func [] [
+                                                                    out: "{"
+                                                                    out: s/+ out app/jstr "ok"
+                                                                    out: s/+ out ":1,"
+                                                                    out: s/+ out app/jstr "unchanged"
+                                                                    out: s/+ out ":1,"
+                                                                    out: s/+ out app/jstr "student_id"
+                                                                    out: s/+ out ":"
+                                                                    out: s/+ out s/from-int sid
+                                                                    out: s/+ out ","
+                                                                    out: s/+ out app/jstr "class_id"
+                                                                    out: s/+ out ":"
+                                                                    out: s/+ out s/from-int cid
+                                                                    app/respond-json request 200 s/+ out "}"
+                                                                ]
+                                                                func [e] [ app/error-json request 500 "enrolment commit failed" ]
+                                                        ] [
+                                                            prev: block-at erow 1
+                                                            app/db-step-one
+                                                                "UPDATE class_enrolments SET status='ended',ended_at=strftime('%s','now') WHERE id=? AND status='active' RETURNING id"
+                                                                reduce [ 'int block-at erow 0 ]
+                                                                func [ended] [
+                                                                    either ended [
+                                                                        app/enrolment-insert request sid cid prev
+                                                                    ] [ app/tx-abort-respond request 500 "end previous enrolment failed" ]
+                                                                ]
+                                                                func [e] [ app/tx-abort-respond request 500 "end previous enrolment failed" ]
+                                                        ]
+                                                    ] [ app/enrolment-insert request sid cid 0 ]
+                                                ]
+                                                func [e] [ app/tx-abort-respond request 500 "enrolment lookup failed" ]
+                                        ] [ app/tx-abort-respond request 409 "class is archived" ]
+                                    ] [ app/tx-abort-respond request 400 "class not found" ]
+                                ]
+                                func [e] [ app/tx-abort-respond request 500 "class lookup failed" ]
+                        ] [ app/tx-abort-respond request 404 "student not found" ]
+                    ]
+                    func [e] [ app/tx-abort-respond request 500 "student lookup failed" ]
+            ]
+            func [e] [ app/error-json request 500 "enrolment transaction failed" ]
+    ]
+]
+
+app/enrolment-end: func [request username] [
+    app/tx-begin
+        func [] [
+            app/db-step-one
+                "SELECT e.id,e.class_id,c.course_id FROM class_enrolments e JOIN classes c ON c.id=e.class_id JOIN students s ON s.id=e.student_id WHERE s.username=? COLLATE NOCASE AND e.status='active'"
+                reduce [ 'text username ]
+                func [erow] [
+                    either erow [
+                        eid: block-at erow 0
+                        cid: block-at erow 1
+                        course-id: block-at erow 2
+                        app/db-step-one
+                            "UPDATE class_enrolments SET status='ended',ended_at=strftime('%s','now') WHERE id=? AND status='active' RETURNING id"
+                            reduce [ 'int eid ]
+                            func [ended] [
+                                either ended [
+                                    app/tx-commit
+                                        func [] [
+                                            out: "{"
+                                            out: s/+ out app/jstr "ok"
+                                            out: s/+ out ":1,"
+                                            out: s/+ out app/jstr "ended"
+                                            out: s/+ out ":1,"
+                                            out: s/+ out app/jstr "class_id"
+                                            out: s/+ out ":"
+                                            out: s/+ out s/from-int cid
+                                            out: s/+ out ","
+                                            out: s/+ out app/jstr "course_id"
+                                            out: s/+ out ":"
+                                            out: s/+ out app/jstr course-id
+                                            app/respond-json request 200 s/+ out "}"
+                                        ]
+                                        func [e] [ app/error-json request 500 "enrolment end commit failed" ]
+                                ] [ app/tx-abort-respond request 409 "no active enrolment" ]
+                            ]
+                            func [e] [ app/tx-abort-respond request 500 "enrolment end failed" ]
+                    ] [ app/tx-abort-respond request 409 "no active enrolment" ]
+                ]
+                func [e] [ app/tx-abort-respond request 500 "enrolment lookup failed" ]
+        ]
+        func [e] [ app/error-json request 500 "enrolment end transaction failed" ]
+]
+
+app/teacher-enrolment: func [request] [
+    username: app/q request "username"
+    action: app/q request "action"
+    cid: app/parse-int app/q request "class_id"
+    either either username [ app/valid-name username ] [ 0 ] [
+        either str-eq action "end" [
+            app/enrolment-end request username
+        ] [
+            either str-eq action "assign" [
+                app/enrolment-assign request username cid
+            ] [ app/error-json request 400 "action must be assign or end" ]
+        ]
+    ] [ app/error-json request 400 "valid username required" ]
+]
+
 ]
 
 ;; ---- teacher ---------------------------------------------------------------
@@ -1466,6 +1794,72 @@ app/teacher-create2: func [request] [
     ]
 ]
 
+do [
+app/teacher-create-tx: func [request username display salt hash cid] [
+    app/tx-begin
+        func [] [
+            app/db-step-one "SELECT id,status FROM classes WHERE id=?" reduce [ 'int cid ]
+                func [crow] [
+                    either crow [
+                        either str-eq block-at crow 1 "active" [
+                            app/db-step-one
+                                "INSERT INTO students(username,display_name,status,created_at,password_algo,salt,hash,n,r,p) VALUES (?,?,'active',strftime('%s','now'),'scrypt',?,?,16384,8,1) RETURNING id"
+                                reduce [ 'text username 'text display 'text salt 'text hash ]
+                                func [created] [
+                                    either created [
+                                        sid: block-at created 0
+                                        app/db-step-one
+                                            "INSERT INTO class_enrolments(class_id,student_id,status,assigned_at,ended_at,assigned_by) VALUES (?,?,'active',strftime('%s','now'),NULL,'teacher') RETURNING id"
+                                            reduce [ 'int cid 'int sid ]
+                                            func [erow] [
+                                                either erow [
+                                                    app/tx-commit
+                                                        func [] [
+                                                            out: "{"
+                                                            out: s/+ out app/jstr "id"
+                                                            out: s/+ out ":"
+                                                            out: s/+ out s/from-int sid
+                                                            out: s/+ out ","
+                                                            out: s/+ out app/jstr "class_id"
+                                                            out: s/+ out ":"
+                                                            out: s/+ out s/from-int cid
+                                                            app/respond-json request 201 s/+ out "}"
+                                                        ]
+                                                        func [e] [ app/error-json request 500 "create commit failed" ]
+                                                ] [ app/tx-abort-respond request 500 "create enrolment failed" ]
+                                            ]
+                                            func [e] [ app/tx-abort-respond request 500 "create enrolment failed" ]
+                                    ] [ app/tx-abort-respond request 500 "create failed" ]
+                                ]
+                                func [e] [ app/tx-abort-respond request 409 "username already exists" ]
+                        ] [ app/tx-abort-respond request 409 "class is archived" ]
+                    ] [ app/tx-abort-respond request 400 "class not found" ]
+                ]
+                func [e] [ app/tx-abort-respond request 500 "class lookup failed" ]
+        ]
+        func [e] [ app/error-json request 500 "create transaction failed" ]
+]
+
+app/teacher-create2-valid: func [request username display salt hash] [
+    cid-s: app/q request "class_id"
+    either cid-s [
+        cid: app/parse-int cid-s
+        either < cid 1 [
+            app/error-json request 400 "valid class_id required"
+        ] [ app/teacher-create-tx request username display salt hash cid ]
+    ] [
+        app/default-class-id
+            func [did] [
+                either > did 0 [
+                    app/teacher-create-tx request username display salt hash did
+                ] [ app/error-json request 400 "class_id required" ]
+            ]
+            func [e] [ app/error-json request 500 "default class lookup failed" ]
+    ]
+]
+
+]
+
 app/teacher-create2-parse: func [request body] [
     username: app/q request "username"
     display: app/q request "display_name"
@@ -1476,42 +1870,7 @@ app/teacher-create2-parse: func [request body] [
             either either either = s/length salt 32 [ = s/length hash 64 ] [ 0 ] [
                 either app/hex-value? salt [ app/hex-value? hash ] [ 0 ]
             ] [ 0 ] [
-                query: "INSERT INTO students(username,display_name,status,created_at,password_algo,salt,hash,n,r,p) VALUES (?,?,'active',strftime('%s','now'),'scrypt',?,?,16384,8,1) RETURNING id"
-                sqlite/prepare app/db query
-                    func [st] [
-                        sqlite/bind-text st 1 username
-                            func [b1] [
-                                sqlite/bind-text st 2 display
-                                    func [b2] [
-                                        sqlite/bind-text st 3 salt
-                                            func [b3] [
-                                                sqlite/bind-text st 4 hash
-                                                    func [b4] [
-                                                        sqlite/step st
-                                                            func [created] [
-                                                                sqlite/finalize st
-                                                                    func [f] [
-                                                                        either created [
-                                                                            out: "{"
-                                                                            out: s/+ out app/jstr "id"
-                                                                            out: s/+ out ":"
-                                                                            out: s/+ out s/from-int block-at created 0
-                                                                            app/respond-json request 201 s/+ out "}"
-                                                                        ] [ app/error-json request 409 "username already exists" ]
-                                                                    ]
-                                                                    func [e] [ app/error-json request 500 "create finalize failed" ]
-                                                            ]
-                                                            func [e] [ app/finalize-respond request st 409 "username already exists" ]
-                                                    ]
-                                                    func [e] [ app/finalize-respond request st 500 "create bind failed" ]
-                                            ]
-                                            func [e] [ app/finalize-respond request st 500 "create bind failed" ]
-                                    ]
-                                    func [e] [ app/finalize-respond request st 500 "create bind failed" ]
-                            ]
-                            func [e] [ app/finalize-respond request st 500 "create bind failed" ]
-                    ]
-                    func [e] [ app/error-json request 500 "create prepare failed" ]
+                app/teacher-create2-valid request username display salt hash
             ] [ app/error-json request 400 "invalid username, display_name, salt or hash" ]
         ] [ app/error-json request 400 "invalid username or display name" ]
     ] [ app/error-json request 400 "username, display_name, salt and hash required" ]
@@ -1720,6 +2079,26 @@ app/teacher-list-row: func [row] [
     piece: s/+ piece app/jstr "status"
     piece: s/+ piece ":"
     piece: s/+ piece app/jstr block-at row 3
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "class_id"
+    piece: s/+ piece ":"
+    piece: s/+ piece s/from-int block-at row 4
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "class_name"
+    piece: s/+ piece ":"
+    piece: s/+ piece app/jstr block-at row 5
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "course_id"
+    piece: s/+ piece ":"
+    piece: s/+ piece app/jstr block-at row 6
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "course_title"
+    piece: s/+ piece ":"
+    piece: s/+ piece app/jstr block-at row 7
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "edition_path"
+    piece: s/+ piece ":"
+    piece: s/+ piece app/jstr block-at row 8
     piece: s/+ piece "}"
     app/teacher-list-body: s/+ app/teacher-list-body either = app/teacher-list-count 0 [ piece ] [ s/+ "," piece ]
     app/teacher-list-count: + app/teacher-list-count 1
@@ -1760,10 +2139,12 @@ app/teacher-list-loop: func [st] [
 ;; quarantined accounts are read only for ?status=inactive or ?status=all.
 ;; The reply also carries the total and active counts for the dashboard.
 app/teacher-list-filter: "active"
+app/teacher-list-class-id: 0
 app/teacher-list-total: 0
 app/teacher-list-active: 0
 
-app/teacher-list: func [request] [
+do [
+app/teacher-list-start: func [request] [
     app/teacher-list-body: ""
     app/teacher-list-count: 0
     app/teacher-list-total: 0
@@ -1771,6 +2152,29 @@ app/teacher-list: func [request] [
     app/teacher-list-request: request
     app/teacher-list-filter: app/q request "status"
     either app/teacher-list-filter [ none ] [ app/teacher-list-filter: "active" ]
+    cid-s: app/q request "class_id"
+    either cid-s [
+        either str-eq cid-s "none" [
+            app/teacher-list-class-id: -1
+            app/teacher-list-dispatch request
+        ] [
+            cid: app/parse-int cid-s
+            either < cid 1 [
+                app/error-json request 400 "valid class_id required"
+            ] [
+                app/teacher-list-class-id: cid
+                app/teacher-list-dispatch request
+            ]
+        ]
+    ] [
+        app/teacher-list-class-id: 0
+        app/teacher-list-dispatch request
+    ]
+]
+
+app/teacher-list: func [request] [ app/teacher-list-start request ]
+
+app/teacher-list-dispatch: func [request] [
     either str-eq app/teacher-list-filter "active" [ app/teacher-list-counts request ] [
         either str-eq app/teacher-list-filter "inactive" [ app/teacher-list-counts request ] [
             either str-eq app/teacher-list-filter "all" [ app/teacher-list-counts request ] [
@@ -1778,6 +2182,8 @@ app/teacher-list: func [request] [
             ]
         ]
     ]
+]
+
 ]
 
 app/teacher-list-counts: func [request] [
@@ -1800,10 +2206,14 @@ app/teacher-list-counts: func [request] [
 
 app/teacher-list-query: func [request] [
     sqlite/prepare app/db
-        "SELECT id,username,display_name,status FROM students WHERE (?1='all' OR (?1='active' AND status='active') OR (?1='inactive' AND status<>'active')) ORDER BY username LIMIT 500"
+        s/+ "SELECT s.id,s.username,s.display_name,s.status,COALESCE(e.class_id,0),COALESCE(c.name,''),COALESCE(c.course_id,''),COALESCE(ce.title,''),COALESCE(ce.edition_path,'') FROM students s " "LEFT JOIN class_enrolments e ON e.student_id=s.id AND e.status='active' LEFT JOIN classes c ON c.id=e.class_id LEFT JOIN course_editions ce ON ce.course_id=c.course_id WHERE (?1='all' OR (?1='active' AND s.status='active') OR (?1='inactive' AND s.status<>'active')) AND (?2=0 OR (?2=-1 AND e.class_id IS NULL) OR e.class_id=?2) ORDER BY s.username LIMIT 500"
         func [st] [
             sqlite/bind-text st 1 app/teacher-list-filter
-                func [b] [ app/teacher-list-loop st ]
+                func [b] [
+                    sqlite/bind-int st 2 app/teacher-list-class-id
+                        func [b2] [ app/teacher-list-loop st ]
+                        func [e] [ app/finalize-respond request st 500 "student list bind failed" ]
+                ]
                 func [e] [ app/finalize-respond request st 500 "student list bind failed" ]
         ]
         func [e] [ app/error-json request 500 "student list prepare failed" ]
@@ -1838,6 +2248,26 @@ app/teacher-progress-row: func [row] [
     piece: s/+ piece app/jstr "last_updated"
     piece: s/+ piece ":"
     piece: s/+ piece s/from-int block-at row 5
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "class_id"
+    piece: s/+ piece ":"
+    piece: s/+ piece s/from-int block-at row 6
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "class_name"
+    piece: s/+ piece ":"
+    piece: s/+ piece app/jstr block-at row 7
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "course_id"
+    piece: s/+ piece ":"
+    piece: s/+ piece app/jstr block-at row 8
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "course_title"
+    piece: s/+ piece ":"
+    piece: s/+ piece app/jstr block-at row 9
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "edition_path"
+    piece: s/+ piece ":"
+    piece: s/+ piece app/jstr block-at row 10
     piece: s/+ piece "}"
     app/teacher-progress-body: s/+ app/teacher-progress-body either = app/teacher-progress-count 0 [ piece ] [ s/+ "," piece ]
     app/teacher-progress-count: + app/teacher-progress-count 1
@@ -1864,20 +2294,57 @@ app/teacher-progress-loop: func [st] [
         func [e] [ app/finalize-respond app/teacher-progress-request st 500 "progress read failed" ]
 ]
 
-app/teacher-progress: func [request] [
+do [
+app/teacher-progress-run: func [request cid course] [
     app/teacher-progress-body: ""
     app/teacher-progress-count: 0
     app/teacher-progress-request: request
-    course: app/q request "course"
-    either course [ none ] [ course: "" ]
     sqlite/prepare app/db
-        "SELECT s.id,s.username,s.display_name,COALESCE(SUM(CASE WHEN l.started=1 THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN l.completed=1 THEN 1 ELSE 0 END),0),COALESCE(MAX(l.updated_at),0) FROM students s LEFT JOIN student_lessons l ON l.student_id=s.id AND (?1='' OR l.course_id=?1) WHERE s.status='active' GROUP BY s.id ORDER BY s.username LIMIT 500"
+        s/+ "SELECT s.id,s.username,s.display_name,COALESCE(SUM(CASE WHEN l.started=1 THEN 1 ELSE 0 END),0),COALESCE(SUM(CASE WHEN l.completed=1 THEN 1 ELSE 0 END),0),COALESCE(MAX(l.updated_at),0),COALESCE(e.class_id,0),COALESCE(c.name,''),COALESCE(c.course_id,''),COALESCE(ce.title,''),COALESCE(ce.edition_path,'') FROM students s " "LEFT JOIN class_enrolments e ON e.student_id=s.id AND e.status='active' LEFT JOIN classes c ON c.id=e.class_id LEFT JOIN course_editions ce ON ce.course_id=c.course_id LEFT JOIN student_lessons l ON l.student_id=s.id AND ((?2 > 0 AND e.class_id=?2 AND l.course_id=c.course_id) OR (?2 = 0 AND ?1 <> '' AND l.course_id=?1) OR (?2 = 0 AND ?1 = '' AND l.course_id=c.course_id)) WHERE s.status='active' AND (?2=0 OR e.class_id=?2) GROUP BY s.id ORDER BY s.username LIMIT 500"
         func [st] [
             sqlite/bind-text st 1 course
-                func [b] [ app/teacher-progress-loop st ]
+                func [b] [
+                    sqlite/bind-int st 2 cid
+                        func [b2] [ app/teacher-progress-loop st ]
+                        func [e] [ app/finalize-respond request st 500 "progress bind failed" ]
+                ]
                 func [e] [ app/finalize-respond request st 500 "progress bind failed" ]
         ]
         func [e] [ app/error-json request 500 "progress prepare failed" ]
+]
+
+]
+
+app/teacher-progress: func [request] [
+    cid-s: app/q request "class_id"
+    cid: either cid-s [ app/parse-int cid-s ] [ 0 ]
+    either either cid-s [ < cid 1 ] [ 0 ] [
+        app/error-json request 400 "valid class_id required"
+    ] [
+        course: app/q request "course"
+        either course [ none ] [ course: "" ]
+        either > cid 0 [
+            app/db-step-one "SELECT course_id FROM classes WHERE id=?" reduce [ 'int cid ]
+                func [row] [
+                    either row [
+                        either either = s/length course 0 [ 1 ] [ str-eq course block-at row 0 ] [
+                            app/teacher-progress-run request cid block-at row 0
+                        ] [ app/error-json request 400 "course does not match class" ]
+                    ] [ app/error-json request 404 "class not found" ]
+                ]
+                func [e] [ app/error-json request 500 "class lookup failed" ]
+        ] [
+            either app/nonempty? course [
+                app/db-step-one "SELECT course_id FROM course_editions WHERE course_id=?" reduce [ 'text course ]
+                    func [row] [
+                        either row [
+                            app/teacher-progress-run request 0 course
+                        ] [ app/error-json request 400 "unknown course" ]
+                    ]
+                    func [e] [ app/error-json request 500 "course lookup failed" ]
+            ] [ app/teacher-progress-run request 0 "" ]
+        ]
+    ]
 ]
 
 app/teacher-backup: func [request] [
@@ -1955,15 +2422,109 @@ app/handler: func [request] [
             either str-eq m "POST" [ app/teacher-backup request ] [ app/method-not-allowed request "POST" ]
         ] [ app/error-json request 403 "teacher access required" ]
     ] [
+    either str-eq p "/api/teacher/classes" [
+        either app/teacher-ok? request [
+            either str-eq m "GET" [ app/teacher-classes request ] [
+                either str-eq m "POST" [ app/teacher-class-create request ] [ app/method-not-allowed request "GET, POST" ]
+            ]
+        ] [ app/error-json request 403 "teacher access required" ]
+    ] [
+    either str-eq p "/api/teacher/classes/manage" [
+        either app/teacher-ok? request [
+            either str-eq m "POST" [ app/teacher-class-manage request ] [ app/method-not-allowed request "POST" ]
+        ] [ app/error-json request 403 "teacher access required" ]
+    ] [
+    either str-eq p "/api/teacher/enrolments" [
+        either app/teacher-ok? request [
+            either str-eq m "POST" [ app/teacher-enrolment request ] [ app/method-not-allowed request "POST" ]
+        ] [ app/error-json request 403 "teacher access required" ]
+    ] [
         app/error-json request 404 "not found"
-    ]]]]]]]]]]]
+    ]]]]]]]]]]]]]]
 ]
 
+do [
 app/schema1: "CREATE TABLE IF NOT EXISTS students(id INTEGER PRIMARY KEY AUTOINCREMENT,username TEXT NOT NULL UNIQUE COLLATE NOCASE,display_name TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'active',created_at INTEGER NOT NULL,password_algo TEXT NOT NULL,salt TEXT NOT NULL,hash TEXT NOT NULL,n INTEGER NOT NULL,r INTEGER NOT NULL,p INTEGER NOT NULL)"
 app/schema2: "CREATE TABLE IF NOT EXISTS sessions(id INTEGER PRIMARY KEY AUTOINCREMENT,student_id INTEGER NOT NULL,token_hash TEXT NOT NULL UNIQUE,csrf_token TEXT NOT NULL,created_at INTEGER NOT NULL,expires_at INTEGER NOT NULL,revoked_at INTEGER)"
 app/schema3: "CREATE TABLE IF NOT EXISTS student_lessons(student_id INTEGER NOT NULL,course_id TEXT NOT NULL,lesson_id TEXT NOT NULL,started INTEGER NOT NULL DEFAULT 0,completed INTEGER NOT NULL DEFAULT 0,last_slide INTEGER NOT NULL DEFAULT 0,version INTEGER NOT NULL DEFAULT 1,state_json TEXT NOT NULL DEFAULT '',updated_at INTEGER NOT NULL,PRIMARY KEY(student_id,course_id,lesson_id))"
 app/schema4: "CREATE INDEX IF NOT EXISTS student_lessons_student ON student_lessons(student_id)"
 app/schema5: "CREATE TABLE IF NOT EXISTS login_rate(key TEXT PRIMARY KEY,failures INTEGER NOT NULL,expires_at INTEGER NOT NULL)"
+app/schema9: "CREATE TABLE IF NOT EXISTS app_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL)"
+app/schema10: "CREATE TABLE IF NOT EXISTS course_editions(course_id TEXT PRIMARY KEY,title TEXT NOT NULL,edition_path TEXT NOT NULL UNIQUE,status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','archived')))"
+app/schema11: "CREATE TABLE IF NOT EXISTS classes(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL UNIQUE COLLATE NOCASE,course_id TEXT NOT NULL REFERENCES course_editions(course_id),status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','archived')),created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL)"
+app/schema12: "CREATE INDEX IF NOT EXISTS classes_course ON classes(course_id)"
+app/schema13: "CREATE TABLE IF NOT EXISTS class_enrolments(id INTEGER PRIMARY KEY AUTOINCREMENT,class_id INTEGER NOT NULL REFERENCES classes(id),student_id INTEGER NOT NULL REFERENCES students(id),status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','ended')),assigned_at INTEGER NOT NULL,ended_at INTEGER,assigned_by TEXT NOT NULL DEFAULT 'teacher',CHECK ((status='active' AND ended_at IS NULL) OR (status='ended' AND ended_at IS NOT NULL)))"
+app/schema14: "CREATE INDEX IF NOT EXISTS class_enrolments_student ON class_enrolments(student_id,status)"
+app/schema15: "CREATE INDEX IF NOT EXISTS class_enrolments_class ON class_enrolments(class_id,status)"
+app/schema16: "CREATE UNIQUE INDEX IF NOT EXISTS class_enrolments_one_active ON class_enrolments(student_id) WHERE status='active'"
+
+app/schema-sql: s/+ app/schema1 ";"
+app/schema-sql: s/+ app/schema-sql app/schema2
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema3
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema4
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema5
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema6
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema7
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema8
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema9
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema10
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema11
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema12
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema13
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema14
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema15
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema16
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql "INSERT OR IGNORE INTO course_editions(course_id,title,edition_path,status) VALUES ('cantonese-foundations','Cantonese Foundations','/student/','active');"
+app/schema-sql: s/+ app/schema-sql "INSERT OR IGNORE INTO course_editions(course_id,title,edition_path,status) VALUES ('yue-for-mandarin-01','Mandarin Edition','/courses/mandarin/','active');"
+
+app/migrate-classes: func [success failure] [
+    app/db-step-one "SELECT value FROM app_meta WHERE key=?" reduce [ 'text "class_enrolment_migration_01" ]
+        func [row] [
+            either row [ success ] [
+                app/tx-begin
+                    func [] [
+                        app/db-write "INSERT OR IGNORE INTO classes(name,course_id,status,created_at,updated_at) VALUES ('English (default)','cantonese-foundations','active',strftime('%s','now'),strftime('%s','now'))" reduce []
+                            func [] [
+                                app/db-write "INSERT OR IGNORE INTO app_meta(key,value) SELECT 'default_class_id',CAST(id AS TEXT) FROM classes WHERE name='English (default)'" reduce []
+                                    func [] [
+                                        app/db-write "INSERT INTO class_enrolments(class_id,student_id,status,assigned_at,ended_at,assigned_by) SELECT (SELECT id FROM classes WHERE name='English (default)'),s.id,'active',strftime('%s','now'),NULL,'migration' FROM students s WHERE s.status='active' AND NOT EXISTS (SELECT 1 FROM class_enrolments e WHERE e.student_id=s.id AND e.status='active')" reduce []
+                                            func [] [
+                                                app/db-write "INSERT INTO app_meta(key,value) VALUES ('class_enrolment_migration_01',strftime('%s','now'))" reduce []
+                                                    func [] [
+                                                        app/tx-commit
+                                                            func [] [ success ]
+                                                            func [e] [ app/tx-abort failure e ]
+                                                    ]
+                                                    func [e] [ app/tx-abort failure e ]
+                                            ]
+                                            func [e] [ app/tx-abort failure e ]
+                                    ]
+                                    func [e] [ app/tx-abort failure e ]
+                            ]
+                            func [e] [ app/tx-abort failure e ]
+                    ]
+                    func [e] [ failure e ]
+            ]
+        ]
+        func [e] [ failure e ]
+]
+
+]
 
 app/start: func [] [
     sqlite/open "accounts.db"
@@ -1973,29 +2534,19 @@ app/start: func [] [
                 func [w] [
                     sqlite/exec db "PRAGMA synchronous=NORMAL"
                         func [s] [
-                            sqlite/exec db app/schema1
-                                func [x1] [
-                                    sqlite/exec db app/schema2
-                                        func [x2] [
-                                            sqlite/exec db app/schema3
-                                                func [x3] [
-                                                    sqlite/exec db app/schema4
-                                                        func [x4] [
-                                                            sqlite/exec db app/schema5
-                                                                func [x5] [
-                                                                    sqlite/exec db app/schema6
-                                                                        func [x6] [
-                                                                            sqlite/exec db app/schema7
-                                                                                func [x7] [
-                                                                                    sqlite/exec db app/schema8
-                                                                                        func [x8] [ http/listen 8443 :app/handler ]
-                                                                                        func [e] [ raise e ]
-                                                                                ]
-                                                                                func [e] [ raise e ]
-                                                                        ]
-                                                                        func [e] [ raise e ]
-                                                                ]
-                                                                func [e] [ raise e ]
+                            sqlite/exec db "PRAGMA foreign_keys=ON"
+                                func [fk] [
+                                    sqlite/exec db "PRAGMA busy_timeout=5000"
+                                        func [bt] [
+                                            sqlite/exec db app/schema-sql
+                                                func [x] [
+                                                    app/db-step-one "PRAGMA foreign_keys" reduce []
+                                                        func [row] [
+                                                            either either row [ = block-at row 0 1 ] [ 0 ] [
+                                                                app/migrate-classes
+                                                                    func [] [ http/listen 8443 :app/handler ]
+                                                                    func [e] [ raise e ]
+                                                            ] [ raise "SQLite foreign keys are not enabled" ]
                                                         ]
                                                         func [e] [ raise e ]
                                                 ]
@@ -2011,6 +2562,5 @@ app/start: func [] [
         ]
         func [e] [ raise e ]
 ]
-
 app/start
 ]

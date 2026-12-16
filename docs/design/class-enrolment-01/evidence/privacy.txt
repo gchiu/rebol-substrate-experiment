@@ -1,0 +1,28 @@
+PASS: P1 fresh signed-out view is locked and shows no student name
+PASS: P1 signed in shows own account
+PASS: P1 sign-out locks view and hides name/progress on phone viewport
+PASS: P1 signed-out unit list hidden
+PASS: P2 A has account-scoped local profile: learner-4o51gpk
+PASS: P2 B sees own account only, no A data
+PASS: P2 separate account-scoped profile keys for A and B
+PASS: P2 A lesson not visible to B
+PASS: P2 A returns to own account/profile and server progress restores
+PASS: P3 tab 1 queued local pending row
+PASS: P3 stale tab 1 locks on account switch and hides A name
+PASS: P3 A pending row kept after account switch
+PASS: P4 stale A CSRF and missing CSRF under B cookie return 403: {"stale":403,"staleBody":"{\"error\":\"CSRF token required\"}","missing":403,"missingBody":"{\"error\":\"CSRF token required\"}"}
+PASS: P3 A pending row uploads and appears after signing back in
+PASS: P3/P4 tab 2 locks when A signs back in and shows no A data
+PASS: P5 legacy global profile key split/removed only after target writes
+PASS: P5 guest scope preserved: ["glon-l3-profiles-v1:guest","glon-l3-profiles-v1:307"]
+PASS: P5 A receives legacy profile marker: {"id":"learner-legacyA","name":"Legacy A","marker":{"started":true,"completed":false,"lastSlide":2}}
+PASS: P5 poisoned B binding gets fresh profile, not A legacy data
+PASS: P6 online sign-in stores verifier and enrolment context: {"auth":true,"last":{"id":"307","name":"P12 A pofgyv","at":1797398153199,"enrolment":{"classId":1,"className":"English (default)","courseId":"cantonese-foundations","courseTitle":"Cantonese Foundations","editionPath":"/student/"}}}
+PASS: P6 offline locked view hides name/progress and shows unlock form: Offline
+Continue with the account saved on this browser. Enter your password to unlock its progress.
+PASS: P6 wrong offline password refused
+PASS: P6 correct offline password unlocks own profile
+PASS: P6 offline progress queued under originating account
+PASS: P6 offline progress syncs after reconnect
+PASS: P7 back/forward restore after sign-out is locked and shows no A name (nav=back_forward locked=true body=粵|Cantonese|Not signed in|Sign in to study. Nothing is saved to an account until you sign in.|LEARN|REVIEW|TUTORIAL|CLAS)
+CLASS_ENROLMENT_PRIVACY_OK checks=26

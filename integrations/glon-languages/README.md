@@ -79,6 +79,14 @@ replace its `http/listen 8443` port if another port is needed.
   `docs/design/GL-LANGUAGES-ACCOUNT-MANAGEMENT-01.md`,
   `tests/account-management-01/acceptance.py`,
   `tests/account-management-01/browser.js`.
+- Class enrolment candidate (`GL-LANGUAGES-CLASS-ENROLMENT-01`): `classroom/progress.html`
+  adds class create/rename/archive/reactivate, assign/transfer/end enrolment,
+  class selection on account creation, class/course filters and enrolment
+  counts; `student/cloud.js` derives the course from session enrolment,
+  preserves unsynchronised previous-course pending progress across transfers,
+  blocks deleted/unassigned accounts with an explanatory message, and
+  `patches/class-enrolment-app.js.patch` adds the locked panel wording. See
+  `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01.md`.
 - Corrected pilot-11 candidate (`GL-LANGUAGES-ACCOUNT-MANAGEMENT-01A`) adds
   atomic SQLite transactions, conditional verifier CAS, database-write failure
   injection coverage, unsynchronised-progress preservation through forced

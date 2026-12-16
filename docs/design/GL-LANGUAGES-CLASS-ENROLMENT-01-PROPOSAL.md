@@ -1,5 +1,12 @@
 # GL-LANGUAGES-CLASS-ENROLMENT-01 — teacher-controlled class edition assignment
 
+> **Update 2026-12-16:** operator approved the direction with the stated
+> decisions; the isolated candidate implementation and acceptance evidence are
+> in `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01.md` and
+> `docs/design/class-enrolment-01/`. This proposal remains the design record;
+> no production deployment or live database change has been made.
+
+
 Date: 2026-12-16
 Status: **design proposal only — not implemented. No schema, API, database or
 production change has been made.** Implementation requires operator approval

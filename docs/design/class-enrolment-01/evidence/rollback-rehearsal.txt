@@ -1,0 +1,50 @@
+PASS: pilot-11 synthetic server starts
+PASS: seed English student
+PASS: seed Mandarin-bound student
+PASS: seed ended-enrolment student
+PASS: eng login
+PASS: man login
+PASS: end login
+PASS: pilot-11 has no classes endpoint
+PASS: seed English progress
+PASS: seed Mandarin student pre-transfer English progress
+PASS: class-enrolment deploy preflight dry run succeeds
+PASS: dry run did not change root
+PASS: class-enrolment deploy rehearsal applies
+PASS: candidate app installed
+PASS: candidate web build installed
+PASS: deploy recorded LAST-DEPLOY-class-enrolment
+PASS: candidate rehearsal server starts after deploy
+PASS: candidate classes API works after migration
+PASS: create Mandarin class in rehearsal
+PASS: transfer p12man to Mandarin in rehearsal
+PASS: end p12end enrolment in rehearsal
+PASS: rollback refuses while Mandarin enrolment active without explicit flag
+PASS: refused rollback left candidate files untouched
+PASS: refused rollback installed no guard triggers
+PASS: explicit guarded rollback applies
+PASS: rollback restored pilot-11 app/web
+PASS: rollback installed course enrolment write guards
+PASS: forced rollback revoked non-default active sessions only (p12man)
+PASS: pilot-11 rehearsal server starts after rollback
+PASS: p12man pre-rollback session revoked
+PASS: p12eng existing session still valid after rollback
+PASS: active default-English enrolment can still save under pilot-11 + guard
+PASS: p12man can login under rollback (sessions not disabled)
+PASS: rollback guard blocks Mandarin student writing English course
+PASS: blocked rollback write left no row
+PASS: p12end can login under rollback
+PASS: rollback guard blocks unassigned student writing any course
+PASS: unassigned blocked write left no row
+PASS: rollback preserved existing English progress/SRS
+PASS: class-enrolment re-deploy succeeds
+PASS: re-deploy dropped rollback course guards
+PASS: candidate server starts after re-deploy
+PASS: p12man login after re-deploy
+PASS: p12man preserved English history accessible through API after re-deploy
+PASS: re-deployed candidate rejects old English course for Mandarin student with 403
+PASS: re-deployed candidate allows assigned Mandarin course save
+PASS: re-deployed candidate rejects unassigned student save with 403 no class assigned
+PASS: live DB and files unchanged throughout rehearsal
+PASSED 48 checks
+CLASS_ENROLMENT_ROLLBACK_REHEARSAL_OK

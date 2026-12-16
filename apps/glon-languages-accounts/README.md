@@ -75,19 +75,28 @@ Student:
 ```text
 POST /api/login          username, password
 POST /api/logout         session + CSRF
-GET  /api/session
+GET  /api/session                student + active class enrolment (courseId/editionPath)
 POST /api/account/password       current_password, new_password, confirm_password
                                  (requires session + CSRF; revokes other sessions)
-GET  /api/sync?course=…&after=…   lesson status + opaque SRS JSON, paged
+GET  /api/sync?course=…&after=…   lesson status + opaque SRS JSON, paged;
+                                  course is checked against active class enrolment
 PUT  /api/lesson?course=…&...     lesson, started, completed, slide, version;
-                                  body is the lesson's SRS JSON
+                                  body is the lesson's SRS JSON; course is
+                                  required and must match active class enrolment
 ```
 
 Teacher (put behind the existing Caddy teacher basic-auth route):
 
 ```text
-POST /api/teacher/students   username, display_name, password
-GET  /api/teacher/progress
+POST /api/teacher/students   username, display_name, password, class_id
+GET  /api/teacher/classes    editions allowlist + classes with counts
+POST /api/teacher/classes    name, course_id
+POST /api/teacher/classes/manage   class_id, action=rename|archive|reactivate
+POST /api/teacher/enrolments username, action=assign|end, class_id (assign)
+GET  /api/teacher/progress   optional class_id or course filter
+GET  /api/teacher/students   optional status and class_id (or class_id=none)
+POST /api/teacher/manage?username=...&action=reset (or edit/disable/enable)
+POST /api/teacher/hash
 POST /api/teacher/backup
 ```
 
@@ -110,6 +119,22 @@ existing `--http-bridge` single-request serialization of the SQLite
 connection. See `docs/design/GL-LANGUAGES-ACCOUNT-MANAGEMENT-01.md` and the
 corrected pilot-11 candidate report `docs/design/GL-LANGUAGES-ACCOUNT-MANAGEMENT-01A.md`.
 
+### Class enrolment (GL-LANGUAGES-CLASS-ENROLMENT-01 candidate)
+
+Additive tables `course_editions`, `classes`, `class_enrolments` and `app_meta`
+are created on startup with `PRAGMA foreign_keys=ON` verified before listening.
+One active class enrolment per student is enforced by a partial unique index;
+classes have immutable course identity from the server allowlist
+(`cantonese-foundations` at `/student/`, `yue-for-mandarin-01` at
+`/courses/mandarin/`). Existing active students are migrated once to a default
+English class using the `class_enrolment_migration_01` marker; restarting does
+not restore deliberately ended enrolments or recreate a renamed/archived default
+class. Every `/api/session` re-reads the active enrolment; `/api/sync` and
+`/api/lesson` derive/check the assigned course and return 403 for mismatch or
+missing assignment (`/api/lesson` requires an explicit course so omitted-course
+queued progress cannot be written to a new course). See
+`docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01.md`.
+
 Login failures are rate-limited per username: five failures lock that username
 for five minutes.  Keep the outer shared student basic-auth during the first
 rollout; remove it only after observing the rate limiter and migration.
@@ -130,6 +155,8 @@ changing the scheduler.
 make acct-r4-test
 # or, with an already-built binary:
 python3 tests/acct-r4/acceptance.py --glon ./glon --max-rss-mib 100
+# class enrolment candidate (migration, constraints, atomicity, rollback, Pilot-11 regressions):
+make class-enrolment-01-test
 ```
 
 The test creates 30 students, logs them in, stores lesson completion and

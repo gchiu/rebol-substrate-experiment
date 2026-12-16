@@ -1,0 +1,131 @@
+
+== migration, preserve Pilot-11 state, restart/idempotence ==
+PASS: pilot-11 creates legacy1
+PASS: pilot-11 creates legacy2
+PASS: pilot-11 creates legacy3
+PASS: legacy1 login before migration
+PASS: legacy1 progress saved under pilot-11
+PASS: legacy1 SRS/progress baseline
+PASS: legacy2 login
+PASS: pilot-11 disables legacy2
+PASS: pilot-11 temporary reset legacy3
+PASS: legacy3 temporary session before migration
+PASS: legacy3 completes forced change before migration
+PASS: additive class/enrolment schema created
+PASS: course edition allowlist seeded with paths
+PASS: default English class created
+PASS: active legacy students migrated to default class
+PASS: disabled legacy student not migrated
+PASS: student IDs/password verifiers preserved exactly
+PASS: existing session rows preserved exactly
+PASS: legacy1 progress/SRS preserved exactly
+PASS: legacy3 password state/events/progress preserved exactly
+PASS: migration marker recorded once
+PASS: pre-migration session remains valid with enrolment
+PASS: legacy1 old session reads preserved progress/SRS
+PASS: disabled legacy2 still rejected after migration
+PASS: legacy3 final password still works after migration
+PASS: default class rename works
+PASS: legacy1 enrolment intentionally ended
+PASS: restart keeps renamed default class without recreating/duplicating
+PASS: restart does not silently restore deliberately ended enrolment
+PASS: migration marker unchanged across restart
+PASS: ended-enrolment student still signed in but unassigned
+PASS: unassigned ended student rejected with 403
+PASS: ended enrolment does not disable account or password
+
+== fresh API: classes, enrolment, access enforcement, history, constraints ==
+PASS: classes endpoint requires teacher header
+PASS: classes GET rejects wrong origin via missing header? (header present GET origin check only POST)
+PASS: class create rejects foreign origin
+PASS: fresh class list has default English class and two editions
+PASS: create Mandarin class
+PASS: second class may use same course edition with distinct identity
+PASS: another English class created
+PASS: duplicate class name rejected case-insensitively
+PASS: unknown course edition rejected
+PASS: invalid class name rejected
+PASS: rename class
+PASS: rename to duplicate rejected
+PASS: archive empty class
+PASS: duplicate archived name still protected by unique constraint
+PASS: reactivate archived class
+PASS: reactivating active class rejected
+PASS: teacher creates student with explicit class
+PASS: teacher creates student in Mandarin class
+PASS: archive empty class before enrolment attempt
+PASS: assign existing student to archived class rejected
+PASS: reactivate class after archived-assignment rejection
+PASS: create student in unknown class rejected atomically
+PASS: rejected create left no student row
+PASS: create student without class uses migrated default class
+PASS: English student login
+PASS: Mandarin student login
+PASS: students see server-assigned enrolment, not selector
+PASS: student session cannot call teacher classes without teacher header
+PASS: English student saves English lesson
+PASS: English student writing Mandarin course rejected 403
+PASS: forged course rejected 403
+PASS: PUT lesson with omitted course rejected 403
+PASS: English sync returns own rows
+PASS: English sync for other course rejected 403
+PASS: Mandarin student saves Mandarin lesson
+PASS: Mandarin student writing English course rejected 403
+PASS: Mandarin student sync other course rejected 403
+PASS: class-specific student view lists only class roster
+PASS: unassigned class view supported
+PASS: class progress view filters roster/course and includes class metadata
+PASS: historical per-course teacher progress includes English student
+PASS: mismatched class+course teacher progress rejected
+PASS: unknown course teacher progress rejected
+PASS: transfer student to another course class atomically
+PASS: stale old-course save after transfer rejected 403
+PASS: stale omitted-course save after transfer rejected 403
+PASS: stale old-course sync after transfer rejected 403
+PASS: session revalidates enrolment to new class/course on every request
+PASS: new class/course starts with no old-course rows merged
+PASS: new course save works after transfer
+PASS: same-course class transfer
+PASS: same-course transfer keeps course progress
+PASS: return student to former Mandarin class
+PASS: returning to former class restores previous course progress/SRS
+PASS: historical enrolment records preserved (ended + active)
+PASS: archive class with active enrolment rejected
+PASS: end enrolment succeeds
+PASS: ended enrolment leaves signed-in account active but unassigned
+PASS: unassigned student save rejected 403
+PASS: unassigned student sync rejected 403
+PASS: ended enrolment does not disable account
+PASS: archive class after enrolment ended
+PASS: FK rejects class with unknown edition
+PASS: CHECK rejects invalid class status
+PASS: FK rejects enrolment with unknown class
+PASS: FK rejects enrolment with unknown student
+PASS: partial unique index rejects second active enrolment
+PASS: CHECK rejects ended enrolment without ended_at
+PASS: foreign_key_check clean after schema operations
+PASS: create active class for atomicity tests
+PASS: transfer failure on ending prior enrolment returns 500
+PASS: failed transfer rolls back complete snapshot
+PASS: transfer end failure: no transaction left open
+PASS: transfer failure on new enrolment (ABORT) returns 500
+PASS: failed transfer (ABORT) rolls back ending prior and leaves no partial enrolment
+PASS: transfer insert failure ABORT: no transaction left open
+PASS: transfer failure on new enrolment (ROLLBACK) returns 500
+PASS: failed transfer (ROLLBACK) rolls back ending prior and leaves no partial enrolment
+PASS: transfer insert failure ROLLBACK: no transaction left open
+PASS: create student failure on enrolment insert returns 500
+PASS: failed create rolls back student row and all enrolment state
+PASS: create student enrolment failure: no transaction left open
+PASS: duplicate username create rejected 409
+PASS: duplicate username create leaves students and enrolments unchanged
+PASS: duplicate create: no transaction left open
+PASS: admin reset succeeds under class schema
+PASS: temporary login reports must_change=1
+PASS: temporary session course sync blocked 403 password change required
+PASS: forced change succeeds and preserves enrolment
+PASS: forced change keeps class enrolment
+PASS: progress/SRS preserved across reset/change
+
+PASSED 124 checks
+CLASS_ENROLMENT_ACCEPT_OK

@@ -1,0 +1,28 @@
+--- a/student/app.js (pilot-11 baseline)
++++ b/student/app.js (GL-LANGUAGES-CLASS-ENROLMENT-01)
+@@ -745,9 +745,24 @@
+-  if (accountLocked || !current) {
+-    panel.innerHTML = '<div class="locked-note"><h2>Sign in to study</h2><p>Your lessons, review cards and progress are hidden until you sign in. Use the <strong>Cloud account</strong> panel on this page.</p><p class="fine">On a shared computer, use your own browser profile or sign out when you finish.</p></div>';
+-    return;
+-  }
++  if (accountLocked || !current) {
++    const acc = window.Cloud && Cloud.access ? Cloud.access() : null;
++    if (acc && acc.unassigned) {
++      panel.innerHTML = '<div class="locked-note"><h2>No class assigned</h2><p>No class is assigned to this account. Ask your teacher to add you to a class. Your lessons, review cards and progress are hidden until you have an active class.</p><p class="fine">You do not need to choose a language or course; your teacher controls your class.</p></div>';
++    } else if (acc && acc.editionMismatch) {
++      const title = esc(acc.courseTitle || acc.courseId || "your class edition");
++      const path = acc.editionPath ? ' Open <strong>' + esc(acc.editionPath) + '</strong> to study.' : ' Open your class edition to study.';
++      panel.innerHTML = '<div class="locked-note"><h2>Class edition</h2><p>Your class is assigned to ' + title + ' (' + esc(acc.courseId) + ').' + path + '</p><p class="fine">Progress from another edition is hidden on this page.</p></div>';
++    } else {
++      panel.innerHTML = '<div class="locked-note"><h2>Sign in to study</h2><p>Your lessons, review cards and progress are hidden until you sign in. Use the <strong>Cloud account</strong> panel on this page.</p><p class="fine">On a shared computer, use your own browser profile or sign out when you finish.</p></div>';
++    }
++    return;
++  }
+@@ -1291,7 +1306,12 @@
+-  if (accountLocked) setStatus("Signed out — sign in to study.");
++  if (accountLocked) {
++    const acc = window.Cloud && Cloud.access ? Cloud.access() : null;
++    setStatus(acc && acc.unassigned ? "No class assigned — ask your teacher."
++      : acc && acc.editionMismatch ? "Class edition assigned — open your class edition to study."
++      : "Signed out — sign in to study.");
++  }

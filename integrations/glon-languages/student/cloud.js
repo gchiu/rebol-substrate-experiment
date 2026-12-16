@@ -39,10 +39,61 @@
   let pendingRemoved = new Set();
   let settingsOpen = false;
 
+  let accessWasBlocked = false;
+
   function mustChangeStudent(student) {
     return !!(student && (student.must_change_password === true || Number(student.must_change_password) === 1));
   }
   function mustChangeSession() { return mustChangeStudent(session); }
+  function currentEnrolment() {
+    return session && session.enrolment ? session.enrolment : null;
+  }
+  function currentPageCourse() {
+    return window.__GLON_COURSE_ID ? String(window.__GLON_COURSE_ID) : "";
+  }
+  function editionMismatch() {
+    if (!session || mustChangeSession()) return false;
+    const e = currentEnrolment();
+    const page = currentPageCourse();
+    return !!(e && e.courseId && page && String(e.courseId) !== page);
+  }
+  function keyCourse(key) {
+    const text = String(key == null ? "" : key);
+    const i = text.indexOf("\u0000");
+    return i >= 0 ? text.slice(0, i) : "";
+  }
+  function activePendingKeys() {
+    const c = courseId();
+    return [...pending].filter((k) => keyCourse(k) === c);
+  }
+  function preservedPendingKeys() {
+    const c = courseId();
+    return [...pending].filter((k) => keyCourse(k) !== c);
+  }
+  function rememberEnrolment(enrolment) {
+    if (!session || session.id == null) return;
+    try {
+      const rec = lastAccount();
+      if (!rec || String(rec.id) !== String(session.id)) return;
+      rec.enrolment = enrolment || null;
+      localStorage.setItem(LAST_ACCOUNT_KEY, JSON.stringify(rec));
+    } catch (_) {}
+  }
+  function legacyOfflineEnrolment() {
+    const page = currentPageCourse() || "cantonese-foundations";
+    return {
+      classId: 0,
+      className: "",
+      courseId: page,
+      courseTitle: "",
+      editionPath: location.pathname.replace(/\/student\/?$/, "/") || "/student/",
+    };
+  }
+  function offlineEnrolmentFor(rec) {
+    if (!rec) return null;
+    if (Object.prototype.hasOwnProperty.call(rec, "enrolment")) return rec.enrolment || null;
+    return legacyOfflineEnrolment();
+  }
   function clearOfflineAuthFor(student) {
     if (!student || student.id == null) return;
     try { localStorage.removeItem(OFFLINE_AUTH_KEY + ":" + String(student.id)); } catch (_) {}
@@ -54,14 +105,25 @@
 
   function access() {
     const mustChange = mustChangeSession();
+    const enrolled = !!courseId();
+    const mismatch = editionMismatch();
+    const unassigned = !!(session && !mustChange && !enrolled);
+    const signedIn = !!(session && !locked && !mustChange && enrolled && !mismatch);
     return {
-      signedIn: !!(session && !locked && !mustChange),
+      signedIn,
       offline: !!(session && session.offline),
-      locked: !!(locked || mustChange),
+      locked: !!(locked || mustChange || unassigned || mismatch),
       mustChangePassword: mustChange,
+      unassigned,
+      editionMismatch: mismatch,
+      classId: currentEnrolment() ? currentEnrolment().classId : 0,
+      className: currentEnrolment() ? (currentEnrolment().className || "") : "",
+      courseId: courseId(),
+      courseTitle: currentEnrolment() ? (currentEnrolment().courseTitle || "") : "",
+      editionPath: currentEnrolment() ? (currentEnrolment().editionPath || "") : "",
       id: session ? String(session.id) : (boundAccountId || null),
       name: session ? (session.display_name || session.username || "") : "",
-      profileId: session && !mustChange ? localStorage.getItem(accountKey()) : null,
+      profileId: session && !mustChange && enrolled && !mismatch ? localStorage.getItem(accountKey()) : null,
     };
   }
 
@@ -189,7 +251,10 @@
   }
   function generationOf(key) { return generation.get(key) || 0; }
 
-  const courseId = () => window.__GLON_COURSE_ID || "cantonese-foundations";
+  function courseId() {
+    const e = currentEnrolment();
+    return e && e.courseId ? String(e.courseId) : "";
+  }
   const loadJSON = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key)) || fallback; }
     catch (_) { return fallback; }
@@ -219,24 +284,35 @@
       return { cls: "state-local", who: "Signed in as " + name,
         where: "Password change required before studying." };
     }
-    const n = pending.size;
+    if (!courseId()) {
+      return { cls: "state-local", who: "Signed in as " + name,
+        where: "No class assigned — ask your teacher." };
+    }
+    if (editionMismatch()) {
+      const e = currentEnrolment();
+      return { cls: "state-local", who: "Signed in as " + name,
+        where: "Class assigned to " + (e.courseTitle || e.courseId) + ". Open " + (e.editionPath || "your class edition") + "." };
+    }
+    const n = activePendingKeys().length;
+    const preserved = preservedPendingKeys().length;
     const changes = n + " change" + (n === 1 ? "" : "s");
+    const kept = preserved ? " " + preserved + " previous-course change" + (preserved === 1 ? "" : "s") + " kept on this device." : "";
     if (session.offline || offline) {
       return { cls: "state-local", who: "Signed in as " + name + " (offline)",
-        where: n ? "Saved on this device only: " + changes + " will upload when you reconnect."
-                 : "Saved on this device. Reconnect to check your account." };
+        where: (n ? "Saved on this device only: " + changes + " will upload when you reconnect."
+                 : "Saved on this device. Reconnect to check your account.") + kept };
     }
     if (n) {
       return { cls: "state-local", who: "Signed in as " + name,
-        where: "Saved on this device, not yet in your account: uploading " + changes + "…" };
+        where: "Saved on this device, not yet in your account: uploading " + changes + "…" + kept };
     }
     const q = quarantineSize();
     if (q) {
       return { cls: "state-local", who: "Signed in as " + name,
-        where: q + " save" + (q === 1 ? " was" : "s were") + " rejected and kept on this device. Ask your teacher." };
+        where: q + " save" + (q === 1 ? " was" : "s were") + " rejected and kept on this device. Ask your teacher." + kept };
     }
     const at = lastSyncedAt ? " (" + new Date(lastSyncedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ")" : "";
-    return { cls: "state-synced", who: "Signed in as " + name, where: "\u2713 Saved to your account" + at };
+    return { cls: "state-synced", who: "Signed in as " + name, where: "\u2713 Saved to your account" + at + kept };
   }
   function renderBadge() {
     let el = document.getElementById("account-badge");
@@ -266,9 +342,12 @@
     let data = null;
     try { data = text ? JSON.parse(text) : null; } catch (_) {}
     if (!r.ok) {
-      const err = new Error((data && data.error) || ("HTTP " + r.status));
+      const msg = (data && data.error) || ("HTTP " + r.status);
+      const err = new Error(msg);
       err.status = r.status;
-      if (r.status === 403 && /^\/api\/(sync|lesson)/.test(path) && boundAccountId) {
+      err.code = msg;
+      err.enrolmentForbidden = r.status === 403 && /course|class|enrol|assigned/i.test(msg);
+      if (r.status === 403 && /^\/api\/(sync|lesson)/.test(path) && boundAccountId && !err.enrolmentForbidden) {
         lockTab("This tab is signed in as a different student. Sign in again to continue.");
       }
       throw err;
@@ -301,7 +380,7 @@
       return;
     }
     if (!bindAccount(student)) return;
-    session = student;
+    session = Object.assign({}, student, { enrolment: d.enrolment || null });
     csrf = d.csrf || "";
     if (mustChangeStudent(student)) {
       clearOfflineAuthFor(student);
@@ -309,7 +388,7 @@
       pendingRemoved = new Set();
       previous = new Map();
       generation.clear();
-      writeMarker(student, false);
+      writeMarker(session, false);
       lastVerify = Date.now();
       return;
     }
@@ -318,18 +397,38 @@
     previous = new Map();
     generation.clear();
     localStorage.setItem(SESSION_STUDENT_KEY, String(session.id));
-    // The account's own profile is the active one for this page load.
-    L.setActive(linkedProfile().id);
+    if (d.enrolment && d.enrolment.courseId) rememberEnrolment(d.enrolment);
+    else clearOfflineAuthFor(student);
+    // The account's own profile is the active one only for its assigned edition.
+    if (courseId() && !editionMismatch()) L.setActive(linkedProfile().id);
     writeMarker(session, false);
     lastVerify = Date.now();
   }
 
-  async function verifyAccount() {
+  function handleCourseChange(oldCourse) {
+    const nowCourse = courseId();
+    if (oldCourse !== nowCourse) {
+      persistPending();
+      pending = loadPending();
+      pendingRemoved = new Set();
+      previous = new Map();
+      generation.clear();
+      if (nowCourse && !editionMismatch()) {
+        try {
+          const p = linkedProfile();
+          if (p) previous = snapshot(L.loadProfiles(), p);
+        } catch (_) {}
+      }
+    }
+    return oldCourse !== nowCourse;
+  }
+
+  async function verifyAccount(force) {
     if (locked) return false;
     if (!session || !boundAccountId) return false;
     if (offline) return true;
     const now = Date.now();
-    if (now - lastVerify < 10000) return true;
+    if (!force && now - lastVerify < 10000) return true;
     try {
       const d = await api("/api/session");
       const student = d && d.student ? d.student : null;
@@ -337,6 +436,36 @@
       if (!student || String(student.id) !== boundAccountId) {
         lockTab("Another student signed in on this device. Sign in again to continue.");
         return false;
+      }
+      if (mustChangeStudent(student)) {
+        session = Object.assign({}, student, { enrolment: d.enrolment || null });
+        csrf = d.csrf || csrf;
+        return false;
+      }
+      const oldCourse = courseId();
+      session = Object.assign({}, student, { enrolment: d.enrolment || null });
+      csrf = d.csrf || csrf;
+      if (d.enrolment && d.enrolment.courseId) rememberEnrolment(d.enrolment);
+      else clearOfflineAuthFor(student);
+      const changed = handleCourseChange(oldCourse);
+      if (changed) {
+        setStatus(access().signedIn
+          ? "Class updated. Showing this class's assigned course."
+          : badgeState().where);
+        renderUI();
+      }
+      if (!access().signedIn) {
+        if (!accessWasBlocked) {
+          accessWasBlocked = true;
+          window.dispatchEvent(new CustomEvent("glon-account-locked", { detail: { reason: badgeState().where } }));
+        }
+        showBlockedMain(badgeState().where);
+        return false;
+      }
+      if (accessWasBlocked) {
+        accessWasBlocked = false;
+        renderUI();
+        window.dispatchEvent(new CustomEvent("glon-account-ready"));
       }
       return true;
     } catch (_) {
@@ -353,11 +482,23 @@
         lockTab("Sign in again to continue.");
         return false;
       }
-      session = student;
+      const oldCourse = courseId();
+      session = Object.assign({}, student, { enrolment: d.enrolment || null });
       csrf = d.csrf || "";
       offline = false;
       lastVerify = Date.now();
-      writeMarker(student, false);
+      if (d.enrolment && d.enrolment.courseId) rememberEnrolment(d.enrolment);
+      else clearOfflineAuthFor(student);
+      handleCourseChange(oldCourse);
+      writeMarker(session, false);
+      if (!access().signedIn) {
+        const reason = badgeState().where;
+        setStatus(reason);
+        renderUI();
+        window.dispatchEvent(new CustomEvent("glon-account-locked", { detail: { reason } }));
+        showBlockedMain(reason);
+        return false;
+      }
       setStatus("Back online. Syncing…");
       renderUI();
       return true;
@@ -503,6 +644,53 @@
       ui.append(status);
       return;
     }
+    if (session && !courseId()) {
+      ui.innerHTML = "";
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap";
+      const who = document.createElement("strong");
+      who.textContent = "Signed in as " + (session.display_name || session.username);
+      const out = document.createElement("button");
+      out.type = "button"; out.className = "btn small"; out.textContent = "Sign out"; out.onclick = logout;
+      row.append(who, out);
+      const msg = document.createElement("div");
+      msg.className = "cloud-status";
+      msg.style.cssText = "color:#9a2f1f;font-size:.9rem;margin-top:.35rem";
+      msg.textContent = "No class assigned to this account. Ask your teacher to add you to a class. Your progress is hidden until you have an active class.";
+      const notice = document.createElement("div");
+      notice.className = "cloud-notice";
+      notice.style.cssText = "color:#5d6b82;font-size:.8rem;margin-top:.35rem";
+      notice.textContent = TEACHER_NOTICE;
+      ui.append(row, msg, notice);
+      return;
+    }
+    if (session && editionMismatch()) {
+      ui.innerHTML = "";
+      const e = currentEnrolment();
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap";
+      const who = document.createElement("strong");
+      who.textContent = "Signed in as " + (session.display_name || session.username);
+      const out = document.createElement("button");
+      out.type = "button"; out.className = "btn small"; out.textContent = "Sign out"; out.onclick = logout;
+      row.append(who, out);
+      const msg = document.createElement("div");
+      msg.className = "cloud-status";
+      msg.style.cssText = "color:#9a2f1f;font-size:.9rem;margin-top:.35rem";
+      msg.textContent = "Your class is assigned to " + (e.courseTitle || e.courseId) + " (" + e.courseId + "). ";
+      if (e.editionPath) {
+        const link = document.createElement("a");
+        link.href = e.editionPath;
+        link.textContent = "Open " + e.editionPath;
+        msg.append(link);
+      }
+      const notice = document.createElement("div");
+      notice.className = "cloud-notice";
+      notice.style.cssText = "color:#5d6b82;font-size:.8rem;margin-top:.35rem";
+      notice.textContent = TEACHER_NOTICE;
+      ui.append(row, msg, notice);
+      return;
+    }
     if (session) {
       ui.innerHTML = "";
       const row = document.createElement("div");
@@ -540,7 +728,13 @@
       notice.className = "cloud-notice";
       notice.style.cssText = "color:#5d6b82;font-size:.8rem;margin-top:.35rem";
       notice.textContent = TEACHER_NOTICE;
-      ui.append(row, status, notice);
+      const e = currentEnrolment();
+      const classInfo = document.createElement("div");
+      classInfo.className = "cloud-enrolment";
+      classInfo.style.cssText = "color:#5d6b82;font-size:.8rem;margin-top:.25rem";
+      classInfo.textContent = "Class: " + ((e && e.className) || "—") + " · Course edition: " +
+        ((e && (e.courseTitle || e.courseId)) || courseId());
+      ui.append(row, status, classInfo, notice);
       if (settingsOpen && !session.offline) ui.append(buildPasswordPanel(false));
       return;
     }
@@ -559,13 +753,15 @@
     if (offline) {
       const rec = lastAccount();
       const saved = rec && localStorage.getItem(OFFLINE_AUTH_KEY + ":" + rec.id);
+      const offlineEnrolment = saved ? offlineEnrolmentFor(rec) : null;
+      const canUnlock = !!(saved && offlineEnrolment && offlineEnrolment.courseId);
       title.innerHTML = "<strong>Offline</strong><div style='color:#5d6b82;font-size:.85rem'>" +
-        (saved
+        (canUnlock
           ? "Continue with the account saved on this browser. Enter your password to unlock its progress."
           : "Connect to the internet to sign in. Offline progress stays hidden.") + "</div>";
       title.append(notice);
       ui.append(title);
-      if (saved) {
+      if (canUnlock) {
         const form = document.createElement("form");
         form.style.cssText = "display:flex;gap:.3rem;margin-top:.45rem";
         const pass = document.createElement("input");
@@ -584,17 +780,25 @@
           boundAccountId = String(rec.id);
           locked = false;
           offline = true;
-          session = { id: rec.id, display_name: rec.name, username: rec.name, offline: true };
+          session = { id: rec.id, display_name: rec.name, username: rec.name, offline: true, enrolment: offlineEnrolment };
           csrf = "";
           L.setStorageAccount(boundAccountId);
           pending = loadPending();
           previous = new Map();
           generation.clear();
-          L.setActive(linkedProfile().id);
+          if (courseId() && !editionMismatch()) L.setActive(linkedProfile().id);
           writeMarker(session, true);
-          setStatus("Offline - progress is saved on this device and will sync when you reconnect.");
-          renderUI();
-          window.dispatchEvent(new CustomEvent("glon-account-ready"));
+          if (access().signedIn) {
+            setStatus("Offline - progress is saved on this device and will sync when you reconnect.");
+            renderUI();
+            window.dispatchEvent(new CustomEvent("glon-account-ready"));
+          } else {
+            const reason = badgeState().where;
+            setStatus(reason);
+            renderUI();
+            window.dispatchEvent(new CustomEvent("glon-account-locked", { detail: { reason } }));
+            showBlockedMain(reason);
+          }
         };
         ui.append(form);
       }
@@ -680,6 +884,7 @@
     const rows = {};
     const encoder = new TextEncoder();
     const prefix = coursePrefix();
+    if (!prefix) return rows;
     for (const [key, modalities] of Object.entries(profile.items || {})) {
       if (!key.startsWith(prefix)) continue;
       const hash = srsHash(key);
@@ -1171,6 +1376,7 @@
     const map = new Map();
     if (!profile) return map;
     const course = courseId();
+    if (!course) return map;
     const c = courseOf(profile, course, false);
     const lessons = new Set(Object.keys((c && c.lessonProgress) || {}));
     for (const k of Object.keys(profile.items || {})) {
@@ -1192,7 +1398,7 @@
   }
 
   function queueChanges(profiles) {
-    if (!session || locked || suppress || mustChangeSession()) return;
+    if (!session || locked || suppress || mustChangeSession() || !courseId() || editionMismatch()) return;
     const profile = linkedProfile();
     const currentMap = snapshot(profiles, profile);
     for (const [key, sig] of currentMap) {
@@ -1220,8 +1426,17 @@
 
   async function flush() {
     if (!session || locked || mustChangeSession()) return;
+    if (!courseId() || editionMismatch()) { renderUI(); return; }
     if (!(await verifyAccount())) return;
-    if (!pending.size) { setStatus(quarantineSize() ? "Cloud: " + quarantineSize() + " rejected save(s) quarantined." : "Synced."); return; }
+    if (!courseId() || editionMismatch()) { renderUI(); return; }
+    const keys = activePendingKeys();
+    const preservedAtStart = preservedPendingKeys().length;
+    if (!keys.length) {
+      setStatus(preservedAtStart
+        ? `Synced current course. ${preservedAtStart} previous-course change${preservedAtStart === 1 ? "" : "s"} kept on this device.`
+        : (quarantineSize() ? "Cloud: " + quarantineSize() + " rejected save(s) quarantined." : "Synced."));
+      return;
+    }
     if (flushing) { flushAgain = true; return; }
     flushing = true;
     flushAgain = false;
@@ -1229,11 +1444,12 @@
     let madeProgress = false;
     let failed = false;
     try {
-      const keys = Array.from(pending);
       for (const key of keys) {
+        if (!session || locked || mustChangeSession()) break;
         const parts = key.split("\u0000");
         const course = parts[0], lesson = parts[1];
         if (!lesson) { removePending(key); persistPending(); continue; }
+        if (course !== courseId()) continue;
         const gen = generationOf(key);
         try {
           // Reload before every row so a save made during the previous await is
@@ -1262,6 +1478,21 @@
             continue;
           }
           if (e.status === 403) {
+            if (locked) break;
+            if (e.enrolmentForbidden) {
+              await verifyAccount(true);
+              if (!access().signedIn || !courseId() || editionMismatch()) {
+                const kept = pending.size;
+                setStatus(badgeState().where + (kept ? ` ${kept} change${kept === 1 ? "" : "s"} kept on this device.` : ""));
+                break;
+              }
+              if (course !== courseId()) {
+                setStatus("Class changed; previous-course changes kept on this device.");
+                break;
+              }
+              setStatus("Save rejected for the current class; change kept on this device. " + e.message);
+              break;
+            }
             lockTab("This tab is signed in as a different student. Sign in again to continue.");
             break;
           }
@@ -1273,17 +1504,27 @@
           break;
         }
       }
-      if (!pending.size && !quarantineSize()) {
-        retryMs = 1000;
-        setStatus("Synced.");
+      const activeLeft = activePendingKeys().length;
+      const preservedLeft = preservedPendingKeys().length;
+      if (!activeLeft) {
+        if (!preservedLeft && !quarantineSize()) {
+          retryMs = 1000;
+          setStatus("Synced.");
+        } else if (quarantineSize()) {
+          retryMs = 1000;
+          setStatus("Cloud: " + quarantineSize() + " rejected save(s) quarantined; other changes synced.");
+        } else {
+          retryMs = 1000;
+          setStatus(`Synced current course. ${preservedLeft} previous-course change${preservedLeft === 1 ? "" : "s"} kept on this device.`);
+        }
       } else if (quarantineSize()) {
-        setStatus("Cloud: " + quarantineSize() + " rejected save(s) quarantined; other changes synced.");
+        setStatus("Cloud: " + quarantineSize() + " rejected save(s) quarantined; other changes pending.");
       } else {
-        setStatus(`Cloud save pending — ${pending.size} change${pending.size === 1 ? "" : "s"} will retry.`);
+        setStatus(`Cloud save pending — ${activeLeft} change${activeLeft === 1 ? "" : "s"} will retry.`);
       }
     } finally {
       flushing = false;
-      if (pending.size) {
+      if (activePendingKeys().length) {
         clearTimeout(timer);
         const delay = madeProgress && !failed ? 50 : retryMs;
         if (!madeProgress || failed) retryMs = Math.min(30000, retryMs * 2);
@@ -1291,22 +1532,63 @@
       }
       if (flushAgain) {
         flushAgain = false;
-        if (pending.size) setTimeout(flush, 0);
+        if (activePendingKeys().length) setTimeout(flush, 0);
       }
     }
   }
 
   async function syncNow() {
     if (!session || locked || mustChangeSession()) return;
+    if (!courseId() || editionMismatch()) { renderUI(); return; }
     if (session.offline) {
       const resumed = await resumeOnline();
-      if (!resumed) { setStatus("Still offline. Saved changes will sync when the connection returns."); return; }
+      if (!resumed) {
+        if (!offline && !access().signedIn) { renderUI(); return; }
+        setStatus("Still offline. Saved changes will sync when the connection returns.");
+        return;
+      }
     }
     if (!(await verifyAccount())) return;
+    if (!courseId() || editionMismatch()) { renderUI(); return; }
     setStatus("Syncing…");
-    await pullMerge(true);
+    try {
+      await pullMerge(true);
+    } catch (e) {
+      if (e && e.enrolmentForbidden) {
+        await verifyAccount(true);
+        renderUI();
+        return;
+      }
+      throw e;
+    }
     await flush();
-    if (!pending.size && !quarantineSize()) setStatus("Synced.");
+    const activeLeft = activePendingKeys().length;
+    const preservedLeft = preservedPendingKeys().length;
+    if (!activeLeft && !quarantineSize()) {
+      setStatus(preservedLeft
+        ? `Synced current course. ${preservedLeft} previous-course change${preservedLeft === 1 ? "" : "s"} kept on this device.`
+        : "Synced.");
+    }
+  }
+
+  function showBlockedMain(message) {
+    setTimeout(() => {
+      try {
+        if (!session || access().signedIn) return;
+        const main = document.getElementById("main-panel");
+        if (!main) return;
+        main.innerHTML = "";
+        const note = document.createElement("div");
+        note.className = "locked-note";
+        const h = document.createElement("h2");
+        h.textContent = !courseId() ? "No class assigned" : "Class edition";
+        const p = document.createElement("p");
+        p.textContent = message;
+        note.append(h, p);
+        main.append(note);
+        setStatus(message);
+      } catch (_) {}
+    }, 60);
   }
 
   async function start() {
@@ -1315,8 +1597,10 @@
       await checkSession();
       if (locked) { renderUI(); return; }
       if (!session) {
+        accessWasBlocked = false;
+        // ensureUI() already rendered the login form; update its status in
+        // place so a student typing during the session check is not wiped.
         setStatus("Sign in to study. Progress is hidden until you sign in.");
-        renderUI();
         window.dispatchEvent(new CustomEvent("glon-account-ready"));
         return;
       }
@@ -1326,9 +1610,33 @@
         window.dispatchEvent(new CustomEvent("glon-account-locked", { detail: { reason: "Password change required." } }));
         return;
       }
+      if (!courseId()) {
+        const reason = "No class assigned. Ask your teacher to add you to a class.";
+        accessWasBlocked = true;
+        setStatus(reason);
+        renderUI();
+        window.dispatchEvent(new CustomEvent("glon-account-locked", { detail: { reason } }));
+        showBlockedMain(reason);
+        return;
+      }
+      if (editionMismatch()) {
+        const e = currentEnrolment();
+        const reason = "Your class is assigned to " + (e.courseTitle || e.courseId) + ". Open " + (e.editionPath || "your class edition") + ".";
+        accessWasBlocked = true;
+        setStatus(reason);
+        renderUI();
+        window.dispatchEvent(new CustomEvent("glon-account-locked", { detail: { reason } }));
+        showBlockedMain(reason);
+        return;
+      }
       await pullMerge(true);
-      setStatus(pending.size ? "Cloud progress loaded; pending changes queued." : (quarantineSize() ? "Cloud: " + quarantineSize() + " rejected save(s) quarantined." : "Cloud progress loaded."));
-      if (pending.size) { retryMs = 1000; setTimeout(flush, 200); }
+      accessWasBlocked = false;
+      const activeCount = activePendingKeys().length;
+      const preservedCount = preservedPendingKeys().length;
+      setStatus(activeCount ? "Cloud progress loaded; pending changes queued." :
+        (quarantineSize() ? "Cloud: " + quarantineSize() + " rejected save(s) quarantined." :
+          (preservedCount ? `Cloud progress loaded. ${preservedCount} previous-course change${preservedCount === 1 ? "" : "s"} kept on this device.` : "Cloud progress loaded.")));
+      if (activeCount) { retryMs = 1000; setTimeout(flush, 200); }
       renderUI();
     } catch (e) {
       if (offline) {
@@ -1337,8 +1645,13 @@
         window.dispatchEvent(new CustomEvent("glon-account-ready"));
         return;
       }
+      if (e && e.enrolmentForbidden) {
+        await verifyAccount(true);
+        renderUI();
+        return;
+      }
       setStatus("Cloud: " + e.message);
-      if (pending.size) { retryMs = 1000; setTimeout(flush, 1500); }
+      if (activePendingKeys().length) { retryMs = 1000; setTimeout(flush, 1500); }
       renderUI();
     }
   }
@@ -1375,6 +1688,8 @@
   window.Cloud = {
     start, pullMerge, flush, syncNow, login: null, logout, access,
     pendingCount: () => pending.size,
+    activePendingCount: () => activePendingKeys().length,
+    preservedPendingCount: () => preservedPendingKeys().length,
     quarantineCount: () => loadJSON(QUARANTINE_KEY, []).length,
     pendingKeys: () => [...pending],
     status: () => statusText,
