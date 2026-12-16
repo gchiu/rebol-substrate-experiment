@@ -1,4 +1,4 @@
-PASS: isolated server started on loopback port 49165
+PASS: isolated server started on loopback port 58771
 PASS: teacher list requires internal teacher header
 PASS: password change requires authentication
 PASS: new password-state and event tables created idempotently

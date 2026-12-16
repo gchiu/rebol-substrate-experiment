@@ -1,0 +1,16 @@
+PASS: check rejects shared mutable script/config inode
+PASS: check accepts shared immutable asset
+PASS: ensure breaks mutable hardlinks and passes check
+PASS: mutable script now independent nlink 1
+PASS: mutable curriculum now independent nlink 1
+PASS: immutable asset remains hardlinked across roots
+PASS: editing independent preview script leaves base unchanged
+PASS: post-ensure check passes
+PASS: check rejects shared database inode
+PASS: ensure makes database copy independent
+PASS: check rejects mutable symlink
+PASS: ensure refuses mutable symlink safely
+PASS: real isolated class-enrolment preview passes mutable isolation check
+PASS: isolated preview database has independent inode
+PASSED 14 checks
+CLASS_ENROLMENT_ISOLATION_OK

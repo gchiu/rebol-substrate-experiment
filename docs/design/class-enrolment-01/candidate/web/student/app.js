@@ -749,9 +749,15 @@ function renderMain() {
     if (acc && acc.unassigned) {
       panel.innerHTML = '<div class="locked-note"><h2>No class assigned</h2><p>No class is assigned to this account. Ask your teacher to add you to a class. Your lessons, review cards and progress are hidden until you have an active class.</p><p class="fine">You do not need to choose a language or course; your teacher controls your class.</p></div>';
     } else if (acc && acc.editionMismatch) {
+      const list = acc.authorisedCourses || [];
+      const labels = list.map((c) => (c.kind === "primary" ? "Primary class: " : "Supplementary self-study: ") + (c.courseTitle || c.courseId) + (c.editionPath ? " (" + c.editionPath + ")" : "")).join(" · ");
       const title = esc(acc.courseTitle || acc.courseId || "your class edition");
-      const path = acc.editionPath ? ' Open <strong>' + esc(acc.editionPath) + '</strong> to study.' : ' Open your class edition to study.';
-      panel.innerHTML = '<div class="locked-note"><h2>Class edition</h2><p>Your class is assigned to ' + title + ' (' + esc(acc.courseId) + ').' + path + '</p><p class="fine">Progress from another edition is hidden on this page.</p></div>';
+      if (list.length > 1) {
+        panel.innerHTML = '<div class="locked-note"><h2>Class editions</h2><p>Your authorised course editions: ' + esc(labels) + '. Open your class or supplementary edition to study.</p><p class="fine">Progress from another edition is hidden on this page.</p></div>';
+      } else {
+        const path = acc.editionPath ? ' Open <strong>' + esc(acc.editionPath) + '</strong> to study.' : ' Open your class edition to study.';
+        panel.innerHTML = '<div class="locked-note"><h2>Class edition</h2><p>Your class is assigned to ' + title + ' (' + esc(acc.courseId) + ').' + path + '</p><p class="fine">Progress from another edition is hidden on this page.</p></div>';
+      }
     } else {
       panel.innerHTML = '<div class="locked-note"><h2>Sign in to study</h2><p>Your lessons, review cards and progress are hidden until you sign in. Use the <strong>Cloud account</strong> panel on this page.</p><p class="fine">On a shared computer, use your own browser profile or sign out when you finish.</p></div>';
     }

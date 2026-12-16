@@ -3,8 +3,12 @@
 > **Update 2026-12-16:** operator approved the direction with the stated
 > decisions; the isolated candidate implementation and acceptance evidence are
 > in `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01.md` and
-> `docs/design/class-enrolment-01/`. This proposal remains the design record;
-> no production deployment or live database change has been made.
+> `docs/design/class-enrolment-01/`. The same Pilot-12 candidate was extended
+> by GL-LANGUAGES-CLASS-ENROLMENT-01A (supplementary self-study access and
+> preview mutable-inode isolation hardening): see
+> `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01A.md`. This proposal remains the
+> original design record; no production deployment or live database change
+> has been made.
 
 
 Date: 2026-12-16

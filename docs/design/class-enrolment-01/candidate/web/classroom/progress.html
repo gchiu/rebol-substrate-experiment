@@ -41,7 +41,7 @@ select,input{margin:.15rem;padding:.25rem}
   <label>Course history <select id="progress-course"><option value="">Active class course</option></select></label>
 </div>
 <table>
-  <thead><tr><th>Student</th><th>Active class</th><th>Course edition</th><th>Started</th><th>Completed</th><th>Last update</th></tr></thead>
+  <thead><tr><th>Student</th><th>Active class</th><th>Progress course</th><th>Started</th><th>Completed</th><th>Last update</th></tr></thead>
   <tbody id="rows"></tbody>
 </table>
 
@@ -61,7 +61,7 @@ select,input{margin:.15rem;padding:.25rem}
   </label>
 </div>
 <table>
-  <thead><tr><th>Student</th><th>Status</th><th>Active class / course edition</th><th>Actions</th></tr></thead>
+  <thead><tr><th>Student</th><th>Status</th><th>Primary class / course edition</th><th>Supplementary self-study</th><th>Actions</th></tr></thead>
   <tbody id="manage-rows"></tbody>
 </table>
 
@@ -275,12 +275,13 @@ window.loadProgress = async function () {
       label = "course history: " + (e ? editionLabel(e) : progressCourseId);
     }
     status.textContent = d.students.length + " active students · " + label;
+    const historyEdition = progressCourseId ? classData.editions.find((e) => e.course_id === progressCourseId) : null;
     for (const s of d.students) {
       const tr = document.createElement("tr");
       const vals = [
         s.display_name || s.username,
-        s.class_id ? s.class_name : "Unassigned",
-        s.course_id ? ((s.course_title || s.course_id) + " (" + s.course_id + ")") : "—",
+        s.class_id ? (s.class_name + (s.course_id ? " (" + s.course_id + ")" : "")) : "Unassigned",
+        historyEdition ? editionLabel(historyEdition) : (s.course_id ? ((s.course_title || s.course_id) + " (" + s.course_id + ")") : "—"),
         s.started,
         s.completed,
         s.last_updated ? new Date(s.last_updated * 1000).toLocaleString() : "—",
@@ -314,8 +315,46 @@ window.loadStudents = async function () {
       const st = document.createElement("td"); st.textContent = s.status;
       const cls = document.createElement("td");
       cls.textContent = s.class_id
-        ? (s.class_name + " — " + (s.course_title || s.course_id) + " (" + s.course_id + ")")
+        ? ("Primary: " + s.class_name + " — " + (s.course_title || s.course_id) + " (" + s.course_id + ")")
         : "Unassigned";
+      const sup = document.createElement("td");
+      const supList = s.supplementary || [];
+      for (const g of supList) {
+        const item = document.createElement("div");
+        item.className = "sup-item";
+        const label = document.createElement("span");
+        label.textContent = (g.courseTitle || g.courseId) + " (" + g.courseId + ")";
+        const revoke = document.createElement("button");
+        revoke.textContent = "Revoke";
+        revoke.onclick = async () => {
+          if (!confirm("Revoke supplementary access to " + (g.courseTitle || g.courseId) + " for " + s.username + "? Historical progress is kept.")) return;
+          try {
+            await teacherApi("/api/teacher/supplementary?" + new URLSearchParams({ action: "revoke", grant_id: String(g.id) }), { method: "POST", body: "" });
+            await reloadAll();
+          } catch (e) { setManageStatus("Failed: " + e.message, true); }
+        };
+        item.append(label, document.createTextNode(" "), revoke);
+        sup.append(item);
+      }
+      const supSelect = document.createElement("select");
+      supSelect.className = "supplementary-course";
+      fillEditionSelect(supSelect, "Grant supplementary…");
+      const supGrant = document.createElement("button");
+      supGrant.textContent = "Grant access";
+      supGrant.onclick = async () => {
+        if (!supSelect.value) { setManageStatus("Choose a course edition to grant to " + s.username + ".", true); return; }
+        try {
+          await teacherApi("/api/teacher/supplementary?" + new URLSearchParams({ username: s.username, action: "grant", course_id: supSelect.value }), { method: "POST", body: "" });
+          await reloadAll();
+        } catch (e) { setManageStatus("Failed: " + e.message, true); }
+      };
+      sup.append(supSelect, document.createTextNode(" "), supGrant);
+      if (!supList.length) {
+        const none = document.createElement("div");
+        none.className = "fine";
+        none.textContent = "None";
+        sup.prepend(none);
+      }
       const act = document.createElement("td");
       const edit = document.createElement("button");
       edit.textContent = "Edit";
@@ -373,7 +412,7 @@ window.loadStudents = async function () {
       act.append(edit, document.createTextNode(" "), toggle, document.createTextNode(" "), reset,
         document.createTextNode(" "), assign, document.createTextNode(" "), end);
       act.append(classSelect);
-      tr.append(name, st, cls, act); body.append(tr);
+      tr.append(name, st, cls, sup, act); body.append(tr);
     }
     setManageStatus("Showing " + d.students.length + " " + (manageFilter === "active" ? "active" : manageFilter === "inactive" ? "archived or disabled" : "") +
       " of " + d.total + " accounts (" + d.active + " active)");

@@ -51,16 +51,23 @@ say "preflight ok: live $OLD, candidate $NEW, ${avail} MB free"
 say "plan: build $NEWWEB; back up app and DB; drop rollback guards; swap app/web; start; smoke test"
 [ "$APPLY" = "--apply" ] || { say "dry run: nothing changed"; exit 0; }
 
-# ---- build the new tree beside live (hard links; replaced files are unlinked copies)
+# ---- build the new tree beside live
+# Share immutable assets only. Before any mutable file is modified, every
+# mutable file in NEWWEB must have an independent inode (checked/ensured by the
+# automated isolation tool; live files are untouched at this point).
 [ ! -e "$NEWWEB" ] || fail "$NEWWEB already exists"
+ISO_TOOL=$(cd "$(dirname "$0")/../../../.." && pwd)/scripts/glon_mutable_isolation.py
+[ -f "$ISO_TOOL" ] || fail "missing isolation check tool: $ISO_TOOL"
 cp -al "$S/web" "$NEWWEB"
 for f in classroom/progress.html student/app.js student/cloud.js student/index.html student/style.css version.js sw.js; do
   cp --remove-destination "$SRC/candidate/web/$f" "$NEWWEB/$f"
 done
+python3 "$ISO_TOOL" ensure "$NEWWEB" --compare "$S/web" || fail "mutable inode isolation check failed (live untouched)"
 for f in author/index.html classroom/index.html classroom/review.html classroom/substitution.html demo/index.html \
          deploy-meta.json index.html preview.html style.css sw-demo.js student/manifest.webmanifest student/tutorial.html; do
   [ -f "$NEWWEB/$f" ] && sed -i "s/$OLD/$NEW/g" "$NEWWEB/$f"
 done
+python3 "$ISO_TOOL" check "$NEWWEB" >/dev/null || fail "post-edit mutable isolation check failed"
 if grep -rl "$OLD" "$NEWWEB" --include=*.html --include=*.js --include=*.json --include=*.webmanifest --include=*.css \
   | grep -v -e '/tutorial.bak-' -e 'TESTED-BUILD.json'; then
   fail "old build string left in $NEWWEB (live untouched)"
@@ -96,6 +103,7 @@ chmod 600 "$S/backups/accounts-pre-class-enrolment-$TS.db"
 
 # ---- swap and start
 cp --remove-destination "$SRC/candidate/app9457.glon" "$S/app9457.glon"
+[ "$(stat -c %h "$S/app9457.glon")" = "1" ] || fail "app9457.glon does not have an independent inode"
 mv "$S/web" "$S/web.pre-class-enrolment-$TS"
 mv "$NEWWEB" "$S/web"
 echo "$TS" > "$S/LAST-DEPLOY-class-enrolment"

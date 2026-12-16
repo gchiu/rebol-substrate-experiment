@@ -86,7 +86,16 @@ replace its `http/listen 8443` port if another port is needed.
   preserves unsynchronised previous-course pending progress across transfers,
   blocks deleted/unassigned accounts with an explanatory message, and
   `patches/class-enrolment-app.js.patch` adds the locked panel wording. See
-  `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01.md`.
+  `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01.md`. The 01A supplementary
+  extension adds teacher grant/revoke supplementary self-study access per
+  student; `student/cloud.js` lists primary + teacher-authorised supplementary
+  courses as links (no general selector; one-course students keep the simple
+  view), syncs each course separately with per-course pending/offline
+  preservation across revocation/regrant; dashboard adds supplementary grant
+  controls and historical progress course column. See
+  `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01A.md`. Preview/deployment scripts
+  follow `docs/design/GL-LANGUAGES-PREVIEW-ISOLATION-RULE.md` and use
+  `scripts/glon_mutable_isolation.py`.
 - Corrected pilot-11 candidate (`GL-LANGUAGES-ACCOUNT-MANAGEMENT-01A`) adds
   atomic SQLite transactions, conditional verifier CAS, database-write failure
   injection coverage, unsynchronised-progress preservation through forced

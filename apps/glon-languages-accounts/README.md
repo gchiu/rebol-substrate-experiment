@@ -75,7 +75,7 @@ Student:
 ```text
 POST /api/login          username, password
 POST /api/logout         session + CSRF
-GET  /api/session                student + active class enrolment (courseId/editionPath)
+GET  /api/session                student + primary class enrolment + supplementaryCourses
 POST /api/account/password       current_password, new_password, confirm_password
                                  (requires session + CSRF; revokes other sessions)
 GET  /api/sync?course=…&after=…   lesson status + opaque SRS JSON, paged;
@@ -93,6 +93,8 @@ GET  /api/teacher/classes    editions allowlist + classes with counts
 POST /api/teacher/classes    name, course_id
 POST /api/teacher/classes/manage   class_id, action=rename|archive|reactivate
 POST /api/teacher/enrolments username, action=assign|end, class_id (assign)
+POST /api/teacher/supplementary username, action=grant|revoke,
+                              course_id (grant/revoke by user+course) or grant_id (revoke)
 GET  /api/teacher/progress   optional class_id or course filter
 GET  /api/teacher/students   optional status and class_id (or class_id=none)
 POST /api/teacher/manage?username=...&action=reset (or edit/disable/enable)
@@ -134,6 +136,21 @@ class. Every `/api/session` re-reads the active enrolment; `/api/sync` and
 missing assignment (`/api/lesson` requires an explicit course so omitted-course
 queued progress cannot be written to a new course). See
 `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01.md`.
+
+### Supplementary self-study access (GL-LANGUAGES-CLASS-ENROLMENT-01A)
+
+Additive table `supplementary_course_access` (`student_id`/`course_id` FKs,
+active|revoked, granted_at/revoked_at/granted_by/revoked_by, CHECK timestamp
+consistency, partial unique index one active grant per student+course, history
+rows retained) is created with `CREATE TABLE/INDEX IF NOT EXISTS`. Authorisation
+for `/api/sync`/`/api/lesson` is the union of the active primary class course
+and active supplementary grants; explicit course remains required for writes,
+and omitted reads use primary only. `/api/session` exposes
+`supplementaryCourses: [{courseId,courseTitle,editionPath,grantId}]`; the
+teacher student list includes active `supplementary` grants. Grant/revoke keep
+primary class membership and all historical progress/SRS; revoking denies
+read/sync and writes with 403 while preserving rows, and regranting restores
+previous progress. See `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01A.md`.
 
 Login failures are rate-limited per username: five failures lock that username
 for five minutes.  Keep the outer shared student basic-auth during the first

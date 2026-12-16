@@ -1416,7 +1416,9 @@ class-enrolment-01-test:
 	$(MAKE) --no-print-directory glon MODULES=http,sec,sqlite,loop MEM_PROFILE=server
 	tests/https-g1/make-cert.sh
 	python3 tests/class-enrolment-01/acceptance.py --glon ./glon
+	python3 tests/class-enrolment-01/supplementary.py --glon ./glon
 	python3 tests/class-enrolment-01/rollback_rehearsal.py
+	python3 tests/class-enrolment-01/isolation_check.py
 	python3 tests/account-management-01/acceptance.py --glon ./glon
 	python3 tests/account-management-01a/resilience.py --glon ./glon
 .PHONY: class-enrolment-01-test

@@ -1,5 +1,13 @@
 # GL-LANGUAGES-CLASS-ENROLMENT-01 — teacher-controlled class and course-edition enrolment
 
+> **Update 2026-12-16 — GL-LANGUAGES-CLASS-ENROLMENT-01A:** supplementary
+> self-study course access (teacher grant/revoke, multiple authorised courses,
+> primary membership retained, per-course pending/progress preservation,
+> extended rollback read/write safeguards) and the preview mutable-inode
+> isolation rule/tool are delivered in the same isolated Pilot-12 candidate.
+> See `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01A.md`.
+
+
 Date: 2026-12-16
 Branch: `class-enrolment-01`
 Status: **isolated candidate implemented and independently test-ready. No

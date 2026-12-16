@@ -24,6 +24,14 @@ Root Caddy runs with `admin off`: graceful reload is `SIGUSR1` to the
 `glon-languages-caddy.service` `MainPID`, never a restart; see release policy
 §10.8.
 
+- **Preview/deployment mutable-inode isolation rule:** share immutable assets
+  only. Mutable application scripts, configuration files and databases must
+  have independent inodes (`st_nlink == 1`, not shared with live/backup/other
+  previews) before modification. Never edit files reached through
+  `cp -al`/hardlinks in place; use `scripts/glon_mutable_isolation.py ensure`
+  before edits and `check` before starting services. See
+  `docs/design/GL-LANGUAGES-PREVIEW-ISOLATION-RULE.md`.
+
 - **Decisions are not defects.** Entries marked **[DECISION]** there are
   deliberate. To change one, write an explicit proposal that cites the entry,
   and wait for approval.

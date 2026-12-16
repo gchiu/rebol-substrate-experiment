@@ -17,34 +17,48 @@ PASS: deploy recorded LAST-DEPLOY-class-enrolment
 PASS: candidate rehearsal server starts after deploy
 PASS: candidate classes API works after migration
 PASS: create Mandarin class in rehearsal
+PASS: grant supplementary Mandarin access to p12eng
+PASS: p12eng login with supplementary
+PASS: p12eng saves supplementary Mandarin progress
+PASS: rollback refuses supplementary access without flag (read-side protection)
+PASS: non-English flag alone does not bypass supplementary/read-side refusal
+PASS: refused rollback left candidate files/triggers untouched
+PASS: candidate rehearsal server restarts after refusal
 PASS: transfer p12man to Mandarin in rehearsal
 PASS: end p12end enrolment in rehearsal
-PASS: rollback refuses while Mandarin enrolment active without explicit flag
-PASS: refused rollback left candidate files untouched
-PASS: refused rollback installed no guard triggers
+PASS: rollback refuses while primary + supplementary restrictions active without flags
+PASS: rollback still refuses supplementary without allow-supplementary
+PASS: refused rollback left candidate files/triggers untouched again
 PASS: explicit guarded rollback applies
 PASS: rollback restored pilot-11 app/web
 PASS: rollback installed course enrolment write guards
-PASS: forced rollback revoked non-default active sessions only (p12man)
+PASS: forced rollback revoked non-default primary and supplementary sessions
 PASS: pilot-11 rehearsal server starts after rollback
 PASS: p12man pre-rollback session revoked
-PASS: p12eng existing session still valid after rollback
-PASS: active default-English enrolment can still save under pilot-11 + guard
+PASS: p12eng pre-rollback session revoked because of supplementary rows
+PASS: p12eng supplementary session revoked
+PASS: p12eng login under rollback
+PASS: active default-English primary can save under pilot-11 + guard
+PASS: active supplementary Mandarin can save under pilot-11 + guard
+PASS: rollback guard blocks unassigned course even with supplementary
 PASS: p12man can login under rollback (sessions not disabled)
 PASS: rollback guard blocks Mandarin student writing English course
 PASS: blocked rollback write left no row
 PASS: p12end can login under rollback
 PASS: rollback guard blocks unassigned student writing any course
 PASS: unassigned blocked write left no row
-PASS: rollback preserved existing English progress/SRS
+PASS: rollback preserved existing English primary progress/SRS
 PASS: class-enrolment re-deploy succeeds
 PASS: re-deploy dropped rollback course guards
 PASS: candidate server starts after re-deploy
 PASS: p12man login after re-deploy
-PASS: p12man preserved English history accessible through API after re-deploy
+PASS: p12man primary Mandarin enrolment intact after re-deploy
 PASS: re-deployed candidate rejects old English course for Mandarin student with 403
 PASS: re-deployed candidate allows assigned Mandarin course save
+PASS: p12eng primary English preserved with supplementary Mandarin after re-deploy
+PASS: re-deployed candidate allows supplementary Mandarin save
+PASS: re-deployed candidate preserves supplementary progress
 PASS: re-deployed candidate rejects unassigned student save with 403 no class assigned
 PASS: live DB and files unchanged throughout rehearsal
-PASSED 48 checks
+PASSED 62 checks
 CLASS_ENROLMENT_ROLLBACK_REHEARSAL_OK

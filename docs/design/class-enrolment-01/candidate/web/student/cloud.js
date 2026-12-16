@@ -45,17 +45,40 @@
     return !!(student && (student.must_change_password === true || Number(student.must_change_password) === 1));
   }
   function mustChangeSession() { return mustChangeStudent(session); }
-  function currentEnrolment() {
+  function primaryEnrolment() {
     return session && session.enrolment ? session.enrolment : null;
+  }
+  function supplementaryCourses() {
+    return session && Array.isArray(session.supplementaryCourses) ? session.supplementaryCourses : [];
+  }
+  function authorisedCourses() {
+    const out = [];
+    const p = primaryEnrolment();
+    if (p && p.courseId) out.push(Object.assign({}, p, { kind: "primary" }));
+    for (const s of supplementaryCourses()) {
+      if (s && s.courseId) out.push(Object.assign({}, s, { kind: "supplementary" }));
+    }
+    return out;
   }
   function currentPageCourse() {
     return window.__GLON_COURSE_ID ? String(window.__GLON_COURSE_ID) : "";
   }
+  function pageEnrolment() {
+    const list = authorisedCourses();
+    const page = currentPageCourse();
+    if (page) return list.find((c) => String(c.courseId) === page) || null;
+    return list.length === 1 ? list[0] : null;
+  }
+  function currentEnrolment() {
+    return pageEnrolment() || primaryEnrolment();
+  }
   function editionMismatch() {
     if (!session || mustChangeSession()) return false;
-    const e = currentEnrolment();
+    const list = authorisedCourses();
+    if (!list.length) return false;
     const page = currentPageCourse();
-    return !!(e && e.courseId && page && String(e.courseId) !== page);
+    if (!page) return false;
+    return !pageEnrolment();
   }
   function keyCourse(key) {
     const text = String(key == null ? "" : key);
@@ -70,14 +93,19 @@
     const c = courseId();
     return [...pending].filter((k) => keyCourse(k) !== c);
   }
-  function rememberEnrolment(enrolment) {
+  function rememberEnrolment(enrolment, supplementary) {
     if (!session || session.id == null) return;
     try {
       const rec = lastAccount();
       if (!rec || String(rec.id) !== String(session.id)) return;
       rec.enrolment = enrolment || null;
+      rec.supplementaryCourses = Array.isArray(supplementary) ? supplementary : [];
       localStorage.setItem(LAST_ACCOUNT_KEY, JSON.stringify(rec));
     } catch (_) {}
+  }
+  function offlineSupplementaryFor(rec) {
+    if (!rec) return [];
+    return Array.isArray(rec.supplementaryCourses) ? rec.supplementaryCourses : [];
   }
   function legacyOfflineEnrolment() {
     const page = currentPageCourse() || "cantonese-foundations";
@@ -105,10 +133,14 @@
 
   function access() {
     const mustChange = mustChangeSession();
-    const enrolled = !!courseId();
+    const list = authorisedCourses();
+    const page = pageEnrolment();
+    const enrolled = !!page;
     const mismatch = editionMismatch();
-    const unassigned = !!(session && !mustChange && !enrolled);
+    const unassigned = !!(session && !mustChange && !list.length);
     const signedIn = !!(session && !locked && !mustChange && enrolled && !mismatch);
+    const primary = primaryEnrolment();
+    const active = page || primary;
     return {
       signedIn,
       offline: !!(session && session.offline),
@@ -116,11 +148,14 @@
       mustChangePassword: mustChange,
       unassigned,
       editionMismatch: mismatch,
-      classId: currentEnrolment() ? currentEnrolment().classId : 0,
-      className: currentEnrolment() ? (currentEnrolment().className || "") : "",
+      classId: primary ? primary.classId : 0,
+      className: primary ? (primary.className || "") : "",
       courseId: courseId(),
-      courseTitle: currentEnrolment() ? (currentEnrolment().courseTitle || "") : "",
-      editionPath: currentEnrolment() ? (currentEnrolment().editionPath || "") : "",
+      courseTitle: active ? (active.courseTitle || "") : "",
+      editionPath: active ? (active.editionPath || "") : "",
+      primaryCourseId: primary ? String(primary.courseId || "") : "",
+      supplementaryCourses: supplementaryCourses().map((x) => Object.assign({}, x)),
+      authorisedCourses: list.map((x) => Object.assign({}, x)),
       id: session ? String(session.id) : (boundAccountId || null),
       name: session ? (session.display_name || session.username || "") : "",
       profileId: session && !mustChange && enrolled && !mismatch ? localStorage.getItem(accountKey()) : null,
@@ -252,7 +287,7 @@
   function generationOf(key) { return generation.get(key) || 0; }
 
   function courseId() {
-    const e = currentEnrolment();
+    const e = pageEnrolment();
     return e && e.courseId ? String(e.courseId) : "";
   }
   const loadJSON = (key, fallback) => {
@@ -284,14 +319,15 @@
       return { cls: "state-local", who: "Signed in as " + name,
         where: "Password change required before studying." };
     }
-    if (!courseId()) {
+    const list = authorisedCourses();
+    if (!list.length) {
       return { cls: "state-local", who: "Signed in as " + name,
         where: "No class assigned — ask your teacher." };
     }
     if (editionMismatch()) {
-      const e = currentEnrolment();
+      const e = primaryEnrolment() || list[0];
       return { cls: "state-local", who: "Signed in as " + name,
-        where: "Class assigned to " + (e.courseTitle || e.courseId) + ". Open " + (e.editionPath || "your class edition") + "." };
+        where: "Authorised course " + (e.courseTitle || e.courseId) + ". Open " + (e.editionPath || "your class edition") + "." };
     }
     const n = activePendingKeys().length;
     const preserved = preservedPendingKeys().length;
@@ -380,7 +416,7 @@
       return;
     }
     if (!bindAccount(student)) return;
-    session = Object.assign({}, student, { enrolment: d.enrolment || null });
+    session = Object.assign({}, student, { enrolment: d.enrolment || null, supplementaryCourses: Array.isArray(d.supplementaryCourses) ? d.supplementaryCourses : [] });
     csrf = d.csrf || "";
     if (mustChangeStudent(student)) {
       clearOfflineAuthFor(student);
@@ -397,10 +433,11 @@
     previous = new Map();
     generation.clear();
     localStorage.setItem(SESSION_STUDENT_KEY, String(session.id));
-    if (d.enrolment && d.enrolment.courseId) rememberEnrolment(d.enrolment);
-    else clearOfflineAuthFor(student);
-    // The account's own profile is the active one only for its assigned edition.
-    if (courseId() && !editionMismatch()) L.setActive(linkedProfile().id);
+    if ((d.enrolment && d.enrolment.courseId) || (d.supplementaryCourses || []).length) {
+      rememberEnrolment(d.enrolment || null, d.supplementaryCourses || []);
+    } else clearOfflineAuthFor(student);
+    // The account's own profile is the active one only for an authorised page course.
+    if (pageEnrolment()) L.setActive(linkedProfile().id);
     writeMarker(session, false);
     lastVerify = Date.now();
   }
@@ -438,15 +475,16 @@
         return false;
       }
       if (mustChangeStudent(student)) {
-        session = Object.assign({}, student, { enrolment: d.enrolment || null });
+        session = Object.assign({}, student, { enrolment: d.enrolment || null, supplementaryCourses: Array.isArray(d.supplementaryCourses) ? d.supplementaryCourses : [] });
         csrf = d.csrf || csrf;
         return false;
       }
       const oldCourse = courseId();
-      session = Object.assign({}, student, { enrolment: d.enrolment || null });
+      session = Object.assign({}, student, { enrolment: d.enrolment || null, supplementaryCourses: Array.isArray(d.supplementaryCourses) ? d.supplementaryCourses : [] });
       csrf = d.csrf || csrf;
-      if (d.enrolment && d.enrolment.courseId) rememberEnrolment(d.enrolment);
-      else clearOfflineAuthFor(student);
+      if ((d.enrolment && d.enrolment.courseId) || (d.supplementaryCourses || []).length) {
+        rememberEnrolment(d.enrolment || null, d.supplementaryCourses || []);
+      } else clearOfflineAuthFor(student);
       const changed = handleCourseChange(oldCourse);
       if (changed) {
         setStatus(access().signedIn
@@ -483,12 +521,13 @@
         return false;
       }
       const oldCourse = courseId();
-      session = Object.assign({}, student, { enrolment: d.enrolment || null });
+      session = Object.assign({}, student, { enrolment: d.enrolment || null, supplementaryCourses: Array.isArray(d.supplementaryCourses) ? d.supplementaryCourses : [] });
       csrf = d.csrf || "";
       offline = false;
       lastVerify = Date.now();
-      if (d.enrolment && d.enrolment.courseId) rememberEnrolment(d.enrolment);
-      else clearOfflineAuthFor(student);
+      if ((d.enrolment && d.enrolment.courseId) || (d.supplementaryCourses || []).length) {
+        rememberEnrolment(d.enrolment || null, d.supplementaryCourses || []);
+      } else clearOfflineAuthFor(student);
       handleCourseChange(oldCourse);
       writeMarker(session, false);
       if (!access().signedIn) {
@@ -644,7 +683,7 @@
       ui.append(status);
       return;
     }
-    if (session && !courseId()) {
+    if (session && !authorisedCourses().length) {
       ui.innerHTML = "";
       const row = document.createElement("div");
       row.style.cssText = "display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap";
@@ -666,7 +705,8 @@
     }
     if (session && editionMismatch()) {
       ui.innerHTML = "";
-      const e = currentEnrolment();
+      const list = authorisedCourses();
+      const e = primaryEnrolment() || list[0];
       const row = document.createElement("div");
       row.style.cssText = "display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap";
       const who = document.createElement("strong");
@@ -677,12 +717,27 @@
       const msg = document.createElement("div");
       msg.className = "cloud-status";
       msg.style.cssText = "color:#9a2f1f;font-size:.9rem;margin-top:.35rem";
-      msg.textContent = "Your class is assigned to " + (e.courseTitle || e.courseId) + " (" + e.courseId + "). ";
-      if (e.editionPath) {
-        const link = document.createElement("a");
-        link.href = e.editionPath;
-        link.textContent = "Open " + e.editionPath;
-        msg.append(link);
+      if (list.length === 1) {
+        msg.textContent = "Your class is assigned to " + (e.courseTitle || e.courseId) + " (" + e.courseId + "). ";
+        if (e.editionPath) {
+          const link = document.createElement("a");
+          link.href = e.editionPath;
+          link.textContent = "Open " + e.editionPath;
+          msg.append(link);
+        }
+      } else {
+        msg.textContent = "Your classes use these authorised editions: ";
+        list.forEach((c, i) => {
+          if (i) msg.append(document.createTextNode(" · "));
+          if (c.editionPath) {
+            const link = document.createElement("a");
+            link.href = c.editionPath;
+            link.textContent = (c.kind === "primary" ? "Class: " : "Supplementary: ") + (c.courseTitle || c.courseId) + " (" + c.editionPath + ")";
+            msg.append(link);
+          } else {
+            msg.append(document.createTextNode((c.kind === "primary" ? "Class: " : "Supplementary: ") + (c.courseTitle || c.courseId)));
+          }
+        });
       }
       const notice = document.createElement("div");
       notice.className = "cloud-notice";
@@ -728,13 +783,45 @@
       notice.className = "cloud-notice";
       notice.style.cssText = "color:#5d6b82;font-size:.8rem;margin-top:.35rem";
       notice.textContent = TEACHER_NOTICE;
-      const e = currentEnrolment();
+      const authList = authorisedCourses();
+      const pe = pageEnrolment() || primaryEnrolment() || authList[0];
       const classInfo = document.createElement("div");
       classInfo.className = "cloud-enrolment";
       classInfo.style.cssText = "color:#5d6b82;font-size:.8rem;margin-top:.25rem";
-      classInfo.textContent = "Class: " + ((e && e.className) || "—") + " · Course edition: " +
-        ((e && (e.courseTitle || e.courseId)) || courseId());
-      ui.append(row, status, classInfo, notice);
+      if (authList.length <= 1) {
+        if (pe && pe.kind === "supplementary") {
+          classInfo.textContent = "Self-study course edition: " + (pe.courseTitle || pe.courseId);
+        } else {
+          classInfo.textContent = "Class: " + ((pe && pe.className) || "—") + " · Course edition: " +
+            ((pe && (pe.courseTitle || pe.courseId)) || courseId());
+        }
+      } else {
+        classInfo.textContent = "Authorised courses: " + authList.length;
+      }
+      ui.append(row, status, classInfo);
+      if (authList.length > 1) {
+        const coursesEl = document.createElement("div");
+        coursesEl.className = "cloud-courses";
+        coursesEl.style.cssText = "font-size:.8rem;margin-top:.3rem;display:flex;flex-direction:column;gap:.2rem";
+        for (const c of authList) {
+          const line = document.createElement("div");
+          const current = String(c.courseId) === courseId();
+          const prefix = c.kind === "primary" ? "Primary class" : "Supplementary self-study";
+          const text = prefix + ": " + (c.kind === "primary" && c.className ? c.className + " — " : "") +
+            (c.courseTitle || c.courseId) + (current ? " (current)" : "");
+          if (!current && c.editionPath) {
+            const link = document.createElement("a");
+            link.href = c.editionPath;
+            link.textContent = text + " — Open " + c.editionPath;
+            line.append(link);
+          } else {
+            line.textContent = text;
+          }
+          coursesEl.append(line);
+        }
+        ui.append(coursesEl);
+      }
+      ui.append(notice);
       if (settingsOpen && !session.offline) ui.append(buildPasswordPanel(false));
       return;
     }
@@ -754,7 +841,8 @@
       const rec = lastAccount();
       const saved = rec && localStorage.getItem(OFFLINE_AUTH_KEY + ":" + rec.id);
       const offlineEnrolment = saved ? offlineEnrolmentFor(rec) : null;
-      const canUnlock = !!(saved && offlineEnrolment && offlineEnrolment.courseId);
+      const offlineSupplementary = saved ? offlineSupplementaryFor(rec) : [];
+      const canUnlock = !!(saved && ((offlineEnrolment && offlineEnrolment.courseId) || offlineSupplementary.length));
       title.innerHTML = "<strong>Offline</strong><div style='color:#5d6b82;font-size:.85rem'>" +
         (canUnlock
           ? "Continue with the account saved on this browser. Enter your password to unlock its progress."
@@ -780,13 +868,14 @@
           boundAccountId = String(rec.id);
           locked = false;
           offline = true;
-          session = { id: rec.id, display_name: rec.name, username: rec.name, offline: true, enrolment: offlineEnrolment };
+          session = { id: rec.id, display_name: rec.name, username: rec.name, offline: true,
+            enrolment: offlineEnrolment, supplementaryCourses: offlineSupplementary };
           csrf = "";
           L.setStorageAccount(boundAccountId);
           pending = loadPending();
           previous = new Map();
           generation.clear();
-          if (courseId() && !editionMismatch()) L.setActive(linkedProfile().id);
+          if (pageEnrolment()) L.setActive(linkedProfile().id);
           writeMarker(session, true);
           if (access().signedIn) {
             setStatus("Offline - progress is saved on this device and will sync when you reconnect.");
@@ -1581,7 +1670,7 @@
         const note = document.createElement("div");
         note.className = "locked-note";
         const h = document.createElement("h2");
-        h.textContent = !courseId() ? "No class assigned" : "Class edition";
+        h.textContent = !authorisedCourses().length ? "No class assigned" : "Class edition";
         const p = document.createElement("p");
         p.textContent = message;
         note.append(h, p);
@@ -1610,7 +1699,7 @@
         window.dispatchEvent(new CustomEvent("glon-account-locked", { detail: { reason: "Password change required." } }));
         return;
       }
-      if (!courseId()) {
+      if (!authorisedCourses().length) {
         const reason = "No class assigned. Ask your teacher to add you to a class.";
         accessWasBlocked = true;
         setStatus(reason);
@@ -1620,8 +1709,11 @@
         return;
       }
       if (editionMismatch()) {
-        const e = currentEnrolment();
-        const reason = "Your class is assigned to " + (e.courseTitle || e.courseId) + ". Open " + (e.editionPath || "your class edition") + ".";
+        const list = authorisedCourses();
+        const e = primaryEnrolment() || list[0];
+        const reason = list.length > 1
+          ? "Authorised course editions: " + list.map((c) => (c.courseTitle || c.courseId) + " (" + (c.editionPath || "") + ")").join(", ") + "."
+          : "Your class is assigned to " + (e.courseTitle || e.courseId) + ". Open " + (e.editionPath || "your class edition") + ".";
         accessWasBlocked = true;
         setStatus(reason);
         renderUI();

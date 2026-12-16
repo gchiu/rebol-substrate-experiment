@@ -2,6 +2,7 @@
 """Rehearse deploy-class-enrolment-01.sh and its guarded rollback on a
 disposable copy. Never touches the live classroom DB or live files."""
 import hashlib
+import json
 import importlib.util
 import os
 import pathlib
@@ -191,6 +192,34 @@ def main():
         st, mand = api.teacher_api(port, "POST", "/api/teacher/classes?" + api.urllib.parse.urlencode(
             {"name": "Mandarin Rehearsal", "course_id": "yue-for-mandarin-01"}), {})
         expect("create Mandarin class in rehearsal", st == 201, (st, mand))
+        # Supplementary grant for p12eng while primary remains English.
+        st, g = api.teacher_api(port, "POST", "/api/teacher/supplementary?" + api.urllib.parse.urlencode(
+            {"username": "p12eng", "action": "grant", "course_id": "yue-for-mandarin-01"}), {})
+        expect("grant supplementary Mandarin access to p12eng", st == 201, (st, g))
+        ceng = api.Client(port); st, _ = ceng.login("p12eng", "engpass123")
+        expect("p12eng login with supplementary", st == 200, st)
+        st, data, _ = ceng.save("p12-eng-supp-lesson", api.state_for("p12-eng-supp-lesson", 4),
+                                version=0, slide=4, course="yue-for-mandarin-01")
+        expect("p12eng saves supplementary Mandarin progress", st == 200, (st, data[:100]))
+        eng_supp_cookie, eng_supp_csrf = ceng.cookie, ceng.csrf
+        srv.stop(); srv = None
+        ts = (root / "LAST-DEPLOY-class-enrolment").read_text().strip()
+
+        # Supplementary/read-side refusal before non-default primary exists.
+        p = run_script(ROLLBACK, [ts], root, allow_fail=True)
+        expect("rollback refuses supplementary access without flag (read-side protection)",
+               p.returncode != 0 and "STOP:" in p.stdout and "supplementary" in p.stdout and "off-primary" in p.stdout, p.stdout)
+        p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish"], root, allow_fail=True)
+        expect("non-English flag alone does not bypass supplementary/read-side refusal",
+               p.returncode != 0 and "supplementary" in p.stdout, p.stdout)
+        expect("refused rollback left candidate files/triggers untouched",
+               sha256(root / "app9457.glon") == sha256(CANDIDATE / "app9457.glon") and
+               "20261216-srs9-pilot-12" in (root / "web/version.js").read_text() and triggers(root) == [],
+               triggers(root))
+
+        # Resume candidate to set non-default primary and ended primary.
+        port = free_port(); srv = Server(port, root)
+        expect("candidate rehearsal server restarts after refusal", srv.wait())
         st, _ = api.teacher_api(port, "POST", "/api/teacher/enrolments?" + api.urllib.parse.urlencode(
             {"username": "p12man", "action": "assign", "class_id": mand["id"]}), {})
         expect("transfer p12man to Mandarin in rehearsal", st == 200, st)
@@ -203,19 +232,19 @@ def main():
         eng_sid = db.execute("SELECT id FROM students WHERE username='p12eng'").fetchone()[0]
         db.close()
         srv.stop(); srv = None
-        ts = (root / "LAST-DEPLOY-class-enrolment").read_text().strip()
 
-        # Guarded rollback: refuse with active non-default course.
+        # Guarded rollback: refuse with active non-default + supplementary/read side.
         p = run_script(ROLLBACK, [ts], root, allow_fail=True)
-        expect("rollback refuses while Mandarin enrolment active without explicit flag",
-               p.returncode != 0 and "STOP:" in p.stdout and "non-default" in p.stdout, p.stdout)
-        expect("refused rollback left candidate files untouched",
-               sha256(root / "app9457.glon") == sha256(CANDIDATE / "app9457.glon") and
-               "20261216-srs9-pilot-12" in (root / "web/version.js").read_text())
-        expect("refused rollback installed no guard triggers", triggers(root) == [], triggers(root))
+        expect("rollback refuses while primary + supplementary restrictions active without flags",
+               p.returncode != 0 and "STOP:" in p.stdout and "non-default" in p.stdout and "supplementary" in p.stdout, p.stdout)
+        p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish"], root, allow_fail=True)
+        expect("rollback still refuses supplementary without allow-supplementary",
+               p.returncode != 0 and "supplementary" in p.stdout, p.stdout)
+        expect("refused rollback left candidate files/triggers untouched again",
+               sha256(root / "app9457.glon") == sha256(CANDIDATE / "app9457.glon") and triggers(root) == [], triggers(root))
 
-        # Forced rollback installs guard trigger and revokes non-default sessions only.
-        p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish"], root)
+        # Forced rollback with both flags installs guards and revokes affected sessions.
+        p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish", "--allow-supplementary"], root)
         expect("explicit guarded rollback applies", "app is pilot-11" in p.stdout and "web tree is pilot-11" in p.stdout, p.stdout)
         expect("rollback restored pilot-11 app/web",
                sha256(root / "app9457.glon") == sha256(PILOT11_APP) and
@@ -225,22 +254,33 @@ def main():
         db = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))
         sessions = dict(db.execute("SELECT student_id,COUNT(*) FROM sessions WHERE revoked_at IS NULL GROUP BY student_id").fetchall())
         db.close()
-        expect("forced rollback revoked non-default active sessions only (p12man)",
-               sessions.get(man_sid, 0) == 0 and sessions.get(eng_sid, 1) > 0, sessions)
+        expect("forced rollback revoked non-default primary and supplementary sessions",
+               sessions.get(man_sid, 0) == 0 and sessions.get(eng_sid, 0) == 0, sessions)
 
         # Start Pilot-11 on rolled root: progress preserved; DB write guard active.
         port = free_port(); srv = Server(port, root)
         expect("pilot-11 rehearsal server starts after rollback", srv.wait())
-        # p12man old session revoked; p12eng existing session works and can save English.
         cm_old = api.Client(port); cm_old.cookie = man_cookie; cm_old.csrf = man_csrf
         st, ses = cm_old.session()
         expect("p12man pre-rollback session revoked", st == 200 and ses.get("student") is None, (st, ses))
-        ce2 = api.Client(port); ce2.cookie = eng_cookie; ce2.csrf = eng_csrf
-        st, ses = ce2.session()
-        expect("p12eng existing session still valid after rollback", st == 200 and ses.get("student", {}).get("username") == "p12eng", (st, ses))
+        ce_old = api.Client(port); ce_old.cookie = eng_cookie; ce_old.csrf = eng_csrf
+        st, ses = ce_old.session()
+        expect("p12eng pre-rollback session revoked because of supplementary rows", st == 200 and ses.get("student") is None, (st, ses))
+        ce_supp_old = api.Client(port); ce_supp_old.cookie = eng_supp_cookie; ce_supp_old.csrf = eng_supp_csrf
+        st, ses = ce_supp_old.session()
+        expect("p12eng supplementary session revoked", st == 200 and ses.get("student") is None, (st, ses))
+        # Re-login p12eng: active primary English and active supplementary Mandarin writes allowed by guard.
+        ce2 = api.Client(port); st, _ = ce2.login("p12eng", "engpass123")
+        expect("p12eng login under rollback", st == 200, st)
         st, _, _ = ce2.save("p12-eng-after", api.state_for("p12-eng-after", 4), version=0, slide=4)
-        expect("active default-English enrolment can still save under pilot-11 + guard", st == 200, st)
-        # Re-login p12man (pilot-11 page) can login, but unassigned course write must be blocked.
+        expect("active default-English primary can save under pilot-11 + guard", st == 200, st)
+        st, _, _ = ce2.save("p12-eng-supp-after", api.state_for("p12-eng-supp-after", 4), version=0, slide=4,
+                            course="yue-for-mandarin-01")
+        expect("active supplementary Mandarin can save under pilot-11 + guard", st == 200, st)
+        st, data, _ = ce2.save("p12-eng-blocked", api.state_for("p12-eng-blocked", 2), version=0, slide=2,
+                               course="forged-course")
+        expect("rollback guard blocks unassigned course even with supplementary", st != 200, (st, data[:120]))
+        # Re-login p12man (pilot-11 page): primary Mandarin allowed, English blocked.
         cm2 = api.Client(port); st, _ = cm2.login("p12man", "manpass123")
         expect("p12man can login under rollback (sessions not disabled)", st == 200, st)
         st, data, _ = cm2.save("p12-man-english-write", api.state_for("p12-man-english-write", 2), version=0, slide=2,
@@ -257,11 +297,11 @@ def main():
         expect("unassigned blocked write left no row", st == 200 and not any(r.get("lesson") == "p12-end-write" for r in rows), (st, rows))
         # Existing progress still preserved.
         st, rows, _ = ce2.sync_rows()
-        expect("rollback preserved existing English progress/SRS",
+        expect("rollback preserved existing English primary progress/SRS",
                st == 200 and any(r.get("lesson") == "p12-eng-lesson" for r in rows), (st, rows))
         srv.stop(); srv = None
 
-        # Re-deploy candidate drops guards and restores 403 course enforcement.
+        # Re-deploy candidate drops guards and restores primary + supplementary 403 enforcement.
         p = run_script(DEPLOY, [ROOT / "docs/design/class-enrolment-01", "--apply"], root)
         expect("class-enrolment re-deploy succeeds", "deployed 20261216-srs9-pilot-12" in p.stdout, p.stdout)
         expect("re-deploy dropped rollback course guards",
@@ -271,9 +311,9 @@ def main():
         expect("candidate server starts after re-deploy", srv.wait())
         cm3 = api.Client(port); st, _ = cm3.login("p12man", "manpass123")
         expect("p12man login after re-deploy", st == 200, st)
-        st, rows_data, data = cm3.sync_rows()
-        expect("p12man preserved English history accessible through API after re-deploy",
-               st == 200, st)
+        st, sesm = cm3.session()
+        expect("p12man primary Mandarin enrolment intact after re-deploy",
+               st == 200 and sesm.get("enrolment", {}).get("courseId") == "yue-for-mandarin-01", (st, sesm))
         st, data, _ = cm3.save("p12-man-en-after", api.state_for("p12-man-en-after", 2), version=0, slide=2,
                                course="cantonese-foundations")
         expect("re-deployed candidate rejects old English course for Mandarin student with 403",
@@ -281,6 +321,20 @@ def main():
         st, data, _ = cm3.save("p12-man-yue-after", api.state_for("p12-man-yue-after", 2), version=0, slide=2,
                                course="yue-for-mandarin-01")
         expect("re-deployed candidate allows assigned Mandarin course save", st == 200, (st, data[:120]))
+        ce3 = api.Client(port); st, _ = ce3.login("p12eng", "engpass123")
+        st, sese = ce3.session()
+        expect("p12eng primary English preserved with supplementary Mandarin after re-deploy",
+               st == 200 and sese.get("enrolment", {}).get("courseId") == "cantonese-foundations" and
+               len(sese.get("supplementaryCourses") or []) == 1, (st, sese))
+        st, data, _ = ce3.save("p12-eng-supp-after2", api.state_for("p12-eng-supp-after2", 4), version=0, slide=4,
+                               course="yue-for-mandarin-01")
+        expect("re-deployed candidate allows supplementary Mandarin save", st == 200, (st, data[:120]))
+        st, data, _ = ce3.request("GET", "/api/sync?after=&course=yue-for-mandarin-01")
+        rows = []
+        if st == 200:
+            rows = json.loads(data).get("rows", [])
+        expect("re-deployed candidate preserves supplementary progress",
+               st == 200 and any(r.get("lesson") in ("p12-eng-supp-lesson", "p12-eng-supp-after", "p12-eng-supp-after2") for r in rows), (st, data[:120]))
         cn3 = api.Client(port); st, _ = cn3.login("p12end", "endpass123")
         st, data, _ = cn3.save("p12-end-after", api.state_for("p12-end-after", 2), version=0, slide=2)
         expect("re-deployed candidate rejects unassigned student save with 403 no class assigned",

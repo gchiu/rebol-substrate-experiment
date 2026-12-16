@@ -442,6 +442,26 @@ app/row-enrolment-json: func [row] [
         block-at row 10 block-at row 11 block-at row 12
 ]
 
+app/allowed-course?: func [row course] [
+    either app/nonempty? course [
+        hay: block-at row 13
+        needle: s/+ "|" course
+        needle: s/+ needle "|"
+        nlen: s/length needle
+        i: 0
+        found: 0
+        loop/while [ < i s/length hay ] [
+            either <= + i nlen s/length hay [
+                either str-eq s/span hay i + i nlen needle [
+                    found: 1
+                    i: s/length hay
+                ] [ i: + i 1 ]
+            ] [ i: s/length hay ]
+        ]
+        found
+    ] [ 0 ]
+]
+
 ]
 
 app/student-object: func [row] [
@@ -482,6 +502,10 @@ app/session-json: func [row] [
     out: s/+ out app/jstr "enrolment"
     out: s/+ out ":"
     out: s/+ out app/row-enrolment-json row
+    out: s/+ out ","
+    out: s/+ out app/jstr "supplementaryCourses"
+    out: s/+ out ":"
+    out: s/+ out block-at row 14
     s/+ out "}"
 ]
 
@@ -491,8 +515,10 @@ app/session-lookup: func [request success failure] [
         sec/sha256 token
             func [digest] [
                 th: sec/hex digest
-                sqlite/prepare app/db
-                    s/+ "SELECT s.id,s.student_id,u.username,u.display_name,s.csrf_token,s.token_hash,COALESCE(ps.must_change_password,0),COALESCE(e.id,0),COALESCE(e.class_id,0),COALESCE(c.name,''),COALESCE(c.course_id,''),COALESCE(ce.title,''),COALESCE(ce.edition_path,'') FROM sessions s JOIN students u ON u.id=s.student_id LEFT JOIN student_password_state ps ON ps.student_id=u.id " "LEFT JOIN class_enrolments e ON e.student_id=u.id AND e.status='active' LEFT JOIN classes c ON c.id=e.class_id LEFT JOIN course_editions ce ON ce.course_id=c.course_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at > strftime('%s','now') AND u.status='active'"
+                sql: s/+ "SELECT s.id,s.student_id,u.username,u.display_name,s.csrf_token,s.token_hash,COALESCE(ps.must_change_password,0),COALESCE(e.id,0),COALESCE(e.class_id,0),COALESCE(c.name,''),COALESCE(c.course_id,''),COALESCE(ce.title,''),COALESCE(ce.edition_path,'')," "COALESCE((SELECT '|'||c2.course_id||'|' FROM class_enrolments e2 JOIN classes c2 ON c2.id=e2.class_id WHERE e2.student_id=u.id AND e2.status='active'),'')||COALESCE((SELECT group_concat('|'||course_id||'|','') FROM (SELECT course_id FROM supplementary_course_access WHERE student_id=u.id AND status='active' ORDER BY course_id)),''),"
+                sql: s/+ sql "COALESCE((SELECT json_group_array(json_object('courseId',course_id,'courseTitle',title,'editionPath',edition_path,'grantId',grant_id)) FROM (SELECT a2.course_id AS course_id,ce2.title AS title,ce2.edition_path AS edition_path,a2.id AS grant_id FROM supplementary_course_access a2 JOIN course_editions ce2 ON ce2.course_id=a2.course_id WHERE a2.student_id=u.id AND a2.status='active' ORDER BY ce2.title,a2.id)),'[]') "
+                sql: s/+ sql "FROM sessions s JOIN students u ON u.id=s.student_id LEFT JOIN student_password_state ps ON ps.student_id=u.id LEFT JOIN class_enrolments e ON e.student_id=u.id AND e.status='active' LEFT JOIN classes c ON c.id=e.class_id LEFT JOIN course_editions ce ON ce.course_id=c.course_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at > strftime('%s','now') AND u.status='active'"
+                sqlite/prepare app/db sql
                     func [st] [
                         sqlite/bind-text st 1 th
                             func [b] [
@@ -792,7 +818,9 @@ app/session: func [request] [
                 body: s/+ body app/jstr "student"
                 body: s/+ body ":null,"
                 body: s/+ body app/jstr "enrolment"
-                body: s/+ body ":null}"
+                body: s/+ body ":null,"
+                body: s/+ body app/jstr "supplementaryCourses"
+                body: s/+ body ":[]}"
                 app/respond-json request 200 body
             ]
         ]
@@ -1274,17 +1302,20 @@ app/sync: func [request row] [
             either str-eq history "auto" [ 2 ] [ 1 ]
         ]
     ] [ 1 ]
-    either = app/row-enrolment-id row 0 [
+    allowed: block-at row 13
+    either = s/length allowed 0 [
         app/error-json request 403 "no class assigned"
     ] [
-        assigned: app/row-course-id row
         course: app/q request "course"
-        either course [
-            either str-eq course assigned [
-                app/sync-query request row assigned after include
+        either app/nonempty? course [
+            either app/allowed-course? row course [
+                app/sync-query request row course after include
             ] [ app/error-json request 403 "course not assigned" ]
         ] [
-            app/sync-query request row assigned after include
+            primary: app/row-course-id row
+            either app/nonempty? primary [
+                app/sync-query request row primary after include
+            ] [ app/error-json request 403 "course required" ]
         ]
     ]
 ]
@@ -1372,14 +1403,14 @@ app/save-done: func [request version] [
 
 app/save-apply: func [request row base] [
     lesson: app/q request "lesson"
-    either = app/row-enrolment-id row 0 [
+    course: app/q request "course"
+    allowed: block-at row 13
+    either = s/length allowed 0 [
         app/error-json request 403 "no class assigned"
     ] [
-        assigned: app/row-course-id row
-        course: app/q request "course"
-        either course [
-            either str-eq course assigned [
-                app/save-valid request row lesson assigned base
+        either app/nonempty? course [
+            either app/allowed-course? row course [
+                app/save-valid request row lesson course base
             ] [ app/error-json request 403 "course not assigned" ]
         ] [ app/error-json request 403 "course required" ]
     ]
@@ -1687,6 +1718,62 @@ app/enrolment-end: func [request username] [
                 func [e] [ app/tx-abort-respond request 500 "enrolment lookup failed" ]
         ]
         func [e] [ app/error-json request 500 "enrolment end transaction failed" ]
+]
+
+app/teacher-supplementary: func [request] [
+    username-q: app/q request "username"
+    either username-q [ none ] [ username-q: "" ]
+    action: app/q request "action"
+    course-q: app/q request "course_id"
+    either course-q [ none ] [ course-q: "" ]
+    gid: app/parse-int app/q request "grant_id"
+    either > gid 0 [ none ] [ gid: 0 ]
+    either str-eq action "grant" [
+        either either app/valid-name username-q [ either app/valid-course course-q [ app/nonempty? course-q ] [ 0 ] ] [ 0 ] [
+            app/db-step-one
+                "INSERT INTO supplementary_course_access(student_id,course_id,status,granted_at,revoked_at,granted_by) SELECT s.id,?,'active',strftime('%s','now'),NULL,'teacher' FROM students s WHERE s.username=? COLLATE NOCASE AND EXISTS (SELECT 1 FROM course_editions ce WHERE ce.course_id=? AND ce.status='active') RETURNING id"
+                reduce [ 'text course-q 'text username-q 'text course-q ]
+                func [row] [
+                    either row [
+                        out: "{"
+                        out: s/+ out app/jstr "ok"
+                        out: s/+ out ":1,"
+                        out: s/+ out app/jstr "grant_id"
+                        out: s/+ out ":"
+                        out: s/+ out s/from-int block-at row 0
+                        out: s/+ out ","
+                        out: s/+ out app/jstr "course_id"
+                        out: s/+ out ":"
+                        out: s/+ out app/jstr course-q
+                        app/respond-json request 201 s/+ out "}"
+                    ] [ app/error-json request 400 "student or course not found" ]
+                ]
+                func [e] [ app/error-json request 409 "supplementary access already active" ]
+        ] [ app/error-json request 400 "valid username and course_id required" ]
+    ] [
+        either str-eq action "revoke" [
+            valid: either > gid 0 [ 1 ] [ either app/valid-name username-q [ app/nonempty? course-q ] [ 0 ] ]
+            either valid [
+                app/db-step-one
+                    "UPDATE supplementary_course_access SET status='revoked',revoked_at=strftime('%s','now'),revoked_by='teacher' WHERE status='active' AND ((?1 > 0 AND id=?1) OR (?1 = 0 AND course_id=?2 AND student_id=(SELECT id FROM students WHERE username=?3 COLLATE NOCASE))) RETURNING id"
+                    reduce [ 'int gid 'text course-q 'text username-q ]
+                    func [row] [
+                        either row [
+                            out: "{"
+                            out: s/+ out app/jstr "ok"
+                            out: s/+ out ":1,"
+                            out: s/+ out app/jstr "revoked"
+                            out: s/+ out ":1,"
+                            out: s/+ out app/jstr "grant_id"
+                            out: s/+ out ":"
+                            out: s/+ out s/from-int block-at row 0
+                            app/respond-json request 200 s/+ out "}"
+                        ] [ app/error-json request 404 "no active supplementary access" ]
+                    ]
+                    func [e] [ app/error-json request 500 "supplementary revoke failed" ]
+            ] [ app/error-json request 400 "grant_id or username and course_id required" ]
+        ] [ app/error-json request 400 "action must be grant or revoke" ]
+    ]
 ]
 
 app/teacher-enrolment: func [request] [
@@ -2099,6 +2186,10 @@ app/teacher-list-row: func [row] [
     piece: s/+ piece app/jstr "edition_path"
     piece: s/+ piece ":"
     piece: s/+ piece app/jstr block-at row 8
+    piece: s/+ piece ","
+    piece: s/+ piece app/jstr "supplementary"
+    piece: s/+ piece ":"
+    piece: s/+ piece block-at row 9
     piece: s/+ piece "}"
     app/teacher-list-body: s/+ app/teacher-list-body either = app/teacher-list-count 0 [ piece ] [ s/+ "," piece ]
     app/teacher-list-count: + app/teacher-list-count 1
@@ -2205,8 +2296,9 @@ app/teacher-list-counts: func [request] [
 ]
 
 app/teacher-list-query: func [request] [
-    sqlite/prepare app/db
-        s/+ "SELECT s.id,s.username,s.display_name,s.status,COALESCE(e.class_id,0),COALESCE(c.name,''),COALESCE(c.course_id,''),COALESCE(ce.title,''),COALESCE(ce.edition_path,'') FROM students s " "LEFT JOIN class_enrolments e ON e.student_id=s.id AND e.status='active' LEFT JOIN classes c ON c.id=e.class_id LEFT JOIN course_editions ce ON ce.course_id=c.course_id WHERE (?1='all' OR (?1='active' AND s.status='active') OR (?1='inactive' AND s.status<>'active')) AND (?2=0 OR (?2=-1 AND e.class_id IS NULL) OR e.class_id=?2) ORDER BY s.username LIMIT 500"
+    sql: s/+ "SELECT s.id,s.username,s.display_name,s.status,COALESCE(e.class_id,0),COALESCE(c.name,''),COALESCE(c.course_id,''),COALESCE(ce.title,''),COALESCE(ce.edition_path,'')," "COALESCE((SELECT json_group_array(json_object('id',grant_id,'courseId',course_id,'courseTitle',title,'editionPath',edition_path,'grantedAt',granted_at)) FROM (SELECT a.id AS grant_id,a.course_id AS course_id,ce2.title AS title,ce2.edition_path AS edition_path,a.granted_at AS granted_at FROM supplementary_course_access a JOIN course_editions ce2 ON ce2.course_id=a.course_id WHERE a.student_id=s.id AND a.status='active' ORDER BY ce2.title,a.id)),'[]')"
+    sql: s/+ sql " FROM students s LEFT JOIN class_enrolments e ON e.student_id=s.id AND e.status='active' LEFT JOIN classes c ON c.id=e.class_id LEFT JOIN course_editions ce ON ce.course_id=c.course_id WHERE (?1='all' OR (?1='active' AND s.status='active') OR (?1='inactive' AND s.status<>'active')) AND (?2=0 OR (?2=-1 AND e.class_id IS NULL) OR e.class_id=?2) ORDER BY s.username LIMIT 500"
+    sqlite/prepare app/db sql
         func [st] [
             sqlite/bind-text st 1 app/teacher-list-filter
                 func [b] [
@@ -2439,8 +2531,13 @@ app/handler: func [request] [
             either str-eq m "POST" [ app/teacher-enrolment request ] [ app/method-not-allowed request "POST" ]
         ] [ app/error-json request 403 "teacher access required" ]
     ] [
+    either str-eq p "/api/teacher/supplementary" [
+        either app/teacher-ok? request [
+            either str-eq m "POST" [ app/teacher-supplementary request ] [ app/method-not-allowed request "POST" ]
+        ] [ app/error-json request 403 "teacher access required" ]
+    ] [
         app/error-json request 404 "not found"
-    ]]]]]]]]]]]]]]
+    ]]]]]]]]]]]]]]]
 ]
 
 do [
@@ -2457,6 +2554,9 @@ app/schema13: "CREATE TABLE IF NOT EXISTS class_enrolments(id INTEGER PRIMARY KE
 app/schema14: "CREATE INDEX IF NOT EXISTS class_enrolments_student ON class_enrolments(student_id,status)"
 app/schema15: "CREATE INDEX IF NOT EXISTS class_enrolments_class ON class_enrolments(class_id,status)"
 app/schema16: "CREATE UNIQUE INDEX IF NOT EXISTS class_enrolments_one_active ON class_enrolments(student_id) WHERE status='active'"
+app/schema17: "CREATE TABLE IF NOT EXISTS supplementary_course_access(id INTEGER PRIMARY KEY AUTOINCREMENT,student_id INTEGER NOT NULL REFERENCES students(id),course_id TEXT NOT NULL REFERENCES course_editions(course_id),status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','revoked')),granted_at INTEGER NOT NULL,revoked_at INTEGER,granted_by TEXT NOT NULL DEFAULT 'teacher',revoked_by TEXT,CHECK ((status='active' AND revoked_at IS NULL) OR (status='revoked' AND revoked_at IS NOT NULL)))"
+app/schema18: "CREATE INDEX IF NOT EXISTS supplementary_access_student ON supplementary_course_access(student_id,status)"
+app/schema19: "CREATE UNIQUE INDEX IF NOT EXISTS supplementary_access_one_active ON supplementary_course_access(student_id,course_id) WHERE status='active'"
 
 app/schema-sql: s/+ app/schema1 ";"
 app/schema-sql: s/+ app/schema-sql app/schema2
@@ -2488,6 +2588,12 @@ app/schema-sql: s/+ app/schema-sql ";"
 app/schema-sql: s/+ app/schema-sql app/schema15
 app/schema-sql: s/+ app/schema-sql ";"
 app/schema-sql: s/+ app/schema-sql app/schema16
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema17
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema18
+app/schema-sql: s/+ app/schema-sql ";"
+app/schema-sql: s/+ app/schema-sql app/schema19
 app/schema-sql: s/+ app/schema-sql ";"
 app/schema-sql: s/+ app/schema-sql "INSERT OR IGNORE INTO course_editions(course_id,title,edition_path,status) VALUES ('cantonese-foundations','Cantonese Foundations','/student/','active');"
 app/schema-sql: s/+ app/schema-sql "INSERT OR IGNORE INTO course_editions(course_id,title,edition_path,status) VALUES ('yue-for-mandarin-01','Mandarin Edition','/courses/mandarin/','active');"

@@ -1,0 +1,75 @@
+PASS: classes API available
+PASS: create Mandarin class
+PASS: create second English class
+PASS: create primary English student
+PASS: student login
+PASS: primary English only, no supplementary initially
+PASS: primary English save works
+PASS: supplementary API requires teacher header
+PASS: supplementary API rejects foreign origin
+PASS: grant unknown student rejected
+PASS: grant unknown course rejected
+PASS: teacher grants Mandarin supplementary access
+PASS: duplicate active supplementary grant rejected 409
+PASS: session returns primary + supplementaryCourses
+PASS: supplementary grant preserves primary class enrolment row exactly
+PASS: teacher student list includes supplementary courses
+PASS: supplementary Mandarin save works
+PASS: omitted course write still rejected 403
+PASS: forged course write rejected 403
+PASS: primary sync returns English row only
+PASS: supplementary sync returns Mandarin row only
+PASS: omitted sync read uses primary English only
+PASS: forged supplementary sync rejected 403
+PASS: separate progress rows per course in DB
+PASS: teacher historical per-course progress includes supplementary progress
+PASS: primary class progress view still shows primary course progress
+PASS: simultaneous two-device saves both succeed
+PASS: two-device outcome keeps separate course rows and SRS
+PASS: teacher revokes supplementary access
+PASS: revoked supplementary absent from session and primary preserved
+PASS: revoked supplementary read/sync rejected 403
+PASS: revoked supplementary write rejected 403
+PASS: primary English still works after supplementary revoke
+PASS: revoked grant row and historical Mandarin progress preserved
+PASS: revoking already revoked grant returns 404
+PASS: regrant supplementary access succeeds with new grant row
+PASS: regranted supplementary appears in session
+PASS: previous Mandarin progress restores after regrant
+PASS: supplementary grant history preserves revoked and active rows
+PASS: primary class transfer between same course
+PASS: primary class change keeps active supplementary grant unchanged
+PASS: revoke by username+course_id works
+PASS: grant again after class transfer works
+PASS: primary enrolment can end independently
+PASS: ended primary leaves supplementary active and enrolment null
+PASS: supplementary access authorises read after primary ended
+PASS: supplementary access authorises write after primary ended
+PASS: ended primary course rejected 403 despite supplementary
+PASS: restore former primary English class
+PASS: restored primary membership in session alongside supplementary
+PASS: FK rejects supplementary unknown student
+PASS: FK rejects supplementary unknown course
+PASS: CHECK rejects active grant with revoked_at
+PASS: CHECK rejects revoked grant without revoked_at
+PASS: unique partial index rejects duplicate active supplementary grant
+PASS: foreign_key_check clean
+PASS: setup revoke before grant injection
+PASS: injected grant failure returns failure
+PASS: injected grant failure leaves supplementary rows unchanged
+PASS: supplementary grant failure: no transaction left open
+PASS: grant restored after grant failure test
+PASS: injected revoke failure returns 500
+PASS: injected revoke failure leaves supplementary rows unchanged
+PASS: supplementary revoke failure: no transaction left open
+PASS: restart preserves active supplementary access
+PASS: restart preserves supplementary history rows exactly
+PASS: password reset works with supplementary access
+PASS: temporary password login
+PASS: temporary session blocked on both courses
+PASS: forced change succeeds
+PASS: forced change keeps primary class and supplementary access
+PASS: Mandarin progress still accessible after password change
+
+PASSED 72 checks
+CLASS_ENROLMENT_SUPPLEMENTARY_ACCEPT_OK

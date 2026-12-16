@@ -1,0 +1,48 @@
+PASS: primary-only student has simple single-course access: {"signedIn":true,"offline":false,"locked":false,"mustChangePassword":false,"unassigned":false,"editionMismatch":false,"classId":1,"className":"English (default)","courseId":"cantonese-foundations","courseTitle":"Cantonese Foundations","editionPath":"/student/","primaryCourseId":"cantonese-foundations","supplementaryCourses":[],"authorisedCourses":[{"classId":1,"className":"English (default)","courseId":"cantonese-foundations","courseTitle":"Cantonese Foundations","editionPath":"/student/","kind":"primary"}],"id":"303","name":"Sup UI pphyry","profileId":"learner-jnhfqbb"}
+PASS: primary-only class info remains simple: Signed in as Sup UI pphyry
+Account settings Sync Sign out
+Cloud progress loaded.
+Class: English (default) · Course edition: Cantonese Foundations
+Your teacher c
+PASS: primary-only student has no supplementary course list
+PASS: no language/course selector for primary-only student
+PASS: primary device queues English lesson
+PASS: dashboard shows primary class and edition
+PASS: supplementary grant preserves primary class display
+PASS: session/client presents primary + supplementary courses
+PASS: cloud panel lists primary and teacher-authorised supplementary course with link: Signed in as Sup UI pphyry
+Account settings Sync Sign out
+Cloud progress loaded.
+Authorised courses: 2
+Primary class: English (default) — Cantonese Foundations (current)
+Supplementary self-study: Mandarin Edition — Open /courses/mandarin/
+Your teacher can see
+PASS: no general language/course selector introduced
+PASS: supplementary link targets assigned edition path
+PASS: supplementary-edition device studies authorised Mandarin while primary stays English
+PASS: supplementary device presents both and marks current supplementary edition: Signed in as Sup UI pphyry
+Account settings Sync Sign out
+Cloud progress loaded.
+Authorised courses: 2
+Primary class: English (default) — Cantonese Foundations — Open /student/
+Supplementary self-study: Mandarin Edition (current)
+Your teach
+PASS: English device queues English pending key
+PASS: Mandarin device queues Mandarin pending key separately
+PASS: device pending queues remain per-course
+PASS: Device A English course progress separate and excludes Mandarin
+PASS: Device B supplementary Mandarin progress separate and excludes English
+PASS: teacher historical progress view shows supplementary course progress
+PASS: offline supplementary progress queued under Mandarin course
+PASS: offline supplementary pending persisted
+PASS: supplementary revoke leaves primary class membership intact
+PASS: primary-only simple experience restored after revoke
+PASS: revoked supplementary edition locks page and preserves pending count: {"signedIn":false,"mismatch":true,"preserved":1}
+PASS: unsynchronised Mandarin pending progress preserved after revoke
+PASS: server blocks read/sync of revoked supplementary course
+PASS: revoked supplementary local progress remains under Mandarin course
+PASS: regrant restores previous supplementary progress and uploads preserved offline progress
+PASS: preserved supplementary pending drained after regrant
+PASS: primary English progress unaffected throughout supplementary changes
+PASS: no page errors:
+CLASS_ENROLMENT_SUPPLEMENTARY_BROWSER_OK checks=31
