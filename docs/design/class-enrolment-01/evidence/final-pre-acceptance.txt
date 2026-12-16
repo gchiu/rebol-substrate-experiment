@@ -11,14 +11,17 @@ PASS: preview Caddyfile uses its own independent certificate/key
 PASS: preview certificate/key exist as independent files
 PASS: preview certificate is current loopback CN/SAN certificate
 PASS: preview 9499 serves the new independent certificate
-PASS: preview tutorial includes the password section for Pilot-12
 PASS: tutorial regression requirements include: Your password
 PASS: tutorial regression requirements include: Changing your password
 PASS: tutorial regression requirements include: If you forget your password
 PASS: tutorial regression requirements include: Change temporary password
 PASS: tutorial regression requirements include: Password change required before studying
 PASS: tutorial regression requirements include: Devices that are offline
-PASS: preview tutorial metadata has no obsolete environment reference
+PASS: tutorial regression requirements include: Your class
+PASS: tutorial regression requirements include: Supplementary course
+PASS: genuine tutorial package validator exists with build/hash/video/caption/Mandarin checks
+PASS: deploy never sed-relabels student/tutorial.html
+PASS: deploy requires verified English and Simplified-Chinese Mandarin tutorial packages
 PASS: preview web tree contains no symlinks (shared assets are direct/hardlinked)
 PASS: preview root and Mandarin edition required shared assets all present
 PASS: Mandarin edition manifest/audio counts intact in preview
@@ -27,9 +30,10 @@ PASS: Mandarin narration copies are independent and candidate shell matches prev
 PASS: Mandarin builder source narration/curriculum assets complete
 PASS: preview config/web has no references to obsolete environments
 PASS: preview database is the clean independent synthetic baseline
-PASS: deploy preflight checks live baseline tutorial/password section and Mandarin assets
-PASS: rollback always refuses revoked-supplementary/off-primary read exposure
-PASS: rollback rehearsal proves allow flags cannot override revoked read exposure
+PASS: deploy preflight checks live baseline and Mandarin assets and supports forward recovery
+PASS: rollback unconditionally refuses inactive/unauthorised read exposure with no flag override
+PASS: rollback script uses read-only preflight then locked atomic apply
+PASS: rollback rehearsal proves Claude B1 cases, locked recheck, guards and forward recovery
 PASS: final acceptance preparation report exists with G13 checklist
-PASSED 33 checks
+PASSED 37 checks
 CLASS_MANDARIN_PRE_ACCEPTANCE_OK

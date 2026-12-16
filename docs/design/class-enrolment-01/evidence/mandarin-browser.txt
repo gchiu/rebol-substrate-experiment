@@ -146,7 +146,7 @@ PASS: Mandarin SRS keys created under yue-for-mandarin-01: 23
 PASS: English primary progress remains in its own course row
 PASS: Mandarin lesson completion and SRS synced under yue-for-mandarin-01
 PASS: English primary server progress unchanged and excludes Mandarin
-PASS: teacher historical course progress view shows completed Mandarin lesson: {"status":200,"row":{"id":308,"username":"maruipwck2f","display_name":"Mar UI pwck2f","started":1,"completed":1,"last_updated":1797411447,"class_id":1,"class_name":"English (default)","course_id":"cantonese-foundations","course_title":"Cantonese Foundations","edition_path":"/student/"}}
+PASS: teacher historical course progress view shows completed Mandarin lesson: {"status":200,"row":{"id":302,"username":"maruiqlaqnd","display_name":"Mar UI qlaqnd","started":1,"completed":1,"last_updated":1797453352,"class_id":1,"class_name":"English (default)","course_id":"cantonese-foundations","course_title":"Cantonese Foundations","edition_path":"/student/"}}
 PASS: Mandarin panel links back to primary English class edition
 PASS: navigation returns to primary English page while still signed in
 PASS: second device signed in on Mandarin supplementary edition
@@ -197,6 +197,6 @@ PASS: Mandarin page is controlled by the Mandarin service worker
 PASS: Mandarin service worker cache is path-scoped and separate from English cache: ["glon-path-courses_mandarin-20261216-srs9-pilot-12"]
 PASS: root English service worker registration retained alongside Mandarin scope
 PASS: Mandarin path-scoped cache holds narration + shared Cantonese audio: {"nar":6,"canto":1}
-PASS: cached Mandarin narration and shared Cantonese audio replay offline through the path-scoped service worker: {"nar":{"status":200,"bytes":45504},"canto":{"status":200,"bytes":87404}}
-PASS: no page errors across Mandarin account flows: 
+PASS: cached Mandarin narration and shared Cantonese audio replay offline through the path-scoped service worker: {"nar":{"status":200,"bytes":44352},"canto":{"status":200,"bytes":87404}}
+PASS: no page errors across Mandarin account flows:
 CLASS_MANDARIN_BROWSER_OK checks=201

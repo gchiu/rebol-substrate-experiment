@@ -8,6 +8,15 @@ Status: **Pilot-12 candidate prepared for independent acceptance and
 publication review. No production deployment, live DB mutation, runtime/S1
 change, new S1 primitive or curriculum expansion.**
 
+> **Correction note (2026-12-16, after independent acceptance 25f00fc):**
+> see `docs/design/GL-LANGUAGES-PILOT12-ACCEPTANCE-CORRECTIONS.md` for the
+> corrected rollback guard (B1), genuine tutorial-package deployment requirement
+> (B2; final English + Simplified-Chinese Mandarin tutorial still pending),
+> inactive-account supplementary grant rejection, password-flow assertion fix
+> and refreshed evidence. Where this earlier preparation note describes the
+> relabelled Pilot-11 preview tutorial or the weaker rollback overrides, the
+> corrections document and current scripts/evidence supersede it.
+
 ## 1. Retirement report and obsolete-environment dependency removal
 
 Read Claude's retirement report from OpenViking:

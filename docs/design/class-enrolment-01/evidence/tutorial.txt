@@ -1,22 +1,20 @@
-PASS desktop: at least 30 tutorial images {"imageCount":44}
-PASS desktop: every image loads {"brokenImages":[]}
-PASS desktop: no failed asset requests {"badResponses":[]}
-PASS desktop: no horizontal scrolling {"overflow":0}
-PASS desktop: required guide sections {"missingText":[]}
-PASS desktop: every in-page link resolves {"missingAnchors":[]}
-PASS desktop: no credentials or private names {"leaks":[]}
-PASS desktop: no page errors {"pageErrors":[]}
-PASS video is the 1280x900 walkthrough {"duration":89.04,"width":1280,"height":900,"cues":26}
-PASS video duration is 60–120 s {"duration":89.04}
-PASS caption track has at least 20 cues {"cues":26}
-PASS student header links to the tutorial {"headerLinks":1}
-PASS phone: at least 30 tutorial images {"imageCount":44}
-PASS phone: every image loads {"brokenImages":[]}
-PASS phone: no failed asset requests {"badResponses":[]}
-PASS phone: no horizontal scrolling {"overflow":0}
-PASS phone: required guide sections {"missingText":[]}
-PASS phone: every in-page link resolves {"missingAnchors":[]}
-PASS phone: no credentials or private names {"leaks":[]}
-PASS phone: no page errors {"pageErrors":[]}
+Pilot-12 final tutorial status: PENDING (Claude produces/verifies the genuine versioned
+English + Simplified-Chinese Mandarin packages after application corrections).
 
-20/20 passed
+The older evidence recorded here for tut-20261216a was Pilot-11 material
+string-relabelled by the previous preview/deploy script; it is NOT accepted for
+Pilot-12 (independent acceptance blocker B2).
+
+Current deployment gate:
+- deploy/validate_tutorial.py requires genuine English and Simplified-Chinese
+  Mandarin tutorial packages with screenshots, walkthrough video, captions,
+  TESTED-BUILD.json build/hash/test evidence and accepted Mandarin narration
+  (zh-CN-XiaoxiaoNeural, rate -5%).
+- deploy-class-enrolment-01.sh preflight refuses the repository candidate until
+  those packages are supplied (see evidence/deploy-preflight.txt).
+- Synthetic contract-valid fixtures pass preflight, and stale build/hash,
+  missing video, wrong Mandarin voice and missing Mandarin tutorial controls
+  are rejected (see evidence/rollback-rehearsal.txt).
+- tests/tutorial.js now requires 'Your class' and 'Supplementary course' in
+  addition to the password section; run it against the final deployed classroom
+  tutorial when the final packages are installed.

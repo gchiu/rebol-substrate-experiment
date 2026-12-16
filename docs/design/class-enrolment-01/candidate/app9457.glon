@@ -1731,7 +1731,7 @@ app/teacher-supplementary: func [request] [
     either str-eq action "grant" [
         either either app/valid-name username-q [ either app/valid-course course-q [ app/nonempty? course-q ] [ 0 ] ] [ 0 ] [
             app/db-step-one
-                "INSERT INTO supplementary_course_access(student_id,course_id,status,granted_at,revoked_at,granted_by) SELECT s.id,?,'active',strftime('%s','now'),NULL,'teacher' FROM students s WHERE s.username=? COLLATE NOCASE AND EXISTS (SELECT 1 FROM course_editions ce WHERE ce.course_id=? AND ce.status='active') RETURNING id"
+                "INSERT INTO supplementary_course_access(student_id,course_id,status,granted_at,revoked_at,granted_by) SELECT s.id,?,'active',strftime('%s','now'),NULL,'teacher' FROM students s WHERE s.username=? COLLATE NOCASE AND s.status='active' AND EXISTS (SELECT 1 FROM course_editions ce WHERE ce.course_id=? AND ce.status='active') RETURNING id"
                 reduce [ 'text course-q 'text username-q 'text course-q ]
                 func [row] [
                     either row [

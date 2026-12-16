@@ -2,28 +2,28 @@ PASS: Student A signed in to server-assigned English edition
 PASS: Student A sees normal learner view
 PASS: seed English progress saved: {"ok":1,"version":1}
 PASS: Student A second device signed in to English
-PASS: offline English progress queued on Device A: {"pending":1,"keys":["cantonese-foundations\u0000offline-eng-pwaxb5"],"id":"302"}
+PASS: offline English progress queued on Device A: {"pending":1,"keys":["cantonese-foundations\u0000offline-eng-ql91cu"],"id":"296"}
 PASS: pending queue persisted in account scope
 PASS: offline English progress kept in local profile under previous course
 PASS: teacher transfers Student A to Mandarin class
 PASS: Device 2 session revalidates to Mandarin enrolment
-PASS: Device 2 stale English requests rejected 403: {"enrolment":{"classId":2,"className":"Mandarin UI pwaxb5","courseId":"yue-for-mandarin-01","courseTitle":"Mandarin Edition","editionPath":"/courses/mandarin/"},"syncStatus":403,"saveStatus":403,"saveBody":"{\"error\":\"course not assigned\"}"}
-PASS: assigned edition displayed with path, no selector: Signed in as Student A pwaxb5
+PASS: Device 2 stale English requests rejected 403: {"enrolment":{"classId":2,"className":"Mandarin UI ql91cu","courseId":"yue-for-mandarin-01","courseTitle":"Mandarin Edition","editionPath":"/courses/mandarin/"},"syncStatus":403,"saveStatus":403,"saveBody":"{\"error\":\"course not assigned\"}"}
+PASS: assigned edition displayed with path, no selector: Signed in as Student A ql91cu
 Sign out
-Your class is assigned to Mandarin Edition. Open /courses/mandarin/.
-Your teacher can see your individual progress: your 
+Your class is assigned to Mandarin Edition (yue-for-mandarin-01). Open /courses/mandarin/
+Your teacher can see your indiv
 PASS: no student language/course selector in mismatch panel
 PASS: mismatched edition locks English progress view
 PASS: English lesson title not rendered while assigned elsewhere
-PASS: offline pending progress from previous course preserved (not discarded/relabelled): {"keys":["cantonese-foundations\u0000offline-eng-pwaxb5"],"preserved":1,"active":0,"stored":"[\"cantonese-foundations\\u0000offline-eng-pwaxb5\"]"}
+PASS: offline pending progress from previous course preserved (not discarded/relabelled): {"keys":["cantonese-foundations\u0000offline-eng-ql91cu"],"preserved":1,"active":0,"stored":"[\"cantonese-foundations\\u0000offline-eng-ql91cu\"]"}
 PASS: offline old-course pending not written/merged into newly assigned course
 PASS: local profile keeps previous-course progress separate from new course
 PASS: teacher transfers Student A back to English class
-PASS: returning to former class restores old progress and uploads preserved offline pending: {"rows":[{"lesson":"offline-eng-pwaxb5","started":1,"completed":0,"last_slide":7,"version":1,"state":{"items":{},"history":[],"prefs":{"dailyNew":10,"showJyutping":true,"showEnglish":true,"speed":1,"schedulerVersion":2},"lesson":{"best":nul
+PASS: returning to former class restores old progress and uploads preserved offline pending: {"rows":[{"lesson":"offline-eng-ql91cu","started":1,"completed":0,"last_slide":7,"version":1,"state":{"items":{},"history":[],"prefs":{"dailyNew":10,"showJyutping":true,"showEnglish":true,"speed":1,"schedulerVersion":2},"lesson":{"best":nul
 PASS: pending queue drained after returning to former class
 PASS: Student A page active again on English edition
 PASS: Mandarin class has no migrated old progress from Student A
-PASS: unassigned student sees explanatory message: Signed in as Student B pwaxb5
+PASS: unassigned student sees explanatory message: Signed in as Student B ql91cu
 Sign out
 No class assigned. Ask your teacher to add you to a class.
 Your teacher can see your individual progress: your name, whic
@@ -37,20 +37,20 @@ PASS: unassigned student API returns 403 no class assigned
 PASS: ended enrolment account still signs in to unassigned message
 PASS: assigned edition message shows after assignment
 PASS: Student B active again after returning to English class
-PASS: dashboard shows class course edition and path: English (default)	Cantonese Foundations (cantonese-foundations) · /student/	active	12 active / 13 total	Rename Archive
-English UI pwaxb5	Cantonese Foundations (cantonese-foundations) · /student/	activ
+PASS: dashboard shows class course edition and path: English (default)	Cantonese Foundations (cantonese-foundations) · /student/	active	6 active / 7 total	Rename Archive
+English UI ql91cu	Cantonese Foundations (cantonese-foundations) · /student/	active
 PASS: dashboard shows default English class edition
 PASS: UI-created class displays edition path and enrolment counts
 PASS: renamed class retains immutable course edition
 PASS: dashboard archive and reactivate class controls work
 PASS: create student form lists class with course edition
-PASS: created student row shows selected class and edition: Student C pwaxb5 (clscpwaxb5)	active	Primary: Mandarin UI pwaxb5 — Mandarin Edition (yue-for-mandarin-01)	
+PASS: created student row shows selected class and edition: Student C ql91cu (clscql91cu)	active	Primary: Mandarin UI ql91cu — Mandarin Edition (yue-for-mandarin-01)
 None
 Grant supplementary…
 Cantonese Foundations (cantonese-foundations)
 M
 PASS: class enrolment count updated: {"active":1,"total":3}
-PASS: class-specific student view filters roster: Student C pwaxb5 (clscpwaxb5)	active	Primary: Mandarin UI pwaxb5 — Mandarin Edition (yue-for-mandarin-01)	
+PASS: class-specific student view filters roster: Student C ql91cu (clscql91cu)	active	Primary: Mandarin UI ql91cu — Mandarin Edition (yue-for-mandarin-01)
 None
 Grant supplementary…
 Cantonese Foundations (cant
@@ -61,7 +61,7 @@ PASS: dashboard assign/transfer moves student class
 PASS: dashboard end enrolment leaves account active and unassigned
 PASS: ended enrolment retained in historical total count: {"active":1,"total":3}
 PASS: unassigned class filter lists unassigned account
-PASS: no teacher page errors: 
+PASS: no teacher page errors:
 PASS: no Student A page errors: CONSOLE Failed to load resource: net::ERR_INTERNET_DISCONNECTED
 PASS: browser checks complete: 48
 CLASS_ENROLMENT_BROWSER_OK checks=49

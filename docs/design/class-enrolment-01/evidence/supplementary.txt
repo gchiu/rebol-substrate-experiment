@@ -9,6 +9,10 @@ PASS: supplementary API requires teacher header
 PASS: supplementary API rejects foreign origin
 PASS: grant unknown student rejected
 PASS: grant unknown course rejected
+PASS: create quarantined-candidate student
+PASS: disable student before supplementary grant
+PASS: grant to inactive/quarantined account rejected 400
+PASS: rejected inactive grant wrote no row and left status quarantined
 PASS: teacher grants Mandarin supplementary access
 PASS: duplicate active supplementary grant rejected 409
 PASS: session returns primary + supplementaryCourses
@@ -71,5 +75,5 @@ PASS: forced change succeeds
 PASS: forced change keeps primary class and supplementary access
 PASS: Mandarin progress still accessible after password change
 
-PASSED 72 checks
+PASSED 76 checks
 CLASS_ENROLMENT_SUPPLEMENTARY_ACCEPT_OK

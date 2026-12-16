@@ -1,72 +1,128 @@
-PASS: pilot-11 synthetic server starts
-PASS: seed English student
-PASS: seed Mandarin-bound student
-PASS: seed ended-enrolment student
-PASS: eng login
-PASS: man login
-PASS: end login
-PASS: pilot-11 has no classes endpoint
-PASS: seed English progress
-PASS: seed Mandarin student pre-transfer English progress
-PASS: class-enrolment deploy preflight dry run succeeds
+PASS: deploy preflight rejects repository candidate without genuine tutorial packages
+PASS: deploy preflight dry run succeeds with genuine English+Mandarin tutorial fixture
 PASS: dry run did not change root
-PASS: class-enrolment deploy rehearsal applies
-PASS: candidate app installed
-PASS: candidate web build installed
-PASS: Mandarin edition shell installed at /courses/mandarin/
-PASS: deploy recorded LAST-DEPLOY-class-enrolment
-PASS: candidate rehearsal server starts after deploy
-PASS: candidate classes API works after migration
-PASS: create Mandarin class in rehearsal
-PASS: grant supplementary Mandarin access to p12eng
-PASS: p12eng login with supplementary
-PASS: p12eng saves supplementary Mandarin progress
-PASS: revoke supplementary Mandarin before rollback check
-PASS: revoked supplementary student read denied 403
-PASS: revoked supplementary student write denied 403
-PASS: rollback refuses revoked supplementary history/progress (read-side protection)
-PASS: non-English flag alone does not bypass supplementary/read-side refusal
-PASS: allow-supplementary does not override revoked/off-primary read exposure
-PASS: both allow flags still refuse revoked/off-primary read exposure
-PASS: refused rollback left candidate files/triggers untouched
-PASS: candidate rehearsal server restarts after refusal
-PASS: regrant supplementary Mandarin after revocation refusal check
-PASS: transfer p12man to Mandarin in rehearsal
-PASS: end p12end enrolment in rehearsal
-PASS: rollback refuses while primary + supplementary restrictions active without flags
-PASS: rollback still refuses supplementary without allow-supplementary
-PASS: refused rollback left candidate files/triggers untouched again
-PASS: explicit guarded rollback applies
-PASS: rollback restored pilot-11 app/web
-PASS: rollback removes the Mandarin edition static path
-PASS: rollback installed course enrolment write guards
-PASS: forced rollback revoked non-default primary and supplementary sessions
-PASS: pilot-11 rehearsal server starts after rollback
-PASS: p12man pre-rollback session revoked
-PASS: p12eng pre-rollback session revoked because of supplementary rows
-PASS: p12eng supplementary session revoked
-PASS: p12eng login under rollback
-PASS: active default-English primary can save under pilot-11 + guard
-PASS: active supplementary Mandarin can save under pilot-11 + guard
-PASS: rollback guard blocks unassigned course even with supplementary
-PASS: p12man can login under rollback (sessions not disabled)
-PASS: rollback guard blocks Mandarin student writing English course
-PASS: blocked rollback write left no row
-PASS: p12end can login under rollback
-PASS: rollback guard blocks unassigned student writing any course
-PASS: unassigned blocked write left no row
-PASS: rollback preserved existing English primary progress/SRS
-PASS: class-enrolment re-deploy succeeds
-PASS: re-deploy dropped rollback course guards
-PASS: candidate server starts after re-deploy
-PASS: p12man login after re-deploy
-PASS: p12man primary Mandarin enrolment intact after re-deploy
-PASS: re-deployed candidate rejects old English course for Mandarin student with 403
-PASS: re-deployed candidate allows assigned Mandarin course save
-PASS: p12eng primary English preserved with supplementary Mandarin after re-deploy
-PASS: re-deployed candidate allows supplementary Mandarin save
-PASS: re-deployed candidate preserves supplementary progress
-PASS: re-deployed candidate rejects unassigned student save with 403 no class assigned
+PASS: deploy preflight rejects stale tutorial metadata build
+PASS: deploy preflight rejects tutorial asset hash mismatch
+PASS: deploy preflight rejects missing tutorial video
+PASS: deploy preflight rejects wrong Mandarin narration voice
+PASS: deploy preflight rejects missing Simplified-Chinese Mandarin tutorial
+
+== unsafe rollback refusal: B1 read exposure + reactivation, flags cannot override ==
+PASS: unsafe seed pilot-11 server starts
+PASS: seed unsafe student p12ended
+PASS: seed unsafe student p12trans
+PASS: seed unsafe student p12rev
+PASS: seed unsafe student p12inactive
+PASS: seed unsafe student p12react
+PASS: seed unsafe student p12arch
+PASS: seed unsafe login p12ended
+PASS: seed unsafe English progress p12ended
+PASS: seed unsafe login p12trans
+PASS: seed unsafe English progress p12trans
+PASS: seed unsafe login p12rev
+PASS: seed unsafe English progress p12rev
+PASS: seed unsafe login p12inactive
+PASS: seed unsafe English progress p12inactive
+PASS: seed unsafe login p12react
+PASS: seed unsafe English progress p12react
+PASS: seed unsafe login p12arch
+PASS: seed unsafe English progress p12arch
+PASS: unsafe scenario candidate deploy applies
+PASS: unsafe candidate server starts
+PASS: create Mandarin class
+PASS: end p12ended primary enrolment
+PASS: transfer p12trans to Mandarin (transferred-back history)
+PASS: grant p12rev supplementary Mandarin
+PASS: p12rev saves supplementary Mandarin progress
+PASS: revoke p12rev supplementary Mandarin
+PASS: disable p12inactive with progress
+PASS: reactivate p12react with ended historical progress
+PASS: create extra class for archive case
+PASS: archive class after p12arch ended with progress
+PASS: existing candidate session p12ended
+PASS: existing candidate session p12trans
+PASS: existing candidate session p12rev
+PASS: quarantined account cannot obtain fresh candidate session
+PASS: existing candidate session p12react
+PASS: existing candidate session p12arch
+PASS: candidate denies transferred-back old English read 403
+PASS: candidate denies revoked supplementary Mandarin read 403
+PASS: candidate denies ended primary read 403
+PASS: sessions present before refusal attempts
+PASS: unsafe rollback refuses with no flags
+PASS: unsafe rollback refuses with --allow-active-nonenglish
+PASS: unsafe rollback refuses with --allow-supplementary
+PASS: unsafe rollback refuses with both allow flags
+PASS: all refused rollback attempts left candidate files/triggers/DB/sessions untouched
+PASS: refused rollback left candidate running
+PASS: running candidate still rejects de-authorised save
+PASS: forward recovery deploy over refused candidate succeeds
+PASS: forward recovery preserves all DB records and keeps guards empty
+PASS: candidate starts after forward recovery
+PASS: p12trans fresh login after forward recovery
+PASS: forward-recovered candidate still denies old English history 403
+
+== safe guarded rollback, locked re-check, sessions, reactivation, forward re-deploy ==
+PASS: safe seed pilot-11 server starts
+PASS: seed safe student safeeng
+PASS: seed safe student safeman
+PASS: seed safe student safeplain
+PASS: seed safe student inactnone
+PASS: seed safeeng English progress
+PASS: seed safeplain English progress
+PASS: safe scenario candidate deploy applies
+PASS: safe candidate server starts
+PASS: create Safe Mandarin class
+PASS: transfer safeman to Mandarin
+PASS: safeman login
+PASS: safeman saves authorised Mandarin progress
+PASS: grant safeeng supplementary Mandarin
+PASS: safeeng saves authorised supplementary Mandarin progress
+PASS: disable inactnone (no progress)
+PASS: safeplain fresh candidate session
+PASS: guard read-only check passes for safe configuration
+PASS: guard apply refuses eligibility change detected while holding exclusive lock
+PASS: locked refusal left candidate/sessions/triggers untouched
+PASS: safe config refuses without acknowledgement flags
+PASS: safe config refuses supplementary without --allow-supplementary
+PASS: safe config refuses non-default primary without --allow-active-nonenglish
+PASS: safe acknowledgement refusals left candidate untouched
+PASS: safe guarded rollback applies with both acknowledgement flags
+PASS: rollback restored pilot-11 app/web and removed Mandarin static path
+PASS: rollback installed INSERT/UPDATE/DELETE course write guards
+PASS: rollback revoked every active session
+PASS: rollback preserved all student records, passwords, enrolments, supplementary history and progress exactly
+PASS: rollback did not temporarily change inactive account status
+PASS: pilot-11 rehearsal server starts after safe rollback
+PASS: pre-rollback session invalid after safe rollback: safeeng
+PASS: pre-rollback session invalid after safe rollback: safeman
+PASS: pre-rollback session invalid after safe rollback: safeplain
+PASS: fresh safeeng login under pilot-11 + guards
+PASS: safeeng reads preserved English progress under rollback
+PASS: safeeng reads authorised supplementary Mandarin progress under rollback
+PASS: guard allows active primary English write
+PASS: guard allows active supplementary Mandarin write
+PASS: guard blocks unassigned course write even for supplementary student
+PASS: fresh safeman login under pilot-11
+PASS: guard allows active non-default primary Mandarin write
+PASS: guard blocks Mandarin student writing English course
+PASS: blocked Mandarin->English save left no row
+PASS: fresh safeplain login under pilot-11
+PASS: guard blocks English-primary student without grant writing Mandarin
+PASS: quarantined account still cannot sign in after rollback
+PASS: DELETE guard blocks deleting progress for a no-longer-authorised course
+PASS: rollback snapshot preserved after DELETE guard test
+PASS: forward re-deploy over rolled-back Pilot-11 succeeds
+PASS: re-deploy dropped all rollback course guards
+PASS: re-deploy restored candidate app and genuine tutorial packages
+PASS: re-deploy preserved all student records/progress/enrolments/supplementary grants
+PASS: candidate server starts after forward re-deploy
+PASS: safeeng login after forward re-deploy
+PASS: safeeng primary English + supplementary Mandarin restored
+PASS: forward-redeployed candidate allows supplementary save
+PASS: safeman primary Mandarin restored
+PASS: forward-redeployed candidate rejects old English course 403
+PASS: forward-redeployed candidate allows assigned Mandarin save
 PASS: live DB and files unchanged throughout rehearsal
-PASSED 70 checks
+PASSED 122 checks
 CLASS_ENROLMENT_ROLLBACK_REHEARSAL_OK

@@ -29,6 +29,8 @@ const REQUIRED_TEXT = [
   "Change temporary password",
   "Password change required before studying",
   "Devices that are offline",
+  "Your class",
+  "Supplementary course",
   "Learner profiles on the preview",
   "Choosing a lesson",
   "Listen, say it, then recall",

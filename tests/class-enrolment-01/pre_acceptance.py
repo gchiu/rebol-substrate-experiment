@@ -151,21 +151,29 @@ def main():
     except Exception as e:
         expect("preview 9499 serves the new independent certificate", False, e)
 
-    # ---- preview tutorial password regression requirements ----------------
-    tutorial_html = (PREVIEW / "web/student/tutorial.html").read_text(encoding="utf-8") if (PREVIEW / "web/student/tutorial.html").is_file() else ""
-    expect("preview tutorial includes the password section for Pilot-12",
-           "Your password" in tutorial_html and "Changing your password" in tutorial_html and
-           "Change temporary password" in tutorial_html and
-           "Password change required before studying" in tutorial_html and
-           "20261216-srs9-pilot-12" in tutorial_html)
+    # ---- tutorial deployment requirements (genuine versioned packages) ----
     tut_test = (ROOT / "tests/tutorial.js").read_text(encoding="utf-8")
     for term in ["Your password", "Changing your password", "If you forget your password",
                  "Change temporary password", "Password change required before studying",
-                 "Devices that are offline"]:
+                 "Devices that are offline", "Your class", "Supplementary course"]:
         expect("tutorial regression requirements include: " + term, term in tut_test)
-    tested = PREVIEW / "web/student/tutorial/TESTED-BUILD.json"
-    expect("preview tutorial metadata has no obsolete environment reference",
-           tested.is_file() and not any(x in tested.read_text(encoding="utf-8") for x in OLD_REFS))
+    validator_path = ROOT / "docs/design/class-enrolment-01/deploy/validate_tutorial.py"
+    expect("genuine tutorial package validator exists with build/hash/video/caption/Mandarin checks",
+           validator_path.is_file() and
+           all(x in validator_path.read_text(encoding="utf-8") for x in [
+               "TESTED-BUILD.json", "walkthrough.mp4", "walkthrough.vtt", "classroom_player",
+               "zh-Hans", "zh-CN-XiaoxiaoNeural", "assets"]))
+    deploy_pre = (ROOT / "docs/design/class-enrolment-01/deploy/deploy-class-enrolment-01.sh").read_text(encoding="utf-8")
+    loop_lines = [ln for ln in deploy_pre.splitlines() if "for f in author/index.html" in ln]
+    expect("deploy never sed-relabels student/tutorial.html",
+           loop_lines and all("student/tutorial.html" not in ln for ln in loop_lines),
+           loop_lines)
+    expect("deploy requires verified English and Simplified-Chinese Mandarin tutorial packages",
+           "validate_tutorial.py" in deploy_pre and
+           "web/student/tutorial/TESTED-BUILD.json" in deploy_pre and
+           "web/courses/mandarin/student/tutorial.html" in deploy_pre and
+           "web/courses/mandarin/student/tutorial/TESTED-BUILD.json" in deploy_pre and
+           "rm -rf \"$NEWWEB/student/tutorial\"" in deploy_pre)
 
     # ---- shared asset dependencies ----------------------------------------
     web = PREVIEW / "web"
@@ -241,17 +249,28 @@ def main():
 
     # ---- deploy/rollback preparation -------------------------------------
     deploy_text = (ROOT / "docs/design/class-enrolment-01/deploy/deploy-class-enrolment-01.sh").read_text(encoding="utf-8")
-    expect("deploy preflight checks live baseline tutorial/password section and Mandarin assets",
-           "TUTORIAL11=" in deploy_text and "Your password" in deploy_text and
-           "build_mandarin_edition.py" in deploy_text and "--install-assets-only" in deploy_text)
     rollback_text = (ROOT / "docs/design/class-enrolment-01/deploy/rollback-class-enrolment-01.sh").read_text(encoding="utf-8")
-    expect("rollback always refuses revoked-supplementary/off-primary read exposure",
-           "revoked_off_primary" in rollback_text and "Pilot-11 would let revoked students regain reads" in rollback_text and
-           "elif (supp_total or off_primary) and allow_supp != '--allow-supplementary':" in rollback_text)
+    guard_text = (ROOT / "docs/design/class-enrolment-01/deploy/rollback_guard.py").read_text(encoding="utf-8")
+    expect("deploy preflight checks live baseline and Mandarin assets and supports forward recovery",
+           "TUTORIAL11=" in deploy_text and "Your password" in deploy_text and
+           "build_mandarin_edition.py" in deploy_text and "--install-assets-only" in deploy_text and
+           "forward-recovery" in deploy_text and "rollback_course_enrolment_guard_del" in deploy_text)
+    expect("rollback unconditionally refuses inactive/unauthorised read exposure with no flag override",
+           "inactive/quarantined" in guard_text and "off-primary/unauthorised progress" in guard_text and
+           "if not exposure:" in guard_text and "Pilot-11 would let" in guard_text and
+           "rollback_course_enrolment_guard_del" in guard_text and
+           "BEGIN EXCLUSIVE" in rollback_text + guard_text and
+           "students.status" in guard_text)
+    expect("rollback script uses read-only preflight then locked atomic apply",
+           "check" in rollback_text and "apply" in rollback_text and
+           "rollback_guard.py" in rollback_text and "systemctl --user stop" in rollback_text)
     rehearsal_text = (ROOT / "tests/class-enrolment-01/rollback_rehearsal.py").read_text(encoding="utf-8")
-    expect("rollback rehearsal proves allow flags cannot override revoked read exposure",
-           "allow-supplementary does not override revoked/off-primary read exposure" in rehearsal_text and
-           "both allow flags still refuse revoked/off-primary read exposure" in rehearsal_text)
+    expect("rollback rehearsal proves Claude B1 cases, locked recheck, guards and forward recovery",
+           "Claude B1 case 1" in rehearsal_text and "Claude B1 case 2" in rehearsal_text and
+           "both allow flags" in rehearsal_text and "locked refusal left candidate" in rehearsal_text and
+           "DELETE guard blocks" in rehearsal_text and
+           "forward recovery deploy over refused candidate" in rehearsal_text and
+           "forward re-deploy over rolled-back Pilot-11" in rehearsal_text)
 
     # ---- final acceptance/preparation report present ---------------------
     report = ROOT / "docs/design/GL-LANGUAGES-PILOT12-FINAL-ACCEPTANCE-PREP.md"

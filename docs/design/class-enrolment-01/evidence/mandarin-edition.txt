@@ -58,7 +58,7 @@ PASS: Chinese lesson player UI contains: 完成本课
 PASS: index is zh-Hans with account badge, cloud slot and cloud.js
 PASS: Mandarin path-scoped service worker registration and cache
 PASS: deploy preflight/install includes Mandarin shell, asset installer and smoke tests
-PASS: rollback keeps supplementary/revoked read-side refusal and write guards
+PASS: rollback keeps supplementary/revoked/inactive read-side refusal and INSERT/UPDATE/DELETE write guards
 PASS: integrated builder exists and declares immutable-only sharing
 PASS: isolated preview serves real Mandarin edition shell
 PASS: isolated preview edition shell matches candidate byte-for-byte

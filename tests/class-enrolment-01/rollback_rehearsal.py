@@ -1,19 +1,40 @@
 #!/usr/bin/env python3
-"""Rehearse deploy-class-enrolment-01.sh and its guarded rollback on a
-disposable copy. Never touches the live classroom DB or live files."""
+"""Rehearse deploy-class-enrolment-01.sh and its guarded rollback on disposable
+copies. Never touches the live classroom DB or live files.
+
+Covers:
+  * tutorial deployment requirements (genuine versioned English + Mandarin
+    packages; relabelled or incomplete Pilot-11 material is rejected);
+  * unsafe Pilot-11 rollback refusal reproducing the two independent B1
+    read-exposure cases: ended primary enrolment history and transferred-back
+    history, plus revoked supplementary progress, inactive/quarantined
+    accounts with progress, unassigned/archived-class students and teacher
+    account reactivation;
+  * refusal with every flag combination, existing sessions and running
+    candidate untouched; locked re-check against eligibility change;
+  * safe allowed rollback with only authorised configurations, session
+    revocation, INSERT/UPDATE/DELETE write guards, preserved records/passwords/
+    enrolments/history, fresh logins and Pilot-11 read/write guard behaviour;
+  * forward recovery: re-deploy corrected candidate over existing candidate
+    (after refused rollback) and over rolled-back Pilot-11, dropping guards and
+    restoring 403 enforcement.
+"""
 import hashlib
-import json
 import importlib.util
+import json
 import os
 import pathlib
 import shutil
 import signal
 import socket
 import sqlite3
+import struct
 import subprocess
 import sys
 import tempfile
 import time
+import urllib.parse
+import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("acct_api", ROOT / "tests/account-management-01/acceptance.py")
@@ -25,14 +46,17 @@ STAGE = pathlib.Path("/var/tmp/glon-card-accounts-stage")
 LIVE_WATCH = [STAGE / "private-card-accounts/accounts.db", STAGE / "app9457.glon"] + [
     STAGE / ("web/" + f) for f in [
         "classroom/progress.html", "student/app.js", "student/cloud.js", "student/index.html",
-        "student/style.css", "version.js", "sw.js"]]
+        "student/style.css", "version.js", "sw.js", "student/tutorial.html"]]
 WEB_FILES = ["classroom/progress.html", "student/app.js", "student/cloud.js",
              "student/index.html", "student/style.css", "version.js", "sw.js"]
-REQUIRED_WEB = WEB_FILES
 DEPLOY = ROOT / "docs/design/class-enrolment-01/deploy/deploy-class-enrolment-01.sh"
 ROLLBACK = ROOT / "docs/design/class-enrolment-01/deploy/rollback-class-enrolment-01.sh"
+GUARD = ROOT / "docs/design/class-enrolment-01/deploy/rollback_guard.py"
+VALIDATOR = ROOT / "docs/design/class-enrolment-01/deploy/validate_tutorial.py"
 CANDIDATE = ROOT / "docs/design/class-enrolment-01/candidate"
 PILOT11_APP = ROOT / "docs/design/account-management-01a/candidate/app9457.glon"
+NEW = "20261216-srs9-pilot-12"
+OLD = "20261215-srs9-pilot-11"
 FAILS = []
 PASSES = 0
 
@@ -122,16 +146,41 @@ def run_script(script, args, root, allow_fail=False):
     return p
 
 
+def run_guard(args, allow_fail=False):
+    p = subprocess.run([sys.executable, "-I", str(GUARD), *[str(a) for a in args]], text=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if p.returncode != 0 and not allow_fail:
+        raise RuntimeError(f"{GUARD} failed: {p.stdout}")
+    return p
+
+
 def triggers(root):
     db = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))
     rows = [r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='trigger' ORDER BY name")]
     db.close(); return rows
 
 
+def table_snapshot(root, tables):
+    db = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))
+    out = {}
+    for t in tables:
+        try:
+            out[t] = [tuple(r) for r in db.execute("SELECT * FROM " + t + " ORDER BY rowid").fetchall()]
+        except sqlite3.OperationalError:
+            out[t] = []
+    db.close()
+    return out
+
+
+def sessions_unrevoked(root):
+    db = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))
+    n = db.execute("SELECT COUNT(*) FROM sessions WHERE revoked_at IS NULL").fetchone()[0]
+    db.close(); return n
+
+
 def seed_shared_assets(root):
-    """Provide the immutable shared assets the isolated rehearsal web root
-    normally inherits from the live Pilot-11 tree. Mutable files are never
-    hard-linked/shared with the live tree; only immutable assets are linked."""
+    """Provide immutable shared assets the isolated rehearsal web root normally
+    inherits from the live Pilot-11 tree. Mutable files are never shared."""
     manifest = json.loads((CANDIDATE / "web/courses/mandarin/audio/manifest.json").read_text(encoding="utf-8"))
     audio_dst = root / "web/audio"
     audio_dst.mkdir(parents=True, exist_ok=True)
@@ -158,250 +207,529 @@ def seed_shared_assets(root):
                 os.link(src, dst)
 
 
-def create_student(port, username, display, password):
-    h = api.teacher_hash(port, password)
-    assert h[0] == 200, h
-    return api.teacher_api(port, "POST", "/api/teacher/students?" + api.urllib.parse.urlencode(
-        {"username": username, "display_name": display}), {"salt": h[1]["salt"], "hash": h[1]["hash"]})
+def make_png():
+    raw = b"\x00\xff\x00\x00\xff"
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
 
 
-def main():
-    td = pathlib.Path(tempfile.mkdtemp(prefix="class-p12-rehearsal-", dir="/var/tmp"))
-    root = td / "stage"
-    root.mkdir()
-    (root / "private-card-accounts").mkdir()
+def write_tutorial_package(student_dir, base_name, lang, build, asset_version, title, extra_meta=None):
+    """Create a synthetic but contract-valid tutorial package for deployment tests."""
+    pkg = student_dir / "tutorial"
+    (pkg / "img").mkdir(parents=True, exist_ok=True)
+    (pkg / "video").mkdir(parents=True, exist_ok=True)
+    png = make_png()
+    imgs = []
+    for i in range(1, 31):
+        name = "d%02d-test.png" % i
+        (pkg / "img" / name).write_bytes(png)
+        imgs.append("tutorial/img/" + name)
+    (pkg / "video/walkthrough-poster.png").write_bytes(png)
+    (pkg / "video/walkthrough.mp4").write_bytes(
+        b"\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom" + b"TUTORIAL-FIXTURE-" + build.encode())
+    (pkg / "video/walkthrough.vtt").write_text(
+        "WEBVTT\n\n00:00.000 --> 00:02.000\nTest caption for %s\n" % build, encoding="utf-8")
+    css = ".tutorial{color:#111}\n"
+    (pkg / "tutorial.css").write_text(css, encoding="utf-8")
+    if lang == "en":
+        terms = ["Which site are you using?", "Quick start", "A short walkthrough", "Signing in",
+                 "Your password", "Changing your password", "If you forget your password",
+                 "Change temporary password", "Password change required before studying",
+                 "Devices that are offline", "Your class", "Supplementary course"]
+        body = "".join("<h2>%s</h2><p>%s tutorial content</p>" % (t, build) for t in terms)
+        imgs_html = "".join('<img src="%s?v=%s" alt="%s">' % (x, asset_version, x) for x in imgs)
+        html = ("<!doctype html><html lang='en'><head><meta charset='utf-8'><title>%s</title>"
+                "<link rel='stylesheet' href='tutorial/tutorial.css?v=%s'></head><body>"
+                "<h1>%s</h1>%s%s"
+                "<video id='tutorial-video' controls poster='tutorial/video/walkthrough-poster.png?v=%s'>"
+                "<source src='tutorial/video/walkthrough.mp4?v=%s' type='video/mp4'>"
+                "<track kind='captions' src='tutorial/video/walkthrough.vtt?v=%s'>"
+                "</video></body></html>" % (title, asset_version, title, body, imgs_html,
+                                             asset_version, asset_version, asset_version))
+    else:
+        terms = ["主修班级", "补充自学", "修改密码", "修改临时密码", "云账户", "登录", "离线设备"]
+        body = "".join("<h2>%s</h2><p>%s 普通话讲解示例</p>" % (t, build) for t in terms)
+        imgs_html = "".join('<img src="%s?v=%s" alt="%s">' % (x, asset_version, x) for x in imgs)
+        html = ("<!doctype html><html lang=\"zh-Hans\"><head><meta charset='utf-8'><title>%s</title>"
+                "<link rel='stylesheet' href='tutorial/tutorial.css?v=%s'></head><body>"
+                "<h1>%s</h1>%s%s"
+                "<video id='tutorial-video' controls poster='tutorial/video/walkthrough-poster.png?v=%s'>"
+                "<source src='tutorial/video/walkthrough.mp4?v=%s' type='video/mp4'>"
+                "<track kind='captions' src='tutorial/video/walkthrough.vtt?v=%s'>"
+                "</video></body></html>" % (title, asset_version, title, body, imgs_html,
+                                             asset_version, asset_version, asset_version))
+    (student_dir / "tutorial.html").write_text(html, encoding="utf-8")
+    assets = {
+        "tutorial.html": sha256(student_dir / "tutorial.html"),
+        "tutorial/tutorial.css": sha256(pkg / "tutorial.css"),
+        "tutorial/video/walkthrough.mp4": sha256(pkg / "video/walkthrough.mp4"),
+        "tutorial/video/walkthrough.vtt": sha256(pkg / "video/walkthrough.vtt"),
+        "tutorial/video/walkthrough-poster.png": sha256(pkg / "video/walkthrough-poster.png"),
+    }
+    for rel in imgs:
+        assets[rel] = sha256(student_dir / rel)
+    meta = {
+        "tutorial": title,
+        "asset_version": asset_version,
+        "captured_at": "2026-12-16 UTC synthetic deployment fixture",
+        "classroom_player": {"build": build},
+        "checks": {
+            "tests/tutorial.js": "PASS synthetic fixture (not final tutorial)",
+            "tools/check_tutorial.py": "PASS synthetic fixture (not final tutorial)",
+        },
+        "assets": assets,
+    }
+    if extra_meta:
+        meta.update(extra_meta)
+    (pkg / "TESTED-BUILD.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def make_src(td, name="src"):
+    src = td / name
+    shutil.copytree(ROOT / "docs/design/class-enrolment-01", src,
+                    ignore=shutil.ignore_patterns("evidence", "__pycache__"))
+    write_tutorial_package(src / "candidate/web/student", "en", "en", NEW, "tut-20261216p12",
+                           "GL-LANGUAGES-PILOT-12 synthetic tutorial: class, supplementary, password")
+    write_tutorial_package(src / "candidate/web/courses/mandarin/student", "zh", "zh", NEW,
+                           "tut-20261216p12-zh", "GL-LANGUAGES-PILOT-12 简明中文教程（合成测试）",
+                           {"language": "zh-Hans",
+                            "narration": {"voice": "zh-CN-XiaoxiaoNeural", "rate": "-5%", "lang": "zh"}})
+    return src
+
+
+def make_fresh_root(td, name):
+    root = td / name
+    (root / "private-card-accounts").mkdir(parents=True)
     (root / "web/classroom").mkdir(parents=True)
     (root / "web/student").mkdir(parents=True)
     shutil.copy2(PILOT11_APP, root / "app9457.glon")
     for f in WEB_FILES:
         shutil.copy2(STAGE / "web" / f, root / "web" / f)
-    # Deploy preflight checks the published password tutorial baseline too.
     shutil.copy2(STAGE / "web/student/tutorial.html", root / "web/student/tutorial.html")
+    shutil.copytree(STAGE / "web/student/tutorial", root / "web/student/tutorial")
     seed_shared_assets(root)
-    live_before = {str(p): file_state(p) if p.exists() else None for p in LIVE_WATCH}
-    srv = None
+    return root
+
+
+def create_student(port, username, display, password):
+    st, h = api.teacher_hash(port, password)
+    assert st == 200, h
+    return api.teacher_api(port, "POST", "/api/teacher/students?" + urllib.parse.urlencode(
+        {"username": username, "display_name": display}), {"salt": h["salt"], "hash": h["hash"]})
+
+
+def tpost(port, path, params=None, form=None):
+    q = ("?" + urllib.parse.urlencode(params)) if params else ""
+    return api.teacher_api(port, "POST", path + q, {} if form is None else form)
+
+
+def sync_course(client, course):
+    q = "/api/sync?after=&course=" + urllib.parse.quote(course, safe="")
+    st, data, _ = client.request("GET", q)
+    return st, data
+
+
+def seed_and_deploy(root, src, port):
+    """Start Pilot-11, create accounts through its API, then deploy candidate."""
+    srv = Server(port, root)
+    expect("pilot-11 synthetic server starts", srv.wait())
+    return srv
+
+
+def check_tutorial_preflight(td, root, src):
+    """Tutorial package validation before deploy (no server needed)."""
+    repo_candidate = ROOT / "docs/design/class-enrolment-01"
+    p = run_script(DEPLOY, [repo_candidate, ""], root, allow_fail=True)
+    expect("deploy preflight rejects repository candidate without genuine tutorial packages",
+           p.returncode != 0 and "tutorial" in p.stdout.lower() and "STOP:" in p.stdout, p.stdout)
+    p = run_script(DEPLOY, [src, ""], root, allow_fail=True)
+    expect("deploy preflight dry run succeeds with genuine English+Mandarin tutorial fixture",
+           p.returncode == 0 and "dry run" in p.stdout and "tutorial packages verified" in p.stdout, p.stdout)
+    expect("dry run did not change root", sha256(root / "app9457.glon") == sha256(PILOT11_APP))
+
+    # Invalid variants: stale metadata build, corrupted asset hash, missing video,
+    # missing Mandarin narration voice, and missing Mandarin tutorial package.
+    def clone_src(tag):
+        dst = td / ("variant-" + tag)
+        shutil.copytree(src, dst)
+        return dst
+
+    v = clone_src("oldbuild")
+    mp = v / "candidate/web/student/tutorial/TESTED-BUILD.json"
+    m = json.loads(mp.read_text())
+    m["classroom_player"]["build"] = OLD
+    mp.write_text(json.dumps(m))
+    q = run_script(DEPLOY, [v, ""], root, allow_fail=True)
+    expect("deploy preflight rejects stale tutorial metadata build", q.returncode != 0 and "STOP:" in q.stdout, q.stdout)
+
+    v = clone_src("badhash")
+    mp = v / "candidate/web/student/tutorial/TESTED-BUILD.json"
+    m = json.loads(mp.read_text())
+    first = sorted(k for k in m["assets"] if k.startswith("tutorial/img/"))[0]
+    m["assets"][first] = "0" * 64
+    mp.write_text(json.dumps(m))
+    q = run_script(DEPLOY, [v, ""], root, allow_fail=True)
+    expect("deploy preflight rejects tutorial asset hash mismatch", q.returncode != 0 and "hash mismatch" in q.stdout, q.stdout)
+
+    v = clone_src("novideo")
+    (v / "candidate/web/student/tutorial/video/walkthrough.mp4").unlink()
+    q = run_script(DEPLOY, [v, ""], root, allow_fail=True)
+    expect("deploy preflight rejects missing tutorial video", q.returncode != 0 and "STOP:" in q.stdout, q.stdout)
+
+    v = clone_src("zhvoice")
+    mp = v / "candidate/web/courses/mandarin/student/tutorial/TESTED-BUILD.json"
+    m = json.loads(mp.read_text())
+    m["narration"]["voice"] = "en-US-WrongVoice"
+    mp.write_text(json.dumps(m))
+    q = run_script(DEPLOY, [v, ""], root, allow_fail=True)
+    expect("deploy preflight rejects wrong Mandarin narration voice", q.returncode != 0 and "voice" in q.stdout, q.stdout)
+
+    v = clone_src("nozh")
+    shutil.rmtree(v / "candidate/web/courses/mandarin/student/tutorial")
+    (v / "candidate/web/courses/mandarin/student/tutorial.html").unlink()
+    q = run_script(DEPLOY, [v, ""], root, allow_fail=True)
+    expect("deploy preflight rejects missing Simplified-Chinese Mandarin tutorial", q.returncode != 0 and "STOP:" in q.stdout, q.stdout)
+
+
+def scenario_unsafe_refusal(td, src):
+    print("\n== unsafe rollback refusal: B1 read exposure + reactivation, flags cannot override ==")
+    root = make_fresh_root(td, "unsafe")
+    port = free_port()
+    srv = Server(port, root)
+    expect("unsafe seed pilot-11 server starts", srv.wait())
+    users = [("p12ended", "p12endedpass"), ("p12trans", "p12transpass"),
+             ("p12rev", "p12revpass"), ("p12inactive", "p12inactivepass"),
+             ("p12react", "p12reactpass"), ("p12arch", "p12archpass")]
+    for u, pw in users:
+        st, r = create_student(port, u, "P12 " + u, pw)
+        expect("seed unsafe student " + u, st == 201, (st, r))
+    clients = {}
+    for u, pw in users:
+        c = api.Client(port); st, _ = c.login(u, pw)
+        expect("seed unsafe login " + u, st == 200, st)
+        st, _, _ = c.save("lesson-" + u, api.state_for("lesson-" + u, 2), version=0, slide=2)
+        expect("seed unsafe English progress " + u, st == 200, st)
+        clients[u] = c
+    srv.stop(); srv = None
+
+    p = run_script(DEPLOY, [src, "--apply"], root)
+    expect("unsafe scenario candidate deploy applies", "deployed " + NEW in p.stdout, p.stdout)
+    ts = (root / "LAST-DEPLOY-class-enrolment").read_text().strip()
+    port = free_port(); srv = Server(port, root)
+    expect("unsafe candidate server starts", srv.wait())
+    st, cl = api.teacher_api(port, "GET", "/api/teacher/classes")
+    default_id = cl["classes"][0]["id"]
+    st, mand = tpost(port, "/api/teacher/classes", {"name": "Unsafe Mandarin", "course_id": "yue-for-mandarin-01"})
+    expect("create Mandarin class", st == 201, (st, mand))
+
+    # Claude B1 case 1: active student whose primary enrolment ended (3 rows in report; 1 here).
+    st, _ = tpost(port, "/api/teacher/enrolments", {"username": "p12ended", "action": "end"})
+    expect("end p12ended primary enrolment", st == 200, st)
+    # Claude B1 case 2: student transferred to Mandarin with retained English history.
+    st, _ = tpost(port, "/api/teacher/enrolments", {"username": "p12trans", "action": "assign", "class_id": mand["id"]})
+    expect("transfer p12trans to Mandarin (transferred-back history)", st == 200, st)
+    # Revoked supplementary progress.
+    st, _ = tpost(port, "/api/teacher/supplementary", {"username": "p12rev", "action": "grant", "course_id": "yue-for-mandarin-01"})
+    expect("grant p12rev supplementary Mandarin", st == 201, st)
+    crev = api.Client(port); st, _ = crev.login("p12rev", "p12revpass")
+    st, _, _ = crev.save("lesson-p12rev-zh", api.state_for("lesson-p12rev-zh", 3), version=0, slide=3, course="yue-for-mandarin-01")
+    expect("p12rev saves supplementary Mandarin progress", st == 200, st)
+    st, _ = tpost(port, "/api/teacher/supplementary", {"username": "p12rev", "action": "revoke", "course_id": "yue-for-mandarin-01"})
+    expect("revoke p12rev supplementary Mandarin", st == 200, st)
+    # Inactive/quarantined account with progress.
+    st, _ = tpost(port, "/api/teacher/manage", {"username": "p12inactive", "action": "disable"})
+    expect("disable p12inactive with progress", st == 200, st)
+    # Teacher account reactivation: ended history then disable then enable.
+    st, _ = tpost(port, "/api/teacher/enrolments", {"username": "p12react", "action": "end"})
+    st, _ = tpost(port, "/api/teacher/manage", {"username": "p12react", "action": "disable"})
+    st, _ = tpost(port, "/api/teacher/manage", {"username": "p12react", "action": "enable"})
+    expect("reactivate p12react with ended historical progress", st == 200, st)
+    # Archived class with unassigned active student and historical progress.
+    st, extra = tpost(port, "/api/teacher/classes", {"name": "Archive Me P12", "course_id": "cantonese-foundations"})
+    expect("create extra class for archive case", st == 201, (st, extra))
+    st, _ = tpost(port, "/api/teacher/enrolments", {"username": "p12arch", "action": "assign", "class_id": extra["id"]})
+    st, _ = tpost(port, "/api/teacher/enrolments", {"username": "p12arch", "action": "end"})
+    st, _ = tpost(port, "/api/teacher/classes/manage", {"class_id": extra["id"], "action": "archive"})
+    expect("archive class after p12arch ended with progress", st == 200, st)
+
+    # Existing candidate sessions for affected students.
+    live_clients = {}
+    for u, pw in users:
+        c = api.Client(port); st, _ = c.login(u, pw)
+        if u == "p12inactive":
+            expect("quarantined account cannot obtain fresh candidate session", st != 200, st)
+        else:
+            expect("existing candidate session " + u, st == 200, st)
+            live_clients[u] = c
+
+    # Prove candidate still enforces 403 on de-authorised courses before rollback attempt.
+    st, data = sync_course(live_clients["p12trans"], "cantonese-foundations")
+    expect("candidate denies transferred-back old English read 403", st == 403 and b"course not assigned" in data, (st, data[:100]))
+    st, data = sync_course(live_clients["p12rev"], "yue-for-mandarin-01")
+    expect("candidate denies revoked supplementary Mandarin read 403", st == 403 and b"course not assigned" in data, (st, data[:100]))
+    st, data = sync_course(live_clients["p12ended"], "cantonese-foundations")
+    expect("candidate denies ended primary read 403", st == 403, (st, data[:100]))
+
+    candidate_app_before = sha256(root / "app9457.glon")
+    web_version_before = (root / "web/version.js").read_text()
+    snap_before = table_snapshot(root, ["students", "class_enrolments", "classes", "student_lessons",
+                                        "supplementary_course_access", "student_password_state", "password_events"])
+    active_sessions_before = sessions_unrevoked(root)
+    expect("sessions present before refusal attempts", active_sessions_before >= 5, active_sessions_before)
+
+    for label, flags in [
+        ("no flags", []),
+        ("--allow-active-nonenglish", ["--allow-active-nonenglish"]),
+        ("--allow-supplementary", ["--allow-supplementary"]),
+        ("both allow flags", ["--allow-active-nonenglish", "--allow-supplementary"]),
+    ]:
+        p = run_script(ROLLBACK, [ts, *flags], root, allow_fail=True)
+        expect("unsafe rollback refuses with " + label,
+               p.returncode != 0 and "STOP:" in p.stdout and "off-primary" in p.stdout and
+               "Pilot-11 would let" in p.stdout and "supplementary" in p.stdout, p.stdout)
+    expect("all refused rollback attempts left candidate files/triggers/DB/sessions untouched",
+           sha256(root / "app9457.glon") == candidate_app_before and
+           (root / "web/version.js").read_text() == web_version_before and
+           triggers(root) == [] and
+           table_snapshot(root, ["students", "class_enrolments", "classes", "student_lessons",
+                                 "supplementary_course_access", "student_password_state", "password_events"]) == snap_before and
+           sessions_unrevoked(root) == active_sessions_before,
+           (triggers(root), sessions_unrevoked(root), active_sessions_before))
+    # Running candidate was never stopped and still serves candidate version/API.
+    st, data, _ = api.Client(port).request("GET", "/version.js")
+    expect("refused rollback left candidate running", st == 200 and NEW.encode() in data, (st, data[:80]))
+    st, _, _ = live_clients["p12trans"].save("blocked-old-eng", api.state_for("blocked-old-eng", 2), version=0, slide=2)
+    expect("running candidate still rejects de-authorised save", st == 403, st)
+    srv.stop(); srv = None
+
+    # Forward recovery over existing candidate after refused rollback preserves DB.
+    p = run_script(DEPLOY, [src, "--apply"], root)
+    expect("forward recovery deploy over refused candidate succeeds", "deployed " + NEW in p.stdout and "forward-recovery" in p.stdout, p.stdout)
+    expect("forward recovery preserves all DB records and keeps guards empty",
+           table_snapshot(root, ["students", "class_enrolments", "classes", "student_lessons",
+                                 "supplementary_course_access", "student_password_state", "password_events"]) == snap_before and
+           triggers(root) == [])
+    port = free_port(); srv = Server(port, root)
+    expect("candidate starts after forward recovery", srv.wait())
+    ctr = api.Client(port); st, _ = ctr.login("p12trans", "p12transpass")
+    expect("p12trans fresh login after forward recovery", st == 200, st)
+    st, data = sync_course(ctr, "cantonese-foundations")
+    expect("forward-recovered candidate still denies old English history 403",
+           st == 403 and b"course not assigned" in data, (st, data[:100]))
+    srv.stop(); srv = None
+
+
+def scenario_safe_rollback(td, src):
+    print("\n== safe guarded rollback, locked re-check, sessions, reactivation, forward re-deploy ==")
+    root = make_fresh_root(td, "safe")
+    port = free_port()
+    srv = Server(port, root)
+    expect("safe seed pilot-11 server starts", srv.wait())
+    for u, pw in [("safeeng", "safeengpass"), ("safeman", "safemanpass"),
+                  ("safeplain", "safeplainpass"), ("inactnone", "inactnonepass")]:
+        st, r = create_student(port, u, "Safe " + u, pw)
+        expect("seed safe student " + u, st == 201, (st, r))
+    c_eng = api.Client(port); st, _ = c_eng.login("safeeng", "safeengpass")
+    st, _, _ = c_eng.save("safe-eng-1", api.state_for("safe-eng-1", 3), version=0, slide=3)
+    expect("seed safeeng English progress", st == 200, st)
+    c_plain = api.Client(port); st, _ = c_plain.login("safeplain", "safeplainpass")
+    st, _, _ = c_plain.save("safe-plain-1", api.state_for("safe-plain-1", 2), version=0, slide=2)
+    expect("seed safeplain English progress", st == 200, st)
+    srv.stop(); srv = None
+
+    p = run_script(DEPLOY, [src, "--apply"], root)
+    expect("safe scenario candidate deploy applies", "deployed " + NEW in p.stdout, p.stdout)
+    ts = (root / "LAST-DEPLOY-class-enrolment").read_text().strip()
+    port = free_port(); srv = Server(port, root)
+    expect("safe candidate server starts", srv.wait())
+    st, mand = tpost(port, "/api/teacher/classes", {"name": "Safe Mandarin", "course_id": "yue-for-mandarin-01"})
+    expect("create Safe Mandarin class", st == 201, (st, mand))
+    # safeman: active non-default primary Mandarin with only authorised progress.
+    st, _ = tpost(port, "/api/teacher/enrolments", {"username": "safeman", "action": "assign", "class_id": mand["id"]})
+    expect("transfer safeman to Mandarin", st == 200, st)
+    c_man = api.Client(port); st, _ = c_man.login("safeman", "safemanpass")
+    expect("safeman login", st == 200, st)
+    st, _, _ = c_man.save("safe-man-1", api.state_for("safe-man-1", 4), version=0, slide=4, course="yue-for-mandarin-01")
+    expect("safeman saves authorised Mandarin progress", st == 200, st)
+    # safeeng: active default primary English + active supplementary Mandarin with authorised progress.
+    st, _ = tpost(port, "/api/teacher/supplementary", {"username": "safeeng", "action": "grant", "course_id": "yue-for-mandarin-01"})
+    expect("grant safeeng supplementary Mandarin", st == 201, st)
+    c_eng2 = api.Client(port); st, _ = c_eng2.login("safeeng", "safeengpass")
+    st, _, _ = c_eng2.save("safe-eng-zh", api.state_for("safe-eng-zh", 5), version=0, slide=5, course="yue-for-mandarin-01")
+    expect("safeeng saves authorised supplementary Mandarin progress", st == 200, st)
+    # Inactive account with no progress: rollback must preserve status, not mutate it.
+    st, _ = tpost(port, "/api/teacher/manage", {"username": "inactnone", "action": "disable"})
+    expect("disable inactnone (no progress)", st == 200, st)
+    c_safe_plain = api.Client(port); st, _ = c_safe_plain.login("safeplain", "safeplainpass")
+    expect("safeplain fresh candidate session", st == 200, st)
+    cookies = {"safeeng": c_eng2.cookie, "safeman": c_man.cookie, "safeplain": c_safe_plain.cookie}
+    csrfs = {"safeeng": c_eng2.csrf, "safeman": c_man.csrf, "safeplain": c_safe_plain.csrf}
+    snap_before = table_snapshot(root, ["students", "class_enrolments", "classes", "student_lessons",
+                                        "supplementary_course_access", "student_password_state", "password_events"])
+    srv.stop(); srv = None
+
+    flags_both = ["--allow-active-nonenglish", "--allow-supplementary"]
+    # Locked re-check: eligibility passes a read-only check, then an unauthorised row
+    # appears before apply; apply must refuse under BEGIN EXCLUSIVE and leave candidate intact.
+    p = run_guard(["check", root / "private-card-accounts/accounts.db", *flags_both], allow_fail=True)
+    expect("guard read-only check passes for safe configuration", p.returncode == 0, p.stdout)
+    db = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))
+    inact_sid = db.execute("SELECT id FROM students WHERE username='inactnone'").fetchone()[0]
+    db.execute("INSERT INTO student_lessons(student_id,course_id,lesson_id,started,completed,last_slide,version,state_json,updated_at) VALUES (?,?,?,1,0,1,1,'{}',strftime('%s','now'))",
+               (inact_sid, "cantonese-foundations", "race-injected"))
+    db.commit(); db.close()
+    app_before = sha256(root / "app9457.glon")
+    ver_before = (root / "web/version.js").read_text()
+    sess_before = sessions_unrevoked(root)
+    p = run_guard(["apply", root / "private-card-accounts/accounts.db", root, ts,
+                   "0c2f97dd1db741b3eae7d6f3d3121eb89663b0a0ea42ce8bf9e9b0888f7acfb8", OLD, *flags_both],
+                  allow_fail=True)
+    expect("guard apply refuses eligibility change detected while holding exclusive lock",
+           p.returncode != 0 and "STOP:" in p.stdout and "Unconditional read exposure" in p.stdout, p.stdout)
+    expect("locked refusal left candidate/sessions/triggers untouched",
+           sha256(root / "app9457.glon") == app_before and (root / "web/version.js").read_text() == ver_before and
+           triggers(root) == [] and sessions_unrevoked(root) == sess_before,
+           (triggers(root), sessions_unrevoked(root), sess_before))
+    db = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))
+    db.execute("DELETE FROM student_lessons WHERE student_id=? AND lesson_id='race-injected'", (inact_sid,))
+    db.commit(); db.close()
+
+    # Flag acknowledgement refusal for safe configurations (candidate untouched).
+    p = run_script(ROLLBACK, [ts], root, allow_fail=True)
+    expect("safe config refuses without acknowledgement flags",
+           p.returncode != 0 and "non-default" in p.stdout and "supplementary" in p.stdout, p.stdout)
+    p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish"], root, allow_fail=True)
+    expect("safe config refuses supplementary without --allow-supplementary",
+           p.returncode != 0 and "supplementary" in p.stdout, p.stdout)
+    p = run_script(ROLLBACK, [ts, "--allow-supplementary"], root, allow_fail=True)
+    expect("safe config refuses non-default primary without --allow-active-nonenglish",
+           p.returncode != 0 and "non-default" in p.stdout, p.stdout)
+    expect("safe acknowledgement refusals left candidate untouched",
+           sha256(root / "app9457.glon") == app_before and triggers(root) == [] and sessions_unrevoked(root) == sess_before)
+
+    # Allowed guarded rollback.
+    p = run_script(ROLLBACK, [ts, *flags_both], root)
+    expect("safe guarded rollback applies with both acknowledgement flags",
+           "app is pilot-11" in p.stdout and "web tree is pilot-11" in p.stdout and "rollback guards installed" in p.stdout, p.stdout)
+    expect("rollback restored pilot-11 app/web and removed Mandarin static path",
+           sha256(root / "app9457.glon") == sha256(PILOT11_APP) and
+           OLD in (root / "web/version.js").read_text() and not (root / "web/courses/mandarin").exists())
+    expect("rollback installed INSERT/UPDATE/DELETE course write guards",
+           {"rollback_course_enrolment_guard_ins", "rollback_course_enrolment_guard_upd",
+            "rollback_course_enrolment_guard_del"}.issubset(set(triggers(root))), triggers(root))
+    expect("rollback revoked every active session", sessions_unrevoked(root) == 0, sessions_unrevoked(root))
+    expect("rollback preserved all student records, passwords, enrolments, supplementary history and progress exactly",
+           table_snapshot(root, ["students", "class_enrolments", "classes", "student_lessons",
+                                 "supplementary_course_access", "student_password_state", "password_events"]) == snap_before)
+    db = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))
+    st_inact = db.execute("SELECT status FROM students WHERE username='inactnone'").fetchone()[0]
+    db.close()
+    expect("rollback did not temporarily change inactive account status", st_inact == "quarantined", st_inact)
+
+    # Start Pilot-11 on rolled root and test existing sessions, fresh logins, guards.
+    port = free_port(); srv = Server(port, root)
+    expect("pilot-11 rehearsal server starts after safe rollback", srv.wait())
+    for u in ("safeeng", "safeman", "safeplain"):
+        old = api.Client(port); old.cookie = cookies[u]; old.csrf = csrfs[u]
+        st, ses = old.session()
+        expect("pre-rollback session invalid after safe rollback: " + u, st == 200 and ses.get("student") is None, (st, ses))
+    ce = api.Client(port); st, _ = ce.login("safeeng", "safeengpass")
+    expect("fresh safeeng login under pilot-11 + guards", st == 200, st)
+    st, data = sync_course(ce, "cantonese-foundations")
+    expect("safeeng reads preserved English progress under rollback", st == 200 and b"safe-eng-1" in data, (st, data[:120]))
+    st, data = sync_course(ce, "yue-for-mandarin-01")
+    expect("safeeng reads authorised supplementary Mandarin progress under rollback",
+           st == 200 and b"safe-eng-zh" in data, (st, data[:120]))
+    st, _, _ = ce.save("safe-eng-after", api.state_for("safe-eng-after", 1), version=0, slide=1)
+    expect("guard allows active primary English write", st == 200, st)
+    st, _, _ = ce.save("safe-eng-zh-after", api.state_for("safe-eng-zh-after", 1), version=0, slide=1, course="yue-for-mandarin-01")
+    expect("guard allows active supplementary Mandarin write", st == 200, st)
+    st, data, _ = ce.save("safe-forged", api.state_for("safe-forged", 1), version=0, slide=1, course="forged-course")
+    expect("guard blocks unassigned course write even for supplementary student", st != 200, (st, data[:120]))
+    cm = api.Client(port); st, _ = cm.login("safeman", "safemanpass")
+    expect("fresh safeman login under pilot-11", st == 200, st)
+    st, _, _ = cm.save("safe-man-after", api.state_for("safe-man-after", 1), version=0, slide=1, course="yue-for-mandarin-01")
+    expect("guard allows active non-default primary Mandarin write", st == 200, st)
+    st, data, _ = cm.save("safe-man-eng-write", api.state_for("safe-man-eng-write", 1), version=0, slide=1, course="cantonese-foundations")
+    expect("guard blocks Mandarin student writing English course", st != 200, (st, data[:120]))
+    st, rows, _ = cm.sync_rows()
+    expect("blocked Mandarin->English save left no row", st == 200 and rows is not None and not any(r.get("lesson") == "safe-man-eng-write" for r in rows), (st, rows))
+    cp = api.Client(port); st, _ = cp.login("safeplain", "safeplainpass")
+    expect("fresh safeplain login under pilot-11", st == 200, st)
+    st, data, _ = cp.save("safe-plain-zh-write", api.state_for("safe-plain-zh-write", 1), version=0, slide=1, course="yue-for-mandarin-01")
+    expect("guard blocks English-primary student without grant writing Mandarin", st != 200, (st, data[:120]))
+    ci = api.Client(port); st, _ = ci.login("inactnone", "inactnonepass")
+    expect("quarantined account still cannot sign in after rollback", st != 200 and not ci.cookie, st)
+    srv.stop(); srv = None
+    snap_post_rollback = table_snapshot(root, ["students", "class_enrolments", "classes", "student_lessons",
+                                               "supplementary_course_access", "student_password_state", "password_events"])
+
+    # DELETE guard: temporarily end safeman's enrolment via direct SQL; deleting a
+    # now-unauthorised progress row must abort, then restore the enrolment row.
+    db = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))
+    man_sid = db.execute("SELECT id FROM students WHERE username='safeman'").fetchone()[0]
+    erow = db.execute("SELECT id,status,ended_at FROM class_enrolments WHERE student_id=? AND status='active'", (man_sid,)).fetchone()
+    db.execute("UPDATE class_enrolments SET status='ended',ended_at=strftime('%s','now') WHERE id=?", (erow[0],))
+    db.commit()
+    blocked_del = False
     try:
-        # Seed synthetic Pilot-11 database.
-        port = free_port()
-        srv = Server(port, root)
-        expect("pilot-11 synthetic server starts", srv.wait())
-        st, r = create_student(port, "p12eng", "P12 English", "engpass123")
-        expect("seed English student", st == 201, (st, r))
-        st, r = create_student(port, "p12man", "P12 Mandarin", "manpass123")
-        expect("seed Mandarin-bound student", st == 201, (st, r))
-        st, r = create_student(port, "p12end", "P12 Ended", "endpass123")
-        expect("seed ended-enrolment student", st == 201, (st, r))
-        ce = api.Client(port); st, _ = ce.login("p12eng", "engpass123"); expect("eng login", st == 200)
-        cm = api.Client(port); st, _ = cm.login("p12man", "manpass123"); expect("man login", st == 200)
-        cn = api.Client(port); st, _ = cn.login("p12end", "endpass123"); expect("end login", st == 200)
-        st, _, _ = api.Client(port).request("GET", "/api/teacher/classes")
-        # Old app route has no class API; direct header gets 404.
-        st, _ = api.teacher_api(port, "GET", "/api/teacher/classes")
-        expect("pilot-11 has no classes endpoint", st == 404, st)
-        eng_cookie, eng_csrf = ce.cookie, ce.csrf
-        man_cookie, man_csrf = cm.cookie, cm.csrf
-        st, _, _ = ce.save("p12-eng-lesson", api.state_for("p12-eng-lesson", 3), version=0, slide=3)
-        expect("seed English progress", st == 200, st)
-        st, _, _ = cm.save("p12-man-lesson", api.state_for("p12-man-lesson", 5), version=0, slide=5)
-        expect("seed Mandarin student pre-transfer English progress", st == 200, st)
-        srv.stop(); srv = None
+        db.execute("DELETE FROM student_lessons WHERE student_id=? AND course_id='yue-for-mandarin-01'", (man_sid,))
+        db.commit()
+    except sqlite3.IntegrityError:
+        db.rollback()
+        blocked_del = True
+    db.execute("UPDATE class_enrolments SET status=?,ended_at=? WHERE id=?", (erow[1], erow[2], erow[0]))
+    db.commit(); db.close()
+    expect("DELETE guard blocks deleting progress for a no-longer-authorised course", blocked_del)
+    expect("rollback snapshot preserved after DELETE guard test",
+           table_snapshot(root, ["students", "class_enrolments", "classes", "student_lessons",
+                                 "supplementary_course_access", "student_password_state", "password_events"]) == snap_post_rollback)
 
-        # Deploy dry-run and apply.
-        p = run_script(DEPLOY, [ROOT / "docs/design/class-enrolment-01", ""], root, allow_fail=True)
-        expect("class-enrolment deploy preflight dry run succeeds", p.returncode == 0 and "dry run" in p.stdout, p.stdout)
-        expect("dry run did not change root", sha256(root / "app9457.glon") == sha256(PILOT11_APP))
-        p = run_script(DEPLOY, [ROOT / "docs/design/class-enrolment-01", "--apply"], root)
-        expect("class-enrolment deploy rehearsal applies", "deployed 20261216-srs9-pilot-12" in p.stdout, p.stdout)
-        expect("candidate app installed", sha256(root / "app9457.glon") == sha256(CANDIDATE / "app9457.glon"))
-        expect("candidate web build installed", "20261216-srs9-pilot-12" in (root / "web/version.js").read_text())
-        expect("Mandarin edition shell installed at /courses/mandarin/",
-               (root / "web/courses/mandarin/student/index.html").is_file() and
-               json.loads((root / "web/courses/mandarin/student/curriculum.json").read_text(encoding="utf-8"))["course"]["id"] == "yue-for-mandarin-01" and
-               len(list((root / "web/courses/mandarin/audio").glob("nar-zh-*.mp3"))) == 173)
-        expect("deploy recorded LAST-DEPLOY-class-enrolment", (root / "LAST-DEPLOY-class-enrolment").exists())
+    # Forward re-deploy over rolled-back Pilot-11 drops guards and restores candidate.
+    p = run_script(DEPLOY, [src, "--apply"], root)
+    expect("forward re-deploy over rolled-back Pilot-11 succeeds", "deployed " + NEW in p.stdout and "pilot-11-upgrade" in p.stdout, p.stdout)
+    expect("re-deploy dropped all rollback course guards", triggers(root) == [], triggers(root))
+    expect("re-deploy restored candidate app and genuine tutorial packages",
+           sha256(root / "app9457.glon") == sha256(src / "candidate/app9457.glon") and
+           NEW in (root / "web/version.js").read_text() and
+           NEW in (root / "web/student/tutorial/TESTED-BUILD.json").read_text() and
+           (root / "web/courses/mandarin/student/tutorial/TESTED-BUILD.json").is_file())
+    expect("re-deploy preserved all student records/progress/enrolments/supplementary grants",
+           table_snapshot(root, ["students", "class_enrolments", "classes", "student_lessons",
+                                 "supplementary_course_access", "student_password_state", "password_events"]) == snap_post_rollback)
+    port = free_port(); srv = Server(port, root)
+    expect("candidate server starts after forward re-deploy", srv.wait())
+    ce3 = api.Client(port); st, _ = ce3.login("safeeng", "safeengpass")
+    expect("safeeng login after forward re-deploy", st == 200, st)
+    st, ses = ce3.session()
+    expect("safeeng primary English + supplementary Mandarin restored",
+           st == 200 and ses.get("enrolment", {}).get("courseId") == "cantonese-foundations" and
+           len(ses.get("supplementaryCourses") or []) == 1, (st, ses))
+    st, data, _ = ce3.save("safe-eng-after2", api.state_for("safe-eng-after2", 1), version=0, slide=1, course="yue-for-mandarin-01")
+    expect("forward-redeployed candidate allows supplementary save", st == 200, st)
+    cm3 = api.Client(port); st, _ = cm3.login("safeman", "safemanpass")
+    st, sesm = cm3.session()
+    expect("safeman primary Mandarin restored",
+           st == 200 and sesm.get("enrolment", {}).get("courseId") == "yue-for-mandarin-01", (st, sesm))
+    st, data, _ = cm3.save("safe-man-old-eng", api.state_for("safe-man-old-eng", 1), version=0, slide=1, course="cantonese-foundations")
+    expect("forward-redeployed candidate rejects old English course 403",
+           st == 403 and b"course not assigned" in data, (st, data[:100]))
+    st, data, _ = cm3.save("safe-man-after2", api.state_for("safe-man-after2", 1), version=0, slide=1, course="yue-for-mandarin-01")
+    expect("forward-redeployed candidate allows assigned Mandarin save", st == 200, st)
+    srv.stop(); srv = None
 
-        # Start candidate on deployed root, create Mandarin class/enrolments, bridge progress.
-        port = free_port(); srv = Server(port, root)
-        expect("candidate rehearsal server starts after deploy", srv.wait())
-        st, cl = api.teacher_api(port, "GET", "/api/teacher/classes")
-        expect("candidate classes API works after migration", st == 200 and len(cl["classes"]) == 1, (st, cl))
-        default_id = cl["classes"][0]["id"]
-        st, mand = api.teacher_api(port, "POST", "/api/teacher/classes?" + api.urllib.parse.urlencode(
-            {"name": "Mandarin Rehearsal", "course_id": "yue-for-mandarin-01"}), {})
-        expect("create Mandarin class in rehearsal", st == 201, (st, mand))
-        # Supplementary grant for p12eng while primary remains English.
-        st, g = api.teacher_api(port, "POST", "/api/teacher/supplementary?" + api.urllib.parse.urlencode(
-            {"username": "p12eng", "action": "grant", "course_id": "yue-for-mandarin-01"}), {})
-        expect("grant supplementary Mandarin access to p12eng", st == 201, (st, g))
-        ceng = api.Client(port); st, _ = ceng.login("p12eng", "engpass123")
-        expect("p12eng login with supplementary", st == 200, st)
-        st, data, _ = ceng.save("p12-eng-supp-lesson", api.state_for("p12-eng-supp-lesson", 4),
-                                version=0, slide=4, course="yue-for-mandarin-01")
-        expect("p12eng saves supplementary Mandarin progress", st == 200, (st, data[:100]))
-        eng_supp_cookie, eng_supp_csrf = ceng.cookie, ceng.csrf
-        # Revoke supplementary access: read and write both return 403. The
-        # historical revoked row and preserved progress must still block a
-        # Pilot-11 rollback because Pilot-11 would allow reading that course.
-        st, rv = api.teacher_api(port, "POST", "/api/teacher/supplementary?" + api.urllib.parse.urlencode(
-            {"username": "p12eng", "action": "revoke", "course_id": "yue-for-mandarin-01"}), {})
-        expect("revoke supplementary Mandarin before rollback check", st == 200, (st, rv))
-        st, data, _ = ceng.request("GET", "/api/sync?after=&course=yue-for-mandarin-01")
-        expect("revoked supplementary student read denied 403", st == 403 and b"course not assigned" in data, (st, data[:120]))
-        st, data, _ = ceng.save("p12-revoked-write", api.state_for("p12-revoked-write", 4),
-                                version=0, slide=4, course="yue-for-mandarin-01")
-        expect("revoked supplementary student write denied 403", st == 403 and b"course not assigned" in data, (st, data[:120]))
-        srv.stop(); srv = None
-        ts = (root / "LAST-DEPLOY-class-enrolment").read_text().strip()
 
-        # Supplementary/read-side refusal before non-default primary exists.
-        # The grant is revoked but its history/progress row remains, so a
-        # safe rollback must still refuse: Pilot-11 would let the revoked
-        # student regain read access to the supplementary course.
-        p = run_script(ROLLBACK, [ts], root, allow_fail=True)
-        expect("rollback refuses revoked supplementary history/progress (read-side protection)",
-               p.returncode != 0 and "STOP:" in p.stdout and "supplementary" in p.stdout and "off-primary" in p.stdout, p.stdout)
-        p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish"], root, allow_fail=True)
-        expect("non-English flag alone does not bypass supplementary/read-side refusal",
-               p.returncode != 0 and "supplementary" in p.stdout, p.stdout)
-        p = run_script(ROLLBACK, [ts, "--allow-supplementary"], root, allow_fail=True)
-        expect("allow-supplementary does not override revoked/off-primary read exposure",
-               p.returncode != 0 and "off-primary" in p.stdout and "revoked" in p.stdout, p.stdout)
-        p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish", "--allow-supplementary"], root, allow_fail=True)
-        expect("both allow flags still refuse revoked/off-primary read exposure",
-               p.returncode != 0 and "off-primary" in p.stdout, p.stdout)
-        expect("refused rollback left candidate files/triggers untouched",
-               sha256(root / "app9457.glon") == sha256(CANDIDATE / "app9457.glon") and
-               "20261216-srs9-pilot-12" in (root / "web/version.js").read_text() and triggers(root) == [],
-               triggers(root))
-
-        # Resume candidate to set non-default primary and ended primary.
-        port = free_port(); srv = Server(port, root)
-        expect("candidate rehearsal server restarts after refusal", srv.wait())
-        st, regrant = api.teacher_api(port, "POST", "/api/teacher/supplementary?" + api.urllib.parse.urlencode(
-            {"username": "p12eng", "action": "grant", "course_id": "yue-for-mandarin-01"}), {})
-        expect("regrant supplementary Mandarin after revocation refusal check", st == 201, (st, regrant))
-        st, _ = api.teacher_api(port, "POST", "/api/teacher/enrolments?" + api.urllib.parse.urlencode(
-            {"username": "p12man", "action": "assign", "class_id": mand["id"]}), {})
-        expect("transfer p12man to Mandarin in rehearsal", st == 200, st)
-        st, _ = api.teacher_api(port, "POST", "/api/teacher/enrolments?" + api.urllib.parse.urlencode(
-            {"username": "p12end", "action": "end"}), {})
-        expect("end p12end enrolment in rehearsal", st == 200, st)
-        db = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))
-        man_sid = db.execute("SELECT id FROM students WHERE username='p12man'").fetchone()[0]
-        end_sid = db.execute("SELECT id FROM students WHERE username='p12end'").fetchone()[0]
-        eng_sid = db.execute("SELECT id FROM students WHERE username='p12eng'").fetchone()[0]
-        db.close()
-        srv.stop(); srv = None
-
-        # Guarded rollback: refuse with active non-default + supplementary/read side.
-        p = run_script(ROLLBACK, [ts], root, allow_fail=True)
-        expect("rollback refuses while primary + supplementary restrictions active without flags",
-               p.returncode != 0 and "STOP:" in p.stdout and "non-default" in p.stdout and "supplementary" in p.stdout, p.stdout)
-        p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish"], root, allow_fail=True)
-        expect("rollback still refuses supplementary without allow-supplementary",
-               p.returncode != 0 and "supplementary" in p.stdout, p.stdout)
-        expect("refused rollback left candidate files/triggers untouched again",
-               sha256(root / "app9457.glon") == sha256(CANDIDATE / "app9457.glon") and triggers(root) == [], triggers(root))
-
-        # Forced rollback with both flags installs guards and revokes affected sessions.
-        p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish", "--allow-supplementary"], root)
-        expect("explicit guarded rollback applies", "app is pilot-11" in p.stdout and "web tree is pilot-11" in p.stdout, p.stdout)
-        expect("rollback restored pilot-11 app/web",
-               sha256(root / "app9457.glon") == sha256(PILOT11_APP) and
-               "20261215-srs9-pilot-11" in (root / "web/version.js").read_text())
-        expect("rollback removes the Mandarin edition static path", not (root / "web/courses/mandarin").exists())
-        expect("rollback installed course enrolment write guards",
-               {"rollback_course_enrolment_guard_ins", "rollback_course_enrolment_guard_upd"}.issubset(set(triggers(root))), triggers(root))
-        db = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))
-        sessions = dict(db.execute("SELECT student_id,COUNT(*) FROM sessions WHERE revoked_at IS NULL GROUP BY student_id").fetchall())
-        db.close()
-        expect("forced rollback revoked non-default primary and supplementary sessions",
-               sessions.get(man_sid, 0) == 0 and sessions.get(eng_sid, 0) == 0, sessions)
-
-        # Start Pilot-11 on rolled root: progress preserved; DB write guard active.
-        port = free_port(); srv = Server(port, root)
-        expect("pilot-11 rehearsal server starts after rollback", srv.wait())
-        cm_old = api.Client(port); cm_old.cookie = man_cookie; cm_old.csrf = man_csrf
-        st, ses = cm_old.session()
-        expect("p12man pre-rollback session revoked", st == 200 and ses.get("student") is None, (st, ses))
-        ce_old = api.Client(port); ce_old.cookie = eng_cookie; ce_old.csrf = eng_csrf
-        st, ses = ce_old.session()
-        expect("p12eng pre-rollback session revoked because of supplementary rows", st == 200 and ses.get("student") is None, (st, ses))
-        ce_supp_old = api.Client(port); ce_supp_old.cookie = eng_supp_cookie; ce_supp_old.csrf = eng_supp_csrf
-        st, ses = ce_supp_old.session()
-        expect("p12eng supplementary session revoked", st == 200 and ses.get("student") is None, (st, ses))
-        # Re-login p12eng: active primary English and active supplementary Mandarin writes allowed by guard.
-        ce2 = api.Client(port); st, _ = ce2.login("p12eng", "engpass123")
-        expect("p12eng login under rollback", st == 200, st)
-        st, _, _ = ce2.save("p12-eng-after", api.state_for("p12-eng-after", 4), version=0, slide=4)
-        expect("active default-English primary can save under pilot-11 + guard", st == 200, st)
-        st, _, _ = ce2.save("p12-eng-supp-after", api.state_for("p12-eng-supp-after", 4), version=0, slide=4,
-                            course="yue-for-mandarin-01")
-        expect("active supplementary Mandarin can save under pilot-11 + guard", st == 200, st)
-        st, data, _ = ce2.save("p12-eng-blocked", api.state_for("p12-eng-blocked", 2), version=0, slide=2,
-                               course="forged-course")
-        expect("rollback guard blocks unassigned course even with supplementary", st != 200, (st, data[:120]))
-        # Re-login p12man (pilot-11 page): primary Mandarin allowed, English blocked.
-        cm2 = api.Client(port); st, _ = cm2.login("p12man", "manpass123")
-        expect("p12man can login under rollback (sessions not disabled)", st == 200, st)
-        st, data, _ = cm2.save("p12-man-english-write", api.state_for("p12-man-english-write", 2), version=0, slide=2,
-                               course="cantonese-foundations")
-        expect("rollback guard blocks Mandarin student writing English course", st != 200, (st, data[:120]))
-        st, rows, _ = cm2.sync_rows()
-        expect("blocked rollback write left no row", st == 200 and not any(r.get("lesson") == "p12-man-english-write" for r in rows), (st, rows))
-        # Re-login ended/unassigned student: English save blocked by guard.
-        cn2 = api.Client(port); st, _ = cn2.login("p12end", "endpass123")
-        expect("p12end can login under rollback", st == 200, st)
-        st, data, _ = cn2.save("p12-end-write", api.state_for("p12-end-write", 2), version=0, slide=2)
-        expect("rollback guard blocks unassigned student writing any course", st != 200, (st, data[:120]))
-        st, rows, _ = cn2.sync_rows()
-        expect("unassigned blocked write left no row", st == 200 and not any(r.get("lesson") == "p12-end-write" for r in rows), (st, rows))
-        # Existing progress still preserved.
-        st, rows, _ = ce2.sync_rows()
-        expect("rollback preserved existing English primary progress/SRS",
-               st == 200 and any(r.get("lesson") == "p12-eng-lesson" for r in rows), (st, rows))
-        srv.stop(); srv = None
-
-        # Re-deploy candidate drops guards and restores primary + supplementary 403 enforcement.
-        p = run_script(DEPLOY, [ROOT / "docs/design/class-enrolment-01", "--apply"], root)
-        expect("class-enrolment re-deploy succeeds", "deployed 20261216-srs9-pilot-12" in p.stdout, p.stdout)
-        expect("re-deploy dropped rollback course guards",
-               "rollback_course_enrolment_guard_ins" not in triggers(root) and
-               "rollback_course_enrolment_guard_upd" not in triggers(root), triggers(root))
-        port = free_port(); srv = Server(port, root)
-        expect("candidate server starts after re-deploy", srv.wait())
-        cm3 = api.Client(port); st, _ = cm3.login("p12man", "manpass123")
-        expect("p12man login after re-deploy", st == 200, st)
-        st, sesm = cm3.session()
-        expect("p12man primary Mandarin enrolment intact after re-deploy",
-               st == 200 and sesm.get("enrolment", {}).get("courseId") == "yue-for-mandarin-01", (st, sesm))
-        st, data, _ = cm3.save("p12-man-en-after", api.state_for("p12-man-en-after", 2), version=0, slide=2,
-                               course="cantonese-foundations")
-        expect("re-deployed candidate rejects old English course for Mandarin student with 403",
-               st == 403 and b"course not assigned" in data, (st, data[:120]))
-        st, data, _ = cm3.save("p12-man-yue-after", api.state_for("p12-man-yue-after", 2), version=0, slide=2,
-                               course="yue-for-mandarin-01")
-        expect("re-deployed candidate allows assigned Mandarin course save", st == 200, (st, data[:120]))
-        ce3 = api.Client(port); st, _ = ce3.login("p12eng", "engpass123")
-        st, sese = ce3.session()
-        expect("p12eng primary English preserved with supplementary Mandarin after re-deploy",
-               st == 200 and sese.get("enrolment", {}).get("courseId") == "cantonese-foundations" and
-               len(sese.get("supplementaryCourses") or []) == 1, (st, sese))
-        st, data, _ = ce3.save("p12-eng-supp-after2", api.state_for("p12-eng-supp-after2", 4), version=0, slide=4,
-                               course="yue-for-mandarin-01")
-        expect("re-deployed candidate allows supplementary Mandarin save", st == 200, (st, data[:120]))
-        st, data, _ = ce3.request("GET", "/api/sync?after=&course=yue-for-mandarin-01")
-        rows = []
-        if st == 200:
-            rows = json.loads(data).get("rows", [])
-        expect("re-deployed candidate preserves supplementary progress",
-               st == 200 and any(r.get("lesson") in ("p12-eng-supp-lesson", "p12-eng-supp-after", "p12-eng-supp-after2") for r in rows), (st, data[:120]))
-        cn3 = api.Client(port); st, _ = cn3.login("p12end", "endpass123")
-        st, data, _ = cn3.save("p12-end-after", api.state_for("p12-end-after", 2), version=0, slide=2)
-        expect("re-deployed candidate rejects unassigned student save with 403 no class assigned",
-               st == 403 and b"no class assigned" in data, (st, data[:120]))
-        srv.stop(); srv = None
-
+def main():
+    td = pathlib.Path(tempfile.mkdtemp(prefix="class-p12-rehearsal-", dir="/var/tmp"))
+    live_before = {str(p): file_state(p) if p.exists() else None for p in LIVE_WATCH}
+    try:
+        src = make_src(td)
+        pre_root = make_fresh_root(td, "preflight")
+        check_tutorial_preflight(td, pre_root, src)
+        scenario_unsafe_refusal(td, src)
+        scenario_safe_rollback(td, src)
         live_after = {str(p): file_state(p) if p.exists() else None for p in LIVE_WATCH}
         expect("live DB and files unchanged throughout rehearsal", live_before == live_after,
                {k: (live_before[k], live_after[k]) for k in live_before if live_before[k] != live_after[k]})
@@ -414,8 +742,6 @@ def main():
         print("CLASS_ENROLMENT_ROLLBACK_REHEARSAL_OK")
         return 0
     finally:
-        if srv:
-            srv.stop()
         shutil.rmtree(td, ignore_errors=True)
 
 

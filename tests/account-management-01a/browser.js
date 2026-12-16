@@ -198,6 +198,7 @@ async function teacherContext(browser) {
     // old password rejected in UI, new password logs in.
     await sp.click('#cloud-ui button:has-text("Sign out")');
     await sp.waitForSelector('#cloud-ui input[placeholder="Username"]', { timeout: 10000 });
+    await sp.waitForFunction(() => ((document.querySelector('#main-panel') || {}).innerText || '').includes('Sign in to study'), null, { timeout: 10000 });
     assert((await sp.locator('#main-panel').innerText()).includes('Sign in to study'));
     assert(!(await sp.locator('body').innerText()).includes('UI Normal ' + stamp));
     await sp.fill('#cloud-ui input[placeholder="Username"]', users.normal);
@@ -281,6 +282,7 @@ async function teacherContext(browser) {
     // Existing student session is revoked; reload locks the old tab.
     await rp.reload({ waitUntil: 'networkidle' });
     await rp.waitForSelector('#cloud-ui input[placeholder="Username"]', { timeout: 15000 });
+    await rp.waitForFunction(() => ((document.querySelector('#main-panel') || {}).innerText || '').includes('Sign in to study'), null, { timeout: 15000 });
     assert((await rp.locator('#main-panel').innerText()).includes('Sign in to study'));
     // Temporary password login shows the forced-change screen and hides progress.
     await studentLogin(rp, users.reset, pass.resetTemp);

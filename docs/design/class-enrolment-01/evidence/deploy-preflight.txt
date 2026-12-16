@@ -1,3 +1,8 @@
-preflight ok: live 20261215-srs9-pilot-11, candidate 20261216-srs9-pilot-12, 13586 MB free
-plan: build /var/tmp/glon-card-accounts-stage/web.pilot12-20261216T085458Z; back up app and DB; drop rollback guards; swap app/web; start; smoke test
+== deploy preflight against repository candidate (final tutorial packages not yet produced) ==
+STOP: missing /home/graham/repos/glon-acct-r/docs/design/class-enrolment-01/candidate/web/student/tutorial.html
+
+== deploy preflight dry run with synthetic contract-valid English+Mandarin tutorial fixture (rehearsal only; not final content) ==
+tutorial packages ok: English asset_version=tut-20261216p12; Mandarin asset_version=tut-20261216p12-zh
+preflight ok: live pilot-11-upgrade, candidate 20261216-srs9-pilot-12, genuine English+Mandarin tutorial packages verified, 13104 MB free
+plan: build /var/tmp/p12-deploy-evidence-isfa_hsy/root/web.pilot12-20261216T203759Z from candidate + verified tutorial packages; back up app and DB; drop rollback guards; swap app/web; start; smoke test
 dry run: nothing changed

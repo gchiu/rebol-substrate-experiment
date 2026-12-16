@@ -179,10 +179,13 @@ def main():
            "/courses/mandarin/student/curriculum.json" in deploy_text and
            "/courses/mandarin/audio/manifest.json" in deploy_text)
     rollback_text = ROLLBACK.read_text(encoding="utf-8")
-    expect("rollback keeps supplementary/revoked read-side refusal and write guards",
-           "supplementary_course_access" in rollback_text and
-           "off-primary" in rollback_text and "--allow-supplementary" in rollback_text and
-           "rollback_course_enrolment_guard_ins" in rollback_text)
+    guard_text = (ROOT / "docs/design/class-enrolment-01/deploy/rollback_guard.py").read_text(encoding="utf-8")
+    expect("rollback keeps supplementary/revoked/inactive read-side refusal and INSERT/UPDATE/DELETE write guards",
+           "supplementary_course_access" in rollback_text + guard_text and
+           "off-primary" in rollback_text + guard_text and "--allow-supplementary" in rollback_text and
+           "rollback_course_enrolment_guard_ins" in guard_text and
+           "rollback_course_enrolment_guard_del" in guard_text and
+           "BEGIN EXCLUSIVE" in rollback_text + guard_text)
     builder = ROOT / "integrations/glon-languages-card-lessons/tools/build_mandarin_edition.py"
     expect("integrated builder exists and declares immutable-only sharing",
            builder.is_file() and "hardlink" in builder.read_text(encoding="utf-8") and

@@ -434,6 +434,43 @@ service, preserves the failed database as evidence, restores the backup, removes
 stale `-wal`/`-shm` files, starts the service, and verifies integrity plus one
 student login. Static-only rollback does not require a database restore.
 
+### 8.4 Rollback authorisation safety
+
+A rollback to an earlier app/build that lacks the current authorisation rules
+must not expose preserved learner data or allow unauthorised writes:
+
+1. Preserved student records, passwords, primary/supplementary enrolment
+   history and progress/SRS rows must remain intact. Never temporarily change
+   `students.status` (or delete/rewrite progress or grants) as a rollback
+   workaround.
+2. Rollback must unconditionally refuse when any preserved progress row belongs
+   to an inactive/quarantined or missing account, or to an active student outside
+   every currently authorised course (active primary enrolment in an active
+   class with an active course edition, or active supplementary grant with an
+   active course edition). This includes ended primary enrolments, transferred
+   or previous primary courses, revoked supplementary access, archived classes
+   and unassigned students. No override flag may permit this read exposure or
+   bypass write authorisation; acknowledgement flags may exist only for
+   otherwise-safe active non-default/supplementary configurations whose progress
+   is fully authorised.
+3. The refusal preflight is read-only and leaves the running candidate untouched.
+   After stopping the service, the eligibility check, session revocation, write
+   guards and app/web switch must run while holding an exclusive SQLite
+   transaction/lock so eligibility cannot change between the final check and
+   the switch. A locked refusal must leave candidate files and DB unchanged and
+   restart the service.
+4. An allowed rollback revokes all active sessions and installs SQLite
+   `BEFORE INSERT`, `BEFORE UPDATE` and `BEFORE DELETE` guards on
+   `student_lessons` admitting only an active student with an active primary or
+   active supplementary course authorisation. Re-deploying the corrected app
+   drops the guards and restores normal HTTP 403 enforcement.
+5. The rollback procedure must include a tested forward-recovery path (for
+   example re-deploy the corrected candidate over the existing DB, or over the
+   rolled-back tree with guards dropped) preserving all records and progress.
+   Rehearse ended/previous courses, active/revoked supplementary access, archived
+   classes, unassigned accounts, existing sessions, fresh logins and teacher
+   reactivation on synthetic data.
+
 ---
 
 ## 9. Authentication, authorisation and credentials
@@ -559,24 +596,42 @@ alone is not evidence of health.
 2. Before a classroom or public release that exposes the tutorial:
    - regenerate or recapture the tutorial against the **exact student
      classroom build**, not the preview;
-   - run `tests/tutorial.js` (currently 20 checks) and record the result;
-     its required guide content includes the account password section
-     (`Your password`, `Changing your password`, `If you forget your
-     password`, `Change temporary password`, `Password change required before
-     studying`, `Devices that are offline`) as well as any later account /
-     class-enrolment sections added for the release;
+   - run `tests/tutorial.js` and record the result; its required guide content
+     includes the account password section (`Your password`, `Changing your
+     password`, `If you forget your password`, `Change temporary password`,
+     `Password change required before studying`, `Devices that are offline`)
+     and the class-enrolment sections (`Your class`, `Supplementary course`) as
+     well as any later account/class-enrolment sections added for the release;
    - perform a timestamped frame review of the encoded video and screenshots;
    - record the tutorial asset hashes and the build id it was generated
-     against;
+     against in a new-version `TESTED-BUILD.json` (a new `asset_version`, not
+     reused from an earlier build) together with passing `tests/tutorial.js`
+     and `tools/check_tutorial.py` evidence;
+   - install the genuine versioned tutorial package: `student/tutorial.html`,
+     `student/tutorial/{TESTED-BUILD.json,tutorial.css,img/,video/}` with
+     screenshots, walkthrough video, poster and captions. The deployment script
+     must verify build id, metadata, asset SHA-256 values, required sections and
+     presence of screenshots/video/captions before deploy, and must never
+     `sed`-relabel an earlier build's tutorial material;
+   - provide the separate operator-approved Simplified-Chinese Mandarin tutorial
+     as its own versioned package under
+     `courses/mandarin/student/tutorial.html` and
+     `courses/mandarin/student/tutorial/` with `lang="zh-Hans"`, Simplified-
+     Chinese class/supplementary/password sections, accepted Mandarin narration
+     (`zh-CN-XiaoxiaoNeural`, rate `-5%`) declared in its metadata, screenshots,
+     video, captions and verified `TESTED-BUILD.json`;
    - verify the guide, video, captions and screenshots return 200 from the
      classroom host.
-3. A tutorial generated against a preview build, an earlier build id or an
-   unauthenticated shell does not satisfy this gate.
+3. A tutorial generated against a preview build, an earlier build id, an
+   unauthenticated shell, or produced by string-relabelling an older tutorial
+   package does not satisfy this gate.
 4. If the tutorial is hidden for a release, the release record says so and the
    public-production gate remains open until it is regenerated.
-5. The current tutorial was last generated for the December 4–6 player. It is
-   stale relative to the current player and is **not** accepted for the current
-   classroom or public release without regeneration and verification.
+5. The published Pilot-11 tutorial and its relabelled preview copy are stale
+   relative to the current class-enrolment/Mandarin player and are **not**
+   accepted for the Pilot-12 classroom or public release without genuine
+   Pilot-12 English and Simplified-Chinese Mandarin tutorial packages verified
+   by the deployment preflight and independent acceptance.
 
 ---
 

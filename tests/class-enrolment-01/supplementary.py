@@ -149,6 +149,17 @@ def main():
         expect("grant unknown student rejected", st == 400, (st, r))
         st, r = tpost(port, "/api/teacher/supplementary", {"username": "supstu", "action": "grant", "course_id": "no-such-course"})
         expect("grant unknown course rejected", st == 400, (st, r))
+        st, r = api.create_student(port, "supinactive", "Supplementary Inactive", "inactivepass1")
+        expect("create quarantined-candidate student", st == 201, (st, r))
+        st, r = tpost(port, "/api/teacher/manage", {"username": "supinactive", "action": "disable"})
+        expect("disable student before supplementary grant", st == 200, (st, r))
+        st, r = tpost(port, "/api/teacher/supplementary", {"username": "supinactive", "action": "grant", "course_id": "yue-for-mandarin-01"})
+        expect("grant to inactive/quarantined account rejected 400", st == 400, (st, r))
+        db = db_connect(io)
+        inactive_grants = db.execute("SELECT COUNT(*) AS n FROM supplementary_course_access WHERE student_id=(SELECT id FROM students WHERE username='supinactive')").fetchone()["n"]
+        inactive_status = db.execute("SELECT status FROM students WHERE username='supinactive'").fetchone()["status"]
+        db.close()
+        expect("rejected inactive grant wrote no row and left status quarantined", inactive_grants == 0 and inactive_status == "quarantined", (inactive_grants, inactive_status))
         st, r = tpost(port, "/api/teacher/supplementary", {"username": "supstu", "action": "grant", "course_id": "yue-for-mandarin-01"})
         expect("teacher grants Mandarin supplementary access", st == 201 and r.get("course_id") == "yue-for-mandarin-01" and r.get("grant_id"), (st, r))
         grant1 = r["grant_id"]
