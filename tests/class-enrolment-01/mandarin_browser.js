@@ -682,6 +682,9 @@ async function completeLesson1(page, frame) {
     ok(forcedText.includes('修改临时密码') && forcedText.includes('继续学习前必须选择新密码。') &&
        forcedText.includes('当前密码') && forcedText.includes('退出登录'), 'Mandarin temporary-password forced change UI Simplified Chinese');
     const forcedBody = await pageB.locator('body').innerText();
+    ok(forcedBody.includes('修改临时密码') && forcedBody.includes('你已登录') &&
+       !forcedBody.includes('登录后学习'),
+      'Mandarin forced-change panel says signed in / change temporary password, not signed out');
     ok(!forcedBody.includes('第一课：问候和自我介绍'), 'temporary-password state hides Mandarin lesson content/progress');
     const finalPass = 'Final-' + stamp + '!';
     await pageB.fill('#cloud-current-password', tempPass);

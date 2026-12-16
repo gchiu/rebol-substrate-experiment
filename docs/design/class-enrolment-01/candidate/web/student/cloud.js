@@ -1696,7 +1696,7 @@
       if (mustChangeSession()) {
         setStatus("Password change required before studying.");
         renderUI();
-        window.dispatchEvent(new CustomEvent("glon-account-locked", { detail: { reason: "Password change required." } }));
+        window.dispatchEvent(new CustomEvent("glon-account-locked", { detail: { reason: "You are signed in. Change your temporary password before studying." } }));
         return;
       }
       if (!authorisedCourses().length) {

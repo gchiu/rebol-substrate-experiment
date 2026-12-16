@@ -3,12 +3,16 @@
 import os
 import pathlib
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TOOL = ROOT / "scripts/glon_mutable_isolation.py"
+PREVIEW_ROOT = pathlib.Path(os.environ.get("CLASS_ISOLATION_PREVIEW_ROOT", "/var/tmp/glon-class-enrolment-01-preview"))
+REFERENCE_WEB = pathlib.Path(os.environ.get("CLASS_ISOLATION_REFERENCE_WEB", "/var/tmp/glon-card-accounts-stage/web.pre-pilot11-20261215T212126Z"))
+REFERENCE_DB = pathlib.Path(os.environ.get("CLASS_ISOLATION_REFERENCE_DB", "/var/tmp/glon-pilot12-fixtures/synthetic-pilot12-preview-accounts.db"))
 FAILS = []
 PASSES = 0
 
@@ -83,17 +87,48 @@ def main():
         expect("ensure refuses mutable symlink safely", rc != 0 and "symlink" in err, (rc, out, err))
         (new / "student/link.js").unlink()
         # Real isolated preview obeys the rule (immutable assets may share).
-        prev = pathlib.Path("/var/tmp/glon-account-management-01-preview/web")
-        preview = pathlib.Path("/var/tmp/glon-class-enrolment-01-preview/web")
-        if preview.is_dir() and prev.is_dir():
-            rc, out, err = run("check", preview, "--compare", prev)
+        # These are required retained references: never silently skip when an
+        # obsolete environment has been retired or a fixture is missing.
+        preview = PREVIEW_ROOT / "web"
+        new_db = PREVIEW_ROOT / "private-card-accounts/accounts.db"
+        expect("required isolated preview root exists: " + str(PREVIEW_ROOT),
+               preview.is_dir() and new_db.is_file(), (preview, new_db))
+        expect("required retained web reference exists: " + str(REFERENCE_WEB),
+               REFERENCE_WEB.is_dir(), REFERENCE_WEB)
+        expect("required retained synthetic database fixture exists: " + str(REFERENCE_DB),
+               REFERENCE_DB.is_file(), REFERENCE_DB)
+        if preview.is_dir() and REFERENCE_WEB.is_dir():
+            rc, out, err = run("check", preview, "--compare", REFERENCE_WEB)
             expect("real isolated class-enrolment preview passes mutable isolation check",
                    rc == 0 and '"problems": []' in out, (rc, out, err))
-            prev_db = pathlib.Path("/var/tmp/glon-account-management-01-preview/private-card-accounts/accounts.db")
-            new_db = pathlib.Path("/var/tmp/glon-class-enrolment-01-preview/private-card-accounts/accounts.db")
-            if prev_db.exists() and new_db.exists():
-                expect("isolated preview database has independent inode",
-                       inode(new_db)[2] == 1 and inode(new_db)[1] != inode(prev_db)[1])
+        if new_db.is_file() and REFERENCE_DB.is_file():
+            expect("isolated preview database has independent inode",
+                   inode(new_db)[2] == 1 and inode(new_db)[1] != inode(REFERENCE_DB)[1],
+                   (inode(new_db), inode(REFERENCE_DB)))
+            try:
+                con = sqlite3.connect("file:%s?mode=ro" % REFERENCE_DB, uri=True)
+                ok = con.execute("PRAGMA integrity_check").fetchone()[0]
+                counts = dict(con.execute("SELECT status,COUNT(*) FROM students GROUP BY status").fetchall())
+                con.close()
+            except Exception as e:
+                ok, counts = "error: %s" % e, {}
+            expect("retained synthetic Pilot-12 database fixture integrity/counts",
+                   ok == "ok" and counts.get("active") == 5 and counts.get("quarantined") == 234,
+                   (ok, counts))
+        # Negative control: a missing required reference must fail explicitly,
+        # not pass by silently skipping. Avoid recursion with an env flag.
+        if os.environ.get("CLASS_ISOLATION_SKIP_MISSING_CONTROL") != "1":
+            env = dict(os.environ)
+            env["CLASS_ISOLATION_SKIP_MISSING_CONTROL"] = "1"
+            env["CLASS_ISOLATION_REFERENCE_WEB"] = "/var/tmp/glon-pilot12-missing-reference-web"
+            env["CLASS_ISOLATION_REFERENCE_DB"] = "/var/tmp/glon-pilot12-missing-reference.db"
+            p = subprocess.run([sys.executable, __file__], env=env, text=True,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            combined = p.stdout + p.stderr
+            expect("missing required reference environments fail explicitly",
+                   p.returncode != 0 and "required retained web reference exists" in combined and
+                   "required retained synthetic database fixture exists" in combined,
+                   (p.returncode, combined[-400:]))
     finally:
         shutil.rmtree(td, ignore_errors=True)
     if FAILS:

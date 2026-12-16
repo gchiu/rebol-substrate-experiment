@@ -1,0 +1,35 @@
+PASS: retained fixture manifest exists: /var/tmp/glon-pilot12-fixtures/manifest.json
+PASS: retained synthetic fixture valid mode/sha/integrity/counts/schema: synthetic-pilot10-accounts.db
+PASS: retained synthetic fixture valid mode/sha/integrity/counts/schema: synthetic-pilot11-accounts.db
+PASS: retained synthetic fixture valid mode/sha/integrity/counts/schema: synthetic-pilot12-preview-accounts.db
+PASS: active Pilot-12 tests/scripts/candidate have no obsolete environment references
+PASS: account-management browser test defaults use isolated Pilot-12 preview
+PASS: isolation check references retained web tree + retained DB fixture
+PASS: Pilot-11 rollback rehearsal uses retained synthetic fixture with explicit missing failure
+PASS: retained isolation reference web tree exists
+PASS: preview Caddyfile uses its own independent certificate/key
+PASS: preview certificate/key exist as independent files
+PASS: preview certificate is current loopback CN/SAN certificate
+PASS: preview 9499 serves the new independent certificate
+PASS: preview tutorial includes the password section for Pilot-12
+PASS: tutorial regression requirements include: Your password
+PASS: tutorial regression requirements include: Changing your password
+PASS: tutorial regression requirements include: If you forget your password
+PASS: tutorial regression requirements include: Change temporary password
+PASS: tutorial regression requirements include: Password change required before studying
+PASS: tutorial regression requirements include: Devices that are offline
+PASS: preview tutorial metadata has no obsolete environment reference
+PASS: preview web tree contains no symlinks (shared assets are direct/hardlinked)
+PASS: preview root and Mandarin edition required shared assets all present
+PASS: Mandarin edition manifest/audio counts intact in preview
+PASS: Mandarin edition shared audio/immutable assets are hardlinked to web root
+PASS: Mandarin narration copies are independent and candidate shell matches preview
+PASS: Mandarin builder source narration/curriculum assets complete
+PASS: preview config/web has no references to obsolete environments
+PASS: preview database is the clean independent synthetic baseline
+PASS: deploy preflight checks live baseline tutorial/password section and Mandarin assets
+PASS: rollback always refuses revoked-supplementary/off-primary read exposure
+PASS: rollback rehearsal proves allow flags cannot override revoked read exposure
+PASS: final acceptance preparation report exists with G13 checklist
+PASSED 33 checks
+CLASS_MANDARIN_PRE_ACCEPTANCE_OK

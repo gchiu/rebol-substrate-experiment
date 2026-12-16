@@ -1743,7 +1743,7 @@
       if (mustChangeSession()) {
         setStatus("学习前必须先修改密码。");
         renderUI();
-        window.dispatchEvent(new CustomEvent("glon-account-locked", { detail: { reason: "必须先修改密码。" } }));
+        window.dispatchEvent(new CustomEvent("glon-account-locked", { detail: { reason: "你已登录。请先修改临时密码再学习。" } }));
         return;
       }
       if (!authorisedCourses().length) {

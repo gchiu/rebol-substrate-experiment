@@ -2,7 +2,10 @@
 
 Date: 2026-12-16
 Branch: `class-enrolment-01`
-Status: **implemented in the isolated Pilot-12 candidate and preview; verified.
+Status: **implemented in the isolated Pilot-12 candidate and preview; verified.**
+Final acceptance preparation (dependency removal, password-change wording,
+retained fixtures and G13 tutorial checklist) is recorded in
+`docs/design/GL-LANGUAGES-PILOT12-FINAL-ACCEPTANCE-PREP.md`.
 No production/live deployment, live database change, runtime/S1 change, new S1
 primitive or Mandarin beginner-curriculum expansion.**
 
@@ -111,12 +114,12 @@ device privacy are unchanged.
 
 | Suite | Result | Evidence |
 |---|---|---|
-| Integrated Mandarin edition static acceptance | **69/69 PASS**, `CLASS_MANDARIN_EDITION_OK` | `mandarin-edition.txt` |
-| Integrated Mandarin browser acceptance (real `/courses/mandarin/`, real lessons/audio/narration, account, offline, revoke/regrant, privacy, password/temp recovery, SW cache) | **200/200 PASS**, `CLASS_MANDARIN_BROWSER_OK checks=200` | `mandarin-browser.txt`, `mandarin-home-account-zh.png`, `mandarin-lesson-1-complete-zh.png` |
+| Integrated Mandarin edition static acceptance (final preparation) | **71/71 PASS**, `CLASS_MANDARIN_EDITION_OK` | `mandarin-edition.txt` |
+| Integrated Mandarin browser acceptance (real `/courses/mandarin/`, real lessons/audio/narration, account, offline, revoke/regrant, privacy, password/temp recovery, SW cache, forced-change wording) | **201/201 PASS**, `CLASS_MANDARIN_BROWSER_OK checks=201` | `mandarin-browser.txt`, `mandarin-home-account-zh.png`, `mandarin-lesson-1-complete-zh.png` |
 | Parent class-enrolment API acceptance | **124/124 PASS**, `CLASS_ENROLMENT_ACCEPT_OK` | `acceptance.txt` |
 | Supplementary API acceptance | **72/72 PASS**, `CLASS_ENROLMENT_SUPPLEMENTARY_ACCEPT_OK` | `supplementary.txt` |
-| Extended deploy/rollback rehearsal (incl. revoked-supplementary read refusal, real edition install/removal, guards, re-deploy) | **68/68 PASS**, `CLASS_ENROLMENT_ROLLBACK_REHEARSAL_OK` | `rollback-rehearsal.txt` |
-| Isolation checks | **14/14 PASS**, `CLASS_ENROLMENT_ISOLATION_OK`; full preview `problems: []`, 450 mutable independent, 5,060 immutable (4,886 shared) | `isolation.txt`, `isolation-preview.json` |
+| Extended deploy/rollback rehearsal (incl. revoked-supplementary read refusal, real edition install/removal, guards, re-deploy) | **70/70 PASS**, `CLASS_ENROLMENT_ROLLBACK_REHEARSAL_OK` | `rollback-rehearsal.txt` |
+| Isolation checks (final preparation) | **19/19 PASS**, `CLASS_ENROLMENT_ISOLATION_OK`; full preview `problems: []`, 450 mutable independent, 5,065 immutable (4,891 shared) | `isolation.txt`, `isolation-preview.json` |
 | Parent browser acceptance | **49/49 PASS**, `CLASS_ENROLMENT_BROWSER_OK checks=49` | `browser.txt` |
 | Supplementary browser acceptance | **31/31 PASS**, `CLASS_ENROLMENT_SUPPLEMENTARY_BROWSER_OK checks=31` | `supplementary-browser.txt` |
 | Shared-device privacy P1–P7 | **26/26 PASS**, `CLASS_ENROLMENT_PRIVACY_OK` | `privacy.txt` |
@@ -204,9 +207,14 @@ Measured 2026-12-16 on the isolated preview:
 - Native-speaker pedagogical review of the existing Mandarin explanations and
   recordings remains required as recorded in MAR-02; no beginner curriculum
   was expanded.
-- OpenViking records could not be written in this session because the
-  OpenViking tool namespace was not available; this local milestone report,
-  `MEMORY.md` entry and evidence directory are the authoritative local record.
+- OpenViking access was restored via the local MCP endpoint
+  (`http://127.0.0.1:1934/mcp`) and the OpenCode remote MCP config was
+  repaired/backed up; this milestone and final acceptance preparation are
+  recorded under `viking://resources/glon-languages/` as
+  `gl-languages-mandarin-03.md` and
+  `gl-languages-pilot12-final-acceptance-prep.md`, alongside updated
+  class-enrolment reports. Local Git reports and evidence remain
+  authoritative.
 
 ## 8. Reproduce
 

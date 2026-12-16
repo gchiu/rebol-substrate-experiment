@@ -33,6 +33,7 @@ STYLE11=28f25ace95efb30afd72ec80a8f1ce5d670858bd9112e8c670d298aa41878666
 VERSION11=eb26988586c93876e86fbd247a4c8580f993e8b3fc92f4996c95163df7bf8c15
 SW11=2776ebfcde492eb4d6858ef3f9090d12b68c8ae4d9da14e2a3a935f92e683c34
 APPJS11=c9e81accb288129af28b8a62af9ae4f31b4b852e279b79b14d9c01786a5594f6
+TUTORIAL11=d096412f480816d9cf91c7dd32ede38cca17393500dde9539d14e7c1ac0fc531
 [ "$(sha256 "$S/app9457.glon")" = "$APP11" ] || fail "live app9457.glon is not published pilot-11"
 [ "$(sha256 "$S/web/student/cloud.js")" = "$CLOUD11" ] || fail "live cloud.js is not published pilot-11"
 [ "$(sha256 "$S/web/classroom/progress.html")" = "$PROGRESS11" ] || fail "live progress.html is not published pilot-11"
@@ -41,6 +42,8 @@ APPJS11=c9e81accb288129af28b8a62af9ae4f31b4b852e279b79b14d9c01786a5594f6
 [ "$(sha256 "$S/web/version.js")" = "$VERSION11" ] || fail "live version.js is not published pilot-11"
 [ "$(sha256 "$S/web/sw.js")" = "$SW11" ] || fail "live sw.js is not published pilot-11"
 [ "$(sha256 "$S/web/student/app.js")" = "$APPJS11" ] || fail "live app.js is not published pilot-11"
+[ "$(sha256 "$S/web/student/tutorial.html")" = "$TUTORIAL11" ] || fail "live tutorial.html is not the published pilot-11 password tutorial"
+grep -q "Your password" "$S/web/student/tutorial.html" || fail "live tutorial is missing the password section"
 grep -q "$OLD" "$S/web/version.js" || fail "live build is not $OLD"
 for f in app9457.glon web/classroom/progress.html web/student/app.js web/student/cloud.js web/student/index.html web/student/style.css web/version.js web/sw.js \
          web/courses/mandarin/deploy-meta.json web/courses/mandarin/student/index.html web/courses/mandarin/student/app.js web/courses/mandarin/student/cloud.js web/courses/mandarin/audio/manifest.json; do

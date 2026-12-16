@@ -10,6 +10,12 @@ Parent milestone: `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01.md` (Pilot-12
 class/course-edition enrolment foundation). Same isolated candidate/build
 `20261216-srs9-pilot-12` (not yet accepted/deployed; overlay files/SHA256SUMS
 updated). Evidence: `docs/design/class-enrolment-01/evidence/`.
+Final acceptance preparation (dependency removal, retained fixtures, explicit
+isolation references, wording fix, tutorial password requirement and
+revoked-read rollback hardening) is recorded in
+`docs/design/GL-LANGUAGES-PILOT12-FINAL-ACCEPTANCE-PREP.md`; current suites
+report 70 rollback rehearsal, 19 isolation, 33 pre-acceptance and 201 Mandarin
+browser checks.
 
 ## 1. Requirement and smallest additive design
 

@@ -153,7 +153,7 @@ def main():
            "supplementaryCourses" in cloud_text and "authorisedCourses" in cloud_text and
            "glon-account-locked" in cloud_text and "glon-cloud-pending-v1" in cloud_text and
            "X-CSRF-Token" in cloud_text and "/api/account/password" in cloud_text)
-    for zh in ["登录后学习", "尚未分配班级", "课程版本", "云同步失败", "请重新登录后继续"]:
+    for zh in ["登录后学习", "尚未分配班级", "课程版本", "修改临时密码", "你已登录", "云同步失败", "请重新登录后继续"]:
         expect("Chinese app locked/status UI contains: " + zh, zh in app_text)
     expect("Mandarin app retains accountLocked/state/session handling",
            "accountLocked" in app_text and "applyAccountView" in app_text and

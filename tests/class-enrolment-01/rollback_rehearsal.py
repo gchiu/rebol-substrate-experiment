@@ -175,6 +175,8 @@ def main():
     shutil.copy2(PILOT11_APP, root / "app9457.glon")
     for f in WEB_FILES:
         shutil.copy2(STAGE / "web" / f, root / "web" / f)
+    # Deploy preflight checks the published password tutorial baseline too.
+    shutil.copy2(STAGE / "web/student/tutorial.html", root / "web/student/tutorial.html")
     seed_shared_assets(root)
     live_before = {str(p): file_state(p) if p.exists() else None for p in LIVE_WATCH}
     srv = None
@@ -261,6 +263,12 @@ def main():
         p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish"], root, allow_fail=True)
         expect("non-English flag alone does not bypass supplementary/read-side refusal",
                p.returncode != 0 and "supplementary" in p.stdout, p.stdout)
+        p = run_script(ROLLBACK, [ts, "--allow-supplementary"], root, allow_fail=True)
+        expect("allow-supplementary does not override revoked/off-primary read exposure",
+               p.returncode != 0 and "off-primary" in p.stdout and "revoked" in p.stdout, p.stdout)
+        p = run_script(ROLLBACK, [ts, "--allow-active-nonenglish", "--allow-supplementary"], root, allow_fail=True)
+        expect("both allow flags still refuse revoked/off-primary read exposure",
+               p.returncode != 0 and "off-primary" in p.stdout, p.stdout)
         expect("refused rollback left candidate files/triggers untouched",
                sha256(root / "app9457.glon") == sha256(CANDIDATE / "app9457.glon") and
                "20261216-srs9-pilot-12" in (root / "web/version.js").read_text() and triggers(root) == [],

@@ -10,7 +10,12 @@ PASS: check rejects shared database inode
 PASS: ensure makes database copy independent
 PASS: check rejects mutable symlink
 PASS: ensure refuses mutable symlink safely
+PASS: required isolated preview root exists: /var/tmp/glon-class-enrolment-01-preview
+PASS: required retained web reference exists: /var/tmp/glon-card-accounts-stage/web.pre-pilot11-20261215T212126Z
+PASS: required retained synthetic database fixture exists: /var/tmp/glon-pilot12-fixtures/synthetic-pilot12-preview-accounts.db
 PASS: real isolated class-enrolment preview passes mutable isolation check
 PASS: isolated preview database has independent inode
-PASSED 14 checks
+PASS: retained synthetic Pilot-12 database fixture integrity/counts
+PASS: missing required reference environments fail explicitly
+PASSED 19 checks
 CLASS_ENROLMENT_ISOLATION_OK

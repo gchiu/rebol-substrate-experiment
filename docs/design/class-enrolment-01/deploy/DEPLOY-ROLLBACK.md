@@ -40,8 +40,10 @@ bash docs/design/class-enrolment-01/deploy/deploy-class-enrolment-01.sh \
 ```
 
 The script verifies the exact published Pilot-11 live hashes for app9457.glon,
-cloud.js, progress.html, student index/style, version.js, sw.js and app.js,
-candidate SHA256SUMS and build string, and `/var/tmp` free space. It shares
+cloud.js, progress.html, student index/style, version.js, sw.js, app.js and the
+published password `tutorial.html` (including the `Your password` section),
+candidate SHA256SUMS and build string, Mandarin edition metadata/narration
+sources, and `/var/tmp` free space. It shares
 only immutable assets and runs `scripts/glon_mutable_isolation.py ensure` on
 the new web tree before any mutable edit, `check` after edits, and verifies the
 installed app has an independent inode (see
@@ -66,15 +68,23 @@ Because Pilot-11 has no class/course-access enforcement (including read-side
 `/api/sync?course=` restriction), rollback **refuses**:
 - while any active primary class enrolment uses a non-default course unless
   `--allow-active-nonenglish` is passed;
+- **always** while any progress row remains for a course whose supplementary
+  grant was revoked (and is not re-authorised by an active
+  primary/supplementary grant), even if `--allow-active-nonenglish` and
+  `--allow-supplementary` are both passed: Pilot-11's unchecked
+  `/api/sync?course=` would let that revoked student regain read access.
+  Resolve/archive that revoked progress with the operator first;
 - while any `supplementary_course_access` row (active or historical,
-  including revoked grants) or any progress row outside active
+  including revoked grants) or any other progress row outside active
   primary/supplementary authorisation exists unless `--allow-supplementary`
-  is passed explicitly (otherwise Pilot-11 could let a revoked/previous-course
-  student regain reads via an explicit course query). The rehearsal covers
-  this with the integrated `/courses/mandarin/` edition: revoke denies
-  read/write 403, normal rollback refuses while revoked history/progress
-  remains, forced rollback removes the static edition path and installs write
-  guards, re-deploy removes the guards and restores 403 enforcement.
+  is passed explicitly; in this case the rehearsal confirms both allow flags
+  cannot override revoked/off-primary read exposure.
+
+The rehearsal covers the integrated `/courses/mandarin/` edition: revoke
+denies read/write 403, normal rollback and both allow flags refuse while
+revoked progress remains, regrant then explicit forced rollback removes the
+static edition path and installs write guards, and re-deploy removes guards
+and restores 403 enforcement.
 Rollback installs `student_lessons` INSERT/UPDATE triggers admitting a matching
 active primary OR active supplementary grant, so Pilot-11 cannot silently save
 progress for unassigned students/courses; forced rollback revokes affected

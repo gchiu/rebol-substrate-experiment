@@ -29,7 +29,14 @@ spec.loader.exec_module(api)
 
 STAGE = pathlib.Path("/var/tmp/glon-card-accounts-stage")
 LIVE_DB = STAGE / "private-card-accounts/accounts.db"
-SYNTH_DB = STAGE / "candidate-pilot-10/private-card-accounts/accounts.db"
+# Retained published Pilot-10 rollout backup files (not the current live
+# Pilot-11 files); these are the immutable baseline expected by
+# deploy-pilot11.sh preflight/rollback.
+PILOT10_APP = STAGE / "app9457.glon.pre-pilot11-20261215T212126Z"
+PILOT10_WEB = STAGE / "web.pre-pilot11-20261215T212126Z"
+FIXTURE_DIR = pathlib.Path(os.environ.get("PILOT12_FIXTURE_DIR", "/var/tmp/glon-pilot12-fixtures"))
+SYNTH_DB = pathlib.Path(os.environ.get("PILOT12_SYNTH_PILOT10_DB",
+                                      str(FIXTURE_DIR / "synthetic-pilot10-accounts.db")))
 RUNTIME = pathlib.Path(os.environ.get("GLON_BIN", "/var/tmp/glon-srs9-runtime/glon-o2"))
 WEBGLON = pathlib.Path(os.environ.get("WEBGLON_BIN", "/var/tmp/glon-srs9-runtime/web.glon"))
 CERT = ROOT / "tests/https-g1/.cert/server.pem"
@@ -145,6 +152,12 @@ def trigger_exists(root, name):
 
 
 def main():
+    if not SYNTH_DB.is_file():
+        print("STOP: retained synthetic Pilot-10 fixture missing: %s" % SYNTH_DB)
+        return 2
+    if not PILOT10_APP.is_file() or not PILOT10_WEB.is_dir():
+        print("STOP: retained Pilot-10 baseline backup missing: %s / %s" % (PILOT10_APP, PILOT10_WEB))
+        return 2
     td = pathlib.Path(tempfile.mkdtemp(prefix="glon-p11-rehearsal-", dir="/var/tmp"))
     root = td / "stage"
     root.mkdir()
@@ -156,15 +169,16 @@ def main():
         "web/version.js", "web/student/index.html", "web/student/style.css", "web/sw.js"]]
     live_before = {str(p): file_state(p) if p.exists() else None for p in live_watch}
     try:
-        # Base rehearsal root: copy app and synthetic DB; hard-link web only.
-        shutil.copy2(STAGE / "app9457.glon", root / "app9457.glon")
+        # Base rehearsal root: copy published Pilot-10 app/web and retained
+        # synthetic fixture; never edit the live tree or old environments.
+        shutil.copy2(PILOT10_APP, root / "app9457.glon")
         (root / "private-card-accounts").mkdir(mode=0o700)
         sdb = sqlite3.connect("file:%s?mode=ro" % SYNTH_DB, uri=True)
         ddb = sqlite3.connect(str(root / "private-card-accounts/accounts.db"))
         sdb.backup(ddb)
         sdb.close(); ddb.close()
         os.chmod(root / "private-card-accounts/accounts.db", 0o600)
-        subprocess.run(["cp", "-al", str(STAGE / "web"), str(root / "web")], check=True)
+        subprocess.run(["cp", "-al", str(PILOT10_WEB), str(root / "web")], check=True)
 
         p = run_script(DEPLOY, [src], root)
         expect("pilot-11 preflight dry run succeeds", p.returncode == 0 and "dry run: nothing changed" in p.stdout, p.stdout)
@@ -218,7 +232,7 @@ def main():
         p = run_script(ROLLBACK, [ts], root)
         expect("pilot-11 rollback rehearsal applies", "app is pilot-10" in p.stdout and "web tree is pilot-10" in p.stdout, p.stdout)
         expect("rollback restored published pilot-10 app",
-               sha256(root / "app9457.glon") == sha256(STAGE / "app9457.glon"))
+               sha256(root / "app9457.glon") == sha256(PILOT10_APP))
         expect("rollback restored pilot-10 web build",
                "20261214-srs9-pilot-10" in (root / "web/version.js").read_text())
         expect("rollback installed must-change guard trigger", trigger_exists(root, "rollback_must_change_guard"))

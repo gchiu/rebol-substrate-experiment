@@ -1418,6 +1418,7 @@ class-enrolment-01-test:
 	python3 tests/class-enrolment-01/acceptance.py --glon $(CURDIR)/glon
 	python3 tests/class-enrolment-01/supplementary.py --glon $(CURDIR)/glon
 	python3 tests/class-enrolment-01/mandarin_edition.py
+	python3 tests/class-enrolment-01/pre_acceptance.py
 	python3 tests/class-enrolment-01/rollback_rehearsal.py
 	python3 tests/class-enrolment-01/isolation_check.py
 	python3 tests/account-management-01/acceptance.py --glon $(CURDIR)/glon

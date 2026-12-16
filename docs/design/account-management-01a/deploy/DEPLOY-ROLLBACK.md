@@ -23,11 +23,12 @@ mv "$SRC/docs/design/account-management-01a/deploy" "$SRC/deploy"
 `web/student/index.html`, `web/student/style.css`, `web/version.js`,
 `web/sw.js`, and `SHA256SUMS`. Build `20261215-srs9-pilot-11`.
 
-The pilot-11 candidate does not replace the tutorial package. The live
-tutorial (`tut-20261214a`) is preserved and its build references are bumped by
-the deploy script. The release policy tutorial gate still applies: review
-whether the account-settings/forced-change UI needs tutorial recapture and
-complete the normal tutorial checks before student exposure.
+The published Pilot-11 tutorial package (`tut-20261216a`, password section)
+is retained from the live classroom web tree and its build references are
+bumped by the deploy script. The release policy tutorial gate still applies:
+the preview now includes the password section in `tests/tutorial.js`
+requirements; class-enrolment/supplementary tutorial updates and final
+regeneration/frame review remain G13 work before student exposure.
 
 ## Deploy
 

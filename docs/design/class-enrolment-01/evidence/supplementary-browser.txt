@@ -1,5 +1,5 @@
-PASS: primary-only student has simple single-course access: {"signedIn":true,"offline":false,"locked":false,"mustChangePassword":false,"unassigned":false,"editionMismatch":false,"classId":1,"className":"English (default)","courseId":"cantonese-foundations","courseTitle":"Cantonese Foundations","editionPath":"/student/","primaryCourseId":"cantonese-foundations","supplementaryCourses":[],"authorisedCourses":[{"classId":1,"className":"English (default)","courseId":"cantonese-foundations","courseTitle":"Cantonese Foundations","editionPath":"/student/","kind":"primary"}],"id":"339","name":"Sup UI ptn3d2","profileId":"learner-jn4w278"}
-PASS: primary-only class info remains simple: Signed in as Sup UI ptn3d2
+PASS: primary-only student has simple single-course access: {"signedIn":true,"offline":false,"locked":false,"mustChangePassword":false,"unassigned":false,"editionMismatch":false,"classId":1,"className":"English (default)","courseId":"cantonese-foundations","courseTitle":"Cantonese Foundations","editionPath":"/student/","primaryCourseId":"cantonese-foundations","supplementaryCourses":[],"authorisedCourses":[{"classId":1,"className":"English (default)","courseId":"cantonese-foundations","courseTitle":"Cantonese Foundations","editionPath":"/student/","kind":"primary"}],"id":"305","name":"Sup UI pwbfhy","profileId":"learner-k4ezu1c"}
+PASS: primary-only class info remains simple: Signed in as Sup UI pwbfhy
 Account settings Sync Sign out
 Cloud progress loaded.
 Class: English (default) · Course edition: Cantonese Foundations
@@ -10,7 +10,7 @@ PASS: primary device queues English lesson
 PASS: dashboard shows primary class and edition
 PASS: supplementary grant preserves primary class display
 PASS: session/client presents primary + supplementary courses
-PASS: cloud panel lists primary and teacher-authorised supplementary course with link: Signed in as Sup UI ptn3d2
+PASS: cloud panel lists primary and teacher-authorised supplementary course with link: Signed in as Sup UI pwbfhy
 Account settings Sync Sign out
 Cloud progress loaded.
 Authorised courses: 2
@@ -20,7 +20,7 @@ Your teacher can see
 PASS: no general language/course selector introduced
 PASS: supplementary link targets assigned edition path
 PASS: supplementary-edition device studies authorised Mandarin while primary stays English
-PASS: supplementary device presents both and marks current supplementary edition: Signed in as Sup UI ptn3d2
+PASS: supplementary device presents both and marks current supplementary edition: Signed in as Sup UI pwbfhy
 Account settings Sync Sign out
 Cloud progress loaded.
 Authorised courses: 2

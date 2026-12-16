@@ -8,10 +8,14 @@
 # rollback refuses unless the affected access is explicitly allowed:
 #   * active primary enrolments in a non-default course require
 #     --allow-active-nonenglish;
-#   * any supplementary_course_access rows (active or historical) or any
-#     progress rows outside the active primary/supplementary authorisation
-#     require --allow-supplementary (these would otherwise become readable via
-#     Pilot-11's unchecked /api/sync?course=);
+#   * supplementary_course_access rows (active or historical) and off-primary
+#     progress rows require --allow-supplementary;
+#   * progress retained for a course whose supplementary grant was revoked
+#     (and is not re-authorised by an active primary/supplementary grant)
+#     ALWAYS refuses rollback, even with --allow-supplementary, because
+#     Pilot-11's unchecked /api/sync?course= would let that revoked student
+#     regain read access. Resolve/archive that revoked progress with the
+#     operator before rolling back;
 #   * on a forced rollback, affected sessions are revoked and SQLite
 #     BEFORE INSERT/UPDATE triggers on student_lessons require a matching
 #     ACTIVE primary OR supplementary grant so Pilot-11 cannot save progress
@@ -47,34 +51,46 @@ def table_exists(name):
 active_nonenglish = 0
 supp_total = 0
 active_supp = 0
+revoked_supp = 0
 off_primary = 0
+revoked_off_primary = 0
 if table_exists("class_enrolments") and table_exists("classes"):
     active_nonenglish = db.execute("SELECT COUNT(*) FROM class_enrolments e JOIN classes c ON c.id=e.class_id WHERE e.status='active' AND c.course_id<>'cantonese-foundations'").fetchone()[0]
 if table_exists("supplementary_course_access"):
     supp_total = db.execute("SELECT COUNT(*) FROM supplementary_course_access").fetchone()[0]
     active_supp = db.execute("SELECT COUNT(*) FROM supplementary_course_access WHERE status='active'").fetchone()[0]
+    revoked_supp = db.execute("SELECT COUNT(*) FROM supplementary_course_access WHERE status='revoked'").fetchone()[0]
 if table_exists("student_lessons") and table_exists("class_enrolments") and table_exists("classes"):
     supp_clause = ""
+    revoked_clause = ""
     if table_exists("supplementary_course_access"):
         supp_clause = " AND NOT EXISTS (SELECT 1 FROM supplementary_course_access a WHERE a.student_id=l.student_id AND a.status='active' AND a.course_id=l.course_id)"
-    off_primary = db.execute(
+        revoked_clause = " AND EXISTS (SELECT 1 FROM supplementary_course_access r WHERE r.student_id=l.student_id AND r.status='revoked' AND r.course_id=l.course_id)"
+    off_primary_sql = (
         "SELECT COUNT(*) FROM student_lessons l WHERE NOT EXISTS ("
         "SELECT 1 FROM class_enrolments e JOIN classes c ON c.id=e.class_id "
         "WHERE e.student_id=l.student_id AND e.status='active' AND c.course_id=l.course_id)" + supp_clause
-    ).fetchone()[0]
+    )
+    off_primary = db.execute(off_primary_sql).fetchone()[0]
+    revoked_off_primary = db.execute(off_primary_sql + revoked_clause).fetchone()[0]
 db.close()
 blocked = []
 if active_nonenglish and allow_noneng != '--allow-active-nonenglish':
     blocked.append("%d active primary enrolment(s) use a non-default course" % active_nonenglish)
-if (supp_total or off_primary) and allow_supp != '--allow-supplementary':
-    blocked.append("%d supplementary access row(s) (%d active) and %d off-primary progress row(s) require --allow-supplementary" % (supp_total, active_supp, off_primary))
+# A student whose supplementary grant was revoked still has progress rows for
+# that course. Pilot-11 cannot enforce read-side /api/sync?course=, so this
+# read exposure is never overridable.
+if revoked_off_primary:
+    blocked.append("%d off-primary progress row(s) remain for revoked supplementary grants (%d revoked historical row(s)); Pilot-11 would let revoked students regain reads" % (revoked_off_primary, revoked_supp))
+elif (supp_total or off_primary) and allow_supp != '--allow-supplementary':
+    blocked.append("%d supplementary access row(s) (%d active, %d revoked historical) and %d off-primary progress row(s) require --allow-supplementary" % (supp_total, active_supp, revoked_supp, off_primary))
 if blocked:
     print("STOP: " + "; ".join(blocked) + ".")
     print("Pilot-11 cannot enforce primary/supplementary course access (including read-side /api/sync?course= restriction).")
-    print("Move/end/revoke affected access with the class dashboard first, or pass explicit allow flags to install the write guard, revoke affected sessions and accept the read-side limitation.")
+    print("Resolve/archive revoked supplementary progress before rollback. --allow-supplementary is an explicit override only for active/authorised supplementary access and off-primary progress with no revoked-supplementary read exposure.")
     sys.exit(1)
-print("rollback preflight: active non-default primary=%d supplementary_total=%d active_supp=%d off_primary_progress=%d flags=%s/%s" % (
-    active_nonenglish, supp_total, active_supp, off_primary, bool(allow_noneng), bool(allow_supp)))
+print("rollback preflight: active non-default primary=%d supplementary_total=%d active_supp=%d revoked_supp=%d off_primary_progress=%d revoked_off_primary=%d flags=%s/%s" % (
+    active_nonenglish, supp_total, active_supp, revoked_supp, off_primary, revoked_off_primary, bool(allow_noneng), bool(allow_supp)))
 PY
 
 [ -n "$UNIT" ] && systemctl --user stop "$UNIT"

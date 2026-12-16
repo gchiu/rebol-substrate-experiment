@@ -26,6 +26,8 @@ PASS: revoked supplementary student read denied 403
 PASS: revoked supplementary student write denied 403
 PASS: rollback refuses revoked supplementary history/progress (read-side protection)
 PASS: non-English flag alone does not bypass supplementary/read-side refusal
+PASS: allow-supplementary does not override revoked/off-primary read exposure
+PASS: both allow flags still refuse revoked/off-primary read exposure
 PASS: refused rollback left candidate files/triggers untouched
 PASS: candidate rehearsal server restarts after refusal
 PASS: regrant supplementary Mandarin after revocation refusal check
@@ -66,5 +68,5 @@ PASS: re-deployed candidate allows supplementary Mandarin save
 PASS: re-deployed candidate preserves supplementary progress
 PASS: re-deployed candidate rejects unassigned student save with 403 no class assigned
 PASS: live DB and files unchanged throughout rehearsal
-PASSED 68 checks
+PASSED 70 checks
 CLASS_ENROLMENT_ROLLBACK_REHEARSAL_OK

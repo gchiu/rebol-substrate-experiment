@@ -746,7 +746,9 @@ function renderMain() {
   const panel = document.getElementById("main-panel"); if (!panel) return;
   if (accountLocked || !current) {
     const acc = window.Cloud && Cloud.access ? Cloud.access() : null;
-    if (acc && acc.unassigned) {
+    if (acc && acc.mustChangePassword) {
+      panel.innerHTML = '<div class="locked-note"><h2>修改临时密码</h2><p>你已登录，但在选择新密码之前，课程、复习卡片和学习进度都会隐藏。请使用本页的<strong>修改临时密码</strong>面板。</p><p class="fine">你已保存的学习进度和此设备上尚未同步的更改都会保留。</p></div>';
+    } else if (acc && acc.unassigned) {
       panel.innerHTML = '<div class="locked-note"><h2>尚未分配班级</h2><p>此账户尚未分配班级。请联系老师将你加入班级。在获得有效班级之前，课程、复习卡片和学习进度都会隐藏。</p><p class="fine">你无需选择语言或课程；老师会为你分配班级。</p></div>';
     } else if (acc && acc.editionMismatch) {
       const list = acc.authorisedCourses || [];
@@ -812,7 +814,10 @@ function switchView(view) {
   document.getElementById("tab-review").classList.toggle("active", !learn);
   if (!learn && (accountLocked || !current)) {
     const area = document.getElementById("review-area");
-    if (area) area.innerHTML = "<p class='fine'>登录后查看复习卡片。你的学习进度仅属于你的账户。</p>";
+    const acc = window.Cloud && Cloud.access ? Cloud.access() : null;
+    if (area) area.innerHTML = acc && acc.mustChangePassword
+      ? "<p class='fine'>修改临时密码后查看复习卡片。你的学习进度仅属于你的账户。</p>"
+      : "<p class='fine'>登录后查看复习卡片。你的学习进度仅属于你的账户。</p>";
   }
   if (!learn) { renderProgress(); }
 }
@@ -936,7 +941,11 @@ function resetLessonLoading(title) {
 }
 async function openLesson(les) {
   if (!les) return;
-  if (accountLocked || !current) { setStatus("请登录后学习。"); return; }
+  if (accountLocked || !current) {
+    const acc = window.Cloud && Cloud.access ? Cloud.access() : null;
+    setStatus(acc && acc.mustChangePassword ? "请先修改临时密码再学习。" : "请登录后学习。");
+    return;
+  }
   activeLesson = les;
   document.body.classList.add("lesson-open");
   lessonStage().classList.remove("hidden");
@@ -1096,7 +1105,11 @@ function finishReviewSession(area, text) {
 async function startReview() {
   if (reviewBusy) return;
   const area = document.getElementById("review-area"); if (!area) return;
-  if (accountLocked || !current) { area.innerHTML = "<p class='fine'>登录后查看复习卡片。</p>"; return; }
+  if (accountLocked || !current) {
+    const acc = window.Cloud && Cloud.access ? Cloud.access() : null;
+    area.innerHTML = "<p class='fine'>" + (acc && acc.mustChangePassword ? "修改临时密码后查看复习卡片。" : "登录后查看复习卡片。") + "</p>";
+    return;
+  }
   const now = L.nowDay();
   const elapsed = reviewSession.active ? Date.now() - reviewSession.startedAt : 0;
   if (reviewSession.active && (reviewSession.done >= REVIEW_MAX_CARDS || elapsed >= REVIEW_MAX_MS)) {
@@ -1308,7 +1321,8 @@ async function init() {
   renderAll();
   if (accountLocked) {
     const acc = window.Cloud && Cloud.access ? Cloud.access() : null;
-    setStatus(acc && acc.unassigned ? "尚未分配班级——请联系老师。"
+    setStatus(acc && acc.mustChangePassword ? "你已登录。请先修改临时密码再学习。"
+      : acc && acc.unassigned ? "尚未分配班级——请联系老师。"
       : acc && acc.editionMismatch ? "已分配课程版本——请打开你的课程版本学习。"
       : "已退出登录——请重新登录学习。");
   }

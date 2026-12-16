@@ -13,6 +13,15 @@
 > authentication/sync, per-course progress/SRS/pending, offline service-worker
 > cache and rollback read restrictions. See
 > `docs/design/GL-LANGUAGES-MANDARIN-03.md`.
+>
+> **Update 2026-12-16 — Pilot-12 final acceptance preparation:** obsolete
+> environment dependencies removed, independent preview TLS, retained synthetic
+> fixtures, explicit isolation-reference failures, mandatory-password-change
+> wording fixed in English/Chinese, password tutorial regression requirements
+> added, and revoked-supplementary rollback read exposure made non-overridable.
+> Current final counts: 70 rollback rehearsal, 19 isolation, 33 pre-acceptance,
+> 201 Mandarin browser, 124 parent acceptance. See
+> `docs/design/GL-LANGUAGES-PILOT12-FINAL-ACCEPTANCE-PREP.md`.
 
 
 Date: 2026-12-16
@@ -265,8 +274,10 @@ Isolated candidate preview (not a user-facing production URL):
 test edge `9499` (self-signed test certificate); fresh synthetic DB restored
 from the existing isolated preview copy after testing: **5 active / 234
 quarantined students, 1 default class, 5 active migration enrolments, 2 course
-editions, 0 rollback triggers**. Existing `/var/tmp/glon-account-management-01-preview`
-and live staging `9455` were not changed.
+editions, 0 rollback triggers**. The retired-reference isolation comparison uses the retained
+`/var/tmp/glon-card-accounts-stage/web.pre-pilot11-20261215T212126Z` tree and
+retained synthetic fixture `/var/tmp/glon-pilot12-fixtures/`; no account-management
+preview dependency remains. Live staging `9455` was not changed.
 
 Measured 2026-12-16 after clean preview reset:
 

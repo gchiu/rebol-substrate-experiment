@@ -560,6 +560,11 @@ alone is not evidence of health.
    - regenerate or recapture the tutorial against the **exact student
      classroom build**, not the preview;
    - run `tests/tutorial.js` (currently 20 checks) and record the result;
+     its required guide content includes the account password section
+     (`Your password`, `Changing your password`, `If you forget your
+     password`, `Change temporary password`, `Password change required before
+     studying`, `Devices that are offline`) as well as any later account /
+     class-enrolment sections added for the release;
    - perform a timestamped frame review of the encoded video and screenshots;
    - record the tutorial asset hashes and the build id it was generated
      against;
@@ -743,7 +748,7 @@ This snapshot is context, not a substitute for the release record.
 | Pilot TLS | **PASS** — `learn.tungjung.nz` public HTTPS on Let’s Encrypt; Host-header correction and staging-CA upstream verification verified; canto/preview sites unaffected |
 | Independent acceptance | SRS9 conditional PASS (`b7acf1db`); pilot-09 browser-enrolment PASS (`4fc001a0`) with tutorial `f85c557c`; final live acceptance and G13 closure pending Claude |
 | Public production | Old `canto.tungjung.nz` presentation3 deployment; current 70-lesson release **not** accepted for public production |
-| Tutorial | Live `tut-20261212a` (Claude `f85c557c`); live `tests/tutorial.js` 20/20; G13 open pending Claude's final live frame/live check |
+| Tutorial | Published Pilot-11 password tutorial `tut-20261216a` on live staging; Pilot-12 preview carries it with Pilot-12 build references and `tests/tutorial.js` 20/20 including the password section; G13 remains open pending regeneration/recapture against the exact deployed Pilot-12 build with class-enrolment/supplementary sections, frame review and live verification |
 | Native review | Register open (78 items + 5 word entries); 0/3,201 audio clips approved; badges mandatory |
 | Canonical runtime | Not merged; D1 open |
 | Open blockers | G13 final live acceptance; physical-device PWA checks (separate gate); R1, N1, native review, D1 for canonical, policy GitHub push |

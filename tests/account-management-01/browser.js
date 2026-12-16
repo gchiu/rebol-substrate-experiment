@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 /* Isolated-preview browser acceptance for GL-LANGUAGES-ACCOUNT-MANAGEMENT-01.
  * Runs against the separate preview at ACCT_PREVIEW_BASE (default loopback
- * 9497); never targets production. Teacher credential is read from a private
- * file and never printed. Test accounts are disabled in the preview DB.
+ * 9499 on the isolated Pilot-12 class-enrolment preview); never targets
+ * production. Teacher credential is read from a private file and never printed.
+ * Test accounts are disabled in the preview DB.
  */
 const { chromium } = require('playwright');
 const assert = require('assert');
 const fs = require('fs');
 const https = require('https');
 
-const BASE = process.env.ACCT_PREVIEW_BASE || 'https://127.0.0.1:9497';
-const TEACHER_FILE = process.env.ACCT_PREVIEW_TEACHER_FILE || '/var/tmp/glon-account-management-01-preview/private-teacher.txt';
+const BASE = process.env.ACCT_PREVIEW_BASE || process.env.CLASS_PREVIEW_BASE || 'https://127.0.0.1:9499';
+const TEACHER_FILE = process.env.ACCT_PREVIEW_TEACHER_FILE || process.env.CLASS_PREVIEW_TEACHER_FILE || '/var/tmp/glon-class-enrolment-01-preview/private-teacher.txt';
+const LOG_DIR = process.env.ACCT_PREVIEW_LOG_DIR || '/var/tmp/glon-class-enrolment-01-preview';
 const teacherPw = fs.readFileSync(TEACHER_FILE, 'utf8').trim();
 const stamp = Date.now().toString(36).slice(-6);
 const users = {
@@ -263,7 +265,11 @@ async function teacherContext(browser) {
     await waitCloud(rp, false);
     assert.equal(await rp.evaluate(() => Cloud.access().mustChangePassword), true);
     assert((await rp.locator('.cloud-password-panel').innerText()).includes('Change temporary password'));
-    assert((await rp.locator('#main-panel').innerText()).includes('Sign in to study'));
+    const forcedMainText = await rp.locator('#main-panel').innerText();
+    assert(forcedMainText.includes('Change temporary password') && forcedMainText.includes('You are signed in'),
+      'forced-change main panel must say signed in, not signed out: ' + forcedMainText.slice(0, 200));
+    assert(!forcedMainText.includes('Sign in to study'), 'forced-change main panel must not say Sign in to study');
+    assert((await rp.locator('#account-badge').innerText()).includes('Signed in as'));
     assert.equal((await rp.locator('#unit-list').innerText()).trim(), '');
     assert(!(await rp.locator('#cloud-ui').innerText()).includes('Saved to your account'));
     const forcedApi = await rp.evaluate(async () => {
@@ -286,7 +292,8 @@ async function teacherContext(browser) {
     await rp.waitForSelector('#account-badge.state-synced', { timeout: 20000 });
     await waitCloud(rp, true);
     assert.equal(await rp.evaluate(() => Cloud.access().mustChangePassword), false);
-    assert(!(await rp.locator('#main-panel').innerText()).includes('Sign in to study'));
+    const postChangeMain = await rp.locator('#main-panel').innerText();
+    assert(!postChangeMain.includes('Sign in to study') && !postChangeMain.includes('Change temporary password'));
     const sync2 = await fetchSync(rp);
     assert.equal(sync2.status, 200);
     assert(sync2.text.includes('ui-lesson-reset-' + stamp), 'progress/SRS preserved after forced change');
@@ -304,8 +311,8 @@ async function teacherContext(browser) {
     await tctx.close(); await sctx.close(); await rctx.close();
 
     // Logs/Caddy access log must not contain any test password values.
-    for (const logPath of ['/var/tmp/glon-account-management-01-preview/server.log',
-                           '/var/tmp/glon-account-management-01-preview/access.log']) {
+    for (const logPath of [LOG_DIR + '/server.log',
+                           LOG_DIR + '/access.log']) {
       if (!fs.existsSync(logPath)) continue;
       const raw = fs.readFileSync(logPath, 'utf8');
       for (const secret of [pass.normalOrig, pass.normalNew, pass.resetOrig, pass.resetTemp, pass.resetFinal, pass.otherOrig]) {

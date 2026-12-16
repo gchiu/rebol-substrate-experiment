@@ -1,12 +1,14 @@
 --- a/student/app.js
 +++ b/student/app.js
-@@ -745,7 +745,22 @@
+@@ -745,7 +745,24 @@
  function renderMain() {
    const panel = document.getElementById("main-panel"); if (!panel) return;
    if (accountLocked || !current) {
 -    panel.innerHTML = '<div class="locked-note"><h2>Sign in to study</h2><p>Your lessons, review cards and progress are hidden until you sign in. Use the <strong>Cloud account</strong> panel on this page.</p><p class="fine">On a shared computer, use your own browser profile or sign out when you finish.</p></div>';
 +    const acc = window.Cloud && Cloud.access ? Cloud.access() : null;
-+    if (acc && acc.unassigned) {
++    if (acc && acc.mustChangePassword) {
++      panel.innerHTML = '<div class="locked-note"><h2>Change temporary password</h2><p>You are signed in, but your lessons, review cards and progress are hidden until you choose a new password. Use the <strong>Change temporary password</strong> panel on this page.</p><p class="fine">Your saved progress and any unsynchronised changes on this device are kept.</p></div>';
++    } else if (acc && acc.unassigned) {
 +      panel.innerHTML = '<div class="locked-note"><h2>No class assigned</h2><p>No class is assigned to this account. Ask your teacher to add you to a class. Your lessons, review cards and progress are hidden until you have an active class.</p><p class="fine">You do not need to choose a language or course; your teacher controls your class.</p></div>';
 +    } else if (acc && acc.editionMismatch) {
 +      const list = acc.authorisedCourses || [];
@@ -24,14 +26,53 @@
      return;
    }
    const main = MAIN_BY_ID[selectedMainUnitId] || MAIN_UNITS[0];
-@@ -1291,7 +1306,12 @@
+@@ -797,7 +814,10 @@
+   document.getElementById("tab-review").classList.toggle("active", !learn);
+   if (!learn && (accountLocked || !current)) {
+     const area = document.getElementById("review-area");
+-    if (area) area.innerHTML = "<p class='fine'>Sign in to see your review cards. Your progress is private to your account.</p>";
++    const acc = window.Cloud && Cloud.access ? Cloud.access() : null;
++    if (area) area.innerHTML = acc && acc.mustChangePassword
++      ? "<p class='fine'>Change your temporary password to see your review cards. Your progress is private to your account.</p>"
++      : "<p class='fine'>Sign in to see your review cards. Your progress is private to your account.</p>";
+   }
+   if (!learn) { renderProgress(); }
+ }
+@@ -921,7 +941,11 @@
+ }
+ async function openLesson(les) {
+   if (!les) return;
+-  if (accountLocked || !current) { setStatus("Sign in to study."); return; }
++  if (accountLocked || !current) {
++    const acc = window.Cloud && Cloud.access ? Cloud.access() : null;
++    setStatus(acc && acc.mustChangePassword ? "Change your temporary password before studying." : "Sign in to study.");
++    return;
++  }
+   activeLesson = les;
+   document.body.classList.add("lesson-open");
+   lessonStage().classList.remove("hidden");
+@@ -1081,7 +1105,11 @@
+ async function startReview() {
+   if (reviewBusy) return;
+   const area = document.getElementById("review-area"); if (!area) return;
+-  if (accountLocked || !current) { area.innerHTML = "<p class='fine'>Sign in to see your review cards.</p>"; return; }
++  if (accountLocked || !current) {
++    const acc = window.Cloud && Cloud.access ? Cloud.access() : null;
++    area.innerHTML = "<p class='fine'>" + (acc && acc.mustChangePassword ? "Change your temporary password to see your review cards." : "Sign in to see your review cards.") + "</p>";
++    return;
++  }
+   const now = L.nowDay();
+   const elapsed = reviewSession.active ? Date.now() - reviewSession.startedAt : 0;
+   if (reviewSession.active && (reviewSession.done >= REVIEW_MAX_CARDS || elapsed >= REVIEW_MAX_MS)) {
+@@ -1291,7 +1319,13 @@
    applyAccountView();
    if (!accountLocked) await reconcileReviewEnrollment();
    renderAll();
 -  if (accountLocked) setStatus("Signed out — sign in to study.");
 +  if (accountLocked) {
 +    const acc = window.Cloud && Cloud.access ? Cloud.access() : null;
-+    setStatus(acc && acc.unassigned ? "No class assigned — ask your teacher."
++    setStatus(acc && acc.mustChangePassword ? "You are signed in. Change your temporary password before studying."
++      : acc && acc.unassigned ? "No class assigned — ask your teacher."
 +      : acc && acc.editionMismatch ? "Class edition assigned — open your class edition to study."
 +      : "Signed out — sign in to study.");
 +  }
