@@ -176,3 +176,77 @@ All under `tests/independent/glon-languages-acceptance/pilot12/`:
 Tutorial tools are under `integrations/glon-languages-tutorial/tools/`: `capture12.py`, `narrate_zh.py`,
 `make_video_zh.py`, `make_tested_build.py`, `tutorial_js_port.py`, and updated `capture.py` and
 `check_tutorial.py`.
+
+## Addendum (2026-12-17): interrupted deployment and forward recovery (F3 treated as release-blocking)
+
+The operator asked for F3 to be treated as release-blocking, and for interrupted deployment and forward recovery to
+be verified independently before production deployment is recommended.
+
+**Test:** `pilot12/p12_interrupt.py`, run on the stack. Result: **135 pass, 0 fail, 3 findings**. Log:
+`evidence/reaccept/p12_interrupt.log`.
+
+**Method:**
+- The unchanged deploy script is run from a test copy with `kill -9 $$` inserted after one line, so bash dies
+  exactly there.
+- The two starting states are:
+  - **U:** the published Pilot-11 baseline with the original synthetic Pilot-11 database;
+  - **F:** Pilot-12 already live (forward recovery).
+- For each case:
+  1. The interrupted state is recorded.
+  2. The service is started in that state, as after an operator restart or a reboot. I check what it serves and
+     whether an English-only student can read Mandarin progress.
+  3. I try recovery A: run `deploy --apply` again.
+  4. If that fails, I try recovery B: restore `app9457.glon.pre-class-enrolment-TS`, rename
+     `web.pre-class-enrolment-TS` back to `web` if `web` is missing, then run `deploy --apply` again.
+  5. I verify the end state.
+- **Limitation:** the deploy ran with DeepSeek's synthetic tutorial fixture, because the real Mandarin package
+  is refused until F6 is fixed. The fixture only gets past the validator (that it passes at all is F1); it
+  doesn't affect the deploy steps being tested.
+
+| Kill point | State left | Service if restarted | `deploy --apply` again | Result |
+|---|---|---|---|---|
+| U-K1 after the new tree is copied | live untouched (Pilot-11), stray `web.pilot12-TS` | Pilot-11, as before | works | recovered |
+| U-K2 after the database backup and guard drop | Pilot-11 app and web | Pilot-11, as before | works | recovered |
+| U-K3 after the app is switched | Pilot-12 app, Pilot-11 web | Pilot-12 app enforces access (Mandarin 403); old pages | **refused** ("forward recovery requires live … web build") | manual B, then deploy: recovered |
+| U-K4 after `web` is renamed away | Pilot-12 app, **no web** | 502 for everything | **refused** | manual B, then deploy: recovered |
+| U-K5 after the new web is moved in | Pilot-12 complete, LAST-DEPLOY not written | Pilot-12 | works | recovered |
+| F-K1, F-K3, F-K5 | Pilot-12 (candidate app unchanged) | Pilot-12 | works | recovered |
+| F-K4 after `web` is renamed away | Pilot-12 app, **no web** | 502 | **refused** | manual B (rename web back), then deploy: recovered |
+
+**End state after every recovery:**
+- the candidate app and the Pilot-12 web are live, with no rollback guard triggers;
+- the service starts and the English tutorial is served;
+- the synthetic student signs in, reads English progress and is refused Mandarin;
+- each student has at most one active primary enrolment, including where the Pilot-12 app migrated the
+  database during an interrupted restart and again after recovery;
+- students (including password hashes) and lesson rows are identical to before the interrupted deploy.
+
+**Exposure while interrupted:**
+- No interrupted state exposed progress.
+- A deploy never puts the Pilot-11 app on a Pilot-12 database. The only way to reach that combination is an
+  interrupted rollback, which is F3 proper, verified in `p12_rollback2.py` phase X (recovered by running the
+  deploy again).
+- In the U cases, the Pilot-11 states answer `?course=` with the student's own English progress, and the
+  student has no Mandarin rows, so the check there proves little. In the other states the Pilot-12 app refuses
+  the read.
+
+**Findings:**
+- **F4 confirmed in practice:** after a crash at K3 or K4, running the deploy again is refused. Recovery needs
+  manual step B. At K4 the classroom answers 502 until someone acts.
+- **Recommendations for DeepSeek** (either clears F4):
+  - Let the deploy detect a half-finished deploy and finish or undo it: app is the candidate, while `web` is
+    missing or old and `web.pre-class-enrolment-TS` exists.
+  - Or write procedure B into `DEPLOY-ROLLBACK.md` as tested here.
+- **F3:**
+  - Recommended change: commit the guard triggers and session revocation **before** the file switch in the
+    rollback, so that an interruption leaves Pilot-12 files running with guards in place. That fails closed.
+  - At minimum, document "if a rollback is interrupted, run `deploy --apply`", which was tested.
+- **Leftovers:** interrupted runs leave `web.pilot12-TS` and `.pre-`/`.failed-` copies. They are harmless but
+  take disk space.
+
+**Disk:** the stack grew from 614 MB to 1,511 MB over the 18 deploys in these runs. VPS `/` has 11,567 MB free.
+
+**Verdict on F3/F4:** interrupted deployment and forward recovery are **safe**: no exposure and no data loss at
+any interruption point. They are **not yet operable without undocumented manual steps**. I recommend production
+deployment once DeepSeek has automated or documented recovery B and the interrupted-rollback procedure, and has
+fixed F1 and F6. I'll re-run `p12_interrupt.py` and `p12_rollback2.py` on their corrections.
