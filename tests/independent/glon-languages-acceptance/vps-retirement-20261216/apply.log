@@ -1,0 +1,17 @@
+  db pilot-06/accounts.db ok
+  db pilot-06/private-card-accounts/accounts.db ok
+06: 78948 KB; git=50 archive=178 dropped=24
+  archived 25828067 bytes, verified byte-identical
+  removed /var/tmp/glon-card-accounts-stage/candidate-pilot-06
+  db pilot-07/private-card-accounts/accounts.db ok
+07: 31728 KB; git=22 archive=25 dropped=5
+  archived 4712552 bytes, verified byte-identical
+  removed /var/tmp/glon-card-accounts-stage/candidate-pilot-07
+  db pilot-08/private-card-accounts/accounts.db ok
+08: 32996 KB; git=1 archive=13 dropped=5
+  archived 4767114 bytes, verified byte-identical
+  removed /var/tmp/glon-card-accounts-stage/candidate-pilot-08
+  db pilot-09/private-card-accounts/accounts.db ok
+09: 35624 KB; git=2 archive=10 dropped=5
+  archived 4923262 bytes, verified byte-identical
+  removed /var/tmp/glon-card-accounts-stage/candidate-pilot-09
