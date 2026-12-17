@@ -123,7 +123,8 @@ def make_shim():
 # test stand-in: systemctl --user start|stop|is-active UNIT  ->  this stack
 D=%s; STACK=%s
 case "$2" in
-  start) STACK_BP=${STACK_BP:-%s} bash "$STACK" start "$D" >> "$D/shim.log" 2>&1 ;;
+  start) if [ -f "$D/shim.break" ]; then rel=$(cat "$D/shim.break"); t=$(date +%%s%%N); mv "$D/stage/web/$rel" "$D/runs/shim-broken-$t-$(basename "$rel")" && echo "shim: moved aside web/$rel" >> "$D/shim.log"; mv "$D/shim.break" "$D/runs/shim.break.used-$t"; fi
+         STACK_BP=${STACK_BP:-%s} bash "$STACK" start "$D" >> "$D/shim.log" 2>&1 ;;
   stop) bash "$STACK" stop "$D" >> "$D/shim.log" 2>&1 || true ;;
   is-active) p=$(cat "$D/backend.pid" 2>/dev/null); if [ -n "$p" ] && [ -d /proc/$p ]; then echo active; else echo inactive; exit 3; fi ;;
   *) echo "shim: unsupported $*" >&2; exit 1 ;;
@@ -202,6 +203,7 @@ def markers():
 
 
 def aside(p, tag):
+    tag = re.sub(r"[^A-Za-z0-9._-]", "_", tag)
     if p.exists() or p.is_symlink():
         RUNS.mkdir(exist_ok=True); p.rename(RUNS / ("rec-%s-%s-%s" % (STAMP, tag, p.name)))
 
@@ -401,6 +403,39 @@ for g in GROUPS:
             check("SMOKE: recovery after the failed smoke test restores a consistent state", not markers() and (
                   (app_kind(), web_build()) in (("pilot-11", OLD), ("pilot-12", NEW))), (app_kind(), web_build(), markers()))
             same_records(before, "SMOKE")
+    elif g == "F7":
+        # b27f422: service-managed deploy, HTTP error detection end to end, interrupted smoke recovery,
+        # service-managed rollback smoke output.
+        print("==== F7-SMOKE (unmodified b27f422 script, service-managed)", flush=True)
+        to_p11("F7-SMOKE"); start(); before = snapshot()
+        rc, out = deploy()
+        check("F7-SMOKE: production-mode service-managed deploy completes", rc == 0 and "deployed " + NEW in out, out[-500:])
+        check("F7-SMOKE: service left running", running())
+        verify_p12("F7-SMOKE", before)
+        for rel, why in (("courses/mandarin/audio/manifest.json", "404 on the 241 KB manifest"),
+                         ("student/tutorial/TESTED-BUILD.json", "404 on tutorial metadata")):
+            lab = "F7-HTTP " + rel; print("==== " + lab, flush=True)
+            to_p11(lab); start(); before = snapshot()
+            (D / "shim.break").write_text(rel)
+            rc, out = deploy()
+            check(lab + ": deploy detects %s and stops" % why, rc != 0 and "smoke test failed" in out, out[-400:])
+            check(lab + ": marker left, service stopped", markers() == ["DEPLOY-INCOMPLETE.json"] and not running(), (markers(), running()))
+            recover_then_deploy(lab, before)
+        for k in ("K6", "K7"):
+            deploy_scenario("U", k)
+        print("==== F7-RB (service-managed rollback smoke output)", flush=True)
+        make_eligible(); start(); before = snapshot()
+        ts = (S / "LAST-PILOT11-ROLLBACK-TIMESTAMP").read_text().strip()
+        rc, out = run(ROLLBACK, ts, "--allow-active-nonenglish", "--allow-supplementary")
+        info("F7-RB: " + " | ".join(l for l in out.splitlines() if "pilot-11" in l.lower() or "STOP" in l)[-400:])
+        check("F7-RB: service-managed rollback completes", rc == 0, out[-400:])
+        check("F7-RB: smoke reports backend serving pilot-11", "backend serving pilot-11" in out, out[-300:])
+        check("F7-RB: smoke reports password endpoint 401", "pilot-11 password endpoint active" in out, out[-300:])
+        check("F7-RB: guarded Pilot-11 running", app_kind() == "pilot-11" and web_build() == OLD and len(triggers()) == 3 and running())
+        stop(); same_records(before, "F7-RB")
+        rc, out = deploy()
+        check("F7-RB: forward deploy after rollback", rc == 0 and "deployed " + NEW in out, out[-500:])
+        verify_p12("F7-RB", before)
     elif g == "SMOKEFIX":
         PATCH = True; print("==== SMOKEFIX (test-only patched smoke pipelines)", flush=True)
         to_p11("SMOKEFIX"); start(); before = snapshot()

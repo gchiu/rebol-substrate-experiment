@@ -1,0 +1,142 @@
+INFO start: app=pilot-12 web=20261216-srs9-pilot-12
+==== F7-SMOKE (unmodified b27f422 script, service-managed)
+PASS: F7-SMOKE: production-mode service-managed deploy completes
+PASS: F7-SMOKE: service left running
+PASS: F7-SMOKE: candidate app live
+PASS: F7-SMOKE: live web 20261216-srs9-pilot-12
+PASS: F7-SMOKE: no incomplete markers
+PASS: F7-SMOKE: no rollback guards
+PASS: F7-SMOKE: serves 20261216-srs9-pilot-12
+PASS: F7-SMOKE: student signs in
+PASS: F7-SMOKE: English progress readable
+PASS: F7-SMOKE: Mandarin refused for the English-only student
+PASS: F7-SMOKE: one active primary enrolment per student
+PASS: F7-SMOKE: serves /student/tutorial.html
+PASS: F7-SMOKE: serves /courses/mandarin/student/tutorial.html
+PASS: F7-SMOKE: students and password hashes unchanged
+PASS: F7-SMOKE: progress rows unchanged (24)
+==== F7-HTTP courses/mandarin/audio/manifest.json
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: deploy detects 404 on the 241 KB manifest and stops
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: marker left, service stopped
+INFO F7-HTTP courses/mandarin/audio/manifest.json: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/DEPLOY-INCOMPLETE.json | recovered: restored previous app/web for interrupted deploy 20261217T053709Z; service left stopped; rerun deploy | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: recover --apply succeeds
+INFO F7-HTTP courses/mandarin/audio/manifest.json: after recovery app=pilot-11 web=20261215-srs9-pilot-11 markers=[] triggers=[] service=stopped
+INFO F7-HTTP courses/mandarin/audio/manifest.json after recovery: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: F7-HTTP courses/mandarin/audio/manifest.json after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: deploy --apply after recovery
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: candidate app live
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: live web 20261216-srs9-pilot-12
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: no incomplete markers
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: no rollback guards
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: serves 20261216-srs9-pilot-12
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: student signs in
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: English progress readable
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: Mandarin refused for the English-only student
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: one active primary enrolment per student
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: serves /student/tutorial.html
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: serves /courses/mandarin/student/tutorial.html
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: students and password hashes unchanged
+PASS: F7-HTTP courses/mandarin/audio/manifest.json: progress rows unchanged (24)
+==== F7-HTTP student/tutorial/TESTED-BUILD.json
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: deploy detects 404 on tutorial metadata and stops
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: marker left, service stopped
+INFO F7-HTTP student/tutorial/TESTED-BUILD.json: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/DEPLOY-INCOMPLETE.json | recovered: restored previous app/web for interrupted deploy 20261217T053739Z; service left stopped; rerun deploy | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: recover --apply succeeds
+INFO F7-HTTP student/tutorial/TESTED-BUILD.json: after recovery app=pilot-11 web=20261215-srs9-pilot-11 markers=[] triggers=[] service=stopped
+INFO F7-HTTP student/tutorial/TESTED-BUILD.json after recovery: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: deploy --apply after recovery
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: candidate app live
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: live web 20261216-srs9-pilot-12
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: no incomplete markers
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: no rollback guards
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: serves 20261216-srs9-pilot-12
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: student signs in
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: English progress readable
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: Mandarin refused for the English-only student
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: one active primary enrolment per student
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: serves /student/tutorial.html
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: serves /courses/mandarin/student/tutorial.html
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: students and password hashes unchanged
+PASS: F7-HTTP student/tutorial/TESTED-BUILD.json: progress rows unchanged (24)
+==== U-K6
+PASS: U-K6: deploy killed at K6
+INFO U-K6: interrupted app=pilot-12 web=20261216-srs9-pilot-12 markers=['DEPLOY-INCOMPLETE.json'] triggers=[] service=running
+PASS: U-K6: deploy refuses while a marker exists
+PASS: U-K6: rollback refuses while a marker exists
+INFO U-K6 interrupted: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: U-K6 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO U-K6: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/DEPLOY-INCOMPLETE.json | recovered: restored previous app/web for interrupted deploy 20261217T053808Z; service left stopped; rerun deploy | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: U-K6: recover --apply succeeds
+INFO U-K6: after recovery app=pilot-11 web=20261215-srs9-pilot-11 markers=[] triggers=[] service=stopped
+INFO U-K6 after recovery: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: U-K6 after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: U-K6: deploy --apply after recovery
+PASS: U-K6: candidate app live
+PASS: U-K6: live web 20261216-srs9-pilot-12
+PASS: U-K6: no incomplete markers
+PASS: U-K6: no rollback guards
+PASS: U-K6: serves 20261216-srs9-pilot-12
+PASS: U-K6: student signs in
+PASS: U-K6: English progress readable
+PASS: U-K6: Mandarin refused for the English-only student
+PASS: U-K6: one active primary enrolment per student
+PASS: U-K6: serves /student/tutorial.html
+PASS: U-K6: serves /courses/mandarin/student/tutorial.html
+PASS: U-K6: students and password hashes unchanged
+PASS: U-K6: progress rows unchanged (24)
+==== U-K7
+PASS: U-K7: deploy killed at K7
+INFO U-K7: interrupted app=pilot-12 web=20261216-srs9-pilot-12 markers=['DEPLOY-INCOMPLETE.json'] triggers=[] service=running
+PASS: U-K7: deploy refuses while a marker exists
+PASS: U-K7: rollback refuses while a marker exists
+INFO U-K7 interrupted: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: U-K7 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO U-K7: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/DEPLOY-INCOMPLETE.json | recovered: completed-forward deploy 20261217T053839Z (guards dropped, markers written; start service or rerun deploy) | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: U-K7: recover --apply succeeds
+INFO U-K7: after recovery app=pilot-12 web=20261216-srs9-pilot-12 markers=[] triggers=[] service=stopped
+INFO U-K7 after recovery: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: U-K7 after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: U-K7: deploy --apply after recovery
+PASS: U-K7: candidate app live
+PASS: U-K7: live web 20261216-srs9-pilot-12
+PASS: U-K7: no incomplete markers
+PASS: U-K7: no rollback guards
+PASS: U-K7: serves 20261216-srs9-pilot-12
+PASS: U-K7: student signs in
+PASS: U-K7: English progress readable
+PASS: U-K7: Mandarin refused for the English-only student
+PASS: U-K7: one active primary enrolment per student
+PASS: U-K7: serves /student/tutorial.html
+PASS: U-K7: serves /courses/mandarin/student/tutorial.html
+PASS: U-K7: students and password hashes unchanged
+PASS: U-K7: progress rows unchanged (24)
+==== F7-RB (service-managed rollback smoke output)
+PASS: RB setup: reactivate and enrol synthold1
+PASS: RB setup: reactivate and enrol synthold2
+PASS: RB setup: reactivate and enrol synthold3
+PASS: RB setup: rollback eligible with acknowledgement flags
+INFO F7-RB: app is pilot-11 | web tree is pilot-11 | backend serving pilot-11 | pilot-11 password endpoint active | pilot-11 has no class API (HTTP 404)
+PASS: F7-RB: service-managed rollback completes
+PASS: F7-RB: smoke reports backend serving pilot-11
+PASS: F7-RB: smoke reports password endpoint 401
+PASS: F7-RB: guarded Pilot-11 running
+PASS: F7-RB: students and password hashes unchanged
+PASS: F7-RB: progress rows unchanged (24)
+PASS: F7-RB: forward deploy after rollback
+PASS: F7-RB: candidate app live
+PASS: F7-RB: live web 20261216-srs9-pilot-12
+PASS: F7-RB: no incomplete markers
+PASS: F7-RB: no rollback guards
+PASS: F7-RB: serves 20261216-srs9-pilot-12
+PASS: F7-RB: student signs in
+PASS: F7-RB: English progress readable
+PASS: F7-RB: Mandarin refused for the English-only student
+PASS: F7-RB: one active primary enrolment per student
+PASS: F7-RB: serves /student/tutorial.html
+PASS: F7-RB: serves /courses/mandarin/student/tutorial.html
+PASS: F7-RB: students and password hashes unchanged
+PASS: F7-RB: progress rows unchanged (24)
+RESULT pass=115 fail=0 findings=0
+P12_RECOVER PASS
+ALL-DONE
