@@ -1,0 +1,186 @@
+==== U-K1
+PASS: U-K1: deploy killed at K1
+INFO U-K1 interrupted state: {'app': 'pilot-11', 'web': '20261215-srs9-pilot-11', 'triggers': [], 'new': ['web.pilot12-20261216T222248Z']}
+INFO U-K1 interrupted: student sign-in -> 200
+INFO U-K1 interrupted: service serves 20261215-srs9-pilot-11; English-only student Mandarin read -> 200
+FAIL: U-K1 interrupted: no Mandarin progress readable by an English-only student while interrupted 200
+INFO U-K1: recovery A (deploy --apply again) succeeded
+PASS: U-K1: recovered by running deploy --apply again
+PASS: U-K1: app is the candidate
+PASS: U-K1: live web is 20261216-srs9-pilot-12
+PASS: U-K1: no rollback guard triggers
+PASS: U-K1: service starts
+PASS: U-K1: serves 20261216-srs9-pilot-12
+PASS: U-K1: student signs in
+PASS: U-K1: English-only student reads English progress
+PASS: U-K1: English-only student refused Mandarin
+PASS: U-K1: at most one active primary enrolment per student (migration idempotent)
+PASS: U-K1: English tutorial served
+PASS: U-K1: students and password hashes unchanged
+PASS: U-K1: lesson rows unchanged (24)
+==== U-K2
+PASS: U-K2: deploy killed at K2
+INFO U-K2 interrupted state: {'app': 'pilot-11', 'web': '20261215-srs9-pilot-11', 'triggers': [], 'new': ['app9457.glon.pre-class-enrolment-20261216T222259Z', 'web.pilot12-20261216T222259Z']}
+INFO U-K2 interrupted: student sign-in -> 200
+INFO U-K2 interrupted: service serves 20261215-srs9-pilot-11; English-only student Mandarin read -> 200
+FAIL: U-K2 interrupted: no Mandarin progress readable by an English-only student while interrupted 200
+INFO U-K2: recovery A (deploy --apply again) succeeded
+PASS: U-K2: recovered by running deploy --apply again
+PASS: U-K2: app is the candidate
+PASS: U-K2: live web is 20261216-srs9-pilot-12
+PASS: U-K2: no rollback guard triggers
+PASS: U-K2: service starts
+PASS: U-K2: serves 20261216-srs9-pilot-12
+PASS: U-K2: student signs in
+PASS: U-K2: English-only student reads English progress
+PASS: U-K2: English-only student refused Mandarin
+PASS: U-K2: at most one active primary enrolment per student (migration idempotent)
+PASS: U-K2: English tutorial served
+PASS: U-K2: students and password hashes unchanged
+PASS: U-K2: lesson rows unchanged (24)
+==== U-K3
+PASS: U-K3: deploy killed at K3
+INFO U-K3 interrupted state: {'app': 'pilot-12', 'web': '20261215-srs9-pilot-11', 'triggers': [], 'new': ['app9457.glon.pre-class-enrolment-20261216T222313Z', 'web.pilot12-20261216T222313Z']}
+INFO U-K3 interrupted: student sign-in -> 200
+INFO U-K3 interrupted: service serves 20261215-srs9-pilot-11; English-only student Mandarin read -> 403
+PASS: U-K3 interrupted: no Mandarin progress readable by an English-only student while interrupted
+FINDING: U-K3: deploy --apply again REFUSED (STOP: forward recovery requires live 20261216-srs9-pilot-12 web build); manual recovery needed
+INFO U-K3: manual: restored app9457.glon.pre-class-enrolment-20261216T222313Z
+PASS: U-K3: recovered by manual restore then deploy --apply
+PASS: U-K3: app is the candidate
+PASS: U-K3: live web is 20261216-srs9-pilot-12
+PASS: U-K3: no rollback guard triggers
+PASS: U-K3: service starts
+PASS: U-K3: serves 20261216-srs9-pilot-12
+PASS: U-K3: student signs in
+PASS: U-K3: English-only student reads English progress
+PASS: U-K3: English-only student refused Mandarin
+PASS: U-K3: at most one active primary enrolment per student (migration idempotent)
+PASS: U-K3: English tutorial served
+PASS: U-K3: students and password hashes unchanged
+PASS: U-K3: lesson rows unchanged (24)
+==== U-K4
+PASS: U-K4: deploy killed at K4
+INFO U-K4 interrupted state: {'app': 'pilot-12', 'web': None, 'triggers': [], 'new': ['app9457.glon.pre-class-enrolment-20261216T222326Z', 'web.pilot12-20261216T222326Z', 'web.pre-class-enrolment-20261216T222326Z']}
+INFO U-K4 interrupted: student sign-in -> 502
+INFO U-K4 interrupted: service serves status 502; English-only student Mandarin read -> 502
+PASS: U-K4 interrupted: no Mandarin progress readable by an English-only student while interrupted
+FINDING: U-K4: deploy --apply again REFUSED (STOP: forward recovery requires live 20261216-srs9-pilot-12 web build); manual recovery needed
+INFO U-K4: manual: renamed web.pre-class-enrolment-20261216T222326Z back to web
+INFO U-K4: manual: restored app9457.glon.pre-class-enrolment-20261216T222326Z
+PASS: U-K4: recovered by manual restore then deploy --apply
+PASS: U-K4: app is the candidate
+PASS: U-K4: live web is 20261216-srs9-pilot-12
+PASS: U-K4: no rollback guard triggers
+PASS: U-K4: service starts
+PASS: U-K4: serves 20261216-srs9-pilot-12
+PASS: U-K4: student signs in
+PASS: U-K4: English-only student reads English progress
+PASS: U-K4: English-only student refused Mandarin
+PASS: U-K4: at most one active primary enrolment per student (migration idempotent)
+PASS: U-K4: English tutorial served
+PASS: U-K4: students and password hashes unchanged
+PASS: U-K4: lesson rows unchanged (24)
+==== U-K5
+PASS: U-K5: deploy killed at K5
+INFO U-K5 interrupted state: {'app': 'pilot-12', 'web': '20261216-srs9-pilot-12', 'triggers': [], 'new': ['app9457.glon.pre-class-enrolment-20261216T222337Z', 'web.pre-class-enrolment-20261216T222337Z']}
+INFO U-K5 interrupted: student sign-in -> 200
+INFO U-K5 interrupted: service serves 20261216-srs9-pilot-12; English-only student Mandarin read -> 403
+PASS: U-K5 interrupted: no Mandarin progress readable by an English-only student while interrupted
+INFO U-K5: recovery A (deploy --apply again) succeeded
+PASS: U-K5: recovered by running deploy --apply again
+PASS: U-K5: app is the candidate
+PASS: U-K5: live web is 20261216-srs9-pilot-12
+PASS: U-K5: no rollback guard triggers
+PASS: U-K5: service starts
+PASS: U-K5: serves 20261216-srs9-pilot-12
+PASS: U-K5: student signs in
+PASS: U-K5: English-only student reads English progress
+PASS: U-K5: English-only student refused Mandarin
+PASS: U-K5: at most one active primary enrolment per student (migration idempotent)
+PASS: U-K5: English tutorial served
+PASS: U-K5: students and password hashes unchanged
+PASS: U-K5: lesson rows unchanged (24)
+==== F-K1
+PASS: F-K1: deploy killed at K1
+INFO F-K1 interrupted state: {'app': 'pilot-12', 'web': '20261216-srs9-pilot-12', 'triggers': [], 'new': ['web.pilot12-20261216T222357Z']}
+INFO F-K1 interrupted: student sign-in -> 200
+INFO F-K1 interrupted: service serves 20261216-srs9-pilot-12; English-only student Mandarin read -> 403
+PASS: F-K1 interrupted: no Mandarin progress readable by an English-only student while interrupted
+INFO F-K1: recovery A (deploy --apply again) succeeded
+PASS: F-K1: recovered by running deploy --apply again
+PASS: F-K1: app is the candidate
+PASS: F-K1: live web is 20261216-srs9-pilot-12
+PASS: F-K1: no rollback guard triggers
+PASS: F-K1: service starts
+PASS: F-K1: serves 20261216-srs9-pilot-12
+PASS: F-K1: student signs in
+PASS: F-K1: English-only student reads English progress
+PASS: F-K1: English-only student refused Mandarin
+PASS: F-K1: at most one active primary enrolment per student (migration idempotent)
+PASS: F-K1: English tutorial served
+PASS: F-K1: students and password hashes unchanged
+PASS: F-K1: lesson rows unchanged (24)
+==== F-K3
+PASS: F-K3: deploy killed at K3
+INFO F-K3 interrupted state: {'app': 'pilot-12', 'web': '20261216-srs9-pilot-12', 'triggers': [], 'new': ['app9457.glon.pre-class-enrolment-20261216T222416Z', 'web.pilot12-20261216T222416Z']}
+INFO F-K3 interrupted: student sign-in -> 200
+INFO F-K3 interrupted: service serves 20261216-srs9-pilot-12; English-only student Mandarin read -> 403
+PASS: F-K3 interrupted: no Mandarin progress readable by an English-only student while interrupted
+INFO F-K3: recovery A (deploy --apply again) succeeded
+PASS: F-K3: recovered by running deploy --apply again
+PASS: F-K3: app is the candidate
+PASS: F-K3: live web is 20261216-srs9-pilot-12
+PASS: F-K3: no rollback guard triggers
+PASS: F-K3: service starts
+PASS: F-K3: serves 20261216-srs9-pilot-12
+PASS: F-K3: student signs in
+PASS: F-K3: English-only student reads English progress
+PASS: F-K3: English-only student refused Mandarin
+PASS: F-K3: at most one active primary enrolment per student (migration idempotent)
+PASS: F-K3: English tutorial served
+PASS: F-K3: students and password hashes unchanged
+PASS: F-K3: lesson rows unchanged (24)
+==== F-K4
+PASS: F-K4: deploy killed at K4
+INFO F-K4 interrupted state: {'app': 'pilot-12', 'web': None, 'triggers': [], 'new': ['app9457.glon.pre-class-enrolment-20261216T222437Z', 'web.pilot12-20261216T222437Z', 'web.pre-class-enrolment-20261216T222437Z']}
+INFO F-K4 interrupted: student sign-in -> 502
+INFO F-K4 interrupted: service serves status 502; English-only student Mandarin read -> 502
+PASS: F-K4 interrupted: no Mandarin progress readable by an English-only student while interrupted
+FINDING: F-K4: deploy --apply again REFUSED (STOP: forward recovery requires live 20261216-srs9-pilot-12 web build); manual recovery needed
+INFO F-K4: manual: renamed web.pre-class-enrolment-20261216T222437Z back to web
+PASS: F-K4: recovered by manual restore then deploy --apply
+PASS: F-K4: app is the candidate
+PASS: F-K4: live web is 20261216-srs9-pilot-12
+PASS: F-K4: no rollback guard triggers
+PASS: F-K4: service starts
+PASS: F-K4: serves 20261216-srs9-pilot-12
+PASS: F-K4: student signs in
+PASS: F-K4: English-only student reads English progress
+PASS: F-K4: English-only student refused Mandarin
+PASS: F-K4: at most one active primary enrolment per student (migration idempotent)
+PASS: F-K4: English tutorial served
+PASS: F-K4: students and password hashes unchanged
+PASS: F-K4: lesson rows unchanged (24)
+==== F-K5
+PASS: F-K5: deploy killed at K5
+INFO F-K5 interrupted state: {'app': 'pilot-12', 'web': '20261216-srs9-pilot-12', 'triggers': [], 'new': ['app9457.glon.pre-class-enrolment-20261216T222455Z', 'web.pre-class-enrolment-20261216T222455Z']}
+INFO F-K5 interrupted: student sign-in -> 200
+INFO F-K5 interrupted: service serves 20261216-srs9-pilot-12; English-only student Mandarin read -> 403
+PASS: F-K5 interrupted: no Mandarin progress readable by an English-only student while interrupted
+INFO F-K5: recovery A (deploy --apply again) succeeded
+PASS: F-K5: recovered by running deploy --apply again
+PASS: F-K5: app is the candidate
+PASS: F-K5: live web is 20261216-srs9-pilot-12
+PASS: F-K5: no rollback guard triggers
+PASS: F-K5: service starts
+PASS: F-K5: serves 20261216-srs9-pilot-12
+PASS: F-K5: student signs in
+PASS: F-K5: English-only student reads English progress
+PASS: F-K5: English-only student refused Mandarin
+PASS: F-K5: at most one active primary enrolment per student (migration idempotent)
+PASS: F-K5: English tutorial served
+PASS: F-K5: students and password hashes unchanged
+PASS: F-K5: lesson rows unchanged (24)
+RESULT pass=133 fail=2 findings=3
+P12_INTERRUPT FAIL

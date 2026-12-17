@@ -1,0 +1,33 @@
+INFO start: app=pilot-12 web=20261216-srs9-pilot-12
+==== F7-SMOKE (unmodified b27f422 script, service-managed)
+PASS: F7-SMOKE: production-mode service-managed deploy completes
+PASS: F7-SMOKE: service left running
+PASS: F7-SMOKE: candidate app live
+PASS: F7-SMOKE: live web 20261216-srs9-pilot-12
+PASS: F7-SMOKE: no incomplete markers
+PASS: F7-SMOKE: no rollback guards
+PASS: F7-SMOKE: serves 20261216-srs9-pilot-12
+PASS: F7-SMOKE: student signs in
+PASS: F7-SMOKE: English progress readable
+PASS: F7-SMOKE: Mandarin refused for the English-only student
+PASS: F7-SMOKE: one active primary enrolment per student
+PASS: F7-SMOKE: serves /student/tutorial.html
+PASS: F7-SMOKE: serves /courses/mandarin/student/tutorial.html
+PASS: F7-SMOKE: students and password hashes unchanged
+PASS: F7-SMOKE: progress rows unchanged (24)
+==== F7-HTTP courses/mandarin/audio/manifest.json
+Traceback (most recent call last):
+  File "/home/graham/.cache/agent-tmp/p12tools/pilot12/p12_recover.py", line 417, in <module>
+    to_p11(lab); start(); before = snapshot()
+    ~~~~~~^^^^^
+  File "/home/graham/.cache/agent-tmp/p12tools/pilot12/p12_recover.py", line 214, in to_p11
+    aside(S / "web", tag + "-web"); aside(DB, tag + "-db")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/graham/.cache/agent-tmp/p12tools/pilot12/p12_recover.py", line 207, in aside
+    RUNS.mkdir(exist_ok=True); p.rename(RUNS / ("rec-%s-%s-%s" % (STAMP, tag, p.name)))
+                               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 769, in rename
+    os.rename(self, target)
+    ~~~~~~~~~^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/graham/.cache/agent-tmp/p12re.tC49/stage/web' -> '/home/graham/.cache/agent-tmp/p12re.tC49/runs/rec-20261217T053531-F7-HTTP courses/mandarin/audio/manifest.json-web-web'
+ALL-DONE

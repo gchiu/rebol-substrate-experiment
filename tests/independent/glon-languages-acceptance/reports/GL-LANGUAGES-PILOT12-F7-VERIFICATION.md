@@ -25,7 +25,7 @@ Candidate: `class-enrolment-01` at **b27f4222965abb369399510642c67c4e679c6fba**,
 | **Pre-deployment G13** | **Complete.** |
 | **Release verdict** | **PASS: b27f422 may be deployed to production with operator approval.** |
 
-`p12_recover.py F7`: **115 passed, 0 failed**. An earlier run stopped on a fault in my test, not in DeepSeek's code: a `/` in a scenario label. That log is kept as `runs/p12_recover-f7-labelcrash.log`. It had passed 15/0 before stopping.
+`p12_recover.py F7`: **115 passed, 0 failed**. An earlier run stopped on a fault in my test, not in DeepSeek's code: a `/` in a scenario label. That log is published as `pilot12/evidence/retired-p12re/runs/p12_recover-f7-labelcrash.log`. It had passed 15/0 before stopping.
 
 ## Method
 - **Stack and test copies:**

@@ -1,0 +1,44 @@
+==== U-K1
+PASS: U-K1: deploy killed at K1
+INFO U-K1 interrupted state: {'app': 'pilot-11', 'web': '20261215-srs9-pilot-11', 'triggers': [], 'new': ['web.pilot12-20261216T222556Z']}
+INFO U-K1 interrupted: student sign-in -> 200
+INFO U-K1 interrupted: student has 0 Mandarin rows in the DB
+INFO U-K1 interrupted: service serves 20261215-srs9-pilot-11; English-only student Mandarin read -> 200, Mandarin rows 0
+PASS: U-K1 interrupted: no Mandarin progress readable by an English-only student while interrupted
+INFO U-K1: recovery A (deploy --apply again) succeeded
+PASS: U-K1: recovered by running deploy --apply again
+PASS: U-K1: app is the candidate
+PASS: U-K1: live web is 20261216-srs9-pilot-12
+PASS: U-K1: no rollback guard triggers
+PASS: U-K1: service starts
+PASS: U-K1: serves 20261216-srs9-pilot-12
+PASS: U-K1: student signs in
+PASS: U-K1: English-only student reads English progress
+PASS: U-K1: English-only student refused Mandarin
+PASS: U-K1: at most one active primary enrolment per student (migration idempotent)
+PASS: U-K1: English tutorial served
+PASS: U-K1: students and password hashes unchanged
+PASS: U-K1: lesson rows unchanged (24)
+==== U-K2
+PASS: U-K2: deploy killed at K2
+INFO U-K2 interrupted state: {'app': 'pilot-11', 'web': '20261215-srs9-pilot-11', 'triggers': [], 'new': ['app9457.glon.pre-class-enrolment-20261216T222608Z', 'web.pilot12-20261216T222608Z']}
+INFO U-K2 interrupted: student sign-in -> 200
+INFO U-K2 interrupted: student has 0 Mandarin rows in the DB
+INFO U-K2 interrupted: service serves 20261215-srs9-pilot-11; English-only student Mandarin read -> 200, Mandarin rows 0
+PASS: U-K2 interrupted: no Mandarin progress readable by an English-only student while interrupted
+INFO U-K2: recovery A (deploy --apply again) succeeded
+PASS: U-K2: recovered by running deploy --apply again
+PASS: U-K2: app is the candidate
+PASS: U-K2: live web is 20261216-srs9-pilot-12
+PASS: U-K2: no rollback guard triggers
+PASS: U-K2: service starts
+PASS: U-K2: serves 20261216-srs9-pilot-12
+PASS: U-K2: student signs in
+PASS: U-K2: English-only student reads English progress
+PASS: U-K2: English-only student refused Mandarin
+PASS: U-K2: at most one active primary enrolment per student (migration idempotent)
+PASS: U-K2: English tutorial served
+PASS: U-K2: students and password hashes unchanged
+PASS: U-K2: lesson rows unchanged (24)
+RESULT pass=30 fail=0 findings=0
+P12_INTERRUPT PASS
