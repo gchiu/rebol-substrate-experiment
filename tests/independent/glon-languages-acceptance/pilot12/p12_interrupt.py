@@ -246,6 +246,8 @@ def scenario(name):
     verify_end(name, before)
 
 
+if SCEN == ["RESET-P11"]:
+    to_p11("reset"); print("stage reset to the published Pilot-11 baseline"); sys.exit(0)
 for n in SCEN:
     scenario(n)
 for p in DEPDIR.glob(".interrupt-*.sh"):

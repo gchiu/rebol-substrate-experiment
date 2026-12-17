@@ -1,0 +1,13 @@
+PASS desktop: all images load {"broken": [], "count": 50}
+PASS desktop: no failed requests {"failed": []}
+PASS desktop: no horizontal scrolling {"overflow": 0}
+PASS video metadata and captions load {"dur": 98.56, "w": 1280, "h": 900, "cues": 28}
+PASS no credentials or private names in the page {"leaks": []}
+PASS every in-page link has a target {"missing": []}
+PASS student header links to the tutorial {}
+PASS desktop: no page errors {"errors": []}
+PASS phone: all images load {"broken": [], "count": 50}
+PASS phone: no failed requests {"failed": []}
+PASS phone: no horizontal scrolling {"overflow": 0}
+PASS phone: no page errors {"errors": []}
+12/12 passed

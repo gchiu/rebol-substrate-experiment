@@ -43,7 +43,8 @@ setup)
   echo "setup ok: $(cat "$D/repo.commit")"
   ;;
 start)
-  BP=$(free_port); EP=$(free_port); echo "$BP" > "$D/backend.port"; echo "$EP" > "$D/edge.port"
+  # STACK_BP: optional fixed backend port (deploy smoke tests address the backend directly)
+  BP=${STACK_BP:-$(free_port)}; EP=$(free_port); echo "$BP" > "$D/backend.port"; echo "$EP" > "$D/edge.port"
   src="$D/stage/app9457.glon"; [ "$(grep -c 'http/listen 9455' "$src")" = 1 ] || { echo "app does not listen on 9455"; exit 1; }
   sed "s#http/listen 9455#http/listen $BP#" "$src" > "$D/app-run.glon"
   launch "$D/stage" "$D/server.log" "$GLON" --http-bridge --host-bridge native --http-cert "$CERT" --http-bind 127.0.0.1 \

@@ -1,0 +1,15 @@
+PASS: genuine packages pass production validation
+PASS: genuine packages refused in rehearsal mode (not marked as fixtures)
+PASS: marked rehearsal fixture refused in production mode
+   -> STOP: tutorial package invalid: English package contains synthetic/rehearsal fixture marker 'rehearsal_fixture'; production deployment requires genuine tutorial
+PASS: marked rehearsal fixture accepted only with --rehearsal-fixture
+PASS: disguised fixture (markers removed, fake evidence, 1x1 PNGs, fake MP4) refused
+   -> STOP: tutorial package invalid: English has too few distinct screenshot images (1 unique of 30); synthetic fixture rejected
+PASS: genuine package with a swapped screenshot refused (asset hash)
+   -> STOP: tutorial package invalid: English tutorial asset hash mismatch: tutorial/img/d01-signed-out.png
+PASS: browser evidence log containing a FAIL line refused
+   -> STOP: tutorial package invalid: Mandarin browser_evidence log does not record a passing run
+PASS: 30-second English video refused
+   -> STOP: tutorial package invalid: English walkthrough MP4 duration 30.160s is outside 60..120s
+RESULT pass=8 fail=0
+P12_VALIDATOR PASS
