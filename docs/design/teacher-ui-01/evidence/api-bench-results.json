@@ -1,0 +1,173 @@
+{
+  "100": {
+    "initialStudentsMs": 77.1,
+    "studentsPage1": {
+      "medianMs": 78.4,
+      "maxMs": 79.19,
+      "minMs": 77.89
+    },
+    "searchUsername": {
+      "medianMs": 63.71,
+      "maxMs": 143.25,
+      "minMs": 61.95
+    },
+    "searchName": {
+      "medianMs": 85.63,
+      "maxMs": 88.21,
+      "minMs": 83.75
+    },
+    "filterClass": {
+      "medianMs": 75.55,
+      "maxMs": 76.53,
+      "minMs": 74.66
+    },
+    "filterCourse": {
+      "medianMs": 83.33,
+      "maxMs": 166.18,
+      "minMs": 82.39
+    },
+    "filterInactive": {
+      "medianMs": 68.39,
+      "maxMs": 69.98,
+      "minMs": 68.22
+    },
+    "paginationPage2": {
+      "medianMs": 78.04,
+      "maxMs": 80.61,
+      "minMs": 77.85
+    },
+    "paginationLast": {
+      "medianMs": 114.42,
+      "maxMs": 190.81,
+      "minMs": 113.43
+    },
+    "progressPage1": {
+      "medianMs": 47.46,
+      "maxMs": 48.08,
+      "minMs": 46.94
+    },
+    "progressSearch": {
+      "medianMs": 53.34,
+      "maxMs": 55.79,
+      "minMs": 52.69
+    },
+    "serverRssKib": {
+      "VmHWM": 21580,
+      "VmRSS": 21580
+    }
+  },
+  "500": {
+    "initialStudentsMs": 78.03,
+    "studentsPage1": {
+      "medianMs": 77.98,
+      "maxMs": 153.43,
+      "minMs": 76.83
+    },
+    "searchUsername": {
+      "medianMs": 62.47,
+      "maxMs": 62.97,
+      "minMs": 61.7
+    },
+    "searchName": {
+      "medianMs": 85.1,
+      "maxMs": 87.63,
+      "minMs": 82.59
+    },
+    "filterClass": {
+      "medianMs": 75.94,
+      "maxMs": 156.44,
+      "minMs": 74.98
+    },
+    "filterCourse": {
+      "medianMs": 83.17,
+      "maxMs": 86.28,
+      "minMs": 81.73
+    },
+    "filterInactive": {
+      "medianMs": 70.81,
+      "maxMs": 71.43,
+      "minMs": 68.64
+    },
+    "paginationPage2": {
+      "medianMs": 77.26,
+      "maxMs": 78.01,
+      "minMs": 76.58
+    },
+    "paginationLast": {
+      "medianMs": 131.92,
+      "maxMs": 210.01,
+      "minMs": 131.14
+    },
+    "progressPage1": {
+      "medianMs": 48.63,
+      "maxMs": 49.35,
+      "minMs": 48.22
+    },
+    "progressSearch": {
+      "medianMs": 55.38,
+      "maxMs": 56.58,
+      "minMs": 54.7
+    },
+    "serverRssKib": {
+      "VmHWM": 21952,
+      "VmRSS": 21952
+    }
+  },
+  "1000": {
+    "initialStudentsMs": 77.36,
+    "studentsPage1": {
+      "medianMs": 77.72,
+      "maxMs": 161.82,
+      "minMs": 76.42
+    },
+    "searchUsername": {
+      "medianMs": 63.08,
+      "maxMs": 64.23,
+      "minMs": 62.56
+    },
+    "searchName": {
+      "medianMs": 84.46,
+      "maxMs": 84.79,
+      "minMs": 83.65
+    },
+    "filterClass": {
+      "medianMs": 78.25,
+      "maxMs": 157.53,
+      "minMs": 76.66
+    },
+    "filterCourse": {
+      "medianMs": 82.7,
+      "maxMs": 84.82,
+      "minMs": 82.16
+    },
+    "filterInactive": {
+      "medianMs": 71.08,
+      "maxMs": 71.9,
+      "minMs": 70.23
+    },
+    "paginationPage2": {
+      "medianMs": 80.85,
+      "maxMs": 159.52,
+      "minMs": 78.18
+    },
+    "paginationLast": {
+      "medianMs": 133.68,
+      "maxMs": 138.07,
+      "minMs": 132.86
+    },
+    "progressPage1": {
+      "medianMs": 50.18,
+      "maxMs": 51.61,
+      "minMs": 49.92
+    },
+    "progressSearch": {
+      "medianMs": 58.15,
+      "maxMs": 137.18,
+      "minMs": 56.51
+    },
+    "serverRssKib": {
+      "VmHWM": 22928,
+      "VmRSS": 22928
+    }
+  }
+}

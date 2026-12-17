@@ -1,0 +1,467 @@
+{
+  "overviewNetworkIdleMs": 2133,
+  "pageMetrics": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+    "viewport": {
+      "width": 1440,
+      "height": 950
+    },
+    "domNodes": 792,
+    "jsHeapUsedBytes": 4487501,
+    "jsHeapTotalBytes": 6357849,
+    "jsHeapLimitBytes": 1038090240,
+    "navigationDurationMs": 1484,
+    "teacherApiResources": [
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 26,
+        "transferSize": 1750
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 66,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=username&order=asc",
+        "durationMs": 106,
+        "transferSize": 6997
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=2&per_page=25&sort=username&order=asc",
+        "durationMs": 92,
+        "transferSize": 7401
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=100&sort=username&order=asc",
+        "durationMs": 139,
+        "transferSize": 27329
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=50&sort=username&order=asc",
+        "durationMs": 104,
+        "transferSize": 13938
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=username&order=asc",
+        "durationMs": 87,
+        "transferSize": 6997
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=asc",
+        "durationMs": 123,
+        "transferSize": 6987
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc",
+        "durationMs": 83,
+        "transferSize": 7000
+      },
+      {
+        "name": "/api/teacher/students?status=inactive&page=1&per_page=25&sort=display_name&order=desc",
+        "durationMs": 76,
+        "transferSize": 5191
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc",
+        "durationMs": 89,
+        "transferSize": 7000
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&class_id=3",
+        "durationMs": 89,
+        "transferSize": 6684
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&class_id=3&course_id=yue-for-mandarin-01",
+        "durationMs": 167,
+        "transferSize": 6703
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc",
+        "durationMs": 83,
+        "transferSize": 7000
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25j",
+        "durationMs": 73,
+        "transferSize": 718
+      },
+      {
+        "name": "/api/teacher/manage?username=uibs3g25j&action=edit&new_username=uibs3g25j&display_name=UI+Browser+Renamed+s3g25j",
+        "durationMs": 53,
+        "transferSize": 302
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 21,
+        "transferSize": 1750
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 61,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25j",
+        "durationMs": 79,
+        "transferSize": 726
+      },
+      {
+        "name": "/api/teacher/students?status=all&q=uibs3g25j&per_page=10&page=1",
+        "durationMs": 76,
+        "transferSize": 718
+      },
+      {
+        "name": "/api/teacher/manage?username=uibs3g25j&action=edit&new_username=uibs3g25jx&display_name=UI+Browser+Renamed+s3g25j",
+        "durationMs": 56,
+        "transferSize": 302
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 21,
+        "transferSize": 1750
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 60,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25j",
+        "durationMs": 74,
+        "transferSize": 727
+      },
+      {
+        "name": "/api/teacher/students?status=all&q=uibs3g25jx&per_page=10&page=1",
+        "durationMs": 71,
+        "transferSize": 720
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 97,
+        "transferSize": 728
+      },
+      {
+        "name": "/api/teacher/hash",
+        "durationMs": 129,
+        "transferSize": 417
+      },
+      {
+        "name": "/api/teacher/manage?username=uibs3g25jx&action=reset",
+        "durationMs": 72,
+        "transferSize": 333
+      },
+      {
+        "name": "/api/teacher/manage?username=uibs3g25jx&action=disable",
+        "durationMs": 42,
+        "transferSize": 302
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 21,
+        "transferSize": 1750
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 59,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 75,
+        "transferSize": 473
+      },
+      {
+        "name": "/api/teacher/students?status=all&q=uibs3g25jx&per_page=10&page=1",
+        "durationMs": 68,
+        "transferSize": 725
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 81,
+        "transferSize": 473
+      },
+      {
+        "name": "/api/teacher/students?status=inactive&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 77,
+        "transferSize": 735
+      },
+      {
+        "name": "/api/teacher/manage?username=uibs3g25jx&action=enable",
+        "durationMs": 42,
+        "transferSize": 302
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 20,
+        "transferSize": 1750
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 62,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/students?status=inactive&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 158,
+        "transferSize": 475
+      },
+      {
+        "name": "/api/teacher/students?status=all&q=uibs3g25jx&per_page=10&page=1",
+        "durationMs": 69,
+        "transferSize": 720
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 77,
+        "transferSize": 728
+      },
+      {
+        "name": "/api/teacher/enrolments?username=uibs3g25jx&action=assign&class_id=3",
+        "durationMs": 80,
+        "transferSize": 361
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 20,
+        "transferSize": 1750
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 60,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 76,
+        "transferSize": 731
+      },
+      {
+        "name": "/api/teacher/students?status=all&q=uibs3g25jx&per_page=10&page=1",
+        "durationMs": 69,
+        "transferSize": 723
+      },
+      {
+        "name": "/api/teacher/supplementary?username=uibs3g25jx&action=grant&course_id=cantonese-foundations",
+        "durationMs": 55,
+        "transferSize": 359
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 19,
+        "transferSize": 1750
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 58,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 73,
+        "transferSize": 863
+      },
+      {
+        "name": "/api/teacher/students?status=all&q=uibs3g25jx&per_page=10&page=1",
+        "durationMs": 68,
+        "transferSize": 855
+      },
+      {
+        "name": "/api/teacher/supplementary?action=revoke&grant_id=171",
+        "durationMs": 45,
+        "transferSize": 335
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 20,
+        "transferSize": 1750
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 58,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 77,
+        "transferSize": 731
+      },
+      {
+        "name": "/api/teacher/students?status=all&q=uibs3g25jx&per_page=10&page=1",
+        "durationMs": 78,
+        "transferSize": 723
+      },
+      {
+        "name": "/api/teacher/enrolments?username=uibs3g25jx&action=end",
+        "durationMs": 55,
+        "transferSize": 365
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 20,
+        "transferSize": 1750
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 60,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 75,
+        "transferSize": 668
+      },
+      {
+        "name": "/api/teacher/students?status=all&q=uibs3g25jx&per_page=10&page=1",
+        "durationMs": 70,
+        "transferSize": 660
+      },
+      {
+        "name": "/api/teacher/enrolments?username=uibs3g25jx&action=assign&class_id=1",
+        "durationMs": 60,
+        "transferSize": 361
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 21,
+        "transferSize": 1750
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 58,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 80,
+        "transferSize": 728
+      },
+      {
+        "name": "/api/teacher/students?status=all&q=uibs3g25jx&per_page=10&page=1",
+        "durationMs": 143,
+        "transferSize": 720
+      },
+      {
+        "name": "/api/teacher/classes/manage?action=rename&class_id=5&name=UI+Renamed+Class+s3g25j",
+        "durationMs": 45,
+        "transferSize": 302
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 18,
+        "transferSize": 1750
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 58,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/classes/manage?action=archive&class_id=5",
+        "durationMs": 35,
+        "transferSize": 302
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 75,
+        "transferSize": 728
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 19,
+        "transferSize": 1752
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 59,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/classes/manage?action=reactivate&class_id=5",
+        "durationMs": 37,
+        "transferSize": 302
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 74,
+        "transferSize": 728
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 20,
+        "transferSize": 1750
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 62,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 75,
+        "transferSize": 728
+      },
+      {
+        "name": "/api/teacher/classes?name=UI+Form+Class+s3g25j&course_id=cantonese-foundations",
+        "durationMs": 54,
+        "transferSize": 374
+      },
+      {
+        "name": "/api/teacher/classes",
+        "durationMs": 18,
+        "transferSize": 1992
+      },
+      {
+        "name": "/api/teacher/students?status=active&per_page=1&page=1",
+        "durationMs": 58,
+        "transferSize": 704
+      },
+      {
+        "name": "/api/teacher/students?status=active&page=1&per_page=25&sort=display_name&order=desc&q=uibs3g25jx",
+        "durationMs": 77,
+        "transferSize": 728
+      },
+      {
+        "name": "/api/teacher/progress?page=1&per_page=25",
+        "durationMs": 61,
+        "transferSize": 6728
+      },
+      {
+        "name": "/api/teacher/progress?page=1&per_page=25&q=stu0001",
+        "durationMs": 45,
+        "transferSize": 618
+      },
+      {
+        "name": "/api/teacher/progress?page=1&per_page=25",
+        "durationMs": 57,
+        "transferSize": 6728
+      },
+      {
+        "name": "/api/teacher/progress?page=1&per_page=25&class_id=1",
+        "durationMs": 60,
+        "transferSize": 6857
+      },
+      {
+        "name": "/api/teacher/progress?page=1&per_page=50&class_id=1",
+        "durationMs": 80,
+        "transferSize": 13375
+      }
+    ]
+  },
+  "syntheticPopulation": 1000,
+  "fallbackBase": "https://127.0.0.1:9513",
+  "fallbackRows": 80,
+  "mobileLayout": {
+    "theadDisplay": "none",
+    "rowDisplay": "block",
+    "btnVisible": true,
+    "horizontalOverflow": 0,
+    "tableWrapBorder": "0px",
+    "navWrap": "flex"
+  },
+  "errors": [],
+  "dialogsObserved": 11,
+  "disposableStudent": 1001,
+  "disposableClass": 5
+}

@@ -5,6 +5,27 @@ detailed documents remain authoritative for their own subjects and are linked
 at the bottom. Do not treat this file as a substitute for the source or the
 detailed reports.
 
+- `docs/design/GL-LANGUAGES-TEACHER-UI-01.md` — 2026-12-17, branch
+  `teacher-ui-01` from accepted Pilot-12 baseline `b27f422`: separate candidate
+  overlay `docs/design/teacher-ui-01/candidate/` with a responsive four-section
+  teacher UI (`teacher.html`: Overview, Students, Classes, Progress) for
+  hundreds/thousands of students: server-side search/filters/sorting/pagination
+  25/50/100, single Manage button, detail drawer for edit/password reset/
+  disable-enable/primary class assign-end/supplementary grant-revoke with
+  explicit confirmations, concise course names, and classic `progress.html`
+  fallback retained. Additive, backward-compatible `GET /api/teacher/students`
+  and `/api/teacher/progress` query parameters (`q`, `course_id`, `sort`,
+  `order`, `page`, `per_page`) with matching additive response metadata, no
+  schema migration and no bulk modification; per-row SQLite JSON + nested
+  response body at 100/500/1000 synthetic students gives ~47–134 ms median
+  endpoint calls and ~21.6–22.9 MiB server RSS. Tests: 170 API checks and
+  desktop/mobile browser acceptance pass with 0 console/page errors; screenshots
+  and raw metrics in `docs/design/teacher-ui-01/evidence/`; prepared additive
+  root Caddy snippet/helper for `/experimental/teacher-ui-01/` pending operator
+  SIGUSR1 activation. Isolated preview `/var/tmp/glon-teacher-ui-01-preview`
+  (9501/9503, 1000 synthetic students; isolation 455 mutable/5109 shared,
+  problems []); accepted Pilot-12 candidate SHA256SUMS and frozen S1 unchanged;
+  no production or live-service change.
 - `docs/design/GL-LANGUAGES-MANDARIN-03.md` — 2026-12-16, Pilot-12 candidate
   `20261216-srs9-pilot-12`: integrated four-lesson Mandarin edition at
   `/courses/mandarin/` under the shared account/session/sync service with

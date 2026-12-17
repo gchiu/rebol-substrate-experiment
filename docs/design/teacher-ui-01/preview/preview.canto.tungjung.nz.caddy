@@ -1,0 +1,33 @@
+# GL-LANGUAGES-TEACHER-UI-01 experimental preview path.
+# Additive routes to insert INSIDE the existing operator-owned
+# preview.canto.tungjung.nz { ... } site block in /etc/caddy/Caddyfile.
+# The trusted certificate on 443 and the shared preview setup remain owned by
+# the operator's root Caddy. Do not expose raw IP addresses or non-standard
+# ports. The isolated loopback backend listens only on
+# https://127.0.0.1:9501 and serves /var/tmp/glon-teacher-ui-01-preview; it
+# does not touch shared preview (9466), Pilot-12 preview (9499) or production.
+#
+# Preview-only teacher credential: reuse the existing preview teacher bcrypt
+# hash from the vocabulary/mandarin snippets. If the operator has rotated the
+# teacher credential, update that hash here and reload the root edge as below.
+#
+# This route is ADDITIVE under /experimental/teacher-ui-01/ only; all student,
+# shared-preview and production routes remain unchanged.
+
+    redir /experimental/teacher-ui-01 /experimental/teacher-ui-01/classroom/teacher.html permanent
+    redir /experimental/teacher-ui-01/ /experimental/teacher-ui-01/classroom/teacher.html permanent
+
+    handle /experimental/teacher-ui-01/* {
+        uri strip_prefix /experimental/teacher-ui-01
+        request_header -X-Glon-Teacher
+        basic_auth {
+            teacher $2a$14$uJtHoX4qcj1z45fBvYdFR.hF9L7XtqqSnzT6WQV6pO7/zpCYULaCq
+        }
+        reverse_proxy https://127.0.0.1:9501 {
+            header_up X-Glon-Teacher "1"
+            header_up -X-Forwarded-For
+            transport http {
+                tls_insecure_skip_verify
+            }
+        }
+    }

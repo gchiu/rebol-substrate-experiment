@@ -250,6 +250,23 @@ runtime and exhausted its heap after 6 operator terms in the Pratt parser,
 where native and CI-built WASM handle 25. **Test WASM behaviour against a
 build of the current sources.**
 
+**[MEASURED] 2026-12-17 — teacher administration API at 100/500/1,000 synthetic students.**
+Configuration: `glon-o2` server profile (`--http-bridge --host-bridge native`,
+8 test threads, loopback), candidate app
+`docs/design/teacher-ui-01/candidate/app9457.glon`, synthetic DBs with
+deterministic 100/500/1000 students. Five repeats, medians: students page 1
+(`per_page=25`, username asc) 78.4 / 78.0 / 77.7 ms; username search 63.7 /
+62.5 / 63.1 ms; last page (`per_page=100`) 114.4 / 131.9 / 133.7 ms; progress
+page 1 47.5 / 48.6 / 50.2 ms; server peak RSS 21.6 / 22.0 / 22.9 MiB. The
+additive list/progress endpoints return one SQLite `json_object` row per
+student and a nested block response body flattened once by the host; a
+100-row page at N=1000 fell from ~4.2 s (per-row Glon string concatenation) to
+~0.13 s. This avoids the SQLite 16 KiB single-row reply cap
+(`GLON_SQLITE_REPLY_MAX`) and O(n²) Glon string copies; the legacy no-param
+500-row response remains bounded by the 64 KiB HTTP response cap. Details and
+browser metrics: `docs/design/GL-LANGUAGES-TEACHER-UI-01.md`; raw data under
+`docs/design/teacher-ui-01/evidence/`.
+
 ## 7. Vocabularies and experiments (status)
 
 | Item | Status | Where |
