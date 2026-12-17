@@ -1,0 +1,3 @@
+SITES baseline: app loads with up to 3 additional func literals; 4 fails (glon: /home/graham/.cache/agent-tmp/tuiacc.sYam/sites/baseline-inside/app-4.glon: ** resource error: site_table_full | #[func])
+SITES candidate: app loads with up to 3 additional func literals; 4 fails (glon: /home/graham/.cache/agent-tmp/tuiacc.sYam/sites/candidate-inside/app-4.glon: ** resource error: site_table_full | #[func])
+ALL-DONE

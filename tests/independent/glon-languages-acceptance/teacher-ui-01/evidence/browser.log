@@ -1,0 +1,39 @@
+PASS: desktop overview loads (3.42 s) and shows 78 active students
+PASS: desktop students: first page has 25 rows
+PASS: desktop students (realistic names): page fits the 1366 px viewport (overflow 0 px)
+PASS: desktop search '陳大文': shows the 8 matching rows
+PASS: desktop search "O'Brien": shows the 3 matching rows
+PASS: desktop search '50%_off': shows the 2 matching rows
+PASS: desktop filter inactive: status line shows 22
+PASS: desktop course filter Mandarin: 21
+PASS: desktop header shows descending sort
+PASS: desktop page 3 of display-name desc matches the API
+PASS: desktop panel opened for the clicked row (tui0075)
+PASS: desktop drawer and its Close button lie inside the visible viewport {'vv': 1366, 'd': [886, 1366], 'c': [1296, 1350]}
+PASS: desktop disable from page 3 changed exactly the intended student
+PASS: desktop re-enable restores every status
+PASS: desktop grant of cantonese-foundations from the panel adds exactly that grant to the intended student
+PASS: desktop panel lists the new grant (Cantonese Foundations)
+PASS: desktop revoke from the panel restores the grants
+PASS: desktop per page 100 shows min(100, 78) rows
+PASS: desktop progress section lists rows (25)
+PASS: legacy dashboard progress.html still loads and lists students
+PASS: mobile overview loads (2.93 s) and shows 78 active students
+PASS: mobile students: first page has 25 rows
+PASS: mobile students (realistic names): page fits the 390 px viewport (overflow 0 px)
+PASS: mobile search '陳大文': shows the 8 matching rows
+PASS: mobile search "O'Brien": shows the 3 matching rows
+PASS: mobile search '50%_off': shows the 2 matching rows
+PASS: mobile filter inactive: status line shows 22
+PASS: mobile course filter Mandarin: 21
+PASS: mobile page 1 of display-name desc matches the API
+PASS: mobile panel opened for the clicked row (tui0045)
+PASS: mobile drawer and its Close button lie inside the visible viewport {'vv': 390, 'd': [0, 390], 'c': [320, 374]}
+PASS: mobile disable from page 1 changed exactly the intended student
+PASS: mobile re-enable restores every status
+FINDING (non-blocking): a 96-byte unbroken display name widens the mobile layout to 1515 px on a 390 px screen; the drawer's Close button sits at x=1592, off-screen
+PASS: mobile per page 100 shows min(100, 78) rows
+PASS: mobile progress section lists rows (25)
+PASS: no console or page errors
+RESULT pass=36 fail=0
+TUI_BROWSER PASS

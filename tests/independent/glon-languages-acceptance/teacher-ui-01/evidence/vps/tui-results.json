@@ -1,0 +1,876 @@
+{
+ "compat": {
+  "100": {
+   "/api/teacher/students": [
+    200,
+    20308,
+    20409
+   ],
+   "/api/teacher/students?status=active": [
+    200,
+    20308,
+    20409
+   ],
+   "/api/teacher/students?status=inactive": [
+    200,
+    4183,
+    4284
+   ],
+   "/api/teacher/students?status=all": [
+    200,
+    24430,
+    24532
+   ],
+   "/api/teacher/students?class_id=1": [
+    200,
+    10840,
+    10941
+   ],
+   "/api/teacher/students?class_id=none": [
+    200,
+    2394,
+    2495
+   ],
+   "/api/teacher/students?status=all&class_id=none": [
+    200,
+    6516,
+    6617
+   ],
+   "/api/teacher/students?class_id=CZH": [
+    200,
+    3884,
+    3985
+   ],
+   "/api/teacher/students?status=inactive&class_id=1": [
+    200,
+    59,
+    159
+   ],
+   "/api/teacher/students?class_id=0": [
+    400,
+    35,
+    73
+   ],
+   "/api/teacher/students?class_id=abc": [
+    400,
+    35,
+    73
+   ],
+   "/api/teacher/students?status=bogus": [
+    400,
+    50,
+    50
+   ],
+   "/api/teacher/progress": [
+    200,
+    20142,
+    20189
+   ],
+   "/api/teacher/progress?class_id=1": [
+    200,
+    10735,
+    10782
+   ],
+   "/api/teacher/progress?class_id=CZH": [
+    200,
+    3645,
+    3692
+   ],
+   "/api/teacher/progress?course=yue-for-mandarin-01": [
+    200,
+    19737,
+    19784
+   ],
+   "/api/teacher/progress?course=cantonese-foundations": [
+    200,
+    20061,
+    20108
+   ],
+   "/api/teacher/progress?class_id=0": [
+    400,
+    35,
+    49
+   ],
+   "/api/teacher/progress?class_id=99999": [
+    404,
+    27,
+    27
+   ],
+   "/api/teacher/classes": [
+    200,
+    1208,
+    1208
+   ]
+  }
+ },
+ "findings": [],
+ "scale": {
+  "100": {
+   "baseline": {
+    "requests": {
+     "legacy list (active)": {
+      "status": 200,
+      "bytes": 20308,
+      "ms_median": 3189.3,
+      "ms_max": 4461.0,
+      "alive_after": true
+     },
+     "legacy list all": {
+      "status": 200,
+      "bytes": 24430,
+      "ms_median": 3761.3,
+      "ms_max": 3862.1,
+      "alive_after": true
+     },
+     "legacy progress": {
+      "status": 200,
+      "bytes": 20142,
+      "ms_median": 3290.9,
+      "ms_max": 3362.3,
+      "alive_after": true
+     },
+     "legacy classes": {
+      "status": 200,
+      "bytes": 1208,
+      "ms_median": 17.3,
+      "ms_max": 17.8,
+      "alive_after": true
+     }
+    },
+    "rss_kib_start": 13696,
+    "rss_kib_after": 24272,
+    "hwm_kib": 24272,
+    "rss_kib_end": 24272,
+    "hwm_kib_end": 24272
+   },
+   "candidate": {
+    "requests": {
+     "legacy list (active)": {
+      "status": 200,
+      "bytes": 20409,
+      "ms_median": 98.7,
+      "ms_max": 1376.6,
+      "alive_after": true
+     },
+     "legacy list all": {
+      "status": 200,
+      "bytes": 24532,
+      "ms_median": 118.4,
+      "ms_max": 195.8,
+      "alive_after": true
+     },
+     "legacy progress": {
+      "status": 200,
+      "bytes": 20189,
+      "ms_median": 83.8,
+      "ms_max": 85.4,
+      "alive_after": true
+     },
+     "legacy classes": {
+      "status": 200,
+      "bytes": 1208,
+      "ms_median": 17.3,
+      "ms_max": 17.7,
+      "alive_after": true
+     },
+     "page1 25": {
+      "status": 200,
+      "bytes": 6662,
+      "ms_median": 71.0,
+      "ms_max": 71.7,
+      "alive_after": true
+     },
+     "page1 50": {
+      "status": 200,
+      "bytes": 13093,
+      "ms_median": 87.7,
+      "ms_max": 168.7,
+      "alive_after": true
+     },
+     "page1 100": {
+      "status": 200,
+      "bytes": 20409,
+      "ms_median": 107.1,
+      "ms_max": 112.9,
+      "alive_after": true
+     },
+     "all statuses 100": {
+      "status": 200,
+      "bytes": 24532,
+      "ms_median": 123.5,
+      "ms_max": 228.3,
+      "alive_after": true
+     },
+     "search name": {
+      "status": 200,
+      "bytes": 3993,
+      "ms_median": 72.1,
+      "ms_max": 72.4,
+      "alive_after": true
+     },
+     "search username": {
+      "status": 200,
+      "bytes": 6715,
+      "ms_median": 72.9,
+      "ms_max": 73.8,
+      "alive_after": true
+     },
+     "class filter": {
+      "status": 200,
+      "bytes": 6855,
+      "ms_median": 71.3,
+      "ms_max": 147.9,
+      "alive_after": true
+     },
+     "course filter": {
+      "status": 200,
+      "bytes": 6085,
+      "ms_median": 75.9,
+      "ms_max": 77.3,
+      "alive_after": true
+     },
+     "unassigned": {
+      "status": 200,
+      "bytes": 2494,
+      "ms_median": 59.6,
+      "ms_max": 59.8,
+      "alive_after": true
+     },
+     "sort supplementary desc": {
+      "status": 200,
+      "bytes": 20415,
+      "ms_median": 113.6,
+      "ms_max": 189.6,
+      "alive_after": true
+     },
+     "sort display desc": {
+      "status": 200,
+      "bytes": 20414,
+      "ms_median": 114.2,
+      "ms_max": 116.4,
+      "alive_after": true
+     },
+     "last page 100": {
+      "status": 200,
+      "bytes": 24532,
+      "ms_median": 130.5,
+      "ms_max": 207.3,
+      "alive_after": true
+     },
+     "progress page1 25": {
+      "status": 200,
+      "bytes": 6670,
+      "ms_median": 47.6,
+      "ms_max": 48.5,
+      "alive_after": true
+     },
+     "progress search": {
+      "status": 200,
+      "bytes": 6568,
+      "ms_median": 53.2,
+      "ms_max": 55.6,
+      "alive_after": true
+     },
+     "classes": {
+      "status": 200,
+      "bytes": 1208,
+      "ms_median": 17.3,
+      "ms_max": 18.2,
+      "alive_after": true
+     }
+    },
+    "rss_kib_start": 13788,
+    "rss_kib_after": 26380,
+    "hwm_kib": 26380,
+    "rss_kib_end": 43044,
+    "hwm_kib_end": 43044
+   },
+   "student_idle": {
+    "signin_ms_median": 138.9,
+    "signin_ms_p95": 221.3,
+    "save_ms_median": 88.2,
+    "save_ms_p95": 100.9,
+    "student_cycles": 55,
+    "errors": 52,
+    "teacher_requests": 0,
+    "teacher_ms_median": null
+   },
+   "student_during_teacher_navigation": {
+    "signin_ms_median": 185.2,
+    "signin_ms_p95": 236.2,
+    "save_ms_median": 148.7,
+    "save_ms_p95": 228.9,
+    "student_cycles": 43,
+    "errors": 43,
+    "teacher_requests": 129,
+    "teacher_ms_median": 150.7
+   },
+   "oversize": {
+    "per_page=500 all": {
+     "status": 200,
+     "bytes": 24532,
+     "ms_median": 120.6,
+     "ms_max": 121.2,
+     "alive_after": true
+    },
+    "per_page=500 sort display": {
+     "status": 200,
+     "bytes": 24536,
+     "ms_median": 126.4,
+     "ms_max": 202.8,
+     "alive_after": true
+    }
+   }
+  },
+  "500": {
+   "baseline": {
+    "requests": {
+     "legacy list (active)": {
+      "status": 500,
+      "bytes": 16,
+      "ms_median": 20180.7,
+      "ms_max": 20180.7,
+      "error": "invalid response",
+      "alive_after": true
+     },
+     "legacy list all": {
+      "status": 500,
+      "bytes": 16,
+      "ms_median": 23709.9,
+      "ms_max": 23709.9,
+      "error": "invalid response",
+      "alive_after": true
+     },
+     "legacy progress": {
+      "status": 500,
+      "bytes": 16,
+      "ms_median": 19972.2,
+      "ms_max": 19972.2,
+      "error": "invalid response",
+      "alive_after": true
+     },
+     "legacy classes": {
+      "status": 200,
+      "bytes": 1213,
+      "ms_median": 18.0,
+      "ms_max": 18.8,
+      "alive_after": true
+     }
+    },
+    "rss_kib_start": 13760,
+    "rss_kib_after": 22544,
+    "hwm_kib": 22544,
+    "rss_kib_end": 22544,
+    "hwm_kib_end": 22544
+   },
+   "candidate": {
+    "requests": {
+     "legacy list (active)": {
+      "status": 500,
+      "bytes": 16,
+      "ms_median": 1544.2,
+      "ms_max": 1544.2,
+      "error": "invalid response",
+      "alive_after": true
+     },
+     "legacy list all": {
+      "status": 500,
+      "bytes": 16,
+      "ms_median": 387.0,
+      "ms_max": 387.0,
+      "error": "invalid response",
+      "alive_after": true
+     },
+     "legacy progress": {
+      "status": 500,
+      "bytes": 16,
+      "ms_median": 387.6,
+      "ms_max": 387.6,
+      "error": "invalid response",
+      "alive_after": true
+     },
+     "legacy classes": {
+      "status": 200,
+      "bytes": 1213,
+      "ms_median": 17.1,
+      "ms_max": 19.2,
+      "alive_after": true
+     },
+     "page1 25": {
+      "status": 200,
+      "bytes": 6628,
+      "ms_median": 69.8,
+      "ms_max": 72.8,
+      "alive_after": true
+     },
+     "page1 50": {
+      "status": 200,
+      "bytes": 13502,
+      "ms_median": 90.1,
+      "ms_max": 169.1,
+      "alive_after": true
+     },
+     "page1 100": {
+      "status": 200,
+      "bytes": 26363,
+      "ms_median": 121.3,
+      "ms_max": 193.7,
+      "alive_after": true
+     },
+     "all statuses 100": {
+      "status": 200,
+      "bytes": 24773,
+      "ms_median": 117.1,
+      "ms_max": 119.0,
+      "alive_after": true
+     },
+     "search name": {
+      "status": 200,
+      "bytes": 5988,
+      "ms_median": 74.5,
+      "ms_max": 153.7,
+      "alive_after": true
+     },
+     "search username": {
+      "status": 200,
+      "bytes": 6716,
+      "ms_median": 69.9,
+      "ms_max": 71.4,
+      "alive_after": true
+     },
+     "class filter": {
+      "status": 200,
+      "bytes": 7026,
+      "ms_median": 68.6,
+      "ms_max": 70.7,
+      "alive_after": true
+     },
+     "course filter": {
+      "status": 200,
+      "bytes": 7417,
+      "ms_median": 80.5,
+      "ms_max": 152.3,
+      "alive_after": true
+     },
+     "unassigned": {
+      "status": 200,
+      "bytes": 4982,
+      "ms_median": 71.1,
+      "ms_max": 72.0,
+      "alive_after": true
+     },
+     "sort supplementary desc": {
+      "status": 200,
+      "bytes": 31854,
+      "ms_median": 131.5,
+      "ms_max": 215.6,
+      "alive_after": true
+     },
+     "sort display desc": {
+      "status": 200,
+      "bytes": 25069,
+      "ms_median": 132.4,
+      "ms_max": 213.1,
+      "alive_after": true
+     },
+     "last page 100": {
+      "status": 200,
+      "bytes": 25000,
+      "ms_median": 127.7,
+      "ms_max": 128.7,
+      "alive_after": true
+     },
+     "progress page1 25": {
+      "status": 200,
+      "bytes": 6615,
+      "ms_median": 49.5,
+      "ms_max": 122.6,
+      "alive_after": true
+     },
+     "progress search": {
+      "status": 200,
+      "bytes": 6570,
+      "ms_median": 53.1,
+      "ms_max": 53.3,
+      "alive_after": true
+     },
+     "classes": {
+      "status": 200,
+      "bytes": 1213,
+      "ms_median": 16.7,
+      "ms_max": 17.3,
+      "alive_after": true
+     }
+    },
+    "rss_kib_start": 13792,
+    "rss_kib_after": 26700,
+    "hwm_kib": 26700,
+    "rss_kib_end": 43336,
+    "hwm_kib_end": 43336
+   },
+   "student_idle": {
+    "signin_ms_median": 134.3,
+    "signin_ms_p95": 154.9,
+    "save_ms_median": 85.7,
+    "save_ms_p95": 90.1,
+    "student_cycles": 57,
+    "errors": 54,
+    "teacher_requests": 0,
+    "teacher_ms_median": null
+   },
+   "student_during_teacher_navigation": {
+    "signin_ms_median": 197.1,
+    "signin_ms_p95": 279.5,
+    "save_ms_median": 146.0,
+    "save_ms_p95": 265.5,
+    "student_cycles": 41,
+    "errors": 41,
+    "teacher_requests": 123,
+    "teacher_ms_median": 155.0
+   },
+   "oversize": {
+    "per_page=500 all": {
+     "status": 500,
+     "bytes": 16,
+     "ms_median": 494.3,
+     "ms_max": 494.3,
+     "error": "invalid response",
+     "alive_after": true
+    },
+    "per_page=500 sort display": {
+     "status": 500,
+     "bytes": 16,
+     "ms_median": 414.8,
+     "ms_max": 414.8,
+     "error": "invalid response",
+     "alive_after": true
+    }
+   }
+  },
+  "1000": {
+   "baseline": {
+    "requests": {
+     "legacy list (active)": {
+      "status": 500,
+      "bytes": 16,
+      "ms_median": 26935.1,
+      "ms_max": 26935.1,
+      "error": "invalid response",
+      "alive_after": true
+     },
+     "legacy list all": {
+      "status": 500,
+      "bytes": 16,
+      "ms_median": 24398.6,
+      "ms_max": 24398.6,
+      "error": "invalid response",
+      "alive_after": true
+     },
+     "legacy progress": {
+      "status": 500,
+      "bytes": 16,
+      "ms_median": 25698.1,
+      "ms_max": 25698.1,
+      "error": "invalid response",
+      "alive_after": true
+     },
+     "legacy classes": {
+      "status": 200,
+      "bytes": 1216,
+      "ms_median": 16.8,
+      "ms_max": 17.4,
+      "alive_after": true
+     }
+    },
+    "rss_kib_start": 13756,
+    "rss_kib_after": 22748,
+    "hwm_kib": 22748,
+    "rss_kib_end": 22748,
+    "hwm_kib_end": 22748
+   },
+   "candidate": {
+    "requests": {
+     "legacy list (active)": {
+      "status": 500,
+      "bytes": 16,
+      "ms_median": 1597.4,
+      "ms_max": 1597.4,
+      "error": "invalid response",
+      "alive_after": true
+     },
+     "legacy list all": {
+      "status": 500,
+      "bytes": 16,
+      "ms_median": 378.4,
+      "ms_max": 378.4,
+      "error": "invalid response",
+      "alive_after": true
+     },
+     "legacy progress": {
+      "status": 500,
+      "bytes": 16,
+      "ms_median": 461.4,
+      "ms_max": 461.4,
+      "error": "invalid response",
+      "alive_after": true
+     },
+     "legacy classes": {
+      "status": 200,
+      "bytes": 1216,
+      "ms_median": 16.4,
+      "ms_max": 17.5,
+      "alive_after": true
+     },
+     "page1 25": {
+      "status": 200,
+      "bytes": 6629,
+      "ms_median": 67.7,
+      "ms_max": 70.1,
+      "alive_after": true
+     },
+     "page1 50": {
+      "status": 200,
+      "bytes": 13442,
+      "ms_median": 90.4,
+      "ms_max": 168.3,
+      "alive_after": true
+     },
+     "page1 100": {
+      "status": 200,
+      "bytes": 26404,
+      "ms_median": 118.3,
+      "ms_max": 200.2,
+      "alive_after": true
+     },
+     "all statuses 100": {
+      "status": 200,
+      "bytes": 24765,
+      "ms_median": 123.4,
+      "ms_max": 126.9,
+      "alive_after": true
+     },
+     "search name": {
+      "status": 200,
+      "bytes": 5986,
+      "ms_median": 79.0,
+      "ms_max": 155.6,
+      "alive_after": true
+     },
+     "search username": {
+      "status": 200,
+      "bytes": 6717,
+      "ms_median": 72.3,
+      "ms_max": 75.2,
+      "alive_after": true
+     },
+     "class filter": {
+      "status": 200,
+      "bytes": 7059,
+      "ms_median": 68.2,
+      "ms_max": 69.6,
+      "alive_after": true
+     },
+     "course filter": {
+      "status": 200,
+      "bytes": 7435,
+      "ms_median": 80.4,
+      "ms_max": 154.2,
+      "alive_after": true
+     },
+     "unassigned": {
+      "status": 200,
+      "bytes": 5030,
+      "ms_median": 70.1,
+      "ms_max": 71.2,
+      "alive_after": true
+     },
+     "sort supplementary desc": {
+      "status": 200,
+      "bytes": 38966,
+      "ms_median": 136.6,
+      "ms_max": 215.5,
+      "alive_after": true
+     },
+     "sort display desc": {
+      "status": 200,
+      "bytes": 24956,
+      "ms_median": 130.1,
+      "ms_max": 222.7,
+      "alive_after": true
+     },
+     "last page 100": {
+      "status": 200,
+      "bytes": 25571,
+      "ms_median": 127.4,
+      "ms_max": 127.6,
+      "alive_after": true
+     },
+     "progress page1 25": {
+      "status": 200,
+      "bytes": 6615,
+      "ms_median": 50.5,
+      "ms_max": 125.4,
+      "alive_after": true
+     },
+     "progress search": {
+      "status": 200,
+      "bytes": 6570,
+      "ms_median": 54.8,
+      "ms_max": 56.3,
+      "alive_after": true
+     },
+     "classes": {
+      "status": 200,
+      "bytes": 1216,
+      "ms_median": 17.0,
+      "ms_max": 17.1,
+      "alive_after": true
+     }
+    },
+    "rss_kib_start": 13788,
+    "rss_kib_after": 26972,
+    "hwm_kib": 26972,
+    "rss_kib_end": 43824,
+    "hwm_kib_end": 43824
+   },
+   "student_idle": {
+    "signin_ms_median": 134.3,
+    "signin_ms_p95": 185.0,
+    "save_ms_median": 86.0,
+    "save_ms_p95": 94.9,
+    "student_cycles": 58,
+    "errors": 55,
+    "teacher_requests": 0,
+    "teacher_ms_median": null
+   },
+   "student_during_teacher_navigation": {
+    "signin_ms_median": 200.5,
+    "signin_ms_p95": 275.7,
+    "save_ms_median": 146.5,
+    "save_ms_p95": 269.1,
+    "student_cycles": 42,
+    "errors": 42,
+    "teacher_requests": 126,
+    "teacher_ms_median": 153.2
+   },
+   "oversize": {
+    "per_page=500 all": {
+     "status": 500,
+     "bytes": 16,
+     "ms_median": 396.7,
+     "ms_max": 396.7,
+     "error": "invalid response",
+     "alive_after": true
+    },
+    "per_page=500 sort display": {
+     "status": 500,
+     "bytes": 16,
+     "ms_median": 493.8,
+     "ms_max": 493.8,
+     "error": "invalid response",
+     "alive_after": true
+    }
+   },
+   "boundary": {
+    "largest_ok_per_page": 256,
+    "largest_ok_bytes": 63773
+   }
+  }
+ },
+ "worst": {
+  "25": [
+   200,
+   16156
+  ],
+  "50": [
+   200,
+   32161
+  ],
+  "100": [
+   200,
+   49789
+  ],
+  "progress100": [
+   200,
+   41121
+  ]
+ },
+ "latency": {
+  "candidate-100": {
+   "idle": {
+    "signin_ms_median": 139.1,
+    "signin_ms_p95": 161.0,
+    "save_ms_median": 94.6,
+    "save_ms_p95": 97.3,
+    "student_cycles": 54,
+    "errors": 0,
+    "teacher_requests": 0,
+    "teacher_ms_median": null
+   },
+   "teacher_new_ui": {
+    "signin_ms_median": 195.6,
+    "signin_ms_p95": 254.1,
+    "save_ms_median": 154.6,
+    "save_ms_p95": 275.6,
+    "student_cycles": 43,
+    "errors": 0,
+    "teacher_requests": 117,
+    "teacher_ms_median": 166.9
+   }
+  },
+  "candidate-500": {
+   "idle": {
+    "signin_ms_median": 137.8,
+    "signin_ms_p95": 193.5,
+    "save_ms_median": 94.5,
+    "save_ms_p95": 99.4,
+    "student_cycles": 55,
+    "errors": 0,
+    "teacher_requests": 0,
+    "teacher_ms_median": null
+   },
+   "teacher_new_ui": {
+    "signin_ms_median": 204.7,
+    "signin_ms_p95": 256.4,
+    "save_ms_median": 156.4,
+    "save_ms_p95": 241.4,
+    "student_cycles": 41,
+    "errors": 0,
+    "teacher_requests": 110,
+    "teacher_ms_median": 152.9
+   }
+  },
+  "candidate-1000": {
+   "idle": {
+    "signin_ms_median": 135.8,
+    "signin_ms_p95": 192.8,
+    "save_ms_median": 93.1,
+    "save_ms_p95": 96.3,
+    "student_cycles": 56,
+    "errors": 0,
+    "teacher_requests": 0,
+    "teacher_ms_median": null
+   },
+   "teacher_new_ui": {
+    "signin_ms_median": 200.7,
+    "signin_ms_p95": 284.2,
+    "save_ms_median": 151.0,
+    "save_ms_p95": 206.7,
+    "student_cycles": 43,
+    "errors": 0,
+    "teacher_requests": 116,
+    "teacher_ms_median": 151.5
+   }
+  },
+  "baseline-100-legacy-dashboard": {
+   "signin_ms_median": 172.4,
+   "signin_ms_p95": 3947.9,
+   "save_ms_median": 90.4,
+   "save_ms_p95": 3151.3,
+   "student_cycles": 8,
+   "errors": 0,
+   "teacher_requests": 11,
+   "teacher_ms_median": 3197.9
+  }
+ }
+}

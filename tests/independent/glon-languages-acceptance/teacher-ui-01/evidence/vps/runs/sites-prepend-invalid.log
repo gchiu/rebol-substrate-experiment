@@ -1,0 +1,3 @@
+SITES baseline: app loads with up to 0 additional func literals; 1 fails (#[func] | [ app/db: none app/course: mk-string [ 99 97 110 116 111 110 101 115 101 45 102 111 117 110 100 97 116 105 111 110 115 ] app/cookie-name: mk-string [ 103 108 115 97 95 115 101 115 115 105 11)
+SITES candidate: app loads with up to 0 additional func literals; 1 fails (#[func] | [ app/db: none app/course: mk-string [ 99 97 110 116 111 110 101 115 101 45 102 111 117 110 100 97 116 105 111 110 115 ] app/cookie-name: mk-string [ 103 108 115 97 95 115 101 115 115 105 11)
+ALL-DONE

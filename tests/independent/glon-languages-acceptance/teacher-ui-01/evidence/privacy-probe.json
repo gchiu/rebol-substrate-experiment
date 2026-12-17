@@ -1,0 +1,580 @@
+[
+ {
+  "check": "account A created",
+  "ok": true,
+  "status": 201
+ },
+ {
+  "check": "account B created",
+  "ok": true,
+  "status": 201
+ },
+ {
+  "check": "account C created",
+  "ok": true,
+  "status": 201
+ },
+ {
+  "check": "account F created",
+  "ok": true,
+  "status": 201
+ },
+ {
+  "check": "account G created",
+  "ok": true,
+  "status": 201
+ },
+ {
+  "check": "F has a lower id than G (migration owner rule)",
+  "ok": true,
+  "f": 13,
+  "g": 14
+ },
+ {
+  "check": "P1 desktop: signed-out view hides lessons and profile",
+  "ok": true,
+  "view": {
+   "locked": true,
+   "circles": 0,
+   "current": null,
+   "done": [],
+   "profiles": [],
+   "cloud": "Cloud account"
+  }
+ },
+ {
+  "check": "P1 desktop: sign-in form offered",
+  "ok": true
+ },
+ {
+  "check": "P1 phone: signed-out view hides lessons and profile",
+  "ok": true,
+  "view": {
+   "locked": true,
+   "circles": 0,
+   "current": null,
+   "done": [],
+   "profiles": [],
+   "cloud": "Cloud account"
+  }
+ },
+ {
+  "check": "P1 phone: sign-in form offered",
+  "ok": true
+ },
+ {
+  "check": "P2 A signed in sees its own profile only",
+  "ok": true,
+  "view": {
+   "locked": false,
+   "circles": 6,
+   "current": "ProbeA07ad",
+   "done": [],
+   "profiles": [
+    "ProbeA07ad"
+   ],
+   "cloud": "Signed in as ProbeA07ad"
+  }
+ },
+ {
+  "check": "P2 A lesson completed in browser",
+  "ok": true
+ },
+ {
+  "check": "P2 A lesson reached A",
+  "ok": true,
+  "server": {
+   "status": 200,
+   "completed": [
+    "fsi-01-day-01"
+   ],
+   "started": [
+    "fsi-01-day-01"
+   ],
+   "items": 5,
+   "events": 0
+  }
+ },
+ {
+  "check": "P2 after sign-out nothing is visible",
+  "ok": true,
+  "view": {
+   "locked": true,
+   "circles": 0,
+   "current": null,
+   "done": [],
+   "profiles": [],
+   "cloud": "Cloud account"
+  },
+  "leaks": []
+ },
+ {
+  "check": "P2 B sees only B's profile",
+  "ok": true,
+  "view": {
+   "locked": false,
+   "circles": 6,
+   "current": "ProbeBd242",
+   "done": [],
+   "profiles": [
+    "ProbeBd242"
+   ],
+   "cloud": "Signed in as ProbeBd242"
+  }
+ },
+ {
+  "check": "P2 B's server holds nothing of A",
+  "ok": true,
+  "server": {
+   "status": 200,
+   "completed": [],
+   "started": [],
+   "items": 0,
+   "events": 0
+  }
+ },
+ {
+  "check": "P2 A signs in again and sees its lesson",
+  "ok": true,
+  "view": {
+   "locked": false,
+   "circles": 6,
+   "current": "ProbeA07ad",
+   "done": [
+    "fsi-01-day-01"
+   ],
+   "profiles": [
+    "ProbeA07ad"
+   ],
+   "cloud": "Signed in as ProbeA07ad"
+  }
+ },
+ {
+  "check": "P3 A completes a lesson while saves fail",
+  "ok": true
+ },
+ {
+  "check": "P3 A has pending changes",
+  "ok": true,
+  "pending": {
+   "glon-cloud-pending-v1:10": 9,
+   "glon-cloud-pending-v1:11": 0
+  },
+  "blocked": 41
+ },
+ {
+  "check": "P3 signed out with pending changes: nothing visible",
+  "ok": true,
+  "view": {
+   "locked": true,
+   "circles": 0,
+   "current": null,
+   "done": [],
+   "profiles": [],
+   "cloud": "Cloud account"
+  }
+ },
+ {
+  "check": "P3 none of A's pending lesson reached B",
+  "ok": true,
+  "server": {
+   "status": 200,
+   "completed": [],
+   "started": [],
+   "items": 0,
+   "events": 0
+  }
+ },
+ {
+  "check": "P3 A's queue kept under A while B is signed in",
+  "ok": true,
+  "pending": {
+   "glon-cloud-pending-v1:10": 9,
+   "glon-cloud-pending-v1:11": 0
+  }
+ },
+ {
+  "check": "P3 A's pending lesson reaches A on its next sign-in",
+  "ok": true,
+  "server": {
+   "status": 200,
+   "completed": [
+    "fsi-01-day-01",
+    "fsi-01-day-02"
+   ],
+   "started": [
+    "fsi-01-day-01",
+    "fsi-01-day-02"
+   ],
+   "items": 13,
+   "events": 0
+  }
+ },
+ {
+  "check": "P3 A's queue empties after it syncs",
+  "ok": true,
+  "pending": {
+   "glon-cloud-pending-v1:10": 0,
+   "glon-cloud-pending-v1:11": 0
+  }
+ },
+ {
+  "check": "P4 A's CSRF token captured in tab 1",
+  "ok": true
+ },
+ {
+  "check": "P4 tab 1 (A) completes a lesson while saves fail",
+  "ok": true
+ },
+ {
+  "check": "P4 A has real pending changes in tab 1",
+  "ok": true,
+  "pending": 11,
+  "blocked": 44
+ },
+ {
+  "check": "P4 stale tab 1 locks after B signs in elsewhere",
+  "ok": true,
+  "view": {
+   "locked": true,
+   "circles": 0,
+   "current": null,
+   "done": [],
+   "profiles": [],
+   "cloud": "Cloud account"
+  },
+  "leaks": []
+ },
+ {
+  "check": "P4 A's queue survives in the locked tab",
+  "ok": true,
+  "pending": {
+   "glon-cloud-pending-v1:10": 11,
+   "glon-cloud-pending-v1:11": 0
+  }
+ },
+ {
+  "check": "P4 A's queued lesson not delivered while A's tab is locked",
+  "ok": true,
+  "server": {
+   "status": 200,
+   "completed": [
+    "fsi-01-day-01",
+    "fsi-01-day-02"
+   ],
+   "started": [
+    "fsi-01-day-01",
+    "fsi-01-day-02"
+   ],
+   "items": 13,
+   "events": 0
+  }
+ },
+ {
+  "check": "P4 stale A token under B's cookie: GET /api/sync refused",
+  "ok": true,
+  "got": [
+   403,
+   "{\"error\":\"CSRF token required\"}"
+  ]
+ },
+ {
+  "check": "P4 no token under B's cookie: GET /api/sync refused",
+  "ok": true,
+  "got": [
+   403,
+   "{\"error\":\"CSRF token required\"}"
+  ]
+ },
+ {
+  "check": "P4 stale A token under B's cookie: PUT /api/lesson refused",
+  "ok": true,
+  "got": [
+   403,
+   "{\"error\":\"CSRF token required\"}"
+  ]
+ },
+ {
+  "check": "P4 nothing from the stale tab reached B",
+  "ok": true,
+  "server": {
+   "status": 200,
+   "completed": [],
+   "started": [],
+   "items": 0,
+   "events": 0
+  }
+ },
+ {
+  "check": "P4 A signed in again on tab 1",
+  "ok": true,
+  "view": {
+   "locked": false,
+   "circles": 6,
+   "current": "ProbeA07ad",
+   "done": [
+    "fsi-01-day-01",
+    "fsi-01-day-02",
+    "fsi-01-day-03"
+   ],
+   "profiles": [
+    "ProbeA07ad"
+   ],
+   "cloud": "Signed in as ProbeA07ad"
+  }
+ },
+ {
+  "check": "P4 A's pending lesson reaches A after A signs in again",
+  "ok": true,
+  "server": {
+   "status": 200,
+   "completed": [
+    "fsi-01-day-01",
+    "fsi-01-day-02",
+    "fsi-01-day-03"
+   ],
+   "started": [
+    "fsi-01-day-01",
+    "fsi-01-day-02",
+    "fsi-01-day-03"
+   ],
+   "items": 23,
+   "events": 0
+  },
+  "pending": {
+   "glon-cloud-pending-v1:10": 0,
+   "glon-cloud-pending-v1:11": 0
+  }
+ },
+ {
+  "check": "P4 tab 2 (B) locks after A signs in on tab 1",
+  "ok": true,
+  "view": {
+   "locked": true,
+   "circles": 0,
+   "current": null,
+   "done": [],
+   "profiles": [],
+   "cloud": "Cloud account"
+  }
+ },
+ {
+  "check": "P4 B still holds nothing",
+  "ok": true
+ },
+ {
+  "check": "P5 A signed in before navigating",
+  "ok": true,
+  "view": {
+   "locked": false,
+   "circles": 6,
+   "current": "ProbeA07ad",
+   "done": [
+    "fsi-01-day-01",
+    "fsi-01-day-02",
+    "fsi-01-day-03"
+   ],
+   "profiles": [
+    "ProbeA07ad"
+   ],
+   "cloud": "Signed in as ProbeA07ad"
+  }
+ },
+ {
+  "check": "P5 Back after sign-out shows nothing of A",
+  "ok": true,
+  "view": {
+   "locked": true,
+   "circles": 0,
+   "current": null,
+   "done": [],
+   "profiles": [],
+   "cloud": "Cloud account"
+  }
+ },
+ {
+  "check": "P6 after migration, signed out: nothing visible (legacy and guest hidden)",
+  "ok": true,
+  "view": {
+   "locked": true,
+   "circles": 0,
+   "current": null,
+   "done": [],
+   "profiles": [],
+   "cloud": "Cloud account"
+  }
+ },
+ {
+  "check": "P6 guest profile kept in the guest scope",
+  "ok": true,
+  "scoped": {
+   "glon-l3-profiles-v1:guest": [
+    "GuestLegacyb02c"
+   ],
+   "glon-l3-profiles-v1:13": [
+    "LegacyF"
+   ]
+  }
+ },
+ {
+  "check": "P6 old global profile key removed",
+  "ok": true,
+  "legacy": ""
+ },
+ {
+  "check": "P6 F (lower id) keeps the legacy profile",
+  "ok": true,
+  "view": {
+   "locked": false,
+   "circles": 6,
+   "current": "LegacyF",
+   "done": [
+    "fsi-01-day-01"
+   ],
+   "profiles": [
+    "LegacyF"
+   ],
+   "cloud": "Signed in as ProbeF66ce"
+  }
+ },
+ {
+  "check": "P6 G gets a fresh profile, nothing of F's",
+  "ok": true,
+  "view": {
+   "locked": false,
+   "circles": 6,
+   "current": "ProbeGf748",
+   "done": [],
+   "profiles": [
+    "ProbeGf748"
+   ],
+   "cloud": "Signed in as ProbeGf748"
+  }
+ },
+ {
+  "check": "P6 G's server holds nothing",
+  "ok": true,
+  "server": {
+   "status": 200,
+   "completed": [],
+   "started": [],
+   "items": 0,
+   "events": 0
+  }
+ },
+ {
+  "check": "P7 service worker controls the page",
+  "ok": true
+ },
+ {
+  "check": "P7 C signed in through the proxy",
+  "ok": true,
+  "view": {
+   "locked": false,
+   "circles": 6,
+   "current": "ProbeCe57b",
+   "done": [],
+   "profiles": [
+    "ProbeCe57b"
+   ],
+   "cloud": "Signed in as ProbeCe57b"
+  }
+ },
+ {
+  "check": "P7 C completes a lesson online",
+  "ok": true
+ },
+ {
+  "check": "P7 offline verifier stored, password itself not stored",
+  "ok": true,
+  "verifier_fields": [
+   "at",
+   "hash",
+   "iterations",
+   "salt"
+  ]
+ },
+ {
+  "check": "P7 offline: page loads, locked, anonymous",
+  "ok": true,
+  "view": {
+   "locked": true,
+   "circles": 0,
+   "current": null,
+   "done": [],
+   "profiles": [],
+   "cloud": "Offline"
+  }
+ },
+ {
+  "check": "P7 offline: unlock form offered",
+  "ok": true,
+  "cloud": "Offline"
+ },
+ {
+  "check": "P7 wrong password refused",
+  "ok": true,
+  "view": {
+   "locked": true,
+   "circles": 0,
+   "current": null,
+   "done": [],
+   "profiles": [],
+   "cloud": "Offline"
+  },
+  "status": "Password not recognised."
+ },
+ {
+  "check": "P7 another student's password refused",
+  "ok": true,
+  "view": {
+   "locked": true,
+   "circles": 0,
+   "current": null,
+   "done": [],
+   "profiles": [],
+   "cloud": "Offline"
+  }
+ },
+ {
+  "check": "P7 correct password unlocks C's progress",
+  "ok": true,
+  "view": {
+   "locked": false,
+   "circles": 6,
+   "current": "ProbeCe57b",
+   "done": [
+    "fsi-01-day-01"
+   ],
+   "profiles": [
+    "ProbeCe57b"
+   ],
+   "cloud": "Signed in as ProbeCe57b (offline)"
+  }
+ },
+ {
+  "check": "P7 Sync after reconnecting reports Synced.",
+  "ok": true,
+  "status": "Synced."
+ },
+ {
+  "check": "P7 C's lesson is on the server",
+  "ok": true,
+  "server": {
+   "status": 200,
+   "completed": [
+    "fsi-01-day-01"
+   ],
+   "started": [
+    "fsi-01-day-01"
+   ],
+   "items": 5,
+   "events": 0
+  }
+ },
+ {
+  "check": "disposable accounts quarantined",
+  "ok": false,
+  "state": {}
+ }
+]

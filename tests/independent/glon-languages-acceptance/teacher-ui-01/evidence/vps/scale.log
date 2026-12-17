@@ -1,0 +1,219 @@
+==== SCALE
+INFO mode scale-100-baseline: baseline app 5f2f56bb8e84, db n100.db
+INFO SCALE N=100 baseline legacy list (active)     status 200   20308 B  3189.3 ms (max 4461.0)
+PASS: SCALE N=100 baseline legacy list (active): service still alive
+INFO SCALE N=100 baseline legacy list all          status 200   24430 B  3761.3 ms (max 3862.1)
+PASS: SCALE N=100 baseline legacy list all: service still alive
+INFO SCALE N=100 baseline legacy progress          status 200   20142 B  3290.9 ms (max 3362.3)
+PASS: SCALE N=100 baseline legacy progress: service still alive
+INFO SCALE N=100 baseline legacy classes           status 200    1208 B    17.3 ms (max 17.8)
+PASS: SCALE N=100 baseline legacy classes: service still alive
+INFO SCALE N=100 baseline RSS start 13696 KiB, after requests 24272 KiB, end 24272 KiB, peak 24272 KiB
+INFO mode scale-100-candidate: candidate app 09f4b2c4c7f6, db n100.db
+INFO SCALE N=100 candidate legacy list (active)     status 200   20409 B    98.7 ms (max 1376.6)
+PASS: SCALE N=100 candidate legacy list (active): service still alive
+INFO SCALE N=100 candidate legacy list all          status 200   24532 B   118.4 ms (max 195.8)
+PASS: SCALE N=100 candidate legacy list all: service still alive
+INFO SCALE N=100 candidate legacy progress          status 200   20189 B    83.8 ms (max 85.4)
+PASS: SCALE N=100 candidate legacy progress: service still alive
+INFO SCALE N=100 candidate legacy classes           status 200    1208 B    17.3 ms (max 17.7)
+PASS: SCALE N=100 candidate legacy classes: service still alive
+INFO SCALE N=100 candidate page1 25                 status 200    6662 B    71.0 ms (max 71.7)
+PASS: SCALE N=100 candidate page1 25: service still alive
+INFO SCALE N=100 candidate page1 50                 status 200   13093 B    87.7 ms (max 168.7)
+PASS: SCALE N=100 candidate page1 50: service still alive
+INFO SCALE N=100 candidate page1 100                status 200   20409 B   107.1 ms (max 112.9)
+PASS: SCALE N=100 candidate page1 100: service still alive
+INFO SCALE N=100 candidate all statuses 100         status 200   24532 B   123.5 ms (max 228.3)
+PASS: SCALE N=100 candidate all statuses 100: service still alive
+INFO SCALE N=100 candidate search name              status 200    3993 B    72.1 ms (max 72.4)
+PASS: SCALE N=100 candidate search name: service still alive
+INFO SCALE N=100 candidate search username          status 200    6715 B    72.9 ms (max 73.8)
+PASS: SCALE N=100 candidate search username: service still alive
+INFO SCALE N=100 candidate class filter             status 200    6855 B    71.3 ms (max 147.9)
+PASS: SCALE N=100 candidate class filter: service still alive
+INFO SCALE N=100 candidate course filter            status 200    6085 B    75.9 ms (max 77.3)
+PASS: SCALE N=100 candidate course filter: service still alive
+INFO SCALE N=100 candidate unassigned               status 200    2494 B    59.6 ms (max 59.8)
+PASS: SCALE N=100 candidate unassigned: service still alive
+INFO SCALE N=100 candidate sort supplementary desc  status 200   20415 B   113.6 ms (max 189.6)
+PASS: SCALE N=100 candidate sort supplementary desc: service still alive
+INFO SCALE N=100 candidate sort display desc        status 200   20414 B   114.2 ms (max 116.4)
+PASS: SCALE N=100 candidate sort display desc: service still alive
+INFO SCALE N=100 candidate last page 100            status 200   24532 B   130.5 ms (max 207.3)
+PASS: SCALE N=100 candidate last page 100: service still alive
+INFO SCALE N=100 candidate progress page1 25        status 200    6670 B    47.6 ms (max 48.5)
+PASS: SCALE N=100 candidate progress page1 25: service still alive
+INFO SCALE N=100 candidate progress search          status 200    6568 B    53.2 ms (max 55.6)
+PASS: SCALE N=100 candidate progress search: service still alive
+INFO SCALE N=100 candidate classes                  status 200    1208 B    17.3 ms (max 18.2)
+PASS: SCALE N=100 candidate classes: service still alive
+PASS: SCALE N=100 candidate page1 25: 200 within 1 s
+PASS: SCALE N=100 candidate page1 50: 200 within 1 s
+PASS: SCALE N=100 candidate page1 100: 200 within 1 s
+PASS: SCALE N=100 candidate all statuses 100: 200 within 1 s
+PASS: SCALE N=100 candidate search name: 200 within 1 s
+PASS: SCALE N=100 candidate search username: 200 within 1 s
+PASS: SCALE N=100 candidate class filter: 200 within 1 s
+PASS: SCALE N=100 candidate course filter: 200 within 1 s
+PASS: SCALE N=100 candidate unassigned: 200 within 1 s
+PASS: SCALE N=100 candidate sort supplementary desc: 200 within 1 s
+PASS: SCALE N=100 candidate sort display desc: 200 within 1 s
+PASS: SCALE N=100 candidate last page 100: 200 within 1 s
+PASS: SCALE N=100 candidate progress page1 25: 200 within 1 s
+PASS: SCALE N=100 candidate progress search: 200 within 1 s
+INFO SCALE N=100 student sign-in/save idle 138.9 / 88.2 ms; during teacher navigation 185.2 / 148.7 ms (p95 236.2 / 228.9; 129 teacher requests, median 150.7 ms)
+FAIL: SCALE N=100 student requests succeed during teacher navigation (52, 43)
+INFO SCALE N=100 oversize per_page=500 all: status 200 24532 B
+PASS: SCALE N=100 per_page=500 all: succeeds or fails gracefully; service alive
+INFO SCALE N=100 oversize per_page=500 sort display: status 200 24536 B
+PASS: SCALE N=100 per_page=500 sort display: succeeds or fails gracefully; service alive
+INFO SCALE N=100 candidate RSS start 13788 KiB, after requests 26380 KiB, end 43044 KiB, peak 43044 KiB
+INFO seeded /home/graham/.cache/agent-tmp/tuiacc.sYam/dbs/n500.db total 500 {'active': 398, 'archived': 49, 'quarantined': 53} classes {'en': 1, 'en2': 2, 'zh': 3, 'zh2': 4} active enrolments 326 active grants 50 lessons 1203 integrity ok
+INFO mode scale-500-baseline: baseline app 5f2f56bb8e84, db n500.db
+INFO SCALE N=500 baseline legacy list (active)     status 500      16 B 20180.7 ms (max 20180.7) ERROR invalid response
+PASS: SCALE N=500 baseline legacy list (active): service still alive
+INFO SCALE N=500 baseline legacy list all          status 500      16 B 23709.9 ms (max 23709.9) ERROR invalid response
+PASS: SCALE N=500 baseline legacy list all: service still alive
+INFO SCALE N=500 baseline legacy progress          status 500      16 B 19972.2 ms (max 19972.2) ERROR invalid response
+PASS: SCALE N=500 baseline legacy progress: service still alive
+INFO SCALE N=500 baseline legacy classes           status 200    1213 B    18.0 ms (max 18.8)
+PASS: SCALE N=500 baseline legacy classes: service still alive
+INFO SCALE N=500 baseline RSS start 13760 KiB, after requests 22544 KiB, end 22544 KiB, peak 22544 KiB
+INFO mode scale-500-candidate: candidate app 09f4b2c4c7f6, db n500.db
+INFO SCALE N=500 candidate legacy list (active)     status 500      16 B  1544.2 ms (max 1544.2) ERROR invalid response
+PASS: SCALE N=500 candidate legacy list (active): service still alive
+INFO SCALE N=500 candidate legacy list all          status 500      16 B   387.0 ms (max 387.0) ERROR invalid response
+PASS: SCALE N=500 candidate legacy list all: service still alive
+INFO SCALE N=500 candidate legacy progress          status 500      16 B   387.6 ms (max 387.6) ERROR invalid response
+PASS: SCALE N=500 candidate legacy progress: service still alive
+INFO SCALE N=500 candidate legacy classes           status 200    1213 B    17.1 ms (max 19.2)
+PASS: SCALE N=500 candidate legacy classes: service still alive
+INFO SCALE N=500 candidate page1 25                 status 200    6628 B    69.8 ms (max 72.8)
+PASS: SCALE N=500 candidate page1 25: service still alive
+INFO SCALE N=500 candidate page1 50                 status 200   13502 B    90.1 ms (max 169.1)
+PASS: SCALE N=500 candidate page1 50: service still alive
+INFO SCALE N=500 candidate page1 100                status 200   26363 B   121.3 ms (max 193.7)
+PASS: SCALE N=500 candidate page1 100: service still alive
+INFO SCALE N=500 candidate all statuses 100         status 200   24773 B   117.1 ms (max 119.0)
+PASS: SCALE N=500 candidate all statuses 100: service still alive
+INFO SCALE N=500 candidate search name              status 200    5988 B    74.5 ms (max 153.7)
+PASS: SCALE N=500 candidate search name: service still alive
+INFO SCALE N=500 candidate search username          status 200    6716 B    69.9 ms (max 71.4)
+PASS: SCALE N=500 candidate search username: service still alive
+INFO SCALE N=500 candidate class filter             status 200    7026 B    68.6 ms (max 70.7)
+PASS: SCALE N=500 candidate class filter: service still alive
+INFO SCALE N=500 candidate course filter            status 200    7417 B    80.5 ms (max 152.3)
+PASS: SCALE N=500 candidate course filter: service still alive
+INFO SCALE N=500 candidate unassigned               status 200    4982 B    71.1 ms (max 72.0)
+PASS: SCALE N=500 candidate unassigned: service still alive
+INFO SCALE N=500 candidate sort supplementary desc  status 200   31854 B   131.5 ms (max 215.6)
+PASS: SCALE N=500 candidate sort supplementary desc: service still alive
+INFO SCALE N=500 candidate sort display desc        status 200   25069 B   132.4 ms (max 213.1)
+PASS: SCALE N=500 candidate sort display desc: service still alive
+INFO SCALE N=500 candidate last page 100            status 200   25000 B   127.7 ms (max 128.7)
+PASS: SCALE N=500 candidate last page 100: service still alive
+INFO SCALE N=500 candidate progress page1 25        status 200    6615 B    49.5 ms (max 122.6)
+PASS: SCALE N=500 candidate progress page1 25: service still alive
+INFO SCALE N=500 candidate progress search          status 200    6570 B    53.1 ms (max 53.3)
+PASS: SCALE N=500 candidate progress search: service still alive
+INFO SCALE N=500 candidate classes                  status 200    1213 B    16.7 ms (max 17.3)
+PASS: SCALE N=500 candidate classes: service still alive
+PASS: SCALE N=500 candidate page1 25: 200 within 1 s
+PASS: SCALE N=500 candidate page1 50: 200 within 1 s
+PASS: SCALE N=500 candidate page1 100: 200 within 1 s
+PASS: SCALE N=500 candidate all statuses 100: 200 within 1 s
+PASS: SCALE N=500 candidate search name: 200 within 1 s
+PASS: SCALE N=500 candidate search username: 200 within 1 s
+PASS: SCALE N=500 candidate class filter: 200 within 1 s
+PASS: SCALE N=500 candidate course filter: 200 within 1 s
+PASS: SCALE N=500 candidate unassigned: 200 within 1 s
+PASS: SCALE N=500 candidate sort supplementary desc: 200 within 1 s
+PASS: SCALE N=500 candidate sort display desc: 200 within 1 s
+PASS: SCALE N=500 candidate last page 100: 200 within 1 s
+PASS: SCALE N=500 candidate progress page1 25: 200 within 1 s
+PASS: SCALE N=500 candidate progress search: 200 within 1 s
+INFO SCALE N=500 student sign-in/save idle 134.3 / 85.7 ms; during teacher navigation 197.1 / 146.0 ms (p95 279.5 / 265.5; 123 teacher requests, median 155.0 ms)
+FAIL: SCALE N=500 student requests succeed during teacher navigation (54, 41)
+INFO SCALE N=500 oversize per_page=500 all: status 500 16 B invalid response
+PASS: SCALE N=500 per_page=500 all: succeeds or fails gracefully; service alive
+INFO SCALE N=500 oversize per_page=500 sort display: status 500 16 B invalid response
+PASS: SCALE N=500 per_page=500 sort display: succeeds or fails gracefully; service alive
+INFO SCALE N=500 candidate RSS start 13792 KiB, after requests 26700 KiB, end 43336 KiB, peak 43336 KiB
+INFO seeded /home/graham/.cache/agent-tmp/tuiacc.sYam/dbs/n1000.db total 1000 {'active': 798, 'archived': 99, 'quarantined': 103} classes {'en': 1, 'en2': 2, 'zh': 3, 'zh2': 4} active enrolments 651 active grants 99 lessons 2403 integrity ok
+INFO mode scale-1000-baseline: baseline app 5f2f56bb8e84, db n1000.db
+INFO SCALE N=1000 baseline legacy list (active)     status 500      16 B 26935.1 ms (max 26935.1) ERROR invalid response
+PASS: SCALE N=1000 baseline legacy list (active): service still alive
+INFO SCALE N=1000 baseline legacy list all          status 500      16 B 24398.6 ms (max 24398.6) ERROR invalid response
+PASS: SCALE N=1000 baseline legacy list all: service still alive
+INFO SCALE N=1000 baseline legacy progress          status 500      16 B 25698.1 ms (max 25698.1) ERROR invalid response
+PASS: SCALE N=1000 baseline legacy progress: service still alive
+INFO SCALE N=1000 baseline legacy classes           status 200    1216 B    16.8 ms (max 17.4)
+PASS: SCALE N=1000 baseline legacy classes: service still alive
+INFO SCALE N=1000 baseline RSS start 13756 KiB, after requests 22748 KiB, end 22748 KiB, peak 22748 KiB
+INFO mode scale-1000-candidate: candidate app 09f4b2c4c7f6, db n1000.db
+INFO SCALE N=1000 candidate legacy list (active)     status 500      16 B  1597.4 ms (max 1597.4) ERROR invalid response
+PASS: SCALE N=1000 candidate legacy list (active): service still alive
+INFO SCALE N=1000 candidate legacy list all          status 500      16 B   378.4 ms (max 378.4) ERROR invalid response
+PASS: SCALE N=1000 candidate legacy list all: service still alive
+INFO SCALE N=1000 candidate legacy progress          status 500      16 B   461.4 ms (max 461.4) ERROR invalid response
+PASS: SCALE N=1000 candidate legacy progress: service still alive
+INFO SCALE N=1000 candidate legacy classes           status 200    1216 B    16.4 ms (max 17.5)
+PASS: SCALE N=1000 candidate legacy classes: service still alive
+INFO SCALE N=1000 candidate page1 25                 status 200    6629 B    67.7 ms (max 70.1)
+PASS: SCALE N=1000 candidate page1 25: service still alive
+INFO SCALE N=1000 candidate page1 50                 status 200   13442 B    90.4 ms (max 168.3)
+PASS: SCALE N=1000 candidate page1 50: service still alive
+INFO SCALE N=1000 candidate page1 100                status 200   26404 B   118.3 ms (max 200.2)
+PASS: SCALE N=1000 candidate page1 100: service still alive
+INFO SCALE N=1000 candidate all statuses 100         status 200   24765 B   123.4 ms (max 126.9)
+PASS: SCALE N=1000 candidate all statuses 100: service still alive
+INFO SCALE N=1000 candidate search name              status 200    5986 B    79.0 ms (max 155.6)
+PASS: SCALE N=1000 candidate search name: service still alive
+INFO SCALE N=1000 candidate search username          status 200    6717 B    72.3 ms (max 75.2)
+PASS: SCALE N=1000 candidate search username: service still alive
+INFO SCALE N=1000 candidate class filter             status 200    7059 B    68.2 ms (max 69.6)
+PASS: SCALE N=1000 candidate class filter: service still alive
+INFO SCALE N=1000 candidate course filter            status 200    7435 B    80.4 ms (max 154.2)
+PASS: SCALE N=1000 candidate course filter: service still alive
+INFO SCALE N=1000 candidate unassigned               status 200    5030 B    70.1 ms (max 71.2)
+PASS: SCALE N=1000 candidate unassigned: service still alive
+INFO SCALE N=1000 candidate sort supplementary desc  status 200   38966 B   136.6 ms (max 215.5)
+PASS: SCALE N=1000 candidate sort supplementary desc: service still alive
+INFO SCALE N=1000 candidate sort display desc        status 200   24956 B   130.1 ms (max 222.7)
+PASS: SCALE N=1000 candidate sort display desc: service still alive
+INFO SCALE N=1000 candidate last page 100            status 200   25571 B   127.4 ms (max 127.6)
+PASS: SCALE N=1000 candidate last page 100: service still alive
+INFO SCALE N=1000 candidate progress page1 25        status 200    6615 B    50.5 ms (max 125.4)
+PASS: SCALE N=1000 candidate progress page1 25: service still alive
+INFO SCALE N=1000 candidate progress search          status 200    6570 B    54.8 ms (max 56.3)
+PASS: SCALE N=1000 candidate progress search: service still alive
+INFO SCALE N=1000 candidate classes                  status 200    1216 B    17.0 ms (max 17.1)
+PASS: SCALE N=1000 candidate classes: service still alive
+PASS: SCALE N=1000 candidate page1 25: 200 within 1 s
+PASS: SCALE N=1000 candidate page1 50: 200 within 1 s
+PASS: SCALE N=1000 candidate page1 100: 200 within 1 s
+PASS: SCALE N=1000 candidate all statuses 100: 200 within 1 s
+PASS: SCALE N=1000 candidate search name: 200 within 1 s
+PASS: SCALE N=1000 candidate search username: 200 within 1 s
+PASS: SCALE N=1000 candidate class filter: 200 within 1 s
+PASS: SCALE N=1000 candidate course filter: 200 within 1 s
+PASS: SCALE N=1000 candidate unassigned: 200 within 1 s
+PASS: SCALE N=1000 candidate sort supplementary desc: 200 within 1 s
+PASS: SCALE N=1000 candidate sort display desc: 200 within 1 s
+PASS: SCALE N=1000 candidate last page 100: 200 within 1 s
+PASS: SCALE N=1000 candidate progress page1 25: 200 within 1 s
+PASS: SCALE N=1000 candidate progress search: 200 within 1 s
+INFO SCALE N=1000 student sign-in/save idle 134.3 / 86.0 ms; during teacher navigation 200.5 / 146.5 ms (p95 275.7 / 269.1; 126 teacher requests, median 153.2 ms)
+FAIL: SCALE N=1000 student requests succeed during teacher navigation (55, 42)
+INFO SCALE N=1000 oversize per_page=500 all: status 500 16 B invalid response
+PASS: SCALE N=1000 per_page=500 all: succeeds or fails gracefully; service alive
+INFO SCALE N=1000 oversize per_page=500 sort display: status 500 16 B invalid response
+PASS: SCALE N=1000 per_page=500 sort display: succeeds or fails gracefully; service alive
+INFO SCALE boundary at N=1000 (status=all, display-name order): largest successful per_page 256 = 63773 bytes
+PASS: SCALE boundary search left the service alive
+PASS: SCALE legacy dashboard page served at N=1000
+INFO SCALE N=1000 candidate RSS start 13788 KiB, after requests 26972 KiB, end 43824 KiB, peak 43824 KiB
+RESULT pass=119 fail=3 findings=0
+TUI_ACCEPT FAIL
+ALL-DONE

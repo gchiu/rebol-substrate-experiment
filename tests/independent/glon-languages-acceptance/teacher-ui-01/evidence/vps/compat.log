@@ -1,0 +1,101 @@
+==== COMPAT
+INFO seeded /home/graham/.cache/agent-tmp/tuiacc.sYam/dbs/n100.db total 100 {'active': 78, 'archived': 9, 'quarantined': 13} classes {'en': 1, 'en2': 2, 'zh': 3, 'zh2': 4} active enrolments 66 active grants 9 lessons 243 integrity ok
+INFO mode compat-baseline: baseline app 5f2f56bb8e84, db n100.db
+INFO mode compat-candidate: candidate app 09f4b2c4c7f6, db n100.db
+PASS: COMPAT N=100 /api/teacher/students: same status (200)
+PASS: COMPAT N=100 /api/teacher/students: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students: same students in the same order (78)
+PASS: COMPAT N=100 /api/teacher/students: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?status=active: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?status=active: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?status=active: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=active: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=active: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=active: same students in the same order (78)
+PASS: COMPAT N=100 /api/teacher/students?status=active: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: same students in the same order (22)
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?status=all: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?status=all: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?status=all: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=all: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=all: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=all: same students in the same order (100)
+PASS: COMPAT N=100 /api/teacher/students?status=all: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: same students in the same order (40)
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: same students in the same order (12)
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: same students in the same order (34)
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: same students in the same order (13)
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: same students in the same order (0)
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?class_id=0: same status (400)
+INFO COMPAT /api/teacher/students?class_id=0: error body changed {'error': 'valid class_id required'} -> {'error': 'invalid class_id, q, course_id, sort, order, page or per_page'}
+PASS: COMPAT N=100 /api/teacher/students?class_id=abc: same status (400)
+INFO COMPAT /api/teacher/students?class_id=abc: error body changed {'error': 'valid class_id required'} -> {'error': 'invalid class_id, q, course_id, sort, order, page or per_page'}
+PASS: COMPAT N=100 /api/teacher/students?status=bogus: same status (400)
+PASS: COMPAT N=100 /api/teacher/progress: same status (200)
+PASS: COMPAT N=100 /api/teacher/progress: only documented fields added ['matched', 'page', 'pages', 'per_page']
+PASS: COMPAT N=100 /api/teacher/progress: same students in the same order (78)
+PASS: COMPAT N=100 /api/teacher/progress: every row field identical
+PASS: COMPAT N=100 /api/teacher/progress?class_id=1: same status (200)
+PASS: COMPAT N=100 /api/teacher/progress?class_id=1: only documented fields added ['matched', 'page', 'pages', 'per_page']
+PASS: COMPAT N=100 /api/teacher/progress?class_id=1: same students in the same order (40)
+PASS: COMPAT N=100 /api/teacher/progress?class_id=1: every row field identical
+PASS: COMPAT N=100 /api/teacher/progress?class_id=CZH: same status (200)
+PASS: COMPAT N=100 /api/teacher/progress?class_id=CZH: only documented fields added ['matched', 'page', 'pages', 'per_page']
+PASS: COMPAT N=100 /api/teacher/progress?class_id=CZH: same students in the same order (13)
+PASS: COMPAT N=100 /api/teacher/progress?class_id=CZH: every row field identical
+PASS: COMPAT N=100 /api/teacher/progress?course=yue-for-mandarin-01: same status (200)
+PASS: COMPAT N=100 /api/teacher/progress?course=yue-for-mandarin-01: only documented fields added ['matched', 'page', 'pages', 'per_page']
+PASS: COMPAT N=100 /api/teacher/progress?course=yue-for-mandarin-01: same students in the same order (78)
+PASS: COMPAT N=100 /api/teacher/progress?course=yue-for-mandarin-01: every row field identical
+PASS: COMPAT N=100 /api/teacher/progress?course=cantonese-foundations: same status (200)
+PASS: COMPAT N=100 /api/teacher/progress?course=cantonese-foundations: only documented fields added ['matched', 'page', 'pages', 'per_page']
+PASS: COMPAT N=100 /api/teacher/progress?course=cantonese-foundations: same students in the same order (78)
+PASS: COMPAT N=100 /api/teacher/progress?course=cantonese-foundations: every row field identical
+PASS: COMPAT N=100 /api/teacher/progress?class_id=0: same status (400)
+INFO COMPAT /api/teacher/progress?class_id=0: error body changed {'error': 'valid class_id required'} -> {'error': 'invalid class_id, q, page or per_page'}
+PASS: COMPAT N=100 /api/teacher/progress?class_id=99999: same status (404)
+PASS: COMPAT N=100 /api/teacher/classes: same status (200)
+PASS: COMPAT N=100 /api/teacher/classes: only documented fields added []
+PASS: COMPAT N=100 /api/teacher/classes: field editions unchanged
+PASS: COMPAT N=100 /api/teacher/classes: field classes unchanged
+RESULT pass=92 fail=0 findings=0
+TUI_ACCEPT PASS

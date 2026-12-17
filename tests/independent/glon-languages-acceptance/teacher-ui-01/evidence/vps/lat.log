@@ -1,0 +1,27 @@
+==== WORST
+INFO mode worst: candidate app 09f4b2c4c7f6, db worst.db
+INFO WORST per_page=25: status 200, 16156 bytes
+PASS: WORST per_page=25 (the UI's page sizes): succeeds or fails gracefully, service alive
+INFO WORST per_page=50: status 200, 32161 bytes
+PASS: WORST per_page=50 (the UI's page sizes): succeeds or fails gracefully, service alive
+INFO WORST per_page=100: status 200, 49789 bytes
+PASS: WORST per_page=100 (the UI's page sizes): succeeds or fails gracefully, service alive
+INFO WORST progress per_page=100: status 200, 41121 bytes
+==== LAT
+INFO mode lat-100: candidate app 09f4b2c4c7f6, db n100.db
+INFO LAT N=100 candidate: student sign-in/save idle 139.1/94.6 ms (p95 161.0/97.3); during new-UI navigation 195.6/154.6 ms (p95 254.1/275.6); 117 teacher requests, median 166.9 ms
+PASS: LAT N=100 student sign-in and save all succeed, idle and during navigation (54+43 cycles)
+PASS: LAT N=100 save p95 under 1 s during teacher navigation
+INFO mode lat-500: candidate app 09f4b2c4c7f6, db n500.db
+INFO LAT N=500 candidate: student sign-in/save idle 137.8/94.5 ms (p95 193.5/99.4); during new-UI navigation 204.7/156.4 ms (p95 256.4/241.4); 110 teacher requests, median 152.9 ms
+PASS: LAT N=500 student sign-in and save all succeed, idle and during navigation (55+41 cycles)
+PASS: LAT N=500 save p95 under 1 s during teacher navigation
+INFO mode lat-1000: candidate app 09f4b2c4c7f6, db n1000.db
+INFO LAT N=1000 candidate: student sign-in/save idle 135.8/93.1 ms (p95 192.8/96.3); during new-UI navigation 200.7/151.0 ms (p95 284.2/206.7); 116 teacher requests, median 151.5 ms
+PASS: LAT N=1000 student sign-in and save all succeed, idle and during navigation (56+43 cycles)
+PASS: LAT N=1000 save p95 under 1 s during teacher navigation
+INFO mode lat-baseline-100: baseline app 5f2f56bb8e84, db n100.db
+INFO LAT N=100 baseline: student sign-in/save during legacy-dashboard loading 172.4/90.4 ms (p95 3947.9/3151.3); 11 teacher requests, median 3197.9 ms
+RESULT pass=9 fail=0 findings=0
+TUI_ACCEPT PASS
+ALL-DONE

@@ -1,0 +1,3 @@
+SITES baseline: app loads with up to 16383 additional func literals; 16384 fails (#[func] | glon: http: listening on https://127.0.0.1:39765)
+SITES candidate: app loads with up to 16383 additional func literals; 16384 fails (#[func] | glon: http: listening on https://127.0.0.1:50335)
+ALL-DONE

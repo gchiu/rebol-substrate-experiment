@@ -1,0 +1,115 @@
+==== SEC
+INFO mode sec: candidate app 09f4b2c4c7f6, db n100.db
+PASS: SEC /api/teacher/students?page=1&per_page=25 without login: 401
+PASS: SEC /api/teacher/students?page=1&per_page=25 with forged X-Glon-Teacher, no login: 401
+PASS: SEC /api/teacher/progress?per_page=25 without login: 401
+PASS: SEC /api/teacher/progress?per_page=25 with forged X-Glon-Teacher, no login: 401
+PASS: SEC /classroom/teacher.html without login: 401
+PASS: SEC /classroom/teacher.html with forged X-Glon-Teacher, no login: 401
+PASS: SEC /classroom/progress.html without login: 401
+PASS: SEC /classroom/progress.html with forged X-Glon-Teacher, no login: 401
+PASS: SEC backend directly without the trusted header: 403
+PASS: SEC POST /api/teacher/manage with a foreign Origin: 403 (CSRF)
+PASS: SEC POST /api/teacher/manage with a same-site different-port Origin: 403
+PASS: SEC POST /api/teacher/supplementary with a foreign Origin: 403 (CSRF)
+PASS: SEC POST /api/teacher/supplementary with a same-site different-port Origin: 403
+PASS: SEC synthreal2 unchanged after refused POSTs
+PASS: SEC page='0': rejected with 400 JSON error
+PASS: SEC page='-1': rejected with 400 JSON error
+PASS: SEC page='abc': rejected with 400 JSON error
+PASS: SEC page='1.5': rejected with 400 JSON error
+PASS: SEC page=' 1': rejected with 400 JSON error
+PASS: SEC page='1e3': rejected with 400 JSON error
+PASS: SEC page='+1': rejected with 400 JSON error
+PASS: SEC page='%00': rejected with 400 JSON error
+INFO SEC page='18446744073709551617' accepted: page=1 per_page=500 matched=78 students=78
+PASS: SEC page='18446744073709551617': effective page/per_page in range and no extra rows
+PASS: SEC page='9223372036854775808': rejected with 400 JSON error
+INFO SEC page='99999999999999999999999' accepted: page=200376420520689663 per_page=500 matched=78 students=78
+FINDING [non-blocking]: page=99999999999999999999999 wraps in parse-int (no overflow guard): accepted as page 200376420520689663 and returned 78 rows of page 1 data
+PASS: SEC page='99999999999999999999999': effective page/per_page in range and no extra rows
+PASS: SEC service alive after malformed page values
+PASS: SEC per_page='0': rejected with 400 JSON error
+PASS: SEC per_page='-1': rejected with 400 JSON error
+PASS: SEC per_page='501': rejected with 400 JSON error
+PASS: SEC per_page='100000000000': rejected with 400 JSON error
+PASS: SEC per_page='abc': rejected with 400 JSON error
+INFO SEC per_page='18446744073709551716' accepted: page=1 per_page=100 matched=78 students=78
+PASS: SEC per_page='18446744073709551716': effective page/per_page in range and no extra rows
+PASS: SEC per_page='1;DROP TABLE students': rejected with 400 JSON error
+PASS: SEC service alive after malformed per_page values
+PASS: SEC sort='bogus': rejected with 400 JSON error
+PASS: SEC sort='username;DROP TABLE students': rejected with 400 JSON error
+PASS: SEC sort='s.id': rejected with 400 JSON error
+PASS: SEC sort='USERNAME': rejected with 400 JSON error
+PASS: SEC sort='username ': rejected with 400 JSON error
+PASS: SEC sort='(SELECT 1)': rejected with 400 JSON error
+PASS: SEC service alive after malformed sort values
+PASS: SEC order='up': rejected with 400 JSON error
+PASS: SEC order='DESC': rejected with 400 JSON error
+PASS: SEC order='asc;--': rejected with 400 JSON error
+PASS: SEC order= (empty) defaults to asc
+PASS: SEC service alive after malformed order values
+PASS: SEC class_id='-5': rejected with 400 JSON error
+PASS: SEC class_id='1 OR 1=1': rejected with 400 JSON error
+PASS: SEC class_id='0x1': rejected with 400 JSON error
+PASS: SEC class_id='1)--': rejected with 400 JSON error
+PASS: SEC service alive after malformed class_id values
+PASS: SEC course_id="x' OR '1'='1": rejected with 400 JSON error
+PASS: SEC course_id='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': rejected with 400 JSON error
+PASS: SEC course_id="cantonese-foundations'--": rejected with 400 JSON error
+PASS: SEC course_id='../x': rejected with 400 JSON error
+PASS: SEC course_id='é': rejected with 400 JSON error
+PASS: SEC service alive after malformed course_id values
+PASS: SEC status='ACTIVE': rejected with 400 JSON error
+PASS: SEC status="active' OR '1'='1": rejected with 400 JSON error
+PASS: SEC service alive after malformed status values
+PASS: SEC progress page='0': 400
+PASS: SEC progress page='abc': 400
+INFO SEC progress page='99999999999999999999999' accepted: page=200376420520689663 per_page=500 students=78
+PASS: SEC progress per_page='0': 400
+PASS: SEC progress per_page='501': 400
+PASS: SEC progress per_page='abc': 400
+PASS: SEC q="' OR '1'='1": 200 with only literal matches (0)
+PASS: SEC progress q="' OR '1'='1": 200, literal
+PASS: SEC q="x' OR 1=1 --": 200 with only literal matches (0)
+PASS: SEC progress q="x' OR 1=1 --": 200, literal
+PASS: SEC q="%' UNION SELECT hash,salt,1,1,1,1,1,1,1,1 FROM students --": 200 with only literal matches (0)
+PASS: SEC progress q="%' UNION SELECT hash,salt,1,1,1,1,1,1,1,1 FROM students --": 200, literal
+PASS: SEC q="'; DROP TABLE students; --": 200 with only literal matches (0)
+PASS: SEC progress q="'; DROP TABLE students; --": 200, literal
+PASS: SEC q="\\' OR 1=1": 200 with only literal matches (0)
+PASS: SEC progress q="\\' OR 1=1": 200, literal
+PASS: SEC q="!' OR 1=1 --": 200 with only literal matches (0)
+PASS: SEC progress q="!' OR 1=1 --": 200, literal
+PASS: SEC q="' ESCAPE '!' OR 1=1 --": 200 with only literal matches (0)
+PASS: SEC progress q="' ESCAPE '!' OR 1=1 --": 200, literal
+PASS: SEC q='%%': 200 with only literal matches (0)
+PASS: SEC progress q='%%': 200, literal
+PASS: SEC q='__': 200 with only literal matches (0)
+PASS: SEC progress q='__': 200, literal
+PASS: SEC q='!!': 200 with only literal matches (0)
+PASS: SEC progress q='!!': 200, literal
+PASS: SEC q='!%': 200 with only literal matches (0)
+PASS: SEC progress q='!%': 200, literal
+PASS: SEC q="''": 200 with only literal matches (0)
+PASS: SEC progress q="''": 200, literal
+PASS: SEC q="a'b'c": 200 with only literal matches (0)
+PASS: SEC progress q="a'b'c": 200, literal
+PASS: SEC q='"); DROP TABLE x;--': 200 with only literal matches (0)
+PASS: SEC progress q='"); DROP TABLE x;--': 200, literal
+PASS: SEC q of 96 bytes accepted
+PASS: SEC q of 96 bytes CJK accepted
+PASS: SEC q=97 bytes: rejected (400) or a valid literal search, never a server error
+PASS: SEC q=invalid UTF-8: rejected (400) or a valid literal search, never a server error
+PASS: SEC q=truncated UTF-8: rejected (400) or a valid literal search, never a server error
+PASS: SEC q=UTF-8 surrogate: rejected (400) or a valid literal search, never a server error
+FAIL: SEC q=NUL: rejected (400) or a valid literal search, never a server error (500, b'{"error":"student count prepare failed"}')
+FAIL: SEC q=embedded NUL: rejected (400) or a valid literal search, never a server error (500, b'{"error":"student count prepare failed"}')
+PASS: SEC service alive after injection and encoding probes
+PASS: SEC schema unchanged after all probes
+PASS: SEC record counts unchanged after all probes
+PASS: SEC display name with quote/backslash: listing is valid JSON and round-trips
+PASS: SEC display name with DEL: listing is valid JSON and round-trips
+RESULT pass=104 fail=2 findings=1
+TUI_ACCEPT FAIL

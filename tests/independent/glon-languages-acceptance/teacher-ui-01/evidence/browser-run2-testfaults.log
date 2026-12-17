@@ -1,0 +1,73 @@
+PASS: desktop overview loads (4.54 s) and shows 78 active students
+PASS: desktop students: first page has 25 rows
+PASS: desktop students: no horizontal overflow
+PASS: desktop search '陳大文': shows the 8 matching rows
+PASS: desktop search "O'Brien": shows the 3 matching rows
+PASS: desktop search '50%_off': shows the 2 matching rows
+PASS: desktop filter inactive: status line shows 22
+PASS: desktop course filter Mandarin: 21
+PASS: desktop header shows descending sort
+PASS: desktop page 3 of display-name desc matches the API
+PASS: desktop panel opened for the clicked row (tui0075)
+PASS: desktop disable from page 3 changed exactly the intended student
+PASS: desktop re-enable restores every status
+FAIL: desktop grant from the panel adds one grant to the intended student ([], [])
+PASS: desktop revoke from the panel restores the grants
+PASS: desktop per page 100 shows min(100, 78) rows
+FAIL: desktop progress section lists rows (0) 
+PASS: legacy dashboard progress.html still loads and lists students
+PASS: mobile overview loads (1.86 s) and shows 78 active students
+PASS: mobile students: first page has 25 rows
+PASS: mobile students: no horizontal overflow
+PASS: mobile search '陳大文': shows the 8 matching rows
+PASS: mobile search "O'Brien": shows the 3 matching rows
+PASS: mobile search '50%_off': shows the 2 matching rows
+PASS: mobile filter inactive: status line shows 22
+PASS: mobile course filter Mandarin: 21
+PASS: mobile page 3 of display-name desc matches the API
+PASS: mobile panel opened for the clicked row (tui0075)
+PASS: mobile drawer uses the full width (1515 px)
+PASS: mobile disable from page 3 changed exactly the intended student
+PASS: mobile re-enable restores every status
+Traceback (most recent call last):
+  File "/mnt/d/repos/diagnostics/gpk-2/acct-r/tests/independent/glon-languages-acceptance/teacher-ui-01/tui_browser.py", line 148, in <module>
+    pg.click("#student-panel-close")
+  File "/home/graham/.local/lib/python3.10/site-packages/playwright/sync_api/_generated.py", line 11102, in click
+    self._sync(
+  File "/home/graham/.local/lib/python3.10/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+  File "/home/graham/.local/lib/python3.10/site-packages/playwright/_impl/_page.py", line 889, in click
+    return await self._main_frame._click(**locals_to_params(locals()))
+  File "/home/graham/.local/lib/python3.10/site-packages/playwright/_impl/_frame.py", line 594, in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+  File "/home/graham/.local/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+  File "/home/graham/.local/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#student-panel-close")
+    - locator resolved to <button type="button" class="btn small" id="student-panel-close" aria-label="Close student details">Close</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="drawer-head">…</div> intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="drawer-head">…</div> intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div class="drawer-head">…</div> intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
