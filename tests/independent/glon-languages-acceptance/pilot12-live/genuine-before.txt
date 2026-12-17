@@ -1,0 +1,25 @@
+== service
+MainPID=3444079
+NRestarts=0
+ActiveState=active
+ActiveEnterTimestamp=Tue 2026-12-15 21:21:33 UTC
+== live
+20261215-srs9-pilot-11
+0c2f97dd1db741b3eae7d6f3d3121eb89663b0a0ea42ce8bf9e9b0888f7acfb8
+no markers
+LAST-DEPLOY-pilot10
+LAST-DEPLOY-pilot11
+20261215T212126Z
+/dev/sda1          40111 29170      9263  76% /
+== last activity
+(1797451960, '1797487165')
+== digest
+active [247, 248, 249, 250, 254]
+247 account a7b99d48ab69fc02 lessons 0 4f53cda18c2baa0c enrol/state a787a37d4adedce2 password_events 0
+248 account 488f74e6c9c602ac lessons 0 4f53cda18c2baa0c enrol/state a787a37d4adedce2 password_events 0
+249 account 695e7b37e09f3e07 lessons 6 b3a0160ce6eb4bb5 enrol/state a787a37d4adedce2 password_events 0
+250 account 92436cc23cb4dcac lessons 0 4f53cda18c2baa0c enrol/state a787a37d4adedce2 password_events 0
+254 account 9787f799281b03b6 lessons 0 4f53cda18c2baa0c enrol/state 940412c9d386ee59 password_events 2
+status [('active', 5), ('archived', 224), ('quarantined', 28)]
+progress_rows_total 17852
+integrity ok

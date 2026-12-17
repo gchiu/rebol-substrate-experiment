@@ -1,0 +1,47 @@
+PASS: L1 /version.js serves 20261216-srs9-pilot-12
+PASS: L1 English edition /student/ 200
+PASS: L1 Mandarin edition 200 with 教程 link
+PASS: L2 /student/tutorial.html 200, build and tut-20261217a
+FAIL: L2 /student/ TESTED-BUILD: build, commit 6c8ed88, checks passed None
+PASS: L2 /student/ all 57 tutorial assets served with recorded hashes
+PASS: L2 /courses/mandarin/student/tutorial.html 200, build and tut-20261217a-zh
+FAIL: L2 /courses/mandarin/student/ TESTED-BUILD: build, commit 6c8ed88, checks passed None
+PASS: L2 /courses/mandarin/student/ all 39 tutorial assets served with recorded hashes
+PASS: L3 teacher API 401 without login
+PASS: L3 forged X-Glon-Teacher header 401
+PASS: L3 teacher dashboard 401 without login
+PASS: L3 password route 401 without a session
+PASS: L3 teacher dashboard 200 with teacher login
+PASS: L4 editions: Cantonese Foundations and Mandarin
+PASS: L4 default English class present
+PASS: L4 teacher listing shows 5 active students by default
+PASS: L5 create disposable p12l1 in the English class
+PASS: L5 create disposable p12l2 in the English class
+PASS: L5 p12l1 signs in
+PASS: L5 session shows the English primary class
+PASS: L6 English progress saved
+PASS: L6 English progress read back
+PASS: L6 Mandarin read refused without a grant (403)
+PASS: L6 Mandarin write refused without a grant (403)
+PASS: L7 fresh sign-in (new browser)
+PASS: L7 progress restored in the fresh session
+PASS: L7 teacher progress lists p12l1
+PASS: L8 p12l2 signs in
+PASS: L8 teacher grants Mandarin to p12l2
+PASS: L8 Mandarin progress saved with the grant
+PASS: L8 Mandarin progress read back
+PASS: L9 teacher revokes Mandarin
+PASS: L9 Mandarin refused after revoke (403)
+PASS: L9 English still available after revoke
+FAIL: L9 revoked Mandarin progress kept (teacher view) 200
+PASS: L9 p12l1 cannot read p12l2's Mandarin (403)
+PASS: L10 quarantine p12l1
+PASS: L10 p12l1 session revoked (sync 401)
+PASS: L10 p12l1 cannot sign in
+PASS: L10 quarantine p12l2
+PASS: L10 p12l2 session revoked (sync 401)
+PASS: L10 p12l2 cannot sign in
+PASS: L10 old p12l1 session revoked
+PASS: L10 active students unchanged (5, same accounts)
+RESULT pass=42 fail=3
+P12_LIVE FAIL

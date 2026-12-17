@@ -1,0 +1,7 @@
+PASS: L2b /student/ TESTED-BUILD: build 20261216-srs9-pilot-12, commit 6c8ed880, edition root
+PASS: L2b /student/ browser evidence PASS 20/20
+PASS: L2b /student/ served application files match application_sha256 (11 files)
+PASS: L2b /courses/mandarin/student/ TESTED-BUILD: build 20261216-srs9-pilot-12, commit 6c8ed880, edition root
+PASS: L2b /courses/mandarin/student/ browser evidence PASS 20/20
+PASS: L2b /courses/mandarin/student/ served application files match application_sha256 (11 files)
+RESULT pass=6 fail=0

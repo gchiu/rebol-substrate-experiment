@@ -1,0 +1,70 @@
+{
+ "base": "https://learn.tungjung.nz",
+ "results": [
+  {
+   "check": "desktop: all images load",
+   "ok": true,
+   "broken": [],
+   "count": 50
+  },
+  {
+   "check": "desktop: no failed requests",
+   "ok": true,
+   "failed": []
+  },
+  {
+   "check": "desktop: no horizontal scrolling",
+   "ok": true,
+   "overflow": 0
+  },
+  {
+   "check": "video metadata and captions load",
+   "ok": true,
+   "dur": 98.56,
+   "w": 1280,
+   "h": 900,
+   "cues": 28
+  },
+  {
+   "check": "no credentials or private names in the page",
+   "ok": true,
+   "leaks": []
+  },
+  {
+   "check": "every in-page link has a target",
+   "ok": true,
+   "missing": []
+  },
+  {
+   "check": "student header links to the tutorial",
+   "ok": true
+  },
+  {
+   "check": "desktop: no page errors",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "check": "phone: all images load",
+   "ok": true,
+   "broken": [],
+   "count": 50
+  },
+  {
+   "check": "phone: no failed requests",
+   "ok": true,
+   "failed": []
+  },
+  {
+   "check": "phone: no horizontal scrolling",
+   "ok": true,
+   "overflow": 0
+  },
+  {
+   "check": "phone: no page errors",
+   "ok": true,
+   "errors": []
+  }
+ ],
+ "failures": []
+}

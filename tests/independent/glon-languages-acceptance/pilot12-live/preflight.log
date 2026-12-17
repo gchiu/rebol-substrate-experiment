@@ -1,0 +1,8 @@
+b27f4222965abb369399510642c67c4e679c6fba
+commit-ok
+sums-ok 139
+134
+genuine versioned tutorial packages verified (production evidence): English asset_version=tut-20261217a; Mandarin asset_version=tut-20261217a-zh
+preflight ok: live pilot-11-upgrade, candidate 20261216-srs9-pilot-12, genuine English+Mandarin tutorial packages verified,  9130 MB free
+plan: build /var/tmp/glon-card-accounts-stage/web.pilot12-20261217T055951Z; back up app/DB; install candidate app atomically; swap web; start; smoke test; drop rollback guards last
+dry run: nothing changed

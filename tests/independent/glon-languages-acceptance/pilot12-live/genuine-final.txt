@@ -1,0 +1,19 @@
+MainPID=3873803
+NRestarts=0
+ActiveState=active
+RSS 41 MB
+log lines since deploy: 3
+fatal/halt/oom lines: 0
+lines containing password= or current_password: 0
+no markers
+== digest final
+active [247, 248, 249, 250, 254]
+247 account a7b99d48ab69fc02 lessons 0 4f53cda18c2baa0c enrol/state 23a66c5c59590183 password_events 0
+248 account 488f74e6c9c602ac lessons 0 4f53cda18c2baa0c enrol/state baead44e8624fc9d password_events 0
+249 account 695e7b37e09f3e07 lessons 6 b3a0160ce6eb4bb5 enrol/state e5fb2f91a1b507d0 password_events 0
+250 account 92436cc23cb4dcac lessons 0 4f53cda18c2baa0c enrol/state 0ff982e73ce310b5 password_events 0
+254 account 9787f799281b03b6 lessons 0 4f53cda18c2baa0c enrol/state e22a3a230f26ecd3 password_events 2
+status [('active', 5), ('archived', 224), ('quarantined', 30)]
+progress_rows_total 17854
+integrity ok
+disposable [('p12l1', 'quarantined'), ('p12l2', 'quarantined')] unrevoked 0

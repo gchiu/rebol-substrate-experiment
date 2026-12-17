@@ -1,0 +1,9 @@
+tables added: ['app_meta', 'class_enrolments', 'classes', 'course_editions', 'supplementary_course_access'] removed: []
+rows changed sqlite_sequence 3 -> 5
+new app_meta 2 rows
+new class_enrolments 5 rows
+new classes 1 rows
+new course_editions 2 rows
+new supplementary_course_access 0 rows
+active primary enrolments: [(247, 'cantonese-foundations', 'active'), (248, 'cantonese-foundations', 'active'), (249, 'cantonese-foundations', 'active'), (250, 'cantonese-foundations', 'active'), (254, 'cantonese-foundations', 'active')]
+supplementary grants: 0

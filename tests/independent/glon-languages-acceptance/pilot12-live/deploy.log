@@ -1,0 +1,11 @@
+2026-12-17T06:00:02Z
+genuine versioned tutorial packages verified (production evidence): English asset_version=tut-20261217a; Mandarin asset_version=tut-20261217a-zh
+preflight ok: live pilot-11-upgrade, candidate 20261216-srs9-pilot-12, genuine English+Mandarin tutorial packages verified,  9130 MB free
+plan: build /var/tmp/glon-card-accounts-stage/web.pilot12-20261217T060002Z; back up app/DB; install candidate app atomically; swap web; start; smoke test; drop rollback guards last
+{"fixed": 411, "immutable": 4119, "mutable": 460, "problems": [], "root": "/var/tmp/glon-card-accounts-stage/web.pilot12-20261217T060002Z", "sharedImmutable": 4030}
+genuine versioned tutorial packages verified (production evidence): English asset_version=tut-20261217a; Mandarin asset_version=tut-20261217a-zh
+db backup ok [('active', 5), ('archived', 224), ('quarantined', 28)]
+active
+deployed 20261216-srs9-pilot-12 at 20261217T060002Z. Rollback (Pilot-11 backup): rollback-class-enrolment-01.sh 20261217T060002Z
+deploy rc=0
+2026-12-17T06:00:19Z
