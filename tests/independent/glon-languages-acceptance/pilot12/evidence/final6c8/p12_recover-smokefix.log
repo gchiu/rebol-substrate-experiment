@@ -1,0 +1,45 @@
+INFO start: app=pilot-12 web=20261216-srs9-pilot-12
+==== SMOKEFIX (test-only patched smoke pipelines)
+PASS: SMOKEFIX: production-mode deploy completes with the patched smoke test
+PASS: SMOKEFIX: candidate app live
+PASS: SMOKEFIX: live web 20261216-srs9-pilot-12
+PASS: SMOKEFIX: no incomplete markers
+PASS: SMOKEFIX: no rollback guards
+PASS: SMOKEFIX: serves 20261216-srs9-pilot-12
+PASS: SMOKEFIX: student signs in
+PASS: SMOKEFIX: English progress readable
+PASS: SMOKEFIX: Mandarin refused for the English-only student
+PASS: SMOKEFIX: one active primary enrolment per student
+PASS: SMOKEFIX: serves /student/tutorial.html
+PASS: SMOKEFIX: serves /courses/mandarin/student/tutorial.html
+PASS: SMOKEFIX: students and password hashes unchanged
+PASS: SMOKEFIX: progress rows unchanged (24)
+==== U-K6
+PASS: U-K6: deploy killed at K6
+INFO U-K6: interrupted app=pilot-12 web=20261216-srs9-pilot-12 markers=['DEPLOY-INCOMPLETE.json'] triggers=[] service=running
+PASS: U-K6: deploy refuses while a marker exists
+PASS: U-K6: rollback refuses while a marker exists
+INFO U-K6 interrupted: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: U-K6 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO U-K6: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/DEPLOY-INCOMPLETE.json | recovered: restored previous app/web for interrupted deploy 20261217T005907Z; service left stopped; rerun deploy | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: U-K6: recover --apply succeeds
+INFO U-K6: after recovery app=pilot-11 web=20261215-srs9-pilot-11 markers=[] triggers=[] service=stopped
+INFO U-K6 after recovery: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: U-K6 after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: U-K6: deploy --apply after recovery
+PASS: U-K6: candidate app live
+PASS: U-K6: live web 20261216-srs9-pilot-12
+PASS: U-K6: no incomplete markers
+PASS: U-K6: no rollback guards
+PASS: U-K6: serves 20261216-srs9-pilot-12
+PASS: U-K6: student signs in
+PASS: U-K6: English progress readable
+PASS: U-K6: Mandarin refused for the English-only student
+PASS: U-K6: one active primary enrolment per student
+PASS: U-K6: serves /student/tutorial.html
+PASS: U-K6: serves /courses/mandarin/student/tutorial.html
+PASS: U-K6: students and password hashes unchanged
+PASS: U-K6: progress rows unchanged (24)
+RESULT pass=34 fail=0 findings=0
+P12_RECOVER PASS
+ALL-DONE

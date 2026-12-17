@@ -1,0 +1,103 @@
+INFO start: app=pilot-12 web=20261216-srs9-pilot-12
+==== U-K0
+PASS: U-K0: deploy killed at K0
+INFO U-K0: interrupted app=pilot-11 web=20261215-srs9-pilot-11 markers=[] triggers=[] service=running
+INFO U-K0 interrupted: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: U-K0 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO U-K0: no marker (crash before the marker); deploy again directly
+FAIL: U-K0: deploy --apply again  /home/graham/.cache/agent-tmp/p12re.tC49/stage/web.pilot12-20261217T004324Z; back up app/DB; install candidate app atomically; swap web; start; smoke test; drop rollback guards last
+{"fixed": 411, "immutable": 4119, "mutable": 460, "problems": [], "root": "/home/graham/.cache/agent-tmp/p12re.tC49/stage/web.pilot12-20261217T004324Z", "sharedImmutable": 4030}
+genuine versioned tutorial packages verified (production evidence): English asset_version=tut-20261217a; Mandarin asset_version=tut-20261217a-zh
+db backup ok [('active', 5), ('quarantined', 3)]
+active
+STOP: smoke test failed after swap; service stopped; incomplete marker left. Run recover-class-enrolment-01.sh --apply, then rerun deploy
+
+PASS: U-K0: candidate app live
+PASS: U-K0: live web 20261216-srs9-pilot-12
+FAIL: U-K0: no incomplete markers ['DEPLOY-INCOMPLETE.json']
+PASS: U-K0: no rollback guards
+PASS: U-K0: serves 20261216-srs9-pilot-12
+PASS: U-K0: student signs in
+PASS: U-K0: English progress readable
+PASS: U-K0: Mandarin refused for the English-only student
+PASS: U-K0: one active primary enrolment per student
+PASS: U-K0: serves /student/tutorial.html
+PASS: U-K0: serves /courses/mandarin/student/tutorial.html
+PASS: U-K0: students and password hashes unchanged
+PASS: U-K0: progress rows unchanged (24)
+==== U-K1
+PASS: U-K1: deploy killed at K1
+INFO U-K1: interrupted app=pilot-11 web=20261215-srs9-pilot-11 markers=['DEPLOY-INCOMPLETE.json'] triggers=[] service=running
+PASS: U-K1: deploy refuses while a marker exists
+PASS: U-K1: rollback refuses while a marker exists
+INFO U-K1 interrupted: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: U-K1 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO U-K1: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/DEPLOY-INCOMPLETE.json | recovered: restored previous app/web for interrupted deploy 20261217T004342Z; service left stopped; rerun deploy | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: U-K1: recover --apply succeeds
+INFO U-K1: after recovery app=pilot-11 web=20261215-srs9-pilot-11 markers=[] triggers=[] service=stopped
+INFO U-K1 after recovery: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: U-K1 after recovery: no unauthorised Mandarin progress after a reboot in this state
+FAIL: U-K1: deploy --apply after recovery  /home/graham/.cache/agent-tmp/p12re.tC49/stage/web.pilot12-20261217T004356Z; back up app/DB; install candidate app atomically; swap web; start; smoke test; drop rollback guards last
+{"fixed": 411, "immutable": 4119, "mutable": 460, "problems": [], "root": "/home/graham/.cache/agent-tmp/p12re.tC49/stage/web.pilot12-20261217T004356Z", "sharedImmutable": 4030}
+genuine versioned tutorial packages verified (production evidence): English asset_version=tut-20261217a; Mandarin asset_version=tut-20261217a-zh
+db backup ok [('active', 5), ('quarantined', 3)]
+active
+STOP: smoke test failed after swap; service stopped; incomplete marker left. Run recover-class-enrolment-01.sh --apply, then rerun deploy
+
+PASS: U-K1: candidate app live
+PASS: U-K1: live web 20261216-srs9-pilot-12
+FAIL: U-K1: no incomplete markers ['DEPLOY-INCOMPLETE.json']
+PASS: U-K1: no rollback guards
+PASS: U-K1: serves 20261216-srs9-pilot-12
+PASS: U-K1: student signs in
+PASS: U-K1: English progress readable
+PASS: U-K1: Mandarin refused for the English-only student
+PASS: U-K1: one active primary enrolment per student
+PASS: U-K1: serves /student/tutorial.html
+PASS: U-K1: serves /courses/mandarin/student/tutorial.html
+PASS: U-K1: students and password hashes unchanged
+PASS: U-K1: progress rows unchanged (24)
+==== U-K2
+PASS: U-K2: deploy killed at K2
+INFO U-K2: interrupted app=pilot-11 web=20261215-srs9-pilot-11 markers=['DEPLOY-INCOMPLETE.json'] triggers=[] service=stopped
+PASS: U-K2: deploy refuses while a marker exists
+PASS: U-K2: rollback refuses while a marker exists
+INFO U-K2 interrupted: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: U-K2 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO U-K2: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/DEPLOY-INCOMPLETE.json | recovered: restored previous app/web for interrupted deploy 20261217T004413Z; service left stopped; rerun deploy | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: U-K2: recover --apply succeeds
+INFO U-K2: after recovery app=pilot-11 web=20261215-srs9-pilot-11 markers=[] triggers=[] service=stopped
+INFO U-K2 after recovery: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: U-K2 after recovery: no unauthorised Mandarin progress after a reboot in this state
+FAIL: U-K2: deploy --apply after recovery  /home/graham/.cache/agent-tmp/p12re.tC49/stage/web.pilot12-20261217T004427Z; back up app/DB; install candidate app atomically; swap web; start; smoke test; drop rollback guards last
+{"fixed": 411, "immutable": 4119, "mutable": 460, "problems": [], "root": "/home/graham/.cache/agent-tmp/p12re.tC49/stage/web.pilot12-20261217T004427Z", "sharedImmutable": 4030}
+genuine versioned tutorial packages verified (production evidence): English asset_version=tut-20261217a; Mandarin asset_version=tut-20261217a-zh
+db backup ok [('active', 5), ('quarantined', 3)]
+active
+STOP: smoke test failed after swap; service stopped; incomplete marker left. Run recover-class-enrolment-01.sh --apply, then rerun deploy
+
+PASS: U-K2: candidate app live
+PASS: U-K2: live web 20261216-srs9-pilot-12
+FAIL: U-K2: no incomplete markers ['DEPLOY-INCOMPLETE.json']
+PASS: U-K2: no rollback guards
+PASS: U-K2: serves 20261216-srs9-pilot-12
+PASS: U-K2: student signs in
+PASS: U-K2: English progress readable
+PASS: U-K2: Mandarin refused for the English-only student
+PASS: U-K2: one active primary enrolment per student
+PASS: U-K2: serves /student/tutorial.html
+PASS: U-K2: serves /courses/mandarin/student/tutorial.html
+PASS: U-K2: students and password hashes unchanged
+PASS: U-K2: progress rows unchanged (24)
+==== U-K3
+PASS: U-K3: deploy killed at K3
+INFO U-K3: interrupted app=pilot-12 web=20261215-srs9-pilot-11 markers=['DEPLOY-INCOMPLETE.json'] triggers=[] service=stopped
+PASS: U-K3: deploy refuses while a marker exists
+PASS: U-K3: rollback refuses while a marker exists
+INFO U-K3 interrupted: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: U-K3 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO U-K3: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/DEPLOY-INCOMPLETE.json | recovered: restored previous app/web for interrupted deploy 20261217T004444Z; service left stopped; rerun deploy | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: U-K3: recover --apply succeeds
+INFO U-K3: after recovery app=pilot-11 web=20261215-srs9-pilot-11 markers=[] triggers=[] service=stopped
+INFO U-K3 after recovery: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: U-K3 after recovery: no unauthorised Mandarin progress after a reboot in this state

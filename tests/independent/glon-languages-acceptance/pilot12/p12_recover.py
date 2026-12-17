@@ -46,6 +46,9 @@ P11_APP = S / "app9457.glon.pre-class-enrolment-20261216T205540Z"
 P11_DB = S / "backups/accounts-pre-class-enrolment-20261216T204842Z.db"
 STUDENT, SPW = "synthreal1", "synthpass1"
 BP = os.environ.get("STACK_BP", "59455")
+# REC_UNIT="" runs the scripts with an empty DEPLOY_UNIT (no service control, no smoke tests, as in
+# DeepSeek's rehearsal); this test then stops the service itself before each script, as an operator would.
+UNIT = os.environ.get("REC_UNIT", "p12-shim.service"); NOUNIT = UNIT == ""
 SHIM = D / "shim"; RUNS = D / "runs"; STAMP = time.strftime("%Y%m%dT%H%M%S")
 DKILL = {"K0": ('cp -al "$S/web" "$NEWWEB"', "after"), "K1": ("fault_point after_marker_write", "after"),
          "K2": ("fault_point after_db_backup", "after"), "K3": ("fault_point after_app_swap", "after"),
@@ -77,18 +80,35 @@ def sha(p):
 
 
 def env():
-    e = dict(os.environ); e.update({"DEPLOY_ROOT": str(S), "DEPLOY_UNIT": "p12-shim.service", "DEPLOY_PORT": BP,
+    e = dict(os.environ); e.update({"DEPLOY_ROOT": str(S), "DEPLOY_UNIT": UNIT, "DEPLOY_PORT": BP,
                                     "STACK_BP": BP, "PATH": "%s:/usr/bin:/bin:/usr/local/bin" % SHIM})
     e.pop("DEPLOY_REHEARSAL_FIXTURES", None); e.pop("DEPLOY_TEST_FAULT", None); e.pop("GLON_ROLLBACK_FAULT", None)
     return e
 
 
 def run(script, *args):
+    if NOUNIT:
+        stop()
     p = subprocess.run(["bash", str(script), *args], capture_output=True, text=True, env=env())
     return p.returncode, p.stdout + p.stderr
 
 
-def deploy(script=DEPLOY):
+PATCH = False  # SMOKEFIX: test-only copy with `| grep -q PAT` -> `| grep -c PAT >/dev/null` (reads all input: no SIGPIPE)
+
+
+def deploy_text():
+    s = DEPLOY.read_text()
+    if PATCH:
+        s, n = re.subn(r"""\| grep -q ("[^"]*"|'[^']*')""", r"| grep -c \1 >/dev/null", s)
+        assert n >= 7, n
+    return s
+
+
+def deploy(script=None):
+    if script is None:
+        script = DEPLOY
+        if PATCH:
+            script = DEPDIR / ".rec-smokefix.sh"; script.write_text(deploy_text())
     return run(script, str(D / "repo/docs/design/class-enrolment-01"), "--apply")
 
 
@@ -158,9 +178,10 @@ def triggers():
     return sorted(r[0] for r in q("SELECT name FROM sqlite_master WHERE type='trigger' AND name LIKE 'rollback_%'"))
 
 
-def unrevoked():
+def unrevoked(upto=None):
+    """unrevoked sessions; with upto, only those created before the rollback (id <= upto)"""
     try:
-        return q("SELECT COUNT(*) FROM sessions WHERE revoked_at IS NULL")[0][0]
+        return q("SELECT COUNT(*) FROM sessions WHERE revoked_at IS NULL" + ("" if upto is None else " AND id<=%d" % upto))[0][0]
     except sqlite3.OperationalError:
         return -1
 
@@ -196,7 +217,7 @@ def to_p11(tag):
 
 
 def dkiller(point):
-    s = DEPLOY.read_text(); line, where = DKILL[point]
+    s = deploy_text(); line, where = DKILL[point]
     assert s.count(line) == 1, point
     t = DEPDIR / (".rec-%s.sh" % point)
     t.write_text(s.replace(line, (line + "\nkill -9 $$") if where == "after" else ("kill -9 $$\n" + line)))
@@ -326,6 +347,7 @@ def rollback_scenario(point):
     start(); st = L.Stack(D); c = st.student(STUDENT, SPW)
     check(label + ": pre-rollback session", c.login()[0] == 200)
     before = snapshot(); ses = unrevoked(); ts = (S / "LAST-PILOT11-ROLLBACK-TIMESTAMP").read_text().strip()
+    premax = q("SELECT COALESCE(MAX(id),0) FROM sessions")[0][0]
     rc, out = run(rkiller(point), ts, "--allow-active-nonenglish", "--allow-supplementary")
     check(label + ": rollback killed at " + point, rc != 0 and "STOP: rollback refused" not in out, (rc, out[-300:]))
     st_app, st_web, st_trig, st_ses = app_kind(), web_build(), triggers(), unrevoked()
@@ -339,13 +361,15 @@ def rollback_scenario(point):
     rc, out = run(RECOVER, "--apply")
     info("%s: recover --apply rc=%d: %s" % (label, rc, " | ".join(l for l in out.splitlines() if l.strip())[-400:]))
     check(label + ": recover --apply succeeds", rc == 0, out)
-    a, w, tr, us = app_kind(), web_build(), triggers(), unrevoked()
+    a, w, tr, us = app_kind(), web_build(), triggers(), unrevoked(premax)
     info("%s: after recovery app=%s web=%s triggers=%s unrevoked=%d markers=%s" % (label, a, w, tr, us, markers()))
     consistent = (a == "pilot-12" and w == NEW and not tr) or (a == "pilot-11" and w == OLD and len(tr) == 3 and us == 0)
     check(label + ": recovery leaves a consistent state (candidate intact, or guarded Pilot-11 with sessions revoked)", consistent, (a, w, tr, us))
     if a == "pilot-11":
-        rc2, _ = start(); s2 = L.Stack(D)
-        c.s = s2; check(label + ": pre-rollback session revoked under guarded Pilot-11", c.session()[0] == 401)
+        start(); c.s = L.Stack(D)  # edge port changes on restart; keep the same cookie
+        sst, sj = c.session(); yst = c.sync()[0]
+        info("%s: pre-rollback cookie under guarded Pilot-11: /api/session %s %s; /api/sync %s" % (label, sst, str(sj)[:120], yst))
+        check(label + ": pre-rollback session rejected under guarded Pilot-11 (/api/sync not 200)", yst != 200, yst)
         stop()
     exposure(label + " after recovery")
     rc, out = deploy()
@@ -358,11 +382,33 @@ if not markers() and app_kind() != "pilot-11":
     info("start: app=%s web=%s" % (app_kind(), web_build()))
 for g in GROUPS:
     if g == "U":
-        for k in ("K0", "K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8", "K9"):
+        for k in ("K0", "K1", "K2", "K3", "K4", "K5") + (() if NOUNIT else ("K6",)) + ("K7", "K8", "K9"):
             deploy_scenario("U", k)
     elif g == "F":
         for k in ("K3", "K4", "K7"):
             deploy_scenario("F", k)
+    elif g == "SMOKE":
+        # production-mode deploy with service control: does the deploy's own smoke test pass?
+        print("==== SMOKE", flush=True)
+        to_p11("SMOKE"); start(); before = snapshot()
+        rc, out = deploy()
+        check("SMOKE: production-mode deploy completes (smoke test passes)", rc == 0 and "deployed " + NEW in out, out[-400:])
+        info("SMOKE: after deploy app=%s web=%s markers=%s service=%s" % (app_kind(), web_build(), markers(), "running" if running() else "stopped"))
+        if rc != 0 and markers():
+            rc2, out2 = run(RECOVER, "--apply")
+            info("SMOKE: recover --apply rc=%d: %s" % (rc2, " | ".join(l for l in out2.splitlines() if l.strip())[-300:]))
+            info("SMOKE: after recovery app=%s web=%s markers=%s triggers=%s service=%s" % (app_kind(), web_build(), markers(), triggers(), "running" if running() else "stopped"))
+            check("SMOKE: recovery after the failed smoke test restores a consistent state", not markers() and (
+                  (app_kind(), web_build()) in (("pilot-11", OLD), ("pilot-12", NEW))), (app_kind(), web_build(), markers()))
+            same_records(before, "SMOKE")
+    elif g == "SMOKEFIX":
+        PATCH = True; print("==== SMOKEFIX (test-only patched smoke pipelines)", flush=True)
+        to_p11("SMOKEFIX"); start(); before = snapshot()
+        rc, out = deploy()
+        check("SMOKEFIX: production-mode deploy completes with the patched smoke test", rc == 0 and "deployed " + NEW in out, out[-500:])
+        verify_p12("SMOKEFIX", before)
+        deploy_scenario("U", "K6")
+        PATCH = False
     elif g == "RB":
         make_eligible()
         for k in ("R1", "R2", "R3", "R4", "R5", "R6"):

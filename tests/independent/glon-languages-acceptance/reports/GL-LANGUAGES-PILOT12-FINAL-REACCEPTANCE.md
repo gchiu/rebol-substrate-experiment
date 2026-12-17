@@ -250,3 +250,8 @@ be verified independently before production deployment is recommended.
 any interruption point. They are **not yet operable without undocumented manual steps**. I recommend production
 deployment once DeepSeek has automated or documented recovery B and the interrupted-rollback procedure, and has
 fixed F1 and F6. I'll re-run `p12_interrupt.py` and `p12_rollback2.py` on their corrections.
+
+## Superseded by the 6c8ed88 verification
+The addendum above tested 7185b9f. For 6c8ed88 (F1–F6), see `GL-LANGUAGES-PILOT12-6C8ED88-VERIFICATION.md`.
+F1, F2, F3 and F6 are fixed, and F5 is partly fixed (cosmetic). A new blocker, F7, is the deploy smoke test
+failing under `pipefail`.

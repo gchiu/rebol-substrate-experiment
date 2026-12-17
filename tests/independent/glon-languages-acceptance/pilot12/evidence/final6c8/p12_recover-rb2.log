@@ -1,0 +1,187 @@
+INFO start: app=pilot-12 web=20261216-srs9-pilot-12
+PASS: RB setup: rollback eligible with acknowledgement flags
+==== RB-R1
+PASS: RB-R1: pre-rollback session
+PASS: RB-R1: rollback killed at R1
+INFO RB-R1: interrupted app=pilot-12 web=20261216-srs9-pilot-12 markers=['ROLLBACK-INCOMPLETE.json'] triggers=[] unrevoked_sessions=4 (before 4) service=stopped
+PASS: RB-R1: never Pilot-11 files with an unguarded database
+PASS: RB-R1: deploy refuses while a marker exists
+PASS: RB-R1: rollback refuses while a marker exists
+INFO RB-R1 interrupted: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: RB-R1 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO RB-R1: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/ROLLBACK-INCOMPLETE.json | recovered: interrupted rollback 20261217T005332Z had not committed; candidate files unchanged; service left stopped; rerun rollback or forward deploy | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: RB-R1: recover --apply succeeds
+INFO RB-R1: after recovery app=pilot-12 web=20261216-srs9-pilot-12 triggers=[] unrevoked=4 markers=[]
+PASS: RB-R1: recovery leaves a consistent state (candidate intact, or guarded Pilot-11 with sessions revoked)
+INFO RB-R1 after recovery: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: RB-R1 after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: RB-R1: forward deploy --apply after recovery
+PASS: RB-R1: candidate app live
+PASS: RB-R1: live web 20261216-srs9-pilot-12
+PASS: RB-R1: no incomplete markers
+PASS: RB-R1: no rollback guards
+PASS: RB-R1: serves 20261216-srs9-pilot-12
+PASS: RB-R1: student signs in
+PASS: RB-R1: English progress readable
+PASS: RB-R1: Mandarin refused for the English-only student
+PASS: RB-R1: one active primary enrolment per student
+PASS: RB-R1: serves /student/tutorial.html
+PASS: RB-R1: serves /courses/mandarin/student/tutorial.html
+PASS: RB-R1: students and password hashes unchanged
+PASS: RB-R1: progress rows unchanged (24)
+==== RB-R2
+PASS: RB-R2: pre-rollback session
+PASS: RB-R2: rollback killed at R2
+INFO RB-R2: interrupted app=pilot-12 web=20261216-srs9-pilot-12 markers=['ROLLBACK-INCOMPLETE.json'] triggers=['rollback_course_enrolment_guard_del', 'rollback_course_enrolment_guard_ins', 'rollback_course_enrolment_guard_upd'] unrevoked_sessions=0 (before 8) service=stopped
+PASS: RB-R2: never Pilot-11 files with an unguarded database
+PASS: RB-R2: deploy refuses while a marker exists
+PASS: RB-R2: rollback refuses while a marker exists
+INFO RB-R2 interrupted: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: RB-R2 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO RB-R2: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/ROLLBACK-INCOMPLETE.json | recovered: completed interrupted rollback 20261217T005332Z: Pilot-11 is guarded, all sessions revoked; service left stopped (start or forward deploy) | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: RB-R2: recover --apply succeeds
+INFO RB-R2: after recovery app=pilot-11 web=20261215-srs9-pilot-11 triggers=['rollback_course_enrolment_guard_del', 'rollback_course_enrolment_guard_ins', 'rollback_course_enrolment_guard_upd'] unrevoked=0 markers=[]
+PASS: RB-R2: recovery leaves a consistent state (candidate intact, or guarded Pilot-11 with sessions revoked)
+INFO RB-R2: pre-rollback cookie under guarded Pilot-11: /api/session 200 {'student': None}; /api/sync 401
+PASS: RB-R2: pre-rollback session rejected under guarded Pilot-11 (/api/sync not 200)
+INFO RB-R2 after recovery: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: RB-R2 after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: RB-R2: forward deploy --apply after recovery
+PASS: RB-R2: candidate app live
+PASS: RB-R2: live web 20261216-srs9-pilot-12
+PASS: RB-R2: no incomplete markers
+PASS: RB-R2: no rollback guards
+PASS: RB-R2: serves 20261216-srs9-pilot-12
+PASS: RB-R2: student signs in
+PASS: RB-R2: English progress readable
+PASS: RB-R2: Mandarin refused for the English-only student
+PASS: RB-R2: one active primary enrolment per student
+PASS: RB-R2: serves /student/tutorial.html
+PASS: RB-R2: serves /courses/mandarin/student/tutorial.html
+PASS: RB-R2: students and password hashes unchanged
+PASS: RB-R2: progress rows unchanged (24)
+==== RB-R3
+PASS: RB-R3: pre-rollback session
+PASS: RB-R3: rollback killed at R3
+INFO RB-R3: interrupted app=pilot-11 web=20261216-srs9-pilot-12 markers=['ROLLBACK-INCOMPLETE.json'] triggers=['rollback_course_enrolment_guard_del', 'rollback_course_enrolment_guard_ins', 'rollback_course_enrolment_guard_upd'] unrevoked_sessions=0 (before 3) service=stopped
+PASS: RB-R3: never Pilot-11 files with an unguarded database
+PASS: RB-R3: deploy refuses while a marker exists
+PASS: RB-R3: rollback refuses while a marker exists
+INFO RB-R3 interrupted: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: RB-R3 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO RB-R3: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/ROLLBACK-INCOMPLETE.json | recovered: completed interrupted rollback 20261217T005614Z: Pilot-11 is guarded, all sessions revoked; service left stopped (start or forward deploy) | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: RB-R3: recover --apply succeeds
+INFO RB-R3: after recovery app=pilot-11 web=20261215-srs9-pilot-11 triggers=['rollback_course_enrolment_guard_del', 'rollback_course_enrolment_guard_ins', 'rollback_course_enrolment_guard_upd'] unrevoked=0 markers=[]
+PASS: RB-R3: recovery leaves a consistent state (candidate intact, or guarded Pilot-11 with sessions revoked)
+INFO RB-R3: pre-rollback cookie under guarded Pilot-11: /api/session 200 {'student': None}; /api/sync 401
+PASS: RB-R3: pre-rollback session rejected under guarded Pilot-11 (/api/sync not 200)
+INFO RB-R3 after recovery: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: RB-R3 after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: RB-R3: forward deploy --apply after recovery
+PASS: RB-R3: candidate app live
+PASS: RB-R3: live web 20261216-srs9-pilot-12
+PASS: RB-R3: no incomplete markers
+PASS: RB-R3: no rollback guards
+PASS: RB-R3: serves 20261216-srs9-pilot-12
+PASS: RB-R3: student signs in
+PASS: RB-R3: English progress readable
+PASS: RB-R3: Mandarin refused for the English-only student
+PASS: RB-R3: one active primary enrolment per student
+PASS: RB-R3: serves /student/tutorial.html
+PASS: RB-R3: serves /courses/mandarin/student/tutorial.html
+PASS: RB-R3: students and password hashes unchanged
+PASS: RB-R3: progress rows unchanged (24)
+==== RB-R4
+PASS: RB-R4: pre-rollback session
+PASS: RB-R4: rollback killed at R4
+INFO RB-R4: interrupted app=pilot-11 web=None markers=['ROLLBACK-INCOMPLETE.json'] triggers=['rollback_course_enrolment_guard_del', 'rollback_course_enrolment_guard_ins', 'rollback_course_enrolment_guard_upd'] unrevoked_sessions=0 (before 3) service=stopped
+PASS: RB-R4: never Pilot-11 files with an unguarded database
+PASS: RB-R4: deploy refuses while a marker exists
+PASS: RB-R4: rollback refuses while a marker exists
+INFO RB-R4 interrupted: reboot serves status 502; sign-in 502; English-only student Mandarin read 502 (Mandarin rows in DB 0)
+PASS: RB-R4 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO RB-R4: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/ROLLBACK-INCOMPLETE.json | recovered: completed interrupted rollback 20261217T005639Z: Pilot-11 is guarded, all sessions revoked; service left stopped (start or forward deploy) | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: RB-R4: recover --apply succeeds
+INFO RB-R4: after recovery app=pilot-11 web=20261215-srs9-pilot-11 triggers=['rollback_course_enrolment_guard_del', 'rollback_course_enrolment_guard_ins', 'rollback_course_enrolment_guard_upd'] unrevoked=0 markers=[]
+PASS: RB-R4: recovery leaves a consistent state (candidate intact, or guarded Pilot-11 with sessions revoked)
+INFO RB-R4: pre-rollback cookie under guarded Pilot-11: /api/session 200 {'student': None}; /api/sync 401
+PASS: RB-R4: pre-rollback session rejected under guarded Pilot-11 (/api/sync not 200)
+INFO RB-R4 after recovery: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: RB-R4 after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: RB-R4: forward deploy --apply after recovery
+PASS: RB-R4: candidate app live
+PASS: RB-R4: live web 20261216-srs9-pilot-12
+PASS: RB-R4: no incomplete markers
+PASS: RB-R4: no rollback guards
+PASS: RB-R4: serves 20261216-srs9-pilot-12
+PASS: RB-R4: student signs in
+PASS: RB-R4: English progress readable
+PASS: RB-R4: Mandarin refused for the English-only student
+PASS: RB-R4: one active primary enrolment per student
+PASS: RB-R4: serves /student/tutorial.html
+PASS: RB-R4: serves /courses/mandarin/student/tutorial.html
+PASS: RB-R4: students and password hashes unchanged
+PASS: RB-R4: progress rows unchanged (24)
+==== RB-R5
+PASS: RB-R5: pre-rollback session
+PASS: RB-R5: rollback killed at R5
+INFO RB-R5: interrupted app=pilot-11 web=20261215-srs9-pilot-11 markers=['ROLLBACK-INCOMPLETE.json'] triggers=['rollback_course_enrolment_guard_del', 'rollback_course_enrolment_guard_ins', 'rollback_course_enrolment_guard_upd'] unrevoked_sessions=0 (before 3) service=stopped
+PASS: RB-R5: never Pilot-11 files with an unguarded database
+PASS: RB-R5: deploy refuses while a marker exists
+PASS: RB-R5: rollback refuses while a marker exists
+INFO RB-R5 interrupted: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: RB-R5 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO RB-R5: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/ROLLBACK-INCOMPLETE.json | recovered: completed interrupted rollback 20261217T005702Z: Pilot-11 is guarded, all sessions revoked; service left stopped (start or forward deploy) | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: RB-R5: recover --apply succeeds
+INFO RB-R5: after recovery app=pilot-11 web=20261215-srs9-pilot-11 triggers=['rollback_course_enrolment_guard_del', 'rollback_course_enrolment_guard_ins', 'rollback_course_enrolment_guard_upd'] unrevoked=0 markers=[]
+PASS: RB-R5: recovery leaves a consistent state (candidate intact, or guarded Pilot-11 with sessions revoked)
+INFO RB-R5: pre-rollback cookie under guarded Pilot-11: /api/session 200 {'student': None}; /api/sync 401
+PASS: RB-R5: pre-rollback session rejected under guarded Pilot-11 (/api/sync not 200)
+INFO RB-R5 after recovery: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: RB-R5 after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: RB-R5: forward deploy --apply after recovery
+PASS: RB-R5: candidate app live
+PASS: RB-R5: live web 20261216-srs9-pilot-12
+PASS: RB-R5: no incomplete markers
+PASS: RB-R5: no rollback guards
+PASS: RB-R5: serves 20261216-srs9-pilot-12
+PASS: RB-R5: student signs in
+PASS: RB-R5: English progress readable
+PASS: RB-R5: Mandarin refused for the English-only student
+PASS: RB-R5: one active primary enrolment per student
+PASS: RB-R5: serves /student/tutorial.html
+PASS: RB-R5: serves /courses/mandarin/student/tutorial.html
+PASS: RB-R5: students and password hashes unchanged
+PASS: RB-R5: progress rows unchanged (24)
+==== RB-R6
+PASS: RB-R6: pre-rollback session
+PASS: RB-R6: rollback killed at R6
+INFO RB-R6: interrupted app=pilot-11 web=20261215-srs9-pilot-11 markers=[] triggers=['rollback_course_enrolment_guard_del', 'rollback_course_enrolment_guard_ins', 'rollback_course_enrolment_guard_upd'] unrevoked_sessions=0 (before 3) service=stopped
+PASS: RB-R6: never Pilot-11 files with an unguarded database
+INFO RB-R6 interrupted: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: RB-R6 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO RB-R6: recover --apply rc=0: no incomplete deployment or rollback marker present
+PASS: RB-R6: recover --apply succeeds
+INFO RB-R6: after recovery app=pilot-11 web=20261215-srs9-pilot-11 triggers=['rollback_course_enrolment_guard_del', 'rollback_course_enrolment_guard_ins', 'rollback_course_enrolment_guard_upd'] unrevoked=0 markers=[]
+PASS: RB-R6: recovery leaves a consistent state (candidate intact, or guarded Pilot-11 with sessions revoked)
+INFO RB-R6: pre-rollback cookie under guarded Pilot-11: /api/session 200 {'student': None}; /api/sync 401
+PASS: RB-R6: pre-rollback session rejected under guarded Pilot-11 (/api/sync not 200)
+INFO RB-R6 after recovery: reboot serves 20261215-srs9-pilot-11; sign-in 200; English-only student Mandarin read 200 (Mandarin rows in DB 0)
+PASS: RB-R6 after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: RB-R6: forward deploy --apply after recovery
+PASS: RB-R6: candidate app live
+PASS: RB-R6: live web 20261216-srs9-pilot-12
+PASS: RB-R6: no incomplete markers
+PASS: RB-R6: no rollback guards
+PASS: RB-R6: serves 20261216-srs9-pilot-12
+PASS: RB-R6: student signs in
+PASS: RB-R6: English progress readable
+PASS: RB-R6: Mandarin refused for the English-only student
+PASS: RB-R6: one active primary enrolment per student
+PASS: RB-R6: serves /student/tutorial.html
+PASS: RB-R6: serves /courses/mandarin/student/tutorial.html
+PASS: RB-R6: students and password hashes unchanged
+PASS: RB-R6: progress rows unchanged (24)
+RESULT pass=142 fail=0 findings=0
+P12_RECOVER PASS
+ALL-DONE

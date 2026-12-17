@@ -1,0 +1,15 @@
+==== SMOKE
+FAIL: SMOKE: production-mode deploy completes (smoke test passes) tage/web.pilot12-20261217T004622Z", "sharedImmutable": 4030}
+genuine versioned tutorial packages verified (production evidence): English asset_version=tut-20261217a; Mandarin asset_version=tut-20261217a-zh
+db backup ok [('active', 5), ('quarantined', 3)]
+active
+STOP: smoke test failed after swap; service stopped; incomplete marker left. Run recover-class-enrolment-01.sh --apply, then rerun deploy
+
+INFO SMOKE: after deploy app=pilot-12 web=20261216-srs9-pilot-12 markers=['DEPLOY-INCOMPLETE.json'] service=stopped
+INFO SMOKE: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/DEPLOY-INCOMPLETE.json | recovered: restored previous app/web for interrupted deploy 20261217T004622Z; service left stopped; rerun deploy | recovery applied; service left stopped (rerun deploy or start verified service)
+INFO SMOKE: after recovery app=pilot-11 web=20261215-srs9-pilot-11 markers=[] triggers=[] service=stopped
+PASS: SMOKE: recovery after the failed smoke test restores a consistent state
+PASS: SMOKE: students and password hashes unchanged
+PASS: SMOKE: progress rows unchanged (24)
+RESULT pass=3 fail=1 findings=0
+P12_RECOVER FAIL
