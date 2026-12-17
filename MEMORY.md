@@ -27,6 +27,17 @@ detailed reports.
   problems []); accepted Pilot-12 candidate SHA256SUMS and frozen S1 unchanged;
   no production or live-service change.
 - `docs/design/GL-LANGUAGES-TEACHER-UI-01.md` — 2026-12-18 corrections after Claude independent acceptance (`9869d40a`, ACCEPT): embedded NUL in `q` rejected 400; `q`/course/filter bound through existing `app/db-bind` SQLite parameters with literal `%`/`_`/`!` LIKE escaping and literal apostrophes; overflow-risk/invalid pagination (max 15 digits, page/per_page range) rejected 400; legacy invalid-class-id message restored; API-ADDITIONS corrected. Mobile CSS wraps long unbroken Unicode names and keeps the detail drawer on-screen; targeted 320px browser checks pass. Function-site and 511-element top-level block limits recorded in `GLON-ARCHITECTURE-MEMORY.md` for separate investigation; app literals reduced 560→557 (net −3) using existing `db-bind` without runtime/SQLite limit changes; corrected app loads under server profile. Targeted `corrections_test.py` 167 checks + updated browser suite pass (0 errors); minimal application-only deployment/recovery procedure at `docs/design/teacher-ui-01/DEPLOYMENT.md` (operator approval required; no deployment).
+- `docs/design/GL-LANGUAGES-MANDARIN-INTERMEDIATE-02.md` — 2026-12-17, branch
+  `mandarin-intermediate-02`: complete FSI 25–30 Mandarin-instruction
+  intermediate course (44/44 lessons, 1,702 intermediate cards / 1,862 combined
+  cards with four preserved beginner lessons; vocabulary-first 8 introduced
+  words per new lesson; 3,977 narration segments, 1,335 unique Mandarin clips,
+  1,196 shared unapproved Cantonese resources, 0 missing files; 1,103 TTS
+  requests / 28,795 chars / $0.00 F0; +43.32 MiB independent preview storage;
+  bilingual no-PII evaluation questionnaire at
+  `/experimental/mandarin-01/evaluation/`; public
+  `MANDARIN_INTERMEDIATE_COURSE_ACCEPT_OK`; Pilot-12 candidate/runtime
+  unchanged; teacher review/approval and operator-approved deployment remain).
 - `docs/design/GL-LANGUAGES-MANDARIN-INTERMEDIATE-01.md` — 2026-12-16, separate
   curriculum branch `mandarin-intermediate-01`: one FSI 25 vocabulary-first
   intermediate Mandarin lesson (61 cards, existing Cantonese audio/ids reused,
