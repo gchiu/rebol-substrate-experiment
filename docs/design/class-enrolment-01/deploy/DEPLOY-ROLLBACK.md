@@ -117,9 +117,13 @@ Deploy (`--apply`) ordering:
 5. Swap web by rename: live `web` → `web.pre-class-enrolment-TS`, then `NEWWEB`
    → `web`. A gap has no live web tree (fail closed).
 6. Start and smoke-test version, password endpoint, class API, Mandarin edition
-   and served tutorials. Smoke failure stops the service and leaves the marker
-   for recovery. After smoke passes, marker is atomically updated
-   `allow_complete_forward: true`.
+   and served tutorials. Smoke checks capture each complete response with
+   `curl -w '\n%{http_code}'`, verify the expected HTTP status (200, or 401 for
+   the unauthenticated password endpoint), then match the body with shell
+   `case` — no `curl | grep -q` pipeline under `pipefail` (which caused curl
+   SIGPIPE on the 241 KB manifest in F7). Smoke failure stops the service and
+   leaves the marker for recovery. After smoke passes, marker is atomically
+   updated `allow_complete_forward: true`.
 7. Drop rollback guards last (after new app/web installed/smoke-verified).
 8. Write `LAST-DEPLOY-class-enrolment`, `LAST-DEPLOY-MODE`; only a
    `pilot-11-upgrade` writes `LAST-PILOT11-ROLLBACK-TIMESTAMP`. Remove marker.

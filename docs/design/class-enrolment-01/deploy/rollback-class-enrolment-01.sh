@@ -87,9 +87,12 @@ if [ -n "$UNIT" ]; then
     echo "STOP: Pilot-11 service failed to become active after guarded rollback; service stopped"
     exit 1
   fi
-  curl -sk --max-time 10 "https://127.0.0.1:$PORT/version.js" | grep -o "$OLD" && echo "backend serving pilot-11"
-  body=$(curl -sk --max-time 10 -X POST -H 'Content-Type: application/x-www-form-urlencoded' --data '' "https://127.0.0.1:$PORT/api/account/password")
-  printf '%s' "$body" | grep -q 'login required' && echo "pilot-11 password endpoint active"
+  resp=$(curl -sk --max-time 10 -w '\n%{http_code}' "https://127.0.0.1:$PORT/version.js") || resp=""
+  code=${resp##*$'\n'}; body=${resp%$'\n'*}
+  [ "$code" = "200" ] && case "$body" in *"$OLD"*) echo "backend serving pilot-11" ;; esac
+  resp=$(curl -sk --max-time 10 -X POST -H 'Content-Type: application/x-www-form-urlencoded' --data '' -w '\n%{http_code}' "https://127.0.0.1:$PORT/api/account/password") || resp=""
+  code=${resp##*$'\n'}; body=${resp%$'\n'*}
+  [ "$code" = "401" ] && case "$body" in *"login required"*) echo "pilot-11 password endpoint active" ;; esac
   code=$(curl -sk --max-time 10 -o /dev/null -w '%{http_code}' -H 'X-Glon-Teacher: 1' "https://127.0.0.1:$PORT/api/teacher/classes")
   echo "pilot-11 has no class API (HTTP $code)"
 fi

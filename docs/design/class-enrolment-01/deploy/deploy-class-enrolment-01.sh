@@ -248,19 +248,45 @@ fault_point after_web_old_moved
 mv "$NEWWEB" "$S/web"
 fault_point after_web_swap
 
+# Capture the complete response and verify its HTTP status before checking the
+# body with shell pattern matching. Do not pipe curl into an early-exit grep:
+# under pipefail grep exits on first match and curl's SIGPIPE becomes a false
+# smoke failure on large responses such as the 241 KB Mandarin manifest (F7).
+smoke_check() {
+  local expected="$1" needle="$2" url="$3" mode="${4:-GET}" resp code body
+  case "$mode" in
+    POST)
+      resp=$(curl -sk --max-time 10 -X POST -H 'Content-Type: application/x-www-form-urlencoded' --data '' -w '\n%{http_code}' "$url") || return 1
+      ;;
+    TEACHER)
+      resp=$(curl -sk --max-time 10 -H 'X-Glon-Teacher: 1' -w '\n%{http_code}' "$url") || return 1
+      ;;
+    *)
+      resp=$(curl -sk --max-time 10 -w '\n%{http_code}' "$url") || return 1
+      ;;
+  esac
+  code=${resp##*$'\n'}
+  body=${resp%$'\n'*}
+  [ "$code" = "$expected" ] || return 1
+  case "$body" in
+    *"$needle"*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
 smoke_ok=1
 if [ -n "$UNIT" ]; then
   systemctl --user start "$UNIT"
   sleep 3
   systemctl --user is-active "$UNIT" || smoke_ok=0
-  [ "$smoke_ok" = "1" ] && { curl -sk --max-time 10 "https://127.0.0.1:$PORT/version.js" | grep -q "$NEW" || smoke_ok=0; }
-  [ "$smoke_ok" = "1" ] && { body=$(curl -sk --max-time 10 -X POST -H 'Content-Type: application/x-www-form-urlencoded' --data '' "https://127.0.0.1:$PORT/api/account/password"); printf '%s' "$body" | grep -q 'login required' || smoke_ok=0; }
-  [ "$smoke_ok" = "1" ] && { curl -sk --max-time 10 -H 'X-Glon-Teacher: 1' "https://127.0.0.1:$PORT/api/teacher/classes" | grep -q 'yue-for-mandarin-01' || smoke_ok=0; }
-  [ "$smoke_ok" = "1" ] && { curl -sk --max-time 10 "https://127.0.0.1:$PORT/courses/mandarin/student/curriculum.json" | grep -q 'yue-for-mandarin-01' || smoke_ok=0; }
-  [ "$smoke_ok" = "1" ] && { curl -sk --max-time 10 "https://127.0.0.1:$PORT/courses/mandarin/audio/manifest.json" | grep -q 'nar-zh-' || smoke_ok=0; }
-  [ "$smoke_ok" = "1" ] && { curl -sk --max-time 10 "https://127.0.0.1:$PORT/student/tutorial.html" | grep -q "$NEW" || smoke_ok=0; }
-  [ "$smoke_ok" = "1" ] && { curl -sk --max-time 10 "https://127.0.0.1:$PORT/student/tutorial/TESTED-BUILD.json" | grep -q "$NEW" || smoke_ok=0; }
-  [ "$smoke_ok" = "1" ] && { curl -sk --max-time 10 "https://127.0.0.1:$PORT/courses/mandarin/student/tutorial.html" | grep -q "$NEW" || smoke_ok=0; }
+  [ "$smoke_ok" = "1" ] && { smoke_check 200 "$NEW" "https://127.0.0.1:$PORT/version.js" || smoke_ok=0; }
+  [ "$smoke_ok" = "1" ] && { smoke_check 401 "login required" "https://127.0.0.1:$PORT/api/account/password" POST || smoke_ok=0; }
+  [ "$smoke_ok" = "1" ] && { smoke_check 200 "yue-for-mandarin-01" "https://127.0.0.1:$PORT/api/teacher/classes" TEACHER || smoke_ok=0; }
+  [ "$smoke_ok" = "1" ] && { smoke_check 200 "yue-for-mandarin-01" "https://127.0.0.1:$PORT/courses/mandarin/student/curriculum.json" || smoke_ok=0; }
+  [ "$smoke_ok" = "1" ] && { smoke_check 200 "nar-zh-" "https://127.0.0.1:$PORT/courses/mandarin/audio/manifest.json" || smoke_ok=0; }
+  [ "$smoke_ok" = "1" ] && { smoke_check 200 "$NEW" "https://127.0.0.1:$PORT/student/tutorial.html" || smoke_ok=0; }
+  [ "$smoke_ok" = "1" ] && { smoke_check 200 "$NEW" "https://127.0.0.1:$PORT/student/tutorial/TESTED-BUILD.json" || smoke_ok=0; }
+  [ "$smoke_ok" = "1" ] && { smoke_check 200 "$NEW" "https://127.0.0.1:$PORT/courses/mandarin/student/tutorial.html" || smoke_ok=0; }
   if [ "$smoke_ok" != "1" ]; then
     systemctl --user stop "$UNIT" || true
     say "STOP: smoke test failed after swap; service stopped; incomplete marker left. Run recover-class-enrolment-01.sh --apply, then rerun deploy"

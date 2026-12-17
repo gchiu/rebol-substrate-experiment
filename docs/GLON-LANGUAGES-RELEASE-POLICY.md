@@ -484,7 +484,11 @@ must not expose preserved learner data or allow unauthorised writes:
    explicit recovery script covering interruption at database and filesystem
    transition points, preserving accounts, credentials, enrolments and
    progress. Do not print a Pilot-11 rollback timestamp that refers to a
-   Pilot-12 forward-recovery backup.
+   Pilot-12 forward-recovery backup. Service-managed deployment smoke tests
+   must verify expected HTTP status codes and read full response bodies without
+   early-exit `curl | grep -q` pipelines under `pipefail` (which cause false
+   SIGPIPE failures on large responses); the actual smoke path must be exercised
+   in rehearsal with a non-empty service unit.
 
 ---
 

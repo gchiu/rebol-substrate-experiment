@@ -1,0 +1,13 @@
+PASS: deploy script has no curl/printf | grep pipeline
+PASS: rollback script has no curl/printf | grep pipeline
+PASS: deploy smoke helper captures full response and verifies HTTP status before body match
+PASS: deploy smoke uses helper with expected status/mode: smoke_check 200
+PASS: deploy smoke uses helper with expected status/mode: smoke_check 401
+PASS: deploy smoke uses helper with expected status/mode: TEACHER
+PASS: deploy smoke uses helper with expected status/mode: POST
+PASS: rollback smoke parse checks HTTP 200/401 and body without pipelines
+PASS: smoke_check passes exact HTTP status+body and rejects HTTP error/wrong body/curl failure
+PASS: candidate SHA256SUMS verifies accepted application/tutorial hashes
+PASS: production tutorial validator still accepts genuine accepted packages
+PASSED 11 checks
+CLASS_ENROLMENT_F7_OK

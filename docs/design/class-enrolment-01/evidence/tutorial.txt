@@ -1,33 +1,16 @@
-Pilot-12 final tutorial integration status (2026-12-16/17 corrections):
+Pilot-12 tutorials — Claude-verified packages (6eacb846 content) integrated 2026-12-17:
 
-- Genuine Claude packages from acct-r/runtime 71e6b6d9 are integrated into
-  docs/design/class-enrolment-01/candidate/web/student/ (English tut-20261217a)
-  and candidate/web/courses/mandarin/student/ (Simplified-Chinese Mandarin
-  tut-20261217a-zh, language zh-Hans, accepted narration voice
-  zh-CN-XiaoxiaoNeural rate -5%). Candidate SHA256SUMS includes all files.
-- F6: Mandarin header now has a visible working 教程 link to tutorial.html;
-  candidate mandarin_edition check and browser acceptance (203 checks) pass.
-- Actual browser run of tests/tutorial.js against the updated isolated preview
-  English tutorial: 20/20 passed (50 images, 98.56 s 1280x900 video, 28 cues).
-  Log: /var/tmp/tutorial-browser.out (not edited into TESTED-BUILD.json by
-  DeepSeek; final verification evidence belongs to Claude).
-- Production validation is strict: validate_tutorial.py verifies real PNG
-  dimensions/file sizes, MP4 structure/duration/video+audio streams/codecs, VTT
-  cue count/timing/coverage, passing tests/tutorial.js + check_tutorial.py
-  results, actual browser_evidence object + hashed PASS log, and rejects
-  synthetic/rehearsal fixture markers/1x1/fake media. Rehearsal-only fixtures
-  require --rehearsal-fixture and are rejected by the production deploy path
-  (see evidence/deploy-preflight.txt and evidence/rollback-rehearsal.txt).
-- PENDING CLAUDE REFRESH (no fabrication/relabelling): after DeepSeek's F6
-  header link and F5 edition-lock message change, Claude must recapture
-  affected screenshots (Mandarin header pages in both packages, including
-  English d41/d44 as applicable), refresh classroom_player.application_sha256
-  hashes (student/cloud.js, courses/mandarin/student/cloud.js,
-  courses/mandarin/student/index.html), regenerate passing Mandarin check
-  results, add hashed browser_evidence logs for both packages, regenerate both
-  TESTED-BUILD.json files and candidate/SHA256SUMS, then re-run
-  validate_tutorial.py and the deployment preflight.
-- Current repository candidate production validator output (expected pending
-  refresh):
-  STOP: tutorial package invalid: English TESTED-BUILD.json has no actual
-  browser_evidence object
+- The exact 139-file candidate tutorial tree from Claude's verification stack
+  (p12re.tC49 snapshot at 6eacb846: refreshed English tut-20261217a and
+  Simplified-Chinese Mandarin tut-20261217a-zh screenshots, MP4 walkthroughs,
+  metadata, browser-evidence.txt logs, TESTED-BUILD.json and candidate
+  SHA256SUMS) was applied in commit f847cff.
+- Verified: cd docs/design/class-enrolment-01/candidate && sha256sum -c
+  SHA256SUMS passes (139 entries); production validate_tutorial.py with
+  docs/design/class-enrolment-01/candidate/web 20261216-srs9-pilot-12 passes:
+  "genuine versioned tutorial packages verified (production evidence)".
+- No tutorial assets were regenerated or relabelled by DeepSeek; application
+  and tutorial hashes are preserved from Claude's verified tree.
+- F7 deploy smoke test now captures full responses and checks expected HTTP
+  status/body without curl|grep -q pipelines; SMOKE and forward-recovery
+  service-managed tests pass with these packages (evidence/f7-*.txt).

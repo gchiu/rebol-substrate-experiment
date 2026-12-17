@@ -1,0 +1,84 @@
+INFO start: app=pilot-12 web=20261216-srs9-pilot-12
+==== F-K3
+PASS: F-K3: deploy killed at K3
+INFO F-K3: interrupted app=pilot-12 web=20261216-srs9-pilot-12 markers=['DEPLOY-INCOMPLETE.json'] triggers=[] service=stopped
+PASS: F-K3: deploy refuses while a marker exists
+PASS: F-K3: rollback refuses while a marker exists
+INFO F-K3 interrupted: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: F-K3 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO F-K3: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/DEPLOY-INCOMPLETE.json | recovered: restored previous app/web for interrupted deploy 20261217T051316Z; service left stopped; rerun deploy | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: F-K3: recover --apply succeeds
+INFO F-K3: after recovery app=pilot-12 web=20261216-srs9-pilot-12 markers=[] triggers=[] service=stopped
+INFO F-K3 after recovery: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: F-K3 after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: F-K3: deploy --apply after recovery
+PASS: F-K3: candidate app live
+PASS: F-K3: live web 20261216-srs9-pilot-12
+PASS: F-K3: no incomplete markers
+PASS: F-K3: no rollback guards
+PASS: F-K3: serves 20261216-srs9-pilot-12
+PASS: F-K3: student signs in
+PASS: F-K3: English progress readable
+PASS: F-K3: Mandarin refused for the English-only student
+PASS: F-K3: one active primary enrolment per student
+PASS: F-K3: serves /student/tutorial.html
+PASS: F-K3: serves /courses/mandarin/student/tutorial.html
+PASS: F-K3: students and password hashes unchanged
+PASS: F-K3: progress rows unchanged (24)
+PASS: F-K3: forward recovery keeps the Pilot-11 rollback timestamp (F2)
+==== F-K4
+PASS: F-K4: deploy killed at K4
+INFO F-K4: interrupted app=pilot-12 web=None markers=['DEPLOY-INCOMPLETE.json'] triggers=[] service=stopped
+PASS: F-K4: deploy refuses while a marker exists
+PASS: F-K4: rollback refuses while a marker exists
+INFO F-K4 interrupted: reboot serves status 502; sign-in 502; English-only student Mandarin read 502 (Mandarin rows in DB 0)
+PASS: F-K4 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO F-K4: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/DEPLOY-INCOMPLETE.json | recovered: restored previous app/web for interrupted deploy 20261217T051343Z; service left stopped; rerun deploy | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: F-K4: recover --apply succeeds
+INFO F-K4: after recovery app=pilot-12 web=20261216-srs9-pilot-12 markers=[] triggers=[] service=stopped
+INFO F-K4 after recovery: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: F-K4 after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: F-K4: deploy --apply after recovery
+PASS: F-K4: candidate app live
+PASS: F-K4: live web 20261216-srs9-pilot-12
+PASS: F-K4: no incomplete markers
+PASS: F-K4: no rollback guards
+PASS: F-K4: serves 20261216-srs9-pilot-12
+PASS: F-K4: student signs in
+PASS: F-K4: English progress readable
+PASS: F-K4: Mandarin refused for the English-only student
+PASS: F-K4: one active primary enrolment per student
+PASS: F-K4: serves /student/tutorial.html
+PASS: F-K4: serves /courses/mandarin/student/tutorial.html
+PASS: F-K4: students and password hashes unchanged
+PASS: F-K4: progress rows unchanged (24)
+PASS: F-K4: forward recovery keeps the Pilot-11 rollback timestamp (F2)
+==== F-K7
+PASS: F-K7: deploy killed at K7
+INFO F-K7: interrupted app=pilot-12 web=20261216-srs9-pilot-12 markers=['DEPLOY-INCOMPLETE.json'] triggers=[] service=running
+PASS: F-K7: deploy refuses while a marker exists
+PASS: F-K7: rollback refuses while a marker exists
+INFO F-K7 interrupted: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: F-K7 interrupted: no unauthorised Mandarin progress after a reboot in this state
+INFO F-K7: recover --apply rc=0: recovery marker: /home/graham/.cache/agent-tmp/p12re.tC49/stage/DEPLOY-INCOMPLETE.json | recovered: completed-forward deploy 20261217T051407Z (guards dropped, markers written; start service or rerun deploy) | recovery applied; service left stopped (rerun deploy or start verified service)
+PASS: F-K7: recover --apply succeeds
+INFO F-K7: after recovery app=pilot-12 web=20261216-srs9-pilot-12 markers=[] triggers=[] service=stopped
+INFO F-K7 after recovery: reboot serves 20261216-srs9-pilot-12; sign-in 200; English-only student Mandarin read 403 (Mandarin rows in DB 0)
+PASS: F-K7 after recovery: no unauthorised Mandarin progress after a reboot in this state
+PASS: F-K7: deploy --apply after recovery
+PASS: F-K7: candidate app live
+PASS: F-K7: live web 20261216-srs9-pilot-12
+PASS: F-K7: no incomplete markers
+PASS: F-K7: no rollback guards
+PASS: F-K7: serves 20261216-srs9-pilot-12
+PASS: F-K7: student signs in
+PASS: F-K7: English progress readable
+PASS: F-K7: Mandarin refused for the English-only student
+PASS: F-K7: one active primary enrolment per student
+PASS: F-K7: serves /student/tutorial.html
+PASS: F-K7: serves /courses/mandarin/student/tutorial.html
+PASS: F-K7: students and password hashes unchanged
+PASS: F-K7: progress rows unchanged (24)
+PASS: F-K7: forward recovery keeps the Pilot-11 rollback timestamp (F2)
+RESULT pass=63 fail=0 findings=0
+P12_RECOVER PASS

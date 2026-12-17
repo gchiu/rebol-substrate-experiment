@@ -1,0 +1,5 @@
+==== SMOKE
+PASS: SMOKE: production-mode deploy completes (smoke test passes)
+INFO SMOKE: after deploy app=pilot-12 web=20261216-srs9-pilot-12 markers=[] service=running
+RESULT pass=1 fail=0 findings=0
+P12_RECOVER PASS
