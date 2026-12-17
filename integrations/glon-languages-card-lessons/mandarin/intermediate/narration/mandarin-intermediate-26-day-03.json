@@ -1,0 +1,730 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-26-day-03",
+  "bundleHash": "a620568b",
+  "goals": {
+    "conversational": [
+      "用粤语说明做事、说话和写字的某种方式。",
+      "询问这样做是否合适，并用更委婉的方式提出建议。",
+      "用感叹句表达“这样做还嫌太……”的语气。"
+    ],
+    "grammar": [
+      "区分“咁”读 gam2 表示方式、读 gam3 表示程度。",
+      "掌握“咁＋動詞”和“咁嘅＋名詞”的常见结构。",
+      "用“得唔得呀”提问，用“好嗎”改成更委婉的问法。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "咁做",
+          "audio": "word-gam3-zou6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是这样做。请跟读一遍，注意声调。",
+          "audio": "nar-zh-da3aebe127"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "咁講",
+          "audio": "word-gam3-gong2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是这样说。请跟读一遍，注意声调。",
+          "audio": "nar-zh-829403a91a"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "咁寫",
+          "audio": "word-gam3-se2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是这样写。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8d520d0cfa"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "咁嘅",
+          "audio": "word-gam3-ge3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是这样的；这种。请跟读一遍，注意声调。",
+          "audio": "nar-zh-48ec18da9c"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "咁多",
+          "audio": "word-gam3-do1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是这么多。请跟读一遍，注意声调。",
+          "audio": "nar-zh-ed2292d592"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔好",
+          "audio": "word-m4-hou2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不要；别。请跟读一遍，注意声调。",
+          "audio": "nar-zh-1e838d022d"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "鍾意",
+          "audio": "word-zung1-ji3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是喜欢。请跟读一遍，注意声调。",
+          "audio": "nar-zh-eadeefd112"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "因為",
+          "audio": "word-jan1-wai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是因为。请跟读一遍，注意声调。",
+          "audio": "nar-zh-ca9f8e7476"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个词有两个读音，用处也不一样。",
+          "audio": "nar-zh-869ef7b18e"
+        },
+        {
+          "lang": "zh",
+          "text": "一个读音表示方式和种类，另一个读音放在形容词前表示程度。",
+          "audio": "nar-zh-ea9276d583"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "先听三个表示方式的粤语短语。",
+          "audio": "nar-zh-807e0a0497"
+        },
+        {
+          "lang": "zh",
+          "text": "它们分别表示这样做、这样说和这样写。",
+          "audio": "nar-zh-6d0c5e2526"
+        },
+        {
+          "lang": "yue",
+          "text": "咁做。",
+          "audio": "nar-yue-ff195f22d4"
+        },
+        {
+          "lang": "yue",
+          "text": "咁講。",
+          "audio": "咁講。"
+        },
+        {
+          "lang": "yue",
+          "text": "咁寫。",
+          "audio": "咁寫。"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个句子。",
+          "audio": "nar-zh-96166478a2"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个短语。",
+          "audio": "nar-zh-6ffd8cf629"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个短语。",
+          "audio": "nar-zh-6ffd8cf629"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "把这个词放在名词前面，可以表示种类或做法。",
+          "audio": "nar-zh-898616ec3b"
+        },
+        {
+          "lang": "zh",
+          "text": "示范短语分别说一种工作和一种汤。",
+          "audio": "nar-zh-55afc9ab2a"
+        },
+        {
+          "lang": "yue",
+          "text": "咁嘅工。",
+          "audio": "nar-yue-12df66ab3d"
+        },
+        {
+          "lang": "yue",
+          "text": "咁嘅湯。",
+          "audio": "nar-yue-24710cd7cd"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个问句。",
+          "audio": "nar-zh-aa38b7a519"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这一组练习把直接的问题改成更委婉的问法。",
+          "audio": "nar-zh-5d0c3f80da"
+        },
+        {
+          "lang": "zh",
+          "text": "两个问句意思相近，后一种听起来更客气。",
+          "audio": "nar-zh-02334b1b9f"
+        },
+        {
+          "lang": "yue",
+          "text": "咁做，得唔得呀？",
+          "audio": "nar-yue-9bf4c20ecb"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把听到的问句改成更委婉的问法。",
+          "audio": "nar-zh-81ae5422f7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "咁做，得唔得呀？",
+          "audio": "nar-yue-9bf4c20ecb"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把听到的问句改成更委婉的问法。",
+          "audio": "nar-zh-81ae5422f7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "咁講，得唔得呀？",
+          "audio": "nar-yue-ceca62dbb1"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把听到的问句改成更委婉的问法。",
+          "audio": "nar-zh-81ae5422f7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "咁寫，得唔得呀？",
+          "audio": "nar-yue-ad9ddd2cd7"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这一组练习表达一种抱怨：明明用了很少的量，对方还是嫌太重。",
+          "audio": "nar-zh-3ad2a3084e"
+        },
+        {
+          "lang": "zh",
+          "text": "示范句说的是味道太甜。",
+          "audio": "nar-zh-a5196870f7"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个感叹句。",
+          "audio": "nar-zh-fc5a81bc66"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个感叹句。",
+          "audio": "nar-zh-fc5a81bc66"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个感叹句。",
+          "audio": "nar-zh-fc5a81bc66"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个感叹句。",
+          "audio": "nar-zh-fc5a81bc66"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "当后面跟形容词时，这个词要读另一个声调，表示程度。",
+          "audio": "nar-zh-25cefe884b"
+        },
+        {
+          "lang": "zh",
+          "text": "示范短语表示这么多或者这么漂亮。",
+          "audio": "nar-zh-2ca8dcde8f"
+        },
+        {
+          "lang": "yue",
+          "text": "咁多。",
+          "audio": "nar-yue-c45a8f2cd3"
+        },
+        {
+          "lang": "yue",
+          "text": "咁靚。",
+          "audio": "nar-yue-f752f9f895"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个句子。",
+          "audio": "nar-zh-96166478a2"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个感叹句。",
+          "audio": "nar-zh-fc5a81bc66"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个感叹句。",
+          "audio": "nar-zh-fc5a81bc66"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个感叹句。",
+          "audio": "nar-zh-fc5a81bc66"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个感叹句。",
+          "audio": "nar-zh-fc5a81bc66"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把听到的问句改成更委婉的问法。",
+          "audio": "nar-zh-81ae5422f7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "咁打字，得唔得呀？",
+          "audio": "nar-yue-9211c97e15"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把听到的问句改成更委婉的问法。",
+          "audio": "nar-zh-81ae5422f7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "咁用，得唔得呀？",
+          "audio": "nar-yue-ad27555a5f"
+        }
+      ]
+    },
+    {
+      "slide": 42,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在做自由回答。",
+          "audio": "nar-zh-c82bb712da"
+        },
+        {
+          "lang": "zh",
+          "text": "示范句说喜欢用某种方式做事，因为这样比较快。",
+          "audio": "nar-zh-1de782eaff"
+        }
+      ]
+    },
+    {
+      "slide": 43,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出你喜欢的做法和理由。",
+          "audio": "nar-zh-703bbf5e6f"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-29-day-02",
+  "bundleHash": "fd984056",
+  "goals": {
+    "conversational": [
+      "听懂并跟读询问伤势和说明医生嘱咐的对话。",
+      "能用粤语说明某人因为不舒服或有事而没能去。",
+      "掌握用“以为”“添”等词补充语气和态度。"
+    ],
+    "grammar": [
+      "掌握“要 + 某人 + 动词”表示让别人做某事。",
+      "学会用“所以”连接原因和结果，使用“唔去得”表示不能去。",
+      "注意粤语否定词“唔”和完成体“咗”的用法。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "醫生",
+          "audio": "word-ji1-sang1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是医生。请跟读一遍，注意声调。",
+          "audio": "nar-zh-88d51a1e18"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "以為",
+          "audio": "word-ji5-wai4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是以为；误以为。请跟读一遍，注意声调。",
+          "audio": "nar-zh-18cd09795b"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "添",
+          "audio": "word-tim1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是还；另外；请跟读一遍，注意声调。",
+          "audio": "nar-zh-8e20cb1991"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "病",
+          "audio": "word-beng6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是生病；病。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8ae82d0051"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "頭痛",
+          "audio": "word-tau4-tung3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是头痛；头疼。请跟读一遍，注意声调。",
+          "audio": "nar-zh-d75ce19c0c"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "屋企",
+          "audio": "word-uk1-kei2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是家。请跟读一遍，注意声调。",
+          "audio": "nar-zh-7f09b653bf"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔舒服",
+          "audio": "word-m4-syu1-fuk6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不舒服；身体不适。请跟读一遍，注意声调。",
+          "audio": "nar-zh-4d8edf8b14"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "得閒",
+          "audio": "word-dak1-haan4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有空；得闲。请跟读一遍，注意声调。",
+          "audio": "nar-zh-82da479ceb"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "对话继续，张先生询问这起事故到底严不严重。",
+          "audio": "nar-zh-2ebeaf0030"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用带确认语气的粤语问句，问对方事情不严重吧。",
+          "audio": "nar-zh-2a20f4dd29"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语否认，并说明一开始自己以为情况很严重。",
+          "audio": "nar-zh-382cdab12a"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说明，最后敷上药之后，医生说伤者可以回家。",
+          "audio": "nar-zh-196fd175c1"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "语法二：表示使令时，在要字后面先放被要求的人，再放动作。",
+          "audio": "nar-zh-545fcd98fe"
+        },
+        {
+          "lang": "zh",
+          "text": "例如表示让对方等候很久，或者说明服药的要求，都是这种结构。",
+          "audio": "nar-zh-fe3165d7b1"
+        },
+        {
+          "lang": "yue",
+          "text": "要你等咗咁耐。",
+          "audio": "nar-yue-1730cc06c7"
+        },
+        {
+          "lang": "yue",
+          "text": "佢唔會要我去嘅。",
+          "audio": "fsi29c-s-f812424ef9"
+        },
+        {
+          "lang": "yue",
+          "text": "醫生要你食呢啲藥丸呀？",
+          "audio": "nar-yue-dfa76c44c2"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，对方不会强迫自己去。",
+          "audio": "nar-zh-f7ca934deb"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，对方并没有强迫自己去。",
+          "audio": "nar-zh-a0d1072297"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方，这些药丸是不是大夫要求他吃的。",
+          "audio": "nar-zh-0ec7c483d6"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习一：请用原因说明某人为什么不能去。",
+          "audio": "nar-zh-ec11e3ff16"
+        },
+        {
+          "lang": "zh",
+          "text": "句式是前面说原因，后面用表示不能去的粤语说法。",
+          "audio": "nar-zh-3da6672c12"
+        },
+        {
+          "lang": "yue",
+          "text": "佢唔得閒，所以唔去得。",
+          "audio": "nar-yue-3de57298d9"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，那个人身体不适，因此去不了。",
+          "audio": "nar-zh-f64b040bf2"
+        },
+        {
+          "lang": "yue",
+          "text": "唔舒服",
+          "audio": "word-m4-syu1-fuk6"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，那个人发烧，因此去不了。",
+          "audio": "nar-zh-dee74d4040"
+        },
+        {
+          "lang": "yue",
+          "text": "發燒",
+          "audio": "nar-yue-57cd0e78c7"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，那个人得了感冒，因此去不了。",
+          "audio": "nar-zh-fd5aa8cd76"
+        },
+        {
+          "lang": "yue",
+          "text": "傷風",
+          "audio": "nar-yue-32b8a3bdcf"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，那个人头疼，因此去不了。",
+          "audio": "nar-zh-fe6f7b1a84"
+        },
+        {
+          "lang": "yue",
+          "text": "頭痛",
+          "audio": "word-tau4-tung3"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，那个人身体不太好，因此去不了。",
+          "audio": "nar-zh-c771dc2220"
+        },
+        {
+          "lang": "yue",
+          "text": "有病",
+          "audio": "nar-yue-508d013985"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，那个人后来生病了，因此去不了。",
+          "audio": "nar-zh-256b380071"
+        },
+        {
+          "lang": "yue",
+          "text": "病咗",
+          "audio": "nar-yue-a3461441eb"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，那个人跌倒了并受伤，因此去不了。",
+          "audio": "nar-zh-0cacf675a0"
+        },
+        {
+          "lang": "yue",
+          "text": "跌親",
+          "audio": "nar-yue-2df9bdc9e5"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "对话里还有几个常用词：表示起初、最后、误以为，以及表示另外、还的用法。",
+          "audio": "nar-zh-90e69210af"
+        },
+        {
+          "lang": "zh",
+          "text": "请结合前面的句子记住它们的语序和语气。",
+          "audio": "nar-zh-22446a6eaa"
+        },
+        {
+          "lang": "yue",
+          "text": "初初我仲以為好危險添。",
+          "audio": "fsi29c-s-280843baab"
+        },
+        {
+          "lang": "yue",
+          "text": "收尾敷咗藥。",
+          "audio": "nar-yue-008333ceb1"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，一开始自己还以为情况很严重。",
+          "audio": "nar-zh-164c977431"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，最后医生表示伤者可以回家。",
+          "audio": "nar-zh-7a8b6f0810"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-9e02943154"
+        },
+        {
+          "lang": "yue",
+          "text": "你女朋友做咩呀？",
+          "audio": "nar-yue-7e3c4b0a2c"
+        }
+      ]
+    }
+  ]
+}

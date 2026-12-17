@@ -1,0 +1,293 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-27-day-02",
+  "bundle": "mandarin-intermediate-27-day-02",
+  "lessonTitle": "中级第 18 课：有的……有的……，哪种更难",
+  "objective": "本课继续讨论两种语言的难易和异同，学习用“有啲”表示“有的、一些”，以及“有啲……有啲……”表示“有的……有的……”。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "有啲",
+    "難啲",
+    "邊樣",
+    "識講",
+    "唔同",
+    "大分別",
+    "其實",
+    "淨係"
+  ],
+  "substitutionVariants": [
+    "對外國人嚟講，呢兩樣話，邊樣難啲呀？",
+    "我唔知噃，因為我淨係學過廣東話咋。",
+    "廣東話同國語又有咩唔同呀？",
+    "其實廣東話同國語又有好多好似嘅。",
+    "你即係話，廣東話同國語冇咩大分別囉噃？！",
+    "咁又唔係。不過三兩句好難講得完嘅。",
+    "有啲外國人識講廣東話。",
+    "有啲識講，但係唔識寫。",
+    "有啲人飲汽水，有啲人飲啤酒。",
+    "有啲餅好好食，有啲唔係幾好食。",
+    "你話佢似唔似爸爸呀？",
+    "佢好似外國人。",
+    "佢唔似外國人。"
+  ],
+  "goals": {
+    "conversational": [
+      "能比较普通话和粤语的难易，并说出自己的看法。",
+      "能用粤语表达“有的……有的……”，列举不同情况。",
+      "能谈论外国人学语言、饮料和点心的差别。"
+    ],
+    "grammar": [
+      "用“有啲”表示“有的、一些”，放在名词前或单独使用。",
+      "用“有啲……有啲……”列举不同类别，相当于“有的……有的……”。",
+      "注意“啲”和比较句里“難啲”的用法。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "你即係話，廣東話同國語冇咩大分別囉噃？！",
+      "id": "w:你即係話，廣東話同國語冇咩大分別囉噃？！",
+      "jyutping": "nei5 zik1 hai6 waa6 gwong2 dung1 waa2 tung4 gwok3 jyu5 mou5 me1 daai6 fan1 bit6 lo1 bo3",
+      "gloss": "你的意思是，广东话和国语没有什么大差别？！",
+      "pos": "句子",
+      "audio": "你即係話，廣東話同國語冇咩大分別囉噃？！"
+    },
+    {
+      "surface": "你話佢似唔似爸爸呀？",
+      "id": "w:你話佢似唔似爸爸呀？",
+      "jyutping": "nei5 waa6 keoi5 ci5 m4 ci5 baa4 baa1 aa3",
+      "gloss": "你看他像不像爸爸？",
+      "pos": "句子",
+      "audio": "你話佢似唔似爸爸呀？"
+    },
+    {
+      "surface": "佢唔似外國人。",
+      "id": "w:佢唔似外國人。",
+      "jyutping": "keoi5 m4 ci5 ngoi6 gwok3 jan4",
+      "gloss": "他不像外国人。",
+      "pos": "句子",
+      "audio": "佢唔似外國人。"
+    },
+    {
+      "surface": "佢好似外國人。",
+      "id": "w:佢好似外國人。",
+      "jyutping": "keoi5 hou2 ci5 ngoi6 gwok3 jan4",
+      "gloss": "他像外国人。",
+      "pos": "句子",
+      "audio": "佢好似外國人。"
+    },
+    {
+      "surface": "其實",
+      "id": "w:其實",
+      "jyutping": "kei4 sat6",
+      "gloss": "其实；事实上",
+      "pos": "副词",
+      "audio": "word-kei4-sat6"
+    },
+    {
+      "surface": "其實廣東話同國語又有好多好似嘅。",
+      "id": "w:其實廣東話同國語又有好多好似嘅。",
+      "jyutping": "kei4 sat6 gwong2 dung1 waa2 tung4 gwok3 jyu5 jau6 jau5 hou2 do1 hou2 ci5 ge3",
+      "gloss": "事实上，广东话和国语也有很多相似的地方。",
+      "pos": "句子",
+      "audio": "其實廣東話同國語又有好多好似嘅。"
+    },
+    {
+      "surface": "咁又唔係。不過三兩句好難講得完嘅。",
+      "id": "w:咁又唔係。不過三兩句好難講得完嘅。",
+      "jyutping": "gam3 jau6 m4 hai6 bat1 gwo3 saam1 loeng5 geoi3 hou2 naan4 gong2 dak1 jyun4 ge3",
+      "gloss": "那也不是。不过三言两语很难说得完。",
+      "pos": "句子",
+      "audio": "咁又唔係。不過三兩句好難講得完嘅。"
+    },
+    {
+      "surface": "唔同",
+      "id": "w:唔同",
+      "jyutping": "m4 tung4",
+      "gloss": "不同；不一样",
+      "pos": "短语",
+      "audio": "word-m4-tung4"
+    },
+    {
+      "surface": "大分別",
+      "id": "w:大分別",
+      "jyutping": "daai6 fan1 bit6",
+      "gloss": "很大的差别；大不同",
+      "pos": "短语",
+      "audio": "word-daai6-fan1-bit6"
+    },
+    {
+      "surface": "對外國人嚟講，呢兩樣話，邊樣難啲呀？",
+      "id": "w:對外國人嚟講，呢兩樣話，邊樣難啲呀？",
+      "jyutping": "deoi3 ngoi6 gwok3 jan4 lai4 gong2 ni1 loeng5 joeng6 waa6 bin1 joeng6 naan4 di1 aa3",
+      "gloss": "对外国人来说，这两种语言哪一种更难？",
+      "pos": "句子",
+      "audio": "對外國人嚟講，呢兩樣話，邊樣難啲呀？"
+    },
+    {
+      "surface": "廣東話同國語又有咩唔同呀？",
+      "id": "w:廣東話同國語又有咩唔同呀？",
+      "jyutping": "gwong2 dung1 waa2 tung4 gwok3 jyu5 jau6 jau5 me1 m4 tung4 aa3",
+      "gloss": "广东话和国语又有什么不同呢？",
+      "pos": "句子",
+      "audio": "廣東話同國語又有咩唔同呀？"
+    },
+    {
+      "surface": "我唔知噃，因為我淨係學過廣東話咋。",
+      "id": "w:我唔知噃，因為我淨係學過廣東話咋。",
+      "jyutping": "ngo5 m4 zi1 bo3 jan1 wai6 ngo5 zing6 hai6 hok6 gwo3 gwong2 dung1 waa2 zaa3",
+      "gloss": "我不知道，因为我只学过广东话。",
+      "pos": "句子",
+      "audio": "我唔知噃，因為我淨係學過廣東話咋。"
+    },
+    {
+      "surface": "有啲",
+      "id": "w:有啲",
+      "jyutping": "jau5 di1",
+      "gloss": "有一点；一些",
+      "pos": "副词",
+      "audio": "word-jau5-di1"
+    },
+    {
+      "surface": "有啲人飲汽水，有啲人飲啤酒。",
+      "id": "w:有啲人飲汽水，有啲人飲啤酒。",
+      "jyutping": "jau5 di1 jan4 jam2 hei3 seoi2 jau5 di1 jan4 jam2 be1 zau2",
+      "gloss": "有的人喝汽水，有的人喝啤酒。",
+      "pos": "句子",
+      "audio": "有啲人飲汽水，有啲人飲啤酒。"
+    },
+    {
+      "surface": "有啲外國人識講廣東話。",
+      "id": "w:有啲外國人識講廣東話。",
+      "jyutping": "jau5 di1 ngoi6 gwok3 jan4 sik1 gong2 gwong2 dung1 waa2",
+      "gloss": "有的外国人会说广东话。",
+      "pos": "句子",
+      "audio": "有啲外國人識講廣東話。"
+    },
+    {
+      "surface": "有啲識講，但係唔識寫。",
+      "id": "w:有啲識講，但係唔識寫。",
+      "jyutping": "jau5 di1 sik1 gong2 daan6 hai6 m4 sik1 se2",
+      "gloss": "有的会说，但是不会写。",
+      "pos": "句子",
+      "audio": "有啲識講，但係唔識寫。"
+    },
+    {
+      "surface": "有啲餅好好食，有啲唔係幾好食。",
+      "id": "w:有啲餅好好食，有啲唔係幾好食。",
+      "jyutping": "jau5 di1 beng2 hou2 hou2 sik6 jau5 di1 m4 hai6 gei2 hou2 sik6",
+      "gloss": "有的饼干很好吃，有的不太好吃。",
+      "pos": "句子",
+      "audio": "有啲餅好好食，有啲唔係幾好食。"
+    },
+    {
+      "surface": "淨係",
+      "id": "w:淨係",
+      "jyutping": "zing6 hai6",
+      "gloss": "只；仅仅",
+      "pos": "副词",
+      "audio": "word-zing6-hai6"
+    },
+    {
+      "surface": "識講",
+      "id": "w:識講",
+      "jyutping": "sik1 gong2",
+      "gloss": "会说",
+      "pos": "动词短语",
+      "audio": "word-sik1-gong2"
+    },
+    {
+      "surface": "邊樣",
+      "id": "w:邊樣",
+      "jyutping": "bin1 joeng6",
+      "gloss": "哪种；哪一样",
+      "pos": "短语",
+      "audio": "word-bin1-joeng6"
+    },
+    {
+      "surface": "難啲",
+      "id": "w:難啲",
+      "jyutping": "naan4 di1",
+      "gloss": "难一点；更难",
+      "pos": "短语",
+      "audio": "word-naan4-di1"
+    }
+  ],
+  "alignments": {
+    "有啲": [
+      "有啲"
+    ],
+    "難啲": [
+      "難啲"
+    ],
+    "邊樣": [
+      "邊樣"
+    ],
+    "識講": [
+      "識講"
+    ],
+    "唔同": [
+      "唔同"
+    ],
+    "大分別": [
+      "大分別"
+    ],
+    "其實": [
+      "其實"
+    ],
+    "淨係": [
+      "淨係"
+    ],
+    "對外國人嚟講，呢兩樣話，邊樣難啲呀？": [
+      "對外國人嚟講，呢兩樣話，邊樣難啲呀？"
+    ],
+    "我唔知噃，因為我淨係學過廣東話咋。": [
+      "我唔知噃，因為我淨係學過廣東話咋。"
+    ],
+    "廣東話同國語又有咩唔同呀？": [
+      "廣東話同國語又有咩唔同呀？"
+    ],
+    "其實廣東話同國語又有好多好似嘅。": [
+      "其實廣東話同國語又有好多好似嘅。"
+    ],
+    "你即係話，廣東話同國語冇咩大分別囉噃？！": [
+      "你即係話，廣東話同國語冇咩大分別囉噃？！"
+    ],
+    "咁又唔係。不過三兩句好難講得完嘅。": [
+      "咁又唔係。不過三兩句好難講得完嘅。"
+    ],
+    "有啲外國人識講廣東話。": [
+      "有啲外國人識講廣東話。"
+    ],
+    "有啲識講，但係唔識寫。": [
+      "有啲識講，但係唔識寫。"
+    ],
+    "有啲人飲汽水，有啲人飲啤酒。": [
+      "有啲人飲汽水，有啲人飲啤酒。"
+    ],
+    "有啲餅好好食，有啲唔係幾好食。": [
+      "有啲餅好好食，有啲唔係幾好食。"
+    ],
+    "你話佢似唔似爸爸呀？": [
+      "你話佢似唔似爸爸呀？"
+    ],
+    "佢好似外國人。": [
+      "佢好似外國人。"
+    ],
+    "佢唔似外國人。": [
+      "佢唔似外國人。"
+    ]
+  },
+  "charGlosses": {}
+}

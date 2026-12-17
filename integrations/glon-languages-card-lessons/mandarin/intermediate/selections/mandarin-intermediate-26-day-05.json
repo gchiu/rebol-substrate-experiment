@@ -1,0 +1,319 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-26-day-05",
+  "bundle": "mandarin-intermediate-26-day-05",
+  "lessonTitle": "中级第 13 课：如果坏了，我一定负责",
+  "objective": "学习用粤语表达责任：用“負責”承担或拒绝责任，用“壞咗添”报告电器或物品坏了。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "負責",
+    "負唔負責",
+    "如果",
+    "一定",
+    "爛咗",
+    "壞咗",
+    "整壞",
+    "冷氣機"
+  ],
+  "substitutionVariants": [
+    "如果爛咗，我一定負責。",
+    "如果爛咗，我唔負責㗎！",
+    "如果爛咗，你負唔負責㗎？",
+    "哎呀，個電話壞咗添！",
+    "哎呀，個雪櫃壞咗添！",
+    "哎呀，架車壞咗添！",
+    "哎呀，個冷氣機壞咗添！",
+    "哎呀，個收音機壞咗添！",
+    "哎呀，個打字機壞咗添！",
+    "邊個負責整打字機呀？",
+    "有間公司負責㗎。",
+    "如果皺咗，我一定負責。",
+    "如果辣撻咗，我一定負責。",
+    "如果壞咗，我一定負責。",
+    "如果整壞咗，我會負責。"
+  ],
+  "goals": {
+    "conversational": [
+      "学会用粤语表达愿意负责、拒绝负责和询问对方是否负责。",
+      "学会报告电话、冰箱、空调等东西坏了或出故障。",
+      "能在维修场景中问谁负责修理，并回答由哪家公司负责。",
+      "能结合具体情形，用“如果……我一定会负责”作出回应。"
+    ],
+    "grammar": [
+      "掌握“如果……（就）……”和“一定會／唔會……”的肯定与否定表达。",
+      "注意粤语用“唔”表示否定，句尾“㗎”加强语气。",
+      "认识完成体“咗”及句尾“添”表示“也、还”的用法。",
+      "注意“邊個”“整”“爛咗”“壞咗”等粤语用词与普通话的差异。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "一定",
+      "id": "w:一定",
+      "jyutping": "jat1 ding6",
+      "gloss": "一定；必定",
+      "pos": "副词",
+      "audio": "word-jat1-ding6"
+    },
+    {
+      "surface": "冷氣機",
+      "id": "w:冷氣機",
+      "jyutping": "laang5 hei3 gei1",
+      "gloss": "空调",
+      "pos": "名词",
+      "audio": "word-laang5-hei3-gei1"
+    },
+    {
+      "surface": "哎呀，個冷氣機壞咗添！",
+      "id": "w:哎呀，個冷氣機壞咗添！",
+      "jyutping": "aai1 jaa3 go3 laang5 hei3 gei1 waai6 zo2 tim1",
+      "gloss": "哎呀，空调也坏了！",
+      "pos": "句子",
+      "audio": "fsi26c-s-e175cd3e8b"
+    },
+    {
+      "surface": "哎呀，個打字機壞咗添！",
+      "id": "w:哎呀，個打字機壞咗添！",
+      "jyutping": "aai1 jaa3 go3 daa2 zi6 gei1 waai6 zo2 tim1",
+      "gloss": "哎呀，打字机也坏了！",
+      "pos": "句子",
+      "audio": "fsi26c-s-6b48232042"
+    },
+    {
+      "surface": "哎呀，個收音機壞咗添！",
+      "id": "w:哎呀，個收音機壞咗添！",
+      "jyutping": "aai1 jaa3 go3 sau1 jam1 gei1 waai6 zo2 tim1",
+      "gloss": "哎呀，收音机也坏了！",
+      "pos": "句子",
+      "audio": "fsi26c-s-7205c54c69"
+    },
+    {
+      "surface": "哎呀，個雪櫃壞咗添！",
+      "id": "w:哎呀，個雪櫃壞咗添！",
+      "jyutping": "aai1 jaa3 go3 syut3 gwai6 waai6 zo2 tim1",
+      "gloss": "哎呀，冰箱也坏了！",
+      "pos": "句子",
+      "audio": "哎呀，個雪櫃壞咗添！"
+    },
+    {
+      "surface": "哎呀，個電話壞咗添！",
+      "id": "w:哎呀，個電話壞咗添！",
+      "jyutping": "aai1 jaa3 go3 din6 waa2 waai6 zo2 tim1",
+      "gloss": "哎呀，电话也坏了！",
+      "pos": "句子",
+      "audio": "哎呀，個電話壞咗添！"
+    },
+    {
+      "surface": "哎呀，架車壞咗添！",
+      "id": "w:哎呀，架車壞咗添！",
+      "jyutping": "aai1 jaa3 gaa3 ce1 waai6 zo2 tim1",
+      "gloss": "哎呀，车子也坏了！",
+      "pos": "句子",
+      "audio": "哎呀，架車壞咗添！"
+    },
+    {
+      "surface": "壞咗",
+      "id": "w:壞咗",
+      "jyutping": "waai6 zo2",
+      "gloss": "坏了；出故障了",
+      "pos": "动词",
+      "audio": "word-waai6-zo2"
+    },
+    {
+      "surface": "如果",
+      "id": "w:如果",
+      "jyutping": "jyu4 gwo2",
+      "gloss": "如果",
+      "pos": "连词",
+      "audio": "word-jyu4-gwo2"
+    },
+    {
+      "surface": "如果壞咗，我一定負責。",
+      "id": "w:如果壞咗，我一定負責。",
+      "jyutping": "jyu4 gwo2 waai6 zo2 ngo5 jat1 ding6 fu6 zaak3",
+      "gloss": "如果坏了，我一定负责。",
+      "pos": "句子",
+      "audio": "fsi26c-s-ccf59e86c2"
+    },
+    {
+      "surface": "如果整壞咗，我會負責。",
+      "id": "w:如果整壞咗，我會負責。",
+      "jyutping": "jyu4 gwo2 zing2 waai6 zo2 ngo5 wui5 fu6 zaak3",
+      "gloss": "如果我弄坏了，我会负责。",
+      "pos": "句子",
+      "audio": "fsi26c-s-67fff028c7"
+    },
+    {
+      "surface": "如果爛咗，你負唔負責㗎？",
+      "id": "w:如果爛咗，你負唔負責㗎？",
+      "jyutping": "jyu4 gwo2 laan6 zo2 nei5 fu6 m4 fu6 zaak3 gaa3",
+      "gloss": "如果烂了，你负不负责？",
+      "pos": "句子",
+      "audio": "如果爛咗，你負唔負責㗎？"
+    },
+    {
+      "surface": "如果爛咗，我一定負責。",
+      "id": "w:如果爛咗，我一定負責。",
+      "jyutping": "jyu4 gwo2 laan6 zo2 ngo5 jat1 ding6 fu6 zaak3",
+      "gloss": "如果烂了，我一定负责。",
+      "pos": "句子",
+      "audio": "如果爛咗，我一定負責。"
+    },
+    {
+      "surface": "如果爛咗，我唔負責㗎！",
+      "id": "w:如果爛咗，我唔負責㗎！",
+      "jyutping": "jyu4 gwo2 laan6 zo2 ngo5 m4 fu6 zaak3 gaa3",
+      "gloss": "如果烂了，我不负责！",
+      "pos": "句子",
+      "audio": "如果爛咗，我唔負責㗎！"
+    },
+    {
+      "surface": "如果皺咗，我一定負責。",
+      "id": "w:如果皺咗，我一定負責。",
+      "jyutping": "jyu4 gwo2 zaau3 zo2 ngo5 jat1 ding6 fu6 zaak3",
+      "gloss": "如果皱了，我一定负责。",
+      "pos": "句子",
+      "audio": "fsi26c-s-bce89dfedc"
+    },
+    {
+      "surface": "如果辣撻咗，我一定負責。",
+      "id": "w:如果辣撻咗，我一定負責。",
+      "jyutping": "jyu4 gwo2 laat6 taat3 zo2 ngo5 jat1 ding6 fu6 zaak3",
+      "gloss": "如果弄脏了，我一定负责。",
+      "pos": "句子",
+      "audio": "fsi26c-s-8afc6c6dc9"
+    },
+    {
+      "surface": "整壞",
+      "id": "w:整壞",
+      "jyutping": "zing2 waai6",
+      "gloss": "弄坏；搞坏",
+      "pos": "动词",
+      "audio": "word-zing2-waai6"
+    },
+    {
+      "surface": "有間公司負責㗎。",
+      "id": "w:有間公司負責㗎。",
+      "jyutping": "jau5 gaan1 gung1 si1 fu6 zaak3 gaa3",
+      "gloss": "有一家公司负责。",
+      "pos": "句子",
+      "audio": "有間公司負責㗎。"
+    },
+    {
+      "surface": "爛咗",
+      "id": "w:爛咗",
+      "jyutping": "laan6 zo2",
+      "gloss": "坏了；烂了",
+      "pos": "动词",
+      "audio": "word-laan6-zo2"
+    },
+    {
+      "surface": "負唔負責",
+      "id": "w:負唔負責",
+      "jyutping": "fu6 m4 fu6 zaak3",
+      "gloss": "负不负责；要不要承担责任",
+      "pos": "短语",
+      "audio": "word-fu6-m4-fu6-zaak3"
+    },
+    {
+      "surface": "負責",
+      "id": "w:負責",
+      "jyutping": "fu6 zaak3",
+      "gloss": "负责",
+      "pos": "动词",
+      "audio": "word-fu6-zaak3"
+    },
+    {
+      "surface": "邊個負責整打字機呀？",
+      "id": "w:邊個負責整打字機呀？",
+      "jyutping": "bin1 go3 fu6 zaak3 zing2 daa2 zi6 gei1 aa3",
+      "gloss": "谁负责修打字机？",
+      "pos": "句子",
+      "audio": "邊個負責整打字機呀？"
+    }
+  ],
+  "alignments": {
+    "負責": [
+      "負責"
+    ],
+    "負唔負責": [
+      "負唔負責"
+    ],
+    "如果": [
+      "如果"
+    ],
+    "一定": [
+      "一定"
+    ],
+    "爛咗": [
+      "爛咗"
+    ],
+    "壞咗": [
+      "壞咗"
+    ],
+    "整壞": [
+      "整壞"
+    ],
+    "冷氣機": [
+      "冷氣機"
+    ],
+    "如果爛咗，我一定負責。": [
+      "如果爛咗，我一定負責。"
+    ],
+    "如果爛咗，我唔負責㗎！": [
+      "如果爛咗，我唔負責㗎！"
+    ],
+    "如果爛咗，你負唔負責㗎？": [
+      "如果爛咗，你負唔負責㗎？"
+    ],
+    "哎呀，個電話壞咗添！": [
+      "哎呀，個電話壞咗添！"
+    ],
+    "哎呀，個雪櫃壞咗添！": [
+      "哎呀，個雪櫃壞咗添！"
+    ],
+    "哎呀，架車壞咗添！": [
+      "哎呀，架車壞咗添！"
+    ],
+    "哎呀，個冷氣機壞咗添！": [
+      "哎呀，個冷氣機壞咗添！"
+    ],
+    "哎呀，個收音機壞咗添！": [
+      "哎呀，個收音機壞咗添！"
+    ],
+    "哎呀，個打字機壞咗添！": [
+      "哎呀，個打字機壞咗添！"
+    ],
+    "邊個負責整打字機呀？": [
+      "邊個負責整打字機呀？"
+    ],
+    "有間公司負責㗎。": [
+      "有間公司負責㗎。"
+    ],
+    "如果皺咗，我一定負責。": [
+      "如果皺咗，我一定負責。"
+    ],
+    "如果辣撻咗，我一定負責。": [
+      "如果辣撻咗，我一定負責。"
+    ],
+    "如果壞咗，我一定負責。": [
+      "如果壞咗，我一定負責。"
+    ],
+    "如果整壞咗，我會負責。": [
+      "如果整壞咗，我會負責。"
+    ]
+  },
+  "charGlosses": {}
+}

@@ -1,0 +1,353 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-30-day-07",
+  "bundle": "mandarin-intermediate-30-day-07",
+  "lessonTitle": "中级第 44 课：听力与口语练习",
+  "objective": "本课通过租房短对话和台风情境练习听力与口语复述，并复习本单元句型。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "廣東話",
+    "打麻雀",
+    "負責",
+    "電話",
+    "因為",
+    "點解",
+    "幾多",
+    "三號風球"
+  ],
+  "substitutionVariants": [
+    "三房兩廳。",
+    "連埋嘅，每個月一齊計。",
+    "好方便。",
+    "隨時都可以。",
+    "因為掛咗三號風球，一轉五號就冇車冇船。",
+    "同張小姐約好兩點一刻至兩點半喺碼頭見面。",
+    "佢屋企冇電話。",
+    "你又話去瞓？點解仲未瞓呀？",
+    "你喺邊度同馬小姐見面呀？",
+    "你學廣東話要俾幾多學費呀？",
+    "我聽聞張太約好去陳太度打麻雀。",
+    "租連唔連埋水費電費呀？",
+    "黃小姐冇電話——我點同佢聯絡呀？",
+    "我對打麻雀一竅不通。",
+    "就算你教我，我都係蠢嘅。",
+    "你放工之後，我哋喺香港大學圖書館見面啦。",
+    "劉生對呢件事負責呀？",
+    "打緊風喇，唔好出街喇，太危險喇。"
+  ],
+  "goals": {
+    "conversational": [
+      "能听懂租房短对话并回答关键信息问题。",
+      "能复述台风对话的主要内容。",
+      "能用粤语回答与日常生活相关的问题并作个人回应。"
+    ],
+    "grammar": [
+      "复习包括、让步、建议和反问等句型。",
+      "巩固时间、地点、学费和约见等表达。",
+      "练习在对话中自然使用语气词和完成体。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "三房兩廳。",
+      "id": "w:三房兩廳。",
+      "jyutping": "saam1 fong2 loeng5 teng1",
+      "gloss": "三间卧室、两个客厅。",
+      "pos": "句子",
+      "audio": "fsi30c-s-04f2cfbb51"
+    },
+    {
+      "surface": "三號風球",
+      "id": "w:三號風球",
+      "jyutping": "saam1 hou6 fung1 kau4",
+      "gloss": "三号风球",
+      "pos": "句子",
+      "audio": "fsi30c-s-a8809379f4"
+    },
+    {
+      "surface": "你又話去瞓？點解仲未瞓呀？",
+      "id": "w:你又話去瞓？點解仲未瞓呀？",
+      "jyutping": "nei5 jau6 waa6 heoi3 fan3 dim2 gaai2 zung6 mei6 fan3 aa3",
+      "gloss": "你不是说要去睡觉吗？怎么还没睡？",
+      "pos": "句子",
+      "audio": "fsi30c-s-3dbc0fda34"
+    },
+    {
+      "surface": "你喺邊度同馬小姐見面呀？",
+      "id": "w:你喺邊度同馬小姐見面呀？",
+      "jyutping": "nei5 hai2 bin1 dou6 tung4 maa5 siu2 ze2 gin3 min6 aa3",
+      "gloss": "你在哪里和马小姐见面？",
+      "pos": "句子",
+      "audio": "fsi30c-s-d29cd155dc"
+    },
+    {
+      "surface": "你學廣東話要俾幾多學費呀？",
+      "id": "w:你學廣東話要俾幾多學費呀？",
+      "jyutping": "nei5 hok6 gwong2 dung1 waa2 jiu3 bei2 gei2 do1 hok6 fai3 aa3",
+      "gloss": "你学广东话要付多少学费？",
+      "pos": "句子",
+      "audio": "fsi30c-s-a5c337aeb8"
+    },
+    {
+      "surface": "你放工之後，我哋喺香港大學圖書館見面啦。",
+      "id": "w:你放工之後，我哋喺香港大學圖書館見面啦。",
+      "jyutping": "nei5 fong3 gung1 zi1 hau6 ngo5 dei6 hai2 hoeng1 gong2 daai6 hok6 tou4 syu1 gun2 gin3 min6 laa1",
+      "gloss": "你下班以后，我们在香港大学图书馆见面吧。",
+      "pos": "句子",
+      "audio": "fsi30c-s-8f582c1804"
+    },
+    {
+      "surface": "佢屋企冇電話。",
+      "id": "w:佢屋企冇電話。",
+      "jyutping": "keoi5 uk1 kei2 mou5 din6 waa2",
+      "gloss": "她家里没有电话。",
+      "pos": "句子",
+      "audio": "fsi30c-s-0e86d3f7d1"
+    },
+    {
+      "surface": "劉生對呢件事負責呀？",
+      "id": "w:劉生對呢件事負責呀？",
+      "jyutping": "lau4 saang1 deoi3 ni1 gin6 si6 fu6 zaak3 aa3",
+      "gloss": "刘先生对这件事负责吗？",
+      "pos": "句子",
+      "audio": "fsi30c-s-3548262cc9"
+    },
+    {
+      "surface": "同張小姐約好兩點一刻至兩點半喺碼頭見面。",
+      "id": "w:同張小姐約好兩點一刻至兩點半喺碼頭見面。",
+      "jyutping": "tung4 zoeng1 siu2 ze2 joek3 hou2 loeng5 dim2 jat1 hak1 zi3 loeng5 dim2 bun3 hai2 maa5 tau4 gin3 min6",
+      "gloss": "他和张小姐约好两点一刻到两点半在码头见面。",
+      "pos": "句子",
+      "audio": "fsi30c-s-49f85711cc"
+    },
+    {
+      "surface": "因為",
+      "id": "w:因為",
+      "jyutping": "jan1 wai6",
+      "gloss": "因为",
+      "pos": "连词",
+      "audio": "word-jan1-wai6"
+    },
+    {
+      "surface": "因為掛咗三號風球，一轉五號就冇車冇船。",
+      "id": "w:因為掛咗三號風球，一轉五號就冇車冇船。",
+      "jyutping": "jan1 wai6 gwaa3 zo2 saam1 hou6 fung1 kau4 jat1 zyun3 ng5 hou6 zau6 mou5 ce1 mou5 syun4",
+      "gloss": "因为已经挂起三号风球，一旦改挂五号风球就没有车也没有船了。",
+      "pos": "句子",
+      "audio": "fsi30c-s-06d3e79741"
+    },
+    {
+      "surface": "好方便。",
+      "id": "w:好方便。",
+      "jyutping": "hou2 fong1 bin6",
+      "gloss": "很方便。",
+      "pos": "句子",
+      "audio": "fsi30c-s-66dd9f8825"
+    },
+    {
+      "surface": "就算你教我，我都係蠢嘅。",
+      "id": "w:就算你教我，我都係蠢嘅。",
+      "jyutping": "zau6 syun3 nei5 gaau3 ngo5 ngo5 dou1 hai6 ceon2 ge3",
+      "gloss": "就算你教我，我还是很笨。",
+      "pos": "句子",
+      "audio": "fsi30c-s-b821f11d7f"
+    },
+    {
+      "surface": "幾多",
+      "id": "w:幾多",
+      "jyutping": "gei2 do1",
+      "gloss": "多少",
+      "pos": "question",
+      "audio": "word-gei2-do1"
+    },
+    {
+      "surface": "廣東話",
+      "id": "w:廣東話",
+      "jyutping": "gwong2 dung1 waa2",
+      "gloss": "广东话；粤语",
+      "pos": "名词",
+      "audio": "word-gwong2-dung1-waa2"
+    },
+    {
+      "surface": "我對打麻雀一竅不通。",
+      "id": "w:我對打麻雀一竅不通。",
+      "jyutping": "ngo5 deoi3 daa2 maa4 zoek3 jat1 kiu3 bat1 tung1",
+      "gloss": "我对打麻将一窍不通。",
+      "pos": "句子",
+      "audio": "fsi30c-s-a4bd5b2550"
+    },
+    {
+      "surface": "我聽聞張太約好去陳太度打麻雀。",
+      "id": "w:我聽聞張太約好去陳太度打麻雀。",
+      "jyutping": "ngo5 teng1 man4 zoeng1 taai3 joek3 hou2 heoi3 can4 taai3 dou6 daa2 maa4 zoek3",
+      "gloss": "我听说张太太约好去陈太太家打麻将。",
+      "pos": "句子",
+      "audio": "fsi30c-s-3b6e234d9f"
+    },
+    {
+      "surface": "打緊風喇，唔好出街喇，太危險喇。",
+      "id": "w:打緊風喇，唔好出街喇，太危險喇。",
+      "jyutping": "daa2 gan2 fung1 laa3 m4 hou2 ceot1 gaai1 laa3 taai3 ngai4 him2 laa3",
+      "gloss": "正在刮台风，不要出门了，太危险了。",
+      "pos": "句子",
+      "audio": "fsi30c-s-0f81d47d32"
+    },
+    {
+      "surface": "打麻雀",
+      "id": "w:打麻雀",
+      "jyutping": "daa2 maa4 zoek3",
+      "gloss": "打麻将",
+      "pos": "verb phrase",
+      "audio": "word-daa2-maa4-zoek3"
+    },
+    {
+      "surface": "租連唔連埋水費電費呀？",
+      "id": "w:租連唔連埋水費電費呀？",
+      "jyutping": "zou1 lin4 m4 lin4 maai4 seoi2 fai3 din6 fai3 aa3",
+      "gloss": "租金包括水费和电费吗？",
+      "pos": "句子",
+      "audio": "fsi30c-s-0232949084"
+    },
+    {
+      "surface": "負責",
+      "id": "w:負責",
+      "jyutping": "fu6 zaak3",
+      "gloss": "负责",
+      "pos": "动词",
+      "audio": "word-fu6-zaak3"
+    },
+    {
+      "surface": "連埋嘅，每個月一齊計。",
+      "id": "w:連埋嘅，每個月一齊計。",
+      "jyutping": "lin4 maai4 ge3 mui5 go3 jyut6 jat1 cai4 gai3",
+      "gloss": "包括在内，每个月一起计算。",
+      "pos": "句子",
+      "audio": "fsi30c-s-311d99a332"
+    },
+    {
+      "surface": "隨時都可以。",
+      "id": "w:隨時都可以。",
+      "jyutping": "ceoi4 si4 dou1 ho2 ji5",
+      "gloss": "随时都可以。",
+      "pos": "句子",
+      "audio": "fsi30c-s-4bf777789b"
+    },
+    {
+      "surface": "電話",
+      "id": "w:電話",
+      "jyutping": "din6 waa2",
+      "gloss": "电话",
+      "pos": "名词",
+      "audio": "word-din6-waa2"
+    },
+    {
+      "surface": "黃小姐冇電話——我點同佢聯絡呀？",
+      "id": "w:黃小姐冇電話——我點同佢聯絡呀？",
+      "jyutping": "wong4 siu2 ze2 mou5 din6 waa2 ngo5 dim2 tung4 keoi5 lyun4 lok3 aa3",
+      "gloss": "黄小姐没有电话，我怎么和她联系？",
+      "pos": "句子",
+      "audio": "fsi30c-s-fc3b1ba450"
+    },
+    {
+      "surface": "點解",
+      "id": "w:點解",
+      "jyutping": "dim2 gaai2",
+      "gloss": "为什么",
+      "pos": "副词",
+      "audio": "word-dim2-gaai2"
+    }
+  ],
+  "alignments": {
+    "廣東話": [
+      "廣東話"
+    ],
+    "打麻雀": [
+      "打麻雀"
+    ],
+    "負責": [
+      "負責"
+    ],
+    "電話": [
+      "電話"
+    ],
+    "因為": [
+      "因為"
+    ],
+    "點解": [
+      "點解"
+    ],
+    "幾多": [
+      "幾多"
+    ],
+    "三號風球": [
+      "三號風球"
+    ],
+    "三房兩廳。": [
+      "三房兩廳。"
+    ],
+    "連埋嘅，每個月一齊計。": [
+      "連埋嘅，每個月一齊計。"
+    ],
+    "好方便。": [
+      "好方便。"
+    ],
+    "隨時都可以。": [
+      "隨時都可以。"
+    ],
+    "因為掛咗三號風球，一轉五號就冇車冇船。": [
+      "因為掛咗三號風球，一轉五號就冇車冇船。"
+    ],
+    "同張小姐約好兩點一刻至兩點半喺碼頭見面。": [
+      "同張小姐約好兩點一刻至兩點半喺碼頭見面。"
+    ],
+    "佢屋企冇電話。": [
+      "佢屋企冇電話。"
+    ],
+    "你又話去瞓？點解仲未瞓呀？": [
+      "你又話去瞓？點解仲未瞓呀？"
+    ],
+    "你喺邊度同馬小姐見面呀？": [
+      "你喺邊度同馬小姐見面呀？"
+    ],
+    "你學廣東話要俾幾多學費呀？": [
+      "你學廣東話要俾幾多學費呀？"
+    ],
+    "我聽聞張太約好去陳太度打麻雀。": [
+      "我聽聞張太約好去陳太度打麻雀。"
+    ],
+    "租連唔連埋水費電費呀？": [
+      "租連唔連埋水費電費呀？"
+    ],
+    "黃小姐冇電話——我點同佢聯絡呀？": [
+      "黃小姐冇電話——我點同佢聯絡呀？"
+    ],
+    "我對打麻雀一竅不通。": [
+      "我對打麻雀一竅不通。"
+    ],
+    "就算你教我，我都係蠢嘅。": [
+      "就算你教我，我都係蠢嘅。"
+    ],
+    "你放工之後，我哋喺香港大學圖書館見面啦。": [
+      "你放工之後，我哋喺香港大學圖書館見面啦。"
+    ],
+    "劉生對呢件事負責呀？": [
+      "劉生對呢件事負責呀？"
+    ],
+    "打緊風喇，唔好出街喇，太危險喇。": [
+      "打緊風喇，唔好出街喇，太危險喇。"
+    ]
+  },
+  "charGlosses": {}
+}

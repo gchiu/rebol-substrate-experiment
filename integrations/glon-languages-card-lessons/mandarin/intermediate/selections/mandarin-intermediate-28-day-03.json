@@ -1,0 +1,291 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-28-day-03",
+  "bundle": "mandarin-intermediate-28-day-03",
+  "lessonTitle": "中级第 26 课：除此之外",
+  "objective": "本课学习“除咗…之外”表示“除了……之外”，并练习否定句加疑问词表示“什么/哪里都不……”的用法。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "除咗",
+    "之外",
+    "廣東話",
+    "識講",
+    "鍾意",
+    "炒飯",
+    "樣樣",
+    "搵唔到"
+  ],
+  "substitutionVariants": [
+    "除咗美國之外，我仲去過日本㗎。",
+    "除咗王生之外，你仲識邊個呀？",
+    "除咗廣東話之外，你仲識講咩話呀？",
+    "除咗紅色之外，你仲鍾意咩色呀？",
+    "除咗美國之外，我邊度都未去過。",
+    "除咗炒飯之外，我咩都冇食。",
+    "除咗筆之外，我咩都搵唔到。",
+    "除咗睇書之外，我咩都冇做。",
+    "除咗游泳之外，我樣樣都鍾意。",
+    "除咗牛肉之外，佢樣樣肉都食。",
+    "除咗牛肉之外，佢咩肉都唔食。",
+    "除咗啤酒之外，佢咩酒都唔鍾意飲。",
+    "除咗廣東話之外，佢咩話都唔識講。"
+  ],
+  "goals": {
+    "conversational": [
+      "说自己除某件事之外还做过什么，或者还认识谁。",
+      "表达除了某样东西之外，别的都没有做过、没去过或找不到。"
+    ],
+    "grammar": [
+      "掌握“除咗…之外”表示“除了……之外”的用法。",
+      "掌握“否定词 + 疑问词 + 都……”表示完全否定的句式。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "之外",
+      "id": "w:之外",
+      "jyutping": "zi1 ngoi6",
+      "gloss": "……之外",
+      "pos": "短语",
+      "audio": "word-zi1-ngoi6"
+    },
+    {
+      "surface": "廣東話",
+      "id": "w:廣東話",
+      "jyutping": "gwong2 dung1 waa2",
+      "gloss": "广东话；粤语",
+      "pos": "名词",
+      "audio": "word-gwong2-dung1-waa2"
+    },
+    {
+      "surface": "搵唔到",
+      "id": "w:搵唔到",
+      "jyutping": "wan2 m4 dou2",
+      "gloss": "找不到",
+      "pos": "短语",
+      "audio": "word-wan2-m4-dou2"
+    },
+    {
+      "surface": "樣樣",
+      "id": "w:樣樣",
+      "jyutping": "joeng6 joeng6",
+      "gloss": "样样；每一样",
+      "pos": "代词",
+      "audio": "word-joeng6-joeng6"
+    },
+    {
+      "surface": "炒飯",
+      "id": "w:炒飯",
+      "jyutping": "caau2 faan6",
+      "gloss": "炒饭",
+      "pos": "名词",
+      "audio": "word-caau2-faan6"
+    },
+    {
+      "surface": "識講",
+      "id": "w:識講",
+      "jyutping": "sik1 gong2",
+      "gloss": "会说",
+      "pos": "动词短语",
+      "audio": "word-sik1-gong2"
+    },
+    {
+      "surface": "鍾意",
+      "id": "w:鍾意",
+      "jyutping": "zung1 ji3",
+      "gloss": "喜欢",
+      "pos": "动词",
+      "audio": "word-zung1-ji3"
+    },
+    {
+      "surface": "除咗",
+      "id": "w:除咗",
+      "jyutping": "ceoi4 zo2",
+      "gloss": "除了",
+      "pos": "介词",
+      "audio": "word-ceoi4-zo2"
+    },
+    {
+      "surface": "除咗啤酒之外，佢咩酒都唔鍾意飲。",
+      "id": "w:除咗啤酒之外，佢咩酒都唔鍾意飲。",
+      "jyutping": "ceoi4 zo2 be1 zau2 zi1 ngoi6 keoi5 me1 zau2 dou1 m4 zung1 ji3 jam2",
+      "gloss": "除了啤酒，他什么酒都不喜欢喝。",
+      "pos": "句子",
+      "audio": "除咗啤酒之外，佢咩酒都唔鍾意飲。"
+    },
+    {
+      "surface": "除咗廣東話之外，你仲識講咩話呀？",
+      "id": "w:除咗廣東話之外，你仲識講咩話呀？",
+      "jyutping": "ceoi4 zo2 gwong2 dung1 waa2 zi1 ngoi6 nei5 zung6 sik1 gong2 me1 waa6 aa3",
+      "gloss": "除了粤语，你还会说哪些语言？",
+      "pos": "句子",
+      "audio": "除咗廣東話之外，你仲識講咩話呀？"
+    },
+    {
+      "surface": "除咗廣東話之外，佢咩話都唔識講。",
+      "id": "w:除咗廣東話之外，佢咩話都唔識講。",
+      "jyutping": "ceoi4 zo2 gwong2 dung1 waa2 zi1 ngoi6 keoi5 me1 waa6 dou1 m4 sik1 gong2",
+      "gloss": "除了粤语，他什么话都不会说。",
+      "pos": "句子",
+      "audio": "除咗廣東話之外，佢咩話都唔識講。"
+    },
+    {
+      "surface": "除咗游泳之外，我樣樣都鍾意。",
+      "id": "w:除咗游泳之外，我樣樣都鍾意。",
+      "jyutping": "ceoi4 zo2 jau4 wing6 zi1 ngoi6 ngo5 joeng6 joeng6 dou1 zung1 ji3",
+      "gloss": "除了游泳，我什么都喜欢。",
+      "pos": "句子",
+      "audio": "除咗游泳之外，我樣樣都鍾意。"
+    },
+    {
+      "surface": "除咗炒飯之外，我咩都冇食。",
+      "id": "w:除咗炒飯之外，我咩都冇食。",
+      "jyutping": "ceoi4 zo2 caau2 faan6 zi1 ngoi6 ngo5 me1 dou1 mou5 sik6",
+      "gloss": "除了炒饭，我什么都没吃。",
+      "pos": "句子",
+      "audio": "除咗炒飯之外，我咩都冇食。"
+    },
+    {
+      "surface": "除咗牛肉之外，佢咩肉都唔食。",
+      "id": "w:除咗牛肉之外，佢咩肉都唔食。",
+      "jyutping": "ceoi4 zo2 ngau4 juk6 zi1 ngoi6 keoi5 me1 juk6 dou1 m4 sik6",
+      "gloss": "除了牛肉，他什么肉都不吃。",
+      "pos": "句子",
+      "audio": "除咗牛肉之外，佢咩肉都唔食。"
+    },
+    {
+      "surface": "除咗牛肉之外，佢樣樣肉都食。",
+      "id": "w:除咗牛肉之外，佢樣樣肉都食。",
+      "jyutping": "ceoi4 zo2 ngau4 juk6 zi1 ngoi6 keoi5 joeng6 joeng6 juk6 dou1 sik6",
+      "gloss": "除了牛肉，他什么肉都吃。",
+      "pos": "句子",
+      "audio": "除咗牛肉之外，佢樣樣肉都食。"
+    },
+    {
+      "surface": "除咗王生之外，你仲識邊個呀？",
+      "id": "w:除咗王生之外，你仲識邊個呀？",
+      "jyutping": "ceoi4 zo2 wong4 saang1 zi1 ngoi6 nei5 zung6 sik1 bin1 go3 aa3",
+      "gloss": "除了王先生，你还认识谁？",
+      "pos": "句子",
+      "audio": "除咗王生之外，你仲識邊個呀？"
+    },
+    {
+      "surface": "除咗睇書之外，我咩都冇做。",
+      "id": "w:除咗睇書之外，我咩都冇做。",
+      "jyutping": "ceoi4 zo2 tai2 syu1 zi1 ngoi6 ngo5 me1 dou1 mou5 zou6",
+      "gloss": "除了看书，我什么都没做。",
+      "pos": "句子",
+      "audio": "除咗睇書之外，我咩都冇做。"
+    },
+    {
+      "surface": "除咗筆之外，我咩都搵唔到。",
+      "id": "w:除咗筆之外，我咩都搵唔到。",
+      "jyutping": "ceoi4 zo2 bat1 zi1 ngoi6 ngo5 me1 dou1 wan2 m4 dou2",
+      "gloss": "除了笔，我什么都找不到。",
+      "pos": "句子",
+      "audio": "除咗筆之外，我咩都搵唔到。"
+    },
+    {
+      "surface": "除咗紅色之外，你仲鍾意咩色呀？",
+      "id": "w:除咗紅色之外，你仲鍾意咩色呀？",
+      "jyutping": "ceoi4 zo2 hung4 sik1 zi1 ngoi6 nei5 zung6 zung1 ji3 me1 sik1 aa3",
+      "gloss": "除了红色，你还喜欢什么颜色？",
+      "pos": "句子",
+      "audio": "除咗紅色之外，你仲鍾意咩色呀？"
+    },
+    {
+      "surface": "除咗美國之外，我仲去過日本㗎。",
+      "id": "w:除咗美國之外，我仲去過日本㗎。",
+      "jyutping": "ceoi4 zo2 mei5 gwok3 zi1 ngoi6 ngo5 zung6 heoi3 gwo3 jat6 bun2 gaa3",
+      "gloss": "除了美国，我还去过日本。",
+      "pos": "句子",
+      "audio": "除咗美國之外，我仲去過日本㗎。"
+    },
+    {
+      "surface": "除咗美國之外，我邊度都未去過。",
+      "id": "w:除咗美國之外，我邊度都未去過。",
+      "jyutping": "ceoi4 zo2 mei5 gwok3 zi1 ngoi6 ngo5 bin1 dou6 dou1 mei6 heoi3 gwo3",
+      "gloss": "除了美国，我哪里都没去过。",
+      "pos": "句子",
+      "audio": "除咗美國之外，我邊度都未去過。"
+    }
+  ],
+  "alignments": {
+    "除咗": [
+      "除咗"
+    ],
+    "之外": [
+      "之外"
+    ],
+    "廣東話": [
+      "廣東話"
+    ],
+    "識講": [
+      "識講"
+    ],
+    "鍾意": [
+      "鍾意"
+    ],
+    "炒飯": [
+      "炒飯"
+    ],
+    "樣樣": [
+      "樣樣"
+    ],
+    "搵唔到": [
+      "搵唔到"
+    ],
+    "除咗美國之外，我仲去過日本㗎。": [
+      "除咗美國之外，我仲去過日本㗎。"
+    ],
+    "除咗王生之外，你仲識邊個呀？": [
+      "除咗王生之外，你仲識邊個呀？"
+    ],
+    "除咗廣東話之外，你仲識講咩話呀？": [
+      "除咗廣東話之外，你仲識講咩話呀？"
+    ],
+    "除咗紅色之外，你仲鍾意咩色呀？": [
+      "除咗紅色之外，你仲鍾意咩色呀？"
+    ],
+    "除咗美國之外，我邊度都未去過。": [
+      "除咗美國之外，我邊度都未去過。"
+    ],
+    "除咗炒飯之外，我咩都冇食。": [
+      "除咗炒飯之外，我咩都冇食。"
+    ],
+    "除咗筆之外，我咩都搵唔到。": [
+      "除咗筆之外，我咩都搵唔到。"
+    ],
+    "除咗睇書之外，我咩都冇做。": [
+      "除咗睇書之外，我咩都冇做。"
+    ],
+    "除咗游泳之外，我樣樣都鍾意。": [
+      "除咗游泳之外，我樣樣都鍾意。"
+    ],
+    "除咗牛肉之外，佢樣樣肉都食。": [
+      "除咗牛肉之外，佢樣樣肉都食。"
+    ],
+    "除咗牛肉之外，佢咩肉都唔食。": [
+      "除咗牛肉之外，佢咩肉都唔食。"
+    ],
+    "除咗啤酒之外，佢咩酒都唔鍾意飲。": [
+      "除咗啤酒之外，佢咩酒都唔鍾意飲。"
+    ],
+    "除咗廣東話之外，佢咩話都唔識講。": [
+      "除咗廣東話之外，佢咩話都唔識講。"
+    ]
+  },
+  "charGlosses": {}
+}

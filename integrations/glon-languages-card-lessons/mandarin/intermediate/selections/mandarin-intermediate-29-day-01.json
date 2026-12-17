@@ -1,0 +1,361 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-29-day-01",
+  "bundle": "mandarin-intermediate-29-day-01",
+  "lessonTitle": "中级第 31 课：被车撞了",
+  "objective": "本课学习交通事故对话的开头，掌握用“俾 + 施事 + 动词”表示被动，说明某人遭遇了什么。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "女朋友",
+    "醫院",
+    "電話",
+    "鎖匙",
+    "櫃桶",
+    "整爛",
+    "打爛",
+    "遲到"
+  ],
+  "substitutionVariants": [
+    "張生，要你等咗咁耐，真係唔好意思喇。",
+    "唔緊要。",
+    "我怕發生咗咩事。",
+    "但係我知你好少遲到嘅，我怕發生咗咩事啫。",
+    "係呀。",
+    "我女朋友俾車撞親，入咗醫院呀。",
+    "係呀！幾時呀？",
+    "頭先我哋放工嗰陣啫。",
+    "個細路仔俾車撞親。",
+    "隻錶俾人整爛咗。",
+    "隻羹俾人打爛咗。",
+    "條鎖匙俾人整壞咗。",
+    "個櫃桶俾人整爛咗。",
+    "個電話俾人跌壞咗。",
+    "我女朋友俾車撞親，入咗醫院。",
+    "要你等咗咁耐，真係唔好意思喇。"
+  ],
+  "goals": {
+    "conversational": [
+      "听懂并跟读事故对话的开头，学会为迟到道歉和询问时间。",
+      "用粤语说明某人被车撞到、被送去医院等经过。",
+      "在角色扮演中完成道歉、解释和追问。"
+    ],
+    "grammar": [
+      "掌握“俾 + 施事 + 动词”的被动句式，动词形式不变。",
+      "注意粤语用“咗”表示动作完成，相当于普通话的“了”。",
+      "区分“撞親”和“整爛、打爛”等结果补语的用法。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "但係我知你好少遲到嘅，我怕發生咗咩事啫。",
+      "id": "w:但係我知你好少遲到嘅，我怕發生咗咩事啫。",
+      "jyutping": "daan6 hai6 ngo5 zi1 nei5 hou2 siu2 ci4 dou3 ge3 ngo5 paa3 faat3 saang1 zo2 me1 si6 ze1",
+      "gloss": "但我知道你很少迟到，所以怕出了什么事。",
+      "pos": "句子",
+      "audio": "fsi29c-s-42dac9e2e3"
+    },
+    {
+      "surface": "係呀。",
+      "id": "w:係呀。",
+      "jyutping": "hai6 aa3",
+      "gloss": "是的。",
+      "pos": "句子",
+      "audio": "fsi29c-s-e52cf88038"
+    },
+    {
+      "surface": "係呀！幾時呀？",
+      "id": "w:係呀！幾時呀？",
+      "jyutping": "hai6 aa3 gei2 si4 aa3",
+      "gloss": "真的！什么时候？",
+      "pos": "句子",
+      "audio": "fsi29c-s-9e8fe2588f"
+    },
+    {
+      "surface": "俾車",
+      "id": "w:俾車",
+      "jyutping": "bei2 ce1",
+      "gloss": "被车",
+      "pos": "短语",
+      "audio": ""
+    },
+    {
+      "surface": "個櫃桶俾人整爛咗。",
+      "id": "w:個櫃桶俾人整爛咗。",
+      "jyutping": "go3 gwai6 tung2 bei2 jan4 zing2 laan6 zo2",
+      "gloss": "那个抽屉被人砸坏了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-34caefc8ee"
+    },
+    {
+      "surface": "個細路仔俾車撞親。",
+      "id": "w:個細路仔俾車撞親。",
+      "jyutping": "go3 sai3 lou5 zai2 bei2 ce1 zong6 can1",
+      "gloss": "那个小孩被车撞了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-e5108c0a20"
+    },
+    {
+      "surface": "個電話俾人跌壞咗。",
+      "id": "w:個電話俾人跌壞咗。",
+      "jyutping": "go3 din6 waa2 bei2 jan4 dit3 waai6 zo2",
+      "gloss": "那部电话被人摔坏了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-b9461a521f"
+    },
+    {
+      "surface": "入咗醫院",
+      "id": "w:入咗醫院",
+      "jyutping": "jap6 zo2 ji1 jyun2",
+      "gloss": "进了医院",
+      "pos": "短语",
+      "audio": ""
+    },
+    {
+      "surface": "唔緊要。",
+      "id": "w:唔緊要。",
+      "jyutping": "m4 gan2 jiu3",
+      "gloss": "没关系。",
+      "pos": "句子",
+      "audio": "fsi29c-s-e3e779bbe7"
+    },
+    {
+      "surface": "女朋友",
+      "id": "w:女朋友",
+      "jyutping": "neoi5 pang4 jau5",
+      "gloss": "女朋友",
+      "pos": "名词",
+      "audio": "word-neoi5-pang4-jau5"
+    },
+    {
+      "surface": "張生，要你等咗咁耐，真係唔好意思喇。",
+      "id": "w:張生，要你等咗咁耐，真係唔好意思喇。",
+      "jyutping": "zoeng1 saang1 jiu3 nei5 dang2 zo2 gam3 noi6 zan1 hai6 m4 hou2 ji3 si1 laa3",
+      "gloss": "张先生，让您等了这么久，真不好意思。",
+      "pos": "句子",
+      "audio": "fsi29c-s-82b255d60c"
+    },
+    {
+      "surface": "我女朋友",
+      "id": "w:我女朋友",
+      "jyutping": "ngo5 neoi5 pang4 jau5",
+      "gloss": "我女朋友",
+      "pos": "noun phrase",
+      "audio": ""
+    },
+    {
+      "surface": "我女朋友俾車撞親，入咗醫院。",
+      "id": "w:我女朋友俾車撞親，入咗醫院。",
+      "jyutping": "ngo5 neoi5 pang4 jau5 bei2 ce1 zong6 can1 jap6 zo2 ji1 jyun2",
+      "gloss": "我女朋友被车撞了，进了医院。",
+      "pos": "句子",
+      "audio": "fsi29c-s-46a4a86f07"
+    },
+    {
+      "surface": "我女朋友俾車撞親，入咗醫院呀。",
+      "id": "w:我女朋友俾車撞親，入咗醫院呀。",
+      "jyutping": "ngo5 neoi5 pang4 jau5 bei2 ce1 zong6 can1 jap6 zo2 ji1 jyun2 aa3",
+      "gloss": "我女朋友被车撞了，进了医院。",
+      "pos": "句子",
+      "audio": "fsi29c-s-96272642eb"
+    },
+    {
+      "surface": "我怕發生咗咩事。",
+      "id": "w:我怕發生咗咩事。",
+      "jyutping": "ngo5 paa3 faat3 saang1 zo2 me1 si6",
+      "gloss": "我怕出了什么事。",
+      "pos": "句子",
+      "audio": "fsi29c-s-729cebb244"
+    },
+    {
+      "surface": "打爛",
+      "id": "w:打爛",
+      "jyutping": "daa2 laan6",
+      "gloss": "打破；砸坏",
+      "pos": "动词",
+      "audio": "word-daa2-laan6"
+    },
+    {
+      "surface": "撞親",
+      "id": "w:撞親",
+      "jyutping": "zong6 can1",
+      "gloss": "撞到；撞伤",
+      "pos": "动词",
+      "audio": ""
+    },
+    {
+      "surface": "整爛",
+      "id": "w:整爛",
+      "jyutping": "zing2 laan6",
+      "gloss": "弄坏；打烂",
+      "pos": "动词",
+      "audio": "word-zing2-laan6"
+    },
+    {
+      "surface": "條鎖匙俾人整壞咗。",
+      "id": "w:條鎖匙俾人整壞咗。",
+      "jyutping": "tiu4 so2 si4 bei2 jan4 zing2 waai6 zo2",
+      "gloss": "那把钥匙被人弄坏了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-e8799727eb"
+    },
+    {
+      "surface": "櫃桶",
+      "id": "w:櫃桶",
+      "jyutping": "gwai6 tung2",
+      "gloss": "抽屉",
+      "pos": "名词",
+      "audio": "word-gwai6-tung2"
+    },
+    {
+      "surface": "要你等咗咁耐，真係唔好意思喇。",
+      "id": "w:要你等咗咁耐，真係唔好意思喇。",
+      "jyutping": "jiu3 nei5 dang2 zo2 gam3 noi6 zan1 hai6 m4 hou2 ji3 si1 laa3",
+      "gloss": "让你等了这么久，真不好意思。",
+      "pos": "句子",
+      "audio": "fsi29c-s-29d6f0c571"
+    },
+    {
+      "surface": "遲到",
+      "id": "w:遲到",
+      "jyutping": "ci4 dou3",
+      "gloss": "迟到",
+      "pos": "动词",
+      "audio": "word-ci4-dou3"
+    },
+    {
+      "surface": "醫院",
+      "id": "w:醫院",
+      "jyutping": "ji1 jyun2",
+      "gloss": "医院",
+      "pos": "名词",
+      "audio": "word-ji1-jyun2"
+    },
+    {
+      "surface": "鎖匙",
+      "id": "w:鎖匙",
+      "jyutping": "so2 si4",
+      "gloss": "钥匙",
+      "pos": "名词",
+      "audio": "word-so2-si4"
+    },
+    {
+      "surface": "隻羹俾人打爛咗。",
+      "id": "w:隻羹俾人打爛咗。",
+      "jyutping": "zek3 gang1 bei2 jan4 daa2 laan6 zo2",
+      "gloss": "那只汤匙被人打坏了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-bc9a334e07"
+    },
+    {
+      "surface": "隻錶俾人整爛咗。",
+      "id": "w:隻錶俾人整爛咗。",
+      "jyutping": "zek3 biu1 bei2 jan4 zing2 laan6 zo2",
+      "gloss": "那块手表被人弄坏了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-78da77980e"
+    },
+    {
+      "surface": "電話",
+      "id": "w:電話",
+      "jyutping": "din6 waa2",
+      "gloss": "电话",
+      "pos": "名词",
+      "audio": "word-din6-waa2"
+    },
+    {
+      "surface": "頭先我哋放工嗰陣啫。",
+      "id": "w:頭先我哋放工嗰陣啫。",
+      "jyutping": "tau4 sin1 ngo5 dei6 fong3 gung1 go2 zan6 ze1",
+      "gloss": "就是刚才我们下班的时候。",
+      "pos": "句子",
+      "audio": "fsi29c-s-08878e82eb"
+    }
+  ],
+  "alignments": {
+    "女朋友": [
+      "女朋友"
+    ],
+    "醫院": [
+      "醫院"
+    ],
+    "電話": [
+      "電話"
+    ],
+    "鎖匙": [
+      "鎖匙"
+    ],
+    "櫃桶": [
+      "櫃桶"
+    ],
+    "整爛": [
+      "整爛"
+    ],
+    "打爛": [
+      "打爛"
+    ],
+    "遲到": [
+      "遲到"
+    ],
+    "張生，要你等咗咁耐，真係唔好意思喇。": [
+      "張生，要你等咗咁耐，真係唔好意思喇。"
+    ],
+    "唔緊要。": [
+      "唔緊要。"
+    ],
+    "我怕發生咗咩事。": [
+      "我怕發生咗咩事。"
+    ],
+    "但係我知你好少遲到嘅，我怕發生咗咩事啫。": [
+      "但係我知你好少遲到嘅，我怕發生咗咩事啫。"
+    ],
+    "係呀。": [
+      "係呀。"
+    ],
+    "我女朋友俾車撞親，入咗醫院呀。": [
+      "我女朋友俾車撞親，入咗醫院呀。"
+    ],
+    "係呀！幾時呀？": [
+      "係呀！幾時呀？"
+    ],
+    "頭先我哋放工嗰陣啫。": [
+      "頭先我哋放工嗰陣啫。"
+    ],
+    "個細路仔俾車撞親。": [
+      "個細路仔俾車撞親。"
+    ],
+    "隻錶俾人整爛咗。": [
+      "隻錶俾人整爛咗。"
+    ],
+    "隻羹俾人打爛咗。": [
+      "隻羹俾人打爛咗。"
+    ],
+    "條鎖匙俾人整壞咗。": [
+      "條鎖匙俾人整壞咗。"
+    ],
+    "個櫃桶俾人整爛咗。": [
+      "個櫃桶俾人整爛咗。"
+    ],
+    "個電話俾人跌壞咗。": [
+      "個電話俾人跌壞咗。"
+    ],
+    "我女朋友俾車撞親，入咗醫院。": [
+      "我女朋友俾車撞親，入咗醫院。"
+    ],
+    "要你等咗咁耐，真係唔好意思喇。": [
+      "要你等咗咁耐，真係唔好意思喇。"
+    ]
+  },
+  "charGlosses": {}
+}

@@ -1,11 +1,11 @@
 {
   "schema": "glon-mandarin-validation",
-  "experiment": "GL-LANGUAGES-MANDARIN-INTERMEDIATE-01",
-  "build": "20261216-mandarin-intermediate-01",
+  "experiment": "GL-LANGUAGES-MANDARIN-INTERMEDIATE-02",
+  "build": "20261217-mandarin-intermediate-02",
   "courseManifest": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/course-intermediate-preview.json",
   "courseId": "yue-for-mandarin-01",
   "courseTitle": "普通话使用者学粤语",
-  "lessonCount": 5,
+  "lessonCount": 48,
   "lessons": [
     {
       "lessonId": "mandarin-01-day-01",
@@ -44,7 +44,7 @@
         }
       ],
       "extraYueAudioUsed": 0,
-      "unapprovedSharedAudioCount": 113
+      "unapprovedSharedAudioCount": 893
     },
     {
       "lessonId": "mandarin-02-day-01",
@@ -83,7 +83,7 @@
         }
       ],
       "extraYueAudioUsed": 0,
-      "unapprovedSharedAudioCount": 113
+      "unapprovedSharedAudioCount": 893
     },
     {
       "lessonId": "mandarin-03-day-01",
@@ -122,7 +122,7 @@
         }
       ],
       "extraYueAudioUsed": 0,
-      "unapprovedSharedAudioCount": 113
+      "unapprovedSharedAudioCount": 893
     },
     {
       "lessonId": "mandarin-04-day-01",
@@ -161,7 +161,7 @@
         }
       ],
       "extraYueAudioUsed": 0,
-      "unapprovedSharedAudioCount": 113
+      "unapprovedSharedAudioCount": 893
     },
     {
       "lessonId": "mandarin-intermediate-25-day-01",
@@ -211,24 +211,1580 @@
         }
       ],
       "extraYueAudioUsed": 22,
-      "unapprovedSharedAudioCount": 148
+      "unapprovedSharedAudioCount": 927
+    },
+    {
+      "lessonId": "mandarin-intermediate-25-day-02",
+      "title": "中级第 2 课：我以为你已经睡了",
+      "label": "中级第 2 课",
+      "bundle": "mandarin-intermediate-25-day-02",
+      "cards": 39,
+      "cardKinds": {
+        "build": 1,
+        "explain": 9,
+        "introduce": 8,
+        "recall": 21
+      },
+      "cardBlockCells": 308,
+      "targetExpressions": 8,
+      "substitutionVariants": 12,
+      "alignedSlides": 30,
+      "bundleHash": "bb548fb8",
+      "lessonSha256": "62f1de989603b71be5c9fbfa12ba43922a11747d50839b92157bb02b756eaeb7",
+      "narrationCards": 39,
+      "narrationSegments": 89,
+      "mandarinSegments": 69,
+      "mandarinUniqueClips": 45,
+      "cantoneseSegments": 20,
+      "cantoneseUniqueClips": 20,
+      "mandarinBytes": 1581984,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 11,
+      "unapprovedSharedAudioCount": 904
+    },
+    {
+      "lessonId": "mandarin-intermediate-25-day-03",
+      "title": "中级第 3 课：有一点饿，有一点酸",
+      "label": "中级第 3 课",
+      "bundle": "mandarin-intermediate-25-day-03",
+      "cards": 37,
+      "cardKinds": {
+        "build": 1,
+        "explain": 7,
+        "introduce": 8,
+        "recall": 21
+      },
+      "cardBlockCells": 298,
+      "targetExpressions": 8,
+      "substitutionVariants": 14,
+      "alignedSlides": 30,
+      "bundleHash": "cc95a187",
+      "lessonSha256": "e0d1fa02610449b9bd413c0c3548d74426a9dc53d054d1eb1067448822f3eacd",
+      "narrationCards": 37,
+      "narrationSegments": 95,
+      "mandarinSegments": 65,
+      "mandarinUniqueClips": 41,
+      "cantoneseSegments": 30,
+      "cantoneseUniqueClips": 27,
+      "mandarinBytes": 1477728,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 18,
+      "unapprovedSharedAudioCount": 911
+    },
+    {
+      "lessonId": "mandarin-intermediate-25-day-04",
+      "title": "中级第 4 课：太酸了，太咸了",
+      "label": "中级第 4 课",
+      "bundle": "mandarin-intermediate-25-day-04",
+      "cards": 37,
+      "cardKinds": {
+        "explain": 7,
+        "introduce": 8,
+        "recall": 22
+      },
+      "cardBlockCells": 291,
+      "targetExpressions": 8,
+      "substitutionVariants": 14,
+      "alignedSlides": 30,
+      "bundleHash": "3c1eb4d8",
+      "lessonSha256": "ccd18dd322d126b4e2a41c416e8203a81a298bf0da5eaf7e5bb6d67ff29399d0",
+      "narrationCards": 37,
+      "narrationSegments": 88,
+      "mandarinSegments": 66,
+      "mandarinUniqueClips": 40,
+      "cantoneseSegments": 22,
+      "cantoneseUniqueClips": 22,
+      "mandarinBytes": 1356048,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 14,
+      "unapprovedSharedAudioCount": 907
+    },
+    {
+      "lessonId": "mandarin-intermediate-25-day-05",
+      "title": "中级第 5 课：你最好去睡觉",
+      "label": "中级第 5 课",
+      "bundle": "mandarin-intermediate-25-day-05",
+      "cards": 45,
+      "cardKinds": {
+        "build": 1,
+        "explain": 13,
+        "introduce": 8,
+        "recall": 23
+      },
+      "cardBlockCells": 338,
+      "targetExpressions": 8,
+      "substitutionVariants": 14,
+      "alignedSlides": 32,
+      "bundleHash": "5be52d93",
+      "lessonSha256": "1f91a9294f6e592e57a93e1728c37f38cd3b7317b3a198b35296601e02fe4064",
+      "narrationCards": 45,
+      "narrationSegments": 86,
+      "mandarinSegments": 64,
+      "mandarinUniqueClips": 49,
+      "cantoneseSegments": 22,
+      "cantoneseUniqueClips": 22,
+      "mandarinBytes": 2030400,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 13,
+      "unapprovedSharedAudioCount": 906
+    },
+    {
+      "lessonId": "mandarin-intermediate-25-day-06",
+      "title": "中级第 6 课：什么、哪里、什么时候都行",
+      "label": "中级第 6 课",
+      "bundle": "mandarin-intermediate-25-day-06",
+      "cards": 42,
+      "cardKinds": {
+        "explain": 9,
+        "introduce": 8,
+        "recall": 25
+      },
+      "cardBlockCells": 324,
+      "targetExpressions": 8,
+      "substitutionVariants": 15,
+      "alignedSlides": 33,
+      "bundleHash": "3605c233",
+      "lessonSha256": "937e9d972981fef4ad9172544944eb3eb545a0f1a93a57a36516cd6619c9e1ae",
+      "narrationCards": 42,
+      "narrationSegments": 93,
+      "mandarinSegments": 68,
+      "mandarinUniqueClips": 47,
+      "cantoneseSegments": 25,
+      "cantoneseUniqueClips": 23,
+      "mandarinBytes": 1950048,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 13,
+      "unapprovedSharedAudioCount": 906
+    },
+    {
+      "lessonId": "mandarin-intermediate-25-day-07",
+      "title": "中级第 7 课：什么都没有、哪里都没去、谁也不认识",
+      "label": "中级第 7 课",
+      "bundle": "mandarin-intermediate-25-day-07",
+      "cards": 35,
+      "cardKinds": {
+        "explain": 6,
+        "introduce": 8,
+        "recall": 21
+      },
+      "cardBlockCells": 279,
+      "targetExpressions": 8,
+      "substitutionVariants": 10,
+      "alignedSlides": 29,
+      "bundleHash": "a98fc6da",
+      "lessonSha256": "d9defb809c90d22ce34fd3b2d0ce2e73a0fdf9a6b1f2f59d31170e51101606f1",
+      "narrationCards": 35,
+      "narrationSegments": 70,
+      "mandarinSegments": 54,
+      "mandarinUniqueClips": 36,
+      "cantoneseSegments": 16,
+      "cantoneseUniqueClips": 15,
+      "mandarinBytes": 1604160,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 7,
+      "unapprovedSharedAudioCount": 900
+    },
+    {
+      "lessonId": "mandarin-intermediate-25-day-08",
+      "title": "中级第 8 课：综合运用",
+      "label": "中级第 8 课",
+      "bundle": "mandarin-intermediate-25-day-08",
+      "cards": 46,
+      "cardKinds": {
+        "explain": 10,
+        "introduce": 8,
+        "recall": 28
+      },
+      "cardBlockCells": 354,
+      "targetExpressions": 8,
+      "substitutionVariants": 20,
+      "alignedSlides": 36,
+      "bundleHash": "d1604ac9",
+      "lessonSha256": "475691239eaddc40ea3a6ddee69ab6d968486f6dbda0149d9becd9dfc4ca48cf",
+      "narrationCards": 46,
+      "narrationSegments": 81,
+      "mandarinSegments": 60,
+      "mandarinUniqueClips": 46,
+      "cantoneseSegments": 21,
+      "cantoneseUniqueClips": 21,
+      "mandarinBytes": 2000016,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 8,
+      "unapprovedSharedAudioCount": 901
+    },
+    {
+      "lessonId": "mandarin-intermediate-26-day-01",
+      "title": "中级第 9 课：厨师面试",
+      "label": "中级第 9 课",
+      "bundle": "mandarin-intermediate-26-day-01",
+      "cards": 44,
+      "cardKinds": {
+        "build": 1,
+        "explain": 11,
+        "introduce": 8,
+        "recall": 24
+      },
+      "cardBlockCells": 345,
+      "targetExpressions": 8,
+      "substitutionVariants": 14,
+      "alignedSlides": 33,
+      "bundleHash": "ca036c95",
+      "lessonSha256": "022cba35c087848ece372f15f85ab57181c269f42439a243f3b8750f1926d80a",
+      "narrationCards": 44,
+      "narrationSegments": 109,
+      "mandarinSegments": 79,
+      "mandarinUniqueClips": 42,
+      "cantoneseSegments": 30,
+      "cantoneseUniqueClips": 29,
+      "mandarinBytes": 1358640,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 14,
+      "unapprovedSharedAudioCount": 907
+    },
+    {
+      "lessonId": "mandarin-intermediate-26-day-02",
+      "title": "中级第 10 课：做完了、还没做和什么时候",
+      "label": "中级第 10 课",
+      "bundle": "mandarin-intermediate-26-day-02",
+      "cards": 44,
+      "cardKinds": {
+        "explain": 9,
+        "introduce": 8,
+        "recall": 27
+      },
+      "cardBlockCells": 342,
+      "targetExpressions": 8,
+      "substitutionVariants": 19,
+      "alignedSlides": 35,
+      "bundleHash": "81241a66",
+      "lessonSha256": "c485369463ce1821106e85d352accf869c6e74be7b333110cbe569c58a321ed9",
+      "narrationCards": 44,
+      "narrationSegments": 107,
+      "mandarinSegments": 80,
+      "mandarinUniqueClips": 38,
+      "cantoneseSegments": 27,
+      "cantoneseUniqueClips": 23,
+      "mandarinBytes": 1214784,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 7,
+      "unapprovedSharedAudioCount": 900
+    },
+    {
+      "lessonId": "mandarin-intermediate-26-day-03",
+      "title": "中级第 11 课：这样做",
+      "label": "中级第 11 课",
+      "bundle": "mandarin-intermediate-26-day-03",
+      "cards": 43,
+      "cardKinds": {
+        "explain": 8,
+        "introduce": 8,
+        "recall": 27
+      },
+      "cardBlockCells": 339,
+      "targetExpressions": 8,
+      "substitutionVariants": 19,
+      "alignedSlides": 35,
+      "bundleHash": "a620568b",
+      "lessonSha256": "2c21ea138ec3a7f985af6f7b84e6d64c4d4c762fac972139e31823ecb7201c63",
+      "narrationCards": 43,
+      "narrationSegments": 99,
+      "mandarinSegments": 78,
+      "mandarinUniqueClips": 33,
+      "cantoneseSegments": 21,
+      "cantoneseUniqueClips": 20,
+      "mandarinBytes": 1038816,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 10,
+      "unapprovedSharedAudioCount": 903
+    },
+    {
+      "lessonId": "mandarin-intermediate-26-day-04",
+      "title": "中级第 12 课：厨房以外",
+      "label": "中级第 12 课",
+      "bundle": "mandarin-intermediate-26-day-04",
+      "cards": 41,
+      "cardKinds": {
+        "explain": 7,
+        "introduce": 8,
+        "recall": 26
+      },
+      "cardBlockCells": 327,
+      "targetExpressions": 8,
+      "substitutionVariants": 17,
+      "alignedSlides": 34,
+      "bundleHash": "8615715c",
+      "lessonSha256": "ed35072e8ac0b778d2bb9c364f3ddd5d38e1c708aebf32195caf68f285d59828",
+      "narrationCards": 41,
+      "narrationSegments": 101,
+      "mandarinSegments": 74,
+      "mandarinUniqueClips": 33,
+      "cantoneseSegments": 27,
+      "cantoneseUniqueClips": 22,
+      "mandarinBytes": 1089792,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 10,
+      "unapprovedSharedAudioCount": 903
+    },
+    {
+      "lessonId": "mandarin-intermediate-26-day-05",
+      "title": "中级第 13 课：如果坏了，我一定负责",
+      "label": "中级第 13 课",
+      "bundle": "mandarin-intermediate-26-day-05",
+      "cards": 39,
+      "cardKinds": {
+        "explain": 5,
+        "introduce": 8,
+        "recall": 26
+      },
+      "cardBlockCells": 321,
+      "targetExpressions": 8,
+      "substitutionVariants": 15,
+      "alignedSlides": 34,
+      "bundleHash": "c678257f",
+      "lessonSha256": "c99065cac11fa3ab961d712e8bb2973604029d4757022a101ccf3dba6a8de22d",
+      "narrationCards": 39,
+      "narrationSegments": 84,
+      "mandarinSegments": 70,
+      "mandarinUniqueClips": 22,
+      "cantoneseSegments": 14,
+      "cantoneseUniqueClips": 14,
+      "mandarinBytes": 784080,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 0,
+      "unapprovedSharedAudioCount": 893
+    },
+    {
+      "lessonId": "mandarin-intermediate-26-day-06",
+      "title": "中级第 14 课：整件、常常、一个人",
+      "label": "中级第 14 课",
+      "bundle": "mandarin-intermediate-26-day-06",
+      "cards": 38,
+      "cardKinds": {
+        "explain": 5,
+        "introduce": 8,
+        "recall": 25
+      },
+      "cardBlockCells": 312,
+      "targetExpressions": 8,
+      "substitutionVariants": 15,
+      "alignedSlides": 33,
+      "bundleHash": "d51d236d",
+      "lessonSha256": "16382b4800671fd291949ce48ef4777edb9fdc6cdde80bc49e65b90a62e18e61",
+      "narrationCards": 38,
+      "narrationSegments": 77,
+      "mandarinSegments": 68,
+      "mandarinUniqueClips": 23,
+      "cantoneseSegments": 9,
+      "cantoneseUniqueClips": 9,
+      "mandarinBytes": 769392,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 0,
+      "unapprovedSharedAudioCount": 893
+    },
+    {
+      "lessonId": "mandarin-intermediate-26-day-07",
+      "title": "中级第 15 课：你在跟谁说话？",
+      "label": "中级第 15 课",
+      "bundle": "mandarin-intermediate-26-day-07",
+      "cards": 39,
+      "cardKinds": {
+        "explain": 5,
+        "introduce": 8,
+        "recall": 26
+      },
+      "cardBlockCells": 321,
+      "targetExpressions": 8,
+      "substitutionVariants": 16,
+      "alignedSlides": 34,
+      "bundleHash": "d47b38c1",
+      "lessonSha256": "99a85f8d3cfa51cb844722a5971411bc80646edf2f799c943a714eb5ec4b9bb8",
+      "narrationCards": 39,
+      "narrationSegments": 85,
+      "mandarinSegments": 70,
+      "mandarinUniqueClips": 25,
+      "cantoneseSegments": 15,
+      "cantoneseUniqueClips": 15,
+      "mandarinBytes": 859824,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 6,
+      "unapprovedSharedAudioCount": 899
+    },
+    {
+      "lessonId": "mandarin-intermediate-26-day-08",
+      "title": "中级第 16 课：综合练习",
+      "label": "中级第 16 课",
+      "bundle": "mandarin-intermediate-26-day-08",
+      "cards": 42,
+      "cardKinds": {
+        "explain": 8,
+        "introduce": 8,
+        "recall": 26
+      },
+      "cardBlockCells": 330,
+      "targetExpressions": 8,
+      "substitutionVariants": 18,
+      "alignedSlides": 34,
+      "bundleHash": "e1a4a89b",
+      "lessonSha256": "c15747a52ab5f59d21574efb335723a08318d64bdc53eea489fc7358aaf1088c",
+      "narrationCards": 42,
+      "narrationSegments": 98,
+      "mandarinSegments": 70,
+      "mandarinUniqueClips": 25,
+      "cantoneseSegments": 28,
+      "cantoneseUniqueClips": 28,
+      "mandarinBytes": 895248,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 9,
+      "unapprovedSharedAudioCount": 902
+    },
+    {
+      "lessonId": "mandarin-intermediate-27-day-01",
+      "title": "中级第 17 课：外国人和中文",
+      "label": "中级第 17 课",
+      "bundle": "mandarin-intermediate-27-day-01",
+      "cards": 37,
+      "cardKinds": {
+        "explain": 4,
+        "introduce": 8,
+        "recall": 25
+      },
+      "cardBlockCells": 309,
+      "targetExpressions": 8,
+      "substitutionVariants": 13,
+      "alignedSlides": 33,
+      "bundleHash": "fff96f2b",
+      "lessonSha256": "502d0088377c223ec0f9334faa86be3e820bf85af8ebcee426c3642498fe493c",
+      "narrationCards": 37,
+      "narrationSegments": 65,
+      "mandarinSegments": 47,
+      "mandarinUniqueClips": 33,
+      "cantoneseSegments": 18,
+      "cantoneseUniqueClips": 16,
+      "mandarinBytes": 1642752,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 5,
+      "unapprovedSharedAudioCount": 898
+    },
+    {
+      "lessonId": "mandarin-intermediate-27-day-02",
+      "title": "中级第 18 课：有的……有的……，哪种更难",
+      "label": "中级第 18 课",
+      "bundle": "mandarin-intermediate-27-day-02",
+      "cards": 35,
+      "cardKinds": {
+        "explain": 3,
+        "introduce": 8,
+        "recall": 24
+      },
+      "cardBlockCells": 297,
+      "targetExpressions": 8,
+      "substitutionVariants": 13,
+      "alignedSlides": 32,
+      "bundleHash": "ec67458f",
+      "lessonSha256": "2277ae95d7187f4a6a4d9f42d43804187af45aca6e946aebaac6b724ff64a6b3",
+      "narrationCards": 35,
+      "narrationSegments": 60,
+      "mandarinSegments": 45,
+      "mandarinUniqueClips": 31,
+      "cantoneseSegments": 15,
+      "cantoneseUniqueClips": 15,
+      "mandarinBytes": 1599408,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 4,
+      "unapprovedSharedAudioCount": 897
+    },
+    {
+      "lessonId": "mandarin-intermediate-27-day-03",
+      "title": "中级第 19 课：每个人和大多数",
+      "label": "中级第 19 课",
+      "bundle": "mandarin-intermediate-27-day-03",
+      "cards": 35,
+      "cardKinds": {
+        "explain": 3,
+        "introduce": 8,
+        "recall": 24
+      },
+      "cardBlockCells": 297,
+      "targetExpressions": 8,
+      "substitutionVariants": 13,
+      "alignedSlides": 32,
+      "bundleHash": "4f4baf9c",
+      "lessonSha256": "d66a8e2be3b6668265b9b1b5577ddbc6ab93ebde44ac5138212ff178bfa49327",
+      "narrationCards": 35,
+      "narrationSegments": 62,
+      "mandarinSegments": 46,
+      "mandarinUniqueClips": 30,
+      "cantoneseSegments": 16,
+      "cantoneseUniqueClips": 16,
+      "mandarinBytes": 1416096,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 4,
+      "unapprovedSharedAudioCount": 898
+    },
+    {
+      "lessonId": "mandarin-intermediate-27-day-04",
+      "title": "中级第 20 课：其实、不同和一样",
+      "label": "中级第 20 课",
+      "bundle": "mandarin-intermediate-27-day-04",
+      "cards": 34,
+      "cardKinds": {
+        "explain": 3,
+        "introduce": 8,
+        "recall": 23
+      },
+      "cardBlockCells": 288,
+      "targetExpressions": 8,
+      "substitutionVariants": 11,
+      "alignedSlides": 31,
+      "bundleHash": "009ab68b",
+      "lessonSha256": "741b8eda5ac678d5e6316144ec9560bccc98faedb6b75fe439a882b15f8442e4",
+      "narrationCards": 34,
+      "narrationSegments": 62,
+      "mandarinSegments": 45,
+      "mandarinUniqueClips": 31,
+      "cantoneseSegments": 17,
+      "cantoneseUniqueClips": 16,
+      "mandarinBytes": 1494288,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 8,
+      "unapprovedSharedAudioCount": 901
+    },
+    {
+      "lessonId": "mandarin-intermediate-27-day-05",
+      "title": "中级第 21 课：就像……一样，有何不同",
+      "label": "中级第 21 课",
+      "bundle": "mandarin-intermediate-27-day-05",
+      "cards": 33,
+      "cardKinds": {
+        "explain": 2,
+        "introduce": 8,
+        "recall": 23
+      },
+      "cardBlockCells": 285,
+      "targetExpressions": 8,
+      "substitutionVariants": 13,
+      "alignedSlides": 31,
+      "bundleHash": "6427328d",
+      "lessonSha256": "63fe1efb4171cac4e5b3be1933b9575c5c5d6282409ea47cafcaaec72c2baa44",
+      "narrationCards": 33,
+      "narrationSegments": 71,
+      "mandarinSegments": 58,
+      "mandarinUniqueClips": 19,
+      "cantoneseSegments": 13,
+      "cantoneseUniqueClips": 13,
+      "mandarinBytes": 691776,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 4,
+      "unapprovedSharedAudioCount": 898
+    },
+    {
+      "lessonId": "mandarin-intermediate-27-day-06",
+      "title": "中级第 22 课：听懂并开口说",
+      "label": "中级第 22 课",
+      "bundle": "mandarin-intermediate-27-day-06",
+      "cards": 38,
+      "cardKinds": {
+        "explain": 5,
+        "introduce": 8,
+        "recall": 25
+      },
+      "cardBlockCells": 312,
+      "targetExpressions": 8,
+      "substitutionVariants": 15,
+      "alignedSlides": 33,
+      "bundleHash": "bd0d9ada",
+      "lessonSha256": "9566eb7c73e5e1aa3dd9d80a4c2af39dd369ee15ddbc0d652a9dedb17f366447",
+      "narrationCards": 38,
+      "narrationSegments": 87,
+      "mandarinSegments": 68,
+      "mandarinUniqueClips": 25,
+      "cantoneseSegments": 19,
+      "cantoneseUniqueClips": 17,
+      "mandarinBytes": 844704,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 7,
+      "unapprovedSharedAudioCount": 900
+    },
+    {
+      "lessonId": "mandarin-intermediate-27-day-07",
+      "title": "中级第 23 课：综合运用",
+      "label": "中级第 23 课",
+      "bundle": "mandarin-intermediate-27-day-07",
+      "cards": 32,
+      "cardKinds": {
+        "explain": 7,
+        "introduce": 8,
+        "recall": 17
+      },
+      "cardBlockCells": 246,
+      "targetExpressions": 8,
+      "substitutionVariants": 8,
+      "alignedSlides": 25,
+      "bundleHash": "06434c04",
+      "lessonSha256": "59cf3ed731b3f763f1e9e937e50e1aa5f60ad424af851189f60b23ef1d6ecf1d",
+      "narrationCards": 32,
+      "narrationSegments": 84,
+      "mandarinSegments": 56,
+      "mandarinUniqueClips": 29,
+      "cantoneseSegments": 28,
+      "cantoneseUniqueClips": 25,
+      "mandarinBytes": 881712,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 4,
+      "unapprovedSharedAudioCount": 897
+    },
+    {
+      "lessonId": "mandarin-intermediate-28-day-01",
+      "title": "中级第 24 课：挂号信",
+      "label": "中级第 24 课",
+      "bundle": "mandarin-intermediate-28-day-01",
+      "cards": 32,
+      "cardKinds": {
+        "explain": 3,
+        "introduce": 8,
+        "recall": 21
+      },
+      "cardBlockCells": 270,
+      "targetExpressions": 8,
+      "substitutionVariants": 9,
+      "alignedSlides": 29,
+      "bundleHash": "887161de",
+      "lessonSha256": "a75369ed281659de45f2e334e3c26364133d6832a64bd8adde69a973e78e5ed1",
+      "narrationCards": 32,
+      "narrationSegments": 70,
+      "mandarinSegments": 56,
+      "mandarinUniqueClips": 26,
+      "cantoneseSegments": 14,
+      "cantoneseUniqueClips": 14,
+      "mandarinBytes": 863424,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 4,
+      "unapprovedSharedAudioCount": 897
+    },
+    {
+      "lessonId": "mandarin-intermediate-28-day-02",
+      "title": "中级第 25 课：图章、钥匙和抽屉",
+      "label": "中级第 25 课",
+      "bundle": "mandarin-intermediate-28-day-02",
+      "cards": 36,
+      "cardKinds": {
+        "explain": 2,
+        "introduce": 8,
+        "recall": 26
+      },
+      "cardBlockCells": 312,
+      "targetExpressions": 8,
+      "substitutionVariants": 15,
+      "alignedSlides": 34,
+      "bundleHash": "32f6eba5",
+      "lessonSha256": "19fe3fce00beed78788d21d3f864c59ad44bd0653e62f0e08b2caf08d43925fc",
+      "narrationCards": 36,
+      "narrationSegments": 77,
+      "mandarinSegments": 64,
+      "mandarinUniqueClips": 31,
+      "cantoneseSegments": 13,
+      "cantoneseUniqueClips": 13,
+      "mandarinBytes": 1019952,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 4,
+      "unapprovedSharedAudioCount": 897
+    },
+    {
+      "lessonId": "mandarin-intermediate-28-day-03",
+      "title": "中级第 26 课：除此之外",
+      "label": "中级第 26 课",
+      "bundle": "mandarin-intermediate-28-day-03",
+      "cards": 34,
+      "cardKinds": {
+        "explain": 2,
+        "introduce": 8,
+        "recall": 24
+      },
+      "cardBlockCells": 294,
+      "targetExpressions": 8,
+      "substitutionVariants": 13,
+      "alignedSlides": 32,
+      "bundleHash": "0a31f7d3",
+      "lessonSha256": "75669ddfe14099877bb8fcf0a24e15ccd5e1b7ba9109776ee76166c97799b6d4",
+      "narrationCards": 34,
+      "narrationSegments": 73,
+      "mandarinSegments": 60,
+      "mandarinUniqueClips": 29,
+      "cantoneseSegments": 13,
+      "cantoneseUniqueClips": 12,
+      "mandarinBytes": 987984,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 3,
+      "unapprovedSharedAudioCount": 896
+    },
+    {
+      "lessonId": "mandarin-intermediate-28-day-04",
+      "title": "中级第 27 课：除非……才",
+      "label": "中级第 27 课",
+      "bundle": "mandarin-intermediate-28-day-04",
+      "cards": 34,
+      "cardKinds": {
+        "explain": 2,
+        "introduce": 8,
+        "recall": 24
+      },
+      "cardBlockCells": 294,
+      "targetExpressions": 8,
+      "substitutionVariants": 13,
+      "alignedSlides": 32,
+      "bundleHash": "c9cb70ef",
+      "lessonSha256": "e30b4b94d343a3106afaec880f700e0eef9ebe4d536cdaf365d35c8c4c9bbed1",
+      "narrationCards": 34,
+      "narrationSegments": 73,
+      "mandarinSegments": 60,
+      "mandarinUniqueClips": 29,
+      "cantoneseSegments": 13,
+      "cantoneseUniqueClips": 13,
+      "mandarinBytes": 963360,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 3,
+      "unapprovedSharedAudioCount": 896
+    },
+    {
+      "lessonId": "mandarin-intermediate-28-day-05",
+      "title": "中级第 28 课：不如……更好",
+      "label": "中级第 28 课",
+      "bundle": "mandarin-intermediate-28-day-05",
+      "cards": 34,
+      "cardKinds": {
+        "explain": 2,
+        "introduce": 8,
+        "recall": 24
+      },
+      "cardBlockCells": 294,
+      "targetExpressions": 8,
+      "substitutionVariants": 13,
+      "alignedSlides": 32,
+      "bundleHash": "b23cda0e",
+      "lessonSha256": "211d8b12f3dc9f07378877b31566c294dbee02d985b25bb5e5d0376a2b5f7008",
+      "narrationCards": 34,
+      "narrationSegments": 73,
+      "mandarinSegments": 60,
+      "mandarinUniqueClips": 29,
+      "cantoneseSegments": 13,
+      "cantoneseUniqueClips": 13,
+      "mandarinBytes": 984672,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 3,
+      "unapprovedSharedAudioCount": 896
+    },
+    {
+      "lessonId": "mandarin-intermediate-28-day-06",
+      "title": "中级第 29 课：边听边说",
+      "label": "中级第 29 课",
+      "bundle": "mandarin-intermediate-28-day-06",
+      "cards": 38,
+      "cardKinds": {
+        "explain": 3,
+        "introduce": 8,
+        "recall": 27
+      },
+      "cardBlockCells": 324,
+      "targetExpressions": 8,
+      "substitutionVariants": 16,
+      "alignedSlides": 35,
+      "bundleHash": "4c054961",
+      "lessonSha256": "261d607bb18bee1ce1b887875d98718085b4ee06118f4f39f9ef46290f0885a4",
+      "narrationCards": 38,
+      "narrationSegments": 86,
+      "mandarinSegments": 68,
+      "mandarinUniqueClips": 35,
+      "cantoneseSegments": 18,
+      "cantoneseUniqueClips": 17,
+      "mandarinBytes": 1112976,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 8,
+      "unapprovedSharedAudioCount": 901
+    },
+    {
+      "lessonId": "mandarin-intermediate-28-day-07",
+      "title": "中级第 30 课：综合运用",
+      "label": "中级第 30 课",
+      "bundle": "mandarin-intermediate-28-day-07",
+      "cards": 32,
+      "cardKinds": {
+        "explain": 6,
+        "introduce": 8,
+        "recall": 18
+      },
+      "cardBlockCells": 252,
+      "targetExpressions": 8,
+      "substitutionVariants": 8,
+      "alignedSlides": 26,
+      "bundleHash": "e13c72f5",
+      "lessonSha256": "8397f341fa3c65cae5a7ea0789dd404aebc68d3c06c5f4f479b991da5c457803",
+      "narrationCards": 32,
+      "narrationSegments": 83,
+      "mandarinSegments": 56,
+      "mandarinUniqueClips": 28,
+      "cantoneseSegments": 27,
+      "cantoneseUniqueClips": 27,
+      "mandarinBytes": 991584,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 7,
+      "unapprovedSharedAudioCount": 900
+    },
+    {
+      "lessonId": "mandarin-intermediate-29-day-01",
+      "title": "中级第 31 课：被车撞了",
+      "label": "中级第 31 课",
+      "bundle": "mandarin-intermediate-29-day-01",
+      "cards": 36,
+      "cardKinds": {
+        "build": 1,
+        "explain": 4,
+        "introduce": 8,
+        "recall": 23
+      },
+      "cardBlockCells": 307,
+      "targetExpressions": 8,
+      "substitutionVariants": 16,
+      "alignedSlides": 32,
+      "bundleHash": "bc6598fd",
+      "lessonSha256": "35d79f9037d0b9e49af77a2d09d5c65aaba51ec78ca0cfc149afb23a800f50d4",
+      "narrationCards": 36,
+      "narrationSegments": 57,
+      "mandarinSegments": 47,
+      "mandarinUniqueClips": 33,
+      "cantoneseSegments": 10,
+      "cantoneseUniqueClips": 10,
+      "mandarinBytes": 1195056,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 0,
+      "unapprovedSharedAudioCount": 894
+    },
+    {
+      "lessonId": "mandarin-intermediate-29-day-02",
+      "title": "中级第 32 课：严不严重？",
+      "label": "中级第 32 课",
+      "bundle": "mandarin-intermediate-29-day-02",
+      "cards": 37,
+      "cardKinds": {
+        "explain": 5,
+        "introduce": 8,
+        "recall": 24
+      },
+      "cardBlockCells": 303,
+      "targetExpressions": 8,
+      "substitutionVariants": 16,
+      "alignedSlides": 32,
+      "bundleHash": "fd984056",
+      "lessonSha256": "1728006bc88185357ce24c4bc9b6a576a1a7b204a8757748038563c9927e84f9",
+      "narrationCards": 37,
+      "narrationSegments": 71,
+      "mandarinSegments": 49,
+      "mandarinUniqueClips": 35,
+      "cantoneseSegments": 22,
+      "cantoneseUniqueClips": 20,
+      "mandarinBytes": 1241280,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 10,
+      "unapprovedSharedAudioCount": 903
+    },
+    {
+      "lessonId": "mandarin-intermediate-29-day-03",
+      "title": "中级第 33 课：伤到哪里了？",
+      "label": "中级第 33 课",
+      "bundle": "mandarin-intermediate-29-day-03",
+      "cards": 42,
+      "cardKinds": {
+        "explain": 6,
+        "introduce": 8,
+        "recall": 28
+      },
+      "cardBlockCells": 342,
+      "targetExpressions": 8,
+      "substitutionVariants": 20,
+      "alignedSlides": 36,
+      "bundleHash": "19c66dc6",
+      "lessonSha256": "9115b115c81917278eb1942144598df14ee1182d09b7ad6a38d450b269a00804",
+      "narrationCards": 42,
+      "narrationSegments": 83,
+      "mandarinSegments": 55,
+      "mandarinUniqueClips": 41,
+      "cantoneseSegments": 28,
+      "cantoneseUniqueClips": 26,
+      "mandarinBytes": 1420704,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 13,
+      "unapprovedSharedAudioCount": 906
+    },
+    {
+      "lessonId": "mandarin-intermediate-29-day-04",
+      "title": "中级第 34 课：在两间银行之间",
+      "label": "中级第 34 课",
+      "bundle": "mandarin-intermediate-29-day-04",
+      "cards": 36,
+      "cardKinds": {
+        "build": 1,
+        "explain": 5,
+        "introduce": 8,
+        "recall": 22
+      },
+      "cardBlockCells": 301,
+      "targetExpressions": 8,
+      "substitutionVariants": 15,
+      "alignedSlides": 31,
+      "bundleHash": "8deb6e97",
+      "lessonSha256": "77452c0a33170bad31ca5c85a7e4aee470555af5d40ea89822ac4ee3d431d4f0",
+      "narrationCards": 36,
+      "narrationSegments": 70,
+      "mandarinSegments": 48,
+      "mandarinUniqueClips": 34,
+      "cantoneseSegments": 22,
+      "cantoneseUniqueClips": 19,
+      "mandarinBytes": 1306512,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 9,
+      "unapprovedSharedAudioCount": 902
+    },
+    {
+      "lessonId": "mandarin-intermediate-29-day-05",
+      "title": "中级第 35 课：有多远？",
+      "label": "中级第 35 课",
+      "bundle": "mandarin-intermediate-29-day-05",
+      "cards": 38,
+      "cardKinds": {
+        "build": 1,
+        "explain": 3,
+        "introduce": 8,
+        "recall": 26
+      },
+      "cardBlockCells": 329,
+      "targetExpressions": 8,
+      "substitutionVariants": 19,
+      "alignedSlides": 35,
+      "bundleHash": "98a03da0",
+      "lessonSha256": "b7ec5a9a815c516112067c4bebddc9fe175b36d5b74267c698d2b709d449ef76",
+      "narrationCards": 38,
+      "narrationSegments": 82,
+      "mandarinSegments": 67,
+      "mandarinUniqueClips": 36,
+      "cantoneseSegments": 15,
+      "cantoneseUniqueClips": 15,
+      "mandarinBytes": 1284336,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 1,
+      "unapprovedSharedAudioCount": 894
+    },
+    {
+      "lessonId": "mandarin-intermediate-29-day-06",
+      "title": "中级第 36 课：我起初打算……",
+      "label": "中级第 36 课",
+      "bundle": "mandarin-intermediate-29-day-06",
+      "cards": 39,
+      "cardKinds": {
+        "explain": 6,
+        "introduce": 8,
+        "recall": 25
+      },
+      "cardBlockCells": 315,
+      "targetExpressions": 8,
+      "substitutionVariants": 17,
+      "alignedSlides": 33,
+      "bundleHash": "77f72b78",
+      "lessonSha256": "a75bbab04313271894149d56bc9bbd91805964e9786bb677458c8ef012135d31",
+      "narrationCards": 39,
+      "narrationSegments": 95,
+      "mandarinSegments": 70,
+      "mandarinUniqueClips": 40,
+      "cantoneseSegments": 25,
+      "cantoneseUniqueClips": 24,
+      "mandarinBytes": 1543968,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 13,
+      "unapprovedSharedAudioCount": 906
+    },
+    {
+      "lessonId": "mandarin-intermediate-29-day-07",
+      "title": "中级第 37 课：听懂并说出来",
+      "label": "中级第 37 课",
+      "bundle": "mandarin-intermediate-29-day-07",
+      "cards": 40,
+      "cardKinds": {
+        "explain": 6,
+        "introduce": 8,
+        "recall": 26
+      },
+      "cardBlockCells": 324,
+      "targetExpressions": 8,
+      "substitutionVariants": 18,
+      "alignedSlides": 34,
+      "bundleHash": "c55f7ad7",
+      "lessonSha256": "40bfad57260bb888d9bc65aef7cc73b403274942c7f07fe59b7acca02023cf3f",
+      "narrationCards": 40,
+      "narrationSegments": 100,
+      "mandarinSegments": 72,
+      "mandarinUniqueClips": 41,
+      "cantoneseSegments": 28,
+      "cantoneseUniqueClips": 28,
+      "mandarinBytes": 1356192,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 4,
+      "unapprovedSharedAudioCount": 897
+    },
+    {
+      "lessonId": "mandarin-intermediate-30-day-01",
+      "title": "中级第 38 课：台风信号",
+      "label": "中级第 38 课",
+      "bundle": "mandarin-intermediate-30-day-01",
+      "cards": 37,
+      "cardKinds": {
+        "build": 1,
+        "explain": 4,
+        "introduce": 8,
+        "recall": 24
+      },
+      "cardBlockCells": 314,
+      "targetExpressions": 8,
+      "substitutionVariants": 15,
+      "alignedSlides": 33,
+      "bundleHash": "9990cc18",
+      "lessonSha256": "264e4924d57bf7ce163fe6fd350a8cad2318efe23feb46aa9142001cf8eb34fa",
+      "narrationCards": 37,
+      "narrationSegments": 64,
+      "mandarinSegments": 50,
+      "mandarinUniqueClips": 36,
+      "cantoneseSegments": 14,
+      "cantoneseUniqueClips": 12,
+      "mandarinBytes": 1473120,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 4,
+      "unapprovedSharedAudioCount": 897
+    },
+    {
+      "lessonId": "mandarin-intermediate-30-day-02",
+      "title": "中级第 39 课：越……越……",
+      "label": "中级第 39 课",
+      "bundle": "mandarin-intermediate-30-day-02",
+      "cards": 40,
+      "cardKinds": {
+        "explain": 5,
+        "introduce": 8,
+        "recall": 27
+      },
+      "cardBlockCells": 330,
+      "targetExpressions": 8,
+      "substitutionVariants": 19,
+      "alignedSlides": 35,
+      "bundleHash": "2cfa69a6",
+      "lessonSha256": "46c95e82095640f602ac1cbcf8f21989f5ad18a29ed411dec72096f388959db7",
+      "narrationCards": 40,
+      "narrationSegments": 71,
+      "mandarinSegments": 54,
+      "mandarinUniqueClips": 40,
+      "cantoneseSegments": 17,
+      "cantoneseUniqueClips": 17,
+      "mandarinBytes": 1654704,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 5,
+      "unapprovedSharedAudioCount": 898
+    },
+    {
+      "lessonId": "mandarin-intermediate-30-day-03",
+      "title": "中级第 40 课：在码头约好见面",
+      "label": "中级第 40 课",
+      "bundle": "mandarin-intermediate-30-day-03",
+      "cards": 41,
+      "cardKinds": {
+        "explain": 6,
+        "introduce": 8,
+        "recall": 27
+      },
+      "cardBlockCells": 333,
+      "targetExpressions": 8,
+      "substitutionVariants": 19,
+      "alignedSlides": 35,
+      "bundleHash": "7a7b40e6",
+      "lessonSha256": "cb4bf972de81ee49da3a1e31a6f38ec91cfffdffd242d7ff1f1e84d4887bacff",
+      "narrationCards": 41,
+      "narrationSegments": 72,
+      "mandarinSegments": 56,
+      "mandarinUniqueClips": 41,
+      "cantoneseSegments": 16,
+      "cantoneseUniqueClips": 16,
+      "mandarinBytes": 1721952,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 0,
+      "unapprovedSharedAudioCount": 893
+    },
+    {
+      "lessonId": "mandarin-intermediate-30-day-04",
+      "title": "中级第 41 课：对你有好处",
+      "label": "中级第 41 课",
+      "bundle": "mandarin-intermediate-30-day-04",
+      "cards": 38,
+      "cardKinds": {
+        "explain": 4,
+        "introduce": 8,
+        "recall": 26
+      },
+      "cardBlockCells": 318,
+      "targetExpressions": 8,
+      "substitutionVariants": 18,
+      "alignedSlides": 34,
+      "bundleHash": "38f4ad90",
+      "lessonSha256": "10462603fceaca19d54983ad346fac78e294a51e509331bbc302932d33b862af",
+      "narrationCards": 38,
+      "narrationSegments": 69,
+      "mandarinSegments": 53,
+      "mandarinUniqueClips": 38,
+      "cantoneseSegments": 16,
+      "cantoneseUniqueClips": 15,
+      "mandarinBytes": 1587456,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 4,
+      "unapprovedSharedAudioCount": 897
+    },
+    {
+      "lessonId": "mandarin-intermediate-30-day-05",
+      "title": "中级第 42 课：包括在内与“连……都”",
+      "label": "中级第 42 课",
+      "bundle": "mandarin-intermediate-30-day-05",
+      "cards": 39,
+      "cardKinds": {
+        "explain": 5,
+        "introduce": 8,
+        "recall": 26
+      },
+      "cardBlockCells": 321,
+      "targetExpressions": 8,
+      "substitutionVariants": 18,
+      "alignedSlides": 34,
+      "bundleHash": "fc6c2d5e",
+      "lessonSha256": "bd34b6dfc05482b54596c3c6194076060104c797a8e316bf66705885daf5af0f",
+      "narrationCards": 39,
+      "narrationSegments": 88,
+      "mandarinSegments": 70,
+      "mandarinUniqueClips": 20,
+      "cantoneseSegments": 18,
+      "cantoneseUniqueClips": 18,
+      "mandarinBytes": 730224,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 1,
+      "unapprovedSharedAudioCount": 894
+    },
+    {
+      "lessonId": "mandarin-intermediate-30-day-06",
+      "title": "中级第 43 课：让步与转折",
+      "label": "中级第 43 课",
+      "bundle": "mandarin-intermediate-30-day-06",
+      "cards": 43,
+      "cardKinds": {
+        "explain": 8,
+        "introduce": 8,
+        "recall": 27
+      },
+      "cardBlockCells": 339,
+      "targetExpressions": 8,
+      "substitutionVariants": 19,
+      "alignedSlides": 35,
+      "bundleHash": "a0af67cf",
+      "lessonSha256": "897352ca64972816a40671af653fe9638227cdfbd14dc90594454b4f4eb67bf1",
+      "narrationCards": 43,
+      "narrationSegments": 97,
+      "mandarinSegments": 78,
+      "mandarinUniqueClips": 28,
+      "cantoneseSegments": 19,
+      "cantoneseUniqueClips": 19,
+      "mandarinBytes": 1040256,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 2,
+      "unapprovedSharedAudioCount": 895
+    },
+    {
+      "lessonId": "mandarin-intermediate-30-day-07",
+      "title": "中级第 44 课：听力与口语练习",
+      "label": "中级第 44 课",
+      "bundle": "mandarin-intermediate-30-day-07",
+      "cards": 40,
+      "cardKinds": {
+        "explain": 6,
+        "introduce": 8,
+        "recall": 26
+      },
+      "cardBlockCells": 324,
+      "targetExpressions": 8,
+      "substitutionVariants": 18,
+      "alignedSlides": 34,
+      "bundleHash": "b95d410c",
+      "lessonSha256": "43da53817ae65eb06df58a5701f239a9750fba19c74047cb3e81b245594fbec7",
+      "narrationCards": 40,
+      "narrationSegments": 102,
+      "mandarinSegments": 72,
+      "mandarinUniqueClips": 29,
+      "cantoneseSegments": 30,
+      "cantoneseUniqueClips": 30,
+      "mandarinBytes": 1037952,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 9,
+      "unapprovedSharedAudioCount": 902
     }
   ],
-  "cards": 221,
+  "cards": 1862,
   "cardKinds": {
-    "build": 19,
-    "explain": 30,
-    "introduce": 62,
+    "build": 27,
+    "explain": 269,
+    "introduce": 406,
     "listen": 27,
-    "recall": 79,
+    "recall": 1129,
     "review": 4
   },
-  "targetExpressions": 60,
-  "substitutionVariants": 28,
-  "lexiconEntries": 124,
-  "alignedSlides": 187,
-  "requiredAudioResources": 148,
-  "audioFilesLinked": 148,
+  "targetExpressions": 404,
+  "substitutionVariants": 680,
+  "lexiconEntries": 920,
+  "alignedSlides": 1589,
+  "requiredAudioResources": 1196,
+  "audioFilesLinked": 1196,
   "missingAudio": [],
   "declaredMissingRecordings": [
     {
@@ -281,6 +1837,307 @@
       "sourceText": "瞓唔着",
       "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
       "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-25-day-02"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-25-day-07"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-25-day-08"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-26-day-02"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-26-day-03"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-26-day-04"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-26-day-05"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-26-day-06"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-26-day-07"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-26-day-08"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-27-day-01"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-27-day-02"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-27-day-03"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-27-day-04"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-27-day-05"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-27-day-06"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-27-day-07"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-28-day-01"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-28-day-02"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-28-day-03"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-28-day-04"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-28-day-05"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-28-day-06"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-28-day-07"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-29-day-01"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-29-day-02"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-29-day-04"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-29-day-05"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-29-day-07"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-30-day-01"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-30-day-02"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-30-day-03"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-30-day-04"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-30-day-05"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-30-day-06"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-30-day-07"
     }
   ],
   "extraYueAudio": [
@@ -415,9 +2272,1707 @@
       "url": "audio/nar-yue-c5476f2d58.mp3",
       "resourceId": "nar-yue-c5476f2d58",
       "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "以為。",
+      "url": "audio/nar-yue-7169b6af83.mp3",
+      "resourceId": "nar-yue-7169b6af83",
+      "lessonId": "mandarin-intermediate-25-day-02"
+    },
+    {
+      "text": "瞓咗添。",
+      "url": "audio/nar-yue-e25162df65.mp3",
+      "resourceId": "nar-yue-e25162df65",
+      "lessonId": "mandarin-intermediate-25-day-02"
+    },
+    {
+      "text": "以為你瞓咗添。",
+      "url": "audio/nar-yue-90e1fda3c2.mp3",
+      "resourceId": "nar-yue-90e1fda3c2",
+      "lessonId": "mandarin-intermediate-25-day-02"
+    },
+    {
+      "text": "仲以為…添。",
+      "url": "audio/nar-yue-bfc335ac1c.mp3",
+      "resourceId": "nar-yue-bfc335ac1c",
+      "lessonId": "mandarin-intermediate-25-day-02"
+    },
+    {
+      "text": "我未叫醒佢喎。",
+      "url": "audio/nar-yue-cb8d30ea7d.mp3",
+      "resourceId": "nar-yue-cb8d30ea7d",
+      "lessonId": "mandarin-intermediate-25-day-02"
+    },
+    {
+      "text": "佢未瞓喎。",
+      "url": "audio/nar-yue-8ef316f63b.mp3",
+      "resourceId": "nar-yue-8ef316f63b",
+      "lessonId": "mandarin-intermediate-25-day-02"
+    },
+    {
+      "text": "呢度九點未開門喎。",
+      "url": "audio/nar-yue-d2e36f86b7.mp3",
+      "resourceId": "nar-yue-d2e36f86b7",
+      "lessonId": "mandarin-intermediate-25-day-02"
+    },
+    {
+      "text": "公司十點未閂門㗎。",
+      "url": "audio/nar-yue-e16c2bb2bf.mp3",
+      "resourceId": "nar-yue-e16c2bb2bf",
+      "lessonId": "mandarin-intermediate-25-day-02"
+    },
+    {
+      "text": "你架車未整好喎。",
+      "url": "audio/nar-yue-d53e89570a.mp3",
+      "resourceId": "nar-yue-d53e89570a",
+      "lessonId": "mandarin-intermediate-25-day-02"
+    },
+    {
+      "text": "我未抹乾淨個窗台喎。",
+      "url": "audio/nar-yue-ff8abc9cb2.mp3",
+      "resourceId": "nar-yue-ff8abc9cb2",
+      "lessonId": "mandarin-intermediate-25-day-02"
+    },
+    {
+      "text": "我仲未瞓呀。",
+      "url": "audio/nar-yue-ef0f24ad72.mp3",
+      "resourceId": "nar-yue-ef0f24ad72",
+      "lessonId": "mandarin-intermediate-25-day-02"
+    },
+    {
+      "text": "肚餓。",
+      "url": "audio/nar-yue-db0b7a845b.mp3",
+      "resourceId": "nar-yue-db0b7a845b",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "有啲。",
+      "url": "audio/nar-yue-5eeedc46a4.mp3",
+      "resourceId": "nar-yue-5eeedc46a4",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "餓餓哋。",
+      "url": "audio/nar-yue-c89ad6de19.mp3",
+      "resourceId": "nar-yue-c89ad6de19",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "凍凍哋。",
+      "url": "audio/nar-yue-d563d6f89f.mp3",
+      "resourceId": "nar-yue-d563d6f89f",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "辣辣哋。",
+      "url": "audio/nar-yue-d6e33ec3aa.mp3",
+      "resourceId": "nar-yue-d6e33ec3aa",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "重重哋。",
+      "url": "audio/nar-yue-2f05d1ee2a.mp3",
+      "resourceId": "nar-yue-2f05d1ee2a",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "長長哋。",
+      "url": "audio/nar-yue-11793aba5e.mp3",
+      "resourceId": "nar-yue-11793aba5e",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "紅紅哋。",
+      "url": "audio/nar-yue-9787df9a72.mp3",
+      "resourceId": "nar-yue-9787df9a72",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "鹹鹹哋。",
+      "url": "audio/nar-yue-dafb09f088.mp3",
+      "resourceId": "nar-yue-dafb09f088",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "甜甜哋。",
+      "url": "audio/nar-yue-16a52768b6.mp3",
+      "resourceId": "nar-yue-16a52768b6",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "我想買條紅裙。",
+      "url": "audio/nar-yue-c8fc8e64a9.mp3",
+      "resourceId": "nar-yue-c8fc8e64a9",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "我想食塊鹹餅。",
+      "url": "audio/nar-yue-9b3e21a8e6.mp3",
+      "resourceId": "nar-yue-9b3e21a8e6",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "我想飲杯熱茶。",
+      "url": "audio/nar-yue-e3b3706675.mp3",
+      "resourceId": "nar-yue-e3b3706675",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "我想買個細雪櫃。",
+      "url": "audio/nar-yue-3d3dc647ad.mp3",
+      "resourceId": "nar-yue-3d3dc647ad",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "我鍾意食啲酸嘅嘢。",
+      "url": "audio/nar-yue-30d6d6389e.mp3",
+      "resourceId": "nar-yue-30d6d6389e",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "我鍾意飲啲凍嘅嘢。",
+      "url": "audio/nar-yue-e349525ee9.mp3",
+      "resourceId": "nar-yue-e349525ee9",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "我想買啲平嘅布。",
+      "url": "audio/nar-yue-e3f6e36a75.mp3",
+      "resourceId": "nar-yue-e3f6e36a75",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "我鍾意食啲辣嘅嘢。",
+      "url": "audio/nar-yue-09e519e675.mp3",
+      "resourceId": "nar-yue-09e519e675",
+      "lessonId": "mandarin-intermediate-25-day-03"
+    },
+    {
+      "text": "啲湯太熱喇。",
+      "url": "audio/nar-yue-88a82b252a.mp3",
+      "resourceId": "nar-yue-88a82b252a",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "啲湯熱過頭喇。",
+      "url": "audio/nar-yue-e74e7316dd.mp3",
+      "resourceId": "nar-yue-e74e7316dd",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "啲蘋果太酸喇。",
+      "url": "audio/nar-yue-cba7e296d1.mp3",
+      "resourceId": "nar-yue-cba7e296d1",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "啲牛肉太生喇。",
+      "url": "audio/nar-yue-ab5342cf55.mp3",
+      "resourceId": "nar-yue-ab5342cf55",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "啲魚太鹹喇。",
+      "url": "audio/nar-yue-d2812a6487.mp3",
+      "resourceId": "nar-yue-d2812a6487",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "啲咖啡太苦喇。",
+      "url": "audio/nar-yue-90c00ae694.mp3",
+      "resourceId": "nar-yue-90c00ae694",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "啲湯好苦。",
+      "url": "audio/nar-yue-6ce3bf260c.mp3",
+      "resourceId": "nar-yue-6ce3bf260c",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "啲湯好鹹。",
+      "url": "audio/nar-yue-d9eb9e37d8.mp3",
+      "resourceId": "nar-yue-d9eb9e37d8",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "啲牛肉好生。",
+      "url": "audio/nar-yue-530d384d97.mp3",
+      "resourceId": "nar-yue-530d384d97",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "啲牛肉好鹹。",
+      "url": "audio/nar-yue-24eef411d9.mp3",
+      "resourceId": "nar-yue-24eef411d9",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "The apples are crisp. The apples are sweet.",
+      "url": "audio/nar-yue-3235a52724.mp3",
+      "resourceId": "nar-yue-3235a52724",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "The food is sour. The food is spicy.",
+      "url": "audio/nar-yue-a5a52e00a5.mp3",
+      "resourceId": "nar-yue-a5a52e00a5",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "咁多。",
+      "url": "audio/nar-yue-c45a8f2cd3.mp3",
+      "resourceId": "nar-yue-c45a8f2cd3",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "咁樣做。",
+      "url": "audio/nar-yue-2063184141.mp3",
+      "resourceId": "nar-yue-2063184141",
+      "lessonId": "mandarin-intermediate-25-day-04"
+    },
+    {
+      "text": "唔好。",
+      "url": "audio/nar-yue-1139117aee.mp3",
+      "resourceId": "nar-yue-1139117aee",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "唔夠精神㗎喇。",
+      "url": "audio/nar-yue-75decc3c46.mp3",
+      "resourceId": "nar-yue-75decc3c46",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "聽日你就唔夠精神㗎喇。",
+      "url": "audio/nar-yue-ed7e959855.mp3",
+      "resourceId": "nar-yue-ed7e959855",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "如果唔係，聽日你就唔夠精神㗎喇。",
+      "url": "audio/nar-yue-b7562a8604.mp3",
+      "resourceId": "nar-yue-b7562a8604",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "如果唔係。",
+      "url": "audio/nar-yue-22a0fe68a1.mp3",
+      "resourceId": "nar-yue-22a0fe68a1",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "唔係。",
+      "url": "audio/nar-yue-4b53b2a6e5.mp3",
+      "resourceId": "nar-yue-4b53b2a6e5",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "精神。",
+      "url": "audio/nar-yue-d3bd87f332.mp3",
+      "resourceId": "nar-yue-d3bd87f332",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "冇精神。",
+      "url": "audio/nar-yue-feedbac9e8.mp3",
+      "resourceId": "nar-yue-feedbac9e8",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "唔精神。",
+      "url": "audio/nar-yue-ced8bc51ca.mp3",
+      "resourceId": "nar-yue-ced8bc51ca",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "好精神。",
+      "url": "audio/nar-yue-aabadf7be5.mp3",
+      "resourceId": "nar-yue-aabadf7be5",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "你好返工啦。",
+      "url": "audio/nar-yue-8c0e759a53.mp3",
+      "resourceId": "nar-yue-8c0e759a53",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "快啲買咗佢啦。",
+      "url": "audio/nar-yue-660feae2bf.mp3",
+      "resourceId": "nar-yue-660feae2bf",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "係咯。",
+      "url": "audio/nar-yue-0b50dd4470.mp3",
+      "resourceId": "nar-yue-0b50dd4470",
+      "lessonId": "mandarin-intermediate-25-day-05"
+    },
+    {
+      "text": "咩嘢。",
+      "url": "audio/nar-yue-67175c6827.mp3",
+      "resourceId": "nar-yue-67175c6827",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "邊度。",
+      "url": "audio/nar-yue-addb727daa.mp3",
+      "resourceId": "nar-yue-addb727daa",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "幾時。",
+      "url": "audio/nar-yue-e60ecb0b86.mp3",
+      "resourceId": "nar-yue-e60ecb0b86",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "你搵邊個聽電話呀？",
+      "url": "audio/nar-yue-4df6093adc.mp3",
+      "resourceId": "nar-yue-4df6093adc",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "你想去邊度呀？",
+      "url": "audio/nar-yue-77a326e07d.mp3",
+      "resourceId": "nar-yue-77a326e07d",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "你幾時嚟呀？",
+      "url": "audio/nar-yue-51b65f1997.mp3",
+      "resourceId": "nar-yue-51b65f1997",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "你要邊件呀？",
+      "url": "audio/nar-yue-378c75c7ed.mp3",
+      "resourceId": "nar-yue-378c75c7ed",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "你要買幾多呀？",
+      "url": "audio/nar-yue-a35a967b76.mp3",
+      "resourceId": "nar-yue-a35a967b76",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "你鍾意去邊度呀？",
+      "url": "audio/nar-yue-78e1abbca3.mp3",
+      "resourceId": "nar-yue-78e1abbca3",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "你鍾意飲咩嘢呀？",
+      "url": "audio/nar-yue-d12f2caa2a.mp3",
+      "resourceId": "nar-yue-d12f2caa2a",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "我驚做唔晒喎。",
+      "url": "audio/nar-yue-beb552025a.mp3",
+      "resourceId": "nar-yue-beb552025a",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "我有錢嗰陣，就買。",
+      "url": "audio/nar-yue-e8708f3695.mp3",
+      "resourceId": "nar-yue-e8708f3695",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "我起身嗰陣，就打電話。",
+      "url": "audio/nar-yue-4e73d02571.mp3",
+      "resourceId": "nar-yue-4e73d02571",
+      "lessonId": "mandarin-intermediate-25-day-06"
+    },
+    {
+      "text": "你去咗邊度呀？",
+      "url": "audio/nar-yue-0261739e39.mp3",
+      "resourceId": "nar-yue-0261739e39",
+      "lessonId": "mandarin-intermediate-25-day-07"
+    },
+    {
+      "text": "你識唔識佢哋呀？",
+      "url": "audio/nar-yue-335a65d4ae.mp3",
+      "resourceId": "nar-yue-335a65d4ae",
+      "lessonId": "mandarin-intermediate-25-day-07"
+    },
+    {
+      "text": "你想買邊件呀？",
+      "url": "audio/nar-yue-dae92034cf.mp3",
+      "resourceId": "nar-yue-dae92034cf",
+      "lessonId": "mandarin-intermediate-25-day-07"
+    },
+    {
+      "text": "我驚做唔晒喎。",
+      "url": "audio/nar-yue-beb552025a.mp3",
+      "resourceId": "nar-yue-beb552025a",
+      "lessonId": "mandarin-intermediate-25-day-07"
+    },
+    {
+      "text": "你幾時食飯呀？",
+      "url": "audio/nar-yue-324ce1b43e.mp3",
+      "resourceId": "nar-yue-324ce1b43e",
+      "lessonId": "mandarin-intermediate-25-day-07"
+    },
+    {
+      "text": "你幾時去呀？",
+      "url": "audio/nar-yue-ffa9879e4a.mp3",
+      "resourceId": "nar-yue-ffa9879e4a",
+      "lessonId": "mandarin-intermediate-25-day-07"
+    },
+    {
+      "text": "幾多？",
+      "url": "audio/nar-yue-d20f168642.mp3",
+      "resourceId": "nar-yue-d20f168642",
+      "lessonId": "mandarin-intermediate-25-day-07"
+    },
+    {
+      "text": "以為。",
+      "url": "audio/nar-yue-7169b6af83.mp3",
+      "resourceId": "nar-yue-7169b6af83",
+      "lessonId": "mandarin-intermediate-25-day-08"
+    },
+    {
+      "text": "雖然…但係…。",
+      "url": "audio/nar-yue-9fd295a1a1.mp3",
+      "resourceId": "nar-yue-9fd295a1a1",
+      "lessonId": "mandarin-intermediate-25-day-08"
+    },
+    {
+      "text": "餓餓哋。",
+      "url": "audio/nar-yue-c89ad6de19.mp3",
+      "resourceId": "nar-yue-c89ad6de19",
+      "lessonId": "mandarin-intermediate-25-day-08"
+    },
+    {
+      "text": "如果唔係。",
+      "url": "audio/nar-yue-22a0fe68a1.mp3",
+      "resourceId": "nar-yue-22a0fe68a1",
+      "lessonId": "mandarin-intermediate-25-day-08"
+    },
+    {
+      "text": "啲紅蘋果又爽又甜——食個啦。",
+      "url": "audio/nar-yue-b6259ffca1.mp3",
+      "resourceId": "nar-yue-b6259ffca1",
+      "lessonId": "mandarin-intermediate-25-day-08"
+    },
+    {
+      "text": "好呀。",
+      "url": "audio/nar-yue-db25319f50.mp3",
+      "resourceId": "nar-yue-db25319f50",
+      "lessonId": "mandarin-intermediate-25-day-08"
+    },
+    {
+      "text": "係咯。",
+      "url": "audio/nar-yue-0b50dd4470.mp3",
+      "resourceId": "nar-yue-0b50dd4470",
+      "lessonId": "mandarin-intermediate-25-day-08"
+    },
+    {
+      "text": "聽日唔使咁早叫我。",
+      "url": "audio/nar-yue-26f705d600.mp3",
+      "resourceId": "nar-yue-26f705d600",
+      "lessonId": "mandarin-intermediate-25-day-08"
+    },
+    {
+      "text": "身份證嚟呀。",
+      "url": "audio/nar-yue-daf5c96bb2.mp3",
+      "resourceId": "nar-yue-daf5c96bb2",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "介紹信同身份證嚟呀。",
+      "url": "audio/nar-yue-b565d05455.mp3",
+      "resourceId": "nar-yue-b565d05455",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "廚房以外嘅事。",
+      "url": "audio/nar-yue-329b7d5abe.mp3",
+      "resourceId": "nar-yue-329b7d5abe",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "我哋呢度合共有兩個大人、兩個細路哥。",
+      "url": "audio/nar-yue-6683e47c36.mp3",
+      "resourceId": "nar-yue-6683e47c36",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。",
+      "url": "audio/nar-yue-5c5527cc47.mp3",
+      "resourceId": "nar-yue-5c5527cc47",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "陳太而家睇緊書。",
+      "url": "audio/nar-yue-5c111f0a15.mp3",
+      "resourceId": "nar-yue-5c111f0a15",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "啲細路哥而家飲緊茶。",
+      "url": "audio/nar-yue-0029255a28.mp3",
+      "resourceId": "nar-yue-0029255a28",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "佢個女而家食緊飯。",
+      "url": "audio/nar-yue-d31f944e33.mp3",
+      "resourceId": "nar-yue-d31f944e33",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "佢聽緊收音機。",
+      "url": "audio/nar-yue-ebbd2caa45.mp3",
+      "resourceId": "nar-yue-ebbd2caa45",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "打牌。",
+      "url": "audio/nar-yue-e22a8e2e3a.mp3",
+      "resourceId": "nar-yue-e22a8e2e3a",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "佢寫緊信。",
+      "url": "audio/nar-yue-18b47a40e3.mp3",
+      "resourceId": "nar-yue-18b47a40e3",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "睇電視。",
+      "url": "audio/nar-yue-c20480672a.mp3",
+      "resourceId": "nar-yue-c20480672a",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "佢煮緊飯。",
+      "url": "audio/nar-yue-abc55e5709.mp3",
+      "resourceId": "nar-yue-abc55e5709",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "去攞錢。",
+      "url": "audio/nar-yue-75b10505e9.mp3",
+      "resourceId": "nar-yue-75b10505e9",
+      "lessonId": "mandarin-intermediate-26-day-01"
+    },
+    {
+      "text": "你做完嘢未呀？",
+      "url": "audio/fsi26-021.wav",
+      "resourceId": "你做完嘢未呀？",
+      "lessonId": "mandarin-intermediate-26-day-02"
+    },
+    {
+      "text": "你媽媽打完電話未呀？",
+      "url": "audio/fsi26-023.wav",
+      "resourceId": "你媽媽打完電話未呀？",
+      "lessonId": "mandarin-intermediate-26-day-02"
+    },
+    {
+      "text": "我睇緊你畀我嗰本書。",
+      "url": "audio/fsi26-025.wav",
+      "resourceId": "我睇緊你畀我嗰本書。",
+      "lessonId": "mandarin-intermediate-26-day-02"
+    },
+    {
+      "text": "我睇完就還畀你。",
+      "url": "audio/fsi26-026.wav",
+      "resourceId": "我睇完就還畀你。",
+      "lessonId": "mandarin-intermediate-26-day-02"
+    },
+    {
+      "text": "你爸爸食完飯未呀？",
+      "url": "audio/nar-yue-acf057864b.mp3",
+      "resourceId": "nar-yue-acf057864b",
+      "lessonId": "mandarin-intermediate-26-day-02"
+    },
+    {
+      "text": "你媽媽聽完收音機未呀？",
+      "url": "audio/nar-yue-23ef53c99e.mp3",
+      "resourceId": "nar-yue-23ef53c99e",
+      "lessonId": "mandarin-intermediate-26-day-02"
+    },
+    {
+      "text": "你個女讀完大學未呀？",
+      "url": "audio/nar-yue-fbbd146677.mp3",
+      "resourceId": "nar-yue-fbbd146677",
+      "lessonId": "mandarin-intermediate-26-day-02"
+    },
+    {
+      "text": "咁做。",
+      "url": "audio/nar-yue-ff195f22d4.mp3",
+      "resourceId": "nar-yue-ff195f22d4",
+      "lessonId": "mandarin-intermediate-26-day-03"
+    },
+    {
+      "text": "咁嘅工。",
+      "url": "audio/nar-yue-12df66ab3d.mp3",
+      "resourceId": "nar-yue-12df66ab3d",
+      "lessonId": "mandarin-intermediate-26-day-03"
+    },
+    {
+      "text": "咁嘅湯。",
+      "url": "audio/nar-yue-24710cd7cd.mp3",
+      "resourceId": "nar-yue-24710cd7cd",
+      "lessonId": "mandarin-intermediate-26-day-03"
+    },
+    {
+      "text": "咁做，得唔得呀？",
+      "url": "audio/nar-yue-9bf4c20ecb.mp3",
+      "resourceId": "nar-yue-9bf4c20ecb",
+      "lessonId": "mandarin-intermediate-26-day-03"
+    },
+    {
+      "text": "咁講，得唔得呀？",
+      "url": "audio/nar-yue-ceca62dbb1.mp3",
+      "resourceId": "nar-yue-ceca62dbb1",
+      "lessonId": "mandarin-intermediate-26-day-03"
+    },
+    {
+      "text": "咁寫，得唔得呀？",
+      "url": "audio/nar-yue-ad9ddd2cd7.mp3",
+      "resourceId": "nar-yue-ad9ddd2cd7",
+      "lessonId": "mandarin-intermediate-26-day-03"
+    },
+    {
+      "text": "咁多。",
+      "url": "audio/nar-yue-c45a8f2cd3.mp3",
+      "resourceId": "nar-yue-c45a8f2cd3",
+      "lessonId": "mandarin-intermediate-26-day-03"
+    },
+    {
+      "text": "咁靚。",
+      "url": "audio/nar-yue-f752f9f895.mp3",
+      "resourceId": "nar-yue-f752f9f895",
+      "lessonId": "mandarin-intermediate-26-day-03"
+    },
+    {
+      "text": "咁打字，得唔得呀？",
+      "url": "audio/nar-yue-9211c97e15.mp3",
+      "resourceId": "nar-yue-9211c97e15",
+      "lessonId": "mandarin-intermediate-26-day-03"
+    },
+    {
+      "text": "咁用，得唔得呀？",
+      "url": "audio/nar-yue-ad27555a5f.mp3",
+      "resourceId": "nar-yue-ad27555a5f",
+      "lessonId": "mandarin-intermediate-26-day-03"
+    },
+    {
+      "text": "廚房以外嘅事。",
+      "url": "audio/nar-yue-329b7d5abe.mp3",
+      "resourceId": "nar-yue-329b7d5abe",
+      "lessonId": "mandarin-intermediate-26-day-04"
+    },
+    {
+      "text": "廚房之外嘅事。",
+      "url": "audio/nar-yue-7f0effe2c9.mp3",
+      "resourceId": "nar-yue-7f0effe2c9",
+      "lessonId": "mandarin-intermediate-26-day-04"
+    },
+    {
+      "text": "教書嘅。",
+      "url": "audio/nar-yue-a567473ff8.mp3",
+      "resourceId": "nar-yue-a567473ff8",
+      "lessonId": "mandarin-intermediate-26-day-04"
+    },
+    {
+      "text": "賣書嘅。",
+      "url": "audio/nar-yue-7b13eb9c93.mp3",
+      "resourceId": "nar-yue-7b13eb9c93",
+      "lessonId": "mandarin-intermediate-26-day-04"
+    },
+    {
+      "text": "揸車嘅。",
+      "url": "audio/nar-yue-1332a4ff90.mp3",
+      "resourceId": "nar-yue-1332a4ff90",
+      "lessonId": "mandarin-intermediate-26-day-04"
+    },
+    {
+      "text": "煮飯嘅。",
+      "url": "audio/nar-yue-9ddeac3278.mp3",
+      "resourceId": "nar-yue-9ddeac3278",
+      "lessonId": "mandarin-intermediate-26-day-04"
+    },
+    {
+      "text": "聽電話嘅。",
+      "url": "audio/nar-yue-7307618faa.mp3",
+      "resourceId": "nar-yue-7307618faa",
+      "lessonId": "mandarin-intermediate-26-day-04"
+    },
+    {
+      "text": "佢做咩㗎？",
+      "url": "audio/nar-yue-9a6ea515e8.mp3",
+      "resourceId": "nar-yue-9a6ea515e8",
+      "lessonId": "mandarin-intermediate-26-day-04"
+    },
+    {
+      "text": "你鍾意食蝦定食魚呀？",
+      "url": "audio/nar-yue-a7f8e6c2a9.mp3",
+      "resourceId": "nar-yue-a7f8e6c2a9",
+      "lessonId": "mandarin-intermediate-26-day-04"
+    },
+    {
+      "text": "你鍾意坐邊度呀？",
+      "url": "audio/nar-yue-1dabbe8495.mp3",
+      "resourceId": "nar-yue-1dabbe8495",
+      "lessonId": "mandarin-intermediate-26-day-04"
+    },
+    {
+      "text": "喂，你喺度做咩呀？",
+      "url": "audio/nar-yue-d7576cb100.mp3",
+      "resourceId": "nar-yue-d7576cb100",
+      "lessonId": "mandarin-intermediate-26-day-07"
+    },
+    {
+      "text": "我喺度湊仔。",
+      "url": "audio/nar-yue-7fcbf50b4f.mp3",
+      "resourceId": "nar-yue-7fcbf50b4f",
+      "lessonId": "mandarin-intermediate-26-day-07"
+    },
+    {
+      "text": "你個女仔呢？",
+      "url": "audio/nar-yue-d59c10e6cd.mp3",
+      "resourceId": "nar-yue-d59c10e6cd",
+      "lessonId": "mandarin-intermediate-26-day-07"
+    },
+    {
+      "text": "你自己一個人湊呀？",
+      "url": "audio/nar-yue-b3e8d4ba68.mp3",
+      "resourceId": "nar-yue-b3e8d4ba68",
+      "lessonId": "mandarin-intermediate-26-day-07"
+    },
+    {
+      "text": "係呀，我自己一個人湊。",
+      "url": "audio/nar-yue-6e6c819cf0.mp3",
+      "resourceId": "nar-yue-6e6c819cf0",
+      "lessonId": "mandarin-intermediate-26-day-07"
+    },
+    {
+      "text": "你攞到身份證未呀？",
+      "url": "audio/nar-yue-7f35a0eefb.mp3",
+      "resourceId": "nar-yue-7f35a0eefb",
+      "lessonId": "mandarin-intermediate-26-day-07"
+    },
+    {
+      "text": "咩事呀？",
+      "url": "audio/nar-yue-34239fed85.mp3",
+      "resourceId": "nar-yue-34239fed85",
+      "lessonId": "mandarin-intermediate-26-day-08"
+    },
+    {
+      "text": "我睇報紙話呢度請廚師——係唔係呀？",
+      "url": "audio/nar-yue-d127ac04eb.mp3",
+      "resourceId": "nar-yue-d127ac04eb",
+      "lessonId": "mandarin-intermediate-26-day-08"
+    },
+    {
+      "text": "係呀——入嚟啦。",
+      "url": "audio/nar-yue-46f78b4332.mp3",
+      "resourceId": "nar-yue-46f78b4332",
+      "lessonId": "mandarin-intermediate-26-day-08"
+    },
+    {
+      "text": "我媽媽打緊電話。你坐吓先啦。",
+      "url": "audio/nar-yue-71a88065d9.mp3",
+      "resourceId": "nar-yue-71a88065d9",
+      "lessonId": "mandarin-intermediate-26-day-08"
+    },
+    {
+      "text": "等佢講完電話，我就叫佢出嚟。",
+      "url": "audio/fsi26-014.wav",
+      "resourceId": "等佢講完電話，我就叫佢出嚟。",
+      "lessonId": "mandarin-intermediate-26-day-08"
+    },
+    {
+      "text": "好，唔該。",
+      "url": "audio/nar-yue-0573d2165d.mp3",
+      "resourceId": "nar-yue-0573d2165d",
+      "lessonId": "mandarin-intermediate-26-day-08"
+    },
+    {
+      "text": "我哋呢度合共有兩個大人、兩個細路哥。",
+      "url": "audio/nar-yue-6683e47c36.mp3",
+      "resourceId": "nar-yue-6683e47c36",
+      "lessonId": "mandarin-intermediate-26-day-08"
+    },
+    {
+      "text": "通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。",
+      "url": "audio/nar-yue-5c5527cc47.mp3",
+      "resourceId": "nar-yue-5c5527cc47",
+      "lessonId": "mandarin-intermediate-26-day-08"
+    },
+    {
+      "text": "我先生同埋啲細路哥，差唔多成個禮拜都唔返得嚟食。",
+      "url": "audio/nar-yue-9bb03ddc31.mp3",
+      "resourceId": "nar-yue-9bb03ddc31",
+      "lessonId": "mandarin-intermediate-26-day-08"
+    },
+    {
+      "text": "好似。",
+      "url": "audio/nar-yue-b6c3cb7fcc.mp3",
+      "resourceId": "nar-yue-b6c3cb7fcc",
+      "lessonId": "mandarin-intermediate-27-day-01"
+    },
+    {
+      "text": "唔似。",
+      "url": "audio/nar-yue-2a15b9e2cc.mp3",
+      "resourceId": "nar-yue-2a15b9e2cc",
+      "lessonId": "mandarin-intermediate-27-day-01"
+    },
+    {
+      "text": "似唔似呀？",
+      "url": "audio/nar-yue-c2e18503a4.mp3",
+      "resourceId": "nar-yue-c2e18503a4",
+      "lessonId": "mandarin-intermediate-27-day-01"
+    },
+    {
+      "text": "你話佢似唔似媽媽呀？",
+      "url": "audio/nar-yue-4630978685.mp3",
+      "resourceId": "nar-yue-4630978685",
+      "lessonId": "mandarin-intermediate-27-day-01"
+    },
+    {
+      "text": "佢似唔似老師呀？",
+      "url": "audio/nar-yue-81975f6086.mp3",
+      "resourceId": "nar-yue-81975f6086",
+      "lessonId": "mandarin-intermediate-27-day-01"
+    },
+    {
+      "text": "有啲。",
+      "url": "audio/nar-yue-5eeedc46a4.mp3",
+      "resourceId": "nar-yue-5eeedc46a4",
+      "lessonId": "mandarin-intermediate-27-day-02"
+    },
+    {
+      "text": "有啲人飲咩呀？",
+      "url": "audio/nar-yue-2ca8076a85.mp3",
+      "resourceId": "nar-yue-2ca8076a85",
+      "lessonId": "mandarin-intermediate-27-day-02"
+    },
+    {
+      "text": "啲餅好唔好食呀？",
+      "url": "audio/nar-yue-32e439e39c.mp3",
+      "resourceId": "nar-yue-32e439e39c",
+      "lessonId": "mandarin-intermediate-27-day-02"
+    },
+    {
+      "text": "有冇外國人識講廣東話呀？",
+      "url": "audio/nar-yue-9ae261a7ef.mp3",
+      "resourceId": "nar-yue-9ae261a7ef",
+      "lessonId": "mandarin-intermediate-27-day-02"
+    },
+    {
+      "text": "係唔係個個美國人都學廣東話呀？",
+      "url": "audio/nar-yue-89bc7ec8ed.mp3",
+      "resourceId": "nar-yue-89bc7ec8ed",
+      "lessonId": "mandarin-intermediate-27-day-03"
+    },
+    {
+      "text": "多數外國人學咩話呀？",
+      "url": "audio/nar-yue-f4622b7143.mp3",
+      "resourceId": "nar-yue-f4622b7143",
+      "lessonId": "mandarin-intermediate-27-day-03"
+    },
+    {
+      "text": "佢多數講咩話呀？",
+      "url": "audio/nar-yue-07fc354bb3.mp3",
+      "resourceId": "nar-yue-07fc354bb3",
+      "lessonId": "mandarin-intermediate-27-day-03"
+    },
+    {
+      "text": "係唔係人人都要休息呀？",
+      "url": "audio/nar-yue-b3a5ac66bf.mp3",
+      "resourceId": "nar-yue-b3a5ac66bf",
+      "lessonId": "mandarin-intermediate-27-day-03"
+    },
+    {
+      "text": "其實。",
+      "url": "audio/nar-yue-9474f19127.mp3",
+      "resourceId": "nar-yue-9474f19127",
+      "lessonId": "mandarin-intermediate-27-day-04"
+    },
+    {
+      "text": "囉噃。",
+      "url": "audio/nar-yue-1737e9de2d.mp3",
+      "resourceId": "nar-yue-1737e9de2d",
+      "lessonId": "mandarin-intermediate-27-day-04"
+    },
+    {
+      "text": "唔同。",
+      "url": "audio/nar-yue-d971b4a32c.mp3",
+      "resourceId": "nar-yue-d971b4a32c",
+      "lessonId": "mandarin-intermediate-27-day-04"
+    },
+    {
+      "text": "一樣。",
+      "url": "audio/nar-yue-4446101137.mp3",
+      "resourceId": "nar-yue-4446101137",
+      "lessonId": "mandarin-intermediate-27-day-04"
+    },
+    {
+      "text": "有咩唔同？",
+      "url": "audio/nar-yue-480b2c910b.mp3",
+      "resourceId": "nar-yue-480b2c910b",
+      "lessonId": "mandarin-intermediate-27-day-04"
+    },
+    {
+      "text": "你學過咩話呀？",
+      "url": "audio/nar-yue-b6faea194d.mp3",
+      "resourceId": "nar-yue-b6faea194d",
+      "lessonId": "mandarin-intermediate-27-day-04"
+    },
+    {
+      "text": "呢件同嗰件一唔一樣呀？",
+      "url": "audio/nar-yue-15e573e665.mp3",
+      "resourceId": "nar-yue-15e573e665",
+      "lessonId": "mandarin-intermediate-27-day-04"
+    },
+    {
+      "text": "坐巴士同坐火車一唔一樣呀？",
+      "url": "audio/nar-yue-dac7f81223.mp3",
+      "resourceId": "nar-yue-dac7f81223",
+      "lessonId": "mandarin-intermediate-27-day-04"
+    },
+    {
+      "text": "聲音好似電話咁。",
+      "url": "audio/fsi27-052.wav",
+      "resourceId": "聲音好似電話咁。",
+      "lessonId": "mandarin-intermediate-27-day-05"
+    },
+    {
+      "text": "佢英文講成點呀？",
+      "url": "audio/nar-yue-0894161368.mp3",
+      "resourceId": "nar-yue-0894161368",
+      "lessonId": "mandarin-intermediate-27-day-05"
+    },
+    {
+      "text": "呢兩樣嘢有咩分別呀？",
+      "url": "audio/nar-yue-359aa01f43.mp3",
+      "resourceId": "nar-yue-359aa01f43",
+      "lessonId": "mandarin-intermediate-27-day-05"
+    },
+    {
+      "text": "係唔係個個都鍾意飲茶呀？",
+      "url": "audio/nar-yue-4995ea765d.mp3",
+      "resourceId": "nar-yue-4995ea765d",
+      "lessonId": "mandarin-intermediate-27-day-05"
+    },
+    {
+      "text": "你學咗廣東話幾耐呀？",
+      "url": "audio/nar-yue-d02f39c4d6.mp3",
+      "resourceId": "nar-yue-d02f39c4d6",
+      "lessonId": "mandarin-intermediate-27-day-06"
+    },
+    {
+      "text": "你覺得廣東話難唔難呀？",
+      "url": "audio/nar-yue-b9ed3c85b6.mp3",
+      "resourceId": "nar-yue-b9ed3c85b6",
+      "lessonId": "mandarin-intermediate-27-day-06"
+    },
+    {
+      "text": "你識唔識講國語呀？",
+      "url": "audio/nar-yue-2e2a72828d.mp3",
+      "resourceId": "nar-yue-2e2a72828d",
+      "lessonId": "mandarin-intermediate-27-day-06"
+    },
+    {
+      "text": "我識講少少。",
+      "url": "audio/nar-yue-a0deb1075c.mp3",
+      "resourceId": "nar-yue-a0deb1075c",
+      "lessonId": "mandarin-intermediate-27-day-06"
+    },
+    {
+      "text": "我學廣東話學咗兩年，有啲難，但係好好玩。",
+      "url": "audio/nar-yue-07b79320ab.mp3",
+      "resourceId": "nar-yue-07b79320ab",
+      "lessonId": "mandarin-intermediate-27-day-06"
+    },
+    {
+      "text": "你個細路識講咩話呀？",
+      "url": "audio/nar-yue-050da1412b.mp3",
+      "resourceId": "nar-yue-050da1412b",
+      "lessonId": "mandarin-intermediate-27-day-06"
+    },
+    {
+      "text": "陳小姐似邊個呀？",
+      "url": "audio/nar-yue-5d5c9affd7.mp3",
+      "resourceId": "nar-yue-5d5c9affd7",
+      "lessonId": "mandarin-intermediate-27-day-06"
+    },
+    {
+      "text": "聽講話學中文嘅外國人多數都學國語——係唔係真㗎？",
+      "url": "audio/nar-yue-c666ed8d24.mp3",
+      "resourceId": "nar-yue-c666ed8d24",
+      "lessonId": "mandarin-intermediate-27-day-07"
+    },
+    {
+      "text": "我學廣東話學咗兩年，有啲難，但係我個個禮拜都練習。",
+      "url": "audio/nar-yue-293b582dda.mp3",
+      "resourceId": "nar-yue-293b582dda",
+      "lessonId": "mandarin-intermediate-27-day-07"
+    },
+    {
+      "text": "廣東話同國語有咩唔同呀？",
+      "url": "audio/nar-yue-e0e615032b.mp3",
+      "resourceId": "nar-yue-e0e615032b",
+      "lessonId": "mandarin-intermediate-27-day-07"
+    },
+    {
+      "text": "陳小姐似邊個呀？",
+      "url": "audio/nar-yue-5d5c9affd7.mp3",
+      "resourceId": "nar-yue-5d5c9affd7",
+      "lessonId": "mandarin-intermediate-27-day-07"
+    },
+    {
+      "text": "收咩信呀？",
+      "url": "audio/nar-yue-2b558cd6b8.mp3",
+      "resourceId": "nar-yue-2b558cd6b8",
+      "lessonId": "mandarin-intermediate-28-day-01"
+    },
+    {
+      "text": "老闆喺唔喺度呀？",
+      "url": "audio/nar-yue-47027e16cb.mp3",
+      "resourceId": "nar-yue-47027e16cb",
+      "lessonId": "mandarin-intermediate-28-day-01"
+    },
+    {
+      "text": "要我做咩呀？",
+      "url": "audio/nar-yue-80c28e8401.mp3",
+      "resourceId": "nar-yue-80c28e8401",
+      "lessonId": "mandarin-intermediate-28-day-01"
+    },
+    {
+      "text": "只要有錢，可以買咩呀？",
+      "url": "audio/nar-yue-b9909b7972.mp3",
+      "resourceId": "nar-yue-b9909b7972",
+      "lessonId": "mandarin-intermediate-28-day-01"
+    },
+    {
+      "text": "一…就。",
+      "url": "audio/nar-yue-f79f88fc9a.mp3",
+      "resourceId": "nar-yue-f79f88fc9a",
+      "lessonId": "mandarin-intermediate-28-day-02"
+    },
+    {
+      "text": "你個圖章喺邊度呀？",
+      "url": "audio/nar-yue-d5c400dc9e.mp3",
+      "resourceId": "nar-yue-d5c400dc9e",
+      "lessonId": "mandarin-intermediate-28-day-02"
+    },
+    {
+      "text": "你有冇鎖匙呀？",
+      "url": "audio/nar-yue-692ef1a606.mp3",
+      "resourceId": "nar-yue-692ef1a606",
+      "lessonId": "mandarin-intermediate-28-day-02"
+    },
+    {
+      "text": "佢返嚟之後點呀？",
+      "url": "audio/nar-yue-54fbc644d7.mp3",
+      "resourceId": "nar-yue-54fbc644d7",
+      "lessonId": "mandarin-intermediate-28-day-02"
+    },
+    {
+      "text": "除咗美國之外，我仲去過日本。",
+      "url": "audio/nar-yue-aba1c2aebb.mp3",
+      "resourceId": "nar-yue-aba1c2aebb",
+      "lessonId": "mandarin-intermediate-28-day-03"
+    },
+    {
+      "text": "你去過邊度呀？",
+      "url": "audio/nar-yue-791fd61d1b.mp3",
+      "resourceId": "nar-yue-791fd61d1b",
+      "lessonId": "mandarin-intermediate-28-day-03"
+    },
+    {
+      "text": "佢食唔食牛肉呀？",
+      "url": "audio/nar-yue-de776b2f55.mp3",
+      "resourceId": "nar-yue-de776b2f55",
+      "lessonId": "mandarin-intermediate-28-day-03"
+    },
+    {
+      "text": "你食唔食甜嘢呀？",
+      "url": "audio/nar-yue-bfcaa7c19a.mp3",
+      "resourceId": "nar-yue-bfcaa7c19a",
+      "lessonId": "mandarin-intermediate-28-day-04"
+    },
+    {
+      "text": "你幾時瞓呀？",
+      "url": "audio/nar-yue-2e114c0c6a.mp3",
+      "resourceId": "nar-yue-2e114c0c6a",
+      "lessonId": "mandarin-intermediate-28-day-04"
+    },
+    {
+      "text": "佢要走先呀？",
+      "url": "audio/nar-yue-bd552064e0.mp3",
+      "resourceId": "nar-yue-bd552064e0",
+      "lessonId": "mandarin-intermediate-28-day-04"
+    },
+    {
+      "text": "呢啲貴唔貴呀？",
+      "url": "audio/nar-yue-828c85d8e1.mp3",
+      "resourceId": "nar-yue-828c85d8e1",
+      "lessonId": "mandarin-intermediate-28-day-05"
+    },
+    {
+      "text": "你諗住點呀？",
+      "url": "audio/nar-yue-18b217a4ab.mp3",
+      "resourceId": "nar-yue-18b217a4ab",
+      "lessonId": "mandarin-intermediate-28-day-05"
+    },
+    {
+      "text": "我應該點做呀？",
+      "url": "audio/nar-yue-4b295652ba.mp3",
+      "resourceId": "nar-yue-4b295652ba",
+      "lessonId": "mandarin-intermediate-28-day-05"
+    },
+    {
+      "text": "唔該，我想開個戶口。",
+      "url": "audio/nar-yue-a9c17ece36.mp3",
+      "resourceId": "nar-yue-a9c17ece36",
+      "lessonId": "mandarin-intermediate-28-day-06"
+    },
+    {
+      "text": "你有冇身份證呀？",
+      "url": "audio/nar-yue-e36e43fed3.mp3",
+      "resourceId": "nar-yue-e36e43fed3",
+      "lessonId": "mandarin-intermediate-28-day-06"
+    },
+    {
+      "text": "有。",
+      "url": "audio/nar-yue-8a1a804dda.mp3",
+      "resourceId": "nar-yue-8a1a804dda",
+      "lessonId": "mandarin-intermediate-28-day-06"
+    },
+    {
+      "text": "請你喺呢度簽個名。",
+      "url": "audio/nar-yue-0a2b0fb44e.mp3",
+      "resourceId": "nar-yue-0a2b0fb44e",
+      "lessonId": "mandarin-intermediate-28-day-06"
+    },
+    {
+      "text": "呢條路去郵局點行呀？",
+      "url": "audio/nar-yue-64ee011e69.mp3",
+      "resourceId": "nar-yue-64ee011e69",
+      "lessonId": "mandarin-intermediate-28-day-06"
+    },
+    {
+      "text": "去電報局點行呀？",
+      "url": "audio/nar-yue-8d78c6ed7a.mp3",
+      "resourceId": "nar-yue-8d78c6ed7a",
+      "lessonId": "mandarin-intermediate-28-day-06"
+    },
+    {
+      "text": "你打爛咗咩呀？",
+      "url": "audio/nar-yue-ebdb35a007.mp3",
+      "resourceId": "nar-yue-ebdb35a007",
+      "lessonId": "mandarin-intermediate-28-day-06"
+    },
+    {
+      "text": "你女朋友收到信未呀？",
+      "url": "audio/nar-yue-b3ad049579.mp3",
+      "resourceId": "nar-yue-b3ad049579",
+      "lessonId": "mandarin-intermediate-28-day-06"
+    },
+    {
+      "text": "我唔會簽名，因為我唔識字；不如叫老闆自己去攞。",
+      "url": "audio/nar-yue-c44b05a138.mp3",
+      "resourceId": "nar-yue-c44b05a138",
+      "lessonId": "mandarin-intermediate-28-day-07"
+    },
+    {
+      "text": "有咩事呀？",
+      "url": "audio/nar-yue-f1f8b8beeb.mp3",
+      "resourceId": "nar-yue-f1f8b8beeb",
+      "lessonId": "mandarin-intermediate-28-day-07"
+    },
+    {
+      "text": "收咩信呀？",
+      "url": "audio/nar-yue-2b558cd6b8.mp3",
+      "resourceId": "nar-yue-2b558cd6b8",
+      "lessonId": "mandarin-intermediate-28-day-07"
+    },
+    {
+      "text": "老闆喺唔喺度呀？",
+      "url": "audio/nar-yue-47027e16cb.mp3",
+      "resourceId": "nar-yue-47027e16cb",
+      "lessonId": "mandarin-intermediate-28-day-07"
+    },
+    {
+      "text": "要我做咩呀？",
+      "url": "audio/nar-yue-80c28e8401.mp3",
+      "resourceId": "nar-yue-80c28e8401",
+      "lessonId": "mandarin-intermediate-28-day-07"
+    },
+    {
+      "text": "咁點算呀？",
+      "url": "audio/nar-yue-e6a34977c4.mp3",
+      "resourceId": "nar-yue-e6a34977c4",
+      "lessonId": "mandarin-intermediate-28-day-07"
+    },
+    {
+      "text": "我點同張太講呀？",
+      "url": "audio/nar-yue-3c6f8dc39f.mp3",
+      "resourceId": "nar-yue-3c6f8dc39f",
+      "lessonId": "mandarin-intermediate-28-day-07"
+    },
+    {
+      "text": "要你等咗咁耐。",
+      "url": "audio/nar-yue-1730cc06c7.mp3",
+      "resourceId": "nar-yue-1730cc06c7",
+      "lessonId": "mandarin-intermediate-29-day-02"
+    },
+    {
+      "text": "醫生要你食呢啲藥丸呀？",
+      "url": "audio/nar-yue-dfa76c44c2.mp3",
+      "resourceId": "nar-yue-dfa76c44c2",
+      "lessonId": "mandarin-intermediate-29-day-02"
+    },
+    {
+      "text": "佢唔得閒，所以唔去得。",
+      "url": "audio/nar-yue-3de57298d9.mp3",
+      "resourceId": "nar-yue-3de57298d9",
+      "lessonId": "mandarin-intermediate-29-day-02"
+    },
+    {
+      "text": "發燒",
+      "url": "audio/nar-yue-57cd0e78c7.mp3",
+      "resourceId": "nar-yue-57cd0e78c7",
+      "lessonId": "mandarin-intermediate-29-day-02"
+    },
+    {
+      "text": "傷風",
+      "url": "audio/nar-yue-32b8a3bdcf.mp3",
+      "resourceId": "nar-yue-32b8a3bdcf",
+      "lessonId": "mandarin-intermediate-29-day-02"
+    },
+    {
+      "text": "有病",
+      "url": "audio/nar-yue-508d013985.mp3",
+      "resourceId": "nar-yue-508d013985",
+      "lessonId": "mandarin-intermediate-29-day-02"
+    },
+    {
+      "text": "病咗",
+      "url": "audio/nar-yue-a3461441eb.mp3",
+      "resourceId": "nar-yue-a3461441eb",
+      "lessonId": "mandarin-intermediate-29-day-02"
+    },
+    {
+      "text": "跌親",
+      "url": "audio/nar-yue-2df9bdc9e5.mp3",
+      "resourceId": "nar-yue-2df9bdc9e5",
+      "lessonId": "mandarin-intermediate-29-day-02"
+    },
+    {
+      "text": "收尾敷咗藥。",
+      "url": "audio/nar-yue-008333ceb1.mp3",
+      "resourceId": "nar-yue-008333ceb1",
+      "lessonId": "mandarin-intermediate-29-day-02"
+    },
+    {
+      "text": "你女朋友做咩呀？",
+      "url": "audio/nar-yue-7e3c4b0a2c.mp3",
+      "resourceId": "nar-yue-7e3c4b0a2c",
+      "lessonId": "mandarin-intermediate-29-day-02"
+    },
+    {
+      "text": "佢點解今日唔返工呀？",
+      "url": "audio/nar-yue-fe74a57de7.mp3",
+      "resourceId": "nar-yue-fe74a57de7",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "佢病咗吖嘛。",
+      "url": "audio/nar-yue-f2daf036d4.mp3",
+      "resourceId": "nar-yue-f2daf036d4",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "佢整壞咗個冷氣機。",
+      "url": "audio/nar-yue-9077794096.mp3",
+      "resourceId": "nar-yue-9077794096",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "佢車親個女人。",
+      "url": "audio/nar-yue-bae907513e.mp3",
+      "resourceId": "nar-yue-bae907513e",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "架車撞親個女仔。",
+      "url": "audio/nar-yue-6fe035c282.mp3",
+      "resourceId": "nar-yue-6fe035c282",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "佢打爛咗隻杯。",
+      "url": "audio/nar-yue-dd6178704e.mp3",
+      "resourceId": "nar-yue-dd6178704e",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "佢整邋遢咗件長衫。",
+      "url": "audio/nar-yue-14ea08dedc.mp3",
+      "resourceId": "nar-yue-14ea08dedc",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "佢燙黃咗條白褲。",
+      "url": "audio/nar-yue-8459347387.mp3",
+      "resourceId": "nar-yue-8459347387",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "佢撞壞咗個電視。",
+      "url": "audio/nar-yue-426dc91344.mp3",
+      "resourceId": "nar-yue-426dc91344",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "你頭痛有冇返學呀？",
+      "url": "audio/nar-yue-40a88d21d6.mp3",
+      "resourceId": "nar-yue-40a88d21d6",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "睇醫生",
+      "url": "audio/nar-yue-291a98de96.mp3",
+      "resourceId": "nar-yue-291a98de96",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "食藥",
+      "url": "audio/nar-yue-a070a74108.mp3",
+      "resourceId": "nar-yue-a070a74108",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "發燒",
+      "url": "audio/nar-yue-57cd0e78c7.mp3",
+      "resourceId": "nar-yue-57cd0e78c7",
+      "lessonId": "mandarin-intermediate-29-day-03"
+    },
+    {
+      "text": "間公司近住邊度㗎？",
+      "url": "audio/nar-yue-fad1bbe8b2.mp3",
+      "resourceId": "nar-yue-fad1bbe8b2",
+      "lessonId": "mandarin-intermediate-29-day-04"
+    },
+    {
+      "text": "係銀行同戲院之間啫。",
+      "url": "audio/nar-yue-fd86c66800.mp3",
+      "resourceId": "nar-yue-fd86c66800",
+      "lessonId": "mandarin-intermediate-29-day-04"
+    },
+    {
+      "text": "間郵局近住邊度㗎？",
+      "url": "audio/nar-yue-662178435b.mp3",
+      "resourceId": "nar-yue-662178435b",
+      "lessonId": "mandarin-intermediate-29-day-04"
+    },
+    {
+      "text": "間屋近住邊度㗎？",
+      "url": "audio/nar-yue-152223e4c2.mp3",
+      "resourceId": "nar-yue-152223e4c2",
+      "lessonId": "mandarin-intermediate-29-day-04"
+    },
+    {
+      "text": "間酒店近住邊度㗎？",
+      "url": "audio/nar-yue-e41d743633.mp3",
+      "resourceId": "nar-yue-e41d743633",
+      "lessonId": "mandarin-intermediate-29-day-04"
+    },
+    {
+      "text": "街市",
+      "url": "audio/nar-yue-48c28979e0.mp3",
+      "resourceId": "nar-yue-48c28979e0",
+      "lessonId": "mandarin-intermediate-29-day-04"
+    },
+    {
+      "text": "酒家",
+      "url": "audio/nar-yue-4c1777fc06.mp3",
+      "resourceId": "nar-yue-4c1777fc06",
+      "lessonId": "mandarin-intermediate-29-day-04"
+    },
+    {
+      "text": "由碼頭到戲院之間。",
+      "url": "audio/nar-yue-c4f9bf8712.mp3",
+      "resourceId": "nar-yue-c4f9bf8712",
+      "lessonId": "mandarin-intermediate-29-day-04"
+    },
+    {
+      "text": "由朝早九點至下晝五點。",
+      "url": "audio/nar-yue-24cfffb171.mp3",
+      "resourceId": "nar-yue-24cfffb171",
+      "lessonId": "mandarin-intermediate-29-day-04"
+    },
+    {
+      "text": "你間寫字樓近唔近中國銀行呀？",
+      "url": "audio/nar-yue-278cfb85a4.mp3",
+      "resourceId": "nar-yue-278cfb85a4",
+      "lessonId": "mandarin-intermediate-29-day-05"
+    },
+    {
+      "text": "因為落雨，佢唔去游水喇。",
+      "url": "audio/nar-yue-89b3c6dae7.mp3",
+      "resourceId": "nar-yue-89b3c6dae7",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "點解佢唔去游水呀？",
+      "url": "audio/nar-yue-aab3007daf.mp3",
+      "resourceId": "nar-yue-aab3007daf",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "落雨吖嘛。",
+      "url": "audio/nar-yue-ca0efe3842.mp3",
+      "resourceId": "nar-yue-ca0efe3842",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "因為佢有病，佢唔返得工。",
+      "url": "audio/nar-yue-6387be9b97.mp3",
+      "resourceId": "nar-yue-6387be9b97",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "因為佢唔識簽名，佢要用圖章。",
+      "url": "audio/nar-yue-938f662782.mp3",
+      "resourceId": "nar-yue-938f662782",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "已經好返晒喇。",
+      "url": "audio/nar-yue-11580d076b.mp3",
+      "resourceId": "nar-yue-11580d076b",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "仲未好返。",
+      "url": "audio/nar-yue-d77bd0daa9.mp3",
+      "resourceId": "nar-yue-d77bd0daa9",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "而家好返未呀？",
+      "url": "audio/nar-yue-7c91ba8415.mp3",
+      "resourceId": "nar-yue-7c91ba8415",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "你搵我做咩呀？",
+      "url": "audio/nar-yue-6e14be6464.mp3",
+      "resourceId": "nar-yue-6e14be6464",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "去郵局遠唔遠呀？",
+      "url": "audio/nar-yue-66a5c3679f.mp3",
+      "resourceId": "nar-yue-66a5c3679f",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "唔遠，好近啫。",
+      "url": "audio/nar-yue-2700feddd2.mp3",
+      "resourceId": "nar-yue-2700feddd2",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "近住邊度呀？",
+      "url": "audio/nar-yue-adf544e904.mp3",
+      "resourceId": "nar-yue-adf544e904",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "近住天星碼頭。",
+      "url": "audio/nar-yue-9f0108a393.mp3",
+      "resourceId": "nar-yue-9f0108a393",
+      "lessonId": "mandarin-intermediate-29-day-06"
+    },
+    {
+      "text": "咁嚴重呀？而家點呀？",
+      "url": "audio/nar-yue-9bbb0b74fe.mp3",
+      "resourceId": "nar-yue-9bbb0b74fe",
+      "lessonId": "mandarin-intermediate-29-day-07"
+    },
+    {
+      "text": "好彩冇斷到骨，醫生開咗啲藥俾佢食。",
+      "url": "audio/nar-yue-b643cc3bad.mp3",
+      "resourceId": "nar-yue-b643cc3bad",
+      "lessonId": "mandarin-intermediate-29-day-07"
+    },
+    {
+      "text": "咁就好喇。你有心喇。",
+      "url": "audio/nar-yue-c2ab8d05a2.mp3",
+      "resourceId": "nar-yue-c2ab8d05a2",
+      "lessonId": "mandarin-intermediate-29-day-07"
+    },
+    {
+      "text": "咁快？真係好彩。",
+      "url": "audio/nar-yue-da599af30a.mp3",
+      "resourceId": "nar-yue-da599af30a",
+      "lessonId": "mandarin-intermediate-29-day-07"
+    },
+    {
+      "text": "啲風越嚟越大添！",
+      "url": "audio/nar-yue-4f58ba5e08.mp3",
+      "resourceId": "nar-yue-4f58ba5e08",
+      "lessonId": "mandarin-intermediate-30-day-01"
+    },
+    {
+      "text": "佢越嚟越叻。",
+      "url": "audio/nar-yue-12c57d1e6f.mp3",
+      "resourceId": "nar-yue-12c57d1e6f",
+      "lessonId": "mandarin-intermediate-30-day-01"
+    },
+    {
+      "text": "掛咗三號風球",
+      "url": "audio/nar-yue-9e0076c41a.mp3",
+      "resourceId": "nar-yue-9e0076c41a",
+      "lessonId": "mandarin-intermediate-30-day-01"
+    },
+    {
+      "text": "一轉五號",
+      "url": "audio/nar-yue-7681bc1666.mp3",
+      "resourceId": "nar-yue-7681bc1666",
+      "lessonId": "mandarin-intermediate-30-day-01"
+    },
+    {
+      "text": "越講越快。",
+      "url": "audio/nar-yue-738f43531b.mp3",
+      "resourceId": "nar-yue-738f43531b",
+      "lessonId": "mandarin-intermediate-30-day-02"
+    },
+    {
+      "text": "越講越流利。",
+      "url": "audio/nar-yue-8d6a5cdeb8.mp3",
+      "resourceId": "nar-yue-8d6a5cdeb8",
+      "lessonId": "mandarin-intermediate-30-day-02"
+    },
+    {
+      "text": "我估佢唔嚟。",
+      "url": "audio/nar-yue-b3a1a6a311.mp3",
+      "resourceId": "nar-yue-b3a1a6a311",
+      "lessonId": "mandarin-intermediate-30-day-02"
+    },
+    {
+      "text": "我以為佢嚟。",
+      "url": "audio/nar-yue-2e1633e754.mp3",
+      "resourceId": "nar-yue-2e1633e754",
+      "lessonId": "mandarin-intermediate-30-day-02"
+    },
+    {
+      "text": "我聽聞佢唔嚟。",
+      "url": "audio/nar-yue-9eb693af55.mp3",
+      "resourceId": "nar-yue-9eb693af55",
+      "lessonId": "mandarin-intermediate-30-day-02"
+    },
+    {
+      "text": "佢每個月要俾四十文水費。",
+      "url": "audio/nar-yue-a3f9647421.mp3",
+      "resourceId": "nar-yue-a3f9647421",
+      "lessonId": "mandarin-intermediate-30-day-04"
+    },
+    {
+      "text": "唔止，要俾五十文㗎。",
+      "url": "audio/nar-yue-be88c43ea8.mp3",
+      "resourceId": "nar-yue-be88c43ea8",
+      "lessonId": "mandarin-intermediate-30-day-04"
+    },
+    {
+      "text": "佢每個月要俾八十文學費。",
+      "url": "audio/nar-yue-148b979397.mp3",
+      "resourceId": "nar-yue-148b979397",
+      "lessonId": "mandarin-intermediate-30-day-04"
+    },
+    {
+      "text": "佢每日要俾五個半銀錢車費。",
+      "url": "audio/nar-yue-6fc5c2caac.mp3",
+      "resourceId": "nar-yue-6fc5c2caac",
+      "lessonId": "mandarin-intermediate-30-day-04"
+    },
+    {
+      "text": "佢得一個工人。",
+      "url": "audio/nar-yue-521b357fc9.mp3",
+      "resourceId": "nar-yue-521b357fc9",
+      "lessonId": "mandarin-intermediate-30-day-05"
+    },
+    {
+      "text": "我倒咗喇。",
+      "url": "audio/nar-yue-0c9b9224bc.mp3",
+      "resourceId": "nar-yue-0c9b9224bc",
+      "lessonId": "mandarin-intermediate-30-day-06"
+    },
+    {
+      "text": "而家唔係好夜啫，買得切㗎。",
+      "url": "audio/nar-yue-4d68488ca6.mp3",
+      "resourceId": "nar-yue-4d68488ca6",
+      "lessonId": "mandarin-intermediate-30-day-06"
+    },
+    {
+      "text": "我想睇吓你個單位。",
+      "url": "audio/nar-yue-22dc807744.mp3",
+      "resourceId": "nar-yue-22dc807744",
+      "lessonId": "mandarin-intermediate-30-day-07"
+    },
+    {
+      "text": "好呀，三房兩廳，好方便㗎。",
+      "url": "audio/nar-yue-6dfc10fca8.mp3",
+      "resourceId": "nar-yue-6dfc10fca8",
+      "lessonId": "mandarin-intermediate-30-day-07"
+    },
+    {
+      "text": "咁我幾時可以搬入嚟呀？",
+      "url": "audio/nar-yue-c6cf8fb45f.mp3",
+      "resourceId": "nar-yue-c6cf8fb45f",
+      "lessonId": "mandarin-intermediate-30-day-07"
+    },
+    {
+      "text": "你點解唔打個電話俾佢，叫佢改第二日呢？",
+      "url": "audio/nar-yue-dace56c4ad.mp3",
+      "resourceId": "nar-yue-dace56c4ad",
+      "lessonId": "mandarin-intermediate-30-day-07"
+    },
+    {
+      "text": "可惜佢屋企冇電話——冇辦法通知佢。",
+      "url": "audio/nar-yue-7b0a509a5d.mp3",
+      "resourceId": "nar-yue-7b0a509a5d",
+      "lessonId": "mandarin-intermediate-30-day-07"
+    },
+    {
+      "text": "而家打緊風，我估張小姐大概都唔出嚟㗎喇。",
+      "url": "audio/nar-yue-10c9d49e57.mp3",
+      "resourceId": "nar-yue-10c9d49e57",
+      "lessonId": "mandarin-intermediate-30-day-07"
+    },
+    {
+      "text": "阿，大概係佢打嚟喇。",
+      "url": "audio/nar-yue-5d4ab0e11d.mp3",
+      "resourceId": "nar-yue-5d4ab0e11d",
+      "lessonId": "mandarin-intermediate-30-day-07"
+    },
+    {
+      "text": "咁仲好喇——你就唔使出街喇。",
+      "url": "audio/nar-yue-6c122f002d.mp3",
+      "resourceId": "nar-yue-6c122f002d",
+      "lessonId": "mandarin-intermediate-30-day-07"
+    },
+    {
+      "text": "咁嘅天氣出街對你冇益㗎。",
+      "url": "audio/nar-yue-d27384b8f7.mp3",
+      "resourceId": "nar-yue-d27384b8f7",
+      "lessonId": "mandarin-intermediate-30-day-07"
     }
   ],
-  "unapprovedSharedAudioCount": 148,
+  "unapprovedSharedAudioCount": 1196,
   "unapprovedSharedAudioResources": [
     "fsi-01-02-p1",
     "fsi-01-03-p2",
@@ -437,145 +3992,1193 @@
     "fsi-02-05-p1",
     "fsi-02-05-p2",
     "fsi-02-05-p3",
+    "fsi25c-s-0a0ca3e12a",
     "fsi25c-s-0b087ef273",
+    "fsi25c-s-0e77add6d7",
+    "fsi25c-s-0f8a1c13f1",
+    "fsi25c-s-13c26f4bf8",
+    "fsi25c-s-13c63fa3c0",
     "fsi25c-s-15ecb625ab",
+    "fsi25c-s-18c31231ed",
     "fsi25c-s-1afaa605c5",
+    "fsi25c-s-1c61731a15",
+    "fsi25c-s-1d858b9c41",
+    "fsi25c-s-218ca047c5",
+    "fsi25c-s-21ef8ddb83",
+    "fsi25c-s-2220d9c28f",
+    "fsi25c-s-25b6c71c6d",
+    "fsi25c-s-296e424366",
+    "fsi25c-s-2fe0b4cea7",
+    "fsi25c-s-32f429ea92",
+    "fsi25c-s-3366d87e01",
+    "fsi25c-s-33e840088e",
+    "fsi25c-s-356f3c32af",
+    "fsi25c-s-382f814f35",
+    "fsi25c-s-3a570a6ffb",
+    "fsi25c-s-3ffb2e26c7",
+    "fsi25c-s-4399dca96e",
+    "fsi25c-s-43d27df76b",
+    "fsi25c-s-44fa719a6e",
+    "fsi25c-s-4557c47aee",
     "fsi25c-s-48ba9b1071",
+    "fsi25c-s-4d5863fd81",
     "fsi25c-s-4e45f430aa",
+    "fsi25c-s-55c9845a45",
+    "fsi25c-s-56301183d2",
+    "fsi25c-s-5669be6dcc",
+    "fsi25c-s-5dbe4015ca",
+    "fsi25c-s-5fd0f4f051",
+    "fsi25c-s-6602a80435",
+    "fsi25c-s-676344587f",
+    "fsi25c-s-6796ea9240",
+    "fsi25c-s-697d32f34d",
+    "fsi25c-s-6c0ea98ffb",
+    "fsi25c-s-7024ea09d0",
+    "fsi25c-s-716b6aa183",
+    "fsi25c-s-7433d8054f",
+    "fsi25c-s-79178f91ad",
+    "fsi25c-s-7e4d91e3ae",
+    "fsi25c-s-7e4ee4a195",
     "fsi25c-s-7eb64cceb6",
+    "fsi25c-s-804f9e16be",
+    "fsi25c-s-805caea469",
     "fsi25c-s-833d72de75",
+    "fsi25c-s-834a82828f",
+    "fsi25c-s-839c1c053a",
+    "fsi25c-s-8638abd2d6",
+    "fsi25c-s-89167dafb4",
+    "fsi25c-s-987f2a9731",
+    "fsi25c-s-9924c05b4d",
+    "fsi25c-s-9a3fac1650",
+    "fsi25c-s-9d54d00ec0",
+    "fsi25c-s-a9187eab31",
+    "fsi25c-s-af67e11ae0",
+    "fsi25c-s-afe59a13cb",
+    "fsi25c-s-b275a4d2e7",
+    "fsi25c-s-b54df27ae7",
+    "fsi25c-s-b979c9ba6a",
+    "fsi25c-s-b991392cd9",
+    "fsi25c-s-baa2308746",
+    "fsi25c-s-c4d11d7cba",
+    "fsi25c-s-cd3482b63c",
+    "fsi25c-s-cf0838fd99",
     "fsi25c-s-d164870263",
+    "fsi25c-s-d1ea7d577c",
+    "fsi25c-s-d4119dfc35",
+    "fsi25c-s-d602905167",
+    "fsi25c-s-d7e921d72e",
+    "fsi25c-s-da64ec3676",
+    "fsi25c-s-db1a33eef9",
     "fsi25c-s-dea42b52a8",
+    "fsi25c-s-df80dbc8cd",
+    "fsi25c-s-e33df320f8",
+    "fsi25c-s-e5d18db5b7",
+    "fsi25c-s-e7b00bb761",
+    "fsi25c-s-e924157b1d",
+    "fsi25c-s-eb35b1acc0",
     "fsi25c-s-ebe3f2f8ca",
+    "fsi25c-s-ed6f83bea3",
+    "fsi25c-s-eff8cf6712",
     "fsi25c-s-f39821fc01",
+    "fsi25c-s-f5850e375c",
+    "fsi25c-s-f883f9993e",
+    "fsi25c-s-fbf859a710",
+    "fsi25c-s-fc5b0496ee",
+    "fsi25c-s-fc7a68a3fc",
+    "fsi25c-s-fe6be89f55",
+    "fsi25c-s-fed801abf8",
+    "fsi26c-s-04e2e913ed",
+    "fsi26c-s-0573fabf8c",
+    "fsi26c-s-0af92251ed",
+    "fsi26c-s-0eecc8106d",
+    "fsi26c-s-0f3c2de907",
+    "fsi26c-s-0fdc35cb38",
+    "fsi26c-s-1601ae2302",
+    "fsi26c-s-17d664cb2d",
+    "fsi26c-s-1e841d44de",
+    "fsi26c-s-29ad17615d",
+    "fsi26c-s-2bcce860e9",
+    "fsi26c-s-3056d57f2b",
+    "fsi26c-s-3420c215ac",
+    "fsi26c-s-35b22c39e0",
+    "fsi26c-s-3c6ce05f81",
+    "fsi26c-s-43cb7a94db",
+    "fsi26c-s-446dbe767d",
+    "fsi26c-s-4e55bf8380",
+    "fsi26c-s-55dae4e59a",
+    "fsi26c-s-55fbac922d",
+    "fsi26c-s-58d82d5ccc",
+    "fsi26c-s-5c4b07a1e0",
+    "fsi26c-s-5deb97f239",
+    "fsi26c-s-6085b8d4f4",
+    "fsi26c-s-62ef170231",
+    "fsi26c-s-67fff028c7",
+    "fsi26c-s-6b48232042",
+    "fsi26c-s-6f36044d00",
+    "fsi26c-s-7205c54c69",
+    "fsi26c-s-72acc206c9",
+    "fsi26c-s-76492143fd",
+    "fsi26c-s-77aa5dd42a",
+    "fsi26c-s-783c5df43a",
+    "fsi26c-s-7cde149f19",
+    "fsi26c-s-80386afc74",
+    "fsi26c-s-8809b7b681",
+    "fsi26c-s-88ee071de7",
+    "fsi26c-s-8afc6c6dc9",
+    "fsi26c-s-8ea317b39a",
+    "fsi26c-s-9061829da6",
+    "fsi26c-s-92d01c33b2",
+    "fsi26c-s-9695831d7b",
+    "fsi26c-s-9a807b47a9",
+    "fsi26c-s-9db969ae01",
+    "fsi26c-s-9fb8e5d253",
+    "fsi26c-s-a4190c1e21",
+    "fsi26c-s-a7787e1136",
+    "fsi26c-s-ab3b772eac",
+    "fsi26c-s-b088d719a8",
+    "fsi26c-s-b38cc75dce",
+    "fsi26c-s-b431de3420",
+    "fsi26c-s-b6c2a9568c",
+    "fsi26c-s-b7e42c15df",
+    "fsi26c-s-bce89dfedc",
+    "fsi26c-s-c66cf5c0f3",
+    "fsi26c-s-ccf59e86c2",
+    "fsi26c-s-ce9505ed41",
+    "fsi26c-s-d116e0e079",
+    "fsi26c-s-d1a3dcb5b0",
+    "fsi26c-s-d32eb78f01",
+    "fsi26c-s-dc0afd1aae",
+    "fsi26c-s-ddec1b8b29",
+    "fsi26c-s-e175cd3e8b",
+    "fsi26c-s-e413bdbd2a",
+    "fsi26c-s-e981a3e1e2",
+    "fsi26c-s-f05d5c36d0",
+    "fsi26c-s-f122c9fc2a",
+    "fsi26c-s-f2c6ae0a79",
+    "fsi26c-s-f58762487c",
+    "fsi26c-s-f5d4946591",
+    "fsi26c-s-f659c602be",
+    "fsi26c-s-f671dd653b",
+    "fsi26c-s-f966e170aa",
+    "fsi26c-s-fa58a4cfc4",
+    "fsi26c-s-fef96c001a",
+    "fsi27c-s-06451c2285",
+    "fsi27c-s-3ba9d49b04",
+    "fsi27c-s-4ad878ce40",
+    "fsi27c-s-57b6686658",
+    "fsi27c-s-71dcf77535",
+    "fsi27c-s-c41ed48b59",
+    "fsi27c-s-c85fc1e397",
+    "fsi27c-s-da9ea5ebfc",
+    "fsi27c-s-e8029ea132",
+    "fsi28c-s-20468c8f06",
+    "fsi28c-s-672ff9b2ab",
+    "fsi28c-s-a3b0540c97",
+    "fsi28c-s-f0332b784f",
+    "fsi29c-s-007c704c04",
+    "fsi29c-s-0279d3540b",
+    "fsi29c-s-02a2295f5c",
+    "fsi29c-s-050aa14fd9",
+    "fsi29c-s-08878e82eb",
+    "fsi29c-s-08dd99bf82",
+    "fsi29c-s-0c59391c38",
+    "fsi29c-s-112043a5cd",
+    "fsi29c-s-16c17c38a8",
+    "fsi29c-s-19961abdd9",
+    "fsi29c-s-1e61a7d78a",
+    "fsi29c-s-207cb30b31",
+    "fsi29c-s-212a3c1eac",
+    "fsi29c-s-24a0675465",
+    "fsi29c-s-2652714b12",
+    "fsi29c-s-265fcc84db",
+    "fsi29c-s-280843baab",
+    "fsi29c-s-285f64ea34",
+    "fsi29c-s-294609430f",
+    "fsi29c-s-29d6f0c571",
+    "fsi29c-s-2b399df42f",
+    "fsi29c-s-2f7936351b",
+    "fsi29c-s-32ea587de3",
+    "fsi29c-s-340257618f",
+    "fsi29c-s-34caefc8ee",
+    "fsi29c-s-3595f1fbb9",
+    "fsi29c-s-3aa3c1c38f",
+    "fsi29c-s-3adb7a3c96",
+    "fsi29c-s-3b7538db0c",
+    "fsi29c-s-3c177b8056",
+    "fsi29c-s-412354b78b",
+    "fsi29c-s-419a47abff",
+    "fsi29c-s-429625821b",
+    "fsi29c-s-42dac9e2e3",
+    "fsi29c-s-46a4a86f07",
+    "fsi29c-s-481545a81c",
+    "fsi29c-s-48e2582fb6",
+    "fsi29c-s-4914c8e456",
+    "fsi29c-s-4986ed1b1d",
+    "fsi29c-s-4a6207da23",
+    "fsi29c-s-4bee4e1c66",
+    "fsi29c-s-4c205f77e9",
+    "fsi29c-s-4d67689c8d",
+    "fsi29c-s-57c7a57482",
+    "fsi29c-s-5825f56329",
+    "fsi29c-s-589a3aa05b",
+    "fsi29c-s-5b6d0f75ff",
+    "fsi29c-s-5caccc1f3f",
+    "fsi29c-s-609f45247f",
+    "fsi29c-s-62872ae883",
+    "fsi29c-s-6306b093dc",
+    "fsi29c-s-6379b61eb3",
+    "fsi29c-s-65bdfef354",
+    "fsi29c-s-6773dd473a",
+    "fsi29c-s-6dbf52f306",
+    "fsi29c-s-729cebb244",
+    "fsi29c-s-73e3b4672b",
+    "fsi29c-s-785009a8de",
+    "fsi29c-s-78da77980e",
+    "fsi29c-s-7abca274f9",
+    "fsi29c-s-818efe5f94",
+    "fsi29c-s-82b255d60c",
+    "fsi29c-s-82c9bf4e3d",
+    "fsi29c-s-89b8053f58",
+    "fsi29c-s-8acf6947dd",
+    "fsi29c-s-8b60052821",
+    "fsi29c-s-8d504df951",
+    "fsi29c-s-8f81b49279",
+    "fsi29c-s-93baf16271",
+    "fsi29c-s-9561b9e5e9",
+    "fsi29c-s-96272642eb",
+    "fsi29c-s-988f7f3b6b",
+    "fsi29c-s-99c710edcd",
+    "fsi29c-s-9c6528f524",
+    "fsi29c-s-9e14014a7f",
+    "fsi29c-s-9e8fe2588f",
+    "fsi29c-s-a21ab30466",
+    "fsi29c-s-a42debdf89",
+    "fsi29c-s-a782f11acc",
+    "fsi29c-s-aa6d9a4527",
+    "fsi29c-s-aa98c356be",
+    "fsi29c-s-ab2356307d",
+    "fsi29c-s-ab629b09f8",
+    "fsi29c-s-ac43a0cd8f",
+    "fsi29c-s-ad79d1366e",
+    "fsi29c-s-b6d35fc7ce",
+    "fsi29c-s-b9461a521f",
+    "fsi29c-s-b9544b838f",
+    "fsi29c-s-b961db8450",
+    "fsi29c-s-b96e0a2bee",
+    "fsi29c-s-bc9a334e07",
+    "fsi29c-s-bec63365dc",
+    "fsi29c-s-c44bc61e72",
+    "fsi29c-s-c96f343bd3",
+    "fsi29c-s-cc6711d5f0",
+    "fsi29c-s-d0a364b3b7",
+    "fsi29c-s-d3c6acd6dd",
+    "fsi29c-s-d8d36dcd32",
+    "fsi29c-s-ddbbbdda96",
+    "fsi29c-s-de9f5961e2",
+    "fsi29c-s-e13b91bbed",
+    "fsi29c-s-e3e779bbe7",
+    "fsi29c-s-e5108c0a20",
+    "fsi29c-s-e52cf88038",
+    "fsi29c-s-e75c6bfc06",
+    "fsi29c-s-e8799727eb",
+    "fsi29c-s-ec83cd6784",
+    "fsi29c-s-ef524626c6",
+    "fsi29c-s-efb39e226f",
+    "fsi29c-s-efef05c3f5",
+    "fsi29c-s-f1aabedf58",
+    "fsi29c-s-f3669d0ab9",
+    "fsi29c-s-f37747988c",
+    "fsi29c-s-f3aab137fe",
+    "fsi29c-s-f4e726e334",
+    "fsi29c-s-f812424ef9",
+    "fsi29c-s-f9f188d2ac",
+    "fsi29c-s-fcf7375c35",
+    "fsi29c-s-ffb6734c34",
+    "fsi29c-s-ffc5516d59",
+    "fsi30c-s-0232949084",
+    "fsi30c-s-0311ef8ccd",
+    "fsi30c-s-03a5c1366c",
+    "fsi30c-s-049bc5e6bf",
+    "fsi30c-s-04f2cfbb51",
+    "fsi30c-s-06d3e79741",
+    "fsi30c-s-07c9fcf9c6",
+    "fsi30c-s-07dfd895f4",
+    "fsi30c-s-0899296753",
+    "fsi30c-s-0acbdc30ee",
+    "fsi30c-s-0b98b1d26c",
+    "fsi30c-s-0d9fc8aa40",
+    "fsi30c-s-0e86d3f7d1",
+    "fsi30c-s-0f81d47d32",
+    "fsi30c-s-1213b425b6",
+    "fsi30c-s-1329f376e0",
+    "fsi30c-s-16e8ffe727",
+    "fsi30c-s-19781dd1ce",
+    "fsi30c-s-1a1557f014",
+    "fsi30c-s-1dbbc4509d",
+    "fsi30c-s-1e825d98f4",
+    "fsi30c-s-24d0c9af96",
+    "fsi30c-s-252cff32fe",
+    "fsi30c-s-2ca355ae0e",
+    "fsi30c-s-2f0f657f8b",
+    "fsi30c-s-311d99a332",
+    "fsi30c-s-343bf48999",
+    "fsi30c-s-3548262cc9",
+    "fsi30c-s-35d9a2f7e5",
+    "fsi30c-s-38dfce1723",
+    "fsi30c-s-3b021732c2",
+    "fsi30c-s-3b6e234d9f",
+    "fsi30c-s-3dbc0fda34",
+    "fsi30c-s-43c0ce147d",
+    "fsi30c-s-45ebfec26d",
+    "fsi30c-s-49709dafea",
+    "fsi30c-s-49f85711cc",
+    "fsi30c-s-4a3ab58fc6",
+    "fsi30c-s-4a76c89036",
+    "fsi30c-s-4ab2dcd203",
+    "fsi30c-s-4b20d1e921",
+    "fsi30c-s-4bf777789b",
+    "fsi30c-s-4ca1b728c8",
+    "fsi30c-s-4d01129cba",
+    "fsi30c-s-520e6e726d",
+    "fsi30c-s-53e256f754",
+    "fsi30c-s-56066213da",
+    "fsi30c-s-563a13a83d",
+    "fsi30c-s-5720a657ba",
+    "fsi30c-s-585889aaff",
+    "fsi30c-s-59aa3d3074",
+    "fsi30c-s-5b5ae852ac",
+    "fsi30c-s-5bcf6050e1",
+    "fsi30c-s-5fb43ba816",
+    "fsi30c-s-621a6e10e4",
+    "fsi30c-s-6391166feb",
+    "fsi30c-s-664bf49493",
+    "fsi30c-s-6680d5748f",
+    "fsi30c-s-66dd9f8825",
+    "fsi30c-s-69f988f5b3",
+    "fsi30c-s-6ebe90d46d",
+    "fsi30c-s-6f7e1fcb55",
+    "fsi30c-s-72394bcbf9",
+    "fsi30c-s-73ab50e404",
+    "fsi30c-s-74a723fe80",
+    "fsi30c-s-74c2e57a2a",
+    "fsi30c-s-79b017cefc",
+    "fsi30c-s-7ab0236560",
+    "fsi30c-s-7b8eed7566",
+    "fsi30c-s-7b9717a9f0",
+    "fsi30c-s-7dc8b29bd9",
+    "fsi30c-s-7f8f3f10ff",
+    "fsi30c-s-837b4d873f",
+    "fsi30c-s-85b7c10565",
+    "fsi30c-s-884a7361f0",
+    "fsi30c-s-889217b3d2",
+    "fsi30c-s-8aba90713e",
+    "fsi30c-s-8b51c56477",
+    "fsi30c-s-8cbf6e31d3",
+    "fsi30c-s-8d91a2195f",
+    "fsi30c-s-8ea06fb2b3",
+    "fsi30c-s-8f582c1804",
+    "fsi30c-s-8fa38cdcaf",
+    "fsi30c-s-902a281516",
+    "fsi30c-s-90fa251eba",
+    "fsi30c-s-9105354434",
+    "fsi30c-s-93cadb6329",
+    "fsi30c-s-953aa17499",
+    "fsi30c-s-957136efab",
+    "fsi30c-s-98df54ba19",
+    "fsi30c-s-9bd24453be",
+    "fsi30c-s-9ea04ee842",
+    "fsi30c-s-a388806a85",
+    "fsi30c-s-a4bd5b2550",
+    "fsi30c-s-a5c337aeb8",
+    "fsi30c-s-a8809379f4",
+    "fsi30c-s-ae3f3764a4",
+    "fsi30c-s-b172c5329d",
+    "fsi30c-s-b2f192f7f0",
+    "fsi30c-s-b6378d5ef7",
+    "fsi30c-s-b821f11d7f",
+    "fsi30c-s-bb789982ad",
+    "fsi30c-s-bdd302d2a8",
+    "fsi30c-s-bf71366a97",
+    "fsi30c-s-c609352838",
+    "fsi30c-s-c8c707fb66",
+    "fsi30c-s-caf10bb926",
+    "fsi30c-s-d29cd155dc",
+    "fsi30c-s-d352769b6f",
+    "fsi30c-s-d3e1230032",
+    "fsi30c-s-d3f77c3bbb",
+    "fsi30c-s-d53f27bd39",
+    "fsi30c-s-d7b9823de0",
+    "fsi30c-s-d8e48aeb25",
+    "fsi30c-s-dbe60cb67a",
+    "fsi30c-s-dfa07494ce",
+    "fsi30c-s-dfd9a99adf",
+    "fsi30c-s-e489c255bf",
+    "fsi30c-s-ea357e0608",
+    "fsi30c-s-ed4bce9a75",
+    "fsi30c-s-ef05bb144b",
+    "fsi30c-s-f5e66a5c34",
+    "fsi30c-s-f6589445da",
+    "fsi30c-s-f7ae72a580",
+    "fsi30c-s-fc3b1ba450",
+    "fsi30c-s-fcfbc55c21",
+    "fsi30c-s-fe1f75f5d9",
+    "fsi30c-s-ff3ff1e8d3",
+    "nar-yue-0029255a28",
+    "nar-yue-008333ceb1",
+    "nar-yue-0261739e39",
     "nar-yue-02f258b79e",
+    "nar-yue-050da1412b",
+    "nar-yue-0573d2165d",
+    "nar-yue-07b79320ab",
+    "nar-yue-07fc354bb3",
+    "nar-yue-0894161368",
+    "nar-yue-09e519e675",
+    "nar-yue-0a2b0fb44e",
+    "nar-yue-0b50dd4470",
+    "nar-yue-0c9b9224bc",
+    "nar-yue-10c9d49e57",
+    "nar-yue-1139117aee",
+    "nar-yue-11580d076b",
+    "nar-yue-11793aba5e",
+    "nar-yue-12c57d1e6f",
+    "nar-yue-12df66ab3d",
+    "nar-yue-1332a4ff90",
+    "nar-yue-148b979397",
+    "nar-yue-14ea08dedc",
+    "nar-yue-152223e4c2",
+    "nar-yue-15e573e665",
+    "nar-yue-16a52768b6",
+    "nar-yue-1730cc06c7",
+    "nar-yue-1737e9de2d",
+    "nar-yue-18b217a4ab",
+    "nar-yue-18b47a40e3",
     "nar-yue-1a317b8296",
+    "nar-yue-1dabbe8495",
     "nar-yue-2015f49c0b",
+    "nar-yue-2063184141",
     "nar-yue-21967f1fe2",
+    "nar-yue-22a0fe68a1",
+    "nar-yue-22dc807744",
+    "nar-yue-23ef53c99e",
+    "nar-yue-24710cd7cd",
+    "nar-yue-24cfffb171",
+    "nar-yue-24eef411d9",
+    "nar-yue-26f705d600",
+    "nar-yue-2700feddd2",
+    "nar-yue-278cfb85a4",
+    "nar-yue-291a98de96",
+    "nar-yue-293b582dda",
+    "nar-yue-2a15b9e2cc",
+    "nar-yue-2b558cd6b8",
+    "nar-yue-2ca8076a85",
+    "nar-yue-2df9bdc9e5",
+    "nar-yue-2e114c0c6a",
+    "nar-yue-2e1633e754",
+    "nar-yue-2e2a72828d",
+    "nar-yue-2f05d1ee2a",
+    "nar-yue-30d6d6389e",
+    "nar-yue-3235a52724",
+    "nar-yue-324ce1b43e",
+    "nar-yue-329b7d5abe",
+    "nar-yue-32b8a3bdcf",
     "nar-yue-32ddb217f3",
+    "nar-yue-32e439e39c",
+    "nar-yue-335a65d4ae",
+    "nar-yue-34239fed85",
+    "nar-yue-359aa01f43",
+    "nar-yue-378c75c7ed",
+    "nar-yue-3c6f8dc39f",
+    "nar-yue-3d3dc647ad",
+    "nar-yue-3de57298d9",
+    "nar-yue-40a88d21d6",
+    "nar-yue-426dc91344",
     "nar-yue-42a9bba265",
+    "nar-yue-4446101137",
+    "nar-yue-4630978685",
+    "nar-yue-46f78b4332",
+    "nar-yue-47027e16cb",
+    "nar-yue-480b2c910b",
+    "nar-yue-48c28979e0",
+    "nar-yue-4995ea765d",
     "nar-yue-4a79f3fdec",
+    "nar-yue-4b295652ba",
+    "nar-yue-4b53b2a6e5",
+    "nar-yue-4c1777fc06",
+    "nar-yue-4d68488ca6",
+    "nar-yue-4df6093adc",
+    "nar-yue-4e73d02571",
+    "nar-yue-4f58ba5e08",
+    "nar-yue-508d013985",
+    "nar-yue-51b65f1997",
+    "nar-yue-521b357fc9",
+    "nar-yue-530d384d97",
+    "nar-yue-54fbc644d7",
+    "nar-yue-57cd0e78c7",
+    "nar-yue-5c111f0a15",
+    "nar-yue-5c5527cc47",
+    "nar-yue-5d4ab0e11d",
+    "nar-yue-5d5c9affd7",
+    "nar-yue-5eeedc46a4",
+    "nar-yue-6387be9b97",
+    "nar-yue-64ee011e69",
+    "nar-yue-660feae2bf",
+    "nar-yue-662178435b",
+    "nar-yue-6683e47c36",
+    "nar-yue-66a5c3679f",
+    "nar-yue-67175c6827",
+    "nar-yue-692ef1a606",
     "nar-yue-6a6d94c61b",
+    "nar-yue-6c122f002d",
+    "nar-yue-6ce3bf260c",
+    "nar-yue-6dfc10fca8",
+    "nar-yue-6e14be6464",
+    "nar-yue-6e6c819cf0",
+    "nar-yue-6fc5c2caac",
+    "nar-yue-6fe035c282",
+    "nar-yue-7169b6af83",
+    "nar-yue-71a88065d9",
+    "nar-yue-7307618faa",
+    "nar-yue-738f43531b",
+    "nar-yue-75b10505e9",
+    "nar-yue-75decc3c46",
+    "nar-yue-7681bc1666",
+    "nar-yue-77a326e07d",
+    "nar-yue-78e1abbca3",
+    "nar-yue-791fd61d1b",
+    "nar-yue-7b0a509a5d",
+    "nar-yue-7b13eb9c93",
+    "nar-yue-7c91ba8415",
+    "nar-yue-7e3c4b0a2c",
+    "nar-yue-7f0effe2c9",
+    "nar-yue-7f35a0eefb",
+    "nar-yue-7fcbf50b4f",
+    "nar-yue-80c28e8401",
+    "nar-yue-81975f6086",
+    "nar-yue-828c85d8e1",
     "nar-yue-843b027baf",
+    "nar-yue-8459347387",
     "nar-yue-852f0f9afc",
+    "nar-yue-88a82b252a",
     "nar-yue-892098cf27",
+    "nar-yue-89b3c6dae7",
+    "nar-yue-89bc7ec8ed",
+    "nar-yue-8a1a804dda",
+    "nar-yue-8c0e759a53",
+    "nar-yue-8d6a5cdeb8",
+    "nar-yue-8d78c6ed7a",
+    "nar-yue-8ef316f63b",
     "nar-yue-8f5f03c510",
+    "nar-yue-9077794096",
+    "nar-yue-90c00ae694",
+    "nar-yue-90e1fda3c2",
+    "nar-yue-9211c97e15",
+    "nar-yue-938f662782",
     "nar-yue-945d7efa1c",
+    "nar-yue-9474f19127",
     "nar-yue-961d407a5a",
+    "nar-yue-9787df9a72",
+    "nar-yue-9a6ea515e8",
+    "nar-yue-9ae261a7ef",
+    "nar-yue-9b3e21a8e6",
+    "nar-yue-9bb03ddc31",
+    "nar-yue-9bbb0b74fe",
+    "nar-yue-9bf4c20ecb",
+    "nar-yue-9ddeac3278",
+    "nar-yue-9e0076c41a",
+    "nar-yue-9eb693af55",
+    "nar-yue-9f0108a393",
+    "nar-yue-9fd295a1a1",
+    "nar-yue-a070a74108",
+    "nar-yue-a0deb1075c",
+    "nar-yue-a3461441eb",
+    "nar-yue-a35a967b76",
+    "nar-yue-a3f9647421",
+    "nar-yue-a567473ff8",
+    "nar-yue-a5a52e00a5",
+    "nar-yue-a7f8e6c2a9",
+    "nar-yue-a9c17ece36",
+    "nar-yue-aab3007daf",
+    "nar-yue-aabadf7be5",
+    "nar-yue-ab5342cf55",
+    "nar-yue-aba1c2aebb",
+    "nar-yue-abc55e5709",
+    "nar-yue-acf057864b",
+    "nar-yue-ad27555a5f",
+    "nar-yue-ad9ddd2cd7",
+    "nar-yue-addb727daa",
+    "nar-yue-adf544e904",
     "nar-yue-b13f0b14f6",
+    "nar-yue-b3a1a6a311",
+    "nar-yue-b3a5ac66bf",
+    "nar-yue-b3ad049579",
+    "nar-yue-b3e8d4ba68",
+    "nar-yue-b565d05455",
+    "nar-yue-b6259ffca1",
+    "nar-yue-b643cc3bad",
+    "nar-yue-b6c3cb7fcc",
+    "nar-yue-b6faea194d",
+    "nar-yue-b7562a8604",
+    "nar-yue-b9909b7972",
+    "nar-yue-b9ed3c85b6",
+    "nar-yue-bae907513e",
+    "nar-yue-bd552064e0",
+    "nar-yue-be88c43ea8",
+    "nar-yue-beb552025a",
+    "nar-yue-bfc335ac1c",
+    "nar-yue-bfcaa7c19a",
+    "nar-yue-c20480672a",
+    "nar-yue-c2ab8d05a2",
+    "nar-yue-c2e18503a4",
     "nar-yue-c3",
+    "nar-yue-c44b05a138",
+    "nar-yue-c45a8f2cd3",
     "nar-yue-c49ef94b28",
+    "nar-yue-c4f9bf8712",
     "nar-yue-c5476f2d58",
+    "nar-yue-c666ed8d24",
+    "nar-yue-c6cf8fb45f",
+    "nar-yue-c89ad6de19",
+    "nar-yue-c8fc8e64a9",
+    "nar-yue-ca0efe3842",
+    "nar-yue-cb8d30ea7d",
+    "nar-yue-cba7e296d1",
+    "nar-yue-ceca62dbb1",
+    "nar-yue-ced8bc51ca",
+    "nar-yue-d02f39c4d6",
+    "nar-yue-d127ac04eb",
+    "nar-yue-d12f2caa2a",
     "nar-yue-d2",
+    "nar-yue-d20f168642",
+    "nar-yue-d27384b8f7",
+    "nar-yue-d2812a6487",
+    "nar-yue-d2e36f86b7",
+    "nar-yue-d31f944e33",
+    "nar-yue-d3bd87f332",
+    "nar-yue-d53e89570a",
+    "nar-yue-d563d6f89f",
+    "nar-yue-d59c10e6cd",
+    "nar-yue-d5c400dc9e",
+    "nar-yue-d6e33ec3aa",
+    "nar-yue-d7576cb100",
+    "nar-yue-d77bd0daa9",
+    "nar-yue-d971b4a32c",
+    "nar-yue-d9eb9e37d8",
+    "nar-yue-da599af30a",
+    "nar-yue-dac7f81223",
+    "nar-yue-dace56c4ad",
+    "nar-yue-dae92034cf",
+    "nar-yue-daf5c96bb2",
+    "nar-yue-dafb09f088",
+    "nar-yue-db0b7a845b",
+    "nar-yue-db25319f50",
+    "nar-yue-dd6178704e",
     "nar-yue-de5654cc78",
+    "nar-yue-de776b2f55",
+    "nar-yue-dfa76c44c2",
     "nar-yue-e0e57d397d",
+    "nar-yue-e0e615032b",
+    "nar-yue-e16c2bb2bf",
+    "nar-yue-e22a8e2e3a",
+    "nar-yue-e25162df65",
+    "nar-yue-e349525ee9",
+    "nar-yue-e36e43fed3",
+    "nar-yue-e3b3706675",
+    "nar-yue-e3f6e36a75",
+    "nar-yue-e41d743633",
+    "nar-yue-e60ecb0b86",
+    "nar-yue-e6a34977c4",
+    "nar-yue-e74e7316dd",
+    "nar-yue-e8708f3695",
+    "nar-yue-ebbd2caa45",
+    "nar-yue-ebdb35a007",
+    "nar-yue-ed7e959855",
+    "nar-yue-ef0f24ad72",
+    "nar-yue-f1f8b8beeb",
+    "nar-yue-f2daf036d4",
+    "nar-yue-f4622b7143",
+    "nar-yue-f752f9f895",
+    "nar-yue-f79f88fc9a",
+    "nar-yue-fad1bbe8b2",
+    "nar-yue-fbbd146677",
+    "nar-yue-fd86c66800",
+    "nar-yue-fe74a57de7",
+    "nar-yue-feedbac9e8",
+    "nar-yue-ff195f22d4",
+    "nar-yue-ff8abc9cb2",
+    "nar-yue-ffa9879e4a",
     "word-aa3",
+    "word-baa1-si2",
+    "word-baa1-si2-zaam6",
+    "word-bat1-jyu4",
+    "word-beng6",
     "word-bin1-dou6",
     "word-bin1-dou6-jan4",
+    "word-bin1-go3",
+    "word-bin1-joeng6",
+    "word-caau2-faan6",
     "word-can4",
     "word-can4-sin1-saang1",
     "word-can4-siu2-ze2",
+    "word-ceoi4-fei1",
+    "word-ceoi4-fong2",
+    "word-ceoi4-zo2",
+    "word-ci4-dou3",
+    "word-ci5-m4-ci5",
+    "word-cim1-meng2",
+    "word-cing1-co2",
     "word-cm-1",
     "word-cm-104",
+    "word-cm-105",
     "word-cm-111",
     "word-cm-119",
     "word-cm-120",
+    "word-cm-121",
     "word-cm-124",
+    "word-cm-128",
+    "word-cm-134",
+    "word-cm-144",
+    "word-cm-42",
+    "word-cm-44",
     "word-cm-51",
     "word-cm-8",
     "word-cm-80",
     "word-cm-84",
     "word-cm-93",
+    "word-coeng4-tou4-din6-waa2",
+    "word-daa2-din6-bou3",
+    "word-daa2-din6-waa2",
+    "word-daa2-gan2",
+    "word-daa2-laan6",
+    "word-daa2-maa4-zoek3",
+    "word-daa2-paai2",
+    "word-daa2-syun3",
+    "word-daai3",
+    "word-daai6-fan1-bit6",
     "word-daan6-hai6",
+    "word-dak1-haan4",
+    "word-dei6",
+    "word-deoi3",
     "word-deoi3-m4-zyu6",
     "word-di1",
+    "word-dik1-si2",
+    "word-dim2-gaai2",
+    "word-dim2-syun3",
+    "word-din6-bou3-guk2",
+    "word-din6-waa2",
+    "word-ding6-hai6",
+    "word-do1-sou3",
+    "word-dung3-dung3-dei2",
     "word-faan1-gung1",
+    "word-faan1-hok6",
+    "word-fan1-bit6",
+    "word-fan3",
     "word-fan3-m4-zoek6",
+    "word-fo2-ce1",
+    "word-fu6-m4-fu6-zaak3",
+    "word-fu6-zaak3",
+    "word-gaa3-fe1",
+    "word-gaai3-siu6-seon3",
+    "word-gaau3-syu1",
     "word-gam3",
+    "word-gam3-do1",
+    "word-gam3-ge3",
+    "word-gam3-gong2",
+    "word-gam3-se2",
+    "word-gam3-zou6",
+    "word-gan6",
+    "word-gei1-coeng4",
+    "word-gei2-cin2",
+    "word-gei2-dim2",
+    "word-gei2-do1",
+    "word-gei2-noi6",
+    "word-gei2-si4",
+    "word-go2-go3",
+    "word-go3-go3",
+    "word-gok3-dak1",
     "word-gong2",
     "word-gong2-maan6-di1",
     "word-gui6",
+    "word-gung1-jan4",
+    "word-gung1-si1",
+    "word-gwaa3",
+    "word-gwaa3-hou6-seon3",
     "word-gwai3",
+    "word-gwai6-tung2",
+    "word-gwok3-jyu5",
     "word-gwong2-dung1-waa2",
+    "word-haa6-go3-jyut6",
     "word-hai2",
+    "word-hai2-uk1-kei2",
     "word-hai6",
+    "word-hei2-san1",
     "word-hoeng1-gong2",
     "word-hoeng1-gong2-jan4",
     "word-hok6",
+    "word-hok6-zung1-man2",
     "word-hou2",
+    "word-hou2-ci5",
+    "word-hou2-sik6",
+    "word-hou2-waan4",
+    "word-jan1-wai6",
     "word-jan4",
+    "word-jan4-gung1",
+    "word-jan4-jan4",
+    "word-jat1-ding6",
+    "word-jat1-go3-jan4",
+    "word-jat1-joeng6",
+    "word-jau1-sik1",
     "word-jau4-seoi2",
     "word-jau5",
+    "word-jau5-di1",
     "word-jau5-mou5",
     "word-jau5-si4",
     "word-je5",
+    "word-ji1-jyun2",
+    "word-ji1-sang1",
+    "word-ji4-gaa1",
     "word-ji5-ging1",
+    "word-ji5-ngoi6",
+    "word-ji5-wai4",
+    "word-jing1-man2",
     "word-jit6",
+    "word-joeng6-joeng6",
+    "word-jyu4-gwo2",
+    "word-jyu4-gwo2-m4-hai6",
+    "word-kei4-sat6",
+    "word-laa1",
+    "word-laan6-zo2",
+    "word-laang5-hei3",
+    "word-laang5-hei3-gei1",
+    "word-laang5-saam1",
+    "word-laat6-laat6-dei2",
+    "word-lai4",
+    "word-lai4-gan2",
     "word-lei5-taai3",
     "word-lin6-zaap6",
+    "word-ling5-si6-gun2",
+    "word-lo1-bo3",
     "word-loeng5-nin4",
+    "word-lok6-jyu5",
+    "word-lou5-baan2",
     "word-m4",
+    "word-m4-ci5",
     "word-m4-gan2-jiu3",
     "word-m4-goi1",
     "word-m4-hai6",
+    "word-m4-hai6-gei2",
+    "word-m4-hou2",
     "word-m4-sik1",
     "word-m4-syu1-fuk6",
+    "word-m4-tung4",
     "word-maai5",
+    "word-me1-je5",
     "word-me1-meng2",
     "word-meng2",
     "word-ming4",
     "word-mong4",
+    "word-mou5-so5-wai6",
     "word-mui5-jat6",
+    "word-naan4-di1",
+    "word-nam2-faat3",
+    "word-nam2-zyu6",
     "word-nau2-sai1-laan4",
     "word-nau2-sai1-laan4-jan4",
     "word-nei5",
     "word-neoi5-pang4-jau5",
+    "word-ngaam1-m4-ngaam1",
     "word-ngaan5-fan3",
+    "word-ngau4-juk6",
     "word-ngo5",
+    "word-ngo6-ngo6-dei2",
+    "word-ngoi6-gwok3-jan4",
+    "word-ni1-dou6",
+    "word-ni1-go3",
+    "word-ping4-gwo2",
+    "word-saan1-mun4",
+    "word-sai3-lou2",
+    "word-sai3-lou6",
+    "word-sai3-lou6-go1",
+    "word-san1-fan6-zing3",
+    "word-sau1-jam1-gei1",
+    "word-sau1-maai4",
+    "word-sau2-zuk6",
     "word-seoi1-jin4",
     "word-sik1",
     "word-sik1-gong2",
     "word-sik1-m4-sik1",
+    "word-sik6-faan6",
+    "word-sik6-jyun4",
     "word-sing3",
     "word-siu2-ming4",
     "word-siu2-ze2",
+    "word-so2-si4",
+    "word-soeng5-gung1",
+    "word-syut3-gwai6",
     "word-tai2-din6-si6",
     "word-tai2-hei3",
+    "word-tau4-tung3",
     "word-teng1",
     "word-teng1-dak1-ming4",
+    "word-teng1-din6-waa2",
+    "word-teng1-gong2-waa6",
     "word-teng1-m4-ming4",
+    "word-tim1",
+    "word-ting1-jat6",
+    "word-tou4-zoeng1",
+    "word-tou5-ngo6",
+    "word-tung1-soeng4",
+    "word-tung4",
+    "word-uk1-kei2",
+    "word-waai6-zo2",
     "word-wai6-ling4-deon6",
+    "word-wan2-m4-dou2",
     "word-wong4",
+    "word-zi1-ngoi6",
+    "word-zi2-jiu3",
+    "word-zi6-gei2",
+    "word-zik1-hai6",
+    "word-zing1-san4",
+    "word-zing2-laan6",
+    "word-zing2-waai6",
+    "word-zing6-hai6",
     "word-zo2",
     "word-zoi3-gin3",
     "word-zoi3-gong2-jat1-ci3",
+    "word-zou2-di1",
+    "word-zou6-je5",
+    "word-zou6-jyun4",
     "word-zung1-ji3",
     "word-zung6",
     "word-zung6-hai6",
+    "word-zung6-mei6",
+    "word-zyu2-faan6",
     "word-zyu6",
     "word-zyu6-hai2",
+    "word-zyun2-zo2",
+    "下個月一號，好嗎？",
+    "不如叫老闆自己去郵局攞啦。",
+    "不如打電報啦。",
+    "不如而家去瞓啦。",
+    "不如買兩件啦。",
+    "不如買過個啦。",
+    "中餐同西餐，邊樣貴啲呀？",
+    "人人都要休息。",
+    "但係喺香港就又有好多美國人學廣東話喇。",
+    "你個細路識講英文定係廣東話呀？",
+    "你做完嘢未呀？",
+    "你即係話，廣東話同國語冇咩大分別囉噃？！",
     "你好",
+    "你媽媽打完電話未呀？",
+    "你幾時可以嚟上工呢？",
+    "你幾點起身，就幾點叫我啦。",
+    "你應該即刻打長途電話話俾佢知。",
+    "你收到李太封信未呀？",
+    "你最近有冇收到女朋友嘅信呀？",
+    "你有冇帶介紹信同身份證嚟呀？",
+    "你有冇鎖匙㗎？",
+    "你肚餓呀？",
+    "你話佢似唔似爸爸呀？",
+    "你話佢似唔似老師呀？",
+    "你講廣東話好似廣東人一樣。",
+    "你識唔識佢媽媽？佢都好似佢媽媽。",
     "你識唔識講廣東話呀？",
+    "你鍾意飲咩酒呀？",
+    "佢一唔舒服，就去睇醫生。",
+    "佢一得閒，就去睇戲。",
+    "佢一收到信，就回信。",
+    "佢似唔似媽媽呀？",
+    "佢係老師。",
+    "佢唔似外國人。",
+    "佢唔似媽媽。",
+    "佢唔似老師。",
+    "佢嚟緊㗎喇。",
+    "佢多數講廣東話。",
+    "佢多數講廣東話，但係都識講少少英文。",
+    "佢好似外國人。",
+    "佢好似媽媽。",
+    "佢好似老師。",
+    "佢德文講得好似德國人一樣。",
+    "佢教書嘅。",
+    "佢日文講得好似日本人一樣。",
+    "佢法文講得好似法國人一樣。",
+    "佢而家嚟緊㗎喇。",
+    "佢而家打緊電話，你坐吓先啦。",
+    "佢聽緊收音機，唔得閒打牌。",
+    "佢英文講得好似美國人一樣。",
     "佢識講少少廣東話。",
     "佢識講廣東話。",
+    "係呀。",
+    "係咁話喇。唔該晒。",
+    "係唔係真㗎？",
+    "係真㗎。",
+    "係真㗎。咁係唔係個個中國人都識講中文呀？",
+    "個個美國人都學廣東話。",
+    "個個都唔學。",
+    "個個都學廣東話。",
+    "個個都有自己嘅諗法。",
+    "個個都鍾意食飯。",
+    "個個都鍾意飲茶。",
+    "做咩呀？",
+    "其實佢一個字都唔識寫。",
+    "其實分別好大。",
+    "其實廣東話同國語又有好多好似嘅。",
+    "其實我淨係學過廣東話。",
+    "冇所謂嘅。",
+    "只要夠人，幾重都拎得。",
+    "只要有時間，邊度都去得。",
+    "只要有錢，咩都買得到。",
+    "呢件同嗰件唔同。",
+    "呢個同嗰個一樣。",
+    "呢個同嗰個似唔似？",
+    "呢個唔似嗰個。",
+    "呢兩樣嘢有咩分別？",
+    "呢兩樣嘢有咩唔同？",
+    "呢啲太貴，不如買平啲嗰啲啦。",
+    "呢本書同嗰本書一樣。",
+    "咁你有冇圖章呀？",
+    "咁做啦。",
+    "咁又唔係。不過三兩句好難講得完嘅。",
+    "咁嘅工啱唔啱你呢？",
+    "咁寫。",
+    "咁掉咗佢啦。",
+    "咁講。",
+    "咁除咗你之外，仲有冇邊個識字㗎？",
+    "咁，你要幾多錢人工呢？",
+    "咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+    "哎呀，個雪櫃壞咗添！",
+    "哎呀，個電話壞咗添！",
+    "哎呀，架車壞咗添！",
+    "唔係嘅——",
+    "唔該你即刻同我去買啲餅返嚟啦。",
+    "唔該你即刻同我洗乾淨個廚房啦。",
+    "唔該你叫張太一返嚟就打電話俾我。",
+    "唔該你話俾我知，去電報局點行呀？",
     "唔該再講一次。",
     "唔該講慢啲。",
+    "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+    "四百啦。",
+    "坐巴士同坐火車唔同。",
+    "多數中國人都學國語。",
+    "多數外國人都學國語。",
+    "多數細路哥都鍾意飲汽水。",
+    "好喇。佢一返嚟，我就叫佢即刻去喇。",
+    "好喇。我等你喇。",
+    "如果爛咗，你負唔負責㗎？",
+    "如果爛咗，我一定負責。",
+    "如果爛咗，我唔負責㗎！",
+    "媽媽，我喺學校呀，你可唔可以嚟接我呀？",
+    "將個櫃桶整爛。",
+    "將啲錢收埋喺櫃桶。",
+    "對外國人嚟講，呢兩樣話，邊樣難啲呀？",
+    "已經兩個禮拜喇——佢一定收到我封信。",
+    "布朗先生請我哋食飯，但係我唔想去。",
+    "幾時都得。",
+    "廚房以外嘅事",
+    "廣東話同國語又有咩唔同呀？",
+    "弊喇，我打爛咗個茶壺——點算呀？",
+    "弊喇，我搵唔到鎖匙！",
+    "得——冇所謂嘅。",
+    "我一個禮拜前寄咗封信俾佢，但係佢仲未回我。",
+    "我仲未做完。",
+    "我個圖章俾老闆同我收埋咗。",
+    "我兩個禮拜前寄咗封信俾佢，但係佢仲未回我。",
+    "我冇鎖匙㗎。",
+    "我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。",
+    "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。",
+    "我哋多數都係咁講。",
+    "我哋有時都食西餐嘅。",
+    "我唔知噃，因為我淨係學過廣東話咋。",
+    "我唔識字㗎，又唔知要咩手續，點簽呀？",
     "我唔識講廣東話。",
+    "我嚟見黃先生。",
+    "我媽媽打緊電話。",
+    "我尋日收到細妹嘅電報。",
+    "我整緊晚飯——你搭巴士返屋企啦。",
+    "我睇完就還畀你。",
+    "我睇緊你畀我嗰本書。",
     "我聽唔明。",
     "我聽得明。",
+    "我自己去攞喇。",
+    "我諗住今晚早啲瞓。",
+    "我諗住寫信俾佢。",
+    "我諗住自己攞㗎喇。",
+    "我諗住買件恤衫。",
+    "我諗住遲少少至瞓。",
     "我識講少少廣東話。",
     "我識講廣東話。",
+    "我食完早餐就要去公司。",
+    "我食完飯就會打電話畀你。",
+    "打完喇。",
+    "搭飛機同搭船唔同。",
+    "收掛號信呀。",
+    "教書嘅",
+    "是但啦。",
+    "有。嗱，唔該你睇吓啦。",
+    "有人話有啲美國人唔識講英文——係唔係真㗎？",
+    "有啲人搭巴士，有啲人搭地鐵。",
+    "有啲人飲汽水，有啲人飲啤酒。",
+    "有啲外國人識講廣東話。",
+    "有啲學廣東話，有啲學國語，有啲兩樣都唔學。",
+    "有啲識講，但係唔識寫。",
+    "有啲餅好好食，有啲唔係幾好食。",
+    "有啲餓餓哋。",
+    "有間公司負責㗎。",
+    "未，仲打緊。",
+    "煮飯嘅",
+    "等佢講完電話，我就叫佢出嚟。",
+    "等我寫完呢封介紹信，我就去。",
+    "等陣先啦，陳太而家睇緊書。",
+    "老闆唔喺度噃，點算呀？",
+    "聲音好似電話咁。",
+    "聽講話學中文嘅外國人多數都學國語——",
+    "聽電話嘅",
+    "西餐可能貴啲；不過中餐有啲平，有啲貴。",
+    "要你簽個名喺呢度。",
+    "邊個負責整打字機呀？",
+    "邊個負責煮飯呀？",
+    "邊度都得。",
+    "除咗啤酒之外，佢咩酒都唔鍾意飲。",
+    "除咗啤酒之外，我咩酒都鍾意飲。",
+    "除咗廣東話之外，你仲識講咩話呀？",
+    "除咗廣東話之外，佢咩話都唔識講。",
+    "除咗游泳之外，我樣樣都鍾意。",
+    "除咗炒飯之外，我咩都冇食。",
+    "除咗牛肉之外，佢咩肉都唔食。",
+    "除咗牛肉之外，佢樣樣肉都食。",
+    "除咗王生之外，你仲識邊個呀？",
+    "除咗睇書之外，我咩都冇做。",
+    "除咗筆之外，我咩都搵唔到。",
+    "除咗紅色之外，你仲鍾意咩色呀？",
+    "除咗美國之外，我仲去過日本㗎。",
+    "除咗美國之外，我邊度都未去過。",
+    "除非你叫，我先起身。",
+    "除非你問，我先講。",
+    "除非你請，我先嚟。",
+    "除非佢走先啦。",
+    "除非佢遲到先啦。",
+    "除非佢食先啦。",
+    "除非好凍，我先着冷衫。",
+    "除非好味——唔係，就唔食。",
+    "除非好夜——唔係，就唔坐的士。",
+    "除非好熱，我先開冷氣。",
+    "除非好甜，我先食。",
+    "除非好眼瞓，我先瞓。",
+    "除非好靚——唔係，就唔鍾意。",
+    "除非將個櫃桶整爛喇……",
+    "陳先生點解仲未嚟呀？",
+    "陳小姐好似佢細佬。",
     "雖然佢唔舒服，但係佢仲係返工。",
-    "雖然我學咗兩年廣東話，但係有時仲係聽唔明。"
+    "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+    "雪櫃同冷氣機唔同。"
   ],
-  "narrationCards": 221,
-  "narrationTotalSegments": 468,
-  "mandarinNarrationSegments": 330,
-  "mandarinNarrationUniqueClips": 253,
-  "mandarinNarrationAudioFiles": 253,
-  "mandarinNarrationBytes": 14488992,
-  "cantoneseNarrationSegments": 138,
-  "cantoneseNarrationUniqueClips": 92,
+  "narrationCards": 1862,
+  "narrationTotalSegments": 3977,
+  "mandarinNarrationSegments": 2995,
+  "mandarinNarrationUniqueClips": 1335,
+  "mandarinNarrationAudioFiles": 1335,
+  "mandarinNarrationBytes": 54719568,
+  "cantoneseNarrationSegments": 982,
+  "cantoneseNarrationUniqueClips": 702,
   "narrationVoices": {
     "instruction": {
       "lang": "zh",

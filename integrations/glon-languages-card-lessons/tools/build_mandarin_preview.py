@@ -1318,6 +1318,10 @@ def build_preview(course_meta, derived, baseline_root, ui_dir, preview_root):
         (staging / "preview.html").write_text(preview_html, encoding="utf-8")
         student_html = (ui_dir / "student-index.html").read_text(encoding="utf-8").replace("__BUILD__", build_id)
         (student / "index.html").write_text(student_html, encoding="utf-8")
+        eval_src = HERE / "mandarin" / "evaluation" / "index.html"
+        if eval_src.is_file():
+            (staging / "evaluation").mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(eval_src, staging / "evaluation" / "index.html")
         (staging / "index.html").write_text(
             "<!doctype html><html lang=\"zh-Hans\"><head><meta charset=\"utf-8\">"
             "<meta http-equiv=\"refresh\" content=\"0; url=student/\">"

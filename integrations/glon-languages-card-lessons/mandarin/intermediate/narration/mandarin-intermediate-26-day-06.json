@@ -1,0 +1,597 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-26-day-06",
+  "bundleHash": "d51d236d",
+  "goals": {
+    "conversational": [
+      "学会询问为什么整件衣服、整块布或整封信都弄脏了。",
+      "学会用不同频率的说法谈论日常习惯。",
+      "学会表达自己或家人很怕独自做某件事。",
+      "能结合自身情况，说说自己怕什么、不怕什么。"
+    ],
+    "grammar": [
+      "掌握“成＋量词”表示“整……”的结构，以及“晒”表示“全都”的用法。",
+      "区分“有時、久唔久、好多時、通常”等频率副词。",
+      "掌握“好怕一個人……”表示“很怕独自……”的句式。",
+      "注意粤语“都”在频率句中的位置，以及“但係”表示转折。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "一個人",
+          "audio": "word-jat1-go3-jan4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是一个人；独自。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8128a8cdd7"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "點解",
+          "audio": "word-dim2-gaai2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是为什么；怎么。请跟读一遍，注意声调。",
+          "audio": "nar-zh-f07b82ee75"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "有時",
+          "audio": "word-jau5-si4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有时。请跟读一遍，注意声调。",
+          "audio": "nar-zh-016c8bce75"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "通常",
+          "audio": "word-tung1-soeng4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "食飯",
+          "audio": "word-sik6-faan6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是吃饭。请跟读一遍，注意声调。",
+          "audio": "nar-zh-919073406e"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "睇戲",
+          "audio": "word-tai2-hei3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是看电影。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3dd1abcbee"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "細佬",
+          "audio": "word-sai3-lou2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是弟弟。请跟读一遍，注意声调。",
+          "audio": "nar-zh-05eed5493b"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "工人",
+          "audio": "word-gung1-jan4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习八。学习用整加上量词来表达整件东西。",
+          "audio": "nar-zh-1810d05027"
+        },
+        {
+          "lang": "zh",
+          "text": "请留意句子里表示全都的说法。",
+          "audio": "nar-zh-e61aef72d3"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问出这句话。",
+          "audio": "nar-zh-62805fe72a"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问出这句话。",
+          "audio": "nar-zh-62805fe72a"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问出这句话。",
+          "audio": "nar-zh-62805fe72a"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习十二。学习表示频率的几个说法。",
+          "audio": "nar-zh-c7e5c2f688"
+        },
+        {
+          "lang": "zh",
+          "text": "请留意它们常和表示也的词一起使用。",
+          "audio": "nar-zh-96640ebb56"
+        },
+        {
+          "lang": "yue",
+          "text": "我哋有時都食西餐嘅。",
+          "audio": "我哋有時都食西餐嘅。"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习十三。学习怎么表达很怕独自做某件事。",
+          "audio": "nar-zh-a637ee20dc"
+        },
+        {
+          "lang": "zh",
+          "text": "先听示范，再跟着说。",
+          "audio": "nar-zh-902b57b483"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "个人回答。请说说你怕什么、不怕什么。",
+          "audio": "nar-zh-2bbe9bb92b"
+        },
+        {
+          "lang": "zh",
+          "text": "先听示范，再试着用粤语说。",
+          "audio": "nar-zh-aa0b390a06"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说说你独自一人时怕做什么、不怕做什么。",
+          "audio": "nar-zh-31ed1d0f63"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    }
+  ]
+}

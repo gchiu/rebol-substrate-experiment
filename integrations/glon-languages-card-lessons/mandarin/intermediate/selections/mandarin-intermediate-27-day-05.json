@@ -1,0 +1,291 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-27-day-05",
+  "bundle": "mandarin-intermediate-27-day-05",
+  "lessonTitle": "中级第 21 课：就像……一样，有何不同",
+  "objective": "本课学习粤语“好似…一樣”和“好似…咁”两个比较句式，以及用“分別”询问和说明差别。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "好似",
+    "一樣",
+    "分別",
+    "其實",
+    "唔似",
+    "有啲",
+    "個個",
+    "鍾意"
+  ],
+  "substitutionVariants": [
+    "佢英文講得好似美國人一樣。",
+    "佢法文講得好似法國人一樣。",
+    "佢日文講得好似日本人一樣。",
+    "佢德文講得好似德國人一樣。",
+    "啲聲好似電話響咁。",
+    "呢個唔似嗰個。",
+    "呢個同嗰個一樣。",
+    "呢兩樣嘢有咩分別？",
+    "其實分別好大。",
+    "你話佢似唔似老師呀？",
+    "有啲人搭巴士，有啲人搭地鐵。",
+    "個個都鍾意飲茶。",
+    "係呀。"
+  ],
+  "goals": {
+    "conversational": [
+      "能说某人做某事就像另一类人一样。",
+      "能询问并回答两样东西之间的区别。"
+    ],
+    "grammar": [
+      "掌握“好似…一樣”表示就像……一样。",
+      "掌握“有咩分別”和“分別好大”的用法。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "一樣",
+      "id": "w:一樣",
+      "jyutping": "jat1 joeng6",
+      "gloss": "一样；相同",
+      "pos": "形容词",
+      "audio": "word-jat1-joeng6"
+    },
+    {
+      "surface": "你話佢似唔似老師呀？",
+      "id": "w:你話佢似唔似老師呀？",
+      "jyutping": "nei5 waa6 keoi5 ci5 m4 ci5 lou5 si1 aa3",
+      "gloss": "你觉得他像不像老师？",
+      "pos": "句子",
+      "audio": "你話佢似唔似老師呀？"
+    },
+    {
+      "surface": "佢德文講得好似德國人一樣。",
+      "id": "w:佢德文講得好似德國人一樣。",
+      "jyutping": "keoi5 dak1 man2 gong2 dak1 hou2 ci5 dak1 gwok3 jan4 jat1 joeng6",
+      "gloss": "他说德语说得就像德国人一样。",
+      "pos": "句子",
+      "audio": "佢德文講得好似德國人一樣。"
+    },
+    {
+      "surface": "佢日文講得好似日本人一樣。",
+      "id": "w:佢日文講得好似日本人一樣。",
+      "jyutping": "keoi5 jat6 man2 gong2 dak1 hou2 ci5 jat6 bun2 jan4 jat1 joeng6",
+      "gloss": "他说日语说得就像日本人一样。",
+      "pos": "句子",
+      "audio": "佢日文講得好似日本人一樣。"
+    },
+    {
+      "surface": "佢法文講得好似法國人一樣。",
+      "id": "w:佢法文講得好似法國人一樣。",
+      "jyutping": "keoi5 faat3 man2 gong2 dak1 hou2 ci5 faat3 gwok3 jan4 jat1 joeng6",
+      "gloss": "他说法语说得就像法国人一样。",
+      "pos": "句子",
+      "audio": "佢法文講得好似法國人一樣。"
+    },
+    {
+      "surface": "佢英文講得好似美國人一樣。",
+      "id": "w:佢英文講得好似美國人一樣。",
+      "jyutping": "keoi5 jing1 man2 gong2 dak1 hou2 ci5 mei5 gwok3 jan4 jat1 joeng6",
+      "gloss": "他说英语说得就像美国人一样。",
+      "pos": "句子",
+      "audio": "佢英文講得好似美國人一樣。"
+    },
+    {
+      "surface": "係呀。",
+      "id": "w:係呀。",
+      "jyutping": "hai6 aa3",
+      "gloss": "是的。",
+      "pos": "句子",
+      "audio": "fsi29c-s-e52cf88038"
+    },
+    {
+      "surface": "個個",
+      "id": "w:個個",
+      "jyutping": "go3 go3",
+      "gloss": "每个人；个个",
+      "pos": "代词",
+      "audio": "word-go3-go3"
+    },
+    {
+      "surface": "個個都鍾意飲茶。",
+      "id": "w:個個都鍾意飲茶。",
+      "jyutping": "go3 go3 dou1 zung1 ji3 jam2 caa4",
+      "gloss": "大家都喜欢去喝早茶。",
+      "pos": "句子",
+      "audio": "個個都鍾意飲茶。"
+    },
+    {
+      "surface": "其實",
+      "id": "w:其實",
+      "jyutping": "kei4 sat6",
+      "gloss": "其实；事实上",
+      "pos": "副词",
+      "audio": "word-kei4-sat6"
+    },
+    {
+      "surface": "其實分別好大。",
+      "id": "w:其實分別好大。",
+      "jyutping": "kei4 sat6 fan1 bit6 hou2 daai6",
+      "gloss": "其实区别很大。",
+      "pos": "句子",
+      "audio": "其實分別好大。"
+    },
+    {
+      "surface": "分別",
+      "id": "w:分別",
+      "jyutping": "fan1 bit6",
+      "gloss": "区别；差别",
+      "pos": "名词",
+      "audio": "word-fan1-bit6"
+    },
+    {
+      "surface": "呢個同嗰個一樣。",
+      "id": "w:呢個同嗰個一樣。",
+      "jyutping": "ni1 go3 tung4 go2 go3 jat1 joeng6",
+      "gloss": "这个和那个一样。",
+      "pos": "句子",
+      "audio": "呢個同嗰個一樣。"
+    },
+    {
+      "surface": "呢個唔似嗰個。",
+      "id": "w:呢個唔似嗰個。",
+      "jyutping": "ni1 go3 m4 ci5 go2 go3",
+      "gloss": "这个不像那个。",
+      "pos": "句子",
+      "audio": "呢個唔似嗰個。"
+    },
+    {
+      "surface": "呢兩樣嘢有咩分別？",
+      "id": "w:呢兩樣嘢有咩分別？",
+      "jyutping": "ni1 loeng5 joeng6 je5 jau5 me1 fan1 bit6",
+      "gloss": "这两样东西有什么区别？",
+      "pos": "句子",
+      "audio": "呢兩樣嘢有咩分別？"
+    },
+    {
+      "surface": "唔似",
+      "id": "w:唔似",
+      "jyutping": "m4 ci5",
+      "gloss": "不像；不相似",
+      "pos": "短语",
+      "audio": "word-m4-ci5"
+    },
+    {
+      "surface": "啲聲好似電話響咁。",
+      "id": "w:啲聲好似電話響咁。",
+      "jyutping": "di1 seng1 hou2 ci5 din6 waa2 hoeng2 gam2",
+      "gloss": "声音像电话铃响一样。",
+      "pos": "句子",
+      "audio": "fsi27c-s-06451c2285"
+    },
+    {
+      "surface": "好似",
+      "id": "w:好似",
+      "jyutping": "hou2 ci5",
+      "gloss": "像；好像",
+      "pos": "动词",
+      "audio": "word-hou2-ci5"
+    },
+    {
+      "surface": "有啲",
+      "id": "w:有啲",
+      "jyutping": "jau5 di1",
+      "gloss": "有一点；一些",
+      "pos": "副词",
+      "audio": "word-jau5-di1"
+    },
+    {
+      "surface": "有啲人搭巴士，有啲人搭地鐵。",
+      "id": "w:有啲人搭巴士，有啲人搭地鐵。",
+      "jyutping": "jau5 di1 jan4 daap3 baa1 si2 jau5 di1 jan4 daap3 dei6 tit3",
+      "gloss": "有些人坐巴士，有些人坐地铁。",
+      "pos": "句子",
+      "audio": "有啲人搭巴士，有啲人搭地鐵。"
+    },
+    {
+      "surface": "鍾意",
+      "id": "w:鍾意",
+      "jyutping": "zung1 ji3",
+      "gloss": "喜欢",
+      "pos": "动词",
+      "audio": "word-zung1-ji3"
+    }
+  ],
+  "alignments": {
+    "好似": [
+      "好似"
+    ],
+    "一樣": [
+      "一樣"
+    ],
+    "分別": [
+      "分別"
+    ],
+    "其實": [
+      "其實"
+    ],
+    "唔似": [
+      "唔似"
+    ],
+    "有啲": [
+      "有啲"
+    ],
+    "個個": [
+      "個個"
+    ],
+    "鍾意": [
+      "鍾意"
+    ],
+    "佢英文講得好似美國人一樣。": [
+      "佢英文講得好似美國人一樣。"
+    ],
+    "佢法文講得好似法國人一樣。": [
+      "佢法文講得好似法國人一樣。"
+    ],
+    "佢日文講得好似日本人一樣。": [
+      "佢日文講得好似日本人一樣。"
+    ],
+    "佢德文講得好似德國人一樣。": [
+      "佢德文講得好似德國人一樣。"
+    ],
+    "啲聲好似電話響咁。": [
+      "啲聲好似電話響咁。"
+    ],
+    "呢個唔似嗰個。": [
+      "呢個唔似嗰個。"
+    ],
+    "呢個同嗰個一樣。": [
+      "呢個同嗰個一樣。"
+    ],
+    "呢兩樣嘢有咩分別？": [
+      "呢兩樣嘢有咩分別？"
+    ],
+    "其實分別好大。": [
+      "其實分別好大。"
+    ],
+    "你話佢似唔似老師呀？": [
+      "你話佢似唔似老師呀？"
+    ],
+    "有啲人搭巴士，有啲人搭地鐵。": [
+      "有啲人搭巴士，有啲人搭地鐵。"
+    ],
+    "個個都鍾意飲茶。": [
+      "個個都鍾意飲茶。"
+    ],
+    "係呀。": [
+      "係呀。"
+    ]
+  },
+  "charGlosses": {}
+}

@@ -1,0 +1,680 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-25-day-03",
+  "bundleHash": "cc95a187",
+  "goals": {
+    "conversational": [
+      "能用粤语说自己有一点饿、有一点冷，或者想吃点什么。",
+      "能询问对方是不是饿了、想吃什么，并说出“什么都行”。",
+      "能描述食物和感觉：有点酸、有点辣、有点甜、有点咸。"
+    ],
+    "grammar": [
+      "掌握形容词重叠后加“哋”表示稍微、有一点儿的句式。",
+      "知道重叠后的第二个音节通常变读高升调，第一声和高降调除外。",
+      "能分辨“有啲”既可以表示“有一点”，也可以表示“一些”。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "肚餓",
+          "audio": "word-tou5-ngo6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是饿；肚子饿。请跟读一遍，注意声调。",
+          "audio": "nar-zh-05e17a5ece"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲",
+          "audio": "word-jau5-di1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有一点；一些。请跟读一遍，注意声调。",
+          "audio": "nar-zh-bbd05f555f"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "雪櫃",
+          "audio": "word-syut3-gwai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是冰箱。请跟读一遍，注意声调。",
+          "audio": "nar-zh-75e19fe10d"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "鍾意",
+          "audio": "word-zung1-ji3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是喜欢。请跟读一遍，注意声调。",
+          "audio": "nar-zh-eadeefd112"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "咩嘢",
+          "audio": "word-me1-je5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是什么。请跟读一遍，注意声调。",
+          "audio": "nar-zh-670788f9d8"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "餓餓哋",
+          "audio": "word-ngo6-ngo6-dei2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有点饿。请跟读一遍，注意声调。",
+          "audio": "nar-zh-a74380fdd7"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "凍凍哋",
+          "audio": "word-dung3-dung3-dei2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有点冷；有点凉。请跟读一遍，注意声调。",
+          "audio": "nar-zh-264db06e2e"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "辣辣哋",
+          "audio": "word-laat6-laat6-dei2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有点辣。请跟读一遍，注意声调。",
+          "audio": "nar-zh-0a1b740e92"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "今天学习怎么用粤语谈食物，以及怎样表示轻微的程度。",
+          "audio": "nar-zh-2eb8b28991"
+        },
+        {
+          "lang": "zh",
+          "text": "先记住两个常用词：一个表示饿，另一个表示有一点或者一些。",
+          "audio": "nar-zh-d749b1d785"
+        },
+        {
+          "lang": "yue",
+          "text": "肚餓。",
+          "audio": "nar-yue-db0b7a845b"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲。",
+          "audio": "nar-yue-5eeedc46a4"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "妈妈问儿子是不是饿了，儿子回答说有一点饿。",
+          "audio": "nar-zh-a668121605"
+        },
+        {
+          "lang": "zh",
+          "text": "请留意，形容词重叠以后，第二个音节要读成高升调。",
+          "audio": "nar-zh-198889553c"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲餓餓哋。",
+          "audio": "有啲餓餓哋。"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方是不是饿了。",
+          "audio": "nar-zh-2755d68003"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方想吃点什么。",
+          "audio": "nar-zh-23fe836053"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语表达什么都行的意思。",
+          "audio": "nar-zh-147d1c8302"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出让我先看看冰箱里有什么的意思。",
+          "audio": "nar-zh-bfe5d2adb0"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组成表示有一点饿的粤语说法。",
+          "audio": "nar-zh-f7f5b1f0ca"
+        },
+        {
+          "lang": "yue",
+          "text": "餓餓哋。",
+          "audio": "nar-yue-c89ad6de19"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲餓餓哋。",
+          "audio": "有啲餓餓哋。"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "形容词重叠以后加上一个后缀，就表示有一点。",
+          "audio": "nar-zh-63370b4386"
+        },
+        {
+          "lang": "zh",
+          "text": "第二个音节通常变读高升调，不过第一声和高降调后面除外。",
+          "audio": "nar-zh-f1eb8b6f5b"
+        },
+        {
+          "lang": "yue",
+          "text": "餓餓哋。",
+          "audio": "nar-yue-c89ad6de19"
+        },
+        {
+          "lang": "yue",
+          "text": "凍凍哋。",
+          "audio": "nar-yue-d563d6f89f"
+        },
+        {
+          "lang": "yue",
+          "text": "辣辣哋。",
+          "audio": "nar-yue-d6e33ec3aa"
+        },
+        {
+          "lang": "yue",
+          "text": "重重哋。",
+          "audio": "nar-yue-2f05d1ee2a"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "再听四个例子，都是把形容词重叠以后表示程度轻微。",
+          "audio": "nar-zh-29add2c59f"
+        },
+        {
+          "lang": "zh",
+          "text": "它们分别表示相当长、带一点红色、有一点咸和有一点甜。",
+          "audio": "nar-zh-1f218248d6"
+        },
+        {
+          "lang": "yue",
+          "text": "長長哋。",
+          "audio": "nar-yue-11793aba5e"
+        },
+        {
+          "lang": "yue",
+          "text": "紅紅哋。",
+          "audio": "nar-yue-9787df9a72"
+        },
+        {
+          "lang": "yue",
+          "text": "鹹鹹哋。",
+          "audio": "nar-yue-dafb09f088"
+        },
+        {
+          "lang": "yue",
+          "text": "甜甜哋。",
+          "audio": "nar-yue-16a52768b6"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个练习要求把普通的形容词改成柔和的说法。",
+          "audio": "nar-zh-ce6c0c964e"
+        },
+        {
+          "lang": "zh",
+          "text": "先听原句，再把它改成带重叠形式的完整句子。",
+          "audio": "nar-zh-3e62693b6c"
+        },
+        {
+          "lang": "yue",
+          "text": "我想買條紅裙。",
+          "audio": "nar-yue-c8fc8e64a9"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句里的普通形容词改成重叠以后表示轻微程度的说法。",
+          "audio": "nar-zh-bf2712b695"
+        },
+        {
+          "lang": "zh",
+          "text": "原句的意思是想买一条红裙子，慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-c6ebe7be69"
+        },
+        {
+          "lang": "yue",
+          "text": "我想買條紅裙。",
+          "audio": "nar-yue-c8fc8e64a9"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句里的普通形容词改成表示轻微程度的说法。",
+          "audio": "nar-zh-05e0f16f8b"
+        },
+        {
+          "lang": "zh",
+          "text": "原句的意思是想吃一块咸饼，慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-f90c7c0707"
+        },
+        {
+          "lang": "yue",
+          "text": "我想食塊鹹餅。",
+          "audio": "nar-yue-9b3e21a8e6"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句里的普通形容词改成表示轻微程度的说法。",
+          "audio": "nar-zh-05e0f16f8b"
+        },
+        {
+          "lang": "zh",
+          "text": "原句的意思是想喝一杯热茶，慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-886d3742e1"
+        },
+        {
+          "lang": "yue",
+          "text": "我想飲杯熱茶。",
+          "audio": "nar-yue-e3b3706675"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句里的普通形容词改成表示轻微程度的说法。",
+          "audio": "nar-zh-05e0f16f8b"
+        },
+        {
+          "lang": "zh",
+          "text": "原句的意思是想买一个小冰箱，慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-699ea9d5f5"
+        },
+        {
+          "lang": "yue",
+          "text": "我想買個細雪櫃。",
+          "audio": "nar-yue-3d3dc647ad"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句里的普通形容词改成表示轻微程度的说法。",
+          "audio": "nar-zh-05e0f16f8b"
+        },
+        {
+          "lang": "zh",
+          "text": "原句的意思是喜欢吃酸的东西，慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-8c5ffd2ff8"
+        },
+        {
+          "lang": "yue",
+          "text": "我鍾意食啲酸嘅嘢。",
+          "audio": "nar-yue-30d6d6389e"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句里的普通形容词改成表示轻微程度的说法。",
+          "audio": "nar-zh-05e0f16f8b"
+        },
+        {
+          "lang": "zh",
+          "text": "原句的意思是喜欢喝冷的东西，慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-86566d49f8"
+        },
+        {
+          "lang": "yue",
+          "text": "我鍾意飲啲凍嘅嘢。",
+          "audio": "nar-yue-e349525ee9"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句里的普通形容词改成表示轻微程度的说法。",
+          "audio": "nar-zh-05e0f16f8b"
+        },
+        {
+          "lang": "zh",
+          "text": "原句的意思是想买一些便宜的布，慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-79ccfca0c9"
+        },
+        {
+          "lang": "yue",
+          "text": "我想買啲平嘅布。",
+          "audio": "nar-yue-e3f6e36a75"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句里的普通形容词改成表示轻微程度的说法。",
+          "audio": "nar-zh-05e0f16f8b"
+        },
+        {
+          "lang": "zh",
+          "text": "原句的意思是喜欢吃辣的东西，慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-9018335700"
+        },
+        {
+          "lang": "yue",
+          "text": "我鍾意食啲辣嘅嘢。",
+          "audio": "nar-yue-09e519e675"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在轮到你说说自己。",
+          "audio": "nar-zh-fa5b5346b6"
+        },
+        {
+          "lang": "zh",
+          "text": "请用这个表示轻微程度的句式，说说你现在感觉怎么样，想吃什么。",
+          "audio": "nar-zh-bb0026b82a"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用表示轻微程度的句式，说说你现在的感觉和想吃什么。",
+          "audio": "nar-zh-dcf054496b"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    }
+  ]
+}

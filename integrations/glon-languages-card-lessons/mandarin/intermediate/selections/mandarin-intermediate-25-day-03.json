@@ -1,0 +1,321 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-25-day-03",
+  "bundle": "mandarin-intermediate-25-day-03",
+  "lessonTitle": "中级第 3 课：有一点饿，有一点酸",
+  "objective": "本课学习用粤语谈论饥饿和食物，掌握形容词重叠加“哋”表示轻微程度以及第二个音节变读高升调的说法。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "肚餓",
+    "有啲",
+    "雪櫃",
+    "鍾意",
+    "咩嘢",
+    "餓餓哋",
+    "凍凍哋",
+    "辣辣哋"
+  ],
+  "substitutionVariants": [
+    "你肚餓呀？",
+    "你想食啲咩嘢呢？",
+    "咩嘢都得。",
+    "睇吓雪櫃有咩先。",
+    "有啲餓餓哋。",
+    "我想買條紅紅哋嘅裙。",
+    "我想食塊鹹鹹哋嘅餅。",
+    "我想飲杯熱熱哋嘅茶。",
+    "我想買個細細哋嘅雪櫃。",
+    "我鍾意食啲酸酸哋嘅嘢。",
+    "我鍾意飲啲凍凍哋嘅嘢。",
+    "我想買啲平平哋嘅布。",
+    "我鍾意食啲辣辣哋嘅嘢。",
+    "我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。"
+  ],
+  "goals": {
+    "conversational": [
+      "能用粤语说自己有一点饿、有一点冷，或者想吃点什么。",
+      "能询问对方是不是饿了、想吃什么，并说出“什么都行”。",
+      "能描述食物和感觉：有点酸、有点辣、有点甜、有点咸。"
+    ],
+    "grammar": [
+      "掌握形容词重叠后加“哋”表示稍微、有一点儿的句式。",
+      "知道重叠后的第二个音节通常变读高升调，第一声和高降调除外。",
+      "能分辨“有啲”既可以表示“有一点”，也可以表示“一些”。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "你想食啲咩嘢呢？",
+      "id": "w:你想食啲咩嘢呢？",
+      "jyutping": "nei5 soeng2 sik6 di1 me1 je5 ne1",
+      "gloss": "你想吃点什么？",
+      "pos": "句子",
+      "audio": "fsi25c-s-5dbe4015ca"
+    },
+    {
+      "surface": "你肚餓呀？",
+      "id": "w:你肚餓呀？",
+      "jyutping": "nei5 tou5 ngo6 aa3",
+      "gloss": "你饿吗？",
+      "pos": "句子",
+      "audio": "你肚餓呀？"
+    },
+    {
+      "surface": "凍凍哋",
+      "id": "w:凍凍哋",
+      "jyutping": "dung3 dung3 dei2",
+      "gloss": "有点冷；有点凉",
+      "pos": "形容词",
+      "audio": "word-dung3-dung3-dei2"
+    },
+    {
+      "surface": "咩嘢",
+      "id": "w:咩嘢",
+      "jyutping": "me1 je5",
+      "gloss": "什么",
+      "pos": "代词",
+      "audio": "word-me1-je5"
+    },
+    {
+      "surface": "咩嘢都得。",
+      "id": "w:咩嘢都得。",
+      "jyutping": "me1 je5 dou1 dak1",
+      "gloss": "什么都行。",
+      "pos": "句子",
+      "audio": "fsi25c-s-fc7a68a3fc"
+    },
+    {
+      "surface": "哋",
+      "id": "w:哋",
+      "jyutping": "dei6",
+      "gloss": "形容词重叠后缀，表示稍微",
+      "pos": "助词",
+      "audio": "word-dei6"
+    },
+    {
+      "surface": "我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。",
+      "id": "w:我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。",
+      "jyutping": "ngo5 gam1 jat6 jau5 di1 ngo6 ngo2 dei2 soeng2 sik6 di1 tim4 tim2 dei2 ge3 je5",
+      "gloss": "我今天有点饿，想吃一点甜的东西。",
+      "pos": "句子",
+      "audio": "fsi25c-s-43d27df76b"
+    },
+    {
+      "surface": "我想買個細細哋嘅雪櫃。",
+      "id": "w:我想買個細細哋嘅雪櫃。",
+      "jyutping": "ngo5 soeng2 maai5 go3 sai3 sai2 dei2 ge3 syut3 gwai6",
+      "gloss": "我想买一个比较小的冰箱。",
+      "pos": "句子",
+      "audio": "fsi25c-s-cd3482b63c"
+    },
+    {
+      "surface": "我想買啲平平哋嘅布。",
+      "id": "w:我想買啲平平哋嘅布。",
+      "jyutping": "ngo5 soeng2 maai5 di1 peng4 peng2 dei2 ge3 bou3",
+      "gloss": "我想买一些比较便宜的布。",
+      "pos": "句子",
+      "audio": "fsi25c-s-0e77add6d7"
+    },
+    {
+      "surface": "我想買條紅紅哋嘅裙。",
+      "id": "w:我想買條紅紅哋嘅裙。",
+      "jyutping": "ngo5 soeng2 maai5 tiu4 hung4 hung2 dei2 ge3 kwan4",
+      "gloss": "我想要一条带一点红色的裙子。",
+      "pos": "句子",
+      "audio": "fsi25c-s-56301183d2"
+    },
+    {
+      "surface": "我想食塊鹹鹹哋嘅餅。",
+      "id": "w:我想食塊鹹鹹哋嘅餅。",
+      "jyutping": "ngo5 soeng2 sik6 faai3 haam4 haam2 dei2 ge3 beng2",
+      "gloss": "我想吃一块有点咸的饼。",
+      "pos": "句子",
+      "audio": "fsi25c-s-c4d11d7cba"
+    },
+    {
+      "surface": "我想飲杯熱熱哋嘅茶。",
+      "id": "w:我想飲杯熱熱哋嘅茶。",
+      "jyutping": "ngo5 soeng2 jam2 bui1 jit6 jit2 dei2 ge3 caa4",
+      "gloss": "我想喝一杯热但不太烫的茶。",
+      "pos": "句子",
+      "audio": "fsi25c-s-33e840088e"
+    },
+    {
+      "surface": "我鍾意食啲辣辣哋嘅嘢。",
+      "id": "w:我鍾意食啲辣辣哋嘅嘢。",
+      "jyutping": "ngo5 zung1 ji3 sik6 di1 laat6 laat2 dei2 ge3 je5",
+      "gloss": "我喜欢吃有点辣的东西。",
+      "pos": "句子",
+      "audio": "fsi25c-s-eff8cf6712"
+    },
+    {
+      "surface": "我鍾意食啲酸酸哋嘅嘢。",
+      "id": "w:我鍾意食啲酸酸哋嘅嘢。",
+      "jyutping": "ngo5 zung1 ji3 sik6 di1 syun1 syun2 dei2 ge3 je5",
+      "gloss": "我喜欢吃有点酸的东西。",
+      "pos": "句子",
+      "audio": "fsi25c-s-0a0ca3e12a"
+    },
+    {
+      "surface": "我鍾意飲啲凍凍哋嘅嘢。",
+      "id": "w:我鍾意飲啲凍凍哋嘅嘢。",
+      "jyutping": "ngo5 zung1 ji3 jam2 di1 dung3 dung2 dei2 ge3 je5",
+      "gloss": "我喜欢喝有点冷的东西。",
+      "pos": "句子",
+      "audio": "fsi25c-s-af67e11ae0"
+    },
+    {
+      "surface": "有啲",
+      "id": "w:有啲",
+      "jyutping": "jau5 di1",
+      "gloss": "有一点；一些",
+      "pos": "副词",
+      "audio": "word-jau5-di1"
+    },
+    {
+      "surface": "有啲餓餓哋。",
+      "id": "w:有啲餓餓哋。",
+      "jyutping": "jau5 di1 ngo6 ngo2 dei2",
+      "gloss": "有一点饿。",
+      "pos": "句子",
+      "audio": "有啲餓餓哋。"
+    },
+    {
+      "surface": "睇吓雪櫃有咩先。",
+      "id": "w:睇吓雪櫃有咩先。",
+      "jyutping": "tai2 haa5 syut3 gwai6 jau5 me1 sin1",
+      "gloss": "让我先看看冰箱里有什么。",
+      "pos": "句子",
+      "audio": "fsi25c-s-32f429ea92"
+    },
+    {
+      "surface": "肚餓",
+      "id": "w:肚餓",
+      "jyutping": "tou5 ngo6",
+      "gloss": "饿；肚子饿",
+      "pos": "形容词",
+      "audio": "word-tou5-ngo6"
+    },
+    {
+      "surface": "辣辣哋",
+      "id": "w:辣辣哋",
+      "jyutping": "laat6 laat6 dei2",
+      "gloss": "有点辣",
+      "pos": "形容词",
+      "audio": "word-laat6-laat6-dei2"
+    },
+    {
+      "surface": "鍾意",
+      "id": "w:鍾意",
+      "jyutping": "zung1 ji3",
+      "gloss": "喜欢",
+      "pos": "动词",
+      "audio": "word-zung1-ji3"
+    },
+    {
+      "surface": "雪櫃",
+      "id": "w:雪櫃",
+      "jyutping": "syut3 gwai6",
+      "gloss": "冰箱",
+      "pos": "名词",
+      "audio": "word-syut3-gwai6"
+    },
+    {
+      "surface": "餓",
+      "id": "w:餓",
+      "jyutping": "ngo6",
+      "gloss": "饿",
+      "pos": "形容词",
+      "audio": ""
+    },
+    {
+      "surface": "餓餓哋",
+      "id": "w:餓餓哋",
+      "jyutping": "ngo6 ngo6 dei2",
+      "gloss": "有点饿",
+      "pos": "形容词",
+      "audio": "word-ngo6-ngo6-dei2"
+    }
+  ],
+  "alignments": {
+    "肚餓": [
+      "肚餓"
+    ],
+    "有啲": [
+      "有啲"
+    ],
+    "雪櫃": [
+      "雪櫃"
+    ],
+    "鍾意": [
+      "鍾意"
+    ],
+    "咩嘢": [
+      "咩嘢"
+    ],
+    "餓餓哋": [
+      "餓餓哋"
+    ],
+    "凍凍哋": [
+      "凍凍哋"
+    ],
+    "辣辣哋": [
+      "辣辣哋"
+    ],
+    "你肚餓呀？": [
+      "你肚餓呀？"
+    ],
+    "你想食啲咩嘢呢？": [
+      "你想食啲咩嘢呢？"
+    ],
+    "咩嘢都得。": [
+      "咩嘢都得。"
+    ],
+    "睇吓雪櫃有咩先。": [
+      "睇吓雪櫃有咩先。"
+    ],
+    "有啲餓餓哋。": [
+      "有啲餓餓哋。"
+    ],
+    "我想買條紅紅哋嘅裙。": [
+      "我想買條紅紅哋嘅裙。"
+    ],
+    "我想食塊鹹鹹哋嘅餅。": [
+      "我想食塊鹹鹹哋嘅餅。"
+    ],
+    "我想飲杯熱熱哋嘅茶。": [
+      "我想飲杯熱熱哋嘅茶。"
+    ],
+    "我想買個細細哋嘅雪櫃。": [
+      "我想買個細細哋嘅雪櫃。"
+    ],
+    "我鍾意食啲酸酸哋嘅嘢。": [
+      "我鍾意食啲酸酸哋嘅嘢。"
+    ],
+    "我鍾意飲啲凍凍哋嘅嘢。": [
+      "我鍾意飲啲凍凍哋嘅嘢。"
+    ],
+    "我想買啲平平哋嘅布。": [
+      "我想買啲平平哋嘅布。"
+    ],
+    "我鍾意食啲辣辣哋嘅嘢。": [
+      "我鍾意食啲辣辣哋嘅嘢。"
+    ],
+    "我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。": [
+      "我今日有啲餓餓哋，想食啲甜甜哋嘅嘢。"
+    ]
+  },
+  "charGlosses": {}
+}

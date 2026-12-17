@@ -1,0 +1,293 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-28-day-05",
+  "bundle": "mandarin-intermediate-28-day-05",
+  "lessonTitle": "中级第 28 课：不如……更好",
+  "objective": "学习用“不如…啦”提出更好的方案，并学习用“諗住”表达原本打算做的事。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "不如",
+    "諗住",
+    "長途電話",
+    "打電報",
+    "而家",
+    "平啲",
+    "早啲",
+    "仲未"
+  ],
+  "substitutionVariants": [
+    "呢啲太貴，不如買平啲嗰啲啦。",
+    "我諗住自己攞㗎喇。",
+    "不如買過個啦。",
+    "我諗住買件恤衫。",
+    "不如買兩件啦。",
+    "我諗住寫信俾佢。",
+    "不如打電報啦。",
+    "我諗住今晚早啲瞓。",
+    "不如而家去瞓啦。",
+    "你應該即刻打長途電話話俾佢知。",
+    "我一個禮拜前寄咗封信俾佢，但係佢仲未回我。",
+    "我兩個禮拜前寄咗封信俾佢，但係佢仲未回我。",
+    "你收到李太封信未呀？"
+  ],
+  "goals": {
+    "conversational": [
+      "能用粤语比较价格，并提出更划算的购买建议。",
+      "能用粤语说出自己原本打算做什么。",
+      "能听懂并回答关于打算、时间和书信往来的粤语问题。"
+    ],
+    "grammar": [
+      "“不如…啦”放在动词前，提出比现状更好的办法，句末常带“啦”。",
+      "“諗住”表示心里打算或原计划，后面直接接动词短语。",
+      "注意“平啲、早啲”中“啲”表示“一点、一些”，以及“咗”和“未”的搭配。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "平啲",
+      "id": "w:cm-42",
+      "jyutping": "peng4 di1",
+      "gloss": "便宜一点",
+      "pos": "词语",
+      "audio": "word-cm-42"
+    },
+    {
+      "surface": "不如",
+      "id": "w:不如",
+      "jyutping": "bat1 jyu4",
+      "gloss": "不如；最好还是",
+      "pos": "副词",
+      "audio": "word-bat1-jyu4"
+    },
+    {
+      "surface": "不如打電報啦。",
+      "id": "w:不如打電報啦。",
+      "jyutping": "bat1 jyu4 daa2 din6 bou3 laa1",
+      "gloss": "不如发个电报吧。",
+      "pos": "句子",
+      "audio": "不如打電報啦。"
+    },
+    {
+      "surface": "不如而家去瞓啦。",
+      "id": "w:不如而家去瞓啦。",
+      "jyutping": "bat1 jyu4 ji4 gaa1 heoi3 fan3 laa1",
+      "gloss": "不如现在去睡吧。",
+      "pos": "句子",
+      "audio": "不如而家去瞓啦。"
+    },
+    {
+      "surface": "不如買兩件啦。",
+      "id": "w:不如買兩件啦。",
+      "jyutping": "bat1 jyu4 maai5 loeng5 gin6 laa1",
+      "gloss": "不如买两件吧。",
+      "pos": "句子",
+      "audio": "不如買兩件啦。"
+    },
+    {
+      "surface": "不如買過個啦。",
+      "id": "w:不如買過個啦。",
+      "jyutping": "bat1 jyu4 maai5 gwo3 go3 laa1",
+      "gloss": "不如另买一个吧。",
+      "pos": "句子",
+      "audio": "不如買過個啦。"
+    },
+    {
+      "surface": "仲未",
+      "id": "w:仲未",
+      "jyutping": "zung6 mei6",
+      "gloss": "还没有；仍未",
+      "pos": "副词",
+      "audio": "word-zung6-mei6"
+    },
+    {
+      "surface": "你應該即刻打長途電話話俾佢知。",
+      "id": "w:你應該即刻打長途電話話俾佢知。",
+      "jyutping": "nei5 jing1 goi1 zik1 haak1 daa2 coeng4 tou4 din6 waa2 waa6 bei2 keoi5 zi1",
+      "gloss": "你应该马上打长途电话告诉他。",
+      "pos": "句子",
+      "audio": "你應該即刻打長途電話話俾佢知。"
+    },
+    {
+      "surface": "你收到李太封信未呀？",
+      "id": "w:你收到李太封信未呀？",
+      "jyutping": "nei5 sau1 dou2 lei5 taai3 fung1 seon3 mei6 aa3",
+      "gloss": "你收到李太太的信了吗？",
+      "pos": "句子",
+      "audio": "你收到李太封信未呀？"
+    },
+    {
+      "surface": "呢啲太貴，不如買平啲嗰啲啦。",
+      "id": "w:呢啲太貴，不如買平啲嗰啲啦。",
+      "jyutping": "ni1 di1 taai3 gwai3 bat1 jyu4 maai5 peng4 di1 go2 di1 laa1",
+      "gloss": "这些东西太贵了，不如买便宜一点的吧。",
+      "pos": "句子",
+      "audio": "呢啲太貴，不如買平啲嗰啲啦。"
+    },
+    {
+      "surface": "我一個禮拜前寄咗封信俾佢，但係佢仲未回我。",
+      "id": "w:我一個禮拜前寄咗封信俾佢，但係佢仲未回我。",
+      "jyutping": "ngo5 jat1 go3 lai5 baai3 cin4 gei3 zo2 fung1 seon3 bei2 keoi5 daan6 hai6 keoi5 zung6 mei6 wui4 ngo5",
+      "gloss": "我一个星期前寄了一封信给他，但是他还没有回复我。",
+      "pos": "句子",
+      "audio": "我一個禮拜前寄咗封信俾佢，但係佢仲未回我。"
+    },
+    {
+      "surface": "我兩個禮拜前寄咗封信俾佢，但係佢仲未回我。",
+      "id": "w:我兩個禮拜前寄咗封信俾佢，但係佢仲未回我。",
+      "jyutping": "ngo5 loeng5 go3 lai5 baai3 cin4 gei3 zo2 fung1 seon3 bei2 keoi5 daan6 hai6 keoi5 zung6 mei6 wui4 ngo5",
+      "gloss": "我两个星期前寄了一封信给他，但是他还没有回复我。",
+      "pos": "句子",
+      "audio": "我兩個禮拜前寄咗封信俾佢，但係佢仲未回我。"
+    },
+    {
+      "surface": "我諗住今晚早啲瞓。",
+      "id": "w:我諗住今晚早啲瞓。",
+      "jyutping": "ngo5 nam2 zyu6 gam1 maan5 zou2 di1 fan3",
+      "gloss": "我原本打算今晚早一点睡。",
+      "pos": "句子",
+      "audio": "我諗住今晚早啲瞓。"
+    },
+    {
+      "surface": "我諗住寫信俾佢。",
+      "id": "w:我諗住寫信俾佢。",
+      "jyutping": "ngo5 nam2 zyu6 se2 seon3 bei2 keoi5",
+      "gloss": "我原本打算写信给他。",
+      "pos": "句子",
+      "audio": "我諗住寫信俾佢。"
+    },
+    {
+      "surface": "我諗住自己攞㗎喇。",
+      "id": "w:我諗住自己攞㗎喇。",
+      "jyutping": "ngo5 nam2 zyu6 zi6 gei2 lo2 gaa3 laa3",
+      "gloss": "我原本打算自己去拿。",
+      "pos": "句子",
+      "audio": "我諗住自己攞㗎喇。"
+    },
+    {
+      "surface": "我諗住買件恤衫。",
+      "id": "w:我諗住買件恤衫。",
+      "jyutping": "ngo5 nam2 zyu6 maai5 gin6 seot1 saam1",
+      "gloss": "我原本打算买一件衬衫。",
+      "pos": "句子",
+      "audio": "我諗住買件恤衫。"
+    },
+    {
+      "surface": "打電報",
+      "id": "w:打電報",
+      "jyutping": "daa2 din6 bou3",
+      "gloss": "发电报",
+      "pos": "动词",
+      "audio": "word-daa2-din6-bou3"
+    },
+    {
+      "surface": "早啲",
+      "id": "w:早啲",
+      "jyutping": "zou2 di1",
+      "gloss": "早一点",
+      "pos": "副词",
+      "audio": "word-zou2-di1"
+    },
+    {
+      "surface": "而家",
+      "id": "w:而家",
+      "jyutping": "ji4 gaa1",
+      "gloss": "现在",
+      "pos": "副词",
+      "audio": "word-ji4-gaa1"
+    },
+    {
+      "surface": "諗住",
+      "id": "w:諗住",
+      "jyutping": "nam2 zyu6",
+      "gloss": "打算；想着",
+      "pos": "动词",
+      "audio": "word-nam2-zyu6"
+    },
+    {
+      "surface": "長途電話",
+      "id": "w:長途電話",
+      "jyutping": "coeng4 tou4 din6 waa2",
+      "gloss": "长途电话",
+      "pos": "名词",
+      "audio": "word-coeng4-tou4-din6-waa2"
+    }
+  ],
+  "alignments": {
+    "不如": [
+      "不如"
+    ],
+    "諗住": [
+      "諗住"
+    ],
+    "長途電話": [
+      "長途電話"
+    ],
+    "打電報": [
+      "打電報"
+    ],
+    "而家": [
+      "而家"
+    ],
+    "平啲": [
+      "平啲"
+    ],
+    "早啲": [
+      "早啲"
+    ],
+    "仲未": [
+      "仲未"
+    ],
+    "呢啲太貴，不如買平啲嗰啲啦。": [
+      "呢啲太貴，不如買平啲嗰啲啦。"
+    ],
+    "我諗住自己攞㗎喇。": [
+      "我諗住自己攞㗎喇。"
+    ],
+    "不如買過個啦。": [
+      "不如買過個啦。"
+    ],
+    "我諗住買件恤衫。": [
+      "我諗住買件恤衫。"
+    ],
+    "不如買兩件啦。": [
+      "不如買兩件啦。"
+    ],
+    "我諗住寫信俾佢。": [
+      "我諗住寫信俾佢。"
+    ],
+    "不如打電報啦。": [
+      "不如打電報啦。"
+    ],
+    "我諗住今晚早啲瞓。": [
+      "我諗住今晚早啲瞓。"
+    ],
+    "不如而家去瞓啦。": [
+      "不如而家去瞓啦。"
+    ],
+    "你應該即刻打長途電話話俾佢知。": [
+      "你應該即刻打長途電話話俾佢知。"
+    ],
+    "我一個禮拜前寄咗封信俾佢，但係佢仲未回我。": [
+      "我一個禮拜前寄咗封信俾佢，但係佢仲未回我。"
+    ],
+    "我兩個禮拜前寄咗封信俾佢，但係佢仲未回我。": [
+      "我兩個禮拜前寄咗封信俾佢，但係佢仲未回我。"
+    ],
+    "你收到李太封信未呀？": [
+      "你收到李太封信未呀？"
+    ]
+  },
+  "charGlosses": {}
+}

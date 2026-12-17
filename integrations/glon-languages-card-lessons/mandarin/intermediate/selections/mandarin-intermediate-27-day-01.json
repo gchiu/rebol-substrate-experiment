@@ -1,0 +1,293 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-27-day-01",
+  "bundle": "mandarin-intermediate-27-day-01",
+  "lessonTitle": "中级第 17 课：外国人和中文",
+  "objective": "本课围绕外国人学中文的对话，学习用粤语表达“像、不像”和“像不像”的说法。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "好似",
+    "唔似",
+    "似唔似",
+    "廣東話",
+    "國語",
+    "外國人",
+    "領事館",
+    "學中文"
+  ],
+  "substitutionVariants": [
+    "聽講話學中文嘅外國人多數都學國語——",
+    "係唔係真㗎？",
+    "係真㗎。",
+    "但係喺香港就又有好多美國人學廣東話喇。",
+    "咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+    "唔係嘅——",
+    "有啲學廣東話，有啲學國語，有啲兩樣都唔學。",
+    "佢好似媽媽。",
+    "佢唔似媽媽。",
+    "佢似唔似媽媽呀？",
+    "佢好似老師。",
+    "佢唔似老師。",
+    "佢係老師。"
+  ],
+  "goals": {
+    "conversational": [
+      "听懂关于外国人学习普通话和粤语的对话。",
+      "能用粤语谈论谁像谁，以及在香港和领事馆的情况。",
+      "能回答关于外貌相似和身份的问题。"
+    ],
+    "grammar": [
+      "用“好似”表示“像、好像”，用“唔似”表示“不像”。",
+      "用“似唔似……呀？”提问“像不像……？”",
+      "注意粤语“係”“喺”“嘅”等常用词与普通话的对应。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "似唔似",
+      "id": "w:似唔似",
+      "jyutping": "ci5 m4 ci5",
+      "gloss": "像不像",
+      "pos": "短语",
+      "audio": "word-ci5-m4-ci5"
+    },
+    {
+      "surface": "但係喺香港就又有好多美國人學廣東話喇。",
+      "id": "w:但係喺香港就又有好多美國人學廣東話喇。",
+      "jyutping": "daan6 hai6 hai2 hoeng1 gong2 zau6 jau6 jau5 hou2 do1 mei5 gwok3 jan4 hok6 gwong2 dung1 waa2 laa3",
+      "gloss": "不过在香港也有很多美国人学广东话。",
+      "pos": "句子",
+      "audio": "但係喺香港就又有好多美國人學廣東話喇。"
+    },
+    {
+      "surface": "佢似唔似媽媽呀？",
+      "id": "w:佢似唔似媽媽呀？",
+      "jyutping": "keoi5 ci5 m4 ci5 maa4 maa1 aa3",
+      "gloss": "她像不像她妈妈？",
+      "pos": "句子",
+      "audio": "佢似唔似媽媽呀？"
+    },
+    {
+      "surface": "佢係老師。",
+      "id": "w:佢係老師。",
+      "jyutping": "keoi5 hai6 lou5 si1",
+      "gloss": "他是老师。",
+      "pos": "句子",
+      "audio": "佢係老師。"
+    },
+    {
+      "surface": "佢唔似媽媽。",
+      "id": "w:佢唔似媽媽。",
+      "jyutping": "keoi5 m4 ci5 maa4 maa1",
+      "gloss": "她不像她妈妈。",
+      "pos": "句子",
+      "audio": "佢唔似媽媽。"
+    },
+    {
+      "surface": "佢唔似老師。",
+      "id": "w:佢唔似老師。",
+      "jyutping": "keoi5 m4 ci5 lou5 si1",
+      "gloss": "他不像老师。",
+      "pos": "句子",
+      "audio": "佢唔似老師。"
+    },
+    {
+      "surface": "佢好似媽媽。",
+      "id": "w:佢好似媽媽。",
+      "jyutping": "keoi5 hou2 ci5 maa4 maa1",
+      "gloss": "她像她妈妈。",
+      "pos": "句子",
+      "audio": "佢好似媽媽。"
+    },
+    {
+      "surface": "佢好似老師。",
+      "id": "w:佢好似老師。",
+      "jyutping": "keoi5 hou2 ci5 lou5 si1",
+      "gloss": "他像老师。",
+      "pos": "句子",
+      "audio": "佢好似老師。"
+    },
+    {
+      "surface": "係唔係真㗎？",
+      "id": "w:係唔係真㗎？",
+      "jyutping": "hai6 m4 hai6 zan1 gaa3",
+      "gloss": "是真的吗？",
+      "pos": "句子",
+      "audio": "係唔係真㗎？"
+    },
+    {
+      "surface": "係真㗎。",
+      "id": "w:係真㗎。",
+      "jyutping": "hai6 zan1 gaa3",
+      "gloss": "是的，没错。",
+      "pos": "句子",
+      "audio": "係真㗎。"
+    },
+    {
+      "surface": "咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+      "id": "w:咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+      "jyutping": "gam3 hai2 ling5 si6 gun2 zou6 je5 go2 di1 mei5 gwok3 jan4 hai6 m4 hai6 go3 go3 dou1 hok6 gwong2 dung1 waa2 gaa3 ni1",
+      "gloss": "那么，在领事馆工作的那些美国人是不是每个人都学粤语呢？",
+      "pos": "句子",
+      "audio": "咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？"
+    },
+    {
+      "surface": "唔似",
+      "id": "w:唔似",
+      "jyutping": "m4 ci5",
+      "gloss": "不像；不相似",
+      "pos": "短语",
+      "audio": "word-m4-ci5"
+    },
+    {
+      "surface": "唔係嘅——",
+      "id": "w:唔係嘅——",
+      "jyutping": "m4 hai6 ge3",
+      "gloss": "不是的——",
+      "pos": "句子",
+      "audio": "唔係嘅——"
+    },
+    {
+      "surface": "國語",
+      "id": "w:國語",
+      "jyutping": "gwok3 jyu5",
+      "gloss": "国语；普通话",
+      "pos": "名词",
+      "audio": "word-gwok3-jyu5"
+    },
+    {
+      "surface": "外國人",
+      "id": "w:外國人",
+      "jyutping": "ngoi6 gwok3 jan4",
+      "gloss": "外国人",
+      "pos": "名词",
+      "audio": "word-ngoi6-gwok3-jan4"
+    },
+    {
+      "surface": "好似",
+      "id": "w:好似",
+      "jyutping": "hou2 ci5",
+      "gloss": "像；好像",
+      "pos": "动词",
+      "audio": "word-hou2-ci5"
+    },
+    {
+      "surface": "學中文",
+      "id": "w:學中文",
+      "jyutping": "hok6 zung1 man2",
+      "gloss": "学中文",
+      "pos": "动词",
+      "audio": "word-hok6-zung1-man2"
+    },
+    {
+      "surface": "廣東話",
+      "id": "w:廣東話",
+      "jyutping": "gwong2 dung1 waa2",
+      "gloss": "广东话；粤语",
+      "pos": "名词",
+      "audio": "word-gwong2-dung1-waa2"
+    },
+    {
+      "surface": "有啲學廣東話，有啲學國語，有啲兩樣都唔學。",
+      "id": "w:有啲學廣東話，有啲學國語，有啲兩樣都唔學。",
+      "jyutping": "jau5 di1 hok6 gwong2 dung1 waa2 jau5 di1 hok6 gwok3 jyu5 jau5 di1 loeng5 joeng6 dou1 m4 hok6",
+      "gloss": "有的人学粤语，有的人学普通话，有的人两样都不学。",
+      "pos": "句子",
+      "audio": "有啲學廣東話，有啲學國語，有啲兩樣都唔學。"
+    },
+    {
+      "surface": "聽講話學中文嘅外國人多數都學國語——",
+      "id": "w:聽講話學中文嘅外國人多數都學國語——",
+      "jyutping": "teng1 gong2 waa6 hok6 zung1 man2 ge3 ngoi6 gwok3 jan4 do1 sou3 dou1 hok6 gwok3 jyu5",
+      "gloss": "我听说学中文的外国人大多学国语——",
+      "pos": "句子",
+      "audio": "聽講話學中文嘅外國人多數都學國語——"
+    },
+    {
+      "surface": "領事館",
+      "id": "w:領事館",
+      "jyutping": "ling5 si6 gun2",
+      "gloss": "领事馆",
+      "pos": "名词",
+      "audio": "word-ling5-si6-gun2"
+    }
+  ],
+  "alignments": {
+    "好似": [
+      "好似"
+    ],
+    "唔似": [
+      "唔似"
+    ],
+    "似唔似": [
+      "似唔似"
+    ],
+    "廣東話": [
+      "廣東話"
+    ],
+    "國語": [
+      "國語"
+    ],
+    "外國人": [
+      "外國人"
+    ],
+    "領事館": [
+      "領事館"
+    ],
+    "學中文": [
+      "學中文"
+    ],
+    "聽講話學中文嘅外國人多數都學國語——": [
+      "聽講話學中文嘅外國人多數都學國語——"
+    ],
+    "係唔係真㗎？": [
+      "係唔係真㗎？"
+    ],
+    "係真㗎。": [
+      "係真㗎。"
+    ],
+    "但係喺香港就又有好多美國人學廣東話喇。": [
+      "但係喺香港就又有好多美國人學廣東話喇。"
+    ],
+    "咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？": [
+      "咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？"
+    ],
+    "唔係嘅——": [
+      "唔係嘅——"
+    ],
+    "有啲學廣東話，有啲學國語，有啲兩樣都唔學。": [
+      "有啲學廣東話，有啲學國語，有啲兩樣都唔學。"
+    ],
+    "佢好似媽媽。": [
+      "佢好似媽媽。"
+    ],
+    "佢唔似媽媽。": [
+      "佢唔似媽媽。"
+    ],
+    "佢似唔似媽媽呀？": [
+      "佢似唔似媽媽呀？"
+    ],
+    "佢好似老師。": [
+      "佢好似老師。"
+    ],
+    "佢唔似老師。": [
+      "佢唔似老師。"
+    ],
+    "佢係老師。": [
+      "佢係老師。"
+    ]
+  },
+  "charGlosses": {}
+}

@@ -1,0 +1,555 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-28-day-05",
+  "bundleHash": "b23cda0e",
+  "goals": {
+    "conversational": [
+      "能用粤语比较价格，并提出更划算的购买建议。",
+      "能用粤语说出自己原本打算做什么。",
+      "能听懂并回答关于打算、时间和书信往来的粤语问题。"
+    ],
+    "grammar": [
+      "“不如…啦”放在动词前，提出比现状更好的办法，句末常带“啦”。",
+      "“諗住”表示心里打算或原计划，后面直接接动词短语。",
+      "注意“平啲、早啲”中“啲”表示“一点、一些”，以及“咗”和“未”的搭配。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "不如",
+          "audio": "word-bat1-jyu4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "諗住",
+          "audio": "word-nam2-zyu6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是打算；想着。请跟读一遍，注意声调。",
+          "audio": "nar-zh-c7e2195300"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "長途電話",
+          "audio": "word-coeng4-tou4-din6-waa2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是长途电话。请跟读一遍，注意声调。",
+          "audio": "nar-zh-613d01f061"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "打電報",
+          "audio": "word-daa2-din6-bou3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是发电报。请跟读一遍，注意声调。",
+          "audio": "nar-zh-86818ea07b"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "而家",
+          "audio": "word-ji4-gaa1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是现在；目前。请跟读一遍，注意声调。",
+          "audio": "nar-zh-ccbfe3ee8e"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "平啲",
+          "audio": "word-cm-42"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是便宜一点。请跟读一遍，注意声调。",
+          "audio": "nar-zh-6cc525cb1b"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "早啲",
+          "audio": "word-zou2-di1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是早一点。请跟读一遍，注意声调。",
+          "audio": "nar-zh-f55104c3ae"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "仲未",
+          "audio": "word-zung6-mei6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是还没有；仍未。请跟读一遍，注意声调。",
+          "audio": "nar-zh-aff22990b2"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "第四点讲解怎样提出更好的建议，以及表示原本打算的用法。",
+          "audio": "nar-zh-f9cdf63a6e"
+        },
+        {
+          "lang": "zh",
+          "text": "请看例句，注意句末语气词的位置，再听示范跟读。",
+          "audio": "nar-zh-43c1786ae1"
+        },
+        {
+          "lang": "yue",
+          "text": "呢啲太貴，不如買平啲嗰啲啦。",
+          "audio": "呢啲太貴，不如買平啲嗰啲啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "我諗住自己攞㗎喇。",
+          "audio": "我諗住自己攞㗎喇。"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出表示这些东西太贵、想买便宜一点的那句话。",
+          "audio": "nar-zh-c0cc0ea600"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出原本打算亲自去拿的那句话。",
+          "audio": "nar-zh-1ddcbc997a"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提出另买一个的建议。",
+          "audio": "nar-zh-e6e68aa834"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出原本打算买衬衫的那句话。",
+          "audio": "nar-zh-b42e0ef9c7"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提出买两件的建议。",
+          "audio": "nar-zh-66bda77b7a"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出原本打算写信给别人的那句话。",
+          "audio": "nar-zh-1e3ce17abd"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提出发电报的建议。",
+          "audio": "nar-zh-f21a09a76b"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出原本打算今晚早点休息的那句话。",
+          "audio": "nar-zh-787931f033"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提出现在就去休息的建议。",
+          "audio": "nar-zh-f7850bb89c"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说应该马上打长途电话通知对方。",
+          "audio": "nar-zh-c96c8c18ea"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说一个星期前寄了信，但对方仍未回复。",
+          "audio": "nar-zh-d1034e82b2"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说两个星期前寄了信，但对方仍未回复。",
+          "audio": "nar-zh-32927e268b"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方是否已经收到李太太的信。",
+          "audio": "nar-zh-729e7fbc85"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-9e02943154"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        },
+        {
+          "lang": "yue",
+          "text": "呢啲貴唔貴呀？",
+          "audio": "nar-yue-828c85d8e1"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-9e02943154"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        },
+        {
+          "lang": "yue",
+          "text": "你諗住點呀？",
+          "audio": "nar-yue-18b217a4ab"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-9e02943154"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        },
+        {
+          "lang": "yue",
+          "text": "我應該點做呀？",
+          "audio": "nar-yue-4b295652ba"
+        }
+      ]
+    }
+  ]
+}

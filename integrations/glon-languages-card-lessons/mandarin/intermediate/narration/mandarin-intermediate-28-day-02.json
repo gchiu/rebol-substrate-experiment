@@ -1,0 +1,583 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-28-day-02",
+  "bundleHash": "32f6eba5",
+  "goals": {
+    "conversational": [
+      "说明图章和钥匙在哪里，遇到抽屉锁着时提出办法。",
+      "表达“一……就……”的连续动作，并请别人马上办事。"
+    ],
+    "grammar": [
+      "掌握“一…就”表示前后动作紧接着发生。",
+      "掌握“將 + 宾语 + 动词”把宾语提前的用法。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "圖章",
+          "audio": "word-tou4-zoeng1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是图章；印章。请跟读一遍，注意声调。",
+          "audio": "nar-zh-0d7dbc4256"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "鎖匙",
+          "audio": "word-so2-si4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是钥匙。请跟读一遍，注意声调。",
+          "audio": "nar-zh-7369e17a95"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "櫃桶",
+          "audio": "word-gwai6-tung2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是抽屉。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3ac90b735e"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "收埋",
+          "audio": "word-sau1-maai4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是收起来；收好。请跟读一遍，注意声调。",
+          "audio": "nar-zh-dcb126ea7e"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "整爛",
+          "audio": "word-zing2-laan6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是弄坏；打烂。请跟读一遍，注意声调。",
+          "audio": "nar-zh-328342d568"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔舒服",
+          "audio": "word-m4-syu1-fuk6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不舒服。请跟读一遍，注意声调。",
+          "audio": "nar-zh-d4e75191f4"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "除非",
+          "audio": "word-ceoi4-fei1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔該",
+          "audio": "word-m4-goi1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是请；劳驾；谢谢。请跟读一遍，注意声调。",
+          "audio": "nar-zh-34f08018b6"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：那么，你有图章吗？",
+          "audio": "nar-zh-d676944f1d"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我的图章交给老板替我收起来了。",
+          "audio": "nar-zh-276802b1a3"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：你有钥匙吗？",
+          "audio": "nar-zh-55be39587a"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我没有钥匙。",
+          "audio": "nar-zh-cf80ff1b6c"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：要想打开，就得把抽屉弄坏……",
+          "audio": "nar-zh-19c6ebe5cc"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：就是这样了——太感谢了。",
+          "audio": "nar-zh-bb38b91794"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：最好叫老板自己去邮局领取吧。",
+          "audio": "nar-zh-f39e160dd8"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：好的。他一回来，我就叫他马上去。",
+          "audio": "nar-zh-e7cdb4cee5"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个句式表示前一个动作刚发生，后一个动作马上跟着发生。",
+          "audio": "nar-zh-84815db055"
+        },
+        {
+          "lang": "zh",
+          "text": "另一个句式可以把宾语提到动词前面，用来强调对某样东西的处理。",
+          "audio": "nar-zh-2e1652126f"
+        },
+        {
+          "lang": "yue",
+          "text": "一…就。",
+          "audio": "nar-yue-f79f88fc9a"
+        },
+        {
+          "lang": "yue",
+          "text": "將個櫃桶整爛。",
+          "audio": "將個櫃桶整爛。"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他一有空就去看电影。",
+          "audio": "nar-zh-828c1c00dc"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他一收到信就回信。",
+          "audio": "nar-zh-47be1b837b"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他一不舒服就去看医生。",
+          "audio": "nar-zh-3101398ed4"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：把抽屉弄坏打开。",
+          "audio": "nar-zh-cdfe1c92d7"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：把钱收进抽屉里。",
+          "audio": "nar-zh-d1b9575781"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：请你马上帮我把厨房洗干净。",
+          "audio": "nar-zh-9dbbe3c47c"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：请你马上帮我去买些饼干回来。",
+          "audio": "nar-zh-c3774e79a1"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-7a8bba44cc"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        },
+        {
+          "lang": "yue",
+          "text": "你個圖章喺邊度呀？",
+          "audio": "nar-yue-d5c400dc9e"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-7a8bba44cc"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        },
+        {
+          "lang": "yue",
+          "text": "你有冇鎖匙呀？",
+          "audio": "nar-yue-692ef1a606"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-7a8bba44cc"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        },
+        {
+          "lang": "yue",
+          "text": "佢返嚟之後點呀？",
+          "audio": "nar-yue-54fbc644d7"
+        }
+      ]
+    }
+  ]
+}

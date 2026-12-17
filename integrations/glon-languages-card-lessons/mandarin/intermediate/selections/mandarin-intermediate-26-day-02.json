@@ -1,0 +1,365 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-26-day-02",
+  "bundle": "mandarin-intermediate-26-day-02",
+  "lessonTitle": "中级第 10 课：做完了、还没做和什么时候",
+  "objective": "学习用“完”表示完成的动作，用“未”提问和回答，并谈论时间段以及某人何时开始或回来。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "打電話",
+    "下個月",
+    "食完",
+    "做完",
+    "仲未",
+    "邊度",
+    "返工",
+    "人工"
+  ],
+  "substitutionVariants": [
+    "我食完飯就會打電話畀你。",
+    "我仲未做完。",
+    "未，仲打緊。",
+    "打完喇。",
+    "我睇緊你畀我嗰本書。我睇完就還畀你。",
+    "未，仲食緊。",
+    "聽完喇。",
+    "未，仲讀緊。",
+    "你成日去咗邊度嚟呀？",
+    "你成個下晝去咗邊度嚟呀？",
+    "你成個禮拜去咗邊度嚟呀？",
+    "佢禮拜一至禮拜五要返工。",
+    "佢一點至五點要返工。",
+    "我今日至聽日都唔得閒。",
+    "咁，你要幾多錢人工呢？",
+    "四百啦。",
+    "你幾時可以嚟上工呢？",
+    "下個月一號，好嗎？",
+    "好喇。我等你喇。"
+  ],
+  "goals": {
+    "conversational": [
+      "谈论事情有没有完成，并回答已经完成或还没完成。",
+      "询问某人去了哪里并已回来，以及某事从什么时候到什么时候。",
+      "回到面试场景，询问工资和开始上班的日期。"
+    ],
+    "grammar": [
+      "掌握动词后加“完”表示动作完成。",
+      "用“未”构成正反疑问并作否定回答，用“完喇”表示已经完成。",
+      "用“至”连接时间范围，表示“从……到……”。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "下個月",
+      "id": "w:下個月",
+      "jyutping": "haa6 go3 jyut6",
+      "gloss": "下个月",
+      "pos": "名词",
+      "audio": "word-haa6-go3-jyut6"
+    },
+    {
+      "surface": "下個月一號，好嗎？",
+      "id": "w:下個月一號，好嗎？",
+      "jyutping": "haa6 go3 jyut6 jat1 hou6 hou2 maa3",
+      "gloss": "下个月一号，好吗？",
+      "pos": "句子",
+      "audio": "下個月一號，好嗎？"
+    },
+    {
+      "surface": "人工",
+      "id": "w:人工",
+      "jyutping": "jan4 gung1",
+      "gloss": "工资",
+      "pos": "名词",
+      "audio": "word-jan4-gung1"
+    },
+    {
+      "surface": "仲未",
+      "id": "w:仲未",
+      "jyutping": "zung6 mei6",
+      "gloss": "还没有；仍未",
+      "pos": "副词",
+      "audio": "word-zung6-mei6"
+    },
+    {
+      "surface": "你幾時可以嚟上工呢？",
+      "id": "w:你幾時可以嚟上工呢？",
+      "jyutping": "nei5 gei2 si4 ho2 ji5 lai4 soeng5 gung1 ne1",
+      "gloss": "你什么时候可以来上班？",
+      "pos": "句子",
+      "audio": "你幾時可以嚟上工呢？"
+    },
+    {
+      "surface": "你成個下晝去咗邊度嚟呀？",
+      "id": "w:你成個下晝去咗邊度嚟呀？",
+      "jyutping": "nei5 seng4 go3 haa6 zau3 heoi3 zo2 bin1 dou6 lai4 aa3",
+      "gloss": "你整个下午去了哪里？",
+      "pos": "句子",
+      "audio": "fsi26c-s-43cb7a94db"
+    },
+    {
+      "surface": "你成個禮拜去咗邊度嚟呀？",
+      "id": "w:你成個禮拜去咗邊度嚟呀？",
+      "jyutping": "nei5 seng4 go3 lai5 baai3 heoi3 zo2 bin1 dou6 lai4 aa3",
+      "gloss": "你整个星期去了哪里？",
+      "pos": "句子",
+      "audio": "fsi26c-s-0573fabf8c"
+    },
+    {
+      "surface": "你成日去咗邊度嚟呀？",
+      "id": "w:你成日去咗邊度嚟呀？",
+      "jyutping": "nei5 seng4 jat6 heoi3 zo2 bin1 dou6 lai4 aa3",
+      "gloss": "你一整天去了哪里？",
+      "pos": "句子",
+      "audio": "fsi26c-s-5c4b07a1e0"
+    },
+    {
+      "surface": "佢一點至五點要返工。",
+      "id": "w:佢一點至五點要返工。",
+      "jyutping": "keoi5 jat1 dim2 zi3 ng5 dim2 jiu3 faan1 gung1",
+      "gloss": "他一点到五点要上班。",
+      "pos": "句子",
+      "audio": "fsi26c-s-0fdc35cb38"
+    },
+    {
+      "surface": "佢禮拜一至禮拜五要返工。",
+      "id": "w:佢禮拜一至禮拜五要返工。",
+      "jyutping": "keoi5 lai5 baai3 jat1 zi3 lai5 baai3 ng5 jiu3 faan1 gung1",
+      "gloss": "他周一到周五要上班。",
+      "pos": "句子",
+      "audio": "fsi26c-s-f05d5c36d0"
+    },
+    {
+      "surface": "做完",
+      "id": "w:做完",
+      "jyutping": "zou6 jyun4",
+      "gloss": "做完",
+      "pos": "动词",
+      "audio": "word-zou6-jyun4"
+    },
+    {
+      "surface": "咁，你要幾多錢人工呢？",
+      "id": "w:咁，你要幾多錢人工呢？",
+      "jyutping": "gam2 nei5 jiu3 gei2 do1 cin2 jan4 gung1 ne1",
+      "gloss": "那么，你想要多少工资？",
+      "pos": "句子",
+      "audio": "咁，你要幾多錢人工呢？"
+    },
+    {
+      "surface": "四百啦。",
+      "id": "w:四百啦。",
+      "jyutping": "sei3 baak3 laa1",
+      "gloss": "四百。",
+      "pos": "句子",
+      "audio": "四百啦。"
+    },
+    {
+      "surface": "好喇。我等你喇。",
+      "id": "w:好喇。我等你喇。",
+      "jyutping": "hou2 laa3 ngo5 dang2 nei5 laa3",
+      "gloss": "好的，我等你。",
+      "pos": "句子",
+      "audio": "好喇。我等你喇。"
+    },
+    {
+      "surface": "我今日至聽日都唔得閒。",
+      "id": "w:我今日至聽日都唔得閒。",
+      "jyutping": "ngo5 gam1 jat6 zi3 ting1 jat6 dou1 m4 dak1 haan4",
+      "gloss": "我从今天到明天都没空。",
+      "pos": "句子",
+      "audio": "fsi26c-s-f58762487c"
+    },
+    {
+      "surface": "我仲未做完。",
+      "id": "w:我仲未做完。",
+      "jyutping": "ngo5 zung6 mei6 zou6 jyun4",
+      "gloss": "我还没做完。",
+      "pos": "句子",
+      "audio": "我仲未做完。"
+    },
+    {
+      "surface": "我睇緊你畀我嗰本書。我睇完就還畀你。",
+      "id": "w:我睇緊你畀我嗰本書。我睇完就還畀你。",
+      "jyutping": "ngo5 tai2 gan2 nei5 bei2 ngo5 go2 bun2 syu1 ngo5 tai2 jyun4 zau6 waan4 bei2 nei5",
+      "gloss": "我正在看你给我的那本书。我看完就还给你。",
+      "pos": "句子",
+      "audio": "fsi26c-s-7cde149f19"
+    },
+    {
+      "surface": "我食完飯就會打電話畀你。",
+      "id": "w:我食完飯就會打電話畀你。",
+      "jyutping": "ngo5 sik6 jyun4 faan6 zau6 wui5 daa2 din6 waa2 bei2 nei5",
+      "gloss": "我吃完饭就给你打电话。",
+      "pos": "句子",
+      "audio": "我食完飯就會打電話畀你。"
+    },
+    {
+      "surface": "打完喇。",
+      "id": "w:打完喇。",
+      "jyutping": "daa2 jyun4 laa3",
+      "gloss": "她已经打完了。",
+      "pos": "句子",
+      "audio": "打完喇。"
+    },
+    {
+      "surface": "打電話",
+      "id": "w:打電話",
+      "jyutping": "daa2 din6 waa2",
+      "gloss": "打电话",
+      "pos": "动词",
+      "audio": "word-daa2-din6-waa2"
+    },
+    {
+      "surface": "未，仲打緊。",
+      "id": "w:未，仲打緊。",
+      "jyutping": "mei6 zung6 daa2 gan2",
+      "gloss": "还没，她还在打。",
+      "pos": "句子",
+      "audio": "未，仲打緊。"
+    },
+    {
+      "surface": "未，仲讀緊。",
+      "id": "w:未，仲讀緊。",
+      "jyutping": "mei6 zung6 duk6 gan2",
+      "gloss": "还没，她还在读书。",
+      "pos": "句子",
+      "audio": "fsi26c-s-e981a3e1e2"
+    },
+    {
+      "surface": "未，仲食緊。",
+      "id": "w:未，仲食緊。",
+      "jyutping": "mei6 zung6 sik6 gan2",
+      "gloss": "还没，他还在吃。",
+      "pos": "句子",
+      "audio": "fsi26c-s-783c5df43a"
+    },
+    {
+      "surface": "聽完喇。",
+      "id": "w:聽完喇。",
+      "jyutping": "teng1 jyun4 laa3",
+      "gloss": "她已经听完了。",
+      "pos": "句子",
+      "audio": "fsi26c-s-e413bdbd2a"
+    },
+    {
+      "surface": "返工",
+      "id": "w:返工",
+      "jyutping": "faan1 gung1",
+      "gloss": "上班；去工作",
+      "pos": "动词",
+      "audio": "word-faan1-gung1"
+    },
+    {
+      "surface": "邊度",
+      "id": "w:邊度",
+      "jyutping": "bin1 dou6",
+      "gloss": "哪里",
+      "pos": "疑问词",
+      "audio": "word-bin1-dou6"
+    },
+    {
+      "surface": "食完",
+      "id": "w:食完",
+      "jyutping": "sik6 jyun4",
+      "gloss": "吃完",
+      "pos": "动词",
+      "audio": "word-sik6-jyun4"
+    }
+  ],
+  "alignments": {
+    "打電話": [
+      "打電話"
+    ],
+    "下個月": [
+      "下個月"
+    ],
+    "食完": [
+      "食完"
+    ],
+    "做完": [
+      "做完"
+    ],
+    "仲未": [
+      "仲未"
+    ],
+    "邊度": [
+      "邊度"
+    ],
+    "返工": [
+      "返工"
+    ],
+    "人工": [
+      "人工"
+    ],
+    "我食完飯就會打電話畀你。": [
+      "我食完飯就會打電話畀你。"
+    ],
+    "我仲未做完。": [
+      "我仲未做完。"
+    ],
+    "未，仲打緊。": [
+      "未，仲打緊。"
+    ],
+    "打完喇。": [
+      "打完喇。"
+    ],
+    "我睇緊你畀我嗰本書。我睇完就還畀你。": [
+      "我睇緊你畀我嗰本書。我睇完就還畀你。"
+    ],
+    "未，仲食緊。": [
+      "未，仲食緊。"
+    ],
+    "聽完喇。": [
+      "聽完喇。"
+    ],
+    "未，仲讀緊。": [
+      "未，仲讀緊。"
+    ],
+    "你成日去咗邊度嚟呀？": [
+      "你成日去咗邊度嚟呀？"
+    ],
+    "你成個下晝去咗邊度嚟呀？": [
+      "你成個下晝去咗邊度嚟呀？"
+    ],
+    "你成個禮拜去咗邊度嚟呀？": [
+      "你成個禮拜去咗邊度嚟呀？"
+    ],
+    "佢禮拜一至禮拜五要返工。": [
+      "佢禮拜一至禮拜五要返工。"
+    ],
+    "佢一點至五點要返工。": [
+      "佢一點至五點要返工。"
+    ],
+    "我今日至聽日都唔得閒。": [
+      "我今日至聽日都唔得閒。"
+    ],
+    "咁，你要幾多錢人工呢？": [
+      "咁，你要幾多錢人工呢？"
+    ],
+    "四百啦。": [
+      "四百啦。"
+    ],
+    "你幾時可以嚟上工呢？": [
+      "你幾時可以嚟上工呢？"
+    ],
+    "下個月一號，好嗎？": [
+      "下個月一號，好嗎？"
+    ],
+    "好喇。我等你喇。": [
+      "好喇。我等你喇。"
+    ]
+  },
+  "charGlosses": {}
+}

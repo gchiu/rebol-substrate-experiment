@@ -1,0 +1,351 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-30-day-04",
+  "bundle": "mandarin-intermediate-30-day-04",
+  "lessonTitle": "中级第 41 课：对你有好处",
+  "objective": "本课学习用“對＋对象＋形容词”说明某事对某人的好坏或是否清楚，并用“一啲都唔”加强否定，还会用“唔止”纠正数目。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "對",
+    "游水",
+    "清楚",
+    "負責",
+    "鍾意",
+    "打牌",
+    "有冇",
+    "唔識"
+  ],
+  "substitutionVariants": [
+    "游水對你好有益㗎。",
+    "今日出街對你冇益㗎。",
+    "你對佢唔好㗎。",
+    "佢對呢件事唔清楚噃。",
+    "佢對呢件事清唔清楚呀？",
+    "你對佢好唔好呀？",
+    "佢對呢件事負責唔負責呀？",
+    "佢對打字有冇興趣呀？",
+    "佢對打字，一啲都唔鍾意。",
+    "佢對打風，一啲都唔怕。",
+    "佢對阿媽，一啲都唔怕。",
+    "佢對呢件事，一啲都唔知。",
+    "佢對仔女嘅學費，一啲都唔負責。",
+    "佢對細佬哥，一啲都唔理。",
+    "佢對打牌，一啲都唔識。",
+    "佢每個月要俾四十文水費。——唔止，要俾五十文㗎。",
+    "佢每個月要俾八十文學費。——唔止，要俾一百文㗎。",
+    "佢每日要俾五個半銀錢車費。——唔止，要俾七個半銀錢㗎。"
+  ],
+  "goals": {
+    "conversational": [
+      "能说明某件事对别人是好是坏。",
+      "能用“唔止”纠正对方说出的数目。"
+    ],
+    "grammar": [
+      "掌握“對＋对象＋形容词”的语序。",
+      "会用“一啲都唔＋动词”表示“一点都不……”。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "今日出街對你冇益㗎。",
+      "id": "w:今日出街對你冇益㗎。",
+      "jyutping": "gam1 jat6 ceot1 gaai1 deoi3 nei5 mou5 jik1 gaa3",
+      "gloss": "今天出门对你没有好处。",
+      "pos": "句子",
+      "audio": "fsi30c-s-fcfbc55c21"
+    },
+    {
+      "surface": "你對佢唔好㗎。",
+      "id": "w:你對佢唔好㗎。",
+      "jyutping": "nei5 deoi3 keoi5 m4 hou2 gaa3",
+      "gloss": "你对他不好。",
+      "pos": "句子",
+      "audio": "fsi30c-s-16e8ffe727"
+    },
+    {
+      "surface": "你對佢好唔好呀？",
+      "id": "w:你對佢好唔好呀？",
+      "jyutping": "nei5 deoi3 keoi5 hou2 m4 hou2 aa3",
+      "gloss": "你对他好吗？",
+      "pos": "句子",
+      "audio": "fsi30c-s-953aa17499"
+    },
+    {
+      "surface": "佢對仔女嘅學費，一啲都唔負責。",
+      "id": "w:佢對仔女嘅學費，一啲都唔負責。",
+      "jyutping": "keoi5 deoi3 zai2 neoi5 ge3 hok6 fai3 jat1 di1 dou1 m4 fu6 zaak3",
+      "gloss": "他对子女的学费一点都不负责。",
+      "pos": "句子",
+      "audio": "fsi30c-s-0899296753"
+    },
+    {
+      "surface": "佢對呢件事唔清楚噃。",
+      "id": "w:佢對呢件事唔清楚噃。",
+      "jyutping": "keoi5 deoi3 ni1 gin6 si6 m4 cing1 co2 bo3",
+      "gloss": "他对这件事不清楚。",
+      "pos": "句子",
+      "audio": "fsi30c-s-d8e48aeb25"
+    },
+    {
+      "surface": "佢對呢件事清唔清楚呀？",
+      "id": "w:佢對呢件事清唔清楚呀？",
+      "jyutping": "keoi5 deoi3 ni1 gin6 si6 cing1 m4 cing1 co2 aa3",
+      "gloss": "他对这件事清楚吗？",
+      "pos": "句子",
+      "audio": "fsi30c-s-19781dd1ce"
+    },
+    {
+      "surface": "佢對呢件事負責唔負責呀？",
+      "id": "w:佢對呢件事負責唔負責呀？",
+      "jyutping": "keoi5 deoi3 ni1 gin6 si6 fu6 zaak3 m4 fu6 zaak3 aa3",
+      "gloss": "他对这件事负责吗？",
+      "pos": "句子",
+      "audio": "fsi30c-s-fe1f75f5d9"
+    },
+    {
+      "surface": "佢對呢件事，一啲都唔知。",
+      "id": "w:佢對呢件事，一啲都唔知。",
+      "jyutping": "keoi5 deoi3 ni1 gin6 si6 jat1 di1 dou1 m4 zi1",
+      "gloss": "他对这件事一点都不知道。",
+      "pos": "句子",
+      "audio": "fsi30c-s-0b98b1d26c"
+    },
+    {
+      "surface": "佢對打字有冇興趣呀？",
+      "id": "w:佢對打字有冇興趣呀？",
+      "jyutping": "keoi5 deoi3 daa2 zi6 jau5 mou5 hing3 ceoi3 aa3",
+      "gloss": "他对打字有兴趣吗？",
+      "pos": "句子",
+      "audio": "fsi30c-s-664bf49493"
+    },
+    {
+      "surface": "佢對打字，一啲都唔鍾意。",
+      "id": "w:佢對打字，一啲都唔鍾意。",
+      "jyutping": "keoi5 deoi3 daa2 zi6 jat1 di1 dou1 m4 zung1 ji3",
+      "gloss": "他对打字一点都不喜欢。",
+      "pos": "句子",
+      "audio": "fsi30c-s-85b7c10565"
+    },
+    {
+      "surface": "佢對打牌，一啲都唔識。",
+      "id": "w:佢對打牌，一啲都唔識。",
+      "jyutping": "keoi5 deoi3 daa2 paai2 jat1 di1 dou1 m4 sik1",
+      "gloss": "他对玩牌一点都不懂。",
+      "pos": "句子",
+      "audio": "fsi30c-s-bb789982ad"
+    },
+    {
+      "surface": "佢對打風，一啲都唔怕。",
+      "id": "w:佢對打風，一啲都唔怕。",
+      "jyutping": "keoi5 deoi3 daa2 fung1 jat1 di1 dou1 m4 paa3",
+      "gloss": "他对台风一点都不害怕。",
+      "pos": "句子",
+      "audio": "fsi30c-s-ef05bb144b"
+    },
+    {
+      "surface": "佢對細佬哥，一啲都唔理。",
+      "id": "w:佢對細佬哥，一啲都唔理。",
+      "jyutping": "keoi5 deoi3 sai3 lou5 go1 jat1 di1 dou1 m4 lei5",
+      "gloss": "他对弟弟一点都不关心。",
+      "pos": "句子",
+      "audio": "fsi30c-s-7dc8b29bd9"
+    },
+    {
+      "surface": "佢對阿媽，一啲都唔怕。",
+      "id": "w:佢對阿媽，一啲都唔怕。",
+      "jyutping": "keoi5 deoi3 aa3 maa1 jat1 di1 dou1 m4 paa3",
+      "gloss": "他对妈妈一点都不害怕。",
+      "pos": "句子",
+      "audio": "fsi30c-s-585889aaff"
+    },
+    {
+      "surface": "佢每個月要俾八十文學費。——唔止，要俾一百文㗎。",
+      "id": "w:佢每個月要俾八十文學費。——唔止，要俾一百文㗎。",
+      "jyutping": "keoi5 mui5 go3 jyut6 jiu3 bei2 baat3 sap6 man1 hok6 fai3 m4 zi2 jiu3 bei2 jat1 baak3 man1 gaa3",
+      "gloss": "他每个月要交八十块学费。——不止，要交一百块。",
+      "pos": "句子",
+      "audio": "fsi30c-s-837b4d873f"
+    },
+    {
+      "surface": "佢每個月要俾四十文水費。——唔止，要俾五十文㗎。",
+      "id": "w:佢每個月要俾四十文水費。——唔止，要俾五十文㗎。",
+      "jyutping": "keoi5 mui5 go3 jyut6 jiu3 bei2 sei3 sap6 man1 seoi2 fai3 m4 zi2 jiu3 bei2 ng5 sap6 man1 gaa3",
+      "gloss": "他每个月要交四十块水费。——不止，要交五十块。",
+      "pos": "句子",
+      "audio": "fsi30c-s-49709dafea"
+    },
+    {
+      "surface": "佢每日要俾五個半銀錢車費。——唔止，要俾七個半銀錢㗎。",
+      "id": "w:佢每日要俾五個半銀錢車費。——唔止，要俾七個半銀錢㗎。",
+      "jyutping": "keoi5 mui5 jat6 jiu3 bei2 ng5 go3 bun3 ngan2 cin2 ce1 fai3 m4 zi2 jiu3 bei2 cat1 go3 bun3 ngan2 cin2 gaa3",
+      "gloss": "他每天要交五块半车费。——不止，要交七块半。",
+      "pos": "句子",
+      "audio": "fsi30c-s-0d9fc8aa40"
+    },
+    {
+      "surface": "唔識",
+      "id": "w:唔識",
+      "jyutping": "m4 sik1",
+      "gloss": "不会；不懂得",
+      "pos": "动词短语",
+      "audio": "word-m4-sik1"
+    },
+    {
+      "surface": "對",
+      "id": "w:對",
+      "jyutping": "deoi3",
+      "gloss": "对；对于",
+      "pos": "介词",
+      "audio": "word-deoi3"
+    },
+    {
+      "surface": "打牌",
+      "id": "w:打牌",
+      "jyutping": "daa2 paai2",
+      "gloss": "玩牌；打牌",
+      "pos": "verb phrase",
+      "audio": "word-daa2-paai2"
+    },
+    {
+      "surface": "有冇",
+      "id": "w:有冇",
+      "jyutping": "jau5 mou5",
+      "gloss": "有没有",
+      "pos": "动词短语",
+      "audio": "word-jau5-mou5"
+    },
+    {
+      "surface": "清楚",
+      "id": "w:清楚",
+      "jyutping": "cing1 co2",
+      "gloss": "清楚；明白",
+      "pos": "形容词",
+      "audio": "word-cing1-co2"
+    },
+    {
+      "surface": "游水",
+      "id": "w:游水",
+      "jyutping": "jau4 seoi2",
+      "gloss": "游泳",
+      "pos": "动词短语",
+      "audio": "word-jau4-seoi2"
+    },
+    {
+      "surface": "游水對你好有益㗎。",
+      "id": "w:游水對你好有益㗎。",
+      "jyutping": "jau4 seoi2 deoi3 nei5 hou2 jau5 jik1 gaa3",
+      "gloss": "游泳对你很有好处。",
+      "pos": "句子",
+      "audio": "fsi30c-s-b6378d5ef7"
+    },
+    {
+      "surface": "負責",
+      "id": "w:負責",
+      "jyutping": "fu6 zaak3",
+      "gloss": "负责",
+      "pos": "动词",
+      "audio": "word-fu6-zaak3"
+    },
+    {
+      "surface": "鍾意",
+      "id": "w:鍾意",
+      "jyutping": "zung1 ji3",
+      "gloss": "喜欢",
+      "pos": "动词",
+      "audio": "word-zung1-ji3"
+    }
+  ],
+  "alignments": {
+    "對": [
+      "對"
+    ],
+    "游水": [
+      "游水"
+    ],
+    "清楚": [
+      "清楚"
+    ],
+    "負責": [
+      "負責"
+    ],
+    "鍾意": [
+      "鍾意"
+    ],
+    "打牌": [
+      "打牌"
+    ],
+    "有冇": [
+      "有冇"
+    ],
+    "唔識": [
+      "唔識"
+    ],
+    "游水對你好有益㗎。": [
+      "游水對你好有益㗎。"
+    ],
+    "今日出街對你冇益㗎。": [
+      "今日出街對你冇益㗎。"
+    ],
+    "你對佢唔好㗎。": [
+      "你對佢唔好㗎。"
+    ],
+    "佢對呢件事唔清楚噃。": [
+      "佢對呢件事唔清楚噃。"
+    ],
+    "佢對呢件事清唔清楚呀？": [
+      "佢對呢件事清唔清楚呀？"
+    ],
+    "你對佢好唔好呀？": [
+      "你對佢好唔好呀？"
+    ],
+    "佢對呢件事負責唔負責呀？": [
+      "佢對呢件事負責唔負責呀？"
+    ],
+    "佢對打字有冇興趣呀？": [
+      "佢對打字有冇興趣呀？"
+    ],
+    "佢對打字，一啲都唔鍾意。": [
+      "佢對打字，一啲都唔鍾意。"
+    ],
+    "佢對打風，一啲都唔怕。": [
+      "佢對打風，一啲都唔怕。"
+    ],
+    "佢對阿媽，一啲都唔怕。": [
+      "佢對阿媽，一啲都唔怕。"
+    ],
+    "佢對呢件事，一啲都唔知。": [
+      "佢對呢件事，一啲都唔知。"
+    ],
+    "佢對仔女嘅學費，一啲都唔負責。": [
+      "佢對仔女嘅學費，一啲都唔負責。"
+    ],
+    "佢對細佬哥，一啲都唔理。": [
+      "佢對細佬哥，一啲都唔理。"
+    ],
+    "佢對打牌，一啲都唔識。": [
+      "佢對打牌，一啲都唔識。"
+    ],
+    "佢每個月要俾四十文水費。——唔止，要俾五十文㗎。": [
+      "佢每個月要俾四十文水費。——唔止，要俾五十文㗎。"
+    ],
+    "佢每個月要俾八十文學費。——唔止，要俾一百文㗎。": [
+      "佢每個月要俾八十文學費。——唔止，要俾一百文㗎。"
+    ],
+    "佢每日要俾五個半銀錢車費。——唔止，要俾七個半銀錢㗎。": [
+      "佢每日要俾五個半銀錢車費。——唔止，要俾七個半銀錢㗎。"
+    ]
+  },
+  "charGlosses": {}
+}

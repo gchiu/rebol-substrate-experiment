@@ -1,0 +1,363 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-30-day-03",
+  "bundle": "mandarin-intermediate-30-day-03",
+  "lessonTitle": "中级第 40 课：在码头约好见面",
+  "objective": "本课学习用粤语提出约定、说明约定的时间和地点，描述自己某段时间不在家，并掌握“从……到……都……”表示某个范围内的任何一点。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "但係",
+    "小姐",
+    "屋企",
+    "幾點",
+    "而家",
+    "得閒",
+    "有時",
+    "每日"
+  ],
+  "substitutionVariants": [
+    "但係我同張小姐約好兩點一刻至兩點半喺碼頭見面。",
+    "而家幾點呀？",
+    "爭啲兩點喇。",
+    "我想約個時間。",
+    "我同佢約好喺碼頭見面。",
+    "我近排唔喺屋企。",
+    "我頭先唔喺屋企。",
+    "我啱啱唔喺屋企。",
+    "我好多時都唔喺屋企。",
+    "我時時都唔喺屋企。",
+    "我有時唔喺屋企。",
+    "我好少唔喺屋企。",
+    "我嗰陣時唔喺屋企。",
+    "朝早九點至下晝五點。",
+    "每日朝早九點至下晝五點都喺寫字樓。",
+    "七點至十點我都唔得閒。",
+    "十文至二十文都冇所謂。",
+    "七月至十月我都未見過佢。",
+    "佢老婆三十幾歲喇。"
+  ],
+  "goals": {
+    "conversational": [
+      "能提出约会，并说清见面的时间和地点。",
+      "能说明自己什么时候在家、什么时候不在家。"
+    ],
+    "grammar": [
+      "区分“約”和“約好”在约定中的用法。",
+      "会用“从……到……都……”表示整个范围内的任一点。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "七月至十月我都未見過佢。",
+      "id": "w:七月至十月我都未見過佢。",
+      "jyutping": "cat1 jyut6 zi3 sap6 jyut6 ngo5 dou1 mei6 gin3 gwo3 keoi5",
+      "gloss": "七月到十月我都没见过他。",
+      "pos": "句子",
+      "audio": "fsi30c-s-d53f27bd39"
+    },
+    {
+      "surface": "七點至十點我都唔得閒。",
+      "id": "w:七點至十點我都唔得閒。",
+      "jyutping": "cat1 dim2 zi3 sap6 dim2 ngo5 dou1 m4 dak1 haan4",
+      "gloss": "七点到十点我都没空。",
+      "pos": "句子",
+      "audio": "fsi30c-s-dfa07494ce"
+    },
+    {
+      "surface": "但係",
+      "id": "w:但係",
+      "jyutping": "daan6 hai6",
+      "gloss": "但是",
+      "pos": "连词",
+      "audio": "word-daan6-hai6"
+    },
+    {
+      "surface": "但係我同張小姐約好兩點一刻至兩點半喺碼頭見面。",
+      "id": "w:但係我同張小姐約好兩點一刻至兩點半喺碼頭見面。",
+      "jyutping": "daan6 hai6 ngo5 tung4 zoeng1 siu2 ze2 joek3 hou2 loeng5 dim2 jat1 hak1 zi3 loeng5 dim2 bun3 hai2 maa5 tau4 gin3 min6",
+      "gloss": "可是我和张女士约好两点一刻到两点半在码头见面。",
+      "pos": "句子",
+      "audio": "fsi30c-s-dbe60cb67a"
+    },
+    {
+      "surface": "佢老婆三十幾歲喇。",
+      "id": "w:佢老婆三十幾歲喇。",
+      "jyutping": "keoi5 lou5 po4 saam1 sap6 gei2 seoi3 laa3",
+      "gloss": "他太太三十多岁了。",
+      "pos": "句子",
+      "audio": "fsi30c-s-0311ef8ccd"
+    },
+    {
+      "surface": "十文至二十文都冇所謂。",
+      "id": "w:十文至二十文都冇所謂。",
+      "jyutping": "sap6 man1 zi3 ji6 sap6 man1 dou1 mou5 so2 wai6",
+      "gloss": "十块到二十块都无所谓。",
+      "pos": "句子",
+      "audio": "fsi30c-s-1213b425b6"
+    },
+    {
+      "surface": "小姐",
+      "id": "w:小姐",
+      "jyutping": "siu2 ze2",
+      "gloss": "对年轻未婚女性的礼貌称呼",
+      "pos": "名词",
+      "audio": "word-siu2-ze2"
+    },
+    {
+      "surface": "屋企",
+      "id": "w:屋企",
+      "jyutping": "uk1 kei2",
+      "gloss": "家",
+      "pos": "名词",
+      "audio": "word-uk1-kei2"
+    },
+    {
+      "surface": "幾點",
+      "id": "w:幾點",
+      "jyutping": "gei2 dim2",
+      "gloss": "几点；什么时候",
+      "pos": "副词",
+      "audio": "word-gei2-dim2"
+    },
+    {
+      "surface": "得閒",
+      "id": "w:得閒",
+      "jyutping": "dak1 haan4",
+      "gloss": "有空；空闲",
+      "pos": "形容词",
+      "audio": "word-dak1-haan4"
+    },
+    {
+      "surface": "我同佢約好喺碼頭見面。",
+      "id": "w:我同佢約好喺碼頭見面。",
+      "jyutping": "ngo5 tung4 keoi5 joek3 hou2 hai2 maa5 tau4 gin3 min6",
+      "gloss": "我和他约好在码头见面。",
+      "pos": "句子",
+      "audio": "fsi30c-s-c8c707fb66"
+    },
+    {
+      "surface": "我啱啱唔喺屋企。",
+      "id": "w:我啱啱唔喺屋企。",
+      "jyutping": "ngo5 ngaam1 ngaam1 m4 hai2 uk1 kei2",
+      "gloss": "我刚刚不在家。",
+      "pos": "句子",
+      "audio": "fsi30c-s-7ab0236560"
+    },
+    {
+      "surface": "我嗰陣時唔喺屋企。",
+      "id": "w:我嗰陣時唔喺屋企。",
+      "jyutping": "ngo5 go2 zan6 si4 m4 hai2 uk1 kei2",
+      "gloss": "我那时候不在家。",
+      "pos": "句子",
+      "audio": "fsi30c-s-d3f77c3bbb"
+    },
+    {
+      "surface": "我好多時都唔喺屋企。",
+      "id": "w:我好多時都唔喺屋企。",
+      "jyutping": "ngo5 hou2 do1 si4 dou1 m4 hai2 uk1 kei2",
+      "gloss": "我很多时候都不在家。",
+      "pos": "句子",
+      "audio": "fsi30c-s-1329f376e0"
+    },
+    {
+      "surface": "我好少唔喺屋企。",
+      "id": "w:我好少唔喺屋企。",
+      "jyutping": "ngo5 hou2 siu2 m4 hai2 uk1 kei2",
+      "gloss": "我很少不在家。",
+      "pos": "句子",
+      "audio": "fsi30c-s-5bcf6050e1"
+    },
+    {
+      "surface": "我想約個時間。",
+      "id": "w:我想約個時間。",
+      "jyutping": "ngo5 soeng2 joek3 go3 si4 gaan3",
+      "gloss": "我想约个时间。",
+      "pos": "句子",
+      "audio": "fsi30c-s-bf71366a97"
+    },
+    {
+      "surface": "我時時都唔喺屋企。",
+      "id": "w:我時時都唔喺屋企。",
+      "jyutping": "ngo5 si4 si4 dou1 m4 hai2 uk1 kei2",
+      "gloss": "我总是不在家。",
+      "pos": "句子",
+      "audio": "fsi30c-s-621a6e10e4"
+    },
+    {
+      "surface": "我有時唔喺屋企。",
+      "id": "w:我有時唔喺屋企。",
+      "jyutping": "ngo5 jau5 si4 m4 hai2 uk1 kei2",
+      "gloss": "我有时候不在家。",
+      "pos": "句子",
+      "audio": "fsi30c-s-ff3ff1e8d3"
+    },
+    {
+      "surface": "我近排唔喺屋企。",
+      "id": "w:我近排唔喺屋企。",
+      "jyutping": "ngo5 gan6 paai4 m4 hai2 uk1 kei2",
+      "gloss": "我最近不在家。",
+      "pos": "句子",
+      "audio": "fsi30c-s-5fb43ba816"
+    },
+    {
+      "surface": "我頭先唔喺屋企。",
+      "id": "w:我頭先唔喺屋企。",
+      "jyutping": "ngo5 tau4 sin1 m4 hai2 uk1 kei2",
+      "gloss": "我刚才不在家。",
+      "pos": "句子",
+      "audio": "fsi30c-s-c609352838"
+    },
+    {
+      "surface": "有時",
+      "id": "w:有時",
+      "jyutping": "jau5 si4",
+      "gloss": "有时",
+      "pos": "副词",
+      "audio": "word-jau5-si4"
+    },
+    {
+      "surface": "朝早九點至下晝五點。",
+      "id": "w:朝早九點至下晝五點。",
+      "jyutping": "ziu1 zou2 gau2 dim2 zi3 haa6 zau3 ng5 dim2",
+      "gloss": "早上九点到下午五点。",
+      "pos": "句子",
+      "audio": "fsi30c-s-9ea04ee842"
+    },
+    {
+      "surface": "每日",
+      "id": "w:每日",
+      "jyutping": "mui5 jat6",
+      "gloss": "每天",
+      "pos": "副词",
+      "audio": "word-mui5-jat6"
+    },
+    {
+      "surface": "每日朝早九點至下晝五點都喺寫字樓。",
+      "id": "w:每日朝早九點至下晝五點都喺寫字樓。",
+      "jyutping": "mui5 jat6 ziu1 zou2 gau2 dim2 zi3 haa6 zau3 ng5 dim2 dou1 hai2 se2 zi6 lau4",
+      "gloss": "每天上午九点到下午五点都在办公室。",
+      "pos": "句子",
+      "audio": "fsi30c-s-caf10bb926"
+    },
+    {
+      "surface": "爭啲兩點喇。",
+      "id": "w:爭啲兩點喇。",
+      "jyutping": "zaang1 di1 loeng5 dim2 laa3",
+      "gloss": "快两点了。",
+      "pos": "句子",
+      "audio": "fsi30c-s-6f7e1fcb55"
+    },
+    {
+      "surface": "而家",
+      "id": "w:而家",
+      "jyutping": "ji4 gaa1",
+      "gloss": "现在",
+      "pos": "副词",
+      "audio": "word-ji4-gaa1"
+    },
+    {
+      "surface": "而家幾點呀？",
+      "id": "w:而家幾點呀？",
+      "jyutping": "ji4 gaa1 gei2 dim2 aa3",
+      "gloss": "现在几点？",
+      "pos": "句子",
+      "audio": "fsi30c-s-7f8f3f10ff"
+    }
+  ],
+  "alignments": {
+    "但係": [
+      "但係"
+    ],
+    "小姐": [
+      "小姐"
+    ],
+    "屋企": [
+      "屋企"
+    ],
+    "幾點": [
+      "幾點"
+    ],
+    "而家": [
+      "而家"
+    ],
+    "得閒": [
+      "得閒"
+    ],
+    "有時": [
+      "有時"
+    ],
+    "每日": [
+      "每日"
+    ],
+    "但係我同張小姐約好兩點一刻至兩點半喺碼頭見面。": [
+      "但係我同張小姐約好兩點一刻至兩點半喺碼頭見面。"
+    ],
+    "而家幾點呀？": [
+      "而家幾點呀？"
+    ],
+    "爭啲兩點喇。": [
+      "爭啲兩點喇。"
+    ],
+    "我想約個時間。": [
+      "我想約個時間。"
+    ],
+    "我同佢約好喺碼頭見面。": [
+      "我同佢約好喺碼頭見面。"
+    ],
+    "我近排唔喺屋企。": [
+      "我近排唔喺屋企。"
+    ],
+    "我頭先唔喺屋企。": [
+      "我頭先唔喺屋企。"
+    ],
+    "我啱啱唔喺屋企。": [
+      "我啱啱唔喺屋企。"
+    ],
+    "我好多時都唔喺屋企。": [
+      "我好多時都唔喺屋企。"
+    ],
+    "我時時都唔喺屋企。": [
+      "我時時都唔喺屋企。"
+    ],
+    "我有時唔喺屋企。": [
+      "我有時唔喺屋企。"
+    ],
+    "我好少唔喺屋企。": [
+      "我好少唔喺屋企。"
+    ],
+    "我嗰陣時唔喺屋企。": [
+      "我嗰陣時唔喺屋企。"
+    ],
+    "朝早九點至下晝五點。": [
+      "朝早九點至下晝五點。"
+    ],
+    "每日朝早九點至下晝五點都喺寫字樓。": [
+      "每日朝早九點至下晝五點都喺寫字樓。"
+    ],
+    "七點至十點我都唔得閒。": [
+      "七點至十點我都唔得閒。"
+    ],
+    "十文至二十文都冇所謂。": [
+      "十文至二十文都冇所謂。"
+    ],
+    "七月至十月我都未見過佢。": [
+      "七月至十月我都未見過佢。"
+    ],
+    "佢老婆三十幾歲喇。": [
+      "佢老婆三十幾歲喇。"
+    ]
+  },
+  "charGlosses": {}
+}

@@ -1,0 +1,377 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-29-day-03",
+  "bundle": "mandarin-intermediate-29-day-03",
+  "lessonTitle": "中级第 33 课：伤到哪里了？",
+  "objective": "本课区分询问受伤部位和询问地点，掌握“吖嘛”表示确认假设，并学习提醒别人小心。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "醫生",
+    "頭痛",
+    "返工",
+    "返學",
+    "邊度",
+    "有冇",
+    "冷氣機",
+    "郵局"
+  ],
+  "substitutionVariants": [
+    "撞親邊度呀？",
+    "撞親隻腳——好彩冇斷到骨啫。",
+    "係邊度撞親㗎？",
+    "我喺郵局對面撞親。",
+    "我撞親個頭。",
+    "你唔係等我吖嘛？",
+    "你六點至放工吖嘛？",
+    "你仲未裝電話吖嘛？",
+    "佢點解今日唔返工呀？——佢病咗吖嘛。",
+    "好聲呀，唔好整壞個冷氣機！",
+    "好聲呀，唔好車親個女人！",
+    "好聲呀，唔好撞親個女仔！",
+    "好聲呀，唔好打爛隻杯！",
+    "好聲呀，唔好整邋遢件長衫！",
+    "好聲呀，唔好燙黃條白褲！",
+    "好聲呀，唔好撞壞個電視！",
+    "你頭痛有冇睇醫生呀？",
+    "你頭痛有冇食藥呀？",
+    "你頭痛有冇返工呀？",
+    "你發燒有冇返學呀？"
+  ],
+  "goals": {
+    "conversational": [
+      "能用粤语分别询问受伤的身体部位和发生地点。",
+      "能用“吖嘛”确认自己已经猜到的事情或说明明显的原因。",
+      "能用粤语提醒别人小心，避免弄坏或撞到东西。"
+    ],
+    "grammar": [
+      "掌握“撞親 + 部位”和“喺 + 地点 + 撞親”的语序区别。",
+      "掌握句末“吖嘛”表示确认假设或显而易见的原因。",
+      "注意“有冇”问句和“好聲呀，唔好……”提醒句式的用法。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "郵局",
+      "id": "w:cm-144",
+      "jyutping": "jau4 guk6",
+      "gloss": "邮局",
+      "pos": "词语",
+      "audio": "word-cm-144"
+    },
+    {
+      "surface": "你仲未裝電話吖嘛？",
+      "id": "w:你仲未裝電話吖嘛？",
+      "jyutping": "nei5 zung6 mei6 zong1 din6 waa2 aa1 maa3",
+      "gloss": "你还没有装电话吧？",
+      "pos": "句子",
+      "audio": "fsi29c-s-2b399df42f"
+    },
+    {
+      "surface": "你六點至放工吖嘛？",
+      "id": "w:你六點至放工吖嘛？",
+      "jyutping": "nei5 luk6 dim2 zi3 fong3 gung1 aa1 maa3",
+      "gloss": "你六点才下班吧？",
+      "pos": "句子",
+      "audio": "fsi29c-s-050aa14fd9"
+    },
+    {
+      "surface": "你唔係等我吖嘛？",
+      "id": "w:你唔係等我吖嘛？",
+      "jyutping": "nei5 m4 hai6 dang2 ngo5 aa1 maa3",
+      "gloss": "你不是在等我吧？",
+      "pos": "句子",
+      "audio": "fsi29c-s-481545a81c"
+    },
+    {
+      "surface": "你發燒有冇返學呀？",
+      "id": "w:你發燒有冇返學呀？",
+      "jyutping": "nei5 faat3 siu1 jau5 mou5 faan1 hok6 aa3",
+      "gloss": "你发烧有没有上学？",
+      "pos": "句子",
+      "audio": "fsi29c-s-8f81b49279"
+    },
+    {
+      "surface": "你頭痛有冇睇醫生呀？",
+      "id": "w:你頭痛有冇睇醫生呀？",
+      "jyutping": "nei5 tau4 tung3 jau5 mou5 tai2 ji1 sang1 aa3",
+      "gloss": "你头痛有没有去看医生？",
+      "pos": "句子",
+      "audio": "fsi29c-s-1e61a7d78a"
+    },
+    {
+      "surface": "你頭痛有冇返工呀？",
+      "id": "w:你頭痛有冇返工呀？",
+      "jyutping": "nei5 tau4 tung3 jau5 mou5 faan1 gung1 aa3",
+      "gloss": "你头痛有没有上班？",
+      "pos": "句子",
+      "audio": "fsi29c-s-3595f1fbb9"
+    },
+    {
+      "surface": "你頭痛有冇食藥呀？",
+      "id": "w:你頭痛有冇食藥呀？",
+      "jyutping": "nei5 tau4 tung3 jau5 mou5 sik6 joek6 aa3",
+      "gloss": "你头痛有没有吃药？",
+      "pos": "句子",
+      "audio": "fsi29c-s-aa6d9a4527"
+    },
+    {
+      "surface": "佢點解今日唔返工呀？——佢病咗吖嘛。",
+      "id": "w:佢點解今日唔返工呀？——佢病咗吖嘛。",
+      "jyutping": "keoi5 dim2 gaai2 gam1 jat6 m4 faan1 gung1 aa3 keoi5 beng6 zo2 aa1 maa3",
+      "gloss": "她今天为什么不来上班？因为她病了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-e13b91bbed"
+    },
+    {
+      "surface": "係邊度撞親㗎？",
+      "id": "w:係邊度撞親㗎？",
+      "jyutping": "hai6 bin1 dou6 zong6 can1 gaa3",
+      "gloss": "在城里什么地方受的伤？",
+      "pos": "句子",
+      "audio": "fsi29c-s-3b7538db0c"
+    },
+    {
+      "surface": "冷氣機",
+      "id": "w:冷氣機",
+      "jyutping": "laang5 hei3 gei1",
+      "gloss": "空调",
+      "pos": "名词",
+      "audio": "word-laang5-hei3-gei1"
+    },
+    {
+      "surface": "好聲呀，唔好打爛隻杯！",
+      "id": "w:好聲呀，唔好打爛隻杯！",
+      "jyutping": "hou2 seng1 aa3 m4 hou2 daa2 laan6 zek3 bui1",
+      "gloss": "小心，别打破杯子！",
+      "pos": "句子",
+      "audio": "fsi29c-s-ffb6734c34"
+    },
+    {
+      "surface": "好聲呀，唔好撞壞個電視！",
+      "id": "w:好聲呀，唔好撞壞個電視！",
+      "jyutping": "hou2 seng1 aa3 m4 hou2 zong6 waai6 go3 din6 si6",
+      "gloss": "小心，别撞坏电视！",
+      "pos": "句子",
+      "audio": "fsi29c-s-6379b61eb3"
+    },
+    {
+      "surface": "好聲呀，唔好撞親個女仔！",
+      "id": "w:好聲呀，唔好撞親個女仔！",
+      "jyutping": "hou2 seng1 aa3 m4 hou2 zong6 can1 go3 neoi5 zai2",
+      "gloss": "小心，别撞到那个女孩！",
+      "pos": "句子",
+      "audio": "fsi29c-s-efef05c3f5"
+    },
+    {
+      "surface": "好聲呀，唔好整壞個冷氣機！",
+      "id": "w:好聲呀，唔好整壞個冷氣機！",
+      "jyutping": "hou2 seng1 aa3 m4 hou2 zing2 waai6 go3 laang5 hei3 gei1",
+      "gloss": "小心，别弄坏空调！",
+      "pos": "句子",
+      "audio": "fsi29c-s-b96e0a2bee"
+    },
+    {
+      "surface": "好聲呀，唔好整邋遢件長衫！",
+      "id": "w:好聲呀，唔好整邋遢件長衫！",
+      "jyutping": "hou2 seng1 aa3 m4 hou2 zing2 laat6 taat3 gin6 coeng4 saam1",
+      "gloss": "小心，别弄脏长衫！",
+      "pos": "句子",
+      "audio": "fsi29c-s-419a47abff"
+    },
+    {
+      "surface": "好聲呀，唔好燙黃條白褲！",
+      "id": "w:好聲呀，唔好燙黃條白褲！",
+      "jyutping": "hou2 seng1 aa3 m4 hou2 tong3 wong4 tiu4 baak6 fu3",
+      "gloss": "小心，别烫黄那条白裤子！",
+      "pos": "句子",
+      "audio": "fsi29c-s-8b60052821"
+    },
+    {
+      "surface": "好聲呀，唔好車親個女人！",
+      "id": "w:好聲呀，唔好車親個女人！",
+      "jyutping": "hou2 seng1 aa3 m4 hou2 ce1 can1 go3 neoi5 jan2",
+      "gloss": "小心，别撞到那位女士！",
+      "pos": "句子",
+      "audio": "fsi29c-s-2f7936351b"
+    },
+    {
+      "surface": "我喺郵局對面撞親。",
+      "id": "w:我喺郵局對面撞親。",
+      "jyutping": "ngo5 hai2 jau4 guk2 deoi3 min6 zong6 can1",
+      "gloss": "我在邮局对面被撞了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-609f45247f"
+    },
+    {
+      "surface": "我撞親個頭。",
+      "id": "w:我撞親個頭。",
+      "jyutping": "ngo5 zong6 can1 go3 tau4",
+      "gloss": "我撞到头了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-65bdfef354"
+    },
+    {
+      "surface": "撞親邊度呀？",
+      "id": "w:撞親邊度呀？",
+      "jyutping": "zong6 can1 bin1 dou6 aa3",
+      "gloss": "伤到身体的哪个部位？",
+      "pos": "句子",
+      "audio": "fsi29c-s-aa98c356be"
+    },
+    {
+      "surface": "撞親隻腳——好彩冇斷到骨啫。",
+      "id": "w:撞親隻腳——好彩冇斷到骨啫。",
+      "jyutping": "zong6 can1 zek3 goek3 hou2 coi2 mou5 tyun5 dou3 gwat1 ze1",
+      "gloss": "撞到腿了——幸好骨头没断。",
+      "pos": "句子",
+      "audio": "fsi29c-s-5b6d0f75ff"
+    },
+    {
+      "surface": "有冇",
+      "id": "w:有冇",
+      "jyutping": "jau5 mou5",
+      "gloss": "有没有",
+      "pos": "动词短语",
+      "audio": "word-jau5-mou5"
+    },
+    {
+      "surface": "返學",
+      "id": "w:返學",
+      "jyutping": "faan1 hok6",
+      "gloss": "上学；去学校",
+      "pos": "动词",
+      "audio": "word-faan1-hok6"
+    },
+    {
+      "surface": "返工",
+      "id": "w:返工",
+      "jyutping": "faan1 gung1",
+      "gloss": "上班；去工作",
+      "pos": "动词",
+      "audio": "word-faan1-gung1"
+    },
+    {
+      "surface": "邊度",
+      "id": "w:邊度",
+      "jyutping": "bin1 dou6",
+      "gloss": "哪里",
+      "pos": "疑问词",
+      "audio": "word-bin1-dou6"
+    },
+    {
+      "surface": "醫生",
+      "id": "w:醫生",
+      "jyutping": "ji1 sang1",
+      "gloss": "医生",
+      "pos": "名词",
+      "audio": "word-ji1-sang1"
+    },
+    {
+      "surface": "頭痛",
+      "id": "w:頭痛",
+      "jyutping": "tau4 tung3",
+      "gloss": "头痛；头疼",
+      "pos": "动词",
+      "audio": "word-tau4-tung3"
+    }
+  ],
+  "alignments": {
+    "醫生": [
+      "醫生"
+    ],
+    "頭痛": [
+      "頭痛"
+    ],
+    "返工": [
+      "返工"
+    ],
+    "返學": [
+      "返學"
+    ],
+    "邊度": [
+      "邊度"
+    ],
+    "有冇": [
+      "有冇"
+    ],
+    "冷氣機": [
+      "冷氣機"
+    ],
+    "郵局": [
+      "郵局"
+    ],
+    "撞親邊度呀？": [
+      "撞親邊度呀？"
+    ],
+    "撞親隻腳——好彩冇斷到骨啫。": [
+      "撞親隻腳——好彩冇斷到骨啫。"
+    ],
+    "係邊度撞親㗎？": [
+      "係邊度撞親㗎？"
+    ],
+    "我喺郵局對面撞親。": [
+      "我喺郵局對面撞親。"
+    ],
+    "我撞親個頭。": [
+      "我撞親個頭。"
+    ],
+    "你唔係等我吖嘛？": [
+      "你唔係等我吖嘛？"
+    ],
+    "你六點至放工吖嘛？": [
+      "你六點至放工吖嘛？"
+    ],
+    "你仲未裝電話吖嘛？": [
+      "你仲未裝電話吖嘛？"
+    ],
+    "佢點解今日唔返工呀？——佢病咗吖嘛。": [
+      "佢點解今日唔返工呀？——佢病咗吖嘛。"
+    ],
+    "好聲呀，唔好整壞個冷氣機！": [
+      "好聲呀，唔好整壞個冷氣機！"
+    ],
+    "好聲呀，唔好車親個女人！": [
+      "好聲呀，唔好車親個女人！"
+    ],
+    "好聲呀，唔好撞親個女仔！": [
+      "好聲呀，唔好撞親個女仔！"
+    ],
+    "好聲呀，唔好打爛隻杯！": [
+      "好聲呀，唔好打爛隻杯！"
+    ],
+    "好聲呀，唔好整邋遢件長衫！": [
+      "好聲呀，唔好整邋遢件長衫！"
+    ],
+    "好聲呀，唔好燙黃條白褲！": [
+      "好聲呀，唔好燙黃條白褲！"
+    ],
+    "好聲呀，唔好撞壞個電視！": [
+      "好聲呀，唔好撞壞個電視！"
+    ],
+    "你頭痛有冇睇醫生呀？": [
+      "你頭痛有冇睇醫生呀？"
+    ],
+    "你頭痛有冇食藥呀？": [
+      "你頭痛有冇食藥呀？"
+    ],
+    "你頭痛有冇返工呀？": [
+      "你頭痛有冇返工呀？"
+    ],
+    "你發燒有冇返學呀？": [
+      "你發燒有冇返學呀？"
+    ]
+  },
+  "charGlosses": {}
+}

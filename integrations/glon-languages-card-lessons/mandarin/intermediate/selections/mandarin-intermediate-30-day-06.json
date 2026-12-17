@@ -1,0 +1,366 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-30-day-06",
+  "bundle": "mandarin-intermediate-30-day-06",
+  "lessonTitle": "中级第 43 课：让步与转折",
+  "objective": "本课学习用「㗎喇噃」表达理直气壮的提醒或抗议，用「啫……都係」表示“即使……也还是”，以及用「雖然……但係」表示“虽然……但是”。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "三號風球",
+    "已經",
+    "唔係",
+    "雖然",
+    "但係",
+    "不如",
+    "而家",
+    "聽日"
+  ],
+  "substitutionVariants": [
+    "已經掛咗三號風球㗎喇噃！",
+    "我食咗藥㗎喇噃。",
+    "十點喇噃！",
+    "我已經倒咗㗎喇噃。",
+    "已經轉咗八號風球㗎喇噃。",
+    "我已經交咗租俾佢㗎喇噃。",
+    "你等我啫，我都係趕唔切㗎噃。",
+    "你改兩點半啫，我都係趕唔切㗎噃。",
+    "你聽日至要啫，我都係趕唔切㗎噃。",
+    "你話冇危險啫，我都係怕㗎。",
+    "雖然你話冇危險啫，但係我都係怕㗎。",
+    "雖然電視壞咗啫，但係你都好睇收音機呀。",
+    "雖然要俾一千文啫，但係我都夠錢嘅。",
+    "巴士慢過頭，不如坐的士啦。",
+    "熱得過頭，不如著薄啲啦。",
+    "你又話要出街？",
+    "你又話傷風？",
+    "而家唔係好夜，買得切㗎。",
+    "而家咁夜喇，買唔切喇。"
+  ],
+  "goals": {
+    "conversational": [
+      "能听出说话人理直气壮、带点抗议的提醒语气。",
+      "能在让步和提出更好建议时使用相应句式。",
+      "能根据情境完成与天气、出门有关的对话。"
+    ],
+    "grammar": [
+      "掌握「㗎喇噃」表达“事情已经如此”的语气。",
+      "掌握「啫……都係」和「雖然……但係」两种让步句式。",
+      "掌握「不如……啦」提出建议以及「你又話……？」的反问用法。",
+      "区分「得切」和「唔切」表示来得及与来不及。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "三號風球",
+      "id": "w:三號風球",
+      "jyutping": "saam1 hou6 fung1 kau4",
+      "gloss": "三号风球",
+      "pos": "句子",
+      "audio": "fsi30c-s-a8809379f4"
+    },
+    {
+      "surface": "不如",
+      "id": "w:不如",
+      "jyutping": "bat1 jyu4",
+      "gloss": "不如；最好还是",
+      "pos": "副词",
+      "audio": "word-bat1-jyu4"
+    },
+    {
+      "surface": "但係",
+      "id": "w:但係",
+      "jyutping": "daan6 hai6",
+      "gloss": "但是",
+      "pos": "连词",
+      "audio": "word-daan6-hai6"
+    },
+    {
+      "surface": "你又話傷風？",
+      "id": "w:你又話傷風？",
+      "jyutping": "nei5 jau6 waa6 soeng1 fung1",
+      "gloss": "你不是说感冒了吗？",
+      "pos": "句子",
+      "audio": "fsi30c-s-a388806a85"
+    },
+    {
+      "surface": "你又話要出街？",
+      "id": "w:你又話要出街？",
+      "jyutping": "nei5 jau6 waa6 jiu3 ceot1 gaai1",
+      "gloss": "你不是说要出门吗？",
+      "pos": "句子",
+      "audio": "fsi30c-s-bdd302d2a8"
+    },
+    {
+      "surface": "你改兩點半啫，我都係趕唔切㗎噃。",
+      "id": "w:你改兩點半啫，我都係趕唔切㗎噃。",
+      "jyutping": "nei5 goi2 loeng5 dim2 bun3 ze1 ngo5 dou1 hai6 gon2 m4 cit3 gaa3 bo3",
+      "gloss": "就算你改到两点半，我还是赶不上。",
+      "pos": "句子",
+      "audio": "fsi30c-s-0acbdc30ee"
+    },
+    {
+      "surface": "你等我啫，我都係趕唔切㗎噃。",
+      "id": "w:你等我啫，我都係趕唔切㗎噃。",
+      "jyutping": "nei5 dang2 ngo5 ze1 ngo5 dou1 hai6 gon2 m4 cit3 gaa3 bo3",
+      "gloss": "就算你等我，我还是赶不上。",
+      "pos": "句子",
+      "audio": "fsi30c-s-1dbbc4509d"
+    },
+    {
+      "surface": "你聽日至要啫，我都係趕唔切㗎噃。",
+      "id": "w:你聽日至要啫，我都係趕唔切㗎噃。",
+      "jyutping": "nei5 ting1 jat6 zi3 jiu3 ze1 ngo5 dou1 hai6 gon2 m4 cit3 gaa3 bo3",
+      "gloss": "就算你明天才要，我还是赶不上。",
+      "pos": "句子",
+      "audio": "fsi30c-s-6680d5748f"
+    },
+    {
+      "surface": "你話冇危險啫，我都係怕㗎。",
+      "id": "w:你話冇危險啫，我都係怕㗎。",
+      "jyutping": "nei5 waa6 mou5 ngai4 him2 ze1 ngo5 dou1 hai6 paa3 gaa3",
+      "gloss": "就算你说没有危险，我还是害怕。",
+      "pos": "句子",
+      "audio": "fsi30c-s-8ea06fb2b3"
+    },
+    {
+      "surface": "十點喇噃！",
+      "id": "w:十點喇噃！",
+      "jyutping": "sap6 dim2 laa3 bo3",
+      "gloss": "已经十点了，你知道吧！",
+      "pos": "句子",
+      "audio": "fsi30c-s-2ca355ae0e"
+    },
+    {
+      "surface": "唔係",
+      "id": "w:唔係",
+      "jyutping": "m4 hai6",
+      "gloss": "不是",
+      "pos": "动词",
+      "audio": "word-m4-hai6"
+    },
+    {
+      "surface": "已經",
+      "id": "w:已經",
+      "jyutping": "ji5 ging1",
+      "gloss": "已经",
+      "pos": "副词",
+      "audio": "word-ji5-ging1"
+    },
+    {
+      "surface": "已經掛咗三號風球㗎喇噃！",
+      "id": "w:已經掛咗三號風球㗎喇噃！",
+      "jyutping": "ji5 ging1 gwaa3 zo2 saam1 hou6 fung1 kau4 gaa3 laa3 bo3",
+      "gloss": "已经挂起三号风球了，你知道吧！",
+      "pos": "句子",
+      "audio": "fsi30c-s-4b20d1e921"
+    },
+    {
+      "surface": "已經轉咗八號風球㗎喇噃。",
+      "id": "w:已經轉咗八號風球㗎喇噃。",
+      "jyutping": "ji5 ging1 zyun3 zo2 baat3 hou6 fung1 kau4 gaa3 laa3 bo3",
+      "gloss": "已经改挂八号风球了，你知道吧。",
+      "pos": "句子",
+      "audio": "fsi30c-s-73ab50e404"
+    },
+    {
+      "surface": "巴士慢過頭，不如坐的士啦。",
+      "id": "w:巴士慢過頭，不如坐的士啦。",
+      "jyutping": "baa1 si2 maan6 gwo3 tau4 bat1 jyu4 co5 dik1 si2 laa1",
+      "gloss": "巴士太慢了，不如坐出租车吧。",
+      "pos": "句子",
+      "audio": "fsi30c-s-520e6e726d"
+    },
+    {
+      "surface": "我已經交咗租俾佢㗎喇噃。",
+      "id": "w:我已經交咗租俾佢㗎喇噃。",
+      "jyutping": "ngo5 ji5 ging1 gaau1 zo2 zou1 bei2 keoi5 gaa3 laa3 bo3",
+      "gloss": "我已经把租金交给他了，你知道吧。",
+      "pos": "句子",
+      "audio": "fsi30c-s-38dfce1723"
+    },
+    {
+      "surface": "我已經倒咗㗎喇噃。",
+      "id": "w:我已經倒咗㗎喇噃。",
+      "jyutping": "ngo5 ji5 ging1 dou2 zo2 gaa3 laa3 bo3",
+      "gloss": "我已经倒掉了，你知道吧。",
+      "pos": "句子",
+      "audio": "fsi30c-s-4a3ab58fc6"
+    },
+    {
+      "surface": "我食咗藥㗎喇噃。",
+      "id": "w:我食咗藥㗎喇噃。",
+      "jyutping": "ngo5 sik6 zo2 joek6 gaa3 laa3 bo3",
+      "gloss": "我已经吃过药了，你知道吧。",
+      "pos": "句子",
+      "audio": "fsi30c-s-7b8eed7566"
+    },
+    {
+      "surface": "熱得過頭，不如著薄啲啦。",
+      "id": "w:熱得過頭，不如著薄啲啦。",
+      "jyutping": "jit6 dak1 gwo3 tau4 bat1 jyu4 zoek3 bok6 di1 laa1",
+      "gloss": "太热了，不如穿薄一点吧。",
+      "pos": "句子",
+      "audio": "fsi30c-s-f7ae72a580"
+    },
+    {
+      "surface": "而家",
+      "id": "w:而家",
+      "jyutping": "ji4 gaa1",
+      "gloss": "现在",
+      "pos": "副词",
+      "audio": "word-ji4-gaa1"
+    },
+    {
+      "surface": "而家咁夜喇，買唔切喇。",
+      "id": "w:而家咁夜喇，買唔切喇。",
+      "jyutping": "ji4 gaa1 gam3 je6 laa3 maai5 m4 cit3 laa3",
+      "gloss": "现在这么晚了，来不及买了。",
+      "pos": "句子",
+      "audio": "fsi30c-s-1a1557f014"
+    },
+    {
+      "surface": "而家唔係好夜，買得切㗎。",
+      "id": "w:而家唔係好夜，買得切㗎。",
+      "jyutping": "ji4 gaa1 m4 hai6 hou2 je6 maai5 dak1 cit3 gaa3",
+      "gloss": "现在不算太晚，还来得及买。",
+      "pos": "句子",
+      "audio": "fsi30c-s-3b021732c2"
+    },
+    {
+      "surface": "聽日",
+      "id": "w:聽日",
+      "jyutping": "ting1 jat6",
+      "gloss": "明天",
+      "pos": "名词",
+      "audio": "word-ting1-jat6"
+    },
+    {
+      "surface": "雖然",
+      "id": "w:雖然",
+      "jyutping": "seoi1 jin4",
+      "gloss": "虽然",
+      "pos": "连词",
+      "audio": "word-seoi1-jin4"
+    },
+    {
+      "surface": "雖然你話冇危險啫，但係我都係怕㗎。",
+      "id": "w:雖然你話冇危險啫，但係我都係怕㗎。",
+      "jyutping": "seoi1 jin4 nei5 waa6 mou5 ngai4 him2 ze1 daan6 hai6 ngo5 dou1 hai6 paa3 gaa3",
+      "gloss": "虽然你说没有危险，但我还是害怕。",
+      "pos": "句子",
+      "audio": "fsi30c-s-24d0c9af96"
+    },
+    {
+      "surface": "雖然要俾一千文啫，但係我都夠錢嘅。",
+      "id": "w:雖然要俾一千文啫，但係我都夠錢嘅。",
+      "jyutping": "seoi1 jin4 jiu3 bei2 jat1 cin1 man1 ze1 daan6 hai6 ngo5 dou1 gau3 cin2 ge3",
+      "gloss": "虽然要付一千块钱，但我的钱还是够的。",
+      "pos": "句子",
+      "audio": "fsi30c-s-9105354434"
+    },
+    {
+      "surface": "雖然電視壞咗啫，但係你都好睇收音機呀。",
+      "id": "w:雖然電視壞咗啫，但係你都好睇收音機呀。",
+      "jyutping": "seoi1 jin4 din6 si6 waai6 zo2 ze1 daan6 hai6 nei5 dou1 hou2 tai2 sau1 jam1 gei1 aa3",
+      "gloss": "虽然电视机坏了，但你还是可以听收音机。",
+      "pos": "句子",
+      "audio": "fsi30c-s-69f988f5b3"
+    }
+  ],
+  "alignments": {
+    "三號風球": [
+      "三號風球"
+    ],
+    "已經": [
+      "已經"
+    ],
+    "唔係": [
+      "唔係"
+    ],
+    "雖然": [
+      "雖然"
+    ],
+    "但係": [
+      "但係"
+    ],
+    "不如": [
+      "不如"
+    ],
+    "而家": [
+      "而家"
+    ],
+    "聽日": [
+      "聽日"
+    ],
+    "已經掛咗三號風球㗎喇噃！": [
+      "已經掛咗三號風球㗎喇噃！"
+    ],
+    "我食咗藥㗎喇噃。": [
+      "我食咗藥㗎喇噃。"
+    ],
+    "十點喇噃！": [
+      "十點喇噃！"
+    ],
+    "我已經倒咗㗎喇噃。": [
+      "我已經倒咗㗎喇噃。"
+    ],
+    "已經轉咗八號風球㗎喇噃。": [
+      "已經轉咗八號風球㗎喇噃。"
+    ],
+    "我已經交咗租俾佢㗎喇噃。": [
+      "我已經交咗租俾佢㗎喇噃。"
+    ],
+    "你等我啫，我都係趕唔切㗎噃。": [
+      "你等我啫，我都係趕唔切㗎噃。"
+    ],
+    "你改兩點半啫，我都係趕唔切㗎噃。": [
+      "你改兩點半啫，我都係趕唔切㗎噃。"
+    ],
+    "你聽日至要啫，我都係趕唔切㗎噃。": [
+      "你聽日至要啫，我都係趕唔切㗎噃。"
+    ],
+    "你話冇危險啫，我都係怕㗎。": [
+      "你話冇危險啫，我都係怕㗎。"
+    ],
+    "雖然你話冇危險啫，但係我都係怕㗎。": [
+      "雖然你話冇危險啫，但係我都係怕㗎。"
+    ],
+    "雖然電視壞咗啫，但係你都好睇收音機呀。": [
+      "雖然電視壞咗啫，但係你都好睇收音機呀。"
+    ],
+    "雖然要俾一千文啫，但係我都夠錢嘅。": [
+      "雖然要俾一千文啫，但係我都夠錢嘅。"
+    ],
+    "巴士慢過頭，不如坐的士啦。": [
+      "巴士慢過頭，不如坐的士啦。"
+    ],
+    "熱得過頭，不如著薄啲啦。": [
+      "熱得過頭，不如著薄啲啦。"
+    ],
+    "你又話要出街？": [
+      "你又話要出街？"
+    ],
+    "你又話傷風？": [
+      "你又話傷風？"
+    ],
+    "而家唔係好夜，買得切㗎。": [
+      "而家唔係好夜，買得切㗎。"
+    ],
+    "而家咁夜喇，買唔切喇。": [
+      "而家咁夜喇，買唔切喇。"
+    ]
+  },
+  "charGlosses": {}
+}

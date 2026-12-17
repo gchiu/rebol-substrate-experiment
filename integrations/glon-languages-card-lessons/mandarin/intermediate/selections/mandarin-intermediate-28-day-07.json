@@ -1,0 +1,233 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-28-day-07",
+  "bundle": "mandarin-intermediate-28-day-07",
+  "lessonTitle": "中级第 30 课：综合运用",
+  "objective": "听完整的挂号信对话，进行角色扮演，并用自己的话回答问题。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "掛號信",
+    "圖章",
+    "鎖匙",
+    "簽名",
+    "櫃桶",
+    "手續",
+    "老闆",
+    "點算"
+  ],
+  "substitutionVariants": [
+    "我唔識字㗎，又唔知要咩手續。",
+    "不如叫老闆自己去郵局攞啦。",
+    "你應該即刻打長途電話話俾佢知。",
+    "唔該你叫張太一返嚟就打電話俾我。",
+    "做咩呀？",
+    "收掛號信呀。",
+    "老闆唔喺度噃，點算呀？",
+    "要你簽個名喺呢度。"
+  ],
+  "goals": {
+    "conversational": [
+      "能听懂邮差与女佣关于挂号信和签名的完整对话。",
+      "能分角色表演挂号信上门场景，并交换角色。",
+      "能结合自己的情况，用粤语说明会怎么处理。"
+    ],
+    "grammar": [
+      "复习“要你…”“唔識…”“又唔知…”等表达，理解人物为什么不能签名。",
+      "掌握“除咗…之外”“仲有冇…”和“除非…喇”的用法。",
+      "注意“一返嚟就…”表示一回来就立刻做某事。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "不如叫老闆自己去郵局攞啦。",
+      "id": "w:不如叫老闆自己去郵局攞啦。",
+      "jyutping": "bat1 jyu4 giu3 lou5 baan2 zi6 gei2 heoi3 jau4 guk2 lo2 laa1",
+      "gloss": "不如叫老板自己去邮局领取吧。",
+      "pos": "句子",
+      "audio": "不如叫老闆自己去郵局攞啦。"
+    },
+    {
+      "surface": "你應該即刻打長途電話話俾佢知。",
+      "id": "w:你應該即刻打長途電話話俾佢知。",
+      "jyutping": "nei5 jing1 goi1 zik1 haak1 daa2 coeng4 tou4 din6 waa2 waa6 bei2 keoi5 zi1",
+      "gloss": "你应该马上打长途电话告诉他。",
+      "pos": "句子",
+      "audio": "你應該即刻打長途電話話俾佢知。"
+    },
+    {
+      "surface": "做咩呀？",
+      "id": "w:做咩呀？",
+      "jyutping": "zou6 me1 aa3",
+      "gloss": "这是什么？",
+      "pos": "句子",
+      "audio": "做咩呀？"
+    },
+    {
+      "surface": "唔該你叫張太一返嚟就打電話俾我。",
+      "id": "w:唔該你叫張太一返嚟就打電話俾我。",
+      "jyutping": "m4 goi1 nei5 giu3 zoeng1 taai3 jat1 faan1 lai4 zau6 daa2 din6 waa2 bei2 ngo5",
+      "gloss": "请告诉张太太，她一回来就打电话给我。",
+      "pos": "句子",
+      "audio": "唔該你叫張太一返嚟就打電話俾我。"
+    },
+    {
+      "surface": "圖章",
+      "id": "w:圖章",
+      "jyutping": "tou4 zoeng1",
+      "gloss": "图章；印章",
+      "pos": "名词",
+      "audio": "word-tou4-zoeng1"
+    },
+    {
+      "surface": "我唔識字㗎，又唔知要咩手續。",
+      "id": "w:我唔識字㗎，又唔知要咩手續。",
+      "jyutping": "ngo5 m4 sik1 zi6 gaa3 jau6 m4 zi1 jiu3 me1 sau2 zuk6",
+      "gloss": "她不识字，也不知道要办什么手续。",
+      "pos": "句子",
+      "audio": "fsi28c-s-f0332b784f"
+    },
+    {
+      "surface": "手續",
+      "id": "w:手續",
+      "jyutping": "sau2 zuk6",
+      "gloss": "手续",
+      "pos": "名词",
+      "audio": "word-sau2-zuk6"
+    },
+    {
+      "surface": "掛號信",
+      "id": "w:掛號信",
+      "jyutping": "gwaa3 hou6 seon3",
+      "gloss": "挂号信",
+      "pos": "名词",
+      "audio": "word-gwaa3-hou6-seon3"
+    },
+    {
+      "surface": "收掛號信呀。",
+      "id": "w:收掛號信呀。",
+      "jyutping": "sau1 gwaa3 hou6 seon3 aa3",
+      "gloss": "来收挂号信。",
+      "pos": "句子",
+      "audio": "收掛號信呀。"
+    },
+    {
+      "surface": "櫃桶",
+      "id": "w:櫃桶",
+      "jyutping": "gwai6 tung2",
+      "gloss": "抽屉",
+      "pos": "名词",
+      "audio": "word-gwai6-tung2"
+    },
+    {
+      "surface": "簽名",
+      "id": "w:簽名",
+      "jyutping": "cim1 meng2",
+      "gloss": "签名",
+      "pos": "动词",
+      "audio": "word-cim1-meng2"
+    },
+    {
+      "surface": "老闆",
+      "id": "w:老闆",
+      "jyutping": "lou5 baan2",
+      "gloss": "老板",
+      "pos": "名词",
+      "audio": "word-lou5-baan2"
+    },
+    {
+      "surface": "老闆唔喺度噃，點算呀？",
+      "id": "w:老闆唔喺度噃，點算呀？",
+      "jyutping": "lou5 baan2 m4 hai2 dou6 bo3 dim2 syun3 aa3",
+      "gloss": "老板不在——怎么办？",
+      "pos": "句子",
+      "audio": "老闆唔喺度噃，點算呀？"
+    },
+    {
+      "surface": "要你簽個名喺呢度。",
+      "id": "w:要你簽個名喺呢度。",
+      "jyutping": "jiu3 nei5 cim1 go3 meng2 hai2 ni1 dou6",
+      "gloss": "要你在这里签名。",
+      "pos": "句子",
+      "audio": "要你簽個名喺呢度。"
+    },
+    {
+      "surface": "鎖匙",
+      "id": "w:鎖匙",
+      "jyutping": "so2 si4",
+      "gloss": "钥匙",
+      "pos": "名词",
+      "audio": "word-so2-si4"
+    },
+    {
+      "surface": "點算",
+      "id": "w:點算",
+      "jyutping": "dim2 syun3",
+      "gloss": "怎么办",
+      "pos": "短语",
+      "audio": "word-dim2-syun3"
+    }
+  ],
+  "alignments": {
+    "掛號信": [
+      "掛號信"
+    ],
+    "圖章": [
+      "圖章"
+    ],
+    "鎖匙": [
+      "鎖匙"
+    ],
+    "簽名": [
+      "簽名"
+    ],
+    "櫃桶": [
+      "櫃桶"
+    ],
+    "手續": [
+      "手續"
+    ],
+    "老闆": [
+      "老闆"
+    ],
+    "點算": [
+      "點算"
+    ],
+    "我唔識字㗎，又唔知要咩手續。": [
+      "我唔識字㗎，又唔知要咩手續。"
+    ],
+    "不如叫老闆自己去郵局攞啦。": [
+      "不如叫老闆自己去郵局攞啦。"
+    ],
+    "你應該即刻打長途電話話俾佢知。": [
+      "你應該即刻打長途電話話俾佢知。"
+    ],
+    "唔該你叫張太一返嚟就打電話俾我。": [
+      "唔該你叫張太一返嚟就打電話俾我。"
+    ],
+    "做咩呀？": [
+      "做咩呀？"
+    ],
+    "收掛號信呀。": [
+      "收掛號信呀。"
+    ],
+    "老闆唔喺度噃，點算呀？": [
+      "老闆唔喺度噃，點算呀？"
+    ],
+    "要你簽個名喺呢度。": [
+      "要你簽個名喺呢度。"
+    ]
+  },
+  "charGlosses": {}
+}

@@ -1,0 +1,305 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-25-day-02",
+  "bundle": "mandarin-intermediate-25-day-02",
+  "lessonTitle": "中级第 2 课：我以为你已经睡了",
+  "objective": "本课学习用粤语“以為”表示误以为，以及用“仲以為……添”表示“我还以为……”，并练习自然的简短回应。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "以為",
+    "仲",
+    "瞓",
+    "添",
+    "點解",
+    "仲未",
+    "返工",
+    "落雨"
+  ],
+  "substitutionVariants": [
+    "我仲以為你瞓咗添。",
+    "我以為佢禮拜六唔返工。",
+    "我仲以為你叫咗佢添。",
+    "我仲以為佢瞓咗添。",
+    "我仲以為呢度九點開咗門添。",
+    "我仲以為公司十點閂咗門添。",
+    "我仲以為你架車整好咗添。",
+    "我仲以為你抹乾淨咗個窗台添。",
+    "係呀？我仲以為你瞓咗添。",
+    "我仲以為佢已經結咗婚添。",
+    "點解仲未瞓呀？",
+    "我以為今日會落雨，原來冇。"
+  ],
+  "goals": {
+    "conversational": [
+      "能用粤语说“我还以为你已经睡了”，并自然地接上简短回应。",
+      "能用这个句式回应对方说某件事还没有发生的情况。",
+      "能说出自己误以为的一件事，并参与开头的角色扮演。"
+    ],
+    "grammar": [
+      "掌握动词“以為”表示误以为、想错了的用法。",
+      "掌握“仲以為……添”表示“我还以为……”的句式，并知道句末的“添”表示出乎意料。",
+      "了解“以為”也可以表示比较柔和的印象或猜测。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "以為",
+      "id": "w:以為",
+      "jyutping": "ji5 wai4",
+      "gloss": "以为；误以为",
+      "pos": "动词",
+      "audio": "word-ji5-wai4"
+    },
+    {
+      "surface": "仲",
+      "id": "w:仲",
+      "jyutping": "zung6",
+      "gloss": "还；仍然",
+      "pos": "副词",
+      "audio": "word-zung6"
+    },
+    {
+      "surface": "仲未",
+      "id": "w:仲未",
+      "jyutping": "zung6 mei6",
+      "gloss": "还没有；仍未",
+      "pos": "副词",
+      "audio": "word-zung6-mei6"
+    },
+    {
+      "surface": "你",
+      "id": "w:你",
+      "jyutping": "nei5",
+      "gloss": "你",
+      "pos": "代词",
+      "audio": "word-nei5"
+    },
+    {
+      "surface": "係呀？我仲以為你瞓咗添。",
+      "id": "w:係呀？我仲以為你瞓咗添。",
+      "jyutping": "hai6 aa4 ngo5 zung6 ji5 wai4 nei5 fan3 zo2 tim1",
+      "gloss": "真的吗？我还以为你已经睡了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-baa2308746"
+    },
+    {
+      "surface": "我",
+      "id": "w:我",
+      "jyutping": "ngo5",
+      "gloss": "我",
+      "pos": "代词",
+      "audio": "word-ngo5"
+    },
+    {
+      "surface": "我以為今日會落雨，原來冇。",
+      "id": "w:我以為今日會落雨，原來冇。",
+      "jyutping": "ngo5 ji5 wai4 gam1 jat6 wui5 lok6 jyu5 jyun4 loi4 mou5",
+      "gloss": "我以为今天会下雨，原来没有。",
+      "pos": "句子",
+      "audio": "fsi25c-s-4557c47aee"
+    },
+    {
+      "surface": "我以為佢禮拜六唔返工。",
+      "id": "w:我以為佢禮拜六唔返工。",
+      "jyutping": "ngo5 ji5 wai4 keoi5 lai5 baai3 luk6 m4 faan1 gung1",
+      "gloss": "我以为他星期六不上班。",
+      "pos": "句子",
+      "audio": "fsi25c-s-eb35b1acc0"
+    },
+    {
+      "surface": "我仲以為你叫咗佢添。",
+      "id": "w:我仲以為你叫咗佢添。",
+      "jyutping": "ngo5 zung6 ji5 wai4 nei5 giu3 zo2 keoi5 tim1",
+      "gloss": "我还以为你已经把她叫醒了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-3a570a6ffb"
+    },
+    {
+      "surface": "我仲以為你抹乾淨咗個窗台添。",
+      "id": "w:我仲以為你抹乾淨咗個窗台添。",
+      "jyutping": "ngo5 zung6 ji5 wai4 nei5 maat3 gon1 zeng6 zo2 go3 coeng1 toi4 tim1",
+      "gloss": "我还以为你已经把窗台擦干净了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-f883f9993e"
+    },
+    {
+      "surface": "我仲以為你架車整好咗添。",
+      "id": "w:我仲以為你架車整好咗添。",
+      "jyutping": "ngo5 zung6 ji5 wai4 nei5 gaa3 ce1 zing2 hou2 zo2 tim1",
+      "gloss": "我还以为你的车已经修好了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-e7b00bb761"
+    },
+    {
+      "surface": "我仲以為你瞓咗添。",
+      "id": "w:我仲以為你瞓咗添。",
+      "jyutping": "ngo5 zung6 ji5 wai4 nei5 fan3 zo2 tim1",
+      "gloss": "我还以为你已经睡了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-1c61731a15"
+    },
+    {
+      "surface": "我仲以為佢已經結咗婚添。",
+      "id": "w:我仲以為佢已經結咗婚添。",
+      "jyutping": "ngo5 zung6 ji5 wai4 keoi5 ji5 ging1 git3 zo2 fan1 tim1",
+      "gloss": "我还以为他已经结婚了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-9d54d00ec0"
+    },
+    {
+      "surface": "我仲以為佢瞓咗添。",
+      "id": "w:我仲以為佢瞓咗添。",
+      "jyutping": "ngo5 zung6 ji5 wai4 keoi5 fan3 zo2 tim1",
+      "gloss": "我还以为她已经睡了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-da64ec3676"
+    },
+    {
+      "surface": "我仲以為公司十點閂咗門添。",
+      "id": "w:我仲以為公司十點閂咗門添。",
+      "jyutping": "ngo5 zung6 ji5 wai4 gung1 si1 sap6 dim2 saan1 zo2 mun4 tim1",
+      "gloss": "我还以为公司十点就关门了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-a9187eab31"
+    },
+    {
+      "surface": "我仲以為呢度九點開咗門添。",
+      "id": "w:我仲以為呢度九點開咗門添。",
+      "jyutping": "ngo5 zung6 ji5 wai4 ni1 dou6 gau2 dim2 hoi1 zo2 mun4 tim1",
+      "gloss": "我还以为这个地方九点就开门了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-d1ea7d577c"
+    },
+    {
+      "surface": "添",
+      "id": "w:添",
+      "jyutping": "tim1",
+      "gloss": "句末语气词，表示出乎意料",
+      "pos": "助词",
+      "audio": "word-tim1"
+    },
+    {
+      "surface": "瞓",
+      "id": "w:瞓",
+      "jyutping": "fan3",
+      "gloss": "睡；睡觉",
+      "pos": "动词",
+      "audio": "word-fan3"
+    },
+    {
+      "surface": "瞓咗",
+      "id": "w:瞓咗",
+      "jyutping": "fan3 zo2",
+      "gloss": "睡了；已经睡了",
+      "pos": "动词",
+      "audio": ""
+    },
+    {
+      "surface": "落雨",
+      "id": "w:落雨",
+      "jyutping": "lok6 jyu5",
+      "gloss": "下雨",
+      "pos": "动词",
+      "audio": "word-lok6-jyu5"
+    },
+    {
+      "surface": "返工",
+      "id": "w:返工",
+      "jyutping": "faan1 gung1",
+      "gloss": "上班；去工作",
+      "pos": "动词",
+      "audio": "word-faan1-gung1"
+    },
+    {
+      "surface": "點解",
+      "id": "w:點解",
+      "jyutping": "dim2 gaai2",
+      "gloss": "为什么",
+      "pos": "副词",
+      "audio": "word-dim2-gaai2"
+    },
+    {
+      "surface": "點解仲未瞓呀？",
+      "id": "w:點解仲未瞓呀？",
+      "jyutping": "dim2 gaai2 zung6 mei6 fan3 aa3",
+      "gloss": "为什么你还没有睡？",
+      "pos": "句子",
+      "audio": "fsi25c-s-18c31231ed"
+    }
+  ],
+  "alignments": {
+    "以為": [
+      "以為"
+    ],
+    "仲": [
+      "仲"
+    ],
+    "瞓": [
+      "瞓"
+    ],
+    "添": [
+      "添"
+    ],
+    "點解": [
+      "點解"
+    ],
+    "仲未": [
+      "仲未"
+    ],
+    "返工": [
+      "返工"
+    ],
+    "落雨": [
+      "落雨"
+    ],
+    "我仲以為你瞓咗添。": [
+      "我仲以為你瞓咗添。"
+    ],
+    "我以為佢禮拜六唔返工。": [
+      "我以為佢禮拜六唔返工。"
+    ],
+    "我仲以為你叫咗佢添。": [
+      "我仲以為你叫咗佢添。"
+    ],
+    "我仲以為佢瞓咗添。": [
+      "我仲以為佢瞓咗添。"
+    ],
+    "我仲以為呢度九點開咗門添。": [
+      "我仲以為呢度九點開咗門添。"
+    ],
+    "我仲以為公司十點閂咗門添。": [
+      "我仲以為公司十點閂咗門添。"
+    ],
+    "我仲以為你架車整好咗添。": [
+      "我仲以為你架車整好咗添。"
+    ],
+    "我仲以為你抹乾淨咗個窗台添。": [
+      "我仲以為你抹乾淨咗個窗台添。"
+    ],
+    "係呀？我仲以為你瞓咗添。": [
+      "係呀？我仲以為你瞓咗添。"
+    ],
+    "我仲以為佢已經結咗婚添。": [
+      "我仲以為佢已經結咗婚添。"
+    ],
+    "點解仲未瞓呀？": [
+      "點解仲未瞓呀？"
+    ],
+    "我以為今日會落雨，原來冇。": [
+      "我以為今日會落雨，原來冇。"
+    ]
+  },
+  "charGlosses": {}
+}

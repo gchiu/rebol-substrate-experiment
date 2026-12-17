@@ -1,0 +1,353 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-26-day-01",
+  "bundle": "mandarin-intermediate-26-day-01",
+  "lessonTitle": "中级第 9 课：厨师面试",
+  "objective": "跟随黄家的厨师面试，学习用“緊”表示正在进行的动作，并说出某人太忙没空做别的事。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "介紹信",
+    "身份證",
+    "細路哥",
+    "喺屋企",
+    "啱唔啱",
+    "收音機",
+    "睇電視",
+    "唔該"
+  ],
+  "substitutionVariants": [
+    "你有冇帶介紹信同身份證嚟呀？",
+    "有。嗱，唔該你睇吓啦。",
+    "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。",
+    "我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。",
+    "咁嘅工啱唔啱你呢？",
+    "得——冇所謂嘅。",
+    "我媽媽打緊電話。",
+    "佢嚟緊㗎喇。",
+    "等陣先啦，陳太而家睇緊書。",
+    "等陣先啦，啲細路哥而家飲緊茶。",
+    "等陣先啦，佢個女而家食緊飯。",
+    "佢聽緊收音機，唔得閒打牌。",
+    "佢寫緊信，唔得閒睇電視。",
+    "佢煮緊飯，唔得閒去攞錢。"
+  ],
+  "goals": {
+    "conversational": [
+      "听懂并参与黄家招聘厨师的面试对话。",
+      "询问应聘者是否带了推荐信和身份证，并回答“有，请看”。",
+      "说明工作分工、家庭作息，以及这份工作是否合适。"
+    ],
+    "grammar": [
+      "掌握动词后加“緊”表示动作正在进行。",
+      "掌握“緊”在带方向词的复合结构中放在方向词前。",
+      "用“動詞＋緊，唔得閒＋動詞”表达正忙某事而没空做另一事。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "介紹信",
+      "id": "w:介紹信",
+      "jyutping": "gaai3 siu6 seon3",
+      "gloss": "推荐信",
+      "pos": "名词",
+      "audio": "word-gaai3-siu6-seon3"
+    },
+    {
+      "surface": "你",
+      "id": "w:你",
+      "jyutping": "nei5",
+      "gloss": "你",
+      "pos": "代词",
+      "audio": "word-nei5"
+    },
+    {
+      "surface": "你有冇帶介紹信同身份證嚟呀？",
+      "id": "w:你有冇帶介紹信同身份證嚟呀？",
+      "jyutping": "nei5 jau5 mou5 daai3 gaai3 siu6 seon3 tung4 san1 fan6 zing3 lai4 aa3",
+      "gloss": "你有没有带介绍信和身份证？",
+      "pos": "句子",
+      "audio": "你有冇帶介紹信同身份證嚟呀？"
+    },
+    {
+      "surface": "佢嚟緊㗎喇。",
+      "id": "w:佢嚟緊㗎喇。",
+      "jyutping": "keoi5 lai4 gan2 gaa3 laa3",
+      "gloss": "他正在来的路上。",
+      "pos": "句子",
+      "audio": "佢嚟緊㗎喇。"
+    },
+    {
+      "surface": "佢寫緊信，唔得閒睇電視。",
+      "id": "w:佢寫緊信，唔得閒睇電視。",
+      "jyutping": "keoi5 se2 gan2 seon3 m4 dak1 haan4 tai2 din6 si6",
+      "gloss": "她正在写信，所以没空看电视。",
+      "pos": "句子",
+      "audio": "fsi26c-s-8ea317b39a"
+    },
+    {
+      "surface": "佢煮緊飯，唔得閒去攞錢。",
+      "id": "w:佢煮緊飯，唔得閒去攞錢。",
+      "jyutping": "keoi5 zyu2 gan2 faan6 m4 dak1 haan4 heoi3 lo2 cin2",
+      "gloss": "他正在做饭，所以没空去拿钱。",
+      "pos": "句子",
+      "audio": "fsi26c-s-b431de3420"
+    },
+    {
+      "surface": "佢聽緊收音機，唔得閒打牌。",
+      "id": "w:佢聽緊收音機，唔得閒打牌。",
+      "jyutping": "keoi5 teng1 gan2 sau1 jam1 gei1 m4 dak1 haan4 daa2 paai2",
+      "gloss": "他正在听收音机，所以没空打牌。",
+      "pos": "句子",
+      "audio": "佢聽緊收音機，唔得閒打牌。"
+    },
+    {
+      "surface": "同",
+      "id": "w:同",
+      "jyutping": "tung4",
+      "gloss": "和",
+      "pos": "介词",
+      "audio": "word-tung4"
+    },
+    {
+      "surface": "呀",
+      "id": "w:呀",
+      "jyutping": "aa3",
+      "gloss": "疑问语气词（呀）",
+      "pos": "语气词",
+      "audio": "word-aa3"
+    },
+    {
+      "surface": "咁嘅工啱唔啱你呢？",
+      "id": "w:咁嘅工啱唔啱你呢？",
+      "jyutping": "gam2 ge3 gung1 ngaam1 m4 ngaam1 nei5 ne1",
+      "gloss": "这种工作适不适合你？",
+      "pos": "句子",
+      "audio": "咁嘅工啱唔啱你呢？"
+    },
+    {
+      "surface": "唔該",
+      "id": "w:唔該",
+      "jyutping": "m4 goi1",
+      "gloss": "谢谢（服务/请求）；麻烦你",
+      "pos": "短语",
+      "audio": "word-m4-goi1"
+    },
+    {
+      "surface": "啱唔啱",
+      "id": "w:啱唔啱",
+      "jyutping": "ngaam1 m4 ngaam1",
+      "gloss": "合不合适；对不对",
+      "pos": "短语",
+      "audio": "word-ngaam1-m4-ngaam1"
+    },
+    {
+      "surface": "喺屋企",
+      "id": "w:喺屋企",
+      "jyutping": "hai2 uk1 kei2",
+      "gloss": "在家",
+      "pos": "短语",
+      "audio": "word-hai2-uk1-kei2"
+    },
+    {
+      "surface": "嚟",
+      "id": "w:嚟",
+      "jyutping": "lai4",
+      "gloss": "来",
+      "pos": "动词",
+      "audio": "word-lai4"
+    },
+    {
+      "surface": "帶",
+      "id": "w:帶",
+      "jyutping": "daai3",
+      "gloss": "带",
+      "pos": "动词",
+      "audio": "word-daai3"
+    },
+    {
+      "surface": "得——冇所謂嘅。",
+      "id": "w:得——冇所謂嘅。",
+      "jyutping": "dak1 mou5 so2 wai6 ge3",
+      "gloss": "可以，我没什么要求。",
+      "pos": "句子",
+      "audio": "得——冇所謂嘅。"
+    },
+    {
+      "surface": "我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。",
+      "id": "w:我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。",
+      "jyutping": "ngo5 dei6 ni1 dou6 hap6 gung6 jau5 loeng5 go3 daai6 jan4 loeng5 go3 sai3 lou6 go1 tung1 soeng4 lai5 baai3 jat1 zi3 lai5 baai3 ng5 zing6 hai6 dak1 ngo5 jat1 go3 jan4 hai2 uk1 kei2 sik6 aan3",
+      "gloss": "我们这里一共两个大人、两个小孩；通常周一到周五只有我一个人在家吃午饭。",
+      "pos": "句子",
+      "audio": "我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。"
+    },
+    {
+      "surface": "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。",
+      "id": "w:我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。",
+      "jyutping": "ngo5 dei6 ni1 dou6 ge3 gung1 fu1 hai6 gam2 fan1 ge3 ceoi4 fong2 ji5 ngoi6 ge3 si6 jau6 jau5 dai6 ji6 go3 gung1 jan4 fu6 zaak3",
+      "gloss": "我们这里的工作是这样分工的：厨房以外的事情由另一位仆人负责。",
+      "pos": "句子",
+      "audio": "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。"
+    },
+    {
+      "surface": "我媽媽打緊電話。",
+      "id": "w:我媽媽打緊電話。",
+      "jyutping": "ngo5 maa4 maa1 daa2 gan2 din6 waa2",
+      "gloss": "我妈妈正在打电话。",
+      "pos": "句子",
+      "audio": "我媽媽打緊電話。"
+    },
+    {
+      "surface": "收音機",
+      "id": "w:收音機",
+      "jyutping": "sau1 jam1 gei1",
+      "gloss": "收音机",
+      "pos": "名词",
+      "audio": "word-sau1-jam1-gei1"
+    },
+    {
+      "surface": "有。嗱，唔該你睇吓啦。",
+      "id": "w:有。嗱，唔該你睇吓啦。",
+      "jyutping": "jau5 naa4 m4 goi1 nei5 tai2 haa5 laa1",
+      "gloss": "有，请看一下。",
+      "pos": "句子",
+      "audio": "有。嗱，唔該你睇吓啦。"
+    },
+    {
+      "surface": "有冇",
+      "id": "w:有冇",
+      "jyutping": "jau5 mou5",
+      "gloss": "有没有",
+      "pos": "动词短语",
+      "audio": "word-jau5-mou5"
+    },
+    {
+      "surface": "睇電視",
+      "id": "w:睇電視",
+      "jyutping": "tai2 din6 si6",
+      "gloss": "看电视",
+      "pos": "动词短语",
+      "audio": "word-tai2-din6-si6"
+    },
+    {
+      "surface": "等陣先啦，佢個女而家食緊飯。",
+      "id": "w:等陣先啦，佢個女而家食緊飯。",
+      "jyutping": "dang2 zan6 sin1 laa1 keoi5 go3 neoi5 ji4 gaa1 sik6 gan2 faan6",
+      "gloss": "请等一下，她女儿现在正在吃饭。",
+      "pos": "句子",
+      "audio": "fsi26c-s-c66cf5c0f3"
+    },
+    {
+      "surface": "等陣先啦，啲細路哥而家飲緊茶。",
+      "id": "w:等陣先啦，啲細路哥而家飲緊茶。",
+      "jyutping": "dang2 zan6 sin1 laa1 di1 sai3 lou6 go1 ji4 gaa1 jam2 gan2 caa4",
+      "gloss": "请等一下，孩子们现在正在喝茶。",
+      "pos": "句子",
+      "audio": "fsi26c-s-a4190c1e21"
+    },
+    {
+      "surface": "等陣先啦，陳太而家睇緊書。",
+      "id": "w:等陣先啦，陳太而家睇緊書。",
+      "jyutping": "dang2 zan6 sin1 laa1 can4 taai3 ji4 gaa1 tai2 gan2 syu1",
+      "gloss": "请等一下，陈太太现在正在看书。",
+      "pos": "句子",
+      "audio": "等陣先啦，陳太而家睇緊書。"
+    },
+    {
+      "surface": "細路哥",
+      "id": "w:細路哥",
+      "jyutping": "sai3 lou6 go1",
+      "gloss": "小孩子",
+      "pos": "名词",
+      "audio": "word-sai3-lou6-go1"
+    },
+    {
+      "surface": "身份證",
+      "id": "w:身份證",
+      "jyutping": "san1 fan2 zing3",
+      "gloss": "身份证",
+      "pos": "名词",
+      "audio": "word-san1-fan6-zing3"
+    }
+  ],
+  "alignments": {
+    "介紹信": [
+      "介紹信"
+    ],
+    "身份證": [
+      "身份證"
+    ],
+    "細路哥": [
+      "細路哥"
+    ],
+    "喺屋企": [
+      "喺屋企"
+    ],
+    "啱唔啱": [
+      "啱唔啱"
+    ],
+    "收音機": [
+      "收音機"
+    ],
+    "睇電視": [
+      "睇電視"
+    ],
+    "唔該": [
+      "唔該"
+    ],
+    "你有冇帶介紹信同身份證嚟呀？": [
+      "你有冇帶介紹信同身份證嚟呀？"
+    ],
+    "有。嗱，唔該你睇吓啦。": [
+      "有。嗱，唔該你睇吓啦。"
+    ],
+    "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。": [
+      "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。"
+    ],
+    "我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。": [
+      "我哋呢度合共有兩個大人、兩個細路哥；通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。"
+    ],
+    "咁嘅工啱唔啱你呢？": [
+      "咁嘅工啱唔啱你呢？"
+    ],
+    "得——冇所謂嘅。": [
+      "得——冇所謂嘅。"
+    ],
+    "我媽媽打緊電話。": [
+      "我媽媽打緊電話。"
+    ],
+    "佢嚟緊㗎喇。": [
+      "佢嚟緊㗎喇。"
+    ],
+    "等陣先啦，陳太而家睇緊書。": [
+      "等陣先啦，陳太而家睇緊書。"
+    ],
+    "等陣先啦，啲細路哥而家飲緊茶。": [
+      "等陣先啦，啲細路哥而家飲緊茶。"
+    ],
+    "等陣先啦，佢個女而家食緊飯。": [
+      "等陣先啦，佢個女而家食緊飯。"
+    ],
+    "佢聽緊收音機，唔得閒打牌。": [
+      "佢聽緊收音機，唔得閒打牌。"
+    ],
+    "佢寫緊信，唔得閒睇電視。": [
+      "佢寫緊信，唔得閒睇電視。"
+    ],
+    "佢煮緊飯，唔得閒去攞錢。": [
+      "佢煮緊飯，唔得閒去攞錢。"
+    ]
+  },
+  "charGlosses": {}
+}

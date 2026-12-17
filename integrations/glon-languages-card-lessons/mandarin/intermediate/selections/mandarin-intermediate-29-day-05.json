@@ -1,0 +1,388 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-29-day-05",
+  "bundle": "mandarin-intermediate-29-day-05",
+  "lessonTitle": "中级第 35 课：有多远？",
+  "objective": "本课学习怎样用粤语询问和回答某地离这里有多远，并分辨表示“近”的形容词用法和带宾语的用法。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "呢度",
+    "屋企",
+    "機場",
+    "銀行",
+    "郵局",
+    "領事館",
+    "近",
+    "唔係幾"
+  ],
+  "substitutionVariants": [
+    "美國領事館離呢度好近㗎。",
+    "美國領事館離呢度冇幾遠啫。",
+    "美國領事館離呢度好遠㗎。",
+    "美國領事館離呢度都幾遠㗎。",
+    "美國領事館離呢度唔係幾遠啫。",
+    "美國領事館離呢度都唔算好近㗎。",
+    "美國領事館離呢度都唔算得遠嘅。",
+    "酒店離呢度好遠㗎。",
+    "酒店離呢度三英里咁上下。",
+    "酒店離呢度唔係幾遠啫。",
+    "酒店離呢度遠唔遠呀？",
+    "佢屋企離呢度好近啫。",
+    "間銀行好近啫。",
+    "佢屋企近住郵局。",
+    "佢屋企近唔近郵局呀？",
+    "唔近——近住機場。",
+    "你間寫字樓近唔近中國銀行呀？——唔近，近住郵政局。",
+    "萬華酒店離呢度有幾遠呀？",
+    "萬華酒店離呢度有幾多個街口呀？"
+  ],
+  "goals": {
+    "conversational": [
+      "学会询问某地离这里有多远，并说明大概距离。",
+      "学会表达某地离这里很近、很远或不太远。",
+      "学会说明某人的家、银行或写字楼靠近哪个地方。"
+    ],
+    "grammar": [
+      "掌握粤语用“離”引出起点的距离表达，否定和疑问都放在表示距离的部分。",
+      "分辨表示“近”的形容词用法和后面带处所的“近住”用法。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "銀行",
+      "id": "w:cm-128",
+      "jyutping": "ngan4 hong4",
+      "gloss": "银行",
+      "pos": "词语",
+      "audio": "word-cm-128"
+    },
+    {
+      "surface": "郵局",
+      "id": "w:cm-144",
+      "jyutping": "jau4 guk6",
+      "gloss": "邮局",
+      "pos": "词语",
+      "audio": "word-cm-144"
+    },
+    {
+      "surface": "你間寫字樓近唔近中國銀行呀？——唔近，近住郵政局。",
+      "id": "w:你間寫字樓近唔近中國銀行呀？——唔近，近住郵政局。",
+      "jyutping": "nei5 gaan1 se2 zi6 lau4 gan6 m4 gan6 zung1 gwok3 ngan4 hong4 aa3 m4 gan6 gan6 zyu6 jau4 zing3 guk2",
+      "gloss": "你的写字楼靠近中国银行吗？——不，靠近邮政局。",
+      "pos": "句子",
+      "audio": "fsi29c-s-73e3b4672b"
+    },
+    {
+      "surface": "佢屋企近住郵局。",
+      "id": "w:佢屋企近住郵局。",
+      "jyutping": "keoi5 uk1 kei2 gan6 zyu6 jau4 guk2",
+      "gloss": "他家靠近邮局。",
+      "pos": "句子",
+      "audio": "fsi29c-s-589a3aa05b"
+    },
+    {
+      "surface": "佢屋企近唔近郵局呀？",
+      "id": "w:佢屋企近唔近郵局呀？",
+      "jyutping": "keoi5 uk1 kei2 gan6 m4 gan6 jau4 guk2 aa3",
+      "gloss": "他家靠近邮局吗？",
+      "pos": "句子",
+      "audio": "fsi29c-s-57c7a57482"
+    },
+    {
+      "surface": "佢屋企離呢度好近啫。",
+      "id": "w:佢屋企離呢度好近啫。",
+      "jyutping": "keoi5 uk1 kei2 lei4 ni1 dou6 hou2 kan5 ze1",
+      "gloss": "他家离这里很近。",
+      "pos": "句子",
+      "audio": "fsi29c-s-9561b9e5e9"
+    },
+    {
+      "surface": "呢度",
+      "id": "w:呢度",
+      "jyutping": "ni1 dou6",
+      "gloss": "这里；这儿",
+      "pos": "副词",
+      "audio": "word-ni1-dou6"
+    },
+    {
+      "surface": "唔係幾",
+      "id": "w:唔係幾",
+      "jyutping": "m4 hai6 gei2",
+      "gloss": "不太；不怎么",
+      "pos": "短语",
+      "audio": "word-m4-hai6-gei2"
+    },
+    {
+      "surface": "唔近——近住機場。",
+      "id": "w:唔近——近住機場。",
+      "jyutping": "m4 gan6 gan6 zyu6 gei1 coeng4",
+      "gloss": "不是，它靠近机场。",
+      "pos": "句子",
+      "audio": "fsi29c-s-007c704c04"
+    },
+    {
+      "surface": "屋企",
+      "id": "w:屋企",
+      "jyutping": "uk1 kei2",
+      "gloss": "家",
+      "pos": "名词",
+      "audio": "word-uk1-kei2"
+    },
+    {
+      "surface": "有幾遠",
+      "id": "w:有幾遠",
+      "jyutping": "jau5 gei2 jyun5",
+      "gloss": "有多远",
+      "pos": "短语",
+      "audio": ""
+    },
+    {
+      "surface": "機場",
+      "id": "w:機場",
+      "jyutping": "gei1 coeng4",
+      "gloss": "机场",
+      "pos": "名词",
+      "audio": "word-gei1-coeng4"
+    },
+    {
+      "surface": "美國領事館離呢度冇幾遠啫。",
+      "id": "w:美國領事館離呢度冇幾遠啫。",
+      "jyutping": "mei5 gwok3 ling5 si6 gun2 lei4 ni1 dou6 mou5 gei2 jyun5 ze1",
+      "gloss": "美国领事馆离这里不太远。",
+      "pos": "句子",
+      "audio": "fsi29c-s-ffc5516d59"
+    },
+    {
+      "surface": "美國領事館離呢度唔係幾遠啫。",
+      "id": "w:美國領事館離呢度唔係幾遠啫。",
+      "jyutping": "mei5 gwok3 ling5 si6 gun2 lei4 ni1 dou6 m4 hai6 gei2 jyun5 ze1",
+      "gloss": "美国领事馆离这里不算很远。",
+      "pos": "句子",
+      "audio": "fsi29c-s-de9f5961e2"
+    },
+    {
+      "surface": "美國領事館離呢度好近㗎。",
+      "id": "w:美國領事館離呢度好近㗎。",
+      "jyutping": "mei5 gwok3 ling5 si6 gun2 lei4 ni1 dou6 hou2 kan5 gaa3",
+      "gloss": "美国领事馆离这里很近。",
+      "pos": "句子",
+      "audio": "fsi29c-s-429625821b"
+    },
+    {
+      "surface": "美國領事館離呢度好遠㗎。",
+      "id": "w:美國領事館離呢度好遠㗎。",
+      "jyutping": "mei5 gwok3 ling5 si6 gun2 lei4 ni1 dou6 hou2 jyun5 gaa3",
+      "gloss": "美国领事馆离这里很远。",
+      "pos": "句子",
+      "audio": "fsi29c-s-212a3c1eac"
+    },
+    {
+      "surface": "美國領事館離呢度都唔算好近㗎。",
+      "id": "w:美國領事館離呢度都唔算好近㗎。",
+      "jyutping": "mei5 gwok3 ling5 si6 gun2 lei4 ni1 dou6 dou1 m4 syun3 hou2 kan5 gaa3",
+      "gloss": "美国领事馆离这里不算很近。",
+      "pos": "句子",
+      "audio": "fsi29c-s-9c6528f524"
+    },
+    {
+      "surface": "美國領事館離呢度都唔算得遠嘅。",
+      "id": "w:美國領事館離呢度都唔算得遠嘅。",
+      "jyutping": "mei5 gwok3 ling5 si6 gun2 lei4 ni1 dou6 dou1 m4 syun3 dak1 jyun5 ge3",
+      "gloss": "美国领事馆离这里不算远。",
+      "pos": "句子",
+      "audio": "fsi29c-s-4bee4e1c66"
+    },
+    {
+      "surface": "美國領事館離呢度都幾遠㗎。",
+      "id": "w:美國領事館離呢度都幾遠㗎。",
+      "jyutping": "mei5 gwok3 ling5 si6 gun2 lei4 ni1 dou6 dou1 gei2 jyun5 gaa3",
+      "gloss": "美国领事馆离这里相当远。",
+      "pos": "句子",
+      "audio": "fsi29c-s-48e2582fb6"
+    },
+    {
+      "surface": "萬華酒店",
+      "id": "w:萬華酒店",
+      "jyutping": "maan6 waa4 zau2 dim3",
+      "gloss": "万华酒店",
+      "pos": "名词",
+      "audio": ""
+    },
+    {
+      "surface": "萬華酒店離呢度有幾多個街口呀？",
+      "id": "w:萬華酒店離呢度有幾多個街口呀？",
+      "jyutping": "maan6 waa4 zau2 dim3 lei4 ni1 dou6 jau5 gei2 do1 go3 gaai1 hau2 aa3",
+      "gloss": "万华酒店离这里有几个路口？",
+      "pos": "句子",
+      "audio": "fsi29c-s-785009a8de"
+    },
+    {
+      "surface": "萬華酒店離呢度有幾遠呀？",
+      "id": "w:萬華酒店離呢度有幾遠呀？",
+      "jyutping": "maan6 waa4 zau2 dim3 lei4 ni1 dou6 jau5 gei2 jyun5 aa3",
+      "gloss": "万华酒店离这里有多远？",
+      "pos": "句子",
+      "audio": "fsi29c-s-207cb30b31"
+    },
+    {
+      "surface": "近",
+      "id": "w:近",
+      "jyutping": "gan6",
+      "gloss": "近；靠近",
+      "pos": "character",
+      "audio": "word-gan6"
+    },
+    {
+      "surface": "酒店離呢度三英里咁上下。",
+      "id": "w:酒店離呢度三英里咁上下。",
+      "jyutping": "zau2 dim3 lei4 ni1 dou6 saam1 jing1 lei5 gam2 seung6 haa6",
+      "gloss": "那家酒店离这里大约三英里。",
+      "pos": "句子",
+      "audio": "fsi29c-s-d3c6acd6dd"
+    },
+    {
+      "surface": "酒店離呢度唔係幾遠啫。",
+      "id": "w:酒店離呢度唔係幾遠啫。",
+      "jyutping": "zau2 dim3 lei4 ni1 dou6 m4 hai6 gei2 jyun5 ze1",
+      "gloss": "那家酒店离这里不太远。",
+      "pos": "句子",
+      "audio": "fsi29c-s-c96f343bd3"
+    },
+    {
+      "surface": "酒店離呢度好遠㗎。",
+      "id": "w:酒店離呢度好遠㗎。",
+      "jyutping": "zau2 dim3 lei4 ni1 dou6 hou2 jyun5 gaa3",
+      "gloss": "那家酒店离这里很远。",
+      "pos": "句子",
+      "audio": "fsi29c-s-ec83cd6784"
+    },
+    {
+      "surface": "酒店離呢度遠唔遠呀？",
+      "id": "w:酒店離呢度遠唔遠呀？",
+      "jyutping": "zau2 dim3 lei4 ni1 dou6 jyun5 m4 jyun5 aa3",
+      "gloss": "那家酒店离这里远不远？",
+      "pos": "句子",
+      "audio": "fsi29c-s-b961db8450"
+    },
+    {
+      "surface": "間銀行好近啫。",
+      "id": "w:間銀行好近啫。",
+      "jyutping": "gaan1 ngan4 hong4 hou2 kan5 ze1",
+      "gloss": "那家银行很近。",
+      "pos": "句子",
+      "audio": "fsi29c-s-3aa3c1c38f"
+    },
+    {
+      "surface": "離呢度",
+      "id": "w:離呢度",
+      "jyutping": "lei4 ni1 dou6",
+      "gloss": "离这里",
+      "pos": "短语",
+      "audio": ""
+    },
+    {
+      "surface": "領事館",
+      "id": "w:領事館",
+      "jyutping": "ling5 si6 gun2",
+      "gloss": "领事馆",
+      "pos": "名词",
+      "audio": "word-ling5-si6-gun2"
+    }
+  ],
+  "alignments": {
+    "呢度": [
+      "呢度"
+    ],
+    "屋企": [
+      "屋企"
+    ],
+    "機場": [
+      "機場"
+    ],
+    "銀行": [
+      "銀行"
+    ],
+    "郵局": [
+      "郵局"
+    ],
+    "領事館": [
+      "領事館"
+    ],
+    "近": [
+      "近"
+    ],
+    "唔係幾": [
+      "唔係幾"
+    ],
+    "美國領事館離呢度好近㗎。": [
+      "美國領事館離呢度好近㗎。"
+    ],
+    "美國領事館離呢度冇幾遠啫。": [
+      "美國領事館離呢度冇幾遠啫。"
+    ],
+    "美國領事館離呢度好遠㗎。": [
+      "美國領事館離呢度好遠㗎。"
+    ],
+    "美國領事館離呢度都幾遠㗎。": [
+      "美國領事館離呢度都幾遠㗎。"
+    ],
+    "美國領事館離呢度唔係幾遠啫。": [
+      "美國領事館離呢度唔係幾遠啫。"
+    ],
+    "美國領事館離呢度都唔算好近㗎。": [
+      "美國領事館離呢度都唔算好近㗎。"
+    ],
+    "美國領事館離呢度都唔算得遠嘅。": [
+      "美國領事館離呢度都唔算得遠嘅。"
+    ],
+    "酒店離呢度好遠㗎。": [
+      "酒店離呢度好遠㗎。"
+    ],
+    "酒店離呢度三英里咁上下。": [
+      "酒店離呢度三英里咁上下。"
+    ],
+    "酒店離呢度唔係幾遠啫。": [
+      "酒店離呢度唔係幾遠啫。"
+    ],
+    "酒店離呢度遠唔遠呀？": [
+      "酒店離呢度遠唔遠呀？"
+    ],
+    "佢屋企離呢度好近啫。": [
+      "佢屋企離呢度好近啫。"
+    ],
+    "間銀行好近啫。": [
+      "間銀行好近啫。"
+    ],
+    "佢屋企近住郵局。": [
+      "佢屋企近住郵局。"
+    ],
+    "佢屋企近唔近郵局呀？": [
+      "佢屋企近唔近郵局呀？"
+    ],
+    "唔近——近住機場。": [
+      "唔近——近住機場。"
+    ],
+    "你間寫字樓近唔近中國銀行呀？——唔近，近住郵政局。": [
+      "你間寫字樓近唔近中國銀行呀？——唔近，近住郵政局。"
+    ],
+    "萬華酒店離呢度有幾遠呀？": [
+      "萬華酒店離呢度有幾遠呀？"
+    ],
+    "萬華酒店離呢度有幾多個街口呀？": [
+      "萬華酒店離呢度有幾多個街口呀？"
+    ]
+  },
+  "charGlosses": {}
+}

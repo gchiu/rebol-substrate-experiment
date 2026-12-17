@@ -1,0 +1,545 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-25-day-07",
+  "bundleHash": "a98fc6da",
+  "goals": {
+    "conversational": [
+      "用否定句加疑问词表示哪里都没去、什么都没做、谁也不认识。",
+      "说能做多少就做多少，以及做事要看情况。",
+      "回答什么时候吃饭、什么时候出发，并表示自己休息日有空。"
+    ],
+    "grammar": [
+      "掌握“否定动词＋疑问词”表示全面否定的用法。",
+      "复习“动词＋得＋幾多就幾多”表示能做多少就做多少。",
+      "注意“幾多”作疑问词和非疑问词时语调不同。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "邊度",
+          "audio": "word-bin1-dou6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是哪里。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3b98454c35"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "邊個",
+          "audio": "word-bin1-go3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是谁；哪个。请跟读一遍，注意声调。",
+          "audio": "nar-zh-26cca2cbd5"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "幾多",
+          "audio": "word-gei2-do1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是多少；无论多少。请跟读一遍，注意声调。",
+          "audio": "nar-zh-793f4e4138"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "幾時",
+          "audio": "word-gei2-si4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是什么时候。请跟读一遍，注意声调。",
+          "audio": "nar-zh-44ea5ddced"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "得閒",
+          "audio": "word-dak1-haan4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有空；空闲。请跟读一遍，注意声调。",
+          "audio": "nar-zh-d185e35070"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔識",
+          "audio": "word-m4-sik1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不会；不认识。请跟读一遍，注意声调。",
+          "audio": "nar-zh-963dc102a3"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "識唔識",
+          "audio": "word-sik1-m4-sik1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是会不会；认不认识。请跟读一遍，注意声调。",
+          "audio": "nar-zh-dbc7351d8d"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "佢哋",
+          "audio": "word-cm-105"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是他们；她们。请跟读一遍，注意声调。",
+          "audio": "nar-zh-e227b69616"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "句式三是在否定动词后面加疑问词，表示任何东西、任何人或任何地方都不这样。",
+          "audio": "nar-zh-55b181be99"
+        },
+        {
+          "lang": "zh",
+          "text": "请听两个例句，意思分别是哪里都没去，以及什么都没做。",
+          "audio": "nar-zh-3986a187a7"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，自己哪里都没有去。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-2acf42c123"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，自己什么都没有做。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-09f7003fa9"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。",
+          "audio": "nar-zh-c212087ffe"
+        },
+        {
+          "lang": "zh",
+          "text": "问题问的是去了什么地方，请用表示任何地方都没有去的句式回答。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-87cbcbd5d8"
+        },
+        {
+          "lang": "yue",
+          "text": "你去咗邊度呀？",
+          "audio": "nar-yue-0261739e39"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。",
+          "audio": "nar-zh-c212087ffe"
+        },
+        {
+          "lang": "zh",
+          "text": "问题问你是否认识那些人，请用表示谁都不认识的句式回答。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-05be1e0674"
+        },
+        {
+          "lang": "yue",
+          "text": "你識唔識佢哋呀？",
+          "audio": "nar-yue-335a65d4ae"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。",
+          "audio": "nar-zh-c212087ffe"
+        },
+        {
+          "lang": "zh",
+          "text": "问题问的是打算买哪一件，请用表示完全不买的句式回答。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-9ce2b34780"
+        },
+        {
+          "lang": "yue",
+          "text": "你想買邊件呀？",
+          "audio": "nar-yue-dae92034cf"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，自己谁都不认识。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-37f4dd7a42"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，完全不买。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-bc69dfd529"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "教材练习七：重复同一个疑问词，表示能做多少便做多少。",
+          "audio": "nar-zh-85f49ce0a9"
+        },
+        {
+          "lang": "zh",
+          "text": "先听一句担心做不完的话，再听表示尽力而为的回答。",
+          "audio": "nar-zh-943cf6ccdc"
+        },
+        {
+          "lang": "yue",
+          "text": "我驚做唔晒喎。",
+          "audio": "nar-yue-beb552025a"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听陈述句，然后用粤语回答，表示能做多少便做多少。",
+          "audio": "nar-zh-07636b721e"
+        },
+        {
+          "lang": "zh",
+          "text": "陈述句的意思是担心做不完。慢慢想，需要时可以重听陈述句。",
+          "audio": "nar-zh-4023beafbf"
+        },
+        {
+          "lang": "yue",
+          "text": "我驚做唔晒喎。",
+          "audio": "nar-yue-beb552025a"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。",
+          "audio": "nar-zh-c212087ffe"
+        },
+        {
+          "lang": "zh",
+          "text": "问题问你什么时候用餐，请在两个分句里重复同一个疑问词，表示做好就吃。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-7c4de6627c"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾時食飯呀？",
+          "audio": "nar-yue-324ce1b43e"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。",
+          "audio": "nar-zh-c212087ffe"
+        },
+        {
+          "lang": "zh",
+          "text": "问题问你什么时候出发，请在两个分句里重复同一个疑问词，表示有空的时候才去。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-b67797c770"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾時去呀？",
+          "audio": "nar-yue-ffa9879e4a"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "注意：同一个疑问词在提问和表示任指时，语调不一样。",
+          "audio": "nar-zh-81e90b7750"
+        },
+        {
+          "lang": "zh",
+          "text": "提问时声调较高，表示无论多少时声调下降，请仔细听辨。",
+          "audio": "nar-zh-aeb7377408"
+        },
+        {
+          "lang": "yue",
+          "text": "幾多？",
+          "audio": "nar-yue-d20f168642"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语表达：明天不管什么时候起床，就在那个时候把说话的人叫起来。",
+          "audio": "nar-zh-02979d34d7"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，请对方明天不管什么时候起床，就在那个时候把说话的人叫起来。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-633049cee4"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方，想什么时候用餐。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-78f2d597eb"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "个人回答：示范句说自己休息日没有什么安排，任何地方、任何时间都可以。",
+          "audio": "nar-zh-f3e66b47a2"
+        },
+        {
+          "lang": "zh",
+          "text": "请说说自己空闲的时候想做什么。",
+          "audio": "nar-zh-1bac5379f6"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说说自己空闲的时候想做什么，用上疑问词加表示都的词。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-4956c5e724"
+        }
+      ]
+    }
+  ]
+}

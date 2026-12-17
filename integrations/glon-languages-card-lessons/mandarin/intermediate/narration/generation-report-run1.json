@@ -1,0 +1,307 @@
+{
+  "schema": "glon-mandarin-narration-generation-report",
+  "experiment": "GL-LANGUAGES-MANDARIN-INTERMEDIATE-02",
+  "courseId": "yue-for-mandarin-01",
+  "lessonCount": 44,
+  "perLesson": {
+    "mandarin-intermediate-25-day-01": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-25-day-01.glon",
+      "segments": 157,
+      "mandarinSegments": 102,
+      "cantoneseSegments": 55
+    },
+    "mandarin-intermediate-25-day-02": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-25-day-02.glon",
+      "segments": 89,
+      "mandarinSegments": 69,
+      "cantoneseSegments": 20
+    },
+    "mandarin-intermediate-25-day-03": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-25-day-03.glon",
+      "segments": 95,
+      "mandarinSegments": 65,
+      "cantoneseSegments": 30
+    },
+    "mandarin-intermediate-25-day-04": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-25-day-04.glon",
+      "segments": 88,
+      "mandarinSegments": 66,
+      "cantoneseSegments": 22
+    },
+    "mandarin-intermediate-25-day-05": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-25-day-05.glon",
+      "segments": 86,
+      "mandarinSegments": 64,
+      "cantoneseSegments": 22
+    },
+    "mandarin-intermediate-25-day-06": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-25-day-06.glon",
+      "segments": 93,
+      "mandarinSegments": 68,
+      "cantoneseSegments": 25
+    },
+    "mandarin-intermediate-25-day-07": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-25-day-07.glon",
+      "segments": 70,
+      "mandarinSegments": 54,
+      "cantoneseSegments": 16
+    },
+    "mandarin-intermediate-25-day-08": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-25-day-08.glon",
+      "segments": 81,
+      "mandarinSegments": 60,
+      "cantoneseSegments": 21
+    },
+    "mandarin-intermediate-26-day-01": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-26-day-01.glon",
+      "segments": 109,
+      "mandarinSegments": 79,
+      "cantoneseSegments": 30
+    },
+    "mandarin-intermediate-26-day-02": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-26-day-02.glon",
+      "segments": 107,
+      "mandarinSegments": 80,
+      "cantoneseSegments": 27
+    },
+    "mandarin-intermediate-26-day-03": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-26-day-03.glon",
+      "segments": 99,
+      "mandarinSegments": 78,
+      "cantoneseSegments": 21
+    },
+    "mandarin-intermediate-26-day-04": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-26-day-04.glon",
+      "segments": 101,
+      "mandarinSegments": 74,
+      "cantoneseSegments": 27
+    },
+    "mandarin-intermediate-26-day-05": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-26-day-05.glon",
+      "segments": 84,
+      "mandarinSegments": 70,
+      "cantoneseSegments": 14
+    },
+    "mandarin-intermediate-26-day-06": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-26-day-06.glon",
+      "segments": 77,
+      "mandarinSegments": 68,
+      "cantoneseSegments": 9
+    },
+    "mandarin-intermediate-26-day-07": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-26-day-07.glon",
+      "segments": 85,
+      "mandarinSegments": 70,
+      "cantoneseSegments": 15
+    },
+    "mandarin-intermediate-26-day-08": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-26-day-08.glon",
+      "segments": 98,
+      "mandarinSegments": 70,
+      "cantoneseSegments": 28
+    },
+    "mandarin-intermediate-27-day-01": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-27-day-01.glon",
+      "segments": 65,
+      "mandarinSegments": 47,
+      "cantoneseSegments": 18
+    },
+    "mandarin-intermediate-27-day-02": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-27-day-02.glon",
+      "segments": 60,
+      "mandarinSegments": 45,
+      "cantoneseSegments": 15
+    },
+    "mandarin-intermediate-27-day-03": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-27-day-03.glon",
+      "segments": 62,
+      "mandarinSegments": 46,
+      "cantoneseSegments": 16
+    },
+    "mandarin-intermediate-27-day-04": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-27-day-04.glon",
+      "segments": 62,
+      "mandarinSegments": 45,
+      "cantoneseSegments": 17
+    },
+    "mandarin-intermediate-27-day-05": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-27-day-05.glon",
+      "segments": 71,
+      "mandarinSegments": 58,
+      "cantoneseSegments": 13
+    },
+    "mandarin-intermediate-27-day-06": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-27-day-06.glon",
+      "segments": 87,
+      "mandarinSegments": 68,
+      "cantoneseSegments": 19
+    },
+    "mandarin-intermediate-27-day-07": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-27-day-07.glon",
+      "segments": 84,
+      "mandarinSegments": 56,
+      "cantoneseSegments": 28
+    },
+    "mandarin-intermediate-28-day-01": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-28-day-01.glon",
+      "segments": 70,
+      "mandarinSegments": 56,
+      "cantoneseSegments": 14
+    },
+    "mandarin-intermediate-28-day-02": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-28-day-02.glon",
+      "segments": 77,
+      "mandarinSegments": 64,
+      "cantoneseSegments": 13
+    },
+    "mandarin-intermediate-28-day-03": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-28-day-03.glon",
+      "segments": 73,
+      "mandarinSegments": 60,
+      "cantoneseSegments": 13
+    },
+    "mandarin-intermediate-28-day-04": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-28-day-04.glon",
+      "segments": 73,
+      "mandarinSegments": 60,
+      "cantoneseSegments": 13
+    },
+    "mandarin-intermediate-28-day-05": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-28-day-05.glon",
+      "segments": 73,
+      "mandarinSegments": 60,
+      "cantoneseSegments": 13
+    },
+    "mandarin-intermediate-28-day-06": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-28-day-06.glon",
+      "segments": 86,
+      "mandarinSegments": 68,
+      "cantoneseSegments": 18
+    },
+    "mandarin-intermediate-28-day-07": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-28-day-07.glon",
+      "segments": 83,
+      "mandarinSegments": 56,
+      "cantoneseSegments": 27
+    },
+    "mandarin-intermediate-29-day-01": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-29-day-01.glon",
+      "segments": 57,
+      "mandarinSegments": 47,
+      "cantoneseSegments": 10
+    },
+    "mandarin-intermediate-29-day-02": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-29-day-02.glon",
+      "segments": 71,
+      "mandarinSegments": 49,
+      "cantoneseSegments": 22
+    },
+    "mandarin-intermediate-29-day-03": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-29-day-03.glon",
+      "segments": 83,
+      "mandarinSegments": 55,
+      "cantoneseSegments": 28
+    },
+    "mandarin-intermediate-29-day-04": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-29-day-04.glon",
+      "segments": 70,
+      "mandarinSegments": 48,
+      "cantoneseSegments": 22
+    },
+    "mandarin-intermediate-29-day-05": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-29-day-05.glon",
+      "segments": 82,
+      "mandarinSegments": 67,
+      "cantoneseSegments": 15
+    },
+    "mandarin-intermediate-29-day-06": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-29-day-06.glon",
+      "segments": 95,
+      "mandarinSegments": 70,
+      "cantoneseSegments": 25
+    },
+    "mandarin-intermediate-29-day-07": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-29-day-07.glon",
+      "segments": 100,
+      "mandarinSegments": 72,
+      "cantoneseSegments": 28
+    },
+    "mandarin-intermediate-30-day-01": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-30-day-01.glon",
+      "segments": 64,
+      "mandarinSegments": 50,
+      "cantoneseSegments": 14
+    },
+    "mandarin-intermediate-30-day-02": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-30-day-02.glon",
+      "segments": 71,
+      "mandarinSegments": 54,
+      "cantoneseSegments": 17
+    },
+    "mandarin-intermediate-30-day-03": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-30-day-03.glon",
+      "segments": 72,
+      "mandarinSegments": 56,
+      "cantoneseSegments": 16
+    },
+    "mandarin-intermediate-30-day-04": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-30-day-04.glon",
+      "segments": 69,
+      "mandarinSegments": 53,
+      "cantoneseSegments": 16
+    },
+    "mandarin-intermediate-30-day-05": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-30-day-05.glon",
+      "segments": 88,
+      "mandarinSegments": 70,
+      "cantoneseSegments": 18
+    },
+    "mandarin-intermediate-30-day-06": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-30-day-06.glon",
+      "segments": 97,
+      "mandarinSegments": 78,
+      "cantoneseSegments": 19
+    },
+    "mandarin-intermediate-30-day-07": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-30-day-07.glon",
+      "segments": 102,
+      "mandarinSegments": 72,
+      "cantoneseSegments": 30
+    }
+  },
+  "generatedAt": "2026-12-17T19:28:23Z",
+  "provider": "azure",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "locale": "zh-CN",
+  "rate": "-5%",
+  "region": "eastus",
+  "outputFormat": "audio-24khz-48kbitrate-mono-mp3",
+  "segmentCount": 3666,
+  "mandarinSegmentCount": 2767,
+  "cantoneseSegmentCount": 899,
+  "uniqueMandarinClips": 1183,
+  "segmentCharacters": 63408,
+  "uniqueClipCharacters": 32231,
+  "totalClips": 1183,
+  "totalBytes": 46181808,
+  "generatedClips": 1102,
+  "generatedCharacters": 28768,
+  "generatedBytes": 41332896,
+  "skippedClips": 81,
+  "apiRequests": 1102,
+  "elapsedSec": 256.393,
+  "synthesisSec": 1536.0,
+  "estimatedDurationSec": 7696.968,
+  "azureUsageBefore": {
+    "month": "2026-12",
+    "characters": 12338
+  },
+  "azureUsageAfter": {
+    "month": "2026-12",
+    "characters": 41106
+  },
+  "f0MonthlyCharacterLimit": 500000,
+  "f0CharactersRemaining": 458894,
+  "incrementalAzureCostUsd": 0.0,
+  "costNote": "Azure Speech F0 free tier (500,000 characters/month); generated characters remain inside the free quota, so incremental monetary cost is 0 USD. Compute/API time and storage bytes are reported."
+}

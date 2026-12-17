@@ -1,0 +1,329 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-29-day-02",
+  "bundle": "mandarin-intermediate-29-day-02",
+  "lessonTitle": "中级第 32 课：严不严重？",
+  "objective": "本课继续学习事故对话，掌握“要 + 某人 + 动词”表示使令，并练习用原因说明某人去不了。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "醫生",
+    "以為",
+    "添",
+    "病",
+    "頭痛",
+    "屋企",
+    "唔舒服",
+    "得閒"
+  ],
+  "substitutionVariants": [
+    "冇危險吖嘛？",
+    "冇！初初我仲以為好危險添。",
+    "收尾敷咗藥，醫生就話返得屋企喇。",
+    "佢唔會要我去嘅。",
+    "佢冇要我去。",
+    "呢啲藥丸係唔係醫生要你食㗎？",
+    "佢唔舒服，所以唔去得。",
+    "佢發燒，所以唔去得。",
+    "佢傷風，所以唔去得。",
+    "佢頭痛，所以唔去得。",
+    "佢有病，所以唔去得。",
+    "佢病咗，所以唔去得。",
+    "佢跌親，所以唔去得。",
+    "初初我仲以為好危險添。",
+    "收尾醫生就話返得屋企喇。",
+    "我女朋友俾車撞親，入咗醫院呀。"
+  ],
+  "goals": {
+    "conversational": [
+      "听懂并跟读询问伤势和说明医生嘱咐的对话。",
+      "能用粤语说明某人因为不舒服或有事而没能去。",
+      "掌握用“以为”“添”等词补充语气和态度。"
+    ],
+    "grammar": [
+      "掌握“要 + 某人 + 动词”表示让别人做某事。",
+      "学会用“所以”连接原因和结果，使用“唔去得”表示不能去。",
+      "注意粤语否定词“唔”和完成体“咗”的用法。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "以為",
+      "id": "w:以為",
+      "jyutping": "ji5 wai4",
+      "gloss": "以为；误以为",
+      "pos": "动词",
+      "audio": "word-ji5-wai4"
+    },
+    {
+      "surface": "佢傷風，所以唔去得。",
+      "id": "w:佢傷風，所以唔去得。",
+      "jyutping": "keoi5 soeng1 fung1 so2 ji5 m4 heoi3 dak1",
+      "gloss": "他伤风了，所以去不了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-ab629b09f8"
+    },
+    {
+      "surface": "佢冇要我去。",
+      "id": "w:佢冇要我去。",
+      "jyutping": "keoi5 mou5 jiu3 ngo5 heoi3",
+      "gloss": "他没有要我去。",
+      "pos": "句子",
+      "audio": "fsi29c-s-6773dd473a"
+    },
+    {
+      "surface": "佢唔會要我去嘅。",
+      "id": "w:佢唔會要我去嘅。",
+      "jyutping": "keoi5 m4 wui5 jiu3 ngo5 heoi3 ge3",
+      "gloss": "他不会要我去的。",
+      "pos": "句子",
+      "audio": "fsi29c-s-f812424ef9"
+    },
+    {
+      "surface": "佢唔舒服，所以唔去得。",
+      "id": "w:佢唔舒服，所以唔去得。",
+      "jyutping": "keoi5 m4 syu1 fuk6 so2 ji5 m4 heoi3 dak1",
+      "gloss": "他不舒服，所以去不了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-7abca274f9"
+    },
+    {
+      "surface": "佢有病，所以唔去得。",
+      "id": "w:佢有病，所以唔去得。",
+      "jyutping": "keoi5 jau5 beng6 so2 ji5 m4 heoi3 dak1",
+      "gloss": "他生病了，所以去不了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-08dd99bf82"
+    },
+    {
+      "surface": "佢病咗，所以唔去得。",
+      "id": "w:佢病咗，所以唔去得。",
+      "jyutping": "keoi5 beng6 zo2 so2 ji5 m4 heoi3 dak1",
+      "gloss": "他病了，所以去不了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-f3aab137fe"
+    },
+    {
+      "surface": "佢發燒，所以唔去得。",
+      "id": "w:佢發燒，所以唔去得。",
+      "jyutping": "keoi5 faat3 siu1 so2 ji5 m4 heoi3 dak1",
+      "gloss": "他发烧了，所以去不了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-bec63365dc"
+    },
+    {
+      "surface": "佢跌親，所以唔去得。",
+      "id": "w:佢跌親，所以唔去得。",
+      "jyutping": "keoi5 dit3 can1 so2 ji5 m4 heoi3 dak1",
+      "gloss": "她摔伤了，所以去不了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-19961abdd9"
+    },
+    {
+      "surface": "佢頭痛，所以唔去得。",
+      "id": "w:佢頭痛，所以唔去得。",
+      "jyutping": "keoi5 tau4 tung3 so2 ji5 m4 heoi3 dak1",
+      "gloss": "他头痛，所以去不了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-efb39e226f"
+    },
+    {
+      "surface": "冇危險吖嘛？",
+      "id": "w:冇危險吖嘛？",
+      "jyutping": "mou5 ngai4 him2 aa1 maa3",
+      "gloss": "没有危险，对吧？",
+      "pos": "句子",
+      "audio": "fsi29c-s-4c205f77e9"
+    },
+    {
+      "surface": "冇！初初我仲以為好危險添。",
+      "id": "w:冇！初初我仲以為好危險添。",
+      "jyutping": "mou5 co1 co1 ngo5 zung6 ji5 wai4 hou2 ngai4 him2 tim1",
+      "gloss": "没有！起初我还以为很危险呢。",
+      "pos": "句子",
+      "audio": "fsi29c-s-265fcc84db"
+    },
+    {
+      "surface": "初初我仲以為好危險添。",
+      "id": "w:初初我仲以為好危險添。",
+      "jyutping": "co1 co1 ngo5 zung6 ji5 wai4 hou2 ngai4 him2 tim1",
+      "gloss": "起初我还以为很危险呢。",
+      "pos": "句子",
+      "audio": "fsi29c-s-280843baab"
+    },
+    {
+      "surface": "呢啲藥丸係唔係醫生要你食㗎？",
+      "id": "w:呢啲藥丸係唔係醫生要你食㗎？",
+      "jyutping": "ni1 di1 joek6 jyun2 hai6 m4 hai6 ji1 sang1 jiu3 nei5 sik6 gaa3",
+      "gloss": "这些药丸是不是医生要你吃的？",
+      "pos": "句子",
+      "audio": "fsi29c-s-f1aabedf58"
+    },
+    {
+      "surface": "唔舒服",
+      "id": "w:唔舒服",
+      "jyutping": "m4 syu1 fuk6",
+      "gloss": "不舒服",
+      "pos": "形容词",
+      "audio": "word-m4-syu1-fuk6"
+    },
+    {
+      "surface": "屋企",
+      "id": "w:屋企",
+      "jyutping": "uk1 kei2",
+      "gloss": "家",
+      "pos": "名词",
+      "audio": "word-uk1-kei2"
+    },
+    {
+      "surface": "得閒",
+      "id": "w:得閒",
+      "jyutping": "dak1 haan4",
+      "gloss": "有空；空闲",
+      "pos": "形容词",
+      "audio": "word-dak1-haan4"
+    },
+    {
+      "surface": "我女朋友俾車撞親，入咗醫院呀。",
+      "id": "w:我女朋友俾車撞親，入咗醫院呀。",
+      "jyutping": "ngo5 neoi5 pang4 jau5 bei2 ce1 zong6 can1 jap6 zo2 ji1 jyun2 aa3",
+      "gloss": "我女朋友被车撞了，进了医院。",
+      "pos": "句子",
+      "audio": "fsi29c-s-96272642eb"
+    },
+    {
+      "surface": "收尾敷咗藥，醫生就話返得屋企喇。",
+      "id": "w:收尾敷咗藥，醫生就話返得屋企喇。",
+      "jyutping": "sau1 mei5 fu1 zo2 joek6 ji1 sang1 zau6 waa6 faan1 dak1 uk1 kei2 laa3",
+      "gloss": "最后敷了药，医生说可以回家了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-24a0675465"
+    },
+    {
+      "surface": "收尾醫生就話返得屋企喇。",
+      "id": "w:收尾醫生就話返得屋企喇。",
+      "jyutping": "sau1 mei5 ji1 sang1 zau6 waa6 faan1 dak1 uk1 kei2 laa3",
+      "gloss": "最后医生就说她可以回家了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-3c177b8056"
+    },
+    {
+      "surface": "添",
+      "id": "w:添",
+      "jyutping": "tim1",
+      "gloss": "句末语气词，表示出乎意料",
+      "pos": "助词",
+      "audio": "word-tim1"
+    },
+    {
+      "surface": "病",
+      "id": "w:病",
+      "jyutping": "beng6",
+      "gloss": "生病；病",
+      "pos": "形容词",
+      "audio": "word-beng6"
+    },
+    {
+      "surface": "醫生",
+      "id": "w:醫生",
+      "jyutping": "ji1 sang1",
+      "gloss": "医生",
+      "pos": "名词",
+      "audio": "word-ji1-sang1"
+    },
+    {
+      "surface": "頭痛",
+      "id": "w:頭痛",
+      "jyutping": "tau4 tung3",
+      "gloss": "头痛；头疼",
+      "pos": "动词",
+      "audio": "word-tau4-tung3"
+    }
+  ],
+  "alignments": {
+    "醫生": [
+      "醫生"
+    ],
+    "以為": [
+      "以為"
+    ],
+    "添": [
+      "添"
+    ],
+    "病": [
+      "病"
+    ],
+    "頭痛": [
+      "頭痛"
+    ],
+    "屋企": [
+      "屋企"
+    ],
+    "唔舒服": [
+      "唔舒服"
+    ],
+    "得閒": [
+      "得閒"
+    ],
+    "冇危險吖嘛？": [
+      "冇危險吖嘛？"
+    ],
+    "冇！初初我仲以為好危險添。": [
+      "冇！初初我仲以為好危險添。"
+    ],
+    "收尾敷咗藥，醫生就話返得屋企喇。": [
+      "收尾敷咗藥，醫生就話返得屋企喇。"
+    ],
+    "佢唔會要我去嘅。": [
+      "佢唔會要我去嘅。"
+    ],
+    "佢冇要我去。": [
+      "佢冇要我去。"
+    ],
+    "呢啲藥丸係唔係醫生要你食㗎？": [
+      "呢啲藥丸係唔係醫生要你食㗎？"
+    ],
+    "佢唔舒服，所以唔去得。": [
+      "佢唔舒服，所以唔去得。"
+    ],
+    "佢發燒，所以唔去得。": [
+      "佢發燒，所以唔去得。"
+    ],
+    "佢傷風，所以唔去得。": [
+      "佢傷風，所以唔去得。"
+    ],
+    "佢頭痛，所以唔去得。": [
+      "佢頭痛，所以唔去得。"
+    ],
+    "佢有病，所以唔去得。": [
+      "佢有病，所以唔去得。"
+    ],
+    "佢病咗，所以唔去得。": [
+      "佢病咗，所以唔去得。"
+    ],
+    "佢跌親，所以唔去得。": [
+      "佢跌親，所以唔去得。"
+    ],
+    "初初我仲以為好危險添。": [
+      "初初我仲以為好危險添。"
+    ],
+    "收尾醫生就話返得屋企喇。": [
+      "收尾醫生就話返得屋企喇。"
+    ],
+    "我女朋友俾車撞親，入咗醫院呀。": [
+      "我女朋友俾車撞親，入咗醫院呀。"
+    ]
+  },
+  "charGlosses": {}
+}

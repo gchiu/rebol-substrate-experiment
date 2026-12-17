@@ -1,0 +1,363 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-30-day-02",
+  "bundle": "mandarin-intermediate-30-day-02",
+  "lessonTitle": "中级第 39 课：越……越……",
+  "objective": "本课学习用“越＋动词＋越＋形容词”和“越＋形容词＋越＋形容词”表示程度随动作或情况加深，并练习用不同动词引出猜测、印象和听来的消息。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "一定",
+    "以為",
+    "嗰個",
+    "眼瞓",
+    "細路",
+    "落雨",
+    "覺得",
+    "廣東話"
+  ],
+  "substitutionVariants": [
+    "佢越講越流利。",
+    "佢越坐越攰。",
+    "佢越學越難。",
+    "佢越飲越頸渴。",
+    "佢越睇越眼瞓。",
+    "越快越好。",
+    "越食越好味。",
+    "越行越遠。",
+    "越講越大聲。",
+    "我估佢一定唔嚟。",
+    "我以為佢一定唔嚟。",
+    "我話佢一定唔嚟。",
+    "我覺得佢一定唔嚟。",
+    "我怕佢一定唔嚟。",
+    "我聽聞佢一定唔嚟。",
+    "我估會落雨。",
+    "嗰個細路越嚟越懶。",
+    "你越講廣東話越流利。",
+    "佢嘅病越嚟越危險。"
+  ],
+  "goals": {
+    "conversational": [
+      "能描述情况随着动作持续而发生变化。",
+      "能表达猜测、原先的判断或听来的消息。"
+    ],
+    "grammar": [
+      "掌握“越＋动词＋越＋形容词”的用法。",
+      "会用“估、以為、話、覺得、怕、聽聞”等动词引出判断。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "一定",
+      "id": "w:一定",
+      "jyutping": "jat1 ding6",
+      "gloss": "一定；必定",
+      "pos": "副词",
+      "audio": "word-jat1-ding6"
+    },
+    {
+      "surface": "以為",
+      "id": "w:以為",
+      "jyutping": "ji5 wai4",
+      "gloss": "以为；误以为",
+      "pos": "动词",
+      "audio": "word-ji5-wai4"
+    },
+    {
+      "surface": "你越講廣東話越流利。",
+      "id": "w:你越講廣東話越流利。",
+      "jyutping": "nei5 jyut6 gong2 gwong2 dung1 waa2 jyut6 lau4 leoi6",
+      "gloss": "你粤语说得越多就越流利。",
+      "pos": "句子",
+      "audio": "fsi30c-s-902a281516"
+    },
+    {
+      "surface": "佢嘅病越嚟越危險。",
+      "id": "w:佢嘅病越嚟越危險。",
+      "jyutping": "keoi5 ge3 beng6 jyut6 lai4 jyut6 ngai4 him2",
+      "gloss": "他的病越来越危险。",
+      "pos": "句子",
+      "audio": "fsi30c-s-74a723fe80"
+    },
+    {
+      "surface": "佢越坐越攰。",
+      "id": "w:佢越坐越攰。",
+      "jyutping": "keoi5 jyut6 co5 jyut6 gui6",
+      "gloss": "他越坐越累。",
+      "pos": "句子",
+      "audio": "fsi30c-s-5b5ae852ac"
+    },
+    {
+      "surface": "佢越學越難。",
+      "id": "w:佢越學越難。",
+      "jyutping": "keoi5 jyut6 hok6 jyut6 naan4",
+      "gloss": "他越学越难。",
+      "pos": "句子",
+      "audio": "fsi30c-s-d352769b6f"
+    },
+    {
+      "surface": "佢越睇越眼瞓。",
+      "id": "w:佢越睇越眼瞓。",
+      "jyutping": "keoi5 jyut6 tai2 jyut6 ngaan5 fan3",
+      "gloss": "他越看越困。",
+      "pos": "句子",
+      "audio": "fsi30c-s-ed4bce9a75"
+    },
+    {
+      "surface": "佢越講越流利。",
+      "id": "w:佢越講越流利。",
+      "jyutping": "keoi5 jyut6 gong2 jyut6 lau4 leoi6",
+      "gloss": "他越说越流利。",
+      "pos": "句子",
+      "audio": "fsi30c-s-4d01129cba"
+    },
+    {
+      "surface": "佢越飲越頸渴。",
+      "id": "w:佢越飲越頸渴。",
+      "jyutping": "keoi5 jyut6 jam2 jyut6 geng2 hot3",
+      "gloss": "他越喝越口渴。",
+      "pos": "句子",
+      "audio": "fsi30c-s-4ab2dcd203"
+    },
+    {
+      "surface": "嗰個",
+      "id": "w:嗰個",
+      "jyutping": "go2 go3",
+      "gloss": "那个",
+      "pos": "determiner",
+      "audio": "word-go2-go3"
+    },
+    {
+      "surface": "嗰個細路越嚟越懶。",
+      "id": "w:嗰個細路越嚟越懶。",
+      "jyutping": "go2 go3 sai3 lou6 jyut6 lai4 jyut6 laan5",
+      "gloss": "那个孩子越来越懒。",
+      "pos": "句子",
+      "audio": "fsi30c-s-b172c5329d"
+    },
+    {
+      "surface": "廣東話",
+      "id": "w:廣東話",
+      "jyutping": "gwong2 dung1 waa2",
+      "gloss": "广东话；粤语",
+      "pos": "名词",
+      "audio": "word-gwong2-dung1-waa2"
+    },
+    {
+      "surface": "我以為佢一定唔嚟。",
+      "id": "w:我以為佢一定唔嚟。",
+      "jyutping": "ngo5 ji5 wai4 keoi5 jat1 ding6 m4 lai4",
+      "gloss": "我以为他肯定不会来。",
+      "pos": "句子",
+      "audio": "fsi30c-s-93cadb6329"
+    },
+    {
+      "surface": "我估佢一定唔嚟。",
+      "id": "w:我估佢一定唔嚟。",
+      "jyutping": "ngo5 gu2 keoi5 jat1 ding6 m4 lai4",
+      "gloss": "我猜他肯定不会来。",
+      "pos": "句子",
+      "audio": "fsi30c-s-b2f192f7f0"
+    },
+    {
+      "surface": "我估會落雨。",
+      "id": "w:我估會落雨。",
+      "jyutping": "ngo5 gu2 wui5 lok6 jyu5",
+      "gloss": "我猜会下雨。",
+      "pos": "句子",
+      "audio": "fsi30c-s-79b017cefc"
+    },
+    {
+      "surface": "我怕佢一定唔嚟。",
+      "id": "w:我怕佢一定唔嚟。",
+      "jyutping": "ngo5 paa3 keoi5 jat1 ding6 m4 lai4",
+      "gloss": "我担心他肯定不会来。",
+      "pos": "句子",
+      "audio": "fsi30c-s-f6589445da"
+    },
+    {
+      "surface": "我聽聞佢一定唔嚟。",
+      "id": "w:我聽聞佢一定唔嚟。",
+      "jyutping": "ngo5 teng1 man4 keoi5 jat1 ding6 m4 lai4",
+      "gloss": "我听说他肯定不会来。",
+      "pos": "句子",
+      "audio": "fsi30c-s-4ca1b728c8"
+    },
+    {
+      "surface": "我覺得佢一定唔嚟。",
+      "id": "w:我覺得佢一定唔嚟。",
+      "jyutping": "ngo5 gok3 dak1 keoi5 jat1 ding6 m4 lai4",
+      "gloss": "我觉得他肯定不会来。",
+      "pos": "句子",
+      "audio": "fsi30c-s-90fa251eba"
+    },
+    {
+      "surface": "我話佢一定唔嚟。",
+      "id": "w:我話佢一定唔嚟。",
+      "jyutping": "ngo5 waa6 keoi5 jat1 ding6 m4 lai4",
+      "gloss": "我说他肯定不会来。",
+      "pos": "句子",
+      "audio": "fsi30c-s-6391166feb"
+    },
+    {
+      "surface": "眼瞓",
+      "id": "w:眼瞓",
+      "jyutping": "ngaan5 fan3",
+      "gloss": "困；想睡觉",
+      "pos": "形容词",
+      "audio": "word-ngaan5-fan3"
+    },
+    {
+      "surface": "細路",
+      "id": "w:細路",
+      "jyutping": "sai3 lou6",
+      "gloss": "孩子；小孩",
+      "pos": "名词",
+      "audio": "word-sai3-lou6"
+    },
+    {
+      "surface": "落雨",
+      "id": "w:落雨",
+      "jyutping": "lok6 jyu5",
+      "gloss": "下雨",
+      "pos": "动词",
+      "audio": "word-lok6-jyu5"
+    },
+    {
+      "surface": "覺得",
+      "id": "w:覺得",
+      "jyutping": "gok3 dak1",
+      "gloss": "觉得；认为",
+      "pos": "动词",
+      "audio": "word-gok3-dak1"
+    },
+    {
+      "surface": "越快越好。",
+      "id": "w:越快越好。",
+      "jyutping": "jyut6 faai3 jyut6 hou2",
+      "gloss": "越快越好。",
+      "pos": "句子",
+      "audio": "fsi30c-s-56066213da"
+    },
+    {
+      "surface": "越行越遠。",
+      "id": "w:越行越遠。",
+      "jyutping": "jyut6 haang4 jyut6 jyun5",
+      "gloss": "越走越远。",
+      "pos": "句子",
+      "audio": "fsi30c-s-98df54ba19"
+    },
+    {
+      "surface": "越講越大聲。",
+      "id": "w:越講越大聲。",
+      "jyutping": "jyut6 gong2 jyut6 daai6 seng1",
+      "gloss": "越说越大声。",
+      "pos": "句子",
+      "audio": "fsi30c-s-45ebfec26d"
+    },
+    {
+      "surface": "越食越好味。",
+      "id": "w:越食越好味。",
+      "jyutping": "jyut6 sik6 jyut6 hou2 mei6",
+      "gloss": "越吃越好吃。",
+      "pos": "句子",
+      "audio": "fsi30c-s-884a7361f0"
+    }
+  ],
+  "alignments": {
+    "一定": [
+      "一定"
+    ],
+    "以為": [
+      "以為"
+    ],
+    "嗰個": [
+      "嗰個"
+    ],
+    "眼瞓": [
+      "眼瞓"
+    ],
+    "細路": [
+      "細路"
+    ],
+    "落雨": [
+      "落雨"
+    ],
+    "覺得": [
+      "覺得"
+    ],
+    "廣東話": [
+      "廣東話"
+    ],
+    "佢越講越流利。": [
+      "佢越講越流利。"
+    ],
+    "佢越坐越攰。": [
+      "佢越坐越攰。"
+    ],
+    "佢越學越難。": [
+      "佢越學越難。"
+    ],
+    "佢越飲越頸渴。": [
+      "佢越飲越頸渴。"
+    ],
+    "佢越睇越眼瞓。": [
+      "佢越睇越眼瞓。"
+    ],
+    "越快越好。": [
+      "越快越好。"
+    ],
+    "越食越好味。": [
+      "越食越好味。"
+    ],
+    "越行越遠。": [
+      "越行越遠。"
+    ],
+    "越講越大聲。": [
+      "越講越大聲。"
+    ],
+    "我估佢一定唔嚟。": [
+      "我估佢一定唔嚟。"
+    ],
+    "我以為佢一定唔嚟。": [
+      "我以為佢一定唔嚟。"
+    ],
+    "我話佢一定唔嚟。": [
+      "我話佢一定唔嚟。"
+    ],
+    "我覺得佢一定唔嚟。": [
+      "我覺得佢一定唔嚟。"
+    ],
+    "我怕佢一定唔嚟。": [
+      "我怕佢一定唔嚟。"
+    ],
+    "我聽聞佢一定唔嚟。": [
+      "我聽聞佢一定唔嚟。"
+    ],
+    "我估會落雨。": [
+      "我估會落雨。"
+    ],
+    "嗰個細路越嚟越懶。": [
+      "嗰個細路越嚟越懶。"
+    ],
+    "你越講廣東話越流利。": [
+      "你越講廣東話越流利。"
+    ],
+    "佢嘅病越嚟越危險。": [
+      "佢嘅病越嚟越危險。"
+    ]
+  },
+  "charGlosses": {}
+}

@@ -1,0 +1,654 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-25-day-08",
+  "bundleHash": "d1604ac9",
+  "goals": {
+    "conversational": [
+      "听懂并回答深夜对话里的问题。",
+      "用粤语完成“用粤语表达”的句子和简短听力练习。",
+      "扮演妈妈和儿子，完成整段对话。"
+    ],
+    "grammar": [
+      "综合运用“以為、雖然…但係…、形容词＋哋、建议句式和如果唔係”。",
+      "在对话中自然使用疑问词任指和简短回应。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "以為",
+          "audio": "word-ji5-wai4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是以为；误以为。请跟读一遍，注意声调。",
+          "audio": "nar-zh-18cd09795b"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然",
+          "audio": "word-seoi1-jin4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是虽然。请跟读一遍，注意声调。",
+          "audio": "nar-zh-0946fd4dcf"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "仲未",
+          "audio": "word-zung6-mei6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是还没有；仍然没有。请跟读一遍，注意声调。",
+          "audio": "nar-zh-84ca21944a"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "眼瞓",
+          "audio": "word-ngaan5-fan3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是困；想睡觉。请跟读一遍，注意声调。",
+          "audio": "nar-zh-9eab6084f4"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "細佬",
+          "audio": "word-sai3-lou2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是弟弟。请跟读一遍，注意声调。",
+          "audio": "nar-zh-05eed5493b"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "雪櫃",
+          "audio": "word-syut3-gwai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是冰箱。请跟读一遍，注意声调。",
+          "audio": "nar-zh-75e19fe10d"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "肚餓",
+          "audio": "word-tou5-ngo6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是肚子饿。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8cf6dfe2e4"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "閂門",
+          "audio": "word-saan1-mun4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是关门；打烊。请跟读一遍，注意声调。",
+          "audio": "nar-zh-1efb9aedd5"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "今天把第二十五课的内容综合起来练习。",
+          "audio": "nar-zh-2ece4716b2"
+        },
+        {
+          "lang": "zh",
+          "text": "你会再听一遍深夜对话，回答用粤语表达的题目，并做一段简短听力。",
+          "audio": "nar-zh-5a269dfe9f"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "复习几个重点：表示误以为的动词、表示转折的连词、让形容词程度变轻的后缀、表示建议和否则的句式。",
+          "audio": "nar-zh-dbb68a7408"
+        },
+        {
+          "lang": "zh",
+          "text": "还要复习疑问词不表示疑问而表示任指的用法。",
+          "audio": "nar-zh-0996a602cb"
+        },
+        {
+          "lang": "yue",
+          "text": "以為。",
+          "audio": "nar-yue-7169b6af83"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然…但係…。",
+          "audio": "nar-yue-9fd295a1a1"
+        },
+        {
+          "lang": "yue",
+          "text": "餓餓哋。",
+          "audio": "nar-yue-c89ad6de19"
+        },
+        {
+          "lang": "yue",
+          "text": "如果唔係。",
+          "audio": "nar-yue-22a0fe68a1"
+        },
+        {
+          "lang": "yue",
+          "text": "邊度都得。",
+          "audio": "邊度都得。"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基础对话第一部分，请听这段深夜里的对话。",
+          "audio": "nar-zh-25eb76b4ca"
+        },
+        {
+          "lang": "yue",
+          "text": "你肚餓呀？",
+          "audio": "你肚餓呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲餓餓哋。",
+          "audio": "有啲餓餓哋。"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基础对话第二部分，继续听儿子和妈妈的对话。",
+          "audio": "nar-zh-642717319f"
+        },
+        {
+          "lang": "yue",
+          "text": "咁掉咗佢啦。",
+          "audio": "咁掉咗佢啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "啲紅蘋果又爽又甜——食個啦。",
+          "audio": "nar-yue-b6259ffca1"
+        },
+        {
+          "lang": "yue",
+          "text": "好呀。",
+          "audio": "nar-yue-db25319f50"
+        },
+        {
+          "lang": "yue",
+          "text": "係咯。",
+          "audio": "nar-yue-0b50dd4470"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基础对话第三部分，请听妈妈和儿子继续商量第二天叫起床的时间。",
+          "audio": "nar-zh-8785f5b4a6"
+        },
+        {
+          "lang": "yue",
+          "text": "聽日唔使咁早叫我。",
+          "audio": "nar-yue-26f705d600"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾點起身，就幾點叫我啦。",
+          "audio": "你幾點起身，就幾點叫我啦。"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回答，是谁以为对方已经去睡觉了。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-3dc48f8f49"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回答，妈妈为什么睡不着。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-ec7753df04"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语表达：请先自己用粤语回答，再查看答案。",
+          "audio": "nar-zh-7894447968"
+        },
+        {
+          "lang": "zh",
+          "text": "示范句只是其中一种可能的说法。",
+          "audio": "nar-zh-c646ffc371"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，今天天气非常热。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-aa0cc2e31e"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，他的弟弟到现在还没有结婚。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-859ff7e42e"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问，你们几点打烊。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-f33cb57b37"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，赶快去取点钱，否则就没有钱付给帮佣了。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-3629bdf608"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方，为什么这么早便起床。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-86ba036b0e"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方，更喜欢两种菜里的哪一种。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-47af328819"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方是不是想喝水。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-75ae2ea7ad"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "回应部分：请听三个常用回应，分别表示我也这么说、那就扔掉吧，以及我还以为他已经结婚了。",
+          "audio": "nar-zh-e6fdd1edcf"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回应，说自己也是这么想、这么说。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-c2693e59ab"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回应，既然这样那就把它丢掉。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-b5a968ef1d"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回应，说自己原先误会他已经成家了。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-150f5c94d7"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回应，说我们五点半打烊。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-43e662f147"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回应，那就别吃它了。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-ae5fe72dbb"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回应，说对方讲得对，并且明天是月初一号。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-859de286ac"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演：完整演一遍深夜对话。",
+          "audio": "nar-zh-e9a7e53633"
+        },
+        {
+          "lang": "zh",
+          "text": "妈妈正在看书，儿子走进来；请用上表示误以为、转折、食物和建议的词语和句式，然后交换角色。",
+          "audio": "nar-zh-cd91a4a79f"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演妈妈：请用粤语说，自己原先猜对方已经去睡觉了，其实并没有。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-8706d108a8"
+        }
+      ]
+    },
+    {
+      "slide": 42,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演儿子：请用粤语问，对方怎么到现在还没有睡。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-8b380f6b58"
+        }
+      ]
+    },
+    {
+      "slide": 43,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演妈妈：请用粤语说，自己虽然很困，却睡不着。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-45639b019f"
+        }
+      ]
+    },
+    {
+      "slide": 44,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演儿子：请用粤语劝妈妈早点休息，否则明天会精力不足。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-a6b6c4ca9c"
+        }
+      ]
+    },
+    {
+      "slide": 45,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "个人回答：示范句说自己虽然上班很忙，但每天都听粤语；晚上有点饿，就吃一个苹果。",
+          "audio": "nar-zh-2f0b06ba54"
+        },
+        {
+          "lang": "zh",
+          "text": "请说两件关于你这周的真实事情。",
+          "audio": "nar-zh-ae4f65c78f"
+        }
+      ]
+    },
+    {
+      "slide": 46,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用第二十五课学过的句式，说两件关于你这周的真实事情。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-d72d5da6be"
+        }
+      ]
+    }
+  ]
+}

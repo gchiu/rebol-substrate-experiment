@@ -1,0 +1,355 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-26-day-08",
+  "bundle": "mandarin-intermediate-26-day-08",
+  "lessonTitle": "中级第 16 课：综合练习",
+  "objective": "听懂完整的厨师面试对话，回答粤语理解问题，并角色扮演整段面试。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "介紹信",
+    "身份證",
+    "有冇",
+    "人工",
+    "幾多",
+    "幾時",
+    "上工",
+    "啱唔啱"
+  ],
+  "substitutionVariants": [
+    "一個女人嚟見工做廚師。",
+    "介紹信同身份證。",
+    "第二個工人負責。",
+    "我嚟見黃先生。",
+    "媽媽，我喺學校呀，你可唔可以嚟接我呀？",
+    "我整緊晚飯——你搭巴士返屋企啦。",
+    "等我寫完呢封介紹信，我就去。",
+    "邊個負責整打字機呀？",
+    "有間公司負責㗎。",
+    "佢而家嚟緊㗎喇。",
+    "佢而家打緊電話，你坐吓先啦。",
+    "你有冇帶介紹信同身份證嚟呀？",
+    "有。嗱，唔該你睇吓啦。",
+    "咁嘅工啱唔啱你呢？",
+    "得——冇所謂嘅。",
+    "咁，你要幾多錢人工呢？",
+    "四百啦。",
+    "我屋企人負責煮飯，我負責洗碗；如果整壞咗嘢，我會負責。"
+  ],
+  "goals": {
+    "conversational": [
+      "听懂完整的面试对话，抓住人物、文件、工作和待遇等信息。",
+      "能回答关于面试内容的理解问题。",
+      "能用粤语完成“我来见黄先生”等常用表达。",
+      "能角色扮演黄太太和求职者的整段面试对话。"
+    ],
+    "grammar": [
+      "综合运用“有冇”“幾多”“幾時”“啱唔啱”等问句表达。",
+      "巩固“負責”“整壞”“壞咗”等与事务和责任有关的说法。",
+      "复习完成体“咗”、进行体“緊”和句尾语气词。",
+      "注意粤语“見工、人工、上工、返屋企”等与普通话不同的词汇。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "一個女人嚟見工做廚師。",
+      "id": "w:一個女人嚟見工做廚師。",
+      "jyutping": "jat1 go3 neoi5 jan4 lai4 gin3 gung1 zou6 ceoi4 si1",
+      "gloss": "一个女人来应聘厨师。",
+      "pos": "句子",
+      "audio": "fsi26c-s-f966e170aa"
+    },
+    {
+      "surface": "上工",
+      "id": "w:上工",
+      "jyutping": "soeng5 gung1",
+      "gloss": "上工；开始上班",
+      "pos": "动词",
+      "audio": "word-soeng5-gung1"
+    },
+    {
+      "surface": "人工",
+      "id": "w:人工",
+      "jyutping": "jan4 gung1",
+      "gloss": "工资",
+      "pos": "名词",
+      "audio": "word-jan4-gung1"
+    },
+    {
+      "surface": "介紹信",
+      "id": "w:介紹信",
+      "jyutping": "gaai3 siu6 seon3",
+      "gloss": "推荐信",
+      "pos": "名词",
+      "audio": "word-gaai3-siu6-seon3"
+    },
+    {
+      "surface": "介紹信同身份證。",
+      "id": "w:介紹信同身份證。",
+      "jyutping": "gaai3 siu6 seon3 tung4 san1 fan6 zing3",
+      "gloss": "推荐信和身份证。",
+      "pos": "句子",
+      "audio": "fsi26c-s-58d82d5ccc"
+    },
+    {
+      "surface": "你有冇帶介紹信同身份證嚟呀？",
+      "id": "w:你有冇帶介紹信同身份證嚟呀？",
+      "jyutping": "nei5 jau5 mou5 daai3 gaai3 siu6 seon3 tung4 san1 fan6 zing3 lai4 aa3",
+      "gloss": "你有没有带介绍信和身份证？",
+      "pos": "句子",
+      "audio": "你有冇帶介紹信同身份證嚟呀？"
+    },
+    {
+      "surface": "佢而家嚟緊㗎喇。",
+      "id": "w:佢而家嚟緊㗎喇。",
+      "jyutping": "keoi5 ji4 gaa1 lai4 gan2 gaa3 laa3",
+      "gloss": "他现在正在过来的路上。",
+      "pos": "句子",
+      "audio": "佢而家嚟緊㗎喇。"
+    },
+    {
+      "surface": "佢而家打緊電話，你坐吓先啦。",
+      "id": "w:佢而家打緊電話，你坐吓先啦。",
+      "jyutping": "keoi5 ji4 gaa1 daa2 gan2 din6 waa2 nei5 co5 haa5 sin1 laa1",
+      "gloss": "他现在正在打电话，请先坐一会儿。",
+      "pos": "句子",
+      "audio": "佢而家打緊電話，你坐吓先啦。"
+    },
+    {
+      "surface": "咁嘅工啱唔啱你呢？",
+      "id": "w:咁嘅工啱唔啱你呢？",
+      "jyutping": "gam2 ge3 gung1 ngaam1 m4 ngaam1 nei5 ne1",
+      "gloss": "这种工作适不适合你？",
+      "pos": "句子",
+      "audio": "咁嘅工啱唔啱你呢？"
+    },
+    {
+      "surface": "咁，你要幾多錢人工呢？",
+      "id": "w:咁，你要幾多錢人工呢？",
+      "jyutping": "gam2 nei5 jiu3 gei2 do1 cin2 jan4 gung1 ne1",
+      "gloss": "那么，你想要多少工资？",
+      "pos": "句子",
+      "audio": "咁，你要幾多錢人工呢？"
+    },
+    {
+      "surface": "啱唔啱",
+      "id": "w:啱唔啱",
+      "jyutping": "ngaam1 m4 ngaam1",
+      "gloss": "合不合适；对不对",
+      "pos": "短语",
+      "audio": "word-ngaam1-m4-ngaam1"
+    },
+    {
+      "surface": "四百啦。",
+      "id": "w:四百啦。",
+      "jyutping": "sei3 baak3 laa1",
+      "gloss": "四百。",
+      "pos": "句子",
+      "audio": "四百啦。"
+    },
+    {
+      "surface": "媽媽，我喺學校呀，你可唔可以嚟接我呀？",
+      "id": "w:媽媽，我喺學校呀，你可唔可以嚟接我呀？",
+      "jyutping": "maa4 maa1 ngo5 hai2 hok6 haau6 aa3 nei5 ho2 m4 ho2 ji5 lai4 zip3 ngo5 aa3",
+      "gloss": "妈妈，我在学校，你可以来接我吗？",
+      "pos": "句子",
+      "audio": "媽媽，我喺學校呀，你可唔可以嚟接我呀？"
+    },
+    {
+      "surface": "幾多",
+      "id": "w:幾多",
+      "jyutping": "gei2 do1",
+      "gloss": "多少",
+      "pos": "question",
+      "audio": "word-gei2-do1"
+    },
+    {
+      "surface": "幾時",
+      "id": "w:幾時",
+      "jyutping": "gei2 si4",
+      "gloss": "什么时候",
+      "pos": "副词",
+      "audio": "word-gei2-si4"
+    },
+    {
+      "surface": "得——冇所謂嘅。",
+      "id": "w:得——冇所謂嘅。",
+      "jyutping": "dak1 mou5 so2 wai6 ge3",
+      "gloss": "可以，我没什么要求。",
+      "pos": "句子",
+      "audio": "得——冇所謂嘅。"
+    },
+    {
+      "surface": "我嚟見黃先生。",
+      "id": "w:我嚟見黃先生。",
+      "jyutping": "ngo5 lai4 gin3 wong4 sin1 saang1",
+      "gloss": "我来见黄先生。",
+      "pos": "句子",
+      "audio": "我嚟見黃先生。"
+    },
+    {
+      "surface": "我屋企人負責煮飯，我負責洗碗；如果整壞咗嘢，我會負責。",
+      "id": "w:我屋企人負責煮飯，我負責洗碗；如果整壞咗嘢，我會負責。",
+      "jyutping": "ngo5 uk1 kei2 jan4 fu6 zaak3 zyu2 faan6 ngo5 fu6 zaak3 sai2 wun2 jyu4 gwo2 zing2 waai6 zo2 je5 ngo5 wui5 fu6 zaak3",
+      "gloss": "我家里人负责做饭，我负责洗碗；如果我弄坏了东西，我会负责。",
+      "pos": "句子",
+      "audio": "fsi26c-s-1601ae2302"
+    },
+    {
+      "surface": "我整緊晚飯——你搭巴士返屋企啦。",
+      "id": "w:我整緊晚飯——你搭巴士返屋企啦。",
+      "jyutping": "ngo5 zing2 gan2 maan5 faan6 nei5 daap3 baa1 si2 faan1 uk1 kei2 laa1",
+      "gloss": "我正在做晚饭——你坐公交车回家吧。",
+      "pos": "句子",
+      "audio": "我整緊晚飯——你搭巴士返屋企啦。"
+    },
+    {
+      "surface": "有。嗱，唔該你睇吓啦。",
+      "id": "w:有。嗱，唔該你睇吓啦。",
+      "jyutping": "jau5 naa4 m4 goi1 nei5 tai2 haa5 laa1",
+      "gloss": "有，请看一下。",
+      "pos": "句子",
+      "audio": "有。嗱，唔該你睇吓啦。"
+    },
+    {
+      "surface": "有冇",
+      "id": "w:有冇",
+      "jyutping": "jau5 mou5",
+      "gloss": "有没有",
+      "pos": "动词短语",
+      "audio": "word-jau5-mou5"
+    },
+    {
+      "surface": "有間公司負責㗎。",
+      "id": "w:有間公司負責㗎。",
+      "jyutping": "jau5 gaan1 gung1 si1 fu6 zaak3 gaa3",
+      "gloss": "有一家公司负责。",
+      "pos": "句子",
+      "audio": "有間公司負責㗎。"
+    },
+    {
+      "surface": "第二個工人負責。",
+      "id": "w:第二個工人負責。",
+      "jyutping": "dai6 ji6 go3 gung1 jan4 fu6 zaak3",
+      "gloss": "另一个佣人负责。",
+      "pos": "句子",
+      "audio": "fsi26c-s-0af92251ed"
+    },
+    {
+      "surface": "等我寫完呢封介紹信，我就去。",
+      "id": "w:等我寫完呢封介紹信，我就去。",
+      "jyutping": "dang2 ngo5 se2 jyun4 ni1 fung1 gaai3 siu6 seon3 ngo5 zau6 heoi3",
+      "gloss": "等我写完这封推荐信，我就去。",
+      "pos": "句子",
+      "audio": "等我寫完呢封介紹信，我就去。"
+    },
+    {
+      "surface": "身份證",
+      "id": "w:身份證",
+      "jyutping": "san1 fan2 zing3",
+      "gloss": "身份证",
+      "pos": "名词",
+      "audio": "word-san1-fan6-zing3"
+    },
+    {
+      "surface": "邊個負責整打字機呀？",
+      "id": "w:邊個負責整打字機呀？",
+      "jyutping": "bin1 go3 fu6 zaak3 zing2 daa2 zi6 gei1 aa3",
+      "gloss": "谁负责修打字机？",
+      "pos": "句子",
+      "audio": "邊個負責整打字機呀？"
+    }
+  ],
+  "alignments": {
+    "介紹信": [
+      "介紹信"
+    ],
+    "身份證": [
+      "身份證"
+    ],
+    "有冇": [
+      "有冇"
+    ],
+    "人工": [
+      "人工"
+    ],
+    "幾多": [
+      "幾多"
+    ],
+    "幾時": [
+      "幾時"
+    ],
+    "上工": [
+      "上工"
+    ],
+    "啱唔啱": [
+      "啱唔啱"
+    ],
+    "一個女人嚟見工做廚師。": [
+      "一個女人嚟見工做廚師。"
+    ],
+    "介紹信同身份證。": [
+      "介紹信同身份證。"
+    ],
+    "第二個工人負責。": [
+      "第二個工人負責。"
+    ],
+    "我嚟見黃先生。": [
+      "我嚟見黃先生。"
+    ],
+    "媽媽，我喺學校呀，你可唔可以嚟接我呀？": [
+      "媽媽，我喺學校呀，你可唔可以嚟接我呀？"
+    ],
+    "我整緊晚飯——你搭巴士返屋企啦。": [
+      "我整緊晚飯——你搭巴士返屋企啦。"
+    ],
+    "等我寫完呢封介紹信，我就去。": [
+      "等我寫完呢封介紹信，我就去。"
+    ],
+    "邊個負責整打字機呀？": [
+      "邊個負責整打字機呀？"
+    ],
+    "有間公司負責㗎。": [
+      "有間公司負責㗎。"
+    ],
+    "佢而家嚟緊㗎喇。": [
+      "佢而家嚟緊㗎喇。"
+    ],
+    "佢而家打緊電話，你坐吓先啦。": [
+      "佢而家打緊電話，你坐吓先啦。"
+    ],
+    "你有冇帶介紹信同身份證嚟呀？": [
+      "你有冇帶介紹信同身份證嚟呀？"
+    ],
+    "有。嗱，唔該你睇吓啦。": [
+      "有。嗱，唔該你睇吓啦。"
+    ],
+    "咁嘅工啱唔啱你呢？": [
+      "咁嘅工啱唔啱你呢？"
+    ],
+    "得——冇所謂嘅。": [
+      "得——冇所謂嘅。"
+    ],
+    "咁，你要幾多錢人工呢？": [
+      "咁，你要幾多錢人工呢？"
+    ],
+    "四百啦。": [
+      "四百啦。"
+    ],
+    "我屋企人負責煮飯，我負責洗碗；如果整壞咗嘢，我會負責。": [
+      "我屋企人負責煮飯，我負責洗碗；如果整壞咗嘢，我會負責。"
+    ]
+  },
+  "charGlosses": {}
+}

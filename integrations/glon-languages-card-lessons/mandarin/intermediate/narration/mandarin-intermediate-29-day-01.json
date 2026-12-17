@@ -1,0 +1,485 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-29-day-01",
+  "bundleHash": "bc6598fd",
+  "goals": {
+    "conversational": [
+      "听懂并跟读事故对话的开头，学会为迟到道歉和询问时间。",
+      "用粤语说明某人被车撞到、被送去医院等经过。",
+      "在角色扮演中完成道歉、解释和追问。"
+    ],
+    "grammar": [
+      "掌握“俾 + 施事 + 动词”的被动句式，动词形式不变。",
+      "注意粤语用“咗”表示动作完成，相当于普通话的“了”。",
+      "区分“撞親”和“整爛、打爛”等结果补语的用法。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "女朋友",
+          "audio": "word-neoi5-pang4-jau5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "醫院",
+          "audio": "word-ji1-jyun2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是医院。请跟读一遍，注意声调。",
+          "audio": "nar-zh-598596df49"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "電話",
+          "audio": "word-din6-waa2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是电话。请跟读一遍，注意声调。",
+          "audio": "nar-zh-49240e1dd4"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "鎖匙",
+          "audio": "word-so2-si4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是钥匙。请跟读一遍，注意声调。",
+          "audio": "nar-zh-7369e17a95"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "櫃桶",
+          "audio": "word-gwai6-tung2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是抽屉。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3ac90b735e"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "整爛",
+          "audio": "word-zing2-laan6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是弄坏；弄烂。请跟读一遍，注意声调。",
+          "audio": "nar-zh-bbcaad29fb"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "打爛",
+          "audio": "word-daa2-laan6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是打破；砸坏。请跟读一遍，注意声调。",
+          "audio": "nar-zh-80966b3836"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "遲到",
+          "audio": "word-ci4-dou3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是迟到。请跟读一遍，注意声调。",
+          "audio": "nar-zh-9544327f8b"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "何先生迟到赴约，见到张先生，说他的女友被车撞了。",
+          "audio": "nar-zh-22ddb50ea4"
+        },
+        {
+          "lang": "zh",
+          "text": "这一课学习用粤语说明某人遭遇了什么，以及怎样表达被动。",
+          "audio": "nar-zh-f47cd763b6"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语表达歉意，说张先生让您久等了。",
+          "audio": "nar-zh-29b13fb245"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "对方表示歉意时，请用粤语回答没关系。",
+          "audio": "nar-zh-b59a186c6d"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说自己担心已经出了什么事。",
+          "audio": "nar-zh-6179c3ee00"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说明：你知道对方很少迟到，因此担心出了什么事。",
+          "audio": "nar-zh-ac0fb01938"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语表示同意，说对方讲得对。",
+          "audio": "nar-zh-f2d472874f"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说明，说话人的女友被车撞到，随后去了医院。",
+          "audio": "nar-zh-c6e29754c4"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语惊讶地追问事情发生的时间。",
+          "audio": "nar-zh-14945805b6"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回答，事情就发生在刚才大家下班的时候。",
+          "audio": "nar-zh-42fa37241b"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "语法一：被动句用表示被动的词引出施事，动词形式不变。",
+          "audio": "nar-zh-f9f44261d0"
+        },
+        {
+          "lang": "zh",
+          "text": "例如孩子被车撞到，手表被人弄坏，主语都是承受动作的一方。",
+          "audio": "nar-zh-f7066ee931"
+        },
+        {
+          "lang": "yue",
+          "text": "個細路仔俾車撞親。",
+          "audio": "fsi29c-s-e5108c0a20"
+        },
+        {
+          "lang": "yue",
+          "text": "隻錶俾人整爛咗。",
+          "audio": "fsi29c-s-78da77980e"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用被动句式，用粤语说那个孩子被汽车撞到。",
+          "audio": "nar-zh-1c5c41c9c6"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用被动句式，用粤语说手表被人弄坏了。",
+          "audio": "nar-zh-ce5d063bb1"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用被动句式，用粤语说汤匙给别人弄坏了。",
+          "audio": "nar-zh-a34edf54d7"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用被动句式，用粤语说钥匙被人弄坏了。",
+          "audio": "nar-zh-0d0e6f29ec"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用被动句式，用粤语说抽屉被人砸坏了。",
+          "audio": "nar-zh-341d7b2f4b"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用被动句式，用粤语说电话被人摔坏了。",
+          "audio": "nar-zh-5bae590c66"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，用粤语组成句子，说明说话人的女友被车撞到并住进了医院。",
+          "audio": "nar-zh-ad04c39783"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演：先为迟到道歉，再说明女友被车撞到，并回答事情发生的时间，最后交换角色。",
+          "audio": "nar-zh-562d7e490c"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语为让对方久等而道歉。",
+          "audio": "nar-zh-14414603b1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-26-day-06",
+  "bundle": "mandarin-intermediate-26-day-06",
+  "lessonTitle": "中级第 14 课：整件、常常、一个人",
+  "objective": "学习用粤语说“整……”和“全都”，掌握常用频率副词，并用“一個人”表达独自做某事。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "一個人",
+    "點解",
+    "有時",
+    "通常",
+    "食飯",
+    "睇戲",
+    "細佬",
+    "工人"
+  ],
+  "substitutionVariants": [
+    "點解成件衫都邋遢晒㗎？",
+    "點解成塊布都邋遢晒㗎？",
+    "點解成封信都邋遢晒㗎？",
+    "我哋有時都食西餐嘅。",
+    "我哋久唔久都食西餐嘅。",
+    "我哋好多時都食西餐嘅。",
+    "我哋通常都食西餐嘅。",
+    "我阿哥好怕一個人食飯。",
+    "我家姐好怕一個人去山頂。",
+    "我細佬好怕一個人過海。",
+    "我哋有時都去旅行嘅。",
+    "我哋有時都打牌嘅。",
+    "我哋有時都飲啤酒嘅。",
+    "我工人好怕一個人出街。",
+    "我唔怕一個人食飯，但係我怕一個人睇戲。"
+  ],
+  "goals": {
+    "conversational": [
+      "学会询问为什么整件衣服、整块布或整封信都弄脏了。",
+      "学会用不同频率的说法谈论日常习惯。",
+      "学会表达自己或家人很怕独自做某件事。",
+      "能结合自身情况，说说自己怕什么、不怕什么。"
+    ],
+    "grammar": [
+      "掌握“成＋量词”表示“整……”的结构，以及“晒”表示“全都”的用法。",
+      "区分“有時、久唔久、好多時、通常”等频率副词。",
+      "掌握“好怕一個人……”表示“很怕独自……”的句式。",
+      "注意粤语“都”在频率句中的位置，以及“但係”表示转折。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "一個人",
+      "id": "w:一個人",
+      "jyutping": "jat1 go3 jan4",
+      "gloss": "一个人；独自",
+      "pos": "名词",
+      "audio": "word-jat1-go3-jan4"
+    },
+    {
+      "surface": "工人",
+      "id": "w:工人",
+      "jyutping": "gung1 jan4",
+      "gloss": "工人；佣人",
+      "pos": "名词",
+      "audio": "word-gung1-jan4"
+    },
+    {
+      "surface": "我哋久唔久都食西餐嘅。",
+      "id": "w:我哋久唔久都食西餐嘅。",
+      "jyutping": "ngo5 dei6 gau2 m4 gau2 dou1 sik6 sai1 caan1 ge3",
+      "gloss": "我们偶尔也吃西餐。",
+      "pos": "句子",
+      "audio": "fsi26c-s-8809b7b681"
+    },
+    {
+      "surface": "我哋好多時都食西餐嘅。",
+      "id": "w:我哋好多時都食西餐嘅。",
+      "jyutping": "ngo5 dei6 hou2 do1 si4 dou1 sik6 sai1 caan1 ge3",
+      "gloss": "我们常常也吃西餐。",
+      "pos": "句子",
+      "audio": "fsi26c-s-55dae4e59a"
+    },
+    {
+      "surface": "我哋有時都去旅行嘅。",
+      "id": "w:我哋有時都去旅行嘅。",
+      "jyutping": "ngo5 dei6 jau5 si4 dou1 heoi3 leoi5 hang4 ge3",
+      "gloss": "我们有时也去旅行。",
+      "pos": "句子",
+      "audio": "fsi26c-s-88ee071de7"
+    },
+    {
+      "surface": "我哋有時都打牌嘅。",
+      "id": "w:我哋有時都打牌嘅。",
+      "jyutping": "ngo5 dei6 jau5 si4 dou1 daa2 paai2 ge3",
+      "gloss": "我们有时也打牌。",
+      "pos": "句子",
+      "audio": "fsi26c-s-d32eb78f01"
+    },
+    {
+      "surface": "我哋有時都食西餐嘅。",
+      "id": "w:我哋有時都食西餐嘅。",
+      "jyutping": "ngo5 dei6 jau5 si4 dou1 sik6 sai1 caan1 ge3",
+      "gloss": "我们有时也吃西餐。",
+      "pos": "句子",
+      "audio": "我哋有時都食西餐嘅。"
+    },
+    {
+      "surface": "我哋有時都飲啤酒嘅。",
+      "id": "w:我哋有時都飲啤酒嘅。",
+      "jyutping": "ngo5 dei6 jau5 si4 dou1 jam2 be1 zau2 ge3",
+      "gloss": "我们有时也喝啤酒。",
+      "pos": "句子",
+      "audio": "fsi26c-s-b088d719a8"
+    },
+    {
+      "surface": "我哋通常都食西餐嘅。",
+      "id": "w:我哋通常都食西餐嘅。",
+      "jyutping": "ngo5 dei6 tung1 soeng4 dou1 sik6 sai1 caan1 ge3",
+      "gloss": "我们通常也吃西餐。",
+      "pos": "句子",
+      "audio": "fsi26c-s-9061829da6"
+    },
+    {
+      "surface": "我唔怕一個人食飯，但係我怕一個人睇戲。",
+      "id": "w:我唔怕一個人食飯，但係我怕一個人睇戲。",
+      "jyutping": "ngo5 m4 paa3 jat1 go3 jan4 sik6 faan6 daan6 hai6 ngo5 paa3 jat1 go3 jan4 tai2 hei3",
+      "gloss": "我不怕一个人吃饭，但是我怕一个人看电影。",
+      "pos": "句子",
+      "audio": "fsi26c-s-72acc206c9"
+    },
+    {
+      "surface": "我家姐好怕一個人去山頂。",
+      "id": "w:我家姐好怕一個人去山頂。",
+      "jyutping": "ngo5 gaa1 ze2 hou2 paa3 jat1 go3 jan4 heoi3 saan1 deng2",
+      "gloss": "我姐姐很怕一个人去山顶。",
+      "pos": "句子",
+      "audio": "fsi26c-s-9fb8e5d253"
+    },
+    {
+      "surface": "我工人好怕一個人出街。",
+      "id": "w:我工人好怕一個人出街。",
+      "jyutping": "ngo5 gung1 jan4 hou2 paa3 jat1 go3 jan4 ceot1 gaai1",
+      "gloss": "我的帮佣很怕一个人出门。",
+      "pos": "句子",
+      "audio": "fsi26c-s-2bcce860e9"
+    },
+    {
+      "surface": "我細佬好怕一個人過海。",
+      "id": "w:我細佬好怕一個人過海。",
+      "jyutping": "ngo5 sai3 lou2 hou2 paa3 jat1 go3 jan4 gwo3 hoi2",
+      "gloss": "我弟弟很怕一个人过海。",
+      "pos": "句子",
+      "audio": "fsi26c-s-b7e42c15df"
+    },
+    {
+      "surface": "我阿哥好怕一個人食飯。",
+      "id": "w:我阿哥好怕一個人食飯。",
+      "jyutping": "ngo5 aa3 go1 hou2 paa3 jat1 go3 jan4 sik6 faan6",
+      "gloss": "我哥哥很怕一个人吃饭。",
+      "pos": "句子",
+      "audio": "fsi26c-s-ab3b772eac"
+    },
+    {
+      "surface": "有時",
+      "id": "w:有時",
+      "jyutping": "jau5 si4",
+      "gloss": "有时",
+      "pos": "副词",
+      "audio": "word-jau5-si4"
+    },
+    {
+      "surface": "睇戲",
+      "id": "w:睇戲",
+      "jyutping": "tai2 hei3",
+      "gloss": "看电影",
+      "pos": "动词短语",
+      "audio": "word-tai2-hei3"
+    },
+    {
+      "surface": "細佬",
+      "id": "w:細佬",
+      "jyutping": "sai3 lou2",
+      "gloss": "弟弟",
+      "pos": "名词",
+      "audio": "word-sai3-lou2"
+    },
+    {
+      "surface": "通常",
+      "id": "w:通常",
+      "jyutping": "tung1 soeng4",
+      "gloss": "通常；一般",
+      "pos": "副词",
+      "audio": "word-tung1-soeng4"
+    },
+    {
+      "surface": "食飯",
+      "id": "w:食飯",
+      "jyutping": "sik6 faan6",
+      "gloss": "吃饭",
+      "pos": "动词",
+      "audio": "word-sik6-faan6"
+    },
+    {
+      "surface": "點解",
+      "id": "w:點解",
+      "jyutping": "dim2 gaai2",
+      "gloss": "为什么",
+      "pos": "副词",
+      "audio": "word-dim2-gaai2"
+    },
+    {
+      "surface": "點解成件衫都邋遢晒㗎？",
+      "id": "w:點解成件衫都邋遢晒㗎？",
+      "jyutping": "dim2 gaai2 seng4 gin6 saam1 dou1 laat6 taat3 saai3 gaa3",
+      "gloss": "为什么整件衣服都弄脏了？",
+      "pos": "句子",
+      "audio": "fsi26c-s-76492143fd"
+    },
+    {
+      "surface": "點解成塊布都邋遢晒㗎？",
+      "id": "w:點解成塊布都邋遢晒㗎？",
+      "jyutping": "dim2 gaai2 seng4 faai3 bou3 dou1 laat6 taat3 saai3 gaa3",
+      "gloss": "为什么整块布都弄脏了？",
+      "pos": "句子",
+      "audio": "fsi26c-s-55fbac922d"
+    },
+    {
+      "surface": "點解成封信都邋遢晒㗎？",
+      "id": "w:點解成封信都邋遢晒㗎？",
+      "jyutping": "dim2 gaai2 seng4 fung1 seon3 dou1 laat6 taat3 saai3 gaa3",
+      "gloss": "为什么整封信都弄脏了？",
+      "pos": "句子",
+      "audio": "fsi26c-s-b6c2a9568c"
+    }
+  ],
+  "alignments": {
+    "一個人": [
+      "一個人"
+    ],
+    "點解": [
+      "點解"
+    ],
+    "有時": [
+      "有時"
+    ],
+    "通常": [
+      "通常"
+    ],
+    "食飯": [
+      "食飯"
+    ],
+    "睇戲": [
+      "睇戲"
+    ],
+    "細佬": [
+      "細佬"
+    ],
+    "工人": [
+      "工人"
+    ],
+    "點解成件衫都邋遢晒㗎？": [
+      "點解成件衫都邋遢晒㗎？"
+    ],
+    "點解成塊布都邋遢晒㗎？": [
+      "點解成塊布都邋遢晒㗎？"
+    ],
+    "點解成封信都邋遢晒㗎？": [
+      "點解成封信都邋遢晒㗎？"
+    ],
+    "我哋有時都食西餐嘅。": [
+      "我哋有時都食西餐嘅。"
+    ],
+    "我哋久唔久都食西餐嘅。": [
+      "我哋久唔久都食西餐嘅。"
+    ],
+    "我哋好多時都食西餐嘅。": [
+      "我哋好多時都食西餐嘅。"
+    ],
+    "我哋通常都食西餐嘅。": [
+      "我哋通常都食西餐嘅。"
+    ],
+    "我阿哥好怕一個人食飯。": [
+      "我阿哥好怕一個人食飯。"
+    ],
+    "我家姐好怕一個人去山頂。": [
+      "我家姐好怕一個人去山頂。"
+    ],
+    "我細佬好怕一個人過海。": [
+      "我細佬好怕一個人過海。"
+    ],
+    "我哋有時都去旅行嘅。": [
+      "我哋有時都去旅行嘅。"
+    ],
+    "我哋有時都打牌嘅。": [
+      "我哋有時都打牌嘅。"
+    ],
+    "我哋有時都飲啤酒嘅。": [
+      "我哋有時都飲啤酒嘅。"
+    ],
+    "我工人好怕一個人出街。": [
+      "我工人好怕一個人出街。"
+    ],
+    "我唔怕一個人食飯，但係我怕一個人睇戲。": [
+      "我唔怕一個人食飯，但係我怕一個人睇戲。"
+    ]
+  },
+  "charGlosses": {}
+}

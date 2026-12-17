@@ -1,0 +1,695 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-25-day-06",
+  "bundleHash": "3605c233",
+  "goals": {
+    "conversational": [
+      "用疑问词加“都”表示什么都可以、哪里都可以、什么时候都可以。",
+      "说别人喜欢所有人或不喜欢任何人。",
+      "让对方随意选择想吃、想喝或想去的地方。"
+    ],
+    "grammar": [
+      "掌握“疑问词＋都＋谓语”的任指用法。",
+      "同一个疑问词在两个分句中重复，第二个分句用“就”连接。",
+      "疑问词作第二分句主语时，“就”放在疑问词后面。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "咩嘢",
+          "audio": "word-me1-je5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是什么。请跟读一遍，注意声调。",
+          "audio": "nar-zh-670788f9d8"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "邊度",
+          "audio": "word-bin1-dou6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是哪里。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3b98454c35"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "幾時",
+          "audio": "word-gei2-si4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是什么时候。请跟读一遍，注意声调。",
+          "audio": "nar-zh-44ea5ddced"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "邊個",
+          "audio": "word-bin1-go3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是谁；哪个。请跟读一遍，注意声调。",
+          "audio": "nar-zh-26cca2cbd5"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "幾多",
+          "audio": "word-gei2-do1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是多少。请跟读一遍，注意声调。",
+          "audio": "nar-zh-ba5b2c23a9"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "鍾意",
+          "audio": "word-zung1-ji3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是喜欢。请跟读一遍，注意声调。",
+          "audio": "nar-zh-eadeefd112"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "打電話",
+          "audio": "word-daa2-din6-waa2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是打电话。请跟读一遍，注意声调。",
+          "audio": "nar-zh-e32d46e2e4"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "聽電話",
+          "audio": "word-teng1-din6-waa2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是接电话；听电话。请跟读一遍，注意声调。",
+          "audio": "nar-zh-5d3d3c15e0"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "今天学习疑问词不表示疑问的用法。",
+          "audio": "nar-zh-d62f85719e"
+        },
+        {
+          "lang": "zh",
+          "text": "同一个疑问词可以问什么、哪里或什么时候，也可以表示任何东西、任何地方或任何时候。",
+          "audio": "nar-zh-4761006dfe"
+        },
+        {
+          "lang": "yue",
+          "text": "咩嘢。",
+          "audio": "nar-yue-67175c6827"
+        },
+        {
+          "lang": "yue",
+          "text": "邊度。",
+          "audio": "nar-yue-addb727daa"
+        },
+        {
+          "lang": "yue",
+          "text": "幾時。",
+          "audio": "nar-yue-e60ecb0b86"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "句式一是疑问词后面加上表示都的词，再加谓语。",
+          "audio": "nar-zh-4773e16ec9"
+        },
+        {
+          "lang": "zh",
+          "text": "这三句分别表示什么都可以、哪里都可以、什么时候都可以。",
+          "audio": "nar-zh-78f4087ba1"
+        },
+        {
+          "lang": "yue",
+          "text": "邊度都得。",
+          "audio": "邊度都得。"
+        },
+        {
+          "lang": "yue",
+          "text": "幾時都得。",
+          "audio": "幾時都得。"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，任何东西都可以。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-f7d3266f26"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，任何地方都可以。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-8fa4dbb010"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，任何时间都可以。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-06d36fb1af"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个句式也可以用在人身上，表示喜欢每一个人或者不喜欢任何人。",
+          "audio": "nar-zh-772d1525d7"
+        },
+        {
+          "lang": "zh",
+          "text": "句子的主题也可以放在最前面。",
+          "audio": "nar-zh-270f2c5dbd"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，他喜欢所有人。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-71b2461eb8"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，他不喜欢任何人。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-c4b106ca6e"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "句式二是在两个分句里重复同一个疑问词，第二个分句用表示就的词连接。",
+          "audio": "nar-zh-adea4bb7b0"
+        },
+        {
+          "lang": "zh",
+          "text": "整句表示想怎么样就怎么样。",
+          "audio": "nar-zh-d78a1360e8"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，想吃什么就吃什么。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-cd67049acb"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，对方什么时候起床，就在什么时候叫对方。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-8537bccb48"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "当疑问词是第二个分句的主语时，表示就的词要放在疑问词后面。",
+          "audio": "nar-zh-a218c46743"
+        },
+        {
+          "lang": "zh",
+          "text": "例如我点到谁，谁就发言。",
+          "audio": "nar-zh-73b105fbbd"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，我点到谁，谁就发言。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-e1c84a50a4"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "教材练习五：用疑问词加上表示都的词来回答。",
+          "audio": "nar-zh-4ec7de8974"
+        },
+        {
+          "lang": "zh",
+          "text": "先听问题问找谁接听，再说任何人都可以。",
+          "audio": "nar-zh-772da044f2"
+        },
+        {
+          "lang": "yue",
+          "text": "你搵邊個聽電話呀？",
+          "audio": "nar-yue-4df6093adc"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。",
+          "audio": "nar-zh-c212087ffe"
+        },
+        {
+          "lang": "zh",
+          "text": "问题问的是找谁接听，请用疑问词加上表示都的词回答。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-e79ae2e09b"
+        },
+        {
+          "lang": "yue",
+          "text": "你搵邊個聽電話呀？",
+          "audio": "nar-yue-4df6093adc"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。",
+          "audio": "nar-zh-c212087ffe"
+        },
+        {
+          "lang": "zh",
+          "text": "问题问的是打算到什么地方，请用疑问词加上表示都的词回答。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-03ce5ca4b9"
+        },
+        {
+          "lang": "yue",
+          "text": "你想去邊度呀？",
+          "audio": "nar-yue-77a326e07d"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。",
+          "audio": "nar-zh-c212087ffe"
+        },
+        {
+          "lang": "zh",
+          "text": "问题问的是什么时候来，请用疑问词加上表示都的词回答。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-b9efa00380"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾時嚟呀？",
+          "audio": "nar-yue-51b65f1997"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。",
+          "audio": "nar-zh-c212087ffe"
+        },
+        {
+          "lang": "zh",
+          "text": "问题问的是想要哪一件，请用疑问词加上表示都的词回答。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-b7b385951b"
+        },
+        {
+          "lang": "yue",
+          "text": "你要邊件呀？",
+          "audio": "nar-yue-378c75c7ed"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。",
+          "audio": "nar-zh-c212087ffe"
+        },
+        {
+          "lang": "zh",
+          "text": "问题问的是想买多少，请用疑问词加上表示都的词回答。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-b348342d53"
+        },
+        {
+          "lang": "yue",
+          "text": "你要買幾多呀？",
+          "audio": "nar-yue-a35a967b76"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "教材练习六和八：在两个分句里都重复同一个疑问词。",
+          "audio": "nar-zh-c246374d24"
+        },
+        {
+          "lang": "zh",
+          "text": "先听问题问喜欢去什么地方，再用这个句式表示喜欢哪里便去那里。",
+          "audio": "nar-zh-8b8e0b1636"
+        },
+        {
+          "lang": "yue",
+          "text": "你鍾意去邊度呀？",
+          "audio": "nar-yue-78e1abbca3"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。",
+          "audio": "nar-zh-c212087ffe"
+        },
+        {
+          "lang": "zh",
+          "text": "问题问的是喜欢去哪里，请在两个分句里重复同一个疑问词。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-01c9fa4f01"
+        },
+        {
+          "lang": "yue",
+          "text": "你鍾意去邊度呀？",
+          "audio": "nar-yue-78e1abbca3"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。",
+          "audio": "nar-zh-c212087ffe"
+        },
+        {
+          "lang": "zh",
+          "text": "问题问的是喜欢喝什么，请在两个分句里重复同一个疑问词。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-51579be9e1"
+        },
+        {
+          "lang": "yue",
+          "text": "你鍾意飲咩嘢呀？",
+          "audio": "nar-yue-d12f2caa2a"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "教材练习七：用动词加上表示能的成分，再说疑问词重复两次，表示能做多少便做多少。",
+          "audio": "nar-zh-7b3dc9f35e"
+        },
+        {
+          "lang": "zh",
+          "text": "先听一句担心做不完的话，再听回答怎样尽力而为。",
+          "audio": "nar-zh-3a39088805"
+        },
+        {
+          "lang": "yue",
+          "text": "我驚做唔晒喎。",
+          "audio": "nar-yue-beb552025a"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "替换练习：请听原句，它的意思是，有钱的时候就买。",
+          "audio": "nar-zh-9e19067d6b"
+        },
+        {
+          "lang": "zh",
+          "text": "请把句子改成两个分句重复同一个疑问词、并用表示就的词连接。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-9c21db70fb"
+        },
+        {
+          "lang": "yue",
+          "text": "我有錢嗰陣，就買。",
+          "audio": "nar-yue-e8708f3695"
+        }
+      ]
+    },
+    {
+      "slide": 42,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "替换练习：请听原句，它的意思是，起床的时候就联系对方。",
+          "audio": "nar-zh-dd8aca589b"
+        },
+        {
+          "lang": "zh",
+          "text": "请把句子改成两个分句重复同一个疑问词、并用表示就的词连接。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-9c21db70fb"
+        },
+        {
+          "lang": "yue",
+          "text": "我起身嗰陣，就打電話。",
+          "audio": "nar-yue-4e73d02571"
+        }
+      ]
+    }
+  ]
+}

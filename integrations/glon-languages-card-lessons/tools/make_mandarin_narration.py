@@ -21,6 +21,7 @@ import os
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib.error
 import urllib.request
 import xml.sax.saxutils as sx
@@ -162,6 +163,7 @@ def main() -> int:
     ap.add_argument("--force", action="store_true",
                     help="regenerate unapproved Mandarin narration clips (never teacher/approved)")
     ap.add_argument("--audit", action="store_true")
+    ap.add_argument("--jobs", type=int, default=1, help="parallel Azure synthesis workers")
     args = ap.parse_args()
     course_path = Path(args.course).resolve() if args.course else COURSE.resolve()
     course_dir = course_path.parent
@@ -242,6 +244,9 @@ def main() -> int:
     elapsed_total = 0.0
     requests = 0
     t_all = time.perf_counter()
+    entry_by_rid = {}
+    tasks = []
+    planned_chars = 0
     for text in zh_texts:
         rid = resource_id(text)
         path = AUDIO_DIR / (rid + ".mp3")
@@ -255,19 +260,18 @@ def main() -> int:
         )
         if unchanged and not args.force:
             skipped.append(rid)
-            entries.append(old)
+            entry_by_rid[rid] = old
             continue
         if old and (old.get("source") == "teacher" or old.get("approved")):
             skipped.append(rid)
-            entries.append(old)
+            entry_by_rid[rid] = old
             continue
-        if usage["characters"] + len(text) > AZ_F0_LIMIT:
-            raise SystemExit("AZURE F0 QUOTA EXHAUSTED — refusing to generate inferior speech")
-        synth_s = synthesize(text, path, key)
-        requests += 1
-        elapsed_total += synth_s
-        usage["characters"] += len(text)
-        save_usage(usage)
+        tasks.append((text, rid, path))
+        planned_chars += len(text)
+    if usage["characters"] + planned_chars > AZ_F0_LIMIT:
+        raise SystemExit("AZURE F0 QUOTA EXHAUSTED — refusing to generate inferior speech")
+
+    def finish(text, rid, path, th, synth_s):
         data = path.read_bytes()
         entry = {
             "resourceId": rid,
@@ -296,11 +300,45 @@ def main() -> int:
             "approvedAt": None,
             "approvedBy": None,
         }
-        entries.append(entry)
-        generated.append(rid)
-        generated_chars += len(text)
-        generated_bytes += len(data)
-        print(f"  {rid}: {len(data)} bytes, {len(text)} chars, synth {synth_s:.2f}s", flush=True)
+        return entry, len(text), len(data)
+
+    if args.jobs > 1 and len(tasks) > 1:
+        workers = max(1, min(int(args.jobs), len(tasks)))
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futs = {}
+            for text, rid, path in tasks:
+                th = sha256_text(text)
+                fut = ex.submit(synthesize, text, path, key)
+                futs[fut] = (text, rid, path, th)
+            for fut in as_completed(futs):
+                text, rid, path, th = futs[fut]
+                synth_s = fut.result()
+                entry, nchars, nbytes = finish(text, rid, path, th, synth_s)
+                entry_by_rid[rid] = entry
+                generated.append(rid)
+                requests += 1
+                elapsed_total += synth_s
+                generated_chars += nchars
+                generated_bytes += nbytes
+                usage["characters"] += nchars
+                save_usage(usage)
+                print(f"  {rid}: {nbytes} bytes, {nchars} chars, synth {synth_s:.2f}s", flush=True)
+    else:
+        for text, rid, path in tasks:
+            th = sha256_text(text)
+            synth_s = synthesize(text, path, key)
+            entry, nchars, nbytes = finish(text, rid, path, th, synth_s)
+            entry_by_rid[rid] = entry
+            generated.append(rid)
+            requests += 1
+            elapsed_total += synth_s
+            generated_chars += nchars
+            generated_bytes += nbytes
+            usage["characters"] += nchars
+            save_usage(usage)
+            print(f"  {rid}: {nbytes} bytes, {nchars} chars, synth {synth_s:.2f}s", flush=True)
+
+    entries = [entry_by_rid[resource_id(text)] for text in zh_texts if resource_id(text) in entry_by_rid]
 
     # Keep entries for current zh_texts only, deterministic order.
     order = [resource_id(t) for t in zh_texts]

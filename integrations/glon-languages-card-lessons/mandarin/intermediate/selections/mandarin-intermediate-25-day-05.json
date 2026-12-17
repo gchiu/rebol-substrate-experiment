@@ -1,0 +1,337 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-25-day-05",
+  "bundle": "mandarin-intermediate-25-day-05",
+  "lessonTitle": "中级第 5 课：你最好去睡觉",
+  "objective": "本课学习用“好…啦”“唔好…”和“如果唔係”给出友好的建议和提醒，并学习用“精神”表示精力或身体状态。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "如果唔係",
+    "唔好",
+    "精神",
+    "聽日",
+    "咖啡",
+    "幾點",
+    "起身",
+    "攰"
+  ],
+  "substitutionVariants": [
+    "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。",
+    "好去瞓啦。",
+    "唔好飲咁多咖啡啦。",
+    "你快啲去瞓啦，唔係聽日就唔夠精神㗎喇。",
+    "我今日冇精神。",
+    "咁幾點叫你呀？",
+    "你幾點起身，就幾點叫我啦。",
+    "但係唔好太晏——我唔想遲到。",
+    "你好去食飯啦。",
+    "你快啲打電話俾佢啦，如果唔係佢就出咗街㗎喇。",
+    "快啲飲咗佢啦。",
+    "我好攰呀——我去瞓喇。",
+    "你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。",
+    "我今晚要早啲瞓，如果唔係聽日就冇精神。"
+  ],
+  "goals": {
+    "conversational": [
+      "用友善的语气劝别人去做某件事。",
+      "说明不照着建议做会有什么后果。",
+      "询问什么时候叫对方起床，并说自己没有精力。"
+    ],
+    "grammar": [
+      "用“好＋动词＋啦”表示友好的建议。",
+      "用“唔好…”劝阻，用“如果唔係／唔係”引出相反的后果。",
+      "学会“精神”作名词和形容词的用法。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "但係唔好太晏——我唔想遲到。",
+      "id": "w:但係唔好太晏——我唔想遲到。",
+      "jyutping": "daan6 hai6 m4 hou2 taai3 aan3 ngo5 m4 soeng2 ci4 dou3",
+      "gloss": "但是不要太晚——我不想迟到。",
+      "pos": "句子",
+      "audio": "fsi25c-s-d602905167"
+    },
+    {
+      "surface": "你好去食飯啦。",
+      "id": "w:你好去食飯啦。",
+      "jyutping": "nei5 hou2 heoi3 sik6 faan6 laa1",
+      "gloss": "你最好去吃饭。",
+      "pos": "句子",
+      "audio": "fsi25c-s-0f8a1c13f1"
+    },
+    {
+      "surface": "你幾點起身，就幾點叫我啦。",
+      "id": "w:你幾點起身，就幾點叫我啦。",
+      "jyutping": "nei5 gei2 dim2 hei2 san1 zau6 gei2 dim2 giu3 ngo5 laa1",
+      "gloss": "你什么时候起床，就什么时候叫我。",
+      "pos": "句子",
+      "audio": "你幾點起身，就幾點叫我啦。"
+    },
+    {
+      "surface": "你快啲去瞓啦，唔係聽日就唔夠精神㗎喇。",
+      "id": "w:你快啲去瞓啦，唔係聽日就唔夠精神㗎喇。",
+      "jyutping": "nei5 faai3 di1 heoi3 fan3 laa1 m4 hai6 ting1 jat6 zau6 m4 gau3 zing1 san2 gaa3 laa3",
+      "gloss": "你快点去睡觉，否则明天就精力不够了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-e5d18db5b7"
+    },
+    {
+      "surface": "你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。",
+      "id": "w:你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。",
+      "jyutping": "nei5 faai3 di1 heoi3 ngan4 hong4 lo2 cin2 laa1 jyu4 gwo2 m4 hai6 zau6 mou5 cin2 bei2 gaa1 jung4 gaa3 laa3",
+      "gloss": "你最好赶快去银行取点钱，否则就没钱付给帮佣了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-25b6c71c6d"
+    },
+    {
+      "surface": "你快啲打電話俾佢啦，如果唔係佢就出咗街㗎喇。",
+      "id": "w:你快啲打電話俾佢啦，如果唔係佢就出咗街㗎喇。",
+      "jyutping": "nei5 faai3 di1 daa2 din6 waa2 bei2 keoi5 laa1 jyu4 gwo2 m4 hai6 keoi5 zau6 ceot1 zo2 gaai1 gaa3 laa3",
+      "gloss": "你快点给他打电话，否则他就已经出门了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-4d5863fd81"
+    },
+    {
+      "surface": "去瞓",
+      "id": "w:去瞓",
+      "jyutping": "heoi3 fan3",
+      "gloss": "去睡觉",
+      "pos": "verb phrase",
+      "audio": ""
+    },
+    {
+      "surface": "咁幾點叫你呀？",
+      "id": "w:咁幾點叫你呀？",
+      "jyutping": "gam2 gei2 dim2 giu3 nei5 aa3",
+      "gloss": "那我该几点叫你呢？",
+      "pos": "句子",
+      "audio": "fsi25c-s-9924c05b4d"
+    },
+    {
+      "surface": "咖啡",
+      "id": "w:咖啡",
+      "jyutping": "gaa3 fe1",
+      "gloss": "咖啡",
+      "pos": "名词",
+      "audio": "word-gaa3-fe1"
+    },
+    {
+      "surface": "唔夠精神",
+      "id": "w:唔夠精神",
+      "jyutping": "m4 gau3 zing1 san2",
+      "gloss": "精力不够",
+      "pos": "短语",
+      "audio": ""
+    },
+    {
+      "surface": "唔好",
+      "id": "w:唔好",
+      "jyutping": "m4 hou2",
+      "gloss": "不要；不好",
+      "pos": "动词",
+      "audio": "word-m4-hou2"
+    },
+    {
+      "surface": "唔好飲咁多咖啡啦。",
+      "id": "w:唔好飲咁多咖啡啦。",
+      "jyutping": "m4 hou2 jam2 gam3 do1 gaa3 fe1 laa1",
+      "gloss": "不要喝那么多咖啡。",
+      "pos": "句子",
+      "audio": "fsi25c-s-6c0ea98ffb"
+    },
+    {
+      "surface": "啦",
+      "id": "w:啦",
+      "jyutping": "laa1",
+      "gloss": "吧（建议语气）",
+      "pos": "助词",
+      "audio": "word-laa1"
+    },
+    {
+      "surface": "好",
+      "id": "w:好:hou2",
+      "jyutping": "hou2",
+      "gloss": "很；好",
+      "pos": "形容词",
+      "audio": "word-hou2"
+    },
+    {
+      "surface": "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。",
+      "id": "w:好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。",
+      "jyutping": "hou2 heoi3 fan3 laa1 jyu4 gwo2 m4 hai6 ting1 jat6 nei5 zau6 m4 gau3 zing1 san2 gaa3 laa3",
+      "gloss": "你最好去睡觉——否则明天你就没有足够精力了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-6602a80435"
+    },
+    {
+      "surface": "好去瞓啦。",
+      "id": "w:好去瞓啦。",
+      "jyutping": "hou2 heoi3 fan3 laa1",
+      "gloss": "你最好去睡觉。",
+      "pos": "句子",
+      "audio": "fsi25c-s-7e4ee4a195"
+    },
+    {
+      "surface": "如果唔係",
+      "id": "w:如果唔係",
+      "jyutping": "jyu4 gwo2 m4 hai6",
+      "gloss": "否则；要不然",
+      "pos": "连词",
+      "audio": "word-jyu4-gwo2-m4-hai6"
+    },
+    {
+      "surface": "幾點",
+      "id": "w:幾點",
+      "jyutping": "gei2 dim2",
+      "gloss": "几点；什么时候",
+      "pos": "副词",
+      "audio": "word-gei2-dim2"
+    },
+    {
+      "surface": "快啲飲咗佢啦。",
+      "id": "w:快啲飲咗佢啦。",
+      "jyutping": "faai3 di1 jam2 zo2 keoi5 laa1",
+      "gloss": "赶快把它喝了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-6796ea9240"
+    },
+    {
+      "surface": "我今日冇精神。",
+      "id": "w:我今日冇精神。",
+      "jyutping": "ngo5 gam1 jat6 mou5 zing1 san2",
+      "gloss": "我今天没有精力。",
+      "pos": "句子",
+      "audio": "fsi25c-s-805caea469"
+    },
+    {
+      "surface": "我今晚要早啲瞓，如果唔係聽日就冇精神。",
+      "id": "w:我今晚要早啲瞓，如果唔係聽日就冇精神。",
+      "jyutping": "ngo5 gam1 maan5 jiu3 zou2 di1 fan3 jyu4 gwo2 m4 hai6 ting1 jat6 zau6 mou5 zing1 san2",
+      "gloss": "我今晚要早点睡，否则明天就没有精力。",
+      "pos": "句子",
+      "audio": "fsi25c-s-e33df320f8"
+    },
+    {
+      "surface": "我好攰呀——我去瞓喇。",
+      "id": "w:我好攰呀——我去瞓喇。",
+      "jyutping": "ngo5 hou2 gui6 aa3 ngo5 heoi3 fan3 laa3",
+      "gloss": "我很累——我要去睡觉了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-55c9845a45"
+    },
+    {
+      "surface": "攰",
+      "id": "w:攰",
+      "jyutping": "gui6",
+      "gloss": "累；疲倦",
+      "pos": "形容词",
+      "audio": "word-gui6"
+    },
+    {
+      "surface": "精神",
+      "id": "w:精神",
+      "jyutping": "zing1 san4",
+      "gloss": "精力；有精神",
+      "pos": "形容词",
+      "audio": "word-zing1-san4"
+    },
+    {
+      "surface": "聽日",
+      "id": "w:聽日",
+      "jyutping": "ting1 jat6",
+      "gloss": "明天",
+      "pos": "名词",
+      "audio": "word-ting1-jat6"
+    },
+    {
+      "surface": "起身",
+      "id": "w:起身",
+      "jyutping": "hei2 san1",
+      "gloss": "起床；起来",
+      "pos": "动词",
+      "audio": "word-hei2-san1"
+    }
+  ],
+  "alignments": {
+    "如果唔係": [
+      "如果唔係"
+    ],
+    "唔好": [
+      "唔好"
+    ],
+    "精神": [
+      "精神"
+    ],
+    "聽日": [
+      "聽日"
+    ],
+    "咖啡": [
+      "咖啡"
+    ],
+    "幾點": [
+      "幾點"
+    ],
+    "起身": [
+      "起身"
+    ],
+    "攰": [
+      "攰"
+    ],
+    "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。": [
+      "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。"
+    ],
+    "好去瞓啦。": [
+      "好去瞓啦。"
+    ],
+    "唔好飲咁多咖啡啦。": [
+      "唔好飲咁多咖啡啦。"
+    ],
+    "你快啲去瞓啦，唔係聽日就唔夠精神㗎喇。": [
+      "你快啲去瞓啦，唔係聽日就唔夠精神㗎喇。"
+    ],
+    "我今日冇精神。": [
+      "我今日冇精神。"
+    ],
+    "咁幾點叫你呀？": [
+      "咁幾點叫你呀？"
+    ],
+    "你幾點起身，就幾點叫我啦。": [
+      "你幾點起身，就幾點叫我啦。"
+    ],
+    "但係唔好太晏——我唔想遲到。": [
+      "但係唔好太晏——我唔想遲到。"
+    ],
+    "你好去食飯啦。": [
+      "你好去食飯啦。"
+    ],
+    "你快啲打電話俾佢啦，如果唔係佢就出咗街㗎喇。": [
+      "你快啲打電話俾佢啦，如果唔係佢就出咗街㗎喇。"
+    ],
+    "快啲飲咗佢啦。": [
+      "快啲飲咗佢啦。"
+    ],
+    "我好攰呀——我去瞓喇。": [
+      "我好攰呀——我去瞓喇。"
+    ],
+    "你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。": [
+      "你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。"
+    ],
+    "我今晚要早啲瞓，如果唔係聽日就冇精神。": [
+      "我今晚要早啲瞓，如果唔係聽日就冇精神。"
+    ]
+  },
+  "charGlosses": {}
+}

@@ -1,0 +1,92 @@
+{
+  "base": "https://preview.canto.tungjung.nz/experimental/mandarin-01",
+  "fixture": false,
+  "checkedAt": "2026-12-17T19:33:40.805Z",
+  "api": {
+    "lessons": 48,
+    "beginner": 4,
+    "intermediate": 44,
+    "units": 7,
+    "cards": 1862,
+    "build": "20261217-mandarin-intermediate-02",
+    "manifestEntries": 2531,
+    "zhSegments": 2995,
+    "yueSegments": 982,
+    "zhClips": 1335,
+    "yueClips": 702,
+    "maxSegmentsPerCard": 8,
+    "audioUrlsVerified": 2531,
+    "sidecarsVerified": 48,
+    "narration": {
+      "experiment": "GL-LANGUAGES-MANDARIN-INTERMEDIATE-02",
+      "instructionLang": "zh",
+      "instructionVoice": "zh-CN-XiaoxiaoNeural",
+      "instructionRate": "-5%",
+      "instructionFormat": "audio-24khz-48kbitrate-mono-mp3",
+      "targetLang": "yue",
+      "targetVoice": "zh-HK-WanLungNeural",
+      "lessonCount": 48,
+      "cardsWithNarration": 1862,
+      "totalSegments": 3977,
+      "mandarinSegments": 2995,
+      "mandarinUniqueClips": 1335,
+      "cantoneseSegments": 982,
+      "cantoneseUniqueClips": 702,
+      "mandarinBytes": 54719568
+    }
+  },
+  "navigation": {
+    "beginner": 4,
+    "intermediate": 44,
+    "openedRepresentatives": [
+      "mandarin-intermediate-25-day-08",
+      "mandarin-intermediate-26-day-01",
+      "mandarin-intermediate-27-day-05",
+      "mandarin-intermediate-28-day-06",
+      "mandarin-intermediate-29-day-03",
+      "mandarin-intermediate-30-day-07"
+    ]
+  },
+  "prototype": {
+    "lessonId": "mandarin-intermediate-25-day-01",
+    "cards": 61,
+    "builds": 4,
+    "recalls": 27,
+    "introduces": 14,
+    "explains": 16,
+    "targetReplayChecked": 1,
+    "srsItems": 34,
+    "consoleErrors": 0
+  },
+  "newLesson": {
+    "lessonId": "mandarin-intermediate-26-day-01",
+    "cards": 44,
+    "builds": 1,
+    "recalls": 24,
+    "introduces": 8,
+    "explains": 11,
+    "targetReplayChecked": 1,
+    "srsItems": 29,
+    "consoleErrors": 0
+  },
+  "beginner": {
+    "checked": [
+      "mandarin-01-day-01",
+      "mandarin-02-day-01",
+      "mandarin-03-day-01",
+      "mandarin-04-day-01"
+    ],
+    "available": true
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "newLessonCard": "介紹信",
+    "independentCantoneseReplay": true,
+    "evaluationQuestionnaire": true,
+    "consoleErrors": 0
+  },
+  "serviceWorker": {
+    "scope": "https://preview.canto.tungjung.nz/experimental/mandarin-01/",
+    "cache": "glon-path-experimental_mandarin-01-20261217-mandarin-intermediate-02"
+  }
+}

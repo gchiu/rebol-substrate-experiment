@@ -1,0 +1,643 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-27-day-06",
+  "bundleHash": "bd0d9ada",
+  "goals": {
+    "conversational": [
+      "能听懂一段关于学粤语的简短对话并回答问题。",
+      "能回答比较食物和语言选择的口语问题。"
+    ],
+    "grammar": [
+      "能用“啲”比较两样东西的程度。",
+      "能用“一樣咁…但係…”表示一样……但是……。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "覺得",
+          "audio": "word-gok3-dak1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是觉得；认为。请跟读一遍，注意声调。",
+          "audio": "nar-zh-f8238c8e7b"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "幾耐",
+          "audio": "word-gei2-noi6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是多久。请跟读一遍，注意声调。",
+          "audio": "nar-zh-02158f7ff4"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "好玩",
+          "audio": "word-hou2-waan4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "廣東話",
+          "audio": "word-gwong2-dung1-waa2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是粤语；广东话。请跟读一遍，注意声调。",
+          "audio": "nar-zh-b2148f58b1"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "國語",
+          "audio": "word-gwok3-jyu5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是国语；普通话。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8b14ffa2ba"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "細路",
+          "audio": "word-sai3-lou6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是孩子；小孩。请跟读一遍，注意声调。",
+          "audio": "nar-zh-31239b5a0d"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "定係",
+          "audio": "word-ding6-hai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是还是。请跟读一遍，注意声调。",
+          "audio": "nar-zh-eaa4ec8e6e"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "多數",
+          "audio": "word-do1-sou3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是大多；多数。请跟读一遍，注意声调。",
+          "audio": "nar-zh-7460594138"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "听力练习：两个朋友在谈学习粤语。",
+          "audio": "nar-zh-22af4d516b"
+        },
+        {
+          "lang": "zh",
+          "text": "请先听一遍，然后回答问题。",
+          "audio": "nar-zh-713e5ffa28"
+        },
+        {
+          "lang": "yue",
+          "text": "你學咗廣東話幾耐呀？",
+          "audio": "nar-yue-d02f39c4d6"
+        },
+        {
+          "lang": "yue",
+          "text": "你覺得廣東話難唔難呀？",
+          "audio": "nar-yue-b9ed3c85b6"
+        },
+        {
+          "lang": "yue",
+          "text": "你識唔識講國語呀？",
+          "audio": "nar-yue-2e2a72828d"
+        },
+        {
+          "lang": "yue",
+          "text": "我識講少少。",
+          "audio": "nar-yue-a0deb1075c"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据对话回答问题。",
+          "audio": "nar-zh-c409c3dcd3"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "你學咗廣東話幾耐呀？",
+          "audio": "nar-yue-d02f39c4d6"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据对话回答问题。",
+          "audio": "nar-zh-c409c3dcd3"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "你覺得廣東話難唔難呀？",
+          "audio": "nar-yue-b9ed3c85b6"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这一部分练习比较两样东西。",
+          "audio": "nar-zh-5509bfcef9"
+        },
+        {
+          "lang": "zh",
+          "text": "第一个句式用来比较程度，表示其中一样更怎么样；第二个句式表示两样东西一样怎么样，但是其中一样又有不同。",
+          "audio": "nar-zh-587c9fefdd"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在用粤语回答两个问题：中国菜和西式餐点哪一样更贵？",
+          "audio": "nar-zh-b8a88d9735"
+        },
+        {
+          "lang": "zh",
+          "text": "你的孩子会说英语还是粤语？",
+          "audio": "nar-zh-be869b4ea3"
+        },
+        {
+          "lang": "yue",
+          "text": "中餐同西餐，邊樣貴啲呀？",
+          "audio": "中餐同西餐，邊樣貴啲呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "你個細路識講英文定係廣東話呀？",
+          "audio": "你個細路識講英文定係廣東話呀？"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在请结合自己的情况回答：你学粤语学了多久？",
+          "audio": "nar-zh-bdcf5b87f9"
+        },
+        {
+          "lang": "zh",
+          "text": "你觉得难不难？",
+          "audio": "nar-zh-be60f4b8fc"
+        },
+        {
+          "lang": "yue",
+          "text": "我學廣東話學咗兩年，有啲難，但係好好玩。",
+          "audio": "nar-yue-07b79320ab"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题并用粤语回答。",
+          "audio": "nar-zh-7600a4b854"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，需要时可以重听。",
+          "audio": "nar-zh-907326126c"
+        },
+        {
+          "lang": "yue",
+          "text": "你個細路識講咩話呀？",
+          "audio": "nar-yue-050da1412b"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题并用粤语回答。",
+          "audio": "nar-zh-7600a4b854"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，需要时可以重听。",
+          "audio": "nar-zh-907326126c"
+        },
+        {
+          "lang": "yue",
+          "text": "陳小姐似邊個呀？",
+          "audio": "nar-yue-5d5c9affd7"
+        }
+      ]
+    }
+  ]
+}

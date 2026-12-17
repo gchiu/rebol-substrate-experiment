@@ -1,0 +1,331 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-30-day-01",
+  "bundle": "mandarin-intermediate-30-day-01",
+  "lessonTitle": "中级第 38 课：台风信号",
+  "objective": "本课学习怎样用粤语谈论台风逼近、报告风球信号，并用“越嚟越”加上形容词表示程度不断加深。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "天氣",
+    "如果",
+    "已經",
+    "打緊",
+    "廣東話",
+    "三號風球",
+    "五號以上",
+    "掛"
+  ],
+  "substitutionVariants": [
+    "嘩，啲風越嚟越大添！",
+    "點出街呀？",
+    "已經掛咗三號風球㗎喇噃——",
+    "你仲想出街呀？",
+    "如果一轉五號以上，或者就冇車冇船㗎喇。",
+    "佢越嚟越懶。",
+    "佢越嚟越勤力。",
+    "天氣越嚟越熱。",
+    "屋租越嚟越貴。",
+    "佢嘅廣東話越嚟越叻。",
+    "佢越嚟越有錢。",
+    "佢越嚟越怕。",
+    "如果一轉五號以上，就冇車冇船。",
+    "唔會，太危險喇。",
+    "打緊風喇。"
+  ],
+  "goals": {
+    "conversational": [
+      "能谈论即将到来的台风，并提醒别人不要出门。",
+      "能说出已经挂了几号风球，以及出门是否安全。"
+    ],
+    "grammar": [
+      "掌握“越嚟越＋形容词”表示“越来越……”。",
+      "能用这一结构描述天气、房租、能力和情绪的变化。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "天氣",
+      "id": "w:cm-84",
+      "jyutping": "tin1 hei3",
+      "gloss": "天气",
+      "pos": "名词",
+      "audio": "word-cm-84"
+    },
+    {
+      "surface": "一轉五號以上",
+      "id": "w:一轉五號以上",
+      "jyutping": "jat1 zyun3 ng5 hou6 ji5 soeng6",
+      "gloss": "一升到五号以上",
+      "pos": "短语",
+      "audio": ""
+    },
+    {
+      "surface": "三號風球",
+      "id": "w:三號風球",
+      "jyutping": "saam1 hou6 fung1 kau4",
+      "gloss": "三号风球",
+      "pos": "句子",
+      "audio": "fsi30c-s-a8809379f4"
+    },
+    {
+      "surface": "五號以上",
+      "id": "w:五號以上",
+      "jyutping": "ng5 hou6 ji5 soeng6",
+      "gloss": "五号或以上",
+      "pos": "句子",
+      "audio": "fsi30c-s-d7b9823de0"
+    },
+    {
+      "surface": "你仲想出街呀？",
+      "id": "w:你仲想出街呀？",
+      "jyutping": "nei5 zung6 soeng2 ceot1 gaai1 aa3",
+      "gloss": "你还想出门吗？",
+      "pos": "句子",
+      "audio": "fsi30c-s-f5e66a5c34"
+    },
+    {
+      "surface": "佢嘅廣東話越嚟越叻。",
+      "id": "w:佢嘅廣東話越嚟越叻。",
+      "jyutping": "keoi5 ge3 gwong2 dung1 waa2 jyut6 lai4 jyut6 lek1",
+      "gloss": "他的粤语越来越好。",
+      "pos": "句子",
+      "audio": "fsi30c-s-07c9fcf9c6"
+    },
+    {
+      "surface": "佢越嚟越勤力。",
+      "id": "w:佢越嚟越勤力。",
+      "jyutping": "keoi5 jyut6 lai4 jyut6 kan4 lik6",
+      "gloss": "他越来越勤快。",
+      "pos": "句子",
+      "audio": "fsi30c-s-53e256f754"
+    },
+    {
+      "surface": "佢越嚟越怕。",
+      "id": "w:佢越嚟越怕。",
+      "jyutping": "keoi5 jyut6 lai4 jyut6 paa3",
+      "gloss": "他越来越害怕。",
+      "pos": "句子",
+      "audio": "fsi30c-s-049bc5e6bf"
+    },
+    {
+      "surface": "佢越嚟越懶。",
+      "id": "w:佢越嚟越懶。",
+      "jyutping": "keoi5 jyut6 lai4 jyut6 laan5",
+      "gloss": "他越来越懒。",
+      "pos": "句子",
+      "audio": "fsi30c-s-5720a657ba"
+    },
+    {
+      "surface": "佢越嚟越有錢。",
+      "id": "w:佢越嚟越有錢。",
+      "jyutping": "keoi5 jyut6 lai4 jyut6 jau5 cin2",
+      "gloss": "他越来越有钱。",
+      "pos": "句子",
+      "audio": "fsi30c-s-8d91a2195f"
+    },
+    {
+      "surface": "唔會，太危險喇。",
+      "id": "w:唔會，太危險喇。",
+      "jyutping": "m4 wui5 taai3 ngai4 him2 laa3",
+      "gloss": "不会，太危险了。",
+      "pos": "句子",
+      "audio": "fsi30c-s-d3e1230032"
+    },
+    {
+      "surface": "嘩，啲風越嚟越大添！",
+      "id": "w:嘩，啲風越嚟越大添！",
+      "jyutping": "waa1 di1 fung1 jyut6 lai4 jyut6 daai6 tim1",
+      "gloss": "哇，风越来越大了！",
+      "pos": "句子",
+      "audio": "fsi30c-s-957136efab"
+    },
+    {
+      "surface": "天氣越嚟越熱。",
+      "id": "w:天氣越嚟越熱。",
+      "jyutping": "tin1 hei3 jyut6 lai4 jyut6 jit6",
+      "gloss": "天气越来越热。",
+      "pos": "句子",
+      "audio": "fsi30c-s-dfd9a99adf"
+    },
+    {
+      "surface": "如果",
+      "id": "w:如果",
+      "jyutping": "jyu4 gwo2",
+      "gloss": "如果",
+      "pos": "连词",
+      "audio": "word-jyu4-gwo2"
+    },
+    {
+      "surface": "如果一轉五號以上，就冇車冇船。",
+      "id": "w:如果一轉五號以上，就冇車冇船。",
+      "jyutping": "jyu4 gwo2 jat1 zyun3 ng5 hou6 ji5 soeng6 zau6 mou5 ce1 mou5 syun4",
+      "gloss": "要是升到五号以上，就没车也没船了。",
+      "pos": "句子",
+      "audio": "fsi30c-s-343bf48999"
+    },
+    {
+      "surface": "如果一轉五號以上，或者就冇車冇船㗎喇。",
+      "id": "w:如果一轉五號以上，或者就冇車冇船㗎喇。",
+      "jyutping": "jyu4 gwo2 jat1 zyun3 ng5 hou6 ji5 soeng6 waak6 ze2 zau6 mou5 ce1 mou5 syun4 gaa3 laa3",
+      "gloss": "要是升到五号以上，可能就没车也没船了。",
+      "pos": "句子",
+      "audio": "fsi30c-s-74c2e57a2a"
+    },
+    {
+      "surface": "就冇車冇船",
+      "id": "w:就冇車冇船",
+      "jyutping": "zau6 mou5 ce1 mou5 syun4",
+      "gloss": "就没有车也没有船",
+      "pos": "短语",
+      "audio": ""
+    },
+    {
+      "surface": "屋租越嚟越貴。",
+      "id": "w:屋租越嚟越貴。",
+      "jyutping": "uk1 zou1 jyut6 lai4 jyut6 gwai3",
+      "gloss": "房租越来越贵。",
+      "pos": "句子",
+      "audio": "fsi30c-s-2f0f657f8b"
+    },
+    {
+      "surface": "已經",
+      "id": "w:已經",
+      "jyutping": "ji5 ging1",
+      "gloss": "已经",
+      "pos": "副词",
+      "audio": "word-ji5-ging1"
+    },
+    {
+      "surface": "已經掛咗三號風球㗎喇噃——",
+      "id": "w:已經掛咗三號風球㗎喇噃——",
+      "jyutping": "ji5 ging1 gwaa3 zo2 saam1 hou6 fung1 kau4 gaa3 laa3 bo3",
+      "gloss": "已经挂了三号风球了！",
+      "pos": "句子",
+      "audio": "fsi30c-s-7b9717a9f0"
+    },
+    {
+      "surface": "廣東話",
+      "id": "w:廣東話",
+      "jyutping": "gwong2 dung1 waa2",
+      "gloss": "广东话；粤语",
+      "pos": "名词",
+      "audio": "word-gwong2-dung1-waa2"
+    },
+    {
+      "surface": "打緊",
+      "id": "w:打緊",
+      "jyutping": "daa2 gan2",
+      "gloss": "正在打电话；正在打",
+      "pos": "动词",
+      "audio": "word-daa2-gan2"
+    },
+    {
+      "surface": "打緊風喇。",
+      "id": "w:打緊風喇。",
+      "jyutping": "daa2 gan2 fung1 laa3",
+      "gloss": "正在刮台风了。",
+      "pos": "句子",
+      "audio": "fsi30c-s-8fa38cdcaf"
+    },
+    {
+      "surface": "掛",
+      "id": "w:掛",
+      "jyutping": "gwaa3",
+      "gloss": "挂；悬挂信号",
+      "pos": "character",
+      "audio": "word-gwaa3"
+    },
+    {
+      "surface": "點出街呀？",
+      "id": "w:點出街呀？",
+      "jyutping": "dim2 ceot1 gaai1 aa3",
+      "gloss": "怎么出门呀？",
+      "pos": "句子",
+      "audio": "fsi30c-s-9bd24453be"
+    }
+  ],
+  "alignments": {
+    "天氣": [
+      "天氣"
+    ],
+    "如果": [
+      "如果"
+    ],
+    "已經": [
+      "已經"
+    ],
+    "打緊": [
+      "打緊"
+    ],
+    "廣東話": [
+      "廣東話"
+    ],
+    "三號風球": [
+      "三號風球"
+    ],
+    "五號以上": [
+      "五號以上"
+    ],
+    "掛": [
+      "掛"
+    ],
+    "嘩，啲風越嚟越大添！": [
+      "嘩，啲風越嚟越大添！"
+    ],
+    "點出街呀？": [
+      "點出街呀？"
+    ],
+    "已經掛咗三號風球㗎喇噃——": [
+      "已經掛咗三號風球㗎喇噃——"
+    ],
+    "你仲想出街呀？": [
+      "你仲想出街呀？"
+    ],
+    "如果一轉五號以上，或者就冇車冇船㗎喇。": [
+      "如果一轉五號以上，或者就冇車冇船㗎喇。"
+    ],
+    "佢越嚟越懶。": [
+      "佢越嚟越懶。"
+    ],
+    "佢越嚟越勤力。": [
+      "佢越嚟越勤力。"
+    ],
+    "天氣越嚟越熱。": [
+      "天氣越嚟越熱。"
+    ],
+    "屋租越嚟越貴。": [
+      "屋租越嚟越貴。"
+    ],
+    "佢嘅廣東話越嚟越叻。": [
+      "佢嘅廣東話越嚟越叻。"
+    ],
+    "佢越嚟越有錢。": [
+      "佢越嚟越有錢。"
+    ],
+    "佢越嚟越怕。": [
+      "佢越嚟越怕。"
+    ],
+    "如果一轉五號以上，就冇車冇船。": [
+      "如果一轉五號以上，就冇車冇船。"
+    ],
+    "唔會，太危險喇。": [
+      "唔會，太危險喇。"
+    ],
+    "打緊風喇。": [
+      "打緊風喇。"
+    ]
+  },
+  "charGlosses": {}
+}

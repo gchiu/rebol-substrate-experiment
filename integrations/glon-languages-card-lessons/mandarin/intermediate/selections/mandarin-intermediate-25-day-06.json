@@ -1,0 +1,317 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-25-day-06",
+  "bundle": "mandarin-intermediate-25-day-06",
+  "lessonTitle": "中级第 6 课：什么、哪里、什么时候都行",
+  "objective": "本课学习疑问词不表示疑问而表示任指：用“都”表示“任何……都可以”，以及用“疑问词…就疑问词…”表示“想……就……”。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "咩嘢",
+    "邊度",
+    "幾時",
+    "邊個",
+    "幾多",
+    "鍾意",
+    "打電話",
+    "聽電話"
+  ],
+  "substitutionVariants": [
+    "咩嘢都得。",
+    "邊度都得。",
+    "幾時都得。",
+    "佢邊個都鍾意。",
+    "佢邊個都唔鍾意。",
+    "你鍾意食咩嘢，就食咩嘢啦。",
+    "你幾點起身，就幾點叫我啦。",
+    "我指邊個，邊個就講。",
+    "邊個都得。",
+    "邊件都得。",
+    "幾多都得。",
+    "你鍾意去邊度，就去邊度啦。",
+    "你鍾意飲咩嘢，就飲咩嘢啦。",
+    "我幾時有錢，就幾時買。",
+    "我幾時起身，就幾時打電話。"
+  ],
+  "goals": {
+    "conversational": [
+      "用疑问词加“都”表示什么都可以、哪里都可以、什么时候都可以。",
+      "说别人喜欢所有人或不喜欢任何人。",
+      "让对方随意选择想吃、想喝或想去的地方。"
+    ],
+    "grammar": [
+      "掌握“疑问词＋都＋谓语”的任指用法。",
+      "同一个疑问词在两个分句中重复，第二个分句用“就”连接。",
+      "疑问词作第二分句主语时，“就”放在疑问词后面。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "你幾點起身，就幾點叫我啦。",
+      "id": "w:你幾點起身，就幾點叫我啦。",
+      "jyutping": "nei5 gei2 dim2 hei2 san1 zau6 gei2 dim2 giu3 ngo5 laa1",
+      "gloss": "你什么时候起床，就什么时候叫我。",
+      "pos": "句子",
+      "audio": "你幾點起身，就幾點叫我啦。"
+    },
+    {
+      "surface": "你鍾意去邊度，就去邊度啦。",
+      "id": "w:你鍾意去邊度，就去邊度啦。",
+      "jyutping": "nei5 zung1 ji3 heoi3 bin1 dou6 zau6 heoi3 bin1 dou6 laa1",
+      "gloss": "你喜欢去哪里就去哪里。",
+      "pos": "句子",
+      "audio": "fsi25c-s-218ca047c5"
+    },
+    {
+      "surface": "你鍾意食咩嘢，就食咩嘢啦。",
+      "id": "w:你鍾意食咩嘢，就食咩嘢啦。",
+      "jyutping": "nei5 zung1 ji3 sik6 me1 je5 zau6 sik6 me1 je5 laa1",
+      "gloss": "你喜欢吃什么就吃什么。",
+      "pos": "句子",
+      "audio": "fsi25c-s-89167dafb4"
+    },
+    {
+      "surface": "你鍾意飲咩嘢，就飲咩嘢啦。",
+      "id": "w:你鍾意飲咩嘢，就飲咩嘢啦。",
+      "jyutping": "nei5 zung1 ji3 jam2 me1 je5 zau6 jam2 me1 je5 laa1",
+      "gloss": "你喜欢喝什么就喝什么。",
+      "pos": "句子",
+      "audio": "fsi25c-s-f5850e375c"
+    },
+    {
+      "surface": "佢邊個都唔鍾意。",
+      "id": "w:佢邊個都唔鍾意。",
+      "jyutping": "keoi5 bin1 go3 dou1 m4 zung1 ji3",
+      "gloss": "他不喜欢任何人。",
+      "pos": "句子",
+      "audio": "fsi25c-s-df80dbc8cd"
+    },
+    {
+      "surface": "佢邊個都鍾意。",
+      "id": "w:佢邊個都鍾意。",
+      "jyutping": "keoi5 bin1 go3 dou1 zung1 ji3",
+      "gloss": "他喜欢每一个人。",
+      "pos": "句子",
+      "audio": "fsi25c-s-834a82828f"
+    },
+    {
+      "surface": "咩嘢",
+      "id": "w:咩嘢",
+      "jyutping": "me1 je5",
+      "gloss": "什么",
+      "pos": "代词",
+      "audio": "word-me1-je5"
+    },
+    {
+      "surface": "咩嘢都得。",
+      "id": "w:咩嘢都得。",
+      "jyutping": "me1 je5 dou1 dak1",
+      "gloss": "什么都行。",
+      "pos": "句子",
+      "audio": "fsi25c-s-fc7a68a3fc"
+    },
+    {
+      "surface": "幾多",
+      "id": "w:幾多",
+      "jyutping": "gei2 do1",
+      "gloss": "多少",
+      "pos": "question",
+      "audio": "word-gei2-do1"
+    },
+    {
+      "surface": "幾多都得。",
+      "id": "w:幾多都得。",
+      "jyutping": "gei2 do1 dou1 dak1",
+      "gloss": "多少都可以。",
+      "pos": "句子",
+      "audio": "fsi25c-s-d4119dfc35"
+    },
+    {
+      "surface": "幾時",
+      "id": "w:幾時",
+      "jyutping": "gei2 si4",
+      "gloss": "什么时候",
+      "pos": "副词",
+      "audio": "word-gei2-si4"
+    },
+    {
+      "surface": "幾時都得。",
+      "id": "w:幾時都得。",
+      "jyutping": "gei2 si4 dou1 dak1",
+      "gloss": "什么时候都可以。",
+      "pos": "句子",
+      "audio": "幾時都得。"
+    },
+    {
+      "surface": "我幾時有錢，就幾時買。",
+      "id": "w:我幾時有錢，就幾時買。",
+      "jyutping": "ngo5 gei2 si4 jau5 cin2 zau6 gei2 si4 maai5",
+      "gloss": "我什么时候有钱，就什么时候买。",
+      "pos": "句子",
+      "audio": "fsi25c-s-716b6aa183"
+    },
+    {
+      "surface": "我幾時起身，就幾時打電話。",
+      "id": "w:我幾時起身，就幾時打電話。",
+      "jyutping": "ngo5 gei2 si4 hei2 san1 zau6 gei2 si4 daa2 din6 waa2",
+      "gloss": "我什么时候起床，就什么时候打电话。",
+      "pos": "句子",
+      "audio": "fsi25c-s-3366d87e01"
+    },
+    {
+      "surface": "我指邊個，邊個就講。",
+      "id": "w:我指邊個，邊個就講。",
+      "jyutping": "ngo5 zi2 bin1 go3 bin1 go3 zau6 gong2",
+      "gloss": "我指谁，谁就说。",
+      "pos": "句子",
+      "audio": "fsi25c-s-382f814f35"
+    },
+    {
+      "surface": "打電話",
+      "id": "w:打電話",
+      "jyutping": "daa2 din6 waa2",
+      "gloss": "打电话",
+      "pos": "动词",
+      "audio": "word-daa2-din6-waa2"
+    },
+    {
+      "surface": "聽電話",
+      "id": "w:聽電話",
+      "jyutping": "teng1 din6 waa2",
+      "gloss": "接电话；听电话",
+      "pos": "动词",
+      "audio": "word-teng1-din6-waa2"
+    },
+    {
+      "surface": "邊件都得。",
+      "id": "w:邊件都得。",
+      "jyutping": "bin1 gin6 dou1 dak1",
+      "gloss": "哪一件都可以。",
+      "pos": "句子",
+      "audio": "fsi25c-s-ed6f83bea3"
+    },
+    {
+      "surface": "邊個",
+      "id": "w:邊個",
+      "jyutping": "bin1 go3",
+      "gloss": "谁；哪个",
+      "pos": "代词",
+      "audio": "word-bin1-go3"
+    },
+    {
+      "surface": "邊個都得。",
+      "id": "w:邊個都得。",
+      "jyutping": "bin1 go3 dou1 dak1",
+      "gloss": "谁都可以。",
+      "pos": "句子",
+      "audio": "fsi25c-s-d7e921d72e"
+    },
+    {
+      "surface": "邊度",
+      "id": "w:邊度",
+      "jyutping": "bin1 dou6",
+      "gloss": "哪里",
+      "pos": "疑问词",
+      "audio": "word-bin1-dou6"
+    },
+    {
+      "surface": "邊度都得。",
+      "id": "w:邊度都得。",
+      "jyutping": "bin1 dou6 dou1 dak1",
+      "gloss": "哪里都可以。",
+      "pos": "句子",
+      "audio": "邊度都得。"
+    },
+    {
+      "surface": "鍾意",
+      "id": "w:鍾意",
+      "jyutping": "zung1 ji3",
+      "gloss": "喜欢",
+      "pos": "动词",
+      "audio": "word-zung1-ji3"
+    }
+  ],
+  "alignments": {
+    "咩嘢": [
+      "咩嘢"
+    ],
+    "邊度": [
+      "邊度"
+    ],
+    "幾時": [
+      "幾時"
+    ],
+    "邊個": [
+      "邊個"
+    ],
+    "幾多": [
+      "幾多"
+    ],
+    "鍾意": [
+      "鍾意"
+    ],
+    "打電話": [
+      "打電話"
+    ],
+    "聽電話": [
+      "聽電話"
+    ],
+    "咩嘢都得。": [
+      "咩嘢都得。"
+    ],
+    "邊度都得。": [
+      "邊度都得。"
+    ],
+    "幾時都得。": [
+      "幾時都得。"
+    ],
+    "佢邊個都鍾意。": [
+      "佢邊個都鍾意。"
+    ],
+    "佢邊個都唔鍾意。": [
+      "佢邊個都唔鍾意。"
+    ],
+    "你鍾意食咩嘢，就食咩嘢啦。": [
+      "你鍾意食咩嘢，就食咩嘢啦。"
+    ],
+    "你幾點起身，就幾點叫我啦。": [
+      "你幾點起身，就幾點叫我啦。"
+    ],
+    "我指邊個，邊個就講。": [
+      "我指邊個，邊個就講。"
+    ],
+    "邊個都得。": [
+      "邊個都得。"
+    ],
+    "邊件都得。": [
+      "邊件都得。"
+    ],
+    "幾多都得。": [
+      "幾多都得。"
+    ],
+    "你鍾意去邊度，就去邊度啦。": [
+      "你鍾意去邊度，就去邊度啦。"
+    ],
+    "你鍾意飲咩嘢，就飲咩嘢啦。": [
+      "你鍾意飲咩嘢，就飲咩嘢啦。"
+    ],
+    "我幾時有錢，就幾時買。": [
+      "我幾時有錢，就幾時買。"
+    ],
+    "我幾時起身，就幾時打電話。": [
+      "我幾時起身，就幾時打電話。"
+    ]
+  },
+  "charGlosses": {}
+}

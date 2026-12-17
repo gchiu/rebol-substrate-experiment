@@ -1,0 +1,500 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-27-day-04",
+  "bundleHash": "009ab68b",
+  "goals": {
+    "conversational": [
+      "能用粤语说明实际情况，澄清自己学过什么。",
+      "能用粤语比较事物，说出不同和相同。",
+      "能用“囉噃”表达带抗议意味的语气。"
+    ],
+    "grammar": [
+      "用“其實”引出实际情况，相当于普通话的“其实、事实上”。",
+      "用“唔同”表示“不同”，用“一樣”表示“一样”。",
+      "“囉噃”是句末语气组合，表达善意的抗议，不宜多用。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "其實",
+          "audio": "word-kei4-sat6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是其实；事实上。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8a13eaa53b"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "囉噃",
+          "audio": "word-lo1-bo3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是句末语气组合，含抗议意味。请跟读一遍，注意声调。",
+          "audio": "nar-zh-b92f41f64c"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔同",
+          "audio": "word-m4-tung4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不同；不一样。请跟读一遍，注意声调。",
+          "audio": "nar-zh-d239ae2c18"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "一樣",
+          "audio": "word-jat1-joeng6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是一样；相同。请跟读一遍，注意声调。",
+          "audio": "nar-zh-cca28499f0"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "巴士",
+          "audio": "word-baa1-si2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "火車",
+          "audio": "word-fo2-ce1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是火车。请跟读一遍，注意声调。",
+          "audio": "nar-zh-c619e0edfa"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "雪櫃",
+          "audio": "word-syut3-gwai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是冰箱。请跟读一遍，注意声调。",
+          "audio": "nar-zh-75e19fe10d"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "冷氣機",
+          "audio": "word-laang5-hei3-gei1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是空调；冷气机。请跟读一遍，注意声调。",
+          "audio": "nar-zh-5fd14e2104"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "先学习表示事实上、实际情况的词，常放在句首说明真实情况。",
+          "audio": "nar-zh-c87acc5f4c"
+        },
+        {
+          "lang": "zh",
+          "text": "再学习一个句末语气组合，用来表达善意而轻松的反驳，但不宜使用过多。",
+          "audio": "nar-zh-e3609478fa"
+        },
+        {
+          "lang": "yue",
+          "text": "其實。",
+          "audio": "nar-yue-9474f19127"
+        },
+        {
+          "lang": "yue",
+          "text": "囉噃。",
+          "audio": "nar-yue-1737e9de2d"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：事实上我只学过粤语。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-bb8b07dda6"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：事实上他连一个字也不会写。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-78d22ec39e"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语反问：你的意思是，粤语和普通话没有什么大的差别吗？慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-44eeaf635e"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "接着学习表示不同和相同的两个词：一个表示两者有差别，另一个表示两者完全相同。",
+          "audio": "nar-zh-160c4366d1"
+        },
+        {
+          "lang": "zh",
+          "text": "要问两者哪里不同，可以用表示有什么的疑问说法加上表示不同的词。",
+          "audio": "nar-zh-ffd41bc396"
+        },
+        {
+          "lang": "yue",
+          "text": "唔同。",
+          "audio": "nar-yue-d971b4a32c"
+        },
+        {
+          "lang": "yue",
+          "text": "一樣。",
+          "audio": "nar-yue-4446101137"
+        },
+        {
+          "lang": "yue",
+          "text": "有咩唔同？",
+          "audio": "nar-yue-480b2c910b"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：这件和那件不同。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-d644a34c9d"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：这个和那个相同。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-74cd6b452f"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：这两样东西有什么不同？慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-68081ed02b"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：这个和那个像不像？慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-9fea37980b"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：这本书和那本书内容相同。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-53693c84e6"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：坐公交车和坐列车不同。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-2a308d3255"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：冰箱和空调不同。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-5fc0e3a5c9"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：坐飞机和坐船不同。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-af95110ff4"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语提问，然后用粤语回答。意思是事实上我只学过粤语。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-125020e334"
+        },
+        {
+          "lang": "yue",
+          "text": "你學過咩話呀？",
+          "audio": "nar-yue-b6faea194d"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语提问，然后用粤语回答。意思是这件和那件不同。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-26fc7658f1"
+        },
+        {
+          "lang": "yue",
+          "text": "呢件同嗰件一唔一樣呀？",
+          "audio": "nar-yue-15e573e665"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语提问，然后用粤语回答。意思是这个和那个相同。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-3019cd78c4"
+        },
+        {
+          "lang": "yue",
+          "text": "呢件同嗰件一唔一樣呀？",
+          "audio": "nar-yue-15e573e665"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语提问，然后用粤语回答。意思是坐公交车和坐列车不同。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-b81f8e9f0d"
+        },
+        {
+          "lang": "yue",
+          "text": "坐巴士同坐火車一唔一樣呀？",
+          "audio": "nar-yue-dac7f81223"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-25-day-08",
+  "bundle": "mandarin-intermediate-25-day-08",
+  "lessonTitle": "中级第 8 课：综合运用",
+  "objective": "本课综合复习第二十五课：用“以為”“雖然…但係…”、形容词加“哋”、“好…啦”、“如果唔係”和疑问词任指，完成整段对话、听力和角色扮演。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "以為",
+    "雖然",
+    "仲未",
+    "眼瞓",
+    "細佬",
+    "雪櫃",
+    "肚餓",
+    "閂門"
+  ],
+  "substitutionVariants": [
+    "個仔以為媽媽瞓咗。",
+    "佢雖然眼瞓，但係瞓唔著。",
+    "今日熱到死！",
+    "佢細佬仲未結婚。",
+    "你哋幾點閂門呀？",
+    "你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。",
+    "點解你咁早起身呀？",
+    "你鍾意廣東菜定上海菜多啲呀？",
+    "你口渴呀？",
+    "我都係咁話。",
+    "咁掉咗佢啦！",
+    "我仲以為佢已經結咗婚添。",
+    "我哋五點半閂門。",
+    "咁就唔好食啦。",
+    "你講得啱。聽日一號。",
+    "我仲以為你瞓咗添。",
+    "點解仲未瞓呀？",
+    "雖然眼瞓，但係瞓唔著。",
+    "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。",
+    "我雖然返工好忙，但係我每日都聽廣東話；夜晚有啲餓餓哋，就食個蘋果。"
+  ],
+  "goals": {
+    "conversational": [
+      "听懂并回答深夜对话里的问题。",
+      "用粤语完成“用粤语表达”的句子和简短听力练习。",
+      "扮演妈妈和儿子，完成整段对话。"
+    ],
+    "grammar": [
+      "综合运用“以為、雖然…但係…、形容词＋哋、建议句式和如果唔係”。",
+      "在对话中自然使用疑问词任指和简短回应。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "今日熱到死！",
+      "id": "w:今日熱到死！",
+      "jyutping": "gam1 jat6 jit6 dou3 sei2",
+      "gloss": "今天热得要命！",
+      "pos": "句子",
+      "audio": "fsi25c-s-296e424366"
+    },
+    {
+      "surface": "以為",
+      "id": "w:以為",
+      "jyutping": "ji5 wai4",
+      "gloss": "以为；误以为",
+      "pos": "动词",
+      "audio": "word-ji5-wai4"
+    },
+    {
+      "surface": "仲未",
+      "id": "w:仲未",
+      "jyutping": "zung6 mei6",
+      "gloss": "还没有；仍未",
+      "pos": "副词",
+      "audio": "word-zung6-mei6"
+    },
+    {
+      "surface": "你口渴呀？",
+      "id": "w:你口渴呀？",
+      "jyutping": "nei5 hau2 hot3 aa3",
+      "gloss": "你口渴吗？",
+      "pos": "句子",
+      "audio": "fsi25c-s-e924157b1d"
+    },
+    {
+      "surface": "你哋幾點閂門呀？",
+      "id": "w:你哋幾點閂門呀？",
+      "jyutping": "nei5 dei6 gei2 dim2 saan1 mun4 aa3",
+      "gloss": "你们几点关门？",
+      "pos": "句子",
+      "audio": "fsi25c-s-5fd0f4f051"
+    },
+    {
+      "surface": "你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。",
+      "id": "w:你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。",
+      "jyutping": "nei5 faai3 di1 heoi3 ngan4 hong4 lo2 cin2 laa1 jyu4 gwo2 m4 hai6 zau6 mou5 cin2 bei2 gaa1 jung4 gaa3 laa3",
+      "gloss": "你最好赶快去银行取点钱，否则就没钱付给帮佣了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-25b6c71c6d"
+    },
+    {
+      "surface": "你講得啱。聽日一號。",
+      "id": "w:你講得啱。聽日一號。",
+      "jyutping": "nei5 gong2 dak1 ngaam1 ting1 jat6 jat1 hou6",
+      "gloss": "你说得对。明天是一号。",
+      "pos": "句子",
+      "audio": "fsi25c-s-fbf859a710"
+    },
+    {
+      "surface": "你鍾意廣東菜定上海菜多啲呀？",
+      "id": "w:你鍾意廣東菜定上海菜多啲呀？",
+      "jyutping": "nei5 zung1 ji3 gwong2 dung1 coi3 ding6 soeng6 hoi2 coi3 do1 di1 aa3",
+      "gloss": "你更喜欢广东菜还是上海菜？",
+      "pos": "句子",
+      "audio": "fsi25c-s-987f2a9731"
+    },
+    {
+      "surface": "佢細佬仲未結婚。",
+      "id": "w:佢細佬仲未結婚。",
+      "jyutping": "keoi5 sai3 lou2 zung6 mei6 git3 fan1",
+      "gloss": "他弟弟还没有结婚。",
+      "pos": "句子",
+      "audio": "fsi25c-s-2220d9c28f"
+    },
+    {
+      "surface": "佢雖然眼瞓，但係瞓唔著。",
+      "id": "w:佢雖然眼瞓，但係瞓唔著。",
+      "jyutping": "keoi5 seoi1 jin4 ngaan5 fan3 daan6 hai6 fan3 m4 zoek6",
+      "gloss": "她虽然困，但是睡不着。",
+      "pos": "句子",
+      "audio": "fsi25c-s-839c1c053a"
+    },
+    {
+      "surface": "個仔以為媽媽瞓咗。",
+      "id": "w:個仔以為媽媽瞓咗。",
+      "jyutping": "go3 zai2 ji5 wai4 maa4 maa4 fan3 zo2",
+      "gloss": "儿子以为妈妈已经睡了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-3ffb2e26c7"
+    },
+    {
+      "surface": "咁就唔好食啦。",
+      "id": "w:咁就唔好食啦。",
+      "jyutping": "gam2 zau6 m4 hou2 sik6 laa1",
+      "gloss": "那就不要吃了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-fc5b0496ee"
+    },
+    {
+      "surface": "咁掉咗佢啦！",
+      "id": "w:咁掉咗佢啦！",
+      "jyutping": "gam2 diu6 zo2 keoi5 laa1",
+      "gloss": "那就扔掉它吧！",
+      "pos": "句子",
+      "audio": "fsi25c-s-13c63fa3c0"
+    },
+    {
+      "surface": "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。",
+      "id": "w:好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。",
+      "jyutping": "hou2 heoi3 fan3 laa1 jyu4 gwo2 m4 hai6 ting1 jat6 nei5 zau6 m4 gau3 zing1 san2 gaa3 laa3",
+      "gloss": "你最好去睡觉——否则明天你就没有足够精力了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-6602a80435"
+    },
+    {
+      "surface": "我仲以為你瞓咗添。",
+      "id": "w:我仲以為你瞓咗添。",
+      "jyutping": "ngo5 zung6 ji5 wai4 nei5 fan3 zo2 tim1",
+      "gloss": "我还以为你已经睡了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-1c61731a15"
+    },
+    {
+      "surface": "我仲以為佢已經結咗婚添。",
+      "id": "w:我仲以為佢已經結咗婚添。",
+      "jyutping": "ngo5 zung6 ji5 wai4 keoi5 ji5 ging1 git3 zo2 fan1 tim1",
+      "gloss": "我还以为他已经结婚了。",
+      "pos": "句子",
+      "audio": "fsi25c-s-9d54d00ec0"
+    },
+    {
+      "surface": "我哋五點半閂門。",
+      "id": "w:我哋五點半閂門。",
+      "jyutping": "ngo5 dei6 ng5 dim2 bun3 saan1 mun4",
+      "gloss": "我们五点半关门。",
+      "pos": "句子",
+      "audio": "fsi25c-s-fed801abf8"
+    },
+    {
+      "surface": "我都係咁話。",
+      "id": "w:我都係咁話。",
+      "jyutping": "ngo5 dou1 hai6 gam2 waa6",
+      "gloss": "我也是这么说。",
+      "pos": "句子",
+      "audio": "fsi25c-s-db1a33eef9"
+    },
+    {
+      "surface": "我雖然返工好忙，但係我每日都聽廣東話；夜晚有啲餓餓哋，就食個蘋果。",
+      "id": "w:我雖然返工好忙，但係我每日都聽廣東話；夜晚有啲餓餓哋，就食個蘋果。",
+      "jyutping": "ngo5 seoi1 jin4 faan1 gung1 hou2 mong4 daan6 hai6 ngo5 mui5 jat6 dou1 teng1 gwong2 dung1 waa2 je6 maan5 jau5 di1 ngo6 ngo2 dei2 zau6 sik6 go3 ping4 gwo2",
+      "gloss": "我虽然上班很忙，但每天都听粤语；晚上有点饿，就吃一个苹果。",
+      "pos": "句子",
+      "audio": "fsi25c-s-b991392cd9"
+    },
+    {
+      "surface": "眼瞓",
+      "id": "w:眼瞓",
+      "jyutping": "ngaan5 fan3",
+      "gloss": "困；想睡觉",
+      "pos": "形容词",
+      "audio": "word-ngaan5-fan3"
+    },
+    {
+      "surface": "細佬",
+      "id": "w:細佬",
+      "jyutping": "sai3 lou2",
+      "gloss": "弟弟",
+      "pos": "名词",
+      "audio": "word-sai3-lou2"
+    },
+    {
+      "surface": "肚餓",
+      "id": "w:肚餓",
+      "jyutping": "tou5 ngo6",
+      "gloss": "饿；肚子饿",
+      "pos": "形容词",
+      "audio": "word-tou5-ngo6"
+    },
+    {
+      "surface": "閂門",
+      "id": "w:閂門",
+      "jyutping": "saan1 mun4",
+      "gloss": "关门；打烊",
+      "pos": "动词",
+      "audio": "word-saan1-mun4"
+    },
+    {
+      "surface": "雖然",
+      "id": "w:雖然",
+      "jyutping": "seoi1 jin4",
+      "gloss": "虽然",
+      "pos": "连词",
+      "audio": "word-seoi1-jin4"
+    },
+    {
+      "surface": "雖然眼瞓，但係瞓唔著。",
+      "id": "w:雖然眼瞓，但係瞓唔著。",
+      "jyutping": "seoi1 jin4 ngaan5 fan3 daan6 hai6 fan3 m4 zoek6",
+      "gloss": "我虽然困，但是睡不着。",
+      "pos": "句子",
+      "audio": "fsi25c-s-d164870263"
+    },
+    {
+      "surface": "雪櫃",
+      "id": "w:雪櫃",
+      "jyutping": "syut3 gwai6",
+      "gloss": "冰箱",
+      "pos": "名词",
+      "audio": "word-syut3-gwai6"
+    },
+    {
+      "surface": "點解仲未瞓呀？",
+      "id": "w:點解仲未瞓呀？",
+      "jyutping": "dim2 gaai2 zung6 mei6 fan3 aa3",
+      "gloss": "为什么你还没有睡？",
+      "pos": "句子",
+      "audio": "fsi25c-s-18c31231ed"
+    },
+    {
+      "surface": "點解你咁早起身呀？",
+      "id": "w:點解你咁早起身呀？",
+      "jyutping": "dim2 gaai2 nei5 gam3 zou2 hei2 san1 aa3",
+      "gloss": "你怎么起得这么早？",
+      "pos": "句子",
+      "audio": "fsi25c-s-79178f91ad"
+    }
+  ],
+  "alignments": {
+    "以為": [
+      "以為"
+    ],
+    "雖然": [
+      "雖然"
+    ],
+    "仲未": [
+      "仲未"
+    ],
+    "眼瞓": [
+      "眼瞓"
+    ],
+    "細佬": [
+      "細佬"
+    ],
+    "雪櫃": [
+      "雪櫃"
+    ],
+    "肚餓": [
+      "肚餓"
+    ],
+    "閂門": [
+      "閂門"
+    ],
+    "個仔以為媽媽瞓咗。": [
+      "個仔以為媽媽瞓咗。"
+    ],
+    "佢雖然眼瞓，但係瞓唔著。": [
+      "佢雖然眼瞓，但係瞓唔著。"
+    ],
+    "今日熱到死！": [
+      "今日熱到死！"
+    ],
+    "佢細佬仲未結婚。": [
+      "佢細佬仲未結婚。"
+    ],
+    "你哋幾點閂門呀？": [
+      "你哋幾點閂門呀？"
+    ],
+    "你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。": [
+      "你快啲去銀行攞錢啦，如果唔係就冇錢俾家傭㗎喇。"
+    ],
+    "點解你咁早起身呀？": [
+      "點解你咁早起身呀？"
+    ],
+    "你鍾意廣東菜定上海菜多啲呀？": [
+      "你鍾意廣東菜定上海菜多啲呀？"
+    ],
+    "你口渴呀？": [
+      "你口渴呀？"
+    ],
+    "我都係咁話。": [
+      "我都係咁話。"
+    ],
+    "咁掉咗佢啦！": [
+      "咁掉咗佢啦！"
+    ],
+    "我仲以為佢已經結咗婚添。": [
+      "我仲以為佢已經結咗婚添。"
+    ],
+    "我哋五點半閂門。": [
+      "我哋五點半閂門。"
+    ],
+    "咁就唔好食啦。": [
+      "咁就唔好食啦。"
+    ],
+    "你講得啱。聽日一號。": [
+      "你講得啱。聽日一號。"
+    ],
+    "我仲以為你瞓咗添。": [
+      "我仲以為你瞓咗添。"
+    ],
+    "點解仲未瞓呀？": [
+      "點解仲未瞓呀？"
+    ],
+    "雖然眼瞓，但係瞓唔著。": [
+      "雖然眼瞓，但係瞓唔著。"
+    ],
+    "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。": [
+      "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。"
+    ],
+    "我雖然返工好忙，但係我每日都聽廣東話；夜晚有啲餓餓哋，就食個蘋果。": [
+      "我雖然返工好忙，但係我每日都聽廣東話；夜晚有啲餓餓哋，就食個蘋果。"
+    ]
+  },
+  "charGlosses": {}
+}

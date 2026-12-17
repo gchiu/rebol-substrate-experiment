@@ -1,0 +1,257 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-25-day-07",
+  "bundle": "mandarin-intermediate-25-day-07",
+  "lessonTitle": "中级第 7 课：什么都没有、哪里都没去、谁也不认识",
+  "objective": "本课学习否定句中疑问词表示任指（什么都没有做、哪里都没有去、谁也不认识），复习“动词＋得＋幾多就幾多”，并学习疑问词放在形容词前表示“无论多……都……”的用法。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "邊度",
+    "邊個",
+    "幾多",
+    "幾時",
+    "得閒",
+    "唔識",
+    "識唔識",
+    "佢哋"
+  ],
+  "substitutionVariants": [
+    "我邊度都冇去。",
+    "我乜嘢都冇做。",
+    "我邊個都唔識。",
+    "我邊件都唔買。",
+    "做得到幾多，就做幾多啦。",
+    "幾時煮好，就幾時食啦。",
+    "幾時得閒，就幾時去啦。",
+    "你聽日幾點起身，就幾點叫醒我啦。",
+    "你想幾點食飯呀？",
+    "我周末冇乜計劃，邊度都得，幾時都得。"
+  ],
+  "goals": {
+    "conversational": [
+      "用否定句加疑问词表示哪里都没去、什么都没做、谁也不认识。",
+      "说能做多少就做多少，以及做事要看情况。",
+      "回答什么时候吃饭、什么时候出发，并表示自己休息日有空。"
+    ],
+    "grammar": [
+      "掌握“否定动词＋疑问词”表示全面否定的用法。",
+      "复习“动词＋得＋幾多就幾多”表示能做多少就做多少。",
+      "注意“幾多”作疑问词和非疑问词时语调不同。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "佢哋",
+      "id": "w:cm-105",
+      "jyutping": "keoi5 dei6",
+      "gloss": "他们；她们",
+      "pos": "词语",
+      "audio": "word-cm-105"
+    },
+    {
+      "surface": "你想幾點食飯呀？",
+      "id": "w:你想幾點食飯呀？",
+      "jyutping": "nei5 soeng2 gei2 dim2 sik6 faan6 aa3",
+      "gloss": "你想几点吃饭？",
+      "pos": "句子",
+      "audio": "fsi25c-s-cf0838fd99"
+    },
+    {
+      "surface": "你聽日幾點起身，就幾點叫醒我啦。",
+      "id": "w:你聽日幾點起身，就幾點叫醒我啦。",
+      "jyutping": "nei5 ting1 jat6 gei2 dim2 hei2 san1 zau6 gei2 dim2 giu3 sing2 ngo5 laa1",
+      "gloss": "你明天什么时候起床，就什么时候叫醒我，好吗？",
+      "pos": "句子",
+      "audio": "fsi25c-s-fe6be89f55"
+    },
+    {
+      "surface": "做得到幾多，就做幾多啦。",
+      "id": "w:做得到幾多，就做幾多啦。",
+      "jyutping": "zou6 dak1 dou3 gei2 do1 zau6 zou6 gei2 do1 laa1",
+      "gloss": "能做多少就做多少。",
+      "pos": "句子",
+      "audio": "fsi25c-s-44fa719a6e"
+    },
+    {
+      "surface": "唔識",
+      "id": "w:唔識",
+      "jyutping": "m4 sik1",
+      "gloss": "不会；不懂得",
+      "pos": "动词短语",
+      "audio": "word-m4-sik1"
+    },
+    {
+      "surface": "幾多",
+      "id": "w:幾多",
+      "jyutping": "gei2 do1",
+      "gloss": "多少",
+      "pos": "question",
+      "audio": "word-gei2-do1"
+    },
+    {
+      "surface": "幾時",
+      "id": "w:幾時",
+      "jyutping": "gei2 si4",
+      "gloss": "什么时候",
+      "pos": "副词",
+      "audio": "word-gei2-si4"
+    },
+    {
+      "surface": "幾時得閒，就幾時去啦。",
+      "id": "w:幾時得閒，就幾時去啦。",
+      "jyutping": "gei2 si4 dak1 haan4 zau6 gei2 si4 heoi3 laa1",
+      "gloss": "什么时候有空，就什么时候去。",
+      "pos": "句子",
+      "audio": "fsi25c-s-9a3fac1650"
+    },
+    {
+      "surface": "幾時煮好，就幾時食啦。",
+      "id": "w:幾時煮好，就幾時食啦。",
+      "jyutping": "gei2 si4 zyu2 hou2 zau6 gei2 si4 sik6 laa1",
+      "gloss": "什么时候煮好，就什么时候吃。",
+      "pos": "句子",
+      "audio": "fsi25c-s-7e4d91e3ae"
+    },
+    {
+      "surface": "得閒",
+      "id": "w:得閒",
+      "jyutping": "dak1 haan4",
+      "gloss": "有空；空闲",
+      "pos": "形容词",
+      "audio": "word-dak1-haan4"
+    },
+    {
+      "surface": "我乜嘢都冇做。",
+      "id": "w:我乜嘢都冇做。",
+      "jyutping": "ngo5 mat1 je5 dou1 mou5 zou6",
+      "gloss": "我什么都没做。",
+      "pos": "句子",
+      "audio": "fsi25c-s-697d32f34d"
+    },
+    {
+      "surface": "我周末冇乜計劃，邊度都得，幾時都得。",
+      "id": "w:我周末冇乜計劃，邊度都得，幾時都得。",
+      "jyutping": "ngo5 zau1 mut6 mou5 mat1 gai3 waak6 bin1 dou6 dou1 dak1 gei2 si4 dou1 dak1",
+      "gloss": "我周末没什么计划，哪里都可以，什么时候都可以。",
+      "pos": "句子",
+      "audio": "fsi25c-s-13c26f4bf8"
+    },
+    {
+      "surface": "我邊件都唔買。",
+      "id": "w:我邊件都唔買。",
+      "jyutping": "ngo5 bin1 gin6 dou1 m4 maai5",
+      "gloss": "哪一件我都不买。",
+      "pos": "句子",
+      "audio": "fsi25c-s-2fe0b4cea7"
+    },
+    {
+      "surface": "我邊個都唔識。",
+      "id": "w:我邊個都唔識。",
+      "jyutping": "ngo5 bin1 go3 dou1 m4 sik1",
+      "gloss": "他们我一个也不认识。",
+      "pos": "句子",
+      "audio": "fsi25c-s-b275a4d2e7"
+    },
+    {
+      "surface": "我邊度都冇去。",
+      "id": "w:我邊度都冇去。",
+      "jyutping": "ngo5 bin1 dou6 dou1 mou5 heoi3",
+      "gloss": "我哪里都没去。",
+      "pos": "句子",
+      "audio": "fsi25c-s-676344587f"
+    },
+    {
+      "surface": "識唔識",
+      "id": "w:識唔識",
+      "jyutping": "sik1 m4 sik1",
+      "gloss": "会不会",
+      "pos": "疑问短语",
+      "audio": "word-sik1-m4-sik1"
+    },
+    {
+      "surface": "邊個",
+      "id": "w:邊個",
+      "jyutping": "bin1 go3",
+      "gloss": "谁；哪个",
+      "pos": "代词",
+      "audio": "word-bin1-go3"
+    },
+    {
+      "surface": "邊度",
+      "id": "w:邊度",
+      "jyutping": "bin1 dou6",
+      "gloss": "哪里",
+      "pos": "疑问词",
+      "audio": "word-bin1-dou6"
+    }
+  ],
+  "alignments": {
+    "邊度": [
+      "邊度"
+    ],
+    "邊個": [
+      "邊個"
+    ],
+    "幾多": [
+      "幾多"
+    ],
+    "幾時": [
+      "幾時"
+    ],
+    "得閒": [
+      "得閒"
+    ],
+    "唔識": [
+      "唔識"
+    ],
+    "識唔識": [
+      "識唔識"
+    ],
+    "佢哋": [
+      "佢哋"
+    ],
+    "我邊度都冇去。": [
+      "我邊度都冇去。"
+    ],
+    "我乜嘢都冇做。": [
+      "我乜嘢都冇做。"
+    ],
+    "我邊個都唔識。": [
+      "我邊個都唔識。"
+    ],
+    "我邊件都唔買。": [
+      "我邊件都唔買。"
+    ],
+    "做得到幾多，就做幾多啦。": [
+      "做得到幾多，就做幾多啦。"
+    ],
+    "幾時煮好，就幾時食啦。": [
+      "幾時煮好，就幾時食啦。"
+    ],
+    "幾時得閒，就幾時去啦。": [
+      "幾時得閒，就幾時去啦。"
+    ],
+    "你聽日幾點起身，就幾點叫醒我啦。": [
+      "你聽日幾點起身，就幾點叫醒我啦。"
+    ],
+    "你想幾點食飯呀？": [
+      "你想幾點食飯呀？"
+    ],
+    "我周末冇乜計劃，邊度都得，幾時都得。": [
+      "我周末冇乜計劃，邊度都得，幾時都得。"
+    ]
+  },
+  "charGlosses": {}
+}

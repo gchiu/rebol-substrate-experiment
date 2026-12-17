@@ -1,0 +1,583 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-30-day-03",
+  "bundleHash": "7a7b40e6",
+  "goals": {
+    "conversational": [
+      "能提出约会，并说清见面的时间和地点。",
+      "能说明自己什么时候在家、什么时候不在家。"
+    ],
+    "grammar": [
+      "区分“約”和“約好”在约定中的用法。",
+      "会用“从……到……都……”表示整个范围内的任一点。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "但係",
+          "audio": "word-daan6-hai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是但是；可是。请跟读一遍，注意声调。",
+          "audio": "nar-zh-556dccac6b"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "小姐",
+          "audio": "word-siu2-ze2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "屋企",
+          "audio": "word-uk1-kei2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是家；家里。请跟读一遍，注意声调。",
+          "audio": "nar-zh-345b4afa9d"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "幾點",
+          "audio": "word-gei2-dim2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是几点。请跟读一遍，注意声调。",
+          "audio": "nar-zh-99553b65ae"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "而家",
+          "audio": "word-ji4-gaa1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是现在；如今。请跟读一遍，注意声调。",
+          "audio": "nar-zh-ca13436fff"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "得閒",
+          "audio": "word-dak1-haan4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有空；闲暇。请跟读一遍，注意声调。",
+          "audio": "nar-zh-ce05481e68"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "有時",
+          "audio": "word-jau5-si4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有时；有时候。请跟读一遍，注意声调。",
+          "audio": "nar-zh-594ecf04b9"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "每日",
+          "audio": "word-mui5-jat6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "对话转到一次约会上：弟弟和一位女士约好，在码头见面，时间是下午两点一刻到两点半。",
+          "audio": "nar-zh-45ad2fece1"
+        },
+        {
+          "lang": "zh",
+          "text": "这一课练习怎样用粤语说约定时间和地点，以及怎样说某段时间不在家。",
+          "audio": "nar-zh-36d5cb8aba"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：可是我和张女士约好两点一刻到两点半在码头见面。",
+          "audio": "nar-zh-4a8b962e69"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后点击显示答案。",
+          "audio": "nar-zh-c5a69058fe"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：现在几点？想好后点击显示答案。",
+          "audio": "nar-zh-27631c8ff5"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：快两点了。想好后点击显示答案。",
+          "audio": "nar-zh-8216f1e6db"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "表示提出约定、想约人见面，可以用一个表示约的动词；如果时间和地点都已经商量好了，就要用另一个带结果的说法。",
+          "audio": "nar-zh-167544fdd1"
+        },
+        {
+          "lang": "zh",
+          "text": "比如想约个时间，或者已经和对方约好在渡轮码头见面，用的形式并不一样。",
+          "audio": "nar-zh-03a3eb5e96"
+        },
+        {
+          "lang": "yue",
+          "text": "我想約個時間。",
+          "audio": "fsi30c-s-bf71366a97"
+        },
+        {
+          "lang": "yue",
+          "text": "我同佢約好喺碼頭見面。",
+          "audio": "fsi30c-s-c8c707fb66"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我想约个时间。想好后点击显示答案。",
+          "audio": "nar-zh-0a702fd379"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我和他约好在码头见面。想好后点击显示答案。",
+          "audio": "nar-zh-e1695fb5fc"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这是一个替换练习：保持表示不在家的部分不变，只替换前面的时间词。",
+          "audio": "nar-zh-812f9c1cd6"
+        },
+        {
+          "lang": "zh",
+          "text": "例如把最近换成刚才，句子的意思就变成最近不在家，或者刚才不在家。",
+          "audio": "nar-zh-f36bdb09e6"
+        },
+        {
+          "lang": "yue",
+          "text": "我近排唔喺屋企。",
+          "audio": "fsi30c-s-5fb43ba816"
+        },
+        {
+          "lang": "yue",
+          "text": "我頭先唔喺屋企。",
+          "audio": "fsi30c-s-c609352838"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我最近不在家。想好后点击显示答案。",
+          "audio": "nar-zh-0f0bab4b46"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我刚才不在家。想好后点击显示答案。",
+          "audio": "nar-zh-db6071400d"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我刚刚不在家。想好后点击显示答案。",
+          "audio": "nar-zh-e36c2c8850"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我很多时候都不在家。想好后点击显示答案。",
+          "audio": "nar-zh-734d07017a"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我总是不在家。想好后点击显示答案。",
+          "audio": "nar-zh-db7ad4ad41"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我有时候不在家。想好后点击显示答案。",
+          "audio": "nar-zh-df4516a351"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我很少不在家。想好后点击显示答案。",
+          "audio": "nar-zh-84f21ed4c6"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我那时候不在家。想好后点击显示答案。",
+          "audio": "nar-zh-08a76761d6"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这是一个扩展句子的练习：先说出从早上九点到下午五点这个时间段，再加上每天和在办公室的信息。",
+          "audio": "nar-zh-004a334c74"
+        },
+        {
+          "lang": "zh",
+          "text": "一步一步把时间、频率和地点加起来，就能说出完整的句子。",
+          "audio": "nar-zh-b1aaf908f9"
+        },
+        {
+          "lang": "yue",
+          "text": "朝早九點至下晝五點。",
+          "audio": "fsi30c-s-9ea04ee842"
+        },
+        {
+          "lang": "yue",
+          "text": "每日朝早九點至下晝五點都喺寫字樓。",
+          "audio": "fsi30c-s-caf10bb926"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：早上九点到下午五点。想好后点击显示答案。",
+          "audio": "nar-zh-c1bbd730cb"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：每天上午九点到下午五点都在办公室。想好后点击显示答案。",
+          "audio": "nar-zh-baa6a151bc"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个结构表示从起点到终点之间的任何一点都包括在内，后面常常配合表示全都的词。",
+          "audio": "nar-zh-3d505c2059"
+        },
+        {
+          "lang": "zh",
+          "text": "比如从七点到十点都没空，或者十块到二十块都可以，用的都是这个范围表达。",
+          "audio": "nar-zh-e47aa27e74"
+        },
+        {
+          "lang": "yue",
+          "text": "七點至十點我都唔得閒。",
+          "audio": "fsi30c-s-dfa07494ce"
+        },
+        {
+          "lang": "yue",
+          "text": "十文至二十文都冇所謂。",
+          "audio": "fsi30c-s-1213b425b6"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：七点到十点我都没空。想好后点击显示答案。",
+          "audio": "nar-zh-0a60d73de6"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：十块到二十块都无所谓。想好后点击显示答案。",
+          "audio": "nar-zh-7696e0d4c5"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：七月到十月我都没见过他。想好后点击显示答案。",
+          "audio": "nar-zh-83a19feab7"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他太太三十多岁了。想好后点击显示答案。",
+          "audio": "nar-zh-7d1f25d6b8"
+        }
+      ]
+    }
+  ]
+}

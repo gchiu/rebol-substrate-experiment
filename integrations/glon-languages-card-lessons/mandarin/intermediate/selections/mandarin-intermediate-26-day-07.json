@@ -1,0 +1,331 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-26-day-07",
+  "bundle": "mandarin-intermediate-26-day-07",
+  "lessonTitle": "中级第 15 课：你在跟谁说话？",
+  "objective": "学习用粤语问“在跟谁说话、在聊什么”，复习时间表达，并听懂一段简短的家庭对话。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "邊個",
+    "點解",
+    "仲未",
+    "嚟緊",
+    "而家",
+    "打緊",
+    "自己",
+    "電話"
+  ],
+  "substitutionVariants": [
+    "你同邊個傾緊偈呀？",
+    "同我工人。",
+    "你哋傾緊乜嘢呀？",
+    "傾緊請客。",
+    "同我爸爸。",
+    "傾緊睇戲。",
+    "佢喺度湊仔。",
+    "佢喺房做功課。",
+    "係呀，佢自己一個人湊。",
+    "陳先生點解仲未嚟呀？",
+    "佢而家嚟緊㗎喇。",
+    "同我廚房仔。",
+    "傾緊煮飯。",
+    "未呀——佢哋話下個禮拜二再嚟。",
+    "我嚟見黃先生。",
+    "佢而家打緊電話，你坐吓先啦。"
+  ],
+  "goals": {
+    "conversational": [
+      "学会问对方在跟谁说话、在聊什么，并作出回答。",
+      "听懂一段简短的家庭对话，回答关于人物和地点的问题。",
+      "能询问某人为什么还没来，并回答对方正在来的路上。",
+      "能角色扮演电话开场，请对方先坐下等候。"
+    ],
+    "grammar": [
+      "掌握“同邊個傾緊偈”和“傾緊乜嘢”的问句结构。",
+      "掌握进行体标记“緊”和“打緊電話、嚟緊”等说法。",
+      "掌握“點解……仲未……”表示“为什么还没……”。",
+      "注意“而家、自己、坐吓先”等口语表达。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "仲未",
+      "id": "w:仲未",
+      "jyutping": "zung6 mei6",
+      "gloss": "还没有；仍未",
+      "pos": "副词",
+      "audio": "word-zung6-mei6"
+    },
+    {
+      "surface": "你同邊個傾緊偈呀？",
+      "id": "w:你同邊個傾緊偈呀？",
+      "jyutping": "nei5 tung4 bin1 go3 king1 gan2 gai2 aa3",
+      "gloss": "你在跟谁说话？",
+      "pos": "句子",
+      "audio": "fsi26c-s-04e2e913ed"
+    },
+    {
+      "surface": "你哋傾緊乜嘢呀？",
+      "id": "w:你哋傾緊乜嘢呀？",
+      "jyutping": "nei5 dei6 king1 gan2 mat1 je5 aa3",
+      "gloss": "你们在聊什么？",
+      "pos": "句子",
+      "audio": "fsi26c-s-9a807b47a9"
+    },
+    {
+      "surface": "佢喺度湊仔。",
+      "id": "w:佢喺度湊仔。",
+      "jyutping": "keoi5 hai2 dou6 cou3 zai2",
+      "gloss": "她正在照顾孩子。",
+      "pos": "句子",
+      "audio": "fsi26c-s-d116e0e079"
+    },
+    {
+      "surface": "佢喺房做功課。",
+      "id": "w:佢喺房做功課。",
+      "jyutping": "keoi5 hai2 fong2 zou6 gung1 fo3",
+      "gloss": "她在房间里做功课。",
+      "pos": "句子",
+      "audio": "fsi26c-s-ddec1b8b29"
+    },
+    {
+      "surface": "佢而家嚟緊㗎喇。",
+      "id": "w:佢而家嚟緊㗎喇。",
+      "jyutping": "keoi5 ji4 gaa1 lai4 gan2 gaa3 laa3",
+      "gloss": "他现在正在过来的路上。",
+      "pos": "句子",
+      "audio": "佢而家嚟緊㗎喇。"
+    },
+    {
+      "surface": "佢而家打緊電話，你坐吓先啦。",
+      "id": "w:佢而家打緊電話，你坐吓先啦。",
+      "jyutping": "keoi5 ji4 gaa1 daa2 gan2 din6 waa2 nei5 co5 haa5 sin1 laa1",
+      "gloss": "他现在正在打电话，请先坐一会儿。",
+      "pos": "句子",
+      "audio": "佢而家打緊電話，你坐吓先啦。"
+    },
+    {
+      "surface": "係呀，佢自己一個人湊。",
+      "id": "w:係呀，佢自己一個人湊。",
+      "jyutping": "hai6 aa3 keoi5 zi6 gei2 jat1 go3 jan4 cou3",
+      "gloss": "是的，她独自一个人照顾。",
+      "pos": "句子",
+      "audio": "fsi26c-s-35b22c39e0"
+    },
+    {
+      "surface": "傾緊煮飯。",
+      "id": "w:傾緊煮飯。",
+      "jyutping": "king1 gan2 zyu2 faan6",
+      "gloss": "在聊做饭。",
+      "pos": "句子",
+      "audio": "fsi26c-s-80386afc74"
+    },
+    {
+      "surface": "傾緊睇戲。",
+      "id": "w:傾緊睇戲。",
+      "jyutping": "king1 gan2 tai2 hei3",
+      "gloss": "在聊看电影。",
+      "pos": "句子",
+      "audio": "fsi26c-s-29ad17615d"
+    },
+    {
+      "surface": "傾緊請客。",
+      "id": "w:傾緊請客。",
+      "jyutping": "king1 gan2 ceng2 haak3",
+      "gloss": "在聊请客的事。",
+      "pos": "句子",
+      "audio": "fsi26c-s-6f36044d00"
+    },
+    {
+      "surface": "同我工人。",
+      "id": "w:同我工人。",
+      "jyutping": "tung4 ngo5 gung1 jan4",
+      "gloss": "跟我的佣人。",
+      "pos": "句子",
+      "audio": "fsi26c-s-f671dd653b"
+    },
+    {
+      "surface": "同我廚房仔。",
+      "id": "w:同我廚房仔。",
+      "jyutping": "tung4 ngo5 ceoi4 fong2 zai2",
+      "gloss": "跟厨房的小伙计。",
+      "pos": "句子",
+      "audio": "fsi26c-s-f122c9fc2a"
+    },
+    {
+      "surface": "同我爸爸。",
+      "id": "w:同我爸爸。",
+      "jyutping": "tung4 ngo5 baa4 baa1",
+      "gloss": "跟我爸爸。",
+      "pos": "句子",
+      "audio": "fsi26c-s-17d664cb2d"
+    },
+    {
+      "surface": "嚟緊",
+      "id": "w:嚟緊",
+      "jyutping": "lai4 gan2",
+      "gloss": "正在来；快到了",
+      "pos": "动词",
+      "audio": "word-lai4-gan2"
+    },
+    {
+      "surface": "我嚟見黃先生。",
+      "id": "w:我嚟見黃先生。",
+      "jyutping": "ngo5 lai4 gin3 wong4 sin1 saang1",
+      "gloss": "我来见黄先生。",
+      "pos": "句子",
+      "audio": "我嚟見黃先生。"
+    },
+    {
+      "surface": "打緊",
+      "id": "w:打緊",
+      "jyutping": "daa2 gan2",
+      "gloss": "正在打电话；正在打",
+      "pos": "动词",
+      "audio": "word-daa2-gan2"
+    },
+    {
+      "surface": "未呀——佢哋話下個禮拜二再嚟。",
+      "id": "w:未呀——佢哋話下個禮拜二再嚟。",
+      "jyutping": "mei6 aa3 keoi5 dei6 waa6 haa6 go3 lai5 baai3 ji6 zoi3 lai4",
+      "gloss": "还没——他们说下星期二再来。",
+      "pos": "句子",
+      "audio": "fsi26c-s-f5d4946591"
+    },
+    {
+      "surface": "而家",
+      "id": "w:而家",
+      "jyutping": "ji4 gaa1",
+      "gloss": "现在",
+      "pos": "副词",
+      "audio": "word-ji4-gaa1"
+    },
+    {
+      "surface": "自己",
+      "id": "w:自己",
+      "jyutping": "zi6 gei2",
+      "gloss": "自己",
+      "pos": "代词",
+      "audio": "word-zi6-gei2"
+    },
+    {
+      "surface": "邊個",
+      "id": "w:邊個",
+      "jyutping": "bin1 go3",
+      "gloss": "谁；哪个",
+      "pos": "代词",
+      "audio": "word-bin1-go3"
+    },
+    {
+      "surface": "陳先生點解仲未嚟呀？",
+      "id": "w:陳先生點解仲未嚟呀？",
+      "jyutping": "can4 sin1 saang1 dim2 gaai2 zung6 mei6 lai4 aa3",
+      "gloss": "陈先生怎么还没来？",
+      "pos": "句子",
+      "audio": "陳先生點解仲未嚟呀？"
+    },
+    {
+      "surface": "電話",
+      "id": "w:電話",
+      "jyutping": "din6 waa2",
+      "gloss": "电话",
+      "pos": "名词",
+      "audio": "word-din6-waa2"
+    },
+    {
+      "surface": "點解",
+      "id": "w:點解",
+      "jyutping": "dim2 gaai2",
+      "gloss": "为什么",
+      "pos": "副词",
+      "audio": "word-dim2-gaai2"
+    }
+  ],
+  "alignments": {
+    "邊個": [
+      "邊個"
+    ],
+    "點解": [
+      "點解"
+    ],
+    "仲未": [
+      "仲未"
+    ],
+    "嚟緊": [
+      "嚟緊"
+    ],
+    "而家": [
+      "而家"
+    ],
+    "打緊": [
+      "打緊"
+    ],
+    "自己": [
+      "自己"
+    ],
+    "電話": [
+      "電話"
+    ],
+    "你同邊個傾緊偈呀？": [
+      "你同邊個傾緊偈呀？"
+    ],
+    "同我工人。": [
+      "同我工人。"
+    ],
+    "你哋傾緊乜嘢呀？": [
+      "你哋傾緊乜嘢呀？"
+    ],
+    "傾緊請客。": [
+      "傾緊請客。"
+    ],
+    "同我爸爸。": [
+      "同我爸爸。"
+    ],
+    "傾緊睇戲。": [
+      "傾緊睇戲。"
+    ],
+    "佢喺度湊仔。": [
+      "佢喺度湊仔。"
+    ],
+    "佢喺房做功課。": [
+      "佢喺房做功課。"
+    ],
+    "係呀，佢自己一個人湊。": [
+      "係呀，佢自己一個人湊。"
+    ],
+    "陳先生點解仲未嚟呀？": [
+      "陳先生點解仲未嚟呀？"
+    ],
+    "佢而家嚟緊㗎喇。": [
+      "佢而家嚟緊㗎喇。"
+    ],
+    "同我廚房仔。": [
+      "同我廚房仔。"
+    ],
+    "傾緊煮飯。": [
+      "傾緊煮飯。"
+    ],
+    "未呀——佢哋話下個禮拜二再嚟。": [
+      "未呀——佢哋話下個禮拜二再嚟。"
+    ],
+    "我嚟見黃先生。": [
+      "我嚟見黃先生。"
+    ],
+    "佢而家打緊電話，你坐吓先啦。": [
+      "佢而家打緊電話，你坐吓先啦。"
+    ]
+  },
+  "charGlosses": {}
+}

@@ -1,0 +1,553 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-28-day-04",
+  "bundleHash": "c9cb70ef",
+  "goals": {
+    "conversational": [
+      "说明满足什么条件才做某事，以及不满足条件会怎样。",
+      "用粤语表达“除非……才……”和“否则……”两种说法。"
+    ],
+    "grammar": [
+      "掌握“除非…先”表示必要条件，相当于普通话“除非……才……”。",
+      "掌握“唔係”表示“否则”，也可用单句表示“只好先……”。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "除非",
+          "audio": "word-ceoi4-fei1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔係",
+          "audio": "word-m4-hai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不是；否则。请跟读一遍，注意声调。",
+          "audio": "nar-zh-92d3ec1277"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "眼瞓",
+          "audio": "word-ngaan5-fan3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是困；想睡觉。请跟读一遍，注意声调。",
+          "audio": "nar-zh-9eab6084f4"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "冷衫",
+          "audio": "word-laang5-saam1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是毛衣。请跟读一遍，注意声调。",
+          "audio": "nar-zh-36c0fd7318"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "冷氣",
+          "audio": "word-laang5-hei3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是空调；冷气。请跟读一遍，注意声调。",
+          "audio": "nar-zh-a2e68fcb26"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "起身",
+          "audio": "word-hei2-san1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是起床；起来。请跟读一遍，注意声调。",
+          "audio": "nar-zh-98db2e691d"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "的士",
+          "audio": "word-dik1-si2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是出租车。请跟读一遍，注意声调。",
+          "audio": "nar-zh-afdacbaef7"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "遲到",
+          "audio": "word-ci4-dou3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是迟到。请跟读一遍，注意声调。",
+          "audio": "nar-zh-9544327f8b"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个句式用来提出必要条件，相当于普通话里只有满足前面的条件，后面的情况才会发生。",
+          "audio": "nar-zh-af19530725"
+        },
+        {
+          "lang": "zh",
+          "text": "如果条件不成立，后半部分还可以用另一个词引出相反的结果。",
+          "audio": "nar-zh-8221c34628"
+        },
+        {
+          "lang": "yue",
+          "text": "除非好甜，我先食。",
+          "audio": "除非好甜，我先食。"
+        },
+        {
+          "lang": "yue",
+          "text": "除非好靚——唔係，就唔鍾意。",
+          "audio": "除非好靚——唔係，就唔鍾意。"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：只有很甜，我才吃。",
+          "audio": "nar-zh-6c695a8636"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：只有很困，我才睡。",
+          "audio": "nar-zh-5be63d4968"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：只有很冷，我才穿毛衣。",
+          "audio": "nar-zh-f58750e3a9"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：只有很热，我才开空调。",
+          "audio": "nar-zh-5f64e42d23"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：只有你问，我才说。",
+          "audio": "nar-zh-e4becb2fe3"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：只有你请，我才来。",
+          "audio": "nar-zh-7b78672ea3"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：只有你叫我，我才起床。",
+          "audio": "nar-zh-f886d9cfb6"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：必须很漂亮，不然我不喜欢。",
+          "audio": "nar-zh-dc025e14f7"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：必须很晚，不然我不坐出租车。",
+          "audio": "nar-zh-0d25c2f4e2"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：必须很好吃，不然我不吃。",
+          "audio": "nar-zh-f9c3eccc37"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：得让他先走。",
+          "audio": "nar-zh-8b3b08a151"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：得让他先吃。",
+          "audio": "nar-zh-4432725b73"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：得让他先迟到。",
+          "audio": "nar-zh-390a25911c"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-7a8bba44cc"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        },
+        {
+          "lang": "yue",
+          "text": "你食唔食甜嘢呀？",
+          "audio": "nar-yue-bfcaa7c19a"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-7a8bba44cc"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾時瞓呀？",
+          "audio": "nar-yue-2e114c0c6a"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-7a8bba44cc"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        },
+        {
+          "lang": "yue",
+          "text": "佢要走先呀？",
+          "audio": "nar-yue-bd552064e0"
+        }
+      ]
+    }
+  ]
+}

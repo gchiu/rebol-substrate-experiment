@@ -1,8 +1,8 @@
 {
   "schema": "glon-mandarin-course",
   "version": 1,
-  "experiment": "GL-LANGUAGES-MANDARIN-INTERMEDIATE-01",
-  "build": "20261216-mandarin-intermediate-01",
+  "experiment": "GL-LANGUAGES-MANDARIN-INTERMEDIATE-02",
+  "build": "20261217-mandarin-intermediate-02",
   "courseId": "yue-for-mandarin-01",
   "courseTitle": "普通话使用者学粤语",
   "unitTitle": "基础粤语会话",
@@ -12,13 +12,13 @@
     {
       "id": "main-1",
       "number": 1,
-      "title": "普通话使用者学粤语",
+      "title": "初级粤语（普通话讲解）",
       "status": "preview"
     },
     {
       "id": "main-2",
       "number": 2,
-      "title": "中级粤语：FSI 第25课",
+      "title": "中级粤语（FSI 第25–30课）",
       "status": "preview"
     }
   ],
@@ -27,7 +27,7 @@
       "id": "unit-1",
       "mainUnitId": "main-1",
       "number": 1,
-      "title": "基础粤语会话",
+      "title": "基础粤语会话（四课）",
       "status": "preview",
       "lessonIds": [
         "mandarin-01-day-01",
@@ -40,10 +40,98 @@
       "id": "unit-fsi-original-25",
       "mainUnitId": "main-2",
       "number": 1,
-      "title": "FSI 第25课：复杂的会话句式（词汇先行）",
+      "title": "FSI 第25课：复杂的会话句式",
       "status": "preview",
       "lessonIds": [
-        "mandarin-intermediate-25-day-01"
+        "mandarin-intermediate-25-day-01",
+        "mandarin-intermediate-25-day-02",
+        "mandarin-intermediate-25-day-03",
+        "mandarin-intermediate-25-day-04",
+        "mandarin-intermediate-25-day-05",
+        "mandarin-intermediate-25-day-06",
+        "mandarin-intermediate-25-day-07",
+        "mandarin-intermediate-25-day-08"
+      ]
+    },
+    {
+      "id": "unit-fsi-original-26",
+      "mainUnitId": "main-2",
+      "number": 2,
+      "title": "FSI 第26课：雇佣厨师",
+      "status": "preview",
+      "lessonIds": [
+        "mandarin-intermediate-26-day-01",
+        "mandarin-intermediate-26-day-02",
+        "mandarin-intermediate-26-day-03",
+        "mandarin-intermediate-26-day-04",
+        "mandarin-intermediate-26-day-05",
+        "mandarin-intermediate-26-day-06",
+        "mandarin-intermediate-26-day-07",
+        "mandarin-intermediate-26-day-08"
+      ]
+    },
+    {
+      "id": "unit-fsi-original-27",
+      "mainUnitId": "main-2",
+      "number": 3,
+      "title": "FSI 第27课：比较语言",
+      "status": "preview",
+      "lessonIds": [
+        "mandarin-intermediate-27-day-01",
+        "mandarin-intermediate-27-day-02",
+        "mandarin-intermediate-27-day-03",
+        "mandarin-intermediate-27-day-04",
+        "mandarin-intermediate-27-day-05",
+        "mandarin-intermediate-27-day-06",
+        "mandarin-intermediate-27-day-07"
+      ]
+    },
+    {
+      "id": "unit-fsi-original-28",
+      "mainUnitId": "main-2",
+      "number": 4,
+      "title": "FSI 第28课：挂号信",
+      "status": "preview",
+      "lessonIds": [
+        "mandarin-intermediate-28-day-01",
+        "mandarin-intermediate-28-day-02",
+        "mandarin-intermediate-28-day-03",
+        "mandarin-intermediate-28-day-04",
+        "mandarin-intermediate-28-day-05",
+        "mandarin-intermediate-28-day-06",
+        "mandarin-intermediate-28-day-07"
+      ]
+    },
+    {
+      "id": "unit-fsi-original-29",
+      "mainUnitId": "main-2",
+      "number": 5,
+      "title": "FSI 第29课：被车撞",
+      "status": "preview",
+      "lessonIds": [
+        "mandarin-intermediate-29-day-01",
+        "mandarin-intermediate-29-day-02",
+        "mandarin-intermediate-29-day-03",
+        "mandarin-intermediate-29-day-04",
+        "mandarin-intermediate-29-day-05",
+        "mandarin-intermediate-29-day-06",
+        "mandarin-intermediate-29-day-07"
+      ]
+    },
+    {
+      "id": "unit-fsi-original-30",
+      "mainUnitId": "main-2",
+      "number": 6,
+      "title": "FSI 第30课：台风",
+      "status": "preview",
+      "lessonIds": [
+        "mandarin-intermediate-30-day-01",
+        "mandarin-intermediate-30-day-02",
+        "mandarin-intermediate-30-day-03",
+        "mandarin-intermediate-30-day-04",
+        "mandarin-intermediate-30-day-05",
+        "mandarin-intermediate-30-day-06",
+        "mandarin-intermediate-30-day-07"
       ]
     }
   ],
@@ -88,6 +176,393 @@
       "narrationRoot": "intermediate",
       "title": "中级第一课：虽然……但是……",
       "label": "中级第 1 课"
+    },
+    {
+      "id": "mandarin-intermediate-25-day-02",
+      "bundle": "mandarin-intermediate-25-day-02",
+      "lesson": "intermediate/lessons/mandarin-intermediate-25-day-02.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-25-day-02.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 2 课：我以为你已经睡了",
+      "label": "中级第 2 课"
+    },
+    {
+      "id": "mandarin-intermediate-25-day-03",
+      "bundle": "mandarin-intermediate-25-day-03",
+      "lesson": "intermediate/lessons/mandarin-intermediate-25-day-03.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-25-day-03.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 3 课：有一点饿，有一点酸",
+      "label": "中级第 3 课"
+    },
+    {
+      "id": "mandarin-intermediate-25-day-04",
+      "bundle": "mandarin-intermediate-25-day-04",
+      "lesson": "intermediate/lessons/mandarin-intermediate-25-day-04.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-25-day-04.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 4 课：太酸了，太咸了",
+      "label": "中级第 4 课"
+    },
+    {
+      "id": "mandarin-intermediate-25-day-05",
+      "bundle": "mandarin-intermediate-25-day-05",
+      "lesson": "intermediate/lessons/mandarin-intermediate-25-day-05.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-25-day-05.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 5 课：你最好去睡觉",
+      "label": "中级第 5 课"
+    },
+    {
+      "id": "mandarin-intermediate-25-day-06",
+      "bundle": "mandarin-intermediate-25-day-06",
+      "lesson": "intermediate/lessons/mandarin-intermediate-25-day-06.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-25-day-06.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 6 课：什么、哪里、什么时候都行",
+      "label": "中级第 6 课"
+    },
+    {
+      "id": "mandarin-intermediate-25-day-07",
+      "bundle": "mandarin-intermediate-25-day-07",
+      "lesson": "intermediate/lessons/mandarin-intermediate-25-day-07.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-25-day-07.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 7 课：什么都没有、哪里都没去、谁也不认识",
+      "label": "中级第 7 课"
+    },
+    {
+      "id": "mandarin-intermediate-25-day-08",
+      "bundle": "mandarin-intermediate-25-day-08",
+      "lesson": "intermediate/lessons/mandarin-intermediate-25-day-08.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-25-day-08.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 8 课：综合运用",
+      "label": "中级第 8 课"
+    },
+    {
+      "id": "mandarin-intermediate-26-day-01",
+      "bundle": "mandarin-intermediate-26-day-01",
+      "lesson": "intermediate/lessons/mandarin-intermediate-26-day-01.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-26-day-01.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 9 课：厨师面试",
+      "label": "中级第 9 课"
+    },
+    {
+      "id": "mandarin-intermediate-26-day-02",
+      "bundle": "mandarin-intermediate-26-day-02",
+      "lesson": "intermediate/lessons/mandarin-intermediate-26-day-02.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-26-day-02.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 10 课：做完了、还没做和什么时候",
+      "label": "中级第 10 课"
+    },
+    {
+      "id": "mandarin-intermediate-26-day-03",
+      "bundle": "mandarin-intermediate-26-day-03",
+      "lesson": "intermediate/lessons/mandarin-intermediate-26-day-03.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-26-day-03.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 11 课：这样做",
+      "label": "中级第 11 课"
+    },
+    {
+      "id": "mandarin-intermediate-26-day-04",
+      "bundle": "mandarin-intermediate-26-day-04",
+      "lesson": "intermediate/lessons/mandarin-intermediate-26-day-04.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-26-day-04.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 12 课：厨房以外",
+      "label": "中级第 12 课"
+    },
+    {
+      "id": "mandarin-intermediate-26-day-05",
+      "bundle": "mandarin-intermediate-26-day-05",
+      "lesson": "intermediate/lessons/mandarin-intermediate-26-day-05.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-26-day-05.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 13 课：如果坏了，我一定负责",
+      "label": "中级第 13 课"
+    },
+    {
+      "id": "mandarin-intermediate-26-day-06",
+      "bundle": "mandarin-intermediate-26-day-06",
+      "lesson": "intermediate/lessons/mandarin-intermediate-26-day-06.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-26-day-06.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 14 课：整件、常常、一个人",
+      "label": "中级第 14 课"
+    },
+    {
+      "id": "mandarin-intermediate-26-day-07",
+      "bundle": "mandarin-intermediate-26-day-07",
+      "lesson": "intermediate/lessons/mandarin-intermediate-26-day-07.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-26-day-07.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 15 课：你在跟谁说话？",
+      "label": "中级第 15 课"
+    },
+    {
+      "id": "mandarin-intermediate-26-day-08",
+      "bundle": "mandarin-intermediate-26-day-08",
+      "lesson": "intermediate/lessons/mandarin-intermediate-26-day-08.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-26-day-08.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 16 课：综合练习",
+      "label": "中级第 16 课"
+    },
+    {
+      "id": "mandarin-intermediate-27-day-01",
+      "bundle": "mandarin-intermediate-27-day-01",
+      "lesson": "intermediate/lessons/mandarin-intermediate-27-day-01.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-27-day-01.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 17 课：外国人和中文",
+      "label": "中级第 17 课"
+    },
+    {
+      "id": "mandarin-intermediate-27-day-02",
+      "bundle": "mandarin-intermediate-27-day-02",
+      "lesson": "intermediate/lessons/mandarin-intermediate-27-day-02.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-27-day-02.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 18 课：有的……有的……，哪种更难",
+      "label": "中级第 18 课"
+    },
+    {
+      "id": "mandarin-intermediate-27-day-03",
+      "bundle": "mandarin-intermediate-27-day-03",
+      "lesson": "intermediate/lessons/mandarin-intermediate-27-day-03.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-27-day-03.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 19 课：每个人和大多数",
+      "label": "中级第 19 课"
+    },
+    {
+      "id": "mandarin-intermediate-27-day-04",
+      "bundle": "mandarin-intermediate-27-day-04",
+      "lesson": "intermediate/lessons/mandarin-intermediate-27-day-04.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-27-day-04.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 20 课：其实、不同和一样",
+      "label": "中级第 20 课"
+    },
+    {
+      "id": "mandarin-intermediate-27-day-05",
+      "bundle": "mandarin-intermediate-27-day-05",
+      "lesson": "intermediate/lessons/mandarin-intermediate-27-day-05.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-27-day-05.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 21 课：就像……一样，有何不同",
+      "label": "中级第 21 课"
+    },
+    {
+      "id": "mandarin-intermediate-27-day-06",
+      "bundle": "mandarin-intermediate-27-day-06",
+      "lesson": "intermediate/lessons/mandarin-intermediate-27-day-06.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-27-day-06.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 22 课：听懂并开口说",
+      "label": "中级第 22 课"
+    },
+    {
+      "id": "mandarin-intermediate-27-day-07",
+      "bundle": "mandarin-intermediate-27-day-07",
+      "lesson": "intermediate/lessons/mandarin-intermediate-27-day-07.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-27-day-07.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 23 课：综合运用",
+      "label": "中级第 23 课"
+    },
+    {
+      "id": "mandarin-intermediate-28-day-01",
+      "bundle": "mandarin-intermediate-28-day-01",
+      "lesson": "intermediate/lessons/mandarin-intermediate-28-day-01.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-28-day-01.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 24 课：挂号信",
+      "label": "中级第 24 课"
+    },
+    {
+      "id": "mandarin-intermediate-28-day-02",
+      "bundle": "mandarin-intermediate-28-day-02",
+      "lesson": "intermediate/lessons/mandarin-intermediate-28-day-02.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-28-day-02.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 25 课：图章、钥匙和抽屉",
+      "label": "中级第 25 课"
+    },
+    {
+      "id": "mandarin-intermediate-28-day-03",
+      "bundle": "mandarin-intermediate-28-day-03",
+      "lesson": "intermediate/lessons/mandarin-intermediate-28-day-03.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-28-day-03.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 26 课：除此之外",
+      "label": "中级第 26 课"
+    },
+    {
+      "id": "mandarin-intermediate-28-day-04",
+      "bundle": "mandarin-intermediate-28-day-04",
+      "lesson": "intermediate/lessons/mandarin-intermediate-28-day-04.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-28-day-04.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 27 课：除非……才",
+      "label": "中级第 27 课"
+    },
+    {
+      "id": "mandarin-intermediate-28-day-05",
+      "bundle": "mandarin-intermediate-28-day-05",
+      "lesson": "intermediate/lessons/mandarin-intermediate-28-day-05.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-28-day-05.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 28 课：不如……更好",
+      "label": "中级第 28 课"
+    },
+    {
+      "id": "mandarin-intermediate-28-day-06",
+      "bundle": "mandarin-intermediate-28-day-06",
+      "lesson": "intermediate/lessons/mandarin-intermediate-28-day-06.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-28-day-06.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 29 课：边听边说",
+      "label": "中级第 29 课"
+    },
+    {
+      "id": "mandarin-intermediate-28-day-07",
+      "bundle": "mandarin-intermediate-28-day-07",
+      "lesson": "intermediate/lessons/mandarin-intermediate-28-day-07.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-28-day-07.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 30 课：综合运用",
+      "label": "中级第 30 课"
+    },
+    {
+      "id": "mandarin-intermediate-29-day-01",
+      "bundle": "mandarin-intermediate-29-day-01",
+      "lesson": "intermediate/lessons/mandarin-intermediate-29-day-01.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-29-day-01.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 31 课：被车撞了",
+      "label": "中级第 31 课"
+    },
+    {
+      "id": "mandarin-intermediate-29-day-02",
+      "bundle": "mandarin-intermediate-29-day-02",
+      "lesson": "intermediate/lessons/mandarin-intermediate-29-day-02.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-29-day-02.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 32 课：严不严重？",
+      "label": "中级第 32 课"
+    },
+    {
+      "id": "mandarin-intermediate-29-day-03",
+      "bundle": "mandarin-intermediate-29-day-03",
+      "lesson": "intermediate/lessons/mandarin-intermediate-29-day-03.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-29-day-03.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 33 课：伤到哪里了？",
+      "label": "中级第 33 课"
+    },
+    {
+      "id": "mandarin-intermediate-29-day-04",
+      "bundle": "mandarin-intermediate-29-day-04",
+      "lesson": "intermediate/lessons/mandarin-intermediate-29-day-04.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-29-day-04.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 34 课：在两间银行之间",
+      "label": "中级第 34 课"
+    },
+    {
+      "id": "mandarin-intermediate-29-day-05",
+      "bundle": "mandarin-intermediate-29-day-05",
+      "lesson": "intermediate/lessons/mandarin-intermediate-29-day-05.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-29-day-05.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 35 课：有多远？",
+      "label": "中级第 35 课"
+    },
+    {
+      "id": "mandarin-intermediate-29-day-06",
+      "bundle": "mandarin-intermediate-29-day-06",
+      "lesson": "intermediate/lessons/mandarin-intermediate-29-day-06.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-29-day-06.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 36 课：我起初打算……",
+      "label": "中级第 36 课"
+    },
+    {
+      "id": "mandarin-intermediate-29-day-07",
+      "bundle": "mandarin-intermediate-29-day-07",
+      "lesson": "intermediate/lessons/mandarin-intermediate-29-day-07.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-29-day-07.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 37 课：听懂并说出来",
+      "label": "中级第 37 课"
+    },
+    {
+      "id": "mandarin-intermediate-30-day-01",
+      "bundle": "mandarin-intermediate-30-day-01",
+      "lesson": "intermediate/lessons/mandarin-intermediate-30-day-01.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-30-day-01.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 38 课：台风信号",
+      "label": "中级第 38 课"
+    },
+    {
+      "id": "mandarin-intermediate-30-day-02",
+      "bundle": "mandarin-intermediate-30-day-02",
+      "lesson": "intermediate/lessons/mandarin-intermediate-30-day-02.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-30-day-02.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 39 课：越……越……",
+      "label": "中级第 39 课"
+    },
+    {
+      "id": "mandarin-intermediate-30-day-03",
+      "bundle": "mandarin-intermediate-30-day-03",
+      "lesson": "intermediate/lessons/mandarin-intermediate-30-day-03.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-30-day-03.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 40 课：在码头约好见面",
+      "label": "中级第 40 课"
+    },
+    {
+      "id": "mandarin-intermediate-30-day-04",
+      "bundle": "mandarin-intermediate-30-day-04",
+      "lesson": "intermediate/lessons/mandarin-intermediate-30-day-04.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-30-day-04.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 41 课：对你有好处",
+      "label": "中级第 41 课"
+    },
+    {
+      "id": "mandarin-intermediate-30-day-05",
+      "bundle": "mandarin-intermediate-30-day-05",
+      "lesson": "intermediate/lessons/mandarin-intermediate-30-day-05.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-30-day-05.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 42 课：包括在内与“连……都”",
+      "label": "中级第 42 课"
+    },
+    {
+      "id": "mandarin-intermediate-30-day-06",
+      "bundle": "mandarin-intermediate-30-day-06",
+      "lesson": "intermediate/lessons/mandarin-intermediate-30-day-06.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-30-day-06.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 43 课：让步与转折",
+      "label": "中级第 43 课"
+    },
+    {
+      "id": "mandarin-intermediate-30-day-07",
+      "bundle": "mandarin-intermediate-30-day-07",
+      "lesson": "intermediate/lessons/mandarin-intermediate-30-day-07.glon",
+      "selection": "intermediate/selections/mandarin-intermediate-30-day-07.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第 44 课：听力与口语练习",
+      "label": "中级第 44 课"
     }
   ]
 }

@@ -1,0 +1,342 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-26-day-04",
+  "bundle": "mandarin-intermediate-26-day-04",
+  "lessonTitle": "中级第 12 课：厨房以外",
+  "objective": "学习用“以外”表示“在……之外”，用“动宾结构＋嘅”构成职业名词，并询问谁负责什么事。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "以外",
+    "之外",
+    "廚房",
+    "教書",
+    "煮飯",
+    "邊個",
+    "負責",
+    "冇所謂"
+  ],
+  "substitutionVariants": [
+    "廚房以外嘅事",
+    "教書嘅",
+    "煮飯嘅",
+    "聽電話嘅",
+    "邊個負責煮飯呀？",
+    "邊個負責買嘢呀？",
+    "邊個負責洗衫呀？",
+    "佢教書嘅。",
+    "佢賣報紙嘅。",
+    "佢整車嘅。",
+    "佢係教書嘅。",
+    "是但啦。",
+    "冇所謂嘅。",
+    "邊個負責打字呀？",
+    "佢煮飯嘅。",
+    "佢聽電話嘅。",
+    "我屋企人負責煮飯，我負責洗碗。"
+  ],
+  "goals": {
+    "conversational": [
+      "说明厨房范围之内和范围之外的工作分工。",
+      "用动宾加助词的形式说出各种职业。",
+      "询问谁负责某件事，并回答某人的职业。",
+      "用合适的说法表示没有偏好或随便哪一个都行。"
+    ],
+    "grammar": [
+      "掌握“以外”表示范围之外，并可替换为“之外”。",
+      "掌握“动宾结构＋嘅”表示从事该活动的人或职业。",
+      "区分“冇所謂嘅”和“是但啦”的使用场合。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "之外",
+      "id": "w:之外",
+      "jyutping": "zi1 ngoi6",
+      "gloss": "……之外",
+      "pos": "短语",
+      "audio": "word-zi1-ngoi6"
+    },
+    {
+      "surface": "以外",
+      "id": "w:以外",
+      "jyutping": "ji5 ngoi6",
+      "gloss": "……之外",
+      "pos": "postposition",
+      "audio": "word-ji5-ngoi6"
+    },
+    {
+      "surface": "佢係教書嘅。",
+      "id": "w:佢係教書嘅。",
+      "jyutping": "keoi5 hai6 gaau3 syu1 ge3",
+      "gloss": "他是老师。",
+      "pos": "句子",
+      "audio": "fsi26c-s-3420c215ac"
+    },
+    {
+      "surface": "佢教書嘅。",
+      "id": "w:佢教書嘅。",
+      "jyutping": "keoi5 gaau3 syu1 ge3",
+      "gloss": "他是老师。",
+      "pos": "句子",
+      "audio": "佢教書嘅。"
+    },
+    {
+      "surface": "佢整車嘅。",
+      "id": "w:佢整車嘅。",
+      "jyutping": "keoi5 zing2 ce1 ge3",
+      "gloss": "他是汽车修理工。",
+      "pos": "句子",
+      "audio": "fsi26c-s-d1a3dcb5b0"
+    },
+    {
+      "surface": "佢煮飯嘅。",
+      "id": "w:佢煮飯嘅。",
+      "jyutping": "keoi5 zyu2 faan6 ge3",
+      "gloss": "他是厨师。",
+      "pos": "句子",
+      "audio": "fsi26c-s-f2c6ae0a79"
+    },
+    {
+      "surface": "佢聽電話嘅。",
+      "id": "w:佢聽電話嘅。",
+      "jyutping": "keoi5 teng1 din6 waa2 ge3",
+      "gloss": "他是接线员。",
+      "pos": "句子",
+      "audio": "fsi26c-s-92d01c33b2"
+    },
+    {
+      "surface": "佢賣報紙嘅。",
+      "id": "w:佢賣報紙嘅。",
+      "jyutping": "keoi5 maai6 bou3 zi2 ge3",
+      "gloss": "他卖报纸。",
+      "pos": "句子",
+      "audio": "fsi26c-s-77aa5dd42a"
+    },
+    {
+      "surface": "冇所謂",
+      "id": "w:冇所謂",
+      "jyutping": "mou5 so5 wai6",
+      "gloss": "无所谓；没有偏好",
+      "pos": "短语",
+      "audio": "word-mou5-so5-wai6"
+    },
+    {
+      "surface": "冇所謂嘅。",
+      "id": "w:冇所謂嘅。",
+      "jyutping": "mou5 so2 wai6 ge3",
+      "gloss": "我没有偏好。",
+      "pos": "句子",
+      "audio": "冇所謂嘅。"
+    },
+    {
+      "surface": "廚房",
+      "id": "w:廚房",
+      "jyutping": "ceoi4 fong2",
+      "gloss": "厨房",
+      "pos": "名词",
+      "audio": "word-ceoi4-fong2"
+    },
+    {
+      "surface": "廚房以外嘅事",
+      "id": "w:廚房以外嘅事",
+      "jyutping": "ceoi4 fong2 ji5 ngoi6 ge3 si6",
+      "gloss": "厨房以外的事情。",
+      "pos": "句子",
+      "audio": "廚房以外嘅事"
+    },
+    {
+      "surface": "我屋企人負責煮飯，我負責洗碗。",
+      "id": "w:我屋企人負責煮飯，我負責洗碗。",
+      "jyutping": "ngo5 uk1 kei2 jan4 fu6 zaak3 zyu2 faan6 ngo5 fu6 zaak3 sai2 wun2",
+      "gloss": "我家人负责做饭，我负责洗碗。",
+      "pos": "句子",
+      "audio": "fsi26c-s-dc0afd1aae"
+    },
+    {
+      "surface": "教書",
+      "id": "w:教書",
+      "jyutping": "gaau3 syu1",
+      "gloss": "教书；当老师",
+      "pos": "动词",
+      "audio": "word-gaau3-syu1"
+    },
+    {
+      "surface": "教書嘅",
+      "id": "w:教書嘅",
+      "jyutping": "gaau3 syu1 ge3",
+      "gloss": "老师（教书的人）",
+      "pos": "句子",
+      "audio": "教書嘅"
+    },
+    {
+      "surface": "是但啦。",
+      "id": "w:是但啦。",
+      "jyutping": "si6 daan6 laa1",
+      "gloss": "随便，哪个都可以。",
+      "pos": "句子",
+      "audio": "是但啦。"
+    },
+    {
+      "surface": "煮飯",
+      "id": "w:煮飯",
+      "jyutping": "zyu2 faan6",
+      "gloss": "做饭",
+      "pos": "动词",
+      "audio": "word-zyu2-faan6"
+    },
+    {
+      "surface": "煮飯嘅",
+      "id": "w:煮飯嘅",
+      "jyutping": "zyu2 faan6 ge3",
+      "gloss": "厨师（做饭的人）",
+      "pos": "句子",
+      "audio": "煮飯嘅"
+    },
+    {
+      "surface": "聽電話嘅",
+      "id": "w:聽電話嘅",
+      "jyutping": "teng1 din6 waa2 ge3",
+      "gloss": "接线员（接听电话的人）",
+      "pos": "句子",
+      "audio": "聽電話嘅"
+    },
+    {
+      "surface": "負責",
+      "id": "w:負責",
+      "jyutping": "fu6 zaak3",
+      "gloss": "负责",
+      "pos": "动词",
+      "audio": "word-fu6-zaak3"
+    },
+    {
+      "surface": "邊個",
+      "id": "w:邊個",
+      "jyutping": "bin1 go3",
+      "gloss": "谁；哪个",
+      "pos": "代词",
+      "audio": "word-bin1-go3"
+    },
+    {
+      "surface": "邊個負責打字呀？",
+      "id": "w:邊個負責打字呀？",
+      "jyutping": "bin1 go3 fu6 zaak3 daa2 zi6 aa3",
+      "gloss": "谁负责打字？",
+      "pos": "句子",
+      "audio": "fsi26c-s-0eecc8106d"
+    },
+    {
+      "surface": "邊個負責洗衫呀？",
+      "id": "w:邊個負責洗衫呀？",
+      "jyutping": "bin1 go3 fu6 zaak3 sai2 saam1 aa3",
+      "gloss": "谁负责洗衣服？",
+      "pos": "句子",
+      "audio": "fsi26c-s-0f3c2de907"
+    },
+    {
+      "surface": "邊個負責煮飯呀？",
+      "id": "w:邊個負責煮飯呀？",
+      "jyutping": "bin1 go3 fu6 zaak3 zyu2 faan6 aa3",
+      "gloss": "谁负责做饭？",
+      "pos": "句子",
+      "audio": "邊個負責煮飯呀？"
+    },
+    {
+      "surface": "邊個負責買嘢呀？",
+      "id": "w:邊個負責買嘢呀？",
+      "jyutping": "bin1 go3 fu6 zaak3 maai5 je5 aa3",
+      "gloss": "谁负责买东西？",
+      "pos": "句子",
+      "audio": "fsi26c-s-9db969ae01"
+    }
+  ],
+  "alignments": {
+    "以外": [
+      "以外"
+    ],
+    "之外": [
+      "之外"
+    ],
+    "廚房": [
+      "廚房"
+    ],
+    "教書": [
+      "教書"
+    ],
+    "煮飯": [
+      "煮飯"
+    ],
+    "邊個": [
+      "邊個"
+    ],
+    "負責": [
+      "負責"
+    ],
+    "冇所謂": [
+      "冇所謂"
+    ],
+    "廚房以外嘅事": [
+      "廚房以外嘅事"
+    ],
+    "教書嘅": [
+      "教書嘅"
+    ],
+    "煮飯嘅": [
+      "煮飯嘅"
+    ],
+    "聽電話嘅": [
+      "聽電話嘅"
+    ],
+    "邊個負責煮飯呀？": [
+      "邊個負責煮飯呀？"
+    ],
+    "邊個負責買嘢呀？": [
+      "邊個負責買嘢呀？"
+    ],
+    "邊個負責洗衫呀？": [
+      "邊個負責洗衫呀？"
+    ],
+    "佢教書嘅。": [
+      "佢教書嘅。"
+    ],
+    "佢賣報紙嘅。": [
+      "佢賣報紙嘅。"
+    ],
+    "佢整車嘅。": [
+      "佢整車嘅。"
+    ],
+    "佢係教書嘅。": [
+      "佢係教書嘅。"
+    ],
+    "是但啦。": [
+      "是但啦。"
+    ],
+    "冇所謂嘅。": [
+      "冇所謂嘅。"
+    ],
+    "邊個負責打字呀？": [
+      "邊個負責打字呀？"
+    ],
+    "佢煮飯嘅。": [
+      "佢煮飯嘅。"
+    ],
+    "佢聽電話嘅。": [
+      "佢聽電話嘅。"
+    ],
+    "我屋企人負責煮飯，我負責洗碗。": [
+      "我屋企人負責煮飯，我負責洗碗。"
+    ]
+  },
+  "charGlosses": {}
+}

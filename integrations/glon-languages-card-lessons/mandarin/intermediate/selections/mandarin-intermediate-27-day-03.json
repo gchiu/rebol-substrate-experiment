@@ -1,0 +1,293 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-27-day-03",
+  "bundle": "mandarin-intermediate-27-day-03",
+  "lessonTitle": "中级第 19 课：每个人和大多数",
+  "objective": "本课用重叠的量词加“都”表示“每个、人人”，并学习用“多數”表示“大多数”。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "個個",
+    "人人",
+    "多數",
+    "鍾意",
+    "休息",
+    "諗法",
+    "細路哥",
+    "食飯"
+  ],
+  "substitutionVariants": [
+    "個個美國人都學廣東話。",
+    "個個都學廣東話。",
+    "個個都鍾意食飯。",
+    "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+    "個個都唔學。",
+    "人人都要休息。",
+    "個個都有自己嘅諗法。",
+    "多數外國人都學國語。",
+    "多數細路哥都鍾意飲汽水。",
+    "佢多數講廣東話。",
+    "我哋多數都係咁講。",
+    "多數中國人都學國語。",
+    "係呀。"
+  ],
+  "goals": {
+    "conversational": [
+      "能用粤语说“每个人都……”“人人都……”。",
+      "能谈论每个人的想法、需要和喜好。",
+      "能用粤语说“大多数……”并描述常见情况。"
+    ],
+    "grammar": [
+      "重叠量词（如“個個”“人人”）加“都”表示“每个、人人”。",
+      "用“多數”表示“大多数、大部分时间”，可放在主语前或动词前。",
+      "注意否定句里“都”与否定词的位置。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "人人",
+      "id": "w:人人",
+      "jyutping": "jan4 jan4",
+      "gloss": "人人；每个人",
+      "pos": "代词",
+      "audio": "word-jan4-jan4"
+    },
+    {
+      "surface": "人人都要休息。",
+      "id": "w:人人都要休息。",
+      "jyutping": "jan4 jan4 dou1 jiu3 jau1 sik1",
+      "gloss": "人人都需要休息。",
+      "pos": "句子",
+      "audio": "人人都要休息。"
+    },
+    {
+      "surface": "休息",
+      "id": "w:休息",
+      "jyutping": "jau1 sik1",
+      "gloss": "休息",
+      "pos": "动词",
+      "audio": "word-jau1-sik1"
+    },
+    {
+      "surface": "佢多數講廣東話。",
+      "id": "w:佢多數講廣東話。",
+      "jyutping": "keoi5 do1 sou3 gong2 gwong2 dung1 waa2",
+      "gloss": "他多半说广东话。",
+      "pos": "句子",
+      "audio": "佢多數講廣東話。"
+    },
+    {
+      "surface": "係呀。",
+      "id": "w:係呀。",
+      "jyutping": "hai6 aa3",
+      "gloss": "是的。",
+      "pos": "句子",
+      "audio": "fsi29c-s-e52cf88038"
+    },
+    {
+      "surface": "個個",
+      "id": "w:個個",
+      "jyutping": "go3 go3",
+      "gloss": "每个人；个个",
+      "pos": "代词",
+      "audio": "word-go3-go3"
+    },
+    {
+      "surface": "個個美國人都學廣東話。",
+      "id": "w:個個美國人都學廣東話。",
+      "jyutping": "go3 go3 mei5 gwok3 jan4 dou1 hok6 gwong2 dung1 waa2",
+      "gloss": "每个美国人都学广东话。",
+      "pos": "句子",
+      "audio": "個個美國人都學廣東話。"
+    },
+    {
+      "surface": "個個都唔學。",
+      "id": "w:個個都唔學。",
+      "jyutping": "go3 go3 dou1 m4 hok6",
+      "gloss": "他们都不学。",
+      "pos": "句子",
+      "audio": "個個都唔學。"
+    },
+    {
+      "surface": "個個都學廣東話。",
+      "id": "w:個個都學廣東話。",
+      "jyutping": "go3 go3 dou1 hok6 gwong2 dung1 waa2",
+      "gloss": "每个人都学广东话。",
+      "pos": "句子",
+      "audio": "個個都學廣東話。"
+    },
+    {
+      "surface": "個個都有自己嘅諗法。",
+      "id": "w:個個都有自己嘅諗法。",
+      "jyutping": "go3 go3 dou1 jau5 zi6 gei2 ge3 nam2 faat3",
+      "gloss": "每个人都有自己的想法。",
+      "pos": "句子",
+      "audio": "個個都有自己嘅諗法。"
+    },
+    {
+      "surface": "個個都鍾意食飯。",
+      "id": "w:個個都鍾意食飯。",
+      "jyutping": "go3 go3 dou1 zung1 ji3 sik6 faan6",
+      "gloss": "每个人都喜欢吃饭。",
+      "pos": "句子",
+      "audio": "個個都鍾意食飯。"
+    },
+    {
+      "surface": "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+      "id": "w:喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+      "jyutping": "hai2 ling5 si6 gun2 zou6 je5 go2 di1 mei5 gwok3 jan4 hai6 m4 hai6 go3 go3 dou1 hok6 gwong2 dung1 waa2 gaa3 ni1",
+      "gloss": "那么在领事馆工作的那些美国人，是不是每个人都学广东话呢？",
+      "pos": "句子",
+      "audio": "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？"
+    },
+    {
+      "surface": "多數",
+      "id": "w:多數",
+      "jyutping": "do1 sou3",
+      "gloss": "大多数；多半",
+      "pos": "副词",
+      "audio": "word-do1-sou3"
+    },
+    {
+      "surface": "多數中國人都學國語。",
+      "id": "w:多數中國人都學國語。",
+      "jyutping": "do1 sou3 zung1 gwok3 jan4 dou1 hok6 gwok3 jyu5",
+      "gloss": "大多数中国人都学国语。",
+      "pos": "句子",
+      "audio": "多數中國人都學國語。"
+    },
+    {
+      "surface": "多數外國人都學國語。",
+      "id": "w:多數外國人都學國語。",
+      "jyutping": "do1 sou3 ngoi6 gwok3 jan4 dou1 hok6 gwok3 jyu5",
+      "gloss": "大多数外国人都学国语。",
+      "pos": "句子",
+      "audio": "多數外國人都學國語。"
+    },
+    {
+      "surface": "多數細路哥都鍾意飲汽水。",
+      "id": "w:多數細路哥都鍾意飲汽水。",
+      "jyutping": "do1 sou3 sai3 lou6 go1 dou1 zung1 ji3 jam2 hei3 seoi2",
+      "gloss": "大多数小孩子都喜欢喝汽水。",
+      "pos": "句子",
+      "audio": "多數細路哥都鍾意飲汽水。"
+    },
+    {
+      "surface": "我哋多數都係咁講。",
+      "id": "w:我哋多數都係咁講。",
+      "jyutping": "ngo5 dei6 do1 sou3 dou1 hai6 gam3 gong2",
+      "gloss": "我们大多都是这样说。",
+      "pos": "句子",
+      "audio": "我哋多數都係咁講。"
+    },
+    {
+      "surface": "細路哥",
+      "id": "w:細路哥",
+      "jyutping": "sai3 lou6 go1",
+      "gloss": "小孩子",
+      "pos": "名词",
+      "audio": "word-sai3-lou6-go1"
+    },
+    {
+      "surface": "諗法",
+      "id": "w:諗法",
+      "jyutping": "nam2 faat3",
+      "gloss": "想法；看法",
+      "pos": "名词",
+      "audio": "word-nam2-faat3"
+    },
+    {
+      "surface": "鍾意",
+      "id": "w:鍾意",
+      "jyutping": "zung1 ji3",
+      "gloss": "喜欢",
+      "pos": "动词",
+      "audio": "word-zung1-ji3"
+    },
+    {
+      "surface": "食飯",
+      "id": "w:食飯",
+      "jyutping": "sik6 faan6",
+      "gloss": "吃饭",
+      "pos": "动词",
+      "audio": "word-sik6-faan6"
+    }
+  ],
+  "alignments": {
+    "個個": [
+      "個個"
+    ],
+    "人人": [
+      "人人"
+    ],
+    "多數": [
+      "多數"
+    ],
+    "鍾意": [
+      "鍾意"
+    ],
+    "休息": [
+      "休息"
+    ],
+    "諗法": [
+      "諗法"
+    ],
+    "細路哥": [
+      "細路哥"
+    ],
+    "食飯": [
+      "食飯"
+    ],
+    "個個美國人都學廣東話。": [
+      "個個美國人都學廣東話。"
+    ],
+    "個個都學廣東話。": [
+      "個個都學廣東話。"
+    ],
+    "個個都鍾意食飯。": [
+      "個個都鍾意食飯。"
+    ],
+    "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？": [
+      "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？"
+    ],
+    "個個都唔學。": [
+      "個個都唔學。"
+    ],
+    "人人都要休息。": [
+      "人人都要休息。"
+    ],
+    "個個都有自己嘅諗法。": [
+      "個個都有自己嘅諗法。"
+    ],
+    "多數外國人都學國語。": [
+      "多數外國人都學國語。"
+    ],
+    "多數細路哥都鍾意飲汽水。": [
+      "多數細路哥都鍾意飲汽水。"
+    ],
+    "佢多數講廣東話。": [
+      "佢多數講廣東話。"
+    ],
+    "我哋多數都係咁講。": [
+      "我哋多數都係咁講。"
+    ],
+    "多數中國人都學國語。": [
+      "多數中國人都學國語。"
+    ],
+    "係呀。": [
+      "係呀。"
+    ]
+  },
+  "charGlosses": {}
+}

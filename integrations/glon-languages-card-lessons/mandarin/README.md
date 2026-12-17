@@ -38,7 +38,19 @@ report (browser/offline evidence, incremental storage, audio generation cost,
 identifiers and validation), `docs/design/GL-LANGUAGES-MANDARIN-01.md` and
 `docs/design/GL-LANGUAGES-MANDARIN-01A.md` for the earlier milestones, and
 `docs/design/GL-LANGUAGES-MANDARIN-01-ACTIVATION.md` for the operator root
-Caddy activation runbook. The public URL is active at
+Caddy activation runbook.
+
+## Intermediate expansion (FSI 25–30)
+
+`intermediate/` contains the complete Mandarin-instruction intermediate course
+(44 sessions, FSI Lessons 25–30, 1,702 cards) built on the preserved FSI 25
+Session 1 prototype. `course-intermediate-preview.json` combines the four
+accepted beginner lessons (`main-1`, “初级粤语（普通话讲解）”) with the 44
+intermediate lessons grouped by FSI chapter (`main-2`, “中级粤语（FSI
+第25–30课）”). The evaluation questionnaire is copied to the isolated preview
+at `/experimental/mandarin-01/evaluation/`. See
+`docs/design/GL-LANGUAGES-MANDARIN-INTERMEDIATE-02.md` and
+`intermediate/README.md` for the delivery record and verification. The public URL is active at
 `https://preview.canto.tungjung.nz/experimental/mandarin-01/` on trusted HTTPS;
 loopback `9483/9484` ports are internal backends only and are never
 browser-facing user URLs. Teacher-controlled class edition assignment is

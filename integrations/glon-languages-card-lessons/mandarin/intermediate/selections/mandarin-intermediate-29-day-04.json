@@ -1,0 +1,341 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-29-day-04",
+  "bundle": "mandarin-intermediate-29-day-04",
+  "lessonTitle": "中级第 34 课：在两间银行之间",
+  "objective": "本课学习用“喺 X 同 Y 之間”和“X 同 Y 之間有”说明某物在两个地方之间，并练习询问附近位置和使用“由……到……”句式。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "銀行",
+    "郵局",
+    "機場",
+    "巴士站",
+    "公司",
+    "同",
+    "邊度",
+    "近"
+  ],
+  "substitutionVariants": [
+    "中國銀行喺碼頭同美國酒店之間。",
+    "碼頭同美國酒店之間有一間銀行。",
+    "近住中國銀行嗰度呀？",
+    "係中國銀行同上海銀行之間囉。",
+    "間公司近住邊度㗎？——係銀行同戲院之間啫。",
+    "間郵局近住邊度㗎？——係街市同碼頭之間啫。",
+    "間屋近住邊度㗎？——係領事館同茶樓之間啫。",
+    "間酒店近住邊度㗎？——係機場同酒家之間啫。",
+    "由碼頭到戲院之間，有冇巴士站呀？",
+    "由碼頭到戲院之間，有冇街市呀？",
+    "由碼頭到戲院之間，有冇酒家呀？",
+    "由碼頭到戲院之間，有冇銀行呀？",
+    "由碼頭到戲院之間，有冇醫院呀？",
+    "中國銀行同上海銀行之間",
+    "離我哋寫字樓冇幾遠啫。"
+  ],
+  "goals": {
+    "conversational": [
+      "能用粤语说明某处位于两个地方之间。",
+      "能回答某处靠近哪里，并询问两地之间有什么。",
+      "能在真实街道场景中描述银行、码头、戏院等位置关系。"
+    ],
+    "grammar": [
+      "掌握“喺 X 同 Y 之間”和“X 同 Y 之間有”两种语序。",
+      "掌握“由 X 到 Y”表示从某地到某地的范围。",
+      "注意“近住”“之間”“囉”“啫”等词在句中的位置和语气。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "銀行",
+      "id": "w:cm-128",
+      "jyutping": "ngan4 hong4",
+      "gloss": "银行",
+      "pos": "词语",
+      "audio": "word-cm-128"
+    },
+    {
+      "surface": "郵局",
+      "id": "w:cm-144",
+      "jyutping": "jau4 guk6",
+      "gloss": "邮局",
+      "pos": "词语",
+      "audio": "word-cm-144"
+    },
+    {
+      "surface": "上海銀行",
+      "id": "w:上海銀行",
+      "jyutping": "soeng6 hoi2 ngan4 hong4",
+      "gloss": "上海银行",
+      "pos": "名词",
+      "audio": ""
+    },
+    {
+      "surface": "中國銀行",
+      "id": "w:中國銀行",
+      "jyutping": "zung1 gwok3 ngan4 hong4",
+      "gloss": "中国银行",
+      "pos": "名词",
+      "audio": ""
+    },
+    {
+      "surface": "中國銀行同上海銀行之間",
+      "id": "w:中國銀行同上海銀行之間",
+      "jyutping": "zung1 gwok3 ngan4 hong4 tung4 soeng6 hoi2 ngan4 hong4 zi1 gaan1",
+      "gloss": "中国银行和上海银行之间。",
+      "pos": "句子",
+      "audio": "fsi29c-s-ef524626c6"
+    },
+    {
+      "surface": "中國銀行喺碼頭同美國酒店之間。",
+      "id": "w:中國銀行喺碼頭同美國酒店之間。",
+      "jyutping": "zung1 gwok3 ngan4 hong4 hai2 maa5 tau4 tung4 mei5 gwok3 zau2 dim3 zi1 gaan1",
+      "gloss": "中国银行在码头和美国酒店之间。",
+      "pos": "句子",
+      "audio": "fsi29c-s-818efe5f94"
+    },
+    {
+      "surface": "之間",
+      "id": "w:之間",
+      "jyutping": "zi1 gaan1",
+      "gloss": "……之间",
+      "pos": "名词",
+      "audio": ""
+    },
+    {
+      "surface": "係中國銀行同上海銀行之間囉。",
+      "id": "w:係中國銀行同上海銀行之間囉。",
+      "jyutping": "hai6 zung1 gwok3 ngan4 hong4 tung4 soeng6 hoi2 ngan4 hong4 zi1 gaan1 lo1",
+      "gloss": "是在中国银行和上海银行之间。",
+      "pos": "句子",
+      "audio": "fsi29c-s-16c17c38a8"
+    },
+    {
+      "surface": "公司",
+      "id": "w:公司",
+      "jyutping": "gung1 si1",
+      "gloss": "公司",
+      "pos": "名词",
+      "audio": "word-gung1-si1"
+    },
+    {
+      "surface": "同",
+      "id": "w:同",
+      "jyutping": "tung4",
+      "gloss": "和",
+      "pos": "介词",
+      "audio": "word-tung4"
+    },
+    {
+      "surface": "巴士站",
+      "id": "w:巴士站",
+      "jyutping": "baa1 si2 zaam6",
+      "gloss": "公共汽车站",
+      "pos": "名词",
+      "audio": "word-baa1-si2-zaam6"
+    },
+    {
+      "surface": "機場",
+      "id": "w:機場",
+      "jyutping": "gei1 coeng4",
+      "gloss": "机场",
+      "pos": "名词",
+      "audio": "word-gei1-coeng4"
+    },
+    {
+      "surface": "由碼頭到戲院之間，有冇巴士站呀？",
+      "id": "w:由碼頭到戲院之間，有冇巴士站呀？",
+      "jyutping": "jau4 maa5 tau4 dou3 hei3 jyun2 zi1 gaan1 jau5 mou5 baa1 si2 zaam6 aa3",
+      "gloss": "从码头到电影院之间，有没有公共汽车站？",
+      "pos": "句子",
+      "audio": "fsi29c-s-93baf16271"
+    },
+    {
+      "surface": "由碼頭到戲院之間，有冇街市呀？",
+      "id": "w:由碼頭到戲院之間，有冇街市呀？",
+      "jyutping": "jau4 maa5 tau4 dou3 hei3 jyun2 zi1 gaan1 jau5 mou5 gaai1 si5 aa3",
+      "gloss": "从码头到电影院之间，有没有市场？",
+      "pos": "句子",
+      "audio": "fsi29c-s-c44bc61e72"
+    },
+    {
+      "surface": "由碼頭到戲院之間，有冇酒家呀？",
+      "id": "w:由碼頭到戲院之間，有冇酒家呀？",
+      "jyutping": "jau4 maa5 tau4 dou3 hei3 jyun2 zi1 gaan1 jau5 mou5 zau2 gaa1 aa3",
+      "gloss": "从码头到电影院之间，有没有餐馆？",
+      "pos": "句子",
+      "audio": "fsi29c-s-d8d36dcd32"
+    },
+    {
+      "surface": "由碼頭到戲院之間，有冇醫院呀？",
+      "id": "w:由碼頭到戲院之間，有冇醫院呀？",
+      "jyutping": "jau4 maa5 tau4 dou3 hei3 jyun2 zi1 gaan1 jau5 mou5 ji1 jyun2 aa3",
+      "gloss": "从码头到电影院之间，有没有医院？",
+      "pos": "句子",
+      "audio": "fsi29c-s-f9f188d2ac"
+    },
+    {
+      "surface": "由碼頭到戲院之間，有冇銀行呀？",
+      "id": "w:由碼頭到戲院之間，有冇銀行呀？",
+      "jyutping": "jau4 maa5 tau4 dou3 hei3 jyun2 zi1 gaan1 jau5 mou5 ngan4 hong4 aa3",
+      "gloss": "从码头到电影院之间，有没有银行？",
+      "pos": "句子",
+      "audio": "fsi29c-s-285f64ea34"
+    },
+    {
+      "surface": "碼頭同美國酒店之間有一間銀行。",
+      "id": "w:碼頭同美國酒店之間有一間銀行。",
+      "jyutping": "maa5 tau4 tung4 mei5 gwok3 zau2 dim3 zi1 gaan1 jau5 jat1 gaan1 ngan4 hong4",
+      "gloss": "码头和美国酒店之间有一家银行。",
+      "pos": "句子",
+      "audio": "fsi29c-s-8acf6947dd"
+    },
+    {
+      "surface": "近",
+      "id": "w:近",
+      "jyutping": "gan6",
+      "gloss": "近；靠近",
+      "pos": "character",
+      "audio": "word-gan6"
+    },
+    {
+      "surface": "近住中國銀行嗰度呀？",
+      "id": "w:近住中國銀行嗰度呀？",
+      "jyutping": "gan6 zyu6 zung1 gwok3 ngan4 hong4 go2 dou6 aa3",
+      "gloss": "是在中国银行附近吗？",
+      "pos": "句子",
+      "audio": "fsi29c-s-a42debdf89"
+    },
+    {
+      "surface": "邊度",
+      "id": "w:邊度",
+      "jyutping": "bin1 dou6",
+      "gloss": "哪里",
+      "pos": "疑问词",
+      "audio": "word-bin1-dou6"
+    },
+    {
+      "surface": "間公司近住邊度㗎？——係銀行同戲院之間啫。",
+      "id": "w:間公司近住邊度㗎？——係銀行同戲院之間啫。",
+      "jyutping": "gaan1 gung1 si1 gan6 zyu6 bin1 dou6 gaa3 hai6 ngan4 hong4 tung4 hei3 jyun2 zi1 gaan1 ze1",
+      "gloss": "那家公司靠近哪里？就在银行和电影院之间。",
+      "pos": "句子",
+      "audio": "fsi29c-s-8d504df951"
+    },
+    {
+      "surface": "間屋近住邊度㗎？——係領事館同茶樓之間啫。",
+      "id": "w:間屋近住邊度㗎？——係領事館同茶樓之間啫。",
+      "jyutping": "gaan1 uk1 gan6 zyu6 bin1 dou6 gaa3 hai6 ling5 si6 gun2 tung4 caa4 lau4 zi1 gaan1 ze1",
+      "gloss": "那栋房子靠近哪里？就在领事馆和茶楼之间。",
+      "pos": "句子",
+      "audio": "fsi29c-s-412354b78b"
+    },
+    {
+      "surface": "間郵局近住邊度㗎？——係街市同碼頭之間啫。",
+      "id": "w:間郵局近住邊度㗎？——係街市同碼頭之間啫。",
+      "jyutping": "gaan1 jau4 guk2 gan6 zyu6 bin1 dou6 gaa3 hai6 gaai1 si5 tung4 maa5 tau4 zi1 gaan1 ze1",
+      "gloss": "那家邮局靠近哪里？就在市场和码头之间。",
+      "pos": "句子",
+      "audio": "fsi29c-s-0c59391c38"
+    },
+    {
+      "surface": "間酒店近住邊度㗎？——係機場同酒家之間啫。",
+      "id": "w:間酒店近住邊度㗎？——係機場同酒家之間啫。",
+      "jyutping": "gaan1 zau2 dim3 gan6 zyu6 bin1 dou6 gaa3 hai6 gei1 coeng4 tung4 zau2 gaa1 zi1 gaan1 ze1",
+      "gloss": "那家酒店靠近哪里？就在机场和餐馆之间。",
+      "pos": "句子",
+      "audio": "fsi29c-s-988f7f3b6b"
+    },
+    {
+      "surface": "離我哋寫字樓冇幾遠啫。",
+      "id": "w:離我哋寫字樓冇幾遠啫。",
+      "jyutping": "lei4 ngo5 dei6 se2 zi6 lau4 mou5 gei2 jyun5 ze1",
+      "gloss": "离我们办公室不远。",
+      "pos": "句子",
+      "audio": "fsi29c-s-4a6207da23"
+    }
+  ],
+  "alignments": {
+    "銀行": [
+      "銀行"
+    ],
+    "郵局": [
+      "郵局"
+    ],
+    "機場": [
+      "機場"
+    ],
+    "巴士站": [
+      "巴士站"
+    ],
+    "公司": [
+      "公司"
+    ],
+    "同": [
+      "同"
+    ],
+    "邊度": [
+      "邊度"
+    ],
+    "近": [
+      "近"
+    ],
+    "中國銀行喺碼頭同美國酒店之間。": [
+      "中國銀行喺碼頭同美國酒店之間。"
+    ],
+    "碼頭同美國酒店之間有一間銀行。": [
+      "碼頭同美國酒店之間有一間銀行。"
+    ],
+    "近住中國銀行嗰度呀？": [
+      "近住中國銀行嗰度呀？"
+    ],
+    "係中國銀行同上海銀行之間囉。": [
+      "係中國銀行同上海銀行之間囉。"
+    ],
+    "間公司近住邊度㗎？——係銀行同戲院之間啫。": [
+      "間公司近住邊度㗎？——係銀行同戲院之間啫。"
+    ],
+    "間郵局近住邊度㗎？——係街市同碼頭之間啫。": [
+      "間郵局近住邊度㗎？——係街市同碼頭之間啫。"
+    ],
+    "間屋近住邊度㗎？——係領事館同茶樓之間啫。": [
+      "間屋近住邊度㗎？——係領事館同茶樓之間啫。"
+    ],
+    "間酒店近住邊度㗎？——係機場同酒家之間啫。": [
+      "間酒店近住邊度㗎？——係機場同酒家之間啫。"
+    ],
+    "由碼頭到戲院之間，有冇巴士站呀？": [
+      "由碼頭到戲院之間，有冇巴士站呀？"
+    ],
+    "由碼頭到戲院之間，有冇街市呀？": [
+      "由碼頭到戲院之間，有冇街市呀？"
+    ],
+    "由碼頭到戲院之間，有冇酒家呀？": [
+      "由碼頭到戲院之間，有冇酒家呀？"
+    ],
+    "由碼頭到戲院之間，有冇銀行呀？": [
+      "由碼頭到戲院之間，有冇銀行呀？"
+    ],
+    "由碼頭到戲院之間，有冇醫院呀？": [
+      "由碼頭到戲院之間，有冇醫院呀？"
+    ],
+    "中國銀行同上海銀行之間": [
+      "中國銀行同上海銀行之間"
+    ],
+    "離我哋寫字樓冇幾遠啫。": [
+      "離我哋寫字樓冇幾遠啫。"
+    ]
+  },
+  "charGlosses": {}
+}

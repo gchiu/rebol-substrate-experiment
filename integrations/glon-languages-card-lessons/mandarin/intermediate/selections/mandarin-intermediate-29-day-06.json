@@ -1,0 +1,342 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-29-day-06",
+  "bundle": "mandarin-intermediate-29-day-06",
+  "lessonTitle": "中级第 36 课：我起初打算……",
+  "objective": "本课学习怎样用粤语说明起初的计划和最后的决定，并学会询问和回答某人的身体是否已经康复。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "打算",
+    "醫院",
+    "頭痛",
+    "落雨",
+    "游水",
+    "唔舒服",
+    "已經",
+    "仲未"
+  ],
+  "substitutionVariants": [
+    "我初初打算搬屋嘅。",
+    "我初初打算搬屋嘅，收尾至決定唔搬嘅啫。",
+    "我初初打算去台灣嘅，收尾至決定唔去嘅啫。",
+    "我初初打算去旅行嘅，收尾至決定唔去嘅啫。",
+    "我初初打算入醫院嘅，收尾至決定唔入嘅啫。",
+    "我初初打算匯錢嘅，收尾至決定唔匯嘅啫。",
+    "我初初打算食藥嘅，收尾至決定唔食嘅啫。",
+    "因為落雨，佢唔去游水喇。——點解佢唔去游水呀？——落雨吖嘛。",
+    "因為佢有病，佢唔返得工。——點解佢唔返得工呀？——佢有病吖嘛。",
+    "因為佢唔識簽名，佢要用圖章。——點解佢要用圖章呀？——佢唔識簽名吖嘛。",
+    "佢病咗幾日，已經好返晒喇。",
+    "佢病咗幾日，仲未好返。",
+    "佢病咗幾日，而家好返未呀？",
+    "我頭痛咗成個禮拜，已經好返晒喇。",
+    "佢唔舒服咗幾日，而家好返未呀？",
+    "頭先你搵我做咩呀？",
+    "頭先邊個打電話嚟呀？"
+  ],
+  "goals": {
+    "conversational": [
+      "学会说明起初计划做什么，以及最后决定不做什么。",
+      "学会追问原因，并用理所当然的语气回答。",
+      "学会询问某人的身体是否已经康复。",
+      "学会用表示“刚才”的词语询问最近发生的事。"
+    ],
+    "grammar": [
+      "掌握“初初打算……收尾至決定……”这一前后对照句式。",
+      "用“因為……”“點解……”说明原因，并用句末语气词回答。",
+      "分辨已经康复、还没康复和询问是否康复三种说法。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "仲未",
+      "id": "w:仲未",
+      "jyutping": "zung6 mei6",
+      "gloss": "还没有；仍未",
+      "pos": "副词",
+      "audio": "word-zung6-mei6"
+    },
+    {
+      "surface": "佢唔舒服咗幾日，而家好返未呀？",
+      "id": "w:佢唔舒服咗幾日，而家好返未呀？",
+      "jyutping": "keoi5 m4 syu1 fuk6 zo2 gei2 jat6 ji4 gaa1 hou2 faan1 mei6 aa3",
+      "gloss": "他身体不舒服了几天，现在好了没有？",
+      "pos": "句子",
+      "audio": "fsi29c-s-340257618f"
+    },
+    {
+      "surface": "佢病咗幾日，仲未好返。",
+      "id": "w:佢病咗幾日，仲未好返。",
+      "jyutping": "keoi5 beng6 zo2 gei2 jat6 zung6 mei6 hou2 faan1",
+      "gloss": "他病了几天，现在还没有好。",
+      "pos": "句子",
+      "audio": "fsi29c-s-9e14014a7f"
+    },
+    {
+      "surface": "佢病咗幾日，已經好返晒喇。",
+      "id": "w:佢病咗幾日，已經好返晒喇。",
+      "jyutping": "keoi5 beng6 zo2 gei2 jat6 ji5 ging1 hou2 faan1 saai3 laa3",
+      "gloss": "他病了几天，现在已经完全好了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-ad79d1366e"
+    },
+    {
+      "surface": "佢病咗幾日，而家好返未呀？",
+      "id": "w:佢病咗幾日，而家好返未呀？",
+      "jyutping": "keoi5 beng6 zo2 gei2 jat6 ji4 gaa1 hou2 faan1 mei6 aa3",
+      "gloss": "他病了几天，现在好了没有？",
+      "pos": "句子",
+      "audio": "fsi29c-s-4986ed1b1d"
+    },
+    {
+      "surface": "唔舒服",
+      "id": "w:唔舒服",
+      "jyutping": "m4 syu1 fuk6",
+      "gloss": "不舒服",
+      "pos": "形容词",
+      "audio": "word-m4-syu1-fuk6"
+    },
+    {
+      "surface": "因為佢唔識簽名，佢要用圖章。——點解佢要用圖章呀？——佢唔識簽名吖嘛。",
+      "id": "w:因為佢唔識簽名，佢要用圖章。——點解佢要用圖章呀？——佢唔識簽名吖嘛。",
+      "jyutping": "jan1 wai6 keoi5 m4 sik1 cim1 meng2 keoi5 jiu3 jung6 tou4 zoeng1 dim2 gaai2 keoi5 jiu3 jung6 tou4 zoeng1 aa3 keoi5 m4 sik1 cim1 meng2 aa1 maa3",
+      "gloss": "因为他不会签名，所以要用印章。为什么？当然是因为他不会签名。",
+      "pos": "句子",
+      "audio": "fsi29c-s-32ea587de3"
+    },
+    {
+      "surface": "因為佢有病，佢唔返得工。——點解佢唔返得工呀？——佢有病吖嘛。",
+      "id": "w:因為佢有病，佢唔返得工。——點解佢唔返得工呀？——佢有病吖嘛。",
+      "jyutping": "jan1 wai6 keoi5 jau5 beng6 keoi5 m4 faan1 dak1 gung1 dim2 gaai2 keoi5 m4 faan1 dak1 gung1 aa3 keoi5 jau5 beng6 aa1 maa3",
+      "gloss": "因为他生病了，不能去上班。为什么？当然是因为他生病了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-5caccc1f3f"
+    },
+    {
+      "surface": "因為落雨，佢唔去游水喇。——點解佢唔去游水呀？——落雨吖嘛。",
+      "id": "w:因為落雨，佢唔去游水喇。——點解佢唔去游水呀？——落雨吖嘛。",
+      "jyutping": "jan1 wai6 lok6 jyu5 keoi5 m4 heoi3 jau4 seoi2 laa3 dim2 gaai2 keoi5 m4 heoi3 jau4 seoi2 aa3 lok6 jyu5 aa1 maa3",
+      "gloss": "因为下雨，她不去游泳了。为什么？当然是因为下雨。",
+      "pos": "句子",
+      "audio": "fsi29c-s-99c710edcd"
+    },
+    {
+      "surface": "已經",
+      "id": "w:已經",
+      "jyutping": "ji5 ging1",
+      "gloss": "已经",
+      "pos": "副词",
+      "audio": "word-ji5-ging1"
+    },
+    {
+      "surface": "我初初打算入醫院嘅，收尾至決定唔入嘅啫。",
+      "id": "w:我初初打算入醫院嘅，收尾至決定唔入嘅啫。",
+      "jyutping": "ngo5 co1 co1 daa2 syun3 jap6 ji1 jyun2 ge3 sau1 mei5 zi3 kyut3 ding6 m4 jap6 ge3 ze1",
+      "gloss": "我起初计划住院，最后决定不住了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-f37747988c"
+    },
+    {
+      "surface": "我初初打算匯錢嘅，收尾至決定唔匯嘅啫。",
+      "id": "w:我初初打算匯錢嘅，收尾至決定唔匯嘅啫。",
+      "jyutping": "ngo5 co1 co1 daa2 syun3 wui6 cin2 ge3 sau1 mei5 zi3 kyut3 ding6 m4 wui6 ge3 ze1",
+      "gloss": "我起初计划汇款，最后决定不汇了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-89b8053f58"
+    },
+    {
+      "surface": "我初初打算去台灣嘅，收尾至決定唔去嘅啫。",
+      "id": "w:我初初打算去台灣嘅，收尾至決定唔去嘅啫。",
+      "jyutping": "ngo5 co1 co1 daa2 syun3 heoi3 toi4 waan1 ge3 sau1 mei5 zi3 kyut3 ding6 m4 heoi3 ge3 ze1",
+      "gloss": "我起初计划去台湾，最后决定不去了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-5825f56329"
+    },
+    {
+      "surface": "我初初打算去旅行嘅，收尾至決定唔去嘅啫。",
+      "id": "w:我初初打算去旅行嘅，收尾至決定唔去嘅啫。",
+      "jyutping": "ngo5 co1 co1 daa2 syun3 heoi3 leoi5 hang4 ge3 sau1 mei5 zi3 kyut3 ding6 m4 heoi3 ge3 ze1",
+      "gloss": "我起初计划去旅游，最后决定不去了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-112043a5cd"
+    },
+    {
+      "surface": "我初初打算搬屋嘅。",
+      "id": "w:我初初打算搬屋嘅。",
+      "jyutping": "ngo5 co1 co1 daa2 syun3 bun1 uk1 ge3",
+      "gloss": "我起初计划搬家。",
+      "pos": "句子",
+      "audio": "fsi29c-s-4914c8e456"
+    },
+    {
+      "surface": "我初初打算搬屋嘅，收尾至決定唔搬嘅啫。",
+      "id": "w:我初初打算搬屋嘅，收尾至決定唔搬嘅啫。",
+      "jyutping": "ngo5 co1 co1 daa2 syun3 bun1 uk1 ge3 sau1 mei5 zi3 kyut3 ding6 m4 bun1 ge3 ze1",
+      "gloss": "我起初计划搬家，最后决定不搬了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-ac43a0cd8f"
+    },
+    {
+      "surface": "我初初打算食藥嘅，收尾至決定唔食嘅啫。",
+      "id": "w:我初初打算食藥嘅，收尾至決定唔食嘅啫。",
+      "jyutping": "ngo5 co1 co1 daa2 syun3 sik6 joek6 ge3 sau1 mei5 zi3 kyut3 ding6 m4 sik6 ge3 ze1",
+      "gloss": "我起初计划吃药，最后决定不吃了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-d0a364b3b7"
+    },
+    {
+      "surface": "我頭痛咗成個禮拜，已經好返晒喇。",
+      "id": "w:我頭痛咗成個禮拜，已經好返晒喇。",
+      "jyutping": "ngo5 tau4 tung3 zo2 seng4 go3 lai5 baai3 ji5 ging1 hou2 faan1 saai3 laa3",
+      "gloss": "我头痛了整整一个星期，现在已经完全好了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-62872ae883"
+    },
+    {
+      "surface": "打算",
+      "id": "w:打算",
+      "jyutping": "daa2 syun3",
+      "gloss": "计划；打算",
+      "pos": "动词",
+      "audio": "word-daa2-syun3"
+    },
+    {
+      "surface": "游水",
+      "id": "w:游水",
+      "jyutping": "jau4 seoi2",
+      "gloss": "游泳",
+      "pos": "动词短语",
+      "audio": "word-jau4-seoi2"
+    },
+    {
+      "surface": "落雨",
+      "id": "w:落雨",
+      "jyutping": "lok6 jyu5",
+      "gloss": "下雨",
+      "pos": "动词",
+      "audio": "word-lok6-jyu5"
+    },
+    {
+      "surface": "醫院",
+      "id": "w:醫院",
+      "jyutping": "ji1 jyun2",
+      "gloss": "医院",
+      "pos": "名词",
+      "audio": "word-ji1-jyun2"
+    },
+    {
+      "surface": "頭先你搵我做咩呀？",
+      "id": "w:頭先你搵我做咩呀？",
+      "jyutping": "tau4 sin1 nei5 wan2 ngo5 zou6 me1 aa3",
+      "gloss": "你刚才找我有什么事？",
+      "pos": "句子",
+      "audio": "fsi29c-s-b9544b838f"
+    },
+    {
+      "surface": "頭先邊個打電話嚟呀？",
+      "id": "w:頭先邊個打電話嚟呀？",
+      "jyutping": "tau4 sin1 bin1 go3 daa2 din6 waa2 lai4 aa3",
+      "gloss": "刚才谁打电话来了？",
+      "pos": "句子",
+      "audio": "fsi29c-s-6306b093dc"
+    },
+    {
+      "surface": "頭痛",
+      "id": "w:頭痛",
+      "jyutping": "tau4 tung3",
+      "gloss": "头痛；头疼",
+      "pos": "动词",
+      "audio": "word-tau4-tung3"
+    }
+  ],
+  "alignments": {
+    "打算": [
+      "打算"
+    ],
+    "醫院": [
+      "醫院"
+    ],
+    "頭痛": [
+      "頭痛"
+    ],
+    "落雨": [
+      "落雨"
+    ],
+    "游水": [
+      "游水"
+    ],
+    "唔舒服": [
+      "唔舒服"
+    ],
+    "已經": [
+      "已經"
+    ],
+    "仲未": [
+      "仲未"
+    ],
+    "我初初打算搬屋嘅。": [
+      "我初初打算搬屋嘅。"
+    ],
+    "我初初打算搬屋嘅，收尾至決定唔搬嘅啫。": [
+      "我初初打算搬屋嘅，收尾至決定唔搬嘅啫。"
+    ],
+    "我初初打算去台灣嘅，收尾至決定唔去嘅啫。": [
+      "我初初打算去台灣嘅，收尾至決定唔去嘅啫。"
+    ],
+    "我初初打算去旅行嘅，收尾至決定唔去嘅啫。": [
+      "我初初打算去旅行嘅，收尾至決定唔去嘅啫。"
+    ],
+    "我初初打算入醫院嘅，收尾至決定唔入嘅啫。": [
+      "我初初打算入醫院嘅，收尾至決定唔入嘅啫。"
+    ],
+    "我初初打算匯錢嘅，收尾至決定唔匯嘅啫。": [
+      "我初初打算匯錢嘅，收尾至決定唔匯嘅啫。"
+    ],
+    "我初初打算食藥嘅，收尾至決定唔食嘅啫。": [
+      "我初初打算食藥嘅，收尾至決定唔食嘅啫。"
+    ],
+    "因為落雨，佢唔去游水喇。——點解佢唔去游水呀？——落雨吖嘛。": [
+      "因為落雨，佢唔去游水喇。——點解佢唔去游水呀？——落雨吖嘛。"
+    ],
+    "因為佢有病，佢唔返得工。——點解佢唔返得工呀？——佢有病吖嘛。": [
+      "因為佢有病，佢唔返得工。——點解佢唔返得工呀？——佢有病吖嘛。"
+    ],
+    "因為佢唔識簽名，佢要用圖章。——點解佢要用圖章呀？——佢唔識簽名吖嘛。": [
+      "因為佢唔識簽名，佢要用圖章。——點解佢要用圖章呀？——佢唔識簽名吖嘛。"
+    ],
+    "佢病咗幾日，已經好返晒喇。": [
+      "佢病咗幾日，已經好返晒喇。"
+    ],
+    "佢病咗幾日，仲未好返。": [
+      "佢病咗幾日，仲未好返。"
+    ],
+    "佢病咗幾日，而家好返未呀？": [
+      "佢病咗幾日，而家好返未呀？"
+    ],
+    "我頭痛咗成個禮拜，已經好返晒喇。": [
+      "我頭痛咗成個禮拜，已經好返晒喇。"
+    ],
+    "佢唔舒服咗幾日，而家好返未呀？": [
+      "佢唔舒服咗幾日，而家好返未呀？"
+    ],
+    "頭先你搵我做咩呀？": [
+      "頭先你搵我做咩呀？"
+    ],
+    "頭先邊個打電話嚟呀？": [
+      "頭先邊個打電話嚟呀？"
+    ]
+  },
+  "charGlosses": {}
+}

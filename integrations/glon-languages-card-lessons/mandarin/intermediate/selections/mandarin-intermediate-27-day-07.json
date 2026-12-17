@@ -1,0 +1,231 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-27-day-07",
+  "bundle": "mandarin-intermediate-27-day-07",
+  "lessonTitle": "中级第 23 课：综合运用",
+  "objective": "本课听完整对话并分角色表演，综合运用“好似”“有啲”“個個”“多數”“其實”“唔同”“一樣”等词作个人回答。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "外國人",
+    "領事館",
+    "做嘢",
+    "聽講話",
+    "即係",
+    "淨係",
+    "唔同",
+    "練習"
+  ],
+  "substitutionVariants": [
+    "聽講話學中文嘅外國人多數都學國語。",
+    "有啲學廣東話，有啲學國語，有啲兩樣都唔學。",
+    "你講廣東話好似廣東人一樣。",
+    "你太過獎喇——我講得好唔自然。",
+    "係真㗎。",
+    "其實廣東話同國語又有好多好似嘅。",
+    "佢多數講廣東話，但係都識講少少英文。",
+    "陳小姐好似佢細佬。"
+  ],
+  "goals": {
+    "conversational": [
+      "能听懂并复述关于外国人学语言的对话。",
+      "能分角色表演对话并作个人回答。"
+    ],
+    "grammar": [
+      "综合运用“好似”“有啲”“個個”“多數”“其實”“唔同”“一樣”等词。",
+      "能用“聽講話”引出听来的消息，并用“其實”“唔同”“一樣”比较两种语言。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "你太過獎喇——我講得好唔自然。",
+      "id": "w:你太過獎喇——我講得好唔自然。",
+      "jyutping": "nei5 taai3 gwo3 zoeng2 laa3 ngo5 gong2 dak1 hou2 m4 zi6 jin4",
+      "gloss": "您太夸奖了——我说得很不自然。",
+      "pos": "句子",
+      "audio": "fsi27c-s-57b6686658"
+    },
+    {
+      "surface": "你講廣東話好似廣東人一樣。",
+      "id": "w:你講廣東話好似廣東人一樣。",
+      "jyutping": "nei5 gong2 gwong2 dung1 waa2 hou2 ci5 gwong2 dung1 jan4 jat1 joeng6",
+      "gloss": "你说粤语就像广东人一样。",
+      "pos": "句子",
+      "audio": "你講廣東話好似廣東人一樣。"
+    },
+    {
+      "surface": "佢多數講廣東話，但係都識講少少英文。",
+      "id": "w:佢多數講廣東話，但係都識講少少英文。",
+      "jyutping": "keoi5 do1 sou3 gong2 gwong2 dung1 waa2 daan6 hai6 dou1 sik1 gong2 siu2 siu2 jing1 man2",
+      "gloss": "他大多说粤语，但也会说一点英语。",
+      "pos": "句子",
+      "audio": "佢多數講廣東話，但係都識講少少英文。"
+    },
+    {
+      "surface": "係真㗎。",
+      "id": "w:係真㗎。",
+      "jyutping": "hai6 zan1 gaa3",
+      "gloss": "是的，没错。",
+      "pos": "句子",
+      "audio": "係真㗎。"
+    },
+    {
+      "surface": "做嘢",
+      "id": "w:做嘢",
+      "jyutping": "zou6 je5",
+      "gloss": "工作；做事",
+      "pos": "动词",
+      "audio": "word-zou6-je5"
+    },
+    {
+      "surface": "其實廣東話同國語又有好多好似嘅。",
+      "id": "w:其實廣東話同國語又有好多好似嘅。",
+      "jyutping": "kei4 sat6 gwong2 dung1 waa2 tung4 gwok3 jyu5 jau6 jau5 hou2 do1 hou2 ci5 ge3",
+      "gloss": "事实上，广东话和国语也有很多相似的地方。",
+      "pos": "句子",
+      "audio": "其實廣東話同國語又有好多好似嘅。"
+    },
+    {
+      "surface": "即係",
+      "id": "w:即係",
+      "jyutping": "zik1 hai6",
+      "gloss": "也就是说；也就是",
+      "pos": "短语",
+      "audio": "word-zik1-hai6"
+    },
+    {
+      "surface": "唔同",
+      "id": "w:唔同",
+      "jyutping": "m4 tung4",
+      "gloss": "不同；不一样",
+      "pos": "短语",
+      "audio": "word-m4-tung4"
+    },
+    {
+      "surface": "外國人",
+      "id": "w:外國人",
+      "jyutping": "ngoi6 gwok3 jan4",
+      "gloss": "外国人",
+      "pos": "名词",
+      "audio": "word-ngoi6-gwok3-jan4"
+    },
+    {
+      "surface": "有啲學廣東話，有啲學國語，有啲兩樣都唔學。",
+      "id": "w:有啲學廣東話，有啲學國語，有啲兩樣都唔學。",
+      "jyutping": "jau5 di1 hok6 gwong2 dung1 waa2 jau5 di1 hok6 gwok3 jyu5 jau5 di1 loeng5 joeng6 dou1 m4 hok6",
+      "gloss": "有的人学粤语，有的人学普通话，有的人两样都不学。",
+      "pos": "句子",
+      "audio": "有啲學廣東話，有啲學國語，有啲兩樣都唔學。"
+    },
+    {
+      "surface": "淨係",
+      "id": "w:淨係",
+      "jyutping": "zing6 hai6",
+      "gloss": "只；仅仅",
+      "pos": "副词",
+      "audio": "word-zing6-hai6"
+    },
+    {
+      "surface": "練習",
+      "id": "w:練習",
+      "jyutping": "lin6 zaap6",
+      "gloss": "练习",
+      "pos": "动词",
+      "audio": "word-lin6-zaap6"
+    },
+    {
+      "surface": "聽講話",
+      "id": "w:聽講話",
+      "jyutping": "teng1 gong2 waa6",
+      "gloss": "听说",
+      "pos": "短语",
+      "audio": "word-teng1-gong2-waa6"
+    },
+    {
+      "surface": "聽講話學中文嘅外國人多數都學國語。",
+      "id": "w:聽講話學中文嘅外國人多數都學國語。",
+      "jyutping": "teng1 gong2 waa6 hok6 zung1 man2 ge3 ngoi6 gwok3 jan4 do1 sou3 dou1 hok6 gwok3 jyu5",
+      "gloss": "听说学中文的外国人大多学国语。",
+      "pos": "句子",
+      "audio": "fsi27c-s-4ad878ce40"
+    },
+    {
+      "surface": "陳小姐好似佢細佬。",
+      "id": "w:陳小姐好似佢細佬。",
+      "jyutping": "can4 siu2 ze2 hou2 ci5 keoi5 sai3 lou2",
+      "gloss": "陈小姐像她的弟弟。",
+      "pos": "句子",
+      "audio": "陳小姐好似佢細佬。"
+    },
+    {
+      "surface": "領事館",
+      "id": "w:領事館",
+      "jyutping": "ling5 si6 gun2",
+      "gloss": "领事馆",
+      "pos": "名词",
+      "audio": "word-ling5-si6-gun2"
+    }
+  ],
+  "alignments": {
+    "外國人": [
+      "外國人"
+    ],
+    "領事館": [
+      "領事館"
+    ],
+    "做嘢": [
+      "做嘢"
+    ],
+    "聽講話": [
+      "聽講話"
+    ],
+    "即係": [
+      "即係"
+    ],
+    "淨係": [
+      "淨係"
+    ],
+    "唔同": [
+      "唔同"
+    ],
+    "練習": [
+      "練習"
+    ],
+    "聽講話學中文嘅外國人多數都學國語。": [
+      "聽講話學中文嘅外國人多數都學國語。"
+    ],
+    "有啲學廣東話，有啲學國語，有啲兩樣都唔學。": [
+      "有啲學廣東話，有啲學國語，有啲兩樣都唔學。"
+    ],
+    "你講廣東話好似廣東人一樣。": [
+      "你講廣東話好似廣東人一樣。"
+    ],
+    "你太過獎喇——我講得好唔自然。": [
+      "你太過獎喇——我講得好唔自然。"
+    ],
+    "係真㗎。": [
+      "係真㗎。"
+    ],
+    "其實廣東話同國語又有好多好似嘅。": [
+      "其實廣東話同國語又有好多好似嘅。"
+    ],
+    "佢多數講廣東話，但係都識講少少英文。": [
+      "佢多數講廣東話，但係都識講少少英文。"
+    ],
+    "陳小姐好似佢細佬。": [
+      "陳小姐好似佢細佬。"
+    ]
+  },
+  "charGlosses": {}
+}

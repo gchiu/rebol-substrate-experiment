@@ -1,0 +1,722 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-26-day-08",
+  "bundleHash": "e1a4a89b",
+  "goals": {
+    "conversational": [
+      "听懂完整的面试对话，抓住人物、文件、工作和待遇等信息。",
+      "能回答关于面试内容的理解问题。",
+      "能用粤语完成“我来见黄先生”等常用表达。",
+      "能角色扮演黄太太和求职者的整段面试对话。"
+    ],
+    "grammar": [
+      "综合运用“有冇”“幾多”“幾時”“啱唔啱”等问句表达。",
+      "巩固“負責”“整壞”“壞咗”等与事务和责任有关的说法。",
+      "复习完成体“咗”、进行体“緊”和句尾语气词。",
+      "注意粤语“見工、人工、上工、返屋企”等与普通话不同的词汇。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "介紹信",
+          "audio": "word-gaai3-siu6-seon3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是推荐信。请跟读一遍，注意声调。",
+          "audio": "nar-zh-716c7c5487"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "身份證",
+          "audio": "word-san1-fan6-zing3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是身份证。请跟读一遍，注意声调。",
+          "audio": "nar-zh-b75bea9d4e"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "有冇",
+          "audio": "word-jau5-mou5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有没有。请跟读一遍，注意声调。",
+          "audio": "nar-zh-2723439820"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "人工",
+          "audio": "word-jan4-gung1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是工资；工钱。请跟读一遍，注意声调。",
+          "audio": "nar-zh-b34a7df4cf"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "幾多",
+          "audio": "word-gei2-do1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是多少。请跟读一遍，注意声调。",
+          "audio": "nar-zh-ba5b2c23a9"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "幾時",
+          "audio": "word-gei2-si4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是什么时候；几时。请跟读一遍，注意声调。",
+          "audio": "nar-zh-2718e65df6"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "上工",
+          "audio": "word-soeng5-gung1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "啱唔啱",
+          "audio": "word-ngaam1-m4-ngaam1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是适不适合；对不对。请跟读一遍，注意声调。",
+          "audio": "nar-zh-ea427737b8"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基础对话开场。女儿来开门，请听这段对话。",
+          "audio": "nar-zh-b73622221d"
+        },
+        {
+          "lang": "yue",
+          "text": "咩事呀？",
+          "audio": "nar-yue-34239fed85"
+        },
+        {
+          "lang": "yue",
+          "text": "我睇報紙話呢度請廚師——係唔係呀？",
+          "audio": "nar-yue-d127ac04eb"
+        },
+        {
+          "lang": "yue",
+          "text": "係呀——入嚟啦。",
+          "audio": "nar-yue-46f78b4332"
+        },
+        {
+          "lang": "yue",
+          "text": "我媽媽打緊電話。你坐吓先啦。",
+          "audio": "nar-yue-71a88065d9"
+        },
+        {
+          "lang": "yue",
+          "text": "等佢講完電話，我就叫佢出嚟。",
+          "audio": "等佢講完電話，我就叫佢出嚟。"
+        },
+        {
+          "lang": "yue",
+          "text": "好，唔該。",
+          "audio": "nar-yue-0573d2165d"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基础对话第一段。听黄太太和求职者的对话。",
+          "audio": "nar-zh-7b0617bc1a"
+        },
+        {
+          "lang": "yue",
+          "text": "你有冇帶介紹信同身份證嚟呀？",
+          "audio": "你有冇帶介紹信同身份證嚟呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "有。嗱，唔該你睇吓啦。",
+          "audio": "有。嗱，唔該你睇吓啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。",
+          "audio": "我哋呢度嘅功夫係咁分嘅：廚房以外嘅事，又有第二個工人負責。"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基础对话下一段。黄太太介绍家里的成员和吃饭的安排。",
+          "audio": "nar-zh-b6253aa247"
+        },
+        {
+          "lang": "yue",
+          "text": "我哋呢度合共有兩個大人、兩個細路哥。",
+          "audio": "nar-yue-6683e47c36"
+        },
+        {
+          "lang": "yue",
+          "text": "通常禮拜一至禮拜五，淨係得我一個人喺屋企食晏。",
+          "audio": "nar-yue-5c5527cc47"
+        },
+        {
+          "lang": "yue",
+          "text": "我先生同埋啲細路哥，差唔多成個禮拜都唔返得嚟食。",
+          "audio": "nar-yue-9bb03ddc31"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基础对话第三段。黄太太问待遇和开始上班的时间，求职者回答。",
+          "audio": "nar-zh-89fcaca9e8"
+        },
+        {
+          "lang": "yue",
+          "text": "咁嘅工啱唔啱你呢？",
+          "audio": "咁嘅工啱唔啱你呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "得——冇所謂嘅。",
+          "audio": "得——冇所謂嘅。"
+        },
+        {
+          "lang": "yue",
+          "text": "咁，你要幾多錢人工呢？",
+          "audio": "咁，你要幾多錢人工呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "四百啦。",
+          "audio": "四百啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾時可以嚟上工呢？",
+          "audio": "你幾時可以嚟上工呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "下個月一號，好嗎？",
+          "audio": "下個月一號，好嗎？"
+        },
+        {
+          "lang": "yue",
+          "text": "好喇。我等你喇。",
+          "audio": "好喇。我等你喇。"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回答这个问题。",
+          "audio": "nar-zh-76f1e37d42"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回答这个问题。",
+          "audio": "nar-zh-76f1e37d42"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回答这个问题。",
+          "audio": "nar-zh-76f1e37d42"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说这句话。先听示范，再跟着说。",
+          "audio": "nar-zh-d43f0af5d3"
+        },
+        {
+          "lang": "yue",
+          "text": "我嚟見黃先生。",
+          "audio": "我嚟見黃先生。"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演整段面试。",
+          "audio": "nar-zh-bcd952d75d"
+        },
+        {
+          "lang": "zh",
+          "text": "一个人扮演黄太太，一个人扮演求职者；问完以后交换角色。",
+          "audio": "nar-zh-cd92ebefce"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问出这句话。",
+          "audio": "nar-zh-62805fe72a"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问出这句话。",
+          "audio": "nar-zh-62805fe72a"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问出这句话。",
+          "audio": "nar-zh-62805fe72a"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "个人回答。请模仿示范，用粤语说两件关于你家里的真实情况。",
+          "audio": "nar-zh-bd391c9f4d"
+        }
+      ]
+    },
+    {
+      "slide": 42,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说两件关于你家里的真实情况。",
+          "audio": "nar-zh-7152684a71"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    }
+  ]
+}

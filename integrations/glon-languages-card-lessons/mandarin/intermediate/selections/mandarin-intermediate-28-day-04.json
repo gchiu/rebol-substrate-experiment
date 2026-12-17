@@ -1,0 +1,291 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-28-day-04",
+  "bundle": "mandarin-intermediate-28-day-04",
+  "lessonTitle": "中级第 27 课：除非……才",
+  "objective": "本课学习“除非…先”表示“除非……才……”或“只有……才……”，并学习用“唔係”表示“否则”。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "除非",
+    "唔係",
+    "眼瞓",
+    "冷衫",
+    "冷氣",
+    "起身",
+    "的士",
+    "遲到"
+  ],
+  "substitutionVariants": [
+    "除非好甜，我先食。",
+    "除非好眼瞓，我先瞓。",
+    "除非好凍，我先着冷衫。",
+    "除非好熱，我先開冷氣。",
+    "除非你問，我先講。",
+    "除非你請，我先嚟。",
+    "除非你叫，我先起身。",
+    "除非好靚——唔係，就唔鍾意。",
+    "除非好夜——唔係，就唔坐的士。",
+    "除非好味——唔係，就唔食。",
+    "除非佢走先啦。",
+    "除非佢食先啦。",
+    "除非佢遲到先啦。"
+  ],
+  "goals": {
+    "conversational": [
+      "说明满足什么条件才做某事，以及不满足条件会怎样。",
+      "用粤语表达“除非……才……”和“否则……”两种说法。"
+    ],
+    "grammar": [
+      "掌握“除非…先”表示必要条件，相当于普通话“除非……才……”。",
+      "掌握“唔係”表示“否则”，也可用单句表示“只好先……”。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "冷氣",
+      "id": "w:冷氣",
+      "jyutping": "laang5 hei3",
+      "gloss": "空调；冷气",
+      "pos": "名词",
+      "audio": "word-laang5-hei3"
+    },
+    {
+      "surface": "冷衫",
+      "id": "w:冷衫",
+      "jyutping": "laang5 saam1",
+      "gloss": "毛衣",
+      "pos": "名词",
+      "audio": "word-laang5-saam1"
+    },
+    {
+      "surface": "唔係",
+      "id": "w:唔係",
+      "jyutping": "m4 hai6",
+      "gloss": "不是",
+      "pos": "动词",
+      "audio": "word-m4-hai6"
+    },
+    {
+      "surface": "的士",
+      "id": "w:的士",
+      "jyutping": "dik1 si2",
+      "gloss": "出租车",
+      "pos": "名词",
+      "audio": "word-dik1-si2"
+    },
+    {
+      "surface": "眼瞓",
+      "id": "w:眼瞓",
+      "jyutping": "ngaan5 fan3",
+      "gloss": "困；想睡觉",
+      "pos": "形容词",
+      "audio": "word-ngaan5-fan3"
+    },
+    {
+      "surface": "起身",
+      "id": "w:起身",
+      "jyutping": "hei2 san1",
+      "gloss": "起床；起来",
+      "pos": "动词",
+      "audio": "word-hei2-san1"
+    },
+    {
+      "surface": "遲到",
+      "id": "w:遲到",
+      "jyutping": "ci4 dou3",
+      "gloss": "迟到",
+      "pos": "动词",
+      "audio": "word-ci4-dou3"
+    },
+    {
+      "surface": "除非",
+      "id": "w:除非",
+      "jyutping": "ceoi4 fei1",
+      "gloss": "除非",
+      "pos": "连词",
+      "audio": "word-ceoi4-fei1"
+    },
+    {
+      "surface": "除非你叫，我先起身。",
+      "id": "w:除非你叫，我先起身。",
+      "jyutping": "ceoi4 fei1 nei5 giu3 ngo5 sin1 hei2 san1",
+      "gloss": "除非你叫我，我才起床。",
+      "pos": "句子",
+      "audio": "除非你叫，我先起身。"
+    },
+    {
+      "surface": "除非你問，我先講。",
+      "id": "w:除非你問，我先講。",
+      "jyutping": "ceoi4 fei1 nei5 maan6 ngo5 sin1 gong2",
+      "gloss": "除非你问，我才说。",
+      "pos": "句子",
+      "audio": "除非你問，我先講。"
+    },
+    {
+      "surface": "除非你請，我先嚟。",
+      "id": "w:除非你請，我先嚟。",
+      "jyutping": "ceoi4 fei1 nei5 ceng2 ngo5 sin1 lai4",
+      "gloss": "除非你请，我才来。",
+      "pos": "句子",
+      "audio": "除非你請，我先嚟。"
+    },
+    {
+      "surface": "除非佢走先啦。",
+      "id": "w:除非佢走先啦。",
+      "jyutping": "ceoi4 fei1 keoi5 zau2 sin1 laa1",
+      "gloss": "得让他先走。",
+      "pos": "句子",
+      "audio": "除非佢走先啦。"
+    },
+    {
+      "surface": "除非佢遲到先啦。",
+      "id": "w:除非佢遲到先啦。",
+      "jyutping": "ceoi4 fei1 keoi5 ci4 dou3 sin1 laa1",
+      "gloss": "得让他先迟到。",
+      "pos": "句子",
+      "audio": "除非佢遲到先啦。"
+    },
+    {
+      "surface": "除非佢食先啦。",
+      "id": "w:除非佢食先啦。",
+      "jyutping": "ceoi4 fei1 keoi5 sik6 sin1 laa1",
+      "gloss": "得让他先吃。",
+      "pos": "句子",
+      "audio": "除非佢食先啦。"
+    },
+    {
+      "surface": "除非好凍，我先着冷衫。",
+      "id": "w:除非好凍，我先着冷衫。",
+      "jyutping": "ceoi4 fei1 hou2 dung3 ngo5 sin1 zoek3 laang5 saam1",
+      "gloss": "除非很冷，我才穿毛衣。",
+      "pos": "句子",
+      "audio": "除非好凍，我先着冷衫。"
+    },
+    {
+      "surface": "除非好味——唔係，就唔食。",
+      "id": "w:除非好味——唔係，就唔食。",
+      "jyutping": "ceoi4 fei1 hou2 mei6 m4 hai6 zau6 m4 sik6",
+      "gloss": "除非很好吃——否则我不吃。",
+      "pos": "句子",
+      "audio": "除非好味——唔係，就唔食。"
+    },
+    {
+      "surface": "除非好夜——唔係，就唔坐的士。",
+      "id": "w:除非好夜——唔係，就唔坐的士。",
+      "jyutping": "ceoi4 fei1 hou2 je6 m4 hai6 zau6 m4 co5 dik1 si2",
+      "gloss": "除非很晚——否则我不坐出租车。",
+      "pos": "句子",
+      "audio": "除非好夜——唔係，就唔坐的士。"
+    },
+    {
+      "surface": "除非好熱，我先開冷氣。",
+      "id": "w:除非好熱，我先開冷氣。",
+      "jyutping": "ceoi4 fei1 hou2 jit6 ngo5 sin1 hoi1 laang5 hei3",
+      "gloss": "除非很热，我才开空调。",
+      "pos": "句子",
+      "audio": "除非好熱，我先開冷氣。"
+    },
+    {
+      "surface": "除非好甜，我先食。",
+      "id": "w:除非好甜，我先食。",
+      "jyutping": "ceoi4 fei1 hou2 tim4 ngo5 sin1 sik6",
+      "gloss": "除非很甜，我才吃。",
+      "pos": "句子",
+      "audio": "除非好甜，我先食。"
+    },
+    {
+      "surface": "除非好眼瞓，我先瞓。",
+      "id": "w:除非好眼瞓，我先瞓。",
+      "jyutping": "ceoi4 fei1 hou2 ngaan5 fan3 ngo5 sin1 fan3",
+      "gloss": "除非很困，我才睡。",
+      "pos": "句子",
+      "audio": "除非好眼瞓，我先瞓。"
+    },
+    {
+      "surface": "除非好靚——唔係，就唔鍾意。",
+      "id": "w:除非好靚——唔係，就唔鍾意。",
+      "jyutping": "ceoi4 fei1 hou2 leng3 m4 hai6 zau6 m4 zung1 ji3",
+      "gloss": "除非很漂亮——否则我不喜欢。",
+      "pos": "句子",
+      "audio": "除非好靚——唔係，就唔鍾意。"
+    }
+  ],
+  "alignments": {
+    "除非": [
+      "除非"
+    ],
+    "唔係": [
+      "唔係"
+    ],
+    "眼瞓": [
+      "眼瞓"
+    ],
+    "冷衫": [
+      "冷衫"
+    ],
+    "冷氣": [
+      "冷氣"
+    ],
+    "起身": [
+      "起身"
+    ],
+    "的士": [
+      "的士"
+    ],
+    "遲到": [
+      "遲到"
+    ],
+    "除非好甜，我先食。": [
+      "除非好甜，我先食。"
+    ],
+    "除非好眼瞓，我先瞓。": [
+      "除非好眼瞓，我先瞓。"
+    ],
+    "除非好凍，我先着冷衫。": [
+      "除非好凍，我先着冷衫。"
+    ],
+    "除非好熱，我先開冷氣。": [
+      "除非好熱，我先開冷氣。"
+    ],
+    "除非你問，我先講。": [
+      "除非你問，我先講。"
+    ],
+    "除非你請，我先嚟。": [
+      "除非你請，我先嚟。"
+    ],
+    "除非你叫，我先起身。": [
+      "除非你叫，我先起身。"
+    ],
+    "除非好靚——唔係，就唔鍾意。": [
+      "除非好靚——唔係，就唔鍾意。"
+    ],
+    "除非好夜——唔係，就唔坐的士。": [
+      "除非好夜——唔係，就唔坐的士。"
+    ],
+    "除非好味——唔係，就唔食。": [
+      "除非好味——唔係，就唔食。"
+    ],
+    "除非佢走先啦。": [
+      "除非佢走先啦。"
+    ],
+    "除非佢食先啦。": [
+      "除非佢食先啦。"
+    ],
+    "除非佢遲到先啦。": [
+      "除非佢遲到先啦。"
+    ]
+  },
+  "charGlosses": {}
+}

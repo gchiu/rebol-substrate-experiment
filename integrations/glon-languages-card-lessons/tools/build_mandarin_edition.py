@@ -587,28 +587,62 @@ def build_shell(web_root, staging, derived, lesson_records, course_meta, build_i
         curriculum_lessons.append({
             "id": entry["id"], "title": entry["title"], "bundle": entry["bundle"], "label": entry["label"],
         })
-    curriculum = {
-        "course": {
-            "id": course_meta["courseId"],
-            "title": course_meta["courseTitle"],
-            "language": "粤语",
-            "targetLanguage": "yue",
-        },
-        "defaultMainUnitId": "main-1",
-        "defaultUnitId": "unit-1",
-        "mainUnits": [{"id": "main-1", "number": 1, "title": course_meta["courseTitle"], "status": "preview"}],
-        "units": [{
-            "id": "unit-1", "mainUnitId": "main-1", "number": 1,
-            "title": course_meta["unitTitle"], "status": "preview", "lessons": curriculum_lessons,
-        }],
-        "preview": {
-            "experiment": course_meta["experiment"],
-            "courseId": course_meta["courseId"],
-            "lessons": len(curriculum_lessons),
-            "targetExpressions": total_targets,
-            "narration": "Mandarin instructional narration + shared Cantonese target audio",
-        },
-    }
+    curriculum_lessons_by_id = {x["id"]: x for x in curriculum_lessons}
+    if course_meta.get("units") and course_meta.get("mainUnits"):
+        units = []
+        for unit in course_meta["units"]:
+            unit_out = {k: v for k, v in unit.items() if k != "lessonIds"}
+            unit_out["lessons"] = [curriculum_lessons_by_id[lid] for lid in unit.get("lessonIds", []) if lid in curriculum_lessons_by_id]
+            for lid in unit.get("lessonIds", []):
+                if lid not in curriculum_lessons_by_id:
+                    raise ValueError(f"curriculum unit references unknown lesson {lid}")
+            units.append(unit_out)
+        used = {lesson["id"] for unit in units for lesson in unit.get("lessons", [])}
+        missing = [lid for lid in curriculum_lessons_by_id if lid not in used]
+        if missing:
+            raise ValueError(f"curriculum omits lessons: {missing}")
+        curriculum = {
+            "course": {
+                "id": course_meta["courseId"],
+                "title": course_meta["courseTitle"],
+                "language": "粤语",
+                "targetLanguage": "yue",
+            },
+            "defaultMainUnitId": course_meta.get("defaultMainUnitId", course_meta["mainUnits"][0]["id"]),
+            "defaultUnitId": course_meta.get("defaultUnitId", units[0]["id"]),
+            "mainUnits": course_meta["mainUnits"],
+            "units": units,
+            "preview": {
+                "experiment": course_meta["experiment"],
+                "courseId": course_meta["courseId"],
+                "lessons": len(curriculum_lessons),
+                "targetExpressions": total_targets,
+                "narration": "Mandarin instructional narration + shared Cantonese target audio",
+            },
+        }
+    else:
+        curriculum = {
+            "course": {
+                "id": course_meta["courseId"],
+                "title": course_meta["courseTitle"],
+                "language": "粤语",
+                "targetLanguage": "yue",
+            },
+            "defaultMainUnitId": "main-1",
+            "defaultUnitId": "unit-1",
+            "mainUnits": [{"id": "main-1", "number": 1, "title": course_meta["courseTitle"], "status": "preview"}],
+            "units": [{
+                "id": "unit-1", "mainUnitId": "main-1", "number": 1,
+                "title": course_meta["unitTitle"], "status": "preview", "lessons": curriculum_lessons,
+            }],
+            "preview": {
+                "experiment": course_meta["experiment"],
+                "courseId": course_meta["courseId"],
+                "lessons": len(curriculum_lessons),
+                "targetExpressions": total_targets,
+                "narration": "Mandarin instructional narration + shared Cantonese target audio",
+            },
+        }
     write_json(staging / "student/curriculum.json", curriculum)
 
     write_json(staging / "audio/manifest.json", derived["manifest"])
@@ -646,7 +680,7 @@ def build_shell(web_root, staging, derived, lesson_records, course_meta, build_i
     })
 
 
-def install_assets(web_root, edition_root, manifest):
+def install_assets(web_root, edition_root, manifest, narration_paths=None):
     """Shared immutable assets and accepted Mandarin narration audio."""
     edition_root.mkdir(parents=True, exist_ok=True)
     for name in ("glon.wasm", "glon-constrained.wasm"):
@@ -681,7 +715,9 @@ def install_assets(web_root, edition_root, manifest):
             raise ValueError("unexpected audio manifest URL: " + url)
         name = url[len("audio/"):]
         if entry.get("resourceId", "").startswith("nar-zh-"):
-            src = NARRATION_AUDIO / name
+            rid = entry.get("resourceId", "")
+            src = (pathlib.Path(narration_paths[rid]) if narration_paths and rid in narration_paths
+                   else NARRATION_AUDIO / name)
             if not src.is_file():
                 raise ValueError("Mandarin narration source missing: " + str(src))
             size = entry.get("bytes")
@@ -764,6 +800,7 @@ def main(argv=None):
     ap.add_argument("--candidate-shell-out", default="")
     ap.add_argument("--install-assets-only", action="store_true")
     ap.add_argument("--validate-only", action="store_true")
+    ap.add_argument("--course", default="", help="optional combined course manifest (default: accepted four-lesson course.json)")
     ap.add_argument("--report", default="")
     args = ap.parse_args(argv)
 
@@ -779,7 +816,8 @@ def main(argv=None):
     build_id = read_build_id(web_root)
     baseline_lexicon = json.loads((web_root / "lexicon.json").read_text(encoding="utf-8"))
     baseline_manifest = json.loads((web_root / "audio/manifest.json").read_text(encoding="utf-8"))
-    course_meta, records = base.load_course_records()
+    course_file = pathlib.Path(args.course).resolve() if args.course else None
+    course_meta, records = base.load_course_records(course_file=course_file)
     derived = base.build_course_derived(course_meta, records, baseline_lexicon, baseline_manifest, web_root)
     if derived["errors"]:
         sys.stderr.write("MANDARIN_EDITION_VALIDATION_FAILED\n")
@@ -797,7 +835,8 @@ def main(argv=None):
     staging = pathlib.Path(tempfile.mkdtemp(prefix=".mandarin-edition-", dir=str(courses_dir)))
     try:
         build_shell(web_root, staging, derived, derived["lessonRecords"], course_meta, build_id)
-        assets = install_assets(web_root, staging, derived["manifest"])
+        narration_paths = {rid: info["path"] for rid, info in derived["narrationAudioFiles"].items()}
+        assets = install_assets(web_root, staging, derived["manifest"], narration_paths)
         problems = verify_mutable_isolation(staging, web_root)
         if problems:
             raise ValueError("mutable isolation check failed: " + "; ".join(problems[:5]))

@@ -1,0 +1,523 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-30-day-01",
+  "bundleHash": "9990cc18",
+  "goals": {
+    "conversational": [
+      "能谈论即将到来的台风，并提醒别人不要出门。",
+      "能说出已经挂了几号风球，以及出门是否安全。"
+    ],
+    "grammar": [
+      "掌握“越嚟越＋形容词”表示“越来越……”。",
+      "能用这一结构描述天气、房租、能力和情绪的变化。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "天氣",
+          "audio": "word-cm-84"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是天气。请跟读一遍，注意声调。",
+          "audio": "nar-zh-cfd6631fb5"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "如果",
+          "audio": "word-jyu4-gwo2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "已經",
+          "audio": "word-ji5-ging1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是已经。请跟读一遍，注意声调。",
+          "audio": "nar-zh-386af100f6"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "打緊",
+          "audio": "word-daa2-gan2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是正在刮台风；进行中。请跟读一遍，注意声调。",
+          "audio": "nar-zh-a7571fabff"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "廣東話",
+          "audio": "word-gwong2-dung1-waa2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是粤语；广东话。请跟读一遍，注意声调。",
+          "audio": "nar-zh-b2148f58b1"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "三號風球",
+          "audio": "fsi30c-s-a8809379f4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是三号风球。请跟读一遍，注意声调。",
+          "audio": "nar-zh-602b9267df"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "五號以上",
+          "audio": "fsi30c-s-d7b9823de0"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是五号或以上。请跟读一遍，注意声调。",
+          "audio": "nar-zh-ad28f3a9f0"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "掛",
+          "audio": "word-gwaa3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是挂；悬挂信号。请跟读一遍，注意声调。",
+          "audio": "nar-zh-a589ab2847"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课取材自经典粤语教材，讲的是一对姐弟谈论台风逼近时的对话。",
+          "audio": "nar-zh-b220e07967"
+        },
+        {
+          "lang": "zh",
+          "text": "我们要学习怎样用粤语说风越来越大，以及怎样提醒别人注意台风。",
+          "audio": "nar-zh-92f91ca8e1"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语表达这句话：哇，风越来越大了。想好后点击显示答案。",
+          "audio": "nar-zh-3193b2ff1f"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：这种天气怎么出门。想好后点击显示答案。",
+          "audio": "nar-zh-0eb827e327"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：已经挂了三号风球了。想好后点击显示答案。",
+          "audio": "nar-zh-589c4e892b"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：你还想出门吗。想好后点击显示答案。",
+          "audio": "nar-zh-2fdb0c9d7f"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：要是升到五号以上，可能就没车也没船了。想好后点击显示答案。",
+          "audio": "nar-zh-7b1c9d616c"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个句式把表示越来越的粤语说法放在形容词前面，表示程度不断加深。",
+          "audio": "nar-zh-84d2b00b3f"
+        },
+        {
+          "lang": "zh",
+          "text": "比如风越来越大，或者一个人越来越能干，都可以用这个句式来表达。",
+          "audio": "nar-zh-3b5af5f960"
+        },
+        {
+          "lang": "yue",
+          "text": "啲風越嚟越大添！",
+          "audio": "nar-yue-4f58ba5e08"
+        },
+        {
+          "lang": "yue",
+          "text": "佢越嚟越叻。",
+          "audio": "nar-yue-12c57d1e6f"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他越来越懒。想好后点击显示答案。",
+          "audio": "nar-zh-b66f4b6a4e"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他越来越勤快。想好后点击显示答案。",
+          "audio": "nar-zh-d5b606eda8"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：天气越来越热。想好后点击显示答案。",
+          "audio": "nar-zh-26967acf07"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：房租越来越贵。想好后点击显示答案。",
+          "audio": "nar-zh-a9eb684603"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他的粤语越来越好。想好后点击显示答案。",
+          "audio": "nar-zh-e3efb7400b"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他越来越有钱。想好后点击显示答案。",
+          "audio": "nar-zh-ceb3c98cf1"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他越来越害怕。想好后点击显示答案。",
+          "audio": "nar-zh-4e47fbdb8e"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这一组是台风相关词语：表示台风信号的说法，表示悬挂信号的动词，还有表示高于某个级数的说法。",
+          "audio": "nar-zh-4c76d1773b"
+        },
+        {
+          "lang": "zh",
+          "text": "表示改挂更高信号时也有专门的动词，例如级数升高时就会用到。",
+          "audio": "nar-zh-b83d81f8d1"
+        },
+        {
+          "lang": "yue",
+          "text": "三號風球",
+          "audio": "fsi30c-s-a8809379f4"
+        },
+        {
+          "lang": "yue",
+          "text": "掛咗三號風球",
+          "audio": "nar-yue-9e0076c41a"
+        },
+        {
+          "lang": "yue",
+          "text": "五號以上",
+          "audio": "fsi30c-s-d7b9823de0"
+        },
+        {
+          "lang": "yue",
+          "text": "一轉五號",
+          "audio": "nar-yue-7681bc1666"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：三号风球。想好后点击显示答案。",
+          "audio": "nar-zh-0f1d67fbc2"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：五号或以上。想好后点击显示答案。",
+          "audio": "nar-zh-8abf23e8d7"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组成一个条件句，意思是要是升到五号以上，就没车也没船了。",
+          "audio": "nar-zh-dc99b3e87c"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "情景回答：台风天你会出门吗？",
+          "audio": "nar-zh-77e3de628f"
+        },
+        {
+          "lang": "zh",
+          "text": "请用粤语说不会，因为太危险了。想好后点击显示答案。",
+          "audio": "nar-zh-3f54756667"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：正在刮台风了。想好后点击显示答案。",
+          "audio": "nar-zh-d7e563dc83"
+        }
+      ]
+    }
+  ]
+}

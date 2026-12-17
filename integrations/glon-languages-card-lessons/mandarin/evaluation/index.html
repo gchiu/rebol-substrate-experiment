@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>粤语课程学习评价问卷 / Cantonese Course Evaluation</title>
+<style>
+  :root { color-scheme: light; --ink: #172033; --muted: #566176; --line: #d6dce8; --card: #ffffff; --bg: #f4f6fb; --accent: #1e5b9a; --accent-soft: #e8f1fb; --warn: #a33a1f; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --ink: #edf2fb; --muted: #b9c4d6; --line: #3a4658; --card: #1c2432; --bg: #111823; --accent: #8cc4ff; --accent-soft: #1d3550; --warn: #ffb39f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 18px 16px 56px; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .brand { font-weight: 800; font-size: 1.05rem; }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; font: inherit; cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #08121f; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 0 0 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  h1 { font-size: 1.55rem; margin: 0 0 6px; line-height: 1.25; }
+  h2 { font-size: 1.08rem; margin: 0 0 6px; line-height: 1.35; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); font-size: .93rem; }
+  .en { display: block; color: var(--muted); font-size: .9rem; font-weight: 400; }
+  .notice { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 10px 12px; border-radius: 8px; margin: 10px 0 0; font-size: .93rem; }
+  fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 0 0 12px; min-width: 0; }
+  legend { padding: 0 6px; font-weight: 700; }
+  .qhead { font-weight: 700; margin: 0 0 2px; }
+  .scale { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .scale label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+  .scale input { width: 18px; height: 18px; margin: 0; }
+  .scale label:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
+  .scale-ends { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .85rem; margin-top: 4px; }
+  select, textarea { width: 100%; max-width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; }
+  textarea { min-height: 96px; resize: vertical; }
+  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 8px; }
+  .checks label { display: flex; align-items: flex-start; gap: 8px; min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  .checks input { width: 18px; height: 18px; margin: 3px 0 0; flex: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .status { margin-top: 10px; font-size: .93rem; color: var(--muted); }
+  .status.error { color: var(--warn); font-weight: 600; }
+  pre#summary { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 12px; font-size: .88rem; min-height: 48px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 480px) {
+    .wrap { padding: 12px 10px 40px; }
+    .card { padding: 14px; border-radius: 13px; }
+    h1 { font-size: 1.35rem; }
+    .top-actions .btn { flex: 1 1 auto; }
+    .scale label { flex: 1 1 52px; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">粤语学习评价问卷 <span class="muted">/ Cantonese Learning Evaluation</span></div>
+    <div class="top-actions">
+      <a class="btn" id="back-to-course" href="../student/">← 返回课程 <span aria-hidden="true">/</span> Back to course</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h1>学习评价问卷<span class="en" lang="en">Cantonese Course Evaluation Questionnaire</span></h1>
+    <p>请花几分钟告诉我们你在初级和中级粤语课程中的学习体验。你的反馈会帮助老师改进普通话讲解、粤语录音和练习节奏。<span class="en" lang="en">Please tell us about your experience with the beginner and intermediate Cantonese lessons. Your feedback will help the teacher improve the Mandarin explanations, Cantonese recordings and pacing.</span></p>
+    <div class="notice">
+      本问卷不收集姓名、邮箱、账号或其他个人信息。回答只保存在当前页面；完成后请下载或复制回答并交给老师。<span class="en" lang="en">This questionnaire does not ask for your name, email, account or any other personal information. Answers stay on this page until you download or copy them for your teacher.</span>
+    </div>
+  </div>
+
+  <form id="eval-form" novalidate>
+    <div class="card">
+      <fieldset>
+        <legend>1. 你试过哪些课程？<span class="en" lang="en">Which lessons did you try?</span></legend>
+        <div class="checks" id="lessons-checks">
+          <label><input type="checkbox" name="lessons" value="beginner-1"> 初级第 1 课：问候和自我介绍<span class="en" lang="en">Beginner 1: Greetings and introductions</span></label>
+          <label><input type="checkbox" name="lessons" value="beginner-2"> 初级第 2 课：姓氏与住处<span class="en" lang="en">Beginner 2: Surnames and where you live</span></label>
+          <label><input type="checkbox" name="lessons" value="beginner-3"> 初级第 3 课：称呼与道歉<span class="en" lang="en">Beginner 3: Titles and apologies</span></label>
+          <label><input type="checkbox" name="lessons" value="beginner-4"> 初级第 4 课：请求重复与表达能力<span class="en" lang="en">Beginner 4: Asking for repetition and ability</span></label>
+          <label><input type="checkbox" name="lessons" value="intermediate-25"> 中级 FSI 25：复杂的会话句式<span class="en" lang="en">Intermediate FSI 25: Complex conversational patterns</span></label>
+          <label><input type="checkbox" name="lessons" value="intermediate-26"> 中级 FSI 26：雇佣厨师<span class="en" lang="en">Intermediate FSI 26: Hiring a cook</span></label>
+          <label><input type="checkbox" name="lessons" value="intermediate-27"> 中级 FSI 27：比较语言<span class="en" lang="en">Intermediate FSI 27: Comparing languages</span></label>
+          <label><input type="checkbox" name="lessons" value="intermediate-28"> 中级 FSI 28：挂号信<span class="en" lang="en">Intermediate FSI 28: The registered letter</span></label>
+          <label><input type="checkbox" name="lessons" value="intermediate-29"> 中级 FSI 29：被车撞<span class="en" lang="en">Intermediate FSI 29: Hit by a car</span></label>
+          <label><input type="checkbox" name="lessons" value="intermediate-30"> 中级 FSI 30：台风<span class="en" lang="en">Intermediate FSI 30: The typhoon</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. 普通话讲解<span class="en" lang="en">Mandarin explanations</span></legend>
+        <p class="qhead">讲解是否清楚易懂？<span class="en" lang="en">Were the Mandarin explanations clear and easy to understand?</span></p>
+        <div class="scale" role="radiogroup" aria-label="普通话讲解清楚程度 / Clarity of Mandarin explanations">
+          <label><input type="radio" name="clarity" value="1" required> 1</label>
+          <label><input type="radio" name="clarity" value="2"> 2</label>
+          <label><input type="radio" name="clarity" value="3"> 3</label>
+          <label><input type="radio" name="clarity" value="4"> 4</label>
+          <label><input type="radio" name="clarity" value="5"> 5</label>
+        </div>
+        <div class="scale-ends"><span>1 很不清楚 <span class="en" lang="en">very unclear</span></span><span>5 非常清楚 <span class="en" lang="en">very clear</span></span></div>
+      </fieldset>
+
+      <fieldset>
+        <p class="qhead">普通话讲解听起来自然吗？<span class="en" lang="en">Did the Mandarin explanations sound natural?</span></p>
+        <div class="scale" role="radiogroup" aria-label="普通话讲解自然程度 / Naturalness of Mandarin explanations">
+          <label><input type="radio" name="naturalness" value="1" required> 1</label>
+          <label><input type="radio" name="naturalness" value="2"> 2</label>
+          <label><input type="radio" name="naturalness" value="3"> 3</label>
+          <label><input type="radio" name="naturalness" value="4"> 4</label>
+          <label><input type="radio" name="naturalness" value="5"> 5</label>
+        </div>
+        <div class="scale-ends"><span>1 很不自然 <span class="en" lang="en">very unnatural</span></span><span>5 非常自然 <span class="en" lang="en">very natural</span></span></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. 粤语难度<span class="en" lang="en">Cantonese difficulty</span></legend>
+        <label class="muted" for="difficulty">对你来说，中级粤语内容的难度如何？<span class="en" lang="en">How difficult was the intermediate Cantonese content for you?</span></label>
+        <select id="difficulty" name="difficulty" required>
+          <option value="">请选择 / Please choose…</option>
+          <option value="too_easy">太容易 / Too easy</option>
+          <option value="slightly_easy">有点容易 / A little easy</option>
+          <option value="just_right">难度合适 / About right</option>
+          <option value="slightly_hard">有点难 / A little hard</option>
+          <option value="too_hard">太难 / Too hard</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. 粤语发音质量<span class="en" lang="en">Cantonese pronunciation quality</span></legend>
+        <p class="qhead">你对粤语示范录音的发音质量评价如何？<span class="en" lang="en">How would you rate the pronunciation quality of the Cantonese recordings?</span></p>
+        <div class="scale" role="radiogroup" aria-label="粤语发音质量 / Cantonese pronunciation quality">
+          <label><input type="radio" name="pronunciation" value="1" required> 1</label>
+          <label><input type="radio" name="pronunciation" value="2"> 2</label>
+          <label><input type="radio" name="pronunciation" value="3"> 3</label>
+          <label><input type="radio" name="pronunciation" value="4"> 4</label>
+          <label><input type="radio" name="pronunciation" value="5"> 5</label>
+        </div>
+        <div class="scale-ends"><span>1 很差 <span class="en" lang="en">very poor</span></span><span>5 很好 <span class="en" lang="en">very good</span></span></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. 教学节奏<span class="en" lang="en">Pacing</span></legend>
+        <label class="muted" for="pacing">一节课的卡片数量、讲解速度和练习时间如何？<span class="en" lang="en">How was the number of cards, explanation speed and practice time?</span></label>
+        <select id="pacing" name="pacing" required>
+          <option value="">请选择 / Please choose…</option>
+          <option value="too_slow">太慢 / Too slow</option>
+          <option value="slightly_slow">有点慢 / A little slow</option>
+          <option value="just_right">合适 / About right</option>
+          <option value="slightly_fast">有点快 / A little fast</option>
+          <option value="too_fast">太快 / Too fast</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. 词汇和句子练习<span class="en" lang="en">Vocabulary and sentence exercises</span></legend>
+        <p class="qhead">先学新词，再练句子、组句、替换和听力，这些练习有用吗？<span class="en" lang="en">How useful were the vocabulary-first warm-up, sentence, build, substitution and listening exercises?</span></p>
+        <div class="scale" role="radiogroup" aria-label="词汇和句子练习是否有用 / Usefulness of vocabulary and sentence exercises">
+          <label><input type="radio" name="exercises" value="1" required> 1</label>
+          <label><input type="radio" name="exercises" value="2"> 2</label>
+          <label><input type="radio" name="exercises" value="3"> 3</label>
+          <label><input type="radio" name="exercises" value="4"> 4</label>
+          <label><input type="radio" name="exercises" value="5"> 5</label>
+        </div>
+        <div class="scale-ends"><span>1 没有用 <span class="en" lang="en">not useful</span></span><span>5 非常有用 <span class="en" lang="en">very useful</span></span></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>7. 与英语版相比<span class="en" lang="en">Compared with the English edition</span></legend>
+        <label class="muted" for="preference">你更喜欢用哪种语言学习粤语？<span class="en" lang="en">Which edition do you prefer for learning Cantonese?</span></label>
+        <select id="preference" name="preference" required>
+          <option value="">请选择 / Please choose…</option>
+          <option value="mandarin_edition">更喜欢普通话讲解版 / Prefer the Mandarin-edition</option>
+          <option value="english_edition">更喜欢英语版 / Prefer the English edition</option>
+          <option value="both">两者都喜欢 / Like both</option>
+          <option value="neither">两者都不喜欢 / Like neither</option>
+          <option value="not_used_english">还没用过英语版 / Have not used the English edition</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>8. 令人困惑的地方<span class="en" lang="en">Confusing parts</span></legend>
+        <label class="muted" for="confusing">有没有令人困惑的说明、翻译、词义或例子？请写出课程名称、卡片内容或题号。<span class="en" lang="en">Were any instructions, translations, word meanings or examples confusing? Please mention the lesson, card or question if you can.</span></label>
+        <textarea id="confusing" name="confusing" maxlength="3000" placeholder="例如：中级第 9 课第 12 张卡片…… / e.g. Intermediate lesson 9, card 12…"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>9. 其他建议（可选）<span class="en" lang="en">Other comments (optional)</span></legend>
+        <label class="muted" for="comments">你认为最有帮助或最需要改进的地方。<span class="en" lang="en">What was most helpful, or what should be improved?</span></label>
+        <textarea id="comments" name="comments" maxlength="3000" placeholder="请写下你的想法 / Share your thoughts"></textarea>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="btn primary" id="generate">生成回答摘要 <span aria-hidden="true">/</span> Generate summary</button>
+        <button type="button" class="btn" id="download" disabled>下载回答（JSON） <span aria-hidden="true">/</span> Download JSON</button>
+        <button type="button" class="btn" id="copy" disabled>复制回答 <span aria-hidden="true">/</span> Copy answers</button>
+        <button type="button" class="btn" id="print" disabled>打印 <span aria-hidden="true">/</span> Print</button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <pre id="summary" hidden aria-label="回答摘要 / Answer summary"></pre>
+    </div>
+  </form>
+
+  <p class="muted">本页面不会自动上传任何回答。完成后请下载 JSON 或复制摘要交给老师。<span class="en" lang="en">Nothing on this page is uploaded automatically. Download the JSON or copy the summary to give to your teacher.</span></p>
+</div>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("eval-form");
+  var summaryEl = document.getElementById("summary");
+  var statusEl = document.getElementById("status");
+  var downloadBtn = document.getElementById("download");
+  var copyBtn = document.getElementById("copy");
+  var printBtn = document.getElementById("print");
+  var latest = null;
+
+  function val(name) {
+    var el = form.elements[name];
+    if (!el) return "";
+    if (typeof RadioNodeList !== "undefined" && el instanceof RadioNodeList) return el.value || "";
+    return el.value || "";
+  }
+  function lessons() {
+    return Array.prototype.slice.call(form.querySelectorAll('input[name="lessons"]:checked')).map(function (x) { return x.value; });
+  }
+  function collect() {
+    return {
+      schema: "glon-mandarin-evaluation-response",
+      version: 1,
+      courseId: "yue-for-mandarin-01",
+      lessonsTried: lessons(),
+      clarity: val("clarity") ? Number(val("clarity")) : null,
+      naturalness: val("naturalness") ? Number(val("naturalness")) : null,
+      difficulty: val("difficulty"),
+      pronunciationQuality: val("pronunciation") ? Number(val("pronunciation")) : null,
+      pacing: val("pacing"),
+      exercisesUsefulness: val("exercises") ? Number(val("exercises")) : null,
+      preference: val("preference"),
+      confusingInstructionsOrTranslations: (form.elements.confusing.value || "").trim(),
+      otherComments: (form.elements.comments.value || "").trim()
+    };
+  }
+  function missing() {
+    var m = [];
+    if (!lessons().length) m.push("lessons tried / 试过的课程");
+    if (!val("clarity")) m.push("clarity / 讲解清楚程度");
+    if (!val("naturalness")) m.push("naturalness / 讲解自然程度");
+    if (!val("difficulty")) m.push("difficulty / 粤语难度");
+    if (!val("pronunciation")) m.push("pronunciation / 发音质量");
+    if (!val("pacing")) m.push("pacing / 教学节奏");
+    if (!val("exercises")) m.push("exercises / 词汇和句子练习");
+    if (!val("preference")) m.push("preference / 与英语版相比");
+    return m;
+  }
+  function setStatus(text, err) {
+    statusEl.textContent = text;
+    statusEl.className = "status" + (err ? " error" : "");
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var miss = missing();
+    if (miss.length) {
+      latest = null;
+      summaryEl.hidden = true;
+      summaryEl.textContent = "";
+      downloadBtn.disabled = copyBtn.disabled = printBtn.disabled = true;
+      setStatus("请先完成必填项 / Please complete: " + miss.join(", "), true);
+      return;
+    }
+    latest = collect();
+    summaryEl.textContent = JSON.stringify(latest, null, 2);
+    summaryEl.hidden = false;
+    downloadBtn.disabled = copyBtn.disabled = printBtn.disabled = false;
+    setStatus("摘要已生成，可下载或复制交给老师。 / Summary generated — download or copy it for your teacher.");
+    summaryEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  function fileText() { return JSON.stringify(latest || collect(), null, 2) + "\n"; }
+  downloadBtn.addEventListener("click", function () {
+    if (!latest) return;
+    var blob = new Blob([fileText()], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "glon-mandarin-evaluation-response.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    setStatus("已下载回答文件。 / Answer file downloaded.");
+  });
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    return ok ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+  }
+  copyBtn.addEventListener("click", function () {
+    if (!latest) return;
+    copyText(fileText()).then(function () {
+      setStatus("已复制回答。 / Answers copied.");
+    }).catch(function () {
+      summaryEl.hidden = false;
+      summaryEl.textContent = fileText();
+      setStatus("复制失败，请手动选择摘要文字。 / Copy failed — select the summary text manually.", true);
+    });
+  });
+  printBtn.addEventListener("click", function () {
+    if (latest) window.print();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-27-day-06",
+  "bundle": "mandarin-intermediate-27-day-06",
+  "lessonTitle": "中级第 22 课：听懂并开口说",
+  "objective": "本课先听一段关于学粤语的对话，再做比较句型和口语回答练习，学习用“啲”和“一樣咁…但係…”表达比较。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "覺得",
+    "幾耐",
+    "好玩",
+    "廣東話",
+    "國語",
+    "細路",
+    "定係",
+    "多數"
+  ],
+  "substitutionVariants": [
+    "我學咗兩年喇。",
+    "有啲難，但係好好玩。",
+    "法文同德文，法文易啲。",
+    "呢度同嗰度，呢度高啲。",
+    "呢本同嗰本一樣咁大，但係呢本貴啲。",
+    "坐巴士同坐火車一樣咁多錢，但係坐巴士耐啲。",
+    "中餐同西餐，邊樣貴啲呀？",
+    "西餐可能貴啲；不過中餐有啲平，有啲貴。",
+    "你個細路識講英文定係廣東話呀？",
+    "佢多數講廣東話，但係都識講少少英文。",
+    "有人話有啲美國人唔識講英文——係唔係真㗎？",
+    "係真㗎。咁係唔係個個中國人都識講中文呀？",
+    "陳小姐好似佢細佬。",
+    "你識唔識佢媽媽？佢都好似佢媽媽。",
+    "你講廣東話好似廣東人一樣。"
+  ],
+  "goals": {
+    "conversational": [
+      "能听懂一段关于学粤语的简短对话并回答问题。",
+      "能回答比较食物和语言选择的口语问题。"
+    ],
+    "grammar": [
+      "能用“啲”比较两样东西的程度。",
+      "能用“一樣咁…但係…”表示一样……但是……。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "中餐同西餐，邊樣貴啲呀？",
+      "id": "w:中餐同西餐，邊樣貴啲呀？",
+      "jyutping": "zung1 caan1 tung4 sai1 caan1 bin1 joeng6 gwai3 di1 aa3",
+      "gloss": "中餐和西餐，哪一样更贵？",
+      "pos": "句子",
+      "audio": "中餐同西餐，邊樣貴啲呀？"
+    },
+    {
+      "surface": "你個細路識講英文定係廣東話呀？",
+      "id": "w:你個細路識講英文定係廣東話呀？",
+      "jyutping": "nei5 go3 sai3 lou6 sik1 gong2 jing1 man2 ding6 hai6 gwong2 dung1 waa2 aa3",
+      "gloss": "你的孩子会说英语还是粤语？",
+      "pos": "句子",
+      "audio": "你個細路識講英文定係廣東話呀？"
+    },
+    {
+      "surface": "你講廣東話好似廣東人一樣。",
+      "id": "w:你講廣東話好似廣東人一樣。",
+      "jyutping": "nei5 gong2 gwong2 dung1 waa2 hou2 ci5 gwong2 dung1 jan4 jat1 joeng6",
+      "gloss": "你说粤语就像广东人一样。",
+      "pos": "句子",
+      "audio": "你講廣東話好似廣東人一樣。"
+    },
+    {
+      "surface": "你識唔識佢媽媽？佢都好似佢媽媽。",
+      "id": "w:你識唔識佢媽媽？佢都好似佢媽媽。",
+      "jyutping": "nei5 sik1 m4 sik1 keoi5 maa4 maa1 keoi5 dou1 hou2 ci5 keoi5 maa4 maa1",
+      "gloss": "你认识她妈妈吗？她也很像她妈妈。",
+      "pos": "句子",
+      "audio": "你識唔識佢媽媽？佢都好似佢媽媽。"
+    },
+    {
+      "surface": "佢多數講廣東話，但係都識講少少英文。",
+      "id": "w:佢多數講廣東話，但係都識講少少英文。",
+      "jyutping": "keoi5 do1 sou3 gong2 gwong2 dung1 waa2 daan6 hai6 dou1 sik1 gong2 siu2 siu2 jing1 man2",
+      "gloss": "他大多说粤语，但也会说一点英语。",
+      "pos": "句子",
+      "audio": "佢多數講廣東話，但係都識講少少英文。"
+    },
+    {
+      "surface": "係真㗎。咁係唔係個個中國人都識講中文呀？",
+      "id": "w:係真㗎。咁係唔係個個中國人都識講中文呀？",
+      "jyutping": "hai6 zan1 gaa3 gam3 hai6 m4 hai6 go3 go3 zung1 gwok3 jan4 dou1 sik1 gong2 zung1 man4 aa3",
+      "gloss": "是真的。那么是不是每个中国人都会说中文？",
+      "pos": "句子",
+      "audio": "係真㗎。咁係唔係個個中國人都識講中文呀？"
+    },
+    {
+      "surface": "呢度同嗰度，呢度高啲。",
+      "id": "w:呢度同嗰度，呢度高啲。",
+      "jyutping": "ni1 dou6 tung4 go2 dou6 ni1 dou6 gou1 di1",
+      "gloss": "这个地方和那个地方，这个地方更高。",
+      "pos": "句子",
+      "audio": "fsi27c-s-da9ea5ebfc"
+    },
+    {
+      "surface": "呢本同嗰本一樣咁大，但係呢本貴啲。",
+      "id": "w:呢本同嗰本一樣咁大，但係呢本貴啲。",
+      "jyutping": "ni1 bun2 tung4 go2 bun2 jat1 joeng6 gam3 daai6 daan6 hai6 ni1 bun2 gwai3 di1",
+      "gloss": "这本书和那本书一样大，但是这本书更贵。",
+      "pos": "句子",
+      "audio": "fsi27c-s-e8029ea132"
+    },
+    {
+      "surface": "國語",
+      "id": "w:國語",
+      "jyutping": "gwok3 jyu5",
+      "gloss": "国语；普通话",
+      "pos": "名词",
+      "audio": "word-gwok3-jyu5"
+    },
+    {
+      "surface": "坐巴士同坐火車一樣咁多錢，但係坐巴士耐啲。",
+      "id": "w:坐巴士同坐火車一樣咁多錢，但係坐巴士耐啲。",
+      "jyutping": "co5 baa1 si2 tung4 co5 fo2 ce1 jat1 joeng6 gam3 do1 cin2 daan6 hai6 co5 baa1 si2 noi6 di1",
+      "gloss": "坐公交车和坐火车要花一样多的钱，但是坐公交车时间更长。",
+      "pos": "句子",
+      "audio": "fsi27c-s-3ba9d49b04"
+    },
+    {
+      "surface": "多數",
+      "id": "w:多數",
+      "jyutping": "do1 sou3",
+      "gloss": "大多数；多半",
+      "pos": "副词",
+      "audio": "word-do1-sou3"
+    },
+    {
+      "surface": "好玩",
+      "id": "w:好玩",
+      "jyutping": "hou2 waan4",
+      "gloss": "好玩；有趣",
+      "pos": "形容词",
+      "audio": "word-hou2-waan4"
+    },
+    {
+      "surface": "定係",
+      "id": "w:定係",
+      "jyutping": "ding6 hai6",
+      "gloss": "还是",
+      "pos": "连词",
+      "audio": "word-ding6-hai6"
+    },
+    {
+      "surface": "幾耐",
+      "id": "w:幾耐",
+      "jyutping": "gei2 noi6",
+      "gloss": "多久",
+      "pos": "副词",
+      "audio": "word-gei2-noi6"
+    },
+    {
+      "surface": "廣東話",
+      "id": "w:廣東話",
+      "jyutping": "gwong2 dung1 waa2",
+      "gloss": "广东话；粤语",
+      "pos": "名词",
+      "audio": "word-gwong2-dung1-waa2"
+    },
+    {
+      "surface": "我學咗兩年喇。",
+      "id": "w:我學咗兩年喇。",
+      "jyutping": "ngo5 hok6 zo2 loeng5 nin4 laa3",
+      "gloss": "我学了两年了。",
+      "pos": "句子",
+      "audio": "fsi27c-s-c85fc1e397"
+    },
+    {
+      "surface": "有人話有啲美國人唔識講英文——係唔係真㗎？",
+      "id": "w:有人話有啲美國人唔識講英文——係唔係真㗎？",
+      "jyutping": "jau5 jan4 waa6 jau5 di1 mei5 gwok3 jan4 m4 sik1 gong2 jing1 man2 hai6 m4 hai6 zan1 gaa3",
+      "gloss": "有人说有些美国人不会说英语——这是真的吗？",
+      "pos": "句子",
+      "audio": "有人話有啲美國人唔識講英文——係唔係真㗎？"
+    },
+    {
+      "surface": "有啲難，但係好好玩。",
+      "id": "w:有啲難，但係好好玩。",
+      "jyutping": "jau5 di1 naan4 daan6 hai6 hou2 hou2 waan2",
+      "gloss": "有点难，但是很好玩。",
+      "pos": "句子",
+      "audio": "fsi27c-s-c41ed48b59"
+    },
+    {
+      "surface": "法文同德文，法文易啲。",
+      "id": "w:法文同德文，法文易啲。",
+      "jyutping": "faat3 man2 tung4 dak1 man2 faat3 man2 ji6 di1",
+      "gloss": "法语和德语，法语比较容易。",
+      "pos": "句子",
+      "audio": "fsi27c-s-71dcf77535"
+    },
+    {
+      "surface": "細路",
+      "id": "w:細路",
+      "jyutping": "sai3 lou6",
+      "gloss": "孩子；小孩",
+      "pos": "名词",
+      "audio": "word-sai3-lou6"
+    },
+    {
+      "surface": "西餐可能貴啲；不過中餐有啲平，有啲貴。",
+      "id": "w:西餐可能貴啲；不過中餐有啲平，有啲貴。",
+      "jyutping": "sai1 caan1 ho2 nang4 gwai3 di1 bat1 gwo3 zung1 caan1 jau5 di1 peng4 jau5 di1 gwai3",
+      "gloss": "西餐可能贵一点；不过中餐有的便宜，有的贵。",
+      "pos": "句子",
+      "audio": "西餐可能貴啲；不過中餐有啲平，有啲貴。"
+    },
+    {
+      "surface": "覺得",
+      "id": "w:覺得",
+      "jyutping": "gok3 dak1",
+      "gloss": "觉得；认为",
+      "pos": "动词",
+      "audio": "word-gok3-dak1"
+    },
+    {
+      "surface": "陳小姐好似佢細佬。",
+      "id": "w:陳小姐好似佢細佬。",
+      "jyutping": "can4 siu2 ze2 hou2 ci5 keoi5 sai3 lou2",
+      "gloss": "陈小姐像她的弟弟。",
+      "pos": "句子",
+      "audio": "陳小姐好似佢細佬。"
+    }
+  ],
+  "alignments": {
+    "覺得": [
+      "覺得"
+    ],
+    "幾耐": [
+      "幾耐"
+    ],
+    "好玩": [
+      "好玩"
+    ],
+    "廣東話": [
+      "廣東話"
+    ],
+    "國語": [
+      "國語"
+    ],
+    "細路": [
+      "細路"
+    ],
+    "定係": [
+      "定係"
+    ],
+    "多數": [
+      "多數"
+    ],
+    "我學咗兩年喇。": [
+      "我學咗兩年喇。"
+    ],
+    "有啲難，但係好好玩。": [
+      "有啲難，但係好好玩。"
+    ],
+    "法文同德文，法文易啲。": [
+      "法文同德文，法文易啲。"
+    ],
+    "呢度同嗰度，呢度高啲。": [
+      "呢度同嗰度，呢度高啲。"
+    ],
+    "呢本同嗰本一樣咁大，但係呢本貴啲。": [
+      "呢本同嗰本一樣咁大，但係呢本貴啲。"
+    ],
+    "坐巴士同坐火車一樣咁多錢，但係坐巴士耐啲。": [
+      "坐巴士同坐火車一樣咁多錢，但係坐巴士耐啲。"
+    ],
+    "中餐同西餐，邊樣貴啲呀？": [
+      "中餐同西餐，邊樣貴啲呀？"
+    ],
+    "西餐可能貴啲；不過中餐有啲平，有啲貴。": [
+      "西餐可能貴啲；不過中餐有啲平，有啲貴。"
+    ],
+    "你個細路識講英文定係廣東話呀？": [
+      "你個細路識講英文定係廣東話呀？"
+    ],
+    "佢多數講廣東話，但係都識講少少英文。": [
+      "佢多數講廣東話，但係都識講少少英文。"
+    ],
+    "有人話有啲美國人唔識講英文——係唔係真㗎？": [
+      "有人話有啲美國人唔識講英文——係唔係真㗎？"
+    ],
+    "係真㗎。咁係唔係個個中國人都識講中文呀？": [
+      "係真㗎。咁係唔係個個中國人都識講中文呀？"
+    ],
+    "陳小姐好似佢細佬。": [
+      "陳小姐好似佢細佬。"
+    ],
+    "你識唔識佢媽媽？佢都好似佢媽媽。": [
+      "你識唔識佢媽媽？佢都好似佢媽媽。"
+    ],
+    "你講廣東話好似廣東人一樣。": [
+      "你講廣東話好似廣東人一樣。"
+    ]
+  },
+  "charGlosses": {}
+}

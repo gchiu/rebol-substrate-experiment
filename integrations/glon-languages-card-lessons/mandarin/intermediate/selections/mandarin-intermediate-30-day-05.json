@@ -1,0 +1,352 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-30-day-05",
+  "bundle": "mandarin-intermediate-30-day-05",
+  "lessonTitle": "中级第 42 课：包括在内与“连……都”",
+  "objective": "本课学习用「連埋」表示“包括在内”，以及用「連……都」表示“连……都没有”。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "唔識",
+    "識講",
+    "醫生",
+    "工人",
+    "朋友",
+    "毫子",
+    "幾錢",
+    "英文"
+  ],
+  "substitutionVariants": [
+    "連埋佢，我哋有十個人。",
+    "啲書連埋鉛筆要廿幾文。",
+    "連睇醫生我都冇錢。",
+    "連一句英文我都唔識講。",
+    "連唔連埋貼士呀？",
+    "連埋嘅。",
+    "唔連。",
+    "連埋電費要俾幾錢呀？",
+    "水費連埋電費要俾幾錢呀？",
+    "水費連埋電費冚唪唥要俾幾錢呀？",
+    "每個月水費連埋電費冚唪唥要俾幾錢呀？",
+    "我真係連一毫子都冇。",
+    "你唔知呀？我真係連一毫子都冇㗎。",
+    "閂咗書房嗰盞電燈喇。",
+    "好閂咗書房嗰盞電燈喇。",
+    "佢連一個工人都冇。",
+    "佢連一件新衫都冇。",
+    "佢連一個朋友都冇。"
+  ],
+  "goals": {
+    "conversational": [
+      "能听懂并说出含有“包括在内”意思的日常句子。",
+      "能用“连……都”强调某人连最基本的条件都没有。"
+    ],
+    "grammar": [
+      "掌握「連埋」放在句首或连接两个名词的用法。",
+      "掌握「連……都」表示“连……也”的强调句式。",
+      "了解「連」作动词时表示“包括”。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "朋友",
+      "id": "w:cm-121",
+      "jyutping": "pang4 jau5",
+      "gloss": "朋友",
+      "pos": "词语",
+      "audio": "word-cm-121"
+    },
+    {
+      "surface": "毫子",
+      "id": "w:cm-44",
+      "jyutping": "hou4 zi2",
+      "gloss": "一毛钱；角",
+      "pos": "词语",
+      "audio": "word-cm-44"
+    },
+    {
+      "surface": "你唔知呀？我真係連一毫子都冇㗎。",
+      "id": "w:你唔知呀？我真係連一毫子都冇㗎。",
+      "jyutping": "nei5 m4 zi1 aa3 ngo5 zan1 hai6 lin4 jat1 hou4 zi2 dou1 mou5 gaa3",
+      "gloss": "你不知道吗？我真的连一毛钱都没有。",
+      "pos": "句子",
+      "audio": "fsi30c-s-889217b3d2"
+    },
+    {
+      "surface": "佢連一件新衫都冇。",
+      "id": "w:佢連一件新衫都冇。",
+      "jyutping": "keoi5 lin4 jat1 gin6 san1 saam1 dou1 mou5",
+      "gloss": "她连一件新衣服都没有。",
+      "pos": "句子",
+      "audio": "fsi30c-s-59aa3d3074"
+    },
+    {
+      "surface": "佢連一個工人都冇。",
+      "id": "w:佢連一個工人都冇。",
+      "jyutping": "keoi5 lin4 jat1 go3 gung1 jan4 dou1 mou5",
+      "gloss": "她连一个佣人都没有。",
+      "pos": "句子",
+      "audio": "fsi30c-s-ae3f3764a4"
+    },
+    {
+      "surface": "佢連一個朋友都冇。",
+      "id": "w:佢連一個朋友都冇。",
+      "jyutping": "keoi5 lin4 jat1 go3 pang4 jau5 dou1 mou5",
+      "gloss": "他连一个朋友都没有。",
+      "pos": "句子",
+      "audio": "fsi30c-s-8b51c56477"
+    },
+    {
+      "surface": "唔識",
+      "id": "w:唔識",
+      "jyutping": "m4 sik1",
+      "gloss": "不会；不懂得",
+      "pos": "动词短语",
+      "audio": "word-m4-sik1"
+    },
+    {
+      "surface": "唔連。",
+      "id": "w:唔連。",
+      "jyutping": "m4 lin4",
+      "gloss": "不包括。",
+      "pos": "句子",
+      "audio": "fsi30c-s-ea357e0608"
+    },
+    {
+      "surface": "啲書連埋鉛筆要廿幾文。",
+      "id": "w:啲書連埋鉛筆要廿幾文。",
+      "jyutping": "di1 syu1 lin4 maai4 jyun4 bat1 jiu3 jaa6 gei2 man1",
+      "gloss": "书和铅笔加起来要二十几块钱。",
+      "pos": "句子",
+      "audio": "fsi30c-s-4a76c89036"
+    },
+    {
+      "surface": "好閂咗書房嗰盞電燈喇。",
+      "id": "w:好閂咗書房嗰盞電燈喇。",
+      "jyutping": "hou2 saan1 zo2 syu1 fong2 go2 zaan2 din6 dang1 laa3",
+      "gloss": "最好把书房那盏电灯关掉。",
+      "pos": "句子",
+      "audio": "fsi30c-s-8aba90713e"
+    },
+    {
+      "surface": "工人",
+      "id": "w:工人",
+      "jyutping": "gung1 jan4",
+      "gloss": "工人；佣人",
+      "pos": "名词",
+      "audio": "word-gung1-jan4"
+    },
+    {
+      "surface": "幾錢",
+      "id": "w:幾錢",
+      "jyutping": "gei2 cin2",
+      "gloss": "多少钱",
+      "pos": "question",
+      "audio": "word-gei2-cin2"
+    },
+    {
+      "surface": "我真係連一毫子都冇。",
+      "id": "w:我真係連一毫子都冇。",
+      "jyutping": "ngo5 zan1 hai6 lin4 jat1 hou4 zi2 dou1 mou5",
+      "gloss": "我真的连一毛钱都没有。",
+      "pos": "句子",
+      "audio": "fsi30c-s-72394bcbf9"
+    },
+    {
+      "surface": "每個月水費連埋電費冚唪唥要俾幾錢呀？",
+      "id": "w:每個月水費連埋電費冚唪唥要俾幾錢呀？",
+      "jyutping": "mui5 go3 jyut6 seoi2 fai3 lin4 maai4 din6 fai3 ham6 baang6 laang6 jiu3 bei2 gei2 cin2 aa3",
+      "gloss": "每个月水费和电费总共要付多少钱？",
+      "pos": "句子",
+      "audio": "fsi30c-s-252cff32fe"
+    },
+    {
+      "surface": "水費連埋電費冚唪唥要俾幾錢呀？",
+      "id": "w:水費連埋電費冚唪唥要俾幾錢呀？",
+      "jyutping": "seoi2 fai3 lin4 maai4 din6 fai3 ham6 baang6 laang6 jiu3 bei2 gei2 cin2 aa3",
+      "gloss": "水费和电费总共要付多少钱？",
+      "pos": "句子",
+      "audio": "fsi30c-s-563a13a83d"
+    },
+    {
+      "surface": "水費連埋電費要俾幾錢呀？",
+      "id": "w:水費連埋電費要俾幾錢呀？",
+      "jyutping": "seoi2 fai3 lin4 maai4 din6 fai3 jiu3 bei2 gei2 cin2 aa3",
+      "gloss": "水费和电费合起来要付多少钱？",
+      "pos": "句子",
+      "audio": "fsi30c-s-1e825d98f4"
+    },
+    {
+      "surface": "英文",
+      "id": "w:英文",
+      "jyutping": "jing1 man2",
+      "gloss": "英文；英语",
+      "pos": "名词",
+      "audio": "word-jing1-man2"
+    },
+    {
+      "surface": "識講",
+      "id": "w:識講",
+      "jyutping": "sik1 gong2",
+      "gloss": "会说",
+      "pos": "动词短语",
+      "audio": "word-sik1-gong2"
+    },
+    {
+      "surface": "連一句英文我都唔識講。",
+      "id": "w:連一句英文我都唔識講。",
+      "jyutping": "lin4 jat1 geoi3 jing1 man2 ngo5 dou1 m4 sik1 gong2",
+      "gloss": "我连一句英文都不会说。",
+      "pos": "句子",
+      "audio": "fsi30c-s-e489c255bf"
+    },
+    {
+      "surface": "連唔連埋貼士呀？",
+      "id": "w:連唔連埋貼士呀？",
+      "jyutping": "lin4 m4 lin4 maai4 tip1 si2 aa3",
+      "gloss": "包括小费在内吗？",
+      "pos": "句子",
+      "audio": "fsi30c-s-43c0ce147d"
+    },
+    {
+      "surface": "連埋佢，我哋有十個人。",
+      "id": "w:連埋佢，我哋有十個人。",
+      "jyutping": "lin4 maai4 keoi5 ngo5 dei6 jau5 sap6 go3 jan4",
+      "gloss": "包括她在内，我们一共有十个人。",
+      "pos": "句子",
+      "audio": "fsi30c-s-8cbf6e31d3"
+    },
+    {
+      "surface": "連埋嘅。",
+      "id": "w:連埋嘅。",
+      "jyutping": "lin4 maai4 ge3",
+      "gloss": "包括在内。",
+      "pos": "句子",
+      "audio": "fsi30c-s-07dfd895f4"
+    },
+    {
+      "surface": "連埋電費要俾幾錢呀？",
+      "id": "w:連埋電費要俾幾錢呀？",
+      "jyutping": "lin4 maai4 din6 fai3 jiu3 bei2 gei2 cin2 aa3",
+      "gloss": "包括电费要付多少钱？",
+      "pos": "句子",
+      "audio": "fsi30c-s-6ebe90d46d"
+    },
+    {
+      "surface": "連睇醫生我都冇錢。",
+      "id": "w:連睇醫生我都冇錢。",
+      "jyutping": "lin4 tai2 ji1 sang1 ngo5 dou1 mou5 cin2",
+      "gloss": "我连看医生的钱都没有。",
+      "pos": "句子",
+      "audio": "fsi30c-s-35d9a2f7e5"
+    },
+    {
+      "surface": "醫生",
+      "id": "w:醫生",
+      "jyutping": "ji1 sang1",
+      "gloss": "医生",
+      "pos": "名词",
+      "audio": "word-ji1-sang1"
+    },
+    {
+      "surface": "閂咗書房嗰盞電燈喇。",
+      "id": "w:閂咗書房嗰盞電燈喇。",
+      "jyutping": "saan1 zo2 syu1 fong2 go2 zaan2 din6 dang1 laa3",
+      "gloss": "请把书房那盏电灯关掉。",
+      "pos": "句子",
+      "audio": "fsi30c-s-03a5c1366c"
+    }
+  ],
+  "alignments": {
+    "唔識": [
+      "唔識"
+    ],
+    "識講": [
+      "識講"
+    ],
+    "醫生": [
+      "醫生"
+    ],
+    "工人": [
+      "工人"
+    ],
+    "朋友": [
+      "朋友"
+    ],
+    "毫子": [
+      "毫子"
+    ],
+    "幾錢": [
+      "幾錢"
+    ],
+    "英文": [
+      "英文"
+    ],
+    "連埋佢，我哋有十個人。": [
+      "連埋佢，我哋有十個人。"
+    ],
+    "啲書連埋鉛筆要廿幾文。": [
+      "啲書連埋鉛筆要廿幾文。"
+    ],
+    "連睇醫生我都冇錢。": [
+      "連睇醫生我都冇錢。"
+    ],
+    "連一句英文我都唔識講。": [
+      "連一句英文我都唔識講。"
+    ],
+    "連唔連埋貼士呀？": [
+      "連唔連埋貼士呀？"
+    ],
+    "連埋嘅。": [
+      "連埋嘅。"
+    ],
+    "唔連。": [
+      "唔連。"
+    ],
+    "連埋電費要俾幾錢呀？": [
+      "連埋電費要俾幾錢呀？"
+    ],
+    "水費連埋電費要俾幾錢呀？": [
+      "水費連埋電費要俾幾錢呀？"
+    ],
+    "水費連埋電費冚唪唥要俾幾錢呀？": [
+      "水費連埋電費冚唪唥要俾幾錢呀？"
+    ],
+    "每個月水費連埋電費冚唪唥要俾幾錢呀？": [
+      "每個月水費連埋電費冚唪唥要俾幾錢呀？"
+    ],
+    "我真係連一毫子都冇。": [
+      "我真係連一毫子都冇。"
+    ],
+    "你唔知呀？我真係連一毫子都冇㗎。": [
+      "你唔知呀？我真係連一毫子都冇㗎。"
+    ],
+    "閂咗書房嗰盞電燈喇。": [
+      "閂咗書房嗰盞電燈喇。"
+    ],
+    "好閂咗書房嗰盞電燈喇。": [
+      "好閂咗書房嗰盞電燈喇。"
+    ],
+    "佢連一個工人都冇。": [
+      "佢連一個工人都冇。"
+    ],
+    "佢連一件新衫都冇。": [
+      "佢連一件新衫都冇。"
+    ],
+    "佢連一個朋友都冇。": [
+      "佢連一個朋友都冇。"
+    ]
+  },
+  "charGlosses": {}
+}

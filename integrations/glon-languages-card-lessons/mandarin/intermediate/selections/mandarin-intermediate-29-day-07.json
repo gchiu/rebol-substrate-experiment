@@ -1,0 +1,354 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-29-day-07",
+  "bundle": "mandarin-intermediate-29-day-07",
+  "lessonTitle": "中级第 37 课：听懂并说出来",
+  "objective": "本课通过一段探望受伤孩子的对话练习听力，复述意外经过，并回答口语提示。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "有冇",
+    "附近",
+    "電報局",
+    "郵局",
+    "以為",
+    "唔緊要",
+    "遲到",
+    "醫生"
+  ],
+  "substitutionVariants": [
+    "前幾日我個仔俾車撞親，入咗醫院。",
+    "好彩冇斷到骨。",
+    "醫生開咗啲藥俾佢食。",
+    "佢尋日已經出咗院喇。",
+    "因為佢女朋友俾車撞親，入咗醫院。",
+    "喺中國銀行同上海銀行之間。",
+    "冇危險，好彩冇斷到骨。",
+    "美國領事館離呢度遠唔遠呀？",
+    "好近啫——喺嗰度！",
+    "電報局喺邊度呀？",
+    "我唔清楚——或者喺郵局附近。",
+    "郵局喺邊度呀？",
+    "喺中環，中國銀行同中央街市之間。",
+    "呢度同天星碼頭之間有冇餐廳呀？",
+    "有，好多。你想食咩菜呀？",
+    "點解陳小姐今日唔嚟呀？",
+    "因為佢傷風吖嘛。",
+    "你冇事吖嘛？好彩冇斷到骨。"
+  ],
+  "goals": {
+    "conversational": [
+      "听懂一段探望受伤孩子的简短对话，并抓住时间、原因和伤情。",
+      "复述意外发生的经过，说明受伤部位和地点。",
+      "回答关于远近、地点和原因的日常问题。",
+      "用关心的语气回应朋友的来电。"
+    ],
+    "grammar": [
+      "复习“俾”“要”等动词，以及表示理所当然语气的句末词。",
+      "复习“之間”“離”“近住”等表示位置和距离的结构。",
+      "复习表示起初计划的句式和表示康复的说法。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "附近",
+      "id": "w:cm-134",
+      "jyutping": "fu6 gan6",
+      "gloss": "附近；周边",
+      "pos": "词语",
+      "audio": "word-cm-134"
+    },
+    {
+      "surface": "郵局",
+      "id": "w:cm-144",
+      "jyutping": "jau4 guk6",
+      "gloss": "邮局",
+      "pos": "词语",
+      "audio": "word-cm-144"
+    },
+    {
+      "surface": "以為",
+      "id": "w:以為",
+      "jyutping": "ji5 wai4",
+      "gloss": "以为；误以为",
+      "pos": "动词",
+      "audio": "word-ji5-wai4"
+    },
+    {
+      "surface": "你冇事吖嘛？好彩冇斷到骨。",
+      "id": "w:你冇事吖嘛？好彩冇斷到骨。",
+      "jyutping": "nei5 mou5 si6 aa1 maa3 hou2 coi2 mou5 tyun5 dou3 gwat1",
+      "gloss": "你没事吧？幸好没有骨折。",
+      "pos": "句子",
+      "audio": "fsi29c-s-82c9bf4e3d"
+    },
+    {
+      "surface": "佢尋日已經出咗院喇。",
+      "id": "w:佢尋日已經出咗院喇。",
+      "jyutping": "keoi5 cam4 jat6 ji5 ging1 ceot1 zo2 jyun2 laa3",
+      "gloss": "他昨天已经出院了。",
+      "pos": "句子",
+      "audio": "fsi29c-s-a782f11acc"
+    },
+    {
+      "surface": "冇危險，好彩冇斷到骨。",
+      "id": "w:冇危險，好彩冇斷到骨。",
+      "jyutping": "mou5 ngai4 him2 hou2 coi2 mou5 tyun5 dou3 gwat1",
+      "gloss": "没有危险，幸好没有骨折。",
+      "pos": "句子",
+      "audio": "fsi29c-s-b6d35fc7ce"
+    },
+    {
+      "surface": "前幾日我個仔俾車撞親，入咗醫院。",
+      "id": "w:前幾日我個仔俾車撞親，入咗醫院。",
+      "jyutping": "cin4 gei2 jat6 ngo5 go3 zai2 bei2 ce1 zong6 can1 jap6 zo2 ji1 jyun2",
+      "gloss": "几天前，我的儿子被汽车撞伤了，进了医院。",
+      "pos": "句子",
+      "audio": "fsi29c-s-294609430f"
+    },
+    {
+      "surface": "呢度同天星碼頭之間有冇餐廳呀？",
+      "id": "w:呢度同天星碼頭之間有冇餐廳呀？",
+      "jyutping": "ni1 dou6 tung4 tin1 sing1 maa5 tau4 zi1 gaan1 jau5 mou5 caan1 teng1 aa3",
+      "gloss": "这里和天星码头之间有没有餐厅？",
+      "pos": "句子",
+      "audio": "fsi29c-s-3adb7a3c96"
+    },
+    {
+      "surface": "唔緊要",
+      "id": "w:唔緊要",
+      "jyutping": "m4 gan2 jiu3",
+      "gloss": "没关系；不要紧",
+      "pos": "感叹语",
+      "audio": "word-m4-gan2-jiu3"
+    },
+    {
+      "surface": "喺中國銀行同上海銀行之間。",
+      "id": "w:喺中國銀行同上海銀行之間。",
+      "jyutping": "hai2 zung1 gwok3 ngan4 hong4 tung4 soeng6 hoi2 ngan4 hong4 zi1 gaan1",
+      "gloss": "在中国银行和上海银行之间。",
+      "pos": "句子",
+      "audio": "fsi29c-s-fcf7375c35"
+    },
+    {
+      "surface": "喺中環，中國銀行同中央街市之間。",
+      "id": "w:喺中環，中國銀行同中央街市之間。",
+      "jyutping": "hai2 zung1 waan4 zung1 gwok3 ngan4 hong4 tung4 zung1 joeng1 gaai1 si5 zi1 gaan1",
+      "gloss": "在中环，中国银行和中央街市之间。",
+      "pos": "句子",
+      "audio": "fsi29c-s-cc6711d5f0"
+    },
+    {
+      "surface": "因為佢傷風吖嘛。",
+      "id": "w:因為佢傷風吖嘛。",
+      "jyutping": "jan1 wai6 keoi5 soeng1 fung1 aa1 maa3",
+      "gloss": "因为她感冒了呀。",
+      "pos": "句子",
+      "audio": "fsi29c-s-ddbbbdda96"
+    },
+    {
+      "surface": "因為佢女朋友俾車撞親，入咗醫院。",
+      "id": "w:因為佢女朋友俾車撞親，入咗醫院。",
+      "jyutping": "jan1 wai6 keoi5 neoi5 pang4 jau5 bei2 ce1 zong6 can1 jap6 zo2 ji1 jyun2",
+      "gloss": "因为他的女朋友被汽车撞伤了，进了医院。",
+      "pos": "句子",
+      "audio": "fsi29c-s-2652714b12"
+    },
+    {
+      "surface": "好彩冇斷到骨。",
+      "id": "w:好彩冇斷到骨。",
+      "jyutping": "hou2 coi2 mou5 tyun5 dou3 gwat1",
+      "gloss": "幸好没有骨折。",
+      "pos": "句子",
+      "audio": "fsi29c-s-a21ab30466"
+    },
+    {
+      "surface": "好近啫——喺嗰度！",
+      "id": "w:好近啫——喺嗰度！",
+      "jyutping": "hou2 kan5 ze1 hai2 go2 dou6",
+      "gloss": "很近——就在那里！",
+      "pos": "句子",
+      "audio": "fsi29c-s-ab2356307d"
+    },
+    {
+      "surface": "我唔清楚——或者喺郵局附近。",
+      "id": "w:我唔清楚——或者喺郵局附近。",
+      "jyutping": "ngo5 m4 cing1 co2 waak6 ze2 hai2 jau4 guk2 fu6 gan6",
+      "gloss": "我不确定——也许在邮局附近。",
+      "pos": "句子",
+      "audio": "fsi29c-s-0279d3540b"
+    },
+    {
+      "surface": "有冇",
+      "id": "w:有冇",
+      "jyutping": "jau5 mou5",
+      "gloss": "有没有",
+      "pos": "动词短语",
+      "audio": "word-jau5-mou5"
+    },
+    {
+      "surface": "有，好多。你想食咩菜呀？",
+      "id": "w:有，好多。你想食咩菜呀？",
+      "jyutping": "jau5 hou2 do1 nei5 soeng2 sik6 me1 coi3 aa3",
+      "gloss": "有，很多。你想吃什么菜？",
+      "pos": "句子",
+      "audio": "fsi29c-s-6dbf52f306"
+    },
+    {
+      "surface": "美國領事館離呢度遠唔遠呀？",
+      "id": "w:美國領事館離呢度遠唔遠呀？",
+      "jyutping": "mei5 gwok3 ling5 si6 gun2 lei4 ni1 dou6 jyun5 m4 jyun5 aa3",
+      "gloss": "美国领事馆离这里远不远？",
+      "pos": "句子",
+      "audio": "fsi29c-s-e75c6bfc06"
+    },
+    {
+      "surface": "遲到",
+      "id": "w:遲到",
+      "jyutping": "ci4 dou3",
+      "gloss": "迟到",
+      "pos": "动词",
+      "audio": "word-ci4-dou3"
+    },
+    {
+      "surface": "郵局喺邊度呀？",
+      "id": "w:郵局喺邊度呀？",
+      "jyutping": "jau4 guk2 hai2 bin1 dou6 aa3",
+      "gloss": "邮局在哪里？",
+      "pos": "句子",
+      "audio": "fsi29c-s-02a2295f5c"
+    },
+    {
+      "surface": "醫生",
+      "id": "w:醫生",
+      "jyutping": "ji1 sang1",
+      "gloss": "医生",
+      "pos": "名词",
+      "audio": "word-ji1-sang1"
+    },
+    {
+      "surface": "醫生開咗啲藥俾佢食。",
+      "id": "w:醫生開咗啲藥俾佢食。",
+      "jyutping": "ji1 sang1 hoi1 zo2 di1 joek6 bei2 keoi5 sik6",
+      "gloss": "医生给他开了一些药吃。",
+      "pos": "句子",
+      "audio": "fsi29c-s-4d67689c8d"
+    },
+    {
+      "surface": "電報局",
+      "id": "w:電報局",
+      "jyutping": "din6 bou3 guk2",
+      "gloss": "电报局",
+      "pos": "名词",
+      "audio": "word-din6-bou3-guk2"
+    },
+    {
+      "surface": "電報局喺邊度呀？",
+      "id": "w:電報局喺邊度呀？",
+      "jyutping": "din6 bou3 guk2 hai2 bin1 dou6 aa3",
+      "gloss": "电报局在哪里？",
+      "pos": "句子",
+      "audio": "fsi29c-s-f4e726e334"
+    },
+    {
+      "surface": "點解陳小姐今日唔嚟呀？",
+      "id": "w:點解陳小姐今日唔嚟呀？",
+      "jyutping": "dim2 gaai2 can4 siu2 ze2 gam1 jat6 m4 lai4 aa3",
+      "gloss": "陈小姐今天为什么没来？",
+      "pos": "句子",
+      "audio": "fsi29c-s-f3669d0ab9"
+    }
+  ],
+  "alignments": {
+    "有冇": [
+      "有冇"
+    ],
+    "附近": [
+      "附近"
+    ],
+    "電報局": [
+      "電報局"
+    ],
+    "郵局": [
+      "郵局"
+    ],
+    "以為": [
+      "以為"
+    ],
+    "唔緊要": [
+      "唔緊要"
+    ],
+    "遲到": [
+      "遲到"
+    ],
+    "醫生": [
+      "醫生"
+    ],
+    "前幾日我個仔俾車撞親，入咗醫院。": [
+      "前幾日我個仔俾車撞親，入咗醫院。"
+    ],
+    "好彩冇斷到骨。": [
+      "好彩冇斷到骨。"
+    ],
+    "醫生開咗啲藥俾佢食。": [
+      "醫生開咗啲藥俾佢食。"
+    ],
+    "佢尋日已經出咗院喇。": [
+      "佢尋日已經出咗院喇。"
+    ],
+    "因為佢女朋友俾車撞親，入咗醫院。": [
+      "因為佢女朋友俾車撞親，入咗醫院。"
+    ],
+    "喺中國銀行同上海銀行之間。": [
+      "喺中國銀行同上海銀行之間。"
+    ],
+    "冇危險，好彩冇斷到骨。": [
+      "冇危險，好彩冇斷到骨。"
+    ],
+    "美國領事館離呢度遠唔遠呀？": [
+      "美國領事館離呢度遠唔遠呀？"
+    ],
+    "好近啫——喺嗰度！": [
+      "好近啫——喺嗰度！"
+    ],
+    "電報局喺邊度呀？": [
+      "電報局喺邊度呀？"
+    ],
+    "我唔清楚——或者喺郵局附近。": [
+      "我唔清楚——或者喺郵局附近。"
+    ],
+    "郵局喺邊度呀？": [
+      "郵局喺邊度呀？"
+    ],
+    "喺中環，中國銀行同中央街市之間。": [
+      "喺中環，中國銀行同中央街市之間。"
+    ],
+    "呢度同天星碼頭之間有冇餐廳呀？": [
+      "呢度同天星碼頭之間有冇餐廳呀？"
+    ],
+    "有，好多。你想食咩菜呀？": [
+      "有，好多。你想食咩菜呀？"
+    ],
+    "點解陳小姐今日唔嚟呀？": [
+      "點解陳小姐今日唔嚟呀？"
+    ],
+    "因為佢傷風吖嘛。": [
+      "因為佢傷風吖嘛。"
+    ],
+    "你冇事吖嘛？好彩冇斷到骨。": [
+      "你冇事吖嘛？好彩冇斷到骨。"
+    ]
+  },
+  "charGlosses": {}
+}

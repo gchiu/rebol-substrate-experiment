@@ -1,0 +1,315 @@
+{
+  "schema": "glon-mandarin-edition-selection",
+  "version": 1,
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonId": "mandarin-intermediate-28-day-02",
+  "bundle": "mandarin-intermediate-28-day-02",
+  "lessonTitle": "中级第 25 课：图章、钥匙和抽屉",
+  "objective": "本课继续挂号信对话，并学习“一…就”表示“一……就……”和“將”把宾语提前的句式。本课用普通话讲解，用繁体中文和粤拼学习粤语。",
+  "targetExpressions": [
+    "圖章",
+    "鎖匙",
+    "櫃桶",
+    "收埋",
+    "整爛",
+    "唔舒服",
+    "除非",
+    "唔該"
+  ],
+  "substitutionVariants": [
+    "咁你有冇圖章呀？",
+    "我個圖章俾老闆同我收埋咗。",
+    "你有冇鎖匙㗎？",
+    "我冇鎖匙㗎。",
+    "除非將個櫃桶整爛喇……",
+    "係咁話喇。唔該晒。",
+    "不如叫老闆自己去郵局攞啦。",
+    "好喇。佢一返嚟，我就叫佢即刻去喇。",
+    "佢一得閒，就去睇戲。",
+    "佢一收到信，就回信。",
+    "佢一唔舒服，就去睇醫生。",
+    "將個櫃桶整爛。",
+    "將啲錢收埋喺櫃桶。",
+    "唔該你即刻同我洗乾淨個廚房啦。",
+    "唔該你即刻同我去買啲餅返嚟啦。"
+  ],
+  "goals": {
+    "conversational": [
+      "说明图章和钥匙在哪里，遇到抽屉锁着时提出办法。",
+      "表达“一……就……”的连续动作，并请别人马上办事。"
+    ],
+    "grammar": [
+      "掌握“一…就”表示前后动作紧接着发生。",
+      "掌握“將 + 宾语 + 动词”把宾语提前的用法。"
+    ]
+  },
+  "audioRelink": [],
+  "missingRecordings": [],
+  "glossOnly": [],
+  "teacherReview": {
+    "required": true,
+    "notes": [
+      "Native-speaker review of all Mandarin explanations, Mandarin-Cantonese comparisons, Jyutping readings and recordings remains outstanding.",
+      "All shared Cantonese prototype recordings referenced by this lesson retain approved=false in the shared preview manifest; no new Cantonese recordings were generated or silently substituted."
+    ]
+  },
+  "lexicon": [
+    {
+      "surface": "不如叫老闆自己去郵局攞啦。",
+      "id": "w:不如叫老闆自己去郵局攞啦。",
+      "jyutping": "bat1 jyu4 giu3 lou5 baan2 zi6 gei2 heoi3 jau4 guk2 lo2 laa1",
+      "gloss": "不如叫老板自己去邮局领取吧。",
+      "pos": "句子",
+      "audio": "不如叫老闆自己去郵局攞啦。"
+    },
+    {
+      "surface": "你有冇鎖匙㗎？",
+      "id": "w:你有冇鎖匙㗎？",
+      "jyutping": "nei5 jau5 mou5 so2 si4 gaa3",
+      "gloss": "你有钥匙吗？",
+      "pos": "句子",
+      "audio": "你有冇鎖匙㗎？"
+    },
+    {
+      "surface": "佢一唔舒服，就去睇醫生。",
+      "id": "w:佢一唔舒服，就去睇醫生。",
+      "jyutping": "keoi5 jat1 m4 syu1 fuk6 zau6 heoi3 tai2 ji1 sang1",
+      "gloss": "他一不舒服就去看医生。",
+      "pos": "句子",
+      "audio": "佢一唔舒服，就去睇醫生。"
+    },
+    {
+      "surface": "佢一得閒，就去睇戲。",
+      "id": "w:佢一得閒，就去睇戲。",
+      "jyutping": "keoi5 jat1 dak1 haan4 zau6 heoi3 tai2 hei3",
+      "gloss": "他一有空就去看电影。",
+      "pos": "句子",
+      "audio": "佢一得閒，就去睇戲。"
+    },
+    {
+      "surface": "佢一收到信，就回信。",
+      "id": "w:佢一收到信，就回信。",
+      "jyutping": "keoi5 jat1 sau1 dou2 seon3 zau6 wui4 seon3",
+      "gloss": "他一收到信就回信。",
+      "pos": "句子",
+      "audio": "佢一收到信，就回信。"
+    },
+    {
+      "surface": "係咁話喇。唔該晒。",
+      "id": "w:係咁話喇。唔該晒。",
+      "jyutping": "hai6 gam3 waa6 laa3 m4 goi1 saai3",
+      "gloss": "就是这样了——太感谢了。",
+      "pos": "句子",
+      "audio": "係咁話喇。唔該晒。"
+    },
+    {
+      "surface": "咁你有冇圖章呀？",
+      "id": "w:咁你有冇圖章呀？",
+      "jyutping": "gam3 nei5 jau5 mou5 tou4 zoeng1 aa3",
+      "gloss": "那么，你有图章吗？",
+      "pos": "句子",
+      "audio": "咁你有冇圖章呀？"
+    },
+    {
+      "surface": "唔舒服",
+      "id": "w:唔舒服",
+      "jyutping": "m4 syu1 fuk6",
+      "gloss": "不舒服",
+      "pos": "形容词",
+      "audio": "word-m4-syu1-fuk6"
+    },
+    {
+      "surface": "唔該",
+      "id": "w:唔該",
+      "jyutping": "m4 goi1",
+      "gloss": "谢谢（服务/请求）；麻烦你",
+      "pos": "短语",
+      "audio": "word-m4-goi1"
+    },
+    {
+      "surface": "唔該你即刻同我去買啲餅返嚟啦。",
+      "id": "w:唔該你即刻同我去買啲餅返嚟啦。",
+      "jyutping": "m4 goi1 nei5 zik1 haak1 tung4 ngo5 heoi3 maai5 di1 beng2 faan1 lai4 laa1",
+      "gloss": "请你马上帮我去买些饼干回来。",
+      "pos": "句子",
+      "audio": "唔該你即刻同我去買啲餅返嚟啦。"
+    },
+    {
+      "surface": "唔該你即刻同我洗乾淨個廚房啦。",
+      "id": "w:唔該你即刻同我洗乾淨個廚房啦。",
+      "jyutping": "m4 goi1 nei5 zik1 haak1 tung4 ngo5 sai2 gon1 zeng6 go3 ceoi4 fong2 laa1",
+      "gloss": "请你马上帮我把厨房洗干净。",
+      "pos": "句子",
+      "audio": "唔該你即刻同我洗乾淨個廚房啦。"
+    },
+    {
+      "surface": "圖章",
+      "id": "w:圖章",
+      "jyutping": "tou4 zoeng1",
+      "gloss": "图章；印章",
+      "pos": "名词",
+      "audio": "word-tou4-zoeng1"
+    },
+    {
+      "surface": "好喇。佢一返嚟，我就叫佢即刻去喇。",
+      "id": "w:好喇。佢一返嚟，我就叫佢即刻去喇。",
+      "jyutping": "hou2 laa3 keoi5 jat1 faan1 lai4 ngo5 zau6 giu3 keoi5 zik1 haak1 heoi3 laa3",
+      "gloss": "好的。他一回来，我就叫他马上去。",
+      "pos": "句子",
+      "audio": "好喇。佢一返嚟，我就叫佢即刻去喇。"
+    },
+    {
+      "surface": "將個櫃桶整爛。",
+      "id": "w:將個櫃桶整爛。",
+      "jyutping": "zoeng1 go3 gwai6 tung2 zing2 laan6",
+      "gloss": "把抽屉弄坏打开。",
+      "pos": "句子",
+      "audio": "將個櫃桶整爛。"
+    },
+    {
+      "surface": "將啲錢收埋喺櫃桶。",
+      "id": "w:將啲錢收埋喺櫃桶。",
+      "jyutping": "zoeng1 di1 cin2 sau1 maai4 hai2 gwai6 tung2",
+      "gloss": "把钱收进抽屉里。",
+      "pos": "句子",
+      "audio": "將啲錢收埋喺櫃桶。"
+    },
+    {
+      "surface": "我個圖章俾老闆同我收埋咗。",
+      "id": "w:我個圖章俾老闆同我收埋咗。",
+      "jyutping": "ngo5 go3 tou4 zoeng1 bei2 lou5 baan2 tung4 ngo5 sau1 maai4 zo2",
+      "gloss": "我的图章交给老板替我收起来了。",
+      "pos": "句子",
+      "audio": "我個圖章俾老闆同我收埋咗。"
+    },
+    {
+      "surface": "我冇鎖匙㗎。",
+      "id": "w:我冇鎖匙㗎。",
+      "jyutping": "ngo5 mou5 so2 si4 gaa3",
+      "gloss": "我没有钥匙。",
+      "pos": "句子",
+      "audio": "我冇鎖匙㗎。"
+    },
+    {
+      "surface": "收埋",
+      "id": "w:收埋",
+      "jyutping": "sau1 maai4",
+      "gloss": "收起来；收好",
+      "pos": "动词",
+      "audio": "word-sau1-maai4"
+    },
+    {
+      "surface": "整爛",
+      "id": "w:整爛",
+      "jyutping": "zing2 laan6",
+      "gloss": "弄坏；打烂",
+      "pos": "动词",
+      "audio": "word-zing2-laan6"
+    },
+    {
+      "surface": "櫃桶",
+      "id": "w:櫃桶",
+      "jyutping": "gwai6 tung2",
+      "gloss": "抽屉",
+      "pos": "名词",
+      "audio": "word-gwai6-tung2"
+    },
+    {
+      "surface": "鎖匙",
+      "id": "w:鎖匙",
+      "jyutping": "so2 si4",
+      "gloss": "钥匙",
+      "pos": "名词",
+      "audio": "word-so2-si4"
+    },
+    {
+      "surface": "除非",
+      "id": "w:除非",
+      "jyutping": "ceoi4 fei1",
+      "gloss": "除非",
+      "pos": "连词",
+      "audio": "word-ceoi4-fei1"
+    },
+    {
+      "surface": "除非將個櫃桶整爛喇……",
+      "id": "w:除非將個櫃桶整爛喇……",
+      "jyutping": "ceoi4 fei1 zoeng1 go3 gwai6 tung2 zing2 laan6 laa3",
+      "gloss": "除非把抽屉弄坏……",
+      "pos": "句子",
+      "audio": "除非將個櫃桶整爛喇……"
+    }
+  ],
+  "alignments": {
+    "圖章": [
+      "圖章"
+    ],
+    "鎖匙": [
+      "鎖匙"
+    ],
+    "櫃桶": [
+      "櫃桶"
+    ],
+    "收埋": [
+      "收埋"
+    ],
+    "整爛": [
+      "整爛"
+    ],
+    "唔舒服": [
+      "唔舒服"
+    ],
+    "除非": [
+      "除非"
+    ],
+    "唔該": [
+      "唔該"
+    ],
+    "咁你有冇圖章呀？": [
+      "咁你有冇圖章呀？"
+    ],
+    "我個圖章俾老闆同我收埋咗。": [
+      "我個圖章俾老闆同我收埋咗。"
+    ],
+    "你有冇鎖匙㗎？": [
+      "你有冇鎖匙㗎？"
+    ],
+    "我冇鎖匙㗎。": [
+      "我冇鎖匙㗎。"
+    ],
+    "除非將個櫃桶整爛喇……": [
+      "除非將個櫃桶整爛喇……"
+    ],
+    "係咁話喇。唔該晒。": [
+      "係咁話喇。唔該晒。"
+    ],
+    "不如叫老闆自己去郵局攞啦。": [
+      "不如叫老闆自己去郵局攞啦。"
+    ],
+    "好喇。佢一返嚟，我就叫佢即刻去喇。": [
+      "好喇。佢一返嚟，我就叫佢即刻去喇。"
+    ],
+    "佢一得閒，就去睇戲。": [
+      "佢一得閒，就去睇戲。"
+    ],
+    "佢一收到信，就回信。": [
+      "佢一收到信，就回信。"
+    ],
+    "佢一唔舒服，就去睇醫生。": [
+      "佢一唔舒服，就去睇醫生。"
+    ],
+    "將個櫃桶整爛。": [
+      "將個櫃桶整爛。"
+    ],
+    "將啲錢收埋喺櫃桶。": [
+      "將啲錢收埋喺櫃桶。"
+    ],
+    "唔該你即刻同我洗乾淨個廚房啦。": [
+      "唔該你即刻同我洗乾淨個廚房啦。"
+    ],
+    "唔該你即刻同我去買啲餅返嚟啦。": [
+      "唔該你即刻同我去買啲餅返嚟啦。"
+    ]
+  },
+  "charGlosses": {}
+}
