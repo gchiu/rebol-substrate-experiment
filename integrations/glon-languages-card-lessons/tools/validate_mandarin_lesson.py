@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Validate all GL-LANGUAGES-MANDARIN-02 lessons, readings, narration and audio."""
+"""Validate Mandarin lessons, readings, narration and audio.
+
+By default validates the combined Mandarin preview manifest (the four beginner
+lessons plus the intermediate FSI 25 vocabulary-first lesson) when present;
+`--course` selects another course manifest and `--legacy-four` validates the
+original four-lesson `mandarin/course.json`.
+"""
+import argparse
 import importlib.util
 import json
 import sys
@@ -13,8 +20,19 @@ spec.loader.exec_module(mod)
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--course", default="")
+    ap.add_argument("--legacy-four", action="store_true")
+    args = ap.parse_args()
+    if args.course:
+        course_file = Path(args.course).resolve()
+    elif args.legacy_four:
+        course_file = ROOT / "mandarin/course.json"
+    else:
+        combined = ROOT / "mandarin/course-intermediate-preview.json"
+        course_file = combined if combined.is_file() else ROOT / "mandarin/course.json"
     baseline = Path("/var/tmp/glon-fsi-vocab-01-preview")
-    course_meta, records = mod.load_course_records()
+    course_meta, records = mod.load_course_records(course_file=course_file)
     derived = mod.build_course_derived(
         course_meta,
         records,
@@ -35,6 +53,7 @@ def main():
         lessons.append({
             "lessonId": entry["id"],
             "cards": len(rec["lesson"]["cards"]),
+            "cardBlockCells": d.get("cardBlockCells"),
             "targetExpressions": len(sel["targetExpressions"]),
             "narrationCards": d["narrationStats"]["cardsWithNarration"],
             "narrationSegments": d["narrationStats"]["totalSegments"],
@@ -53,6 +72,9 @@ def main():
         "requiredAudioResources": len(derived["audioFiles"]),
         "audioFilesLinked": len(derived["audioFiles"]),
         "missingAudio": derived["missingAudio"],
+        "declaredMissingRecordings": derived.get("declaredMissingRecordings", []),
+        "audioRelinksUsed": derived.get("audioRelinksUsed", []),
+        "unapprovedSharedAudioCount": len(derived.get("unapprovedSharedAudio", [])),
         "narrationCards": ns["cardsWithNarration"],
         "narrationSegments": ns["totalSegments"],
         "mandarinSegments": ns["mandarinSegments"],

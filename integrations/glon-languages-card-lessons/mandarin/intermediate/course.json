@@ -1,0 +1,20 @@
+{
+  "schema": "glon-mandarin-course",
+  "version": 1,
+  "experiment": "GL-LANGUAGES-MANDARIN-INTERMEDIATE-01",
+  "build": "20261216-mandarin-intermediate-01",
+  "narrationRevision": "mandarin-intermediate-01-narration-01",
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "unitTitle": "中级粤语（FSI 第25课）",
+  "lessons": [
+    {
+      "id": "mandarin-intermediate-25-day-01",
+      "bundle": "mandarin-intermediate-25-day-01",
+      "lesson": "lessons/mandarin-intermediate-25-day-01.glon",
+      "selection": "selection.json",
+      "title": "中级第一课：虽然……但是……",
+      "label": "中级第 1 课"
+    }
+  ]
+}

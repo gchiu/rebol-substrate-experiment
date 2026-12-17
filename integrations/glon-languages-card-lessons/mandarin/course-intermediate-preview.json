@@ -1,0 +1,93 @@
+{
+  "schema": "glon-mandarin-course",
+  "version": 1,
+  "experiment": "GL-LANGUAGES-MANDARIN-INTERMEDIATE-01",
+  "build": "20261216-mandarin-intermediate-01",
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "unitTitle": "基础粤语会话",
+  "defaultMainUnitId": "main-1",
+  "defaultUnitId": "unit-1",
+  "mainUnits": [
+    {
+      "id": "main-1",
+      "number": 1,
+      "title": "普通话使用者学粤语",
+      "status": "preview"
+    },
+    {
+      "id": "main-2",
+      "number": 2,
+      "title": "中级粤语：FSI 第25课",
+      "status": "preview"
+    }
+  ],
+  "units": [
+    {
+      "id": "unit-1",
+      "mainUnitId": "main-1",
+      "number": 1,
+      "title": "基础粤语会话",
+      "status": "preview",
+      "lessonIds": [
+        "mandarin-01-day-01",
+        "mandarin-02-day-01",
+        "mandarin-03-day-01",
+        "mandarin-04-day-01"
+      ]
+    },
+    {
+      "id": "unit-fsi-original-25",
+      "mainUnitId": "main-2",
+      "number": 1,
+      "title": "FSI 第25课：复杂的会话句式（词汇先行）",
+      "status": "preview",
+      "lessonIds": [
+        "mandarin-intermediate-25-day-01"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "mandarin-01-day-01",
+      "bundle": "mandarin-01-day-01",
+      "lesson": "lessons/mandarin-01-day-01.glon",
+      "selection": "selection.json",
+      "title": "第一课：问候和自我介绍",
+      "label": "第 1 课"
+    },
+    {
+      "id": "mandarin-02-day-01",
+      "bundle": "mandarin-02-day-01",
+      "lesson": "lessons/mandarin-02-day-01.glon",
+      "selection": "selection-02.json",
+      "title": "第二课：姓氏与住处",
+      "label": "第 2 课"
+    },
+    {
+      "id": "mandarin-03-day-01",
+      "bundle": "mandarin-03-day-01",
+      "lesson": "lessons/mandarin-03-day-01.glon",
+      "selection": "selection-03.json",
+      "title": "第三课：称呼与道歉",
+      "label": "第 3 课"
+    },
+    {
+      "id": "mandarin-04-day-01",
+      "bundle": "mandarin-04-day-01",
+      "lesson": "lessons/mandarin-04-day-01.glon",
+      "selection": "selection-04.json",
+      "title": "第四课：请求重复与表达能力",
+      "label": "第 4 课"
+    },
+    {
+      "id": "mandarin-intermediate-25-day-01",
+      "bundle": "mandarin-intermediate-25-day-01",
+      "lesson": "intermediate/lessons/mandarin-intermediate-25-day-01.glon",
+      "selection": "intermediate/selection.json",
+      "narrationRoot": "intermediate",
+      "title": "中级第一课：虽然……但是……",
+      "label": "中级第 1 课"
+    }
+  ]
+}

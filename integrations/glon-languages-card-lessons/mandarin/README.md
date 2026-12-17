@@ -44,3 +44,13 @@ loopback `9483/9484` ports are internal backends only and are never
 browser-facing user URLs. Teacher-controlled class edition assignment is
 described as a design proposal only in
 `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01-PROPOSAL.md`.
+
+### Intermediate lesson (separate curriculum branch)
+
+`GL-LANGUAGES-MANDARIN-INTERMEDIATE-01` adds one FSI Lesson 25 Session 1
+vocabulary-first intermediate Mandarin lesson under `intermediate/` and the
+combined preview manifest `course-intermediate-preview.json` (four beginner
+lessons in `main-1` + intermediate lesson in `main-2`). The original
+`course.json`, beginner lessons and 173 narration clips remain unchanged.
+See `intermediate/README.md` and
+`docs/design/GL-LANGUAGES-MANDARIN-INTERMEDIATE-01.md`.

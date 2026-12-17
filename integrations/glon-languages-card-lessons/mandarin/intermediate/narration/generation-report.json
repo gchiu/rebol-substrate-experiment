@@ -1,0 +1,49 @@
+{
+  "schema": "glon-mandarin-narration-generation-report",
+  "experiment": "GL-LANGUAGES-MANDARIN-INTERMEDIATE-01",
+  "courseId": "yue-for-mandarin-01",
+  "lessonCount": 1,
+  "perLesson": {
+    "mandarin-intermediate-25-day-01": {
+      "file": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/intermediate/lessons/mandarin-intermediate-25-day-01.glon",
+      "segments": 157,
+      "mandarinSegments": 102,
+      "cantoneseSegments": 55
+    }
+  },
+  "generatedAt": "2026-12-16T11:16:21Z",
+  "provider": "azure",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "locale": "zh-CN",
+  "rate": "-5%",
+  "region": "eastus",
+  "outputFormat": "audio-24khz-48kbitrate-mono-mp3",
+  "segmentCount": 157,
+  "mandarinSegmentCount": 102,
+  "cantoneseSegmentCount": 55,
+  "uniqueMandarinClips": 81,
+  "segmentCharacters": 3702,
+  "uniqueClipCharacters": 3463,
+  "totalClips": 81,
+  "totalBytes": 4848912,
+  "generatedClips": 81,
+  "generatedCharacters": 3463,
+  "generatedBytes": 4848912,
+  "skippedClips": 0,
+  "apiRequests": 81,
+  "elapsedSec": 115.911,
+  "synthesisSec": 115.791,
+  "estimatedDurationSec": 808.152,
+  "azureUsageBefore": {
+    "month": "2026-12",
+    "characters": 8007
+  },
+  "azureUsageAfter": {
+    "month": "2026-12",
+    "characters": 11470
+  },
+  "f0MonthlyCharacterLimit": 500000,
+  "f0CharactersRemaining": 488530,
+  "incrementalAzureCostUsd": 0.0,
+  "costNote": "Azure Speech F0 free tier (500,000 characters/month); generated characters remain inside the free quota, so incremental monetary cost is 0 USD. Compute/API time and storage bytes are reported."
+}

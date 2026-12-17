@@ -1,0 +1,68 @@
+{
+  "base": "https://preview.canto.tungjung.nz/experimental/mandarin-01",
+  "fixture": false,
+  "checkedAt": "2026-12-16T11:20:07.155Z",
+  "api": {
+    "lessons": [
+      "mandarin-01-day-01",
+      "mandarin-02-day-01",
+      "mandarin-03-day-01",
+      "mandarin-04-day-01",
+      "mandarin-intermediate-25-day-01"
+    ],
+    "build": "20261216-mandarin-intermediate-01",
+    "manifestEntries": 401,
+    "intermediateCards": 61,
+    "zhSegments": 102,
+    "yueSegments": 55,
+    "zhClips": 81,
+    "yueClips": 39,
+    "maxSegmentsPerCard": 7,
+    "audioUrlsVerified": 401,
+    "beginnerLessonsPreserved": [
+      "mandarin-01-day-01",
+      "mandarin-02-day-01",
+      "mandarin-03-day-01",
+      "mandarin-04-day-01"
+    ]
+  },
+  "desktop": {
+    "base": "https://preview.canto.tungjung.nz/experimental/mandarin-01",
+    "fixture": false,
+    "cards": 61,
+    "builds": 4,
+    "recalls": 27,
+    "introduces": 14,
+    "explains": 16,
+    "targetReplayChecked": 1,
+    "srsItems": 34,
+    "dueReview": 101,
+    "narrationZhRequested": 81,
+    "beginnerLessonsPreserved": [
+      "mandarin-01-day-01",
+      "mandarin-02-day-01",
+      "mandarin-03-day-01",
+      "mandarin-04-day-01"
+    ],
+    "consoleErrors": 0
+  },
+  "beginner": {
+    "checked": [
+      "mandarin-01-day-01",
+      "mandarin-02-day-01",
+      "mandarin-03-day-01",
+      "mandarin-04-day-01"
+    ],
+    "available": true
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "card3": "雖然 / seoi1 jin4",
+    "independentCantoneseReplay": true,
+    "consoleErrors": 0
+  },
+  "serviceWorker": {
+    "scope": "https://preview.canto.tungjung.nz/experimental/mandarin-01/",
+    "cache": "glon-path-experimental_mandarin-01-20261216-mandarin-intermediate-01"
+  }
+}

@@ -27,6 +27,16 @@ detailed reports.
   problems []); accepted Pilot-12 candidate SHA256SUMS and frozen S1 unchanged;
   no production or live-service change.
 - `docs/design/GL-LANGUAGES-TEACHER-UI-01.md` — 2026-12-18 corrections after Claude independent acceptance (`9869d40a`, ACCEPT): embedded NUL in `q` rejected 400; `q`/course/filter bound through existing `app/db-bind` SQLite parameters with literal `%`/`_`/`!` LIKE escaping and literal apostrophes; overflow-risk/invalid pagination (max 15 digits, page/per_page range) rejected 400; legacy invalid-class-id message restored; API-ADDITIONS corrected. Mobile CSS wraps long unbroken Unicode names and keeps the detail drawer on-screen; targeted 320px browser checks pass. Function-site and 511-element top-level block limits recorded in `GLON-ARCHITECTURE-MEMORY.md` for separate investigation; app literals reduced 560→557 (net −3) using existing `db-bind` without runtime/SQLite limit changes; corrected app loads under server profile. Targeted `corrections_test.py` 167 checks + updated browser suite pass (0 errors); minimal application-only deployment/recovery procedure at `docs/design/teacher-ui-01/DEPLOYMENT.md` (operator approval required; no deployment).
+- `docs/design/GL-LANGUAGES-MANDARIN-INTERMEDIATE-01.md` — 2026-12-16, separate
+  curriculum branch `mandarin-intermediate-01`: one FSI 25 vocabulary-first
+  intermediate Mandarin lesson (61 cards, existing Cantonese audio/ids reused,
+  81 Mandarin narration clips at accepted `zh-CN-XiaoxiaoNeural`/`-5%`,
+  102 zh + 55 yue segments, 481-cell bundle, all missing/unapproved audio
+  declared), added under `main-2` while preserving the four beginner lessons
+  at `/experimental/mandarin-01/`; Pilot-12 candidate/acceptance environment
+  unchanged; browser `MANDARIN_INTERMEDIATE_ACCEPT_OK`, 401/401 audio URLs
+  HTTP 200, incremental speech $0.00/F0 3,463 chars, ~4.6 MiB audio source;
+  native teacher review and student feedback outstanding before expansion.
 - `docs/design/GL-LANGUAGES-MANDARIN-03.md` — 2026-12-16, Pilot-12 candidate
   `20261216-srs9-pilot-12`: integrated four-lesson Mandarin edition at
   `/courses/mandarin/` under the shared account/session/sync service with

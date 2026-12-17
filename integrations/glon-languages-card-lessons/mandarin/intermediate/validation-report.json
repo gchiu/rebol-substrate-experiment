@@ -1,0 +1,615 @@
+{
+  "schema": "glon-mandarin-validation",
+  "experiment": "GL-LANGUAGES-MANDARIN-INTERMEDIATE-01",
+  "build": "20261216-mandarin-intermediate-01",
+  "courseManifest": "/home/graham/repos/glon-acct-r/integrations/glon-languages-card-lessons/mandarin/course-intermediate-preview.json",
+  "courseId": "yue-for-mandarin-01",
+  "courseTitle": "普通话使用者学粤语",
+  "lessonCount": 5,
+  "lessons": [
+    {
+      "lessonId": "mandarin-01-day-01",
+      "title": "第一课：问候和自我介绍",
+      "label": "第 1 课",
+      "bundle": "mandarin-01-day-01",
+      "cards": 40,
+      "cardKinds": {
+        "build": 3,
+        "explain": 4,
+        "introduce": 12,
+        "listen": 8,
+        "recall": 12,
+        "review": 1
+      },
+      "cardBlockCells": 329,
+      "targetExpressions": 12,
+      "substitutionVariants": 3,
+      "alignedSlides": 35,
+      "bundleHash": "db74ac31",
+      "lessonSha256": "e9c49fbfb220bee089860beffedf533d0bdf39c88ef4a4f65ae8be64ab7c2751",
+      "narrationCards": 40,
+      "narrationSegments": 85,
+      "mandarinSegments": 58,
+      "mandarinUniqueClips": 50,
+      "cantoneseSegments": 27,
+      "cantoneseUniqueClips": 15,
+      "mandarinBytes": 2847456,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 0,
+      "unapprovedSharedAudioCount": 113
+    },
+    {
+      "lessonId": "mandarin-02-day-01",
+      "title": "第二课：姓氏与住处",
+      "label": "第 2 课",
+      "bundle": "mandarin-02-day-01",
+      "cards": 40,
+      "cardKinds": {
+        "build": 4,
+        "explain": 4,
+        "introduce": 12,
+        "listen": 6,
+        "recall": 13,
+        "review": 1
+      },
+      "cardBlockCells": 340,
+      "targetExpressions": 12,
+      "substitutionVariants": 5,
+      "alignedSlides": 35,
+      "bundleHash": "de9876fd",
+      "lessonSha256": "1324e149ce404bf6e7ca18e507c866931f3914383f7c0061f919925ea4f09ef7",
+      "narrationCards": 40,
+      "narrationSegments": 77,
+      "mandarinSegments": 58,
+      "mandarinUniqueClips": 52,
+      "cantoneseSegments": 19,
+      "cantoneseUniqueClips": 14,
+      "mandarinBytes": 2520000,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 0,
+      "unapprovedSharedAudioCount": 113
+    },
+    {
+      "lessonId": "mandarin-03-day-01",
+      "title": "第三课：称呼与道歉",
+      "label": "第 3 课",
+      "bundle": "mandarin-03-day-01",
+      "cards": 40,
+      "cardKinds": {
+        "build": 4,
+        "explain": 3,
+        "introduce": 14,
+        "listen": 5,
+        "recall": 13,
+        "review": 1
+      },
+      "cardBlockCells": 342,
+      "targetExpressions": 12,
+      "substitutionVariants": 4,
+      "alignedSlides": 36,
+      "bundleHash": "fb060219",
+      "lessonSha256": "07a3d9dd6d4afc5617f2738153850aac709660ade9b0348a506d311eab2bd101",
+      "narrationCards": 40,
+      "narrationSegments": 77,
+      "mandarinSegments": 58,
+      "mandarinUniqueClips": 47,
+      "cantoneseSegments": 19,
+      "cantoneseUniqueClips": 14,
+      "mandarinBytes": 2550960,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 0,
+      "unapprovedSharedAudioCount": 113
+    },
+    {
+      "lessonId": "mandarin-04-day-01",
+      "title": "第四课：请求重复与表达能力",
+      "label": "第 4 课",
+      "bundle": "mandarin-04-day-01",
+      "cards": 40,
+      "cardKinds": {
+        "build": 4,
+        "explain": 3,
+        "introduce": 10,
+        "listen": 8,
+        "recall": 14,
+        "review": 1
+      },
+      "cardBlockCells": 334,
+      "targetExpressions": 10,
+      "substitutionVariants": 4,
+      "alignedSlides": 36,
+      "bundleHash": "88dc1caf",
+      "lessonSha256": "3cd76b78c3fea75f91dd6322f8b20ab4734dbda59818d0883d7e2572f5727591",
+      "narrationCards": 40,
+      "narrationSegments": 72,
+      "mandarinSegments": 54,
+      "mandarinUniqueClips": 42,
+      "cantoneseSegments": 18,
+      "cantoneseUniqueClips": 10,
+      "mandarinBytes": 2385216,
+      "declaredMissingRecordings": [],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 0,
+      "unapprovedSharedAudioCount": 113
+    },
+    {
+      "lessonId": "mandarin-intermediate-25-day-01",
+      "title": "中级第一课：虽然……但是……",
+      "label": "中级第 1 课",
+      "bundle": "mandarin-intermediate-25-day-01",
+      "cards": 61,
+      "cardKinds": {
+        "build": 4,
+        "explain": 16,
+        "introduce": 14,
+        "recall": 27
+      },
+      "cardBlockCells": 481,
+      "targetExpressions": 14,
+      "substitutionVariants": 12,
+      "alignedSlides": 45,
+      "bundleHash": "bd3aaced",
+      "lessonSha256": "4535daca054e62272bfa2160aa4c755e1a370ba7ef569406935e4c12d8b37150",
+      "narrationCards": 61,
+      "narrationSegments": 157,
+      "mandarinSegments": 102,
+      "mandarinUniqueClips": 81,
+      "cantoneseSegments": 55,
+      "cantoneseUniqueClips": 39,
+      "mandarinBytes": 4848912,
+      "declaredMissingRecordings": [
+        {
+          "card": 32,
+          "kind": "build",
+          "target": "雖然眼瞓",
+          "reason": "No isolated Cantonese recording exists in the shared preview manifest for this two-word phrase; the build card keeps an empty audio id rather than substituting the full-sentence clip."
+        },
+        {
+          "card": 33,
+          "kind": "build",
+          "target": "但係瞓唔著",
+          "reason": "No isolated Cantonese recording exists in the shared preview manifest for this phrase; the build card keeps an empty audio id rather than substituting the full-sentence clip."
+        }
+      ],
+      "audioRelinksUsed": [
+        {
+          "resourceId": "word-fan3-m4-zoek6",
+          "word": "瞓唔著",
+          "sourceText": "瞓唔着",
+          "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted."
+        }
+      ],
+      "extraYueAudioUsed": 22,
+      "unapprovedSharedAudioCount": 148
+    }
+  ],
+  "cards": 221,
+  "cardKinds": {
+    "build": 19,
+    "explain": 30,
+    "introduce": 62,
+    "listen": 27,
+    "recall": 79,
+    "review": 4
+  },
+  "targetExpressions": 60,
+  "substitutionVariants": 28,
+  "lexiconEntries": 124,
+  "alignedSlides": 187,
+  "requiredAudioResources": 148,
+  "audioFilesLinked": 148,
+  "missingAudio": [],
+  "declaredMissingRecordings": [
+    {
+      "card": 32,
+      "kind": "build",
+      "target": "雖然眼瞓",
+      "reason": "No isolated Cantonese recording exists in the shared preview manifest for this two-word phrase; the build card keeps an empty audio id rather than substituting the full-sentence clip.",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "card": 33,
+      "kind": "build",
+      "target": "但係瞓唔著",
+      "reason": "No isolated Cantonese recording exists in the shared preview manifest for this phrase; the build card keeps an empty audio id rather than substituting the full-sentence clip.",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    }
+  ],
+  "audioRelinksUsed": [
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-01-day-01"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-02-day-01"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-03-day-01"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-04-day-01"
+    },
+    {
+      "resourceId": "word-fan3-m4-zoek6",
+      "word": "瞓唔著",
+      "sourceText": "瞓唔着",
+      "reason": "The shared preview recording has the source variant 瞓唔着 for the target spelling 瞓唔著; the existing shared clip is used directly and declared, not substituted.",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    }
+  ],
+  "extraYueAudio": [
+    {
+      "text": "瞓唔著。",
+      "url": "audio/nar-yue-4a79f3fdec.mp3",
+      "resourceId": "nar-yue-4a79f3fdec",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "但係瞓唔著。",
+      "url": "audio/nar-yue-945d7efa1c.mp3",
+      "resourceId": "nar-yue-945d7efa1c",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "雖然。",
+      "url": "audio/nar-yue-961d407a5a.mp3",
+      "resourceId": "nar-yue-961d407a5a",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "但係。",
+      "url": "audio/nar-yue-892098cf27.mp3",
+      "resourceId": "nar-yue-892098cf27",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "仲係。",
+      "url": "audio/nar-yue-02f258b79e.mp3",
+      "resourceId": "nar-yue-02f258b79e",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "有時。",
+      "url": "audio/nar-yue-8f5f03c510.mp3",
+      "resourceId": "nar-yue-8f5f03c510",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "香港天氣好熱。",
+      "url": "audio/nar-yue-c49ef94b28.mp3",
+      "resourceId": "nar-yue-c49ef94b28",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "我唔鍾意游水。",
+      "url": "audio/nar-yue-32ddb217f3.mp3",
+      "resourceId": "nar-yue-32ddb217f3",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "啲嘢好貴。",
+      "url": "audio/nar-yue-de5654cc78.mp3",
+      "resourceId": "nar-yue-de5654cc78",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "佢買咗好多。",
+      "url": "audio/nar-yue-843b027baf.mp3",
+      "resourceId": "nar-yue-843b027baf",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "佢唔鍾意睇戲。",
+      "url": "audio/nar-yue-21967f1fe2.mp3",
+      "resourceId": "nar-yue-21967f1fe2",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "佢好鍾意睇電視。",
+      "url": "audio/nar-yue-6a6d94c61b.mp3",
+      "resourceId": "nar-yue-6a6d94c61b",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "佢識講廣東話。",
+      "url": "audio/fsi-03-s03.wav",
+      "resourceId": "佢識講廣東話。",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "佢好怕講。",
+      "url": "audio/nar-yue-1a317b8296.mp3",
+      "resourceId": "nar-yue-1a317b8296",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "佢好勤力讀書。",
+      "url": "audio/nar-yue-2015f49c0b.mp3",
+      "resourceId": "nar-yue-2015f49c0b",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "佢畢唔到業。",
+      "url": "audio/nar-yue-e0e57d397d.mp3",
+      "resourceId": "nar-yue-e0e57d397d",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "佢已經結咗婚。",
+      "url": "audio/nar-yue-42a9bba265.mp3",
+      "resourceId": "nar-yue-42a9bba265",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "佢仲有好多女朋友。",
+      "url": "audio/nar-yue-852f0f9afc.mp3",
+      "resourceId": "nar-yue-852f0f9afc",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+      "url": "audio/fsi25-s10.wav",
+      "resourceId": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "三年",
+      "url": "audio/nar-yue-b13f0b14f6.mp3",
+      "resourceId": "nar-yue-b13f0b14f6",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "雖然佢唔舒服，但係佢仲係返工。",
+      "url": "audio/fsi25-s13.wav",
+      "resourceId": "雖然佢唔舒服，但係佢仲係返工。",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    },
+    {
+      "text": "好攰",
+      "url": "audio/nar-yue-c5476f2d58.mp3",
+      "resourceId": "nar-yue-c5476f2d58",
+      "lessonId": "mandarin-intermediate-25-day-01"
+    }
+  ],
+  "unapprovedSharedAudioCount": 148,
+  "unapprovedSharedAudioResources": [
+    "fsi-01-02-p1",
+    "fsi-01-03-p2",
+    "fsi-01-03-p7",
+    "fsi-01-04-p1",
+    "fsi-01-04-p4",
+    "fsi-01-05-p3",
+    "fsi-01-05-p6",
+    "fsi-02-01-p1",
+    "fsi-02-02-p1",
+    "fsi-02-02-p2",
+    "fsi-02-03-p1",
+    "fsi-02-03-p2",
+    "fsi-02-04-p1",
+    "fsi-02-04-p2",
+    "fsi-02-04-p3",
+    "fsi-02-05-p1",
+    "fsi-02-05-p2",
+    "fsi-02-05-p3",
+    "fsi25c-s-0b087ef273",
+    "fsi25c-s-15ecb625ab",
+    "fsi25c-s-1afaa605c5",
+    "fsi25c-s-48ba9b1071",
+    "fsi25c-s-4e45f430aa",
+    "fsi25c-s-7eb64cceb6",
+    "fsi25c-s-833d72de75",
+    "fsi25c-s-d164870263",
+    "fsi25c-s-dea42b52a8",
+    "fsi25c-s-ebe3f2f8ca",
+    "fsi25c-s-f39821fc01",
+    "nar-yue-02f258b79e",
+    "nar-yue-1a317b8296",
+    "nar-yue-2015f49c0b",
+    "nar-yue-21967f1fe2",
+    "nar-yue-32ddb217f3",
+    "nar-yue-42a9bba265",
+    "nar-yue-4a79f3fdec",
+    "nar-yue-6a6d94c61b",
+    "nar-yue-843b027baf",
+    "nar-yue-852f0f9afc",
+    "nar-yue-892098cf27",
+    "nar-yue-8f5f03c510",
+    "nar-yue-945d7efa1c",
+    "nar-yue-961d407a5a",
+    "nar-yue-b13f0b14f6",
+    "nar-yue-c3",
+    "nar-yue-c49ef94b28",
+    "nar-yue-c5476f2d58",
+    "nar-yue-d2",
+    "nar-yue-de5654cc78",
+    "nar-yue-e0e57d397d",
+    "word-aa3",
+    "word-bin1-dou6",
+    "word-bin1-dou6-jan4",
+    "word-can4",
+    "word-can4-sin1-saang1",
+    "word-can4-siu2-ze2",
+    "word-cm-1",
+    "word-cm-104",
+    "word-cm-111",
+    "word-cm-119",
+    "word-cm-120",
+    "word-cm-124",
+    "word-cm-51",
+    "word-cm-8",
+    "word-cm-80",
+    "word-cm-84",
+    "word-cm-93",
+    "word-daan6-hai6",
+    "word-deoi3-m4-zyu6",
+    "word-di1",
+    "word-faan1-gung1",
+    "word-fan3-m4-zoek6",
+    "word-gam3",
+    "word-gong2",
+    "word-gong2-maan6-di1",
+    "word-gui6",
+    "word-gwai3",
+    "word-gwong2-dung1-waa2",
+    "word-hai2",
+    "word-hai6",
+    "word-hoeng1-gong2",
+    "word-hoeng1-gong2-jan4",
+    "word-hok6",
+    "word-hou2",
+    "word-jan4",
+    "word-jau4-seoi2",
+    "word-jau5",
+    "word-jau5-mou5",
+    "word-jau5-si4",
+    "word-je5",
+    "word-ji5-ging1",
+    "word-jit6",
+    "word-lei5-taai3",
+    "word-lin6-zaap6",
+    "word-loeng5-nin4",
+    "word-m4",
+    "word-m4-gan2-jiu3",
+    "word-m4-goi1",
+    "word-m4-hai6",
+    "word-m4-sik1",
+    "word-m4-syu1-fuk6",
+    "word-maai5",
+    "word-me1-meng2",
+    "word-meng2",
+    "word-ming4",
+    "word-mong4",
+    "word-mui5-jat6",
+    "word-nau2-sai1-laan4",
+    "word-nau2-sai1-laan4-jan4",
+    "word-nei5",
+    "word-neoi5-pang4-jau5",
+    "word-ngaan5-fan3",
+    "word-ngo5",
+    "word-seoi1-jin4",
+    "word-sik1",
+    "word-sik1-gong2",
+    "word-sik1-m4-sik1",
+    "word-sing3",
+    "word-siu2-ming4",
+    "word-siu2-ze2",
+    "word-tai2-din6-si6",
+    "word-tai2-hei3",
+    "word-teng1",
+    "word-teng1-dak1-ming4",
+    "word-teng1-m4-ming4",
+    "word-wai6-ling4-deon6",
+    "word-wong4",
+    "word-zo2",
+    "word-zoi3-gin3",
+    "word-zoi3-gong2-jat1-ci3",
+    "word-zung1-ji3",
+    "word-zung6",
+    "word-zung6-hai6",
+    "word-zyu6",
+    "word-zyu6-hai2",
+    "你好",
+    "你識唔識講廣東話呀？",
+    "佢識講少少廣東話。",
+    "佢識講廣東話。",
+    "唔該再講一次。",
+    "唔該講慢啲。",
+    "我唔識講廣東話。",
+    "我聽唔明。",
+    "我聽得明。",
+    "我識講少少廣東話。",
+    "我識講廣東話。",
+    "雖然佢唔舒服，但係佢仲係返工。",
+    "雖然我學咗兩年廣東話，但係有時仲係聽唔明。"
+  ],
+  "narrationCards": 221,
+  "narrationTotalSegments": 468,
+  "mandarinNarrationSegments": 330,
+  "mandarinNarrationUniqueClips": 253,
+  "mandarinNarrationAudioFiles": 253,
+  "mandarinNarrationBytes": 14488992,
+  "cantoneseNarrationSegments": 138,
+  "cantoneseNarrationUniqueClips": 92,
+  "narrationVoices": {
+    "instruction": {
+      "lang": "zh",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-5%"
+    },
+    "target": {
+      "lang": "yue",
+      "voice": "zh-HK-WanLungNeural",
+      "rate": "-10%"
+    }
+  },
+  "unintendedEnglishNarrationSegments": 0,
+  "mandarinPronunciationOfCantoneseTargetSegments": 0,
+  "baseline": "/var/tmp/glon-fsi-vocab-01-preview",
+  "checks": [
+    "per-lesson card count in 25..65",
+    "runtime card block cell count at or below the frozen parser cap of 511 (narrate directives stripped)",
+    "every runtime string literal is at most 512 UTF-8 bytes (frozen parser string cap)",
+    "per-lesson target expressions in 8..14 and all introduced",
+    "course lexicon ids/surfaces unique across selections with consistent readings/glosses",
+    "all Han characters covered by lexicon tokens with Jyutping 1-6",
+    "syllable count equals Han character count for every entry/target",
+    "alignment tokens concatenate exactly to every card target",
+    "every target/lexicon audio resource exists in shared manifest with matching text",
+    "missing/unapproved Cantonese recordings are declared or reported, never silently substituted",
+    "every audio file exists on disk",
+    "Simplified Chinese instruction fields present; no untranslated English prose",
+    "every card has Mandarin narration; no en segments; max 8 segments per card",
+    "Mandarin narration text has no Latin/digits, no Cantonese target expression, no Cantonese-specific characters",
+    "every Mandarin narration clip uses generated zh-CN-XiaoxiaoNeural manifest entry and exists on disk",
+    "every Cantonese narration segment resolves to exactly one existing shared zh-HK-WanLungNeural recording",
+    "no new Cantonese recordings generated; target audio referenced read-only",
+    "new Mandarin narration MP3s generated via shared Azure REST narration pipeline",
+    "cumulative review cards reuse prior course lexicon/audio identities within the same course/SRS namespace"
+  ]
+}

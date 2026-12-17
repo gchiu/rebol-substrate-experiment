@@ -83,14 +83,19 @@ def parse_narration(lesson_path: Path, lesson_id: str):
     return out
 
 
-def load_course_lessons():
-    data = json.loads(COURSE.read_text(encoding="utf-8"))
+def load_course_lessons(course_path=None):
+    course_path = Path(course_path).resolve() if course_path else COURSE.resolve()
+    course_dir = course_path.parent
+    data = json.loads(course_path.read_text(encoding="utf-8"))
     out = []
     for entry in data.get("lessons", []):
-        out.append((entry["id"], HERE / "mandarin" / entry["lesson"]))
+        lesson_path = Path(entry["lesson"])
+        if not lesson_path.is_absolute():
+            lesson_path = course_dir / lesson_path
+        out.append((entry["id"], lesson_path.resolve()))
     if not out:
-        raise SystemExit("course.json has no lessons")
-    return out
+        raise SystemExit(str(course_path) + " has no lessons")
+    return data, out
 
 
 def load_usage(now_month: str) -> dict:
@@ -152,12 +157,26 @@ def synthesize(text: str, out: Path, key: str, attempts: int = 6) -> float:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--lesson", default="", help="optional single lesson path (default: all course.json lessons)")
+    ap.add_argument("--lesson", default="", help="optional single lesson path (default: all course lessons)")
+    ap.add_argument("--course", default="", help="optional course manifest (default mandarin/course.json)")
     ap.add_argument("--force", action="store_true",
                     help="regenerate unapproved Mandarin narration clips (never teacher/approved)")
     ap.add_argument("--audit", action="store_true")
     args = ap.parse_args()
-    lesson_files = [(None, Path(args.lesson))] if args.lesson else load_course_lessons()
+    course_path = Path(args.course).resolve() if args.course else COURSE.resolve()
+    course_dir = course_path.parent
+    course_data = json.loads(course_path.read_text(encoding="utf-8")) if course_path.exists() else {}
+    global AUDIO_DIR, MANIFEST, REPORT
+    AUDIO_DIR = course_dir / "audio/narration"
+    MANIFEST = course_dir / "narration/manifest.json"
+    REPORT = course_dir / "narration/generation-report.json"
+    narration_revision = course_data.get("narrationRevision", REVISION)
+    experiment = course_data.get("experiment", "GL-LANGUAGES-MANDARIN-02")
+    course_id = course_data.get("courseId", COURSE_ID)
+    if args.lesson:
+        lesson_files = [(None, Path(args.lesson))]
+    else:
+        _, lesson_files = load_course_lessons(course_path)
     segments = []
     per_lesson = {}
     for lesson_id, lesson_path in lesson_files:
@@ -260,7 +279,7 @@ def main() -> int:
             "rate": RATE,
             "region": REGION,
             "model": "",
-            "revision": REVISION,
+            "revision": narration_revision,
             "lesson": zh_first_lesson[text],
             "phraseId": 0,
             "text": text,
@@ -300,7 +319,7 @@ def main() -> int:
             "region": REGION,
             "backend": "rest",
             "format": OUTPUT_FORMAT,
-            "revision": REVISION,
+            "revision": narration_revision,
             "dedupe": "sha256 text first 10 hex",
         },
         "entries": ordered,
@@ -312,8 +331,8 @@ def main() -> int:
     total_bytes = sum(int(e.get("bytes", 0)) for e in ordered)
     report = {
         "schema": "glon-mandarin-narration-generation-report",
-        "experiment": "GL-LANGUAGES-MANDARIN-02",
-        "courseId": COURSE_ID,
+        "experiment": experiment,
+        "courseId": course_id,
         "lessonCount": len(lesson_files),
         "perLesson": per_lesson,
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

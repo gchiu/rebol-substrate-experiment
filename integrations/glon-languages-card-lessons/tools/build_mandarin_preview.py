@@ -142,6 +142,54 @@ def fnv1a32(text):
     return f"{h:08x}"
 
 
+def runtime_card_block_cells(source):
+    """Cells in the runtime `cards: reduce [ ... ]` block (parser cap 511).
+
+    The browser parser removes `narrate [...]` presentation directives before
+    loading the bundle; count exactly the remaining strings/forms as the frozen
+    S1 parser's PB_ROOM accounting does.
+    """
+    src = re.sub(r"^\s*narrate\s+\[[^\]]*\]\s*$", "", source, flags=re.M)
+    marker = "cards: reduce ["
+    try:
+        start = src.index(marker) + len(marker)
+    except ValueError:
+        return None
+    depth = 1
+    j = start
+    cells = 0
+    while j < len(src) and depth:
+        c = src[j]
+        if c == '"':
+            cells += 2
+            j += 1
+            while j < len(src):
+                if src[j] == "\\":
+                    j += 2
+                    continue
+                if src[j] == '"':
+                    break
+                j += 1
+            j += 1
+        elif c == "[":
+            cells += 1
+            depth += 1
+            j += 1
+        elif c == "]":
+            depth -= 1
+            j += 1
+        elif c.isspace():
+            j += 1
+        elif c == ";":
+            while j < len(src) and src[j] != "\n":
+                j += 1
+        else:
+            while j < len(src) and not src[j].isspace() and src[j] not in '[]"':
+                j += 1
+            cells += 1
+    return cells if depth == 0 else None
+
+
 def load_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
@@ -165,14 +213,25 @@ def syllables(jyutping):
     return [s for s in str(jyutping or "").strip().split() if s]
 
 
-def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, baseline_root):
+def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, baseline_root,
+                       nar_manifest_path=None, nar_audio_dir=None):
     errors = []
     cards = lesson["cards"]
-    if not (25 <= len(cards) <= 40):
-        errors.append(f"card count {len(cards)} is outside 25..40")
+    if not (25 <= len(cards) <= 65):
+        errors.append(f"card count {len(cards)} is outside 25..65")
+    runtime_src = re.sub(r"^\s*narrate\s+\[[^\]]*\]\s*$", "", lesson["source"], flags=re.M)
+    max_string_bytes = max((len(m.group(1).encode("utf-8")) for m in
+                            re.finditer(r'"((?:[^"\\]|\\.)*)"', runtime_src)), default=0)
+    if max_string_bytes > 512:
+        errors.append(f"runtime string literal is {max_string_bytes} UTF-8 bytes (parser cap 512)")
+    cell_count = runtime_card_block_cells(lesson["source"])
+    if cell_count is None:
+        errors.append("could not calculate runtime card-block cells")
+    elif cell_count > 511:
+        errors.append(f"runtime card block uses {cell_count} cells (parser cap 511)")
     target_exprs = selection["targetExpressions"]
-    if not (8 <= len(target_exprs) <= 12):
-        errors.append(f"target expression count {len(target_exprs)} is outside 8..12")
+    if not (8 <= len(target_exprs) <= 14):
+        errors.append(f"target expression count {len(target_exprs)} is outside 8..14")
     introduced = [c["target"] for c in cards if c["kind"] == "introduce"]
     for t in target_exprs:
         if t not in introduced:
@@ -240,9 +299,20 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
         by_id[row_id] = entry
 
     alignments = selection.get("alignments", {})
+    declared_missing = {}
+    for item in selection.get("missingRecordings", []) or []:
+        key = item.get("target") or item.get("surface") or item.get("lexId")
+        if key:
+            declared_missing[key] = item
+    declared_relinks = {}
+    for item in selection.get("audioRelink", []) or []:
+        if item.get("audio") and item.get("word") and item.get("sourceText"):
+            declared_relinks[(item["audio"], item["word"])] = item
+    relinks_used = []
     # Validate every target-bearing card and build slide alignments.
     lesson_phrases = {}
     target_audio_expectations = {}
+    missing_card_recordings = []
     for idx, card in enumerate(cards, 1):
         kind = card["kind"]
         if kind in ("introduce", "listen", "recall", "build"):
@@ -284,10 +354,20 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
                 target_syllables.extend(tok_syl)
             if len(target_chars) != len(target_syllables):
                 errors.append(f"{target!r}: target has {len(target_chars)} Han chars but {len(target_syllables)} aligned syllables")
-            # Audio reference must be explicit and substantive.
+            # Audio reference must be explicit and substantive, unless the
+            # selection explicitly declares the missing recording (never
+            # silently substitute another clip).
             audio = card.get("audio", "")
             if not audio:
-                errors.append(f"card {idx} ({kind}) has no audio resource id: {target}")
+                if target in declared_missing:
+                    missing_card_recordings.append({
+                        "card": idx,
+                        "kind": kind,
+                        "target": target,
+                        "reason": declared_missing[target].get("reason", "declared missing recording"),
+                    })
+                else:
+                    errors.append(f"card {idx} ({kind}) has no audio resource id: {target}")
             else:
                 target_audio_expectations[audio] = target
         elif kind == "character":
@@ -338,7 +418,16 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
             # Punctuation-only differences are acceptable; content must match.
             norm = lambda s: re.sub(r"[，。！？、；：,.!?;:「」『』（）()\s]+", "", s)
             if norm(text) != norm(expected):
-                errors.append(f"audio text mismatch for {rid}: manifest {text!r} vs target {expected!r}")
+                relink = declared_relinks.get((rid, expected))
+                if relink and text == relink.get("sourceText"):
+                    relinks_used.append({
+                        "resourceId": rid,
+                        "word": expected,
+                        "sourceText": text,
+                        "reason": relink.get("reason", ""),
+                    })
+                else:
+                    errors.append(f"audio text mismatch for {rid}: manifest {text!r} vs target {expected!r}")
         url = e.get("url", "")
         rel = url.split("?", 1)[0]
         src = baseline_root / rel
@@ -354,13 +443,21 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
     # `zh:` segments are new Mandarin instructional narration generated with
     # the shared Azure narration pipeline; `yue:` segments must resolve to
     # existing shared Cantonese recordings (never generated here).
-    nar_manifest_path = HERE / "mandarin/narration/manifest.json"
-    nar_audio_dir = HERE / "mandarin/audio/narration"
+    if nar_manifest_path is None:
+        nar_manifest_path = HERE / "mandarin/narration/manifest.json"
+    if nar_audio_dir is None:
+        nar_audio_dir = HERE / "mandarin/audio/narration"
+    nar_manifest_path = Path(nar_manifest_path)
+    nar_audio_dir = Path(nar_audio_dir)
     nar_manifest = load_json(nar_manifest_path) if nar_manifest_path.is_file() else {"entries": []}
     nar_by_id = {e.get("resourceId"): e for e in nar_manifest.get("entries", []) if e.get("resourceId")}
     audio_by_text = {}
     for e in audio_entries:
         audio_by_text.setdefault(e.get("text", ""), []).append(e)
+    all_audio_by_text = {}
+    for e in baseline_entries:
+        all_audio_by_text.setdefault(e.get("text", ""), []).append(e)
+    extra_yue_audio = {}
     forbidden_cantonese_chars = set("唔該咩係佢邊識講聽謝見廣東話紐蘭晨嘅啲咗喺嚟冇乜")
     forbidden_targets = []
     for t in list(target_exprs) + list(selection.get("substitutionVariants", [])):
@@ -429,6 +526,18 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
                     narration_added_ids.add(rid)
             elif lang == "yue":
                 matches = audio_by_text.get(text, [])
+                if len(matches) > 1 and card.get("audio"):
+                    preferred = [e for e in matches if e.get("resourceId") == card.get("audio")]
+                    if len(preferred) == 1:
+                        matches = preferred
+                source = "derived"
+                if not matches:
+                    matches = all_audio_by_text.get(text, [])
+                    source = "baseline"
+                    if len(matches) > 1 and card.get("audio"):
+                        preferred = [e for e in matches if e.get("resourceId") == card.get("audio")]
+                        if len(preferred) == 1:
+                            matches = preferred
                 if len(matches) != 1:
                     errors.append(f"card {idx} yue segment must match exactly one existing Cantonese recording: {text!r} ({len(matches)} matches)")
                     continue
@@ -439,6 +548,19 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
                 base_entry = by_rid.get(rid)
                 if not base_entry or base_entry.get("text") != text:
                     errors.append(f"card {idx} yue segment not backed by shared baseline recording: {rid}")
+                if source == "baseline" and rid not in audio_files:
+                    url = entry.get("url", "")
+                    rel = url.split("?", 1)[0]
+                    src = baseline_root / rel
+                    if not src.is_file():
+                        errors.append(f"card {idx} yue extra recording file missing: {rel}")
+                    else:
+                        if rid not in audio_by_text.get(text, []):
+                            audio_by_text.setdefault(text, []).append(entry)
+                        if rid not in {e.get("resourceId") for e in audio_entries}:
+                            audio_entries.append(entry)
+                        audio_files[rid] = {"url": rel, "path": str(src), "text": text}
+                        extra_yue_audio[rid] = {"text": text, "url": rel}
                 plan_segments.append({"lang": "yue", "text": text, "audio": rid})
                 narration_yue_ids.append(rid)
             else:
@@ -526,9 +648,16 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
         },
         "entries": audio_entries,
     }
+    unapproved = sorted({str(e.get("resourceId", "")) for e in audio_entries
+                         if not e.get("approved") and not str(e.get("resourceId", "")).startswith("nar-zh-")})
     return {
         "errors": errors,
         "missingAudio": missing_audio,
+        "declaredMissingRecordings": missing_card_recordings,
+        "audioRelinksUsed": relinks_used,
+        "extraYueAudio": extra_yue_audio,
+        "unapprovedSharedAudio": unapproved,
+        "cardBlockCells": cell_count,
         "lexicon": lexicon,
         "manifest": manifest,
         "audioFiles": audio_files,
@@ -780,7 +909,16 @@ def symlink(target, link):
     os.symlink(str(target), str(link))
 
 
-def load_course_records(lesson_arg=None, selection_arg=None):
+def copy_independent(src, dst):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+    try:
+        os.chmod(dst, 0o644)
+    except OSError:
+        pass
+
+
+def load_course_records(lesson_arg=None, selection_arg=None, course_file=None):
     if lesson_arg or selection_arg:
         selection = load_json(selection_arg or DEFAULT_SELECTION)
         lesson_path = Path(lesson_arg or DEFAULT_LESSON).resolve()
@@ -799,21 +937,41 @@ def load_course_records(lesson_arg=None, selection_arg=None):
             "label": "第 1 课",
         }
         return course_meta, [{"entry": entry, "lessonPath": lesson_path, "selection": selection}]
-    data = load_json(COURSE_FILE)
+    course_path = Path(course_file).resolve() if course_file else COURSE_FILE
+    course_dir = course_path.parent
+    data = load_json(course_path)
     course_meta = {
         "courseId": data["courseId"],
         "courseTitle": data["courseTitle"],
         "unitTitle": data.get("unitTitle", "基础粤语会话"),
         "experiment": data.get("experiment", EXPERIMENT),
+        "build": data.get("build", BUILD_ID),
+        "courseFile": str(course_path),
+        "courseDir": str(course_dir),
     }
+    for key in ("mainUnits", "units", "defaultMainUnitId", "defaultUnitId"):
+        if key in data:
+            course_meta[key] = data[key]
     records = []
     for entry in data.get("lessons", []):
-        lesson_path = (HERE / "mandarin" / entry["lesson"]).resolve()
-        sel_path = (HERE / "mandarin" / entry["selection"]).resolve()
+        lesson_path = (course_dir / entry["lesson"]).resolve()
+        sel_path = (course_dir / entry["selection"]).resolve()
         selection = load_json(sel_path)
-        records.append({"entry": entry, "lessonPath": lesson_path, "selection": selection})
+        narration_root = entry.get("narrationRoot", "")
+        if Path(narration_root).is_absolute():
+            nar_dir = Path(narration_root)
+        else:
+            nar_dir = (course_dir / narration_root) if narration_root else course_dir
+        records.append({
+            "entry": entry,
+            "lessonPath": lesson_path,
+            "selection": selection,
+            "narrationDir": nar_dir,
+            "narrationManifest": nar_dir / "narration/manifest.json",
+            "narrationAudioDir": nar_dir / "audio/narration",
+        })
     if not records:
-        raise SystemExit("course.json contains no lessons")
+        raise SystemExit("course manifest contains no lessons")
     return course_meta, records
 
 
@@ -858,6 +1016,10 @@ def build_course_derived(course_meta, records, baseline_lexicon, baseline_manife
     merged_lex, char_glosses = prepare_course_lexicon(course_meta, records)
     all_errors = []
     missing_audio = []
+    declared_missing_recordings = []
+    audio_relinks_used = []
+    extra_yue_audio = []
+    unapproved_shared_audio = []
     combined_words = {}
     combined_lessons = {}
     combined_expressions = {}
@@ -866,6 +1028,16 @@ def build_course_derived(course_meta, records, baseline_lexicon, baseline_manife
     combined_narration_audio_files = {}
     narration_by_lesson = {}
     lesson_records = []
+    global_relinks = []
+    global_missing = []
+    for rec in records:
+        sel = rec["selection"]
+        for item in sel.get("audioRelink", []) or []:
+            if item not in global_relinks:
+                global_relinks.append(item)
+        for item in sel.get("missingRecordings", []) or []:
+            if item not in global_missing:
+                global_missing.append(item)
     for rec in records:
         entry = rec["entry"]
         selection = rec["selection"]
@@ -878,15 +1050,37 @@ def build_course_derived(course_meta, records, baseline_lexicon, baseline_manife
         eff = dict(selection)
         eff["lexicon"] = merged_lex
         eff["charGlosses"] = char_glosses
+        eff["audioRelink"] = global_relinks
+        eff["missingRecordings"] = global_missing
         eff["experiment"] = course_meta["experiment"]
         eff["_lessonPath"] = str(lesson_path)
-        derived = build_derived_data(lesson, eff, baseline_lexicon, baseline_manifest, baseline_root)
+        nar_dir = rec.get("narrationDir") or (HERE / "mandarin")
+        nar_manifest = rec.get("narrationManifest") or (nar_dir / "narration/manifest.json")
+        nar_audio_dir = rec.get("narrationAudioDir") or (nar_dir / "audio/narration")
+        derived = build_derived_data(lesson, eff, baseline_lexicon, baseline_manifest, baseline_root,
+                                     nar_manifest_path=nar_manifest, nar_audio_dir=nar_audio_dir)
         for e in derived["errors"]:
             all_errors.append(f"{entry['id']}: {e}")
         for m in derived["missingAudio"]:
             m2 = dict(m)
             m2["lessonId"] = entry["id"]
             missing_audio.append(m2)
+        for m in derived.get("declaredMissingRecordings", []):
+            m2 = dict(m)
+            m2["lessonId"] = entry["id"]
+            declared_missing_recordings.append(m2)
+        for m in derived.get("audioRelinksUsed", []):
+            m2 = dict(m)
+            m2["lessonId"] = entry["id"]
+            audio_relinks_used.append(m2)
+        for rid, info in derived.get("extraYueAudio", {}).items():
+            m2 = dict(info)
+            m2["resourceId"] = rid
+            m2["lessonId"] = entry["id"]
+            extra_yue_audio.append(m2)
+        for rid in derived.get("unapprovedSharedAudio", []):
+            if rid not in unapproved_shared_audio:
+                unapproved_shared_audio.append(rid)
         for w in derived["lexicon"]["words"]:
             wid = w["id"]
             if wid in combined_words:
@@ -917,6 +1111,7 @@ def build_course_derived(course_meta, records, baseline_lexicon, baseline_manife
             "selection": selection,
             "lesson": lesson,
             "lessonPath": lesson_path,
+            "narrationDir": nar_dir,
             "source": lesson["source"],
             "bundleHash": fnv1a32(lesson["source"]),
             "lessonSha256": sha256_file(lesson_path),
@@ -987,6 +1182,10 @@ def build_course_derived(course_meta, records, baseline_lexicon, baseline_manife
     return {
         "errors": all_errors,
         "missingAudio": missing_audio,
+        "declaredMissingRecordings": declared_missing_recordings,
+        "audioRelinksUsed": audio_relinks_used,
+        "extraYueAudio": extra_yue_audio,
+        "unapprovedSharedAudio": sorted(unapproved_shared_audio),
         "lexicon": combined_lexicon,
         "manifest": combined_manifest,
         "audioFiles": combined_audio_files,
@@ -998,23 +1197,49 @@ def build_course_derived(course_meta, records, baseline_lexicon, baseline_manife
     }
 
 
+def hardlink_file(src, dst):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists() or dst.is_symlink():
+        dst.unlink()
+    os.link(str(src), str(dst))
+
+
+def hardlink_tree(src, dst):
+    for base_dir, dirs, files in os.walk(src):
+        rel = Path(base_dir).relative_to(src)
+        (dst / rel).mkdir(parents=True, exist_ok=True)
+        for name in files:
+            s = Path(base_dir) / name
+            d = dst / rel / name
+            if d.exists() or d.is_symlink():
+                d.unlink()
+            os.link(str(s), str(d))
+
+
 def build_preview(course_meta, derived, baseline_root, ui_dir, preview_root):
-    if preview_root.exists():
-        backup = preview_root.with_name(preview_root.name + ".old." + str(int(time.time())))
-        preview_root.rename(backup)
-        shutil.rmtree(backup, ignore_errors=True)
+    build_id = course_meta.get("build", BUILD_ID)
+    preview_root.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=".glon-mandarin-preview-", dir=str(preview_root.parent)))
     try:
-        for rel in ["glon.wasm", "glon-constrained.wasm", "libs", "fonts", "characters",
-                    "script-map.json", "language-profiles.json", "style.css", "register-sw.js"]:
+        # Immutable assets are shared by hard link; mutable shared scripts and
+        # configuration are independent copies (mutable-inode isolation rule).
+        for rel in ["glon.wasm", "glon-constrained.wasm", "libs", "fonts", "characters"]:
             src = baseline_root / rel
             if not src.exists():
                 raise ValueError(f"baseline asset missing: {src}")
-            symlink(src, staging / rel)
+            if src.is_dir():
+                hardlink_tree(src, staging / rel)
+            else:
+                hardlink_file(src, staging / rel)
+        for rel in ["script-map.json", "language-profiles.json", "style.css", "register-sw.js"]:
+            src = baseline_root / rel
+            if not src.exists():
+                raise ValueError(f"baseline asset missing: {src}")
+            copy_independent(src, staging / rel)
         student = staging / "student"
         student.mkdir()
         for rel in ["style.css", "learner.js", "scheduler.js", "scheduler.glon"]:
-            symlink(baseline_root / "student" / rel, student / rel)
+            copy_independent(baseline_root / "student" / rel, student / rel)
 
         audio_dir = staging / "audio"
         audio_dir.mkdir()
@@ -1023,14 +1248,14 @@ def build_preview(course_meta, derived, baseline_root, ui_dir, preview_root):
             name = Path(info["url"]).name
             dest = audio_dir / name
             if not dest.exists():
-                symlink(Path(info["path"]), dest)
+                hardlink_file(Path(info["path"]), dest)
         for info in derived["narrationAudioFiles"].values():
             dest = audio_dir / Path(info["url"]).name
             shutil.copyfile(info["path"], dest)
 
         cards_dir = staging / "bundles" / "cards"
         cards_dir.mkdir(parents=True)
-        symlink(baseline_root / "bundles" / "cards" / "emit-min.glon", cards_dir / "emit-min.glon")
+        copy_independent(baseline_root / "bundles" / "cards" / "emit-min.glon", cards_dir / "emit-min.glon")
         prog_src = (baseline_root / "bundles" / "cards" / "progressive-engine.glon").read_text(encoding="utf-8")
         prog_out = prog_src
         for old, new in PROGRESSIVE_REPLACEMENTS:
@@ -1053,10 +1278,10 @@ def build_preview(course_meta, derived, baseline_root, ui_dir, preview_root):
         (staging / "host.js").write_text(host_out, encoding="utf-8")
         (student / "app.js").write_text(app_out, encoding="utf-8")
 
-        version = (ui_dir / "version.js").read_text(encoding="utf-8").replace("__BUILD__", BUILD_ID)
+        version = (ui_dir / "version.js").read_text(encoding="utf-8").replace("__BUILD__", build_id)
         (staging / "version.js").write_text(version, encoding="utf-8")
         sw_src = (baseline_root / "sw.js").read_text(encoding="utf-8")
-        sw_out = re.sub(r'const VERSION = "[^"]*";', f'const VERSION = "{BUILD_ID}";', sw_src, count=1)
+        sw_out = re.sub(r'const VERSION = "[^"]*";', f'const VERSION = "{build_id}";', sw_src, count=1)
         if sw_out == sw_src:
             raise ValueError("could not replace sw.js VERSION")
         sw_old_cache = """async function cacheFirst(req) {
@@ -1089,9 +1314,9 @@ def build_preview(course_meta, derived, baseline_root, ui_dir, preview_root):
         sw_out = sw_out.replace(sw_old_cache, sw_new_cache, 1)
         (staging / "sw.js").write_text(sw_out, encoding="utf-8")
 
-        preview_html = (ui_dir / "preview.html").read_text(encoding="utf-8").replace("__BUILD__", BUILD_ID)
+        preview_html = (ui_dir / "preview.html").read_text(encoding="utf-8").replace("__BUILD__", build_id)
         (staging / "preview.html").write_text(preview_html, encoding="utf-8")
-        student_html = (ui_dir / "student-index.html").read_text(encoding="utf-8").replace("__BUILD__", BUILD_ID)
+        student_html = (ui_dir / "student-index.html").read_text(encoding="utf-8").replace("__BUILD__", build_id)
         (student / "index.html").write_text(student_html, encoding="utf-8")
         (staging / "index.html").write_text(
             "<!doctype html><html lang=\"zh-Hans\"><head><meta charset=\"utf-8\">"
@@ -1102,48 +1327,82 @@ def build_preview(course_meta, derived, baseline_root, ui_dir, preview_root):
             encoding="utf-8",
         )
 
-        curriculum_lessons = []
+        curriculum_lessons_by_id = {}
         total_targets = 0
         for rec in derived["lessonRecords"]:
             entry = rec["entry"]
             selection = rec["selection"]
             total_targets += len(selection["targetExpressions"])
-            curriculum_lessons.append({
+            curriculum_lessons_by_id[entry["id"]] = {
                 "id": entry["id"],
                 "title": entry["title"],
                 "bundle": entry["bundle"],
                 "label": entry["label"],
-            })
-        curriculum = {
-            "course": {
-                "id": course_meta["courseId"],
-                "title": course_meta["courseTitle"],
-                "language": "粤语",
-                "targetLanguage": "yue",
-            },
-            "defaultMainUnitId": "main-1",
-            "defaultUnitId": "unit-1",
-            "mainUnits": [
-                {"id": "main-1", "number": 1, "title": course_meta["courseTitle"], "status": "preview"}
-            ],
-            "units": [
-                {
-                    "id": "unit-1",
-                    "mainUnitId": "main-1",
-                    "number": 1,
-                    "title": course_meta["unitTitle"],
-                    "status": "preview",
-                    "lessons": curriculum_lessons,
-                }
-            ],
-            "preview": {
-                "experiment": course_meta["experiment"],
-                "courseId": course_meta["courseId"],
-                "lessons": len(curriculum_lessons),
-                "targetExpressions": total_targets,
-                "narration": "Mandarin instructional narration + shared Cantonese target audio",
-            },
-        }
+            }
+        if course_meta.get("units") and course_meta.get("mainUnits"):
+            main_units = course_meta["mainUnits"]
+            units = []
+            for unit in course_meta["units"]:
+                unit_out = {k: v for k, v in unit.items() if k != "lessonIds"}
+                unit_out["lessons"] = [curriculum_lessons_by_id[lid] for lid in unit.get("lessonIds", []) if lid in curriculum_lessons_by_id]
+                for lid in unit.get("lessonIds", []):
+                    if lid not in curriculum_lessons_by_id:
+                        raise ValueError(f"curriculum unit references unknown lesson {lid}")
+                units.append(unit_out)
+            used = {lesson["id"] for unit in units for lesson in unit.get("lessons", [])}
+            missing = [lid for lid in curriculum_lessons_by_id if lid not in used]
+            if missing:
+                raise ValueError(f"curriculum omits lessons: {missing}")
+            curriculum = {
+                "course": {
+                    "id": course_meta["courseId"],
+                    "title": course_meta["courseTitle"],
+                    "language": "粤语",
+                    "targetLanguage": "yue",
+                },
+                "defaultMainUnitId": course_meta.get("defaultMainUnitId", main_units[0]["id"]),
+                "defaultUnitId": course_meta.get("defaultUnitId", units[0]["id"]),
+                "mainUnits": main_units,
+                "units": units,
+                "preview": {
+                    "experiment": course_meta["experiment"],
+                    "courseId": course_meta["courseId"],
+                    "lessons": len(curriculum_lessons_by_id),
+                    "targetExpressions": total_targets,
+                    "narration": "Mandarin instructional narration + shared Cantonese target audio",
+                },
+            }
+        else:
+            curriculum = {
+                "course": {
+                    "id": course_meta["courseId"],
+                    "title": course_meta["courseTitle"],
+                    "language": "粤语",
+                    "targetLanguage": "yue",
+                },
+                "defaultMainUnitId": "main-1",
+                "defaultUnitId": "unit-1",
+                "mainUnits": [
+                    {"id": "main-1", "number": 1, "title": course_meta["courseTitle"], "status": "preview"}
+                ],
+                "units": [
+                    {
+                        "id": "unit-1",
+                        "mainUnitId": "main-1",
+                        "number": 1,
+                        "title": course_meta["unitTitle"],
+                        "status": "preview",
+                        "lessons": list(curriculum_lessons_by_id.values()),
+                    }
+                ],
+                "preview": {
+                    "experiment": course_meta["experiment"],
+                    "courseId": course_meta["courseId"],
+                    "lessons": len(curriculum_lessons_by_id),
+                    "targetExpressions": total_targets,
+                    "narration": "Mandarin instructional narration + shared Cantonese target audio",
+                },
+            }
         write_json(student / "curriculum.json", curriculum)
 
         for rec in derived["lessonRecords"]:
@@ -1158,7 +1417,8 @@ def build_preview(course_meta, derived, baseline_root, ui_dir, preview_root):
                 "cards": derived["narrationByLesson"][entry["id"]],
             }
             write_json(staging / "narration" / (entry["id"] + ".json"), narration)
-            write_json(HERE / "mandarin/narration" / (entry["id"] + ".json"), narration)
+            nar_dir = rec.get("narrationDir") or (HERE / "mandarin")
+            write_json(nar_dir / "narration" / (entry["id"] + ".json"), narration)
             write_json(staging / "prompt-roles" / (entry["id"] + ".json"), {
                 "schema": "glon-prompt-roles",
                 "version": 1,
@@ -1191,7 +1451,7 @@ def build_preview(course_meta, derived, baseline_root, ui_dir, preview_root):
         write_json(staging / "deploy-meta.json", {
             "status": "evaluation-prototype",
             "experiment": course_meta["experiment"],
-            "build": BUILD_ID,
+            "build": build_id,
             "courseId": course_meta["courseId"],
             "lessonId": derived["lessonRecords"][0]["entry"]["id"] if len(derived["lessonRecords"]) == 1 else "course",
             "bundleHash": derived["lessonRecords"][0]["bundleHash"],
@@ -1205,10 +1465,18 @@ def build_preview(course_meta, derived, baseline_root, ui_dir, preview_root):
         })
 
         (staging / ".glon-mandarin-preview").write_text(course_meta["experiment"] + "\n", encoding="utf-8")
-        preview_root.parent.mkdir(parents=True, exist_ok=True)
+        old = None
         if preview_root.exists():
-            preview_root.rename(preview_root.with_name(preview_root.name + ".old." + str(int(time.time()))))
+            old = preview_root.with_name(preview_root.name + ".old." + str(int(time.time())))
+            preview_root.rename(old)
+        if old is not None:
+            # Clean any older leftover backups only after the new tree is staged.
+            for stale in preview_root.parent.glob(preview_root.name + ".old.*"):
+                if stale != old and stale.is_dir():
+                    shutil.rmtree(stale, ignore_errors=True)
         staging.rename(preview_root)
+        if old is not None:
+            shutil.rmtree(old, ignore_errors=True)
     finally:
         if staging.exists():
             shutil.rmtree(staging, ignore_errors=True)
@@ -1217,6 +1485,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--lesson", default="")
     ap.add_argument("--selection", default="")
+    ap.add_argument("--course", default="", help="optional course manifest (default mandarin/course.json)")
     ap.add_argument("--baseline", default=str(DEFAULT_BASELINE))
     ap.add_argument("--preview-root", default=str(DEFAULT_PREVIEW_ROOT))
     ap.add_argument("--ui-dir", default=str(DEFAULT_UI))
@@ -1227,7 +1496,8 @@ def main(argv=None):
     baseline_root = Path(args.baseline).resolve()
     baseline_lexicon = load_json(baseline_root / "lexicon.json")
     baseline_manifest = load_json(baseline_root / "audio/manifest.json")
-    course_meta, records = load_course_records(args.lesson or None, args.selection or None)
+    course_meta, records = load_course_records(args.lesson or None, args.selection or None,
+                                               args.course or None)
     derived = build_course_derived(course_meta, records, baseline_lexicon, baseline_manifest, baseline_root)
     if derived["errors"]:
         sys.stderr.write("MANDARIN_VALIDATION_FAILED\n")
@@ -1252,6 +1522,7 @@ def main(argv=None):
             "bundle": entry["bundle"],
             "cards": len(lesson["cards"]),
             "cardKinds": kinds,
+            "cardBlockCells": d.get("cardBlockCells"),
             "targetExpressions": len(selection["targetExpressions"]),
             "substitutionVariants": len(selection.get("substitutionVariants", [])),
             "alignedSlides": len(d["lessonPhrases"]),
@@ -1264,11 +1535,17 @@ def main(argv=None):
             "cantoneseSegments": d["narrationStats"]["cantoneseSegments"],
             "cantoneseUniqueClips": d["narrationStats"]["cantoneseUniqueClips"],
             "mandarinBytes": d["narrationStats"]["mandarinBytes"],
+            "declaredMissingRecordings": d.get("declaredMissingRecordings", []),
+            "audioRelinksUsed": d.get("audioRelinksUsed", []),
+            "extraYueAudioUsed": len(d.get("extraYueAudio", {})),
+            "unapprovedSharedAudioCount": len(d.get("unapprovedSharedAudio", [])),
         })
+    build_id = course_meta.get("build", BUILD_ID)
     report = {
         "schema": "glon-mandarin-validation",
         "experiment": course_meta["experiment"],
-        "build": BUILD_ID,
+        "build": build_id,
+        "courseManifest": course_meta.get("courseFile", ""),
         "courseId": course_meta["courseId"],
         "courseTitle": course_meta["courseTitle"],
         "lessonCount": len(lesson_reports),
@@ -1282,6 +1559,11 @@ def main(argv=None):
         "requiredAudioResources": len(derived["audioFiles"]),
         "audioFilesLinked": len(derived["audioFiles"]),
         "missingAudio": derived["missingAudio"],
+        "declaredMissingRecordings": derived.get("declaredMissingRecordings", []),
+        "audioRelinksUsed": derived.get("audioRelinksUsed", []),
+        "extraYueAudio": derived.get("extraYueAudio", []),
+        "unapprovedSharedAudioCount": len(derived.get("unapprovedSharedAudio", [])),
+        "unapprovedSharedAudioResources": derived.get("unapprovedSharedAudio", []),
         "narrationCards": ns["cardsWithNarration"],
         "narrationTotalSegments": ns["totalSegments"],
         "mandarinNarrationSegments": ns["mandarinSegments"],
@@ -1298,13 +1580,16 @@ def main(argv=None):
         "mandarinPronunciationOfCantoneseTargetSegments": 0,
         "baseline": str(baseline_root),
         "checks": [
-            "per-lesson card count in 25..40",
-            "per-lesson target expressions in 8..12 and all introduced",
+            "per-lesson card count in 25..65",
+            "runtime card block cell count at or below the frozen parser cap of 511 (narrate directives stripped)",
+            "every runtime string literal is at most 512 UTF-8 bytes (frozen parser string cap)",
+            "per-lesson target expressions in 8..14 and all introduced",
             "course lexicon ids/surfaces unique across selections with consistent readings/glosses",
             "all Han characters covered by lexicon tokens with Jyutping 1-6",
             "syllable count equals Han character count for every entry/target",
             "alignment tokens concatenate exactly to every card target",
             "every target/lexicon audio resource exists in shared manifest with matching text",
+            "missing/unapproved Cantonese recordings are declared or reported, never silently substituted",
             "every audio file exists on disk",
             "Simplified Chinese instruction fields present; no untranslated English prose",
             "every card has Mandarin narration; no en segments; max 8 segments per card",
@@ -1325,7 +1610,7 @@ def main(argv=None):
               f"({report['mandarinNarrationUniqueClips']} Mandarin clips), 0 missing")
         return 0
     build_preview(course_meta, derived, baseline_root, Path(args.ui_dir).resolve(), Path(args.preview_root).resolve())
-    print(f"MANDARIN_BUILD_OK: {args.preview_root} build={BUILD_ID} lessons={report['lessonCount']} cards={report['cards']} "
+    print(f"MANDARIN_BUILD_OK: {args.preview_root} build={build_id} lessons={report['lessonCount']} cards={report['cards']} "
           f"targets={report['targetExpressions']} shared_audio={report['requiredAudioResources']} "
           f"narration_segments={report['narrationTotalSegments']} mandarin_clips={report['mandarinNarrationUniqueClips']} missing=0")
     return 0
