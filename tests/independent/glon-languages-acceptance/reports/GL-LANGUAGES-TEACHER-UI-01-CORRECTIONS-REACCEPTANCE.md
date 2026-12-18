@@ -196,3 +196,45 @@ New files in `tests/independent/glon-languages-acceptance/teacher-ui-01/`:
 - **Logs and screenshots:** `evidence-r2/` holds the VPS logs, the backup checksums and `STAT` (no
   database), and the 320 px screenshots.
 - **Credentials:** none are stored. Everything was scanned for the stack password.
+
+## 9. Addendum — deployment-procedure corrections `b211937d` (2026-12-18)
+
+DeepSeek `teacher-ui-01` at `b211937d8e5db3c67639eedf8c8e7a5e866b8686` is one commit on `6a46548e`. It came
+from the VPS repository as a bundle `teacher-ui-01 ^6a46548e`, sha256 `f667b08c…`.
+
+**Application files are unchanged.** `git diff 6a46548e b211937d -- docs/design/teacher-ui-01/candidate`
+is empty, so the overlay hashes stay app `9253d0c3…`, `teacher.html` `5e6e825d…` and `progress.html`
+`832b3494…`. Outside `docs/design/teacher-ui-01/` the commit changes only `GLON-ARCHITECTURE-MEMORY.md`,
+`MEMORY.md` and the design document.
+
+**Procedure corrections, all verified:**
+
+| # | Correction in `DEPLOYMENT.md` | Verified |
+|---|---|---|
+| D1 | The preflight integrity check uses python3 `sqlite3` read-only (`…?mode=ro`). The backup source is also opened read-only. | yes |
+| D2 | Rollback moves `teacher.html` to `$BK/teacher.html.removed-by-rollback.$STAMP`, or restores a pre-existing page; no `rm`. | yes |
+| D3 | The legacy student list and progress are captured into `$BK` before installing, and compared after the restart, before the student smoke test. | yes, see below |
+| D4 | `systemctl --user` only, for show, restart and is-active. The unit is documented as a **user** unit, with no `sudo` fallback. | yes |
+| D5 | `git archive 6a46548e` is preferred to the working tree. The production values are documented. | yes |
+
+**Testing D3.** The D3 comparison requires every whole student object to be identical, not just names and
+order. I ran the procedure's own comparison code, extracted verbatim from `b211937d`, on the isolated
+stack:
+
+- **Before:** Pilot-12 app `5f2f56bb` on the 100-student synthetic database.
+- **After:** candidate `9253d0c3` on an identical copy of that database.
+- **Result:** "teacher listings before/after identical (legacy fields/rows)", across all 78 students and
+  their progress. A correct deployment therefore passes D3; only a real data or format change would fail it.
+
+**Notes:**
+
+- The D3 captures go through `TEACHER_API_BASE` with `TEACHER_CURL_CONFIG`. To keep credentials off the
+  disk, pass the config by process substitution (`--config <(…)`) rather than as a file.
+- A genuine student saving progress between the two captures would make the progress comparison fail. In
+  that case, look at the difference rather than rolling back straight away.
+- **Teacher guides.** `b211937d` adds a second guide at `docs/design/teacher-ui-01/teacher-guide/`, which
+  cites this one. Keep one canonical copy, `integrations/glon-languages-tutorial/teacher-guide/README.md`
+  (beside the student tutorial), so the two cannot drift.
+
+**Verdict:** the D1–D4 corrections are **ACCEPTED**, and `b211937d` is ready for operator-approved
+deployment.
