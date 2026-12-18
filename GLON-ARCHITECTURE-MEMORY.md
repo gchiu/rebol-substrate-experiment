@@ -267,7 +267,7 @@ student and a nested block response body flattened once by the host; a
 browser metrics: `docs/design/GL-LANGUAGES-TEACHER-UI-01.md`; raw data under
 `docs/design/teacher-ui-01/evidence/`.
 
-**[FINDING / PROPOSAL — separate architectural investigation required] 2026-12-18 — application function-site headroom.**
+**[FINDING / PROPOSAL — separate architectural investigation required] 2026-12-18 — application function-site and top-level block headroom.**
 Independent acceptance of `teacher-ui-01` at `9869d40a` measured only **3 of
 the 640 server-profile function sites free** (637 used) in both the Pilot-12
 baseline and the candidate; adding 4 or more `func` literals fails load with
@@ -275,11 +275,25 @@ baseline and the candidate; adding 4 or more `func` literals fails load with
 application/library composition pressure on `SITE_CAP=640`, not a reason to
 raise runtime limits incidentally. The targeted corrections reuse the
 existing `app/db-bind` helper and reduce `func` literals in the candidate app
-from 560 to 557 (net −3; expected ~6 free), still very tight. Do not add new
-function-heavy application features without a capacity review; investigate
-separately (app-level function consolidation, shared library helpers, or a
-deliberate parser/closure/capacity proposal under the resource-limit policy).
-Runtime limits/`SITE_CAP` were not changed for the teacher UI corrections.
+from 560 to 557 (net −3; acceptance Round 2 measured 6 free), still very
+tight.
+
+**[FINDING / PROPOSAL — separate architectural investigation required] 2026-12-18 — top-level block 511-element limit.**
+A second application-capacity limit is independent of function sites: the
+single top-level block has a hard **511-element cap** (load fails with
+`parse error: too_large`). Independent acceptance measured only
+**14–15 free top-level elements** in every build (Pilot-12 baseline,
+`9869d40a` and `6a46548e`); only three more top-level `name: func` definitions
+fit, and the fourth fails at load with `parse error: too_large` (caught by the
+start check). New helpers must therefore go into a nested block/context or
+replace existing definitions rather than being appended at top level.
+
+Do not add new function-heavy or top-level-definition-heavy application
+features without a capacity review. Investigate both limits separately
+(app-level/nested block consolidation, shared library helpers, or a deliberate
+parser/closure/capacity proposal under the resource-limit policy). Runtime
+limits, `SITE_CAP` and the 511-element block limit were not changed for the
+Teacher UI corrections.
 
 ## 7. Vocabularies and experiments (status)
 

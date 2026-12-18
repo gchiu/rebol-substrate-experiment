@@ -42,6 +42,7 @@ Preserved invariants verified in this work:
 | Desktop/mobile browser acceptance | `tests/teacher-ui-01/browser_test.js` |
 | Targeted correction regression checks | `tests/teacher-ui-01/corrections_test.py` |
 | Minimal application-only deployment/recovery procedure | `docs/design/teacher-ui-01/DEPLOYMENT.md` |
+| Illustrated teacher guide (release documentation) | `docs/design/teacher-ui-01/teacher-guide/README.md` |
 | Prepared trusted-edge Caddy snippet | `docs/design/teacher-ui-01/preview/preview.canto.tungjung.nz.caddy` |
 | Prepared root-Caddyfile route helper | `docs/design/teacher-ui-01/preview/prepare-teacher-ui-caddy-route.py` |
 | Screenshots and measurement JSON | `docs/design/teacher-ui-01/evidence/` |
@@ -156,9 +157,17 @@ report at `9869d40a`:
   the query/response architecture; the same N=100 benchmark environment was
   reused.
 - **Deployment:** minimal application-only deploy/rollback procedure prepared at
-  `docs/design/teacher-ui-01/DEPLOYMENT.md` (three overlay files, backup/
-  integrity, controlled restart, smoke, app-only rollback preserving DB/runtime/
-  student files). Not executed; operator approval required.
+  `docs/design/teacher-ui-01/DEPLOYMENT.md` (three overlay files, Python
+  sqlite3 integrity/backup — no sqlite3 CLI, pre/post teacher-listing records
+  for comparison, `systemctl --user` only for `glon-accounts-staging.service`,
+  backup-retained rollback of `teacher.html`, app-only rollback preserving
+  DB/runtime/student files). Not executed; operator approval required.
+- **Illustrated teacher guide:** included in release documentation at
+  `docs/design/teacher-ui-01/teacher-guide/README.md` with 13 illustrations
+  covering search/filters/sort/pages, password reset (linking the student
+  tutorial `#password`), primary class, supplementary access, disable/enable,
+  classes, progress and phone use; it is documentation only, not part of the
+  three-file overlay.
 
 ## 5. Isolated preview (loopback only)
 
@@ -349,13 +358,17 @@ files were deleted. `/tmp` remained ~24% used; `/` had ~13 GB free.
   `per_page <= 100`. A future change to the legacy default/fallback paging
   should be an explicit backward-compatibility decision, not an incidental
   change.
-- Independent acceptance measured only 3 of the 640 server-profile function
-  sites free (637/640) in both baseline and accepted candidate; adding 4+ new
-  `func` literals fails load with `site_table_full`. The corrected app reduces
-  literals 560→557 (net −3) by reusing `app/db-bind`, but headroom remains
-  small. This is recorded in `GLON-ARCHITECTURE-MEMORY.md` for separate
-  architectural investigation; future work must preserve/re-measure
-  parse/load and avoid new function sites blindly.
+- Independent acceptance measured two application-capacity limits:
+  (a) only 3 of the 640 server-profile function sites free (637/640) in both
+  baseline and accepted candidate; adding 4+ new `func` literals fails load
+  with `site_table_full` (corrected app reduces literals 560→557, net −3, via
+  existing `app/db-bind`); and (b) only 14–15 free elements in the single
+  top-level block's hard 511-element cap, so only three more top-level
+  `name: func` definitions fit and the fourth fails load with
+  `parse error: too_large`. Both limits are recorded in
+  `GLON-ARCHITECTURE-MEMORY.md` for separate architectural investigation;
+  future work must preserve/re-measure parse/load, avoid new function sites
+  blindly and put new helpers in nested blocks/contexts or replace definitions.
 - The fallback fixture preview on 9511/9513 is a test aid; only the primary
   preview on 9501/9503 is the intended isolated teacher preview.
 

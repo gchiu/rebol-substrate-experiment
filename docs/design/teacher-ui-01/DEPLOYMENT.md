@@ -50,16 +50,32 @@ PROD_ROOT=${PROD_ROOT:?set live Glon Languages application root}
 WEB=${PROD_WEB:-$PROD_ROOT/web}
 APP=${PROD_APP:?set live app9457.glon path}
 DB=${PROD_DB:?set live accounts.db path}
-SERVICE=${SERVICE:?set live service unit name}
+SERVICE=${SERVICE:?set live user service unit name}
+TEACHER_API_BASE=${TEACHER_API_BASE:?set LIVE TEACHER API BASE FROM OPERATOR RECORD}
+TEACHER_CURL_CONFIG=${TEACHER_CURL_CONFIG:?set mode-0600 curl config with teacher auth}
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
 BK=${BACKUP_DIR:-/home/graham/glon-languages/backups}/teacher-ui-01-$STAMP
 ```
 
+Current Pilot-12 production values confirmed by independent acceptance
+(operator must still verify before running): `PROD_ROOT=/var/tmp/glon-card-accounts-stage`,
+`APP=$PROD_ROOT/app9457.glon`, `WEB=$PROD_ROOT/web`,
+`DB=$PROD_ROOT/private-card-accounts/accounts.db`,
+`SERVICE=glon-accounts-staging.service` (a **user** systemd unit; use
+`systemctl --user` consistently).
+
+Use committed overlay files (prefer `git archive 6a46548e` from the
+`teacher-ui-01` branch), not a mutable working tree. `TEACHER_CURL_CONFIG` is
+a mode-0600 curl config file supplying the operator's existing live teacher
+authentication (and any internal header required by the operator-confirmed
+`TEACHER_API_BASE`); never put credentials on a command line or in logs.
+
 Confirm the target is the live Pilot-12 service (not staging/preview) from the
-unit's `ExecStart`, `systemctl show ... -p MainPID -p ActiveState -p NRestarts`,
+unit's `ExecStart`, `systemctl --user show "$SERVICE" -p MainPID -p ActiveState -p NRestarts`,
 `ss -ltnp` and `/proc/<PID>/cwd`; record the current main PID and service
 state. Then verify hashes, targeted branch/commit, and free disk/SQLite
-integrity:
+integrity using Python's built-in `sqlite3` module (the `sqlite3` command-line
+utility is not installed on the VPS):
 
 ```sh
 sha256sum "$CAND/app9457.glon" \
@@ -78,7 +94,18 @@ test "$(sha256sum "$APP" | awk '{print $1}')" = \
 # Confirm only expected mutable/immutable state and enough free space:
 df -h / "$PROD_ROOT"
 stat -c '%U:%G %a %h %n' "$APP" "$WEB/classroom/progress.html" 2>/dev/null || true
-sqlite3 "$DB" 'PRAGMA integrity_check;'
+python3 - "$DB" <<'PY'
+import sqlite3, sys
+from pathlib import Path
+uri = Path(sys.argv[1]).resolve().as_uri() + "?mode=ro"
+con = sqlite3.connect(uri, uri=True, timeout=30)
+try:
+    row = con.execute("PRAGMA integrity_check").fetchone()
+    assert row and row[0] == "ok", row
+    print("integrity_check:", row[0])
+finally:
+    con.close()
+PY
 ```
 
 The corrected app has **557** `func` literals (three fewer than the accepted
@@ -94,10 +121,12 @@ mkdir -p "$BK"
 cp -a "$APP" "$BK/app9457.glon.pre"
 cp -a "$WEB/classroom/progress.html" "$BK/progress.html.pre" 2>/dev/null || true
 [ -e "$WEB/classroom/teacher.html" ] && cp -a "$WEB/classroom/teacher.html" "$BK/teacher.html.pre" || true
-# Consistent SQLite backup using the SQLite backup API (do not copy live WAL files):
+# Consistent SQLite backup using Python's built-in sqlite3 module and backup API
+# (no sqlite3 CLI; do not copy live WAL files):
 python3 - "$DB" "$BK/accounts.db" <<'PY'
 import sqlite3, sys
-src = sqlite3.connect(sys.argv[1], timeout=30)
+from pathlib import Path
+src = sqlite3.connect(Path(sys.argv[1]).resolve().as_uri() + "?mode=ro", uri=True, timeout=30)
 dst = sqlite3.connect(sys.argv[2])
 with dst:
     src.backup(dst)
@@ -105,8 +134,19 @@ dst.execute("PRAGMA journal_mode=DELETE")
 assert dst.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
 dst.close(); src.close()
 PY
+# Record the existing legacy teacher listings before any install (for comparison in step 4):
+curl --fail --silent --show-error --config "$TEACHER_CURL_CONFIG" \
+     -H 'Accept: application/json' \
+     -o "$BK/teacher-students.before.json" \
+     "$TEACHER_API_BASE/api/teacher/students"
+curl --fail --silent --show-error --config "$TEACHER_CURL_CONFIG" \
+     -H 'Accept: application/json' \
+     -o "$BK/teacher-progress.before.json" \
+     "$TEACHER_API_BASE/api/teacher/progress"
 sha256sum "$APP" "$WEB/classroom/progress.html" "$BK/app9457.glon.pre" \
-          "$BK/progress.html.pre" "$BK/accounts.db" | tee "$BK/SHA256SUMS"
+          "$BK/progress.html.pre" "$BK/accounts.db" \
+          "$BK/teacher-students.before.json" "$BK/teacher-progress.before.json" \
+          | tee "$BK/SHA256SUMS"
 stat -c '%a %s %n' "$BK" "$BK"/* | tee "$BK/STAT"
 ```
 
@@ -148,18 +188,18 @@ is the new optional overview/students/classes/progress page.
 ## 5. Controlled service restart and smoke checks
 
 The Glon app is loaded at process start, so the operator restarts only the
-live service after installation and waits for it to become active. Use the
-unit's normal controlled restart (and preserve `NRestarts` expectations/record
-the reason in the deployment record); if the service is a user unit use
-`systemctl --user`, otherwise `sudo systemctl`.
+live user service after installation and waits for it to become active. The
+classroom service is a **user** systemd unit; use `systemctl --user`
+consistently (no system-level `systemctl` fallback). Record the reason for the
+restart and preserve `NRestarts` expectations in the deployment record.
 
 ```sh
 systemctl --user show "$SERVICE" -p MainPID -p ActiveState -p NRestarts \
-  -p ExecStart 2>/dev/null || sudo systemctl show "$SERVICE" -p MainPID -p ActiveState -p NRestarts -p ExecStart
-# restart the exact live unit (method per operator record):
-systemctl --user restart "$SERVICE" 2>/dev/null || sudo systemctl restart "$SERVICE"
+  -p ExecStart
+# Controlled restart of the exact live user unit:
+systemctl --user restart "$SERVICE"
 sleep 2
-systemctl --user is-active "$SERVICE" 2>/dev/null || sudo systemctl is-active "$SERVICE"
+systemctl --user is-active "$SERVICE"
 ```
 
 Smoke (use loopback/internal teacher header only where the operator record
@@ -178,22 +218,55 @@ authorises it; never print credentials or tokens):
      Pilot-12 population (legacy shape/rows);
    - `GET /api/teacher/progress?per_page=25&page=1` returns 200;
    - malformed/overflow `page`/`per_page` and NUL/over-long `q` return 400.
-4. Student-facing read/save smoke (using the operator-approved existing account
+4. Run the teacher-listing before/after comparison in the block below (capture
+   the post-deploy listings before any student save smoke, so no data change
+   can account for a difference). The additive fields (`q`, `course_id`,
+   `sort`, `order`, `page`, `per_page`, `matched`, `pages` on list; `matched`,
+   `page`, `per_page`, `pages` on progress) may be present after deployment,
+   but the legacy fields and student rows/order must be identical.
+5. Student-facing read/save smoke (using the operator-approved existing account
    or non-destructive synthetic check; do not create/alter genuine student
    accounts without approval): student page loads, sign-in/save/sync works,
    existing progress and session behaviour are preserved.
-5. Verify database integrity, row counts and backup hash are unchanged by the
-   app overlay; record post-deploy file hashes and timings.
-6. If the trusted `/experimental/teacher-ui-01/` path is also being activated,
+6. Verify database integrity with Python's `sqlite3` module, and verify row
+   counts and backup hash are unchanged by the app overlay; record post-deploy
+   file hashes and timings.
+7. If the trusted `/experimental/teacher-ui-01/` path is also being activated,
    do that separately with the prepared snippet/helper and `SIGUSR1` per
    `docs/design/GL-LANGUAGES-TEACHER-UI-01.md` §7 and the release policy §10.8
    (never restart root Caddy for an edge-only change).
 
+### Teacher listing before/after comparison (step 4)
+
+```sh
+curl --fail --silent --show-error --config "$TEACHER_CURL_CONFIG" \
+     -H 'Accept: application/json' \
+     -o "$BK/teacher-students.after.json" \
+     "$TEACHER_API_BASE/api/teacher/students"
+curl --fail --silent --show-error --config "$TEACHER_CURL_CONFIG" \
+     -H 'Accept: application/json' \
+     -o "$BK/teacher-progress.after.json" \
+     "$TEACHER_API_BASE/api/teacher/progress"
+python3 - "$BK" <<'PY'
+import json, pathlib, sys
+bk = pathlib.Path(sys.argv[1])
+b = json.loads((bk / "teacher-students.before.json").read_text())
+a = json.loads((bk / "teacher-students.after.json").read_text())
+for k in ("filter", "total", "active", "students"):
+    assert b.get(k) == a.get(k), "legacy student listing changed: %s" % k
+bp = json.loads((bk / "teacher-progress.before.json").read_text())
+ap = json.loads((bk / "teacher-progress.after.json").read_text())
+assert bp.get("students") == ap.get("students"), "legacy progress listing changed"
+print("teacher listings before/after identical (legacy fields/rows)")
+PY
+```
+
 ## 6. Recovery / rollback (application-only, no data rollback)
 
 If smoke fails or the operator decides to recover, restore only the app and
-the classic dashboard, remove the new page if it was absent, and restart the
-same service. **Keep the live database and all student data in place**; do
+the classic dashboard, move the new page into the rollback backup directory
+(or restore a pre-existing page if one was backed up), and restart the same
+user service. **Keep the live database and all student data in place**; do
 not restore `accounts.db` from backup unless a separate data incident is
 explicitly approved.
 
@@ -209,12 +282,22 @@ chown --reference="$WEB/classroom/progress.html" "$WEB/classroom/progress.html.r
 chmod --reference="$WEB/classroom/progress.html" "$WEB/classroom/progress.html.rollback.$STAMP"
 mv -f "$WEB/classroom/progress.html.rollback.$STAMP" "$WEB/classroom/progress.html"
 
-# Remove only the newly introduced page (retained in the backup if it existed).
-rm -f "$WEB/classroom/teacher.html"
+# Move the deployed new page into the rollback backup directory (do not delete it).
+if [ -e "$WEB/classroom/teacher.html" ]; then
+    mv -f "$WEB/classroom/teacher.html" "$BK/teacher.html.removed-by-rollback.$STAMP"
+fi
+# If a page existed before deployment, restore that backed-up copy by atomic rename.
+if [ -e "$BK/teacher.html.pre" ]; then
+    cp "$BK/teacher.html.pre" "$WEB/classroom/teacher.html.restore.$STAMP"
+    chown --reference="$WEB/classroom/progress.html" "$WEB/classroom/teacher.html.restore.$STAMP" 2>/dev/null || true
+    chmod --reference="$BK/teacher.html.pre" "$WEB/classroom/teacher.html.restore.$STAMP"
+    mv -f "$WEB/classroom/teacher.html.restore.$STAMP" "$WEB/classroom/teacher.html"
+fi
 
-# Restart only the live service using its recorded unit method:
-systemctl --user restart "$SERVICE" 2>/dev/null || sudo systemctl restart "$SERVICE"
+# Restart only the live user service:
+systemctl --user restart "$SERVICE"
 sleep 2
+systemctl --user is-active "$SERVICE"
 sha256sum "$APP" "$WEB/classroom/progress.html"
 ```
 
@@ -226,8 +309,11 @@ Rollback acceptance:
 - student sign-in, save and sync work; existing account/progress counts and
   SQLite integrity are intact;
 - service active with no halt/SQLite errors in logs;
-- the new `teacher.html` is absent; no student-facing/course/tutorial/runtime/
-  SQLite/DB file was altered.
+- `/classroom/teacher.html` is no longer served (404) when it was absent before
+  deployment; the deployed new page is retained at
+  `$BK/teacher.html.removed-by-rollback.$STAMP` (or a pre-existing page is
+  restored from `$BK/teacher.html.pre`); no student-facing/course/tutorial/
+  runtime/SQLite/DB file was altered.
 
 If the separate trusted preview edge route was activated, roll it back by
 restoring the pre-change root Caddyfile and sending `SIGUSR1` to the root
