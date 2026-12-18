@@ -1,0 +1,9 @@
+SHA256SUMS
+baseline.json
+files
+record.json
+700 4096 /home/graham/.cache/agent-tmp/mr01.sVfv/stage/backups/mandarin-release-01-pre-20261218T194946Z
+600 1855 /home/graham/.cache/agent-tmp/mr01.sVfv/stage/backups/mandarin-release-01-pre-20261218T194946Z/SHA256SUMS
+600 183148 /home/graham/.cache/agent-tmp/mr01.sVfv/stage/backups/mandarin-release-01-pre-20261218T194946Z/baseline.json
+755 4096 /home/graham/.cache/agent-tmp/mr01.sVfv/stage/backups/mandarin-release-01-pre-20261218T194946Z/files
+600 181623 /home/graham/.cache/agent-tmp/mr01.sVfv/stage/backups/mandarin-release-01-pre-20261218T194946Z/record.json

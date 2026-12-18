@@ -1,0 +1,99 @@
+{
+ "local": {
+  "student": "9",
+  "zh": {
+   "mandarin-01-day-01": {
+    "started": true,
+    "completed": true,
+    "lastSlide": 1,
+    "best": null,
+    "reviewEnrolled": false
+   },
+   "mandarin-02-day-01": {
+    "started": true,
+    "completed": false,
+    "lastSlide": 23,
+    "best": null,
+    "reviewEnrolled": false
+   },
+   "mandarin-03-day-01": {
+    "started": true,
+    "completed": false,
+    "lastSlide": 8,
+    "best": null,
+    "reviewEnrolled": false
+   },
+   "mandarin-04-day-01": {
+    "started": true,
+    "completed": false,
+    "lastSlide": 1,
+    "best": null,
+    "reviewEnrolled": false
+   }
+  },
+  "en": {},
+  "history": [
+   "mrA-yue-for-mandarin-01-mandarin-01-day-01-7"
+  ],
+  "items": 38,
+  "pending": 41,
+  "profiles": 1,
+  "adaptive": [
+   "glon-adaptive:20261216-srs9-pilot-12:learner-s0gy8l9:mandarin-01-day-01:last",
+   "glon-adaptive:20261216-srs9-pilot-12:learner-s0gy8l9:mandarin-02-day-01",
+   "glon-adaptive:20261216-srs9-pilot-12:learner-s0gy8l9:mandarin-02-day-01:last",
+   "glon-adaptive:20261216-srs9-pilot-12:learner-s0gy8l9:mandarin-03-day-01",
+   "glon-adaptive:20261216-srs9-pilot-12:learner-s0gy8l9:mandarin-03-day-01:last",
+   "glon-adaptive:20261216-srs9-pilot-12:learner-s0gy8l9:mandarin-04-day-01",
+   "glon-adaptive:20261216-srs9-pilot-12:learner-s0gy8l9:mandarin-04-day-01:last"
+  ],
+  "status": "\u4e91\u7aef\u4fdd\u5b58\u7b49\u5f85\u4e2d\u2014\u201441 \u9879\u66f4\u6539\u5c06\u91cd\u8bd5\u3002"
+ },
+ "sw": {
+  "keys": [
+   "glon-static-20261216-srs9-pilot-12",
+   "glon-path-courses_mandarin-20261216-srs9-pilot-12"
+  ],
+  "regs": [
+   [
+    "http://localhost:8497/",
+    "http://localhost:8497/sw.js",
+    false,
+    false
+   ],
+   [
+    "http://localhost:8497/courses/mandarin/",
+    "http://localhost:8497/courses/mandarin/sw.js",
+    false,
+    false
+   ]
+  ],
+  "controller": "http://localhost:8497/courses/mandarin/sw.js"
+ },
+ "cards": {
+  "mandarin-01-day-01": {
+   "progress": "\u5361\u7247 1 / 40",
+   "target": "",
+   "bar": "\u6559\u5b66\u65c1\u767d\u21ba \u91cd\u542c\u5168\u90e8"
+  },
+  "mandarin-02-day-01": {
+   "progress": "\u5361\u7247 18 / 40",
+   "target": "\u4f60\u59d3\u54a9\u5440\uff1f",
+   "bar": "\u6559\u5b66\u65c1\u767d\u21ba \u91cd\u542c\u5168\u90e8\u21ba \u91cd\u542c\u7ca4\u8bed"
+  },
+  "mandarin-03-day-01": {
+   "progress": "\u5361\u7247 1 / 40",
+   "target": "",
+   "bar": "\u6559\u5b66\u65c1\u767d\u21ba \u91cd\u542c\u5168\u90e8"
+  },
+  "mandarin-04-day-01": {
+   "progress": "\u5361\u7247 1 / 40",
+   "target": "",
+   "bar": "\u6559\u5b66\u65c1\u767d\u21ba \u91cd\u542c\u5168\u90e8"
+  }
+ },
+ "resume": {
+  "mandarin-02-day-01": "\u5361\u7247 23 / 40",
+  "mandarin-03-day-01": "\u5361\u7247 8 / 40"
+ }
+}

@@ -1,0 +1,12 @@
+PASS: create mrA in English (default)
+PASS: grant mrA Mandarin supplementary access
+PASS: create mrB in English (default)
+PASS: mrA signs in
+PASS: mrA saves English lesson api-en-1
+PASS: mrA saves beginner Mandarin mandarin-01-day-01 through the API
+PASS: mrB signs in
+PASS: mrB (no grant) cannot sync Mandarin (403)
+PASS: mrB (no grant) cannot save Mandarin (403)
+INFO server rows: {'synthreal1': 3, 'synthreal2': 3, 'synthreal3': 3, 'synthreal4': 3, 'synthreal5': 3, 'synthold1': 3, 'synthold2': 3, 'synthold3': 3, 'mrA': 2}
+RESULT pass=9 fail=0
+MR_API_PRE PASS

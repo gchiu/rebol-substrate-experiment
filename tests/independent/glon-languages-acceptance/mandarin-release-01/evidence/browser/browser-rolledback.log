@@ -1,0 +1,8 @@
+PASS: rolledback: the browser returns to the beginner cache
+PASS: rolledback: the 4 beginner lessons only
+PASS: rolledback: local beginner progress still present
+INFO rolledback: 0 x 404 /courses/mandarin/script-map.json; 0 x 409 stale-version (sync protocol); 1 x 400 cross-course upload refused ['/api/lesson?lesson=mandarin-01-day-01']
+PASS: rolledback: no other page errors, failed requests or API errors
+INFO rolledback: on the beginner edition the English app ALSO makes the cross-course upload
+RESULT rolledback pass=4 fail=0
+MR_BROWSER_ROLLEDBACK PASS

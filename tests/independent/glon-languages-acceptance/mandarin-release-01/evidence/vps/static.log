@@ -1,0 +1,29 @@
+PASS: S1 candidate SHA256SUMS: 152 files, all verify, none unlisted
+PASS: S2 candidate holds only edition content plus 4 build-metadata files (no app, runtime, root, English or teacher file)
+PASS: S2 48 bundles, 48 narration sidecars, 48 prompt-role files: {'bundles': 48, 'narration': 48, 'prompt-roles': 48}
+PASS: S3 the 4 beginner lessons' bundle, narration and prompt-role files are byte-identical to production (12 files)
+PASS: S4 curriculum: 48 unique lesson ids, 2 main units, 7 units
+PASS: S4 course id and default main unit unchanged (yue-for-mandarin-01)
+PASS: S4 the 4 beginner lessons keep their ids, order, titles, bundles and labels
+PASS: S4 the beginner unit (id, main unit, lessons) is unchanged
+PASS: S4 44 intermediate lessons, all in main unit 2, ids mandarin-intermediate-25..30-*
+PASS: S4 every lesson has its bundle, narration sidecar and prompt-role file
+PASS: S5 manifest 253 -> 2531 entries, resource ids unique
+PASS: S5 all 253 existing entries present and unchanged (whole objects)
+PASS: S5 audio file names unique
+PASS: S5 every entry resolves: 1335 Mandarin narration (production or committed source, size-checked), 1196 shared Cantonese (1195 in root audio, edition-only ['fsi25c-s-7eb64cceb6.wav'])
+PASS: S5 the edition-only clip matches its recorded hash
+PASS: S5 no shared Cantonese recording is marked approved (native review outstanding): 1196/1196 approved:false
+PASS: S5 narration sidecars reference only resources in the manifest
+PASS: S6 version.js = production with only 20261216-srs9-pilot-12 -> 20261218-mandarin-release-01 (1 occurrences)
+PASS: S6 sw.js = production with only 20261216-srs9-pilot-12 -> 20261218-mandarin-release-01 (1 occurrences)
+PASS: S6 preview.html = production with only 20261216-srs9-pilot-12 -> 20261218-mandarin-release-01 (4 occurrences)
+PASS: S6 student/index.html = production with only 20261216-srs9-pilot-12 -> 20261218-mandarin-release-01 (7 occurrences)
+PASS: S6 root version.js stays on the Pilot-12 build
+PASS: S7 student/tutorial.html not in the candidate
+PASS: S7 host.js not in the candidate
+PASS: S7 style.css not in the candidate
+PASS: S7 register-sw.js not in the candidate
+PASS: S7 index.html not in the candidate
+RESULT pass=27 fail=0
+MR_STATIC PASS

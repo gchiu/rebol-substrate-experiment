@@ -1,0 +1,92 @@
+INFO post caches after 9 s: ['glon-static-20261216-srs9-pilot-12', 'glon-path-courses_mandarin-20261218-mandarin-release-01'] [['http://localhost:8497/', 'http://localhost:8497/sw.js', False, False], ['http://localhost:8497/courses/mandarin/', 'http://localhost:8497/courses/mandarin/sw.js', False, False]]
+PASS: post: the returning browser's service worker moved to the new edition cache
+PASS: post: the old beginner-edition cache was removed
+PASS: post: other caches untouched (all pre-upgrade non-Mandarin caches still present)
+PASS: post: local Mandarin progress kept across the upgrade (4 lessons, none lost or regressed)
+PASS: post: local review history kept (1 entries, all still present)
+PASS: post: local English progress unchanged
+INFO post resume positions: {'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40'} pre: {'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40'} adaptive keys: ['20261216-srs9-pilot-12', '20261216-srs9-pilot-12', '20261216-srs9-pilot-12']
+PASS: post: a returning student resumes the beginner lessons at the same card as before the upgrade {'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40'}
+PASS: post: the offline (unsynced) progress uploads after the upgrade
+PASS: post: still signed in as mrA
+PASS: post: 2 main units, beginner unit = the 4 original lessons, intermediate unit = 44 lessons
+INFO post card counts: {'mandarin-01-day-01': '卡片 1 / 40', 'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40', 'mandarin-04-day-01': '卡片 1 / 40', 'mandarin-intermediate-25-day-01': '卡片 1 / 61', 'mandarin-intermediate-25-day-02': '卡片 1 / 39', 'mandarin-intermediate-25-day-03': '卡片 1 / 37', 'mandarin-intermediate-25-day-04': '卡片 1 / 37', 'mandarin-intermediate-25-day-05': '卡片 1 / 45', 'mandarin-intermediate-25-day-06': '卡片 1 / 42', 'mandarin-intermediate-25-day-07': '卡片 1 / 35', 'mandarin-intermediate-25-day-08': '卡片 1 / 46', 'mandarin-intermediate-26-day-01': '卡片 1 / 44', 'mandarin-intermediate-26-day-02': '卡片 1 / 44', 'mandarin-intermediate-26-day-03': '卡片 1 / 43', 'mandarin-intermediate-26-day-04': '卡片 1 / 41', 'mandarin-intermediate-26-day-05': '卡片 1 / 39', 'mandarin-intermediate-26-day-06': '卡片 1 / 38', 'mandarin-intermediate-26-day-07': '卡片 1 / 39', 'mandarin-intermediate-26-day-08': '卡片 1 / 42', 'mandarin-intermediate-27-day-01': '卡片 1 / 37', 'mandarin-intermediate-27-day-02': '卡片 1 / 35', 'mandarin-intermediate-27-day-03': '卡片 1 / 35', 'mandarin-intermediate-27-day-04': '卡片 1 / 34', 'mandarin-intermediate-27-day-05': '卡片 1 / 33', 'mandarin-intermediate-27-day-06': '卡片 1 / 38', 'mandarin-intermediate-27-day-07': '卡片 1 / 32', 'mandarin-intermediate-28-day-01': '卡片 1 / 32', 'mandarin-intermediate-28-day-02': '卡片 1 / 36', 'mandarin-intermediate-28-day-03': '卡片 1 / 34', 'mandarin-intermediate-28-day-04': '卡片 1 / 34', 'mandarin-intermediate-28-day-05': '卡片 1 / 34', 'mandarin-intermediate-28-day-06': '卡片 1 / 38', 'mandarin-intermediate-28-day-07': '卡片 1 / 32', 'mandarin-intermediate-29-day-01': '卡片 1 / 36', 'mandarin-intermediate-29-day-02': '卡片 1 / 37', 'mandarin-intermediate-29-day-03': '卡片 1 / 42', 'mandarin-intermediate-29-day-04': '卡片 1 / 36', 'mandarin-intermediate-29-day-05': '卡片 1 / 38', 'mandarin-intermediate-29-day-06': '卡片 1 / 39', 'mandarin-intermediate-29-day-07': '卡片 1 / 40', 'mandarin-intermediate-30-day-01': '卡片 1 / 37', 'mandarin-intermediate-30-day-02': '卡片 1 / 40', 'mandarin-intermediate-30-day-03': '卡片 1 / 41', 'mandarin-intermediate-30-day-04': '卡片 1 / 38', 'mandarin-intermediate-30-day-05': '卡片 1 / 39', 'mandarin-intermediate-30-day-06': '卡片 1 / 43', 'mandarin-intermediate-30-day-07': '卡片 1 / 40'}
+PASS: post: all 48 lessons open in the player and show a card
+PASS: post: the 4 beginner lessons have the same card counts as before the upgrade
+FAIL: post: intermediate card shows a Chinese target and the Mandarin narration bar  {'progress': '卡片 2 / 61', 'target': '', 'bar': '教学旁白↺ 重听全部'}
+FAIL: post: Mandarin narration MP3s fetched (0, all 200)  {}
+FAIL: post: Cantonese recordings fetched (0, all 200)  {}
+FAIL: post: narration, a shared Cantonese recording and the edition-only clip decode as audio {'x.mp3': 'ERR EncodingError: Unable to decode audio data', 'x.wav': 'ERR EncodingError: Unable to decode audio data', 'fsi25c-s-7eb64cceb6.wav': 4.53}  {'x.mp3': 'ERR EncodingError: Unable to decode audio data', 'x.wav': 'ERR EncodingError: Unable to decode audio data', 'fsi25c-s-7eb64cceb6.wav': 4.53}
+INFO post walk mandarin-intermediate-26-day-01: complete 78 {'ev:next': 44, 'ev:reveal': 25, 'tile:tile': 1, 'complete:complete': 1}
+PASS: post: intermediate lesson mandarin-intermediate-26-day-01 played to the end (78 steps)
+PASS: post: intermediate progress synced
+PASS: post: intermediate progress recorded locally under the Mandarin course
+INFO post offline unlock: unlocked
+PASS: post: offline, the upgraded edition loads with 48 lessons
+PASS: post: offline, a studied intermediate lesson reopens
+PASS: post: English /student/ still loads and is on the Pilot-12 build
+FAIL: post: no page errors or failed (>= 400) requests while online  ['console Failed to load resource: the server responded with a status of 409 (Conflict)', '404 http://localhost:8497/courses/mandarin/script-map.json', 'console Failed to load resource: the server responded with a status of 404 (Not Found)', 'console Failed to load resource: the server responded with a status of 409 (Conflict)', 'console Failed to load resource: the server responded with a status 
+RESULT post pass=18 fail=5
+MR_BROWSER_POST FAIL
+INFO post caches after 0 s: ['glon-static-20261216-srs9-pilot-12', 'glon-path-courses_mandarin-20261218-mandarin-release-01'] [['http://localhost:8497/', 'http://localhost:8497/sw.js', False, False], ['http://localhost:8497/courses/mandarin/', 'http://localhost:8497/courses/mandarin/sw.js', False, False]]
+PASS: post: the returning browser's service worker moved to the new edition cache
+PASS: post: the old beginner-edition cache was removed
+PASS: post: other caches untouched (all pre-upgrade non-Mandarin caches still present)
+PASS: post: local Mandarin progress kept across the upgrade (4 lessons, none lost or regressed)
+PASS: post: local review history kept (1 entries, all still present)
+FAIL: post: local English progress unchanged  ({}, {'api-en-1': {'started': True, 'completed': True, 'lastSlide': 5, 'best': None, 'reviewEnrolled': False}})
+INFO post resume positions: {'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40'} pre: {'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40'} adaptive keys: ['20261216-srs9-pilot-12', '20261216-srs9-pilot-12', '20261216-srs9-pilot-12']
+PASS: post: a returning student resumes the beginner lessons at the same card as before the upgrade {'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40'}
+PASS: post: the offline (unsynced) progress uploads after the upgrade
+PASS: post: still signed in as mrA
+PASS: post: 2 main units, beginner unit = the 4 original lessons, intermediate unit = 44 lessons
+INFO post card counts: {'mandarin-01-day-01': '卡片 1 / 40', 'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40', 'mandarin-04-day-01': '卡片 1 / 40', 'mandarin-intermediate-25-day-01': '卡片 5 / 61', 'mandarin-intermediate-25-day-02': '卡片 1 / 39', 'mandarin-intermediate-25-day-03': '卡片 1 / 37', 'mandarin-intermediate-25-day-04': '卡片 1 / 37', 'mandarin-intermediate-25-day-05': '卡片 1 / 45', 'mandarin-intermediate-25-day-06': '卡片 1 / 42', 'mandarin-intermediate-25-day-07': '卡片 1 / 35', 'mandarin-intermediate-25-day-08': '卡片 1 / 46', 'mandarin-intermediate-26-day-01': '卡片 1 / 44', 'mandarin-intermediate-26-day-02': '卡片 1 / 44', 'mandarin-intermediate-26-day-03': '卡片 1 / 43', 'mandarin-intermediate-26-day-04': '卡片 1 / 41', 'mandarin-intermediate-26-day-05': '卡片 1 / 39', 'mandarin-intermediate-26-day-06': '卡片 1 / 38', 'mandarin-intermediate-26-day-07': '卡片 1 / 39', 'mandarin-intermediate-26-day-08': '卡片 1 / 42', 'mandarin-intermediate-27-day-01': '卡片 1 / 37', 'mandarin-intermediate-27-day-02': '卡片 1 / 35', 'mandarin-intermediate-27-day-03': '卡片 1 / 35', 'mandarin-intermediate-27-day-04': '卡片 1 / 34', 'mandarin-intermediate-27-day-05': '卡片 1 / 33', 'mandarin-intermediate-27-day-06': '卡片 1 / 38', 'mandarin-intermediate-27-day-07': '卡片 1 / 32', 'mandarin-intermediate-28-day-01': '卡片 1 / 32', 'mandarin-intermediate-28-day-02': '卡片 1 / 36', 'mandarin-intermediate-28-day-03': '卡片 1 / 34', 'mandarin-intermediate-28-day-04': '卡片 1 / 34', 'mandarin-intermediate-28-day-05': '卡片 1 / 34', 'mandarin-intermediate-28-day-06': '卡片 1 / 38', 'mandarin-intermediate-28-day-07': '卡片 1 / 32', 'mandarin-intermediate-29-day-01': '卡片 1 / 36', 'mandarin-intermediate-29-day-02': '卡片 1 / 37', 'mandarin-intermediate-29-day-03': '卡片 1 / 42', 'mandarin-intermediate-29-day-04': '卡片 1 / 36', 'mandarin-intermediate-29-day-05': '卡片 1 / 38', 'mandarin-intermediate-29-day-06': '卡片 1 / 39', 'mandarin-intermediate-29-day-07': '卡片 1 / 40', 'mandarin-intermediate-30-day-01': '卡片 1 / 37', 'mandarin-intermediate-30-day-02': '卡片 1 / 40', 'mandarin-intermediate-30-day-03': '卡片 1 / 41', 'mandarin-intermediate-30-day-04': '卡片 1 / 38', 'mandarin-intermediate-30-day-05': '卡片 1 / 39', 'mandarin-intermediate-30-day-06': '卡片 1 / 43', 'mandarin-intermediate-30-day-07': '卡片 1 / 40'}
+PASS: post: all 48 lessons open in the player and show a card
+PASS: post: the 4 beginner lessons have the same card counts as before the upgrade
+PASS: post: intermediate card shows a Chinese target and the Mandarin narration bar
+PASS: post: Mandarin narration MP3s fetched (2, all 200)
+PASS: post: Cantonese recordings fetched (1, all 200)
+PASS: post: narration, a shared Cantonese recording and the edition-only clip decode as audio {'nar-zh-01706d51f9.mp3': 2.66, 'word-daan6-hai6.wav': 1.82, 'fsi25c-s-7eb64cceb6.wav': 4.53}
+INFO post walk mandarin-intermediate-26-day-01: complete 78 {'ev:next': 44, 'ev:reveal': 25, 'tile:tile': 1, 'complete:complete': 1}
+PASS: post: intermediate lesson mandarin-intermediate-26-day-01 played to the end (78 steps)
+PASS: post: intermediate progress synced
+PASS: post: intermediate progress recorded locally under the Mandarin course
+INFO post offline unlock: unlocked
+PASS: post: offline, the upgraded edition loads with 48 lessons
+PASS: post: offline, a studied intermediate lesson reopens
+PASS: post: English /student/ still loads and is on the Pilot-12 build
+INFO post: 47 x 404 /courses/mandarin/script-map.json (pre-existing in production; reported separately), 0 x 409 stale-version sync conflicts (sync protocol)
+FAIL: post: no other page errors or failed (>= 400) requests while online  ['console Failed to load resource: the server responded with a status of 400 (Bad Request)']
+RESULT post pass=21 fail=2
+MR_BROWSER_POST FAIL
+INFO post caches after 0 s: ['glon-static-20261216-srs9-pilot-12', 'glon-path-courses_mandarin-20261218-mandarin-release-01'] [['http://localhost:8497/', 'http://localhost:8497/sw.js', False, False], ['http://localhost:8497/courses/mandarin/', 'http://localhost:8497/courses/mandarin/sw.js', False, False]]
+PASS: post: the returning browser's service worker moved to the new edition cache
+PASS: post: the old beginner-edition cache was removed
+PASS: post: other caches untouched (all pre-upgrade non-Mandarin caches still present)
+PASS: post: local Mandarin progress kept across the upgrade (4 lessons, none lost or regressed)
+PASS: post: local review history kept (1 entries, all still present)
+PASS: post: local English and Mandarin progress stay separate (no Mandarin lesson under English, none English under Mandarin)
+INFO post resume positions: {'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40'} pre: {'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40'} adaptive keys: ['20261216-srs9-pilot-12', '20261216-srs9-pilot-12', '20261216-srs9-pilot-12']
+PASS: post: a returning student resumes the beginner lessons at the same card as before the upgrade {'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40'}
+FAIL: post: the offline (unsynced) progress uploads after the upgrade  31
+PASS: post: still signed in as mrA
+PASS: post: 2 main units, beginner unit = the 4 original lessons, intermediate unit = 44 lessons
+INFO post card counts: {'mandarin-01-day-01': '卡片 1 / 40', 'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40', 'mandarin-04-day-01': '卡片 1 / 40', 'mandarin-intermediate-25-day-01': '卡片 5 / 61', 'mandarin-intermediate-25-day-02': '卡片 1 / 39', 'mandarin-intermediate-25-day-03': '卡片 1 / 37', 'mandarin-intermediate-25-day-04': '卡片 1 / 37', 'mandarin-intermediate-25-day-05': '卡片 1 / 45', 'mandarin-intermediate-25-day-06': '卡片 1 / 42', 'mandarin-intermediate-25-day-07': '卡片 1 / 35', 'mandarin-intermediate-25-day-08': '卡片 1 / 46', 'mandarin-intermediate-26-day-01': '卡片 1 / 44', 'mandarin-intermediate-26-day-02': '卡片 1 / 44', 'mandarin-intermediate-26-day-03': '卡片 1 / 43', 'mandarin-intermediate-26-day-04': '卡片 1 / 41', 'mandarin-intermediate-26-day-05': '卡片 1 / 39', 'mandarin-intermediate-26-day-06': '卡片 1 / 38', 'mandarin-intermediate-26-day-07': '卡片 1 / 39', 'mandarin-intermediate-26-day-08': '卡片 1 / 42', 'mandarin-intermediate-27-day-01': '卡片 1 / 37', 'mandarin-intermediate-27-day-02': '卡片 1 / 35', 'mandarin-intermediate-27-day-03': '卡片 1 / 35', 'mandarin-intermediate-27-day-04': '卡片 1 / 34', 'mandarin-intermediate-27-day-05': '卡片 1 / 33', 'mandarin-intermediate-27-day-06': '卡片 1 / 38', 'mandarin-intermediate-27-day-07': '卡片 1 / 32', 'mandarin-intermediate-28-day-01': '卡片 1 / 32', 'mandarin-intermediate-28-day-02': '卡片 1 / 36', 'mandarin-intermediate-28-day-03': '卡片 1 / 34', 'mandarin-intermediate-28-day-04': '卡片 1 / 34', 'mandarin-intermediate-28-day-05': '卡片 1 / 34', 'mandarin-intermediate-28-day-06': '卡片 1 / 38', 'mandarin-intermediate-28-day-07': '卡片 1 / 32', 'mandarin-intermediate-29-day-01': '卡片 1 / 36', 'mandarin-intermediate-29-day-02': '卡片 1 / 37', 'mandarin-intermediate-29-day-03': '卡片 1 / 42', 'mandarin-intermediate-29-day-04': '卡片 1 / 36', 'mandarin-intermediate-29-day-05': '卡片 1 / 38', 'mandarin-intermediate-29-day-06': '卡片 1 / 39', 'mandarin-intermediate-29-day-07': '卡片 1 / 40', 'mandarin-intermediate-30-day-01': '卡片 1 / 37', 'mandarin-intermediate-30-day-02': '卡片 1 / 40', 'mandarin-intermediate-30-day-03': '卡片 1 / 41', 'mandarin-intermediate-30-day-04': '卡片 1 / 38', 'mandarin-intermediate-30-day-05': '卡片 1 / 39', 'mandarin-intermediate-30-day-06': '卡片 1 / 43', 'mandarin-intermediate-30-day-07': '卡片 1 / 40'}
+PASS: post: all 48 lessons open in the player and show a card
+PASS: post: the 4 beginner lessons have the same card counts as before the upgrade
+PASS: post: intermediate card shows a Chinese target and the Mandarin narration bar
+PASS: post: Mandarin narration MP3s fetched (2, all 200)
+PASS: post: Cantonese recordings fetched (1, all 200)
+PASS: post: narration, a shared Cantonese recording and the edition-only clip decode as audio {'nar-zh-01706d51f9.mp3': 2.66, 'word-daan6-hai6.wav': 1.82, 'fsi25c-s-7eb64cceb6.wav': 4.53}
+INFO post walk mandarin-intermediate-26-day-01: complete 78 {'ev:next': 44, 'ev:reveal': 25, 'tile:tile': 1, 'complete:complete': 1}
+PASS: post: intermediate lesson mandarin-intermediate-26-day-01 played to the end (78 steps)
+PASS: post: intermediate progress synced
+PASS: post: intermediate progress recorded locally under the Mandarin course
+INFO post offline unlock: unlocked
+PASS: post: offline, the upgraded edition loads with 48 lessons
+PASS: post: offline, a studied intermediate lesson reopens
+PASS: post: English /student/ still loads and is on the Pilot-12 build
+INFO post: 49 x 404 /courses/mandarin/script-map.json; 20 x 409 stale-version (sync protocol); 1 x 400 cross-course upload refused ['/api/lesson?lesson=mandarin-01-day-01']
+PASS: post: no other page errors, failed requests or API errors
+RESULT post pass=22 fail=1
+MR_BROWSER_POST FAIL

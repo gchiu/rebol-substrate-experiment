@@ -1,0 +1,11 @@
+PASS: existing synthetic students' rows unchanged (8 students)
+PASS: mrA English rows keep their progress (started, completed, slide) across the upgrade (1 rows)
+INFO English row re-saved by the English app (version/state only): {'cantonese-foundations|api-en-1': [1, 1, 5, 1, 250, 1797622910]} -> {'cantonese-foundations|api-en-1': [1, 1, 5, 2, 282, 1797623827]}
+PASS: mrA earlier Mandarin rows kept, none regressed (1 before)
+PASS: mrA has intermediate-lesson rows stored under yue-for-mandarin-01
+PASS: no Mandarin lesson row was stored under the English course id
+PASS: course separation: English sync has no Mandarin lesson, Mandarin sync has no English lesson (EN ['api-en-1']; ZH 48 lessons + 83 review rows)
+PASS: after the upgrade mrB (no grant) still cannot sync Mandarin (403)
+PASS: after the upgrade mrB cannot save an intermediate lesson (403)
+RESULT pass=8 fail=0
+MR_API_POST PASS

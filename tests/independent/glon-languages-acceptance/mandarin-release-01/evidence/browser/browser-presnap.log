@@ -1,0 +1,7 @@
+INFO presnap offline unlock: unlocked
+PASS: presnap: unsynced rows still pending (41)
+PASS: presnap: local Mandarin progress recorded for the studied lessons ['mandarin-01-day-01', 'mandarin-02-day-01', 'mandarin-03-day-01', 'mandarin-04-day-01']
+INFO presnap resume positions: {'mandarin-02-day-01': '卡片 23 / 40', 'mandarin-03-day-01': '卡片 8 / 40'} pending 41 history 1 adaptive keys 7
+INFO presnap local Mandarin lessons: {"mandarin-01-day-01": {"started": true, "completed": true, "lastSlide": 1, "best": null, "reviewEnrolled": false}, "mandarin-02-day-01": {"started": true, "completed": false, "lastSlide": 23, "best": null, "reviewEnrolled": false}, "mandarin-03-day-01": {"started": true, "completed": false, "lastSlide": 8, "best": null, "reviewEnrolled": false}, "mandarin-04-day-01": {"started": true, "completed": false, "lastSlide": 1, "best": null, "reviewEnrolled": false}}
+RESULT presnap pass=2 fail=0
+MR_BROWSER_PRESNAP PASS

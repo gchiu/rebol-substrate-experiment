@@ -1,0 +1,55 @@
+== D1 deploy: killed while staging (audio links)
+  interrupted: KILLED at os.link 200 (staging) (rc 137); edition now beginner; markers ['DEPLOY-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-stage-T0']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVERED_DEPLOY_STAGING', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "mode": "recover", "state": "deploy-staging-cleaned"}']
+  after recovery: edition beginner; markers []; stray directories []
+PASS: D1 deploy: killed while staging (audio links) -> recovered to beginner
+  follow-up preflight on the recovered beginner edition: rc 0 dry run: nothing changed
+== D2 deploy: killed after the 'staged' marker, before the swap
+  interrupted: KILLED at after marker state staged (rc 137); edition now beginner; markers ['DEPLOY-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-stage-T1']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVERED_DEPLOY_STAGING', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "mode": "recover", "state": "deploy-staging-cleaned"}']
+  after recovery: edition beginner; markers []; stray directories []
+PASS: D2 deploy: killed after the 'staged' marker, before the swap -> recovered to beginner
+  follow-up preflight on the recovered beginner edition: rc 0 dry run: nothing changed
+== D3 deploy: killed between the two directory renames
+  interrupted: KILLED at after rename 1 .mandarin-pre-T2 (rc 137); edition now MISSING; markers ['DEPLOY-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-T2', '.mandarin-stage-T2']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVERED_DEPLOY_STAGING', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "mode": "recover", "state": "deploy-staging-cleaned"}']
+  after recovery: edition MISSING; markers []; stray directories ['.mandarin-pre-T2']
+FAIL: D3 deploy: killed between the two directory renames -> recovered to MISSING  {'recover_rc': 0, 'final': 'MISSING', 'markers': [], 'stray': ['.mandarin-pre-T2'], 'acceptable': ['beginner', 'release']}
+== D4 deploy: killed after both renames, before the 'swapped' marker
+  interrupted: KILLED at after rename 2 mandarin (rc 137); edition now release; markers ['DEPLOY-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-T3']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVERED_DEPLOY_STAGING', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "mode": "recover", "state": "deploy-staging-cleaned"}']
+  after recovery: edition release; markers []; stray directories ['.mandarin-pre-T3']
+FAIL: D4 deploy: killed after both renames, before the 'swapped' marker -> recovered to release  {'recover_rc': 0, 'final': 'release', 'markers': [], 'stray': ['.mandarin-pre-T3'], 'acceptable': ['beginner', 'release']}
+== D5 deploy: killed after the 'swapped' marker, before verification
+  interrupted: KILLED at after marker state swapped (rc 137); edition now release; markers ['DEPLOY-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-T4']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVERED_DEPLOY', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "mode": "recover", "state": "deploy-restored"}']
+  after recovery: edition beginner; markers []; stray directories []
+PASS: D5 deploy: killed after the 'swapped' marker, before verification -> recovered to beginner
+  follow-up preflight on the recovered beginner edition: rc 0 dry run: nothing changed
+== D6 deploy: killed after 'verified', before the old tree is removed
+  interrupted: KILLED at before removing the old tree (rc 137); edition now release; markers ['DEPLOY-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-T5']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVERED_DEPLOY_COMPLETE', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "mode": "recover", "state": "deploy-completed"}']
+  after recovery: edition release; markers []; stray directories ['.mandarin-pre-T5']
+FAIL: D6 deploy: killed after 'verified', before the old tree is removed -> recovered to release  {'recover_rc': 0, 'final': 'release', 'markers': [], 'stray': ['.mandarin-pre-T5'], 'acceptable': ['release']}
+== R1 rollback: killed while staging (restoring files)
+  interrupted: KILLED at atomic_copy_file 3 (staging) (rc 137); edition now release; markers ['ROLLBACK-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-stage-R6']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVERED_ROLLBACK_STAGING', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "mode": "recover", "state": "rollback-staging-cleaned"}']
+  after recovery: edition release; markers []; stray directories []
+PASS: R1 rollback: killed while staging (restoring files) -> recovered to release
+== R2 rollback: killed after the 'swapping' marker, before the swap
+  interrupted: KILLED at after marker state swapping (rc 137); edition now release; markers ['ROLLBACK-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-stage-R7']
+  recover rc 1: ['STOP: rollback marker is in an unrecoverable state']
+  after recovery: edition release; markers ['ROLLBACK-MANDARIN-INCOMPLETE.json']; stray directories ['.mandarin-stage-R7']
+FAIL: R2 rollback: killed after the 'swapping' marker, before the swap -> recovered to release  {'recover_rc': 1, 'final': 'release', 'markers': ['ROLLBACK-MANDARIN-INCOMPLETE.json'], 'stray': ['.mandarin-stage-R7'], 'acceptable': ['beginner', 'release']}
+== R3 rollback: killed between the two directory renames
+  interrupted: KILLED at after rename 1 .mandarin-pre-R8 (rc 137); edition now MISSING; markers ['ROLLBACK-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-R8', '.mandarin-stage-R8']
+  recover rc 1: ["STOP: target edition file set differs from baseline: missing=[] extra=['audio/fsi-03-s03.wav', 'audio/fsi25-s10.wav', 'audio/fsi25-s13.wav', 'audio/fsi25c-s-0a0ca3e12a.wav', 'audio/fsi25c-s-0b087ef273.wav']"]
+  after recovery: edition release; markers []; stray directories []
+FAIL: R3 rollback: killed between the two directory renames -> recovered to release  {'recover_rc': 1, 'final': 'release', 'markers': [], 'stray': [], 'acceptable': ['beginner', 'release']}
+== R4 rollback: killed after both renames, before clean-up
+  interrupted: KILLED at after rename 2 mandarin (rc 137); edition now beginner; markers ['ROLLBACK-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-R9']
+  recover rc 1: ["STOP: target edition file set differs from baseline: missing=[] extra=['audio/fsi-03-s03.wav', 'audio/fsi25-s10.wav', 'audio/fsi25-s13.wav', 'audio/fsi25c-s-0a0ca3e12a.wav', 'audio/fsi25c-s-0b087ef273.wav']"]
+  after recovery: edition release; markers []; stray directories ['.mandarin-broken-20261218T202657Z']
+FAIL: R4 rollback: killed after both renames, before clean-up -> recovered to release  {'recover_rc': 1, 'final': 'release', 'markers': [], 'stray': ['.mandarin-broken-20261218T202657Z'], 'acceptable': ['beginner']}
+RESULT pass=4 fail=6
+MR_INTERRUPT FAIL

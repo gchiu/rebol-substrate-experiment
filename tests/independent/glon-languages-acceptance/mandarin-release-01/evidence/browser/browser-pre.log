@@ -1,0 +1,38 @@
+PASS: pre: English root service worker controls /student/
+PASS: pre: Mandarin edition service worker controls /courses/mandarin/student/
+PASS: pre: mrA signs in on the beginner edition
+PASS: pre: beginner edition shows the 4 beginner lessons only (main units ['main-1'])
+INFO pre beginner card counts: {'mandarin-01-day-01': '卡片 1 / 40', 'mandarin-02-day-01': '卡片 1 / 40', 'mandarin-03-day-01': '卡片 1 / 40', 'mandarin-04-day-01': '卡片 1 / 40'}
+PASS: pre: English root service worker controls /student/
+PASS: pre: Mandarin edition service worker controls /courses/mandarin/student/
+PASS: pre: mrA signs in on the beginner edition
+PASS: pre: beginner edition shows the 4 beginner lessons only (main units ['main-1'])
+INFO pre beginner card counts: {'mandarin-01-day-01': '卡片 1 / 40', 'mandarin-02-day-01': '卡片 1 / 40', 'mandarin-03-day-01': '卡片 1 / 40', 'mandarin-04-day-01': '卡片 1 / 40'}
+INFO pre walk mandarin-02-day-01: ev:next 12 {'ev:next': 8, 'ev:reveal': 4}
+PASS: pre: online progress in mandarin-02-day-01 synced (no pending rows)
+FAIL: pre: offline, the edition still loads from the service worker  
+PASS: pre: English root service worker controls /student/
+PASS: pre: Mandarin edition service worker controls /courses/mandarin/student/
+PASS: pre: mrA signs in on the beginner edition
+PASS: pre: beginner edition shows the 4 beginner lessons only (main units ['main-1'])
+INFO pre beginner card counts: {'mandarin-01-day-01': '卡片 1 / 40', 'mandarin-02-day-01': '卡片 9 / 40', 'mandarin-03-day-01': '卡片 1 / 40', 'mandarin-04-day-01': '卡片 1 / 40'}
+INFO pre walk mandarin-02-day-01: ev:next 12 {'ev:reveal': 3, 'ev:next': 9}
+PASS: pre: online progress in mandarin-02-day-01 synced (no pending rows)
+FAIL: pre: offline, the edition still loads from the service worker and lists its lessons  粤 | 普通话使用者学粤语 | 未登录 | 登录后学习。登录前不会将任何内容保存到账户。 | 学习 | 复习 | 教程 | 学习 | 0 | 张卡片到期，需要复习。 | 开始 | 课程单元 | 离线 | 使用此浏览器中保存的账户继续。输入密码以解锁学习进度。 | 老师可以查看你的个人学习进度：你的姓名、已开始和已完成的课程，以及最近学习时间。你保存的进度存储在班级服务器上，并包含在老师的备份中。 | 解锁 | 离线。请解锁已保存的学习进度以继续。 | 登录后学习 |  | 登录后才会显示课程、复习卡片和学习进度。请使用本页的云账户面板登录。 |  | 在共用电脑上，请使用自己的浏览器配置文件，并在使用完毕后退出登录。 |  | 已退出登录——请重新登录学习。
+PASS: pre: English root service worker controls /student/
+PASS: pre: Mandarin edition service worker controls /courses/mandarin/student/
+PASS: pre: mrA signs in on the beginner edition
+PASS: pre: beginner edition shows the 4 beginner lessons only (main units ['main-1'])
+INFO pre beginner card counts: {'mandarin-01-day-01': '卡片 1 / 40', 'mandarin-02-day-01': '卡片 18 / 40', 'mandarin-03-day-01': '卡片 1 / 40', 'mandarin-04-day-01': '卡片 1 / 40'}
+INFO pre walk mandarin-02-day-01: ev:next 12 {'ev:next': 5, 'ev:reveal': 3, 'tile:tile': 1}
+PASS: pre: online progress in mandarin-02-day-01 synced (no pending rows)
+INFO pre offline unlock: unlocked
+PASS: pre: offline, the edition still loads from the service worker and lists its lessons
+PASS: pre: offline, mandarin-03-day-01 opens
+INFO pre offline walk mandarin-03-day-01: ev:next 10 {'ev:next': 7, 'ev:reveal': 3}
+PASS: pre: offline study left unsynced local progress (pending 41)
+PASS: pre: old Mandarin cache glon-path-courses_mandarin-20261216-srs9-pilot-12 present
+INFO pre local Mandarin lessons: {} pending 41 history 0
+INFO pre caches: ['glon-static-20261216-srs9-pilot-12', 'glon-path-courses_mandarin-20261216-srs9-pilot-12']
+RESULT pre pass=9 fail=0
+MR_BROWSER_PRE PASS
