@@ -40,6 +40,8 @@ Preserved invariants verified in this work:
 | Isolated preview builder/launcher | `tests/teacher-ui-01/setup_preview.py` |
 | API correctness, preservation, management and latency test | `tests/teacher-ui-01/api_test.py` |
 | Desktop/mobile browser acceptance | `tests/teacher-ui-01/browser_test.js` |
+| Targeted correction regression checks | `tests/teacher-ui-01/corrections_test.py` |
+| Minimal application-only deployment/recovery procedure | `docs/design/teacher-ui-01/DEPLOYMENT.md` |
 | Prepared trusted-edge Caddy snippet | `docs/design/teacher-ui-01/preview/preview.canto.tungjung.nz.caddy` |
 | Prepared root-Caddyfile route helper | `docs/design/teacher-ui-01/preview/prepare-teacher-ui-caddy-route.py` |
 | Screenshots and measurement JSON | `docs/design/teacher-ui-01/evidence/` |
@@ -106,16 +108,57 @@ additive parameters:
 Responses retain all legacy fields and add `q`, `course_id` (students),
 `sort`, `order`, `page`, `per_page`, `matched`, `pages`. Defaults preserve
 legacy calls (`status=active`, `sort=username`, `order=asc`, `page=1`,
-`per_page=500`). Invalid values return 400. All sorting uses a fixed allowlist;
-search is parameter-bound with literal LIKE escaping; no SQL is built from raw
-user input. No schema migration or write-path change was made.
+`per_page=500`). Invalid values return 400. All sorting uses a fixed allowlist.
+Search, status, class and course values are passed as bound SQLite parameters
+through the existing `app/db-bind` helper (no runtime/SQLite change); LIKE
+wildcards `%`, `_`, `!` are escaped with `ESCAPE '!'` and apostrophes are
+literal. Embedded NUL bytes in `q`, non-UTF-8/overlong search text, and
+overflow-risk/invalid pagination integers are rejected with HTTP 400; invalid
+`class_id` keeps the legacy `valid class_id required` message. No schema
+migration or write-path change was made.
 
 Performance implementation: both endpoints return one SQLite `json_object`
 row per student and the response body is a nested block of per-row strings
 flattened once by the host (bounded response buffer). This avoids quadratic
-Glon string concatenation and the 16 KiB single-row reply limit. The candidate
-adds no new `func` sites (app has 560; site table is effectively full in this
-layout) and stays within the 16-local and 511-cell block limits.
+Glon string concatenation and the 16 KiB single-row reply limit. The corrected
+candidate reduces app `func` literals from 560 to 557 (net −3) by reusing
+`app/db-bind`, and stays within the 16-local and 511-cell block limits. The
+independent acceptance finding of only 3/640 free function sites is recorded
+in `GLON-ARCHITECTURE-MEMORY.md` for separate architectural investigation;
+runtime limits were not increased.
+
+### Corrections after independent acceptance (2026-12-18)
+
+Targeted corrections implemented on the same branch after Claude's ACCEPT
+report at `9869d40a`:
+
+- **API:** NUL in `q` → 400; search/filter/course SQLite parameter binding with
+  literal `%`/`_`/`!`/apostrophe semantics; pagination integers limited to
+  at most 15 decimal digits and page/per_page range validation; invalid
+  `class_id` legacy message retained. `API-ADDITIONS.md` corrected to describe
+  the implementation accurately.
+- **Mobile:** `overflow-wrap:anywhere`/min-width/max-width rules wrap long
+  unbroken Unicode names in cards and detail summaries; drawer uses
+  `width:min(480px,100vw)`, wrapping header and scrollable body so the close
+  button and controls remain reachable at 320px; desktop styles/behaviour
+  unchanged.
+- **Resources:** no runtime limit or SQLite change; app `func` literals
+  560→557. Corrected app loads under the existing server-profile runtime.
+- **Verification:** `corrections_test.py` **167 checks passed** including NUL,
+  overflow/invalid pagination, literal special-character search and SQL
+  injection, bounded course filter, pagination/page-2 student selection,
+  legacy compatibility and the full existing N=100 management/password/
+  enrolment/progress preservation suite. Updated browser test passed with 0
+  errors; new 320px long-Unicode checks: `docOverflow=0`, `rowRight=292/320`,
+  panel `0..320` and close button at `16..70` (`mobile-long-unicode-name.png`,
+  `mobile-long-unicode-name-panel.png` in `evidence/`). The full 1000-student
+  latency benchmark was not repeated because the binding correction preserves
+  the query/response architecture; the same N=100 benchmark environment was
+  reused.
+- **Deployment:** minimal application-only deploy/rollback procedure prepared at
+  `docs/design/teacher-ui-01/DEPLOYMENT.md` (three overlay files, backup/
+  integrity, controlled restart, smoke, app-only rollback preserving DB/runtime/
+  student files). Not executed; operator approval required.
 
 ## 5. Isolated preview (loopback only)
 
@@ -306,15 +349,20 @@ files were deleted. `/tmp` remained ~24% used; `/` had ~13 GB free.
   `per_page <= 100`. A future change to the legacy default/fallback paging
   should be an explicit backward-compatibility decision, not an incidental
   change.
-- App-level function-site headroom is zero (`560` `func` sites; 16-local and
-  511-cell limits are tight). Any further backend work in this candidate must
-  preserve/re-measure parse/load and avoid adding callbacks blindly.
+- Independent acceptance measured only 3 of the 640 server-profile function
+  sites free (637/640) in both baseline and accepted candidate; adding 4+ new
+  `func` literals fails load with `site_table_full`. The corrected app reduces
+  literals 560→557 (net −3) by reusing `app/db-bind`, but headroom remains
+  small. This is recorded in `GLON-ARCHITECTURE-MEMORY.md` for separate
+  architectural investigation; future work must preserve/re-measure
+  parse/load and avoid new function sites blindly.
 - The fallback fixture preview on 9511/9513 is a test aid; only the primary
   preview on 9501/9503 is the intended isolated teacher preview.
 
 ## 10. References
 
 - `docs/design/teacher-ui-01/API-ADDITIONS.md`
+- `docs/design/teacher-ui-01/DEPLOYMENT.md`
 - `docs/design/GL-LANGUAGES-CLASS-ENROLMENT-01.md` and `01A.md` (Pilot-12 base)
 - `docs/GLON-LANGUAGES-RELEASE-POLICY.md` §1.1, §7, §10.8
 - OpenViking record: `viking://resources/glon-languages/teacher-ui-01.md`

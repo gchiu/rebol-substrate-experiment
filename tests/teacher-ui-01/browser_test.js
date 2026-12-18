@@ -119,6 +119,9 @@ async function main() {
   assert(classA && classB && classA.id !== classB.id);
 
   const createdStudent = await createStudent(username, display1, classA.id, 'InitPass-' + stamp + '!');
+  const longUsername = 'uilong' + stamp;
+  const longDisplay = '界'.repeat(20) + 'X'.repeat(36);
+  const createdLong = await createStudent(longUsername, longDisplay, classA.id, 'LongPass-' + stamp + '!');
   const disposableClassName = 'UI Browser Class ' + stamp;
   const createdClass = await createClass(disposableClassName, 'cantonese-foundations');
   const uiClassName = 'UI Form Class ' + stamp;
@@ -165,6 +168,15 @@ async function main() {
     await waitText(page, '#students-status', /Showing 26/);
     const secondPageFirstUser = await page.locator('#students-rows tr').first().locator('td').nth(1).innerText();
     assert.notEqual(firstPageFirstUser, secondPageFirstUser, 'page 2 rows differ');
+    const secondPageDisplay = await page.locator('#students-rows tr').first().locator('td').nth(0).innerText();
+    await page.locator('#students-rows button.manage-btn').first().click();
+    await page.waitForFunction(() => {
+      const p = document.querySelector('#student-panel');
+      return p && !p.hidden && p.classList.contains('open');
+    });
+    assert((await page.locator('#student-panel-title').innerText()).trim() === secondPageDisplay.trim(), 'page 2 Manage opens the selected student');
+    await page.click('#student-panel-close');
+    await page.waitForFunction(() => document.querySelector('#student-panel').hidden);
     await page.selectOption('#student-per-page', '100');
     await waitText(page, '#students-status', /Showing 1–100/);
     assert.equal(await page.locator('#students-rows tr').count(), 100, '100-row page');
@@ -461,6 +473,68 @@ async function main() {
     assert(mobilePanel.width >= mobilePanel.viewportWidth - 2, 'mobile panel full width');
     await mp.screenshot({ path: path.join(EVIDENCE, 'mobile-student-panel.png'), fullPage: false });
     await mp.click('#student-panel-close');
+    await mp.waitForFunction(() => document.querySelector('#student-panel').hidden);
+
+    // Long unbroken Unicode name at a narrow 320px viewport: no horizontal
+    // page widening; the row wraps and the detail panel remains reachable.
+    await mp.setViewportSize({ width: 320, height: 720 });
+    await mp.fill('#student-search', longUsername);
+    await mp.press('#student-search', 'Enter');
+    await waitText(mp, '#students-status', /of 1 matching/);
+    await waitText(mp, '#students-rows', new RegExp('界'));
+    const longLayout = await mp.evaluate(() => {
+      const row = document.querySelector('#students-rows tr');
+      const cell = row.children[0];
+      const viewport = window.innerWidth;
+      const r = row.getBoundingClientRect();
+      return {
+        viewport,
+        docOverflow: document.documentElement.scrollWidth - viewport,
+        bodyOverflow: document.body.scrollWidth - viewport,
+        rowRight: Math.round(r.right),
+        rowDisplay: getComputedStyle(row).display,
+        cellScroll: cell.scrollWidth,
+        cellClient: cell.clientWidth,
+        textLen: cell.textContent.length,
+      };
+    });
+    assert(longLayout.docOverflow <= 2 && longLayout.bodyOverflow <= 2, 'long Unicode name must not widen mobile page: ' + JSON.stringify(longLayout));
+    assert(longLayout.rowRight <= longLayout.viewport + 1, 'long student row stays inside viewport: ' + JSON.stringify(longLayout));
+    assert(longLayout.rowDisplay === 'block', 'mobile long-name row remains a card');
+    assert(longLayout.cellScroll <= longLayout.cellClient + 2, 'long name wraps inside its cell: ' + JSON.stringify(longLayout));
+    metrics.longNameMobile = longLayout;
+    await mp.screenshot({ path: path.join(EVIDENCE, 'mobile-long-unicode-name.png') });
+
+    await mp.click('#students-rows button.manage-btn');
+    await mp.waitForFunction(() => {
+      const p = document.querySelector('#student-panel');
+      return p && !p.hidden && p.classList.contains('open');
+    });
+    await mp.waitForTimeout(350);
+    const longPanel = await mp.evaluate(() => {
+      const panel = document.querySelector('#student-panel').getBoundingClientRect();
+      const close = document.querySelector('#student-panel-close').getBoundingClientRect();
+      const title = document.querySelector('#student-panel-title');
+      return {
+        panelLeft: Math.round(panel.left),
+        panelRight: Math.round(panel.right),
+        panelWidth: Math.round(panel.width),
+        viewportWidth: window.innerWidth,
+        closeLeft: Math.round(close.left),
+        closeRight: Math.round(close.right),
+        closeTop: Math.round(close.top),
+        closeVisible: !!document.querySelector('#student-panel-close').offsetWidth,
+        docOverflow: document.documentElement.scrollWidth - window.innerWidth,
+        titleScroll: title.scrollWidth,
+        titleClient: title.clientWidth,
+      };
+    });
+    assert(longPanel.closeVisible && longPanel.closeLeft >= 0 && longPanel.closeRight <= longPanel.viewportWidth + 1, 'panel close button remains reachable: ' + JSON.stringify(longPanel));
+    assert(longPanel.panelLeft >= -1 && longPanel.panelRight <= longPanel.viewportWidth + 1, 'panel stays on-screen: ' + JSON.stringify(longPanel));
+    assert(longPanel.docOverflow <= 2, 'opening panel with long Unicode name does not widen page: ' + JSON.stringify(longPanel));
+    metrics.longNamePanelMobile = longPanel;
+    await mp.screenshot({ path: path.join(EVIDENCE, 'mobile-long-unicode-name-panel.png') });
+    await mp.click('#student-panel-close');
     await mctx.close();
 
     assert.equal(errors.filter((x) => x.startsWith('PAGEERR')).length, 0, JSON.stringify(errors));
@@ -468,6 +542,7 @@ async function main() {
     metrics.errors = errors;
     metrics.dialogsObserved = dialogs.log.length;
     metrics.disposableStudent = createdStudent.id;
+    metrics.disposableLongStudent = createdLong.id;
     metrics.disposableClass = createdClass.id;
     fs.writeFileSync(path.join(EVIDENCE, 'browser-metrics.json'), JSON.stringify(metrics, null, 2) + '\n');
     console.log('BROWSER_METRICS ' + JSON.stringify(metrics, null, 2));

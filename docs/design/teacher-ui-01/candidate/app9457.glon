@@ -2282,31 +2282,31 @@ app/teacher-list-start: func [request] [
     either > s/length app/teacher-list-q 96 [
         err: 2
     ] [
-        either app/utf8-ok? app/teacher-list-q [
-            app/teacher-list-q-like: ""
-            qi: 0
-            loop/while [ < qi s/length app/teacher-list-q ] [
-                qb: s/at app/teacher-list-q qi
-                either = qb 33 [
-                    app/teacher-list-q-like: s/+ app/teacher-list-q-like "!!"
-                ] [
-                    either = qb 37 [
-                        app/teacher-list-q-like: s/+ app/teacher-list-q-like "!%"
+        either < app/find-byte app/teacher-list-q 0 0 0 [
+            either app/utf8-ok? app/teacher-list-q [
+                app/teacher-list-q-like: ""
+                qi: 0
+                loop/while [ < qi s/length app/teacher-list-q ] [
+                    qb: s/at app/teacher-list-q qi
+                    either = qb 33 [
+                        app/teacher-list-q-like: s/+ app/teacher-list-q-like "!!"
                     ] [
-                        either = qb 95 [
-                            app/teacher-list-q-like: s/+ app/teacher-list-q-like "!_"
+                        either = qb 37 [
+                            app/teacher-list-q-like: s/+ app/teacher-list-q-like "!%"
                         ] [
-                            either = qb 39 [
-                                app/teacher-list-q-like: s/+ app/teacher-list-q-like "''"
+                            either = qb 95 [
+                                app/teacher-list-q-like: s/+ app/teacher-list-q-like "!_"
                             ] [
                                 app/teacher-list-q-like: s/+ app/teacher-list-q-like mk-string reduce [ qb ]
                             ]
                         ]
                     ]
+                    qi: + qi 1
                 ]
-                qi: + qi 1
-            ]
-            app/teacher-list-q-like: s/+ "%" s/+ app/teacher-list-q-like "%"
+                either app/nonempty? app/teacher-list-q [
+                    app/teacher-list-q-like: s/+ "%" s/+ app/teacher-list-q-like "%"
+                ] [ app/teacher-list-q-like: "" ]
+            ] [ err: 2 ]
         ] [ err: 2 ]
     ]
     app/teacher-list-course: app/q request "course_id"
@@ -2338,21 +2338,33 @@ app/teacher-list-start: func [request] [
     app/teacher-list-direction: order-s
     page-s: app/q request "page"
     either app/nonempty? page-s [
-        app/teacher-list-page: app/parse-int page-s
-        either < app/teacher-list-page 1 [ err: 6 ] [ none ]
+        either > s/length page-s 15 [
+            err: 6
+        ] [
+            app/teacher-list-page: app/parse-int page-s
+            either < app/teacher-list-page 1 [ err: 6 ] [ none ]
+        ]
     ] [ app/teacher-list-page: 1 ]
     pp-s: app/q request "per_page"
     either app/nonempty? pp-s [
-        app/teacher-list-per-page: app/parse-int pp-s
-        either < app/teacher-list-per-page 1 [
+        either > s/length pp-s 15 [
             err: 7
         ] [
-            either > app/teacher-list-per-page 500 [ err: 7 ] [ none ]
+            app/teacher-list-per-page: app/parse-int pp-s
+            either < app/teacher-list-per-page 1 [
+                err: 7
+            ] [
+                either > app/teacher-list-per-page 500 [ err: 7 ] [ none ]
+            ]
         ]
     ] [ app/teacher-list-per-page: 500 ]
     either = err 0 [
         app/teacher-list-dispatch request
-    ] [ app/error-json request 400 "invalid class_id, q, course_id, sort, order, page or per_page" ]
+    ] [
+        either = err 1 [
+            app/error-json request 400 "valid class_id required"
+        ] [ app/error-json request 400 "invalid q, course_id, sort, order, page or per_page" ]
+    ]
 ]
 
 app/teacher-list: func [request] [ app/teacher-list-start request ]
@@ -2370,50 +2382,28 @@ app/teacher-list-dispatch: func [request] [
 ]
 
 app/teacher-list-counts: func [request] [
-    sql: "SELECT (SELECT COUNT(*) FROM students),(SELECT COALESCE(SUM(CASE WHEN status='active' THEN 1 ELSE 0 END),0) FROM students),COUNT(*) FROM students s LEFT JOIN class_enrolments e ON e.student_id=s.id AND e.status='active' LEFT JOIN classes c ON c.id=e.class_id WHERE "
-    either str-eq app/teacher-list-filter "active" [
-        sql: s/+ sql "s.status='active'"
-    ] [
-        either str-eq app/teacher-list-filter "inactive" [
-            sql: s/+ sql "s.status<>'active'"
-        ] [ sql: s/+ sql "1=1" ]
-    ]
-    either = app/teacher-list-class-id 0 [
-        none
-    ] [
-        either = app/teacher-list-class-id -1 [
-            sql: s/+ sql " AND e.class_id IS NULL"
-        ] [
-            sql: s/+ sql " AND e.class_id="
-            sql: s/+ sql s/from-int app/teacher-list-class-id
-        ]
-    ]
-    either app/nonempty? app/teacher-list-q [
-        sql: s/+ sql " AND (s.username LIKE '"
-        sql: s/+ sql app/teacher-list-q-like
-        sql: s/+ sql "' ESCAPE '!' OR s.display_name LIKE '"
-        sql: s/+ sql app/teacher-list-q-like
-        sql: s/+ sql "' ESCAPE '!')"
-    ] [ none ]
-    either app/nonempty? app/teacher-list-course [
-        sql: s/+ sql " AND c.course_id='"
-        sql: s/+ sql app/teacher-list-course
-        sql: s/+ sql "'"
-    ] [ none ]
+    sql: "SELECT (SELECT COUNT(*) FROM students),(SELECT COALESCE(SUM(CASE WHEN status='active' THEN 1 ELSE 0 END),0) FROM students),COUNT(*) FROM students s LEFT JOIN class_enrolments e ON e.student_id=s.id AND e.status='active' LEFT JOIN classes c ON c.id=e.class_id WHERE (?1='all' OR (?1='active' AND s.status='active') OR (?1='inactive' AND s.status<>'active')) AND (?2=0 OR (?2=-1 AND e.class_id IS NULL) OR e.class_id=?2)"
+    sql: s/+ sql " AND (?3='' OR s.username LIKE ?3 ESCAPE '!' OR s.display_name LIKE ?3 ESCAPE '!') AND (?4='' OR c.course_id=?4)"
+    binds: reduce [ 'text app/teacher-list-filter 'int app/teacher-list-class-id 'text app/teacher-list-q-like 'text app/teacher-list-course ]
     sqlite/prepare app/db sql
         func [st] [
-            sqlite/step st
-                func [row] [
-                    either row [
-                        app/teacher-list-total: block-at row 0
-                        app/teacher-list-active: block-at row 1
-                        app/teacher-list-matched: block-at row 2
-                    ] [ none ]
-                    sqlite/finalize st
-                        func [f] [ app/teacher-list-query request ]
-                        func [e] [ app/error-json request 500 "student count finalize failed" ]
+            fail-fn: func [e] [ app/finalize-respond request st 500 "student count read failed" ]
+            app/db-bind st binds 0 block-len binds
+                func [b] [
+                    sqlite/step st
+                        func [row] [
+                            either row [
+                                app/teacher-list-total: block-at row 0
+                                app/teacher-list-active: block-at row 1
+                                app/teacher-list-matched: block-at row 2
+                            ] [ none ]
+                            sqlite/finalize st
+                                func [f] [ app/teacher-list-query request ]
+                                func [e] [ app/error-json request 500 "student count finalize failed" ]
+                        ]
+                        :fail-fn
                 ]
-                func [e] [ app/finalize-respond request st 500 "student count read failed" ]
+                :fail-fn
         ]
         func [e] [ app/error-json request 500 "student count prepare failed" ]
 ]
@@ -2423,18 +2413,7 @@ app/teacher-list-query: func [request] [
     sql: s/+ sql "COALESCE(c.name,'') AS class_name,COALESCE(c.course_id,'') AS course_id,COALESCE(ce.title,'') AS course_title,COALESCE(ce.edition_path,'') AS edition_path,"
     sql: s/+ sql "COALESCE((SELECT json_group_array(json_object('id',grant_id,'courseId',course_id,'courseTitle',title,'editionPath',edition_path,'grantedAt',granted_at)) FROM (SELECT a.id AS grant_id,a.course_id AS course_id,ce2.title AS title,ce2.edition_path AS edition_path,a.granted_at AS granted_at FROM supplementary_course_access a JOIN course_editions ce2 ON ce2.course_id=a.course_id WHERE a.student_id=s.id AND a.status='active' ORDER BY ce2.title,a.id)),'[]') AS supplementary"
     sql: s/+ sql " FROM students s LEFT JOIN class_enrolments e ON e.student_id=s.id AND e.status='active' LEFT JOIN classes c ON c.id=e.class_id LEFT JOIN course_editions ce ON ce.course_id=c.course_id WHERE (?1='all' OR (?1='active' AND s.status='active') OR (?1='inactive' AND s.status<>'active')) AND (?2=0 OR (?2=-1 AND e.class_id IS NULL) OR e.class_id=?2)"
-    either app/nonempty? app/teacher-list-q [
-        sql: s/+ sql " AND (s.username LIKE '"
-        sql: s/+ sql app/teacher-list-q-like
-        sql: s/+ sql "' ESCAPE '!' OR s.display_name LIKE '"
-        sql: s/+ sql app/teacher-list-q-like
-        sql: s/+ sql "' ESCAPE '!')"
-    ] [ none ]
-    either app/nonempty? app/teacher-list-course [
-        sql: s/+ sql " AND c.course_id='"
-        sql: s/+ sql app/teacher-list-course
-        sql: s/+ sql "'"
-    ] [ none ]
+    sql: s/+ sql " AND (?3='' OR s.username LIKE ?3 ESCAPE '!' OR s.display_name LIKE ?3 ESCAPE '!') AND (?4='' OR c.course_id=?4)"
     sql: s/+ sql " ORDER BY "
     ord-key: either str-eq app/teacher-list-sort "display_name" [ "s.display_name COLLATE NOCASE" ] [
         either str-eq app/teacher-list-sort "status" [ "s.status COLLATE NOCASE" ] [
@@ -2455,14 +2434,11 @@ app/teacher-list-query: func [request] [
     offset: * offset app/teacher-list-per-page
     sql: s/+ sql s/from-int offset
     sql: s/+ sql ")"
+    binds: reduce [ 'text app/teacher-list-filter 'int app/teacher-list-class-id 'text app/teacher-list-q-like 'text app/teacher-list-course ]
     sqlite/prepare app/db sql
         func [st] [
-            sqlite/bind-text st 1 app/teacher-list-filter
-                func [b] [
-                    sqlite/bind-int st 2 app/teacher-list-class-id
-                        func [b2] [ app/teacher-list-loop st ]
-                        func [e] [ app/finalize-respond request st 500 "student list bind failed" ]
-                ]
+            app/db-bind st binds 0 block-len binds
+                func [b] [ app/teacher-list-loop st ]
                 func [e] [ app/finalize-respond request st 500 "student list bind failed" ]
         ]
         func [e] [ app/error-json request 500 "student list prepare failed" ]
@@ -2538,14 +2514,7 @@ app/teacher-progress-run: func [request cid course] [
     sql: s/+ sql "COALESCE(SUM(CASE WHEN l.started=1 THEN 1 ELSE 0 END),0) AS started,COALESCE(SUM(CASE WHEN l.completed=1 THEN 1 ELSE 0 END),0) AS completed,COALESCE(MAX(l.updated_at),0) AS last_updated,"
     sql: s/+ sql "COALESCE(e.class_id,0) AS class_id,COALESCE(c.name,'') AS class_name,COALESCE(c.course_id,'') AS course_id,COALESCE(ce.title,'') AS course_title,COALESCE(ce.edition_path,'') AS edition_path,COUNT(*) OVER() AS matched "
     sql: s/+ sql "FROM students s LEFT JOIN class_enrolments e ON e.student_id=s.id AND e.status='active' LEFT JOIN classes c ON c.id=e.class_id LEFT JOIN course_editions ce ON ce.course_id=c.course_id LEFT JOIN student_lessons l ON l.student_id=s.id AND ((?2 > 0 AND e.class_id=?2 AND l.course_id=c.course_id) OR (?2 = 0 AND ?1 <> '' AND l.course_id=?1) OR (?2 = 0 AND ?1 = '' AND l.course_id=c.course_id)) WHERE s.status='active' AND (?2=0 OR e.class_id=?2)"
-
-    either app/nonempty? app/teacher-progress-q [
-        sql: s/+ sql " AND (s.username LIKE '"
-        sql: s/+ sql app/teacher-progress-q-like
-        sql: s/+ sql "' ESCAPE '!' OR s.display_name LIKE '"
-        sql: s/+ sql app/teacher-progress-q-like
-        sql: s/+ sql "' ESCAPE '!')"
-    ] [ none ]
+    sql: s/+ sql " AND (?3='' OR s.username LIKE ?3 ESCAPE '!' OR s.display_name LIKE ?3 ESCAPE '!')"
     sql: s/+ sql " GROUP BY s.id ORDER BY s.username COLLATE NOCASE,s.id LIMIT "
     sql: s/+ sql s/from-int app/teacher-progress-per-page
     sql: s/+ sql " OFFSET "
@@ -2553,14 +2522,11 @@ app/teacher-progress-run: func [request cid course] [
     offset: * offset app/teacher-progress-per-page
     sql: s/+ sql s/from-int offset
     sql: s/+ sql ")"
+    binds: reduce [ 'text course 'int cid 'text app/teacher-progress-q-like ]
     sqlite/prepare app/db sql
         func [st] [
-            sqlite/bind-text st 1 course
-                func [b] [
-                    sqlite/bind-int st 2 cid
-                        func [b2] [ app/teacher-progress-loop st ]
-                        func [e] [ app/finalize-respond request st 500 "progress bind failed" ]
-                ]
+            app/db-bind st binds 0 block-len binds
+                func [b] [ app/teacher-progress-loop st ]
                 func [e] [ app/finalize-respond request st 500 "progress bind failed" ]
         ]
         func [e] [ app/error-json request 500 "progress prepare failed" ]
@@ -2588,45 +2554,54 @@ app/teacher-progress: func [request] [
     either > s/length q-raw 96 [
         err: 3
     ] [
-        either app/utf8-ok? q-raw [
-            app/teacher-progress-q: q-raw
-            qi: 0
-            loop/while [ < qi s/length q-raw ] [
-                qb: s/at q-raw qi
-                either = qb 33 [
-                    app/teacher-progress-q-like: s/+ app/teacher-progress-q-like "!!"
-                ] [
-                    either = qb 37 [
-                        app/teacher-progress-q-like: s/+ app/teacher-progress-q-like "!%"
+        either < app/find-byte q-raw 0 0 0 [
+            either app/utf8-ok? q-raw [
+                app/teacher-progress-q: q-raw
+                app/teacher-progress-q-like: ""
+                qi: 0
+                loop/while [ < qi s/length q-raw ] [
+                    qb: s/at q-raw qi
+                    either = qb 33 [
+                        app/teacher-progress-q-like: s/+ app/teacher-progress-q-like "!!"
                     ] [
-                        either = qb 95 [
-                            app/teacher-progress-q-like: s/+ app/teacher-progress-q-like "!_"
+                        either = qb 37 [
+                            app/teacher-progress-q-like: s/+ app/teacher-progress-q-like "!%"
                         ] [
-                            either = qb 39 [
-                                app/teacher-progress-q-like: s/+ app/teacher-progress-q-like "''"
+                            either = qb 95 [
+                                app/teacher-progress-q-like: s/+ app/teacher-progress-q-like "!_"
                             ] [
                                 app/teacher-progress-q-like: s/+ app/teacher-progress-q-like mk-string reduce [ qb ]
                             ]
                         ]
                     ]
+                    qi: + qi 1
                 ]
-                qi: + qi 1
-            ]
-            app/teacher-progress-q-like: s/+ "%" s/+ app/teacher-progress-q-like "%"
+                either app/nonempty? q-raw [
+                    app/teacher-progress-q-like: s/+ "%" s/+ app/teacher-progress-q-like "%"
+                ] [ app/teacher-progress-q-like: "" ]
+            ] [ err: 3 ]
         ] [ err: 3 ]
     ]
     page-s: app/q request "page"
     either app/nonempty? page-s [
-        app/teacher-progress-page: app/parse-int page-s
-        either < app/teacher-progress-page 1 [ err: 4 ] [ none ]
+        either > s/length page-s 15 [
+            err: 4
+        ] [
+            app/teacher-progress-page: app/parse-int page-s
+            either < app/teacher-progress-page 1 [ err: 4 ] [ none ]
+        ]
     ] [ app/teacher-progress-page: 1 ]
     pp-s: app/q request "per_page"
     either app/nonempty? pp-s [
-        app/teacher-progress-per-page: app/parse-int pp-s
-        either < app/teacher-progress-per-page 1 [
+        either > s/length pp-s 15 [
             err: 5
         ] [
-            either > app/teacher-progress-per-page 500 [ err: 5 ] [ none ]
+            app/teacher-progress-per-page: app/parse-int pp-s
+            either < app/teacher-progress-per-page 1 [
+                err: 5
+            ] [
+                either > app/teacher-progress-per-page 500 [ err: 5 ] [ none ]
+            ]
         ]
     ] [ app/teacher-progress-per-page: 500 ]
     either = err 0 [
@@ -2651,7 +2626,11 @@ app/teacher-progress: func [request] [
                     func [e] [ app/error-json request 500 "course lookup failed" ]
             ] [ app/teacher-progress-run request 0 "" ]
         ]
-    ] [ app/error-json request 400 "invalid class_id, q, page or per_page" ]
+    ] [
+        either = err 1 [
+            app/error-json request 400 "valid class_id required"
+        ] [ app/error-json request 400 "invalid q, page or per_page" ]
+    ]
 ]
 
 app/teacher-backup: func [request] [

@@ -267,6 +267,20 @@ student and a nested block response body flattened once by the host; a
 browser metrics: `docs/design/GL-LANGUAGES-TEACHER-UI-01.md`; raw data under
 `docs/design/teacher-ui-01/evidence/`.
 
+**[FINDING / PROPOSAL — separate architectural investigation required] 2026-12-18 — application function-site headroom.**
+Independent acceptance of `teacher-ui-01` at `9869d40a` measured only **3 of
+the 640 server-profile function sites free** (637 used) in both the Pilot-12
+baseline and the candidate; adding 4 or more `func` literals fails load with
+`site_table_full` (independent acceptance finding N6). This is fixed
+application/library composition pressure on `SITE_CAP=640`, not a reason to
+raise runtime limits incidentally. The targeted corrections reuse the
+existing `app/db-bind` helper and reduce `func` literals in the candidate app
+from 560 to 557 (net −3; expected ~6 free), still very tight. Do not add new
+function-heavy application features without a capacity review; investigate
+separately (app-level function consolidation, shared library helpers, or a
+deliberate parser/closure/capacity proposal under the resource-limit policy).
+Runtime limits/`SITE_CAP` were not changed for the teacher UI corrections.
+
 ## 7. Vocabularies and experiments (status)
 
 | Item | Status | Where |
