@@ -1,0 +1,775 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-26-day-02",
+  "bundleHash": "81241a66",
+  "goals": {
+    "conversational": [
+      "谈论事情有没有完成，并回答已经完成或还没完成。",
+      "询问某人去了哪里并已回来，以及某事从什么时候到什么时候。",
+      "回到面试场景，询问工资和开始上班的日期。"
+    ],
+    "grammar": [
+      "掌握动词后加“完”表示动作完成。",
+      "用“未”构成正反疑问并作否定回答，用“完喇”表示已经完成。",
+      "用“至”连接时间范围，表示“从……到……”。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "打電話",
+          "audio": "word-daa2-din6-waa2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是打电话。请跟读一遍，注意声调。",
+          "audio": "nar-zh-e32d46e2e4"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "下個月",
+          "audio": "word-haa6-go3-jyut6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是下个月。请跟读一遍，注意声调。",
+          "audio": "nar-zh-80aba0d6a2"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "食完",
+          "audio": "word-sik6-jyun4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是吃完。请跟读一遍，注意声调。",
+          "audio": "nar-zh-e052386d69"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "做完",
+          "audio": "word-zou6-jyun4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "仲未",
+          "audio": "word-zung6-mei6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是还没；仍然没。请跟读一遍，注意声调。",
+          "audio": "nar-zh-15518fb540"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "邊度",
+          "audio": "word-bin1-dou6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是哪里。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3b98454c35"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "返工",
+          "audio": "word-faan1-gung1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是上班。请跟读一遍，注意声调。",
+          "audio": "nar-zh-677b07fd77"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "人工",
+          "audio": "word-jan4-gung1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是工资。请跟读一遍，注意声调。",
+          "audio": "nar-zh-42c921cfb1"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "动词后面加上一个词，可以表示动作已经完成。",
+          "audio": "nar-zh-c4dadb2642"
+        },
+        {
+          "lang": "zh",
+          "text": "示范句表示吃完饭以后就会给对方通电话。",
+          "audio": "nar-zh-2811dbdf1f"
+        },
+        {
+          "lang": "yue",
+          "text": "我食完飯就會打電話畀你。",
+          "audio": "我食完飯就會打電話畀你。"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个句子。",
+          "audio": "nar-zh-96166478a2"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这一问一答用来询问事情是否完成。",
+          "audio": "nar-zh-b05eb3f4f2"
+        },
+        {
+          "lang": "zh",
+          "text": "问句问对方完成了没有，答句说还没有完成。",
+          "audio": "nar-zh-03f44a0660"
+        },
+        {
+          "lang": "yue",
+          "text": "你做完嘢未呀？",
+          "audio": "你做完嘢未呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "我仲未做完。",
+          "audio": "我仲未做完。"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后用粤语回答说自己还没有完成。",
+          "audio": "nar-zh-8b6c8367f8"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "你做完嘢未呀？",
+          "audio": "你做完嘢未呀？"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这一组问答询问对方是否已经通完电话。",
+          "audio": "nar-zh-0b4ddf49d5"
+        },
+        {
+          "lang": "zh",
+          "text": "否定回答说还在继续，肯定回答说已经结束。",
+          "audio": "nar-zh-b63540bd16"
+        },
+        {
+          "lang": "yue",
+          "text": "你媽媽打完電話未呀？",
+          "audio": "你媽媽打完電話未呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "未，仲打緊。",
+          "audio": "未，仲打緊。"
+        },
+        {
+          "lang": "yue",
+          "text": "打完喇。",
+          "audio": "打完喇。"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后用粤语回答她还在继续。",
+          "audio": "nar-zh-4a5d334d86"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "你媽媽打完電話未呀？",
+          "audio": "你媽媽打完電話未呀？"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后用粤语回答她已经结束。",
+          "audio": "nar-zh-009c6ab49e"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "你媽媽打完電話未呀？",
+          "audio": "你媽媽打完電話未呀？"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这句话说自己正在读对方给的一本书。",
+          "audio": "nar-zh-697d3094e2"
+        },
+        {
+          "lang": "zh",
+          "text": "读完之后就会把书还给对方。",
+          "audio": "nar-zh-bb950d392b"
+        },
+        {
+          "lang": "yue",
+          "text": "我睇緊你畀我嗰本書。",
+          "audio": "我睇緊你畀我嗰本書。"
+        },
+        {
+          "lang": "yue",
+          "text": "我睇完就還畀你。",
+          "audio": "我睇完就還畀你。"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个句子。",
+          "audio": "nar-zh-96166478a2"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这一组练习先问对方完成了没有，再选择否定或肯定的答法。",
+          "audio": "nar-zh-9e2f35e485"
+        },
+        {
+          "lang": "zh",
+          "text": "示范句问父亲是否已经吃好饭，回答说还在吃。",
+          "audio": "nar-zh-f6502e2047"
+        },
+        {
+          "lang": "yue",
+          "text": "你爸爸食完飯未呀？",
+          "audio": "nar-yue-acf057864b"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后用粤语回答他还在继续。",
+          "audio": "nar-zh-42fe6915bb"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "你爸爸食完飯未呀？",
+          "audio": "nar-yue-acf057864b"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后用粤语回答已经结束。",
+          "audio": "nar-zh-9c783b5564"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "你媽媽聽完收音機未呀？",
+          "audio": "nar-yue-23ef53c99e"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后用粤语回答还在继续。",
+          "audio": "nar-zh-4b5b277db6"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "你個女讀完大學未呀？",
+          "audio": "nar-yue-fbbd146677"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这一组练习用来询问某人去了哪里，而且现在已经回来。",
+          "audio": "nar-zh-81dfa88439"
+        },
+        {
+          "lang": "zh",
+          "text": "示范句问的是对方一整天去了什么地方。",
+          "audio": "nar-zh-a890d3ea95"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个问句。",
+          "audio": "nar-zh-aa38b7a519"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个问句。",
+          "audio": "nar-zh-aa38b7a519"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个问句。",
+          "audio": "nar-zh-aa38b7a519"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这一组练习用两个端点表示时间范围。",
+          "audio": "nar-zh-9c8e3628ee"
+        },
+        {
+          "lang": "zh",
+          "text": "示范句说他从星期一到星期五都要工作。",
+          "audio": "nar-zh-44ecaff5f9"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个句子。",
+          "audio": "nar-zh-96166478a2"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个句子。",
+          "audio": "nar-zh-96166478a2"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个句子。",
+          "audio": "nar-zh-96166478a2"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在回到面试场景，谈工资和开始上班的日期。",
+          "audio": "nar-zh-855bf1abdd"
+        },
+        {
+          "lang": "zh",
+          "text": "双方商量好工钱，并约定下个月一号开始工作。",
+          "audio": "nar-zh-f668cfb918"
+        },
+        {
+          "lang": "yue",
+          "text": "咁，你要幾多錢人工呢？",
+          "audio": "咁，你要幾多錢人工呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "四百啦。",
+          "audio": "四百啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "你幾時可以嚟上工呢？",
+          "audio": "你幾時可以嚟上工呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "下個月一號，好嗎？",
+          "audio": "下個月一號，好嗎？"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个问句。",
+          "audio": "nar-zh-aa38b7a519"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个回答。",
+          "audio": "nar-zh-66d0f16867"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 42,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个问句。",
+          "audio": "nar-zh-aa38b7a519"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 43,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个句子。",
+          "audio": "nar-zh-96166478a2"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 44,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个回答。",
+          "audio": "nar-zh-66d0f16867"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    }
+  ]
+}

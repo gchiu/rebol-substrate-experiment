@@ -1,0 +1,82 @@
+{
+  "base": "https://127.0.0.1:54553",
+  "user": "reltd76ml",
+  "build": "20261218-mandarin-release-01",
+  "checks": 47,
+  "serviceWorker": {
+    "mandarinScope": "https://127.0.0.1:54553/courses/mandarin/",
+    "controller": "https://127.0.0.1:54553/courses/mandarin/sw.js",
+    "keys": [
+      "glon-path-courses_mandarin-20261218-mandarin-release-01",
+      "glon-static-20261216-srs9-pilot-12-keep"
+    ],
+    "mandarinCaches": [
+      "glon-path-courses_mandarin-20261218-mandarin-release-01"
+    ]
+  },
+  "audioRequests": {
+    "narration": 31,
+    "cantonese": 6
+  },
+  "cached": {
+    "count": 34,
+    "lexicon": "https://127.0.0.1:54553/courses/mandarin/lexicon.json?v=20261218-mandarin-release-01",
+    "manifest": "https://127.0.0.1:54553/courses/mandarin/audio/manifest.json",
+    "narration": "https://127.0.0.1:54553/courses/mandarin/audio/nar-zh-7bcf262572.mp3?v=2026-12-16T00%3A26%3A06Z",
+    "shared": "https://127.0.0.1:54553/courses/mandarin/audio/word-zoi3-gin3.wav",
+    "clip": "https://127.0.0.1:54553/courses/mandarin/audio/fsi25c-s-7eb64cceb6.wav"
+  },
+  "offline": {
+    "lexicon": {
+      "status": 200,
+      "bytes": 2284634
+    },
+    "manifest": {
+      "status": 200,
+      "bytes": 2230019
+    },
+    "narration": {
+      "status": 200,
+      "bytes": 44352
+    },
+    "shared": {
+      "status": 200,
+      "bytes": 88828
+    },
+    "clip": {
+      "status": 200,
+      "bytes": 217396
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "badResponses": [],
+  "apply": {
+    "mode": "preflight",
+    "root": "/var/tmp/glon-mandarin-release-browser-gvmifg6r/root",
+    "candidate": "/home/graham/repos/glon-acct-r/docs/design/mandarin-release-01/candidate",
+    "build": "20261218-mandarin-release-01",
+    "release": "GL-LANGUAGES-MANDARIN-RELEASE-01",
+    "baseline": "/home/graham/repos/glon-acct-r/docs/design/mandarin-release-01/baseline/production-baseline.json",
+    "baselineFiles": 1102,
+    "candidateFiles": 152,
+    "lessons": 48,
+    "cards": 1862,
+    "lexiconWords": 920,
+    "manifestEntries": 2531,
+    "sharedAudioEntries": 1196,
+    "narrationEntries": 1335,
+    "sharedAudioAdditions": [
+      "audio/fsi25c-s-7eb64cceb6.wav"
+    ],
+    "candidateRoot": "/home/graham/repos/glon-acct-r/docs/design/mandarin-release-01/candidate",
+    "replacedFiles": 20,
+    "addedFiles": 132,
+    "addedAudioFiles": 2278,
+    "audioReused": 173,
+    "narrationCopied": 1162,
+    "sharedAudioHardlinks": 1195,
+    "editionOnlyAudioCopies": 1,
+    "backupDir": "/var/tmp/glon-mandarin-release-browser-gvmifg6r/root/backups/mandarin-release-01-pre-20261218T191059Z"
+  }
+}

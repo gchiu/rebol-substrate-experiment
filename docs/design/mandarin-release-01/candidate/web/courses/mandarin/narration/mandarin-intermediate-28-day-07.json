@@ -1,0 +1,595 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-28-day-07",
+  "bundleHash": "e13c72f5",
+  "goals": {
+    "conversational": [
+      "能听懂邮差与女佣关于挂号信和签名的完整对话。",
+      "能分角色表演挂号信上门场景，并交换角色。",
+      "能结合自己的情况，用粤语说明会怎么处理。"
+    ],
+    "grammar": [
+      "复习“要你…”“唔識…”“又唔知…”等表达，理解人物为什么不能签名。",
+      "掌握“除咗…之外”“仲有冇…”和“除非…喇”的用法。",
+      "注意“一返嚟就…”表示一回来就立刻做某事。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "掛號信",
+          "audio": "word-gwaa3-hou6-seon3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是挂号信。请跟读一遍，注意声调。",
+          "audio": "nar-zh-2931ac6704"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "圖章",
+          "audio": "word-tou4-zoeng1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是印章；图章。请跟读一遍，注意声调。",
+          "audio": "nar-zh-6978b17727"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "鎖匙",
+          "audio": "word-so2-si4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是钥匙。请跟读一遍，注意声调。",
+          "audio": "nar-zh-7369e17a95"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "簽名",
+          "audio": "word-cim1-meng2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是签名。请跟读一遍，注意声调。",
+          "audio": "nar-zh-fa10d867a5"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "櫃桶",
+          "audio": "word-gwai6-tung2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是抽屉。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3ac90b735e"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "手續",
+          "audio": "word-sau2-zuk6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是手续。请跟读一遍，注意声调。",
+          "audio": "nar-zh-dfd76e8c0e"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "老闆",
+          "audio": "word-lou5-baan2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是老板。请跟读一遍，注意声调。",
+          "audio": "nar-zh-0c14c9b4c3"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "點算",
+          "audio": "word-dim2-syun3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是怎么办；如何是好。请跟读一遍，注意声调。",
+          "audio": "nar-zh-e0714281b5"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基础对话第一部分。先听一遍邮差和女佣的对话。",
+          "audio": "nar-zh-36e8a81d1f"
+        },
+        {
+          "lang": "zh",
+          "text": "注意他们谈到挂号信和签名。",
+          "audio": "nar-zh-904b1e45af"
+        },
+        {
+          "lang": "yue",
+          "text": "做咩呀？",
+          "audio": "做咩呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "收掛號信呀。",
+          "audio": "收掛號信呀。"
+        },
+        {
+          "lang": "yue",
+          "text": "要你簽個名喺呢度。",
+          "audio": "要你簽個名喺呢度。"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔識字㗎，又唔知要咩手續，點簽呀？",
+          "audio": "我唔識字㗎，又唔知要咩手續，點簽呀？"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基础对话第二部分。继续听对话。",
+          "audio": "nar-zh-72bdbbb51a"
+        },
+        {
+          "lang": "zh",
+          "text": "注意邮差问女佣家里还有谁会认字，以及有没有印章。",
+          "audio": "nar-zh-e8c80bc146"
+        },
+        {
+          "lang": "yue",
+          "text": "咁除咗你之外，仲有冇邊個識字㗎？",
+          "audio": "咁除咗你之外，仲有冇邊個識字㗎？"
+        },
+        {
+          "lang": "yue",
+          "text": "咁你有冇圖章呀？",
+          "audio": "咁你有冇圖章呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "我個圖章俾老闆同我收埋咗。",
+          "audio": "我個圖章俾老闆同我收埋咗。"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基础对话第三部分。听完最后一段。",
+          "audio": "nar-zh-e3ad0d8bbc"
+        },
+        {
+          "lang": "zh",
+          "text": "注意他们最后商量的解决办法。",
+          "audio": "nar-zh-8c35283371"
+        },
+        {
+          "lang": "yue",
+          "text": "你有冇鎖匙㗎？",
+          "audio": "你有冇鎖匙㗎？"
+        },
+        {
+          "lang": "yue",
+          "text": "我冇鎖匙㗎。",
+          "audio": "我冇鎖匙㗎。"
+        },
+        {
+          "lang": "yue",
+          "text": "除非將個櫃桶整爛喇……",
+          "audio": "除非將個櫃桶整爛喇……"
+        },
+        {
+          "lang": "yue",
+          "text": "不如叫老闆自己去郵局攞啦。",
+          "audio": "不如叫老闆自己去郵局攞啦。"
+        },
+        {
+          "lang": "yue",
+          "text": "好喇。佢一返嚟，我就叫佢即刻去喇。",
+          "audio": "好喇。佢一返嚟，我就叫佢即刻去喇。"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请回答女佣为什么不能签名。请用粤语回答。",
+          "audio": "nar-zh-34450ba0ee"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请回答邮差最后提出了什么建议。请用粤语回答。",
+          "audio": "nar-zh-64c87410d3"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "分角色表演挂号信上门的情景。",
+          "audio": "nar-zh-3473498d77"
+        },
+        {
+          "lang": "zh",
+          "text": "邮差要求签名，女佣说明印章被锁起来，又没有钥匙，邮差建议让老板自己去取。练完后交换角色。",
+          "audio": "nar-zh-b5c387434a"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说应该马上打长途电话通知对方。",
+          "audio": "nar-zh-c96c8c18ea"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语请人转告张太太，一回来就给电话我。",
+          "audio": "nar-zh-53d627b2b8"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "个人回应。先看示范，再想想如果自己处在女佣的位置会怎么处理。",
+          "audio": "nar-zh-63fa5b130e"
+        },
+        {
+          "lang": "zh",
+          "text": "请用粤语说出自己的想法。",
+          "audio": "nar-zh-a981a7adc1"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔會簽名，因為我唔識字；不如叫老闆自己去攞。",
+          "audio": "nar-yue-c44b05a138"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-9e02943154"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        },
+        {
+          "lang": "yue",
+          "text": "有咩事呀？",
+          "audio": "nar-yue-f1f8b8beeb"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-9e02943154"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        },
+        {
+          "lang": "yue",
+          "text": "收咩信呀？",
+          "audio": "nar-yue-2b558cd6b8"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-9e02943154"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        },
+        {
+          "lang": "yue",
+          "text": "老闆喺唔喺度呀？",
+          "audio": "nar-yue-47027e16cb"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-9e02943154"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        },
+        {
+          "lang": "yue",
+          "text": "要我做咩呀？",
+          "audio": "nar-yue-80c28e8401"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-9e02943154"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        },
+        {
+          "lang": "yue",
+          "text": "咁點算呀？",
+          "audio": "nar-yue-e6a34977c4"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-9e02943154"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        },
+        {
+          "lang": "yue",
+          "text": "我點同張太講呀？",
+          "audio": "nar-yue-3c6f8dc39f"
+        }
+      ]
+    }
+  ]
+}

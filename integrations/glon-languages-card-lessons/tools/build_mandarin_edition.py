@@ -42,6 +42,7 @@ NARRATION_AUDIO = MANDARIN / "audio" / "narration"
 DEFAULT_INDEX_TEMPLATE = REPO / "integrations" / "glon-languages" / "student" / "mandarin-index.html"
 EDITION_PATH = "/courses/mandarin/"
 COURSE_ID = "yue-for-mandarin-01"
+RELEASE_ID = "GL-LANGUAGES-MANDARIN-RELEASE-01"
 CANDIDATE_EXCLUDE_DIRS = {"fonts", "characters", "libs"}
 CANDIDATE_EXCLUDE_FILES = {"glon.wasm", "glon-constrained.wasm"}
 
@@ -373,8 +374,8 @@ CLOUD_REPLACEMENTS = [
      "        window.dispatchEvent(new CustomEvent(\"glon-account-locked\", { detail: { reason: \"你已登录。请先修改临时密码再学习。\" } }));"),
     ("        const reason = \"No class assigned. Ask your teacher to add you to a class.\";",
      "        const reason = \"尚未分配班级。请联系老师将你加入班级。\";"),
-    ("          ? \"Authorised course editions: \" + list.map((c) => (c.courseTitle || c.courseId) + \" (\" + (c.editionPath || \"\") + \")\").join(\", \") + \".\"\n          : \"Your class is assigned to \" + (e.courseTitle || e.courseId) + \". Open \" + (e.editionPath || \"your class edition\") + \".\";",
-     "          ? \"已授权课程版本：\" + list.map((c) => courseLabel(c) + \" (\" + (c.editionPath || \"\") + \")\").join(\", \") + \"。\"\n          : \"你的班级已分配至 \" + courseLabel(e) + \"。请打开 \" + (e.editionPath || \"你的课程版本\") + \"。\";"),
+    ("          ? \"Authorised course editions: \" + list.map((c) => (c.courseTitle || c.courseId) + (c.editionPath ? \" (\" + c.editionPath + \")\" : \"\")).join(\", \") + \".\"\n          : \"Your class is assigned to \" + (e.courseTitle || e.courseId) + \". Open \" + (e.editionPath || \"your class edition\") + \".\";",
+     "          ? \"已授权课程版本：\" + list.map((c) => courseLabel(c) + (c.editionPath ? \" (\" + c.editionPath + \")\" : \"\")).join(\", \") + \"。\"\n          : \"你的班级已分配至 \" + courseLabel(e) + \"。请打开 \" + (e.editionPath || \"你的课程版本\") + \"。\";"),
     ("      setStatus(activeCount ? \"Cloud progress loaded; pending changes queued.\" :\n        (quarantineSize() ? \"Cloud: \" + quarantineSize() + \" rejected save(s) quarantined.\" :\n          (preservedCount ? `Cloud progress loaded. ${preservedCount} previous-course change${preservedCount === 1 ? \"\" : \"s\"} kept on this device.` : \"Cloud progress loaded.\")));",
      "      setStatus(activeCount ? \"已加载云端进度；等待上传的更改已排队。\" :\n        (quarantineSize() ? \"云端：\" + quarantineSize() + \" 项被拒绝的保存已隔离。\" :\n          (preservedCount ? `已加载云端进度。已在此设备保留 ${preservedCount} 项之前课程的更改。` : \"已加载云端进度。\")));"),
     ("        setStatus(lastAccount() ? \"Offline. Unlock your saved progress to continue.\" : \"Offline. Connect to the internet to sign in.\");",
@@ -511,6 +512,112 @@ def narration_plan(rec, derived):
     }
 
 
+
+def build_curriculum(course_meta, lesson_records):
+    curriculum_lessons = []
+    total_targets = 0
+    for rec in lesson_records:
+        entry, selection = rec["entry"], rec["selection"]
+        total_targets += len(selection["targetExpressions"])
+        curriculum_lessons.append({
+            "id": entry["id"], "title": entry["title"], "bundle": entry["bundle"], "label": entry["label"],
+        })
+    curriculum_lessons_by_id = {x["id"]: x for x in curriculum_lessons}
+    if course_meta.get("units") and course_meta.get("mainUnits"):
+        units = []
+        for unit in course_meta["units"]:
+            unit_out = {k: v for k, v in unit.items() if k != "lessonIds"}
+            unit_out["lessons"] = [curriculum_lessons_by_id[lid] for lid in unit.get("lessonIds", []) if lid in curriculum_lessons_by_id]
+            for lid in unit.get("lessonIds", []):
+                if lid not in curriculum_lessons_by_id:
+                    raise ValueError(f"curriculum unit references unknown lesson {lid}")
+            units.append(unit_out)
+        used = {lesson["id"] for unit in units for lesson in unit.get("lessons", [])}
+        missing = [lid for lid in curriculum_lessons_by_id if lid not in used]
+        if missing:
+            raise ValueError(f"curriculum omits lessons: {missing}")
+        return {
+            "course": {
+                "id": course_meta["courseId"],
+                "title": course_meta["courseTitle"],
+                "language": "粤语",
+                "targetLanguage": "yue",
+            },
+            "defaultMainUnitId": course_meta.get("defaultMainUnitId", course_meta["mainUnits"][0]["id"]),
+            "defaultUnitId": course_meta.get("defaultUnitId", units[0]["id"]),
+            "mainUnits": course_meta["mainUnits"],
+            "units": units,
+            "preview": {
+                "experiment": course_meta["experiment"],
+                "courseId": course_meta["courseId"],
+                "lessons": len(curriculum_lessons),
+                "targetExpressions": total_targets,
+                "narration": "Mandarin instructional narration + shared Cantonese target audio",
+            },
+        }
+    return {
+        "course": {
+            "id": course_meta["courseId"],
+            "title": course_meta["courseTitle"],
+            "language": "粤语",
+            "targetLanguage": "yue",
+        },
+        "defaultMainUnitId": "main-1",
+        "defaultUnitId": "unit-1",
+        "mainUnits": [{"id": "main-1", "number": 1, "title": course_meta["courseTitle"], "status": "preview"}],
+        "units": [{
+            "id": "unit-1", "mainUnitId": "main-1", "number": 1,
+            "title": course_meta["unitTitle"], "status": "preview", "lessons": curriculum_lessons,
+        }],
+        "preview": {
+            "experiment": course_meta["experiment"],
+            "courseId": course_meta["courseId"],
+            "lessons": len(curriculum_lessons),
+            "targetExpressions": total_targets,
+            "narration": "Mandarin instructional narration + shared Cantonese target audio",
+        },
+    }
+
+
+def build_deploy_meta(course_meta, lesson_records, derived, build_id, web_root,
+                      edition_path=EDITION_PATH, status="pilot-candidate", release=""):
+    try:
+        head = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], text=True).strip()
+    except Exception:
+        head = ""
+    lesson_meta = []
+    for rec in lesson_records:
+        entry = rec["entry"]
+        d = rec["derived"]
+        lesson_meta.append({
+            "id": entry["id"], "bundle": entry["bundle"], "title": entry["title"], "label": entry["label"],
+            "bundleHash": rec["bundleHash"], "cards": len(rec["lesson"]["cards"]),
+            "targetExpressions": len(rec["selection"]["targetExpressions"]),
+            "narration": d["narrationStats"],
+        })
+    meta = {
+        "status": status,
+        "experiment": "GL-LANGUAGES-MANDARIN-03",
+        "integration": "GL-LANGUAGES-MANDARIN-03",
+        "build": build_id,
+        "courseId": course_meta["courseId"],
+        "courseTitle": course_meta["courseTitle"],
+        "editionPath": edition_path,
+        "lessonId": "course",
+        "bundleHash": lesson_records[0]["bundleHash"],
+        "lessonCards": len(lesson_records[0]["lesson"]["cards"]),
+        "targetExpressions": sum(len(rec["selection"]["targetExpressions"]) for rec in lesson_records),
+        "lessons": lesson_meta,
+        "narration": derived["narrationStats"],
+        "baseline": str(web_root),
+        "sourceCommit": head,
+        "builtAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+    if release:
+        meta["release"] = release
+    return meta
+
+
 def build_shell(web_root, staging, derived, lesson_records, course_meta, build_id, edition_path=EDITION_PATH):
     student = staging / "student"
     student.mkdir(parents=True, exist_ok=True)
@@ -578,109 +685,16 @@ def build_shell(web_root, staging, derived, lesson_records, course_meta, build_i
             "cards": [],
         })
 
-    # Curriculum.
-    curriculum_lessons = []
-    total_targets = 0
-    for rec in lesson_records:
-        entry, selection = rec["entry"], rec["selection"]
-        total_targets += len(selection["targetExpressions"])
-        curriculum_lessons.append({
-            "id": entry["id"], "title": entry["title"], "bundle": entry["bundle"], "label": entry["label"],
-        })
-    curriculum_lessons_by_id = {x["id"]: x for x in curriculum_lessons}
-    if course_meta.get("units") and course_meta.get("mainUnits"):
-        units = []
-        for unit in course_meta["units"]:
-            unit_out = {k: v for k, v in unit.items() if k != "lessonIds"}
-            unit_out["lessons"] = [curriculum_lessons_by_id[lid] for lid in unit.get("lessonIds", []) if lid in curriculum_lessons_by_id]
-            for lid in unit.get("lessonIds", []):
-                if lid not in curriculum_lessons_by_id:
-                    raise ValueError(f"curriculum unit references unknown lesson {lid}")
-            units.append(unit_out)
-        used = {lesson["id"] for unit in units for lesson in unit.get("lessons", [])}
-        missing = [lid for lid in curriculum_lessons_by_id if lid not in used]
-        if missing:
-            raise ValueError(f"curriculum omits lessons: {missing}")
-        curriculum = {
-            "course": {
-                "id": course_meta["courseId"],
-                "title": course_meta["courseTitle"],
-                "language": "粤语",
-                "targetLanguage": "yue",
-            },
-            "defaultMainUnitId": course_meta.get("defaultMainUnitId", course_meta["mainUnits"][0]["id"]),
-            "defaultUnitId": course_meta.get("defaultUnitId", units[0]["id"]),
-            "mainUnits": course_meta["mainUnits"],
-            "units": units,
-            "preview": {
-                "experiment": course_meta["experiment"],
-                "courseId": course_meta["courseId"],
-                "lessons": len(curriculum_lessons),
-                "targetExpressions": total_targets,
-                "narration": "Mandarin instructional narration + shared Cantonese target audio",
-            },
-        }
-    else:
-        curriculum = {
-            "course": {
-                "id": course_meta["courseId"],
-                "title": course_meta["courseTitle"],
-                "language": "粤语",
-                "targetLanguage": "yue",
-            },
-            "defaultMainUnitId": "main-1",
-            "defaultUnitId": "unit-1",
-            "mainUnits": [{"id": "main-1", "number": 1, "title": course_meta["courseTitle"], "status": "preview"}],
-            "units": [{
-                "id": "unit-1", "mainUnitId": "main-1", "number": 1,
-                "title": course_meta["unitTitle"], "status": "preview", "lessons": curriculum_lessons,
-            }],
-            "preview": {
-                "experiment": course_meta["experiment"],
-                "courseId": course_meta["courseId"],
-                "lessons": len(curriculum_lessons),
-                "targetExpressions": total_targets,
-                "narration": "Mandarin instructional narration + shared Cantonese target audio",
-            },
-        }
+    curriculum = build_curriculum(course_meta, lesson_records)
     write_json(staging / "student/curriculum.json", curriculum)
 
     write_json(staging / "audio/manifest.json", derived["manifest"])
-    try:
-        head = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], text=True).strip()
-    except Exception:
-        head = ""
-    lesson_meta = []
-    for rec in lesson_records:
-        entry = rec["entry"]
-        d = rec["derived"]
-        lesson_meta.append({
-            "id": entry["id"], "bundle": entry["bundle"], "title": entry["title"], "label": entry["label"],
-            "bundleHash": rec["bundleHash"], "cards": len(rec["lesson"]["cards"]),
-            "targetExpressions": len(rec["selection"]["targetExpressions"]),
-            "narration": d["narrationStats"],
-        })
-    write_json(staging / "deploy-meta.json", {
-        "status": "pilot-candidate",
-        "experiment": "GL-LANGUAGES-MANDARIN-03",
-        "integration": "GL-LANGUAGES-MANDARIN-03",
-        "build": build_id,
-        "courseId": course_meta["courseId"],
-        "courseTitle": course_meta["courseTitle"],
-        "editionPath": edition_path,
-        "lessonId": "course",
-        "bundleHash": lesson_records[0]["bundleHash"],
-        "lessonCards": len(lesson_records[0]["lesson"]["cards"]),
-        "targetExpressions": sum(len(rec["selection"]["targetExpressions"]) for rec in lesson_records),
-        "lessons": lesson_meta,
-        "narration": derived["narrationStats"],
-        "baseline": str(web_root),
-        "sourceCommit": head,
-        "builtAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-    })
+    write_json(staging / "deploy-meta.json",
+               build_deploy_meta(course_meta, lesson_records, derived, build_id, web_root,
+                                 edition_path=edition_path))
 
 
-def install_assets(web_root, edition_root, manifest, narration_paths=None):
+def install_assets(web_root, edition_root, manifest, narration_paths=None, shared_audio_paths=None):
     """Shared immutable assets and accepted Mandarin narration audio."""
     edition_root.mkdir(parents=True, exist_ok=True)
     for name in ("glon.wasm", "glon-constrained.wasm"):
@@ -708,6 +722,7 @@ def install_assets(web_root, edition_root, manifest, narration_paths=None):
         if p.is_file() or p.is_symlink():
             p.unlink()
     shared = 0
+    shared_copies = 0
     narration = 0
     for entry in manifest["entries"]:
         url = entry.get("url", "")
@@ -727,15 +742,20 @@ def install_assets(web_root, edition_root, manifest, narration_paths=None):
             copy_independent(src, dst)
             narration += 1
         else:
-            src = web_root / "audio" / name
-            if not src.is_file():
-                raise ValueError("shared audio missing: " + str(src))
+            root_src = web_root / "audio" / name
             dst = audio_dir / name
             if dst.exists() or dst.is_symlink():
                 dst.unlink()
-            hardlink_file(src, dst)
-            shared += 1
-    return {"sharedAudioHardlinks": shared, "mandarinNarrationCopies": narration}
+            if root_src.is_file():
+                hardlink_file(root_src, dst)
+                shared += 1
+            elif shared_audio_paths and name in shared_audio_paths and pathlib.Path(shared_audio_paths[name]).is_file():
+                copy_independent(pathlib.Path(shared_audio_paths[name]), dst)
+                shared_copies += 1
+            else:
+                raise ValueError("shared audio missing: " + str(root_src))
+    return {"sharedAudioHardlinks": shared, "sharedAudioCopies": shared_copies,
+            "mandarinNarrationCopies": narration}
 
 
 def install_assets_only(web_root):
@@ -794,6 +814,109 @@ def _walk(root):
             yield p, p.relative_to(root), True
 
 
+def load_shared_audio_additions(path):
+    path = pathlib.Path(path).resolve()
+    addition_dir = path.parent
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("schema") != "glon-shared-audio-additions":
+        raise ValueError("bad shared audio additions schema: " + str(path))
+    entries = data.get("entries") or []
+    files = data.get("files") or {}
+    overrides = {}
+    for entry in entries:
+        url = entry.get("url", "")
+        if not url.startswith("audio/"):
+            raise ValueError("unexpected shared audio addition URL: " + url)
+        name = pathlib.PurePosixPath(url).name
+        src = addition_dir / name
+        if not src.is_file():
+            raise ValueError("shared audio addition file missing: " + str(src))
+        info = files.get(name)
+        if info:
+            if "bytes" in info and src.stat().st_size != int(info["bytes"]):
+                raise ValueError(f"shared audio addition size mismatch: {name}")
+            if "sha256" in info and base.sha256_file(src) != info["sha256"]:
+                raise ValueError(f"shared audio addition sha256 mismatch: {name}")
+        overrides[url] = str(src)
+    return entries, overrides
+
+
+def candidate_shell_metadata(web_root, old_build, new_build):
+    edition = web_root / "courses" / "mandarin"
+    out = {}
+    for rel in ("version.js", "sw.js", "preview.html", "student/index.html"):
+        src = edition / rel
+        if not src.is_file():
+            raise ValueError(f"live Mandarin shell metadata missing: {src}")
+        out[rel] = src.read_text(encoding="utf-8")
+    def replace_once(text, old, new, label):
+        if old not in text:
+            raise ValueError(f"{label}: missing build marker for {old!r}")
+        if text.count(old) != 1:
+            raise ValueError(f"{label}: expected exactly one build marker for {old!r}")
+        return text.replace(old, new, 1)
+    out["version.js"] = replace_once(
+        out["version.js"], f'window.__GLON_BUILD__ = "{old_build}";',
+        f'window.__GLON_BUILD__ = "{new_build}";', "version.js")
+    out["sw.js"] = replace_once(
+        out["sw.js"], f'const VERSION = "{old_build}";',
+        f'const VERSION = "{new_build}";', "sw.js")
+    for rel in ("preview.html", "student/index.html"):
+        needle = f"?v={old_build}"
+        if needle not in out[rel]:
+            raise ValueError(f"{rel}: missing versioned asset query for {old_build!r}")
+        out[rel] = out[rel].replace(needle, f"?v={new_build}")
+    return out
+
+
+def write_sha256sums(root):
+    rows = []
+    for p in sorted(p for p in root.rglob("*") if p.is_file() and p.name != "SHA256SUMS"):
+        rel = p.relative_to(root).as_posix()
+        rows.append(f"{base.sha256_file(p)}  {rel}\n")
+    write_text(root / "SHA256SUMS", "".join(rows))
+
+
+def write_content_candidate(web_root, candidate_root, derived, course_meta, build_id,
+                            edition_path=EDITION_PATH):
+    lesson_records = derived["lessonRecords"]
+    old_build = read_build_id(web_root)
+    if old_build == build_id:
+        raise ValueError("content candidate build id must differ from baseline for cache invalidation")
+    candidate_root = pathlib.Path(candidate_root).resolve()
+    candidate_root.parent.mkdir(parents=True, exist_ok=True)
+    staging = pathlib.Path(tempfile.mkdtemp(prefix=".mandarin-candidate-", dir=str(candidate_root.parent)))
+    try:
+        edition = staging / "web" / "courses" / "mandarin"
+        write_json(edition / "deploy-meta.json",
+                   build_deploy_meta(course_meta, lesson_records, derived, build_id, web_root,
+                                     edition_path=edition_path,
+                                     status="content-release-candidate", release=RELEASE_ID))
+        write_json(edition / "student/curriculum.json", build_curriculum(course_meta, lesson_records))
+        write_json(edition / "lexicon.json", derived["lexicon"])
+        write_json(edition / "audio/manifest.json", derived["manifest"])
+        for rel, text in candidate_shell_metadata(web_root, old_build, build_id).items():
+            write_text(edition / rel, text)
+        for rec in lesson_records:
+            entry = rec["entry"]
+            copy_independent(rec["lessonPath"], edition / "bundles" / (entry["bundle"] + ".glon"))
+            write_json(edition / "narration" / (entry["id"] + ".json"), narration_plan(rec, derived))
+            write_json(edition / "prompt-roles" / (entry["id"] + ".json"), {
+                "schema": "glon-prompt-roles",
+                "version": 1,
+                "lessonId": entry["id"],
+                "cards": [],
+            })
+        write_sha256sums(staging)
+        if candidate_root.exists():
+            shutil.rmtree(candidate_root)
+        staging.rename(candidate_root)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging, ignore_errors=True)
+    return candidate_root
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--web-root", required=True)
@@ -802,6 +925,11 @@ def main(argv=None):
     ap.add_argument("--validate-only", action="store_true")
     ap.add_argument("--course", default="", help="optional combined course manifest (default: accepted four-lesson course.json)")
     ap.add_argument("--report", default="")
+    ap.add_argument("--build-id", default="", help="optional edition build id override")
+    ap.add_argument("--shared-audio-additions", default="",
+                    help="optional shared audio additions JSON (entries + relative files)")
+    ap.add_argument("--content-candidate-out", default="",
+                    help="write only content/shell-metadata candidate tree (no shell code regeneration)")
     args = ap.parse_args(argv)
 
     web_root = pathlib.Path(args.web_root).resolve()
@@ -813,12 +941,26 @@ def main(argv=None):
         print("MANDARIN_EDITION_ASSETS_OK:", json.dumps(res, sort_keys=True))
         return 0
 
-    build_id = read_build_id(web_root)
+    build_id = args.build_id or read_build_id(web_root)
     baseline_lexicon = json.loads((web_root / "lexicon.json").read_text(encoding="utf-8"))
     baseline_manifest = json.loads((web_root / "audio/manifest.json").read_text(encoding="utf-8"))
+    baseline_manifest["entries"] = list(baseline_manifest.get("entries") or [])
+    audio_overrides = {}
+    if args.shared_audio_additions:
+        add_entries, audio_overrides = load_shared_audio_additions(args.shared_audio_additions)
+        by_rid = {e.get("resourceId"): e for e in baseline_manifest["entries"]}
+        for entry in add_entries:
+            rid = entry.get("resourceId")
+            if rid in by_rid:
+                if by_rid[rid] != entry:
+                    raise ValueError("shared audio addition conflicts with baseline manifest: " + str(rid))
+            else:
+                baseline_manifest["entries"].append(entry)
+                by_rid[rid] = entry
     course_file = pathlib.Path(args.course).resolve() if args.course else None
     course_meta, records = base.load_course_records(course_file=course_file)
-    derived = base.build_course_derived(course_meta, records, baseline_lexicon, baseline_manifest, web_root)
+    derived = base.build_course_derived(course_meta, records, baseline_lexicon, baseline_manifest,
+                                        web_root, audio_overrides=audio_overrides)
     if derived["errors"]:
         sys.stderr.write("MANDARIN_EDITION_VALIDATION_FAILED\n")
         for e in derived["errors"]:
@@ -829,6 +971,31 @@ def main(argv=None):
               f"cards={sum(len(r['lesson']['cards']) for r in derived['lessonRecords'])} "
               f"manifest={len(derived['manifest']['entries'])}")
         return 0
+    if args.content_candidate_out:
+        candidate = write_content_candidate(web_root, args.content_candidate_out, derived,
+                                            course_meta, build_id)
+        report = {
+            "mode": "content-candidate",
+            "webRoot": str(web_root),
+            "candidateRoot": str(candidate),
+            "build": build_id,
+            "courseId": course_meta["courseId"],
+            "editionPath": EDITION_PATH,
+            "lessons": len(derived["lessonRecords"]),
+            "cards": sum(len(r["lesson"]["cards"]) for r in derived["lessonRecords"]),
+            "manifestEntries": len(derived["manifest"]["entries"]),
+            "sharedAudioEntries": sum(1 for e in derived["manifest"]["entries"] if not str(e.get("resourceId", "")).startswith("nar-zh-")),
+            "narrationEntries": sum(1 for e in derived["manifest"]["entries"] if str(e.get("resourceId", "")).startswith("nar-zh-")),
+            "narration": derived["narrationStats"],
+            "sharedAudioAdditions": sorted(audio_overrides),
+            "classroomShellFilesChanged": ["version.js", "sw.js", "preview.html", "student/index.html"],
+        }
+        if args.report:
+            write_json(pathlib.Path(args.report), report)
+        print("MANDARIN_CONTENT_CANDIDATE_OK:", json.dumps({
+            "candidateRoot": str(candidate), "build": build_id, "lessons": report["lessons"],
+            "cards": report["cards"], "manifestEntries": report["manifestEntries"]}, sort_keys=True))
+        return 0
 
     courses_dir = web_root / "courses"
     courses_dir.mkdir(parents=True, exist_ok=True)
@@ -836,7 +1003,11 @@ def main(argv=None):
     try:
         build_shell(web_root, staging, derived, derived["lessonRecords"], course_meta, build_id)
         narration_paths = {rid: info["path"] for rid, info in derived["narrationAudioFiles"].items()}
-        assets = install_assets(web_root, staging, derived["manifest"], narration_paths)
+        shared_audio_paths = {pathlib.PurePosixPath(info["url"]).name: info["path"]
+                              for rid, info in derived["audioFiles"].items()
+                              if not str(rid).startswith("nar-zh-")}
+        assets = install_assets(web_root, staging, derived["manifest"], narration_paths,
+                                shared_audio_paths=shared_audio_paths)
         problems = verify_mutable_isolation(staging, web_root)
         if problems:
             raise ValueError("mutable isolation check failed: " + "; ".join(problems[:5]))

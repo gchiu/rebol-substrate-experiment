@@ -1425,6 +1425,11 @@ class-enrolment-01-test:
 	python3 tests/account-management-01a/resilience.py --glon $(CURDIR)/glon
 .PHONY: class-enrolment-01-test
 
+mandarin-release-01-test:
+	python3 tests/mandarin-release-01/release_test.py
+	python3 tests/mandarin-release-01/browser_acceptance.py
+.PHONY: mandarin-release-01-test
+
 sqlite-acceptance-test: sqlite-test
 	$(MAKE) --no-print-directory glon MODULES=sqlite,loop MEM_PROFILE=server-https
 	python3 tests/sqlite-g3d/acceptance.py --glon ./glon

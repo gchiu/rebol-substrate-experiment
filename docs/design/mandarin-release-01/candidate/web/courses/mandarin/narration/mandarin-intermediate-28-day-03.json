@@ -1,0 +1,553 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-28-day-03",
+  "bundleHash": "0a31f7d3",
+  "goals": {
+    "conversational": [
+      "说自己除某件事之外还做过什么，或者还认识谁。",
+      "表达除了某样东西之外，别的都没有做过、没去过或找不到。"
+    ],
+    "grammar": [
+      "掌握“除咗…之外”表示“除了……之外”的用法。",
+      "掌握“否定词 + 疑问词 + 都……”表示完全否定的句式。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "除咗",
+          "audio": "word-ceoi4-zo2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是除了。请跟读一遍，注意声调。",
+          "audio": "nar-zh-f67290beb9"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "之外",
+          "audio": "word-zi1-ngoi6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "廣東話",
+          "audio": "word-gwong2-dung1-waa2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是粤语；广东话。请跟读一遍，注意声调。",
+          "audio": "nar-zh-b2148f58b1"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "識講",
+          "audio": "word-sik1-gong2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是会说；懂得说。请跟读一遍，注意声调。",
+          "audio": "nar-zh-6161617b8f"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "鍾意",
+          "audio": "word-zung1-ji3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是喜欢。请跟读一遍，注意声调。",
+          "audio": "nar-zh-eadeefd112"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "炒飯",
+          "audio": "word-caau2-faan6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是炒饭。请跟读一遍，注意声调。",
+          "audio": "nar-zh-685b648143"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "樣樣",
+          "audio": "word-joeng6-joeng6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是样样；每一样。请跟读一遍，注意声调。",
+          "audio": "nar-zh-6ae21d8879"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "搵唔到",
+          "audio": "word-wan2-m4-dou2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是找不到。请跟读一遍，注意声调。",
+          "audio": "nar-zh-47cae230a6"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个句式表示除了……以外，用来把某个人或某样东西排除在外。",
+          "audio": "nar-zh-9dbd5b88f0"
+        },
+        {
+          "lang": "zh",
+          "text": "后一句还可以配合否定词和疑问词，表示哪里都没有去过这类完全否定的意思。",
+          "audio": "nar-zh-67e0bf5cc0"
+        },
+        {
+          "lang": "yue",
+          "text": "除咗美國之外，我仲去過日本。",
+          "audio": "nar-yue-aba1c2aebb"
+        },
+        {
+          "lang": "yue",
+          "text": "除咗美國之外，我邊度都未去過。",
+          "audio": "除咗美國之外，我邊度都未去過。"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了美国，我还去过日本。",
+          "audio": "nar-zh-5a4a335ff9"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了王先生，你还认识谁？",
+          "audio": "nar-zh-96784f1768"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了粤语，你还会说哪些语言？",
+          "audio": "nar-zh-56ad0d9b78"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了红色，你还喜欢什么颜色？",
+          "audio": "nar-zh-cfdfb6075e"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了美国，我哪里都没去过。",
+          "audio": "nar-zh-86914b2f16"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了炒饭，我什么都没吃。",
+          "audio": "nar-zh-dede3a67d8"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了笔，我什么都找不到。",
+          "audio": "nar-zh-94f641343d"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了看书，我什么都没做。",
+          "audio": "nar-zh-40418b3a0b"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了游泳，我什么都喜欢。",
+          "audio": "nar-zh-ab80bb59bd"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了牛肉，他什么肉都吃。",
+          "audio": "nar-zh-3cc5939796"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了牛肉，他什么肉都不吃。",
+          "audio": "nar-zh-999c5503bb"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了啤酒，他什么酒都不喜欢喝。",
+          "audio": "nar-zh-0fe5873794"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：除了粤语，他什么话都不会说。",
+          "audio": "nar-zh-3f4c0d5fc3"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-7a8bba44cc"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        },
+        {
+          "lang": "yue",
+          "text": "你去過邊度呀？",
+          "audio": "nar-yue-791fd61d1b"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-7a8bba44cc"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        },
+        {
+          "lang": "yue",
+          "text": "你去過邊度呀？",
+          "audio": "nar-yue-791fd61d1b"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-7a8bba44cc"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        },
+        {
+          "lang": "yue",
+          "text": "佢食唔食牛肉呀？",
+          "audio": "nar-yue-de776b2f55"
+        }
+      ]
+    }
+  ]
+}

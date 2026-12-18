@@ -1,0 +1,646 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-25-day-04",
+  "bundleHash": "3c1eb4d8",
+  "goals": {
+    "conversational": [
+      "能用粤语说食物太酸、太咸、太生、太苦，或者说“太过头”。",
+      "能说橙子坏了，也能说红苹果又脆又甜。",
+      "能把两个描述合并成一句，表达“又……又……”。",
+      "能用粤语说“不要那样做”和“把它扔掉”。"
+    ],
+    "grammar": [
+      "掌握“形容词＋過頭”表示“太、过分”的结构。",
+      "掌握“又……又……”连接两个性质的结构。",
+      "了解“咁”的两种声调：一种表示方式，一种表示程度。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "呢個",
+          "audio": "word-ni1-go3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是这个。请跟读一遍，注意声调。",
+          "audio": "nar-zh-359157ad9e"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "爛咗",
+          "audio": "word-laan6-zo2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是坏了；烂了。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3f7f1a7ca7"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "咁多",
+          "audio": "word-gam3-do1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是这么多；那么多。请跟读一遍，注意声调。",
+          "audio": "nar-zh-2684b1748e"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔好",
+          "audio": "word-m4-hou2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不要；不好。请跟读一遍，注意声调。",
+          "audio": "nar-zh-9cb4a58764"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "好食",
+          "audio": "word-hou2-sik6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是好吃；味道好。请跟读一遍，注意声调。",
+          "audio": "nar-zh-afbb9cbcdc"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "牛肉",
+          "audio": "word-ngau4-juk6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "蘋果",
+          "audio": "word-ping4-gwo2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是苹果。请跟读一遍，注意声调。",
+          "audio": "nar-zh-6dbbc04e5a"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "咖啡",
+          "audio": "word-gaa3-fe1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个练习学习形容词加上一个后缀，表示太或者过分的说法。",
+          "audio": "nar-zh-abbf013492"
+        },
+        {
+          "lang": "zh",
+          "text": "先听原句，再听改用这个后缀以后的句子。",
+          "audio": "nar-zh-d8f691df82"
+        },
+        {
+          "lang": "yue",
+          "text": "啲湯太熱喇。",
+          "audio": "nar-yue-88a82b252a"
+        },
+        {
+          "lang": "yue",
+          "text": "啲湯熱過頭喇。",
+          "audio": "nar-yue-e74e7316dd"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句改成用表示过分的结构来说。",
+          "audio": "nar-zh-a61716b47f"
+        },
+        {
+          "lang": "zh",
+          "text": "原句的意思是这些水果太酸了，慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-152356cd34"
+        },
+        {
+          "lang": "yue",
+          "text": "啲蘋果太酸喇。",
+          "audio": "nar-yue-cba7e296d1"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句改成用表示过分的结构来说。",
+          "audio": "nar-zh-a61716b47f"
+        },
+        {
+          "lang": "zh",
+          "text": "原句的意思是这种肉太生了，慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-9cec10be7e"
+        },
+        {
+          "lang": "yue",
+          "text": "啲牛肉太生喇。",
+          "audio": "nar-yue-ab5342cf55"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句改成用表示过分的结构来说。",
+          "audio": "nar-zh-a61716b47f"
+        },
+        {
+          "lang": "zh",
+          "text": "原句的意思是这种食物太咸了，慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-836e1c6f8e"
+        },
+        {
+          "lang": "yue",
+          "text": "啲魚太鹹喇。",
+          "audio": "nar-yue-d2812a6487"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句改成用表示过分的结构来说。",
+          "audio": "nar-zh-a61716b47f"
+        },
+        {
+          "lang": "zh",
+          "text": "原句的意思是这种饮品太苦了，慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-c04b16a3fe"
+        },
+        {
+          "lang": "yue",
+          "text": "啲咖啡太苦喇。",
+          "audio": "nar-yue-90c00ae694"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "回到对话内容。",
+          "audio": "nar-zh-1f6e9d384c"
+        },
+        {
+          "lang": "zh",
+          "text": "先听两句描述水果的话：一句说橙子坏了，另一句说红色水果又脆又甜。",
+          "audio": "nar-zh-a8d9511f47"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说这个橙子坏了。",
+          "audio": "nar-zh-c6953c62a0"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语描述这些红色水果又脆又甜。",
+          "audio": "nar-zh-3e03ac355b"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个句式用来连接两种性质。",
+          "audio": "nar-zh-be1f2ef73e"
+        },
+        {
+          "lang": "zh",
+          "text": "请听例句，它的意思是这个菜又酸又辣，不好吃。",
+          "audio": "nar-zh-accb0cd1c2"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用连接两种性质的句式，把两句话合并成一句。",
+          "audio": "nar-zh-0b3efbc4ff"
+        },
+        {
+          "lang": "zh",
+          "text": "第一句说味道苦，第二句说味道咸，慢慢想，需要时可以重听旁白。",
+          "audio": "nar-zh-4bf9e89489"
+        },
+        {
+          "lang": "yue",
+          "text": "啲湯好苦。",
+          "audio": "nar-yue-6ce3bf260c"
+        },
+        {
+          "lang": "yue",
+          "text": "啲湯好鹹。",
+          "audio": "nar-yue-d9eb9e37d8"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用连接两种性质的句式，把两句话合并成一句。",
+          "audio": "nar-zh-0b3efbc4ff"
+        },
+        {
+          "lang": "zh",
+          "text": "第一句说肉没有熟，第二句说味道咸，慢慢想，需要时可以重听旁白。",
+          "audio": "nar-zh-fa94f796aa"
+        },
+        {
+          "lang": "yue",
+          "text": "啲牛肉好生。",
+          "audio": "nar-yue-530d384d97"
+        },
+        {
+          "lang": "yue",
+          "text": "啲牛肉好鹹。",
+          "audio": "nar-yue-24eef411d9"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用连接两种性质的句式，把两句话合并成一句。",
+          "audio": "nar-zh-0b3efbc4ff"
+        },
+        {
+          "lang": "zh",
+          "text": "第一句说口感脆，第二句说味道甜，慢慢想，需要时可以重听旁白。",
+          "audio": "nar-zh-a124d091e9"
+        },
+        {
+          "lang": "yue",
+          "text": "The apples are crisp. The apples are sweet.",
+          "audio": "nar-yue-3235a52724"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用连接两种性质的句式，把两句话合并成一句。",
+          "audio": "nar-zh-0b3efbc4ff"
+        },
+        {
+          "lang": "zh",
+          "text": "第一句说味道酸，第二句说味道辣，慢慢想，需要时可以重听旁白。",
+          "audio": "nar-zh-8ba9b46bfa"
+        },
+        {
+          "lang": "yue",
+          "text": "The food is sour. The food is spicy.",
+          "audio": "nar-yue-a5a52e00a5"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说把它扔掉的意思。",
+          "audio": "nar-zh-fdd85afd85"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "同一个字有两种声调，用法也不同。",
+          "audio": "nar-zh-91765e01c6"
+        },
+        {
+          "lang": "zh",
+          "text": "表示方式或者样子的时候读高升调，表示程度的时候读中平调。",
+          "audio": "nar-zh-4032a5da1c"
+        },
+        {
+          "lang": "yue",
+          "text": "咁多。",
+          "audio": "nar-yue-c45a8f2cd3"
+        },
+        {
+          "lang": "yue",
+          "text": "咁樣做。",
+          "audio": "nar-yue-2063184141"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说不要那样做。",
+          "audio": "nar-zh-f0e00c3a34"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个句子的粤语范例。",
+          "audio": "nar-zh-953594e58c"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是，这个汤又苦又咸，一点都不好喝。",
+          "audio": "nar-zh-39639a7559"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说这个汤又苦又咸，一点都不好喝。",
+          "audio": "nar-zh-1c1f835879"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在轮到你说说自己。",
+          "audio": "nar-zh-fa5b5346b6"
+        },
+        {
+          "lang": "zh",
+          "text": "请用这个句式说说你现在的感觉，以及你想吃什么。",
+          "audio": "nar-zh-2c664421cd"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用表示轻微程度的句式，说说你现在的感觉和想吃什么。",
+          "audio": "nar-zh-dcf054496b"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    }
+  ]
+}

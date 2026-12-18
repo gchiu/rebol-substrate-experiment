@@ -1,0 +1,44 @@
+PASS: candidate deploy-meta release/build/course/path
+PASS: candidate has 48 lessons (4 beginner + 44 intermediate), 1,862 cards, 404 targets
+PASS: candidate narration metadata 3,977 segments / 2,995 zh / 982 yue / 54,719,568 bytes
+PASS: candidate manifest 2,531 entries = 1,196 shared + 1,335 Mandarin narration
+PASS: candidate manifest entry set equals completed preview manifest entries
+PASS: candidate source clip additions metadata matches committed WAV
+PASS: production root manifest still has 3,201 entries and no clip
+PASS: existing four beginner content files are byte-identical to baseline
+PASS: candidate audio/ contains manifest only (no duplicated audio in Git)
+PASS: candidate has no immutable shared assets/fonts/characters/libs/wasm
+PASS: shell metadata changes only edition build id: version.js
+PASS: shell metadata changes only edition build id: sw.js
+PASS: shell metadata changes only edition build id: preview.html
+PASS: shell metadata changes only edition build id: student/index.html
+PASS: production shell/tutorial/audio assets preserved without eval link
+PASS: production preflight dry-run passes read-only
+PASS: production edition/root manifest unchanged by preflight dry-run
+PASS: content candidate rebuild succeeds
+PASS: rebuilt candidate matches committed candidate except deploy-meta time/commit
+PASS: rebuilt deploy-meta content matches committed metadata
+PASS: rehearsal dry-run preflight passes and changes nothing
+PASS: rehearsal apply succeeds
+PASS: rehearsal installed candidate content matches candidate hashes
+PASS: rehearsal installed manifest 2,531 entries and 2,531 audio files + manifest
+PASS: rehearsal shared Cantonese audio hardlinks root (1,195) + edition-only clip (217,396 B)
+PASS: rehearsal narration copies independent and complete
+PASS: rehearsal unchanged English/root tree byte-identical
+PASS: rehearsal root audio manifest and absence of root clip unchanged
+PASS: rehearsal full web tree mutable isolation passes
+PASS: rehearsal deploy marker removed and backup record written
+PASS: preflight refuses to re-apply over already-expanded edition
+PASS: rollback dry-run does not change installed tree
+PASS: rollback apply succeeds
+PASS: rollback restores all 1,102 baseline files exactly
+PASS: rollback preserves English/root tree and root audio manifest
+PASS: rollback leaves mutable isolation clean
+PASS: pre-release preflight passes again after rollback
+PASS: preflight refuses when incomplete marker exists
+PASS: recover removes interrupted staging tree and marker
+PASS: tampered candidate rejected by SHA256SUMS
+PASS: production edition tree unchanged by rehearsal
+PASS: production root manifest unchanged by rehearsal
+PASSED 42 checks
+MANDARIN_RELEASE_TEST_OK

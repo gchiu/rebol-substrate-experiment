@@ -1,0 +1,645 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-29-day-03",
+  "bundleHash": "19c66dc6",
+  "goals": {
+    "conversational": [
+      "能用粤语分别询问受伤的身体部位和发生地点。",
+      "能用“吖嘛”确认自己已经猜到的事情或说明明显的原因。",
+      "能用粤语提醒别人小心，避免弄坏或撞到东西。"
+    ],
+    "grammar": [
+      "掌握“撞親 + 部位”和“喺 + 地点 + 撞親”的语序区别。",
+      "掌握句末“吖嘛”表示确认假设或显而易见的原因。",
+      "注意“有冇”问句和“好聲呀，唔好……”提醒句式的用法。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "醫生",
+          "audio": "word-ji1-sang1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是医生。请跟读一遍，注意声调。",
+          "audio": "nar-zh-88d51a1e18"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "頭痛",
+          "audio": "word-tau4-tung3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是头痛；头疼。请跟读一遍，注意声调。",
+          "audio": "nar-zh-d75ce19c0c"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "返工",
+          "audio": "word-faan1-gung1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是上班；去工作。请跟读一遍，注意声调。",
+          "audio": "nar-zh-34c1a1f15b"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "返學",
+          "audio": "word-faan1-hok6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是上学；去学校。请跟读一遍，注意声调。",
+          "audio": "nar-zh-7945ccfab8"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "邊度",
+          "audio": "word-bin1-dou6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是哪里；哪儿。请跟读一遍，注意声调。",
+          "audio": "nar-zh-fdd8b6e667"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "有冇",
+          "audio": "word-jau5-mou5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有没有。请跟读一遍，注意声调。",
+          "audio": "nar-zh-2723439820"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "冷氣機",
+          "audio": "word-laang5-hei3-gei1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是空调。请跟读一遍，注意声调。",
+          "audio": "nar-zh-2d903e0e89"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "郵局",
+          "audio": "word-cm-144"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是邮局。请跟读一遍，注意声调。",
+          "audio": "nar-zh-0099c1ad32"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "语法四：问受伤部位时，把身体部位放在动词后面。",
+          "audio": "nar-zh-1d007d9577"
+        },
+        {
+          "lang": "zh",
+          "text": "问在城里哪里受伤时，把表示地点的短语放在动词前面。",
+          "audio": "nar-zh-e974188ece"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方，受伤的是身体哪个部位。",
+          "audio": "nar-zh-cca6ed1f68"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，自己撞伤了腿，幸好骨头没有断。",
+          "audio": "nar-zh-a9469d9e10"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方，事情发生在城里的哪个地方。",
+          "audio": "nar-zh-d5f2d572ab"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，自己在邮局对面受了伤。",
+          "audio": "nar-zh-24e1410cb9"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，自己的头部受到了撞击。",
+          "audio": "nar-zh-f91c36e45f"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "语法三：句末用表示确认的语气词，请对方证实自己已经猜到的事情。",
+          "audio": "nar-zh-efe7c5d985"
+        },
+        {
+          "lang": "zh",
+          "text": "说话人心里先有一个假设，希望对方点头同意。",
+          "audio": "nar-zh-7fba31683a"
+        },
+        {
+          "lang": "yue",
+          "text": "冇危險吖嘛？",
+          "audio": "fsi29c-s-4c205f77e9"
+        },
+        {
+          "lang": "yue",
+          "text": "你唔係等我吖嘛？",
+          "audio": "fsi29c-s-481545a81c"
+        },
+        {
+          "lang": "yue",
+          "text": "你六點至放工吖嘛？",
+          "audio": "fsi29c-s-050aa14fd9"
+        },
+        {
+          "lang": "yue",
+          "text": "你仲未裝電話吖嘛？",
+          "audio": "fsi29c-s-2b399df42f"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语带着确认的语气问对方，是不是并没有在等自己。",
+          "audio": "nar-zh-f6d8a8b02a"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语确认对方是不是六点才下班。",
+          "audio": "nar-zh-bfd267e032"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语确认对方是不是还没有安装电话。",
+          "audio": "nar-zh-42d8eb9be1"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "在回答中，同一个句末语气词可以用来点出显而易见的原因。",
+          "audio": "nar-zh-002d9afa65"
+        },
+        {
+          "lang": "zh",
+          "text": "例如回答对方为什么今天没来上班，就说因为生病了。",
+          "audio": "nar-zh-74eeb7e9c5"
+        },
+        {
+          "lang": "yue",
+          "text": "佢點解今日唔返工呀？",
+          "audio": "nar-yue-fe74a57de7"
+        },
+        {
+          "lang": "yue",
+          "text": "佢病咗吖嘛。",
+          "audio": "nar-yue-f2daf036d4"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回答对方的问题，并说明原因很明显：她生病了。",
+          "audio": "nar-zh-8901cdb246"
+        },
+        {
+          "lang": "yue",
+          "text": "佢點解今日唔返工呀？",
+          "audio": "nar-yue-fe74a57de7"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习二：请用粤语提醒别人小心，句式是先用提醒语，再说不要弄坏某样东西。",
+          "audio": "nar-zh-b2f7faf3c0"
+        },
+        {
+          "lang": "yue",
+          "text": "好聲呀，唔好整壞個冷氣機！",
+          "audio": "fsi29c-s-b96e0a2bee"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提醒对方当心，不要弄坏空调。",
+          "audio": "nar-zh-61d579d29a"
+        },
+        {
+          "lang": "yue",
+          "text": "佢整壞咗個冷氣機。",
+          "audio": "nar-yue-9077794096"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提醒对方当心，不要撞到那位女士。",
+          "audio": "nar-zh-9a5d5892bc"
+        },
+        {
+          "lang": "yue",
+          "text": "佢車親個女人。",
+          "audio": "nar-yue-bae907513e"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提醒对方当心，不要撞到那个女孩。",
+          "audio": "nar-zh-b98ad6e812"
+        },
+        {
+          "lang": "yue",
+          "text": "架車撞親個女仔。",
+          "audio": "nar-yue-6fe035c282"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提醒对方当心，不要把杯子打破。",
+          "audio": "nar-zh-bf8f480165"
+        },
+        {
+          "lang": "yue",
+          "text": "佢打爛咗隻杯。",
+          "audio": "nar-yue-dd6178704e"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提醒对方当心，不要把长衫弄脏。",
+          "audio": "nar-zh-8c8d38f28a"
+        },
+        {
+          "lang": "yue",
+          "text": "佢整邋遢咗件長衫。",
+          "audio": "nar-yue-14ea08dedc"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提醒对方当心，不要把那条白裤子烫黄。",
+          "audio": "nar-zh-5c9e302e18"
+        },
+        {
+          "lang": "yue",
+          "text": "佢燙黃咗條白褲。",
+          "audio": "nar-yue-8459347387"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提醒对方当心，不要把电视撞坏。",
+          "audio": "nar-zh-6ec3f28f21"
+        },
+        {
+          "lang": "yue",
+          "text": "佢撞壞咗個電視。",
+          "audio": "nar-yue-426dc91344"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习九：请用粤语问对方，虽然头痛，有没有照样去做某件事。",
+          "audio": "nar-zh-8479653fe3"
+        },
+        {
+          "lang": "zh",
+          "text": "句子里先说出不舒服的情况，再用有没有的问法提问。",
+          "audio": "nar-zh-4f28f5fa9d"
+        },
+        {
+          "lang": "yue",
+          "text": "你頭痛有冇返學呀？",
+          "audio": "nar-yue-40a88d21d6"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方，头痛的时候有没有去看医生。",
+          "audio": "nar-zh-b225a120ff"
+        },
+        {
+          "lang": "yue",
+          "text": "睇醫生",
+          "audio": "nar-yue-291a98de96"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方，头痛的时候有没有吃药。",
+          "audio": "nar-zh-0556084f22"
+        },
+        {
+          "lang": "yue",
+          "text": "食藥",
+          "audio": "nar-yue-a070a74108"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方，头痛的时候有没有去上班。",
+          "audio": "nar-zh-a0aecf1499"
+        },
+        {
+          "lang": "yue",
+          "text": "返工",
+          "audio": "word-faan1-gung1"
+        }
+      ]
+    },
+    {
+      "slide": 42,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方，发烧的时候有没有去学校。",
+          "audio": "nar-zh-e93ae47616"
+        },
+        {
+          "lang": "yue",
+          "text": "發燒",
+          "audio": "nar-yue-57cd0e78c7"
+        }
+      ]
+    }
+  ]
+}

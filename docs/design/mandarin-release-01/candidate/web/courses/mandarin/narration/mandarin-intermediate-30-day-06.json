@@ -1,0 +1,721 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-30-day-06",
+  "bundleHash": "a0af67cf",
+  "goals": {
+    "conversational": [
+      "能听出说话人理直气壮、带点抗议的提醒语气。",
+      "能在让步和提出更好建议时使用相应句式。",
+      "能根据情境完成与天气、出门有关的对话。"
+    ],
+    "grammar": [
+      "掌握「㗎喇噃」表达“事情已经如此”的语气。",
+      "掌握「啫……都係」和「雖然……但係」两种让步句式。",
+      "掌握「不如……啦」提出建议以及「你又話……？」的反问用法。",
+      "区分「得切」和「唔切」表示来得及与来不及。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "三號風球",
+          "audio": "fsi30c-s-a8809379f4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是三号风球。请跟读一遍，注意声调。",
+          "audio": "nar-zh-602b9267df"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "已經",
+          "audio": "word-ji5-ging1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是已经。请跟读一遍，注意声调。",
+          "audio": "nar-zh-386af100f6"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔係",
+          "audio": "word-m4-hai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不是。请跟读一遍，注意声调。",
+          "audio": "nar-zh-b9b83f89fb"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然",
+          "audio": "word-seoi1-jin4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是虽然。请跟读一遍，注意声调。",
+          "audio": "nar-zh-0946fd4dcf"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "但係",
+          "audio": "word-daan6-hai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是但是；可是。请跟读一遍，注意声调。",
+          "audio": "nar-zh-556dccac6b"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "不如",
+          "audio": "word-bat1-jyu4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "而家",
+          "audio": "word-ji4-gaa1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是现在；目前。请跟读一遍，注意声调。",
+          "audio": "nar-zh-ccbfe3ee8e"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "聽日",
+          "audio": "word-ting1-jat6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是明天；明日。请跟读一遍，注意声调。",
+          "audio": "nar-zh-604c0d448c"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "要点五。这个句尾语气组合表达理直气壮的提醒或抗议。",
+          "audio": "nar-zh-1e2806785e"
+        },
+        {
+          "lang": "zh",
+          "text": "意思是事情本来就是这样，不必再争辩。",
+          "audio": "nar-zh-168e642884"
+        },
+        {
+          "lang": "yue",
+          "text": "已經掛咗三號風球㗎喇噃！",
+          "audio": "fsi30c-s-4b20d1e921"
+        },
+        {
+          "lang": "yue",
+          "text": "我食咗藥㗎喇噃。",
+          "audio": "fsi30c-s-7b8eed7566"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习十二。用来抗议事情已经做完，带点提醒对方别争辩的口气。",
+          "audio": "nar-zh-af64b394b5"
+        },
+        {
+          "lang": "zh",
+          "text": "注意句子先说结果，再说已经完成。",
+          "audio": "nar-zh-b84d573f02"
+        },
+        {
+          "lang": "yue",
+          "text": "我倒咗喇。",
+          "audio": "nar-yue-0c9b9224bc"
+        },
+        {
+          "lang": "yue",
+          "text": "我已經倒咗㗎喇噃。",
+          "audio": "fsi30c-s-4a3ab58fc6"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "要点六。这个句式表示即使只是这样，结果还是一样。",
+          "audio": "nar-zh-ad51a296e4"
+        },
+        {
+          "lang": "zh",
+          "text": "前半句提出让步，后半句说明结果不会改变。",
+          "audio": "nar-zh-2252109e0f"
+        },
+        {
+          "lang": "yue",
+          "text": "你等我啫，我都係趕唔切㗎噃。",
+          "audio": "fsi30c-s-1dbbc4509d"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习十五。这是同一种让步的完整说法，用成对的连接词把两部分连起来。",
+          "audio": "nar-zh-f6a045c74d"
+        },
+        {
+          "lang": "zh",
+          "text": "前半部分先承认对方的说法，后半部分再说自己的立场。",
+          "audio": "nar-zh-2128cd1c30"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然你話冇危險啫，但係我都係怕㗎。",
+          "audio": "fsi30c-s-24d0c9af96"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习十三。用这个句式提出一个更好的选择或建议。",
+          "audio": "nar-zh-651ae538e2"
+        },
+        {
+          "lang": "zh",
+          "text": "通常先说明眼前的情况，再提出替代方案。",
+          "audio": "nar-zh-654d56e841"
+        },
+        {
+          "lang": "yue",
+          "text": "巴士慢過頭，不如坐的士啦。",
+          "audio": "fsi30c-s-520e6e726d"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习五。这个反问句式表示你之前明明说过，现在却不一样。",
+          "audio": "nar-zh-42611d505c"
+        },
+        {
+          "lang": "zh",
+          "text": "说话人用反问提醒对方前后矛盾。",
+          "audio": "nar-zh-3a42f260ef"
+        },
+        {
+          "lang": "yue",
+          "text": "你又話要出街？",
+          "audio": "fsi30c-s-bdd302d2a8"
+        },
+        {
+          "lang": "yue",
+          "text": "你又話傷風？",
+          "audio": "fsi30c-s-a388806a85"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习十。这个结果补语表示时间来得及，否定形式表示来不及。",
+          "audio": "nar-zh-5293b103d9"
+        },
+        {
+          "lang": "zh",
+          "text": "注意肯定和否定之间只差一个否定词，意思却完全相反。",
+          "audio": "nar-zh-76f8935ebe"
+        },
+        {
+          "lang": "yue",
+          "text": "而家唔係好夜啫，買得切㗎。",
+          "audio": "nar-yue-4d68488ca6"
+        },
+        {
+          "lang": "yue",
+          "text": "而家咁夜喇，買唔切喇。",
+          "audio": "fsi30c-s-1a1557f014"
+        }
+      ]
+    },
+    {
+      "slide": 42,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 43,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    }
+  ]
+}

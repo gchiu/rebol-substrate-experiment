@@ -1,0 +1,1111 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-25-day-01",
+  "bundleHash": "bd3aaced",
+  "goals": {
+    "conversational": [
+      "先学习新词，再把新词放进句子和对话里练习。",
+      "用“雖然…但係…”连接两个分句，表达转折。",
+      "第二个分句主语相同时可以省略重复的主语。",
+      "合并两个句子，并用自然的粤语口语回答。"
+    ],
+    "grammar": [
+      "第一分句用“雖然”，第二分句用“但係”，顺序固定；普通话说“虽然……但是……”。",
+      "“仲係”放在动词前，“有時”放在谓语前；注意粤语用词与普通话不同。",
+      "注意粤语否定词“唔”的位置、完成体“咗”以及“好”表示“很”的用法。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "今天学习粤语转折句式，相当于普通话里的虽然但是句式。",
+          "audio": "nar-zh-9535d6f621"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再把新词放进真实的句子配对、组句、替换和口语回答里。",
+          "audio": "nar-zh-e62f50a489"
+        },
+        {
+          "lang": "zh",
+          "text": "粤语口语里表示但是的说法和普通话不同，表示是的词读音和用法也不同，请特别留意。",
+          "audio": "nar-zh-3868f22373"
+        },
+        {
+          "lang": "zh",
+          "text": "点击播放可以重听，点击慢速可以放慢；点击重听粤语可以只播放粤语示范，不重复普通话讲解。",
+          "audio": "nar-zh-4b21db4f1c"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "先学新词：先听并跟读，再在句子出现之前回忆每个词。",
+          "audio": "nar-zh-c184b3f317"
+        },
+        {
+          "lang": "zh",
+          "text": "每个新词先用粤语录音和普通话释义呈现，再根据普通话意思回忆粤语的读法。",
+          "audio": "nar-zh-06b77e7b4d"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然",
+          "audio": "word-seoi1-jin4"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是虽然，常和后面的转折词搭配使用。普通话里也有意思相近的词，但粤语的读音和声调不同，请留意两个音节的高低。",
+          "audio": "nar-zh-172800e42c"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是虽然，请用粤语说出这个词。想好后，请点击显示答案。",
+          "audio": "nar-zh-31aa416183"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "但係",
+          "audio": "word-daan6-hai6"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是但是，是粤语口语常用的转折连词。普通话里说但是或者可是，用词和读音都和粤语不同，请留意。",
+          "audio": "nar-zh-e7b155f34f"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是但是，请用粤语说出这个口语连词。想好后，请点击显示答案。",
+          "audio": "nar-zh-27aedece55"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "眼瞓",
+          "audio": "word-ngaan5-fan3"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是困、想睡觉。普通话里通常用另外的说法，这个词是粤语日常口语用词，请留意两个音节的声调。",
+          "audio": "nar-zh-a800303ed2"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是困、想睡觉，请用粤语说出这个词。想好后，请点击显示答案。",
+          "audio": "nar-zh-8bc73df02d"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "瞓唔著。",
+          "audio": "nar-yue-4a79f3fdec"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是睡不着。粤语把表示不的词放在表示睡的词和结果之间，普通话说睡不着时也有相近的结构，但用词和读音不同，请留意三个音节的声调。",
+          "audio": "nar-zh-510485f119"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是睡不着，请用粤语说出这个词组。想好后，请点击显示答案。",
+          "audio": "nar-zh-35fc131d8c"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "仲係",
+          "audio": "word-zung6-hai6"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是仍然或者还是，通常放在动词前面。普通话说还是或者仍然，粤语用词和读音不同，请留意两个音节都是低平调。",
+          "audio": "nar-zh-864c57fee2"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是仍然、还是，请用粤语说出这个副词。想好后，请点击显示答案。",
+          "audio": "nar-zh-a5eb6c2737"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "有時",
+          "audio": "word-jau5-si4"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是有时，通常放在谓语前面。普通话里也有意思相近的词，但读音和声调不同，请留意。",
+          "audio": "nar-zh-3fe5e014d2"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是有时，请用粤语说出这个词。想好后，请点击显示答案。",
+          "audio": "nar-zh-0ba264d7f8"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "練習",
+          "audio": "word-lin6-zaap6"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是练习，可以表示练习做某事，也可以作名词。普通话也有这个词，但读音和声调不同；粤语口语里还会用更短的说法，请留意。",
+          "audio": "nar-zh-b4e3a99120"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是练习，请用粤语说出这个词。想好后，请点击显示答案。",
+          "audio": "nar-zh-c02c2b6732"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔舒服",
+          "audio": "word-m4-syu1-fuk6"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是身体不舒服。普通话和粤语都有相近的说法，但粤语用自己常用的否定词，读音和声调也不同，请留意。",
+          "audio": "nar-zh-4b9c52d3f8"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是不舒服，请用粤语说出这个词组。想好后，请点击显示答案。",
+          "audio": "nar-zh-0c193cb225"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "兩年",
+          "audio": "word-loeng5-nin4"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是两年。量词的顺序和普通话一样，但粤语里表示二的这个词读音和声调不同，请留意。",
+          "audio": "nar-zh-597be76621"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是两年，请用粤语说出这个词组。想好后，请点击显示答案。",
+          "audio": "nar-zh-c47cc7de1b"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "女朋友",
+          "audio": "word-neoi5-pang4-jau5"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思和普通话相同，但三个字的读音和声调与普通话不同，请留意。",
+          "audio": "nar-zh-d16a0e8a13"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思和这个词相同，请用粤语说出这个词。想好后，请点击显示答案。",
+          "audio": "nar-zh-d153fc0859"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "忙",
+          "audio": "word-mong4"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是忙碌。粤语里表示很的时候常常用另一个词放在这个形容词前面，和普通话的习惯不同，请留意它的低降调。",
+          "audio": "nar-zh-c12adbf560"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是忙，请用粤语说出这个词。想好后，请点击显示答案。",
+          "audio": "nar-zh-d7e36e3faf"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "每日",
+          "audio": "word-mui5-jat6"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是每天，普通话更常用另一个表示天的词，粤语口语里这个说法很常见，请留意两个音节的声调。",
+          "audio": "nar-zh-a826038b73"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是每天，请用粤语说出这个词。想好后，请点击显示答案。",
+          "audio": "nar-zh-b0994fcf7a"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "返工",
+          "audio": "word-faan1-gung1"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是去上班。粤语口语用这个词表示上班，普通话常用另外的说法，请不要把普通话的意思直接套进来，请留意两个高平调。",
+          "audio": "nar-zh-1210c78170"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是上班、去工作，请用粤语说出这个词。想好后，请点击显示答案。",
+          "audio": "nar-zh-501a86f6c6"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "學",
+          "audio": "word-hok6"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是学习。它和普通话里意思相近的字读音不同，粤语里搭配表示完成的词时，相当于普通话的了，请留意它的低降调和短促结尾。",
+          "audio": "nar-zh-c0ef560f68"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "普通话意思是学习，请用粤语说出这个词。想好后，请点击显示答案。",
+          "audio": "nar-zh-d463df02b0"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课句子中还会用到一些没有单独词录音的词语，例如表示用功、读书、不能毕业、结婚、很多、害怕、每天晚上和三年。",
+          "audio": "nar-zh-2ec098ad71"
+        },
+        {
+          "lang": "zh",
+          "text": "这些词只通过句子录音出现。本预览不会用别的录音代替，教师复核时需要补录或者确认。",
+          "audio": "nar-zh-58c8e7569a"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组成表示虽然困的粤语短语。这个短语没有单独录音，本预览不会用其他录音代替；完成后继续学习完整句子。",
+          "audio": "nar-zh-644c075e46"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组成表示但是睡不着的粤语短语。这个短语也没有单独录音，本预览不会用其他录音代替。",
+          "audio": "nar-zh-887baac0a3"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "妈妈晚上还在看书，儿子走进来。她说：",
+          "audio": "nar-zh-d19c122469"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然眼瞓，但係瞓唔著。",
+          "audio": "fsi25c-s-d164870263"
+        },
+        {
+          "lang": "zh",
+          "text": "这句话的意思是，虽然很困，但是睡不着。粤语口语的转折连词和普通话说法不同，表示睡不着的结构也有自己的用词，请留意。",
+          "audio": "nar-zh-5c1fcde9a2"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组装刚才学过的完整句子。完成后请点击显示句子，查看顺序并听粤语读音。也可以从后往前练习：先听后半句，再加转折词，最后说完整句子。",
+          "audio": "nar-zh-6f5fcee912"
+        },
+        {
+          "lang": "yue",
+          "text": "瞓唔著。",
+          "audio": "nar-yue-4a79f3fdec"
+        },
+        {
+          "lang": "yue",
+          "text": "但係瞓唔著。",
+          "audio": "nar-yue-945d7efa1c"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然眼瞓，但係瞓唔著。",
+          "audio": "fsi25c-s-d164870263"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "第一分句用表示让步的连词，第二分句用表示转折的连词，顺序固定：先让步，后转折。",
+          "audio": "nar-zh-9286d886d0"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然。",
+          "audio": "nar-yue-961d407a5a"
+        },
+        {
+          "lang": "yue",
+          "text": "但係。",
+          "audio": "nar-yue-892098cf27"
+        },
+        {
+          "lang": "zh",
+          "text": "表示仍然或者还是的词放在动词前面；表示有时这个词放在谓语前面。",
+          "audio": "nar-zh-b5fe69e947"
+        },
+        {
+          "lang": "yue",
+          "text": "仲係。",
+          "audio": "nar-yue-02f258b79e"
+        },
+        {
+          "lang": "yue",
+          "text": "有時。",
+          "audio": "nar-yue-8f5f03c510"
+        },
+        {
+          "lang": "zh",
+          "text": "普通话和粤语的这些词位置大体相近，但用词和读音不同，请留意。",
+          "audio": "nar-zh-267b23c16e"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：虽然很困，但是睡不着。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-8aebe3116b"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "当两个分句的主语相同时，第二个分句可以省略重复的主语，这样听起来更自然。",
+          "audio": "nar-zh-f09c9e4e46"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然好忙，但係我每日都練。",
+          "audio": "fsi25c-s-ebe3f2f8ca"
+        },
+        {
+          "lang": "zh",
+          "text": "粤语里表示很的词常放在形容词前面，和普通话习惯不同；表示练习时也常用更短的口语说法。普通话的语序和这里相近，但用词不同。",
+          "audio": "nar-zh-fbd7c720bb"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题，然后用粤语大声回答。问题是你这么忙，还有没有练习粤语。慢慢想，需要时可以重听问题。",
+          "audio": "nar-zh-281c029c64"
+        },
+        {
+          "lang": "yue",
+          "text": "你咁忙，仲有冇練廣東話呀？",
+          "audio": "fsi25c-s-4e45f430aa"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "教材练习第一组，请听两个粤语陈述句。",
+          "audio": "nar-zh-e5a5fd26ac"
+        },
+        {
+          "lang": "yue",
+          "text": "香港天氣好熱。",
+          "audio": "nar-yue-c49ef94b28"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔鍾意游水。",
+          "audio": "nar-yue-32ddb217f3"
+        },
+        {
+          "lang": "zh",
+          "text": "第一句的意思是香港天气很热，第二句的意思是我并不喜欢游泳。粤语表示不喜欢和游泳的用词和普通话不同，请留意。",
+          "audio": "nar-zh-fd0b245011"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，把刚才两个陈述句合并成一个带转折的完整句子。完成后请点击显示句子，查看顺序并听粤语读音。",
+          "audio": "nar-zh-57ccfd09e3"
+        }
+      ]
+    },
+    {
+      "slide": 42,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语把这两个陈述句合并成一个带转折的句子。香港天气很热，我不喜欢游泳。慢慢想，需要时可以重听这两个句子。",
+          "audio": "nar-zh-faa4fae2d3"
+        },
+        {
+          "lang": "yue",
+          "text": "香港天氣好熱。",
+          "audio": "nar-yue-c49ef94b28"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔鍾意游水。",
+          "audio": "nar-yue-32ddb217f3"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 43,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "教材练习第二组，请听两个粤语陈述句。",
+          "audio": "nar-zh-b61e890c29"
+        },
+        {
+          "lang": "yue",
+          "text": "啲嘢好貴。",
+          "audio": "nar-yue-de5654cc78"
+        },
+        {
+          "lang": "yue",
+          "text": "佢買咗好多。",
+          "audio": "nar-yue-843b027baf"
+        },
+        {
+          "lang": "zh",
+          "text": "第一句的意思是东西很贵，第二句的意思是他买了很多。粤语表示东西、买了和很多的用词或结构与普通话不同，请留意。",
+          "audio": "nar-zh-eda8c26bfe"
+        }
+      ]
+    },
+    {
+      "slide": 44,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语把这两个陈述句合并成一个带转折的句子。东西很贵，他买了很多。慢慢想，需要时可以重听这两个句子。",
+          "audio": "nar-zh-15cfc0f35b"
+        },
+        {
+          "lang": "yue",
+          "text": "啲嘢好貴。",
+          "audio": "nar-yue-de5654cc78"
+        },
+        {
+          "lang": "yue",
+          "text": "佢買咗好多。",
+          "audio": "nar-yue-843b027baf"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 45,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "教材练习第三组，请听两个粤语陈述句。",
+          "audio": "nar-zh-f920b7df2a"
+        },
+        {
+          "lang": "yue",
+          "text": "佢唔鍾意睇戲。",
+          "audio": "nar-yue-21967f1fe2"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好鍾意睇電視。",
+          "audio": "nar-yue-6a6d94c61b"
+        },
+        {
+          "lang": "zh",
+          "text": "第一句的意思是他不喜欢看电影，第二句的意思是他很喜欢看电视。粤语表示看和喜欢的用词与普通话不同，请留意。",
+          "audio": "nar-zh-696143663d"
+        }
+      ]
+    },
+    {
+      "slide": 46,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语把这两个陈述句合并成一个带转折的句子。他不喜欢看电影，他很喜欢看电视。慢慢想，需要时可以重听这两个句子。",
+          "audio": "nar-zh-2b3d066386"
+        },
+        {
+          "lang": "yue",
+          "text": "佢唔鍾意睇戲。",
+          "audio": "nar-yue-21967f1fe2"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好鍾意睇電視。",
+          "audio": "nar-yue-6a6d94c61b"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 47,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "教材练习第四组，请听两个粤语陈述句。",
+          "audio": "nar-zh-adfdfd35ae"
+        },
+        {
+          "lang": "yue",
+          "text": "佢識講廣東話。",
+          "audio": "佢識講廣東話。"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好怕講。",
+          "audio": "nar-yue-1a317b8296"
+        },
+        {
+          "lang": "zh",
+          "text": "第一句的意思是他会说粤语，第二句的意思是他很害怕说。粤语表示会和说的用词和普通话不同，请留意。",
+          "audio": "nar-zh-301c99c534"
+        }
+      ]
+    },
+    {
+      "slide": 48,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语把这两个陈述句合并成一个带转折的句子。他会说粤语，他很害怕说。慢慢想，需要时可以重听这两个句子。",
+          "audio": "nar-zh-38e40fc742"
+        },
+        {
+          "lang": "yue",
+          "text": "佢識講廣東話。",
+          "audio": "佢識講廣東話。"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好怕講。",
+          "audio": "nar-yue-1a317b8296"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 49,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "教材练习第五组，请听两个粤语陈述句。",
+          "audio": "nar-zh-1b57856415"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好勤力讀書。",
+          "audio": "nar-yue-2015f49c0b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢畢唔到業。",
+          "audio": "nar-yue-e0e57d397d"
+        },
+        {
+          "lang": "zh",
+          "text": "第一句的意思是他很用功读书，第二句的意思是他不能毕业。早期教材里的旧说法和现代口语不同，现代粤语用动词加否定词再加到的结构表示不能，普通话说不能毕业时用词也不同，请留意。",
+          "audio": "nar-zh-787ed4d364"
+        }
+      ]
+    },
+    {
+      "slide": 50,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语把这两个陈述句合并成一个带转折的句子。他很用功读书，他不能毕业。慢慢想，需要时可以重听这两个句子。",
+          "audio": "nar-zh-6bc0f00662"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好勤力讀書。",
+          "audio": "nar-yue-2015f49c0b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢畢唔到業。",
+          "audio": "nar-yue-e0e57d397d"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 51,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "教材练习第六组，请听两个粤语陈述句。",
+          "audio": "nar-zh-c32820dd9a"
+        },
+        {
+          "lang": "yue",
+          "text": "佢已經結咗婚。",
+          "audio": "nar-yue-42a9bba265"
+        },
+        {
+          "lang": "yue",
+          "text": "佢仲有好多女朋友。",
+          "audio": "nar-yue-852f0f9afc"
+        },
+        {
+          "lang": "zh",
+          "text": "第一句的意思是他已经结婚了，第二句的意思是他还有很多女友。粤语表示已经、结了婚和还有的用词或结构与普通话不同，请留意。",
+          "audio": "nar-zh-5251326cd7"
+        }
+      ]
+    },
+    {
+      "slide": 52,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语把这两个陈述句合并成一个带转折的句子。他已经结婚了，他还有很多女友。慢慢想，需要时可以重听这两个句子。",
+          "audio": "nar-zh-8aa8789d27"
+        },
+        {
+          "lang": "yue",
+          "text": "佢已經結咗婚。",
+          "audio": "nar-yue-42a9bba265"
+        },
+        {
+          "lang": "yue",
+          "text": "佢仲有好多女朋友。",
+          "audio": "nar-yue-852f0f9afc"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 53,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "替换练习。请听原句，它的意思是，虽然我学了两年粤语，但是有时还是听不懂。请用表示三年的新词替换表示两年的部分。",
+          "audio": "nar-zh-b8bf00ba03"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+          "audio": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。"
+        }
+      ]
+    },
+    {
+      "slide": 54,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句里表示两年的部分换成三年，说出新的句子。原句的意思是，虽然我学了两年粤语，但是有时还是听不懂。新词是三年。慢慢想。",
+          "audio": "nar-zh-b81b69d725"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。",
+          "audio": "雖然我學咗兩年廣東話，但係有時仲係聽唔明。"
+        },
+        {
+          "lang": "yue",
+          "text": "三年",
+          "audio": "nar-yue-b13f0b14f6"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 55,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "替换练习。请听原句，它的意思是，虽然他不舒服，但是他还是去上班。请用表示很累的新词替换表示不舒服的部分。",
+          "audio": "nar-zh-7d8726851d"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然佢唔舒服，但係佢仲係返工。",
+          "audio": "雖然佢唔舒服，但係佢仲係返工。"
+        }
+      ]
+    },
+    {
+      "slide": 56,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请把原句里表示不舒服的部分换成很累，说出新的句子。原句的意思是，虽然他不舒服，但是他还是去上班。新词是很累。慢慢想。",
+          "audio": "nar-zh-e937f3f5a9"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然佢唔舒服，但係佢仲係返工。",
+          "audio": "雖然佢唔舒服，但係佢仲係返工。"
+        },
+        {
+          "lang": "yue",
+          "text": "好攰",
+          "audio": "nar-yue-c5476f2d58"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 57,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演。甲问对方这么忙是否还练习粤语；乙用表示虽然但是的句式回答，第二个分句主语相同时可以省略。先分别说两边，再交换角色。",
+          "audio": "nar-zh-ceee2eeed8"
+        },
+        {
+          "lang": "zh",
+          "text": "注意粤语问句里表示这么、还有没有的词和句末语气词，和普通话的说法不同。",
+          "audio": "nar-zh-24798dab83"
+        }
+      ]
+    },
+    {
+      "slide": 58,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演甲：请用粤语问对方这么忙是否还练习粤语。使用卡片上的句型。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-830fdb72c6"
+        }
+      ]
+    },
+    {
+      "slide": 59,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演乙：请用粤语回答，说自己虽然很忙，但是每天练习。使用卡片上的句式，第二个分句主语相同时可以省略。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-c6b7fa248a"
+        }
+      ]
+    },
+    {
+      "slide": 60,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "个人回答。示例的意思是，虽然我上班很忙，但是我每天晚上都听粤语。请用表示虽然但是的句式，说一个你这一周真实的对比句。",
+          "audio": "nar-zh-cdc45934c2"
+        },
+        {
+          "lang": "yue",
+          "text": "雖然我返工好忙，但係我每晚都聽廣東話。",
+          "audio": "fsi25c-s-0b087ef273"
+        },
+        {
+          "lang": "zh",
+          "text": "注意粤语表示上班和每天晚上以及都的用词和位置，和普通话大体相近，但用词有差别。",
+          "audio": "nar-zh-8476069519"
+        }
+      ]
+    },
+    {
+      "slide": 61,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用卡片上的句式，说一个你这一周真实的对比句。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-b0c59f18bb"
+        }
+      ]
+    }
+  ]
+}

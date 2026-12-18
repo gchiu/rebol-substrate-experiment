@@ -1,0 +1,637 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-26-day-05",
+  "bundleHash": "c678257f",
+  "goals": {
+    "conversational": [
+      "学会用粤语表达愿意负责、拒绝负责和询问对方是否负责。",
+      "学会报告电话、冰箱、空调等东西坏了或出故障。",
+      "能在维修场景中问谁负责修理，并回答由哪家公司负责。",
+      "能结合具体情形，用“如果……我一定会负责”作出回应。"
+    ],
+    "grammar": [
+      "掌握“如果……（就）……”和“一定會／唔會……”的肯定与否定表达。",
+      "注意粤语用“唔”表示否定，句尾“㗎”加强语气。",
+      "认识完成体“咗”及句尾“添”表示“也、还”的用法。",
+      "注意“邊個”“整”“爛咗”“壞咗”等粤语用词与普通话的差异。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "負責",
+          "audio": "word-fu6-zaak3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是负责；承担责任。请跟读一遍，注意声调。",
+          "audio": "nar-zh-07ddf1954c"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "負唔負責",
+          "audio": "word-fu6-m4-fu6-zaak3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是负不负责；要不要承担责任。请跟读一遍，注意声调。",
+          "audio": "nar-zh-026fa3de48"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "如果",
+          "audio": "word-jyu4-gwo2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "一定",
+          "audio": "word-jat1-ding6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "爛咗",
+          "audio": "word-laan6-zo2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是破了；烂了。请跟读一遍，注意声调。",
+          "audio": "nar-zh-62f16bcdaf"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "壞咗",
+          "audio": "word-waai6-zo2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是坏了；出故障了。请跟读一遍，注意声调。",
+          "audio": "nar-zh-0ff35677bb"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "整壞",
+          "audio": "word-zing2-waai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是弄坏；搞坏。请跟读一遍，注意声调。",
+          "audio": "nar-zh-534244bd04"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "冷氣機",
+          "audio": "word-laang5-hei3-gei1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是空调。请跟读一遍，注意声调。",
+          "audio": "nar-zh-2d903e0e89"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习四。学习怎么用粤语承担责任、拒绝责任和询问别人是否负责。",
+          "audio": "nar-zh-2d067dc8bf"
+        },
+        {
+          "lang": "zh",
+          "text": "先听三句示范，再跟着练习。",
+          "audio": "nar-zh-3f246b451f"
+        },
+        {
+          "lang": "yue",
+          "text": "如果爛咗，我一定負責。",
+          "audio": "如果爛咗，我一定負責。"
+        },
+        {
+          "lang": "yue",
+          "text": "如果爛咗，我唔負責㗎！",
+          "audio": "如果爛咗，我唔負責㗎！"
+        },
+        {
+          "lang": "yue",
+          "text": "如果爛咗，你負唔負責㗎？",
+          "audio": "如果爛咗，你負唔負責㗎？"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问出这句话。",
+          "audio": "nar-zh-62805fe72a"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习五。学习怎样报告电器或东西坏了。",
+          "audio": "nar-zh-e4792e1370"
+        },
+        {
+          "lang": "zh",
+          "text": "请留意句尾表示也的语气词。",
+          "audio": "nar-zh-57f916fbfb"
+        },
+        {
+          "lang": "yue",
+          "text": "哎呀，個電話壞咗添！",
+          "audio": "哎呀，個電話壞咗添！"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "维修场景。学习怎么问谁负责修理，以及回答说由一家机构负责。",
+          "audio": "nar-zh-28989b74e3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听两句示范。",
+          "audio": "nar-zh-a413506d23"
+        },
+        {
+          "lang": "yue",
+          "text": "邊個負責整打字機呀？",
+          "audio": "邊個負責整打字機呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "有間公司負責㗎。",
+          "audio": "有間公司負責㗎。"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问出这句话。",
+          "audio": "nar-zh-62805fe72a"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "个人回答。要是弄坏了东西，你会怎么用粤语说？",
+          "audio": "nar-zh-ceb35638b5"
+        },
+        {
+          "lang": "zh",
+          "text": "先听示范，再试着回答。",
+          "audio": "nar-zh-57e8e1c079"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    }
+  ]
+}

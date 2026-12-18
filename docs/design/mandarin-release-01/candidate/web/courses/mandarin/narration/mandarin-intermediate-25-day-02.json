@@ -1,0 +1,660 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-25-day-02",
+  "bundleHash": "bb548fb8",
+  "goals": {
+    "conversational": [
+      "能用粤语说“我还以为你已经睡了”，并自然地接上简短回应。",
+      "能用这个句式回应对方说某件事还没有发生的情况。",
+      "能说出自己误以为的一件事，并参与开头的角色扮演。"
+    ],
+    "grammar": [
+      "掌握动词“以為”表示误以为、想错了的用法。",
+      "掌握“仲以為……添”表示“我还以为……”的句式，并知道句末的“添”表示出乎意料。",
+      "了解“以為”也可以表示比较柔和的印象或猜测。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "以為",
+          "audio": "word-ji5-wai4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是以为；误以为。请跟读一遍，注意声调。",
+          "audio": "nar-zh-18cd09795b"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "仲",
+          "audio": "word-zung6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是还；仍然。请跟读一遍，注意声调。",
+          "audio": "nar-zh-d530cffa9b"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "瞓",
+          "audio": "word-fan3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是睡；睡觉。请跟读一遍，注意声调。",
+          "audio": "nar-zh-4462e158d6"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "添",
+          "audio": "word-tim1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是句末语气词，表示出乎意料。请跟读一遍，注意声调。",
+          "audio": "nar-zh-56db24480f"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "點解",
+          "audio": "word-dim2-gaai2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是为什么。请跟读一遍，注意声调。",
+          "audio": "nar-zh-da758f7372"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "仲未",
+          "audio": "word-zung6-mei6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是还没有；仍未。请跟读一遍，注意声调。",
+          "audio": "nar-zh-aff22990b2"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "返工",
+          "audio": "word-faan1-gung1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是上班；去工作。请跟读一遍，注意声调。",
+          "audio": "nar-zh-34c1a1f15b"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "落雨",
+          "audio": "word-lok6-jyu5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是下雨。请跟读一遍，注意声调。",
+          "audio": "nar-zh-201494c5b5"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "今天学习一个表示以为、想错了的粤语词。",
+          "audio": "nar-zh-c8a13d50e7"
+        },
+        {
+          "lang": "zh",
+          "text": "这个句式相当于我还以为，句末的词表示出乎意料，不是也的意思。",
+          "audio": "nar-zh-66f2730b4b"
+        },
+        {
+          "lang": "yue",
+          "text": "以為。",
+          "audio": "nar-yue-7169b6af83"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "妈妈用这个句式说，她还以为你已经睡了。",
+          "audio": "nar-zh-98ea87b830"
+        },
+        {
+          "lang": "zh",
+          "text": "儿子问，为什么你还没有睡。",
+          "audio": "nar-zh-fe099779a6"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请从句子末尾开始，倒着把词块排成完整的粤语句子。",
+          "audio": "nar-zh-c582d74594"
+        },
+        {
+          "lang": "yue",
+          "text": "瞓咗添。",
+          "audio": "nar-yue-e25162df65"
+        },
+        {
+          "lang": "yue",
+          "text": "以為你瞓咗添。",
+          "audio": "nar-yue-90e1fda3c2"
+        },
+        {
+          "lang": "yue",
+          "text": "我仲以為你瞓咗添。",
+          "audio": "fsi25c-s-1c61731a15"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语表达我还以为你已经睡了的意思。",
+          "audio": "nar-zh-ca20b8a2e1"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个动词还可以表示比较柔和的印象或者猜测。",
+          "audio": "nar-zh-7faf51e9bf"
+        },
+        {
+          "lang": "zh",
+          "text": "例如，说话人以为对方星期六不上班。",
+          "audio": "nar-zh-6e5a5a84a0"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语表达我以为他星期六不上班的意思。",
+          "audio": "nar-zh-8ebf37421f"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "对方说某件事还没有发生。",
+          "audio": "nar-zh-531f10dd44"
+        },
+        {
+          "lang": "zh",
+          "text": "请用这个句式回答，表示我还以为已经发生了。",
+          "audio": "nar-zh-ca4c00580c"
+        },
+        {
+          "lang": "yue",
+          "text": "仲以為…添。",
+          "audio": "nar-yue-bfc335ac1c"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "听对方说的话，用这个句式表示我还以为已经发生了。",
+          "audio": "nar-zh-ce10485a5a"
+        },
+        {
+          "lang": "zh",
+          "text": "对方说自己还没有叫醒她，慢慢想，需要时可以重听，想好后请显示答案。",
+          "audio": "nar-zh-c04a2c5ccd"
+        },
+        {
+          "lang": "yue",
+          "text": "我未叫醒佢喎。",
+          "audio": "nar-yue-cb8d30ea7d"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "听对方说的话，用这个句式表示我还以为已经发生了。",
+          "audio": "nar-zh-ce10485a5a"
+        },
+        {
+          "lang": "zh",
+          "text": "对方说她还没有睡，慢慢想，需要时可以重听，想好后请显示答案。",
+          "audio": "nar-zh-689ba06df7"
+        },
+        {
+          "lang": "yue",
+          "text": "佢未瞓喎。",
+          "audio": "nar-yue-8ef316f63b"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "听对方说的话，用这个句式表示我还以为已经发生了。",
+          "audio": "nar-zh-ce10485a5a"
+        },
+        {
+          "lang": "zh",
+          "text": "对方说这个地方九点还没有开门，慢慢想，需要时可以重听，想好后请显示答案。",
+          "audio": "nar-zh-2a65472d8e"
+        },
+        {
+          "lang": "yue",
+          "text": "呢度九點未開門喎。",
+          "audio": "nar-yue-d2e36f86b7"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "听对方说的话，用这个句式表示我还以为已经发生了。",
+          "audio": "nar-zh-ce10485a5a"
+        },
+        {
+          "lang": "zh",
+          "text": "对方说公司十点还没有关门，慢慢想，需要时可以重听，想好后请显示答案。",
+          "audio": "nar-zh-b2966059f6"
+        },
+        {
+          "lang": "yue",
+          "text": "公司十點未閂門㗎。",
+          "audio": "nar-yue-e16c2bb2bf"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "听对方说的话，用这个句式表示我还以为已经发生了。",
+          "audio": "nar-zh-ce10485a5a"
+        },
+        {
+          "lang": "zh",
+          "text": "对方说你的车还没有修好，慢慢想，需要时可以重听，想好后请显示答案。",
+          "audio": "nar-zh-44a0b0b466"
+        },
+        {
+          "lang": "yue",
+          "text": "你架車未整好喎。",
+          "audio": "nar-yue-d53e89570a"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "听对方说的话，用这个句式表示我还以为已经发生了。",
+          "audio": "nar-zh-ce10485a5a"
+        },
+        {
+          "lang": "zh",
+          "text": "对方说自己还没有把窗台擦干净，慢慢想，需要时可以重听，想好后请显示答案。",
+          "audio": "nar-zh-04a6edd370"
+        },
+        {
+          "lang": "yue",
+          "text": "我未抹乾淨個窗台喎。",
+          "audio": "nar-yue-ff8abc9cb2"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "自然的回答可以先给一个简短的反应，然后再说出自己的想法。",
+          "audio": "nar-zh-acc52768ba"
+        },
+        {
+          "lang": "zh",
+          "text": "例如先用粤语表示疑问，然后说出我还以为你已经睡了。",
+          "audio": "nar-zh-ba5e5ce997"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "听问题并用粤语大声回答。",
+          "audio": "nar-zh-74ff756fe9"
+        },
+        {
+          "lang": "zh",
+          "text": "问题说我还没有睡，慢慢想，需要时可以重听，想好后请显示答案。",
+          "audio": "nar-zh-376f06511c"
+        },
+        {
+          "lang": "yue",
+          "text": "我仲未瞓呀。",
+          "audio": "nar-yue-ef0f24ad72"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出我还以为他已经结婚了。",
+          "audio": "nar-zh-3105fee765"
+        },
+        {
+          "lang": "zh",
+          "text": "请记得使用这个表示出乎意料的句式。",
+          "audio": "nar-zh-b3071f36d9"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语表达我还以为他已经结婚了的意思。",
+          "audio": "nar-zh-f268effeb5"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在两人分角色扮演开头的对话。",
+          "audio": "nar-zh-6646af6b88"
+        },
+        {
+          "lang": "zh",
+          "text": "妈妈以为儿子已经睡了，儿子解释自己睡不着，然后交换角色。",
+          "audio": "nar-zh-7519b54f56"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请扮演妈妈，用粤语说出我还以为你已经睡了。",
+          "audio": "nar-zh-6d1396884e"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请扮演儿子，用粤语问为什么你还没有睡。",
+          "audio": "nar-zh-74717e7ebd"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在请你说说自己。",
+          "audio": "nar-zh-68d6320ea4"
+        },
+        {
+          "lang": "zh",
+          "text": "请说一件你今天想错了的事，模仿这个表达方式。",
+          "audio": "nar-zh-58bc851c3f"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用表示误以为的动词，说一件你今天想错了的事。",
+          "audio": "nar-zh-c491bc7f9e"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请显示答案。",
+          "audio": "nar-zh-ada8fff8ff"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,553 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-30-day-04",
+  "bundleHash": "38f4ad90",
+  "goals": {
+    "conversational": [
+      "能说明某件事对别人是好是坏。",
+      "能用“唔止”纠正对方说出的数目。"
+    ],
+    "grammar": [
+      "掌握“對＋对象＋形容词”的语序。",
+      "会用“一啲都唔＋动词”表示“一点都不……”。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "對",
+          "audio": "word-deoi3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是对；对于。请跟读一遍，注意声调。",
+          "audio": "nar-zh-28599c2453"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "游水",
+          "audio": "word-jau4-seoi2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是游泳。请跟读一遍，注意声调。",
+          "audio": "nar-zh-1ae36f86ff"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "清楚",
+          "audio": "word-cing1-co2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "負責",
+          "audio": "word-fu6-zaak3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是负责；承担责任。请跟读一遍，注意声调。",
+          "audio": "nar-zh-07ddf1954c"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "鍾意",
+          "audio": "word-zung1-ji3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是喜欢；喜爱。请跟读一遍，注意声调。",
+          "audio": "nar-zh-f50c16e235"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "打牌",
+          "audio": "word-daa2-paai2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "有冇",
+          "audio": "word-jau5-mou5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有没有。请跟读一遍，注意声调。",
+          "audio": "nar-zh-2723439820"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔識",
+          "audio": "word-m4-sik1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不会；不懂。请跟读一遍，注意声调。",
+          "audio": "nar-zh-955b34ea9c"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个句式把表示对象的介词短语放在形容词前面，用来说明对某人有什么好处或影响。",
+          "audio": "nar-zh-28293f7475"
+        },
+        {
+          "lang": "zh",
+          "text": "比如游泳对你有好处，不能说成好处在你后面，语序和普通话里某些说法正好相反。",
+          "audio": "nar-zh-b5b3e01239"
+        },
+        {
+          "lang": "yue",
+          "text": "游水對你好有益㗎。",
+          "audio": "fsi30c-s-b6378d5ef7"
+        },
+        {
+          "lang": "yue",
+          "text": "今日出街對你冇益㗎。",
+          "audio": "fsi30c-s-fcfbc55c21"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：游泳对你很有好处。想好后点击显示答案。",
+          "audio": "nar-zh-f864f13b21"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：今天出门对你没有好处。想好后点击显示答案。",
+          "audio": "nar-zh-acff008a47"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：你对他不好。想好后点击显示答案。",
+          "audio": "nar-zh-968c8397c8"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他对这件事不太了解。想好后点击显示答案。",
+          "audio": "nar-zh-f2350a7d38"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：他对这件事是否了解。想好后点击显示答案。",
+          "audio": "nar-zh-bc5cd32ac0"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：你对他好吗？想好后点击显示答案。",
+          "audio": "nar-zh-780c6c969b"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：这件事他是否愿意承担责任。想好后点击显示答案。",
+          "audio": "nar-zh-f3cff392cf"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：他对电脑输入有没有兴趣。想好后点击显示答案。",
+          "audio": "nar-zh-a26fff50f7"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个句式表示对某件事一点都不怎么样，语气比普通否定更强。",
+          "audio": "nar-zh-5e1c684b99"
+        },
+        {
+          "lang": "zh",
+          "text": "比如对某项工作一点都不喜欢，就把对象放在前面，再用表示一点都否定的说法。",
+          "audio": "nar-zh-20eb5a629c"
+        },
+        {
+          "lang": "yue",
+          "text": "佢對打字，一啲都唔鍾意。",
+          "audio": "fsi30c-s-85b7c10565"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他对电脑输入一点都不喜欢。想好后点击显示答案。",
+          "audio": "nar-zh-44a6740db1"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他对台风一点都不害怕。想好后点击显示答案。",
+          "audio": "nar-zh-0e76044b12"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他对妈妈一点都不害怕。想好后点击显示答案。",
+          "audio": "nar-zh-2ad8a7d2c4"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他对这件事一点都不知道。想好后点击显示答案。",
+          "audio": "nar-zh-607a30e8ff"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他对子女的学费一点都不愿意承担责任。想好后点击显示答案。",
+          "audio": "nar-zh-d57e74a0f4"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他对弟弟一点都不关心。想好后点击显示答案。",
+          "audio": "nar-zh-6e5367081b"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他对玩牌一点都不懂。想好后点击显示答案。",
+          "audio": "nar-zh-20a2b06543"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个说法表示不止、不仅，用来纠正或者补充前面说到的数目。",
+          "audio": "nar-zh-c9abd8354d"
+        },
+        {
+          "lang": "zh",
+          "text": "比如先说每个月要交四十块，再说一句表示不止这么多，其实是五十块，就把数目更正了。",
+          "audio": "nar-zh-7f558228ae"
+        },
+        {
+          "lang": "yue",
+          "text": "佢每個月要俾四十文水費。",
+          "audio": "nar-yue-a3f9647421"
+        },
+        {
+          "lang": "yue",
+          "text": "唔止，要俾五十文㗎。",
+          "audio": "nar-yue-be88c43ea8"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语纠正这句话：他每个月要交四十块水费。",
+          "audio": "nar-zh-43f5cebe92"
+        },
+        {
+          "lang": "zh",
+          "text": "接着说不止这个数，其实要交五十块。想好后点击显示答案。",
+          "audio": "nar-zh-3722844142"
+        },
+        {
+          "lang": "yue",
+          "text": "佢每個月要俾四十文水費。",
+          "audio": "nar-yue-a3f9647421"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语纠正这句话：他每个月要交八十块学费。",
+          "audio": "nar-zh-b56350cbd0"
+        },
+        {
+          "lang": "zh",
+          "text": "接着说不止这个数，其实要交一百块。想好后点击显示答案。",
+          "audio": "nar-zh-8d11c4fce6"
+        },
+        {
+          "lang": "yue",
+          "text": "佢每個月要俾八十文學費。",
+          "audio": "nar-yue-148b979397"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语纠正这句话：他每天要交五块半车费。",
+          "audio": "nar-zh-06d2b54d64"
+        },
+        {
+          "lang": "zh",
+          "text": "接着说不止这个数，其实要交七块半。想好后点击显示答案。",
+          "audio": "nar-zh-9052dabe88"
+        },
+        {
+          "lang": "yue",
+          "text": "佢每日要俾五個半銀錢車費。",
+          "audio": "nar-yue-6fc5c2caac"
+        }
+      ]
+    }
+  ]
+}

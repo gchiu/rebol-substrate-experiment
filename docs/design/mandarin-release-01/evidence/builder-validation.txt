@@ -1,0 +1,2 @@
+MANDARIN_EDITION_VALIDATION_OK: lessons=48 cards=1862 manifest=2531
+MANDARIN_EDITION_VALIDATION_OK: lessons=4 cards=160 manifest=253

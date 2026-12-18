@@ -1,0 +1,654 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-30-day-05",
+  "bundleHash": "fc6c2d5e",
+  "goals": {
+    "conversational": [
+      "能听懂并说出含有“包括在内”意思的日常句子。",
+      "能用“连……都”强调某人连最基本的条件都没有。"
+    ],
+    "grammar": [
+      "掌握「連埋」放在句首或连接两个名词的用法。",
+      "掌握「連……都」表示“连……也”的强调句式。",
+      "了解「連」作动词时表示“包括”。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔識",
+          "audio": "word-m4-sik1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不会；不懂。请跟读一遍，注意声调。",
+          "audio": "nar-zh-955b34ea9c"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "識講",
+          "audio": "word-sik1-gong2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是会说。请跟读一遍，注意声调。",
+          "audio": "nar-zh-75afb5dcb8"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "醫生",
+          "audio": "word-ji1-sang1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是医生。请跟读一遍，注意声调。",
+          "audio": "nar-zh-88d51a1e18"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "工人",
+          "audio": "word-gung1-jan4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "朋友",
+          "audio": "word-cm-121"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "毫子",
+          "audio": "word-cm-44"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是一毛钱；角。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3b045675b6"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "幾錢",
+          "audio": "word-gei2-cin2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是多少钱。请跟读一遍，注意声调。",
+          "audio": "nar-zh-f89ee659db"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "英文",
+          "audio": "word-jing1-man2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "要点四之一。这个词表示包括在内，可以放在句子开头。",
+          "audio": "nar-zh-ef4883eda6"
+        },
+        {
+          "lang": "zh",
+          "text": "它也可以连接两个名词。",
+          "audio": "nar-zh-3fc29d5974"
+        },
+        {
+          "lang": "yue",
+          "text": "連埋佢，我哋有十個人。",
+          "audio": "fsi30c-s-8cbf6e31d3"
+        },
+        {
+          "lang": "yue",
+          "text": "啲書連埋鉛筆要廿幾文。",
+          "audio": "fsi30c-s-4a76c89036"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "要点四之二。同一个词也可以作动词，表示包括。",
+          "audio": "nar-zh-8bbd00256d"
+        },
+        {
+          "lang": "zh",
+          "text": "注意它在问句里可以重复出现，回答时也可以单独使用。",
+          "audio": "nar-zh-8cce719bc0"
+        },
+        {
+          "lang": "yue",
+          "text": "連唔連埋貼士呀？",
+          "audio": "fsi30c-s-43c0ce147d"
+        },
+        {
+          "lang": "yue",
+          "text": "連埋嘅。",
+          "audio": "fsi30c-s-07dfd895f4"
+        },
+        {
+          "lang": "yue",
+          "text": "唔連。",
+          "audio": "fsi30c-s-ea357e0608"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习四。一步一步把账单上的项目加起来，练习询问总金额。",
+          "audio": "nar-zh-94f0cd7dec"
+        },
+        {
+          "lang": "zh",
+          "text": "先说电费，再加上水费，最后问每个月总共要付多少钱。",
+          "audio": "nar-zh-07b657df9c"
+        },
+        {
+          "lang": "yue",
+          "text": "連埋電費要俾幾錢呀？",
+          "audio": "fsi30c-s-6ebe90d46d"
+        },
+        {
+          "lang": "yue",
+          "text": "水費連埋電費要俾幾錢呀？",
+          "audio": "fsi30c-s-1e825d98f4"
+        },
+        {
+          "lang": "yue",
+          "text": "每個月水費連埋電費冚唪唥要俾幾錢呀？",
+          "audio": "fsi30c-s-252cff32fe"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习十一。用这个句式强调连一样东西都没有。",
+          "audio": "nar-zh-350791e3f2"
+        },
+        {
+          "lang": "zh",
+          "text": "先给出一个较弱的说法，再用强调句式说明连最基本的都没有。",
+          "audio": "nar-zh-e2622f6f91"
+        },
+        {
+          "lang": "yue",
+          "text": "佢得一個工人。",
+          "audio": "nar-yue-521b357fc9"
+        },
+        {
+          "lang": "yue",
+          "text": "佢連一個工人都冇。",
+          "audio": "fsi30c-s-ae3f3764a4"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语说出这句话。",
+          "audio": "nar-zh-9fedbd5684"
+        },
+        {
+          "lang": "zh",
+          "text": "想一想，然后回答。",
+          "audio": "nar-zh-a1bc1511ec"
+        }
+      ]
+    }
+  ]
+}

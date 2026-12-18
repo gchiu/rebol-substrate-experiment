@@ -1,0 +1,691 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-29-day-06",
+  "bundleHash": "77f72b78",
+  "goals": {
+    "conversational": [
+      "学会说明起初计划做什么，以及最后决定不做什么。",
+      "学会追问原因，并用理所当然的语气回答。",
+      "学会询问某人的身体是否已经康复。",
+      "学会用表示“刚才”的词语询问最近发生的事。"
+    ],
+    "grammar": [
+      "掌握“初初打算……收尾至決定……”这一前后对照句式。",
+      "用“因為……”“點解……”说明原因，并用句末语气词回答。",
+      "分辨已经康复、还没康复和询问是否康复三种说法。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "打算",
+          "audio": "word-daa2-syun3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "醫院",
+          "audio": "word-ji1-jyun2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是医院。请跟读一遍，注意声调。",
+          "audio": "nar-zh-598596df49"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "頭痛",
+          "audio": "word-tau4-tung3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是头痛。请跟读一遍，注意声调。",
+          "audio": "nar-zh-444e1f6b64"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "落雨",
+          "audio": "word-lok6-jyu5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是下雨。请跟读一遍，注意声调。",
+          "audio": "nar-zh-201494c5b5"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "游水",
+          "audio": "word-jau4-seoi2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是游泳。请跟读一遍，注意声调。",
+          "audio": "nar-zh-1ae36f86ff"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔舒服",
+          "audio": "word-m4-syu1-fuk6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不舒服；身体不适。请跟读一遍，注意声调。",
+          "audio": "nar-zh-4d8edf8b14"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "已經",
+          "audio": "word-ji5-ging1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是已经。请跟读一遍，注意声调。",
+          "audio": "nar-zh-386af100f6"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "仲未",
+          "audio": "word-zung6-mei6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是还没；仍然没有。请跟读一遍，注意声调。",
+          "audio": "nar-zh-352985594d"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习八：先说明起初的计划，再说最后作出的决定。",
+          "audio": "nar-zh-ff32616b69"
+        },
+        {
+          "lang": "zh",
+          "text": "前半句用这个句式说出原来的想法，后半句再说明后来改变主意、决定不做什么。",
+          "audio": "nar-zh-e41df05843"
+        },
+        {
+          "lang": "yue",
+          "text": "我初初打算搬屋嘅。",
+          "audio": "fsi29c-s-4914c8e456"
+        },
+        {
+          "lang": "yue",
+          "text": "我初初打算搬屋嘅，收尾至決定唔搬嘅啫。",
+          "audio": "fsi29c-s-ac43a0cd8f"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：我起初计划搬家。",
+          "audio": "nar-zh-8d2905e2bf"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：我起初计划搬家，最后决定不搬了。",
+          "audio": "nar-zh-20fba6605e"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：我起初计划去台湾，最后决定不去了。",
+          "audio": "nar-zh-eb2163bf18"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：我起初计划去旅游，最后决定不去了。",
+          "audio": "nar-zh-e3e04aa9aa"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：我起初计划住院，最后决定不住了。",
+          "audio": "nar-zh-201cdb07ed"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：我起初计划汇款，最后决定不汇了。",
+          "audio": "nar-zh-1fe026b2e2"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：我起初计划吃药，最后决定不吃了。",
+          "audio": "nar-zh-6ff31405e4"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习十五：先问原因，再用带理所当然语气的说法回答。",
+          "audio": "nar-zh-793dbc1525"
+        },
+        {
+          "lang": "zh",
+          "text": "回答时把明显的原因放在句末，并加上相应的语气词，表示事情本来就是这样。",
+          "audio": "nar-zh-101c3c2cb3"
+        },
+        {
+          "lang": "yue",
+          "text": "因為落雨，佢唔去游水喇。",
+          "audio": "nar-yue-89b3c6dae7"
+        },
+        {
+          "lang": "yue",
+          "text": "點解佢唔去游水呀？",
+          "audio": "nar-yue-aab3007daf"
+        },
+        {
+          "lang": "yue",
+          "text": "落雨吖嘛。",
+          "audio": "nar-yue-ca0efe3842"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这组问答：因为下雨，她不去游泳了。为什么？因为下雨呀。",
+          "audio": "nar-zh-459cc23ac2"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        },
+        {
+          "lang": "yue",
+          "text": "因為落雨，佢唔去游水喇。",
+          "audio": "nar-yue-89b3c6dae7"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这组问答：因为他生病了，不能去上班。为什么？因为他生病了呀。",
+          "audio": "nar-zh-3e07727b98"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        },
+        {
+          "lang": "yue",
+          "text": "因為佢有病，佢唔返得工。",
+          "audio": "nar-yue-6387be9b97"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这组问答：因为他不会签名，所以要用印章。为什么？因为他不会签名呀。",
+          "audio": "nar-zh-46e15c0f45"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        },
+        {
+          "lang": "yue",
+          "text": "因為佢唔識簽名，佢要用圖章。",
+          "audio": "nar-yue-938f662782"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习十六：学习关于康复的三种说法。",
+          "audio": "nar-zh-db3e187ae1"
+        },
+        {
+          "lang": "zh",
+          "text": "一种表示已经完全康复，一种表示还没有康复，还有一种用来询问对方现在是否已经好了。",
+          "audio": "nar-zh-53dbbebe1e"
+        },
+        {
+          "lang": "yue",
+          "text": "已經好返晒喇。",
+          "audio": "nar-yue-11580d076b"
+        },
+        {
+          "lang": "yue",
+          "text": "仲未好返。",
+          "audio": "nar-yue-d77bd0daa9"
+        },
+        {
+          "lang": "yue",
+          "text": "而家好返未呀？",
+          "audio": "nar-yue-7c91ba8415"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：他病了几天，现在已经完全好了。",
+          "audio": "nar-zh-fb222454a8"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：他病了几天，现在还没有好。",
+          "audio": "nar-zh-3a7e2ca8c3"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：他病了几天，现在好了没有？",
+          "audio": "nar-zh-3d1092701f"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：我头痛了整整一个星期，现在已经完全好了。",
+          "audio": "nar-zh-b4e5e4256f"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：他身体不适了几天，现在好了没有？",
+          "audio": "nar-zh-d18ff036a6"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习十三：询问最近发生的事情时，可以在句首加上表示刚才的时间词。",
+          "audio": "nar-zh-de308f4b75"
+        },
+        {
+          "lang": "zh",
+          "text": "加上这个时间词以后，问题就明确指向刚刚发生的事。",
+          "audio": "nar-zh-569e050b78"
+        },
+        {
+          "lang": "yue",
+          "text": "你搵我做咩呀？",
+          "audio": "nar-yue-6e14be6464"
+        },
+        {
+          "lang": "yue",
+          "text": "頭先你搵我做咩呀？",
+          "audio": "fsi29c-s-b9544b838f"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：你刚才找我有什么事？",
+          "audio": "nar-zh-b04839e6e3"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：刚才谁打来电话了？",
+          "audio": "nar-zh-4839160c9c"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6327778445"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习十四：做对话练习。先问某个地方远不远，再问它靠近哪里。",
+          "audio": "nar-zh-c2e467f507"
+        },
+        {
+          "lang": "zh",
+          "text": "回答时先说明远不远，再指出它靠近哪个地标。",
+          "audio": "nar-zh-446b83fe97"
+        },
+        {
+          "lang": "yue",
+          "text": "去郵局遠唔遠呀？",
+          "audio": "nar-yue-66a5c3679f"
+        },
+        {
+          "lang": "yue",
+          "text": "唔遠，好近啫。",
+          "audio": "nar-yue-2700feddd2"
+        },
+        {
+          "lang": "yue",
+          "text": "近住邊度呀？",
+          "audio": "nar-yue-adf544e904"
+        },
+        {
+          "lang": "yue",
+          "text": "近住天星碼頭。",
+          "audio": "nar-yue-9f0108a393"
+        }
+      ]
+    }
+  ]
+}

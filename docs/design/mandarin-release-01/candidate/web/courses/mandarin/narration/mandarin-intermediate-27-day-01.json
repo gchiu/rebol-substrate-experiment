@@ -1,0 +1,530 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-27-day-01",
+  "bundleHash": "fff96f2b",
+  "goals": {
+    "conversational": [
+      "听懂关于外国人学习普通话和粤语的对话。",
+      "能用粤语谈论谁像谁，以及在香港和领事馆的情况。",
+      "能回答关于外貌相似和身份的问题。"
+    ],
+    "grammar": [
+      "用“好似”表示“像、好像”，用“唔似”表示“不像”。",
+      "用“似唔似……呀？”提问“像不像……？”",
+      "注意粤语“係”“喺”“嘅”等常用词与普通话的对应。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "好似",
+          "audio": "word-hou2-ci5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是像；好像。请跟读一遍，注意声调。",
+          "audio": "nar-zh-61e8ef47a0"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔似",
+          "audio": "word-m4-ci5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不像；不相似。请跟读一遍，注意声调。",
+          "audio": "nar-zh-5fddee0943"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "似唔似",
+          "audio": "word-ci5-m4-ci5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是像不像。请跟读一遍，注意声调。",
+          "audio": "nar-zh-7f1f1598dc"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "廣東話",
+          "audio": "word-gwong2-dung1-waa2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是广东话；粤语。请跟读一遍，注意声调。",
+          "audio": "nar-zh-c79e997df3"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "國語",
+          "audio": "word-gwok3-jyu5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是国语；普通话。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8b14ffa2ba"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "外國人",
+          "audio": "word-ngoi6-gwok3-jan4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是外国人。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8ef99e80c2"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "領事館",
+          "audio": "word-ling5-si6-gun2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是领事馆。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3ea7fcc016"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "學中文",
+          "audio": "word-hok6-zung1-man2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是学中文。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3203d43313"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课选自联邦语言学院粤语教材第二十七课，讲的是一位美国领事馆工作人员和说粤语的朋友谈论外国人学习汉语的情况。",
+          "audio": "nar-zh-75f66652a8"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "先学习表示相似的动词：肯定形式意思是像或者好像，否定形式意思是不像。",
+          "audio": "nar-zh-24e970d3a1"
+        },
+        {
+          "lang": "zh",
+          "text": "疑问形式把肯定和否定并列起来，用来询问两者像不像。",
+          "audio": "nar-zh-78179ac3f6"
+        },
+        {
+          "lang": "yue",
+          "text": "好似。",
+          "audio": "nar-yue-b6c3cb7fcc"
+        },
+        {
+          "lang": "yue",
+          "text": "唔似。",
+          "audio": "nar-yue-2a15b9e2cc"
+        },
+        {
+          "lang": "yue",
+          "text": "似唔似呀？",
+          "audio": "nar-yue-c2e18503a4"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：我听说学习汉语的外国人大多学习普通话。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-9ead653613"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：这件事是真的吗？慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-14953f727a"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语表示肯定，意思是确实如此。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-a308703fe4"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：不过在那个地方也有不少美国人学习粤语。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-58bee13e00"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：那么在领事馆工作的那些美国人，是不是每个人都学习粤语？慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-457f1d6216"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：不是的。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-cd4569c01b"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：有的人学粤语，有的人学普通话，有的人两样都不学。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-82889ded89"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "练习一，用问答的方式练习像不像。先问对方觉得她像不像母亲，再分别用肯定和否定形式回答。",
+          "audio": "nar-zh-359eb274c6"
+        },
+        {
+          "lang": "yue",
+          "text": "你話佢似唔似媽媽呀？",
+          "audio": "nar-yue-4630978685"
+        },
+        {
+          "lang": "yue",
+          "text": "佢好似媽媽。",
+          "audio": "佢好似媽媽。"
+        },
+        {
+          "lang": "yue",
+          "text": "佢唔似媽媽。",
+          "audio": "佢唔似媽媽。"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：她长得很像她妈妈。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-64f0adfc1b"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：她长得不像她妈妈。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-805e0dc1f5"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提问：她像不像她妈妈？慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-987c28df49"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他看起来像老师。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-5a07a745dd"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他看起来不像老师。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-755bc91db4"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他的职业是老师。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-30b24b9f68"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语提问，然后用粤语回答。意思是她像她的母亲。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-5b52d296cf"
+        },
+        {
+          "lang": "yue",
+          "text": "佢似唔似媽媽呀？",
+          "audio": "佢似唔似媽媽呀？"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语提问，然后用粤语回答。意思是否定，她不像她的母亲。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-94456cb154"
+        },
+        {
+          "lang": "yue",
+          "text": "佢似唔似媽媽呀？",
+          "audio": "佢似唔似媽媽呀？"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语提问，然后用粤语回答。意思是说，他看起来像老师。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-a4e14c5a34"
+        },
+        {
+          "lang": "yue",
+          "text": "佢似唔似老師呀？",
+          "audio": "nar-yue-81975f6086"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语提问，然后用粤语回答。意思是否定，他看起来不像老师。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-dd586c7738"
+        },
+        {
+          "lang": "yue",
+          "text": "佢似唔似老師呀？",
+          "audio": "nar-yue-81975f6086"
+        }
+      ]
+    }
+  ]
+}

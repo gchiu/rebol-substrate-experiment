@@ -1,0 +1,580 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-04-day-01",
+  "bundleHash": "88dc1caf",
+  "goals": {
+    "conversational": [
+      "有礼貌地请对方再说一次或说慢一点。",
+      "说明自己会不会说广东话，以及能不能听懂。",
+      "在听不懂时主动请求帮助，并复习前三课内容。"
+    ],
+    "grammar": [
+      "区分“識講/唔識”和“聽得明/聽唔明”的肯定与否定结构。",
+      "掌握“唔該 + 请求”的礼貌句式。",
+      "把否定词放在动词或结果结构中的正确位置。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "第四课学习在听不懂或者需要对方重复时使用的粤语表达，并进一步练习说明自己会不会说粤语、听不听得懂。",
+          "audio": "nar-zh-a30c9a0b37"
+        },
+        {
+          "lang": "zh",
+          "text": "先听新词语，再放进句子里，最后复习前面三课学过的内容。",
+          "audio": "nar-zh-46ff4732c6"
+        },
+        {
+          "lang": "zh",
+          "text": "请注意否定词的位置和请求时的礼貌语气。",
+          "audio": "nar-zh-4f9b490381"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语短语。",
+          "audio": "nar-zh-c5c2c9b364"
+        },
+        {
+          "lang": "yue",
+          "text": "再講一次",
+          "audio": "word-zoi3-gong2-jat1-ci3"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是再说一次，用来请对方重复刚才说过的话。普通话里常说“再说一遍”，粤语里这个短语由表示“再次”和“说”的字组成。请留意三个音节的声调。",
+          "audio": "nar-zh-f8bf7ef0ff"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语短语，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-0a118a10ec"
+        },
+        {
+          "lang": "yue",
+          "text": "再講一次",
+          "audio": "word-zoi3-gong2-jat1-ci3"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请对方再说一次，用粤语短语怎么说？想好后，请点击显示答案。",
+          "audio": "nar-zh-8fa33a81a7"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语短语。",
+          "audio": "nar-zh-c5c2c9b364"
+        },
+        {
+          "lang": "yue",
+          "text": "講慢啲",
+          "audio": "word-gong2-maan6-di1"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是说慢一点，用来请对方降低说话速度。普通话里说“说慢一点”，粤语里会在表示“说”的词后面加上表示“慢”和“一点”的部分。请留意最后一个音节的声调。",
+          "audio": "nar-zh-efb7c5d59c"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语短语，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-0a118a10ec"
+        },
+        {
+          "lang": "yue",
+          "text": "講慢啲",
+          "audio": "word-gong2-maan6-di1"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请对方说慢一点，用粤语短语怎么说？想好后，请点击显示答案。",
+          "audio": "nar-zh-01aaeebce1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语短语。",
+          "audio": "nar-zh-c5c2c9b364"
+        },
+        {
+          "lang": "yue",
+          "text": "識講",
+          "audio": "word-sik1-gong2"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是会说、懂得说。普通话里用“会”加上“说”，粤语里用表示“懂”的词加上表示“说”的词。请留意两个音节的声调。",
+          "audio": "nar-zh-2bfa6e7c76"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语短语，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-0a118a10ec"
+        },
+        {
+          "lang": "yue",
+          "text": "識講",
+          "audio": "word-sik1-gong2"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "表示会说某种语言的粤语短语怎么说？想好后，请点击显示答案。",
+          "audio": "nar-zh-15be6f56cd"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语短语。",
+          "audio": "nar-zh-c5c2c9b364"
+        },
+        {
+          "lang": "yue",
+          "text": "唔識",
+          "audio": "word-m4-sik1"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是不懂得、不会。它是在表示“懂”的词前面加上表示否定的词构成的。普通话里说“不会”，粤语里否定词放在前面；请留意第一个音节是鼻音。",
+          "audio": "nar-zh-d9db556a85"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语短语，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-0a118a10ec"
+        },
+        {
+          "lang": "yue",
+          "text": "唔識",
+          "audio": "word-m4-sik1"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "表示不会做某件事的粤语短语怎么说？想好后，请点击显示答案。",
+          "audio": "nar-zh-b78eb067dd"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语短语。",
+          "audio": "nar-zh-c5c2c9b364"
+        },
+        {
+          "lang": "yue",
+          "text": "聽得明",
+          "audio": "word-teng1-dak1-ming4"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是听得懂、能够理解听到的话。普通话里说“听得懂”，粤语里在表示“听”和表示“明白”的词中间插入一个表示“能够”的词。请留意三个音节的声调和中间的短促音节。",
+          "audio": "nar-zh-f85abfa7ed"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个粤语短语，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-0a118a10ec"
+        },
+        {
+          "lang": "yue",
+          "text": "聽得明",
+          "audio": "word-teng1-dak1-ming4"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "表示听得懂的粤语短语怎么说？想好后，请点击显示答案。",
+          "audio": "nar-zh-fca9df162b"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "我们先比较三组表达：会说和不会说，听得懂，以及请对方再说一次或说慢一点。",
+          "audio": "nar-zh-a5c5f888ed"
+        },
+        {
+          "lang": "zh",
+          "text": "请记住，表示否定的词放在表示“会”或者“听懂”的结构前面；称呼和请求时可以加上礼貌用语。",
+          "audio": "nar-zh-4e06189f45"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语请求。",
+          "audio": "nar-zh-3b25965e53"
+        },
+        {
+          "lang": "yue",
+          "text": "唔該再講一次。",
+          "audio": "唔該再講一次。"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是，麻烦你再说一次。句子的开头先用一个礼貌用语，再提出请求；请求的时候语气要自然、礼貌。请留意整句的声调和节奏。",
+          "audio": "nar-zh-b929dee206"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语请求，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-e055ea29ea"
+        },
+        {
+          "lang": "yue",
+          "text": "唔該再講一次。",
+          "audio": "唔該再講一次。"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组装出礼貌地请对方再说一次的句子。完成后请点击显示句子，查看顺序是否正确，并听一遍粤语读音。",
+          "audio": "nar-zh-0e9d514ea3"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "你听不懂对方的话，请用粤语礼貌地请对方再说一次。想好后，请点击显示答案。",
+          "audio": "nar-zh-ce8e3c8a9a"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语请求。",
+          "audio": "nar-zh-3b25965e53"
+        },
+        {
+          "lang": "yue",
+          "text": "唔該講慢啲。",
+          "audio": "唔該講慢啲。"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是，麻烦你说慢一点。句子的开头同样先用礼貌用语，再请对方放慢速度。请留意最后几个音节的声调变化。",
+          "audio": "nar-zh-ea74b6fedb"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语请求，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-e055ea29ea"
+        },
+        {
+          "lang": "yue",
+          "text": "唔該講慢啲。",
+          "audio": "唔該講慢啲。"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组装出礼貌地请对方说慢一点的句子。完成后请点击显示句子，查看顺序是否正确，并听一遍粤语读音。",
+          "audio": "nar-zh-df89b8add6"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "对方说得太快，你听不懂，请用粤语礼貌地请对方说慢一点。想好后，请点击显示答案。",
+          "audio": "nar-zh-50157ab06b"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语表达。",
+          "audio": "nar-zh-7b11a0313c"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔識講廣東話。",
+          "audio": "我唔識講廣東話。"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是，我不会说广东话。句子的顺序是：先说自己，再说表示“不会”的短语，然后说表示“说”的词，最后说语言的名称。请留意否定词和后面动词的声调。",
+          "audio": "nar-zh-47803ef002"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语表达，想一想它是什么意思，再显示文字。",
+          "audio": "nar-zh-987cc27efa"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔識講廣東話。",
+          "audio": "我唔識講廣東話。"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组装出说明自己不会说广东话的句子。完成后请点击显示句子，查看顺序是否正确，并听一遍粤语读音。",
+          "audio": "nar-zh-bb8bb3f3b8"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "别人邀请你说广东话，你想说明自己不会说，请用粤语回答。想好后，请点击显示答案。",
+          "audio": "nar-zh-29e8548039"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语表达。",
+          "audio": "nar-zh-7b11a0313c"
+        },
+        {
+          "lang": "yue",
+          "text": "我識講廣東話。",
+          "audio": "我識講廣東話。"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是，我会说广东话。它和上一句只有一个地方不同：把表示否定的词去掉，就变成肯定的说法。请留意句子中几个音节的声调。",
+          "audio": "nar-zh-45a7cbfb6e"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说明自己会说广东话。想好后，请点击显示答案。",
+          "audio": "nar-zh-384ff5c6e9"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这句粤语表达。",
+          "audio": "nar-zh-7b11a0313c"
+        },
+        {
+          "lang": "yue",
+          "text": "我聽得明。",
+          "audio": "我聽得明。"
+        },
+        {
+          "lang": "zh",
+          "text": "它的意思是，我听懂了或者我能听懂。它和第一课学过的“我听不懂”结构相近，只是中间用了表示“能够”的词代替否定词。请留意几个音节的声调和中间的短促音节。",
+          "audio": "nar-zh-67a2fb05a8"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组装出说明自己听得懂的句子。完成后请点击显示句子，查看顺序是否正确，并听一遍粤语读音。",
+          "audio": "nar-zh-014fc428b7"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说明自己听得懂对方的话。想好后，请点击显示答案。",
+          "audio": "nar-zh-47921e93c4"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在复习第一课到第三课学过的内容。下面几道题会用到表达能力和理解程度的说法，也会复习道歉的表达。",
+          "audio": "nar-zh-865d884f2b"
+        },
+        {
+          "lang": "zh",
+          "text": "请先听题目，再想一想前面学过的句子。",
+          "audio": "nar-zh-7c6e6515d5"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "别人问你会不会说广东话，请用粤语回答，说你会说一点广东话。想好后，请点击显示答案。",
+          "audio": "nar-zh-3095f21276"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "你想问对方会不会说广东话，请用粤语提问。想好后，请点击显示答案。",
+          "audio": "nar-zh-a3333804fb"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "别人说得太快，你听不懂，请用粤语告诉对方你听不懂。想好后，请点击显示答案。",
+          "audio": "nar-zh-c73e67bc0c"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "你不小心认错了一位姓陈的男士，请用粤语向他道歉。想好后，请点击显示答案。",
+          "audio": "nar-zh-a0ce4ea71d"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "你已经完成第四课，也完成了前四课的学习。请复习今天学过的请求表达，以及说明自己会不会说粤语、听不听得懂的句子，并结合前几课的问候、介绍和道歉内容进行口语练习。",
+          "audio": "nar-zh-01cd267a07"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,619 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-29-day-05",
+  "bundleHash": "98a03da0",
+  "goals": {
+    "conversational": [
+      "学会询问某地离这里有多远，并说明大概距离。",
+      "学会表达某地离这里很近、很远或不太远。",
+      "学会说明某人的家、银行或写字楼靠近哪个地方。"
+    ],
+    "grammar": [
+      "掌握粤语用“離”引出起点的距离表达，否定和疑问都放在表示距离的部分。",
+      "分辨表示“近”的形容词用法和后面带处所的“近住”用法。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "呢度",
+          "audio": "word-ni1-dou6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是这里；这儿。请跟读一遍，注意声调。",
+          "audio": "nar-zh-a050fc75f4"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "屋企",
+          "audio": "word-uk1-kei2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是家；家里。请跟读一遍，注意声调。",
+          "audio": "nar-zh-345b4afa9d"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "機場",
+          "audio": "word-gei1-coeng4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是机场。请跟读一遍，注意声调。",
+          "audio": "nar-zh-291a89bfee"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "銀行",
+          "audio": "word-cm-128"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是银行。请跟读一遍，注意声调。",
+          "audio": "nar-zh-d9e193af8b"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "郵局",
+          "audio": "word-cm-144"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是邮局。请跟读一遍，注意声调。",
+          "audio": "nar-zh-0099c1ad32"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "領事館",
+          "audio": "word-ling5-si6-gun2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是领事馆。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3ea7fcc016"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "近",
+          "audio": "word-gan6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是近；靠近。请跟读一遍，注意声调。",
+          "audio": "nar-zh-785e8f0940"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔係幾",
+          "audio": "word-m4-hai6-gei2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不太；不怎么。请跟读一遍，注意声调。",
+          "audio": "nar-zh-b6a3874ffd"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "第六个注释：粤语用表示离的词引出起点，后面再说距离有多远。",
+          "audio": "nar-zh-053a029cb9"
+        },
+        {
+          "lang": "zh",
+          "text": "否定和疑问都放在表示距离的部分，不放在表示离的那个词上。",
+          "audio": "nar-zh-fba8f58bf0"
+        },
+        {
+          "lang": "yue",
+          "text": "酒店離呢度好遠㗎。",
+          "audio": "fsi29c-s-ec83cd6784"
+        },
+        {
+          "lang": "yue",
+          "text": "酒店離呢度唔係幾遠啫。",
+          "audio": "fsi29c-s-c96f343bd3"
+        },
+        {
+          "lang": "yue",
+          "text": "酒店離呢度遠唔遠呀？",
+          "audio": "fsi29c-s-b961db8450"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：美国领事馆离这里很近。",
+          "audio": "nar-zh-726bb51c89"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：美国领事馆离这里不太远。",
+          "audio": "nar-zh-8555372063"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：美国领事馆离这里很远。",
+          "audio": "nar-zh-27d4db01ca"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：美国领事馆离这里相当远。",
+          "audio": "nar-zh-0e509f153b"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：美国领事馆离这里不算很远。",
+          "audio": "nar-zh-fce1f12b90"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：美国领事馆离这里不算很近。",
+          "audio": "nar-zh-1aa8891ead"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：美国领事馆离这里不算远。",
+          "audio": "nar-zh-79c8cf0bc5"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：那家旅馆离这里很远。",
+          "audio": "nar-zh-30e7f51866"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：那家旅馆离这里大约三里左右。",
+          "audio": "nar-zh-021307632a"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：那家旅馆离这里不太远。",
+          "audio": "nar-zh-714615073d"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：那家旅馆离这里远不远？",
+          "audio": "nar-zh-dd26ef85cf"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：他家离这里很近。",
+          "audio": "nar-zh-46600e53e7"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "第七个注释：表示近的形容词单独使用时，后面不带宾语。",
+          "audio": "nar-zh-4dff79e941"
+        },
+        {
+          "lang": "zh",
+          "text": "如果要说明靠近某个地方，就要在它后面加一个表示持续的语法成分，再带出处所。",
+          "audio": "nar-zh-fc776c8b81"
+        },
+        {
+          "lang": "yue",
+          "text": "間銀行好近啫。",
+          "audio": "fsi29c-s-3aa3c1c38f"
+        },
+        {
+          "lang": "yue",
+          "text": "佢屋企近住郵局。",
+          "audio": "fsi29c-s-589a3aa05b"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：那家银行很近。",
+          "audio": "nar-zh-9b9968f50e"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话：他家靠近邮局。",
+          "audio": "nar-zh-5097a2d9d4"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：他家是不是靠近邮局？",
+          "audio": "nar-zh-b18ee28998"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回答：不是，它靠近机场。",
+          "audio": "nar-zh-dda83eb541"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        },
+        {
+          "lang": "yue",
+          "text": "佢屋企近唔近郵局呀？",
+          "audio": "fsi29c-s-57c7a57482"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回答这个问题：你的写字楼是不是靠近中国银行？不是，它靠近邮政局。",
+          "audio": "nar-zh-59d6195285"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        },
+        {
+          "lang": "yue",
+          "text": "你間寫字樓近唔近中國銀行呀？",
+          "audio": "nar-yue-278cfb85a4"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请按顺序点击词块，组成询问万华酒店离这里有多远的粤语问句。",
+          "audio": "nar-zh-0f9dd8c74a"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：万华酒店离这里有几个路口？",
+          "audio": "nar-zh-3726c8cc36"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后，请点击显示答案。",
+          "audio": "nar-zh-7975d624bc"
+        }
+      ]
+    }
+  ]
+}

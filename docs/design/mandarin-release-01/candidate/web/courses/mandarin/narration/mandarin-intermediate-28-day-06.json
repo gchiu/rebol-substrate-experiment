@@ -1,0 +1,640 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-28-day-06",
+  "bundleHash": "4c054961",
+  "goals": {
+    "conversational": [
+      "能听懂关于开户、问路和邮局方向的简短粤语对话。",
+      "能用粤语礼貌地问路，并说明昨天收到电报。",
+      "能就日常话题用粤语作出自然回应。"
+    ],
+    "grammar": [
+      "复习“唔該你話俾我知…”这类礼貌请求，以及用“點行”问路的说法。",
+      "注意“咗”表示完成，“有冇”用于一般疑问句。",
+      "掌握“除咗…之外”表示“除了……以外”，以及“一…就…”表示“……就……”。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "身份證",
+          "audio": "word-san1-fan6-zing3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是身份证。请跟读一遍，注意声调。",
+          "audio": "nar-zh-b75bea9d4e"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "電報局",
+          "audio": "word-din6-bou3-guk2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是电报局。请跟读一遍，注意声调。",
+          "audio": "nar-zh-c0e1918d5c"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "女朋友",
+          "audio": "word-neoi5-pang4-jau5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "搵唔到",
+          "audio": "word-wan2-m4-dou2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是找不到。请跟读一遍，注意声调。",
+          "audio": "nar-zh-47cae230a6"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "打電話",
+          "audio": "word-daa2-din6-waa2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是打电话。请跟读一遍，注意声调。",
+          "audio": "nar-zh-e32d46e2e4"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔該",
+          "audio": "word-m4-goi1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是谢谢；劳驾。请跟读一遍，注意声调。",
+          "audio": "nar-zh-6ed643d326"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "轉左",
+          "audio": "word-zyun2-zo2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是向左转。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8dd848d439"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "點算",
+          "audio": "word-dim2-syun3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是怎么办；如何是好。请跟读一遍，注意声调。",
+          "audio": "nar-zh-e0714281b5"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "听力练习。场景先在银行，然后在街上。",
+          "audio": "nar-zh-3e4690523a"
+        },
+        {
+          "lang": "zh",
+          "text": "请仔细听一遍对话，然后回答后面的问题。",
+          "audio": "nar-zh-4ec8437659"
+        },
+        {
+          "lang": "yue",
+          "text": "唔該，我想開個戶口。",
+          "audio": "nar-yue-a9c17ece36"
+        },
+        {
+          "lang": "yue",
+          "text": "你有冇身份證呀？",
+          "audio": "nar-yue-e36e43fed3"
+        },
+        {
+          "lang": "yue",
+          "text": "有。",
+          "audio": "nar-yue-8a1a804dda"
+        },
+        {
+          "lang": "yue",
+          "text": "請你喺呢度簽個名。",
+          "audio": "nar-yue-0a2b0fb44e"
+        },
+        {
+          "lang": "yue",
+          "text": "呢條路去郵局點行呀？",
+          "audio": "nar-yue-64ee011e69"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "顾客想做什么？请用粤语回答。",
+          "audio": "nar-zh-31d31e82c8"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "职员要求出示什么？请用粤语回答。",
+          "audio": "nar-zh-5892fe336a"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "顾客怎么去邮局？请用粤语回答。",
+          "audio": "nar-zh-9a561629d0"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说两句话：第一句是礼貌地问去电报局怎么走。",
+          "audio": "nar-zh-4da3b37bc5"
+        },
+        {
+          "lang": "zh",
+          "text": "第二句是说自己昨天收到妹妹的电报。",
+          "audio": "nar-zh-16f5572ee2"
+        },
+        {
+          "lang": "yue",
+          "text": "去電報局點行呀？",
+          "audio": "nar-yue-8d78c6ed7a"
+        },
+        {
+          "lang": "yue",
+          "text": "我尋日收到細妹嘅電報。",
+          "audio": "我尋日收到細妹嘅電報。"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语礼貌地问去电报局怎么走。",
+          "audio": "nar-zh-ab5353d9f9"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出昨天收到妹妹电报这件事。",
+          "audio": "nar-zh-839dba53a2"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出打碎茶壶后不知怎么办的那句话。",
+          "audio": "nar-zh-39d002b18e"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语表示亲自去拿。",
+          "audio": "nar-zh-f9e3f3df13"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说原本打算晚一点休息。",
+          "audio": "nar-zh-4f4bc66a6b"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方最近有没有收到女友来信。",
+          "audio": "nar-zh-a1589e7afd"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说已经过了两个星期，对方应该已经收到信。",
+          "audio": "nar-zh-83d107467e"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说布朗先生请客吃饭，但自己不想去。",
+          "audio": "nar-zh-7a1e2e825b"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出找不到钥匙时的着急心情。",
+          "audio": "nar-zh-b5b0a78925"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语请人转告张太太，一回来就给电话我。",
+          "audio": "nar-zh-53d627b2b8"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说吃完早饭就得去上班。",
+          "audio": "nar-zh-695046c8ba"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方喜欢喝哪种酒。",
+          "audio": "nar-zh-abd70f4460"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说除了啤酒，其他酒都喜欢喝。",
+          "audio": "nar-zh-b82aba5650"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语给出完整回答。",
+          "audio": "nar-zh-080c4da433"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        },
+        {
+          "lang": "yue",
+          "text": "去電報局點行呀？",
+          "audio": "nar-yue-8d78c6ed7a"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-9e02943154"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        },
+        {
+          "lang": "yue",
+          "text": "你打爛咗咩呀？",
+          "audio": "nar-yue-ebdb35a007"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问题，然后用粤语回答。",
+          "audio": "nar-zh-9e02943154"
+        },
+        {
+          "lang": "zh",
+          "text": "想好后请点击显示答案。",
+          "audio": "nar-zh-6d1c7072b2"
+        },
+        {
+          "lang": "yue",
+          "text": "你女朋友收到信未呀？",
+          "audio": "nar-yue-b3ad049579"
+        }
+      ]
+    }
+  ]
+}

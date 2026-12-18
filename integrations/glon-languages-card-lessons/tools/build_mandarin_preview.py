@@ -214,7 +214,7 @@ def syllables(jyutping):
 
 
 def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, baseline_root,
-                       nar_manifest_path=None, nar_audio_dir=None):
+                       nar_manifest_path=None, nar_audio_dir=None, audio_overrides=None):
     errors = []
     cards = lesson["cards"]
     if not (25 <= len(cards) <= 65):
@@ -430,7 +430,7 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
                     errors.append(f"audio text mismatch for {rid}: manifest {text!r} vs target {expected!r}")
         url = e.get("url", "")
         rel = url.split("?", 1)[0]
-        src = baseline_root / rel
+        src = Path(audio_overrides[rel]) if audio_overrides and rel in audio_overrides else baseline_root / rel
         if not src.is_file():
             missing_audio.append({"resourceId": rid, "expected": expected, "reason": f"file missing: {rel}"})
             continue
@@ -551,7 +551,7 @@ def build_derived_data(lesson, selection, baseline_lexicon, baseline_manifest, b
                 if source == "baseline" and rid not in audio_files:
                     url = entry.get("url", "")
                     rel = url.split("?", 1)[0]
-                    src = baseline_root / rel
+                    src = Path(audio_overrides[rel]) if audio_overrides and rel in audio_overrides else baseline_root / rel
                     if not src.is_file():
                         errors.append(f"card {idx} yue extra recording file missing: {rel}")
                     else:
@@ -1012,7 +1012,7 @@ def prepare_course_lexicon(course_meta, records):
     return merged_lex, char_glosses
 
 
-def build_course_derived(course_meta, records, baseline_lexicon, baseline_manifest, baseline_root):
+def build_course_derived(course_meta, records, baseline_lexicon, baseline_manifest, baseline_root, audio_overrides=None):
     merged_lex, char_glosses = prepare_course_lexicon(course_meta, records)
     all_errors = []
     missing_audio = []
@@ -1058,7 +1058,8 @@ def build_course_derived(course_meta, records, baseline_lexicon, baseline_manife
         nar_manifest = rec.get("narrationManifest") or (nar_dir / "narration/manifest.json")
         nar_audio_dir = rec.get("narrationAudioDir") or (nar_dir / "audio/narration")
         derived = build_derived_data(lesson, eff, baseline_lexicon, baseline_manifest, baseline_root,
-                                     nar_manifest_path=nar_manifest, nar_audio_dir=nar_audio_dir)
+                                     nar_manifest_path=nar_manifest, nar_audio_dir=nar_audio_dir,
+                                     audio_overrides=audio_overrides)
         for e in derived["errors"]:
             all_errors.append(f"{entry['id']}: {e}")
         for m in derived["missingAudio"]:

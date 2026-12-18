@@ -1,0 +1,46 @@
+{
+  "schema": "glon-shared-audio-additions",
+  "version": 1,
+  "description": "Verified existing shared Cantonese recording required by Mandarin intermediate lesson 25-day-01 but absent from the Pilot-12 root audio manifest. No new Cantonese audio was generated; copied unchanged from the isolated vocabulary preview manifest.",
+  "sourceManifest": "/var/tmp/glon-fsi-vocab-01-preview/audio/manifest.json",
+  "files": {
+    "fsi25c-s-7eb64cceb6.wav": {
+      "sha256": "ee42b548956f0bac80e7ca34823eb9e745ebd213893b1f60a444f1a5c2e86330",
+      "bytes": 217396
+    }
+  },
+  "entries": [
+    {
+      "resourceId": "fsi25c-s-7eb64cceb6",
+      "file": "fsi25c-s-7eb64cceb6.wav",
+      "url": "audio/fsi25c-s-7eb64cceb6.wav",
+      "source": "tts",
+      "provider": "azure",
+      "voice": "zh-HK-WanLungNeural",
+      "rate": "-10%",
+      "region": "eastus",
+      "model": "",
+      "revision": "fsi25-vocab-01b",
+      "lesson": "fsi-original-25-day-01",
+      "phraseId": 16,
+      "text": "有呀，雖然好忙，但係我每日都練習。",
+      "textHash": "7eb64cceb6ab5a7565a7ae2c783d42315fa572887ec31d0ce5212b6eaeab6343",
+      "phoneme": "",
+      "generatedAt": "2026-12-14T20:10:00Z",
+      "durationSec": 4.528,
+      "bytes": 217396,
+      "lang": "yue",
+      "kind": "sentence",
+      "sampleRate": 24000,
+      "channels": 1,
+      "peakDbfs": -1.01,
+      "rmsDbfs": -16.05,
+      "normalisedFromPeakDbfs": -4.54,
+      "normalisedFromRmsDbfs": -21.48,
+      "limited": true,
+      "approved": false,
+      "approvedAt": null,
+      "approvedBy": null
+    }
+  ]
+}

@@ -1,0 +1,538 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-27-day-05",
+  "bundleHash": "6427328d",
+  "goals": {
+    "conversational": [
+      "能说某人做某事就像另一类人一样。",
+      "能询问并回答两样东西之间的区别。"
+    ],
+    "grammar": [
+      "掌握“好似…一樣”表示就像……一样。",
+      "掌握“有咩分別”和“分別好大”的用法。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "好似",
+          "audio": "word-hou2-ci5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是像；好像。请跟读一遍，注意声调。",
+          "audio": "nar-zh-61e8ef47a0"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "一樣",
+          "audio": "word-jat1-joeng6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是一样；相同。请跟读一遍，注意声调。",
+          "audio": "nar-zh-cca28499f0"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "分別",
+          "audio": "word-fan1-bit6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是区别；差别。请跟读一遍，注意声调。",
+          "audio": "nar-zh-c28dca4a5f"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "其實",
+          "audio": "word-kei4-sat6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是其实。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3d4041eae5"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔似",
+          "audio": "word-m4-ci5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不像。请跟读一遍，注意声调。",
+          "audio": "nar-zh-99e398e01a"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲",
+          "audio": "word-jau5-di1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是有些；有一点。请跟读一遍，注意声调。",
+          "audio": "nar-zh-70382e27f3"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "個個",
+          "audio": "word-go3-go3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是每个人；个个。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8c2d774405"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "鍾意",
+          "audio": "word-zung1-ji3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是喜欢。请跟读一遍，注意声调。",
+          "audio": "nar-zh-eadeefd112"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这一课学习两个表示相像的粤语句式。",
+          "audio": "nar-zh-c43df42426"
+        },
+        {
+          "lang": "zh",
+          "text": "第一个句式表示就像什么一样，第二个句式表示像某种样子。",
+          "audio": "nar-zh-de9eb98243"
+        },
+        {
+          "lang": "yue",
+          "text": "佢英文講得好似美國人一樣。",
+          "audio": "佢英文講得好似美國人一樣。"
+        },
+        {
+          "lang": "yue",
+          "text": "聲音好似電話咁。",
+          "audio": "聲音好似電話咁。"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题并用粤语回答。",
+          "audio": "nar-zh-7600a4b854"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，需要时可以重听。",
+          "audio": "nar-zh-907326126c"
+        },
+        {
+          "lang": "yue",
+          "text": "佢英文講成點呀？",
+          "audio": "nar-yue-0894161368"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题并用粤语回答。",
+          "audio": "nar-zh-7600a4b854"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，需要时可以重听。",
+          "audio": "nar-zh-907326126c"
+        },
+        {
+          "lang": "yue",
+          "text": "呢兩樣嘢有咩分別呀？",
+          "audio": "nar-yue-359aa01f43"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语肯定地回答。",
+          "audio": "nar-zh-f59dd4e53f"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "係唔係個個都鍾意飲茶呀？",
+          "audio": "nar-yue-4995ea765d"
+        }
+      ]
+    }
+  ]
+}

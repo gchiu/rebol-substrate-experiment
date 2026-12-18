@@ -1,0 +1,675 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-25-day-05",
+  "bundleHash": "5be52d93",
+  "goals": {
+    "conversational": [
+      "用友善的语气劝别人去做某件事。",
+      "说明不照着建议做会有什么后果。",
+      "询问什么时候叫对方起床，并说自己没有精力。"
+    ],
+    "grammar": [
+      "用“好＋动词＋啦”表示友好的建议。",
+      "用“唔好…”劝阻，用“如果唔係／唔係”引出相反的后果。",
+      "学会“精神”作名词和形容词的用法。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "如果唔係",
+          "audio": "word-jyu4-gwo2-m4-hai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是否则；要不然。请跟读一遍，注意声调。",
+          "audio": "nar-zh-6a5b7e7639"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔好",
+          "audio": "word-m4-hou2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不要；别。请跟读一遍，注意声调。",
+          "audio": "nar-zh-1e838d022d"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "精神",
+          "audio": "word-zing1-san4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "聽日",
+          "audio": "word-ting1-jat6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是明天。请跟读一遍，注意声调。",
+          "audio": "nar-zh-2ffdf9ae0d"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "咖啡",
+          "audio": "word-gaa3-fe1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "幾點",
+          "audio": "word-gei2-dim2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是几点；什么时候。请跟读一遍，注意声调。",
+          "audio": "nar-zh-af6cb6d1fb"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "起身",
+          "audio": "word-hei2-san1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是起床；起来。请跟读一遍，注意声调。",
+          "audio": "nar-zh-98db2e691d"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "攰",
+          "audio": "word-gui6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是累；疲倦。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3f82713e54"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "今天学习怎样用粤语给出友好的建议和提醒。",
+          "audio": "nar-zh-23bf327aa6"
+        },
+        {
+          "lang": "zh",
+          "text": "一个句式用来劝人做某事，另一个句式用来劝人不要做某事。",
+          "audio": "nar-zh-ce34a95f55"
+        },
+        {
+          "lang": "yue",
+          "text": "唔好。",
+          "audio": "nar-yue-1139117aee"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "妈妈用粤语劝孩子早点休息，并说明不照着做的话，明天就会精力不足。",
+          "audio": "nar-zh-658232c198"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请从句子末尾往前练习组句：先听最后一部分，再逐步补全，最后说出完整句子。",
+          "audio": "nar-zh-20e0e13caf"
+        },
+        {
+          "lang": "yue",
+          "text": "唔夠精神㗎喇。",
+          "audio": "nar-yue-75decc3c46"
+        },
+        {
+          "lang": "yue",
+          "text": "聽日你就唔夠精神㗎喇。",
+          "audio": "nar-yue-ed7e959855"
+        },
+        {
+          "lang": "yue",
+          "text": "如果唔係，聽日你就唔夠精神㗎喇。",
+          "audio": "nar-yue-b7562a8604"
+        },
+        {
+          "lang": "yue",
+          "text": "好去瞓啦——如果唔係，聽日你就唔夠精神㗎喇。",
+          "audio": "fsi25c-s-6602a80435"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个句式是友善的建议，不是威胁；语气加重时显得更着急。",
+          "audio": "nar-zh-f434e0ae7c"
+        },
+        {
+          "lang": "zh",
+          "text": "反过来，也可以用否定形式劝别人不要做某事，例如劝人少喝一点饮品。",
+          "audio": "nar-zh-05c1cb88f3"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出刚学的建议句，劝对方早点休息。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-c37a700595"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出劝人不要喝太多某种饮品的句子。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-34b2e20db6"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "表示否则的粤语说法有两个，一个较长，一个较短，都用来引出不好的结果。",
+          "audio": "nar-zh-ce12857209"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个提醒句，注意后面的警告。",
+          "audio": "nar-zh-99ada5474a"
+        },
+        {
+          "lang": "yue",
+          "text": "如果唔係。",
+          "audio": "nar-yue-22a0fe68a1"
+        },
+        {
+          "lang": "yue",
+          "text": "唔係。",
+          "audio": "nar-yue-4b53b2a6e5"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出催促对方早点休息、否则明天会精力不足的句子。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-81d16310ea"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个词可以表示精力，也可以表示身体状态好。",
+          "audio": "nar-zh-ac7b1e928f"
+        },
+        {
+          "lang": "zh",
+          "text": "前面加上不同的否定词或程度词，就能说出没有精力、身体不舒服或者精力很足。",
+          "audio": "nar-zh-e92a0166fe"
+        },
+        {
+          "lang": "yue",
+          "text": "精神。",
+          "audio": "nar-yue-d3bd87f332"
+        },
+        {
+          "lang": "yue",
+          "text": "冇精神。",
+          "audio": "nar-yue-feedbac9e8"
+        },
+        {
+          "lang": "yue",
+          "text": "唔精神。",
+          "audio": "nar-yue-ced8bc51ca"
+        },
+        {
+          "lang": "yue",
+          "text": "好精神。",
+          "audio": "nar-yue-aabadf7be5"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说今天没有精力。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-9f1ccd9fb3"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问对方，应该几点叫他。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-938f09e36e"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，对方什么时候起床，就在什么时候叫对方。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-8537bccb48"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语提醒对方不要太晚，并说自己不想误了时间。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-c080242d03"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "另一个建议句式是在表示你的词后面用表示好的词再加动词。",
+          "audio": "nar-zh-e33b20e7e7"
+        },
+        {
+          "lang": "zh",
+          "text": "例如劝对方先去用餐，或者劝对方去上班。",
+          "audio": "nar-zh-f7c3aaf90c"
+        },
+        {
+          "lang": "yue",
+          "text": "你好返工啦。",
+          "audio": "nar-yue-8c0e759a53"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出刚学的建议句，劝对方先去用餐。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-b67996b0e6"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "把建议改成提醒：先催对方赶快联系那个人，并说明不这样做会有什么结果。",
+          "audio": "nar-zh-0f72ae8963"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，赶快联系他，否则他就已经出门了。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-41b10d3f7c"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "表示赶快把某件事做完的句式，是在动词前加上表示快一点的词。",
+          "audio": "nar-zh-f494011fbf"
+        },
+        {
+          "lang": "zh",
+          "text": "后面再加上表示完成的成分和表示它的词。",
+          "audio": "nar-zh-942e2eb164"
+        },
+        {
+          "lang": "yue",
+          "text": "快啲買咗佢啦。",
+          "audio": "nar-yue-660feae2bf"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出催人赶快把饮品喝完的句子。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-243daee634"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "回到对话：一个人说自己很累，要去睡觉；另一个人回答对了。",
+          "audio": "nar-zh-660f297150"
+        },
+        {
+          "lang": "zh",
+          "text": "这里的语气词表示同情和理解，和表示显而易见的那个语气词不同。",
+          "audio": "nar-zh-e4e274e213"
+        },
+        {
+          "lang": "yue",
+          "text": "係咯。",
+          "audio": "nar-yue-0b50dd4470"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说自己很累，正要去睡觉。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-ebf9b7c50b"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "用粤语表达：最好赶快去取点钱，否则就没有钱付给帮佣了。",
+          "audio": "nar-zh-e1d145324e"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说，赶快去取点钱，否则就没有钱付给帮佣了。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-3629bdf608"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演：甲劝乙早点休息，乙说自己很累，正要去睡，然后交换角色。",
+          "audio": "nar-zh-2283393202"
+        }
+      ]
+    },
+    {
+      "slide": 42,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演甲：请劝乙早点休息，否则明天会精力不足。",
+          "audio": "nar-zh-8297dacc9d"
+        },
+        {
+          "lang": "zh",
+          "text": "使用卡片上的建议句式和否则句式。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-29ee930d36"
+        }
+      ]
+    },
+    {
+      "slide": 43,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "角色扮演乙：请说自己很累，正要去睡觉。",
+          "audio": "nar-zh-d1af50a503"
+        },
+        {
+          "lang": "zh",
+          "text": "使用卡片上的句型。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-02a717ea51"
+        }
+      ]
+    },
+    {
+      "slide": 44,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "个人回答：示范句说今天晚上应该早点睡，否则明天就没有精力。",
+          "audio": "nar-zh-1c659c0f5a"
+        },
+        {
+          "lang": "zh",
+          "text": "请给自己说一条建议。",
+          "audio": "nar-zh-463fe2405c"
+        }
+      ]
+    },
+    {
+      "slide": 45,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语给自己一条建议，用上建议句式和否则句式。慢慢想，想好后查看答案。",
+          "audio": "nar-zh-8640ac4a9e"
+        }
+      ]
+    }
+  ]
+}

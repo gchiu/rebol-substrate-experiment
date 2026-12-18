@@ -1,0 +1,598 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-27-day-07",
+  "bundleHash": "06434c04",
+  "goals": {
+    "conversational": [
+      "能听懂并复述关于外国人学语言的对话。",
+      "能分角色表演对话并作个人回答。"
+    ],
+    "grammar": [
+      "综合运用“好似”“有啲”“個個”“多數”“其實”“唔同”“一樣”等词。",
+      "能用“聽講話”引出听来的消息，并用“其實”“唔同”“一樣”比较两种语言。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "外國人",
+          "audio": "word-ngoi6-gwok3-jan4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是外国人。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8ef99e80c2"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "領事館",
+          "audio": "word-ling5-si6-gun2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是领事馆。请跟读一遍，注意声调。",
+          "audio": "nar-zh-3ea7fcc016"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "做嘢",
+          "audio": "word-zou6-je5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是工作；做事。请跟读一遍，注意声调。",
+          "audio": "nar-zh-5cc7008dc9"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "聽講話",
+          "audio": "word-teng1-gong2-waa6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是听说。请跟读一遍，注意声调。",
+          "audio": "nar-zh-c8ffcc089b"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "即係",
+          "audio": "word-zik1-hai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是也就是说；也就是。请跟读一遍，注意声调。",
+          "audio": "nar-zh-a30fb83243"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "淨係",
+          "audio": "word-zing6-hai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是只是；只。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8ad33938f5"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "唔同",
+          "audio": "word-m4-tung4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是不同；不一样。请跟读一遍，注意声调。",
+          "audio": "nar-zh-d239ae2c18"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "練習",
+          "audio": "word-lin6-zaap6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是练习。请跟读一遍，注意声调。",
+          "audio": "nar-zh-e7c555aae3"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基本对话，第一部分。",
+          "audio": "nar-zh-d9fcc6c96c"
+        },
+        {
+          "lang": "zh",
+          "text": "请仔细听两个人的对话。",
+          "audio": "nar-zh-3425771f10"
+        },
+        {
+          "lang": "yue",
+          "text": "聽講話學中文嘅外國人多數都學國語——係唔係真㗎？",
+          "audio": "nar-yue-c666ed8d24"
+        },
+        {
+          "lang": "yue",
+          "text": "係真㗎。",
+          "audio": "係真㗎。"
+        },
+        {
+          "lang": "yue",
+          "text": "但係喺香港就又有好多美國人學廣東話喇。",
+          "audio": "但係喺香港就又有好多美國人學廣東話喇。"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基本对话，第二部分。",
+          "audio": "nar-zh-69cd7f1777"
+        },
+        {
+          "lang": "zh",
+          "text": "请仔细听。",
+          "audio": "nar-zh-27907a2a29"
+        },
+        {
+          "lang": "yue",
+          "text": "咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+          "audio": "咁，喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？"
+        },
+        {
+          "lang": "yue",
+          "text": "唔係嘅——",
+          "audio": "唔係嘅——"
+        },
+        {
+          "lang": "yue",
+          "text": "有啲學廣東話，有啲學國語，有啲兩樣都唔學。",
+          "audio": "有啲學廣東話，有啲學國語，有啲兩樣都唔學。"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基本对话，第三部分。",
+          "audio": "nar-zh-842dabe20e"
+        },
+        {
+          "lang": "zh",
+          "text": "请仔细听。",
+          "audio": "nar-zh-27907a2a29"
+        },
+        {
+          "lang": "yue",
+          "text": "對外國人嚟講，呢兩樣話，邊樣難啲呀？",
+          "audio": "對外國人嚟講，呢兩樣話，邊樣難啲呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "我唔知噃，因為我淨係學過廣東話咋。",
+          "audio": "我唔知噃，因為我淨係學過廣東話咋。"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "基本对话，第四部分。",
+          "audio": "nar-zh-96d9e9eed1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这段对话，留意说话人怎样比较粤语和国语。",
+          "audio": "nar-zh-be4bdb6e9b"
+        },
+        {
+          "lang": "yue",
+          "text": "廣東話同國語又有咩唔同呀？",
+          "audio": "廣東話同國語又有咩唔同呀？"
+        },
+        {
+          "lang": "yue",
+          "text": "其實廣東話同國語又有好多好似嘅。",
+          "audio": "其實廣東話同國語又有好多好似嘅。"
+        },
+        {
+          "lang": "yue",
+          "text": "你即係話，廣東話同國語冇咩大分別囉噃？！",
+          "audio": "你即係話，廣東話同國語冇咩大分別囉噃？！"
+        },
+        {
+          "lang": "yue",
+          "text": "咁又唔係。不過三兩句好難講得完嘅。",
+          "audio": "咁又唔係。不過三兩句好難講得完嘅。"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据对话回答问题。",
+          "audio": "nar-zh-c409c3dcd3"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "聽講話學中文嘅外國人多數都學國語——係唔係真㗎？",
+          "audio": "nar-yue-c666ed8d24"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据对话回答问题。",
+          "audio": "nar-zh-c409c3dcd3"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+          "audio": "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在分角色表演对话。",
+          "audio": "nar-zh-b983eb42d9"
+        },
+        {
+          "lang": "zh",
+          "text": "甲问外国人学语言的情况，乙用本课学过的几个词回答，然后交换角色。",
+          "audio": "nar-zh-332986c26d"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这句话。",
+          "audio": "nar-zh-b4f40d6af7"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在请结合自己的情况回答：你学粤语学了多久？",
+          "audio": "nar-zh-bdcf5b87f9"
+        },
+        {
+          "lang": "zh",
+          "text": "觉得难不难？多久练习一次？",
+          "audio": "nar-zh-7cbb7fc95e"
+        },
+        {
+          "lang": "yue",
+          "text": "我學廣東話學咗兩年，有啲難，但係我個個禮拜都練習。",
+          "audio": "nar-yue-293b582dda"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语肯定地回答。",
+          "audio": "nar-zh-f59dd4e53f"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "聽講話學中文嘅外國人多數都學國語——係唔係真㗎？",
+          "audio": "nar-yue-c666ed8d24"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题并用粤语回答。",
+          "audio": "nar-zh-7600a4b854"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，需要时可以重听。",
+          "audio": "nar-zh-907326126c"
+        },
+        {
+          "lang": "yue",
+          "text": "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？",
+          "audio": "喺領事館做嘢嗰啲美國人係唔係個個都學廣東話㗎呢？"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题并用粤语回答。",
+          "audio": "nar-zh-7600a4b854"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，需要时可以重听。",
+          "audio": "nar-zh-907326126c"
+        },
+        {
+          "lang": "yue",
+          "text": "廣東話同國語有咩唔同呀？",
+          "audio": "nar-yue-e0e615032b"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题并用粤语回答。",
+          "audio": "nar-zh-7600a4b854"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，需要时可以重听。",
+          "audio": "nar-zh-907326126c"
+        },
+        {
+          "lang": "yue",
+          "text": "你個細路識講英文定係廣東話呀？",
+          "audio": "你個細路識講英文定係廣東話呀？"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听问题并用粤语回答。",
+          "audio": "nar-zh-7600a4b854"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，需要时可以重听。",
+          "audio": "nar-zh-907326126c"
+        },
+        {
+          "lang": "yue",
+          "text": "陳小姐似邊個呀？",
+          "audio": "nar-yue-5d5c9affd7"
+        }
+      ]
+    }
+  ]
+}

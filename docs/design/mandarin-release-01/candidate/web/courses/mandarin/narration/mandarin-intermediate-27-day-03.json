@@ -1,0 +1,505 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-27-day-03",
+  "bundleHash": "4f4baf9c",
+  "goals": {
+    "conversational": [
+      "能用粤语说“每个人都……”“人人都……”。",
+      "能谈论每个人的想法、需要和喜好。",
+      "能用粤语说“大多数……”并描述常见情况。"
+    ],
+    "grammar": [
+      "重叠量词（如“個個”“人人”）加“都”表示“每个、人人”。",
+      "用“多數”表示“大多数、大部分时间”，可放在主语前或动词前。",
+      "注意否定句里“都”与否定词的位置。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "個個",
+          "audio": "word-go3-go3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是每个人；个个。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8c2d774405"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "人人",
+          "audio": "word-jan4-jan4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "多數",
+          "audio": "word-do1-sou3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是大多数；多半。请跟读一遍，注意声调。",
+          "audio": "nar-zh-de565e84a8"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "鍾意",
+          "audio": "word-zung1-ji3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是喜欢。请跟读一遍，注意声调。",
+          "audio": "nar-zh-eadeefd112"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "休息",
+          "audio": "word-jau1-sik1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "諗法",
+          "audio": "word-nam2-faat3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是想法；看法。请跟读一遍，注意声调。",
+          "audio": "nar-zh-cebec615b1"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "細路哥",
+          "audio": "word-sai3-lou6-go1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是小孩；孩子。请跟读一遍，注意声调。",
+          "audio": "nar-zh-15176dfcc3"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "食飯",
+          "audio": "word-sik6-faan6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是吃饭。请跟读一遍，注意声调。",
+          "audio": "nar-zh-919073406e"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "今天学习表示全部的说法：把量词或者名词重叠起来，后面加上表示都的副词。",
+          "audio": "nar-zh-d8a004d85e"
+        },
+        {
+          "lang": "zh",
+          "text": "这种结构强调每一个成员全都如此，相当于普通话里说每一个都怎么样。",
+          "audio": "nar-zh-f030c23d26"
+        },
+        {
+          "lang": "yue",
+          "text": "個個都學廣東話。",
+          "audio": "個個都學廣東話。"
+        },
+        {
+          "lang": "yue",
+          "text": "人人都要休息。",
+          "audio": "人人都要休息。"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：每一个美国人全都在学粤语。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-5c33b326bf"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：每一个人全都学粤语。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-0da8f85409"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：每一个人全都喜欢吃饭。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-7e336e74ad"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语问：那么在领事馆工作的那些美国人，是不是每一个人全都学粤语？慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-f339990fec"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他们全都不学。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6b416cc385"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：每一个人全都需要歇一歇。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-da23bc1b9f"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：每一个人各有各的想法。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-6820a73b58"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "接着学习表示大多数的词，意思是大部分人或者大多数情况。",
+          "audio": "nar-zh-0659d1859a"
+        },
+        {
+          "lang": "zh",
+          "text": "它既可以放在名词前面，也可以放在动词前面，表示多半会怎么样。",
+          "audio": "nar-zh-b17892b13a"
+        },
+        {
+          "lang": "yue",
+          "text": "多數外國人都學國語。",
+          "audio": "多數外國人都學國語。"
+        },
+        {
+          "lang": "yue",
+          "text": "佢多數講廣東話。",
+          "audio": "佢多數講廣東話。"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：大多数外国人全都在学普通话。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-2982b57eb2"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：大多数小孩子都喜欢喝甜味碳酸饮料。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-36d975b5c8"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他大多数时候说粤语。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-2f74930694"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我们大多数时候都这样说。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-a15a472f2c"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：大多数中国人全都学普通话。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-3305a3fced"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回答是的。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-7bbe57fbd0"
+        },
+        {
+          "lang": "yue",
+          "text": "係唔係個個美國人都學廣東話呀？",
+          "audio": "nar-yue-89bc7ec8ed"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语提问，然后用粤语回答。意思是大多数外国人全都在学普通话。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-8f199659f3"
+        },
+        {
+          "lang": "yue",
+          "text": "多數外國人學咩話呀？",
+          "audio": "nar-yue-f4622b7143"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语提问，然后用粤语回答。意思是他大多数时候说粤语。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-cb8c753921"
+        },
+        {
+          "lang": "yue",
+          "text": "佢多數講咩話呀？",
+          "audio": "nar-yue-07fc354bb3"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语回答是的。慢慢想，想好后请点击显示答案。",
+          "audio": "nar-zh-7bbe57fbd0"
+        },
+        {
+          "lang": "yue",
+          "text": "係唔係人人都要休息呀？",
+          "audio": "nar-yue-b3a5ac66bf"
+        }
+      ]
+    }
+  ]
+}

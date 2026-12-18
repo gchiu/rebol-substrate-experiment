@@ -1,0 +1,731 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-26-day-04",
+  "bundleHash": "8615715c",
+  "goals": {
+    "conversational": [
+      "说明厨房范围之内和范围之外的工作分工。",
+      "用动宾加助词的形式说出各种职业。",
+      "询问谁负责某件事，并回答某人的职业。",
+      "用合适的说法表示没有偏好或随便哪一个都行。"
+    ],
+    "grammar": [
+      "掌握“以外”表示范围之外，并可替换为“之外”。",
+      "掌握“动宾结构＋嘅”表示从事该活动的人或职业。",
+      "区分“冇所謂嘅”和“是但啦”的使用场合。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "以外",
+          "audio": "word-ji5-ngoi6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "之外",
+          "audio": "word-zi1-ngoi6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "廚房",
+          "audio": "word-ceoi4-fong2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是厨房。请跟读一遍，注意声调。",
+          "audio": "nar-zh-36b600fc6f"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "教書",
+          "audio": "word-gaau3-syu1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是教书；当老师。请跟读一遍，注意声调。",
+          "audio": "nar-zh-8da0b1d6fb"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "煮飯",
+          "audio": "word-zyu2-faan6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是做饭。请跟读一遍，注意声调。",
+          "audio": "nar-zh-1af27b0c5b"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "邊個",
+          "audio": "word-bin1-go3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是谁；哪个。请跟读一遍，注意声调。",
+          "audio": "nar-zh-26cca2cbd5"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "負責",
+          "audio": "word-fu6-zaak3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是负责。请跟读一遍，注意声调。",
+          "audio": "nar-zh-0f05e5c162"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "冇所謂",
+          "audio": "word-mou5-so5-wai6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是无所谓；没有偏好。请跟读一遍，注意声调。",
+          "audio": "nar-zh-c4f3960d23"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个说法表示在某个范围外面。",
+          "audio": "nar-zh-e4939a6fe7"
+        },
+        {
+          "lang": "zh",
+          "text": "它后面常接名词；同义的另一个说法也可以和它互换。",
+          "audio": "nar-zh-d3d0a6683a"
+        },
+        {
+          "lang": "yue",
+          "text": "廚房以外嘅事。",
+          "audio": "nar-yue-329b7d5abe"
+        },
+        {
+          "lang": "yue",
+          "text": "廚房之外嘅事。",
+          "audio": "nar-yue-7f0effe2c9"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个短语。",
+          "audio": "nar-zh-6ffd8cf629"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "把表示动作的词语加上一个助词，可以指从事这项工作的人。",
+          "audio": "nar-zh-331f9a31c3"
+        },
+        {
+          "lang": "zh",
+          "text": "示范词语分别表示老师、卖书的人、司机、厨师和接听电话的人。",
+          "audio": "nar-zh-a0f045bad1"
+        },
+        {
+          "lang": "yue",
+          "text": "教書嘅。",
+          "audio": "nar-yue-a567473ff8"
+        },
+        {
+          "lang": "yue",
+          "text": "賣書嘅。",
+          "audio": "nar-yue-7b13eb9c93"
+        },
+        {
+          "lang": "yue",
+          "text": "揸車嘅。",
+          "audio": "nar-yue-1332a4ff90"
+        },
+        {
+          "lang": "yue",
+          "text": "煮飯嘅。",
+          "audio": "nar-yue-9ddeac3278"
+        },
+        {
+          "lang": "yue",
+          "text": "聽電話嘅。",
+          "audio": "nar-yue-7307618faa"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个职业名称。",
+          "audio": "nar-zh-e7cfea7f89"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个职业名称。",
+          "audio": "nar-zh-e7cfea7f89"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个职业名称。",
+          "audio": "nar-zh-e7cfea7f89"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这一组练习用疑问词询问谁负责某件事。",
+          "audio": "nar-zh-de447b3939"
+        },
+        {
+          "lang": "zh",
+          "text": "示范句问的是谁负责做饭。",
+          "audio": "nar-zh-c50429f6b2"
+        },
+        {
+          "lang": "yue",
+          "text": "邊個負責煮飯呀？",
+          "audio": "邊個負責煮飯呀？"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个问句。",
+          "audio": "nar-zh-aa38b7a519"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个问句。",
+          "audio": "nar-zh-aa38b7a519"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个问句。",
+          "audio": "nar-zh-aa38b7a519"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这一组练习先问对方是做什么工作的，再回答职业。",
+          "audio": "nar-zh-b72490df28"
+        },
+        {
+          "lang": "zh",
+          "text": "回答时可以直接说出工作，也可以加上表示是的词，让说法更自然。",
+          "audio": "nar-zh-9d83869316"
+        },
+        {
+          "lang": "yue",
+          "text": "佢做咩㗎？",
+          "audio": "nar-yue-9a6ea515e8"
+        },
+        {
+          "lang": "yue",
+          "text": "佢教書嘅。",
+          "audio": "佢教書嘅。"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后用粤语回答这个职业。",
+          "audio": "nar-zh-cd6737a5fc"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢做咩㗎？",
+          "audio": "nar-yue-9a6ea515e8"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后用粤语回答这个职业。",
+          "audio": "nar-zh-cd6737a5fc"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢做咩㗎？",
+          "audio": "nar-yue-9a6ea515e8"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后用粤语回答这个职业。",
+          "audio": "nar-zh-cd6737a5fc"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢做咩㗎？",
+          "audio": "nar-yue-9a6ea515e8"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个句子。",
+          "audio": "nar-zh-96166478a2"
+        },
+        {
+          "lang": "zh",
+          "text": "今天更自然的说法要加上一个表示是的词，慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-41a4c62e2f"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个说法表示没有偏好，什么都可以，也常用来答应别人的提议。",
+          "audio": "nar-zh-8e150ad4c7"
+        },
+        {
+          "lang": "zh",
+          "text": "另一个说法用在几个选项之间，表示随便选哪一个都行。",
+          "audio": "nar-zh-ec5b803285"
+        },
+        {
+          "lang": "yue",
+          "text": "冇所謂嘅。",
+          "audio": "冇所謂嘅。"
+        },
+        {
+          "lang": "yue",
+          "text": "是但啦。",
+          "audio": "是但啦。"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后回答随便哪一个都行。",
+          "audio": "nar-zh-86c6a15995"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "你鍾意食蝦定食魚呀？",
+          "audio": "nar-yue-a7f8e6c2a9"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后回答自己没有偏好。",
+          "audio": "nar-zh-5d8c9acb11"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "你鍾意坐邊度呀？",
+          "audio": "nar-yue-1dabbe8495"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个问句。",
+          "audio": "nar-zh-aa38b7a519"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出这个问句。",
+          "audio": "nar-zh-aa38b7a519"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后用粤语回答这个职业。",
+          "audio": "nar-zh-cd6737a5fc"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢做咩㗎？",
+          "audio": "nar-yue-9a6ea515e8"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听粤语问句，然后用粤语回答这个职业。",
+          "audio": "nar-zh-cd6737a5fc"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢做咩㗎？",
+          "audio": "nar-yue-9a6ea515e8"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "现在做自由回答。",
+          "audio": "nar-zh-c82bb712da"
+        },
+        {
+          "lang": "zh",
+          "text": "示范句说家里两个人各自负责一件家务。",
+          "audio": "nar-zh-165f8ec844"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说出家里的分工情况。",
+          "audio": "nar-zh-6f7b788feb"
+        },
+        {
+          "lang": "zh",
+          "text": "慢慢想，想好后点击显示答案。",
+          "audio": "nar-zh-3f8fdbae8b"
+        }
+      ]
+    }
+  ]
+}

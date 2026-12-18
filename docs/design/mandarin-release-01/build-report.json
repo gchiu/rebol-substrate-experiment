@@ -1,0 +1,39 @@
+{
+  "mode": "content-candidate",
+  "webRoot": "/var/tmp/glon-card-accounts-stage/web",
+  "candidateRoot": "/home/graham/repos/glon-acct-r/docs/design/mandarin-release-01/candidate",
+  "build": "20261218-mandarin-release-01",
+  "courseId": "yue-for-mandarin-01",
+  "editionPath": "/courses/mandarin/",
+  "lessons": 48,
+  "cards": 1862,
+  "manifestEntries": 2531,
+  "sharedAudioEntries": 1196,
+  "narrationEntries": 1335,
+  "narration": {
+    "experiment": "GL-LANGUAGES-MANDARIN-INTERMEDIATE-02",
+    "instructionLang": "zh",
+    "instructionVoice": "zh-CN-XiaoxiaoNeural",
+    "instructionRate": "-5%",
+    "instructionFormat": "audio-24khz-48kbitrate-mono-mp3",
+    "targetLang": "yue",
+    "targetVoice": "zh-HK-WanLungNeural",
+    "lessonCount": 48,
+    "cardsWithNarration": 1862,
+    "totalSegments": 3977,
+    "mandarinSegments": 2995,
+    "mandarinUniqueClips": 1335,
+    "cantoneseSegments": 982,
+    "cantoneseUniqueClips": 702,
+    "mandarinBytes": 54719568
+  },
+  "sharedAudioAdditions": [
+    "audio/fsi25c-s-7eb64cceb6.wav"
+  ],
+  "classroomShellFilesChanged": [
+    "version.js",
+    "sw.js",
+    "preview.html",
+    "student/index.html"
+  ]
+}

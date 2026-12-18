@@ -1,0 +1,573 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "mandarin-intermediate-30-day-02",
+  "bundleHash": "2cfa69a6",
+  "goals": {
+    "conversational": [
+      "能描述情况随着动作持续而发生变化。",
+      "能表达猜测、原先的判断或听来的消息。"
+    ],
+    "grammar": [
+      "掌握“越＋动词＋越＋形容词”的用法。",
+      "会用“估、以為、話、覺得、怕、聽聞”等动词引出判断。"
+    ]
+  },
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "本课面向普通话母语者，用普通话讲解，用繁体中文和粤拼学习粤语。",
+          "audio": "nar-zh-7bcf262572"
+        },
+        {
+          "lang": "zh",
+          "text": "先学习本课新词，再学习本课的句子和练习。请先听并跟读，再根据普通话意思回忆。",
+          "audio": "nar-zh-a5ef132bf1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "一定",
+          "audio": "word-jat1-ding6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。请跟读一遍，注意它的声调和用法。",
+          "audio": "nar-zh-dc76a76d78"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "以為",
+          "audio": "word-ji5-wai4"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是以为；误认为。请跟读一遍，注意声调。",
+          "audio": "nar-zh-64163e6446"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "嗰個",
+          "audio": "word-go2-go3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是那个。请跟读一遍，注意声调。",
+          "audio": "nar-zh-14d5f6a452"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "眼瞓",
+          "audio": "word-ngaan5-fan3"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是困；想睡觉。请跟读一遍，注意声调。",
+          "audio": "nar-zh-9eab6084f4"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "細路",
+          "audio": "word-sai3-lou6"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是小孩；孩子。请跟读一遍，注意声调。",
+          "audio": "nar-zh-15176dfcc3"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "落雨",
+          "audio": "word-lok6-jyu5"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是下雨。请跟读一遍，注意声调。",
+          "audio": "nar-zh-201494c5b5"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "覺得",
+          "audio": "word-gok3-dak1"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是觉得；认为。请跟读一遍，注意声调。",
+          "audio": "nar-zh-f8238c8e7b"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。",
+          "audio": "nar-zh-01706d51f9"
+        },
+        {
+          "lang": "yue",
+          "text": "廣東話",
+          "audio": "word-gwong2-dung1-waa2"
+        },
+        {
+          "lang": "zh",
+          "text": "请听这个词的粤语读音。它的意思是粤语；广东话。请跟读一遍，注意声调。",
+          "audio": "nar-zh-b2148f58b1"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请根据卡片上的普通话意思，用粤语说出这个词语。想好后，请点击显示答案。",
+          "audio": "nar-zh-2d85321ab1"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这个句式表示动作做得越多，结果就越明显；也可以把两个形容词放在一起，表示程度不断加深。",
+          "audio": "nar-zh-a34b52b67e"
+        },
+        {
+          "lang": "zh",
+          "text": "比如一个人说话越说越流利，或者事情越快完成越好，都可以套用这个结构。",
+          "audio": "nar-zh-c2d428659b"
+        },
+        {
+          "lang": "yue",
+          "text": "佢越講越流利。",
+          "audio": "fsi30c-s-4d01129cba"
+        },
+        {
+          "lang": "yue",
+          "text": "越快越好。",
+          "audio": "fsi30c-s-56066213da"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他越说越流利。想好后点击显示答案。",
+          "audio": "nar-zh-e769c28394"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他越坐越累。想好后点击显示答案。",
+          "audio": "nar-zh-dd47de6e4f"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他越学越难。想好后点击显示答案。",
+          "audio": "nar-zh-03bae2e0af"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他越喝越口渴。想好后点击显示答案。",
+          "audio": "nar-zh-56e455d204"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他越看越困。想好后点击显示答案。",
+          "audio": "nar-zh-a51bd42059"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语表达：动作越快就越好。想好后点击显示答案。",
+          "audio": "nar-zh-716757c2ec"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这是一个替换练习：根据给出的提示，把表示动作和结果的词语换成合适的搭配。",
+          "audio": "nar-zh-40b24e7270"
+        },
+        {
+          "lang": "zh",
+          "text": "例如前半句说越讲越快，提示词换成流利，就要说出越讲越流利。",
+          "audio": "nar-zh-ccb7c6aa11"
+        },
+        {
+          "lang": "yue",
+          "text": "越講越快。",
+          "audio": "nar-yue-738f43531b"
+        },
+        {
+          "lang": "yue",
+          "text": "越講越流利。",
+          "audio": "nar-yue-8d6a5cdeb8"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：越吃越好吃。想好后点击显示答案。",
+          "audio": "nar-zh-a68efe104f"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：越走越远。想好后点击显示答案。",
+          "audio": "nar-zh-4c2bc22ca2"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：越说越大声。想好后点击显示答案。",
+          "audio": "nar-zh-52aea56b42"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这是一个句型替换练习：换一个表示猜测或判断的动词，来说同一件事。",
+          "audio": "nar-zh-c6d9ccb2d5"
+        },
+        {
+          "lang": "zh",
+          "text": "基本意思是我猜他肯定不会来，换用不同的动词后，语气和是否带误判就不同了。",
+          "audio": "nar-zh-f01e44910c"
+        },
+        {
+          "lang": "yue",
+          "text": "我估佢一定唔嚟。",
+          "audio": "fsi30c-s-b2f192f7f0"
+        },
+        {
+          "lang": "yue",
+          "text": "我以為佢一定唔嚟。",
+          "audio": "fsi30c-s-93cadb6329"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我猜他肯定不会来。想好后点击显示答案。",
+          "audio": "nar-zh-7bc069d273"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语表达：我先前猜想他肯定不会来。想好后点击显示答案。",
+          "audio": "nar-zh-6b6de89f2a"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我说他肯定不会来。想好后点击显示答案。",
+          "audio": "nar-zh-43c115b515"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我认为他肯定不会来。想好后点击显示答案。",
+          "audio": "nar-zh-a6bc10ee93"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我担心他肯定不会来。想好后点击显示答案。",
+          "audio": "nar-zh-e079eef072"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我听说他肯定不会来。想好后点击显示答案。",
+          "audio": "nar-zh-6bad1e5e6b"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "这几个句子的区别在于开头用的动词不同：有的只是普通猜测，有的表示原先的判断，而且往往和事实相反。",
+          "audio": "nar-zh-016760003d"
+        },
+        {
+          "lang": "zh",
+          "text": "还有的说法用来转述从别人那里听来的消息。注意它们在语气和可信程度上的差别。",
+          "audio": "nar-zh-1b8a2e3ac6"
+        },
+        {
+          "lang": "yue",
+          "text": "我估佢唔嚟。",
+          "audio": "nar-yue-b3a1a6a311"
+        },
+        {
+          "lang": "yue",
+          "text": "我以為佢嚟。",
+          "audio": "nar-yue-2e1633e754"
+        },
+        {
+          "lang": "yue",
+          "text": "我聽聞佢唔嚟。",
+          "audio": "nar-yue-9eb693af55"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "情景回答：你看明天会不会下雨？",
+          "audio": "nar-zh-fbf6df5e0f"
+        },
+        {
+          "lang": "zh",
+          "text": "请用粤语说：我猜会下雨。想好后点击显示答案。",
+          "audio": "nar-zh-7954b601c0"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：那个孩子越来越懒。想好后点击显示答案。",
+          "audio": "nar-zh-2f2cd2a4cb"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：你粤语说得越多就越流利。想好后点击显示答案。",
+          "audio": "nar-zh-f7b98587e0"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "zh",
+          "text": "请用粤语说：他的病越来越危险。想好后点击显示答案。",
+          "audio": "nar-zh-b9ebab45fe"
+        }
+      ]
+    }
+  ]
+}
