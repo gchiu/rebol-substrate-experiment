@@ -26,6 +26,21 @@ detailed reports.
   (9501/9503, 1000 synthetic students; isolation 455 mutable/5109 shared,
   problems []); accepted Pilot-12 candidate SHA256SUMS and frozen S1 unchanged;
   no production or live-service change.
+- `docs/design/GL-LANGUAGES-MANDARIN-RELEASE-01.md` — 2026-12-18, branch
+  `mandarin-release-01` (`6994c1c`): production Mandarin edition confirmed
+  beginner-only (4 lessons); prepared content-only release candidate
+  (`docs/design/mandarin-release-01/candidate/`, build
+  `20261218-mandarin-release-01`, root Pilot-12 unchanged) with all 48 lessons
+  (4 preserved beginner + 44 FSI 25–30 intermediate), 1,862 cards, 404 targets,
+  920 lexicon entries, 2,531 audio entries (1,196 shared Cantonese + 1,335
+  Mandarin narration), 1,195 root hard-linked shared recordings, 173 reused
+  beginner narration files, 1,162 new narration copies, and one verified
+  existing shared clip copied into the edition audio only (English root audio
+  unchanged). Only four edition-local build/cache metadata shell files change
+  (build id bump); account/runtime/SQLite/teacher/English untouched. Added
+  fail-closed deploy/rollback/recovery tooling and 42 static/rehearsal + 47
+  browser/audio/SW checks on isolated copies; no production deployment/merge;
+  independent acceptance, operator approval and native-speaker review remain.
 - `docs/design/GL-LANGUAGES-TEACHER-UI-01.md` — 2026-12-18 corrections after Claude independent acceptance (`9869d40a`, ACCEPT): embedded NUL in `q` rejected 400; `q`/course/filter bound through existing `app/db-bind` SQLite parameters with literal `%`/`_`/`!` LIKE escaping and literal apostrophes; overflow-risk/invalid pagination (max 15 digits, page/per_page range) rejected 400; legacy invalid-class-id message restored; API-ADDITIONS corrected. Mobile CSS wraps long unbroken Unicode names and keeps the detail drawer on-screen; targeted 320px browser checks pass. Function-site and 511-element top-level block limits recorded in `GLON-ARCHITECTURE-MEMORY.md` for separate investigation; app literals reduced 560→557 (net −3) using existing `db-bind` without runtime/SQLite limit changes; corrected app loads under server profile. Targeted `corrections_test.py` 167 checks + updated browser suite pass (0 errors); minimal application-only deployment/recovery procedure at `docs/design/teacher-ui-01/DEPLOYMENT.md` (operator approval required; no deployment).
 - `docs/design/GL-LANGUAGES-MANDARIN-INTERMEDIATE-02.md` — 2026-12-17, branch
   `mandarin-intermediate-02`: complete FSI 25–30 Mandarin-instruction
