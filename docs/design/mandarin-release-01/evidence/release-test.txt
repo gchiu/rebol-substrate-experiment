@@ -7,6 +7,8 @@ PASS: candidate source clip additions metadata matches committed WAV
 PASS: production root manifest still has 3,201 entries and no clip
 PASS: existing four beginner content files are byte-identical to baseline
 PASS: candidate audio/ contains manifest only (no duplicated audio in Git)
+PASS: candidate includes script-map.json identical to root script-map
+PASS: candidate shared Cantonese entries are immutable exact root manifest objects
 PASS: candidate has no immutable shared assets/fonts/characters/libs/wasm
 PASS: shell metadata changes only edition build id: version.js
 PASS: shell metadata changes only edition build id: sw.js
@@ -24,21 +26,24 @@ PASS: rehearsal installed candidate content matches candidate hashes
 PASS: rehearsal installed manifest 2,531 entries and 2,531 audio files + manifest
 PASS: rehearsal shared Cantonese audio hardlinks root (1,195) + edition-only clip (217,396 B)
 PASS: rehearsal narration copies independent and complete
+PASS: rehearsal installed edition serves script-map.json with baseline hash
 PASS: rehearsal unchanged English/root tree byte-identical
+PASS: rehearsal shared Cantonese root audio immutable (same inode, mtime, bytes)
 PASS: rehearsal root audio manifest and absence of root clip unchanged
 PASS: rehearsal full web tree mutable isolation passes
 PASS: rehearsal deploy marker removed and backup record written
 PASS: preflight refuses to re-apply over already-expanded edition
 PASS: rollback dry-run does not change installed tree
 PASS: rollback apply succeeds
-PASS: rollback restores all 1,102 baseline files exactly
-PASS: rollback preserves English/root tree and root audio manifest
+PASS: rollback restores all 1,102 baseline files exactly and removes script-map.json
+PASS: rollback preserves English/root tree and immutable shared audio
 PASS: rollback leaves mutable isolation clean
 PASS: pre-release preflight passes again after rollback
 PASS: preflight refuses when incomplete marker exists
 PASS: recover removes interrupted staging tree and marker
 PASS: tampered candidate rejected by SHA256SUMS
+PASS: candidate replacing an existing shared Cantonese entry is rejected as immutable
 PASS: production edition tree unchanged by rehearsal
 PASS: production root manifest unchanged by rehearsal
-PASSED 42 checks
+PASSED 47 checks
 MANDARIN_RELEASE_TEST_OK

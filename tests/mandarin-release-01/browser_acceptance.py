@@ -28,7 +28,7 @@ EVIDENCE = pathlib.Path(os.environ.get("MANDARIN_RELEASE_EVIDENCE",
 KEEP = os.environ.get("MANDARIN_RELEASE_KEEP", "0") == "1"
 ISO = ROOT / "scripts/glon_mutable_isolation.py"
 APP = ROOT / "docs/design/teacher-ui-01/candidate/app9457.glon"
-NODE_TEST = ROOT / "tests/mandarin-release-01/browser_test.js"
+NODE_TEST = pathlib.Path(os.environ.get("MANDARIN_RELEASE_BROWSER_TEST", ROOT / "tests/mandarin-release-01/browser_test.js"))
 
 spec = importlib.util.spec_from_file_location("release_tool",
                                               ROOT / "docs/design/mandarin-release-01/deploy/mandarin_content_release.py")

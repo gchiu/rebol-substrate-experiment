@@ -176,6 +176,13 @@ async function serverSync(page, course) {
     const manifest = JSON.parse((await rawRequest('GET', '/courses/mandarin/audio/manifest.json')).text);
     ok(manifest.entries.length === 2531 && manifest.narration.mandarinUniqueClips === 1335 &&
        manifest.narration.cantoneseUniqueClips === 702, 'manifest has 2,531 entries (1,335 Mandarin + shared Cantonese)');
+    const scriptMapR = await rawRequest('GET', '/courses/mandarin/script-map.json');
+    const rootScriptMapR = await rawRequest('GET', '/script-map.json');
+    let scriptMap = null;
+    try { scriptMap = JSON.parse(scriptMapR.text); } catch (_) {}
+    ok(scriptMapR.status === 200 && rootScriptMapR.status === 200 && scriptMapR.text === rootScriptMapR.text &&
+       scriptMap && scriptMap.schema === 'glon-script-map' && Array.isArray(scriptMap.map) && scriptMap.map.length === 30,
+      'edition serves complete script-map.json identical to root (no missing map 404)');
     const clipR = await rawRequest('GET', '/courses/mandarin/audio/fsi25c-s-7eb64cceb6.wav');
     ok(clipR.status === 200 && clipR.buffer.length === 217396, 'verified shared clip served from edition audio');
     // Root English build and manifest remain Pilot-12 and free of the edition-only clip.
@@ -192,7 +199,7 @@ async function serverSync(page, course) {
     const page = await ctxA.newPage();
     page.on('pageerror', (e) => pageErrors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) consoleErrors.push(m.text().slice(0, 250)); });
-    page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico') && !r.url().endsWith('/courses/mandarin/script-map.json')) badResponses.push(r.status() + ' ' + r.url()); });
+    page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) badResponses.push(r.status() + ' ' + r.url()); });
     page.on('request', (r) => { if (/\/courses\/mandarin\/audio\/.*\.(wav|mp3)(\?|$)/.test(r.url())) audioRequests.push(r.url()); });
     page.on('requestfailed', (r) => { const err = (r.failure() && r.failure().errorText) || ''; if (err !== 'net::ERR_ABORTED') failed.push(r.url() + ' ' + err); });
     await loginOn(page, '/student/');
@@ -296,7 +303,7 @@ async function serverSync(page, course) {
     const ctxM = await browser.newContext(contextOptions({ width: 390, height: 844 }, true, 'block'));
     const pm = await ctxM.newPage();
     pm.on('pageerror', (e) => pageErrors.push('M ' + e.message));
-    pm.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico') && !r.url().endsWith('/courses/mandarin/script-map.json')) badResponses.push(r.status() + ' ' + r.url()); });
+    pm.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) badResponses.push(r.status() + ' ' + r.url()); });
     await loginOn(pm, '/courses/mandarin/student/');
     await pm.waitForFunction(() => document.querySelectorAll('[data-main-unit]').length === 2, null, { timeout: 15000 });
     ok(await pm.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'mobile Mandarin home no horizontal overflow');
@@ -310,7 +317,7 @@ async function serverSync(page, course) {
     ctxSW = await browser.newContext(contextOptions({ width: 1280, height: 900 }, false, 'allow'));
     const psw = await ctxSW.newPage();
     psw.on('pageerror', (e) => pageErrors.push('SW ' + e.message));
-    psw.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico') && !r.url().endsWith('/courses/mandarin/script-map.json')) badResponses.push(r.status() + ' ' + r.url()); });
+    psw.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) badResponses.push(r.status() + ' ' + r.url()); });
     psw.on('request', (r) => { if (/\/courses\/mandarin\/audio\/.*\.(wav|mp3)(\?|$)/.test(r.url())) audioRequests.push(r.url()); });
     await psw.goto(BASE + '/courses/mandarin/student/', { waitUntil: 'load' });
     await waitCloud(psw);
@@ -398,7 +405,7 @@ async function serverSync(page, course) {
     ok(pageErrors.length === 0, 'no page errors: ' + pageErrors.join(' | '));
     ok(consoleErrors.length === 0, 'no console errors: ' + consoleErrors.join(' | '));
     ok(failed.length === 0, 'no failed requests: ' + failed.join(' | '));
-    ok(badResponses.length === 0, 'no non-favicon HTTP errors: ' + badResponses.join(' | '));
+    ok(badResponses.length === 0, 'no unexpected HTTP errors (including script-map/lesson resources): ' + badResponses.join(' | '));
     result.checks = checks;
     result.serviceWorker = sw;
     result.audioRequests = { narration: audioRequests.filter((u) => /nar-zh-/.test(u)).length,

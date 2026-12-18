@@ -6,12 +6,13 @@ PASS: four beginner IDs preserved in unit-1
 PASS: 44 intermediate lesson IDs present
 PASS: deploy-meta names release build and 48 lessons
 PASS: manifest has 2,531 entries (1,335 Mandarin + shared Cantonese)
+PASS: edition serves complete script-map.json identical to root (no missing map 404)
 PASS: verified shared clip served from edition audio
 PASS: root English build remains Pilot-12
 PASS: root English audio manifest unchanged (no clip addition)
 PASS: edition-only clip is not visible in English root audio
 PASS: English primary login works
-PASS: English primary progress synced before Mandarin use: 200 {"rows":[{"lesson":"rel-eng-td76ml","started":1,"completed":0,"last_slide":2,"version":1,"state":{"items":{},"history":[
+PASS: English primary progress synced before Mandarin use: 200 {"rows":[{"lesson":"rel-eng-ti559d","started":1,"completed":0,"last_slide":2,"version":1,"state":{"items":{},"history":[
 PASS: production Mandarin header preserves visible tutorial link
 PASS: experimental evaluation link not copied into production shell
 PASS: production account shell (badge + cloud slot) preserved
@@ -38,13 +39,13 @@ PASS: Mandarin path-scoped service worker controls the edition
 PASS: new Mandarin build cache active: ["glon-path-courses_mandarin-20261218-mandarin-release-01"]
 PASS: old Mandarin build cache removed
 PASS: root/other cache namespace untouched
-PASS: new manifest/lexicon cached under new build URLs: {"count":34,"lexicon":"https://127.0.0.1:54553/courses/mandarin/lexicon.json?v=20261218-mandarin-release-01","manifest":"https://127.0.0.1:54553/courses/mandarin/audio/manifest.json","narration":"https://127.0.0.1:54553/courses/mandarin/audio/nar-zh-7bcf262572.mp3?v=2026-12-16T00%3A26%3A06Z","shared":"https://127.0.0.1:54553/courses/mandarin/audio/word-zoi3-gin3.wav","clip":"https://127.0.0.1:54553/courses/mandarin/audio/fsi25c-s-7eb64cceb6.wav"}
+PASS: new manifest/lexicon cached under new build URLs: {"count":35,"lexicon":"https://127.0.0.1:35927/courses/mandarin/lexicon.json?v=20261218-mandarin-release-01","manifest":"https://127.0.0.1:35927/courses/mandarin/audio/manifest.json","narration":"https://127.0.0.1:35927/courses/mandarin/audio/nar-zh-7bcf262572.mp3?v=2026-12-16T00%3A26%3A06Z","shared":"https://127.0.0.1:35927/courses/mandarin/audio/word-zoi3-gin3.wav","clip":"https://127.0.0.1:35927/courses/mandarin/audio/fsi25c-s-7eb64cceb6.wav"}
 PASS: new narration, shared Cantonese and edition-only clip cached
 PASS: new build assets replay offline: {"lexicon":{"status":200,"bytes":2284634},"manifest":{"status":200,"bytes":2230019},"narration":{"status":200,"bytes":44352},"shared":{"status":200,"bytes":88828},"clip":{"status":200,"bytes":217396}}
 PASS: no page errors: 
 PASS: no console errors: 
 PASS: no failed requests: 
-PASS: no non-favicon HTTP errors: 
-MANDARIN_RELEASE_BROWSER_OK checks=47
+PASS: no unexpected HTTP errors (including script-map/lesson resources): 
+MANDARIN_RELEASE_BROWSER_OK checks=48
 
-MANDARIN_RELEASE_BROWSER_ACCEPTANCE_OK checks=47
+MANDARIN_RELEASE_BROWSER_ACCEPTANCE_OK checks=48

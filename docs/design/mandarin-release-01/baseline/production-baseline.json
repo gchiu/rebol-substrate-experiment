@@ -5530,5 +5530,10 @@
       "sha256": "441b7f3691aa82c410dcf89f8f4dd6402af9166ee288c57e165705d5194c9ac0",
       "nlink": 1
     }
+  },
+  "rootScriptMap": {
+    "path": "script-map.json",
+    "bytes": 1673,
+    "sha256": "23746a0a4f50a84478005161e38f3c5387d964794300a87923dfd1bf4685b1a5"
   }
 }

@@ -41,6 +41,15 @@ detailed reports.
   fail-closed deploy/rollback/recovery tooling and 42 static/rehearsal + 47
   browser/audio/SW checks on isolated copies; no production deployment/merge;
   independent acceptance, operator approval and native-speaker review remain.
+  2026-12-19 targeted corrections after Claude's independent acceptance
+  (content/browser upgrade ACCEPT, recovery 4/10): R-M1–R-M4 recovery/marker
+  fixes (10/10 `mr_interrupt.py` kill points), edition `script-map.json` P1
+  404 fix (no unexpected HTTP errors), immutable shared Cantonese audio N2
+  enforcement, `DEPLOY_PORT` required for non-production roots; release test
+  47/47 and browser 48/48 on isolated copies; pre-existing cross-course
+  quarantine defect (P2) recorded separately in
+  `GL-LANGUAGES-CROSS-COURSE-QUARANTINE-01.md` with shared sync code
+  unchanged; awaiting targeted re-acceptance and operator approval.
 - `docs/design/GL-LANGUAGES-TEACHER-UI-01.md` — 2026-12-18 corrections after Claude independent acceptance (`9869d40a`, ACCEPT): embedded NUL in `q` rejected 400; `q`/course/filter bound through existing `app/db-bind` SQLite parameters with literal `%`/`_`/`!` LIKE escaping and literal apostrophes; overflow-risk/invalid pagination (max 15 digits, page/per_page range) rejected 400; legacy invalid-class-id message restored; API-ADDITIONS corrected. Mobile CSS wraps long unbroken Unicode names and keeps the detail drawer on-screen; targeted 320px browser checks pass. Function-site and 511-element top-level block limits recorded in `GLON-ARCHITECTURE-MEMORY.md` for separate investigation; app literals reduced 560→557 (net −3) using existing `db-bind` without runtime/SQLite limit changes; corrected app loads under server profile. Targeted `corrections_test.py` 167 checks + updated browser suite pass (0 errors); minimal application-only deployment/recovery procedure at `docs/design/teacher-ui-01/DEPLOYMENT.md` (operator approval required; no deployment).
 - `docs/design/GL-LANGUAGES-MANDARIN-INTERMEDIATE-02.md` — 2026-12-17, branch
   `mandarin-intermediate-02`: complete FSI 25–30 Mandarin-instruction

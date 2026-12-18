@@ -20,6 +20,10 @@ set -euo pipefail
 SRC=$(cd "$1" && pwd); APPLY=${2:-}
 REPO=$(cd "$(dirname "$0")/../../../.." && pwd)
 ROOT=${DEPLOY_ROOT:-/var/tmp/glon-card-accounts-stage}
+if [ -z "${DEPLOY_PORT+x}" ] && [ "$ROOT" != "/var/tmp/glon-card-accounts-stage" ]; then
+  echo "STOP: DEPLOY_PORT is required when DEPLOY_ROOT is not the production root (use 0 for offline rehearsal)" >&2
+  exit 1
+fi
 PORT=${DEPLOY_PORT:-9455}
 UNIT=${DEPLOY_UNIT-glon-accounts-staging.service}
 BASELINE=${DEPLOY_BASELINE:-$REPO/docs/design/mandarin-release-01/baseline/production-baseline.json}

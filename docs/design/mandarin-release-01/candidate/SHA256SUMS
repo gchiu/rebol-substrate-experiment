@@ -47,7 +47,7 @@ cb4bf972de81ee49da3a1e31a6f38ec91cfffdffd242d7ff1f1e84d4887bacff  web/courses/ma
 bd34b6dfc05482b54596c3c6194076060104c797a8e316bf66705885daf5af0f  web/courses/mandarin/bundles/mandarin-intermediate-30-day-05.glon
 897352ca64972816a40671af653fe9638227cdfbd14dc90594454b4f4eb67bf1  web/courses/mandarin/bundles/mandarin-intermediate-30-day-06.glon
 43da53817ae65eb06df58a5701f239a9750fba19c74047cb3e81b245594fbec7  web/courses/mandarin/bundles/mandarin-intermediate-30-day-07.glon
-df34e9a4f2e0742717c6af93313d3888021aeec1adf8d7890da36aa7a310b267  web/courses/mandarin/deploy-meta.json
+80a727e2db826021bdc7a9843db2d0fb2d52eb91b561ef8f012e321a6b432008  web/courses/mandarin/deploy-meta.json
 c4cf3468d3ef2c741e978002abe416c0619e21b2d6de2ecbe05dbf0e894593d0  web/courses/mandarin/lexicon.json
 8dc99185ab03cdabbff983fc97b964939180a52b8395e4d42cfba41ac095649c  web/courses/mandarin/narration/mandarin-01-day-01.json
 350cc174fe95c47458e5dcc019d3fcfc942eb1ebb39d5afe48ab33844dd44a70  web/courses/mandarin/narration/mandarin-02-day-01.json
@@ -146,6 +146,7 @@ d3d9875b01f089327bb2287c41046be5c810cdb8319c825ddd90f35ce476b3ca  web/courses/ma
 c8fb49c29f50baaa22aab17a917ad683d874ed9d53be95dd5a795c22b2dbc37f  web/courses/mandarin/prompt-roles/mandarin-intermediate-30-day-05.json
 dff1d5613c9b9754d5adb00fe07957ed939b37c1f8ff4aaf01f6f0d7d50a1c3b  web/courses/mandarin/prompt-roles/mandarin-intermediate-30-day-06.json
 03c1b9f3f7907ec82e243566435654a7c32a4e23f3b2086baba2507dcdfde194  web/courses/mandarin/prompt-roles/mandarin-intermediate-30-day-07.json
+23746a0a4f50a84478005161e38f3c5387d964794300a87923dfd1bf4685b1a5  web/courses/mandarin/script-map.json
 80216250094182316dbb04939e3246f64f2ce60e68e0d7a37e2a2932f623038a  web/courses/mandarin/student/curriculum.json
 5a0b781c07f32c8f891ab57e4838e42457981686ee80db8ff704a1e8e1d7510f  web/courses/mandarin/student/index.html
 8eda206d30ff1bd0bc98bfce34a4867ef3a75a8325caefd7ab28d8004d0f4c72  web/courses/mandarin/sw.js

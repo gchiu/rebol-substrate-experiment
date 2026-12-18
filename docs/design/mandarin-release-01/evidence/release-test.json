@@ -1,21 +1,22 @@
 {
-  "checks": 42,
+  "checks": 47,
   "failed": [],
   "apply": {
-    "addedFiles": 132,
+    "addedFiles": 133,
     "replacedFiles": 20,
     "addedAudioFiles": 2278,
     "audioReused": 173,
     "narrationCopied": 1162,
     "sharedAudioHardlinks": 1195,
-    "editionOnlyAudioCopies": 1
+    "editionOnlyAudioCopies": 1,
+    "sharedAudioRootUnchanged": true
   },
   "storageAccounting": {
-    "candidateContentBytes": 6021462,
+    "candidateContentBytes": 6023135,
     "newNarrationBytes": 45035136,
     "editionOnlyClipBytes": 217396,
     "oldReplacedRetainedInBackupBytes": 570865,
-    "expectedIncrementalBytes": 51844859,
+    "expectedIncrementalBytes": 51846532,
     "sharedHardlinksNewDataBytes": 0
   }
 }

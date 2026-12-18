@@ -226,7 +226,7 @@ def validate_candidate(repo, candidate, root, baseline):
     # Candidate is content + four cache/build metadata shell files only.
     expected_prefixes = ("bundles/", "narration/", "prompt-roles/")
     fixed = {"deploy-meta.json", "lexicon.json", "audio/manifest.json", "student/curriculum.json",
-             "version.js", "sw.js", "preview.html", "student/index.html"}
+             "version.js", "sw.js", "preview.html", "student/index.html", "script-map.json"}
     unexpected = []
     for rel in files:
         if rel in fixed or rel.startswith(expected_prefixes):
@@ -236,6 +236,17 @@ def validate_candidate(repo, candidate, root, baseline):
         fail("candidate contains unexpected shell/asset files: " + ", ".join(sorted(unexpected)[:8]))
     if list((ed / "audio").glob("*")) != [ed / "audio/manifest.json"]:
         fail("candidate audio/ must contain only manifest.json")
+    root_script_map = root / "web/script-map.json"
+    if not root_script_map.is_file():
+        fail("target root script-map.json missing")
+    root_script_info = baseline.get("rootScriptMap") or {}
+    if not root_script_info or sha256(root_script_map) != root_script_info.get("sha256"):
+        fail("target root script-map.json differs from accepted baseline")
+    if "script-map.json" not in files:
+        fail("candidate script-map.json missing")
+    cand_script_map = files["script-map.json"]
+    if cand_script_map.stat().st_size != int(root_script_info.get("bytes", -1)) or sha256(cand_script_map) != root_script_info.get("sha256"):
+        fail("candidate script-map.json differs from accepted root script-map.json")
 
     meta = load_json(ed / "deploy-meta.json")
     if meta.get("build") != BUILD_ID or meta.get("release") != RELEASE_ID:
@@ -326,6 +337,8 @@ def validate_candidate(repo, candidate, root, baseline):
             fail("candidate narration source missing/wrong size: " + rid)
     additions = load_additions(repo)
     root_audio = root / "web/audio"
+    root_manifest = load_json(root / "web/audio/manifest.json")
+    root_by_rid = {e.get("resourceId"): e for e in root_manifest.get("entries") or []}
     missing_shared = []
     for e in shared:
         rid = e["resourceId"]
@@ -333,10 +346,23 @@ def validate_candidate(repo, candidate, root, baseline):
         if not str(e.get("voice", "")).startswith("zh-HK-"):
             fail("candidate shared audio voice is not Cantonese: " + rid)
         root_src = root_audio / name
-        if root_src.is_file():
+        if rid in root_by_rid:
+            # Shared Cantonese audio is immutable: existing root recordings and
+            # their manifest entries must not be rewritten or redescribed. A
+            # future replacement must install a new file/inode (and new name or
+            # atomically updated root metadata) so existing hard links keep the
+            # old bytes.
+            if root_by_rid[rid] != e:
+                fail("shared Cantonese audio is immutable: manifest entry changed for %s; "
+                     "replacement requires a new file/resource id and inode" % rid)
+            if not root_src.is_file():
+                fail("root shared audio missing for manifest entry: " + name)
             if e.get("bytes") is not None and root_src.stat().st_size != int(e["bytes"]):
                 fail("candidate shared audio size differs from root: " + name)
         else:
+            if root_src.is_file():
+                fail("shared Cantonese audio is immutable: replacement must use a new file/inode, "
+                     "not an existing root file: " + name)
             missing_shared.append(e["url"])
             if e["url"] not in additions:
                 fail("candidate shared audio missing from root and additions: " + e["url"])
@@ -464,6 +490,7 @@ def preflight(repo, candidate, root, baseline_path):
 def protected_hashes(web):
     rels = [
         "version.js", "sw.js", "audio/manifest.json", "lexicon.json", "host.js", "style.css",
+        "script-map.json",
         "student/app.js", "student/cloud.js", "student/index.html", "student/style.css",
         "student/learner.js", "student/scheduler.js", "student/scheduler.glon",
         "classroom/progress.html", "classroom/teacher.html",
@@ -500,6 +527,74 @@ def staging_paths(root, ts):
         "backup": root / "backups" / ("mandarin-release-01-pre-" + ts),
         "backup_files": root / "backups" / ("mandarin-release-01-pre-" + ts) / "files",
     }
+
+
+def shared_audio_fingerprint(web_root, manifest):
+    """Read-only fingerprint of root shared Cantonese recordings (name, inode,
+    size, mtime, SHA-256). Used to prove release operations never rewrite or
+    replace shared audio in place; future replacements must use a new file or
+    inode."""
+    root_audio = pathlib.Path(web_root) / "audio"
+    out = {}
+    for e in manifest.get("entries") or []:
+        if str(e.get("resourceId", "")).startswith("nar-zh-"):
+            continue
+        name = pathlib.PurePosixPath(e["url"]).name
+        p = root_audio / name
+        if p.is_file():
+            st = p.stat()
+            out[name] = {"bytes": st.st_size, "dev": st.st_dev, "ino": st.st_ino,
+                         "mtime_ns": st.st_mtime_ns, "sha256": sha256(p)}
+        else:
+            out[name] = None
+    return out
+
+
+def edition_is_baseline(edition, baseline):
+    edition = pathlib.Path(edition)
+    if not edition.is_dir():
+        return False
+    files = walk_files(edition)
+    expected = baseline.get("files") or {}
+    if set(files) != set(expected):
+        return False
+    for rel, info in expected.items():
+        try:
+            p = files[rel]
+            if p.stat().st_size != int(info["bytes"]) or sha256(p) != info["sha256"]:
+                return False
+        except OSError:
+            return False
+    return True
+
+
+def reset_path(path):
+    path = pathlib.Path(path)
+    if path.is_symlink() or path.is_file():
+        path.unlink()
+    elif path.is_dir():
+        shutil.rmtree(path)
+
+
+def candidate_for_recovery(marker, record, repo):
+    for source in (marker, record):
+        if source and source.get("candidate"):
+            p = pathlib.Path(source["candidate"])
+            if p.is_dir():
+                return p
+    return pathlib.Path(repo) / "docs/design/mandarin-release-01" / "candidate"
+
+
+def verify_release_installed(edition, repo, root, baseline, candidate):
+    edition = pathlib.Path(edition)
+    if not edition.is_dir():
+        fail("live Mandarin edition directory is missing")
+    candidate = pathlib.Path(candidate)
+    if not candidate.is_dir():
+        fail("candidate path unavailable during recovery: " + str(candidate))
+    cand = validate_candidate(repo, candidate, root, baseline)
+    verify_installed_edition(edition, cand, baseline)
+    return cand
 
 
 def verify_installed_edition(ed, cand, baseline):
@@ -581,6 +676,7 @@ def apply(repo, candidate, root, baseline_path, ts):
             fail("deployment path already exists: " + str(p))
     os.umask(0o022)
     protected_before = protected_hashes(web)
+    shared_before = shared_audio_fingerprint(web, cand["manifest"])
     live_files = walk_files(edition)
     cand_ed = candidate / "web/courses/mandarin"
     cand_rels = sorted(rel[len("web/courses/mandarin/"):] for rel in cand["sums"])
@@ -615,6 +711,7 @@ def apply(repo, candidate, root, baseline_path, ts):
         "installedCandidateHashes": {rel: cand["sums"]["web/courses/mandarin/" + rel] for rel in cand_rels},
         "installedManifestEntries": len(cand["entries"]),
         "protectedHashesBefore": protected_before,
+        "candidate": str(candidate),
         "status": "prepared",
     }
     write_json(backup / "record.json", record)
@@ -699,9 +796,12 @@ def apply(repo, candidate, root, baseline_path, ts):
             "addedAudioFiles": len(added_audio),
             "audioReused": reused, "narrationCopied": narration_copied,
             "sharedAudioHardlinks": shared_links, "editionOnlyAudioCopies": clip_copies,
-            "backupDir": str(backup),
+            "sharedAudioRootUnchanged": True, "backupDir": str(backup),
         })
         atomic_write_json(marker, dict(marker_base, state="staged"))
+        # Write the swapping marker before the first rename so a kill between
+        # the two renames is recoverable from the old tree.
+        atomic_write_json(marker, dict(marker_base, state="swapping"))
         # Atomic directory swap: live -> old temp, staged -> live.
         os.rename(edition, old_temp)
         try:
@@ -715,6 +815,8 @@ def apply(repo, candidate, root, baseline_path, ts):
             verify_installed_edition(edition, cand, baseline)
             if protected_hashes(web) != protected_before:
                 fail("protected English/root web files changed during content install")
+            if shared_audio_fingerprint(web, cand["manifest"]) != shared_before:
+                fail("shared Cantonese audio root files changed or were rewritten during content install")
             run_isolation(repo, "check", web)
             if (web / "audio/fsi25c-s-7eb64cceb6.wav").exists():
                 fail("edition-only clip leaked into root audio")
@@ -789,6 +891,8 @@ def rollback(repo, root, record_path, ts):
         p = edition / rel
         if not p.is_file() or sha256(p) != expected:
             fail("current live edition does not match deployed release file: " + rel)
+    shared_manifest = load_json(edition / "audio/manifest.json")
+    shared_before = shared_audio_fingerprint(web, shared_manifest)
     # Verify backup files against backup SHA256SUMS.
     for line in (backup / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
         if not line.strip():
@@ -805,11 +909,14 @@ def rollback(repo, root, record_path, ts):
             fail("rollback path already exists: " + str(p))
     if not ts or "/" in ts or ts in (".", ".."):
         fail("invalid timestamp")
-    atomic_write_json(marker, {
-        "type": "mandarin-content-rollback", "state": "staging", "ts": ts,
+    rollback_base = {
+        "type": "mandarin-content-rollback", "ts": ts,
         "root": str(root), "backupDir": str(backup), "stage": str(stage),
         "oldTemp": str(old_temp), "build": record["build"],
-    })
+        "record": str(record_path),
+        "candidate": str(candidate_for_recovery({}, record, repo)),
+    }
+    atomic_write_json(marker, dict(rollback_base, state="staging"))
     try:
         copy_tree_hardlink(edition, stage)
         run_isolation(repo, "ensure", stage, compare=edition)
@@ -832,19 +939,19 @@ def rollback(repo, root, record_path, ts):
             fail("rollback staging file set differs from baseline: missing=%s extra=%s" % (missing, extra))
         validate_baseline_tree(stage, baseline)
         run_isolation(repo, "check", stage, compare=edition)
-        atomic_write_json(marker, {
-            "type": "mandarin-content-rollback", "state": "swapping", "ts": ts,
-            "root": str(root), "backupDir": str(backup), "stage": str(stage),
-            "oldTemp": str(old_temp), "build": record["build"],
-        })
+        atomic_write_json(marker, dict(rollback_base, state="swapping"))
         os.rename(edition, old_temp)
         try:
             os.rename(stage, edition)
         except Exception:
             os.rename(old_temp, edition)
             raise
+        atomic_write_json(marker, dict(rollback_base, state="swapped"))
         validate_baseline_tree(edition, baseline)
+        if shared_audio_fingerprint(web, shared_manifest) != shared_before:
+            fail("shared Cantonese audio root files changed during rollback")
         run_isolation(repo, "check", web)
+        atomic_write_json(marker, dict(rollback_base, state="verified"))
         shutil.rmtree(old_temp, ignore_errors=True)
         marker.unlink()
         (root / "LAST-ROLLBACK-mandarin-release-01").write_text(ts + "\n", encoding="utf-8")
@@ -864,81 +971,177 @@ def rollback(repo, root, record_path, ts):
         raise
 
 
+def _recover_deploy(repo, root, baseline, dm, ts):
+    m = load_json(dm)
+    web = root / "web"
+    edition = web / "courses/mandarin"
+    state = m.get("state")
+    stage = pathlib.Path(m.get("stage", ""))
+    old_temp = pathlib.Path(m.get("oldTemp", ""))
+    backup = pathlib.Path(m.get("backupDir", ""))
+    record_path = backup / "record.json"
+    record = load_json(record_path) if record_path.is_file() else {}
+    candidate = candidate_for_recovery(m, record, repo)
+    broken = web / "courses" / (".mandarin-broken-" + ts)
+
+    def result(state_name, live, detail=None):
+        if not edition.is_dir():
+            fail("recovery would report success with a missing Mandarin edition directory")
+        out = {"mode": "recover", "changed": True, "state": state_name,
+               "live": live, "verified": True}
+        if detail:
+            out.update(detail)
+        return out
+
+    # R-M3: a verified deploy is complete; remove any leftover old tree only
+    # after verifying the installed release tree.
+    if state == "verified":
+        verify_release_installed(edition, repo, root, baseline, candidate)
+        reset_path(old_temp)
+        reset_path(stage)
+        reset_path(broken)
+        dm.unlink()
+        return result("deploy-completed", "release")
+
+    # R-M1: decide from what exists. If the live beginner edition is intact,
+    # clean staging/old leftovers and keep beginner.
+    if edition.is_dir() and edition_is_baseline(edition, baseline):
+        reset_path(stage)
+        reset_path(old_temp)
+        reset_path(broken)
+        if not edition_is_baseline(edition, baseline):
+            fail("recovery cleaned staging but live beginner edition failed verification")
+        dm.unlink()
+        return result("deploy-staging-cleaned" if state in ("staging", "staged") else "deploy-restored",
+                      "beginner")
+
+    # D3/D4/D5: oldTemp is the complete pre-release beginner tree. Restore it
+    # whether the edition is absent (D3) or currently the release/mixed tree
+    # (D4/D5); validate the old tree and the restored live tree before removing
+    # the marker.
+    if old_temp.exists():
+        if not old_temp.is_dir():
+            fail("deploy oldTemp exists but is not a directory")
+        validate_baseline_tree(old_temp, baseline)
+        if edition.exists() or edition.is_symlink():
+            reset_path(broken)
+            os.rename(edition, broken)
+        try:
+            os.rename(old_temp, edition)
+            validate_baseline_tree(edition, baseline)
+        except Exception:
+            if not edition.exists() and broken.exists():
+                os.rename(broken, edition)
+            raise
+        reset_path(stage)
+        reset_path(broken)
+        if not edition_is_baseline(edition, baseline):
+            fail("restored beginner edition failed verification")
+        dm.unlink()
+        return result("deploy-restored", "beginner")
+
+    # No old tree left: if a complete release is live, verify it and finish.
+    if edition.is_dir():
+        verify_release_installed(edition, repo, root, baseline, candidate)
+        reset_path(stage)
+        reset_path(broken)
+        dm.unlink()
+        return result("deploy-completed", "release")
+
+    fail("deploy recovery cannot find a complete live edition (missing course directory); marker left in place")
+
+
+def _recover_rollback(repo, root, baseline, rm, ts):
+    m = load_json(rm)
+    web = root / "web"
+    edition = web / "courses/mandarin"
+    state = m.get("state")
+    stage = pathlib.Path(m.get("stage", ""))
+    old_temp = pathlib.Path(m.get("oldTemp", ""))
+    backup = pathlib.Path(m.get("backupDir", ""))
+    record_path = pathlib.Path(m.get("record", "")) if m.get("record") else backup / "record.json"
+    if not record_path.is_file():
+        record_path = backup / "record.json"
+    record = load_json(record_path) if record_path.is_file() else {}
+    candidate = candidate_for_recovery(m, record, repo)
+    broken = web / "courses" / (".mandarin-broken-" + ts)
+
+    def result(state_name, live, detail=None):
+        if not edition.is_dir():
+            fail("recovery would report success with a missing Mandarin edition directory")
+        out = {"mode": "recover", "changed": True, "state": state_name,
+               "live": live, "verified": True}
+        if detail:
+            out.update(detail)
+        return out
+
+    # R-M2/R4: a rollback that completed its renames has the verified beginner
+    # tree live and the release tree in oldTemp (if cleanup was interrupted).
+    # Remove oldTemp (never put the release back live), validate beginner, then
+    # remove the marker.
+    if edition.is_dir() and edition_is_baseline(edition, baseline):
+        reset_path(old_temp)
+        reset_path(stage)
+        reset_path(broken)
+        validate_baseline_tree(edition, baseline)
+        rm.unlink()
+        return result("rollback-completed", "beginner")
+
+    # R-M2/R3: between the two rollback renames the edition is absent, the
+    # stage is the verified beginner tree and oldTemp is the old release.
+    # Complete the rollback from the stage after validating it, or restore the
+    # release if no stage exists.
+    if not edition.is_dir():
+        if stage.is_dir():
+            validate_baseline_tree(stage, baseline)
+            os.rename(stage, edition)
+            reset_path(old_temp)
+            reset_path(broken)
+            validate_baseline_tree(edition, baseline)
+            rm.unlink()
+            return result("rollback-completed", "beginner")
+        if old_temp.is_dir():
+            os.rename(old_temp, edition)
+            verify_release_installed(edition, repo, root, baseline, candidate)
+            reset_path(stage)
+            reset_path(broken)
+            rm.unlink()
+            return result("rollback-restored", "release")
+        fail("rollback recovery cannot find a complete live edition (missing course directory); marker left in place")
+
+    # R-M2/R1/R2: live is still the installed release (rollback not started or
+    # killed while staging/before the swap). Validate the release, drop the
+    # rollback stage and marker, and leave the release live.
+    try:
+        verify_release_installed(edition, repo, root, baseline, candidate)
+    except SystemExit as e:
+        fail("rollback recovery found a live edition that is neither verified beginner nor verified release: " + str(e))
+    reset_path(stage)
+    reset_path(old_temp)
+    reset_path(broken)
+    if not edition.is_dir():
+        fail("rollback recovery lost the live edition directory")
+    rm.unlink()
+    return result("rollback-staging-cleaned", "release")
+
+
 def recover(repo, root, baseline_path, ts):
     repo = pathlib.Path(repo).resolve()
     root = pathlib.Path(root).resolve()
     baseline = load_json(baseline_path)
-    web = root / "web"
-    edition = web / "courses/mandarin"
     dm = root / MARKER_NAME
     rm = root / ROLLBACK_MARKER_NAME
     if not dm.exists() and not rm.exists():
         print("MANDARIN_CONTENT_RECOVER_NOTHING_TO_DO")
         return {"mode": "recover", "changed": False}
-    if rm.exists():
-        m = load_json(rm)
-        stage = pathlib.Path(m.get("stage", ""))
-        old_temp = pathlib.Path(m.get("oldTemp", ""))
-        if m.get("state") == "staging":
-            if stage.exists():
-                shutil.rmtree(stage, ignore_errors=True)
-            rm.unlink()
-            print("MANDARIN_CONTENT_RECOVERED_ROLLBACK_STAGING")
-            return {"mode": "recover", "changed": True, "state": "rollback-staging-cleaned"}
-        # Rollback swapping: restore original live if old temp still present.
-        if old_temp.exists():
-            if edition.exists():
-                broken = web / "courses" / (".mandarin-broken-" + ts)
-                if broken.exists():
-                    shutil.rmtree(broken, ignore_errors=True)
-                os.rename(edition, broken)
-            os.rename(old_temp, edition)
-            if stage.exists():
-                shutil.rmtree(stage, ignore_errors=True)
-            rm.unlink()
-            validate_baseline_tree(edition, baseline)
-            print("MANDARIN_CONTENT_RECOVERED_ROLLBACK")
-            return {"mode": "recover", "changed": True, "state": "rollback-restored"}
-        fail("rollback marker is in an unrecoverable state")
-    m = load_json(dm)
-    state = m.get("state")
-    stage = pathlib.Path(m.get("stage", ""))
-    old_temp = pathlib.Path(m.get("oldTemp", ""))
-    if state in ("staging", "staged"):
-        if stage.exists():
-            shutil.rmtree(stage, ignore_errors=True)
-        dm.unlink()
-        print("MANDARIN_CONTENT_RECOVERED_DEPLOY_STAGING")
-        return {"mode": "recover", "changed": True, "state": "deploy-staging-cleaned"}
-    if state in ("swapping", "swapped"):
-        if not old_temp.exists():
-            fail("deploy old tree missing; manual inspection required")
-        if edition.exists():
-            broken = web / "courses" / (".mandarin-broken-" + ts)
-            if broken.exists():
-                shutil.rmtree(broken, ignore_errors=True)
-            os.rename(edition, broken)
-        os.rename(old_temp, edition)
-        if stage.exists():
-            shutil.rmtree(stage, ignore_errors=True)
-        broken = web / "courses" / (".mandarin-broken-" + ts)
-        if broken.exists():
-            shutil.rmtree(broken, ignore_errors=True)
-        validate_baseline_tree(edition, baseline)
-        dm.unlink()
-        print("MANDARIN_CONTENT_RECOVERED_DEPLOY")
-        return {"mode": "recover", "changed": True, "state": "deploy-restored"}
-    if state == "verified":
-        # old temp was already removed; verify installed candidate tree.
-        candidate = pathlib.Path(m.get("candidate", ""))
-        if not candidate.is_dir():
-            fail("cannot verify completed deploy without candidate path")
-        cand = validate_candidate(repo, candidate, root, baseline)
-        verify_installed_edition(edition, cand, baseline)
-        dm.unlink()
-        print("MANDARIN_CONTENT_RECOVERED_DEPLOY_COMPLETE")
-        return {"mode": "recover", "changed": True, "state": "deploy-completed"}
-    fail("unknown deploy marker state: " + str(state))
+    if dm.exists() and rm.exists():
+        fail("both deploy and rollback markers exist; manual inspection required")
+    if dm.exists():
+        res = _recover_deploy(repo, root, baseline, dm, ts)
+    else:
+        res = _recover_rollback(repo, root, baseline, rm, ts)
+    print("MANDARIN_CONTENT_RECOVER_LIVE: %s verified=%s" % (res["live"], str(res["verified"]).lower()))
+    return res
 
 
 def smoke(repo, root, baseline_path, port, scheme="https"):
@@ -991,6 +1194,7 @@ def smoke(repo, root, baseline_path, port, scheme="https"):
         ("narration/" + new_lid + ".json", None),
         ("prompt-roles/" + new_lid + ".json", None),
         ("bundles/mandarin-01-day-01.glon", None),
+        ("script-map.json", None),
         ("audio/nar-zh-7bcf262572.mp3", 15000),
         ("audio/word-zoi3-gin3.wav", None),
         ("audio/fsi25c-s-7eb64cceb6.wav", 217396),
@@ -1001,6 +1205,9 @@ def smoke(repo, root, baseline_path, port, scheme="https"):
             fail("smoke: missing " + rel)
         if min_bytes is not None and len(body) < min_bytes:
             fail("smoke: short body " + rel)
+    smap = get_json(base + "script-map.json")
+    if smap.get("schema") != "glon-script-map" or len(smap.get("map") or []) != 30:
+        fail("smoke: script-map.json content")
     # Root English build remains Pilot-12.
     root_ctx = ssl._create_unverified_context()
     req = urllib.request.Request(f"{scheme}://127.0.0.1:{port}/version.js", headers={"Cache-Control": "no-cache"})

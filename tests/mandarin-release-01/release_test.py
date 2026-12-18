@@ -112,6 +112,14 @@ def main():
                    for rel in (f"bundles/{lid}.glon", f"narration/{lid}.json", f"prompt-roles/{lid}.json")))
         expect("candidate audio/ contains manifest only (no duplicated audio in Git)",
                sorted(p.name for p in (cand_ed / "audio").iterdir()) == ["manifest.json"])
+        expect("candidate includes script-map.json identical to root script-map",
+               (cand_ed / "script-map.json").is_file() and
+               sha256(cand_ed / "script-map.json") == sha256(DEPLOY_ROOT / "web/script-map.json") and
+               sha256(cand_ed / "script-map.json") == baseline["rootScriptMap"]["sha256"])
+        expect("candidate shared Cantonese entries are immutable exact root manifest objects",
+               all(e == next(x for x in source_manifest["entries"] if x.get("resourceId") == e["resourceId"])
+                   for e in manifest["entries"]
+                   if not str(e["resourceId"]).startswith("nar-zh-") and e["resourceId"] != "fsi25c-s-7eb64cceb6"))
         expect("candidate has no immutable shared assets/fonts/characters/libs/wasm",
                not (cand_ed / "fonts").exists() and not (cand_ed / "characters").exists() and
                not (cand_ed / "libs").exists() and not list(cand_ed.glob("*.wasm")))
@@ -176,6 +184,17 @@ def main():
         os.chmod(rm, 0o664)
         protected_before = {rel: sha256(p) for rel, p in walk_files(root / "web").items()
                             if not rel.startswith("courses/mandarin/")}
+        root_shared_before = {}
+        for e in manifest["entries"]:
+            if str(e["resourceId"]).startswith("nar-zh-"):
+                continue
+            name = pathlib.PurePosixPath(e["url"]).name
+            pth = root / "web/audio" / name
+            if pth.is_file():
+                st = pth.stat()
+                root_shared_before[name] = (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns,
+                                            protected_before["audio/" + name])
+        root_shared_after_apply = {}
         root_manifest_hash = sha256(root / "web/audio/manifest.json")
         env = dict(os.environ)
         env.update({"DEPLOY_ROOT": str(root), "DEPLOY_PORT": "0", "DEPLOY_UNIT": ""})
@@ -215,9 +234,18 @@ def main():
         expect("rehearsal narration copies independent and complete",
                all((ed / "audio" / (e["resourceId"] + ".mp3")).stat().st_size == int(e["bytes"])
                    for e in installed_manifest["entries"] if str(e["resourceId"]).startswith("nar-zh-")))
+        expect("rehearsal installed edition serves script-map.json with baseline hash",
+               (ed / "script-map.json").is_file() and
+               sha256(ed / "script-map.json") == baseline["rootScriptMap"]["sha256"])
         expect("rehearsal unchanged English/root tree byte-identical",
                {rel: sha256(p) for rel, p in walk_files(root / "web").items()
                 if not rel.startswith("courses/mandarin/")} == protected_before)
+        for name in root_shared_before:
+            pth = root / "web/audio" / name
+            st = pth.stat()
+            root_shared_after_apply[name] = (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, sha256(pth))
+        expect("rehearsal shared Cantonese root audio immutable (same inode, mtime, bytes)",
+               root_shared_after_apply == root_shared_before)
         expect("rehearsal root audio manifest and absence of root clip unchanged",
                sha256(root / "web/audio/manifest.json") == root_manifest_hash and
                not (root / "web/audio/fsi25c-s-7eb64cceb6.wav").exists())
@@ -237,12 +265,17 @@ def main():
         expect("rollback dry-run does not change installed tree", rc == 0 and "dry run" in out)
         rc, out = run(["bash", str(ROLLBACK), ts, "--apply"], env=env)
         expect("rollback apply succeeds", rc == 0 and "MANDARIN_CONTENT_ROLLBACK_OK" in out, out[-500:])
-        expect("rollback restores all 1,102 baseline files exactly",
+        expect("rollback restores all 1,102 baseline files exactly and removes script-map.json",
                {rel: sha256(p) for rel, p in walk_files(ed).items()} ==
-               {rel: info["sha256"] for rel, info in baseline["files"].items()})
-        expect("rollback preserves English/root tree and root audio manifest",
+               {rel: info["sha256"] for rel, info in baseline["files"].items()} and
+               not (ed / "script-map.json").exists())
+        expect("rollback preserves English/root tree and immutable shared audio",
                {rel: sha256(p) for rel, p in walk_files(root / "web").items()
                 if not rel.startswith("courses/mandarin/")} == protected_before and
+               all((root / "web/audio" / n).stat().st_ino == st[1] and
+                   (root / "web/audio" / n).stat().st_mtime_ns == st[3] and
+                   sha256(root / "web/audio" / n) == st[4]
+                   for n, st in root_shared_before.items()) and
                sha256(root / "web/audio/manifest.json") == root_manifest_hash and
                not (root / "web/audio/fsi25c-s-7eb64cceb6.wav").exists())
         rc, out = run([sys.executable, str(ISO), "check", str(root / "web")])
@@ -276,6 +309,30 @@ def main():
                        "--candidate", str(badcand), "--root", str(root), "--baseline", str(BASELINE)])
         expect("tampered candidate rejected by SHA256SUMS", rc != 0 and "SHA256SUMS mismatch" in out, out[-300:])
 
+        # Recompute SHA256SUMS for a candidate that changes an existing shared Cantonese entry:
+        # the immutable-shared-audio guard must still reject it.
+        bad_shared = temp / "badshared"
+        shutil.copytree(CANDIDATE, bad_shared)
+        sp = bad_shared / "web/courses/mandarin/audio/manifest.json"
+        sm = json.loads(sp.read_text(encoding="utf-8"))
+        for e in sm["entries"]:
+            if not str(e["resourceId"]).startswith("nar-zh-") and e["resourceId"] != "fsi25c-s-7eb64cceb6":
+                e["text"] = "rewritten shared recording"
+                break
+        sp.write_text(json.dumps(sm, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        sums_path = bad_shared / "SHA256SUMS"
+        rows = []
+        for line in sums_path.read_text(encoding="utf-8").splitlines():
+            h, rel = line.split("  ", 1)
+            if rel == "web/courses/mandarin/audio/manifest.json":
+                h = sha256(sp)
+            rows.append(h + "  " + rel + "\n")
+        sums_path.write_text("".join(rows), encoding="utf-8")
+        rc, out = run([sys.executable, str(TOOL), "preflight", "--repo", str(ROOT),
+                       "--candidate", str(bad_shared), "--root", str(root), "--baseline", str(BASELINE)])
+        expect("candidate replacing an existing shared Cantonese entry is rejected as immutable",
+               rc != 0 and "shared Cantonese audio is immutable" in out, out[-400:])
+
         # ---- production untouched ----
         expect("production edition tree unchanged by rehearsal",
                {rel: sha256(p) for rel, p in walk_files(DEPLOY_ROOT / "web/courses/mandarin").items()} == prod_edition_state)
@@ -283,16 +340,25 @@ def main():
                (DEPLOY_ROOT / "web/audio/manifest.json").read_bytes() == prod_root_manifest and
                (DEPLOY_ROOT / "web/courses/mandarin/audio/manifest.json").read_bytes() == prod_mandarin_manifest)
 
+        cand_bytes = sum(p.stat().st_size for p in cand_ed.rglob("*") if p.is_file())
+        old_repl_bytes = sum(baseline["files"][rel]["bytes"] for rel in baseline["files"]
+                             if (cand_ed / rel).is_file())
+        new_nar_bytes = sum(int(e["bytes"]) for e in manifest["entries"]
+                            if str(e["resourceId"]).startswith("nar-zh-") and
+                            e["resourceId"] not in set(x["resourceId"] for x in json.loads(
+                                (DEPLOY_ROOT / "web/courses/mandarin/audio/manifest.json").read_text())["entries"]
+                                if str(x["resourceId"]).startswith("nar-zh-")))
         result = {"checks": PASSES, "failed": FAILS,
-                  "apply": {"addedFiles": 132, "replacedFiles": 20, "addedAudioFiles": 2278,
+                  "apply": {"addedFiles": 133, "replacedFiles": 20, "addedAudioFiles": 2278,
                             "audioReused": 173, "narrationCopied": 1162,
-                            "sharedAudioHardlinks": 1195, "editionOnlyAudioCopies": 1},
+                            "sharedAudioHardlinks": 1195, "editionOnlyAudioCopies": 1,
+                            "sharedAudioRootUnchanged": True},
                   "storageAccounting": {
-                      "candidateContentBytes": 6021462,
-                      "newNarrationBytes": 45035136,
+                      "candidateContentBytes": cand_bytes,
+                      "newNarrationBytes": new_nar_bytes,
                       "editionOnlyClipBytes": 217396,
-                      "oldReplacedRetainedInBackupBytes": 570865,
-                      "expectedIncrementalBytes": 6021462 + 45035136 + 217396 + 570865,
+                      "oldReplacedRetainedInBackupBytes": old_repl_bytes,
+                      "expectedIncrementalBytes": cand_bytes + new_nar_bytes + 217396 + old_repl_bytes,
                       "sharedHardlinksNewDataBytes": 0,
                   }}
         report = os.environ.get("MANDARIN_RELEASE_TEST_REPORT")

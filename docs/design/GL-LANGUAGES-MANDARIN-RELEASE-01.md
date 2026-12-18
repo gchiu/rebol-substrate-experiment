@@ -1,14 +1,17 @@
 # GL-LANGUAGES-MANDARIN-RELEASE-01 — content-only complete Mandarin edition release candidate
 
-Date: 2026-12-18
+Date: 2026-12-18/19
 Branch: `mandarin-release-01` (replayed onto accepted `teacher-ui-01` at
-`b211937`; current content/implementation commit on this branch)
+`b211937`; current content/implementation corrections are on this branch)
 Candidate build: `20261218-mandarin-release-01` (Mandarin edition only)
 Course: `yue-for-mandarin-01` → `/courses/mandarin/`
-Status: **content-only release candidate and deployment/recovery procedure
-prepared and verified on isolated copies. NOT deployed, merged or activated
-in production. Independent acceptance and explicit operator approval are
-required before deployment.**
+Status: **48-lesson content and browser upgrade path accepted by Claude's
+independent acceptance (2026-12-19). Targeted corrections for interrupted
+deployment/rollback recovery (all 10 kill points), P1 `script-map.json` 404,
+shared-audio immutability and the pre-existing cross-course quarantine defect
+are complete and re-tested on isolated copies. NOT deployed, merged or
+activated in production. Claude's targeted re-acceptance and explicit
+operator approval are required before deployment.**
 
 ## 1. Finding and scope
 
@@ -47,10 +50,11 @@ manifest or database.
 | Recovery wrapper | `docs/design/mandarin-release-01/deploy/recover-mandarin-content-01.sh` |
 | Deployment/rollback procedure | `docs/design/mandarin-release-01/DEPLOY-ROLLBACK.md` |
 | Committed verified shared clip + additions manifest | `integrations/glon-languages-card-lessons/mandarin/audio/shared/` |
-| Static/rehearsal test (42 checks) | `tests/mandarin-release-01/release_test.py` |
+| Pre-existing cross-course quarantine defect record | `docs/design/GL-LANGUAGES-CROSS-COURSE-QUARANTINE-01.md` |
+| Static/rehearsal test (47 checks) | `tests/mandarin-release-01/release_test.py` |
 | Isolated browser acceptance harness | `tests/mandarin-release-01/browser_acceptance.py` |
-| Browser/audio/offline test (47 checks) | `tests/mandarin-release-01/browser_test.js` |
-| Test/browser evidence | `docs/design/mandarin-release-01/evidence/` |
+| Browser/audio/offline test (48 checks) | `tests/mandarin-release-01/browser_test.js` |
+| Test/browser/recovery evidence | `docs/design/mandarin-release-01/evidence/` |
 
 ## 2. Content-only candidate changes
 
@@ -75,6 +79,12 @@ The candidate commits only mutable content/metadata files, no shell code:
 - **`deploy-meta.json`**: release `GL-LANGUAGES-MANDARIN-RELEASE-01`,
   build `20261218-mandarin-release-01`, 48 lessons, 1,862 cards, 404 target
   expressions, 920 lexicon entries.
+- **`script-map.json`**: the 1,673-byte Simplified/traditional character map
+  copied byte-identically from the root `web/script-map.json` (SHA-256
+  `23746a0a4f50a84478005161e38f3c5387d964794300a87923dfd1bf4685b1a5`,
+  30 map entries), fixing the pre-existing P1 404 on lesson opening. The root
+  script-map is unchanged; the edition now serves the map without an
+  unexpected 404.
 - **Four edition-local cache/build metadata files only**:
   `version.js`, `sw.js`, `preview.html`, `student/index.html`. They are the
   exact production shell files with only the edition build id changed from
@@ -107,6 +117,18 @@ configuration are **not modified** by the candidate or deploy script.
 
 ### Shared audio handling and disk use
 
+- **Immutable shared Cantonese audio policy (N2):** existing root
+  `web/audio/*` recordings are immutable content addressed by name/inode.
+  Release tooling never rewrites or replaces them in place: it snapshots
+  inode/device/size/mtime/SHA-256 of every shared root recording before and
+  after apply/rollback and fails if anything changes; candidate validation
+  rejects changing an existing shared manifest entry or reusing an existing
+  root file under a new id. Any future recording replacement must install a
+  new file name/**new inode** (so existing hard links keep old bytes and
+  editions never mutate each other) and atomically update the root manifest
+  metadata; the edition then hard-links the new inode. `release_test.py`
+  verifies the same inode/mtime/bytes before apply, after apply and after
+  rollback and rejects a candidate that changes an existing shared entry.
 - Shared Cantonese recordings are **not duplicated**. Of the 1,196 shared
   entries, 1,195 are hard links to the target root `web/audio/` files
   (including the pre-existing 80); the 1,195 links add directory entries
@@ -129,11 +151,11 @@ configuration are **not modified** by the candidate or deploy script.
   repository source. All 1,335 narration files end as independent files in
   the installed edition (`st_nlink == 1`).
 - Expected incremental disk on the deployed root:
-  `candidate content 6,021,462 B` + `new narration 45,035,136 B` +
+  `candidate content 6,023,135 B` + `new narration 45,035,136 B` +
   `edition-only clip 217,396 B` + `backup of overwritten old files
-  570,865 B` = **51,844,859 B (~49.4 MiB)**, plus negligible directory
+  570,865 B` = **51,846,532 B (~49.4 MiB)**, plus negligible directory
   blocks. The 1,195 shared Cantonese hard links add 0 audio bytes.
-- The candidate itself is 152 files / 6.2 MB in Git (no audio binaries,
+- The candidate itself is 153 files / 6.2 MB in Git (no audio binaries,
   no duplicated fonts/characters/libs/WASM).
 
 ## 3. Tooling changes
@@ -154,6 +176,18 @@ configuration are **not modified** by the candidate or deploy script.
 - `integrations/glon-languages-card-lessons/mandarin/audio/shared/`:
   committed verified clip plus additions metadata (`schema
   glon-shared-audio-additions`).
+- `docs/design/mandarin-release-01/deploy/mandarin_content_release.py`:
+  `script-map.json` candidate validation/copy, immutable shared audio
+  validation and runtime fingerprinting, `swapping` marker before the first
+  directory rename, rollback marker `swapping`/`swapped`/`verified` ordering,
+  direction-aware recovery for deploy vs rollback, matching-reference
+  validation before marker removal, removal of leftover `.mandarin-pre-*` in
+  the verified state, and recovery output fields `live` (`beginner` /
+  `release`) and `verified: true`. Recovery never removes a marker or reports
+  success when `/courses/mandarin/` is missing.
+- `deploy-mandarin-content-01.sh`: `DEPLOY_PORT` is required when
+  `DEPLOY_ROOT` is not the production root (N4; use `0` for offline
+  rehearsal). Smoke now also checks `/courses/mandarin/script-map.json`.
 
 Candidate was generated read-only against production's web tree:
 
@@ -167,23 +201,24 @@ python3 integrations/glon-languages-card-lessons/tools/build_mandarin_edition.py
   --report docs/design/mandarin-release-01/build-report.json
 ```
 
-## 4. Verification results (2026-12-18, isolated)
+## 4. Verification results (2026-12-18/19, isolated)
 
 All tests ran without modifying production. Production baseline/root manifests
 and Mandarin edition file hashes were verified unchanged before and after.
 
 | Check | Result | Evidence |
 |---|---|---|
-| `tests/mandarin-release-01/release_test.py` | **42/42 PASS**, `MANDARIN_RELEASE_TEST_OK` | `evidence/release-test.json` |
-| `tests/mandarin-release-01/browser_acceptance.py` (`browser_test.js`) | **47/47 PASS**, `MANDARIN_RELEASE_BROWSER_ACCEPTANCE_OK` | `evidence/browser-result.json`, 4 screenshots |
-| Production read-only preflight dry run | `MANDARIN_CONTENT_PREFLIGHT_OK`, no changes | run output/log |
-| Rollback rehearsal | restores all 1,102 baseline files byte-exact | `release_test.py` |
+| `tests/mandarin-release-01/release_test.py` | **47/47 PASS**, `MANDARIN_RELEASE_TEST_OK` (incl. script-map, immutable root shared audio inode/mtime/bytes, rejection of rewritten shared manifest entry) | `evidence/release-test.json`, `evidence/release-test.txt` |
+| `tests/mandarin-release-01/browser_acceptance.py` (`browser_test.js`) | **48/48 PASS**, `MANDARIN_RELEASE_BROWSER_ACCEPTANCE_OK`; zero unexpected HTTP errors incl. script-map/lessons | `evidence/browser-result.json`, `evidence/browser-acceptance.txt`, screenshots |
+| Interrupted deployment/rollback `mr_interrupt.py` (Claude's kept stack/tool, 10 kill points) | **10/10 PASS**, `MR_INTERRUPT PASS` — D1–D6 + R1–R4 all recover to verified beginner/release with no marker or stray `.mandarin-*` | `evidence/mr-interrupt.txt` |
+| Production read-only preflight dry run | `MANDARIN_CONTENT_PREFLIGHT_OK`, no changes | `evidence/production-preflight.txt` |
+| Rollback rehearsal | restores all 1,102 baseline files byte-exact and removes script-map | `release_test.py` |
 | Interrupted-staging recovery | removes stage tree/marker, baseline intact | `release_test.py` |
 | Candidate rebuild reproducibility | identical except `deploy-meta` `builtAt`/`sourceCommit` and `SHA256SUMS` | `release_test.py` |
-| Builder combined validation | `MANDARIN_EDITION_VALIDATION_OK: lessons=48 cards=1862 manifest=2531` | run output |
-| Builder four-lesson validation | `MANDARIN_EDITION_VALIDATION_OK: lessons=4 cards=160 manifest=253` | run output |
+| Builder combined validation | `MANDARIN_EDITION_VALIDATION_OK: lessons=48 cards=1862 manifest=2531` | `evidence/builder-validation.txt` |
+| Builder four-lesson validation | `MANDARIN_EDITION_VALIDATION_OK: lessons=4 cards=160 manifest=253` | `evidence/builder-validation.txt` |
 | `validate_mandarin_lesson.py --course …` | `MANDARIN_VALIDATION_OK` | run output |
-| Frozen S1 | `OK: S1 substrate frozen … all frozen files unchanged` | `./check-frozen-s1.sh` |
+| Frozen S1 | `OK: S1 substrate frozen … all frozen files unchanged` | `evidence/frozen-s1.txt` |
 
 Highlights of isolated browser acceptance (real deployed Pilot-12 shell +
 production account app `9253d0c3…` on loopback, fresh synthetic DB):
@@ -209,6 +244,45 @@ production account app `9253d0c3…` on loopback, fresh synthetic DB):
   `/audio/manifest.json` still has 3,201 entries without the clip, the clip
   is served at `/courses/mandarin/audio/fsi25c-s-7eb64cceb6.wav` with
   217,396 bytes, and `/audio/fsi25c-s-7eb64cceb6.wav` is not present.
+- Edition `script-map.json` is served byte-identically to root (schema
+  `glon-script-map`, 30 entries) and lesson opening produced **no unexpected
+  HTTP 404**; the browser test's old 404 filter was removed and
+  `script-map.json` is requested/checked normally.
+
+### Targeted corrections after Claude's independent acceptance (2026-12-19)
+
+Claude's independent acceptance accepted the 48-lesson content and browser
+upgrade path, but found interrupted recovery passed only 4/10 cases. The
+corrections are confined to `recover()`/marker order and content metadata:
+
+- **R-M1:** deploy writes marker state `swapping` before
+  `rename(edition → .mandarin-pre-TS)`; recovery decides from what exists and
+  restores `oldTemp` when the live edition is absent (D3), instead of
+  deleting the stage and reporting success with a missing course directory.
+- **R-M2:** rollback recovery is direction-aware: rollback `oldTemp` is the
+  release and `stage` is the beginner tree. Not-started rollback drops the
+  stage and keeps the validated release; absent edition completes the
+  rollback from the stage or restores release; completed rollback removes
+  `oldTemp` rather than reinstating release (R2, R3, R4). Validation uses the
+  matching reference (baseline or candidate) and removes the marker only
+  after validation succeeds.
+- **R-M3:** the deploy `verified` state removes a leftover `.mandarin-pre-*`
+  tree after verifying the installed release (D6).
+- **R-M4:** recovery output explicitly states what is live and whether it is
+  verified, e.g. `MANDARIN_CONTENT_RECOVER_LIVE: beginner verified=true`
+  (and JSON fields `"live": "beginner"|"release", "verified": true`).
+- **P1:** `script-map.json` included in the edition candidate (content-only)
+  and validated/smoke-tested; no 404 on lesson opening.
+- **N4:** `DEPLOY_PORT` required when `DEPLOY_ROOT` is not production root.
+- **N2:** shared Cantonese audio explicitly treated as immutable; guard
+  checks described in §2.
+- **P2 / cross-course quarantine:** investigated separately without changing
+  accepted shared sync code; see `GL-LANGUAGES-CROSS-COURSE-QUARANTINE-01.md`
+  (all four reported quarantined saves are duplicate entries for the same
+  phantom cross-course row `cantonese-foundations\u0000mandarin-01-day-01`
+  generated by `snapshot()` parsing foreign/legacy item keys; server refuses
+  with 400 and stores nothing wrongly). English/Mandarin `cloud.js`/`app.js`
+  were not modified in this release.
 
 Pre-existing tests left untouched: `docs/design/class-enrolment-01/candidate`
 and its `SHA256SUMS` are unchanged. The accepted class-enrolment preview has
@@ -219,9 +293,11 @@ and was not modified.
 
 ## 5. Outstanding gates before student pilot
 
-1. **Independent acceptance** of this content-only candidate, deployment
-   procedure and evidence; then **explicit operator approval**. Nothing was
-   deployed or merged by this preparation.
+1. **Claude's targeted re-acceptance** of the recovery/script-map/shared
+   audio corrections (content/browser upgrade already accepted); then
+   **explicit operator approval**. Nothing was deployed or merged by this
+   preparation. The cross-course quarantine defect remains a separate
+   pre-existing client/sync defect to fix outside this content release.
 2. **Teacher review / audio approval** remains required as recorded in
    `docs/design/GL-LANGUAGES-MANDARIN-INTERMEDIATE-02.md` §7: native-speaker
    review of Mandarin explanations/narration and Cantonese recordings,

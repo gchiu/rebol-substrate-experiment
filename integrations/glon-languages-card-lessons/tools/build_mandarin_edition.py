@@ -654,6 +654,10 @@ def build_shell(web_root, staging, derived, lesson_records, course_meta, build_i
     write_text(student / "index.html", student_html.replace("__BUILD__", build_id))
     preview_html = (MANDARIN_UI / "preview.html").read_text(encoding="utf-8").replace("__BUILD__", build_id)
     write_text(staging / "preview.html", preview_html)
+    script_map_src = web_root / "script-map.json"
+    if not script_map_src.is_file():
+        raise ValueError("target web root script-map.json missing: " + str(script_map_src))
+    copy_independent(script_map_src, staging / "script-map.json")
     write_text(staging / "index.html",
                "<!doctype html><html lang=\"zh-Hans\"><head><meta charset=\"utf-8\">"
                "<meta http-equiv=\"refresh\" content=\"0; url=student/\">"
@@ -895,6 +899,10 @@ def write_content_candidate(web_root, candidate_root, derived, course_meta, buil
         write_json(edition / "student/curriculum.json", build_curriculum(course_meta, lesson_records))
         write_json(edition / "lexicon.json", derived["lexicon"])
         write_json(edition / "audio/manifest.json", derived["manifest"])
+        script_map = web_root / "script-map.json"
+        if not script_map.is_file():
+            raise ValueError("target web root script-map.json missing: " + str(script_map))
+        copy_independent(script_map, edition / "script-map.json")
         for rel, text in candidate_shell_metadata(web_root, old_build, build_id).items():
             write_text(edition / rel, text)
         for rec in lesson_records:
