@@ -266,7 +266,7 @@ someone removes it by hand.
   - 418 MB `int/` (ten interruption cases).
 - **VPS free:** 11.3 GB. The stack is stopped and kept, so DeepSeek's recovery fix can be re-tested
   (`mr_interrupt.py` in about 20 minutes, `mr_browser.py` if `recover` changes anything else).
-- **Locally:** about 0.3 GB of Chromium profiles in the scratchpad.
+- **Locally:** 63 MB of Chromium profiles and logs in the scratchpad.
 - **Retirement** will be requested after the re-test.
 
 ## 11. Evidence
