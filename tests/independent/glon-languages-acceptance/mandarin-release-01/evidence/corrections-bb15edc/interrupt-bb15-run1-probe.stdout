@@ -1,0 +1,59 @@
+== D1 deploy: killed while staging (audio links)
+  interrupted: KILLED at os.link 200 (staging) (rc 137); edition now beginner; markers ['DEPLOY-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-PROBE', '.mandarin-stage-T0']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVER_LIVE: beginner verified=true', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "live": "beginner", "mode": "recover", "state": "deploy-staging-cleaned", "verified": true}']
+  after recovery: edition beginner; markers []; stray directories ['.mandarin-pre-PROBE']
+FAIL: D1 deploy: killed while staging (audio links) -> recovered to beginner  {'recover_rc': 0, 'final': 'beginner', 'markers': [], 'stray': ['.mandarin-pre-PROBE'], 'acceptable': ['beginner']}
+  follow-up preflight on the recovered beginner edition: rc 0 dry run: nothing changed
+== D2 deploy: killed after the 'staged' marker, before the swap
+  interrupted: KILLED at after marker state staged (rc 137); edition now beginner; markers ['DEPLOY-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-PROBE', '.mandarin-stage-T1']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVER_LIVE: beginner verified=true', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "live": "beginner", "mode": "recover", "state": "deploy-staging-cleaned", "verified": true}']
+  after recovery: edition beginner; markers []; stray directories ['.mandarin-pre-PROBE']
+FAIL: D2 deploy: killed after the 'staged' marker, before the swap -> recovered to beginner  {'recover_rc': 0, 'final': 'beginner', 'markers': [], 'stray': ['.mandarin-pre-PROBE'], 'acceptable': ['beginner']}
+  follow-up preflight on the recovered beginner edition: rc 0 dry run: nothing changed
+== D3 deploy: killed between the two directory renames
+  interrupted: KILLED at after rename 1 .mandarin-pre-T2 (rc 137); edition now MISSING; markers ['DEPLOY-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-PROBE', '.mandarin-pre-T2', '.mandarin-stage-T2']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVER_LIVE: beginner verified=true', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "live": "beginner", "mode": "recover", "state": "deploy-restored", "verified": true}']
+  after recovery: edition beginner; markers []; stray directories ['.mandarin-pre-PROBE']
+FAIL: D3 deploy: killed between the two directory renames -> recovered to beginner  {'recover_rc': 0, 'final': 'beginner', 'markers': [], 'stray': ['.mandarin-pre-PROBE'], 'acceptable': ['beginner', 'release']}
+  follow-up preflight on the recovered beginner edition: rc 0 dry run: nothing changed
+== D4 deploy: killed after both renames, before the 'swapped' marker
+  interrupted: KILLED at after rename 2 mandarin (rc 137); edition now release; markers ['DEPLOY-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-PROBE', '.mandarin-pre-T3']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVER_LIVE: beginner verified=true', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "live": "beginner", "mode": "recover", "state": "deploy-restored", "verified": true}']
+  after recovery: edition beginner; markers []; stray directories ['.mandarin-pre-PROBE']
+FAIL: D4 deploy: killed after both renames, before the 'swapped' marker -> recovered to beginner  {'recover_rc': 0, 'final': 'beginner', 'markers': [], 'stray': ['.mandarin-pre-PROBE'], 'acceptable': ['beginner', 'release']}
+  follow-up preflight on the recovered beginner edition: rc 0 dry run: nothing changed
+== D5 deploy: killed after the 'swapped' marker, before verification
+  interrupted: KILLED at after marker state swapped (rc 137); edition now release; markers ['DEPLOY-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-PROBE', '.mandarin-pre-T4']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVER_LIVE: beginner verified=true', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "live": "beginner", "mode": "recover", "state": "deploy-restored", "verified": true}']
+  after recovery: edition beginner; markers []; stray directories ['.mandarin-pre-PROBE']
+FAIL: D5 deploy: killed after the 'swapped' marker, before verification -> recovered to beginner  {'recover_rc': 0, 'final': 'beginner', 'markers': [], 'stray': ['.mandarin-pre-PROBE'], 'acceptable': ['beginner', 'release']}
+  follow-up preflight on the recovered beginner edition: rc 0 dry run: nothing changed
+== D6 deploy: killed after 'verified', before the old tree is removed
+  interrupted: KILLED at before removing the old tree (rc 137); edition now release; markers ['DEPLOY-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-PROBE', '.mandarin-pre-T5']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVER_LIVE: release verified=true', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "live": "release", "mode": "recover", "state": "deploy-completed", "verified": true}']
+  after recovery: edition release; markers []; stray directories ['.mandarin-pre-PROBE']
+FAIL: D6 deploy: killed after 'verified', before the old tree is removed -> recovered to release  {'recover_rc': 0, 'final': 'release', 'markers': [], 'stray': ['.mandarin-pre-PROBE'], 'acceptable': ['release']}
+== R1 rollback: killed while staging (restoring files)
+  interrupted: KILLED at atomic_copy_file 3 (staging) (rc 137); edition now release; markers ['ROLLBACK-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-PROBE', '.mandarin-stage-R6']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVER_LIVE: release verified=true', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "live": "release", "mode": "recover", "state": "rollback-staging-cleaned", "verified": true}']
+  after recovery: edition release; markers []; stray directories ['.mandarin-pre-PROBE']
+FAIL: R1 rollback: killed while staging (restoring files) -> recovered to release  {'recover_rc': 0, 'final': 'release', 'markers': [], 'stray': ['.mandarin-pre-PROBE'], 'acceptable': ['release']}
+== R2 rollback: killed after the 'swapping' marker, before the swap
+  interrupted: KILLED at after marker state swapping (rc 137); edition now release; markers ['ROLLBACK-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-PROBE', '.mandarin-stage-R7']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVER_LIVE: release verified=true', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "live": "release", "mode": "recover", "state": "rollback-staging-cleaned", "verified": true}']
+  after recovery: edition release; markers []; stray directories ['.mandarin-pre-PROBE']
+FAIL: R2 rollback: killed after the 'swapping' marker, before the swap -> recovered to release  {'recover_rc': 0, 'final': 'release', 'markers': [], 'stray': ['.mandarin-pre-PROBE'], 'acceptable': ['beginner', 'release']}
+== R3 rollback: killed between the two directory renames
+  interrupted: KILLED at after rename 1 .mandarin-pre-R8 (rc 137); edition now MISSING; markers ['ROLLBACK-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-PROBE', '.mandarin-pre-R8', '.mandarin-stage-R8']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVER_LIVE: beginner verified=true', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "live": "beginner", "mode": "recover", "state": "rollback-completed", "verified": true}']
+  after recovery: edition beginner; markers []; stray directories ['.mandarin-pre-PROBE']
+FAIL: R3 rollback: killed between the two directory renames -> recovered to beginner  {'recover_rc': 0, 'final': 'beginner', 'markers': [], 'stray': ['.mandarin-pre-PROBE'], 'acceptable': ['beginner', 'release']}
+  follow-up preflight on the recovered beginner edition: rc 0 dry run: nothing changed
+== R4 rollback: killed after both renames, before clean-up
+  interrupted: KILLED at after rename 2 mandarin (rc 137); edition now beginner; markers ['ROLLBACK-MANDARIN-INCOMPLETE.json']; stray ['.mandarin-pre-PROBE', '.mandarin-pre-R9']
+  recover rc 0: ['MANDARIN_CONTENT_RECOVER_LIVE: beginner verified=true', 'MANDARIN_CONTENT_RECOVER_OK: {"changed": true, "live": "beginner", "mode": "recover", "state": "rollback-completed", "verified": true}']
+  after recovery: edition beginner; markers []; stray directories ['.mandarin-pre-PROBE']
+FAIL: R4 rollback: killed after both renames, before clean-up -> recovered to beginner  {'recover_rc': 0, 'final': 'beginner', 'markers': [], 'stray': ['.mandarin-pre-PROBE'], 'acceptable': ['beginner']}
+  follow-up preflight on the recovered beginner edition: rc 0 dry run: nothing changed
+RESULT pass=0 fail=10
+MR_INTERRUPT FAIL

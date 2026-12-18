@@ -1,0 +1,44 @@
+MANDARIN-RELEASE-01 corrections re-acceptance, bb15edcf659b9ff468b1c407d0c4a41f46aea554 (2026-12-19)
+Outputs recorded from the runs on the VPS stack ~/.cache/agent-tmp/mr01.sVfv.
+
+== Link accounting after the bb15edc rollback (stage plus interruption copies, find -printf %i)
+same file set and sha256 as the original production copy: True (5609 files)
+files with a link outside stage and the case copies: 0
+files whose links in stage+cases are fewer than their original count: 0
+
+== Deployed bb15edc edition vs deployed 8e8d166 edition (sha256)
+only in bb15edc: web/courses/mandarin/script-map.json   only in 8e8d166: none
+changed: web/courses/mandarin/deploy-meta.json
+
+== Shared-audio guard, negative tests (preflight against int/case-D1-*, a beginner production-like copy;
+   candidate copies with SHA256SUMS recomputed)
+ORIGINAL            MANDARIN_CONTENT_PREFLIGHT_OK
+changed-entry       STOP: shared Cantonese audio is immutable: manifest entry changed for word-zoi3-gin3; replacement requires a new file/resource id and inode
+existing-root-file  STOP: shared Cantonese audio is immutable: replacement must use a new file/inode, not an existing root file: word-zoi3-gin3.wav
+no marker written
+
+== N4
+DEPLOY_ROOT=<test copy>, DEPLOY_PORT unset:
+STOP: DEPLOY_PORT is required when DEPLOY_ROOT is not the production root (use 0 for offline rehearsal)
+
+== script-map.json over HTTP on the stack
+/courses/mandarin/script-map.json 200 sha256 23746a0a4f50a844…
+/script-map.json                  200 sha256 23746a0a4f50a844…
+live production root /script-map.json sha256 23746a0a4f50a844…; live /courses/mandarin/script-map.json 404 (before deployment)
+
+== Quarantine diagnosis
+access.log of the round-one stack, 2453 lines; every 400/413 /api/ response:
+  5 x 400 PUT /api/lesson?lesson=mandarin-01-day-01&course=cantonese-foundations
+glon-cloud-quarantine-v1 in the saved round-one browser profile: every entry
+  {"key":"cantonese-foundations\u0000mandarin-01-day-01","error":"invalid state structure","at":<new timestamp each>}
+  timestamps 2026-12-18T19:57:07Z, 20:03:31Z, 20:04:14Z, 20:10:43Z, …
+cloud.js (unchanged since b211937d): snapshot() lines 1464-1488 (foreign item keys -> lesson ids);
+  quarantine push lines 1445-1453 and 1560-1566 (no de-duplication, q.slice(-20))
+
+== Production, read-only preflight with bb15edc's wrapper
+before: edition mtime 1797487206, markers 0, build 20261216-srs9-pilot-12
+MANDARIN_CONTENT_PREFLIGHT_OK … baselineFiles 1102 … dry run: nothing changed
+after:  identical
+glon-accounts-staging.service: MainPID=5584 NRestarts=0 ActiveState=active
+preflight call graph (12 functions): no write, rename, link, delete or subprocess call
+wrapper default unit: glon-accounts-staging.service, port 9455 (smoke runs in production)

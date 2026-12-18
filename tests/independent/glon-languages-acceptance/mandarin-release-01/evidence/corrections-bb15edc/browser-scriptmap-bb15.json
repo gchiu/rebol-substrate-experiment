@@ -1,0 +1,22 @@
+{
+ "lessons": {
+  "mandarin-01-day-01": "opened",
+  "mandarin-intermediate-25-day-01": "opened",
+  "mandarin-intermediate-30-day-07": "opened"
+ },
+ "script_map_responses": [
+  [
+   200,
+   "/courses/mandarin/script-map.json"
+  ],
+  [
+   200,
+   "/courses/mandarin/script-map.json"
+  ],
+  [
+   200,
+   "/courses/mandarin/script-map.json"
+  ]
+ ],
+ "non_api_errors": []
+}
