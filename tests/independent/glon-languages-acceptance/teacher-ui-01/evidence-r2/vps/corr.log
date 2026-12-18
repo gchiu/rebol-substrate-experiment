@@ -1,0 +1,44 @@
+PASS: C1 students q='\x00': exactly 400 with a JSON error
+PASS: C1 students q='a\x00b': exactly 400 with a JSON error
+PASS: C1 students q='\x00x': exactly 400 with a JSON error
+PASS: C1 students q='x\x00': exactly 400 with a JSON error
+PASS: C1 progress q='\x00': exactly 400 with a JSON error
+PASS: C1 progress q='a\x00b': exactly 400 with a JSON error
+PASS: C1 progress q='\x00x': exactly 400 with a JSON error
+PASS: C1 progress q='x\x00': exactly 400 with a JSON error
+PASS: C2 /api/teacher/students?class_id=abc: 400 'valid class_id required'
+PASS: C2 /api/teacher/students?class_id=0: 400 'valid class_id required'
+PASS: C2 /api/teacher/progress?class_id=abc: 400 'valid class_id required'
+PASS: C2 /api/teacher/progress?class_id=0: 400 'valid class_id required'
+PASS: C2 /api/teacher/students?page=0: 400 with a JSON error
+PASS: C2 /api/teacher/progress?per_page=501: 400 with a JSON error
+PASS: C3 q="O'Brien": 3 rows, equal to the database model
+PASS: C3 q="'": 5 rows, equal to the database model
+PASS: C3 q='100%': 2 rows, equal to the database model
+PASS: C3 q='%': 4 rows, equal to the database model
+PASS: C3 q='50%_off': 2 rows, equal to the database model
+PASS: C3 q='_': 12 rows, equal to the database model
+PASS: C3 q='under_score': 2 rows, equal to the database model
+PASS: C3 q='bang!mark': 2 rows, equal to the database model
+PASS: C3 q='!': 4 rows, equal to the database model
+PASS: C3 q='back\\slash': 2 rows, equal to the database model
+PASS: C3 q='\\': 2 rows, equal to the database model
+PASS: C3 q='say "hi"': 3 rows, equal to the database model
+PASS: C3 q='陳': 17 rows, equal to the database model
+PASS: C3 q='Zoë': 17 rows, equal to the database model
+PASS: C3 q='zoë': 17 rows, equal to the database model
+PASS: C3 q='ZOË': 0 rows, equal to the database model
+PASS: C3 progress q="O'Brien" equals the active-student model (3)
+PASS: C3 progress q='50%_off' equals the active-student model (2)
+PASS: C3 progress q='bang!mark' equals the active-student model (2)
+PASS: C4 page=999999999999999 (15 chars): 200, page 999999999999999, 0 rows
+PASS: C4 page=000000000000002 (15 chars): 200, page 2, 25 rows
+PASS: C4 page=1000000000000000 (16 chars): 400
+PASS: C4 page=0000000000000002 (16 chars): 400
+PASS: C4 page=2 (1 chars): 200, page 2, 25 rows
+PASS: C4 progress per_page=000000000000025 (15 chars): 200
+PASS: C4 progress per_page=0000000000000025 (16 chars): 400
+PASS: C5 48 concurrent requests over 6 different queries: every response identical to its sequential answer
+PASS: service alive after the probe
+RESULT pass=42 fail=0
+TUI_CORR PASS

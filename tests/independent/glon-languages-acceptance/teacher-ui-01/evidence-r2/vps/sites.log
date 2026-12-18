@@ -1,0 +1,2 @@
+SITES corrected: app loads with up to 3 additional func literals; 4 fails (glon: /home/graham/.cache/agent-tmp/tuiacc.sYam/sites/corrected-inside/app-4.glon: ** parse error: too_large | #[func])
+ALL-DONE

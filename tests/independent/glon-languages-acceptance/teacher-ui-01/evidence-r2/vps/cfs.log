@@ -1,0 +1,434 @@
+==== COMPAT
+INFO mode compat-baseline: baseline app 5f2f56bb8e84, db n100.db
+INFO mode compat-candidate: candidate app 9253d0c391be, db n100.db
+PASS: COMPAT N=100 /api/teacher/students: same status (200)
+PASS: COMPAT N=100 /api/teacher/students: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students: same students in the same order (78)
+PASS: COMPAT N=100 /api/teacher/students: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?status=active: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?status=active: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?status=active: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=active: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=active: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=active: same students in the same order (78)
+PASS: COMPAT N=100 /api/teacher/students?status=active: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: same students in the same order (22)
+PASS: COMPAT N=100 /api/teacher/students?status=inactive: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?status=all: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?status=all: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?status=all: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=all: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=all: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=all: same students in the same order (100)
+PASS: COMPAT N=100 /api/teacher/students?status=all: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: same students in the same order (40)
+PASS: COMPAT N=100 /api/teacher/students?class_id=1: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: same students in the same order (12)
+PASS: COMPAT N=100 /api/teacher/students?class_id=none: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: same students in the same order (34)
+PASS: COMPAT N=100 /api/teacher/students?status=all&class_id=none: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: same students in the same order (13)
+PASS: COMPAT N=100 /api/teacher/students?class_id=CZH: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: same status (200)
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: only documented fields added ['course_id', 'matched', 'order', 'page', 'pages', 'per_page', 'q', 'sort']
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: field filter unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: field total unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: field active unchanged
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: same students in the same order (0)
+PASS: COMPAT N=100 /api/teacher/students?status=inactive&class_id=1: every row field identical
+PASS: COMPAT N=100 /api/teacher/students?class_id=0: same status (400)
+PASS: COMPAT N=100 /api/teacher/students?class_id=abc: same status (400)
+PASS: COMPAT N=100 /api/teacher/students?status=bogus: same status (400)
+PASS: COMPAT N=100 /api/teacher/progress: same status (200)
+PASS: COMPAT N=100 /api/teacher/progress: only documented fields added ['matched', 'page', 'pages', 'per_page']
+PASS: COMPAT N=100 /api/teacher/progress: same students in the same order (78)
+PASS: COMPAT N=100 /api/teacher/progress: every row field identical
+PASS: COMPAT N=100 /api/teacher/progress?class_id=1: same status (200)
+PASS: COMPAT N=100 /api/teacher/progress?class_id=1: only documented fields added ['matched', 'page', 'pages', 'per_page']
+PASS: COMPAT N=100 /api/teacher/progress?class_id=1: same students in the same order (40)
+PASS: COMPAT N=100 /api/teacher/progress?class_id=1: every row field identical
+PASS: COMPAT N=100 /api/teacher/progress?class_id=CZH: same status (200)
+PASS: COMPAT N=100 /api/teacher/progress?class_id=CZH: only documented fields added ['matched', 'page', 'pages', 'per_page']
+PASS: COMPAT N=100 /api/teacher/progress?class_id=CZH: same students in the same order (13)
+PASS: COMPAT N=100 /api/teacher/progress?class_id=CZH: every row field identical
+PASS: COMPAT N=100 /api/teacher/progress?course=yue-for-mandarin-01: same status (200)
+PASS: COMPAT N=100 /api/teacher/progress?course=yue-for-mandarin-01: only documented fields added ['matched', 'page', 'pages', 'per_page']
+PASS: COMPAT N=100 /api/teacher/progress?course=yue-for-mandarin-01: same students in the same order (78)
+PASS: COMPAT N=100 /api/teacher/progress?course=yue-for-mandarin-01: every row field identical
+PASS: COMPAT N=100 /api/teacher/progress?course=cantonese-foundations: same status (200)
+PASS: COMPAT N=100 /api/teacher/progress?course=cantonese-foundations: only documented fields added ['matched', 'page', 'pages', 'per_page']
+PASS: COMPAT N=100 /api/teacher/progress?course=cantonese-foundations: same students in the same order (78)
+PASS: COMPAT N=100 /api/teacher/progress?course=cantonese-foundations: every row field identical
+PASS: COMPAT N=100 /api/teacher/progress?class_id=0: same status (400)
+PASS: COMPAT N=100 /api/teacher/progress?class_id=99999: same status (404)
+PASS: COMPAT N=100 /api/teacher/classes: same status (200)
+PASS: COMPAT N=100 /api/teacher/classes: only documented fields added []
+PASS: COMPAT N=100 /api/teacher/classes: field editions unchanged
+PASS: COMPAT N=100 /api/teacher/classes: field classes unchanged
+==== FUNC
+INFO mode func: candidate app 9253d0c391be, db n100.db
+PASS: FUNC {} sort=username asc: all pages = independent result (78), no duplicates or omissions
+PASS: FUNC {} sort=username desc: all pages = independent result (78), no duplicates or omissions
+PASS: FUNC {} sort=display_name asc: all pages = independent result (78), no duplicates or omissions
+PASS: FUNC {} sort=status asc: all pages = independent result (78), no duplicates or omissions
+PASS: FUNC {} sort=class asc: all pages = independent result (78), no duplicates or omissions
+PASS: FUNC {} sort=course asc: all pages = independent result (78), no duplicates or omissions
+PASS: FUNC {} sort=supplementary asc: all pages = independent result (78), no duplicates or omissions
+PASS: FUNC {"status": "all"} sort=username asc: all pages = independent result (100), no duplicates or omissions
+PASS: FUNC {"status": "all"} sort=username desc: all pages = independent result (100), no duplicates or omissions
+PASS: FUNC {"status": "all"} sort=display_name asc: all pages = independent result (100), no duplicates or omissions
+PASS: FUNC {"status": "all"} sort=status asc: all pages = independent result (100), no duplicates or omissions
+PASS: FUNC {"status": "all"} sort=class asc: all pages = independent result (100), no duplicates or omissions
+PASS: FUNC {"status": "all"} sort=course asc: all pages = independent result (100), no duplicates or omissions
+PASS: FUNC {"status": "all"} sort=supplementary asc: all pages = independent result (100), no duplicates or omissions
+PASS: FUNC {"status": "inactive"} sort=username asc: all pages = independent result (22), no duplicates or omissions
+PASS: FUNC {"status": "inactive"} sort=username desc: all pages = independent result (22), no duplicates or omissions
+PASS: FUNC {"status": "inactive"} sort=display_name asc: all pages = independent result (22), no duplicates or omissions
+PASS: FUNC {"status": "inactive"} sort=status asc: all pages = independent result (22), no duplicates or omissions
+PASS: FUNC {"status": "inactive"} sort=class asc: all pages = independent result (22), no duplicates or omissions
+PASS: FUNC {"status": "inactive"} sort=course asc: all pages = independent result (22), no duplicates or omissions
+PASS: FUNC {"status": "inactive"} sort=supplementary asc: all pages = independent result (22), no duplicates or omissions
+PASS: FUNC {"class_id": 1} sort=username asc: all pages = independent result (40), no duplicates or omissions
+PASS: FUNC {"class_id": 1} sort=username desc: all pages = independent result (40), no duplicates or omissions
+PASS: FUNC {"class_id": 1} sort=display_name asc: all pages = independent result (40), no duplicates or omissions
+PASS: FUNC {"class_id": 1} sort=status asc: all pages = independent result (40), no duplicates or omissions
+PASS: FUNC {"class_id": 1} sort=class asc: all pages = independent result (40), no duplicates or omissions
+PASS: FUNC {"class_id": 1} sort=course asc: all pages = independent result (40), no duplicates or omissions
+PASS: FUNC {"class_id": 1} sort=supplementary asc: all pages = independent result (40), no duplicates or omissions
+PASS: FUNC {"class_id": "none"} sort=username asc: all pages = independent result (12), no duplicates or omissions
+PASS: FUNC {"class_id": "none"} sort=username desc: all pages = independent result (12), no duplicates or omissions
+PASS: FUNC {"class_id": "none"} sort=display_name asc: all pages = independent result (12), no duplicates or omissions
+PASS: FUNC {"class_id": "none"} sort=status asc: all pages = independent result (12), no duplicates or omissions
+PASS: FUNC {"class_id": "none"} sort=class asc: all pages = independent result (12), no duplicates or omissions
+PASS: FUNC {"class_id": "none"} sort=course asc: all pages = independent result (12), no duplicates or omissions
+PASS: FUNC {"class_id": "none"} sort=supplementary asc: all pages = independent result (12), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": "none"} sort=username asc: all pages = independent result (34), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": "none"} sort=username desc: all pages = independent result (34), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": "none"} sort=display_name asc: all pages = independent result (34), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": "none"} sort=status asc: all pages = independent result (34), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": "none"} sort=class asc: all pages = independent result (34), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": "none"} sort=course asc: all pages = independent result (34), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": "none"} sort=supplementary asc: all pages = independent result (34), no duplicates or omissions
+PASS: FUNC {"course_id": "yue-for-mandarin-01"} sort=username asc: all pages = independent result (21), no duplicates or omissions
+PASS: FUNC {"course_id": "yue-for-mandarin-01"} sort=username desc: all pages = independent result (21), no duplicates or omissions
+PASS: FUNC {"course_id": "yue-for-mandarin-01"} sort=display_name asc: all pages = independent result (21), no duplicates or omissions
+PASS: FUNC {"course_id": "yue-for-mandarin-01"} sort=status asc: all pages = independent result (21), no duplicates or omissions
+PASS: FUNC {"course_id": "yue-for-mandarin-01"} sort=class asc: all pages = independent result (21), no duplicates or omissions
+PASS: FUNC {"course_id": "yue-for-mandarin-01"} sort=course asc: all pages = independent result (21), no duplicates or omissions
+PASS: FUNC {"course_id": "yue-for-mandarin-01"} sort=supplementary asc: all pages = independent result (21), no duplicates or omissions
+PASS: FUNC {"course_id": "cantonese-foundations"} sort=username asc: all pages = independent result (45), no duplicates or omissions
+PASS: FUNC {"course_id": "cantonese-foundations"} sort=username desc: all pages = independent result (45), no duplicates or omissions
+PASS: FUNC {"course_id": "cantonese-foundations"} sort=display_name asc: all pages = independent result (45), no duplicates or omissions
+PASS: FUNC {"course_id": "cantonese-foundations"} sort=status asc: all pages = independent result (45), no duplicates or omissions
+PASS: FUNC {"course_id": "cantonese-foundations"} sort=class asc: all pages = independent result (45), no duplicates or omissions
+PASS: FUNC {"course_id": "cantonese-foundations"} sort=course asc: all pages = independent result (45), no duplicates or omissions
+PASS: FUNC {"course_id": "cantonese-foundations"} sort=supplementary asc: all pages = independent result (45), no duplicates or omissions
+PASS: FUNC {"q": "tui00"} sort=username asc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "tui00"} sort=username desc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "tui00"} sort=display_name asc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "tui00"} sort=status asc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "tui00"} sort=class asc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "tui00"} sort=course asc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "tui00"} sort=supplementary asc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "TUI00"} sort=username asc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "TUI00"} sort=username desc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "TUI00"} sort=display_name asc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "TUI00"} sort=status asc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "TUI00"} sort=class asc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "TUI00"} sort=course asc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "TUI00"} sort=supplementary asc: all pages = independent result (66), no duplicates or omissions
+PASS: FUNC {"q": "陳大文"} sort=username asc: all pages = independent result (8), no duplicates or omissions
+PASS: FUNC {"q": "陳大文"} sort=username desc: all pages = independent result (8), no duplicates or omissions
+PASS: FUNC {"q": "陳大文"} sort=display_name asc: all pages = independent result (8), no duplicates or omissions
+PASS: FUNC {"q": "陳大文"} sort=status asc: all pages = independent result (8), no duplicates or omissions
+PASS: FUNC {"q": "陳大文"} sort=class asc: all pages = independent result (8), no duplicates or omissions
+PASS: FUNC {"q": "陳大文"} sort=course asc: all pages = independent result (8), no duplicates or omissions
+PASS: FUNC {"q": "陳大文"} sort=supplementary asc: all pages = independent result (8), no duplicates or omissions
+PASS: FUNC {"q": "🙂"} sort=username asc: all pages = independent result (18), no duplicates or omissions
+PASS: FUNC {"q": "🙂"} sort=username desc: all pages = independent result (18), no duplicates or omissions
+PASS: FUNC {"q": "🙂"} sort=display_name asc: all pages = independent result (18), no duplicates or omissions
+PASS: FUNC {"q": "🙂"} sort=status asc: all pages = independent result (18), no duplicates or omissions
+PASS: FUNC {"q": "🙂"} sort=class asc: all pages = independent result (18), no duplicates or omissions
+PASS: FUNC {"q": "🙂"} sort=course asc: all pages = independent result (18), no duplicates or omissions
+PASS: FUNC {"q": "🙂"} sort=supplementary asc: all pages = independent result (18), no duplicates or omissions
+PASS: FUNC {"q": "Ångström"} sort=username asc: all pages = independent result (17), no duplicates or omissions
+PASS: FUNC {"q": "Ångström"} sort=username desc: all pages = independent result (17), no duplicates or omissions
+PASS: FUNC {"q": "Ångström"} sort=display_name asc: all pages = independent result (17), no duplicates or omissions
+PASS: FUNC {"q": "Ångström"} sort=status asc: all pages = independent result (17), no duplicates or omissions
+PASS: FUNC {"q": "Ångström"} sort=class asc: all pages = independent result (17), no duplicates or omissions
+PASS: FUNC {"q": "Ångström"} sort=course asc: all pages = independent result (17), no duplicates or omissions
+PASS: FUNC {"q": "Ångström"} sort=supplementary asc: all pages = independent result (17), no duplicates or omissions
+PASS: FUNC {"q": "%"} sort=username asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "%"} sort=username desc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "%"} sort=display_name asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "%"} sort=status asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "%"} sort=class asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "%"} sort=course asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "%"} sort=supplementary asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "_"} sort=username asc: all pages = independent result (11), no duplicates or omissions
+PASS: FUNC {"q": "_"} sort=username desc: all pages = independent result (11), no duplicates or omissions
+PASS: FUNC {"q": "_"} sort=display_name asc: all pages = independent result (11), no duplicates or omissions
+PASS: FUNC {"q": "_"} sort=status asc: all pages = independent result (11), no duplicates or omissions
+PASS: FUNC {"q": "_"} sort=class asc: all pages = independent result (11), no duplicates or omissions
+PASS: FUNC {"q": "_"} sort=course asc: all pages = independent result (11), no duplicates or omissions
+PASS: FUNC {"q": "_"} sort=supplementary asc: all pages = independent result (11), no duplicates or omissions
+PASS: FUNC {"q": "!"} sort=username asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "!"} sort=username desc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "!"} sort=display_name asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "!"} sort=status asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "!"} sort=class asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "!"} sort=course asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "!"} sort=supplementary asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"q": "'"} sort=username asc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "'"} sort=username desc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "'"} sort=display_name asc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "'"} sort=status asc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "'"} sort=class asc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "'"} sort=course asc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "'"} sort=supplementary asc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "\""} sort=username asc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "\""} sort=username desc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "\""} sort=display_name asc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "\""} sort=status asc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "\""} sort=class asc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "\""} sort=course asc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "\""} sort=supplementary asc: all pages = independent result (5), no duplicates or omissions
+PASS: FUNC {"q": "\\"} sort=username asc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "\\"} sort=username desc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "\\"} sort=display_name asc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "\\"} sort=status asc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "\\"} sort=class asc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "\\"} sort=course asc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "\\"} sort=supplementary asc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "50%_off"} sort=username asc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "50%_off"} sort=username desc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "50%_off"} sort=display_name asc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "50%_off"} sort=status asc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "50%_off"} sort=class asc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "50%_off"} sort=course asc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "50%_off"} sort=supplementary asc: all pages = independent result (2), no duplicates or omissions
+PASS: FUNC {"q": "o'brien"} sort=username asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "o'brien"} sort=username desc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "o'brien"} sort=display_name asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "o'brien"} sort=status asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "o'brien"} sort=class asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "o'brien"} sort=course asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "o'brien"} sort=supplementary asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "長長"} sort=username asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "長長"} sort=username desc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "長長"} sort=display_name asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "長長"} sort=status asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "長長"} sort=class asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "長長"} sort=course asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "長長"} sort=supplementary asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"q": "zzzz-nomatch"} sort=username asc: all pages = independent result (0), no duplicates or omissions
+PASS: FUNC {"q": "zzzz-nomatch"} sort=username desc: all pages = independent result (0), no duplicates or omissions
+PASS: FUNC {"q": "zzzz-nomatch"} sort=display_name asc: all pages = independent result (0), no duplicates or omissions
+PASS: FUNC {"q": "zzzz-nomatch"} sort=status asc: all pages = independent result (0), no duplicates or omissions
+PASS: FUNC {"q": "zzzz-nomatch"} sort=class asc: all pages = independent result (0), no duplicates or omissions
+PASS: FUNC {"q": "zzzz-nomatch"} sort=course asc: all pages = independent result (0), no duplicates or omissions
+PASS: FUNC {"q": "zzzz-nomatch"} sort=supplementary asc: all pages = independent result (0), no duplicates or omissions
+PASS: FUNC {"status": "all", "q": "tui.", "course_id": "cantonese-foundations"} sort=username asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"status": "all", "q": "tui.", "course_id": "cantonese-foundations"} sort=username desc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"status": "all", "q": "tui.", "course_id": "cantonese-foundations"} sort=display_name asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"status": "all", "q": "tui.", "course_id": "cantonese-foundations"} sort=status asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"status": "all", "q": "tui.", "course_id": "cantonese-foundations"} sort=class asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"status": "all", "q": "tui.", "course_id": "cantonese-foundations"} sort=course asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"status": "all", "q": "tui.", "course_id": "cantonese-foundations"} sort=supplementary asc: all pages = independent result (4), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": 3, "q": "1"} sort=username asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": 3, "q": "1"} sort=username desc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": 3, "q": "1"} sort=display_name asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": 3, "q": "1"} sort=status asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": 3, "q": "1"} sort=class asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": 3, "q": "1"} sort=course asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC {"status": "all", "class_id": 3, "q": "1"} sort=supplementary asc: all pages = independent result (3), no duplicates or omissions
+PASS: FUNC paging per_page=25 status=all sort=display_name desc: stable, complete (100)
+PASS: FUNC paging per_page=25 status=all sort=class desc: stable, complete (100)
+PASS: FUNC paging per_page=25 status=all sort=supplementary desc: stable, complete (100)
+PASS: FUNC paging per_page=50 status=all sort=display_name desc: stable, complete (100)
+PASS: FUNC paging per_page=50 status=all sort=class desc: stable, complete (100)
+PASS: FUNC paging per_page=50 status=all sort=supplementary desc: stable, complete (100)
+PASS: FUNC paging per_page=100 status=all sort=display_name desc: stable, complete (100)
+PASS: FUNC paging per_page=100 status=all sort=class desc: stable, complete (100)
+PASS: FUNC paging per_page=100 status=all sort=supplementary desc: stable, complete (100)
+PASS: FUNC page beyond the last: 200, empty, matched still the total
+PASS: FUNC every row's supplementary list matches its active grants
+PASS: FUNC Unicode, 96-byte and quote/backslash display names round-trip exactly
+PASS: FUNC progress default: all 78 active, matched/pages
+PASS: FUNC progress paging complete, no duplicates
+PASS: FUNC progress search (CJK)
+PASS: FUNC progress for a Mandarin class counts only Mandarin lessons
+PASS: FUNC progress course=Mandarin shows 0 for students without Mandarin lessons
+PASS: FUNC create student in a class
+PASS: FUNC new student found by search with its class
+PASS: FUNC new student signs in
+PASS: FUNC save progress
+PASS: FUNC teacher password reset
+PASS: FUNC old password refused after reset
+PASS: FUNC temporary password signs in with must-change
+PASS: FUNC progress blocked until the forced change
+PASS: FUNC forced change succeeds
+PASS: FUNC progress kept after reset and change
+PASS: FUNC edit display name
+PASS: FUNC move to the Mandarin class
+PASS: FUNC course filter follows the move
+PASS: FUNC English progress refused after the move (course isolation)
+PASS: FUNC grant English as supplementary
+PASS: FUNC English readable with the grant
+PASS: FUNC grant shown in the listing
+PASS: FUNC revoke
+PASS: FUNC English refused after revoke
+PASS: FUNC end primary enrolment
+PASS: FUNC now listed as unassigned
+PASS: FUNC disable
+PASS: FUNC disabled student cannot sign in
+PASS: FUNC listed as inactive (quarantined)
+PASS: FUNC enable
+PASS: FUNC re-enabled student signs in
+PASS: FUNC create class
+PASS: FUNC class rename
+PASS: FUNC class archive
+PASS: FUNC class reactivate
+PASS: FUNC backup
+PASS: FUNC action on a row taken from page 3 of a sorted list changes exactly that student
+PASS: FUNC restore it
+==== SEC
+INFO mode sec: candidate app 9253d0c391be, db n100.db
+PASS: SEC /api/teacher/students?page=1&per_page=25 without login: 401
+PASS: SEC /api/teacher/students?page=1&per_page=25 with forged X-Glon-Teacher, no login: 401
+PASS: SEC /api/teacher/progress?per_page=25 without login: 401
+PASS: SEC /api/teacher/progress?per_page=25 with forged X-Glon-Teacher, no login: 401
+PASS: SEC /classroom/teacher.html without login: 401
+PASS: SEC /classroom/teacher.html with forged X-Glon-Teacher, no login: 401
+PASS: SEC /classroom/progress.html without login: 401
+PASS: SEC /classroom/progress.html with forged X-Glon-Teacher, no login: 401
+PASS: SEC backend directly without the trusted header: 403
+PASS: SEC POST /api/teacher/manage with a foreign Origin: 403 (CSRF)
+PASS: SEC POST /api/teacher/manage with a same-site different-port Origin: 403
+PASS: SEC POST /api/teacher/supplementary with a foreign Origin: 403 (CSRF)
+PASS: SEC POST /api/teacher/supplementary with a same-site different-port Origin: 403
+PASS: SEC synthreal2 unchanged after refused POSTs
+PASS: SEC page='0': rejected with 400 JSON error
+PASS: SEC page='-1': rejected with 400 JSON error
+PASS: SEC page='abc': rejected with 400 JSON error
+PASS: SEC page='1.5': rejected with 400 JSON error
+PASS: SEC page=' 1': rejected with 400 JSON error
+PASS: SEC page='1e3': rejected with 400 JSON error
+PASS: SEC page='+1': rejected with 400 JSON error
+PASS: SEC page='%00': rejected with 400 JSON error
+PASS: SEC page='18446744073709551617': rejected with 400 JSON error
+PASS: SEC page='9223372036854775808': rejected with 400 JSON error
+PASS: SEC page='99999999999999999999999': rejected with 400 JSON error
+PASS: SEC service alive after malformed page values
+PASS: SEC per_page='0': rejected with 400 JSON error
+PASS: SEC per_page='-1': rejected with 400 JSON error
+PASS: SEC per_page='501': rejected with 400 JSON error
+PASS: SEC per_page='100000000000': rejected with 400 JSON error
+PASS: SEC per_page='abc': rejected with 400 JSON error
+PASS: SEC per_page='18446744073709551716': rejected with 400 JSON error
+PASS: SEC per_page='1;DROP TABLE students': rejected with 400 JSON error
+PASS: SEC service alive after malformed per_page values
+PASS: SEC sort='bogus': rejected with 400 JSON error
+PASS: SEC sort='username;DROP TABLE students': rejected with 400 JSON error
+PASS: SEC sort='s.id': rejected with 400 JSON error
+PASS: SEC sort='USERNAME': rejected with 400 JSON error
+PASS: SEC sort='username ': rejected with 400 JSON error
+PASS: SEC sort='(SELECT 1)': rejected with 400 JSON error
+PASS: SEC service alive after malformed sort values
+PASS: SEC order='up': rejected with 400 JSON error
+PASS: SEC order='DESC': rejected with 400 JSON error
+PASS: SEC order='asc;--': rejected with 400 JSON error
+PASS: SEC order= (empty) defaults to asc
+PASS: SEC service alive after malformed order values
+PASS: SEC class_id='-5': rejected with 400 JSON error
+PASS: SEC class_id='1 OR 1=1': rejected with 400 JSON error
+PASS: SEC class_id='0x1': rejected with 400 JSON error
+PASS: SEC class_id='1)--': rejected with 400 JSON error
+PASS: SEC service alive after malformed class_id values
+PASS: SEC course_id="x' OR '1'='1": rejected with 400 JSON error
+PASS: SEC course_id='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa': rejected with 400 JSON error
+PASS: SEC course_id="cantonese-foundations'--": rejected with 400 JSON error
+PASS: SEC course_id='../x': rejected with 400 JSON error
+PASS: SEC course_id='é': rejected with 400 JSON error
+PASS: SEC service alive after malformed course_id values
+PASS: SEC status='ACTIVE': rejected with 400 JSON error
+PASS: SEC status="active' OR '1'='1": rejected with 400 JSON error
+PASS: SEC service alive after malformed status values
+PASS: SEC progress page='0': 400
+PASS: SEC progress page='abc': 400
+PASS: SEC progress page='99999999999999999999999': 400
+PASS: SEC progress per_page='0': 400
+PASS: SEC progress per_page='501': 400
+PASS: SEC progress per_page='abc': 400
+PASS: SEC q="' OR '1'='1": 200 with only literal matches (0)
+PASS: SEC progress q="' OR '1'='1": 200, literal
+PASS: SEC q="x' OR 1=1 --": 200 with only literal matches (0)
+PASS: SEC progress q="x' OR 1=1 --": 200, literal
+PASS: SEC q="%' UNION SELECT hash,salt,1,1,1,1,1,1,1,1 FROM students --": 200 with only literal matches (0)
+PASS: SEC progress q="%' UNION SELECT hash,salt,1,1,1,1,1,1,1,1 FROM students --": 200, literal
+PASS: SEC q="'; DROP TABLE students; --": 200 with only literal matches (0)
+PASS: SEC progress q="'; DROP TABLE students; --": 200, literal
+PASS: SEC q="\\' OR 1=1": 200 with only literal matches (0)
+PASS: SEC progress q="\\' OR 1=1": 200, literal
+PASS: SEC q="!' OR 1=1 --": 200 with only literal matches (0)
+PASS: SEC progress q="!' OR 1=1 --": 200, literal
+PASS: SEC q="' ESCAPE '!' OR 1=1 --": 200 with only literal matches (0)
+PASS: SEC progress q="' ESCAPE '!' OR 1=1 --": 200, literal
+PASS: SEC q='%%': 200 with only literal matches (0)
+PASS: SEC progress q='%%': 200, literal
+PASS: SEC q='__': 200 with only literal matches (0)
+PASS: SEC progress q='__': 200, literal
+PASS: SEC q='!!': 200 with only literal matches (0)
+PASS: SEC progress q='!!': 200, literal
+PASS: SEC q='!%': 200 with only literal matches (0)
+PASS: SEC progress q='!%': 200, literal
+PASS: SEC q="''": 200 with only literal matches (0)
+PASS: SEC progress q="''": 200, literal
+PASS: SEC q="a'b'c": 200 with only literal matches (0)
+PASS: SEC progress q="a'b'c": 200, literal
+PASS: SEC q='"); DROP TABLE x;--': 200 with only literal matches (0)
+PASS: SEC progress q='"); DROP TABLE x;--': 200, literal
+PASS: SEC q of 96 bytes accepted
+PASS: SEC q of 96 bytes CJK accepted
+PASS: SEC q=97 bytes: rejected (400) or a valid literal search, never a server error
+PASS: SEC q=invalid UTF-8: rejected (400) or a valid literal search, never a server error
+PASS: SEC q=truncated UTF-8: rejected (400) or a valid literal search, never a server error
+PASS: SEC q=UTF-8 surrogate: rejected (400) or a valid literal search, never a server error
+PASS: SEC q=NUL: rejected (400) or a valid literal search, never a server error
+PASS: SEC q=embedded NUL: rejected (400) or a valid literal search, never a server error
+PASS: SEC service alive after injection and encoding probes
+PASS: SEC schema unchanged after all probes
+PASS: SEC record counts unchanged after all probes
+PASS: SEC display name with quote/backslash: listing is valid JSON and round-trips
+PASS: SEC display name with DEL: listing is valid JSON and round-trips
+RESULT pass=424 fail=0 findings=0
+TUI_ACCEPT PASS
+ALL-DONE

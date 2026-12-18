@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Measure remaining func-site headroom of an app under the deployed runtime (Claude, independent).
 
-usage: tui_sites.py STACK_DIR APP_FILE LABEL
+usage: tui_sites.py STACK_DIR APP_FILE LABEL [MODE]
+
+MODE inside (default): K top-level `name: func [] [ n ]` definitions (4 outer-block cells each; limited by
+  whichever of the site table or the 511-element outer block fills first).
+MODE nested: one top-level `tui-probes: [ func [] [ n ] ... ]` block of K funcs (2 outer cells): function sites only.
+MODE cells: K top-level `name: n` assignments (2 cells each, no func): outer-block element room only.
 
 Func sites are assigned at parse time, one per `func` literal (R0-ARCHITECTURE). The app file is one
 block ending in `app/start ]`; the test inserts K trivial `func` literals inside that block, just before
@@ -23,10 +28,10 @@ import sys
 import time
 import urllib.request
 
-D = pathlib.Path(sys.argv[1]); APP = pathlib.Path(sys.argv[2]); LABEL = sys.argv[3]
+D = pathlib.Path(sys.argv[1]); APP = pathlib.Path(sys.argv[2]); LABEL = sys.argv[3]; MODE = sys.argv[4] if len(sys.argv) > 4 else "inside"
 GLON = "/var/tmp/glon-srs9-runtime/glon-o2"; WEBGLON = "/var/tmp/glon-srs9-runtime/web.glon"
 CERT = "/home/graham/repos/glon-acct-r/tests/https-g1/.cert/server.pem"
-W = D / "sites" / (LABEL + "-inside"); (W / "io").mkdir(parents=True, exist_ok=True)
+W = D / "sites" / (LABEL + "-" + MODE); (W / "io").mkdir(parents=True, exist_ok=True)
 shutil.copyfile(D / "dbs/n100.db", W / "io/accounts.db")
 src = APP.read_text()
 CTX = ssl._create_unverified_context()
@@ -38,7 +43,12 @@ def port():
 
 def tries(k):
     p = port()
-    extra = "".join("tui-site-probe-%d: func [] [ %d ]\n" % (i, i) for i in range(k))
+    if MODE == "nested":
+        extra = ("tui-site-probes: [\n" + "".join("func [] [ %d ]\n" % i for i in range(k)) + "]\n") if k else ""
+    elif MODE == "cells":
+        extra = "".join("tui-cell-probe-%d: %d\n" % (i, i) for i in range(k))
+    else:
+        extra = "".join("tui-site-probe-%d: func [] [ %d ]\n" % (i, i) for i in range(k))
     app = W / ("app-%d.glon" % k)
     body = src.replace("http/listen 9455", "http/listen %d" % p)
     assert body.rstrip().endswith("app/start\n]"), "unexpected app tail"
@@ -82,4 +92,5 @@ while lo + 1 < hi:
         hi = mid
 best = lo
 tail = (W / ("log-%d.txt" % hi)).read_text(errors="replace").strip().splitlines()[-3:]
-print("SITES %s: app loads with up to %d additional func literals; %d fails (%s)" % (LABEL, best, hi, " | ".join(tail)[:200]))
+unit = {"nested": "funcs in one nested block", "cells": "top-level assignments", "inside": "top-level func definitions"}[MODE]
+print("SITES %s %s: app loads with up to %d additional %s; %d fails (%s)" % (LABEL, MODE, best, unit, hi, " | ".join(tail)[:200]))

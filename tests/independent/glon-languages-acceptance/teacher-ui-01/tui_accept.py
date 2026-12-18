@@ -34,7 +34,8 @@ import p12lib as L  # noqa: E402
 D = pathlib.Path(sys.argv[1]); STACK = sys.argv[2]; PHASES = sys.argv[3:]
 S = D / "stage"; DB = S / "private-card-accounts/accounts.db"; RUNS = D / "runs"; RUNS.mkdir(exist_ok=True)
 BASE = D / "base"; DBS = D / "dbs"; DBS.mkdir(exist_ok=True)
-CAND = D / "repo/docs/design/teacher-ui-01/candidate"
+# TUI_CANDIDATE selects another extracted overlay (e.g. the 6a46548e corrections); default is the 9869d40a tree
+CAND = pathlib.Path(os.environ.get("TUI_CANDIDATE", str(D / "repo/docs/design/teacher-ui-01/candidate")))
 SEED = pathlib.Path(__file__).resolve().parent / "tui_seed.py"
 EN, ZH = "cantonese-foundations", "yue-for-mandarin-01"
 SPW = "synthpass1"  # synthetic password of synthreal1, reused by every generated student
@@ -601,9 +602,10 @@ prepare_base()
 for ph in PHASES:
     print("==== " + ph, flush=True)
     {"COMPAT": lambda: compat(100), "COMPAT500": lambda: compat(500), "FUNC": func, "SEC": sec, "SCALE": scale, "LAT": lat, "WORST": worst, "UP": lambda: mode("candidate", seeded(100), "up (left running)"),
+     "UPPILOT12": lambda: mode("baseline", seeded(100), "Pilot-12 production stand-in for the deployment rehearsal (left running)"),
      "UPBASE": lambda: mode("candidate", BASE / "accounts.db", "up with the fresh setup DB, for the Pilot-12 regression probes (left running)")}[ph]()
     save()
-if not {"UP", "UPBASE"} & set(PHASES):
+if not {"UP", "UPBASE", "UPPILOT12"} & set(PHASES):
     stop()
 print("RESULT pass=%(pass)d fail=%(fail)d" % R, "findings=%d" % len(FINDINGS))
 print("TUI_ACCEPT " + ("PASS" if R["fail"] == 0 else "FAIL"))

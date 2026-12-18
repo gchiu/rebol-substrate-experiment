@@ -1,0 +1,29 @@
+PASS: 320 px students page 1 (all four long names present in the data): no horizontal overflow (0 px)
+PASS: 320 px 96 unbroken ASCII: list row fits (row right 292, page width 320, viewport 320)
+PASS: 320 px 96 unbroken ASCII: drawer inside the viewport [0, 320], Close at [16, 70] and tappable
+PASS: 320 px 96 unbroken ASCII: drawer title wraps (no hidden overflow)
+PASS: 320 px 96 unbroken ASCII: drawer shows this student
+PASS: 320 px 96 unbroken ASCII: bottom action 'Grant access' reachable after scrolling the drawer ([28, 150, 527])
+PASS: 320 px 96 unbroken ASCII: Close tap closes the drawer
+PASS: 320 px 32 CJK: list row fits (row right 292, page width 320, viewport 320)
+PASS: 320 px 32 CJK: drawer inside the viewport [0, 320], Close at [16, 70] and tappable
+PASS: 320 px 32 CJK: drawer title wraps (no hidden overflow)
+PASS: 320 px 32 CJK: drawer shows this student
+PASS: 320 px 32 CJK: bottom action 'Grant access' reachable after scrolling the drawer ([28, 150, 527])
+PASS: 320 px 32 CJK: Close tap closes the drawer
+PASS: 320 px 20 CJK + 36 Latin: list row fits (row right 292, page width 320, viewport 320)
+PASS: 320 px 20 CJK + 36 Latin: drawer inside the viewport [0, 320], Close at [16, 70] and tappable
+PASS: 320 px 20 CJK + 36 Latin: drawer title wraps (no hidden overflow)
+PASS: 320 px 20 CJK + 36 Latin: drawer shows this student
+PASS: 320 px 20 CJK + 36 Latin: bottom action 'Grant access' reachable after scrolling the drawer ([28, 150, 528])
+PASS: 320 px 20 CJK + 36 Latin: Close tap closes the drawer
+PASS: 320 px 24 emoji: list row fits (row right 292, page width 320, viewport 320)
+PASS: 320 px 24 emoji: drawer inside the viewport [0, 320], Close at [16, 70] and tappable
+PASS: 320 px 24 emoji: drawer title wraps (no hidden overflow)
+PASS: 320 px 24 emoji: drawer shows this student
+PASS: 320 px 24 emoji: bottom action 'Grant access' reachable after scrolling the drawer ([28, 150, 528])
+PASS: 320 px 24 emoji: Close tap closes the drawer
+PASS: test display names restored (4 students)
+PASS: no console or page errors
+RESULT pass=27 fail=0
+TUI_NARROW PASS

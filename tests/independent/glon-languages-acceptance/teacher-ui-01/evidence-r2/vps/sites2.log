@@ -1,0 +1,7 @@
+SITES baseline nested: app loads with up to 3 additional funcs in one nested block; 4 fails (glon: /home/graham/.cache/agent-tmp/tuiacc.sYam/sites/baseline-nested/app-4.glon: ** resource error: site_table_full | #[func])
+SITES accepted-9869d40a nested: app loads with up to 3 additional funcs in one nested block; 4 fails (glon: /home/graham/.cache/agent-tmp/tuiacc.sYam/sites/accepted-9869d40a-nested/app-4.glon: ** resource error: site_table_full | #[func])
+SITES corrected-6a46548e nested: app loads with up to 6 additional funcs in one nested block; 7 fails (glon: /home/graham/.cache/agent-tmp/tuiacc.sYam/sites/corrected-6a46548e-nested/app-7.glon: ** resource error: site_table_full | #[func])
+SITES baseline cells: app loads with up to 7 additional top-level assignments; 8 fails (glon: /home/graham/.cache/agent-tmp/tuiacc.sYam/sites/baseline-cells/app-8.glon: ** parse error: too_large | #[func])
+SITES accepted-9869d40a cells: app loads with up to 7 additional top-level assignments; 8 fails (glon: /home/graham/.cache/agent-tmp/tuiacc.sYam/sites/accepted-9869d40a-cells/app-8.glon: ** parse error: too_large | #[func])
+SITES corrected-6a46548e cells: app loads with up to 7 additional top-level assignments; 8 fails (glon: /home/graham/.cache/agent-tmp/tuiacc.sYam/sites/corrected-6a46548e-cells/app-8.glon: ** parse error: too_large | #[func])
+ALL-DONE

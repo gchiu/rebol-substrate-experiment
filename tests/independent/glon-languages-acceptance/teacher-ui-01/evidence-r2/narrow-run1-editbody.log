@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "/mnt/d/repos/diagnostics/gpk-2/acct-r/tests/independent/glon-languages-acceptance/teacher-ui-01/tui_narrow.py", line 77, in <module>
+    set_name(t["username"], n)
+  File "/mnt/d/repos/diagnostics/gpk-2/acct-r/tests/independent/glon-languages-acceptance/teacher-ui-01/tui_narrow.py", line 55, in set_name
+    api("/api/teacher/manage?" + urllib.parse.urlencode({"username": username, "action": "edit"}), {"new_username": username, "display_name": name})
+  File "/mnt/d/repos/diagnostics/gpk-2/acct-r/tests/independent/glon-languages-acceptance/teacher-ui-01/tui_narrow.py", line 44, in api
+    with urllib.request.urlopen(req, context=CTX, timeout=60) as r:
+  File "/usr/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/usr/lib/python3.10/urllib/request.py", line 525, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.10/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+  File "/usr/lib/python3.10/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/d/repos/diagnostics/gpk-2/acct-r/tests/independent/glon-languages-acceptance/teacher-ui-01/tui_narrow.py", line 126, in <module>
+    set_name(u, name)
+  File "/mnt/d/repos/diagnostics/gpk-2/acct-r/tests/independent/glon-languages-acceptance/teacher-ui-01/tui_narrow.py", line 55, in set_name
+    api("/api/teacher/manage?" + urllib.parse.urlencode({"username": username, "action": "edit"}), {"new_username": username, "display_name": name})
+  File "/mnt/d/repos/diagnostics/gpk-2/acct-r/tests/independent/glon-languages-acceptance/teacher-ui-01/tui_narrow.py", line 44, in api
+    with urllib.request.urlopen(req, context=CTX, timeout=60) as r:
+  File "/usr/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/usr/lib/python3.10/urllib/request.py", line 525, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.10/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+  File "/usr/lib/python3.10/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error

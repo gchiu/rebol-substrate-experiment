@@ -49,3 +49,18 @@ with `p12stack.sh stop $D`.
 | `evidence/browser.log`, `evidence/browser/` | final browser run and screenshots; `browser-run1..3` are the superseded runs that had test faults |
 | `evidence/privacy.log`, `evidence/privacy-probe.json` | Pilot-09 shared-device privacy run against the candidate |
 | `SHA256SUMS` | checksums of everything above |
+
+## Round 2: corrections `6a46548e` (2026-12-18)
+
+The verdict is in `../reports/GL-LANGUAGES-TEACHER-UI-01-CORRECTIONS-REACCEPTANCE.md`. Set
+`TUI_CANDIDATE=<extracted 6a46548e>/docs/design/teacher-ui-01/candidate` to run any `tui_accept.py` phase
+against the corrected overlay. The stack used `$D/repo-6a46548e`, from `git archive`.
+
+| File | |
+|---|---|
+| `tui_corr.py STACK_DIR` | focused probe for the corrections: NUL 400, error texts, literal searches against the database, the 15-digit paging boundary, concurrent list requests |
+| `tui_narrow.py BASE_URL OUT` | 320 px phone: four 96-byte names, real taps, drawer, Close and Grant reachability |
+| `tui_rehearse.sh STACK_DIR STACK_SCRIPT CAND` | DEPLOYMENT.md rehearsal on a Pilot-12 stand-in (`tui_accept.py UPPILOT12`); substitutions are marked [S1]–[S4] |
+| `tui_sites.py … MODE` | `nested` (function sites only) and `cells` (outer-block elements only), as well as `inside` |
+| `tui_guide_seed.py`, `tui_guide_shots.py` | fictional class and screenshots for `integrations/glon-languages-tutorial/teacher-guide/` |
+| `evidence-r2/` | round-2 logs, 320 px screenshots, rehearsal backup checksums (no database) |

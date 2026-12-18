@@ -1,0 +1,65 @@
+== 2. preflight (read-only)
+PASS: candidate app hash 9253d0c3
+PASS: candidate teacher.html hash 5e6e825d
+PASS: candidate progress.html hash 832b3494
+PASS: stand-in app is the Pilot-12 baseline 5f2f56bb
+PASS: stand-in classic dashboard is the Pilot-12 copy 2e94b7f8
+PASS: no teacher.html before deployment
+-- [S2] procedure's integrity command as written:
+/home/graham/.cache/agent-tmp/p12tools/teacher-ui-01/tui_rehearse.sh: line 66: sqlite3: command not found
+FAIL: [S2] procedure's sqlite3 CLI integrity check cannot run on this host (exit 127) - procedure defect D1
+PASS: [S2] integrity_check via python3 = ok
+INFO pre-deploy counts: students=100 sessions=8 class_enrolments=85 supplementary_course_access=25 student_lessons=243 password_events=0
+INFO [S4] parameterless list before: 200 20308 B
+== 3. backup (procedure commands)
+5f2f56bb8e844c154c032f1ad617af6389217b0a71d02d30a93d94585921f9b4  /home/graham/.cache/agent-tmp/tuiacc.sYam/stage/app9457.glon
+2e94b7f83e6e2e522ab3b7207f42abe29587bf3c5846ce83096fe7e80761da69  /home/graham/.cache/agent-tmp/tuiacc.sYam/stage/web/classroom/progress.html
+5f2f56bb8e844c154c032f1ad617af6389217b0a71d02d30a93d94585921f9b4  /home/graham/.cache/agent-tmp/tuiacc.sYam/r2/backups/teacher-ui-01-20261218T111732Z/app9457.glon.pre
+2e94b7f83e6e2e522ab3b7207f42abe29587bf3c5846ce83096fe7e80761da69  /home/graham/.cache/agent-tmp/tuiacc.sYam/r2/backups/teacher-ui-01-20261218T111732Z/progress.html.pre
+a3d62e6ee1f17b8114307f278fd46a856f39e44816725e4516c1baf2f2271f63  /home/graham/.cache/agent-tmp/tuiacc.sYam/r2/backups/teacher-ui-01-20261218T111732Z/accounts.db
+700 4096 /home/graham/.cache/agent-tmp/tuiacc.sYam/r2/backups/teacher-ui-01-20261218T111732Z
+600 766 /home/graham/.cache/agent-tmp/tuiacc.sYam/r2/backups/teacher-ui-01-20261218T111732Z/SHA256SUMS
+600 176128 /home/graham/.cache/agent-tmp/tuiacc.sYam/r2/backups/teacher-ui-01-20261218T111732Z/accounts.db
+664 132295 /home/graham/.cache/agent-tmp/tuiacc.sYam/r2/backups/teacher-ui-01-20261218T111732Z/app9457.glon.pre
+664 23580 /home/graham/.cache/agent-tmp/tuiacc.sYam/r2/backups/teacher-ui-01-20261218T111732Z/progress.html.pre
+PASS: backup: directory mode 700, database backup integrity ok
+== 4. stage and install the three files (procedure commands)
+PASS: installed app = 9253d0c3
+PASS: installed teacher.html = 5e6e825d
+== 5. [S1] restart and smoke
+started backend 58739 (pid 4186648) edge 33379 (pid 4186696) build 20261216-srs9-pilot-12
+INFO restart (stop+start until the edge answers) took 2.5 s
+PASS: smoke: no halt/site_table_full/bind errors in the backend log since restart
+PASS: smoke: /classroom/teacher.html 200
+PASS: smoke: /classroom/progress.html 200
+PASS: smoke: paged list 200 with legacy and additive fields
+PASS: [S4] smoke: parameterless list has the same students, in the same order, as before deployment
+PASS: smoke: parameterless progress has the same rows as before
+PASS: smoke: progress?per_page=25&page=1 200
+PASS: smoke: NUL q 400
+PASS: smoke: over-long q 400
+PASS: smoke: overflow page 400
+PASS: smoke: per_page 501 400
+200 200
+PASS: smoke: student sign-in and save
+PASS: smoke: integrity ok
+INFO post-deploy counts: students=100 sessions=9 class_enrolments=85 supplementary_course_access=25 student_lessons=244 password_events=0
+PASS: smoke: only the smoke save added rows (students/sessions/enrolments/grants unchanged)
+PASS: backup unchanged after deployment
+== 6. rollback (procedure commands; [S3] move instead of rm)
+started backend 60265 (pid 4186810) edge 60741 (pid 4186864) build 20261216-srs9-pilot-12
+INFO rollback restart took 4.0 s
+PASS: rollback: app = Pilot-12 5f2f56bb
+PASS: rollback: progress.html = 2e94b7f8
+PASS: rollback: teacher.html absent (kept in the backup)
+PASS: rollback: classic dashboard 200
+PASS: rollback: /classroom/teacher.html no longer served (404)
+PASS: rollback: parameterless list equals the pre-deployment answer
+200 200
+PASS: rollback: student sign-in and save
+PASS: rollback: the deployment-time save is still there (no data rollback)
+PASS: rollback: integrity ok
+PASS: rollback: no halt/site errors in the backend log
+INFO backup directory: /home/graham/.cache/agent-tmp/tuiacc.sYam/r2/backups/teacher-ui-01-20261218T111732Z
+RESULT pass=35 fail=1
+TUI_REHEARSE FAIL
