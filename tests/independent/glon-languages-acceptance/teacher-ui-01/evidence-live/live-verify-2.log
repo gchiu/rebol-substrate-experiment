@@ -1,0 +1,44 @@
+PASS: A no login: /classroom/teacher.html -> 401
+PASS: A forged X-Glon-Teacher, no login: /classroom/teacher.html -> 401
+PASS: A teacher login: /classroom/teacher.html -> 200
+PASS: A no login: /classroom/progress.html -> 401
+PASS: A forged X-Glon-Teacher, no login: /classroom/progress.html -> 401
+PASS: A teacher login: /classroom/progress.html -> 200
+PASS: A no login: /api/teacher/students?per_page=1 -> 401
+PASS: A forged X-Glon-Teacher, no login: /api/teacher/students?per_page=1 -> 401
+PASS: A teacher login: /api/teacher/students?per_page=1 -> 200
+PASS: A backend direct without the trusted header -> 403
+PASS: A teacher POST with a foreign Origin -> 403
+PASS: B /student/ -> 200
+PASS: B /courses/mandarin/student/ -> 200
+PASS: B /student/tutorial.html -> 200
+PASS: B /student/tutorial.html unchanged (sha256 35917a0e71f3bea6…)
+PASS: B /courses/mandarin/student/tutorial.html -> 200
+PASS: B /courses/mandarin/student/tutorial.html unchanged (sha256 a8c2b8c584015ace…)
+PASS: B /version.js build 20261216-srs9-pilot-12
+PASS: C new list API: 200, matched == total accounts (260)
+PASS: C default view: the active students (5)
+PASS: C both course editions listed
+PASS: C an active Cantonese class exists (English (default))
+INFO active classes: [('English (default)', 'cantonese-foundations')] (Mandarin is reached by supplementary grant in production)
+PASS: D create disposable tuilive-eacb in English (default)
+PASS: D grant tuilive-eacb supplementary access to yue-for-mandarin-01
+PASS: D tuilive-eacb signs in
+PASS: D session shows the Mandarin grant
+PASS: D tuilive-eacb saves a lesson in cantonese-foundations
+PASS: D tuilive-eacb reads the cantonese-foundations lesson back
+PASS: D tuilive-eacb saves a lesson in yue-for-mandarin-01
+PASS: D tuilive-eacb reads the yue-for-mandarin-01 lesson back
+PASS: D new interface lists tuilive-eacb in English (default) with the Mandarin grant
+PASS: D progress (new paged API) shows tuilive-eacb with completed lessons
+PASS: D classic dashboard API shows tuilive-eacb
+PASS: D revoke the disposable Mandarin grant
+PASS: D disable (quarantine) tuilive-eacb
+PASS: D after disable the old cookie is signed out (/api/session student null)
+PASS: D after disable the old cookie cannot sync (401)
+PASS: D after disable the old cookie cannot save (401/403)
+PASS: D after disable sign-in is refused
+PASS: D all disposable accounts quarantined: {'tuilive-eacb': 'quarantined', 'tuilive-en-9707': 'quarantined'}
+PASS: E active student list unchanged by the checks (5)
+RESULT pass=41 fail=0
+TUI_LIVE PASS

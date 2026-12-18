@@ -1,0 +1,11 @@
+student 247: unchanged
+student 248: unchanged
+student 249: unchanged
+student 250: unchanged
+student 254: unchanged
+counts before {'class_enrolments': 7, 'password_events': 12, 'sessions': 1548, 'student_lessons': 17856, 'students': 259, 'supplementary_course_access': 3}
+counts after  {'class_enrolments': 9, 'password_events': 12, 'sessions': 1550, 'student_lessons': 17859, 'students': 261, 'supplementary_course_access': 4}
+status before {'active': 5, 'archived': 224, 'quarantined': 30} after {'active': 5, 'archived': 224, 'quarantined': 32}; integrity ok -> ok
+RECORDS OK: every genuine-account difference is student activity or a recorded teacher action
+disposable 286 tuilive-eacb quarantined open sessions 0 grants [('yue-for-mandarin-01', 'revoked')]
+disposable 285 tuilive-en-9707 quarantined open sessions 0 grants []

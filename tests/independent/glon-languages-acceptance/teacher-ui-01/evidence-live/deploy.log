@@ -1,0 +1,65 @@
+== 2026-12-18T12:02:43Z TEACHER-UI-01 deployment of b211937d8e5db3c67639eedf8c8e7a5e866b8686, stamp 20261218T120243Z
+== records snapshot before (private)
+snapshot: 5 genuine accounts, integrity ok, counts {'students': 259, 'sessions': 1548, 'class_enrolments': 7, 'supplementary_course_access': 3, 'student_lessons': 17856, 'password_events': 12}
+== 2. preflight
+MainPID=3873803
+NRestarts=0
+ExecStart={ path=/var/tmp/glon-srs9-runtime/glon-o2 ; argv[]=/var/tmp/glon-srs9-runtime/glon-o2 --http-bridge --host-bridge native --http-cert /home/graham/repos/glon-acct-r/tests/https-g1/.cert/server.pem --http-bind 127 …
+ActiveState=active
+MainPID 3873803 cwd /var/tmp/glon-card-accounts-stage
+LISTEN 0      200        127.0.0.1:9455       0.0.0.0:*    pid=3873803
+9253d0c391be154ded5cac3f3b6cbf3562d323897b62fb611a58cd700e93cca4  /home/graham/.cache/agent-tmp/tuilive.UkHR/cand/docs/design/teacher-ui-01/candidate/app9457.glon
+5e6e825db5e0ab55c0a3158a8b0574e277b5e1632015a971364486deb3f87167  /home/graham/.cache/agent-tmp/tuilive.UkHR/cand/docs/design/teacher-ui-01/candidate/web/classroom/teacher.html
+832b3494c48382002e685ad79f5faa9ee8ef434f4f585ca52db36592bb3d7a10  /home/graham/.cache/agent-tmp/tuilive.UkHR/cand/docs/design/teacher-ui-01/candidate/web/classroom/progress.html
+5f2f56bb8e844c154c032f1ad617af6389217b0a71d02d30a93d94585921f9b4  /var/tmp/glon-card-accounts-stage/app9457.glon
+2e94b7f83e6e2e522ab3b7207f42abe29587bf3c5846ce83096fe7e80761da69  /var/tmp/glon-card-accounts-stage/web/classroom/progress.html
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        40G   26G   12G  69% /
+/dev/sda1        40G   26G   12G  69% /
+graham:graham 664 1 /var/tmp/glon-card-accounts-stage/app9457.glon
+graham:graham 664 1 /var/tmp/glon-card-accounts-stage/web/classroom/progress.html
+integrity_check: ok
+== 3. backup
+5f2f56bb8e844c154c032f1ad617af6389217b0a71d02d30a93d94585921f9b4  /var/tmp/glon-card-accounts-stage/app9457.glon
+2e94b7f83e6e2e522ab3b7207f42abe29587bf3c5846ce83096fe7e80761da69  /var/tmp/glon-card-accounts-stage/web/classroom/progress.html
+5f2f56bb8e844c154c032f1ad617af6389217b0a71d02d30a93d94585921f9b4  /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/app9457.glon.pre
+2e94b7f83e6e2e522ab3b7207f42abe29587bf3c5846ce83096fe7e80761da69  /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/progress.html.pre
+a57869adb96f75e9cd017b9d0a58d697a9e68d059d37b0997f34d2f88abb37a0  /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/accounts.db
+464935cdd5dbcebcb79f6441b2b7a1c0d76e892ec073ed17687c870880b1040d  /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/teacher-students.before.json
+8416651e87d450b9904c968c0c68717c1d430d7b8c18f2500d92fe8c8895194a  /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/teacher-progress.before.json
+700 4096 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z
+600 1011 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/SHA256SUMS
+600 27500544 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/accounts.db
+664 132295 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/app9457.glon.pre
+664 23580 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/progress.html.pre
+600 1301 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/teacher-progress.before.json
+600 1558 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/teacher-students.before.json
+== 4. stage and install
+DEPLOY_T0=1797595381 (2026-12-18T12:03:01Z)
+9253d0c391be154ded5cac3f3b6cbf3562d323897b62fb611a58cd700e93cca4  /var/tmp/glon-card-accounts-stage/app9457.glon
+832b3494c48382002e685ad79f5faa9ee8ef434f4f585ca52db36592bb3d7a10  /var/tmp/glon-card-accounts-stage/web/classroom/progress.html
+5e6e825db5e0ab55c0a3158a8b0574e277b5e1632015a971364486deb3f87167  /var/tmp/glon-card-accounts-stage/web/classroom/teacher.html
+== 5. restart and smoke
+MainPID=3873803
+NRestarts=0
+ActiveState=active
+active
+restart to /student/ 200: 3.9 s
+MainPID=5584
+NRestarts=0
+ActiveState=active
+PASS: 1 service log since deploy: no halt/site/SQLite/bind errors (0)
+teacher listings before/after identical (legacy fields/rows)
+PASS: 4 teacher listings before/after (legacy fields and rows) (0)
+PASS: 2 /classroom/teacher.html with teacher auth (200)
+PASS: 2 /classroom/progress.html with teacher auth (200)
+PASS: 3 paged students list (200)
+PASS: 3 paged progress (200)
+PASS: 3 NUL q rejected (400)
+PASS: 3 overflow page rejected (400)
+PASS: 3 per_page 501 rejected (400)
+PASS: 6 integrity_check (0)
+PASS: 6 backup database unchanged (0)
+BACKUP=/home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z
+DEPLOY_SMOKE fails=0
+TUI_DEPLOY PASS

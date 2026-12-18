@@ -1,0 +1,28 @@
+5f2f56bb8e844c154c032f1ad617af6389217b0a71d02d30a93d94585921f9b4  /var/tmp/glon-card-accounts-stage/app9457.glon
+2e94b7f83e6e2e522ab3b7207f42abe29587bf3c5846ce83096fe7e80761da69  /var/tmp/glon-card-accounts-stage/web/classroom/progress.html
+5f2f56bb8e844c154c032f1ad617af6389217b0a71d02d30a93d94585921f9b4  /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/app9457.glon.pre
+2e94b7f83e6e2e522ab3b7207f42abe29587bf3c5846ce83096fe7e80761da69  /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/progress.html.pre
+a57869adb96f75e9cd017b9d0a58d697a9e68d059d37b0997f34d2f88abb37a0  /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/accounts.db
+464935cdd5dbcebcb79f6441b2b7a1c0d76e892ec073ed17687c870880b1040d  /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/teacher-students.before.json
+8416651e87d450b9904c968c0c68717c1d430d7b8c18f2500d92fe8c8895194a  /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/teacher-progress.before.json
+700 4096 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z
+600 1011 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/SHA256SUMS
+600 27500544 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/accounts.db
+664 132295 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/app9457.glon.pre
+664 23580 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/progress.html.pre
+600 1301 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/teacher-progress.before.json
+600 1558 /home/graham/glon-languages/backups/teacher-ui-01-20261218T120243Z/teacher-students.before.json
+55240b7a169f94ea02344c02591c7d8d918d2e475a449ff82b4dc26a0e0be256  teacher-progress.after.json
+4671ac1d6dfa9cf794699c3ed3b0b03679b7829c204366feb3b4b1fd94140ca8  teacher-students.after.json
+total 27044
+drwx------ 2 graham graham     4096 Dec 18 12:03 .
+drwxr-xr-x 9 graham graham     4096 Dec 18 12:02 ..
+-rw------- 1 graham graham     1011 Dec 18 12:03 SHA256SUMS
+-rw------- 1 graham graham      655 Dec 18 12:03 STAT
+-rw------- 1 graham graham 27500544 Dec 18 12:02 accounts.db
+-rw-rw-r-- 1 graham graham   132295 Dec 17 05:59 app9457.glon.pre
+-rw-rw-r-- 1 graham graham    23580 Dec 17 06:00 progress.html.pre
+-rw-r--r-- 1 graham graham     1347 Dec 18 12:03 teacher-progress.after.json
+-rw------- 1 graham graham     1301 Dec 18 12:03 teacher-progress.before.json
+-rw-r--r-- 1 graham graham     1658 Dec 18 12:03 teacher-students.after.json
+-rw------- 1 graham graham     1558 Dec 18 12:02 teacher-students.before.json

@@ -64,3 +64,16 @@ against the corrected overlay. The stack used `$D/repo-6a46548e`, from `git arch
 | `tui_sites.py … MODE` | `nested` (function sites only) and `cells` (outer-block elements only), as well as `inside` |
 | `tui_guide_seed.py`, `tui_guide_shots.py` | fictional class and screenshots for `integrations/glon-languages-tutorial/teacher-guide/` |
 | `evidence-r2/` | round-2 logs, 320 px screenshots, rehearsal backup checksums (no database) |
+
+## Live deployment (2026-12-18, `b211937d`)
+
+Report: `../reports/GL-LANGUAGES-TEACHER-UI-01-LIVE-DEPLOYMENT.md`. Every script reads the teacher login from
+`~/.config/glon/learn-teacher.env` into memory and never writes it out.
+
+| File | Purpose |
+|---|---|
+| `tui_deploy_live.sh WORKDIR` | Runs on the VPS. Executes `DEPLOYMENT.md` at `b211937d` (preflight, backup, D3 capture, install, restart, 11 smoke checks). Deviations are marked [L1]–[L3]. |
+| `tui_live_records.py snapshot / compare` | Read-only snapshot of the genuine (active) students' rows. The comparison sorts each difference into student activity, a recorded teacher action or unexplained. Snapshots are private and stay on the VPS. |
+| `tui_live_verify.py` | Runs on the VPS against public HTTPS: teacher authentication, both editions and tutorials, the new APIs, and one disposable student (Cantonese class plus a Mandarin grant) that is quarantined at the end. |
+| `tui_live_browser.py` | Runs locally: one Chromium at 1280 and 320 px, read-only, saving no screenshots. |
+| `evidence-live/` | Deployment, verification, records and browser logs, plus the backup `SHA256SUMS` and `STAT` |

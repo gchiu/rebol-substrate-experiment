@@ -1,0 +1,16 @@
+PASS: 1280 px teacher.html: overview loads, no 'Failed'
+PASS: 1280 px Students section lists the 5 active students
+PASS: 1280 px no horizontal overflow
+PASS: 1280 px Manage panel opens within the viewport
+PASS: 1280 px teacher.html: no console errors or failed requests
+PASS: 1280 px classic progress.html loads without 'Failed'
+PASS: 1280 px progress.html: no console errors or failed requests
+PASS: 320 px teacher.html: overview loads, no 'Failed'
+PASS: 320 px Students section lists the 5 active students
+PASS: 320 px no horizontal overflow
+PASS: 320 px Manage panel opens within the viewport
+PASS: 320 px teacher.html: no console errors or failed requests
+PASS: 320 px classic progress.html loads without 'Failed'
+PASS: 320 px progress.html: no console errors or failed requests
+RESULT pass=14 fail=0
+TUI_LIVE_BROWSER PASS

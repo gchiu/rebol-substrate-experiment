@@ -1,0 +1,34 @@
+PASS: A no login: /classroom/teacher.html -> 401
+PASS: A forged X-Glon-Teacher, no login: /classroom/teacher.html -> 401
+PASS: A teacher login: /classroom/teacher.html -> 200
+PASS: A no login: /classroom/progress.html -> 401
+PASS: A forged X-Glon-Teacher, no login: /classroom/progress.html -> 401
+PASS: A teacher login: /classroom/progress.html -> 200
+PASS: A no login: /api/teacher/students?per_page=1 -> 401
+PASS: A forged X-Glon-Teacher, no login: /api/teacher/students?per_page=1 -> 401
+PASS: A teacher login: /api/teacher/students?per_page=1 -> 200
+PASS: A backend direct without the trusted header -> 403
+PASS: A teacher POST with a foreign Origin -> 403
+PASS: B /student/ -> 200
+PASS: B /courses/mandarin/student/ -> 200
+PASS: B /student/tutorial.html -> 200
+PASS: B /student/tutorial.html unchanged (sha256 35917a0e71f3bea6…)
+PASS: B /courses/mandarin/student/tutorial.html -> 200
+PASS: B /courses/mandarin/student/tutorial.html unchanged (sha256 a8c2b8c584015ace…)
+PASS: B /version.js build 20261216-srs9-pilot-12
+PASS: C new list API: 200, matched == total accounts (259)
+PASS: C default view: the active students (5)
+PASS: C both course editions listed
+FAIL: C an active class exists for each edition [('English (default)', 'cantonese-foundations')]
+PASS: D create disposable tuilive-en-9707 in English (default)
+PASS: D tuilive-en-9707 signs in
+PASS: D tuilive-en-9707 saves a lesson in cantonese-foundations
+PASS: D tuilive-en-9707 reads the lesson back
+PASS: D new interface lists tuilive-en-9707 in English (default) / cantonese-foundations
+PASS: D progress shows tuilive-en-9707 with 1 completed lesson
+PASS: D disable (quarantine) tuilive-en-9707
+FAIL: D tuilive-en-9707's session is revoked after disable 
+PASS: D disposable accounts quarantined: {'tuilive-en-9707': 'quarantined'}
+PASS: E active student list unchanged by the checks (5)
+RESULT pass=30 fail=2
+TUI_LIVE FAIL

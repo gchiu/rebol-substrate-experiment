@@ -1,11 +1,17 @@
 # Teacher guide — Glon Languages teacher administration
 
-This guide covers the teacher page at **`/classroom/teacher.html`** (TEACHER-UI-01). Students in the
-pictures are fictional.
+This guide covers the teacher page **https://learn.tungjung.nz/classroom/teacher.html** (TEACHER-UI-01,
+live since 2026-12-18). Students in the pictures are fictional.
 
-> **Availability:** this page goes live only after the operator deploys TEACHER-UI-01. Until then, use the
-> classic dashboard at `/classroom/progress.html`. After deployment, the classic dashboard stays available
-> through the **Classic dashboard** link at the top right.
+The classic dashboard is still at https://learn.tungjung.nz/classroom/progress.html, also reachable through
+the **Classic dashboard** link at the top right.
+
+> **Mandarin speakers.** The classroom currently has one class, *English (default)*, which follows the
+> Cantonese course. Students who also study the Mandarin-speaker edition get it as **supplementary course
+> access** (section 2), not through a separate class.
+
+This is the authoritative teacher guide. Other copies, such as `docs/design/teacher-ui-01/teacher-guide/`
+on the `teacher-ui-01` branch, are design-time drafts.
 
 Sign in with your usual teacher login. The page has four sections, listed on the left (along the top on a
 phone): **Overview**, **Students**, **Classes** and **Progress**.
