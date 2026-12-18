@@ -12,6 +12,7 @@ app and web tree, synthetic database) and `../pilot12/p12lib.py`.
 | `mr_browser.py pre/presnap/post/rolledback EDGE PROFILE WORK CREDS` | local | One Chromium with a persistent profile through a fixed `http://localhost:8497` proxy: a real returning browser across the upgrade and the rollback |
 | `mr_interrupt.py STACK [CASE…]` | VPS | Ten kill points in the candidate's `apply()`/`rollback()` (`os._exit`), then the candidate's `recover`; classifies the edition as beginner, release, missing or mixed |
 | `mr_scriptmap.py EDGE CREDS OUT` | local | One headless Chromium, fresh profile: sign in, open a beginner and two intermediate lessons, record every `script-map.json` response and non-API error |
+| `mr_live.py OUT` | local | Live check after deployment: one disposable student (Cantonese class plus Mandarin grant, random in-memory password) opens three lessons in one headless Chromium, then is disabled with the grant revoked |
 | `evidence/` | | Logs from every run, including the corrected harness errors; `corrections-bb15edc/` for the second round |
 
 **Order of a full run:**
@@ -29,3 +30,4 @@ app and web tree, synthetic database) and `../pilot12/p12lib.py`.
 sure `DIR/stage` holds the beginner edition (roll back first if needed), then run `mr_interrupt.py DIR`.
 
 Second round (`bb15edc`): `../reports/GL-LANGUAGES-MANDARIN-RELEASE-01-CORRECTIONS-REACCEPTANCE.md`.
+Live deployment (`bb15edc`, 2026-12-18T22:45:51Z): `../reports/GL-LANGUAGES-MANDARIN-RELEASE-01-LIVE-DEPLOYMENT.md`.

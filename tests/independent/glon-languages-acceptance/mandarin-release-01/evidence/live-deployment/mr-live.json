@@ -1,0 +1,109 @@
+{
+ "checks": [
+  [
+   "PASS",
+   "teacher API reachable; 5 active students before"
+  ],
+  [
+   "PASS",
+   "an active Cantonese class exists"
+  ],
+  [
+   "PASS",
+   "create disposable mrlive-4a61 in English (default)"
+  ],
+  [
+   "PASS",
+   "grant mrlive-4a61 Mandarin supplementary access"
+  ],
+  [
+   "PASS",
+   "Mandarin page shows build 20261218-mandarin-release-01"
+  ],
+  [
+   "PASS",
+   "two main units listed"
+  ],
+  [
+   "PASS",
+   "lesson mandarin-01-day-01 opens with a card"
+  ],
+  [
+   "PASS",
+   "lesson mandarin-intermediate-25-day-01 opens with a card"
+  ],
+  [
+   "PASS",
+   "lesson mandarin-intermediate-30-day-07 opens with a card"
+  ],
+  [
+   "PASS",
+   "script-map.json requested and always 200"
+  ],
+  [
+   "PASS",
+   "no non-API error (404, page or console error)"
+  ],
+  [
+   "PASS",
+   "no API error"
+  ],
+  [
+   "PASS",
+   "revoke the disposable Mandarin grant"
+  ],
+  [
+   "PASS",
+   "disable (quarantine) mrlive-4a61"
+  ],
+  [
+   "PASS",
+   "old session signed out after disable"
+  ],
+  [
+   "PASS",
+   "sign-in refused after disable"
+  ],
+  [
+   "PASS",
+   "active student list unchanged (5)"
+  ]
+ ],
+ "disposable": "mrlive-4a61",
+ "browser": {
+  "build": "20261218-mandarin-release-01",
+  "main_units": 2,
+  "mandarin-01-day-01": {
+   "opened": true,
+   "progress": "卡片 1 / 40"
+  },
+  "mandarin-intermediate-25-day-01": {
+   "opened": true,
+   "progress": "卡片 1 / 61"
+  },
+  "mandarin-intermediate-30-day-07": {
+   "opened": true,
+   "progress": "卡片 1 / 40"
+  }
+ },
+ "script_map": [
+  [
+   200,
+   "/courses/mandarin/script-map.json"
+  ],
+  [
+   200,
+   "/courses/mandarin/script-map.json"
+  ],
+  [
+   200,
+   "/courses/mandarin/script-map.json"
+  ]
+ ],
+ "non_api_errors": [],
+ "api_errors": [],
+ "result": {
+  "pass": 17,
+  "fail": 0
+ }
+}

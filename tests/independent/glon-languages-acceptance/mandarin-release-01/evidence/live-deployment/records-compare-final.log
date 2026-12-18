@@ -1,0 +1,9 @@
+student 247: unchanged
+student 248: unchanged
+student 249: unchanged
+student 250: unchanged
+student 254: unchanged
+counts before {'class_enrolments': 9, 'password_events': 12, 'sessions': 1551, 'student_lessons': 17859, 'students': 261, 'supplementary_course_access': 4}
+counts after  {'class_enrolments': 10, 'password_events': 12, 'sessions': 1552, 'student_lessons': 17862, 'students': 262, 'supplementary_course_access': 5}
+status before {'active': 5, 'archived': 224, 'quarantined': 32} after {'active': 5, 'archived': 224, 'quarantined': 33}; integrity ok -> ok
+RECORDS OK: every genuine-account difference is student activity or a recorded teacher action
