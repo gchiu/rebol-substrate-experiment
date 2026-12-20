@@ -1,0 +1,10 @@
+name = "s1fv"
+version = "0.1.0"
+defaultTargets = ["S1", "s1model"]
+
+[[lean_lib]]
+name = "S1"
+
+[[lean_exe]]
+name = "s1model"
+root = "Runner"
