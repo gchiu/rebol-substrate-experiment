@@ -1,0 +1,10 @@
+fault:badhost        UBSan: division by zero                       6
+fault:badhost        UBSan: out of bounds                          27
+fault:badhost        no report (ran to completion)                 166
+fault:badhost        timeout (C still running after 20 s)          1
+fault:divzero        UBSan: division by zero                       200
+fault:oob            UBSan: out of bounds                          200
+fault:overflow       UBSan: negation of                            12
+fault:overflow       UBSan: signed integer overflow                92
+fault:unsequenced    UBSan: out of bounds                          27
+fault:unsequenced    no report (ran to completion)                 173

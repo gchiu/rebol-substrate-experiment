@@ -1,0 +1,40 @@
+== corpus: the frozen tests.c, adversarial.c, claims.c programs
+    ok: sel=2 -> observed arity 2
+    ok: sel=2 -> observed arity 2
+    ok: sel=2 -> observed arity 2
+-- C build O0
+agree (halt)                                  28
+-- C build O2
+agree (halt)                                  28
+-- C build san
+agree (halt)                                  28
+== random: seed 3, 20000 programs
+model badop                  2482
+model fault:badhost          797
+model fault:divzero          1003
+model fault:oob              2345
+model fault:overflow         108
+model fault:unsequenced      3756
+model fuel                   96
+model halt                   9413
+selected for C: 11895
+-- C build O0
+agree (badop)                                 2482
+agree (halt)                                  9413
+-- C build O2
+agree (badop)                                 2482
+agree (halt)                                  9413
+-- C build san
+agree (badop)                                 2482
+agree (halt)                                  9413
+== model faults run on the sanitizer build (one process per program)
+fault:badhost        UBSan: division by zero                       9
+fault:badhost        UBSan: out of bounds                          36
+fault:badhost        no report (ran to completion)                 155
+fault:divzero        UBSan: division by zero                       200
+fault:oob            UBSan: out of bounds                          200
+fault:overflow       UBSan: negation of                            6
+fault:overflow       UBSan: signed integer overflow                102
+fault:unsequenced    UBSan: out of bounds                          43
+fault:unsequenced    no report (ran to completion)                 157
+seed 3: 34.95 s

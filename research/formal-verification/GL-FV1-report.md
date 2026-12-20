@@ -18,7 +18,7 @@
 |---|---|
 | 1. The complete S1 execution model in Lean 4 | Done. 290 lines, of which 104 are the step semantics. It is parameterised by memory size and cell width. |
 | 2. Undefined and invalid execution as explicit faults, distinct from runtime behaviour | Done. Six fault kinds. §3 shows, for each, what the real C does instead. |
-| 3. Properties of SWAP, >R/R>, CALL/EXIT and BRANCH | **[Proved]** for SWAP, >R, R>, R@, EXIT, BRANCH, LIT and CALL, as the frozen assembler emits them. |
+| 3. Properties of SWAP, >R/R>, CALL/EXIT and BRANCH | **[Proved]** individual contracts for SWAP, >R, R>, R@, EXIT, BRANCH, LIT and CALL, as the frozen assembler emits them. **Partly met:** GL-FV0 §7 also proposed ">R/R> are inverses" and a generic "CALL … EXIT restores RP" theorem. Neither is stated as a theorem; see §14. |
 | 4. A composed word proved from contracts, without expanding its implementation | **[Proved]** for SUMSQ ( a b -- a·a+b·b ). It uses only the contracts of CALL, SQ, SWAP and HOST ADD. SQ is itself proved from EXIT's contract. |
 | 5. Differential testing against frozen S1 | **[Measured]** 0 disagreements. The run covered 28 corpus programs and 60,000 random programs, of which 35,821 have defined behaviour, each under three compiler configurations. All 9 code encodings match the frozen assembler cell for cell. |
 | 6. Proof-to-code ratios, assumptions and trusted components | §6, §7 and §8. |
@@ -206,9 +206,8 @@ compiler correctness, while this experiment proves the behaviour of fixed code s
 | Host services, the OS and the hardware | not modelled |
 
 The Lean toolchain archive was downloaded from the official `leanprover/lean4` v4.33.1 GitHub release.
-Its SHA-256 was **recorded** (`0376ac87487246b40dd077268c097e701f552e94c6d020d2373b50c7444fa22f`,
-896,280,645 bytes) but **not compared with a published checksum**. Anyone who reproduces this work
-should make that comparison.
+Its SHA-256 is `0376ac87487246b40dd077268c097e701f552e94c6d020d2373b50c7444fa22f` (896,280,645 bytes).
+**This matches the digest GitHub publishes for the release asset** (checked after acceptance; see §14).
 
 ## 9. A verified vocabulary layer [Investigation; nothing implemented]
 
@@ -321,3 +320,62 @@ LEAN_PATH=.lake/build/lib/lean lean Audit.lean                            # axio
    model given only contracts reasons correctly about composed words?
 5. How does R0 compile a call to a redefined word? This decides whether §9's invalidation rule is
    address-based or binding-based.
+
+## 14. Addendum after acceptance (2026-12-21)
+
+### 14.1 Toolchain checksum [Measured]
+
+GitHub's releases API publishes a SHA-256 `digest` for each asset of `leanprover/lean4` v4.33.1
+(published 2026-08-21). For `lean-4.33.1-linux.zip` it is
+`sha256:0376ac87487246b40dd077268c097e701f552e94c6d020d2373b50c7444fa22f`, with size 896,280,645.
+
+- This **matches** the retained archive, which was re-hashed after acceptance.
+- All 17,505 unpacked files match the archive's CRC32 values and sizes.
+
+The project does not publish a separate checksum or signature file. GitHub's computed digest is the
+authoritative value available. It shows that the archive used is the one on the release page. It
+does not authenticate the build process behind that release.
+
+### 14.2 Proof obligations: proved and outstanding
+
+The table compares GL-FV0 §7 ("provable about the model") and the GL-FV1 brief with what is actually
+in the Lean files.
+
+| Obligation | Status | Notes |
+|---|---|---|
+| **Determinism** (each state has exactly one outcome) | **Holds by construction; no theorem stated** | `step` and `exec` are total Lean functions, so one state cannot have two outcomes. A determinism theorem would only be needed for a relational semantics or for an event-trace semantics with host non-determinism. Neither exists here. An explicit one-line statement is still worth adding for the record. **Outstanding (trivial).** |
+| Primitive stack effects, for each of the 7 opcodes and 16 host operations | **Partial** | Standalone contracts exist only for LIT and HOST ADD. The other primitives are verified only *in context*, by symbolic execution inside the derived-word proofs. That covers DUP, DROP (used by >R), @, ! and HOST SUB, MUL, EQ and LT. **Outstanding:** standalone contracts for DUP, DROP, @, !, 0BRANCH (both branches) and HOST SUB, MUL, DIV, MOD, NEG, EQ, NE, LT, GT, LE, GE, ALLOC, PUTCHAR, PRINT and DUMP. The last three emit events, which needs a trace-aware `After`. |
+| SWAP exchanges the top two values and clobbers exactly M[8] and M[9] | **Proved, with a wider frame** | `swap_spec` proves the exchange. Its frame is an *upper bound* on what may change: IP, SP, cells 8 and 9, SP−1 (the push area below the stack), and the two exchanged cells SP and SP+1. "Exactly" (each footprint cell really does change) is not proved, and it is not needed for composition. |
+| **>R and R> are inverses** | **Not stated. Outstanding.** | It follows from `toR_spec` and `fromR_spec` by `After.seq`. GL-FV1 did not state it. |
+| **CALL … EXIT returns to the continuation with RP restored**, for any callee that meets a contract | **Shown only for one callee.** Outstanding as a generic theorem. | `sumsq_spec` establishes it for the callee SQ: after `CALL SQ`, execution resumes at p + 21 with RP restored. A generic lemma ("if the callee meets contract C and ends in EXIT, CALL q behaves as C, then continues") would make this reusable. |
+| BRANCH | **Proved** | `branch_spec` |
+| Fault-freedom of closed routines for stated input ranges | **Proved for each contracted word** | `After n` implies n steps with no fault, under the hypotheses. |
+| Functional correctness of a composed word | **Proved for SUMSQ** (straight-line code) | Loops and conditionals are not done (GL-FV2). |
+| Invariants ("code region unchanged") | **Proved within proofs** | `CodeAt.keep` and frames. There is no standalone invariant theorem. |
+| The model equals `s1.c` | **Not provable here** | Empirical only (§5). It would need VST or similar (GL-FV0 §12). |
+
+None of the outstanding items was attempted after acceptance. They are listed for GL-FV2 Phase 0.
+
+### 14.3 Independent proof rechecking
+
+**Not performed.** What has been done:
+
+- **The same checker, more than once:** `lake build` from a clean copy of the committed files, plus
+  the axiom audit. This repeats elaboration with the *same* Lean 4.33.1 kernel, so it is not
+  independent.
+- **Not run:** `leanchecker`, shipped with the toolchain. It replays the compiled environment through
+  the kernel, which catches problems in elaboration or `.olean` files but uses the same kernel code.
+- **Not run:** an external kernel, such as Lean4Lean or nanoda. That would be a genuinely independent
+  recheck. Both are named from background knowledge; their compatibility with Lean 4.33.1 has not
+  been checked.
+- **Not done:** a review of the theorem *statements* by someone other than their author. This matters
+  most, because a kernel can only check that a proof proves its statement, not that the statement says
+  what was intended.
+
+GL-FV2 Phase 0 proposes all four (`GL-FV2-plan.md`).
+
+### 14.4 Evidence accounting
+
+`evidence/fv1/` holds the run summaries, sanitizer tables, encodings output, the axiom audit, and
+SHA-256 manifests of all raw result files. It also records the build timings that were previously only
+in the session log. Two separate seed-1 runs were byte-identical.

@@ -6,6 +6,8 @@ This is research only. Nothing here is a production dependency, and nothing chan
 |---|---|
 | `GL-FV0-report.md` | Reconnaissance: Rattle, S1 and the options |
 | `GL-FV1-report.md` | The formal model, proofs, differential testing and measurements |
+| `GL-FV2-plan.md` | The proposed GL-FV2 plan: conditionals, loops, composition depth, context, AI reasoning (not started) |
+| `evidence/fv1/` | GL-FV1 run summaries, sanitizer tables, the axiom audit, and hash manifests of raw results |
 | `lean/S1/Model.lean` | The Lean model of frozen S1 (`s1-frozen-v1`) |
 | `lean/S1/Exec.lean` | Run composition, frames and the symbolic-execution tactics |
 | `lean/S1/Derived.lean` | Contracts for SWAP, >R, R>, R@, EXIT, BRANCH, LIT and CALL |
