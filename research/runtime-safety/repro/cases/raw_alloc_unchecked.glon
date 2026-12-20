@@ -1,0 +1,1 @@
+[ m: masm 0 [ LIT 1000000 ALLOC PRINT ARITY 0 EXIT ]  m ]

@@ -1,0 +1,1 @@
+[ e: judge [ + "A" 1 ]  print sin? e ]

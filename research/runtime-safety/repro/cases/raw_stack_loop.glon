@@ -1,0 +1,1 @@
+[ m: masm 0 [ Lloop: LIT 1 BRANCH Lloop ]  m ]

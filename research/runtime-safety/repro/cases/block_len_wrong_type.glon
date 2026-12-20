@@ -1,0 +1,1 @@
+[ e: judge [ block-len "abc" ]  print sin? e ]

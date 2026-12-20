@@ -1,0 +1,1 @@
+[ f: func [n] [ f + n 1 ]  e: judge [ f 0 ]  print sin? e ]

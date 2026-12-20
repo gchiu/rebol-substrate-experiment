@@ -1,0 +1,1 @@
+[ e: judge [ block-at [1 2] 100000 ]  print sin? e ]

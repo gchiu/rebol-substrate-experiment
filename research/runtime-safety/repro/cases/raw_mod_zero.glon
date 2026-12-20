@@ -1,0 +1,1 @@
+[ m: masm 0 [ LIT 1 LIT 0 MOD DROP ARITY 0 EXIT ]  m  print 99 ]

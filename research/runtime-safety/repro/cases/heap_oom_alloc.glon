@@ -1,0 +1,1 @@
+[ m: masm 0 [ LIT 100000 LIT 5 CALL alloc DROP ARITY 0 EXIT ]  m  print 99 ]

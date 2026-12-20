@@ -1,0 +1,1 @@
+[ bad: func [n] [ bad + n 1 ]  result: 0  spawn [ e: judge [ bad 0 ]  result: either sin? e [ 1 ] [ 0 ] ]  run-tasks  print result ]
