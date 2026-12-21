@@ -15,7 +15,7 @@ findings are answered in `review/REVIEW-RESPONSE.md` (GL-FV2-R), pending DeepSee
 | `CHECKING-TERMS.md` | What kernel check, official kernel replay, second kernel implementation, genuinely independent checking and statement review each mean |
 | `GL-FV2-plan.md` | The GL-FV2 plan: Phases 0–3 are done (Phase 3 provisional); Phase 4 needs separate authorisation |
 | `GL-FV2-phase3-report.md` | Phase 3 (provisional): compositional scaling over depth 1–16 and fan-out 1–4; contract proof cost constant in depth, expansion capped at 65 steps; one-time vs reuse costs |
-| `GL-FV2-phase4-proposal.md` | Phase 4 proposed protocol and API cost estimate (not executed) |
+| `GL-FV2-phase4-proposal.md` | Phase 4 revised pilot proposal (rev. 2): zero incremental cost via plan API credits or subscription, DeepSeek off-peak; minimal A/B design, fixed items, prompts and stopping rules; ≤$10 paid fallback for separate approval (not executed) |
 | `GL-FV2-phase0-report.md` | Phase 0: determinism, every primitive and HOST contract, exact SWAP, >R/R> inverses, general CALL/EXIT, non-vacuity, official kernel replay and a second kernel (partial independence) |
 | `GL-FV2-phase12-report.md` | Phases 1–2 (provisional, pending independent statement review): MAX, MIN, ABS, CLAMP, SUM, a loop calling SQ, output traces, faults, witnesses, expansion comparison and measurements |
 | `review/` | The package for independent statement review: guide, every theorem statement verbatim, the extraction script, and `REVIEW-RESPONSE.md` (GL-FV2-R: every finding and question, with resolution and evidence) |
