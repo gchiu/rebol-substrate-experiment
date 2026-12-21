@@ -115,8 +115,9 @@ These items come from GL-FV1 §14.2–14.3. They are small, and they make the la
 - item 3: total semantics kept, as Graham prefers;
 - item 4: unchanged.
 
-All review findings are in `review/REVIEW-RESPONSE.md`. Phases 3–4 still wait for DeepSeek's
-confirmation of that response and for Graham's authorisation.
+All review findings are in `review/REVIEW-RESPONSE.md`. DeepSeek confirmed the response (`11be58d9`); Graham
+authorised Phase 3, which is reported in `GL-FV2-phase3-report.md` (2026-12-22, provisional). Phase 4 is proposed
+in `GL-FV2-phase4-proposal.md` and awaits authorisation.
 
 ## 5. Phase 3: scaling in composition depth and program size (the main experiment)
 

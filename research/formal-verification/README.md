@@ -13,12 +13,16 @@ findings are answered in `review/REVIEW-RESPONSE.md` (GL-FV2-R), pending DeepSee
 | `GL-FV0-report.md` | Reconnaissance: Rattle, S1 and the options |
 | `GL-FV1-report.md` | The formal model, proofs, differential testing and measurements |
 | `CHECKING-TERMS.md` | What kernel check, official kernel replay, second kernel implementation, genuinely independent checking and statement review each mean |
-| `GL-FV2-plan.md` | The GL-FV2 plan: Phases 0–2 are done; Phases 3–4 need separate authorisation |
+| `GL-FV2-plan.md` | The GL-FV2 plan: Phases 0–3 are done (Phase 3 provisional); Phase 4 needs separate authorisation |
+| `GL-FV2-phase3-report.md` | Phase 3 (provisional): compositional scaling over depth 1–16 and fan-out 1–4; contract proof cost constant in depth, expansion capped at 65 steps; one-time vs reuse costs |
+| `GL-FV2-phase4-proposal.md` | Phase 4 proposed protocol and API cost estimate (not executed) |
 | `GL-FV2-phase0-report.md` | Phase 0: determinism, every primitive and HOST contract, exact SWAP, >R/R> inverses, general CALL/EXIT, non-vacuity, official kernel replay and a second kernel (partial independence) |
 | `GL-FV2-phase12-report.md` | Phases 1–2 (provisional, pending independent statement review): MAX, MIN, ABS, CLAMP, SUM, a loop calling SQ, output traces, faults, witnesses, expansion comparison and measurements |
 | `review/` | The package for independent statement review: guide, every theorem statement verbatim, the extraction script, and `REVIEW-RESPONSE.md` (GL-FV2-R: every finding and question, with resolution and evidence) |
 | `evidence/fv2-r/` | GL-FV2-R: build, axiom audit, witness coverage, checkers, matched expansion comparison, witness and regression runs |
 | `checkers/` | Build lean4lean at the pinned commit; run every checker and the negative control |
+| `evidence/fv2-p3/` | Phase 3: contract and expansion run logs (capped), measurements, axiom audit, corpus image 513 run |
+| `lean/Scaling/`, `lean/scaling/` | Phase 3: generated scaling family (contract modules; the expansion proofs that were run), generator, capped runner, measurement script (not part of the S1 library) |
 | `evidence/fv2-p12/` | Phases 1–2: checker logs, axiom audit, witness runs, expansion comparison, module timings and proof measures |
 | `evidence/fv2-phase0/` | Checker logs, the axiom audit, the negative control, and the witness and SWAP runs |
 | `evidence/fv1/` | GL-FV1 run summaries, sanitizer tables, the axiom audit, and hash manifests of raw results |

@@ -102,6 +102,7 @@ case(619, 256, [0, MAX - 32768, 6, 12, 7], "halt", "defined", [f"cell=3:{MAX}"])
 # --- The other unsequenced forms (UB; the model faults; UBSan cannot see them) -------
 case(511, 256, [0, 5, 7], "fault:unsequenced", "ub", extra={1: 2})   # push target is SP itself
 case(512, 256, [3, 7], "fault:unsequenced", "ub", extra={1: 1})      # @ pops with SP = 1
+case(513, 256, [0, 5, 7], "fault:unsequenced", "ub", extra={1: 1})   # LIT with SP = 1: push target is IP (cell 0)
 
 with open(sys.argv[1], "w") as img, open(sys.argv[2], "w") as exp:
     for cid, start, mem, status, cls, checks in cases:

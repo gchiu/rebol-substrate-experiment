@@ -1,0 +1,12 @@
+Scaling/X/K1D0.lean ok 20.20 828
+Scaling/X/K1D1.lean ok 139.19 2241
+Scaling/X/K1D2.lean heartbeat-cap 161.14 2040
+Scaling/X/K1D2.lean:9:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Scaling/X/K2D1.lean heartbeat-cap 163.17 2179
+Scaling/X/K2D1.lean:9:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+

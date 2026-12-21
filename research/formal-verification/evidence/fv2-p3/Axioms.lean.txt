@@ -1,0 +1,61 @@
+import Scaling.K1D16
+import Scaling.K2D8
+import Scaling.K3D1
+import Scaling.K4D8
+import Scaling.X.K1D1
+import Scaling.X.K1D0
+open S1
+#print axioms k1d0_spec
+#print axioms k1d1_spec
+#print axioms k1d2_spec
+#print axioms k1d3_spec
+#print axioms k1d4_spec
+#print axioms k1d5_spec
+#print axioms k1d6_spec
+#print axioms k1d7_spec
+#print axioms k1d8_spec
+#print axioms k1d9_spec
+#print axioms k1d10_spec
+#print axioms k1d11_spec
+#print axioms k1d12_spec
+#print axioms k1d13_spec
+#print axioms k1d14_spec
+#print axioms k1d15_spec
+#print axioms k1d16_spec
+#print axioms k1d1_site
+#print axioms k1d2_site
+#print axioms k1d3_site
+#print axioms k1d4_site
+#print axioms k1d5_site
+#print axioms k1d6_site
+#print axioms k1d7_site
+#print axioms k1d8_site
+#print axioms k1d9_site
+#print axioms k1d10_site
+#print axioms k1d11_site
+#print axioms k1d12_site
+#print axioms k1d13_site
+#print axioms k1d14_site
+#print axioms k1d15_site
+#print axioms k1d16_site
+#print axioms k2d0_spec
+#print axioms k4d0_spec
+#print axioms k2d1_spec
+#print axioms k4d1_spec
+#print axioms k2d2_spec
+#print axioms k4d2_spec
+#print axioms k2d3_spec
+#print axioms k4d3_spec
+#print axioms k2d4_spec
+#print axioms k4d4_spec
+#print axioms k2d5_spec
+#print axioms k4d5_spec
+#print axioms k2d6_spec
+#print axioms k4d6_spec
+#print axioms k2d7_spec
+#print axioms k4d7_spec
+#print axioms k2d8_spec
+#print axioms k4d8_spec
+#print axioms k3d1_spec
+#print axioms k1d1_exp
+#print axioms k1d0_exp

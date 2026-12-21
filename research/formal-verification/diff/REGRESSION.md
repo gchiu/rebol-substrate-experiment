@@ -17,7 +17,7 @@ comparison adapters honest. They were added after the independent statement revi
 | 201–206 | defined | the Runner's rendering of PUTCHAR, PRINT and DUMP at the extremes |
 | 301–302 | defined | `wrap.c`'s status inference: HALT at the last cell; HALT reached by a branch |
 | 401–402 | divergent | unknown host ids: the model stops, C prints and continues (shown, not compared) |
-| 501–512 | UB | the model's faults: IP = 0, ADD overflow, NEG of MIN, DIV and MOD of MIN by −1, DIV by 0, out of bounds, ALLOC overflow, push onto SP, @ with SP = 1. Each is run alone on the sanitizer build; UBSan cannot detect the unsequenced ones |
+| 501–513 | UB | the model's faults: IP = 0, ADD overflow, NEG of MIN, DIV and MOD of MIN by −1, DIV by 0, out of bounds, ALLOC overflow, push onto SP, @ with SP = 1, LIT with SP = 1 (push onto IP; 513, added in Phase 3 for R3). Each is run alone on the sanitizer build; UBSan cannot detect the unsequenced ones |
 | 601–606 | defined | layouts the random generator does not produce: self-modifying code, stack overlapping code, SP inside the register block, @ and ! on RP and HP |
 | 611–619 | defined | arithmetic at the representable boundary: ADD to MAX, SUB to MIN, MUL at 3037000499², MIN/1, MIN/2, MIN%1, C truncation of −7/2 and −7%2, NEG of MAX, ALLOC to exactly MAX |
 

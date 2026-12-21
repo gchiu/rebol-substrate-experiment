@@ -25,14 +25,14 @@ Frozen S1 is unchanged: `s1.c` and `s1.h` are byte-identical to tag `s1-frozen-v
 | **F1** (major) | `badOpcode` kept the pre-increment state; `Runner.lean` compensated, hiding the difference. | **Model corrected.** `step` now returns C's final state, with IP past the opcode: `.fault (.badOpcode op) (some (s.wr 0 (ip+1)))`. `badOpcode_spec` states that state. `Runner.lean` no longer repairs anything: it reports the model's state and renders only C's message text (`at {IP-1}`, C's own expression). All other adapter transformations were rechecked (§A). [Proved] [Tested] | `lean/S1/Model.lean` `step`; `Primitives.lean` `badOpcode_spec`; `Witness3.lean` `badopWitness` (concrete: opcode 99 at 256 gives IP = 257, every other cell unchanged; axioms propext and Quot.sound only); `diff/regress.sh` images 101–111 (11 badop images, model expectations and exact agreement with C at O0, O2 and sanitizers). | `badopWitness` is the kernel-checked guard. The differential test alone would not have caught F1, because the Runner hid it; it now catches a regression, since the Runner no longer adjusts the state. |
 | **F2** (major) | SUMSQS fault theorems missing. | **Proved**, with cause, iteration and exact fault step. `sumsqs_overflow_exact` covers `n : Nat` with `¬ fits (sqsum n)`. `sumsqs_neg_exact` covers `n < 0`. [Proved] [Tested] | `lean/S1/FaultsExact.lean`; witnesses `sumsqsOverflowWitness` (n = 2^32), `sumsqsNegWitness` (n = minC); `diff/witness_fv2.sh` images 14–16. | Whether SUMSQS's SUB fault can actually occur is not proved: the theorem keeps it as a disjunct (§B). |
 | **F3** (minor) | `FaultsAt` is "faulted within n steps", not exact; the prose said "at step n". | **New exact judgement** `FaultsExactlyAt n s ip f`: the silent run reaches step n with IP = `ip`, and step n + 1 faults with `f`. Its consequences are proved: `FaultsAt.mono` (monotone), `.faultsAt` (gives `FaultsAt (n+1)`) and `.not_before` (no fault of any kind at k ≤ n). `FaultsAt`'s docstring now says "within". [Proved] [Documented] | `FaultsExact.lean`; `Faults.lean` docstring; phase 1–2 report §B. | The older theorems `sum_overflow` and `sum_neg` still state only `∃ m, FaultsAt m …`. They are kept and witnessed; the exact theorems supersede them. |
-| **F4** (minor) | Witness gaps; "all seven" overstated. | **Coverage is now computed from proof terms.** `lean/Coverage.lean` marks every theorem as one of: W (a witness), D (applied directly to a concrete c64 state by a witness), T (used inside the proof of a witnessed theorem) or "–". Of 275 theorems: 57 are witnesses, 49 are applied directly (D), 137 are used transitively (T) and 32 are neither. 33 new witnesses (Witness3.lean) cover every contract the review listed. The report's claim is corrected to name exactly what is witnessed. [Proved] [Documented] | `lean/S1/Witness3.lean`; `evidence/fv2-r/witness-coverage.txt`; phase 1–2 report §5. | T is indicative only: a lemma used inside a witnessed proof could be used on a branch the witness does not take. The theorems still marked "–" are listed in §D.4. None is a behavioural contract whose hypotheses could be vacuous. |
+| **F4** (minor) | Witness gaps; "all seven" overstated. | **Coverage is now computed from proof terms.** `lean/Coverage.lean` marks every theorem as one of: W (a witness), D (applied directly to a concrete c64 state by a witness), T (used inside the proof of a witnessed theorem) or "–". Of 275 theorems: 57 are witnesses, 49 are applied directly (D), 137 are used transitively (T) and 32 are neither. 33 new witnesses (Witness3.lean) cover most contracts the review listed. *(Corrected after the confirmation review, R1: 14 of the contracts named in Q10 are T only, not D or W; W counts every theorem in a witness module, including helper lemmas. See §F.)* [Proved] [Documented] | `lean/S1/Witness3.lean`; `evidence/fv2-r/witness-coverage.txt`; phase 1–2 report §5. | T is indicative only: a lemma used inside a witnessed proof could be used on a branch the witness does not take. The theorems still marked "–" are listed in §D.4. None is a behavioural contract whose hypotheses could be vacuous. |
 | **F5** (minor) | CLAMP's total semantics when `lo > hi`. | **Kept as decided:** `clamp_spec` gives `min (max x lo) hi` for all inputs. That is `hi` whenever `lo > hi`. The conventional interval guarantee (`lo ≤ CLAMP ≤ hi`, idempotence) is `clamp_meaning`, which requires `lo ≤ hi`. [Documented] | `Cond.lean` docstrings; phase 1–2 report §2. | A precondition `lo ≤ hi`, or a fault for `lo > hi`, would be an API change to CLAMP. It is not made; it is recorded as a design decision for Graham. |
 | **F6** (minor) | `Runs` is exact at the model-event level, not at C bytes; PUTCHAR and PRINT events carry raw `Int`. | **Documented.** The output theorems are exact about the model's `Event` list. The bytes C writes are a platform rendering: `putchar((int)v)` as `v mod 256`, and `printf("%ld")` of `(long)v`. That rendering is implementation-defined outside `int`/`long`. The Runner's rendering is checked empirically at the extremes. [Documented] [Tested] | `diff/regress.sh` images 201–206 (PUTCHAR of −1, 321, MAX and MIN; PRINT of MIN, MAX, 0 and −1; DUMP with MIN), all agreeing with C; trusted-base list (§D.3). | No theorem relates events to bytes. A byte-level C semantics is outside the model. |
-| **F7** (minor) | `fetch_spec`/`store_spec` prose said "outside the registers", but `2 ≤ a` allows RP and HP and excludes 0 and 1. | **Docstrings corrected:** `2 ≤ a < N`. Only IP and SP are excluded; RP, HP and the scratch cells are ordinary cells. Witness images and C runs on RP and HP were added. [Documented] [Proved] [Tested] | `Primitives.lean` docstrings; `fetchWitness`, `storeWitness`; `regress.sh` images 605–606 (@ of RP; ! to HP). | `a ∈ {0, 1}` is defined in C but not covered by these contracts. |
+| **F7** (minor) | `fetch_spec`/`store_spec` prose said "outside the registers", but `2 ≤ a` allows RP and HP and excludes 0 and 1. | **Docstrings corrected:** `2 ≤ a < N`. Only IP and SP are excluded; RP, HP and the scratch cells are ordinary cells. C runs on RP and HP were added (605, 606); the Lean witnesses `fetchWitness`/`storeWitness` use address 100, not RP or HP *(corrected, R4; see §F)*. [Documented] [Proved] [Tested] | `Primitives.lean` docstrings; `fetchWitness`, `storeWitness`; `regress.sh` images 605–606 (@ of RP; ! to HP). | `a ∈ {0, 1}` is defined in C but not covered by these contracts. |
 | **F8** (obs.) | `Cfg` allowed `N < 4`; cells are unbounded `Int`. | **`Cfg` now requires `10 ≤ N`** (field `hR`), so the register block and scratch cells exist in every configuration. Unbounded `Int` cells are documented as an over-approximation: theorems also quantify over states no C program can reach, which can only weaken them. [Proved] [Documented] | `Model.lean` (`Cfg.hR`, docstring); `c64` satisfies it by `decide`. | Representability of every cell is not part of `Mem`. A C-reachable-state predicate is future work. |
 | **F9** (obs.) | `call_exit_spec`'s `hpre` is stronger than the post-CALL precondition. | **Documented** as a sufficient, deliberate restriction. The callee's precondition must survive arbitrary changes inside CALL's footprint (registers, scratch `sp-3..sp-1`, the return slot `rp-1`). It may depend on the return address only through `hcallee`'s explicit `ret`. `call_sq_spec` meets it. [Documented] | phase 1–2 report §D.2 note; `Laws.lean` docstring. | A weaker variant (`Pre` on the actual post-CALL state) is not proved. It would be needed for callees whose precondition mentions CALL's footprint. |
 | **F10** (obs.) | The expansion comparison was not matched: helper theorems, heartbeats, SQ body not attempted. | **Re-measured, matched** (§D.1). Each word has two contract files: Top (the top-level theorem alone, using the library's helpers) and All (with every Phase 1–2 helper written for it). Every file runs at maxHeartbeats 2,000,000 per theorem, with the same 600 s / 3.5 GB cap, one at a time with nothing else running. The SQ-body expansion was attempted. [Tested] | `evidence/fv2-r/expansion-matched.log`; `lean/expansion/gen_contract.py`, `ExpSqBody.lean`. | One machine, one run per file: no variance is measured. Contracts from GL-FV1 and Phase 0 (DUP, SWAP, >R, CALL, the HOST operations) are pre-existing library on the contract side and are not re-timed. |
-| **F11** (obs.) | Differential evidence is sample-based and the generator is biased; one platform; incomplete trusted base. | **Documented, and a curated adversarial corpus was added** (review Q13). It covers: IP at 0, 1, 2 and the last cell; HALT at the last cell; self-modifying code; stack overlapping code; SP inside the register block; @ and ! on RP and HP; every HOST success boundary (ADD and SUB at MAX/MIN, MUL at 3037000499², DIV and MOD of MIN by 1, 2 and −1, C truncation of −7/2 and −7%2, NEG of MAX, ALLOC to exactly MAX); and three unsequenced forms. The generator biases, the single platform and the trusted base are listed (§D.3). [Tested] [Documented] | `diff/regress_corpus.py`, `regress.sh`, `evidence/fv2-r/regress.log`. | Still sampling. Only one platform (GCC, glibc, Linux, x86-64). UBSan cannot detect unsequenced UB. |
+| **F11** (obs.) | Differential evidence is sample-based and the generator is biased; one platform; incomplete trusted base. | **Documented, and a curated adversarial corpus was added** (review Q13). It covers: IP at 0, 1, 2 and the last cell; HALT at the last cell; self-modifying code; stack overlapping code; SP inside the register block; @ and ! on RP and HP; selected HOST boundaries (ADD and SUB at MAX/MIN, MUL at 3037000499², DIV of MIN by 1 and 2, MOD of MIN by 1, C truncation of −7/2 and −7%2, NEG of MAX, ALLOC to exactly MAX; MIN/−1 and MIN%−1 as UB fault cases); and the four unsequenced forms *(corrected, R3: the fourth, LIT with SP = 1, image 513, was added after the confirmation review; MOD MIN 2 is not tested; see §F)*. The generator biases, the single platform and the trusted base are listed (§D.3). [Tested] [Documented] | `diff/regress_corpus.py`, `regress.sh`, `evidence/fv2-r/differential-fresh.log` (final corpus; the earlier `regress.log` is a partial run, R3), `evidence/fv2-p3/regress-513.log`. | Still sampling. Only one platform (GCC, glibc, Linux, x86-64). UBSan cannot detect unsequenced UB. |
 | **F12** (obs.) | Statement counts disagreed (200, 116, 118). | **Reconciled.** `lean/Audit.lean` now takes its theorem list from the Lean environment. It audits every user-written public theorem of the `S1.*` modules, excluding internal names, private lemmas and structure proof fields. `review/extract_statements.py` extracts the same set. The two lists are compared name by name (§E). [Tested] | `evidence/fv2-r/axioms-audit.txt`, `review/STATEMENTS.md`, §E. | Old counts in the Phase 0 and Phase 1–2 reports were correct for their own tools and are kept as history, with a note. |
 
 ## Questions 1–20
@@ -48,7 +48,7 @@ Frozen S1 is unchanged: `s1.c` and `s1.h` are byte-identical to tag `s1-frozen-v
 | 7 | Agree. | Witness added. | `swapExactWitness`. |
 | 8 | Agree, with a naming caveat. | **Documented:** "inverse" means the live stack effect and the pointers only. Both laws leave their footprint (`RP-1`, or `SP-3..SP-1`) changed, so they are not state inverses. Witnesses added. | `Laws.lean` docstrings; `toRFromRWitness`, `fromRToRWitness`. |
 | 9 | Agree, with F9. | F9 documented. | — |
-| 10 | No unsatisfiable contract found; witnesses incomplete (F4). | F4: every contract the review listed now has a witness (Witness3), and coverage is computed. | `witness-coverage.txt`. |
+| 10 | No unsatisfiable contract found; witnesses incomplete (F4). | F4: coverage is computed; most contracts the review listed now have a direct witness (Witness3), but 14 are T only *(corrected, R1; §F)*. | `witness-coverage.txt`. |
 | 11 | Agree, with caveats (unbounded cells; one fault kind per UB). | Documented under F8. | — |
 | 12 | Agree in scope; F1 masked. | F1: the Runner no longer adjusts state. The adapter audit is in §A. | — |
 | 13 | Biased; recommends a curated adversarial corpus. | Corpus added (F11). | `regress_corpus.py` 101–111, 201–206, 301–302, 401–402, 501–512, 601–619. |
@@ -97,12 +97,12 @@ faults with `f`. The fault is therefore the (n+1)-th step.
 - The iteration j at which the fault happens is identified: every earlier iteration's
   arithmetic is representable (`SumIterOk`), and iteration j's is not.
 - The cause is ADD (at p + 32) or SUB (at p + 50).
-- The exact step is (1+8) + (27j + 12) for ADD, or (1+8) + (27j + 23) for SUB.
+- The silent prefix is n = (1+8) + (27j + 12) steps for ADD, or (1+8) + (27j + 23) for SUB; the faulting step is n + 1 *(wording corrected, R2)*.
 - Bounds: j < n when n ≥ 0; j ≤ −minC when n < 0.
 
 **SUMSQS** (`sumsqs_overflow_exact`, `sumsqs_neg_exact`):
 - The cause is MUL inside SQ (at q + 1), ADD (at p + 65), or SUB (at p + 83).
-- The exact step is (1+8) + (61j + 17), (1+8) + (61j + 46), or (1+8) + (61j + 57) respectively.
+- The silent prefix is (1+8) + (61j + 17), (1+8) + (61j + 46), or (1+8) + (61j + 57) steps respectively; the faulting step is one more *(wording corrected, R2)*.
 - For n ≥ 0 the SUB case is excluded.
 - For n < 0 all three disjuncts are kept, with j ≤ maxC. SUB is not reachable in practice: when
   n − j reaches minC the MUL overflows first. That is not proved.
@@ -262,7 +262,7 @@ contract about a program whose hypotheses could be vacuous. They fall into four 
    by inspection (lo = hi = x = 0).
 4. **Nothing else.**
 
-Every contract the review named in Q10 is now witnessed: D or W in the coverage file.
+*(Corrected, R1.)* Not every contract named in Q10 is D or W: 14 are T only (§F). None is shown vacuous.
 
 ## E. Verification
 
@@ -298,3 +298,39 @@ fired. Logs are in `evidence/fv2-r/`.
 
 Earlier runs in the working directory (`witness-fv2.log`, `regress.log`, made before the last
 corpus additions) are kept. `differential-fresh.log` supersedes them.
+
+## F. Corrections after DeepSeek's confirmation review (R1–R4)
+
+The confirmation review (`11be58d9`, `DEEPSEEK-REVIEW-CONFIRMATION-2026-12-21.md`) found no
+blocking defect and four minor reporting inaccuracies. They are corrected above, in place, and
+summarised here. No theorem, model definition or proof changed.
+
+- **R1, coverage labels.** `Coverage.lean` labels every theorem in `S1.Witness`, `S1.Witness2`
+  and `S1.Witness3` as W, including helper lemmas (for example `Mem.rd_load_out`, `sumImg_rd`,
+  `tri_maxC_not_fits`); "57 W" therefore counts theorems in witness modules, not 57 witnesses.
+  The following contracts named in Q10 are **T only** (used inside a witnessed proof, never
+  applied directly to a concrete state): `over_spec`, `dup_spec`, `drop_spec`,
+  `zbranch_taken_spec`, `zbranch_not_taken_spec`, `branch_spec`, `hostNeg_spec`,
+  `hostPrint_spec`, `hostLt_spec`, `hostSub_overflow`, `hostMul_overflow`, `hostNeg_overflow`,
+  `call_exit_spec`, `call_sq_spec`. Being T is not evidence of vacuity (for instance `sel_spec`'s
+  proof applies `over_spec` unconditionally on the concrete `selWitness` state), but the earlier
+  claim that every Q10 contract is D or W was wrong. Adding direct witnesses for them was not
+  undertaken (scope).
+- **R2, fault-step wording.** `FaultsExactlyAt n` means n silent steps, then the fault at step
+  n + 1. The §B formulas give n; the faulting step is one more. The witness table's steps
+  (49, 33, 27, 117) were already the faulting steps.
+- **R3, corpus claims.** The corpus covered three of the model's four unsequenced forms; the
+  fourth, LIT with SP = 1 (push target cell 0, IP), is now image **513** in
+  `diff/regress_corpus.py`; the model faults `unsequenced` as expected; C's result is UB and is
+  not compared. UBSan cannot see the unsequenced write itself; the sanitizer build later stops
+  with an out-of-bounds index −1, a downstream effect of the corrupted IP. The full corpus
+  passes again (34/34 defined images agree at O0, O2 and with sanitizers;
+  `evidence/fv2-p3/regress-513.log`). "Every HOST success boundary" is
+  replaced by the list actually tested; MOD of MIN by 2 is not tested, and MIN % −1 is a UB
+  fault case, not a success boundary. The final corpus evidence is `differential-fresh.log`;
+  `regress.log` is an earlier partial run.
+- **R4, RP/HP witnesses.** `fetchWitness` and `storeWitness` use address 100. RP and HP are
+  exercised by the C runs 605 (`@` of RP) and 606 (`!` to HP); the contracts allow them by
+  their `2 ≤ a < N` hypothesis.
+- **R5** (CLAMP status wording) is recorded but not changed, being outside the authorised scope:
+  the technical position is total semantics, as Graham prefers.

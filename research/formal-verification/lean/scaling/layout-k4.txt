@@ -1,0 +1,9 @@
+4 0 q 10 len 21 F 1 steps 13
+4 1 q 31 len 105 F 5 steps 117
+4 2 q 136 len 105 F 21 steps 533
+4 3 q 241 len 105 F 85 steps 2197
+4 4 q 346 len 105 F 341 steps 8853
+4 5 q 451 len 105 F 1365 steps 35477
+4 6 q 556 len 105 F 5461 steps 141973
+4 7 q 661 len 105 F 21845 steps 567957
+4 8 q 766 len 105 F 87381 steps 2271893

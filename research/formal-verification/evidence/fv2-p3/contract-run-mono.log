@@ -1,0 +1,42 @@
+Scaling/Base.lean ok 0.32 527
+Scaling/K1D0.lean ok 0.84 576
+Scaling/K1D1.lean ok 1.66 693
+Scaling/K1D2.lean ok 1.57 685
+Scaling/K1D3.lean ok 1.84 700
+Scaling/K1D4.lean ok 1.55 682
+Scaling/K1D5.lean ok 1.59 664
+Scaling/K1D6.lean ok 1.76 675
+Scaling/K1D7.lean ok 1.78 673
+Scaling/K1D8.lean ok 1.64 697
+Scaling/K1D9.lean ok 2.81 688
+Scaling/K1D10.lean ok 1.66 681
+Scaling/K1D11.lean ok 1.58 683
+Scaling/K1D12.lean ok 1.61 690
+Scaling/K1D13.lean ok 1.54 704
+Scaling/K1D14.lean ok 1.52 681
+Scaling/K1D15.lean ok 1.48 680
+Scaling/K1D16.lean ok 1.63 676
+Scaling/K2D0.lean ok 0.88 574
+Scaling/K2D1.lean ok 3.48 903
+Scaling/K2D2.lean ok 3.61 896
+Scaling/K2D3.lean ok 3.61 900
+Scaling/K2D4.lean ok 3.64 918
+Scaling/K2D5.lean ok 4.75 916
+Scaling/K2D6.lean ok 3.64 920
+Scaling/K2D7.lean ok 3.68 908
+Scaling/K2D8.lean ok 4.04 925
+Scaling/K4D0.lean ok 0.88 578
+Scaling/K4D1.lean heartbeat-cap 11.38 1709
+Scaling/K4D1.lean:16:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Scaling/K4D2.lean fail(rc=1) 0.15 195
+Scaling/K4D2.lean:2:0: error: object file '.lake/p3/Scaling/K4D1.olean' of module Scaling.K4D1 does not exist
+Scaling/K4D3.lean fail(rc=1) 0.13 195
+Scaling/K4D3.lean:2:0: error: object file '.lake/p3/Scaling/K4D2.olean' of module Scaling.K4D2 does not exist
+Scaling/K4D4.lean fail(rc=1) 0.13 195
+Scaling/K4D4.lean:2:0: error: object file '.lake/p3/Scaling/K4D3.olean' of module Scaling.K4D3 does not exist
+# same mono generator, maxHeartbeats 2,000,000 (matched budget), run separately:
+Scaling/K4D1.lean memcap 25.72 3556
+Scaling/K3D1.lean ok 10.88 1874

@@ -1,0 +1,75 @@
+== 1. model against the expectations
+101 defined   ok
+102 defined   ok
+103 defined   ok
+104 defined   ok
+105 defined   ok
+106 defined   ok
+107 defined   ok
+108 defined   ok
+109 defined   ok
+110 defined   ok
+111 defined   ok
+201 defined   ok
+202 defined   ok
+203 defined   ok
+204 defined   ok
+205 defined   ok
+206 defined   ok
+301 defined   ok
+302 defined   ok
+401 divergent ok
+402 divergent ok
+501 ub        ok
+502 ub        ok
+503 ub        ok
+504 ub        ok
+505 ub        ok
+506 ub        ok
+507 ub        ok
+508 ub        ok
+601 defined   ok
+602 defined   ok
+603 defined   ok
+604 defined   ok
+605 defined   ok
+606 defined   ok
+611 defined   ok
+612 defined   ok
+613 defined   ok
+614 defined   ok
+615 defined   ok
+616 defined   ok
+617 defined   ok
+618 defined   ok
+619 defined   ok
+511 ub        ok
+512 ub        ok
+513 ub        ok
+model expectations: all pass
+== 2. defined images: model against frozen C
+-- C build O0
+agree (badop)                                 11
+agree (halt)                                  23
+-- C build O2
+agree (badop)                                 11
+agree (halt)                                  23
+-- C build san
+agree (badop)                                 11
+agree (halt)                                  23
+== 3. divergent images (badHost): what C does (model: fault:badhost, not compared)
+   image 401: C status halt, stderr 's1: bad host id 16\n'
+   image 402: C status halt, stderr 's1: bad host id -1\n'
+== 4. UB images on the sanitizer build without wrap.c (model status in brackets)
+   image 501 [fault:unsequenced]: exit 0; no sanitizer report (stderr: 's1: bad opcode 16383 at 1\n')
+   image 502 [fault:overflow]: exit 1; runtime error: signed integer overflow: 9223372036854775807 + 1 cannot be represented in type 'long int'
+   image 503 [fault:overflow]: exit 1; runtime error: negation of -9223372036854775808 cannot be represented in type 'long int'; cast to an unsigned 
+   image 504 [fault:overflow]: exit 1; runtime error: division of -9223372036854775808 by -1 cannot be represented in type 'long int'
+   image 505 [fault:overflow]: exit 1; runtime error: division of -9223372036854775808 by -1 cannot be represented in type 'long int'
+   image 506 [fault:divzero]: exit 1; runtime error: division by zero
+   image 507 [fault:oob]: exit 1; runtime error: index 70000 out of bounds for type 'cell [65536]'
+   image 508 [fault:overflow]: exit 1; runtime error: signed integer overflow: 9223372036854775807 + 9223372036854775807 cannot be represented in typ
+   image 511 [fault:unsequenced]: exit 0; no sanitizer report (stderr: '')
+   image 512 [fault:unsequenced]: exit 0; no sanitizer report (stderr: '')
+   image 513 [fault:unsequenced]: exit 1; runtime error: index -1 out of bounds for type 'cell [65536]'
+REGRESSION: PASS
