@@ -1,6 +1,9 @@
-# GL-FV2: proposed research plan (for review; not started)
+# GL-FV2: research plan
 
-**Status:** proposal only. Nothing in it has been implemented.
+**Status (2026-12-21):** the direction is approved in principle, with staged authorisation.
+**Phase 0 is complete** (`GL-FV2-phase0-report.md`). **Phases 1–4 are not started** and each needs
+its own authorisation. Conditions set when Phase 0 was approved are folded in below and marked
+*(condition)*.
 **Builds on:** GL-FV1 (`d62f0c23`, accepted 2026-12-21), the same Lean 4.33.1 toolchain, and frozen
 S1 `f90496c2`.
 **Constraints carried forward:**
@@ -143,6 +146,26 @@ This is a **controlled experiment**. Its design would be fixed and committed *be
 4. **Locate a fault:** one callee's code or contract is mutated, and the subject must say which word
    breaks and why. This is checked against the known mutation.
 
+5. **Generate** *(condition)*: write a *new* word that meets a given specification, from either the
+   vocabulary's contracts (A) or its implementations (B). This tests whether contracts help with
+   *initial program generation*, not only with later verification.
+   - Checked by running the generated code on the executable model with fixed test inputs.
+   - Then by attempting a Lean proof of the specification. Proof effort is recorded under C1, kept
+     separate from generation success.
+
+**Subjects, widened** *(condition)*: both **frontier and smaller models**, from more than one
+provider where possible. Model size is a factor of the analysis, not a nuisance. The exact model
+identifiers, versions and dates are recorded.
+
+**Controls** *(condition)*:
+
+| Factor | Control |
+|---|---|
+| **Model** | the exact model identifier is fixed per run and recorded; each condition is run on the same models |
+| **Reasoning budget** | where the API exposes it (extended thinking, effort or reasoning settings), it is fixed per run and recorded; budget is varied as a separate factor, never mixed with condition |
+| **Prompt content** | each condition's prompt comes from one template; conditions differ *only* in the material slot (contracts or code); the prompt texts are committed before data collection |
+| **Prior exposure** | words are renamed to fresh identifiers; the S1 opcodes are re-encoded per run; the Glon repository is never supplied; a pre-test asks each subject what it knows of S1 and Glon; any model shown to know the material is reported separately |
+
 **Measures:**
 
 - accuracy per task, condition and depth;
@@ -183,8 +206,11 @@ The machine has 5.9 GB of RAM and WSL has crashed from memory exhaustion before.
 - Browser-free work only. One Lean process at a time when running big proofs.
 - **Disk:** the toolchain is reused (4.0 GB, kept as instructed). The estimated new disk use is under
   200 MB of builds and evidence, and will be reported at each phase.
-- **AI experiment cost:** API calls are billed. The number of items and runs will be proposed, with a
-  cost estimate, before Phase 4 runs.
+- **AI experiment cost** *(condition)*: no paid run happens before a written estimate is approved.
+  - The estimate is (items × conditions × models × repeats) × (measured tokens per item from a
+    small *unpaid or minimal* pilot), at the providers' prices **looked up on the day** from their
+    official pricing pages. No price is assumed from memory.
+  - The estimate states a ceiling, and the run stops at that ceiling.
 
 ## 9. Deliverables and stopping points
 
@@ -196,12 +222,22 @@ The machine has 5.9 GB of RAM and WSL has crashed from memory exhaustion before.
 | 4 | Pre-registered protocol, **reviewed before any run**; then results (C3) | yes, twice |
 | 5 | GL-FV2 report: H0–H3 answered, with measurements and limits | final |
 
+## 9a. Measurement separation *(condition)*
+
+Proof effort (C1), context (C2) and AI performance (C3) are measured and reported **separately**.
+Each has its own null hypothesis: *contracts merely relocate complexity* (H0). For C1 this means
+writing the contracts costs as much as the expansion it avoids. For C2, contract text grows as fast
+as the code. For C3, the AI does no better, or costs more tokens. A result for one measure is never
+used as evidence for another.
+
 ## 10. Decisions requiring approval before work starts
 
-1. Whether to approve Phase 0 as a prerequisite (recommended).
-2. Whether to install an external Lean kernel for independent rechecking, and which one, after a
-   compatibility check. Disk use would be reported.
-3. Whether a second agent (DeepSeek) should review the theorem statements.
+1. ~~Whether to approve Phase 0 as a prerequisite~~ (**approved; complete**).
+2. ~~Whether to install an external Lean kernel~~ (**approved**; lean4lean used, see the Phase 0
+   report §4). Still open: whether to add nanoda, a separately written Rust kernel, for a more
+   independent check. It needs a Rust toolchain and an exporter that matches Lean 4.33.
+3. ~~Whether DeepSeek should review the theorem statements~~ (**approved**; the review package is in
+   `review/`). Still open: when to hand it over.
 4. **Step counts:** exact (GL-FV1's choice) or existential, for loop contracts.
 5. **Tokenisation:** a provider API (sends public research material externally) or a local tokenizer
    (needs a download).

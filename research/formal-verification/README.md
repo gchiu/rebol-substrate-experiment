@@ -1,4 +1,4 @@
-# Formal verification research (GL-FV0, GL-FV1)
+# Formal verification research (GL-FV0, GL-FV1, GL-FV2)
 
 This is research only. Nothing here is a production dependency, and nothing changes S1 or the runtime.
 
@@ -6,12 +6,21 @@ This is research only. Nothing here is a production dependency, and nothing chan
 |---|---|
 | `GL-FV0-report.md` | Reconnaissance: Rattle, S1 and the options |
 | `GL-FV1-report.md` | The formal model, proofs, differential testing and measurements |
-| `GL-FV2-plan.md` | The proposed GL-FV2 plan: conditionals, loops, composition depth, context, AI reasoning (not started) |
+| `GL-FV2-plan.md` | The GL-FV2 plan: Phase 0 is done; Phases 1–4 need separate authorisation |
+| `GL-FV2-phase0-report.md` | Phase 0: determinism, every primitive and HOST contract, exact SWAP, >R/R> inverses, general CALL/EXIT, non-vacuity, independent checking |
+| `review/` | The package for independent review: guide, every theorem statement verbatim, and the extraction script |
+| `checkers/` | Build lean4lean at the pinned commit; run every checker and the negative control |
+| `evidence/fv2-phase0/` | Checker logs, the axiom audit, the negative control, and the witness and SWAP runs |
 | `evidence/fv1/` | GL-FV1 run summaries, sanitizer tables, the axiom audit, and hash manifests of raw results |
 | `lean/S1/Model.lean` | The Lean model of frozen S1 (`s1-frozen-v1`) |
 | `lean/S1/Exec.lean` | Run composition, frames and the symbolic-execution tactics |
 | `lean/S1/Derived.lean` | Contracts for SWAP, >R, R>, R@, EXIT, BRANCH, LIT and CALL |
 | `lean/S1/Compose.lean` | SQ, the HOST ADD contract, and SUMSQ proved from contracts |
+| `lean/S1/Determinism.lean` | Determinism, stated explicitly |
+| `lean/S1/Primitives.lean` | A contract for every opcode and HOST operation, and the main fault cases |
+| `lean/S1/Laws.lean` | Exact SWAP, the >R/R> inverses, general CALL/EXIT, and CALL SQ |
+| `lean/S1/Witness.lean` | Non-vacuity: a concrete 64-bit image that satisfies SUMSQ's hypotheses |
+| `lean/S1/All.lean` | One module importing everything, for the single-module checker modes |
 | `lean/Runner.lean` | The executable model, `s1model`, used by the differential test |
 | `lean/Audit.lean` | Prints each theorem's axioms |
 | `lean/experiments/` | SUMSQ by full expansion (did not finish; see GL-FV1 §4) |
@@ -32,6 +41,10 @@ LEAN_PATH=.lake/build/lib/lean lean Audit.lean   # expect only propext, Classica
 
 cd ..
 diff/run.sh /path/to/repo-clone "$(mktemp -d)" 1 20000
+diff/witness_sumsq.sh /path/to/repo-clone "$(mktemp -d)"   # the SUMSQ witness on the model and the C
+
+checkers/build_lean4lean.sh "$(mktemp -d)"                # a second kernel, pinned (38 s, 1.7 GB)
+checkers/run_checkers.sh /path/to/lean4lean               # all checkers plus the negative control (about 4 min, 3.4 GB peak)
 #  1. encodings: the frozen assembler's output compared with the Lean code lists
 #  2. corpus:    every s1_run in tests.c, adversarial.c and claims.c, under O0, O2 and sanitizers
 #  3. random:    SEED/COUNT generated programs; those with defined behaviour are compared with C
@@ -43,7 +56,7 @@ diff/run.sh /path/to/repo-clone "$(mktemp -d)" 1 20000
 
 Measured on a 12-CPU WSL2 machine with 5.9 GB of RAM:
 
-- `lake build` from clean: 30 s, with a peak of 1.8 GB.
+- `lake build` from clean: 43 s, with a peak of 1.8 GB (GL-FV1 alone: 30 s).
 - `run.sh` with 20,000 programs: about 50 s.
 
 Do not run `lean/experiments/SumsqExpanded.lean` on a machine with less than about 8 GB free; it

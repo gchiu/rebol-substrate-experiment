@@ -1,0 +1,23 @@
+== leanchecker NegCtl
+leanchecker found a problem in NegCtl
+uncaught exception: while replaying declaration 'NegCtl.bogus':
+(kernel) declaration type mismatch, 'NegCtl.bogus' has type
+  True
+but it is expected to have type
+  False
+exit 1
+== lean4lean NegCtl (panic backtraces removed; they come from the error printer)
+PANIC at _private.Lean.Environment.0.Lean.EnvExtension.getStateImpl Lean.Environment:1375:4: invalid environment extension has been accessed
+PANIC at _private.Lean.Environment.0.Lean.EnvExtension.getStateImpl Lean.Environment:1375:4: invalid environment extension has been accessed
+lean4lean found a problem in NegCtl:
+at NegCtl.bogus: (kernel) declaration type mismatch, 'NegCtl.bogus' has type
+  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+  True
+but it is expected to have type
+  [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]
+  False
+== leanchecker NegCtlOk
+exit 0
+== lean4lean NegCtlOk
+checked 2 declarations
+exit 0

@@ -1,0 +1,21 @@
+# diff/witness_sumsq.sh output
+-- C build O0
+agree (halt)                                  1
+-- C build O2
+agree (halt)                                  1
+-- C build san
+agree (halt)                                  1
+-- model: final IP, SP, RP and M[16383] (expected 312+1 after HALT, 16383, 24576, 25)
+0 313
+1 16383
+2 24576
+16383 25
+exit 0
+# model result header
+R 1 halt 62
+# SHA-256
+21bfcf3b8029555c4310e252cf249289a944068a8ce90447f67a96e2390cad0a  witness.img
+c77d4e35765b6cc85da1a6597651aea4b59358e5cb7e9cb6e3fa2dd8582b72c6  witness-model.res
+42a4287844eae700812b131ad065d4fb145d14408ef2b4350361b6bed752b63e  witness-O0.res
+42a4287844eae700812b131ad065d4fb145d14408ef2b4350361b6bed752b63e  witness-O2.res
+42a4287844eae700812b131ad065d4fb145d14408ef2b4350361b6bed752b63e  witness-san.res

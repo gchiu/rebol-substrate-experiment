@@ -1,0 +1,20 @@
+== 1. lake build (elaboration + C++ kernel)
+Build completed successfully (15 jobs).
+Build completed successfully (10 jobs).
+== 2. axiom audit
+     45 [propext, Classical.choice, Quot.sound]
+     14 [propext, Quot.sound]
+== 3. leanchecker --fresh S1.All (replay through the C++ kernel, imports included)
+   exit 0
+== 4. lean4lean S1 (second kernel; imports assumed)
+checked 1870 declarations
+   exit 0
+== 5. lean4lean --fresh S1.All (second kernel; every import re-checked)
+checked 65800 declarations
+   exit 0
+== 6. negative control: a false theorem built without the kernel check
+Build completed successfully (5 jobs).
+   NegCtl: leanchecker exit 1, lean4lean exit 1
+   NegCtlOk: leanchecker exit 0, lean4lean exit 0
+   expected: NegCtl rejected by both (non-zero), NegCtlOk accepted by both (0)
+TOTAL 235.79 s, peak 3352772 KB

@@ -136,6 +136,8 @@ theorem Except.error_bind' {ε α β} (e : ε) (f : α → Except ε β) :
 theorem Except.map_ok' {ε α β} (a : α) (f : α → β) :
     (f <$> (Except.ok a : Except ε α)) = Except.ok (f a) := rfl
 theorem Except.pure' {ε α} (a : α) : (pure a : Except ε α) = Except.ok a := rfl
+theorem Except.map_error' {ε α β} (e : ε) (f : α → β) :
+    (f <$> (Except.error e : Except ε α)) = Except.error e := rfl
 
 theorem Mem.rd_wr_same (m : Mem c) (a v : Int) (h : c.inMem a) : (m.wr a v).rd a = v :=
   Mem.rd_wr_eq m v rfl h
@@ -191,6 +193,53 @@ theorem host_eq (s : Mem c) :
     host 6 s = (fun s => .next s none) <$> binop s (fun a b => .ok (flag (a == b))) := rfl
 theorem host_lt (s : Mem c) :
     host 8 s = (fun s => .next s none) <$> binop s (fun a b => .ok (flag (decide (a < b)))) := rfl
+theorem host_div (s : Mem c) :
+    host 3 s = (fun s => .next s none) <$> binop s (fun a b =>
+      if b = 0 then .error .divZero else checkFit (c := c) (a.tdiv b)) := rfl
+theorem host_mod (s : Mem c) :
+    host 4 s = (fun s => .next s none) <$> binop s (fun a b =>
+      if b = 0 then .error .divZero
+      else if a = c.minC ∧ b = -1 then .error .overflow
+      else .ok (a.tmod b)) := rfl
+theorem host_neg (s : Mem c) :
+    host 5 s = (do
+      let (v, s) ← pop s
+      let r ← checkFit (c := c) (-v)
+      let s ← push s r
+      return .next s none) := rfl
+theorem host_ne (s : Mem c) :
+    host 7 s = (fun s => .next s none) <$> binop s (fun a b => .ok (flag (a != b))) := rfl
+theorem host_gt (s : Mem c) :
+    host 9 s = (fun s => .next s none) <$> binop s (fun a b => .ok (flag (decide (a > b)))) := rfl
+theorem host_le (s : Mem c) :
+    host 10 s = (fun s => .next s none) <$> binop s (fun a b => .ok (flag (decide (a ≤ b)))) := rfl
+theorem host_ge (s : Mem c) :
+    host 11 s = (fun s => .next s none) <$> binop s (fun a b => .ok (flag (decide (a ≥ b)))) := rfl
+theorem host_alloc (s : Mem c) :
+    host 12 s = (do
+      let (n, s) ← pop s
+      let a := s.rd 3
+      let hp ← checkFit (c := c) (a + n)
+      let s ← push (s.wr 3 hp) a
+      return .next s none) := rfl
+theorem host_putchar (s : Mem c) :
+    host 13 s = (do
+      let (v, s) ← pop s
+      return .next s (some (.putchar v))) := rfl
+theorem host_print (s : Mem c) :
+    host 14 s = (do
+      let (v, s) ← pop s
+      return .next s (some (.print v))) := rfl
+theorem host_dump (s : Mem c) :
+    host 15 s = (let sp := s.rd 1
+      if c.inMem sp then
+        .ok (.next s (some (.dump (s.rd 0) sp (s.rd 2) (s.rd 3) (s.rd sp))))
+      else .error (.oob sp)) := rfl
+/-- Any id outside 0..15 is an unknown host operation. -/
+theorem host_bad (s : Mem c) (id : Int) (h : ¬ (0 ≤ id ∧ id ≤ 15)) :
+    host id s = .error (.badHost id) := by
+  unfold host
+  repeat rw [if_neg (by omega)]
 
 /-- Side conditions: first resolve memory reads, then aliasing and ranges by
 omega; cell-range (`fits`) goals after unfolding the bounds (needs `c.hN`). -/
@@ -213,10 +262,12 @@ macro "s1_norm" : tactic => `(tactic| try
 /-- Execute one instruction of the model symbolically. -/
 macro "s1_step" : tactic => `(tactic|
   simp (disch := s1_disch) only [step, exec1, host_add, host_sub, host_mul, host_eq, host_lt,
+    host_div, host_mod, host_neg, host_ne, host_gt, host_le, host_ge, host_alloc,
+    host_putchar, host_print, host_dump,
     binop, flag,
     pop_ok, push_ok, operand_ok, checkFit_ok,
     Mem.rd_wr_same, Mem.rd_wr_ne, ite_of_pos, ite_of_neg, ite_true, ite_false,
-    ↓reduceIte, Except.ok_bind', Except.error_bind', Except.map_ok', Except.pure',
+    ↓reduceIte, Except.ok_bind', Except.error_bind', Except.map_ok', Except.map_error', Except.pure',
     n_add_assoc, n_sub_add, n_add_sub, n_sub_sub, n_sub_neg, n_add_neg,
     Int.reduceAdd, Int.reduceSub, Int.reduceNeg, Int.reduceMul, Int.add_zero, Int.sub_zero,
     Int.reduceEq, Int.reduceNe, Int.reduceLT, Int.reduceLE, Int.reduceGT, Int.reduceGE,

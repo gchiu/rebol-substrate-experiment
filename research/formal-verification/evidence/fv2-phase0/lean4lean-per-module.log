@@ -1,0 +1,8 @@
+checked 258 declarations S1.Model: 0.74 s, peak 431492 KB 
+checked 132 declarations S1.Exec: 0.84 s, peak 426472 KB 
+checked 17 declarations S1.Determinism: 0.64 s, peak 425776 KB 
+checked 367 declarations S1.Primitives: 3.26 s, peak 435432 KB 
+checked 725 declarations S1.Derived: 11.50 s, peak 447704 KB 
+checked 138 declarations S1.Compose: 6.78 s, peak 468916 KB 
+checked 183 declarations S1.Laws: 2.80 s, peak 455656 KB 
+checked 50 declarations S1.Witness: 0.81 s, peak 435756 KB 

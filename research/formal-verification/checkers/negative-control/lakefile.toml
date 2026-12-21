@@ -1,0 +1,6 @@
+name = "negctl"
+defaultTargets = ["NegCtl"]
+[[lean_lib]]
+name = "NegCtl"
+[[lean_lib]]
+name = "NegCtlOk"
