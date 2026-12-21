@@ -1,0 +1,18 @@
+assembler matches Lean #eval for k2d0, k2d3, k4d2
+P k=1 d=1: expected 1003; model check OK [['halt', 103]]
+P k=1 d=8: expected 1017; model check OK [['halt', 467]]
+P k=2 d=4: expected 1046; model check OK [['halt', 1221]]
+P k=2 d=8: expected 1766; model check OK [['halt', 19941]]
+T k=1 d=8: expected 9223372036854775790; model check OK [['halt', 467], ['fault:overflow', 444]]
+T k=2 d=8: expected 9223372036854775041; model check OK [['halt', 19941], ['fault:overflow', 19918]]
+CLAMP P: expected -10; model check OK ['halt', 69]
+SUMSQS T: expected 3024616 (largest n with n(n+1)(2n+1)/6 <= maxC; by sumsqs_spec and sumsqs_overflow_exact); code sanity run n=25 -> 5525 OK
+G1: +7 with <= 2 CALLs from ['nedugo', 'pufode', 'luveso', 'gazama']; reference ['gazama', 'luveso'] OK; steps [207, 207, 207]
+G2: +17 with <= 2 CALLs from ['nedugo', 'gufate', 'bapara', 'tapuno']; reference ['tapuno', 'bapara'] OK; steps [467, 467, 467]
+G3: +46 with <= 2 CALLs from ['zemeso', 'rubabe', 'batupi', 'funuto', 'dabuta']; reference ['dabuta', 'funuto'] OK; steps [1221, 1221, 1221]
+G4: +582 with <= 4 CALLs from ['mebifi', 'nanome', 'batupi', 'zemeso']; reference ['mebifi', 'nanome', 'batupi', 'zemeso'] OK; steps [15157, 15157, 15157]
+G5: +447 with <= 3 CALLs from ['sepeve', 'gemide', 'tivivo', 'solevi', 'pukamo']; reference ['pukamo', 'solevi', 'tivivo'] OK; steps [11647, 11647, 11647]
+G6: +5551 with <= 3 CALLs from ['kadido', 'solevi', 'gemide']; reference ['kadido', 'solevi', 'gemide'] OK; steps [144351, 144351, 144351]
+G7: +49 with <= 3 CALLs from ['tapuno', 'dabuta']; reference ['dabuta', 'tapuno', 'tapuno'] OK; steps [1299, 1299, 1299]
+15 items, 30 prompts; prompt chars min (2156, 'R-P-k1d1__B') max (4489, 'G5__A'); total 90661 chars (~22665 tokens at chars/4)
+aux prompts: AUX-exposure (both models), AUX-calibration (Claude arm: scaffolding overhead)

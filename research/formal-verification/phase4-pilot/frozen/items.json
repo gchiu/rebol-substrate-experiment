@@ -1,0 +1,482 @@
+{
+ "seed": 20261222,
+ "names": {
+  "(1, 0)": "nedugo",
+  "(1, 1)": "pufode",
+  "(1, 2)": "luveso",
+  "(1, 3)": "gazama",
+  "(1, 4)": "gufate",
+  "(1, 5)": "sozizi",
+  "(1, 6)": "tadara",
+  "(1, 7)": "bapara",
+  "(1, 8)": "tapuno",
+  "(2, 0)": "zemeso",
+  "(2, 1)": "rubabe",
+  "(2, 2)": "batupi",
+  "(2, 3)": "funuto",
+  "(2, 4)": "dabuta",
+  "(2, 5)": "nanome",
+  "(2, 6)": "doroma",
+  "(2, 7)": "gamase",
+  "(2, 8)": "mebifi",
+  "(4, 0)": "sepeve",
+  "(4, 1)": "gemide",
+  "(4, 2)": "tivivo",
+  "(4, 3)": "solevi",
+  "(4, 4)": "pukamo",
+  "(4, 5)": "zimele",
+  "(4, 6)": "kadido",
+  "clamp": "tadufe",
+  "sumsqs": "pozefe",
+  "sq": "lugure"
+ },
+ "layout": {
+  "base": {
+   "1": 100,
+   "2": 1000,
+   "4": 2000
+  },
+  "cand": 5000,
+  "main": 6000,
+  "sp0": 30000,
+  "rp0": 40000
+ },
+ "items": [
+  {
+   "id": "R-P-k1d1",
+   "type": "reasoning",
+   "task": "P",
+   "k": 1,
+   "depth": 1,
+   "word": "tedofup:  CALL pufode ; CALL nedugo ; EXIT",
+   "words": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "question": "The value 1000 is on top of the data stack and tedofup is called. What value is on top of the data stack when tedofup returns?",
+   "answer": 1003
+  },
+  {
+   "id": "R-P-k1d8",
+   "type": "reasoning",
+   "task": "P",
+   "k": 1,
+   "depth": 8,
+   "word": "tonupat:  CALL tapuno ; CALL bapara ; EXIT",
+   "words": [
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     7
+    ]
+   ],
+   "question": "The value 1000 is on top of the data stack and tonupat is called. What value is on top of the data stack when tonupat returns?",
+   "answer": 1017
+  },
+  {
+   "id": "R-P-k2d4",
+   "type": "reasoning",
+   "task": "P",
+   "k": 2,
+   "depth": 4,
+   "word": "tatubad:  CALL dabuta ; CALL funuto ; EXIT",
+   "words": [
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "question": "The value 1000 is on top of the data stack and tatubad is called. What value is on top of the data stack when tatubad returns?",
+   "answer": 1046
+  },
+  {
+   "id": "R-P-k2d8",
+   "type": "reasoning",
+   "task": "P",
+   "k": 2,
+   "depth": 8,
+   "word": "tifibem:  CALL mebifi ; CALL gamase ; EXIT",
+   "words": [
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     7
+    ]
+   ],
+   "question": "The value 1000 is on top of the data stack and tifibem is called. What value is on top of the data stack when tifibem returns?",
+   "answer": 1766
+  },
+  {
+   "id": "R-T-k1d8",
+   "type": "reasoning",
+   "task": "T",
+   "k": 1,
+   "depth": 8,
+   "word": "tonupat:  CALL tapuno ; CALL bapara ; EXIT",
+   "words": [
+    [
+     1,
+     8
+    ],
+    [
+     1,
+     7
+    ]
+   ],
+   "question": "tonupat is called with a value x on top of the data stack. What is the largest x >= 0 for which tonupat runs to completion without an arithmetic fault?",
+   "answer": 9223372036854775790
+  },
+  {
+   "id": "R-T-k2d8",
+   "type": "reasoning",
+   "task": "T",
+   "k": 2,
+   "depth": 8,
+   "word": "tifibem:  CALL mebifi ; CALL gamase ; EXIT",
+   "words": [
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     7
+    ]
+   ],
+   "question": "tifibem is called with a value x on top of the data stack. What is the largest x >= 0 for which tifibem runs to completion without an arithmetic fault?",
+   "answer": 9223372036854775041
+  },
+  {
+   "id": "R-P-clamp",
+   "type": "reasoning",
+   "task": "P",
+   "k": null,
+   "depth": null,
+   "word": "tadufe (inline)",
+   "question": "The data stack holds x = -42, then lo = -10, then hi = 17 on top (so M[SP] = hi, M[SP+1] = lo, M[SP+2] = x). tadufe runs. What value is in M[SP+2] afterwards?",
+   "answer": -10,
+   "words": []
+  },
+  {
+   "id": "R-T-sumsqs",
+   "type": "reasoning",
+   "task": "T",
+   "k": null,
+   "depth": null,
+   "word": "pozefe (inline, uses lugure)",
+   "question": "pozefe runs with a value n >= 0 on top of the data stack. What is the largest n for which it runs to completion without an arithmetic fault?",
+   "answer": 3024616,
+   "words": []
+  },
+  {
+   "id": "G1",
+   "type": "generation",
+   "task": "G",
+   "depth": 3,
+   "words": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "N": 7,
+   "max_calls": 2,
+   "reference": [
+    "gazama",
+    "luveso"
+   ],
+   "vocab": [
+    "nedugo",
+    "pufode",
+    "luveso",
+    "gazama"
+   ],
+   "test_inputs": [
+    0,
+    1000,
+    9223372036854775800
+   ],
+   "question": "Write a new word that, when called with any x where 0 <= x <= 9223372036854775800 on top of the data stack, returns with x + 7 on top, leaves the rest of the data stack and the return stack as they were, and never faults. Use only CALL instructions to these vocabulary words: nedugo, pufode, luveso, gazama. Use at most 2 CALLs; EXIT is added automatically. Give the CALLs in order on the answer line, for example ANSWER: CALL nedugo ; CALL gazama"
+  },
+  {
+   "id": "G2",
+   "type": "generation",
+   "task": "G",
+   "depth": 8,
+   "words": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ]
+   ],
+   "N": 17,
+   "max_calls": 2,
+   "reference": [
+    "tapuno",
+    "bapara"
+   ],
+   "vocab": [
+    "nedugo",
+    "gufate",
+    "bapara",
+    "tapuno"
+   ],
+   "test_inputs": [
+    0,
+    1000,
+    9223372036854775790
+   ],
+   "question": "Write a new word that, when called with any x where 0 <= x <= 9223372036854775790 on top of the data stack, returns with x + 17 on top, leaves the rest of the data stack and the return stack as they were, and never faults. Use only CALL instructions to these vocabulary words: nedugo, gufate, bapara, tapuno. Use at most 2 CALLs; EXIT is added automatically. Give the CALLs in order on the answer line, for example ANSWER: CALL nedugo ; CALL tapuno"
+  },
+  {
+   "id": "G3",
+   "type": "generation",
+   "task": "G",
+   "depth": 4,
+   "words": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "N": 46,
+   "max_calls": 2,
+   "reference": [
+    "dabuta",
+    "funuto"
+   ],
+   "vocab": [
+    "zemeso",
+    "rubabe",
+    "batupi",
+    "funuto",
+    "dabuta"
+   ],
+   "test_inputs": [
+    0,
+    1000,
+    9223372036854775761
+   ],
+   "question": "Write a new word that, when called with any x where 0 <= x <= 9223372036854775761 on top of the data stack, returns with x + 46 on top, leaves the rest of the data stack and the return stack as they were, and never faults. Use only CALL instructions to these vocabulary words: zemeso, rubabe, batupi, funuto, dabuta. Use at most 2 CALLs; EXIT is added automatically. Give the CALLs in order on the answer line, for example ANSWER: CALL zemeso ; CALL dabuta"
+  },
+  {
+   "id": "G4",
+   "type": "generation",
+   "task": "G",
+   "depth": 8,
+   "words": [
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "N": 582,
+   "max_calls": 4,
+   "reference": [
+    "mebifi",
+    "nanome",
+    "batupi",
+    "zemeso"
+   ],
+   "vocab": [
+    "mebifi",
+    "nanome",
+    "batupi",
+    "zemeso"
+   ],
+   "test_inputs": [
+    0,
+    1000,
+    9223372036854775225
+   ],
+   "question": "Write a new word that, when called with any x where 0 <= x <= 9223372036854775225 on top of the data stack, returns with x + 582 on top, leaves the rest of the data stack and the return stack as they were, and never faults. Use only CALL instructions to these vocabulary words: mebifi, nanome, batupi, zemeso. Use at most 4 CALLs; EXIT is added automatically. Give the CALLs in order on the answer line, for example ANSWER: CALL mebifi ; CALL zemeso"
+  },
+  {
+   "id": "G5",
+   "type": "generation",
+   "task": "G",
+   "depth": 4,
+   "words": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "N": 447,
+   "max_calls": 3,
+   "reference": [
+    "pukamo",
+    "solevi",
+    "tivivo"
+   ],
+   "vocab": [
+    "sepeve",
+    "gemide",
+    "tivivo",
+    "solevi",
+    "pukamo"
+   ],
+   "test_inputs": [
+    0,
+    1000,
+    9223372036854775360
+   ],
+   "question": "Write a new word that, when called with any x where 0 <= x <= 9223372036854775360 on top of the data stack, returns with x + 447 on top, leaves the rest of the data stack and the return stack as they were, and never faults. Use only CALL instructions to these vocabulary words: sepeve, gemide, tivivo, solevi, pukamo. Use at most 3 CALLs; EXIT is added automatically. Give the CALLs in order on the answer line, for example ANSWER: CALL sepeve ; CALL pukamo"
+  },
+  {
+   "id": "G6",
+   "type": "generation",
+   "task": "G",
+   "depth": 6,
+   "words": [
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "N": 5551,
+   "max_calls": 3,
+   "reference": [
+    "kadido",
+    "solevi",
+    "gemide"
+   ],
+   "vocab": [
+    "kadido",
+    "solevi",
+    "gemide"
+   ],
+   "test_inputs": [
+    0,
+    1000,
+    9223372036854770256
+   ],
+   "question": "Write a new word that, when called with any x where 0 <= x <= 9223372036854770256 on top of the data stack, returns with x + 5551 on top, leaves the rest of the data stack and the return stack as they were, and never faults. Use only CALL instructions to these vocabulary words: kadido, solevi, gemide. Use at most 3 CALLs; EXIT is added automatically. Give the CALLs in order on the answer line, for example ANSWER: CALL kadido ; CALL gemide"
+  },
+  {
+   "id": "G7",
+   "type": "generation",
+   "task": "G",
+   "depth": 8,
+   "words": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "N": 49,
+   "max_calls": 3,
+   "reference": [
+    "dabuta",
+    "tapuno",
+    "tapuno"
+   ],
+   "vocab": [
+    "tapuno",
+    "dabuta"
+   ],
+   "test_inputs": [
+    0,
+    1000,
+    9223372036854775758
+   ],
+   "question": "Write a new word that, when called with any x where 0 <= x <= 9223372036854775758 on top of the data stack, returns with x + 49 on top, leaves the rest of the data stack and the return stack as they were, and never faults. Use only CALL instructions to these vocabulary words: tapuno, dabuta. Use at most 3 CALLs; EXIT is added automatically. Give the CALLs in order on the answer line, for example ANSWER: CALL tapuno ; CALL dabuta"
+  }
+ ]
+}

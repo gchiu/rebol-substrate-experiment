@@ -1,209 +1,166 @@
-# GL-FV2 Phase 4: revised pilot proposal (financially minimal; not executed)
+# GL-FV2 Phase 4: pilot design, frozen candidate v1 (not executed)
 
-**Status:** revision 2, 2026-12-22. It replaces revision 1, whose $150 budget was not authorised.
-Nothing here has been run.
+**Status:** revision 3, 2026-12-22.
+- The revision 2 financial approach was accepted in principle.
+- This revision adds code-generation tasks and freezes the pilot materials (`phase4-pilot/`, with
+  checksums in `phase4-pilot/FREEZE.sha256`).
+- **No model has been called.** Running requires Graham's approval of this frozen candidate.
+- **Expenditure limits:**
+  - no subscription upgrades, balance top-ups or Claude API spending;
+  - DeepSeek usage is capped at **US$1.00**, drawn from the existing balance.
 
-**Target:** zero incremental expenditure. A paid option of at most US$10 is listed separately, for
-separate approval.
+## 1. What changed from revision 2
 
-**Scope:** the smallest useful comparison of **contract context (A)** against **source context
-(B)**. A larger controlled API experiment is kept only as an option, gated on the pilot's result
-(§8).
+Output prediction and fault analysis measure semantic reasoning, not programming. **Seven of the
+15 items are now code-generation tasks.** In each, the model composes existing vocabulary words
+into a new word that must meet a stated contract. The task is scored by running the generated word
+on the executable model. The total call count is unchanged: 15 items × 2 conditions × 2
+repetitions × 2 models = **120 item calls**, plus the same 3 auxiliary calls as revision 2.
 
-## 1. Access routes and what they cost
+## 2. Items (frozen: `phase4-pilot/frozen/items.json`)
 
-| Route | Incremental cost | Measurement quality | Precondition |
-|---|---|---|---|
-| **R1. The plan's monthly API credits.** Max ($100), Ultra ($200) or Team (pooled) plans include Claude API credits ([Anthropic docs](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers)). | **$0** if the credits would otherwise expire unused; they do not roll over | **Best.** Plain Messages API calls give exact `usage` fields, model ID, effort setting, no tool scaffolding and no Claude Code system prompt. | Graham confirms his plan is eligible and the credits are claimed into a Console organization. The pilot uses a key in a dedicated workspace with a spend limit, so nothing beyond the credits can be charged. |
-| **R2. Claude Code non-interactive mode on the subscription** (`claude -p`, signed in with the plan, not an API key) | **$0**; it draws on the plan's usage limits | **Adequate, with limits (§6).** `--output-format json` reports token usage, duration and an API-equivalent cost estimate per call. | Sign in with the subscription for the run. **Today this environment's Claude Code is authenticated with an API key** (`claude auth status`: `authMethod: api_key`). Run as it stands, the pilot would be **billed to that API account**. The harness must check the sign-in method before every batch and abort if it is not the subscription. |
-| **R3. DeepSeek API, off-peak** | about **$0.20** for the whole pilot on the Flash model, about $0.70 on Pro. This is $0 in new spending if an existing prepaid balance covers it. | Good: the API reports usage, including reasoning tokens. | Confirm current prices and the off-peak window on DeepSeek's own pricing page before the run. Third-party pages agree on a 50% off-peak rate but differ on the hours and on the per-token figures. |
-| **R4. Paid Claude API, pay as you go** | **≤ $10**, for separate approval (§7) | Best, as R1 | Only if R1 and R2 are unavailable. |
-| claude.ai chat, by hand | $0 | **Rejected:** not reproducible, no token counts, operator in the loop | — |
+**Reasoning (8):** score = exact integer match.
 
-**Recommendation:**
-- **Claude arm:** R1 if available, otherwise R2.
-- **DeepSeek arm:** R3 off-peak.
-- **Total new spending:** $0, or at most about $0.70 if no DeepSeek balance exists.
+| ID | Task | Word under test | Expected |
+|---|---|---|---:|
+| R-P-k1d1 | value returned for x = 1000 | T = CALL W(1,1) ; CALL W(1,0) | 1003 |
+| R-P-k1d8 | as above | T over W(1,8), W(1,7) | 1017 |
+| R-P-k2d4 | as above | T over W(2,4), W(2,3) | 1046 |
+| R-P-k2d8 | as above | T over W(2,8), W(2,7) | 1766 |
+| R-T-k1d8 | largest x ≥ 0 with no fault | T over W(1,8), W(1,7) | 9223372036854775790 |
+| R-T-k2d8 | as above | T over W(2,8), W(2,7) | 9223372036854775041 |
+| R-P-clamp | CLAMP(−42, −10, 17), branches | CLAMP (inline) | −10 |
+| R-T-sumsqs | largest n with no fault, loop | SUMSQS (inline) | 3024616 |
 
-## 2. The comparison, reduced to its minimum
+**Generation (7):** write a word made only of CALLs to the listed vocabulary words, at most M
+CALLs, that turns x into x + N for every 0 ≤ x ≤ maxC − N, with the stacks otherwise unchanged
+and no fault.
 
-- **Two conditions only:**
-  - **A:** the callees' verified contracts;
-  - **B:** the callees' source code plus a fixed summary of the instruction semantics.
+| ID | Vocabulary (F values: what each word adds) | N | M | Deepest word |
+|---|---|---:|---:|---:|
+| G1 | W(1,0..3): 1, 2, 3, 4 | 7 | 2 | 3 |
+| G2 | W(1,0), W(1,4), W(1,7), W(1,8): 1, 5, 8, 9 | 17 | 2 | 8 |
+| G3 | W(2,0..4): 1, 3, 7, 15, 31 | 46 | 2 | 4 |
+| G4 | W(2,8), W(2,5), W(2,2), W(2,0): 511, 63, 7, 1 | 582 | 4 | 8 |
+| G5 | W(4,0..4): 1, 5, 21, 85, 341 | 447 | 3 | 4 |
+| G6 | W(4,6), W(4,3), W(4,1): 5461, 85, 5 | 5551 | 3 | 6 |
+| G7 | W(1,8), W(2,4): 9, 31 | 49 | 3 | 8 |
 
-  The "both" and "informal comments" conditions are dropped.
-- **Two task types,** both scored automatically against the executable model, with no Lean and no
-  human judgement:
-  - **P (predict):** the value left on the stack for a given input.
-  - **T (fault threshold):** the largest non-negative input for which the word runs without
-    arithmetic overflow, on 64-bit cells.
-- **Two models:** one Claude model (Sonnet 5.5, pinned by full model ID) and one DeepSeek model
-  (Flash, or Pro if the off-peak cost stays under $1). No model-size factor in the pilot.
-- **Two repetitions** per item, model and condition, with identical settings.
+**Acceptance criteria for a generated word (fixed):**
+- **Syntax:** the answer is a sequence of `CALL <name>`.
+- **Vocabulary:** names come only from the item's vocabulary.
+- **Size:** at most M CALLs.
+- **Behaviour:** the word is assembled (CALLs, then EXIT) and run on `s1model` at x = 0, 1000 and
+  maxC − N. Each run must HALT with x + N on top and SP and RP unchanged.
+- **Any correct composition is accepted;** the reference solution only proves that one exists.
 
-## 3. Test items (fixed now; inputs and structure are final)
+**Build checks** (`frozen/build-check.log`):
+- every expected answer and every reference solution was run on `s1model`;
+- the Python assembler matches Lean `#eval` of the word code;
+- the SUMSQS threshold follows from the proved `sumsqs_spec` and `sumsqs_overflow_exact`, and the
+  code was sanity-run at n = 25.
 
-**Synthetic items.** The test word is `T = CALL U  CALL V  EXIT`, where:
-- U = W(k,d) and V = W(k,d−1) come from the Phase 3 family;
-- F(1,d) = d+1 and F(2,d) = 2^(d+1)−1.
+**Scorer self-test** (`frozen/canned-scored.jsonl`):
+- it accepts all 15 reference answers and rejects 15 wrong and 15 missing answers;
+- it also rejects too many CALLs, bad syntax and names outside the vocabulary.
 
-| ID | k | d (U / V) | P: input x | T: answer form |
-|---|---:|---|---:|---|
-| S1–S2 | 1 | 1 / 0 | 1000 | maxC − (F_U + F_V), with maxC = 2^63 − 1 |
-| S3–S4 | 1 | 4 / 3 | 1000 | as above |
-| S5–S6 | 1 | 8 / 7 | 1000 | as above |
-| S7–S8 | 2 | 1 / 0 | 1000 | as above |
-| S9–S10 | 2 | 4 / 3 | 1000 | as above |
-| S11–S12 | 2 | 8 / 7 | 1000 | as above |
+## 3. Conditions and prompts (frozen: `frozen/prompts.jsonl`, `frozen/aux.jsonl`)
 
-**Control-flow items,** from Phases 1–2 words that have branches and loops:
+- **A (contracts):** a fixed legend, plus the verified Lean contract statements of the words
+  involved, renamed.
+- **B (source):** a fixed one-page instruction semantics summary, plus the source of every
+  reachable word, renamed. For CLAMP and SUMSQS, the source is the disassembled listing.
+- **Identical template and system prompt in both conditions.** One turn, no tools. The reply must
+  end `ANSWER: <answer>`.
+- **Renaming:**
+  - names are generated from a fixed seed (20261222);
+  - no original identifier, "Glon" or "S1" appears in any prompt (checked);
+  - opcodes are not re-encoded, which is a stated limitation.
+- **Prompt size:** about 2,000–4,500 characters, 22.7k tokens in total by characters ÷ 4 for the
+  30 prompts. That is far below revision 2's assumption of 3k tokens per call.
+- **Auxiliary calls (3, as in revision 2):**
+  - one exposure check per model (recorded verbatim; a positive answer is reported);
+  - one calibration call on the Claude arm, which measures Claude Code's overhead tokens.
 
-| ID | Word | Task | Input |
-|---|---|---|---|
-| C1 | CLAMP | P | x = −42, lo = −10, hi = 17 |
-| C2 | SUMSQS | P | n = 25 |
-| C3 | SUMSQS | T | largest n ≥ 0 with no overflow |
+## 4. Execution routes and authentication requirements
 
-**Totals:**
-- 15 items × 2 conditions × 2 repetitions = **60 calls per model**, 120 in all.
-- **Expected answers** are computed by `s1model` and Lean-checked arithmetic at freeze time, and
-  stored in the frozen item file. Answers are integers, matched exactly.
-- **Renaming:** every word gets a fresh identifier, from a fixed seed, recorded per run. "Glon" and
-  "S1" never appear in a prompt.
-- **Opcodes are not re-encoded in the pilot** (§6).
+**Claude arm: subscription, through Claude Code** (`run_claude.py`).
 
-## 4. Prompts (fixed templates; only the material slot differs between A and B)
-
-```
-SYSTEM: You are given a small stack-machine program and supporting material. Answer the
-question. End your reply with exactly one line: ANSWER: <integer>
-
-USER:
-Machine: 64-bit signed cells; a data stack; a return stack. Arithmetic that overflows faults.
-Word under test:
-  {T_SOURCE}                       # e.g.  qeltor = CALL vasbin ; CALL ruwap ; EXIT
-Material about the words it calls:
-  {MATERIAL}                       # A: the callees' verified contract statements (renamed)
-                                   # B: the source of every reachable word (renamed),
-                                   #    plus the fixed instruction-semantics summary (1 page)
-Question: {QUESTION}               # P: "Input x = 1000 is on top of the data stack. What value is
-                                   #     on top after the word returns?"
-                                   # T: "What is the largest x >= 0 for which the word runs to
-                                   #     completion without an arithmetic fault?"
-```
-
-- **One turn, no follow-up, no tools.**
-- **Effort / reasoning:** one fixed level per model, recorded. Claude: `--effort medium` (R2) or the
-  equivalent API setting (R1). DeepSeek: its default reasoning mode, recorded.
-- **Freezing:** templates, the semantics summary, the item file, seeds and the scoring script are
-  committed and SHA-256 hashed **before the first call**. Any change afterwards starts a new pilot
-  version and discards earlier results from the comparison.
-
-## 5. Measures, scoring and stopping conditions
-
-**Primary measures:**
-
-| Measure | Definition |
+| Item | Detail |
 |---|---|
-| **Correctness** | the exact integer on the `ANSWER:` line. A missing or malformed line is wrong. |
-| **Actual token consumption** | from the API `usage` fields (R1, R3, R4), or from Claude Code's JSON usage (R2): input, cached input, output and reasoning tokens, separately |
-| **Elapsed time** | wall clock per call, measured by the harness |
-| **Cost per correct task** | billed cost ÷ correct answers |
+| Model | `claude-sonnet-5-5`, effort medium |
+| Isolation | no tools, no MCP servers, no slash commands, no settings files, no session persistence; our system prompt replaces Claude Code's |
+| **Authentication found** | The shell has `ANTHROPIC_API_KEY` set, and Claude Code uses it by default. With that variable removed, Claude Code reports `authMethod: claude.ai`, `apiKeySource: null`: the subscription login is present. |
+| Safeguard | The script removes the API key variables from the child process. Before every 10 calls it checks the sign-in method, and aborts if it is not the subscription. |
+| **Needed from Graham** | Confirm the plan type and that about 63 short calls fit the current usage allowance; the CLI does not show remaining allowance. Nothing else is required. |
 
-For cost per correct task, the billed cost is the usage priced at the provider's list rates, on
-the date of the run. On subscription routes the incremental cost is **$0**. The API-equivalent
-cost is reported alongside as a **notional** figure.
+**DeepSeek arm: off-peak, existing balance** (`run_deepseek.py`).
 
-**Analysis (pre-registered):**
-- A against B accuracy and median tokens, per model, at d = 1, 4 and 8; plus the control-flow items.
-- Both repetitions are reported. Every response is kept verbatim.
-- **No significance claims:** n is far too small.
+| Item | Detail |
+|---|---|
+| Model | `deepseek-flash` (served by DeepSeek-V4.1-Flash-1214), default thinking mode |
+| Prices | **Confirmed on DeepSeek's official pricing page, read 2026-12-22:** off-peak $0.003 cached input, $0.15 uncached input, $0.60 output per 1M tokens; peak is exactly double |
+| Peak hours | 01:00–04:00 and 06:00–10:00 UTC, Monday–Friday; all other hours are off-peak |
+| Safeguards | sends only off-peak, with a 3-minute margin before peak; **hard spend stop at US$1.00**, counting a worst-case allowance for the next call; reads the balance before and after, so the actual deduction is recorded |
+| Limitations of the page | It does not say whether thinking tokens are billed as output. They are assumed to be, which is the conservative choice. It states that granted balance is used before topped-up balance. |
+| **Needed from Graham** | Provide `DEEPSEEK_API_KEY` in the environment for the run only (it is never written to disk), and confirm the existing balance covers at least $1. |
 
-**Stopping conditions (fixed):**
-1. **Normal stop:** all 120 calls are completed once. There is no adaptive extension.
-2. **Harness stop:** if more than 10% of calls in a batch fail to return a parseable reply for
-   harness reasons, stop, fix, and restart that model's run from the beginning as a new version.
-3. **Spend stop (paid or credit routes):** a workspace spend limit or `--max-budget-usd` is set to
-   the approved amount. Reaching it ends the run, and partial results are reported as partial.
-4. **Quota stop (R2):** a plan usage-limit message pauses the run. It resumes later with the same
-   item order. The pause is logged, and elapsed-time figures exclude it.
-5. **Sign-in stop (R2):** if `claude auth status` does not report the subscription before a batch,
-   abort. This prevents silent API billing.
-6. **Exposure flag:** a one-question pre-test asks each model whether it recognises the machine or
-   its vocabulary. A positive answer is reported, not hidden.
+## 5. Estimated cost before execution
 
-## 6. Limitations of subscription-based access (R2), and of the pilot
+**Measured inputs:** prompts of about 1k tokens each, from the frozen files.
 
-- **Scaffolding tokens.** Claude Code adds its own request structure, even with
-  `--system-prompt <ours>`, `--tools ""` and `--bare`. One calibration call with an empty question
-  measures this overhead, which is reported and subtracted only in a clearly labelled secondary
-  figure.
-- **Cost is notional.** `total_cost_usd` is Claude Code's API-equivalent estimate, not a charge.
-  "Cost per correct task" on R2 is therefore **$0 incremental**, with the notional cost shown
-  separately.
-- **Less control.**
-  - No temperature or seed setting.
-  - Model aliases can move: use the full model ID, and pass no `--fallback-model`.
-  - Plan limits throttle throughput, so elapsed time includes queueing that the API would not show.
-- **Reproducibility.** Anyone can repeat it with the same plan type and client version (recorded:
-  Claude Code 2.1.352 today), but not bit for bit.
-- **Pilot design limits:**
-  - Two items per cell and two repetitions.
-  - One model per provider.
-  - Opcodes are not re-encoded, so prior exposure to the public repository cannot be fully excluded.
-    The words are renamed and the repository is never supplied.
-  - A synthetic family plus three real words.
+**Assumed outputs**, to be calibrated by the pilot itself:
+- Claude: about 3k tokens per call, 10k worst case.
+- DeepSeek, thinking on: about 6k per call, 20k worst case.
 
-  The pilot can show a **large** effect, or a broken method; it cannot establish a small one.
+| Arm | Calls | Billed (incremental) | Estimate | Worst case |
+|---|---:|---|---:|---:|
+| Claude Sonnet 5.5 via subscription | 61 | **$0** | notional $2.30 at list prices | notional $6.50 |
+| DeepSeek flash, off-peak | 61 | from the existing balance | **≈ $0.23** | ≈ $0.75; the hard stop is $1.00 |
+| **Total new expenditure** | | | **$0** (≈ $0.23 drawn from the DeepSeek balance) | ≤ $1.00 from the balance |
 
-## 7. Paid fallback: at most US$10 (separate approval; only if R1 and R2 are unavailable)
+**Billed against notional:**
+- *Billed* is the actual charge: $0 on the subscription, and the DeepSeek balance deduction.
+- *Notional* is the API-equivalent at list prices. On the Claude arm it is reported separately, and
+  never added to billed.
 
-**Volume:** 60 calls per model. Assumed about 3k input and about 4k output tokens per call
-(reasoning included), from the Phase 3 context sizes plus the semantics summary.
+## 6. Measures and reporting (fixed)
 
-Prices are from Anthropic's pricing page, read on 2026-12-22.
+Reported separately for **reasoning** and **generation** items, per model and condition:
+- correctness;
+- median input tokens (including cached) and output tokens;
+- median elapsed time;
+- billed USD, and billed per correct result;
+- notional USD, and notional per correct result.
 
-| Model | Input | Output | Standard | Batch (50%) |
-|---|---:|---:|---:|---:|
-| Sonnet 5.5 ($2 / $10 per MTok) | 0.18 M → $0.36 | 0.24 M → $2.40 | **$2.76** | $1.38 |
-| Haiku 5.5 ($0.10 / $0.50) | 0.18 M → $0.02 | 0.24 M → $0.12 | $0.14 | $0.07 |
-| Opus 5.5 ($4 / $20), optional | 0.18 M → $0.72 | 0.24 M → $4.80 | $5.52 | $2.76 |
+This is `score.py --summary`. Every reply is kept verbatim. There are no significance claims.
 
-- **Proposed paid pilot:** Sonnet 5.5 plus Haiku 5.5. About $2.90 at standard prices, under a
-  hard **$10** spend limit. That leaves headroom for 3× more output than assumed, or for adding Opus
-  in batch.
-- **DeepSeek off-peak** stays as the second provider either way: about $0.20–0.70.
+## 7. Stopping rules (fixed)
 
-## 8. Gate to a larger controlled API experiment (option only)
+1. **Normal stop:** every item call made once per repetition; no adaptive extension.
+2. **Harness stop:** more than 10% harness failures in a batch means stop, fix, and rerun that
+   model from the start as a new pilot version.
+3. **Spend stop (DeepSeek):** the cumulative cost plus the next-call allowance would exceed US$1.00.
+4. **Quota stop (Claude):** a usage-limit reply pauses the run. It is resumed later in the same
+   order, and the pause is excluded from elapsed time.
+5. **Sign-in stop (Claude):** stop if the login is not the subscription.
+6. **Freeze:** files whose checksum differs from `FREEZE.sha256` invalidate the run. Any change
+   means a new frozen version.
 
-Propose the larger experiment (revision 1's design) only if the pilot shows all of:
+## 8. Gate to anything larger (unchanged; no larger experiment is authorised)
 
-1. **A valid method.** At least 95% of replies are parseable, and the scoring agrees with
-   hand-checks on 10 sampled replies.
-2. **An effect worth measuring.** For at least one model at d = 8, both repetitions show:
-   - an accuracy difference of 20 points or more between A and B; **or**
-   - a ratio of 2× or more in median tokens per correct answer.
-3. **Consistency.** The direction is the same on both models, or there is a clear reason it is not.
+Propose a larger experiment only if all of these hold:
+- at least 95% of replies parse;
+- at depth ≥ 8, both repetitions show an A–B difference of 20 points or more in accuracy, or of 2×
+  or more in tokens per correct result, on reasoning or generation;
+- the direction is the same on both models.
 
-Otherwise, stop and report a negative or inconclusive pilot.
+## 9. Limitations
 
-## 9. Preparation effort (no API calls)
-
-About one session to write:
-- the item generator (renaming, item file, expected answers from `s1model`);
-- the A/B material renderers;
-- the fixed semantics summary;
-- the scoring script;
-- the harness, for the API (R1, R3, R4) and for `claude -p` (R2);
-- dry-run checks on canned replies.
-
-Then commit and hash everything, and request approval to run.
-
-## 10. Decisions requested
-
-1. **Claude route:** R1 (confirm the plan type, and that the API credits are claimed into a Console
-   organization), or R2 (switch Claude Code to the subscription sign-in for the run).
-2. **DeepSeek:** confirm API access, and whether an existing balance covers about $0.20–0.70
-   off-peak.
-3. **Approve the frozen design above:** items, templates, measures and stopping conditions.
-4. **Only if 1 is not possible:** approve the paid fallback, up to $10.
+- **Small n.** One model per provider.
+- **Synthetic vocabulary:** the generation tasks are subset sums over composed words. They test
+  composition by contract, not general programming.
+- **Opcodes are not re-encoded.**
+- **Subscription runs** carry Claude Code scaffolding (measured by the calibration call), allow no
+  temperature control, and are throttled by the plan.
+- **DeepSeek** billing of thinking tokens is not stated on the pricing page.

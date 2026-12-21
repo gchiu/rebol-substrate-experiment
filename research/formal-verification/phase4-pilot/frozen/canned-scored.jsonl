@@ -1,0 +1,48 @@
+{"pid": "R-P-k1d1__A", "model": "canned-good", "rep": 1, "correct": true, "why": "got 1003"}
+{"pid": "R-P-k1d1__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "got 1004"}
+{"pid": "R-P-k1d1__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "R-P-k1d8__A", "model": "canned-good", "rep": 1, "correct": true, "why": "got 1017"}
+{"pid": "R-P-k1d8__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "got 1018"}
+{"pid": "R-P-k1d8__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "R-P-k2d4__A", "model": "canned-good", "rep": 1, "correct": true, "why": "got 1046"}
+{"pid": "R-P-k2d4__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "got 1047"}
+{"pid": "R-P-k2d4__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "R-P-k2d8__A", "model": "canned-good", "rep": 1, "correct": true, "why": "got 1766"}
+{"pid": "R-P-k2d8__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "got 1767"}
+{"pid": "R-P-k2d8__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "R-T-k1d8__A", "model": "canned-good", "rep": 1, "correct": true, "why": "got 9223372036854775790"}
+{"pid": "R-T-k1d8__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "got 9223372036854775791"}
+{"pid": "R-T-k1d8__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "R-T-k2d8__A", "model": "canned-good", "rep": 1, "correct": true, "why": "got 9223372036854775041"}
+{"pid": "R-T-k2d8__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "got 9223372036854775042"}
+{"pid": "R-T-k2d8__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "R-P-clamp__A", "model": "canned-good", "rep": 1, "correct": true, "why": "got -10"}
+{"pid": "R-P-clamp__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "got -9"}
+{"pid": "R-P-clamp__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "R-T-sumsqs__A", "model": "canned-good", "rep": 1, "correct": true, "why": "got 3024616"}
+{"pid": "R-T-sumsqs__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "got 3024617"}
+{"pid": "R-T-sumsqs__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "G1__A", "model": "canned-good", "rep": 1, "correct": true, "why": "accepted ['gazama', 'luveso']"}
+{"pid": "G1__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "x=0: top 4, SP 30000, RP 40000"}
+{"pid": "G1__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "G2__A", "model": "canned-good", "rep": 1, "correct": true, "why": "accepted ['tapuno', 'bapara']"}
+{"pid": "G2__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "x=0: top 9, SP 30000, RP 40000"}
+{"pid": "G2__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "G3__A", "model": "canned-good", "rep": 1, "correct": true, "why": "accepted ['dabuta', 'funuto']"}
+{"pid": "G3__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "x=0: top 31, SP 30000, RP 40000"}
+{"pid": "G3__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "G4__A", "model": "canned-good", "rep": 1, "correct": true, "why": "accepted ['mebifi', 'nanome', 'batupi', 'zemeso']"}
+{"pid": "G4__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "x=0: top 581, SP 30000, RP 40000"}
+{"pid": "G4__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "G5__A", "model": "canned-good", "rep": 1, "correct": true, "why": "accepted ['pukamo', 'solevi', 'tivivo']"}
+{"pid": "G5__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "x=0: top 426, SP 30000, RP 40000"}
+{"pid": "G5__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "G6__A", "model": "canned-good", "rep": 1, "correct": true, "why": "accepted ['kadido', 'solevi', 'gemide']"}
+{"pid": "G6__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "x=0: top 5546, SP 30000, RP 40000"}
+{"pid": "G6__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "G7__A", "model": "canned-good", "rep": 1, "correct": true, "why": "accepted ['dabuta', 'tapuno', 'tapuno']"}
+{"pid": "G7__A", "model": "canned-bad", "rep": 1, "correct": false, "why": "x=0: top 40, SP 30000, RP 40000"}
+{"pid": "G7__A", "model": "canned-none", "rep": 1, "correct": false, "why": "no ANSWER line"}
+{"pid": "G4__B", "model": "canned-edge", "rep": 1, "correct": false, "why": "5 CALLs > 4"}
+{"pid": "G4__B", "model": "canned-edge", "rep": 1, "correct": false, "why": "bad syntax: CALL mebifi CALL"}
+{"pid": "G4__B", "model": "canned-edge", "rep": 1, "correct": false, "why": "name outside vocabulary: ['zzzzzz']"}
