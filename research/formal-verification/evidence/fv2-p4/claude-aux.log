@@ -1,0 +1,5 @@
+2 calls to make (0 already done)
+auth: {'loggedIn': True, 'authMethod': 'claude.ai', 'apiProvider': 'firstParty', 'apiKeySource': None}
+AUX-exposure 1 6.2s 551
+AUX-calibration 1 2.7s 75
+AUX-EXIT 0

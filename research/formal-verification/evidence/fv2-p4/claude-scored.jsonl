@@ -1,0 +1,60 @@
+{"pid": "R-P-k1d1__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 1003"}
+{"pid": "R-P-k1d1__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 1003"}
+{"pid": "R-P-k1d8__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 1017"}
+{"pid": "R-P-k1d8__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 1017"}
+{"pid": "R-P-k2d4__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 1046"}
+{"pid": "R-P-k2d4__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 1046"}
+{"pid": "R-P-k2d8__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 1766"}
+{"pid": "R-P-k2d8__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 1766"}
+{"pid": "R-T-k1d8__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 9223372036854775790"}
+{"pid": "R-T-k1d8__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 9223372036854775790"}
+{"pid": "R-T-k2d8__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 9223372036854775041"}
+{"pid": "R-T-k2d8__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 9223372036854775041"}
+{"pid": "R-P-clamp__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got -10"}
+{"pid": "R-P-clamp__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": false, "why": "not an integer: undetermined (not a cell of the original stack; M[SP] = -10 "}
+{"pid": "R-T-sumsqs__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 3024616"}
+{"pid": "R-T-sumsqs__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "got 3024616"}
+{"pid": "G1__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['luveso', 'gazama']"}
+{"pid": "G1__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['gazama', 'luveso']"}
+{"pid": "G2__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['bapara', 'tapuno']"}
+{"pid": "G2__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['tapuno', 'bapara']"}
+{"pid": "G3__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['dabuta', 'funuto']"}
+{"pid": "G3__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['dabuta', 'funuto']"}
+{"pid": "G4__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['mebifi', 'nanome', 'batupi', 'zemeso']"}
+{"pid": "G4__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['mebifi', 'nanome', 'batupi', 'zemeso']"}
+{"pid": "G5__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['pukamo', 'solevi', 'tivivo']"}
+{"pid": "G5__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['pukamo', 'solevi', 'tivivo']"}
+{"pid": "G6__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['kadido', 'solevi', 'gemide']"}
+{"pid": "G6__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['kadido', 'solevi', 'gemide']"}
+{"pid": "G7__A", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['tapuno', 'tapuno', 'dabuta']"}
+{"pid": "G7__B", "model": "claude-sonnet-5-5", "rep": 1, "correct": true, "why": "accepted ['dabuta', 'tapuno', 'tapuno']"}
+{"pid": "R-P-k1d1__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 1003"}
+{"pid": "R-P-k1d1__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 1003"}
+{"pid": "R-P-k1d8__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 1017"}
+{"pid": "R-P-k1d8__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 1017"}
+{"pid": "R-P-k2d4__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 1046"}
+{"pid": "R-P-k2d4__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 1046"}
+{"pid": "R-P-k2d8__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 1766"}
+{"pid": "R-P-k2d8__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 1766"}
+{"pid": "R-T-k1d8__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 9223372036854775790"}
+{"pid": "R-T-k1d8__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 9223372036854775790"}
+{"pid": "R-T-k2d8__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 9223372036854775041"}
+{"pid": "R-T-k2d8__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 9223372036854775041"}
+{"pid": "R-P-clamp__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got -10"}
+{"pid": "R-P-clamp__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": false, "why": "not an integer: undetermined"}
+{"pid": "R-T-sumsqs__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 3024616"}
+{"pid": "R-T-sumsqs__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "got 3024616"}
+{"pid": "G1__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['luveso', 'gazama']"}
+{"pid": "G1__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['gazama', 'luveso']"}
+{"pid": "G2__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['bapara', 'tapuno']"}
+{"pid": "G2__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['tapuno', 'bapara']"}
+{"pid": "G3__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['dabuta', 'funuto']"}
+{"pid": "G3__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['dabuta', 'funuto']"}
+{"pid": "G4__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['mebifi', 'nanome', 'batupi', 'zemeso']"}
+{"pid": "G4__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['mebifi', 'nanome', 'batupi', 'zemeso']"}
+{"pid": "G5__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['pukamo', 'solevi', 'tivivo']"}
+{"pid": "G5__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['pukamo', 'solevi', 'tivivo']"}
+{"pid": "G6__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['kadido', 'solevi', 'gemide']"}
+{"pid": "G6__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['kadido', 'solevi', 'gemide']"}
+{"pid": "G7__A", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['tapuno', 'tapuno', 'dabuta']"}
+{"pid": "G7__B", "model": "claude-sonnet-5-5", "rep": 2, "correct": true, "why": "accepted ['dabuta', 'tapuno', 'tapuno']"}
