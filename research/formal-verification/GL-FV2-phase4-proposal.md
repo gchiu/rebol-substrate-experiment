@@ -92,7 +92,7 @@ and no fault.
 | Isolation | no tools, no MCP servers, no slash commands, no settings files, no session persistence; our system prompt replaces Claude Code's |
 | **Authentication found** | The shell has `ANTHROPIC_API_KEY` set, and Claude Code uses it by default. With that variable removed, Claude Code reports `authMethod: claude.ai`, `apiKeySource: null`: the subscription login is present. |
 | Safeguard | The script removes the API key variables from the child process. Before every 10 calls it checks the sign-in method, and aborts if it is not the subscription. |
-| **Needed from Graham** | Confirm the plan type and that about 63 short calls fit the current usage allowance; the CLI does not show remaining allowance. Nothing else is required. |
+| **Needed from Graham** | Confirm the plan type and that 62 short calls (60 item calls, the exposure check and the calibration call) fit the current usage allowance; the CLI does not show remaining allowance. Nothing else is required. |
 
 **DeepSeek arm: off-peak, existing balance** (`run_deepseek.py`).
 
@@ -115,8 +115,8 @@ and no fault.
 
 | Arm | Calls | Billed (incremental) | Estimate | Worst case |
 |---|---:|---|---:|---:|
-| Claude Sonnet 5.5 via subscription | 61 | **$0** | notional $2.30 at list prices | notional $6.50 |
-| DeepSeek flash, off-peak | 61 | from the existing balance | **≈ $0.23** | ≈ $0.75; the hard stop is $1.00 |
+| Claude Sonnet 5.5 via subscription | 62 | **$0** | notional ≈ $2.00 at list prices | notional ≈ $6.50 |
+| DeepSeek flash, off-peak | 61 (60 item calls and the exposure check) | from the existing balance | **≈ $0.23** | ≈ $0.75; the hard stop is $1.00 |
 | **Total new expenditure** | | | **$0** (≈ $0.23 drawn from the DeepSeek balance) | ≤ $1.00 from the balance |
 
 **Billed against notional:**
