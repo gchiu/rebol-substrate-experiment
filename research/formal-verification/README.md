@@ -2,14 +2,20 @@
 
 This is research only. Nothing here is a production dependency, and nothing changes S1 or the runtime.
 
+**Checking terms.** `CHECKING-TERMS.md` defines them. The proofs are checked by Lean's kernel, replayed by the official
+`leanchecker` (the same kernel code, so this is not independent), and re-checked by a second kernel implementation,
+lean4lean, which gives only partial independence. **Genuinely independent proof checking has not been performed.**
+Independent review of the theorem statements by DeepSeek is pending.
+
 | Path | Contents |
 |---|---|
 | `GL-FV0-report.md` | Reconnaissance: Rattle, S1 and the options |
 | `GL-FV1-report.md` | The formal model, proofs, differential testing and measurements |
+| `CHECKING-TERMS.md` | What kernel check, official kernel replay, second kernel implementation, genuinely independent checking and statement review each mean |
 | `GL-FV2-plan.md` | The GL-FV2 plan: Phases 0–2 are done; Phases 3–4 need separate authorisation |
-| `GL-FV2-phase0-report.md` | Phase 0: determinism, every primitive and HOST contract, exact SWAP, >R/R> inverses, general CALL/EXIT, non-vacuity, independent checking |
-| `GL-FV2-phase12-report.md` | Phases 1–2 (provisional, pending independent review): MAX, MIN, ABS, CLAMP, SUM, a loop calling SQ, output traces, faults, witnesses, expansion comparison and measurements |
-| `review/` | The package for independent review: guide, every theorem statement verbatim, and the extraction script |
+| `GL-FV2-phase0-report.md` | Phase 0: determinism, every primitive and HOST contract, exact SWAP, >R/R> inverses, general CALL/EXIT, non-vacuity, official kernel replay and a second kernel (partial independence) |
+| `GL-FV2-phase12-report.md` | Phases 1–2 (provisional, pending independent statement review): MAX, MIN, ABS, CLAMP, SUM, a loop calling SQ, output traces, faults, witnesses, expansion comparison and measurements |
+| `review/` | The package for independent statement review: guide, every theorem statement verbatim, and the extraction script |
 | `checkers/` | Build lean4lean at the pinned commit; run every checker and the negative control |
 | `evidence/fv2-p12/` | Phases 1–2: checker logs, axiom audit, witness runs, expansion comparison, module timings and proof measures |
 | `evidence/fv2-phase0/` | Checker logs, the axiom audit, the negative control, and the witness and SWAP runs |
@@ -52,7 +58,7 @@ cd ..
 diff/run.sh /path/to/repo-clone "$(mktemp -d)" 1 20000
 diff/witness_sumsq.sh /path/to/repo-clone "$(mktemp -d)"   # the SUMSQ witness on the model and the C
 
-checkers/build_lean4lean.sh "$(mktemp -d)"                # a second kernel, pinned (38 s, 1.7 GB)
+checkers/build_lean4lean.sh "$(mktemp -d)"                # second kernel implementation, pinned (38 s, 1.7 GB); partial independence
 checkers/run_checkers.sh /path/to/lean4lean               # all checkers plus the negative control (about 4 min, 3.4 GB peak)
 #  1. encodings: the frozen assembler's output compared with the Lean code lists
 #  2. corpus:    every s1_run in tests.c, adversarial.c and claims.c, under O0, O2 and sanitizers

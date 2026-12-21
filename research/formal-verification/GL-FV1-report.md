@@ -366,7 +366,8 @@ None of the outstanding items was attempted after acceptance. They are listed fo
 - **Not run:** `leanchecker`, shipped with the toolchain. It replays the compiled environment through
   the kernel, which catches problems in elaboration or `.olean` files but uses the same kernel code.
 - **Not run:** an external kernel, such as Lean4Lean or nanoda. That would be a genuinely independent
-  recheck. Both are named from background knowledge; their compatibility with Lean 4.33.1 has not
+  recheck. *[Note added in GL-FV2: lean4lean, run in Phase 0, turned out to give only partial independence. It
+  is derived from the C++ kernel and shares Lean's runtime and `.olean` reader. See `CHECKING-TERMS.md`.]* Both are named from background knowledge; their compatibility with Lean 4.33.1 has not
   been checked.
 - **Not done:** a review of the theorem *statements* by someone other than their author. This matters
   most, because a kernel can only check that a proof proves its statement, not that the statement says

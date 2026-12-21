@@ -1,7 +1,12 @@
 # GL-FV2 Phases 1 and 2: conditionals, loops, faults and output
 
-**Status (2026-12-21): provisional.** Every theorem below was checked by Lean's kernel and by
-`leanchecker --fresh` and `lean4lean --fresh` (§8). The theorem statements have **not** yet been
+**Status (2026-12-21): provisionally accepted.** Every theorem below was:
+
+- checked by Lean's kernel;
+- replayed by the official `leanchecker --fresh` (the same kernel code, so not independent);
+- re-checked by `lean4lean --fresh`, a second kernel implementation with partial independence (§8).
+
+**Genuinely independent proof checking has not been performed** (`CHECKING-TERMS.md`). The theorem statements have **not** yet been
 reviewed independently. DeepSeek will review them after GL-SAFETY1, and this work stays
 provisional until then. A checked proof of a wrong statement is still wrong. The review package
 (`review/`) has been regenerated to include the new statements.
@@ -155,7 +160,10 @@ not needed for the claim.
 3. **Nothing is proved about the C code.** In particular, the ABS minC case shows that model and
    C *differ* where C has undefined behaviour.
 
-## 8. Independent checking [Proved / Measured]
+## 8. Proof rechecking: kernel replay and a second kernel [Proved / Measured]
+
+Terms as in `CHECKING-TERMS.md`. The replay uses the same kernel code. lean4lean is independent of that code but
+not of its design, compiler, runtime or `.olean` reader. Neither is a genuinely independent check.
 
 The log is `evidence/fv2-p12/checkers.log`. It was run on a fresh copy of the staged tree, with a
 memory watchdog.
@@ -164,9 +172,9 @@ memory watchdog.
 |---|---|
 | `lake build` (elaboration, C++ kernel) | success |
 | Axiom audit, 118 theorems (`Audit.lean`) | 89 use `[propext, Classical.choice, Quot.sound]`, 27 use `[propext, Quot.sound]`, 1 uses `[propext]`, 1 uses none. No `sorryAx`. No `sorry`, `native_decide` or `axiom` in the sources |
-| `leanchecker --fresh S1.All` | exit 0 |
-| `lean4lean S1` | exit 0, 2963 declarations. The slowest was `sq_pre._proof_1_65` at 1163 ms |
-| `lean4lean --fresh S1.All` | exit 0, 66,893 declarations, imports re-checked |
+| `leanchecker --fresh S1.All` (official kernel replay) | exit 0 |
+| `lean4lean S1` (second kernel implementation) | exit 0, 2963 declarations. The slowest was `sq_pre._proof_1_65` at 1163 ms |
+| `lean4lean --fresh S1.All` (second kernel implementation) | exit 0, 66,893 declarations, imports re-checked |
 | Negative control (planted false theorem) | rejected by both checkers; the control file is accepted by both |
 | Whole run | 402 s, peak 4.76 GB. The lowest available memory was 726 MB, against a watchdog threshold of 700 MB |
 
@@ -245,7 +253,7 @@ contracts. Each contract proof was copied unchanged into a standalone file
 
 ## 11. Inherent versus layout-induced complexity [Measured]
 
-There are two independent measures (`evidence/fv2-p12/proof-measures.md`). The tables there list
+There are two separate measures (`evidence/fv2-p12/proof-measures.md`). The tables there list
 every proof.
 
 - **Hand tags.** While writing the straight-line proofs, each proof line was tagged `[layout]`
@@ -276,6 +284,18 @@ every proof.
   code below the data stack) and were chosen to keep the side goals in `omega`'s reach.
 
 ## 12. Outstanding
+
+These items were recorded at provisional acceptance (2026-12-21) and are also kept in
+`GL-FV2-plan.md` §4a. Phases 3 and 4 wait for DeepSeek's statement review. No further
+implementation is authorised.
+
+- **Outstanding fault theorems:** SUMSQS (n<0, and sqsum n not fitting); exact fault steps for
+  SUM.
+- **Non-minimal layout preconditions:** §11.
+- **CLAMP specification question:** total `min (max x lo) hi` semantics, or a `lo ≤ hi`
+  precondition (§2; review question 15).
+- **Genuinely independent proof checking** has not been performed (§8, `CHECKING-TERMS.md`).
+
 
 1. **Independent review of the theorem statements by DeepSeek**, after GL-SAFETY1. The work stays
    provisional until then. Areas most worth checking:

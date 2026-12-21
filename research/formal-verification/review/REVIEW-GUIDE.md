@@ -11,7 +11,7 @@ Three kinds of claim are kept separate. Please keep them separate in your review
 
 | Kind | Claim | Established by | It does NOT establish |
 |---|---|---|---|
-| **A. Mathematical (model)** | Each theorem in `STATEMENTS.md` holds for the Lean model in `lean/S1/Model.lean` | the Lean kernel (`lake build`), `leanchecker` (a replay through the same kernel), and lean4lean (a second kernel implementation, derived from the first) | anything about the C program |
+| **A. Mathematical (model)** | Each theorem in `STATEMENTS.md` holds for the Lean model in `lean/S1/Model.lean` | the Lean kernel (`lake build`), `leanchecker` (an official replay through the same kernel code; not independent), and lean4lean (a second kernel implementation, derived from the first; partial independence). Genuinely independent proof checking has not been performed (`CHECKING-TERMS.md`) | anything about the C program |
 | **B. Empirical (model against C)** | The model and the compiled frozen C agree on memory, stdout and stderr | `diff/run.sh` (seeds 1–4: 28 corpus programs plus 38,767 random programs with defined behaviour) and `diff/witness_sumsq.sh` | that they agree on *all* programs, or under other compilers and targets |
 | **C. C implementation correctness** | that `s1.c` as compiled behaves as the model | **nothing here.** This would need a C verification such as VST/CompCert (GL-FV0 §12) | n/a |
 
@@ -103,7 +103,7 @@ Please answer each with **agree**, **disagree** (with a reason) or **cannot judg
 20. Is the expansion comparison (report §10) a fair comparison? Both sides use the same statement,
     the same tactics, and the same cap.
 
-## How to recheck independently
+## How to recheck (official kernel replay and second kernel; see `CHECKING-TERMS.md`)
 
 ```sh
 cd research/formal-verification/lean

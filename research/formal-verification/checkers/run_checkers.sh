@@ -1,5 +1,8 @@
 #!/bin/sh
 # Re-check the S1 proofs three ways, then show that the checkers reject a planted false theorem.
+# Terms (CHECKING-TERMS.md): leanchecker is an official kernel replay (same kernel code; not
+# independent); lean4lean is a second kernel implementation (partial independence). Neither is
+# genuinely independent proof checking.
 # Usage: checkers/run_checkers.sh LEAN4LEAN_BINARY
 # Needs Lean 4.33.1 on PATH. Run from any directory.
 set -u

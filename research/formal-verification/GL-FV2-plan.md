@@ -2,8 +2,10 @@
 
 **Status (2026-12-21):** the direction is approved in principle, with staged authorisation.
 **Phase 0 is complete** (`GL-FV2-phase0-report.md`). **Phases 1 and 2 are complete but provisional**
-(`GL-FV2-phase12-report.md`), pending DeepSeek's independent review of the statements. **Phases 3
-and 4 are not started** and each needs its own authorisation. Conditions set when Phase 0 was approved are folded in below and marked
+(`GL-FV2-phase12-report.md`). They were provisionally accepted on 2026-12-21, pending DeepSeek's
+independent review of the statements. **Phases 3 and 4 are not started.** They will not start until
+DeepSeek has reviewed the theorem statements independently and a separate authorisation is given.
+No further implementation is authorised at present. Conditions set when Phase 0 was approved are folded in below and marked
 *(condition)*.
 **Builds on:** GL-FV1 (`d62f0c23`, accepted 2026-12-21), the same Lean 4.33.1 toolchain, and frozen
 S1 `f90496c2`.
@@ -60,8 +62,8 @@ These items come from GL-FV1 §14.2–14.3. They are small, and they make the la
 5. A **region abstraction** that replaces the growing lists of layout inequalities. A word would
    declare its regions (code, the scratch cells it uses, depth used below SP and RP). Composition would
    check those regions once. This tests whether H2's precondition growth can be controlled.
-6. **Independent rechecking:**
-   1. run `leanchecker` from the toolchain;
+6. **Rechecking** (terms as in `CHECKING-TERMS.md`):
+   1. run `leanchecker` from the toolchain: an official kernel replay, not independent;
    2. if approved, recheck with an external kernel (Lean4Lean or nanoda; compatibility with 4.33.1
       must be checked first);
    3. have a second agent, such as DeepSeek, review the **theorem statements** against the C and the
@@ -92,6 +94,20 @@ These items come from GL-FV1 §14.2–14.3. They are small, and they make the la
   - a loop whose body *calls* a verified word, for example a sum of squares through SQ. This tests a
     contract used inside a loop.
 - The fault-freedom ranges become explicit, for example `n·(n+1)/2` must fit.
+
+## 4a. Open items carried from Phases 1–2 *(recorded at provisional acceptance)*
+
+1. **Fault theorems not yet proved:**
+   - SUMSQS for n < 0, and when `sqsum n` does not fit;
+   - exact fault steps for SUM: `sum_overflow` and `sum_neg` are existential in the step;
+   - `mul` by repeated addition is not done.
+2. **Layout preconditions are not minimal.** Examples: code below the data stack, `sp + 2 ≤ rp`, and SQ placed
+   after the loop. They are sufficient, and chosen to keep side goals within `omega`. Minimising them, or
+   replacing them with declared footprints (Phase 0 item 5), is open.
+3. **CLAMP specification question.** `clamp_spec` returns `min (max x lo) hi`, which is `hi` when `lo > hi`.
+   It is undecided whether CLAMP should keep this total semantics or take `lo ≤ hi` as a precondition. This
+   is review question 15.
+4. **Proof checking:** genuinely independent proof checking has not been performed (`CHECKING-TERMS.md`).
 
 ## 5. Phase 3: scaling in composition depth and program size (the main experiment)
 

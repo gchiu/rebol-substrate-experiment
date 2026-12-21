@@ -1,4 +1,9 @@
-# GL-FV2 Phase 0: outstanding GL-FV1 obligations, independent checking and review package
+# GL-FV2 Phase 0: outstanding GL-FV1 obligations, proof rechecking and review package
+
+> **Terminology note (added after the Phases 1–2 review):** this report originally used "independent checking"
+> loosely. `leanchecker` is an **official kernel replay**, which is not independent. lean4lean is a **second kernel
+> implementation** with **partial independence** (§4.2). **Genuinely independent proof checking has not been
+> performed.** See `CHECKING-TERMS.md`.
 
 **Branch:** `research/glon-formal-verification`. **Parent:** `04d0bf74`. **Date:** 2026-12-21.
 **Frozen subject:** `s1.c` and `s1.h` at `s1-frozen-v1` = `f90496c26dc45c7a387d8fc8639cd2781507d3d2`,
@@ -21,7 +26,7 @@ unchanged.
 | Strengthen the SWAP contract where necessary | **[Proved]** `swap_exact` gives the final value of every cell SWAP writes. It also exposed a fact the GL-FV0 description missed (§3.2). |
 | >R and R> inverse, under appropriate preconditions | **[Proved]** `toR_fromR` and `fromR_toR` (§3.3) |
 | General CALL/EXIT composition with explicit callee assumptions | **[Proved]** `call_exit_spec`, instantiated by `call_sq_spec` (§3.4) |
-| Investigate an independent checker; install it; record provenance, version and limitations | **Done.** lean4lean is installed and re-checks everything, including a fresh check of all 65,800 declarations. A negative control shows that both checkers reject a planted false theorem (§4). |
+| Investigate an independent checker; install it; record provenance, version and limitations | **Done, with partial independence.** lean4lean, a second kernel implementation (§4.2), is installed and re-checks everything, including a fresh check of all 65,800 declarations. A negative control shows that both checkers reject a planted false theorem (§4). |
 | Prepare statements, assumptions and evidence for DeepSeek | **Done** (`review/`, §5) |
 | Keep model correctness, differential testing and C correctness apart | §6. The same table is in the review guide. |
 
@@ -144,7 +149,7 @@ M[16383] = 25 (`evidence/fv2-phase0/witness-sumsq.log`). This run is **empirical
 
 Only SUMSQ has a witness. Witnesses for the other contracts are left to reviewer question 10.
 
-## 4. Independent proof checking
+## 4. Proof rechecking: official kernel replay and a second kernel implementation
 
 ### 4.1 What was run [Measured]
 
@@ -152,8 +157,8 @@ Only SUMSQ has a witness. Witnesses for the other contracts are left to reviewer
 |---|---|---|
 | `lake build` | elaboration, then the C++ kernel | pass; clean build 43 s, peak 1.77 GB |
 | `lean Audit.lean` | the axioms of 59 theorems | 45 use {propext, Classical.choice, Quot.sound}; 14 use {propext, Quot.sound} |
-| `leanchecker --fresh S1.All` | **official**, shipped with Lean 4.33.1. It replays every declaration of S1 *and all imports* through the C++ kernel. | pass; 56 s, 547 MB |
-| `lean4lean S1` | **a second kernel implementation**; the S1 modules only, with imports assumed | pass; 1,870 declarations, 17.6 s, peak 3.3 GB |
+| `leanchecker --fresh S1.All` | **official kernel replay** (not independent), shipped with Lean 4.33.1. It replays every declaration of S1 *and all imports* through the C++ kernel. | pass; 56 s, 547 MB |
+| `lean4lean S1` | **a second kernel implementation** (partial independence, §4.2); the S1 modules only, with imports assumed | pass; 1,870 declarations, 17.6 s, peak 3.3 GB |
 | `lean4lean --fresh S1.All` | the second kernel, re-checking **every** import, Lean core included | pass; **65,800 declarations**, 95 s, 553 MB |
 | **Negative control** | `NegCtl.bogus : False := True.intro`, inserted with `debug.skipKernelTC`, so the `.olean` holds a declaration the kernel never accepted. The **valid control** `NegCtlOk` is built the same way with a true declaration. | **Both checkers reject `NegCtl`**, with "declaration type mismatch … has type True but is expected to have type False". **Both accept `NegCtlOk`.** |
 
@@ -256,7 +261,7 @@ The package has not been sent. Handing it to DeepSeek is your decision.
    address ≥ 10. The GL-FV2 plan's region abstraction (Phase 0 item 5) was **not** done here. It is
    a design change better made together with Phase 1.
 4. **Non-vacuity** is shown for SUMSQ only.
-5. **Independent checking** has limited independence (§4.2). nanoda is not installed.
+5. **Proof rechecking** has only partial independence (§4.2): genuinely independent proof checking has not been performed. nanoda is not installed.
 6. **No human or second-agent review** of the statements has happened yet. The package is ready.
 
 ## 9. Resources
