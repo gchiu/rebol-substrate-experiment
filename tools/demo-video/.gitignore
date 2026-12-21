@@ -1,0 +1,16 @@
+# Never commit models, environments, captures or outputs (see README §8).
+venv/
+models/
+cap/
+narr/
+build/
+*.onnx
+*.bin
+*.wav
+*.mp4
+*.png
+*.srt
+*.vtt
+__pycache__/
+.env
+*.env
