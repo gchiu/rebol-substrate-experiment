@@ -7,3 +7,7 @@ import S1.Derived
 import S1.Compose
 import S1.Laws
 import S1.Witness
+import S1.Cond
+import S1.Faults
+import S1.Loop
+import S1.LoopSq
