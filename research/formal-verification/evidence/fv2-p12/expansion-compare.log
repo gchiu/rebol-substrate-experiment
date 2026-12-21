@@ -1,0 +1,15 @@
+# expansion/run_compare.sh, run one file at a time; cap: 600 s wall, 3500 MB resident (watchdog), maxHeartbeats 2,000,000 per expansion theorem
+# columns: file status wall_s peak_MB  (peak '-' when the watchdog stopped the run)
+Mon Dec 21 03:39:26 UTC 2026
+Mem:            5926         629        2585           3        2711        5125
+expansion/Empty.lean ok 0.31 495
+expansion/ConAbs.lean ok 1.68 628
+expansion/ExpAbs.lean ok 10.83 754
+expansion/ConMax.lean ok 3.87 822
+expansion/ExpMax.lean ok 139.50 3441
+expansion/ConClamp.lean ok 1.78 615
+# (continued after the watchdog fix: the first version's pattern also matched the calling shell, which stopped the run at ExpClamp)
+expansion/ExpClamp.lean memcap 106.40 3509
+expansion/ConSumBody.lean ok 3.86 807
+expansion/ExpSumBody.lean memcap 76.77 3506
+expansion/ConSqBody.lean ok 14.57 1765

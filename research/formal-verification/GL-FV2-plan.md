@@ -1,8 +1,9 @@
 # GL-FV2: research plan
 
 **Status (2026-12-21):** the direction is approved in principle, with staged authorisation.
-**Phase 0 is complete** (`GL-FV2-phase0-report.md`). **Phases 1–4 are not started** and each needs
-its own authorisation. Conditions set when Phase 0 was approved are folded in below and marked
+**Phase 0 is complete** (`GL-FV2-phase0-report.md`). **Phases 1 and 2 are complete but provisional**
+(`GL-FV2-phase12-report.md`), pending DeepSeek's independent review of the statements. **Phases 3
+and 4 are not started** and each needs its own authorisation. Conditions set when Phase 0 was approved are folded in below and marked
 *(condition)*.
 **Builds on:** GL-FV1 (`d62f0c23`, accepted 2026-12-21), the same Lean 4.33.1 toolchain, and frozen
 S1 `f90496c2`.

@@ -1,0 +1,25 @@
+# checkers/run_checkers.sh on a fresh copy of the staged tree (lean4lean's panic backtraces from its error printer removed)
+== 1. lake build (elaboration + C++ kernel)
+Build completed successfully (21 jobs).
+Build completed successfully (16 jobs).
+== 2. axiom audit
+      1 'S1.overCode_length' does not depend on any axioms
+     89 [propext, Classical.choice, Quot.sound]
+     27 [propext, Quot.sound]
+      1 [propext]
+== 3. leanchecker --fresh S1.All (replay through the C++ kernel, imports included)
+   exit 0
+== 4. lean4lean S1 (second kernel; imports assumed)
+S1.LoopSq:thmDecl S1.sq_pre._proof_1_65: lean4lean took 1163
+checked 2963 declarations
+   exit 0
+== 5. lean4lean --fresh S1.All (second kernel; every import re-checked)
+checked 66893 declarations
+   exit 0
+== 6. negative control: a false theorem built without the kernel check
+Build completed successfully (5 jobs).
+   NegCtl: leanchecker exit 1, lean4lean exit 1
+   NegCtlOk: leanchecker exit 0, lean4lean exit 0
+   expected: NegCtl rejected by both (non-zero), NegCtlOk accepted by both (0)
+TOTAL 401.92 s, peak 4761084 KB
+# lowest MemAvailable during the run (MB), watchdog threshold 700: 726

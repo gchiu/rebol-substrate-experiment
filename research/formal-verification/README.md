@@ -6,12 +6,15 @@ This is research only. Nothing here is a production dependency, and nothing chan
 |---|---|
 | `GL-FV0-report.md` | Reconnaissance: Rattle, S1 and the options |
 | `GL-FV1-report.md` | The formal model, proofs, differential testing and measurements |
-| `GL-FV2-plan.md` | The GL-FV2 plan: Phase 0 is done; Phases 1–4 need separate authorisation |
+| `GL-FV2-plan.md` | The GL-FV2 plan: Phases 0–2 are done; Phases 3–4 need separate authorisation |
 | `GL-FV2-phase0-report.md` | Phase 0: determinism, every primitive and HOST contract, exact SWAP, >R/R> inverses, general CALL/EXIT, non-vacuity, independent checking |
+| `GL-FV2-phase12-report.md` | Phases 1–2 (provisional, pending independent review): MAX, MIN, ABS, CLAMP, SUM, a loop calling SQ, output traces, faults, witnesses, expansion comparison and measurements |
 | `review/` | The package for independent review: guide, every theorem statement verbatim, and the extraction script |
 | `checkers/` | Build lean4lean at the pinned commit; run every checker and the negative control |
+| `evidence/fv2-p12/` | Phases 1–2: checker logs, axiom audit, witness runs, expansion comparison, module timings and proof measures |
 | `evidence/fv2-phase0/` | Checker logs, the axiom audit, the negative control, and the witness and SWAP runs |
 | `evidence/fv1/` | GL-FV1 run summaries, sanitizer tables, the axiom audit, and hash manifests of raw results |
+| `lean/expansion/` | Phases 1–2: instruction-level expansion proofs, standalone contract copies, the capped runner and the measurement script (not part of the library) |
 | `lean/S1/Model.lean` | The Lean model of frozen S1 (`s1-frozen-v1`) |
 | `lean/S1/Exec.lean` | Run composition, frames and the symbolic-execution tactics |
 | `lean/S1/Derived.lean` | Contracts for SWAP, >R, R>, R@, EXIT, BRANCH, LIT and CALL |
@@ -20,6 +23,12 @@ This is research only. Nothing here is a production dependency, and nothing chan
 | `lean/S1/Primitives.lean` | A contract for every opcode and HOST operation, and the main fault cases |
 | `lean/S1/Laws.lean` | Exact SWAP, the >R/R> inverses, general CALL/EXIT, and CALL SQ |
 | `lean/S1/Witness.lean` | Non-vacuity: a concrete 64-bit image that satisfies SUMSQ's hypotheses |
+| `lean/S1/Cond.lean` | MAX, MIN, ABS and CLAMP, with the branch in the step count |
+| `lean/S1/Faults.lean` | Fault judgements and the ABS overflow |
+| `lean/S1/Loop.lean` | SUM 1..n: loop invariant, exact count, overflow and n<0 faults |
+| `lean/S1/LoopSq.lean` | Sum of squares by a loop that calls SQ through its contract |
+| `lean/S1/Out.lean` | Output traces (`Runs`), a printing loop, and SUM then PRINT |
+| `lean/S1/Witness2.lean` | Concrete witnesses for the Phases 1–2 contracts |
 | `lean/S1/All.lean` | One module importing everything, for the single-module checker modes |
 | `lean/Runner.lean` | The executable model, `s1model`, used by the differential test |
 | `lean/Audit.lean` | Prints each theorem's axioms |
@@ -56,7 +65,9 @@ checkers/run_checkers.sh /path/to/lean4lean               # all checkers plus th
 
 Measured on a 12-CPU WSL2 machine with 5.9 GB of RAM:
 
-- `lake build` from clean: 43 s, with a peak of 1.8 GB (GL-FV1 alone: 30 s).
+- `lake build` from clean: 109 s, with a peak of 2.1 GB, after Phases 1–2 (Phase 0: 43 s and 1.8 GB; GL-FV1 alone: 30 s).
+- `checkers/run_checkers.sh`: about 400 s, peaking at 4.8 GB. Watch available memory on a 6 GB machine.
+- Do not run `lean/expansion/ExpClamp.lean` or `ExpSumBody.lean` without `expansion/run_compare.sh`'s memory cap. Each passed 3.5 GB without finishing.
 - `run.sh` with 20,000 programs: about 50 s.
 
 Do not run `lean/experiments/SumsqExpanded.lean` on a machine with less than about 8 GB free; it

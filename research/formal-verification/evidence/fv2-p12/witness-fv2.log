@@ -1,0 +1,44 @@
+# diff/witness_fv2.sh output
+-- model results (id status steps), then output and the result cells
+R 1 halt 30
+O 
+R 2 halt 6
+O 
+R 3 fault:overflow 5
+O 
+R 4 halt 69
+O 
+R 5 halt 121
+O 
+R 6 halt 196
+O 
+R 7 halt 31
+O 330a320a310a
+-- C build O0 (images 1, 2, 4-7)
+agree (halt)                                  6
+-- C build O2 (images 1, 2, 4-7)
+agree (halt)                                  6
+-- C build san (images 1, 2, 4-7)
+agree (halt)                                  6
+-- image 3 (ABS of the most negative value) under the sanitizer build:
+exit status 1
+runtime error: negation of -9223372036854775808 cannot be represented in type 'long int'; cast to an unsigned type to negate this value to itself
+exit 0
+# result cells on the model (image id, address, value)
+1 16381 9
+1 16382 3
+1 16383 7
+2 16381 1
+2 16382 5
+4 16381 9
+4 16382 15
+4 16383 10
+5 16383 10
+6 16383 14
+# SHA-256
+ea9d2bbfa89bd15bcdaa19d5e125e85d8f072cae7520ad7c080318c17b203af2  dump.txt
+84b2bd2c49b912c183d8441efddb8baa3b0e158d79562c53a032cc118b779ac1  witness.img
+13233f53fc1534ecd51c6c90e655587fbdffc2d3fe7aaa2cc59d93ac7b73d000  witness-model.res
+8ba7853c6a0c32d30760932c0d5d921b80214df056d88e4963b812819b2fba3b  witness-O0.res
+8ba7853c6a0c32d30760932c0d5d921b80214df056d88e4963b812819b2fba3b  witness-O2.res
+8ba7853c6a0c32d30760932c0d5d921b80214df056d88e4963b812819b2fba3b  witness-san.res

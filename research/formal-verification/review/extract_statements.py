@@ -4,7 +4,8 @@ from the checked sources; proofs are omitted.
 Usage: extract_statements.py LEAN_DIR > STATEMENTS.md"""
 import re, sys, os
 LEAN = sys.argv[1]
-FILES = ["Model", "Exec", "Determinism", "Primitives", "Derived", "Compose", "Laws", "Witness"]
+FILES = ["Model", "Exec", "Determinism", "Primitives", "Derived", "Compose", "Laws", "Witness",
+         "Cond", "Faults", "Loop", "LoopSq", "Out", "Witness2"]
 DEFS = {"Cfg", "Cfg.minC", "Cfg.maxC", "Cfg.fits", "Cfg.inMem", "Mem", "Mem.rd", "Mem.wr",
         "Event", "Fault", "Outcome", "Result", "exec", "step", "After", "CodeAt", "Frame",
         "StepOut", "HaltsNow", "BinPost", "callFp", "sumsqFp", "swapCode", "toRCode", "fromRCode",

@@ -1,0 +1,11 @@
+# Each module checked alone with `lean` (its imports already built), on the
+# fresh copy used by checkers.log. Columns: module, wall seconds, peak RSS KB.
+# Importing the library alone (expansion/Empty.lean) costs 0.30 s, 495 MB.
+Cond 16.53 1148548
+Faults 7.41 676076
+Loop 5.66 906316
+LoopSq 16.15 1967088
+Out 5.99 1099672
+Witness2 0.81 576148
+# Clean `lake build S1` of the whole library (GL-FV1 + Phase 0 + Phases 1-2), 4 jobs:
+# 109.32 s wall, 289.45 s user, peak 2,076,640 KB (GL-FV2 Phase 0: 43.3 s, 1.77 GB)

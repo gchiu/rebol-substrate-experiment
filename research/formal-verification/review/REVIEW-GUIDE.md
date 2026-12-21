@@ -27,6 +27,8 @@ cannot catch those.
    extracted verbatim from the sources (`review/extract_statements.py`).
 3. `GL-FV1-report.md` §3 (the fault table) and §7 (assumptions).
 4. `GL-FV2-phase0-report.md`: what Phase 0 added, and the measurements.
+5. `GL-FV2-phase12-report.md`: Phases 1–2 (conditionals, loops, faults, output). Its statements are
+   in `review/STATEMENTS.md` under Cond, Faults, Loop, LoopSq, Out and Witness2.
 
 The proofs themselves (`lean/S1/*.lean`) need not be read to judge the statements. The kernel checks
 them.
@@ -83,6 +85,23 @@ Please answer each with **agree**, **disagree** (with a reason) or **cannot judg
 **Trust**
 
 14. Is the trusted base (GL-FV1 §8, and Phase 0 §4) complete?
+
+**Phases 1–2**
+
+15. Do `max_spec`, `min_spec`, `abs_spec` and `clamp_spec` say what MAX, MIN, ABS and CLAMP should
+    mean? CLAMP returns `min (max x lo) hi`, which is `hi` when `lo > hi`. Is that acceptable, or
+    should `lo ≤ hi` be a precondition?
+16. Does `Runs n s tr Q` (Out.lean) capture "the run emits exactly `tr`, does not stop, and then
+    satisfies Q"? Does `Runs.seq` concatenate traces in the right order?
+17. Are the fault theorems strong enough? `sum_overflow` and `sum_neg` give only `∃ m, FaultsAt m s
+    .overflow`, with no bound on m. `abs_overflow` gives the exact step.
+18. Are any of the layout preconditions (for example `sp + 2 ≤ rp`, `p + 58 ≤ sp - 4`, or SQ placed
+    after the loop) stronger than they need to be in a way that hides a defect? They are claimed to
+    be sufficient, not minimal.
+19. Does the single arithmetic precondition `c.fits (sqsum n)` of `sumsqs_spec` cover every
+    intermediate value?
+20. Is the expansion comparison (report §10) a fair comparison? Both sides use the same statement,
+    the same tactics, and the same cap.
 
 ## How to recheck independently
 
