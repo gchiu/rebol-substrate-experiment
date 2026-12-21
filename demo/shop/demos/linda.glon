@@ -8,9 +8,7 @@
 ;; cell 9) + a STEP BUDGET (cell 25033), the tuple space, and the S7 scenario.
 ;; A blocked task keeps STATE=RUNNABLE so the collector still roots it.
 
-;; ---- minimal block helpers (managed + loader blocks share the layout) -------
-block-len: masm 1 [ DUP LIT 16 MOD SUB @ LIT 16 MUL ARITY 1 EXIT ]
-block-at:  masm 2 [ LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD @ ARITY 1 EXIT ]
+
 block-set!: masm 3 [
     LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A !
     LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT

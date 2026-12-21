@@ -806,8 +806,11 @@ static const raw_sym_t raw_syms[] = {
     { "T_USER", T_USER }, { "GC_KIND_USER", GC_KIND_USER },
     { "T_STRING", T_STRING }, { "GC_KIND_STRING", GC_KIND_STRING },
     { "T_BLOCK", T_BLOCK }, { "GC_KIND_BLOCK", GC_KIND_BLOCK },
-    { "G1_OUT", G1_OUT }, { "G1_OUT_DATA", G1_OUT_DATA },
-    { "G1_VIS", G1_VIS }, { "G1_VIS_DATA", G1_VIS_DATA },
+    { "T_INT", T_INT },
+    { "GC_HEAP_BASE", GC_HEAP_BASE }, { "GC_HEAP_LIMIT", GC_HEAP_LIMIT },
+    { "R0S1_LOAD_BASE", R0S1_LOAD_BASE }, { "R0S1_HEAP_LIMIT", R0S1_HEAP_LIMIT },
+    { "G1_OUT", G1_OUT }, { "G1_OUT_DATA", G1_OUT_DATA }, { "G1_OUT_CAP", G1_OUT_CAP },
+    { "G1_VIS", G1_VIS }, { "G1_VIS_DATA", G1_VIS_DATA }, { "G1_VIS_CAP", G1_VIS_CAP },
     { "HOST_PUTCHAR", HOST_PUTCHAR },   /* frozen S1 byte output (strings.glon s/print) */
     /* M1 multitasking world (m1_layout.h): task records, arena, scratch */
     { "M1_MAIN_ENTRY_CELL", M1_MAIN_ENTRY_CELL },
@@ -1585,9 +1588,14 @@ static cell parse_form(parser_t *P) {
 static void e_cell(cell c) { asm_lit(c); asm_fetch(); }
 static void e_setc(cell c) { asm_lit(c); asm_store(); }
 static void e_dup(void)    { asm_dup(); }
-static void e_peek(void)   { asm_lit(REG_SP); asm_fetch(); asm_fetch(); }
-static void e_pop_to(cell c) { e_peek(); asm_lit(c); asm_store(); asm_drop(); }
+/* Store the value on top of the stack into cell c and consume it.  S1's
+ * STORE pops the address then the value, so LIT c ; ! is exactly a pop-to:
+ * the old peek/store/drop expansion cost six more cells at every call. */
+static void e_pop_to(cell c) { e_setc(c); }
 static void e_untag_ptr(void) { asm_dup(); asm_lit(16); asm_host(HOST_MOD); asm_host(HOST_SUB); }
+/* Remove a known tag from the value on the stack (DUP retained on stack before
+ * call? Caller has value atop DS):  raw - tag. */
+static void e_untag_as(cell tag) { asm_lit(tag); asm_host(HOST_SUB); }
 
 /* Escape-law: a raw BLK_SITE on the data stack may be dep-encoded (negative).
  * Decode it in place to the non-negative site id. */
@@ -1680,8 +1688,15 @@ static void emit_call_indirect(cell c) {
 
 /* forward-call patch lists */
 static cell to_subexpr[64];   static int n_subexpr;
+static cell to_arg_eval[64];  static int n_arg_eval;
 static cell to_block_eval[16]; static int n_block_eval;
 static cell to_invoke[8];      static int n_invoke;
+
+/* Call the shared ARG-EVAL helper (SUBEXPR then REDUCE, returning the single
+ * evaluated value to the call site). */
+static void call_arg_eval(void) {
+    to_arg_eval[n_arg_eval++] = emit_call_fwd();
+}
 
 /* ========================== M2 GC build ==================================
  * A non-moving, stop-the-world, exact mark/sweep collector + first-fit
@@ -2064,7 +2079,7 @@ static void emit_mark_value(void) {
     cell j_not_mg = asm_zbranch_fwd();
     e_cell(GC_T1); asm_lit(GC_HEAP_LIMIT); asm_host(HOST_LT);
     cell j_not_mg2 = asm_zbranch_fwd();
-    e_cell(GC_T1); asm_call(r_mark_push); asm_exit();        /* collected ctx */
+    e_cell(GC_T1); asm_branch(r_mark_push);        /* collected ctx */
     asm_patch_here(j_not_mg2);
     asm_patch_here(j_not_mg);
     /* main stack [16384,24576) */
@@ -2072,7 +2087,7 @@ static void emit_mark_value(void) {
     cell j_not_stk = asm_zbranch_fwd();
     e_cell(GC_T1); asm_lit(R0S1_RS_INIT); asm_host(HOST_LT);
     cell j_not_stk2 = asm_zbranch_fwd();
-    e_cell(GC_T1); asm_call(r_trace_ctx); asm_exit();        /* stack ctx (root) */
+    e_cell(GC_T1); asm_branch(r_trace_ctx);        /* stack ctx (root) */
     asm_patch_here(j_not_stk2);
     asm_patch_here(j_not_stk);
     /* M1 task arena */
@@ -2080,7 +2095,7 @@ static void emit_mark_value(void) {
     cell j_not_m1 = asm_zbranch_fwd();
     e_cell(GC_T1); asm_lit(M1_ARENA_BASE + M1_MAX_TASKS * M1_TASK_CELLS); asm_host(HOST_LT);
     cell j_not_m12 = asm_zbranch_fwd();
-    e_cell(GC_T1); asm_call(r_trace_ctx); asm_exit();        /* M1 stack ctx (root) */
+    e_cell(GC_T1); asm_branch(r_trace_ctx);        /* M1 stack ctx (root) */
     asm_patch_here(j_not_m12);
     asm_patch_here(j_not_m1);
     /* loader [R0S1_LOAD_BASE, R0S1_HEAP_LIMIT) */
@@ -2088,7 +2103,7 @@ static void emit_mark_value(void) {
     cell j_ldr1 = asm_zbranch_fwd();
     e_cell(GC_T1); asm_lit(R0S1_HEAP_LIMIT); asm_host(HOST_LT);
     cell j_ldr2 = asm_zbranch_fwd();
-    e_cell(GC_T1); asm_call(r_trace_ctx); asm_exit();        /* loader ctx (global) */
+    e_cell(GC_T1); asm_branch(r_trace_ctx);        /* loader ctx (global) */
     asm_patch_here(j_ldr2);
     asm_patch_here(j_ldr1);
     asm_host(HOST_DUMP); asm_halt();                        /* out-of-range T_CONTEXT */
@@ -2113,7 +2128,7 @@ static void emit_mark_value(void) {
     cell j_bad1 = asm_zbranch_fwd();                        /* p < base -> corrupt */
     e_cell(GC_T1); asm_lit(GC_HEAP_LIMIT); asm_host(HOST_LT);
     cell j_bad2 = asm_zbranch_fwd();                        /* p >= limit -> corrupt */
-    e_cell(GC_T1); asm_call(r_mark_push); asm_exit();       /* collected user obj */
+    e_cell(GC_T1); asm_branch(r_mark_push);       /* collected user obj */
     asm_patch_here(j_bad2);
     asm_patch_here(j_bad1);
     asm_host(HOST_DUMP); asm_halt();                        /* out-of-range T_USER */
@@ -2129,7 +2144,7 @@ static void emit_mark_value(void) {
     cell j_sbad1 = asm_zbranch_fwd();                       /* p < base -> corrupt */
     e_cell(GC_T1); asm_lit(GC_HEAP_LIMIT); asm_host(HOST_LT);
     cell j_sbad2 = asm_zbranch_fwd();                       /* p >= limit -> corrupt */
-    e_cell(GC_T1); asm_call(r_mark_push); asm_exit();       /* collected string */
+    e_cell(GC_T1); asm_branch(r_mark_push);       /* collected string */
     asm_patch_here(j_sbad2);
     asm_patch_here(j_sbad1);
     asm_host(HOST_DUMP); asm_halt();                        /* out-of-range T_STRING */
@@ -2174,7 +2189,7 @@ static void emit_mark_value(void) {
     e_cell(GC_T4); asm_lit(4); asm_host(HOST_DIV); asm_lit(8); asm_host(HOST_MOD); /* kind */
     asm_lit(GC_KIND_BLOCK); asm_host(HOST_EQ);
     cell j_k = asm_zbranch_fwd();                          /* wrong kind -> corrupt */
-    e_cell(GC_T1); asm_call(r_mark_push); asm_exit();      /* valid managed block */
+    e_cell(GC_T1); asm_branch(r_mark_push);      /* valid managed block */
     asm_patch_here(j_k);
     asm_patch_here(j_a);
     asm_patch_here(j_h);
@@ -2682,7 +2697,7 @@ static cell r_mkerror, r_raise_unwind, r_trap_landing, r_raise3, r_raise_escape,
  * must allocate func/return/raw as symbols 0/1/2 first): each is emitted as a
  * placeholder LIT and patched with the interned word after the preload. */
 typedef struct { cell patch; const char *name; } word_ref_t;
-static word_ref_t word_refs[32];
+static word_ref_t word_refs[128];
 static int n_word_refs;
 static void emit_word_lit(const char *name) {
     if (n_word_refs >= (int)(sizeof word_refs / sizeof word_refs[0])) {
@@ -2799,7 +2814,7 @@ static void emit_raise_unbound_routine(void) {
 static void emit_raise_escape_routine(void) {
     r_raise_escape = asm_here();
     e_setc(RV_ERRI);
-    e_cell(RV_ESC_A); e_untag_ptr(); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch();
+    e_cell(RV_ESC_A); e_untag_as(T_BLOCK); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch();
     asm_neg(); asm_lit(1); asm_host(HOST_SUB);          /* decoded site */
     asm_lit(16); asm_host(HOST_MUL); e_setc(RV_ERRA);    /* as a Glon integer */
     emit_word_lit("escape"); e_setc(RV_ERRT);
@@ -2959,6 +2974,7 @@ static void emit_gc(void) {
 /* ========================== evaluator build ============================ */
 
 static cell r_reduce, r_append, r_mkctx, r_mkclosure;
+static cell r_arg_eval;
 static cell r_load_lex, r_hash_insert, r_build_hash;
 #ifndef R0S1_SET_LINEAR
 static cell r_find_addr;   /* INTENT-7: LOOKUP returning the binding's value-cell address */
@@ -2966,6 +2982,9 @@ static cell r_find_addr;   /* INTENT-7: LOOKUP returning the binding's value-cel
 static cell r_values, r_native, r_invoke_closure, r_return, r_invoke_raw, r_subexpr, r_block_eval;
 static cell r_reduce_block;
 static cell r_binding_ctx;
+/* GL-SAFETY1: arithmetic operation-word table + shared math-error stubs */
+static cell op_word_table_base, r_math_divide_by_zero, r_math_overflow;
+static cell r_block_check;
 
 /* REDUCE: [r1..rN, tagged-N] -> [r1] (or [NONE] if N==0) */
 static void emit_reduce(void) {
@@ -3052,7 +3071,7 @@ static void emit_lookup(void) {
     asm_branch(r_raise_unbound);
 #endif
     asm_patch_here(j_continue);
-    e_dup(); e_untag_ptr(); e_setc(RV_T2);
+    e_dup(); e_untag_as(T_CONTEXT); e_setc(RV_T2);
     e_cell(RV_T2); asm_lit(1); asm_host(HOST_ADD); asm_fetch(); e_setc(RV_T3);   /* count */
     /* FIB-OPT-P8: hash lookup only when HASH_MIN <= count < cap; small contexts
      * (fib's arity-1 activations) use the ordered linear scan and never build
@@ -3186,7 +3205,7 @@ static void emit_binding_ctx(void) {
     cell j_origin = asm_zbranch_fwd();
     asm_lit(1); asm_exit();                /* bias-0: [child 1] */
     asm_patch_here(j_origin);
-    e_untag_ptr(); asm_lit(CTX_PARENT); asm_host(HOST_ADD); asm_fetch();
+    e_untag_as(T_CONTEXT); asm_lit(CTX_PARENT); asm_host(HOST_ADD); asm_fetch();
     asm_lit(1); asm_exit();                /* bias-1: [parent 1] */
     asm_patch_here(j_next);
     e_cell(RV_T4); e_setc(RV_T5);          /* prev = frame */
@@ -3247,11 +3266,11 @@ static void emit_load_lex(void) {
     cell walk = asm_here();
     e_cell(RV_T3); asm_lit(0); asm_host(HOST_GT);
     cell j_walk_done = asm_zbranch_fwd();
-    e_untag_ptr(); asm_lit(CTX_PARENT); asm_host(HOST_ADD); asm_fetch(); /* [ctx] -> [parent] */
+    e_untag_as(T_CONTEXT); asm_lit(CTX_PARENT); asm_host(HOST_ADD); asm_fetch(); /* [ctx] -> [parent] */
     e_cell(RV_T3); asm_lit(1); asm_host(HOST_SUB); e_setc(RV_T3);
     asm_branch(walk);
     asm_patch_here(j_walk_done);
-    e_untag_ptr(); asm_lit(CTX_DATA + 1); asm_host(HOST_ADD);            /* [ctx] -> [p+4] */
+    e_untag_as(T_CONTEXT); asm_lit(CTX_DATA + 1); asm_host(HOST_ADD);            /* [ctx] -> [p+4] */
     e_cell(RV_T2); asm_lit(2); asm_host(HOST_MUL); asm_host(HOST_ADD);   /* +2*slot */
     asm_fetch();                              /* [value] */
     asm_exit();
@@ -3365,7 +3384,7 @@ static void emit_esc_any(void) {
     r_esc_any = asm_here();
     e_cell(RV_ESC_A); asm_lit(16); asm_host(HOST_MOD); asm_lit(T_BLOCK); asm_host(HOST_EQ);
     cell j_notblk = asm_zbranch_fwd();
-    e_cell(RV_ESC_A); e_untag_ptr(); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch();
+    e_cell(RV_ESC_A); e_untag_as(T_BLOCK); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch();
     asm_lit(0); asm_host(HOST_LT);
     cell j_nodep = asm_zbranch_fwd();
     emit_raise_escape("transport");
@@ -3382,7 +3401,7 @@ static void emit_esc_any(void) {
  * transport creates no task and runs no body instruction. */
 static void emit_esc_transport(void) {
     r_esc_transport = asm_here();
-    e_peek(); asm_lit(RV_ESC_A); asm_store();
+    asm_dup(); asm_lit(RV_ESC_A); asm_store();
     asm_branch(r_esc_any);                          /* tail: ESC-ANY's EXIT returns */
 }
 
@@ -3393,7 +3412,7 @@ static void emit_esc_eq(void) {
     r_esc_eq = asm_here();
     e_cell(RV_ESC_A); asm_lit(16); asm_host(HOST_MOD); asm_lit(T_BLOCK); asm_host(HOST_EQ);
     cell j_done1 = asm_zbranch_fwd();
-    e_cell(RV_ESC_A); e_untag_ptr(); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch();
+    e_cell(RV_ESC_A); e_untag_as(T_BLOCK); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch();
     asm_dup(); asm_lit(0); asm_host(HOST_LT);
     cell j_nonneg = asm_zbranch_fwd();
     asm_neg(); asm_lit(1); asm_host(HOST_SUB); e_setc(RV_ESC_N);      /* B */
@@ -3422,7 +3441,7 @@ static void emit_esc_anc(void) {
     r_esc_anc = asm_here();
     e_cell(RV_ESC_A); asm_lit(16); asm_host(HOST_MOD); asm_lit(T_BLOCK); asm_host(HOST_EQ);
     cell j_done1 = asm_zbranch_fwd();
-    e_cell(RV_ESC_A); e_untag_ptr(); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch();
+    e_cell(RV_ESC_A); e_untag_as(T_BLOCK); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch();
     asm_dup(); asm_lit(0); asm_host(HOST_LT);
     cell j_nonneg = asm_zbranch_fwd();
     asm_neg(); asm_lit(1); asm_host(HOST_SUB); e_setc(RV_ESC_N);      /* B */
@@ -3451,7 +3470,7 @@ static void emit_esc_anc(void) {
 static void emit_esc_results(void) {
     r_esc_results = asm_here();
     e_cell(RV_FRAME); asm_lit(FRAME_SITE); asm_host(HOST_ADD); asm_fetch(); e_setc(RV_ESC_C);  /* F */
-    e_peek(); asm_lit(16); asm_host(HOST_DIV); e_setc(RV_ESC_E);   /* N */
+    asm_dup(); asm_lit(16); asm_host(HOST_DIV); e_setc(RV_ESC_E);   /* N */
     asm_lit(0); e_setc(RV_ESC_F);
     cell loop = asm_here();
     e_cell(RV_ESC_F); e_cell(RV_ESC_E); asm_host(HOST_LT);
@@ -3473,7 +3492,7 @@ static void emit_esc_results(void) {
 static void emit_esc_capture(void) {
     r_esc_capture = asm_here();
     emit_word_lit("capture"); e_setc(RV_ERRI);       /* id if ESC-NOTANC raises */
-    e_cell(RV_T1); e_untag_ptr(); e_setc(RV_ESC_P);                        /* p */
+    e_cell(RV_T1); e_untag_as(T_CONTEXT); e_setc(RV_ESC_P);                        /* p */
     e_cell(RV_T1); e_cell(GC_GLOBAL_CTX); asm_host(HOST_EQ);
     cell j_nglobal = asm_zbranch_fwd();
     asm_lit(0); asm_lit(RV_ESC_B); asm_store();
@@ -3520,7 +3539,7 @@ static void emit_esc_same(void) {
     r_esc_same = asm_here();
     e_cell(RV_ESC_A); asm_lit(16); asm_host(HOST_MOD); asm_lit(T_BLOCK); asm_host(HOST_EQ);
     cell j_notblk = asm_zbranch_fwd();
-    e_cell(RV_ESC_A); e_untag_ptr(); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch();
+    e_cell(RV_ESC_A); e_untag_as(T_BLOCK); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch();
     asm_dup(); asm_lit(0); asm_host(HOST_LT);
     cell j_nonneg = asm_zbranch_fwd();
     asm_neg(); asm_lit(1); asm_host(HOST_SUB);      /* decoded site */
@@ -3554,7 +3573,7 @@ static void emit_ctx_full_guard(void) {
 /* the binding a set-word makes in RV_CTX when the word is bound nowhere in
  * the chain (shared by both forms of SET below); the value is in RV_T6 */
 static void emit_set_append(void) {
-    e_cell(RV_CTX); e_untag_ptr(); e_setc(RV_T2);
+    e_cell(RV_CTX); e_untag_as(T_CONTEXT); e_setc(RV_T2);
     e_cell(RV_T2); asm_lit(1); asm_host(HOST_ADD); asm_fetch(); e_setc(RV_T3);
     emit_ctx_full_guard();                   /* no room: fail-stop before writing */
     e_cell(RV_WORD);
@@ -3600,11 +3619,11 @@ static void emit_set(void) {
     asm_dup(); asm_lit(-1); asm_host(HOST_EQ);
     cell j_found = asm_zbranch_fwd();
     asm_drop();                              /* [value] */
-    e_peek(); e_setc(RV_T6);
+    asm_dup(); e_setc(RV_T6);
     emit_set_append();
     asm_patch_here(j_found);
     e_setc(RV_T4);                           /* [value]; RV_T4 = the value cell */
-    e_peek(); e_setc(RV_T6);
+    asm_dup(); e_setc(RV_T6);
     emit_esc_store_check();
     e_cell(RV_T6); e_cell(RV_T4); asm_store();
     asm_exit();
@@ -3612,7 +3631,7 @@ static void emit_set(void) {
 #else
 static void emit_set(void) {
     r_set = asm_here();
-    e_peek(); e_setc(RV_T6);
+    asm_dup(); e_setc(RV_T6);
     e_cell(RV_CTX);
     cell outer = asm_here();
     e_dup(); asm_lit(R0_NONE); asm_host(HOST_EQ);
@@ -3620,7 +3639,7 @@ static void emit_set(void) {
     asm_drop();
     emit_set_append();
     asm_patch_here(j_continue);
-    e_dup(); e_untag_ptr(); e_setc(RV_T2);
+    e_dup(); e_untag_as(T_CONTEXT); e_setc(RV_T2);
     e_cell(RV_T2); asm_lit(1); asm_host(HOST_ADD); asm_fetch(); e_setc(RV_T3);
     asm_lit(0); e_setc(RV_T4);
     cell inner = asm_here();
@@ -3652,7 +3671,7 @@ static void emit_set(void) {
 /* APPEND: (value -- )  append (RV_WORD, value) to context RV_CHILD */
 static void emit_append(void) {
     r_append = asm_here();
-    e_cell(RV_CHILD); e_untag_ptr(); e_setc(RV_T2);
+    e_cell(RV_CHILD); e_untag_as(T_CONTEXT); e_setc(RV_T2);
     e_cell(RV_T2); asm_lit(1); asm_host(HOST_ADD); asm_fetch(); e_setc(RV_T3);
     emit_ctx_full_guard();                   /* no room: fail-stop before writing */
     e_cell(RV_WORD);
@@ -3872,7 +3891,7 @@ static void emit_values(void) {
     e_cell(RV_CUR); e_cell(RV_END); asm_host(HOST_LT);
     cell j_done = asm_zbranch_fwd();
     to_subexpr[n_subexpr++] = emit_call_fwd();
-    e_peek(); asm_lit(16); asm_host(HOST_EQ);
+    asm_dup(); asm_lit(16); asm_host(HOST_EQ);
     cell j_err = asm_zbranch_fwd();
     asm_drop();
     e_cell(RV_NVALS); asm_lit(1); asm_host(HOST_ADD); e_setc(RV_NVALS);
@@ -3900,7 +3919,7 @@ static void emit_reduce_block(void) {
     /* input must be a BLOCK (tag 6); fail-stop otherwise */
     asm_dup(); asm_lit(16); asm_host(HOST_MOD); asm_lit(T_BLOCK); asm_host(HOST_EQ);
     cell j_not_block = asm_zbranch_fwd();
-    e_untag_ptr(); e_setc(RV_T1);                    /* source block ptr */
+    e_untag_as(T_BLOCK); e_setc(RV_T1);              /* source block ptr */
     /* M3D execution guard: a managed block is data, not code. */
     e_cell(RV_T1); asm_lit(GC_HEAP_BASE); asm_host(HOST_GE);
     cell j_g1 = asm_zbranch_fwd();
@@ -3930,9 +3949,8 @@ static void emit_reduce_block(void) {
     e_cell(RV_CUR); e_cell(RV_END); asm_host(HOST_LT);
     cell j_done = asm_zbranch_fwd();
     e_cell(RV_T1); asm_toR();                          /* result payload survives subexpr */
-    to_subexpr[n_subexpr++] = emit_call_fwd();         /* evaluate one expression */
+    call_arg_eval();                                   /* evaluate one expression -> [value] */
     asm_fromR(); e_setc(RV_T1);                        /* restore result payload */
-    asm_call(r_reduce);                                /* -> [value] */
     /* store value into result[BLK_DATA + length], then length++ */
     e_cell(RV_T1); asm_lit(BLK_DATA); asm_host(HOST_ADD);
     e_cell(RV_T1); asm_fetch(); asm_host(HOST_ADD);    /* addr = result + BLK_DATA + length */
@@ -3992,8 +4010,7 @@ static void emit_error_natives(void) {
     e_cell(RV_NAT); asm_lit(RN_MAKE_ERROR); asm_host(HOST_EQ);
     cell j_not_make = asm_zbranch_fwd();
     for (int k = 0; k < 3; k++) {
-        to_subexpr[n_subexpr++] = emit_call_fwd();
-        asm_call(r_reduce);
+        call_arg_eval();
     }
     asm_call(r_mkerror);
     cell j_ret1 = asm_branch_fwd();                  /* -> shared [v, 1] tail */
@@ -4002,8 +4019,7 @@ static void emit_error_natives(void) {
     /* the rest (106..111) are arity 1: evaluate the argument once -> RV_T1.
      * RV_NAT is saved across it: a nested native in the argument rewrites it. */
     e_cell(RV_NAT); asm_toR();
-    to_subexpr[n_subexpr++] = emit_call_fwd();
-    asm_call(r_reduce);
+    call_arg_eval();
     e_pop_to(RV_T1);
     asm_fromR(); e_setc(RV_NAT);
 
@@ -4025,7 +4041,7 @@ static void emit_error_natives(void) {
     cell j_not_field = asm_zbranch_fwd();
     e_cell(RV_T2);
     cell j_field_bad = asm_zbranch_fwd();
-    e_cell(RV_T1); e_untag_ptr();
+    e_cell(RV_T1); e_untag_as(T_ERROR);
     e_cell(RV_NAT); asm_lit(RN_MAKE_ERROR); asm_host(HOST_SUB); asm_host(HOST_ADD);
     asm_fetch();
     cell j_ret3 = asm_branch_fwd();
@@ -4095,6 +4111,252 @@ static void emit_error_natives(void) {
     asm_exit();
 }
 
+/* =========================================================================
+ * GL-SAFETY1: checked arithmetic and block operation support.
+ *
+ * Precise error semantics (also documented in GLON-ALPHA-LAWS.md):
+ *   - operand type mismatch: SIN! [type <operation> <first-invalid-value>]
+ *   - division by zero:      SIN! [math divide-by-zero <dividend>]
+ *   - range/overflow (incl. underflow and min / -1):
+ *                            SIN! [math overflow <left-operand>]
+ *   - invalid/corrupt block: SIN! [type block-len|block-at <block-value>]
+ *   - non-integer index:     SIN! [type block-at <index-value>]
+ *   - out-of-range index:    SIN! [range block-at <index-value>]
+ * Arguments are evaluated left-to-right before any check; the operation is
+ * abandoned on raise, and the error is an ordinary catchable SIN!.
+ * ========================================================================= */
+
+/* Emit a dynamic-type-id raise: SIN! [type <id-in-cell> <arg-in-cell>]. */
+static void emit_raise_type_dyn(cell id_cell, cell arg_cell) {
+    emit_word_lit("type");
+    e_cell(id_cell);
+    e_cell(arg_cell);
+    asm_branch(r_raise3);
+}
+
+/* CHECKED ADD/SUB: inputs RV_T3=a payload, RV_T4=b payload, RV_T1=raw a.
+ * The raw payload sum/difference fits comfortably in the cell domain
+ * ([-2^60, 2^60] on 64-bit, [-2^28, 2^28] on 32-bit), so it is computed
+ * exactly and range-checked before tagging. Leaves the raw result on DS. */
+static void emit_checked_addsub(int host_op) {
+    e_cell(RV_T3); e_cell(RV_T4); asm_host(host_op); e_setc(RV_T5);
+    /* out-of-range = (res > MAX) + (res < MIN) */
+    e_cell(RV_T5); asm_lit(R0_INT_MAX); asm_host(HOST_GT);
+    e_cell(RV_T5); asm_lit(R0_INT_MIN); asm_host(HOST_LT);
+    asm_host(HOST_ADD);
+    cell j_ok = asm_zbranch_fwd();          /* 0 -> in range */
+    asm_branch(r_math_overflow);
+    asm_patch_here(j_ok);
+    e_cell(RV_T5);                          /* raw result on DS */
+}
+
+/* CHECKED DIV: inputs RV_T3=a, RV_T4=b payloads, RV_T1=raw a.
+ * Checks b != 0 and not (a == MIN && b == -1), then divides safely. */
+static void emit_checked_div(void) {
+    e_cell(RV_T4); asm_lit(0); asm_host(HOST_EQ);
+    cell j_nonzero = asm_zbranch_fwd();     /* 0 -> divisor nonzero */
+    asm_branch(r_math_divide_by_zero);
+    asm_patch_here(j_nonzero);
+    e_cell(RV_T3); asm_lit(R0_INT_MIN); asm_host(HOST_EQ);
+    e_cell(RV_T4); asm_lit(-1); asm_host(HOST_EQ);
+    asm_host(HOST_MUL);
+    cell j_noovf = asm_zbranch_fwd();       /* 0 -> no overflow */
+    asm_branch(r_math_overflow);
+    asm_patch_here(j_noovf);
+    e_cell(RV_T3); e_cell(RV_T4); asm_host(HOST_DIV);
+}
+
+/* CHECKED MUL: inputs RV_T3=a, RV_T4=b payloads, RV_T1=raw a.
+ * Uses absolute values and a division bound test so no intermediate product
+ * can overflow the cell before the range check. Negative products have
+ * magnitude limit 2^(bits-5) (MIN has magnitude one more than MAX); positive
+ * products have magnitude limit MAX. Leaves the raw result on DS. */
+static void emit_checked_mul(void) {
+    /* b == 0 -> raw 0 (a == 0 is also handled by the general path). */
+    e_cell(RV_T4); asm_lit(0); asm_host(HOST_EQ);
+    cell j_b_nonzero = asm_zbranch_fwd();
+    asm_lit(0);
+    cell j_zero_done = asm_branch_fwd();
+    asm_patch_here(j_b_nonzero);
+    /* a_neg in RV_N, b_neg in RV_T2 */
+    e_cell(RV_T3); asm_lit(0); asm_host(HOST_LT); e_setc(RV_N);
+    e_cell(RV_T4); asm_lit(0); asm_host(HOST_LT); e_setc(RV_T2);
+    /* abs(x) = x * (1 - 2*neg), computed without a branch */
+    asm_lit(1); e_cell(RV_N); asm_lit(2); asm_host(HOST_MUL); asm_host(HOST_SUB);
+    e_cell(RV_T3); asm_host(HOST_MUL); e_setc(RV_T5);                /* abs(a) in RV_T5 */
+    asm_lit(1); e_cell(RV_T2); asm_lit(2); asm_host(HOST_MUL); asm_host(HOST_SUB);
+    e_cell(RV_T4); asm_host(HOST_MUL); e_setc(RV_T6);                /* abs(b) in RV_T6 */
+    /* negative sign = a_neg != b_neg in RV_N */
+    e_cell(RV_N); e_cell(RV_T2); asm_host(HOST_NE); e_setc(RV_N);
+    /* bound in RV_T2: LIMIT if negative else MAX (MAX + neg) */
+    asm_lit(R0_INT_MAX); e_cell(RV_N); asm_host(HOST_ADD); e_setc(RV_T2);
+    /* overflow iff abs(a) > bound / abs(b) (abs(b) > 0) */
+    e_cell(RV_T5); e_cell(RV_T2); e_cell(RV_T6);
+    asm_host(HOST_DIV); asm_host(HOST_GT);
+    cell j_fit = asm_zbranch_fwd();
+    asm_branch(r_math_overflow);
+    asm_patch_here(j_fit);
+    /* safe product; negate if the sign differs */
+    e_cell(RV_T5); e_cell(RV_T6); asm_host(HOST_MUL);
+    e_cell(RV_N);
+    cell j_pos_res = asm_zbranch_fwd();
+    asm_neg();
+    asm_patch_here(j_pos_res);
+    asm_patch_here(j_zero_done);
+}
+
+/* Emit the GL-SAFETY1 arithmetic operation-word table and shared error stubs. */
+static void emit_arith_support(void) {
+    /* Arithmetic operation-word table indexed by native id 0..11:
+     * each entry is an unreachable LIT placeholder (2 cells); operand cells
+     * are base + 2*id and are patched with interned word values in init. */
+    static const char *opnames[12] = { "+", "-", "*", "/", "=", "=", "=", "=",
+                                       "<", ">", "<=", ">=" };
+    for (int k = 0; k < 12; k++) {
+        cell p = asm_lit_fwd();
+        if (k == 0) op_word_table_base = p;
+        if (n_word_refs >= (int)(sizeof word_refs / sizeof word_refs[0])) {
+            fprintf(stderr, "r0_s1: word_refs table full\n");
+            abort();
+        }
+        word_refs[n_word_refs].patch = p;
+        word_refs[n_word_refs].name = opnames[k];
+        n_word_refs++;
+    }
+    /* Shared math-error stubs; RAISE3 consumes the fields and never returns. */
+    r_math_divide_by_zero = asm_here();
+    emit_raise_fields("math", "divide-by-zero", RV_T1);
+    r_math_overflow = asm_here();
+    emit_raise_fields("math", "overflow", RV_T1);
+}
+
+/* BLOCK-CHECK: validate a block value and publish its payload pointer/count.
+ * Input raw block value in RV_T1.  On success sets RV_T2 = payload pointer,
+ * RV_T4 = count (>= 0); on any invalid/corrupt block (wrong tag, pointer
+ * outside every block region, corrupt managed-block header, bad count) sets
+ * RV_T4 = -1.  Clobbers RV_T2, RV_T3, RV_T4, RV_T6 and RV_N; preserves RV_T1,
+ * RV_T5 and RV_NAT.  Managed blocks have their GC header checked exactly;
+ * loader blocks are bounded by the loader heap; the two fixed G1 byte-list
+ * buffers are bounded by their declared capacities. */
+static void emit_block_check(void) {
+    r_block_check = asm_here();
+    /* tag must be T_BLOCK */
+    e_cell(RV_T1); asm_lit(16); asm_host(HOST_MOD); asm_lit(T_BLOCK); asm_host(HOST_EQ);
+    cell j_bad_tag = asm_zbranch_fwd();
+    /* p = raw - T_BLOCK */
+    e_cell(RV_T1); asm_lit(T_BLOCK); asm_host(HOST_SUB); e_setc(RV_T2);
+    /* fixed G1 output buffers: exact pointer, count <= capacity */
+    e_cell(RV_T2); asm_lit(G1_OUT); asm_host(HOST_EQ);
+    cell j_not_out = asm_zbranch_fwd();
+    asm_lit(G1_OUT_CAP); e_setc(RV_T3);
+    cell j_cnt_out = asm_branch_fwd();
+    asm_patch_here(j_not_out);
+    e_cell(RV_T2); asm_lit(G1_VIS); asm_host(HOST_EQ);
+    cell j_not_vis = asm_zbranch_fwd();
+    asm_lit(G1_VIS_CAP); e_setc(RV_T3);
+    cell j_cnt_vis = asm_branch_fwd();
+    asm_patch_here(j_not_vis);
+    /* managed heap: verify GC_KIND_BLOCK header and size.  An allocated
+     * object's header sits immediately below its payload, so the lowest
+     * possible payload is GC_HEAP_BASE + GC_HDR_STRIDE.  flags/4 is the kind
+     * (free blocks have flags 0, so a valid kind also implies allocated). */
+    e_cell(RV_T2); asm_lit(GC_HEAP_BASE + GC_HDR_STRIDE); asm_host(HOST_GE);
+    cell j_not_mg_lo = asm_zbranch_fwd();
+    e_cell(RV_T2); asm_lit(GC_HEAP_LIMIT); asm_host(HOST_LT);
+    cell j_not_mg_hi = asm_zbranch_fwd();
+    e_cell(RV_T2); asm_lit(GC_HDR_STRIDE); asm_host(HOST_SUB); e_setc(RV_T6);
+    e_cell(RV_T6); asm_lit(GC_HDR_FLAGS); asm_host(HOST_ADD); asm_fetch(); e_setc(RV_N);
+    e_cell(RV_N); asm_lit(4); asm_host(HOST_DIV);
+    asm_lit(GC_KIND_BLOCK); asm_host(HOST_EQ);
+    cell j_bad_kind = asm_zbranch_fwd();
+    e_cell(RV_T6); asm_fetch(); asm_lit(GC_HDR_STRIDE + 2); asm_host(HOST_SUB); e_setc(RV_T3);
+    cell j_cnt_mg = asm_branch_fwd();
+    asm_patch_here(j_not_mg_lo);
+    asm_patch_here(j_not_mg_hi);
+    /* loader heap: bounded by [R0S1_LOAD_BASE, R0S1_HEAP_LIMIT).  In the
+     * 64K map LOAD_BASE == GC_HEAP_LIMIT, so the lower bound already holds
+     * after the managed-range branch; larger profiles may leave a gap. */
+    cell j_bad_ld_lo = -1;
+    if (R0S1_LOAD_BASE > GC_HEAP_LIMIT) {
+        e_cell(RV_T2); asm_lit(R0S1_LOAD_BASE); asm_host(HOST_GE);
+        j_bad_ld_lo = asm_zbranch_fwd();
+    }
+    e_cell(RV_T2); asm_lit(R0S1_HEAP_LIMIT); asm_host(HOST_LT);
+    cell j_bad_ld_hi = asm_zbranch_fwd();
+    asm_lit(R0S1_HEAP_LIMIT); e_cell(RV_T2); asm_host(HOST_SUB);
+    asm_lit(2); asm_host(HOST_SUB); e_setc(RV_T3);
+    cell j_cnt_ld = asm_branch_fwd();
+    /* invalid block */
+    asm_patch_here(j_bad_tag);
+    asm_patch_here(j_bad_kind);
+    if (j_bad_ld_lo >= 0) asm_patch_here(j_bad_ld_lo);
+    asm_patch_here(j_bad_ld_hi);
+    asm_lit(-1); e_setc(RV_T4);
+    asm_exit();
+    /* valid region: count non-negative and <= limit */
+    asm_patch_here(j_cnt_out);
+    asm_patch_here(j_cnt_vis);
+    asm_patch_here(j_cnt_mg);
+    asm_patch_here(j_cnt_ld);
+    e_cell(RV_T2); asm_fetch(); e_setc(RV_T4);
+    e_cell(RV_T4); asm_lit(0); asm_host(HOST_GE);
+    cell j_bad_neg = asm_zbranch_fwd();
+    e_cell(RV_T4); e_cell(RV_T3); asm_host(HOST_LE);
+    cell j_bad_big = asm_zbranch_fwd();
+    asm_exit();
+    asm_patch_here(j_bad_neg);
+    asm_patch_here(j_bad_big);
+    asm_lit(-1); e_setc(RV_T4);
+    asm_exit();
+}
+
+/* block-len (native id 112): one expression -> tagged INT count. */
+static void emit_block_len_native(void) {
+    call_arg_eval();
+    e_pop_to(RV_T1);
+    asm_call(r_block_check);
+    e_cell(RV_T4); asm_lit(0); asm_host(HOST_GE);
+    cell j_bad = asm_zbranch_fwd();
+    e_cell(RV_T4); asm_lit(16); asm_host(HOST_MUL);
+    asm_lit(16); asm_exit();
+    asm_patch_here(j_bad);
+    emit_raise_fields("type", "block-len", RV_T1);
+}
+
+/* block-at (native id 113): two expressions -> element.  Arguments are
+ * evaluated left-to-right; the block is validated before the index type and
+ * range, and each failure raises the documented structured SIN!. */
+static void emit_block_at_native(void) {
+    call_arg_eval();
+    call_arg_eval();
+    e_pop_to(RV_T5);                           /* raw index (for errors) */
+    e_pop_to(RV_T1);                           /* raw block */
+    asm_call(r_block_check);
+    e_cell(RV_T4); asm_lit(0); asm_host(HOST_GE);
+    cell j_bad_block = asm_zbranch_fwd();
+    /* index must be T_INT */
+    e_cell(RV_T5); asm_lit(16); asm_host(HOST_MOD); asm_lit(T_INT); asm_host(HOST_EQ);
+    cell j_bad_idx = asm_zbranch_fwd();
+    /* index payload in RV_T6 */
+    e_cell(RV_T5); asm_lit(16); asm_host(HOST_DIV); e_setc(RV_T6);
+    /* 0 <= idx < count */
+    e_cell(RV_T6); asm_lit(0); asm_host(HOST_GE);
+    cell j_bad_lo = asm_zbranch_fwd();
+    e_cell(RV_T6); e_cell(RV_T4); asm_host(HOST_LT);
+    cell j_bad_hi = asm_zbranch_fwd();
+    /* fetch M[p + BLK_DATA + idx] */
+    e_cell(RV_T2); asm_lit(BLK_DATA); asm_host(HOST_ADD);
+    e_cell(RV_T6); asm_host(HOST_ADD); asm_fetch();
+    asm_lit(16); asm_exit();
+    asm_patch_here(j_bad_block);
+    emit_raise_fields("type", "block-at", RV_T1);
+    asm_patch_here(j_bad_idx);
+    emit_raise_fields("type", "block-at", RV_T5);
+    asm_patch_here(j_bad_lo);
+    asm_patch_here(j_bad_hi);
+    emit_raise_fields("range", "block-at", RV_T5);
+}
+
 static void emit_native(void) {
     r_native = asm_here();
     asm_dup(); asm_lit(16); asm_host(HOST_DIV); e_setc(RV_NAT);
@@ -4105,30 +4367,31 @@ static void emit_native(void) {
     /* print (id 14) */
     e_cell(RV_NAT); asm_lit(RN_PRINT); asm_host(HOST_EQ);
     cell j_not_print = asm_zbranch_fwd();
-    to_subexpr[n_subexpr++] = emit_call_fwd();
-    asm_call(r_reduce);
-    asm_lit(16); asm_host(HOST_DIV);
+    call_arg_eval();
+    e_pop_to(RV_T1);
+    /* GL-SAFETY1: print accepts T_INT only; error before any output */
+    e_cell(RV_T1); asm_lit(16); asm_host(HOST_MOD); asm_lit(T_INT); asm_host(HOST_EQ);
+    cell j_print_bad = asm_zbranch_fwd();
+    e_cell(RV_T1); asm_lit(16); asm_host(HOST_DIV);
     asm_host(HOST_PRINT);
     e_cell(RV_HOSTCALLS); asm_lit(1); asm_host(HOST_ADD); e_setc(RV_HOSTCALLS);
     asm_lit(0);
     asm_exit();
+    asm_patch_here(j_print_bad);
+    emit_raise_fields("type", "print", RV_T1);
     asm_patch_here(j_not_print);
     /* values (id 100) */
     e_cell(RV_NAT); asm_lit(RN_VALUES); asm_host(HOST_EQ);
     cell j_not_values = asm_zbranch_fwd();
-    to_subexpr[n_subexpr++] = emit_call_fwd();
-    asm_call(r_reduce);
+    call_arg_eval();
     asm_branch(r_values);                          /* tail */
     asm_patch_here(j_not_values);
     /* either (id 101): arity 3 (cond then else) */
     e_cell(RV_NAT); asm_lit(RN_EITHER); asm_host(HOST_EQ);
     cell j_not_either = asm_zbranch_fwd();
-    to_subexpr[n_subexpr++] = emit_call_fwd();   /* cond */
-    asm_call(r_reduce);
-    to_subexpr[n_subexpr++] = emit_call_fwd();   /* then */
-    asm_call(r_reduce);
-    to_subexpr[n_subexpr++] = emit_call_fwd();   /* else */
-    asm_call(r_reduce);
+    call_arg_eval();   /* cond */
+    call_arg_eval();   /* then */
+    call_arg_eval();   /* else */
     e_pop_to(RV_T6);    /* else */
     e_pop_to(RV_T5);    /* then */
     e_pop_to(RV_T4);    /* cond */
@@ -4146,8 +4409,7 @@ static void emit_native(void) {
     /* do (id 102): arity 1 (block) */
     e_cell(RV_NAT); asm_lit(RN_DO); asm_host(HOST_EQ);
     cell j_not_do = asm_zbranch_fwd();
-    to_subexpr[n_subexpr++] = emit_call_fwd();
-    asm_call(r_reduce);
+    call_arg_eval();
     asm_branch(r_run_block);                          /* tail */
     asm_patch_here(j_not_do);
     /* invoke (id 103): ( closure-producing-expression -- result )  Evaluate ONE
@@ -4158,23 +4420,29 @@ static void emit_native(void) {
      * invoked exactly as if it had been reached through an ordinary word. */
     e_cell(RV_NAT); asm_lit(RN_INVOKE); asm_host(HOST_EQ);
     cell j_not_invoke = asm_zbranch_fwd();
-    to_subexpr[n_subexpr++] = emit_call_fwd();       /* evaluate closure-producing expr */
-    asm_call(r_reduce);                              /* -> closure value */
+    call_arg_eval();                                 /* evaluate closure-producing expr */
     asm_dup(); asm_lit(16); asm_host(HOST_MOD); e_setc(RV_T4);  /* tag (value left on DS) */
     e_cell(RV_T4); asm_lit(T_CLOSURE); asm_host(HOST_EQ);
     cell j_not_closure = asm_zbranch_fwd();
-    to_invoke[n_invoke++] = emit_call_fwd();         /* CALL r_invoke_closure (forward) */
-    asm_exit();                                      /* return to invoke's caller */
+    to_invoke[n_invoke++] = asm_branch_fwd();        /* tail call r_invoke_closure */
     asm_patch_here(j_not_closure);
     asm_drop(); asm_host(HOST_DUMP); asm_halt();     /* not a closure -> fail-stop */
     asm_patch_here(j_not_invoke);
     /* reduce (id 104): arity 1 (block) -> managed block of reduced values */
     e_cell(RV_NAT); asm_lit(RN_REDUCE); asm_host(HOST_EQ);
     cell j_not_reduce = asm_zbranch_fwd();
-    to_subexpr[n_subexpr++] = emit_call_fwd();
-    asm_call(r_reduce);
+    call_arg_eval();
     asm_branch(r_reduce_block);                      /* tail */
     asm_patch_here(j_not_reduce);
+    /* GL-SAFETY1: checked block operations (ids 112, 113). */
+    e_cell(RV_NAT); asm_lit(RN_BLOCK_LEN); asm_host(HOST_GE);
+    cell j_not_blocknat = asm_zbranch_fwd();
+    e_cell(RV_NAT); asm_lit(RN_BLOCK_AT); asm_host(HOST_NE);
+    cell j_block_at = asm_zbranch_fwd();
+    emit_block_len_native();
+    asm_patch_here(j_block_at);
+    emit_block_at_native();
+    asm_patch_here(j_not_blocknat);
     /* SIN! natives (ids 105..111) behind ONE range check, so the arithmetic
      * fall-through below (the fib hot path) pays a single extra comparison. */
     e_cell(RV_NAT); asm_lit(RN_MAKE_ERROR); asm_host(HOST_GE);
@@ -4190,10 +4458,8 @@ static void emit_native(void) {
      * word-vs-lit-word dispatch working. */
     e_cell(RV_NAT); asm_lit(RN_EQ); asm_host(HOST_EQ);
     cell j_not_eq = asm_zbranch_fwd();
-    to_subexpr[n_subexpr++] = emit_call_fwd();       /* arg 1 */
-    asm_call(r_reduce);
-    to_subexpr[n_subexpr++] = emit_call_fwd();       /* arg 2 */
-    asm_call(r_reduce);
+    call_arg_eval();                                 /* arg 1 */
+    call_arg_eval();                                 /* arg 2 */
     e_pop_to(RV_T1);                                 /* b */
     e_pop_to(RV_T2);                                 /* a */
     e_cell(RV_T1); asm_lit(16); asm_host(HOST_MOD); e_setc(RV_T3);  /* tag b */
@@ -4219,29 +4485,48 @@ static void emit_native(void) {
     asm_lit(16);
     asm_exit();
     asm_patch_here(j_not_eq);
-    /* arithmetic: arity 2 (numeric; = handled above, so it is excluded here) */
+    /* arithmetic/comparison: arity 2 (numeric; = handled above).
+     * GL-SAFETY1: evaluate both arguments, validate both operands are INT
+     * before untagging, check range/divisor, then perform the operation. */
     e_cell(RV_NAT); asm_toR();                 /* save native id across arg eval */
-    to_subexpr[n_subexpr++] = emit_call_fwd();
-    asm_call(r_reduce);
-    to_subexpr[n_subexpr++] = emit_call_fwd();
-    asm_call(r_reduce);
-    asm_lit(16); asm_host(HOST_DIV);
-    e_pop_to(RV_T1);
-    asm_lit(16); asm_host(HOST_DIV);
-    e_cell(RV_T1);
+    call_arg_eval();
+    call_arg_eval();
+    /* raw tagged operands: b was pushed last (top), a below it */
+    e_pop_to(RV_T2);                           /* b raw */
+    e_pop_to(RV_T1);                           /* a raw */
     asm_fromR(); e_setc(RV_NAT);               /* restore native id */
+    /* validate both tags before untagging; first invalid in source order */
+    e_cell(RV_T1); asm_lit(16); asm_host(HOST_MOD); asm_lit(T_INT); asm_host(HOST_EQ);
+    cell j_type_a = asm_zbranch_fwd();
+    e_cell(RV_T2); asm_lit(16); asm_host(HOST_MOD); asm_lit(T_INT); asm_host(HOST_EQ);
+    cell j_type_b = asm_zbranch_fwd();
+    /* payloads in RV_T3=a, RV_T4=b */
+    e_cell(RV_T1); asm_lit(16); asm_host(HOST_DIV); e_setc(RV_T3);
+    e_cell(RV_T2); asm_lit(16); asm_host(HOST_DIV); e_setc(RV_T4);
     {
-        /* FIB-OPT-P7: dispatch in fib's observed frequency order (<= then +/-
-         * are the hot arithmetic natives), so the common case exits the chain
-         * after one or two comparisons. Ordering only; semantics unchanged. */
-        static const int op[8] = { HOST_LE, HOST_ADD, HOST_SUB, HOST_MUL, HOST_DIV,
-                                   HOST_LT, HOST_GT, HOST_GE };
         static const int id[8] = { 10, 0, 1, 2, 3, 8, 9, 11 };
         cell done[8];
         for (int k = 0; k < 8; k++) {
             e_cell(RV_NAT); asm_lit(id[k]); asm_host(HOST_EQ);
             cell j = asm_zbranch_fwd();
-            asm_host(op[k]);
+            switch (id[k]) {
+            case RN_LE:
+                e_cell(RV_T3); e_cell(RV_T4); asm_host(HOST_LE); break;
+            case RN_ADD:
+                emit_checked_addsub(HOST_ADD); break;
+            case RN_SUB:
+                emit_checked_addsub(HOST_SUB); break;
+            case RN_MUL:
+                emit_checked_mul(); break;
+            case RN_DIV:
+                emit_checked_div(); break;
+            case RN_LT:
+                e_cell(RV_T3); e_cell(RV_T4); asm_host(HOST_LT); break;
+            case RN_GT:
+                e_cell(RV_T3); e_cell(RV_T4); asm_host(HOST_GT); break;
+            case RN_GE:
+                e_cell(RV_T3); e_cell(RV_T4); asm_host(HOST_GE); break;
+            }
             done[k] = asm_branch_fwd();
             asm_patch_here(j);
         }
@@ -4256,7 +4541,7 @@ static void emit_native(void) {
         e_cell(RV_NAT); asm_lit(RN_LE); asm_host(HOST_EQ);
         cell j_not_le = asm_zbranch_fwd();
         pf_putc('B');
-        e_peek(); asm_host(HOST_PRINT);
+        asm_dup(); asm_host(HOST_PRINT);
         asm_patch_here(j_not_le);
         pf_trace_end(j_tr);
     }
@@ -4265,6 +4550,20 @@ static void emit_native(void) {
     e_cell(RV_HOSTCALLS); asm_lit(1); asm_host(HOST_ADD); e_setc(RV_HOSTCALLS);
     asm_lit(16);
     asm_exit();
+
+    /* GL-SAFETY1: operand type error. First invalid operand in source order:
+     * a (RV_T1) then b (RV_T2). id = operation word from the native-id table,
+     * arg = offending raw value. */
+    asm_patch_here(j_type_a);
+    e_cell(RV_T1); e_setc(RV_T4);
+    cell j_type_common = asm_branch_fwd();
+    asm_patch_here(j_type_b);
+    e_cell(RV_T2); e_setc(RV_T4);
+    asm_patch_here(j_type_common);
+    asm_lit(op_word_table_base);
+    e_cell(RV_NAT); asm_lit(2); asm_host(HOST_MUL); asm_host(HOST_ADD);
+    asm_fetch(); e_setc(RV_T3);               /* operation word */
+    emit_raise_type_dyn(RV_T3, RV_T4);
 }
 
 /* INVOKE-CLOSURE: ( closure -- result-set )  real S1 activation */
@@ -4294,8 +4593,8 @@ static void emit_invoke_closure(void) {
     asm_lit(REG_SP); asm_fetch(); e_setc(RV_SPMIN);
     asm_patch_here(j_sp);
 
-    e_untag_ptr(); e_setc(RV_CLOSURE);
-    e_cell(RV_CLOSURE); asm_fetch(); e_untag_ptr(); asm_fetch(); e_setc(RV_ARITY);
+    e_untag_as(T_CLOSURE); e_setc(RV_CLOSURE);
+    e_cell(RV_CLOSURE); asm_fetch(); e_untag_as(T_BLOCK); asm_fetch(); e_setc(RV_ARITY);
     e_cell(RV_CLOSURE); asm_toR();
     e_cell(RV_ARITY); asm_toR();
     /* Evaluate the arity arguments.  The loop counter (RV_T4) and the loop
@@ -4311,10 +4610,9 @@ static void emit_invoke_closure(void) {
     cell j_args_done = asm_zbranch_fwd();
     e_cell(RV_T4); asm_toR();
     e_cell(RV_ARITY); asm_toR();
-    to_subexpr[n_subexpr++] = emit_call_fwd();
+    call_arg_eval();
     asm_fromR(); e_setc(RV_ARITY);
     asm_fromR(); e_setc(RV_T4);
-    asm_call(r_reduce);
     e_cell(RV_T4); asm_lit(1); asm_host(HOST_ADD); e_setc(RV_T4);
     asm_branch(arg_loop);
     asm_patch_here(j_args_done);
@@ -4327,7 +4625,7 @@ static void emit_invoke_closure(void) {
     {
         cell j_tr = pf_trace_begin();
         pf_putc('E');
-        e_peek(); asm_lit(16); asm_host(HOST_DIV);            /* arg/16 (arg on top) */
+        asm_dup(); asm_lit(16); asm_host(HOST_DIV);            /* arg/16 (arg on top) */
         e_cell(PF_DEPTH); asm_lit(100); asm_host(HOST_MUL);   /* depth*100 */
         asm_host(HOST_ADD);                                    /* depth*100 + arg */
         asm_host(HOST_PRINT);                                  /* leaves [arg] */
@@ -4353,7 +4651,7 @@ static void emit_invoke_closure(void) {
     e_cell(RV_T4); asm_lit(0); asm_host(HOST_GE);
     cell j_bind_done = asm_zbranch_fwd();
     e_pop_to(RV_T6);
-    e_cell(RV_CLOSURE); asm_fetch(); e_untag_ptr(); asm_lit(BLK_DATA); asm_host(HOST_ADD);
+    e_cell(RV_CLOSURE); asm_fetch(); e_untag_as(T_BLOCK); asm_lit(BLK_DATA); asm_host(HOST_ADD);
     e_cell(RV_T4); asm_host(HOST_ADD); asm_fetch(); e_setc(RV_WORD);
     /* escape law (2): a dependent block of site S must not be bound as an
      * argument of a closure whose site is S (same-site re-entry). */
@@ -4401,7 +4699,7 @@ static void emit_invoke_closure(void) {
     asm_patch_here(j_pad_done);
     /* enter body */
     e_cell(RV_CHILD); e_setc(RV_CTX);
-    e_cell(RV_CLOSURE); asm_lit(CLOSURE_BODY); asm_host(HOST_ADD); asm_fetch(); e_untag_ptr(); e_setc(RV_BODY);
+    e_cell(RV_CLOSURE); asm_lit(CLOSURE_BODY); asm_host(HOST_ADD); asm_fetch(); e_untag_as(T_BLOCK); e_setc(RV_BODY);
     e_cell(RV_BODY); asm_lit(BLK_DATA); asm_host(HOST_ADD); e_setc(RV_CUR);
     e_cell(RV_BODY); asm_lit(BLK_DATA); asm_host(HOST_ADD);
     e_cell(RV_BODY); asm_fetch(); asm_host(HOST_ADD); e_setc(RV_END);
@@ -4517,7 +4815,7 @@ static void emit_invoke_raw(void) {
 #ifdef R0_S1_PROFILE
     pf_incr(PF_RAW);
 #endif
-    e_untag_ptr(); e_setc(RV_T1);                       /* ptr */
+    e_untag_as(T_RAW); e_setc(RV_T1);                   /* ptr */
     e_cell(RV_T1); asm_fetch(); e_setc(RV_T5);          /* entry */
     e_cell(RV_T1); asm_lit(1); asm_host(HOST_ADD); asm_fetch(); e_setc(RV_T6); /* arity */
     asm_lit(0); e_setc(RV_T4);                          /* i = 0 */
@@ -4527,8 +4825,7 @@ static void emit_invoke_raw(void) {
     e_cell(RV_T4); asm_toR();
     e_cell(RV_T6); asm_toR();
     e_cell(RV_T5); asm_toR();
-    to_subexpr[n_subexpr++] = emit_call_fwd();          /* eval one arg */
-    asm_call(r_reduce);
+    call_arg_eval();                                    /* eval one arg */
     asm_fromR(); e_setc(RV_T5);
     asm_fromR(); e_setc(RV_T6);
     asm_fromR(); e_setc(RV_T4);
@@ -4584,10 +4881,8 @@ static void emit_subexpr(void) {
     asm_drop(); asm_lit(0);
     asm_patch_here(j_candok);
     asm_patch_here(j_nocand);
-    to_subexpr[n_subexpr++] = emit_call_fwd();  /* spec */
-    asm_call(r_reduce);
-    to_subexpr[n_subexpr++] = emit_call_fwd();  /* body */
-    asm_call(r_reduce);
+    call_arg_eval();  /* spec */
+    call_arg_eval();  /* body */
     e_pop_to(RV_T2);                             /* body */
     e_pop_to(RV_T3);                             /* spec */
     e_pop_to(RV_T1);                             /* literal-body candidate */
@@ -4608,7 +4903,7 @@ static void emit_subexpr(void) {
      *     DEAD_SITE, which matches no block, so any T_BOUND reference in the
      *     body fail-stops at the LOAD-LEX guard instead of reading an
      *     unrelated context's slot. */
-    e_cell(RV_T2); e_untag_ptr(); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch(); emit_decode_site(); e_setc(RV_SITE);  /* site = body.BLK_SITE */
+    e_cell(RV_T2); e_untag_as(T_BLOCK); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch(); emit_decode_site(); e_setc(RV_SITE);  /* site = body.BLK_SITE */
     e_cell(RV_T2); e_cell(RV_T1); asm_host(HOST_EQ);
     cell j_computed = asm_zbranch_fwd();
     e_cell(RV_CTX); e_setc(RV_T5);               /* literal: captured = RV_CTX */
@@ -4666,9 +4961,8 @@ static void emit_subexpr(void) {
     cell j3 = asm_zbranch_fwd();
     asm_drop(); asm_lit(1); asm_host(HOST_SUB); e_setc(RV_WORD);
     e_cell(RV_WORD); asm_toR();                 /* save target across RHS eval */
-    to_subexpr[n_subexpr++] = emit_call_fwd();
+    call_arg_eval();
     asm_fromR(); e_setc(RV_WORD);               /* restore target */
-    asm_call(r_reduce);
     asm_call(r_set);
     asm_lit(16);
     asm_exit();
@@ -4767,7 +5061,7 @@ cell r0_s1_init(void) {
     M[GC_LOADER_HP] = R0S1_LOAD_BASE;
     nsyms = 0;
     nvocabs = 0; vm_nlog = 0; memset(vm_used, 0, sizeof vm_used); native_bits_ready = 0;   /* GLON-VOCAB-1 */
-    n_subexpr = 0; n_block_eval = 0;
+    n_subexpr = 0; n_arg_eval = 0; n_block_eval = 0;
     n_invoke = 0;
     n_fw_mv = 0;
     n_esc_refs = 0;
@@ -4796,11 +5090,21 @@ cell r0_s1_init(void) {
     GCPROF_EMIT("values", emit_values());
     GCPROF_EMIT("reduce_block", emit_reduce_block());
     GCPROF_EMIT("run_block", emit_run_block());
+    emit_arith_support();
+    emit_block_check();
     GCPROF_EMIT("native", emit_native());
     GCPROF_EMIT("invoke_closure", emit_invoke_closure());
     GCPROF_EMIT("return", emit_return());
     GCPROF_EMIT("invoke_raw", emit_invoke_raw());
     GCPROF_EMIT("subexpr", emit_subexpr());
+    {
+        /* One shared expansion for every "evaluate one expression" call site:
+         * call SUBEXPR, then tail-jump to REDUCE so its EXIT returns directly
+         * to the call site.  Saves an inline CALL to REDUCE at each site. */
+        r_arg_eval = asm_here();
+        asm_call(r_subexpr);
+        asm_branch(r_reduce);
+    }
     GCPROF_EMIT("block_eval", emit_block_eval());
     GCPROF_EMIT("main", emit_main());
     emit_esc_any();
@@ -4816,6 +5120,7 @@ cell r0_s1_init(void) {
     ds_floor_update();
 
     for (int i = 0; i < n_subexpr; i++) s1_set_mem(to_subexpr[i], r_subexpr);
+    for (int i = 0; i < n_arg_eval; i++) s1_set_mem(to_arg_eval[i], r_arg_eval);
     for (int i = 0; i < n_block_eval; i++) s1_set_mem(to_block_eval[i], r_block_eval);
     for (int i = 0; i < n_invoke; i++) s1_set_mem(to_invoke[i], r_invoke_closure);
 
@@ -4848,6 +5153,8 @@ cell r0_s1_init(void) {
     bind(global_ctx, intern("do"), mk_native(RN_DO));
     bind(global_ctx, intern("invoke"), mk_native(RN_INVOKE));
     bind(global_ctx, intern("reduce"), mk_native(RN_REDUCE));
+    bind(global_ctx, intern("block-len"), mk_native(RN_BLOCK_LEN));
+    bind(global_ctx, intern("block-at"), mk_native(RN_BLOCK_AT));
     /* SIN! vocabulary */
     bind(global_ctx, intern("create-sin"), mk_native(RN_MAKE_ERROR));
     bind(global_ctx, intern("sin?"), mk_native(RN_ERRORP));

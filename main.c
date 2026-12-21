@@ -44,6 +44,7 @@ int run_r0_s1_traffic_tests(void);
 int run_r0_s1_newell_tests(void);
 int run_r0_s1_ovm_tests(void);
 int run_r0_s1_nasch_tests(void);
+int run_r0_s1_safety1_tests(void);
 
 int main(void) {
     int failures = run_tests();
@@ -90,6 +91,7 @@ int main(void) {
     failures += run_r0_s1_newell_tests();
     failures += run_r0_s1_ovm_tests();
     failures += run_r0_s1_nasch_tests();
+    failures += run_r0_s1_safety1_tests();
     if (failures == 0) {
         printf("all tests passed\n");
         return 0;

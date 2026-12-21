@@ -36,6 +36,15 @@ enum {
 #define r0_tag(v)     ((int)((v) & 15))
 #define r0_untag(v)   ((cell)((v) - ((v) & 15)))
 #define mk_int(n)     ((cell)((n) * 16))
+
+/* GL-SAFETY1: supported tagged Glon integer range. The payload is
+ * value/16 in a signed cell, so the representable payload range is
+ * [-2^(bits-5), 2^(bits-5)-1]: [-2^59, 2^59-1] natively (64-bit cell)
+ * and [-2^27, 2^27-1] in the 32-bit WebAssembly build. Ordinary checked
+ * arithmetic uses these bounds; raw S1 host cells are a separate domain. */
+#define R0_INT_LIMIT  (((cell)1) << (int)(sizeof(cell) * 8 - 5))
+#define R0_INT_MAX    (R0_INT_LIMIT - 1)
+#define R0_INT_MIN    (-R0_INT_LIMIT)
 #define mk_word(id)   ((cell)((id) * 16 + T_WORD))
 #define mk_set(id)    ((cell)((id) * 16 + T_SET))
 #define mk_get(id)    ((cell)((id) * 16 + T_GET))
@@ -76,7 +85,10 @@ enum {
     RN_ERROR_ID = 108,
     RN_ERROR_ARG = 109,
     RN_RAISE = 110,
-    RN_TRAP = 111
+    RN_TRAP = 111,
+    /* GL-SAFETY1: checked ordinary block operations */
+    RN_BLOCK_LEN = 112,
+    RN_BLOCK_AT = 113
 };
 
 /* --- memory layout ------------------------------------------------------ */

@@ -216,33 +216,33 @@ int run_r0_s1_masm_tests(void) {
           && has_sym("L") && has_sym("D"),
           "12: ordinary Glon words with masm spellings behave normally outside masm");
 
-    /* 13: the code masm emits for the shipped libraries is identical to the
-     * pre-fix assembler, up to relocation (see masm_emission). The reference
-     * values were computed with this same normalised checksum by the
-     * unmodified runtime at bdcfa9d (the assembler before MASM-PRIVATE-NAMES).
-     * The previous HEAD (0011803), and the runtime with the GC worklist bound,
-     * which grew the emitted runtime by 117 cells, give the same values. */
+    /* 13: the code masm emits for the shipped libraries is unchanged up to
+     * relocation (see masm_emission), except for the four libraries whose
+     * unchecked raw block-len/block-at definitions GL-SAFETY1 removed:
+     * bootstrap.glon, common.glon, linda.glon and prelude.glon.  Those block
+     * operations are now checked runtime natives; the remaining libraries
+     * keep their pre-fix emission checksums. */
     {
         int probes_ok = 1;
         for (int k = 0; k < N_MASM_ROUTINES; k++)
             if ((masm_routine_addr[k] = probe_routine(masm_routines[k])) < 0) probes_ok = 0;
         CHECK(probes_ok, "13a: masm's named runtime entry points (alloc, collect, lookup, ESC_ANY, ESC_TRANSPORT) are located");
         static const struct { const char *path; long cells; unsigned fnv; } lib[] = {
-            { "demo/shop/bootstrap.glon",             802, 0xf7eaead6u },
+            { "demo/shop/bootstrap.glon",             728, 0xefd99cf6u },
             /* common.glon is unwrapped (no outer [ ]). Until the K4 repair
              * (2026-11-10) masm was recognised only inside a block, so its
              * top-level masm definitions were not assembled (147 cells,
              * 0x8c74acee); now it emits exactly what its wrapped bundle,
              * bootstrap.glon above, emits. */
-            { "demo/shop/common.glon",                802, 0xf7eaead6u },
+            { "demo/shop/common.glon",                728, 0xefd99cf6u },
             { "demo/shop/strings.glon",               304, 0x7a334bcfu },
-            { "demo/shop/demos/linda.glon",          1969, 0xb11d2c08u },
+            { "demo/shop/demos/linda.glon",          1895, 0x4b399fc0u },
             { "demo/shop/demos/merchant-flow.glon",  1017, 0x8711349bu },
             { "demo/shop/demos/tuple-space.glon",    1125, 0xd1ae8fd9u },
             { "demo/shop/demos/traffic.glon",          55, 0xd353a2c0u },
             { "demos/kaka/kaka-lib.glon",             988, 0xfcaaab6bu },
             { "demos/patrol/patrol.glon",             285, 0xede1a66au },
-            { "jupyter/prelude.glon",                 416, 0xf02b5d2du },
+            { "jupyter/prelude.glon",                 342, 0xaf2aaeeau },
             { "desktop/emit.glon",                    193, 0x74e29708u },
             { "standalone/app.glon",                   63, 0xf0dc9b01u },
             { NULL, 0, 0 }

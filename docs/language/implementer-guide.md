@@ -41,9 +41,11 @@ An implementation is not Glon-compatible unless it has:
 8. **Escape law** at return, argument, store, capture and transport
    boundaries.
 9. **Immutable byte strings** with the library operations in §5 of the spec.
-10. **Library words** (`mk-string`, `get`, `lambda`, `does`, `block-len`,
-    `block-at`, `select`, `case`, `parse`, `s/...`, tasks) only when the
-    session actually loads them.
+10. **Library words** (`mk-string`, `get`, `lambda`, `does`, `select`, `case`,
+    `parse`, `s/...`, tasks) only when the session actually loads them.
+    `block-len` and `block-at` are checked core natives, available in every
+    session; arithmetic/comparison/print operands and results are checked
+    (§4.1 of the spec).
 
 ## 3. Non-negotiable lexical facts
 
@@ -77,7 +79,9 @@ An implementation is not Glon-compatible unless it has:
 Do not guess these from the current docs; they are recorded as unresolved or
 unchecked in `GLON-SPEC-VERIFICATION.md` §7:
 
-- non-integer arithmetic/`print`, division by zero;
+- integer literals outside the tagged-integer domain; checked ordinary
+  arithmetic/`print`, division by zero and `block-len`/`block-at` are now
+  specified (checked SIN! errors);
 - non-block `do`/`either`, missing or extra arguments;
 - non-block/duplicate/overfull `func` specs;
 - `return` with no following expression;

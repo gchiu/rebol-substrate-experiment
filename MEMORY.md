@@ -348,6 +348,7 @@ In order:
 | Glon Worlds K2 integration — M12 release-candidate assessment (**experimental, not deployed**) | *(untagged)* | M12 `1146d55` |
 | Glon Worlds W5.8 — four-tab administration UI (**experimental, not deployed**) | *(untagged)* | W5.8 `7ceac84` |
 | Glon Worlds W5.9 — private one-to-one messages (**experimental, not deployed**) | *(untagged)* | W5.9 `538eb55` |
+| GL-SAFETY1 checked arithmetic and block primitives (**research branch, not deployed**) | *(untagged)* | *(this commit)* |
 
 **Glon Worlds K2 integration (2026-12-01, experimental).** The W5.7 K3
 application is being moved onto the K2 common runtime one capability at a time
@@ -857,6 +858,11 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   16,384 -> 17,408 (code 16,896 cells, main return stack 7,168, recursion
   limit 84 -> 73); Intent stack with the checked `block-set!` 10 -> 1,034 code
   cells free; `make code-capacity-check`; range 16,384-20,480 measured.
+- `research/runtime-safety/GL-SAFETY1-report.md` — 2026-12-21: checked
+  ordinary Glon arithmetic/block primitives on `fix/glon-checked-arithmetic-blocks`
+  (from W5.10 `f9a4bb1`); structured SIN! semantics, compatibility/capacity
+  measurements (runtime 12,926 -> 13,000 cells, libraries -74 cells, tuple-space
+  workload unchanged), tests and residual limits.
 - `GLON-VIEW-CORE-V5.md` — 2026-11-28: cross-platform verification at
   ff39c17b. WASM 11/11 (standalone rule links r0_s1_g1a.c); HTTPS G1-G3A
   pass on the integrated core with libssl-dev (server SYM_CAP 512 -> 1,024:

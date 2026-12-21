@@ -34,12 +34,12 @@ Read this first; do not infer the language from C source.
 
 - **Frozen S1:** `LIT DUP DROP @ ! 0BRANCH HOST`. These are not ordinary Glon
   words; reachable only through `masm`/`raw`.
-- **R0 natives over S1 HOST:** `+ - * / = < > <= >= print`.
+- **R0 natives over S1 HOST:** `+ - * / = < > <= >= print` (checked), plus
+  checked `block-len`/`block-at`.
 - **Evaluator keywords/mechanics:** `func`, `return`, `either`, `do`, `invoke`,
   `reduce`, `values`, SIN! words.
-- **Glon libraries:** `mk-string`, `get`, `lambda`, `does`, `block-len`,
-  `block-at`, `select`, `case`, `parse`, `s/...`, tasks. They must be loaded;
-  they are not core.
+- **Glon libraries:** `mk-string`, `get`, `lambda`, `does`, `select`, `case`,
+  `parse`, `s/...`, tasks. They must be loaded; they are not core.
 - **Host-specific:** `glon_*` exports, `host_*` imports, route/event dispatch,
   files/network/DOM/time. Never put application routing or domain rules in the
   host.
@@ -53,6 +53,9 @@ Read this first; do not infer the language from C source.
   `mk-string` and halts.
 - Strings are immutable bytes. Use `s/+`, `s/=`, `s/length`, `s/print`.
 - `=` is identity; not string content equality.
+- Arithmetic/comparisons/`print` require `INT` and trap range/zero errors as
+  catchable SIN!s (never wrap); `block-len`/`block-at` validate their block
+  and index. Use `judge` to catch; raw `masm` arithmetic remains unchecked.
 - `values` needs exactly one result per source form; arguments and `reduce`
   keep the first of several results.
 - `do` runs in the current context. A block that captures a function's locals

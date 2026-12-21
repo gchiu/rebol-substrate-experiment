@@ -28,6 +28,12 @@ Every value is one cell: `payload * 16 + tag`, where `tag` is the low 4 bits.
 | 13 | BOUND | (depth*16 + slot) |
 | 14 | SIN | 16-aligned SIN! payload address (see §6a) |
 
+The INT payload is signed. Ordinary Glon arithmetic supports the payload range
+`[-2^(cell_bits-5), 2^(cell_bits-5)-1]`: `[-2^59, 2^59-1]` on native 64-bit
+cells and `[-2^27, 2^27-1]` in the 32-bit WebAssembly build. Checked
+arithmetic (see §6b) rejects results outside this range; raw S1 cells are a
+separate wrapping domain.
+
 ## 2. Words
 
 - A `WORD` is looked up dynamically in the current context (lexical parent
@@ -94,6 +100,12 @@ Every value is one cell: `payload * 16 + tag`, where `tag` is the low 4 bits.
   that function's context, so they can be captured by the callee's names. User
   control forms should turn caller blocks into closures (as `case` does), not
   `do` them.
+- **Checked block primitives.** `block-len` and `block-at` are checked runtime
+  natives available in every session (not optional library words). They
+  validate the block's tag, memory region and count bounds, and
+  `block-at`'s integer index and range, raising structured SIN! values on
+  failure (see §6b). Loader blocks, managed `reduce` blocks, and the fixed G1
+  output byte-list buffers share the same operational layout.
 
 ## 4. Closures
 
@@ -176,11 +188,12 @@ An error value and error propagation are separate things.
 - **Runtime errors.** An unresolved WORD or GET-WORD lookup raises
   `'unbound-word` with the unresolved word as `id` and `none` as `arg`. An
   accessor applied to a non-SIN! raises `'type 'sin-field`; `judge` of a
-  non-block raises `'type 'judge`. The escape-time
-  binding law raises `'escape` with id `'return`, `'argument`, `'store`,
-  `'capture` or `'transport` (the boundary that detected the violation) and
-  arg = the offending block's site id. The violating operation is abandoned
-  before it completes; a judge never receives the illegal value.
+  non-block raises `'type 'judge`. Checked arithmetic, `print`, `block-len`
+  and `block-at` raise structured SIN! values as specified in §6b. The
+  escape-time binding law raises `'escape` with id `'return`, `'argument`,
+  `'store`, `'capture` or `'transport` (the boundary that detected the
+  violation) and arg = the offending block's site id. The violating operation
+  is abandoned before it completes; a judge never receives the illegal value.
 - **Stack exhaustion.** In the main world, data-stack and return-stack
   exhaustion, data-stack underflow and stack-sentry failures are
   machine-integrity fail-stops: they are not SIN!s and cannot be judged. In an
@@ -189,6 +202,54 @@ An error value and error propagation are separate things.
   stack), which that task's judge may catch; task data-stack underflow remains
   a fatal machine fail-stop. Other machine-integrity failures (heap or stack
   corruption, out of memory) remain fatal and unjudgeable.
+
+## 6b. Checked arithmetic and block operations
+
+Ordinary Glon arithmetic is checked; it never silently wraps and never
+untrusts a tagged operand.
+
+- **Operand evaluation and types.** `+ - * / < > <= >=` consume two
+  expressions, evaluated left-to-right first. Both operands must have tag
+  `INT`; the first invalid operand in source order raises
+  `SIN! [type <op> <operand>]`, where `<op>` is the native's word (`+`, `-`,
+  `*`, `/`, `<`, `>`, `<=`, `>=`). Validation happens before untagging, so a
+  non-integer operand is carried unchanged as the error arg. `=` remains
+  type-safe identity (§9) and is not numeric coercion.
+- **Division by zero.** `/` with a zero divisor raises
+  `SIN! [math divide-by-zero <dividend>]`. Ordinary division truncates toward
+  zero as before. There is no ordinary modulo native; raw S1 `MOD` semantics
+  are unchanged.
+- **Range errors.** Every `+ - *` result, and `0 - min` / any negation, must
+  lie in `[R0_INT_MIN, R0_INT_MAX]`. Out-of-range results (overflow,
+  underflow, `0 - min`, `min / -1`) raise `SIN! [math overflow <left>]`
+  carrying the left operand. Multiplication checks its bound before the
+  product is formed, so no intermediate wrap is relied on. Comparisons have
+  no range error.
+- **Print.** `print` accepts one expression; a non-`INT` raises
+  `SIN! [type print <value>]` before any output. An `INT` prints as before.
+- **Blocks.** `block-len b` consumes one expression; `block-at b i` consumes
+  two, evaluated left-to-right before validation. The block must carry tag
+  `BLOCK` and its payload pointer must be a valid fixed G1 output buffer, an
+  allocated managed `GC_KIND_BLOCK` payload, or a loader-heap block, with a
+  non-negative count within the region/allocation bound. Otherwise the
+  operation raises `SIN! [type block-len|block-at <block-value>]`. After a
+  valid block, `block-at` requires `i` to be `INT`
+  (`SIN! [type block-at <index-value>]`) and `0 <= i < count`
+  (`SIN! [range block-at <index-value>]`). `block-len` returns the tagged
+  count; `block-at` returns the stored value. A corrupt block is rejected
+  rather than read or traversed.
+- **Raw S1 / `masm` unchanged.** The frozen S1 substrate and its raw `HOST`
+  arithmetic (`ADD SUB MUL DIV MOD NEG`) retain their existing cell-domain
+  behaviour, including wrapping and machine traps; raw memory access remains
+  the trusted unsafe trapdoor. Checked Glon arithmetic and checked block
+  primitives are runtime behaviour above S1 and add no S1 primitive.
+- **Compatibility.** Programs that relied on implicit wrapping (for example
+  constructing the maximum via an overflowing intermediate product), on
+  out-of-range `block-at` reads, on treating strings or integers as blocks,
+  or on `print` writing a non-integer, now receive the structured SIN! errors
+  above. Valid arithmetic and in-range block operations are unchanged, and
+  the errors are catchable with `judge` in the same task (including M1
+  tasks). No memory-map, heap, stack or code capacity was changed.
 
 ## 7. reduce
 

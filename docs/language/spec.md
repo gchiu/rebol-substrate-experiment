@@ -128,7 +128,9 @@ Important lexical facts:
   (`symbol_table_full`), not a runtime error.
 - Integer literals are decimal with an optional leading `-`. A leading `+` is
   not accepted as a number; it is a word. `-` followed by a non-digit is a
-  word. There is no overflow check.
+  word. Literals inside the tagged-integer domain are exact; the reader still
+  has no overflow check for literals outside that domain (an unresolved
+  reader-level hazard, separate from checked ordinary arithmetic).
 - `none` is special: the exact token `none` is the NONE value. `none:`, `:none`
   and `'none` are word forms with the symbol `none`. Rebinding `none:` does not
   change the plain token `none`.
@@ -232,7 +234,7 @@ raw  [ ... ]          ;; compatibility alias, same assembler path
 
 | Literal | Limit | On excess |
 |---|---|---|
-| integer | native: about ±2^59 (payload = cell/16); wasm32: about ±2^27 | C signed overflow / truncation; **UNRESOLVED** |
+| integer | native: payload ±2^59 (cell range ±2^63/16); wasm32: payload ±2^27 | literals inside the domain are exact; out-of-domain literals are **UNRESOLVED** at the reader; ordinary arithmetic results outside the domain raise `SIN! [math overflow <left>]` |
 | string literal | 512 bytes | parse failure `too_large` |
 | block | 512 forms (a string costs 2) | parse failure `too_large` |
 | token | 63 bytes, silently truncated | no error; symbol collision possible |
@@ -588,11 +590,11 @@ words a program can use is:
 | Word or name | Provenance | Notes |
 |---|---|---|
 | `LIT`, `DUP`, `DROP`, `@`, `!`, `0BRANCH`, `HOST` | **FROZEN S1 instruction set** | Not ordinary Glon vocabulary; used only inside `masm`/`raw` blocks (and as assembler mnemonics). |
-| `+`, `-`, `*`, `/`, `=`, `<`, `>`, `<=`, `>=`, `print` | **R0 native words over frozen S1 `HOST`** | The evaluator emits calls to `HOST_ADD`/`HOST_MUL`/`HOST_EQ`/`HOST_PRINT` etc. (`s1.c:134-160`). |
+| `+`, `-`, `*`, `/`, `=`, `<`, `>`, `<=`, `>=`, `print`, `block-len`, `block-at` | **R0 native words over frozen S1 `HOST`** | Checked arithmetic/comparison/print and checked block primitives emitted above S1; not S1 primitives. |
 | `values`, `either`, `do`, `invoke`, `reduce`, `create-sin`, `sin?`, `sin-type`, `sin-id`, `sin-arg`, `raise`, `judge` | **R0 runtime natives** | Emitted above S1; not S1 primitives. |
 | `func`, `return` | **Evaluator keywords** | Reserved words in value position; not S1 operations. |
 | `masm`, `raw` | **Reader form + S1 trapdoor** | `masm`/`raw` exposes S1 instructions and the symbolic ABI; it is not portable application vocabulary. |
-| `mk-string`, `str-eq`, `get`, `lambda`, `does`, `block-len`, `block-at`, `select`, `select-at` | **Glon library/prelude** | `jupyter/prelude.glon`, `demo/shop/bootstrap.glon`, `demo/shop/common.glon`. |
+| `mk-string`, `str-eq`, `get`, `lambda`, `does`, `select`, `select-at` | **Glon library/prelude** | `jupyter/prelude.glon`, `demo/shop/bootstrap.glon`, `demo/shop/common.glon`. `block-len`/`block-at` are core natives (row above). |
 | `case`, `parse` | **Glon library** | `demo/shop/case.glon`, `demo/shop/parse.glon`. |
 | `s/+`, `s/=`, `s/length`, `s/print`, `s/at`, `s/slice`, `s/span`, `s/scan-set`, `s/from-int` | **Glon library** | `strings.glon`, `strings-ext.glon`. |
 | `spawn`, `yield`, `run-tasks`, `reset-tasks` | **Glon library** | `demo/shop/demos/tuple-space.glon` and equivalent M1 libraries. |
@@ -607,16 +609,18 @@ words a program can use is:
 
 | Name | Arity | Result | Definition | Failure |
 |---|---|---|---|---|
-| `+` | 2 | one INT | integer addition | non-integer operands UNRESOLVED; overflow UNRESOLVED |
-| `-` | 2 | one INT | integer subtraction | same |
-| `*` | 2 | one INT | integer multiplication | same |
-| `/` | 2 | one INT | truncating integer division | divide by zero UNRESOLVED |
+| `+` | 2 | one INT | checked integer addition | non-int `type/+`; range `math/overflow` |
+| `-` | 2 | one INT | checked integer subtraction | non-int `type/-`; range `math/overflow` |
+| `*` | 2 | one INT | checked integer multiplication | non-int `type/*`; range `math/overflow` |
+| `/` | 2 | one INT | checked truncating integer division | non-int `type//`; zero `math/divide-by-zero`; overflow `math/overflow` |
 | `=` | 2 | one INT (0 or 1) | type-safe identity/equality (§4.2) | none |
-| `<` | 2 | 0/1 | integer less-than | non-integer UNRESOLVED |
-| `>` | 2 | 0/1 | integer greater-than | same |
-| `<=` | 2 | 0/1 | integer less-or-equal | same |
-| `>=` | 2 | 0/1 | integer greater-or-equal | same |
-| `print` | 1 | zero results | writes `int_val(arg)` and a newline | non-integer prints a payload-derived number; not a contract (**UNRESOLVED**) |
+| `<` | 2 | 0/1 | checked integer less-than | non-int `type/<` |
+| `>` | 2 | 0/1 | checked integer greater-than | non-int `type/>` |
+| `<=` | 2 | 0/1 | checked integer less-or-equal | non-int `type/<=` |
+| `>=` | 2 | 0/1 | checked integer greater-or-equal | non-int `type/>=` |
+| `print` | 1 | zero results | writes a validated INT and a newline | non-int `type/print` before output |
+| `block-len` | 1 | one INT | checked block length | invalid/corrupt block `type/block-len` |
+| `block-at` | 2 | one value | checked 0-based element access | block `type/block-at`; index type `type/block-at`; range `range/block-at` |
 | `values` | 1 | all values | §3.8 | each form must yield exactly one value |
 | `either` | 3 | branch result | §3.8 | non-block branch unchecked |
 | `do` | 1 | block result | §3.7 | non-block unchecked |
@@ -630,10 +634,19 @@ words a program can use is:
 | `raise` | 1 | does not return | propagate SIN! | non-SIN raises `type/raise` |
 | `judge` | 1 | block results or SIN! | runs block in place; catches raises | non-block raises `type/judge` |
 
-The implementation of arithmetic uses `int_val` (`payload / 16`) on both
-operands without a tag check (`emit_native`, `r0_s1_runtime.c:3089-3260`).
-The contract is arithmetic on integers. Behaviour on non-integers is
-implementation-defined and must not be relied on.
+Arithmetic and comparison operands are evaluated left-to-right, then validated
+as `INT` before untagging; the first invalid operand in source order raises
+`SIN! [type <op> <operand>]`. The supported tagged-integer payload range is
+`[-2^(cell_bits-5), 2^(cell_bits-5)-1]` (`[-2^59, 2^59-1]` native,
+`[-2^27, 2^27-1]` wasm32). Overflow, underflow, `0 - min` and `min / -1`
+raise `SIN! [math overflow <left>]`; division by zero raises
+`SIN! [math divide-by-zero <dividend>]`. Results never silently wrap. `print`
+rejects a non-`INT` before output. `block-len`/`block-at` validate the block's
+tag, memory region/header and count, then `block-at`'s integer index and
+`0 <= index < count`; failures raise `SIN! [type block-len|block-at <value>]`,
+`SIN! [type block-at <index>]` or `SIN! [range block-at <index>]`. Raw S1
+`HOST` arithmetic/memory semantics are unchanged and remain the unsafe
+trapdoor.
 
 ### 4.2 Equality (`=`)
 
@@ -691,7 +704,14 @@ judge [ raise e ] ;; => #[SIN! demo oops 7]
     `none` as `arg`;
   - escape-law violations: `escape/<boundary>` where boundary is `return`,
     `argument`, `store`, `capture` or `transport`, and arg is the offending
-    block's site id.
+    block's site id;
+  - arithmetic/comparison/print operand types: `type/<op>` with the first
+    invalid value;
+  - arithmetic range/division: `math/overflow` with the left operand, or
+    `math/divide-by-zero` with the dividend;
+  - checked block operations: `type/block-len|block-at` with the corrupt
+    operand, `type/block-at` with a non-integer index, or `range/block-at`
+    with an out-of-range index.
 - Machine-integrity failures are not SIN!s and cannot be judged: out of
   memory, main-world return-stack exhaustion, main-world data-stack
   exhaustion, data-stack underflow, `CONTEXT_FULL`, GC worklist full,
@@ -719,14 +739,14 @@ into the shop bootstrap (`demo/shop/bootstrap.glon`). Minimal definitions:
 | `get` | `WORD -> value` | checked lookup without invocation | unbound word raises `unbound-word` |
 | `lambda` | `spec body -> CLOSURE` | `func :spec :body` | same as `func` |
 | `does` | `body -> CLOSURE` | `lambda [] body` | same as `func` |
-| `block-len` | `BLOCK -> INT` | number of elements | unchecked |
-| `block-at` | `BLOCK INT -> value` | 0-based element access | unchecked; bad index reads unrelated memory |
 | `select` | `rows key -> row or NONE` | first row whose first element `=` key | unchecked block shape |
 | `select-at` | helper | recursive search | unchecked |
 
 `mk-string` is required by every string literal. A runtime with only the core
 natives cannot evaluate `"abc"`: the reader expands it to `mk-string [...]`,
 and the unbound `mk-string` word raises `SIN! [unbound-word mk-string none]`.
+`block-len` and `block-at` are no longer prelude definitions; they are checked
+core natives (§4.1).
 
 ### 5.2 `case` (`demo/shop/case.glon`)
 
@@ -833,7 +853,7 @@ indices, and slicing may split it.
 
 | Class | Can `judge` catch? | Examples |
 |---|---|---|
-| SIN! propagation | yes, in the same task | `raise`, `unbound-word`, escape-law violations, `sin-field`, `judge` type, M1 task data/return-stack exhaustion |
+| SIN! propagation | yes, in the same task | `raise`, `unbound-word`, escape-law violations, `sin-field`, `judge` type, checked arithmetic/print/block errors, M1 task data/return-stack exhaustion |
 | Machine fail-stop | no | out of memory, main-world data/return-stack exhaustion, data-stack underflow (main or task), `CONTEXT_FULL`, GC worklist, non-closure `invoke`, non-block `func` body, `return` outside a function |
 
 A run that ends in a machine fail-stop is not clean. The host reports a halt,
@@ -881,6 +901,24 @@ value.
 `sin-type`, `sin-id`, `sin-arg` on a non-SIN raise `SIN! 'type 'sin-field` with
 the offending value as arg. `raise` on a non-SIN raises `SIN! 'type 'raise` with
 that value. `judge` on a non-block raises `SIN! 'type 'judge` with that value.
+
+### 6.5 Checked arithmetic and block error details
+
+- Binary arithmetic/comparison forms evaluate both expressions left-to-right
+  before checking. A type error reports the first non-integer operand in
+  source order.
+- `+ - * /` results must fit the tagged integer domain; `/` checks a zero
+  divisor after type validation. Multiplication never relies on an
+  overflowing intermediate product.
+- `block-len b`: a bad/corrupt block reports `type/block-len` with the block
+  value. `block-at b i`: arguments evaluate left-to-right; the block is
+  validated first (`type/block-at` with the block), then the index type
+  (`type/block-at` with the index), then range (`range/block-at` with the
+  index). Valid fixed G1 buffers, managed `GC_KIND_BLOCK` objects and loader
+  heap blocks are accepted within their region/capacity bounds.
+- All of these errors are ordinary catchable SIN! values and abandon the
+  operation; the surrounding code continues after `judge`. Raw `masm`/`raw`
+  S1 arithmetic and memory operations remain unchecked.
 
 ---
 
@@ -1000,10 +1038,11 @@ expressions the operation consumes, not a runtime type check.
 
 | Operation | Definition | Input requirement | Output/side effect | Failure | Tests |
 |---|---|---|---|---|---|
-| `+ - * /` | `emit_native`, `s1.c:134-160` | 2 expressions | one INT | non-integer/overflow/div-zero UNRESOLVED | `r0_s1_tests.c`, model tests |
-| `< > <= >=` | same | 2 expressions | 0/1 | non-integer UNRESOLVED | `r0_s1_tests.c`, traffic/model tests |
+| `+ - * /` | `emit_native`, checked runtime | 2 expressions | one INT | non-integer `type/<op>`; overflow `math/overflow`; zero `math/divide-by-zero` | `r0_s1_tests.c`, `r0_s1_safety1_tests.c`, model tests |
+| `< > <= >=` | same | 2 expressions | 0/1 | non-integer `type/<op>` | `r0_s1_tests.c`, `r0_s1_safety1_tests.c`, traffic/model tests |
 | `=` | `r0_s1_runtime.c:3180-3235` | 2 expressions | 0/1 | none | `r0_s1_equality_tests.c` |
-| `print` | `r0_s1_runtime.c:3098-3114` | 1 expression | writes number + newline; no result | non-integer UNRESOLVED | `r0_s1_tests.c` |
+| `print` | `r0_s1_runtime.c:3098-3114` | 1 expression | writes INT + newline; no result | non-integer `type/print` | `r0_s1_tests.c`, `r0_s1_safety1_tests.c` |
+| `block-len`, `block-at` | checked runtime natives | block (+ index) | length / element | `type/block-len|at`, `range/block-at` | `r0_s1_safety1_tests.c`, `r0_s1_reduce_tests.c`, case/parse |
 | `values` | `r0_s1_runtime.c:2841-2887` | block | all results; each form exactly one | machine fail-stop otherwise | `r0_s1_tests.c` J/K, `r0_s1_reduce_tests.c` |
 | `either` | `r0_s1_runtime.c:3115-3145` | condition + 2 blocks | branch result | non-block unchecked | `r0_s1_tests.c`, `r0_s1_primer_tests.c` |
 | `do` | `r0_s1_runtime.c:2948-2980`, `3145-3153` | block | executes in current context | non-block unchecked | `r0_s1_tests.c`, `r0_s1_bound_tests.c` |
@@ -1029,7 +1068,6 @@ Library operations are ordinary Glon; their limits are the general limits in
 | `str-eq`, `s/=` | `demo/shop/common.glon`, `strings.glon` | 2 STRING! | 0/1 | `type/s/=` | `r0_s1_string_ops_tests.c` |
 | `get` | prelude/common | WORD | binding value, no invoke | unbound lookup raises `unbound-word` | `r0_s1_invoke_tests.c`, lambda tests |
 | `lambda`, `does` | prelude/common | spec/body or body | CLOSURE | same as `func` | `r0_s1_lambda_tests.c` |
-| `block-len`, `block-at` | prelude/common | block, index | length/value | unchecked | `r0_s1_reduce_tests.c`, `r0_s1_invoke_tests.c`, case/parse |
 | `select`, `select-at` | prelude/common | rows, key | first matching row/NONE | unchecked shape | `r0_s1_invoke_tests.c` |
 | `case` | `demo/shop/case.glon` | one block of clause pairs | action result/NONE | malformed clause machine fail-stop | `r0_s1_case_tests.c` |
 | `parse` | `demo/shop/parse.glon` | input and rules blocks | 1/0 | no raise on ordinary mismatch | `r0_s1_parse_tests.c` |
@@ -1118,6 +1156,13 @@ forced a reader into the interpreter source:
    rule that is described only in runtime comments).
 10. **`masm`/`raw` is a private, unsafe sublanguage** whose mnemonics are not
     ordinary vocabulary.
+
+> **GL-SAFETY1 update:** non-integer arithmetic/`print`, division by zero,
+> arithmetic range errors and checked `block-len`/`block-at` are now specified
+> and tested (§4.1, §6.5, `r0_s1_safety1_tests.c`); the historical notes below
+> describe the pre-GL-SAFETY1 audit. The remaining unchecked cases in this
+> section (missing/extra arguments, non-block `do`/`either`, `func` specs,
+> literals outside the tagged range) are unchanged.
 
 ### 11.2 Prioritised documentation gaps
 

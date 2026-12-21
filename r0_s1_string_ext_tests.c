@@ -185,8 +185,8 @@ int run_r0_s1_string_ext_tests(void) {
           "D2: s/from-int of negative integers");
     CHECK(is("s/from-int 134217727", "\"134217727\"") && is("s/from-int -134217728", "\"-134217728\""),
           "D3: the 32-bit WebAssembly build's integer extremes (+-2^27)");
-    CHECK(is("s/from-int - * 1073741824 536870912 1", "\"576460752303423487\"")
-          && is("s/from-int * -1073741824 536870912", "\"-576460752303423488\""),
+    CHECK(is("s/from-int 576460752303423487", "\"576460752303423487\"")
+          && is("s/from-int -576460752303423488", "\"-576460752303423488\""),
           "D4: the native build's integer extremes (+-2^59), including the most negative, which has no positive counterpart");
     {
         int ok = 1;

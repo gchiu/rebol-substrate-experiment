@@ -1585,6 +1585,52 @@ remain fatal.
   when a later main-world callback runs; that callback still needs its own
   judge.
 
+### GL-SAFETY1 checked arithmetic and block primitives (2026-12-21) — [DECISION]
+
+**[DECISION]** Ordinary Glon arithmetic is checked and never silently wraps;
+`+ - * / < > <= >=` validate operand types before untagging, `/` traps zero,
+and range errors (including `0 - min` and `min / -1`) raise structured,
+catchable SIN! values. `print` accepts INT only. `block-len`/`block-at` are
+checked runtime natives (not optional library words) validating block tag,
+memory region/header/count bounds, index type and range. Raw S1 `HOST`
+arithmetic and memory semantics remain unchanged and unchecked; there is no
+ordinary modulo native and no new S1 primitive. Exact forms are in
+`GLON-ALPHA-LAWS.md` §6b and `docs/language/spec.md` §4.1/§6.5; the full
+investigation/test record is `research/runtime-safety/GL-SAFETY1-report.md`.
+
+- **Implementation:** `r0_s1.h` (`R0_INT_LIMIT/MAX/MIN`, `RN_BLOCK_LEN/AT`),
+  `r0_s1_runtime.c` (checked arithmetic/print dispatch, block validator and
+  natives, shared arithmetic error stubs). Removed the unchecked raw
+  `block-len`/`block-at` definitions from `jupyter/prelude.glon`,
+  `demo/shop/common.glon`, `demo/shop/demos/linda.glon`, the Kaka/parse/inflate
+  preludes and regenerated `bootstrap.glon`, `app.html` and `primer.html`.
+- **No capacity/map change.** The 64K map, code limit and all profiles are
+  unchanged. To offset the checks inside the already-tight code budget, the
+  emitter was made denser without changing evaluator semantics: one shared
+  ARG-EVAL=SUBEXPR+REDUCE expansion replaces 22 inline double calls; seven
+  GC trace tails branch instead of CALL+EXIT; stack pop-to becomes STORE;
+  stack peeks use DUP; known-tag untagging uses constant subtraction.
+- **[MEASURED] Default constrained runtime code:** 12,926 -> 13,000 cells
+  (+74), end 13,182 -> 13,256. Shipped prelude 416 -> 342 cells (-74);
+  bootstrap/common 802 -> 728 (-74); linda 1,969 -> 1,895 (-74). The G1E
+  tuple-space workload still loads exactly: end 16,126, free 2 cells
+  (identical to baseline); the mem/ workload still ends at 15,983, free 145
+  (identical to baseline); debugger layout check `256 + 13,000 + 1,024 =
+  14,280 <= 14,500` passes.
+- **Verification:** frozen S1 unchanged; new `r0_s1_safety1_tests.c` passes
+  natively and under ASan+UBSan; GL-SAFETY0 reproductions give 22 PASS, 0
+  DEFECT, 13 RAW-OBSERVED on the constrained build and the task build passes
+  `task_stack_judge` plus task arithmetic/block judge checks; core tests,
+  G1E, vocab1, issue10 (core 10/10, task 4/4), profile-common, literal-store,
+  JSON suites and G1E/Newell/OVM/NaSch model tests pass. `./s1` stops at the
+  pre-existing traffic-simulator hang (baseline also times out there).
+- **Remaining limits:** out-of-domain integer *literals* are still not
+  validated by the C reader; raw `masm` memory/stack/modulo hazards and
+  main-world stack/heap fail-stops remain as recorded in GL-SAFETY0; loader
+  blocks have no per-block header, so the validator enforces region/count
+  bounds rather than allocation identity for forged loader-heap pointers; a
+  fresh WASM build was not run for this report.
+
 ## 10. Before changing the runtime
 
 1. Read this document and the authoritative sources it cites for the area you
